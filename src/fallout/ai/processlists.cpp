@@ -5565,7 +5565,7 @@ struct FUN_0096a2d0
     Actor96** FUN_006815c0();
     FUN_0096a2d0* FUN_00726070();
     void FUN_005ae3d0(Actor96**);
-    void FUN_0063f7b0();
+    void HackingMenu_CommonPositions();
     void FUN_00470470();
     void* FUN_004702f0(unsigned);
 };

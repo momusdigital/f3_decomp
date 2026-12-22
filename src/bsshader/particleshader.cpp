@@ -105,7 +105,7 @@ void __thiscall FUN_00ba52f0_shell::FUN_00ba52f0()
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-void FUN_00e80190();
+void NiD3DPass_ReturnPassToPool();
 extern "C" void FUN_00be0f10();
 
 struct ComTarget
@@ -125,7 +125,7 @@ struct RefSlot
         {
             if (--*(int*)((char*)p + 0x64) == 0)
             {
-                ((void(__thiscall*)(void*))FUN_00e80190)(p);
+                ((void(__thiscall*)(void*))NiD3DPass_ReturnPassToPool)(p);
             }
         }
     }
@@ -136,7 +136,7 @@ struct RefSlot
         {
             if (--*(int*)((char*)p + 0x64) == 0)
             {
-                ((void(__thiscall*)(void*))FUN_00e80190)(p);
+                ((void(__thiscall*)(void*))NiD3DPass_ReturnPassToPool)(p);
             }
             value = 0;
         }
@@ -790,23 +790,23 @@ struct ArgObj
     NiBound* bound;
 };
 
-NiObject* __cdecl FUN_00ba64e0();
+NiObject* __cdecl ParticleShader_GetParticleGeometry();
 void __cdecl FUN_00b57e30(NiObject*, int, int);
 
 // @f3 0x00b28b70
-void __cdecl FUN_00ade300(NiObject*, int, int);
+void __cdecl BSShaderManager_PrepareObject(NiObject*, int, int);
 extern int DAT_01176174;
 
 // pdb: ParticleShader::Start | ParticleShader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRoot, apObject
-NiProperty* __cdecl FUN_00ba68d0(NiAVObject* apObject, ArgObj* apArg)
+NiProperty* __cdecl ParticleShader_Start(NiAVObject* apObject, ArgObj* apArg)
 {
     if (apObject)
     {
         NiAVObject* obj = apObject->vfn_c();
         if (obj)
         {
-            NiObject* pPrototype = FUN_00ba64e0();
+            NiObject* pPrototype = ParticleShader_GetParticleGeometry();
             NiAVObject* clone = (NiAVObject*)pPrototype->Clone();
             BoundHolder* holder = clone->holder;
             NiBound b = holder->bound;
@@ -826,7 +826,7 @@ NiProperty* __cdecl FUN_00ba68d0(NiAVObject* apObject, ArgObj* apArg)
             updateData.c7 = 0;
             updateData.c8 = 0;
             obj->Update(updateData);
-            FUN_00ade300(clone, 0, 0);
+            BSShaderManager_PrepareObject(clone, 0, 0);
             NiProperty* pProperty = clone->GetProperty(3);
             int bValidType = 0;
             if (pProperty)
@@ -835,7 +835,7 @@ NiProperty* __cdecl FUN_00ba68d0(NiAVObject* apObject, ArgObj* apArg)
             if (pKeptProperty)
             {
                 pKeptProperty->vfn_9c(clone);
-                FUN_00ba64e0();
+                ParticleShader_GetParticleGeometry();
                 ++DAT_01176174;
             }
             return pKeptProperty;
@@ -860,7 +860,7 @@ extern int DAT_011f91c0;
 extern unsigned int DAT_012003ec;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 unsigned int __cdecl GetFloatQuadTable();
 
 inline void* operator new[](unsigned int n, Q64_Pool& p)
@@ -885,7 +885,7 @@ struct Q64_Obj
 {
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void* p);
 };
@@ -916,9 +916,9 @@ struct Q64_Buf : Q64_Obj
     int unk20;
     int unk24;
     int unk28;
-    void __thiscall FUN_00a72ca0(int a);
-    void __thiscall FUN_00a72bb0(int a, unsigned int b, unsigned int c, int d);
-    void __thiscall FUN_00a726a0(int a, int b, int c, int d, unsigned short e, int f, int g);
+    void __thiscall NiAdditionalGeometryData_SetDataBlockCount(int a);
+    void __thiscall NiAdditionalGeometryData_SetDataBlock(int a, unsigned int b, unsigned int c, int d);
+    void __thiscall NiAdditionalGeometryData_SetDataStream(int a, int b, int c, int d, unsigned short e, int f, int g);
     Q64_Buf(unsigned short nv, int a);
 };
 struct Q64_Geo : Q64_Obj
@@ -1120,8 +1120,9 @@ template <class T> struct NiPtr
 };
 // Builds and caches a Q64_Top containing repeated quad geometry with vertices, UVs, and a renderer.
 // @fnv 0x00ba64e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ParticleShader::GetParticleGeometry | ParticleShader.obj | fnv360_0822_retail, call_dedup, low
-NiObject* __cdecl FUN_00ba64e0()
+NiObject* __cdecl ParticleShader_GetParticleGeometry()
 {
     if (!DAT_011f91c0)
         return 0;
@@ -1168,9 +1169,9 @@ NiObject* __cdecl FUN_00ba64e0()
 
     Q64_Geo* geo = new Q64_Geo(nv, verts, 0, 0, uv, 1, 0, tris, idx);
     Q64_Buf* buf = new Q64_Buf(nv, 1);
-    buf->FUN_00a72ca0(1);
-    buf->FUN_00a72bb0(0, GetFloatQuadTable(), nv * 4, 1);
-    buf->FUN_00a726a0(0, 0, 0, 1, nv, 4, 4);
+    buf->NiAdditionalGeometryData_SetDataBlockCount(1);
+    buf->NiAdditionalGeometryData_SetDataBlock(0, GetFloatQuadTable(), nv * 4, 1);
+    buf->NiAdditionalGeometryData_SetDataStream(0, 0, 0, 1, nv, 4, 4);
     geo->FUN_00a67260(buf);
 
     Q64_Top* top = new Q64_Top(geo);

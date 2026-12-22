@@ -35,12 +35,12 @@ struct FUN_00cbf1a0_cls
 {
     int m_vptr00;
 
-    void FUN_00cbf1a0();
+    void LockFreeMap_LockFreeMapIterator_Destructor_2();
 };
 
 // @fnv 0x00cbf1a0
-// Proposed name (inferred, medium confidence): LockFreeMap<char const *,KFModel *>::LockFreeMapIterator::~LockFreeMapIterator
-void FUN_00cbf1a0_cls::FUN_00cbf1a0()
+// name: inferred, medium confidence: LockFreeMap<char const *,KFModel *>::LockFreeMapIterator::~LockFreeMapIterator
+void FUN_00cbf1a0_cls::LockFreeMap_LockFreeMapIterator_Destructor_2()
 {
     m_vptr00 = (int)&DAT_010c3b30;
 }

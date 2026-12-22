@@ -84,6 +84,7 @@ struct NiTPointerListBase_00e8b5f0
 
 // Allocates a node from the pool at this+8, links it before the current head, updates the tail when the list was empty, increments the count and returns the node.
 // @fnv 0x00e8b5f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,unsigned int>::AddHead | HackingMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: element
 void* __thiscall NiTPointerListBase_00e8b5f0::InsertHead(void* arg)
@@ -160,13 +161,13 @@ struct BSShaderBloodSplatter
     void FUN_00b80600(NiRefObject*);
 };
 extern BSShaderBloodSplatter* DAT_0126f74c;
-int __fastcall FUN_00b79950(char*, int, NiRefObject*);
+int __fastcall NiD3DPass_SetVertexShader(char*, int, NiRefObject*);
 struct FUN_00e8d5f0_Param
 {
     char _0[8];
     int m8;
 };
-// Rejects a1 >= 1 or a null DAT_0126f74c; for a2->m8 of 0 calls FUN_00b79950, for 2 calls FUN_00b80600, and returns true.
+// Rejects a1 >= 1 or a null DAT_0126f74c; for a2->m8 of 0 calls NiD3DPass_SetVertexShader, for 2 calls FUN_00b80600, and returns true.
 // @fnv 0x00e8d5f0
 // Proposed name (inferred, medium confidence): NiDX9FragmentShader::SetProgram
 bool __stdcall ProcessShaderParam(unsigned int a1, FUN_00e8d5f0_Param* pParam, void* pUnused)
@@ -179,7 +180,7 @@ bool __stdcall ProcessShaderParam(unsigned int a1, FUN_00e8d5f0_Param* pParam, v
     switch (pParam->m8)
     {
     case 0:
-        FUN_00b79950((char*)p, (int)pParam, (NiRefObject*)pParam);
+        NiD3DPass_SetVertexShader((char*)p, (int)pParam, (NiRefObject*)pParam);
         break;
     case 2:
         p->FUN_00b80600((NiRefObject*)pParam);
@@ -245,9 +246,9 @@ struct S_00e8d590_Obj
     int unk5C;
     int unk60;
     int m64;
-    void FUN_00e80190(void);
+    void NiD3DPass_ReturnPassToPool(void);
 };
-void __cdecl FUN_00e804d0(S_00e8d590_Obj** out);
+void __cdecl NiD3DPass_CreateNewPass(S_00e8d590_Obj** out);
 // @fnv 0x00e8d590
 // pdb: SpeedTreeBranchShader::LoadStagesAndPasses | SpeedTreeBranchShader_Preset.obj | fnv360_0721_beta, objrun_prop, low
 bool __stdcall FUN_00e8d590(int* out)
@@ -255,7 +256,7 @@ bool __stdcall FUN_00e8d590(int* out)
     S_00e8d590_Obj* obj = 0;
     if (DAT_0126f74c == 0)
     {
-        FUN_00e804d0(&obj);
+        NiD3DPass_CreateNewPass(&obj);
         DAT_0126f74c = (BSShaderBloodSplatter*)obj;
         *out = 0;
         if (obj)
@@ -263,7 +264,7 @@ bool __stdcall FUN_00e8d590(int* out)
             S_00e8d590_Obj* p = obj;
             p->m64--;
             if (p->m64 == 0)
-                p->FUN_00e80190();
+                p->NiD3DPass_ReturnPassToPool();
         }
         return true;
     }
@@ -307,13 +308,13 @@ struct FieldsMid_e8db90
     }
 };
 
-void __cdecl FUN_00e811d0();
+void __cdecl BSMultiBoundRoom_IsEqual();
 // @fnv 0x00e8d2e0
 // pdb: bhkCharacterProxy::IsEqual | bhkCharacterProxy.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: apObject
-void __cdecl FUN_00e8d2e0()
+void __cdecl bhkCharacterProxy_IsEqual()
 {
-    FUN_00e811d0();
+    BSMultiBoundRoom_IsEqual();
 }
 
 extern int __cdecl PrepareShaderAndStreams();
@@ -326,13 +327,13 @@ int __cdecl FUN_00e8d2f0()
     return PrepareShaderAndStreams();
 }
 
-extern "C" void __cdecl FUN_00a8f3f0();
+extern "C" void __cdecl NiExtraData_CopyMembers();
 // @fnv 0x00e8d300
 // pdb: bhkRagdollTemplate::CopyMembers | bhkRagdollTemplate.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pDest, arCloneData
 void __cdecl FUN_00e8d300()
 {
-    FUN_00a8f3f0();
+    NiExtraData_CopyMembers();
 }
 
 __declspec(noreturn) void __cdecl FUN_00e805f0();
@@ -902,7 +903,7 @@ struct Descriptor
     unsigned int FUN_00e7ddf0();
     bool QueryFlagB();
     void ApplyPairToState(unsigned int);
-    void FUN_00e7def0(unsigned int);
+    void NiD3DTextureStage_SetFilterMode(unsigned int);
 };
 struct ShaderHost
 {

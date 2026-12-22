@@ -16,9 +16,9 @@ struct BSFadeNode {
     static void* __cdecl operator new(unsigned int);
 };
 struct FUN_00e98640_Class {
-    void __thiscall FUN_00e98640();
+    void __thiscall NiVBBlock_Destructor();
 };
-extern "C" void __cdecl FUN_00aa1490(void*, unsigned int);
+extern "C" void __cdecl NiMemObject_OperatorDeleteArray(void*, unsigned int);
 struct ShaderNode {
     virtual void Release(int);
 };
@@ -35,7 +35,7 @@ extern "C" void __cdecl operator delete(void* p, unsigned int size);
 extern int DAT_0126fa58;
 void __cdecl FreeNodeList();
 extern int DAT_0126fa50;
-unsigned int __fastcall FUN_00e8a240(char* self, int);
+unsigned int __fastcall NiPixelFormat_GetNumComponents(char* self, int);
 void __cdecl _NiFree(void* p);
 extern int DAT_010efdd8;
 extern int DAT_010efdf8;
@@ -51,7 +51,7 @@ void __cdecl _NiFree(void*);
 extern "C" void __cdecl operator delete(void*, unsigned int);
 extern MemoryManager _g_memoryManager;
 void __cdecl _NiFree(void* p);
-void __cdecl FUN_00e91c80();
+void __cdecl NiDX9RendererSDM_Shutdown();
 void FUN_00e92080();
 extern int DAT_010f0df0;
 extern int DAT_010f0e10;
@@ -187,7 +187,7 @@ public:
     virtual void v19();
     virtual void v1a(int a, unsigned int b, int c, int d);
 
-    void FUN_00e87c30(FUN_00e87c30_arg* a1);
+    void NiD3DRenderState_ApplyDitherProperty(FUN_00e87c30_arg* a1);
 };
 extern unsigned int DAT_011bf558;
 extern unsigned int DAT_011bf560;
@@ -224,7 +224,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct FUN_00e89ae0_obj;
 typedef int (__stdcall *FUN_00e89ae0_vfn)(FUN_00e89ae0_obj*, int, int, int);
 struct FUN_00e89ae0_obj { void** vtbl; };
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 extern "C" void __cdecl FUN_00a29680(const char* fmt, unsigned int i, void* s);
 struct Key {
  unsigned int unk00;
@@ -338,8 +338,8 @@ struct Target {
  unsigned int unk20,unk24,unk28,unk2c,unk30,unk34,unk38;
  unsigned int bits[8];
  void ClearBit(unsigned int index) { unsigned int word=index>>5; unsigned int mask=1<<(index&31); bits[word]&=~mask; }
- Item* FUN_00ee8ac0();
- void FUN_00e8b630();
+ Item* NiTMapBase_GetFirstPos();
+ void NiDX9LightManager_Destructor();
 };
 extern int DAT_010efdd8;
 extern int DAT_010efdf8;
@@ -440,7 +440,7 @@ struct FUN_00e9e840_Class
     virtual bool m_virtual08(int value);
     virtual bool m_virtual09(int value);
 
-    bool __thiscall FUN_00e9e840(int value);
+    bool __thiscall NiCapsuleBV_OperatorNotEquals(int value);
 };
 inline int FUN_00e9e840_Class::m_virtual01(int value)
 {
@@ -848,17 +848,17 @@ struct StageArray {
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void FUN_00e7fd20(unsigned int size) throw();
+    void NiTArray_SetSize_5(unsigned int size) throw();
     void Set(unsigned int index, const StagePtr& obj) throw();
     void SetAtGrow(unsigned int index, const StagePtr& obj) {
         if (index >= m_usMaxSize)
-            FUN_00e7fd20(index + m_usGrowBy);
+            NiTArray_SetSize_5(index + m_usGrowBy);
         Set(index, obj);
     }
 };
 typedef unsigned int UINT;
 typedef unsigned long DWORD;
-void __cdecl FUN_00aa1460(void* pvMem, unsigned int uiSize);
+void __cdecl NiMemObject_OperatorDelete(void* pvMem, unsigned int uiSize);
 class BSSpinLockE8B {
 public:
     void Lock(int iSpin);
@@ -1253,7 +1253,7 @@ struct FUN_00e9ec90 {
 };
 static const void* kNull = 0;
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-void* FUN_00aa13e0(unsigned int size);
+void* NiMemObject_OperatorNew(unsigned int size);
 struct S00e8fa80_Node {
     unsigned int key;
     unsigned char flag;
@@ -1263,7 +1263,7 @@ struct S00e8fa80_Node {
         memset(buffers, 0, sizeof(buffers));
     }
 };
-void* FUN_00aa13e0(unsigned int size);
+void* NiMemObject_OperatorNew(unsigned int size);
 struct BlockLink {unsigned int next; unsigned int prev; BlockLink() : next(0), prev(0) {} };
 extern int DAT_0126fa58;
 void AllocateNodeList();
@@ -2359,7 +2359,7 @@ struct CreationContext {
         f = adapterFormat;
     }
 };
-extern void* __cdecl FUN_00aa13e0(unsigned int);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern void __cdecl FUN_00a29680(const void*, ...);
 extern char DAT_010efd88, DAT_010ed4dc;
 extern unsigned int DAT_0126f9bc, DAT_0126f9c0;
@@ -2375,7 +2375,7 @@ struct ShaderComponent093 {
     short unk0a;
 };
 struct ShaderRequest093 {
-    unsigned int FUN_00e8a240();
+    unsigned int NiPixelFormat_GetNumComponents();
     int unknown00;
     unsigned int kind;
     int disabled;
@@ -2412,7 +2412,7 @@ void* __stdcall FUN_00e8a300(ShaderRequest093* request, ShaderTraits093* traits,
 extern "C" bool __stdcall SetProgram(void* a);
 extern int DAT_0101dce4;
 extern "C" void __cdecl NiFree(void*);
-extern "C" void __cdecl FUN_00aa1490(void*, unsigned int);
+extern "C" void __cdecl NiMemObject_OperatorDeleteArray(void*, unsigned int);
 
 struct Item_cd60 {
     int unk00; int unk04; int unk08; int unk0C;
@@ -2532,7 +2532,7 @@ struct ShaderMap093 {
     }
 };
 
-struct ShaderManagerRelease093 { void FUN_00e8ceb0(); };
+struct ShaderManagerRelease093 { void NiDX9VertexBufferManager_Destructor(); };
 
 // @f3 0x00885e80
 extern const char DAT_00e2a170, DAT_00e2a114, DAT_00e2a0f4, DAT_00db7764;
@@ -2712,7 +2712,7 @@ public:
 
 }
 // pdb: NiDX9VertexBufferManager::~NiDX9VertexBufferManager | NiDX9VBManager.obj | tesv_win, objrun, medium
-void ShaderManagerRelease093::FUN_00e8ceb0()
+void ShaderManagerRelease093::NiDX9VertexBufferManager_Destructor()
 {
     reinterpret_cast<f3m_00885e80::NiDX9VertexBufferManager*>(this)->ShutDown();
 }
@@ -2725,14 +2725,14 @@ extern "C" void __cdecl FUN_00e80630();
 extern "C" void __cdecl ResetGlobalString();
 void __cdecl FUN_00e89740();
 void __cdecl FUN_00e92080();
-extern "C" void __cdecl FUN_00e93260(void*);
-extern "C" void __cdecl FUN_00e93f50(void*);
+extern "C" void __cdecl NiD3DShaderProgramFactory_UnregisterShaderCreator(void*);
+extern "C" void __cdecl NiD3DShaderProgramCreator_SetD3DRenderer(void*);
 extern unsigned char DAT_0126fa00;
 extern NiD3DShaderProgramCreator* DAT_0126fa3c;
 
 // @fnv 0x00e91c80
-// Proposed name (inferred, low confidence): NiDX9RendererSDM::Shutdown
-void __cdecl FUN_00e91c80()
+// name: inferred, medium confidence (two separate readings agree): NiDX9RendererSDM::Shutdown
+void __cdecl NiDX9RendererSDM_Shutdown()
 {
     if (DAT_0126fa00)
     {
@@ -2741,7 +2741,7 @@ void __cdecl FUN_00e91c80()
         void* p = DAT_0126fa3c;
         if (p)
         {
-            FUN_00e93260(p);
+            NiD3DShaderProgramFactory_UnregisterShaderCreator(p);
             if (DAT_0126fa3c)
                 ((ShaderNode*)DAT_0126fa3c)->Release(1);
         }
@@ -2749,7 +2749,7 @@ void __cdecl FUN_00e91c80()
         p = DAT_0126fa54;
         if (p)
         {
-            FUN_00e93260(p);
+            NiD3DShaderProgramFactory_UnregisterShaderCreator(p);
             if (DAT_0126fa54)
                 ((ShaderNode*)DAT_0126fa54)->Release(1);
         }
@@ -2757,12 +2757,12 @@ void __cdecl FUN_00e91c80()
         p = (void*)DAT_0126fa50;
         if (p)
         {
-            FUN_00e93260(p);
+            NiD3DShaderProgramFactory_UnregisterShaderCreator(p);
             if (DAT_0126fa50)
                 ((ShaderNode*)DAT_0126fa50)->Release(1);
         }
         DAT_0126fa50 = 0;
-        FUN_00e93f50(0);
+        NiD3DShaderProgramCreator_SetD3DRenderer(0);
         FUN_00e933d0();
         FUN_00e92080();
         DestroyBucketTable();
@@ -2786,7 +2786,7 @@ void __cdecl FUN_00e94290()
         {
             next = reinterpret_cast<FUN_00e98640_Class*>(
                 reinterpret_cast<int*>(node)[0x3c / 4]);
-            node->FUN_00e98640();
+            node->NiVBBlock_Destructor();
             operator delete(node, 0x44);
             node = next;
         } while (node);

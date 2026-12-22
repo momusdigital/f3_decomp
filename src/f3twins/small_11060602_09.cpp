@@ -38,7 +38,8 @@ extern V4_00afc410 DAT_01170080;
 struct S_00afc410 { char pad[0xf0]; float f0, f4, f8, fc; };
 // pdb: ShadowLightShader::SetupGeometryConstants_LODTexParams | ShadowLightShader.obj | fnv360_0822_retail, call_gap_sim, low, conflict (bridge: ShadowLightShader::UpdatePipelineZOnlyTexEffect)
 // pdb params: pprop
-void __stdcall FUN_00afc410(S_00afc410* p)
+// name: medium confidence, the symbol link and a separate reading agree
+void __stdcall ShadowLightShader_SetupGeometryConstants_LODTexParams(S_00afc410* p)
 {
     if (DAT_01174a00->v) {
         V4_00afc410 t;

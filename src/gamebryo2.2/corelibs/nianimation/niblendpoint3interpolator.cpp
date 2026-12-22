@@ -56,24 +56,25 @@ GlobalObjectO2_00a7b610* __cdecl NiSkinInstance_GetRTTI()
 
 struct FUN_00a55ec0_shell : public NiBlendPoint3Interpolator
 {
-    bool FUN_00a55ec0(NiObject*);
+    bool NiBlendPoint3Interpolator_IsEqual(NiObject*);
 };
 
 struct FUN_00a36fd0_tgt
 {
-    bool FUN_00a36fd0(NiObject*);
+    bool NiBlendInterpolator_IsEqual(NiObject*);
 };
 struct Call_439090_tgt
 {
     bool _Call_439090(const void*);
 };
 
-// Calls FUN_00a36fd0 on pkObject; if that succeeds, calls _Call_439090 on pkObject+0x30 and returns its negation.
+// Calls NiBlendInterpolator_IsEqual on pkObject; if that succeeds, calls _Call_439090 on pkObject+0x30 and returns its negation.
 // @fnv 0x00a55ec0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendPoint3Interpolator::IsEqual | NiBlendPoint3Interpolator.obj | tesv_win, caller_sim, low
-bool FUN_00a55ec0_shell::FUN_00a55ec0(NiObject* pkObject)
+bool FUN_00a55ec0_shell::NiBlendPoint3Interpolator_IsEqual(NiObject* pkObject)
 {
-    bool r = ((FUN_00a36fd0_tgt*)this)->FUN_00a36fd0(pkObject);
+    bool r = ((FUN_00a36fd0_tgt*)this)->NiBlendInterpolator_IsEqual(pkObject);
     if (!r)
         return r;
     r = ((Call_439090_tgt*)&m_kPoint3Value)->_Call_439090(&((NiBlendPoint3Interpolator*)pkObject)->m_kPoint3Value);
@@ -93,14 +94,14 @@ struct GlobalObjectO2_00a7b610
     void* p;
 };
 extern GlobalObjectO2_00a7b610 g_011f406c;
-char* FUN_00a7d330(GlobalObjectO2_00a7b610);
+char* NiGetViewerString_2(GlobalObjectO2_00a7b610);
 struct ViewerBase
 {
-    void FUN_00a38080(void*);
+    void NiBlendInterpolator_GetViewerStrings(void*);
 };
 struct ViewerPoint3
 {
-    char* FUN_00a59af0(const char*);
+    char* NiPoint3_GetViewerString(const char*);
 };
 struct ArrSizeHelper
 {
@@ -121,15 +122,15 @@ typedef NiTArray<ActorCombatGroup*, NiTMallocInterface<ActorCombatGroup*> > StrA
 // pdb params: pkStrings
 void FUN_00a55ef0_shell::AppendPoint3Value(void* pkStrings)
 {
-    ((ViewerBase*)this)->FUN_00a38080(pkStrings);
+    ((ViewerBase*)this)->NiBlendInterpolator_GetViewerStrings(pkStrings);
     StrArray* arr = (StrArray*)pkStrings;
     StrArrView* pArrayView = (StrArrView*)pkStrings;
-    ActorCombatGroup* pElement = (ActorCombatGroup*)FUN_00a7d330(g_011f406c);
+    ActorCombatGroup* pElement = (ActorCombatGroup*)NiGetViewerString_2(g_011f406c);
     unsigned int i = pArrayView->count;
     if (i >= pArrayView->maxSize)
         ((ArrSizeHelper*)arr)->SetSize(pArrayView->growBy + i);
     ((ArrSizeHelper*)arr)->SetAt(i, pElement);
-    pElement = (ActorCombatGroup*)((ViewerPoint3*)&m_kPoint3Value)->FUN_00a59af0("m_kPoint3Value");
+    pElement = (ActorCombatGroup*)((ViewerPoint3*)&m_kPoint3Value)->NiPoint3_GetViewerString("m_kPoint3Value");
     i = pArrayView->count;
     if (i >= pArrayView->maxSize)
         ((ArrSizeHelper*)arr)->SetSize(pArrayView->growBy + i);
@@ -139,9 +140,10 @@ void FUN_00a55ef0_shell::AppendPoint3Value(void* pkStrings)
 
 // Calls the virtual function at vtable offset 0xb0 on p and returns its bool result.
 // @fnv 0x00a55a60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendPoint3Interpolator::InterpolatorIsCorrectType | NiBlendPoint3Interpolator.obj | fnv360_0721_retail, objrun_open, low
 // pdb params: pkInterpolator
-bool __stdcall FUN_00a55a60(NiBlendPoint3Interpolator* p)
+bool __stdcall NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiBlendPoint3Interpolator* p)
 {
     return reinterpret_cast<bool(__thiscall*)(NiObject*)>(*reinterpret_cast<const unsigned int*>(
         reinterpret_cast<const unsigned char*>(*reinterpret_cast<const unsigned int*>(p)) + 0xb0))(p);
@@ -157,8 +159,9 @@ extern int _DAT_011a9424;
 extern int _DAT_011a9428;
 extern int _DAT_011a942c;
 // @fnv 0x00a55a80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendPoint3Interpolator::CreateObject | NiBlendPoint3Interpolator.obj | fnv360_1110_retail, objopen_prop, low
-void* FUN_00a55a80()
+void* NiBlendPoint3Interpolator_CreateObject()
 {
     void* p = BSFadeNode::operator new(64);
     if (p)
@@ -177,7 +180,7 @@ void* FUN_00a55a80()
 
 struct FUN_00a37ec0_tgt
 {
-    void FUN_00a37ec0(NiStream&);
+    void TESForm_SaveGame(NiStream&);
 };
 struct NiColorSaveHelper
 {
@@ -185,14 +188,14 @@ struct NiColorSaveHelper
 };
 struct FUN_00a37ec0_shell : public NiBlendPoint3Interpolator
 {
-    void FUN_00a55ad0(NiStream& stream);
+    void TESLevItem_SaveGame(NiStream& stream);
 };
 // @fnv 0x00a55ad0
 // pdb: TESLevItem::SaveGame | TESLevItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void FUN_00a37ec0_shell::FUN_00a55ad0(NiStream& stream)
+void FUN_00a37ec0_shell::TESLevItem_SaveGame(NiStream& stream)
 {
-    ((FUN_00a37ec0_tgt*)this)->FUN_00a37ec0(stream);
+    ((FUN_00a37ec0_tgt*)this)->TESForm_SaveGame(stream);
     ((NiColorSaveHelper*)&m_kPoint3Value)->SaveBinary(stream);
 }
 
@@ -216,7 +219,7 @@ void* Cls_00a55b00::DestroyIfFlagged(unsigned int auiFlags)
 struct CloningProcess;
 struct CloneOwner
 {
-    void FUN_00a37510(void*, void*);
+    void NiBlendInterpolator_CopyMembers(void*, void*);
 };
 struct FUN_00a55b20_shell : public NiBlendPoint3Interpolator
 {
@@ -241,7 +244,7 @@ void* FUN_00a55b20_shell::NiBlendPoint3Interpolator_CreateClone(CloningProcess* 
     {
         pkObject = 0;
     }
-    reinterpret_cast<CloneOwner*>(this)->FUN_00a37510(pkObject, kCloning);
+    reinterpret_cast<CloneOwner*>(this)->NiBlendInterpolator_CopyMembers(pkObject, kCloning);
     *reinterpret_cast<int*>(&pkObject->m_kPoint3Value.x) = *reinterpret_cast<int*>(&m_kPoint3Value.x);
     *reinterpret_cast<int*>(&pkObject->m_kPoint3Value.y) = *reinterpret_cast<int*>(&m_kPoint3Value.y);
     *reinterpret_cast<int*>(&pkObject->m_kPoint3Value.z) = *reinterpret_cast<int*>(&m_kPoint3Value.z);
@@ -289,7 +292,7 @@ FUN_00a55a10::FUN_00a55a10(void* apArg, float f, void* c)
 
 struct FUN_00a37980_tgt
 {
-    void FUN_00a37980(NiObjectNET* p);
+    void NiBlendInterpolator_LoadBinary(NiObjectNET* p);
 };
 struct FUN_00a59be0_tgt
 {
@@ -297,14 +300,15 @@ struct FUN_00a59be0_tgt
 };
 struct FUN_00a55e60_cls : public NiBlendPoint3Interpolator
 {
-    void FUN_00a55e60(NiObjectNET* p);
+    void NiBlendPoint3Interpolator_LoadBinary(NiObjectNET* p);
 };
 // @fnv 0x00a55e60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendPoint3Interpolator::LoadBinary | NiBlendPoint3Interpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_00a55e60_cls::FUN_00a55e60(NiObjectNET* apObject)
+void FUN_00a55e60_cls::NiBlendPoint3Interpolator_LoadBinary(NiObjectNET* apObject)
 {
-    ((FUN_00a37980_tgt*)this)->FUN_00a37980(apObject);
+    ((FUN_00a37980_tgt*)this)->NiBlendInterpolator_LoadBinary(apObject);
     NiPoint3* pt = &m_kPoint3Value;
     ((FUN_00a59be0_tgt*)pt)->FUN_00a59be0(apObject);
     if (pt->x != DAT_011a9424.x || pt->y != DAT_011a9424.y || pt->z != DAT_011a9424.z)
@@ -343,13 +347,13 @@ struct BlendPointShell : NiBlendPoint3Interpolator
             time = item.m_fLastEvaluationTime;
         return time != DAT_0109696c;
     }
-    bool FUN_00a55c30(float time, NiObjectNET* target, NiPoint3& value);
+    bool NiBlendPoint3Interpolator_BlendValues(float time, NiObjectNET* target, NiPoint3& value);
 };
 // Blends successful controller values using normalized weights, adjusts for skipped weights, and writes the result to value.
 // @fnv 0x00a55c30
 // pdb: NiBlendPoint3Interpolator::BlendValues | NiBlendPoint3Interpolator.obj | fnv360_0721_retail, objrun, medium
 // pdb params: fTime, pkInterpTarget, kValue
-bool BlendPointShell::FUN_00a55c30(float time, NiObjectNET* target, NiPoint3& value)
+bool BlendPointShell::NiBlendPoint3Interpolator_BlendValues(float time, NiObjectNET* target, NiPoint3& value)
 {
     float weight = 1.0f;
     m_bValidValue = false;

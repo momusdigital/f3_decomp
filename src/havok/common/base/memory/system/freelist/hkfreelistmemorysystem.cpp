@@ -6,7 +6,7 @@ struct FUN_00cd06a0
     void* m_p00;
     FUN_00cd06a0();
     void FUN_00d2c7a0();
-    void FUN_00cbf1a0();
+    void TESAIForm_InitializeDataComponent();
 };
 
 // @f3 0x00450e30
@@ -25,7 +25,7 @@ FUN_00cd06a0::FUN_00cd06a0()
     m_p00 = &DAT_00dbc94c;
     RWL* rw = reinterpret_cast<RWL*>((char*)this + 0x18);
     rw->FUN_0059acd0();
-    FUN_00cbf1a0();
+    TESAIForm_InitializeDataComponent();
 }
 
 

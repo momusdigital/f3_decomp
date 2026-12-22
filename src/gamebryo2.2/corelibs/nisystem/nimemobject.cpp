@@ -22,7 +22,7 @@ struct _NiAllocatorDummy
 // pdb params: pvMem, stElementSize
 __pragma(optimize("gsty", on))
 // @fnv 0x00aa1490
-    void __cdecl FUN_00aa1490(void* apMemory, unsigned int stElementSize)
+    void __cdecl NiMemObject_OperatorDeleteArray(void* apMemory, unsigned int stElementSize)
 {
     if (apMemory != 0)
     {

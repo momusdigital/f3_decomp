@@ -92,7 +92,7 @@ class NiPalette : public NiMemObject
     NiPalette *m_pkPrev, *m_pkNext;
     NiPalette(const NiPalette&) throw();
     NiPalette(bool, unsigned, const PaletteColorEntry*) throw();
-    void FUN_00a8b190(const NiPalette&);
+    void NiPalette_OperatorAssign(const NiPalette&);
     unsigned GetEntries(PaletteColorEntry*& entries) const throw()
     {
         entries = m_pColorEntries;
@@ -144,7 +144,7 @@ class NiPixelData : public NiMemObject
     unsigned m_uiMipmapLevels, m_uiPixelStride, m_uiRevID, m_uiFaces;
     bool m_bOwnsPixelData;
     NiPixelData(unsigned, unsigned, const NiPixelFormat&, unsigned, unsigned) throw();
-    void FUN_00a76a60(NiPalette*);
+    void NiPointer_OperatorAssign_7(NiPalette*);
     NiPalette* GetPalette() const throw()
     {
         return m_spPalette;
@@ -211,7 +211,7 @@ typedef void(__cdecl* PixelConvertFunc)(unsigned, unsigned, unsigned, unsigned c
 void __cdecl FUN_00a76d70(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
-void __cdecl FUN_00a76e90(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
+void __cdecl VampirismEffect_CopyData(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
 void __cdecl ConvertPixelsTo16Bit(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
@@ -268,7 +268,7 @@ void __cdecl Convert4BitPalettedTo24Bit(unsigned, unsigned, unsigned, unsigned c
 void __cdecl ExpandPalettedImage(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                                  const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                                  const NiDevImageConverter::PixelFormatBitLayout&);
-void __cdecl FUN_00a79310(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
+void __cdecl NiDevImageConverter_ConvertPALA4To32(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
 void __cdecl ConvertPaletteTo16Bit(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
@@ -286,11 +286,11 @@ void __cdecl FUN_00a79e20(unsigned, unsigned, unsigned, unsigned char*, const Ni
 void __cdecl ConvertPalettizedToFormat(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                                        const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                                        const NiDevImageConverter::PixelFormatBitLayout&);
-void __cdecl FUN_00a7a160(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
+void __cdecl NiDevImageConverter_ConvertRGB24To24(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
 void __cdecl FUN_00a7a1f0(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*,
                           const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*,
                           const NiDevImageConverter::PixelFormatBitLayout&);
-bool __cdecl FUN_00a77920(unsigned) throw();
+bool __cdecl NiIsPowerOf2(unsigned) throw();
 #endif

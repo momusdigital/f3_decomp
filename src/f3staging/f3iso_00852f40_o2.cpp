@@ -18,61 +18,61 @@ struct StrArr
     unsigned short m_usReserved;
     unsigned short m_usGrowBy;
 
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 struct Obj
 {
-    void FUN_00846510(StrArr*);
+    void NiTriShapeData_GetViewerStrings(StrArr*);
 };
 char* __cdecl FUN_00847b50(void*);
-char* __cdecl FUN_00847ce0(char const*, unsigned short);
-char* __cdecl FUN_00847e20(char const*, void*);
+char* __cdecl NiGetViewerString_7(char const*, unsigned short);
+char* __cdecl NiGetViewerString_11(char const*, void*);
 
 struct ScreenElementsData : Obj {
     unsigned char geometry[0x58];
     void* m_akPolygon;
     void* m_ausPIndexer;
     unsigned short m_usMaxPQuantity, m_usPGrowBy, m_usPQuantity, m_usMaxVQuantity, m_usVGrowBy, m_usMaxIQuantity, m_usIGrowBy;
-    void FUN_00852f40(void* pkStrings);
+    void NiScreenElementsData_GetViewerStrings(void* pkStrings);
 };
 namespace anon_00852f40 {} using namespace anon_00852f40; namespace anon_00852f40 {
 inline void AddViewerString(StrArr* strings, char* value)
 {
     unsigned int index = strings->m_usSize;
     if (index >= strings->m_usCapacity)
-        strings->FUN_00555790(index + strings->m_usGrowBy);
-    strings->FUN_005b3880(index, value);
+        strings->NiTArray_SetSize(index + strings->m_usGrowBy);
+    strings->NiTArray_SetAt_4(index, value);
 }
 }
 
 // pdb: NiScreenElementsData::GetViewerStrings | NiScreenElementsData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void ScreenElementsData::FUN_00852f40(void* pkStrings)
+void ScreenElementsData::NiScreenElementsData_GetViewerStrings(void* pkStrings)
 {
     StrArr* strings = static_cast<StrArr*>(pkStrings);
 
-    FUN_00846510(strings);
+    NiTriShapeData_GetViewerStrings(strings);
 
     AddViewerString(strings, FUN_00847b50(DAT_0109053c));
 
-    AddViewerString(strings, FUN_00847e20("m_akPolygon", this->m_akPolygon));
+    AddViewerString(strings, NiGetViewerString_11("m_akPolygon", this->m_akPolygon));
 
-    AddViewerString(strings, FUN_00847e20("m_ausPIndexer", this->m_ausPIndexer));
+    AddViewerString(strings, NiGetViewerString_11("m_ausPIndexer", this->m_ausPIndexer));
 
-    AddViewerString(strings, FUN_00847ce0("m_usMaxPQuantity", this->m_usMaxPQuantity));
+    AddViewerString(strings, NiGetViewerString_7("m_usMaxPQuantity", this->m_usMaxPQuantity));
 
-    AddViewerString(strings, FUN_00847ce0("m_usPGrowBy", this->m_usPGrowBy));
+    AddViewerString(strings, NiGetViewerString_7("m_usPGrowBy", this->m_usPGrowBy));
 
-    AddViewerString(strings, FUN_00847ce0("m_usPQuantity", this->m_usPQuantity));
+    AddViewerString(strings, NiGetViewerString_7("m_usPQuantity", this->m_usPQuantity));
 
-    AddViewerString(strings, FUN_00847ce0("m_usMaxVQuantity", this->m_usMaxVQuantity));
+    AddViewerString(strings, NiGetViewerString_7("m_usMaxVQuantity", this->m_usMaxVQuantity));
 
-    AddViewerString(strings, FUN_00847ce0("m_usVGrowBy", this->m_usVGrowBy));
+    AddViewerString(strings, NiGetViewerString_7("m_usVGrowBy", this->m_usVGrowBy));
 
-    AddViewerString(strings, FUN_00847ce0("m_usMaxIQuantity", this->m_usMaxIQuantity));
+    AddViewerString(strings, NiGetViewerString_7("m_usMaxIQuantity", this->m_usMaxIQuantity));
 
-    AddViewerString(strings, FUN_00847ce0("m_usIGrowBy", this->m_usIGrowBy));
+    AddViewerString(strings, NiGetViewerString_7("m_usIGrowBy", this->m_usIGrowBy));
 }
 
 }

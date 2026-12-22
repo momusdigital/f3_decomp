@@ -12,7 +12,7 @@ struct NiPoint3
 };
 struct NiPoint3InterpolatorStandIn
 {
-    NiPoint3InterpolatorStandIn* FUN_00a49650(NiPoint3 v);
+    NiPoint3InterpolatorStandIn* NiPoint3Interpolator_Destructor(NiPoint3 v);
 };
 typedef void(__thiscall* GetPoint3Fn)(void*, NiPoint3*);
 
@@ -25,7 +25,7 @@ void* __fastcall NiPoint3InterpController_CreatePoseInterpolator(void* self, int
     void* pMemory = BSFadeNode::operator new(0x20);
     NiPoint3InterpolatorStandIn* pInterpolator = (NiPoint3InterpolatorStandIn*)pMemory;
     if (pInterpolator)
-        return pInterpolator->FUN_00a49650(kValue);
+        return pInterpolator->NiPoint3Interpolator_Destructor(kValue);
     return 0;
 }
 
@@ -38,7 +38,7 @@ struct NiPoint3
 };
 struct NiPoint3InterpolatorStandIn
 {
-    void FUN_00a494b0(NiPoint3 v);
+    void NiPoint3Interpolator_SetPoseValue(NiPoint3 v);
 };
 typedef void(__thiscall* GetPoint3Fn)(void*, NiPoint3*);
 
@@ -60,7 +60,7 @@ extern unsigned int DAT_011f404c;
 
 // @fnv 0x00a532c0
 // pdb: NiTask::GetRTTI | BSTECreateTask.obj | fnv360_0822_retail, vtable, medium
-unsigned int* __cdecl FUN_00a532c0()
+unsigned int* __cdecl NiTask_GetRTTI()
 {
     return &DAT_011f404c;
 }

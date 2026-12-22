@@ -6,10 +6,10 @@
 
 // @f3 0x00675030
 int __cdecl FUN_00403230(char*, unsigned int, const char*, ...);
-void __cdecl FUN_00478d70(const char*, char*, unsigned int);
-bool __cdecl FUN_00477b00();
+void __cdecl SwapPlatformLanguageTexturePath(const char*, char*, unsigned int);
+bool __cdecl Interface_Has360Controller();
 int __cdecl FUN_00c007fc(char*, unsigned int, const char*);
-struct Loader { void FUN_004353f0(const char*, int*, int, int); };
+struct Loader { void TES_CreateTextureImage(const char*, int*, int, int); };
 extern Loader* DAT_0107a0d8;
 struct Terminal {
 int unk000;
@@ -109,36 +109,36 @@ int unk174;
 int unk178;
 int unk17c;
 int textures[25];
-void FUN_00675030();
+void SPECIALBookMenu_LoadButtonAndTextImages();
 };
 // pdb: SPECIALBookMenu::LoadButtonAndTextImages | SPECIALBookMenu.obj | fnv360_0822_retail, ustr, medium
-void Terminal::FUN_00675030() {
+void Terminal::SPECIALBookMenu_LoadButtonAndTextImages() {
 char platform[5];
 char resolved[260];
 char formatted[260];
-for(int i=0;i<11;++i) { FUN_00403230(formatted,260,"%s%s%i.dds","Textures\\Terminals\\","BBNumber",i); FUN_00478d70(formatted,resolved,260); DAT_0107a0d8->FUN_004353f0(resolved,&textures[i],0,0); }
-for(int j=1;j<5;++j) { FUN_00403230(formatted,260,"%s%s%i.dds","Textures\\Terminals\\ENGLISH\\","BBMessage0",j); FUN_00478d70(formatted,resolved,260); DAT_0107a0d8->FUN_004353f0(resolved,&textures[10+j],0,0); }
-if(FUN_00477b00()) FUN_00c007fc(platform,5,"XBOX"); else FUN_00c007fc(platform,5,"PC");
+for(int i=0;i<11;++i) { FUN_00403230(formatted,260,"%s%s%i.dds","Textures\\Terminals\\","BBNumber",i); SwapPlatformLanguageTexturePath(formatted,resolved,260); DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[i],0,0); }
+for(int j=1;j<5;++j) { FUN_00403230(formatted,260,"%s%s%i.dds","Textures\\Terminals\\ENGLISH\\","BBMessage0",j); SwapPlatformLanguageTexturePath(formatted,resolved,260); DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[10+j],0,0); }
+if(Interface_Has360Controller()) FUN_00c007fc(platform,5,"XBOX"); else FUN_00c007fc(platform,5,"PC");
 FUN_00403230(resolved,260,"%s\\%s\\%s.dds","Textures\\Terminals\\",platform,"BBRTOff");
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[16],0,0);
-FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBRTOn"); FUN_00478d70(formatted,resolved,260);
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[15],0,0);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[16],0,0);
+FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBRTOn"); SwapPlatformLanguageTexturePath(formatted,resolved,260);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[15],0,0);
 FUN_00403230(resolved,260,"%s\\%s\\%s.dds","Textures\\Terminals\\",platform,"BBLTOff");
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[17],0,0);
-FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBLTOn"); FUN_00478d70(formatted,resolved,260);
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[18],0,0);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[17],0,0);
+FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBLTOn"); SwapPlatformLanguageTexturePath(formatted,resolved,260);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[18],0,0);
 FUN_00403230(resolved,260,"%s\\%s\\%s.dds","Textures\\Terminals\\",platform,"BBXOff");
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[19],0,0);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[19],0,0);
 FUN_00403230(resolved,260,"%s\\%s\\%s.dds","Textures\\Terminals\\",platform,"BBXOn");
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[20],0,0);
-FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBDecreaseOff"); FUN_00478d70(formatted,resolved,260);
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[21],0,0);
-FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBDecreaseOn"); FUN_00478d70(formatted,resolved,260);
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[22],0,0);
-FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBIncreaseOff"); FUN_00478d70(formatted,resolved,260);
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[23],0,0);
-FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBIncreaseOn"); FUN_00478d70(formatted,resolved,260);
-DAT_0107a0d8->FUN_004353f0(resolved,&textures[24],0,0);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[20],0,0);
+FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBDecreaseOff"); SwapPlatformLanguageTexturePath(formatted,resolved,260);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[21],0,0);
+FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBDecreaseOn"); SwapPlatformLanguageTexturePath(formatted,resolved,260);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[22],0,0);
+FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBIncreaseOff"); SwapPlatformLanguageTexturePath(formatted,resolved,260);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[23],0,0);
+FUN_00403230(formatted,260,"%s%s.dds","Textures\\Terminals\\","BBIncreaseOn"); SwapPlatformLanguageTexturePath(formatted,resolved,260);
+DAT_0107a0d8->TES_CreateTextureImage(resolved,&textures[24],0,0);
 }
 
 // @f3 0x0067d3b0
@@ -167,7 +167,7 @@ class StartMenu
         void (__cdecl* onChange)(UserOption* option);  // 2c
     };
 
-    void FUN_0067c780(UserOption* option, int arg);
+    void StartMenu_DisplayOption(UserOption* option, int arg);
 
     int unk000;
     int unk004;
@@ -280,12 +280,12 @@ extern StartMenu* DAT_010770ac;
 
 // pdb: StartMenu::ResetToDefaults | StartMenu.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apTile, apOption
-void __cdecl FUN_0067d3b0(int arg, StartMenu::Option* option)
+void __cdecl StartMenu_ResetToDefaults(int arg, StartMenu::Option* option)
 {
     StartMenu::UserOption* user = dynamic_cast<StartMenu::UserOption*>(option);
     if (user && user->currentValue != user->pendingValue) {
         user->currentValue = user->pendingValue;
-        DAT_010770ac->FUN_0067c780(user, arg);
+        DAT_010770ac->StartMenu_DisplayOption(user, arg);
         if (user->onChange) {
             user->onChange(user);
             DAT_010770ac->flags1a0 |= 2;
@@ -301,7 +301,7 @@ public:
 };
 class ResetTile {
 public:
-    void FUN_00bed770(unsigned int property);
+    void Tile_RemoveFadeControl(unsigned int property);
     void FUN_00bee190(unsigned int property, float value, int update);
 };
 class ResetMenu {
@@ -336,17 +336,17 @@ void FUN_00671bd0() {
     DAT_01076ee8->panel5C.Reset();
     DAT_01076eec = 0;
     DAT_01076ee8->SetMode(14, 0);
-    DAT_01076ee8->tile48->FUN_00bed770(0xfa9);
+    DAT_01076ee8->tile48->Tile_RemoveFadeControl(0xfa9);
     DAT_01076ee8->tile48->FUN_00bee190(0xfa3, 0.0f, 1);
 }
 
 // @f3 0x00668e40
-// Proposed name (inferred, medium confidence): std::string::substr
+// name: inferred, medium confidence: std::string::substr
 #include <string>
 struct String367 : std::string {
-    std::string FUN_00668e40(unsigned int offset, unsigned int count) const;
+    std::string std_string_substr(unsigned int offset, unsigned int count) const;
 };
-std::string String367::FUN_00668e40(unsigned int offset, unsigned int count) const {
+std::string String367::std_string_substr(unsigned int offset, unsigned int count) const {
     return std::string(*this, offset, count);
 }
 
@@ -373,7 +373,7 @@ extern unsigned int DAT_00f6b1a8;
 extern unsigned int DAT_01076cf0;
 
 // pdb: MessageMenu::ClearMessageQueue | MessageMenu.obj | fnv360_0822_retail, call_gap, medium
-void FUN_006686f0()
+void MessageMenu_ClearMessageQueue()
 {
     for (unsigned int i = 0; i < DAT_00f6b1a4; ++i) {
         Item_006686f0* item = DAT_00f6b1a0[i];
@@ -396,14 +396,14 @@ extern int DAT_00e03f9c;
 extern int DAT_00e04758;
 namespace f3m_00661490 {
 struct Obj {
-    double FUN_00becf40(int id);
-    bool FUN_00becf80(int id);
+    double Tile_GetFloat(int id);
+    bool Tile_IsTrue(int id);
 };
 struct Item { Obj* obj; };
 struct Node { Item* item; Node* next; };
 int __cdecl FUN_00bea9e0(int*);
-int __cdecl FUN_00becd70(int*, int);
-float __cdecl FUN_0047ca30(float, float);
+int __cdecl Tile_AddUserTrait(int*, int);
+float __cdecl BSRoundToNearest(float, float);
 int __cdecl FUN_00c00690(float);
 
 struct FUN_00661490_cls {
@@ -419,13 +419,13 @@ struct FUN_00661490_cls {
     virtual void v3();
     virtual void v4();
     virtual Obj* v5(int, int);
-    bool FUN_006613f0();
-    Obj* FUN_00661490(int code);
+    bool ListBox_IsEnabled_12();
+    Obj* ListBox_GetHighlightTarget_12(int code);
 };
 
 // pdb: ListBox<TESObjectREFR *>::GetHighlightTarget | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-Obj* FUN_00661490_cls::FUN_00661490(int code)
+Obj* FUN_00661490_cls::ListBox_GetHighlightTarget_12(int code)
 {
     Obj* found = 0;
     int v = 0;
@@ -434,26 +434,26 @@ Obj* FUN_00661490_cls::FUN_00661490(int code)
     case 1: v = -1; break;
     case 15:
         if (unk0c) {
-            double num = -unk0c->FUN_00becf40(0xfb0);
-            v = (int)FUN_0047ca30((float)(num / unk0c->FUN_00becf40(FUN_00bea9e0(&DAT_00e03f9c))), 1.0f);
+            double num = -unk0c->Tile_GetFloat(0xfb0);
+            v = (int)BSRoundToNearest((float)(num / unk0c->Tile_GetFloat(FUN_00bea9e0(&DAT_00e03f9c))), 1.0f);
         } else {
             v = 0;
         }
         break;
     case 16:
         if (unk0c) {
-            double num = unk0c->FUN_00becf40(0xfb0);
-            v = (int)FUN_0047ca30((float)(num / unk0c->FUN_00becf40(FUN_00bea9e0(&DAT_00e03f9c))), 1.0f);
+            double num = unk0c->Tile_GetFloat(0xfb0);
+            v = (int)BSRoundToNearest((float)(num / unk0c->Tile_GetFloat(FUN_00bea9e0(&DAT_00e03f9c))), 1.0f);
         } else {
             v = 0;
         }
         break;
     }
-    if (FUN_006613f0() && v != 0 && unk1c != 0) {
+    if (ListBox_IsEnabled_12() && v != 0 && unk1c != 0) {
         int last = unk1c - 1;
         int cur;
         if (unk10) {
-            cur = (int)unk10->FUN_00becf40(0xfac) + v;
+            cur = (int)unk10->Tile_GetFloat(0xfac) + v;
             if (cur < 0) cur = 0;
             else if (cur > last) cur = last;
         } else {
@@ -465,13 +465,13 @@ Obj* FUN_00661490_cls::FUN_00661490(int code)
         n = &list;
     scan:
         if (n && n->item) {
-            if (n->item->obj->FUN_00becf40(0xfac) == cur)
+            if (n->item->obj->Tile_GetFloat(0xfac) == cur)
                 found = n->item->obj;
             n = n->next;
             if (!found) goto scan;
         } else if (!found) goto end;
     check:
-        if (found->FUN_00becf80(FUN_00becd70(&DAT_00e04758, -1))) goto end;
+        if (found->Tile_IsTrue(Tile_AddUserTrait(&DAT_00e04758, -1))) goto end;
         found = 0;
         if (v > 0) {
             cur++;
@@ -482,7 +482,7 @@ Obj* FUN_00661490_cls::FUN_00661490(int code)
             if (cur >= 0) goto top;
             i = 1;
             for (;;) {
-                if (found && found->FUN_00becf80(FUN_00becd70(&DAT_00e04758, -1))) goto end;
+                if (found && found->Tile_IsTrue(Tile_AddUserTrait(&DAT_00e04758, -1))) goto end;
                 if (i > last) goto end;
                 found = v5(i, 0);
                 i++;
@@ -492,7 +492,7 @@ Obj* FUN_00661490_cls::FUN_00661490(int code)
     desc:
         i = last - 1;
         for (;;) {
-            if (found && found->FUN_00becf80(FUN_00becd70(&DAT_00e04758, -1))) goto end;
+            if (found && found->Tile_IsTrue(Tile_AddUserTrait(&DAT_00e04758, -1))) goto end;
             if (i < 0) goto end;
             found = v5(i, 0);
             i--;
@@ -778,7 +778,7 @@ char FUN_0067ff10_cls::FUN_0067ff10()
 // @f3 0x0066b050
 namespace f3m_0066b050 {
 struct ControlValueReader {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
 };
 
 struct ControlValues {
@@ -791,8 +791,8 @@ struct ControlValues {
 // pdb params: abEnabled
 void ControlValues::FUN_0066b050(ControlValues* other)
 {
-    previousValue = (unsigned int)other->control->FUN_00becf40(0x1004);
-    other->currentValue = (unsigned int)control->FUN_00becf40(0x1004);
+    previousValue = (unsigned int)other->control->Tile_GetFloat(0x1004);
+    other->currentValue = (unsigned int)control->Tile_GetFloat(0x1004);
 }
 }   // namespace f3m_0066b050
 
@@ -804,10 +804,10 @@ struct MenuControl { Callback update; Callback activate; int unk08; int unk0c; i
  void Update() { update(this); }
  void Activate() { activate(this); }
 };
-struct PoolAllocator { void* FUN_0086b930(unsigned); };
+struct PoolAllocator { void* MemoryManager_Allocate(unsigned); };
 extern PoolAllocator DAT_01090a78;
 struct PoolObject {
- static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
+ static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
  static void operator delete(void*);
 };
 struct FUN_00675c10 : MenuControl, PoolObject {
@@ -849,7 +849,7 @@ struct Vector3 {
 };
 struct Matrix3 {
  float xx,xy,xz,yx,yy,yz,zx,zy,zz;
- void FUN_00409b20(float,float,float,float);
+ void NiMatrix3_MakeRotation(float,float,float,float);
 };
 struct UpdatePacket {
  float time; bool a,b,c,d,e;
@@ -877,7 +877,7 @@ int unk3c;
 int unk40;
 int unk44;
  float unk48;
- bool FUN_008aecd0(char,bool,float,float,Sequence*,Sequence*);
+ bool NiControllerSequence_Activate(char,bool,float,float,Sequence*,Sequence*);
 };
 struct SequenceMap { bool FUN_00bea7b0(const char*,Sequence*&); };
 struct FixedName;
@@ -967,7 +967,7 @@ int unk30;
  float Radius() { return (material?material:&DAT_0108edc8)->radius; }
  void SetScale(float s) { scale=fabs(s); }
  void SetPosition(const Vector3& v) { position=v; }
- void Rotate(float a,float x,float y,float z) { rotation.FUN_00409b20(a,x,y,z); }
+ void Rotate(float a,float x,float y,float z) { rotation.NiMatrix3_MakeRotation(a,x,y,z); }
 };
 void* __cdecl FUN_0089eb90(unsigned);
 struct FUN_00847f00 : SceneObject {
@@ -1065,24 +1065,24 @@ virtual void vfd0();
 virtual void vfd4();
 virtual void vfd8();
  virtual void Attach(SceneObject*,bool);
- SceneObject* FUN_00ae32a0(SceneObject*);
- void FUN_00ae3160(SceneObject*,bool);
+ SceneObject* ShadowSceneNode_AddAllLightsFromNode_Recurse(SceneObject*);
+ void ShadowSceneNode_AddLight(SceneObject*,bool);
 };
 extern SceneRoot* DAT_0116efbc;
-struct SceneLoader { SceneObject* FUN_00429eb0(const char*,int,int,int,int,int); };
+struct SceneLoader { SceneObject* ModelLoader_LoadFile(const char*,int,int,int,int,int); };
 extern SceneLoader* DAT_0106ca70;
-void __cdecl FUN_00479030(SceneObject*);
-void __cdecl FUN_00837ec0(SceneObject*);
+void __cdecl SwapPlatformLanguageTextures(SceneObject*);
+void __cdecl NiTimeController_StartAnimations_2(SceneObject*);
 extern float DAT_01090bac;
 extern const float DAT_00e07fbc = -60.0f;
 extern const float DAT_00dbaf98 = 0.85f;
-char* __cdecl FUN_008242a0(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 extern char* DAT_0109b220;
 extern int (__stdcall *DAT_00fdf1c4)(void*);
 struct StringHeader { int references; int length; };
 struct FixedName {
  char* text;
- FixedName(const char* s):text(FUN_008242a0(s)){}
+ FixedName(const char* s):text(NiGlobalStringTable_AddString(s)){}
  ~FixedName() { if(text!=DAT_0109b220) { StringHeader* header=reinterpret_cast<StringHeader*>(text)-1; DAT_00fdf1c4(header); } }
  operator const char*() const { return text; }
 };
@@ -1113,19 +1113,19 @@ int unk54;
 int unk58;
  SceneObject* scene;
  ControlGroup groups[9];
- void FUN_00676b70();
- void FUN_00675030();
+ void SPECIALBookMenu_InitBook();
+ void SPECIALBookMenu_LoadButtonAndTextImages();
  void Advance(float d) { time=d+time; }
 };
 extern TerminalState* DAT_01077040;
 
-void __cdecl FUN_00675d90(MenuControl*);
+void __cdecl SPECIALBookMenu_RefreshActorValue(MenuControl*);
 void __cdecl FUN_00675de0(MenuControl*);
 void __cdecl FUN_00675e50(MenuControl*);
-void __cdecl FUN_00675f10(MenuControl*);
-void __cdecl FUN_00675f80(MenuControl*);
-void __cdecl FUN_00676010(MenuControl*);
-void __cdecl FUN_00676040(MenuControl*);
+void __cdecl SPECIALBookMenu_RefreshLeftAVButton(MenuControl*);
+void __cdecl SPECIALBookMenu_RefreshRightAVButton(MenuControl*);
+void __cdecl SPECIALBookMenu_RefreshNextPageButton(MenuControl*);
+void __cdecl SPECIALBookMenu_RefreshPreviousPageButton(MenuControl*);
 void __cdecl FUN_00676070(MenuControl*);
 void __cdecl FUN_00676360(MenuControl*);
 void __cdecl FUN_00676880(MenuControl*);
@@ -1218,7 +1218,7 @@ extern const char DAT_00e07fa8[];
 extern const char DAT_00e07878[];
 extern const char DAT_00de2fa4[];
 // pdb: SPECIALBookMenu::InitBook | SPECIALBookMenu.obj | fnv360_0822_retail, ustr, medium
-void TerminalState::FUN_00676b70() {
+void TerminalState::SPECIALBookMenu_InitBook() {
  MenuControl* control0;
  MenuControl* control1;
  MenuControl* control2;
@@ -1226,8 +1226,8 @@ void TerminalState::FUN_00676b70() {
  MenuControl* control4;
  MenuControl* control5;
  MenuControl* control6;
- DAT_01077040->scene=DAT_0106ca70->FUN_00429eb0(DAT_00e07878,0,1,0,0,0);
- FUN_00479030(DAT_01077040->scene);
+ DAT_01077040->scene=DAT_0106ca70->ModelLoader_LoadFile(DAT_00e07878,0,1,0,0,0);
+ SwapPlatformLanguageTextures(DAT_01077040->scene);
  DAT_01077040->scene->SetScale(0.05f);
  DAT_01077040->scene->SetPosition(Vector3(0.0f,0.0f,DAT_00e07fbc));
  DAT_01077040->scene->Rotate(1.57079637f,1.0f,0.0f,0.0f);
@@ -1239,12 +1239,12 @@ void TerminalState::FUN_00676b70() {
   Sequence* sequence=controller->Lookup(FixedName(DAT_00de2fa4));
   if(sequence) {
    controller->NiControllerManager_DeactivateAll(0.0f);
-   sequence->FUN_008aecd0(0,true,1.0f,0.0f,0,0);
+   sequence->NiControllerSequence_Activate(0,true,1.0f,0.0f,0,0);
    controller->flags|=8;
    sequence->unk48=-3.402823466e38f;
   }
  }
- FUN_00837ec0(scene);
+ NiTimeController_StartAnimations_2(scene);
  while(controller) {
   Controller* cast=Controller::Cast(controller,&DAT_01091f0c);
   if(cast) {
@@ -1259,7 +1259,7 @@ void TerminalState::FUN_00676b70() {
  float radius=DAT_01077040->scene->Radius();
  float distance=float(radius*20.0);
  SceneRoot* root=DAT_0116efbc;
- if(!root->FUN_00ae32a0(DAT_01077040->scene->Clone(distance))) {
+ if(!root->ShadowSceneNode_AddAllLightsFromNode_Recurse(DAT_01077040->scene->Clone(distance))) {
   FUN_00847f00* light=new FUN_00847f00;
   light->unka8 += 3;
   light->position=Vector3(0.0f,0.0f,0.0f);
@@ -1269,19 +1269,19 @@ void TerminalState::FUN_00676b70() {
   UpdatePacket update4;
   light->FUN_008264c0(update4);
   DAT_0116efbc->Attach(light,true);
-  DAT_0116efbc->FUN_00ae3160(light,false);
+  DAT_0116efbc->ShadowSceneNode_AddLight(light,false);
  }
  DAT_0116efbc->Attach(DAT_01077040->scene,true);
 
- control0=new FUN_00675c10(FUN_00676a20,FUN_00676010,DAT_00e07fa8);
+ control0=new FUN_00675c10(FUN_00676a20,SPECIALBookMenu_RefreshNextPageButton,DAT_00e07fa8);
  groups[0].actions.AddEarly(control0);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07f98,0,5);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07f98,0,5);
  control1=new FUN_00674eb0(FUN_00675de0,DAT_00e07f88,0,-1);
  control2=new FUN_00674eb0(FUN_00675e50,DAT_00e07f58,DAT_00e07f70,-1);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07f44,5,2,control0,control2);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07f30,5,2,control0,control2);
- control5=new FUN_00675c10(FUN_00676a20,FUN_00676010,DAT_00e07f24);
- control6=new FUN_00675c10(FUN_00676a50,FUN_00676040,DAT_00e07f18);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07f44,5,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07f30,5,2,control0,control2);
+ control5=new FUN_00675c10(FUN_00676a20,SPECIALBookMenu_RefreshNextPageButton,DAT_00e07f24);
+ control6=new FUN_00675c10(FUN_00676a50,SPECIALBookMenu_RefreshPreviousPageButton,DAT_00e07f18);
  groups[1].values.AddEarly(control0);
  groups[1].values.AddEarly(control1);
  groups[1].values.AddEarly(control2);
@@ -1289,13 +1289,13 @@ void TerminalState::FUN_00676b70() {
  groups[1].actions.AddEarly(control4);
  groups[1].actions.AddEarly(control5);
  groups[1].actions.AddEarly(control6);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07f08,0,6);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07f08,0,6);
  control1=new FUN_00674eb0(FUN_00675de0,DAT_00e07ef8,0,-1);
  control2=new FUN_00674eb0(FUN_00675e50,DAT_00e07ec8,DAT_00e07ee0,-1);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07eb4,6,2,control0,control2);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07ea0,6,2,control0,control2);
- control5=new FUN_00675c10(FUN_00676a20,FUN_00676010,DAT_00e07e94);
- control6=new FUN_00675c10(FUN_00676a50,FUN_00676040,DAT_00e07e88);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07eb4,6,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07ea0,6,2,control0,control2);
+ control5=new FUN_00675c10(FUN_00676a20,SPECIALBookMenu_RefreshNextPageButton,DAT_00e07e94);
+ control6=new FUN_00675c10(FUN_00676a50,SPECIALBookMenu_RefreshPreviousPageButton,DAT_00e07e88);
  groups[2].values.AddEarly(control0);
  groups[2].values.AddEarly(control1);
  groups[2].values.AddEarly(control2);
@@ -1303,13 +1303,13 @@ void TerminalState::FUN_00676b70() {
  groups[2].actions.AddEarly(control4);
  groups[2].actions.AddEarly(control5);
  groups[2].actions.AddEarly(control6);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07e78,0,7);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07e78,0,7);
  control1=new FUN_00674eb0(FUN_00675de0,DAT_00e07e68,0,-1);
  control2=new FUN_00674eb0(FUN_00675e50,DAT_00e07e38,DAT_00e07e50,-1);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07e24,7,2,control0,control2);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07e10,7,2,control0,control2);
- control5=new FUN_00675c10(FUN_00676a20,FUN_00676010,DAT_00e07e04);
- control6=new FUN_00675c10(FUN_00676a50,FUN_00676040,DAT_00e07df8);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07e24,7,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07e10,7,2,control0,control2);
+ control5=new FUN_00675c10(FUN_00676a20,SPECIALBookMenu_RefreshNextPageButton,DAT_00e07e04);
+ control6=new FUN_00675c10(FUN_00676a50,SPECIALBookMenu_RefreshPreviousPageButton,DAT_00e07df8);
  groups[3].values.AddEarly(control0);
  groups[3].values.AddEarly(control1);
  groups[3].values.AddEarly(control2);
@@ -1317,13 +1317,13 @@ void TerminalState::FUN_00676b70() {
  groups[3].actions.AddEarly(control4);
  groups[3].actions.AddEarly(control5);
  groups[3].actions.AddEarly(control6);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07de8,0,8);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07de8,0,8);
  control1=new FUN_00674eb0(FUN_00675de0,DAT_00e07dd8,0,-1);
  control2=new FUN_00674eb0(FUN_00675e50,DAT_00e07da8,DAT_00e07dc0,-1);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07d94,8,2,control0,control2);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07d80,8,2,control0,control2);
- control5=new FUN_00675c10(FUN_00676a20,FUN_00676010,DAT_00e07d74);
- control6=new FUN_00675c10(FUN_00676a50,FUN_00676040,DAT_00e07d68);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07d94,8,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07d80,8,2,control0,control2);
+ control5=new FUN_00675c10(FUN_00676a20,SPECIALBookMenu_RefreshNextPageButton,DAT_00e07d74);
+ control6=new FUN_00675c10(FUN_00676a50,SPECIALBookMenu_RefreshPreviousPageButton,DAT_00e07d68);
  groups[4].values.AddEarly(control0);
  groups[4].values.AddEarly(control1);
  groups[4].values.AddEarly(control2);
@@ -1331,13 +1331,13 @@ void TerminalState::FUN_00676b70() {
  groups[4].actions.AddEarly(control4);
  groups[4].actions.AddEarly(control5);
  groups[4].actions.AddEarly(control6);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07d58,0,9);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07d58,0,9);
  control1=new FUN_00674eb0(FUN_00675de0,DAT_00e07d48,0,-1);
  control2=new FUN_00674eb0(FUN_00675e50,DAT_00e07d18,DAT_00e07d30,-1);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07d04,9,2,control0,control2);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07cf0,9,2,control0,control2);
- control5=new FUN_00675c10(FUN_00676a20,FUN_00676010,DAT_00e07ce4);
- control6=new FUN_00675c10(FUN_00676a50,FUN_00676040,DAT_00e07cd8);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07d04,9,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07cf0,9,2,control0,control2);
+ control5=new FUN_00675c10(FUN_00676a20,SPECIALBookMenu_RefreshNextPageButton,DAT_00e07ce4);
+ control6=new FUN_00675c10(FUN_00676a50,SPECIALBookMenu_RefreshPreviousPageButton,DAT_00e07cd8);
  groups[5].values.AddEarly(control0);
  groups[5].values.AddEarly(control1);
  groups[5].values.AddEarly(control2);
@@ -1345,13 +1345,13 @@ void TerminalState::FUN_00676b70() {
  groups[5].actions.AddEarly(control4);
  groups[5].actions.AddEarly(control5);
  groups[5].actions.AddEarly(control6);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07cc8,0,10);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07cc8,0,10);
  control1=new FUN_00674eb0(FUN_00675de0,DAT_00e07cb8,0,-1);
  control2=new FUN_00674eb0(FUN_00675e50,DAT_00e07c88,DAT_00e07ca0,-1);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07c74,10,2,control0,control2);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07c60,10,2,control0,control2);
- control5=new FUN_00675c10(FUN_00676a20,FUN_00676010,DAT_00e07c54);
- control6=new FUN_00675c10(FUN_00676a50,FUN_00676040,DAT_00e07c48);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07c74,10,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07c60,10,2,control0,control2);
+ control5=new FUN_00675c10(FUN_00676a20,SPECIALBookMenu_RefreshNextPageButton,DAT_00e07c54);
+ control6=new FUN_00675c10(FUN_00676a50,SPECIALBookMenu_RefreshPreviousPageButton,DAT_00e07c48);
  groups[6].values.AddEarly(control0);
  groups[6].values.AddEarly(control1);
  groups[6].values.AddEarly(control2);
@@ -1359,13 +1359,13 @@ void TerminalState::FUN_00676b70() {
  groups[6].actions.AddEarly(control4);
  groups[6].actions.AddEarly(control5);
  groups[6].actions.AddEarly(control6);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07c38,0,11);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07c38,0,11);
  control1=new FUN_00674eb0(FUN_00675de0,DAT_00e07c28,0,-1);
  control2=new FUN_00674eb0(FUN_00675e50,DAT_00e07bf8,DAT_00e07c10,-1);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07be4,11,2,control0,control2);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07bd0,11,2,control0,control2);
- control5=new FUN_00675c10(FUN_00676a20,FUN_00676010,DAT_00e07bc4);
- control6=new FUN_00675c10(FUN_00676a50,FUN_00676040,DAT_00e07bb8);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07be4,11,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07bd0,11,2,control0,control2);
+ control5=new FUN_00675c10(FUN_00676a20,SPECIALBookMenu_RefreshNextPageButton,DAT_00e07bc4);
+ control6=new FUN_00675c10(FUN_00676a50,SPECIALBookMenu_RefreshPreviousPageButton,DAT_00e07bb8);
  groups[7].values.AddEarly(control0);
  groups[7].values.AddEarly(control1);
  groups[7].values.AddEarly(control2);
@@ -1373,47 +1373,47 @@ void TerminalState::FUN_00676b70() {
  groups[7].actions.Add(control4);
  groups[7].actions.Add(control5);
  groups[7].actions.Add(control6);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07b9c,0,5);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07b9c,0,5);
  groups[8].values.Add(control0);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07b7c,5,2,control0,control2);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07b7c,5,2,control0,control2);
  groups[8].actions.Add(control3);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07b5c,5,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07b5c,5,2,control0,control2);
  groups[8].actions.Add(control4);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07b40,0,6);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07b40,0,6);
  groups[8].values.Add(control0);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07b20,6,2,control0,control2);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07b20,6,2,control0,control2);
  groups[8].actions.Add(control3);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07b00,6,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07b00,6,2,control0,control2);
  groups[8].actions.Add(control4);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07ae4,0,7);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07ae4,0,7);
  groups[8].values.Add(control0);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07ac4,7,2,control0,control2);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07ac4,7,2,control0,control2);
  groups[8].actions.Add(control3);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07aa4,7,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07aa4,7,2,control0,control2);
  groups[8].actions.Add(control4);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07a88,0,8);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07a88,0,8);
  groups[8].values.Add(control0);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07a68,8,2,control0,control2);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07a68,8,2,control0,control2);
  groups[8].actions.Add(control3);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07a48,8,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07a48,8,2,control0,control2);
  groups[8].actions.Add(control4);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07a28,0,9);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07a28,0,9);
  groups[8].values.Add(control0);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e07a04,9,2,control0,control2);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e07a04,9,2,control0,control2);
  groups[8].actions.Add(control3);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e079e0,9,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e079e0,9,2,control0,control2);
  groups[8].actions.Add(control4);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e079c8,0,10);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e079c8,0,10);
  groups[8].values.Add(control0);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e079ac,10,2,control0,control2);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e079ac,10,2,control0,control2);
  groups[8].actions.Add(control3);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07990,10,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07990,10,2,control0,control2);
  groups[8].actions.Add(control4);
- control0=new FUN_00674eb0(FUN_00675d90,DAT_00e07978,0,11);
+ control0=new FUN_00674eb0(SPECIALBookMenu_RefreshActorValue,DAT_00e07978,0,11);
  groups[8].values.Add(control0);
- control3=new FUN_00676a80(FUN_00676880,FUN_00675f10,DAT_00e0795c,11,2,control0,control2);
+ control3=new FUN_00676a80(FUN_00676880,SPECIALBookMenu_RefreshLeftAVButton,DAT_00e0795c,11,2,control0,control2);
  groups[8].actions.Add(control3);
- control4=new FUN_00676a80(FUN_00676940,FUN_00675f80,DAT_00e07940,11,2,control0,control2);
+ control4=new FUN_00676a80(FUN_00676940,SPECIALBookMenu_RefreshRightAVButton,DAT_00e07940,11,2,control0,control2);
  groups[8].actions.Add(control4);
  control1=new FUN_00674eb0(FUN_00675de0,DAT_00e07930,0,-1);
  groups[8].values.Add(control1);
@@ -1421,9 +1421,9 @@ void TerminalState::FUN_00676b70() {
  groups[8].values.Add(control2);
  control5=new FUN_00675c10(FUN_00676360,FUN_00676070,DAT_00e078e8);
  groups[8].actions.Add(control5);
- control6=new FUN_00675c10(FUN_00676a50,FUN_00676040,DAT_00e078d8);
+ control6=new FUN_00675c10(FUN_00676a50,SPECIALBookMenu_RefreshPreviousPageButton,DAT_00e078d8);
  groups[8].actions.Add(control6);
- FUN_00675030();
+ SPECIALBookMenu_LoadButtonAndTextImages();
  for(unsigned g=0;g<9;++g) {
   for(unsigned j=0;j<groups[g].values.Count();++j) { groups[g].values[j]->Update(); }
   for(unsigned j=0;j<groups[g].actions.Count();++j) { groups[g].actions[j]->Activate(); }
@@ -1432,24 +1432,24 @@ void TerminalState::FUN_00676b70() {
 
 // @f3 0x0067c450
 namespace f3m_0067c450 {
-int __cdecl FUN_00becd70(const char* name, int len);
+int __cdecl Tile_AddUserTrait(const char* name, int len);
 struct Tile67c450 {
-    bool FUN_00becf80(int id);
+    bool Tile_IsTrue(int id);
     void FUN_00bee190(unsigned int property, float value, int update);
     void FUN_00617a60(int id, bool value);
 };
 struct Menu67c450 {
-    bool FUN_0067ab40();
-    bool FUN_0067c010(Tile67c450* t);
+    bool ListBox_IsEnabled_15();
+    bool ListBox_ContainsTile(Tile67c450* t);
     bool FUN_0067c450(Tile67c450* t, int mode);
 };
 // pdb: ListBox<BGSSaveLoadFileEntry *>::DeselectAll | StartMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abUnfilteredOnly
 bool Menu67c450::FUN_0067c450(Tile67c450* t, int mode)
 {
-    if (!FUN_0067ab40() || !t || !FUN_0067c010(t)) return false;
-    static int s_selected = FUN_00becd70("_selected", -1);
-    bool sel = t->FUN_00becf80(s_selected);
+    if (!ListBox_IsEnabled_15() || !t || !ListBox_ContainsTile(t)) return false;
+    static int s_selected = Tile_AddUserTrait("_selected", -1);
+    bool sel = t->Tile_IsTrue(s_selected);
     switch (mode) {
     case 0:
         if (sel) return false;
@@ -1476,8 +1476,8 @@ namespace f3m_00669cc0 {
 
 
 void __cdecl FUN_00668390();
-int __cdecl FUN_0061d5a0(int, int, int, int, int);
-void __cdecl FUN_00669700();
+int __cdecl Interface_QueueMenuCreate(int, int, int, int, int);
+void __cdecl MessageMenu_Create();
 
 // pdb: MessageMenu::DisableMessageMenu | MessageMenu.obj | fnv360_0822_retail, call_seq, low
 // pdb params: abDisable
@@ -1507,11 +1507,11 @@ void __cdecl FUN_00669cc0(unsigned char param_1)
     }
 
     if (DAT_0106cd30 > 1) {
-        FUN_0061d5a0(7, 0, 0, 0, 1);
+        Interface_QueueMenuCreate(7, 0, 0, 0, 1);
         return;
     }
 
-    FUN_00669700();
+    MessageMenu_Create();
 }
 }   // namespace f3m_00669cc0
 
@@ -1567,11 +1567,11 @@ void __stdcall FUN_00663a30(ArrayEntry* entries, unsigned int count)
 // @f3 0x0067c9f0
 namespace ListSelection0496 {
 extern "C" char DAT_00e04758[];
-int __cdecl FUN_00becd70(const char*, int);
+int __cdecl Tile_AddUserTrait(const char*, int);
 
 struct SelectedObject
 {
-    bool __thiscall FUN_00becf80(int);
+    bool __thiscall Tile_IsTrue(int);
 };
 
 struct FUN_00721440_class
@@ -1582,21 +1582,21 @@ struct FUN_00721440_class
     int unk0c;
     SelectedObject* selected;
 
-    bool __thiscall FUN_0067a880();
-    bool __thiscall FUN_0067c010(SelectedObject* object);
-    void __thiscall FUN_0067ac00();
-    bool __thiscall FUN_0067c9f0(SelectedObject* object);
+    bool __thiscall ListBox_IsEnabled_14();
+    bool __thiscall ListBox_ContainsTile(SelectedObject* object);
+    void __thiscall ListBox_UpdateHighlightBoxPos_14();
+    bool __thiscall ListBox_Highlight_14(SelectedObject* object);
 };
 
 // @fnv 0x00721440
 // pdb: ListBox<StartMenu::Option *>::Highlight | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apHighlightItem
-bool FUN_00721440_class::FUN_0067c9f0(SelectedObject* object)
+bool FUN_00721440_class::ListBox_Highlight_14(SelectedObject* object)
 {
-    if (FUN_0067a880() && (!object || (FUN_0067c010(object) && object->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1)))))
+    if (ListBox_IsEnabled_14() && (!object || (ListBox_ContainsTile(object) && object->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1)))))
     {
         selected = object;
-        FUN_0067ac00();
+        ListBox_UpdateHighlightBoxPos_14();
         return true;
     }
     else
@@ -1656,13 +1656,13 @@ struct Walk {
     int unk0c;
     int unk10;
     int unk14;
-    int FUN_0066c330(void* a2, int a3, int a4, Node* node);
-    int FUN_0066c970(int count, void* a2, int a3, int a4);
+    int RaceSexMenu_MenuOptionList_AddMenuOption(void* a2, int a3, int a4, Node* node);
+    int RaceSexMenu_MenuOptionList_InsertMenuOption(int count, void* a2, int a3, int a4);
 };
 
 // pdb: RaceSexMenu::MenuOptionList::InsertMenuOption | RaceSexMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiPos, apDisplayText, apTemplate, aiID
-int Walk::FUN_0066c970(int count, void* a2, int a3, int a4)
+int Walk::RaceSexMenu_MenuOptionList_InsertMenuOption(int count, void* a2, int a3, int a4)
 {
     if (!a2 || !DAT_01076dd4 || !DAT_01076dd4->unk078 || !this->unk14) return 0;
     Node* p = this->unk00;
@@ -1670,7 +1670,7 @@ int Walk::FUN_0066c970(int count, void* a2, int a3, int a4)
         p = p ? p->next : 0;
         --count;
     }
-    return FUN_0066c330(a2, a3, a4, p);
+    return RaceSexMenu_MenuOptionList_AddMenuOption(a2, a3, a4, p);
 }
 
 // @f3 0x00676940
@@ -1678,13 +1678,13 @@ struct Snd676{
     int id;bool flag;int m8;
     Snd676():id(-1),flag(false),m8(0){}
     Snd676& operator=(const Snd676& o){id=o.id;flag=o.flag;m8=o.m8;return *this;}
-    bool FUN_00bd00c0(int unk);
+    bool BSSoundHandle_Play(int unk);
 };
-struct Audio676{Snd676 FUN_00bcfcd0(const char* name,int flags);};
+struct Audio676{Snd676 BSAudio_GetSoundHandleByName(const char* name,int flags);};
 struct Counter676{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();
     virtual int v7(int id);};
 struct Player676{char pad[0x9c];Counter676 counts;void FUN_0076b7f0(int id,int count);};
-struct Menu676{char pad[0x58];int max58;int FUN_00674df0();void FUN_006763b0();};
+struct Menu676{char pad[0x58];int max58;int SPECIALBookMenu_GetTotalPointsUsed();void FUN_006763b0();};
 struct Book676{char pad[0x24];int id;};
 extern Player676* DAT_0107a104;
 extern Audio676* DAT_011790c8;
@@ -1697,10 +1697,10 @@ void __cdecl FUN_00676940(Book676* book){
         int n=DAT_0107a104->counts.v7(id);
         if(n<10){
             Snd676 snd;
-            snd=DAT_011790c8->FUN_00bcfcd0("OBJBookSpecialNumber",0x121);
-            snd.FUN_00bd00c0(0);
+            snd=DAT_011790c8->BSAudio_GetSoundHandleByName("OBJBookSpecialNumber",0x121);
+            snd.BSSoundHandle_Play(0);
         }
-        if(((Menu676*)DAT_01077040)->FUN_00674df0()<((Menu676*)DAT_01077040)->max58){
+        if(((Menu676*)DAT_01077040)->SPECIALBookMenu_GetTotalPointsUsed()<((Menu676*)DAT_01077040)->max58){
             int v=n+1;
             if(v>=10)v=10;
             DAT_0107a104->FUN_0076b7f0(id,v);
@@ -1766,7 +1766,7 @@ struct PlayerView {
 extern PlayerView* DAT_0107a104;
 
 // pdb: SPECIALBookMenu::GetTotalPointsUsed | SPECIALBookMenu.obj | fnv360_0822_retail, call_seq, high
-int __fastcall FUN_00674df0(void* apUnused)
+int __fastcall SPECIALBookMenu_GetTotalPointsUsed(void* apUnused)
 {
     return DAT_0107a104->avOwner.GetValue(5) + DAT_0107a104->avOwner.GetValue(6) + DAT_0107a104->avOwner.GetValue(7) +
            DAT_0107a104->avOwner.GetValue(8) + DAT_0107a104->avOwner.GetValue(9) + DAT_0107a104->avOwner.GetValue(10) +
@@ -1912,33 +1912,33 @@ class B3CA0SliderOption
   public:
     B3CA0Tile* m_pkTile;
 
-    void FUN_0066b580(int iLow, int iHigh);
-    void FUN_0066b4c0(int iValue);
+    void RaceSexMenu_MenuOption_SetRange(int iLow, int iHigh);
+    void RaceSexMenu_MenuOption_SetValue(int iValue);
 };
 
-float __cdecl FUN_0047ca30(float fA, float fB);
+float __cdecl BSRoundToNearest(float fA, float fB);
 
 class B3CA0Menu
 {
   public:
-    B3CA0SliderOption* FUN_0066c330(int m_uiSoundID, const char* pcTemplate, int iParent, int iUnk);
-    B3CA0SliderOption* FUN_0066c8c0(int m_uiSoundID, int iParent, int iLow, int iHigh, int iValue, float fSequenceTimeRatio);
+    B3CA0SliderOption* RaceSexMenu_MenuOptionList_AddMenuOption(int m_uiSoundID, const char* pcTemplate, int iParent, int iUnk);
+    B3CA0SliderOption* RaceSexMenu_MenuOptionList_AddSliderOption(int m_uiSoundID, int iParent, int iLow, int iHigh, int iValue, float fSequenceTimeRatio);
 };
 
 // @fnv 0x007b3ca0
 // pdb: RaceSexMenu::MenuOptionList::AddSliderOption | RaceSexMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apDisplayText, aeID, aiLowVal, aiHighVal, aiStartVal, afJumpPct
-B3CA0SliderOption* B3CA0Menu::FUN_0066c8c0(int m_uiSoundID, int iParent, int iLow, int iHigh, int iValue, float afFraction)
+B3CA0SliderOption* B3CA0Menu::RaceSexMenu_MenuOptionList_AddSliderOption(int m_uiSoundID, int iParent, int iLow, int iHigh, int iValue, float afFraction)
 {
     if (afFraction < 0.0)
         afFraction = 0.0f;
     if (afFraction > 1.0)
         afFraction = 1.0f;
 
-    B3CA0SliderOption* pkOption = FUN_0066c330(m_uiSoundID, "RSM_slider_option_template", iParent, 0);
-    pkOption->FUN_0066b580(iLow, iHigh);
-    pkOption->FUN_0066b4c0(iValue);
-    pkOption->m_pkTile->FUN_00bee190(0x1008, FUN_0047ca30((float)(iHigh - iLow + 1) * afFraction, 1.0f), true);
+    B3CA0SliderOption* pkOption = RaceSexMenu_MenuOptionList_AddMenuOption(m_uiSoundID, "RSM_slider_option_template", iParent, 0);
+    pkOption->RaceSexMenu_MenuOption_SetRange(iLow, iHigh);
+    pkOption->RaceSexMenu_MenuOption_SetValue(iValue);
+    pkOption->m_pkTile->FUN_00bee190(0x1008, BSRoundToNearest((float)(iHigh - iLow + 1) * afFraction, 1.0f), true);
     return pkOption;
 }
 
@@ -2029,15 +2029,15 @@ FUN_006742f0::FUN_006742f0() {
 extern const char DAT_00e04bc0[];
 namespace f3m_0067a920 {
 namespace Task0385 {
-int __cdecl FUN_00becd70(const char* name, int defaultValue);
-struct Tile { bool FUN_00becf80(int trait); };
-struct Menu { bool FUN_0067a920(Tile* item); };
+int __cdecl Tile_AddUserTrait(const char* name, int defaultValue);
+struct Tile { bool Tile_IsTrue(int trait); };
+struct Menu { bool ListBox_IsSelected_3(Tile* item); };
 // pdb: ListBox<StartMenu::Option *>::IsSelected | StartMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSelectItem
-bool Menu::FUN_0067a920(Tile* item)
+bool Menu::ListBox_IsSelected_3(Tile* item)
 {
-    static int selectedTrait = FUN_00becd70(DAT_00e04bc0, -1);
-    return selectedTrait != 0 && item != 0 && item->FUN_00becf80(selectedTrait);
+    static int selectedTrait = Tile_AddUserTrait(DAT_00e04bc0, -1);
+    return selectedTrait != 0 && item != 0 && item->Tile_IsTrue(selectedTrait);
 }
 }
 }   // namespace f3m_0067a920
@@ -2094,6 +2094,7 @@ FUN_006728d0::FUN_006728d0() {
 }   // namespace f3m_006728d0
 
 // @f3 0x00674530
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n674530 {
 struct Tile {
     void FUN_00bee190(unsigned int property, float value, int update);
@@ -2103,7 +2104,7 @@ struct Menu {
     Tile* tile;
     char pad8[0x45 - 8];
     bool b45;
-    void FUN_00bfc470();
+    void Menu_StartFadeOut();
 };
 struct Settings {
     char pad[0x244];
@@ -2123,7 +2124,7 @@ extern Hud* DAT_01075974;
 using namespace n674530;
 
 // pdb: SleepWaitMenu::Close | SleepWaitMenu.obj | fnv360_0822_retail, call_gap, low
-void FUN_00674530()
+void SleepWaitMenu_Close()
 {
     if (DAT_01076fd8) {
         if (!(char)((DAT_01079858->flags >> 1) & 1))
@@ -2131,27 +2132,27 @@ void FUN_00674530()
         if (DAT_01076fd8->b45)
             DAT_01075974->FaderManager_RemoveFader(0, 0);
         DAT_01076fd8->tile->FUN_00bee190(0x1772, 1.0f, 1);
-        DAT_01076fd8->FUN_00bfc470();
+        DAT_01076fd8->Menu_StartFadeOut();
     }
 }
 
 // @f3 0x006608e0
 namespace f3m_006608e0 {
 namespace f3_0396 {
-int __cdecl FUN_00becd70(const char*, int);
-struct Tile { bool FUN_00becf80(int); };
+int __cdecl Tile_AddUserTrait(const char*, int);
+struct Tile { bool Tile_IsTrue(int); };
 struct List {
     int unk00;
     int unk04;
     int unk08;
     Tile* listTile;
-    bool FUN_006608e0();
+    bool ListBox_IsEnabled_10();
 };
 // pdb: ListBox<TESQuest *>::IsEnabled | MapMenu.obj | fnv360_0822_retail, caller, medium
-bool List::FUN_006608e0()
+bool List::ListBox_IsEnabled_10()
 {
-    static int enabledTrait = FUN_00becd70("_enabled", -1);
-    return listTile != 0 && listTile->FUN_00becf80(enabledTrait);
+    static int enabledTrait = Tile_AddUserTrait("_enabled", -1);
+    return listTile != 0 && listTile->Tile_IsTrue(enabledTrait);
 }
 }
 }   // namespace f3m_006608e0
@@ -2159,22 +2160,22 @@ bool List::FUN_006608e0()
 // @f3 0x00661980
 namespace f3m_00661980 {
 namespace Enabled0398 {
-int __cdecl FUN_00becd70(const char*, int);
+int __cdecl Tile_AddUserTrait(const char*, int);
 struct Tile {
-    bool FUN_00becf80(int);
+    bool Tile_IsTrue(int);
 };
 struct ListBox {
     int unk00;
     int unk04;
     int unk08;
     Tile* listTile;
-    bool FUN_00661980();
+    bool ListBox_IsEnabled_13();
 };
 // pdb: ListBox<BGSQuestObjective *>::IsEnabled | MapMenu.obj | fnv360_0822_retail, caller, medium
-bool ListBox::FUN_00661980()
+bool ListBox::ListBox_IsEnabled_13()
 {
-    static int enabledTrait = FUN_00becd70("_enabled", -1);
-    return listTile != 0 && listTile->FUN_00becf80(enabledTrait);
+    static int enabledTrait = Tile_AddUserTrait("_enabled", -1);
+    return listTile != 0 && listTile->Tile_IsTrue(enabledTrait);
 }
 }
 }   // namespace f3m_00661980
@@ -2182,57 +2183,57 @@ bool ListBox::FUN_00661980()
 // @f3 0x00662f90
 namespace f3m_00662f90 {
 namespace n662f90 {
-struct Sub { void FUN_0067cf50(int v); };
+struct Sub { void BSSimpleList_Sort(int v); };
 struct Obj {
     char pad0[4];
     Sub sub;
-    void FUN_00662040();
-    void FUN_00662f90(int v);
+    void ListBox_Synchronize_9();
+    void ListBox_Sort_10(int v);
 };
 }
 using namespace n662f90;
 
 // pdb: ListBox<BGSNote *>::Sort | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompareFn
-void Obj::FUN_00662f90(int v)
+void Obj::ListBox_Sort_10(int v)
 {
-    sub.FUN_0067cf50(v);
-    FUN_00662040();
+    sub.BSSimpleList_Sort(v);
+    ListBox_Synchronize_9();
 }
 }   // namespace f3m_00662f90
 
 // @f3 0x006613f0
 namespace Task0397 {
 extern const char DAT_00e04758[];
-int __cdecl FUN_00becd70(const char* name, int defaultValue);
-struct Tile { bool FUN_00becf80(int trait); };
+int __cdecl Tile_AddUserTrait(const char* name, int defaultValue);
+struct Tile { bool Tile_IsTrue(int trait); };
 struct ListBox {
     int unk00, unk04, unk08;
     Tile* listTile;
-    bool FUN_006613f0();
+    bool ListBox_IsEnabled_12();
 };
 // pdb: ListBox<TESObjectREFR *>::IsEnabled | MapMenu.obj | fnv360_0822_retail, caller, medium
-bool ListBox::FUN_006613f0()
+bool ListBox::ListBox_IsEnabled_12()
 {
-    static int enabledTrait = FUN_00becd70(DAT_00e04758, -1);
-    return listTile != 0 && listTile->FUN_00becf80(enabledTrait);
+    static int enabledTrait = Tile_AddUserTrait(DAT_00e04758, -1);
+    return listTile != 0 && listTile->Tile_IsTrue(enabledTrait);
 }
 }
 
 // @f3 0x0067a880
 namespace f3m_0067a880 {
 namespace f3_0067a880 {
-int __cdecl FUN_00becd70(const char*, int);
-struct TileView { bool FUN_00becf80(int); };
+int __cdecl Tile_AddUserTrait(const char*, int);
+struct TileView { bool Tile_IsTrue(int); };
 struct ListView {
  int unk00, unk04, unk08;
  TileView* tile;
- bool FUN_0067a880();
+ bool ListBox_IsEnabled_14();
 };
 // pdb: ListBox<StartMenu::Option *>::IsEnabled | StartMenu.obj | fnv360_0822_debug, call_seq, medium
-bool ListView::FUN_0067a880() {
- static int enabledTrait = FUN_00becd70("_enabled", -1);
- return tile != 0 && tile->FUN_00becf80(enabledTrait);
+bool ListView::ListBox_IsEnabled_14() {
+ static int enabledTrait = Tile_AddUserTrait("_enabled", -1);
+ return tile != 0 && tile->Tile_IsTrue(enabledTrait);
 }
 }
 }   // namespace f3m_0067a880
@@ -2240,20 +2241,20 @@ bool ListView::FUN_0067a880() {
 // @f3 0x0067ab40
 namespace f3m_0067ab40 {
 namespace f3_0067ab40 {
-int __cdecl FUN_00becd70(const char*, int);
-struct TileView { bool FUN_00becf80(int); };
+int __cdecl Tile_AddUserTrait(const char*, int);
+struct TileView { bool Tile_IsTrue(int); };
 struct ListView {
     int unk00;
     int unk04;
     int unk08;
     TileView* tile;
-    bool FUN_0067ab40();
+    bool ListBox_IsEnabled_15();
 };
 // pdb: ListBox<BGSSaveLoadFileEntry *>::IsEnabled | StartMenu.obj | fnv360_0721_retail, caller, medium
-bool ListView::FUN_0067ab40()
+bool ListView::ListBox_IsEnabled_15()
 {
-    static int enabledTrait = FUN_00becd70("_enabled", -1);
-    return tile != 0 && tile->FUN_00becf80(enabledTrait);
+    static int enabledTrait = Tile_AddUserTrait("_enabled", -1);
+    return tile != 0 && tile->Tile_IsTrue(enabledTrait);
 }
 }
 }   // namespace f3m_0067ab40
@@ -2261,19 +2262,19 @@ bool ListView::FUN_0067ab40()
 // @f3 0x00660d20
 namespace f3m_00660d20 {
 namespace f3_00660d20 {
-int __cdecl FUN_00becd70(const char*, int);
-struct TileView { bool FUN_00becf80(int); };
+int __cdecl Tile_AddUserTrait(const char*, int);
+struct TileView { bool Tile_IsTrue(int); };
 struct ListView {
     int unk00;
     int unk04;
     int unk08;
     TileView* tile;
-    bool FUN_00660d20();
+    bool ListBox_IsEnabled_11();
 };
 // pdb: ListBox<BGSNote *>::IsEnabled | MapMenu.obj | fnv360_0822_retail, caller, medium
-bool ListView::FUN_00660d20() {
-    static int enabledTrait = FUN_00becd70("_enabled", -1);
-    return tile != 0 && tile->FUN_00becf80(enabledTrait);
+bool ListView::ListBox_IsEnabled_11() {
+    static int enabledTrait = Tile_AddUserTrait("_enabled", -1);
+    return tile != 0 && tile->Tile_IsTrue(enabledTrait);
 }
 }
 }   // namespace f3m_00660d20
@@ -2289,14 +2290,14 @@ int __cdecl FUN_00bea9e0(const char* s);
 
 struct FUN_00674790_sub2c
 {
-    float FUN_00becf40(int a);
+    float Tile_GetFloat(int a);
     void FUN_00bee190(int a, float b, bool reset);
-    void FUN_00bef830(int a, float b);
+    void Tile_Poke(int a, float b);
 };
 
 struct FUN_00674790_sub38
 {
-    bool FUN_00becf80(int a);
+    bool Tile_IsTrue(int a);
 };
 
 struct FUN_00674790_cls
@@ -2307,22 +2308,22 @@ struct FUN_00674790_cls
     int unk34;
     FUN_00674790_sub38* m_38;
 
-    bool FUN_00674790(int a1, int a2);
+    bool SleepWaitMenu_DoGamepad(int a1, int a2);
 };
 
 // @fnv 0x007c04d0
 // pdb: SleepWaitMenu::DoGamepad | SleepWaitMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool FUN_00674790_cls::FUN_00674790(int a1, int aiUnused)
+bool FUN_00674790_cls::SleepWaitMenu_DoGamepad(int a1, int aiUnused)
 {
     bool done = false;
-    if (m_38->FUN_00becf80(0xfaf))
+    if (m_38->Tile_IsTrue(0xfaf))
     {
         if (a1 == 0xf || a1 == 0x10)
         {
             m_2c->FUN_00bee190(DAT_01076fd0,
-                               m_2c->FUN_00becf40(DAT_01076fd0) + (a1 == 0xf ? DAT_00de485c : DAT_00dbcbd0), false);
-            m_2c->FUN_00bef830(FUN_00bea9e0(DAT_00e0473c), 1.0f);
+                               m_2c->Tile_GetFloat(DAT_01076fd0) + (a1 == 0xf ? DAT_00de485c : DAT_00dbcbd0), false);
+            m_2c->Tile_Poke(FUN_00bea9e0(DAT_00e0473c), 1.0f);
             done = true;
         }
     }
@@ -2334,19 +2335,19 @@ bool FUN_00674790_cls::FUN_00674790(int a1, int aiUnused)
 // @f3 0x0067aab0
 namespace f3m_0067aab0 {
 struct Tile67aa { void FUN_00bee190(unsigned int, float, bool); };
-extern unsigned int FUN_00becd70(const char*,int);
+extern unsigned int Tile_AddUserTrait(const char*,int);
 struct Menu67aa {
     int unk00;
     int unk04;
     int unk08;
     Tile67aa* tile;
-    void FUN_0067aab0(unsigned char);
+    void ListBox_SetEnabled_6(unsigned char);
 };
 // pdb: ListBox<BGSSaveLoadFileEntry *>::SetEnabled | StartMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abVal
-void Menu67aa::FUN_0067aab0(unsigned char value)
+void Menu67aa::ListBox_SetEnabled_6(unsigned char value)
 {
-    static unsigned int enabled = FUN_00becd70("_enabled", -1);
+    static unsigned int enabled = Tile_AddUserTrait("_enabled", -1);
     tile->FUN_00bee190(enabled, (float)value, true);
 }
 }   // namespace f3m_0067aab0
@@ -2358,11 +2359,11 @@ struct State668b {
     int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24;
     int values[5];
-    void FUN_00668b90(unsigned int, int);
+    void MessageMenu_AttachTileByID(unsigned int, int);
 };
 // pdb: MessageMenu::AttachTileByID | MessageMenu.obj | fnv360_0721_beta, vtable, medium
 // pdb params: aiID, apTile
-void State668b::FUN_00668b90(unsigned int index, int value)
+void State668b::MessageMenu_AttachTileByID(unsigned int index, int value)
 {
     if (index <= 4)
         values[index] = value;
@@ -2405,28 +2406,29 @@ if (DAT_01076ce9) DAT_01076cea = true;
 // @f3 0x0066c6d0
 namespace f3m_0066c6d0 {
 struct List66 { int unk00; int unk04; int unk08; List66(){unk08=0;unk00=0;unk04=0;} void FUN_00496ac0(); ~List66(){FUN_00496ac0();} };
-struct Tile66 { void FUN_00bee190(int,float,bool); void FUN_00bf11a0(int,const char*,bool); void FUN_00bf1eb0(int); };
+struct Tile66 { void FUN_00bee190(int,float,bool); void Tile_Set(int,const char*,bool); void Tile_UpdateTile(int); };
 struct Guard66 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; Tile66* unk78; Tile66* GetTile() { return unk78; } Tile66* Menu_RenderTemplate(Tile66*,const char*,int); };
 namespace cons66 { extern Guard66* DAT_01076dd4; }
-extern const char DAT_00e072a4[], DAT_00e07298[];  int __cdecl FUN_00becd70(const char*,int);
+extern const char DAT_00e072a4[], DAT_00e07298[];  int __cdecl Tile_AddUserTrait(const char*,int);
 struct FUN_0066c6d0 { List66 list; int unk0C; int unk10; Tile66* unk14; float unk18; int unk1C; int unk20; FUN_0066c6d0(int,const char*); };
 // pdb: RaceSexMenu::MenuOptionList::MenuOptionList | RaceSexMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiListID, apHeaderText
-FUN_0066c6d0::FUN_0066c6d0(int value,const char* text) { unk18=0.0f; unk10=20; unk0C=20; unk1C=0; unk14=cons66::DAT_01076dd4->Menu_RenderTemplate(cons66::DAT_01076dd4->unk78,DAT_00e072a4,0); unk14->FUN_00bee190(0x1004,(float)value,true); unk14->FUN_00bf11a0(0xfc4,text,true); unk14->FUN_00bee190(0xfaf,0.0f,true); int id=FUN_00becd70(DAT_00e07298,-1); unk14->FUN_00bee190(id,1.0f,true); unk14->FUN_00bf1eb0(0); unk20=0; }
+FUN_0066c6d0::FUN_0066c6d0(int value,const char* text) { unk18=0.0f; unk10=20; unk0C=20; unk1C=0; unk14=cons66::DAT_01076dd4->Menu_RenderTemplate(cons66::DAT_01076dd4->unk78,DAT_00e072a4,0); unk14->FUN_00bee190(0x1004,(float)value,true); unk14->Tile_Set(0xfc4,text,true); unk14->FUN_00bee190(0xfaf,0.0f,true); int id=Tile_AddUserTrait(DAT_00e07298,-1); unk14->FUN_00bee190(id,1.0f,true); unk14->Tile_UpdateTile(0); unk20=0; }
 }   // namespace f3m_0066c6d0
 
 // @f3 0x0066a3a0
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned char DAT_01076d54;
 namespace f3m_0066a3a0 {
 // pdb: MessageMenu::SetPauseMenuMode | MessageMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abFlag
-void __cdecl FUN_0066a3a0(bool enabled) { if(enabled) { DAT_01076cf0=DAT_00f6b1a4; f3m_00669cc0::FUN_00668390(); DAT_01076d54=DAT_01076ce8; DAT_01076ce8=0; if(!DAT_01076cec && DAT_01076cf0<DAT_00f6b1a4 && DAT_00f6b1a0[DAT_01076cf0]) { if(DAT_0106cd30>1) f3m_00669cc0::FUN_0061d5a0(7,0,0,0,1); else f3m_00669cc0::FUN_00669700(); } } else { DAT_01076cf0=0; f3m_00669cc0::FUN_00669cc0(DAT_01076d54); } }
+void __cdecl MessageMenu_SetPauseMenuMode(bool enabled) { if(enabled) { DAT_01076cf0=DAT_00f6b1a4; f3m_00669cc0::FUN_00668390(); DAT_01076d54=DAT_01076ce8; DAT_01076ce8=0; if(!DAT_01076cec && DAT_01076cf0<DAT_00f6b1a4 && DAT_00f6b1a0[DAT_01076cf0]) { if(DAT_0106cd30>1) f3m_00669cc0::Interface_QueueMenuCreate(7,0,0,0,1); else f3m_00669cc0::MessageMenu_Create(); } } else { DAT_01076cf0=0; f3m_00669cc0::FUN_00669cc0(DAT_01076d54); } }
 }   // namespace f3m_0066a3a0
 
 // @f3 0x006729a0
 namespace f3_006729a0 {
 extern int DAT_01076ee8;
-struct Tile { void FUN_00bed770(int); };
+struct Tile { void Tile_RemoveFadeControl(int); };
 struct FUN_00bfd0f0 { virtual ~FUN_00bfd0f0(); };
 struct FUN_00633cb0 { virtual ~FUN_00633cb0(); };
 struct FUN_006729a0 : FUN_00bfd0f0 {
@@ -2456,25 +2458,25 @@ FUN_00633cb0 member;
 virtual ~FUN_006729a0();
 };
 // pdb: RepairMenu::~RepairMenu | RepairMenu.obj | fnv360_0822_retail, call_seq, medium
-FUN_006729a0::~FUN_006729a0() { fadeControl->FUN_00bed770(0xfa9); DAT_01076ee8=0; }
+FUN_006729a0::~FUN_006729a0() { fadeControl->Tile_RemoveFadeControl(0xfa9); DAT_01076ee8=0; }
 }
 
 // @f3 0x0067a7f0
 namespace f3m_0067a7f0 {
 struct Tile67a7 { void FUN_00bee190(unsigned int, float, bool); };
-extern unsigned int FUN_00becd70(const char*,int);
+extern unsigned int Tile_AddUserTrait(const char*,int);
 struct Menu67a7 {
     int unk00;
     int unk04;
     int unk08;
     Tile67a7* tile;
-    void FUN_0067a7f0(unsigned char);
+    void ListBox_SetEnabled_4(unsigned char);
 };
 // pdb: ListBox<StartMenu::Option *>::SetEnabled | StartMenu.obj | fnv360_0822_retail, call_seq, high
 // pdb params: abVal
-void Menu67a7::FUN_0067a7f0(unsigned char value)
+void Menu67a7::ListBox_SetEnabled_4(unsigned char value)
 {
-    static unsigned int enabled = FUN_00becd70("_enabled", -1);
+    static unsigned int enabled = Tile_AddUserTrait("_enabled", -1);
     tile->FUN_00bee190(enabled, (float)value, true);
 }
 }   // namespace f3m_0067a7f0
@@ -2495,7 +2497,7 @@ extern bool DAT_010770b4;
 namespace f3m_0067bf60 {
 namespace SmallStartup {
 struct Token { void FUN_00be7910(); }; Token* __stdcall FUN_00be78d0(int);
-struct System { int FUN_00441f30(); void TESDataHandler_CompileFiles(int); void FUN_0043cd30(); void FUN_0043bbe0(); }; extern System* DAT_0106cdcc;
+struct System { int FUN_00441f30(); void TESDataHandler_CompileFiles(int); void FUN_0043cd30(); void TESDataHandler_UpdateAutoCalcNPCs(); }; extern System* DAT_0106cdcc;
 struct Flags {
  int unk000;
  int unk004;
@@ -2644,17 +2646,17 @@ struct Flags {
  int unk240;
  unsigned flags; }; extern Flags* DAT_01079858;
 struct Cache { void FUN_0078cf20(); }; extern Cache DAT_0107c0a0;
-struct Other { void FUN_005543b0(); }; extern Other* DAT_010721b8;
-void FUN_00c24b70(); void FUN_00619790();
+struct Other { void TESIdleManager_RebuildRootFilenameLists(); }; extern Other* DAT_010721b8;
+void FUN_00c24b70(); void Interface_CloseMessageMenu();
 }
 // pdb: StartMenu::LoadDownloadedContent | StartMenu.obj | fnv360_0721_retail, call_gap, low
-void FUN_0067bf60() { using namespace SmallStartup; if(!DAT_010770b4) { FUN_00be78d0(1)->FUN_00be7910(); if(DAT_0106cdcc->FUN_00441f30()) { bool absent=!(DAT_01079858->flags&1); DAT_01079858->flags|=1; DAT_0106cdcc->TESDataHandler_CompileFiles(1); DAT_0106cdcc->FUN_0043cd30(); if(!absent) DAT_01079858->flags|=1; else DAT_01079858->flags&=~1; DAT_0107c0a0.FUN_0078cf20(); DAT_0106cdcc->FUN_0043bbe0(); } DAT_010721b8->FUN_005543b0(); FUN_00c24b70(); DAT_010770b4=true; } FUN_00619790(); }
+void FUN_0067bf60() { using namespace SmallStartup; if(!DAT_010770b4) { FUN_00be78d0(1)->FUN_00be7910(); if(DAT_0106cdcc->FUN_00441f30()) { bool absent=!(DAT_01079858->flags&1); DAT_01079858->flags|=1; DAT_0106cdcc->TESDataHandler_CompileFiles(1); DAT_0106cdcc->FUN_0043cd30(); if(!absent) DAT_01079858->flags|=1; else DAT_01079858->flags&=~1; DAT_0107c0a0.FUN_0078cf20(); DAT_0106cdcc->TESDataHandler_UpdateAutoCalcNPCs(); } DAT_010721b8->TESIdleManager_RebuildRootFilenameLists(); FUN_00c24b70(); DAT_010770b4=true; } Interface_CloseMessageMenu(); }
 }   // namespace f3m_0067bf60
 
 // @f3 0x00672970
 namespace f3m_00672970 {
 // pdb: RepairMenu::GetClass | RepairMenu.obj | fnv360_0822_retail, vtable, medium
-unsigned int __cdecl FUN_00672970() { return 0x40b; }
+unsigned int __cdecl RepairMenu_GetClass() { return 0x40b; }
 }   // namespace f3m_00672970
 
 // @f3 0x006743b0
@@ -2664,11 +2666,11 @@ struct State6743 {
     int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24;
     int values[16];
-    void FUN_006743b0(unsigned int, int);
+    void RepairServicesMenu_AttachTileByID(unsigned int, int);
 };
 // pdb: RepairServicesMenu::AttachTileByID | RepairServicesMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTile
-void State6743::FUN_006743b0(unsigned int index, int value)
+void State6743::RepairServicesMenu_AttachTileByID(unsigned int index, int value)
 {
     if (index <= 15)
         values[index] = value;
@@ -2700,11 +2702,11 @@ struct Action {
 Counter counter; void TESObjectREFR_Activate(Player*,int,int,int); };
 struct Target { void Script_Run(Action*,int,int,int); };
 struct Activation { int unk00; Target* target; Action* action; };
-struct Array { virtual ~Array(); virtual void* FUN_005d2de0(unsigned); virtual void FUN_005bb6e0(void*); Activation** data; unsigned size; unsigned capacity; void Clear() { if(data) { void* memory=data; FUN_005bb6e0(memory); data=0; capacity=0; size=0; } } };
-extern Array DAT_00f6b1ac; signed char FUN_00619750();
+struct Array { virtual ~Array(); virtual void* BSSimpleArray__Allocate_8(unsigned); virtual void BSSimpleArray__Deallocate(void*); Activation** data; unsigned size; unsigned capacity; void Clear() { if(data) { void* memory=data; BSSimpleArray__Deallocate(memory); data=0; capacity=0; size=0; } } };
+extern Array DAT_00f6b1ac; signed char Interface_GetMessageMenuResult();
 }
 // pdb: MessageMenu::HandlePerkActivationResults | MessageMenu.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00668440() { using namespace N668440; int index=FUN_00619750(); if(index!=DAT_00f6b1ac.size-1) { Activation* activation=DAT_00f6b1ac.data[index]; activation->target->Script_Run(activation->action,0,0,0); } else { void* pointer=DAT_00f6b1ac.data[index]->action; int count=static_cast<Action*>(pointer)->counter.FUN_0040ac80(); DAT_00f6b1ac.data[index]->action->TESObjectREFR_Activate(N668440::DAT_0107a104,0,0,count); } DAT_00f6b1ac.Clear(); }
+void MessageMenu_HandlePerkActivationResults() { using namespace N668440; int index=Interface_GetMessageMenuResult(); if(index!=DAT_00f6b1ac.size-1) { Activation* activation=DAT_00f6b1ac.data[index]; activation->target->Script_Run(activation->action,0,0,0); } else { void* pointer=DAT_00f6b1ac.data[index]->action; int count=static_cast<Action*>(pointer)->counter.FUN_0040ac80(); DAT_00f6b1ac.data[index]->action->TESObjectREFR_Activate(N668440::DAT_0107a104,0,0,count); } DAT_00f6b1ac.Clear(); }
 
 
 
@@ -2712,7 +2714,7 @@ void FUN_00668440() { using namespace N668440; int index=FUN_00619750(); if(inde
 
 // @f3 0x00676260
 namespace f3m_00676260 {
-extern bool __cdecl FUN_0061c490(int);
+extern bool __cdecl Interface_IsTopMenuID(int);
 struct ActorValues {
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0c();
     virtual void V10(); virtual void V14(); virtual void V18();
@@ -2737,15 +2739,15 @@ public:
     int selected48, alternate4c;
     unsigned unk50, unk54;
     int limit58;
-    int FUN_00674df0();
-    bool FUN_00676260(int, int);
+    int SPECIALBookMenu_GetTotalPointsUsed();
+    bool SPECIALBookMenu_DoGamepad(int, int);
 };
 // pdb: SPECIALBookMenu::DoGamepad | SPECIALBookMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool Menu::FUN_00676260(int action, int unused)
+bool Menu::SPECIALBookMenu_DoGamepad(int action, int unused)
 {
     int value;
-    if (FUN_0061c490(0x424)) {
+    if (Interface_IsTopMenuID(0x424)) {
     if (selected48 > 0 && selected48 < 9) {
         if (DAT_01075b28 && !DAT_01075cac && selected48 == 8)
             value = alternate4c + 4;
@@ -2762,7 +2764,7 @@ bool Menu::FUN_00676260(int action, int unused)
         return true;
     case 3:
     case 9:
-        if (value != -1 && FUN_00674df0() < limit58 && DAT_0107a104->values9c.GetValue(value) < 10)
+        if (value != -1 && SPECIALBookMenu_GetTotalPointsUsed() < limit58 && DAT_0107a104->values9c.GetValue(value) < 10)
             Adjust(2, 0);
         return true;
     default:
@@ -2805,7 +2807,7 @@ struct Target {
     Vector3 position58;
 };
 struct Player {
-    float FUN_006f5de0();
+    float Actor_GetHeight();
 };
 extern Player* DAT_0107a104;
 class Owner {
@@ -2855,12 +2857,12 @@ public:
     unsigned unkB8, unkBc, unkC0, unkC4, unkC8, unkCc;
     float fractionD0;
     Target* targetD4;
-    void FUN_0066aee0();
-    bool FUN_0066b3b0(float delta, bool force);
+    void RaceSexMenu_NiUpdatePlayer3D();
+    bool RaceSexMenu_ZoomPlayer(float delta, bool force);
 };
 // pdb: RaceSexMenu::ZoomPlayer | RaceSexMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: afDelta, abForce
-bool Owner::FUN_0066b3b0(float delta, bool force)
+bool Owner::RaceSexMenu_ZoomPlayer(float delta, bool force)
 {
     float oldFraction = fractionD0;
     delta += fractionD0;
@@ -2873,9 +2875,9 @@ bool Owner::FUN_0066b3b0(float delta, bool force)
     Target* target = targetD4;
     point.x = (endAc.x - startA0.x) * delta + startA0.x;
     point.y = (endAc.y - startA0.y) * delta + startA0.y;
-    point.z = DAT_0107a104->FUN_006f5de0() * ((endAc.z - startA0.z) * fractionD0 + startA0.z);
+    point.z = DAT_0107a104->Actor_GetHeight() * ((endAc.z - startA0.z) * fractionD0 + startA0.z);
     target->position58 = point;
-    FUN_0066aee0();
+    RaceSexMenu_NiUpdatePlayer3D();
     return true;
 }
 }
@@ -2883,18 +2885,18 @@ bool Owner::FUN_0066b3b0(float delta, bool force)
 // @f3 0x0066b580
 namespace f3m_0066b580 {
 namespace SmallBounds {
-struct Value { void FUN_00bee190(int,float,int); float FUN_00becf40(int); };
-struct Owner { Value* value; void FUN_0066b4c0(int); void FUN_0066b580(int,int); };
+struct Value { void FUN_00bee190(int,float,int); float Tile_GetFloat(int); };
+struct Owner { Value* value; void RaceSexMenu_MenuOption_SetValue(int); void RaceSexMenu_MenuOption_SetRange(int,int); };
 // pdb: RaceSexMenu::MenuOption::SetRange | RaceSexMenu.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: aiLow, aiHigh
-void Owner::FUN_0066b580(int lower,int upper) { if(value) { value->FUN_00bee190(0x1006,(float)lower,1); value->FUN_00bee190(0x1007,(float)upper,1); if((int)value->FUN_00becf40(0x1005)<lower) FUN_0066b4c0(lower); if((int)value->FUN_00becf40(0x1005)>upper) FUN_0066b4c0(upper); } }
+void Owner::RaceSexMenu_MenuOption_SetRange(int lower,int upper) { if(value) { value->FUN_00bee190(0x1006,(float)lower,1); value->FUN_00bee190(0x1007,(float)upper,1); if((int)value->Tile_GetFloat(0x1005)<lower) RaceSexMenu_MenuOption_SetValue(lower); if((int)value->Tile_GetFloat(0x1005)>upper) RaceSexMenu_MenuOption_SetValue(upper); } }
 }
 }   // namespace f3m_0066b580
 
 // @f3 0x0067abe0
 namespace f3m_0067abe0 {
 namespace Query67ab {
-struct Target {bool FUN_00beac40();};
+struct Target {bool Tile_IsVisible();};
 struct Owner {
     int unk00;int unk04;int unk08;Target* target;
     int FUN_0067abe0();
@@ -2902,7 +2904,7 @@ struct Owner {
 // pdb: ListBox<StartMenu::Option *>::Deselect | StartMenu.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: apSelectItem
 int Owner::FUN_0067abe0() {
-    if(target && target->FUN_00beac40()) return 1;
+    if(target && target->Tile_IsVisible()) return 1;
     return 0;
 }
 }
@@ -2911,20 +2913,20 @@ int Owner::FUN_0067abe0() {
 // @f3 0x00671ba0
 namespace f3m_00671ba0 {
 namespace Event671b {
-void __cdecl FUN_0061a730(int);
+void __cdecl Interface_PlayMenuSound(int);
 struct Dispatch {
     int unk00;int unk04;int unk08;
     void (__thiscall* notify)(void*,int,int);
 };
 struct Owner {
     Dispatch* table;
-    bool FUN_00671ba0(int,int);
+    bool RepairMenu_DoGamepadUpEvent(int,int);
 };
 // pdb: RepairMenu::DoGamepadUpEvent | RepairMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool Owner::FUN_00671ba0(int event,int unused) {
+bool Owner::RepairMenu_DoGamepadUpEvent(int event,int unused) {
     if(event==6 || event==10) {
-        FUN_0061a730(3);
+        Interface_PlayMenuSound(3);
         table->notify(this,12,0);
     }
     return false;
@@ -3048,7 +3050,7 @@ void FUN_0067b1a0(Record67B1A0* record) { if(N67B1A0::DAT_010770ac && N67B1A0::D
 }   // namespace f3m_0067b1a0
 
 // @f3 0x0067b940
-// Proposed name (inferred, medium confidence): StartMenu::UpdateMusicVolumeOption
+// name: inferred, medium confidence: StartMenu::UpdateMusicVolumeOption
 namespace Update67b9 {
 struct Menu {
     int unk000;
@@ -3159,35 +3161,35 @@ struct Menu {
     bool Active() {return (flags>>5)&1;}
 };
 extern Menu* DAT_010770ac;
-struct Audio {float FUN_00bcf760();void FUN_00bcf800(float);};
+struct Audio {float BSAudio_GetMusicVolume();void BSAudio_SetMusicVolume(float);};
 extern Audio* DAT_011790c8;
 extern float DAT_0117913c;
 extern double DAT_00dc8048;
-float __cdecl FUN_0047ca30(float,float);
+float __cdecl BSRoundToNearest(float,float);
 struct Row {
     int unk00;int unk04;int unk08;int unk0C;int unk10;int value;int scaled;int unk1C;unsigned count;
 };
-void __cdecl FUN_0067b940(Row* row) {
+void __cdecl StartMenu_UpdateMusicVolumeOption(Row* row) {
     if(row) {
         if(DAT_010770ac && DAT_010770ac->Active()) {
             DAT_0117913c=(float)row->value/(float)(row->count-1);
         } else {
             float count=(float)(row->count-1);
-            row->value=(int)FUN_0047ca30((float)(DAT_011790c8->FUN_00bcf760()*count),1.0f);
-            row->scaled=(int)FUN_0047ca30((float)(count*DAT_00dc8048),1.0f);
+            row->value=(int)BSRoundToNearest((float)(DAT_011790c8->BSAudio_GetMusicVolume()*count),1.0f);
+            row->scaled=(int)BSRoundToNearest((float)(count*DAT_00dc8048),1.0f);
             return;
         }
     }
-    DAT_011790c8->FUN_00bcf800(DAT_0117913c);
+    DAT_011790c8->BSAudio_SetMusicVolume(DAT_0117913c);
 }
 }
 
 // @f3 0x00666c80
 namespace f3m_00666c80 {
-struct Values6c80 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24; int values[18]; void FUN_00666c80(unsigned int,int); };
+struct Values6c80 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24; int values[18]; void MapMenu_AttachTileByID(unsigned int,int); };
 // pdb: MapMenu::AttachTileByID | MapMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiID, apTile
-void Values6c80::FUN_00666c80(unsigned int index,int value) { if(index<=17) values[index]=value; }
+void Values6c80::MapMenu_AttachTileByID(unsigned int index,int value) { if(index<=17) values[index]=value; }
 }   // namespace f3m_00666c80
 
 // @f3 0x00663a80
@@ -3200,19 +3202,19 @@ struct Owner {
  int unk00;Node head;int unk0c;int unk10;int unk14;int unk18;
  unsigned short count;unsigned short unk1e;float total;
  Node* Head(){return &head;}
- void FUN_0065f300(Tile*);void FUN_00661f20();void FUN_0065db10();void FUN_00663a80();
+ void ListBox_InitTilePosition(Tile*);void ListBox_SetTotalListHeight_13();void ListBox_UpdateHighlightBoxPos_10();void ListBox_Synchronize_12();
 };
 // pdb: ListBox<TESQuest *>::Synchronize | MapMenu.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_00663a80(){
+void Owner::ListBox_Synchronize_12(){
  total=0.0f;count=0;
  for(Node* node=Head();node && node->data;node=node->next){
   if(!node->data->hidden){
    int index=count++;
    node->data->tile->FUN_00bee190(0xfac,index,true);
-   FUN_0065f300(node->data->tile);
+   ListBox_InitTilePosition(node->data->tile);
   }
  }
- FUN_00661f20();FUN_0065db10();
+ ListBox_SetTotalListHeight_13();ListBox_UpdateHighlightBoxPos_10();
 }
 }
 }   // namespace f3m_00663a80
@@ -3325,20 +3327,20 @@ struct Owner {
  int unk194;
  int unk198;
  int unk19C;
- unsigned flags;void FUN_0067ed50(); };
+ unsigned flags;void StartMenu_PrepSaveLoad(); };
 extern Owner* DAT_010770ac;
 // pdb: StartMenu::ChooseSave | StartMenu.obj | fnv360_0822_debug, objrun_open, low
-void FUN_0067f8a0() { if(DAT_010770ac) { DAT_010770ac->value->FUN_00bee190(0x1004,0.0f,1); DAT_010770ac->flags &= ~8; DAT_010770ac->FUN_0067ed50(); } }
+void FUN_0067f8a0() { if(DAT_010770ac) { DAT_010770ac->value->FUN_00bee190(0x1004,0.0f,1); DAT_010770ac->flags &= ~8; DAT_010770ac->StartMenu_PrepSaveLoad(); } }
 }
 
 // @f3 0x0067c010
-// Proposed name (inferred, medium confidence): ListBox::ContainsTile
+// name: inferred, medium confidence: ListBox::ContainsTile
 namespace f3m_0067c010 {
 namespace findc0 {
 struct Item { unsigned int id; };
 struct Node { Item* item; Node* next; };
-struct Owner { int unk00; Node head; Node* Head(){return &head;} bool FUN_0067c010(unsigned int); };
-bool Owner::FUN_0067c010(unsigned int id) {
+struct Owner { int unk00; Node head; Node* Head(){return &head;} bool ListBox_ContainsTile(unsigned int); };
+bool Owner::ListBox_ContainsTile(unsigned int id) {
  if(this) for(Node* node=Head();node;node=node->next) {
  Item* item=node->item;
  if(!item) return false;
@@ -3362,18 +3364,18 @@ struct SmallIndexed {
  int unk1C;
  int unk20;
  int unk24;
- int values[13];void FUN_00672980(unsigned,int);
+ int values[13];void RepairMenu_AttachTileByID(unsigned,int);
 };
 // pdb: RepairMenu::AttachTileByID | RepairMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTile
-void SmallIndexed::FUN_00672980(unsigned index,int value) { if(index<=12) values[index]=value; }
+void SmallIndexed::RepairMenu_AttachTileByID(unsigned index,int value) { if(index<=12) values[index]=value; }
 }   // namespace f3m_00672980
 
 // @f3 0x0067aea0
 namespace f3m_0067aea0 {
 namespace SmallSingleton {
-struct Heap { void* FUN_0086b930(unsigned); };extern Heap DAT_01090a78;
-struct Object { int unk00;int unk04;Object() { unk04=0;unk00=0; } static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); } };extern Object* DAT_010770b0;
+struct Heap { void* MemoryManager_Allocate(unsigned); };extern Heap DAT_01090a78;
+struct Object { int unk00;int unk04;Object() { unk04=0;unk00=0; } static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); } };extern Object* DAT_010770b0;
 // pdb: StartMenu::IdleTimer::GetElapsedTime | StartMenu.obj | fnv360_0822_retail, call_gap, low
 Object* FUN_0067aea0() { if(!DAT_010770b0) DAT_010770b0=new Object;return DAT_010770b0; }
 }
@@ -3382,11 +3384,11 @@ Object* FUN_0067aea0() { if(!DAT_010770b0) DAT_010770b0=new Object;return DAT_01
 // @f3 0x006649a0
 namespace f3m_006649a0 {
 namespace RefreshListA {
-struct List {void FUN_0067cf50(void*);};
-struct Owner {int unk00;List list;void FUN_00663a80();void FUN_006649a0(void*);};
+struct List {void BSSimpleList_Sort(void*);};
+struct Owner {int unk00;List list;void ListBox_Synchronize_12();void ListBox_Sort_13(void*);};
 // pdb: ListBox<TESQuest *>::Sort | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompareFn
-void Owner::FUN_006649a0(void* value){list.FUN_0067cf50(value);FUN_00663a80();}
+void Owner::ListBox_Sort_13(void* value){list.BSSimpleList_Sort(value);ListBox_Synchronize_12();}
 }
 }   // namespace f3m_006649a0
 
@@ -3583,7 +3585,7 @@ struct Tile {void FUN_00bee190(int,float,bool);};
 struct Dispatch {int unk00;int (__thiscall* get)(void*);};
 struct Control {
     Dispatch* table;
-    void FUN_0067aab0(int);
+    void ListBox_SetEnabled_6(int);
     void FUN_0067c450(int,int);
     int Get(){return table->get(this);}
 };
@@ -3695,11 +3697,11 @@ struct Owner {
     int unk198;
     int unk19C;
     unsigned flags;
-    void FUN_0067d800();
+    void StartMenu_ReturnToSaveLoad();
 };
 // pdb: StartMenu::ReturnToSaveLoad | StartMenu.obj | fnv360_0822_retail, objrun, medium
-void Owner::FUN_0067d800() {
-    control.FUN_0067aab0(1);
+void Owner::StartMenu_ReturnToSaveLoad() {
+    control.ListBox_SetEnabled_6(1);
     int value=control.Get();
     control.FUN_0067c450(value,1);
     tile->FUN_00bee190(0x1004,1.0f,true);
@@ -3716,7 +3718,7 @@ int __cdecl FUN_006795e0(int type) { if(type==0 || type==1 || type==2 || type==3
 
 // @f3 0x0067eca0
 namespace SelectTileA {
-struct Tile {float FUN_00becf40(unsigned int);void FUN_00bee190(unsigned int,float,bool);};
+struct Tile {float Tile_GetFloat(unsigned int);void FUN_00bee190(unsigned int,float,bool);};
 struct Item {Tile* tile;};
 struct Node {Item* data;Node* next;};
 struct List {
@@ -3821,14 +3823,14 @@ struct Owner {
  unsigned int unk164;
  unsigned int unk168;
  List items;
- void FUN_0067e360();void FUN_0067eca0(int,Tile*);
+ void StartMenu_UpdateHighlightedSaveGameInfo();void StartMenu_DoLeave(int,Tile*);
 };
 // pdb: StartMenu::DoLeave | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Owner::FUN_0067eca0(int id,Tile* tile){
+void Owner::StartMenu_DoLeave(int id,Tile* tile){
  bool special=id==100||id==101;
- if(tile&&special)tile->FUN_00bee190(0xff5,root->FUN_00becf40(0xff5),true);
- if(!DAT_01075b28||DAT_01075cac){if(items.Contains(tile))FUN_0067e360();}
+ if(tile&&special)tile->FUN_00bee190(0xff5,root->Tile_GetFloat(0xff5),true);
+ if(!DAT_01075b28||DAT_01075cac){if(items.Contains(tile))StartMenu_UpdateHighlightedSaveGameInfo();}
  if(!special&&indicator)indicator->FUN_00bee190(0xfa3,0.0f,true);
 }
 }
@@ -3838,18 +3840,19 @@ namespace f3m_00676010 {
 namespace Dispatch6010 { struct Object; struct Table {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec; int (__thiscall* invoke)(Object*,int,int,int); }; struct Object { Table* table; }; struct Arg { int unk00; int unk04; int unk08; Object* object; }; struct Global {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc; int value; }; extern Global* DAT_01077040;
 // pdb: SPECIALBookMenu::RefreshNextPageButton | SPECIALBookMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apButton
-int __cdecl FUN_00676010(Arg* arg) { return arg->object->table->invoke(arg->object,0,0,DAT_01077040->value); } }
+int __cdecl SPECIALBookMenu_RefreshNextPageButton(Arg* arg) { return arg->object->table->invoke(arg->object,0,0,DAT_01077040->value); } }
 }   // namespace f3m_00676010
 
 // @f3 0x00662bc0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <new>
 namespace f3m_00662bc0 {
 namespace AppendStringA {
-struct String {char* data;unsigned short length;unsigned short capacity;String():data(0),length(0),capacity(0){}void FUN_004a8ce0(const char*);};
-struct Owner {int unk00;String* buffer;unsigned int FUN_006cb090();unsigned int FUN_00662bc0(const char*);};
+struct String {char* data;unsigned short length;unsigned short capacity;String():data(0),length(0),capacity(0){}void BSStringT_Set_2(const char*);};
+struct Owner {int unk00;String* buffer;unsigned int BSSimpleArray_AddUninitialized_3();unsigned int BSSimpleArray_Add_3(const char*);};
 // pdb: BSSimpleArray<BSStringT<char>,1024>::Add | MapMenu.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aValue
-unsigned int Owner::FUN_00662bc0(const char* value){unsigned int index=FUN_006cb090();new(buffer+index)String;buffer[index].FUN_004a8ce0(value);return index;}
+unsigned int Owner::BSSimpleArray_Add_3(const char* value){unsigned int index=BSSimpleArray_AddUninitialized_3();new(buffer+index)String;buffer[index].BSStringT_Set_2(value);return index;}
 }
 }   // namespace f3m_00662bc0
 
@@ -3968,21 +3971,21 @@ void FUN_0067a7b0() { if(N67A7B0::DAT_010770ac) N67A7B0::DAT_010770ac->flags |= 
 
 // @f3 0x006731d0
 namespace DisplayMenuA {
-int __cdecl FUN_00563cf0(int,int);
-void __cdecl FUN_0063d5f0(int);
+int __cdecl TESTopic_GetTopic(int,int);
+void __cdecl DialogMenu_ServiceEnd(int);
 struct Tile {void FUN_00bee190(unsigned int,float,bool);};
-struct Menu {int unk00;Tile* root;void FUN_00bfc470();};
+struct Menu {int unk00;Tile* root;void Menu_StartFadeOut();};
 extern Menu* DAT_01076f68;
 // pdb: RepairServicesMenu::Close | RepairServicesMenu.obj | fnv360_0822_retail, call_gap, low
-void __cdecl FUN_006731d0(){FUN_0063d5f0(FUN_00563cf0(5,5));DAT_01076f68->root->FUN_00bee190(0x1772,1.0f,true);DAT_01076f68->FUN_00bfc470();}
+void __cdecl FUN_006731d0(){DialogMenu_ServiceEnd(TESTopic_GetTopic(5,5));DAT_01076f68->root->FUN_00bee190(0x1772,1.0f,true);DAT_01076f68->Menu_StartFadeOut();}
 }
 
 // @f3 0x0067f3a0
 namespace f3m_0067f3a0 {
-namespace SmallAllocate { struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78; }
+namespace SmallAllocate { struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78; }
 // pdb: BSSimpleArray<CombatSearchDoor,1024>::_Allocate | CombatGroup.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall FUN_0067f3a0(unsigned count) { return SmallAllocate::DAT_01090a78.FUN_0086b930(count*12); }
+void* __stdcall BSSimpleArray__Allocate_16(unsigned count) { return SmallAllocate::DAT_01090a78.MemoryManager_Allocate(count*12); }
 }   // namespace f3m_0067f3a0
 
 // @f3 0x00676360
@@ -4011,35 +4014,35 @@ struct Owner {
  int unk4C;
  int unk50;
  int unk54;
- int expected;int FUN_00674df0(); };extern Owner* DAT_01077040;void FUN_00676150();
-struct Result {int unk00;int unk04;int unk08;void FUN_00bd00c0();};
-struct Manager {Result FUN_00bcfcd0(const char*,int,int);};extern Manager* DAT_011790c8;extern char DAT_00e07898[];
+ int expected;int SPECIALBookMenu_GetTotalPointsUsed(); };extern Owner* DAT_01077040;void SPECIALBookMenu_Close();
+struct Result {int unk00;int unk04;int unk08;void BSSoundHandle_Play();};
+struct Manager {Result BSAudio_GetSoundHandleByName(const char*,int,int);};extern Manager* DAT_011790c8;extern char DAT_00e07898[];
 // pdb: SPECIALBookMenu::CloseCallback | SPECIALBookMenu.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apButton
-void FUN_00676360() { if(DAT_01077040 && DAT_01077040->FUN_00674df0()==DAT_01077040->expected) {FUN_00676150();return;} DAT_011790c8->FUN_00bcfcd0(DAT_00e07898,0x121,0).FUN_00bd00c0(); }
+void FUN_00676360() { if(DAT_01077040 && DAT_01077040->SPECIALBookMenu_GetTotalPointsUsed()==DAT_01077040->expected) {SPECIALBookMenu_Close();return;} DAT_011790c8->BSAudio_GetSoundHandleByName(DAT_00e07898,0x121,0).BSSoundHandle_Play(); }
 }
 }   // namespace f3m_00676360
 
 // @f3 0x0066aa00
 namespace f3m_0066aa00 {
-namespace Showaa00 { struct Tile { void FUN_00bee190(int,float,int); }; struct Menu { int unk00; Tile* tile; void FUN_00bfcac0(); void FUN_00bfc470(); }; extern Menu* DAT_01076dc4; extern unsigned __cdecl FUN_0061a9a0();
+namespace Showaa00 { struct Tile { void FUN_00bee190(int,float,int); }; struct Menu { int unk00; Tile* tile; void FUN_00bfcac0(); void Menu_StartFadeOut(); }; extern Menu* DAT_01076dc4; extern unsigned __cdecl FUN_0061a9a0();
 // pdb: QuantityMenu::Close | QuantityMenu.obj | fnv360_0822_retail, call_seq, medium
-void __cdecl FUN_0066aa00() { if(DAT_01076dc4) { DAT_01076dc4->tile->FUN_00bee190(0x1772,1.0f,1); if(FUN_0061a9a0()) DAT_01076dc4->FUN_00bfcac0(); else DAT_01076dc4->FUN_00bfc470(); } } }
+void __cdecl QuantityMenu_Close() { if(DAT_01076dc4) { DAT_01076dc4->tile->FUN_00bee190(0x1772,1.0f,1); if(FUN_0061a9a0()) DAT_01076dc4->FUN_00bfcac0(); else DAT_01076dc4->Menu_StartFadeOut(); } } }
 }   // namespace f3m_0066aa00
 
 // @f3 0x0067a9c0
 namespace f3m_0067a9c0 {
 namespace Enabled67a9 {
-int __cdecl FUN_00becd70(const char*,int);
+int __cdecl Tile_AddUserTrait(const char*,int);
 struct Tile {void FUN_00bee190(int,float,bool);};
 struct Owner {
     int unk00;int unk04;int unk08;Tile* tile;
-    void FUN_0067a9c0(unsigned char);
+    void ListBox_SetEnabled_5(unsigned char);
 };
 // pdb: ListBox<int>::SetEnabled | StartMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abVal
-void Owner::FUN_0067a9c0(unsigned char value) {
-    static int enabled=FUN_00becd70("_enabled",-1);
+void Owner::ListBox_SetEnabled_5(unsigned char value) {
+    static int enabled=Tile_AddUserTrait("_enabled",-1);
     tile->FUN_00bee190(enabled,value,true);
 }
 }
@@ -4048,7 +4051,7 @@ void Owner::FUN_0067a9c0(unsigned char value) {
 // @f3 0x0067bee0
 namespace f3m_0067bee0 {
 namespace OptionImplA {
-namespace OptionHeapA {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace OptionHeapA {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 class StartMenu
 {
   public:
@@ -4065,8 +4068,8 @@ class StartMenu
     class UserOption : public Option
     {
       public:
-        virtual __forceinline ~UserOption(){OptionHeapA::DAT_01090a78.FUN_0086ba60(reinterpret_cast<void*>(unk28));}
-        void* FUN_0067bee0(unsigned int);
+        virtual __forceinline ~UserOption(){OptionHeapA::DAT_01090a78.MemoryManager_Deallocate(reinterpret_cast<void*>(unk28));}
+        void* StartMenu_UserOption_ScalarDeletingDestructor(unsigned int);
         int currentValue;                          
         int pendingValue;                          
         int unk1c;
@@ -4076,7 +4079,7 @@ class StartMenu
         void (__cdecl* onChange)(UserOption* option);  
     };
 
-    void FUN_0067c780(UserOption* option, int arg);
+    void StartMenu_DisplayOption(UserOption* option, int arg);
 
     int unk000;
     int unk004;
@@ -4185,21 +4188,22 @@ class StartMenu
     unsigned int flags1a0;
 };
 // pdb: StartMenu::UserOption::`scalar deleting destructor' | StartMenu.obj | fnv360_0822_retail, vtable, medium
-void* StartMenu::UserOption::FUN_0067bee0(unsigned int flags){this->UserOption::~UserOption();if(flags&1)OptionHeapA::DAT_01090a78.FUN_0086ba60(this);return this;}
+void* StartMenu::UserOption::StartMenu_UserOption_ScalarDeletingDestructor(unsigned int flags){this->UserOption::~UserOption();if(flags&1)OptionHeapA::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 
 }
 }   // namespace f3m_0067bee0
 
 // @f3 0x0066e480
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0066e480 {
-namespace Colore480 { struct Tile { float FUN_00becf40(int); }; struct Item { Tile* tile; int type; }; struct Node { Node* next; int unk04; Item* item; }; struct List { Node* head; }; struct Iterator { Node* node; Iterator(Node* p):node(p){} Item*& Next() { Item*& item=node->item; node=node->next; return item; } }; struct Target {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4; unsigned color; }; struct Owner {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;List* unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4; Target* target; void FUN_0066dda0(int); void FUN_0066e480(); };
+namespace Colore480 { struct Tile { float Tile_GetFloat(int); }; struct Item { Tile* tile; int type; }; struct Node { Node* next; int unk04; Item* item; }; struct List { Node* head; }; struct Iterator { Node* node; Iterator(Node* p):node(p){} Item*& Next() { Item*& item=node->item; node=node->next; return item; } }; struct Target {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4; unsigned color; }; struct Owner {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;List* unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4; Target* target; void RaceSexMenu_UpdatePlayerHair(int); void RaceSexMenu_ChangeHairColor(); };
 // pdb: RaceSexMenu::ChangeHairColor | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
-void Owner::FUN_0066e480() { int red=-1; int green=-1; int blue=-1; Iterator iterator(unk040->head); while(iterator.node) { Item* item=iterator.Next(); switch(item->type) { case 29: red=(int)item->tile->FUN_00becf40(0x1005); break; case 30: green=(int)item->tile->FUN_00becf40(0x1005); break; case 31: blue=(int)item->tile->FUN_00becf40(0x1005); break; } } unsigned short high=(unsigned char)green|((unsigned char)blue<<8); target->color=(high<<8)|(unsigned char)red; FUN_0066dda0(0); } }
+void Owner::RaceSexMenu_ChangeHairColor() { int red=-1; int green=-1; int blue=-1; Iterator iterator(unk040->head); while(iterator.node) { Item* item=iterator.Next(); switch(item->type) { case 29: red=(int)item->tile->Tile_GetFloat(0x1005); break; case 30: green=(int)item->tile->Tile_GetFloat(0x1005); break; case 31: blue=(int)item->tile->Tile_GetFloat(0x1005); break; } } unsigned short high=(unsigned char)green|((unsigned char)blue<<8); target->color=(high<<8)|(unsigned char)red; RaceSexMenu_UpdatePlayerHair(0); } }
 }   // namespace f3m_0066e480
 
 // @f3 0x0067eb40
 namespace f3m_0067eb40 {
-namespace N67EB40 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Record {char* text;unsigned short length;unsigned short capacity;unsigned unk08;~Record(){if(text)DAT_01090a78.FUN_0086ba60(text);text=0;capacity=0;length=0;}};}
+namespace N67EB40 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Record {char* text;unsigned short length;unsigned short capacity;unsigned unk08;~Record(){if(text)DAT_01090a78.MemoryManager_Deallocate(text);text=0;capacity=0;length=0;}};}
 void __stdcall FUN_0067eb40(void* records,unsigned count){unsigned n=count;if(n>0){N67EB40::Record* record=static_cast<N67EB40::Record*>(records);do{record->~Record();++record;}while(--n);}}
 
 }   // namespace f3m_0067eb40
@@ -4216,20 +4220,20 @@ struct Iterator {
     operator bool() const {return node!=0;}
     Payload*& Next(){Payload*& value=node->value;node=node->next;return value;}
 };
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct Owner {
     Node* head;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int count;
     void FUN_00bd12d0();
-    void FUN_0066bc70();
+    void RaceSexMenu_MenuOptionList_Flush();
 };
 // pdb: RaceSexMenu::MenuOptionList::Flush | RaceSexMenu.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_0066bc70() {
+void Owner::RaceSexMenu_MenuOptionList_Flush() {
     Iterator it(head);
     while(it) {
         Payload* payload=it.Next();
         if(payload->object) payload->object->Destroy();
-        DAT_01090a78.FUN_0086ba60(payload);
+        DAT_01090a78.MemoryManager_Deallocate(payload);
     }
     FUN_00bd12d0();
     count=0;
@@ -4809,32 +4813,32 @@ void __cdecl FUN_006799d0(List* list){
 }
 
 // @f3 0x0067bbd0
-// Proposed name (inferred, medium confidence): StartMenu::UpdateRadioVolumeOption
+// name: inferred, medium confidence: StartMenu::UpdateRadioVolumeOption
 namespace f3m_0067bbd0 {
-namespace Scalebbd0 { struct Data {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;unsigned unk20;}; struct Menu {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c; unsigned flags; bool IsSet() { return (flags>>5)&1; } }; extern Menu* DAT_010770ac; extern float DAT_01179148; struct Manager { float FUN_00bcf770(); void FUN_00bcf820(float); }; extern Manager* DAT_011790c8; extern float __cdecl FUN_0047ca30(float,float);
-void __cdecl FUN_0067bbd0(Data* data) { if(data) { if(DAT_010770ac && DAT_010770ac->IsSet()) DAT_01179148=(float)data->unk14/(float)(data->unk20-1); else { float maximum=(float)(data->unk20-1); data->unk14=(int)FUN_0047ca30(DAT_011790c8->FUN_00bcf770()*maximum,1.0f); data->unk18=(int)FUN_0047ca30((float)(maximum*0.5),1.0f); return; } } DAT_011790c8->FUN_00bcf820(DAT_01179148); } }
+namespace Scalebbd0 { struct Data {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;unsigned unk20;}; struct Menu {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c; unsigned flags; bool IsSet() { return (flags>>5)&1; } }; extern Menu* DAT_010770ac; extern float DAT_01179148; struct Manager { float FUN_00bcf770(); void FUN_00bcf820(float); }; extern Manager* DAT_011790c8; extern float __cdecl BSRoundToNearest(float,float);
+void __cdecl StartMenu_UpdateRadioVolumeOption(Data* data) { if(data) { if(DAT_010770ac && DAT_010770ac->IsSet()) DAT_01179148=(float)data->unk14/(float)(data->unk20-1); else { float maximum=(float)(data->unk20-1); data->unk14=(int)BSRoundToNearest(DAT_011790c8->FUN_00bcf770()*maximum,1.0f); data->unk18=(int)BSRoundToNearest((float)(maximum*0.5),1.0f); return; } } DAT_011790c8->FUN_00bcf820(DAT_01179148); } }
 }   // namespace f3m_0067bbd0
 
 // @f3 0x0067f380
 namespace f3m_0067f380 {
 namespace updatef38 {
-struct List { void FUN_0067cf50(void*); };
-struct Owner { int unk00; List list; void FUN_0067eac0(); void FUN_0067f380(void*); };
+struct List { void BSSimpleList_Sort(void*); };
+struct Owner { int unk00; List list; void ListBox_Synchronize_14(); void ListBox_Sort_15(void*); };
 // pdb: ListBox<StartMenu::Option *>::Sort | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompareFn
-void Owner::FUN_0067f380(void* value) {list.FUN_0067cf50(value);FUN_0067eac0();}
+void Owner::ListBox_Sort_15(void* value) {list.BSSimpleList_Sort(value);ListBox_Synchronize_14();}
 }
 }   // namespace f3m_0067f380
 
 // @f3 0x0067aee0
 namespace f3m_0067aee0 {
 namespace Query67ae {
-bool __cdecl FUN_0061c490(int);
+bool __cdecl Interface_IsTopMenuID(int);
 struct Dispatch {int unk00;int (__thiscall* get)(void*);};
 struct Control {
     Dispatch* table;
-    bool FUN_0067a920(int);
-    bool Check(){int value=table->get(this);return FUN_0067a920(value);}
+    bool ListBox_IsSelected_3(int);
+    bool Check(){int value=table->get(this);return ListBox_IsSelected_3(value);}
 };
 struct Owner {
     int unk000;
@@ -4943,11 +4947,11 @@ struct Owner {
     int unk19C;
     unsigned flags;
     bool Flag(){return (flags>>12)&1;}
-    int FUN_0067aee0();
+    int StartMenu_WaitingForControlRemapButtonPress();
 };
 // pdb: StartMenu::WaitingForControlRemapButtonPress | StartMenu.obj | fnv360_0822_retail, call_gap, medium
-int Owner::FUN_0067aee0() {
-    if(FUN_0061c490(0x3f5) && Flag() && control.Check()) return 1;
+int Owner::StartMenu_WaitingForControlRemapButtonPress() {
+    if(Interface_IsTopMenuID(0x3f5) && Flag() && control.Check()) return 1;
     return 0;
 }
 }
@@ -4975,14 +4979,14 @@ namespace f3m_0067ceb0 {
 namespace deleteceb {
 struct Owner;
 struct Table { int unk00; int unk04; void (__thiscall *free)(Owner*,void*); }; extern Table DAT_00e0804c;
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct Owner { Table* table; void* unk04; int unk08; int unk0C; void* FUN_0067ceb0(unsigned int); };
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct Owner { Table* table; void* unk04; int unk08; int unk0C; void* BSSimpleArray_ScalarDeletingDestructor_84(unsigned int); };
 // pdb: BSSimpleArray<StartMenu::Option *,1024>::`scalar deleting destructor' | StartMenu.obj | fnv360_0822_retail, vtable, medium
-void* Owner::FUN_0067ceb0(unsigned int flags) {
+void* Owner::BSSimpleArray_ScalarDeletingDestructor_84(unsigned int flags) {
  table=&DAT_00e0804c;
  void* pointer=unk04;
  if(pointer) {DAT_00e0804c.free(this,pointer);unk04=0;unk0C=0;unk08=0;}
- if(flags&1) DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 }
@@ -4991,19 +4995,20 @@ void* Owner::FUN_0067ceb0(unsigned int flags) {
 // @f3 0x00668660
 // Proposed name (inferred, low confidence): MessageMenu::ClearContextMessages
 namespace f3m_00668660 {
-namespace Remove8660 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; struct Record {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28; void* group; void FUN_00668580(); ~Record() { FUN_00668580(); } static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } }; struct Array { int unk00; Record** data; unsigned count; void FUN_005e4fb0(unsigned,int); Record*& Item(unsigned index) { return data[index]; } }; extern Array DAT_00f6b19c; extern unsigned DAT_01076cf0; extern bool DAT_0116d6a4; struct Manager { void FUN_0086c3d0(void*); }; extern Manager* DAT_0116d6c4;
+namespace Remove8660 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; struct Record {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28; void* group; void FUN_00668580(); ~Record() { FUN_00668580(); } static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } }; struct Array { int unk00; Record** data; unsigned count; void FUN_005e4fb0(unsigned,int); Record*& Item(unsigned index) { return data[index]; } }; extern Array DAT_00f6b19c; extern unsigned DAT_01076cf0; extern bool DAT_0116d6a4; struct Manager { void FUN_0086c3d0(void*); }; extern Manager* DAT_0116d6c4;
 void __cdecl FUN_00668660() { if(DAT_01076cf0<DAT_00f6b19c.count) { Record* selected=DAT_00f6b19c.data[DAT_01076cf0]; if(selected) { void* group=selected->group; DAT_0116d6c4->FUN_0086c3d0(group); unsigned index=DAT_01076cf0; DAT_0116d6a4=true; for(;index<DAT_00f6b19c.count;++index) { if(DAT_00f6b19c.Item(index)->group==group) { delete DAT_00f6b19c.Item(index); DAT_00f6b19c.FUN_005e4fb0(index,1); --index; } } } } } }
 }   // namespace f3m_00668660
 
 // @f3 0x0067c040
 namespace f3m_0067c040 {
-struct Entry67C040{void* value;unsigned key;};struct Node67C040{Entry67C040* data;Node67C040* next;};struct Owner67C040{int unk00;Node67C040 head;Node67C040* Head(){return &head;}void* FUN_0067c040(const unsigned*);};
+struct Entry67C040{void* value;unsigned key;};struct Node67C040{Entry67C040* data;Node67C040* next;};struct Owner67C040{int unk00;Node67C040 head;Node67C040* Head(){return &head;}void* ListBox_GetTileFor(const unsigned*);};
 // pdb: ListBox<StartMenu::Option *>::GetTileFor | StartMenu.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: aData
-void* Owner67C040::FUN_0067c040(const unsigned* key){if(this)for(Node67C040* node=Head();node;node=node->next){if(!node->data)return 0;if(node->data->key==*key)return node->data->value;}return 0;}
+void* Owner67C040::ListBox_GetTileFor(const unsigned* key){if(this)for(Node67C040* node=Head();node;node=node->next){if(!node->data)return 0;if(node->data->key==*key)return node->data->value;}return 0;}
 }   // namespace f3m_0067c040
 
 // @f3 0x0066b600
+// name: medium confidence, the symbol link and a separate reading agree
 extern const char DAT_00e04bc0[];
 namespace f3m_0066b600 {
 namespace UpdateCallbackTilesA {
@@ -5011,11 +5016,11 @@ struct Tile {void FUN_00bee190(unsigned int,float,bool);};
 struct Item {Tile* tile;};
 struct Node {Node* next;Node* previous;Item* data;};
 static __forceinline Item*& Next(Node*& node){Item*& value=node->data;node=node->next;return value;}
-unsigned int __cdecl FUN_00becd70(const char*,int);
-struct Owner {Node* head;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;bool (__cdecl *callback)(Item*);void FUN_0066b600();};
+unsigned int __cdecl Tile_AddUserTrait(const char*,int);
+struct Owner {Node* head;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;bool (__cdecl *callback)(Item*);void RaceSexMenu_MenuOptionList_UpdateCurrentSelection();};
 // pdb: RaceSexMenu::MenuOptionList::UpdateCurrentSelection | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low, conflict (bridge: RaceSexMenu::Randomize)
-void Owner::FUN_0066b600(){
- if(callback){for(Node* node=head;node;){Item* item=Next(node);if(callback(item)){if(item->tile)item->tile->FUN_00bee190(FUN_00becd70(DAT_00e04bc0,-1),2.0f,true);}else{if(item->tile)item->tile->FUN_00bee190(FUN_00becd70(DAT_00e04bc0,-1),1.0f,true);}}}
+void Owner::RaceSexMenu_MenuOptionList_UpdateCurrentSelection(){
+ if(callback){for(Node* node=head;node;){Item* item=Next(node);if(callback(item)){if(item->tile)item->tile->FUN_00bee190(Tile_AddUserTrait(DAT_00e04bc0,-1),2.0f,true);}else{if(item->tile)item->tile->FUN_00bee190(Tile_AddUserTrait(DAT_00e04bc0,-1),1.0f,true);}}}
 }
 }
 }   // namespace f3m_0066b600
@@ -5024,7 +5029,7 @@ void Owner::FUN_0066b600(){
 namespace task0611 {
 typedef void (__stdcall *FreeBuffer)(void*);
 extern FreeBuffer DAT_00e07048;
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Array {
  virtual ~Array() {
@@ -5038,12 +5043,12 @@ struct Array {
  void* data;
  unsigned size;
  unsigned capacity;
- Array* FUN_006684e0(unsigned flags);
+ Array* BSSimpleArray_ScalarDeletingDestructor_82(unsigned flags);
 };
 // pdb: BSSimpleArray<MessageMenu::PerkActivation *,1024>::`scalar deleting destructor' | MessageMenu.obj | fnv360_0822_retail, vtable, medium
-Array* Array::FUN_006684e0(unsigned flags) {
+Array* Array::BSSimpleArray_ScalarDeletingDestructor_82(unsigned flags) {
  this->Array::~Array();
- if(flags & 1) DAT_01090a78.FUN_0086ba60(this);
+ if(flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 }
@@ -5171,11 +5176,11 @@ struct Menu {
 extern Menu* DAT_01077040;
 // pdb: SPECIALBookMenu::RefreshPreviousPageButton | SPECIALBookMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apButton
-void __cdecl FUN_00676040(Entry* entry){Object* object=entry->object;object->methods[0x3c](object,0,0,DAT_01077040->data);}
+void __cdecl SPECIALBookMenu_RefreshPreviousPageButton(Entry* entry){Object* object=entry->object;object->methods[0x3c](object,0,0,DAT_01077040->data);}
 }
 
 // @f3 0x0067b790
-// Proposed name (inferred, medium confidence): StartMenu::UpdateMasterVolumeOption
+// name: inferred, medium confidence: StartMenu::UpdateMasterVolumeOption
 namespace SyncRatioA {
 struct Menu {
  unsigned int unk000;
@@ -5285,25 +5290,25 @@ struct Menu {
  unsigned int flags;
 };
 struct List {int unk00;int unk04;int unk08;int unk0c;int unk10;int index;int first;int unk1c;unsigned int count;};
-struct UI {float FUN_00bcf720();void FUN_00bcf780(float);};
+struct UI {float BSAudio_GetMasterVolume();void BSAudio_SetMasterVolume(float);};
 extern Menu* DAT_010770ac;
 extern UI* DAT_011790c8;
 extern float DAT_0117910c;
 static __forceinline unsigned char Bit5(unsigned int f){return (unsigned char)(f>>5)&1;}
-float __cdecl FUN_0047ca30(float,float);
-void __cdecl FUN_0067b790(List* list){
+float __cdecl BSRoundToNearest(float,float);
+void __cdecl StartMenu_UpdateMasterVolumeOption(List* list){
  if(list){
   if(DAT_010770ac&&Bit5(DAT_010770ac->flags))DAT_0117910c=(float)list->index/(list->count-1);
-  else{float last=(float)(list->count-1);list->index=(int)FUN_0047ca30(DAT_011790c8->FUN_00bcf720()*last,1.0f);list->first=(int)FUN_0047ca30(last,1.0f);return;}
+  else{float last=(float)(list->count-1);list->index=(int)BSRoundToNearest(DAT_011790c8->BSAudio_GetMasterVolume()*last,1.0f);list->first=(int)BSRoundToNearest(last,1.0f);return;}
  }
- DAT_011790c8->FUN_00bcf780(DAT_0117910c);
+ DAT_011790c8->BSAudio_SetMasterVolume(DAT_0117910c);
 }
 }
 
 // @f3 0x00666c70
 namespace f3m_00666c70 {
 // pdb: MapMenu::GetClass | MapMenu.obj | fnv360_0822_retail, vtable, medium
-int FUN_00666c70()
+int MapMenu_GetClass()
 {
     return 0x3FF;
 }
@@ -5312,7 +5317,7 @@ int FUN_00666c70()
 // @f3 0x00668b80
 namespace f3m_00668b80 {
 // pdb: MessageMenu::GetClass | MessageMenu.obj | fnv360_0822_retail, vtable, medium
-int FUN_00668b80()
+int MessageMenu_GetClass()
 {
     return 0x3E9;
 }
@@ -5321,7 +5326,7 @@ int FUN_00668b80()
 // @f3 0x0066cde0
 namespace f3m_0066cde0 {
 // pdb: RaceSexMenu::GetClass | RaceSexMenu.obj | fnv360_0822_retail, vtable, medium
-int FUN_0066cde0()
+int RaceSexMenu_GetClass()
 {
     return 0x40C;
 }
@@ -5330,7 +5335,7 @@ int FUN_0066cde0()
 // @f3 0x006743a0
 namespace f3m_006743a0 {
 // pdb: RepairServicesMenu::GetClass | RepairServicesMenu.obj | fnv360_0822_retail, vtable, medium
-int FUN_006743a0()
+int RepairServicesMenu_GetClass()
 {
     return 0x422;
 }
@@ -5339,7 +5344,7 @@ int FUN_006743a0()
 // @f3 0x006744d0
 namespace f3m_006744d0 {
 // pdb: SleepWaitMenu::GetClass | SleepWaitMenu.obj | fnv360_0822_retail, vtable, medium
-int FUN_006744d0()
+int SleepWaitMenu_GetClass()
 {
     return 0x3F4;
 }
@@ -5348,7 +5353,7 @@ int FUN_006744d0()
 // @f3 0x0067f590
 namespace f3m_0067f590 {
 // pdb: StartMenu::GetClass | StartMenu.obj | fnv360_0822_retail, vtable, medium
-int FUN_0067f590()
+int StartMenu_GetClass()
 {
     return 0x3F5;
 }
@@ -5364,7 +5369,7 @@ void* unk0c;
 void* unk10;
 void* unk14;
 void* unk18;
-void(__thiscall* clear)(Control*);};struct Control {Table* table;__forceinline void Clear(){table->clear(this);}};struct Tile {void FUN_00bf11a0(unsigned,const char*,int);};struct State {
+void(__thiscall* clear)(Control*);};struct Control {Table* table;__forceinline void Clear(){table->clear(this);}};struct Tile {void Tile_Set(unsigned,const char*,int);};struct State {
 int unk00;
 int unk04;
 int unk08;
@@ -5470,7 +5475,7 @@ int unk194;
 int unk198;
 int unk19c;
 unsigned flags;};extern State* DAT_010770ac;extern const char* DAT_00f65004;}
-void FUN_0067a580(){if(N67A580::DAT_010770ac){N67A580::DAT_010770ac->control.Clear();N67A580::DAT_010770ac->tile->FUN_00bf11a0(0xfc4,N67A580::DAT_00f65004,1);N67A580::DAT_010770ac->flags|=0x4000;}}
+void FUN_0067a580(){if(N67A580::DAT_010770ac){N67A580::DAT_010770ac->control.Clear();N67A580::DAT_010770ac->tile->Tile_Set(0xfc4,N67A580::DAT_00f65004,1);N67A580::DAT_010770ac->flags|=0x4000;}}
 }   // namespace f3m_0067a580
 
 // @f3 0x0067ea20
@@ -5481,7 +5486,7 @@ struct Node {void** data;Node* next;
 };
 struct Owner {
  int unk00;Node head;
- bool FUN_0067dea0(Node*,Node*);
+ bool ListBox_Remove(Node*,Node*);
  __forceinline Node* Find(void* value,Node*& previous) {
   if(!this){previous=0;return 0;}
   Node* node=&head;previous=node;
@@ -5495,7 +5500,7 @@ struct Owner {
 bool Owner::FUN_0067ea20(void* value){
  if(!value || head.Empty())return false;
  Node* previous;Node* node=Find(value,previous);
- return FUN_0067dea0(node,previous);
+ return ListBox_Remove(node,previous);
 }
 }
 }   // namespace f3m_0067ea20
@@ -5506,19 +5511,20 @@ extern unsigned int DAT_01076cf0;
 extern void** DAT_00f6b1a0;
 extern unsigned int DAT_00f6b1a4;
 // pdb: MessageMenu::GetQueueHead | MessageMenu.obj | fnv360_0822_retail, call_gap, medium
-void* __cdecl FUN_006683f0(){void* result=0;unsigned int index=DAT_01076cf0;if(index<DAT_00f6b1a4)result=DAT_00f6b1a0[index];return result;}
+void* __cdecl MessageMenu_GetQueueHead(){void* result=0;unsigned int index=DAT_01076cf0;if(index<DAT_00f6b1a4)result=DAT_00f6b1a0[index];return result;}
 }
 
 // @f3 0x00679590
 namespace f3m_00679590 {
-void FUN_006794c0(int);
+void SPECIALBookMenu_Create(int);
 // pdb: SPECIALBookMenu::Create | SPECIALBookMenu.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00679590(){FUN_006794c0(0x23);}
+void SPECIALBookMenu_Create_2(){SPECIALBookMenu_Create(0x23);}
 }   // namespace f3m_00679590
 
 // @f3 0x0066a540
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0066a540 {
-namespace N66A540 {struct List{void FUN_004019c0(void*,int);};struct Target;struct Table{
+namespace N66A540 {struct List{void BSStringT_Set(void*,int);};struct Target;struct Table{
  void* unknown00;
  void* unknown04;
  void* unknown08;
@@ -5592,7 +5598,7 @@ struct Target{Table* table;
  int unknowncc;
  int unknownd0;
  List list;__forceinline void Update(int flags){table->update(this,flags);}};
-struct Tile{void FUN_00bee190(unsigned,float,bool);};void FUN_006854e0();struct Owner{int unknown00;Tile* tile;
+struct Tile{void FUN_00bee190(unsigned,float,bool);};void StatsMenu_UpdatePlayerName();struct Owner{int unknown00;Tile* tile;
  int unknown08;
  int unknown0c;
  int unknown10;
@@ -5600,33 +5606,33 @@ struct Tile{void FUN_00bee190(unsigned,float,bool);};void FUN_006854e0();struct 
  int unknown18;
  int unknown1c;
  int unknown20;
- int state;Target* target;void FUN_0066a540(void*);};}
+ int state;Target* target;void PlayerNameEntryMenu_Finish(void*);};}
 // pdb: PlayerNameEntryMenu::Finish | PlayerNameEntryMenu.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apName
-void N66A540::Owner::FUN_0066a540(void* item){if(item){target->list.FUN_004019c0(item,0);target->Update(0x20);FUN_006854e0();}tile->FUN_00bee190(0x1772,1.0f,true);state=2;}
+void N66A540::Owner::PlayerNameEntryMenu_Finish(void* item){if(item){target->list.BSStringT_Set(item,0);target->Update(0x20);StatsMenu_UpdatePlayerName();}tile->FUN_00bee190(0x1772,1.0f,true);state=2;}
 }   // namespace f3m_0066a540
 
 // @f3 0x0067b860
-// Proposed name (inferred, medium confidence): StartMenu::UpdateFootstepVolumeOption
+// name: inferred, medium confidence: StartMenu::UpdateFootstepVolumeOption
 extern float DAT_01179118; extern const double DAT_00db7de8;
 namespace f3m_0067b860 {
 namespace sliderb86 {
 struct Menu { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; unsigned int flags; bool Active(){return (flags>>5)&1;} }; extern Menu* DAT_010770ac;
-struct Slider { float FUN_00bcf730(); void FUN_00bcf7a0(float); }; extern Slider* DAT_011790c8;
-float __cdecl FUN_0047ca30(float,float);
+struct Slider { float BSAudio_GetFootVolume(); void BSAudio_SetFootVolume(float); }; extern Slider* DAT_011790c8;
+float __cdecl BSRoundToNearest(float,float);
 struct Argument { int unk000; int unk004; int unk008; int unk00C; int unk010; int value; int scaled; int unk1C; unsigned int count; };
-void __cdecl FUN_0067b860(Argument* argument) {
+void __cdecl StartMenu_UpdateFootstepVolumeOption(Argument* argument) {
  if(argument) {
  Menu* menu=DAT_010770ac;
  if(menu && menu->Active()) DAT_01179118=(float)argument->value/(float)(argument->count-1);
  else {
  float denominator=(float)(argument->count-1);
- argument->value=(int)FUN_0047ca30((float)(DAT_011790c8->FUN_00bcf730()*denominator),1.0f);
- argument->scaled=(int)FUN_0047ca30((float)(denominator*DAT_00db7de8),1.0f);
+ argument->value=(int)BSRoundToNearest((float)(DAT_011790c8->BSAudio_GetFootVolume()*denominator),1.0f);
+ argument->scaled=(int)BSRoundToNearest((float)(denominator*DAT_00db7de8),1.0f);
  return;
  }
  }
- DAT_011790c8->FUN_00bcf7a0(DAT_01179118);
+ DAT_011790c8->BSAudio_SetFootVolume(DAT_01179118);
 }
 }
 }   // namespace f3m_0067b860
@@ -5634,12 +5640,12 @@ void __cdecl FUN_0067b860(Argument* argument) {
 // @f3 0x0066aff0
 namespace f3m_0066aff0 {
 namespace Count66af {
-struct Tile {float FUN_00becf40(int);};
-struct Owner {Tile* tile;unsigned FUN_0066aff0();};
+struct Tile {float Tile_GetFloat(int);};
+struct Owner {Tile* tile;unsigned RaceSexMenu_MenuOption_GetIncrement();};
 // pdb: RaceSexMenu::MenuOption::GetIncrement | RaceSexMenu.obj | fnv360_0822_retail, objrun, medium
-unsigned Owner::FUN_0066aff0() {
+unsigned Owner::RaceSexMenu_MenuOption_GetIncrement() {
     if(tile) {
-        float value=tile->FUN_00becf40(0x100a);
+        float value=tile->Tile_GetFloat(0x100a);
         if(value<=1.0f) return 1;
         return (unsigned)value;
     }
@@ -5650,9 +5656,9 @@ unsigned Owner::FUN_0066aff0() {
 
 // @f3 0x0067cf00
 namespace f3m_0067cf00 {
-namespace Deletecf00 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; struct Array; extern int DAT_00e08060; extern void (__thiscall* DAT_00e08068)(Array*,void*); struct Array { void* table; void* data; unsigned size; unsigned capacity; Array* FUN_0067cf00(unsigned); };
+namespace Deletecf00 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; struct Array; extern int DAT_00e08060; extern void (__thiscall* DAT_00e08068)(Array*,void*); struct Array { void* table; void* data; unsigned size; unsigned capacity; Array* BSSimpleArray_ScalarDeletingDestructor_85(unsigned); };
 // pdb: BSSimpleArray<StartMenu::UserOption *,1024>::`scalar deleting destructor' | StartMenu.obj | fnv360_0822_retail, vtable, medium
-Array* Array::FUN_0067cf00(unsigned mode) { table=&DAT_00e08060; if(data) { DAT_00e08068(this,data); data=0; capacity=0; size=0; } if(mode&1) DAT_01090a78.FUN_0086ba60(this); return this; } }
+Array* Array::BSSimpleArray_ScalarDeletingDestructor_85(unsigned mode) { table=&DAT_00e08060; if(data) { DAT_00e08068(this,data); data=0; capacity=0; size=0; } if(mode&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; } }
 }   // namespace f3m_0067cf00
 
 // @f3 0x0067bdd0
@@ -5889,14 +5895,14 @@ struct Menu {
     int unk198;
     int unk19C;
     unsigned flags;
-    void FUN_0067ed50();
+    void StartMenu_PrepSaveLoad();
 };
 extern Menu* DAT_010770ac;
 void __cdecl FUN_0067f8e0() {
     if(DAT_010770ac) {
         DAT_010770ac->tile->FUN_00bee190(0x1004,0.0f,true);
         DAT_010770ac->flags|=8;
-        DAT_010770ac->FUN_0067ed50();
+        DAT_010770ac->StartMenu_PrepSaveLoad();
     }
 }
 }
@@ -7533,7 +7539,7 @@ unsigned unk54;
 unsigned unk58;
 // pdb: RepairServicesMenu::DoLeave | RepairServicesMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-Tile*selected;void FUN_006732f0(unsigned,unsigned);};void Owner::FUN_006732f0(unsigned event,unsigned unused){if(event==17){selected->FUN_00bee190(0xfaf,1.0f,true);first->FUN_00bee190(0xfa3,0.0f,true);second->FUN_00bee190(0xfa3,0.0f,true);}}}
+Tile*selected;void RepairServicesMenu_DoLeave(unsigned,unsigned);};void Owner::RepairServicesMenu_DoLeave(unsigned event,unsigned unused){if(event==17){selected->FUN_00bee190(0xfaf,1.0f,true);first->FUN_00bee190(0xfa3,0.0f,true);second->FUN_00bee190(0xfa3,0.0f,true);}}}
 }   // namespace f3m_006732f0
 
 // @f3 0x0066b0d0
@@ -7557,11 +7563,11 @@ unsigned long N679690::Timer::FUN_00679690(){if(start>0){if(end>0)return end-sta
 namespace f3m_00672880 {
 namespace HandleMenuEvent {
 struct Tile {void FUN_00bee190(unsigned int,float,bool);};
-struct List {unsigned int FUN_00629f00();};
-struct Menu {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;Tile* secondary;Tile* primary;int unk50;int unk54;int unk58; List list;void FUN_00672880(unsigned int,void*);};
+struct List {unsigned int ListBox_NumUnfiltered();};
+struct Menu {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;Tile* secondary;Tile* primary;int unk50;int unk54;int unk58; List list;void RepairMenu_DoLeave(unsigned int,void*);};
 // pdb: RepairMenu::DoLeave | RepairMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu::FUN_00672880(unsigned int event,void*){if(event==14){primary->FUN_00bee190(0xfa3,0.0f,true);if(list.FUN_00629f00()>1)secondary->FUN_00bee190(0xfa3,0.0f,true);}}
+void Menu::RepairMenu_DoLeave(unsigned int event,void*){if(event==14){primary->FUN_00bee190(0xfa3,0.0f,true);if(list.ListBox_NumUnfiltered()>1)secondary->FUN_00bee190(0xfa3,0.0f,true);}}
 }
 }   // namespace f3m_00672880
 
@@ -7579,16 +7585,16 @@ void __cdecl FUN_006796c0(int,Object* object) {if(object) object->table->destroy
 namespace f3m_006633c0 {
 // pdb: ListBox<TESObjectREFR *>::Sort | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompareFn
-namespace Update{struct Member{void FUN_0067cf50(void*);};struct Owner{unsigned unk00;Member member;void FUN_006620c0();void FUN_006633c0(void*);};void Owner::FUN_006633c0(void*value){member.FUN_0067cf50(value);FUN_006620c0();}}
+namespace Update{struct Member{void BSSimpleList_Sort(void*);};struct Owner{unsigned unk00;Member member;void ListBox_Synchronize_10();void ListBox_Sort_11(void*);};void Owner::ListBox_Sort_11(void*value){member.BSSimpleList_Sort(value);ListBox_Synchronize_10();}}
 }   // namespace f3m_006633c0
 
 // @f3 0x0067cdf0
 namespace f3m_0067cdf0 {
 namespace SmallCountDifference {
-extern char DAT_00e03f78[];int FUN_00becd70(const char*,int);struct Control {double FUN_00becf40(int);};struct Node {void* item;Node* next;};struct List {Node head;Node* Head(){return &head;}};
-struct Owner {int unk00;List list;Control* control;unsigned FUN_0067cdf0();};
+extern char DAT_00e03f78[];int Tile_AddUserTrait(const char*,int);struct Control {double Tile_GetFloat(int);};struct Node {void* item;Node* next;};struct List {Node head;Node* Head(){return &head;}};
+struct Owner {int unk00;List list;Control* control;unsigned ListBox_NumUnfiltered_11();};
 // pdb: ListBox<BGSSaveLoadFileEntry *>::NumUnfiltered | StartMenu.obj | fnv360_0822_retail, call_gap, medium
-unsigned Owner::FUN_0067cdf0(){static int DAT_01077224=FUN_00becd70(DAT_00e03f78,-1);unsigned count=0;for(Node* node=list.Head();node;node=node->next)if(node->item)++count;return count-(unsigned)control->FUN_00becf40(DAT_01077224);}
+unsigned Owner::ListBox_NumUnfiltered_11(){static int DAT_01077224=Tile_AddUserTrait(DAT_00e03f78,-1);unsigned count=0;for(Node* node=list.Head();node;node=node->next)if(node->item)++count;return count-(unsigned)control->Tile_GetFloat(DAT_01077224);}
 }
 }   // namespace f3m_0067cdf0
 
@@ -7708,8 +7714,8 @@ namespace N67A3D0 {struct State{
  int unknown194;
  int unknown198;
  int unknown19c;
- unsigned flags;__forceinline bool Active(){return (flags>>5)&1;}};extern State*DAT_010770ac;extern float DAT_0107bce0;struct Record{int unknown00,unknown04,unknown08,unknown0c,unknown10;int current,step,unknown1c;unsigned count;};float FUN_0047ca30(float,float);}
-void FUN_0067a3d0(N67A3D0::Record*record){using namespace N67A3D0;const double scale=0.0095f;const double bias=0.0005f;if(N67A3D0::DAT_010770ac&&N67A3D0::DAT_010770ac->Active()){float fraction=(float)record->current/(record->count-1);DAT_0107bce0=fraction*scale+bias;return;}float range=(float)(record->count-1);record->current=(int)FUN_0047ca30((float)((DAT_0107bce0-bias)/scale)*range,1.0f);float increment=range*(double)0.15789475f;record->step=(int)FUN_0047ca30(increment,1.0f);}
+ unsigned flags;__forceinline bool Active(){return (flags>>5)&1;}};extern State*DAT_010770ac;extern float DAT_0107bce0;struct Record{int unknown00,unknown04,unknown08,unknown0c,unknown10;int current,step,unknown1c;unsigned count;};float BSRoundToNearest(float,float);}
+void FUN_0067a3d0(N67A3D0::Record*record){using namespace N67A3D0;const double scale=0.0095f;const double bias=0.0005f;if(N67A3D0::DAT_010770ac&&N67A3D0::DAT_010770ac->Active()){float fraction=(float)record->current/(record->count-1);DAT_0107bce0=fraction*scale+bias;return;}float range=(float)(record->count-1);record->current=(int)BSRoundToNearest((float)((DAT_0107bce0-bias)/scale)*range,1.0f);float increment=range*(double)0.15789475f;record->step=(int)BSRoundToNearest(increment,1.0f);}
 }   // namespace f3m_0067a3d0
 
 // @f3 0x0066bcc0
@@ -7733,18 +7739,18 @@ int List::FUN_0066bcc0(const int* value){
 // @f3 0x006637f0
 namespace f3m_006637f0 {
 namespace Update6637 {
-struct Member{void FUN_0067cf50(void*);};
-struct Object{int unk00;Member member;void FUN_00662140();void FUN_006637f0(void*);};
+struct Member{void BSSimpleList_Sort(void*);};
+struct Object{int unk00;Member member;void ListBox_Synchronize_11();void ListBox_Sort_12(void*);};
 // pdb: ListBox<BGSQuestObjective *>::Sort | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompareFn
-void Object::FUN_006637f0(void* value){member.FUN_0067cf50(value);FUN_00662140();}
+void Object::ListBox_Sort_12(void* value){member.BSSimpleList_Sort(value);ListBox_Synchronize_11();}
 }
 }   // namespace f3m_006637f0
 
 // @f3 0x0067a5d0
 namespace f3m_0067a5d0 {
-namespace reset5d0 {struct State {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; unsigned flags;};extern State* DAT_010770ac;unsigned char __cdecl FUN_00619750();
-unsigned char __cdecl FUN_0067a5d0(){State* state=DAT_010770ac;if(state)state->flags&=~0x100;return FUN_00619750();}
+namespace reset5d0 {struct State {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; unsigned flags;};extern State* DAT_010770ac;unsigned char __cdecl Interface_GetMessageMenuResult();
+unsigned char __cdecl FUN_0067a5d0(){State* state=DAT_010770ac;if(state)state->flags&=~0x100;return Interface_GetMessageMenuResult();}
 }
 }   // namespace f3m_0067a5d0
 
@@ -7826,11 +7832,11 @@ struct BookControl6f5f80 {
 };
 // pdb: SPECIALBookMenu::RefreshRightAVButton | SPECIALBookMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apButton
-void __cdecl FUN_00675f80(MenuControl* control) {
+void __cdecl SPECIALBookMenu_RefreshRightAVButton(MenuControl* control) {
     BookControl6f5f80* book = (BookControl6f5f80*)control;
     int id = book->id;
     int count = DAT_0107a104->counts.v7(id);
-    if (count >= 10 || (DAT_01077040 && f3_00674df0::FUN_00674df0(DAT_01077040) >= DAT_01077040->unk58))
+    if (count >= 10 || (DAT_01077040 && f3_00674df0::SPECIALBookMenu_GetTotalPointsUsed(DAT_01077040) >= DAT_01077040->unk58))
         book->state->flags |= 1;
     else
         book->state->flags &= 0xfffffffe;
@@ -7960,10 +7966,10 @@ struct Owner {
  int unk1C4;
  int unk1C8;
  void* id;
- void FUN_00679740();
+ void StartMenu_UpdateCanLoadStatus();
 };
 // pdb: StartMenu::UpdateCanLoadStatus | StartMenu.obj | fnv360_0822_retail, objrun, medium
-void Owner::FUN_00679740() {
+void Owner::StartMenu_UpdateCanLoadStatus() {
  bool enabled=DAT_010799fc && DAT_010799fc->FUN_006d51a0();
  if(first) first->FUN_00bee190(id,(float)(int)enabled,1);
  if(second) {
@@ -7975,7 +7981,7 @@ void Owner::FUN_00679740() {
 
 // @f3 0x0066e530
 namespace f3m_0066e530 {
-unsigned char __cdecl FUN_00619750();
+unsigned char __cdecl Interface_GetMessageMenuResult();
 struct Handler {void FUN_0055a310(int,int,int);};
 struct GlobalState {
  int unk00;
@@ -8038,23 +8044,23 @@ struct GlobalState {
  int unkE4;
  int unkE8;
  unsigned int flags;
- bool FUN_0066d6c0(int,int,int);
- void FUN_0066d910(int,int,int);
- void FUN_0066bad0();
+ bool RaceSexMenu_UpdateFaceSliderValues(int,int,int);
+ void RaceSexMenu_UpdatePlayerHead(int,int,int);
+ void RaceSexMenu_UpdatePlayerBody();
 };
 // pdb: RaceSexMenu::Randomize | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
 void FUN_0066e530() {
- if(((GlobalState*)DAT_01076dd4) && (FUN_00619750()==1 || ((unsigned char)(((GlobalState*)DAT_01076dd4)->flags>>7)&1))) {
+ if(((GlobalState*)DAT_01076dd4) && (Interface_GetMessageMenuResult()==1 || ((unsigned char)(((GlobalState*)DAT_01076dd4)->flags>>7)&1))) {
   ((GlobalState*)DAT_01076dd4)->handler->FUN_0055a310(1,0,1);
   ((GlobalState*)DAT_01076dd4)->flags |= 0x80;
   GlobalState* first=((GlobalState*)DAT_01076dd4);
   unsigned int index=0;
-  while(first->FUN_0066d6c0(10,19,0) && index++<3) {}
+  while(first->RaceSexMenu_UpdateFaceSliderValues(10,19,0) && index++<3) {}
   GlobalState* second=((GlobalState*)DAT_01076dd4);
   index=0;
-  while(second->FUN_0066d6c0(19,20,1) && index++<3) {}
-  ((GlobalState*)DAT_01076dd4)->FUN_0066d910(1,1,0);
-  ((GlobalState*)DAT_01076dd4)->FUN_0066bad0();
+  while(second->RaceSexMenu_UpdateFaceSliderValues(19,20,1) && index++<3) {}
+  ((GlobalState*)DAT_01076dd4)->RaceSexMenu_UpdatePlayerHead(1,1,0);
+  ((GlobalState*)DAT_01076dd4)->RaceSexMenu_UpdatePlayerBody();
   ((GlobalState*)DAT_01076dd4)->flags &= ~0x100u;
   ((GlobalState*)DAT_01076dd4)->flags &= ~0x200u;
  }
@@ -8062,21 +8068,21 @@ void FUN_0066e530() {
 }   // namespace f3m_0066e530
 
 // @f3 0x0066a6c0
-// Proposed name (inferred, medium confidence): PlayerNameEntryMenu::DoIdle
+// name: inferred, medium confidence: PlayerNameEntryMenu::DoIdle
 namespace PendingString {
 extern char* DAT_01077410;
 extern unsigned short DAT_01077414;
 extern unsigned short DAT_01077416;
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct Owner {
- void FUN_0066a540(char*);
- void FUN_0066a6c0();
+ void PlayerNameEntryMenu_Finish(char*);
+ void PlayerNameEntryMenu_DoIdle();
 };
-void Owner::FUN_0066a6c0() {
+void Owner::PlayerNameEntryMenu_DoIdle() {
  if(DAT_01077410) {
-  FUN_0066a540(DAT_01077410);
-  if(DAT_01077410) DAT_01090a78.FUN_0086ba60(DAT_01077410);
+  PlayerNameEntryMenu_Finish(DAT_01077410);
+  if(DAT_01077410) DAT_01090a78.MemoryManager_Deallocate(DAT_01077410);
   DAT_01077410=0;
   DAT_01077416=0;
   DAT_01077414=0;
@@ -8100,7 +8106,7 @@ FUN_00668b10::FUN_00668b10():FUN_00bfcfe0(){table=DAT_00e0706c;list.FUN_0063d7e0
 // @f3 0x0066ba80
 namespace f3m_0066ba80 {
 namespace current66b {
-struct Item { int unk00; unsigned kind; void FUN_0066b4c0(unsigned); };
+struct Item { int unk00; unsigned kind; void RaceSexMenu_MenuOption_SetValue(unsigned); };
 struct Node { Node* next;Node* prev;Item* item; };
 struct List { Node* head; };
 struct Iterator { Node* node; Item*& Next() { Item*& item=node->item;node=node->next;return item; } };
@@ -8132,9 +8138,9 @@ void Owner::FUN_0066ba80(Color color) {
  while(iterator.node) {
   Item* item=iterator.Next();
   switch(item->kind) {
-   case 0x1d: item->FUN_0066b4c0(color.channel.r);break;
-   case 0x1e: item->FUN_0066b4c0(color.channel.g);break;
-   case 0x1f: item->FUN_0066b4c0((unsigned char)(color.packed>>16));break;
+   case 0x1d: item->RaceSexMenu_MenuOption_SetValue(color.channel.r);break;
+   case 0x1e: item->RaceSexMenu_MenuOption_SetValue(color.channel.g);break;
+   case 0x1f: item->RaceSexMenu_MenuOption_SetValue((unsigned char)(color.packed>>16));break;
   }
  }
 }
@@ -8143,7 +8149,7 @@ void Owner::FUN_0066ba80(Color color) {
 
 // @f3 0x00676880
 namespace f3m_00676880 {
-namespace N676880 {struct Handle{unsigned id;bool valid;unsigned state;Handle&operator=(const Handle&other){id=other.id;valid=other.valid;state=other.state;return*this;}bool FUN_00bd00c0(int);};struct AudioManager{Handle* FUN_00bcfcd0(Handle*,const char*,unsigned);};extern AudioManager*DAT_011790c8;struct Menu{void FUN_006763b0();};extern Menu*DAT_01077040;struct Values;struct Table{
+namespace N676880 {struct Handle{unsigned id;bool valid;unsigned state;Handle&operator=(const Handle&other){id=other.id;valid=other.valid;state=other.state;return*this;}bool BSSoundHandle_Play(int);};struct AudioManager{Handle* BSAudio_GetSoundHandleByName(Handle*,const char*,unsigned);};extern AudioManager*DAT_011790c8;struct Menu{void FUN_006763b0();};extern Menu*DAT_01077040;struct Values;struct Table{
  void*unknown00;
  void*unknown04;
  void*unknown08;
@@ -8204,7 +8210,7 @@ namespace N676880 {struct Handle{unsigned id;bool valid;unsigned state;Handle&op
  int index;};}
 // pdb: SPECIALBookMenu::DecreaseActorValue | SPECIALBookMenu.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apAVButton
-void FUN_00676880(N676880::Data*data){using namespace N676880;if(N676880::DAT_01077040){int index=data->index;if(index!=-1){int count=N676880::DAT_0107a104->values.Get(index);if(count>1){Handle handle={0xffffffff,false,0};Handle temp;handle=*N676880::DAT_011790c8->FUN_00bcfcd0(&temp,"OBJBookSpecialNumber",0x121);handle.FUN_00bd00c0(0);}int next=count-1;if(next<=1)next=1;N676880::DAT_0107a104->FUN_0076b7f0(index,next);}N676880::DAT_01077040->FUN_006763b0();}}
+void FUN_00676880(N676880::Data*data){using namespace N676880;if(N676880::DAT_01077040){int index=data->index;if(index!=-1){int count=N676880::DAT_0107a104->values.Get(index);if(count>1){Handle handle={0xffffffff,false,0};Handle temp;handle=*N676880::DAT_011790c8->BSAudio_GetSoundHandleByName(&temp,"OBJBookSpecialNumber",0x121);handle.BSSoundHandle_Play(0);}int next=count-1;if(next<=1)next=1;N676880::DAT_0107a104->FUN_0076b7f0(index,next);}N676880::DAT_01077040->FUN_006763b0();}}
 }   // namespace f3m_00676880
 
 // @f3 0x0067f830
@@ -8360,26 +8366,26 @@ struct Owner {
  unsigned short count;
  unsigned short unk1E;
  float total;
- void FUN_0065f300(Control*);
- void FUN_0065f6f0();
- void FUN_0065ddb0();
+ void ListBox_InitTilePosition(Control*);
+ void ListBox_SetTotalListHeight_11();
+ void ListBox_UpdateHighlightBoxPos_12();
  Node* Head() {return &head;}
- void FUN_006620c0();
+ void ListBox_Synchronize_10();
 };
 // pdb: ListBox<TESObjectREFR *>::Synchronize | MapMenu.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_006620c0() {
+void Owner::ListBox_Synchronize_10() {
  total=0.0f;
  count=0;
  Node* node=Head();
  while(node && node->item) {
   if(!node->item->hidden) {
    SetIndex(node->item->control,count++);
-   FUN_0065f300(node->item->control);
+   ListBox_InitTilePosition(node->item->control);
   }
   node=node->next;
  }
- FUN_0065f6f0();
- FUN_0065ddb0();
+ ListBox_SetTotalListHeight_11();
+ ListBox_UpdateHighlightBoxPos_12();
 }
 }
 }   // namespace f3m_006620c0
@@ -8388,9 +8394,9 @@ void Owner::FUN_006620c0() {
 namespace menu_rebuild {
 struct TileValue {
  void Tile_Value_ClearActions();
- void FUN_00beb200(float value, int propagate);
+ void Tile_Value_SetFloat(float value, int propagate);
 };
-struct TileName { void FUN_004019c0(const char*, int); };
+struct TileName { void BSStringT_Set(const char*, int); };
 struct MenuTile {
  int unk00;
  int unk04;
@@ -8401,13 +8407,13 @@ struct MenuTile {
  int unk18;
  int unk1c;
  TileName name;
- double FUN_00becf40(int property);
+ double Tile_GetFloat(int property);
  void Tile_AddFadeControl(int property,float from,float to,float duration,int mode);
- void FUN_00bf11a0(int property,const char* text,int propagate);
+ void Tile_Set(int property,const char* text,int propagate);
  void FUN_00bee190(int property,float value,int propagate);
- MenuTile* FUN_00bed3c0(int id);
+ MenuTile* Tile_GetChildByID(int id);
  TileValue* Tile_GetValueQ(int property);
- TileValue* FUN_00bece90(int property);
+ TileValue* Tile_GetValue(int property);
 };
 struct Option;
 typedef void (__cdecl *OptionCallback)(Option*);
@@ -8428,8 +8434,8 @@ struct Option {
 struct OptionList {
  virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
  virtual void v10(); virtual void v14(); virtual void v18(); virtual void Clear();
- void FUN_0067a7f0(int);
- MenuTile* FUN_0067f1b0(Option*,const char*,int,const char*);
+ void ListBox_SetEnabled_4(int);
+ MenuTile* ListBox_AddItem_11(Option*,const char*,int,const char*);
 };
 struct Menu {
  int unk000;
@@ -8548,8 +8554,8 @@ struct Menu {
  int unk1c4;
  MenuTile* tile1c8;
  int unk1cc;
- void FUN_0067c780(Option*, MenuTile*);
- void FUN_0067f920(unsigned mask);
+ void StartMenu_DisplayOption(Option*, MenuTile*);
+ void StartMenu_PopulateOptionsListBox(unsigned mask);
 };
 extern double DAT_00db38b0;
 extern Menu* DAT_010770ac;
@@ -8557,80 +8563,80 @@ extern const char* DAT_00f647f4;
 struct OptionArray { Option** data; unsigned count; Option*& operator[](unsigned i) { return data[i]; } unsigned Size() const { return count; } };
 extern OptionArray userOptions, basicOptions;
 extern const char DAT_00e08010, DAT_00e0802c, DAT_00e08220;
-int __cdecl FUN_00becd70(const char*,int);
+int __cdecl Tile_AddUserTrait(const char*,int);
 void __cdecl FUN_0067a4c0(Option*);
 void __cdecl FUN_0067bd00(Option*);
-bool __cdecl FUN_00477b00();
+bool __cdecl Interface_Has360Controller();
 struct ControllerState { unsigned packet, buttons, axes0, axes1; };
 int __stdcall FUN_007f3746(unsigned, ControllerState*);
 
 // pdb: StartMenu::PopulateOptionsListBox | StartMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiModes
-void Menu::FUN_0067f920(unsigned mask)
+void Menu::StartMenu_PopulateOptionsListBox(unsigned mask)
 {
  list.Clear();
- list.FUN_0067a7f0(1);
- int alpha=FUN_00becd70(&DAT_00e08010,-1);
- if(tile030->FUN_00becf40(alpha) < 255.0)
+ list.ListBox_SetEnabled_4(1);
+ int alpha=Tile_AddUserTrait(&DAT_00e08010,-1);
+ if(tile030->Tile_GetFloat(alpha) < 255.0)
   tile030->Tile_AddFadeControl(alpha,0.0f,255.0f,0.25f,0);
- tile038->FUN_00bf11a0(0xfc4,DAT_00f647f4,1);
+ tile038->Tile_Set(0xfc4,DAT_00f647f4,1);
  for(unsigned i=0;i<userOptions.Size();++i) {
   if(userOptions[i]->mask & mask) {
   ControllerState state;
   if((userOptions[i]->callback==FUN_0067a4c0 || userOptions[i]->callback==FUN_0067bd00) && FUN_007f3746(0,&state)) {
    tile1c8=0;
   } else {
-  MenuTile* tile=list.FUN_0067f1b0(userOptions[i],userOptions[i]->label,0,userOptions[i]->tileTemplate);
+  MenuTile* tile=list.ListBox_AddItem_11(userOptions[i],userOptions[i]->label,0,userOptions[i]->tileTemplate);
   if(userOptions[i]->callback==FUN_0067bd00) {
    tile1c8=tile;
-   tile->FUN_00bee190(DAT_010770ac->unk1cc,(float)FUN_00477b00(),1);
+   tile->FUN_00bee190(DAT_010770ac->unk1cc,(float)Interface_Has360Controller(),1);
   }
   if(userOptions[i]->kind==2)
    tile->FUN_00bee190(0x1007,(float)(userOptions[i]->count-1),1);
   if(userOptions[i]->limit)
    tile->FUN_00bee190(0x1008,(float)userOptions[i]->limit,1);
-  FUN_0067c780(userOptions[i],tile);
+  StartMenu_DisplayOption(userOptions[i],tile);
   }
   }
  }
  for(unsigned i=0;i<basicOptions.Size();++i) {
   if(!(basicOptions[i]->mask & mask)) continue;
-  MenuTile* tile=list.FUN_0067f1b0(basicOptions[i],basicOptions[i]->label,0,&DAT_00e0802c);
-  tile->name.FUN_004019c0(basicOptions[i]->label,0);
+  MenuTile* tile=list.ListBox_AddItem_11(basicOptions[i],basicOptions[i]->label,0,&DAT_00e0802c);
+  tile->name.BSStringT_Set(basicOptions[i]->label,0);
   tile->FUN_00bee190(0x1007,16.0f,1);
-  MenuTile* child=tile->FUN_00bed3c0(100);
+  MenuTile* child=tile->Tile_GetChildByID(100);
   TileValue* value=child->Tile_GetValueQ(0xfa3);
-  value->Tile_Value_ClearActions(); value->FUN_00beb200(0.0f,1);
-  value=child->FUN_00bece90(0xfaf);
-  value->Tile_Value_ClearActions(); value->FUN_00beb200(0.0f,1);
-  child=tile->FUN_00bed3c0(102);
+  value->Tile_Value_ClearActions(); value->Tile_Value_SetFloat(0.0f,1);
+  value=child->Tile_GetValue(0xfaf);
+  value->Tile_Value_ClearActions(); value->Tile_Value_SetFloat(0.0f,1);
+  child=tile->Tile_GetChildByID(102);
   value=child->Tile_GetValueQ(0xfa3);
-  value->Tile_Value_ClearActions(); value->FUN_00beb200(0.0f,1);
-  value=child->FUN_00bece90(0xfaf);
-  value->Tile_Value_ClearActions(); value->FUN_00beb200(0.0f,1);
-  child=tile->FUN_00bed3c0(101);
+  value->Tile_Value_ClearActions(); value->Tile_Value_SetFloat(0.0f,1);
+  value=child->Tile_GetValue(0xfaf);
+  value->Tile_Value_ClearActions(); value->Tile_Value_SetFloat(0.0f,1);
+  child=tile->Tile_GetChildByID(101);
   value=child->Tile_GetValueQ(0xfa3);
-  value->Tile_Value_ClearActions(); value->FUN_00beb200(1.0f,1);
-  value=child->FUN_00bece90(0xfaf);
-  value->Tile_Value_ClearActions(); value->FUN_00beb200(0.0f,1);
+  value->Tile_Value_ClearActions(); value->Tile_Value_SetFloat(1.0f,1);
+  value=child->Tile_GetValue(0xfaf);
+  value->Tile_Value_ClearActions(); value->Tile_Value_SetFloat(0.0f,1);
  }
  float maximum=0.0f;
- if(mask&8) { float candidate=(float)tile004->FUN_00becf40(0x1005); if(DAT_00db38b0>candidate) {} else maximum=candidate; }
- if(mask&16) { float candidate=(float)tile004->FUN_00becf40(0x1006); if(maximum>candidate) {} else maximum=candidate; }
- if(mask&32) { float candidate=(float)tile004->FUN_00becf40(0x1007); if(maximum>candidate) {} else maximum=candidate; }
- if(mask&64) { float candidate=(float)tile004->FUN_00becf40(0x1008); if(maximum>candidate) {} else maximum=candidate; }
- tile004->FUN_00bee190(FUN_00becd70(&DAT_00e08220,-1),maximum,1);
+ if(mask&8) { float candidate=(float)tile004->Tile_GetFloat(0x1005); if(DAT_00db38b0>candidate) {} else maximum=candidate; }
+ if(mask&16) { float candidate=(float)tile004->Tile_GetFloat(0x1006); if(maximum>candidate) {} else maximum=candidate; }
+ if(mask&32) { float candidate=(float)tile004->Tile_GetFloat(0x1007); if(maximum>candidate) {} else maximum=candidate; }
+ if(mask&64) { float candidate=(float)tile004->Tile_GetFloat(0x1008); if(maximum>candidate) {} else maximum=candidate; }
+ tile004->FUN_00bee190(Tile_AddUserTrait(&DAT_00e08220,-1),maximum,1);
 }
 }
 
 // @f3 0x00668390
 namespace f3m_00668390 {
 namespace display390 {
-struct Widget {void FUN_00bee190(int,float,int);};struct Menu {int unk00;Widget* widget;void FUN_00bfcac0();void FUN_00bfc470();};extern Menu* DAT_01076cec;
+struct Widget {void FUN_00bee190(int,float,int);};struct Menu {int unk00;Widget* widget;void FUN_00bfcac0();void Menu_StartFadeOut();};extern Menu* DAT_01076cec;
 struct State {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; unsigned flags;};extern State* DAT_010770ac;
-int __cdecl FUN_0061a9a0();bool __cdecl FUN_00619b80();void __cdecl FUN_00619ba0(int);
+int __cdecl FUN_0061a9a0();bool __cdecl Interface_InDialog();void __cdecl Interface_SetDialogPause(int);
 // pdb: MessageMenu::Close | MessageMenu.obj | fnv360_0822_retail, call_gap, low
-void __cdecl FUN_00668390(){if(DAT_01076cec){DAT_01076cec->widget->FUN_00bee190(0x1772,1.0f,1);if(FUN_0061a9a0())DAT_01076cec->FUN_00bfcac0();else DAT_01076cec->FUN_00bfc470();if(FUN_00619b80() && (!DAT_010770ac || !(DAT_010770ac->flags&1)))FUN_00619ba0(0);}}
+void __cdecl FUN_00668390(){if(DAT_01076cec){DAT_01076cec->widget->FUN_00bee190(0x1772,1.0f,1);if(FUN_0061a9a0())DAT_01076cec->FUN_00bfcac0();else DAT_01076cec->Menu_StartFadeOut();if(Interface_InDialog() && (!DAT_010770ac || !(DAT_010770ac->flags&1)))Interface_SetDialogPause(0);}}
 }
 }   // namespace f3m_00668390
 
@@ -10552,7 +10558,7 @@ struct Control {void FUN_00bee190(int,float,int);};
 inline int IsHandled(int event) {if(event==100) return 1;if(event==101) return 1;return 0;}
 // pdb: StartMenu::DoDownClick | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void __stdcall FUN_00679710(int event,Control* control) {
+void __stdcall StartMenu_DoDownClick(int event,Control* control) {
  if(control && IsHandled(event)) control->FUN_00bee190(0xff5,DAT_00db38b8,1);
 }
 }
@@ -10682,11 +10688,12 @@ unsigned flags;unsigned unk1a4,unk1a8,unk1ac;Option*selected;void FUN_0067bd60()
 }   // namespace f3m_0067bd60
 
 // @f3 0x00673210
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00673210 {
-namespace N673210 {extern unsigned DAT_01076f54;struct Tile{bool FUN_00becf80(unsigned);};struct Value{double FUN_0047cf30(int);bool ItemChange_GetWorn(int);};struct Record{Tile*tile;Value*value;};}
+namespace N673210 {extern unsigned DAT_01076f54;struct Tile{bool Tile_IsTrue(unsigned);};struct Value{double ItemChange_GetItemHealth(int);bool ItemChange_GetWorn(int);};struct Record{Tile*tile;Value*value;};}
 // pdb: RepairServicesMenu::SortFunc | RepairServicesMenu.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apItem1, apItem2
-int FUN_00673210(N673210::Record*a,N673210::Record*b){using namespace N673210;int result=0;bool left=!a->tile->FUN_00becf80(N673210::DAT_01076f54);bool right=!b->tile->FUN_00becf80(N673210::DAT_01076f54);if(left&&!right)result=1;else if(!left&&right)return-1;else{double value=a->value->FUN_0047cf30(0);if(b->value->FUN_0047cf30(0)>value)result=1;else{value=a->value->FUN_0047cf30(0);if(b->value->FUN_0047cf30(0)<value)result=-1;else if(a->value->ItemChange_GetWorn(0))result=-1;else if(b->value->ItemChange_GetWorn(0))result=1;}}if(left&&right)result=-result;return result;}
+int RepairServicesMenu_SortFunc(N673210::Record*a,N673210::Record*b){using namespace N673210;int result=0;bool left=!a->tile->Tile_IsTrue(N673210::DAT_01076f54);bool right=!b->tile->Tile_IsTrue(N673210::DAT_01076f54);if(left&&!right)result=1;else if(!left&&right)return-1;else{double value=a->value->ItemChange_GetItemHealth(0);if(b->value->ItemChange_GetItemHealth(0)>value)result=1;else{value=a->value->ItemChange_GetItemHealth(0);if(b->value->ItemChange_GetItemHealth(0)<value)result=-1;else if(a->value->ItemChange_GetWorn(0))result=-1;else if(b->value->ItemChange_GetWorn(0))result=1;}}if(left&&right)result=-result;return result;}
 }   // namespace f3m_00673210
 
 // @f3 0x0067d210
@@ -10697,7 +10704,7 @@ struct Menu {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;i
 static __forceinline unsigned char Bit3(unsigned int flags){return (unsigned char)(flags>>3)&1;}
 // pdb: StartMenu::SaveLoadFilterFn | StartMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apSaveGame
-unsigned int __cdecl FUN_0067d210(unsigned int mode){if(DAT_010770ac){if(Bit3(DAT_010770ac->flags)||mode)return 0;unsigned int count=0;for(Node* node=DAT_010770ac->Head();node;node=node->next)if(node->data)++count;if(count<=1)return 0;}return 1;}
+unsigned int __cdecl StartMenu_SaveLoadFilterFn(unsigned int mode){if(DAT_010770ac){if(Bit3(DAT_010770ac->flags)||mode)return 0;unsigned int count=0;for(Node* node=DAT_010770ac->Head();node;node=node->next)if(node->data)++count;if(count<=1)return 0;}return 1;}
 }
 }   // namespace f3m_0067d210
 
@@ -12648,11 +12655,11 @@ struct S {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14;
     int unk18; int unk1c; int unk20; int unk24;
     int values[21];
-    void FUN_0067f5a0(unsigned int index, int value);
+    void StartMenu_AttachTileByID(unsigned int index, int value);
 };
 // pdb: StartMenu::AttachTileByID | StartMenu.obj | fnv360_0721_beta, vtable, medium
 // pdb params: aiID, apTile
-void S::FUN_0067f5a0(unsigned int index, int value) {
+void S::StartMenu_AttachTileByID(unsigned int index, int value) {
     if (index <= 20)
         values[index] = value;
 }
@@ -12669,20 +12676,20 @@ struct Q67cb00
     int unk0c;
     SelectedObject* selected;
 
-    bool __thiscall FUN_0067ab40();
-    bool __thiscall FUN_0067c010(SelectedObject* object);
-    void __thiscall FUN_0067ad50();
-    bool __thiscall FUN_0067cb00(SelectedObject* object);
+    bool __thiscall ListBox_IsEnabled_15();
+    bool __thiscall ListBox_ContainsTile(SelectedObject* object);
+    void __thiscall ListBox_UpdateHighlightBoxPos_15();
+    bool __thiscall ListBox_Highlight_15(SelectedObject* object);
 };
 
 // pdb: ListBox<BGSSaveLoadFileEntry *>::Highlight | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apHighlightItem
-bool Q67cb00::FUN_0067cb00(SelectedObject* object)
+bool Q67cb00::ListBox_Highlight_15(SelectedObject* object)
 {
-    if (FUN_0067ab40()) {
-        if (!object || (FUN_0067c010(object) && object->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1)))) {
+    if (ListBox_IsEnabled_15()) {
+        if (!object || (ListBox_ContainsTile(object) && object->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1)))) {
             selected = object;
-            FUN_0067ad50();
+            ListBox_UpdateHighlightBoxPos_15();
             return true;
         }
     }
@@ -12725,13 +12732,13 @@ struct Menu {
     int unk28[5];
     Sub sub3C;
     void FUN_00bfc570(Tile* tile, bool b);
-    void FUN_00668e80();
-    void FUN_00bfd010(int a);
+    void MessageMenu_LoadNextMessage();
+    void Menu_PrepForVisibility(int a);
 };
 struct Tile {
-    Tile* FUN_00bf37b0(const char* path);
-    Menu* FUN_00beab90();
-    float FUN_00becf40(int id);
+    Tile* Tile_ReadFile(const char* path);
+    Menu* Tile_GetMenu();
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float v, bool b);
     Tile* Tile_GetChildByName(const char* name);
 };
@@ -12780,9 +12787,9 @@ struct Iface {
 struct Snd {
     int id; bool flag; int m8;
     Snd() : id(-1), flag(false), m8(0) {}
-    bool FUN_00bd00c0();
+    bool BSSoundHandle_Play();
 };
-struct Audio { Snd FUN_00bcfcd0(const char* name, int flags, int c); };
+struct Audio { Snd BSAudio_GetSoundHandleByName(const char* name, int flags, int c); };
 extern Iface* DAT_01075b24;
 extern Audio* DAT_011790c8;
 extern Menu* DAT_01076cec;
@@ -12794,37 +12801,37 @@ Menu* __cdecl Tile_GetMenuByClass(int id);
 int __cdecl Interface_GetTopMenuID();
 float __cdecl Tile_GetMaximumDepth();
 void* __cdecl FUN_00beb8c0(int a, const char* b);
-bool __cdecl FUN_00619b80();
-void __cdecl FUN_00619ba0(int a);
+bool __cdecl Interface_InDialog();
+void __cdecl Interface_SetDialogPause(int a);
 void __cdecl FUN_0061ab00(int a);
 
 // pdb: MessageMenu::Create | MessageMenu.obj | fnv360_0822_retail, ustr, medium
-bool __cdecl FUN_00669700()
+bool __cdecl MessageMenu_Create()
 {
     Iface* iface = DAT_01075b24;
     bool flag = false;
     Menu* old = Tile_GetMenuByClass(0x3e9);
     if (old) delete old;
     if (Interface_GetTopMenuID()) flag = true;
-    Tile* tile = iface->unk9C->FUN_00bf37b0("Data\\Menus\\message_menu.xml");
-    DAT_01076cec = tile->FUN_00beab90();
+    Tile* tile = iface->unk9C->Tile_ReadFile("Data\\Menus\\message_menu.xml");
+    DAT_01076cec = tile->Tile_GetMenu();
     if (DAT_01076cec && DAT_01076cec->GetID() == 0x3e9) {
         DAT_01076cec->FUN_00bfc570(tile, false);
         for (int i = 0; i < 5; i++)
             if (DAT_01076cec->unk28[i] == 0) return false;
-        DAT_011790c8->FUN_00bcfcd0("UIPopUpMessageWindow", 0x121, 0).FUN_00bd00c0();
-        if (tile->FUN_00becf40(0xfa7) == 6006.0f || tile->FUN_00becf40(0xfa7) == 102.0)
+        DAT_011790c8->BSAudio_GetSoundHandleByName("UIPopUpMessageWindow", 0x121, 0).BSSoundHandle_Play();
+        if (tile->Tile_GetFloat(0xfa7) == 6006.0f || tile->Tile_GetFloat(0xfa7) == 102.0)
             tile->FUN_00bee190(0xfad, Tile_GetMaximumDepth(), true);
         DAT_01076cec->sub3C.Init(DAT_01076cec->unk28[4]);
         if (DAT_01076cf0 < DAT_00f6b1a4 && DAT_00f6b1a0[DAT_01076cf0])
-            DAT_01076cec->FUN_00668e80();
+            DAT_01076cec->MessageMenu_LoadNextMessage();
         if (flag) {
             Tile* t = DAT_01076cec->unk04;
             float f = DAT_010732dc * 255.0;
             t->Tile_GetChildByName("MM_Background")->FUN_00bee190(0xfa9, f, true);
         }
-        if (FUN_00619b80()) FUN_00619ba0(1);
-        DAT_01076cec->FUN_00bfd010(0);
+        if (Interface_InDialog()) Interface_SetDialogPause(1);
+        DAT_01076cec->Menu_PrepForVisibility(0);
         FUN_0061ab00(0);
         return true;
     }
@@ -12905,7 +12912,7 @@ struct QHolder {
   QMode* unk40;
 };
 struct QTile : QHolder {
-  void FUN_00bfd8c0(void* x);
+  void TileImage_SetSourceTexture(void* x);
   void FUN_00bee190(int trait, float value, int update);
   void SetUInt(int trait, unsigned int v) { FUN_00bee190(trait, (float)v, 1); }
 };
@@ -12921,7 +12928,7 @@ struct QObj {
   virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
   virtual void v90(); virtual unsigned int v94(); virtual unsigned int v98();
 };
-struct QEntry { QObj* FUN_006cdc20(); };
+struct QEntry { QObj* BGSSaveLoadFileEntry_GetScreenshot(); };
 struct S {
   int unk00;
   int unk04;
@@ -13043,10 +13050,10 @@ bool S::FUN_0067d710(QEntry* e) {
     e = (QEntry*)r;
   }
   if (e) {
-    QObj* o = e->FUN_006cdc20();
+    QObj* o = e->BGSSaveLoadFileEntry_GetScreenshot();
     if (o) {
       QTile* t = unk54;
-      t->FUN_00bfd8c0(o);
+      t->TileImage_SetSourceTexture(o);
       t->SetUInt(0xfb0, o->v98());
       t->SetUInt(0xfb1, o->v94());
       if (t->unk40->unk64 == 0)
@@ -13107,7 +13114,7 @@ struct F66Arg {
 
 // pdb: RaceSexMenu::IsPlayerRace | RaceSexMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apOpt
-int __cdecl FUN_0066adc0(F66Arg* a1)
+int __cdecl RaceSexMenu_IsPlayerRace(F66Arg* a1)
 {
     if (a1 && a1->unk08 && DAT_01076dd4 && ((F66Mgr*)DAT_01076dd4)->unk0d8
         && ((F66Mgr*)DAT_01076dd4)->unk0d8->unk110 == a1->unk08)
@@ -13136,7 +13143,7 @@ void __cdecl FUN_0067b240(Arg67b* a){
 
 // @f3 0x0066ae40
 namespace f3m_0066ae40 {
-// FUN_0066ae40 - 0x0066ae40
+// RaceSexMenu_IsPlayerEyes - 0x0066ae40
 
 struct Sub66ae40 {
     int   unk000; int unk004; int unk008; int unk00c;
@@ -13194,7 +13201,7 @@ struct Obj66ae40 {
 
 // pdb: RaceSexMenu::IsPlayerEyes | RaceSexMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apOpt
-bool __cdecl FUN_0066ae40(Obj66ae40* obj)
+bool __cdecl RaceSexMenu_IsPlayerEyes(Obj66ae40* obj)
 {
     return obj != 0
         && obj->unk008 != 0
@@ -13222,12 +13229,12 @@ struct Slots6744 {
     int unk44;
     int unk48;
     int unk4c;
-    void FUN_006744e0(unsigned int index, int value);
+    void SleepWaitMenu_AttachTileByID(unsigned int index, int value);
 };
 
 // pdb: SleepWaitMenu::AttachTileByID | SleepWaitMenu.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiID, apTile
-void Slots6744::FUN_006744e0(unsigned int index, int value)
+void Slots6744::SleepWaitMenu_AttachTileByID(unsigned int index, int value)
 {
     if (index <= 5)
         unk28[index] = value;
@@ -13239,16 +13246,16 @@ extern int DAT_00e07054;
 namespace f3m_00668530 {
 extern void (__stdcall *DAT_00e0705c)(void*);
 namespace Delete220 {
-struct Heap220 {void FUN_0086ba60(void*);}; extern Heap220 DAT_01090a78;
+struct Heap220 {void MemoryManager_Deallocate(void*);}; extern Heap220 DAT_01090a78;
 struct Owner220 {
  void* vtable; void* data;unsigned int capacity,length;
- void* FUN_00668530(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor_83(unsigned int flags);
 };
 // pdb: BSSimpleArray<MessageMenu::MessageMenuEntry *,1024>::`scalar deleting destructor' | MessageMenu.obj | fnv360_0822_retail, vtable, medium
-void* Owner220::FUN_00668530(unsigned int flags){
+void* Owner220::BSSimpleArray_ScalarDeletingDestructor_83(unsigned int flags){
  vtable=&DAT_00e07054;
  if(data){DAT_00e0705c(data);data=0;length=0;capacity=0;}
- if(flags&1)DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 }
@@ -13371,10 +13378,10 @@ void __cdecl FUN_0067b290(Value225* value){if(DAT_010770ac && DAT_010770ac->IsEn
 // @f3 0x0067ea80
 namespace f3m_0067ea80 {
 namespace F3_67ea80 {
-struct Embedded { void FUN_0067cf50(int); }; struct Owner { int x; Embedded e; void FUN_0067de20(); void FUN_0067ea80(int); };
+struct Embedded { void BSSimpleList_Sort(int); }; struct Owner { int x; Embedded e; void ListBox_Synchronize_13(); void ListBox_Sort_14(int); };
 // pdb: ListBox<BGSSaveLoadFileEntry *>::Sort | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompareFn
-void Owner::FUN_0067ea80(int n) { e.FUN_0067cf50(n); FUN_0067de20(); }
+void Owner::ListBox_Sort_14(int n) { e.BSSimpleList_Sort(n); ListBox_Synchronize_13(); }
 }
 }   // namespace f3m_0067ea80
 
@@ -13386,11 +13393,11 @@ struct Candidate {
     int unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c;
     int unk60,unk64,unk68,unk6c,unk70,unk74;
     int values[6];
-    void FUN_0066cdf0(unsigned int, int);
+    void RaceSexMenu_AttachTileByID(unsigned int, int);
 };
 // pdb: RaceSexMenu::AttachTileByID | RaceSexMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTile
-void Candidate::FUN_0066cdf0(unsigned int index, int value) {
+void Candidate::RaceSexMenu_AttachTileByID(unsigned int index, int value) {
     if (index <= 5) values[index] = value;
 }
 }   // namespace f3m_0066cdf0
@@ -13404,7 +13411,7 @@ namespace f3m_00679b80 {
 void __cdecl FUN_0048f910(float);
 struct L679 { int unk00; int unk04; int unk08; int unk0c; int unk10; int index; int first; int unk1c; unsigned int count; };
 
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 
 void __cdecl FUN_00679b80(L679* list){
     if(DAT_010770ac && Bit5(DAT_010770ac->flags1a0)){
@@ -13415,8 +13422,8 @@ void __cdecl FUN_00679b80(L679* list){
         return;
     }
     float n = (float)(list->count - 1);
-    list->index = (int)FUN_0047ca30((float)((float)((DAT_0106f6d4 - DAT_01077134) / (DAT_0107710c - DAT_01077134)) * n), 1.0f);
-    list->first = (int)FUN_0047ca30((float)((float)((1.0f - DAT_01077134) / (DAT_0107710c - DAT_01077134)) * n), 1.0f);
+    list->index = (int)BSRoundToNearest((float)((float)((DAT_0106f6d4 - DAT_01077134) / (DAT_0107710c - DAT_01077134)) * n), 1.0f);
+    list->first = (int)BSRoundToNearest((float)((float)((1.0f - DAT_01077134) / (DAT_0107710c - DAT_01077134)) * n), 1.0f);
 }
 }
 }   // namespace f3m_00679b80
@@ -13455,17 +13462,17 @@ struct QNode {
 struct QList13c {
     int unk00;
     QNode head;
-    void FUN_0063e040(int index, int value, int a, int b);
-    void FUN_0067a9c0(bool flag);
+    void ListBox_AddItem_4(int index, int value, int a, int b);
+    void ListBox_SetEnabled_5(bool flag);
 };
 
 class QClip {
 public:
-    float FUN_00becf40(unsigned int channel);
+    float Tile_GetFloat(unsigned int channel);
     void Tile_AddFadeControl(unsigned int channel, float first, float last, float time, bool reverse);
 };
 
-unsigned int __cdecl FUN_00becd70(const char* name, int scope);
+unsigned int __cdecl Tile_AddUserTrait(const char* name, int scope);
 extern const char DAT_00e08010[];
 extern const double FUN_00dbeb78;
 extern const float FUN_00dbea4c, FUN_00dc5c94;
@@ -13493,15 +13500,15 @@ void Q0067eef0::FUN_0067eef0()
             count++;
     }
     if (!count)
-        list.FUN_0063e040(-1, FUN_00f64848, 0, 0);
-    list.FUN_0067a9c0(true);
+        list.ListBox_AddItem_4(-1, FUN_00f64848, 0, 0);
+    list.ListBox_SetEnabled_5(true);
 
-    unsigned int alpha = FUN_00becd70(DAT_00e08010, -1);
-    if (unk60->FUN_00becf40(alpha) < FUN_00dbeb78)
+    unsigned int alpha = Tile_AddUserTrait(DAT_00e08010, -1);
+    if (unk60->Tile_GetFloat(alpha) < FUN_00dbeb78)
         unk60->Tile_AddFadeControl(alpha, 0.0f, FUN_00dc5c94, FUN_00dbea4c, false);
 
-    alpha = FUN_00becd70(DAT_00e08010, -1);
-    if (unk3c->FUN_00becf40(alpha) < FUN_00dbeb78)
+    alpha = Tile_AddUserTrait(DAT_00e08010, -1);
+    if (unk3c->Tile_GetFloat(alpha) < FUN_00dbeb78)
         unk3c->Tile_AddFadeControl(alpha, 0.0f, FUN_00dc5c94, FUN_00dbea4c, false);
 }
 
@@ -13511,7 +13518,7 @@ void Q0067eef0::FUN_0067eef0()
 namespace f3m_00675de0 {
 struct Menu675 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8;
-    int FUN_00674df0();
+    int SPECIALBookMenu_GetTotalPointsUsed();
 };
 struct Tile675 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -13538,7 +13545,7 @@ extern Menu675* DAT_01077040;
 // pdb: SPECIALBookMenu::RefreshTotalPointsText | SPECIALBookMenu.obj | fnv360_0721_beta, objrun, low
 // pdb params: apTextItem
 void __cdecl FUN_00675de0(Arg675* arg) {
-    int diff = DAT_01077040->unk58 - DAT_01077040->FUN_00674df0();
+    int diff = DAT_01077040->unk58 - DAT_01077040->SPECIALBookMenu_GetTotalPointsUsed();
     if (diff > 1) {
         arg->tile->SetText(0, DAT_01077040->unk1b0);
         return;
@@ -13554,7 +13561,7 @@ struct QObj { virtual ~QObj(); };
 struct QAux { void FUN_0047fd30(); };
 struct QEntry { QObj* obj; QAux* aux; };
 struct QNode { QEntry* item; QNode* next; void FUN_006c8220(); };
-struct QHeap { void FUN_0086ba60(void*); };
+struct QHeap { void MemoryManager_Deallocate(void*); };
 extern QHeap DAT_01090a78;
 extern char DAT_01075a09;
 struct QTile { void FUN_00bee190(int property, float value, int update); };
@@ -13575,13 +13582,13 @@ struct QList {
     int unk24;
     int unk28;
     unsigned short unk2c;
-    void FUN_0065f8d0();
-    void FUN_0065df00();
-    void FUN_00661d80();
+    void ListBox_SetTotalListHeight_12();
+    void ListBox_UpdateHighlightBoxPos_13();
+    void ListBox_RemoveAll_12();
 };
 
 // pdb: ListBox<BGSQuestObjective *>::RemoveAll | MapMenu.obj | fnv360_0822_retail, vtable, medium
-void QList::FUN_00661d80()
+void QList::ListBox_RemoveAll_12()
 {
     while (unk08 && unk08->item) {
         QNode* next = unk08->next;
@@ -13593,15 +13600,15 @@ void QList::FUN_00661d80()
             QAux* a = unk08->item->aux;
             if (a) {
                 a->FUN_0047fd30();
-                DAT_01090a78.FUN_0086ba60(a);
+                DAT_01090a78.MemoryManager_Deallocate(a);
             }
         }
-        DAT_01090a78.FUN_0086ba60(unk08->item);
+        DAT_01090a78.MemoryManager_Deallocate(unk08->item);
         unk08->next = 0;
         QNode* n = unk08;
         if (n) {
             n->FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(n);
+            DAT_01090a78.MemoryManager_Deallocate(n);
         }
         unk08 = next;
     }
@@ -13614,26 +13621,26 @@ void QList::FUN_00661d80()
             QAux* a = unk04->aux;
             if (a) {
                 a->FUN_0047fd30();
-                DAT_01090a78.FUN_0086ba60(a);
+                DAT_01090a78.MemoryManager_Deallocate(a);
             }
         }
-        DAT_01090a78.FUN_0086ba60(unk04);
+        DAT_01090a78.MemoryManager_Deallocate(unk04);
     }
     unk20 = 0.0f;
     unk04 = 0;
     unk1c = 0;
     if (unk0c)
         unk0c->FUN_00bee190(FUN_00bea9e0(DAT_00e03f78), 0.0f, 1);
-    FUN_0065f8d0();
+    ListBox_SetTotalListHeight_12();
     unk10 = 0;
-    FUN_0065df00();
+    ListBox_UpdateHighlightBoxPos_13();
 }
 }
 
 // @f3 0x0067b070
 namespace f3m_0067b070 {
 struct QTile {
-  void FUN_00bf11a0(unsigned int id, const char* s, bool propagate);
+  void Tile_Set(unsigned int id, const char* s, bool propagate);
   void FUN_00bee190(unsigned int id, float v, bool propagate);
 };
 struct QMenu {
@@ -13751,7 +13758,7 @@ extern char DAT_01075b28;
 extern char DAT_01075cac;
 void __cdecl FUN_0067b070() {
   if (DAT_010770ac && ((unsigned char)(DAT_010770ac->flags1a0 >> 12) & 1)) {
-    DAT_010770ac->unk68->FUN_00bf11a0(0xfc4, FUN_00f64aac, true);
+    DAT_010770ac->unk68->Tile_Set(0xfc4, FUN_00f64aac, true);
     DAT_010770ac->unk68->FUN_00bee190(0xfa3, 1.0f, true);
     if (DAT_01075b28 && !DAT_01075cac && DAT_010770ac->unk1c4 == 3)
       DAT_010770ac->unk3c->FUN_00bee190(0xfaf, 0.0f, true);
@@ -13867,11 +13874,11 @@ struct Q67a7d0 {
   int unk198;
   int unk19c;
   unsigned int unk1a0;
-  void FUN_00657ab0();
+  void LoadingMenu_SuspendBackgroundThread();
   void FUN_0067a7d0();
 };
 // pdb: BSSimpleArray<NiFixedString,1024>::~BSSimpleArray<NiFixedString,1024> | CreditsMenu.obj | fnv360_0822_debug, call_gap_sim, low
-void Q67a7d0::FUN_0067a7d0() { if (!(*(unsigned char*)&unk1a0 & 1)) { unk1a0 |= 0x10; FUN_00657ab0(); } }
+void Q67a7d0::FUN_0067a7d0() { if (!(*(unsigned char*)&unk1a0 & 1)) { unk1a0 |= 0x10; LoadingMenu_SuspendBackgroundThread(); } }
 }   // namespace f3m_0067a7d0
 
 // @f3 0x006745a0
@@ -13879,7 +13886,7 @@ namespace f3m_006745a0 {
 
 struct QTile {
     void FUN_00bee190(unsigned int property, float value, int update);
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
 };
 
 struct QPlayer {
@@ -13891,8 +13898,8 @@ struct QPlayer {
     unsigned char unk6b8;
 };
 
-struct QMenuMgr { void FUN_006d61d0(); };
-struct QSoundMgr { void FUN_006181f0(int a, float b, int c); };
+struct QMenuMgr { void BGSSaveLoadManager_AutoSave(); };
+struct QSoundMgr { void FaderManager_CreateFader(int a, float b, int c); };
 struct QQueue { void FUN_0078d850(); };
 
 extern QPlayer* DAT_0107a104;
@@ -13903,8 +13910,8 @@ extern QSoundMgr* DAT_01075974;
 extern int DAT_01076fd0;
 extern float FUN_00f49358;
 extern QQueue DAT_0107c0a0;
-void __cdecl FUN_0061e7d0(int);
-void __cdecl FUN_00674530();
+void __cdecl InterfaceManager_PlayMenuSound(int);
+void __cdecl SleepWaitMenu_Close();
 
 struct FUN_006745a0_cls {
     int unk00;
@@ -13926,25 +13933,25 @@ struct FUN_006745a0_cls {
     int unk40;
     bool unk44;
     bool unk45;
-    void FUN_006745a0(int event, void* data);
+    void SleepWaitMenu_DoClick(int event, void* data);
 };
 
 // pdb: SleepWaitMenu::DoClick | SleepWaitMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void FUN_006745a0_cls::FUN_006745a0(int event, void* data)
+void FUN_006745a0_cls::SleepWaitMenu_DoClick(int event, void* data)
 {
     switch (event) {
     case 4: {
-        FUN_0061e7d0(1);
+        InterfaceManager_PlayMenuSound(1);
         if ((unk45 && DAT_01075aa8) || (!unk45 && DAT_01075a58))
-            DAT_010799fc->FUN_006d61d0();
+            DAT_010799fc->BGSSaveLoadManager_AutoSave();
         if (unk45)
-            DAT_01075974->FUN_006181f0(0, FUN_00f49358, 0);
+            DAT_01075974->FaderManager_CreateFader(0, FUN_00f49358, 0);
         unk44 = true;
         unk38->FUN_00bee190(0xfaf, 0.0f, 1);
         unk2c->FUN_00bee190(0xfaf, 0.0f, 1);
         bool flag = unk45;
-        int n = (int)unk2c->FUN_00becf40(DAT_01076fd0);
+        int n = (int)unk2c->Tile_GetFloat(DAT_01076fd0);
         {
             QPlayer* p = DAT_0107a104;
             p->unk5b8 = flag;
@@ -13955,13 +13962,13 @@ void FUN_006745a0_cls::FUN_006745a0(int event, void* data)
         break;
     }
     case 5:
-        FUN_0061e7d0(2);
+        InterfaceManager_PlayMenuSound(2);
         {
             QPlayer* p = DAT_0107a104;
             p->unk5b4 = 0;
             p->unk5b8 = 0;
         }
-        FUN_00674530();
+        SleepWaitMenu_Close();
         break;
     }
 }
@@ -13974,7 +13981,7 @@ namespace f3m_006642b0 {
 struct NiPoint3Q { float x, y, z; };
 
 struct QUnk3C { float FUN_004d3ca0(); };
-struct QBase { QBase* FUN_004237e0(); };
+struct QBase { QBase* DoorTeleportData_GetLinkedDoor(); };
 struct QHit { QBase* TESObjectREFR_GetTeleport(); };
 
 struct QRef {
@@ -14564,9 +14571,9 @@ struct QRef {
 
 struct QTile {
     void FUN_00bee190(unsigned int id, float value, int update);
-    bool FUN_00beac60(unsigned int id);
+    bool Tile_HasFadeControl(unsigned int id);
     void Tile_AddFadeControl(unsigned int id, float a, float b, float c, int update);
-    double FUN_00becf40(unsigned int id);
+    double Tile_GetFloat(unsigned int id);
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     QTile* unk28;
 };
@@ -14615,7 +14622,7 @@ public:
     ~FUN_005fd450() { unk00 = 0; }
 };
 
-bool FUN_005f3f90(const FUN_005fd450& a, const FUN_005fc3f0& b, FUN_0060ffc0* out, int mode, float f, FUN_004aa0c0* pos, int flags);
+bool Pathing_BuildTeleportDoorPath(const FUN_005fd450& a, const FUN_005fc3f0& b, FUN_0060ffc0* out, int mode, float f, FUN_004aa0c0* pos, int flags);
 
 extern QRef* DAT_0107a104;
 extern const double FUN_00dc8060;
@@ -14695,10 +14702,10 @@ struct FUN_006642b0_cls {
     int unk108;
     QXform* unk10c;
     void MapMenu_AddMapIcons();
-    NiPoint3Q FUN_0065d600(NiPoint3Q pos, int x);
-    void FUN_00662470();
+    NiPoint3Q MapMenu_WorldToMapCoord(NiPoint3Q pos, int x);
+    void MapMenu_AddQuestMarkers();
     void MapMenu_DeletePlayerMarker();
-    void FUN_00662870();
+    void MapMenu_CreatePlayerMarker();
 };
 
 }
@@ -14715,9 +14722,9 @@ void FUN_006642b0_cls::MapMenu_AddMapIcons()
         if (!unk104) {
             FUN_0060ffc0 hits;
             FUN_004aa0c0 from(DAT_0107a104);
-            if (FUN_005f3f90(FUN_005fd450(DAT_0107a104), FUN_005fc3f0(), &hits, 3, 0.0f, &from, 2)) {
+            if (Pathing_BuildTeleportDoorPath(FUN_005fd450(DAT_0107a104), FUN_005fc3f0(), &hits, 3, 0.0f, &from, 2)) {
                 if (hits.count > 0)
-                    unk104 = (QRef*)hits.Last()->hit->TESObjectREFR_GetTeleport()->FUN_004237e0();
+                    unk104 = (QRef*)hits.Last()->hit->TESObjectREFR_GetTeleport()->DoorTeleportData_GetLinkedDoor();
                 if (!unk104)
                     unk104 = DAT_0107a104;
             }
@@ -14729,7 +14736,7 @@ void FUN_006642b0_cls::MapMenu_AddMapIcons()
         NiPoint3Q pos = *unk104->GetPos();
         if (unk10c)
             unk10c->TESObjectCELL_AdjustCoordForNorthRotation(&pos, &pos, 1);
-        r = FUN_0065d600(pos, unk104->FUN_004e8880());
+        r = MapMenu_WorldToMapCoord(pos, unk104->FUN_004e8880());
         tile->FUN_00bee190(0xfa3, 1.0f, 1);
         tile->FUN_00bee190(DAT_01076ba0, r.x, 1);
         tile->FUN_00bee190(DAT_01076b9c, r.y, 1);
@@ -14740,47 +14747,48 @@ void FUN_006642b0_cls::MapMenu_AddMapIcons()
     } else {
         tile->FUN_00bee190(0xfa3, 0.0f, 1);
     }
-    if (!tile->FUN_00beac60(0xff5))
+    if (!tile->Tile_HasFadeControl(0xff5))
         tile->Tile_AddFadeControl(0xff5, FUN_00dcb248, 255.0f, 1.0f, 1);
-    unk74->FUN_00bee190(0xfa1, (float)(unk74->unk28->FUN_00becf40(0xfb1) * 0.5 - unk74->FUN_00becf40(0xfb1) * r.x), 0);
-    unk74->FUN_00bee190(0xfa2, (float)(unk74->unk28->FUN_00becf40(0xfb0) * 0.5 - unk74->FUN_00becf40(0xfb0) * r.y), 0);
-    FUN_00662470();
+    unk74->FUN_00bee190(0xfa1, (float)(unk74->unk28->Tile_GetFloat(0xfb1) * 0.5 - unk74->Tile_GetFloat(0xfb1) * r.x), 0);
+    unk74->FUN_00bee190(0xfa2, (float)(unk74->unk28->Tile_GetFloat(0xfb0) * 0.5 - unk74->Tile_GetFloat(0xfb0) * r.y), 0);
+    MapMenu_AddQuestMarkers();
     if (DAT_0107a104->unk650) {
         MapMenu_DeletePlayerMarker();
-        FUN_00662870();
+        MapMenu_CreatePlayerMarker();
     }
 }
 }
 
 // @f3 0x0067f1b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0067f1b0 {
 struct Tile {
     void FUN_00bee190(unsigned int property, float value, int update);
-    int FUN_00bece90(unsigned int property);
-    void FUN_00bf11a0(unsigned int property, int value, int update);
-    float FUN_00becf40(int id);
+    int Tile_GetValue(unsigned int property);
+    void Tile_Set(unsigned int property, int value, int update);
+    float Tile_GetFloat(int id);
     Tile* Tile_GetValueQ(int id);
     void Tile_Value_ClearActions();
     void FUN_00beec50(int a, Tile* b, int c);
-    void FUN_00beaf40(int property, float value);
+    void Tile_Value_AddAction(int property, float value);
     void Tile_Value_CalculateValue(int a);
 };
 struct Menu { Tile* Menu_RenderTemplate(); };
-Menu* __stdcall FUN_00beab90(Tile* parent, int id, int unk);
-int __cdecl FUN_00becd70(const char* name, int len);
-struct Pool { void* FUN_0086b930(unsigned); };
+Menu* __stdcall Tile_GetMenu(Tile* parent, int id, int unk);
+int __cdecl Tile_AddUserTrait(const char* name, int len);
+struct Pool { void* MemoryManager_Allocate(unsigned); };
 extern Pool DAT_01090a78;
 struct Item {
     Tile* tile;
     int unk04;
     char unk08;
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
     static void operator delete(void*);
     Item(Tile* t, int v) : tile(t), unk04(v), unk08(0) {}
 };
 struct Node { Item* item; Node* next; };
 struct List : Node {
-    void FUN_00635dd0(Item* item, int index);
+    void BSSimpleList_Insert(Item* item, int index);
     void FUN_0061c430(Item** item);
 };
 
@@ -14796,35 +14804,35 @@ struct FUN_0067f1b0_cls {
     int unk24;
     int unk28;
     unsigned char unk2c;
-    void FUN_0067eac0();
-    void FUN_0065f300(Tile* t);
-    void FUN_0067dd00();
-    Tile* FUN_0067f1b0(int value, int prop, int index, int id);
+    void ListBox_Synchronize_14();
+    void ListBox_InitTilePosition(Tile* t);
+    void ListBox_SetTotalListHeight_15();
+    Tile* ListBox_AddItem_11(int value, int prop, int index, int id);
 };
 
 // pdb: ListBox<StartMenu::Option *>::AddItem | StartMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aAssociatedData, apcItemString, apCompareFn, apcTemplateName
-Tile* FUN_0067f1b0_cls::FUN_0067f1b0(int value, int prop, int index, int id)
+Tile* FUN_0067f1b0_cls::ListBox_AddItem_11(int value, int prop, int index, int id)
 {
     Tile* parent = unk0c;
     if (!parent || (!unk18 && !id)) return 0;
-    Tile* t = FUN_00beab90(parent, id ? id : unk18, 0)->Menu_RenderTemplate();
-    if (!t->FUN_00bece90(0xfaa))
+    Tile* t = Tile_GetMenu(parent, id ? id : unk18, 0)->Menu_RenderTemplate();
+    if (!t->Tile_GetValue(0xfaa))
         t->FUN_00bee190(0xfaa, -1.0f, 1);
     if (prop)
-        t->FUN_00bf11a0(0xfc4, prop, 1);
+        t->Tile_Set(0xfc4, prop, 1);
     if (index) {
-        list.FUN_00635dd0(new Item(t, value), index);
+        list.BSSimpleList_Insert(new Item(t, value), index);
         if (unk2c & 1)
-            FUN_0067eac0();
+            ListBox_Synchronize_14();
     } else {
         {
             Item* item = new Item(t, value);
             list.FUN_0061c430(&item);
         }
         if (unk2c & 1) {
-            FUN_0065f300(t);
-            FUN_0067dd00();
+            ListBox_InitTilePosition(t);
+            ListBox_SetTotalListHeight_15();
         }
         int n = unk1c++;
         t->FUN_00bee190(0xfac, (float)n, 1);
@@ -14832,11 +14840,11 @@ Tile* FUN_0067f1b0_cls::FUN_0067f1b0(int value, int prop, int index, int id)
     int count = 0;
     for (Node* n = &list; n; n = n->next)
         if (n->item) count++;
-    if (count == 1 && unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)) > 0.0f) {
+    if (count == 1 && unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)) > 0.0f) {
         Tile* s = unk0c->Tile_GetValueQ(0xfb0);
         s->Tile_Value_ClearActions();
         s->FUN_00beec50(0x7d0, t, 0xfb0);
-        s->FUN_00beaf40(0x7d3, unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)));
+        s->Tile_Value_AddAction(0x7d3, unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)));
         s->Tile_Value_CalculateValue(0);
     }
     return t;
@@ -14844,27 +14852,27 @@ Tile* FUN_0067f1b0_cls::FUN_0067f1b0(int value, int prop, int index, int id)
 }
 
 // @f3 0x0067ba20
-// Proposed name (inferred, medium confidence): StartMenu::UpdateVoiceVolumeOption
+// name: inferred, medium confidence: StartMenu::UpdateVoiceVolumeOption
 namespace N67BA20 {
 struct Mgr67b { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; unsigned int flags; bool IsFlag5() const { return (flags >> 5) & 1; } };
 extern Mgr67b* DAT_010770ac;
-struct Audio67b { float FUN_00bcf740(); void FUN_00bcf7c0(float value); };
+struct Audio67b { float BSAudio_GetVoiceVolume(); void BSAudio_SetVoiceVolume(float value); };
 extern Audio67b* DAT_011790c8;
 extern float DAT_01179124;
-float __cdecl FUN_0047ca30(float value, float step);
+float __cdecl BSRoundToNearest(float value, float step);
 struct Slider67b { int unk00, unk04, unk08, unk0C, unk10; int position; int alt; int unk1C; unsigned int steps; };
-void FUN_0067ba20(Slider67b* slider) {
+void StartMenu_UpdateVoiceVolumeOption(Slider67b* slider) {
     if (slider) {
         if (!DAT_010770ac || !DAT_010770ac->IsFlag5()) {
             float count = (float)(slider->steps - 1);
-            slider->position = (int)FUN_0047ca30(DAT_011790c8->FUN_00bcf740() * count, 1.0f);
+            slider->position = (int)BSRoundToNearest(DAT_011790c8->BSAudio_GetVoiceVolume() * count, 1.0f);
             count = count * 0.75;
-            slider->alt = (int)FUN_0047ca30(count, 1.0f);
+            slider->alt = (int)BSRoundToNearest(count, 1.0f);
             return;
         }
         DAT_01179124 = (float)slider->position / (float)(slider->steps - 1);
     }
-    DAT_011790c8->FUN_00bcf7c0(DAT_01179124);
+    DAT_011790c8->BSAudio_SetVoiceVolume(DAT_01179124);
 }
 }
 
@@ -14875,7 +14883,7 @@ namespace f3m_0066ad10 {
 void __cdecl F_61e7d0(int a);
 
 struct Reader {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
 };
 
 struct CtrlCls {
@@ -14888,19 +14896,19 @@ struct CtrlCls {
     int unk38; int unk3c;
     float unk40;
     int unk44;
-    void FUN_0066ad10();
+    void QuantityMenu_DoIdle();
 };
 
 // pdb: QuantityMenu::DoIdle | QuantityMenu.obj | fnv360_0822_retail, vtable, medium
-void CtrlCls::FUN_0066ad10()
+void CtrlCls::QuantityMenu_DoIdle()
 {
-    float f = unk34->FUN_00becf40(0xfc4) - unk40;
+    float f = unk34->Tile_GetFloat(0xfc4) - unk40;
     Reader* p = unk28;
     volatile float a = fabs(f);
     double d = a;
-    if (p->FUN_00becf40(0x1007) <= d) {
+    if (p->Tile_GetFloat(0x1007) <= d) {
         F_61e7d0(4);
-        unk40 = unk34->FUN_00becf40(0xfc4);
+        unk40 = unk34->Tile_GetFloat(0xfc4);
     }
 }
 }   // namespace f3m_0066ad10
@@ -14910,11 +14918,11 @@ extern float DAT_01179130;
 namespace f3m_0067bb00 {
 // FUN_0067bb00  (0x0067bb00, 197 bytes)
 
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 
 struct Audio67b {
-    void FUN_00bcf7e0(float value);
-    float FUN_00bcf750();
+    void BSAudio_SetEffectVolume(float value);
+    float BSAudio_GetEffectVolume();
 };
 
 void FUN_0067bb00(StartMenu::UserOption* option)
@@ -14924,12 +14932,12 @@ void FUN_0067bb00(StartMenu::UserOption* option)
             DAT_01179130 = (float)option->currentValue / (float)(unsigned)(option->unk20 - 1);
         } else {
             float count = (float)(unsigned)(option->unk20 - 1);
-            option->currentValue = (int)FUN_0047ca30(((Audio67b*)DAT_011790c8)->FUN_00bcf750() * count, 1.0f);
-            option->pendingValue = (int)FUN_0047ca30(count, 1.0f);
+            option->currentValue = (int)BSRoundToNearest(((Audio67b*)DAT_011790c8)->BSAudio_GetEffectVolume() * count, 1.0f);
+            option->pendingValue = (int)BSRoundToNearest(count, 1.0f);
             return;
         }
     }
-    ((Audio67b*)DAT_011790c8)->FUN_00bcf7e0(DAT_01179130);
+    ((Audio67b*)DAT_011790c8)->BSAudio_SetEffectVolume(DAT_01179130);
 }
 }   // namespace f3m_0067bb00
 
@@ -14977,10 +14985,10 @@ FUN_006618c0::FUN_006618c0() {
 // @f3 0x0067c6f0
 namespace N67C6F0 {
 struct Tile67c {
-    float FUN_00becf40(int trait);
+    float Tile_GetFloat(int trait);
     void Tile_AddFadeControl(int trait, float from, float to, float time, int flags);
 };
-int __cdecl FUN_00becd70(const char* name, int index);
+int __cdecl Tile_AddUserTrait(const char* name, int index);
 struct Mgr67c { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; Tile67c* tile; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; unsigned int flags;
     bool FUN_0067bdd0();
     void FUN_0067be30();
@@ -14989,8 +14997,8 @@ extern Mgr67c* DAT_010770ac;
 void FUN_0067c6f0() {
     Mgr67c* mgr = DAT_010770ac;
     if (!mgr) return;
-    int alpha = FUN_00becd70("_alpha", -1);
-    if (mgr->tile->FUN_00becf40(alpha) > 0.0f)
+    int alpha = Tile_AddUserTrait("_alpha", -1);
+    if (mgr->tile->Tile_GetFloat(alpha) > 0.0f)
         mgr->tile->Tile_AddFadeControl(alpha, 255.0f, 0.0f, 0.25f, 0);
     DAT_010770ac->flags |= 0x1000;
     if (!DAT_010770ac->FUN_0067bdd0()) DAT_010770ac->FUN_0067be30();
@@ -14999,14 +15007,14 @@ void FUN_0067c6f0() {
 
 // @f3 0x00673c10
 namespace N673C10 {
-struct Tile673 { bool FUN_00becf80(int value); };
-struct Menu673 { void FUN_006739e0(int arg); };
+struct Tile673 { bool Tile_IsTrue(int value); };
+struct Menu673 { void RepairServicesMenu_RepairItem(int arg); };
 extern int DAT_01076f54;
 extern Menu673* DAT_01076f68;
 // pdb: RepairServicesMenu::RepairAllFunc | RepairServicesMenu.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apTile, apItem
-void FUN_00673c10(Tile673* tile, int arg) {
-    if (tile->FUN_00becf80(DAT_01076f54)) DAT_01076f68->FUN_006739e0(arg);
+void RepairServicesMenu_RepairAllFunc(Tile673* tile, int arg) {
+    if (tile->Tile_IsTrue(DAT_01076f54)) DAT_01076f68->RepairServicesMenu_RepairItem(arg);
 }
 }
 
@@ -15040,14 +15048,14 @@ struct Cls {
     int unk18;
     unsigned short unk1c;
     float unk20;
-    void FUN_0065f300(Obj* o);
-    void FUN_0065f8d0();
-    void FUN_0065df00();
-    void FUN_00662140();
+    void ListBox_InitTilePosition(Obj* o);
+    void ListBox_SetTotalListHeight_12();
+    void ListBox_UpdateHighlightBoxPos_13();
+    void ListBox_Synchronize_11();
 };
 
 // pdb: ListBox<BGSQuestObjective *>::Synchronize | MapMenu.obj | fnv360_0822_retail, call_seq, medium
-void Cls::FUN_00662140()
+void Cls::ListBox_Synchronize_11()
 {
     unk20 = 0.0f;
     unk1c = 0;
@@ -15055,11 +15063,11 @@ void Cls::FUN_00662140()
         if (!n->item->unk08) {
             int index = unk1c++;
             n->item->obj->F_bee190(0xfac, (float)index, 1);
-            FUN_0065f300(n->item->obj);
+            ListBox_InitTilePosition(n->item->obj);
         }
     }
-    FUN_0065f8d0();
-    FUN_0065df00();
+    ListBox_SetTotalListHeight_12();
+    ListBox_UpdateHighlightBoxPos_13();
 }
 
 }
@@ -15187,11 +15195,11 @@ struct Base_0066a690 {
 
 struct Obj_0066a690 : Base_0066a690 {
     virtual ~Obj_0066a690() {}
-    void* FUN_0066a690(unsigned int flags);
+    void* PlayerNameEntryMenu_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // pdb: PlayerNameEntryMenu::`scalar deleting destructor' | PlayerNameEntryMenu.obj | fnv360_0822_retail, vtable, medium
-void* Obj_0066a690::FUN_0066a690(unsigned int flags) {
+void* Obj_0066a690::PlayerNameEntryMenu_ScalarDeletingDestructor(unsigned int flags) {
     this->Obj_0066a690::~Obj_0066a690();
     if (flags & 1)
         g_memoryManager.Deallocate(this);
@@ -15226,15 +15234,15 @@ FUN_006669b0::~FUN_006669b0() {
 // @f3 0x0066ad80
 namespace f3m_0066ad80 {
 namespace N66AD80 {
-struct Tile66a { float FUN_00becf40(int trait); };
-int __cdecl FUN_00becd70(const char* name, int index);
+struct Tile66a { float Tile_GetFloat(int trait); };
+int __cdecl Tile_AddUserTrait(const char* name, int index);
 struct Item66a {
     Tile66a* tile;
     bool FUN_0066ad80();
 };
 // pdb: RaceSexMenu::MenuOption::IsSelected | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
 bool Item66a::FUN_0066ad80() {
-    return tile && tile->FUN_00becf40(FUN_00becd70("_selected", -1)) == 2.0f;
+    return tile && tile->Tile_GetFloat(Tile_AddUserTrait("_selected", -1)) == 2.0f;
 }
 }
 }   // namespace f3m_0066ad80
@@ -15242,15 +15250,15 @@ bool Item66a::FUN_0066ad80() {
 // @f3 0x0067c920
 namespace f3m_0067c920 {
 
-int __stdcall FUN_0067c070(int);
+int __stdcall ListBox_GetHighlightTarget_14(int);
 
 // pdb: StartMenu::OptionListBox::GetHighlightTarget | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton
-int __stdcall FUN_0067c920(int a)
+int __stdcall StartMenu_OptionListBox_GetHighlightTarget(int a)
 {
     if (a == 0xf || a == 0x10)
         return 0;
-    return FUN_0067c070(a);
+    return ListBox_GetHighlightTarget_14(a);
 }
 }   // namespace f3m_0067c920
 
@@ -15260,7 +15268,7 @@ struct Menu676b {
     char pad00[0x54];
     bool flag54;
     char pad55[0x07];
-    void FUN_00675a00(int);
+    void SPECIALBookMenu_TurnPage(int);
     void FUN_006763b0();
 };
 
@@ -15270,7 +15278,7 @@ void __cdecl FUN_00676a50(MenuControl*)
 {
     if(!DAT_01077040)return;
     if(!((Menu676b*)DAT_01077040)->flag54)return;
-    ((Menu676b*)DAT_01077040)->FUN_00675a00(0);
+    ((Menu676b*)DAT_01077040)->SPECIALBookMenu_TurnPage(0);
     ((Menu676b*)DAT_01077040)->FUN_006763b0();
 }
 }   // namespace f3m_00676a50
@@ -15307,6 +15315,7 @@ void SelMgr::FUN_0067d9c0(bool b)
 }   // namespace f3m_0067d9c0
 
 // @f3 0x006794c0
+// name: medium confidence, the symbol link and a separate reading agree
 class NiObject;
 
 extern const char DAT_00e07fc0[];
@@ -15335,7 +15344,7 @@ struct VMenu682 {
 struct Menu682;
 
 struct Movie682 : VMenu682 {
-    Menu682* FUN_00beab90();
+    Menu682* Tile_GetMenu();
 };
 
 struct Menu682 : VMenu682 {
@@ -15363,7 +15372,7 @@ struct Menu682 : VMenu682 {
     int unk58;
     void FUN_00bfc570(Movie682* movie, int unk);
     bool FUN_00674d50(unsigned int* slot);
-    void FUN_00bfd010(int unk);
+    void Menu_PrepForVisibility(int unk);
 };
 
 bool Menu682::FUN_00674d50(unsigned int* slot)
@@ -15378,18 +15387,18 @@ bool Menu682::FUN_00674d50(unsigned int* slot)
     return false;
 }
 
-struct Tile682 { Movie682* FUN_00bf37b0(const char* path); };
+struct Tile682 { Movie682* Tile_ReadFile(const char* path); };
 
-struct MenuState682 { void* FUN_00675660(); };
+struct MenuState682 { void* SPECIALBookMenu_InitCamera(); };
 
-void __cdecl FUN_006194f0();
+void __cdecl Interface_EmergencyCloseAllMenusAndBreakStuff();
 
 // pdb: SPECIALBookMenu::Create | SPECIALBookMenu.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiTotalPoints
-void __cdecl FUN_006794c0(int arg)
+void __cdecl SPECIALBookMenu_Create(int arg)
 {
-    Movie682* movie = ((Tile682*)DAT_01075b24->tile)->FUN_00bf37b0(DAT_00e07fc0);
-    Menu682* menu = movie->FUN_00beab90();
+    Movie682* movie = ((Tile682*)DAT_01075b24->tile)->Tile_ReadFile(DAT_00e07fc0);
+    Menu682* menu = movie->Tile_GetMenu();
     if (!menu)
         return;
     if (menu->v34() == 0x424) {
@@ -15399,14 +15408,14 @@ void __cdecl FUN_006794c0(int arg)
         if (!menu->FUN_00674d50(&slot)) {
             if (movie)
                 movie->v00(1);
-            return FUN_006194f0();
+            return Interface_EmergencyCloseAllMenusAndBreakStuff();
         }
         menu->unk58 = arg;
-        DAT_01077040->FUN_00676b70();
-        DAT_01077090.Assign((NiObject*)((MenuState682*)DAT_01077040)->FUN_00675660());
+        DAT_01077040->SPECIALBookMenu_InitBook();
+        DAT_01077090.Assign((NiObject*)((MenuState682*)DAT_01077040)->SPECIALBookMenu_InitCamera());
         if (DAT_010762b4)
             DAT_010762b4[0x1d5] = 1;
-        menu->FUN_00bfd010(0);
+        menu->Menu_PrepForVisibility(0);
         return;
     }
     if (menu->unk04)
@@ -15496,13 +15505,13 @@ struct Cls67c840 {
     int unk1a4;
     int unk1a8;
     int unk1ac;
-    void FUN_0067c840();
+    void StartMenu_HideOptionsContainer();
 };
 
 void F_6796c0();
 
 // pdb: StartMenu::HideOptionsContainer | StartMenu.obj | fnv360_1110_retail, objrun, medium
-void Cls67c840::FUN_0067c840()
+void Cls67c840::StartMenu_HideOptionsContainer()
 {
     unk050->F_bee190(0xfa3, 0.0f, 1);
     unk10c.F_67a7f0(0);
@@ -15524,10 +15533,10 @@ extern int DAT_00e04758;
 namespace f3m_00661ec0 {
 namespace f3m_00661ec0 {
 
-int __cdecl FUN_00becd70(int*, int);
+int __cdecl Tile_AddUserTrait(int*, int);
 
 struct Obj {
-    bool FUN_00becf80(int id);
+    bool Tile_IsTrue(int id);
 };
 
 struct Cls {
@@ -15536,20 +15545,20 @@ struct Cls {
     int unk08;
     int unk0c;
     Obj* unk10;
-    bool FUN_00661980();
-    bool FUN_0067c010(Obj* obj);
-    void FUN_0065df00();
-    bool FUN_00661ec0(Obj* obj);
+    bool ListBox_IsEnabled_13();
+    bool ListBox_ContainsTile(Obj* obj);
+    void ListBox_UpdateHighlightBoxPos_13();
+    bool ListBox_Highlight_13(Obj* obj);
 };
 
 // pdb: ListBox<BGSQuestObjective *>::Highlight | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apHighlightItem
-bool Cls::FUN_00661ec0(Obj* obj)
+bool Cls::ListBox_Highlight_13(Obj* obj)
 {
-    if (FUN_00661980() && (obj == 0 || (FUN_0067c010(obj) &&
-            obj->FUN_00becf80(FUN_00becd70(&DAT_00e04758, -1))))) {
+    if (ListBox_IsEnabled_13() && (obj == 0 || (ListBox_ContainsTile(obj) &&
+            obj->Tile_IsTrue(Tile_AddUserTrait(&DAT_00e04758, -1))))) {
         unk10 = obj;
-        FUN_0065df00();
+        ListBox_UpdateHighlightBoxPos_13();
         return true;
     }
     return false;
@@ -15562,16 +15571,17 @@ bool Cls::FUN_00661ec0(Obj* obj)
 extern char DAT_00e03fac[];
 namespace f3m_0067aa50 {
 namespace m67aa50 {
-void* __cdecl FUN_00becd70(const char*,int);
-struct Child { double FUN_00becf40(void*); };
+void* __cdecl Tile_AddUserTrait(const char*,int);
+struct Child { double Tile_GetFloat(void*); };
 struct Obj { char p[12]; Child* child; unsigned FUN_0067aa50(); };
 // pdb: ListBox<BGSSaveLoadFileEntry *>::Traverse | StartMenu.obj | fnv360_0721_beta, call_gap, low
 // pdb params: apTraversalFn, aiStart, aiEnd
-unsigned Obj::FUN_0067aa50() { if(child) return (unsigned)child->FUN_00becf40(FUN_00becd70(DAT_00e03fac,-1)); return 0; }
+unsigned Obj::FUN_0067aa50() { if(child) return (unsigned)child->Tile_GetFloat(Tile_AddUserTrait(DAT_00e03fac,-1)); return 0; }
 }
 }   // namespace f3m_0067aa50
 
 // @f3 0x00664660
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00664660 {
 namespace f3m_00664660 {
 struct Pair660 { int key; int value; };
@@ -15583,13 +15593,13 @@ struct Array660 {
     int m_size;
     unsigned int m_capacity;
     void FUN_00663a30(Pair660* p, int count);
-    void FUN_005bb270(Pair660* dst, Pair660* src, int count);
-    void FUN_00664660(unsigned int index, bool flag);
+    void BSSimpleArray__MoveItems_3(Pair660* dst, Pair660* src, int count);
+    void BSSimpleArray_Remove_7(unsigned int index, bool flag);
 };
 
 // pdb: BSSimpleArray<BSStringT<char>,1024>::Remove | MapMenu.obj | fnv360_0822_retail, objrun, low
 // pdb params: aiIndex, abShrink
-void Array660::FUN_00664660(unsigned int index, bool flag)
+void Array660::BSSimpleArray_Remove_7(unsigned int index, bool flag)
 {
     Array660* self = this;
     if (flag) {
@@ -15601,7 +15611,7 @@ void Array660::FUN_00664660(unsigned int index, bool flag)
         }
     }
     self->FUN_00663a30(self->m_pData + index, 1);
-    self->FUN_005bb270(self->m_pData + index, self->m_pData + index + 1, self->m_size - index - 1);
+    self->BSSimpleArray__MoveItems_3(self->m_pData + index, self->m_pData + index + 1, self->m_size - index - 1);
     self->m_size--;
     return;
 shrink:
@@ -15609,9 +15619,9 @@ shrink:
         unsigned int cap = self->m_capacity;
         unsigned int newcap = cap > 0x800 ? cap - 0x400 : cap >> 1;
         Pair660* data = self->Alloc(newcap);
-        self->FUN_005bb270(data, self->m_pData, index);
+        self->BSSimpleArray__MoveItems_3(data, self->m_pData, index);
         self->FUN_00663a30(self->m_pData + index, 1);
-        self->FUN_005bb270(data + index, self->m_pData + index + 1, self->m_size - 1);
+        self->BSSimpleArray__MoveItems_3(data + index, self->m_pData + index + 1, self->m_size - 1);
         self->Free(self->m_pData);
         self->m_size--;
         self->m_capacity = newcap;
@@ -15624,11 +15634,11 @@ shrink:
 // @f3 0x00661860
 namespace q661860 {
 extern "C" char DAT_00e04758[];
-int __cdecl FUN_00becd70(const char*, int);
+int __cdecl Tile_AddUserTrait(const char*, int);
 
 struct QTile
 {
-    bool FUN_00becf80(int id);
+    bool Tile_IsTrue(int id);
 };
 
 struct QMenu
@@ -15639,20 +15649,20 @@ struct QMenu
     int unk0c;
     QTile* unk10;
 
-    bool FUN_006613f0();
-    bool FUN_0067c010(QTile* t);
-    void FUN_0065ddb0();
-    bool FUN_00661860(QTile* t);
+    bool ListBox_IsEnabled_12();
+    bool ListBox_ContainsTile(QTile* t);
+    void ListBox_UpdateHighlightBoxPos_12();
+    bool ListBox_Highlight_12(QTile* t);
 };
 
 // pdb: ListBox<TESObjectREFR *>::Highlight | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apHighlightItem
-bool QMenu::FUN_00661860(QTile* t)
+bool QMenu::ListBox_Highlight_12(QTile* t)
 {
-    if (FUN_006613f0()) {
-        if (!t || (FUN_0067c010(t) && t->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1)))) {
+    if (ListBox_IsEnabled_12()) {
+        if (!t || (ListBox_ContainsTile(t) && t->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1)))) {
             unk10 = t;
-            FUN_0065ddb0();
+            ListBox_UpdateHighlightBoxPos_12();
             return true;
         }
     }
@@ -15662,13 +15672,13 @@ bool QMenu::FUN_00661860(QTile* t)
 
 // @f3 0x00676a20
 namespace f3m_00676a20 {
-struct Term676a20 : TerminalState { void FUN_00675a00(int); void FUN_006763b0(); };
+struct Term676a20 : TerminalState { void SPECIALBookMenu_TurnPage(int); void FUN_006763b0(); };
 // pdb: SPECIALBookMenu::NextPage | SPECIALBookMenu.obj | fnv360_0822_retail, objrun, low
 // pdb params: apButton
 void __cdecl FUN_00676a20(MenuControl* control) {
     Term676a20* t = (Term676a20*)DAT_01077040;
     if (t && *(unsigned char*)&t->unk54) {
-        t->FUN_00675a00(1);
+        t->SPECIALBookMenu_TurnPage(1);
         ((Term676a20*)DAT_01077040)->FUN_006763b0();
     }
 }
@@ -15677,7 +15687,7 @@ void __cdecl FUN_00676a20(MenuControl* control) {
 // @f3 0x0066d8b0
 namespace f3m_0066d8b0 {
 struct Q1 {
-    bool FUN_0066d6c0(int a, int b, int c);
+    bool RaceSexMenu_UpdateFaceSliderValues(int a, int b, int c);
     void FUN_0066d8b0(int a);
 };
 // pdb: BSFaceGenManager::SetFaceCoordAttribute | BSFaceGenManager.obj | fnv360_0822_debug, call_gap_sim, low
@@ -15686,11 +15696,11 @@ void Q1::FUN_0066d8b0(int a) {
     unsigned int i = 0;
     if (a == 0x21) {
         do {
-            if (!FUN_0066d6c0(10, 0x13, 0)) return;
+            if (!RaceSexMenu_UpdateFaceSliderValues(10, 0x13, 0)) return;
         } while (i++ < 3);
     } else if (a == 0x22) {
         do {
-            if (!FUN_0066d6c0(0x13, 0x14, 1)) return;
+            if (!RaceSexMenu_UpdateFaceSliderValues(0x13, 0x14, 1)) return;
         } while (i++ < 3);
     }
 }
@@ -15791,8 +15801,8 @@ struct QTile {
  QNode* node;
  void FUN_00beb880();
  void FUN_00bee190(unsigned int property, float value, int update);
- void FUN_00bed770(unsigned int property);
- void FUN_00bf11a0(unsigned int property, const char* str, int update);
+ void Tile_RemoveFadeControl(unsigned int property);
+ void Tile_Set(unsigned int property, const char* str, int update);
 };
 struct QList { int unk00; int unk04; void FUN_006c8220(); };
 struct QArr {
@@ -15924,7 +15934,7 @@ struct QMenu {
 extern f3m_00660680::QMenu* DAT_01076bb8;
 namespace f3m_00660680 {
 // pdb: MapMenu::ClearMapMemory | MapMenu.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00660680() {
+void MapMenu_ClearMapMemory() {
   if (DAT_01076bb8) {
     QNode* node = DAT_01076bb8->tile30->node;
     if (node) {
@@ -15935,10 +15945,10 @@ void FUN_00660680() {
       DAT_01076bb8->tile30->FUN_00beb880();
       DAT_01076bb8->tile30->FUN_00bee190(0xfa3, 0.0f, 1);
       DAT_01076bb8->tile34->FUN_00bee190(0xfa3, 0.0f, 1);
-      DAT_01076bb8->tile34->FUN_00bed770(0xff5);
+      DAT_01076bb8->tile34->Tile_RemoveFadeControl(0xff5);
       DAT_01076bb8->listD0.FUN_006c8220();
       DAT_01076bb8->tile38->FUN_00beb880();
-      DAT_01076bb8->tile3c->FUN_00bed770(0xff5);
+      DAT_01076bb8->tile3c->Tile_RemoveFadeControl(0xff5);
       DAT_01076bb8->listC8.FUN_006c8220();
       QArr* arr = &DAT_01076bb8->arr1e0;
       if (arr->data) {
@@ -15958,7 +15968,7 @@ void FUN_00660680() {
         QProp* p = first->FUN_00826590(3);
         if (p && p->unk60) {
           p->FUN_00b39a20(0);
-          DAT_01076bb8->tile68->FUN_00bf11a0(0xfcc, "", 1);
+          DAT_01076bb8->tile68->Tile_Set(0xfcc, "", 1);
         }
       }
       QMenu* m = DAT_01076bb8;
@@ -16088,7 +16098,7 @@ extern float DAT_01067afc;
 extern float DAT_0106cbe0;
 extern float DAT_01077150;
 
-float __cdecl FUN_0047ca30(float value, float limit);
+float __cdecl BSRoundToNearest(float value, float limit);
 
 struct Slider
 {
@@ -16111,8 +16121,8 @@ void __cdecl FUN_0067b530(Slider* slider)
     } else {
         double range = hi - lo;
         float steps = (float)(slider->count - 1);
-        slider->index = (int)FUN_0047ca30((float)((DAT_01067afc - lo) / range) * steps, 1.0f);
-        slider->index2 = (int)FUN_0047ca30((float)((DAT_01077150 - lo) / range) * steps, 1.0f);
+        slider->index = (int)BSRoundToNearest((float)((DAT_01067afc - lo) / range) * steps, 1.0f);
+        slider->index2 = (int)BSRoundToNearest((float)((DAT_01077150 - lo) / range) * steps, 1.0f);
     }
 }
 }
@@ -16123,7 +16133,7 @@ struct Obj { virtual void destroy(int); };
 struct Payload { void FUN_0047fd30(); };
 struct Item { Obj* obj; Payload* payload; };
 struct Node { Item* item; Node* next; void FUN_006c8220(); };
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap heap;
 extern unsigned char flag;
 extern char DAT_00e03f78[];
@@ -16132,10 +16142,10 @@ int __cdecl FUN_00bea9e0(const char*);
 struct Tile { void FUN_00bee190(int,float,int); };
 struct List {
  int unk00; Item* head; Node* next; Tile* tile; int selection; int unk14; int unk18; unsigned short count; unsigned short unk1e; float value; int unk24; int unk28; unsigned short flags;
- void FUN_0065f6f0(); void FUN_0065ddb0(); void FUN_00661720();
+ void ListBox_SetTotalListHeight_11(); void ListBox_UpdateHighlightBoxPos_12(); void ListBox_RemoveAll_11();
 };
 // pdb: ListBox<TESObjectREFR *>::RemoveAll | MapMenu.obj | fnv360_0822_retail, vtable, medium
-void List::FUN_00661720() {
+void List::ListBox_RemoveAll_11() {
  if (next) {
   do {
    if (!next->item) break;
@@ -16143,12 +16153,12 @@ void List::FUN_00661720() {
    if (!flag) { Item* i = *(Item* volatile*)&next->item; Obj* o = i->obj; if (o) o->destroy(1); }
    if (bit(flags)) {
     Payload* p = next->item->payload;
-    if (p) { p->FUN_0047fd30(); heap.FUN_0086ba60(p); }
+    if (p) { p->FUN_0047fd30(); heap.MemoryManager_Deallocate(p); }
    }
-   heap.FUN_0086ba60(next->item);
+   heap.MemoryManager_Deallocate(next->item);
    next->next = 0;
    Node* p = next;
-   if (p) { p->FUN_006c8220(); heap.FUN_0086ba60(p); }
+   if (p) { p->FUN_006c8220(); heap.MemoryManager_Deallocate(p); }
    next = n;
   } while (next);
  }
@@ -16156,13 +16166,13 @@ void List::FUN_00661720() {
   if (!flag) { Obj* o = head->obj; if (o) o->destroy(1); }
   if (bit(flags)) {
    Payload* p = head->payload;
-   if (p) { p->FUN_0047fd30(); heap.FUN_0086ba60(p); }
+   if (p) { p->FUN_0047fd30(); heap.MemoryManager_Deallocate(p); }
   }
-  heap.FUN_0086ba60(head);
+  heap.MemoryManager_Deallocate(head);
  }
  value = 0.0f; head = 0; count = 0;
  if (tile) tile->FUN_00bee190(FUN_00bea9e0(DAT_00e03f78),0.0f,1);
- FUN_0065f6f0(); selection = 0; FUN_0065ddb0();
+ ListBox_SetTotalListHeight_11(); selection = 0; ListBox_UpdateHighlightBoxPos_12();
 }
 }
 
@@ -16185,11 +16195,11 @@ struct BookMenu {
  virtual void v12();
  virtual void v13();
  virtual void v14(int,float);
- bool FUN_00674d80(int key);
+ bool SPECIALBookMenu_DoKey(int key);
 };
 // pdb: SPECIALBookMenu::DoKey | SPECIALBookMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiKey
-bool BookMenu::FUN_00674d80(int key) {
+bool BookMenu::SPECIALBookMenu_DoKey(int key) {
  bool handled=false;
  if(key==0x80000001 || key==0x80000002) {
   v03(key==0x80000001,0);
@@ -16255,7 +16265,7 @@ FUN_006743d0::~FUN_006743d0()
 
 // @f3 0x006669f0
 namespace Task0633 {
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 extern int DAT_00e06ab8;
 struct Array {
@@ -16266,10 +16276,10 @@ struct Array {
     unsigned int size;
     unsigned int capacity;
     void FUN_00663a30(void*, unsigned int);
-    Array* FUN_006669f0(unsigned char flags);
+    Array* BSSimpleArray_ScalarDeletingDestructor_81(unsigned char flags);
 };
 // pdb: BSSimpleArray<BSStringT<char>,1024>::`scalar deleting destructor' | MapMenu.obj | fnv360_0822_retail, vtable, medium
-Array* Array::FUN_006669f0(unsigned char flags) {
+Array* Array::BSSimpleArray_ScalarDeletingDestructor_81(unsigned char flags) {
     void* oldData = data;
     *reinterpret_cast<int**>(this) = &DAT_00e06ab8;
     if(oldData) {
@@ -16279,7 +16289,7 @@ Array* Array::FUN_006669f0(unsigned char flags) {
         capacity=0;
         size=0;
     }
-    if(flags & 1) DAT_01090a78.FUN_0086ba60(this);
+    if(flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }
@@ -16287,18 +16297,18 @@ Array* Array::FUN_006669f0(unsigned char flags) {
 // @f3 0x00660c10
 namespace Task643 {
 extern const char DAT_00e04758[];
-int FUN_00becd70(const char*,int);
-struct Object {bool FUN_00becf80(int);};
+int Tile_AddUserTrait(const char*,int);
+struct Object {bool Tile_IsTrue(int);};
 struct Owner {
     unsigned unk00,unk04,unk08,unk0c;Object* selected;
-    bool FUN_006608e0();bool FUN_0067c010(Object*);void FUN_0065db10();
-    bool FUN_00660c10(Object*);
+    bool ListBox_IsEnabled_10();bool ListBox_ContainsTile(Object*);void ListBox_UpdateHighlightBoxPos_10();
+    bool ListBox_Highlight_10(Object*);
 };
 // pdb: ListBox<TESQuest *>::Highlight | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apHighlightItem
-bool Owner::FUN_00660c10(Object* object) {
-    if(FUN_006608e0() && (!object || (FUN_0067c010(object) && object->FUN_00becf80(FUN_00becd70(DAT_00e04758,-1))))) {
-        selected=object;FUN_0065db10();return true;
+bool Owner::ListBox_Highlight_10(Object* object) {
+    if(ListBox_IsEnabled_10() && (!object || (ListBox_ContainsTile(object) && object->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758,-1))))) {
+        selected=object;ListBox_UpdateHighlightBoxPos_10();return true;
     } else return false;
 }
 }
@@ -16306,26 +16316,26 @@ bool Owner::FUN_00660c10(Object* object) {
 // @f3 0x00661190
 namespace f3_0644 {
 extern const char DAT_00e04758[];
-const char* __cdecl FUN_00becd70(const char*, int);
+const char* __cdecl Tile_AddUserTrait(const char*, int);
 struct SelectedObject {
-    bool FUN_00becf80(const char* trait);
+    bool Tile_IsTrue(const char* trait);
 };
 struct Selection {
     int unk00, unk04, unk08, unk0c;
     SelectedObject* selected;
-    bool FUN_00660d20();
-    bool FUN_0067c010(SelectedObject* object);
-    void FUN_0065dc60();
-    bool FUN_00661190(SelectedObject* object);
+    bool ListBox_IsEnabled_11();
+    bool ListBox_ContainsTile(SelectedObject* object);
+    void ListBox_UpdateHighlightBoxPos_11();
+    bool ListBox_Highlight_11(SelectedObject* object);
 };
 // pdb: ListBox<BGSNote *>::Highlight | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apHighlightItem
-bool Selection::FUN_00661190(SelectedObject* object)
+bool Selection::ListBox_Highlight_11(SelectedObject* object)
 {
-    if (FUN_00660d20() && (!object || (FUN_0067c010(object) && object->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1)))))
+    if (ListBox_IsEnabled_11() && (!object || (ListBox_ContainsTile(object) && object->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1)))))
     {
         selected = object;
-        FUN_0065dc60();
+        ListBox_UpdateHighlightBoxPos_11();
         return true;
     }
     else
@@ -16338,7 +16348,7 @@ class Menu_006797d0 {
 public:
     unsigned int unk1a0;
 
-    char FUN_00658af0();
+    char LoadingMenu_ForceFinish();
 };
 
 extern Menu_006797d0* DAT_010769ac;
@@ -16452,15 +16462,15 @@ public:
     unsigned int unk1a0;
 
     bool IsFlagSet(unsigned flag) { return (unk1a0 & flag) != 0; }
-    int FUN_006797d0(int arg);
+    int StartMenu_DoKey(int arg);
 };
 
 // pdb: StartMenu::DoKey | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiKey
-int StartMenu_006797d0::FUN_006797d0(int arg) {
+int StartMenu_006797d0::StartMenu_DoKey(int arg) {
     if (IsFlagSet(0x80000)) {
         if (DAT_010769ac != 0) {
-            char result = DAT_010769ac->FUN_00658af0();
+            char result = DAT_010769ac->LoadingMenu_ForceFinish();
             if (result != 0) {
                 return 1;
             }
@@ -16481,22 +16491,22 @@ struct Self67dd {
     int unk18;
     unsigned short unk1c;
     float unk20;
-    int FUN_0067d150();
+    int ListBox_NumUnfiltered_12();
 };
 
 int __cdecl FUN_00bea9e0(const char* name);
 float __cdecl FUN_00493010(float value);
 
 // pdb: ListBox<StartMenu::Option *>::SetTotalListHeight | StartMenu.obj | fnv360_0822_retail, call_dedup, medium
-void FUN_0067f1b0_cls::FUN_0067dd00()
+void FUN_0067f1b0_cls::ListBox_SetTotalListHeight_15()
 {
     Self67dd* self = (Self67dd*)this;
     if (!self->unk0c)
         return;
-    float delta = self->unk0c->FUN_00becf40(0xfb0);
+    float delta = self->unk0c->Tile_GetFloat(0xfb0);
     int n = 1;
     if (self->unk20 > 0.0f && delta > 0.0f && delta < self->unk20) {
-        int m = (int)FUN_00493010((float)(unsigned int)self->FUN_0067d150() * (self->unk20 - delta) / self->unk20) + 1;
+        int m = (int)FUN_00493010((float)(unsigned int)self->ListBox_NumUnfiltered_12() * (self->unk20 - delta) / self->unk20) + 1;
         n = (m > 2) ? m : 2;
         if (n > 1)
             self->unk0c->FUN_00bee190(FUN_00bea9e0("_scroll_delta"), (self->unk20 - delta) / (float)(n - 1), 1);
@@ -16513,31 +16523,31 @@ void FUN_0067f1b0_cls::FUN_0067dd00()
 namespace f3m_00663620 {
 struct Tile {
     void FUN_00bee190(unsigned int property, float value, int update);
-    int FUN_00bece90(unsigned int property);
-    void FUN_00bf11a0(unsigned int property, int value, int update);
-    float FUN_00becf40(int id);
+    int Tile_GetValue(unsigned int property);
+    void Tile_Set(unsigned int property, int value, int update);
+    float Tile_GetFloat(int id);
     Tile* Tile_GetValueQ(int id);
     void Tile_Value_ClearActions();
     void FUN_00beec50(int a, Tile* b, int c);
-    void FUN_00beaf40(int property, float value);
+    void Tile_Value_AddAction(int property, float value);
     void Tile_Value_CalculateValue(int a);
 };
 struct Menu { Tile* Menu_RenderTemplate(); };
-Menu* __stdcall FUN_00beab90(Tile* parent, int id, int unk);
-int __cdecl FUN_00becd70(const char* name, int len);
-struct Pool { void* FUN_0086b930(unsigned); };
+Menu* __stdcall Tile_GetMenu(Tile* parent, int id, int unk);
+int __cdecl Tile_AddUserTrait(const char* name, int len);
+struct Pool { void* MemoryManager_Allocate(unsigned); };
 extern Pool DAT_01090a78;
 struct Item {
     Tile* tile;
     int unk04;
     char unk08;
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
     static void operator delete(void*);
     Item(Tile* t, int v) : tile(t), unk04(v), unk08(0) {}
 };
 struct Node { Item* item; Node* next; };
 struct List : Node {
-    void FUN_00635dd0(Item* item, int index);
+    void BSSimpleList_Insert(Item* item, int index);
     void FUN_0061c430(Item** item);
 };
 
@@ -16553,35 +16563,35 @@ struct FUN_00663620_cls {
     int unk24;
     int unk28;
     unsigned char unk2c;
-    void FUN_00662140();
-    void FUN_0065f300(Tile* t);
-    void FUN_0065f8d0();
-    Tile* FUN_00663620(int value, int prop, int index, int id);
+    void ListBox_Synchronize_11();
+    void ListBox_InitTilePosition(Tile* t);
+    void ListBox_SetTotalListHeight_12();
+    Tile* ListBox_AddItem_8(int value, int prop, int index, int id);
 };
 
 // pdb: ListBox<BGSQuestObjective *>::AddItem | MapMenu.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aAssociatedData, apcItemString, apCompareFn, apcTemplateName
-Tile* FUN_00663620_cls::FUN_00663620(int value, int prop, int index, int id)
+Tile* FUN_00663620_cls::ListBox_AddItem_8(int value, int prop, int index, int id)
 {
     Tile* parent = unk0c;
     if (!parent || (!unk18 && !id)) return 0;
-    Tile* t = FUN_00beab90(parent, id ? id : unk18, 0)->Menu_RenderTemplate();
-    if (!t->FUN_00bece90(0xfaa))
+    Tile* t = Tile_GetMenu(parent, id ? id : unk18, 0)->Menu_RenderTemplate();
+    if (!t->Tile_GetValue(0xfaa))
         t->FUN_00bee190(0xfaa, -1.0f, 1);
     if (prop)
-        t->FUN_00bf11a0(0xfc4, prop, 1);
+        t->Tile_Set(0xfc4, prop, 1);
     if (index) {
-        list.FUN_00635dd0(new Item(t, value), index);
+        list.BSSimpleList_Insert(new Item(t, value), index);
         if (unk2c & 1)
-            FUN_00662140();
+            ListBox_Synchronize_11();
     } else {
         {
             Item* item = new Item(t, value);
             list.FUN_0061c430(&item);
         }
         if (unk2c & 1) {
-            FUN_0065f300(t);
-            FUN_0065f8d0();
+            ListBox_InitTilePosition(t);
+            ListBox_SetTotalListHeight_12();
         }
         int n = unk1c++;
         t->FUN_00bee190(0xfac, (float)n, 1);
@@ -16589,11 +16599,11 @@ Tile* FUN_00663620_cls::FUN_00663620(int value, int prop, int index, int id)
     int count = 0;
     for (Node* n = &list; n; n = n->next)
         if (n->item) count++;
-    if (count == 1 && unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)) > 0.0f) {
+    if (count == 1 && unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)) > 0.0f) {
         Tile* s = unk0c->Tile_GetValueQ(0xfb0);
         s->Tile_Value_ClearActions();
         s->FUN_00beec50(0x7d0, t, 0xfb0);
-        s->FUN_00beaf40(0x7d3, unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)));
+        s->Tile_Value_AddAction(0x7d3, unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)));
         s->Tile_Value_CalculateValue(0);
     }
     return t;
@@ -16601,6 +16611,7 @@ Tile* FUN_00663620_cls::FUN_00663620(int value, int prop, int index, int id)
 }
 
 // @f3 0x00675a00
+// name: medium confidence, the symbol link and a separate reading agree
 extern bool DAT_00f6b348;
 extern const char* DAT_00f6b34c[];
 extern const char* DAT_00f6b36c[];
@@ -16625,13 +16636,13 @@ struct PageTerm {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44; int unk48; int unk4c;
-    bool FUN_00675a00(bool bForward);
+    bool SPECIALBookMenu_TurnPage(bool bForward);
 };
 
 
 // pdb: SPECIALBookMenu::TurnPage | SPECIALBookMenu.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: bForward
-bool PageTerm::FUN_00675a00(bool bForward)
+bool PageTerm::SPECIALBookMenu_TurnPage(bool bForward)
 {
     f3m_00676880::N676880::Handle handle;
     f3m_00676880::N676880::Handle temp;
@@ -16642,7 +16653,7 @@ bool PageTerm::FUN_00675a00(bool bForward)
             handle.id = 0xffffffff;
             handle.valid = false;
             handle.state = 0;
-            handle = *f3m_00676880::N676880::DAT_011790c8->FUN_00bcfcd0(&temp,"OBJBookSpecialPageTurn",0x121);
+            handle = *f3m_00676880::N676880::DAT_011790c8->BSAudio_GetSoundHandleByName(&temp,"OBJBookSpecialPageTurn",0x121);
         } else {
             return false;
         }
@@ -16653,12 +16664,12 @@ bool PageTerm::FUN_00675a00(bool bForward)
             handle.id = 0xffffffff;
             handle.valid = false;
             handle.state = 0;
-            handle = *f3m_00676880::N676880::DAT_011790c8->FUN_00bcfcd0(&temp,"OBJBookSpecialPageTurn",0x121);
+            handle = *f3m_00676880::N676880::DAT_011790c8->BSAudio_GetSoundHandleByName(&temp,"OBJBookSpecialPageTurn",0x121);
         } else {
             return false;
         }
     }
-    handle.FUN_00bd00c0(0);
+    handle.BSSoundHandle_Play(0);
     Controller* controller = ::DAT_01077040->scene->FUN_00825200(&DAT_01091f04);
     if (!controller) return true;
     const char* name;
@@ -16673,7 +16684,7 @@ bool PageTerm::FUN_00675a00(bool bForward)
     Sequence* sequence = controller->sequences.FUN_00bea7b0(NiFixedString(name),out) ? out : 0;
     if (sequence) {
         controller->NiControllerManager_DeactivateAll(0.0f);
-        sequence->FUN_008aecd0(0,true,1.0f,0.0f,0,0);
+        sequence->NiControllerSequence_Activate(0,true,1.0f,0.0f,0,0);
         controller->flags|=8;
         sequence->unk48=-3.402823466e38f;
     }
@@ -16690,9 +16701,9 @@ struct NiPoint3B { float x, y, z; };
 struct QTileB {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     QTileB* unk28;
-    float FUN_00becf40(int id);
-    float FUN_00becfb0();
-    float FUN_00bed040();
+    float Tile_GetFloat(int id);
+    float Tile_GetRealX();
+    float Tile_GetRealY();
     void FUN_00bee190(unsigned int property, float value, int update);
 };
 
@@ -16758,11 +16769,11 @@ struct QMenuB {
     int unk0e8;
     NiPoint3B pos0ec;
     void MapMenu_DeletePlayerMarker();
-    void FUN_00662870();
+    void MapMenu_CreatePlayerMarker();
 };
 
 struct QPlayerB {
-    void FUN_0076d080(NiPoint3B pos, int arg);
+    void PlayerCharacter_SetPlayerMapMarker(NiPoint3B pos, int arg);
     void FUN_0076d170();
 };
 
@@ -17087,19 +17098,19 @@ extern int g_D63DC0Value;
 extern int g_ptr_01268fd0;
 extern const NiPoint3B NiPoint3_ZERO;
 
-char __cdecl FUN_00619750();
+char __cdecl Interface_GetMessageMenuResult();
 
 // pdb: MapMenu::SetPlayerMarkerCallback | MapMenu.obj | fnv360_0822_retail, objrun, medium
-void __cdecl FUN_00663b00()
+void __cdecl MapMenu_SetPlayerMarkerCallback()
 {
-    char mode = FUN_00619750();
+    char mode = Interface_GetMessageMenuResult();
     switch (mode) {
     case 0:
     case 3:
-        DAT_0107a104->FUN_0076d080(DAT_01076bb8->pos0ec, DAT_01076bb8->unk0e8);
+        DAT_0107a104->PlayerCharacter_SetPlayerMapMarker(DAT_01076bb8->pos0ec, DAT_01076bb8->unk0e8);
         if (mode == 0)
             DAT_01076bb8->MapMenu_DeletePlayerMarker();
-        DAT_01076bb8->FUN_00662870();
+        DAT_01076bb8->MapMenu_CreatePlayerMarker();
         break;
     case 1:
         DAT_0107a104->FUN_0076d170();
@@ -17110,9 +17121,9 @@ void __cdecl FUN_00663b00()
     DAT_01076bb8->unk0e8 = 0;
     if (!(DAT_01075b28 && !DAT_01075cac)) {
         float x = DAT_01075b24->unk4ac * 1280.0 / g_D63DC0Value * DAT_01075b24->unk4d0;
-        DAT_01076bb8->tile40->FUN_00bee190(0xfa1, (float)(x - DAT_01076bb8->tile40->unk28->FUN_00becfb0() - DAT_01076bb8->tile40->FUN_00becf40(0xfb1) * 0.5), 1);
+        DAT_01076bb8->tile40->FUN_00bee190(0xfa1, (float)(x - DAT_01076bb8->tile40->unk28->Tile_GetRealX() - DAT_01076bb8->tile40->Tile_GetFloat(0xfb1) * 0.5), 1);
         float y = DAT_01075b24->unk4b0 * 960.0 / g_ptr_01268fd0;
-        DAT_01076bb8->tile40->FUN_00bee190(0xfa2, (float)(y - DAT_01076bb8->tile40->unk28->FUN_00bed040() - DAT_01076bb8->tile40->FUN_00becf40(0xfb0) * 0.5), 1);
+        DAT_01076bb8->tile40->FUN_00bee190(0xfa2, (float)(y - DAT_01076bb8->tile40->unk28->Tile_GetRealY() - DAT_01076bb8->tile40->Tile_GetFloat(0xfb0) * 0.5), 1);
     }
     DAT_01076bb8->tile40->FUN_00bee190(0xfa3, 1.0f, 1);
 }
@@ -17122,28 +17133,28 @@ void __cdecl FUN_00663b00()
 // @f3 0x0066af90
 namespace f3m_0066af90 {
 namespace Task1087 {
-struct Target {float FUN_00becf40(int);};
+struct Target {float Tile_GetFloat(int);};
 struct Owner {Target* target;int FUN_0066af90();};
 // pdb: RaceSexMenu::MenuOption::~MenuOption | RaceSexMenu.obj | fnv360_0822_debug, objrun_open, low
-int Owner::FUN_0066af90(){return (int)target->FUN_00becf40(0x1005);}
+int Owner::FUN_0066af90(){return (int)target->Tile_GetFloat(0x1005);}
 }
 }   // namespace f3m_0066af90
 
 // @f3 0x0067c300
 namespace f3m_0067c300 {
 namespace task1266 {
-int FUN_00becd70(const char*,int);
-struct SelectionTile {bool FUN_00becf80(int);void FUN_00bee190(int,float,bool);void FUN_00617a60(int id,int value){FUN_00bee190(id,(float)value,true);}};
-struct SelectionList {bool FUN_0067a880();bool FUN_0067c010(SelectionTile*);bool FUN_0067c300(SelectionTile*,int);};
+int Tile_AddUserTrait(const char*,int);
+struct SelectionTile {bool Tile_IsTrue(int);void FUN_00bee190(int,float,bool);void FUN_00617a60(int id,int value){FUN_00bee190(id,(float)value,true);}};
+struct SelectionList {bool ListBox_IsEnabled_14();bool ListBox_ContainsTile(SelectionTile*);bool FUN_0067c300(SelectionTile*,int);};
 // @fnv 0x007d9000
 // pdb: ListBox<StartMenu::Option *>::SetSelection | StartMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSelectItem, aeMode
 bool SelectionList::FUN_0067c300(SelectionTile* item, int action)
 {
-    if (FUN_0067a880() && item && FUN_0067c010(item))
+    if (ListBox_IsEnabled_14() && item && ListBox_ContainsTile(item))
     {
-        static int selected = FUN_00becd70("_selected", -1);
-        bool value = item->FUN_00becf80(selected);
+        static int selected = Tile_AddUserTrait("_selected", -1);
+        bool value = item->Tile_IsTrue(selected);
         switch (action)
         {
         case 0:
@@ -17175,8 +17186,8 @@ bool SelectionList::FUN_0067c300(SelectionTile* item, int action)
 namespace ConstructQuestListBox {
 extern void* PTR_00e06960[];
 struct Owner;
-struct Heap {void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;
-struct Node {Owner* item;Node* next;Node(Owner* value):item(value),next(0){}static void* operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};extern Heap DAT_01090a78;
+struct Node {Owner* item;Node* next;Node(Owner* value):item(value),next(0){}static void* operator new(unsigned int size){return DAT_01090a78.MemoryManager_Allocate(size);}};
 extern Owner* DAT_01075bd4;extern Node* DAT_01075bd8;
 struct List {void* item;List* next;List():item(0),next(0){}~List();};
 // Observed RTTI ListBox<TESQuest*> layout and real list ownership at4.
@@ -17190,7 +17201,7 @@ namespace f3m_006673f0 {
 
 
 struct HeapE {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern HeapE DAT_01090a78;
 
@@ -17202,7 +17213,7 @@ struct BSStringE {
     ~BSStringE()
     {
         if (pString)
-            DAT_01090a78.FUN_0086ba60(pString);
+            DAT_01090a78.MemoryManager_Deallocate(pString);
         pString = 0;
         sMaxLen = 0;
         sLen = 0;
@@ -17212,10 +17223,10 @@ struct BSStringE {
 };
 
 struct TileE {
-    void FUN_00bf11a0(unsigned int id, const char* value, bool propagate);
-    TileE* FUN_00bece90(int a, int b);
+    void Tile_Set(unsigned int id, const char* value, bool propagate);
+    TileE* Tile_GetValue(int a, int b);
     void Tile_Value_CalculateValue();
-    TileE* FUN_00bed3c0(int a);
+    TileE* Tile_GetChildByID(int a);
     TileE* Tile_GetChildByName(const char* name);
 };
 unsigned int __cdecl FUN_00bea9e0(const char* name);
@@ -17244,13 +17255,13 @@ struct StateE {
 StateE* __cdecl Interface_GetPipboy();
 
 struct GameTimeE {
-    float FUN_006e2a90();
-    BSStringE FUN_006e2c90();
+    float Calendar_GetHour();
+    BSStringE Calendar_GetDateString();
 };
 extern GameTimeE DAT_01079f68;
 
 struct PlayerE {
-    void FUN_004f3ae0(BSStringE* out);
+    void TESObjectREFR_GetMapNameForLocation(BSStringE* out);
 };
 extern PlayerE* DAT_0107a104;
 
@@ -17268,34 +17279,34 @@ extern const char* DAT_00f63858;
 extern const char* DAT_00f63768;
 
 // pdb: MapMenu::UpdateMenu | MapMenu.obj | fnv360_0822_retail, ustr, medium
-void __cdecl FUN_006673f0()
+void __cdecl MapMenu_UpdateMenu()
 {
     if (!DAT_01076bb8 || !Interface_GetPipboy()->unk28)
         return;
 
     BSStringE str;
-    float hour = DAT_01079f68.FUN_006e2a90();
+    float hour = DAT_01079f68.Calendar_GetHour();
     int hours = (int)hour;
     int minutes = (int)((hour - hours) * 60.0);
-    str.FUN_00403a00("%s, %d:%02d", DAT_01079f68.FUN_006e2c90().CStr(), hours, minutes);
-    DAT_01076bb8->unk2c->FUN_00bf11a0(0xfc4, str.pString, true);
-    DAT_0107a104->FUN_004f3ae0(&str);
-    DAT_01076bb8->unk28->FUN_00bf11a0(0xfc4, str.pString, true);
+    str.FUN_00403a00("%s, %d:%02d", DAT_01079f68.Calendar_GetDateString().CStr(), hours, minutes);
+    DAT_01076bb8->unk2c->Tile_Set(0xfc4, str.pString, true);
+    DAT_0107a104->TESObjectREFR_GetMapNameForLocation(&str);
+    DAT_01076bb8->unk28->Tile_Set(0xfc4, str.pString, true);
 
     if (strcmp(DAT_0106cb94, "ENGLISH")) {
-        DAT_01076bb8->unk54->FUN_00bf11a0(FUN_00bea9e0("_Title_1"), DAT_00f63774, true);
-        DAT_01076bb8->unk54->FUN_00bf11a0(FUN_00bea9e0("_Title_2"), DAT_00f638c4, true);
-        DAT_01076bb8->unk54->FUN_00bf11a0(FUN_00bea9e0("_Title_3"), DAT_00f63894, true);
-        DAT_01076bb8->unk54->FUN_00bf11a0(FUN_00bea9e0("_Title_4"), DAT_00f637e0, true);
-        DAT_01076bb8->unk54->FUN_00bf11a0(FUN_00bea9e0("_Title_5"), DAT_00f638a0, true);
-        DAT_01076bb8->unk54->FUN_00bece90(DAT_01076ba4, 1)->Tile_Value_CalculateValue();
-        DAT_01076bb8->unk58->FUN_00bf11a0(FUN_00bea9e0("_Title_1"), DAT_00f63780, true);
-        DAT_01076bb8->unk58->FUN_00bf11a0(FUN_00bea9e0("_Title_2"), DAT_00f638d0, true);
-        DAT_01076bb8->unk58->FUN_00bf11a0(FUN_00bea9e0("_Title_3"), DAT_00f638b8, true);
-        DAT_01076bb8->unk58->FUN_00bf11a0(FUN_00bea9e0("_Title_4"), DAT_00f638ac, true);
-        DAT_01076bb8->unk58->FUN_00bece90(DAT_01076ba4, 1)->Tile_Value_CalculateValue();
-        DAT_01076bb8->unk6c->FUN_00bed3c0(0x20)->FUN_00bf11a0(0xfc4, DAT_00f63858, true);
-        DAT_01076bb8->Root()->Tile_GetChildByName("MM_Headline_Title")->FUN_00bf11a0(0xfc4, DAT_00f63768, true);
+        DAT_01076bb8->unk54->Tile_Set(FUN_00bea9e0("_Title_1"), DAT_00f63774, true);
+        DAT_01076bb8->unk54->Tile_Set(FUN_00bea9e0("_Title_2"), DAT_00f638c4, true);
+        DAT_01076bb8->unk54->Tile_Set(FUN_00bea9e0("_Title_3"), DAT_00f63894, true);
+        DAT_01076bb8->unk54->Tile_Set(FUN_00bea9e0("_Title_4"), DAT_00f637e0, true);
+        DAT_01076bb8->unk54->Tile_Set(FUN_00bea9e0("_Title_5"), DAT_00f638a0, true);
+        DAT_01076bb8->unk54->Tile_GetValue(DAT_01076ba4, 1)->Tile_Value_CalculateValue();
+        DAT_01076bb8->unk58->Tile_Set(FUN_00bea9e0("_Title_1"), DAT_00f63780, true);
+        DAT_01076bb8->unk58->Tile_Set(FUN_00bea9e0("_Title_2"), DAT_00f638d0, true);
+        DAT_01076bb8->unk58->Tile_Set(FUN_00bea9e0("_Title_3"), DAT_00f638b8, true);
+        DAT_01076bb8->unk58->Tile_Set(FUN_00bea9e0("_Title_4"), DAT_00f638ac, true);
+        DAT_01076bb8->unk58->Tile_GetValue(DAT_01076ba4, 1)->Tile_Value_CalculateValue();
+        DAT_01076bb8->unk6c->Tile_GetChildByID(0x20)->Tile_Set(0xfc4, DAT_00f63858, true);
+        DAT_01076bb8->Root()->Tile_GetChildByName("MM_Headline_Title")->Tile_Set(0xfc4, DAT_00f63768, true);
     }
     DAT_01076bb8->MapMenu_UpdateCurrentPage();
 }
@@ -17303,7 +17314,7 @@ void __cdecl FUN_006673f0()
 
 // @f3 0x0066ae00
 namespace f3m_0066ae00 {
-struct GuardTarget { void* FUN_00554d90(); };
+struct GuardTarget { void* TESNPC_GetHair(); };
 struct Guard {
  int unk000;
  int unk004;
@@ -17365,18 +17376,18 @@ extern Guard* DAT_01076dd4;
 struct TestItem { int unk00; int unk04; void* unk08; };
 // pdb: RaceSexMenu::IsPlayerHair | RaceSexMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apOpt
-int FUN_0066ae00(TestItem* item) { if (item) { void* value = item->unk08; if (value && DAT_01076dd4 && DAT_01076dd4->unk0d8) { if (DAT_01076dd4->unk0d8->FUN_00554d90() == value) return 1; } } return 0; }
+int RaceSexMenu_IsPlayerHair(TestItem* item) { if (item) { void* value = item->unk08; if (value && DAT_01076dd4 && DAT_01076dd4->unk0d8) { if (DAT_01076dd4->unk0d8->TESNPC_GetHair() == value) return 1; } } return 0; }
 }   // namespace f3m_0066ae00
 
 // @f3 0x00661340
 namespace ReferenceList6613 {
-struct Heap {void* FUN_0086b930(unsigned);};
+struct Heap {void* MemoryManager_Allocate(unsigned);};
 extern Heap DAT_01090a78;
 extern int DAT_00e069b0;
 struct ReferenceList;
 struct Registration { ReferenceList* item; Registration* next;
     Registration(ReferenceList* p):item(p),next(0){}
-    static void* operator new(unsigned n) {return DAT_01090a78.FUN_0086b930(n);}
+    static void* operator new(unsigned n) {return DAT_01090a78.MemoryManager_Allocate(n);}
 };
 extern ReferenceList* DAT_01075bd4;
 extern Registration* DAT_01075bd8;
@@ -17423,7 +17434,7 @@ struct CFoo : CBase_66c050 {
     int unk0c;
     int unk10;
     V_66c050* unk14;
-    void FUN_0066bc70();
+    void RaceSexMenu_MenuOptionList_Flush();
     ~CFoo();
 };
 
@@ -17432,7 +17443,7 @@ CFoo::~CFoo()
 {
     if (unk14) { delete unk14; }
     unk14 = 0;
-    FUN_0066bc70();
+    RaceSexMenu_MenuOptionList_Flush();
 }
 }   // namespace f3m_0066c050
 
@@ -17472,7 +17483,7 @@ Multi80::Multi80(::Callback a, ::Callback b, const char* name, int value, int n,
 struct QNode67 {
  void* item; QNode67* next;
  QNode67(void* i) : item(i), next(0) {}
- static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+ static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
  static void operator delete(void*);
 };
 struct QList67 {
@@ -17513,11 +17524,11 @@ public:
 class SleepWaitMenu : public MenuBase {
 public:
     unsigned int m_vtbl;
-    void* FUN_00674500(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 // pdb: SleepWaitMenu::`scalar deleting destructor' | SleepWaitMenu.obj | fnv360_0822_retail, vtable, medium
-void* SleepWaitMenu::FUN_00674500(unsigned int flags)
+void* SleepWaitMenu::ScalarDeletingDestructor(unsigned int flags)
 {
     m_vtbl = (unsigned int)&DAT_00e076bc;
     DAT_01076fd8 = 0;
@@ -17529,23 +17540,24 @@ void* SleepWaitMenu::FUN_00674500(unsigned int flags)
 }   // namespace f3m_00674500
 
 // @f3 0x00671de0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_01076ed4;
 namespace f3m_00671de0 {
 namespace task1387 {
-struct ValueOwner { float FUN_00becf40(int); };
-struct ValueLink { ValueOwner* ptr; float GetValue(int id) { return ptr->FUN_00becf40(id); } };
+struct ValueOwner { float Tile_GetFloat(int); };
+struct ValueLink { ValueOwner* ptr; float GetValue(int id) { return ptr->Tile_GetFloat(id); } };
 struct ItemValues { unsigned unk00,unk04; ValueLink values; };
-struct Item { unsigned unk00,unk04; ItemValues* data; bool FUN_00becf80(int); float GetValue(int id) { return data->values.GetValue(id); } };
-struct Data { float FUN_0047cf30(bool); bool ItemChange_GetWorn(bool); };
+struct Item { unsigned unk00,unk04; ItemValues* data; bool Tile_IsTrue(int); float GetValue(int id) { return data->values.GetValue(id); } };
+struct Data { float ItemChange_GetItemHealth(bool); bool ItemChange_GetWorn(bool); };
 struct SortEntry { Item* pItem; Data* pData; };
 // @fnv 0x007b5950
 // pdb: RepairMenu::SortFunc | RepairMenu.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apItem1, apItem2
-int FUN_00671de0(SortEntry* apA, SortEntry* apB)
+int RepairMenu_SortFunc(SortEntry* apA, SortEntry* apB)
 {
     int iResult = 0;
-    bool bHasA6 = apA->pItem->FUN_00becf80(DAT_01076ed4);
-    bool bHasB = apB->pItem->FUN_00becf80(DAT_01076ed4);
+    bool bHasA6 = apA->pItem->Tile_IsTrue(DAT_01076ed4);
+    bool bHasB = apB->pItem->Tile_IsTrue(DAT_01076ed4);
     bool bLowA = apA->pItem->GetValue(0xfa9) < 255.0;
     bool bLowB4 = apB->pItem->GetValue(0xfa9) < 255.0;
     if (bHasA6 && !bHasB)
@@ -17566,9 +17578,9 @@ int FUN_00671de0(SortEntry* apA, SortEntry* apB)
     }
     else
     {
-        iResult = (apA->pData->FUN_0047cf30(true) < apB->pData->FUN_0047cf30(true))
+        iResult = (apA->pData->ItemChange_GetItemHealth(true) < apB->pData->ItemChange_GetItemHealth(true))
                       ? 1
-                      : ((apA->pData->FUN_0047cf30(true) > apB->pData->FUN_0047cf30(true)) ? -1 : 0);
+                      : ((apA->pData->ItemChange_GetItemHealth(true) > apB->pData->ItemChange_GetItemHealth(true)) ? -1 : 0);
         if (bLowA && bLowB4)
         {
             iResult = -iResult;
@@ -17608,7 +17620,7 @@ struct Record67a050 {
     unsigned int count;
 };
 
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 void __cdecl Clamp67a050(float, float);
 int __cdecl Convert67a050();
 
@@ -17664,7 +17676,7 @@ struct QObj { virtual ~QObj(); };
 struct QAux { void FUN_0047fd30(); };
 struct QEntry { QObj* obj; QAux* aux; };
 struct QNode { QEntry* item; QNode* next; void FUN_006c8220(); };
-struct QHeap { void FUN_0086ba60(void*); };
+struct QHeap { void MemoryManager_Deallocate(void*); };
 extern QHeap DAT_01090a78;
 extern char DAT_01075a09;
 struct QTile { void FUN_00bee190(int property, float value, int update); };
@@ -17685,13 +17697,13 @@ struct QList {
     int unk24;
     int unk28;
     unsigned short unk2c;
-    void FUN_00661f20();
-    void FUN_0065db10();
-    void FUN_00662c00();
+    void ListBox_SetTotalListHeight_13();
+    void ListBox_UpdateHighlightBoxPos_10();
+    void ListBox_RemoveAll_13();
 };
 
 // pdb: ListBox<TESQuest *>::RemoveAll | MapMenu.obj | fnv360_0822_retail, vtable, medium
-void QList::FUN_00662c00()
+void QList::ListBox_RemoveAll_13()
 {
     while (unk08 && unk08->item) {
         QNode* next = unk08->next;
@@ -17703,15 +17715,15 @@ void QList::FUN_00662c00()
             QAux* a = unk08->item->aux;
             if (a) {
                 a->FUN_0047fd30();
-                DAT_01090a78.FUN_0086ba60(a);
+                DAT_01090a78.MemoryManager_Deallocate(a);
             }
         }
-        DAT_01090a78.FUN_0086ba60(unk08->item);
+        DAT_01090a78.MemoryManager_Deallocate(unk08->item);
         unk08->next = 0;
         QNode* n = unk08;
         if (n) {
             n->FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(n);
+            DAT_01090a78.MemoryManager_Deallocate(n);
         }
         unk08 = next;
     }
@@ -17724,37 +17736,37 @@ void QList::FUN_00662c00()
             QAux* a = unk04->aux;
             if (a) {
                 a->FUN_0047fd30();
-                DAT_01090a78.FUN_0086ba60(a);
+                DAT_01090a78.MemoryManager_Deallocate(a);
             }
         }
-        DAT_01090a78.FUN_0086ba60(unk04);
+        DAT_01090a78.MemoryManager_Deallocate(unk04);
     }
     unk20 = 0.0f;
     unk04 = 0;
     unk1c = 0;
     if (unk0c)
         unk0c->FUN_00bee190(FUN_00bea9e0(DAT_00e03f78), 0.0f, 1);
-    FUN_00661f20();
+    ListBox_SetTotalListHeight_13();
     unk10 = 0;
-    FUN_0065db10();
+    ListBox_UpdateHighlightBoxPos_10();
 }
 }
 
 // @f3 0x00669690
 namespace N669690 {
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct Item { void FUN_00668580(); ~Item(){FUN_00668580();} static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);} };
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct Item { void FUN_00668580(); ~Item(){FUN_00668580();} static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);} };
 struct Array { void** vtable; Item** data; unsigned size; unsigned capacity; void FUN_005e4fb0(unsigned,int); void RemoveAt(unsigned index) { FUN_005e4fb0(index,1); } Item* GetAt(unsigned index) { if(index>=size) return 0; return data[index]; } };
 extern Array DAT_00f6b19c; extern unsigned DAT_01076cf0;
-struct Owner { void FUN_00668e80(); }; extern Owner* DAT_01076cec;
+struct Owner { void MessageMenu_LoadNextMessage(); }; extern Owner* DAT_01076cec;
 void FUN_00668390();
 }
 // pdb: MessageMenu::ClearMessageQueueHead | MessageMenu.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00669690() {
+void MessageMenu_ClearMessageQueueHead() {
  N669690::Item* item=N669690::DAT_00f6b19c.GetAt(N669690::DAT_01076cf0);
  if(item) { delete item; N669690::DAT_00f6b19c.RemoveAt(*(volatile unsigned*)&N669690::DAT_01076cf0); }
  if(!N669690::DAT_00f6b19c.GetAt(N669690::DAT_01076cf0)) N669690::FUN_00668390();
- else if(N669690::DAT_01076cec) N669690::DAT_01076cec->FUN_00668e80();
+ else if(N669690::DAT_01076cec) N669690::DAT_01076cec->MessageMenu_LoadNextMessage();
 }
 
 // @f3 0x00668410
@@ -17777,7 +17789,7 @@ struct PtrState {unsigned int unk00,unk04;PtrState(int value):unk00(value){}~Ptr
 struct Point3 {float x,y,z;};extern Point3 DAT_0108ec68;
 struct FUN_00409c20 {unsigned int id;unsigned char valid,unk05;unsigned short unk06;unsigned int state;FUN_00409c20();~FUN_00409c20(){}__forceinline FUN_00409c20& operator=(const FUN_00409c20& other){id=other.id;valid=other.valid;state=other.state;return *this;}__forceinline void SetValid(){valid=1;}};
 struct FUN_004320f0 {unsigned int unk00,unk04,unk08,unk0c,unk10,unk14;FUN_004320f0();~FUN_004320f0();};
-struct AudioManager {FUN_00409c20 BSAudioManager_GetSoundHandleByName(const char*,unsigned int);};AudioManager* __cdecl FUN_00bd6800();
+struct AudioManager {FUN_00409c20 BSAudioManager_GetSoundHandleByName(const char*,unsigned int);};AudioManager* __cdecl BSAudioManager_QInstance();
 struct RaceSexMenu:FUN_00bfcfe0 {
 unsigned int unk28;
 unsigned int unk2c;
@@ -17812,7 +17824,7 @@ RaceSexMenu::RaceSexMenu():pointer(0){
 memset(&unk78,0,0x18);memset(&unk28,0,0x50);
 unkB8=0.0f;unkBC=0;unkEC=3;unkC8=0.0f;unkD0=0.0f;unkCC=0.0f;
 points[1]=DAT_0108ec68;points[0]=points[1];
-AudioManager* manager=FUN_00bd6800();
+AudioManager* manager=BSAudioManager_QInstance();
 (sounds[0]=manager->BSAudioManager_GetSoundHandleByName("OBJComputerTerminal01LP",49)).SetValid();
 (sounds[1]=manager->BSAudioManager_GetSoundHandleByName("QSTBirthRoomLP",49)).SetValid();
 (sounds[2]=manager->BSAudioManager_GetSoundHandleByName("UIFaceGenZoomLP",49)).SetValid();
@@ -17856,9 +17868,9 @@ rotation=0.0f;active=true;soundList=0;updatePending=false;unk108=0;displayMode=3
 
 // @f3 0x0067a6c0
 #include <stdarg.h>
-struct Heap67a6 { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap67a6 { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 namespace G67a6 { extern Heap67a6 DAT_01090a78; extern int DAT_00e08044; extern const char DAT_00e08018[]; extern const char DAT_00e0802c[]; }
-inline void* __cdecl operator new[](unsigned int size){return G67a6::DAT_01090a78.FUN_0086b930(size);}
+inline void* __cdecl operator new[](unsigned int size){return G67a6::DAT_01090a78.MemoryManager_Allocate(size);}
 struct Option67a6 {
     virtual ~Option67a6() {}
     int title;
@@ -17875,8 +17887,8 @@ struct FUN_0067a6c0 : Option67a6 {
     int extra;
     int* labels;
     void (__cdecl* callback)(FUN_0067a6c0*);
-    virtual ~FUN_0067a6c0(){G67a6::DAT_01090a78.FUN_0086ba60(labels);}
-    static void operator delete(void* memory){G67a6::DAT_01090a78.FUN_0086ba60(memory);}
+    virtual ~FUN_0067a6c0(){G67a6::DAT_01090a78.MemoryManager_Deallocate(labels);}
+    static void operator delete(void* memory){G67a6::DAT_01090a78.MemoryManager_Deallocate(memory);}
     FUN_0067a6c0(int,void (__cdecl*)(FUN_0067a6c0*),int,int,unsigned int,int,...);
 };
 // pdb: StartMenu::UserOption::UserOption | StartMenu.obj | fnv360_0822_retail, ustr, medium
@@ -17908,17 +17920,17 @@ FUN_0067a6c0::FUN_0067a6c0(int a,void (__cdecl* change)(FUN_0067a6c0*),int b,int
 namespace task1625 {
 struct FUN_006c8220 {void* head;void* tail;unsigned count;~FUN_006c8220();};
 struct FUN_0067e7d0;
-struct Registry {void FUN_00421610(FUN_0067e7d0**);};
+struct Registry {void BSSimpleList_Remove(FUN_0067e7d0**);};
 extern Registry DAT_01075bd4;
 struct FUN_0067e7d0: FUN_006c8220 {
  virtual ~FUN_0067e7d0();
- void FUN_0067da00();
+ void ListBox_RemoveAll_14();
 };
 // pdb: ListBox<BGSSaveLoadFileEntry *>::~ListBox<BGSSaveLoadFileEntry *> | StartMenu.obj | fnv360_0822_debug, call_seq, medium
 FUN_0067e7d0::~FUN_0067e7d0(){
- FUN_0067da00();
+ ListBox_RemoveAll_14();
  FUN_0067e7d0* self=this;
- DAT_01075bd4.FUN_00421610(&self);
+ DAT_01075bd4.BSSimpleList_Remove(&self);
 }
 }
 
@@ -17929,17 +17941,17 @@ struct FUN_006c8220 {
     void* next;
     ~FUN_006c8220();
 };
-struct Registry { void FUN_00421610(void*); };
+struct Registry { void BSSimpleList_Remove(void*); };
 extern Registry DAT_01075bd4;
 struct FUN_00663170 : FUN_006c8220 {
-    void FUN_00661720();
+    void ListBox_RemoveAll_11();
     virtual ~FUN_00663170();
 };
 // pdb: ListBox<TESObjectREFR *>::~ListBox<TESObjectREFR *> | MapMenu.obj | fnv360_0822_debug, call_seq, medium
 FUN_00663170::~FUN_00663170() {
-    FUN_00661720();
+    ListBox_RemoveAll_11();
     FUN_00663170* value = this;
-    DAT_01075bd4.FUN_00421610(&value);
+    DAT_01075bd4.BSSimpleList_Remove(&value);
 }
 }
 
@@ -17948,18 +17960,18 @@ namespace f3m_00662d40 {
 namespace q662d {
 struct FUN_006c8220 { ~FUN_006c8220(); int unk00; };
 struct FUN_00662d40;
-struct QRegistry { void FUN_00421610(FUN_00662d40**); void Remove(FUN_00662d40* object) { FUN_00421610(&object); } };
+struct QRegistry { void BSSimpleList_Remove(FUN_00662d40**); void Remove(FUN_00662d40* object) { BSSimpleList_Remove(&object); } };
 }
 extern q662d::QRegistry DAT_01075bd4;
 namespace q662d {
 struct FUN_00662d40 : public FUN_006c8220 {
     virtual ~FUN_00662d40();
-    void FUN_00661050();
+    void ListBox_RemoveAll_10();
 };
 // pdb: ListBox<BGSNote *>::~ListBox<BGSNote *> | MapMenu.obj | fnv360_0822_debug, call_seq, low
 FUN_00662d40::~FUN_00662d40()
 {
-    FUN_00661050();
+    ListBox_RemoveAll_10();
     DAT_01075bd4.Remove(this);
 }
 }
@@ -17969,17 +17981,17 @@ FUN_00662d40::~FUN_00662d40()
 namespace Task1626 {
 struct FUN_006c8220 {int head;int tail;int count;~FUN_006c8220();};
 struct FUN_0067f130;
-struct Registry {void FUN_00421610(FUN_0067f130**);};
+struct Registry {void BSSimpleList_Remove(FUN_0067f130**);};
 extern Registry DAT_01075bd4;
 struct FUN_0067f130: FUN_006c8220 {
  virtual ~FUN_0067f130();
- void FUN_0067e690();
+ void ListBox_RemoveAll_15();
 };
 // pdb: StartMenu::OptionListBox::~OptionListBox | StartMenu.obj | fnv360_0822_debug, call_gap, low
 FUN_0067f130::~FUN_0067f130(){
- FUN_0067e690();
+ ListBox_RemoveAll_15();
  FUN_0067f130* self=this;
- Task1626::DAT_01075bd4.FUN_00421610(&self);
+ Task1626::DAT_01075bd4.BSSimpleList_Remove(&self);
 }
 }
 
@@ -17988,18 +18000,18 @@ namespace f3m_006635a0 {
 namespace q6635 {
 struct FUN_006c8220 { ~FUN_006c8220(); int unk00; };
 struct FUN_006635a0;
-struct QRegistry { void FUN_00421610(FUN_006635a0**); void Remove(FUN_006635a0* object) { FUN_00421610(&object); } };
+struct QRegistry { void BSSimpleList_Remove(FUN_006635a0**); void Remove(FUN_006635a0* object) { BSSimpleList_Remove(&object); } };
 }
 extern q6635::QRegistry DAT_01075bd4;
 namespace q6635 {
 struct FUN_006635a0 : public FUN_006c8220 {
     virtual ~FUN_006635a0();
-    void FUN_00661d80();
+    void ListBox_RemoveAll_12();
 };
 // pdb: ListBox<BGSQuestObjective *>::~ListBox<BGSQuestObjective *> | MapMenu.obj | fnv360_0822_debug, call_seq, medium
 FUN_006635a0::~FUN_006635a0()
 {
-    FUN_00661d80();
+    ListBox_RemoveAll_12();
     DAT_01075bd4.Remove(this);
 }
 }
@@ -18008,12 +18020,12 @@ FUN_006635a0::~FUN_006635a0()
 // @f3 0x00664750
 namespace f3m_00664750 {
 namespace w664750 {
-struct List { void FUN_00421610(void**); }; extern List DAT_01075bd4;
+struct List { void BSSimpleList_Remove(void**); }; extern List DAT_01075bd4;
 struct FUN_006c8220 { void* head; void* tail; unsigned count; ~FUN_006c8220(); };
-struct FUN_00664750 : FUN_006c8220 { virtual ~FUN_00664750(); void FUN_00662c00(); };
+struct FUN_00664750 : FUN_006c8220 { virtual ~FUN_00664750(); void ListBox_RemoveAll_13(); };
 // pdb: BSSimpleArray<BSStringT<char>,1024>::Clear | MapMenu.obj | fnv360_0822_retail, objrun, low
 // pdb params: abFreeMemory
-FUN_00664750::~FUN_00664750() { FUN_00662c00(); void* self=this; DAT_01075bd4.FUN_00421610(&self); }
+FUN_00664750::~FUN_00664750() { ListBox_RemoveAll_13(); void* self=this; DAT_01075bd4.BSSimpleList_Remove(&self); }
 }
 }   // namespace f3m_00664750
 
@@ -18053,14 +18065,14 @@ namespace f3m_0067b040 {
 struct Flg67v { char pad[0x30]; unsigned int flags30; };
 struct Tile67v { char pad[0x2c]; Flg67v* obj2c; };
 struct Iface67v { char pad[0x28]; Tile67v* obj28; char pad2[0x70]; Tile67v* tile; };
-struct IfaceM67 { void FUN_00626e70(int a, int b); };
+struct IfaceM67 { void InterfaceManager_Click(int a, int b); };
 
 void __cdecl FUN_0067b040()
 {
     Iface67v* iface = (Iface67v*)DAT_01075b24;
     iface->tile->obj2c->flags30 |= 1;
     iface->obj28->obj2c->flags30 |= 1;
-    ((IfaceM67*)iface)->FUN_00626e70(0, 0);
+    ((IfaceM67*)iface)->InterfaceManager_Click(0, 0);
     *(char*)((char*)DAT_0107a0d4 + 1) = 1;
 }
 }   // namespace f3m_0067b040
@@ -18068,20 +18080,20 @@ void __cdecl FUN_0067b040()
 // @f3 0x0067a5f0
 namespace task1728 {
 extern char DAT_00e08010; extern float DAT_00dbea4c;
-int __cdecl FUN_00becd70(const char*,int);
-struct Tile67A5F0 { float FUN_00becf40(int); void Tile_AddFadeControl(int,float,float,float,int); };
+int __cdecl Tile_AddUserTrait(const char*,int);
+struct Tile67A5F0 { float Tile_GetFloat(int); void Tile_AddFadeControl(int,float,float,float,int); };
 struct Control67A5F0 {
  int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24;
  Tile67A5F0* tiles[1];
- void FUN_0067a5f0(int,bool,int,float);
+ void StartMenu_Fade(int,bool,int,float);
 };
 // pdb: StartMenu::Fade | StartMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aeIndex, abFadeIn, aiTrait, afFadeTime
-void Control67A5F0::FUN_0067a5f0(int index,bool show,int trait,float duration) {
- if (trait == (-2147483647-1)) trait=FUN_00becd70(&DAT_00e08010,-1);
+void Control67A5F0::StartMenu_Fade(int index,bool show,int trait,float duration) {
+ if (trait == (-2147483647-1)) trait=Tile_AddUserTrait(&DAT_00e08010,-1);
  if (duration < 0.0f) duration=DAT_00dbea4c;
- if (show && tiles[index]->FUN_00becf40(trait)<255.0) tiles[index]->Tile_AddFadeControl(trait,0.0f,255.0f,duration,0);
- else if (!show && tiles[index]->FUN_00becf40(trait)>0.0f) tiles[index]->Tile_AddFadeControl(trait,255.0f,0.0f,duration,0);
+ if (show && tiles[index]->Tile_GetFloat(trait)<255.0) tiles[index]->Tile_AddFadeControl(trait,0.0f,255.0f,duration,0);
+ else if (!show && tiles[index]->Tile_GetFloat(trait)>0.0f) tiles[index]->Tile_AddFadeControl(trait,255.0f,0.0f,duration,0);
 }
 
 
@@ -18091,32 +18103,33 @@ void Control67A5F0::FUN_0067a5f0(int index,bool show,int trait,float duration) {
 }
 
 // @f3 0x00674820
+// name: medium confidence, the symbol link and a separate reading agree
 namespace q674820 {
-struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
 struct String {
  char* data;unsigned short length,capacity;
- ~String() {if(data) DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}
+ ~String() {if(data) DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}
  const char* Get() const {return data;}
 };
-struct Time {float FUN_006e2a90();String FUN_006e2c90();const char* Calendar_GetDayOfWeekString();};
+struct Time {float Calendar_GetHour();String Calendar_GetDateString();const char* Calendar_GetDayOfWeekString();};
 extern Time DAT_01079f68;
 extern const char* DAT_00f64758;extern const char* DAT_00f64764;
 int __cdecl FUN_00403230(char*,unsigned,const char*,...);
-struct Tile {void FUN_00bf11a0(int,const char*,bool);};
+struct Tile {void Tile_Set(int,const char*,bool);};
 struct Menu {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30;
- Tile* tile;void FUN_00674820();
+ Tile* tile;void SleepWaitMenu_SetTimeText();
 };
 // pdb: SleepWaitMenu::SetTimeText | SleepWaitMenu.obj | fnv360_0822_retail, call_gap, low
-void Menu::FUN_00674820() {
+void Menu::SleepWaitMenu_SetTimeText() {
  char text[260];int hour;
  {
- float time=DAT_01079f68.FUN_006e2a90();hour=(int)time;
+ float time=DAT_01079f68.Calendar_GetHour();hour=(int)time;
  int minute=(int)((time-hour)*60.0);
  if(time>=0.0 && time<1.0) hour=12;else if(time>=13.0)hour-=12;
- FUN_00403230(text,260,"%s, %s, %d:%02d %s",DAT_01079f68.Calendar_GetDayOfWeekString(),DAT_01079f68.FUN_006e2c90().Get(),hour,minute,time<12.0?DAT_00f64758:DAT_00f64764);
+ FUN_00403230(text,260,"%s, %s, %d:%02d %s",DAT_01079f68.Calendar_GetDayOfWeekString(),DAT_01079f68.Calendar_GetDateString().Get(),hour,minute,time<12.0?DAT_00f64758:DAT_00f64764);
  }
- tile->FUN_00bf11a0(0xfc4,text,true);
+ tile->Tile_Set(0xfc4,text,true);
 }
 }
 
@@ -18125,7 +18138,7 @@ namespace Task1750 {
 int __cdecl FUN_00bea9e0(const char*);
 struct InputManagerStub
 {
-    int FUN_00be97a0();
+    int Controls_GetUserAction();
 };
 
 struct OSGlobalsStub
@@ -18135,10 +18148,10 @@ struct OSGlobalsStub
 
 struct PlayerStub
 {
-    bool FUN_0076c8e0();
+    bool PlayerCharacter_IsSleepingorResting();
     
     
-    void FUN_0076c8f0();
+    void PlayerCharacter_PlayerSleep();
     int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;int unk3e0;int unk3e4;int unk3e8;int unk3ec;int unk3f0;int unk3f4;int unk3f8;int unk3fc;int unk400;int unk404;int unk408;int unk40c;int unk410;int unk414;int unk418;int unk41c;int unk420;int unk424;int unk428;int unk42c;int unk430;int unk434;int unk438;int unk43c;int unk440;int unk444;int unk448;int unk44c;int unk450;int unk454;int unk458;int unk45c;int unk460;int unk464;int unk468;int unk46c;int unk470;int unk474;int unk478;int unk47c;int unk480;int unk484;int unk488;int unk48c;int unk490;int unk494;int unk498;int unk49c;int unk4a0;int unk4a4;int unk4a8;int unk4ac;int unk4b0;int unk4b4;int unk4b8;int unk4bc;int unk4c0;int unk4c4;int unk4c8;int unk4cc;int unk4d0;int unk4d4;int unk4d8;int unk4dc;int unk4e0;int unk4e4;int unk4e8;int unk4ec;int unk4f0;int unk4f4;int unk4f8;int unk4fc;int unk500;int unk504;int unk508;int unk50c;int unk510;int unk514;int unk518;int unk51c;int unk520;int unk524;int unk528;int unk52c;int unk530;int unk534;int unk538;int unk53c;int unk540;int unk544;int unk548;int unk54c;int unk550;int unk554;int unk558;int unk55c;int unk560;int unk564;int unk568;int unk56c;int unk570;int unk574;int unk578;int unk57c;int unk580;int unk584;int unk588;int unk58c;int unk590;int unk594;int unk598;int unk59c;int unk5a0;int unk5a4;int unk5a8;int unk5ac;int unk5b0;int count;int FUN_005cde20(){return count;}
 };
 
@@ -18149,13 +18162,13 @@ struct TimeGlobalStub
 
 struct TESStub
 {
-    void FUN_00435140();
+    void TES_RunScripts();
 };
 
 struct TileStub
 {
     void FUN_00bee190(int,float,bool);void FUN_00700320(int a,int b){FUN_00bee190(a,(float)b,true);}
-    void FUN_00bef830(int, float);
+    void Tile_Poke(int, float);
 };
 
 extern OSGlobalsStub* DAT_0107a0d4;
@@ -18163,7 +18176,7 @@ extern PlayerStub* DAT_0107a104;
 extern TESStub* DAT_0107a0d8;
 extern TimeGlobalStub DAT_01090bac;
 
-bool __cdecl FUN_00619620();
+bool __cdecl Interface_IsConsoleVisible();
 
 struct MenuClass
 {
@@ -18193,21 +18206,21 @@ struct MenuClass
     unsigned char m_b46;
     unsigned char unk47;
 
-    void FUN_00674820();
-    bool FUN_00674990();
+    void SleepWaitMenu_SetTimeText();
+    bool SleepWaitMenu_UpdateSleeping();
 };
 
 // @fnv 0x007c0580
 // pdb: SleepWaitMenu::UpdateSleeping | SleepWaitMenu.obj | fnv360_0822_retail, call_seq, medium
-bool MenuClass::FUN_00674990()
+bool MenuClass::SleepWaitMenu_UpdateSleeping()
 {
-    if (DAT_0107a0d4->FUN_006e4eb0(15, 2)->FUN_00be97a0())
+    if (DAT_0107a0d4->FUN_006e4eb0(15, 2)->Controls_GetUserAction())
     {
         m_b46 = 1;
     }
-    if ((m_b46 && DAT_0107a0d4->FUN_006e4eb0(15, 1)->FUN_00be97a0()) || (m_b44 && !DAT_0107a104->FUN_0076c8e0()))
+    if ((m_b46 && DAT_0107a0d4->FUN_006e4eb0(15, 1)->Controls_GetUserAction()) || (m_b44 && !DAT_0107a104->PlayerCharacter_IsSleepingorResting()))
     {
-        if (!FUN_00619620())
+        if (!Interface_IsConsoleVisible())
         {
             v03(5, 0);
             return false;
@@ -18226,11 +18239,11 @@ bool MenuClass::FUN_00674990()
     {
         return false;
     }
-    DAT_0107a0d8->FUN_00435140();
-    DAT_0107a104->FUN_0076c8f0();
+    DAT_0107a0d8->TES_RunScripts();
+    DAT_0107a104->PlayerCharacter_PlayerSleep();
     m_tile->FUN_00700320((int)FUN_00bea9e0("_current_value"), DAT_0107a104->FUN_005cde20() - 1);
-    m_tile->FUN_00bef830((int)FUN_00bea9e0("_SetInCode"), 1.0f);
-    FUN_00674820();
+    m_tile->Tile_Poke((int)FUN_00bea9e0("_SetInCode"), 1.0f);
+    SleepWaitMenu_SetTimeText();
     return true;
 }
 
@@ -18239,10 +18252,10 @@ bool MenuClass::FUN_00674990()
 // @f3 0x0066cc10
 namespace f3m_0066cc10 {
 namespace race_cleanup1978 {
-struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct BaseMenu{virtual ~BaseMenu();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;};
-struct Item{~Item();__forceinline void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
-struct String8{char* data;unsigned short length,capacity;__forceinline ~String8(){if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}};
+struct Item{~Item();__forceinline void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
+struct String8{char* data;unsigned short length,capacity;__forceinline ~String8(){if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}};
 struct RefTarget{virtual void Interface();virtual void Destroy();long refs;};
 struct Pointer8{RefTarget* value;unsigned int flags;__forceinline ~Pointer8(){RefTarget* old=value;if(old&&InterlockedDecrement(&old->refs)==0)old->Destroy();}};
 struct Array16;struct Dispatch{void (__thiscall* destroy)(Array16*,unsigned int);void* (__thiscall* allocate)(Array16*,unsigned int);void (__thiscall* release)(Array16*,void*);};extern const Dispatch DAT_00dd900c;
@@ -18250,11 +18263,11 @@ struct Array16{const Dispatch* vtable;void* data;unsigned int size,capacity;__fo
 struct Sound12{unsigned int unk00,unk04,unk08;void BSSoundHandle_Stop();void BSSoundHandle_Release();~Sound12();};
 struct Entry24{unsigned int unk00,unk04,unk08,unk0C,unk10,unk14;~Entry24();};
 struct InterfaceMgr{void FUN_0061eb80(int);};extern InterfaceMgr* DAT_01075b24;
-struct Process{void FUN_00560c20();};struct Player{virtual void Slot000();virtual void Slot004();virtual void Slot008();virtual void Slot00C();virtual void Slot010();virtual void Slot014();virtual void Slot018();virtual void Slot01C();virtual void Slot020();virtual void Slot024();virtual void Slot028();virtual void Slot02C();virtual void Slot030();virtual void Slot034();virtual void Slot038();virtual void Slot03C();virtual void Slot040();virtual void Slot044();virtual void Slot048();virtual void Slot04C();virtual void Slot050();virtual void Slot054();virtual void Slot058();virtual void Slot05C();virtual void Slot060();virtual void Slot064();virtual void Slot068();virtual void Slot06C();virtual void Slot070();virtual void Slot074();virtual void Slot078();virtual void Slot07C();virtual void Slot080();virtual void Slot084();virtual void Slot088();virtual void Slot08C();virtual void Slot090();virtual void Slot094();virtual void Slot098();virtual void Slot09C();virtual void Slot0A0();virtual void Slot0A4();virtual void Slot0A8();virtual void Slot0AC();virtual void Slot0B0();virtual void Slot0B4();virtual void Slot0B8();virtual void Slot0BC();virtual void Slot0C0();virtual void Slot0C4();virtual void Slot0C8();virtual void Slot0CC();virtual void Slot0D0();virtual void Slot0D4();virtual void Slot0D8();virtual void Slot0DC();virtual void Slot0E0();virtual void Slot0E4();virtual void Slot0E8();virtual void Slot0EC();virtual void Slot0F0();virtual void Slot0F4();virtual void Slot0F8();virtual void Slot0FC();virtual void Slot100();virtual void Slot104();virtual void Slot108();virtual void Slot10C();virtual void Slot110();virtual void Slot114();virtual void Slot118();virtual void Slot11C();virtual void Slot120();virtual void Slot124();virtual void Slot128();virtual void Slot12C();virtual void Slot130();virtual void Slot134();virtual void Slot138();virtual void Slot13C();virtual void Slot140();virtual void Slot144();virtual void Slot148();virtual void Slot14C();virtual void Slot150();virtual void Slot154();virtual void Slot158();virtual void Slot15C();virtual void Slot160();virtual void Slot164();virtual void Slot168();virtual void Slot16C();virtual void Slot170();virtual void Slot174();virtual void Slot178();virtual void Slot17C();virtual void Slot180();virtual void Slot184();virtual void Slot188();virtual void Slot18C();virtual void Slot190();virtual void Slot194();virtual void Slot198();virtual void Slot19C();virtual void Slot1A0();virtual void Slot1A4();virtual void Slot1A8();virtual void Slot1AC();virtual void Slot1B0();virtual void Slot1B4();virtual void Slot1B8();virtual void Slot1BC();virtual void Slot1C0();virtual void Slot1C4();virtual void Slot1C8();virtual void Slot1CC();virtual void Slot1D0();virtual void Slot1D4();virtual void Slot1D8();virtual void Slot1DC();virtual void Slot1E0();virtual void Slot1E4();virtual void Slot1E8();virtual void Slot1EC();virtual void Slot1F0();virtual void Slot1F4();virtual void Slot1F8();virtual void Slot1FC();virtual void Slot200();virtual void Slot204();virtual void Slot208();virtual void Slot20C();virtual void Slot210();virtual void Slot214();virtual void Slot218();virtual void Slot21C();virtual void Slot220();virtual void Slot224();virtual void Slot228();virtual void Slot22C();virtual void Slot230();virtual void Slot234();virtual void Slot238();virtual void Slot23C();virtual void Slot240();virtual void Slot244();virtual void Slot248();virtual void Slot24C();virtual void Slot250();virtual void Slot254();virtual void Slot258();virtual void Slot25C();virtual void Slot260();virtual void Slot264();virtual void Slot268();virtual void Slot26C();virtual void Slot270();virtual void Slot274();virtual void Slot278();virtual void Slot27C();virtual void Slot280();virtual void Slot284();virtual void Slot288();virtual void Slot28C();virtual void Slot290();virtual void Slot294();virtual void Slot298();virtual void Slot29C();virtual void Slot2A0();virtual void Slot2A4();virtual void Slot2A8();virtual void Slot2AC();virtual void Slot2B0();virtual void Slot2B4();virtual void Slot2B8();virtual void Slot2BC();virtual void Slot2C0();virtual void Slot2C4();virtual void Slot2C8();virtual void Slot2CC();virtual void Slot2D0();virtual void Slot2D4();virtual void Slot2D8();virtual void Slot2DC();virtual void Slot2E0();virtual void Slot2E4();virtual void Slot2E8();virtual void Slot2EC();virtual void Slot2F0();virtual void Slot2F4();virtual void Slot2F8();virtual void Slot2FC();virtual void Slot300();virtual void Slot304();virtual void Slot308();virtual void Slot30C();virtual void Slot310();virtual void Slot314();virtual void Slot318();virtual void Slot31C();virtual void Slot320();virtual void Slot324();virtual void Slot328();virtual void Slot32C();virtual void Slot330();virtual void Slot334();virtual void Slot338();virtual void Slot33C();virtual void Slot340();virtual void Slot344();virtual void Slot348();virtual void Slot34C();virtual void Slot350();virtual void Slot354();virtual void Slot358();virtual void Slot35C();virtual void Slot360();virtual void Slot364();virtual void Slot368();virtual void Slot36C();virtual void Slot370();virtual void Slot374(); virtual Process* GetProcess();};extern Player* DAT_0107a104;
+struct Process{void TESRace_KillEGTData();};struct Player{virtual void Slot000();virtual void Slot004();virtual void Slot008();virtual void Slot00C();virtual void Slot010();virtual void Slot014();virtual void Slot018();virtual void Slot01C();virtual void Slot020();virtual void Slot024();virtual void Slot028();virtual void Slot02C();virtual void Slot030();virtual void Slot034();virtual void Slot038();virtual void Slot03C();virtual void Slot040();virtual void Slot044();virtual void Slot048();virtual void Slot04C();virtual void Slot050();virtual void Slot054();virtual void Slot058();virtual void Slot05C();virtual void Slot060();virtual void Slot064();virtual void Slot068();virtual void Slot06C();virtual void Slot070();virtual void Slot074();virtual void Slot078();virtual void Slot07C();virtual void Slot080();virtual void Slot084();virtual void Slot088();virtual void Slot08C();virtual void Slot090();virtual void Slot094();virtual void Slot098();virtual void Slot09C();virtual void Slot0A0();virtual void Slot0A4();virtual void Slot0A8();virtual void Slot0AC();virtual void Slot0B0();virtual void Slot0B4();virtual void Slot0B8();virtual void Slot0BC();virtual void Slot0C0();virtual void Slot0C4();virtual void Slot0C8();virtual void Slot0CC();virtual void Slot0D0();virtual void Slot0D4();virtual void Slot0D8();virtual void Slot0DC();virtual void Slot0E0();virtual void Slot0E4();virtual void Slot0E8();virtual void Slot0EC();virtual void Slot0F0();virtual void Slot0F4();virtual void Slot0F8();virtual void Slot0FC();virtual void Slot100();virtual void Slot104();virtual void Slot108();virtual void Slot10C();virtual void Slot110();virtual void Slot114();virtual void Slot118();virtual void Slot11C();virtual void Slot120();virtual void Slot124();virtual void Slot128();virtual void Slot12C();virtual void Slot130();virtual void Slot134();virtual void Slot138();virtual void Slot13C();virtual void Slot140();virtual void Slot144();virtual void Slot148();virtual void Slot14C();virtual void Slot150();virtual void Slot154();virtual void Slot158();virtual void Slot15C();virtual void Slot160();virtual void Slot164();virtual void Slot168();virtual void Slot16C();virtual void Slot170();virtual void Slot174();virtual void Slot178();virtual void Slot17C();virtual void Slot180();virtual void Slot184();virtual void Slot188();virtual void Slot18C();virtual void Slot190();virtual void Slot194();virtual void Slot198();virtual void Slot19C();virtual void Slot1A0();virtual void Slot1A4();virtual void Slot1A8();virtual void Slot1AC();virtual void Slot1B0();virtual void Slot1B4();virtual void Slot1B8();virtual void Slot1BC();virtual void Slot1C0();virtual void Slot1C4();virtual void Slot1C8();virtual void Slot1CC();virtual void Slot1D0();virtual void Slot1D4();virtual void Slot1D8();virtual void Slot1DC();virtual void Slot1E0();virtual void Slot1E4();virtual void Slot1E8();virtual void Slot1EC();virtual void Slot1F0();virtual void Slot1F4();virtual void Slot1F8();virtual void Slot1FC();virtual void Slot200();virtual void Slot204();virtual void Slot208();virtual void Slot20C();virtual void Slot210();virtual void Slot214();virtual void Slot218();virtual void Slot21C();virtual void Slot220();virtual void Slot224();virtual void Slot228();virtual void Slot22C();virtual void Slot230();virtual void Slot234();virtual void Slot238();virtual void Slot23C();virtual void Slot240();virtual void Slot244();virtual void Slot248();virtual void Slot24C();virtual void Slot250();virtual void Slot254();virtual void Slot258();virtual void Slot25C();virtual void Slot260();virtual void Slot264();virtual void Slot268();virtual void Slot26C();virtual void Slot270();virtual void Slot274();virtual void Slot278();virtual void Slot27C();virtual void Slot280();virtual void Slot284();virtual void Slot288();virtual void Slot28C();virtual void Slot290();virtual void Slot294();virtual void Slot298();virtual void Slot29C();virtual void Slot2A0();virtual void Slot2A4();virtual void Slot2A8();virtual void Slot2AC();virtual void Slot2B0();virtual void Slot2B4();virtual void Slot2B8();virtual void Slot2BC();virtual void Slot2C0();virtual void Slot2C4();virtual void Slot2C8();virtual void Slot2CC();virtual void Slot2D0();virtual void Slot2D4();virtual void Slot2D8();virtual void Slot2DC();virtual void Slot2E0();virtual void Slot2E4();virtual void Slot2E8();virtual void Slot2EC();virtual void Slot2F0();virtual void Slot2F4();virtual void Slot2F8();virtual void Slot2FC();virtual void Slot300();virtual void Slot304();virtual void Slot308();virtual void Slot30C();virtual void Slot310();virtual void Slot314();virtual void Slot318();virtual void Slot31C();virtual void Slot320();virtual void Slot324();virtual void Slot328();virtual void Slot32C();virtual void Slot330();virtual void Slot334();virtual void Slot338();virtual void Slot33C();virtual void Slot340();virtual void Slot344();virtual void Slot348();virtual void Slot34C();virtual void Slot350();virtual void Slot354();virtual void Slot358();virtual void Slot35C();virtual void Slot360();virtual void Slot364();virtual void Slot368();virtual void Slot36C();virtual void Slot370();virtual void Slot374(); virtual Process* GetProcess();};extern Player* DAT_0107a104;
 struct Menu:BaseMenu{Item* items[20];unsigned int unk78,unk7C,unk80,unk84,unk88,unk8C;String8 firstString,secondString;float pointA0,pointA4,pointA8,pointAC,pointB0,pointB4,unkB8;unsigned int unkBC,unkC0,unkC4;float unkC8,unkCC,unkD0;Pointer8 pointer;Array16 npcs;unsigned int unkEC;Sound12 sounds[4];unsigned int unk120;Entry24 entries[4];virtual ~Menu();};
 typedef char MenuSize[(sizeof(Menu)==0x184)?1:-1];
 // pdb: RaceSexMenu::~RaceSexMenu | RaceSexMenu.obj | fnv360_0822_retail, call_seq, medium
-Menu::~Menu(){DAT_01075b24->FUN_0061eb80(0);DAT_0107a104->GetProcess()->FUN_00560c20();for(int i=0;i<20;++i)delete items[i];npcs.Clear();for(int j=0;j<4;++j){sounds[j].BSSoundHandle_Stop();sounds[j].BSSoundHandle_Release();}}
+Menu::~Menu(){DAT_01075b24->FUN_0061eb80(0);DAT_0107a104->GetProcess()->TESRace_KillEGTData();for(int i=0;i<20;++i)delete items[i];npcs.Clear();for(int j=0;j<4;++j){sounds[j].BSSoundHandle_Stop();sounds[j].BSSoundHandle_Release();}}
 }
 }   // namespace f3m_0066cc10
 
@@ -18264,7 +18277,7 @@ namespace task1775 {
 extern float __cdecl FUN_00493010(float);
 extern int __cdecl FUN_00bea9e0(const char*);
 struct TileFE {
-    float FUN_00becf40(unsigned int key);
+    float Tile_GetFloat(unsigned int key);
     void FUN_00bee190(int id,float value,bool update);
 };
 struct OwnerFE {
@@ -18274,18 +18287,18 @@ struct OwnerFE {
     TileFE* secondary;
     int unk18,unk1c;
     float elapsed;
-    unsigned int FUN_0065f9f0();
-    void FUN_00661f20();
+    unsigned int ListBox_NumUnfiltered_10();
+    void ListBox_SetTotalListHeight_13();
 };
 // pdb: ListBox<TESQuest *>::SetTotalListHeight | MapMenu.obj | fnv360_0822_retail, call_dedup, medium
-void OwnerFE::FUN_00661f20()
+void OwnerFE::ListBox_SetTotalListHeight_13()
 {
     if (!primary) return;
-    float remaining=primary->FUN_00becf40(0xfb0);
+    float remaining=primary->Tile_GetFloat(0xfb0);
     int count=1;
     if (elapsed > 0.0f && remaining > 0.0f && remaining < elapsed)
     {
-        float progress = (float)FUN_0065f9f0()*(elapsed-remaining)/elapsed;
+        float progress = (float)ListBox_NumUnfiltered_10()*(elapsed-remaining)/elapsed;
         int n = (int)FUN_00493010(progress)+1;
         if (n > 2) count = n; else count = 2;
         if (count > 1)
@@ -18306,7 +18319,7 @@ namespace task1778 {
 extern float __cdecl FUN_00493010(float);
 extern int __cdecl FUN_00bea9e0(const char*);
 struct TileFE {
-    float FUN_00becf40(unsigned int key);
+    float Tile_GetFloat(unsigned int key);
     void FUN_00bee190(int id,float value,bool update);
 };
 struct OwnerFE {
@@ -18316,18 +18329,18 @@ struct OwnerFE {
     TileFE* secondary;
     int unk18,unk1c;
     float elapsed;
-    unsigned int FUN_0067cdf0();
-    void FUN_0067d030();
+    unsigned int ListBox_NumUnfiltered_11();
+    void ListBox_SetTotalListHeight_14();
 };
 // pdb: ListBox<BGSSaveLoadFileEntry *>::SetTotalListHeight | StartMenu.obj | fnv360_0822_retail, call_dedup, medium
-void OwnerFE::FUN_0067d030()
+void OwnerFE::ListBox_SetTotalListHeight_14()
 {
     if (!primary) return;
-    float remaining=primary->FUN_00becf40(0xfb0);
+    float remaining=primary->Tile_GetFloat(0xfb0);
     int count=1;
     if (elapsed > 0.0f && remaining > 0.0f && remaining < elapsed)
     {
-        float progress = (float)FUN_0067cdf0()*(elapsed-remaining)/elapsed;
+        float progress = (float)ListBox_NumUnfiltered_11()*(elapsed-remaining)/elapsed;
         int n = (int)FUN_00493010(progress)+1;
         if (n > 2) count = n; else count = 2;
         if (count > 1)
@@ -18343,6 +18356,7 @@ void OwnerFE::FUN_0067d030()
 }   // namespace f3m_0067d030
 
 // @f3 0x00679820
+// name: medium confidence, the symbol link and a separate reading agree
 extern const char DAT_00f49744;
 extern const char DAT_00f46078;
 namespace f3m_00679820 {
@@ -18664,7 +18678,7 @@ struct Input6798 {
     int unk4D0;
     int unk4D4;
     ActionCodes6798 codes;
-    int FUN_0061e240(int index);
+    int InterfaceManager_GetEnterStack(int index);
 };
 struct Tile6798 { void FUN_00bee190(int,float,int); };
 struct Menu6798 {
@@ -18691,33 +18705,33 @@ struct Menu6798 {
     Tile6798* tile;
 };
 namespace N6798 { extern Menu6798* DAT_010770ac; extern Input6798* DAT_01075b24; }
-bool __cdecl FUN_0061ac60(int,int);
+bool __cdecl Interface_IsMenuIDVisible(int,int);
 void* __cdecl TESForm_GetFormByNumericID(int);
-void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 void __cdecl TutorialMenu_Create(void*,int);
-struct MenuAction6798 { void FUN_00679820(); };
+struct MenuAction6798 { void StartMenu_ChooseHelp(); };
 // pdb: StartMenu::ChooseHelp | StartMenu.obj | fnv360_0822_debug, caller_sim, low
-void MenuAction6798::FUN_00679820()
+void MenuAction6798::StartMenu_ChooseHelp()
 {
     N6798::DAT_010770ac->tile->FUN_00bee190(0xfa3,1.0f,1);
     void* result = 0;
     int i = 0;
     do {
         if (i >= 10) break;
-        int action = N6798::DAT_01075b24->FUN_0061e240(i);
+        int action = N6798::DAT_01075b24->InterfaceManager_GetEnterStack(i);
         if (action == 0x3f5) break;
         int index;
         if (action == 1) {
-            if (FUN_0061ac60(0x3eb,0)) index = N6798::DAT_01075b24->codes.FUN_00679650(0x3eb);
-            else if (FUN_0061ac60(0x40b,0)) index = N6798::DAT_01075b24->codes.FUN_00679650(0x40b);
-            else if (FUN_0061ac60(0x3ea,0)) index = N6798::DAT_01075b24->codes.FUN_00679650(0x3ea);
-            else if (FUN_0061ac60(0x3ff,0)) index = N6798::DAT_01075b24->codes.FUN_00679650(0x3ff);
+            if (Interface_IsMenuIDVisible(0x3eb,0)) index = N6798::DAT_01075b24->codes.FUN_00679650(0x3eb);
+            else if (Interface_IsMenuIDVisible(0x40b,0)) index = N6798::DAT_01075b24->codes.FUN_00679650(0x40b);
+            else if (Interface_IsMenuIDVisible(0x3ea,0)) index = N6798::DAT_01075b24->codes.FUN_00679650(0x3ea);
+            else if (Interface_IsMenuIDVisible(0x3ff,0)) index = N6798::DAT_01075b24->codes.FUN_00679650(0x3ff);
             else continue;
         } else {
             index = N6798::DAT_01075b24->codes.Find(action);
         }
         if (index < 29) {
-            result = FUN_00c0050a(TESForm_GetFormByNumericID(index+0x168),0,&DAT_00f46078,&DAT_00f49744,0);
+            result = __RTDynamicCast_2(TESForm_GetFormByNumericID(index+0x168),0,&DAT_00f46078,&DAT_00f49744,0);
         }
     } while (++i, !result);
     TutorialMenu_Create(result,1);
@@ -18725,7 +18739,7 @@ void MenuAction6798::FUN_00679820()
 }   // namespace f3m_00679820
 
 // @f3 0x0066d560
-// Proposed name (inferred, low confidence): RaceSexMenu::OnFaceSliderChange
+// name: inferred, medium confidence (two separate readings agree): RaceSexMenu::OnFaceSliderChange
 extern const double DAT_00dc2d10;
 namespace f3m_0066d560 {
 namespace Slot1State66 {
@@ -18734,7 +18748,7 @@ struct State {
     State();
     ~State();
 };
-struct Tile {float FUN_00becf40(int);};
+struct Tile {float Tile_GetFloat(int);};
 struct Input {Tile* tile;int type;int id;};
 struct Item {
     int unk000;
@@ -18806,12 +18820,12 @@ struct Item {
     int unk108;
     int unk10C;
     char* record;
-    void FUN_00554d10(State*);
+    void TESNPC_GetFaceCoord(State*);
     int FUN_0054a930();
     int FUN_00554cb0();
 };
-void __cdecl FUN_0058f420(State*,int,int,int,float);
-void __cdecl FUN_0058e510(void*,State*,int,int);
+void __cdecl BSFaceGenManager_SetFaceCoordValue(State*,int,int,int,float);
+void __cdecl BSFaceGenManager_OffsetFaceGenCoord(void*,State*,int,int);
 struct Owner {
     int unk000;
     int unk004;
@@ -18887,21 +18901,21 @@ struct Owner {
     int unk11C;
     int unk120;
     State saved[4];
-    void FUN_0066d560(Input*);
+    void RaceSexMenu_OnFaceSliderChange(Input*);
 };
-void Owner::FUN_0066d560(Input* input) {
+void Owner::RaceSexMenu_OnFaceSliderChange(Input* input) {
     State temporary[4];
-    item->FUN_00554d10(temporary);
-    int scaled=(int)input->tile->FUN_00becf40(0x1005);
+    item->TESNPC_GetFaceCoord(temporary);
+    int scaled=(int)input->tile->Tile_GetFloat(0x1005);
     int id=input->id;
     int type=input->type;
     float amount=(float)(scaled/DAT_00dc2d10);
-    FUN_0058f420(temporary,type!=0x21,0,id,amount);
-    item->FUN_00554d10(saved);
+    BSFaceGenManager_SetFaceCoordValue(temporary,type!=0x21,0,id,amount);
+    item->TESNPC_GetFaceCoord(saved);
     char* record=item->record;
     if(!item->FUN_0054a930()) record+=0x458;
     else record+=0x3f8;
-    FUN_0058e510(record,temporary,item->FUN_00554cb0(),0);
+    BSFaceGenManager_OffsetFaceGenCoord(record,temporary,item->FUN_00554cb0(),0);
     flags|=0x100;
     if(input->type==0x22) flags|=0x200;
 }
@@ -18913,9 +18927,9 @@ namespace Slot7SaveMenu
 {
 struct Tile
 {
-    void FUN_00bf11a0(int property,const char* text,int propagate);
+    void Tile_Set(int property,const char* text,int propagate);
     void FUN_00bee190(int property,float value,int propagate);
-    double FUN_00becf40(int property);
+    double Tile_GetFloat(int property);
     void Tile_AddFadeControl(int property,float from,float to,float seconds,int mode);
 };
 struct List
@@ -18923,14 +18937,14 @@ struct List
     void* first;
     void* second;
     void* third;
-    Tile* FUN_0067e850(int,int,int,const char*);
-    void FUN_0067db40(int);
+    Tile* ListBox_AddItem_10(int,int,int,const char*);
+    void ListBox_Filter_5(int);
 };
 extern const char DAT_00e0816c[];
 extern const char DAT_00e08010[];
 extern const char* DAT_00f64b78;
 extern const char* DAT_00f65244;
-int __cdecl FUN_00becd70(const char*,int);
+int __cdecl Tile_AddUserTrait(const char*,int);
 struct Menu
 {
     int unk000;
@@ -19047,31 +19061,31 @@ struct Menu
     int unk1c4;
     int unk1c8;
     int property;
-    void FUN_0067e0f0();
-    void FUN_0067ed50();
+    void StartMenu_FinishPrepSaveLoad();
+    void StartMenu_PrepSaveLoad();
 };
 // pdb: StartMenu::PrepSaveLoad | StartMenu.obj | fnv360_0822_retail, ustr, medium
-void Menu::FUN_0067ed50()
+void Menu::StartMenu_PrepSaveLoad()
 {
     if(!list.third && !list.second)
     {
-        Tile* tile=list.FUN_0067e850(0,0,0,DAT_00e0816c);
-        tile->FUN_00bf11a0(0xfc4,DAT_00f64b78,1);
+        Tile* tile=list.ListBox_AddItem_10(0,0,0,DAT_00e0816c);
+        tile->Tile_Set(0xfc4,DAT_00f64b78,1);
         tile->FUN_00bee190(property,0.0f,1);
-        int alpha=FUN_00becd70(DAT_00e08010,-1);
-        if(tile40->FUN_00becf40(alpha)<255.0)
+        int alpha=Tile_AddUserTrait(DAT_00e08010,-1);
+        if(tile40->Tile_GetFloat(alpha)<255.0)
             tile40->Tile_AddFadeControl(alpha,0.0f,255.0f,0.25f,0);
-        alpha=FUN_00becd70(DAT_00e08010,-1);
-        if(tile3c->FUN_00becf40(alpha)<255.0)
+        alpha=Tile_AddUserTrait(DAT_00e08010,-1);
+        if(tile3c->Tile_GetFloat(alpha)<255.0)
             tile3c->Tile_AddFadeControl(alpha,0.0f,255.0f,0.25f,0);
-        tile38->FUN_00bf11a0(0xfc4,DAT_00f65244,1);
+        tile38->Tile_Set(0xfc4,DAT_00f65244,1);
         tile3c->FUN_00bee190(0xfaf,0.0f,1);
         flags|=0x100000;
     }
     else
     {
-        list.FUN_0067db40(0);
-        FUN_0067e0f0();
+        list.ListBox_Filter_5(0);
+        StartMenu_FinishPrepSaveLoad();
     }
 }
 }
@@ -19080,28 +19094,28 @@ void Menu::FUN_0067ed50()
 namespace task1822 {
 struct Tile;
 struct Menu { virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual void Select(int,Tile*); };
-struct Tile { void FUN_00bee190(int,float,bool);void FUN_00bef830(int,float);float FUN_00becf40(int);Tile* FUN_00bea790();Menu* FUN_00beab90(); };
+struct Tile { void FUN_00bee190(int,float,bool);void Tile_Poke(int,float);float Tile_GetFloat(int);Tile* FUN_00bea790();Menu* Tile_GetMenu(); };
 int FUN_00bea9e0(const char*);
 extern char DAT_00e04748[],DAT_00e0473c[];
 extern bool DAT_01075b28,DAT_01075cac;
-struct Manager {void FUN_00623d70(Tile*,int,bool);}; extern Manager* DAT_01075b24;
+struct Manager {void InterfaceManager_SetCurrentFocusTarget(Tile*,int,bool);}; extern Manager* DAT_01075b24;
 inline float Min(float a,float b){return a<b?a:b;}
 struct List {virtual void Select(Tile*);virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual Tile* GetTile(unsigned,int);
 int unk04,unk08;Tile* menu;int unk10;Tile* scroll;int unk18,unk1c,unk20;float pos,value;
-unsigned FUN_0065f450();void FUN_006611f0(bool);
+unsigned ListBox_NumUnfiltered_7();void ListBox_RestoreListState_4(bool);
 };
 // pdb: ListBox<BGSNote *>::RestoreListState | MapMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: abPlayFocusSound
-void List::FUN_006611f0(bool flag){
+void List::ListBox_RestoreListState_4(bool flag){
  Tile* tile=0;
  if(menu && scroll){
  scroll->FUN_00bee190(FUN_00bea9e0(DAT_00e04748),value,false);
- scroll->FUN_00bef830(FUN_00bea9e0(DAT_00e0473c),1.0f);
- tile=GetTile((unsigned)Min(pos,(float)FUN_0065f450()-1.0),0);
- DAT_01075b24->FUN_00623d70(tile,0xfc3,flag);
+ scroll->Tile_Poke(FUN_00bea9e0(DAT_00e0473c),1.0f);
+ tile=GetTile((unsigned)Min(pos,(float)ListBox_NumUnfiltered_7()-1.0),0);
+ DAT_01075b24->InterfaceManager_SetCurrentFocusTarget(tile,0xfc3,flag);
  Select(tile);
  if(!(DAT_01075b28 && !DAT_01075cac)){
- if(tile) menu->FUN_00bea790()->FUN_00beab90()->Select((int)tile->FUN_00becf40(0xfaa),tile);
+ if(tile) menu->FUN_00bea790()->Tile_GetMenu()->Select((int)tile->Tile_GetFloat(0xfaa),tile);
  Select(0);
  }
  }
@@ -19119,7 +19133,7 @@ extern float DAT_010758cc;
 extern float DAT_010758e4;
 }
 using namespace N67A190;
-void __cdecl FUN_0047ca30(float, float);
+void __cdecl BSRoundToNearest(float, float);
 int __cdecl FUN_00c00690();
 void __cdecl FUN_0067a190(Rec* r) {
     float a = DAT_0107588c;
@@ -19131,22 +19145,22 @@ void __cdecl FUN_0067a190(Rec* r) {
     }
     double diff = b - a;
     float cnt = (float)(r->n20 - 1);
-    FUN_0047ca30((float)((DAT_010758e4 - a) / diff) * cnt, 1.0f);
+    BSRoundToNearest((float)((DAT_010758e4 - a) / diff) * cnt, 1.0f);
     r->v14 = FUN_00c00690();
-    FUN_0047ca30((float)((DAT_010758cc - a) / diff) * cnt, 1.0f);
+    BSRoundToNearest((float)((DAT_010758cc - a) / diff) * cnt, 1.0f);
     r->v18 = FUN_00c00690();
 }
 
 // @f3 0x0066b140
 namespace f3m_0066b140 {
 namespace inspect140 {
-struct Widget {float FUN_00becf40(int);void FUN_00bee190(int,float,int);};
+struct Widget {float Tile_GetFloat(int);void FUN_00bee190(int,float,int);};
 struct Entry {Widget* widget;};struct Node {Node* next;int unk04;Entry* item;};struct Bucket {Node* head;};
 struct Iterator { Node* node; Iterator(Node* p):node(p){} Entry*& Next() { Entry*& item=node->item; node=node->next; return item; } };
-extern char DAT_00e07210[];int __cdecl FUN_00becd70(const char*,int);void __cdecl FUN_00bf3580(int);
-struct Owner {int unk00;Widget* widget;int unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;Bucket* lists[22];Widget* negative;Widget* positive;void FUN_0066b140();};
+extern char DAT_00e07210[];int __cdecl Tile_AddUserTrait(const char*,int);void __cdecl Tile_UpdateAll(int);
+struct Owner {int unk00;Widget* widget;int unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;Bucket* lists[22];Widget* negative;Widget* positive;void RaceSexMenu_UpdateScrollArrows();};
 // pdb: RaceSexMenu::UpdateScrollArrows | RaceSexMenu.obj | fnv360_0721_beta, call_seq, medium
-void Owner::FUN_0066b140(){unsigned index=(unsigned)widget->FUN_00becf40(0x1004);bool neg=false,pos=false;Iterator it(lists[index]->head);FUN_00bf3580(0);while(it.node && (!neg || !pos)){Entry* entry=it.Next();int value=(int)entry->widget->FUN_00becf40(FUN_00becd70(DAT_00e07210,-1));switch(value){case -1:neg=true;break;case 1:pos=true;break;}}negative->FUN_00bee190(0xfa3,(float)neg,1);positive->FUN_00bee190(0xfa3,(float)pos,1);}
+void Owner::RaceSexMenu_UpdateScrollArrows(){unsigned index=(unsigned)widget->Tile_GetFloat(0x1004);bool neg=false,pos=false;Iterator it(lists[index]->head);Tile_UpdateAll(0);while(it.node && (!neg || !pos)){Entry* entry=it.Next();int value=(int)entry->widget->Tile_GetFloat(Tile_AddUserTrait(DAT_00e07210,-1));switch(value){case -1:neg=true;break;case 1:pos=true;break;}}negative->FUN_00bee190(0xfa3,(float)neg,1);positive->FUN_00bee190(0xfa3,(float)pos,1);}
 }
 }   // namespace f3m_0066b140
 
@@ -19366,26 +19380,26 @@ namespace f3m_0066b4c0 {
 namespace Clamp66 {
 struct Value {
     int unk00;int unk04;int unk08;int unk0C;
-    void FUN_00beb200(float,bool);
+    void Tile_Value_SetFloat(float,bool);
 };
 struct Tile {
-    float FUN_00becf40(int);
+    float Tile_GetFloat(int);
     void FUN_00bee190(int,float,bool);
-    Value* FUN_00bece90(int);
+    Value* Tile_GetValue(int);
 };
 struct Control {
     Tile* tile;
-    bool FUN_0066b4c0(int);
+    bool RaceSexMenu_MenuOption_SetValue(int);
 };
 // pdb: RaceSexMenu::MenuOption::SetValue | RaceSexMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiVal
-bool Control::FUN_0066b4c0(int value) {
+bool Control::RaceSexMenu_MenuOption_SetValue(int value) {
     if (tile) {
-        int old = (int)tile->FUN_00becf40(0x1005);
+        int old = (int)tile->Tile_GetFloat(0x1005);
         int low, high;
         if (tile) {
-            low = (int)tile->FUN_00becf40(0x1006);
-            high = (int)tile->FUN_00becf40(0x1007);
+            low = (int)tile->Tile_GetFloat(0x1006);
+            high = (int)tile->Tile_GetFloat(0x1007);
         } else {
             high = *(volatile int*)&value;
             low = *(volatile int*)&value;
@@ -19395,8 +19409,8 @@ bool Control::FUN_0066b4c0(int value) {
         if (old != value) {
             float result = (float)value;
             tile->FUN_00bee190(0x1005, result, true);
-            Value* v = tile->FUN_00bece90(0x1009);
-            if (!v->unk0C) v->FUN_00beb200(result, true);
+            Value* v = tile->Tile_GetValue(0x1009);
+            if (!v->unk0C) v->Tile_Value_SetFloat(result, true);
             return true;
         }
     }
@@ -19413,18 +19427,18 @@ struct QItem {
     int unk00, unk04, unk08, unk0C, unk10, unk14;
     QName name18;
     bool FUN_005524e0();
-    bool FUN_00552510(int value);
+    bool TESHair_CanBeHairForNPC(int value);
 };
 struct QNode { QItem* item; QNode* next; };
 struct QOption { int unk00, unk04; QItem* item08; };
-bool __cdecl FUN_0066ae00(QOption* option);
+bool __cdecl RaceSexMenu_IsPlayerHair(QOption* option);
 struct QFactory {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     QOption* selected20;
-    void FUN_0066bc70();
-    QOption* FUN_0066c330(const char* name, const char* tmpl, int parent, int flags);
+    void RaceSexMenu_MenuOptionList_Flush();
+    QOption* RaceSexMenu_MenuOptionList_AddMenuOption(const char* name, const char* tmpl, int parent, int flags);
     bool RaceSexMenu_MenuOptionList_DoGamepad(int step);
-    void FUN_0066b600();
+    void RaceSexMenu_MenuOptionList_UpdateCurrentSelection();
 };
 struct QSystem { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; QNode list4c; };
 extern QSystem* DAT_0106cdcc;
@@ -19435,26 +19449,26 @@ struct QMenu {
     int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4;
     int unkD8, unkDC, unkE0, unkE4, unkE8;
     unsigned int flagsEC;
-    void FUN_0066b140();
-    void FUN_0066c9d0();
+    void RaceSexMenu_UpdateScrollArrows();
+    void RaceSexMenu_MakeHairStyleList();
 };
 // pdb: RaceSexMenu::MakeHairStyleList | RaceSexMenu.obj | fnv360_0721_beta, call_seq, medium
-void QMenu::FUN_0066c9d0()
+void QMenu::RaceSexMenu_MakeHairStyleList()
 {
-    factory3c->FUN_0066bc70();
+    factory3c->RaceSexMenu_MenuOptionList_Flush();
     QOption* selected = 0;
     for (QNode* node = &DAT_0106cdcc->list4c; node && node->item; node = node->next) {
-        if (node->item->FUN_005524e0() && node->item->FUN_00552510(unkD8)) {
-            QOption* option = factory3c->FUN_0066c330(node->item->name18.Get(), DAT_00e072a4, 0x1a, 0);
+        if (node->item->FUN_005524e0() && node->item->TESHair_CanBeHairForNPC(unkD8)) {
+            QOption* option = factory3c->RaceSexMenu_MenuOptionList_AddMenuOption(node->item->name18.Get(), DAT_00e072a4, 0x1a, 0);
             option->item08 = node->item;
-            if (!selected && FUN_0066ae00(option))
+            if (!selected && RaceSexMenu_IsPlayerHair(option))
                 selected = option;
         }
     }
-    FUN_0066b140();
+    RaceSexMenu_UpdateScrollArrows();
     while (selected && selected != factory3c->selected20 && factory3c->RaceSexMenu_MenuOptionList_DoGamepad(2)) {
     }
-    factory3c->FUN_0066b600();
+    factory3c->RaceSexMenu_MenuOptionList_UpdateCurrentSelection();
     flagsEC &= ~1;
 }
 }
@@ -19463,8 +19477,8 @@ void QMenu::FUN_0066c9d0()
 namespace f3m_0067c940 {
 extern void* PTR_00e08074[];
 struct Owner;
-struct Heap {void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;
-struct Node {Owner* item;Node* next;Node(Owner* value):item(value),next(0){}static void* operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};extern Heap DAT_01090a78;
+struct Node {Owner* item;Node* next;Node(Owner* value):item(value),next(0){}static void* operator new(unsigned int size){return DAT_01090a78.MemoryManager_Allocate(size);}};
 extern Owner* DAT_01075bd4;extern Node* DAT_01075bd8;
 struct List {void* item;List* next;List():item(0),next(0){}~List();};
 struct FUN_0067c940 {void** methods;List list;int unk0c,unk10,unk14,unk18;unsigned short state1c;float x,y,z;unsigned short mode;FUN_0067c940();};
@@ -19491,12 +19505,12 @@ struct ClsA {
     int unk10;
     int unk14;
     float unk18;
-    void FUN_0066b7b0(int a1);
+    void RaceSexMenu_MenuOptionList_ScrollBy(int a1);
 };
 
 // pdb: RaceSexMenu::MenuOptionList::ScrollBy | RaceSexMenu.obj | fnv360_0822_retail, caller, medium
 // pdb params: aiDelta
-void ClsA::FUN_0066b7b0(int a1)
+void ClsA::RaceSexMenu_MenuOptionList_ScrollBy(int a1)
 {
     if (unk18 <= 0.0f) return;
     NodeRef* n = unk00;
@@ -19516,7 +19530,7 @@ struct QNode { int data; QNode* next; };
 struct QMgr { QNode* head; void FUN_006d5bf0(); };
 extern QMgr* DAT_010799fc;
 extern void* DAT_010769ac;
-void FUN_00657f40();
+void LoadingMenu_ResumeBackgroundThread();
 struct QMenu : Slot7SaveMenu::Menu { void FUN_0067eea0(); };
 }
 using namespace f3m_0067eea0;
@@ -19524,10 +19538,10 @@ using namespace f3m_0067eea0;
 void QMenu::FUN_0067eea0()
 {
     if (f3m_0067eea0::DAT_010769ac)
-        f3m_0067eea0::FUN_00657f40();
+        f3m_0067eea0::LoadingMenu_ResumeBackgroundThread();
     f3m_0067eea0::DAT_010799fc->FUN_006d5bf0();
     for (QNode* n = f3m_0067eea0::DAT_010799fc->head; n && n->data; n = n->next)
-        list.FUN_0067e850(n->data, 0, 0, 0);
+        list.ListBox_AddItem_10(n->data, 0, 0, 0);
 }
 
 // @f3 0x0067e690
@@ -19536,7 +19550,7 @@ struct QObj { virtual ~QObj(); };
 struct QAux { void FUN_0047fd30(); };
 struct QEntry { QObj* obj; QAux* aux; };
 struct QNode { QEntry* item; QNode* next; void FUN_006c8220(); };
-struct QHeap { void FUN_0086ba60(void*); };
+struct QHeap { void MemoryManager_Deallocate(void*); };
 extern QHeap DAT_01090a78;
 extern char DAT_01075a09;
 struct QTile { void FUN_00bee190(int property, float value, int update); };
@@ -19557,13 +19571,13 @@ struct QSelf {
     int unk24;
     int unk28;
     unsigned short unk2c;
-    void FUN_0067dd00();
-    void FUN_0067ac00();
+    void ListBox_SetTotalListHeight_15();
+    void ListBox_UpdateHighlightBoxPos_14();
 };
 }
 
 // pdb: ListBox<StartMenu::Option *>::RemoveAll | StartMenu.obj | fnv360_0822_retail, vtable, medium
-void Task1626::FUN_0067f130::FUN_0067e690()
+void Task1626::FUN_0067f130::ListBox_RemoveAll_15()
 {
     t0067e690::QSelf* self = (t0067e690::QSelf*)this;
 
@@ -19577,15 +19591,15 @@ void Task1626::FUN_0067f130::FUN_0067e690()
             t0067e690::QAux* a = self->unk08->item->aux;
             if (a) {
                 a->FUN_0047fd30();
-                t0067e690::DAT_01090a78.FUN_0086ba60(a);
+                t0067e690::DAT_01090a78.MemoryManager_Deallocate(a);
             }
         }
-        t0067e690::DAT_01090a78.FUN_0086ba60(self->unk08->item);
+        t0067e690::DAT_01090a78.MemoryManager_Deallocate(self->unk08->item);
         self->unk08->next = 0;
         t0067e690::QNode* n = self->unk08;
         if (n) {
             n->FUN_006c8220();
-            t0067e690::DAT_01090a78.FUN_0086ba60(n);
+            t0067e690::DAT_01090a78.MemoryManager_Deallocate(n);
         }
         self->unk08 = next;
     }
@@ -19599,10 +19613,10 @@ void Task1626::FUN_0067f130::FUN_0067e690()
             t0067e690::QAux* a = self->unk04->aux;
             if (a) {
                 a->FUN_0047fd30();
-                t0067e690::DAT_01090a78.FUN_0086ba60(a);
+                t0067e690::DAT_01090a78.MemoryManager_Deallocate(a);
             }
         }
-        t0067e690::DAT_01090a78.FUN_0086ba60(self->unk04);
+        t0067e690::DAT_01090a78.MemoryManager_Deallocate(self->unk04);
     }
 
     float zero = 0.0f;
@@ -19611,16 +19625,16 @@ void Task1626::FUN_0067f130::FUN_0067e690()
     self->unk1c = 0;
     if (self->unk0c)
         self->unk0c->FUN_00bee190(t0067e690::FUN_00bea9e0(t0067e690::DAT_00e03f78), zero, 1);
-    self->FUN_0067dd00();
+    self->ListBox_SetTotalListHeight_15();
     self->unk10 = 0;
-    self->FUN_0067ac00();
+    self->ListBox_UpdateHighlightBoxPos_14();
 }
 
 // @f3 0x00662040
 namespace f3m_00662040 {
-struct Tile2040 { void FUN_00bee190(unsigned int,float,bool); }; struct Item2040 { Tile2040* tile; int unk04; bool disabled; }; struct Node2040 { Item2040* value; Node2040* next; }; struct Owner2040 { int unk00; Node2040 head; int unk0c; int unk10; int unk14; int unk18; unsigned short count; unsigned short unk1e; float total; Node2040* Head() { return &head; } void FUN_0065f300(Tile2040*); void FUN_0065f510(); void FUN_0065dc60();  void FUN_00662040(); };
+struct Tile2040 { void FUN_00bee190(unsigned int,float,bool); }; struct Item2040 { Tile2040* tile; int unk04; bool disabled; }; struct Node2040 { Item2040* value; Node2040* next; }; struct Owner2040 { int unk00; Node2040 head; int unk0c; int unk10; int unk14; int unk18; unsigned short count; unsigned short unk1e; float total; Node2040* Head() { return &head; } void ListBox_InitTilePosition(Tile2040*); void ListBox_SetTotalListHeight_10(); void ListBox_UpdateHighlightBoxPos_11();  void ListBox_Synchronize_9(); };
 // pdb: ListBox<BGSNote *>::Synchronize | MapMenu.obj | fnv360_0822_retail, call_seq, medium
-void Owner2040::FUN_00662040()
+void Owner2040::ListBox_Synchronize_9()
 {
     total = 0.0f;
     count = 0;
@@ -19630,18 +19644,18 @@ void Owner2040::FUN_00662040()
         {
             int index = count++;
             node->value->tile->FUN_00bee190(0xfac, index, true);
-            FUN_0065f300(node->value->tile);
+            ListBox_InitTilePosition(node->value->tile);
         }
     }
-    FUN_0065f510();
-    FUN_0065dc60();
+    ListBox_SetTotalListHeight_10();
+    ListBox_UpdateHighlightBoxPos_11();
 }
 }   // namespace f3m_00662040
 
 // @f3 0x0067d860
 namespace f3m_0067d860 {
 
-struct HeapX { void FUN_0086ba60(void*); };
+struct HeapX { void MemoryManager_Deallocate(void*); };
 extern HeapX DAT_01090a78;
 
 struct BSStringX {
@@ -19652,7 +19666,7 @@ struct BSStringX {
     ~BSStringX()
     {
         if (pString)
-            DAT_01090a78.FUN_0086ba60(pString);
+            DAT_01090a78.MemoryManager_Deallocate(pString);
         pString = 0;
         sMaxLen = 0;
         sLen = 0;
@@ -19660,11 +19674,11 @@ struct BSStringX {
     int __cdecl FUN_00403a00(const char* format, ...);
 };
 
-int __cdecl FUN_00becd70(const char* name, int defaultValue);
+int __cdecl Tile_AddUserTrait(const char* name, int defaultValue);
 
 struct TileX {
-    bool FUN_00becf80(int trait);
-    void FUN_00bf11a0(int property, const char* text, int propagate);
+    bool Tile_IsTrue(int trait);
+    void Tile_Set(int property, const char* text, int propagate);
     void FUN_00bee190(int property, float value, int propagate);
 };
 
@@ -19677,7 +19691,7 @@ struct ObjX {
     int unk14;
     bool FUN_006cddd0();
     bool FUN_006cddc0();
-    void FUN_006cdc90();
+    void BGSSaveLoadFileEntry_LoadData();
     bool FUN_006cdde0();
 };
 
@@ -19689,38 +19703,38 @@ extern const char DAT_format[];
 
 // pdb: StartMenu::InitializeSaveLoadListItem | StartMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apTile, apSaveGame
-void __cdecl FUN_0067d860(TileX* tile, ObjX* obj)
+void __cdecl StartMenu_InitializeSaveLoadListItem(TileX* tile, ObjX* obj)
 {
     if (!tile)
         goto done;
     if (!obj)
         goto done;
-    int s_prop = FUN_00becd70(DAT_str_prop, -1);
-    if (tile->FUN_00becf80(s_prop))
+    int s_prop = Tile_AddUserTrait(DAT_str_prop, -1);
+    if (tile->Tile_IsTrue(s_prop))
         goto done;
 
     if (obj->FUN_006cddd0()) {
-        tile->FUN_00bf11a0(0x1004, DAT_00f64adc, 1);
+        tile->Tile_Set(0x1004, DAT_00f64adc, 1);
     } else if (obj->FUN_006cddc0()) {
-        tile->FUN_00bf11a0(0x1004, DAT_00f64ae8, 1);
+        tile->Tile_Set(0x1004, DAT_00f64ae8, 1);
     } else {
         BSStringX str;
-        obj->FUN_006cdc90();
+        obj->BGSSaveLoadFileEntry_LoadData();
         int field8 = obj->unk08;
         str.FUN_00403a00(DAT_format, field8);
-        tile->FUN_00bf11a0(0x1004, str.pString, 1);
+        tile->Tile_Set(0x1004, str.pString, 1);
     }
 
     unsigned value;
     if (obj->FUN_006cdde0()) {
         value = DAT_00f65094;
     } else {
-        obj->FUN_006cdc90();
+        obj->BGSSaveLoadFileEntry_LoadData();
         value = obj->unk14;
     }
-    tile->FUN_00bf11a0(0x1005, (const char*)value, 1);
+    tile->Tile_Set(0x1005, (const char*)value, 1);
 
-    int prop = FUN_00becd70(DAT_str_prop, -1);
+    int prop = Tile_AddUserTrait(DAT_str_prop, -1);
     tile->FUN_00bee190(prop, 1.0f, 1);
 done:
     ;
@@ -19730,7 +19744,7 @@ done:
 
 // @f3 0x00673050
 namespace Action673 {
-struct Tile {float FUN_00becf40(int);bool FUN_00becf80(int);};
+struct Tile {float Tile_GetFloat(int);bool Tile_IsTrue(int);};
 struct TilePtr {Tile* object;Tile*& Get() {return object;}};
 struct Handle {int unk00,unk04;TilePtr tile;};
 struct Control {int unk00,unk04;Handle* handle;};
@@ -19741,7 +19755,7 @@ struct Item {EntryHead* head;int unk04;Count count;bool ItemChange_GetWorn(int);
 extern Item* DAT_01076eec;
 struct List {
  virtual void Slot00();virtual void* Slot04();
- Item* FUN_00632d70();void FUN_0062a480(void*);int FUN_00629f00();
+ Item* FUN_00632d70();void FUN_0062a480(void*);int ListBox_NumUnfiltered();
 };
 struct Player {
 virtual void Slot000();
@@ -19987,10 +20001,10 @@ virtual void Slot3bc();
 virtual void Slot3c0();
 };extern Player* DAT_0107a104;
 struct Result {void* unk00;int unk04,unk08;Result():unk00(0),unk04(0),unk08(0) {}
- void FUN_00bd00c0();};
-struct Manager {Result FUN_00bcfcd0(const char*,int,bool);};extern Manager* volatile DAT_011790c8;
+ void BSSoundHandle_Play();};
+struct Manager {Result BSAudio_GetSoundHandleByName(const char*,int,bool);};extern Manager* volatile DAT_011790c8;
 extern const char DAT_00e075a8[];
-void __cdecl FUN_00672d90(int);void __cdecl FUN_00653d40();void __cdecl FUN_0061e7d0(int);void __cdecl FUN_0061b370(int,int,int);
+void __cdecl RepairMenu_InitRepairMenu(int);void __cdecl InventoryMenu_UpdateInventoryMenu();void __cdecl InterfaceManager_PlayMenuSound(int);void __cdecl Interface_SetInventoryMenuVisible(int,int,int);
 struct Owner {
  virtual void Slot00();virtual void Slot04();virtual void Slot08();virtual void Slot0c(unsigned int,Control*);
 unsigned int unk04;
@@ -20004,29 +20018,29 @@ unsigned int unk20;
 unsigned int unk24;
 Control* controls[13];
  List list;
- void FUN_006720c0(Item*);
- void FUN_00673050(unsigned int,Control*);
+ void RepairMenu_RepairItem(Item*);
+ void RepairMenu_DoClick(unsigned int,Control*);
 };
 }
 // pdb: RepairMenu::DoClick | RepairMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Action673::Owner::FUN_00673050(unsigned int action,Control* control) {
+void Action673::Owner::RepairMenu_DoClick(unsigned int action,Control* control) {
  if(!control && action<=12) control=controls[action];
  switch(action) {
- case 12:FUN_0061e7d0(36);FUN_0061b370(1,0,0);break;
+ case 12:InterfaceManager_PlayMenuSound(36);Interface_SetInventoryMenuVisible(1,0,0);break;
  case 14:
-  if(control->handle->tile.Get()->FUN_00becf40(4009)<DAT_00dbeb78) break;
-  if(list.FUN_00632d70()==DAT_01076eec || !((Tile*)controls[9])->FUN_00becf80(4003)) break;
+  if(control->handle->tile.Get()->Tile_GetFloat(4009)<DAT_00dbeb78) break;
+  if(list.FUN_00632d70()==DAT_01076eec || !((Tile*)controls[9])->Tile_IsTrue(4003)) break;
   {
    Item* item=list.FUN_00632d70();
    void* form=item->head ? item->head->form : 0;
-   FUN_006720c0(item);
+   RepairMenu_RepairItem(item);
    DAT_0107a104->Slot17c(item->count,form,1,0,0,0,0,0,1,0);
-   DAT_011790c8->FUN_00bcfcd0(DAT_00e075a8,289,false).FUN_00bd00c0();
+   DAT_011790c8->BSAudio_GetSoundHandleByName(DAT_00e075a8,289,false).BSSoundHandle_Play();
    list.FUN_0062a480(list.Slot04());
-   if(list.FUN_00629f00()==1) Slot0c(12,0);
-   else FUN_00672d90(0);
-   if(item->ItemChange_GetWorn(0)) {DAT_0107a104->Slot3c0();FUN_00653d40();}
+   if(list.ListBox_NumUnfiltered()==1) Slot0c(12,0);
+   else RepairMenu_InitRepairMenu(0);
+   if(item->ItemChange_GetWorn(0)) {DAT_0107a104->Slot3c0();InventoryMenu_UpdateInventoryMenu();}
   }
   break;
  }
@@ -20039,9 +20053,9 @@ struct Tile;
 struct Link {unsigned int unk00,unk04;Tile* tile;};
 struct Tile {
  unsigned int unk00;Link* parent;Link* child;
- void FUN_00bee190(int,float,bool);float FUN_00becf40(int);Tile* FUN_00bed3c0(int);
+ void FUN_00bee190(int,float,bool);float Tile_GetFloat(int);Tile* Tile_GetChildByID(int);
 };
-struct Item {float FUN_0047cf30(bool);bool ItemChange_GetWorn(int);};extern Item* DAT_01076eec;
+struct Item {float ItemChange_GetItemHealth(bool);bool ItemChange_GetWorn(int);};extern Item* DAT_01076eec;
 struct Values {int FUN_005a29a0(int);};
 struct Player {
 unsigned int unk00;
@@ -20085,20 +20099,20 @@ unsigned int unk94;
 unsigned int unk98;
 Values values;
 };extern Player* DAT_0107a104;
-float __cdecl FUN_00584860(int,float,float,int*);
+float __cdecl GamePlayFormulas_GetRepairedCondition(int,float,float,int*);
 // pdb: RepairMenu::InitFunc | RepairMenu.obj | fnv360_0822_retail, udata, high
 void __cdecl RepairMenu_InitFunc(Tile* tile,Item* item) {
  if(!tile || !item) return;
- float weight=item->FUN_0047cf30(true);
+ float weight=item->ItemChange_GetItemHealth(true);
  tile->FUN_00bee190(4010,14.0f,true);
- tile->FUN_00bee190(4003,tile->FUN_00becf40(4012)>=0.0f,true);
- tile->FUN_00bed3c0(15)->FUN_00bee190(4017,(float)(weight*0.6000000238418579),true);
+ tile->FUN_00bee190(4003,tile->Tile_GetFloat(4012)>=0.0f,true);
+ tile->Tile_GetChildByID(15)->FUN_00bee190(4017,(float)(weight*0.6000000238418579),true);
  if(item->ItemChange_GetWorn(0)) {
   tile->parent->tile->FUN_00bee190(4003,1.0f,true);
  }
-  float selected=DAT_01076eec->FUN_0047cf30(true);
+  float selected=DAT_01076eec->ItemChange_GetItemHealth(true);
   int count=-1;
-  float ratio=(float)(FUN_00584860(DAT_0107a104->values.FUN_005a29a0(39),selected,weight,&count)/100.0);
+  float ratio=(float)(GamePlayFormulas_GetRepairedCondition(DAT_0107a104->values.FUN_005a29a0(39),selected,weight,&count)/100.0);
   ratio=ratio<1.0f ? ratio : 1.0f;
   if(count>0 && DAT_01076eec!=item) {
    tile->child->tile->FUN_00bee190(4009,128.0f,true);
@@ -20118,7 +20132,7 @@ extern float DAT_010717d4;
 extern float DAT_010717fc;
 extern float DAT_010717f0;
 extern float DAT_01071780;
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 static __forceinline unsigned char Bit5(unsigned int f) { return (unsigned char)(f >> 5) & 1; }
 }
 
@@ -20135,15 +20149,15 @@ void __cdecl FUN_00679cb0(n679cb0::Data* data)
     {
         double range = hi - lo;
         float last = (float)(unsigned int)(data->unk20 - 1);
-        data->unk14 = (int)n679cb0::FUN_0047ca30((float)((float)((n679cb0::DAT_01071780 - lo) / range) * last), 1.0f);
-        data->unk18 = (int)n679cb0::FUN_0047ca30((float)((float)((n679cb0::DAT_010717f0 - lo) / range) * last), 1.0f);
+        data->unk14 = (int)n679cb0::BSRoundToNearest((float)((float)((n679cb0::DAT_01071780 - lo) / range) * last), 1.0f);
+        data->unk18 = (int)n679cb0::BSRoundToNearest((float)((float)((n679cb0::DAT_010717f0 - lo) / range) * last), 1.0f);
     }
 }
 
 // @f3 0x0067da00
 namespace f3m_0067da00 {
 struct Heap7da0 {
-    void FUN_0086ba60(void* a_pMemory);
+    void MemoryManager_Deallocate(void* a_pMemory);
 };
 extern Heap7da0 DAT_01090a78;
 extern bool DAT_01075a09;
@@ -20160,20 +20174,20 @@ struct Object7da0 {
 
 struct Extra7da0 {
     ~Extra7da0();
-    static void operator delete(void* a_pMemory) { DAT_01090a78.FUN_0086ba60(a_pMemory); }
+    static void operator delete(void* a_pMemory) { DAT_01090a78.MemoryManager_Deallocate(a_pMemory); }
 };
 
 struct Item7da0 {
     Object7da0* pObject;
     Extra7da0* pExtra;
-    static void operator delete(void* a_pMemory) { DAT_01090a78.FUN_0086ba60(a_pMemory); }
+    static void operator delete(void* a_pMemory) { DAT_01090a78.MemoryManager_Deallocate(a_pMemory); }
 };
 
 struct Node7da0 {
     Item7da0* pItem;
     Node7da0* pNext;
     ~Node7da0();
-    static void operator delete(void* a_pMemory) { DAT_01090a78.FUN_0086ba60(a_pMemory); }
+    static void operator delete(void* a_pMemory) { DAT_01090a78.MemoryManager_Deallocate(a_pMemory); }
 };
 
 __forceinline unsigned char FlagBit7da0(unsigned int a_uiFlags) {
@@ -20195,13 +20209,13 @@ struct List7da0 {
     int unk28;
     unsigned short usFlags;
 
-    void FUN_0067d030();
-    void FUN_0067ad50();
-    void FUN_0067da00();
+    void ListBox_SetTotalListHeight_14();
+    void ListBox_UpdateHighlightBoxPos_15();
+    void ListBox_RemoveAll_14();
 };
 
 // pdb: ListBox<BGSSaveLoadFileEntry *>::RemoveAll | StartMenu.obj | fnv360_0822_retail, vtable, medium
-void List7da0::FUN_0067da00() {
+void List7da0::ListBox_RemoveAll_14() {
     while (pItems) {
         if (!pItems->pItem)
             break;
@@ -20229,20 +20243,20 @@ void List7da0::FUN_0067da00() {
     usCount = 0;
     if (pTile)
         pTile->FUN_00bee190(FUN_00bea9e0("_num_filtered"), 0.0f, 1);
-    FUN_0067d030();
+    ListBox_SetTotalListHeight_14();
     iSelected = 0;
-    FUN_0067ad50();
+    ListBox_UpdateHighlightBoxPos_15();
 }
 }
 
 // @f3 0x00661af0
 namespace f3m_00661af0 {
 namespace nav1937 {
-int __cdecl FUN_00bea9e0(const char*);int __cdecl FUN_00becd70(const char*,int);
+int __cdecl FUN_00bea9e0(const char*);int __cdecl Tile_AddUserTrait(const char*,int);
 struct NavigationTile
 {
-    float FUN_00becf40(int trait);
-    bool FUN_00becf80(int trait);
+    float Tile_GetFloat(int trait);
+    bool Tile_IsTrue(int trait);
 };
 struct NavigationItem
 {
@@ -20271,14 +20285,14 @@ struct NavigationList : NavigationBase, NavigationNode
     NavigationTile* scrollbar;
     const char* templateName;
     unsigned short count;
-    bool FUN_00661980();
-    NavigationTile* FUN_00661af0(unsigned int action);
+    bool ListBox_IsEnabled_13();
+    NavigationTile* ListBox_GetHighlightTarget_13(unsigned int action);
 };
-float __cdecl FUN_0047ca30(float value, float step);
+float __cdecl BSRoundToNearest(float value, float step);
 // @fnv 0x007214b0
 // pdb: ListBox<BGSQuestObjective *>::GetHighlightTarget | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-NavigationTile* NavigationList::FUN_00661af0(unsigned int action)
+NavigationTile* NavigationList::ListBox_GetHighlightTarget_13(unsigned int action)
 {
     NavigationTile* result = 0;
     int delta = 0;
@@ -20292,18 +20306,18 @@ NavigationTile* NavigationList::FUN_00661af0(unsigned int action)
         break;
     case 15:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          -container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0("_scroll_delta")), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          -container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0("_scroll_delta")), 1.0f)
                     : 0;
         break;
     case 16:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0("_scroll_delta")), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0("_scroll_delta")), 1.0f)
                     : 0;
         break;
     }
-    if (FUN_00661980() && delta && count)
+    if (ListBox_IsEnabled_13() && delta && count)
     {
         int last = count - 1;
         int current;
@@ -20311,7 +20325,7 @@ NavigationTile* NavigationList::FUN_00661af0(unsigned int action)
         NavigationNode* node;
         if (selected)
         {
-            index = (int)selected->FUN_00becf40(0xfac);
+            index = (int)selected->Tile_GetFloat(0xfac);
             if ((current = index + delta) < 0)
                 current = 0;
             else if (current > last)
@@ -20328,16 +20342,16 @@ NavigationTile* NavigationList::FUN_00661af0(unsigned int action)
         {
             for (node = this; !result && node && *node->FUN_006815c0(); node = node->FUN_00726070())
             {
-                if ((*node->FUN_006815c0())->tile->FUN_00becf40(0xfac) == current)
+                if ((*node->FUN_006815c0())->tile->Tile_GetFloat(0xfac) == current)
                     result = (*node->FUN_006815c0())->tile;
             }
-            if (result && !result->FUN_00becf80(FUN_00becd70("_enabled", -1)))
+            if (result && !result->Tile_IsTrue(Tile_AddUserTrait("_enabled", -1)))
             {
                 result = 0;
                 if (delta > 0 && ++current > last)
                 {
                     current = last - 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70("_enabled", -1))) && current >= 0)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait("_enabled", -1))) && current >= 0)
                     {
                         result = GetAt(current--, false);
                     }
@@ -20346,7 +20360,7 @@ NavigationTile* NavigationList::FUN_00661af0(unsigned int action)
                 else if (delta < 0 && --current < 0)
                 {
                     current = 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70("_enabled", -1))) && current <= last)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait("_enabled", -1))) && current <= last)
                     {
                         result = GetAt(current++, false);
                     }
@@ -21210,7 +21224,7 @@ unsigned unk054;
 unsigned unk058;
 unsigned unk05c;
 Process* process;
-Object* FUN_0076ff40(bool); Anim* FUN_0076cce0(bool); void* FUN_0076cd20(bool); Process* GetCurrentProcess(){return process;}
+Object* PlayerCharacter_Get3D_2(bool); Anim* PlayerCharacter_GetAnimation_2(bool); void* PlayerCharacter_GetBiped_2(bool); Process* GetCurrentProcess(){return process;}
 };
 struct NPC {
 virtual void v000();
@@ -21232,7 +21246,7 @@ virtual void v03c();
 virtual void v040();
 virtual void v044();
 virtual void SetFlags(unsigned);
-void FUN_00530bd0(); void FUN_005563f0(int*,int*); void FUN_005564a0(Player*,void*,int,int); void FUN_00554d10(void*);
+void FUN_00530bd0(); void TESNPC_InitHead(int*,int*); void TESNPC_AttachHead(Player*,void*,int,int); void TESNPC_GetFaceCoord(void*);
 };
 struct ModelData {unsigned unk0,unk4;void* value;};
 struct Model {
@@ -21274,7 +21288,7 @@ virtual void v088();
 virtual void v08c();
 virtual void v090();
 virtual Model* AsFaceModel();
-unsigned unk4,unk8;ModelData* data;bool FUN_007b2570(){return data && data->value;} void FUN_005959c0();void FUN_00596070(void*,Object*,int);void FUN_00595130(void*,TexPtr&,unsigned);
+unsigned unk4,unk8;ModelData* data;bool FUN_007b2570(){return data && data->value;} void FUN_005959c0();void BSFaceGenModel_ApplyCoordinateToExistingMesh(void*,Object*,int);void BSFaceGenModel_ApplyCoordinateTexturingToMesh(void*,TexPtr&,unsigned);
 };
 struct Shader {
 virtual void v000();
@@ -21357,7 +21371,7 @@ long refs;
 };
 struct TexPtr { Texture* texture; TexPtr(void*):texture(0){} ~TexPtr(){if(texture){Texture* old=texture;if(InterlockedDecrement(&old->refs)==0)old->Destroy();}} operator void*(){return texture;} };
 typedef f3m_0066d300::race_sex_menu_constructor::FUN_004320f0 FaceCoordinate;
-extern Player* DAT_0107a104;extern void* DAT_01073b5c;extern unsigned DAT_01073a6c;void __cdecl FUN_008388a0(Object*,void*);void __cdecl FUN_0058e510(void*,void*,void*,int);int __cdecl _mbsnicmp(const char*,const char*,unsigned);
+extern Player* DAT_0107a104;extern void* DAT_01073b5c;extern unsigned DAT_01073a6c;void __cdecl FUN_008388a0(Object*,void*);void __cdecl BSFaceGenManager_OffsetFaceGenCoord(void*,void*,void*,int);int __cdecl _mbsnicmp(const char*,const char*,unsigned);
 struct Menu {
 unsigned unk000;
 unsigned unk004;
@@ -21433,23 +21447,23 @@ unsigned unk118;
 unsigned unk11c;
 unsigned unk120;
 int faceData;
-void FUN_0066aee0();void FUN_0066d910(bool,bool,bool);};
+void RaceSexMenu_NiUpdatePlayer3D();void RaceSexMenu_UpdatePlayerHead(bool,bool,bool);};
 // pdb: RaceSexMenu::UpdatePlayerHead | RaceSexMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abChangeRace, abShape, abTone
-void Menu::FUN_0066d910(bool remove, bool shape, bool texture)
+void Menu::RaceSexMenu_UpdatePlayerHead(bool remove, bool shape, bool texture)
 {
     if (!DAT_0107a104->RootA(0) || !DAT_0107a104->RootB(0))
         return;
     npc->SetFlags(0x800);
     if (remove)
     {
-        Object* second = DAT_0107a104->FUN_0076ff40(false);
+        Object* second = DAT_0107a104->PlayerCharacter_Get3D_2(false);
         Object* root = second ? second->AsNode() : 0;
         if (root)
         {
             void* manager = 0;
-            if (DAT_0107a104->FUN_0076cce0(false) && DAT_0107a104->FUN_0076cce0(false)->FUN_00496940())
-                manager = DAT_0107a104->FUN_0076cce0(false)->FUN_00496940()->GetStringAtOffset();
+            if (DAT_0107a104->PlayerCharacter_GetAnimation_2(false) && DAT_0107a104->PlayerCharacter_GetAnimation_2(false)->FUN_00496940())
+                manager = DAT_0107a104->PlayerCharacter_GetAnimation_2(false)->FUN_00496940()->GetStringAtOffset();
             Object* controller;
             void* skin = manager;
             controller = DAT_0107a104->RootB(0);
@@ -21473,16 +21487,16 @@ void Menu::FUN_0066d910(bool remove, bool shape, bool texture)
         npc->FUN_00530bd0();
         int first = 0;
         int node = first;
-        npc->FUN_005563f0(&node, &first);
-        npc->FUN_005564a0(DAT_0107a104, DAT_0107a104->FUN_0076cd20(false), node, first);
+        npc->TESNPC_InitHead(&node, &first);
+        npc->TESNPC_AttachHead(DAT_0107a104, DAT_0107a104->PlayerCharacter_GetBiped_2(false), node, first);
     }
     else
     {
         FaceCoordinate coordinates[4];
         FaceCoordinate modified[4];
-        npc->FUN_00554d10(coordinates);
+        npc->TESNPC_GetFaceCoord(coordinates);
         if (shape)
-            FUN_0058e510(&faceData, coordinates, modified, 0);
+            BSFaceGenManager_OffsetFaceGenCoord(&faceData, coordinates, modified, 0);
         Object* controller = DAT_0107a104->RootA(0);
         for (int pass = 0; pass < 2; pass++)
         {
@@ -21500,7 +21514,7 @@ void Menu::FUN_0066d910(bool remove, bool shape, bool texture)
                 if (!object)
                     continue;
                 if (shape)
-                    object->FUN_00596070(modified, model, 0);
+                    object->BSFaceGenModel_ApplyCoordinateToExistingMesh(modified, model, 0);
                 if (texture && !_mbsnicmp(model->GetName(), DAT_00de5a0c, strlen("FaceGenFace")))
                 {
                     Shader* generated;
@@ -21516,14 +21530,14 @@ void Menu::FUN_0066d910(bool remove, bool shape, bool texture)
                     TexPtr pkTexture(0);
                     if (!object->FUN_007b2570())
                         object->FUN_005959c0();
-                    object->FUN_00595130(coordinates, pkTexture, DAT_01073a6c);
+                    object->BSFaceGenModel_ApplyCoordinateTexturingToMesh(coordinates, pkTexture, DAT_01073a6c);
                     generated->SetTexture(1, pkTexture);
                 }
             }
             controller = DAT_0107a104->RootB(0);
         }
     }
-    FUN_0066aee0();
+    RaceSexMenu_NiUpdatePlayer3D();
 }
 
 }
@@ -21533,33 +21547,33 @@ void Menu::FUN_0066d910(bool remove, bool shape, bool texture)
 
 // @f3 0x00666e00
 namespace Task2013 {
-struct Tile {char pad[0x28];Tile* parent;char tail[0x484];float scaled; Tile* GetParent(){return parent;} float FUN_0063f530();float FUN_00becfb0();float FUN_00bed040();float FUN_00becf40(int);void FUN_00bee190(int,float,bool); float GetScaledValue();};
+struct Tile {char pad[0x28];Tile* parent;char tail[0x484];float scaled; Tile* GetParent(){return parent;} float FUN_0063f530();float Tile_GetRealX();float Tile_GetRealY();float Tile_GetFloat(int);void FUN_00bee190(int,float,bool); float GetScaledValue();};
 extern double DAT_00e033d8;extern int DAT_00f4cc50;
 inline float Tile::GetScaledValue(){return (float)(scaled*DAT_00e033d8/DAT_00f4cc50);}
-struct Sound{bool FUN_00bd0160();void FUN_00bd0120();void FUN_00bd00c0(bool);Sound& GetItem(){return *this;}};
+struct Sound{bool FUN_00bd0160();void BSSoundHandle_Pause();void BSSoundHandle_Play(bool);Sound& GetItem(){return *this;}};
 struct Note{void FUN_005451e0(bool);};
-struct List{Note* FUN_00632d70();Tile* FUN_0067c040(Note* const&); Tile* GetTileForData(Note* note){return FUN_0067c040(note);}};
+struct List{Note* FUN_00632d70();Tile* ListBox_GetTileFor(Note* const&); Tile* GetTileForData(Note* note){return ListBox_GetTileFor(note);}};
 struct Menu {
 virtual void v0();virtual void v4();virtual void v8();virtual void HandleSelection(int,int);
 char p4[0x3c];Tile* tile;char p44[0x2c];int mode;char p74[0xc];Note* note;unsigned state;char p88[0x20];Sound* sound;bool pending;char padad[7];unsigned index;char pb8[0x60];unsigned count;char p11c[0x34];List list;
-void FUN_0065e6e0();void FUN_0065d5b0();
+void MapMenu_HighlightCenterMarker();void FUN_0065d5b0();
 };
 struct Pip {char p[0x28];bool ready;bool FUN_006995c0();bool IsUnk28Set(){return ready;}};
-struct Input{int FUN_00be81c0(int,int);int FUN_00be97a0(int,int);};
+struct Input{int FUN_00be81c0(int,int);int Controls_GetUserAction(int,int);};
 struct OS {Input* FUN_006e4eb0();};
-struct Setting { bool* FUN_00405070();float* FUN_00401eb0();};
+struct Setting { bool* FUN_00405070();float* Setting_GetFloat();};
 extern Menu* DAT_01076bb8;extern OS* DAT_0107a0d4;extern Tile* DAT_01075b24;
 extern bool DAT_01076bbd,DAT_01076cdc,DAT_01075b28,DAT_01075cac,DAT_010791cc;
 extern unsigned DAT_01090bb0,DAT_01076ce0;extern int DAT_01076b94;
 extern Setting DAT_01076bec,DAT_00f638e4;
 extern const double DAT_00e06f90,DAT_00dc2e18;
 extern const float DAT_00dc5c94,DAT_00dcb248;
-bool __cdecl FUN_0061c490(int);Pip* __cdecl Interface_GetPipboy();void __cdecl FUN_00665b00(bool);bool __cdecl FUN_00477b00();
-void __fastcall FUN_0065e9f0(Menu*);void __fastcall FUN_00664aa0(Menu*);
+bool __cdecl Interface_IsTopMenuID(int);Pip* __cdecl Interface_GetPipboy();void __cdecl MapMenu_RenderLocalMapGrid(bool);bool __cdecl Interface_Has360Controller();
+void __fastcall MapMenu_UpdateWaveform(Menu*);void __fastcall MapMenu_UpdatePlayingSounds(Menu*);
 inline bool CursorUnavailable(){return DAT_01075b28 && !DAT_01075cac;}
 // @fnv 0x0079a130
 // pdb: MapMenu::DoIdle | MapMenu.obj | fnv360_0822_retail, vtable, medium
-void __fastcall FUN_00666e00(Menu* menu)
+void __fastcall MapMenu_DoIdle(Menu* menu)
 {
     unsigned int i;
     Tile* pcurrTile;
@@ -21567,17 +21581,17 @@ void __fastcall FUN_00666e00(Menu* menu)
     float fhighlightY;
 
 
-    if (FUN_0061c490(0x3f5) && menu->sound &&
+    if (Interface_IsTopMenuID(0x3f5) && menu->sound &&
         menu->sound->GetItem().FUN_00bd0160())
     {
-        menu->sound->FUN_00bd0120();
+        menu->sound->BSSoundHandle_Pause();
         DAT_01076bbd = true;
         DAT_01076ce0 = DAT_01090bb0;
     }
-    else if (!FUN_0061c490(0x3f5) && menu->sound &&
+    else if (!Interface_IsTopMenuID(0x3f5) && menu->sound &&
              DAT_01076bbd)
     {
-        menu->sound->GetItem().FUN_00bd00c0(false);
+        menu->sound->GetItem().BSSoundHandle_Play(false);
         DAT_01076bbd = false;
         menu->index += DAT_01090bb0 - DAT_01076ce0;
     }
@@ -21585,7 +21599,7 @@ void __fastcall FUN_00666e00(Menu* menu)
     if (!Interface_GetPipboy()->IsUnk28Set())
         return;
 
-    if (FUN_0061c490(0x3ff))
+    if (Interface_IsTopMenuID(0x3ff))
     {
         switch (DAT_01076bb8->mode)
         {
@@ -21594,14 +21608,14 @@ void __fastcall FUN_00666e00(Menu* menu)
             {
                 DAT_01076bb8->count = 0;
                 for (i = 0; i < 25; i++)
-                    FUN_00665b00(false);
+                    MapMenu_RenderLocalMapGrid(false);
             }
         case 0x1d:
             if (!CursorUnavailable())
             {
-                fhighlightX = DAT_01075b24->FUN_0063f530() - menu->tile->GetParent()->FUN_00becfb0();
+                fhighlightX = DAT_01075b24->FUN_0063f530() - menu->tile->GetParent()->Tile_GetRealX();
                 fhighlightY =
-                    DAT_01075b24->GetScaledValue() - menu->tile->GetParent()->FUN_00bed040();
+                    DAT_01075b24->GetScaledValue() - menu->tile->GetParent()->Tile_GetRealY();
                 if (fhighlightX < 0.0 || fhighlightY < 0.0 || fhighlightX > DAT_00e06f90 ||
                     fhighlightY > DAT_00dc2e18)
                 {
@@ -21611,31 +21625,31 @@ void __fastcall FUN_00666e00(Menu* menu)
                 {
                     DAT_01075b24->GetParent()->FUN_00bee190(0xfa9, 0.0f, true);
                     if (DAT_0107a0d4->FUN_006e4eb0()->FUN_00be81c0(1, 1) &&
-                        !DAT_0107a0d4->FUN_006e4eb0()->FUN_00be97a0(0xe, 1))
+                        !DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(0xe, 1))
                         menu->HandleSelection(0xc, 0);
                 }
-                fhighlightX -= menu->tile->FUN_00becf40(0xfb1) / 2.0;
-                fhighlightY -= menu->tile->FUN_00becf40(0xfb0) / 2.0;
+                fhighlightX -= menu->tile->Tile_GetFloat(0xfb1) / 2.0;
+                fhighlightY -= menu->tile->Tile_GetFloat(0xfb0) / 2.0;
                 menu->tile->FUN_00bee190(0xfa1, fhighlightX, true);
                 menu->tile->FUN_00bee190(0xfa2, fhighlightY, true);
-                menu->FUN_0065e6e0();
+                menu->MapMenu_HighlightCenterMarker();
             }
             break;
         case 0x1f:
         { unsigned stamp=menu->state;
             if (stamp)
             {
-                float* interval=DAT_00f638e4.FUN_00401eb0();
+                float* interval=DAT_00f638e4.Setting_GetFloat();
                 if ((float)(DAT_01090bb0 - stamp) >= *interval * 1000.0)
                 {
                     Note* selected=menu->note;
                     Note* pcurrNote=selected;
                     pcurrTile = 0;
-                    if (FUN_00477b00() || !selected) {
+                    if (Interface_Has360Controller() || !selected) {
                         selected = menu->list.FUN_00632d70();
                         pcurrNote=selected;
                     }
-                    pcurrTile = menu->list.FUN_0067c040(pcurrNote);
+                    pcurrTile = menu->list.ListBox_GetTileFor(pcurrNote);
                     if (selected && pcurrTile)
                     {
                         pcurrTile->FUN_00bee190(DAT_01076b94, DAT_00dcb248, true);
@@ -21648,7 +21662,7 @@ void __fastcall FUN_00666e00(Menu* menu)
         }
         case 0x20:
             if (DAT_010791cc)
-                FUN_0065e9f0(menu);
+                MapMenu_UpdateWaveform(menu);
             else
                 menu->FUN_0065d5b0();
             break;
@@ -21662,7 +21676,7 @@ void __fastcall FUN_00666e00(Menu* menu)
     }
 
     if (menu->pending || menu->sound)
-        FUN_00664aa0(menu);
+        MapMenu_UpdatePlayingSounds(menu);
 }
 
 }
@@ -21709,13 +21723,13 @@ Item* List::FUN_0066b660(int key)
 namespace task2040 {
 struct RSMTile
 {
-    RSMTile* FUN_00bf37b0(const char* apPath);
-    struct RSMMenu* FUN_00beab90();
+    RSMTile* Tile_ReadFile(const char* apPath);
+    struct RSMMenu* Tile_GetMenu();
     RSMTile* Tile_GetChildByName(const char* apName);
-    float FUN_00becf40(int aiID);
+    float Tile_GetFloat(int aiID);
     void FUN_00bee190(int aiID, float afValue, bool abPropagate);
-    void FUN_00bef830(int aiID, float afValue);
-    void FUN_00bf11a0(int aiID, const char* apString, bool abPropagate);
+    void Tile_Poke(int aiID, float afValue);
+    void Tile_Set(int aiID, const char* apString, bool abPropagate);
 };
 
 struct RSMInterfaceManager
@@ -21881,8 +21895,8 @@ struct RSMMenu
 
     void FUN_00bfc570(RSMTile* apTile, bool abFlag);
     bool FUN_006731b0();
-    void FUN_006735c0();
-    void FUN_00bfd010(int aiValue);
+    void RepairServicesMenu_Update();
+    void Menu_PrepForVisibility(int aiValue);
     int FUN_00726070(){return unk04;}
 };
 
@@ -21904,12 +21918,12 @@ extern const char* DAT_00f62d3c;
 
 extern RSMInterfaceManager* DAT_01075b24;
 float Tile_GetMaximumDepth();
-void FUN_0063d340();
+void DialogMenu_ServiceStart();
 int FUN_00404050(const char*,const char*);
 // @fnv 0x007b7570
 // pdb: RepairServicesMenu::Create | RepairServicesMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apVendor
-RSMTile* __cdecl FUN_00673790(RSMActor* apVendor)
+RSMTile* __cdecl RepairServicesMenu_Create(RSMActor* apVendor)
 {
     RSMMenu* pOldMenu5;
     RSMTile* pTile;
@@ -21925,8 +21939,8 @@ RSMTile* __cdecl FUN_00673790(RSMActor* apVendor)
     if (pOldMenu5)
         delete pOldMenu5;
 
-    pTile = pInterfaceMgr2->GetMenuRoot()->FUN_00bf37b0("Data\\Menus\\repair_services_menu.xml");
-    DAT_01076f68 = pTile->FUN_00beab90();
+    pTile = pInterfaceMgr2->GetMenuRoot()->Tile_ReadFile("Data\\Menus\\repair_services_menu.xml");
+    DAT_01076f68 = pTile->Tile_GetMenu();
     if (DAT_01076f68 && DAT_01076f68->GetID() == CombatUtilities_IsTargetWithinStrikeAngle())
     {
         DAT_01076f68->FUN_00bfc570(pTile, false);
@@ -21934,27 +21948,27 @@ RSMTile* __cdecl FUN_00673790(RSMActor* apVendor)
         {
             return 0;
         }
-        if (pTile->FUN_00becf40(0xfa7) == 6006.0 || pTile->FUN_00becf40(0xfa7) == 102.0)
+        if (pTile->Tile_GetFloat(0xfa7) == 6006.0 || pTile->Tile_GetFloat(0xfa7) == 102.0)
             pTile->FUN_00bee190(0xfad, Tile_GetMaximumDepth(), true);
-        DAT_01076f68->pTile40->FUN_00bef830(DAT_01076f60, 1.0f);
-        DAT_01076f68->pTile54->FUN_00bef830(DAT_01076f60, 1.0f);
+        DAT_01076f68->pTile40->Tile_Poke(DAT_01076f60, 1.0f);
+        DAT_01076f68->pTile54->Tile_Poke(DAT_01076f60, 1.0f);
         DAT_01076f6c = apVendor;
         DAT_01076f68->iUnk9C = apVendor->kExtraList.FUN_005a29a0(0x27);
         DAT_01076f68->kRepairList.FUN_0063d470(DAT_01076f68->pTile30, "RSM_RepairListTemplate");
-        DAT_01076f68->FUN_006735c0();
-        FUN_0063d340();
+        DAT_01076f68->RepairServicesMenu_Update();
+        DialogMenu_ServiceStart();
         if (FUN_00404050(DAT_0106cb94, "ENGLISH"))
         {
             pTile->Tile_GetChildByName("RSM_Headline_Title")
-                ->FUN_00bf11a0(DAT_01076f58, DAT_00f645d8, true);
+                ->Tile_Set(DAT_01076f58, DAT_00f645d8, true);
             pTile->Tile_GetChildByName("RSM_EmptyRepairListText")
-                ->FUN_00bf11a0(DAT_01076f58, DAT_00f64614, true);
-            DAT_01076f68->pTile3C->FUN_00bf11a0(DAT_01076f58, DAT_00f635f4, true);
-            DAT_01076f68->pTile50->FUN_00bf11a0(DAT_01076f58, DAT_00f635f4, true);
-            DAT_01076f68->pTile5C->FUN_00bf11a0(0xfc4, DAT_00f645fc, true);
-            DAT_01076f68->pTile64->FUN_00bf11a0(0xfc4, DAT_00f62d3c, true);
+                ->Tile_Set(DAT_01076f58, DAT_00f64614, true);
+            DAT_01076f68->pTile3C->Tile_Set(DAT_01076f58, DAT_00f635f4, true);
+            DAT_01076f68->pTile50->Tile_Set(DAT_01076f58, DAT_00f635f4, true);
+            DAT_01076f68->pTile5C->Tile_Set(0xfc4, DAT_00f645fc, true);
+            DAT_01076f68->pTile64->Tile_Set(0xfc4, DAT_00f62d3c, true);
         }
-        DAT_01076f68->FUN_00bfd010(0);
+        DAT_01076f68->Menu_PrepForVisibility(0);
         return pTile;
     }
     else if (DAT_01076f68 && DAT_01076f68->FUN_00726070())
@@ -21969,28 +21983,28 @@ RSMTile* __cdecl FUN_00673790(RSMActor* apVendor)
 // @f3 0x0066ca90
 namespace f3m_0066ca90 {
 struct Str { int unk00; const char* data; const char* Get() const { return data ? data : ""; } };
-struct Entity { char unk00[0x18]; Str name;  bool FUN_00551030(); bool FUN_00551130(int v); };
+struct Entity { char unk00[0x18]; Str name;  bool LowProcess_IsTargetActivated(); bool TESEyes_CanBeEyesForNPC(int v); };
 struct Node { Entity* value; Node* next; };
 struct Context { char unk00[0x54]; Node list; };
 extern Context* DAT_0106cdcc;
 struct Out { int unk00, unk04; Entity* entity; };
-struct View { void FUN_0066bc70(); void FUN_0066b600(); Out* FUN_0066c330(const char* a, const char* b, int c, int d); };
+struct View { void RaceSexMenu_MenuOptionList_Flush(); void RaceSexMenu_MenuOptionList_UpdateCurrentSelection(); Out* RaceSexMenu_MenuOptionList_AddMenuOption(const char* a, const char* b, int c, int d); };
 struct Owner {
     char unk00[0x48]; View* view; char unk4C[0x8c]; int filter; char unkDC[0x10]; unsigned flags;
-    void FUN_0066ca90();
+    void RaceSexMenu_MakeEyeColorList();
 };
 // pdb: RaceSexMenu::MakeEyeColorList | RaceSexMenu.obj | fnv360_0721_beta, call_seq, medium
-void Owner::FUN_0066ca90()
+void Owner::RaceSexMenu_MakeEyeColorList()
 {
-    view->FUN_0066bc70();
+    view->RaceSexMenu_MenuOptionList_Flush();
     Node* p = &DAT_0106cdcc->list;
     while (p && p->value) {
-        if (p->value->FUN_00551030() && p->value->FUN_00551130(filter)) {
-            view->FUN_0066c330(p->value->name.Get(), "RSM_list_item_template", 0x20, 0)->entity = p->value;
+        if (p->value->LowProcess_IsTargetActivated() && p->value->TESEyes_CanBeEyesForNPC(filter)) {
+            view->RaceSexMenu_MenuOptionList_AddMenuOption(p->value->name.Get(), "RSM_list_item_template", 0x20, 0)->entity = p->value;
         }
         p = p->next;
     }
-    view->FUN_0066b600();
+    view->RaceSexMenu_MenuOptionList_UpdateCurrentSelection();
     flags &= ~2u;
 }
 }
@@ -21999,8 +22013,8 @@ void Owner::FUN_0066ca90()
 namespace ListBox2181 {
 extern void* DAT_00e06988[];
 struct FUN_00660c70;
-struct Heap {void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;
-struct Node {FUN_00660c70* item;Node* next;Node(FUN_00660c70* value):item(value),next(0){}static void* operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};extern Heap DAT_01090a78;
+struct Node {FUN_00660c70* item;Node* next;Node(FUN_00660c70* value):item(value),next(0){}static void* operator new(unsigned int size){return DAT_01090a78.MemoryManager_Allocate(size);}};
 extern FUN_00660c70* DAT_01075bd4;extern Node* DAT_01075bd8;
 struct List {void* item;List* next;List():item(0),next(0){}~List();};
 
@@ -22011,11 +22025,11 @@ FUN_00660c70::FUN_00660c70(){methods=DAT_00e06988;z=0.0f;y=0.0f;unk14=0;x=0.0f;u
 
 // @f3 0x00660980
 namespace f3m_00660980 {
-int __cdecl FUN_00bea9e0(const char*); int __cdecl FUN_00becd70(const char*,int);
+int __cdecl FUN_00bea9e0(const char*); int __cdecl Tile_AddUserTrait(const char*,int);
 struct NavigationTile
 {
-    float FUN_00becf40(int trait);
-    bool FUN_00becf80(int trait);
+    float Tile_GetFloat(int trait);
+    bool Tile_IsTrue(int trait);
 };
 struct NavigationItem
 {
@@ -22044,14 +22058,14 @@ struct NavigationList : NavigationBase, NavigationNode
     NavigationTile* scrollbar;
     const char* templateName;
     unsigned short count;
-    bool FUN_006608e0();
-    NavigationTile* FUN_00660980(unsigned int action);
+    bool ListBox_IsEnabled_10();
+    NavigationTile* ListBox_GetHighlightTarget_10(unsigned int action);
 };
-float __cdecl FUN_0047ca30(float value, float step);
+float __cdecl BSRoundToNearest(float value, float step);
 // @fnv 0x007214b0
 // pdb: ListBox<TESQuest *>::GetHighlightTarget | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-NavigationTile* NavigationList::FUN_00660980(unsigned int action)
+NavigationTile* NavigationList::ListBox_GetHighlightTarget_10(unsigned int action)
 {
     NavigationTile* result = 0;
     int delta = 0;
@@ -22065,18 +22079,18 @@ NavigationTile* NavigationList::FUN_00660980(unsigned int action)
         break;
     case 15:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          (float)((double)-container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0((const char*)&DAT_00e03f9c))), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          (float)((double)-container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0((const char*)&DAT_00e03f9c))), 1.0f)
                     : 0;
         break;
     case 16:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          (float)((double)container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0((const char*)&DAT_00e03f9c))), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          (float)((double)container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0((const char*)&DAT_00e03f9c))), 1.0f)
                     : 0;
         break;
     }
-    if (FUN_006608e0() && delta && count)
+    if (ListBox_IsEnabled_10() && delta && count)
     {
         int last = count - 1;
         int current;
@@ -22084,7 +22098,7 @@ NavigationTile* NavigationList::FUN_00660980(unsigned int action)
         NavigationNode* node;
         if (selected)
         {
-            index = (int)selected->FUN_00becf40(0xfac);
+            index = (int)selected->Tile_GetFloat(0xfac);
             if ((current = index + delta) < 0)
                 current = 0;
             else if (current > last)
@@ -22101,16 +22115,16 @@ NavigationTile* NavigationList::FUN_00660980(unsigned int action)
         {
             for (node = this; !result && node && *node->FUN_006815c0(); node = node->FUN_00726070())
             {
-                if ((*node->FUN_006815c0())->tile->FUN_00becf40(0xfac) == current)
+                if ((*node->FUN_006815c0())->tile->Tile_GetFloat(0xfac) == current)
                     result = (*node->FUN_006815c0())->tile;
             }
-            if (result && !result->FUN_00becf80(FUN_00becd70((const char*)&DAT_00e04758, -1)))
+            if (result && !result->Tile_IsTrue(Tile_AddUserTrait((const char*)&DAT_00e04758, -1)))
             {
                 result = 0;
                 if (delta > 0 && ++current > last)
                 {
                     current = last - 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70((const char*)&DAT_00e04758, -1))) && current >= 0)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait((const char*)&DAT_00e04758, -1))) && current >= 0)
                     {
                         result = GetAt(current--, false);
                     }
@@ -22119,7 +22133,7 @@ NavigationTile* NavigationList::FUN_00660980(unsigned int action)
                 else if (delta < 0 && --current < 0)
                 {
                     current = 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70((const char*)&DAT_00e04758, -1))) && current <= last)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait((const char*)&DAT_00e04758, -1))) && current <= last)
                     {
                         result = GetAt(current++, false);
                     }
@@ -22136,11 +22150,11 @@ NavigationTile* NavigationList::FUN_00660980(unsigned int action)
 
 // @f3 0x0067cb60
 namespace f3m_0067cb60 {
-int __cdecl FUN_00bea9e0(const char*); int __cdecl FUN_00becd70(const char*,int);
+int __cdecl FUN_00bea9e0(const char*); int __cdecl Tile_AddUserTrait(const char*,int);
 struct NavigationTile
 {
-    float FUN_00becf40(int trait);
-    bool FUN_00becf80(int trait);
+    float Tile_GetFloat(int trait);
+    bool Tile_IsTrue(int trait);
 };
 struct NavigationItem
 {
@@ -22169,14 +22183,14 @@ struct NavigationList : NavigationBase, NavigationNode
     NavigationTile* scrollbar;
     const char* templateName;
     unsigned short count;
-    bool FUN_0067ab40();
-    NavigationTile* FUN_0067cb60(unsigned int action);
+    bool ListBox_IsEnabled_15();
+    NavigationTile* ListBox_GetHighlightTarget_15(unsigned int action);
 };
-float __cdecl FUN_0047ca30(float value, float step);
+float __cdecl BSRoundToNearest(float value, float step);
 // @fnv 0x007214b0
 // pdb: ListBox<BGSSaveLoadFileEntry *>::GetHighlightTarget | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-NavigationTile* NavigationList::FUN_0067cb60(unsigned int action)
+NavigationTile* NavigationList::ListBox_GetHighlightTarget_15(unsigned int action)
 {
     NavigationTile* result = 0;
     int delta = 0;
@@ -22190,18 +22204,18 @@ NavigationTile* NavigationList::FUN_0067cb60(unsigned int action)
         break;
     case 15:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          (float)((double)-container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0((const char*)&DAT_00e03f9c))), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          (float)((double)-container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0((const char*)&DAT_00e03f9c))), 1.0f)
                     : 0;
         break;
     case 16:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          (float)((double)container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0((const char*)&DAT_00e03f9c))), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          (float)((double)container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0((const char*)&DAT_00e03f9c))), 1.0f)
                     : 0;
         break;
     }
-    if (FUN_0067ab40() && delta && count)
+    if (ListBox_IsEnabled_15() && delta && count)
     {
         int last = count - 1;
         int current;
@@ -22209,7 +22223,7 @@ NavigationTile* NavigationList::FUN_0067cb60(unsigned int action)
         NavigationNode* node;
         if (selected)
         {
-            index = (int)selected->FUN_00becf40(0xfac);
+            index = (int)selected->Tile_GetFloat(0xfac);
             if ((current = index + delta) < 0)
                 current = 0;
             else if (current > last)
@@ -22226,16 +22240,16 @@ NavigationTile* NavigationList::FUN_0067cb60(unsigned int action)
         {
             for (node = this; !result && node && *node->FUN_006815c0(); node = node->FUN_00726070())
             {
-                if ((*node->FUN_006815c0())->tile->FUN_00becf40(0xfac) == current)
+                if ((*node->FUN_006815c0())->tile->Tile_GetFloat(0xfac) == current)
                     result = (*node->FUN_006815c0())->tile;
             }
-            if (result && !result->FUN_00becf80(FUN_00becd70((const char*)&DAT_00e04758, -1)))
+            if (result && !result->Tile_IsTrue(Tile_AddUserTrait((const char*)&DAT_00e04758, -1)))
             {
                 result = 0;
                 if (delta > 0 && ++current > last)
                 {
                     current = last - 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70((const char*)&DAT_00e04758, -1))) && current >= 0)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait((const char*)&DAT_00e04758, -1))) && current >= 0)
                     {
                         result = GetAt(current--, false);
                     }
@@ -22244,7 +22258,7 @@ NavigationTile* NavigationList::FUN_0067cb60(unsigned int action)
                 else if (delta < 0 && --current < 0)
                 {
                     current = 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70((const char*)&DAT_00e04758, -1))) && current <= last)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait((const char*)&DAT_00e04758, -1))) && current <= last)
                     {
                         result = GetAt(current++, false);
                     }
@@ -22264,34 +22278,34 @@ namespace n662dc0 {
 extern float DAT_00db38b8;
 extern float DAT_00eaad58;
 extern char DAT_00e03fac[];
-int __cdecl FUN_00becd70(const char* name, int len);
-struct Heap { void* FUN_0086b930(unsigned int size); };
+int __cdecl Tile_AddUserTrait(const char* name, int len);
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 struct Tile {
     Tile* Menu_RenderTemplate();
-    int FUN_00bece90(unsigned int id);
+    int Tile_GetValue(unsigned int id);
     void FUN_00bee190(unsigned int id, float value, int update);
-    void FUN_00bf11a0(unsigned int id, const char* value, int update);
-    float FUN_00becf40(int id);
+    void Tile_Set(unsigned int id, const char* value, int update);
+    float Tile_GetFloat(int id);
     Tile* Tile_GetValueQ(unsigned int id);
     void Tile_Value_ClearActions();
     void FUN_00beec50(unsigned int a, Tile* t, unsigned int b);
-    void FUN_00beaf40(unsigned int id, float value);
+    void Tile_Value_AddAction(unsigned int id, float value);
     void Tile_Value_CalculateValue(int a);
 };
-Tile* __stdcall FUN_00beab90(Tile* parent, const char* name, int a);
+Tile* __stdcall Tile_GetMenu(Tile* parent, const char* name, int a);
 struct Item {
     Tile* tile;
     void* obj;
     bool b8;
     Item(Tile* t, void* o) : tile(t), obj(o), b8(false) {}
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void*) {}
 };
 struct Node {
     Item* item;
     Node* next;
-    void FUN_00635dd0(Item* item, void* sort);
+    void BSSimpleList_Insert(Item* item, void* sort);
     void FUN_0061c430(Item* const& item);
 };
 struct ListMenu {
@@ -22303,32 +22317,32 @@ struct ListMenu {
     unsigned short count;
     char p1e[0x2c - 0x1e];
     unsigned char flags;
-    void FUN_00662040();
-    void FUN_0065f300(Tile* t);
-    void FUN_0065f510();
-    Tile* FUN_00662dc0(void* obj, const char* text, void* sort, const char* name);
+    void ListBox_Synchronize_9();
+    void ListBox_InitTilePosition(Tile* t);
+    void ListBox_SetTotalListHeight_10();
+    Tile* ListBox_AddItem_6(void* obj, const char* text, void* sort, const char* name);
 };
 // pdb: ListBox<BGSNote *>::AddItem | MapMenu.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aAssociatedData, apcItemString, apCompareFn, apcTemplateName
-Tile* ListMenu::FUN_00662dc0(void* obj, const char* text, void* sort, const char* name)
+Tile* ListMenu::ListBox_AddItem_6(void* obj, const char* text, void* sort, const char* name)
 {
     if (!parent || (!tmpl && !name))
         return 0;
     const char* t = name ? name : tmpl;
-    Tile* tile = FUN_00beab90(parent, t, 0)->Menu_RenderTemplate();
-    if (!tile->FUN_00bece90(0xfaa))
+    Tile* tile = Tile_GetMenu(parent, t, 0)->Menu_RenderTemplate();
+    if (!tile->Tile_GetValue(0xfaa))
         tile->FUN_00bee190(0xfaa, DAT_00db38b8, 1);
     if (text)
-        tile->FUN_00bf11a0(0xfc4, text, 1);
+        tile->Tile_Set(0xfc4, text, 1);
     if (sort) {
-        list.FUN_00635dd0(new Item(tile, obj), sort);
+        list.BSSimpleList_Insert(new Item(tile, obj), sort);
         if (flags & 1)
-            FUN_00662040();
+            ListBox_Synchronize_9();
     } else {
         list.FUN_0061c430(new Item(tile, obj));
         if (flags & 1) {
-            FUN_0065f300(tile);
-            FUN_0065f510();
+            ListBox_InitTilePosition(tile);
+            ListBox_SetTotalListHeight_10();
         }
         int c = count;
         count++;
@@ -22338,11 +22352,11 @@ Tile* ListMenu::FUN_00662dc0(void* obj, const char* text, void* sort, const char
     for (Node* node = &list; node; node = node->next)
         if (node->item)
             ++n;
-    if (n == 1 && parent->FUN_00becf40(FUN_00becd70(DAT_00e03fac, -1)) > 0.0f) {
+    if (n == 1 && parent->Tile_GetFloat(Tile_AddUserTrait(DAT_00e03fac, -1)) > 0.0f) {
         Tile* x = parent->Tile_GetValueQ(0xfb0);
         x->Tile_Value_ClearActions();
         x->FUN_00beec50(0x7d0, tile, 0xfb0);
-        x->FUN_00beaf40(0x7d3, parent->FUN_00becf40(FUN_00becd70(DAT_00e03fac, -1)));
+        x->Tile_Value_AddAction(0x7d3, parent->Tile_GetFloat(Tile_AddUserTrait(DAT_00e03fac, -1)));
         x->Tile_Value_CalculateValue(0);
     }
     return tile;
@@ -22359,25 +22373,25 @@ struct BSString {
 
     BSString() : pString(0), sLen(0), sMaxLen(0) {}
     BSString(const char* s) : pString(0), sLen(0), sMaxLen(0) {
-        FUN_004019c0(s, 0);
+        BSStringT_Set(s, 0);
     }
     ~BSString() {
         if (pString) {
-            G67a6::DAT_01090a78.FUN_0086ba60(pString);
+            G67a6::DAT_01090a78.MemoryManager_Deallocate(pString);
         }
         pString = 0;
         sMaxLen = 0;
         sLen = 0;
     }
-    __declspec(noinline) bool FUN_004019c0(const char* s, unsigned int maxLen) {
-        pString = (char*)G67a6::DAT_01090a78.FUN_0086b930(maxLen);
+    __declspec(noinline) bool BSStringT_Set(const char* s, unsigned int maxLen) {
+        pString = (char*)G67a6::DAT_01090a78.MemoryManager_Allocate(maxLen);
         sLen = (unsigned short)FUN_00c007fc(0, maxLen, s);
         sMaxLen = sLen;
         return sLen != 0;
     }
-    BSString& FUN_00402540(const char* s);
+    BSString& BSStringT_OperatorAddAssign(const char* s);
     BSString& operator=(const char* s) {
-        FUN_004019c0(s, 0);
+        BSStringT_Set(s, 0);
         return *this;
     }
     const char* String() const {
@@ -22405,10 +22419,10 @@ struct MessageMenuEntry {
         iWarningContext = 0;
     }
     static void* operator new(unsigned int size) {
-        return G67a6::DAT_01090a78.FUN_0086b930(size);
+        return G67a6::DAT_01090a78.MemoryManager_Allocate(size);
     }
     static void operator delete(void* p) {
-        G67a6::DAT_01090a78.FUN_0086ba60(p);
+        G67a6::DAT_01090a78.MemoryManager_Deallocate(p);
     }
 };
 
@@ -22429,12 +22443,12 @@ extern EntryArray DAT_00f6b19c;
 }
 
 inline void __cdecl operator delete(void* p) {
-    G67a6::DAT_01090a78.FUN_0086ba60(p);
+    G67a6::DAT_01090a78.MemoryManager_Deallocate(p);
 }
 
 // pdb: MessageMenu::AddMessageToQueue | MessageMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: axText, apcIconFilename, apcTitle, apcSound, afpResult, aiFirstButtonResult, aiWarningContext, axFirst, axList, abModal, aiXPosOverride, aiYPosOverride, afSecondsVisible, afBackgroundTextureOpacityOverride, afMenuWidthOverride
-bool __cdecl FUN_006698e0(
+bool __cdecl MessageMenu_AddMessageToQueue(
     const char* pMessageText,
     const char* pIconFilename,
     const char* pTitle,
@@ -22466,22 +22480,22 @@ bool __cdecl FUN_006698e0(
         std::string sButton(strButton.String());
         int pos = sButton.find('&');
         if (pos != std::string::npos) {
-            pEntry->strHotkeys.FUN_00402540(sButton.substr(pos + 1, 1).c_str());
+            pEntry->strHotkeys.BSStringT_OperatorAddAssign(sButton.substr(pos + 1, 1).c_str());
             sButton.replace(pos, 1, "");
         }
         if (strcmp(sButton.c_str(), " ") != 0) {
-            pEntry->strButtonsText.FUN_00402540(sButton.c_str());
+            pEntry->strButtonsText.BSStringT_OperatorAddAssign(sButton.c_str());
         }
-        pEntry->strButtonsText.FUN_00402540(";");
+        pEntry->strButtonsText.BSStringT_OperatorAddAssign(";");
         strButton = va_arg(*pArgList, const char*);
     }
 
     f3m_006698e0::DAT_00f6b19c.Add(pEntry);
     if (!DAT_01076cec && !DAT_01076ce8) {
         if (DAT_0106cd30 > 1) {
-            f3m_00669cc0::FUN_0061d5a0(7, 0, 0, 0, 1);
+            f3m_00669cc0::Interface_QueueMenuCreate(7, 0, 0, 0, 1);
         } else {
-            f3m_00669cc0::FUN_00669700();
+            f3m_00669cc0::MessageMenu_Create();
         }
     }
     return true;
@@ -22500,7 +22514,7 @@ struct TileNode { TileEntry* data; TileNode* next; };
 struct TileMap {
     int unk00;
     TileNode head;
-    void* FUN_0067c040(const unsigned& key);
+    void* ListBox_GetTileFor(const unsigned& key);
 };
 
 struct Option {
@@ -22528,7 +22542,7 @@ struct MenuTile {
     int unk18;
     int unk1c;
     void FUN_00bee190(int property, float value, int propagate);
-    void FUN_00bf11a0(int property, const char* text, int propagate);
+    void Tile_Set(int property, const char* text, int propagate);
 };
 
 class StartMenu {
@@ -22601,17 +22615,17 @@ public:
     int unk104;
     int unk108;
     TileMap optionTiles;
-    void FUN_0067c780(Option* option, MenuTile* tile);
+    void StartMenu_DisplayOption(Option* option, MenuTile* tile);
 };
 
 // pdb: StartMenu::DisplayOption | StartMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apOption, apTile
-void StartMenu::FUN_0067c780(Option* option, MenuTile* tile)
+void StartMenu::StartMenu_DisplayOption(Option* option, MenuTile* tile)
 {
     if (!option)
         return;
     if (!tile) {
-        tile = (MenuTile*)optionTiles.FUN_0067c040((unsigned)option);
+        tile = (MenuTile*)optionTiles.ListBox_GetTileFor((unsigned)option);
         if (!tile)
             return;
     }
@@ -22619,7 +22633,7 @@ void StartMenu::FUN_0067c780(Option* option, MenuTile* tile)
         tile->FUN_00bee190(0x1004, (float)option->currentValue, 1);
     } else if (option->labels && option->currentValue >= 0 &&
                option->currentValue <= option->count - 1) {
-        tile->FUN_00bf11a0(0x1004, option->labels[option->currentValue], 1);
+        tile->Tile_Set(0x1004, option->labels[option->currentValue], 1);
     }
     if (option->kind == 0) {
         tile->FUN_00bee190(0x1006, 1.0f, 1);
@@ -23181,7 +23195,7 @@ struct Player:Ref {
 };
 extern Player* DAT_0107a104;
 struct Value {void Tile_Value_ClearActions();void FUN_00beec50(int,void*,int);void Tile_Value_CalculateValue(int);};
-struct Tile {void FUN_00bee190(unsigned int,float,bool);void FUN_00bf11a0(unsigned int,const char*,bool);Value* FUN_00bece90(int);};
+struct Tile {void FUN_00bee190(unsigned int,float,bool);void Tile_Set(unsigned int,const char*,bool);Value* Tile_GetValue(int);};
 struct MenuFactory {Tile* Menu_RenderTemplate(Tile*,const char*,int);};extern MenuFactory* DAT_01076bb8;extern unsigned int DAT_01076ba0,DAT_01076b9c;
 struct Cell {void TESObjectCELL_AdjustCoordForNorthRotation(Point&,Point&,bool);};
 struct Menu {
@@ -23248,34 +23262,34 @@ struct Menu {
  int unk0fc;
  int unk100;
  Ref* first;int unk108;Cell* adjust;
- Ref* MapMenu_GetWorldMapTrackingRef(Ref*,Path*);void FUN_00660030(Ref*,Ref*,Path*,int);Point FUN_0065d600(Point,void*);
- void FUN_00662870();
+ Ref* MapMenu_GetWorldMapTrackingRef(Ref*,Path*);void MapMenu_CreateWaypointPath(Ref*,Ref*,Path*,int);Point MapMenu_WorldToMapCoord(Point,void*);
+ void MapMenu_CreatePlayerMarker();
 };
 // pdb: MapMenu::CreatePlayerMarker | MapMenu.obj | fnv360_0822_retail, ustr, medium
-void Menu::FUN_00662870(){
+void Menu::MapMenu_CreatePlayerMarker(){
  Ref* reference=mode==29?MapMenu_GetWorldMapTrackingRef(DAT_0107a104->GetTarget(),DAT_0107a104->GetPath()):DAT_0107a104->GetFirst();
- if(reference){if(mode==29)FUN_00660030(first,reference,DAT_0107a104->GetPath(),26);}
+ if(reference){if(mode==29)MapMenu_CreateWaypointPath(first,reference,DAT_0107a104->GetPath(),26);}
  else if(DAT_0107a104->GetTarget()){
   if((mode==29&&!DAT_0107a104->GetTarget()->TESObjectREFR_GetInterior())||(mode==28&&DAT_0107a104->GetTarget()->GetCell()==DAT_0107a104->GetCell())) reference=DAT_0107a104->GetTarget();
  }
  if(reference){
   Point position;Point mapPosition;position=*reference->GetPos();
   if(adjust)adjust->TESObjectCELL_AdjustCoordForNorthRotation(position,position,true);
-  mapPosition=FUN_0065d600(position,reference->FUN_004e8880());
+  mapPosition=MapMenu_WorldToMapCoord(position,reference->FUN_004e8880());
   Tile* parent=mode==29?world:local;Tile* marker=0;
   if(mode==29)marker=DAT_01076bb8->Menu_RenderTemplate(mapTile,"WorldMapQuestMarkerTemplate",0);
   else marker=DAT_01076bb8->Menu_RenderTemplate(mapTile,"LocalMapQuestMarkerTemplate",0);
   marker->FUN_00bee190(DAT_01076ba0,mapPosition.x,true);marker->FUN_00bee190(DAT_01076b9c,mapPosition.y,true);
-  marker->FUN_00bf11a0(0xfcc,"glow_hud_compass_pc_marker.dds",true);
+  marker->Tile_Set(0xfcc,"glow_hud_compass_pc_marker.dds",true);
   marker->FUN_00bee190(0xfaa,24.0f,true);marker->FUN_00bee190(0xfad,5.0f,true);
-  Value* value=marker->FUN_00bece90(0xff5);value->Tile_Value_ClearActions();value->FUN_00beec50(2000,parent,0xff5);value->Tile_Value_CalculateValue(0);
+  Value* value=marker->Tile_GetValue(0xff5);value->Tile_Value_ClearActions();value->FUN_00beec50(2000,parent,0xff5);value->Tile_Value_CalculateValue(0);
  }
 }
 }
 
 // @f3 0x0067fd70
 namespace f3m_0067fd70 {
-struct TileName { void FUN_004019c0(const char*, int); };
+struct TileName { void BSStringT_Set(const char*, int); };
 struct MenuTile {
  int unk00;
  int unk04;
@@ -23288,11 +23302,11 @@ struct MenuTile {
  TileName name;
  int unk24;
  MenuTile* parent;
- double FUN_00becf40(int property);
- float FUN_00becfb0();
- float FUN_00bed040();
+ double Tile_GetFloat(int property);
+ float Tile_GetRealX();
+ float Tile_GetRealY();
  void Tile_AddFadeControl(int property,float from,float to,float duration,int mode);
- void FUN_00bf11a0(int property,const char* text,int propagate);
+ void Tile_Set(int property,const char* text,int propagate);
  void FUN_00bee190(int property,float value,int propagate);
 };
 struct Option {
@@ -23304,14 +23318,14 @@ struct Option {
 struct OptionList {
  virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
  virtual void v10(); virtual void v14(); virtual void v18(); virtual void Clear();
- void FUN_0067a7f0(int);
- MenuTile* FUN_0067f1b0(Option*,const char*,int,const char*);
+ void ListBox_SetEnabled_4(int);
+ MenuTile* ListBox_AddItem_11(Option*,const char*,int,const char*);
 };
 struct OptionArray { Option** data; unsigned count; Option*& operator[](unsigned i) { return data[i]; } unsigned Size() const { return count; } };
 extern OptionArray DAT_00f6b3ac;
 extern const char DAT_00e08010;
 extern const float FUN_00dbea4c;
-int __cdecl FUN_00becd70(const char*,int);
+int __cdecl Tile_AddUserTrait(const char*,int);
 struct Menu {
  int unk000;
  int unk004;
@@ -23377,20 +23391,20 @@ struct Menu {
 void Menu::FUN_0067fd70(unsigned mask, int x, int y, unsigned width, bool visible)
 {
  list.Clear();
- list.FUN_0067a7f0(1);
- int alpha=FUN_00becd70(&DAT_00e08010,-1);
- if(tile044->FUN_00becf40(alpha) < 255.0)
+ list.ListBox_SetEnabled_4(1);
+ int alpha=Tile_AddUserTrait(&DAT_00e08010,-1);
+ if(tile044->Tile_GetFloat(alpha) < 255.0)
   tile044->Tile_AddFadeControl(alpha,0.0f,255.0f,FUN_00dbea4c,0);
  MenuTile* parent=tile044->parent;
- tile044->FUN_00bee190(0xfa1,(float)(x - parent->FUN_00becfb0()),1);
- tile044->FUN_00bee190(0xfa2,(float)(y - tile044->parent->FUN_00bed040()),1);
+ tile044->FUN_00bee190(0xfa1,(float)(x - parent->Tile_GetRealX()),1);
+ tile044->FUN_00bee190(0xfa2,(float)(y - tile044->parent->Tile_GetRealY()),1);
  tile044->FUN_00bee190(0xfb1,(float)width,1);
  tile078->FUN_00bee190(0xfa3,(float)visible,1);
  for(unsigned i=0;i<DAT_00f6b3ac.Size();++i) {
   if(DAT_00f6b3ac[i]->mask & mask) {
-   MenuTile* tile=list.FUN_0067f1b0(DAT_00f6b3ac[i],0,0,0);
-   tile->FUN_00bf11a0(0xfc4,DAT_00f6b3ac[i]->label,1);
-   tile->name.FUN_004019c0(DAT_00f6b3ac[i]->label,0);
+   MenuTile* tile=list.ListBox_AddItem_11(DAT_00f6b3ac[i],0,0,0);
+   tile->Tile_Set(0xfc4,DAT_00f6b3ac[i]->label,1);
+   tile->name.BSStringT_Set(DAT_00f6b3ac[i]->label,0);
   }
  }
 }
@@ -23400,19 +23414,19 @@ void Menu::FUN_0067fd70(unsigned mask, int x, int y, unsigned width, bool visibl
 namespace n6647d0 {
 struct Tile {
     void FUN_00bee190(unsigned int property, float value, int update);
-    int FUN_00bece90(unsigned int property);
-    void FUN_00bf11a0(unsigned int property, int value, int update);
-    float FUN_00becf40(int id);
+    int Tile_GetValue(unsigned int property);
+    void Tile_Set(unsigned int property, int value, int update);
+    float Tile_GetFloat(int id);
     Tile* Tile_GetValueQ(int id);
     void Tile_Value_ClearActions();
     void FUN_00beec50(int a, Tile* b, int c);
-    void FUN_00beaf40(int property, float value);
+    void Tile_Value_AddAction(int property, float value);
     void Tile_Value_CalculateValue(int a);
 };
 struct Menu { Tile* Menu_RenderTemplate(); };
-Menu* __stdcall FUN_00beab90(Tile* parent, int id, int unk);
-int __cdecl FUN_00becd70(const char* name, int len);
-struct Pool { void* FUN_0086b930(unsigned); };
+Menu* __stdcall Tile_GetMenu(Tile* parent, int id, int unk);
+int __cdecl Tile_AddUserTrait(const char* name, int len);
+struct Pool { void* MemoryManager_Allocate(unsigned); };
 extern Pool DAT_01090a78;
 extern const float DAT_00db38b8;
 extern float DAT_00eaad58;
@@ -23420,13 +23434,13 @@ struct Item {
     Tile* tile;
     int unk04;
     char unk08;
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
     static void operator delete(void*);
     Item(Tile* t, int v) : tile(t), unk04(v), unk08(0) {}
 };
 struct Node { Item* item; Node* next; };
 struct List : Node {
-    void FUN_00635dd0(Item* item, int index);
+    void BSSimpleList_Insert(Item* item, int index);
     void FUN_0061c430(Item** item);
 };
 
@@ -23442,35 +23456,35 @@ struct Owner6647 {
     int unk24;
     int unk28;
     unsigned char unk2c;
-    void FUN_00663a80();
-    void FUN_0065f300(Tile* t);
-    void FUN_00661f20();
-    Tile* FUN_006647d0(int value, int prop, int index, int id);
+    void ListBox_Synchronize_12();
+    void ListBox_InitTilePosition(Tile* t);
+    void ListBox_SetTotalListHeight_13();
+    Tile* ListBox_AddItem_9(int value, int prop, int index, int id);
 };
 
 // pdb: ListBox<TESQuest *>::AddItem | MapMenu.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aAssociatedData, apcItemString, apCompareFn, apcTemplateName
-Tile* Owner6647::FUN_006647d0(int value, int prop, int index, int id)
+Tile* Owner6647::ListBox_AddItem_9(int value, int prop, int index, int id)
 {
     Tile* parent = unk0c;
     if (!parent || (!unk18 && !id)) return 0;
-    Tile* t = FUN_00beab90(parent, id ? id : unk18, 0)->Menu_RenderTemplate();
-    if (!t->FUN_00bece90(0xfaa))
+    Tile* t = Tile_GetMenu(parent, id ? id : unk18, 0)->Menu_RenderTemplate();
+    if (!t->Tile_GetValue(0xfaa))
         t->FUN_00bee190(0xfaa, DAT_00db38b8, 1);
     if (prop)
-        t->FUN_00bf11a0(0xfc4, prop, 1);
+        t->Tile_Set(0xfc4, prop, 1);
     if (index) {
-        list.FUN_00635dd0(new Item(t, value), index);
+        list.BSSimpleList_Insert(new Item(t, value), index);
         if (unk2c & 1)
-            FUN_00663a80();
+            ListBox_Synchronize_12();
     } else {
         {
             Item* item = new Item(t, value);
             list.FUN_0061c430(&item);
         }
         if (unk2c & 1) {
-            FUN_0065f300(t);
-            FUN_00661f20();
+            ListBox_InitTilePosition(t);
+            ListBox_SetTotalListHeight_13();
         }
         int n = unk1c++;
         t->FUN_00bee190(0xfac, (float)n, 1);
@@ -23478,11 +23492,11 @@ Tile* Owner6647::FUN_006647d0(int value, int prop, int index, int id)
     int count = 0;
     for (Node* n = &list; n; n = n->next)
         if (n->item) count++;
-    if (count == 1 && unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)) > 0.0f) {
+    if (count == 1 && unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)) > 0.0f) {
         Tile* s = unk0c->Tile_GetValueQ(0xfb0);
         s->Tile_Value_ClearActions();
         s->FUN_00beec50(0x7d0, t, 0xfb0);
-        s->FUN_00beaf40(0x7d3, unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)));
+        s->Tile_Value_AddAction(0x7d3, unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)));
         s->Tile_Value_CalculateValue(0);
     }
     return t;
@@ -23620,7 +23634,7 @@ public:
 extern StartMenu* DAT_010770ac;
 extern float DAT_01076358;
 
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 int __cdecl FUN_00c00690(float);
 
 __forceinline unsigned char Bit5(unsigned int f) { return (unsigned char)(f >> 5) & 1; }
@@ -23633,8 +23647,8 @@ void __cdecl FUN_0067b2e0(Option* option)
         return;
     }
     volatile float last = (float)(option->count - 1);
-    option->currentValue = (int)FUN_0047ca30(last * DAT_01076358, 1.0f);
-    option->pendingValue = (int)FUN_0047ca30(last, 1.0f);
+    option->currentValue = (int)BSRoundToNearest(last * DAT_01076358, 1.0f);
+    option->pendingValue = (int)BSRoundToNearest(last, 1.0f);
 }
 
 }
@@ -23645,9 +23659,9 @@ extern char DAT_00e03f50[];
 extern char DAT_00e03f3c[];
 namespace f3m_0067ac00 {
 namespace n67ac00 {
-unsigned int __cdecl FUN_00becd70(const char* name, int len);
+unsigned int __cdecl Tile_AddUserTrait(const char* name, int len);
 struct Tile {
-    Tile* FUN_00bece90(unsigned int id);
+    Tile* Tile_GetValue(unsigned int id);
     void FUN_00bee190(unsigned int id, float value, int update);
     void FUN_00beec50(unsigned int a, Tile* t, unsigned int b);
     void Tile_Value_CalculateValue(int a);
@@ -23656,19 +23670,19 @@ struct Menu {
     int f0, f4, f8;
     Tile* fc;
     Tile* f10;
-    void FUN_0067ac00();
+    void ListBox_UpdateHighlightBoxPos_14();
 };
 // pdb: ListBox<StartMenu::Option *>::UpdateHighlightBoxPos | StartMenu.obj | fnv360_0822_debug, call_seq, medium
-void Menu::FUN_0067ac00()
+void Menu::ListBox_UpdateHighlightBoxPos_14()
 {
-    static unsigned int hx = FUN_00becd70(DAT_00e03f50, -1);
-    static unsigned int sh = FUN_00becd70(DAT_00e03f3c, -1);
+    static unsigned int hx = Tile_AddUserTrait(DAT_00e03f50, -1);
+    static unsigned int sh = Tile_AddUserTrait(DAT_00e03f3c, -1);
     if (!fc)
         return;
     if (f10)
     {
-        Tile* a = fc->FUN_00bece90(hx);
-        Tile* b = fc->FUN_00bece90(sh);
+        Tile* a = fc->Tile_GetValue(hx);
+        Tile* b = fc->Tile_GetValue(sh);
         a->FUN_00beec50(2000, f10, 0xfa2);
         a->Tile_Value_CalculateValue(0);
         b->FUN_00beec50(2000, f10, 0xfb0);
@@ -23708,8 +23722,8 @@ struct Item
 struct Player
 {
         int unk000, unk004, unk008, unk00C, unk010, unk014, unk018, unk01C, unk020, unk024, unk028, unk02C, unk030, unk034, unk038, unk03C, unk040, unk044, unk048, unk04C, unk050, unk054, unk058, unk05C, unk060, unk064, unk068, unk06C, unk070, unk074, unk078, unk07C, unk080, unk084, unk088, unk08C, unk090, unk094, unk098, unk09C, unk0A0, unk0A4, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0BC, unk0C0, unk0C4, unk0C8, unk0CC, unk0D0, unk0D4, unk0D8, unk0DC, unk0E0, unk0E4, unk0E8, unk0EC, unk0F0, unk0F4, unk0F8, unk0FC, unk100, unk104, unk108, unk10C, unk110, unk114, unk118, unk11C, unk120, unk124, unk128, unk12C, unk130, unk134, unk138, unk13C, unk140, unk144, unk148, unk14C, unk150, unk154, unk158, unk15C, unk160, unk164, unk168, unk16C, unk170, unk174, unk178, unk17C, unk180, unk184, unk188, unk18C, unk190, unk194, unk198, unk19C, unk1A0, unk1A4, unk1A8, unk1AC, unk1B0, unk1B4, unk1B8, unk1BC, unk1C0, unk1C4, unk1C8, unk1CC, unk1D0, unk1D4, unk1D8, unk1DC, unk1E0, unk1E4, unk1E8, unk1EC, unk1F0, unk1F4, unk1F8, unk1FC, unk200, unk204, unk208, unk20C, unk210, unk214, unk218, unk21C, unk220, unk224, unk228, unk22C, unk230, unk234, unk238, unk23C, unk240, unk244, unk248, unk24C, unk250, unk254, unk258, unk25C, unk260, unk264, unk268, unk26C, unk270, unk274, unk278, unk27C, unk280, unk284, unk288, unk28C, unk290, unk294, unk298, unk29C, unk2A0, unk2A4, unk2A8, unk2AC, unk2B0, unk2B4, unk2B8, unk2BC, unk2C0, unk2C4, unk2C8, unk2CC, unk2D0, unk2D4, unk2D8, unk2DC, unk2E0, unk2E4, unk2E8, unk2EC, unk2F0, unk2F4, unk2F8, unk2FC, unk300, unk304, unk308, unk30C, unk310, unk314, unk318, unk31C, unk320, unk324, unk328, unk32C, unk330, unk334, unk338, unk33C, unk340, unk344, unk348, unk34C, unk350, unk354, unk358, unk35C, unk360, unk364, unk368, unk36C, unk370, unk374, unk378, unk37C, unk380, unk384, unk388, unk38C, unk390, unk394, unk398, unk39C, unk3A0, unk3A4, unk3A8, unk3AC, unk3B0, unk3B4, unk3B8, unk3BC, unk3C0, unk3C4, unk3C8, unk3CC, unk3D0, unk3D4, unk3D8, unk3DC, unk3E0, unk3E4, unk3E8, unk3EC, unk3F0, unk3F4, unk3F8, unk3FC, unk400, unk404, unk408, unk40C, unk410, unk414, unk418, unk41C, unk420, unk424, unk428, unk42C, unk430, unk434, unk438, unk43C, unk440, unk444, unk448, unk44C, unk450, unk454, unk458, unk45C, unk460, unk464, unk468, unk46C, unk470, unk474, unk478, unk47C, unk480, unk484, unk488, unk48C, unk490, unk494, unk498, unk49C, unk4A0, unk4A4, unk4A8, unk4AC, unk4B0, unk4B4, unk4B8, unk4BC, unk4C0, unk4C4, unk4C8, unk4CC, unk4D0, unk4D4, unk4D8, unk4DC, unk4E0, unk4E4, unk4E8, unk4EC, unk4F0, unk4F4, unk4F8, unk4FC, unk500, unk504, unk508, unk50C, unk510, unk514, unk518, unk51C, unk520, unk524, unk528, unk52C, unk530, unk534, unk538, unk53C, unk540, unk544, unk548, unk54C, unk550, unk554, unk558, unk55C, unk560, unk564, unk568, unk56C, unk570, unk574, unk578, unk57C, unk580, unk584, unk588, unk58C, unk590, unk594, unk598, unk59C, unk5A0, unk5A4, unk5A8, unk5AC, unk5B0, unk5B4, unk5B8, unk5BC, unk5C0, unk5C4, unk5C8, unk5CC, unk5D0, unk5D4, unk5D8, unk5DC, unk5E0, unk5E4, unk5E8, unk5EC, unk5F0, unk5F4, unk5F8, unk5FC, unk600, unk604, unk608, unk60C, unk610, unk614;
-    int FUN_007745e0();
-    Item* FUN_00774600(int index);
+    int PlayerCharacter_GetNumberofNotes();
+    Item* PlayerCharacter_GetNotebyIndex(int index);
 };
 
 struct Tab
@@ -23722,9 +23736,9 @@ struct Tab
     virtual void V05();
     virtual void V06();
     virtual void V07();
-    Control* FUN_00662dc0(Item* item, const char* name, int a, int b);
-    void FUN_0065d9f0(int a);
-    void FUN_00662fb0(void (*callback)());
+    Control* ListBox_AddItem_6(Item* item, const char* name, int a, int b);
+    void ListBox_SetEnabled_2(int a);
+    void ListBox_Filter_2(void (*callback)());
 };
 
 struct MapMenu
@@ -23738,7 +23752,7 @@ struct MapMenu
     unsigned char unk7F;
     int unk080, unk084, unk088, unk08C, unk090, unk094, unk098, unk09C, unk0A0, unk0A4, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0BC, unk0C0, unk0C4, unk0C8, unk0CC, unk0D0, unk0D4, unk0D8, unk0DC, unk0E0, unk0E4, unk0E8, unk0EC, unk0F0, unk0F4, unk0F8, unk0FC, unk100, unk104, unk108, unk10C, unk110, unk114, unk118, unk11C, unk120, unk124, unk128, unk12C, unk130, unk134, unk138, unk13C, unk140, unk144, unk148, unk14C;
     Tab secondTab;
-    void FUN_00664000();
+    void MapMenu_UpdateNotes();
 };
 
 extern MapMenu* DAT_01076bb8;
@@ -23751,7 +23765,7 @@ int __cdecl FUN_00bea9e0(const char* name);
 void FUN_0065e9b0();
 
 // pdb: MapMenu::UpdateNotes | MapMenu.obj | fnv360_0721_beta, ustr_rel, medium
-void MapMenu::FUN_00664000()
+void MapMenu::MapMenu_UpdateNotes()
 {
     if (!DAT_01076bb8)
         return;
@@ -23759,20 +23773,20 @@ void MapMenu::FUN_00664000()
     Tab* tab = &secondTab;
     tab->V07();
 
-    for (int i = 0; i < DAT_0107a104->FUN_007745e0(); ++i)
+    for (int i = 0; i < DAT_0107a104->PlayerCharacter_GetNumberofNotes(); ++i)
     {
-        Item* item = DAT_0107a104->FUN_00774600(i);
+        Item* item = DAT_0107a104->PlayerCharacter_GetNotebyIndex(i);
         const char* name = item->unk4C;
         if (!name)
             name = "";
-        Control* control = tab->FUN_00662dc0(item, name, 0, 0);
+        Control* control = tab->ListBox_AddItem_6(item, name, 0, 0);
         control->FUN_00bee190(0xfaa, FUN_00db8d0c, 1);
         float alpha = item->unk7D ? FUN_00dcb248 : FUN_00dc5c94;
         control->FUN_00bee190(DAT_01076b94, alpha, 1);
     }
 
-    tab->FUN_0065d9f0(1);
-    tab->FUN_00662fb0(FUN_0065e9b0);
+    tab->ListBox_SetEnabled_2(1);
+    tab->ListBox_Filter_2(FUN_0065e9b0);
 
     int count = unk7C;
     unsigned int property = FUN_00bea9e0("_ShowingAllNotes");
@@ -23797,14 +23811,14 @@ struct Menu67de20 {
     int unk18;
     unsigned short unk1c;
     float unk20;
-    void FUN_0065f300(Tile67de20* tile);
-    void FUN_0067d030();
-    void FUN_0067ad50();
-    void FUN_0067de20();
+    void ListBox_InitTilePosition(Tile67de20* tile);
+    void ListBox_SetTotalListHeight_14();
+    void ListBox_UpdateHighlightBoxPos_15();
+    void ListBox_Synchronize_13();
 };
 
 // pdb: ListBox<BGSSaveLoadFileEntry *>::Synchronize | StartMenu.obj | fnv360_0822_retail, call_seq, medium
-void Menu67de20::FUN_0067de20() {
+void Menu67de20::ListBox_Synchronize_13() {
     unk20 = 0.0f;
     unk1c = 0;
     for (Node67de20* node = &list; node; node = node->next) {
@@ -23812,11 +23826,11 @@ void Menu67de20::FUN_0067de20() {
         if (!entry) break;
         if (!entry->unk08) {
             node->item->tile->SetInt(0xfac, unk1c++);
-            FUN_0065f300(node->item->tile);
+            ListBox_InitTilePosition(node->item->tile);
         }
     }
-    FUN_0067d030();
-    FUN_0067ad50();
+    ListBox_SetTotalListHeight_14();
+    ListBox_UpdateHighlightBoxPos_15();
 }
 }   // namespace f3m_0067de20
 
@@ -23967,7 +23981,7 @@ struct SoundHandle {
     ~SoundHandle() {}
     bool BSSoundHandle_IsValid();
     int FUN_00bd0270();
-    bool FUN_00bd00c0(int iUnk);
+    bool BSSoundHandle_Play(int iUnk);
 };
 struct SoundNode {
     SoundHandle kHandle;
@@ -23986,11 +24000,11 @@ struct Subtitles {
     int unk08;
     int unk0c;
     SubtitleText* GetElement(int i) { return &pkData[i]; }
-    void FUN_00664660(int iA, int iB);
+    void BSSimpleArray_Remove_7(int iA, int iB);
 };
 void __cdecl Interface_ShowSubtitle(const char* pcSubtitle, SoundHandle kHandle, Point kPos, Player* pkSpeaker, int iFlag);
 struct Tile {
-    void FUN_00bf11a0(int iValue, const char* pcValue, int iFlag);
+    void Tile_Set(int iValue, const char* pcValue, int iFlag);
     void FUN_00bee190(int iValue, float fValue, int iFlag);
 };
 inline float Min(float a, float b) { return a < b ? a : b; }
@@ -24009,12 +24023,12 @@ struct MenuView {
     float m_fSoundVolume; // b0
     unsigned int m_uiStartTime; // b4
     float m_fFadeDuration; // b8
-    void FUN_006649e0();
-    void FUN_00664aa0();
+    void MapMenu_StopNoteSound();
+    void MapMenu_UpdatePlayingSounds();
 };
 
 // pdb: MapMenu::UpdatePlayingSounds | MapMenu.obj | fnv360_0721_beta, ustr_rel, medium
-void MenuView::FUN_00664aa0()
+void MenuView::MapMenu_UpdatePlayingSounds()
 {
     static unsigned int s_uiAdvanceTime = 0;
     char acText[64];
@@ -24042,18 +24056,18 @@ void MenuView::FUN_00664aa0()
         }
         if (bNonePlaying)
         {
-            FUN_006649e0();
+            MapMenu_StopNoteSound();
             DAT_011790c8->FUN_00bcf820(m_fFadeDuration);
         }
         else if (bAllReady)
         {
             m_bLoading = false;
             m_fSoundVolume = (iCount - 1) * 500 + iTotal;
-            m_pkCurrent->GetHandle()->FUN_00bd00c0(0);
+            m_pkCurrent->GetHandle()->BSSoundHandle_Play(0);
             m_uiStartTime = DAT_01090bb0;
             Interface_ShowSubtitle(m_kSubtitles.GetElement(0)->CStr(), *m_pkCurrent->GetHandle(),
                          DAT_0107a104->GetPosition(), DAT_0107a104, 0);
-            m_kSubtitles.FUN_00664660(0, 1);
+            m_kSubtitles.BSSimpleArray_Remove_7(0, 1);
         }
     }
     else if (m_fSoundVolume > 0.0)
@@ -24063,7 +24077,7 @@ void MenuView::FUN_00664aa0()
         int iRemaining = (int)(m_fSoundVolume - fTimeOffset);
         FUN_00403230(acText, 0x40, "%02d:%02d:%01d %s", iRemaining / 60000, iRemaining % 60000 / 1000,
                      iRemaining % 1000 / 100, DAT_00f63888);
-        m_pkInfoTile->FUN_00bf11a0(FUN_00bea9e0("_ItemStringInfo"), acText, 1);
+        m_pkInfoTile->Tile_Set(FUN_00bea9e0("_ItemStringInfo"), acText, 1);
         m_pkInfoTile->FUN_00bee190(FUN_00bea9e0("_AudioFileCompletion"), fTimeOffset / m_fSoundVolume, 1);
     }
     if (m_pkCurrent && !m_pkCurrent->GetHandle()->BSSoundHandle_IsValid())
@@ -24073,19 +24087,19 @@ void MenuView::FUN_00664aa0()
         if (m_pkCurrent->GetNext() && DAT_01090bb0 - s_uiAdvanceTime > 500)
         {
             m_pkCurrent = m_pkCurrent->GetNext();
-            m_pkCurrent->GetHandle()->FUN_00bd00c0(0);
+            m_pkCurrent->GetHandle()->BSSoundHandle_Play(0);
             s_uiAdvanceTime = 0;
             Interface_ShowSubtitle(m_kSubtitles.GetElement(0)->CStr(), *m_pkCurrent->GetHandle(),
                          DAT_0107a104->GetPosition(), DAT_0107a104, 1);
-            m_kSubtitles.FUN_00664660(0, 1);
+            m_kSubtitles.BSSimpleArray_Remove_7(0, 1);
         }
         else if (!m_pkCurrent->GetNext())
         {
             FUN_00403230(acText, 0x40, "00:00:0 %s", DAT_00f63888);
-            m_pkInfoTile->FUN_00bf11a0(FUN_00bea9e0("_ItemStringInfo"), acText, 1);
+            m_pkInfoTile->Tile_Set(FUN_00bea9e0("_ItemStringInfo"), acText, 1);
             m_pkInfoTile->FUN_00bee190(FUN_00bea9e0("_AudioFileCompletion"), 1.0f, 1);
             m_pkInfoTile->FUN_00bee190(0x1004, 0.0f, 1);
-            FUN_006649e0();
+            MapMenu_StopNoteSound();
         }
     }
 }
@@ -24202,14 +24216,14 @@ struct ListBox : ListBoxBase, ListNode {
                 return n->item->tile;
         return 0;
     }
-    Tile* FUN_00663620(void* object, const char* text, int index, int id);
-    Tile* FUN_006647d0(void* object, const char* text, int index, int id);
-    void FUN_0065d960(bool select);
-    void FUN_00663810(bool (__cdecl* filter)(void*));
+    Tile* ListBox_AddItem_8(void* object, const char* text, int index, int id);
+    Tile* ListBox_AddItem_9(void* object, const char* text, int index, int id);
+    void ListBox_SetEnabled(bool select);
+    void ListBox_Filter_4(bool (__cdecl* filter)(void*));
 };
-bool __cdecl FUN_0065d3b0(void*);
+bool __cdecl MapMenu_QuestSortFunc(void*);
 bool __cdecl FUN_0065d380(void*);
-struct InterfaceManager { void FUN_00623d70(Tile* tile, int trait, int value); };
+struct InterfaceManager { void InterfaceManager_SetCurrentFocusTarget(Tile* tile, int trait, int value); };
 extern InterfaceManager* DAT_01075b24;
 extern char DAT_01075b28;
 extern char DAT_01075cac;
@@ -24230,19 +24244,19 @@ struct MapMenu {
     int unk150, unk154, unk158, unk15c, unk160, unk164, unk168, unk16c, unk170, unk174, unk178, unk17c;
     int unk180, unk184, unk188, unk18c, unk190, unk194, unk198, unk19c, unk1a0, unk1a4, unk1a8, unk1ac;
     ListBox objectives; // 1b0
-    void FUN_00664ea0();
+    void MapMenu_UpdateQuests();
 };
 }
 
 // pdb: MapMenu::UpdateQuests | MapMenu.obj | fnv360_0822_retail, ustr, medium
-void N664ea0::MapMenu::FUN_00664ea0()
+void N664ea0::MapMenu::MapMenu_UpdateQuests()
 {
     quests.Clear();
     objectives.Clear();
     for (ObjectiveNode* n = &DAT_0107a104->objectives; n && !n->IsEmpty(); n = n->next) {
         TESQuest* quest = n->item->quest;
         if (n->item->IsDisplayed()) {
-            Tile* tile = objectives.FUN_00663620(n->item, n->item->displayText.CStr(), 0, 0);
+            Tile* tile = objectives.ListBox_AddItem_8(n->item, n->item->displayText.CStr(), 0, 0);
             tile->GetLastChild()->FUN_00bee190(0xfba, DAT_00e05b50, true);
             tile->Set(FUN_00bea9e0("_ShowEmptyMarker"), 1);
             tile->Set(FUN_00bea9e0("_enabled"), 0);
@@ -24255,7 +24269,7 @@ void N664ea0::MapMenu::FUN_00664ea0()
                 tile->FUN_00bee190(DAT_01076b94, 255.0f, true);
             }
             if (!quests.GetTileForData(quest)) {
-                Tile* questTile = quests.FUN_006647d0(quest, quest->fullName.name.CStr(), 0, 0);
+                Tile* questTile = quests.ListBox_AddItem_9(quest, quest->fullName.name.CStr(), 0, 0);
                 questTile->FUN_00bee190(0xfaa, 19.0f, true);
                 questTile->FUN_00bee190(DAT_01076b94, quest->IsCompleted() ? 128.0f : 255.0f, true);
                 if (quest == DAT_0107a104->activeQuest)
@@ -24263,19 +24277,19 @@ void N664ea0::MapMenu::FUN_00664ea0()
             }
         }
     }
-    objectives.Sort(FUN_0065d3b0);
-    quests.Sort(FUN_0065d3b0);
-    quests.FUN_0065d960(true);
+    objectives.Sort(MapMenu_QuestSortFunc);
+    quests.Sort(MapMenu_QuestSortFunc);
+    quests.ListBox_SetEnabled(true);
     TESQuest* active = DAT_0107a104->activeQuest;
     if (active) {
         Tile* activeTile = quests.GetTileForData(active);
         SetSelected(0x13, activeTile);
         if (DAT_01075b28 && !DAT_01075cac) {
-            DAT_01075b24->FUN_00623d70(activeTile, 0xfc3, 1);
+            DAT_01075b24->InterfaceManager_SetCurrentFocusTarget(activeTile, 0xfc3, 1);
             quests.Update();
         }
     } else {
-        objectives.FUN_00663810(FUN_0065d380);
+        objectives.ListBox_Filter_4(FUN_0065d380);
     }
 }
 
@@ -24284,28 +24298,28 @@ namespace n663d00 {
 struct Tile {
     char pad[0x28];
     int m28;
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, int update);
 };
 int __cdecl FUN_00bea9e0(int* key);
 extern int DAT_00e05f58;
-bool __cdecl FUN_00477b00();
+bool __cdecl Interface_Has360Controller();
 struct Entry { char pad[0x3c]; unsigned char m3c; char pad3d[0x3f]; char m7c; char m7d; };
 struct ListA {
     virtual void v0();
     virtual Tile* V4();
-    Entry* FUN_00636fb0(Tile* t);
-    void FUN_0065d960(int a);
-    void FUN_0065d9f0(int a);
+    Entry* ListBox_GetDataFor(Tile* t);
+    void ListBox_SetEnabled(int a);
+    void ListBox_SetEnabled_2(int a);
 };
 void __cdecl FUN_0065d380();
 void __cdecl FUN_0065e2e0();
 struct ListB {
-    void FUN_00663810(void (*cb)());
-    void FUN_00655800(void (*cb)(), int a, int b);
-    void FUN_0065da80(int a);
+    void ListBox_Filter_4(void (*cb)());
+    void ListBox_Traverse(void (*cb)(), int a, int b);
+    void ListBox_SetEnabled_3(int a);
 };
-struct Ctrl { void FUN_00697360(int a, float b, float c, int d); };
+struct Ctrl { void FOPipboyManager_MoveKnob(int a, float b, float c, int d); };
 struct Hud { char pad[0x174]; Ctrl* m174; };
 extern Hud* DAT_01075b24;
 extern int DAT_01076cd4;
@@ -24340,37 +24354,37 @@ struct Menu {
     ListB m1b0;
     char pad1b1[0x13];
     int m1c4;
-    void FUN_0065e350(Entry* e);
-    void FUN_00663d00(int code, Tile* t);
+    void MapMenu_LoadNote(Entry* e);
+    void MapMenu_DoEnter(int code, Tile* t);
 };
 // pdb: MapMenu::DoEnter | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu::FUN_00663d00(int code, Tile* t)
+void Menu::MapMenu_DoEnter(int code, Tile* t)
 {
     int v = 0;
     switch (code) {
     case 0x13:
         if (t) {
-            mbc = m120.FUN_00636fb0(t);
-            m1b0.FUN_00663810(FUN_0065d380);
-            v = (int)t->FUN_00becf40(0xfac);
+            mbc = m120.ListBox_GetDataFor(t);
+            m1b0.ListBox_Filter_4(FUN_0065d380);
+            v = (int)t->Tile_GetFloat(0xfac);
             int id = FUN_00bea9e0(&DAT_00e05f58);
             m5c->FUN_00bee190(id, 4.0f, 1);
             m5c->FUN_00bee190(0xfa3, 1.0f, 1);
             mc0 = 0;
-            m1b0.FUN_00655800(FUN_0065e2e0, 0, 0x7fffffff);
+            m1b0.ListBox_Traverse(FUN_0065e2e0, 0, 0x7fffffff);
             m58->FUN_00bee190(0xfaf, (float)(mc0 != 0), 1);
             m54->FUN_00bee190(0xfaf, (float)(mbc && !(mbc->m3c & 2)), 1);
         }
         break;
     case 0x14: {
-        Entry* e = m150.FUN_00636fb0(t);
+        Entry* e = m150.ListBox_GetDataFor(t);
         if (m150.V4())
-            v = (int)m150.V4()->FUN_00becf40(0xfac);
+            v = (int)m150.V4()->Tile_GetFloat(0xfac);
         else
             v = 0;
-        if (FUN_00477b00() || (e && !m80))
-            FUN_0065e350(e);
+        if (Interface_Has360Controller() || (e && !m80))
+            MapMenu_LoadNote(e);
         if (e->m7c && e->m7c != 3) {
             if (!e->m7d)
                 m84 = DAT_01090bb0;
@@ -24380,16 +24394,16 @@ void Menu::FUN_00663d00(int code, Tile* t)
     }
     case 0x15:
         if (m180.V4())
-            v = (int)m180.V4()->FUN_00becf40(0xfac);
+            v = (int)m180.V4()->Tile_GetFloat(0xfac);
         else
             v = 0;
         break;
     case 0xe:
-        m150.FUN_0065d9f0(0);
+        m150.ListBox_SetEnabled_2(0);
         break;
     case 0xf:
-        m120.FUN_0065d960(0);
-        m1b0.FUN_0065da80(1);
+        m120.ListBox_SetEnabled(0);
+        m1b0.ListBox_SetEnabled_3(1);
         break;
     case -1:
         if (t && t->m28 == m1c4)
@@ -24398,7 +24412,7 @@ void Menu::FUN_00663d00(int code, Tile* t)
     }
     if (DAT_01076cd4 != v && (code == 0x13 || code == 0x14 || code == 0x15)) {
         float f = DAT_01076cd4 < v ? DAT_0107762c : -DAT_0107762c;
-        DAT_01075b24->m174->FUN_00697360(0, f, DAT_01077690, 1);
+        DAT_01075b24->m174->FOPipboyManager_MoveKnob(0, f, DAT_01077690, 1);
         DAT_01076cd4 = v;
     }
 }
@@ -24812,8 +24826,8 @@ public:
     int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
     Ctrl* unk60;
     void* FUN_004e7c90(Blob* out, Blob* in);
-    void* FUN_0076cd20(int value);
-    void* FUN_0076ff40(int value);
+    void* PlayerCharacter_GetBiped_2(int value);
+    void* PlayerCharacter_Get3D_2(int value);
 };
 extern Player* DAT_0107a104;
 
@@ -24836,7 +24850,7 @@ public:
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34;
     FUN_00426340(Handler* handler, int value);
     virtual ~FUN_00426340();
-    void FUN_00426480();
+    void QueuedHead_Run();
     void QueuedHead_Attach(Player* player, void* value);
 };
 
@@ -24847,7 +24861,7 @@ public:
     virtual void q008(); virtual void q009(); virtual void q010();
 };
 
-class Mgr { public: void FUN_00aa4b30(int value); };
+class Mgr { public: void IOManager_LoadQueuedPriority(int value); };
 extern Mgr* DAT_0116d138;
 
 class StateObj {
@@ -24868,23 +24882,23 @@ StateObj* __cdecl Interface_GetPipboy();
 
 extern Blob DAT_00f72574;
 extern unsigned char DAT_0106e30c;
-void __cdecl FUN_0058aa00(void* value);
-inline void first_call(void* const volatile& p) { FUN_0058aa00(p); }
+void __cdecl BSFaceGenManager_ClearBodyTexturesFromPalette(void* value);
+inline void first_call(void* const volatile& p) { BSFaceGenManager_ClearBodyTexturesFromPalette(p); }
 
 class GlobalState {
 public:
     char pad0[0xd8];
     Handler* handler;
-    void FUN_0066aee0();
-    void FUN_0066bad0();
+    void RaceSexMenu_NiUpdatePlayer3D();
+    void RaceSexMenu_UpdatePlayerBody();
 };
 
 // pdb: RaceSexMenu::UpdatePlayerBody | RaceSexMenu.obj | fnv360_0822_retail, call_gap, medium
-void GlobalState::FUN_0066bad0()
+void GlobalState::RaceSexMenu_UpdatePlayerBody()
 {
     void* argument = DAT_0107a104;
     argument = ((Player*)argument)->unk1c;
-    FUN_0058aa00(argument);
+    BSFaceGenManager_ClearBodyTexturesFromPalette(argument);
     DAT_0106e30c = 1;
     DAT_0107a104->unk60->c022();
     DAT_0107a104->unk60->c281(3);
@@ -24892,32 +24906,33 @@ void GlobalState::FUN_0066bad0()
     if (!DAT_0107a104->p108(0) && !DAT_0107a104->p107(0))
     {
         FUN_00426340 scope(handler, 0);
-        scope.FUN_00426480();
+        scope.QueuedHead_Run();
         ((ScopeBase*)&scope)->q010();
-        void* value = DAT_0107a104->FUN_0076cd20(0);
+        void* value = DAT_0107a104->PlayerCharacter_GetBiped_2(0);
         scope.QueuedHead_Attach(DAT_0107a104, value);
     }
     DAT_0106e30c = 0;
-    void* state = DAT_0107a104->FUN_0076ff40(1);
+    void* state = DAT_0107a104->PlayerCharacter_Get3D_2(1);
     char* dst = **(char***)((char*)state + 0xa0);
     Blob src = DAT_00f72574;
     Blob out;
     void* result = DAT_0107a104->FUN_004e7c90(&out, &src);
     *(Blob*)(dst + 0x34) = *(Blob*)result;
-    DAT_0116d138->FUN_00aa4b30(5);
-    FUN_0066aee0();
+    DAT_0116d138->IOManager_LoadQueuedPriority(5);
+    RaceSexMenu_NiUpdatePlayer3D();
     Interface_GetPipboy()->s010();
     Interface_GetPipboy()->s009();
 }
 }
 
 // @f3 0x006735c0
+// name: medium confidence, the symbol link and a separate reading agree
 int __cdecl FUN_00403230(char* dest, unsigned int size, const char* fmt, ...);
 
 namespace f3m_006735c0 {
 
 struct Tile {
-    void FUN_00bf11a0(int property, const char* text, bool propagate);
+    void Tile_Set(int property, const char* text, bool propagate);
     void FUN_00bee190(int property, float value, bool propagate);
 };
 
@@ -24935,8 +24950,8 @@ struct MenuMember {
     virtual void v18();
     virtual void v1c();
     virtual void v20(void* arg);
-    void FUN_0062a4e0(Player* player, void* fn, int a, int b, int c, int d);
-    void FUN_00655800(void* fn, int arg, int priority);
+    void ListBox_BuildFromContainer(Player* player, void* fn, int a, int b, int c, int d);
+    void ListBox_Traverse(void* fn, int arg, int priority);
     int pad04[11];
 };
 
@@ -24960,7 +24975,7 @@ struct Self {
     Tile* tile2c;
     int unk30[27];
     int m_9c;
-    void FUN_006735c0();
+    void RepairServicesMenu_Update();
 };
 
 extern Menu* DAT_01076f68;
@@ -24972,32 +24987,32 @@ extern const char* FUN_00f64608;
 extern char DAT_00e075c8[];
 extern char DAT_00e04938[];
 
-void __cdecl FUN_00673520();
+void __cdecl RepairServicesMenu_FilterFunc();
 void __cdecl RepairServicesMenu_InitFunc();
-int __cdecl FUN_00673210();
+int __cdecl RepairServicesMenu_SortFunc();
 
 // pdb: RepairServicesMenu::Update | RepairServicesMenu.obj | fnv360_0822_retail, call_gap, low
-void Self::FUN_006735c0()
+void Self::RepairServicesMenu_Update()
 {
     if (!DAT_01076f68) return;
     char buf[0x40];
     int flag;
     DAT_01076f68->m_98 = 0;
     DAT_01076f68->v14(0x11, 0);
-    DAT_01076f68->member68.FUN_0062a4e0(DAT_0107a104, (void*)FUN_00673520, 0, 0, 1, 0);
-    DAT_01076f68->member68.FUN_00655800((void*)RepairServicesMenu_InitFunc, -1, 0x7fffffff);
-    DAT_01076f68->member68.v20((void*)FUN_00673210);
+    DAT_01076f68->member68.ListBox_BuildFromContainer(DAT_0107a104, (void*)RepairServicesMenu_FilterFunc, 0, 0, 1, 0);
+    DAT_01076f68->member68.ListBox_Traverse((void*)RepairServicesMenu_InitFunc, -1, 0x7fffffff);
+    DAT_01076f68->member68.v20((void*)RepairServicesMenu_SortFunc);
     if (DAT_0107a104->FUN_006f6480() > FUN_00f62ee0)
         FUN_00403230(buf, 0x40, DAT_00e075c8, FUN_00f635b8, FUN_00f62ee0);
     else {
         int keep = FUN_00f635b8;
         FUN_00403230(buf, 0x40, DAT_00e04938, keep, DAT_0107a104->FUN_006f6480());
     }
-    tile2c->FUN_00bf11a0(0xfc4, buf, true);
+    tile2c->Tile_Set(0xfc4, buf, true);
     FUN_00403230(buf, 0x40, DAT_00e04938, FUN_00f645e4, m_9c);
-    tile28->FUN_00bf11a0(0xfc4, buf, true);
+    tile28->Tile_Set(0xfc4, buf, true);
     FUN_00403230(buf, 0x40, FUN_00f64608, DAT_01076f68->m_98);
-    DAT_01076f68->tile60->FUN_00bf11a0(0xfc4, buf, true);
+    DAT_01076f68->tile60->Tile_Set(0xfc4, buf, true);
     if (DAT_01076f68->m_98 > 0 && DAT_01076f68->m_98 <= DAT_0107a104->FUN_006f6480())
         flag = 1;
     else
@@ -25008,17 +25023,18 @@ void Self::FUN_006735c0()
 }
 
 // @f3 0x0067e850
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Slot7SaveMenu {
 
 struct TileV;
-struct Pool { void* FUN_0086b930(unsigned n); };
+struct Pool { void* MemoryManager_Allocate(unsigned n); };
 extern Pool DAT_01090a78;
 
 struct Item {
     TileV* tile;
     int unk04;
     char unk08;
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
     static void operator delete(void*);
     Item(TileV* t, int v) : tile(t), unk04(v), unk08(0) {}
 };
@@ -25026,19 +25042,19 @@ struct Item {
 struct ListOps {
     Item* item;
     ListOps* next;
-    void FUN_00635dd0(Item* item, int index);
+    void BSSimpleList_Insert(Item* item, int index);
     void FUN_0061c430(Item** item);
 };
 
 struct TileV {
     void FUN_00bee190(int property, float value, int update);
-    int FUN_00bece90(int property);
-    void FUN_00bf11a0(int property, int value, int update);
-    float FUN_00becf40(int id);
+    int Tile_GetValue(int property);
+    void Tile_Set(int property, int value, int update);
+    float Tile_GetFloat(int id);
     TileV* Tile_GetValueQ(int id);
     void Tile_Value_ClearActions();
     void FUN_00beec50(int a, TileV* b, int c);
-    void FUN_00beaf40(int property, float value);
+    void Tile_Value_AddAction(int property, float value);
     void Tile_Value_CalculateValue(int a);
 };
 
@@ -25056,40 +25072,40 @@ struct Self {
     int unk24;
     int unk28;
     unsigned char unk2c;
-    void FUN_0067de20();
-    void FUN_0065f300(TileV* t);
-    void FUN_0067d030();
+    void ListBox_Synchronize_13();
+    void ListBox_InitTilePosition(TileV* t);
+    void ListBox_SetTotalListHeight_14();
 };
 
 extern float FUN_00db38b8;
 extern const char DAT_00e03fac[];
-MenuV* __stdcall FUN_00beab90(TileV* parent, int id, int unk);
-int __cdecl FUN_00becd70(const char* name, int len);
+MenuV* __stdcall Tile_GetMenu(TileV* parent, int id, int unk);
+int __cdecl Tile_AddUserTrait(const char* name, int len);
 
 // pdb: ListBox<BGSSaveLoadFileEntry *>::AddItem | StartMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aAssociatedData, apcItemString, apCompareFn, apcTemplateName
-Tile* List::FUN_0067e850(int value, int prop, int index, const char* name)
+Tile* List::ListBox_AddItem_10(int value, int prop, int index, const char* name)
 {
     Self* self = (Self*)this;
     TileV* parent = self->unk0c;
     if (!parent || (!self->unk18 && !name)) return 0;
-    TileV* t = FUN_00beab90(parent, name ? reinterpret_cast<int>(name) : self->unk18, 0)->Menu_RenderTemplate();
-    if (!t->FUN_00bece90(0xfaa))
+    TileV* t = Tile_GetMenu(parent, name ? reinterpret_cast<int>(name) : self->unk18, 0)->Menu_RenderTemplate();
+    if (!t->Tile_GetValue(0xfaa))
         t->FUN_00bee190(0xfaa, -1.0f, 1);
     if (prop)
-        t->FUN_00bf11a0(0xfc4, prop, 1);
+        t->Tile_Set(0xfc4, prop, 1);
     if (index) {
-        self->list.FUN_00635dd0(new Item(t, value), index);
+        self->list.BSSimpleList_Insert(new Item(t, value), index);
         if (self->unk2c & 1)
-            self->FUN_0067de20();
+            self->ListBox_Synchronize_13();
     } else {
         {
             Item* item = new Item(t, value);
             self->list.FUN_0061c430(&item);
         }
         if (self->unk2c & 1) {
-            self->FUN_0065f300(t);
-            self->FUN_0067d030();
+            self->ListBox_InitTilePosition(t);
+            self->ListBox_SetTotalListHeight_14();
         }
         int n = self->unk1c++;
         t->FUN_00bee190(0xfac, (float)n, 1);
@@ -25097,11 +25113,11 @@ Tile* List::FUN_0067e850(int value, int prop, int index, const char* name)
     int count = 0;
     for (ListOps* node = &self->list; node; node = node->next)
         if (node->item) count++;
-    if (count == 1 && self->unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)) > 0.0f) {
+    if (count == 1 && self->unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)) > 0.0f) {
         TileV* s = self->unk0c->Tile_GetValueQ(0xfb0);
         s->Tile_Value_ClearActions();
         s->FUN_00beec50(0x7d0, t, 0xfb0);
-        s->FUN_00beaf40(0x7d3, self->unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)));
+        s->Tile_Value_AddAction(0x7d3, self->unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)));
         s->Tile_Value_CalculateValue(0);
     }
     return (Tile*)t;
@@ -25119,13 +25135,13 @@ void __cdecl FUN_00c01c20(char* _First1, unsigned int _Size, const char* _First2
 void __cdecl FUN_004274f0(char* _First1, unsigned int _Size, const char* _First2, unsigned int _Count);
 
 struct Str_00668760 : std::string {
-    Str_00668760& FUN_00668760(const size_type _Off, size_type _N0,
+    Str_00668760& std_basic_string_replace(const size_type _Off, size_type _N0,
         const Str_00668760& _Right, const size_type _Roff, size_type _Count);
 };
 
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::replace | MessageMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: _Off, _N0, _Right, _Roff, _Count
-Str_00668760& Str_00668760::FUN_00668760(const size_type _Off, size_type _N0,
+Str_00668760& Str_00668760::std_basic_string_replace(const size_type _Off, size_type _N0,
     const Str_00668760& _Right, const size_type _Roff, size_type _Count)
 {
     if (_Mysize < _Off || _Right.size() < _Roff)
@@ -25177,10 +25193,11 @@ Str_00668760& Str_00668760::FUN_00668760(const size_type _Off, size_type _N0,
 }   // namespace f3m_00668760
 
 // @f3 0x0067d150
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0067d150 {
 namespace f3w1_0067d150 {
-int __cdecl FUN_00becd70(const char* name, int len);
-struct Tile { double FUN_00becf40(int id); };
+int __cdecl Tile_AddUserTrait(const char* name, int len);
+struct Tile { double Tile_GetFloat(int id); };
 struct Node { void* item; Node* next; };
 }
 
@@ -25189,19 +25206,19 @@ struct FUN_0067d150_Obj {
     f3w1_0067d150::Node list;
     f3w1_0067d150::Tile* unk0c;
 
-    int FUN_0067d150();
+    int ListBox_NumUnfiltered_12();
 };
 
 // pdb: ListBox<StartMenu::Option *>::NumUnfiltered | StartMenu.obj | fnv360_0822_retail, call_gap_sim, low
-int FUN_0067d150_Obj::FUN_0067d150()
+int FUN_0067d150_Obj::ListBox_NumUnfiltered_12()
 {
-    static int s_numFiltered = f3w1_0067d150::FUN_00becd70("_num_filtered", -1);
+    static int s_numFiltered = f3w1_0067d150::Tile_AddUserTrait("_num_filtered", -1);
     int count = 0;
     for (f3w1_0067d150::Node* node = &list; node; node = node->next) {
         if (node->item)
             ++count;
     }
-    return count - (unsigned int)unk0c->FUN_00becf40(s_numFiltered);
+    return count - (unsigned int)unk0c->Tile_GetFloat(s_numFiltered);
 }
 }   // namespace f3m_0067d150
 
@@ -25209,7 +25226,7 @@ int FUN_0067d150_Obj::FUN_0067d150()
 namespace f3m_0067ad50 {
 namespace N67AD50 {
 
-int __cdecl FUN_00becd70(const char* name, int len);
+int __cdecl Tile_AddUserTrait(const char* name, int len);
 
 struct Tile;
 
@@ -25219,7 +25236,7 @@ struct TileValue {
 };
 
 struct Tile {
-    TileValue* FUN_00bece90(unsigned int trait);
+    TileValue* Tile_GetValue(unsigned int trait);
     void FUN_00bee190(unsigned int trait, float value, bool propagate);
 };
 
@@ -25230,19 +25247,19 @@ struct ListBox {
     Tile* tile;
     Tile* selected;
 
-    void FUN_0067ad50();
+    void ListBox_UpdateHighlightBoxPos_15();
 };
 
 // pdb: ListBox<BGSSaveLoadFileEntry *>::UpdateHighlightBoxPos | StartMenu.obj | fnv360_0822_debug, call_seq, medium
-void ListBox::FUN_0067ad50()
+void ListBox::ListBox_UpdateHighlightBoxPos_15()
 {
-    static unsigned int highlightY = FUN_00becd70("_highlight_y", -1);
-    static unsigned int selectedHeight = FUN_00becd70("_selected_height", -1);
+    static unsigned int highlightY = Tile_AddUserTrait("_highlight_y", -1);
+    static unsigned int selectedHeight = Tile_AddUserTrait("_selected_height", -1);
 
     if (tile) {
         if (selected) {
-            TileValue* valY = tile->FUN_00bece90(highlightY);
-            TileValue* valH = tile->FUN_00bece90(selectedHeight);
+            TileValue* valY = tile->Tile_GetValue(highlightY);
+            TileValue* valH = tile->Tile_GetValue(selectedHeight);
             valY->FUN_00beec50(0x7d0, selected, 0xfa2);
             valY->Tile_Value_CalculateValue(0);
             valH->FUN_00beec50(0x7d0, selected, 0xfb0);
@@ -25267,8 +25284,8 @@ struct RefObj {
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 struct Tile { void FUN_00bee190(unsigned int property, float value, int update); };
-struct ModelLoader { void FUN_00429640(const char* path, int a, int b); };
-struct NodeList { void FUN_00aaab30(); };
+struct ModelLoader { void ModelLoader_ReleaseModel(const char* path, int a, int b); };
+struct NodeList { void NiTArray_RemoveAll_2(); };
 struct ShadowSceneNode {
     int unk00;
     int unk04;
@@ -25310,7 +25327,7 @@ struct ShadowSceneNode {
     int unk94;
     int unk98;
     NodeList list;
-    void FUN_00ae39b0();
+    void ShadowSceneNode_RemoveAllLights();
 };
 struct SimpleArray {
     virtual ~SimpleArray();
@@ -25348,7 +25365,7 @@ struct Terminal {
     int unk58;
     void* scene;
     ControlGroup groups[9];
-    void FUN_00bfc470();
+    void Menu_StartFadeOut();
 };
 extern ModelLoader* DAT_0106ca70;
 extern ShadowSceneNode* DAT_0116efbc;
@@ -25359,15 +25376,15 @@ Tile* __cdecl Tile_GetMenuByClass(int id);
 }
 
 // pdb: SPECIALBookMenu::Close | SPECIALBookMenu.obj | fnv360_0721_beta, caller, medium
-void FUN_00676150()
+void SPECIALBookMenu_Close()
 {
     int i;
     N676150::Tile* menu = N676150::Tile_GetMenuByClass(0x424);
     if (!menu)
         return;
-    N676150::DAT_0106ca70->FUN_00429640(N676150::DAT_00e07878, 1, 1);
-    N676150::DAT_0116efbc->list.FUN_00aaab30();
-    N676150::DAT_0116efbc->FUN_00ae39b0();
+    N676150::DAT_0106ca70->ModelLoader_ReleaseModel(N676150::DAT_00e07878, 1, 1);
+    N676150::DAT_0116efbc->list.NiTArray_RemoveAll_2();
+    N676150::DAT_0116efbc->ShadowSceneNode_RemoveAllLights();
     N676150::DAT_01077040->scene = 0;
     N676150::DAT_01077090 = 0;
     for (i = 0; i < 9; ++i)
@@ -25378,7 +25395,7 @@ void FUN_00676150()
     if (N676150::DAT_01077040)
     {
         menu->FUN_00bee190(0x1772, 1.0f, 1);
-        N676150::DAT_01077040->FUN_00bfc470();
+        N676150::DAT_01077040->Menu_StartFadeOut();
     }
 }
 
@@ -25386,9 +25403,9 @@ void FUN_00676150()
 namespace w67af30 {
 extern float DAT_00dbea4c;
 extern float DAT_00dc5c94;
-int __cdecl FUN_00becd70(const char* name, int fallback);
+int __cdecl Tile_AddUserTrait(const char* name, int fallback);
 struct Tile {
-    float FUN_00becf40(int trait);
+    float Tile_GetFloat(int trait);
     void Tile_AddFadeControl(int trait, float from, float to, float duration, int mode);
 };
 struct Menu {
@@ -25403,7 +25420,7 @@ struct Menu {
 };
 extern Menu* DAT_010770ac;
 __forceinline void FadeOut(int trait, Tile*& tile) {
-    float value = tile->FUN_00becf40(trait);
+    float value = tile->Tile_GetFloat(trait);
     if (value > 0.0f)
         tile->Tile_AddFadeControl(trait, DAT_00dc5c94, 0.0f, DAT_00dbea4c, 0);
 }
@@ -25413,8 +25430,8 @@ void __cdecl FUN_0067af30() {
     DAT_010770ac->flags |= 0x10000;
     FadeOut(0xfa9, DAT_010770ac->tile34);
     Menu* menu = DAT_010770ac;
-    int trait = FUN_00becd70("_alpha", -1);
-    float value = menu->tile28->FUN_00becf40(trait);
+    int trait = Tile_AddUserTrait("_alpha", -1);
+    float value = menu->tile28->Tile_GetFloat(trait);
     if (value > 0.0f)
         menu->tile28->Tile_AddFadeControl(trait, DAT_00dc5c94, 0.0f, DAT_00dbea4c, 0);
     FadeOut(0xfa9, DAT_010770ac->tile4c);
@@ -25422,22 +25439,23 @@ void __cdecl FUN_0067af30() {
 }
 
 // @f3 0x0066a430
+// name: inferred, medium confidence (two separate readings agree): PlayerNameEntryMenu::IsValidName
 namespace f3m_0066a430 {
-void __cdecl FUN_00bf3930(char*);
+void __cdecl ConvertSmartQuotes(char*);
 struct TexInfo {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20;};
 struct Glyph {float unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,width,unk28,unk2C,unk30,unk34;};
 struct FontData {float lineHeight;unsigned int numTextures;TexInfo textures[8];Glyph glyphs[256];};
 struct FontInfo {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C,unk30,unk34;FontData* data;};
 struct FontManager {FontInfo* fonts[8];};
 extern FontManager* DAT_011796f8;
-int __cdecl FUN_0066a430(const char* text){
+int __cdecl PlayerNameEntryMenu_IsValidName(const char* text){
  bool visible=false;
  bool invalid=false;
  if(text){
  do{
   if(!*text) break;
   char c=*text;
-  FUN_00bf3930(&c);
+  ConvertSmartQuotes(&c);
   invalid=(c=='\\'||c=='~');
   FontManager* fm=DAT_011796f8;
   if(fm->fonts[0] && fm->fonts[0]->data){
@@ -25463,7 +25481,7 @@ int __cdecl FUN_0066a430(const char* text){
 
 // @f3 0x0067f5c0
 namespace f3m_0067f5c0 {
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 template <class T> class BSSimpleArray {
 public:
@@ -25488,7 +25506,7 @@ struct BSString {
  char* pString;
  unsigned short sLen;
  unsigned short sMaxLen;
- ~BSString(){if(pString)DAT_01090a78.FUN_0086ba60(pString);pString=0;sMaxLen=0;sLen=0;}
+ ~BSString(){if(pString)DAT_01090a78.MemoryManager_Deallocate(pString);pString=0;sMaxLen=0;sLen=0;}
 };
 struct NamedEntry {BSString name;int unk08;};
 struct Entry1 {virtual ~Entry1();};
@@ -25497,7 +25515,7 @@ extern BSSimpleArray<Entry1*> DAT_00f6b3a8;
 extern BSSimpleArray<Entry2*> DAT_00f6b3b8;
 extern BSSimpleArray<NamedEntry> DAT_00f6b3c8;
 // pdb: StartMenu::DestroyMenuElements | StartMenu.obj | fnv360_0721_beta, caller, medium
-void __cdecl FUN_0067f5c0(){
+void __cdecl StartMenu_DestroyMenuElements(){
  for(unsigned int i=0;i<DAT_00f6b3a8.iSize;i++) delete DAT_00f6b3a8.pBuffer[i];
  DAT_00f6b3a8.Free();
  for(unsigned int i=0;i<DAT_00f6b3b8.iSize;i++) delete DAT_00f6b3b8.pBuffer[i];
@@ -25514,7 +25532,7 @@ struct Tile {
  int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24;
  Object* object;
  void FUN_00bee190(unsigned int property,float value,int update);
- float FUN_00bed040();
+ float Tile_GetRealY();
 };
 struct ListItem {Tile* tile;int value;};
 struct ListNode {ListItem* item;ListNode* next;};
@@ -25539,8 +25557,8 @@ struct ListBase {virtual void Select(Object* object);};
 struct ListView : ListBase, SimpleList {
  Tile* tile;
  Tile* selected;
- bool FUN_0067a880();
- bool FUN_0067c010(Object* object);
+ bool ListBox_IsEnabled_14();
+ bool ListBox_ContainsTile(Object* object);
  bool HasItem(Tile* k){SimpleList* l=this;if(!l) return false;return l->Contains(k);}
  int GetSelectedValue(){
   if(selected){
@@ -25568,27 +25586,27 @@ struct Menu {
  ListView listView2;
  int unk180,unk184,unk188,unk18C,unk190,unk194,unk198,unk19C,unk1A0,unk1A4,unk1A8,unk1AC;
  int unk1B0;
- void FUN_0067e360();
- void FUN_0067eb80(int unused,Tile* tile);
+ void StartMenu_UpdateHighlightedSaveGameInfo();
+ void StartMenu_DoEnter(int unused,Tile* tile);
 };
 // pdb: StartMenu::DoEnter | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu::FUN_0067eb80(int unused,Tile* tile){
+void Menu::StartMenu_DoEnter(int unused,Tile* tile){
  if(tile){
   Object* object=tile->object;
-  if(object && listView.FUN_0067c010(object)) listView.Select(object);
+  if(object && listView.ListBox_ContainsTile(object)) listView.Select(object);
  }
  if(listView2.HasItem(tile)){
   if(DAT_01075b28 && !DAT_01075cac){
-   FUN_0067e360();
+   StartMenu_UpdateHighlightedSaveGameInfo();
   }
   else{
    Timer* t=DAT_01075b24;
    float elapsed=(float)(int)(FUN_0061e2a0()-(FUN_0061e2a0()*0.5+t->unk34));
-   if(unk40->FUN_00bed040()<=elapsed) FUN_0067e360();
+   if(unk40->Tile_GetRealY()<=elapsed) StartMenu_UpdateHighlightedSaveGameInfo();
   }
  }
- if(listView.FUN_0067a880() && listView.GetSelectedValue()==unk1B0)
+ if(listView.ListBox_IsEnabled_14() && listView.GetSelectedValue()==unk1B0)
   unk6C->FUN_00bee190(0xfa3,1.0f,1);
 }
 }
@@ -25596,9 +25614,9 @@ void Menu::FUN_0067eb80(int unused,Tile* tile){
 // @f3 0x00663810
 namespace f3m_00663810 {
 namespace w663810 {
-int __cdecl FUN_00becd70(const char* name, int defaultValue);
+int __cdecl Tile_AddUserTrait(const char* name, int defaultValue);
 struct Obj {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, int update);
 };
 struct Item {
@@ -25624,19 +25642,19 @@ struct FUN_00663810_cls {
     int unk18;
     unsigned short count;
     float unk20;
-    void FUN_0065f300(Obj* o);
-    void FUN_0065f8d0();
-    int FUN_0065f810();
-    void FUN_0065df00();
-    void FUN_00663810(bool (__cdecl* filter)(int));
+    void ListBox_InitTilePosition(Obj* o);
+    void ListBox_SetTotalListHeight_12();
+    int ListBox_NumUnfiltered_9();
+    void ListBox_UpdateHighlightBoxPos_13();
+    void ListBox_Filter_4(bool (__cdecl* filter)(int));
 };
 
 // pdb: ListBox<BGSQuestObjective *>::Filter | MapMenu.obj | fnv360_0721_beta, call_seq, high
 // pdb params: apFilterFn
-void FUN_00663810_cls::FUN_00663810(bool (__cdecl* filter)(int))
+void FUN_00663810_cls::ListBox_Filter_4(bool (__cdecl* filter)(int))
 {
     unsigned int numFiltered = 0;
-    static int s_numFiltered = FUN_00becd70("_num_filtered", -1);
+    static int s_numFiltered = Tile_AddUserTrait("_num_filtered", -1);
     int selIndex = -1;
     unk20 = 0.0f;
     count = 0;
@@ -25644,7 +25662,7 @@ void FUN_00663810_cls::FUN_00663810(bool (__cdecl* filter)(int))
         n->item->filtered = (filter && filter(n->item->data)) ? 1 : 0;
         if (n->item->filtered) {
             if (n->item->obj == selected) {
-                selIndex = (int)n->item->obj->FUN_00becf40(0xfac);
+                selIndex = (int)n->item->obj->Tile_GetFloat(0xfac);
                 selected = 0;
             }
             n->item->obj->FUN_00bee190(0xfac, -1.0f, 1);
@@ -25654,18 +25672,18 @@ void FUN_00663810_cls::FUN_00663810(bool (__cdecl* filter)(int))
                 selected = n->item->obj;
             int index = count++;
             n->item->obj->FUN_00bee190(0xfac, (float)index, 1);
-            FUN_0065f300(n->item->obj);
+            ListBox_InitTilePosition(n->item->obj);
         }
     }
     unk0c->FUN_00bee190(s_numFiltered, (float)numFiltered, 1);
-    FUN_0065f8d0();
+    ListBox_SetTotalListHeight_12();
     if (!selected) {
         if (selIndex >= 0)
             selected = GetAt(selIndex, 0);
         if (!selected && selIndex >= 0)
-            selected = GetAt(FUN_0065f810() - 1, 0);
+            selected = GetAt(ListBox_NumUnfiltered_9() - 1, 0);
     }
-    FUN_0065df00();
+    ListBox_UpdateHighlightBoxPos_13();
 }
 }
 }   // namespace f3m_00663810
@@ -25783,7 +25801,7 @@ struct State {
 struct Data { int unk00, unk04, unk08, unk0c, unk10; int unk14, unk18, unk1c; unsigned count; };
 extern State* DAT_010770ac;
 extern float DAT_010770e8, DAT_010770cc, DAT_01067b00, DAT_0106cd4c, DAT_010771b8;
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 }
 void __cdecl FUN_0067b400(f3m_0067b400::Data* d) {
  float minv = f3m_0067b400::DAT_010770e8; float maxv = f3m_0067b400::DAT_010770cc;
@@ -25795,8 +25813,8 @@ void __cdecl FUN_0067b400(f3m_0067b400::Data* d) {
  }
  double range = maxv - minv;
  float n = (float)(d->count - 1);
- d->unk14 = (int)f3m_0067b400::FUN_0047ca30((float)((f3m_0067b400::DAT_01067b00 - minv) / range) * n, 1.0f);
- d->unk18 = (int)f3m_0067b400::FUN_0047ca30((float)((f3m_0067b400::DAT_010771b8 - minv) / range) * n, 1.0f);
+ d->unk14 = (int)f3m_0067b400::BSRoundToNearest((float)((f3m_0067b400::DAT_01067b00 - minv) / range) * n, 1.0f);
+ d->unk18 = (int)f3m_0067b400::BSRoundToNearest((float)((f3m_0067b400::DAT_010771b8 - minv) / range) * n, 1.0f);
 }
 
 // @f3 0x0067b660
@@ -25912,7 +25930,7 @@ struct State {
 struct Data { int unk00, unk04, unk08, unk0c, unk10; int unk14, unk18, unk1c; unsigned count; };
 extern State* DAT_010770ac;
 extern float DAT_010770f4, DAT_01077124, DAT_01067af8, DAT_0106cc38, DAT_01077118;
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 }
 void __cdecl FUN_0067b660(f3m_0067b660::Data* d) {
  float minv = f3m_0067b660::DAT_010770f4; float maxv = f3m_0067b660::DAT_01077124;
@@ -25924,28 +25942,28 @@ void __cdecl FUN_0067b660(f3m_0067b660::Data* d) {
  }
  double range = maxv - minv;
  float n = (float)(d->count - 1);
- d->unk14 = (int)f3m_0067b660::FUN_0047ca30((float)((f3m_0067b660::DAT_01067af8 - minv) / range) * n, 1.0f);
- d->unk18 = (int)f3m_0067b660::FUN_0047ca30((float)((f3m_0067b660::DAT_01077118 - minv) / range) * n, 1.0f);
+ d->unk14 = (int)f3m_0067b660::BSRoundToNearest((float)((f3m_0067b660::DAT_01067af8 - minv) / range) * n, 1.0f);
+ d->unk18 = (int)f3m_0067b660::BSRoundToNearest((float)((f3m_0067b660::DAT_01077118 - minv) / range) * n, 1.0f);
 }
 
 // @f3 0x006741c0
 namespace f3m_006741c0 {
 struct Tile {
- bool FUN_00becf80(int id);
- float FUN_00becf40(int id);
+ bool Tile_IsTrue(int id);
+ float Tile_GetFloat(int id);
 };
 struct Snd {
  int id; bool flag; int m8;
  Snd() : id(-1), flag(false), m8(0) {}
- bool FUN_00bd00c0();
+ bool BSSoundHandle_Play();
 };
-struct Audio { Snd FUN_00bcfcd0(const char* name, int flags, int c); };
+struct Audio { Snd BSAudio_GetSoundHandleByName(const char* name, int flags, int c); };
 struct Player { void FUN_006f6540(int id, int value); };
 typedef void (__cdecl* Callback)();
-void __cdecl FUN_00673c10();
+void __cdecl RepairServicesMenu_RepairAllFunc();
 struct Tasks {
  int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
- void FUN_00655800(Callback fn, int arg, int priority);
+ void ListBox_Traverse(Callback fn, int arg, int priority);
  int FUN_00632d70();
 };
 extern Audio* DAT_011790c8;
@@ -25958,33 +25976,33 @@ struct Menu6741 {
  f3m_006741c0::Tasks tasks;
  int unk98;
  void FUN_006731d0();
- void FUN_006735c0();
- void FUN_006739e0(int a);
- void FUN_006741c0(unsigned id, f3m_006741c0::Tile* tile);
+ void RepairServicesMenu_Update();
+ void RepairServicesMenu_RepairItem(int a);
+ void RepairServicesMenu_DoClick(unsigned id, f3m_006741c0::Tile* tile);
 };
 // pdb: RepairServicesMenu::DoClick | RepairServicesMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu6741::FUN_006741c0(unsigned id, f3m_006741c0::Tile* tile) {
+void Menu6741::RepairServicesMenu_DoClick(unsigned id, f3m_006741c0::Tile* tile) {
  using namespace f3m_006741c0;
  if (!tile && id <= 15) tile = tiles[id];
  switch (id) {
  case 14:
-  tasks.FUN_00655800(FUN_00673c10, 0, 0x7fffffff);
+  tasks.ListBox_Traverse(RepairServicesMenu_RepairAllFunc, 0, 0x7fffffff);
   f3m_006741c0::DAT_0107a104->FUN_006f6540(f3m_006741c0::DAT_01076f6c, unk98);
-  f3m_006741c0::DAT_011790c8->FUN_00bcfcd0("UIRepairWeapon", 0x121, 0).FUN_00bd00c0();
-  FUN_006735c0();
+  f3m_006741c0::DAT_011790c8->BSAudio_GetSoundHandleByName("UIRepairWeapon", 0x121, 0).BSSoundHandle_Play();
+  RepairServicesMenu_Update();
   break;
  case 15:
   FUN_006731d0();
   break;
  case 17:
-  if (tile->FUN_00becf80(f3m_006741c0::DAT_01076f54)) {
-   FUN_006739e0(tasks.FUN_00632d70());
-   f3m_006741c0::DAT_0107a104->FUN_006f6540(f3m_006741c0::DAT_01076f6c, (int)tile->FUN_00becf40(f3m_006741c0::DAT_01076f5c));
-   f3m_006741c0::DAT_011790c8->FUN_00bcfcd0("UIRepairWeapon", 0x121, 0).FUN_00bd00c0();
-   FUN_006735c0();
+  if (tile->Tile_IsTrue(f3m_006741c0::DAT_01076f54)) {
+   RepairServicesMenu_RepairItem(tasks.FUN_00632d70());
+   f3m_006741c0::DAT_0107a104->FUN_006f6540(f3m_006741c0::DAT_01076f6c, (int)tile->Tile_GetFloat(f3m_006741c0::DAT_01076f5c));
+   f3m_006741c0::DAT_011790c8->BSAudio_GetSoundHandleByName("UIRepairWeapon", 0x121, 0).BSSoundHandle_Play();
+   RepairServicesMenu_Update();
   } else {
-   f3m_006741c0::DAT_011790c8->FUN_00bcfcd0("UIVATSInsufficientAP", 0x121, 0).FUN_00bd00c0();
+   f3m_006741c0::DAT_011790c8->BSAudio_GetSoundHandleByName("UIVATSInsufficientAP", 0x121, 0).BSSoundHandle_Play();
   }
   break;
  }
@@ -26288,8 +26306,8 @@ struct Scene {
  int unk0bc;
  int unk0c0;
  Ptr unk0c4;
- void FUN_00aad3a0(int a);
- void FUN_00aad3d0();
+ void BSCullingProcess_PushCullMode(int a);
+ void BSCullingProcess_PopCullMode();
  void FUN_004691c0(RefObj* node);
 };
 struct Holder {
@@ -26386,23 +26404,23 @@ extern Holder* DAT_0107a224;
 extern Iface* DAT_01075b24;
 extern int DAT_0116efbc;
 void __cdecl FUN_00aef280(void* a, int b, Scene* c);
-void __cdecl FUN_00aef470(void* a, RefObj* b, int c);
+void __cdecl BSShaderUtil_RenderScene(void* a, RefObj* b, int c);
 }
 // pdb: SPECIALBookMenu::Draw3DElements | SPECIALBookMenu.obj | fnv360_0822_retail, objrun, medium
-void __cdecl FUN_006758c0() {
+void __cdecl SPECIALBookMenu_Draw3DElements() {
  using namespace f3m_006758c0;
  if (!f3m_006758c0::DAT_01077040 || !f3m_006758c0::DAT_01077090) return;
  Renderer* r = f3m_006758c0::DAT_0108f048;
  if ((r->unk200 == 1 || r->unk200 == 2) && r->unk208 == 1) r->FUN_188(0, 4);
  Scene* s = f3m_006758c0::DAT_0107a224->unk0b4;
- s->FUN_00aad3a0(1);
+ s->BSCullingProcess_PushCullMode(1);
  void* m = f3m_006758c0::DAT_01077090;
  Ptr node = f3m_006758c0::DAT_01075b24->unk090;
  s->FUN_004691c0(node);
  FUN_00aef280(m, f3m_006758c0::DAT_0116efbc, s);
- FUN_00aef470(m, node, 0);
+ BSShaderUtil_RenderScene(m, node, 0);
  s->unk0c4 = 0;
- s->FUN_00aad3d0();
+ s->BSCullingProcess_PopCullMode();
 }
 
 // @f3 0x00679f10
@@ -26518,7 +26536,7 @@ struct State {
 struct Data { int unk00, unk04, unk08, unk0c, unk10; int unk14, unk18, unk1c; unsigned count; };
 extern State* DAT_010770ac;
 extern float DAT_0106f7d4, DAT_0106fa10, DAT_0106fc50, DAT_0116f234, DAT_0116f238, DAT_0106fbd0, DAT_0106f970;
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 }
 void __cdecl FUN_00679f10(f3m_00679f10::Data* d) {
  float minv = f3m_00679f10::DAT_0106f7d4; float maxv = f3m_00679f10::DAT_0106fa10;
@@ -26530,8 +26548,8 @@ void __cdecl FUN_00679f10(f3m_00679f10::Data* d) {
  }
  double range = maxv - minv;
  float n = (float)(d->count - 1);
- d->unk14 = (int)f3m_00679f10::FUN_0047ca30((float)((f3m_00679f10::DAT_0106fc50 - minv) / range) * n, 1.0f);
- d->unk18 = (int)f3m_00679f10::FUN_0047ca30((float)((f3m_00679f10::DAT_0106f970 - minv) / range) * n, 1.0f);
+ d->unk14 = (int)f3m_00679f10::BSRoundToNearest((float)((f3m_00679f10::DAT_0106fc50 - minv) / range) * n, 1.0f);
+ d->unk18 = (int)f3m_00679f10::BSRoundToNearest((float)((f3m_00679f10::DAT_0106f970 - minv) / range) * n, 1.0f);
 }
 
 // @f3 0x0066c550
@@ -26541,9 +26559,9 @@ struct Link { Tile* unk00; };
 struct Tile {
  int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
  Link* unk20;
- bool FUN_00beac40();
+ bool Tile_IsVisible();
  void FUN_00bee190(int id, float value, int flag);
- void FUN_0066c1e0();
+ void RaceSexMenu_MenuOptionList_SetActive();
 };
 struct Menu {
  int unk00;
@@ -26560,18 +26578,18 @@ struct Menu {
  int unk84;
  int unk88;
  Tile* unk8c;
- int FUN_00684310();
+ int RaceSexMenu_GetActiveList();
  void FUN_00bfcac0();
- void FUN_0066b140();
+ void RaceSexMenu_UpdateScrollArrows();
 };
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Item {
  int unk00, unk04, unk08;
  ~Item();
- __forceinline void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ __forceinline void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
-struct Iface { void FUN_00623d70(Tile* tile, int id, int flag); };
+struct Iface { void InterfaceManager_SetCurrentFocusTarget(Tile* tile, int id, int flag); };
 struct Player {
  int unk000;
  int unk004;
@@ -27014,10 +27032,10 @@ extern unsigned char DAT_01076e28;
 extern unsigned char DAT_01075b28, DAT_01075cac, DAT_0107613c;
 extern Iface* DAT_01075b24;
 extern Player* DAT_0107a104;
-char __cdecl FUN_00619750();
-void __cdecl FUN_006854e0();
-int __cdecl FUN_00563cf0(int a, int b);
-void __cdecl FUN_0063d5f0(int a);
+char __cdecl Interface_GetMessageMenuResult();
+void __cdecl StatsMenu_UpdatePlayerName();
+int __cdecl TESTopic_GetTopic(int a, int b);
+void __cdecl DialogMenu_ServiceEnd(int a);
 }
 // pdb: RaceSexMenu::Close | RaceSexMenu.obj | fnv360_0822_retail, caller_sim, low
 void __cdecl FUN_0066c550() {
@@ -27025,20 +27043,20 @@ void __cdecl FUN_0066c550() {
  using f3m_0066c550::DAT_01075b24;
  using f3m_0066c550::DAT_0107a104;
  if (!DAT_01076dd4) return;
- if (f3m_0066c550::FUN_00619750() == 1) {
+ if (f3m_0066c550::Interface_GetMessageMenuResult() == 1) {
   if (!f3m_0066c550::DAT_01075b28 || f3m_0066c550::DAT_01075cac) return;
-  f3m_0066c550::Tile* tile = DAT_01076dd4->tiles[DAT_01076dd4->FUN_00684310()];
-  if (tile->unk20 && tile->unk20->unk00) { DAT_01075b24->FUN_00623d70(tile->unk20->unk00, 0xfc3, 1); return; }
-  if (DAT_01076dd4->unk8c->FUN_00beac40()) { DAT_01075b24->FUN_00623d70(DAT_01076dd4->unk8c, 0xfc3, 1); return; }
-  DAT_01076dd4->tiles[DAT_01076dd4->FUN_00684310()]->FUN_0066c1e0();
-  DAT_01076dd4->FUN_0066b140();
+  f3m_0066c550::Tile* tile = DAT_01076dd4->tiles[DAT_01076dd4->RaceSexMenu_GetActiveList()];
+  if (tile->unk20 && tile->unk20->unk00) { DAT_01075b24->InterfaceManager_SetCurrentFocusTarget(tile->unk20->unk00, 0xfc3, 1); return; }
+  if (DAT_01076dd4->unk8c->Tile_IsVisible()) { DAT_01075b24->InterfaceManager_SetCurrentFocusTarget(DAT_01076dd4->unk8c, 0xfc3, 1); return; }
+  DAT_01076dd4->tiles[DAT_01076dd4->RaceSexMenu_GetActiveList()]->RaceSexMenu_MenuOptionList_SetActive();
+  DAT_01076dd4->RaceSexMenu_UpdateScrollArrows();
   return;
  }
- f3m_0066c550::FUN_006854e0();
+ f3m_0066c550::StatsMenu_UpdatePlayerName();
  DAT_01076dd4->unk04->FUN_00bee190(0x1772, 1.0f, 1);
  DAT_01076dd4->FUN_00bfcac0();
  DAT_01076dd4 = 0;
- if (f3m_0066c550::DAT_0107613c) f3m_0066c550::FUN_0063d5f0(f3m_0066c550::FUN_00563cf0(5, 4));
+ if (f3m_0066c550::DAT_0107613c) f3m_0066c550::DialogMenu_ServiceEnd(f3m_0066c550::TESTopic_GetTopic(5, 4));
  for (int i = 0; i < 20; ++i) {
   if (f3m_0066c550::DAT_01076dd8[i]) {
    DAT_0107a104->Actor_EquipObject(f3m_0066c550::DAT_01076dd8[i]->unk08, 1, 0, 1, 0, 1);
@@ -27087,14 +27105,14 @@ struct Menu {
     int unk78, unk7C, unk80, unk84;
     unsigned short flags88;
     void FUN_00bfc570(Tile* tile, bool b);
-    void FUN_00bfd010(int a);
+    void Menu_PrepForVisibility(int a);
 };
 struct Tile {
-    Tile* FUN_00bf37b0(const char* path);
-    Menu* FUN_00beab90();
-    float FUN_00becf40(int id);
+    Tile* Tile_ReadFile(const char* path);
+    Menu* Tile_GetMenu();
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float v, bool b);
-    void FUN_00bef830(int a, float b);
+    void Tile_Poke(int a, float b);
 };
 struct Iface {
     int unk00[39];
@@ -27107,25 +27125,25 @@ Menu* __cdecl Tile_GetMenuByClass(int id);
 float __cdecl Tile_GetMaximumDepth();
 
 // pdb: RepairMenu::Create | RepairMenu.obj | fnv360_0822_retail, ustr, medium
-Tile* __cdecl FUN_00671f40()
+Tile* __cdecl RepairMenu_Create()
 {
     Iface* iface = DAT_01075b24;
     Menu* old = Tile_GetMenuByClass(0x40b);
     if (old) delete old;
-    Tile* tile = iface->unk9C->FUN_00bf37b0("Data\\Menus\\repair_menu.xml");
-    DAT_01076ee8 = tile->FUN_00beab90();
+    Tile* tile = iface->unk9C->Tile_ReadFile("Data\\Menus\\repair_menu.xml");
+    DAT_01076ee8 = tile->Tile_GetMenu();
     if (DAT_01076ee8 && DAT_01076ee8->GetID() == 0x40b) {
         DAT_01076ee8->FUN_00bfc570(tile, false);
         DAT_01076ee8->unk1C = true;
         for (int i = 0; i < 13; i++)
             if (DAT_01076ee8->unk28[i] == 0) return 0;
-        if (tile->FUN_00becf40(0xfa7) == 6006.0f || tile->FUN_00becf40(0xfa7) == 102.0)
+        if (tile->Tile_GetFloat(0xfa7) == 6006.0f || tile->Tile_GetFloat(0xfa7) == 102.0)
             tile->FUN_00bee190(0xfad, Tile_GetMaximumDepth(), true);
         DAT_01076ee8->sub5C.Init(DAT_01076ee8->unk28[1]);
         DAT_01076ee8->flags88 &= ~1;
-        DAT_01076ee8->unk28[5]->FUN_00bef830(DAT_01076ee0, 1.0f);
-        DAT_01076ee8->unk28[10]->FUN_00bef830(DAT_01076ee0, 1.0f);
-        DAT_01076ee8->FUN_00bfd010(1);
+        DAT_01076ee8->unk28[5]->Tile_Poke(DAT_01076ee0, 1.0f);
+        DAT_01076ee8->unk28[10]->Tile_Poke(DAT_01076ee0, 1.0f);
+        DAT_01076ee8->Menu_PrepForVisibility(1);
         return tile;
     }
     if (DAT_01076ee8 && DAT_01076ee8->unk04) delete DAT_01076ee8;
@@ -27135,7 +27153,7 @@ Tile* __cdecl FUN_00671f40()
 
 // @f3 0x00664140
 namespace n664140 {
-struct Item { const char* FUN_004e9a10(); };
+struct Item { const char* TESObjectREFR_GetFullName(); };
 struct List {
     Item* item;
     List* next;
@@ -27144,7 +27162,7 @@ struct List {
     ~List() { FUN_006c8220(); }
 };
 struct Selected { Item* item; };
-struct Str { void FUN_004019c0(const char* s, int n); };
+struct Str { void BSStringT_Set(const char* s, int n); };
 struct Tile {
     int unk00;
     int unk04;
@@ -27168,8 +27186,8 @@ struct Menu {
     virtual void v18();
     virtual void v1c();
     virtual void v20(Callback cb);
-    Tile* FUN_006631f0(Item* item, const char* name, int a, int b);
-    void FUN_006633e0(Callback cb);
+    Tile* ListBox_AddItem_7(Item* item, const char* name, int a, int b);
+    void ListBox_Filter_3(Callback cb);
 };
 struct Player;
 extern Player* DAT_0107a104;
@@ -27177,9 +27195,9 @@ extern const float FUN_00e05ff0, FUN_00dcb248;
 extern List DAT_01079328;
 extern Selected* DAT_010791c4;
 extern unsigned int DAT_01076b98, DAT_01076b94;
-void __cdecl FUN_004a7ec0(Player* p, List* out, int flag);
+void __cdecl BGSTalkingActivator_GetRadioStationsInRangeOfRef(Player* p, List* out, int flag);
 void FUN_0065d560();
-void FUN_0065d4a0();
+void MapMenu_RadioSortFunc();
 struct FUN_00664140_cls {
     int unk000;
     int unk004;
@@ -27284,14 +27302,14 @@ struct FUN_00664140_cls {
 void FUN_00664140_cls::FUN_00664140()
 {
     List found;
-    FUN_004a7ec0(DAT_0107a104, &found, 0);
+    BGSTalkingActivator_GetRadioStationsInRangeOfRef(DAT_0107a104, &found, 0);
     menu.v1c();
     for (List* node = &DAT_01079328; node && node->item; node = node->next) {
-        Tile* tile = menu.FUN_006631f0(node->item, node->item->FUN_004e9a10(), 0, 0);
+        Tile* tile = menu.ListBox_AddItem_7(node->item, node->item->TESObjectREFR_GetFullName(), 0, 0);
         tile->FUN_00bee190(0xfaa, FUN_00e05ff0, 1);
-        const char* name = node->item->FUN_004e9a10();
+        const char* name = node->item->TESObjectREFR_GetFullName();
         Str* s = &tile->name;
-        s->FUN_004019c0(name, 0);
+        s->BSStringT_Set(name, 0);
         tile->FUN_00bee190(DAT_01076b98, (float)(int)(DAT_010791c4 && node->item == DAT_010791c4->item), 1);
         bool has = false;
         for (List* n = &found; n; n = n->next)
@@ -27299,8 +27317,8 @@ void FUN_00664140_cls::FUN_00664140()
         float alpha = has ? 255.0f : FUN_00dcb248;
         tile->FUN_00bee190(DAT_01076b94, alpha, 1);
     }
-    menu.FUN_006633e0(FUN_0065d560);
-    menu.v20(FUN_0065d4a0);
+    menu.ListBox_Filter_3(FUN_0065d560);
+    menu.v20(MapMenu_RadioSortFunc);
     found.~List();
 }
 }
@@ -27315,7 +27333,7 @@ extern float DAT_0106f928;
 extern float DAT_0106f7a0;
 namespace f3m_00679dd0 {
 namespace n679dd0 {
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 struct List { char pad[0x14]; int index; int second; unsigned int pad1c; unsigned int count; };
 }
 using namespace n679dd0;
@@ -27334,8 +27352,8 @@ void __cdecl FUN_00679dd0(List* list)
     }
     double range = hi - lo;
     float cnt = (float)(list->count - 1);
-    list->index = (int)FUN_0047ca30((float)((float)((DAT_0106fa88 - lo) / range) * cnt), 1.0f);
-    list->second = (int)FUN_0047ca30((float)((float)((DAT_0106f7a0 - lo) / range) * cnt), 1.0f);
+    list->index = (int)BSRoundToNearest((float)((float)((DAT_0106fa88 - lo) / range) * cnt), 1.0f);
+    list->second = (int)BSRoundToNearest((float)((float)((DAT_0106f7a0 - lo) / range) * cnt), 1.0f);
 }
 }   // namespace f3m_00679dd0
 
@@ -27345,7 +27363,7 @@ extern float DAT_010758f0;
 extern float DAT_010758d8;
 extern float DAT_0107593c;
 extern float DAT_01075924;
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 struct Slider67A2 {
     int unk00, unk04, unk08, unk0c, unk10;
     int current;
@@ -27368,8 +27386,8 @@ void __cdecl FUN_0067a2b0(Slider67A2* slider) {
     } else {
         double range = hi - lo;
         float steps = (float)(slider->count - 1);
-        slider->current = (int)FUN_0047ca30((float)((DAT_0107593c - lo) / range) * steps, 1.0f);
-        slider->step = (int)FUN_0047ca30((float)((DAT_01075924 - lo) / range) * steps, 1.0f);
+        slider->current = (int)BSRoundToNearest((float)((DAT_0107593c - lo) / range) * steps, 1.0f);
+        slider->step = (int)BSRoundToNearest((float)((DAT_01075924 - lo) / range) * steps, 1.0f);
     }
 }
 }
@@ -27380,10 +27398,10 @@ extern float FUN_00dc5c94;
 extern float FUN_00dbea4c;
 namespace f3m_0067dff0 {
 
-int __cdecl FUN_00becd70(const char*, int);
+int __cdecl Tile_AddUserTrait(const char*, int);
 
 struct StartFadeTile {
-    double FUN_00becf40(int);
+    double Tile_GetFloat(int);
     void Tile_AddFadeControl(int, float, float, float, int);
 };
 
@@ -27401,18 +27419,18 @@ struct StartFadeNode {
 struct StartFadeList {
     int unk00;
     StartFadeNode node04;
-    void FUN_0067a7f0(int);
+    void ListBox_SetEnabled_4(int);
     void FUN_0067c300(int, int);
 };
 
 // pdb: StartMenu::ChooseSettings | StartMenu.obj | fnv360_0822_retail, call_gap, low
 void __cdecl FUN_0067dff0() {
     if (!::DAT_010770ac) return;
-    reinterpret_cast<StartFadeList*>((char*)::DAT_010770ac + 0xac)->FUN_0067a7f0(1);
+    reinterpret_cast<StartFadeList*>((char*)::DAT_010770ac + 0xac)->ListBox_SetEnabled_4(1);
     {
         ::StartMenu* sm = ::DAT_010770ac;
-        int alpha = FUN_00becd70("_alpha", -1);
-        if (reinterpret_cast<StartFadeTile*>(sm->unk02c)->FUN_00becf40(alpha) < FUN_00dbeb78)
+        int alpha = Tile_AddUserTrait("_alpha", -1);
+        if (reinterpret_cast<StartFadeTile*>(sm->unk02c)->Tile_GetFloat(alpha) < FUN_00dbeb78)
             reinterpret_cast<StartFadeTile*>(sm->unk02c)->Tile_AddFadeControl(alpha, 0.0f, FUN_00dc5c94, FUN_00dbea4c, 0);
     }
     if (StartFadeList* list = reinterpret_cast<StartFadeList*>((char*)::DAT_010770ac + 0xac)) {
@@ -27425,8 +27443,8 @@ void __cdecl FUN_0067dff0() {
     }
     {
         ::StartMenu* sm = ::DAT_010770ac;
-        int alpha = FUN_00becd70("_alpha", -1);
-        if (reinterpret_cast<StartFadeTile*>(sm->unk03c)->FUN_00becf40(alpha) < FUN_00dbeb78)
+        int alpha = Tile_AddUserTrait("_alpha", -1);
+        if (reinterpret_cast<StartFadeTile*>(sm->unk03c)->Tile_GetFloat(alpha) < FUN_00dbeb78)
             reinterpret_cast<StartFadeTile*>(sm->unk03c)->Tile_AddFadeControl(alpha, 0.0f, FUN_00dc5c94, FUN_00dbea4c, 0);
     }
 }
@@ -27435,8 +27453,8 @@ void __cdecl FUN_0067dff0() {
 }   // namespace f3m_0067dff0
 
 // @f3 0x0066a700
-// FUN_0066a700 (0x0066a700) — CreateQuantityMenu, __cdecl, returns the movie Tile*.
-// The quantity-menu twin of the message-menu builder FUN_00669700 in this unit:
+// QuantityMenu_Create (0x0066a700) — CreateQuantityMenu, __cdecl, returns the movie Tile*.
+// The quantity-menu twin of the message-menu builder MessageMenu_Create in this unit:
 // delete the old menu by id 0x3f8, build it from quantity_menu.xml, check its six
 // child tiles, set the amount/steps traits, then the localized labels and the
 // background alpha.  Narrow stand-in types only; same habits as q669700.
@@ -27465,16 +27483,16 @@ struct Menu {
     int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     Tile* unk28[6];                     // 0x28 .. 0x3f
     void FUN_00bfc570(Tile* tile, bool b);
-    void FUN_00bfd010(int a);
+    void Menu_PrepForVisibility(int a);
 };
 
 struct Tile {
-    Tile* FUN_00bf37b0(const char* path);
-    Menu* FUN_00beab90();
-    float FUN_00becf40(int id);
+    Tile* Tile_ReadFile(const char* path);
+    Menu* Tile_GetMenu();
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float v, bool b);
     Tile* Tile_GetChildByName(const char* name);
-    void FUN_00bf11a0(int id, const char* text, bool b);
+    void Tile_Set(int id, const char* text, bool b);
 };
 
 struct Iface {
@@ -27489,9 +27507,9 @@ struct Iface {
 struct Snd {
     int id; bool flag; int m8;
     Snd() : id(-1), flag(false), m8(0) {}
-    bool FUN_00bd00c0();
+    bool BSSoundHandle_Play();
 };
-struct Audio { Snd FUN_00bcfcd0(const char* name, int flags, int c); };
+struct Audio { Snd BSAudio_GetSoundHandleByName(const char* name, int flags, int c); };
 
 extern Iface* DAT_01075b24;
 extern Audio* DAT_011790c8;
@@ -27512,21 +27530,21 @@ inline int MinInt(int a, int b) { return a < b ? a : b; }
 
 // pdb: QuantityMenu::Create | QuantityMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiMaxAmount, afpCallback, aiStartAmount
-Tile* __cdecl FUN_0066a700(int max, void* callback, int initial)
+Tile* __cdecl QuantityMenu_Create(int max, void* callback, int initial)
 {
     Iface* iface = DAT_01075b24;
     bool flag = false;
     Menu* old = Tile_GetMenuByClass(0x3f8);
     if (old) delete old;
     if (Interface_GetTopMenuID()) flag = true;
-    Tile* tile = iface->unk9C->FUN_00bf37b0("Data\\Menus\\quantity_menu.xml");
-    DAT_01076dc4 = tile->FUN_00beab90();
+    Tile* tile = iface->unk9C->Tile_ReadFile("Data\\Menus\\quantity_menu.xml");
+    DAT_01076dc4 = tile->Tile_GetMenu();
     if (DAT_01076dc4 && DAT_01076dc4->GetID() == 0x3f8) {
         DAT_01076dc4->FUN_00bfc570(tile, false);
         for (int i = 0; i < 6; i++)
             if (DAT_01076dc4->unk28[i] == 0) return 0;
-        DAT_011790c8->FUN_00bcfcd0("UIPopUpMessageWindow", 0x121, 0).FUN_00bd00c0();
-        if (tile->FUN_00becf40(0xfa7) == 6006.0f || tile->FUN_00becf40(0xfa7) == 102.0)
+        DAT_011790c8->BSAudio_GetSoundHandleByName("UIPopUpMessageWindow", 0x121, 0).BSSoundHandle_Play();
+        if (tile->Tile_GetFloat(0xfa7) == 6006.0f || tile->Tile_GetFloat(0xfa7) == 102.0)
             tile->FUN_00bee190(0xfad, Tile_GetMaximumDepth(), true);
         int value = MinInt(initial, max);
         int bigStep = MaxInt(max / 20, 1);
@@ -27539,16 +27557,16 @@ Tile* __cdecl FUN_0066a700(int max, void* callback, int initial)
         DAT_01076dc4->unk28[0]->FUN_00bee190(0xff0, 0.0f, true);
         DAT_01076dc0 = callback;
         if (strcmp(DAT_0106cb94, "ENGLISH")) {
-            tile->Tile_GetChildByName("QM_HowManyText")->FUN_00bf11a0(0xfc4, DAT_00f64674, true);
-            DAT_01076dc4->unk28[4]->FUN_00bf11a0(0xfc4, DAT_00f62c88, true);
-            DAT_01076dc4->unk28[5]->FUN_00bf11a0(0xfc4, DAT_00f62cac, true);
+            tile->Tile_GetChildByName("QM_HowManyText")->Tile_Set(0xfc4, DAT_00f64674, true);
+            DAT_01076dc4->unk28[4]->Tile_Set(0xfc4, DAT_00f62c88, true);
+            DAT_01076dc4->unk28[5]->Tile_Set(0xfc4, DAT_00f62cac, true);
         }
         if (flag) {
             Tile* t = DAT_01076dc4->unk04;
             float f = DAT_010732dc * 255.0;
             t->Tile_GetChildByName("QM_Background")->FUN_00bee190(0xfa9, f, true);
         }
-        DAT_01076dc4->FUN_00bfd010(0);
+        DAT_01076dc4->Menu_PrepForVisibility(0);
         return tile;
     }
     if (DAT_01076dc4 && DAT_01076dc4->unk04) delete DAT_01076dc4;
@@ -27564,17 +27582,17 @@ struct Tile {
  virtual ~Tile();
  int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;
  Tile* parent;
- double FUN_00becf40(int);
+ double Tile_GetFloat(int);
  void FUN_00bee190(int,float,bool);
- void FUN_00bf1eb0(bool);
+ void Tile_UpdateTile(bool);
 };
-int __cdecl FUN_00becd70(const char*,int);
-void __cdecl FUN_0061a7c0(Tile*);
-struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
+int __cdecl Tile_AddUserTrait(const char*,int);
+void __cdecl Interface_SetCurrentFocusTarget(Tile*);
+struct Heap {void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
 struct Row {Tile* tile;int id;};
 struct Node {Node* next;Node* prev;Row* row; Row*& Value() {Row*& r=row;return r;}};
 inline Row*& Next(Node*& node) {Row*& value=node->row;node=node->next;return value;}
-struct Owner {Node* first;Node* last;int unk08,unk0c,unk10,unk14,unk18,unk1c;Row* selected;Row* FUN_00496910(Node**); Row* FUN_0066bcc0(Row**);void FUN_0066c0c0(int);};
+struct Owner {Node* first;Node* last;int unk08,unk0c,unk10,unk14,unk18,unk1c;Row* selected;Row* FUN_00496910(Node**); Row* FUN_0066bcc0(Row**);void RaceSexMenu_MenuOptionList_RemoveMenuOption(int);};
 Row* Owner::FUN_0066bcc0(Row** value) {
  Node* found=first;
  while(found && found->row!=*value) found=found->next;
@@ -27583,20 +27601,20 @@ Row* Owner::FUN_0066bcc0(Row** value) {
 }
 // pdb: RaceSexMenu::MenuOptionList::RemoveMenuOption | RaceSexMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiID
-void Owner::FUN_0066c0c0(int id) {
+void Owner::RaceSexMenu_MenuOptionList_RemoveMenuOption(int id) {
  Node* node=first;
  while(node) {
   Row* row=Next(node);
   if(row->id==id) {
-   if(selected==row) {selected=node?node->row:last->row;FUN_0061a7c0(selected->tile);}
-   delete row->tile;DAT_01090a78.FUN_0086ba60(row);FUN_0066bcc0(&row);
+   if(selected==row) {selected=node?node->row:last->row;Interface_SetCurrentFocusTarget(selected->tile);}
+   delete row->tile;DAT_01090a78.MemoryManager_Deallocate(row);FUN_0066bcc0(&row);
    while(node) {
     Row* previous=node->prev?node->prev->row:0;
     Row* current=Next(node);
     double y;
-    if(previous) y=previous->tile->FUN_00becf40(0xfb0)+previous->tile->FUN_00becf40(0xfa2);
-    else {Tile* parent=current->tile->parent;y=parent->FUN_00becf40(FUN_00becd70("_top_bound",-1));}
-    current->tile->FUN_00bee190(0xfa2,(float)y,true);current->tile->FUN_00bf1eb0(false);
+    if(previous) y=previous->tile->Tile_GetFloat(0xfb0)+previous->tile->Tile_GetFloat(0xfa2);
+    else {Tile* parent=current->tile->parent;y=parent->Tile_GetFloat(Tile_AddUserTrait("_top_bound",-1));}
+    current->tile->FUN_00bee190(0xfa2,(float)y,true);current->tile->Tile_UpdateTile(false);
    }
    return;
   }
@@ -27609,31 +27627,31 @@ void Owner::FUN_0066c0c0(int id) {
 namespace NativeListMenu006631f0 {
 struct Tile {
     void FUN_00bee190(unsigned int property, float value, int update);
-    int FUN_00bece90(unsigned int property);
-    void FUN_00bf11a0(unsigned int property, int value, int update);
-    float FUN_00becf40(int id);
+    int Tile_GetValue(unsigned int property);
+    void Tile_Set(unsigned int property, int value, int update);
+    float Tile_GetFloat(int id);
     Tile* Tile_GetValueQ(int id);
     void Tile_Value_ClearActions();
     void FUN_00beec50(int a, Tile* b, int c);
-    void FUN_00beaf40(int property, float value);
+    void Tile_Value_AddAction(int property, float value);
     void Tile_Value_CalculateValue(int a);
 };
 struct Menu { Tile* Menu_RenderTemplate(); };
-Menu* __stdcall FUN_00beab90(Tile* parent, int id, int unk);
-int __cdecl FUN_00becd70(const char* name, int len);
-struct Pool { void* FUN_0086b930(unsigned); };
+Menu* __stdcall Tile_GetMenu(Tile* parent, int id, int unk);
+int __cdecl Tile_AddUserTrait(const char* name, int len);
+struct Pool { void* MemoryManager_Allocate(unsigned); };
 extern Pool DAT_01090a78;
 struct Item {
     Tile* tile;
     int unk04;
     char unk08;
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
     static void operator delete(void*);
     Item(Tile* t, int v) : tile(t), unk04(v), unk08(0) {}
 };
 struct Node { Item* item; Node* next; };
 struct List : Node {
-    void FUN_00635dd0(Item* item, int index);
+    void BSSimpleList_Insert(Item* item, int index);
     void FUN_0061c430(Item** item);
 };
 
@@ -27649,35 +27667,35 @@ struct FUN_006631f0_cls {
     int unk24;
     int unk28;
     unsigned char unk2c;
-    void FUN_006620c0();
-    void FUN_0065f300(Tile* t);
-    void FUN_0065f6f0();
-    Tile* FUN_006631f0(int value, int prop, int index, int id);
+    void ListBox_Synchronize_10();
+    void ListBox_InitTilePosition(Tile* t);
+    void ListBox_SetTotalListHeight_11();
+    Tile* ListBox_AddItem_7(int value, int prop, int index, int id);
 };
 
 // pdb: ListBox<TESObjectREFR *>::AddItem | MapMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aAssociatedData, apcItemString, apCompareFn, apcTemplateName
-Tile* FUN_006631f0_cls::FUN_006631f0(int value, int prop, int index, int id)
+Tile* FUN_006631f0_cls::ListBox_AddItem_7(int value, int prop, int index, int id)
 {
     Tile* parent = unk0c;
     if (!parent || (!unk18 && !id)) return 0;
-    Tile* t = FUN_00beab90(parent, id ? id : unk18, 0)->Menu_RenderTemplate();
-    if (!t->FUN_00bece90(0xfaa))
+    Tile* t = Tile_GetMenu(parent, id ? id : unk18, 0)->Menu_RenderTemplate();
+    if (!t->Tile_GetValue(0xfaa))
         t->FUN_00bee190(0xfaa, -1.0f, 1);
     if (prop)
-        t->FUN_00bf11a0(0xfc4, prop, 1);
+        t->Tile_Set(0xfc4, prop, 1);
     if (index) {
-        list.FUN_00635dd0(new Item(t, value), index);
+        list.BSSimpleList_Insert(new Item(t, value), index);
         if (unk2c & 1)
-            FUN_006620c0();
+            ListBox_Synchronize_10();
     } else {
         {
             Item* item = new Item(t, value);
             list.FUN_0061c430(&item);
         }
         if (unk2c & 1) {
-            FUN_0065f300(t);
-            FUN_0065f6f0();
+            ListBox_InitTilePosition(t);
+            ListBox_SetTotalListHeight_11();
         }
         int n = unk1c++;
         t->FUN_00bee190(0xfac, (float)n, 1);
@@ -27685,11 +27703,11 @@ Tile* FUN_006631f0_cls::FUN_006631f0(int value, int prop, int index, int id)
     int count = 0;
     for (Node* n = &list; n; n = n->next)
         if (n->item) count++;
-    if (count == 1 && unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)) > 0.0f) {
+    if (count == 1 && unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)) > 0.0f) {
         Tile* s = unk0c->Tile_GetValueQ(0xfb0);
         s->Tile_Value_ClearActions();
         s->FUN_00beec50(0x7d0, t, 0xfb0);
-        s->FUN_00beaf40(0x7d3, unk0c->FUN_00becf40(FUN_00becd70("_number_of_visible_items", -1)));
+        s->Tile_Value_AddAction(0x7d3, unk0c->Tile_GetFloat(Tile_AddUserTrait("_number_of_visible_items", -1)));
         s->Tile_Value_CalculateValue(0);
     }
     return t;
@@ -27697,12 +27715,13 @@ Tile* FUN_006631f0_cls::FUN_006631f0(int value, int prop, int index, int id)
 }
 
 // @f3 0x0067db40
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0067db40 {
 namespace NativeFilter67db40 {
 namespace ListFilter {
-int __cdecl FUN_00becd70(const char* name, int defaultValue);
+int __cdecl Tile_AddUserTrait(const char* name, int defaultValue);
 struct Obj {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, int update);
 };
 struct Item {
@@ -27728,19 +27747,19 @@ struct FUN_0067db40_cls {
     int unk18;
     unsigned short count;
     float unk20;
-    void FUN_0065f300(Obj* o);
-    void FUN_0067d030();
-    int FUN_0067cdf0();
-    void FUN_0067ad50();
-    void FUN_0067db40(bool (__cdecl* filter)(int));
+    void ListBox_InitTilePosition(Obj* o);
+    void ListBox_SetTotalListHeight_14();
+    int ListBox_NumUnfiltered_11();
+    void ListBox_UpdateHighlightBoxPos_15();
+    void ListBox_Filter_5(bool (__cdecl* filter)(int));
 };
 
 // pdb: ListBox<BGSSaveLoadFileEntry *>::Filter | StartMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apFilterFn
-void FUN_0067db40_cls::FUN_0067db40(bool (__cdecl* filter)(int))
+void FUN_0067db40_cls::ListBox_Filter_5(bool (__cdecl* filter)(int))
 {
     unsigned int numFiltered = 0;
-    static int s_numFiltered = FUN_00becd70("_num_filtered", -1);
+    static int s_numFiltered = Tile_AddUserTrait("_num_filtered", -1);
     int selIndex = -1;
     unk20 = 0.0f;
     count = 0;
@@ -27748,7 +27767,7 @@ void FUN_0067db40_cls::FUN_0067db40(bool (__cdecl* filter)(int))
         n->item->filtered = (filter && filter(n->item->data)) ? 1 : 0;
         if (n->item->filtered) {
             if (n->item->obj == selected) {
-                selIndex = (int)n->item->obj->FUN_00becf40(0xfac);
+                selIndex = (int)n->item->obj->Tile_GetFloat(0xfac);
                 selected = 0;
             }
             n->item->obj->FUN_00bee190(0xfac, -1.0f, 1);
@@ -27758,18 +27777,18 @@ void FUN_0067db40_cls::FUN_0067db40(bool (__cdecl* filter)(int))
                 selected = n->item->obj;
             int index = count++;
             n->item->obj->FUN_00bee190(0xfac, (float)index, 1);
-            FUN_0065f300(n->item->obj);
+            ListBox_InitTilePosition(n->item->obj);
         }
     }
     unk0c->FUN_00bee190(s_numFiltered, (float)numFiltered, 1);
-    FUN_0067d030();
+    ListBox_SetTotalListHeight_14();
     if (!selected) {
         if (selIndex >= 0)
             selected = GetAt(selIndex, 0);
         if (!selected && selIndex >= 0)
-            selected = GetAt(FUN_0067cdf0() - 1, 0);
+            selected = GetAt(ListBox_NumUnfiltered_11() - 1, 0);
     }
-    FUN_0067ad50();
+    ListBox_UpdateHighlightBoxPos_15();
 }
 }
 }
@@ -27779,9 +27798,9 @@ void FUN_0067db40_cls::FUN_0067db40(bool (__cdecl* filter)(int))
 namespace f3m_006633e0 {
 namespace NativeFilter006633e0 {
 namespace ListFilter {
-int __cdecl FUN_00becd70(const char* name, int defaultValue);
+int __cdecl Tile_AddUserTrait(const char* name, int defaultValue);
 struct Obj {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, int update);
 };
 struct Item {
@@ -27807,19 +27826,19 @@ struct FUN_006633e0_cls {
     int unk18;
     unsigned short count;
     float unk20;
-    void FUN_0065f300(Obj* o);
-    void FUN_0065f6f0();
-    int FUN_0065f630();
-    void FUN_0065ddb0();
-    void FUN_006633e0(bool (__cdecl* filter)(int));
+    void ListBox_InitTilePosition(Obj* o);
+    void ListBox_SetTotalListHeight_11();
+    int ListBox_NumUnfiltered_8();
+    void ListBox_UpdateHighlightBoxPos_12();
+    void ListBox_Filter_3(bool (__cdecl* filter)(int));
 };
 
 // pdb: ListBox<TESObjectREFR *>::Filter | MapMenu.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apFilterFn
-void FUN_006633e0_cls::FUN_006633e0(bool (__cdecl* filter)(int))
+void FUN_006633e0_cls::ListBox_Filter_3(bool (__cdecl* filter)(int))
 {
     unsigned int numFiltered = 0;
-    static int s_numFiltered = FUN_00becd70("_num_filtered", -1);
+    static int s_numFiltered = Tile_AddUserTrait("_num_filtered", -1);
     int selIndex = -1;
     unk20 = 0.0f;
     count = 0;
@@ -27827,7 +27846,7 @@ void FUN_006633e0_cls::FUN_006633e0(bool (__cdecl* filter)(int))
         n->item->filtered = (filter && filter(n->item->data)) ? 1 : 0;
         if (n->item->filtered) {
             if (n->item->obj == selected) {
-                selIndex = (int)n->item->obj->FUN_00becf40(0xfac);
+                selIndex = (int)n->item->obj->Tile_GetFloat(0xfac);
                 selected = 0;
             }
             n->item->obj->FUN_00bee190(0xfac, -1.0f, 1);
@@ -27837,18 +27856,18 @@ void FUN_006633e0_cls::FUN_006633e0(bool (__cdecl* filter)(int))
                 selected = n->item->obj;
             int index = count++;
             n->item->obj->FUN_00bee190(0xfac, (float)index, 1);
-            FUN_0065f300(n->item->obj);
+            ListBox_InitTilePosition(n->item->obj);
         }
     }
     unk0c->FUN_00bee190(s_numFiltered, (float)numFiltered, 1);
-    FUN_0065f6f0();
+    ListBox_SetTotalListHeight_11();
     if (!selected) {
         if (selIndex >= 0)
             selected = GetAt(selIndex, 0);
         if (!selected && selIndex >= 0)
-            selected = GetAt(FUN_0065f630() - 1, 0);
+            selected = GetAt(ListBox_NumUnfiltered_8() - 1, 0);
     }
-    FUN_0065ddb0();
+    ListBox_UpdateHighlightBoxPos_12();
 }
 }
 }
@@ -27858,9 +27877,9 @@ void FUN_006633e0_cls::FUN_006633e0(bool (__cdecl* filter)(int))
 namespace f3m_00662fb0 {
 namespace NativeFilter00662fb0 {
 namespace ListFilter {
-int __cdecl FUN_00becd70(const char* name, int defaultValue);
+int __cdecl Tile_AddUserTrait(const char* name, int defaultValue);
 struct Obj {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, int update);
 };
 struct Item {
@@ -27886,19 +27905,19 @@ struct FUN_00662fb0_cls {
     int unk18;
     unsigned short count;
     float unk20;
-    void FUN_0065f300(Obj* o);
-    void FUN_0065f510();
-    int FUN_0065f450();
-    void FUN_0065dc60();
-    void FUN_00662fb0(bool (__cdecl* filter)(int));
+    void ListBox_InitTilePosition(Obj* o);
+    void ListBox_SetTotalListHeight_10();
+    int ListBox_NumUnfiltered_7();
+    void ListBox_UpdateHighlightBoxPos_11();
+    void ListBox_Filter_2(bool (__cdecl* filter)(int));
 };
 
 // pdb: ListBox<BGSNote *>::Filter | MapMenu.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apFilterFn
-void FUN_00662fb0_cls::FUN_00662fb0(bool (__cdecl* filter)(int))
+void FUN_00662fb0_cls::ListBox_Filter_2(bool (__cdecl* filter)(int))
 {
     unsigned int numFiltered = 0;
-    static int s_numFiltered = FUN_00becd70("_num_filtered", -1);
+    static int s_numFiltered = Tile_AddUserTrait("_num_filtered", -1);
     int selIndex = -1;
     unk20 = 0.0f;
     count = 0;
@@ -27906,7 +27925,7 @@ void FUN_00662fb0_cls::FUN_00662fb0(bool (__cdecl* filter)(int))
         n->item->filtered = (filter && filter(n->item->data)) ? 1 : 0;
         if (n->item->filtered) {
             if (n->item->obj == selected) {
-                selIndex = (int)n->item->obj->FUN_00becf40(0xfac);
+                selIndex = (int)n->item->obj->Tile_GetFloat(0xfac);
                 selected = 0;
             }
             n->item->obj->FUN_00bee190(0xfac, -1.0f, 1);
@@ -27916,18 +27935,18 @@ void FUN_00662fb0_cls::FUN_00662fb0(bool (__cdecl* filter)(int))
                 selected = n->item->obj;
             int index = count++;
             n->item->obj->FUN_00bee190(0xfac, (float)index, 1);
-            FUN_0065f300(n->item->obj);
+            ListBox_InitTilePosition(n->item->obj);
         }
     }
     unk0c->FUN_00bee190(s_numFiltered, (float)numFiltered, 1);
-    FUN_0065f510();
+    ListBox_SetTotalListHeight_10();
     if (!selected) {
         if (selIndex >= 0)
             selected = GetAt(selIndex, 0);
         if (!selected && selIndex >= 0)
-            selected = GetAt(FUN_0065f450() - 1, 0);
+            selected = GetAt(ListBox_NumUnfiltered_7() - 1, 0);
     }
-    FUN_0065dc60();
+    ListBox_UpdateHighlightBoxPos_11();
 }
 }
 }
@@ -27941,7 +27960,7 @@ namespace NativeMenuCleanup00661050 {
 int __cdecl FUN_00bea9e0(const char* name);
 
 
-struct g3_Heap { void FUN_0086ba60(void*); };
+struct g3_Heap { void MemoryManager_Deallocate(void*); };
 
 struct g3_Value { virtual ~g3_Value(); };
 struct g3_Data { void FUN_0047fd30(); };
@@ -27951,7 +27970,7 @@ struct g3_Node {
     g3_Node* next;
     void FUN_006c8220();
     ~g3_Node() { FUN_006c8220(); }
-    static void operator delete(void* p) { ((g3_Heap*)&::DAT_01090a78)->FUN_0086ba60(p); }
+    static void operator delete(void* p) { ((g3_Heap*)&::DAT_01090a78)->MemoryManager_Deallocate(p); }
 };
 struct g3_Tile { void FUN_00bee190(int, float, bool); };
 struct g3_Flags { unsigned short b0:1; unsigned short b1:1; unsigned short b2:1; unsigned short b3:1;
@@ -27971,13 +27990,13 @@ struct g3_Menu {
     float unk20;            
     int unk24, unk28;
     g3_FlagWord field2c;    
-    void FUN_0065f510();
-    void FUN_0065dc60();
-    void FUN_00661050();
+    void ListBox_SetTotalListHeight_10();
+    void ListBox_UpdateHighlightBoxPos_11();
+    void ListBox_RemoveAll_10();
 };
 
 // pdb: ListBox<BGSNote *>::RemoveAll | MapMenu.obj | fnv360_0822_retail, vtable, medium
-void g3_Menu::FUN_00661050()
+void g3_Menu::ListBox_RemoveAll_10()
 {
     while (this->node) {
         if (!this->node->item) break;
@@ -27987,9 +28006,9 @@ void g3_Menu::FUN_00661050()
         }
         unsigned char own = this->field2c.bits.b1; if (own) {
             g3_Data* d = this->node->item->data;
-            if (d) { d->FUN_0047fd30(); ((g3_Heap*)&::DAT_01090a78)->FUN_0086ba60(d); }
+            if (d) { d->FUN_0047fd30(); ((g3_Heap*)&::DAT_01090a78)->MemoryManager_Deallocate(d); }
         }
-        ((g3_Heap*)&::DAT_01090a78)->FUN_0086ba60(this->node->item);
+        ((g3_Heap*)&::DAT_01090a78)->MemoryManager_Deallocate(this->node->item);
         this->node->next = 0;
         delete this->node;
         this->node = next;
@@ -28000,9 +28019,9 @@ void g3_Menu::FUN_00661050()
         }
         unsigned char own = this->field2c.bits.b1; if (own) {
             g3_Data* d = this->entry->data;
-            if (d) { d->FUN_0047fd30(); ((g3_Heap*)&::DAT_01090a78)->FUN_0086ba60(d); }
+            if (d) { d->FUN_0047fd30(); ((g3_Heap*)&::DAT_01090a78)->MemoryManager_Deallocate(d); }
         }
-        ((g3_Heap*)&::DAT_01090a78)->FUN_0086ba60(this->entry);
+        ((g3_Heap*)&::DAT_01090a78)->MemoryManager_Deallocate(this->entry);
     }
     float zero = 0.0f;
     this->unk20 = zero;
@@ -28010,13 +28029,13 @@ void g3_Menu::FUN_00661050()
     this->count = 0;
     if (this->tile) {
         this->tile->FUN_00bee190(FUN_00bea9e0(::DAT_00e03f78), zero, true);
-        this->FUN_0065f510();
+        this->ListBox_SetTotalListHeight_10();
         this->unk10 = 0;
-        this->FUN_0065dc60();
+        this->ListBox_UpdateHighlightBoxPos_11();
     } else {
-        this->FUN_0065f510();
+        this->ListBox_SetTotalListHeight_10();
         this->unk10 = 0;
-        this->FUN_0065dc60();
+        this->ListBox_UpdateHighlightBoxPos_11();
     }
 }
 }
@@ -28025,11 +28044,11 @@ void g3_Menu::FUN_00661050()
 
 // @f3 0x00675c10
 namespace m675c10 {
-char* __cdecl FUN_008242a0(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 extern char* DAT_00e207a8;
 struct Name {
     char* text;
-    Name(const char* s) { if (!s) text = DAT_00e207a8; else text = FUN_008242a0(s); }
+    Name(const char* s) { if (!s) text = DAT_00e207a8; else text = NiGlobalStringTable_AddString(s); }
     ~Name() { if (text != DAT_00e207a8) InterlockedDecrement((volatile long*)(text - 8)); }
 };
 struct Child { int unk00[7]; int type; };
@@ -28101,11 +28120,11 @@ struct Tile {
     int unk00[11];
     Node* node;
     unsigned int flags30;
-    Tile* FUN_00bf37b0(const char* path);
-    Menu* FUN_00beab90();
-    float FUN_00becf40(int id);
+    Tile* Tile_ReadFile(const char* path);
+    Menu* Tile_GetMenu();
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float v, bool b);
-    void FUN_00bf11a0(int id, const char* s, bool b);
+    void Tile_Set(int id, const char* s, bool b);
 };
 struct Menu {
     virtual ~Menu();
@@ -28138,7 +28157,7 @@ struct Menu {
     Sub sub180;
     Sub sub1B0;
     void FUN_00bfc570(Tile* tile, bool b);
-    void FUN_00bfd010(int a);
+    void Menu_PrepForVisibility(int a);
 };
 struct Obj4D8 {
     void InterfaceManager_TutorialManager_ShowMessage(int a, int b, int c);
@@ -28157,30 +28176,30 @@ extern int DAT_00f63840;
 extern int DAT_00f6384c;
 extern int DAT_00f63858;
 Menu* __cdecl Tile_GetMenuByClass(int id);
-void __cdecl FUN_00bfc7e0(const char* path, Menu* menu);
+void __cdecl Menu_RemoveFromXMLArchive(const char* path, Menu* menu);
 float __cdecl Tile_GetMaximumDepth();
-void __cdecl FUN_0061d340(Tile* t, int a, int b, int c, int d, int e, int f, int g);
-int __cdecl FUN_00becd70(const char* name, int len);
-void __cdecl FUN_00660680();
+void __cdecl Interface_InitializeTabline(Tile* t, int a, int b, int c, int d, int e, int f, int g);
+int __cdecl Tile_AddUserTrait(const char* name, int len);
+void __cdecl MapMenu_ClearMapMemory();
 
 // pdb: MapMenu::Create | MapMenu.obj | fnv360_0822_retail, ustr, medium
-Tile* __cdecl FUN_006621c0()
+Tile* __cdecl MapMenu_Create()
 {
     Iface* iface = DAT_01075b24;
     Menu* old = Tile_GetMenuByClass(0x3ff);
     if (old) delete old;
-    Tile* tile = iface->unk9C->FUN_00bf37b0("Data\\Menus\\Main\\map_menu.xml");
-    DAT_01076bb8 = tile->FUN_00beab90();
-    FUN_00bfc7e0("Data\\Menus\\Main\\map_menu.xml", DAT_01076bb8);
+    Tile* tile = iface->unk9C->Tile_ReadFile("Data\\Menus\\Main\\map_menu.xml");
+    DAT_01076bb8 = tile->Tile_GetMenu();
+    Menu_RemoveFromXMLArchive("Data\\Menus\\Main\\map_menu.xml", DAT_01076bb8);
     if (DAT_01076bb8 && DAT_01076bb8->GetID() == 0x3ff) {
         DAT_01076bb8->unk1C = true;
         DAT_01076bb8->FUN_00bfc570(tile, false);
         for (int i = 0; i < 18; i++)
             if (DAT_01076bb8->unk28[i] == 0) return 0;
-        if (tile->FUN_00becf40(0xfa7) == 6006.0f || tile->FUN_00becf40(0xfa7) == 102.0)
+        if (tile->Tile_GetFloat(0xfa7) == 6006.0f || tile->Tile_GetFloat(0xfa7) == 102.0)
             tile->FUN_00bee190(0xfad, Tile_GetMaximumDepth(), true);
         DAT_01075b24->obj4D8.InterfaceManager_TutorialManager_ShowMessage(0x1a, 0x3ff, 0x200);
-        FUN_0061d340(DAT_01076bb8->unk28[17], 0x1c, DAT_00f63828, DAT_00f63834, DAT_00f63840, DAT_00f6384c, DAT_00f63858, 0);
+        Interface_InitializeTabline(DAT_01076bb8->unk28[17], 0x1c, DAT_00f63828, DAT_00f63834, DAT_00f63840, DAT_00f6384c, DAT_00f63858, 0);
         DAT_01076bb8->sub120.Init(DAT_01076bb8->unk28[7]);
         DAT_01076bb8->sub120.flags2C &= ~1;
         DAT_01076bb8->sub1B0.Init(DAT_01076bb8->unk28[15]);
@@ -28196,11 +28215,11 @@ Tile* __cdecl FUN_006621c0()
                 if (p) p->unk91 = true;
             }
         }
-        DAT_01076bb8->unk28[6]->FUN_00bf11a0(FUN_00becd70("_Title", -1), "", true);
+        DAT_01076bb8->unk28[6]->Tile_Set(Tile_AddUserTrait("_Title", -1), "", true);
         DAT_01076bb8->unk28[5]->flags30 |= 0x8000;
         DAT_01076bb8->unk28[3]->flags30 |= 0x8000;
-        FUN_00660680();
-        DAT_01076bb8->FUN_00bfd010(1);
+        MapMenu_ClearMapMemory();
+        DAT_01076bb8->Menu_PrepForVisibility(1);
         return tile;
     }
     if (DAT_01076bb8 && DAT_01076bb8->unk04) delete DAT_01076bb8;
@@ -28215,7 +28234,7 @@ namespace f3m_0067efe0 {
 namespace f3m_0067efe0 {
 struct Tile {
     void FUN_00bee190(int id, float value, bool flag);
-    void FUN_00bf11a0(int id, int value, bool flag);
+    void Tile_Set(int id, int value, bool flag);
 };
 struct Profiles {
     int FUN_00be7480();
@@ -28225,7 +28244,7 @@ struct Profiles {
 Profiles* __cdecl FUN_00be78d0();
 long __stdcall FUN_007f3758(int user, const char* name, wchar_t* buffer, unsigned int* size);
 int __cdecl FUN_00c056a5(char* dst, const wchar_t* src, unsigned int size);
-struct List { Tile* FUN_0063e040(int index, const char* text, int a, int b); };
+struct List { Tile* ListBox_AddItem_4(int index, const char* text, int a, int b); };
 struct Menu {
     char pad[0x13c];
     List list;
@@ -28236,13 +28255,13 @@ struct Menu {
 void Menu::FUN_0067efe0() {
     if (DAT_010770b5) return;
     List* list = &this->list;
-    Tile* tile = list->FUN_0063e040(-1, 0, 0, 0);
+    Tile* tile = list->ListBox_AddItem_4(-1, 0, 0, 0);
     int signedIn = FUN_00be78d0()->FUN_00be7480();
     int count = FUN_00be78d0()->count;
     tile->FUN_00bee190(unk1cc, 1.0f, true);
-    if (count && signedIn <= count) tile->FUN_00bf11a0(0xfc4, DAT_00f64848, true);
-    else if (signedIn) tile->FUN_00bf11a0(0xfc4, DAT_00f6483c, true);
-    else tile->FUN_00bf11a0(0xfc4, DAT_00f64848, true);
+    if (count && signedIn <= count) tile->Tile_Set(0xfc4, DAT_00f64848, true);
+    else if (signedIn) tile->Tile_Set(0xfc4, DAT_00f6483c, true);
+    else tile->Tile_Set(0xfc4, DAT_00f64848, true);
     for (int i = 0; i < count; i++) {
         const char* name = (const char*)FUN_00be78d0() + i * 0x20 + 0x8c;
         unsigned int size = 0;
@@ -28252,7 +28271,7 @@ void Menu::FUN_0067efe0() {
             wide[0] = 0;
             FUN_007f3758(0, name, wide, &size);
             FUN_00c056a5(narrow, wide, size);
-            list->FUN_0063e040(0, narrow, 0, 0);
+            list->ListBox_AddItem_4(0, narrow, 0, 0);
         }
         DAT_010770b5 = true;
     }
@@ -28267,21 +28286,21 @@ extern int DAT_01076b98;
 extern float FUN_00db38b8;
 
 struct RefTile {
-    float FUN_00becf40();
+    float Tile_GetFloat();
     void FUN_00bee190(unsigned int id, float value, bool propagate);
 };
 
 struct Tile { void FUN_00bee190(unsigned int id, float value, bool propagate); };
 
-struct Sub120 { int unk00; void FUN_0065d960(int); };
+struct Sub120 { int unk00; void ListBox_SetEnabled(int); };
 struct Sub150 {
     int unk00;
-    void FUN_0065d9f0(int);
+    void ListBox_SetEnabled_2(int);
     void FUN_00632250();
-    void FUN_006611f0(int);
-    RefTile* FUN_0067c040(void** p);
+    void ListBox_RestoreListState_4(int);
+    RefTile* ListBox_GetTileFor(void** p);
 };
-struct Sub1b0 { int unk00; void FUN_0065da80(int); };
+struct Sub1b0 { int unk00; void ListBox_SetEnabled_3(int); };
 
 struct Sub180 {
     virtual void u0();
@@ -28318,18 +28337,18 @@ struct Self {
     char pad184[0x2c];
     Sub1b0 unk1b0;
 
-    char FUN_0065d7d0();
-    char Begin1c() { unk74 = unk30; return FUN_0065d7d0(); }
-    void FUN_006655a0();
-    void FUN_00665160();
-    void FUN_00664ea0();
-    void FUN_00664000();
-    void FUN_0065e350(void* object);
+    char MapMenu_ShouldRenderLocalMap();
+    char Begin1c() { unk74 = unk30; return MapMenu_ShouldRenderLocalMap(); }
+    void MapMenu_UpdateLocalMap();
+    void MapMenu_UpdateWorldMap();
+    void MapMenu_UpdateQuests();
+    void MapMenu_UpdateNotes();
+    void MapMenu_LoadNote(void* object);
     void FUN_00664140();
     void MapMenu_UpdateCurrentPage();
 };
 
-struct Notifier { void FUN_00623d70(void* p, unsigned int id, int flag); };
+struct Notifier { void InterfaceManager_SetCurrentFocusTarget(void* p, unsigned int id, int flag); };
 extern Self* DAT_01076bb8;
 extern Notifier* DAT_01075b24;
 
@@ -28340,44 +28359,44 @@ namespace f3m_00667220 {
 // pdb: MapMenu::UpdateCurrentPage | MapMenu.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 void Self::MapMenu_UpdateCurrentPage()
 {
-    this->unk150.FUN_0065d9f0(0);
-    this->unk120.FUN_0065d960(0);
-    this->unk1b0.FUN_0065da80(0);
+    this->unk150.ListBox_SetEnabled_2(0);
+    this->unk120.ListBox_SetEnabled(0);
+    this->unk1b0.ListBox_SetEnabled_3(0);
     DAT_01076bb8->unk54->FUN_00bee190(0xfaf, 1.0f, 1);
     switch (DAT_01076bb8->unk70) {
     case 0x1c:
         if (!DAT_01076bb8->Begin1c())
-            DAT_01076bb8->FUN_006655a0();
+            DAT_01076bb8->MapMenu_UpdateLocalMap();
         break;
     case 0x1d:
         DAT_01076bb8->unk74 = DAT_01076bb8->unk38;
-        DAT_01076bb8->FUN_00665160();
+        DAT_01076bb8->MapMenu_UpdateWorldMap();
         break;
     case 0x1e:
-        DAT_01076bb8->FUN_00664ea0();
+        DAT_01076bb8->MapMenu_UpdateQuests();
         break;
     case 0x1f: {
         DAT_01076bb8->unk150.FUN_00632250();
-        DAT_01076bb8->FUN_00664000();
+        DAT_01076bb8->MapMenu_UpdateNotes();
         void* p = this->unk80;
         if (p) {
-            RefTile* t = this->unk150.FUN_0067c040(&this->unk80);
-            this->FUN_0065e350(p);
+            RefTile* t = this->unk150.ListBox_GetTileFor(&this->unk80);
+            this->MapMenu_LoadNote(p);
             if (t)
                 t->FUN_00bee190(DAT_01076b98, 1.0f, 1);
         }
-        DAT_01076bb8->unk150.FUN_006611f0(1);
+        DAT_01076bb8->unk150.ListBox_RestoreListState_4(1);
         break;
     }
     case 0x20: {
         float v;
         if (this->unk180.u1())
-            v = ((Sub180Arg*)&this->unk180)->u1(0xfac)->FUN_00becf40();
+            v = ((Sub180Arg*)&this->unk180)->u1(0xfac)->Tile_GetFloat();
         else
             v = FUN_00db38b8;
         DAT_01076bb8->FUN_00664140();
         if (unsigned int r = this->unk180.u5((unsigned int)v, 0))
-            DAT_01075b24->FUN_00623d70((void*)r, 0xfc3, 1);
+            DAT_01075b24->InterfaceManager_SetCurrentFocusTarget((void*)r, 0xfc3, 1);
         this->unk180.u4();
         break;
     }
@@ -30135,7 +30154,7 @@ void Owner::FUN_0067be30() {
 // @f3 0x0067f6e0
 namespace m67f6e0 {
 struct Item { int unk00; int unk04; };
-struct Heap { void* FUN_0086b930(unsigned); };
+struct Heap { void* MemoryManager_Allocate(unsigned); };
 extern Heap DAT_01090a78;
 extern Item* DAT_01073430[];
 extern Item* DAT_01073954[];
@@ -30143,11 +30162,11 @@ extern char DAT_01075b28;
 extern char DAT_01075cac;
 extern char DAT_00e0820c;
 void __cdecl FUN_0067b070();
-void __cdecl FUN_0067d410();
+void __cdecl StartMenu_SetActionForDevice();
 char __cdecl FUN_006795e0(int type);
 extern void* Entry_vt_67f6e0[];
 
-struct Sub20 { void FUN_004019c0(int a, int b); };
+struct Sub20 { void BSStringT_Set(int a, int b); };
 struct Ret {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     Sub20 unk20;
@@ -30157,7 +30176,7 @@ struct Entry {
     int unk04;
     void (__cdecl *unk08)();
     int unk0c;
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
     Entry(int a, int i) {
         vt = Entry_vt_67f6e0;
         unk04 = a;
@@ -30174,12 +30193,12 @@ struct Sub10c {
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    void FUN_0067a7f0(char a);
-    Ret* FUN_0067f1b0(Entry* e, int a, int b, void* c);
-    void FUN_00655800(void (__cdecl *fn)(), int a, int b);
+    void ListBox_SetEnabled_4(char a);
+    Ret* ListBox_AddItem_11(Entry* e, int a, int b, void* c);
+    void ListBox_Traverse(void (__cdecl *fn)(), int a, int b);
 };
 struct Tile {
-    void FUN_00bf11a0(int a, int b, int c);
+    void Tile_Set(int a, int b, int c);
     void FUN_00bee190(int a, float b, int c);
 };
 struct Menu {
@@ -30189,14 +30208,14 @@ struct Menu {
     Sub10c unk10c;
     int unk110[0x2d];
     int unk1c4;
-    void FUN_0067f6e0();
+    void StartMenu_PopulateControlsListBox();
 };
 // pdb: StartMenu::PopulateControlsListBox | StartMenu.obj | fnv360_0822_retail, ustr_rel, medium
-void Menu::FUN_0067f6e0()
+void Menu::StartMenu_PopulateControlsListBox()
 {
     Sub10c* s = &unk10c;
     s->v7();
-    s->FUN_0067a7f0(1);
+    s->ListBox_SetEnabled_4(1);
     for (int i = 0; i < 0x1c; i++) {
         if (unk1c4 == 3) {
             if (i == 0xe) goto body;
@@ -30217,35 +30236,35 @@ void Menu::FUN_0067f6e0()
 body:
         {
             Entry* e = new Entry(DAT_01073430[i] ? DAT_01073430[i]->unk04 : 0, i);
-            Ret* r = s->FUN_0067f1b0(e, e->unk04, 0, &DAT_00e0820c);
+            Ret* r = s->ListBox_AddItem_11(e, e->unk04, 0, &DAT_00e0820c);
             Item* it = DAT_01073430[i];
-            r->unk20.FUN_004019c0(it ? it->unk04 : 0, 0);
+            r->unk20.BSStringT_Set(it ? it->unk04 : 0, 0);
         }
 skip: ;
     }
-    s->FUN_00655800(FUN_0067d410, 0, 0x7fffffff);
+    s->ListBox_Traverse(StartMenu_SetActionForDevice, 0, 0x7fffffff);
     if (!DAT_01075b28 || DAT_01075cac) {
         Item* it = DAT_01073954[unk1c4];
-        unk68->FUN_00bf11a0(0xfc4, it ? it->unk04 : 0, 1);
+        unk68->Tile_Set(0xfc4, it ? it->unk04 : 0, 1);
         unk68->FUN_00bee190(0xfa3, 1.0f, 1);
     }
 }
 }
 
 // @f3 0x0066d6c0
-// Proposed name (inferred, medium confidence): RaceSexMenu::UpdateFaceSliderValues
+// name: inferred, medium confidence: RaceSexMenu::UpdateFaceSliderValues
 namespace task3016 {
 struct RecalcObject {
- double FUN_00becf40(int attribute);
+ double Tile_GetFloat(int attribute);
 };
 struct RecalcEntry {
  RecalcObject* source;
  int kind;
  int parameter;
- void FUN_0066b4c0(int amount);
+ void RaceSexMenu_MenuOption_SetValue(int amount);
  int GetKind(){return kind;}
  int GetParameter(){return parameter;}
- void Bounds(int& low,int& high){if(source){low=(int)source->FUN_00becf40(0x1006);high=(int)source->FUN_00becf40(0x1007);}}
+ void Bounds(int& low,int& high){if(source){low=(int)source->Tile_GetFloat(0x1006);high=(int)source->Tile_GetFloat(0x1007);}}
 };
 struct RecalcChain {
  RecalcChain* next;
@@ -30327,8 +30346,8 @@ struct RecalcProcess {
  void* FUN_00554cb0();
 };
 struct Morph {int a,b,c,d,e,f;void FUN_004320f0();void FUN_0042f0d0();Morph(){FUN_004320f0();}~Morph(){FUN_0042f0d0();}};
-void __cdecl FUN_0058e230(char*,void*,void*,int,float);
-double __cdecl FUN_0058f320(void*,int,int,int);
+void __cdecl BSFaceGenManager_MergeFaceGenCoord(char*,void*,void*,int,float);
+double __cdecl BSFaceGenManager_GetFaceCoordValue(void*,int,int,int);
 extern double DAT_00dc2d10;
 struct RecalcOwner {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;
@@ -30336,9 +30355,9 @@ struct RecalcOwner {
  RecalcEntry* current;
  int unkc8,unkcc,unkd0,unkd4;
  RecalcProcess* process;
- bool FUN_0066d6c0(int first,int last,int option);
+ bool RaceSexMenu_UpdateFaceSliderValues(int first,int last,int option);
 };
-bool RecalcOwner::FUN_0066d6c0(int first,int last,int option)
+bool RecalcOwner::RaceSexMenu_UpdateFaceSliderValues(int first,int last,int option)
 {
  bool changed=false;
  if(first<last) {
@@ -30354,13 +30373,13 @@ bool RecalcOwner::FUN_0066d6c0(int first,int last,int option)
      char* values=process->values110;
      if(!process->FUN_0054a930()) values+=0x458;
      else values+=0x3f8;
-     FUN_0058e230(values,process->FUN_00554cb0(),temp,0,0.0f);
-     int computed=(int)(FUN_0058f320(&temp,option,0,entry->GetParameter())*DAT_00dc2d10);
+     BSFaceGenManager_MergeFaceGenCoord(values,process->FUN_00554cb0(),temp,0,0.0f);
+     int computed=(int)(BSFaceGenManager_GetFaceCoordValue(&temp,option,0,entry->GetParameter())*DAT_00dc2d10);
      int low; int high;
      entry->Bounds(low,high);
-     if(computed<low){ entry->FUN_0066b4c0(low); changed=true; }
-     else if(computed>high){ entry->FUN_0066b4c0(high); changed=true; }
-     else if(entry!=current) entry->FUN_0066b4c0(computed);
+     if(computed<low){ entry->RaceSexMenu_MenuOption_SetValue(low); changed=true; }
+     else if(computed>high){ entry->RaceSexMenu_MenuOption_SetValue(high); changed=true; }
+     else if(entry!=current) entry->RaceSexMenu_MenuOption_SetValue(computed);
     }
    }
    ++cursor;
@@ -30390,21 +30409,21 @@ struct SlTile {
     void* unk20;
     void* unk24;
     SlSub* m_pkSub;
-    float FUN_00becf40(int id);
-    void FUN_00bed970(int id);
+    float Tile_GetFloat(int id);
+    void Tile_PlayTileSound(int id);
 };
 
 struct SlSub {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
     int  Tile_GetString(int id);
 };
 
 struct SlOption {
     SlTile* m_pkTile;
     int unk04;
-    unsigned FUN_0066aff0();
+    unsigned RaceSexMenu_MenuOption_GetIncrement();
     int FUN_0066af90();
-    bool FUN_0066b4c0(int iValue);
+    bool RaceSexMenu_MenuOption_SetValue(int iValue);
 };
 
 int FUN_00c022bd(int a, int b);
@@ -30472,14 +30491,14 @@ public:
     void* unkE4;
     void* unkE8;
     unsigned m_uiFlags;
-    void FUN_0066fce0();
+    void RaceSexMenu_SliderRelease();
     void FUN_00670a30();
 };
 
 void SlMenu::FUN_00670a30()
 {
     if (!m_pkTile || !m_pkOption) return;
-    int id = (int)m_pkTile->FUN_00becf40(0xfaa);
+    int id = (int)m_pkTile->Tile_GetFloat(0xfaa);
     if (m_pkOption->unk04 == 0x1c) {
         if (id == 0x64 || id == 0x68) {
             if (SlEq(m_pkTile->m_pkSub->Tile_GetString(0x1009), FUN_00f64170))
@@ -30490,31 +30509,31 @@ void SlMenu::FUN_00670a30()
     int v;
     if (id == 0x64) {
         SlOption* o = m_pkOption;
-        v = (int)o->m_pkTile->FUN_00becf40(0x1005);
-        v -= m_pkOption->FUN_0066aff0();
-        changed = m_pkOption->FUN_0066b4c0(v);
+        v = (int)o->m_pkTile->Tile_GetFloat(0x1005);
+        v -= m_pkOption->RaceSexMenu_MenuOption_GetIncrement();
+        changed = m_pkOption->RaceSexMenu_MenuOption_SetValue(v);
     } else if (id == 0x68) {
         SlOption* o = m_pkOption;
-        v = (int)o->m_pkTile->FUN_00becf40(0x1005);
-        changed = m_pkOption->FUN_0066b4c0(m_pkOption->FUN_0066aff0() + v);
+        v = (int)o->m_pkTile->Tile_GetFloat(0x1005);
+        changed = m_pkOption->RaceSexMenu_MenuOption_SetValue(m_pkOption->RaceSexMenu_MenuOption_GetIncrement() + v);
     } else if (id == 0x66) {
         SlTile* t = m_pkTile;
         SlSub* sb = t->m_pkSub;
-        v = (int)sb->FUN_00becf40(0x1008);
+        v = (int)sb->Tile_GetFloat(0x1008);
         v = m_pkOption->FUN_0066af90() - v;
-        changed = m_pkOption->FUN_0066b4c0(v);
+        changed = m_pkOption->RaceSexMenu_MenuOption_SetValue(v);
     } else if (id == 0x67) {
         SlTile* t = m_pkTile;
-        v = (int)t->m_pkSub->FUN_00becf40(0x1008);
+        v = (int)t->m_pkSub->Tile_GetFloat(0x1008);
         v = v + m_pkOption->FUN_0066af90();
-        changed = m_pkOption->FUN_0066b4c0(v);
+        changed = m_pkOption->RaceSexMenu_MenuOption_SetValue(v);
     } else if (id == 0x69) {
         changed = (m_uiFlags >> 2) & 1;
     } else goto cleanup;
     if (changed) {
 commit:
-        FUN_0066fce0();
-        m_pkTile->FUN_00bed970(0xfcb);
+        RaceSexMenu_SliderRelease();
+        m_pkTile->Tile_PlayTileSound(0xfcb);
     }
 cleanup:
     m_uiFlags &= ~4u;
@@ -30526,19 +30545,19 @@ cleanup:
 // @f3 0x00665160
 namespace z665160 { struct MapData { unsigned width,height; short minX,maxY,maxX,minY; }; struct Node; }
 class TESForm { public: virtual void V00(); };
-class TESWorldSpace: public TESForm { public: z665160::MapData* FUN_00501210(); TESWorldSpace* FUN_00501200(); z665160::Node* FUN_00502110(int); };
+class TESWorldSpace: public TESForm { public: z665160::MapData* TESWorldSpace_GetWorldMapData(); TESWorldSpace* FUN_00501200(); z665160::Node* TESWorldSpace_BuildMapMarkerList(int); };
 namespace z665160 {
 typedef f3m_006642b0::NiPoint3Q P;
-struct Object {bool FUN_00422810();const char* FUN_004018e0();bool FUN_00422840();unsigned FUN_00422880();};
+struct Object {bool MapMarkerData_GetVisible();const char* FUN_004018e0();bool MapMarkerData_GetTravelLoc();unsigned FUN_00422880();};
 struct Ref: f3m_006642b0::QRef {TESWorldSpace* FUN_004e8880();Object* TESObjectREFR_GetMapMarkerData();unsigned char Hidden(){return ((unsigned)unk08>>11)&1;}};
 struct Tile {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
- struct Text {void FUN_004019c0(const char*,int);__forceinline Text& operator=(const char* s){FUN_004019c0(s,0);return *this;}} text;
- void FUN_00bee190(unsigned,float,int);void FUN_00bf11a0(unsigned,const char*,int);void FUN_00617a60(unsigned,int);int FUN_00bed3c0(int);
+ struct Text {void BSStringT_Set(const char*,int);__forceinline Text& operator=(const char* s){BSStringT_Set(s,0);return *this;}} text;
+ void FUN_00bee190(unsigned,float,int);void Tile_Set(unsigned,const char*,int);void FUN_00617a60(unsigned,int);int Tile_GetChildByID(int);
 };
 struct Manager {Tile* Menu_RenderTemplate(Tile*,const char*,int);};
-struct Heap {void FUN_0086ba60(void*);void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;
-struct Node {Ref* item;Node* next;void FUN_006c8220();~Node(){FUN_006c8220();}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Heap {void MemoryManager_Deallocate(void*);void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;
+struct Node {Ref* item;Node* next;void FUN_006c8220();~Node(){FUN_006c8220();}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct ListCell {Ref* item;ListCell* next;};
 struct RefList {
  Ref* item;ListCell* next;
@@ -30547,7 +30566,7 @@ struct RefList {
   RefList* last=this;
   while(last->next) last=(RefList*)last->next;
   if(last->item) {
-   ListCell* cell=(ListCell*)DAT_01090a78.FUN_0086b930(8);
+   ListCell* cell=(ListCell*)DAT_01090a78.MemoryManager_Allocate(8);
    if(cell){cell->item=value;cell->next=0;}
    last->next=cell;
   } else last->item=value;
@@ -30557,7 +30576,7 @@ struct Defaults {int unk00,unk04,unk08;TESWorldSpace* world;};extern Defaults* D
 extern bool DAT_01076bbc;extern Manager* DAT_01076bb8;extern unsigned DAT_01076ba0,DAT_01076b9c;
 extern const char DAT_00e06b70[],DAT_00e068b4[],DAT_00e06b3c[],DAT_00e06b2c[];
 extern const char* DAT_00f6b13c[];extern float DAT_00e068d8;
-TESForm* __cdecl TESForm_GetFormByNumericID(unsigned);const char* __cdecl FUN_00501cf0();unsigned __cdecl FUN_00becd70(const char*,int);
+TESForm* __cdecl TESForm_GetFormByNumericID(unsigned);const char* __cdecl TESWorldSpace_GetWorldMapTextureName();unsigned __cdecl Tile_AddUserTrait(const char*,int);
 struct Pair {float x,y;Pair(float a,float b):x(a),y(b){}};
 struct Owner {
  int unk0;
@@ -30625,34 +30644,34 @@ struct Owner {
  int unk104;
  int unk108;
  int unk10c;
- void FUN_00665160();void FUN_0065ebf0(int,float);P FUN_0065d600(P,TESWorldSpace*);void MapMenu_AddMapIcons();
+ void MapMenu_UpdateWorldMap();void MapMenu_ZoomMap(int,float);P MapMenu_WorldToMapCoord(P,TESWorldSpace*);void MapMenu_AddMapIcons();
 };
 // pdb: MapMenu::UpdateWorldMap | MapMenu.obj | fnv360_0822_retail, ustr, medium
-void Owner::FUN_00665160() {
- MapData* data=world?world->FUN_00501210():0;
+void Owner::MapMenu_UpdateWorldMap() {
+ MapData* data=world?world->TESWorldSpace_GetWorldMapData():0;
  if(!world || !data || !data->width || !data->height) {
   world=dynamic_cast<TESWorldSpace*>(TESForm_GetFormByNumericID(0x3c));
-  data=world?world->FUN_00501210():0;
+  data=world?world->TESWorldSpace_GetWorldMapData():0;
   changed=true;
  }
  if(!world || !data || !data->width || !data->height) {
   world=DAT_0106cdcc->world;
-  data=world?world->FUN_00501210():0;
+  data=world?world->TESWorldSpace_GetWorldMapData():0;
   changed=true;
  }
  previous=world;unk10c=0;
  if(!world || !data) return;
  if(DAT_01076bbc || changed) {
-  tile->FUN_00bf11a0(0xfcc,FUN_00501cf0(),1);
+  tile->Tile_Set(0xfcc,TESWorldSpace_GetWorldMapTextureName(),1);
   tile->FUN_00bee190(0xfcd,float(data->width),1);
   tile->FUN_00bee190(0xfce,float(data->height),1);
   DAT_01076bbc=false;changed=false;
  }
- FUN_0065ebf0(1,1.0f);
+ MapMenu_ZoomMap(1,1.0f);
  lower=Pair(float(data->minX<<12),float((data->maxY+1)<<12));
  upper=Pair(float((data->maxX+1)<<12),float(data->minY<<12));
- if(!tile->FUN_00bed3c0(0x16)) {
-  Node* head=world->FUN_00502110(0);
+ if(!tile->Tile_GetChildByID(0x16)) {
+  Node* head=world->TESWorldSpace_BuildMapMarkerList(0);
   int markerIndex=0;
   for(Node* cursor=head;cursor;cursor=cursor->next) {
    Ref* reference=cursor->item;
@@ -30662,19 +30681,19 @@ void Owner::FUN_00665160() {
    P position=*rawPosition;
    TESWorldSpace* root=reference->FUN_004e8880();
    while(root && root->FUN_00501200()) root=root->FUN_00501200();
-   if(!reference->TESObjectREFR_GetMapMarkerData()->FUN_00422810() || reference->Hidden() || root!=world) continue;
+   if(!reference->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetVisible() || reference->Hidden() || root!=world) continue;
    Tile* marker=DAT_01076bb8->Menu_RenderTemplate(tile,DAT_00e06b70,0);
    if(!marker) continue;
-   P projected=FUN_0065d600(position,reference->FUN_004e8880());
+   P projected=MapMenu_WorldToMapCoord(position,reference->FUN_004e8880());
    marker->text=reference->TESObjectREFR_GetMapMarkerData()->FUN_004018e0();
    marker->FUN_00bee190(0xfaa,DAT_00e068d8,1);
    marker->FUN_00bee190(DAT_01076ba0,projected.x,1);
    marker->FUN_00bee190(DAT_01076b9c,projected.y,1);
-   marker->FUN_00bf11a0(FUN_00becd70(DAT_00e068b4,-1),reference->TESObjectREFR_GetMapMarkerData()->FUN_004018e0(),1);
-   if(reference->TESObjectREFR_GetMapMarkerData()->FUN_00422840()) marker->FUN_00bf11a0(0xfcc,DAT_00f6b13c[reference->TESObjectREFR_GetMapMarkerData()->FUN_00422880()],1);
-   else {marker->FUN_00bf11a0(0xfcc,DAT_00e06b3c,1);
+   marker->Tile_Set(Tile_AddUserTrait(DAT_00e068b4,-1),reference->TESObjectREFR_GetMapMarkerData()->FUN_004018e0(),1);
+   if(reference->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetTravelLoc()) marker->Tile_Set(0xfcc,DAT_00f6b13c[reference->TESObjectREFR_GetMapMarkerData()->FUN_00422880()],1);
+   else {marker->Tile_Set(0xfcc,DAT_00e06b3c,1);
    marker->FUN_00bee190(0x1004,0.0f,1);}
-   marker->FUN_00617a60(FUN_00becd70(DAT_00e06b2c,-1),markerIndex);
+   marker->FUN_00617a60(Tile_AddUserTrait(DAT_00e06b2c,-1),markerIndex);
    list.AddTail(entry);
    ++markerIndex;
   }
@@ -30691,8 +30710,8 @@ namespace f3m_00670830 {
 namespace native2120 {
 struct Tile2120
 {
-    float FUN_00becf40(int aiID);
-    Tile2120* FUN_00bed3c0(int aiID);
+    float Tile_GetFloat(int aiID);
+    Tile2120* Tile_GetChildByID(int aiID);
     int unk00;
     int unk04;
     int unk08;
@@ -30708,8 +30727,8 @@ struct Tile2120
 struct Option2120
 {
     Tile2120* tile;
-    void FUN_0066afb0(int& aiLow,int& aiHigh){if(tile){aiLow=(int)tile->FUN_00becf40(0x1006);aiHigh=(int)tile->FUN_00becf40(0x1007);}}
-    bool FUN_0066b4c0(int aiValue);
+    void FUN_0066afb0(int& aiLow,int& aiHigh){if(tile){aiLow=(int)tile->Tile_GetFloat(0x1006);aiHigh=(int)tile->Tile_GetFloat(0x1007);}}
+    bool RaceSexMenu_MenuOption_SetValue(int aiValue);
 };
 struct List2120
 {
@@ -31024,8 +31043,8 @@ int unk4c4;
 int unk4c8;
 int unk4cc;
 float scale;float Clock(){return (float)(rawTime*1280.0/DAT_00f4cc4c*scale);}};extern IM7* DAT_01075b24;inline IM7* GetInterfaceMgr7(){return DAT_01075b24;}
-int FUN_00684310();
-float __cdecl FUN_0047ca30(float a, float b);
+int RaceSexMenu_GetActiveList();
+float __cdecl BSRoundToNearest(float a, float b);
 
 struct Menu2120
 {
@@ -31075,9 +31094,9 @@ struct Menu2120
     int iBase;
     Tile2120* pActiveTile;
     Option2120* pActiveOption;
-    int GetCurrentPage(){return FUN_00684310();}
-    void FUN_0066fce0();
-    bool FUN_0066b230(float afAngle, int a2);
+    int GetCurrentPage(){return RaceSexMenu_GetActiveList();}
+    void RaceSexMenu_SliderRelease();
+    bool RaceSexMenu_RotatePlayer(float afAngle, int a2);
     int unkc8;
     int unkcc;
     int unkd0;
@@ -31089,39 +31108,39 @@ struct Menu2120
     int unke8;
     unsigned flags;
     void FUN_007adc60(int aiID,bool abVal){if(abVal)flags|=1u<<aiID;else flags&=~(1u<<aiID);}
-    void FUN_00670830(int aiID, Tile2120* apTile);
+    void RaceSexMenu_DoStillDown(int aiID, Tile2120* apTile);
 };
 
 // @fnv 0x007ae240
 // pdb: RaceSexMenu::DoStillDown | RaceSexMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu2120::FUN_00670830(int aiID, Tile2120* apTile)
+void Menu2120::RaceSexMenu_DoStillDown(int aiID, Tile2120* apTile)
 {
     float fDelta2 = GetInterfaceMgr7()->Clock() - fLastTime;
     if (fDelta2 != 0.0)
     {
         if (aiID == 0x69 && apTile)
         {
-            int iPage = FUN_00684310();
+            int iPage = RaceSexMenu_GetActiveList();
             Option2120* pOption = optionLists[iPage]->FUN_0066b660(apTile->parent);
             if (pOption)
             {
                 int iLow6;
                 int iHigh;
                 pOption->FUN_0066afb0(iLow6, iHigh);
-                float fRatio = (double)fDelta2 / apTile->parent->FUN_00bed3c0(0x65)->FUN_00becf40(0xfb1);
-                if (pOption->FUN_0066b4c0(FUN_0047ca30(iBase + (iHigh - iLow6) * fRatio, 1.0f)))
+                float fRatio = (double)fDelta2 / apTile->parent->Tile_GetChildByID(0x65)->Tile_GetFloat(0xfb1);
+                if (pOption->RaceSexMenu_MenuOption_SetValue(BSRoundToNearest(iBase + (iHigh - iLow6) * fRatio, 1.0f)))
                 {
                     pActiveOption = pOption;
                     pActiveTile = apTile;
-                    FUN_0066fce0();
+                    RaceSexMenu_SliderRelease();
                 }
             }
         }
         else if (aiID == 1)
         {
-            static float sfWidth = tile7c->FUN_00becf40(0xfb1);
-            FUN_007adc60(5, FUN_0066b230(fDelta2 / sfWidth * 6.2831854820251465, 0));
+            static float sfWidth = tile7c->Tile_GetFloat(0xfb1);
+            FUN_007adc60(5, RaceSexMenu_RotatePlayer(fDelta2 / sfWidth * 6.2831854820251465, 0));
             fLastTime = GetInterfaceMgr7()->Clock();
         }
     }
@@ -31150,13 +31169,13 @@ struct Entry;
 
 struct Sub {
     void FUN_00bee190(int id, float value, int flag);
-    void FUN_00bf11a0(int id, const char* value, int flag);
+    void Tile_Set(int id, const char* value, int flag);
 };
 
 struct Entry { int key; void* value; };
 struct Holder { Entry* entry; Holder* next; };
 
-namespace H67e360 { struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; }
+namespace H67e360 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; }
 struct LocalStr {
     char* data;
     unsigned short sa;
@@ -31170,7 +31189,7 @@ struct LocalStr {
     }
     LocalStr() : data(0), sa(0), sb(0) {}
     ~LocalStr() {
-        if (data) H67e360::DAT_01090a78.FUN_0086ba60(data);
+        if (data) H67e360::DAT_01090a78.MemoryManager_Deallocate(data);
         data = 0;
         sb = 0;
         sa = 0;
@@ -31284,7 +31303,7 @@ struct StartTargetMenu67e360 {
     int unk198;
     int unk19c;
     unsigned int unk1a0;
-    void FUN_0067e360();
+    void StartMenu_UpdateHighlightedSaveGameInfo();
     bool FUN_0067d710(Target* t);
     __forceinline Target* GetTarget()
     {
@@ -31311,11 +31330,11 @@ struct Target {
     char* unk018;
     int unk01c;
     bool FUN_006cdde0();
-    void FUN_006cdc90();
+    void BGSSaveLoadFileEntry_LoadData();
 };
 
 Timer* __cdecl FUN_0067aea0();
-int    __cdecl FUN_00becd70(const char*, int);
+int    __cdecl Tile_AddUserTrait(const char*, int);
 
 
 
@@ -31325,7 +31344,7 @@ inline bool HasBit18(unsigned int v) { return (v >> 18) & 1; }
 inline int Compare67e360(const char* a, const char* b) { return strcmp(a, b); }
 
 // pdb: StartMenu::UpdateHighlightedSaveGameInfo | StartMenu.obj | fnv360_0822_retail, ustr, medium
-void StartTargetMenu67e360::FUN_0067e360()
+void StartTargetMenu67e360::StartMenu_UpdateHighlightedSaveGameInfo()
 {
     if (HasBit18(unk1a0)) {
         unk1a0 &= ~0x40000;
@@ -31352,33 +31371,33 @@ void StartTargetMenu67e360::FUN_0067e360()
         }
 
         if (target->FUN_006cdde0()) {
-            unk58->FUN_00bf11a0(0xfc4, DAT_00f650ac, 1);
+            unk58->Tile_Set(0xfc4, DAT_00f650ac, 1);
             abShow[0] = true;
             abShow[1] = false;
             abShow[2] = false;
         } else {
-            target->FUN_006cdc90();
+            target->BGSSaveLoadFileEntry_LoadData();
             char sep[2];
             sep[0] = 0;
             sep[1] = 0;
             char* name = target->unk00c;
             if (Compare67e360(DAT_0106cb94, "FRENCH") == 0)
                 sep[0] = ' ';
-            unk58->FUN_00bf11a0(0xfc4, name, 1);
+            unk58->Tile_Set(0xfc4, name, 1);
             abShow[0] = name != 0;
             LocalStr str;
-            target->FUN_006cdc90();
+            target->BGSSaveLoadFileEntry_LoadData();
             char* f10 = target->unk010;
-            target->FUN_006cdc90();
+            target->BGSSaveLoadFileEntry_LoadData();
             int num = target->unk01c;
             str.Sprintf("%s %d%s: %s", DAT_00f6375c, num, sep, f10);
-            unk70->FUN_00bf11a0(0xfc4, str.data, 1);
+            unk70->Tile_Set(0xfc4, str.data, 1);
             abShow[1] = true;
 
-            target->FUN_006cdc90();
+            target->BGSSaveLoadFileEntry_LoadData();
             char* desc = target->unk018;
             str.Sprintf("%s%s: %s", DAT_00f64af4, sep, desc);
-            unk74->FUN_00bf11a0(0xfc4, str.data, 1);
+            unk74->Tile_Set(0xfc4, str.data, 1);
             abShow[2] = true;
         }
     } else if (DAT_01075b28 && !DAT_01075cac) {
@@ -31388,7 +31407,7 @@ void StartTargetMenu67e360::FUN_0067e360()
     }
 
     int value = target != 0;
-    int id = FUN_00becd70("_target", -1);
+    int id = Tile_AddUserTrait("_target", -1);
     unk38->FUN_00bee190(id, (float)value, 1);
     value = b1;
     unk54->FUN_00bee190(0xfa3, (float)value, 1);
@@ -31410,8 +31429,8 @@ extern "C" int __cdecl strcmp(const char* a, const char* b);
 namespace f3c_00672a20 {
 
 struct MemoryManager {
-    void* Allocate(unsigned int size);              // FUN_0086b930
-    void Deallocate(void* p);                        // FUN_0086ba60
+    void* Allocate(unsigned int size);              // MemoryManager_Allocate
+    void Deallocate(void* p);                        // MemoryManager_Deallocate
 };
 extern MemoryManager g_MemoryManager;                // DAT_01090a78
 
@@ -31450,7 +31469,7 @@ struct ItemChange {
     static void* operator new(unsigned int size) { return g_MemoryManager.Allocate(size); }
     static void operator delete(void* p) { g_MemoryManager.Deallocate(p); }
     int GetCount();                                  // FUN_007270f0
-    float GetHealth(bool percent);                   // FUN_0047cf30
+    float GetHealth(bool percent);                   // ItemChange_GetItemHealth
     const char* GetName(int a, int b);               // FUN_0047d5b0
     TESBoundObject* GetContainerObj() { return pContainerObj; }
     SimpleList<ExtraDataList*>* GetExtraObjectList() { return pExtraObjectList; }
@@ -31460,13 +31479,13 @@ struct ItemChange {
 struct InventoryChanges {
     void Collect(TESBoundObject* object, SimpleList<ItemChange*>* out); // FUN_00486e40
 };
-InventoryChanges* GetInventoryChanges(TESObjectREFR* ref); // FUN_0047e090
+InventoryChanges* GetInventoryChanges(TESObjectREFR* ref); // InventoryChanges_GetInventoryChanges
 extern TESObjectREFR* g_thePlayer;                   // DAT_0107a104
 
 struct TileValue {
     void Clear();                                    // Tile_Value_ClearActions
     void Link(int op, Tile* tile, int id);           // FUN_00beec50
-    void SetNumber(int op, float value);             // FUN_00beaf40
+    void SetNumber(int op, float value);             // Tile_Value_AddAction
     void Finish(int flag);                           // Tile_Value_CalculateValue
 };
 
@@ -31474,7 +31493,7 @@ struct Tile {
     void SetFloat(int id, float value, bool propagate);         // FUN_00bee190
     TileValue* GetValue(int id);                                 // Tile_GetValueQ
     Tile* GetChild(const char* name);                            // Tile_GetChildByName
-    void SetString(int id, const char* text, bool propagate);   // FUN_00bf11a0
+    void SetString(int id, const char* text, bool propagate);   // Tile_Set
 };
 
 struct ListBox {
@@ -31504,11 +31523,11 @@ struct RepairMenu {
     static int iUT_Value;                            // DAT_01076ed8
     static int iUT_IsRepairItem;                     // DAT_01076ed4
     Tile* GetMenuTile() { return pMenu; }
-    static void FUN_00672a20();
+    static void RepairMenu_Update();
 };
 
 // pdb: RepairMenu::Update | RepairMenu.obj | fnv360_0822_retail, ustr, medium
-void RepairMenu::FUN_00672a20()
+void RepairMenu::RepairMenu_Update()
 {
     if (!pBrokenItem)
         return;
@@ -31563,17 +31582,18 @@ void RepairMenu::FUN_00672a20()
 }   // namespace f3m_00672a20
 
 // @f3 0x00665b00
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char*,void*);
 struct CriticalSection3104 {void* debug;long lock,recursion;void* owner;void* semaphore;unsigned spin;};
 namespace Task3104 {
-struct Pool { void* FUN_0086b930(unsigned); }; extern Pool DAT_01090a78;
+struct Pool { void* MemoryManager_Allocate(unsigned); }; extern Pool DAT_01090a78;
 void* __cdecl FUN_0089eb90(unsigned); void __cdecl FUN_0089ec10(void*,unsigned);void __cdecl FUN_00401010(void*); void* __cdecl FUN_0089e810(unsigned);
-struct NiPt3 { float x,y,z; NiPt3() {} NiPt3(float a,float b,float c):x(a),y(b),z(c) {} void FUN_0063c8a0(NiPt3* p){ x+=p->x;y+=p->y;z+=p->z; } static void* operator new[](unsigned n) { return DAT_01090a78.FUN_0086b930(n); } static void operator delete[](void*p){FUN_00401010(p);} }; typedef NiPt3 Position;
-struct NiPt2 { float u,v; NiPt2() {} NiPt2(float a,float b):u(a),v(b) {} static void* operator new[](unsigned n) { return DAT_01090a78.FUN_0086b930(n); } static void operator delete[](void*p){FUN_00401010(p);} };
-struct FUN_0046c350 { float r,g,b,a; FUN_0046c350(); FUN_0046c350(float w,float x,float y,float z):r(w),g(x),b(y),a(z){} static void* operator new[](unsigned n) { return DAT_01090a78.FUN_0086b930(n); } static void operator delete[](void*p){FUN_00401010(p);} }; typedef FUN_0046c350 NiCol;
+struct NiPt3 { float x,y,z; NiPt3() {} NiPt3(float a,float b,float c):x(a),y(b),z(c) {} void FUN_0063c8a0(NiPt3* p){ x+=p->x;y+=p->y;z+=p->z; } static void* operator new[](unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); } static void operator delete[](void*p){FUN_00401010(p);} }; typedef NiPt3 Position;
+struct NiPt2 { float u,v; NiPt2() {} NiPt2(float a,float b):u(a),v(b) {} static void* operator new[](unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); } static void operator delete[](void*p){FUN_00401010(p);} };
+struct FUN_0046c350 { float r,g,b,a; FUN_0046c350(); FUN_0046c350(float w,float x,float y,float z):r(w),g(x),b(y),a(z){} static void* operator new[](unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); } static void operator delete[](void*p){FUN_00401010(p);} }; typedef FUN_0046c350 NiCol;
 struct Obj16 { struct C {float r,g,b,a;} c; Obj16(float r,float g,float b,float a){c.r=r;c.g=g;c.b=b;c.a=a;} }; struct RenderColor {unsigned r,g,b,a;};
 struct V3Maker {float x;bool a,b,c,d,e;void FUN_0043d410(float v,int,int){x=v;a=false;b=false;c=false;d=false;e=false;}};
 struct Ref {virtual void v0(); virtual void Destroy();long refs;}; struct Local12 {Ref* ptr; Local12(int):ptr(0){} ~Local12(){if(ptr){Ref* old=ptr;if(!InterlockedDecrement(&old->refs))old->Destroy();}} unsigned FUN_00559450(){return (unsigned)ptr;} void FUN_0066b0d0(int){if(ptr){Ref* old=ptr;if(!InterlockedDecrement(&old->refs))old->Destroy();ptr=0;}} };
@@ -31597,10 +31617,10 @@ void* TESWorldSpace_GetCellFromCellCoord(int,int); void* FUN_005875a0(int a,int 
 void FUN_004d3db0(); void FUN_00555bc0(){FUN_004d3db0();}
 void TESObjectCELL_AdjustCoordForNorthRotation(NiPt3*,NiPt3*,int);void FUN_00555b10(NiPt3* a,NiPt3*b,int c){TESObjectCELL_AdjustCoordForNorthRotation(a,b,c);}
 void TESObjectCELL_GetIntSeenSection(int,int,int);void FUN_00556ef0(int a,int b,int c){TESObjectCELL_GetIntSeenSection(a,b,c);}
-void FUN_004df240(Local12*);void FUN_0054e640(Local12*p){FUN_004df240(p);}
-void FUN_004df340(int,int,Local12*);void FUN_0054e750(int a,int b,Local12*p){FUN_004df340(a,b,p);}
+void TESObjectCELL_GetExteriorLocalMapTexture(Local12*);void FUN_0054e640(Local12*p){TESObjectCELL_GetExteriorLocalMapTexture(p);}
+void TESObjectCELL_GetInteriorLocalMapTexture(int,int,Local12*);void FUN_0054e750(int a,int b,Local12*p){TESObjectCELL_GetInteriorLocalMapTexture(a,b,p);}
 void FUN_004db330(unsigned*);void CollectCellReferences(unsigned*p){FUN_004db330(p);}
-unsigned FUN_0059bb30(){return texture;} void FUN_008264c0(V3Maker*); void FUN_00a59c60(V3Maker*p){FUN_008264c0(p);}
+unsigned FUN_0059bb30(){return texture;} void FUN_008264c0(V3Maker*); void NiAVObject_Update(V3Maker*p){FUN_008264c0(p);}
 
 };
 struct ObjD_11dea3c {
@@ -31637,7 +31657,7 @@ unsigned unk028;
 unsigned unk02c;
 unsigned unk030;
 void* interior;
-void* FUN_005f36f0(){return interior;} void* FUN_00b35640();void* FUN_004fd3e0(){return FUN_00b35640();}
+void* FUN_005f36f0(){return interior;} void* TES_GetWorldSpace();void* FUN_004fd3e0(){return TES_GetWorldSpace();}
 };
 struct Tile30 {
 unsigned unk000;
@@ -31653,8 +31673,8 @@ unsigned unk024;
 unsigned unk028;
 unsigned node;
 unsigned flags;
-unsigned FUN_0056c7f0(){return node;} void FUN_007a1400(int n){if(flags&n)flags^=n;}
-void FUN_00bee370(int);void FUN_00a07530(int n){FUN_00bee370(n);} void FUN_00bee190(int,float,int);void FUN_00700320(int n,int v){FUN_00bee190(n,(float)v,1);}void FUN_00a012d0(int n,float v,int b){FUN_00bee190(n,v,b);}
+unsigned FUN_0056c7f0(){return node;} void BSSimpleArray_SetSize_18(int n){if(flags&n)flags^=n;}
+void FUN_00bee370(int);void cleanupLoadedObjecthkpMultiRayShape(int n){FUN_00bee370(n);} void FUN_00bee190(int,float,int);void FUN_00700320(int n,int v){FUN_00bee190(n,(float)v,1);}void FUN_00a012d0(int n,float v,int b){FUN_00bee190(n,v,b);}
 };
 struct C125 {virtual void v000();
 virtual void v001();
@@ -32028,7 +32048,7 @@ unsigned unk110;
 unsigned unk114;
 unsigned field_128;
 unsigned char field_12c;
-void FUN_006655a0();void UpdateLocalMap(){FUN_006655a0();}
+void MapMenu_UpdateLocalMap();void UpdateLocalMap(){MapMenu_UpdateLocalMap();}
 };
 extern MapMenuR6* DAT_01076bb8; extern void* DAT_0107a104;extern void* DAT_0107a0d8;extern ChainObj* DAT_0107a0dc;extern unsigned DAT_0106e9cc;
 bool FUN_007a1750(){return DAT_01076bb8->field_128 < DAT_0106e9cc*DAT_0106e9cc;} void* FUN_007a1480(){return DAT_0107a0dc;} struct GObj{int* FUN_0043d4d0(){return (int*)&DAT_0106e9cc;}}; GObj gridProxy;
@@ -32056,7 +32076,7 @@ unsigned unk04c;
 unsigned unk050;
 unsigned unk054;
 Position position;
-void FUN_004236f0(void*);void FUN_00439410(void*p){FUN_004236f0(p);}void FUN_008268a0();void FUN_00a5a040(){FUN_008268a0();}void FUN_004bc1f0(float a,float b,float c){position=Position(a,b,c);}
+void NiAVObject_AttachProperty(void*);void FUN_00439410(void*p){NiAVObject_AttachProperty(p);}void FUN_008268a0();void NiAVObject_UpdateProperties(){FUN_008268a0();}void FUN_004bc1f0(float a,float b,float c){position=Position(a,b,c);}
 };
 struct FUN_00ab54f0 {
 unsigned unk000;
@@ -32205,14 +32225,14 @@ unsigned unk070;
 unsigned unk074;
 unsigned unk078;
 unsigned unk07c;
-CriticalSection3104 cs;void FUN_004a0370(){EnterCriticalSection(&cs);}void FUN_004a03c0(){LeaveCriticalSection(&cs);}};extern Lock* DAT_0108f048;Lock* FUN_0043c4b0(){return DAT_0108f048;}
-int TESObjectCELL_GetSeenValue(V3Maker*);void FUN_00403230(char*,unsigned,const char*,...);void __stdcall FUN_00c20826(char*,int,unsigned,int);void* FUN_00424d50(unsigned,unsigned);void FUN_00ade300(void*,int,int);float FUN_0061e250();float FUN_0061e2a0();float FUN_006f0300();
+CriticalSection3104 cs;void TESRegionDataMap_GetMapName(){EnterCriticalSection(&cs);}void FUN_004a03c0(){LeaveCriticalSection(&cs);}};extern Lock* DAT_0108f048;Lock* FUN_0043c4b0(){return DAT_0108f048;}
+int TESObjectCELL_GetSeenValue(V3Maker*);void FUN_00403230(char*,unsigned,const char*,...);void __stdcall FUN_00c20826(char*,int,unsigned,int);void* BSFaceGenMorphData_DynamicCast(unsigned,unsigned);void BSShaderManager_PrepareObject(void*,int,int);float FUN_0061e250();float FUN_0061e2a0();float FUN_006f0300();
 extern Position DAT_0108ec68;extern RenderColor DAT_01175128,DAT_00f73210;extern unsigned char DAT_01174e83;extern unsigned DAT_0108ed88;
 
 // @fnv 0x0079ffb0
 // pdb: MapMenu::RenderLocalMapGrid | MapMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abSaveToDisk
-void __cdecl FUN_00665b00(char param_1)
+void __cdecl MapMenu_RenderLocalMapGrid(char param_1)
 {
     RenderColor savedColor1;
     int size27;
@@ -32327,7 +32347,7 @@ void __cdecl FUN_00665b00(char param_1)
                 reinterpret_cast<const Position&>(NiPt3(static_cast<float>((insideTileX1 << 0xc) + 0x800),
                                                         static_cast<float>((insideTileY1 << 0xc) + 0x800), 0.0f));
             static_cast<ChainObj*>(pSub10)->FUN_00556ef0(insideTileX1, insideTileY1, 0);
-            FUN_0043c4b0()->FUN_004a0370();
+            FUN_0043c4b0()->TESRegionDataMap_GetMapName();
             static_cast<ChainObj*>(pSub10)->FUN_0054e750(insideTileX1, insideTileY1, &local1415);
             FUN_0043c4b0()->FUN_004a03c0();
             if (cellX17 == 0 && cellY10 == 0)
@@ -32353,7 +32373,7 @@ void __cdecl FUN_00665b00(char param_1)
         if (pSub10 != 0)
         {
             static_cast<ChainObj*>(pSub10)->FUN_00555bc0();
-            FUN_0043c4b0()->FUN_004a0370();
+            FUN_0043c4b0()->TESRegionDataMap_GetMapName();
             static_cast<ChainObj*>(pSub10)->FUN_0054e640(&local1415);
             FUN_0043c4b0()->FUN_004a03c0();
             static_cast<ChainObj*>(pSub10)->FUN_004db330(
@@ -32390,7 +32410,7 @@ void __cdecl FUN_00665b00(char param_1)
                          static_cast<C76a*>(reinterpret_cast<PathSrc*>(DAT_0107a0d8)->FUN_004fd3e0())->v076(),
                          (fnv_FloatToInt(pos15.x) >> 0xc) + cellX17, (fnv_FloatToInt(pos15.y) >> 0xc) + cellY10);
         }
-        p3925 = static_cast<C39*>(FUN_00424d50(reinterpret_cast<unsigned int>(&DAT_0108ed88),
+        p3925 = static_cast<C39*>(BSFaceGenMorphData_DynamicCast(reinterpret_cast<unsigned int>(&DAT_0108ed88),
                                                reinterpret_cast<ChainObj*>(local1415.FUN_00559450())->FUN_0059bb30()));
         FUN_00c20826(pathB41, 3, p3925->v039(),0);
         reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->field_128 =
@@ -32502,16 +32522,16 @@ void __cdecl FUN_00665b00(char param_1)
     static_cast<Obj1C*>(pFx221)->FUN_00439390(0);
     static_cast<Obj1C*>(pFx221)->FUN_0049ed90(1);
     pMesh14->FUN_00439410(pFx221);
-    FUN_00ade300(pMesh14, 0, 0);
+    BSShaderManager_PrepareObject(pMesh14, 0, 0);
     pMesh14->FUN_004bc1f0(static_cast<float>(size27 * cellX17) + static_cast<float>(size27) / 2.0, 0.0f,
                           static_cast<float>(size27 * cellY10) + static_cast<float>(size27) / 2.0 -
                               totalSize40);
-    pMesh14->FUN_00a5a040();
+    pMesh14->NiAVObject_UpdateProperties();
 
     static_cast<C55*>(reinterpret_cast<void*>(
                           static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)->FUN_0056c7f0()))
         ->v055(pMesh14, 1);
-    static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)->FUN_007a1400(0x20);
+    static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)->BSSimpleArray_SetSize_18(0x20);
 
     DAT_01175128 = savedColor1;
     DAT_01174e83 = svByte10316;
@@ -32527,7 +32547,7 @@ void __cdecl FUN_00665b00(char param_1)
     if (cMenuOk4 == '\0')
         pMenu25->FUN_00450f90(0);
 
-    static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)->FUN_00a07530(0x108);
+    static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)->cleanupLoadedObjecthkpMultiRayShape(0x108);
     static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)->FUN_00700320(0xfcd, size27 * gridSize13);
     static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)->FUN_00700320(0xfce, size27 * gridSize13);
     static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)
@@ -32540,7 +32560,7 @@ void __cdecl FUN_00665b00(char param_1)
     static_cast<ChainObj*>(
         reinterpret_cast<void*>(
             static_cast<Tile30*>(reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->tile_30)->FUN_0056c7f0()))
-        ->FUN_00a59c60(&mk8c26);
+        ->NiAVObject_Update(&mk8c26);
     reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->field_128 = reinterpret_cast<MapMenuR6*>(DAT_01076bb8)->field_128 + 1;
     if (FUN_007a1750() == 0)
     {
@@ -32556,28 +32576,28 @@ void __cdecl FUN_00665b00(char param_1)
 // @f3 0x0066b230
 struct QMat3 {
     float m[9];
-    bool FUN_00823590(float& s, float& a, float& i) const;
-    QMat3 FUN_00424020(const QMat3& rhs) const;
+    bool NiMatrix3_ToEulerAnglesXYZ(float& s, float& a, float& i) const;
+    QMat3 NiMatrix3_OperatorMultiply(const QMat3& rhs) const;
 };
 extern QMat3 DAT_0108ec44;
 struct QScale35 {
-    float FUN_00555180();
+    float TESNPC_GetWeight();
 };
 struct QNode35 { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; QMat3 rot; };
 struct QTarget35 {
     int unk00;
-    void FUN_0066aee0();
-    bool FUN_0066b230(float offset, bool force);
+    void RaceSexMenu_NiUpdatePlayer3D();
+    bool RaceSexMenu_RotatePlayer(float offset, bool force);
 };
 // pdb: RaceSexMenu::RotatePlayer | RaceSexMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: afRadians, abForce
-bool QTarget35::FUN_0066b230(float offset, bool force)
+bool QTarget35::RaceSexMenu_RotatePlayer(float offset, bool force)
 {
     QNode35* node = *(QNode35**)((char*)this + 0xd4);
     QMat3 p = node->rot;
     float s, a, i;
-    p.FUN_00823590(s, a, i);
+    p.NiMatrix3_ToEulerAnglesXYZ(s, a, i);
     float h = i - offset;
     if (h < 0.0)
         h += 6.2831854820251465;
@@ -32591,38 +32611,39 @@ bool QTarget35::FUN_0066b230(float offset, bool force)
     p.m[3] = -sn; p.m[4] = c; p.m[5] = 0.0f;
     p.m[6] = 0.0f; p.m[7] = 0.0f; p.m[8] = 1.0f;
     QMat3 f = DAT_0108ec44;
-    f.m[0] = (*(QScale35**)((char*)this + 0xd8))->FUN_00555180();
-    f.m[4] = (*(QScale35**)((char*)this + 0xd8))->FUN_00555180();
+    f.m[0] = (*(QScale35**)((char*)this + 0xd8))->TESNPC_GetWeight();
+    f.m[4] = (*(QScale35**)((char*)this + 0xd8))->TESNPC_GetWeight();
     f.m[8] = *(float*)((char*)*(QScale35**)((char*)this + 0xd8) + 0x1d4);
-    p = p.FUN_00424020(f);
+    p = p.NiMatrix3_OperatorMultiply(f);
     (*(QNode35**)((char*)this + 0xd4))->rot = p;
-    FUN_0066aee0();
+    RaceSexMenu_NiUpdatePlayer3D();
     return true;
 }
 
 // @f3 0x0067c5a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace S0067c5a0_ns {
 
 int __cdecl FUN_0061a9a0();
-struct S0067c5a0_State { void FUN_00698830(); };
+struct S0067c5a0_State { void FOPipboyManager_ResetColors(); };
 S0067c5a0_State* __cdecl Interface_GetPipboy();
-bool __cdecl FUN_00619b80();
-void __cdecl FUN_00619ba0(int a);
+bool __cdecl Interface_InDialog();
+void __cdecl Interface_SetDialogPause(int a);
 bool __cdecl FUN_0061bcc0();
 void __cdecl FUN_006796c0(int a, void* b);
-void __cdecl FUN_0066a3a0(bool a);
+void __cdecl MessageMenu_SetPauseMenuMode(bool a);
 
 struct S0067c5a0_Tile { void FUN_00bee190(unsigned int property, float value, int update); };
 struct S0067c5a0_Audio { void FUN_00bcf990(); };
-struct S0067c5a0_Inp { void FUN_006ecc50(); };
+struct S0067c5a0_Inp { void Main_RenderMenuBackground(); };
 struct S0067c5a0_Node { S0067c5a0_Node* next; int unk04; S0067c5a0_Tile* tile; };
 struct S0067c5a0_Menu {
     int unk000;
     S0067c5a0_Tile* tile004;
-    bool FUN_0067aee0();
-    void FUN_00bfc470();
+    bool StartMenu_WaitingForControlRemapButtonPress();
+    void Menu_StartFadeOut();
 };
-struct S0067c5a0_Tasks { void FUN_00655800(void (__cdecl* fn)(int, void*), int a, int b); };
+struct S0067c5a0_Tasks { void ListBox_Traverse(void (__cdecl* fn)(int, void*), int a, int b); };
 
 extern S0067c5a0_Node* DAT_01077160;
 extern S0067c5a0_Inp* DAT_0107a0d4;
@@ -32635,24 +32656,24 @@ using namespace S0067c5a0_ns;
 
 // pdb: StartMenu::Close | StartMenu.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: ListBox<StartMenu::Option *>::DeselectAll)
 // pdb params: abDeleteOnFade
-void FUN_0067c5a0(unsigned char arg)
+void StartMenu_Close(unsigned char arg)
 {
     if (!::DAT_010770ac)
         return;
     if (::DAT_010770ac->flags1a0 & 1) {
         if (FUN_0061a9a0() && FUN_0061a9a0() == (int)Interface_GetPipboy())
-            Interface_GetPipboy()->FUN_00698830();
+            Interface_GetPipboy()->FOPipboyManager_ResetColors();
     }
-    if (!::DAT_010770ac || ((S0067c5a0_Menu*)::DAT_010770ac)->FUN_0067aee0())
+    if (!::DAT_010770ac || ((S0067c5a0_Menu*)::DAT_010770ac)->StartMenu_WaitingForControlRemapButtonPress())
         return;
-    if (FUN_00619b80())
-        FUN_00619ba0(0);
+    if (Interface_InDialog())
+        Interface_SetDialogPause(0);
     unsigned int flags = ::DAT_010770ac->flags1a0;
     if (!S0067c5a0_Bit(flags, 2)) {
         if (S0067c5a0_Bit(flags, 12))
-            ((S0067c5a0_Tasks*)((char*)::DAT_010770ac + 0x10c))->FUN_00655800(FUN_006796c0, 0, 0x7fffffff);
+            ((S0067c5a0_Tasks*)((char*)::DAT_010770ac + 0x10c))->ListBox_Traverse(FUN_006796c0, 0, 0x7fffffff);
         if (::DAT_010770ac && (::DAT_010770ac->flags1a0 & 1))
-            FUN_0066a3a0(0);
+            MessageMenu_SetPauseMenuMode(0);
         S0067c5a0_Node* n = S0067c5a0_ns::DAT_01077160;
         while (n) {
             S0067c5a0_Tile*& tile = n->tile;
@@ -32661,26 +32682,27 @@ void FUN_0067c5a0(unsigned char arg)
         }
         int v = arg;
         ((S0067c5a0_Menu*)::DAT_010770ac)->tile004->FUN_00bee190(0x1772, (float)v, 1);
-        ((S0067c5a0_Menu*)::DAT_010770ac)->FUN_00bfc470();
+        ((S0067c5a0_Menu*)::DAT_010770ac)->Menu_StartFadeOut();
         ::DAT_010770ac = 0;
     }
     if (FUN_0061bcc0())
-        S0067c5a0_ns::DAT_0107a0d4->FUN_006ecc50();
+        S0067c5a0_ns::DAT_0107a0d4->Main_RenderMenuBackground();
     S0067c5a0_ns::DAT_011790c8->FUN_00bcf990();
 }
 
 // @f3 0x0066ce10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Menu66CE10 {
 struct Tile {
     void FUN_00bee190(unsigned int property,float value,int update);
-    void FUN_00bf11a0(unsigned int property,const char* value,int update);
+    void Tile_Set(unsigned int property,const char* value,int update);
 };
 struct Item {
     int unk00,unk04,unk08;
     int firstState,secondState;
-    void FUN_0066c1e0();
+    void RaceSexMenu_MenuOptionList_SetActive();
 };
-struct Actor { void FUN_0069ba10(int index); };
+struct Actor { void FORenderedMenuRaceSex_LightButton(int index); };
 struct GlobalState {
     int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c, unk020, unk024, unk028, unk02c, unk030, unk034, unk038, unk03c, unk040, unk044, unk048, unk04c, unk050, unk054, unk058, unk05c, unk060, unk064, unk068, unk06c, unk070, unk074, unk078, unk07c, unk080, unk084, unk088, unk08c, unk090, unk094, unk098, unk09c, unk0a0, unk0a4, unk0a8, unk0ac, unk0b0, unk0b4, unk0b8, unk0bc, unk0c0, unk0c4, unk0c8, unk0cc, unk0d0, unk0d4, unk0d8, unk0dc, unk0e0, unk0e4, unk0e8, unk0ec, unk0f0, unk0f4, unk0f8, unk0fc, unk100, unk104, unk108, unk10c, unk110, unk114, unk118, unk11c, unk120, unk124, unk128, unk12c, unk130, unk134, unk138, unk13c, unk140, unk144, unk148, unk14c, unk150, unk154, unk158, unk15c, unk160, unk164, unk168;
     Actor* firstActor;
@@ -32688,10 +32710,10 @@ struct GlobalState {
     Actor* alternateActor;
 };
 extern GlobalState* DAT_01075b24;
-bool __cdecl FUN_0061ead0();
+bool __cdecl InterfaceManager_IsInPipboyMenu();
 __forceinline Actor* GetActor() {
     GlobalState* state=DAT_01075b24;
-    return FUN_0061ead0() ? state->alternateActor : state->firstActor;
+    return InterfaceManager_IsInPipboyMenu() ? state->alternateActor : state->firstActor;
 }
 struct TextSetting { const char* value; };
 extern TextSetting DAT_01076e9c;
@@ -32708,39 +32730,39 @@ struct Menu {
     unsigned int flags;
     int unk0f0, unk0f4, unk0f8, unk0fc, unk100, unk104, unk108, unk10c, unk110, unk114, unk118, unk11c;
     int selected;
-    void FUN_0066c9d0();
-    void FUN_0066ca90();
-    void FUN_0066cb10();
-    void FUN_0066b140();
+    void RaceSexMenu_MakeHairStyleList();
+    void RaceSexMenu_MakeEyeColorList();
+    void RaceSexMenu_ValidateHairOptionList();
+    void RaceSexMenu_UpdateScrollArrows();
     __forceinline unsigned char FlagBits(unsigned int shift) const {
         return static_cast<unsigned char>(flags>>shift);
     }
-    bool FUN_0066ce10(int property);
+    bool RaceSexMenu_SetActiveList(int property);
 };
 // pdb: RaceSexMenu::SetActiveList | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aeList
-bool Menu::FUN_0066ce10(int property) {
+bool Menu::RaceSexMenu_SetActiveList(int property) {
     if(property<20) {
     root->FUN_00bee190(0x1004,static_cast<float>(property),1);
-    items[property]->FUN_0066c1e0();
+    items[property]->RaceSexMenu_MenuOptionList_SetActive();
     if(property==5) {
         if(flags&1)
-            FUN_0066c9d0();
+            RaceSexMenu_MakeHairStyleList();
     } else if(property==8) {
         if(FlagBits(1)&1)
-            FUN_0066ca90();
+            RaceSexMenu_MakeEyeColorList();
     } else if(property==3) {
-        FUN_0066cb10();
+        RaceSexMenu_ValidateHairOptionList();
     }
-    FUN_0066b140();
+    RaceSexMenu_UpdateScrollArrows();
     if(GetActor() && property<4)
-        GetActor()->FUN_0069ba10(property);
+        GetActor()->FORenderedMenuRaceSex_LightButton(property);
     int firstEnabled=items[property]->firstState<20;
     firstControl->FUN_00bee190(0xfa3,static_cast<float>(firstEnabled),1);
     int secondEnabled=items[property]->secondState<20 || property==selected;
     secondControl->FUN_00bee190(0xfa3,static_cast<float>(secondEnabled),1);
     const TextSetting* text=property==selected ? &DAT_01076e9c : &DAT_01076e90;
-    secondControl->FUN_00bf11a0(0xfc4,text->value,1);
+    secondControl->Tile_Set(0xfc4,text->value,1);
     return true;
     }
     return false;
@@ -32754,15 +32776,15 @@ namespace MenuText66C1E0 {
 class Value {
 public:
     const char* Tile_GetString(int id);
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, int type);
-    void FUN_00bf11a0(int id, const char* value, int type);
+    void Tile_Set(int id, const char* value, int type);
 };
 
 struct Entry { Value* value; };
 struct Root { int unk00,unk04; Entry* entry; };
 
-struct Heap { void FUN_0086ba60(void* p); void* FUN_0086b930(unsigned int size); };
+struct Heap { void MemoryManager_Deallocate(void* p); void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 
 class Str {
@@ -32770,12 +32792,12 @@ public:
     char* data;
     unsigned short unk04;
     unsigned short unk06;
-    int FUN_004019c0(const char* text, unsigned int minimum);
-    Str(const char* t) : data(0), unk04(0), unk06(0) { FUN_004019c0(t, 0); }
-    ~Str() { if (data) DAT_01090a78.FUN_0086ba60(data); }
+    int BSStringT_Set(const char* text, unsigned int minimum);
+    Str(const char* t) : data(0), unk04(0), unk06(0) { BSStringT_Set(t, 0); }
+    ~Str() { if (data) DAT_01090a78.MemoryManager_Deallocate(data); }
 };
 
-int Str::FUN_004019c0(const char* text,unsigned int minimum)
+int Str::BSStringT_Set(const char* text,unsigned int minimum)
 {
     unsigned int length=text ? static_cast<unsigned int>(strlen(text)) : 0;
     unsigned int capacity=minimum;
@@ -32789,27 +32811,27 @@ int Str::FUN_004019c0(const char* text,unsigned int minimum)
                 data[0]=0;
         } else {
             if(data)
-                DAT_01090a78.FUN_0086ba60(data);
+                DAT_01090a78.MemoryManager_Deallocate(data);
             data=0;
             unk06=0;
         }
     } else {
         char* previous=data;
-        data=static_cast<char*>(DAT_01090a78.FUN_0086b930(capacity+1));
+        data=static_cast<char*>(DAT_01090a78.MemoryManager_Allocate(capacity+1));
         if(text)
             memcpy(data,text,length+1);
         else
             data[0]=0;
         if(previous)
-            DAT_01090a78.FUN_0086ba60(previous);
+            DAT_01090a78.MemoryManager_Deallocate(previous);
         unk06=static_cast<unsigned short>(capacity<=65535 ? capacity : 65535);
     }
     unk04=static_cast<unsigned short>(length<=65535 ? length : 65535);
     return length!=0;
 }
 
-int __cdecl FUN_00becd70(const char* name, int index);
-void __cdecl FUN_0061a7c0(Value* value);
+int __cdecl Tile_AddUserTrait(const char* name, int index);
+void __cdecl Interface_SetCurrentFocusTarget(Value* value);
 extern unsigned char DAT_01075b28;
 extern unsigned char DAT_01075cac;
 extern float DAT_00db38b8;
@@ -32826,12 +32848,12 @@ public:
     int unk18;
     int unk1c;
     Entry* unk20;
-    void FUN_0066b7b0(int value);
-    void FUN_0066c1e0();
+    void RaceSexMenu_MenuOptionList_ScrollBy(int value);
+    void RaceSexMenu_MenuOptionList_SetActive();
 };
 
 // pdb: RaceSexMenu::MenuOptionList::SetActive | RaceSexMenu.obj | fnv360_0721_beta, call_seq, medium
-void Target::FUN_0066c1e0()
+void Target::RaceSexMenu_MenuOptionList_SetActive()
 {
     if (!DAT_01075b28)
         return;
@@ -32848,15 +32870,15 @@ void Target::FUN_0066c1e0()
     Str str(t);
     Value* initialValue=unk20->value;
     initialValue->FUN_00bee190(0xfe8, DAT_00db38b8, 1);
-    FUN_0061a7c0(unk20->value);
-    unk20->value->FUN_00bf11a0(0xfe8, str.data, 1);
+    Interface_SetCurrentFocusTarget(unk20->value);
+    unk20->value->Tile_Set(0xfe8, str.data, 1);
     Entry* e = unk20;
-    int n = (int)e->value->FUN_00becf40(FUN_00becd70(DAT_00e07210, -1));
+    int n = (int)e->value->Tile_GetFloat(Tile_AddUserTrait(DAT_00e07210, -1));
     while (n)
     {
-        FUN_0066b7b0(-n);
+        RaceSexMenu_MenuOptionList_ScrollBy(-n);
         e = unk20;
-        n = (int)e->value->FUN_00becf40(FUN_00becd70(DAT_00e07210, -1));
+        n = (int)e->value->Tile_GetFloat(Tile_AddUserTrait(DAT_00e07210, -1));
     }
 }
 }
@@ -32866,7 +32888,7 @@ namespace f3m_0066b690 {
 namespace t {
 
 struct Node { Node* next; int unk04; void* item08; };
-struct Target { bool FUN_00beac40(); };
+struct Target { bool Tile_IsVisible(); };
 
 struct Global {
     virtual void v00();
@@ -32876,7 +32898,7 @@ struct Global {
 };
 Global* DAT_01076dd4 = 0;
 int FUN_0061a7c0_sink = 0;
-__declspec(noinline) void __cdecl FUN_0061a7c0(void* p) { FUN_0061a7c0_sink += (int)p; }
+__declspec(noinline) void __cdecl Interface_SetCurrentFocusTarget(void* p) { FUN_0061a7c0_sink += (int)p; }
 
 struct Iterator {
     Node* node;
@@ -32936,10 +32958,10 @@ Lset:
         for (int i = 100; i;) {
             Target* t = *(Target**)selected20;
             --i;
-            if (t->FUN_00beac40()) break;
+            if (t->Tile_IsVisible()) break;
             DAT_01076dd4->FUN_00v0c(flag ? 2 : 3, 0);
         }
-        FUN_0061a7c0(*(void**)selected20);
+        Interface_SetCurrentFocusTarget(*(void**)selected20);
     }
     return result;
 }
@@ -32962,16 +32984,16 @@ extern char DAT_00e07898[];
 extern char DAT_00e078ac[];
 extern char DAT_00e078c0[];
 
-void __cdecl FUN_00676150();
-bool __cdecl FUN_00477b00();
+void __cdecl SPECIALBookMenu_Close();
+bool __cdecl Interface_Has360Controller();
 
 struct Snd {
     int id; bool flag; int m8;
     Snd() : id(-1), flag(false), m8(0) {}
     Snd& operator=(const Snd& o) { id = o.id; flag = o.flag; m8 = o.m8; return *this; }
-    bool FUN_00bd00c0(int unk);
+    bool BSSoundHandle_Play(int unk);
 };
-struct Audio { Snd FUN_00bcfcd0(const char* name, int flags); };
+struct Audio { Snd BSAudio_GetSoundHandleByName(const char* name, int flags); };
 extern Audio* DAT_011790c8;
 
 struct Counter {
@@ -33041,7 +33063,7 @@ struct NiPick {
     NiPick(unsigned int initialSize, unsigned int growBy);
     ~NiPick();
     void FUN_004345e0(NiAVObject* target);
-    bool FUN_007fba00(const NiPoint3& origin, const NiPoint3& dir, bool append);
+    bool NiPick_PickObjects(const NiPoint3& origin, const NiPoint3& dir, bool append);
 };
 
 struct Callback;
@@ -33061,10 +33083,10 @@ struct S676430_Menu {
 
     static int Valid(int value) { if (value <= 0) return 0; if (value >= 9) return 0; return 1; }
     int FUN_00675be0();
-    int FUN_00674df0();
-    bool FUN_00675a00(bool forward);
+    int SPECIALBookMenu_GetTotalPointsUsed();
+    bool SPECIALBookMenu_TurnPage(bool forward);
     void FUN_006763b0();
-    void FUN_00676430(int action, int unused);
+    void SPECIALBookMenu_DoClick(int action, int unused);
 };
 
 int S676430_Menu::FUN_00675be0() {
@@ -33078,24 +33100,24 @@ int S676430_Menu::FUN_00675be0() {
 
 // pdb: SPECIALBookMenu::DoClick | SPECIALBookMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void S676430_Menu::FUN_00676430(int action, int unused)
+void S676430_Menu::SPECIALBookMenu_DoClick(int action, int unused)
 {
     int act = *(volatile int*)&action;
     switch (act) {
     case 4:
-        if (FUN_00674df0() == limit58)
-            FUN_00676150();
+        if (SPECIALBookMenu_GetTotalPointsUsed() == limit58)
+            SPECIALBookMenu_Close();
         else
-            DAT_011790c8->FUN_00bcfcd0(DAT_00e07898, 0x121).FUN_00bd00c0(0);
+            DAT_011790c8->BSAudio_GetSoundHandleByName(DAT_00e07898, 0x121).BSSoundHandle_Play(0);
         return;
     case 0:
     case 1:
         if (!unk54)
             return;
         if (act == 0)
-            FUN_00675a00(true);
+            SPECIALBookMenu_TurnPage(true);
         else
-            FUN_00675a00(false);
+            SPECIALBookMenu_TurnPage(false);
         break;
     case 2:
     case 3: {
@@ -33104,19 +33126,19 @@ void S676430_Menu::FUN_00676430(int action, int unused)
         if (FUN_00675be0() != -1) {
             n = DAT_0107a104->counts.v7(FUN_00675be0());
             if (act == 2) {
-                if (FUN_00674df0() < limit58)
+                if (SPECIALBookMenu_GetTotalPointsUsed() < limit58)
                     DAT_0107a104->FUN_0076b7f0(FUN_00675be0(), n + 1 < 10 ? n + 1 : 10);
             } else {
                 DAT_0107a104->FUN_0076b7f0(FUN_00675be0(), n - 1 > 1 ? n - 1 : 1);
             }
             m = DAT_0107a104->counts.v0(FUN_00675be0());
         } else {
-            if (!FUN_00477b00() || mode != 8)
+            if (!Interface_Has360Controller() || mode != 8)
                 break;
             int id = overrideMode + 4;
             n = DAT_0107a104->counts.v7(id);
             if (act == 2) {
-                if (FUN_00674df0() < limit58) {
+                if (SPECIALBookMenu_GetTotalPointsUsed() < limit58) {
                     int v = n + 1;
                     if (v >= 10) v = 10;
                     DAT_0107a104->FUN_0076b7f0(id, v);
@@ -33130,8 +33152,8 @@ void S676430_Menu::FUN_00676430(int action, int unused)
         }
         if (n != m) {
             Snd snd;
-            snd = DAT_011790c8->FUN_00bcfcd0(DAT_00e078c0, 0x121);
-            snd.FUN_00bd00c0(0);
+            snd = DAT_011790c8->BSAudio_GetSoundHandleByName(DAT_00e078c0, 0x121);
+            snd.BSSoundHandle_Play(0);
         }
         break;
     }
@@ -33154,7 +33176,7 @@ void S676430_Menu::FUN_00676430(int action, int unused)
             NiPoint3 origin;
             NiPoint3 dir;
             DAT_01077090->FUN_0083b460(x, y, origin, dir, 0);
-            if (pick.FUN_007fba00(origin, dir, false) && *pick.results) {
+            if (pick.NiPick_PickObjects(origin, dir, false) && *pick.results) {
                 Callback* cb = groups[mode].second[i];
                 cb->first(cb);
                 return;
@@ -33165,13 +33187,13 @@ void S676430_Menu::FUN_00676430(int action, int unused)
     case 6:
         if (mode == 8 && overrideMode > 1) {
             overrideMode--;
-            DAT_011790c8->FUN_00bcfcd0(DAT_00e078ac, 0x121).FUN_00bd00c0(0);
+            DAT_011790c8->BSAudio_GetSoundHandleByName(DAT_00e078ac, 0x121).BSSoundHandle_Play(0);
         }
         break;
     case 7:
         if (mode == 8 && overrideMode < 7) {
             overrideMode++;
-            DAT_011790c8->FUN_00bcfcd0(DAT_00e078ac, 0x121).FUN_00bd00c0(0);
+            DAT_011790c8->BSAudio_GetSoundHandleByName(DAT_00e078ac, 0x121).BSSoundHandle_Play(0);
         }
         break;
     default:
@@ -33199,7 +33221,7 @@ struct S0067f3f0_RefObject
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
-struct S0067f3f0_Heap { void* FUN_0086b930(unsigned n); void FUN_0086ba60(void* p); };
+struct S0067f3f0_Heap { void* MemoryManager_Allocate(unsigned n); void MemoryManager_Deallocate(void* p); };
 extern S0067f3f0_Heap DAT_01090a78;
 
 struct S0067f3f0_Object
@@ -33207,7 +33229,7 @@ struct S0067f3f0_Object
     int unk00;
     int unk04;
     S0067f3f0_Object() { unk04 = 0; unk00 = 0; }
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 extern S0067f3f0_Object* DAT_010770b0;
 inline S0067f3f0_Object* S0067f3f0_GetObject()
@@ -33217,7 +33239,7 @@ inline S0067f3f0_Object* S0067f3f0_GetObject()
     return DAT_010770b0;
 }
 
-struct S0067f3f0_Interface { void FUN_00bcf610(int a, int b); };
+struct S0067f3f0_Interface { void BSAudio_UnPauseAllOfType(int a, int b); };
 extern S0067f3f0_Interface* DAT_011790c8;
 struct S0067f3f0_Manager { void FUN_006d5980(); };
 extern S0067f3f0_Manager* DAT_010799fc;
@@ -33227,9 +33249,9 @@ extern S0067f3f0_List DAT_01077160;
 extern float DAT_01076358;
 extern char DAT_0107903b;
 
-void __cdecl FUN_006477e0(float value);
+void __cdecl HUDMainMenu_ResetHUDOpacity(float value);
 bool __cdecl FUN_006becf0(int a, int b, int c);
-void __cdecl FUN_006bebf0();
+void __cdecl FalloutAudioMedia_MediaPlay();
 
 struct FUN_0067f3f0 : S0067f3f0_Base
 {
@@ -33267,19 +33289,19 @@ static __forceinline unsigned char S0067f3f0_Bit6(unsigned int f) { return (unsi
 FUN_0067f3f0::~FUN_0067f3f0()
 {
     if (S0067f3f0_Bit6(flags1a0))
-        FUN_006477e0(DAT_01076358);
-    DAT_011790c8->FUN_00bcf610(6, 1);
+        HUDMainMenu_ResetHUDOpacity(DAT_01076358);
+    DAT_011790c8->BSAudio_UnPauseAllOfType(6, 1);
     if (DAT_010770ac && !(DAT_010770ac->flags1a0 & 1)) {
         DAT_0107903b = 0;
         if (FUN_006becf0(0xffff, 0, 0))
-            FUN_006bebf0();
+            FalloutAudioMedia_MediaPlay();
     }
     DAT_010799fc->FUN_006d5980();
     DAT_010770ac = 0;
     DAT_01077160.FUN_00bd12d0();
     S0067f3f0_Object* object = S0067f3f0_GetObject();
     if (object)
-        DAT_01090a78.FUN_0086ba60(object);
+        DAT_01090a78.MemoryManager_Deallocate(object);
     DAT_010770b0 = 0;
 }
 
@@ -33290,7 +33312,7 @@ FUN_0067f3f0::~FUN_0067f3f0()
 extern int DAT_00f6b3e8;
 extern int DAT_00f6b408;
 namespace f3m_0067d260 {
-extern void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+extern void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 extern double __cdecl FUN_0061e250();
 namespace Slot1Select67 {
 struct Tile {
@@ -33305,8 +33327,8 @@ struct Tile {
     int unk020;
     int unk024;
     Tile* parent;
-    double FUN_00becf40(int);
-    float FUN_00becfb0();
+    double Tile_GetFloat(int);
+    float Tile_GetRealX();
 };
 struct Item { int key; void* value; };
 struct Node { Item* item; Node* next; };
@@ -33447,13 +33469,13 @@ struct Owner {
     int unk194;
     int unk198;
     Selection* selected;
-    void FUN_0067d260(int, Tile*);
+    void StartMenu_DoStillDown(int, Tile*);
 };
 // pdb: StartMenu::DoStillDown | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Owner::FUN_0067d260(int event, Tile* tile) {
+void Owner::StartMenu_DoStillDown(int event, Tile* tile) {
     if (event != 0x66) return;
-    Selection* result=(Selection*)FUN_00c0050a(list.Find(),0,&DAT_00f6b3e8,&DAT_00f6b408,0);
+    Selection* result=(Selection*)__RTDynamicCast_2(list.Find(),0,&DAT_00f6b3e8,&DAT_00f6b408,0);
     if (!result) return;
     Tile* control=tile->parent;
     if (control != list.table->get(&list)) return;
@@ -33461,10 +33483,10 @@ void Owner::FUN_0067d260(int event, Tile* tile) {
     control=tile->parent;
     Mouse* mouse=(Mouse*)DAT_01075b24;
     int pixel=(int)(FUN_0061e250()*0.5 + mouse->y);
-    float origin=tile->FUN_00becfb0();
+    float origin=tile->Tile_GetRealX();
     double delta=(double)((float)pixel-origin);
-    double scaled=delta*control->FUN_00becf40(0x1007);
-    float position=(float)(scaled/tile->FUN_00becf40(0xfb1));
+    double scaled=delta*control->Tile_GetFloat(0x1007);
+    float position=(float)(scaled/tile->Tile_GetFloat(0xfb1));
     result->index=(int)(float)ceil(position);
     if (result->index < 0) result->index=0;
     else if ((unsigned int)result->index > result->count-1) result->index=result->count-1;
@@ -33476,9 +33498,9 @@ void Owner::FUN_0067d260(int event, Tile* tile) {
 // @f3 0x006723e0
 namespace S6723e0 {
 struct Tile {
-    double FUN_00becf40(unsigned int id);
+    double Tile_GetFloat(unsigned int id);
     void FUN_00bee190(unsigned int id, float value, int update);
-    void FUN_00bf11a0(unsigned int id, const char* text, int update);
+    void Tile_Set(unsigned int id, const char* text, int update);
     void FUN_00617a60(unsigned int id, int value);
 };
 struct Form { int unk00; unsigned char kind; float FUN_0047cda0(); };
@@ -33491,7 +33513,7 @@ struct List {
     Link head;
     int unk0c;
     void* key;
-    unsigned int FUN_00629f00();
+    unsigned int ListBox_NumUnfiltered();
     Selection* Find() {
         if (!key) return 0;
         for (Link* n = &head; n; n = n->next) {
@@ -33502,7 +33524,7 @@ struct List {
         return 0;
     }
 };
-struct Scroll { void FUN_00697360(int a, float delta, float time, int b); };
+struct Scroll { void FOPipboyManager_MoveKnob(int a, float delta, float time, int b); };
 struct Interface {
     int unk000;
     int unk004;
@@ -33599,13 +33621,13 @@ struct Interface {
     int unk170;
     Scroll* scroll;
 };
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 extern "C" int __cdecl FUN_00c00fcc(char* dst, unsigned int size, const char* src);
 int __cdecl FUN_00403230(char*, unsigned int, const char*, ...);
 int __cdecl FUN_00bea9e0(const char*);
-float __cdecl FUN_005843d0(Form*, float);
-float __cdecl FUN_0047ca30(float, float);
-float __cdecl FUN_00582720(unsigned short, float);
+float __cdecl CombatFormulas_CalcWeaponDamageForDisplay(Form*, float);
+float __cdecl BSRoundToNearest(float, float);
+float __cdecl CombatFormulas_CalcArmorRating(unsigned short, float);
 float __cdecl FUN_0044a250(float);
 float __cdecl FUN_00401e20(float, float);
 extern int DAT_01076f50;
@@ -33637,33 +33659,33 @@ struct Menu {
     int unk58;
     List list;
     void FUN_00671b10(const char* text);
-    void FUN_006723e0(unsigned int message, Tile* input);
+    void RepairMenu_DoEnter(unsigned int message, Tile* input);
 };
 
 // pdb: RepairMenu::DoEnter | RepairMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu::FUN_006723e0(unsigned int message, Tile* input)
+void Menu::RepairMenu_DoEnter(unsigned int message, Tile* input)
 {
     char text[64];
     if (message != 14) return;
     List* items = &list;
     Selection* selected = items->Find();
-    int index = selected ? (int)items->GetTile()->FUN_00becf40(0xfac) : 0;
+    int index = selected ? (int)items->GetTile()->Tile_GetFloat(0xfac) : 0;
     if (DAT_01076f50 != index) {
         float amount = DAT_01076f50 < index ? DAT_0107762c : -DAT_0107762c;
-        DAT_01075b24->scroll->FUN_00697360(0, amount, DAT_01077690, 1);
+        DAT_01075b24->scroll->FOPipboyManager_MoveKnob(0, amount, DAT_01077690, 1);
         DAT_01076f50 = index;
     }
     if (!selected || !DAT_01076eec) return;
     if (selected == DAT_01076eec) {
-        if (items->FUN_00629f00() > 1) FUN_00671b10(DAT_00f645c0);
+        if (items->ListBox_NumUnfiltered() > 1) FUN_00671b10(DAT_00f645c0);
         alpha->FUN_00bee190(FUN_00bea9e0("_line_alpha"), 128.0f, 1);
         return;
     }
-    float amount = input->FUN_00becf40(0x1004);
-    int restriction = (int)input->FUN_00becf40(0x1005);
+    float amount = input->Tile_GetFloat(0x1004);
+    int restriction = (int)input->Tile_GetFloat(0x1005);
     if (restriction > 100) {
-        FUN_00403230(text, 64, DAT_00f64638, *DAT_00f61928.FUN_00401eb0() * 10.0, "%");
+        FUN_00403230(text, 64, DAT_00f64638, *DAT_00f61928.Setting_GetFloat() * 10.0, "%");
         FUN_00671b10(text);
         alpha->FUN_00bee190(FUN_00bea9e0("_line_alpha"), 128.0f, 1);
         return;
@@ -33679,21 +33701,21 @@ void Menu::FUN_006723e0(unsigned int message, Tile* input)
     chosen->FUN_00bee190(0xfa3, 1.0f, 1);
     hidden->FUN_00bee190(0xfa3, 0.0f, 1);
     if (DAT_01076eec->form->kind == 40) {
-        value->FUN_00bf11a0(DAT_01076ed8, DAT_00f635dc, 1);
+        value->Tile_Set(DAT_01076ed8, DAT_00f635dc, 1);
         Form* form = DAT_01076eec->form;
-        value->FUN_00617a60(DAT_01076ee0, (int)FUN_0047ca30(FUN_005843d0(form, amount), 1.0f));
+        value->FUN_00617a60(DAT_01076ee0, (int)BSRoundToNearest(CombatFormulas_CalcWeaponDamageForDisplay(form, amount), 1.0f));
     } else if (selected->form->kind == 24) {
-        value->FUN_00bf11a0(DAT_01076ed8, DAT_00f635e8, 1);
+        value->Tile_Set(DAT_01076ed8, DAT_00f635e8, 1);
         Form* form = DAT_01076eec->form;
-        value->FUN_00617a60(DAT_01076ee0, (int)FUN_0044a250(FUN_00582720((unsigned short)form->FUN_0047cda0(), amount)));
+        value->FUN_00617a60(DAT_01076ee0, (int)FUN_0044a250(CombatFormulas_CalcArmorRating((unsigned short)form->FUN_0047cda0(), amount)));
     }
-    amount = (float)((chosen->FUN_00becf40(0x1004) - left->FUN_00becf40(0x1004)) * 100.0);
-    float bonus = FUN_00401e20(0.0f, (float)(value->FUN_00becf40(DAT_01076ee0) - right->FUN_00becf40(DAT_01076ee0)));
+    amount = (float)((chosen->Tile_GetFloat(0x1004) - left->Tile_GetFloat(0x1004)) * 100.0);
+    float bonus = FUN_00401e20(0.0f, (float)(value->Tile_GetFloat(DAT_01076ee0) - right->Tile_GetFloat(DAT_01076ee0)));
     FUN_00403230(text, 64, "+%i", (int)(FUN_00401e20(0.0f, amount) + 0.5));
     FUN_00c00fcc(text, 64, "%");
-    label1->FUN_00bf11a0(0xfc4, text, 1);
+    label1->Tile_Set(0xfc4, text, 1);
     FUN_00403230(text, 64, "+%i", (int)(bonus + 0.5));
-    label2->FUN_00bf11a0(0xfc4, text, 1);
+    label2->Tile_Set(0xfc4, text, 1);
 }
 }
 
@@ -33716,8 +33738,8 @@ struct Tile {
     ListNode* tail;
 
     void FUN_00bee190(unsigned int property, float value, bool update);
-    Tile* FUN_00bed3c0(int id);
-    float FUN_00becf40(int id);
+    Tile* Tile_GetChildByID(int id);
+    float Tile_GetFloat(int id);
 };
 
 struct Value {
@@ -33726,7 +33748,7 @@ struct Value {
     void* unk08;
 
     void* GetItem() { return unk08; }
-    float FUN_0047cf30(bool flag);
+    float ItemChange_GetItemHealth(bool flag);
     bool ItemChange_GetWorn(bool flag);
 };
 
@@ -33780,8 +33802,8 @@ struct Player {
 extern Menu* DAT_01076f68;
 extern Player* DAT_0107a104;
 
-int __cdecl FUN_0045bd90(void* item);
-int __cdecl FUN_00584a00(int skill, float health, float value);
+int __cdecl TESValueForm_GetFormValue(void* item);
+int __cdecl GamePlayFormulas_GetRepairCost(int skill, float health, float value);
 
 // pdb: RepairServicesMenu::InitFunc | RepairServicesMenu.obj | fnv360_0822_retail, udata, high
 void __cdecl RepairServicesMenu_InitFunc(Tile* tile, Value* val)
@@ -33789,7 +33811,7 @@ void __cdecl RepairServicesMenu_InitFunc(Tile* tile, Value* val)
     if (!tile || !val)
         return;
 
-    int cost = FUN_00584a00(DAT_01076f68->unk9c, val->FUN_0047cf30(1), (float)FUN_0045bd90(val->GetItem()));
+    int cost = GamePlayFormulas_GetRepairCost(DAT_01076f68->unk9c, val->ItemChange_GetItemHealth(1), (float)TESValueForm_GetFormValue(val->GetItem()));
 
     float alpha;
     if (cost > 0 && cost <= DAT_0107a104->FUN_006f6480())
@@ -33801,10 +33823,10 @@ void __cdecl RepairServicesMenu_InitFunc(Tile* tile, Value* val)
     tile->FUN_00bee190(DAT_01076f5c, (float)cost, 1);
     DAT_01076f68->unk98 += cost;
     tile->tail->tile->FUN_00bee190(0xfa9, alpha, 1);
-    tile->FUN_00bed3c0(0x12)->FUN_00bee190(0xfa9, alpha, 1);
+    tile->Tile_GetChildByID(0x12)->FUN_00bee190(0xfa9, alpha, 1);
     tile->head->tile->FUN_00bee190(0xfa9, alpha, 1);
-    tile->FUN_00bee190(0xfa3, (float)(tile->FUN_00becf40(0xfac) >= 0.0f), 1);
-    tile->FUN_00bed3c0(0x12)->FUN_00bee190(0xfb1, (float)(val->FUN_0047cf30(1) * DAT_00dc8040), 1);
+    tile->FUN_00bee190(0xfa3, (float)(tile->Tile_GetFloat(0xfac) >= 0.0f), 1);
+    tile->Tile_GetChildByID(0x12)->FUN_00bee190(0xfb1, (float)(val->ItemChange_GetItemHealth(1) * DAT_00dc8040), 1);
     tile->FUN_00bee190(DAT_01076f54, (float)(alpha == 255.0), 1);
     if (val->ItemChange_GetWorn(0))
         tile->head->tile->FUN_00bee190(0xfa3, 1.0f, 1);
@@ -33854,7 +33876,7 @@ extern struct Terminal675* DAT_01077040;
 
 // pdb: SPECIALBookMenu::RefreshLeftAVButton | SPECIALBookMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apButton
-void __cdecl FUN_00675f10(struct Argument675* argument) {
+void __cdecl SPECIALBookMenu_RefreshLeftAVButton(struct Argument675* argument) {
     void* subject = argument->subject;
     int kind = DAT_0107a104->interior.vf1C(subject);
 
@@ -33879,22 +33901,22 @@ void __cdecl FUN_00675f10(struct Argument675* argument) {
 extern const char* DAT_00f64170;
 namespace f3m_0066fce0 {
 namespace MenuUpdate66FCE0 {
-struct Tile {float FUN_00becf40(int);void FUN_00bf11a0(int,const char*,bool);};
+struct Tile {float Tile_GetFloat(int);void Tile_Set(int,const char*,bool);};
 struct Option {
     Tile* tile;
     int id;
     void FUN_0066afb0(int& low,int& high);
-    bool FUN_0066b4c0(int);
+    bool RaceSexMenu_MenuOption_SetValue(int);
 };
 void Option::FUN_0066afb0(int& low,int& high)
 {
-    if(tile) {low=(int)tile->FUN_00becf40(0x1006);high=(int)tile->FUN_00becf40(0x1007);}
+    if(tile) {low=(int)tile->Tile_GetFloat(0x1006);high=(int)tile->Tile_GetFloat(0x1007);}
 }
 struct Node {Node* next;Node* previous;Option* option;};
 inline Option*& Next(Node*& node){Option*& value=node->option;node=node->next;return value;}
 struct List {
     Node* first;
-    void FUN_0066b600();
+    void RaceSexMenu_MenuOptionList_UpdateCurrentSelection();
     __forceinline Option* FindByID(int id) {
         Node* node=first;
         while(node) {Option* value=Next(node);if(value->id==id)return value;}
@@ -34047,60 +34069,60 @@ struct Owner {
     Choice** choices;
     int unkE4,unkE8;
     unsigned flags;
-    void FUN_0066e610(Option*);
-    bool FUN_0066d6c0(int,int,bool);
-    void FUN_0066d910(bool,bool,bool);
-    void FUN_0066bad0();
-    void FUN_0066dda0(int);
-    void FUN_0066bd10();
+    void RaceSexMenu_OnHairColorSliderChange(Option*);
+    bool RaceSexMenu_UpdateFaceSliderValues(int,int,bool);
+    void RaceSexMenu_UpdatePlayerHead(bool,bool,bool);
+    void RaceSexMenu_UpdatePlayerBody();
+    void RaceSexMenu_UpdatePlayerHair(int);
+    void RaceSexMenu_UpdatePlayerEyes();
     void FUN_0066ba80(void*);
-    void FUN_0066d560(Option*);
+    void RaceSexMenu_OnFaceSliderChange(Option*);
     void FUN_0066d8b0(int);
-    void FUN_0066fce0();
+    void RaceSexMenu_SliderRelease();
 };
 // pdb: RaceSexMenu::SliderRelease | RaceSexMenu.obj | fnv360_0822_retail, call_gap, medium
-void Owner::FUN_0066fce0()
+void Owner::RaceSexMenu_SliderRelease()
 {
-    if((unsigned)root->FUN_00becf40(0x1004)==6) {
-        FUN_0066e610(current);
+    if((unsigned)root->Tile_GetFloat(0x1004)==6) {
+        RaceSexMenu_OnHairColorSliderChange(current);
         flags&=~0x80u;
         return;
     }
     int id=current->id;
     if(id==0x21 || id==0x22) {
-        FUN_0066d560(current);
+        RaceSexMenu_OnFaceSliderChange(current);
         FUN_0066d8b0(current->id);
         if(static_cast<unsigned char>(flags>>8)&1) {
-            if(current->id==0x21)FUN_0066d910(false,true,false);
-            else FUN_0066d910(false,false,true);
+            if(current->id==0x21)RaceSexMenu_UpdatePlayerHead(false,true,false);
+            else RaceSexMenu_UpdatePlayerHead(false,false,true);
             flags&=~0x100u;
         }
         if(static_cast<unsigned char>(flags>>9)&1) {
-            FUN_0066bad0();
+            RaceSexMenu_UpdatePlayerBody();
             flags&=~0x200u;
         }
     } else if(id==0x18) {
-        config->TESNPC_CopyHeadData(choices[(int)current->tile->FUN_00becf40(0x1005)-1]);
+        config->TESNPC_CopyHeadData(choices[(int)current->tile->Tile_GetFloat(0x1005)-1]);
         List** view=views;
         unsigned count=20;
-        do {(*view)->FUN_0066b600();++view;}while(--count);
+        do {(*view)->RaceSexMenu_MenuOptionList_UpdateCurrentSelection();++view;}while(--count);
         unsigned retries=0;
-        while(FUN_0066d6c0(10,19,false) && retries++<3) {}
+        while(RaceSexMenu_UpdateFaceSliderValues(10,19,false) && retries++<3) {}
         retries=0;
-        while(FUN_0066d6c0(19,20,true) && retries++<3) {}
-        FUN_0066d910(true,true,false);
-        FUN_0066bad0();
-        FUN_0066dda0(1);
-        FUN_0066bd10();
+        while(RaceSexMenu_UpdateFaceSliderValues(19,20,true) && retries++<3) {}
+        RaceSexMenu_UpdatePlayerHead(true,true,false);
+        RaceSexMenu_UpdatePlayerBody();
+        RaceSexMenu_UpdatePlayerHair(1);
+        RaceSexMenu_UpdatePlayerEyes();
         flags&=~0x300u;
         FUN_0066ba80(config->value1b8);
         Option* found=views[6]->FindByID(0x1c);
         if(found) {
             if(found->tile && DAT_00f64170)
-                found->tile->FUN_00bf11a0(0x1009,DAT_00f64170,true);
+                found->tile->Tile_Set(0x1009,DAT_00f64170,true);
             int low,high;
             found->FUN_0066afb0(low,high);
-            found->FUN_0066b4c0(low);
+            found->RaceSexMenu_MenuOption_SetValue(low);
         }
         flags|=1;
     } else return;
@@ -34119,12 +34141,12 @@ namespace f3m_006746b0 {
 
 namespace f3m_6746b0 {
 int __cdecl FUN_00403230(char* buf, unsigned int size, const char* fmt, ...);
-void __cdecl FUN_0061a730(int a);
+void __cdecl Interface_PlayMenuSound(int a);
 
 struct Tile {
-    float FUN_00becf40(int id);
-    bool FUN_00becf80(int id);
-    void FUN_00bf11a0(int id, const char* str, bool flag);
+    float Tile_GetFloat(int id);
+    bool Tile_IsTrue(int id);
+    void Tile_Set(int id, const char* str, bool flag);
 };
 
 struct Menu6746b0 {
@@ -34136,23 +34158,23 @@ struct Menu6746b0 {
     int m_3c, m_40, m_44;
     float m_48;
 
-    void FUN_006746b0();
+    void SleepWaitMenu_DoIdle();
 };
 
 // pdb: SleepWaitMenu::DoIdle | SleepWaitMenu.obj | fnv360_0822_retail, vtable, medium
-void Menu6746b0::FUN_006746b0()
+void Menu6746b0::SleepWaitMenu_DoIdle()
 {
     char buf[0x104];
-    if (m_2c->FUN_00becf40(DAT_01076fd0) != m_48) {
-        if (m_38->FUN_00becf80(0xfaf)) {
-            FUN_0061a730(4);
+    if (m_2c->Tile_GetFloat(DAT_01076fd0) != m_48) {
+        if (m_38->Tile_IsTrue(0xfaf)) {
+            Interface_PlayMenuSound(4);
         }
-        float v = m_2c->FUN_00becf40(DAT_01076fd0);
+        float v = m_2c->Tile_GetFloat(DAT_01076fd0);
         m_48 = v;
         const char* prefix = v > 0.0f ? DAT_00f6468c : DAT_00f64698;
         int rounded = fnv_FloatToInt((float)(v + DAT_00db38a8));
         FUN_00403230(buf, 0x104, DAT_00e05410, rounded, prefix);
-        m_30->FUN_00bf11a0(0xfc4, buf, true);
+        m_30->Tile_Set(0xfc4, buf, true);
     }
 }
 }
@@ -34170,10 +34192,10 @@ struct State {
 };
 struct Renderer {
     int unk00;
-    void FUN_00bcf5d0(int index, int flags);
+    void BSAudio_KillAllOfType(int index, int flags);
 };
 struct Queue {
-    void FUN_00433a30(bool enable, int flags);
+    void TES_ShowLoadingMenu(bool enable, int flags);
 };
 struct Interface {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -34190,33 +34212,33 @@ extern Renderer* DAT_011790c8;
 extern State* DAT_0107a0d4;
 extern Queue* DAT_0107a0d8;
 void Interface_HideMenus();
-void FUN_0061cfd0(int value);
+void Interface_CloseAllSupportMenus(int value);
 Interface* FUN_00be78d0();
 }
 
 // pdb: StartMenu::ChooseMainMenu | StartMenu.obj | fnv360_0721_retail, call_seq, medium
-void FUN_00679960()
+void StartMenu_ChooseMainMenu()
 {
     delete c679960::DAT_010770ac;
     c679960::Interface_HideMenus();
-    c679960::FUN_0061cfd0(0);
-    c679960::DAT_011790c8->FUN_00bcf5d0(-1, 0);
+    c679960::Interface_CloseAllSupportMenus(0);
+    c679960::DAT_011790c8->BSAudio_KillAllOfType(-1, 0);
     if (c679960::FUN_00be78d0()) {
         c679960::FUN_00be78d0()->active88 = false;
         c679960::FUN_00be78d0()->visible87 = true;
     }
     c679960::DAT_0107a0d4->flag02 = true;
-    c679960::DAT_0107a0d8->FUN_00433a30(true, 0);
+    c679960::DAT_0107a0d8->TES_ShowLoadingMenu(true, 0);
 }
 
 // @f3 0x00673520
 namespace f3m_00673520 {
 namespace Eligible301 {
-struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090();virtual bool blocked();unsigned char type;float FUN_0047cda0();};struct Check {bool FUN_00451d90();};Check* FUN_00451da0(Item*);bool TESContainer_IsGold(Item*);void* FUN_004566c0(Item*);
-struct Object {int unk00,unk04;Item* item;double FUN_0047cf30(int);};extern float DAT_00f6192c,DAT_00eaad58;extern double DAT_00dc2d10;
+struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090();virtual bool blocked();unsigned char type;float FUN_0047cda0();};struct Check {bool FUN_00451d90();};Check* TESBipedModelForm_GetFormAsBipedModel(Item*);bool TESContainer_IsGold(Item*);void* TESHealthForm_GetFormAsHealthForm(Item*);
+struct Object {int unk00,unk04;Item* item;double ItemChange_GetItemHealth(int);};extern float DAT_00f6192c,DAT_00eaad58;extern double DAT_00dc2d10;
 // pdb: RepairServicesMenu::FilterFunc | RepairServicesMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apItem
-bool FUN_00673520(Object* object){Item* item=object->item;Check* check=FUN_00451da0(item);if(!item||(check&&!check->FUN_00451d90())||TESContainer_IsGold(item)||item->blocked()||!FUN_004566c0(item))return true;if(object->FUN_0047cf30(1)>=DAT_00f6192c*DAT_00dc2d10)return true;if(item->type==24&&item->FUN_0047cda0()<=0.0f)return true;return false;}
+bool RepairServicesMenu_FilterFunc(Object* object){Item* item=object->item;Check* check=TESBipedModelForm_GetFormAsBipedModel(item);if(!item||(check&&!check->FUN_00451d90())||TESContainer_IsGold(item)||item->blocked()||!TESHealthForm_GetFormAsHealthForm(item))return true;if(object->ItemChange_GetItemHealth(1)>=DAT_00f6192c*DAT_00dc2d10)return true;if(item->type==24&&item->FUN_0047cda0()<=0.0f)return true;return false;}
 }
 
 
@@ -34253,13 +34275,13 @@ struct SoundHandle {
     int iState;
     bool FUN_00bd0160();
     void BSSoundHandle_Stop();
-    void FUN_00bd00c0();
+    void BSSoundHandle_Play();
 };
 
 struct SoundNode {
     SoundHandle kHandle;
     SoundNode* pkNext;
-    void FUN_0063fda0();
+    void BSSimpleList_RemoveAll_2();
 };
 
 class Subtitles {
@@ -34285,8 +34307,8 @@ public:
 };
 
 struct AudioMgr {
-    SoundHandle FUN_00bcfcd0(const char* name, int flags, int extra);
-    void FUN_00bcf8e0();
+    SoundHandle BSAudio_GetSoundHandleByName(const char* name, int flags, int extra);
+    void BSAudio_ExitDialogue();
 };
 
 extern AudioMgr* DAT_011790c8;
@@ -34306,22 +34328,22 @@ struct MenuView6649e0 {
     unsigned int m_uiStartTime;
     float m_fFadeDuration;
 
-    void FUN_006649e0();
+    void MapMenu_StopNoteSound();
 };
 
 // pdb: MapMenu::StopNoteSound | MapMenu.obj | fnv360_0822_retail, ustr, medium
-void MenuView6649e0::FUN_006649e0()
+void MenuView6649e0::MapMenu_StopNoteSound()
 {
     if (m_pkCurrent && m_pkCurrent->kHandle.FUN_00bd0160())
         m_pkCurrent->kHandle.BSSoundHandle_Stop();
-    m_kSounds.FUN_0063fda0();
+    m_kSounds.BSSimpleList_RemoveAll_2();
     m_kSubtitles.Clear();
     m_fSoundVolume = 0.0f;
     m_pkCurrent = 0;
     m_uiStartTime = 0;
     m_bLoading = false;
-    DAT_011790c8->FUN_00bcfcd0("UIPipBoyHolotapeStop", 0x121, 0).FUN_00bd00c0();
-    DAT_011790c8->FUN_00bcf8e0();
+    DAT_011790c8->BSAudio_GetSoundHandleByName("UIPipBoyHolotapeStop", 0x121, 0).BSSoundHandle_Play();
+    DAT_011790c8->BSAudio_ExitDialogue();
     DAT_0107903a = false;
 }
 
@@ -34376,7 +34398,7 @@ struct Menu675e50 {
     B64 b2, b3, b4;
     B16 b5, b6; B64 b7;
     void* items180[10];
-    int FUN_00674df0();
+    int SPECIALBookMenu_GetTotalPointsUsed();
 };
 
 }
@@ -34391,7 +34413,7 @@ void __cdecl FUN_00675e50(Arg675e50* arg)
 {
     if (!arg->obj04 || !arg->obj08)
         return;
-    int diff = ((Menu675e50*)DAT_01077040)->max58 - ((Menu675e50*)DAT_01077040)->FUN_00674df0();
+    int diff = ((Menu675e50*)DAT_01077040)->max58 - ((Menu675e50*)DAT_01077040)->SPECIALBookMenu_GetTotalPointsUsed();
     if (diff == 0) {
         arg->node0c->flags30 |= 1;
         arg->node10->flags30 |= 1;
@@ -34423,7 +34445,7 @@ struct UpdatePacket
 
 struct PlayerCharacter
 {
-    void* FUN_0076ff40(int a, int b);
+    void* PlayerCharacter_Get3D_2(int a, int b);
 };
 extern PlayerCharacter* DAT_0107a104;
 
@@ -34434,7 +34456,7 @@ struct SceneRoot
 };
 extern SceneRoot* DAT_0116efc4;
 
-bool __cdecl FUN_0061ead0();
+bool __cdecl InterfaceManager_IsInPipboyMenu();
 
 struct MenuNode
 {
@@ -34458,15 +34480,15 @@ struct InterfaceManager
     MenuNode* node16c;
     int unk170;
     MenuNode* node174;
-    MenuNode* GetActiveNode() { return FUN_0061ead0() ? node174 : node16c; }
+    MenuNode* GetActiveNode() { return InterfaceManager_IsInPipboyMenu() ? node174 : node16c; }
 };
 extern InterfaceManager* DAT_01075b24;
 
 // pdb: RaceSexMenu::NiUpdatePlayer3D | RaceSexMenu.obj | fnv360_0822_retail, call_gap, medium
-void __cdecl FUN_0066aee0()
+void __cdecl RaceSexMenu_NiUpdatePlayer3D()
 {
     SceneRoot* root = DAT_0116efc4;
-    root->FUN_00ae4250(DAT_0107a104->FUN_0076ff40(0, 0));
+    root->FUN_00ae4250(DAT_0107a104->PlayerCharacter_Get3D_2(0, 0));
     UpdatePacket update;
     DAT_0116efc4->FUN_008264c0(update);
     if (DAT_01075b24->GetActiveNode())
@@ -34689,7 +34711,7 @@ extern Manager* DAT_0107a104;
 extern Lookup* DAT_01077040;
 // pdb: SPECIALBookMenu::RefreshActorValue | SPECIALBookMenu.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apTextItem
-void FUN_00675d90(Request* request) {
+void SPECIALBookMenu_RefreshActorValue(Request* request) {
  unsigned index=DAT_0107a104->resolver.Resolve(request->index);
  request->target->Apply(0,0,DAT_01077040->values[index]);
 }
@@ -34723,39 +34745,39 @@ struct Iface_669c30 {
 };
 extern Iface_669c30* DAT_01075b24;
 
-Item_669c30* __cdecl FUN_006683f0();
-void __cdecl FUN_00669690();
+Item_669c30* __cdecl MessageMenu_GetQueueHead();
+void __cdecl MessageMenu_ClearMessageQueueHead();
 
-struct Sub_669c30 { unsigned char FUN_00636fb0(int value); };
+struct Sub_669c30 { unsigned char ListBox_GetDataFor(int value); };
 
 struct Owner_669c30 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24;
     int values28[5];
     Sub_669c30 sub3c;
-    void FUN_00669c30(unsigned int id, int value);
+    void MessageMenu_DoClick(unsigned int id, int value);
 };
 
 // pdb: MessageMenu::DoClick | MessageMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Owner_669c30::FUN_00669c30(unsigned int id, int value)
+void Owner_669c30::MessageMenu_DoClick(unsigned int id, int value)
 {
     if (!value && id <= 4)
         value = values28[id];
     if (id == 6 && value) {
-        DAT_01075b24->unke4 = sub3c.FUN_00636fb0(value);
+        DAT_01075b24->unke4 = sub3c.ListBox_GetDataFor(value);
         DAT_01076ce9 = 1;
         if (DAT_01076cf0 < DAT_00f6b1a4) {
             Item_669c30* item = DAT_00f6b1a0[DAT_01076cf0];
             if (item && item->callback28)
-                FUN_006683f0()->callback28();
+                MessageMenu_GetQueueHead()->callback28();
         }
         DAT_01076ce9 = 0;
         if (DAT_01076cea) {
             DAT_01076cea = 0;
             return;
         }
-        FUN_00669690();
+        MessageMenu_ClearMessageQueueHead();
     }
 }
 }
@@ -34778,7 +34800,7 @@ struct Tile
     int unk20;
     int unk24;
     Tile* unk28;
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
 };
 
 struct Entry
@@ -35151,12 +35173,12 @@ struct Menu
     Tile* unkc0;
     Entry* unkc4;
 
-    void FUN_0066b8f0(int message, Tile* tile);
+    void RaceSexMenu_DoDownClick(int message, Tile* tile);
 };
 
 // pdb: RaceSexMenu::DoDownClick | RaceSexMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu::FUN_0066b8f0(int message, Tile* tile)
+void Menu::RaceSexMenu_DoDownClick(int message, Tile* tile)
 {
     switch (message)
     {
@@ -35164,10 +35186,10 @@ void Menu::FUN_0066b8f0(int message, Tile* tile)
     {
         unkc0 = tile;
         Tile* target = tile->unk28;
-        unsigned int index = (unsigned int)unk04->FUN_00becf40(0x1004);
+        unsigned int index = (unsigned int)unk04->Tile_GetFloat(0x1004);
         Entry* found = lists[index]->Find(target);
         unkc4 = found;
-        unkbc = (int)found->tile->FUN_00becf40(0x1005);
+        unkbc = (int)found->tile->Tile_GetFloat(0x1005);
     }
     case 1:
         unkb8 = DAT_01075b24->unk4ac * 1280.0 / DAT_00f4cc4c * DAT_01075b24->unk4d0;
@@ -35185,7 +35207,7 @@ typedef int (__cdecl* CompareFunc)(void* a, void* b);
 
 // pdb: BSSimpleList<ListBoxItem<BGSQuestObjective *> *>::ShellSort | MapMenu.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apArray, apCompareFn, aiCount
-void __stdcall FUN_00661a20(void** items, CompareFunc compare, int count)
+void __stdcall BSSimpleList_ShellSort(void** items, CompareFunc compare, int count)
 {
     int last = count - 1;
     int gap = 1;
@@ -35213,11 +35235,11 @@ void __stdcall FUN_00661a20(void** items, CompareFunc compare, int count)
 
 // @f3 0x00674eb0
 namespace f3m_00674eb0 {
-char* __cdecl FUN_008242a0(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 extern char* DAT_00e207a8;
 struct Name {
     char* text;
-    Name(const char* s) { if (!s) text = DAT_00e207a8; else text = FUN_008242a0(s); }
+    Name(const char* s) { if (!s) text = DAT_00e207a8; else text = NiGlobalStringTable_AddString(s); }
     ~Name() { if (text != DAT_00e207a8) { volatile long* p = (volatile long*)(text - 8); InterlockedDecrement(p); } }
 };
 struct C76 { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int type; };
@@ -35286,9 +35308,9 @@ extern float DAT_00dbcbd0,DAT_00dfcd00,DAT_00dc5c94;
 namespace f3m_00671b10 {
 namespace f3m_00671b10 {
 struct Tile {
- void FUN_00bf11a0(unsigned,const char*,bool);
+ void Tile_Set(unsigned,const char*,bool);
  void FUN_00bee190(unsigned,float,bool);
- bool FUN_00beac60(unsigned);
+ bool Tile_HasFadeControl(unsigned);
  void Tile_AddFadeControl(unsigned,float,float,float,bool);
 };
 struct Owner {
@@ -35299,10 +35321,10 @@ struct Owner {
 // pdb: RepairMenu::ShowErrorMessage | RepairMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: astrMessage
 void Owner::FUN_00671b10(const char* text){
- tile48->FUN_00bf11a0(0xfc4,text,true);
+ tile48->Tile_Set(0xfc4,text,true);
  tile4c->FUN_00bee190(0xfa3,0.0f,true);
  tile48->FUN_00bee190(0xfa3,1.0f,true);
- if(!tile48->FUN_00beac60(0xfa9))
+ if(!tile48->Tile_HasFadeControl(0xfa9))
   tile48->Tile_AddFadeControl(0xfa9,DAT_00dc5c94,DAT_00dfcd00,DAT_00dbcbd0,true);
 }
 }
@@ -35312,18 +35334,18 @@ void Owner::FUN_00671b10(const char* text){
 namespace f3m_0066ff30 {
 namespace Menu66ff30 {
 struct RecalcObject {
-    double FUN_00becf40(int attribute);
+    double Tile_GetFloat(int attribute);
 };
 struct RecalcEntry {
     RecalcObject* source;
     int kind;
     int parameter;
-    void FUN_0066b4c0(int amount);
+    void RaceSexMenu_MenuOption_SetValue(int amount);
     void Bounds(int& low, int& high)
     {
         if (source) {
-            low = (int)source->FUN_00becf40(0x1006);
-            high = (int)source->FUN_00becf40(0x1007);
+            low = (int)source->Tile_GetFloat(0x1006);
+            high = (int)source->Tile_GetFloat(0x1007);
         }
     }
 };
@@ -35354,20 +35376,20 @@ struct Object {
     int unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8;
     int unkac, unkb0, unkb4, unkb8, unkbc, unkc0;
     RecalcEntry* selected;
-    void FUN_0066b9b0();
-    void FUN_0066fce0();
-    void FUN_0066ff30();
+    void RaceSexMenu_MakePresetHeadList();
+    void RaceSexMenu_SliderRelease();
+    void RaceSexMenu_ChooseDefaultPreset();
 };
 // pdb: RaceSexMenu::ChooseDefaultPreset | RaceSexMenu.obj | fnv360_0822_retail, call_gap, medium
-void Object::FUN_0066ff30()
+void Object::RaceSexMenu_ChooseDefaultPreset()
 {
-    FUN_0066b9b0();
+    RaceSexMenu_MakePresetHeadList();
     selected = list->Find(0x18);
     int low;
     int high;
     selected->Bounds(low, high);
-    selected->FUN_0066b4c0(low);
-    FUN_0066fce0();
+    selected->RaceSexMenu_MenuOption_SetValue(low);
+    RaceSexMenu_SliderRelease();
     selected = 0;
 }
 }
@@ -35376,16 +35398,16 @@ void Object::FUN_0066ff30()
 // @f3 0x00668580
 namespace f3m_00668580 {
 namespace f3m_00668580 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct String {
  char* data;unsigned short length,capacity;
- ~String(){if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}
+ ~String(){if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}
 };
 struct FUN_00668580 {
  String first;void* buffer;String second,third;unsigned unk1c;String fourth;
  ~FUN_00668580();
 };
-inline void FreeBuffer(void* memory) throw(){DAT_01090a78.FUN_0086ba60(memory);}
+inline void FreeBuffer(void* memory) throw(){DAT_01090a78.MemoryManager_Deallocate(memory);}
 // pdb: MessageMenu::MessageMenuEntry::~MessageMenuEntry | MessageMenu.obj | fnv360_0822_retail, call_gap, low
 FUN_00668580::~FUN_00668580(){FreeBuffer(buffer);buffer=0;}
 }
@@ -35393,18 +35415,19 @@ FUN_00668580::~FUN_00668580(){FreeBuffer(buffer);buffer=0;}
 }   // namespace f3m_00668580
 
 // @f3 0x0067dea0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0067dea0 {
 class Tile {
 public:
     virtual ~Tile();
-    double FUN_00becf40(int id);
+    double Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, int update);
 };
 int __cdecl FUN_00bea9e0(const char* name);
 extern double DAT_00db38a8;
-struct Interface { void FUN_00623d70(Tile* tile, int id, int update); };
+struct Interface { void InterfaceManager_SetCurrentFocusTarget(Tile* tile, int id, int update); };
 extern Interface* DAT_01075b24;
-struct Pool { void FUN_0086ba60(void* p); };
+struct Pool { void MemoryManager_Deallocate(void* p); };
 extern Pool DAT_01090a78;
 
 struct Extra { void FUN_0047fd30(); };
@@ -35429,13 +35452,13 @@ public:
     unsigned short flags;
 
     bool GetFlag1() const { return (unsigned char)(flags >> 1) & 1; }
-    void FUN_0067de20();
-    bool FUN_0067dea0(Node* node, Node* prev);
+    void ListBox_Synchronize_13();
+    bool ListBox_Remove(Node* node, Node* prev);
 };
 
 // pdb: ListBox<BGSSaveLoadFileEntry *>::Remove | StartMenu.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkFirst, pkSecond
-bool Menu::FUN_0067dea0(Node* node, Node* prev)
+bool Menu::ListBox_Remove(Node* node, Node* prev)
 {
     if (node) {
     if (node->data->tile == current) {
@@ -35448,20 +35471,20 @@ bool Menu::FUN_0067dea0(Node* node, Node* prev)
             next = 0;
         current = next;
         if (next)
-            DAT_01075b24->FUN_00623d70(next, 0xfc3, 1);
+            DAT_01075b24->InterfaceManager_SetCurrentFocusTarget(next, 0xfc3, 1);
     }
     if (root && node->data->filtered)
         root->FUN_00bee190(FUN_00bea9e0("_num_filtered"),
-            (float)(root->FUN_00becf40(FUN_00bea9e0("_num_filtered")) - DAT_00db38a8), 1);
+            (float)(root->Tile_GetFloat(FUN_00bea9e0("_num_filtered")) - DAT_00db38a8), 1);
     delete node->data->tile;
     if (GetFlag1()) {
         Extra* extra = node->data->extra;
         if (extra) {
             extra->FUN_0047fd30();
-            DAT_01090a78.FUN_0086ba60(extra);
+            DAT_01090a78.MemoryManager_Deallocate(extra);
         }
     }
-    DAT_01090a78.FUN_0086ba60(node->data);
+    DAT_01090a78.MemoryManager_Deallocate(node->data);
     if (node == &head) {
         Node* second = head.next;
         if (second) {
@@ -35469,7 +35492,7 @@ bool Menu::FUN_0067dea0(Node* node, Node* prev)
             head.data = second->data;
             second->next = 0;
             second->FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(second);
+            DAT_01090a78.MemoryManager_Deallocate(second);
         } else {
             head.data = 0;
         }
@@ -35477,10 +35500,10 @@ bool Menu::FUN_0067dea0(Node* node, Node* prev)
         prev->next = node->next;
         node->next = 0;
         node->FUN_006c8220();
-        DAT_01090a78.FUN_0086ba60(node);
+        DAT_01090a78.MemoryManager_Deallocate(node);
     }
     if (flags & 1)
-        FUN_0067de20();
+        ListBox_Synchronize_13();
     return true;
     }
     return false;
@@ -35490,7 +35513,7 @@ bool Menu::FUN_0067dea0(Node* node, Node* prev)
 // @f3 0x0066e610
 namespace f3ns_0066e610 {
 struct Heap {
-    void FUN_0086ba60(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern Heap DAT_01090a78;
 
@@ -35501,11 +35524,11 @@ struct String {
     String() : data(0), length(0), capacity(0) {}
     ~String() {
         if (data)
-            DAT_01090a78.FUN_0086ba60(data);
+            DAT_01090a78.MemoryManager_Deallocate(data);
     }
     __declspec(noalias) int __cdecl FUN_00403a00(const char*, ...);
 };
-void __cdecl FUN_00403080();
+void __cdecl GameSettingCollection_Constructor();
 
 struct ColorVal {
     int packed;
@@ -35594,8 +35617,8 @@ extern const char DAT_00e07388[];
 extern const char DAT_00e07378[];
 
 struct Tile {
-    float FUN_00becf40(int);
-    __declspec(noalias) void FUN_00bf11a0(int, const char*, bool);
+    float Tile_GetFloat(int);
+    __declspec(noalias) void Tile_Set(int, const char*, bool);
 };
 struct Item {
     Tile* tile;
@@ -35646,18 +35669,18 @@ struct Owner {
     int m15;
     List* items;
     __declspec(noalias) void FUN_0066ba80(ColorVal);
-    void FUN_0066e480();
-    void FUN_0066e610(Item*);
+    void RaceSexMenu_ChangeHairColor();
+    void RaceSexMenu_OnHairColorSliderChange(Item*);
 };
 
 inline void SetText(Tile* tile, const char* text) {
     if (tile && text)
-        tile->FUN_00bf11a0(0x1009, text, true);
+        tile->Tile_Set(0x1009, text, true);
 }
 
 // pdb: RaceSexMenu::OnHairColorSliderChange | RaceSexMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apChangedSlider
-void Owner::FUN_0066e610(Item* item) {
+void Owner::RaceSexMenu_OnHairColorSliderChange(Item* item) {
     if (!item)
         return;
     int type = item->type;
@@ -35665,11 +35688,11 @@ void Owner::FUN_0066e610(Item* item) {
         Setting* name = 0;
         Setting* color = 0;
         String key;
-        key.FUN_00403a00(DAT_00e07388, (int)item->tile->FUN_00becf40(0x1005));
-        FUN_00403080();
+        key.FUN_00403a00(DAT_00e07388, (int)item->tile->Tile_GetFloat(0x1005));
+        GameSettingCollection_Constructor();
         DAT_010701a8->map.FUN_00bea7b0(key.data, color);
-        key.FUN_00403a00(DAT_00e07378, (int)item->tile->FUN_00becf40(0x1005));
-        FUN_00403080();
+        key.FUN_00403a00(DAT_00e07378, (int)item->tile->Tile_GetFloat(0x1005));
+        GameSettingCollection_Constructor();
         DAT_010701a8->map.FUN_00bea7b0(key.data, name);
         SetText(item->tile, name ? name->value.text : 0);
         ColorVal* value;
@@ -35684,19 +35707,20 @@ void Owner::FUN_0066e610(Item* item) {
         Item* selected = items->FindType(28);
         SetText(selected->tile, DAT_00f64170);
     }
-    FUN_0066e480();
+    RaceSexMenu_ChangeHairColor();
 }
 }
 
 // @f3 0x0066fbe0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0066fbe0 {
 namespace c4_0066fbe0 {
 
 struct Faction
 {
     bool FUN_005524e0();
-    bool FUN_005524f0();
-    bool FUN_00552500();
+    bool TESHair_CanBeMale();
+    bool TESHair_CanBeFemale();
 };
 
 struct FactionNode
@@ -35751,7 +35775,7 @@ struct NpcBase
     int unka0;
     int unka4;
     Checker* unka8;
-    Faction* FUN_0055f3f0(int rank);
+    Faction* TESRace_GetDefaultHair(int rank);
 };
 
 struct Npc;
@@ -35759,7 +35783,7 @@ struct Manager;
 
 struct Checker
 {
-    bool FUN_00551130(Npc* npc);
+    bool TESEyes_CanBeEyesForNPC(Npc* npc);
 };
 
 struct Npc
@@ -35870,12 +35894,12 @@ struct Npc
     int unk19c;
     Checker* unk1a0;
     int FUN_0054a930();
-    Manager* FUN_00554d90();
+    Manager* TESNPC_GetHair();
 };
 
 struct Manager
 {
-    bool FUN_00552510(Npc* npc);
+    bool TESHair_CanBeHairForNPC(Npc* npc);
 };
 
 
@@ -35941,35 +35965,35 @@ struct Menu
     int unk0e4;
     int unk0e8;
     unsigned int unkec;
-    void FUN_0066dda0(int value);
-    void FUN_0066bd10();
+    void RaceSexMenu_UpdatePlayerHair(int value);
+    void RaceSexMenu_UpdatePlayerEyes();
     Npc* GetNpc() const { return unkd8; }
-    void FUN_0066fbe0();
+    void RaceSexMenu_ValidateHairAndEyes();
 };
 
 // pdb: RaceSexMenu::ValidateHairAndEyes | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
-void Menu::FUN_0066fbe0()
+void Menu::RaceSexMenu_ValidateHairAndEyes()
 {
-    if (!GetNpc()->FUN_00554d90()->FUN_00552510(GetNpc()))
+    if (!GetNpc()->TESNPC_GetHair()->TESHair_CanBeHairForNPC(GetNpc()))
     {
         NpcBase* base = GetNpc()->unk110;
-        Faction* best = base->FUN_0055f3f0(GetNpc()->FUN_0054a930());
+        Faction* best = base->TESRace_GetDefaultHair(GetNpc()->FUN_0054a930());
         for (FactionNode* node = &GetNpc()->unk110->unk8c; !best && node && node->item; node = node->next)
         {
             if (node->item->FUN_005524e0())
             {
-                if ((GetNpc()->FUN_0054a930() == 0 && node->item->FUN_005524f0()) ||
-                    (GetNpc()->FUN_0054a930() == 1 && node->item->FUN_00552500()))
+                if ((GetNpc()->FUN_0054a930() == 0 && node->item->TESHair_CanBeMale()) ||
+                    (GetNpc()->FUN_0054a930() == 1 && node->item->TESHair_CanBeFemale()))
                     best = node->item;
             }
         }
         GetNpc()->unk198 = best;
-        FUN_0066dda0(1);
+        RaceSexMenu_UpdatePlayerHair(1);
     }
-    if (!GetNpc()->unk1a0->FUN_00551130(GetNpc()))
+    if (!GetNpc()->unk1a0->TESEyes_CanBeEyesForNPC(GetNpc()))
     {
         GetNpc()->unk1a0 = GetNpc()->unk110->unka8;
-        FUN_0066bd10();
+        RaceSexMenu_UpdatePlayerEyes();
     }
     unkec |= 3;
 }
@@ -35978,9 +36002,10 @@ void Menu::FUN_0066fbe0()
 }   // namespace f3m_0066fbe0
 
 // @f3 0x0066b9b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace N66B9B0 {
 extern const char DAT_00e04758[];
-unsigned int __cdecl FUN_00becd70(const char* name, int index);
+unsigned int __cdecl Tile_AddUserTrait(const char* name, int index);
 
 struct Tile {
     void FUN_00bee190(unsigned int id, float value, bool propagate);
@@ -35990,11 +36015,11 @@ struct Tile {
 struct MenuOption {
     Tile* tile;
     unsigned int color;
-    void FUN_0066b580(bool flag, unsigned int value);
+    void RaceSexMenu_MenuOption_SetRange(bool flag, unsigned int value);
     __forceinline void SetTileEnabled(bool enabled)
     {
         if (tile)
-            tile->Set(FUN_00becd70(DAT_00e04758, -1), enabled);
+            tile->Set(Tile_AddUserTrait(DAT_00e04758, -1), enabled);
     }
 };
 
@@ -36040,7 +36065,7 @@ struct NPC {
     __forceinline void* GetHair() { return hair; }
 };
 
-void __cdecl FUN_005595d0(void* hair, int sex, Selection* selection);
+void __cdecl TESNPC_FillCharGenPresetList(void* hair, int sex, Selection* selection);
 
 struct RaceSexMenu {
     int unk00;
@@ -36059,31 +36084,32 @@ struct RaceSexMenu {
     int unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8, unkac, unkb0, unkb4, unkb8, unkbc, unkc0, unkc4, unkc8, unkcc, unkd0, unkd4;
     NPC* npc;
     Selection selection;
-    void FUN_0066b9b0();
+    void RaceSexMenu_MakePresetHeadList();
 };
 
 // pdb: RaceSexMenu::MakePresetHeadList | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
-void RaceSexMenu::FUN_0066b9b0()
+void RaceSexMenu::RaceSexMenu_MakePresetHeadList()
 {
     selection.Clear();
-    FUN_005595d0(npc->GetHair(), npc->FUN_0054a930(), &selection);
+    TESNPC_FillCharGenPresetList(npc->GetHair(), npc->FUN_0054a930(), &selection);
     MenuOption* option = options->FindByColor(0x18);
     if (selection.IsEmpty()) {
         option->SetTileEnabled(false);
     } else {
         option->SetTileEnabled(true);
-        option->FUN_0066b580(true, selection.GetFlags());
+        option->RaceSexMenu_MenuOption_SetRange(true, selection.GetFlags());
     }
 }
 }
 
 // @f3 0x0066c7c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace RSM66c7c0 {
 extern const char DAT_00e072bc[];
 extern const char DAT_00e072a4[];
 
 struct Heap {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 
@@ -36095,14 +36121,14 @@ struct BSString {
     ~BSString()
     {
         if (data)
-            DAT_01090a78.FUN_0086ba60(data);
+            DAT_01090a78.MemoryManager_Deallocate(data);
     }
     __declspec(noalias) void FUN_00403a00(const char* format, ...);
     operator const char*() const { return data; }
 };
 
 struct Tile {
-    float FUN_00becf40(unsigned int id);
+    float Tile_GetFloat(unsigned int id);
 };
 
 struct Option {
@@ -36121,18 +36147,18 @@ struct RaceSexMenu {
     int unk0c;
     int unk10;
     Tile* tile;
-    int FUN_0066c330(const char* name, const char* templateName, int value, int flags);
-    int FUN_0066c7c0(const char* name, Option* option);
+    int RaceSexMenu_MenuOptionList_AddMenuOption(const char* name, const char* templateName, int value, int flags);
+    int RaceSexMenu_MenuOptionList_AddSubmenuOption(const char* name, Option* option);
 };
 
 // pdb: RaceSexMenu::MenuOptionList::AddSubmenuOption | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apDisplayText, apLinkTo
-int RaceSexMenu::FUN_0066c7c0(const char* name, Option* option)
+int RaceSexMenu::RaceSexMenu_MenuOptionList_AddSubmenuOption(const char* name, Option* option)
 {
     BSString text;
     text.FUN_00403a00(DAT_00e072bc, name, '>');
-    option->unk0c = (unsigned int)tile->FUN_00becf40(0x1004);
-    return FUN_0066c330(text, DAT_00e072a4, (unsigned int)option->tile->FUN_00becf40(0x1004), 0);
+    option->unk0c = (unsigned int)tile->Tile_GetFloat(0x1004);
+    return RaceSexMenu_MenuOptionList_AddMenuOption(text, DAT_00e072a4, (unsigned int)option->tile->Tile_GetFloat(0x1004), 0);
 }
 }
 
@@ -36143,7 +36169,7 @@ extern const char DAT_00e072a4[];
 extern const char* DAT_00f641d0;
 
 struct Heap {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 
@@ -36155,7 +36181,7 @@ struct BSString {
     ~BSString()
     {
         if (data)
-            DAT_01090a78.FUN_0086ba60(data);
+            DAT_01090a78.MemoryManager_Deallocate(data);
     }
     __declspec(noalias) void FUN_00403a00(const char* format, ...);
     operator const char*() const { return data; }
@@ -36190,8 +36216,8 @@ struct OptionList {
         }
         return 0;
     }
-    void FUN_0066c970(int type, const char* name, const char* templateName, unsigned int color);
-    void FUN_0066c0c0(unsigned int color);
+    void RaceSexMenu_MenuOptionList_InsertMenuOption(int type, const char* name, const char* templateName, unsigned int color);
+    void RaceSexMenu_MenuOptionList_RemoveMenuOption(unsigned int color);
 };
 
 struct NPC {
@@ -36217,35 +36243,36 @@ struct RaceSexMenu {
         unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8, unkac, unkb0, unkb4,
         unkb8, unkbc, unkc0, unkc4, unkc8, unkcc, unkd0, unkd4;
     NPC* npc;
-    void FUN_0066cb10();
+    void RaceSexMenu_ValidateHairOptionList();
 };
 
 // pdb: RaceSexMenu::ValidateHairOptionList | RaceSexMenu.obj | fnv360_0721_beta, call_seq, medium
-void RaceSexMenu::FUN_0066cb10()
+void RaceSexMenu::RaceSexMenu_ValidateHairOptionList()
 {
     bool exists = options->FindByColor(7) != 0;
     bool noSex = npc->FUN_0054a930() == 0;
     if (noSex && !exists) {
         BSString text;
         text.FUN_00403a00(DAT_00e072bc, DAT_00f641d0, '>');
-        options->FUN_0066c970(2, text, DAT_00e072a4, 7);
+        options->RaceSexMenu_MenuOptionList_InsertMenuOption(2, text, DAT_00e072a4, 7);
     } else if (exists && !noSex) {
-        options->FUN_0066c0c0(7);
+        options->RaceSexMenu_MenuOptionList_RemoveMenuOption(7);
     }
 }
 }
 
 // @f3 0x00675660
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_00675660 {
 void* __cdecl FUN_0089eb90(unsigned int size);
 extern char* DAT_00e207a8;
-char* __cdecl FUN_008242a0(const char* text);
+char* __cdecl NiGlobalStringTable_AddString(const char* text);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 
 struct FixedString {
     char* data;
-    FixedString(const char* text) { if (text == 0) data = DAT_00e207a8; else data = FUN_008242a0(text); }
+    FixedString(const char* text) { if (text == 0) data = DAT_00e207a8; else data = NiGlobalStringTable_AddString(text); }
     ~FixedString() { if (data != DAT_00e207a8) InterlockedDecrement((volatile long*)(data - 8)); }
 };
 struct NiPoint3 {
@@ -36287,15 +36314,15 @@ struct NiCamera {
     static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
     static void operator delete(void* p);
     NiCamera();
-    void FUN_00839f90(const NiFrustum& frustum);
-    void FUN_0083a590(const NiPoint3& worldPoint, const NiPoint3& worldUp);
+    void NiCamera_SetViewFrustum(const NiFrustum& frustum);
+    void NiCamera_LookAtWorldPoint(const NiPoint3& worldPoint, const NiPoint3& worldUp);
     void FUN_008264c0(NiUpdateData& data);
-    void FUN_008245d0(const FixedString& name);
+    void NiObjectNET_SetName(const FixedString& name);
     void SetMaxFarNearRatio(float ratio) { maxFarNearRatio = ratio; }
 };
 
 // pdb: SPECIALBookMenu::InitCamera | SPECIALBookMenu.obj | fnv360_0822_retail, call_gap, low
-NiCamera* __cdecl FUN_00675660()
+NiCamera* __cdecl SPECIALBookMenu_InitCamera()
 {
     NiCamera* camera = new NiCamera;
     NiRect port(0.0f, 1.0f, 1.0f, 0.0f);
@@ -36315,13 +36342,13 @@ NiCamera* __cdecl FUN_00675660()
     frustum.right = halfWidth * 0.75f;
     frustum.bottom = negHalfWidth * aspect * 0.75f;
     frustum.top = halfWidth * aspect * 0.75f;
-    camera->FUN_00839f90(frustum);
+    camera->NiCamera_SetViewFrustum(frustum);
     camera->translate = NiPoint3(0.0f, 0.0f, 1.0f);
     NiUpdateData update(0.0f);
     camera->FUN_008264c0(update);
-    camera->FUN_0083a590(NiPoint3(0.0f, 0.0f, 0.0f), NiPoint3(0.0f, 1.0f, 0.0f));
+    camera->NiCamera_LookAtWorldPoint(NiPoint3(0.0f, 0.0f, 0.0f), NiPoint3(0.0f, 1.0f, 0.0f));
     camera->lodAdjust = 1.0f;
-    camera->FUN_008245d0(FixedString("Surgery3DCamera"));
+    camera->NiObjectNET_SetName(FixedString("Surgery3DCamera"));
     return camera;
 }
 }
@@ -36370,11 +36397,11 @@ struct MessageMenu {
     int unk38;
     ListBox listBox;
     List buttons;
-    bool FUN_006694d0(int key);
+    bool MessageMenu_DoKey(int key);
 };
 // pdb: MessageMenu::DoKey | MessageMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiKey
-bool MessageMenu::FUN_006694d0(int key)
+bool MessageMenu::MessageMenu_DoKey(int key)
 {
     using namespace f3m_006698e0;
     bool result = false;
@@ -36416,7 +36443,7 @@ typedef int (__cdecl* CompareFunc)(void* a, void* b);
 
 struct Heap
 {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern int DAT_01090a78;
 
@@ -36425,17 +36452,17 @@ struct List
     void* item;
     List* next;
 
-    static void* operator new(unsigned int size) { return reinterpret_cast<Heap&>(DAT_01090a78).FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return reinterpret_cast<Heap&>(DAT_01090a78).MemoryManager_Allocate(size); }
     List(void* value) : item(value), next(0) {}
     void FUN_0062e600(CompareFunc compare);
-    void FUN_00661a20(void** items, CompareFunc compare, int count);
+    void BSSimpleList_ShellSort(void** items, CompareFunc compare, int count);
     void FUN_006c8220();
-    void FUN_0067cf50(CompareFunc compare);
+    void BSSimpleList_Sort(CompareFunc compare);
 };
 
 // pdb: BSSimpleList<TESObjectREFR *>::Sort | ProcessLists.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCompareFn
-void List::FUN_0067cf50(CompareFunc compare)
+void List::BSSimpleList_Sort(CompareFunc compare)
 {
     int count = 0;
     for (List* node = this; node; node = node->next)
@@ -36452,7 +36479,7 @@ void List::FUN_0067cf50(CompareFunc compare)
     int i = 0;
     for (List* node = this; i < count; i++, node = node->next)
         items[i] = node->item;
-    FUN_00661a20(items, compare, count);
+    BSSimpleList_ShellSort(items, compare, count);
     FUN_006c8220();
     List* previous = 0;
     List* current = this;
@@ -36476,6 +36503,7 @@ void List::FUN_0067cf50(CompareFunc compare)
 }
 
 // @f3 0x0066bd10
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 namespace S66bd10 {
 struct RefObj {
@@ -36860,15 +36888,15 @@ struct Npc {
     unsigned unk19c;
     NpcData* data;
 };
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Str {
     char* ptr; unsigned short len; unsigned short cap;
     Str() : ptr(0), len(0), cap(0) {}
-    ~Str() { if (ptr) DAT_01090a78.FUN_0086ba60(ptr); }
+    ~Str() { if (ptr) DAT_01090a78.MemoryManager_Deallocate(ptr); }
     __declspec(noalias) int __cdecl FUN_00403a00(const char* format, ...);
 };
-struct Loader { void FUN_004353f0(const char*, Ptr<RefObj>*, int, int); };
+struct Loader { void TES_CreateTextureImage(const char*, Ptr<RefObj>*, int, int); };
 extern Loader* DAT_0107a0d8;
 extern Player* DAT_0107a104;
 extern const char DAT_00dfbf7c[];
@@ -36930,12 +36958,12 @@ struct Menu {
     unsigned unk0d0;
     unsigned unk0d4;
     Npc* npc;
-    bool FUN_0066bd10();
-    void FUN_0066aee0();
+    bool RaceSexMenu_UpdatePlayerEyes();
+    void RaceSexMenu_NiUpdatePlayer3D();
 };
 }
 // pdb: RaceSexMenu::UpdatePlayerEyes | RaceSexMenu.obj | fnv360_0822_retail, strset, low
-bool S66bd10::Menu::FUN_0066bd10()
+bool S66bd10::Menu::RaceSexMenu_UpdatePlayerEyes()
 {
     Ptr<RefObj> head;
     Ptr<RefObj> face;
@@ -36958,7 +36986,7 @@ bool S66bd10::Menu::FUN_0066bd10()
         else
             path.FUN_00403a00(DAT_00dfbf88);
         Ptr<RefObj> texture;
-        DAT_0107a0d8->FUN_004353f0(path.ptr, &texture, 0, 0);
+        DAT_0107a0d8->TES_CreateTextureImage(path.ptr, &texture, 0, 0);
         if (texture) {
             Property* property = static_cast<Geometry*>(static_cast<RefObj*>(head))->FUN_00826590(3);
             Property* shader = (!property ? 0 : (property->kind >= 7 && property->kind <= 11 ? 1 : 0)) ? property : 0;
@@ -36970,7 +36998,7 @@ bool S66bd10::Menu::FUN_0066bd10()
                 shader->SetTexture(0, 0, texture);
         }
     }
-    FUN_0066aee0();
+    RaceSexMenu_NiUpdatePlayer3D();
     return true;
 }
 
@@ -37055,11 +37083,11 @@ struct S662470_Value {
 struct S662470_Tile {
     virtual ~S662470_Tile();
     S662470_List children;
-    S662470_Tile* FUN_00bed3c0(int id);
-    void FUN_00bef620();
+    S662470_Tile* Tile_GetChildByID(int id);
+    void Tile_Release();
     void FUN_00bee190(unsigned int id, float value, int update);
-    void FUN_00bf11a0(unsigned int id, const char* value, int update);
-    S662470_Value* FUN_00bece90(unsigned int id);
+    void Tile_Set(unsigned int id, const char* value, int update);
+    S662470_Value* Tile_GetValue(unsigned int id);
 };
 
 struct S662470_Manager {
@@ -37126,7 +37154,7 @@ struct S662470_QuestNode {
 };
 
 struct S662470_Player : S662470_Ref {
-    S662470_QuestNode* FUN_0076cf30();
+    S662470_QuestNode* PlayerCharacter_GetCurrentTargetList();
 };
 
 extern S662470_Player* DAT_0107a104;
@@ -37151,35 +37179,35 @@ struct S662470_Menu {
     int unk108;
     S662470_Xform* unk10c;
     S662470_Ref* MapMenu_GetWorldMapTrackingRef(S662470_Ref* ref, S662470_Path* path);
-    void FUN_00660030(S662470_Ref* from, S662470_Ref* to, S662470_Path* path, int a);
-    S662470_Point FUN_0065d600(S662470_Point pos, void* x);
-    void FUN_00662470();
+    void MapMenu_CreateWaypointPath(S662470_Ref* from, S662470_Ref* to, S662470_Path* path, int a);
+    S662470_Point MapMenu_WorldToMapCoord(S662470_Point pos, void* x);
+    void MapMenu_AddQuestMarkers();
 };
 
 static inline bool S662470_Valid(S662470_QuestNode* node) { return DAT_0107ba98 && node && node->quest; }
 
 // pdb: MapMenu::AddQuestMarkers | MapMenu.obj | fnv360_0822_retail, ustr, medium
-void S662470_Menu::FUN_00662470()
+void S662470_Menu::MapMenu_AddQuestMarkers()
 {
     S662470_Tile* child;
-    while ((child = unk74->FUN_00bed3c0(0x17)) != 0) {
+    while ((child = unk74->Tile_GetChildByID(0x17)) != 0) {
         unk74->children.Remove(child);
-        child->FUN_00bef620();
+        child->Tile_Release();
         delete child;
     }
-    while ((child = unk74->FUN_00bed3c0(0x19)) != 0) {
+    while ((child = unk74->Tile_GetChildByID(0x19)) != 0) {
         unk74->children.Remove(child);
-        child->FUN_00bef620();
+        child->Tile_Release();
         delete child;
     }
-    S662470_QuestNode* node = DAT_0107a104->FUN_0076cf30();
+    S662470_QuestNode* node = DAT_0107a104->PlayerCharacter_GetCurrentTargetList();
     while (S662470_Valid(node)) {
         S662470_Ref* ref = node->quest->TESQuestTarget_GetReference(1);
         S662470_Quest* quest = node->quest;
         S662470_Ref* target = mode == 29 ? MapMenu_GetWorldMapTrackingRef(ref, &quest->path) : quest->GetFirst();
         if (target) {
             if (mode == 29)
-                FUN_00660030(unk104, target, &node->quest->path, 0x19);
+                MapMenu_CreateWaypointPath(unk104, target, &node->quest->path, 0x19);
         } else if (ref) {
             if ((mode == 29 && !ref->TESObjectREFR_GetInterior()) || (mode == 28 && ref->cell == DAT_0107a104->cell))
                 target = node->quest->TESQuestTarget_GetReference(1);
@@ -37189,7 +37217,7 @@ void S662470_Menu::FUN_00662470()
             if (unk10c)
                 unk10c->TESObjectCELL_AdjustCoordForNorthRotation(&pos, &pos, 1);
             S662470_Point mapPos;
-            mapPos = FUN_0065d600(pos, target->FUN_004e8880());
+            mapPos = MapMenu_WorldToMapCoord(pos, target->FUN_004e8880());
             S662470_Tile* marker;
             if (mode == 29)
                 marker = DAT_01076bb8->Menu_RenderTemplate(unk74, "WorldMapQuestMarkerTemplate", 0);
@@ -37197,9 +37225,9 @@ void S662470_Menu::FUN_00662470()
                 marker = DAT_01076bb8->Menu_RenderTemplate(unk74, "LocalMapQuestMarkerTemplate", 0);
             marker->FUN_00bee190(DAT_01076ba0, mapPos.x, 1);
             marker->FUN_00bee190(DAT_01076b9c, mapPos.y, 1);
-            marker->FUN_00bf11a0(0xfcc, "glow_hud_compass_objective_marker.dds", 1);
+            marker->Tile_Set(0xfcc, "glow_hud_compass_objective_marker.dds", 1);
             marker->FUN_00bee190(0xfaa, 23.0f, 1);
-            S662470_Value* value = marker->FUN_00bece90(0xff5);
+            S662470_Value* value = marker->Tile_GetValue(0xff5);
             value->Tile_Value_ClearActions();
             value->FUN_00beec50(2000, mode == 29 ? unk3c : unk34, 0xff5);
             value->Tile_Value_CalculateValue(0);
@@ -37214,15 +37242,15 @@ void S662470_Menu::FUN_00662470()
 namespace MenuRefresh67E0F0 {
 struct Tile {
     void FUN_00bee190(unsigned,float,int);
-    void FUN_00bf11a0(int,const char*,int);
-    double FUN_00becf40(int);
-    void FUN_00bef830(int,float);
+    void Tile_Set(int,const char*,int);
+    double Tile_GetFloat(int);
+    void Tile_Poke(int,float);
     void Tile_AddFadeControl(int,float,float,float,int);
 };
 struct Item {Tile* tile;unsigned unk04;unsigned char filtered;};
 struct Node {Item* item;Node* next;};
-unsigned __cdecl FUN_0067d210(unsigned);
-void __cdecl FUN_0067d860(Tile*,Item*);
+unsigned __cdecl StartMenu_SaveLoadFilterFn(unsigned);
+void __cdecl StartMenu_InitializeSaveLoadListItem(Tile*,Item*);
 struct List {
     virtual ~List();
     virtual void v04();virtual void v08();virtual void v0c();virtual void v10();
@@ -37235,18 +37263,18 @@ struct List {
     unsigned short count;
     unsigned short unk1e;
     float height;
-    void FUN_0067aab0(unsigned char);
+    void ListBox_SetEnabled_6(unsigned char);
     bool FUN_0067c450(Tile*,int);
-    void FUN_0067db40(unsigned (__cdecl*)(unsigned));
+    void ListBox_Filter_5(unsigned (__cdecl*)(unsigned));
     unsigned FUN_0067aa50();
-    void FUN_00655800(void (__cdecl*)(Tile*,Item*),int,unsigned);
+    void ListBox_Traverse(void (__cdecl*)(Tile*,Item*),int,unsigned);
     __forceinline void Restore(int mode){
         if(!this) return;
         for(Node* n=&head;n && n->item;n=n->next)
             if(!n->item->filtered) FUN_0067c450(n->item->tile,mode);
     }
 };
-struct Focus {void FUN_00623d70(Tile*,int,int);};
+struct Focus {void InterfaceManager_SetCurrentFocusTarget(Tile*,int,int);};
 extern Focus* DAT_01075b24;
 extern unsigned char DAT_01075b28;
 extern unsigned char DAT_01075cac;
@@ -37256,7 +37284,7 @@ extern const char* DAT_00f65244;
 extern const char DAT_00e04748[];
 extern const char DAT_00e08140[];
 extern const char DAT_00e08010[];
-int __cdecl FUN_00becd70(const char*,int);
+int __cdecl Tile_AddUserTrait(const char*,int);
 struct Owner {
     int unk000;
     int unk004;
@@ -37355,45 +37383,45 @@ struct Owner {
     float elapsed;
     int unk1a8,unk1ac,unk1b0,unk1b4,unk1b8,unk1bc,unk1c0,unk1c4,unk1c8;
     unsigned property;
-    void FUN_0067e0f0();
+    void StartMenu_FinishPrepSaveLoad();
 };
 // pdb: StartMenu::FinishPrepSaveLoad | StartMenu.obj | fnv360_0822_retail, ustr, medium
-void Owner::FUN_0067e0f0()
+void Owner::StartMenu_FinishPrepSaveLoad()
 {
     if(static_cast<unsigned char>(flags>>3)&1) {
         Tile* first=controls.GetAt(0,0);
         first->FUN_00bee190(property,1.0f,1);
-        controls.GetAt(0,0)->FUN_00bf11a0(0xfc4,DAT_00f64a58,1);
+        controls.GetAt(0,0)->Tile_Set(0xfc4,DAT_00f64a58,1);
     } else {
-        controls.GetAt(0,0)->FUN_00bf11a0(0xfc4,DAT_00f64a64,1);
+        controls.GetAt(0,0)->Tile_Set(0xfc4,DAT_00f64a64,1);
         Tile* first=controls.GetAt(0,0);
         first->FUN_00bee190(property,0.0f,1);
     }
-    controls.FUN_0067aab0(1);
+    controls.ListBox_SetEnabled_6(1);
     controls.Restore(1);
-    controls.FUN_0067db40(FUN_0067d210);
+    controls.ListBox_Filter_5(StartMenu_SaveLoadFilterFn);
     if(DAT_01075b28 && !DAT_01075cac) {
         Tile* focused=controls.GetAt(0,0);
-        DAT_01075b24->FUN_00623d70(focused,0xfc3,1);
+        DAT_01075b24->InterfaceManager_SetCurrentFocusTarget(focused,0xfc3,1);
         Tile* slider=controls.slider;
-        slider->FUN_00bee190(FUN_00becd70(DAT_00e04748,-1),0.0f,0);
+        slider->FUN_00bee190(Tile_AddUserTrait(DAT_00e04748,-1),0.0f,0);
         slider=controls.slider;
-        slider->FUN_00bef830(FUN_00becd70(DAT_00e08140,-1),1.0f);
+        slider->Tile_Poke(Tile_AddUserTrait(DAT_00e08140,-1),1.0f);
     }
     elapsed=0.0f;
-    controls.FUN_00655800(FUN_0067d860,0,controls.FUN_0067aa50());
+    controls.ListBox_Traverse(StartMenu_InitializeSaveLoadListItem,0,controls.FUN_0067aa50());
     tile40->FUN_00bee190(0x1004,1.0f,1);
     if(static_cast<unsigned char>(flags>>20)&1) {
         tile3c->FUN_00bee190(0xfaf,1.0f,1);
         return;
     }
-    int alpha=FUN_00becd70(DAT_00e08010,-1);
-    if(tile40->FUN_00becf40(alpha)<255.0)
+    int alpha=Tile_AddUserTrait(DAT_00e08010,-1);
+    if(tile40->Tile_GetFloat(alpha)<255.0)
         tile40->Tile_AddFadeControl(alpha,0.0f,255.0f,0.25f,0);
-    alpha=FUN_00becd70(DAT_00e08010,-1);
-    if(tile3c->FUN_00becf40(alpha)<255.0)
+    alpha=Tile_AddUserTrait(DAT_00e08010,-1);
+    if(tile3c->Tile_GetFloat(alpha)<255.0)
         tile3c->Tile_AddFadeControl(alpha,0.0f,255.0f,0.25f,0);
-    tile38->FUN_00bf11a0(0xfc4,DAT_00f65244,1);
+    tile38->Tile_Set(0xfc4,DAT_00f65244,1);
 }
 }
 
@@ -37402,13 +37430,13 @@ void Owner::FUN_0067e0f0()
 namespace f3m_00668c30 {
 
 struct Str_00668c30 : std::string {
-    Str_00668c30& FUN_00668c30(const size_type _Off, size_type _N0,
+    Str_00668c30& std_basic_string_replace_2(const size_type _Off, size_type _N0,
         const char* _Ptr, size_type _Count);
 };
 
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::replace | MessageMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: _Off, _N0, _Ptr, _Count
-Str_00668c30& Str_00668c30::FUN_00668c30(const size_type _Off, size_type _N0,
+Str_00668c30& Str_00668c30::std_basic_string_replace_2(const size_type _Off, size_type _N0,
     const char* _Ptr, size_type _Count)
 {   // replace [_Off, _Off + _N0) with [_Ptr, _Ptr + _Count)
     if (_Inside(_Ptr))
@@ -37452,8 +37480,8 @@ extern const char* DAT_0106cb94;
 extern float DAT_01090bac;
 extern char* DAT_0109b220;
 
-extern "C" bool __cdecl FUN_0061c490(int);
-extern "C" void* __cdecl FUN_00424d50(TypeInfo*, void*);
+extern "C" bool __cdecl Interface_IsTopMenuID(int);
+extern "C" void* __cdecl BSFaceGenMorphData_DynamicCast(TypeInfo*, void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 struct NiFixedString {
@@ -37533,13 +37561,13 @@ struct Menu {
     bool unk54;
     int unk58;
     SceneObject* unk5c;
-    void FUN_00675470();
+    void SPECIALBookMenu_DoIdle();
 };
 
 // pdb: SPECIALBookMenu::DoIdle | SPECIALBookMenu.obj | fnv360_0822_retail, vtable, medium
-void Menu::FUN_00675470()
+void Menu::SPECIALBookMenu_DoIdle()
 {
-    if (!FUN_0061c490(0x424))
+    if (!Interface_IsTopMenuID(0x424))
         return;
     KeyDevice* device = DAT_0107a0d4->FUN_006e4eb0();
     int key = 0x1e;
@@ -37569,7 +37597,7 @@ void Menu::FUN_00675470()
             unk54 = true;
         }
         while (controller) {
-            if (FUN_00424d50(&DAT_01091f0c, controller)) {
+            if (BSFaceGenMorphData_DynamicCast(&DAT_01091f0c, controller)) {
                 NiUpdateData data(unk50);
                 controller->Update(data);
                 break;
@@ -37587,19 +37615,19 @@ namespace MenuList66C330 {
 struct Tile {
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;
     Tile* parent;
-    float FUN_00becf40(int property);
+    float Tile_GetFloat(int property);
     void FUN_00bee190(int property,float value,bool propagate);
-    void FUN_00bf11a0(int property,const char* text,bool propagate);
-    void FUN_00bf1eb0(bool dirty);
+    void Tile_Set(int property,const char* text,bool propagate);
+    void Tile_UpdateTile(bool dirty);
 };
-struct Heap {void* FUN_0086b930(unsigned size);};
+struct Heap {void* MemoryManager_Allocate(unsigned size);};
 extern Heap DAT_01090a78;
 struct Row {
     Tile* tile;
     unsigned id;
     void* object;
     Row():tile(0),object(0){}
-    static void* operator new(unsigned size) throw(){return DAT_01090a78.FUN_0086b930(size);}
+    static void* operator new(unsigned size) throw(){return DAT_01090a78.MemoryManager_Allocate(size);}
 };
 struct Node {Node* next;Node* previous;Row* row;};
 typedef void* ListPos;
@@ -37611,7 +37639,7 @@ struct Menu {
     Tile* Menu_RenderTemplate(Tile* parent,const char* name,int flags);
 };
 extern Menu* DAT_01076dd4;
-int __cdecl FUN_00becd70(const char*,int);
+int __cdecl Tile_AddUserTrait(const char*,int);
 float __cdecl FUN_00401e20(float,float);
 extern const char DAT_00e0727c[];
 extern const char DAT_00e07288[];
@@ -37620,8 +37648,8 @@ struct RowList {
     Node* first;
     Node* last;
     Count count;
-    ListPos FUN_004968c0(ListPos,Row* const&);
-    ListPos FUN_006e9670(Row* const&);
+    ListPos NiTPointerListBase_InsertBefore(ListPos,Row* const&);
+    ListPos NiTPointerListBase_AddTail(Row* const&);
     ListPos GetHeadPos() const { return first; }
     ListPos GetPrevPos(ListPos pos) const { return pos ? ((Node*)pos)->previous : 0; }
     Row* const& Get(ListPos pos) const { return ((Node*)pos)->row; }
@@ -37646,9 +37674,9 @@ struct Owner : RowList {
     float height;
     int unk1c;
     Row* selected;
-    Row* FUN_0066c330(const char*,const char*,unsigned,ListPos);
+    Row* RaceSexMenu_MenuOptionList_AddMenuOption(const char*,const char*,unsigned,ListPos);
 };
-ListPos RowList::FUN_004968c0(ListPos pos,Row* const& value)
+ListPos RowList::NiTPointerListBase_InsertBefore(ListPos pos,Row* const& value)
 {
     Node* before=(Node*)pos;
     Node* n=count.FUN_00423640();
@@ -37661,7 +37689,7 @@ ListPos RowList::FUN_004968c0(ListPos pos,Row* const& value)
     ++count.value;
     return n;
 }
-ListPos RowList::FUN_006e9670(Row* const& value)
+ListPos RowList::NiTPointerListBase_AddTail(Row* const& value)
 {
     Node* n=count.FUN_00423640();
     n->row=value;
@@ -37675,19 +37703,19 @@ ListPos RowList::FUN_006e9670(Row* const& value)
 }
 // pdb: RaceSexMenu::MenuOptionList::AddMenuOption | RaceSexMenu.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: apDisplayText, apTemplate, aiID, apIter
-Row* Owner::FUN_0066c330(const char* text,const char* name,unsigned id,ListPos pos)
+Row* Owner::RaceSexMenu_MenuOptionList_AddMenuOption(const char* text,const char* name,unsigned id,ListPos pos)
 {
     if(!text || !DAT_01076dd4 || !DAT_01076dd4->root || !tile)
         return 0;
     Row* added=new Row;
-    int position=(int)tile->FUN_00becf40(0x1004);
+    int position=(int)tile->Tile_GetFloat(0x1004);
     added->id=id;
     added->tile=DAT_01076dd4->Menu_RenderTemplate(DAT_01076dd4->root,name,0);
-    added->tile->FUN_00bf11a0(0xfc4,text,true);
+    added->tile->Tile_Set(0xfc4,text,true);
     added->tile->FUN_00bee190(0x1004,(float)position,true);
     added->tile->FUN_00bee190(0xfaf,1.0f,true);
-    if(pos) FUN_004968c0(pos,added);
-    else FUN_006e9670(added);
+    if(pos) NiTPointerListBase_InsertBefore(pos,added);
+    else NiTPointerListBase_AddTail(added);
     pos=FindPos(added);
     while(pos) {
         ListPos prev=GetPrevPos(pos);
@@ -37695,17 +37723,17 @@ Row* Owner::FUN_0066c330(const char* text,const char* name,unsigned id,ListPos p
         Row* current=GetNext(pos);
         double y;
         if(previous)
-            y=(double)previous->tile->FUN_00becf40(0xfb0)+previous->tile->FUN_00becf40(0xfa2);
+            y=(double)previous->tile->Tile_GetFloat(0xfb0)+previous->tile->Tile_GetFloat(0xfa2);
         else {
             Tile* parent=current->tile->parent;
-            y=parent->FUN_00becf40(FUN_00becd70(DAT_00e0727c,-1));
+            y=parent->Tile_GetFloat(Tile_AddUserTrait(DAT_00e0727c,-1));
         }
         current->tile->FUN_00bee190(0xfa2,(float)y,true);
-        current->tile->FUN_00bf1eb0(false);
+        current->tile->Tile_UpdateTile(false);
     }
-    height=FUN_00401e20(height,(float)added->tile->FUN_00becf40(0xfb0));
+    height=FUN_00401e20(height,(float)added->tile->Tile_GetFloat(0xfb0));
     if(position<4 && added->id<4)
-        added->tile->FUN_00bf11a0(0xfcb,DAT_00e07288,true);
+        added->tile->Tile_Set(0xfcb,DAT_00e07288,true);
     if(!selected) {
         selected=added;
         added->tile->FUN_00bee190(0xfd6,2.0f,true);
@@ -37786,8 +37814,8 @@ struct S662a90_List {
 struct S662a90_Tile {
     virtual ~S662a90_Tile();
     S662a90_List children;
-    S662a90_Tile* FUN_00bed3c0(int id);
-    __declspec(noalias) void FUN_00bef620();
+    S662a90_Tile* Tile_GetChildByID(int id);
+    __declspec(noalias) void Tile_Release();
 };
 
 struct S662a90_Menu {
@@ -37802,16 +37830,16 @@ struct S662a90_Menu {
 // pdb: MapMenu::DeletePlayerMarker | MapMenu.obj | fnv360_1110_retail, objrun + bridge(call_gap|call_gap_sim), high
 void S662a90_Menu::MapMenu_DeletePlayerMarker()
 {
-    S662a90_Tile* first = unk74->FUN_00bed3c0(0x18);
+    S662a90_Tile* first = unk74->Tile_GetChildByID(0x18);
     S662a90_Tile* child = first;
     if (first) {
         unk74->children.FUN_0066bcc0(&child);
-        first->FUN_00bef620();
+        first->Tile_Release();
         delete first;
     }
-    while ((child = unk74->FUN_00bed3c0(0x1a)) != 0) {
+    while ((child = unk74->Tile_GetChildByID(0x1a)) != 0) {
         unk74->children.Remove(child);
-        child->FUN_00bef620();
+        child->Tile_Release();
         delete child;
     }
 }
@@ -37827,8 +37855,8 @@ struct TileP {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24;
     TileP* unk28;
-    bool FUN_00beac40();
-    TileP* FUN_00bed3c0(int id);
+    bool Tile_IsVisible();
+    TileP* Tile_GetChildByID(int id);
 };
 
 struct InterfaceP {
@@ -37841,7 +37869,7 @@ struct InterfaceP {
     TileP* unkbc;
     int unkc0; int unkc4; int unkc8;
     TileP* unkcc;
-    void FUN_00623d70(int a, int id, int b);
+    void InterfaceManager_SetCurrentFocusTarget(int a, int id, int b);
 };
 extern InterfaceP* DAT_01075b24;
 
@@ -37849,10 +37877,10 @@ struct SoundP {
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00bd00c0();
+    void BSSoundHandle_Play();
 };
 struct AudioP {
-    SoundP* FUN_00bcfcd0(SoundP* out, const char* name, int flags, int b);
+    SoundP* BSAudio_GetSoundHandleByName(SoundP* out, const char* name, int flags, int b);
 };
 extern AudioP* DAT_011790c8;
 
@@ -37867,9 +37895,9 @@ extern InputP* DAT_0107a0d4;
 extern const char* DAT_00f62c94;
 extern const char* DAT_00f62ca0;
 
-bool __cdecl FUN_0061c490(int id);
-bool __cdecl FUN_00477b00();
-void __cdecl FUN_0061a7c0(TileP* tile);
+bool __cdecl Interface_IsTopMenuID(int id);
+bool __cdecl Interface_Has360Controller();
+void __cdecl Interface_SetCurrentFocusTarget(TileP* tile);
 void __cdecl FUN_0066c550();
 void __cdecl FUN_00619700(TileP* tile, int a, int b, void (__cdecl* callback)(), int c, int d,
                           const char* button1, const char* button2, int e);
@@ -37908,19 +37936,19 @@ struct PipMenuP {
     int unke0; int unke4; int unke8;
     unsigned int unkec;
 
-    int FUN_00684310();
-    PipItemP* Current() { return unk28[FUN_00684310()]; }
-    bool FUN_0066ce10(int index);
-    bool FUN_0066cf90(int key, float unused);
+    int RaceSexMenu_GetActiveList();
+    PipItemP* Current() { return unk28[RaceSexMenu_GetActiveList()]; }
+    bool RaceSexMenu_SetActiveList(int index);
+    bool RaceSexMenu_DoGamepad(int key, float unused);
 };
 
 // pdb: RaceSexMenu::DoGamepad | RaceSexMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool PipMenuP::FUN_0066cf90(int key, float unused)
+bool PipMenuP::RaceSexMenu_DoGamepad(int key, float unused)
 {
     SoundP okSound;
     SoundP modeSound;
-    if (FUN_0061c490(GetID())) {
+    if (Interface_IsTopMenuID(GetID())) {
 
     if (key >= 0) {
         int delta = DAT_0107a0d4->FUN_006e4eb0(0, 7)->FUN_00be7ee0();
@@ -37934,19 +37962,19 @@ bool PipMenuP::FUN_0066cf90(int key, float unused)
     case 10:
     {
         int next = Current()->GetNext();
-        if (FUN_0066ce10(next)) {
-            DAT_011790c8->FUN_00bcfcd0(&okSound, "UIMenuOK", 0x121, 0)->FUN_00bd00c0();
+        if (RaceSexMenu_SetActiveList(next)) {
+            DAT_011790c8->BSAudio_GetSoundHandleByName(&okSound, "UIMenuOK", 0x121, 0)->BSSoundHandle_Play();
         }
         return true;
     }
     case 13:
     case 14: {
-        int index = FUN_00684310();
+        int index = RaceSexMenu_GetActiveList();
         while (index >= 4)
             index = unk28[index]->GetNext();
-        bool changed = key == 13 ? FUN_0066ce10(unk28[index]->GetNext()) : FUN_0066ce10(unk28[index]->GetPrev());
+        bool changed = key == 13 ? RaceSexMenu_SetActiveList(unk28[index]->GetNext()) : RaceSexMenu_SetActiveList(unk28[index]->GetPrev());
         if (changed)
-            DAT_011790c8->FUN_00bcfcd0(&modeSound, "UIPipBoyMode", 0x121, 0)->FUN_00bd00c0();
+            DAT_011790c8->BSAudio_GetSoundHandleByName(&modeSound, "UIPipBoyMode", 0x121, 0)->BSSoundHandle_Play();
         else if (key == 14)
             FUN_00619700(unk98, 0, 0, FUN_0066c550, 1, 0x12, DAT_00f62ca0, DAT_00f62c94, 0);
         return true;
@@ -37957,17 +37985,17 @@ bool PipMenuP::FUN_0066cf90(int key, float unused)
     case 16: {
         InterfaceP* iface = DAT_01075b24;
         TileP* tile = iface->unkbc;
-        if (!tile && !FUN_00477b00()) {
+        if (!tile && !Interface_Has360Controller()) {
             tile = iface->unkcc;
             while (tile && tile->unk28 != unk78)
                 tile = tile->unk28;
         }
-        if (tile == unk88 && key == 3 && unk8c->FUN_00beac40()) {
-            FUN_0061a7c0(unk8c);
+        if (tile == unk88 && key == 3 && unk8c->Tile_IsVisible()) {
+            Interface_SetCurrentFocusTarget(unk8c);
             return true;
         }
-        if (tile == unk8c && key == 4 && unk88->FUN_00beac40()) {
-            FUN_0061a7c0(unk88);
+        if (tile == unk8c && key == 4 && unk88->Tile_IsVisible()) {
+            Interface_SetCurrentFocusTarget(unk88);
             return true;
         }
         if (tile) {
@@ -37982,7 +38010,7 @@ bool PipMenuP::FUN_0066cf90(int key, float unused)
                 id = 0x64;
             else
                 return false;
-            TileP* child = tile->FUN_00bed3c0(id);
+            TileP* child = tile->Tile_GetChildByID(id);
             if (child) {
                 SetChild(id, child);
                 return true;
@@ -37990,25 +38018,25 @@ bool PipMenuP::FUN_0066cf90(int key, float unused)
         }
     }
     case 1:
-        return unk28[FUN_00684310()]->RaceSexMenu_MenuOptionList_DoGamepad(key);
+        return unk28[RaceSexMenu_GetActiveList()]->RaceSexMenu_MenuOptionList_DoGamepad(key);
     case 2: {
         TileP* active = DAT_01075b24->unkbc;
         if (active == unk88 || active == unk8c)
             return true;
-        if (unk28[FUN_00684310()]->RaceSexMenu_MenuOptionList_DoGamepad(key))
+        if (unk28[RaceSexMenu_GetActiveList()]->RaceSexMenu_MenuOptionList_DoGamepad(key))
             return true;
-        if (unk88->FUN_00beac40()) {
+        if (unk88->Tile_IsVisible()) {
             PipItemP* item = Current();
-            DAT_01075b24->FUN_00623d70(0, 0xfc3, 1);
+            DAT_01075b24->InterfaceManager_SetCurrentFocusTarget(0, 0xfc3, 1);
             item->unk20 = 0;
-            FUN_0061a7c0(unk88);
+            Interface_SetCurrentFocusTarget(unk88);
             return true;
         }
-        if (unk8c->FUN_00beac40()) {
+        if (unk8c->Tile_IsVisible()) {
             PipItemP* item = Current();
-            DAT_01075b24->FUN_00623d70(0, 0xfc3, 1);
+            DAT_01075b24->InterfaceManager_SetCurrentFocusTarget(0, 0xfc3, 1);
             item->unk20 = 0;
-            FUN_0061a7c0(unk8c);
+            Interface_SetCurrentFocusTarget(unk8c);
             return true;
         }
         break;
@@ -38021,9 +38049,10 @@ bool PipMenuP::FUN_0066cf90(int key, float unused)
 }
 
 // @f3 0x006720c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace S6720c0_ {
 
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 
 struct Form;
@@ -38042,11 +38071,11 @@ struct FUN_0040eda0 {
     short FUN_0040ac80();
     void ExtraDataList_DuplicateExtraListForContainer(ExtraList*);
     void ExtraDataList_SetCount(short);
-    void FUN_0040b160(float);
+    void ExtraDataList_SetHealth(float);
     bool ExtraDataList_CompareListForContainer(ExtraList*, bool);
-    void FUN_0040b510(int);
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    void ExtraDataList_SetScriptLocals(int);
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Node {
@@ -38054,13 +38083,13 @@ struct Node {
     Node* next;
     Node(ExtraList* d) : data(d), next(0) {}
     void FUN_006c8220();
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 
 struct List : Node {
     void FUN_0049fac0(Node*);
-    void FUN_00421610(ExtraList**);
-    void Remove(ExtraList* x) { FUN_00421610(&x); }
+    void BSSimpleList_Remove(ExtraList**);
+    void Remove(ExtraList* x) { BSSimpleList_Remove(&x); }
     void AddHead(ExtraList* item)
     {
         if (!item) return;
@@ -38079,7 +38108,7 @@ struct List : Node {
             data = n->data;
             n->next = 0;
             n->FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(n);
+            DAT_01090a78.MemoryManager_Deallocate(n);
         } else {
             data = 0;
         }
@@ -38090,13 +38119,13 @@ struct Entry {
     List* extraLists;
     int countDelta;
     Form* type;
-    float FUN_0047cf30(bool);
+    float ItemChange_GetItemHealth(bool);
     Form* GetType() { return type; }
     List* GetLists() { return extraLists; }
 };
 extern Entry* DAT_01076eec;
 
-struct Changes { Entry* FUN_0047e180(Form*, int, int); };
+struct Changes { Entry* InventoryChanges_GetObjectInList(Form*, int, int); };
 
 struct Values { int FUN_005a29a0(int); };
 struct Player {
@@ -38109,14 +38138,14 @@ struct Player {
 };
 extern Player* DAT_0107a104;
 
-float __cdecl FUN_00584860(int, float, float, int*);
+float __cdecl GamePlayFormulas_GetRepairedCondition(int, float, float, int*);
 unsigned int __cdecl FUN_00456720(Form*);
-Changes* __cdecl FUN_0047e090(Player*);
+Changes* __cdecl InventoryChanges_GetInventoryChanges(Player*);
 
 
 static __forceinline void ApplyRepair(float ratio)
 {
-    Entry* entry = FUN_0047e090(DAT_0107a104)->FUN_0047e180(DAT_01076eec->GetType(), 1, 0);
+    Entry* entry = InventoryChanges_GetInventoryChanges(DAT_0107a104)->InventoryChanges_GetObjectInList(DAT_01076eec->GetType(), 1, 0);
     List* fl = DAT_01076eec->GetLists();
     ExtraList* form = fl ? fl->data : 0;
     ExtraList* removed = form;
@@ -38125,7 +38154,7 @@ static __forceinline void ApplyRepair(float ratio)
     int total = form->FUN_0040ac80();
     copy->ExtraDataList_DuplicateExtraListForContainer(form);
     copy->ExtraDataList_SetCount(1);
-    copy->FUN_0040b160(ratio);
+    copy->ExtraDataList_SetHealth(ratio);
     DAT_01076eec->extraLists->RemoveHead();
     if (total > 1) form->ExtraDataList_SetCount(total - 1);
     for (Node* n = entry->extraLists; n && n->data; n = n->next) {
@@ -38140,23 +38169,23 @@ static __forceinline void ApplyRepair(float ratio)
             entry->extraLists->AddHead(copy);
             DAT_01076eec->extraLists->AddHead(copy);
         } else {
-            form->FUN_0040b160(ratio);
+            form->ExtraDataList_SetHealth(ratio);
             DAT_01076eec->extraLists->AddHead(form);
         }
     } else if (total == 1) {
-        entry->extraLists->FUN_00421610(&removed);
+        entry->extraLists->BSSimpleList_Remove(&removed);
     }
     if (found || total == 1) {
-        copy->FUN_0040b510(0);
+        copy->ExtraDataList_SetScriptLocals(0);
         delete copy;
     }
 }
 
 // pdb: RepairMenu::RepairItem | RepairMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apSparePart
-void __stdcall FUN_006720c0(Entry* item)
+void __stdcall RepairMenu_RepairItem(Entry* item)
 {
-    float ratio = (float)(FUN_00584860(DAT_0107a104->values.FUN_005a29a0(39), DAT_01076eec->FUN_0047cf30(true), item->FUN_0047cf30(true), 0) / 100.0);
+    float ratio = (float)(GamePlayFormulas_GetRepairedCondition(DAT_0107a104->values.FUN_005a29a0(39), DAT_01076eec->ItemChange_GetItemHealth(true), item->ItemChange_GetItemHealth(true), 0) / 100.0);
     ratio = ratio < 1.0f ? ratio : 1.0f;
     ratio = FUN_00456720(DAT_01076eec->GetType()) * ratio;
     ApplyRepair(ratio);
@@ -38176,26 +38205,26 @@ extern char DAT_00f460fc, DAT_00f46b24;
 #include <string.h>
 int __cdecl FUN_00c04d3e(char*,unsigned int);
 struct MenuRoot {
-    float FUN_00becf40(int);
+    float Tile_GetFloat(int);
     void FUN_00bee190(int,float);
-    void FUN_00bf11a0(int,const char*,bool);
+    void Tile_Set(int,const char*,bool);
 };
 struct UIItem { MenuRoot* root; unsigned int unk04; void* unk08;
     void SetData(void* value) { unk08=value; }
 };
-namespace f66fHeap { struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; }
+namespace f66fHeap { struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; }
 struct FUN_0066c6d0 {
     MenuRoot* unk00; unsigned int unk04; void* unk08; int unk0c,unk10,unk14; float unk18;
     void (*unk1c)(); unsigned int unk20;
-    static void* operator new(unsigned int size) { return f66fHeap::DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { f66fHeap::DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return f66fHeap::DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { f66fHeap::DAT_01090a78.MemoryManager_Deallocate(p); }
     FUN_0066c6d0(int,const char*);
-    UIItem* FUN_0066c330(const char*,const char*,int,int);
-    UIItem* AddText(const char* text,int id) { return FUN_0066c330(text,f3m_0066c6d0::DAT_00e072a4,id,0); }
-    UIItem* FUN_0066c8c0(const char*,int,int,int,int,float);
-    void FUN_0066c7c0(const char*,FUN_0066c6d0*);
+    UIItem* RaceSexMenu_MenuOptionList_AddMenuOption(const char*,const char*,int,int);
+    UIItem* AddText(const char* text,int id) { return RaceSexMenu_MenuOptionList_AddMenuOption(text,f3m_0066c6d0::DAT_00e072a4,id,0); }
+    UIItem* RaceSexMenu_MenuOptionList_AddSliderOption(const char*,int,int,int,int,float);
+    void RaceSexMenu_MenuOptionList_AddSubmenuOption(const char*,FUN_0066c6d0*);
     void FUN_0066b050(FUN_0066c6d0*);
-    void FUN_0066b600();
+    void RaceSexMenu_MenuOptionList_UpdateCurrentSelection();
     void SetCallback(void (*fn)()) { unk1c=fn; }
     void SetMode(int value) { unk0c=value; }
 };
@@ -38723,9 +38752,9 @@ extern float DAT_01076e64;
 float __stdcall Tile_GetMaximumDepth(int);
 int __cdecl FUN_00476910();
 void __cdecl FUN_0066ae80();
-void __cdecl FUN_0066adc0();
-void __cdecl FUN_0066ae00();
-void __cdecl FUN_0066ae40();
+void __cdecl RaceSexMenu_IsPlayerRace();
+void __cdecl RaceSexMenu_IsPlayerHair();
+void __cdecl RaceSexMenu_IsPlayerEyes();
 void __cdecl FUN_0066b0f0();
 extern const char* DAT_00f6417c;
 extern const char* DAT_00f64188;
@@ -38765,22 +38794,22 @@ template <class T> bool BSStringT<T>::Set(const T* text,unsigned int length) {
             if(text) memcpy(pString,text,count+1);
             else pString[0]=0;
         } else {
-            if(pString) f66fHeap::DAT_01090a78.FUN_0086ba60(pString);
+            if(pString) f66fHeap::DAT_01090a78.MemoryManager_Deallocate(pString);
             pString=0; sMaxLen=0;
         }
     } else {
         T* previous=pString;
-        pString=(T*)f66fHeap::DAT_01090a78.FUN_0086b930(length+1);
+        pString=(T*)f66fHeap::DAT_01090a78.MemoryManager_Allocate(length+1);
         if(text) memcpy(pString,text,count+1); else pString[0]=0;
-        if(previous) f66fHeap::DAT_01090a78.FUN_0086ba60(previous);
+        if(previous) f66fHeap::DAT_01090a78.MemoryManager_Deallocate(previous);
         sMaxLen=(unsigned short)(length>65535 ? 65535 : length);
     }
     sLen=(unsigned short)(count>65535 ? 65535 : count);
     return count!=0;
 }
-template <class T> BSStringT<T>::~BSStringT() { if(pString) f66fHeap::DAT_01090a78.FUN_0086ba60(pString); pString=0; sMaxLen=0; sLen=0; }
+template <class T> BSStringT<T>::~BSStringT() { if(pString) f66fHeap::DAT_01090a78.MemoryManager_Deallocate(pString); pString=0; sMaxLen=0; sLen=0; }
 template <class T> BSStringT<T>::BSStringT() { pString=0; sLen=0; sMaxLen=0; }
-struct ClearPart { void FUN_00bd00c0(bool); };
+struct ClearPart { void BSSoundHandle_Play(bool); };
 template <class T> inline T& BSSimpleList<T>::GetItem() { return m_item; }
 template <class T> inline BSSimpleList<T>* BSSimpleList<T>::GetNext() { return m_pkNext; }
 struct NamePart { unsigned int unk00; const char* unk04; const char* __cdecl Text() const { return unk04; } };
@@ -38816,23 +38845,23 @@ struct MenuInit {
     unsigned int unk118;
     unsigned int unk11c;
     unsigned int unk120;
-    void FUN_0066e7b0();
-    void FUN_0066b9b0();
-    void FUN_0066ce10(int);
-    void FUN_00bfd010(int);
-    void FUN_0066ffc0(int mode);
+    void RaceSexMenu_AddFaceSliders();
+    void RaceSexMenu_MakePresetHeadList();
+    void RaceSexMenu_SetActiveList(int);
+    void Menu_PrepForVisibility(int);
+    void RaceSexMenu__Create(int mode);
 };
 // pdb: RaceSexMenu::_Create | RaceSexMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aeContext
-void MenuInit::FUN_0066ffc0(int mode) {
-    if (unk04->FUN_00becf40(0xfa7)==6006.0f || unk04->FUN_00becf40(0xfa7)==102.0)
+void MenuInit::RaceSexMenu__Create(int mode) {
+    if (unk04->Tile_GetFloat(0xfa7)==6006.0f || unk04->Tile_GetFloat(0xfa7)==102.0)
         unk04->FUN_00bee190(0xfad,Tile_GetMaximumDepth(1));
     f66f::DAT_01075b24->unk4d8.InterfaceManager_TutorialManager_ShowMessage(15,0x40c,0x200);
-    unk04->FUN_00bf11a0(0x1005,f66f::DAT_00dfa38c,true);
-    unk04->FUN_00bf11a0(0x1006,f66f::DAT_00dff2d4,true);
+    unk04->Tile_Set(0x1005,f66f::DAT_00dfa38c,true);
+    unk04->Tile_Set(0x1006,f66f::DAT_00dff2d4,true);
     TESBoundObject* baseObject = f66f::DAT_0107a104->unk1c;
     unkd8=dynamic_cast<TESNPC*>(baseObject);
-    unk88->FUN_00bf11a0(0xfc4,DAT_01076e84,true);
+    unk88->Tile_Set(0xfc4,DAT_01076e84,true);
     BSStringT<char> labels[4];
     switch(mode) {
     case 2:
@@ -38851,9 +38880,9 @@ DAT_00f641ac,DAT_00f641b8,DAT_00f641c4,DAT_00f641d0,DAT_00f641dc,DAT_00f63aec,DA
     };
     for (int i=0;i<20;++i) controls[i] = new FUN_0066c6d0(i,names[i]);
     controls[0]->SetCallback(FUN_0066ae80);
-    controls[1]->SetCallback(FUN_0066adc0);
-    controls[5]->SetCallback(FUN_0066ae00);
-    controls[8]->SetCallback(FUN_0066ae40);
+    controls[1]->SetCallback(RaceSexMenu_IsPlayerRace);
+    controls[5]->SetCallback(RaceSexMenu_IsPlayerHair);
+    controls[8]->SetCallback(RaceSexMenu_IsPlayerEyes);
     controls[7]->SetCallback(FUN_0066b0f0);
     controls[0]->AddText(DAT_00f639b4,21);
     controls[0]->AddText(DAT_00f639c0,22);
@@ -38863,32 +38892,32 @@ DAT_00f641ac,DAT_00f641b8,DAT_00f641c4,DAT_00f641d0,DAT_00f641dc,DAT_00f63aec,DA
             item->SetData(node->GetItem());
         }
     }
-    controls[2]->FUN_0066c8c0(DAT_00f641e8,24,1,20,0x80000001,f66f::DAT_00dbea4c);
-    controls[2]->FUN_0066c7c0(DAT_00f641ac,controls[4]);
+    controls[2]->RaceSexMenu_MenuOptionList_AddSliderOption(DAT_00f641e8,24,1,20,0x80000001,f66f::DAT_00dbea4c);
+    controls[2]->RaceSexMenu_MenuOptionList_AddSubmenuOption(DAT_00f641ac,controls[4]);
     controls[2]->AddText(DAT_00f641f4,25);
-    controls[3]->FUN_0066c7c0(DAT_00f641b8,controls[5]);
-    controls[3]->FUN_0066c7c0(DAT_00f641c4,controls[6]);
-    if (!unkd8->FUN_0054a930()) controls[3]->FUN_0066c7c0(DAT_00f641d0,controls[7]);
+    controls[3]->RaceSexMenu_MenuOptionList_AddSubmenuOption(DAT_00f641b8,controls[5]);
+    controls[3]->RaceSexMenu_MenuOptionList_AddSubmenuOption(DAT_00f641c4,controls[6]);
+    if (!unkd8->FUN_0054a930()) controls[3]->RaceSexMenu_MenuOptionList_AddSubmenuOption(DAT_00f641d0,controls[7]);
     else controls[7]->SetMode(3);
-    controls[4]->FUN_0066c7c0(DAT_00f63aec,controls[9]);
-    controls[4]->FUN_0066c7c0(DAT_00f63af8,controls[19]);
-    controls[4]->FUN_0066c7c0(DAT_00f641dc,controls[8]);
+    controls[4]->RaceSexMenu_MenuOptionList_AddSubmenuOption(DAT_00f63aec,controls[9]);
+    controls[4]->RaceSexMenu_MenuOptionList_AddSubmenuOption(DAT_00f63af8,controls[19]);
+    controls[4]->RaceSexMenu_MenuOptionList_AddSubmenuOption(DAT_00f641dc,controls[8]);
     unsigned int color=unkd8->unk1b8;
     const char* colorName=DAT_00f64170;
-    UIItem* colorItem=controls[6]->FUN_0066c8c0(DAT_00f641e8,28,0,15,0x80000001,f66f::DAT_00dbea4c);
-    if (colorItem->root && colorName) colorItem->root->FUN_00bf11a0(0x1009,colorName,true);
-    controls[6]->FUN_0066c8c0(DAT_00f64200,29,0,255,(unsigned char)color,f66f::DAT_00e07428);
-    controls[6]->FUN_0066c8c0(DAT_00f6420c,30,0,255,(color>>8)&255,f66f::DAT_00e07428);
+    UIItem* colorItem=controls[6]->RaceSexMenu_MenuOptionList_AddSliderOption(DAT_00f641e8,28,0,15,0x80000001,f66f::DAT_00dbea4c);
+    if (colorItem->root && colorName) colorItem->root->Tile_Set(0x1009,colorName,true);
+    controls[6]->RaceSexMenu_MenuOptionList_AddSliderOption(DAT_00f64200,29,0,255,(unsigned char)color,f66f::DAT_00e07428);
+    controls[6]->RaceSexMenu_MenuOptionList_AddSliderOption(DAT_00f6420c,30,0,255,(color>>8)&255,f66f::DAT_00e07428);
     color >>= 16;
-    controls[6]->FUN_0066c8c0(DAT_00f64218,31,0,255,(unsigned char)color,f66f::DAT_00e07428);
+    controls[6]->RaceSexMenu_MenuOptionList_AddSliderOption(DAT_00f64218,31,0,255,(unsigned char)color,f66f::DAT_00e07428);
     for (BSSimpleList<HairChoice*>* hair=&DAT_0106cdcc->unk44;hair && hair->GetItem();hair=hair->GetNext()) {
         if (hair->GetItem()->FUN_00544680()) {
             UIItem* item=controls[7]->AddText(hair->GetItem()->HairName::Text(),27);
             item->SetData(hair->GetItem());
         }
     }
-    for (int j=10;j<19;++j) controls[9]->FUN_0066c7c0(names[j],controls[j]);
-    FUN_0066e7b0();
+    for (int j=10;j<19;++j) controls[9]->RaceSexMenu_MenuOptionList_AddSubmenuOption(names[j],controls[j]);
+    RaceSexMenu_AddFaceSliders();
     BSStringT<char> prompt;
     int selection;
     switch (mode) {
@@ -38896,11 +38925,11 @@ DAT_00f641ac,DAT_00f641b8,DAT_00f641c4,DAT_00f641d0,DAT_00f641dc,DAT_00f63aec,DA
         unk90.Set(f66f::DAT_00e07404,0); prompt.Set(DAT_00f64260,0);
         controls[0]->FUN_0066b050(controls[1]); controls[1]->FUN_0066b050(controls[2]); controls[2]->FUN_0066b050(controls[3]);
         unka0=-4.7f; unka4=55.0f; unka8=-0.84f; unk120=3; unkac=-11.4f; unkb0=135.0f; unkb4=-0.8f;
-        selection=(mode==1); FUN_0066b9b0(); break;
+        selection=(mode==1); RaceSexMenu_MakePresetHeadList(); break;
     case 3:
         unk90.Set(f66f::DAT_00e073c8,0); prompt.Set(DAT_00f64194,0);
         selection=2; unka0=-5.2f; unka4=55.0f; unk120=selection; unka8=-0.84f; unkac=-12.4f; unkb0=135.0f; unkb4=-0.77f;
-        FUN_0066b9b0(); break;
+        RaceSexMenu_MakePresetHeadList(); break;
     case 2:
         unk90.Set(f66f::DAT_00e0739c,0); prompt.Set(DAT_00f641a0,0);
         selection=3; unka0=-7.4f; unka4=80.0f; unk120=selection; unka8=-0.84f; unkac=-12.4f; unkb0=135.0f; unkb4=-0.8f;
@@ -38914,11 +38943,11 @@ unk98.PrintfString(f66f::DAT_00e06fe8,DAT_00f64254,promptText);
     float high=DAT_01076e64>DAT_00db38a8 ? 1.0f : DAT_01076e64;
     float amount=high<DAT_00db38b0 ? 0.0f : high;
     unkc8=unkd0=amount;
-    controls[0]->FUN_0066b600(); controls[1]->FUN_0066b600(); controls[7]->FUN_0066b600();
-    ((ClearPart*)&unkf0)->FUN_00bd00c0(false);
-    ((ClearPart*)&unkfc)->FUN_00bd00c0(false);
-    FUN_0066ce10(selection);
-    FUN_00bfd010(0);
+    controls[0]->RaceSexMenu_MenuOptionList_UpdateCurrentSelection(); controls[1]->RaceSexMenu_MenuOptionList_UpdateCurrentSelection(); controls[7]->RaceSexMenu_MenuOptionList_UpdateCurrentSelection();
+    ((ClearPart*)&unkf0)->BSSoundHandle_Play(false);
+    ((ClearPart*)&unkfc)->BSSoundHandle_Play(false);
+    RaceSexMenu_SetActiveList(selection);
+    Menu_PrepForVisibility(0);
 }
 
 // @f3 0x0066aa40
@@ -38926,11 +38955,11 @@ extern const float FUN_00db38b8;
 namespace f3m_0066aa40 {
 namespace f3m_0066aa40 {
 struct QTile66a {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, int update);
 };
 extern void (__cdecl* DAT_01076dc0)(int);
-void __cdecl FUN_0066aa00();
+void __cdecl QuantityMenu_Close();
 
 struct QMenu66a {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
@@ -38938,25 +38967,25 @@ struct QMenu66a {
     QTile66a* unk28;
     int unk2c; int unk30;
     QTile66a* unk34;
-    void FUN_0066aa40(int code, int unused);
+    void QuantityMenu_DoClick(int code, int unused);
 };
 
 // pdb: QuantityMenu::DoClick | QuantityMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void QMenu66a::FUN_0066aa40(int code, int unused)
+void QMenu66a::QuantityMenu_DoClick(int code, int unused)
 {
-    float v = unk34->FUN_00becf40(0xfc4);
+    float v = unk34->Tile_GetFloat(0xfc4);
     switch (code) {
     case 4:
     case 5:
         if (DAT_01076dc0) {
             DAT_01076dc0(code == 4 ? fnv_FloatToInt(v) : 0);
         }
-        FUN_0066aa00();
+        QuantityMenu_Close();
         break;
     case 1:
     case 2: {
-        float m = unk28->FUN_00becf40(0x1004);
+        float m = unk28->Tile_GetFloat(0x1004);
         float d = (code == 2) ? 1.0f : FUN_00db38b8;
         float n = d + v;
         float c = (n > 0) ? n : 0;
@@ -38996,7 +39025,7 @@ struct UpdatePacket
         : value(v), b04(a), b05(b), b06(0), b07(0), b08(0) {}
 };
 
-char* __cdecl FUN_008242a0(const char* text);
+char* __cdecl NiGlobalStringTable_AddString(const char* text);
 extern char* FUN_00e207a8;
 extern int (__stdcall *DAT_00d9b064)(void* value);
 
@@ -39006,7 +39035,7 @@ struct PartName
 {
     char* text;
     __forceinline PartName(const char* value)
-        : text(!value ? FUN_00e207a8 : FUN_008242a0(value)) {}
+        : text(!value ? FUN_00e207a8 : NiGlobalStringTable_AddString(value)) {}
     __forceinline ~PartName()
     {
         if (text != FUN_00e207a8)
@@ -39147,9 +39176,9 @@ struct Snapshot
     unsigned f00;
     SnapshotBody body04;
     void FUN_0053f390();
-    void FUN_0053e340();
+    void FaceGenNpcData_Destructor();
     __forceinline Snapshot() { FUN_0053f390(); }
-    __forceinline ~Snapshot() { FUN_0053e340(); }
+    __forceinline ~Snapshot() { FaceGenNpcData_Destructor(); }
 };
 
 struct FaceBase
@@ -39161,7 +39190,7 @@ struct Snapshot;
 
 struct AppearanceResult
 {
-    void FUN_00560dd0(FaceBase* base, Snapshot* snapshot, int sex, bool flag);
+    void TESRace_GetFaceGenData(FaceBase* base, Snapshot* snapshot, int sex, bool flag);
 };
 
 struct Manager
@@ -39415,7 +39444,7 @@ struct Player
     FaceBase* faceBase1C;
 
     int Actor_GetSex();
-    Animation* FUN_0076cce0(bool value);
+    Animation* PlayerCharacter_GetAnimation_2(bool value);
 };
 
 struct Npc;
@@ -39460,11 +39489,11 @@ extern const char DAT_0108f3f4[];
 extern const char DAT_00de5070[];
 extern const char DAT_00dfbfb4[];
 
-char* __cdecl FUN_0058aa70(char* buffer, int index);
-void __cdecl FUN_0058ff50(Node** first, Node** second, Snapshot* snapshot, bool value);
-Node* __cdecl FUN_00424d50(const char* type, void* object);
-void __cdecl FUN_00ade300(Node* node, bool value1, bool value2);
-void __cdecl FUN_0058aef0(Node* node, float value);
+char* __cdecl BSFaceGenManager_GetHairName(char* buffer, int index);
+void __cdecl BSFaceGenManager_AttachHairToHead(Node** first, Node** second, Snapshot* snapshot, bool value);
+Node* __cdecl BSFaceGenMorphData_DynamicCast(const char* type, void* object);
+void __cdecl BSShaderManager_PrepareObject(Node* node, bool value1, bool value2);
+void __cdecl BSFaceGenManager_ApplyHairMorph(Node* node, float value);
 
 struct Host
 {
@@ -39476,13 +39505,13 @@ struct Host
     unsigned f0A0; unsigned f0A4; unsigned f0A8; unsigned f0AC; unsigned f0B0; unsigned f0B4; unsigned f0B8; unsigned f0BC;
     unsigned f0C0; unsigned f0C4; unsigned f0C8; unsigned f0CC; unsigned f0D0; unsigned f0D4;
     Npc* targetD8;
-    bool FUN_0066dda0(bool rebuild);
-    void FUN_0066aee0();
+    bool RaceSexMenu_UpdatePlayerHair(bool rebuild);
+    void RaceSexMenu_NiUpdatePlayer3D();
 };
 
 // pdb: RaceSexMenu::UpdatePlayerHair | RaceSexMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abSwapHairType
-bool Host::FUN_0066dda0(bool rebuild)
+bool Host::RaceSexMenu_UpdatePlayerHair(bool rebuild)
 {
     NodePtr empty(0);
     NodePtr owned(0);
@@ -39502,23 +39531,23 @@ bool Host::FUN_0066dda0(bool rebuild)
         char nameBuffer[32];
         Snapshot snapshot;
         FaceBase* faceBase = DAT_0107a104->faceBase1C;
-        DAT_0107a104->GetAppearance()->FUN_00560dd0(faceBase, &snapshot, DAT_0107a104->Actor_GetSex(), false);
+        DAT_0107a104->GetAppearance()->TESRace_GetFaceGenData(faceBase, &snapshot, DAT_0107a104->Actor_GetSex(), false);
 
         Node* firstRoot = DAT_0107a104->RootA(false);
         Node* secondRoot = DAT_0107a104->RootB(false);
         for (int index = 0; index < 2; ++index)
         {
-            Node* part = firstRoot->Find(PartName(FUN_0058aa70(nameBuffer, index)));
+            Node* part = firstRoot->Find(PartName(BSFaceGenManager_GetHairName(nameBuffer, index)));
             if (part)
                 firstRoot->Remove(part);
         }
 
-        FUN_0058ff50(&firstRoot, &secondRoot, &snapshot, false);
-        Animation* animation = DAT_0107a104->FUN_0076cce0(false);
+        BSFaceGenManager_AttachHairToHead(&firstRoot, &secondRoot, &snapshot, false);
+        Animation* animation = DAT_0107a104->PlayerCharacter_GetAnimation_2(false);
         void* managerObject = animation->GetManager()->text78;
         if (managerObject)
         {
-            Node* object = FUN_00424d50(DAT_0108f3f4, managerObject);
+            Node* object = BSFaceGenMorphData_DynamicCast(DAT_0108f3f4, managerObject);
             if (object)
                 object->FUN_00838910();
         }
@@ -39526,10 +39555,10 @@ bool Host::FUN_0066dda0(bool rebuild)
 
         for (int index = 0; index < 2; ++index)
         {
-            Node* part = firstRoot->Find(PartName(FUN_0058aa70(nameBuffer, index)));
+            Node* part = firstRoot->Find(PartName(BSFaceGenManager_GetHairName(nameBuffer, index)));
             if (part)
             {
-                FUN_00ade300(part, false, false);
+                BSShaderManager_PrepareObject(part, false, false);
                 Node* property = part->FUN_00826590(3);
                 Node* typed = IsType(property, 7) ? property : 0;
                 unsigned packed = targetD8->Color();
@@ -39575,7 +39604,7 @@ bool Host::FUN_0066dda0(bool rebuild)
                 if ((Node*)owned)
                 {
                     if (hair)
-                        FUN_0058aef0(owned, targetD8->HairLength());
+                        BSFaceGenManager_ApplyHairMorph(owned, targetD8->HairLength());
                     Node* property = ((Node*)owned)->FUN_00826590(3);
                     Node* typed = IsType(property, 7) ? property : 0;
                     if (typed)
@@ -39611,7 +39640,7 @@ bool Host::FUN_0066dda0(bool rebuild)
 
     UpdatePacket update(0.0f, false, false);
     DAT_0107a104->RootA(false)->FUN_008264c0(update);
-    FUN_0066aee0();
+    RaceSexMenu_NiUpdatePlayer3D();
     return true;
 }
 
@@ -39620,7 +39649,7 @@ bool Host::FUN_0066dda0(bool rebuild)
 // @f3 0x0066a590
 namespace c66a590 {
 
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 
 extern Heap DAT_01090a78;
 
@@ -39638,7 +39667,7 @@ extern char DAT_00f460fc[];
 
 extern char DAT_00f46b24[];
 
-extern "C" void* __cdecl FUN_00c0050a(void*, long, void*, void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, long, void*, void*, int);
 
 struct Player { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; void* unk1c; void* Get1c() const { return unk1c; } };
 
@@ -39650,9 +39679,9 @@ struct Item { void* vtable; int unk04; int unk08; int unk0c; int unk10; int unk1
 
 struct Tile { void FUN_00bee190(unsigned int property, float value, int update); };
 
-int __cdecl FUN_0066a430(const char*);
+int __cdecl PlayerNameEntryMenu_IsValidName(const char*);
 
-void __cdecl FUN_0068cc10(const char*, const char*, int (__cdecl*)(const char*));
+void __cdecl TextEditMenu_Create(const char*, const char*, int (__cdecl*)(const char*));
 
 extern void* DAT_00e0716c[];
 
@@ -39685,11 +39714,11 @@ FUN_0066a590::FUN_0066a590() {
 
     vtable = DAT_00e0716c;
 
-    unk28 = DAT_0107a104 ? FUN_00c0050a(DAT_0107a104->Get1c(), 0, DAT_00f460fc, DAT_00f46b24, 0) : 0;
+    unk28 = DAT_0107a104 ? __RTDynamicCast_2(DAT_0107a104->Get1c(), 0, DAT_00f460fc, DAT_00f46b24, 0) : 0;
 
     if (unk28) {
 
-        if (DAT_01077410) DAT_01090a78.FUN_0086ba60(DAT_01077410);
+        if (DAT_01077410) DAT_01090a78.MemoryManager_Deallocate(DAT_01077410);
 
         DAT_01077410 = 0;
 
@@ -39697,7 +39726,7 @@ FUN_0066a590::FUN_0066a590() {
 
         DAT_01077414 = 0;
 
-        FUN_0068cc10(DAT_00f62e80, ((TextTile*)unk28)->GetText(), FUN_0066a430);
+        TextEditMenu_Create(DAT_00f62e80, ((TextTile*)unk28)->GetText(), PlayerNameEntryMenu_IsValidName);
 
     } else {
 
@@ -39715,15 +39744,15 @@ FUN_0066a590::FUN_0066a590() {
 #include <string.h>
 namespace Repair673c40 {
 struct RepairTile67 {
- bool FUN_00becf80(unsigned int); float FUN_00becf40(unsigned int);
- void FUN_00bee190(unsigned int,float,bool); void FUN_00bf11a0(unsigned int,const char*,bool);
+ bool Tile_IsTrue(unsigned int); float Tile_GetFloat(unsigned int);
+ void FUN_00bee190(unsigned int,float,bool); void Tile_Set(unsigned int,const char*,bool);
 };
 
 extern const char *DAT_00f635dc,*DAT_00f635e8,*DAT_00f64638,*DAT_00f645f0;
 extern float DAT_00f6192c,DAT_00f61920;
-extern float __cdecl FUN_005843d0(void*,float);
-extern float __cdecl FUN_00582720(unsigned short,float);
-extern float __cdecl FUN_0047ca30(float,float);
+extern float __cdecl CombatFormulas_CalcWeaponDamageForDisplay(void*,float);
+extern float __cdecl CombatFormulas_CalcArmorRating(unsigned short,float);
+extern float __cdecl BSRoundToNearest(float,float);
 extern float __cdecl FUN_0044a250(float);
 struct Form67 {
  unsigned int unk000; unsigned char unk004;
@@ -39823,7 +39852,7 @@ struct Form67 {
 };
 struct Item67 {
  unsigned int unk000,unk004; Form67* unk008;
- const char* ItemChange_GetIconOne(int); float FUN_0047cf30(int);
+ const char* ItemChange_GetIconOne(int); float ItemChange_GetItemHealth(int);
 };
 struct Entry67 { unsigned int id; Item67* item; };
 struct Link67 { Entry67* entry; Link67* next;
@@ -39861,7 +39890,7 @@ struct Menu67 {
  unsigned int unk094;
  unsigned int unk098;
  int unk09c;
- void FUN_00673c40(unsigned int,RepairTile67*);
+ void RepairServicesMenu_DoEnter(unsigned int,RepairTile67*);
 };
 extern double DAT_00dc2d10;
 extern double DAT_00dba730;
@@ -39869,24 +39898,24 @@ extern float DAT_00dcb248;
 extern const char DAT_00db3b08[], DAT_00e0550c[];
 // pdb: RepairServicesMenu::DoEnter | RepairServicesMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu67::FUN_00673c40(unsigned int message,RepairTile67* sender) {
+void Menu67::RepairServicesMenu_DoEnter(unsigned int message,RepairTile67* sender) {
  if(message!=17) return;
  Item67* selected=unk06c.find(unk078);
- bool enabled=sender->FUN_00becf80(DAT_01076f54);
+ bool enabled=sender->Tile_IsTrue(DAT_01076f54);
  unk05c->FUN_00bee190(0xfaf,(float)enabled,true);
  unk038->FUN_00bee190(0xfa3,1.0f,true);
- unk034->FUN_00bf11a0(0xfcc,selected->ItemChange_GetIconOne(0),true);
+ unk034->Tile_Set(0xfcc,selected->ItemChange_GetIconOne(0),true);
  unk034->FUN_00bee190(0xfa3,1.0f,true);
- float condition=(float)(selected->FUN_0047cf30(1)/100.0);
+ float condition=(float)(selected->ItemChange_GetItemHealth(1)/100.0);
  unk03c->FUN_00bee190(0x1004,condition,true);
  if(selected->unk008->unk004==0x28) {
-  unk040->FUN_00bf11a0(DAT_01076f58,DAT_00f635dc,true);
-  Form67* weapon=selected->unk008;int value=(int)FUN_0047ca30(FUN_005843d0(weapon,condition),1.0f);
+  unk040->Tile_Set(DAT_01076f58,DAT_00f635dc,true);
+  Form67* weapon=selected->unk008;int value=(int)BSRoundToNearest(CombatFormulas_CalcWeaponDamageForDisplay(weapon,condition),1.0f);
   unk040->FUN_00bee190(DAT_01076f60,(float)value,true);
  } else if(selected->unk008->unk004==0x18) {
-  unk040->FUN_00bf11a0(DAT_01076f58,DAT_00f635e8,true);
+  unk040->Tile_Set(DAT_01076f58,DAT_00f635e8,true);
   float base=(float)(selected->unk008->unk178/100.0);
-  int value=(int)FUN_0044a250(FUN_00582720((unsigned short)base,condition));
+  int value=(int)FUN_0044a250(CombatFormulas_CalcArmorRating((unsigned short)base,condition));
   unk040->FUN_00bee190(DAT_01076f60,(float)value,true);
  }
  // (max - min) * fraction + min. The skill is cast to float before the division and the 100.0 is the named
@@ -39896,38 +39925,38 @@ void Menu67::FUN_00673c40(unsigned int message,RepairTile67* sender) {
  scaled=(float)(scaled/DAT_00dc2d10);
  float potential=scaled<1.0f?scaled:1.0f;
  char buffer[64];
- float capped=FUN_0047ca30(potential,0.001f);
- if(FUN_0047ca30(condition,0.001f)>=capped) {
+ float capped=BSRoundToNearest(potential,0.001f);
+ if(BSRoundToNearest(condition,0.001f)>=capped) {
   FUN_00403230(buffer,64,DAT_00f64638,potential*100.0,DAT_00db3b08);
-  unk04c->FUN_00bf11a0(0xfc4,buffer,true);
+  unk04c->Tile_Set(0xfc4,buffer,true);
   unk050->FUN_00bee190(0xfa3,0.0f,true);
  } else {
   unk050->FUN_00bee190(0x1004,potential,true);
   unk050->FUN_00bee190(0xfa3,1.0f,true);
   if(selected->unk008->unk004==0x28) {
-   unk054->FUN_00bf11a0(DAT_01076f58,DAT_00f635dc,true);
+   unk054->Tile_Set(DAT_01076f58,DAT_00f635dc,true);
    Form67* weapon2=selected->unk008;
-   int value=(int)FUN_0047ca30(FUN_005843d0(weapon2,potential),1.0f);
+   int value=(int)BSRoundToNearest(CombatFormulas_CalcWeaponDamageForDisplay(weapon2,potential),1.0f);
    unk054->FUN_00bee190(DAT_01076f60,(float)value,true);
   } else if(selected->unk008->unk004==0x18) {
-   unk054->FUN_00bf11a0(DAT_01076f58,DAT_00f635e8,true);
+   unk054->Tile_Set(DAT_01076f58,DAT_00f635e8,true);
    float base=(float)(selected->unk008->unk178/100.0);
-   int value=(int)FUN_0044a250(FUN_00582720((unsigned short)base,potential));
+   int value=(int)FUN_0044a250(CombatFormulas_CalcArmorRating((unsigned short)base,potential));
    unk054->FUN_00bee190(DAT_01076f60,(float)value,true);
   }
-  condition=(float)((unk050->FUN_00becf40(0x1004)-unk03c->FUN_00becf40(0x1004))*100.0);
-  potential=(float)(unk054->FUN_00becf40(DAT_01076f60)-unk040->FUN_00becf40(DAT_01076f60));
+  condition=(float)((unk050->Tile_GetFloat(0x1004)-unk03c->Tile_GetFloat(0x1004))*100.0);
+  potential=(float)(unk054->Tile_GetFloat(DAT_01076f60)-unk040->Tile_GetFloat(DAT_01076f60));
   condition=0.0f>condition?0.0f:condition;
   potential=0.0f>potential?0.0f:potential;
   FUN_00403230(buffer,64,DAT_00e0550c,(int)(condition+0.5));
   strcat_s(buffer,64,DAT_00db3b08);
-  unk044->FUN_00bf11a0(0xfc4,buffer,true);
+  unk044->Tile_Set(0xfc4,buffer,true);
   FUN_00403230(buffer,64,DAT_00e0550c,(int)(potential+0.5));
-  unk048->FUN_00bf11a0(0xfc4,buffer,true);
+  unk048->Tile_Set(0xfc4,buffer,true);
   const char* amountFormat=DAT_00f645f0;
-  FUN_00403230(buffer,64,amountFormat,(int)sender->FUN_00becf40(DAT_01076f5c));
-  unk058->FUN_00bf11a0(0xfc4,buffer,true);
-  condition=sender->FUN_00becf80(DAT_01076f54)?255.0f:DAT_00dcb248;
+  FUN_00403230(buffer,64,amountFormat,(int)sender->Tile_GetFloat(DAT_01076f5c));
+  unk058->Tile_Set(0xfc4,buffer,true);
+  condition=sender->Tile_IsTrue(DAT_01076f54)?255.0f:DAT_00dcb248;
   unk058->FUN_00bee190(0xfa9,condition,true);
  }
 }
@@ -39949,8 +39978,8 @@ struct Form {
 
 struct Ref;
 struct Point;
-struct WorldSpace { void FUN_00501450(Point* pos, bool b); };
-struct RefHolder { Ref* FUN_004237e0(); };
+struct WorldSpace { void TESWorldSpace_AdjustMapMarkerCoord(Point* pos, bool b); };
+struct RefHolder { Ref* DoorTeleportData_GetLinkedDoor(); };
 
 struct Ref {
     virtual void vf000(); virtual void vf004(); virtual void vf008(); virtual void vf00c();
@@ -40014,10 +40043,10 @@ struct Tile {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     Tile* parent;
     Tile* GetParent() { return parent; }
-    float FUN_00becf40(int id);
-    bool FUN_00becf80(int id);
+    float Tile_GetFloat(int id);
+    bool Tile_IsTrue(int id);
     void FUN_00bee190(unsigned int id, float value, bool propagate);
-    void FUN_00bf11a0(unsigned int id, const char* value, bool propagate);
+    void Tile_Set(unsigned int id, const char* value, bool propagate);
     __forceinline void Set(unsigned int id, int value) { FUN_00bee190(id, (float)value, true); }
 };
 
@@ -40025,7 +40054,7 @@ struct MenuFactory { Tile* Menu_RenderTemplate(Tile* parent, const char* name, i
 extern MenuFactory* DAT_01076bb8;
 extern unsigned int DAT_01076ba0, DAT_01076b9c; extern const char DAT_00e06948[], DAT_00e06934[], DAT_00e06904[];
 
-struct Heap { void* FUN_0086b930(unsigned int size); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 
 struct TileList {
@@ -40034,7 +40063,7 @@ struct TileList {
     TileList() : item(0), next(0) {}
     TileList(Tile* const& i) : item(i), next(0) {}
     ~TileList() { FUN_006c8220(); }
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void*) {}
     void FUN_0061c430(Tile* const& element)
     {
@@ -40060,10 +40089,10 @@ struct MapMenu {
     int unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8, unkac;
     int unkb0, unkb4, unkb8, unkbc, unkc0, unkc4, unkc8, unkcc, unkd0, unkd4;
     float minX, minY, maxX, maxY;
-    Point FUN_0065d600(Point pos, WorldSpace* worldspace)
+    Point MapMenu_WorldToMapCoord(Point pos, WorldSpace* worldspace)
     {
         if (worldspace && mode == 0x1d)
-            worldspace->FUN_00501450(&pos, 0);
+            worldspace->TESWorldSpace_AdjustMapMarkerCoord(&pos, 0);
         Point r;
         r.x = (pos.x - minX) / (maxX - minX);
         r.y = (pos.y - minY) / (maxY - minY);
@@ -40075,7 +40104,7 @@ struct MapMenu {
         }
         return r;
     }
-    void FUN_00660030(Ref* start, Ref* end, Path* path, int id);
+    void MapMenu_CreateWaypointPath(Ref* start, Ref* end, Path* path, int id);
 };
 
 }  // namespace N660030
@@ -40084,43 +40113,43 @@ using namespace N660030;
 
 // pdb: MapMenu::CreateWaypointPath | MapMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStartRef, apTargetRef, apPathToTarget, aiID
-void MapMenu::FUN_00660030(Ref* start, Ref* end, Path* path, int id)
+void MapMenu::MapMenu_CreateWaypointPath(Ref* start, Ref* end, Path* path, int id)
 {
     if (!start || !end || !path)
         return;
     TileList first;
-    Point startMapPos = FUN_0065d600(*start->GetPos(), start->FUN_004e8880());
-    Point endMapPos = FUN_0065d600(*end->GetPos(), end->FUN_004e8880());
+    Point startMapPos = MapMenu_WorldToMapCoord(*start->GetPos(), start->FUN_004e8880());
+    Point endMapPos = MapMenu_WorldToMapCoord(*end->GetPos(), end->FUN_004e8880());
     Tile* startTile = DAT_01076bb8->Menu_RenderTemplate(m_pMapTile, DAT_00e06948, 0);
     startTile->FUN_00bee190(DAT_01076ba0, startMapPos.x, true);
     startTile->FUN_00bee190(DAT_01076b9c, startMapPos.y, true);
     startTile->Set(0xfaa, id);
     startTile->FUN_00bee190(0xfa9, 0.0f, true);
-    if (start->GetBaseForm()->typeID == 0x1c && start->TESObjectREFR_GetTeleport()->FUN_004237e0()->TESObjectREFR_GetInterior())
+    if (start->GetBaseForm()->typeID == 0x1c && start->TESObjectREFR_GetTeleport()->DoorTeleportData_GetLinkedDoor()->TESObjectREFR_GetInterior())
         startTile->Set(0x1004, 1);
     first.FUN_0061c430(startTile);
     int firstIndex = 0;
     int lastIndex = path->refs.GetSize() - 1;
     for (unsigned int i = 0; i < path->refs.GetSize(); i++)
     {
-        if (path->refs.GetAt(i).ref == start || path->refs.GetAt(i).ref->TESObjectREFR_GetTeleport()->FUN_004237e0() == start)
+        if (path->refs.GetAt(i).ref == start || path->refs.GetAt(i).ref->TESObjectREFR_GetTeleport()->DoorTeleportData_GetLinkedDoor() == start)
             firstIndex = i + 1;
-        if (path->refs.GetAt(i).ref == end || path->refs.GetAt(i).ref->TESObjectREFR_GetTeleport()->FUN_004237e0() == end)
+        if (path->refs.GetAt(i).ref == end || path->refs.GetAt(i).ref->TESObjectREFR_GetTeleport()->DoorTeleportData_GetLinkedDoor() == end)
             lastIndex = i - 1;
     }
     for (int j = firstIndex; j <= lastIndex; j++)
     {
         Ref* ref = !path->refs.GetAt(j).ref->TESObjectREFR_GetInterior() ? path->refs.GetAt(j).ref : 0;
         if (!ref)
-            ref = path->refs.GetAt(j).ref->TESObjectREFR_GetTeleport()->FUN_004237e0();
+            ref = path->refs.GetAt(j).ref->TESObjectREFR_GetTeleport()->DoorTeleportData_GetLinkedDoor();
         if (ref && !ref->TESObjectREFR_GetInterior())
         {
             Tile* waypointTile = DAT_01076bb8->Menu_RenderTemplate(m_pMapTile, DAT_00e06948, 0);
-            Point waypointMapPos = FUN_0065d600(*ref->GetPos(), ref->FUN_004e8880());
+            Point waypointMapPos = MapMenu_WorldToMapCoord(*ref->GetPos(), ref->FUN_004e8880());
             waypointTile->FUN_00bee190(DAT_01076ba0, waypointMapPos.x, true);
             waypointTile->FUN_00bee190(DAT_01076b9c, waypointMapPos.y, true);
             waypointTile->Set(0xfaa, id);
-            if (path->refs.GetAt(j).ref->TESObjectREFR_GetTeleport()->FUN_004237e0()->TESObjectREFR_GetInterior())
+            if (path->refs.GetAt(j).ref->TESObjectREFR_GetTeleport()->DoorTeleportData_GetLinkedDoor()->TESObjectREFR_GetInterior())
                 waypointTile->Set(0x1004, 1);
             first.FUN_0061c430(waypointTile);
         }
@@ -40131,30 +40160,30 @@ void MapMenu::FUN_00660030(Ref* start, Ref* end, Path* path, int id)
     endTile->Set(0xfaa, id);
     endTile->FUN_00bee190(0xfa9, 0.0f, true);
     first.FUN_0061c430(endTile);
-    float scaleX = m_pMapTile ? m_pMapTile->FUN_00becf40(0xfcd) : 0.0f;
-    float scaleY = m_pMapTile ? m_pMapTile->FUN_00becf40(0xfce) : 0.0f;
+    float scaleX = m_pMapTile ? m_pMapTile->Tile_GetFloat(0xfcd) : 0.0f;
+    float scaleY = m_pMapTile ? m_pMapTile->Tile_GetFloat(0xfce) : 0.0f;
     for (TileList* node = &first; node && node->item && node->next; node = node->next)
     {
         Tile* line = DAT_01076bb8->Menu_RenderTemplate(node->item, DAT_00e06934, 0);
-        float bx = node->item->FUN_00becf40(DAT_01076ba0);
-        float by = node->item->FUN_00becf40(DAT_01076b9c);
+        float bx = node->item->Tile_GetFloat(DAT_01076ba0);
+        float by = node->item->Tile_GetFloat(DAT_01076b9c);
         TileList* next = node->next;
-        float ax = next->item->FUN_00becf40(DAT_01076ba0);
-        float ay = next->item->FUN_00becf40(DAT_01076b9c);
+        float ax = next->item->Tile_GetFloat(DAT_01076ba0);
+        float ay = next->item->Tile_GetFloat(DAT_01076b9c);
         line->Set(0xfaa, id);
         line->FUN_00bee190(0x1004, sqrt(pow((ax - bx) * scaleX, 2) + pow((ay - by) * scaleY, 2)), true);
         float dy = ay - by;
         float dx = ax - bx;
         line->FUN_00bee190(0xffa, -atan2(dy, dx), true);
-        if (line->GetParent()->FUN_00becf80(0x1004))
-            line->FUN_00bf11a0(0xfcc, DAT_00e06904, true);
+        if (line->GetParent()->Tile_IsTrue(0x1004))
+            line->Tile_Set(0xfcc, DAT_00e06904, true);
     }
 }
 
 // @f3 0x006739e0
 extern const double DAT_00dc2d10;
 namespace R6739 {
-struct RepHeap { void* FUN_0086b930(unsigned size); void FUN_0086ba60(void* p); };
+struct RepHeap { void* MemoryManager_Allocate(unsigned size); void MemoryManager_Deallocate(void* p); };
 extern RepHeap DAT_01090a78;
 
 struct RepForm;
@@ -40169,14 +40198,14 @@ public:
     int unk14;
     int unk18;
     ExtraDataList();
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* p);
     short FUN_0040ac80();
     void ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* src);
     void ExtraDataList_SetCount(short count);
-    void FUN_0040b160(float health);
+    void ExtraDataList_SetHealth(float health);
     bool ExtraDataList_CompareListForContainer(ExtraDataList* other, bool flag);
-    void FUN_0040b510(bool flag);
+    void ExtraDataList_SetScriptLocals(bool flag);
 };
 
 struct XDataList {
@@ -40184,7 +40213,7 @@ struct XDataList {
         ExtraDataList* item;
         Node673* next;
         Node673(ExtraDataList* i) : item(i), next(0) {}
-        static void* operator new(unsigned size) throw() { return DAT_01090a78.FUN_0086b930(size); }
+        static void* operator new(unsigned size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
     };
     ExtraDataList* item;
     Node673* next;
@@ -40198,9 +40227,9 @@ struct XDataList {
         item = x;
     }
     void FUN_006c8220();
-    // Removes the node holding x. Body of FUN_00421610 (a list template member that the original file
+    // Removes the node holding x. Body of BSSimpleList_Remove (a list template member that the original file
     // could see); with it visible the compiler knows the call does not modify the pointer it is given.
-    inline void FUN_00421610(ExtraDataList*& x)
+    inline void BSSimpleList_Remove(ExtraDataList*& x)
     {
         if (!x)
             return;
@@ -40221,7 +40250,7 @@ struct XDataList {
                         item = n->item;
                         n->next = 0;
                         n->FUN_006c8220();
-                        DAT_01090a78.FUN_0086ba60(n);
+                        DAT_01090a78.MemoryManager_Deallocate(n);
                     }
                     else
                         item = 0;
@@ -40231,7 +40260,7 @@ struct XDataList {
                     prev->next = cur->next;
                     cur->next = 0;
                     cur->FUN_006c8220();
-                    DAT_01090a78.FUN_0086ba60(cur);
+                    DAT_01090a78.MemoryManager_Deallocate(cur);
                 }
                 return;
             }
@@ -40250,12 +40279,12 @@ struct RepEntry {
 };
 
 struct RepChanges {
-    RepEntry* FUN_0047e180(RepForm* form, bool a, int b);
+    RepEntry* InventoryChanges_GetObjectInList(RepForm* form, bool a, int b);
 };
 
 struct RepPlayer;
 extern RepPlayer* DAT_0107a104;
-RepChanges* FUN_0047e090(RepPlayer* actor);
+RepChanges* InventoryChanges_GetInventoryChanges(RepPlayer* actor);
 unsigned int FUN_00456720(RepForm* form);
 
 extern float DAT_00f6192c;
@@ -40272,25 +40301,25 @@ struct Menu673Local {
     int unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74;
     int unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98;
     int skill;
-    void FUN_006739e0(RepEntry* entry);
+    void RepairServicesMenu_RepairItem(RepEntry* entry);
 };
 
 }
 // pdb: RepairServicesMenu::RepairItem | RepairServicesMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apBrokenItem
-void R6739::Menu673Local::FUN_006739e0(RepEntry* entry)
+void R6739::Menu673Local::RepairServicesMenu_RepairItem(RepEntry* entry)
 {
     using namespace R6739;
     float ratio = Math673::RepMin(Math673::RepLerp(DAT_00f61920, DAT_00f6192c, skill / 100.0) / DAT_00dc2d10, 1.0f);
     float health = FUN_00456720(entry->GetType()) * ratio;
-    RepEntry* found = FUN_0047e090(DAT_0107a104)->FUN_0047e180(entry->GetType(), true, 0);
+    RepEntry* found = InventoryChanges_GetInventoryChanges(DAT_0107a104)->InventoryChanges_GetObjectInList(entry->GetType(), true, 0);
     ExtraDataList* xdata = entry->extendData ? entry->extendData->item : 0;
     ExtraDataList* copy = new ExtraDataList;
     bool merged = false;
     int count = xdata->FUN_0040ac80();
     copy->ExtraDataList_DuplicateExtraListForContainer(xdata);
     copy->ExtraDataList_SetCount(1);
-    copy->FUN_0040b160(health);
+    copy->ExtraDataList_SetHealth(health);
     if (count > 1)
         xdata->ExtraDataList_SetCount(count - 1);
     for (XDataList::Node673* node = (XDataList::Node673*)found->extendData; node && node->item; node = node->next) {
@@ -40303,24 +40332,25 @@ void R6739::Menu673Local::FUN_006739e0(RepEntry* entry)
         if (count > 1)
             found->extendData->AddAtHead(copy);
         else
-            xdata->FUN_0040b160(health);
+            xdata->ExtraDataList_SetHealth(health);
     } else if (count == 1) {
-        found->extendData->FUN_00421610(xdata);
+        found->extendData->BSSimpleList_Remove(xdata);
     }
     if (merged || count == 1) {
-        copy->FUN_0040b510(false);
+        copy->ExtraDataList_SetScriptLocals(false);
         delete copy;
     }
 }
 
 // @f3 0x00672d90
+// name: medium confidence, the symbol link and a separate reading agree
 // Port of the New Vegas twin ItemModMenu_InitItemModMenu (fvndecomp src/fallout/interface/menus/itemmodmenu.cpp:1236)
 // into the Fallout 3 repair-menu offsets: item form through its inline getter, tile Set(int) overload in each arm.
 namespace n672d90 {
 struct Tile {
     void FUN_00bee190(int id, float value, bool propagate);
     void SetI(int id, int value, bool propagate = true) { FUN_00bee190(id, (float)value, propagate); }
-    void FUN_00bf11a0(int id, const char* value, bool propagate);
+    void Tile_Set(int id, const char* value, bool propagate);
 };
 struct Entry;
 struct SortEntry;
@@ -40333,7 +40363,7 @@ struct ItemList {
     virtual int v5(int a, int b, int id, int c);
     virtual void v6(); virtual void v7();
     virtual void v8(Comparator cb);
-    void FUN_00655800(RowCallback cb, int a, int b);
+    void ListBox_Traverse(RowCallback cb, int a, int b);
 };
 struct Menu {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -40345,12 +40375,12 @@ struct Form { unsigned char GetType() { return typeID; } float GetArmor() { retu
 struct Entry {
     unsigned int unk00; unsigned int unk04; Form* form;
     Form* GetForm() { return form; }
-    float FUN_0047cf30(bool a);
+    float ItemChange_GetItemHealth(bool a);
     const char* ItemChange_GetIconOne(int a);
 };
 struct Inventory { int FUN_005a29a0(int type); };
 struct Player { unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2c; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3c; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4c; unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c; unsigned int unk70; unsigned int unk74; unsigned int unk78; unsigned int unk7c; unsigned int unk80; unsigned int unk84; unsigned int unk88; unsigned int unk8c; unsigned int unk90; unsigned int unk94; unsigned int unk98; Inventory inv; };
-struct HUD { void FUN_00623d70(int a); };
+struct HUD { void InterfaceManager_SetCurrentFocusTarget(int a); };
 struct Sound { void InterfaceManager_TutorialManager_ShowMessage(int a, int b, int c); };
 struct Interface { unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2c; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3c; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4c; unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c; unsigned int unk70; unsigned int unk74; unsigned int unk78; unsigned int unk7c; unsigned int unk80; unsigned int unk84; unsigned int unk88; unsigned int unk8c; unsigned int unk90; unsigned int unk94; unsigned int unk98; unsigned int unk9c; unsigned int unka0; unsigned int unka4; unsigned int unka8; unsigned int unkac; unsigned int unkb0; unsigned int unkb4; unsigned int unkb8; unsigned int unkbc; unsigned int unkc0; unsigned int unkc4; unsigned int unkc8; unsigned int unkcc; unsigned int unkd0; unsigned int unkd4; unsigned int unkd8; unsigned int unkdc; unsigned int unke0; unsigned int unke4; unsigned int unke8; unsigned int unkec; unsigned int unkf0; unsigned int unkf4; unsigned int unkf8; unsigned int unkfc; unsigned int unk100; unsigned int unk104; unsigned int unk108; unsigned int unk10c; unsigned int unk110; unsigned int unk114; unsigned int unk118; unsigned int unk11c; unsigned int unk120; unsigned int unk124; unsigned int unk128; unsigned int unk12c; unsigned int unk130; unsigned int unk134; unsigned int unk138; unsigned int unk13c; unsigned int unk140; unsigned int unk144; unsigned int unk148; unsigned int unk14c; unsigned int unk150; unsigned int unk154; unsigned int unk158; unsigned int unk15c; unsigned int unk160; unsigned int unk164; unsigned int unk168; unsigned int unk16c; unsigned int unk170; unsigned int unk174; unsigned int unk178; unsigned int unk17c; unsigned int unk180; unsigned int unk184; unsigned int unk188; unsigned int unk18c; unsigned int unk190; unsigned int unk194; unsigned int unk198; unsigned int unk19c; unsigned int unk1a0; unsigned int unk1a4; unsigned int unk1a8; unsigned int unk1ac; unsigned int unk1b0; unsigned int unk1b4; unsigned int unk1b8; unsigned int unk1bc; unsigned int unk1c0; unsigned int unk1c4; unsigned int unk1c8; unsigned int unk1cc; unsigned int unk1d0; unsigned int unk1d4; unsigned int unk1d8; unsigned int unk1dc; unsigned int unk1e0; unsigned int unk1e4; unsigned int unk1e8; unsigned int unk1ec; unsigned int unk1f0; unsigned int unk1f4; unsigned int unk1f8; unsigned int unk1fc; unsigned int unk200; unsigned int unk204; unsigned int unk208; unsigned int unk20c; unsigned int unk210; unsigned int unk214; unsigned int unk218; unsigned int unk21c; unsigned int unk220; unsigned int unk224; unsigned int unk228; unsigned int unk22c; unsigned int unk230; unsigned int unk234; unsigned int unk238; unsigned int unk23c; unsigned int unk240; unsigned int unk244; unsigned int unk248; unsigned int unk24c; unsigned int unk250; unsigned int unk254; unsigned int unk258; unsigned int unk25c; unsigned int unk260; unsigned int unk264; unsigned int unk268; unsigned int unk26c; unsigned int unk270; unsigned int unk274; unsigned int unk278; unsigned int unk27c; unsigned int unk280; unsigned int unk284; unsigned int unk288; unsigned int unk28c; unsigned int unk290; unsigned int unk294; unsigned int unk298; unsigned int unk29c; unsigned int unk2a0; unsigned int unk2a4; unsigned int unk2a8; unsigned int unk2ac; unsigned int unk2b0; unsigned int unk2b4; unsigned int unk2b8; unsigned int unk2bc; unsigned int unk2c0; unsigned int unk2c4; unsigned int unk2c8; unsigned int unk2cc; unsigned int unk2d0; unsigned int unk2d4; unsigned int unk2d8; unsigned int unk2dc; unsigned int unk2e0; unsigned int unk2e4; unsigned int unk2e8; unsigned int unk2ec; unsigned int unk2f0; unsigned int unk2f4; unsigned int unk2f8; unsigned int unk2fc; unsigned int unk300; unsigned int unk304; unsigned int unk308; unsigned int unk30c; unsigned int unk310; unsigned int unk314; unsigned int unk318; unsigned int unk31c; unsigned int unk320; unsigned int unk324; unsigned int unk328; unsigned int unk32c; unsigned int unk330; unsigned int unk334; unsigned int unk338; unsigned int unk33c; unsigned int unk340; unsigned int unk344; unsigned int unk348; unsigned int unk34c; unsigned int unk350; unsigned int unk354; unsigned int unk358; unsigned int unk35c; unsigned int unk360; unsigned int unk364; unsigned int unk368; unsigned int unk36c; unsigned int unk370; unsigned int unk374; unsigned int unk378; unsigned int unk37c; unsigned int unk380; unsigned int unk384; unsigned int unk388; unsigned int unk38c; unsigned int unk390; unsigned int unk394; unsigned int unk398; unsigned int unk39c; unsigned int unk3a0; unsigned int unk3a4; unsigned int unk3a8; unsigned int unk3ac; unsigned int unk3b0; unsigned int unk3b4; unsigned int unk3b8; unsigned int unk3bc; unsigned int unk3c0; unsigned int unk3c4; unsigned int unk3c8; unsigned int unk3cc; unsigned int unk3d0; unsigned int unk3d4; unsigned int unk3d8; unsigned int unk3dc; unsigned int unk3e0; unsigned int unk3e4; unsigned int unk3e8; unsigned int unk3ec; unsigned int unk3f0; unsigned int unk3f4; unsigned int unk3f8; unsigned int unk3fc; unsigned int unk400; unsigned int unk404; unsigned int unk408; unsigned int unk40c; unsigned int unk410; unsigned int unk414; unsigned int unk418; unsigned int unk41c; unsigned int unk420; unsigned int unk424; unsigned int unk428; unsigned int unk42c; unsigned int unk430; unsigned int unk434; unsigned int unk438; unsigned int unk43c; unsigned int unk440; unsigned int unk444; unsigned int unk448; unsigned int unk44c; unsigned int unk450; unsigned int unk454; unsigned int unk458; unsigned int unk45c; unsigned int unk460; unsigned int unk464; unsigned int unk468; unsigned int unk46c; unsigned int unk470; unsigned int unk474; unsigned int unk478; unsigned int unk47c; unsigned int unk480; unsigned int unk484; unsigned int unk488; unsigned int unk48c; unsigned int unk490; unsigned int unk494; unsigned int unk498; unsigned int unk49c; unsigned int unk4a0; unsigned int unk4a4; unsigned int unk4a8; unsigned int unk4ac; unsigned int unk4b0; unsigned int unk4b4; unsigned int unk4b8; unsigned int unk4bc; unsigned int unk4c0; unsigned int unk4c4; unsigned int unk4c8; unsigned int unk4cc; unsigned int unk4d0; unsigned int unk4d4; Sound snd; };
 extern void* DAT_01076ee8;
@@ -40364,51 +40394,51 @@ extern void* DAT_0107a104;
 extern void* DAT_01075b24;
 extern int DAT_01075b28;
 extern int DAT_01075cac;
-float __cdecl FUN_005843d0(Form* form, float health);
-float __cdecl FUN_0047ca30(float value, float mult);
-float __cdecl FUN_00582720(unsigned short value, float health);
+float __cdecl CombatFormulas_CalcWeaponDamageForDisplay(Form* form, float health);
+float __cdecl BSRoundToNearest(float value, float mult);
+float __cdecl CombatFormulas_CalcArmorRating(unsigned short value, float health);
 float __cdecl FUN_0044a250(float value);
-void __cdecl FUN_00672a20();
+void __cdecl RepairMenu_Update();
 void __cdecl RepairMenu_InitFunc(Tile*,Entry*);
-int __cdecl FUN_00671de0(SortEntry*,SortEntry*);
-void __cdecl FUN_0061b1f0(int a, int b, int c);
-void __cdecl FUN_00672d90(Entry* item);
+int __cdecl RepairMenu_SortFunc(SortEntry*,SortEntry*);
+void __cdecl Interface_SetRepairMenuVisible(int a, int b, int c);
+void __cdecl RepairMenu_InitRepairMenu(Entry* item);
 }
 // pdb: RepairMenu::InitRepairMenu | RepairMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apBrokenItem
-void __cdecl n672d90::FUN_00672d90(Entry* item)
+void __cdecl n672d90::RepairMenu_InitRepairMenu(Entry* item)
 {
     if (!(*(Menu**)&DAT_01076ee8))
         return;
     if (item)
         (*(Entry**)&DAT_01076eec) = item;
-    float health = (*(Entry**)&DAT_01076eec)->FUN_0047cf30(1) / 100.0;
+    float health = (*(Entry**)&DAT_01076eec)->ItemChange_GetItemHealth(1) / 100.0;
     (*(Menu**)&DAT_01076ee8)->m38->FUN_00bee190(0x1004, health, true);
     (*(Menu**)&DAT_01076ee8)->m38->SetI(0xfa3, 1);
     
     if ((*(Entry**)&DAT_01076eec)->GetForm()->GetType() == 0x28) {
-        (*(Menu**)&DAT_01076ee8)->m3c->FUN_00bf11a0((*(int*)&DAT_01076ed8), (*(StrSetting*)&DAT_00f635dc).GetString(), true);
-        (*(Menu**)&DAT_01076ee8)->m3c->SetI((*(int*)&DAT_01076ee0), (int)FUN_0047ca30(FUN_005843d0((*(Entry**)&DAT_01076eec)->GetForm(), health), 1.0f));
+        (*(Menu**)&DAT_01076ee8)->m3c->Tile_Set((*(int*)&DAT_01076ed8), (*(StrSetting*)&DAT_00f635dc).GetString(), true);
+        (*(Menu**)&DAT_01076ee8)->m3c->SetI((*(int*)&DAT_01076ee0), (int)BSRoundToNearest(CombatFormulas_CalcWeaponDamageForDisplay((*(Entry**)&DAT_01076eec)->GetForm(), health), 1.0f));
     } else {
-        (*(Menu**)&DAT_01076ee8)->m3c->FUN_00bf11a0((*(int*)&DAT_01076ed8), (*(StrSetting*)&DAT_00f635e8).GetString(), true);
+        (*(Menu**)&DAT_01076ee8)->m3c->Tile_Set((*(int*)&DAT_01076ed8), (*(StrSetting*)&DAT_00f635e8).GetString(), true);
         
-        (*(Menu**)&DAT_01076ee8)->m3c->SetI((*(int*)&DAT_01076ee0), (int)FUN_0044a250(FUN_00582720((int)(*(Entry**)&DAT_01076eec)->GetForm()->GetArmor(), health)));
+        (*(Menu**)&DAT_01076ee8)->m3c->SetI((*(int*)&DAT_01076ee0), (int)FUN_0044a250(CombatFormulas_CalcArmorRating((int)(*(Entry**)&DAT_01076eec)->GetForm()->GetArmor(), health)));
     }
     
     if (item) {
-        (*(Menu**)&DAT_01076ee8)->m34->FUN_00bf11a0(0xfcc, (*(Entry**)&DAT_01076eec)->ItemChange_GetIconOne(0), true);
-        FUN_00672a20();
+        (*(Menu**)&DAT_01076ee8)->m34->Tile_Set(0xfcc, (*(Entry**)&DAT_01076eec)->ItemChange_GetIconOne(0), true);
+        RepairMenu_Update();
     }
-    (*(Menu**)&DAT_01076ee8)->list.FUN_00655800(RepairMenu_InitFunc, 0, 0x7fffffff);
-    (*(Menu**)&DAT_01076ee8)->list.v8(FUN_00671de0);
+    (*(Menu**)&DAT_01076ee8)->list.ListBox_Traverse(RepairMenu_InitFunc, 0, 0x7fffffff);
+    (*(Menu**)&DAT_01076ee8)->list.v8(RepairMenu_SortFunc);
     (*(Menu**)&DAT_01076ee8)->m28->SetI((*(int*)&DAT_01076ee0), (*(Player**)&DAT_0107a104)->inv.FUN_005a29a0(0x27));
     if (item && (*(bool*)&DAT_01075b28) && !(*(bool*)&DAT_01075cac)) {
         HUD* hud = (*(HUD**)&DAT_01075b24);
-        hud->FUN_00623d70((*(Menu**)&DAT_01076ee8)->list.v5(1, 0, 0xfc3, 1));
+        hud->InterfaceManager_SetCurrentFocusTarget((*(Menu**)&DAT_01076ee8)->list.v5(1, 0, 0xfc3, 1));
     }
     (*(Menu**)&DAT_01076ee8)->v4(0xe, (*(Menu**)&DAT_01076ee8)->list.v1());
     if (item) {
-        FUN_0061b1f0(1, 0, 0);
+        Interface_SetRepairMenuVisible(1, 0, 0);
         reinterpret_cast<Interface*>((*(HUD**)&DAT_01075b24))->snd.InterfaceManager_TutorialManager_ShowMessage(6, 0x40b, 0x1f4);
     }
 }
@@ -40437,15 +40467,15 @@ struct BSString {
     unsigned short sMaxLen;
 
     BSString() : pString(0), sLen(0), sMaxLen(0) {}
-    bool FUN_004019c0(const char* s, unsigned int maxLen);
-    BSString& FUN_00402540(const char* s);
+    bool BSStringT_Set(const char* s, unsigned int maxLen);
+    BSString& BSStringT_OperatorAddAssign(const char* s);
     BSString& operator=(const char* s) {
-        FUN_004019c0(s, 0);
+        BSStringT_Set(s, 0);
         return *this;
     }
     void Clear() {
         if (pString) {
-            G67a6::DAT_01090a78.FUN_0086ba60(pString);
+            G67a6::DAT_01090a78.MemoryManager_Deallocate(pString);
         }
         pString = 0;
         sMaxLen = 0;
@@ -40470,10 +40500,10 @@ struct MessageMenuEntry {
         iWarningContext = 0;
     }
     static void* operator new(unsigned int size) {
-        return G67a6::DAT_01090a78.FUN_0086b930(size);
+        return G67a6::DAT_01090a78.MemoryManager_Allocate(size);
     }
     static void operator delete(void* p) {
-        G67a6::DAT_01090a78.FUN_0086ba60(p);
+        G67a6::DAT_01090a78.MemoryManager_Deallocate(p);
     }
 };
 
@@ -40484,7 +40514,7 @@ struct ButtonRecord {
     void* pData;
     TESObjectREFR* pRef;
     static void* operator new(unsigned int size) {
-        return G67a6::DAT_01090a78.FUN_0086b930(size);
+        return G67a6::DAT_01090a78.MemoryManager_Allocate(size);
     }
 };
 
@@ -40538,9 +40568,9 @@ struct ExtraList {
 struct TESObjectREFR {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     TESForm* pBaseForm;
-    int FUN_004ef470();
+    int TESObjectREFR_GetTargetType();
     ExtraList* TESObjectREFR_GetLock();
-    bool FUN_004f3b80();
+    bool TESObjectREFR_IsCrimeToActivate();
     bool TESObjectREFR_IsAnOwner(void* actor, int flag);
     TESForm* GetBaseForm() const { return pBaseForm; }
 };
@@ -40558,7 +40588,7 @@ __forceinline const char* GetActionLabel(int kind) {
     return s ? s->pValue : 0;
 }
 
-void __cdecl FUN_00668440();
+void __cdecl MessageMenu_HandlePerkActivationResults();
 
 // pdb: MessageMenu::AddMessageToQueue | MessageMenu.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apChoiceList, apActivationTarget
@@ -40566,7 +40596,7 @@ bool __cdecl FUN_00669d30(ItemNode* node, TESObjectREFR* ref)
 {
     char buffer[260];
     MessageMenuEntry* pEntry = new MessageMenuEntry;
-    pEntry->fpResultCallback = FUN_00668440;
+    pEntry->fpResultCallback = MessageMenu_HandlePerkActivationResults;
     pEntry->cFirstButtonResult = 0;
     pEntry->iWarningContext = 0;
     pEntry->strIconFilename.Clear();
@@ -40585,24 +40615,24 @@ bool __cdecl FUN_00669d30(ItemNode* node, TESObjectREFR* ref)
                 std::string sButton(buffer);
                 int pos = sButton.find('&');
                 if (pos != std::string::npos) {
-                    pEntry->strHotkeys.FUN_00402540(sButton.substr(pos + 1, 1).c_str());
+                    pEntry->strHotkeys.BSStringT_OperatorAddAssign(sButton.substr(pos + 1, 1).c_str());
                     sButton.replace(pos, 1, "");
                 }
                 if (strcmp(sButton.c_str(), " ") != 0) {
-                    pEntry->strButtonsText.FUN_00402540(sButton.c_str());
-                    pEntry->strButtonsText.FUN_00402540(";");
+                    pEntry->strButtonsText.BSStringT_OperatorAddAssign(sButton.c_str());
+                    pEntry->strButtonsText.BSStringT_OperatorAddAssign(";");
                 }
             }
         }
         node = node->next;
     }
 
-    int kind = ref->FUN_004ef470();
+    int kind = ref->TESObjectREFR_GetTargetType();
     unsigned int type = ref->GetBaseForm()->cFormType;
     ExtraList* extra = ref->TESObjectREFR_GetLock();
     TESForm* base = ref->GetBaseForm();
     if (kind == 1) {
-        if (!ref->FUN_004f3b80()) goto useDefault;
+        if (!ref->TESObjectREFR_IsCrimeToActivate()) goto useDefault;
         FUN_00c007fc(buffer, 260, type == 42 ? FUN_00f6549c : FUN_00f65490);
     } else if (kind == 2) {
         if (type != 42 && type != 43) goto useDefault;
@@ -40629,12 +40659,12 @@ useDefault:
         std::string sButton(buffer);
         int pos = sButton.find('&');
         if (pos != std::string::npos) {
-            pEntry->strHotkeys.FUN_00402540(sButton.substr(pos + 1, 1).c_str());
+            pEntry->strHotkeys.BSStringT_OperatorAddAssign(sButton.substr(pos + 1, 1).c_str());
             sButton.replace(pos, 1, "");
         }
         if (strcmp(sButton.c_str(), " ") != 0) {
-            pEntry->strButtonsText.FUN_00402540(sButton.c_str());
-            pEntry->strButtonsText.FUN_00402540(";");
+            pEntry->strButtonsText.BSStringT_OperatorAddAssign(sButton.c_str());
+            pEntry->strButtonsText.BSStringT_OperatorAddAssign(";");
         }
     }
     ButtonRecord* rec = new ButtonRecord;
@@ -40645,9 +40675,9 @@ useDefault:
     ((EntryArray*)DAT_00f6b19c)->Add(pEntry);
     if (!DAT_01076cec && !DAT_01076ce8) {
         if (DAT_0106cd30 > 1) {
-            f3m_00669cc0::FUN_0061d5a0(7, 0, 0, 0, 1);
+            f3m_00669cc0::Interface_QueueMenuCreate(7, 0, 0, 0, 1);
         } else {
-            f3m_00669cc0::FUN_00669700();
+            f3m_00669cc0::MessageMenu_Create();
         }
     }
     return true;
@@ -40661,7 +40691,7 @@ namespace MapMenuClick {
 
 struct Point3 {
     float x, y, z;
-    Point3 FUN_004c8dc0(float divisor) const;            // operator/ (out of line, another file)
+    Point3 NiPoint3_OperatorDivide(float divisor) const;            // operator/ (out of line, another file)
 };
 
 // BSSoundHandle: { soundID, assumeSuccess, state }
@@ -40672,14 +40702,14 @@ struct SoundHandle {
     SoundHandle() {}
     SoundHandle(const SoundHandle& other) : id(other.id), valid(other.valid), state(other.state) {}
     SoundHandle& operator=(const SoundHandle& other) { id = other.id; valid = other.valid; state = other.state; return *this; }
-    void FUN_00bd01c0(float volume);
-    void FUN_00bd00c0();                                 // play
+    void BSSoundHandle_SetVolume(float volume);
+    void BSSoundHandle_Play();                                 // play
 };
 
 struct AudioManager {
     SoundHandle FUN_00bcfbb0(int formID, int flags);
     SoundHandle FUN_00bcfc40(int pathID, int flags, int unk);
-    SoundHandle FUN_00bcfcd0(const char* editorID, int flags, int unk);
+    SoundHandle BSAudio_GetSoundHandleByName(const char* editorID, int flags, int unk);
     void FUN_00bcf850();
 };
 
@@ -40688,10 +40718,10 @@ struct FUN_00728d10;
 struct Tile {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     Tile* parent;
-    float FUN_00becf40(int id);                          // GetFloat
-    bool FUN_00becf80(int id);                           // hkBufferedStreamWriter_isOk
-    float FUN_00becfb0();
-    float FUN_00bed040();
+    float Tile_GetFloat(int id);                          // GetFloat
+    bool Tile_IsTrue(int id);                           // hkBufferedStreamWriter_isOk
+    float Tile_GetRealX();
+    float Tile_GetRealY();
     void FUN_00bee190(int id, float value, int propagate);
     // forwarder: the object is evaluated before the arguments (the receiver load of the merged +0x196 tail)
     void SetFloat(int id, float value) { FUN_00bee190(id, value, 1); }
@@ -40711,8 +40741,8 @@ struct Response {
     int unk00, unk04, unk08;
     Script* script;
     int soundPath;
-    Response* FUN_006c6fc0();
-    bool FUN_006c65c0();
+    Response* DialogueItem_GetCurrentResponse();
+    bool DialogueItem_FirstResponse();
     bool FUN_006c6fa0();
     void Run(int end, FUN_00728d10* actor) { script->FUN_00566d50(end, actor); }
 };
@@ -40720,8 +40750,8 @@ struct Response {
 struct Player;
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 
@@ -40731,10 +40761,10 @@ struct FUN_006c6550 {
     FUN_006c6550(FUN_00728d10* actor, Player* player, int topic);
     ~FUN_006c6550() { FUN_006c6e80(); }
     void FUN_006c6e80();
-    Response* FUN_006c6fc0();
-    bool FUN_006c65c0();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    Response* DialogueItem_GetCurrentResponse();
+    bool DialogueItem_FirstResponse();
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 
 // holotape speaker (0x1b0 bytes)
@@ -40752,10 +40782,10 @@ struct FUN_00728d10 {
     int unk100, unk104, unk108, unk10c, unk110, unk114, unk118, unk11c, unk120, unk124, unk128, unk12c, unk130, unk134, unk138, unk13c;
     int unk140, unk144, unk148, unk14c, unk150, unk154, unk158, unk15c, unk160, unk164, unk168, unk16c, unk170, unk174, unk178, unk17c;
     int unk180, unk184, unk188, unk18c, unk190, unk194, unk198, unk19c, unk1a0, unk1a4, unk1a8, unk1ac;
-    void FUN_004553b0();
+    void TESForm_SetTemporary();
     void TESObjectREFR_SetObjectReference(int speaker);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 
 // BGSNote: type at +0x7c (0 voice note, 3 holotape), read flag at +0x7d
@@ -40806,18 +40836,18 @@ struct Player {
     int unk600, unk604, unk608, unk60c, unk610, unk614, unk618, unk61c, unk620, unk624, unk628, unk62c;
     int unk630, unk634, unk638, unk63c, unk640, unk644, unk648, unk64c;
     int unk650;
-    void FUN_00770580(Note* note);
-    bool FUN_00774f40();
+    void PlayerCharacter_SetActiveQuest(Note* note);
+    bool PlayerCharacter_CanFastTravel();
 };
 
 struct TabList {
     Note* FUN_00632d70();
-    Note* FUN_00636fb0(Tile* tile);
-    Tile* FUN_0067c040(Note** selected);
-    void FUN_00662fb0(void* callback);
-    void FUN_00662bc0(Response* response);
+    Note* ListBox_GetDataFor(Tile* tile);
+    Tile* ListBox_GetTileFor(Note** selected);
+    void ListBox_Filter_2(void* callback);
+    void BSSimpleArray_Add_3(Response* response);
     void FUN_0065f280(SoundHandle* sound);
-    void FUN_00655800(void* callback, int first, int last);
+    void ListBox_Traverse(void* callback, int first, int last);
 };
 struct SoundQueue : TabList { int unk00, unk04, unk08, unk0c; };
 struct NoteList : TabList { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c; };
@@ -40825,14 +40855,14 @@ struct ItemList {
     virtual void vf00();
     virtual Tile* vf04();
     Note* FUN_00632d70();
-    void FUN_00655800(void* callback, int first, int last);
+    void ListBox_Traverse(void* callback, int first, int last);
     int unk04, unk08;
 };
 
 struct WorldSpace {
     virtual void vf00();
     unsigned char typeID;
-    void FUN_00501450(Point3* point, int unk);
+    void TESWorldSpace_AdjustMapMarkerCoord(Point3* point, int unk);
 };
 
 struct Ref {
@@ -40874,7 +40904,7 @@ struct Quest {
 
 struct MapMarker {
     MapMarker* TESObjectREFR_GetMapMarkerData();
-    bool FUN_00422840();
+    bool MapMarkerData_GetTravelLoc();
     const char* FUN_004018e0();
 };
 struct MarkerList {
@@ -40889,7 +40919,7 @@ struct MapTransform {
 struct MapCamera {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     char active;
-    void FUN_006995d0(float x, float y, float z);
+    void FORenderedMenu_TriggerBurst(float x, float y, float z);
 };
 
 struct Interface {
@@ -40916,20 +40946,20 @@ extern AudioManager* DAT_011790c8;
 extern const char DAT_00e06ff0[], DAT_00e06b2c[], DAT_00e06ac8[], DAT_00e06fe8[];
 extern int DAT_00f637bc, DAT_00f637c8, DAT_00f637b0, DAT_00f637a4, DAT_00f62ca0, DAT_00f62c94, DAT_00f63798, DAT_00f6378c, DAT_00f65508;
 
-bool __cdecl FUN_00477b00();
-void __cdecl FUN_0061a730(int unk);
+bool __cdecl Interface_Has360Controller();
+void __cdecl Interface_PlayMenuSound(int unk);
 void __cdecl FUN_00619700(const void* text, ...);
-void __cdecl FUN_0061b850(int message, int unk1, int unk2, int unk3, float time);
-int __cdecl FUN_00becd70(const char* trait, int unk);
+void __cdecl Interface_ShowMessage(int message, int unk1, int unk2, int unk3, float time);
+int __cdecl Tile_AddUserTrait(const char* trait, int unk);
 int __cdecl FUN_00403230(char* buffer, unsigned int size, const char* format, ...);
 void __cdecl FUN_006c0d10(int unk);
-void __cdecl FUN_006c3a40(Note* note, int unk);
+void __cdecl FalloutRadio_TunePipboyToStation(Note* note, int unk);
 void __cdecl MapMenu_UnselectFunc();
 void __cdecl FUN_0065e9b0();
-void __cdecl FUN_00663b00();
-void __cdecl FUN_0065e180();
+void __cdecl MapMenu_SetPlayerMarkerCallback();
+void __cdecl MapMenu_FastTravelCallback();
 int __cdecl FUN_00bea9e0(const char* trait);
-void __cdecl FUN_006673f0();
+void __cdecl MapMenu_UpdateMenu();
 void __cdecl FUN_0065d5d0(int unk);
 
 struct MapMenu {
@@ -40970,15 +41000,15 @@ struct MapMenu {
     ItemList thirdTab;
 
     void MapMenu_UpdateCurrentPage();
-    void FUN_006649e0();
+    void MapMenu_StopNoteSound();
     void FUN_0065d5b0();
-    Tile* FUN_0065e350(Note* note);
+    Tile* MapMenu_LoadNote(Note* note);
     Ref* MapMenu_GetWorldMapTrackingRef(Ref* target, int* path);
     // WorldToMap: the same file, so its body is visible (its result shares the sound handle's frame slot)
-    Point3 FUN_0065d600(Point3 pos, WorldSpace* worldSpace)
+    Point3 MapMenu_WorldToMapCoord(Point3 pos, WorldSpace* worldSpace)
     {
         if (worldSpace && displayMode == 0x1d)
-            worldSpace->FUN_00501450(&pos, 0);
+            worldSpace->TESWorldSpace_AdjustMapMarkerCoord(&pos, 0);
         Point3 r;
         r.x = (pos.x - minX) / (maxX - minX);
         r.y = (pos.y - minY) / (maxY - minY);
@@ -40991,13 +41021,13 @@ struct MapMenu {
         return r;
     }
     Point3* FUN_0065d6a0(Point3* out, Point3 mapPos, WorldSpace* worldSpace);   // MapToWorld
-    WorldSpace* FUN_0065e050(Point3 pos);
-    void FUN_00667730(int id, Tile* tile);
+    WorldSpace* MapMenu_CalculatePlayerMarkerSpace(Point3 pos);
+    void DoClick(int id, Tile* tile);
 };
 
 // pdb: MapMenu::DoClick | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void MapMenu::FUN_00667730(int id, Tile* tile)
+void MapMenu::DoClick(int id, Tile* tile)
 {
     Point3 worldA, worldB;
     char buf[256];
@@ -41010,8 +41040,8 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
         TabList* list = &firstTab;
         if (list->FUN_00632d70()) {
             if (!(list->FUN_00632d70()->flags & 2)) {
-                DAT_0107a104->FUN_00770580(list->FUN_00632d70());
-                FUN_0061a730(3);
+                DAT_0107a104->PlayerCharacter_SetActiveQuest(list->FUN_00632d70());
+                Interface_PlayMenuSound(3);
                 MapMenu_UpdateCurrentPage();
             }
         }
@@ -41022,26 +41052,26 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
         sound.id = -1;
         sound.valid = 0;
         sound.state = 0;
-        Note* note = secondTab.FUN_00636fb0(tile);
+        Note* note = secondTab.ListBox_GetDataFor(tile);
         bool special = (note->type == 0 || note->type == 3);
-        if (FUN_00477b00() && !special)
+        if (Interface_Has360Controller() && !special)
             break;
         bool isCurrent = (note == selectedNote);
         bool changed = false;
-        Tile* previous = secondTab.FUN_0067c040(&selectedNote);
+        Tile* previous = secondTab.ListBox_GetTileFor(&selectedNote);
         if (previous)
             previous->FUN_00bee190(DAT_01076b98, 0.0f, 1);
         if (isCurrent && (!special || soundList)) {
             selectedNote = 0;
             tiles[13]->SetFloat(0x1004, 0.0f);
         } else {
-            FUN_0065e350(note);
+            MapMenu_LoadNote(note);
             tile->FUN_00bee190(DAT_01076b98, 1.0f, 1);
             selectedNote = note;
             tiles[13]->SetFloat(0x1004, 1.0f);
         }
         if (soundList) {
-            FUN_006649e0();
+            MapMenu_StopNoteSound();
             changed = true;
         }
         if (!special)
@@ -41058,27 +41088,27 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
             updatePending = 1;
         } else if (note->type == 3 && note->FUN_005451c0() && note->FUN_005451d0()) {
             FUN_00728d10* actor = new FUN_00728d10(0);
-            actor->FUN_004553b0();
+            actor->TESForm_SetTemporary();
             actor->TESObjectREFR_SetObjectReference(note->FUN_005451d0());
             FUN_006c6550* iterator = new FUN_006c6550(actor, DAT_0107a104, note->FUN_005451c0());
-            iterator->FUN_006c65c0();
-            if (iterator->FUN_006c6fc0() && iterator->FUN_006c6fc0()->FUN_006c65c0()) {
+            iterator->DialogueItem_FirstResponse();
+            if (iterator->DialogueItem_GetCurrentResponse() && iterator->DialogueItem_GetCurrentResponse()->DialogueItem_FirstResponse()) {
                 do {
-                    subtitles.FUN_00662bc0(iterator->FUN_006c6fc0()->FUN_006c6fc0());
-                    iterator->FUN_006c6fc0()->Run(0, actor);
-                    int path = iterator->FUN_006c6fc0()->FUN_006c6fc0()->soundPath;
+                    subtitles.BSSimpleArray_Add_3(iterator->DialogueItem_GetCurrentResponse()->DialogueItem_GetCurrentResponse());
+                    iterator->DialogueItem_GetCurrentResponse()->Run(0, actor);
+                    int path = iterator->DialogueItem_GetCurrentResponse()->DialogueItem_GetCurrentResponse()->soundPath;
                     sound = DAT_011790c8->FUN_00bcfc40(path, 0x80105, 0);
-                    sound.FUN_00bd01c0(DAT_00db8888);
+                    sound.BSSoundHandle_SetVolume(DAT_00db8888);
                     soundQueue.FUN_0065f280(&sound);
-                    iterator->FUN_006c6fc0()->Run(1, actor);
+                    iterator->DialogueItem_GetCurrentResponse()->Run(1, actor);
                     updatePending = 1;
-                } while (iterator->FUN_006c6fc0()->FUN_006c6fa0());
+                } while (iterator->DialogueItem_GetCurrentResponse()->FUN_006c6fa0());
             }
             delete iterator;
             delete actor;
         }
         if (updatePending) {
-            DAT_011790c8->FUN_00bcfcd0(DAT_00e06ff0, 0x121, 0).FUN_00bd00c0();   // "UIPipBoyHolotapeStart"
+            DAT_011790c8->BSAudio_GetSoundHandleByName(DAT_00e06ff0, 0x121, 0).BSSoundHandle_Play();   // "UIPipBoyHolotapeStart"
             DAT_0107903a = 1;
             DAT_011790c8->FUN_00bcf850();
         }
@@ -41086,16 +41116,16 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
     }
     case 21: {
         Tile* item = thirdTab.vf04();
-        if (item->FUN_00becf40(DAT_01076b94) != 255.0)
+        if (item->Tile_GetFloat(DAT_01076b94) != 255.0)
             break;
-        bool select = !item->FUN_00becf80(DAT_01076b98);
+        bool select = !item->Tile_IsTrue(DAT_01076b98);
         FUN_0065d5b0();
-        thirdTab.FUN_00655800((void*)MapMenu_UnselectFunc, 0, 0x7fffffff);
+        thirdTab.ListBox_Traverse((void*)MapMenu_UnselectFunc, 0, 0x7fffffff);
         if (DAT_010791cc)
             FUN_006c0d10(0);
         if (select) {
             FUN_006c0d10(1);
-            FUN_006c3a40(thirdTab.FUN_00632d70(), 0);
+            FalloutRadio_TunePipboyToStation(thirdTab.FUN_00632d70(), 0);
             item->FUN_00bee190(DAT_01076b98, 1.0f, 1);
         }
         MapMenu_UpdateCurrentPage();
@@ -41105,7 +41135,7 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
         switch (displayMode) {
         case 0x1f:
             showAllNotes = (showAllNotes == 0);
-            secondTab.FUN_00662fb0((void*)FUN_0065e9b0);
+            secondTab.ListBox_Filter_2((void*)FUN_0065e9b0);
             tiles[13]->FUN_00bee190(0xfa3, 0.0f, 1);
             tiles[12]->FUN_00617a60(FUN_00bea9e0(DAT_00e06ac8), showAllNotes);   // "_ShowingAllNotes"
             break;
@@ -41113,11 +41143,11 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
         case 0x1d: {
             Tile* map = mapTile;
             if (!map) break;
-            if (FUN_00477b00()) {
+            if (Interface_Has360Controller()) {
                 Tile* parent = map->parent;
                 Point3 v;
-                v.x = parent->FUN_00becf40(0xfb1) * 0.5 - mapTile->FUN_00becf40(0xfa1);
-                v.y = parent->FUN_00becf40(0xfb0) * 0.5 - mapTile->FUN_00becf40(0xfa2);
+                v.x = parent->Tile_GetFloat(0xfb1) * 0.5 - mapTile->Tile_GetFloat(0xfa1);
+                v.y = parent->Tile_GetFloat(0xfb0) * 0.5 - mapTile->Tile_GetFloat(0xfa2);
                 v.z = 0.0f;
                 playerPosition = v;
             } else {
@@ -41127,30 +41157,30 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
                 v.y = ui->FUN_0065d260();
                 v.z = 0.0f;
                 playerPosition = v;
-                playerPosition.x = (float)(playerPosition.x - map->FUN_00becfb0());
-                playerPosition.y = (float)(playerPosition.y - mapTile->FUN_00bed040());
+                playerPosition.x = (float)(playerPosition.x - map->Tile_GetRealX());
+                playerPosition.y = (float)(playerPosition.y - mapTile->Tile_GetRealY());
             }
             if (displayMode == 0x1c) {
                 WorldSpace* current = currentWorldSpace;
                 worldSpace = current;
                 WorldSpace* space = (current->typeID == 0x41) ? current : 0;
-                Point3* world = FUN_0065d6a0(&worldA, playerPosition.FUN_004c8dc0(mapTile->FUN_00becf40(0xfb1)), space);
+                Point3* world = FUN_0065d6a0(&worldA, playerPosition.NiPoint3_OperatorDivide(mapTile->Tile_GetFloat(0xfb1)), space);
                 // the original copies the result into playerPosition twice
                 playerPosition = *world;
                 playerPosition = *world;
             } else {
-                playerPosition = *FUN_0065d6a0(&worldB, playerPosition.FUN_004c8dc0(mapTile->FUN_00becf40(0xfb1)), 0);
-                worldSpace = FUN_0065e050(playerPosition);
+                playerPosition = *FUN_0065d6a0(&worldB, playerPosition.NiPoint3_OperatorDivide(mapTile->Tile_GetFloat(0xfb1)), 0);
+                worldSpace = MapMenu_CalculatePlayerMarkerSpace(playerPosition);
                 if (worldSpace)
-                    worldSpace->FUN_00501450(&playerPosition, 1);
+                    worldSpace->TESWorldSpace_AdjustMapMarkerCoord(&playerPosition, 1);
             }
             if (mapTransform)
                 mapTransform->TESObjectCELL_AdjustCoordForNorthRotation(&playerPosition, &playerPosition, 0);
             tiles[6]->FUN_00bee190(0xfa3, 0.0f, 1);
             if (DAT_0107a104->unk650 != 0)
-                FUN_00619700((void*)DAT_00f637a4, 0, 0, (void*)FUN_00663b00, 0, 0x17, DAT_00f637b0, DAT_00f637c8, DAT_00f637bc, 0);
+                FUN_00619700((void*)DAT_00f637a4, 0, 0, (void*)MapMenu_SetPlayerMarkerCallback, 0, 0x17, DAT_00f637b0, DAT_00f637c8, DAT_00f637bc, 0);
             else
-                FUN_00619700((void*)DAT_00f63798, 0, 0, (void*)FUN_00663b00, 3, 0x17, DAT_00f62c94, DAT_00f62ca0, 0);
+                FUN_00619700((void*)DAT_00f63798, 0, 0, (void*)MapMenu_SetPlayerMarkerCallback, 3, 0x17, DAT_00f62c94, DAT_00f62ca0, 0);
             break;
         }
         case 0x1e: {
@@ -41160,10 +41190,10 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
             if (!target || !mapTile) break;
             Point3* targetPos = target->GetPos();
             WorldSpace* space = target->FUN_004e8880();
-            Point3 pos = FUN_0065d600(*targetPos, space);
+            Point3 pos = MapMenu_WorldToMapCoord(*targetPos, space);
             Tile* parent = mapTile->parent;
-            mapTile->FUN_00bee190(0xfa1, (float)(parent->FUN_00becf40(0xfb1) * 0.5 - mapTile->FUN_00becf40(0xfb1) * pos.x), 0);
-            mapTile->FUN_00bee190(0xfa2, (float)(mapTile->parent->FUN_00becf40(0xfb0) * 0.5 - mapTile->FUN_00becf40(0xfb0) * pos.y), 0);
+            mapTile->FUN_00bee190(0xfa1, (float)(parent->Tile_GetFloat(0xfb1) * 0.5 - mapTile->Tile_GetFloat(0xfb1) * pos.x), 0);
+            mapTile->FUN_00bee190(0xfa2, (float)(mapTile->parent->Tile_GetFloat(0xfb0) * 0.5 - mapTile->Tile_GetFloat(0xfb0) * pos.y), 0);
             break;
         }
         }
@@ -41171,11 +41201,11 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
     case 22: {
         if (displayMode != 0x1d)
             break;
-        if (!FUN_00477b00()) {
-            if (mapTile == 0 || mapTile->FUN_00becf40(0xfa1) != lastMapX || mapTile->FUN_00becf40(0xfa2) != lastMapY)
+        if (!Interface_Has360Controller()) {
+            if (mapTile == 0 || mapTile->Tile_GetFloat(0xfa1) != lastMapX || mapTile->Tile_GetFloat(0xfa2) != lastMapY)
                 goto noTravel;
         }
-        if (!tiles[11]->FUN_00becf80(0xfaf) || !DAT_0107a104->FUN_00774f40())
+        if (!tiles[11]->Tile_IsTrue(0xfaf) || !DAT_0107a104->PlayerCharacter_CanFastTravel())
             goto noTravel;
         {
             int index = 0;
@@ -41184,26 +41214,26 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
                 if (!node->item)
                     break;
                 float position = (float)index;
-                if (!(position <= tile->FUN_00becf40(FUN_00becd70(DAT_00e06b2c, -1))))   // "_MarkerIndex"
+                if (!(position <= tile->Tile_GetFloat(Tile_AddUserTrait(DAT_00e06b2c, -1))))   // "_MarkerIndex"
                     break;
                 selectedMarker = node->item;
                 index++;
                 node = node->next;
             }
         }
-        if (selectedMarker->TESObjectREFR_GetMapMarkerData()->FUN_00422840()) {
+        if (selectedMarker->TESObjectREFR_GetMapMarkerData()->MapMarkerData_GetTravelLoc()) {
             vf14(id, tile);
             int text = DAT_00f6378c;
             FUN_00403230(buf, 0x100, DAT_00e06fe8, text, selectedMarker->TESObjectREFR_GetMapMarkerData()->FUN_004018e0());   // "%s %s?"
             tiles[6]->FUN_00bee190(0xfa3, 0.0f, 1);
-            FUN_00619700(buf, 0, 0, (void*)FUN_0065e180, 0, 0x17, DAT_00f62c94, DAT_00f62ca0, 0);
+            FUN_00619700(buf, 0, 0, (void*)MapMenu_FastTravelCallback, 0, 0x17, DAT_00f62c94, DAT_00f62ca0, 0);
         } else {
             selectedMarker = 0;
         }
         break;
     noTravel:
-        if (displayMode == 0x1d && !tiles[11]->FUN_00becf80(0xfaf))
-            FUN_0061b850(DAT_00f65508, 2, 0, 0, 2.0f);
+        if (displayMode == 0x1d && !tiles[11]->Tile_IsTrue(0xfaf))
+            Interface_ShowMessage(DAT_00f65508, 2, 0, 0, 2.0f);
         break;
     }
     case 2:
@@ -41218,12 +41248,12 @@ void MapMenu::FUN_00667730(int id, Tile* tile)
     case 31:
         tiles[17]->FUN_00bee190(DAT_01076bb0, (float)(id - 0x1c), 1);
         displayMode = id;
-        DAT_01075b24->camera->FUN_006995d0(DAT_01077784, DAT_010776b4, 0.5f);
-        if (!FUN_00477b00() && id != 0x1c && id != 0x1d)
+        DAT_01075b24->camera->FORenderedMenu_TriggerBurst(DAT_01077784, DAT_010776b4, 0.5f);
+        if (!Interface_Has360Controller() && id != 0x1c && id != 0x1d)
             DAT_01075b24->cursor->FUN_00bee190(0xfa9, 255.0f, 1);
         tiles[13]->FUN_00bee190(0xfa3, 0.0f, 1);
         tiles[12]->FUN_00bee190(0xfaf, 1.0f, 1);
-        FUN_006673f0();
+        MapMenu_UpdateMenu();
         if (DAT_01075b24->camera->active)
             FUN_0065d5d0(1);
         break;
@@ -41246,25 +41276,25 @@ extern const float DAT_00e070e0;
 struct String668 : std::string {
  __forceinline String668(const char* p):std::string(p) {}
  __forceinline ~String668() {}
- unsigned FUN_004b2c20(const char*,unsigned,unsigned) const;
- String668 FUN_00668e40(unsigned,unsigned) const;
- unsigned Find(const char* p,unsigned off) const {return FUN_004b2c20(p,off,1);}
+ unsigned std_basic_string_find(const char*,unsigned,unsigned) const;
+ String668 std_string_substr(unsigned,unsigned) const;
+ unsigned Find(const char* p,unsigned off) const {return std_basic_string_find(p,off,1);}
 };
 struct Tile668 {
- float FUN_00becf40(unsigned);
+ float Tile_GetFloat(unsigned);
  const char* Tile_GetString(unsigned);
- void FUN_00bf11a0(unsigned,const char*,bool);
+ void Tile_Set(unsigned,const char*,bool);
  void FUN_00bee190(unsigned,float,bool);
  Tile668* Tile_GetChildByName(const char*);
  void SetInt(unsigned id,int v) {FUN_00bee190(id,(float)v,true);}
 };
 struct List668 {
  virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual void v14();virtual void v18();virtual void clear();
- Tile668* FUN_0063e040(int,const char*,int,int);
+ Tile668* ListBox_AddItem_4(int,const char*,int,int);
  void FUN_0063df40();
 };
 struct Measure668 {float x,y,z;};
-struct Font668 {Measure668 FUN_00bf4890(const char*,unsigned,float,unsigned);};
+struct Font668 {Measure668 FontManager_CalculateStringDimensions(const char*,unsigned,float,unsigned);};
 extern Font668* DAT_011796f8;
 unsigned __cdecl FUN_00bea9e0(const char*);
 struct Text668 {
@@ -41282,7 +41312,7 @@ struct Owner668 {
  unsigned unk00;Tile668* root;unsigned unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;
  Tile668* tiles[5];List668 buttonList;
  Tile668* Root() {return root;}
- void FUN_00668e80();
+ void MessageMenu_LoadNextMessage();
 };
 FNV_STATIC_ASSERT(offsetof(Owner668, tiles) == 0x28);
 FNV_STATIC_ASSERT(offsetof(Owner668, buttonList) == 0x3c);
@@ -41296,7 +41326,7 @@ inline int MaxInt668(int a,int b) {return a>b?a:b;}
 inline float Max668(float a,float b) {return a>b?a:b;}
 inline float Min668(float a,float b) {return a<b?a:b;}
 // pdb: MessageMenu::LoadNextMessage | MessageMenu.obj | fnv360_0822_retail, ustr, medium
-void Owner668::FUN_00668e80() {
+void Owner668::MessageMenu_LoadNextMessage() {
  if(DAT_01076cf0>=DAT_00f6b1a4)return;
  Record668* record=DAT_00f6b1a0[DAT_01076cf0];
  if(record==0)return;
@@ -41304,12 +41334,12 @@ void Owner668::FUN_00668e80() {
  float textExtent=0.0f;
  float buttonsWidth=0.0f;
  float width=0.0f;
- float horBuf=Root()->FUN_00becf40(FUN_00bea9e0(DAT_00e070f4));
- DAT_01076cec->tiles[3]->FUN_00bf11a0(0xfc4,record->text.CStr(),true);
+ float horBuf=Root()->Tile_GetFloat(FUN_00bea9e0(DAT_00e070f4));
+ DAT_01076cec->tiles[3]->Tile_Set(0xfc4,record->text.CStr(),true);
  if(record->icon) {
-  DAT_01076cec->tiles[1]->FUN_00bf11a0(0xfc4,record->icon,true);
+  DAT_01076cec->tiles[1]->Tile_Set(0xfc4,record->icon,true);
   DAT_01076cec->tiles[1]->SetInt(0xfa3,1);
-  iconExtent=FontMgr668()->FUN_00bf4890(record->icon,6,DAT_00db9568,0).x;
+  iconExtent=FontMgr668()->FontManager_CalculateStringDimensions(record->icon,6,DAT_00db9568,0).x;
   iconExtent=iconExtent+100.0f;
  }else {
   DAT_01076cec->tiles[1]->SetInt(0xfa3,0);
@@ -41323,23 +41353,23 @@ void Owner668::FUN_00668e80() {
  if(record->buttons.CStr()) {
   String668 buttons(record->buttons.CStr());
   for(index=0;pos<buttons.length()-1;index++) {
-   String668 part=buttons.FUN_00668e40(pos,buttons.Find(DAT_00dfa654,pos)-pos);
+   String668 part=buttons.std_string_substr(pos,buttons.Find(DAT_00dfa654,pos)-pos);
    if(part.length()>0) {
     Tile668* text=0;
-    item=DAT_01076cec->buttonList.FUN_0063e040(record->buttonBase+index,buttons.FUN_00668e40(pos,buttons.Find(DAT_00dfa654,pos)-pos).c_str(),0,0);
+    item=DAT_01076cec->buttonList.ListBox_AddItem_4(record->buttonBase+index,buttons.std_string_substr(pos,buttons.Find(DAT_00dfa654,pos)-pos).c_str(),0,0);
     text=item->Tile_GetChildByName(DAT_00e070e4);
     item->FUN_00bee190(0xfaa,DAT_00e070e0,true);
     if(text) {
-     maxWidth=MaxInt668(maxWidth,(int)FontMgr668()->FUN_00bf4890(text->Tile_GetString(0xfc4),2,text->FUN_00becf40(0xfba),0).x);
+     maxWidth=MaxInt668(maxWidth,(int)FontMgr668()->FontManager_CalculateStringDimensions(text->Tile_GetString(0xfc4),2,text->Tile_GetFloat(0xfba),0).x);
     }
-    listHeight=item->FUN_00becf40(0xfb0)+listHeight;
+    listHeight=item->Tile_GetFloat(0xfb0)+listHeight;
    }
    pos=buttons.Find(DAT_00dfa654,pos);
    if(pos<buttons.length()-1)pos=pos+1;
   }
  }
  if(record->title.Length()>0) {
-  DAT_01076cec->tiles[2]->FUN_00bf11a0(0xfcc,record->title.CStr(),true);
+  DAT_01076cec->tiles[2]->Tile_Set(0xfcc,record->title.CStr(),true);
   DAT_01076cec->tiles[2]->SetInt(0xfa3,1);
   textExtent=textExtent+120.0;
  }else {
@@ -41350,7 +41380,7 @@ void Owner668::FUN_00668e80() {
  DAT_01076cec->tiles[4]->FUN_00bee190(0xfb1,buttonsWidth,false);
  DAT_01076cec->buttonList.FUN_0063df40();
  buttonsWidth=horBuf*2+buttonsWidth;
- Measure668 size=FontMgr668()->FUN_00bf4890(record->text.CStr(),2,DAT_01076cec->tiles[3]->FUN_00becf40(0xfba),0);
+ Measure668 size=FontMgr668()->FontManager_CalculateStringDimensions(record->text.CStr(),2,DAT_01076cec->tiles[3]->Tile_GetFloat(0xfba),0);
  textExtent=horBuf*2+size.x+textExtent;
  if(size.z>1.0) {
   DAT_01076cec->tiles[1]->SetInt(0xfb7,1);
@@ -41361,8 +41391,8 @@ void Owner668::FUN_00668e80() {
  }
  width=Max668(iconExtent,textExtent);
  width=Max668(width,buttonsWidth);
- width=Min668(width,Root()->FUN_00becf40(FUN_00bea9e0(DAT_00e070c4)));
- width=Max668(width,Root()->FUN_00becf40(FUN_00bea9e0(DAT_00e070b4)));
+ width=Min668(width,Root()->Tile_GetFloat(FUN_00bea9e0(DAT_00e070c4)));
+ width=Max668(width,Root()->Tile_GetFloat(FUN_00bea9e0(DAT_00e070b4)));
  DAT_01076cec->tiles[0]->FUN_00bee190(0xfb1,width,true);
  DAT_00f6a35c=record->type==0x17;
 }
@@ -41395,8 +41425,8 @@ struct Interface {
 };
 extern void* DAT_01075b24;
 enum SoundStatus { SoundPlaying=1, SoundPaused=3 };
-struct Sound {unsigned unk0,unk4; SoundStatus state; void FUN_00bd00c0(int);void FUN_00bd0120();void BSSoundHandle_Stop();bool FUN_00bd0160();};
-extern bool __cdecl FUN_0061c490(unsigned);
+struct Sound {unsigned unk0,unk4; SoundStatus state; void BSSoundHandle_Play(int);void BSSoundHandle_Pause();void BSSoundHandle_Stop();bool FUN_00bd0160();};
+extern bool __cdecl Interface_IsTopMenuID(unsigned);
 enum MenuCommand { WheelUp=2,WheelDown=3 };
 class MenuUpdate {
 public:
@@ -41411,7 +41441,7 @@ public:
  Target* targetD4;
  unsigned unkD8,unkDC,unkE0,unkE4,unkE8,flagsEC;
  Sound sounds[4];
- void FUN_0066aee0();bool FUN_0066b230(float,bool);void FUN_0066fce0();void FUN_00670a30();void FUN_006711e0();
+ void RaceSexMenu_NiUpdatePlayer3D();bool RaceSexMenu_RotatePlayer(float,bool);void RaceSexMenu_SliderRelease();void FUN_00670a30();void RaceSexMenu_DoIdle();
  __forceinline bool UpdateFraction(float delta,bool force) {
   float oldFraction=fractionD0;
   delta=fractionD0+delta;
@@ -41422,16 +41452,16 @@ public:
   Vector3 point;Target* target=targetD4;
   point.x=(endAC.x-startA0.x)*lo+startA0.x;
   point.y=(endAC.y-startA0.y)*lo+startA0.y;
-  point.z=DAT_0107a104->FUN_006f5de0()*((endAC.z-startA0.z)*fractionD0+startA0.z);
+  point.z=DAT_0107a104->Actor_GetHeight()*((endAC.z-startA0.z)*fractionD0+startA0.z);
   target->position58=point;
-  FUN_0066aee0();return true;
+  RaceSexMenu_NiUpdatePlayer3D();return true;
  }
  bool Flag(unsigned shift) {return (unsigned char)(flagsEC>>shift)&1;}
 };
 // pdb: RaceSexMenu::DoIdle | RaceSexMenu.obj | fnv360_0822_retail, vtable, medium
-void MenuUpdate::FUN_006711e0() {
- if(FUN_0061c490(v13())) {
-  for(int i=0;i<4;++i)if(sounds[i].state==SoundPaused)sounds[i].FUN_00bd00c0(0);
+void MenuUpdate::RaceSexMenu_DoIdle() {
+ if(Interface_IsTopMenuID(v13())) {
+  for(int i=0;i<4;++i)if(sounds[i].state==SoundPaused)sounds[i].BSSoundHandle_Play(0);
   static DWORD last=GetTickCount();
   DWORD now=GetTickCount();
   float elapsed;
@@ -41451,13 +41481,13 @@ void MenuUpdate::FUN_006711e0() {
    } else {
     if(ax>8689&&ax>ay) {
      double scaled=(float)(x>0?(double)((float)(x-8689)/(DAT_00f6b2dc-8689)):(float)(-8689-x)/(DAT_00f6b2d8+8689))*DAT_00e07478;
-     if(FUN_0066b230((float)(scaled*(float)(now-last)/1000.0),false))flagsEC|=0x20;
+     if(RaceSexMenu_RotatePlayer((float)(scaled*(float)(now-last)/1000.0),false))flagsEC|=0x20;
      else flagsEC&=~0x20u;
     }
     velocityCC=0.0f;
    }
-   if(Flag(5)&&!sounds[3].FUN_00bd0160())sounds[3].FUN_00bd00c0(0); else if(!Flag(5)&&sounds[3].FUN_00bd0160())sounds[3].BSSoundHandle_Stop();if(Flag(6)&&!sounds[2].FUN_00bd0160())sounds[2].FUN_00bd00c0(0); else if(!Flag(6)&&sounds[2].FUN_00bd0160())sounds[2].BSSoundHandle_Stop();
-   if(unkC4&&Flag(4)){FUN_0066fce0();unkC4=0;unkC0=0;}
+   if(Flag(5)&&!sounds[3].FUN_00bd0160())sounds[3].BSSoundHandle_Play(0); else if(!Flag(5)&&sounds[3].FUN_00bd0160())sounds[3].BSSoundHandle_Stop();if(Flag(6)&&!sounds[2].FUN_00bd0160())sounds[2].BSSoundHandle_Play(0); else if(!Flag(6)&&sounds[2].FUN_00bd0160())sounds[2].BSSoundHandle_Stop();
+   if(unkC4&&Flag(4)){RaceSexMenu_SliderRelease();unkC4=0;unkC0=0;}
   } else {
    flagsEC&=~0x40u;
    Interface* ui=(Interface*)DAT_01075b24;
@@ -41483,16 +41513,17 @@ void MenuUpdate::FUN_006711e0() {
     if(fractionD0+delta<targetC8)delta=targetC8-fractionD0;
     if(UpdateFraction(delta,false))flagsEC|=0x40;else flagsEC&=~0x40u;
    } else velocityCC=0.0f;
-   if(Flag(6)&&!sounds[2].FUN_00bd0160())sounds[2].FUN_00bd00c0(0); else if(!Flag(6)&&sounds[2].FUN_00bd0160())sounds[2].BSSoundHandle_Stop();if(Flag(5)&&!sounds[3].FUN_00bd0160())sounds[3].FUN_00bd00c0(0); else if(!Flag(5)&&sounds[3].FUN_00bd0160())sounds[3].BSSoundHandle_Stop();
+   if(Flag(6)&&!sounds[2].FUN_00bd0160())sounds[2].BSSoundHandle_Play(0); else if(!Flag(6)&&sounds[2].FUN_00bd0160())sounds[2].BSSoundHandle_Stop();if(Flag(5)&&!sounds[3].FUN_00bd0160())sounds[3].BSSoundHandle_Play(0); else if(!Flag(5)&&sounds[3].FUN_00bd0160())sounds[3].BSSoundHandle_Stop();
    flagsEC&=~0x20u;
    if(unkC4&&((Manager*)DAT_0107a0d4)->FUN_006e4eb0()&&((Manager*)DAT_0107a0d4)->FUN_006e4eb0()->FUN_00be81c0(0,2))FUN_00670a30();
   }
   last=now;
- } else for(int i=0;i<4;++i)if(sounds[i].state==SoundPlaying)sounds[i].FUN_00bd0120();
+ } else for(int i=0;i<4;++i)if(sounds[i].state==SoundPlaying)sounds[i].BSSoundHandle_Pause();
 }
 }
 
 // @f3 0x0066e7b0
+// name: medium confidence, the symbol link and a separate reading agree
 extern const float DAT_00dbea4c;
 extern const double DAT_00dc2d10;
 extern const float DAT_00db886c;
@@ -41554,14 +41585,14 @@ struct MorphData1523 {
     MorphData1523();
     ~MorphData1523();
 };
-struct SliderTile1523 { void FUN_00bf11a0(unsigned int,const char*,bool); };
+struct SliderTile1523 { void Tile_Set(unsigned int,const char*,bool); };
 struct SliderItem1523 {
     SliderTile1523* tile00;
     unsigned int field04;
     unsigned int morphIndex08;
 };
 struct SliderList1523 {
-    SliderItem1523* FUN_0066c8c0(const char*,unsigned int,int,int,int,float);
+    SliderItem1523* RaceSexMenu_MenuOptionList_AddSliderOption(const char*,unsigned int,int,int,int,float);
 };
 struct SliderRace1523 {
     unsigned int field000;
@@ -41894,9 +41925,9 @@ struct SliderNPC1523 {
     int FUN_0054a930();
     MorphData1523* FUN_00554cb0();
 };
-void FUN_0058e230(MorphData1523*,MorphData1523*,MorphData1523*,int,float);
+void BSFaceGenManager_MergeFaceGenCoord(MorphData1523*,MorphData1523*,MorphData1523*,int,float);
 struct FaceGen1523 { static FaceGen1523* FUN_0058ef50(); static int FUN_0058f2a0(int,int); };
-float FUN_0058f320(MorphData1523*,int,int,unsigned int);
+float BSFaceGenManager_GetFaceCoordValue(MorphData1523*,int,int,unsigned int);
 struct FaceControls1523 {
     unsigned int field000;
     unsigned int field004;
@@ -41936,13 +41967,13 @@ struct FaceControls1523 {
     SliderNPC1523* npc0D8;
     unsigned int field0DC,field0E0,field0E4,field0E8;
     unsigned int flags0EC;
-    bool FUN_0066d6c0(unsigned int,unsigned int,bool);
-    void FUN_0066d910(int,int,bool);
-    void FUN_0066bad0();
-    void FUN_0066e7b0();
+    bool RaceSexMenu_UpdateFaceSliderValues(unsigned int,unsigned int,bool);
+    void RaceSexMenu_UpdatePlayerHead(int,int,bool);
+    void RaceSexMenu_UpdatePlayerBody();
+    void RaceSexMenu_AddFaceSliders();
 };
 // pdb: RaceSexMenu::AddFaceSliders | RaceSexMenu.obj | fnv360_0822_retail, objrun_prop, low
-void FaceControls1523::FUN_0066e7b0() {
+void FaceControls1523::RaceSexMenu_AddFaceSliders() {
     SliderDefinition1523 shapes[55]={
         {12, DAT_00f64278, DAT_01076e44, DAT_01076e74}, // shape 0
         {12, DAT_00f64284, DAT_01076e44, DAT_01076e74}, // shape 1
@@ -42042,151 +42073,151 @@ void FaceControls1523::FUN_0066e7b0() {
     int sex=npc0D8->FUN_0054a930();
     if (sex==0) raceMorphs=race->male458;
     else raceMorphs=race->female3F8;
-    FUN_0058e230(raceMorphs,npc0D8->FUN_00554cb0(),morphs,0,0.0f);
+    BSFaceGenManager_MergeFaceGenCoord(raceMorphs,npc0D8->FUN_00554cb0(),morphs,0,0.0f);
     for (int index=0; index<FaceGen1523::FUN_0058ef50()->FUN_0058f2a0(0,0); ++index) {
         if (shapes[index].group<20 && shapes[index].label) {
-            rawValue=FUN_0058f320(morphs,0,0,index);
+            rawValue=BSFaceGenManager_GetFaceCoordValue(morphs,0,0,index);
             float maxVal=shapes[index].maximum;
             float clamped=SliderMinimum1523(rawValue,maxVal);
             float minVal=shapes[index].minimum;
             clamped=SliderMaximum1523(clamped,minVal);
-            SliderItem1523* slider=groups028[shapes[index].group]->FUN_0066c8c0(
+            SliderItem1523* slider=groups028[shapes[index].group]->RaceSexMenu_MenuOptionList_AddSliderOption(
                 shapes[index].label,0x21,static_cast<int>(DAT_00dc2d10*shapes[index].minimum),
                 static_cast<int>(DAT_00dc2d10*shapes[index].maximum),static_cast<int>(DAT_00dc2d10*clamped),DAT_00dbea4c);
-            if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+            if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
             slider->morphIndex08=index;
         }
     }
     {
-        rawValue=FUN_0058f320(morphs,1,0,29);
+        rawValue=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,29);
         value=SliderMinimum1523(rawValue,colors[29].maximum);
         value=SliderMaximum1523(value,colors[29].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[29].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[29].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[29].minimum),static_cast<int>(DAT_00dc2d10*colors[29].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=29;
     }
     {
-        rawValue=FUN_0058f320(morphs,1,0,28);
+        rawValue=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,28);
         value=SliderMinimum1523(rawValue,colors[28].maximum);
         value=SliderMaximum1523(value,colors[28].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[28].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[28].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[28].minimum),static_cast<int>(DAT_00dc2d10*colors[28].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=28;
     }
     {
-        browRaw=FUN_0058f320(morphs,1,0,30);
+        browRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,30);
         value=SliderMinimum1523(browRaw,colors[30].maximum);
         value=SliderMaximum1523(value,colors[30].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[30].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[30].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[30].minimum),static_cast<int>(DAT_00dc2d10*colors[30].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=30;
     }
     {
-        browRaw=FUN_0058f320(morphs,1,0,31);
+        browRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,31);
         value=SliderMinimum1523(browRaw,colors[31].maximum);
         value=SliderMaximum1523(value,colors[31].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[31].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[31].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[31].minimum),static_cast<int>(DAT_00dc2d10*colors[31].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=31;
     }
     {
-        eyeRaw=FUN_0058f320(morphs,1,0,8);
+        eyeRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,8);
         value=SliderMinimum1523(eyeRaw,colors[8].maximum);
         value=SliderMaximum1523(value,colors[8].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[8].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[8].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[8].minimum),static_cast<int>(DAT_00dc2d10*colors[8].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=8;
     }
     {
-        eyeRaw=FUN_0058f320(morphs,1,0,9);
+        eyeRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,9);
         value=SliderMinimum1523(eyeRaw,colors[9].maximum);
         value=SliderMaximum1523(value,colors[9].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[9].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[9].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[9].minimum),static_cast<int>(DAT_00dc2d10*colors[9].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=9;
     }
     {
-        cheekRaw=FUN_0058f320(morphs,1,0,18);
+        cheekRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,18);
         value=SliderMinimum1523(cheekRaw,colors[18].maximum);
         value=SliderMaximum1523(value,colors[18].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[18].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[18].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[18].minimum),static_cast<int>(DAT_00dc2d10*colors[18].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=18;
     }
     {
-        cheekRaw=FUN_0058f320(morphs,1,0,27);
+        cheekRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,27);
         value=SliderMinimum1523(cheekRaw,colors[27].maximum);
         value=SliderMaximum1523(value,colors[27].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[27].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[27].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[27].minimum),static_cast<int>(DAT_00dc2d10*colors[27].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=27;
     }
     {
-        cheekRaw=FUN_0058f320(morphs,1,0,22);
+        cheekRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,22);
         value=SliderMinimum1523(cheekRaw,colors[22].maximum);
         value=SliderMaximum1523(value,colors[22].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[22].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[22].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[22].minimum),static_cast<int>(DAT_00dc2d10*colors[22].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=22;
     }
     {
-        jawRaw=FUN_0058f320(morphs,1,0,5);
+        jawRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,5);
         value=SliderMinimum1523(jawRaw,colors[5].maximum);
         value=SliderMaximum1523(value,colors[5].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[5].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[5].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[5].minimum),static_cast<int>(DAT_00dc2d10*colors[5].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=5;
     }
     {
-        jawRaw=FUN_0058f320(morphs,1,0,6);
+        jawRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,6);
         value=SliderMinimum1523(jawRaw,colors[6].maximum);
         value=SliderMaximum1523(value,colors[6].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[6].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[6].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[6].minimum),static_cast<int>(DAT_00dc2d10*colors[6].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=6;
     }
     {
-        jawRaw=FUN_0058f320(morphs,1,0,3);
+        jawRaw=BSFaceGenManager_GetFaceCoordValue(morphs,1,0,3);
         value=SliderMinimum1523(jawRaw,colors[3].maximum);
         value=SliderMaximum1523(value,colors[3].minimum);
-        SliderItem1523* slider=groups028[19]->FUN_0066c8c0(colors[3].label,0x22,
+        SliderItem1523* slider=groups028[19]->RaceSexMenu_MenuOptionList_AddSliderOption(colors[3].label,0x22,
             static_cast<int>(DAT_00dc2d10*colors[3].minimum),static_cast<int>(DAT_00dc2d10*colors[3].maximum),
             static_cast<int>(DAT_00dc2d10*value),DAT_00dbea4c);
-        if (slider->tile00) slider->tile00->FUN_00bf11a0(0x1009,DAT_00dc0cd8,true);
+        if (slider->tile00) slider->tile00->Tile_Set(0x1009,DAT_00dc0cd8,true);
         slider->morphIndex08=3;
     }
     unsigned int retry=0;
-    do { bool ok=FUN_0066d6c0(10,19,false); if (ok==false) break; } while (retry++<3);
+    do { bool ok=RaceSexMenu_UpdateFaceSliderValues(10,19,false); if (ok==false) break; } while (retry++<3);
     retry=0;
-    do { bool ok=FUN_0066d6c0(19,20,true); if (ok==false) break; } while (retry++<3);
+    do { bool ok=RaceSexMenu_UpdateFaceSliderValues(19,20,true); if (ok==false) break; } while (retry++<3);
     if (static_cast<unsigned char>(flags0EC>>8)&1) {
-        FUN_0066d910(1,1,false);
+        RaceSexMenu_UpdatePlayerHead(1,1,false);
         flags0EC&=~0x100;
     }
     if (static_cast<unsigned char>(flags0EC>>9)&1) {
-        FUN_0066bad0();
+        RaceSexMenu_UpdatePlayerBody();
         flags0EC&=~0x200;
     }
 }
@@ -42201,8 +42232,8 @@ struct Tile {
     unsigned int unk20, unk24;
     int unk28;
 
-    float FUN_00becf40(int id);
-    bool FUN_00becf80(int id);
+    float Tile_GetFloat(int id);
+    bool Tile_IsTrue(int id);
 };
 
 struct Item {
@@ -42232,9 +42263,9 @@ struct Page {
     int next;
     int prev;
 
-    void FUN_0066b600();
+    void RaceSexMenu_MenuOptionList_UpdateCurrentSelection();
     Item* FUN_0066b660(int key);
-    void FUN_0066b7b0(int delta);
+    void RaceSexMenu_MenuOptionList_ScrollBy(int delta);
 };
 
 struct ValueList {
@@ -42245,13 +42276,13 @@ struct ValueList {
 };
 
 struct Process {
-    void FUN_00560c20();
+    void TESRace_KillEGTData();
 };
 
 struct Equipment {
     unsigned int unk00;
 
-    void FUN_0044f750(int a, bool b, int c);
+    void TESActorBaseData_SetFlagBit(int a, bool b, int c);
 };
 
 struct Actor {
@@ -42283,7 +42314,7 @@ struct Actor {
 struct Queue {
     unsigned int unk00;
 
-    void FUN_006b7270(int a);
+    void MagicTarget_DispelAllSpells(int a);
 };
 
 struct Player {
@@ -42296,7 +42327,7 @@ struct Player {
 
     void FUN_00772520();
     void Actor_DispelPermanentMagic();
-    void FUN_0070aeb0();
+    void Actor_QueueReplacementLocomotions();
 };
 
 extern Player* DAT_0107a104;
@@ -42329,28 +42360,28 @@ struct Menu {
     unsigned int unk110, unk114, unk118, unk11c;
     unsigned int unk120;
 
-    bool FUN_0066ce10(int index);
-    void FUN_0066ff30();
-    void FUN_0066bad0();
-    void FUN_0066fbe0();
-    void FUN_0066dda0(int a);
-    void FUN_0066bd10();
-    void FUN_0066d910(int a, int b, int c);
+    bool RaceSexMenu_SetActiveList(int index);
+    void RaceSexMenu_ChooseDefaultPreset();
+    void RaceSexMenu_UpdatePlayerBody();
+    void RaceSexMenu_ValidateHairAndEyes();
+    void RaceSexMenu_UpdatePlayerHair(int a);
+    void RaceSexMenu_UpdatePlayerEyes();
+    void RaceSexMenu_UpdatePlayerHead(int a, int b, int c);
     void FUN_00670a30();
-    void FUN_0066b140();
+    void RaceSexMenu_UpdateScrollArrows();
     bool GetFlag(int bit) const { return (unkec >> bit) & 1; }
-    void FUN_00670e40(int id, Tile* tile);
+    void RaceSexMenu_DoClick(int id, Tile* tile);
 };
 
 // A click on the menu: `id` is the button, `tile` the tile under it (looked up from the id for the six fixed ones).
 // pdb: RaceSexMenu::DoClick | RaceSexMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-void Menu::FUN_00670e40(int id, Tile* tile)
+void Menu::RaceSexMenu_DoClick(int id, Tile* tile)
 {
     if (!tile && id < 6)
         tile = tiles[id];
 
-    unsigned int index = (unsigned int)unk04->FUN_00becf40(0x1004);
+    unsigned int index = (unsigned int)unk04->Tile_GetFloat(0x1004);
     Iterator it(unk28[index]->head);
     Item* item = 0;
     while (it.node) {
@@ -42371,19 +42402,19 @@ void Menu::FUN_00670e40(int id, Tile* tile)
             if (item->FUN_0066ad80())
                 return;
             if (item->type == 23) {
-                unkd8->process->FUN_00560c20();
+                unkd8->process->TESRace_KillEGTData();
                 DAT_0107a104->FUN_00772520();
-                DAT_0107a104->unk8c.FUN_006b7270(0);
+                DAT_0107a104->unk8c.MagicTarget_DispelAllSpells(0);
                 DAT_0107a104->Actor_DispelPermanentMagic();
                 unkd8->FUN_005556c0(item->value, 0);
             } else {
-                unkd8->process->FUN_00560c20();
-                unkd8->unk30.FUN_0044f750(1, item->type == 22, 1);
+                unkd8->process->TESRace_KillEGTData();
+                unkd8->unk30.TESActorBaseData_SetFlagBit(1, item->type == 22, 1);
                 refresh = true;
             }
-            FUN_0066ff30();
-            FUN_0066bad0();
-            FUN_0066fbe0();
+            RaceSexMenu_ChooseDefaultPreset();
+            RaceSexMenu_UpdatePlayerBody();
+            RaceSexMenu_ValidateHairAndEyes();
             break;
         case 25:
             if (GetFlag(7))
@@ -42395,13 +42426,13 @@ void Menu::FUN_00670e40(int id, Tile* tile)
             if (item->FUN_0066ad80())
                 return;
             unkd8->unk198 = item->value;
-            FUN_0066dda0(1);
+            RaceSexMenu_UpdatePlayerHair(1);
             break;
         case 32:
             if (item->FUN_0066ad80())
                 return;
             unkd8->unk1a0 = item->value;
-            FUN_0066bd10();
+            RaceSexMenu_UpdatePlayerEyes();
             break;
         case 27:
             unkd8->unk1bc.FUN_006c8220();
@@ -42409,25 +42440,25 @@ void Menu::FUN_00670e40(int id, Tile* tile)
                 void* value = item->value;
                 unkd8->unk1bc.FUN_0049fac0(&value);
             }
-            FUN_0066d910(1, 1, 0);
+            RaceSexMenu_UpdatePlayerHead(1, 1, 0);
             break;
         default:
             if (item->type < 20)
-                FUN_0066ce10(item->type);
+                RaceSexMenu_SetActiveList(item->type);
             return;
         }
         if (refresh)
-            DAT_0107a104->FUN_0070aeb0();
-        unk28[index]->FUN_0066b600();
+            DAT_0107a104->Actor_QueueReplacementLocomotions();
+        unk28[index]->RaceSexMenu_MenuOptionList_UpdateCurrentSelection();
         unkec &= ~0x80;
         return;
     } else if (id == 4) {
-        FUN_0066ce10(unk28[index]->next);
+        RaceSexMenu_SetActiveList(unk28[index]->next);
     } else if (id == 5) {
         if (index == unk120)
             FUN_00619700(unk98, 0, 0, FUN_0066c550, 1, 0x12, DAT_00f62ca0, DAT_00f62c94, 0);
         else
-            FUN_0066ce10(unk28[index]->prev);
+            RaceSexMenu_SetActiveList(unk28[index]->prev);
     } else {
         Item* found = unk28[index]->FUN_0066b660(tile->unk28);
         if (found) {
@@ -42435,14 +42466,14 @@ void Menu::FUN_00670e40(int id, Tile* tile)
             unkc4 = found;
             FUN_00670a30();
         } else if (id == 2) {
-            if (tile->FUN_00becf80(0xfa3)) {
-                unk28[index]->FUN_0066b7b0(1);
-                FUN_0066b140();
+            if (tile->Tile_IsTrue(0xfa3)) {
+                unk28[index]->RaceSexMenu_MenuOptionList_ScrollBy(1);
+                RaceSexMenu_UpdateScrollArrows();
             }
         } else if (id == 3) {
-            if (tile->FUN_00becf80(0xfa3)) {
-                unk28[index]->FUN_0066b7b0(-1);
-                FUN_0066b140();
+            if (tile->Tile_IsTrue(0xfa3)) {
+                unk28[index]->RaceSexMenu_MenuOptionList_ScrollBy(-1);
+                RaceSexMenu_UpdateScrollArrows();
             }
         }
     }
@@ -42451,13 +42482,14 @@ void Menu::FUN_00670e40(int id, Tile* tile)
 }
 
 // @f3 0x00670be0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace S670be0_ {
 
 struct Tile;
 
 struct Menu {
     void FUN_00bfc570(Tile* tile, bool flag);
-    void FUN_0066ffc0(int mode);
+    void RaceSexMenu__Create(int mode);
 };
 
 struct RefObj {
@@ -42487,11 +42519,11 @@ struct Tile {
     int unk24;
     int unk28;
     RefObj* unk2C;
-    Menu* FUN_00beab90();
+    Menu* Tile_GetMenu();
 };
 
 struct TileLoader {
-    Tile* FUN_00bf37b0(const char* path);
+    Tile* Tile_ReadFile(const char* path);
 };
 
 struct Item {
@@ -42501,18 +42533,18 @@ struct Item {
 };
 
 struct ItemList {
-    Item* FUN_00483eb0(int index, int unused);
+    Item* InventoryChanges_GetWornItem(int index, int unused);
 };
 
 struct Player {
     char Actor_GetWantWeaponDrawn();
     void Actor_SetWantWeaponDrawn(bool flag);
-    void FUN_0070da60(int form, int a, int b, int c, int d, int e);
+    void Actor_UnEquipObject(int form, int a, int b, int c, int d, int e);
 };
 
 struct Heap {
-    void* FUN_0086b930(unsigned size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 
@@ -42609,8 +42641,8 @@ struct MenuObject {
     int unk164;
     int unk168;
     MenuObject();
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 
@@ -42659,10 +42691,10 @@ struct InterfaceManager {
 };
 
 Menu* __cdecl Tile_GetMenuByClass(int id);
-ItemList* __cdecl FUN_0047e090(Player* player);
+ItemList* __cdecl InventoryChanges_GetInventoryChanges(Player* player);
 int __cdecl FUN_00476910();
 void __cdecl FUN_00c0544c(char* text, int size);
-void __cdecl FUN_00bf3580(int a);
+void __cdecl Tile_UpdateAll(int a);
 
 extern InterfaceManager* DAT_01075b24;
 extern Menu* DAT_01076dd4;
@@ -42682,13 +42714,13 @@ extern Player* DAT_0107a104;
 
 // pdb: RaceSexMenu::Create | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aeContext
-void* __cdecl FUN_00670be0(int mode) {
+void* __cdecl RaceSexMenu_Create(int mode) {
     extern const char DAT_00e0744c[];
     S670be0_::Menu* existing = S670be0_::Tile_GetMenuByClass(0x40c);
     if (existing) return existing;
-    S670be0_::Tile* tile = S670be0_::DAT_01075b24->unk9C->FUN_00bf37b0(DAT_00e0744c);
+    S670be0_::Tile* tile = S670be0_::DAT_01075b24->unk9C->Tile_ReadFile(DAT_00e0744c);
     if (tile) {
-        S670be0_::DAT_01076dd4 = tile->FUN_00beab90();
+        S670be0_::DAT_01076dd4 = tile->Tile_GetMenu();
         S670be0_::DAT_01076dd4->FUN_00bfc570(tile, false);
         if (!S670be0_::DAT_01076e9c.pString) {
             S670be0_::DAT_01076e9c.Set(S670be0_::DAT_00f62d3c, 0);
@@ -42703,7 +42735,7 @@ void* __cdecl FUN_00670be0(int mode) {
         }
         S670be0_::DAT_01076e28 = S670be0_::DAT_0107a104->Actor_GetWantWeaponDrawn();
         S670be0_::DAT_0107a104->Actor_SetWantWeaponDrawn(false);
-        S670be0_::ItemList* list = S670be0_::FUN_0047e090(S670be0_::DAT_0107a104);
+        S670be0_::ItemList* list = S670be0_::InventoryChanges_GetInventoryChanges(S670be0_::DAT_0107a104);
         for (unsigned int i = 0; i < 20; i++) {
             switch (i) {
             case 0:
@@ -42716,16 +42748,16 @@ void* __cdecl FUN_00670be0(int mode) {
             case 11:
             case 14:
             case 15:
-                if ((S670be0_::DAT_01076dd8[i] = list->FUN_00483eb0(i, 0)) != 0)
-                    S670be0_::DAT_0107a104->FUN_0070da60(S670be0_::DAT_01076dd8[i]->unk08, 1, 0, 0, 0, 1);
+                if ((S670be0_::DAT_01076dd8[i] = list->InventoryChanges_GetWornItem(i, 0)) != 0)
+                    S670be0_::DAT_0107a104->Actor_UnEquipObject(S670be0_::DAT_01076dd8[i]->unk08, 1, 0, 0, 0, 1);
                 break;
             }
         }
         int m2 = *(volatile int*)&mode;
         S670be0_::Menu* mo = S670be0_::DAT_01076dd4;
-        mo->FUN_0066ffc0(m2);
+        mo->RaceSexMenu__Create(m2);
         if (S670be0_::DAT_0107792c) {
-            S670be0_::FUN_00bf3580(0);
+            S670be0_::Tile_UpdateAll(0);
             S670be0_::MenuObject* menu = new S670be0_::MenuObject;
             menu->unk18 = tile;
             menu->unk14 = tile->unk2C;
@@ -42778,13 +42810,13 @@ class LMBaseForm
 public:
     void* vtbl00;
     unsigned char typeID;
-    bool FUN_004b7c20();
+    bool TESObjectDOOR_IsHidden();
 };
 
 class LMDoorInfo
 {
 public:
-    void FUN_00423f10(LMString& kName);
+    void DoorTeleportData_GetTeleportCellMapName(LMString& kName);
 };
 
 class LMWorld;
@@ -42853,7 +42885,7 @@ public:
     int unk08;
     int childCount;
     void FUN_00bee190(int iTrait, float fValue, bool bPropagate);
-    void FUN_00bf11a0(int iTrait, const char* pcValue, bool bPropagate);
+    void Tile_Set(int iTrait, const char* pcValue, bool bPropagate);
     bool HasNoChildren() { return childCount == 0; }
 };
 
@@ -42945,9 +42977,9 @@ public:
     int unk118;
     bool unk11c;
 
-    void FUN_006655a0();
-    void FUN_0065ebf0(bool bFlag, float fScale);
-    LMPoint3 FUN_0065d600(LMPoint3 kPos, int iArg);
+    void MapMenu_UpdateLocalMap();
+    void MapMenu_ZoomMap(bool bFlag, float fScale);
+    LMPoint3 MapMenu_WorldToMapCoord(LMPoint3 kPos, int iArg);
     void MapMenu_AddMapIcons();
 };
 
@@ -42958,10 +42990,10 @@ extern int DAT_01076ba0;
 extern int DAT_01076b9c;
 
 int TESObjectCELL_GetSeenValue(LMPoint3& kPos);
-int FUN_00becd70(const char* pcName, int iArg);
+int Tile_AddUserTrait(const char* pcName, int iArg);
 
 // pdb: MapMenu::UpdateLocalMap | MapMenu.obj | fnv360_0822_retail, ustr, medium
-void LMMapView::FUN_006655a0()
+void LMMapView::MapMenu_UpdateLocalMap()
 {
     LMWorld* b = DAT_0107a104->FUN_004e8880();
     LMCell* a = DAT_0107a104->GetParentCell();
@@ -42987,7 +43019,7 @@ void LMMapView::FUN_006655a0()
         unkd8 = LMPoint2(a.x, a.y + 4096.0);
         unke0 = LMPoint2(b.x + 4096.0, b.y);
     }
-    FUN_0065ebf0(true, 1.0f);
+    MapMenu_ZoomMap(true, 1.0f);
     if (b)
         unkf8 = b;
     else
@@ -43001,7 +43033,7 @@ void LMMapView::FUN_006655a0()
                 LMRef* e = node->GetItem();
                 LMBaseForm* a = e->GetBaseForm()->typeID == 28 ? e->GetBaseForm() : 0;
                 LMPoint3 d = *e->GetPos();
-                if (e->IsFlag23() || e->FUN_004e91a0() || (!a || a->FUN_004b7c20()))
+                if (e->IsFlag23() || e->FUN_004e91a0() || (!a || a->TESObjectDOOR_IsHidden()))
                     continue;
                 if (unk10c)
                     unk10c->TESObjectCELL_AdjustCoordForNorthRotation(d, d, true);
@@ -43009,7 +43041,7 @@ void LMMapView::FUN_006655a0()
                 LMDoorInfo* f;
                 {
                     float c = 255.0f;
-                    LMPoint3 b = FUN_0065d600(d, 0);
+                    LMPoint3 b = MapMenu_WorldToMapCoord(d, 0);
                     if (unk11c)
                         c = (float)(TESObjectCELL_GetSeenValue(d) / 4.0 * c);
                     if (!(c > 0.0 && b.x >= 0.0 && b.x <= 1.0 && b.y >= 0.0 && b.y <= 1.0))
@@ -43020,13 +43052,13 @@ void LMMapView::FUN_006655a0()
                     g->FUN_00bee190(DAT_01076ba0, b.x, true);
                     g->FUN_00bee190(DAT_01076b9c, b.y, true);
                     g->FUN_00bee190(4009, c, true);
-                    g->FUN_00bf11a0(4044, "Interface\\Icons\\Local Map\\icon_local_door.dds", true);
+                    g->Tile_Set(4044, "Interface\\Icons\\Local Map\\icon_local_door.dds", true);
                 }
                 if (f)
                 {
                     LMString locationName;
-                    f->FUN_00423f10(locationName);
-                    g->FUN_00bf11a0(FUN_00becd70("_LocationName", -1), locationName.pString, true);
+                    f->DoorTeleportData_GetTeleportCellMapName(locationName);
+                    g->Tile_Set(Tile_AddUserTrait("_LocationName", -1), locationName.pString, true);
                 }
             }
         }
@@ -43055,13 +43087,13 @@ struct QuantityMenu {
     virtual void Slot30();
     virtual void Slot34();
 
-    virtual bool FUN_0066ab70(int key, int unused);
-    virtual bool FUN_0066acf0(int key, int unused);
+    virtual bool DoGamepad(int key, int unused);
+    virtual bool DoGamepadUpEvent(int key, int unused);
 };
 
 // pdb: QuantityMenu::DoGamepadUpEvent | QuantityMenu.obj | fnv360_0721_beta, vtable, medium
 // pdb params: aiButton, afValue
-bool QuantityMenu::FUN_0066acf0(int key, int unused)
+bool QuantityMenu::DoGamepadUpEvent(int key, int unused)
 {
     bool handled = false;
     if (key == 10) {
@@ -43101,20 +43133,20 @@ struct QuantityMenu {
     int unk2c;
     int unk30;
     n66ab70::Tile* listTile;
-    virtual bool FUN_0066ab70(int key, int unused);
-    virtual bool FUN_0066acf0(int key, int unused);
+    virtual bool DoGamepad(int key, int unused);
+    virtual bool DoGamepadUpEvent(int key, int unused);
 };
 // pdb: QuantityMenu::DoGamepad | QuantityMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool QuantityMenu::FUN_0066ab70(int key, int unused)
+bool QuantityMenu::DoGamepad(int key, int unused)
 {
     bool handled = false;
     switch (key) {
     case 13:
     case 14: {
-        float pos = listTile->FUN_00becf40(0xfc4);
-        float limit = tile->FUN_00becf40(0x1004);
-        float step = tile->FUN_00becf40(0x1008);
+        float pos = listTile->Tile_GetFloat(0xfc4);
+        float limit = tile->Tile_GetFloat(0x1004);
+        float step = tile->Tile_GetFloat(0x1008);
         float delta = (key == 14) ? step : -step;
         tile->FUN_00bee190(0x1006, n66ab70::Min(n66ab70::Max(delta + pos, 0.0f), limit), true);
         tile->FUN_00bee190(0xff0, 0.0f, true);
@@ -43123,9 +43155,9 @@ bool QuantityMenu::FUN_0066ab70(int key, int unused)
     }
     case 15:
     case 16: {
-        float pos = listTile->FUN_00becf40(0xfc4);
-        float limit = tile->FUN_00becf40(0x1004);
-        float step = tile->FUN_00becf40(0x1007);
+        float pos = listTile->Tile_GetFloat(0xfc4);
+        float limit = tile->Tile_GetFloat(0x1004);
+        float step = tile->Tile_GetFloat(0x1007);
         float delta = (key == 16) ? step : -step;
         tile->FUN_00bee190(0x1006, n66ab70::Min(n66ab70::Max(delta + pos, 0.0f), limit), true);
         tile->FUN_00bee190(0xff0, 0.0f, true);
@@ -43140,7 +43172,7 @@ bool QuantityMenu::FUN_0066ab70(int key, int unused)
 // @f3 0x0067d410
 namespace n67d410 {
 
-struct Heap67d { void FUN_0086ba60(void* p); };
+struct Heap67d { void MemoryManager_Deallocate(void* p); };
 extern Heap67d DAT_01090a78;
 
 struct String67d {
@@ -43151,19 +43183,19 @@ struct String67d {
     ~String67d()
     {
         if (pString)
-            DAT_01090a78.FUN_0086ba60(pString);
+            DAT_01090a78.MemoryManager_Deallocate(pString);
         pString = 0;
         sMaxLen = 0;
         sLen = 0;
     }
-    __declspec(noalias) void FUN_004019c0(const char* text, int maxLen);
+    __declspec(noalias) void BSStringT_Set(const char* text, int maxLen);
     const char* String() const { return pString; }
     __declspec(noalias) int __cdecl FUN_00403a00(const char* format, ...);
 };
 
 struct Tile67d {
     void FUN_00bee190(unsigned int trait, float value, int propagate);
-    void FUN_00bf11a0(unsigned int trait, const char* value, int propagate);
+    void Tile_Set(unsigned int trait, const char* value, int propagate);
 };
 
 struct Item67d {
@@ -43198,7 +43230,7 @@ struct OS67d { Input67d* FUN_006e4eb0(); };
 
 struct StartMenuList {
     typedef void (__cdecl* Visitor)(Tile67d*, Item67d*);
-    void FUN_00655800(Visitor callback, int first, int last);
+    void ListBox_Traverse(Visitor callback, int first, int last);
 };
 
 struct Menu67d {
@@ -43224,7 +43256,7 @@ inline unsigned char GetBinding67d(Input67d* in, int index, int mode) { return i
 
 // pdb: StartMenu::SetActionForDevice | StartMenu.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apTile, apOption
-void __cdecl FUN_0067d410(Tile67d* tile, Item67d* item)
+void __cdecl StartMenu_SetActionForDevice(Tile67d* tile, Item67d* item)
 {
     extern const char DAT_00e035c8[];
     extern const char DAT_00e08120[];
@@ -43247,7 +43279,7 @@ void __cdecl FUN_0067d410(Tile67d* tile, Item67d* item)
     unsigned char key = GetBinding67d(DAT_0107a0d4->FUN_006e4eb0(), item->unk0c, DAT_010770ac->mode);
     if (key == 255)
     {
-        text.FUN_004019c0(DAT_00e035c8, 0);
+        text.BSStringT_Set(DAT_00e035c8, 0);
     }
     else if (DAT_010770ac->mode == 0 && key < 238U && DAT_01073520[key])
     {
@@ -43269,7 +43301,7 @@ void __cdecl FUN_0067d410(Tile67d* tile, Item67d* item)
         }
         else
         {
-            text.FUN_004019c0(DAT_00e035c8, 0);
+            text.BSStringT_Set(DAT_00e035c8, 0);
         }
     }
     else if (DAT_010770ac->mode == 3)
@@ -43322,7 +43354,7 @@ void __cdecl FUN_0067d410(Tile67d* tile, Item67d* item)
     {
         text.FUN_00403a00("%d", key);
     }
-    tile->FUN_00bf11a0(0x1005, text.String(), 1);
+    tile->Tile_Set(0x1005, text.String(), 1);
 }
 
 }
@@ -43343,7 +43375,7 @@ void Obj::FUN_0067f3e0() {
 
 // @f3 0x0067f3c0
 namespace f3m_0067f3c0 {
-struct MemoryManager { void FUN_0086ba60(void*); };
+struct MemoryManager { void MemoryManager_Deallocate(void*); };
 extern MemoryManager DAT_01090a78;
 struct Obj {
     void FUN_0067f130();
@@ -43352,7 +43384,7 @@ struct Obj {
 // pdb: StartMenu::OptionListBox::`scalar deleting destructor' | StartMenu.obj | fnv360_0822_debug, caller_sim, low
 Obj* Obj::FUN_0067f3c0(unsigned flags) {
     FUN_0067f130();
-    if (flags & 1) DAT_01090a78.FUN_0086ba60(this);
+    if (flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }
@@ -43377,13 +43409,13 @@ struct Manager {
     int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8;
     int unk1cc;
     int unk1d0;
-    int FUN_00674df0();
+    int SPECIALBookMenu_GetTotalPointsUsed();
 };
 extern Manager* DAT_01077040;
 // pdb: SPECIALBookMenu::RefreshAllDoneButton | SPECIALBookMenu.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apButton
 void __cdecl FUN_00676070(Arg* arg) {
-    int value = DAT_01077040->FUN_00674df0();
+    int value = DAT_01077040->SPECIALBookMenu_GetTotalPointsUsed();
     if (value < DAT_01077040->unk58)
         arg->unk0c->Vf0(0, 0, DAT_01077040->unk1d0);
     else
@@ -43434,13 +43466,13 @@ Obj::~Obj() {
 // @f3 0x0067d6b0
 namespace f3m_0067d6b0 {
 // pdb: StartMenu::ConfirmResetToDefaults | StartMenu.obj | fnv360_0721_beta, objrun, medium
-void __cdecl FUN_0067d6b0()
+void __cdecl StartMenu_ConfirmResetToDefaults()
 {
-    if (!::n67d410::DAT_010770ac || ::f3m_00668440::N668440::FUN_00619750() != 1)
+    if (!::n67d410::DAT_010770ac || ::f3m_00668440::N668440::Interface_GetMessageMenuResult() != 1)
         return;
 
     ::n67d410::DAT_0107a0d4->FUN_006e4eb0()->FUN_00be8850(::n67d410::DAT_010770ac->mode);
     ::n67d410::DAT_010770ac->stateFlags |= 2;
-    ::n67d410::DAT_010770ac->controls.FUN_00655800(::n67d410::FUN_0067d410, 0, 0x7fffffff);
+    ::n67d410::DAT_010770ac->controls.ListBox_Traverse(::n67d410::StartMenu_SetActionForDevice, 0, 0x7fffffff);
 }
 }   // namespace f3m_0067d6b0

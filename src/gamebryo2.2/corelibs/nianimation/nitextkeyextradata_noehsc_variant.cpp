@@ -25,16 +25,16 @@ struct NiTextKeyExtraData : NiMemObject
 {
     unsigned int m_uiNumKeys;
     void* m_pKeys;
-    void* __thiscall FUN_00a46ed0(unsigned int flags);
+    void* __thiscall LoadedFile_ScalarDeletingDestructor(unsigned int flags);
 };
 struct NiStream;
 struct FakeBase00
 {
-    bool __thiscall FUN_00a7b290(NiStream*);
+    bool __thiscall NiExtraData_RegisterStreamables(NiStream*);
 };
 struct FakeKey00
 {
-    void __thiscall FUN_00a57850(NiStream*);
+    void __thiscall NiTextKey_RegisterStreamables(NiStream*);
 };
 bool __fastcall LoadFromStream(NiTextKeyExtraData* _this, void* _edx, NiStream* stream);
 struct A46BB0Key
@@ -55,7 +55,7 @@ struct A46BB0KeyData : A46BB0Object
     unsigned int m_uiNumKeys;
     A46BB0Key* m_pKeyArray;
 
-    bool FUN_00a46bb0(A46BB0Object* pkObject);
+    bool NiTextKeyExtraData_IsEqual(A46BB0Object* pkObject);
 };
 struct FUN_00a57870_Class
 {
@@ -68,7 +68,7 @@ struct MM
 extern MM g_memoryManager;
 struct NiStringsExtraData
 {
-    void __thiscall FUN_00a7b300();
+    void __thiscall NiExtraData_Destructor();
 };
 struct FUN_00a46d50_class
 {
@@ -91,21 +91,21 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize);
-    void FUN_0096ae90(unsigned int uiIndex, char* const& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char* const& element);
     unsigned int Add(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
     __forceinline unsigned int AddInline(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
         if (uiIndex >= m_usSize)
         {
             m_usSize = (unsigned short)(uiIndex + 1);
@@ -129,10 +129,10 @@ struct StrArray
         return uiIndex;
     }
 };
-char* FUN_00a7d330(const char* s);
-char* FUN_00a7d510(const char* s, unsigned int v);
-char* FUN_00a7d550(const char* s, float v);
-char* FUN_00a7d5e0(const char* s, const char* v);
+char* NiGetViewerString_2(const char* s);
+char* NiGetViewerString_9(const char* s, unsigned int v);
+char* NiGetViewerString_10(const char* s, float v);
+char* NiGetViewerString_12(const char* s, const char* v);
 void* NiMalloc(unsigned int size);
 void NiFree(void* p);
 int NiSprintf(char* buf, unsigned int size, const char* fmt, ...);
@@ -155,7 +155,7 @@ struct ExtraDataBase
     void* m_vtbl;
     void* m_pcName;
     void* m_unk08;
-    void FUN_00a7b580(StrArray* pkStrings);
+    void NiExtraData_GetViewerStrings(StrArray* pkStrings);
 };
 struct TextKeyExtraData : ExtraDataBase
 {
@@ -236,7 +236,7 @@ struct A46ExtraData
     virtual const NiRTTI* GetRTTI() const;
     void* m_pcName;
     void* m_unk08;
-    void FUN_00a7b330(void* pkDest, CloningProcess* kCloning);
+    void NiExtraData_CopyMembers(void* pkDest, CloningProcess* kCloning);
 };
 
 struct A46TextKeyExtraData : A46ExtraData
@@ -248,7 +248,7 @@ struct A46TextKeyExtraData : A46ExtraData
     {
         return GetRTTI() == pkRTTI;
     }
-    void FUN_00a46c20(A46TextKeyExtraData* pkDest, CloningProcess* kCloning);
+    void NiTextKeyExtraData_CopyMembers(A46TextKeyExtraData* pkDest, CloningProcess* kCloning);
 };
 
 inline bool A46IsExactKindOf(const NiRTTI* pkRTTI, const A46ExtraData* pkObject)
@@ -261,9 +261,9 @@ inline bool A46IsExactKindOf(const NiRTTI* pkRTTI, const A46ExtraData* pkObject)
 // @fnv 0x00a46c20
 // pdb: NiTextKeyExtraData::CopyMembers | NiTextKeyExtraData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pDest, kCloning
-void A46TextKeyExtraData::FUN_00a46c20(A46TextKeyExtraData* pkDest, CloningProcess* kCloning)
+void A46TextKeyExtraData::NiTextKeyExtraData_CopyMembers(A46TextKeyExtraData* pkDest, CloningProcess* kCloning)
 {
-    A46ExtraData::FUN_00a7b330(pkDest, kCloning);
+    A46ExtraData::NiExtraData_CopyMembers(pkDest, kCloning);
     pkDest->m_uiNumKeys = m_uiNumKeys;
     if (m_uiNumKeys > 0 && A46IsExactKindOf((const NiRTTI*)&g_011f3f28, this))
     {
@@ -320,7 +320,7 @@ struct NiTextKeyExtraDataStub : NiExtraDataBase
 {
     unsigned int m_uiNumKeys;
     TimedTextEntry* m_pKeys;
-    void __thiscall FUN_00a46e00(NiStream& stream);
+    void __thiscall NiTextKeyExtraData_LoadBinary(NiStream& stream);
 };
 
 struct BsStream
@@ -486,7 +486,7 @@ struct NiStream
 // @fnv 0x00a46e00
 // pdb: NiTextKeyExtraData::LoadBinary | NiTextKeyExtraData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: stream
-void __thiscall NiTextKeyExtraDataStub::FUN_00a46e00(NiStream& stream)
+void __thiscall NiTextKeyExtraDataStub::NiTextKeyExtraData_LoadBinary(NiStream& stream)
 {
     LoadBinaryBase(stream);
 

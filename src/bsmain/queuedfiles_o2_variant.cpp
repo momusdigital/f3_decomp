@@ -6,7 +6,7 @@
 struct FUN_0063fa10
 {
     virtual ~FUN_0063fa10();
-    void FUN_00c3cee0(char const*);
+    void QueuedFileEntry_SetFileName(char const*);
     void LookupFileEntryByArchive(int);
 };
 
@@ -47,6 +47,6 @@ struct FUN_00b60640 : QBase
 // pdb params: apName
 FUN_00b60640::FUN_00b60640(char const* filename) : QBase(2)
 {
-    FUN_00c3cee0(filename);
+    QueuedFileEntry_SetFileName(filename);
     LookupFileEntryByArchive(0);
 }

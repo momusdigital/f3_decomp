@@ -26,13 +26,13 @@ struct hkpConvexListAgentData : hkpGskfAgent
 struct hkpConvexListAgent : hkpConvexListAgentData
 {
     void __thiscall RemovePoint(int a);
-    void __thiscall FUN_00d33770(int a);
+    void __thiscall hkpConvexListAgent_invalidateTim(int a);
 };
 
 // @fnv 0x00d33770
 // pdb: hkpConvexListAgent::invalidateTim | hkpConvexListAgent.obj | fnv360_0822_retail, vtable_prefix, high
 // pdb params: input
-void __thiscall hkpConvexListAgent::FUN_00d33770(int a)
+void __thiscall hkpConvexListAgent::hkpConvexListAgent_invalidateTim(int a)
 {
     if (m_inGskMode)
         RemovePoint(a);
@@ -40,7 +40,7 @@ void __thiscall hkpConvexListAgent::FUN_00d33770(int a)
         hkAgent1nMachine_InvalidateTim(m_manifold, (void*)a);
 }
 
-extern "C" void __cdecl FUN_00d339d0(int, int, int, int);
+extern "C" void __cdecl hkpConvexListAgent_staticGetClosestPoints(int, int, int, int);
 
 struct FUN_00d33b70_cls
 {
@@ -51,12 +51,12 @@ struct FUN_00d33b70_cls
 // pdb: hkpConvexListAgent::getClosestPoints | hkpConvexListAgent.obj | fnv360_0822_retail, vtable_prefix + bridge(vtable_prefix|vtable) + skyrim(vtable_prefix), high
 void __thiscall FUN_00d33b70_cls::hkpConvexListAgent_getClosestPoints(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
-    FUN_00d339d0(aiArg1, aiArg2, aiArg3, aiArg4);
+    hkpConvexListAgent_staticGetClosestPoints(aiArg1, aiArg2, aiArg3, aiArg4);
 }
 
 extern "C"
 {
-    void __cdecl FUN_00d33b90(void* a, void* b, void* c, void* d);
+    void __cdecl hkpConvexListAgent_staticGetPenetrations(void* a, void* b, void* c, void* d);
 }
 
 struct FUN_00d33c80_class
@@ -68,15 +68,15 @@ struct FUN_00d33c80_class
 // pdb: hkpConvexListAgent::getPenetrations | hkpConvexListAgent.obj | fnv360_0822_retail, vtable_prefix + bridge(vtable_prefix|vtable) + skyrim(vtable_prefix), high
 void __thiscall FUN_00d33c80_class::hkpConvexListAgent_getPenetrations(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    FUN_00d33b90(apArg1, apArg2, apArg3, apArg4);
+    hkpConvexListAgent_staticGetPenetrations(apArg1, apArg2, apArg3, apArg4);
 }
 
 extern void* __cdecl hkpConvexListAgent_createConvexListConvexAgent();
-extern void* __cdecl FUN_00d33ca0();
+extern void* __cdecl hkpConvexListAgent_staticLinearCast();
 
 struct FUN_00d337f0_self : hkpConvexListAgentData
 {
-    void __thiscall FUN_00dacb20(int a);
+    void __thiscall hkpGskfAgent_removePoint(int a);
     void __thiscall hkpConvexListAgent_removePoint(int a);
 };
 
@@ -85,7 +85,7 @@ struct FUN_00d337f0_self : hkpConvexListAgentData
 void __thiscall FUN_00d337f0_self::hkpConvexListAgent_removePoint(int a)
 {
     if (m_inGskMode)
-        FUN_00dacb20(a);
+        hkpGskfAgent_removePoint(a);
 }
 
 struct FUN_00d33810_cls : hkpConvexListAgentData
@@ -109,12 +109,12 @@ struct hkpGskfAgent
 // hkpConvexListAgent, as above.
 struct FUN_00d33830_cls : ::hkpConvexListAgentData
 {
-    void __thiscall FUN_00d33830(int a);
+    void __thiscall hkpConvexListAgent_createZombie(int a);
 };
 
 // @fnv 0x00d33830
-// Proposed name (inferred, medium confidence): hkpConvexListAgent::createZombie
-void __thiscall FUN_00d33830_cls::FUN_00d33830(int aiArg)
+// name: inferred, medium confidence: hkpConvexListAgent::createZombie
+void __thiscall FUN_00d33830_cls::hkpConvexListAgent_createZombie(int aiArg)
 {
         if (m_inGskMode)
         ((fnv_00d33830::hkpGskfAgent*)this)->hkpGskfAgent_createZombie(aiArg);
@@ -126,15 +126,15 @@ struct FUN_00d33740_cls : hkpConvexListAgentData
     void __thiscall FUN_00d33740(int a);
 };
 
-// Outside GSK mode, passes the agent track, the pointer at a+4 and a to FUN_00a26d90.
+// Outside GSK mode, passes the agent track, the pointer at a+4 and a to hkpAgentMachineUtil_calc1nStatistics.
 // @f3 0x009bd500
-extern void __cdecl FUN_00a26d90(void*, void*, void*);
+extern void __cdecl hkpAgentMachineUtil_calc1nStatistics(void*, void*, void*);
 
 void __thiscall FUN_00d33740_cls::FUN_00d33740(int a)
 {
     if (m_inGskMode == 0)
     {
-        FUN_00a26d90(m_manifold, *(void**)(a + 4), (void*)a);
+        hkpAgentMachineUtil_calc1nStatistics(m_manifold, *(void**)(a + 4), (void*)a);
     }
 }
 
@@ -154,12 +154,12 @@ void __thiscall FUN_00d33850_cls::hkpConvexListAgent_switchToGskMode(int a)
     m_inGskMode = 1;
 }
 
-// Forwards all five arguments to FUN_00d33ca0 and returns its result.
+// Forwards all five arguments to hkpConvexListAgent_staticLinearCast and returns its result.
 // @fnv 0x00d33da0
-// Proposed name (inferred, medium confidence): hkpConvexListAgent::linearCast
-void* __stdcall FUN_00d33da0(void* a, void* b, void* c, void* d, void* e)
+// name: inferred, medium confidence: hkpConvexListAgent::linearCast
+void* __stdcall hkpConvexListAgent_linearCast(void* a, void* b, void* c, void* d, void* e)
 {
-    return ((void*(__cdecl*)(void*, void*, void*, void*, void*))FUN_00d33ca0)(a, b, c, d, e);
+    return ((void*(__cdecl*)(void*, void*, void*, void*, void*))hkpConvexListAgent_staticLinearCast)(a, b, c, d, e);
 }
 
 struct D338e0Agent
@@ -621,19 +621,19 @@ class hkCollectorD347 : public hkCollectorBaseD347
     int m_iFilter;
 };
 
-extern "C" void __cdecl FUN_00d43dc0(void* a, void* b, void* c, hkCollectorBaseD347& collector);
+extern "C" void __cdecl hkpShapeCollectionAgent_staticGetPenetrations(void* a, void* b, void* c, hkCollectorBaseD347& collector);
 
-// Constructs an hkCollectorD347 with the given filter and passes it to FUN_00d43dc0 along with a, b and c.
+// Constructs an hkCollectorD347 with the given filter and passes it to hkpShapeCollectionAgent_staticGetPenetrations along with a, b and c.
 // @fnv 0x00d34790
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::staticGetPenetrations | hkpConvexListAgent.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d34790(void* b, void* a, void* c, int filter)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_3(void* b, void* a, void* c, int filter)
 {
     hkCollectorD347 collector(filter);
-    FUN_00d43dc0(a, b, c, collector);
+    hkpShapeCollectionAgent_staticGetPenetrations(a, b, c, collector);
 }
 
-extern "C" void __cdecl FUN_00d34810();
+extern "C" void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_4();
 
 struct hkMemberD337
 {
@@ -703,10 +703,10 @@ struct ContactAgent
     int unk7c;
     int state80;
     unsigned char flag84;
-    void FUN_00d33890(void*);
+    void hkpConvexListAgent_cleanup(void*);
 };
-// Proposed name (inferred, medium confidence): hkpConvexListAgent::cleanup
-void ContactAgent::FUN_00d33890(void* input)
+// name: inferred, medium confidence: hkpConvexListAgent::cleanup
+void ContactAgent::hkpConvexListAgent_cleanup(void* input)
 {
     if (flag84)
     {
@@ -745,7 +745,7 @@ struct __declspec(align(16)) S00d33940_Out
 
 struct S00d33940_Sub
 {
-    void FUN_00dafcd0(int a, int b, S00d33940_Out* c);
+    void hkpGskCache_init_2(int a, int b, S00d33940_Out* c);
 };
 
 struct S00d33940_Base
@@ -796,7 +796,7 @@ struct S00d33940_Obj : S00d33940_Base
     S00d33940_Obj* FUN_00d33940(int* a, int* b, int* c, void* d);
 };
 
-// Calls FUN_00dacbd0(a, b, d), sets vt to DAT_010cebf0 and unk80 to *c, sets unk84/85, calls FUN_00dafcd0 on unk0c, and sets unk18 and unk2c to DAT_01012054.
+// Calls FUN_00dacbd0(a, b, d), sets vt to DAT_010cebf0 and unk80 to *c, sets unk84/85, calls hkpGskCache_init_2 on unk0c, and sets unk18 and unk2c to DAT_01012054.
 // @fnv 0x00d33940
 // pdb: hkpConvexListAgent::hkpConvexListAgent | hkpConvexListAgent.obj | fnv360_0822_retail, uvref, high
 // pdb params: bodyA, bodyB, input, mgr
@@ -811,7 +811,7 @@ S00d33940_Obj* S00d33940_Obj::FUN_00d33940(int* a, int* b, int* c, void* d)
     int v0 = b[0];
     S00d33940_Out o;
     o.FUN_00cb22f0(a[2], b[2]);
-    unk0c.FUN_00dafcd0(v1, v0, &o);
+    unk0c.hkpGskCache_init_2(v1, v0, &o);
     float* __restrict p2 = &unk2c;
     float* __restrict p1 = &unk18;
     *p1 = *p2 = DAT_01012054;
@@ -847,13 +847,13 @@ struct HitCollector
 };
 
 void __cdecl hkpGskBaseAgent_staticGetPenetrations(void* a, void* b, void* c, HitCollector* col);
-void __cdecl FUN_00d34790(void* a, void* b, void* c, void* d);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_3(void* a, void* b, void* c, void* d);
 
-// Writes timer entries (LtCvxList/StcheckHull, Stchildren, lt), calls hkpGskBaseAgent_staticGetPenetrations with a collector, and calls FUN_00d34790 if the collector registered a hit.
+// Writes timer entries (LtCvxList/StcheckHull, Stchildren, lt), calls hkpGskBaseAgent_staticGetPenetrations with a collector, and calls hkpSymmetricAgentLinearCast_staticGetPenetrations_3 if the collector registered a hit.
 // @fnv 0x00d33b90
 // pdb: hkpConvexListAgent::staticGetPenetrations | hkpConvexListAgent.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bodyA, bodyB, input, collector
-extern "C" void __cdecl FUN_00d33b90(void* a, void* b, void* c, void* d)
+extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* a, void* b, void* c, void* d)
 {
     HK_TIMER_BEGIN_LIST("CvxList", "checkHull");
 
@@ -864,7 +864,7 @@ extern "C" void __cdecl FUN_00d33b90(void* a, void* b, void* c, void* d)
     if (col.m_bHit)
     {
         HK_TIMER_SPLIT_LIST("children");
-        FUN_00d34790(a, b, c, d);
+        hkpSymmetricAgentLinearCast_staticGetPenetrations_3(a, b, c, d);
     }
 
     HK_TIMER_END_LIST();
@@ -1000,12 +1000,12 @@ struct hkpCdPointCollector
 
 // If hkpGskBaseAgent_staticGetPenetrations reports a hit calls QueryClosestPoints; else adds the closest point to a4 when its distance exceeds b's shape threshold, otherwise calls QueryClosestPoints.
 // @f3 0x009bd790
-extern "C" void __cdecl FUN_00a34cf0(const void* a, const void* b, const void* c, void* d);
-extern "C" void __cdecl FUN_00a34e90(const void* a, const void* b, const void* c, void* d);
+extern "C" void __cdecl hkpGskBaseAgent_staticGetPenetrations_2(const void* a, const void* b, const void* c, void* d);
+extern "C" void __cdecl hkpGskBaseAgent_staticGetClosestPoints(const void* a, const void* b, const void* c, void* d);
 extern "C" void __cdecl FUN_009be640(const void* a, const void* b, const void* c, void* d);
 struct FUN_005686c0_cls
 {
-    void __thiscall FUN_005686c0(const hkContactPoint& p);
+    void __thiscall hkpCdPointCollector_ScalarDeletingDestructor(const hkContactPoint& p);
 };
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern char DAT_00e7ee20;
@@ -1035,7 +1035,7 @@ struct ClosestCollectorQ
 
 // pdb: hkpConvexListAgent::staticGetClosestPoints | hkpConvexListAgent.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bodyA, bodyB, input, collector
-extern "C" void __cdecl FUN_00d339d0(int apBodyA, int apBodyB, int a3, int apCollector)
+extern "C" void __cdecl hkpConvexListAgent_staticGetClosestPoints(int apBodyA, int apBodyB, int a3, int apCollector)
 {
     {
         StringCursor* pForm = (StringCursor*)DAT_00d9b080(DAT_0126835c);
@@ -1054,7 +1054,7 @@ extern "C" void __cdecl FUN_00d339d0(int apBodyA, int apBodyB, int a3, int apCol
     FlagCollectorQ flagCollector;
     flagCollector.vtbl = &DAT_00e7edb0;
     flagCollector.m_flag = false;
-    FUN_00a34cf0((const void*)apBodyA, (const void*)apBodyB, (const void*)a3, &flagCollector);
+    hkpGskBaseAgent_staticGetPenetrations_2((const void*)apBodyA, (const void*)apBodyB, (const void*)a3, &flagCollector);
 
     volatile unsigned int tick;
     if (flagCollector.m_flag)
@@ -1079,7 +1079,7 @@ volatile unsigned int t1 = (unsigned int)__rdtsc();
         x.m_fEarlyOutDistance = DAT_00de6e60;
         x.vtbl = &DAT_00e3365c;
         x.m_kHitPoint.m_pRootCollidableA = 0;
-        FUN_00a34e90((const void*)apBodyA, (const void*)apBodyB, (const void*)a3, &x);
+        hkpGskBaseAgent_staticGetClosestPoints((const void*)apBodyA, (const void*)apBodyB, (const void*)a3, &x);
         if (x.m_kHitPoint.m_pRootCollidableA != 0)
         {
             const hkpConvexListShape* shapeB = (const hkpConvexListShape*)((const hkpCdBody*)apBodyB)->m_pCollisionShape;
@@ -1088,7 +1088,7 @@ volatile unsigned int t1 = (unsigned int)__rdtsc();
                 ContactPointPair point;
                 point.m_pBodyA = (const void*)apBodyA;
                 point.m_pBodyB = (const void*)apBodyB;
-                ((FUN_005686c0_cls*)&point.m_kPoint)->FUN_005686c0(x.m_kHitPoint.m_kPoint);
+                ((FUN_005686c0_cls*)&point.m_kPoint)->hkpCdPointCollector_ScalarDeletingDestructor(x.m_kHitPoint.m_kPoint);
                 ((hkpCdPointCollector*)apCollector)->AddCdPoint(point);
             }
             else
@@ -1128,8 +1128,8 @@ namespace fnv_00d33ca0 {
 #include <intrin.h>
 
 extern "C" __declspec(dllimport) unsigned long __stdcall TlsGetValue(unsigned long);
-extern "C" void __cdecl FUN_00d34810(int, int, int, int, int);
-extern "C" void __cdecl FUN_00daf8e0(int, int, int, void*, void*);
+extern "C" void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_4(int, int, int, int, int);
+extern "C" void __cdecl hkpIterativeLinearCastAgent_staticLinearCast(int, int, int, void*, void*);
 
 extern int DAT_0126835c;
 extern float DAT_0104da48;
@@ -1163,9 +1163,9 @@ struct __declspec(align(16)) S00d33ca0_Local
     volatile float unk2c;
 };
 
-// Writes a timer entry, calls FUN_00daf8e0, and if local.unk08 is set writes another entry and calls FUN_00d34810; then writes a closing timer entry.
+// Writes a timer entry, calls hkpIterativeLinearCastAgent_staticLinearCast, and if local.unk08 is set writes another entry and calls hkpSymmetricAgentLinearCast_staticLinearCast_4; then writes a closing timer entry.
 // @fnv 0x00d33ca0
-extern "C" void __cdecl FUN_00d33ca0(int a, int b, int c, int d, int e)
+extern "C" void __cdecl hkpConvexListAgent_staticLinearCast(int a, int b, int c, int d, int e)
 {
     S00d33ca0_Buf* buf;
     unsigned int* p;
@@ -1189,7 +1189,7 @@ extern "C" void __cdecl FUN_00d33ca0(int a, int b, int c, int d, int e)
         local.unk04 = DAT_0104da48;
         local.unk00 = &DAT_010cebe0;
         local.unk08 = 0;
-        FUN_00daf8e0(a, b, c, &local, &local);
+        hkpIterativeLinearCastAgent_staticLinearCast(a, b, c, &local, &local);
         if (local.unk08 != 0)
         {
             buf = (S00d33ca0_Buf*)TlsGetValue(DAT_0126835c);
@@ -1202,7 +1202,7 @@ extern "C" void __cdecl FUN_00d33ca0(int a, int b, int c, int d, int e)
                 p[1] = ts;
                 buf->cur = p + 3;
             }
-            FUN_00d34810(a, b, c, d, e);
+            hkpSymmetricAgentLinearCast_staticLinearCast_4(a, b, c, d, e);
         }
     }
 

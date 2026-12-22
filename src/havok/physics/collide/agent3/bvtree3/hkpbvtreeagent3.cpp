@@ -1,15 +1,16 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/bvtree3/hkpbvtreeagent3.cpp)
 
-void __fastcall FUN_00d2d890(void* self, int, void*, int);
+void __fastcall hkBvTreeAgent3_process(void* self, int, void*, int);
 void __fastcall CallWithValueSource(void* self, int, int, int);
-void __fastcall FUN_00d2d430(void* self, int, int, int);
-void __fastcall FUN_00d2d480(void* self, int, int, int);
+void __fastcall hkBvTreeAgent3_calcStatistics(void* self, int, int, int);
+void __fastcall hkBvTreeAgent3_warpTime(void* self, int, int, int);
 
 extern "C" void __cdecl hkAgent1nMachine_WarpTime(void*, float, float, int);
 // @fnv 0x00d2d480
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkBvTreeAgent3::warpTime | hkpBvTreeAgent3.obj | tesv_win, objrun_sim, low
-void __cdecl FUN_00d2d480(void*, void* target, float first, float second, int flags)
+void __cdecl hkBvTreeAgent3_warpTime(void*, void* target, float first, float second, int flags)
 {
     hkAgent1nMachine_WarpTime(target, first, second, flags);
 }
@@ -91,7 +92,7 @@ struct SourceDispatch {
     void* unk10;
     int (__thiscall* GetValue)(ValueSource*);
 };
-void __cdecl FUN_00a2b420(void*, CallBuf*);
+void __cdecl hkAgent1nMachine_UpdateShapeCollectionFilter_2(void*, CallBuf*);
 // pdb: hkBvTreeAgent3::updateFilter | hkpBvTreeAgent3.obj | tesv_win, objrun_prop, low
 void __cdecl CallWithValueSource(void* unused, void* target, int arg0, ValueSource** source, int arg1, int arg2, int arg3)
 {
@@ -103,7 +104,7 @@ void __cdecl CallWithValueSource(void* unused, void* target, int arg0, ValueSour
     buffer.unk14 = arg2;
     buffer.unk0c = result;
     buffer.unk18 = arg3;
-    FUN_00a2b420(target, &buffer);
+    hkAgent1nMachine_UpdateShapeCollectionFilter_2(target, &buffer);
 }
 
 
@@ -160,11 +161,11 @@ struct Agent
     virtual void f7();
 };
 
-extern "C" void __cdecl FUN_00d97250(int, int, void*);
+extern "C" void __cdecl hkpAgentMachineUtil_calc1nStatistics(int, int, void*);
 
-// Calls p->f6 with the type name hkBvTreeAgent3, then FUN_00d97250 with a2, a3 and p, then p->f7().
+// Calls p->f6 with the type name hkBvTreeAgent3, then hkpAgentMachineUtil_calc1nStatistics with a2, a3 and p, then p->f7().
 // @f3 0x009b4b50
-// Proposed name (inferred, medium confidence): hkBvTreeAgent3::calcStatistics
+// name: inferred, medium confidence: hkBvTreeAgent3::calcStatistics
 struct AgentViewD430
 {
     virtual void v0();
@@ -175,11 +176,11 @@ struct AgentViewD430
     virtual void v5();
 };
 
-void __cdecl FUN_00d2d430(int a1, int a2, int a3, Agent* pAgent)
+void __cdecl hkBvTreeAgent3_calcStatistics(int a1, int a2, int a3, Agent* pAgent)
 {
     AgentViewD430* p = (AgentViewD430*)pAgent;
     p->SetTypeName("hkBvTreeAgent3");
-    FUN_00d97250(a2, a3, pAgent);
+    hkpAgentMachineUtil_calc1nStatistics(a2, a3, pAgent);
     p->v5();
 }
 
@@ -227,7 +228,7 @@ struct __declspec(align(16)) S00d2d890_Local
     int b0f;
     S00d2d890_Local()
     {}
-    void FUN_00cb21e0(void* a);
+    void hkTransform_setInverse(void* a);
 };
 struct S00d2d890_Rec3
 {
@@ -235,13 +236,14 @@ struct S00d2d890_Rec3
     unsigned int stamp;
     unsigned int unk08;
 };
-int FUN_00d2d4f0(int a, int b, S00d2d890_Local* l, void* c, int d, int e, char* f, int g);
+int hkBvTreeAgent3_calcAabbAndQueryTree(int a, int b, S00d2d890_Local* l, void* c, int d, int e, char* f, int g);
 
-// Takes 0x4000 bytes from an arena, calls FUN_00d2d4f0, FUN_00d2d4b0 and FUN_00da4aa0 between timing markers, restores the arena and returns child + 0x10.
+// Takes 0x4000 bytes from an arena, calls hkBvTreeAgent3_calcAabbAndQueryTree, FUN_00d2d4b0 and FUN_00da4aa0 between timing markers, restores the arena and returns child + 0x10.
 // @f3 0x009b5700
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_010f3170;
-int FUN_009b4c20(int a);
-void FUN_00a2b910(char* a, char* b, void* c, int d, char* e, int f);
+int hkBvTreeAgent3_getShapeContainerFrom(int a);
+void hkAgent1nMachine_Process_2(char* a, char* b, void* c, int d, char* e, int f);
 
 struct S00d2d890_TMem
 {
@@ -268,7 +270,7 @@ struct S00d2d890_TMem
 
 // pdb: hkBvTreeAgent3::process | hkpBvTreeAgent3.obj | fnv360_0822_retail, strset, low
 // pdb params: input, entry, agentData, separatingNormal, output
-char* __cdecl FUN_00d2d890(char* self, int a1, char* child, int a3, int a4)
+char* __cdecl hkBvTreeAgent3_process(char* self, int a1, char* child, int a3, int a4)
 {
     volatile unsigned int tb;
     S00d2d890_Buf* t = (S00d2d890_Buf*)TlsGetValue(DAT_0126835c);
@@ -289,13 +291,13 @@ char* __cdecl FUN_00d2d890(char* self, int a1, char* child, int a3, int a4)
     else
         mark = (char*)tm->vAlloc(0x4010);
     S00d2d890_Local loc;
-    loc.FUN_00cb21e0(self + 0x10);
+    loc.hkTransform_setInverse(self + 0x10);
     int c = *(int*)(self + 8);
     int p1 = *(int*)(self + 4);
     int p0 = *(int*)self;
-    int numHits = FUN_00d2d4f0(p0, p1, &loc, self + 0x60, c, 0, mark, 0x1000);
+    int numHits = hkBvTreeAgent3_calcAabbAndQueryTree(p0, p1, &loc, self + 0x60, c, 0, mark, 0x1000);
     int tree = *(int*)(self + 4);
-    int r4b = FUN_009b4c20(tree);
+    int r4b = hkBvTreeAgent3_getShapeContainerFrom(tree);
 
     t = (S00d2d890_Buf*)TlsGetValue(DAT_0126835c);
     if (t->cur < t->end)
@@ -308,7 +310,7 @@ char* __cdecl FUN_00d2d890(char* self, int a1, char* child, int a3, int a4)
         t->cur = (char*)(r + 1);
     }
     char* cond = numHits < 0 ? 0 : mark;
-    FUN_00a2b910(child, (char*)((int)child + *(int*)(self + 0x54)), self, (*(volatile int*)&r4b), cond, a4);
+    hkAgent1nMachine_Process_2(child, (char*)((int)child + *(int*)(self + 0x54)), self, (*(volatile int*)&r4b), cond, a4);
     t = (S00d2d890_Buf*)TlsGetValue(DAT_0126835c);
     if (t->cur < t->end)
     {
@@ -328,7 +330,7 @@ char* __cdecl FUN_00d2d890(char* self, int a1, char* child, int a3, int a4)
 }
 
 
-void FUN_00d2d9d0(void* pObject);
+void InitHkClass_hkxVertexP4N4T4B4C1T2_8(void* pObject);
 
 struct __declspec(align(16)) S_00d2da20_AgentFuncs
 {

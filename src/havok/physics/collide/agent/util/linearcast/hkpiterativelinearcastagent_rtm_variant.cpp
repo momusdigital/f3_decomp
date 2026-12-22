@@ -185,7 +185,7 @@ struct hkpIterativeLinearCastAgent
     virtual void slot2();
     virtual void slot3();
     virtual void CastImpl(const hkpCdBody*, const hkpCdBody*, const void*, hkpSimpleClosestContactCollector*);
-    void FUN_00daf540(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const ShapeSweepParameters* input,
+    void linearCast(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const ShapeSweepParameters* input,
                       hkpCdPointCollector* castCollector, hkpCdPointCollector* startCollector);
 };
 
@@ -229,7 +229,7 @@ struct __declspec(align(16)) ScalarContext
 };
 // pdb: hkpIterativeLinearCastAgent::linearCast | hkpIterativeLinearCastAgent.obj | fnv360_0822_retail, vtable, medium
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void hkpIterativeLinearCastAgent::FUN_00daf540(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
+void hkpIterativeLinearCastAgent::linearCast(const hkpCdBody* bodyA, const hkpCdBody* bodyB,
                                                const ShapeSweepParameters* input, hkpCdPointCollector* castCollector,
                                                hkpCdPointCollector* startCollector)
 {

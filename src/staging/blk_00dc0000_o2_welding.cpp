@@ -27,7 +27,7 @@ struct S00ddf070_StringPtr
     const char* m_pcText;
     S00ddf070_StringPtr* FUN_00cb0b80(const char* s) throw();
     S00ddf070_StringPtr* FUN_00cb0bd0(const S00ddf070_StringPtr& other) throw();
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
     const char* cString() const
     {
         return (const char*)((unsigned int)m_pcText & ~1u);
@@ -69,7 +69,7 @@ struct S00ddf070_Node
     const char* m_name;
     int unk50;
     int unk54;
-    S00ddf070_Node* FUN_00e0d000(S00ddf070_Node* parent, const char* name, int type) throw();
+    S00ddf070_Node* hkMonitorStreamAnalyzer_Node_Constructor(S00ddf070_Node* parent, const char* name, int type) throw();
 };
 struct S00ddf070_Heap
 {
@@ -77,7 +77,7 @@ struct S00ddf070_Heap
     virtual void* AllocateMemoryBlock(int numBytes) throw();
 };
 
-int __cdecl FUN_00cb0fa0(const char* a, const char* b) throw();
+int __cdecl hkString_strCmp(const char* a, const char* b) throw();
 
 // Finds or creates a child node by name, appends the name to the string pool if new, and accumulates value, count, and two counters on the node.
 // @f3 0x00a64f60
@@ -234,7 +234,7 @@ static S00ddf070_Node* FUN_00ddf070(S00ddf070_Node* parent, const char* name, in
     S00ddf070_Node* node = 0;
     for (int idx = 0; parent && idx < parent->m_children.GetLogicalSize(); idx++)
     {
-        if (FUN_00cb0fa0(parent->m_children[idx]->m_name, name) == 0)
+        if (hkString_strCmp(parent->m_children[idx]->m_name, name) == 0)
         {
             node = parent->m_children[idx];
             break;
@@ -249,7 +249,7 @@ static S00ddf070_Node* FUN_00ddf070(S00ddf070_Node* parent, const char* name, in
             name = arr->back()->cString();
         }
         void* pMem = S_00a64f60r_ThreadMemory::getInstance().allocateChunk(6, 0x1b);
-        node = pMem ? ((S00ddf070_Node*)pMem)->FUN_00e0d000(parent, name, 1) : 0;
+        node = pMem ? ((S00ddf070_Node*)pMem)->hkMonitorStreamAnalyzer_Node_Constructor(parent, name, 1) : 0;
     }
     node->m_uiFilterValue[0] += (float)value;
     node->m_uiFilterValue[1] += (float)count;

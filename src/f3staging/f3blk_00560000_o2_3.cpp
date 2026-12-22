@@ -23,13 +23,13 @@ public:
     virtual void Error(const char* type, int id, const char* message, const char* file, int line);
     virtual void Warning(const char* type, int id, const char* message, const char* file, int line);
     virtual void Report(const char* type, int id, const char* message, const char* file, int line);
-    bool FUN_0056be60(const char* file, int line);
+    bool HavokError_isReportEnabled(const char* file, int line);
     int HavokError_message(int level, int id, const char* message, const char* file, int line);
 };
 // pdb: HavokError::message | HavokStream.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 int Reporter56bf20::HavokError_message(int level, int id, const char* message, const char* file, int line) {
     if (id == -1) {
-        if (!FUN_0056be60(file, line)) {
+        if (!HavokError_isReportEnabled(file, line)) {
             return 0;
         }
     } else if (!IsEnabled(id).enabled) {
@@ -54,6 +54,7 @@ int Reporter56bf20::HavokError_message(int level, int id, const char* message, c
 }   // namespace f3m_0056bf20
 
 // @f3 0x00578350
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00578350 {
 // 0x00578350: builds the precipitation geometry (a tri shape with one quad or mesh copy per particle) from a
 // particle system: finds the emitter and its birth rate, copies or generates the vertices, places the copies in
@@ -62,8 +63,8 @@ namespace f3m_00578350 {
 
 struct Heap
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 
@@ -115,8 +116,8 @@ struct NiPoint2
         x = fX;
         y = fY;
     }
-    static void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct NiPoint3
@@ -132,8 +133,8 @@ struct NiPoint3
     NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
     NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
     NiPoint3 operator*(float fScalar) const { return NiPoint3(fScalar * x, fScalar * y, fScalar * z); }
-    static void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 inline NiPoint3 operator*(float fScalar, const NiPoint3& pt)
@@ -181,7 +182,7 @@ struct NiTransform
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-    void FUN_00477790(NiTransform& kDest) const
+    void NiTransform_Invert(NiTransform& kDest) const
     {
         kDest.m_Rotate = m_Rotate.Transpose();
         kDest.m_fScale = 1.0f / m_fScale;
@@ -315,7 +316,7 @@ struct NiObject
         return pkObject->IsExactKindOf(pkRTTI);
     }
     NiObject* DynamicCast(const NiRTTI* pkRTTI) const { return IsKindOf(pkRTTI) ? (NiObject*)this : 0; }
-    static NiObject* FUN_00424d50(const NiRTTI* pkRTTI, const NiObject* pkObject)
+    static NiObject* BSFaceGenMorphData_DynamicCast(const NiRTTI* pkRTTI, const NiObject* pkObject)
     {
         if (!pkObject)
             return 0;
@@ -441,8 +442,8 @@ struct NiAVObject : NiObject
     void SetModelBound(const NiBound& kBound) { m_spModelData->SetBound(kBound); }
     int GetMode() const { return m_usFlags & 7; }
     NiObject* FUN_00826590(int iType);
-    void FUN_004236f0(NiObject* pkProperty);
-    void FUN_00827ac0(int i);
+    void NiAVObject_AttachProperty(NiObject* pkProperty);
+    void NiAVObject_RemoveProperty_2(int i);
 };
 
 struct NiNode : NiAVObject
@@ -606,9 +607,9 @@ struct PrecipData : NiObject
     int unk24;
     int unk28;
     PrecipData(unsigned short usVertices, int a, int b);
-    void FUN_0083d070(unsigned int a);
-    bool FUN_0083cf80(unsigned int a, void* p, unsigned int size, bool b);
-    bool FUN_0083ca40(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned short n, unsigned int e,
+    void NiAdditionalGeometryData_SetDataBlockCount(unsigned int a);
+    bool NiAdditionalGeometryData_SetDataBlock(unsigned int a, void* p, unsigned int size, bool b);
+    bool NiAdditionalGeometryData_SetDataStream(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned short n, unsigned int e,
                       unsigned int f);
 };
 
@@ -657,16 +658,16 @@ struct PrecipCtrl : NiObject
     void SetFrames(int i) { m_iFrames = i; }
 };
 
-void __cdecl FUN_00ade300(NiAVObject* pkObject, int a, int b);
+void __cdecl BSShaderManager_PrepareObject(NiAVObject* pkObject, int a, int b);
 
 struct Precip
 {
-    NiTriShape* FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRotate, unsigned char ucSnow);
+    NiTriShape* Precipitation_CreateShaderGeometry(NiParticleSystem* pkPSys, const NiMatrix3& kRotate, unsigned char ucSnow);
 };
 
 // pdb: Precipitation::CreateShaderGeometry | Precipitation.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apParticleSystem, akWorldTransform, abSnow
-NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRotate, unsigned char ucSnow)
+NiTriShape* Precip::Precipitation_CreateShaderGeometry(NiParticleSystem* pkPSys, const NiMatrix3& kRotate, unsigned char ucSnow)
 {
     NiObject* pkMeshUpdate;
     NiAVObject* pkSource;
@@ -687,7 +688,7 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
         if (NiObject::IsKindOf(&DAT_0116ebe0, pkCtlr))
         {
             NiTimeController* pkEmitterCtlr = pkCtlr;
-            pkEmitter = (NiPSysEmitter*)NiObject::FUN_00424d50(&DAT_0116ec38, pkEmitterCtlr->GetModifierPointer());
+            pkEmitter = (NiPSysEmitter*)NiObject::BSFaceGenMorphData_DynamicCast(&DAT_0116ec38, pkEmitterCtlr->GetModifierPointer());
             NiObject* pkInterp = pkEmitterCtlr->NiPSysEmitterCtlr_GetBirthRateInterpolator();
             pkInterp->Update(0.0f, 0, fCount);
             fCount = pkEmitter->GetLifeSpan() * fCount;
@@ -740,14 +741,14 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
                 NiNode* pkNode = ((NiPSysMeshUpdateModifier*)pkMeshUpdate)->GetMeshAt(0)->IsNode();
                 if (pkNode)
                 {
-                    pkSource = (NiAVObject*)NiObject::FUN_00424d50(&DAT_0108f4d4, pkNode->FUN_00434470(0));
+                    pkSource = (NiAVObject*)NiObject::BSFaceGenMorphData_DynamicCast(&DAT_0108f4d4, pkNode->FUN_00434470(0));
                 }
             }
             if (pkSizeMod)
             {
                 fSize = ((BSPSysModifier18*)pkSizeMod)->GetValue();
             }
-            pkTriData = NiObject::FUN_00424d50(&DAT_0108f414, pkSource);
+            pkTriData = NiObject::BSFaceGenMorphData_DynamicCast(&DAT_0108f414, pkSource);
             if (pkTriData == 0)
             {
                 unsigned short* pusTris;
@@ -762,7 +763,7 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
                 unsigned short usTris;
                 pkData = pkSource->GetModelData();
                 pkGeomData = 0;
-                pkGeomData = (NiGeometryData*)NiObject::FUN_00424d50(&DAT_0108f488, pkData);
+                pkGeomData = (NiGeometryData*)NiObject::BSFaceGenMorphData_DynamicCast(&DAT_0108f488, pkData);
                 usVerts = pkGeomData->GetVertexCount();
                 usTris = pkGeomData->GetTriListLength();
                 pkSrcVerts = pkGeomData->GetVertices();
@@ -881,11 +882,11 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
         pkMesh = 0;
         if (NiObject::IsKindOf(&DAT_0116ec10, pkEmitter))
         {
-            pkBox = (NiPSysBoxEmitter*)NiObject::FUN_00424d50(&DAT_0116ec10, pkEmitter);
+            pkBox = (NiPSysBoxEmitter*)NiObject::BSFaceGenMorphData_DynamicCast(&DAT_0116ec10, pkEmitter);
             NiTransform kEmitterWorld = pkBox->GetEmitterObj()->GetWorldTransform();
             NiTransform kSystemWorld = pkBox->GetSystemPointer()->GetWorldTransform();
             NiTransform kInverse;
-            kSystemWorld.FUN_00477790(kInverse);
+            kSystemWorld.NiTransform_Invert(kInverse);
             kXform = kInverse * kEmitterWorld;
             kLocal = kXform.m_Rotate * kVelocity;
             kMin = NiPoint3(-(pkBox->GetEmitterWidth() / 2.0), -(pkBox->GetEmitterHeight() / 2.0),
@@ -895,11 +896,11 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
         }
         else if (NiObject::IsKindOf(&DAT_0116ec08, pkEmitter))
         {
-            pkSphere = (NiPSysSphereEmitter*)NiObject::FUN_00424d50(&DAT_0116ec08, pkEmitter);
+            pkSphere = (NiPSysSphereEmitter*)NiObject::BSFaceGenMorphData_DynamicCast(&DAT_0116ec08, pkEmitter);
             NiTransform kEmitterWorld = pkSphere->GetEmitterObj()->GetWorldTransform();
             NiTransform kSystemWorld = pkSphere->GetSystemPointer()->GetWorldTransform();
             NiTransform kInverse;
-            kSystemWorld.FUN_00477790(kInverse);
+            kSystemWorld.NiTransform_Invert(kInverse);
             kXform = kInverse * kEmitterWorld;
             kLocal = kXform.m_Rotate * kVelocity;
             kMin = NiPoint3(-pkSphere->GetEmitterRadius(), -pkSphere->GetEmitterRadius(),
@@ -909,11 +910,11 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
         }
         else if (NiObject::IsKindOf(&DAT_0116ec00, pkEmitter))
         {
-            pkCylinder = (NiPSysCylinderEmitter*)NiObject::FUN_00424d50(&DAT_0116ec00, pkEmitter);
+            pkCylinder = (NiPSysCylinderEmitter*)NiObject::BSFaceGenMorphData_DynamicCast(&DAT_0116ec00, pkEmitter);
             NiTransform kEmitterWorld = pkCylinder->GetEmitterObj()->GetWorldTransform();
             NiTransform kSystemWorld = pkCylinder->GetSystemPointer()->GetWorldTransform();
             NiTransform kInverse;
-            kSystemWorld.FUN_00477790(kInverse);
+            kSystemWorld.NiTransform_Invert(kInverse);
             kXform = kInverse * kEmitterWorld;
             kLocal = kXform.m_Rotate * kVelocity;
             kMin = NiPoint3(-pkCylinder->GetEmitterRadius(), -pkCylinder->GetEmitterRadius(),
@@ -923,12 +924,12 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
         }
         else if (NiObject::IsKindOf(&DAT_0116ebf8, pkEmitter))
         {
-            pkMesh = (NiPSysMeshEmitter*)NiObject::FUN_00424d50(&DAT_0116ebf8, pkEmitter);
+            pkMesh = (NiPSysMeshEmitter*)NiObject::BSFaceGenMorphData_DynamicCast(&DAT_0116ebf8, pkEmitter);
             NiTransform kMeshWorld = pkMesh->GetGeometryEmitter(0)->GetWorldTransform();
             NiTransform kSystemWorld = pkPSys->GetWorldTransform();
             float fRadius;
             NiTransform kInverse;
-            kSystemWorld.FUN_00477790(kInverse);
+            kSystemWorld.NiTransform_Invert(kInverse);
             kXform = kInverse * kMeshWorld;
             kLocal = kXform.m_Rotate * kVelocity;
             NiBound kBound = pkMesh->GetGeometryEmitter(0)->GetModelData()->GetBound();
@@ -1005,10 +1006,10 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
             }
         }
         pkExtra = new PrecipData(iTotal, 1, 1);
-        pkExtra->FUN_0083d070(1);
-        pkExtra->FUN_0083cf80(0, pkPos, iTotal * 0xc, 1);
+        pkExtra->NiAdditionalGeometryData_SetDataBlockCount(1);
+        pkExtra->NiAdditionalGeometryData_SetDataBlock(0, pkPos, iTotal * 0xc, 1);
         delete[] pkPos;
-        pkExtra->FUN_0083ca40(0, 0, 0, 3, iTotal, 0xc, 0xc);
+        pkExtra->NiAdditionalGeometryData_SetDataStream(0, 0, 0, 3, iTotal, 0xc, 0xc);
         pkShape->GetModelData()->FUN_00831580(pkExtra);
         NiBound kShapeBound = pkShape->GetModelBound();
         kShapeBound.SetRadius((kMax.x - kMin.x) / 2.0);
@@ -1022,19 +1023,19 @@ NiTriShape* Precip::FUN_00578350(NiParticleSystem* pkPSys, const NiMatrix3& kRot
         }
         if (pkSource->FUN_00826590(5))
         {
-            pkShape->FUN_004236f0(pkSource->FUN_00826590(5));
+            pkShape->NiAVObject_AttachProperty(pkSource->FUN_00826590(5));
         }
         if (pkSource->FUN_00826590(0))
         {
-            pkShape->FUN_004236f0(pkSource->FUN_00826590(0));
+            pkShape->NiAVObject_AttachProperty(pkSource->FUN_00826590(0));
         }
-        pkShape->FUN_00827ac0(3);
+        pkShape->NiAVObject_RemoveProperty_2(3);
         int iSnow;
         iSnow = ucSnow != 0;
         pkCtrl = new PrecipCtrl(usCount, fSize, &kLocal, &kMin, &kMax, iSnow, iMode);
-        pkShape->FUN_004236f0(pkCtrl);
+        pkShape->NiAVObject_AttachProperty(pkCtrl);
         pkCtrl->SetFrames(0x1e);
-        FUN_00ade300(pkShape, 0, 0);
+        BSShaderManager_PrepareObject(pkShape, 0, 0);
         return pkShape;
     }
     return 0;

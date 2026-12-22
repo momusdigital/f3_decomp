@@ -98,8 +98,7 @@ void NiD3DPass::CreateD3DPass(NiPointer<NiD3DPass>& output)
 }
 
 // @fnv 0x00e80190
-// pdb: NiPointer<NiD3DPass>::operator= | ShadowLightShader.obj | fnv360_0822_debug, call_seq, medium
-// pdb params: pObject
+// name: inferred, medium confidence: NiD3DPass::ReturnPassToPool
 void NiD3DPass::DestroyPass()
 {
     if (!m_bHasBeenApplied)
@@ -255,12 +254,13 @@ class NiMemObject
 };
 
 void __fastcall FUN_00e7fea0(void* pThis);
-void __cdecl FUN_00aa1490(void* pMem, size_t stElementSize);
+void __cdecl NiMemObject_OperatorDeleteArray(void* pMem, size_t stElementSize);
 
 // Destroys an array of 0x68-byte elements, calling FUN_00e7fea0 on each and freeing the base block when flags has bit 1 set.
 // @fnv 0x00e80080
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DPass::`vector deleting destructor' | NiD3DPass.obj | fnv360_0822_retail, caller_sim, low
-void* __fastcall FUN_00e80080(char* pThis, int, unsigned int flags)
+void* __fastcall NiD3DPass_VectorDeletingDestructor(char* pThis, int, unsigned int flags)
 {
     if (flags & 2)
     {
@@ -274,7 +274,7 @@ void* __fastcall FUN_00e80080(char* pThis, int, unsigned int flags)
         }
         if (flags & 1)
         {
-            FUN_00aa1490(base, 0x68);
+            NiMemObject_OperatorDeleteArray(base, 0x68);
         }
         return base;
     }
@@ -349,7 +349,7 @@ extern MemoryManager g_memoryManager;
 void __fastcall FUN_00e7ec60(void*);
 // @fnv 0x00e7e7a0
 // pdb: ExtraContainerChanges::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, high
-void* __fastcall FUN_00e7e7a0(void* self, int edx, unsigned int flags)
+void* __fastcall ExtraContainerChanges_ScalarDeletingDestructor(void* self, int edx, unsigned int flags)
 {
     FUN_00e7ec60(self);
     if (flags & 1)
@@ -368,7 +368,7 @@ void __fastcall FUN_00e7f070(void*);
 // Calls FUN_00e7f070 on self, then deallocates self via g_memoryManager when flags has bit 1 set, and returns self.
 // @fnv 0x00e7f050
 // pdb: ExtraRagDollData::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, high
-void* __fastcall FUN_00e7f050(void* self, int edx, unsigned int flags)
+void* __fastcall ExtraRagDollData_ScalarDeletingDestructor(void* self, int edx, unsigned int flags)
 {
     FUN_00e7f070(self);
     if (flags & 1)
@@ -383,12 +383,12 @@ struct MemoryManager
     void Deallocate(void*);
 };
 extern MemoryManager g_memoryManager;
-void __cdecl FUN_00aa1490(void* pMem, unsigned int stElementSize);
+void __cdecl NiMemObject_OperatorDeleteArray(void* pMem, unsigned int stElementSize);
 // @fnv 0x00e7f070
 // pdb: NiTPoolContainer<NiD3DRenderStateGroup::NiD3DRSEntry,NiTNewInterface<NiD3DRenderStateGroup::NiD3DRSEntry> >::~NiTPoolContainer<NiD3DRenderStateGroup::NiD3DRSEntry,NiTNewInterface<NiD3DRenderStateGroup::NiD3DRSEntry> > | NiD3DRenderStateGroup.obj | fnv360_0822_retail, call_seq, medium
 void __fastcall FUN_00e7f070(void* apList)
 {
-    FUN_00aa1490(*(void**)apList, 0x10);
+    NiMemObject_OperatorDeleteArray(*(void**)apList, 0x10);
     void* next = ((void**)apList)[2];
     if (next)
     {
@@ -398,19 +398,20 @@ void __fastcall FUN_00e7f070(void* apList)
 }
 }  // namespace fnv_00e7f070
 
-void __fastcall FUN_00e7ef40(void*);
+void __fastcall NiD3DRenderStateGroup_RestoreRenderStates(void*);
 struct PassLike
 {
     char pad[0x30];
     void* m_p;
 };
 // @fnv 0x00e7f7d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DPass::PostProcessRenderingPass | NiD3DPass.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: uiPass
-unsigned int __fastcall FUN_00e7f7d0(PassLike* self, int edx, unsigned int uiPass)
+unsigned int __fastcall NiD3DPass_PostProcessRenderingPass(PassLike* self, int edx, unsigned int uiPass)
 {
     if (self->m_p)
-        FUN_00e7ef40(self->m_p);
+        NiD3DRenderStateGroup_RestoreRenderStates(self->m_p);
     return 0;
 }
 
@@ -429,7 +430,7 @@ extern MemoryManager g_memoryManager;
 void __fastcall DestroyNode(void*);
 // @fnv 0x00e7f900
 // pdb: ExtraMultiBound::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_retail, vtable, medium
-void* __fastcall FUN_00e7f900(void* self, int edx, unsigned int flags)
+void* __fastcall ExtraMultiBound_ScalarDeletingDestructor(void* self, int edx, unsigned int flags)
 {
     DestroyNode(self);
     if (flags & 1)
@@ -562,16 +563,16 @@ FUN_00e7dc60_struct* FUN_00e7dc60_struct::Initialize()
 
 struct Dummy00e7dc40
 {
-    void FUN_00e7dbc0();
-    void* FUN_00e7dc40(unsigned int);
+    void MagicHitEffect_Destructor();
+    void* MagicHitEffect_ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00e7dbc0, then if bit 0 of flags is set frees this with _delete, and returns this.
+// Calls MagicHitEffect_Destructor, then if bit 0 of flags is set frees this with _delete, and returns this.
 // @fnv 0x00e7dc40
 // pdb: MagicHitEffect::`scalar deleting destructor' | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
-void* Dummy00e7dc40::FUN_00e7dc40(unsigned int flags)
+void* Dummy00e7dc40::MagicHitEffect_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00e7dbc0();
+    MagicHitEffect_Destructor();
     if (flags & 1)
         _delete(this, 0x28);
     return this;
@@ -616,11 +617,11 @@ struct This00e7de30
     void* _10;
     char _14[4];
     Holder00e7de30* _18;
-    void FUN_00e7de30();
+    void NiD3DTextureStage_Destructor();
 };
 // @fnv 0x00e7de30
-// Proposed name (inferred, medium confidence): NiD3DTextureStage::~NiD3DTextureStage
-void This00e7de30::FUN_00e7de30()
+// name: inferred, medium confidence: NiD3DTextureStage::~NiD3DTextureStage
+void This00e7de30::NiD3DTextureStage_Destructor()
 {
     Holder00e7de30* p = _18;
     if (p)
@@ -683,11 +684,11 @@ struct S
 {
     int vfptr;
     void* ptr;
-    void* FUN_00e7fe70(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_23(unsigned int);
 };
 // @fnv 0x00e7fe70
-// Proposed name (inferred, medium confidence): NiTArray<NiTexturingProperty::ShaderMap *>::ScalarDeletingDestructor
-void* S::FUN_00e7fe70(unsigned int auiFlags)
+// name: inferred, medium confidence: NiTArray<NiTexturingProperty::ShaderMap *>::ScalarDeletingDestructor
+void* S::NiTArray_ScalarDeletingDestructor_23(unsigned int auiFlags)
 {
     void* tmp = ptr;
     vfptr = (int)&DAT_010ef35c;
@@ -746,12 +747,12 @@ struct DummyStruct
     unsigned int m14;
     unsigned int _pad1;
     unsigned int m1c;
-    unsigned char FUN_00e7f7f0(unsigned int, unsigned int);
+    unsigned char NiD3DPass_CheckFreeStages(unsigned int, unsigned int);
 };
 // @fnv 0x00e7f7f0
 // pdb: NiD3DPass::CheckFreeStages | NiD3DPass.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: uiStages, uiTextures
-unsigned char DummyStruct::FUN_00e7f7f0(unsigned int a1, unsigned int a2)
+unsigned char DummyStruct::NiD3DPass_CheckFreeStages(unsigned int a1, unsigned int a2)
 {
     if (DAT_011bf558 < a1 + m14)
         return 0;
@@ -852,14 +853,14 @@ struct TexArray_e7fd20
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_00e7fd20(unsigned int uiMaxSize);
+    void NiTArray_SetSize_5(unsigned int uiMaxSize);
 };
 
 // Resizes the array to uiMaxSize: releases entries above the new size, reallocates the base, copies existing entries and clears the rest.
 // @fnv 0x00e7fd20
 // pdb: NiTArray<NiPointer<NiD3DTextureStage>,NiTNewInterface<NiPointer<NiD3DTextureStage> > >::SetSize | NiD3DPass.obj | fnv360_1110_retail, objrun, medium
 // pdb params: uiMaxSize
-void TexArray_e7fd20::FUN_00e7fd20(unsigned int uiMaxSize)
+void TexArray_e7fd20::NiTArray_SetSize_5(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;
@@ -1161,7 +1162,7 @@ struct Device
     virtual void d29();
     virtual void Draw(void*, int, int, int, int, int, int, Transform*, Bound*, int, int);
 };
-void __cdecl FUN_00c4c2d0(Transform*, int, Matrix4*);
+void __cdecl BSUtilities_GetInverseWorldMatrix(Transform*, int, Matrix4*);
 struct Shader
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
@@ -1187,7 +1188,7 @@ void Shader::SetupTextureStages(Arg* arg)
     Geometry* source = DAT_011f91e0[0];
     Transform* transform = &source->transform;
     Matrix4 matrix;
-    FUN_00c4c2d0(transform, 0, &matrix);
+    BSUtilities_GetInverseWorldMatrix(transform, 0, &matrix);
     FUN_00b7c750(source, transform);
     UpdateLightShaderConstants(&matrix, transform->scale);
     Bound bound;
@@ -1345,14 +1346,14 @@ class E7DEF0TextureStage
     int unk0C;
     E7DEF0TextureState* m_pkState;
 
-    void FUN_00e7def0(int eMode);
+    void NiD3DTextureStage_SetFilterMode(int eMode);
 };
 
 // SetClampMode
 // Sets sampler states 5, 6 and 7 to the U, V and W addresses of the clamp entry for eMode, then stores eMode in m_eClampMode.
 // @fnv 0x00e7def0
-// Proposed name (inferred, medium confidence): NiD3DTextureStage::SetFilterMode
-void E7DEF0TextureStage::FUN_00e7def0(int eMode)
+// name: inferred, medium confidence: NiD3DTextureStage::SetFilterMode
+void E7DEF0TextureStage::NiD3DTextureStage_SetFilterMode(int eMode)
 {
     m_pkState->SetSamplerState(5, GetClampEntry(eMode).m_uiAddressU, 0, false);
     m_pkState->SetSamplerState(6, GetClampEntry(eMode).m_uiAddressV, 0, false);
@@ -2379,8 +2380,8 @@ extern FnvInterlockedOperation DAT_00fdf1c4;
 
 void __cdecl RemoveGlobalConstant(int* value);
 void __cdecl ResetAndRegister(void* value);
-void __cdecl FUN_00aa1490(void* value, unsigned int size);
-void __cdecl FUN_00aa1460(void* value, unsigned int size);
+void __cdecl NiMemObject_OperatorDeleteArray(void* value, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* value, unsigned int size);
 
 struct Holder
 {
@@ -2425,7 +2426,7 @@ struct Element
     int unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
 
-    void FUN_00e7de30();
+    void NiD3DTextureStage_Destructor();
     void* FUN_00e7e7c0(unsigned int flags);
 
     void Release()
@@ -2436,7 +2437,7 @@ struct Element
     }
 };
 
-// In array mode releases the preceding count of elements; otherwise calls FUN_00e7de30, then conditionally calls a helper and returns a pointer.
+// In array mode releases the preceding count of elements; otherwise calls NiD3DTextureStage_Destructor, then conditionally calls a helper and returns a pointer.
 // @fnv 0x00e7e7c0
 // Proposed name (inferred, low confidence): NiD3DTextureStage::ScalarDeletingDestructor
 void* Element::FUN_00e7e7c0(unsigned int flags)
@@ -2452,12 +2453,12 @@ void* Element::FUN_00e7e7c0(unsigned int flags)
             end->Release();
         }
         if (flags & 1)
-            FUN_00aa1490(base, 0x68);
+            NiMemObject_OperatorDeleteArray(base, 0x68);
         return base;
     }
-    FUN_00e7de30();
+    NiD3DTextureStage_Destructor();
     if (flags & 1)
-        FUN_00aa1460(this, 0x68);
+        NiMemObject_OperatorDelete(this, 0x68);
     return this;
 }
 
@@ -3943,13 +3944,13 @@ struct TextureStageParameter
 };
 struct PassUpdate : NiD3DPass
 {
-    unsigned int FUN_00e7f990(unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5,
+    unsigned int NiD3DPass_SetupRenderingPass(unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5,
                               unsigned int p6, unsigned int p7, unsigned int p8, unsigned int p9);
 };
 // Sets pixel and vertex shader programs and constants, configures texture stage states, and falls back to render entry or value when no vertex shader is present.
 // @fnv 0x00e7f990
-// Proposed name (inferred, medium confidence): NiD3DPass::SetupRenderingPass
-unsigned int PassUpdate::FUN_00e7f990(unsigned int apContext, unsigned int p2, unsigned int ap3, unsigned int ap4,
+// name: inferred, medium confidence: NiD3DPass::SetupRenderingPass
+unsigned int PassUpdate::NiD3DPass_SetupRenderingPass(unsigned int apContext, unsigned int p2, unsigned int ap3, unsigned int ap4,
                                       unsigned int p5, unsigned int p6, unsigned int p7, unsigned int p8,
                                       unsigned int p9)
 {
@@ -4600,7 +4601,7 @@ struct DepthBufferSize
 struct DepthPixelFormat;
 DepthPixelFormat* CreatePixelFormat(D3DFORMAT_cf50 format);
 const char* GetHResultName(HRESULT result);
-void FUN_00a29680(const char* format, ...);
+void TESFullName_ClearDataComponent(const char* format, ...);
 struct DepthBufferData
 {
     virtual void slot0();
@@ -4657,12 +4658,12 @@ struct DepthBufferData
             return D3DMULTISAMPLE_NONE_cf50;
         }
     }
-    bool FUN_00e7cf50(D3DDevice_cf50* device);
+    bool NiDX9AdditionalDepthStencilBufferData_Recreate(D3DDevice_cf50* device);
 };
 // Recreates the depth stencil surface on the given D3D device, releasing the old surface and updating pixelFormat from the new surface description.
 // @fnv 0x00e7cf50
 // pdb: NiDX9AdditionalDepthStencilBufferData::Recreate | NiDX92DBufferData.obj | tesv_win, ustr, medium
-bool DepthBufferData::FUN_00e7cf50(D3DDevice_cf50* device)
+bool DepthBufferData::NiDX9AdditionalDepthStencilBufferData_Recreate(D3DDevice_cf50* device)
 {
     if (surface)
         ReleaseSurface();
@@ -4683,7 +4684,7 @@ bool DepthBufferData::FUN_00e7cf50(D3DDevice_cf50* device)
     }
     if (result < 0)
     {
-        FUN_00a29680("NiDX9AdditionalDepthStencilBufferData::Recreate> FAILED %s", GetHResultName(result));
+        TESFullName_ClearDataComponent("NiDX9AdditionalDepthStencilBufferData::Recreate> FAILED %s", GetHResultName(result));
         return false;
     }
     D3DSURFACE_DESC_cf50 surfaceDesc;
@@ -4964,7 +4965,7 @@ extern RendererStageContext* DAT_0126f74c;
 extern void* DAT_011f951c;
 extern GeometryData** DAT_011f91e0;
 extern Vector3 DAT_011fa2a0;
-void FUN_00c4c2d0(TransformData const*, int, Matrix4*);
+void BSUtilities_GetInverseWorldMatrix(TransformData const*, int, Matrix4*);
 FourFloatVector* __stdcall FUN_00ee6df8(FourFloatVector*, Vector3 const*, Matrix4 const*);
 struct Shell_b7e1
 {
@@ -4995,7 +4996,7 @@ void Shell_b7e1::FUN_00b7e150(DrawArg* apDrawArg)
     Matrix4 matrix;
     GeometryData* world = *DAT_011f91e0;
     TransformData* transform = &world->world;
-    FUN_00c4c2d0(transform, 0, &matrix);
+    BSUtilities_GetInverseWorldMatrix(transform, 0, &matrix);
     FUN_00b7c750(world, transform);
     FUN_00b7c7b0(&matrix);
     float scale = transform->scale;

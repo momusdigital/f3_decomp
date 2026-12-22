@@ -15,7 +15,7 @@ enum MemoryClass { Animation = 14 };
 
 class hkThreadMemory {
 public:
-    void FUN_008f6d90(void* storage, int bytes, MemoryClass category);
+    void hkThreadMemory_deallocateChunk(void* storage, int bytes, MemoryClass category);
 };
 
 class hkBaseObject {
@@ -33,18 +33,18 @@ class hkaRagdollInstance : public hkReferencedObject {
 public:
     virtual ~hkaRagdollInstance();
     static void operator delete(void* storage);
-    void* FUN_00962850(unsigned int flags);
+    void* ScalarDeletingDestructor(unsigned int flags);
 };
 
 inline void hkaRagdollInstance::operator delete(void* storage)
 {
     hkReferencedObject* object = static_cast<hkaRagdollInstance*>(storage);
     hkThreadMemory* memory = static_cast<hkThreadMemory*>(TlsGetValue(DAT_010f3170));
-    memory->FUN_008f6d90(storage, object->m_memSizeAndFlags, Animation);
+    memory->hkThreadMemory_deallocateChunk(storage, object->m_memSizeAndFlags, Animation);
 }
 
 // pdb: hkaRagdollInstance::`scalar deleting destructor' | hkaRagdollInstance.obj | fnv360_0822_retail, vtable, high
-void* hkaRagdollInstance::FUN_00962850(unsigned int flags)
+void* hkaRagdollInstance::ScalarDeletingDestructor(unsigned int flags)
 {
     hkaRagdollInstance::~hkaRagdollInstance();
     if (flags & 1)

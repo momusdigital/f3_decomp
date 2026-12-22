@@ -137,7 +137,7 @@ extern int DAT_00f5ec8c;
 
 struct Actor
 {
-    float FUN_004edbf0(Actor* other, int a, int b);
+    float TESObjectREFR_GetDistanceFromReference(Actor* other, int a, int b);
 };
 
 struct ActorList
@@ -288,11 +288,11 @@ struct ActorList
     unsigned char buffer[0x10000];
     SpinLock lock;
 
-    void FUN_0078c970();
+    void ProcessLists_SortActorsCloseToPlayer();
 };
 
 // pdb: ProcessLists::SortActorsCloseToPlayer | ProcessLists.obj | fnv360_0721_retail, call_seq, medium
-void ActorList::FUN_0078c970()
+void ActorList::ProcessLists_SortActorsCloseToPlayer()
 {
     lock.FUN_00409a80(0);
     int last = count - 1;
@@ -305,8 +305,8 @@ void ActorList::FUN_0078c970()
             Actor* value = items[i];
             while (j >= h) {
                 Actor* prev = items[j - h];
-                float keyValue = value->FUN_004edbf0(DAT_0107a104, 0, 0);
-                volatile float keyPrev = prev->FUN_004edbf0(DAT_0107a104, 0, 0);
+                float keyValue = value->TESObjectREFR_GetDistanceFromReference(DAT_0107a104, 0, 0);
+                volatile float keyPrev = prev->TESObjectREFR_GetDistanceFromReference(DAT_0107a104, 0, 0);
                 if (!(keyValue < keyPrev))
                     break;
                 items[j] = items[j - h];
@@ -441,18 +441,18 @@ struct Entry {
     float unk10;
     int unk14;
     Sub* unk18;
-    void FUN_006b54e0();
+    void MagicShaderHitEffect_ResetAlphaTimer();
 };
 struct Node { Entry* item; Node* next; bool IsEmpty() { return !next && !item; } };
 bool __cdecl FUN_008257f0(void* value);
 struct Owner {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c;
     Node list;
-    bool FUN_00791300(void* target, void* value);
+    bool ProcessLists_FlareHitEffect(void* target, void* value);
 };
 // pdb: ProcessLists::FlareHitEffect | ProcessLists.obj | fnv360_0721_beta, caller, medium
 // pdb params: apEffectTarget, aeFlareType
-bool Owner::FUN_00791300(void* target, void* value)
+bool Owner::ProcessLists_FlareHitEffect(void* target, void* value)
 {
     if (!list.IsEmpty()) {
         float best = FLT_MAX;
@@ -472,7 +472,7 @@ bool Owner::FUN_00791300(void* target, void* value)
         }
         if (found) {
             found->v0c0();
-            found->FUN_006b54e0();
+            found->MagicShaderHitEffect_ResetAlphaTimer();
             return true;
         }
     }
@@ -615,16 +615,16 @@ struct World785 {
 extern World785* DAT_01071564;
 struct Extra785 {
     int unk00;
-    World785* FUN_00410f00();
+    World785* ExtraDataList_GetbhkWorld();
 };
 struct Area785 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     unsigned char flags24;
     Extra785 extra28;
-    World785* GetSpace() { return (flags24 & 1) ? extra28.FUN_00410f00() : DAT_01071564; }
+    World785* GetSpace() { return (flags24 & 1) ? extra28.ExtraDataList_GetbhkWorld() : DAT_01071564; }
 };
 struct Item785 {
-    float FUN_004b2220();
+    float TESBoundObject_GetBoundSize();
 };
 struct Ctrl785 {
     float bhkCharacterController_GetRadius();
@@ -663,7 +663,7 @@ struct BallRef {
     operator FUN_004e9520*() const { return ptr; }
 };
 struct ThreadMem {
-    void FUN_008f6d90(void* p, int bytes, int cls);
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int cls);
 };
 extern DWORD DAT_010f3170;
 struct __declspec(align(16)) Xform {
@@ -692,7 +692,7 @@ struct __declspec(align(16)) FUN_004f64e0 {
         if ((static_cast<unsigned int>(capacity) & 0x80000000u) == 0) {
             int n = capacity & 0x3fffffff;
             ThreadMem* mem = (ThreadMem*)TlsGetValue(DAT_010f3170);
-            mem->FUN_008f6d90(data, n * 8, 0x17);
+            mem->hkThreadMemory_deallocateChunk(data, n * 8, 0x17);
         }
     }
 };
@@ -727,9 +727,9 @@ struct FUN_004e64b0 {
     int unk0c, unk10;
     unsigned char unk14;
     FUN_004e64b0(FUN_004f64e0* desc);
-    void FUN_008f9b20(World785* space);
+    void bhkWorldObject_Add(World785* space);
     void FUN_00c24b70();
-    void FUN_0090c2c0();
+    void bhkPhantom_Remove();
     ~FUN_004e64b0();   // FUN_0090e490
     void GatherPairs(OverlapList* list)
     {
@@ -815,10 +815,10 @@ struct Player785 {
     int unk7a0; int unk7a4;
     float unk7a8;
     float unk7ac;
-    Ctrl785* FUN_00764ea0();
-    float FUN_004e6d80();
-    void FUN_00701790(Pt3* a, Pt3* b, bool c);
-    Group785 FUN_00766b00();
+    Ctrl785* MobileObject_GetCharController();
+    float TESObjectREFR_GetScale();
+    void Actor_GetEyeVector(Pt3* a, Pt3* b, bool c);
+    Group785 MobileObject_GetCollisionFilter();
     Area785* GetArea() { return cell; }
     Pt3* GetPos() { return &pos; }
     bool PlayerCharacter_GetDropPoint(Item785* item, Pt3* outPos, bool tryAround, bool advance);
@@ -827,11 +827,11 @@ extern Player785* DAT_0107a104;
 // pdb: PlayerCharacter::GetDropPoint | PlayerCharacter.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 bool Player785::PlayerCharacter_GetDropPoint(Item785* item, Pt3* outPos, bool tryAround, bool advance)
 {
-    float span = item->FUN_004b2220() * 2.0f;
-    float minGap = ToGame(DAT_0107a104->FUN_00764ea0()->bhkCharacterController_GetRadius());
-    float placeDist = FUN_004e6d80() * DAT_00f61ea8;
+    float span = item->TESBoundObject_GetBoundSize() * 2.0f;
+    float minGap = ToGame(DAT_0107a104->MobileObject_GetCharController()->bhkCharacterController_GetRadius());
+    float placeDist = TESObjectREFR_GetScale() * DAT_00f61ea8;
     Pt3 eye, aim;
-    FUN_00701790(&eye, &aim, true);
+    Actor_GetEyeVector(&eye, &aim, true);
     Rot3 spin;
     if (advance) {
         if (unk7a8 != 0.0)
@@ -859,7 +859,7 @@ bool Player785::PlayerCharacter_GetDropPoint(Item785* item, Pt3* outPos, bool tr
         }
         bool clear = false;
         CastData cast;
-        cast.PutLayer(MakeFilter(42, DAT_0107a104->FUN_00766b00().group));
+        cast.PutLayer(MakeFilter(42, DAT_0107a104->MobileObject_GetCollisionFilter().group));
         cast.PutStart(&eye);
         cast.PutDelta(&(dir * float(placeDist + span)));
         FUN_0046a820 hits;
@@ -881,7 +881,7 @@ bool Player785::PlayerCharacter_GetDropPoint(Item785* item, Pt3* outPos, bool tr
         }
         if (clear) {
             BallRef ball(new FUN_004e9520(span / 2.0, true));
-            unsigned int shapeLayer = MakeFilter(42, DAT_0107a104->FUN_00766b00().group);
+            unsigned int shapeLayer = MakeFilter(42, DAT_0107a104->MobileObject_GetCollisionFilter().group);
             FUN_004f64e0 desc;
             desc.layerInfo = shapeLayer;
             desc.shapeObj = ball ? ball.ptr->native : 0;
@@ -890,11 +890,11 @@ bool Player785::PlayerCharacter_GetDropPoint(Item785* item, Pt3* outPos, bool tr
             ToHk(hkPos, *outPos);
             desc.xf.pos4 = hkPos;
             FUN_004e64b0 ghost(&desc);
-            ghost.FUN_008f9b20(GetArea()->GetSpace());
+            ghost.bhkWorldObject_Add(GetArea()->GetSpace());
             OverlapList overlaps;
             overlaps.Clear();
             ghost.GatherPairs(&overlaps);
-            ghost.FUN_0090c2c0();
+            ghost.bhkPhantom_Remove();
             ball = 0;
             if (!overlaps.count)
                 placed = true;

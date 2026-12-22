@@ -90,11 +90,11 @@ void FUN_00a526b0_shell::CalculateSplineValue(float time, float* value, unsigned
 extern int DAT_01099e54;
 void __cdecl _NiFreeAlias(void*);
 void __fastcall FUN_00a5d3d0(void*);
-void __cdecl FUN_00aa1460(void*, unsigned int);
+void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 
 // @fnv 0x00a52510
 // pdb: NiBSplineData::`scalar deleting destructor' | NiBSplineData.obj | fnv360_0822_retail, objrun, high
-void* __fastcall FUN_00a52510(void** pThis, int, unsigned int flags)
+void* __fastcall NiBSplineData_ScalarDeletingDestructor(void** pThis, int, unsigned int flags)
 {
     *pThis = &DAT_01099e54;
     _NiFreeAlias(pThis[2]);
@@ -102,7 +102,7 @@ void* __fastcall FUN_00a52510(void** pThis, int, unsigned int flags)
     FUN_00a5d3d0(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x18);
+        NiMemObject_OperatorDelete(pThis, 0x18);
     }
     return pThis;
 }
@@ -197,8 +197,8 @@ extern void* g_011f4034;
 extern const char str_01099f08[];
 extern const char str_01099ee8[];
 
-void* __cdecl FUN_00a7d330(void* pv);
-void* __cdecl FUN_00a7d510(const char* pcName, unsigned int uiValue);
+void* __cdecl NiGetViewerString_2(void* pv);
+void* __cdecl NiGetViewerString_9(const char* pcName, unsigned int uiValue);
 
 struct ArrayArg
 {
@@ -208,8 +208,8 @@ struct ArrayArg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int uiNewEnd);
-    void FUN_0096ae90(unsigned int uiPos, void* pvData);
+    void NiTArray_SetSize(unsigned int uiNewEnd);
+    void NiTArray_SetAt_4(unsigned int uiPos, void* pvData);
 };
 
 struct NiBase_stand
@@ -238,38 +238,38 @@ void FUN_00a52a20_cls::LoadFromStream(ArrayArg& kStream)
 {
     reinterpret_cast<NiBase_stand*>(this)->LoadStream(kStream);
     {
-        void* p = FUN_00a7d330(g_011f4034);
+        void* p = NiGetViewerString_2(g_011f4034);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.FUN_0096ae90(uiPos, &p);
+        kStream.NiTArray_SetAt_4(uiPos, &p);
     }
     {
-        void* q = FUN_00a7d510(str_01099f08, m_10);
+        void* q = NiGetViewerString_9(str_01099f08, m_10);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.FUN_0096ae90(uiPos, &q);
+        kStream.NiTArray_SetAt_4(uiPos, &q);
     }
     {
-        void* r = FUN_00a7d510(str_01099ee8, m_14);
+        void* r = NiGetViewerString_9(str_01099ee8, m_14);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.FUN_0096ad30(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.FUN_0096ae90(uiPos, &r);
+        kStream.NiTArray_SetAt_4(uiPos, &r);
     }
 }
 
 class SplData : public NiBSplineData
 {
   public:
-    void FUN_00a52550(float fTime, float* afPos, unsigned int uiDimension, NiBSplineBasisData* pkBasisData,
+    void NiBSplineData_GetValueDegree3(float fTime, float* afPos, unsigned int uiDimension, NiBSplineBasisData* pkBasisData,
                       unsigned int uiControlPointOffset);
 };
 
@@ -277,7 +277,7 @@ class SplData : public NiBSplineData
 // @fnv 0x00a52550
 // pdb: NiBSplineData::GetValueDegree3 | NiBSplineData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: fTime, afPos, uiDimension, pkBasisData, kControlPointHandle
-void SplData::FUN_00a52550(float fTime, float* afPos, unsigned int uiDimension, NiBSplineBasisData* pkBasisData,
+void SplData::NiBSplineData_GetValueDegree3(float fTime, float* afPos, unsigned int uiDimension, NiBSplineBasisData* pkBasisData,
                            unsigned int uiControlPointOffset)
 {
     NiBSplineBasis<float, 3>& kBasis = pkBasisData->GetDegree3Basis();

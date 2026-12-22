@@ -17,12 +17,12 @@ struct FUN_00cf3090_class
     void* m1;
     void* m_owner;  // +0x08
     void* m3;
-    void FUN_00cf3090(ConstraintEntityF3* entity);
+    void hkpConstraintInstance_entityRemovedCallback(ConstraintEntityF3* entity);
 };
 // When the constraint is owned, removes it at once from the removed entity's world.
 // @fnv 0x00cf3090
-// Proposed name (inferred, medium confidence): hkpConstraintInstance::entityRemovedCallback
-void FUN_00cf3090_class::FUN_00cf3090(ConstraintEntityF3* entity)
+// name: inferred, medium confidence: hkpConstraintInstance::entityRemovedCallback
+void FUN_00cf3090_class::hkpConstraintInstance_entityRemovedCallback(ConstraintEntityF3* entity)
 {
     if (m_owner)
         hkpWorldOperationUtil_removeConstraintImmediately(entity->m_world, this, 1);
@@ -81,7 +81,7 @@ void FUN_00cf3040_class::RemoveReferenceFromSlots(DDCC60WorldF3* world)
 namespace fnv_00cf3e60 {
 struct RefObj
 {
-    void FUN_00c90510();
+    void hkSweptTransformUtil_setTimeInformation();
 };
 
 // hkpWorld: m_fixedRigidBody at +0x24; hkpEntity: m_world at +0x08 (New Vegas Xbox 360 PDB).
@@ -101,12 +101,12 @@ struct FUN_00cf3e60_class : public hkReferencedObject
     unsigned char m_ucUnknownByte[8];
     void* m_kActorEntries[8];
 
-    void FUN_00cf3e60();
+    void hkpConstraintInstance_pointNullsToFixedRigidBody();
 };
 
 // @fnv 0x00cf3e60
 // pdb: hkpConstraintInstance::pointNullsToFixedRigidBody | hkpConstraintInstance.obj | fnv360_0822_retail, call_gap, medium
-void FUN_00cf3e60_class::FUN_00cf3e60()
+void FUN_00cf3e60_class::hkpConstraintInstance_pointNullsToFixedRigidBody()
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -123,7 +123,7 @@ void FUN_00cf3e60_class::FUN_00cf3e60()
                 {
                     RefObj* fixedBody = world->m_fixedRigidBody;
                     m_kActorEntries[i] = fixedBody;
-                    fixedBody->FUN_00c90510();
+                    fixedBody->hkSweptTransformUtil_setTimeInformation();
                 }
             }
         }
@@ -209,7 +209,7 @@ struct hkBoolCF3F
 class hkpConstraintData : public hkReferencedObject
 {
   public:
-    void FUN_00c90510() throw();
+    void hkSweptTransformUtil_setTimeInformation() throw();
     void removeReference() throw();
 };
 
@@ -277,7 +277,7 @@ static inline void hkDeallocate(void* p, int size) throw()
 
 struct FUN_00cb0c00_class
 {
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
 };
 
 struct ModifierAtom
@@ -318,7 +318,7 @@ void FUN_00cf40b0_class::FUN_00cf40b0()
     }
     if (m_data)
         FUN_00c905b0(m_data);
-    ((FUN_00cb0c00_class*)&m_name)->FUN_00cb0c00();
+    ((FUN_00cb0c00_class*)&m_name)->ShadowLightShader_RecreateRendererData();
     if ((m_kListeners.m_iCapacityState & 0x8000) == 0)
     {
         int capacity = m_kListeners.m_iCapacityState & 0x3fff;
@@ -445,8 +445,8 @@ struct Matrix4f;
 struct CVector
 {
     __m128 m;
-    void FUN_00c7f640(Matrix4f*, CVector*);
-    void FUN_00c7f700(Matrix4f*, CVector*);
+    void hkVector4_setTransformedPos_2(Matrix4f*, CVector*);
+    void hkVector4_setRotatedDir_2(Matrix4f*, CVector*);
 };
 struct __declspec(align(16)) Matrix4f
 {
@@ -473,13 +473,13 @@ struct ConstraintReference : ConstraintReferencedBase
     unsigned unk1c;
     Matrix4f a, b, c, d;
     unsigned unk120;
-    ConstraintReference* FUN_00cdf6c0();
+    ConstraintReference* hkpMalleableConstraintData_getWrappedConstraintData();
     void FUN_00d541b0(CVector*, CVector*);
     void FUN_00cbe400(CVector*, CVector*, CVector*, CVector*);
     void FUN_00cb8da0(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
     void SetBasis(CVector*, CVector*, CVector*);
-    void FUN_00d4fba0(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
-    void FUN_00cded30(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
+    void InitHkClass_hkbModifierSequence_15(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
+    void InitSetting_fEyeHeadingMaxOffsetEmotionAngry(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
     void FUN_00d4e960(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
 };
 struct CBoolean
@@ -508,7 +508,7 @@ extern char DAT_010cc040;
 // @f3 0x004fed10
 struct MemoryManager
 {
-    void FUN_0086ba60(void* pointer);
+    void MemoryManager_Deallocate(void* pointer);
 };
 extern MemoryManager DAT_01090a78;
 
@@ -522,7 +522,7 @@ struct BSString
     {
         if (pString)
         {
-            DAT_01090a78.FUN_0086ba60(pString);
+            DAT_01090a78.MemoryManager_Deallocate(pString);
         }
         pString = 0;
         sMaxLen = 0;
@@ -625,11 +625,11 @@ struct TESWaterForm
     TESWaterForm* m_apWaterForms[3];
 
     WaterShaderSettings* GetSettings() { return &m_kSettings; }
-    void FUN_004fed10();
+    void TESWaterForm_InitializeData();
 };
 
 // pdb: TESWaterForm::InitializeData | TESWaterForm.obj | fnv360_0822_retail, vtable, medium
-void TESWaterForm::FUN_004fed10()
+void TESWaterForm::TESWaterForm_InitializeData()
 {
     m_ucOpacity = 0x4B;
     cFlags = 0;

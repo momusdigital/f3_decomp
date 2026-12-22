@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a634a0
+// name: medium confidence, the symbol link and a separate reading agree
 struct hkBoolQ
 {
     char value;
@@ -77,13 +78,13 @@ struct hkInspectProcessQ
     int unk28;
     Ctx_a634* m_iValueAtOffset0C;
 
-    int FUN_00a634a0(const void* object, const hkClassQ* pClassInfo, ::hkBoolQ recurse,
+    int hkInspectProcess_writeObject(const void* object, const hkClassQ* pClassInfo, ::hkBoolQ recurse,
                      hkArrQ<hkWrittenObjectQ>* written) throw();
 
     __forceinline int sendRecursiveQ(const void* apObject, const hkClassQ* apClass,
                                      hkArrQ<hkWrittenObjectQ>* apWrittenObjects) throw()
     {
-        return FUN_00a634a0(apObject, apClass, true, apWrittenObjects);
+        return hkInspectProcess_writeObject(apObject, apClass, true, apWrittenObjects);
     }
 };
 
@@ -94,7 +95,7 @@ extern void* DAT_00dcc494[];
 
 struct Alloc_a634
 {
-    void FUN_008f6d90(void* p, int bytes, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag) throw();
 };
 extern "C" __declspec(dllimport) Alloc_a634* __stdcall TlsGetValue(unsigned int);
 
@@ -109,14 +110,14 @@ template <typename T> struct Arr_a634
         if (!(cap & 0x80000000)) {
             int n = cap & 0x3fffffff;
             Alloc_a634* a = TlsGetValue(DAT_010f3170);
-            a->FUN_008f6d90(data, n * sizeof(T), 0x17);
+            a->hkThreadMemory_deallocateChunk(data, n * sizeof(T), 0x17);
         }
     }
 };
 
 template <typename T> struct Owned_a634
 {
-    void FUN_00943db0(int flags) throw();
+    void hkArray_ScalarDeletingDestructor(int flags) throw();
 };
 
 template <typename T> struct Writer_a634
@@ -131,7 +132,7 @@ template <typename T> struct Writer_a634
     {
         vtbl = DAT_00e7a244;
         if (unk10 == 0 && unk08)
-            unk08->FUN_00943db0(1);
+            unk08->hkArray_ScalarDeletingDestructor(1);
         vtbl = DAT_00dcc494;
     }
 };
@@ -149,18 +150,18 @@ template <typename T> struct ClassInfo_a634
 
 template <typename T> struct Stream_a634
 {
-    void FUN_009ee8f0(int size) throw();
-    void FUN_009ee560(unsigned int cmd) throw();
-    void FUN_009ee740(const char* data, int size) throw();
+    void hkOArchive_write32u_2(int size) throw();
+    void hkOArchive_write8u_2(unsigned int cmd) throw();
+    void hkOArchive_writeRaw(const char* data, int size) throw();
 };
 
-void __cdecl FUN_00901f10(void* arr, int elemSize) throw();
-int __cdecl FUN_00a8bb00(void* writer, void* layout, const void* object, int flags, const void* original,
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize) throw();
+int __cdecl hkObjectSerialize_writeObject(void* writer, void* layout, const void* object, int flags, const void* original,
                          const hkClassQ* pClassInfo, void* patches) throw();
 
 // pdb: hkInspectProcess::writeObject | hkInspectProcess.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: ptr, klass, recurse, recursionStack
-int hkInspectProcessQ::FUN_00a634a0(const void* object, const hkClassQ* pClassInfo, ::hkBoolQ recurse,
+int hkInspectProcessQ::hkInspectProcess_writeObject(const void* object, const hkClassQ* pClassInfo, ::hkBoolQ recurse,
                                     hkArrQ<hkWrittenObjectQ>* written) throw()
 {
     Layout_a634<int> layout;
@@ -186,7 +187,7 @@ int hkInspectProcessQ::FUN_00a634a0(const void* object, const hkClassQ* pClassIn
         if (i < written->m_iElementCount)
             return 0;
         if (written->m_iElementCount == (written->m_iCapacityState & 0x3fffffff))
-            FUN_00901f10(written, sizeof(hkWrittenObjectQ));
+            hkArrayUtil__reserveMore(written, sizeof(hkWrittenObjectQ));
         hkWrittenObjectQ* w = written->m_data + written->m_iElementCount;
         written->m_iElementCount++;
         w->m_object = object;
@@ -196,14 +197,14 @@ int hkInspectProcessQ::FUN_00a634a0(const void* object, const hkClassQ* pClassIn
     Arr_a634<char> buffer;
     Writer_a634<int> writer;
     writer.FUN_00943bb0(&buffer, 1);
-    int size = FUN_00a8bb00(&writer, &layout, object, 0, object, realClass, &patches);
+    int size = hkObjectSerialize_writeObject(&writer, &layout, object, 0, object, realClass, &patches);
     if (size != buffer.size || size < 1)
         return -1;
 
     int total = size + 1;
-    ((Stream_a634<int>*)m_pDisplayStream)->FUN_009ee8f0(total);
-    ((Stream_a634<int>*)m_pDisplayStream)->FUN_009ee560(0x24);
-    ((Stream_a634<int>*)m_pDisplayStream)->FUN_009ee740(buffer.data, buffer.size);
+    ((Stream_a634<int>*)m_pDisplayStream)->hkOArchive_write32u_2(total);
+    ((Stream_a634<int>*)m_pDisplayStream)->hkOArchive_write8u_2(0x24);
+    ((Stream_a634<int>*)m_pDisplayStream)->hkOArchive_writeRaw(buffer.data, buffer.size);
     if (recurse)
     {
         for (int i = 0; i < patches.size; i++)

@@ -9,6 +9,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b6cc10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b6cc10 {
 
 
@@ -30,7 +31,7 @@ struct RPtr {
     }
 };
 struct Cfg {
-    void FUN_008905a0(int a, int b, int c);
+    void NiD3DRenderStateGroup_SetRenderState(int a, int b, int c);
 };
 struct TmpObj {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C;
@@ -56,22 +57,22 @@ struct A {
     int unk60;
     int rc;
     void FUN_00888d30(int a, TmpObj* b);
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct APtr {
     A* p;
     APtr() : p(0) {}
-    ~APtr() { if (p && --p->rc == 0) p->FUN_00888c10(); }
+    ~APtr() { if (p && --p->rc == 0) p->NiD3DPass_ReturnPassToPool(); }
     APtr& operator=(A* const& o) {
         if (p != o) {
-            if (p && --p->rc == 0) p->FUN_00888c10();
+            if (p && --p->rc == 0) p->NiD3DPass_ReturnPassToPool();
             p = o;
             if (p) ++p->rc;
         }
         return *this;
     }
 };
-void FUN_0088ff50(TmpObj** out);
+void NiD3DTextureStage_CreateNewStage(TmpObj** out);
 void FUN_00b62c70(TmpObj* t, int a, int b, int c, int d);
 Cfg* FUN_00890750();
 extern A* DAT_011746b0;
@@ -87,21 +88,21 @@ extern int DAT_0117275c;
 static void Set(A* a, int x, int y)
 {
     if (!a->f30) a->f30 = FUN_00890750();
-    a->f30->FUN_008905a0(x, y, 1);
+    a->f30->NiD3DRenderStateGroup_SetRenderState(x, y, 1);
 }
 
 // pdb: ShadowLightShader::PresetFogPasses_1x | ShadowLightShader_Preset_1x.obj | fnv360_0822_retail, objrun_prop, low, conflict (bridge: ShadowLightShader::PresetAmbientPasses_1x)
-void FUN_00b6cc10()
+void ShadowLightShader_PresetFogPasses_1x_2()
 {
     APtr a;
     Tmp tmp;
     a = DAT_011746b0;
     unsigned n0 = a.p->f18;
     if (n0 < 2) {
-        FUN_0088ff50(&tmp.p);
+        NiD3DTextureStage_CreateNewStage(&tmp.p);
         FUN_00b62c70(tmp.p, 0, 1, 2, 1);
         a.p->FUN_00888d30(a.p->f14, tmp.p);
-        FUN_0088ff50(&tmp.p);
+        NiD3DTextureStage_CreateNewStage(&tmp.p);
         FUN_00b62c70(tmp.p, 1, 1, 2, 1);
         a.p->FUN_00888d30(a.p->f14, tmp.p);
     }
@@ -113,10 +114,10 @@ void FUN_00b6cc10()
     DAT_01172758 = 0;
     a = DAT_011746b4;
     if (a.p->f18 < 2) {
-        FUN_0088ff50(&tmp.p);
+        NiD3DTextureStage_CreateNewStage(&tmp.p);
         FUN_00b62c70(tmp.p, 0, 1, 2, 1);
         a.p->FUN_00888d30(a.p->f14, tmp.p);
-        FUN_0088ff50(&tmp.p);
+        NiD3DTextureStage_CreateNewStage(&tmp.p);
         FUN_00b62c70(tmp.p, 1, 1, 2, 1);
         a.p->FUN_00888d30(a.p->f14, tmp.p);
     }
@@ -130,7 +131,7 @@ void FUN_00b6cc10()
 }   // namespace f3m_00b6cc10
 
 // @f3 0x00b6d010
-// Proposed name (inferred, medium confidence): ShadowLightShader::PresetZOnlyPasses_1x
+// name: inferred, medium confidence: ShadowLightShader::PresetZOnlyPasses_1x
 namespace f3m_00b6d010 {
 
 
@@ -144,8 +145,8 @@ struct RefObj {
 };
 
 struct OpsT {
-    void FUN_008905a0(int a, int b, int c);
-    void FUN_008905a0(int a, float b, int c);
+    void NiD3DRenderStateGroup_SetRenderState(int a, int b, int c);
+    void NiD3DRenderStateGroup_SetRenderState(int a, float b, int c);
 };
 extern OpsT* FUN_00890750x();
 
@@ -166,7 +167,7 @@ struct StateS {
 };
 
 struct LocalT { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int refs60; void Free(); };
-void FUN_0088ff50(LocalT** out);
+void NiD3DTextureStage_CreateNewStage(LocalT** out);
 void FUN_00b62c70(LocalT* a, int b, int c, int d, int e);
 
 extern StateS* g_s0; extern StateS* g_s1; extern StateS* g_s2; extern StateS* g_s3; extern StateS* g_s4;
@@ -202,12 +203,12 @@ static __forceinline OpsT* GetOps(StateS* s) {
     if (!s->unk30) s->unk30 = FUN_00890750x();
     return s->unk30;
 }
-static __forceinline void Op(StateS* s, int a, int b, int c) { GetOps(s)->FUN_008905a0(a, b, c); }
+static __forceinline void Op(StateS* s, int a, int b, int c) { GetOps(s)->NiD3DRenderStateGroup_SetRenderState(a, b, c); }
 static __forceinline void Ops6(StateS* s, int f, int u) {
     Op(s, 0x1b, 0, 1); Op(s, 0xf, f, 1); Op(s, 7, 1, 1); Op(s, 0x17, 4, 1); Op(s, 0xe, 1, 1); Op(s, 0xa8, 0, 1);
 }
 
-void FUN_00b6d010()
+void ShadowLightShader_PresetZOnlyPasses_1x()
 {
     StateRef s;
     LocRef loc;
@@ -218,7 +219,7 @@ void FUN_00b6d010()
     g_a0 = 0; g_b0 = 0;
     s = g_s1; p = s.p;
     SetT5c(p, g_tA); SetT44(p, g_tC);
-    FUN_0088ff50(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p);
+    NiD3DTextureStage_CreateNewStage(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p);
     Ops6(p, 1, 0);
     g_a1 = 0; g_b1 = 0;
     s = g_s2; p = s.p;
@@ -226,21 +227,22 @@ void FUN_00b6d010()
     Ops6(p, 0, 0);
     g_a2 = 0x800; g_b2 = 0;
     s = g_s3; p = s.p;
-    if (p->unk18 < 1) { FUN_0088ff50(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p); }
+    if (p->unk18 < 1) { NiD3DTextureStage_CreateNewStage(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p); }
     SetT5c(p, g_tA); SetT44(p, g_tC);
     Ops6(p, 1, 0);
-    { float f = g_f; GetOps(p); p->unk30->FUN_008905a0(0xc3, *(int*)&f, 1); }
+    { float f = g_f; GetOps(p); p->unk30->NiD3DRenderStateGroup_SetRenderState(0xc3, *(int*)&f, 1); }
     g_a3 = 0; g_b3 = 0;
     s = g_s4; p = s.p;
-    if (p->unk18 < 1) { FUN_0088ff50(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p); }
+    if (p->unk18 < 1) { NiD3DTextureStage_CreateNewStage(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p); }
     SetT5c(p, g_tB); SetT44(p, g_tC);
     Ops6(p, 1, 0);
-    { float f = g_f; GetOps(p); p->unk30->FUN_008905a0(0xc3, *(int*)&f, 1); }
+    { float f = g_f; GetOps(p); p->unk30->NiD3DRenderStateGroup_SetRenderState(0xc3, *(int*)&f, 1); }
     g_a4 = 0x800; g_b4 = 0;
 }
 }   // namespace f3m_00b6d010
 
 // @f3 0x00b6b8c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b6b8c0 {
 
 template <class T> class F3Task210Pointer
@@ -349,13 +351,13 @@ struct StageReturn
             FUN_0088fe30();
     }
 };
-void __cdecl FUN_0088ff50(StageReturn*&);
+void __cdecl NiD3DTextureStage_CreateNewStage(StageReturn*&);
 typedef F3Task210Pointer<StageReturn> StagePtr;
 int __cdecl FUN_00b62c70(void* a, int b, int c, int d, int e);
 struct RendObj;
 struct StageSub
 {
-    void __thiscall FUN_008905a0(int a, int b, int c);
+    void __thiscall NiD3DRenderStateGroup_SetRenderState(int a, int b, int c);
 };
 void* __cdecl FUN_00890750();
 struct RendVtbl
@@ -416,7 +418,7 @@ struct RendObj
                 InterlockedIncrement(&replacement->unk04);
         }
     }
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     __forceinline void IncRefCount()
     {
         ++refs;
@@ -424,7 +426,7 @@ struct RendObj
     __forceinline void DecRefCount()
     {
         if (--refs == 0)
-            FUN_00888c10();
+            NiD3DPass_ReturnPassToPool();
     }
     __forceinline unsigned int GetStageCount() const
     {
@@ -434,16 +436,16 @@ struct RendObj
     {
         if (!f30)
             f30 = (StageSub*)FUN_00890750();
-        f30->FUN_008905a0(state, value, enabled);
+        f30->NiD3DRenderStateGroup_SetRenderState(state, value, enabled);
     }
 };
 
 struct RendObj2
 {
     void __thiscall FUN_00888d30(void* a, void* b);
-    void __thiscall FUN_00888c10();
+    void __thiscall NiD3DPass_ReturnPassToPool();
     void __thiscall FUN_00b80600(RendObj* a);
-    void __thiscall FUN_00b79950(RendObj* a);
+    void __thiscall NiD3DPass_SetVertexShader(RendObj* a);
 };
 typedef F3Task210Pointer<RendObj> SPtr;
 struct PassObj : RendObj
@@ -452,7 +454,7 @@ struct PassObj : RendObj
     {
         int& r = refs;
         if (--r == 0)
-            FUN_00888c10();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 typedef F3Task210Pointer<PassObj> PassPtr;
@@ -475,14 +477,14 @@ extern int DAT_01173354, DAT_01172774, DAT_01171b94;
 // Configures four global render objects by adding a stage if needed, setting pixel/vertex shaders, render states, and associated global values.
 // @fnv 0x00be9920
 // pdb: ShadowLightShader::PresetFogPasses_1x | ShadowLightShader_Preset_1x.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void __cdecl FUN_00b6b8c0()
+void __cdecl ShadowLightShader_PresetFogPasses_1x()
 {
     SPtr pRendObj;
     StagePtr stage;
     pRendObj = DAT_011746c0;
     if (pRendObj->GetStageCount() < 1)
     {
-        FUN_0088ff50(stage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(stage.m_pObject);
         FUN_00b62c70(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->FUN_00888d30(pRendObj->f14, stage.m_pObject);
     }
@@ -502,7 +504,7 @@ void __cdecl FUN_00b6b8c0()
     pRendObj = DAT_011746c4;
     if (pRendObj->GetStageCount() < 1)
     {
-        FUN_0088ff50(stage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(stage.m_pObject);
         FUN_00b62c70(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->FUN_00888d30(pRendObj->f14, stage.m_pObject);
     }
@@ -522,7 +524,7 @@ void __cdecl FUN_00b6b8c0()
     pRendObj = DAT_011746c8;
     if (pRendObj->GetStageCount() < 1)
     {
-        FUN_0088ff50(stage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(stage.m_pObject);
         FUN_00b62c70(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->FUN_00888d30(pRendObj->f14, stage.m_pObject);
     }
@@ -542,7 +544,7 @@ void __cdecl FUN_00b6b8c0()
     pRendObj = DAT_011746cc;
     if (pRendObj->GetStageCount() < 1)
     {
-        FUN_0088ff50(stage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(stage.m_pObject);
         FUN_00b62c70(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->FUN_00888d30(pRendObj->f14, stage.m_pObject);
     }
@@ -563,7 +565,7 @@ void __cdecl FUN_00b6b8c0()
 }   // namespace f3m_00b6b8c0
 
 // @f3 0x00b6af40
-// Proposed name (inferred, medium confidence): ShadowLightShader::PresetEnvMapPasses_1x
+// name: inferred, medium confidence: ShadowLightShader::PresetEnvMapPasses_1x
 namespace f3m_00b6af40 {
 
 namespace fo3_b6af40 {
@@ -584,7 +586,7 @@ struct GraphicsResource
 };
 struct GraphicsManager
 {
-    void FUN_008905a0(unsigned int setting, unsigned int mode, unsigned int enabled);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int setting, unsigned int mode, unsigned int enabled);
 };
 struct RefSlot
 {
@@ -620,7 +622,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -648,14 +650,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->FUN_00888c10();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -666,7 +668,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -689,7 +691,7 @@ struct ScopedTemporary
     }
 };
 
-void __cdecl FUN_0088ff50(ScopedTemporary*);
+void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary*);
 void __cdecl FUN_00b62c70(TemporaryResource*,unsigned int,unsigned int,unsigned int,unsigned int);
 GraphicsManager* __cdecl FUN_00890750();
 extern GraphicsSystem* DAT_01174688;
@@ -714,7 +716,7 @@ extern unsigned int DAT_01170f78;
 extern unsigned int DAT_01170f7c;
 
 // @fnv 0x00be8fb0
-void __cdecl FUN_00b6af40()
+void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
 {
     ScopedSystem system;
     ScopedTemporary temporary;
@@ -722,16 +724,16 @@ void __cdecl FUN_00b6af40()
     system.resetFromGlobal(DAT_01174688);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
@@ -739,25 +741,25 @@ void __cdecl FUN_00b6af40()
     system->material44 = DAT_01173848;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(27, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(27, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(15, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(7, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(23, 3, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(23, 3, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(14, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(14, 0, 1);
     DAT_01173310 = 1028;
     DAT_01172730 = 36;
     DAT_01170f70 = 4;
@@ -765,16 +767,16 @@ void __cdecl FUN_00b6af40()
     system.resetFromGlobal(DAT_0117468c);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
@@ -782,25 +784,25 @@ void __cdecl FUN_00b6af40()
     system->material44 = DAT_0117384c;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(27, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(27, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(15, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(7, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(23, 3, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(23, 3, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(14, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(14, 0, 1);
     DAT_01173314 = 1028;
     DAT_01172734 = 36;
     DAT_01170f74 = 4;
@@ -808,16 +810,16 @@ void __cdecl FUN_00b6af40()
     system.resetFromGlobal(DAT_01174690);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
@@ -825,25 +827,25 @@ void __cdecl FUN_00b6af40()
     system->material44 = DAT_01173848;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(27, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(27, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(15, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(7, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(23, 3, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(23, 3, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(14, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(14, 0, 1);
     DAT_01173318 = 3076;
     DAT_01172738 = 36;
     DAT_01170f78 = 4;
@@ -851,16 +853,16 @@ void __cdecl FUN_00b6af40()
     system.resetFromGlobal(DAT_01174694);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
@@ -868,25 +870,25 @@ void __cdecl FUN_00b6af40()
     system->material44 = DAT_0117384c;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(27, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(27, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(15, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(7, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(23, 3, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(23, 3, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(14, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(14, 0, 1);
     DAT_0117331c = 3076;
     DAT_0117273c = 36;
     DAT_01170f7c = 4;
@@ -916,7 +918,7 @@ struct GraphicsResource
 };
 struct GraphicsManager
 {
-    void FUN_008905a0(unsigned int setting, unsigned int mode, unsigned int enabled);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int setting, unsigned int mode, unsigned int enabled);
 };
 struct RefSlot
 {
@@ -952,7 +954,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -980,14 +982,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->FUN_00888c10();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -998,7 +1000,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -1021,7 +1023,7 @@ struct ScopedTemporary
     }
 };
 
-void __cdecl FUN_0088ff50(ScopedTemporary*);
+void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary*);
 void __cdecl FUN_00b62c70(TemporaryResource*,unsigned int,unsigned int,unsigned int,unsigned int);
 GraphicsManager* __cdecl FUN_00890750();
 extern GraphicsSystem* DAT_01173f68;
@@ -1045,21 +1047,21 @@ void __cdecl FUN_00b693a0()
 
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
 
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 3, 2, 1);
         temporary.ptr->unk08 = DAT_0116f324;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
 
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 3, 2, 1);
         temporary.ptr->unk08 = DAT_0116f328;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
 
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         temporary.ptr->unk08 = DAT_0116f2fc;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
@@ -1068,37 +1070,37 @@ void __cdecl FUN_00b693a0()
     system->material44 = DAT_0117383c;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(27, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(15, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(7, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(23, 4, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(14, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
     DAT_01172bf0 = 128;
     DAT_01172010 = 12;
 
     system.resetFromGlobal(DAT_01173f6c);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 3, 2, 1);
         temporary.ptr->unk08 = DAT_0116f324;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 3, 2, 1);
         temporary.ptr->unk08 = DAT_0116f328;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         temporary.ptr->unk08 = DAT_0116f2fc;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
@@ -1107,19 +1109,19 @@ void __cdecl FUN_00b693a0()
     system->material44 = DAT_0117383c;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(27, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(27, 0, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(15, 0, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(15, 0, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(7, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(7, 1, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(23, 4, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(23, 4, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(14, 1, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(14, 1, 1);
     DAT_01172bf4 = 0x880;
     DAT_01172014 = 12;
 }

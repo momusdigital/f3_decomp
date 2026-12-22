@@ -7,9 +7,9 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x005a4080
-// Proposed name (inferred, medium confidence): TESPackage::GetSearchLocation
+// name: inferred, medium confidence: TESPackage::GetSearchLocation
 namespace f3m_005a4080 {
-struct CodexTagValue { int FUN_005acce0(); };
+struct CodexTagValue { int PackageLocation_GetLocType(); };
 enum CodexSelectionType { CodexSelectionNone=0 };
 struct CodexSelection {
     int unk00;
@@ -28,15 +28,15 @@ struct CodexSelection {
     int unk28;
     CodexTagValue* selected;
     CodexTagValue* FUN_005a4020();
-    CodexTagValue* FUN_005a4080();
+    CodexTagValue* TESPackage_GetSearchLocation();
     CodexSelectionType GetType() { return (CodexSelectionType)type; }
 };
-CodexTagValue* CodexSelection::FUN_005a4080() {
+CodexTagValue* CodexSelection::TESPackage_GetSearchLocation() {
     switch(GetType()) {
     case 0: case 12: case 17: case 28: return selected;
     case 2: case 3: case 8: case 16: {
         CodexTagValue* value=FUN_005a4020();
-        if (value && value->FUN_005acce0()==7) return selected;
+        if (value && value->PackageLocation_GetLocType()==7) return selected;
         return FUN_005a4020();
     }
     default: return 0;

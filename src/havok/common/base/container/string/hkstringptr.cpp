@@ -5,20 +5,20 @@ int __cdecl hkString_strLen(const char* s);
 char* __cdecl AllocateWithHeader(void* alloc, int size);
 
 // @f3 0x00923640
-// Proposed name (inferred, medium confidence): hkString::strDup
+// name: inferred, medium confidence: hkString::strDup
 typedef void* (__stdcall *TlsGetter385)(unsigned long index);
 namespace Heap385 {
 extern unsigned long DAT_010f3170;
 extern TlsGetter385 DAT_00d9b080;
 struct Heap { void* FUN_008f6f60(unsigned int size, unsigned int tag); };
 }
-unsigned int __cdecl FUN_009233f0(const char* text);
-void __cdecl FUN_009233b0(char* destination, const char* source);
-char* __cdecl FUN_00cb1160(const char* text, void* unusedAllocator) {
-    unsigned int size = FUN_009233f0(text) + 1;
+unsigned int __cdecl hkString_strLen_2(const char* text);
+void __cdecl hkString_strCpy(char* destination, const char* source);
+char* __cdecl hkString_strDup(const char* text, void* unusedAllocator) {
+    unsigned int size = hkString_strLen_2(text) + 1;
     Heap385::Heap* heap = static_cast<Heap385::Heap*>(Heap385::DAT_00d9b080(Heap385::DAT_010f3170));
     char* result = static_cast<char*>(heap->FUN_008f6f60(size, 0x16));
-    FUN_009233b0(result, text);
+    hkString_strCpy(result, text);
     return result;
 }
 
@@ -74,12 +74,13 @@ struct SinkOwner
     virtual void v0();
     void* unk04;
     WriterCC0* writer;
-    SinkOwner* FUN_00cc01c0(const char* text);
+    SinkOwner* hkOstream_OperatorShiftLeft_3(const char* text);
 };
 
 // @fnv 0x00cc01c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkOstream::operator<< | hkOStream.obj | tesv_win, hash, low
-SinkOwner* SinkOwner::FUN_00cc01c0(const char* text)
+SinkOwner* SinkOwner::hkOstream_OperatorShiftLeft_3(const char* text)
 {
     FUN_00cc0080(writer, text);
     return this;
@@ -96,16 +97,17 @@ extern "C"
 
 // Copies up to n2 characters from p1 into a new null-terminated buffer allocated from p3 and returns it.
 // @f3 0x00923680
-// 0x00923680, 76 bytes, demanded symbol fnv_00cb11b0::FUN_00cb11b0(void*, int, void*).
+// name: medium confidence, the symbol link and a separate reading agree
+// 0x00923680, 76 bytes, demanded symbol fnv_00cb11b0::strNdup_2(void*, int, void*).
 // Copy of the source into a thread-local heap buffer, truncated to the second argument.
 void __cdecl FUN_009233d0(void* destination, const void* source, int length);
 
-void* __cdecl FUN_00cb11b0(void* apSource, int anMaxLen, void* apAllocator);
-namespace fnv_00cb11b0 { void* __cdecl FUN_00cb11b0(void* apSource, int anMaxLen, void* apAllocator); }
+void* __cdecl strNdup_2(void* apSource, int anMaxLen, void* apAllocator);
+namespace fnv_00cb11b0 { void* __cdecl strNdup_2(void* apSource, int anMaxLen, void* apAllocator); }
 // pdb: strNdup | hkStringPtr.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void* __cdecl ::fnv_00cb11b0::FUN_00cb11b0(void* apSource, int anMaxLen, void* apAllocator)
+void* __cdecl ::fnv_00cb11b0::strNdup_2(void* apSource, int anMaxLen, void* apAllocator)
 {
-    int length = (int)FUN_009233f0(static_cast<const char*>(apSource));
+    int length = (int)hkString_strLen_2(static_cast<const char*>(apSource));
     if (length > anMaxLen)
         length = anMaxLen;
 

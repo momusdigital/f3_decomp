@@ -117,7 +117,7 @@ struct NiPoint3
     float y;
     float z;
 
-    char* __thiscall FUN_00a59af0(char const* name);
+    char* __thiscall NiPoint3_GetViewerString(char const* name);
 };
 typedef NiPoint3 NiPoint3_local;
 struct hkVector4
@@ -647,7 +647,7 @@ class BCC1F80StringArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 };
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 extern "C" __declspec(thread) unsigned int g_tlsMode;
 struct ThreadModeGuard
 {
@@ -661,7 +661,7 @@ struct ThreadModeGuard
         g_tlsMode = previous;
     }
 };
-void* FUN_00aa13e0(unsigned int size);
+void* NiMemObject_OperatorNew(unsigned int size);
 struct ThreadHeapState
 {
     unsigned char unk000[0x2b4];
@@ -698,16 +698,16 @@ class SpawnedThing
 };
 void* SpawnedThing::operator new(unsigned int size)
 {
-    return FUN_00aa13e0(size);
+    return NiMemObject_OperatorNew(size);
 }
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct RefObject24_b9018
 {
     char m00[0x18];
     RefObject24_b9018();
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct TlsBlock_t
@@ -1329,7 +1329,7 @@ struct S_00cc2d20_class
     }
 
     void __thiscall ClonePhysicsData(void* arg1, void* arg2);
-    void __thiscall FUN_00cc2d20(void* arg1, S_00cc2d20_argument* arg2);
+    void __thiscall InitSetting_fShockCoreColorR(void* arg1, S_00cc2d20_argument* arg2);
 };
 typedef unsigned int CC2F90size_t;
 struct CC2F90MemoryManager
@@ -1370,7 +1370,7 @@ struct CC2F90Child
     }
 };
 extern int DAT_012685b8;
-void __cdecl FUN_00aa1460(void* p, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int size);
 extern float DAT_01267e30;
 struct CC3320Data
 {
@@ -1429,7 +1429,7 @@ class CC3320Constraint : public CC3320Base
         return (pkConstraint && pkConstraint->m_pUserData) ? pkConstraint->m_pUserData->m_fMinimum : 0.0f;
     }
 
-    void FUN_00cc3320(CC3320Info* pkInfo);
+    void InitSetting_fShockBranchSegmentVariance(CC3320Info* pkInfo);
 };
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 struct PacketReader
@@ -1463,7 +1463,7 @@ inline void CC4400Swap(unsigned long& ulValue)
 }
 extern int g_ctorCountA;
 extern int g_ctorCountD;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct OwnerBase
 {
     OwnerBase();
@@ -1474,7 +1474,7 @@ struct OwnerBase
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct ChainA_cls : public OwnerBase
@@ -3199,7 +3199,7 @@ struct FUN_00ccab60_cls
     virtual void v44()
     {}
     virtual FUN_00ccab60_rec* GetRec(FUN_00ccab60_arg*& a);
-    void FUN_00c9fbc0(FUN_00ccab60_arg* a);
+    void bhkConvexShape_LoadBinary(FUN_00ccab60_arg* a);
     void ProcessRecord(FUN_00ccab60_arg* a1);
 };
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long value);
@@ -3243,7 +3243,7 @@ class BCCB080StringArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 };
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 extern int DAT_01030bf4;
 extern int DAT_010ca5c4;
 extern int DAT_010ca4dc;
@@ -3340,7 +3340,7 @@ struct CCB730Child
         return pvMem;
     }
 };
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct FunObjBase_b9645
 {
     FunObjBase_b9645();
@@ -3348,7 +3348,7 @@ struct FunObjBase_b9645
     unsigned int m_04;
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct FunObj_b9645 : public FunObjBase_b9645
@@ -3476,7 +3476,7 @@ class CCCF00BinaryStream
     }
 };
 // bhkBallSocketConstraintChain_GetRTTI : a one-line function - getter
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct FUN_00ccd100
 {
     void* vtable;
@@ -3487,7 +3487,7 @@ struct FUN_00ccd100
     FUN_00ccd100();
     static void* __cdecl operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
 };
 extern "C" void _ReadWriteBarrier(void);
@@ -3726,7 +3726,7 @@ struct S_00ccd330_Foo
     {}
     virtual S_00ccd330_Data* FUN_v45(void** value);
     S_00ccd330_Data* m_pData;
-    void __thiscall FUN_00c9fbc0(S_00ccd330_Arg* a1);
+    void __thiscall bhkConvexShape_LoadBinary(S_00ccd330_Arg* a1);
     void FUN_00ccd330(S_00ccd330_Arg* a1);
 };
 struct FUN_00ccd3a0_arg
@@ -3902,14 +3902,14 @@ class CDC40LevelC : public CDC40LevelB
     }
     virtual ~CDC40LevelC();
 };
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct RefObject20_b9084
 {
     char m00[0x14];
     RefObject20_b9084();
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 extern float DAT_010c72bc;
@@ -3953,8 +3953,8 @@ class BCCE110StringArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 };
-char* __cdecl FUN_00a7d330(const char* pcString);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+char* __cdecl NiGetViewerString_2(const char* pcString);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 extern __declspec(thread) int gThreadAllocState;
 struct ScopedThreadSetting
 {
@@ -4210,7 +4210,7 @@ struct Data403
 };
 extern Transform403 DAT_01268370;
 extern const char g_010c6050[], g_010c604c[];
-char* __cdecl FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_2(const char*);
 struct StringArray403 : StrArr
 {
     void Add(char* value)
@@ -4225,7 +4225,7 @@ struct Holder403
 {
     int unk00, unk04;
     Data403* data;
-    void FUN_00c9fc50(StrArr*);
+    void bhkConvexShape_GetViewerStrings(StrArr*);
     const Transform403& GetTransform() const
     {
         if (this && data)
@@ -4356,7 +4356,7 @@ struct ObjC
     unsigned int unk04;
     ObjD* m_08;
 };
-extern void __cdecl FUN_00c908c0(void* allocator, void* array, int newCapacity, int elementSize);
+extern void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, void* array, int newCapacity, int elementSize);
 extern float DAT_01013970;
 struct SpawnedObjectBase
 {
@@ -4558,7 +4558,7 @@ class BCC2950StringArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 };
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 inline void CC2E50Swap(unsigned long& ulValue)
 {
     ulValue = _byteswap_ulong(ulValue);
@@ -5441,7 +5441,7 @@ struct CcaOwner
     virtual void vf43();
     virtual void vf44();
     virtual CcaRes* vf45(int& out);
-    void FUN_00ca4f80(CcaArg* a);
+    void bhkBvTreeShape_SaveBinary(CcaArg* a);
 };
 __declspec(thread) unsigned int DAT_0126fd98;
 struct FUN_00cca450_param_item
@@ -5529,7 +5529,7 @@ struct BccObj : S_00c87c30_Base
     }
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* p)
     {}
@@ -6489,7 +6489,7 @@ struct bhkSaveOwner
         CountedOwner* owner = m_pSharedOwner;
         return owner ? owner->m_sub.GetCount() : 0;
     }
-    void FUN_00c9fc00(SaveStreamFields* stream);
+    void bhkConvexShape_SaveBinary(SaveStreamFields* stream);
     void SaveLinkedObjects(SaveStreamFields* stream);
 };
 extern int DAT_0102016c;
@@ -6511,7 +6511,7 @@ struct C200125Object : C200125Base
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 
     C200125Object()
@@ -6812,8 +6812,8 @@ struct Obj
     virtual Hdr* GetHeader(int* pSize);
     int unkCur;
     Meta* m_pMeta;
-    void FUN_00c9fc00(Writer* w);
-    void FUN_00ccec00(Writer* w);
+    void bhkConvexShape_SaveBinary(Writer* w);
+    void InitSetting_sRSMHairColor(Writer* w);
 };
 }
 
@@ -6845,7 +6845,7 @@ struct Defaults
     {}
     Defaults(int)
     {}
-    Defaults* FUN_00cdb360();
+    Defaults* hkaKeyFrameHierarchyUtility_ControlData_Constructor();
 };
 template <class T> struct Array
 {
@@ -6860,7 +6860,7 @@ template <class T> struct Array
         if (c < n)
         {
             int doubled = c * 2;
-            FUN_00c908c0(&alloc, this, n < doubled ? doubled : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, n < doubled ? doubled : n, sizeof(T));
         }
     }
     __forceinline void resizeUninitialized(int n)
@@ -7075,8 +7075,8 @@ static __forceinline CC7970_RefData* CC7970_CreateReference()
     }
     return 0;
 }
-void* FUN_00aa13e0(unsigned int);
-void FUN_00aa1460(void*, unsigned int);
+void* NiMemObject_OperatorNew(unsigned int);
+void NiMemObject_OperatorDelete(void*, unsigned int);
 extern int DAT_01268188;
 extern int DAT_01268f74;
 extern int DAT_01268624;
@@ -7119,15 +7119,15 @@ class bhkFixedConstraint : public bhkGenericConstraint
     virtual ~bhkFixedConstraint();
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void* pointer, unsigned int size)
     {
-        FUN_00aa1460(pointer, size);
+        NiMemObject_OperatorDelete(pointer, size);
     }
 };
 // Forward declaration of the target function
-void __cdecl FUN_00c908c0(void* alloc, void* arr, int cap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* arr, int cap, int elemSize);
 struct FE50Iter
 {
     virtual void v00();
@@ -7142,7 +7142,7 @@ struct FE50Hk
     float m18;
     char pad1c[0x28];
     void** m44;
-    bool FUN_00d5e0c0();
+    bool hkpConvexListShape_getUseCachedAabb();
 };
 struct FE50Out
 {
@@ -7165,7 +7165,7 @@ struct FE50Wrap
     int GetB()
     {
         if (this && m8)
-            return m8->FUN_00d5e0c0();
+            return m8->hkpConvexListShape_getUseCachedAabb();
         return 0;
     }
     unsigned int GetCount()
@@ -7234,7 +7234,7 @@ struct hkMemoryAllocator
     virtual void ReleaseBlock(void* p, int numBytes) throw() = 0;
 };
 void __cdecl ResizeAudioStream(void* allocator, void* array, int elementSize) throw();
-void __cdecl FUN_00c908c0(void* allocator, void* array, int newCapacity, int elementSize) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, void* array, int newCapacity, int elementSize) throw();
 template <typename T> inline void ConstructWithCopy(T* p, int n, const T& t)
 {
     for (int i = 0; i < n; i++)
@@ -7266,7 +7266,7 @@ template <typename T> struct MyArray
         {
             int cap2 = cap * 2;
             int newCap = n < cap2 ? cap2 : n;
-            FUN_00c908c0(alloc, this, newCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newCap, sizeof(T));
         }
     }
 
@@ -7355,11 +7355,11 @@ struct Mesh654
     unsigned int triangleCount;
     unsigned short* triangles;
     MeshMetadata654* metadata;
-    void FUN_00ccc440(BCC9B80Stream&);
+    void bhkExtendedMeshSubPart_LoadBinary(BCC9B80Stream&);
 };
 // @f3 0x0094f6d0
-// Proposed name (inferred, medium confidence): bhkExtendedMeshSubPart::LoadBinary
-void Mesh654::FUN_00ccc440(BCC9B80Stream& stream)
+// name: inferred, medium confidence: bhkExtendedMeshSubPart::LoadBinary
+void Mesh654::bhkExtendedMeshSubPart_LoadBinary(BCC9B80Stream& stream)
 {
     BCC9B80LoadBinary(stream, vertexCount);
     vertices = new float[vertexCount * 3];

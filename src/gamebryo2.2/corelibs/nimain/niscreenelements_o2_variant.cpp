@@ -24,20 +24,21 @@ struct StrArr
 };
 struct BaseCls
 {
-    void FUN_00a74690(StrArr*);
+    void NiBSplineTransformInterpolator_GetViewerStrings(StrArr*);
 };
 extern char* g_011f5b48;
 char* _FUN_00a7d330(char*);
 struct MyTarg : BaseCls
 {
-    void FUN_00a878b0(StrArr*);
+    void NiBSplineCompTransformInterpolator_GetViewerStrings(StrArr*);
 };
 // @fnv 0x00a878b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineCompTransformInterpolator::GetViewerStrings | NiBSplineCompTransformInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void MyTarg::FUN_00a878b0(StrArr* pkStrings)
+void MyTarg::NiBSplineCompTransformInterpolator_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a74690(pkStrings);
+    NiBSplineTransformInterpolator_GetViewerStrings(pkStrings);
     char* tmp = _FUN_00a7d330(g_011f5b48);
     unsigned int sz = pkStrings->sa;
     if (sz >= pkStrings->s8)
@@ -132,16 +133,16 @@ struct ChildObject : ChildBase
 
 struct FUN_00a87860_cls
 {
-    void FUN_00a744c0(ChildObject* apChild, void* apArg);
-    ChildObject* FUN_00a87860(void* apArg);
+    void NiTriShape_CopyMembers(ChildObject* apChild, void* apArg);
+    ChildObject* NiScreenElements_CreateClone(void* apArg);
 };
 
 // @fnv 0x00a87860
 // pdb: NiScreenElements::CreateClone | NiScreenElements.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kCloning
-ChildObject* FUN_00a87860_cls::FUN_00a87860(void* apArg)
+ChildObject* FUN_00a87860_cls::NiScreenElements_CreateClone(void* apArg)
 {
     ChildObject* pChild = new ChildObject();
-    FUN_00a744c0(pChild, apArg);
+    NiTriShape_CopyMembers(pChild, apArg);
     return pChild;
 }

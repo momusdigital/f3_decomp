@@ -12,12 +12,12 @@ struct hkClassMember_FUN_00d86960
 {
     char _pad[0x14];
     const hkCustomAttributes* m_pCustomAttributes;
-    const hkVariant* FUN_00d86960(const char* name) const;
+    const hkVariant* hkClassMember_getAttribute(const char* name) const;
 };
 
 // @fnv 0x00d86960
 // pdb: hkClassMember::getAttribute | hkClassMember.obj | tesv_win, objrun, medium
-const hkVariant* hkClassMember_FUN_00d86960::FUN_00d86960(const char* name) const
+const hkVariant* hkClassMember_FUN_00d86960::hkClassMember_getAttribute(const char* name) const
 {
     if (m_pCustomAttributes)
         return m_pCustomAttributes->getAttribute(name);
@@ -33,15 +33,15 @@ char* __cdecl FUN_00d868a0(int index)
     return &DAT_011b6ab0 + index * 12;
 }
 
-int __cdecl FUN_00d86980();
+int __cdecl hkClassMember_getSizeInBytes();
 
-// Stores v into p as a char, short or int depending on the size returned by FUN_00d86980.
+// Stores v into p as a char, short or int depending on the size returned by hkClassMember_getSizeInBytes.
 // @fnv 0x00d86bc0
 // pdb: hkClassMember::setEnumValue | hkClassMember.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: memberAddress, value
 void __stdcall FUN_00d86bc0(int apTarget, int aiValue)
 {
-    switch (FUN_00d86980())
+    switch (hkClassMember_getSizeInBytes())
     {
     case 1:
         *(char*)apTarget = (char)aiValue;
@@ -60,7 +60,7 @@ void __stdcall FUN_00d86bc0(int apTarget, int aiValue)
 // @f3 0x004b2630
 extern hkClassMember::Type DAT_01071650, DAT_01071654, DAT_01071658;
 // pdb: TESObject::IsOcclusionMarker | TESObject.obj | fnv360_0822_retail, vtable, medium
-bool __fastcall FUN_00d868b0(hkClassMember::Type t) {
+bool __fastcall TESObject_IsOcclusionMarker(hkClassMember::Type t) {
     if (t && ((unsigned char*)t)[4] == 0x20 &&
         (DAT_01071654 == t || DAT_01071650 == t || DAT_01071658 == t))
         return true;
@@ -68,7 +68,7 @@ bool __fastcall FUN_00d868b0(hkClassMember::Type t) {
 }
 // address escapes through volatile global -> ABI must be honored
 typedef bool (__fastcall *FT)(hkClassMember::Type);
-volatile FT kp_d868b0 = &FUN_00d868b0;
+volatile FT kp_d868b0 = &TESObject_IsOcclusionMarker;
 
 
 struct TestClass : public hkClassMember
@@ -87,12 +87,12 @@ struct Struct_d86920
 {
     int unk00;
     int unk04;
-    int FUN_00d86920();
+    int hkClass_getParent();
 };
 
 // @fnv 0x00d86920
 // pdb: hkClass::getParent | hkClass.obj | fnv360_0822_retail, call_seq, high
-int Struct_d86920::FUN_00d86920()
+int Struct_d86920::hkClass_getParent()
 {
     return unk04;
 }
@@ -104,12 +104,12 @@ class FUN_00d86930_StandIn
     void* unk04;
     hkClassEnum* unk08;
 
-    hkClassEnum* FUN_00d86930();
+    hkClassEnum* hkClass_getObjectSize();
 };
 
 // @fnv 0x00d86930
 // pdb: hkClass::getObjectSize | hkClass.obj | fnv360_0822_retail, call_dedup, medium
-hkClassEnum* FUN_00d86930_StandIn::FUN_00d86930()
+hkClassEnum* FUN_00d86930_StandIn::hkClass_getObjectSize()
 {
     return unk08;
 }
@@ -155,7 +155,7 @@ class hkClassD86A
 {
   public:
     int hkClass_getNumMembers() const;
-    const hkClassMemberD86A& FUN_00d46f20(int i) const;
+    const hkClassMemberD86A& hkClass_getMember_2(int i) const;
 };
 
 // Returns the memory alignment of this class member, derived from its type, struct member alignments, or explicit ALIGN_8/ALIGN_16 flags.
@@ -173,8 +173,8 @@ int hkClassMemberD86A::GetAlignment() const
         int structAlign = 1;
         for (int i = 0; i < m_class->hkClass_getNumMembers(); i++)
         {
-            if (m_class->FUN_00d46f20(i).GetAlignment() > structAlign)
-                structAlign = m_class->FUN_00d46f20(i).GetAlignment();
+            if (m_class->hkClass_getMember_2(i).GetAlignment() > structAlign)
+                structAlign = m_class->hkClass_getMember_2(i).GetAlignment();
         }
         align = structAlign;
     }
@@ -195,7 +195,7 @@ int hkClassMemberD86A::GetAlignment() const
 class OwnerD869
 {
   public:
-    int FUN_00d86940() const;
+    int hkClassMember_getCstyleArraySize() const;
     int unk00;
     int unk04;
     int unk08;
@@ -204,8 +204,9 @@ class OwnerD869
 };
 
 // @fnv 0x00d86940
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkClassMember::getCstyleArraySize | hkClassMember.obj | fnv360_0822_retail, call_dedup, low
-int OwnerD869::FUN_00d86940() const
+int OwnerD869::hkClassMember_getCstyleArraySize() const
 {
     return m_sValue;
 }
@@ -228,7 +229,7 @@ struct ClassMember_d869 : public hkClassMember
 {
     int GetMemberOffset() const;
     const hkClass_d869& GetReferencedClass() const;
-    int FUN_00d86980() const;
+    int hkClassMember_getSizeInBytes() const;
 };
 
 __declspec(noinline) int ClassMember_d869::GetMemberOffset() const
@@ -248,7 +249,7 @@ static inline const TypeProps_d869* typeProps_d869()
 // For handled types, multiplies the selected type-property value or referenced class alignment by the member count; otherwise returns -1.
 // @f3 0x0093d900
 // pdb: hkClassMember::getSizeInBytes | hkClassMember.obj | fnv360_0822_retail, call_dedup, medium
-int ClassMember_d869::FUN_00d86980() const
+int ClassMember_d869::hkClassMember_getSizeInBytes() const
 {
     int size = -1;
     switch (m_type)

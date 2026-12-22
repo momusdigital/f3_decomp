@@ -3,24 +3,25 @@
 
 #include "havok/hkpPrismaticConstraintData.h"
 
-extern "C" void* __cdecl FUN_00d21a60(void* self, int a, void* b);
+extern "C" void* __cdecl hkpConstraintData_getConstraintInfoUtil(void* self, int a, void* b);
 
 struct FUN_00d4f880_class : public hkpPrismaticConstraintData
 {
-    void* __thiscall FUN_00d4f880(int a);
+    void* __thiscall hkpPrismaticConstraintData_getConstraintInfo(int a);
 };
 
 // @fnv 0x00d4f880
 // pdb: hkpPrismaticConstraintData::getConstraintInfo | hkpPrismaticConstraintData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: infoOut
-void* __thiscall FUN_00d4f880_class::FUN_00d4f880(int a)
+void* __thiscall FUN_00d4f880_class::hkpPrismaticConstraintData_getConstraintInfo(int a)
 {
-    return FUN_00d21a60(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), (void*)a);
+    return hkpConstraintData_getConstraintInfoUtil(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), (void*)a);
 }
 
 // @fnv 0x00d4f8a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpPrismaticConstraintData::getRuntimeInfo | hkpPrismaticConstraintData.obj | tesv_win, objrun_sim, low
-void __stdcall FUN_00d4f8a0(int aiUnused, hkpPrismaticConstraintData* apConstraintData)
+void __stdcall hkpPrismaticConstraintData_getRuntimeInfo(int aiUnused, hkpPrismaticConstraintData* apConstraintData)
 {
     *(int*)((char*)apConstraintData + 4) = 8;
     *(int*)((char*)apConstraintData + 0) = 0x48;

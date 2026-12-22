@@ -38,6 +38,7 @@ struct FUN_00a5d3a0 : NiRefObject
 };
 // Initialises the object by storing the vtable pointer DAT_0109b4f4 into its first field.
 // @fnv 0x00a5d3a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiObject::NiObject | NiObject.obj | tesv_win, hash, low
 FUN_00a5d3a0::FUN_00a5d3a0()
 {
@@ -57,11 +58,11 @@ struct NiObject : public NiRefObject
 extern void __cdecl operator delete(void*, size_t);
 struct NiLODData_shell : public NiObject
 {
-    void* __thiscall FUN_00aa09f0(int flags);
+    void* __thiscall NiLODData_ScalarDeletingDestructor(int flags);
 };
 // @fnv 0x00aa09f0
-// Proposed name (inferred, medium confidence): NiLODData::ScalarDeletingDestructor
-void* NiLODData_shell::FUN_00aa09f0(int flags)
+// name: inferred, medium confidence: NiLODData::ScalarDeletingDestructor
+void* NiLODData_shell::NiLODData_ScalarDeletingDestructor(int flags)
 {
     *reinterpret_cast<void**>(this) = &DAT_010a2254;
     NiRefObject::~NiRefObject();
@@ -74,7 +75,7 @@ void* NiLODData_shell::FUN_00aa09f0(int flags)
 // @fnv 0x00aa09d0
 // pdb: ActiveEffect::CheckCast | AbsorbEffect.obj | fnv360_0721_beta, vtable, medium
 // pdb params: apCaster
-char __stdcall FUN_00aa09d0(char)
+char __stdcall ActiveEffect_CheckCast(char)
 {
     return 1;
 }

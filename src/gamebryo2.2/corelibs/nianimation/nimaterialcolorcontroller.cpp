@@ -26,17 +26,18 @@ struct GlobalObjectO2_00a7b610
     char const* m_str;
 };
 extern GlobalObjectO2_00a7b610 g_011f3f88;
-void __stdcall FUN_00a57d10(StrArr*);
-char* __cdecl FUN_00a7d330(char const*);
+void __stdcall NiParticles_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_2(char const*);
 
-// Appends the string returned by FUN_00a7d330(g_011f3f88.m_str) to pkStrings, growing it when the length reaches the count.
+// Appends the string returned by NiGetViewerString_2(g_011f3f88.m_str) to pkStrings, growing it when the length reaches the count.
 // @fnv 0x00a4b880
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleMeshes::GetViewerStrings | NiParticleMeshes.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void __stdcall FUN_00a4b880(StrArr* pkStrings)
+void __stdcall NiParticleMeshes_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a57d10(pkStrings);
-    char* pStr = FUN_00a7d330(g_011f3f88.m_str);
+    NiParticles_GetViewerStrings(pkStrings);
+    char* pStr = NiGetViewerString_2(g_011f3f88.m_str);
     unsigned int len = *(unsigned short*)(pkStrings + 0xa);
     unsigned int cnt = *(unsigned short*)(pkStrings + 0x8);
     if (len >= cnt)
@@ -281,17 +282,18 @@ struct NiObject
 struct NiMaterialColorController
 {
     unsigned char mFlags[0x38];
-    bool __thiscall FUN_00a57c10(NiObject*);
-    bool __thiscall FUN_00a4b540(NiObject* pkObject);
+    bool __thiscall NiBoolInterpController_IsEqual(NiObject*);
+    bool __thiscall IsEqual(NiObject* pkObject);
 };
 
-// Returns true if pkObject passes FUN_00a57c10 and its mFlags[0x38] low 3 bits match this object's mFlags[0x38] low 3 bits.
+// Returns true if pkObject passes NiBoolInterpController_IsEqual and its mFlags[0x38] low 3 bits match this object's mFlags[0x38] low 3 bits.
 // @fnv 0x00a4b540
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMaterialColorController::IsEqual | NiMaterialColorController.obj | fnv360_0822_retail, objrun, low
 // pdb params: pkObject
-bool __thiscall NiMaterialColorController::FUN_00a4b540(NiObject* pkObject)
+bool __thiscall NiMaterialColorController::IsEqual(NiObject* pkObject)
 {
-    if (!FUN_00a57c10(pkObject))
+    if (!NiBoolInterpController_IsEqual(pkObject))
         return false;
     return ((unsigned char)pkObject->mFlags[0x38] ^ (unsigned char)mFlags[0x38]) & 7 ? false : true;
 }
@@ -427,7 +429,7 @@ class NiMaterialColorControllerA4B5
 
     virtual void vfn_00();
     bool NiTimeController_DontDoUpdate(float fTime);
-    void FUN_00a4b580(NiUpdateDataA4B5& kUpdateData);
+    void NiMaterialColorController_Update(NiUpdateDataA4B5& kUpdateData);
 
     bool GetManagerControlled() const
     {
@@ -453,7 +455,7 @@ class NiMaterialColorControllerA4B5
 // @f3 0x008c5520
 // pdb: NiMaterialColorController::Update | NiMaterialColorController.obj | fnv360_0721_retail, objrun, medium
 // pdb params: UpdateData
-void NiMaterialColorControllerA4B5::FUN_00a4b580(NiUpdateDataA4B5& kUpdateData)
+void NiMaterialColorControllerA4B5::NiMaterialColorController_Update(NiUpdateDataA4B5& kUpdateData)
 {
     if (GetManagerControlled())
     {
@@ -540,15 +542,15 @@ struct Stand840
 // @f3 0x008c5760
 struct S0082b560_Stream
 {
-    void FUN_0082b560();
+    void NiStream_ReadLinkID_2();
 };
-void __stdcall FUN_008d1870(NiStream*);
+void __stdcall NiFloatInterpController_LoadBinary(NiStream*);
 typedef unsigned int (__cdecl* ReadProcRef)(StreamRecord*, void*, unsigned int, const unsigned int&, unsigned int);
 // pdb: NiMaterialColorController::LoadBinary | NiMaterialColorController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kStream
 void Stand840::Load(NiStream* stream)
 {
-    FUN_008d1870(stream);
+    NiFloatInterpController_LoadBinary(stream);
     if (stream->version() < 0x0a000102)
     {
         selected = (unsigned short)((stream->savedFlags() >> 5) & 0xff);
@@ -560,7 +562,7 @@ void Stand840::Load(NiStream* stream)
         record->bytesRead += uiBytesAdded;
     }
     if (stream->version() < 0x0a010068)
-        ((S0082b560_Stream*)stream)->FUN_0082b560();
+        ((S0082b560_Stream*)stream)->NiStream_ReadLinkID_2();
 }
 
 
@@ -591,14 +593,14 @@ FUN_00bc2980::FUN_00bc2980() : NiNode(0)
     m_ac = 0;
 }
 
-void __cdecl FUN_00a5ea70();
+void __cdecl NiPSysData_RegisterStreamables();
 
 // @fnv 0x00bc29c0
 // pdb: BSStripPSysData::RegisterStreamables | BSStripPSysData.obj | fnv360_0721_retail, objrun_prop, high
 // pdb params: kStream
-void __cdecl FUN_00bc29c0()
+void __cdecl BSStripPSysData_RegisterStreamables()
 {
-    FUN_00a5ea70();
+    NiPSysData_RegisterStreamables();
 }
 
 namespace fnv_00bc29e0 {
@@ -606,7 +608,7 @@ namespace fnv_00bc29e0 {
 struct NiMaterialColorController
 {
     char _pad[0xb8];
-    NiMaterialColorController* FUN_00bc29e0(int arg);
+    NiMaterialColorController* BSClearZNode_ScalarDeletingDestructor(int arg);
 };
 extern void __fastcall FUN_00a5e930(NiMaterialColorController*);
 extern "C" void __cdecl __Dummy_00b6fef0(NiMaterialColorController*, int);
@@ -616,7 +618,7 @@ extern void* DAT_010ba608;
 // Initializes NiMaterialColorController fields, calls FUN_00a5e930, and optionally calls __Dummy_00b6fef0 if arg bit 0 is set.
 // @fnv 0x00bc29e0
 // pdb: BSClearZNode::`scalar deleting destructor' | BSClearZNode.obj | fnv360_0822_retail, objrun, medium
-NiMaterialColorController* __thiscall NiMaterialColorController::FUN_00bc29e0(int aiFlags)
+NiMaterialColorController* __thiscall NiMaterialColorController::BSClearZNode_ScalarDeletingDestructor(int aiFlags)
 {
     ((float*)this)[0x2d] = 100.0f;
     ((float*)this)[0x2c] = DAT_010ba600;

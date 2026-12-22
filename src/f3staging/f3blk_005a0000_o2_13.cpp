@@ -8,12 +8,12 @@
 
 // @f3 0x005a9b40
 namespace f3m_005a9b40 {
-struct Heap5a9b40 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
+struct Heap5a9b40 { void* MemoryManager_Allocate(unsigned int bytes); void MemoryManager_Deallocate(void* p); };
 namespace n5a9b40 { extern Heap5a9b40 DAT_01090a78; }
 struct Base5a9b40 {
     void TESPackage_SetPackType(int type);
-    static void* operator new(unsigned int n) { return n5a9b40::DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { n5a9b40::DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return n5a9b40::DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { n5a9b40::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct FUN_007eae60 : Base5a9b40 { char pad[0xd0]; FUN_007eae60(); };
 struct FUN_0079a3f0 : Base5a9b40 { char pad[0x188]; FUN_0079a3f0(int a, int b, int c); };
@@ -24,7 +24,7 @@ struct FUN_007f2a20 : Base5a9b40 { char pad[0xb4]; FUN_007f2a20(); };
 struct FUN_005a8440 : Base5a9b40 { char pad[0x80]; FUN_005a8440(); };
 // pdb: TESPackage::CreatePackage | Package.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aPackageType
-Base5a9b40* __cdecl FUN_005a9b40(int type)
+Base5a9b40* __cdecl TESPackage_CreatePackage(int type)
 {
     Base5a9b40* p = 0;
     switch (type) {

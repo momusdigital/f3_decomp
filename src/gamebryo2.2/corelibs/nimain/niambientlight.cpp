@@ -3,16 +3,16 @@
 
 struct S00
 {
-    void _FUN_00a72010();
+    void BSFaceGenNiNode_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-// Calls _FUN_00a72010, then if flags has bit 1 set deletes this with size 0xF0, and returns this.
+// Calls BSFaceGenNiNode_Destructor, then if flags has bit 1 set deletes this with size 0xF0, and returns this.
 // @fnv 0x00a9b3a0
 // pdb: BSFaceGenNiNode::`scalar deleting destructor' | BSFaceGenNiNode.obj | fnv360_0822_retail, vtable_prefix, high
 void* S00::DestroyIfFlagged(unsigned int flags)
 {
-    _FUN_00a72010();
+    BSFaceGenNiNode_Destructor();
     if (flags & 1)
         _delete(this, 0xF0);
     return this;
@@ -33,9 +33,10 @@ char* __cdecl _FUN_00a7d330(void const*);
 extern void const* const g_011f5f6c;
 // Appends the string returned by _FUN_00a7d330(g_011f5f6c) to the StrArr, growing it via SetSize when the size reaches the max.
 // @fnv 0x00a9b430
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPoint3InterpController::GetViewerStrings | NiPoint3InterpController.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkStrings
-void __stdcall FUN_00a9b430(StrArr* pStrArr)
+void __stdcall NiPoint3InterpController_GetViewerStrings(StrArr* pStrArr)
 {
     AppendEffectProperties(pStrArr);
     char* pkString = _FUN_00a7d330(g_011f5f6c);
@@ -47,14 +48,14 @@ void __stdcall FUN_00a9b430(StrArr* pStrArr)
     pStrArr->SetAt(uiIndex, pkString);
 }
 
-void __cdecl FUN_00a72080();
+void __cdecl MagicHitEffect_InitLoadGame_2();
 
 // @fnv 0x00a75c00
 // pdb: MagicShaderHitEffect::InitLoadGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __cdecl FUN_00a75c00()
+void __cdecl MagicShaderHitEffect_InitLoadGame_2()
 {
-    FUN_00a72080();
+    MagicHitEffect_InitLoadGame_2();
 }
 
 class CloningProcessA9B3;
@@ -90,14 +91,14 @@ class CloneA9B3 : public FUN_00a71f60
     }
 
     void FUN_00a71ec0(CloneA9B3* dest, CloningProcessA9B3& cloning);
-    CloneA9B3* FUN_00a9b3d0(CloningProcessA9B3& cloning);
+    CloneA9B3* NiAmbientLight_CreateClone(CloningProcessA9B3& cloning);
 };
 
 // Allocates a new CloneA9B3, calls FUN_00a71ec0 with the instance and cloning argument, then returns it.
 // @fnv 0x00a9b3d0
 // pdb: NiAmbientLight::CreateClone | NiAmbientLight.obj | fnv360_1110_retail, objrun, medium
 // pdb params: kCloning
-CloneA9B3* CloneA9B3::FUN_00a9b3d0(CloningProcessA9B3& cloning)
+CloneA9B3* CloneA9B3::NiAmbientLight_CreateClone(CloningProcessA9B3& cloning)
 {
     CloneA9B3* p = new CloneA9B3;
     FUN_00a71ec0(p, cloning);

@@ -1,13 +1,13 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent/convexagent/spheresphere/hkpspheresphereagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spheresphere/hkpspheresphereagent.cpp)
 
-extern "C" void __cdecl FUN_00d3f6a0(void* a, void* b, void* c, void* d);
+extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* a, void* b, void* c, void* d);
 
 // @fnv 0x00d3fcc0
 // pdb: hkpSphereSphereAgent::getPenetrations | hkpSphereSphereAgent.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 void __stdcall hkpSphereSphereAgent_getPenetrations(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    FUN_00d3f6a0(apArg1, apArg2, apArg3, apArg4);
+    hkpSphereSphereAgent_staticGetPenetrations(apArg1, apArg2, apArg3, apArg4);
 }
 
 struct S_00d3f660_Owner

@@ -21,7 +21,7 @@ void __cdecl _NiFreeAlias(void* p);
 // @fnv 0x00a968e0
 // pdb: NiParticlesData::ReplaceSubTextureOffsets | NiParticlesData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pkSubTextureOffsets, ucSubTextureOffsetCount
-void __fastcall FUN_00a968e0(char* this_ptr, int, void* param_2, unsigned char param_3)
+void __fastcall NiParticlesData_ReplaceSubTextureOffsets(char* this_ptr, int, void* param_2, unsigned char param_3)
 {
     if (param_3 >= 0x10)
     {
@@ -85,8 +85,8 @@ struct FUN_00a96600_data : NiGeometryData_SetConsistency_View
 };
 
 // @fnv 0x00a96600
-// Proposed name (inferred, medium confidence): NiParticlesData::CreateObject
-void* FUN_00a96600()
+// name: inferred, medium confidence: NiParticlesData::CreateObject
+void* NiParticlesData_CreateObject()
 {
     FUN_00a96600_data* p = (FUN_00a96600_data*)BSFadeNode::operator new(sizeof(FUN_00a96600_data));
     if (p)
@@ -111,17 +111,18 @@ void* FUN_00a96600()
 }
 
 void __cdecl _delete(void*, unsigned int);
-void __cdecl FUN_00a96800();
+void __cdecl NiParticlesData_Destructor();
 struct FUN_00a96a10_shell
 {
-    void* __thiscall FUN_00a96a10(unsigned int flags);
+    void* __thiscall NiParticlesData_ScalarDeletingDestructor(unsigned int flags);
 };
-// Calls FUN_00a96800, then deletes this with size 0x70 if flags has bit 0 set, and returns this.
+// Calls NiParticlesData_Destructor, then deletes this with size 0x70 if flags has bit 0 set, and returns this.
 // @fnv 0x00a96a10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticlesData::`scalar deleting destructor' | NiParticlesData.obj | fnv360_0822_retail, caller_sim, low
-void* __thiscall FUN_00a96a10_shell::FUN_00a96a10(unsigned int flags)
+void* __thiscall FUN_00a96a10_shell::NiParticlesData_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a96800();
+    NiParticlesData_Destructor();
     if (flags & 1)
         _delete(this, 0x70);
     return this;
@@ -139,12 +140,13 @@ class NiQuaternion
 };
 struct Candidate : NiParticlesData
 {
-    void FUN_00a964c0(unsigned short index);
+    void NiParticlesData_RemoveParticle(unsigned short index);
 };
 // Copies the last active particle's vertex, color, normal, radii, sizes, rotation and texture data into the given slot, then decrements m_usActive.
 // @fnv 0x00a964c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticlesData::RemoveParticle | NiParticlesData.obj | tesv_win, objopen_prop, low
-void Candidate::FUN_00a964c0(unsigned short index)
+void Candidate::NiParticlesData_RemoveParticle(unsigned short index)
 {
     unsigned short last = m_usActive - 1;
     if (index != last)
@@ -206,13 +208,13 @@ inline void* operator new[](unsigned int bytes, MemoryManager& manager)
 }
 struct ParticleViewData : NiParticlesData
 {
-    void FUN_00a966c0(int, int);
-    void FUN_00a96910(ParticleViewFrame*);
+    void NiParticlesData_QuickSortParticles(int, int);
+    void NiParticlesData_SortParticles(ParticleViewFrame*);
 };
 // @fnv 0x00a96910
 // pdb: NiParticlesData::SortParticles | NiParticlesData.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: apCamera
-void ParticleViewData::FUN_00a96910(ParticleViewFrame* pViewFrame)
+void ParticleViewData::NiParticlesData_SortParticles(ParticleViewFrame* pViewFrame)
 {
     if (!m_pusParticleIndices)
     {
@@ -229,11 +231,11 @@ void ParticleViewData::FUN_00a96910(ParticleViewFrame* pViewFrame)
             const NiPoint3& p = m_pkVertex[i];
             m_pfSortValues[i] = p.Dot(viewDirection);
         }
-        FUN_00a966c0(0, m_usActive - 1);
+        NiParticlesData_QuickSortParticles(0, m_usActive - 1);
     }
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int uiSize);
+void* __cdecl NiMemObject_OperatorNew(unsigned int uiSize);
 inline void* __cdecl operator new(unsigned int, void* pv) throw()
 {
     return pv;
@@ -256,7 +258,7 @@ struct Obj_a96
     int m_64;
     int m_68;
     unsigned char m_6c;
-    void FUN_00a67050(int i) throw();
+    void NiGeometryData_SetConsistency(int i) throw();
     Obj_a96() throw()
     {
         FUN_00a67c00(this);
@@ -271,7 +273,7 @@ struct Obj_a96
         m_68 = 0;
         m_6c = 0;
         m_40 = 0;
-        FUN_00a67050(0);
+        NiGeometryData_SetConsistency(0);
         m_3c = 0;
     }
 };
@@ -280,7 +282,7 @@ struct Obj_a96
 // @fnv 0x00a96660
 Obj_a96* __cdecl CreateObj_a96()
 {
-    Obj_a96* pkObj = new (FUN_00aa13e0(0x70)) Obj_a96;
+    Obj_a96* pkObj = new (NiMemObject_OperatorNew(0x70)) Obj_a96;
     pkObj->m_40 = 1;
     return pkObj;
 }
@@ -678,14 +680,14 @@ class NiParticlesDataViewer : public NiGeometryDataViewer
     void* m_pkSubTextureOffsets;
     unsigned char m_ucSubTextureOffsetCount;
 
-    void FUN_00a97420(NiViewerStringsArray* pkStrings);
+    void NiParticlesData_GetViewerStrings(NiViewerStringsArray* pkStrings);
 };
 
 // Appends the base geometry viewer strings plus the particle radii, sizes, rotations, texture indices and sub-texture offsets to pkStrings.
 // @fnv 0x00a97420
 // pdb: NiParticlesData::GetViewerStrings | NiParticlesData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void NiParticlesDataViewer::FUN_00a97420(NiViewerStringsArray* pkStrings)
+void NiParticlesDataViewer::NiParticlesData_GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     NiGeometryDataViewer::GetViewerStrings(pkStrings);
 
@@ -723,13 +725,14 @@ class RenderOrderSorter
     int unk40;
     unsigned short* m_pusParticleIndices;
     float* m_pfSortValues;
-    void FUN_00a966c0(int left, int right);
+    void NiParticlesData_QuickSortParticles(int left, int right);
 };
 // Partitions m_pusParticleIndices between left and right around a pivot value from m_pfSortValues, then recurses on both sub-ranges.
 // @fnv 0x00a966c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticlesData::QuickSortParticles | NiParticlesData.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: aiLeft, aiRight
-void RenderOrderSorter::FUN_00a966c0(int left, int right)
+void RenderOrderSorter::NiParticlesData_QuickSortParticles(int left, int right)
 {
     int iLeft = left;
     int iRight = right;
@@ -757,9 +760,9 @@ void RenderOrderSorter::FUN_00a966c0(int left, int right)
     left = iLeft;
     right = iRight;
     if (left < pivot)
-        FUN_00a966c0(left, pivot - 1);
+        NiParticlesData_QuickSortParticles(left, pivot - 1);
     if (right > pivot)
-        FUN_00a966c0(pivot + 1, right);
+        NiParticlesData_QuickSortParticles(pivot + 1, right);
 }
 
 struct BinStream
@@ -936,7 +939,7 @@ struct A67EA0_shell
 struct AllocSvc
 {
     void* __thiscall FUN_00aa3e40(unsigned int n);
-    void __thiscall FUN_00aa4060(void* p);
+    void __thiscall MemoryManager_Deallocate(void* p);
 };
 extern AllocSvc DAT_011f6238;
 struct ArrNew
@@ -952,7 +955,7 @@ struct Rot16 : ArrNew
     float qy;
     float qz;
     float qw;
-    void __thiscall FUN_00a69800(StreamIn* stream);
+    void __thiscall NiColorA_LoadBinary(StreamIn* stream);
 };
 extern float DAT_011a9ea4;
 extern float DAT_011a9ea8;
@@ -1000,21 +1003,22 @@ class ParticlesLoadView : public NiGeometryData
     Rot16* m_pkSubTextureOffsets;
     unsigned char m_ucSubTextureOffsetCount;
     unsigned char unk6d, unk6e, unk6f;
-    void __thiscall FUN_00a96cf0(StreamIn* stream);
+    void __thiscall NiParticlesData_LoadBinary(StreamIn* stream);
 };
 
 // Reads particle-related values and flags from the stream, allocates arrays, and fills several arrays with defaults depending on version.
 // @f3 0x0085ac70
+// name: medium confidence, the symbol link and a separate reading agree
 void __cdecl FUN_00c00610(void* p, int val, unsigned int n);
 
 struct AllocStandIn
 {
-    void* __thiscall FUN_0086b930(unsigned int n);
-    void __thiscall FUN_0086ba60(void* p);
+    void* __thiscall MemoryManager_Allocate(unsigned int n);
+    void __thiscall MemoryManager_Deallocate(void* p);
 };
 struct RotStandIn
 {
-    void __thiscall FUN_0083faa0(StreamIn* s);
+    void __thiscall NiColorA_LoadBinary(StreamIn* s);
 };
 struct AxisStandIn
 {
@@ -1031,7 +1035,7 @@ struct NewRot16Stand
     float qw;
     static void* operator new[](unsigned int n)
     {
-        return ((AllocStandIn*)&DAT_011f6238)->FUN_0086b930(n);
+        return ((AllocStandIn*)&DAT_011f6238)->MemoryManager_Allocate(n);
     }
 };
 struct NewAxis12Stand
@@ -1042,12 +1046,12 @@ struct NewAxis12Stand
     float az;
     static void* operator new[](unsigned int n)
     {
-        return ((AllocStandIn*)&DAT_011f6238)->FUN_0086b930(n);
+        return ((AllocStandIn*)&DAT_011f6238)->MemoryManager_Allocate(n);
     }
 };
 // pdb: NiParticlesData::LoadBinary | NiParticlesData.obj | fnv360_0822_retail, uconst, low
 // pdb params: kStream
-void __thiscall ParticlesLoadView::FUN_00a96cf0(StreamIn* stream)
+void __thiscall ParticlesLoadView::NiParticlesData_LoadBinary(StreamIn* stream)
 {
     union ReadValue
     {
@@ -1135,7 +1139,7 @@ void __thiscall ParticlesLoadView::FUN_00a96cf0(StreamIn* stream)
         {
             for (unsigned int i = 0; i < m_usVertices; i++)
             {
-                ((RotStandIn*)&m_pkRotations[i])->FUN_0083faa0(stream);
+                ((RotStandIn*)&m_pkRotations[i])->NiColorA_LoadBinary(stream);
             }
         }
         else
@@ -1158,7 +1162,7 @@ void __thiscall ParticlesLoadView::FUN_00a96cf0(StreamIn* stream)
             {
                 for (unsigned short i = 0; i < m_usVertices; i++)
                 {
-                    ((RotStandIn*)&m_pkRotations[i])->FUN_0083faa0(stream);
+                    ((RotStandIn*)&m_pkRotations[i])->NiColorA_LoadBinary(stream);
                 }
             }
             if (stream->verD8 <= 0xa000100)
@@ -1172,7 +1176,7 @@ void __thiscall ParticlesLoadView::FUN_00a96cf0(StreamIn* stream)
                     }
                     pRttiChain = pRttiChain->base;
                 }
-                ((AllocStandIn*)&DAT_011f6238)->FUN_0086ba60(m_pkRotations);
+                ((AllocStandIn*)&DAT_011f6238)->MemoryManager_Deallocate(m_pkRotations);
                 m_pkRotations = 0;
             keepRot:;
             }
@@ -1229,7 +1233,7 @@ void __thiscall ParticlesLoadView::FUN_00a96cf0(StreamIn* stream)
             m_pkSubTextureOffsets = (Rot16*)FUN_00aa1070((unsigned int)m_ucSubTextureOffsetCount * 16);
             for (unsigned short i = 0; i < m_ucSubTextureOffsetCount; i++)
             {
-                ((RotStandIn*)&m_pkSubTextureOffsets[i])->FUN_0083faa0(stream);
+                ((RotStandIn*)&m_pkSubTextureOffsets[i])->NiColorA_LoadBinary(stream);
             }
         }
     }

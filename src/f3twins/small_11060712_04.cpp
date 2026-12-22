@@ -5,8 +5,8 @@
 struct F004a8730 { virtual void v0(); };
 struct T1004a8730 : F004a8730 { };
 struct T2004a8730 : F004a8730 { };
-struct I10004a8730 { int d; void FUN_005187a0(void*); };
-struct I64004a8730 { int d; void FUN_005ade00(void*); };
+struct I10004a8730 { int d; void Script_InitItem(void*); };
+struct I64004a8730 { int d; void TESCondition_InitItem(void*); };
 struct E004a8730 { char pad[0x10]; I10004a8730 f10; char pad14[0x50]; I64004a8730 f64; char pad68[4]; T1004a8730* f6c; T2004a8730* f70; };
 struct N004a8730 { E004a8730* item; N004a8730* next; bool IsEmpty() const { return !next && !item; } };
 struct TLS004a8730 { int warnings; };
@@ -18,14 +18,14 @@ void __cdecl TESForm_AddCompileIndex(unsigned*, void*);
 F004a8730* __cdecl TESForm_GetFormByNumericID(unsigned);
 void __cdecl FUN_00887da0(const char*, ...);
 extern const char DAT_00dc54e8[]; extern const char DAT_00dc5488[]; extern const char DAT_00dc5430[]; extern const char DAT_00dc5398[]; extern const char DAT_00dc5300[];
-struct C004a8730 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual const char* v76(); int f04; unsigned flags; int f0c; char pad10[0x7c]; N004a8730 list; T1004a8730* f94; int Id() const { return f0c; } bool Flag3() const { return (flags >> 3) & 1; } void FUN_004b3430(); void* TESForm_GetFile(int); void TESForm_SetInitialized(int); void FUN_004a8730(); };
+struct C004a8730 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual const char* v76(); int f04; unsigned flags; int f0c; char pad10[0x7c]; N004a8730 list; T1004a8730* f94; int Id() const { return f0c; } bool Flag3() const { return (flags >> 3) & 1; } void TESObjectACTI_InitItem(); void* TESForm_GetFile(int); void TESForm_SetInitialized(int); void BGSTerminal_InitItem(); };
 
 // pdb: BGSTerminal::InitItem | BGSTerminal.obj | fnv360_0822_retail, vtable, medium
-void C004a8730::FUN_004a8730()
+void C004a8730::BGSTerminal_InitItem()
 {
     if (Flag3())
         return;
-    FUN_004b3430();
+    TESObjectACTI_InitItem();
     unsigned id = (unsigned)f94;
     if (id) {
         TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
@@ -56,7 +56,7 @@ void C004a8730::FUN_004a8730()
             if (DAT_0116d6bc < 0)
                 DAT_0116d6bc = 0;
             DAT_0117c29c.warnings = 0;
-            e->f10.FUN_005187a0(this);
+            e->f10.Script_InitItem(this);
             InterlockedDecrement(&DAT_0116d6bc);
             if (DAT_0116d6bc < 0)
                 DAT_0116d6bc = 0;
@@ -69,7 +69,7 @@ void C004a8730::FUN_004a8730()
             if (DAT_0116d6bc < 0)
                 DAT_0116d6bc = 0;
             DAT_0117c29c.warnings = 0;
-            e->f64.FUN_005ade00(this);
+            e->f64.TESCondition_InitItem(this);
             InterlockedDecrement(&DAT_0116d6bc);
             if (DAT_0116d6bc < 0)
                 DAT_0116d6bc = 0;

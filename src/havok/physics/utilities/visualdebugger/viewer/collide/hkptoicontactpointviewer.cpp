@@ -4,7 +4,7 @@
 extern int currentState;
 // @fnv 0x00d68260
 // pdb: NiD3DShaderProgramFactory::GetInstance | NiD3DShaderProgramFactory.obj | fnv360_0822_retail, call_gap, medium
-int __cdecl FUN_00d68260() {
+int __cdecl NiD3DShaderProgramFactory_GetInstance() {
     return currentState;
 }
 
@@ -13,16 +13,16 @@ struct Allocator {
     virtual void* allocate(int size);
 };
 struct Global { int unk00; int unk04; int unk08; int unk0c; Allocator* allocator; };
-struct Built { int field00; short field04; int field08; int __thiscall FUN_00d682d0(int); };
+struct Built { int field00; short field04; int field08; int __thiscall hkpToiContactPointViewer_Constructor(int); };
 extern "C" Global* __cdecl FUN_00c85750();
-// Allocates a 0x2c-byte Built via the global allocator, sets its field04 to 0x2c, calls FUN_00d682d0(arg), and returns result+8 or 0.
+// Allocates a 0x2c-byte Built via the global allocator, sets its field04 to 0x2c, calls hkpToiContactPointViewer_Constructor(arg), and returns result+8 or 0.
 // @fnv 0x00d686b0
-int __cdecl FUN_00d686b0(int arg)
+int __cdecl hkpConvexRadiusViewer_create(int arg)
 {
     Global* global = FUN_00c85750();
     Built* pBuilt = (Built*)global->allocator->allocate(0x2c);
     pBuilt->field04 = 0x2c;
-    int result = pBuilt->FUN_00d682d0(arg);
+    int result = pBuilt->hkpToiContactPointViewer_Constructor(arg);
     if (result) return result + 8;
     return 0;
 }
@@ -109,14 +109,14 @@ struct FUN_00d682d0_cls {
     int unk24;
     void* m_vtbl28;
 
-    void* FUN_00d682d0(int a1);
+    void* hkpToiContactPointViewer_Constructor(int a1);
 };
 
 // Calls FUN_00ddccb0 with a1, then stores five DAT_ pointers into this at offsets 0x28, 0x00, 0x08, 0x20 and 0x28, and returns this.
 // @fnv 0x00d682d0
 // pdb: hkpToiContactPointViewer::hkpToiContactPointViewer | hkpToiContactPointViewer.obj | fnv360_0822_retail, objrun, high
 // pdb params: contexts
-void* FUN_00d682d0_cls::FUN_00d682d0(int aiArg)
+void* FUN_00d682d0_cls::hkpToiContactPointViewer_Constructor(int aiArg)
 {
     FUN_00ddccb0(aiArg);
     *(void* volatile*)((char*)this + 0x28) = (void*)&DAT_0104dd7c;
@@ -150,13 +150,13 @@ public:
     int unk10; int unk14;
     Sub m_sub;          // +0x18
     ItemList* m_kNode;   // +0x1c
-    void FUN_00d68310();
+    void hkpContactPointViewer_init();
 };
 
 // Iterates the item list and calls m_sub.v1 on each item until the list ends or the count is reached.
 // @fnv 0x00d68310
 // pdb: hkpContactPointViewer::init | hkpContactPointViewer.obj | fnv360_0822_retail, vtable, medium
-void FUN_00d68310_cls::FUN_00d68310() {
+void FUN_00d68310_cls::hkpContactPointViewer_init() {
     int i = 0;
     while (m_kNode != 0) {
         if (i >= m_kNode->count) break;
@@ -242,12 +242,12 @@ public:
     ListBlob_t* m_pEntries;
     Part2_t m_pTail;
 
-    void FUN_00d68350();
+    void hkpToiContactPointViewer_Destructor();
 };
 
 // @fnv 0x00d68350
 // pdb: hkpToiContactPointViewer::~hkpToiContactPointViewer | hkpToiContactPointViewer.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00d68350_cls::FUN_00d68350()
+void FUN_00d68350_cls::hkpToiContactPointViewer_Destructor()
 {
     int i = 0;
     this->Part0_t::~Part0_t();
@@ -280,7 +280,7 @@ extern const char str_010d1ea0[];
 // pdb: hkpConvexRadiusViewer::registerViewer | hkpConvexRadiusViewer.obj | fnv360_0822_retail, ustr, medium
 void DispatchStateHandler()
 {
-    g_stateResult = g_stateTarget->Dispatch(str_010d1ea0, FUN_00d686b0);
+    g_stateResult = g_stateTarget->Dispatch(str_010d1ea0, hkpConvexRadiusViewer_create);
 }
 
 struct FUN_00d68270_Base0 {
@@ -296,7 +296,7 @@ struct FUN_00d68270_Base0 {
 struct FUN_00d68270_Base1 {
     int unk00;
     int unk04;
-    void FUN_00d68270(struct FUN_00d68270_Arg* arg);
+    void hkpConstraintViewer_worldAddedCallback(struct FUN_00d68270_Arg* arg);
 };
 struct FUN_00d68270_Base2 {
     int unk00;
@@ -310,7 +310,7 @@ struct FUN_00d68270_Arg {
 // @fnv 0x00d68270
 // pdb: hkpConstraintViewer::worldAddedCallback | hkpConstraintViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void FUN_00d68270_Base1::FUN_00d68270(FUN_00d68270_Arg* arg)
+void FUN_00d68270_Base1::hkpConstraintViewer_worldAddedCallback(FUN_00d68270_Arg* arg)
 {
     arg->FUN_00c93a20(reinterpret_cast<FUN_00d68270_Derived*>(reinterpret_cast<char*>(this) - sizeof(FUN_00d68270_Base0)));
 }

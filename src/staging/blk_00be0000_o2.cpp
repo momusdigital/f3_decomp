@@ -103,23 +103,24 @@ struct FUN_00be08f0 : PassBase
 FUN_00be08f0::FUN_00be08f0(void* owner) : PassBase(owner, 2), unk2c(0)
 {}
 
-void __cdecl FUN_00aa1460(void* object, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* object, unsigned int size);
 
 struct FNVNiD3DPassStandIn
 {
     void __thiscall FUN_00be0f10();
-    void* __thiscall FUN_00be2290(unsigned int flags);
+    void* __thiscall MagicShaderHitEffect_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00be0f10, then if bit 0 of flags is set calls FUN_00aa1460 on this with size 0x6c, and returns this.
+// Calls FUN_00be0f10, then if bit 0 of flags is set calls NiMemObject_OperatorDelete on this with size 0x6c, and returns this.
 // @fnv 0x00be2290
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: MagicShaderHitEffect::`scalar deleting destructor' | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BSParticleShaderGeometryEmitter::~BSParticleShaderGeometryEmitter)
-void* __thiscall FNVNiD3DPassStandIn::FUN_00be2290(unsigned int flags)
+void* __thiscall FNVNiD3DPassStandIn::MagicShaderHitEffect_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00be0f10();
 
     if (flags & 1)
-        FUN_00aa1460(this, 0x6c);
+        NiMemObject_OperatorDelete(this, 0x6c);
 
     return this;
 }
@@ -234,7 +235,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
@@ -251,14 +252,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -539,7 +540,7 @@ struct ShaderPassEntry
     {
         return unk18;
     }
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int index, StageReturn* stage);
     void IncRefCount()
     {
@@ -548,7 +549,7 @@ struct ShaderPassEntry
     void DecRefCount()
     {
         if (--unk64 == 0)
-            FUN_00e80190();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 void __cdecl ConfigureBeamStage(StageReturn*, unsigned int, unsigned int, unsigned int, unsigned int);

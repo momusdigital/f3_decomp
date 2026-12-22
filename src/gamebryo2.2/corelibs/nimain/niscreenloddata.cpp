@@ -51,7 +51,7 @@ void _NiFreeAlias(void*);
 void _delete(void*, unsigned int);
 struct Holder
 {
-    void FUN_00aa09c0();
+    void NiLODData_Destructor();
 };
 struct Fake
 {
@@ -60,14 +60,14 @@ struct Fake
     float* prop;
     void* Destroy(unsigned int);
 };
-// Sets the vtable, frees prop, calls FUN_00aa09c0, and if f has bit 0 set deletes this with size 0x30, returning this.
+// Sets the vtable, frees prop, calls NiLODData_Destructor, and if f has bit 0 set deletes this with size 0x30, returning this.
 // @fnv 0x00a95d20
 // pdb: NiScreenLODData::`scalar deleting destructor' | NiScreenLODData.obj | fnv360_0822_retail, objrun, medium
 void* Fake::Destroy(unsigned int auiFlags)
 {
     vtable = (void*)&DAT_010a051c;
     _NiFreeAlias(prop);
-    ((Holder*)this)->FUN_00aa09c0();
+    ((Holder*)this)->NiLODData_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x30);
     return this;
@@ -438,7 +438,7 @@ class A960A0Data : public A960A0Object
     unsigned int m_uiCount;
     int* m_piIndices;
 
-    void FUN_00a960a0(A960A0Stream& kStream);
+    void NiScreenLODData_SaveBinary(A960A0Stream& kStream);
 };
 
 // SaveBinary
@@ -446,7 +446,7 @@ class A960A0Data : public A960A0Object
 // @fnv 0x00a960a0
 // pdb: NiScreenLODData::SaveBinary | NiScreenLODData.obj | fnv360_0721_beta, objrun, medium
 // pdb params: kStream
-void A960A0Data::FUN_00a960a0(A960A0Stream& kStream)
+void A960A0Data::NiScreenLODData_SaveBinary(A960A0Stream& kStream)
 {
     A960A0Object::SaveBinary(kStream);
     m_kBoundA.SaveBinary(kStream);
@@ -462,7 +462,7 @@ struct ShapeSub
     float unk04;
     float unk08;
     float unk0C;
-    bool FUN_00a926b0(ShapeSub* other);
+    bool NiColorA_OperatorNotEquals(ShapeSub* other);
 };
 
 struct FUN_00a96130_cls
@@ -482,11 +482,11 @@ struct FUN_00a96130_cls
 // pdb params: pkObject
 bool FUN_00a96130_cls::Equals(FUN_00a96130_cls* other)
 {
-    if (m_08.FUN_00a926b0(&other->m_08))
+    if (m_08.NiColorA_OperatorNotEquals(&other->m_08))
     {
         return false;
     }
-    if (m_18.FUN_00a926b0(&other->m_18))
+    if (m_18.NiColorA_OperatorNotEquals(&other->m_18))
     {
         return false;
     }
@@ -819,7 +819,7 @@ struct BoundLoader
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00a69ac0(StreamOwner* owner);
+    void NiSphere_LoadBinary(StreamOwner* owner);
 };
 template <class T> inline void ReadValue(A960A0BinaryStream& in, T* value)
 {
@@ -834,7 +834,7 @@ struct FUN_00a961d0_cls
     BoundLoader m_18;
     unsigned int m_uiItemCount;
     unsigned int* m_iSlotIds;
-    void FUN_00a88a40(StreamOwner* owner);
+    void BSMultiBoundShape_LoadBinary(StreamOwner* owner);
     void SetProportionCount(unsigned int size);
     void LoadFromStream(StreamOwner* owner);
 };
@@ -843,9 +843,9 @@ struct FUN_00a961d0_cls
 // pdb params: kStream
 void FUN_00a961d0_cls::LoadFromStream(StreamOwner* owner)
 {
-    FUN_00a88a40(owner);
-    m_08.FUN_00a69ac0(owner);
-    m_18.FUN_00a69ac0(owner);
+    BSMultiBoundShape_LoadBinary(owner);
+    m_08.NiSphere_LoadBinary(owner);
+    m_18.NiSphere_LoadBinary(owner);
     unsigned int numberOfValues;
     ReadValue(*owner->binary, &numberOfValues);
     SetProportionCount(numberOfValues);
@@ -863,8 +863,8 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiSize);
-    void FUN_0096ae90(unsigned int uiIndex, char* const& element);
+    void NiTArray_SetSize(unsigned int uiSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char* const& element);
     void SetAt(unsigned int uiIndex, char* const& element)
     {
         if (uiIndex >= m_usSize)
@@ -891,7 +891,7 @@ struct StrArray
     unsigned int SetAtGrow(unsigned int uiIndex, char* element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
         SetAt(uiIndex, element);
         return uiIndex;
     }
@@ -903,16 +903,16 @@ struct StrArray
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
 };
 struct BoundStr
 {
-    char* FUN_00a7fb20(const char* name);
+    char* NiBound_GetViewerString(const char* name);
 };
-char* FUN_00a7d330(const char* p);
+char* NiGetViewerString_2(const char* p);
 void* FUN_00aa1070(unsigned int size);
 int FUN_00a305b0(char* buf, unsigned int size, const char* fmt, ...);
 struct Obj96270
@@ -929,17 +929,17 @@ struct Obj96270
     int unk24;
     unsigned int m_28;
     float* m_2c;
-    void FUN_00a96270(StrArray* pkStrings);
+    void NiScreenLODData_GetViewerStrings(StrArray* pkStrings);
 };
 // Adds the global string, Bound and World Bound strings, and one formatted proportion string per m_28 entry into pkStrings.
 // @f3 0x008616f0
 // pdb: NiScreenLODData::GetViewerStrings | NiScreenLODData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void Obj96270::FUN_00a96270(StrArray* pkStrings)
+void Obj96270::NiScreenLODData_GetViewerStrings(StrArray* pkStrings)
 {
-    pkStrings->AddCall(FUN_00a7d330(*(const char**)&g_011f5ee8));
-    pkStrings->AddCall(m_08.FUN_00a7fb20("Bound"));
-    pkStrings->AddCall(m_18.FUN_00a7fb20("World Bound"));
+    pkStrings->AddCall(NiGetViewerString_2(*(const char**)&g_011f5ee8));
+    pkStrings->AddCall(m_08.NiBound_GetViewerString("Bound"));
+    pkStrings->AddCall(m_18.NiBound_GetViewerString("World Bound"));
     for (unsigned int i = 0; i < m_28; i++)
     {
         char* pBuffer = (char*)FUN_00aa1070(0x80);
@@ -1041,13 +1041,13 @@ struct WorkerScreen
     float radius;
     unsigned int count;
     float* thresholds;
-    unsigned int FUN_00a95de0(WorkerCamera*, int);
+    unsigned int NiScreenLODData_GetLODLevel(WorkerCamera*, int);
 };
 // Computes a camera-scaled extent from the radius and returns the first threshold value less than or equal to it.
 // @fnv 0x00a95de0
 // pdb: NiScreenLODData::GetLODLevel | NiScreenLODData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkCamera, pkLOD
-unsigned int WorkerScreen::FUN_00a95de0(WorkerCamera* camera, int unused)
+unsigned int WorkerScreen::NiScreenLODData_GetLODLevel(WorkerCamera* camera, int unused)
 {
     WorkerPoint delta = position - camera->position;
     float squared = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;

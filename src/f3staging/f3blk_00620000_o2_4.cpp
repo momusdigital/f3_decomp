@@ -9,7 +9,7 @@
 // @f3 0x0063ade0
 namespace f3m_0063ade0 {
 namespace n63ade0 {
-void __cdecl FUN_0063a400();
+void __cdecl ContainerMenu_Close();
 struct Menu75d250Pane
 {
     virtual void vf00();
@@ -27,7 +27,7 @@ struct Menu75d250Pane
     int unk2C;
     unsigned FUN_00629ee0();
     void FUN_00632250();
-    void FUN_00633140(int abActive);
+    void ListBox_RestoreListState(int abActive);
 };
 
 struct Menu75d250
@@ -72,19 +72,19 @@ struct Menu75d250
     Menu75d250Pane m_fMinimumU;
     Menu75d250Pane m_fMaximumU;
     Menu75d250Pane* m_pActive;
-    bool FUN_0063ade0(int aiAction, int aiUnused);
+    bool ContainerMenu_DoGamepad(int aiAction, int aiUnused);
 };
 
-bool __cdecl FUN_0061c490(int aiID);
+bool __cdecl Interface_IsTopMenuID(int aiID);
 
 // Handles menu actions 13/14 by switching between the two panes and actions 3/4 by resetting the active pane and setting state, returning whether handled.
 // @fnv 0x0075d250
 // pdb: ContainerMenu::DoGamepad | ContainerMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool Menu75d250::FUN_0063ade0(int aiAction, int aiUnused)
+bool Menu75d250::ContainerMenu_DoGamepad(int aiAction, int aiUnused)
 {
     bool bHandled = false;
-    if (FUN_0061c490(0x3f0))
+    if (Interface_IsTopMenuID(0x3f0))
     {
         switch (aiAction)
         {
@@ -93,7 +93,7 @@ bool Menu75d250::FUN_0063ade0(int aiAction, int aiUnused)
             {
                 m_fMaximumU.FUN_00632250();
                 Notify(0x10, 0);
-                m_fMinimumU.FUN_00633140(1);
+                m_fMinimumU.ListBox_RestoreListState(1);
                 bHandled = true;
             }
             break;
@@ -102,12 +102,12 @@ bool Menu75d250::FUN_0063ade0(int aiAction, int aiUnused)
             {
                 m_fMinimumU.FUN_00632250();
                 Notify(0x11, 0);
-                m_fMaximumU.FUN_00633140(1);
+                m_fMaximumU.ListBox_RestoreListState(1);
                 bHandled = true;
             }
             break;
         case 10:
-            FUN_0063a400();
+            ContainerMenu_Close();
             bHandled=true;
             break;
         case 3:
@@ -118,13 +118,13 @@ bool Menu75d250::FUN_0063ade0(int aiAction, int aiUnused)
                 {
                     m_fMinimumU.FUN_00632250();
                     SetState(aiAction == 4 ? 0 : 2, 0);
-                    m_fMinimumU.FUN_00633140(0);
+                    m_fMinimumU.ListBox_RestoreListState(0);
                 }
                 else
                 {
                     m_fMaximumU.FUN_00632250();
                     SetState(aiAction == 4 ? 5 : 7, 0);
-                    m_fMaximumU.FUN_00633140(0);
+                    m_fMaximumU.ListBox_RestoreListState(0);
                 }
                 bHandled = true;
             }
@@ -142,8 +142,8 @@ namespace f3m_00637340 {
 namespace Task1941 {
 struct NavigationTile
 {
-    float FUN_00becf40(int trait);
-    bool FUN_00becf80(int trait);
+    float Tile_GetFloat(int trait);
+    bool Tile_IsTrue(int trait);
 };
 struct NavigationItem
 {
@@ -172,15 +172,15 @@ struct NavigationList : NavigationBase, NavigationNode
     NavigationTile* scrollbar;
     const char* templateName;
     unsigned short count;
-    bool FUN_00637240();
-    NavigationTile* FUN_00637340(unsigned int action);
+    bool ListBox_IsEnabled_7();
+    NavigationTile* ListBox_GetHighlightTarget_7(unsigned int action);
 };
-float __cdecl FUN_0047ca30(float value, float step);
-int FUN_00bea9e0(const char*);int FUN_00becd70(const char*,int);
+float __cdecl BSRoundToNearest(float value, float step);
+int FUN_00bea9e0(const char*);int Tile_AddUserTrait(const char*,int);
 // @fnv 0x007214b0
 // pdb: ListBox<TERMINAL_MENU_ITEM *>::GetHighlightTarget | ComputersMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-NavigationTile* NavigationList::FUN_00637340(unsigned int action)
+NavigationTile* NavigationList::ListBox_GetHighlightTarget_7(unsigned int action)
 {
     NavigationTile* result = 0;
     int delta = 0;
@@ -194,18 +194,18 @@ NavigationTile* NavigationList::FUN_00637340(unsigned int action)
         break;
     case 15:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          (float)((double)-container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0(DAT_00e03f9c))), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          (float)((double)-container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0(DAT_00e03f9c))), 1.0f)
                     : 0;
         break;
     case 16:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          (float)((double)container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0(DAT_00e03f9c))), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          (float)((double)container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0(DAT_00e03f9c))), 1.0f)
                     : 0;
         break;
     }
-    if (FUN_00637240() && delta && count)
+    if (ListBox_IsEnabled_7() && delta && count)
     {
         int last = count - 1;
         int current;
@@ -213,7 +213,7 @@ NavigationTile* NavigationList::FUN_00637340(unsigned int action)
         NavigationNode* node;
         if (selected)
         {
-            index = (int)selected->FUN_00becf40(0xfac);
+            index = (int)selected->Tile_GetFloat(0xfac);
             if ((current = index + delta) < 0)
                 current = 0;
             else if (current > last)
@@ -230,16 +230,16 @@ NavigationTile* NavigationList::FUN_00637340(unsigned int action)
         {
             for (node = this; !result && node && *node->FUN_006815c0(); node = node->FUN_00726070())
             {
-                if ((*node->FUN_006815c0())->tile->FUN_00becf40(0xfac) == current)
+                if ((*node->FUN_006815c0())->tile->Tile_GetFloat(0xfac) == current)
                     result = (*node->FUN_006815c0())->tile;
             }
-            if (result && !result->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1)))
+            if (result && !result->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1)))
             {
                 result = 0;
                 if (delta > 0 && ++current > last)
                 {
                     current = last - 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1))) && current >= 0)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1))) && current >= 0)
                     {
                         result = GetAt(current--, false);
                     }
@@ -248,7 +248,7 @@ NavigationTile* NavigationList::FUN_00637340(unsigned int action)
                 else if (delta < 0 && --current < 0)
                 {
                     current = 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70(DAT_00e04758, -1))) && current <= last)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait(DAT_00e04758, -1))) && current <= last)
                     {
                         result = GetAt(current++, false);
                     }

@@ -794,7 +794,7 @@ extern PoolFree_t DAT_011f6238;
 extern int DAT_012680f8;
 extern int DAT_012686d0;
 extern int DAT_012682e4;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct OwnerBase
 {
     OwnerBase();
@@ -805,7 +805,7 @@ struct OwnerBase
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct ChainA_cls : public OwnerBase
@@ -1264,14 +1264,14 @@ template <class T> inline void BCA9D50SaveBinary(BCA9D50Stream& kStream, const T
 {
     BCA9D50BinaryStreamSave(*kStream.m_pBackingStream, &value);
 }
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct SpawnedObject20_b9537
 {
     char m00[0x14];
     SpawnedObject20_b9537();
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 unsigned int __cdecl PackBytesBigEndian(unsigned char a, unsigned char b, unsigned char c, unsigned char d);
@@ -1354,7 +1354,7 @@ struct S_00cb9770_Foo
     int unk4c;
     float unk50;
 
-    void __thiscall FUN_00cb9290();
+    void __thiscall bhkForceController_ApplyForce();
     bool GetActive()
     {
         return ((this->unk08 >> 3) & 1) != 0;
@@ -2216,9 +2216,9 @@ struct StrArr
         m_pBase[index] = value;
     }
 };
-char* __cdecl FUN_00a7d330(char*);
-char* __cdecl FUN_00a7d510(const char*, unsigned int);
-char* __cdecl FUN_00a7d4d0(const char*, int);
+char* __cdecl NiGetViewerString_2(char*);
+char* __cdecl NiGetViewerString_9(const char*, unsigned int);
+char* __cdecl NiGetViewerString_8(const char*, int);
 struct DiagnosticShape : S_00ca6810_Class
 {
     void FUN_00cd2fd0(StrArr* output);
@@ -2399,7 +2399,7 @@ class BCBEA40StringArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 };
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 // Registers a batch of classes with the registry while it is temporarily locked.
 class CBFC10Bool
 {
@@ -2418,20 +2418,20 @@ struct SArr046
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int size);
-    void FUN_0096ae90(unsigned int index, char*& value);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, char*& value);
     void AppendReference(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_0096ad30(index + m_usGrowBy);
-        FUN_0096ae90(index, value);
+            NiTArray_SetSize(index + m_usGrowBy);
+        NiTArray_SetAt_4(index, value);
     }
     __forceinline void Append(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_0096ad30(index + m_usGrowBy);
+            NiTArray_SetSize(index + m_usGrowBy);
         if (index >= m_usSize)
         {
             m_usSize = (unsigned short)(index + 1);
@@ -2451,9 +2451,9 @@ struct SArr046
     }
 };
 extern int DAT_012682dc;
-char* __cdecl FUN_00a7d330(char* a);
-char* __cdecl FUN_00a7d510(const char* s, unsigned int n);
-char* __cdecl FUN_00a7d4d0(const char* s, int n);
+char* __cdecl NiGetViewerString_2(char* a);
+char* __cdecl NiGetViewerString_9(const char* s, unsigned int n);
+char* __cdecl NiGetViewerString_8(const char* s, int n);
 typedef int(__cdecl* FUN_00cb9d80_read_fn)(void* stream, void* data, unsigned int size, void* result, int flag);
 struct StandInBinaryStream
 {
@@ -2918,8 +2918,8 @@ struct RNG_cabbd0
 };
 unsigned int __cdecl FUN_00cabbd0(RNG_cabbd0* rng);
 struct CpuOpaque;
-extern "C" void __cdecl FUN_00aa1460(void* self, int size);
-struct FUN_00d2acf0
+extern "C" void __cdecl NiMemObject_OperatorDelete(void* self, int size);
+struct InitHkClass_hkLinkedCollidable_2
 {
     void* vtable;
     unsigned short memorySizeAndFlags;
@@ -2931,22 +2931,22 @@ struct FUN_00d2acf0
     unsigned int unk48, unk4C, unk50, unk54;
     unsigned int unk58, unk5C;
 
-    FUN_00d2acf0(void* source, void* start, void* end, float nearValue, float farValue, int flags);
+    InitHkClass_hkLinkedCollidable_2(void* source, void* start, void* end, float nearValue, float farValue, int flags);
     void FUN_00c905b0();
 
     static void* operator new(unsigned int bytes)
     {
         FNVTaskMemoryRouter* router = FUN_00c85750();
-        FUN_00d2acf0* object = (FUN_00d2acf0*)((CAC300Allocator*)router->allocator)->Alloc(bytes);
+        InitHkClass_hkLinkedCollidable_2* object = (InitHkClass_hkLinkedCollidable_2*)((CAC300Allocator*)router->allocator)->Alloc(bytes);
         object->memorySizeAndFlags = (unsigned short)bytes;
         return object;
     }
     static void operator delete(void* object);
 };
-char* __cdecl FUN_00a7d330(GlobalObjectO2_00a7b610* p);
+char* __cdecl NiGetViewerString_2(GlobalObjectO2_00a7b610* p);
 struct CpuOpaque;
 class GlobalObjectO2_00a7b610;
-void __cdecl FUN_00aa1460(void* p, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int size);
 struct HeapAllocator
 {
     void* Allocate(unsigned int size);
@@ -3250,7 +3250,7 @@ extern int DAT_010c81ac;
 extern int DAT_01268188;
 extern int DAT_0126830c;
 extern __declspec(thread) int tls_memContext;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 void __cdecl _delete(void* p, int size);
 struct ScopedMemContext_ca9e60
 {
@@ -3414,7 +3414,7 @@ struct S00cb84f0_Obj : FUN_00c87c30
     int unk0c;
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     S00cb84f0_Obj()
     {
@@ -3450,7 +3450,7 @@ struct ArrayCBAF90
     unsigned int m_uiSize;
     unsigned int m_uiAllocated;
 };
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct FUN_00cbaf20_class
 {
     int unk00;
@@ -3463,7 +3463,7 @@ struct FUN_00cbaf20_class
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     FUN_00cbaf20_class();
     void AssignFixedString(const NiFixedString& name);
@@ -3743,27 +3743,27 @@ struct OwnerGuard_cls
     }
 };
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
-// Adjustor thunk for FUN_00cabf40: sub ecx,0xc; jmp FUN_00cac120.
+// Adjustor thunk for InitSetting_fDamageGunWeapCondBase: sub ecx,0xc; jmp FUN_00cac120.
 // Primary base sized 12 (vptr + 8 pad) so the secondary->primary
 // this adjustment is exactly 0xc.
 struct Prim_00cabf40
 {
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
     int m04;
     int m08;
 };
 struct Sec_00cabf40
 {
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
 };
 struct TO_00cabf40 : Prim_00cabf40, Sec_00cabf40
 {
 // @fnv 0x00cabf40
-    virtual void FUN_00cabf40();
+    virtual void InitSetting_fDamageGunWeapCondBase();
 };
 // Forces vtable emission: the override lands in both the primary and the
-// secondary vftable, so VC9 emits [thunk]:TO_00cabf40::FUN_00cabf40
-// 'adjustor{12}' = sub ecx,0xc ; jmp TO_00cabf40::FUN_00cabf40.
+// secondary vftable, so VC9 emits [thunk]:TO_00cabf40::InitSetting_fDamageGunWeapCondBase
+// 'adjustor{12}' = sub ecx,0xc ; jmp TO_00cabf40::InitSetting_fDamageGunWeapCondBase.
 static TO_00cabf40 g_thunk_00cabf40;
 struct CAC410_TLSState
 {
@@ -4816,7 +4816,7 @@ struct ExtraArray
         unk08 = capacity;
         if (capacity)
         {
-            m_pBase = (S_00ca49a0_Elem*)FUN_00aa13e0(capacity * sizeof(S_00ca49a0_Elem));
+            m_pBase = (S_00ca49a0_Elem*)NiMemObject_OperatorNew(capacity * sizeof(S_00ca49a0_Elem));
             for (unsigned int i = 0; i < m_uiESize; ++i)
                 m_pBase[i] = old[i];
             for (unsigned int i = m_uiESize; i < unk08; ++i)
@@ -4827,7 +4827,7 @@ struct ExtraArray
         FUN_00aa10f0(old);
     }
     void ClearRecords();
-    void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
+    void NiTLargeArray_SetAt_4(unsigned int i, const S_00ca49a0_Elem& e)
     {
         if (i >= m_uiESize)
         {
@@ -4859,7 +4859,7 @@ struct ExtraArray
     {
         if (i >= unk08)
             Resize(i + growBy);
-        FUN_00ca49a0(i, e);
+        NiTLargeArray_SetAt_4(i, e);
         return i;
     }
 };
@@ -4921,7 +4921,7 @@ struct cb86f0_obj : bhkRefObject
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 struct S_ca5870_Alloc

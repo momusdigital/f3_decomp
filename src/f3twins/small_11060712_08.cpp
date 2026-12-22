@@ -32,7 +32,8 @@ static LI* FUN_00c08dbf(LI** pp, LI* n)
 }
 
 // pdb: __updatetlocinfo | setlocal.obj | tesv_win, hash, low
-LI* __cdecl FUN_00c08dfd()
+// name: medium confidence, the symbol link and a separate reading agree
+LI* __cdecl __updatetlocinfo()
 {
     LI* p;
     PTD* ptd = FUN_00c0c229();
@@ -62,13 +63,13 @@ void __cdecl FUN_00c068c7(int);
 void* __cdecl FUN_00c0ab3f(unsigned);
 int* __cdecl FUN_00c02a76();
 void __cdecl FUN_00c16621(int);
-int __cdecl FUN_00c173ab(void*, int);
+int __cdecl __crtInitCritSecAndSpinCount(void*, int);
 void __cdecl FUN_00c064b8(void*);
 void __cdecl FUN_00c16549(int);
 
 // pdb: _mtinitlocknum | mlock.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: locknum
-int __cdecl FUN_00c1655e(int n)
+int __cdecl _mtinitlocknum(int n)
 {
     int ret = 1;
     void* pcs;
@@ -88,7 +89,7 @@ int __cdecl FUN_00c1655e(int n)
     FUN_00c16621(10);
     __try {
         if (e->p == 0) {
-            if (FUN_00c173ab(pcs, 4000) == 0) {
+            if (__crtInitCritSecAndSpinCount(pcs, 4000) == 0) {
                 FUN_00c064b8(pcs);
                 *FUN_00c02a76() = 12;
                 ret = 0;
@@ -109,14 +110,14 @@ int __cdecl FUN_00c1655e(int n)
 extern int DAT_0117b780;
 struct IOB { int p; int c; int b; int flag; char pad[0x10]; int lock; };
 extern int* DAT_0117a770;
-int __cdecl FUN_00c03d8b(void*);
+int __cdecl crt_fclose(void*);
 void __cdecl FUN_00c16621(int);
 void __cdecl FUN_00c16549(int);
 void __cdecl FUN_00c064b8(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
 // pdb: _fcloseall | closeall.obj | fnv360_0822_retail, caller_sim, medium
-int __cdecl FUN_00c18561()
+int __cdecl crt_fcloseall()
 {
     int count = 0;
     int i;
@@ -126,7 +127,7 @@ int __cdecl FUN_00c18561()
             if (DAT_0117a770[i] != 0) {
                 IOB* f = (IOB*)DAT_0117a770[i];
                 if (f->flag & 0x83) {
-                    if (FUN_00c03d8b(f) != -1)
+                    if (crt_fclose(f) != -1)
                         count++;
                 }
                 if (i >= 20) {
@@ -185,16 +186,17 @@ int __cdecl FUN_00c18b58(void* a, int b, int c, int d)
 extern int DAT_0117a5c4;
 void __cdecl FUN_00c16621(int);
 void __cdecl FUN_00c16549(int);
-void FUN_00c1cad2();
+void _tzset_nolock();
 
 // pdb: __tzset | tzset.obj | tesv_win, hash, low
-void FUN_00c1d1be()
+// name: medium confidence, the symbol link and a separate reading agree
+void __tzset()
 {
     if (DAT_0117a5c4 == 0) {
         FUN_00c16621(6);
         __try {
             if (DAT_0117a5c4 == 0) {
-                FUN_00c1cad2();
+                _tzset_nolock();
                 DAT_0117a5c4++;
             }
         } __finally {

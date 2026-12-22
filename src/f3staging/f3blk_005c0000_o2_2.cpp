@@ -63,12 +63,12 @@ class AE8DE0_Class
   public:
     int unk00;
 
-    void FUN_005c8b90(AE8DE0_Record* a1, int a2, NiObjPtr a3);
+    void NiTMapBase_SetValue_8(AE8DE0_Record* a1, int a2, NiObjPtr a3);
 };
 
 // pdb: NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,NiPointer<ObstacleData> > >,bhkRigidBody *,NiPointer<ObstacleData> >::SetValue | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem, key, val
-void AE8DE0_Class::FUN_005c8b90(AE8DE0_Record* a1, int a2, NiObjPtr a3)
+void AE8DE0_Class::NiTMapBase_SetValue_8(AE8DE0_Record* a1, int a2, NiObjPtr a3)
 {
     a1->m_04 = a2;
     a1->m_08 = a3;
@@ -249,13 +249,13 @@ struct ResultC { float cost; int unk04,unk08,unk0c,unk10; V2C from,to; LocationC
 struct BucketC { int unk00; NodeC** nodes; unsigned count; unsigned capacity; };
 struct TangentC { int endpoint; V2C from,to; };
 struct TangentsC { int unk00; TangentC entries[2]; };
-int FUN_005dea40(const CircleC&, const CircleC&, int direction, TangentsC&);
-void FUN_005c4d50(const V3C&,const V3C&,const void*);
-void FUN_005c5410(const V3C&,float,const V2C&,const V2C&,int,const void*);
+int NavMeshMath_ComputeTangentPoints(const CircleC&, const CircleC&, int direction, TangentsC&);
+void NavMeshPOVSearch_DrawLine(const V3C&,const V3C&,const void*);
+void NavMeshPOVSearch_DrawArc(const V3C&,float,const V2C&,const V2C&,int,const void*);
 struct OutputC { int unk00; ResultC** entries; int FUN_005e5350();
  void Add(ResultC* const& item) { int index=FUN_005e5350(); entries[index]=item; }
 };
-struct CacheC { bool FUN_005fc8f0(RootGuardC&,unsigned short&); int unk00; V3C defaultPosition;
+struct CacheC { bool PathingLocation_GetNavMeshAndTriangle(RootGuardC&,unsigned short&); int unk00; V3C defaultPosition;
  V3C GetPosition() const { return defaultPosition; }
 };
 extern const double DAT_00dc8080;
@@ -474,9 +474,9 @@ int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; in
 int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054;
 int unk2058; int unk205C; int unk2060; int unk2064; int unk2068;
  BucketC* buckets; unsigned count; int unk2074,unk2078,unk207c,unk2080,unk2084; CacheC cache;
- bool FUN_005c6320(QueryC*,OutputC*);
+ bool NavMeshPOVSearch_GetNodeConnections(QueryC*,OutputC*);
  bool FUN_005c4a10(const LocationC&,const V3C&,LocationC&);
- bool FUN_005c50a0(const LocationC&,const CircleC&,MotionC,LocationC&);
+ bool NavMeshPOVSearch_CheckArcAgainstNavMesh2(const LocationC&,const CircleC&,MotionC,LocationC&);
  float FUN_005c46e0(NodeC*,MotionC,NodeC*);
  float FUN_005c48c0(NodeC*,const V3C&,const V3C&,NodeC*);
  int FUN_005c5e80(unsigned,float,ResultC**);
@@ -492,7 +492,7 @@ typedef char CheckCache[(offsetof(SearchC,cache)==0x2088)?1:-1];
 typedef char CheckRootRef[(offsetof(RootC,ref)==0x1c)?1:-1];
 
 // Same-unit arc traversal: copy the input location before passing local storage to projection.
-bool SearchC::FUN_005c50a0(const LocationC& start,const CircleC& circle,MotionC arc,LocationC& output) {
+bool SearchC::NavMeshPOVSearch_CheckArcAgainstNavMesh2(const LocationC& start,const CircleC& circle,MotionC arc,LocationC& output) {
  const float stepAngle = arc.direction == 0 ? 0.2617993950843811f : -0.2617993950843811f;
  const V2C rotation(stepAngle);
  V2C direction=arc.from;
@@ -519,7 +519,7 @@ bool SearchC::FUN_005c50a0(const LocationC& start,const CircleC& circle,MotionC 
 
 // pdb: NavMeshPOVSearch::GetNodeConnections | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode, apRetNodes
-bool SearchC::FUN_005c6320(QueryC* query,OutputC* output) {
+bool SearchC::NavMeshPOVSearch_GetNodeConnections(QueryC* query,OutputC* output) {
  const NodePartC& parentNode=query->GetNode();
  const LinkPartC& parentLink=query->GetLink();
  unsigned limit=count;
@@ -540,7 +540,7 @@ bool SearchC::FUN_005c6320(QueryC* query,OutputC* output) {
    CircleC a(parentNode.node->position,parentNode.node->radius);
    CircleC b(node->position,node->radius);
    TangentsC tangents;
-   n=FUN_005dea40(a,b,parentNode.direction,tangents);
+   n=NavMeshMath_ComputeTangentPoints(a,b,parentNode.direction,tangents);
    if(n==0) continue;
    for(int ti=0;ti<n;ti++) {
     if(query->GetParent()) {
@@ -576,7 +576,7 @@ bool SearchC::FUN_005c6320(QueryC* query,OutputC* output) {
     if(!query->GetParent()) {
      RootGuardC root;
      unsigned short tag;
-     if(!cache.FUN_005fc8f0(root,tag)) return false;
+     if(!cache.PathingLocation_GetNavMeshAndTriangle(root,tag)) return false;
      parentEntry.root=root.Get();
      parentEntry.tag=tag;
      parentEntry.flags=-1;
@@ -586,32 +586,32 @@ bool SearchC::FUN_005c6320(QueryC* query,OutputC* output) {
     LocationC entry;
     if(!query->GetParent()) entry=parentEntry;
     else {
-     if(!FUN_005c50a0(parentEntry,a,MotionC(arc.from,arc.to,direction),entry)) {
-      if(DAT_0107454c) FUN_005c5410(a.position,a.radius,arc.from,arc.to,direction,&DAT_00f73260);
+     if(!NavMeshPOVSearch_CheckArcAgainstNavMesh2(parentEntry,a,MotionC(arc.from,arc.to,direction),entry)) {
+      if(DAT_0107454c) NavMeshPOVSearch_DrawArc(a.position,a.radius,arc.from,arc.to,direction,&DAT_00f73260);
       continue;
      }
      if(AbsF((entry.position-a.position).z)>=DAT_00de7c24) continue;
      arcFactor=FUN_005c46e0(parentNode.node,MotionC(arc.from,arc.to,direction),node);
      if(arcFactor==3.402823466e+38F) {
-      if(DAT_0107454c) FUN_005c5410(a.position,a.radius,arc.from,arc.to,direction,&DAT_00f73230);
+      if(DAT_0107454c) NavMeshPOVSearch_DrawArc(a.position,a.radius,arc.from,arc.to,direction,&DAT_00f73230);
       continue;
      }
     }
     LocationC exitLocation;
     V3C exitPoint=b.position+tangents.entries[ti].to.ToPoint(b.radius);
     if(!FUN_005c4a10(entry,exitPoint,exitLocation)) {
-     if(DAT_0107454c) FUN_005c4d50(entry.position,exitLocation.position,&DAT_00f73260);
+     if(DAT_0107454c) NavMeshPOVSearch_DrawLine(entry.position,exitLocation.position,&DAT_00f73260);
      continue;
     }
     if(AbsF((exitLocation.position-b.position).z)>=DAT_00de7c24) continue;
     float segmentFactor=FUN_005c48c0(parentNode.node,entry.position,exitLocation.position,node);
     if(segmentFactor==3.402823466e+38F) {
-     if(DAT_0107454c) FUN_005c4d50(entry.position,exitLocation.position,&DAT_00f73230);
+     if(DAT_0107454c) NavMeshPOVSearch_DrawLine(entry.position,exitLocation.position,&DAT_00f73230);
      continue;
     }
     if(DAT_0107454c) {
-     if(query->GetParent()) FUN_005c5410(a.position,a.radius,arc.from,arc.to,direction,&DAT_00f73240);
-     FUN_005c4d50(entry.position,exitLocation.position,&DAT_00f73240);
+     if(query->GetParent()) NavMeshPOVSearch_DrawArc(a.position,a.radius,arc.from,arc.to,direction,&DAT_00f73240);
+     NavMeshPOVSearch_DrawLine(entry.position,exitLocation.position,&DAT_00f73240);
     }
     float cost=query->GetCost();
     if(query->GetParent()) cost+=arc.FUN_005c43e0(parentNode.node->radius)*(node->extraCost+arcFactor+segmentFactor);
@@ -638,6 +638,7 @@ bool SearchC::FUN_005c6320(QueryC* query,OutputC* output) {
 }   // namespace f3m_005c6320
 
 // @f3 0x005d31c0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern float DAT_00e00ea4;
 extern float DAT_00e00ea0;
@@ -725,15 +726,15 @@ struct PathSmootherPOVSearch {
     Request* request;
 
     float GetRadius() const { return request->radius; }
-    bool FUN_005d2160(NavMeshEdgePoint& edge, const Point& point, NavMeshEdgePoint& hit, float& t);
-    bool FUN_005d2e50(const NavMeshEdgePoint& start, Sphere& sphere, CircularArc arc, NavMeshEdgePoint* out);
-    bool FUN_005d31c0(const NavMeshEdgePoint& edge, Sphere& sphere, CircularArc arc);
+    bool PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(NavMeshEdgePoint& edge, const Point& point, NavMeshEdgePoint& hit, float& t);
+    bool PathSmootherPOVSearch_CheckArcAgainstNavMesh(const NavMeshEdgePoint& start, Sphere& sphere, CircularArc arc, NavMeshEdgePoint* out);
+    bool PathSmootherPOVSearch_DoubleCheckArcAgainstNavMesh(const NavMeshEdgePoint& edge, Sphere& sphere, CircularArc arc);
 };
 
-// FUN_005d2e50 is defined just before this function in the original file; its body (as matched in the unit) must be
+// PathSmootherPOVSearch_CheckArcAgainstNavMesh is defined just before this function in the original file; its body (as matched in the unit) must be
 // visible here: with it the compiler sees that the out edge point does not escape, so it shares the 24-byte slot of the
 // probe points and the frame is 0x48 bytes.
-bool PathSmootherPOVSearch::FUN_005d2e50(const NavMeshEdgePoint& start, Sphere& sphere, CircularArc arc, NavMeshEdgePoint* out)
+bool PathSmootherPOVSearch::PathSmootherPOVSearch_CheckArcAgainstNavMesh(const NavMeshEdgePoint& start, Sphere& sphere, CircularArc arc, NavMeshEdgePoint* out)
 {
     float angle = arc.side == 0 ? DAT_00e00ea4 : DAT_00e00ea0;
     Vec2 rot(cosf(angle), sinf(angle));
@@ -757,7 +758,7 @@ bool PathSmootherPOVSearch::FUN_005d2e50(const NavMeshEdgePoint& start, Sphere& 
         if (!Relative(*origin, dir).FUN_005c42b0(Relative(*origin, *limit)) || i >= 24)
             break;
         loc.edge = -1;
-        if (!FUN_005d2160(loc, pos, result, dist)) {
+        if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(loc, pos, result, dist)) {
             *out = result;
             return false;
         }
@@ -774,7 +775,7 @@ bool PathSmootherPOVSearch::FUN_005d2e50(const NavMeshEdgePoint& start, Sphere& 
     loc.edge = -1;
     Vec2 t(arc.to.x, arc.to.y);
     Point off3 = Scale(t, sphere.radius);
-    if (!FUN_005d2160(loc, Point(sphere.center.x + off3.x, sphere.center.y + off3.y, sphere.center.z + 0.0), result, dist)) {
+    if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(loc, Point(sphere.center.x + off3.x, sphere.center.y + off3.y, sphere.center.z + 0.0), result, dist)) {
         *out = result;
         return false;
     }
@@ -784,7 +785,7 @@ bool PathSmootherPOVSearch::FUN_005d2e50(const NavMeshEdgePoint& start, Sphere& 
 
 // pdb: PathSmootherPOVSearch::DoubleCheckArcAgainstNavMesh | PathSmootherPOV.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aEntryLocation, aSphere, aArc
-bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& edge, Sphere& sphere, CircularArc arc)
+bool PathSmootherPOVSearch::PathSmootherPOVSearch_DoubleCheckArcAgainstNavMesh(const NavMeshEdgePoint& edge, Sphere& sphere, CircularArc arc)
 {
     float radius;
     if (arc.side == 0)
@@ -798,10 +799,10 @@ bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& edge, Sphere& s
     test.radius = radius;
     NavMeshEdgePoint hit;
     float t;
-    if (!FUN_005d2160(const_cast<NavMeshEdgePoint&>(edge), sphere.center + Point(x, y, 0.0f), hit, t))
+    if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(const_cast<NavMeshEdgePoint&>(edge), sphere.center + Point(x, y, 0.0f), hit, t))
         return false;
     NavMeshEdgePoint out;
-    if (!FUN_005d2e50(hit, test, arc, &out))
+    if (!PathSmootherPOVSearch_CheckArcAgainstNavMesh(hit, test, arc, &out))
         return false;
 
     if (arc.side == 0)
@@ -812,9 +813,9 @@ bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& edge, Sphere& s
     float x2 = arc.from.x * radius;
     float y2 = arc.from.y * radius;
     test.radius = radius;
-    if (!FUN_005d2160(const_cast<NavMeshEdgePoint&>(edge), sphere.center + Point(x2, y2, 0.0f), hit, t))
+    if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(const_cast<NavMeshEdgePoint&>(edge), sphere.center + Point(x2, y2, 0.0f), hit, t))
         return false;
-    if (FUN_005d2e50(hit, test, arc, &out))
+    if (PathSmootherPOVSearch_CheckArcAgainstNavMesh(hit, test, arc, &out))
         return true;
     return false;
 }
@@ -823,6 +824,7 @@ bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& edge, Sphere& s
 }   // namespace f3m_005d31c0
 
 // @f3 0x005dbc20
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned int DAT_00e27ed4;
 namespace f3m_005dbc20 {
 
@@ -872,7 +874,7 @@ struct AStarOpenList
 {
     float m_fValue;
     AStarNode* m_ppNodes[20];
-    void FUN_005dba60(AStarNode* node);
+    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_3(AStarNode* node);
 };
 
 enum
@@ -896,7 +898,7 @@ class AStarSearch
 {
 public:
     virtual ~AStarSearch();
-    int FUN_005dbc20(unsigned int nKey, float fWeight, AStarNode*& rNode);
+    int AStarSearch_GetOrCreateAStarNode_2(unsigned int nKey, float fWeight, AStarNode*& rNode);
     ScrapHeapBuffer m_kNodeAllocator;
     AStarNode* m_ppHashNodes[2039];
     unsigned int iCount;
@@ -909,7 +911,7 @@ public:
 
 // pdb: AStarSearch<CombatPlanNode *,CombatPlanLink *>::GetOrCreateAStarNode | CombatPlanner.obj | fnv360_0822_retail, caller, low
 // pdb params: aiKey, afCost, aRetNode
-int AStarSearch::FUN_005dbc20(unsigned int nKey, float fWeight, AStarNode*& rNode)
+int AStarSearch::AStarSearch_GetOrCreateAStarNode_2(unsigned int nKey, float fWeight, AStarNode*& rNode)
 {
     AStarNode** ppSlot = &m_ppHashNodes[ChooseBucket(nKey)];
     if (*ppSlot)
@@ -919,7 +921,7 @@ int AStarSearch::FUN_005dbc20(unsigned int nKey, float fWeight, AStarNode*& rNod
             if ((*ppSlot)->m_fPathingCostCur > fWeight)
             {
                 rNode = *ppSlot;
-                AStarBucketQueue.FUN_005dba60(rNode);
+                AStarBucketQueue.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_3(rNode);
                 rNode->m_fPathingCostCur = fWeight;
                 return ASTARNODE_UPDATED;
             }
@@ -936,7 +938,7 @@ int AStarSearch::FUN_005dbc20(unsigned int nKey, float fWeight, AStarNode*& rNod
                     if (pWalk->m_fPathingCostCur > fWeight)
                     {
                         rNode = pWalk;
-                        AStarBucketQueue.FUN_005dba60(rNode);
+                        AStarBucketQueue.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_3(rNode);
                         rNode->m_fPathingCostCur = fWeight;
                         return ASTARNODE_UPDATED;
                     }
@@ -1015,7 +1017,7 @@ inline NiPoint3 Negate(const NiPoint3& p)
 class NavMesh
 {
   public:
-    bool FUN_005bdc10(unsigned short tri, const NiPoint3& pos, float a, float b, float& height);
+    bool NavMesh_ComputeTriangleZForLocation(unsigned short tri, const NiPoint3& pos, float a, float b, float& height);
 };
 
 class NavMeshEdgePoint
@@ -1079,18 +1081,18 @@ class PathSmootherPOVSearch
     NiPoint3 m_kGoalPosition;
     bool m_bUnderwaterPath;
 
-    bool FUN_005d2160(NavMeshEdgePoint& from, const NiPoint3& to, NavMeshEdgePoint& result, float& distance);
-    bool FUN_005d25a0(const NavMeshEdgePoint& origin, const NiPoint3& target, NavMeshEdgePoint* hit,
+    bool PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(NavMeshEdgePoint& from, const NiPoint3& to, NavMeshEdgePoint& result, float& distance);
+    bool PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh(const NavMeshEdgePoint& origin, const NiPoint3& target, NavMeshEdgePoint* hit,
                       bool startArc, bool endArc, float& destinationHeight);
 };
 
 // pdb: PathSmootherPOVSearch::TripleCheckSegmentAgainstNavMesh | PathSmootherPOV.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aStartLocation, aEndLocation, apReturnLocation, abStartNode, abGoalNode, afRetPercentPreferred
-bool PathSmootherPOVSearch::FUN_005d25a0(const NavMeshEdgePoint& origin, const NiPoint3& target,
+bool PathSmootherPOVSearch::PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh(const NavMeshEdgePoint& origin, const NiPoint3& target,
                                          NavMeshEdgePoint* hit, bool startArc, bool endArc,
                                          float& destinationHeight)
 {
-    if (!FUN_005d2160(const_cast<NavMeshEdgePoint&>(origin), target, *hit, destinationHeight))
+    if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(const_cast<NavMeshEdgePoint&>(origin), target, *hit, destinationHeight))
         return false;
 
     if (m_bUnderwaterPath)
@@ -1138,18 +1140,18 @@ bool PathSmootherPOVSearch::FUN_005d25a0(const NavMeshEdgePoint& origin, const N
     {
         NavMeshEdgePoint result;
         float probeDistance;
-        if (!FUN_005d2160(const_cast<NavMeshEdgePoint&>(origin), origin.Location + startLeft, result, probeDistance))
+        if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(const_cast<NavMeshEdgePoint&>(origin), origin.Location + startLeft, result, probeDistance))
             return false;
         {
             NavMeshEdgePoint endResult;
-            if (!FUN_005d2160(result, target + endLeft, endResult, probeDistance))
+            if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(result, target + endLeft, endResult, probeDistance))
                 return false;
         }
-        if (!FUN_005d2160(const_cast<NavMeshEdgePoint&>(origin), origin.Location + startRight, result, probeDistance))
+        if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(const_cast<NavMeshEdgePoint&>(origin), origin.Location + startRight, result, probeDistance))
             return false;
         {
             NavMeshEdgePoint endResult;
-            if (!FUN_005d2160(result, target + endRight, endResult, probeDistance))
+            if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(result, target + endRight, endResult, probeDistance))
                 return false;
         }
     }
@@ -1157,7 +1159,7 @@ bool PathSmootherPOVSearch::FUN_005d25a0(const NavMeshEdgePoint& origin, const N
     if (!endArc)
     {
         float savedHeight = hit->Location.z;
-        hit->m_pLocationNavMesh->FUN_005bdc10(hit->m_usTriangleID, hit->Location, FLT_MAX, FLT_MAX, savedHeight);
+        hit->m_pLocationNavMesh->NavMesh_ComputeTriangleZForLocation(hit->m_usTriangleID, hit->Location, FLT_MAX, FLT_MAX, savedHeight);
         hit->Location.z = savedHeight;
     }
     return true;

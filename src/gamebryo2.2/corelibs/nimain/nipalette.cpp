@@ -36,7 +36,7 @@ struct BSFadeNode
 };
 extern int DAT_0109f3fc;
 void __fastcall _Call_a5d3a0(void*);
-void __fastcall FUN_00a8afc0(void*);
+void __fastcall NiPalette_AddPaletteToList(void*);
 struct MyObj
 {
     void* v0;
@@ -52,7 +52,7 @@ struct MyObj
 };
 // @fnv 0x00a8b220
 // pdb: NiPalette::CreateObject | NiPalette.obj | fnv360_0721_beta, objopen_prop, medium
-void* FUN_00a8b220()
+void* NiPalette_CreateObject()
 {
     MyObj* p = (MyObj*)BSFadeNode::operator new(0x24);
     if (p)
@@ -64,7 +64,7 @@ void* FUN_00a8b220()
         p->f14 = 0;
         p->f10 = 1;
         p->f18 = 0;
-        FUN_00a8afc0(p);
+        NiPalette_AddPaletteToList(p);
         return p;
     }
     return 0;
@@ -135,11 +135,11 @@ struct FUN_00a8af40_cls
 
 // @f3 0x00855d50
 #include <string.h>
-struct Base529 {unsigned char FUN_008258d0(void*);};
+struct Base529 {unsigned char NiObject_IsEqual(void*);};
 // pdb: NiPalette::IsEqual | NiPalette.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pkObject
 unsigned char FUN_00a8af40_cls::Equals(FUN_00a8af40_cls* other) {
-    if(!reinterpret_cast<Base529*>(this)->FUN_008258d0(other))return 0;
+    if(!reinterpret_cast<Base529*>(this)->NiObject_IsEqual(other))return 0;
     if(f08!=other->f08)return 0;
     if(f0C!=other->f0C)return 0;
     bool bytes=(f0C*4)!=0;
@@ -289,7 +289,7 @@ void* A8b110Owner::FUN_00a8b110(unsigned char a1, unsigned int a2, void* pSrc)
     {
         DAT_011f4748->v54(this);
     }
-    FUN_00a8afc0(this);
+    NiPalette_AddPaletteToList(this);
     return this;
 }
 
@@ -590,13 +590,13 @@ class A8B3C0Data : public A8B3C0Base
     int unk10;
     unsigned char* m_pCompressedData;
 
-    void FUN_00a8b3c0(A8B3C0Stream& kStream);
+    void NiPalette_SaveBinary(A8B3C0Stream& kStream);
 };
 
 // @fnv 0x00a8b3c0
 // pdb: NiPalette::SaveBinary | NiPalette.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: kStream
-void A8B3C0Data::FUN_00a8b3c0(A8B3C0Stream& kStream)
+void A8B3C0Data::NiPalette_SaveBinary(A8B3C0Stream& kStream)
 {
     A8B3C0Base::SaveBinary(kStream);
     A8B3C0SaveBinary<unsigned char>(kStream, m_bFlag);
@@ -611,14 +611,14 @@ struct PaletteElement : A8b110Elem
 };
 struct A8b080Owner : A8b110Owner
 {
-    void* FUN_00a8b080(const A8b080Owner& src);
+    void* NiPalette_Constructor(const A8b080Owner& src);
 };
 
-// Copies m_08, m_0C and a deep copy of the m_14 element array from src, then calls FUN_00a8afc0.
+// Copies m_08, m_0C and a deep copy of the m_14 element array from src, then calls NiPalette_AddPaletteToList.
 // @fnv 0x00a8b080
 // pdb: NiPalette::NiPalette | NiPalette.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: kPal
-void* A8b080Owner::FUN_00a8b080(const A8b080Owner& src)
+void* A8b080Owner::NiPalette_Constructor(const A8b080Owner& src)
 {
     _Call_a5d3a0(this);
     this->vtable = &DAT_0109f3fc;
@@ -630,7 +630,7 @@ void* A8b080Owner::FUN_00a8b080(const A8b080Owner& src)
     this->m_18 = 0;
     if (DAT_011f4748)
         DAT_011f4748->v54(this);
-    FUN_00a8afc0(this);
+    NiPalette_AddPaletteToList(this);
     return this;
 }
 
@@ -651,7 +651,7 @@ struct ArrayElement
 // @fnv 0x00a8b190
 // pdb: NiPalette::operator= | NiPalette.obj | fnv360_0822_retail, call_gap, high
 // pdb params: kPal
-MyObj* __fastcall FUN_00a8b190(MyObj* self, void*, const MyObj* rhs)
+MyObj* __fastcall NiPalette_OperatorAssign(MyObj* self, void*, const MyObj* rhs)
 {
     if (self != rhs)
     {
@@ -677,7 +677,7 @@ MyObj* __fastcall FUN_00a8b190(MyObj* self, void*, const MyObj* rhs)
 // Appends the given node to the end of a doubly-linked list guarded by a critical section, updating the head and tail pointers.
 // @fnv 0x00a8afc0
 // pdb: NiPalette::AddPaletteToList | NiPalette.obj | fnv360_0822_retail, callee_sim, medium
-void __fastcall FUN_00a8afc0(void* apNode)
+void __fastcall NiPalette_AddPaletteToList(void* apNode)
 {
     FUN_00a8b010_Node* node = static_cast<FUN_00a8b010_Node*>(apNode);
     EnterCriticalSection(&DAT_011f5c80);

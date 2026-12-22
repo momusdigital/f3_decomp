@@ -12,14 +12,14 @@ struct NiStream
 };
 
 extern char const* const DAT_0109f0a0;
-NiObject* __cdecl FUN_00a982d0();
+NiObject* __cdecl NiPersistentSrcTextureRendererData_CreateObject();
 
 // @fnv 0x00a98460
 // pdb: NiPersistentSrcTextureRendererData::ResetStreamingFunctions | NiPersistentSrcTextureRendererData.obj | fnv360_0822_debug, caller_sim, low
 void __cdecl RegisterNiStreamFactory()
 {
     NiStream::UnregisterObjectLoader((char const*)&DAT_0109f0a0);
-    NiStream::RegisterObjectLoader((char const*)&DAT_0109f0a0, FUN_00a982d0);
+    NiStream::RegisterObjectLoader((char const*)&DAT_0109f0a0, NiPersistentSrcTextureRendererData_CreateObject);
 }
 
 extern "C" void __cdecl _NiFreeAlias(void*);
@@ -126,13 +126,13 @@ struct NiPersistentSrcTextureRendererData
 {
     char _pad0[0x90];
     PaletteHelper* m_spPalette;
-    bool FUN_00a98170(NiStream&);
+    bool NiPersistentSrcTextureRendererData_RegisterStreamables(NiStream&);
 };
 // Registers the object's streamables with kStream, then registers m_spPalette's streamables if it is set; returns false on failure.
 // @fnv 0x00a98170
 // pdb: NiPersistentSrcTextureRendererData::RegisterStreamables | NiPersistentSrcTextureRendererData.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: kStream
-bool NiPersistentSrcTextureRendererData::FUN_00a98170(NiStream& kStream)
+bool NiPersistentSrcTextureRendererData::NiPersistentSrcTextureRendererData_RegisterStreamables(NiStream& kStream)
 {
     if (!((NiObjectHelper*)this)->NiObjectHelper::RegisterStreamables(kStream))
         return false;
@@ -143,18 +143,18 @@ bool NiPersistentSrcTextureRendererData::FUN_00a98170(NiStream& kStream)
 }
 }  // namespace fnv_00a98170
 
-void __cdecl FUN_00a98240();
+void __cdecl NiPersistentSrcTextureRendererData_Destructor();
 void __cdecl _delete(void*, unsigned int);
 struct S
 {
     void* DestroyIfFlagged(unsigned int);
 };
-// Calls FUN_00a98240, then deletes this with size 0x94 when f has bit 0 set, and returns this.
+// Calls NiPersistentSrcTextureRendererData_Destructor, then deletes this with size 0x94 when f has bit 0 set, and returns this.
 // @fnv 0x00a98480
 // pdb: NiPersistentSrcTextureRendererData::`vector deleting destructor' | NiPersistentSrcTextureRendererData.obj | tesv_win, vtable_prefix, medium
 void* S::DestroyIfFlagged(unsigned int auiFlags)
 {
-    FUN_00a98240();
+    NiPersistentSrcTextureRendererData_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x94);
     return this;
@@ -364,7 +364,7 @@ class PSTRData_s : public NiObj_s
 {
   public:
     static NiRTTI ms_kRTTI;
-    bool FUN_00a982f0(NiObj_s* pkObject);
+    bool NiPersistentSrcTextureRendererData_IsEqual(NiObj_s* pkObject);
 
     int unk08;
     int unk0C;
@@ -404,7 +404,7 @@ extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 // @fnv 0x00a982f0
 // pdb: NiPersistentSrcTextureRendererData::IsEqual | NiPersistentSrcTextureRendererData.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: pkObject
-bool PSTRData_s::FUN_00a982f0(NiObj_s* pkObject)
+bool PSTRData_s::NiPersistentSrcTextureRendererData_IsEqual(NiObj_s* pkObject)
 {
     if (!IsKindOf_s(&ms_kRTTI, pkObject))
         return false;
@@ -456,14 +456,14 @@ struct ViewerArray
     unsigned short size;
     unsigned short used;
     unsigned short grow;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char* const*);
-    void FUN_0096a610(char* const*);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char* const*);
+    void NiTArray_Add(char* const*);
     void SetAtGrow(unsigned int index, char* const& value)
     {
         if (index >= capacity)
-            FUN_0096ad30(index + grow);
-        FUN_0096ae90(index, &value);
+            NiTArray_SetSize(index + grow);
+        NiTArray_SetAt_4(index, &value);
     }
     unsigned int Add(char* const& value)
     {
@@ -476,9 +476,9 @@ struct ViewerBase
 {
     void AppendCameraPathEntries(ViewerArray*);
 };
-char* __cdecl FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d510(const char*, unsigned int);
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_9(const char*, unsigned int);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
 extern const char* DAT_011f5f04;
 struct ViewerData : PSTRData_s
 {
@@ -515,44 +515,44 @@ struct ViewerData : PSTRData_s
 void ViewerData::AppendToStrings(ViewerArray* strings)
 {
     ((ViewerBase*)this)->AppendCameraPathEntries(strings);
-    char* value = FUN_00a7d330(DAT_011f5f04);
+    char* value = NiGetViewerString_2(DAT_011f5f04);
     strings->Add(value);
-    value = FUN_00a7d510("Width", GetWidth());
+    value = NiGetViewerString_9("Width", GetWidth());
     strings->Add(value);
-    value = FUN_00a7d510("Height", GetHeight());
+    value = NiGetViewerString_9("Height", GetHeight());
     strings->Add(value);
-    value = FUN_00a7d510("MipmapLevels", GetMipmapLevels());
+    value = NiGetViewerString_9("MipmapLevels", GetMipmapLevels());
     strings->Add(value);
-    value = FUN_00a7d510("Faces", GetFaces());
+    value = NiGetViewerString_9("Faces", GetFaces());
     strings->Add(value);
-    value = FUN_00a7d510("TotalSizeInBytes", GetTotalSizeInBytes());
+    value = NiGetViewerString_9("TotalSizeInBytes", GetTotalSizeInBytes());
     strings->Add(value);
-    value = FUN_00a7d510("FaceSizeInBytes", GetFaceSizeInBytes());
+    value = NiGetViewerString_9("FaceSizeInBytes", GetFaceSizeInBytes());
     strings->Add(value);
     switch (m_iPaletteFormat)
     {
     case 0: {
-        value = FUN_00a7d5e0("TargetPlatform", "NI_ANY - Generic (default)");
-        strings->FUN_0096a610(&value);
+        value = NiGetViewerString_12("TargetPlatform", "NI_ANY - Generic (default)");
+        strings->NiTArray_Add(&value);
         break;
     }
     case 3: {
-        value = FUN_00a7d5e0("TargetPlatform", "NI_DX9");
-        strings->FUN_0096a610(&value);
+        value = NiGetViewerString_12("TargetPlatform", "NI_DX9");
+        strings->NiTArray_Add(&value);
         break;
     }
     case 1: {
-        value = FUN_00a7d5e0("TargetPlatform", "NI_XENON");
-        strings->FUN_0096a610(&value);
+        value = NiGetViewerString_12("TargetPlatform", "NI_XENON");
+        strings->NiTArray_Add(&value);
         break;
     }
     case 2: {
-        value = FUN_00a7d5e0("TargetPlatform", "NI_PS3");
-        strings->FUN_0096a610(&value);
+        value = NiGetViewerString_12("TargetPlatform", "NI_PS3");
+        strings->NiTArray_Add(&value);
         break;
     }
     default:
-        value = FUN_00a7d5e0("TargetPlatform", "UNKNOWN!");
+        value = NiGetViewerString_12("TargetPlatform", "UNKNOWN!");
         strings->Add(value);
         break;
     }

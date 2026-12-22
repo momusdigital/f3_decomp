@@ -114,7 +114,7 @@ bool* FUN_00d2bb10_this::hkBufferedStreamReader_markSupported(bool* out)
     return out;
 }
 
-void _FUN_00cb1260(void*, const void*, int);
+void hkString_memCpy(void*, const void*, int);
 
 struct FUN_00d2ba00_cls : FUN_00d2ba80_cls
 {
@@ -132,7 +132,7 @@ int FUN_00d2ba00_cls::hkBufferedStreamReader_read(char* apDest, int nSize)
 
     while (nRemaining > nAvailable)
     {
-        _FUN_00cb1260(pDest, m_begin + m_current, nAvailable);
+        hkString_memCpy(pDest, m_begin + m_current, nAvailable);
         m_current += nAvailable;
         pDest += nAvailable;
         nRemaining -= nAvailable;
@@ -143,7 +143,7 @@ int FUN_00d2ba00_cls::hkBufferedStreamReader_read(char* apDest, int nSize)
         nAvailable = m_size - m_current;
     }
 
-    _FUN_00cb1260(pDest, m_begin + m_current, nRemaining);
+    hkString_memCpy(pDest, m_begin + m_current, nRemaining);
     m_current += nRemaining;
     return nSize;
 }
@@ -381,7 +381,7 @@ void hkTrackerD2BB::Reset(int flags)
     m_target->reset(flags);
 }
 
-extern "C" void __cdecl FUN_00cb1270(void*, const void*, int);
+extern "C" void __cdecl hkString_memMove(void*, const void*, int);
 class BufWriterMarkD2B9
 {
   public:
@@ -420,7 +420,7 @@ void BufWriterMarkD2B9::FUN_00d2b900() throw()
         int dataSize = m_bufOffset - m_iReadPos;
         int remainder = dataSize % 512;
         int padBytes = (remainder != 0) ? (512 - remainder) : 0;
-        FUN_00cb1270(m_buf + padBytes, m_buf + m_iReadPos, dataSize);
+        hkString_memMove(m_buf + padBytes, m_buf + m_iReadPos, dataSize);
         m_iReadPos = padBytes;
         m_bufOffset = ((dataSize / 512) + (remainder != 0 ? 1 : 0)) * 512;
         m_writePos = m_bufOffset;

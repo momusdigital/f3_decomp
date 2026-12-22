@@ -112,7 +112,8 @@ extern char DAT_01092a38;
 extern char DAT_00e7bfb4;
 
 // pdb: TESIcon::GetDefaultPath | TESIcon.obj | fnv360_0721_retail, objrun_prop, low
-void* FUN_00456760()
+// name: medium confidence, the symbol link and a separate reading agree
+void* TESIcon_GetDefaultPath()
 {
     return &DAT_00db8cac;
 }
@@ -124,7 +125,7 @@ void* BSOcclusionPlane_GetRTTI()
 }
 
 // pdb: BSPortal::GetRTTI | BGSPrimitive.obj | fnv360_0822_retail, vtable, medium
-void* FUN_0046c550()
+void* BSPortal_GetRTTI()
 {
     return &DAT_0116d9a0;
 }
@@ -142,13 +143,13 @@ void* NiBinaryExtraData_GetRTTI()
 }
 
 // pdb: NiAdditionalGeometryData::GetRTTI | TESLand.obj | fnv360_0822_retail, vtable, medium
-void* FUN_004ce490()
+void* NiAdditionalGeometryData_GetRTTI()
 {
     return &DAT_0108f424;
 }
 
 // pdb: BSPackedAdditionalGeometryData::GetRTTI | TESLand.obj | fnv360_0822_retail, vtable, medium
-void* FUN_004ce4c0()
+void* BSPackedAdditionalGeometryData_GetRTTI()
 {
     return &DAT_0108f4b8;
 }
@@ -184,25 +185,25 @@ void* bhkShapePhantom_GetRTTI()
 }
 
 // pdb: bhkSimpleShapePhantom::GetRTTI | TESObjectREFR.obj | fnv360_0822_retail, objrun, medium
-void* FUN_004e6550()
+void* bhkSimpleShapePhantom_GetRTTI()
 {
     return &DAT_010f32a4;
 }
 
 // pdb: bhkSphereShape::GetRTTI | TESObjectREFR.obj | fnv360_1110_retail, objrun, medium
-void* FUN_004e95e0()
+void* bhkSphereShape_GetRTTI()
 {
     return &DAT_010f32b0;
 }
 
 // pdb: bhkRigidBody::GetRTTI | TESObjectREFR.obj | fnv360_0822_retail, objrun, medium
-void* FUN_004f0750()
+void* bhkRigidBody_GetRTTI()
 {
     return &DAT_010f3220;
 }
 
 // pdb: bhkBoxShape::GetRTTI | TESObjectREFR.obj | fnv360_0822_retail, objrun, medium
-void* FUN_004f0860()
+void* bhkBoxShape_GetRTTI()
 {
     return &DAT_010f32f0;
 }
@@ -220,13 +221,13 @@ void* BSFaceGenAnimationData_GetRTTI()
 }
 
 // pdb: BSFaceGenMorphDataHead::GetRTTI | BSFaceGenMorphData.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00597730()
+void* BSFaceGenMorphDataHead_GetRTTI()
 {
     return &DAT_01073ba0;
 }
 
 // pdb: BSFaceGenMorphDataHair::GetRTTI | BSFaceGenMorphData.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00597840()
+void* BSFaceGenMorphDataHair_GetRTTI()
 {
     return &DAT_01073b94;
 }
@@ -262,7 +263,7 @@ void* bhkMultiSphereShape_GetRTTI()
 }
 
 // pdb: BSTreeNode::GetRTTI | BSTreeNode.obj | fnv360_0822_retail, vtable, medium
-void* FUN_0059fef0()
+void* BSTreeNode_GetRTTI()
 {
     return &DAT_01073d6c;
 }
@@ -274,7 +275,7 @@ void* BSTempEffectDebris_GetRTTI()
 }
 
 // pdb: BSDismemberSkinInstance::GetRTTI | BSTempEffectGeometryDecal.obj | fnv360_0822_retail, vtable, medium
-void* FUN_005b0540()
+void* BSDismemberSkinInstance_GetRTTI()
 {
     return &DAT_0108f3cc;
 }
@@ -304,7 +305,7 @@ void* FUN_0080fa50()
 }
 
 // pdb: NiObjectNET::GetRTTI | NiObjectNET.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void* FUN_00824ec0()
+void* NiObjectNET_GetRTTI()
 {
     return &DAT_0108ec84;
 }
@@ -316,7 +317,7 @@ void* FUN_0082f3c0()
 }
 
 // pdb: NiSourceTexture::GetRTTI | NiSourceTexture.obj | fnv360_0721_beta, objrun, medium
-void* FUN_0082f440()
+void* NiSourceTexture_GetRTTI()
 {
     return &DAT_0108f20c;
 }
@@ -436,7 +437,7 @@ void* NiVectorExtraData_GetRTTI()
 }
 
 // pdb: NiSwitchStringExtraData::GetRTTI | NiSwitchStringExtraData.obj | fnv360_0822_retail, objrun_open, medium
-void* FUN_0085f520()
+void* NiSwitchStringExtraData_GetRTTI()
 {
     return &DAT_010908a4;
 }
@@ -520,7 +521,8 @@ void* NiBlendTransformInterpolator_GetRTTI()
 }
 
 // pdb: NiFloatExtraDataController::GetRTTI | NiFloatExtraDataController.obj | fnv360_0822_retail, objopen_prop, low
-void* FUN_008bb5f0()
+// name: medium confidence, the symbol link and a separate reading agree
+void* NiFloatExtraDataController_GetRTTI()
 {
     return &DAT_010926bc;
 }
@@ -616,7 +618,7 @@ void* FUN_008c6ed0()
 }
 
 // pdb: NiLightColorController::GetRTTI | NiLightColorController.obj | fnv360_0721_retail, objrun, medium
-void* FUN_008c7150()
+void* NiLightColorController_GetRTTI()
 {
     return &DAT_010927e8;
 }
@@ -640,7 +642,7 @@ void* FUN_008c8ac0()
 }
 
 // pdb: NiFloatsExtraDataController::GetRTTI | NiFloatsExtraDataController.obj | fnv360_1110_retail, objrun, medium
-void* FUN_008c8f60()
+void* NiFloatsExtraDataController_GetRTTI()
 {
     return &DAT_0109280c;
 }
@@ -748,13 +750,13 @@ void* NiFloatInterpController_GetRTTI()
 }
 
 // pdb: NiPoint3InterpController::GetRTTI | NiPoint3InterpController.obj | fnv360_0822_retail, objrun_prop, medium
-void* FUN_008d18a0()
+void* NiPoint3InterpController_GetRTTI()
 {
     return &DAT_01092a38;
 }
 
 // pdb: hkpPhysicsContext::getType | hkpPhysicsContext.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00954ac0()
+void* hkpPhysicsContext_getType()
 {
     return &DAT_00e7bfb4;
 }

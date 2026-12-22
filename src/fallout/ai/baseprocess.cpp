@@ -428,7 +428,7 @@ struct Actor;
 
 struct FUN_008d04d0_s
 {
-    void FUN_008d04d0();
+    void BGSListForm_ClearData();
 };
 // @f3 0x0050a730
 struct GlobalObject_0045cfe0
@@ -451,7 +451,7 @@ struct FUN_008d04d0_self
 };
 
 // pdb: BGSListForm::ClearData | BGSListForm.obj | fnv360_0822_retail, vtable, medium
-void FUN_008d04d0_s::FUN_008d04d0()
+void FUN_008d04d0_s::BGSListForm_ClearData()
 {
     FUN_008d04d0_self* self = reinterpret_cast<FUN_008d04d0_self*>(this);
     self->go18.~GlobalObject_0045cfe0();

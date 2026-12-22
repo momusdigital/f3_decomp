@@ -14,14 +14,14 @@ void __stdcall FUN_00dee720(int aiUnused, void* apData)
 
 struct FUN_00dee7f0_class
 {
-    void __thiscall FUN_00dee7f0(void* a);
+    void __thiscall hkpPointToPathConstraintData_getConstraintInfo(void* a);
 };
 
 // Fills the struct at a with a pointer to this+0xc and constant fields 0, 0x180, 7, 8, 0xc.
 // @fnv 0x00dee7f0
 // pdb: hkpPointToPathConstraintData::getConstraintInfo | hkpPointToPathConstraintData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: info
-void __thiscall FUN_00dee7f0_class::FUN_00dee7f0(void* a)
+void __thiscall FUN_00dee7f0_class::hkpPointToPathConstraintData_getConstraintInfo(void* a)
 {
     *(int*)((char*)a + 0x10) = (int)((char*)this + 0xc);
     *(int*)((char*)a + 0x14) = 0xc;
@@ -32,15 +32,16 @@ void __thiscall FUN_00dee7f0_class::FUN_00dee7f0(void* a)
 }
 
 // @fnv 0x00dee740
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpPointToPathConstraintData::getType | hkpPointToPathConstraintData.obj | fnv360_0721_beta, objrun_open, low
-int __cdecl FUN_00dee740()
+int __cdecl hkpPointToPathConstraintData_getType()
 {
     return 3;
 }
 
 struct FUN_00c7f640_Class
 {
-    void __thiscall FUN_00c7f640(unsigned int arg, void* position);
+    void __thiscall hkVector4_setTransformedPos_2(unsigned int arg, void* position);
 };
 class FUN_00dee820_Class
 {
@@ -76,7 +77,7 @@ class FUN_00dee820_Class
 // pdb: hkpPointToPathConstraintData::calcPivot | hkpPointToPathConstraintData.obj | fnv360_0822_retail, call_gap + bridge(call_seq|call_gap) + skyrim(caller_sim), high
 void FUN_00dee820_Class::hkpPointToPathConstraintData_calcPivot(unsigned int uiValue, FUN_00c7f640_Class* owner)
 {
-    owner->FUN_00c7f640(uiValue, &m_60);
+    owner->hkVector4_setTransformedPos_2(uiValue, &m_60);
 }
 
 struct hkBoolDEE8
@@ -101,13 +102,14 @@ class hkObjectDEE8
     int unk1c;
     char m_20;
 
-    hkBoolDEE8 FUN_00dee840() const;
+    hkBoolDEE8 hkpPointToPathConstraintData_isValid() const;
 };
 
 // Returns true when m_18 is non-null and m_20 is set.
 // @fnv 0x00dee840
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpPointToPathConstraintData::isValid | hkpPointToPathConstraintData.obj | fnv360_0822_retail, objrun_open, low
-hkBoolDEE8 hkObjectDEE8::FUN_00dee840() const
+hkBoolDEE8 hkObjectDEE8::hkpPointToPathConstraintData_isValid() const
 {
     return m_18 != 0 && m_20;
 }
@@ -234,7 +236,7 @@ extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 struct Vec_00dee870
 {
     __m128 m_vComponents;
-    void FUN_00c7f690(const void* m, const void* src);
+    void hkVector4_setTransformedInversePos(const void* m, const void* src);
     __forceinline void setCross(const Vec_00dee870& a, const Vec_00dee870& b)
     {
         __m128 t1 = _mm_shuffle_ps(b.m_vComponents, b.m_vComponents, 0xc9);
@@ -426,9 +428,9 @@ struct VectorQ
         return reinterpret_cast<const hkReal*>(&m_vComponents)[i];
     }
 
-    void FUN_00c7f690(const TransformQ& t, const VectorQ& v);
-    void FUN_00c7f640(const TransformQ& t, const VectorQ& v);
-    void FUN_00c7f700(const TransformQ& t, const VectorQ& v);
+    void hkVector4_setTransformedInversePos(const TransformQ& t, const VectorQ& v);
+    void hkVector4_setTransformedPos_2(const TransformQ& t, const VectorQ& v);
+    void hkVector4_setRotatedDir_2(const TransformQ& t, const VectorQ& v);
 };
 
 struct TransformQ

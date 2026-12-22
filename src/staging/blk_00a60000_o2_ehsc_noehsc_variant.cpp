@@ -289,14 +289,14 @@ class A6DB70ColorA
     A6DB70ColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA)
     {}
 
-    A6DB70ColorA FUN_00a6db70(const A6DB70ColorA& kColor) const;
+    A6DB70ColorA NiQuaternion_OperatorAdd(const A6DB70ColorA& kColor) const;
 
     float r;
     float g;
     float b;
     float a;
 };
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 // FUN_00a71cc0 : constructor-like helper that calls a base routine with the
 // argument and then installs the class vtable pointer, returning itself.
 extern int DAT_0109cd44;
@@ -1074,14 +1074,14 @@ class NiExtraDataMapA6F : public NiObjectA6F
     {}
     virtual ~NiExtraDataMapA6F() throw();
 
-    static NiObjectA6F* FUN_00a6f000();
+    static NiObjectA6F* NiDefaultAVObjectPalette_CreateObject();
 
     NiTPointerMapA6F m_kFormatEntries;
     void* m_pkLast;
 };
 extern "C" int __cdecl tolower(int);
 bool __cdecl FUN_00a614d0(const char* a, const char* b);
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct This;
 struct T
 {
@@ -1399,12 +1399,12 @@ struct TextureLoadStream : NiStream
 {
     void NiStream_LoadCStringAsFixedString(NiFixedString*);
     void NiStream_LoadFixedString(NiFixedString*);
-    void FUN_00a64700(unsigned int);
+    void NiStream_SetNumberOfLinkIDs(unsigned int);
     void NiStream_ReadLinkID();
-    void FUN_00a636f0(const char*);
-    bool FUN_00a636b0(char*, unsigned int);
-    void FUN_00a633d0(const char*, NiObjectA61**);
-    void FUN_00a633b0(void*);
+    void NiStream_SetFilePath(const char*);
+    bool NiStream_GetNextSearchPath(char*, unsigned int);
+    void NiStream_GetTexture(const char*, NiObjectA61**);
+    void NiStream_SetTexture(void*);
     template <class T> void Read(T& value)
     {
         TextureBinaryStreamLoad(*reinterpret_cast<TextureBinaryInput*>(unk24c), &value);
@@ -1532,7 +1532,7 @@ class FUN_007613f0
 // @fnv 0x00a63ae0
 // pdb: NiTNewInterface<NiFixedString>::Allocate | NiD3DGPUProgramCache.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiNumElements
-void* FUN_00a63ae0(unsigned int ItemUpdateArray)
+void* NiTNewInterface_Allocate(unsigned int ItemUpdateArray)
 {
     return new FUN_007613f0[ItemUpdateArray];
 }

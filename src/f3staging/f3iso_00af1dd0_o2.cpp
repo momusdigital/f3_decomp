@@ -11,7 +11,7 @@
 // contribution; only FUN_00b6f0b0 replaces an existing unit declaration.
 struct RendererAF19Heap
 {
-    void FUN_0086ba60(void* memory) throw();
+    void MemoryManager_Deallocate(void* memory) throw();
 };
 namespace RendererAF19Imports
 {
@@ -79,7 +79,7 @@ struct RendererAF19PendingList
     RendererAF19ValueNode* m_head;
     RendererAF19ValueNode* m_tail;
     unsigned int m_count;
-    void FUN_0058b9a0(RendererAF19ReturnPtr& result);
+    void NiTPointerListBase_RemoveTail(RendererAF19ReturnPtr& result);
     ~RendererAF19PendingList();
 };
 struct RendererAF19PoolList
@@ -87,7 +87,7 @@ struct RendererAF19PoolList
     RendererAF19ValueNode* m_head;
     RendererAF19ValueNode* m_tail;
     unsigned int m_count;
-    void FUN_00469c50(RendererAF19ReturnPtr& result);
+    void NiTPointerListBase_RemoveHead(RendererAF19ReturnPtr& result);
     ~RendererAF19PoolList();
 };
 struct RendererAF19SlotList
@@ -120,14 +120,14 @@ struct FUN_00b6f0b0
     RendererAF19Ptr m90;
     RendererAF19Ptr m94;
 
-    void FUN_00af0de0(RendererAF19Texture* texture) throw();
-    void FUN_00af1be0(int a, int b);
+    void BSTextureManager_ReturnRenderedTexture(RendererAF19Texture* texture) throw();
+    void BSTextureManager_SetFrustumShadowTextureCount(int a, int b);
     ~FUN_00b6f0b0();
 };
 
 inline void RendererAF19Ptr::operator delete(void* memory) throw()
 {
-    RendererAF19Imports::DAT_01090a78.FUN_0086ba60(memory);
+    RendererAF19Imports::DAT_01090a78.MemoryManager_Deallocate(memory);
 }
 
 // pdb: BSTextureManager::~BSTextureManager | BSTextureManager.obj | fnv360_0822_retail, call_gap_sim, medium
@@ -140,7 +140,7 @@ FUN_00b6f0b0::~FUN_00b6f0b0()
             do
             {
                 RendererAF19ReturnPtr result;
-                m84.FUN_0058b9a0(result);
+                m84.NiTPointerListBase_RemoveTail(result);
                 if (result.object)
                     result.object->DecRefCount();
             } while (m84.m_count != 0);
@@ -151,7 +151,7 @@ FUN_00b6f0b0::~FUN_00b6f0b0()
         do
         {
             RendererAF19ReturnPtr result;
-            m78.FUN_0058b9a0(result);
+            m78.NiTPointerListBase_RemoveTail(result);
             if (result.object)
                 result.object->DecRefCount();
         } while (m78.m_count != 0);
@@ -214,7 +214,7 @@ FUN_00b6f0b0::~FUN_00b6f0b0()
         } while (m60.m_count != 0);
     }
     if (DAT_00f6dd84 == 0)
-        FUN_00af1be0(DAT_0108f048, 0);
+        BSTextureManager_SetFrustumShadowTextureCount(DAT_0108f048, 0);
 
     unsigned int* count = &m0[0].m_count;
     for (int n = 4; n != 0; --n)
@@ -222,9 +222,9 @@ FUN_00b6f0b0::~FUN_00b6f0b0()
         while (*count != 0)
         {
             RendererAF19PoolList* list = (RendererAF19PoolList*)(count - 2);
-            FUN_00af0de0(list->m_head->m_item);
+            BSTextureManager_ReturnRenderedTexture(list->m_head->m_item);
             RendererAF19ReturnPtr result;
-            list->FUN_00469c50(result);
+            list->NiTPointerListBase_RemoveHead(result);
             if (result.object)
                 result.object->DecRefCount();
         }

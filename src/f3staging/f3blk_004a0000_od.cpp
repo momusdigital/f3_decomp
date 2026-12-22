@@ -190,7 +190,7 @@ struct Blob { int unk00; };
 void __cdecl Fn456560(Blob* b, Rd* r);
 void __cdecl Fn44c110(Blob* b, Rd* r);
 void __cdecl Fn458210(Blob* b, Rd* r);
-void __cdecl Fn4580b0(Sub* b, Rd* r);
+void __cdecl TESModel_LoadModelTextureChunk(Sub* b, Rd* r);
 
 struct Obj {
     virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();
@@ -308,27 +308,27 @@ struct Obj {
     unsigned int unka0;
     Sub unka4;
     int unkA8; int unkAc; int unkB0; int unkB4; int unkB8; unsigned int unkbc;
-    void Fn454410(Rd* r);
-    void Fn454240(int a);
-    void Fn454d10(Rd* r, void* p, int n);
-    bool FUN_004a6440(Rd* r);
+    void TESForm_LoadForm_2(Rd* r);
+    void TESForm_SetInitialized(int a);
+    void TESForm_LoadData_2(Rd* r, void* p, int n);
+    bool BGSProjectile_Load(Rd* r);
 };
 
 // pdb: BGSProjectile::Load | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Obj::FUN_004a6440(Rd* r)
+bool Obj::BGSProjectile_Load(Rd* r)
 {
     if (r->GetType() != 0x33)
         return false;
     this->Init();
-    Fn454410(r);
-    Fn454240(0);
+    TESForm_LoadForm_2(r);
+    TESForm_SetInitialized(0);
     int type;
     while ((type = r->NextChunk()) != 0) {
         switch (type) {
         case 0x324d414e:
             if (r->unk25c != 0)
-                Fn4580b0(&unka4, r);
+                TESModel_LoadModelTextureChunk(&unka4, r);
             break;
         case 0x314d414e:
             if (r->unk25c != 0) {
@@ -338,7 +338,7 @@ bool Obj::FUN_004a6440(Rd* r)
             }
             break;
         case 0x41544144:
-            Fn454d10(r, &unk60, 0x44);
+            TESForm_LoadData_2(r, &unk60, 0x44);
             goto swap;
         case 0x44494445: {
             void* buf = _alloca(r->unk25c);
@@ -405,7 +405,7 @@ struct Rd;
 
 struct Model {
     int unk00;
-    void Fn459340(void* buf, unsigned int size, unsigned short version);
+    void TESModelTextureSwap_UnpackTextureSwapChunkData(void* buf, unsigned int size, unsigned short version);
 };
 
 void __cdecl Fn458210(Model* m, Rd* r);
@@ -437,7 +437,7 @@ struct Rd {
     char GetType();
     unsigned int NextChunk();
     void Read(void* buf, unsigned int n);
-    void FUN_00448800(void* p);
+    void TESFile_GetChunkData_3(void* p);
     bool Advance();
 };
 
@@ -474,22 +474,22 @@ struct Obj {
     unsigned char flags;
     unsigned char unk5b;
     unsigned int unique;
-    void Fn454410(Rd* r);
-    bool FUN_004a3530(Rd* r);
+    void TESForm_LoadForm_2(Rd* r);
+    bool BGSAddonNode_Load(Rd* r);
 };
 
 // pdb: BGSAddonNode::Load | BGSAddonNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Obj::FUN_004a3530(Rd* r)
+bool Obj::BGSAddonNode_Load(Rd* r)
 {
     if (r->GetType() != 0x58)
         return false;
-    this->Fn454410(r);
+    this->TESForm_LoadForm_2(r);
     int type;
     while ((type = r->NextChunk()) != 0) {
         switch (type) {
         case 0x41544144:
-            r->FUN_00448800(&this->index);
+            r->TESFile_GetChunkData_3(&this->index);
             break;
         case 0x44494445: {
             char* buf = (char*)_alloca(r->size);
@@ -501,7 +501,7 @@ bool Obj::FUN_004a3530(Rd* r)
             break;
         case 0x4d414e53: {
             unsigned int formID = 0;
-            r->FUN_00448800(&formID);
+            r->TESFile_GetChunkData_3(&formID);
             this->sound = formID;
             break; }
         case 0x4d414e44: {
@@ -518,7 +518,7 @@ bool Obj::FUN_004a3530(Rd* r)
             unsigned int size = r->size;
             char* buf = (char*)_alloca(size);
             r->Read(buf, size);
-            this->unk30.Fn459340(buf, size, r->version);
+            this->unk30.TESModelTextureSwap_UnpackTextureSwapChunkData(buf, size, r->version);
             break; }
         case 0x4c444f4d:
         case 0x44444f4d:

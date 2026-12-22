@@ -87,12 +87,12 @@ char* FUN_00a2fd40_shell::NiMultiTargetTransformController_GetInterpolatorID(uns
 }
 
 void __fastcall DestroyInterpolatorArray(void* pThis);
-void __cdecl FUN_00aa1460(void* ptr, unsigned int size);
-void __cdecl FUN_00aa1490(void* ptr, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* ptr, unsigned int size);
+void __cdecl NiMemObject_OperatorDeleteArray(void* ptr, unsigned int size);
 
 // @fnv 0x00a2ff70
 // pdb: NiBlendTransformInterpolator::`vector deleting destructor' | NiMultiTargetTransformController.obj | fnv360_0822_retail, objrun, high
-void* __fastcall FUN_00a2ff70(char* pThis, int, unsigned int flags)
+void* __fastcall NiBlendTransformInterpolator_VectorDeletingDestructor(char* pThis, int, unsigned int flags)
 {
     if (flags & 2)
     {
@@ -106,14 +106,14 @@ void* __fastcall FUN_00a2ff70(char* pThis, int, unsigned int flags)
         }
         if (flags & 1)
         {
-            FUN_00aa1490(base, 0x30);
+            NiMemObject_OperatorDeleteArray(base, 0x30);
         }
         return base;
     }
     DestroyInterpolatorArray(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x30);
+        NiMemObject_OperatorDelete(pThis, 0x30);
     }
     return pThis;
 }
@@ -148,7 +148,7 @@ struct Helper1
 struct Helper2
 {
     char pad[0x30];
-    void FUN_00a40aa0(Helper2*, CloningProcess*);
+    void NiBlendTransformInterpolator_CreateCloneInPlace(Helper2*, CloningProcess*);
 };
 
 // @fnv 0x00a30070
@@ -160,7 +160,7 @@ void FUN_00a30070_shell::CloneTo(NiMultiTargetTransformController* pkDest, Cloni
     ((Helper1*)pkDest)->FUN_00a2feb0(m_usNumInterps);
     for (unsigned short us = 0; us < m_usNumInterps; ++us)
     {
-        ((Helper2*)this->m_pkBlendInterps)[us].FUN_00a40aa0(&((Helper2*)pkDest->m_pkBlendInterps)[us],
+        ((Helper2*)this->m_pkBlendInterps)[us].NiBlendTransformInterpolator_CreateCloneInPlace(&((Helper2*)pkDest->m_pkBlendInterps)[us],
                                                                   kCloning);
     }
 }
@@ -179,7 +179,7 @@ struct CloningProcess
 typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 struct FUN_00a300d0_shell : public NiMultiTargetTransformController
 {
-    void FUN_00a300d0(CloningProcess*);
+    void NiMultiTargetTransformController_ProcessClone(CloningProcess*);
 };
 
 class ShaderBufferRecord;
@@ -232,7 +232,7 @@ struct NiBlendTransformInterpolator_Stub
 // @fnv 0x00a300d0
 // pdb: NiMultiTargetTransformController::ProcessClone | NiMultiTargetTransformController.obj | fnv360_0721_beta, objrun, medium
 // pdb params: kCloning
-void FUN_00a300d0_shell::FUN_00a300d0(CloningProcess* kCloning)
+void FUN_00a300d0_shell::NiMultiTargetTransformController_ProcessClone(CloningProcess* kCloning)
 {
     ((NiTimeController*)this)->NiTimeController::ProcessClone(*kCloning);
 
@@ -265,7 +265,7 @@ struct NiMemObject_Del : public NiMemObject
 // Calls FUN_00a2fb70 on pThis, then deletes pThis with size 0x40 when flags has bit 1 set, and returns pThis.
 // @fnv 0x00a30280
 // pdb: bhkLiquidAction::`scalar deleting destructor' | Explosion.obj | fnv360_0822_retail, vtable, medium
-void* __fastcall FUN_00a30280(void* pThis, int, unsigned int flags)
+void* __fastcall bhkLiquidAction_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     FUN_00a2fb70(pThis);
     if (flags & 1)
@@ -281,9 +281,10 @@ struct Blend34
     char* p;
 };
 // @fnv 0x00a2fa30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMultiTargetTransformController::GetInterpolator | NiMultiTargetTransformController.obj | fnv360_0822_debug, objrun_open, low, conflict (skyrim: BSTScatterTableKernel<struct BSTScatterTableTraits<class BSFixedString,class NiAVObject *,struct BSTScatterTableDefaultKVStorage,struct BSTScatterTableDefaultHashPolicy<class BSFixedString>,struct BSTScatterTableHeapAllocator<struct BSTScatterTableEntry<class BSFixedString,class NiAVObject *,struct BSTScatterTableDefaultKVStorage> >,8> >::HashToEntry)
 // pdb params: usIndex
-char* __fastcall FUN_00a2fa30(Blend34* self, int, unsigned short ausIndex)
+char* __fastcall NiMultiTargetTransformController_GetInterpolator(Blend34* self, int, unsigned short ausIndex)
 {
     return self->p + ausIndex * 0x30;
 }
@@ -364,8 +365,8 @@ struct Ctl
     unsigned short num;
 };
 // @fnv 0x00a2fa70
-// Proposed name (inferred, medium confidence): NiMultiTargetTransformController::GuaranteeTimeRange
-void __fastcall FUN_00a2fa70(Ctl* self, int, float afValueA, float afValueB)
+// name: inferred, medium confidence: NiMultiTargetTransformController::GuaranteeTimeRange
+void __fastcall NiMultiTargetTransformController_GuaranteeTimeRange(Ctl* self, int, float afValueA, float afValueB)
 {
     for (unsigned short us = 0; us < self->num; us++)
         self->blends[us].SetActiveTimeRange(afValueA, afValueB);
@@ -758,7 +759,7 @@ struct FUN_00a2fae0_cls
     FUN_00a2fae0_elem** m_ppElems;
     unsigned short m_uiItemCount;
     bool Equals(FUN_00a2fae0_cls* other);
-    unsigned char FUN_00c283f0(void* p);
+    unsigned char NiPSysResetOnLoopCtlr_IsEqual(void* p);
 };
 
 // @fnv 0x00a2fae0
@@ -766,7 +767,7 @@ struct FUN_00a2fae0_cls
 // pdb params: pkObject
 bool FUN_00a2fae0_cls::Equals(FUN_00a2fae0_cls* other)
 {
-    if (!this->FUN_00c283f0(other))
+    if (!this->NiPSysResetOnLoopCtlr_IsEqual(other))
     {
         return false;
     }
@@ -1124,14 +1125,14 @@ class A30440MultiTarget : public A30440Controller
     A30440Object** m_ppkTargets;  // src: FNV360_PDB +0x38 (old: m_ppTargetObjects)
     unsigned short m_usTargetCount;
 
-    void FUN_00a30440(A30440Stream& kStream);
+    void NiMultiTargetTransformController_SaveBinary(A30440Stream& kStream);
 };
 
 // SaveBinary
 // Saves the base controller, the target count, then each target's link ID to the stream.
 // @fnv 0x00a30440
-// Proposed name (inferred, medium confidence): NiMultiTargetTransformController::SaveBinary
-void A30440MultiTarget::FUN_00a30440(A30440Stream& kStream)
+// name: inferred, medium confidence: NiMultiTargetTransformController::SaveBinary
+void A30440MultiTarget::NiMultiTargetTransformController_SaveBinary(A30440Stream& kStream)
 {
     A30440Controller::SaveBinary(kStream);
     A30440SaveBinary(kStream, m_usTargetCount);
@@ -1194,12 +1195,13 @@ unsigned short BA2FD60Controller::NiMultiTargetTransformController_GetInterpolat
 
 struct NiMultiTargetTransformControllerStandIn : public NiMultiTargetTransformController
 {
-    unsigned short __thiscall FUN_00a2fa20();
+    unsigned short __thiscall NiMultiTargetTransformController_GetInterpolatorCount();
 };
 
 // @fnv 0x00a2fa20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMultiTargetTransformController::GetInterpolatorCount | NiMultiTargetTransformController.obj | fnv360_0822_debug, objrun_open, low, conflict (skyrim: NiDefaultAVObjectPalette::GetRTTI)
-unsigned short __thiscall NiMultiTargetTransformControllerStandIn::FUN_00a2fa20()
+unsigned short __thiscall NiMultiTargetTransformControllerStandIn::NiMultiTargetTransformController_GetInterpolatorCount()
 {
     return m_usNumInterps;
 }
@@ -1371,7 +1373,7 @@ class NiStream
     int unk244;
     int unk248;
     NiBinaryStream* m_pUnderlyingStream;
-    NiAVObject* FUN_00a64620();
+    NiAVObject* NiStream_ResolveLinkID();
 };
 template <class T> inline void NiBinaryStreamLoad(NiBinaryStream* pkStream, T* pValue, unsigned int uiNumEls = 1)
 {
@@ -1398,7 +1400,7 @@ void NiMultiTargetTransformControllerA30::NiMultiTargetTransformController_LoadB
     ReadBinaryValue(kStream, m_usNumInterps);
     FUN_00a2feb0(m_usNumInterps);
     for (unsigned short us = 0; us < m_usNumInterps; us++)
-        m_ppkTargets[us] = kStream.FUN_00a64620();
+        m_ppkTargets[us] = kStream.NiStream_ResolveLinkID();
 }
 
 struct MemoryManager

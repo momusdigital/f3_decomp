@@ -16,7 +16,7 @@ FUN_00dc1680::FUN_00dc1680(const FUN_00dc1680& other) : m_uiFilterValue(other.m_
 struct Provider
 {
     int unk00, unk04, value8;
-    int FUN_00d470d0();
+    int hkClass_getObjectSize();
 };
 struct Owner
 {
@@ -26,7 +26,7 @@ struct Owner
     unsigned char unk0c, tag0d;
     unsigned short unk0e;
     int FUN_00d86b30();
-    Provider* FUN_00d86910();
+    Provider* hkClassMember_getStructClass();
     int GetTagValue();
 };
 struct DataBufferInfo
@@ -40,11 +40,11 @@ __declspec(noinline) int Owner::FUN_00d86b30()
 {
     return tag0d;
 }
-__declspec(noinline) Provider* Owner::FUN_00d86910()
+__declspec(noinline) Provider* Owner::hkClassMember_getStructClass()
 {
     return provider4;
 }
-__declspec(noinline) int Provider::FUN_00d470d0()
+__declspec(noinline) int Provider::hkClass_getObjectSize()
 {
     return value8;
 }
@@ -57,7 +57,7 @@ int Owner::GetTagValue()
         return -1;
     if (FUN_00d86b30() != 0x19)
         return g_011b6ab8[FUN_00d86b30()].value;
-    return FUN_00d86910()->FUN_00d470d0();
+    return hkClassMember_getStructClass()->hkClass_getObjectSize();
 }
 
 struct SizeNode;
@@ -79,22 +79,22 @@ struct SizeNode
     unsigned short unk10;
 
     int GetAlignment();
-    SizeNodeList* FUN_00d86910();
+    SizeNodeList* hkClassMember_getStructClass();
 };
 
 // Returns a value for the node based on its type, recursing for types 19 and 25, then clamps it to a minimum derived from node->unk10 flags.
 // @f3 0x009b2710
 struct SizeNodeListY
 {
-    int FUN_009b0630();
-    SizeNode* FUN_009b0650(int index);
+    int hkClass_getNumMembers_2();
+    SizeNode* hkClass_getMember_2(int index);
 };
 struct SizeNodeY
 {
     SizeNodeListY* FUN_0093d890();
 };
 // pdb: getLayoutAlignment | hkStructureLayout.obj | fnv360_0822_retail, call_gap, high
-extern "C" int __cdecl FUN_00dc1850(SizeNode* node, int type, int fallback)
+extern "C" int __cdecl getLayoutAlignment(SizeNode* node, int type, int fallback)
 {
     int result = -1;
     switch (type)
@@ -134,17 +134,17 @@ extern "C" int __cdecl FUN_00dc1850(SizeNode* node, int type, int fallback)
         break;
     case 19: {
         int t = node->unk0D;
-        result = FUN_00dc1850(node, t, fallback);
+        result = getLayoutAlignment(node, t, fallback);
     }
     break;
     case 25: {
         int best = 1;
         SizeNodeListY* list = ((SizeNodeY*)node)->FUN_0093d890();
-        for (int iIndex = 0; iIndex < list->FUN_009b0630(); iIndex++)
+        for (int iIndex = 0; iIndex < list->hkClass_getNumMembers_2(); iIndex++)
         {
-            SizeNode* child = list->FUN_009b0650(iIndex);
+            SizeNode* child = list->hkClass_getMember_2(iIndex);
             int t = child->unk0C;
-            int r = FUN_00dc1850(child, t, fallback);
+            int r = getLayoutAlignment(child, t, fallback);
             if (r > best)
                 best = r;
         }
@@ -294,7 +294,7 @@ class FUN_00dc1bb0_Class
 
 // Calls FindSlot on the object with param1 and, if the result exceeds object->unk08, calls retargetClassInplace with this, object and param3.
 // @f3 0x009b2a50
-extern "C" void __cdecl FUN_009b2810(unsigned int value1, void* value2, void* value3);
+extern "C" void __cdecl retargetClassInplace_2(unsigned int value1, void* value2, void* value3);
 
 // pdb: hkStructureLayout::computeMemberOffsetsInplace | hkStructureLayout.obj | fnv360_0822_retail, call_gap_sim + bridge(call_gap|call_seq) + skyrim(call_seq), high
 void FUN_00dc1bb0_Class::hkStructureLayout_computeMemberOffsetsInplace(unsigned int uiValue, unsigned int pObject)
@@ -304,7 +304,7 @@ void FUN_00dc1bb0_Class::hkStructureLayout_computeMemberOffsetsInplace(unsigned 
 
     if (result > object->unk08)
     {
-        FUN_009b2810(uiValue, this, object);
+        retargetClassInplace_2(uiValue, this, object);
     }
 }
 
@@ -380,7 +380,7 @@ struct NodeEx
         return (MemberKind)unk0C;
     }
     int GetAlignment();
-    NodeListEx* FUN_00d86910();
+    NodeListEx* hkClassMember_getStructClass();
 };
 struct NodeListEx
 {
@@ -397,12 +397,12 @@ struct NodeListEx
     unsigned int flags;
     int version;
     int hkClass_getNumMembers() const;
-    const NodeEx& FUN_00d46f60(int index) const;
+    const NodeEx& bhkBlendCollisionObjectAddRotation_SaveBinary(int index) const;
     const NodeListEx* FUN_00d46d50() const;
     int hkpMoppShapeMediator_getNumPrimitives() const;
     int FUN_00d46f70() const;
     const NodeEx& FUN_00d46f80(int index) const;
-    int FUN_00d470d0() const;
+    int hkClass_getObjectSize() const;
     void hkpCharacterContext_setCharacterType(int val);
 };
 struct Arg2
@@ -469,10 +469,10 @@ struct NL215
     const void* attributes;
     unsigned int flags;
     int version;
-    int FUN_009b0630();
+    int hkClass_getNumMembers_2();
     NE215& hkClass_getMember(int index);
-    const NL215* FUN_009b04a0() const;
-    int FUN_009b0560();
+    const NL215* hkClass_getParent() const;
+    int hkClass_getNumDeclaredInterfaces();
     int FUN_009b06a0();
     NE215* FUN_009b06b0(int index);
     void FUN_009b0770(int val);
@@ -482,16 +482,16 @@ struct Vis215
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00922710(NL215* list, int zero);
-    int FUN_00922790(NL215* sublist);
+    void hkMapBase_insert(NL215* list, int zero);
+    int hkMapBase_findKey(NL215* sublist);
     ByteBool Valid(int i)const{return i<=unk08;}
-    ByteBool IsMissing(NL215* p){return !Valid(FUN_00922790(p));}
+    ByteBool IsMissing(NL215* p){return !Valid(hkMapBase_findKey(p));}
 };
 extern unsigned int DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned int);
 struct Alloc215
 {
-    void FUN_008f6d90(void* ptr, int size, int flag);
+    void hkThreadMemory_deallocateChunk(void* ptr, int size, int flag);
     static Alloc215& getInstance();
 };
 struct Arr215
@@ -508,25 +508,25 @@ struct Arr215
     {
         if ((m_pRayCursor & 0x80000000) == 0)
         {
-            Alloc215::getInstance().FUN_008f6d90(m_data, getCapacity() * (int)sizeof(NL215*), 0x17);
+            Alloc215::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * (int)sizeof(NL215*), 0x17);
         }
     }
 };
 inline Alloc215& Alloc215::getInstance() { return *(Alloc215*)DAT_00d9b080(DAT_010f3170); }
 int __cdecl FUN_009b2710(NE215* node, int type, int fallback);
-int __cdecl FUN_009b2550(NE215* node, const LayoutOptions* options, int type);
+int __cdecl computeMemberSize_2(NE215* node, const LayoutOptions* options, int type);
 // pdb: retargetClassInplace | hkStructureLayout.obj | fnv360_0822_retail, call_seq + bridge(call_gap_sim|call_gap) + skyrim(call_seq), high
 void __cdecl retargetClassInplace(NodeListEx& root, const LayoutOptions& options, Arg2& visited, int arg3)
 {
-    ((Vis215*)&visited)->FUN_00922710((NL215*)&root, 0);
-    int count = ((NL215*)&root)->FUN_009b0630();
+    ((Vis215*)&visited)->hkMapBase_insert((NL215*)&root, 0);
+    int count = ((NL215*)&root)->hkClass_getNumMembers_2();
     for (int i = 0; i < count; ++i)
     {
         NE215& member = ((NL215*)&root)->hkClass_getMember(i);
         if (member.child && ((Vis215*)&visited)->IsMissing(member.FUN_0093d890()))
         {
             // recursion uses the pack three-argument bridge; the definition keeps its four-argument form.
-            FUN_009b2810((unsigned int)member.FUN_0093d890(), (void*)&options, (void*)&visited);
+            retargetClassInplace_2((unsigned int)member.FUN_0093d890(), (void*)&options, (void*)&visited);
         }
     }
     Arr215 hier;
@@ -535,7 +535,7 @@ void __cdecl retargetClassInplace(NodeListEx& root, const LayoutOptions& options
         while (cl)
         {
             hier.FUN_009b2b40(0, const_cast<NL215*>(cl));
-            cl = cl->FUN_009b04a0();
+            cl = cl->hkClass_getParent();
         }
     }
     int currentOffset = 0;
@@ -545,7 +545,7 @@ void __cdecl retargetClassInplace(NodeListEx& root, const LayoutOptions& options
     for (int hierIdx = 0; hierIdx < hier.getSize(); ++hierIdx)
     {
         NL215& klass = *hier[hierIdx];
-        for (int interfaceIdx = 0; interfaceIdx < klass.FUN_009b0560(); ++interfaceIdx)
+        for (int interfaceIdx = 0; interfaceIdx < klass.hkClass_getNumDeclaredInterfaces(); ++interfaceIdx)
         {
             if (currentOffset % alignmentOfPointer)
             {
@@ -576,7 +576,7 @@ void __cdecl retargetClassInplace(NodeListEx& root, const LayoutOptions& options
                 currentOffset += memberAlign;
             }
             member.unk12 = (short)currentOffset;
-            currentOffset += FUN_009b2550(&member, &options, member.ReadType());
+            currentOffset += computeMemberSize_2(&member, &options, member.ReadType());
         }
         int paddedOffset = currentOffset;
         if (paddedOffset % biggestAlignSoFar)

@@ -187,7 +187,7 @@ struct NiPoint3Ex
     NiPoint3Ex(float, float, float);
     NiPoint3Ex operator-(const NiPoint3Ex&) const;
     NiPoint3Ex operator+(const NiPoint3Ex&) const;
-    NiPoint3Ex FUN_0053d280(float) const;
+    NiPoint3Ex NiPoint3_OperatorDivide(float) const;
     float Length() const;
 };
 

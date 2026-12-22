@@ -74,12 +74,12 @@ struct S_00eaea50
     float m_fValue;
     float m_fParam;
 
-    float FUN_00eaea50(const NiPoint3& kV0, const NiPoint3& kV1, float fTime);
+    float NiCapsuleSphereIntersector_Evaluate(const NiPoint3& kV0, const NiPoint3& kV1, float fTime);
 };
 
 // @fnv 0x00eaea50
-// Proposed name (inferred, low confidence): NiCapsuleSphereIntersector::Evaluate
-float S_00eaea50::FUN_00eaea50(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
+// name: inferred, medium confidence (two separate readings agree): NiCapsuleSphereIntersector::Evaluate
+float S_00eaea50::NiCapsuleSphereIntersector_Evaluate(const NiPoint3& kV0, const NiPoint3& kV1, float fTime)
 {
     OriginDirectionPair kSeg = m_pkCapsule->m_kOriginDirectionPair;
     kSeg.m_kStartPoint += kV0 * fTime;
@@ -98,7 +98,7 @@ struct PointMethods
 };
 struct Call_439090_tgt
 {
-    bool FUN_00439090(const NiPoint3& point);
+    bool NiPoint3_OperatorNotEquals(const NiPoint3& point);
 };
 struct CapsuleGeometry : S_00eaea50_Capsule
 {
@@ -140,7 +140,7 @@ void ContactGeometry::ComputeContactPoint(const NiPoint3& velocity0, const NiPoi
     else
     {
         m_kPoint = (kCapsulePoint + kSpherePoint) * 0.5;
-        if (reinterpret_cast<Call_439090_tgt*>(&kCapsulePoint)->FUN_00439090(kSpherePoint))
+        if (reinterpret_cast<Call_439090_tgt*>(&kCapsulePoint)->NiPoint3_OperatorNotEquals(kSpherePoint))
         {
             m_kPlaneNormal = Difference(kSpherePoint, kCapsulePoint);
             reinterpret_cast<PointMethods*>(&m_kPlaneNormal)->FUN_004a0c10();

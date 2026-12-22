@@ -369,7 +369,7 @@ class NiFileE93
     virtual unsigned int GetFileSize();
 };
 bool __cdecl FUN_00aa1ab0(const char* pcName);
-bool __cdecl FUN_00aa1bb0(const char* pcName);
+bool __cdecl NiFile_CreateDirectoryRecursive(const char* pcName);
 void __cdecl AdvancePosition(NiFileE93* pkFile, char* pcBuffer, unsigned int uiLen);
 class NiFixedStringE93
 {
@@ -381,7 +381,7 @@ class NiFixedStringE93
     const char* m_kHandle;
 };
 extern char* _EmptyFS;
-bool __cdecl FUN_00aa1bb0(const char* h);
+bool __cdecl NiFile_CreateDirectoryRecursive(const char* h);
 struct StreamObj : public NiFile
 {
     unsigned int m_pos;
@@ -405,7 +405,7 @@ template <class T> inline void S00ee9620_SaveBinary(StreamObj* s, const T& v)
 }
 struct OwnerMap : public FixedStringMap
 {
-    MapItem* FUN_00ee8ac0();
+    MapItem* NiTMapBase_GetFirstPos();
     void GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val);
 };
 struct PathString
@@ -468,9 +468,9 @@ class GpuCacheWriter
     void FUN_00ee9230(StreamObj* s, unsigned int v);
     __forceinline bool CanSave()
     {
-        return m_1c.Exists() && (((bool(__cdecl*)(const char*))FUN_00aa1ab0)(m_1c) || FUN_00aa1bb0(m_1c));
+        return m_1c.Exists() && (((bool(__cdecl*)(const char*))FUN_00aa1ab0)(m_1c) || NiFile_CreateDirectoryRecursive(m_1c));
     }
-    bool FUN_00ee9620();
+    bool NiGPUProgramCache_Save();
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

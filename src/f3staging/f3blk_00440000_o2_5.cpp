@@ -80,9 +80,9 @@ struct Part {
 };
 
 struct Cnt {
-    int __thiscall FUN_0054bef0();
+    int __thiscall TESAnimGroup_GetType_2();
     float __thiscall FUN_0054bd10();
-    float __thiscall FUN_004e6d80();
+    float __thiscall TESObjectREFR_GetScale();
 };
 
 struct Obj {
@@ -216,7 +216,7 @@ struct Rec {
     
     float unk10C;
     float unk110;
-    bool FUN_0045d370(Vec3* out, class Base* obj, bool flag1, bool flag2);
+    bool Animation_GetDelta(Vec3* out, class Base* obj, bool flag1, bool flag2);
 };
 
 class Base {
@@ -259,14 +259,14 @@ public:
     virtual void v134();
     virtual bool v135();
     int __thiscall FUN_006f58b0();
-    float __thiscall FUN_004e6d80();
+    float __thiscall TESObjectREFR_GetScale();
 };
 
 extern void __cdecl FUN_008225c0(Mat33* m, Vec3* a, int one, Vec3* b, Vec3* out);
 
 // pdb: Animation::GetDelta | Animation.obj | fnv360_0822_debug, caller, medium
 // pdb params: delta, apRef, applyRot, zeroZ
-bool Rec::FUN_0045d370(Vec3* out, Base* obj, bool flag1, bool flag2)
+bool Rec::Animation_GetDelta(Vec3* out, Base* obj, bool flag1, bool flag2)
 {
     if (!unk08)
         return false;
@@ -274,14 +274,14 @@ bool Rec::FUN_0045d370(Vec3* out, Base* obj, bool flag1, bool flag2)
     Vec3 b = unk10;
     Mat33 m = unk08->unk34;
     if (!obj->v135() && (obj->FUN_006f58b0() & 0xf) && unkE4 &&
-        unkE4->unk74->FUN_0054bef0() >= 3 && unkE4->unk74->FUN_0054bef0() <= 16) {
+        unkE4->unk74->TESAnimGroup_GetType_2() >= 3 && unkE4->unk74->TESAnimGroup_GetType_2() <= 16) {
         float k = DAT_01090bac;
         Cnt* c = unkE4->unk74;
-        float v = c->FUN_0054bd10() * unk10C * k * unk04->FUN_004e6d80();
+        float v = c->FUN_0054bd10() * unk10C * k * unk04->TESObjectREFR_GetScale();
         if (unkF0 && unkF0->unk44 == 1) {
             float k2 = DAT_01090bac;
             Cnt* c2 = unkF0->unk74;
-            float v2 = c2->FUN_0054bd10() * unk110 * k2 * unk04->FUN_004e6d80();
+            float v2 = c2->FUN_0054bd10() * unk110 * k2 * unk04->TESObjectREFR_GetScale();
             if (v2 > v)
                 v = v2;
         }
@@ -297,7 +297,7 @@ bool Rec::FUN_0045d370(Vec3* out, Base* obj, bool flag1, bool flag2)
     }
     switch (obj->v133()) {
     case 3: case 5: case 8: case 10: {
-        float d = obj->FUN_004e6d80();
+        float d = obj->TESObjectREFR_GetScale();
         b.x = b.x / d;
         b.y = b.y / d;
         break;

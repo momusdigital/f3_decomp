@@ -143,7 +143,7 @@ FNV_STATIC_ASSERT(offsetof(NiBlendInterpolator, m_fTrailingValue) == 44);
 class NiBlendTransformInterpolator : public NiBlendInterpolator
 {
   public:
-    bool FUN_00a40b30(float time, NiObjectNET* object,
+    bool StoreSingleValue(float time, NiObjectNET* object,
                       NiQuatTransform& value);  // declared for the original code (decl_variants.py)
 
   public:

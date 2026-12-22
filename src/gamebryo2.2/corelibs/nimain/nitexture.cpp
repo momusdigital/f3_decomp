@@ -54,8 +54,9 @@ class NiProperty : public BSFadeNode
 
 // Allocates a 0x18-byte NiProperty, runs its constructor, installs the vtable at DAT_010983bc, and returns it (or null on allocation failure).
 // @fnv 0x00a47380
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSequenceStreamHelper::CreateObject | NiSequenceStreamHelper.obj | fnv360_0721_retail, objopen_prop, low
-void* __cdecl FUN_00a47380()
+void* __cdecl NiSequenceStreamHelper_CreateObject()
 {
     NiProperty* p = (NiProperty*)BSFadeNode::operator new(0x18);
     if (p)
@@ -83,7 +84,7 @@ extern Pool00a91290* DAT_011f5e50;
 // Allocates a Pool00a91290, zeroes its first four fields, sets the last two to 8, and stores it in DAT_011f5e50 (or null on failure).
 // @fnv 0x00a91290
 // pdb: NiScreenGeometryData::_SDMInit | NiOldScreenSpace.obj | fnv360_0822_retail, call_gap, medium
-void __cdecl FUN_00a91290()
+void __cdecl NiScreenGeometryData__SDMInit()
 {
     Pool00a91290* p = (Pool00a91290*)g_memoryManager.Allocate(sizeof(Pool00a91290));
     if (p)
@@ -114,7 +115,7 @@ void __fastcall DestroyFogProperty(void*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00a473b0
 // pdb: NiColorData::`scalar deleting destructor' | TESImageSpaceModifier.obj | fnv360_0822_retail, vtable, high
-void* __fastcall FUN_00a473b0(void* self, int, unsigned int flags)
+void* __fastcall NiColorData_ScalarDeletingDestructor(void* self, int, unsigned int flags)
 {
     DestroyFogProperty(self);
     if (flags & 1)
@@ -141,23 +142,24 @@ typedef NiTArray<ActorCombatGroup*, NiTMallocInterface<ActorCombatGroup*> > CGAr
 extern const char* const g_011f444c_arg1;
 struct FUN_00a62a40_this
 {
-    void FUN_00a5ca80(CGArray*);
+    void NiObjectNET_GetViewerStrings(CGArray*);
 };
-ActorCombatGroup* __cdecl FUN_00a7d330(const char*);
-ActorCombatGroup* __cdecl FUN_00a7d4d0(const char*, unsigned int);
+ActorCombatGroup* __cdecl NiGetViewerString_2(const char*);
+ActorCombatGroup* __cdecl NiGetViewerString_8(const char*, unsigned int);
 // @fnv 0x00a62a40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTexture::GetViewerStrings | NiTexture.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void __fastcall FUN_00a62a40(FUN_00a62a40_this* self, int, CGArray* apArray)
+void __fastcall NiTexture_GetViewerStrings(FUN_00a62a40_this* self, int, CGArray* apArray)
 {
-    self->FUN_00a5ca80(apArray);
-    ActorCombatGroup* pEntry = FUN_00a7d330(g_011f444c_arg1);
+    self->NiObjectNET_GetViewerStrings(apArray);
+    ActorCombatGroup* pEntry = NiGetViewerString_2(g_011f444c_arg1);
     unsigned int n = apArray->m_usESize;
     if (n >= apArray->m_usMaxSize)
         apArray->SetSize(n + apArray->m_usGrowBy);
     apArray->SetAt(n, pEntry);
     unsigned char* st = *reinterpret_cast<unsigned char**>(reinterpret_cast<unsigned char*>(self) + 0x24);
-    pEntry = FUN_00a7d4d0("State", st ? st[0x5b] : 0);
+    pEntry = NiGetViewerString_8("State", st ? st[0x5b] : 0);
     n = apArray->m_usESize;
     if (n >= apArray->m_usMaxSize)
         apArray->SetSize(n + apArray->m_usGrowBy);
@@ -189,12 +191,13 @@ class FUN_00a62670_cls
     int m_i1C;
     int m_i20;
     TexInfo* m_pObjectInfo;
-    int FUN_00a62670();
+    int NiTexture_GetMemorySize();
 };
 
 // @fnv 0x00a62670
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTexture::GetMemorySize | NiTexture.obj | fnv360_0822_retail, objrun_open, low
-int FUN_00a62670_cls::FUN_00a62670()
+int FUN_00a62670_cls::NiTexture_GetMemorySize()
 {
     unsigned int result = 0;
     if (m_pObjectInfo != 0)
@@ -332,15 +335,15 @@ namespace sa912d0 {
 template <class T> class ViewerArray
 {
   public:
-    void FUN_0096ad30(unsigned int uiMaxSize);
-    void FUN_0096ae90(unsigned int uiIndex, const T& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, const T& element);
 
     unsigned int Add(const T& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
 
@@ -354,9 +357,9 @@ template <class T> class ViewerArray
 typedef ViewerArray<char*> ViewerStrings;
 
 extern const char* DAT_011f5e54;
-char* FUN_00a7d330(const char* pcClassName);
-char* FUN_00a7d370(const char* pcPrefix, bool bValue);
-char* FUN_00a7d510(const char* pcPrefix, unsigned int uiValue);
+char* NiGetViewerString_2(const char* pcClassName);
+char* NiGetViewerString_3(const char* pcPrefix, bool bValue);
+char* NiGetViewerString_9(const char* pcPrefix, unsigned int uiValue);
 
 class ElementsBase
 {
@@ -399,20 +402,20 @@ class Elements : public ElementsBase
     int unk068;
     unsigned short m_usNumElements;
 
-    void FUN_00a912d0(ViewerStrings* pkStrings);
+    void NiScreenGeometryData_GetViewerStrings(ViewerStrings* pkStrings);
 };
 
 // Calls base RegisterFields, then adds class name, m_bPixelAccurate, and m_usNumElements to pkStrings.
 // @fnv 0x00a912d0
 // pdb: NiScreenGeometryData::GetViewerStrings | NiOldScreenSpace.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void Elements::FUN_00a912d0(ViewerStrings* pkStrings)
+void Elements::NiScreenGeometryData_GetViewerStrings(ViewerStrings* pkStrings)
 {
     ElementsBase::RegisterFields(pkStrings);
-    pkStrings->Add(FUN_00a7d330(DAT_011f5e54));
-    pkStrings->Add(FUN_00a7d370("m_bPixelAccurate", m_bPixelAccurate));
+    pkStrings->Add(NiGetViewerString_2(DAT_011f5e54));
+    pkStrings->Add(NiGetViewerString_3("m_bPixelAccurate", m_bPixelAccurate));
     unsigned int n = m_usNumElements;
-    pkStrings->Add(FUN_00a7d510("Num Elements", n));
+    pkStrings->Add(NiGetViewerString_9("Num Elements", n));
 }
 
 }

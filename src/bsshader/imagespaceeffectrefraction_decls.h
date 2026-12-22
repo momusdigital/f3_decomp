@@ -98,7 +98,7 @@ class ImageSpaceTexture
     int m_eTextureFilterMode;
     int m_eClampMode;
     NiTexture* GetTexture();
-    BSRenderedTexture* FUN_00ba3770();
+    BSRenderedTexture* ImageSpaceTexture_GetRenderedTexture();
     void FUN_00ba37a0(BSRenderedTexture* texture);
 };
 

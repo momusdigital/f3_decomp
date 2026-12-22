@@ -376,7 +376,7 @@ struct Tree
     static void* operator new(unsigned int);
     static void operator delete(void*);
     Tree(Model*, Object*);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
     void FUN_00a59c90(UpdateData*);
     void FUN_0066cb40(void*, float);
 };
@@ -484,7 +484,7 @@ extern const double DAT_00dbe7c0;
 
 struct TlsAlloc
 {
-    void FUN_008f6d90(void* data, unsigned int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* data, unsigned int size, int tag);
 };
 
 __forceinline void ReleaseBlock(unsigned int capacity, void* data)
@@ -494,7 +494,7 @@ __forceinline void ReleaseBlock(unsigned int capacity, void* data)
         unsigned int count = capacity & 0x3fffffff;
         TlsAlloc* alloc = (TlsAlloc*)TlsGetValue(DAT_010f3170);
         void* d = *(void* volatile*)&data;
-        alloc->FUN_008f6d90(d, count * 8, 0x17);
+        alloc->hkThreadMemory_deallocateChunk(d, count * 8, 0x17);
     }
 }
 
@@ -556,7 +556,7 @@ struct __declspec(align(16)) FUN_00900d70
         {
             unsigned int count = capacity & 0x3fffffff;
             TlsAlloc* alloc = (TlsAlloc*)TlsGetValue(DAT_010f3170);
-            alloc->FUN_008f6d90(data, count * 8, 0x17);
+            alloc->hkThreadMemory_deallocateChunk(data, count * 8, 0x17);
         }
     }
 };

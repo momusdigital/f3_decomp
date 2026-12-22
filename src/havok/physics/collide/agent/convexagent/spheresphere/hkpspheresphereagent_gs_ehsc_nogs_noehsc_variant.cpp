@@ -2,7 +2,7 @@
 // src/havok/physics/collide/agent/convexagent/spheresphere/hkpspheresphereagent_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // src/havok/physics/collide/agent/convexagent/spheresphere/hkpspheresphereagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spheresphere/hkpspheresphereagent.cpp)
-extern "C" void __cdecl FUN_00d3f6a0(void* a, void* b, void* c, void* d);
+extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* a, void* b, void* c, void* d);
 void __stdcall hkpSphereSphereAgent_getPenetrations(void* a, void* c, void* b, void* d);
 struct S_00d3f660_Owner
 {
@@ -103,7 +103,7 @@ extern char FUN_00e32798[];
 extern void* (__stdcall* FUN_00d9b080)(unsigned long);
 // pdb: hkpSphereSphereAgent::staticGetPenetrations | hkpSphereSphereAgent.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bodyA, bodyB, input, collector
-extern "C" void __cdecl FUN_00d3f6a0(void* a, void* b, void* c, void* d)
+extern "C" void __cdecl hkpSphereSphereAgent_staticGetPenetrations(void* a, void* b, void* c, void* d)
 {
     void* (__stdcall* getTls)(unsigned long) = FUN_00d9b080;
     STraceBuf* pBuf = (STraceBuf*)getTls(DAT_0126835c);

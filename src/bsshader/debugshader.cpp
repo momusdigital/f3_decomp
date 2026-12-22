@@ -24,7 +24,7 @@ bool BloodSplatterBeamShader::ConfigureShaderPass()
     NiPointer<BeamStage> stage;
     BeamStage::CreateNewStage(stage);
     ConfigureBeamStage(stage.m_pObject, 0, 3, 2, true);
-    stage.m_pObject->FUN_00e7def0(0);
+    stage.m_pObject->NiD3DTextureStage_SetFilterMode(0);
     spRenderPass.m_pObject->FUN_00e802b0(spRenderPass.m_pObject->m_uiStageMask, stage.m_pObject);
     spRenderPass.m_pObject->SetVertexShader(m_spTreeVertexShader.m_pObject);
     spRenderPass.m_pObject->SetPixelShader(m_spPixelShaderVariants[0].m_pObject);
@@ -89,14 +89,14 @@ void FUN_00bd2720_shell::FUN_00bd2720()
 
 struct FUN_00bd3f80_shell
 {
-    void FUN_00bd3f80();
+    void SpeedTreeBranchShader_ClearPassStages();
 };
 extern int _fnv_particle_shader_renderer_level;
 typedef void(__thiscall* FUN_00bd3f80_Fn)(FUN_00bd3f80_shell*);
 // Calls virtual slots 81 and 87 on this, and slot 88 when _fnv_particle_shader_renderer_level is at least 2.
 // @fnv 0x00bd3f80
 // pdb: SpeedTreeBranchShader::ClearPassStages | SpeedTreeBranchShader.obj | fnv360_0721_beta, objrun_open, medium
-void FUN_00bd3f80_shell::FUN_00bd3f80()
+void FUN_00bd3f80_shell::SpeedTreeBranchShader_ClearPassStages()
 {
     ((FUN_00bd3f80_Fn*)*(void***)this)[81](this);
     ((FUN_00bd3f80_Fn*)*(void***)this)[87](this);
@@ -347,8 +347,8 @@ class SpeedTreeFrondShaderX
     NiPointer<NiD3DVertexShader> m_pFrondVertexShaderVariants[4];
     NiPointer<NiD3DPixelShader> m_pFrondPixelShaderVariants[2];
 
-    NiD3DVertexShader* FUN_00be0fe0(char* apPath, ShaderMacroX* apMacros, const char* apProfile, char* apName);
-    NiD3DPixelShader* FUN_00be1750(char* apPath, ShaderMacroX* apMacros, const char* apProfile, char* apName);
+    NiD3DVertexShader* BSShader_CompileVertexShaderHLSL(char* apPath, ShaderMacroX* apMacros, const char* apProfile, char* apName);
+    NiD3DPixelShader* BSShader_CompilePixelShaderHLSL(char* apPath, ShaderMacroX* apMacros, const char* apProfile, char* apName);
     void CreateShaders();
 };
 
@@ -401,7 +401,7 @@ void SpeedTreeFrondShaderX::CreateShaders()
         {
             FUN_00be0c00(kVertexShaders[i].pFile, acPath);
             sprintf_s(acName, 0x104, "STFROND%03i.vso", i);
-            m_pFrondVertexShaderVariants[i] = FUN_00be0fe0(acPath, kVertexShaders[i].kMacros, "vs_1_1", acName);
+            m_pFrondVertexShaderVariants[i] = BSShader_CompileVertexShaderHLSL(acPath, kVertexShaders[i].kMacros, "vs_1_1", acName);
         }
         else
         {
@@ -418,7 +418,7 @@ void SpeedTreeFrondShaderX::CreateShaders()
             {
                 FUN_00be0c00(kPixelShaders[i].pFile, acPath);
                 sprintf_s(acName, 0x104, "STFROND2%03i.pso", i);
-                m_pFrondPixelShaderVariants[i] = FUN_00be1750(acPath, kPixelShaders[i].kMacros, pPixelProfile, acName);
+                m_pFrondPixelShaderVariants[i] = BSShader_CompilePixelShaderHLSL(acPath, kPixelShaders[i].kMacros, pPixelProfile, acName);
             }
             else
             {
@@ -434,7 +434,7 @@ void SpeedTreeFrondShaderX::CreateShaders()
             {
                 FUN_00be0c00(kPixelShaders[i].pFile, acPath);
                 sprintf_s(acName, 0x104, "STFROND%03i.pso", i);
-                m_pFrondPixelShaderVariants[i] = FUN_00be1750(acPath, kPixelShaders[i].kMacros, pPixelProfile, acName);
+                m_pFrondPixelShaderVariants[i] = BSShader_CompilePixelShaderHLSL(acPath, kPixelShaders[i].kMacros, pPixelProfile, acName);
             }
             else
             {
@@ -446,8 +446,8 @@ void SpeedTreeFrondShaderX::CreateShaders()
 
 struct DebugShaderLoader : BloodSplatterBeamShader
 {
-    NiD3DVertexShader* FUN_00be0fe0(char*, ShaderMacroX*, const char*, char*);
-    NiD3DPixelShader* FUN_00be1750(char*, ShaderMacroX*, const char*, char*);
+    NiD3DVertexShader* BSShader_CompileVertexShaderHLSL(char*, ShaderMacroX*, const char*, char*);
+    NiD3DPixelShader* BSShader_CompilePixelShaderHLSL(char*, ShaderMacroX*, const char*, char*);
     void LoadDebugShaders();
 };
 
@@ -465,7 +465,7 @@ void DebugShaderLoader::LoadDebugShaders()
     FUN_00ec61c0(&vertexDesc.kMacros[1], 0, 64);
     FUN_00be0c00(vertexDesc.pFile, path);
     sprintf_s(name, 260, "DEBUG.vso");
-    m_spTreeVertexShader = FUN_00be0fe0(path, vertexDesc.kMacros, "vs_1_1", name);
+    m_spTreeVertexShader = BSShader_CompileVertexShaderHLSL(path, vertexDesc.kMacros, "vs_1_1", name);
 
     ShaderDescX pixelDesc;
     pixelDesc.pFile = "imagespace\\1x\\p\\copy.p.hlsl";
@@ -474,7 +474,7 @@ void DebugShaderLoader::LoadDebugShaders()
     FUN_00ec61c0(&pixelDesc.kMacros[1], 0, 64);
     FUN_00be0c00(pixelDesc.pFile, path);
     sprintf_s(name, 260, "DEBUG00.pso");
-    m_spPixelShaderVariants[0] = FUN_00be1750(path, pixelDesc.kMacros, profile, name);
+    m_spPixelShaderVariants[0] = BSShader_CompilePixelShaderHLSL(path, pixelDesc.kMacros, profile, name);
 
     ShaderDescX maskedPixelDesc;
     maskedPixelDesc.pFile = "imagespace\\1x\\p\\copy.p.hlsl";
@@ -484,7 +484,7 @@ void DebugShaderLoader::LoadDebugShaders()
     FUN_00ec61c0(&maskedPixelDesc.kMacros[1].Definition, 0, 60);
     FUN_00be0c00(maskedPixelDesc.pFile, path);
     sprintf_s(name, 260, "DEBUG01.pso");
-    m_spPixelShaderVariants[1] = FUN_00be1750(path, maskedPixelDesc.kMacros, profile, name);
+    m_spPixelShaderVariants[1] = BSShader_CompilePixelShaderHLSL(path, maskedPixelDesc.kMacros, profile, name);
 }
 
 struct QuadData : NiMemObject
@@ -520,7 +520,7 @@ struct QuadData : NiMemObject
     QuadData(bool, bool, unsigned short, int, int, int, int, int, int);
     bool FUN_00a87ae0(int, int, int);
     bool SetRectangle(int, float, float, float, float);
-    bool FUN_00a88130(int, int, float, float, float, float);
+    bool NiScreenElementsData_SetTextures(int, int, float, float, float, float);
     void FUN_00a87900();
 };
 struct QuadUpdate
@@ -596,13 +596,13 @@ struct ScreenQuad : NiScreenElements
     }
     bool Texture(int a, int b, float c, float d, float e, float f)
     {
-        return GetData()->FUN_00a88130(a, b, c, d, e, f);
+        return GetData()->NiScreenElementsData_SetTextures(a, b, c, d, e, f);
     }
     void Finish()
     {
         GetData()->FUN_00a87900();
     }
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
     void Update(QuadUpdate&);
 };
 struct PixelConstantMap : NiD3DShaderConstantMap
@@ -632,7 +632,7 @@ struct DebugShaderInit : BloodSplatterBeamShader
     {
         return static_cast<ScreenQuad*>(m_pMenuBackgroundScreenGeometry.m_pObject);
     }
-    bool FUN_00be0870();
+    bool BSShader_Initialize();
     bool InitDebugShader();
 };
 extern const float DAT_011ae620;
@@ -640,14 +640,14 @@ extern const float DAT_011ae620;
 // pdb: DebugShader::Initialize | DebugShader.obj | fnv360_0822_retail, ustr, medium
 bool DebugShaderInit::InitDebugShader()
 {
-    bool result = FUN_00be0870();
+    bool result = BSShader_Initialize();
     QuadUpdate update;
     m_pMenuBackgroundScreenGeometry = new ScreenQuad(new QuadData(false, false, 1, 1, 1, 4, 1, 2, 1));
     static_cast<ScreenQuad*>(m_pMenuBackgroundScreenGeometry.m_pObject)->Insert(4, 0, 0);
     static_cast<ScreenQuad*>(m_pMenuBackgroundScreenGeometry.m_pObject)->Rectangle(0, -1.0f, 1.0f, 2.0f, -2.0f);
     static_cast<ScreenQuad*>(m_pMenuBackgroundScreenGeometry.m_pObject)->Texture(0, 0, 0.0f, 0.0f, 1.0f, 1.0f);
     static_cast<ScreenQuad*>(m_pMenuBackgroundScreenGeometry.m_pObject)->Finish();
-    static_cast<ScreenQuad*>(m_pMenuBackgroundScreenGeometry.m_pObject)->FUN_00a5a040();
+    static_cast<ScreenQuad*>(m_pMenuBackgroundScreenGeometry.m_pObject)->NiAVObject_UpdateProperties();
     GetScreenQuad()->Update(update);
     if (!m_spFirstShaderConstantMap.m_pObject)
     {
@@ -721,7 +721,7 @@ struct RenderRectangle
 
 struct RenderView
 {
-    void FUN_00a88020(int flags, float x, float y, float width, float height);
+    void NiScreenElementsData_SetRectangle(int flags, float x, float y, float width, float height);
     void FUN_00a87900();
 };
 
@@ -782,7 +782,7 @@ struct RenderContext : RenderResource
     {
         this->owner = owner;
     }
-    void FUN_00a87790(void* device);
+    void NiScreenElements_Draw(void* device);
 };
 
 struct DisplayTarget
@@ -1087,7 +1087,7 @@ void RenderOwner::DrawSlots(void* destination)
             float by = fTileY * DAT_01011598 + 1.0f;
             float fSizeX = fScaleX * DAT_0106b168;
             float fSizeY = fScaleY * DAT_010760f0;
-            context.m_pObject->GetView()->FUN_00a88020(0, bx, by, fSizeX, fSizeY);
+            context.m_pObject->GetView()->NiScreenElementsData_SetRectangle(0, bx, by, fSizeX, fSizeY);
             context.m_pObject->GetView()->FUN_00a87900();
             context.m_pObject->SetOwner(this);
             DrawFrame(context.m_pObject);
@@ -1095,7 +1095,7 @@ void RenderOwner::DrawSlots(void* destination)
             {
                 DAT_011f4748->PrepareFrame(&viewportRect);
             }
-            context.m_pObject->FUN_00a87790(DAT_011f4748);
+            context.m_pObject->NiScreenElements_Draw(DAT_011f4748);
             slots[GetIndex()] = 0;
             context.m_pObject->SetOwner(0);
         }

@@ -6,7 +6,7 @@
 extern "C" void* g_01202688;
 void* __cdecl BSAnimNotes_GetRTTI();
 
-// FUN_00c26de0: NiPSysFieldModifier-style Update with attenuation - per-particle
+// NiPSysVortexFieldModifier_Update: NiPSysFieldModifier-style Update with attenuation - per-particle
 // force from FUN_00c26820, scaled by magnitude * dt / dist^attenuation.
 extern "C" double __cdecl pow(double, double);
 
@@ -36,7 +36,7 @@ struct TMatrix3
 {
     float m_afEntries[3][3];
 
-    TPoint3 FUN_004b4500(const TPoint3& kPt) const;
+    TPoint3 NiMatrix3_OperatorMultiply_2(const TPoint3& kPt) const;
 };
 
 struct NiTransform
@@ -157,8 +157,8 @@ struct TFieldModifier
     float m_fFieldStrength;
     TPoint3 m_kLightVector;
 
-    void FUN_00c26de0(float fTime, TPSysData* pkData);
-    void FUN_00c269b0(float fTime, TPSysData* pkData);
+    void NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pkData);
+    void NiPSysVortexFieldModifier_UpdateNoAttenuation(float fTime, TPSysData* pkData);
     void FUN_00c26c00(float fTime, TPSysData* pkData);
     __declspec(noalias) TPoint3 FUN_00c26820(const TPoint3& kFieldPos, const TPoint3& kFieldDir, const TPoint3& kPos);
 };
@@ -166,7 +166,7 @@ struct TFieldModifier
 // @fnv 0x00c26de0
 // pdb: NiPSysVortexFieldModifier::Update | NiPSysVortexFieldModifier.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, pkData
-void TFieldModifier::FUN_00c26de0(float fTime, TPSysData* pkData)
+void TFieldModifier::NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pkData)
 {
     if (m_fInfluence == 0.0f)
         return;
@@ -180,7 +180,7 @@ void TFieldModifier::FUN_00c26de0(float fTime, TPSysData* pkData)
     if (m_fFieldAttenuation == 0.0f)
     {
         if (m_bEnableMaxDistance)
-            FUN_00c269b0(fTime, pkData);
+            NiPSysVortexFieldModifier_UpdateNoAttenuation(fTime, pkData);
         else
             FUN_00c26c00(fTime, pkData);
         return;
@@ -196,7 +196,7 @@ void TFieldModifier::FUN_00c26de0(float fTime, TPSysData* pkData)
     {
         NiTransform kFieldToPSys = kInvPSys.FUN_0062c250(kFieldXform);
         TPoint3 kFieldPos = kFieldToPSys.m_kTranslation;
-        TPoint3 kFieldDir = kFieldToPSys.m_kOrientation.FUN_004b4500(m_kLightVector);
+        TPoint3 kFieldDir = kFieldToPSys.m_kOrientation.NiMatrix3_OperatorMultiply_2(m_kLightVector);
         kFieldDir.FUN_004a0c10();
 
         for (unsigned short i = 0; i < pkData->GetShaderParticleCount(); i++)

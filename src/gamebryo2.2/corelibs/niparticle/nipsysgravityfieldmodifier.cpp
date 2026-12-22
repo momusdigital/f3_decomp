@@ -74,7 +74,7 @@ struct CtorHelper
 };
 struct CopyHelper
 {
-    void FUN_00c32020(NiPSysGravityFieldModifier*, CloningProcess&);
+    void NiPSysFieldModifier_CopyMembers(NiPSysGravityFieldModifier*, CloningProcess&);
 };
 struct CloneHelper
 {
@@ -91,7 +91,7 @@ NiObject* CloneHelper::Clone(CloningProcess& kCloning)
         pkObject = ((CtorHelper*)pMemory)->Ctor();
     else
         pkObject = 0;
-    ((CopyHelper*)this)->FUN_00c32020(pkObject, kCloning);
+    ((CopyHelper*)this)->NiPSysFieldModifier_CopyMembers(pkObject, kCloning);
     *(NiPoint3*)((char*)pkObject + 0x30) = *(NiPoint3*)((char*)this + 0x30);
     *(NiPoint3*)((char*)pkObject + 0x3c) = *(NiPoint3*)((char*)this + 0x30);
     ((NiPoint3*)((char*)pkObject + 0x3c))->ComputeMagnitude();
@@ -118,7 +118,7 @@ struct S_00c26db0_Vec
     int unk00;
     int unk04;
     int unk08;
-    char FUN_00439090(const S_00c26db0_Vec* other);
+    char NiPoint3_OperatorNotEquals(const S_00c26db0_Vec* other);
 };
 struct S_00c26db0_Base
 {
@@ -134,20 +134,21 @@ struct S_00c26db0_Base
     int unk24;
     int unk28;
     int unk2c;
-    bool FUN_00c32060(S_00c26db0_Base* other);
+    bool NiPSysFieldModifier_IsEqual(S_00c26db0_Base* other);
 };
 struct S_00c26db0_Obj : S_00c26db0_Base
 {
     S_00c26db0_Vec m_v;
-    char FUN_00c26db0(S_00c26db0_Obj* other);
+    char NiPSysVortexFieldModifier_IsEqual(S_00c26db0_Obj* other);
 };
 // @fnv 0x00c26db0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysVortexFieldModifier::IsEqual | NiPSysVortexFieldModifier.obj | tesv_win, hash, low
-char S_00c26db0_Obj::FUN_00c26db0(S_00c26db0_Obj* other)
+char S_00c26db0_Obj::NiPSysVortexFieldModifier_IsEqual(S_00c26db0_Obj* other)
 {
-    if (!FUN_00c32060(other))
+    if (!NiPSysFieldModifier_IsEqual(other))
         return 0;
-    return !other->m_v.FUN_00439090(&m_v);
+    return !other->m_v.NiPoint3_OperatorNotEquals(&m_v);
 }
 
 extern "C" float DAT_011a9478;
@@ -200,13 +201,14 @@ struct FUN_00c2aa70_Unit
 
 struct FUN_00c2aa70_Class : NiPSysGravityFieldModifier
 {
-    void FUN_00c2aa70(NiStream& s);
+    void NiPSysGravityFieldModifier_LoadBinary(NiStream& s);
 };
 
 // Loads the base modifier and a NiPoint3 from the stream, copies the point to offset 0x3c and calls FUN_004a0c10 on it.
 // @fnv 0x00c2aa70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysGravityFieldModifier::LoadBinary | NiPSysGravityFieldModifier.obj | tesv_win, caller_sim, low
-void FUN_00c2aa70_Class::FUN_00c2aa70(NiStream& aStream)
+void FUN_00c2aa70_Class::NiPSysGravityFieldModifier_LoadBinary(NiStream& aStream)
 {
     ((FUN_00c2aa70_Base*)this)->LoadBinary(aStream);
     FUN_00c2aa70_Vec* a = (FUN_00c2aa70_Vec*)((char*)this + 0x30);
@@ -452,10 +454,10 @@ struct Point141
 struct Matrix141
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    Point141 FUN_004b4500(const Point141*) const;
+    Point141 NiMatrix3_OperatorMultiply_2(const Point141*) const;
     Point141 operator*(const Point141& p) const
     {
-        return FUN_004b4500(&p);
+        return NiMatrix3_OperatorMultiply_2(&p);
     }
 };
 struct Transform141

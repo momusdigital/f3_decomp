@@ -14,7 +14,7 @@ extern unsigned char DAT_01178275;
 extern unsigned char DAT_01179580;
 
 // pdb: Interface::GetInventoryMenuVisible | Interface.obj | fnv360_0822_retail, call_seq, medium
-unsigned char FUN_00619a80()
+unsigned char Interface_GetInventoryMenuVisible()
 {
     return DAT_011797c5;
 }
@@ -50,7 +50,7 @@ unsigned char FUN_0076cec0()
 }
 
 // pdb: NiBinaryStream::GetEndianMatchHint | NiBinaryStream.obj | fnv360_0822_retail, call_gap_sim, medium
-unsigned char FUN_0089f4f0()
+unsigned char NiBinaryStream_GetEndianMatchHint()
 {
     return DAT_01091cec;
 }
@@ -62,7 +62,8 @@ unsigned char FUN_00b85df0()
 }
 
 // pdb: CSpeedTreeRT::GetTextureFlip | SpeedTreeRT.obj | fnv360_0721_beta, call_seq, low
-unsigned char FUN_00ba1920()
+// name: medium confidence, the symbol link and a separate reading agree
+unsigned char CSpeedTreeRT_GetTextureFlip()
 {
     return DAT_01178275;
 }

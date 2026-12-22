@@ -43,7 +43,7 @@ struct S_00dad4d0_Set
         return *(unsigned short*)((char*)&entries[count] + (off >> 3));
     }
 };
-void __fastcall FUN_00dae220(int unused, S_00dad640_Set* set);
+void __fastcall hkGskManifold_garbageCollect(int unused, S_00dad640_Set* set);
 
 #include <xmmintrin.h>
 
@@ -273,10 +273,10 @@ struct S_00dae220_Set
 };
 
 // @f3 0x00a38060
-// Proposed name (inferred, medium confidence): hkGskManifold_garbageCollect
+// name: inferred, medium confidence: hkGskManifold_garbageCollect
 #include <intrin.h>
 
-void __fastcall FUN_00dae220(int unused, S_00dae220_Set* set)
+void __fastcall hkGskManifold_garbageCollect(int unused, S_00dae220_Set* set)
 {
     __declspec(align(16)) float usedWords[4];
     usedWords[3] = 0.0f;
@@ -392,7 +392,7 @@ static inline S_00dad4d0_Entry& ContactEntry(ContactManifold* set, unsigned inde
     return *reinterpret_cast<S_00dad4d0_Entry*>(reinterpret_cast<char*>(set) + 4 + index * 8);
 }
 
-static void __fastcall FUN_00dae220(int, ContactManifold* set);
+static void __fastcall hkGskManifold_garbageCollect(int, ContactManifold* set);
 
 // @f3 0x00a3a420
 static void __fastcall FUN_00a38060(int, ContactManifold* set)
@@ -578,7 +578,7 @@ static void __fastcall FUN_00a38060(int, ContactManifold* set)
 namespace f3m_00a3a420 {
 
 
-struct CacheShim { int FUN_00a398e0(); };
+struct CacheShim { int hkGskManifold_findRedundant5thPoint(); };
 
 
 struct RecShim { void FUN_00a2b780(const ContactRecord& source); };
@@ -620,7 +620,7 @@ int hkGskManifold_addPoint(ContactManifold* set, void* a, void* b, void* c, Cont
 
 
 
-        int index = reinterpret_cast<f3m_00a3a420::CacheShim*>(cache)->FUN_00a398e0();
+        int index = reinterpret_cast<f3m_00a3a420::CacheShim*>(cache)->hkGskManifold_findRedundant5thPoint();
 
 
 
@@ -1118,7 +1118,7 @@ int hkGskManifold_addPoint(ContactManifold* set, void* a, void* b, void* c, Cont
 
 
 // Compact the shared vertex table and re-encode every contact's offsets.
-static void __fastcall FUN_00dae220(int, ContactManifold* set)
+static void __fastcall hkGskManifold_garbageCollect(int, ContactManifold* set)
 {
     __declspec(align(16)) unsigned int usedWords[4];
     _mm_store_ps(reinterpret_cast<float*>(usedWords), _mm_setzero_ps());

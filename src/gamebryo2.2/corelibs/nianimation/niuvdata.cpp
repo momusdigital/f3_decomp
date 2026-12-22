@@ -11,12 +11,12 @@ extern void(__cdecl* DAT_011f38a0[])(void*);
 extern unsigned char DAT_011f3758[];
 struct S45280
 {
-    void FUN_00a45280(void* keys, unsigned int count, int type);
+    void NiUVData_ReplaceVOffsetAnim(void* keys, unsigned int count, int type);
 };
 // @fnv 0x00a45280
 // pdb: NiUVData::ReplaceVOffsetAnim | NiUVData.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pkKeys, uiNumKeys, eType
-void S45280::FUN_00a45280(void* keys, unsigned int count, int type)
+void S45280::NiUVData_ReplaceVOffsetAnim(void* keys, unsigned int count, int type)
 {
     void* oldKeys = *(void**)((char*)this + 0x18);
     if (oldKeys)
@@ -49,14 +49,14 @@ struct FUN_00a45340_shell
     unsigned int m_eRequestType;
     char m_pAuxiliaryObject[0x13];
     unsigned char m_ucKeyDataSize;
-    void FUN_00a45340(void* keys, unsigned int count, unsigned int type);
+    void NiUVData_ReplaceVTilingAnim(void* keys, unsigned int count, unsigned int type);
 };
 
 // Releases the previous key data, then stores the new keys, count and type (or clears them when keys or count is null/zero).
 // @fnv 0x00a45340
 // pdb: NiUVData::ReplaceVTilingAnim | NiUVData.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pkKeys, uiNumKeys, eType
-void FUN_00a45340_shell::FUN_00a45340(void* keys, unsigned int count, unsigned int type)
+void FUN_00a45340_shell::NiUVData_ReplaceVTilingAnim(void* keys, unsigned int count, unsigned int type)
 {
     if (m_pKeyArray)
         DAT_011f38a0[m_eRequestType](m_pKeyArray);
@@ -92,14 +92,14 @@ struct FUN_00a45220_shell
     unsigned int m_eRequestType;
     char _pad[0x34];
     unsigned char m_ucKeyDataSize;
-    void FUN_00a45220(TimedAnimationKey* keys, unsigned int numKeys, unsigned int type);
+    void NiUVData_ReplaceUOffsetAnim(TimedAnimationKey* keys, unsigned int numKeys, unsigned int type);
 };
 
 // Releases the current key array, then stores the new keys, count and type (or clears them when keys or numKeys is null/zero).
 // @fnv 0x00a45220
 // pdb: NiUVData::ReplaceUOffsetAnim | NiUVData.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pkKeys, uiNumKeys, eType
-void FUN_00a45220_shell::FUN_00a45220(TimedAnimationKey* keys, unsigned int numKeys, unsigned int type)
+void FUN_00a45220_shell::NiUVData_ReplaceUOffsetAnim(TimedAnimationKey* keys, unsigned int numKeys, unsigned int type)
 {
     if (m_pKeyArray)
         DAT_011f38a0[m_eRequestType](m_pKeyArray);
@@ -130,13 +130,13 @@ struct FUN_00a452e0_shell
     unsigned int m_eRequestType;
     unsigned char _pad1[0x4A - 0x2C];
     unsigned char m_ucKeyDataSize;
-    void FUN_00a452e0(void* keys, unsigned int count, unsigned int type);
+    void NiUVData_ReplaceUTilingAnim(void* keys, unsigned int count, unsigned int type);
 };
 // Releases the previous key array, then stores the new keys, count and type (or clears them when keys or count is null/zero).
 // @fnv 0x00a452e0
 // pdb: NiUVData::ReplaceUTilingAnim | NiUVData.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pkKeys, uiNumKeys, eType
-void FUN_00a452e0_shell::FUN_00a452e0(void* keys, unsigned int count, unsigned int type)
+void FUN_00a452e0_shell::NiUVData_ReplaceUTilingAnim(void* keys, unsigned int count, unsigned int type)
 {
     if (m_pKeyArray)
         DAT_011f38a0[m_eRequestType](m_pKeyArray);

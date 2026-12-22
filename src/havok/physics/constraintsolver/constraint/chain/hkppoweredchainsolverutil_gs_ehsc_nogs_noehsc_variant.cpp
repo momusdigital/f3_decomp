@@ -481,8 +481,8 @@ struct __declspec(align(16)) BufB
 };
 extern void __cdecl ResetJacobianRows(int a, int b, void* c, void* d);
 extern void __cdecl FUN_00df07c0(int a, void* b);
-extern void __cdecl FUN_00e29250(void* a, void* b);
-extern void __cdecl FUN_00e29470(void* a, void* b, int c);
+extern void __cdecl hkMatrix6SetTranspose(void* a, void* b);
+extern void __cdecl hkMatrix6SetMul(void* a, void* b, int c);
 extern void __cdecl FUN_00e29380(void* a, void* b);
 extern void __cdecl FUN_00e298f0(void* a, void* b);
 extern float DAT_0104da4c;
@@ -652,6 +652,7 @@ struct PoweredChain
 };
 
 // @f3 0x00a7b050
+// name: medium confidence, the symbol link and a separate reading agree
 struct ScalarVec4A7B
 {
     __forceinline void setZero4() { components[0] = components[1] = components[2] = components[3] = 0; }
@@ -682,7 +683,7 @@ struct ScalarQuadA7B
 };
 // pdb: hkPoweredChain_ScanAndDisableMotors | hkpPoweredChainSolverUtil.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: info, modifiedConstraintIndex, modifiedCoordinateIndex, impulse, motorsState
-extern "C" void __cdecl FUN_00df1260(PoweredChain* chain, int* chosenConstraint, int* chosenAxis, float* chosenImpulse)
+extern "C" void __cdecl hkPoweredChain_ScanAndDisableMotors(PoweredChain* chain, int* chosenConstraint, int* chosenAxis, float* chosenImpulse)
 {
     const ScalarQuadA7B* target = (const ScalarQuadA7B*)(chain->m_velocities + 1);
     float worst = 0.0f;

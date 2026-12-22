@@ -57,7 +57,7 @@ void __thiscall FUN_00c2b570_class::FUN_00c2b570(float fValue)
     unk3C->unk28 = fValue;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct S_00c2b580_Base
 {
@@ -84,7 +84,7 @@ struct S_00c2b580_TargetObj : S_00c2b580_Base
     int unk3C;
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     static void operator delete(void*, unsigned int) throw()
     {}
@@ -94,16 +94,16 @@ struct S_00c2b580_TargetObj : S_00c2b580_Base
 
 struct S_00c2b580
 {
-    void __thiscall FUN_00c32de0(void* obj, void* arg);
+    void __thiscall NiPSysModifierBoolCtlr_CopyMembers(void* obj, void* arg);
     void* __thiscall CreateTargetObj(void* arg);
 };
 
-// Allocates a S_00c2b580_TargetObj, initializes it via FUN_00c32de0 with arg, and returns it.
+// Allocates a S_00c2b580_TargetObj, initializes it via NiPSysModifierBoolCtlr_CopyMembers with arg, and returns it.
 // @fnv 0x00c2b580
 // pdb: NiPSysEmitterPlanarAngleCtlr::CreateClone | NiPSysEmitterPlanarAngleCtlr.obj | tesv_win, caller_sim, low
 void* __thiscall S_00c2b580::CreateTargetObj(void* arg)
 {
     S_00c2b580_TargetObj* obj = new S_00c2b580_TargetObj();
-    FUN_00c32de0(obj, arg);
+    NiPSysModifierBoolCtlr_CopyMembers(obj, arg);
     return obj;
 }

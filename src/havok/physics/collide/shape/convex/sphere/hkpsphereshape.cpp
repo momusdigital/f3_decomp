@@ -11,9 +11,10 @@ int __cdecl FUN_00cd8050()
 }
 
 // @fnv 0x00cd87f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSphereShape::calcSizeForSpu | hkpSphereShape.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: input, spuBufferSizeLeft
-int __stdcall FUN_00cd87f0(int a1, int a2)
+int __stdcall hkpSphereShape_calcSizeForSpu(int a1, int a2)
 {
     return 0x20;
 }
@@ -28,7 +29,7 @@ extern "C" __m128 _mm_add_ps(__m128, __m128);
 
 #include "havok/hkMonitorStream.h"
 
-void* __cdecl FUN_00cd85c0(void* pvResult, float fValue, int a, int b);
+void* __cdecl hkpSphereUtil_castRayUtil(void* pvResult, float fValue, int a, int b);
 
 class HostCD81
 {
@@ -38,7 +39,7 @@ class HostCD81
     void* hkpSphereShape_castRayImpl(void* pvResult, int a, int b);
 };
 
-// Writes start and end timer commands to the TLS monitor stream around a call to FUN_00cd85c0, then returns pvResult.
+// Writes start and end timer commands to the TLS monitor stream around a call to hkpSphereUtil_castRayUtil, then returns pvResult.
 // @fnv 0x00cd8190
 // pdb: hkpSphereShape::castRayImpl | hkpSphereShape.obj | fnv360_0822_retail, ustr, high
 // pdb params: input, results
@@ -46,7 +47,7 @@ class HostCD81
 void* HostCD81::hkpSphereShape_castRayImpl(void* pvResult, int a, int b)
 {
     HK_TIMER_BEGIN("rcSphere", HK_NULL);
-    FUN_00cd85c0(pvResult, m_fValue, a, b);
+    hkpSphereUtil_castRayUtil(pvResult, m_fValue, a, b);
     HK_TIMER_END();
     return pvResult;
 }

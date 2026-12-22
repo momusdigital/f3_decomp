@@ -18,31 +18,31 @@ struct S_00e647e0 {
     hkBool m_bHasHit; char unk41; char unk42; char unk43;
     S_00e647e0_Input* m_pRayCastInput;
     void FUN_00e645b0(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
-    void FUN_00e63f10(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
+    void queryOBBOnTree(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
     hkBool SetupAndProcessShape(S_00e647e0_Input* input, const void* b, const void* c, const void* d);
 };
 // @f3 0x00a9ad60
 struct S_00e647e0_Shape;
 struct S_00e647e0_Stubs {
-    void FUN_00a9a9a0(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
-    void FUN_00a9a300(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
+    void hkpMoppEarlyExitObbVirtualMachine_generateQueryFromNode(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
+    void hkpMoppEarlyExitObbVirtualMachine_queryOBBOnTree(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
 };
 extern char DAT_0116d0a0;
-char __cdecl FUN_00a284b0(int key);
+char __cdecl hkpProcessFlyingColors(int key);
 // pdb: hkpMoppEarlyExitObbVirtualMachine::queryObb | hkpMoppEarlyExitObbVirtualMachine.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: code, BvToWorld, extent, radius
 hkBool S_00e647e0::SetupAndProcessShape(S_00e647e0_Input* input, const void* b, const void* c, const void* d) {
     if (!DAT_0116d0a0) {
-        DAT_0116d0a0 = FUN_00a284b0(4);
+        DAT_0116d0a0 = hkpProcessFlyingColors(4);
         if (!DAT_0116d0a0) return false;
     }
     m_pRayCastInput = input;
     S_00e647e0_Shape* shape = input->m_pCollisionShape;
     __declspec(align(16)) S_00e647e0_Local localData;
-    reinterpret_cast<S_00e647e0_Stubs*>(this)->FUN_00a9a9a0(c, b, d, &localData);
+    reinterpret_cast<S_00e647e0_Stubs*>(this)->hkpMoppEarlyExitObbVirtualMachine_generateQueryFromNode(c, b, d, &localData);
     localData.unk44 = 0;
     m_bHasHit = false;
-    reinterpret_cast<S_00e647e0_Stubs*>(this)->FUN_00a9a300(&localData, shape);
+    reinterpret_cast<S_00e647e0_Stubs*>(this)->hkpMoppEarlyExitObbVirtualMachine_queryOBBOnTree(&localData, shape);
     return m_bHasHit;
 }
 

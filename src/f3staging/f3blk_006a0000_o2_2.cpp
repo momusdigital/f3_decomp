@@ -455,11 +455,11 @@ public:
     virtual void vf1C8();
     virtual void vf1CC();
     virtual NiNameHolder* GetNameHolder();
-    void FUN_006b3930();
+    void MagicProjectile_KillAreaEffectGeometry();
 };
 
 // pdb: MagicProjectile::KillAreaEffectGeometry | MagicProjectile.obj | fnv360_0822_retail, call_seq, medium
-void NiNameOwner::FUN_006b3930()
+void NiNameOwner::MagicProjectile_KillAreaEffectGeometry()
 {
     NiNamedObject* result = GetNameHolder() ? GetNameHolder()->AttachName(NiFixedString("MagicAreaDisplay")) : 0;
     if (result) {
@@ -473,9 +473,9 @@ void NiNameOwner::FUN_006b3930()
 // @f3 0x006b3e70
 namespace f3m_006b3e70 {
 namespace f3m_6b3e70 {
-class QHeap { public: void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
+class QHeap { public: void* MemoryManager_Allocate(unsigned int bytes); void MemoryManager_Deallocate(void* p); };
 extern QHeap DAT_01090a78;
-struct QClock { float FUN_0078bd10(); };
+struct QClock { float ProcessLists_GetSystemTimeClock(); };
 extern QClock DAT_0107c0a0;
 }
 
@@ -483,8 +483,8 @@ struct Q6bPoint { float x, y, z; };
 
 class FUN_0073a860 {
 public:
-    static void* operator new(unsigned int n) { return f3m_6b3e70::DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { f3m_6b3e70::DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return f3m_6b3e70::DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { f3m_6b3e70::DAT_01090a78.MemoryManager_Deallocate(p); }
     FUN_0073a860();
     int unk00;
     int unk04;
@@ -851,25 +851,25 @@ public:
     int unk94;
     int unk98;
     float unk9c;
-    void FUN_004eeae0(Q6bPoint* p);
-    void FUN_004e86c0(Q6bPoint p);
-    void FUN_00764ec0(int v);
+    void TESObjectREFR_SetLocationOnReference(Q6bPoint* p);
+    void TESObjectREFR_SetAngleOnReference(Q6bPoint p);
+    void MobileObject_SetParentCell(int v);
     void TESObjectREFR_SetObjectReference(int v);
 };
-int FUN_006b3860();
+int MagicProjectile_GetDummyObjectReference();
 
 // pdb: MagicProjectile::MagicProjectile | MagicProjectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCaster, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation
 Q6b3e70::Q6b3e70(Q6bForm* form, int a, int b, int c, Q6bPoint pos, Q6bPoint rot)
     : unk88(0.0f), unk8c(form), unk90(a), unk94(b), unk98(c)
 {
-    unk9c = f3m_6b3e70::DAT_0107c0a0.FUN_0078bd10();
+    unk9c = f3m_6b3e70::DAT_0107c0a0.ProcessLists_GetSystemTimeClock();
     unk84 = unk80 = 0.0f;
     unk60 = new FUN_0073a860();
-    FUN_004eeae0(&pos);
-    FUN_004e86c0(rot);
+    TESObjectREFR_SetLocationOnReference(&pos);
+    TESObjectREFR_SetAngleOnReference(rot);
     Q6bData* d = form->Get2c();
-    if (d) FUN_00764ec0(d->unk3c);
-    TESObjectREFR_SetObjectReference(FUN_006b3860());
+    if (d) MobileObject_SetParentCell(d->unk3c);
+    TESObjectREFR_SetObjectReference(MagicProjectile_GetDummyObjectReference());
 }
 }   // namespace f3m_006b3e70

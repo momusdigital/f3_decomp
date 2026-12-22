@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00924630
+// name: inferred, medium confidence (two separate readings agree): hkQuaternion::setFlippedRotation
 #include <math.h>
 namespace f3m_00924630 {
 
@@ -13,10 +14,10 @@ struct F3M_00924630
     float z;
     float w;
 
-    void FUN_00924630(const float* v);
+    void hkQuaternion_setFlippedRotation(const float* v);
 };
 
-void F3M_00924630::FUN_00924630(const float* v)
+void F3M_00924630::hkQuaternion_setFlippedRotation(const float* v)
 {
     __declspec(align(16)) float w[4];
     int i0 = 0;
@@ -106,7 +107,7 @@ struct S {float value; S(float f):value(f){}};
 struct U {float x,y,z,w;};
 struct __declspec(align(16)) V { float x,y,z,w;
  void hkVector4_setTransformedPos(void*,const V*);
- void FUN_008d2a80(const void*,const V*);
+ void hkVector4_setMul3(const void*,const V*);
  void copy(const U&a){x=a.x;y=a.y;z=a.z;w=a.w;}
  void sub(const V&a,const V&b){x=a.x-b.x;y=a.y-b.y;z=a.z-b.z;w=a.w-b.w;}
  void scale(const V&a,const S& s){float f=s.value;x=f*a.x;y=f*a.y;z=f*a.z;w=f*a.w;}
@@ -118,7 +119,7 @@ struct __declspec(align(16)) V { float x,y,z,w;
 };
 struct __declspec(align(16)) M { V a,b,c;
  void hkMatrix3_setCrossSkewSymmetric(const V*);
- void FUN_0096ce80(const M*,const M*);
+ void hkMatrix3_setMul(const M*,const M*);
  void FUN_0096cca0(const M*);
  int FUN_0096c8f0(float);
  void diagonal(float f){a.y=0.0f;a.z=0.0f;a.w=0.0f;b.x=0.0f;b.z=0.0f;b.w=0.0f;c.x=0.0f;c.y=0.0f;c.w=0.0f;a.x=f;b.y=f;c.z=f;}
@@ -194,7 +195,7 @@ struct Motion {
  int unkc0;
  int unkc4;
  int unkc8;
- float invMass; U linearVelocity,angularVelocity; float FUN_008f8410();
+ float invMass; U linearVelocity,angularVelocity; float hkpMotion_getMass_2();
 };
 struct Body {
  int unk00;
@@ -249,7 +250,7 @@ struct Body {
  int unkc4;
  int unkc8;
  int unkcc;
- Motion motion; Motion* hkpRigidBody_getStoredDynamicMotion(); void FUN_0090b500(); void FUN_00917120(const V*,V*);
+ Motion motion; Motion* hkpRigidBody_getStoredDynamicMotion(); void FUN_0090b500(); void hkpRigidBody_getPointVelocity(const V*,V*);
 };
 struct Step {float start,end,dt,invDt;};
 struct Action {
@@ -275,20 +276,20 @@ void Action::hkpMouseSpringAction_applyAction(const Step& step){
  cross.hkMatrix3_setCrossSkewSymmetric(&r);
  motion->inertia(&inertia);
  K.diagonal(scalar);
- temp.FUN_0096ce80(&cross,&inertia);
- temp2.FUN_0096ce80(&temp,&cross);
+ temp.hkMatrix3_setMul(&cross,&inertia);
+ temp2.hkMatrix3_setMul(&temp,&cross);
  K.FUN_0096cca0(&temp2);
  if(K.FUN_0096c8f0(DAT_00e3723c)==0){
  lin.copy(rb->motion.linearVelocity); scalar=tau; lin.scale(lin,scalar);
  rb->FUN_0090b500(); rb->motion.linear(&lin);
  ang.copy(rb->motion.angularVelocity); scalar=tau; ang.scale(ang,scalar);
  rb->FUN_0090b500(); rb->motion.angular(&ang);
- rb->FUN_00917120(&world,&r);
+ rb->hkpRigidBody_getPointVelocity(&world,&r);
  scalar=elasticity*step.invDt; spring.scale(delta,scalar);
  scalar=damping; spring.addscale(r,scalar);
- impulse.FUN_008d2a80(&K,&spring); impulse.neg();
+ impulse.hkVector4_setMul3(&K,&spring); impulse.neg();
  len=impulse.dot(impulse);
- scalar=motion->FUN_008f8410(); maxImpulse=step.dt*scalar*maxForce;
+ scalar=motion->hkpMotion_getMass_2(); maxImpulse=step.dt*scalar*maxForce;
  if(len>maxImpulse*maxImpulse){len=(float)sqrt(len);len=1.0f/len;len=len*maxImpulse;impulse.scale(impulse,len);}
  rb->FUN_0090b500(); rb->motion.impulse(&impulse,&world);
  for(int i=0;i<count;++i)callbacks[i](this,step,impulse);
@@ -297,13 +298,13 @@ void Action::hkpMouseSpringAction_applyAction(const Step& step){
 }   // namespace f3m_0092ded0
 
 // @f3 0x00936710
-// Proposed name (inferred, medium confidence): getAtomTypeValue
+// name: inferred, medium confidence: getAtomTypeValue
 namespace f3m_00936710 {
 // getTypeValueFromEnumName (static, hkCompat_hk400b1_hk400b2.cpp) written from the Havok 5.5.0 SDK (hkCompat.lib,
 // hkCompat_hk400b1_hk400b2.obj, hybrid debug records lines 258-263: one call chain on line 260, HK_ASSERT on line 261
 // (compiled out without HK_DEBUG), return on line 262). Accessor classes as declared in
 // hk550\Source\Common\Base\Reflection\hkClassMemberAccessor.h (hkClassAccessor::member body verbatim). The pack names the
-// function ?FUN_00936710@@YAFPAXPBD@Z, so the accessor arrives as void*. Caller: setBallSocketAtomData shape (same object).
+// function ?getAtomTypeValue@@YAFPAXPBD@Z, so the accessor arrives as void*. Caller: setBallSocketAtomData shape (same object).
 namespace f3m_00936710 {
 typedef short hkInt16;
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
@@ -352,7 +353,7 @@ hkClassMemberAccessor hkClassAccessor::member(const char* memberName) const
 }
 }
 
-static short FUN_00936710(void* memAcc, const char* typeName)
+static short getAtomTypeValue(void* memAcc, const char* typeName)
 {
     int ret;
     static_cast<const f3m_00936710::hkClassAccessor*>(memAcc)->member("type").getClassMember().getEnumClass().getValueOfName(typeName, &ret);
@@ -365,7 +366,7 @@ void setBallSocketAtomData(hkClassAccessor& ballSocket)
     static hkInt16 TYPE_BALL_SOCKET = -1;
     if (TYPE_BALL_SOCKET == -1)
     {
-        TYPE_BALL_SOCKET = FUN_00936710(&ballSocket, "TYPE_BALL_SOCKET");
+        TYPE_BALL_SOCKET = getAtomTypeValue(&ballSocket, "TYPE_BALL_SOCKET");
     }
     ballSocket.member("type").asInt16() = TYPE_BALL_SOCKET;
 }
@@ -373,8 +374,9 @@ void setBallSocketAtomData(hkClassAccessor& ballSocket)
 }   // namespace f3m_00936710
 
 // @f3 0x00929670
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00929670 {
-// FUN_00929670 = Havok 5.5.0 hkpWorldOperationUtil::setRigidBodyMotionType (hkpDynamics.lib, hkpWorldOperationUtil.obj).
+// hkpWorldOperationUtil_setRigidBodyMotionType = Havok 5.5.0 hkpWorldOperationUtil::setRigidBodyMotionType (hkpDynamics.lib, hkpWorldOperationUtil.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp is not shipped); reduced from
 // sdk_final.cpp with hktrim.py. Declarations and inline bodies are SDK text in reduced form. See note.txt.
 namespace f3m_00929670 {
@@ -1838,7 +1840,7 @@ class hkpWorldOperationUtil
 		static void __cdecl removeAttachedActionsFromFixedIsland  ( hkpWorld* world, hkpEntity* entity, hkArray<hkpAction*>& actionsToBeMoved );
 		static void __cdecl removeAttachedActionsFromDynamicIsland( hkpWorld* world, hkpEntity* entity, hkArray<hkpAction*>& actionsToBeMoved );
 		static void __cdecl addActionsToEntitysIsland             ( hkpWorld* world, hkpEntity* entity, hkArray<hkpAction*>& actionsToBeMoved );
-		static void __cdecl FUN_00929670( hkpRigidBody* body, hkpMotion::MotionType newState, hkpEntityActivation initialActivationState, hkpUpdateCollisionFilterOnEntityMode queryBroadPhaseForNewPairs);
+		static void __cdecl hkpWorldOperationUtil_setRigidBodyMotionType( hkpRigidBody* body, hkpMotion::MotionType newState, hkpEntityActivation initialActivationState, hkpUpdateCollisionFilterOnEntityMode queryBroadPhaseForNewPairs);
 	private:
 		static void __cdecl replaceMotionObject(hkpRigidBody* body, hkpMotion::MotionType newState, hkBool newStateNeedsInertia, hkBool oldStateNeedsInertia, hkpWorld* world );
 		static void __cdecl removeAttachedAgentsConnectingTheEntityAndAFixedPartnerEntityPlus( hkpAgentNnTrack& trackToScan, hkpEntity* entity, hkpAgentNnTrack& agentsRemoved, hkpMotion::MotionType newMotionType);
@@ -2009,7 +2011,7 @@ extern "C"
 
 // pdb: hkpWorldOperationUtil::setRigidBodyMotionType | hkpWorldOperationUtil.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: body, newState, initialActivationState, collisionFilterUpdateMode
-void hkpWorldOperationUtil::FUN_00929670( hkpRigidBody* body, hkpMotion::MotionType newState, hkpEntityActivation initialActivationState, hkpUpdateCollisionFilterOnEntityMode collisionFilterUpdateMode)
+void hkpWorldOperationUtil::hkpWorldOperationUtil_setRigidBodyMotionType( hkpRigidBody* body, hkpMotion::MotionType newState, hkpEntityActivation initialActivationState, hkpUpdateCollisionFilterOnEntityMode collisionFilterUpdateMode)
 {
 	hkpMotion::MotionType oldState = body->getMotionType();
 	if ( oldState == newState )

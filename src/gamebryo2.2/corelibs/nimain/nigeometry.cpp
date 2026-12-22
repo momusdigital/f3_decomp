@@ -96,14 +96,14 @@ void NiGeometry::UpdatePropertiesDownwardPass(NiPropertyState* state)
 
 
 // @fnv 0x00a5ac90
-// Proposed name (inferred, medium confidence): NiAVObject::CopyMembers
-void NiAVObject::FUN_00a5ac90(NiAVObject* dest, CloningProcess& process)
+// name: inferred, medium confidence: NiAVObject::CopyMembers
+void NiAVObject::NiAVObject_CopyMembers(NiAVObject* dest, CloningProcess& process)
 {
     ((NiObjectNET*)this)->CopyMemberData((NiObjectNET*)dest, process);
     dest->m_uFlags = m_uFlags | 0x80000;
     dest->m_kLocal = m_kLocal;
     if (m_kPropertyList.m_uiCount)
-        FUN_00a5abe0(dest, &m_kPropertyList, process);
+        CloneProperties(dest, &m_kPropertyList, process);
     if (m_spCollisionObject)
         dest->AssignCollisionObject(m_spCollisionObject->Clone(process));
 }
@@ -144,7 +144,7 @@ void NiGeometry::UpdateWorldBound()
         unsigned int savedFlags = flags;
         if ((unsigned char)(savedFlags >> 22) & 1)
         {
-            if (m_kWorldBound->FUN_00a92660(previous))
+            if (m_kWorldBound->NiColorA_OperatorEquals(previous))
                 savedFlags |= 0x400000;
             else
                 savedFlags &= ~0x400000;
@@ -291,7 +291,7 @@ struct NiRenderer
 };
 struct FUN_00a80610_shell : public NiGeometry
 {
-    void FUN_00a80610(NiRenderer*);
+    void NiGeometry_RenderImmediate(NiRenderer*);
 };
 
 struct DummyController
@@ -309,9 +309,10 @@ struct DummyController
 
 // Stores a pointer to this object's offset 0x9c into the renderer and, if the controller at this+0xc exists, runs its pre-display iterate.
 // @fnv 0x00a80610
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeometry::RenderImmediate | NiGeometry.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkRenderer
-void FUN_00a80610_shell::FUN_00a80610(NiRenderer* pkRenderer)
+void FUN_00a80610_shell::NiGeometry_RenderImmediate(NiRenderer* pkRenderer)
 {
     pkRenderer->m_pkCurrProp = &m_PropertyState;
     DummyController* pkController = (DummyController*)m_spControllers;
@@ -335,13 +336,13 @@ struct NiTriStrips;
 struct NiUpdateData;
 struct FUN_00a80650_shell : public NiGeometry
 {
-    void FUN_00a80650(NiRenderer*);
+    void NiGeometry_OnlyRenderImmediate(NiRenderer*);
 };
 
 // Stores a pointer to this+0x9C in the renderer and calls the virtual at offset 0xA8 on each node in the linked list at this+0x0C.
 // @fnv 0x00a80650
-// Proposed name (inferred, medium confidence): NiGeometry::OnlyRenderImmediate
-void FUN_00a80650_shell::FUN_00a80650(NiRenderer* pkRenderer)
+// name: inferred, medium confidence: NiGeometry::OnlyRenderImmediate
+void FUN_00a80650_shell::NiGeometry_OnlyRenderImmediate(NiRenderer* pkRenderer)
 {
     pkRenderer->m_pkCurrProp = &m_PropertyState;
     DummyController* pkController = (DummyController*)m_spControllers;
@@ -650,16 +651,17 @@ struct RegObj
 };
 struct FUN_00a80430_Holder : public NiGeometry
 {
-    bool FUN_00a59f00(NiStream&);
-    bool FUN_00a80430(NiStream&);
+    bool NiAVObject_RegisterStreamables(NiStream&);
+    bool NiGeometry_RegisterStreamables(NiStream&);
 };
-// Calls FUN_00a59f00 on kStream, then invokes vReg on the RegObj at offset 0xb8 and, if present, the one at 0xbc; returns false if the first call fails.
+// Calls NiAVObject_RegisterStreamables on kStream, then invokes vReg on the RegObj at offset 0xb8 and, if present, the one at 0xbc; returns false if the first call fails.
 // @fnv 0x00a80430
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeometry::RegisterStreamables | NiGeometry.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-bool FUN_00a80430_Holder::FUN_00a80430(NiStream& kStream)
+bool FUN_00a80430_Holder::NiGeometry_RegisterStreamables(NiStream& kStream)
 {
-    if (!FUN_00a59f00(kStream))
+    if (!NiAVObject_RegisterStreamables(kStream))
         return false;
     m_spModelData->RegisterStreamables(kStream);
     if (m_spSkinInstance)
@@ -683,7 +685,7 @@ void* FUN_00a80530_shell::FUN_00a80530()
 
 struct BaseStub
 {
-    void FUN_00a59e50(NiRenderer*);
+    void NiAVObject_PurgeRendererData(NiRenderer*);
 };
 struct GeomStub : BaseStub
 {
@@ -696,7 +698,7 @@ struct GeomStub : BaseStub
 // pdb: NiGeometry::PurgeRendererData | NiGeometry.obj | fnv360_0822_debug, vtable + bridge(vtable|objrun_prop) + skyrim(objopen_prop), high
 void GeomStub::NiGeometry_PurgeRendererData(NiRenderer* pkRenderer)
 {
-    BaseStub::FUN_00a59e50(pkRenderer);
+    BaseStub::NiAVObject_PurgeRendererData(pkRenderer);
     pkRenderer->UnkF0(m_spModelData);
     if (m_spSkinInstance)
     {
@@ -716,7 +718,7 @@ struct blob16
 };
 struct FUN_00a7ff60_shell : public NiGeometry
 {
-    void FUN_00a7ff60();
+    void NiGeometry_CalculateNormals();
 };
 
 // stand-in for the object stored at this+0xb8 (NiGeometryData-like), virtual slot 0xa0
@@ -766,8 +768,8 @@ struct FUN_00a7ff60_data
 };
 
 // @fnv 0x00a7ff60
-// Proposed name (inferred, medium confidence): NiGeometry::CalculateNormals
-void FUN_00a7ff60_shell::FUN_00a7ff60()
+// name: inferred, medium confidence: NiGeometry::CalculateNormals
+void FUN_00a7ff60_shell::NiGeometry_CalculateNormals()
 {
     ((FUN_00a7ff60_data*)m_spModelData.m_pObject)->CalculateNormals();
 }
@@ -858,12 +860,12 @@ struct S_00a80470_Data
 struct S_00a80470_Owner : public S_00a80470_Data
 {
     bool NiAVObject_IsEqual(S_00a80470_Data*);
-    bool FUN_00a80470(S_00a80470_Data*);
+    bool NiGeometry_IsEqual(S_00a80470_Data*);
 };
 
 // @fnv 0x00a80470
-// Proposed name (inferred, medium confidence): NiGeometry::IsEqual
-bool S_00a80470_Owner::FUN_00a80470(S_00a80470_Data* apData)
+// name: inferred, medium confidence: NiGeometry::IsEqual
+bool S_00a80470_Owner::NiGeometry_IsEqual(S_00a80470_Data* apData)
 {
     if (!NiAVObject_IsEqual(apData))
         return false;
@@ -889,23 +891,23 @@ bool S_00a80470_Owner::FUN_00a80470(S_00a80470_Data* apData)
 }
 
 extern const char* DAT_011f4acc;
-char* FUN_00a7d330(const char*);
-char* FUN_00a7d5a0(const char*, const void*);
-char* FUN_00a7d5e0(const char*, const char*);
-char* FUN_00a7d510(const char*, unsigned int);
+char* NiGetViewerString_2(const char*);
+char* NiGetViewerString_11(const char*, const void*);
+char* NiGetViewerString_12(const char*, const char*);
+char* NiGetViewerString_9(const char*, unsigned int);
 struct ViewerStrings
 {
     void* vtable;
     char** entries;
     unsigned short capacity, count, effectiveSize, growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
     void Add(char* text)
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
-        FUN_0096ae90(index, text);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, text);
     }
 };
 struct NamedRTTI
@@ -933,23 +935,23 @@ struct SkinInstanceInfo : NiObject
 };
 struct ViewerGeometry : NiGeometry
 {
-    void FUN_00a5ad00(ViewerStrings*);
-    void FUN_00a80e70(ViewerStrings*);
+    void NiAVObject_GetViewerStrings(ViewerStrings*);
+    void NiGeometry_GetViewerStrings(ViewerStrings*);
 };
 // @fnv 0x00a80e70
 // pdb: NiGeometry::GetViewerStrings | NiGeometry.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void ViewerGeometry::FUN_00a80e70(ViewerStrings* strings)
+void ViewerGeometry::NiGeometry_GetViewerStrings(ViewerStrings* strings)
 {
-    FUN_00a5ad00(strings);
-    strings->Add(FUN_00a7d330(DAT_011f4acc));
-    strings->Add(FUN_00a7d5a0("GeomData", static_cast<NiGeometryData*>(m_spModelData)));
+    NiAVObject_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_2(DAT_011f4acc));
+    strings->Add(NiGetViewerString_11("GeomData", static_cast<NiGeometryData*>(m_spModelData)));
     NiD3DShaderInterface* shader = m_spShader;
     if (shader)
-        strings->Add(FUN_00a7d5e0("shader", reinterpret_cast<NamedRTTI*>(shader->GetRTTI())->GetName()));
+        strings->Add(NiGetViewerString_12("shader", reinterpret_cast<NamedRTTI*>(shader->GetRTTI())->GetName()));
     SkinInstanceInfo* skin = static_cast<SkinInstanceInfo*>(m_spSkinInstance.m_pObject);
     if (skin && skin->partition)
-        strings->Add(FUN_00a7d510("skin partitions", skin->partition->GetCount()));
+        strings->Add(NiGetViewerString_9("skin partitions", skin->partition->GetCount()));
 }
 
 extern char* g_pcEmptyFixedString;
@@ -1157,13 +1159,14 @@ struct GeomStream
 
 struct FUN_00a80bf0_shell : public NiGeometry
 {
-    void FUN_00a80bf0(GeomStream& kStream);
+    void NiGeometry_LoadBinary(GeomStream& kStream);
 };
 
 // @fnv 0x00a80bf0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeometry::LoadBinary | NiGeometry.obj | fnv360_0822_retail, uconst, low
 // pdb params: kStream
-void FUN_00a80bf0_shell::FUN_00a80bf0(GeomStream& kStream)
+void FUN_00a80bf0_shell::NiGeometry_LoadBinary(GeomStream& kStream)
 {
     NiAVObject::LoadBinary((NiStream&)kStream);
 
@@ -1436,7 +1439,7 @@ class GeometryStub
     void* m_spModelData;  // src: FNV360_PDB +0xB8 (old: m_spGeometryData)
     void* m_spSkinInstance;  // src: FNV360_PDB +0xBC (old: m_spSkinningInstance)
     void SaveBinary(StreamStub& stream);
-    void FUN_00a80db0(StreamStub& stream);
+    void NiGeometry_SaveBinary(StreamStub& stream);
 };
 template <class T> void LoadStreamValue(StreamStub& stream, T& value)
 {
@@ -1445,9 +1448,10 @@ template <class T> void LoadStreamValue(StreamStub& stream, T& value)
     reader->m_uiPosition += reader->m_pRead(reader, &value, uiElem, &uiElem, 1);
 }
 // @fnv 0x00a80db0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeometry::SaveBinary | NiGeometry.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void GeometryStub::FUN_00a80db0(StreamStub& stream)
+void GeometryStub::NiGeometry_SaveBinary(StreamStub& stream)
 {
     SaveBinary(stream);
     stream.vfn_30(m_spModelData);
@@ -1465,7 +1469,7 @@ void GeometryStub::FUN_00a80db0(StreamStub& stream)
 class NiObjectNET_stub
 {
   public:
-    void FUN_00a5c6a0(int);
+    void BGSSaveGameBuffer_Destructor(int);
     void FUN_00a7fdc0(int);
 };
 
@@ -1473,7 +1477,7 @@ class NiObjectNET_stub
 // Only jumps to 0x006e1480.
 void NiObjectNET_stub::FUN_00a7fdc0(int a1)
 {
-    FUN_00a5c6a0(a1);
+    BGSSaveGameBuffer_Destructor(a1);
 }
 
 class GeometryBase804e0
@@ -1589,8 +1593,8 @@ struct S00a7ff70_P3
 struct ThreeByThreeMatrix
 {
     float m_afEntries[3][3];
-    ThreeByThreeMatrix FUN_0043f8d0(const ThreeByThreeMatrix& o) const;
-    ThreeByThreeMatrix FUN_00a588a0(const ThreeByThreeMatrix& o) const;
+    ThreeByThreeMatrix NiMatrix3_OperatorMultiply(const ThreeByThreeMatrix& o) const;
+    ThreeByThreeMatrix NiMatrix3_TransposeTimes(const ThreeByThreeMatrix& o) const;
     bool FUN_004b46a0(ThreeByThreeMatrix& inv) const;
     S00a7ff70_P3 operator*(const S00a7ff70_P3& p) const
     {
@@ -1611,7 +1615,7 @@ inline S00a7ff70_P3 operator*(const S00a7ff70_P3& p, const ThreeByThreeMatrix& m
                         m.m_afEntries[0][1] * p.x + m.m_afEntries[1][1] * p.y + m.m_afEntries[2][1] * p.z,
                         m.m_afEntries[0][2] * p.x + m.m_afEntries[1][2] * p.y + m.m_afEntries[2][2] * p.z);
 }
-ThreeByThreeMatrix ThreeByThreeMatrix::FUN_0043f8d0(const ThreeByThreeMatrix& o) const
+ThreeByThreeMatrix ThreeByThreeMatrix::NiMatrix3_OperatorMultiply(const ThreeByThreeMatrix& o) const
 {
     ThreeByThreeMatrix result;
     result.m_afEntries[0][0] = m_afEntries[0][0] * o.m_afEntries[0][0] + m_afEntries[0][1] * o.m_afEntries[1][0] +
@@ -1728,7 +1732,7 @@ void S00a7ff70_Geom::NiGeometry_ApplyTransform(const ThreeByThreeMatrix& kMat, c
     unsigned short i;
     if (bOnLeft)
     {
-        const ThreeByThreeMatrix& kRot = Local().m_kOrientation.FUN_00a588a0(kMat.FUN_0043f8d0(Local().m_kOrientation));
+        const ThreeByThreeMatrix& kRot = Local().m_kOrientation.NiMatrix3_TransposeTimes(kMat.NiMatrix3_OperatorMultiply(Local().m_kOrientation));
         S00a7ff70_P3 kTrans =
             ((kTrn + kMat * Local().m_kTranslation - Local().m_kTranslation) * Local().m_kOrientation) /
             Local().m_fScale;

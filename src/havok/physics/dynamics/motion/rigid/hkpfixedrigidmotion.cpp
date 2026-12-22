@@ -9,16 +9,16 @@ struct FUN_00d1e160_t
     int* vtbl;
     unsigned char m_auiShapeKeys[7];
     unsigned char m_type;
-    void FUN_00d1dfa0(int a, int b);
+    void hkpBoxMotion_Constructor(int a, int b);
     void* InitFixedRigidMotion(int a, int b);
 };
-// Calls FUN_00d1dfa0, sets vtbl to &DAT_010c6cdc, writes 5 to byte offset 8, and returns this.
+// Calls hkpBoxMotion_Constructor, sets vtbl to &DAT_010c6cdc, writes 5 to byte offset 8, and returns this.
 // @fnv 0x00d1e160
 // pdb: hkpFixedRigidMotion::hkpFixedRigidMotion | hkpFixedRigidMotion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: position, rotation
 void* FUN_00d1e160_t::InitFixedRigidMotion(int a, int b)
 {
-    FUN_00d1dfa0(a, b);
+    hkpBoxMotion_Constructor(a, b);
     vtbl = &DAT_010c6cdc;
     ((unsigned char*)this)[8] = 5;
     return this;

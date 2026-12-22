@@ -5,6 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x009ed8b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009ed8b0 {
 namespace n9ed8b0 {
 
@@ -79,11 +80,11 @@ struct hkpTransformShape
     int unk1c;
     hkTransform m_transform;
 
-    hkVector4* FUN_009ed8b0(hkVector4* out) const;
+    hkVector4* hkpConvexTransformShape_getCollisionSpheresImpl(hkVector4* out) const;
 };
 
 // pdb: hkpConvexTransformShape::getCollisionSpheresImpl | hkpConvexTransformShape.obj | tesv_win, objrun_open, low
-hkVector4* hkpTransformShape::FUN_009ed8b0(hkVector4* out) const
+hkVector4* hkpTransformShape::hkpConvexTransformShape_getCollisionSpheresImpl(hkVector4* out) const
 {
     const hkVector4* in = m_childShape->v28(out);
     int num = m_childShape->v24();
@@ -395,7 +396,7 @@ static __forceinline hkResult buildJacobianFromConeLimitAtom(const hkpConeLimitC
 }
 
 // pdb: buildJacobianFromStabilizedConeLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static hkResult FUN_009fa490(const hkpConeLimitConstraintAtom& atom, const hkpConstraintQueryIn& in,
+static hkResult buildJacobianFromStabilizedConeLimitAtom_2(const hkpConeLimitConstraintAtom& atom, const hkpConstraintQueryIn& in,
                              const hkTransform& baseA, const hkTransform& baseB,
                              hkp1dAngularLimitInfo& info, hkpConstraintQueryOut& out)
 {
@@ -429,7 +430,7 @@ hkResult hkSolverBuildJacobianConeStandIn(const hkpConeLimitConstraintAtom& atom
                                           const hkTransform& baseA, const hkTransform& baseB,
                                           hkp1dAngularLimitInfo& info, hkpConstraintQueryOut& out)
 {
-    return FUN_009fa490(atom, in, baseA, baseB, info, out);
+    return buildJacobianFromStabilizedConeLimitAtom_2(atom, in, baseA, baseB, info, out);
 }
 
 }
@@ -607,7 +608,7 @@ struct S009f9eb0_Info
 };
 
 // pdb: buildJacobianFromAngLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static int FUN_009f9eb0(const S009f9eb0_Atom* pAtom, const S009f9eb0_QueryIn* pIn,
+static int buildJacobianFromAngLimitAtom_2(const S009f9eb0_Atom* pAtom, const S009f9eb0_QueryIn* pIn,
     const S009f9eb0_Rotation* pA, const S009f9eb0_Rotation* pB, S009f9eb0_Info* pInfo)
 {
     const S009f9eb0_Atom& atom = *pAtom;
@@ -649,13 +650,14 @@ S009f9eb0_Info* volatile g_info9eb0;
 int g_out9eb0;
 void S009f9eb0_caller()
 {
-    g_out9eb0 = FUN_009f9eb0(g_atom9eb0, g_in9eb0, g_rot9eb0, g_rot9eb0, g_info9eb0);
+    g_out9eb0 = buildJacobianFromAngLimitAtom_2(g_atom9eb0, g_in9eb0, g_rot9eb0, g_rot9eb0, g_info9eb0);
 }
 }
 }
 }   // namespace f3m_009f9eb0
 
 // @f3 0x009eb8c0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_009eb8c0 {
@@ -735,11 +737,11 @@ struct hkStridedVertices {
 
 struct hkThreadMemory {
     void* FUN_008f6d30(int size, int cls);
-    void FUN_008f6d90(void* p, int size, int cls);
+    void hkThreadMemory_deallocateChunk(void* p, int size, int cls);
     static hkThreadMemory& getInstance() { return *(hkThreadMemory*)FUN_00d9b080(DAT_010f3170); }
 };
 
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 
 struct hkVecArray {
     hkVector4* m_data;
@@ -751,18 +753,18 @@ struct hkVecArray {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             int n = m_capacityAndFlags & 0x3fffffff;
             hkThreadMemory& mem = hkThreadMemory::getInstance();
-            mem.FUN_008f6d90(m_data, n * 16, 0x17);
+            mem.hkThreadMemory_deallocateChunk(m_data, n * 16, 0x17);
         }
     }
     void pushBack(const hkVector4& v)
     {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this, 16);
+            hkArrayUtil__reserveMore(this, 16);
         m_data[m_size++] = v;
     }
 };
 
-hkVector4 __cdecl FUN_009eb6d0(const hkStridedVertices& sv, float eps);
+hkVector4 __cdecl hkGeometryUtility_createMinBoundingSphere(const hkStridedVertices& sv, float eps);
 
 static __declspec(noinline) bool FUN_009e8bc0(const float& a, const float& b, float eps)
 {
@@ -789,12 +791,12 @@ struct hkLocalVecBuffer {
     {
         m_data = (hkVector4*)hkThreadMemory::getInstance().FUN_008f6d30(n * 16, 0x17);
     }
-    ~hkLocalVecBuffer() { hkThreadMemory::getInstance().FUN_008f6d90(m_data, m_size * 16, 0x17); }
+    ~hkLocalVecBuffer() { hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, m_size * 16, 0x17); }
     hkVector4& operator[](int i) { return m_data[i]; }
 };
 
 // pdb: getIsBoxGeometry | hkGeometryUtility.obj | tesv_win, uconst, low
-bool FUN_009eb8c0(const hkVecArray& points, hkVector4& halfExtents, hkTransform& out, float tolerance)
+bool getIsBoxGeometry_2(const hkVecArray& points, hkVector4& halfExtents, hkTransform& out, float tolerance)
 {
     hkVector4 sphere;
     {
@@ -804,7 +806,7 @@ bool FUN_009eb8c0(const hkVecArray& points, hkVector4& halfExtents, hkTransform&
         sv.m_numVertices = num;
         sv.m_striding = 16;
         sv.m_vertices = verts;
-        sphere = FUN_009eb6d0(sv, 1e-5f);
+        sphere = hkGeometryUtility_createMinBoundingSphere(sv, 1e-5f);
     }
 
     hkLocalVecBuffer buf(8);

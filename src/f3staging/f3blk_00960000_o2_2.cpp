@@ -48,7 +48,7 @@ struct S {
 };
 
 // pdb: hkSweptTransformUtil::warpToPosition | hkSweptTransformUtil.obj | tesv_win, objrun, medium
-void FUN_00978100(float* a, S* s)
+void hkSweptTransformUtil_warpToPosition(float* a, S* s)
 {
     s->u9c = 0.0f;
     s->u98 = 0.0f;

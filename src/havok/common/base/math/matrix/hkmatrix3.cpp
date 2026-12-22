@@ -18,7 +18,7 @@ struct CD4AF0Bool
 struct S_00cd4b60
 {
     float m[3][4];
-    void FUN_00cd4b60();
+    void hkMatrix3_transpose();
 };
 static inline void S_00cd4b60_Swap(float& a, float& b)
 {
@@ -27,8 +27,9 @@ static inline void S_00cd4b60_Swap(float& a, float& b)
     b = t;
 }
 // @fnv 0x00cd4b60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkMatrix3::transpose | hkMatrix3.obj | fnv360_0822_retail, objrun, low, conflict (bridge: hkMatrix3::sub)
-void S_00cd4b60::FUN_00cd4b60()
+void S_00cd4b60::hkMatrix3_transpose()
 {
     S_00cd4b60_Swap(m[1][0], m[0][1]);
     S_00cd4b60_Swap(m[2][0], m[0][2]);
@@ -37,13 +38,13 @@ void S_00cd4b60::FUN_00cd4b60()
 
 struct S_00cd55a0
 {
-    void FUN_00cd5050();
+    void hkMatrix3_invertSymmetric_2();
 };
 // @fnv 0x00cd55a0
 // Only jumps to hkMatrix3::invertSymmetric (0x0096cac0).
 void FUN_00cd55a0(S_00cd55a0* p)
 {
-    p->FUN_00cd5050();
+    p->hkMatrix3_invertSymmetric_2();
 }
 
 struct CD4BA0Matrix3
@@ -80,13 +81,14 @@ struct Matrix3x4
 class CMatrixOps
 {
   public:
-    bool FUN_00cd4e90(struct S_91db00* arInfo);
+    bool bhkCapsuleShape_Init_2(struct S_91db00* arInfo);
 
   private:
     Matrix3x4 m_mat;
     unsigned char* FUN_00cd4e00(unsigned char* out, const Matrix3x4* temp, float epsilon);
 };
 // @f3 0x0091db00
+// name: medium confidence, the symbol link and a separate reading agree
 class CMatrixOpsBridge
 {
   public:
@@ -138,7 +140,7 @@ class CMatrixOpsBridge
     virtual void v45();
     virtual void v46();
     virtual bool v47(void* p);
-    void FUN_0091d450(const float* pB, const float* pA, float f);
+    void bhkCapsuleShape_Init(const float* pB, const float* pA, float f);
 };
 
 // The capsule's construction info: the radius and the two end points.
@@ -159,7 +161,7 @@ struct S_91db00
 };
 // pdb: bhkCapsuleShape::Init | bhkCapsuleShape.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: arInfo
-bool CMatrixOps::FUN_00cd4e90(S_91db00* p)
+bool CMatrixOps::bhkCapsuleShape_Init_2(S_91db00* p)
 {
     if (p != 0)
     {
@@ -173,7 +175,7 @@ bool CMatrixOps::FUN_00cd4e90(S_91db00* p)
         b[1] = p->m_14;
         b[2] = p->m_18;
         b[3] = p->m_1c;
-        reinterpret_cast<CMatrixOpsBridge*>(this)->FUN_0091d450(b, a, p->m_04);
+        reinterpret_cast<CMatrixOpsBridge*>(this)->bhkCapsuleShape_Init(b, a, p->m_04);
     }
     return reinterpret_cast<CMatrixOpsBridge*>(this)->v47(p);
 }
@@ -185,7 +187,7 @@ struct CdPairOut_cls
 {
     unsigned int m_00;
     unsigned int m_04;
-    void FUN_00cd5610(CdOwner_cls* owner, unsigned int a1);
+    void hkMatrix3_setMulInverse(CdOwner_cls* owner, unsigned int a1);
 };
 
 __declspec(align(16)) struct CdBlob_cls
@@ -208,8 +210,8 @@ struct FUN_00cd5880_cls
 {
     unsigned int unk00;
     unsigned int unk04;
-    void FUN_00cd55b0(unsigned int a1, CdPairOut_cls* out);
-    void FUN_00cd5880(unsigned int a1);
+    void hkMatrix3_setMul(unsigned int a1, CdPairOut_cls* out);
+    void hkMatrix3_changeBasis(unsigned int a1);
 };
 
 struct CdOwner_cls
@@ -221,11 +223,11 @@ struct CdOwner_cls
 // @fnv 0x00cd5880
 // pdb: hkMatrix3::changeBasis | hkMatrix3.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: r
-void FUN_00cd5880_cls::FUN_00cd5880(unsigned int a1)
+void FUN_00cd5880_cls::hkMatrix3_changeBasis(unsigned int a1)
 {
     CdBlob_cls blob;
-    ((CdPairOut_cls*)&blob.m_00)->FUN_00cd5610((CdOwner_cls*)this, a1);
-    this->FUN_00cd55b0(a1, (CdPairOut_cls*)&blob.m_00);
+    ((CdPairOut_cls*)&blob.m_00)->hkMatrix3_setMulInverse((CdOwner_cls*)this, a1);
+    this->hkMatrix3_setMul(a1, (CdPairOut_cls*)&blob.m_00);
 }
 
 #ifndef _INCLUDED_MM2
@@ -457,11 +459,11 @@ struct VProduct
 struct MProduct
 {
     VProduct columns[3];
-    void FUN_00cd55b0(const MProduct& a, const MProduct& b);
+    void hkMatrix3_setMul(const MProduct& a, const MProduct& b);
 };
 // Computes the matrix product of a and b, storing the result in columns.
 // @fnv 0x00cd55b0
-void MProduct::FUN_00cd55b0(const MProduct& aLeft, const MProduct& aRight)
+void MProduct::hkMatrix3_setMul(const MProduct& aLeft, const MProduct& aRight)
 {
     MProduct m = aLeft;
     for (int i = 2; i >= 0; --i)
@@ -626,7 +628,7 @@ struct hkMatInv
 
 // Computes three column cross products, substitutes a value when the determinant is below a threshold, then scales the columns by its reciprocal.
 // @fnv 0x00cd5050
-void S_00cd55a0::FUN_00cd5050()
+void S_00cd55a0::hkMatrix3_invertSymmetric_2()
 {
     hkMatInv* m = (hkMatInv*)this;
     hkVecInv r0;
@@ -677,9 +679,9 @@ class DiagMat
         c2 = v.c2;
     }
     int FUN_00cd56c0(DiagMat& vectors, DiagVec& values, int maxIter, float epsilon) const;
-    void FUN_00cd5680(const DiagMat& other);
-    void FUN_00cd55b0(const DiagMat& a, const DiagMat& b);
-    void FUN_00cd4b60();
+    void InitSetting_sImpossibleLock(const DiagMat& other);
+    void hkMatrix3_setMul(const DiagMat& a, const DiagMat& b);
+    void hkMatrix3_transpose();
     float offnorm()
     {
         return ((S_00cd53a0_Matrix3*)this)->FUN_00cd53a0();
@@ -727,11 +729,11 @@ struct MatrixProduct
     {
         return (&m_kColumn0)[i];
     }
-    void FUN_00cd5610(const hkMatrix3CD4B& a, const CD4BA0Matrix3& b);
+    void hkMatrix3_setMulInverse(const hkMatrix3CD4B& a, const CD4BA0Matrix3& b);
 };
 // Multiplies a by the transpose of b and stores the result in this object's columns.
 // @fnv 0x00cd5610
-void MatrixProduct::FUN_00cd5610(const hkMatrix3CD4B& apLeft, const CD4BA0Matrix3& apRight)
+void MatrixProduct::hkMatrix3_setMulInverse(const hkMatrix3CD4B& apLeft, const CD4BA0Matrix3& apRight)
 {
     hkMatrix3CD4B t;
     reinterpret_cast<TransposeReceiver&>(t).Transpose(apRight);

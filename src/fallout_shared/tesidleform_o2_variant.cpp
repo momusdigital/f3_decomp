@@ -25,7 +25,7 @@ struct FUN_005ff190_shell
 };
 struct FUN_005ff1d0_shell : public TESIdleForm
 {
-    bool FUN_005ff1d0();
+    bool PathingLOSGrid_Setup();
 };
 struct FUN_005ff200_shell
 {

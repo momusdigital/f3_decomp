@@ -42,7 +42,7 @@ class TimedFloatKey : public TimedAnimationKey
     float m_fValue;
     TimedFloatKey();
     ~TimedFloatKey();
-    void FUN_0052ce20(float);
+    void Script_DebugCombatPlanFunction(float);
     void FUN_004f5d90(float);
 };
 class RgbaColor
@@ -63,7 +63,7 @@ class AlphaColor : public ColorAnimationKey
   public:
     AlphaColor();
     ~AlphaColor();
-    void FUN_0052ce20(float);
+    void Script_DebugCombatPlanFunction(float);
     void FUN_0052cfc0(const RgbaColor&);
 };
 class NiPoint2
@@ -250,20 +250,20 @@ class ImageSpaceManager
 {
   public:
     static ImageSpaceManager* FUN_004e3270();
-    void FUN_00b8cb30(int, int, float*, float);
+    void ImageSpaceManager_ApplyParamModifier(int, int, float*, float);
     void AccumulateComponentValues(int, int, float*, float);
-    void FUN_00b8b540(RgbaColor&);
-    void FUN_00b8b610(RgbaColor&);
+    void ImageSpaceManager_ApplyTintColorParamModifier(RgbaColor&);
+    void ApplyFadeColorParamModifier(RgbaColor&);
     void FUN_00b8b5c0(RgbaColor&);
     void FUN_00b8b690(RgbaColor&);
     void RaiseHighestBlurRadius(float);
     void RaiseBlurRadius(float);
-    void FUN_00b8afb0(float);
-    void FUN_00b8af40(float);
+    void ImageSpaceManager_ApplyDoubleVisionParamModifier(float);
+    void ImageSpaceManager_ApplyBlurRadiusParamModifierWeather(float);
     void ImageSpaceManager_ApplyMotionBlurStrengthParamModifierWeather(float);
     void AddDoubleVision(float);
     void SetRadialBlurParameters(float, float, float, float, float, const NiPoint2&);
-    void FUN_00b8b760(float, float, float, float, float, const NiBound&);
+    void ImageSpaceManager_ApplyRadialBlurParamModifier_2(float, float, float, float, float, const NiBound&);
     void SetDepthOfFieldParameters(float, unsigned int, float, float, float);
     void SetDistanceEffect(float, unsigned int, float, const NiBound&);
     void FUN_00b8b6e0(float, float, float, float, float, const NiPoint2&);

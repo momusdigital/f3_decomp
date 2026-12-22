@@ -5,12 +5,13 @@
 
 struct FUN_00d4de80_class : public hkpBreakableConstraintData
 {
-    void FUN_00d4de80(int, void* out);
+    void hkpBreakableConstraintData_getRuntimeInfo(int, void* out);
 };
 // @fnv 0x00d4de80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpBreakableConstraintData::getRuntimeInfo | hkpBreakableConstraintData.obj | fnv360_0822_debug, objopen_prop, low
 // pdb params: wantRuntime, infoOut
-void FUN_00d4de80_class::FUN_00d4de80(int, void* out)
+void FUN_00d4de80_class::hkpBreakableConstraintData_getRuntimeInfo(int, void* out)
 {
     ((int*)out)[1] = m_usNumSolverResults;
     ((int*)out)[0] = m_usRuntimeOffset + 0x34;
@@ -63,9 +64,9 @@ struct FUN_00d21ce0_cls
     FUN_00d21ce0_cls(hkFinishLoadedObjectFlagD4DF flag)
     {
         if (flag.m_bFinishing)
-            FUN_00d21ce0(m_pConstraintData);
+            hkpBridgeConstraintAtom_init_2(m_pConstraintData);
     }
-    void FUN_00d21ce0(void* pvConstraintData) throw();
+    void hkpBridgeConstraintAtom_init_2(void* pvConstraintData) throw();
 };
 
 struct hkpBridgeAtomsD4DF
@@ -115,7 +116,7 @@ class hkListenerCDF7
     {
         m_type = 1;
     }
-    void FUN_00d21ce0(void* owner) throw();
+    void hkpBridgeConstraintAtom_init_2(void* owner) throw();
 
     short m_type;
     short unk02;
@@ -194,7 +195,7 @@ struct hkpConstraintQueryInD4E0
 
 struct hkpWorldD4E0
 {
-    void FUN_00c97e80(hkBool* result, struct hkpConstraintInstanceD4E0* constraint);
+    void hkpWorld_removeConstraint_2(hkBool* result, struct hkpConstraintInstanceD4E0* constraint);
 };
 
 struct hkpEntityD4E0
@@ -284,9 +285,9 @@ struct hkpWorldW130
     void hkpWorld_removeConstraint(hkBool* result, struct hkpConstraintInstanceD4E0* constraint);
 };
 void __stdcall FUN_009dabb0(const hkpConstraintQueryInD4E0& in, int out);
-void __cdecl FUN_00a00ec0(hkpConstraintAtom* atoms, const hkpConstraintQueryInD4E0& in, hkpBoolResultD4E0 flag,
+void __cdecl hkSimpleContactConstraintDataBuildJacobian_2(hkpConstraintAtom* atoms, const hkpConstraintQueryInD4E0& in, hkpBoolResultD4E0 flag,
                           int out);
-void __cdecl FUN_009fccc0(hkpConstraintAtom* atoms, int sizeOfAllAtoms, const hkpConstraintQueryInD4E0& in, int out);
+void __cdecl hkSolverBuildJacobianFromAtoms_2(hkpConstraintAtom* atoms, int sizeOfAllAtoms, const hkpConstraintQueryInD4E0& in, int out);
 
 // pdb: hkpBreakableConstraintData::buildJacobian | hkpBreakableConstraintData.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|vtable) + skyrim(caller_sim), high
 void S00d4e0f0_Object::hkpBreakableConstraintData_buildJacobian(const hkpConstraintQueryInD4E0& in, int out)
@@ -310,11 +311,11 @@ void S00d4e0f0_Object::hkpBreakableConstraintData_buildJacobian(const hkpConstra
         {
             hkpBoolResultD4E0 flag;
             flag.m_cBooleanValue = 1;
-            FUN_00a00ec0(info.m_kBridgeAtoms, in, flag, out);
+            hkSimpleContactConstraintDataBuildJacobian_2(info.m_kBridgeAtoms, in, flag, out);
         }
         else
         {
-            FUN_009fccc0(info.m_kBridgeAtoms, info.m_usSizeOfAllAtoms, in, out);
+            hkSolverBuildJacobianFromAtoms_2(info.m_kBridgeAtoms, info.m_usSizeOfAllAtoms, in, out);
         }
     }
     else
@@ -497,7 +498,7 @@ struct FUN_00d21ce0_cls
     {
         m_type = 1;
     }
-    void FUN_00d21ce0(void* constraintData) throw();
+    void hkpBridgeConstraintAtom_init_2(void* constraintData) throw();
 };
 
 }  // namespace fnv_00d4df30

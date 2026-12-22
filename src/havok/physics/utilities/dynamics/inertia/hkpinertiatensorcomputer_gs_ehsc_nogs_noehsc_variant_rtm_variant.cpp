@@ -217,7 +217,7 @@ __declspec(align(16)) struct Solver
     float unk60;
     float unk64;
     float unk68, unk6c, unk70, unk74, unk78, unk7c, unk80, unk84, unk88;
-    void __thiscall FUN_00ced390(State* self, float* a);
+    void __thiscall InternalInertiaTensorComputer_compVolumeIntegrals(State* self, float* a);
     void __thiscall FUN_00cec6b0(float value, float ratio, float* vec, float* mat);
 };
 __declspec(align(16)) struct Work
@@ -308,8 +308,8 @@ struct Integrals159
     float second[3];
     float products[3];
     void FUN_00cec000(const IntegralVector159* triangle);
-    void FUN_00cec3d0(const IntegralVector159* triangle, const IntegralVector159* normal);
-    void FUN_00ced390(Mesh159* mesh, const IntegralVector159* offset);
+    void InternalInertiaTensorComputer_compFaceIntegrals(const IntegralVector159* triangle, const IntegralVector159* normal);
+    void InternalInertiaTensorComputer_compVolumeIntegrals(Mesh159* mesh, const IntegralVector159* offset);
 };
 void Integrals159::FUN_00cec000(const IntegralVector159* triangle)
 {
@@ -355,7 +355,7 @@ void Integrals159::FUN_00cec000(const IntegralVector159* triangle)
     m_fComponent4 /= 60.0f;
     m_fComponent5 /= -60.0f;
 }
-void Integrals159::FUN_00cec3d0(const IntegralVector159* triangle, const IntegralVector159* normal)
+void Integrals159::InternalInertiaTensorComputer_compFaceIntegrals(const IntegralVector159* triangle, const IntegralVector159* normal)
 {
     FUN_00cec000(triangle);
     float w = -normal->x * triangle[0].x - normal->y * triangle[0].y - normal->z * triangle[0].z;
@@ -380,6 +380,7 @@ void Integrals159::FUN_00cec3d0(const IntegralVector159* triangle, const Integra
                      w * (2 * (na * m_fComponent0 + nb * m_fComponent1) + w * Pa));
 }
 // @f3 0x00972d20
+// name: medium confidence, the symbol link and a separate reading agree
 static __forceinline void ScaleNormal159(IntegralVector159& v, const float& s)
 {
     v.x = static_cast<volatile float&>(v.x) * s;
@@ -388,7 +389,7 @@ static __forceinline void ScaleNormal159(IntegralVector159& v, const float& s)
     v.w = (float)(s * 0.0);
 }
 // pdb: InternalInertiaTensorComputer::compVolumeIntegrals | hkInertiaTensorComputer.obj | tesv_win, caller_sim, low
-void Integrals159::FUN_00ced390(Mesh159* mesh, const IntegralVector159* offset)
+void Integrals159::InternalInertiaTensorComputer_compVolumeIntegrals(Mesh159* mesh, const IntegralVector159* offset)
 {
     int triangleCount = mesh->count;
     volume = first[0] = first[1] = first[2] = second[0] = second[1] = second[2] = products[0] = products[1] =
@@ -441,7 +442,7 @@ void Integrals159::FUN_00ced390(Mesh159* mesh, const IntegralVector159* offset)
                     axisC = (ny > nz) ? 1 : 2;
                 axisA = (axisC + 1) % 3;
                 axisB = (axisA + 1) % 3;
-                FUN_00cec3d0(points, &normal);
+                InternalInertiaTensorComputer_compFaceIntegrals(points, &normal);
                 int a = axisA;
                 float projected = (a == 0) ? face[0] : ((axisB == 0) ? face[1] : face[2]);
                 volume += static_cast<volatile float&>(normal.x) * projected;

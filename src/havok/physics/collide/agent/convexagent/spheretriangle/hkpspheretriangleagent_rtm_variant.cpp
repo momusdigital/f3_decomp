@@ -123,7 +123,7 @@ struct Sink {
     virtual void unk00();
     virtual void unk04(BodyHolderB& a, BodyHolderB& b);
 };
-extern void __cdecl FUN_00cd7850(Vec4* v, void* tri, float* f, Res* out, void* flag);
+extern void __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(Vec4* v, void* tri, float* f, Res* out, void* flag);
 // non-POD 1-dword wrapper params: block the entry-enregister pass so the
 // params are read lazily from their incoming arg slots (see e2fbc0)
 struct BHWrap {
@@ -174,7 +174,7 @@ struct __declspec(align(16)) S_00d3d3e0_Out {
     float f10;
 };
 void __cdecl FUN_00cd7160(void* a, S_00d3d3e0_V4* out);
-void __cdecl FUN_00cd7850(S_00d3d3e0_V4* a, void* b, S_00d3d3e0_V4* c, S_00d3d3e0_Out* d, bool* e);
+void __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(S_00d3d3e0_V4* a, void* b, S_00d3d3e0_V4* c, S_00d3d3e0_Out* d, bool* e);
 struct S_00d3d3e0_P1P { S_00d3d3e0_P1* p; S_00d3d3e0_P1* val() const { return p; } };
 struct S_00d3d3e0_P2P { S_00d3d3e0_P2* p; S_00d3d3e0_P2* val() const { return p; } };
 struct S_00d3d3e0_P3P { S_00d3d3e0_P3* p; S_00d3d3e0_P3* val() const { return p; } };
@@ -203,7 +203,7 @@ struct S00d3d6b0_HitInfo { S00d3d6b0_Vec4 pt,nrm; S00d3d6b0_BodyHolderB* a; S00d
 // hkpCdPointCollector: its two Fallout 3 slots (0x00de6e68), with the New Vegas Xbox 360 PDB's names.
 struct S00d3d6b0_Sink { virtual ~S00d3d6b0_Sink(); virtual void addCdPoint(S00d3d6b0_HitInfo*); };
 struct S00d3d6b0_Input { int unk00,unk04; float tolerance; };
-extern void __cdecl FUN_00cd7850(S00d3d6b0_Vec4* v, void* tri, float* f, S00d3d6b0_Res* out, void* flag);
+extern void __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(S00d3d6b0_Vec4* v, void* tri, float* f, S00d3d6b0_Res* out, void* flag);
 class S00d3d6b0_SphereTriAgent {
 public:
     int unk00,unk04,unk08,unk0C;
@@ -411,7 +411,7 @@ struct Shape {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long DAT_0126835c;
 
-extern "C" int __cdecl FUN_00cd7850(
+extern "C" int __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(
     const void* spherePos,
     const void* vertices,
     void* cache,
@@ -497,7 +497,7 @@ struct __declspec(align(16)) S_00d3d520_Res {
 
 struct S_00d3d520_Out { S_00d3d520_V4 point; union { S_00d3d520_V4 normal; struct {float nx,ny,nz; float distance;}; }; };
 
-int __cdecl FUN_00cd7850(const S_00d3d520_V4* pos, const S_00d3d520_V4* tri, int a4, S_00d3d520_Res* out, char* flag);
+int __cdecl hkpCollideTriangleUtil_closestPointTriangle_2(const S_00d3d520_V4* pos, const S_00d3d520_V4* tri, int a4, S_00d3d520_Res* out, char* flag);
 
 // @f3 0x009c7290
 struct S_00d3d520_Tol { int unk00; float distance; };
@@ -532,7 +532,7 @@ static __forceinline void TransformVertex(
 }
 // pdb: hkpSphereTriangleAgent::getClosestPoint | hkpSphereTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, cache, cpoint
-int __cdecl FUN_00d3d520(S_00d3d520_A* a, S_00d3d520_Body* b, S_00d3d520_Info* info, int a4, S_00d3d520_Out* outp)
+int __cdecl hkpSphereTriangleAgent_getClosestPoint(S_00d3d520_A* a, S_00d3d520_Body* b, S_00d3d520_Info* info, int a4, S_00d3d520_Out* outp)
 {
     S_00d3d520_Shape* sphere = a->shape;
     S_00d3d520_Shape* tri = b->shape;

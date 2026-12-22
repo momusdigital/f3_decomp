@@ -14,7 +14,7 @@ struct FUN_00e3f340_Class
 
 struct FUN_00e3f340_Stand
 {
-    void* __thiscall FUN_00447d60(void* p, int n);
+    void* __thiscall TESFile_GetChunkData_2(void* p, int n);
 };
 
 // pdb: TESFile::GetChunkData | TESFile.obj | fnv360_0822_retail, call_seq, high
@@ -22,7 +22,7 @@ struct FUN_00e3f340_Stand
 void* __thiscall FUN_00e3f340_Class::GetEntryByArg(int arg)
 {
     int* p = (int*)arg;
-    void* r = ((FUN_00e3f340_Stand*)this)->FUN_00447d60(p, 4);
+    void* r = ((FUN_00e3f340_Stand*)this)->TESFile_GetChunkData_2(p, 4);
     if (*((char*)this + 0x299) != 0)
     {
         *p = (int)_byteswap_ulong((unsigned long)*p);
@@ -75,14 +75,14 @@ void FUN_00e3f8d0_class::FUN_00e3f8d0(void* a, const void* b)
 
 struct FUN_00e29620_class
 {
-    void __thiscall FUN_00e29620(int param);
+    void __thiscall hkMatrix6_setInvert(int param);
 };
 
 // @fnv 0x00e298f0
 // pdb: hkMatrix6SetInvert | hkMatrix6.obj | tesv_win, call_dedup, low
 void __cdecl FUN_00e298f0(FUN_00e29620_class* object, int param)
 {
-    object->FUN_00e29620(param);
+    object->hkMatrix6_setInvert(param);
 }
 
 struct FUN_00e2d0d0_cls;
@@ -1283,7 +1283,7 @@ struct S_00e3ae70_cls
 namespace f3m_00a704d0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
-struct Pool { void FUN_008f6d90(void* p, unsigned int size, unsigned int tag); };
+struct Pool { void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag); };
 }
 using namespace f3m_00a704d0;
 
@@ -1309,7 +1309,7 @@ void S_00e3ae70_cls::SetItemValues(unsigned int a1, unsigned int a2, float a3, f
     if ((arr.SimpleArrayStorage & 0x80000000u) == 0) {
         unsigned int n = arr.SimpleArrayStorage & 0x3fffffffu;
         Pool* pool = (Pool*)TlsGetValue(DAT_010f3170);
-        pool->FUN_008f6d90(arr.pBuffer, n * 4, 0x17);
+        pool->hkThreadMemory_deallocateChunk(arr.pBuffer, n * 4, 0x17);
     }
 }
 
@@ -1749,11 +1749,11 @@ struct FUN_00e39e80_class
     int unk14;
     int unk18;
     float unk1C;
-    float FUN_00e39e80();
+    float NiIntersector_GetContactTime();
 };
 // @fnv 0x00e39e80
 // pdb: NiIntersector::GetContactTime | NiIntersector.obj | fnv360_0822_retail, objrun_prop, medium
-float FUN_00e39e80_class::FUN_00e39e80()
+float FUN_00e39e80_class::NiIntersector_GetContactTime()
 {
     return unk1C;
 }
@@ -1906,7 +1906,7 @@ struct QNode
     QNode** children;
     unsigned short unk170;
     unsigned short childCount;
-    QNode* FUN_005021e0(const char* name);
+    QNode* TESWorldSpace_GetCellByEditorID(const char* name);
 };
 }
 
@@ -1932,7 +1932,7 @@ FNVTreeNode* __thiscall FNVTreeNode::FindChildByName(const char* pcName)
     {
         if (link->node)
         {
-            QNode* found = link->node->FUN_005021e0(pcName);
+            QNode* found = link->node->TESWorldSpace_GetCellByEditorID(pcName);
             if (found)
                 return reinterpret_cast<FNVTreeNode*>(found);
         }
@@ -2112,7 +2112,7 @@ struct S3b010Links
     int unk04;
     int unk08;
 
-    void FUN_00d21ce0(void* arg);
+    void hkpBridgeConstraintAtom_init_2(void* arg);
 };
 
 struct S3b010Obj
@@ -2129,21 +2129,21 @@ struct S3b010Obj
     float unk28;
     float unk2c;
 
-    void* FUN_00e3b010();
+    void* hkpStiffSpringChainData_Constructor();
 };
 
-// Initializes S3b010Obj fields to default values and calls m_0c.FUN_00d21ce0(this) before returning this.
+// Initializes S3b010Obj fields to default values and calls m_0c.hkpBridgeConstraintAtom_init_2(this) before returning this.
 // @f3 0x00a70be0
 struct FUN_00d21ce0_cls
 {
     unsigned short unk00;
     int unk04;
     int unk08;
-    void FUN_00d21ce0(void* arg);
+    void hkpBridgeConstraintAtom_init_2(void* arg);
 };
 extern void* DAT_00e87b30;
 // pdb: hkpStiffSpringChainData::hkpStiffSpringChainData | hkpStiffSpringChainData.obj | fnv360_0822_retail, caller_sim, high
-void* S3b010Obj::FUN_00e3b010()
+void* S3b010Obj::hkpStiffSpringChainData_Constructor()
 {
     unk06 = 1;
     unk08 = 0;
@@ -2156,7 +2156,7 @@ void* S3b010Obj::FUN_00e3b010()
     unk24 = 0.6f;
     unk28 = 1.0f;
     unk2c = 1.1920929e-8f;
-    links->FUN_00d21ce0(this);
+    links->hkpBridgeConstraintAtom_init_2(this);
     return this;
 }
 
@@ -2610,7 +2610,7 @@ struct WorkItem
     int side;
     int count;
 };
-S_00e3ae70_Holder* FUN_00e4e3f0() throw();
+S_00e3ae70_Holder* bhkSPCollisionObject_LoadBinary() throw();
 struct WorkStack
 {
     WorkItem* data;
@@ -2743,7 +2743,7 @@ __forceinline Scratch* scratchRouter() throw()
 {
     return (Scratch*)FUN_00c85750();
 }
-void FUN_00e4e3f0() throw();
+void bhkSPCollisionObject_LoadBinary() throw();
 extern "C" __declspec(noalias) void FUN_00e2bbd0(Owner*, Bounds*, int*, int, int, int, int, int, float*, int*, int, int,
                                                  int, int, int*, int*, int*, int*, Bounds*, Bounds*) throw();
 struct __declspec(align(16)) Weights
@@ -2759,7 +2759,7 @@ struct __declspec(align(16)) Weights
         capacity = n | 0x80000000;
         for (int i = 0; i < n; ++i)
             data[i] = 1.0f;
-        FUN_00e4e3f0();
+        bhkSPCollisionObject_LoadBinary();
     }
     __forceinline void release() throw()
     {
@@ -3040,7 +3040,7 @@ struct HullFace
 namespace fnv_00e31570 {
 }  // namespace fnv_00e31570
 
-void __cdecl FUN_00c908c0(hkMemoryAllocatorE3A3* allocator, void* array, int capacity, int elementSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorE3A3* allocator, void* array, int capacity, int elementSize);
 
 template <class T> struct TyremarkArray
 {
@@ -3062,7 +3062,7 @@ template <class T> struct TyremarkArray
         if (capacity < count)
         {
             int doubled = capacity * 2;
-            FUN_00c908c0(&allocator, this, count < doubled ? doubled : count, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&allocator, this, count < doubled ? doubled : count, sizeof(T));
         }
         m_iElementCount = count;
     }

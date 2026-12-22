@@ -3,10 +3,10 @@
 // ---- family f186
 
 int __stdcall FUN_007f6eb0(int);
-struct C_007f6270 { int __thiscall FUN_007f4390(); void* __thiscall FUN_007f6270(int); };
+struct C_007f6270 { int __thiscall CMediaSample_Destructor(); void* __thiscall FUN_007f6270(int); };
 
-// Proposed name (inferred, medium confidence): CBasePin::QueryId
-int __stdcall FUN_007f6260(int a)
+// name: inferred, medium confidence: CBasePin::QueryId
+int __stdcall CBasePin_QueryId(int a)
 {
     int b = *(int*)((int)a + 8);
     return FUN_007f6eb0(b);
@@ -15,7 +15,7 @@ int __stdcall FUN_007f6260(int a)
 // Proposed name (inferred, low confidence): CMediaSample::ScalarDeletingDestructor
 void* __thiscall C_007f6270::FUN_007f6270(int flag)
 {
-    FUN_007f4390();
+    CMediaSample_Destructor();
     if (flag & 1)
         operator delete(this);
     return this;
@@ -24,22 +24,22 @@ void* __thiscall C_007f6270::FUN_007f6270(int flag)
 // ---- family f307
 struct hkpShapeD32 { int unk00; int unk04; unsigned char unk08; unsigned char unk09; unsigned char unk0A; unsigned char m_flags; int unk0C; int m_data; };
 
-void __cdecl FUN_009cc0c0(void* agent, hkpShapeD32* shape, void* input, void* output, void* collector);
-void __cdecl FUN_00a2b5b0(int* data, void* collector, void* input, void* output);
-void __cdecl FUN_009cc070();
+void __cdecl hkPredGskAgent3_destroy(void* agent, hkpShapeD32* shape, void* input, void* output, void* collector);
+void __cdecl hkAgent1nMachine_Destroy(int* data, void* collector, void* input, void* output);
+void __cdecl hkPredGskAgent3_cleanup();
 
 // pdb: hkConvexListAgent3::destroy | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun + bridge(hash|objrun) + skyrim(hash), high
 void __cdecl hkConvexListAgent3_destroy(void* agent, hkpShapeD32* shape, void* input, void* output, void* collector)
 {
     if (shape->m_flags & 0x20) {
-        FUN_009cc0c0(agent, shape, input, output, collector);
+        hkPredGskAgent3_destroy(agent, shape, input, output, collector);
         return;
     }
-    FUN_00a2b5b0(&shape->m_data, collector, input, output);
+    hkAgent1nMachine_Destroy(&shape->m_data, collector, input, output);
 }
 
 // pdb: hkConvexListAgent3::cleanup | hkpConvexListAgent3.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 void __cdecl hkConvexListAgent3_cleanup(int a, int b, int c)
 {
-    FUN_009cc070();
+    hkPredGskAgent3_cleanup();
 }

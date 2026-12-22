@@ -24,8 +24,9 @@ D54270Bool D54270Object::hkStdioStreamWriter_seekTellSupported() const
 }
 
 // @fnv 0x00d54280
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexListShape::getFirstKey | hkpConvexListShape.obj | fnv360_0822_retail, objrun_sim, low
-int __cdecl FUN_00d54280()
+int __cdecl hkpConvexListShape_getFirstKey()
 {
     return 0;
 }

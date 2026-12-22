@@ -142,7 +142,7 @@ struct Scene
 extern Scene* DAT_011f91e0;
 extern Point3 DAT_011f474c;
 extern FourFloatVector DAT_01200510, DAT_01200520, DAT_01200540, DAT_01200570;
-void __cdecl FUN_00b71a40(AlignedMatrix*, const Transform*, const Point3*, float);
+void __cdecl NiD3DUtility_GetD3DFromNi(AlignedMatrix*, const Transform*, const Point3*, float);
 Matrix* __stdcall D3DXMatrixMultiply(Matrix*, const Matrix*, const Matrix*);
 Matrix* __stdcall D3DXMatrixTranspose(Matrix*, const Matrix*);
 struct Shader
@@ -274,7 +274,7 @@ void Shader::FUN_00baa850(int identity, const Transform* transform)
         result.m41 = result.m42 = result.m43 = 0.0f;
 
     if (!identity)
-        FUN_00b71a40(&world, transform, &transform->position, transform->scale);
+        NiD3DUtility_GetD3DFromNi(&world, transform, &transform->position, transform->scale);
     world.m41 += DAT_011f474c.x;
     world.m42 += DAT_011f474c.y;
     world.m43 += DAT_011f474c.z;

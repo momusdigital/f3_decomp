@@ -34,20 +34,20 @@ public:
 };
 
 struct FUN_00d24b50_Obj {
-    void __thiscall FUN_00d24b50(void* object, int flags, hkBoolD260 flag2, float f, hkCollectorD260* collector);
+    void __thiscall hkpSampledHeightFieldShape_castRayInternal(void* object, int flags, hkBoolD260 flag2, float f, hkCollectorD260* collector);
 };
 
 class hkShapeD260 : public FUN_00d24b50_Obj {
 public:
-    hkBoolD260 __thiscall FUN_00d26080(void* object, hkInfoD260* info);
+    hkBoolD260 __thiscall hkpSampledHeightFieldShape_castRay(void* object, hkInfoD260* info);
 };
 
-// Runs FUN_00d24b50 on object with a collector built from info and returns whether the collector recorded a hit.
+// Runs hkpSampledHeightFieldShape_castRayInternal on object with a collector built from info and returns whether the collector recorded a hit.
 // @fnv 0x00d26080
-// Proposed name (inferred, medium confidence): hkpSampledHeightFieldShape::castRay
-hkBoolD260 __thiscall hkShapeD260::FUN_00d26080(void* object, hkInfoD260* info) {
+// name: inferred, medium confidence: hkpSampledHeightFieldShape::castRay
+hkBoolD260 __thiscall hkShapeD260::hkpSampledHeightFieldShape_castRay(void* object, hkInfoD260* info) {
     hkCollectorD260 collector(info);
-    this->FUN_00d24b50(object, 0, hkBoolD260(false), 0.0f, &collector);
+    this->hkpSampledHeightFieldShape_castRayInternal(object, 0, hkBoolD260(false), 0.0f, &collector);
     return collector.m_bHasHit;
 }
 
@@ -113,11 +113,11 @@ struct Val1 {
 };
 
 struct Host {
-    void FUN_00d24b50(int a1, int a2, Val1 v, float f, Local12* pLocal);
+    void hkpSampledHeightFieldShape_castRayInternal(int a1, int a2, Val1 v, float f, Local12* pLocal);
     void hkpSampledHeightFieldShape_castRayWithCollectorImpl(int a1, int a2, const Arg3* a3);
 };
 
-// Builds a local record from DAT_010ce310 and a3 (its float and pointer), then calls FUN_00d24b50 with a1, a2, a default Val1, 0.0f and that record.
+// Builds a local record from DAT_010ce310 and a3 (its float and pointer), then calls hkpSampledHeightFieldShape_castRayInternal with a1, a2, a default Val1, 0.0f and that record.
 // @fnv 0x00d260d0
 // pdb: hkpSampledHeightFieldShape::castRayWithCollectorImpl | hkpSampledHeightFieldShape.obj | fnv360_0822_retail, uvref + bridge(uvref|vtable) + skyrim(uvref), high
 void Host::hkpSampledHeightFieldShape_castRayWithCollectorImpl(int a1, int a2, const Arg3* a3)
@@ -126,7 +126,7 @@ void Host::hkpSampledHeightFieldShape_castRayWithCollectorImpl(int a1, int a2, c
     local.m_00 = &DAT_010ce310;
     local.m_04 = a3->m_04;
     local.m_08 = a3;
-    FUN_00d24b50(a1, a2, Val1(), 0.0f, &local);
+    hkpSampledHeightFieldShape_castRayInternal(a1, a2, Val1(), 0.0f, &local);
 }
 
 struct __declspec(align(16)) RayData {
@@ -153,11 +153,11 @@ struct Obj {
     int unk20;
     float unk24;
 
-    void FUN_00d24b50(RayData* data, void* arg2, hkBoolD260 arg3, float arg4, void* arg5);
+    void hkpSampledHeightFieldShape_castRayInternal(RayData* data, void* arg2, hkBoolD260 arg3, float arg4, void* arg5);
     void hkpSampledHeightFieldShape_castSphere(Input* input, void* arg2, void* arg3);
 };
 
-// Copies the input ray, offsets its Y and endY by a signed value, and calls FUN_00d24b50 with the modified ray.
+// Copies the input ray, offsets its Y and endY by a signed value, and calls hkpSampledHeightFieldShape_castRayInternal with the modified ray.
 // @fnv 0x00d26120
 // pdb: hkpSampledHeightFieldShape::castSphere | hkpSampledHeightFieldShape.obj | fnv360_0822_retail, objrun + bridge(hash|vtable) + skyrim(hash), high
 void Obj::hkpSampledHeightFieldShape_castSphere(Input* input, void* arg2, void* arg3) {
@@ -170,7 +170,7 @@ void Obj::hkpSampledHeightFieldShape_castSphere(Input* input, void* arg2, void* 
     local.y += a;
     local.endY += a;
 
-    this->FUN_00d24b50(&local, arg2, true, input->f34, arg3);
+    this->hkpSampledHeightFieldShape_castRayInternal(&local, arg2, true, input->f34, arg3);
 }
 
 __declspec(align(16)) const hkVector4 halfScale = {0.5f, 0.5f, 0.5f, 0.5f};

@@ -139,7 +139,7 @@ int Caster::hkpTransformAgent_linearCast(Source* pSource, int aiArg1, int aiArg2
 struct S_00d42d60_Transform
 {
     float m[16];
-    void FUN_00cb2240(const S_00d42d60_Transform& a, const S_00d42d60_Transform& b);
+    void hkTransform_setMul_2(const S_00d42d60_Transform& a, const S_00d42d60_Transform& b);
 };
 
 struct S_00d42d60_Shape
@@ -209,7 +209,7 @@ void __cdecl hkpTransformAgent_staticLinearCast(const S_00d42d60_CdBody& bodyA, 
 {
     const S_00d42d60_TransformShape* pTransformShape = (const S_00d42d60_TransformShape*)bodyA.m_pCollisionShape;
     __declspec(align(16)) S_00d42d60_Transform t;
-    t.FUN_00cb2240(*(const S_00d42d60_Transform*)bodyA.m_pMotionState, pTransformShape->m_kMotionTransform);
+    t.hkTransform_setMul_2(*(const S_00d42d60_Transform*)bodyA.m_pMotionState, pTransformShape->m_kMotionTransform);
 
     S_00d42d60_CdBody childBody;
     childBody.m_parent = &bodyA;
@@ -225,19 +225,19 @@ void __cdecl hkpTransformAgent_staticLinearCast(const S_00d42d60_CdBody& bodyA, 
 namespace fnv_00d42ed0 {
 struct FourFloatVector { float x,y,z,w; };
 __declspec(align(16)) struct Matrix43 { FourFloatVector row0,row1,row2,row3; };
-struct MatrixOps { void FUN_00cb2240(const Matrix43*, const Matrix43*); };
+struct MatrixOps { void hkTransform_setMul_2(const Matrix43*, const Matrix43*); };
 struct Object { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; Matrix43 transform; };
 struct Input { Object* object; int unk04; Matrix43* transform; };
 struct DispatchData { int unk00; int unk04; Matrix43* unk08; Input* unk0c; };
 struct Handler { virtual int V0(); virtual int V1(); virtual int V2(); virtual int Dispatch(DispatchData*,int,int,int); };
-struct Owner { int a,b,c; Handler* handler; void FUN_00d42ed0(Input*,int,int,int); };
+struct Owner { int a,b,c; Handler* handler; void hkpTransformAgent_getPenetrations(Input*,int,int,int); };
 // @fnv 0x00d42ed0
-// Proposed name (inferred, medium confidence): hkpTransformAgent::getPenetrations
-void Owner::FUN_00d42ed0(Input* input,int aiArg1,int aiArg2,int aiArg3)
+// name: inferred, medium confidence: hkpTransformAgent::getPenetrations
+void Owner::hkpTransformAgent_getPenetrations(Input* input,int aiArg1,int aiArg2,int aiArg3)
 {
     Object* object=input->object;
     Matrix43 temp;
-    ((MatrixOps*)&temp)->FUN_00cb2240(input->transform,&object->transform);
+    ((MatrixOps*)&temp)->hkTransform_setMul_2(input->transform,&object->transform);
     DispatchData data;
     data.unk08=&temp;
     data.unk0c=input;
@@ -250,7 +250,7 @@ void Owner::FUN_00d42ed0(Input* input,int aiArg1,int aiArg2,int aiArg3)
 namespace fnv_00d42fc0 {
 struct FourFloatVector { float x, y, z, w; };
 __declspec(align(16)) struct Matrix43 { FourFloatVector row0, row1, row2, row3; };
-struct FUN_00cb2240_shell { void __thiscall FUN_00cb2240(const Matrix43*, const Matrix43*); };
+struct FUN_00cb2240_shell { void __thiscall hkTransform_setMul_2(const Matrix43*, const Matrix43*); };
 struct Object { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; Matrix43 transform; };
 struct Input { Object* object; int unk04; Matrix43* transform; };
 struct DispatchData { int unk00; int unk04; Matrix43* unk08; Input* unk0c; };
@@ -266,7 +266,7 @@ int Owner::hkpTransformAgent_updateShapeCollectionFilter(Input* input, int aiArg
 {
     Object* object = input->object;
     Matrix43 temp;
-    ((FUN_00cb2240_shell*)&temp)->FUN_00cb2240(input->transform, &object->transform);
+    ((FUN_00cb2240_shell*)&temp)->hkTransform_setMul_2(input->transform, &object->transform);
     DispatchData data;
     data.unk08 = &temp;
     data.unk0c = input;
@@ -333,19 +333,19 @@ struct CallData { void* descriptor; float bound; unsigned int value; };
 extern unsigned char DAT_010ce7fc;
 extern float DAT_0104da48;
 struct Wrapper {
-    void FUN_00d42de0(void*, void*, unsigned int, CallData*);
-    void FUN_00d434a0(void*, void*, unsigned int, unsigned int);
+    void hkpTransformAgent_getClosestPoints(void*, void*, unsigned int, CallData*);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_10(void*, void*, unsigned int, unsigned int);
 };
-// Builds a CallData from fourth and DAT_0104da48 with descriptor DAT_010ce7fc, then calls FUN_00d42de0 with second, first and third.
+// Builds a CallData from fourth and DAT_0104da48 with descriptor DAT_010ce7fc, then calls hkpTransformAgent_getClosestPoints with second, first and third.
 // @fnv 0x00d434a0
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::getClosestPoints | hkpTransformAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void Wrapper::FUN_00d434a0(void* first, void* second, unsigned int third, unsigned int fourth) {
+void Wrapper::hkpSymmetricAgentLinearCast_getClosestPoints_10(void* first, void* second, unsigned int third, unsigned int fourth) {
     CallData data;
     data.value = fourth;
     data.bound = DAT_0104da48;
     data.descriptor = &DAT_010ce7fc;
-    FUN_00d42de0(second, first, third, &data);
+    hkpTransformAgent_getClosestPoints(second, first, third, &data);
 }
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128 {
@@ -382,7 +382,7 @@ struct Collector_d43620 {
     }
 };
 
-// FUN_00d429c0: thiscall, one stack argument (callee pops 4).
+// hkpTransformAgent_cleanup: thiscall, one stack argument (callee pops 4).
 // Forwards the argument to a virtual slot of the member at +0x0c, then
 // calls this object's virtual slot 0 (scalar deleting dtor) with flags = 1.
 
@@ -401,7 +401,7 @@ public:
 class ForwardOwner {
 public:
     virtual void vDtor(unsigned int flags);
-    void FUN_00d429c0(unsigned int arg);
+    void hkpTransformAgent_cleanup(unsigned int arg);
     unsigned int unk04;
     unsigned int unk08;
     ForwardTarget* m_0c;
@@ -409,8 +409,8 @@ public:
 
 // Forwards arg to the target's v1c and then calls the virtual destructor with flags 1.
 // @fnv 0x00d429c0
-// Proposed name (inferred, medium confidence): hkpTransformAgent::cleanup
-void ForwardOwner::FUN_00d429c0(unsigned int arg)
+// name: inferred, medium confidence: hkpTransformAgent::cleanup
+void ForwardOwner::hkpTransformAgent_cleanup(unsigned int arg)
 {
     m_0c->v1c(arg);
     vDtor(1);
@@ -503,7 +503,7 @@ struct InputC {unsigned char* state; int unk04;int unk08;int unk0c;int unk10;int
 __declspec(align(16)) struct WorkArea {
     void* entries[44];
     void CopyFrom(struct DataHandle data);
-    void FUN_00cb2240(struct DataHandle data, int* portion);
+    void hkTransform_setMul_2(struct DataHandle data, int* portion);
 };
 struct CallbackArgs {
     Meta* meta;
@@ -527,7 +527,7 @@ struct BlockAllocator {
 
 __declspec(align(16)) struct MotionState {
     void* entries[44];
-    MotionState* FUN_009cdcb0(const void* src);
+    MotionState* hkMotionState_Constructor(const void* src);
     void hkTransform_setMul(const void* rot, const hkVector4& t);
 };
 
@@ -544,7 +544,7 @@ Header* __cdecl hkpTransformAgent_createTransformAAgent(InputA* pSource,InputB* 
     Root* root = pSource->root;
     Meta* meta = *(Meta**)&root->meta;
     MotionState ms;
-    ms.FUN_009cdcb0((const void*)pSource->data);
+    ms.hkMotionState_Constructor((const void*)pSource->data);
     ms.hkTransform_setMul((const void*)pSource->data, *(const hkVector4*)&root->portion30);
     CallbackArgs callbackArgs = {meta,0,(WorkArea*)&ms,pSource};
     Path* path = pPathInput->path;
@@ -571,7 +571,7 @@ struct __declspec(align(16)) Transform_00d42f40
     Vector4_00d42f40 basisY;
     Vector4_00d42f40 basisZ;
     Vector4_00d42f40 translation;
-    void __thiscall FUN_00cb2240(const Transform_00d42f40*, const Transform_00d42f40*);
+    void __thiscall hkTransform_setMul_2(const Transform_00d42f40*, const Transform_00d42f40*);
 };
 
 struct Shape_00d42f40
@@ -648,7 +648,7 @@ void __cdecl ProcessTransformShapeCollision(
     const TransformShape_00d42f40* shape =
         static_cast<const TransformShape_00d42f40*>(first->shape);
     Transform_00d42f40 transform;
-    transform.FUN_00cb2240(first->transform, &shape->transform);
+    transform.hkTransform_setMul_2(first->transform, &shape->transform);
 
     CollisionBody_00d42f40 childBody;
     childBody.parent = first;
@@ -662,12 +662,12 @@ void __cdecl ProcessTransformShapeCollision(
 
 struct CallTarget_00d42fc0 { int hkpTransformAgent_updateShapeCollectionFilter(int, int, int, int); };
 struct SearchObject {
-    int FUN_00d43600(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_5(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00d43600
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::updateShapeCollectionFilter | hkpTransformAgent.obj | fnv360_0822_debug, vtable, high
 // pdb params: bodyA, bodyB, input, constraintOwner
-int SearchObject::FUN_00d43600(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
+int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_5(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     unsigned int uiResult = (unsigned int)((CallTarget_00d42fc0*)this)->hkpTransformAgent_updateShapeCollectionFilter((int)arg1, (int)arg0, (int)arg2, (int)arg3);
     return (int)uiResult;
@@ -888,7 +888,7 @@ struct __declspec(align(16)) S_00d43030_Transform {
     float m10; float m14; float m18; float m1C;
     float m20; float m24; float m28; float m2C;
     float m30; float m34; float m38; float m3C;
-    void FUN_00cb2240(const S_00d43030_Transform& a, const S_00d43030_Transform& b);
+    void hkTransform_setMul_2(const S_00d43030_Transform& a, const S_00d43030_Transform& b);
 };
 struct __declspec(align(16)) S_00d43030_MotionState {
     S_00d43030_Transform m_kMotionTransform;
@@ -1000,7 +1000,7 @@ __forceinline S_00d43030_TransformAgent::S_00d43030_TransformAgent(const S_00d43
     const S_00d43030_Shape* childShape = tShapeA->m_pContainedShape;
 
     S_00d43030_MotionState ms = *bodyA.GetMotionState();
-    ms.getTransform().FUN_00cb2240(bodyA.getTransform(), tShapeA->m_kMotionTransform);
+    ms.getTransform().hkTransform_setMul_2(bodyA.getTransform(), tShapeA->m_kMotionTransform);
 
     S_00d43030_CdBody newOperandA(&bodyA, &ms, childShape, 0);
     m_pAgent = input.m_pCollisionDispatcher->getNewCollisionAgent(newOperandA, bodyB, input, mgr);
@@ -1029,7 +1029,7 @@ struct S9cdb30_TransformAgent : S_00d43030_Agent {
         const S_00d43030_TransformShape* tShapeA = static_cast<const S_00d43030_TransformShape*>(bodyA.getShape());
         const S_00d43030_Shape* childShape = tShapeA->m_pContainedShape;
         MotionState ms;
-        ms.FUN_009cdcb0(bodyA.m_pMotionState);
+        ms.hkMotionState_Constructor(bodyA.m_pMotionState);
         ms.hkTransform_setMul(bodyA.m_pMotionState, *(const hkVector4*)&tShapeA->m_kMotionTransform);
         S_00d43030_CdBody newOperandA(&bodyA, (const S_00d43030_MotionState*)&ms, childShape, 0);
         const S_00d43030_Dispatcher* d = input.m_pCollisionDispatcher;
@@ -1127,7 +1127,7 @@ struct __declspec(align(16)) S_00d42b50_Rot {
 
 struct S_00d42b50_Xform {
     S_00d42b50_Vec c0, c1, c2, t;
-    void FUN_00cb2240(const S_00d42b50_Xform& a, const S_00d42b50_Xform& b);
+    void hkTransform_setMul_2(const S_00d42b50_Xform& a, const S_00d42b50_Xform& b);
 };
 
 struct S_00d42b50_Motion {
@@ -1212,7 +1212,7 @@ void S_00d42b50_Cls::hkpTransformAgent_processCollision(const S_00d42b50_CdBody&
     scratch.shape = (const S_00d42b50_TShape*)bodyA.m_pCollisionShape;
     const S_00d42b50_Xform& xf = scratch.shape->m_kMotionTransform;
     S_00d42b50_Motion ms;
-    ms.m_kMotionTransform.FUN_00cb2240(bodyA.m_pMotionState->m_kMotionTransform, xf);
+    ms.m_kMotionTransform.hkTransform_setMul_2(bodyA.m_pMotionState->m_kMotionTransform, xf);
     const S_00d42b50_Motion* src = bodyA.m_pMotionState;
     ms.unk40.x = src->unk40.x;
     ms.unk40.y = src->unk40.y;
@@ -1312,22 +1312,22 @@ struct TransformClosestAgent {
     int unk04;
     int unk08;
     TransformClosestChildAgent* m_pAgent;
-    void FUN_00d42de0(const S_00d42d60_CdBody& bodyA,
+    void hkpTransformAgent_getClosestPoints(const S_00d42d60_CdBody& bodyA,
         const S_00d42d60_CdBody& bodyB, const S_00d42d60_Input& input,
         TransformClosestPointCollector& collector);
 };
 
 // Builds a temporary child body from bodyA's contained shape and motion transform, then delegates to m_pAgent to collect closest points with bodyB.
 // @fnv 0x00d42de0
-// Proposed name (inferred, medium confidence): hkpTransformAgent::getClosestPoints
-void TransformClosestAgent::FUN_00d42de0(const S_00d42d60_CdBody& bodyA,
+// name: inferred, medium confidence: hkpTransformAgent::getClosestPoints
+void TransformClosestAgent::hkpTransformAgent_getClosestPoints(const S_00d42d60_CdBody& bodyA,
     const S_00d42d60_CdBody& bodyB, const S_00d42d60_Input& input,
     TransformClosestPointCollector& collector)
 {
     __declspec(align(16)) S_00d42d60_Transform transform;
     const S_00d42d60_TransformShape* shape =
         static_cast<const S_00d42d60_TransformShape*>(bodyA.m_pCollisionShape);
-    transform.FUN_00cb2240(
+    transform.hkTransform_setMul_2(
         *static_cast<const S_00d42d60_Transform*>(bodyA.m_pMotionState),
         shape->m_kMotionTransform);
 
@@ -1390,7 +1390,7 @@ void __cdecl hkpTransformAgent_staticGetClosestPoints(const CollisionBody_00d42f
     const TransformShape_00d42f40* shape =
         static_cast<const TransformShape_00d42f40*>(bodyA->shape);
     TransformClosestFrame frame;
-    frame.transform.FUN_00cb2240(bodyA->transform, &shape->transform);
+    frame.transform.hkTransform_setMul_2(bodyA->transform, &shape->transform);
     frame.parent = bodyA;
     frame.motion = &frame.transform;
     const Shape_00d42f40* child = shape->child;

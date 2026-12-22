@@ -72,7 +72,7 @@ void NiPick::Results::Clear() throw()
 }
 
 void __cdecl InitNiStreamCallbacks();
-void __cdecl FUN_00e99260();
+void __cdecl NiCollisionSDM_Shutdown();
 
 struct NiObject;
 struct NiStream
@@ -82,22 +82,22 @@ struct NiStream
 void* __cdecl _NiMalloc(unsigned int);
 typedef void(__cdecl* PFN)();
 extern const char g_0126fab4_arg0[];
-NiObject* __cdecl FUN_00ead090();
-void __cdecl FUN_00ea7490();
+NiObject* __cdecl NiCollisionData_CreateObject();
+void __cdecl NiBoxBV_CreateFromStream();
 int* __cdecl FUN_00e9c7d0(float, int*);
 struct Obj;
 Obj* __cdecl FUN_00e9c800(float, int*);
-void __cdecl FUN_00e9c850();
+void __cdecl NiCollisionConvert_ConvertToBoxBV();
 void __cdecl FUN_00e9cd10();
 void __cdecl IsIntersectingFogPlane();
-void __cdecl FUN_00e9cf50();
-void __cdecl FUN_00e9d070();
+void __cdecl NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect();
+void __cdecl NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect();
 void __cdecl FUN_00e9d150();
 void __cdecl FUN_00e9d2c0();
-void __cdecl FUN_00e9d540();
+void __cdecl NiHalfSpaceBV_HalfSpaceBoxFindIntersect();
 void __cdecl SweepCapsuleAgainstHalf();
 void __cdecl IntersectPlanes();
-void __cdecl FUN_00e9e2c0();
+void __cdecl NiHalfSpaceBV_HalfSpaceTriFindIntersect();
 void __cdecl CreateBoundingVolumeAndCall();
 struct D_00e9e980;
 bool __cdecl FUN_00e9e980(float, D_00e9e980*, void*, void*, void*);
@@ -106,27 +106,27 @@ void __cdecl FUN_00e9ea70();
 void __cdecl FindItemByPredicate();
 void __cdecl FindMatchingPair();
 void __cdecl FUN_00e9ec10();
-void __cdecl FUN_00e9efe0();
+void __cdecl NiUnionBV_CreateFromStream();
 void __cdecl FUN_00e9f400();
 void __cdecl FUN_00e9f510();
 void __cdecl SweepSphereAgainstCapsule();
 void __cdecl IsCapsuleSweptHit();
 void __cdecl CapsuleTriangleIntersect();
-void __cdecl FUN_00e9fdc0();
+void __cdecl NiCapsuleBV_CapsuleTriFindIntersect();
 void __cdecl CreateObjWithArg();
 void __cdecl NiBoxBV_BoxBoxTestIntersect();
 void __cdecl NiBoxBV_BoxCapsuleTestIntersect();
 void __cdecl IntersectsTriangle();
 void __cdecl FUN_00ea3950();
-void __cdecl FUN_00ea3c50();
-void __cdecl FUN_00ea3d60();
+void __cdecl NiBoxBV_BoxCapsuleFindIntersect();
+void __cdecl NiBoxBV_BoxTriFindIntersect();
 void __cdecl IntersectsSphereAndBox();
-void __cdecl FUN_00ea7d40();
+void __cdecl NiBoxBV_BoxBoxFindIntersect();
 void __cdecl CheckSweptSphereOverlap();
 void __cdecl IntersectSpheres();
 struct NiStream;
 struct FUN_00eac170_Ret;
-FUN_00eac170_Ret* __cdecl FUN_00eac170(NiStream&);
+FUN_00eac170_Ret* __cdecl NiSphereBV_CreateFromStream(NiStream&);
 void __cdecl SphereTriangleSweepTest();
 void __cdecl SphereTriangleCollision();
 void __cdecl ReadObjB0();
@@ -152,13 +152,13 @@ void __cdecl InitNiStreamCallbacks()
     if (DAT_0126fa5c)
         return;
     DAT_0126fa5c = true;
-    NiStream::RegisterObjectLoader(g_0126fab4_arg0, FUN_00ead090);
-    DAT_0126fa80 = FUN_00ea7490;
+    NiStream::RegisterObjectLoader(g_0126fab4_arg0, NiCollisionData_CreateObject);
+    DAT_0126fa80 = NiBoxBV_CreateFromStream;
     DAT_0126fa84 = CreateObjWithArg;
     DAT_0126fa90 = CreateBoundingVolumeAndCall;
     DAT_0126fa88 = ReadObjB0;
-    DAT_0126fa7c = (PFN)FUN_00eac170;
-    DAT_0126fa8c = FUN_00e9efe0;
+    DAT_0126fa7c = (PFN)NiSphereBV_CreateFromStream;
+    DAT_0126fa8c = NiUnionBV_CreateFromStream;
 
     PFN* a = (PFN*)_NiMalloc(0x90);
     a[0] = CheckSweptSphereOverlap;
@@ -193,10 +193,10 @@ void __cdecl InitNiStreamCallbacks()
     a[29] = (PFN)FUN_00e9e980;
     a[30] = FUN_00e9cd10;
     a[31] = IsIntersectingFogPlane;
-    a[32] = FUN_00e9cf50;
+    a[32] = NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect;
     a[33] = 0;
     a[34] = 0;
-    a[35] = FUN_00e9d070;
+    a[35] = NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect;
 
     PFN* b = (PFN*)_NiMalloc(0x90);
     b[0] = IntersectSpheres;
@@ -206,8 +206,8 @@ void __cdecl InitNiStreamCallbacks()
     b[4] = 0;
     b[5] = 0;
     b[6] = FUN_00ea3950;
-    b[7] = FUN_00ea7d40;
-    b[8] = FUN_00ea3c50;
+    b[7] = NiBoxBV_BoxBoxFindIntersect;
+    b[8] = NiBoxBV_BoxCapsuleFindIntersect;
     b[9] = 0;
     b[10] = 0;
     b[11] = 0;
@@ -230,7 +230,7 @@ void __cdecl InitNiStreamCallbacks()
     b[28] = FindMatchingPair;
     b[29] = FindItemByPredicate;
     b[30] = FUN_00e9d2c0;
-    b[31] = FUN_00e9d540;
+    b[31] = NiHalfSpaceBV_HalfSpaceBoxFindIntersect;
     b[32] = SweepCapsuleAgainstHalf;
     b[33] = 0;
     b[34] = 0;
@@ -246,11 +246,11 @@ void __cdecl InitNiStreamCallbacks()
 
     PFN* pTableD = (PFN*)_NiMalloc(0x18);
     pTableD[0] = SphereTriangleCollision;
-    pTableD[1] = FUN_00ea3d60;
-    pTableD[2] = FUN_00e9fdc0;
+    pTableD[1] = NiBoxBV_BoxTriFindIntersect;
+    pTableD[2] = NiCapsuleBV_CapsuleTriFindIntersect;
     pTableD[3] = 0;
     pTableD[4] = FUN_00e9ec10;
-    pTableD[5] = FUN_00e9e2c0;
+    pTableD[5] = NiHalfSpaceBV_HalfSpaceTriFindIntersect;
 
     DAT_0126fa94 = a;
     DAT_0126fa98 = b;
@@ -258,7 +258,7 @@ void __cdecl InitNiStreamCallbacks()
     DAT_0126faa0 = pTableD;
     DAT_0126faa4 = (PFN)FUN_00e9c7d0;
     DAT_0126faa8 = (PFN)FUN_00e9c800;
-    DAT_0126faac = FUN_00e9c850;
+    DAT_0126faac = NiCollisionConvert_ConvertToBoxBV;
 }
 
 struct NiStreamUnreg
@@ -269,7 +269,7 @@ struct NiStreamUnreg
 // 0x007fbe40: shutdown of the collision-data stream callbacks: unregisters the loader once, clears the
 // callback pointers and frees the four callback tables.
 // pdb: NiCollisionSDM::Shutdown | NiCollisionSDM.obj | fnv360_0822_retail, caller_sim, medium
-void __cdecl FUN_00e99260()
+void __cdecl NiCollisionSDM_Shutdown()
 {
     if (DAT_0126fa5c)
     {
@@ -421,15 +421,15 @@ class TexturePoolE993
     unsigned short m_usGrowBy;
     unsigned int m_uiNext;
 
-    void FUN_00a90180(unsigned int uiMaxSize);
-    void FUN_00ba3aa0(unsigned int uiIndex, ImageSpaceTextureE993* const& pkElement);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, ImageSpaceTextureE993* const& pkElement);
 
     unsigned int Add(ImageSpaceTextureE993* pkElement)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_00a90180(uiIndex + m_usGrowBy);
-        FUN_00ba3aa0(uiIndex, pkElement);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, pkElement);
         return uiIndex;
     }
 
@@ -464,7 +464,7 @@ namespace f3m_007fbee0 {
 // stream callbacks' init and shutdown with the static-data manager.
 
 void __cdecl FUN_007fbe40();
-void __cdecl FUN_00aa2060(void*, void*);
+void __cdecl NiStaticDataManager_AddLibrary(void*, void*);
 
 struct StreamLibSDM
 {
@@ -475,7 +475,7 @@ struct StreamLibSDM
 void* StreamLibSDM::FUN_007fbee0()
 {
     if (DAT_0108ebe8++ == 0)
-        FUN_00aa2060((void*)InitNiStreamCallbacks, (void*)FUN_007fbe40);
+        NiStaticDataManager_AddLibrary((void*)InitNiStreamCallbacks, (void*)FUN_007fbe40);
     return this;
 }
 }   // namespace f3m_007fbee0

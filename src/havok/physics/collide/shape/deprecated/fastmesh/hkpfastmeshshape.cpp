@@ -131,7 +131,7 @@ class hkpShapeContainerE48C
 {
   public:
     virtual ~hkpShapeContainerE48C() throw();
-    virtual const hkpShapeE48C* FUN_00e48cb0(unsigned int uiKey, unsigned char* pucBuffer) const = 0;
+    virtual const hkpShapeE48C* hkpFastMeshShape_getChildShape(unsigned int uiKey, unsigned char* pucBuffer) const = 0;
 };
 
 class hkpShapeCollectionE48C : public hkpShapeE48C, public hkpShapeContainerE48C
@@ -161,7 +161,7 @@ class hkpMeshShapeE48C : public hkpShapeCollectionE48C
 {
   public:
     virtual ~hkpMeshShapeE48C() throw();
-    virtual const hkpShapeE48C* FUN_00e48cb0(unsigned int uiKey, unsigned char* pucBuffer) const;
+    virtual const hkpShapeE48C* hkpFastMeshShape_getChildShape(unsigned int uiKey, unsigned char* pucBuffer) const;
 
     unsigned int unk18, unk1C;
     hkVector4E48C m_kScaling;
@@ -174,6 +174,7 @@ class hkpMeshShapeE48C : public hkpShapeCollectionE48C
 
 // Builds a FUN_00de10b0 triangle in pucBuffer from subpart 0 vertex data, scaling, and welding info for the given uiKey.
 // @f3 0x00a76c20
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned char DAT_00e35ff4;
 struct ShapeBaseE48C
 {
@@ -209,7 +210,7 @@ struct TriangleOutE48C : ConvexE48C
 };
 // pdb: hkpFastMeshShape::getChildShape | hkpFastMeshShape.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: key, buffer
-const hkpShapeE48C* hkpMeshShapeE48C::FUN_00e48cb0(unsigned int uiKey, unsigned char* pucBuffer) const
+const hkpShapeE48C* hkpMeshShapeE48C::hkpFastMeshShape_getChildShape(unsigned int uiKey, unsigned char* pucBuffer) const
 {
     const hkpMeshShapeSubpartE48C* sub = m_kSubparts.m_data;
     const unsigned char* tri = (const unsigned char*)sub->m_pMaterialDataBase + sub->m_iMaterialStriding * uiKey;

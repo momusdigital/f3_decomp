@@ -17,13 +17,13 @@ struct FUN_00dd90d0_cls
     int unk00;
     int unk04;
     Inner* m_08;
-    void FUN_00dd90d0(int a);
+    void hkIArchive_readRaw(int a);
 };
 
 // @fnv 0x00dd90d0
 // pdb: hkIArchive::readRaw | hkIArchive.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: buf, nbytes
-void FUN_00dd90d0_cls::FUN_00dd90d0(int a)
+void FUN_00dd90d0_cls::hkIArchive_readRaw(int a)
 {
     m_08->Tail(a);
 }
@@ -91,7 +91,7 @@ struct DD8FE0_Stream
     int m_04;
     DD8FE0_Writer* m_pStreamWriter;
     unsigned char m_swapByteOrder;
-    void FUN_00dd8fe0(void* data, int itemSize, int itemCount);
+    void hkIArchive_readArrayGeneric(void* data, int itemSize, int itemCount);
 };
 static __forceinline void swapByte(unsigned char& low, unsigned char& high)
 {
@@ -103,7 +103,7 @@ static __forceinline void swapByte(unsigned char& low, unsigned char& high)
 // @fnv 0x00dd8fe0
 // pdb: hkIArchive::readArrayGeneric | hkIArchive.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: array, elemsize, arraySize
-void DD8FE0_Stream::FUN_00dd8fe0(void* data, int itemSize, int itemCount)
+void DD8FE0_Stream::hkIArchive_readArrayGeneric(void* data, int itemSize, int itemCount)
 {
     m_pStreamWriter->Write(data, itemSize * itemCount);
     if (m_swapByteOrder)

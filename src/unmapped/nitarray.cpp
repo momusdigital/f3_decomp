@@ -8,13 +8,13 @@ struct NiD3DShaderFactory
 
 struct NiD3DRenderState
 {
-    void FUN_00e87980(void*);
+    void NiD3DRenderState_ApplyMaterialProperty(void*);
 };
 
 // Forwards p to the shader factory at offset 0xf8, then passes the pointer at 0x10f8 to its second method.
 // @fnv 0x00e87980
-// Proposed name (inferred, medium confidence): NiD3DRenderState::ApplyMaterialProperty
-void NiD3DRenderState::FUN_00e87980(void* apData)
+// name: inferred, medium confidence: NiD3DRenderState::ApplyMaterialProperty
+void NiD3DRenderState::NiD3DRenderState_ApplyMaterialProperty(void* apData)
 {
     ((NiD3DShaderFactory*)((char*)this + 0xf8))->UpdateShaderMaterialCache(apData);
     ((NiD3DShaderFactory*)((char*)this + 0xf8))->FUN_00e94050(*(void**)((char*)this + 0x10f8));
@@ -27,7 +27,7 @@ struct FUN_00c89c80_obj
 
 // @f3 0x008fc420
 struct Ref549 {virtual ~Ref549();unsigned short size;short references;unsigned int owner;};
-struct Destination549 {unsigned int unk00;Ref549* reference;unsigned int kind,value0c,value10;void FUN_008fbbb0(void*);};
+struct Destination549 {unsigned int unk00;Ref549* reference;unsigned int kind,value0c,value10;void hkConstraintCinfo_SetData(void*);};
 struct Source549 {unsigned int unk00,unk04,unk08;void* node;unsigned int unk10,value14,value18;unsigned char kind;};
 struct Owner549 {unsigned int unk00,unk04;Source549* source;};
 // pdb: bhkConstraint::CopyCinfo | bhkConstraint.obj | fnv360_0822_retail, caller_sim, low
@@ -36,7 +36,7 @@ void FUN_00c89c80_obj::CopyFromSource(unsigned int destination) {
     Destination549* output=reinterpret_cast<Destination549*>(destination);
     if(this) {
         Source549* source=reinterpret_cast<Owner549*>(this)->source;
-        if(source){output->FUN_008fbbb0(source->node);output->value0c=source->value14;output->value10=source->value18;output->kind=source->kind;return;}
+        if(source){output->hkConstraintCinfo_SetData(source->node);output->value0c=source->value14;output->value10=source->value18;output->kind=source->kind;return;}
     }
     if(output->reference){output->reference->owner=0;Ref549* current=output->reference;if(current->size){if(--current->references==0)delete current;}}
     output->reference=0;output->value0c=0;output->value10=0;
@@ -74,8 +74,8 @@ struct FUN_00a41520_cls
     unsigned short m_uGrowStep;
 
     int FindPairIndex(void* apFirst, void* apSecond);
-    void FUN_00a90180(unsigned int auiNewSize);
-    void FUN_00ba3aa0(unsigned int auiIndex, KeyPair** appEntry);
+    void NiTArray_SetSize(unsigned int auiNewSize);
+    void NiTArray_SetAt_4(unsigned int auiIndex, KeyPair** appEntry);
 
     bool FUN_00a41520(void* apFirst, void* apSecond);
 };
@@ -91,9 +91,9 @@ bool FUN_00a41520_cls::FUN_00a41520(void* apFirst, void* apSecond)
 
         unsigned int ItemUpdateArray = m_uCount;
         if (ItemUpdateArray >= m_uCapacity)
-            FUN_00a90180(m_uGrowStep + ItemUpdateArray);
+            NiTArray_SetSize(m_uGrowStep + ItemUpdateArray);
 
-        FUN_00ba3aa0(ItemUpdateArray, &pEntry);
+        NiTArray_SetAt_4(ItemUpdateArray, &pEntry);
     }
     return false;
 }
@@ -135,9 +135,10 @@ struct S_Interface
 
 // Resizes the key-pair array to auiNewSize, clearing dropped entries, reallocating, copying old entries and freeing the old buffer.
 // @fnv 0x00a90180
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTArray<Actor *,NiTMallocInterface<Actor *> >::SetSize | DetailedActorPathHandler.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: uiMaxSize
-void FUN_00a41520_cls::FUN_00a90180(unsigned int auiNewSize)
+void FUN_00a41520_cls::NiTArray_SetSize(unsigned int auiNewSize)
 {
     if (auiNewSize == m_uCapacity)
         return;
@@ -178,9 +179,10 @@ void FUN_00a41520_cls::FUN_00a90180(unsigned int auiNewSize)
 
 // Stores the entry pointer at the given index, growing the count and adjusting the non-null entry counter when the slot's nullness changes.
 // @fnv 0x00ba3aa0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTArray<NiAVObject *,NiTMallocInterface<NiAVObject *> >::SetAt | BSTempEffectParticle.obj | fnv360_0721_beta, objrun, low
 // pdb params: uiIndex, element
-void FUN_00a41520_cls::FUN_00ba3aa0(unsigned int auiIndex, KeyPair** appEntry)
+void FUN_00a41520_cls::NiTArray_SetAt_4(unsigned int auiIndex, KeyPair** appEntry)
 {
     if (auiIndex >= m_uCount)
     {
@@ -326,14 +328,15 @@ class NiTObjectArrayA47
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void FUN_00a47770(unsigned int uiMaxSize);
+    void NiTArray_SetSize_6(unsigned int uiMaxSize);
 };
 
 // Resizes the object array to uiMaxSize, releasing surplus elements and reallocating m_pBase while preserving existing entries.
 // @fnv 0x00a47770
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTArray<NiPointer<NiMetricsOutputModule>,NiTNewInterface<NiPointer<NiMetricsOutputModule> > >::SetSize | NiMetricsLayer.obj | fnv360_0721_beta, call_dedup, low
 // pdb params: uiMaxSize
-void NiTObjectArrayA47::FUN_00a47770(unsigned int uiMaxSize)
+void NiTObjectArrayA47::NiTArray_SetSize_6(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;
@@ -417,7 +420,7 @@ struct S_00e87690_Arr
     unsigned short size;
     unsigned short esize;
     unsigned short grow;
-    void FUN_00b799c0() throw();
+    void NiTArray_RemoveAll() throw();
     ~S_00e87690_Arr() throw()
     {
         DeleteNiNodePointerArray(data);
@@ -467,7 +470,7 @@ FUN_00e87690::~FUN_00e87690() throw()
                 p->v1();
         }
     }
-    a1.FUN_00b799c0();
+    a1.NiTArray_RemoveAll();
     for (unsigned int i = 0; i < a2.maxSize; i++)
     {
         S_00e87690_Obj* p = a2.data[i];
@@ -480,7 +483,7 @@ FUN_00e87690::~FUN_00e87690() throw()
                 p->v1();
         }
     }
-    a2.FUN_00b799c0();
+    a2.NiTArray_RemoveAll();
     unk3c = 0;
     if (unk38)
         unk38->Release();
@@ -897,12 +900,12 @@ struct S_00c1e9a0_Array
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void FUN_00c1e9a0(unsigned int uiMaxSize);
+    void NiTArray_SetSize_6(unsigned int uiMaxSize);
 };
 
 // Sets the array capacity to uiMaxSize, clearing entries past it, copying entries into a new buffer from FUN_00c1d740 and releasing the old buffer.
 // @fnv 0x00c1e9a0
-void S_00c1e9a0_Array::FUN_00c1e9a0(unsigned int uiMaxSize)
+void S_00c1e9a0_Array::NiTArray_SetSize_6(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;
@@ -938,12 +941,12 @@ void S_00c1e9a0_Array::FUN_00c1e9a0(unsigned int uiMaxSize)
     ReleaseObjectArray(pSaveBase);
 }
 
-void __cdecl FUN_00aa1460(void* apSelf, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apSelf, unsigned int auiSize);
 void __cdecl RemoveGlobalConstant(void** appRef);
 
 struct FUN_00e7de30_cls
 {
-    void FUN_00e7de30();
+    void NiD3DTextureStage_Destructor();
 };
 
 struct FUN_00e891f0_cls
@@ -997,7 +1000,7 @@ struct FUN_00e7ecd0_cls
     void FUN_00e7ecd0();
 };
 
-// If m_5f is 0, calls FUN_00e7de30 then FUN_00aa1460(this, 0x68); otherwise resets m_10, m_18 and other fields and passes this to DAT_0126f6cc->FindOrAdd.
+// If m_5f is 0, calls NiD3DTextureStage_Destructor then NiMemObject_OperatorDelete(this, 0x68); otherwise resets m_10, m_18 and other fields and passes this to DAT_0126f6cc->FindOrAdd.
 // @fnv 0x00e7ecd0
 // pdb: NiD3DPass::ReturnPassToPool | NiD3DPass.obj | fnv360_0822_retail, call_dedup, medium
 void FUN_00e7ecd0_cls::FUN_00e7ecd0()
@@ -1006,8 +1009,8 @@ void FUN_00e7ecd0_cls::FUN_00e7ecd0()
 
     if (m_5f == 0)
     {
-        ((FUN_00e7de30_cls*)this)->FUN_00e7de30();
-        FUN_00aa1460(this, 0x68);
+        ((FUN_00e7de30_cls*)this)->NiD3DTextureStage_Destructor();
+        NiMemObject_OperatorDelete(this, 0x68);
         return;
     }
 
@@ -1267,23 +1270,23 @@ class NiTArrayX
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void FUN_00c1e9a0(unsigned int uiMaxSize);
+    void NiTArray_SetSize_6(unsigned int uiMaxSize);
     void Set(unsigned int uiIndex, const ElemPtr& element);
 
     unsigned int SetAtGrow(unsigned int uiIndex, const ElemPtr& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_00c1e9a0(uiIndex + m_usGrowBy);
+            NiTArray_SetSize_6(uiIndex + m_usGrowBy);
         Set(uiIndex, element);
         return uiIndex;
     }
 
-    unsigned int FUN_00c1f360(const ElemPtr& element);
+    unsigned int NiTObjectArray_AddFirstEmpty(const ElemPtr& element);
 };
 
 // @fnv 0x00c1f360
-// Proposed name (inferred, low confidence): NiTObjectArray::AddFirstEmpty
-unsigned int NiTArrayX::FUN_00c1f360(const ElemPtr& element)
+// name: inferred, medium confidence (two separate readings agree): NiTObjectArray::AddFirstEmpty
+unsigned int NiTArrayX::NiTObjectArray_AddFirstEmpty(const ElemPtr& element)
 {
     if (element == ElemPtr(0))
         return (unsigned int)~0;
@@ -1390,7 +1393,7 @@ struct ShaderConstantEntryArray
     unsigned short grow;
 
     void Resize(unsigned int newCapacity);
-    void FUN_00e86f40(unsigned int index, void* element);
+    void NiTArray_SetAt_14(unsigned int index, void* element);
     unsigned int FUN_00e87800(const ElemPtr& element);
 };
 
@@ -1414,6 +1417,6 @@ unsigned int ShaderConstantEntryArray::FUN_00e87800(const ElemPtr& element)
     unsigned int oldCount = count;
     if (oldCount >= capacity)
         Resize(grow + oldCount);
-    FUN_00e86f40(oldCount, (void*)&element);
+    NiTArray_SetAt_14(oldCount, (void*)&element);
     return oldCount;
 }

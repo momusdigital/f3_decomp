@@ -122,11 +122,12 @@ void __stdcall FUN_00afbd40(unsigned int mode, Params* first, Params* second) {
 
 struct L_00b0f980 { unsigned short m_item; L_00b0f980* m_pkNext; void FUN_00b0f430(); };
 struct M_00b0f980 { bool FUN_00bea7b0(unsigned int uiKey, unsigned int& ruiValue) const; };
-struct C_00b0f980 { int unk00, unk04, unk08; M_00b0f980 m_kPassMap; int unk10, unk14, unk18, unk1C; unsigned int m_uiCurrentFirstPass; unsigned int m_uiCurrentLastPass; int unk28; L_00b0f980 m_kActivePassIndexList; bool FUN_00b0e710(unsigned int uiValue, int iSubBucketIndex); bool FUN_00b0f980(unsigned int& ruiPass, int iSubBucketIndex); };
+struct C_00b0f980 { int unk00, unk04, unk08; M_00b0f980 m_kPassMap; int unk10, unk14, unk18, unk1C; unsigned int m_uiCurrentFirstPass; unsigned int m_uiCurrentLastPass; int unk28; L_00b0f980 m_kActivePassIndexList; bool FUN_00b0e710(unsigned int uiValue, int iSubBucketIndex); bool BSBatchRenderer_PrepareNextRenderPass_SetNextPass(unsigned int& ruiPass, int iSubBucketIndex); };
 
 // pdb: BSBatchRenderer::PrepareNextRenderPass_SetNextPass | BSBatchRenderer.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: auiPass, aiBucket
-bool C_00b0f980::FUN_00b0f980(unsigned int& ruiPass, int iSubBucketIndex)
+// name: medium confidence, the symbol link and a separate reading agree
+bool C_00b0f980::BSBatchRenderer_PrepareNextRenderPass_SetNextPass(unsigned int& ruiPass, int iSubBucketIndex)
 {
     L_00b0f980* pkList = &m_kActivePassIndexList;
     if (!pkList->m_pkNext && !pkList->m_item)
@@ -154,7 +155,7 @@ bool C_00b0f980::FUN_00b0f980(unsigned int& ruiPass, int iSubBucketIndex)
 // ---- family f402
 
 struct E_00b445f0 { int unk00; short unk04; unsigned char unk06; };
-struct L_00b445f0 { int unk00; E_00b445f0** m_pData; int unk08; int unk0C; int m_uiItemCount; void FUN_00b2c0b0(int, int, bool, int, int, int, int, int); };
+struct L_00b445f0 { int unk00; E_00b445f0** m_pData; int unk08; int unk0C; int m_uiItemCount; void BSShaderProperty_RenderPassArray_Add(int, int, bool, int, int, int, int, int); };
 struct C_00b445f0 { char pad[0x3c]; L_00b445f0* m_pPassList; void FUN_00b2b740(int); L_00b445f0* BoltShaderProperty_GetRenderPasses(int, int, int, int, int, int); };
 
 // pdb: BoltShaderProperty::GetRenderPasses | BoltShaderProperty.obj | fnv360_0822_retail, objrun + bridge(hash|objopen_prop), high
@@ -164,7 +165,7 @@ L_00b445f0* C_00b445f0::BoltShaderProperty_GetRenderPasses(int geom, int, int, i
     L_00b445f0* passes = m_pPassList;
     if (passes->m_uiItemCount == 0)
     {
-        passes->FUN_00b2c0b0(geom, 0x242, true, 0, 0, 0, 0, 0);
+        passes->BSShaderProperty_RenderPassArray_Add(geom, 0x242, true, 0, 0, 0, 0, 0);
         passes = m_pPassList;
         E_00b445f0* last = passes->m_pData[passes->m_uiItemCount - 1];
         last->unk06 = 1;
@@ -178,11 +179,12 @@ struct P_00b5a000 { float x; float y; float z; };
 extern P_00b5a000 DAT_00f72598;
 extern P_00b5a000 DAT_00f725a4;
 extern const P_00b5a000 DAT_00f725b0;
-struct C_00b5a000 { int unk[0x23]; P_00b5a000 position; void FUN_0083a590(const P_00b5a000& position, const P_00b5a000& direction); void FUN_00b5a000(unsigned int face); };
+struct C_00b5a000 { int unk[0x23]; P_00b5a000 position; void NiCamera_LookAtWorldPoint(const P_00b5a000& position, const P_00b5a000& direction); void BSCubeMapCamera_SetupTransformation(unsigned int face); };
 
 // pdb: BSCubeMapCamera::SetupTransformation | BSCubeMapCamera.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: aeFace
-void C_00b5a000::FUN_00b5a000(unsigned int face)
+// name: medium confidence, the symbol link and a separate reading agree
+void C_00b5a000::BSCubeMapCamera_SetupTransformation(unsigned int face)
 {
     P_00b5a000 direction0, position0, direction1, position1, position2;
     P_00b5a000 direction3, position3, direction4, position4, direction5, position5;
@@ -195,7 +197,7 @@ void C_00b5a000::FUN_00b5a000(unsigned int face)
         position0.x = position.x - DAT_00f72598.x;
         position0.y = position.y - DAT_00f72598.y;
         position0.z = position.z - DAT_00f72598.z;
-        FUN_0083a590(position0, direction0);
+        NiCamera_LookAtWorldPoint(position0, direction0);
         break;
     }
     case 1: {
@@ -206,14 +208,14 @@ void C_00b5a000::FUN_00b5a000(unsigned int face)
         position1.x = globalX + position.x;
         position1.y = position.y + DAT_00f72598.y;
         position1.z = position.z + DAT_00f72598.z;
-        FUN_0083a590(position1, direction1);
+        NiCamera_LookAtWorldPoint(position1, direction1);
         break;
     }
     case 2: {
         position2.x = position.x - DAT_00f725a4.x;
         position2.y = position.y - DAT_00f725a4.y;
         position2.z = position.z - DAT_00f725a4.z;
-        FUN_0083a590(position2, DAT_00f725b0);
+        NiCamera_LookAtWorldPoint(position2, DAT_00f725b0);
         break;
     }
     case 3: {
@@ -223,7 +225,7 @@ void C_00b5a000::FUN_00b5a000(unsigned int face)
         position3.x = position.x + DAT_00f725a4.x;
         position3.y = position.y + DAT_00f725a4.y;
         position3.z = position.z + DAT_00f725a4.z;
-        FUN_0083a590(position3, direction3);
+        NiCamera_LookAtWorldPoint(position3, direction3);
         break;
     }
     case 4: {
@@ -233,7 +235,7 @@ void C_00b5a000::FUN_00b5a000(unsigned int face)
         position4.x = position.x - DAT_00f725b0.x;
         position4.y = position.y - DAT_00f725b0.y;
         position4.z = position.z - DAT_00f725b0.z;
-        FUN_0083a590(position4, direction4);
+        NiCamera_LookAtWorldPoint(position4, direction4);
         break;
     }
     case 5: {
@@ -243,7 +245,7 @@ void C_00b5a000::FUN_00b5a000(unsigned int face)
         position5.x = position.x + DAT_00f725b0.x;
         position5.y = position.y + DAT_00f725b0.y;
         position5.z = position.z + DAT_00f725b0.z;
-        FUN_0083a590(position5, direction5);
+        NiCamera_LookAtWorldPoint(position5, direction5);
         break;
     }
     }
@@ -254,7 +256,7 @@ void C_00b5a000::FUN_00b5a000(unsigned int face)
 struct V_00b5b460 { float x; float y; float z; float w; };
 struct G_00b5b460 { char pad[0x2f8]; V_00b5b460 m_2f8; };
 extern G_00b5b460* DAT_0116ef9c;
-struct R_00b5b460 { int FUN_00b23bc0(int flag, float x, float y, float z, float w); };
+struct R_00b5b460 { int ImageSpaceShaderParam_SetPixelConstant(int flag, float x, float y, float z, float w); };
 struct I_00b5b460 { R_00b5b460* m_00; };
 struct C_00b5b460 { char pad[0x1c]; I_00b5b460* m_1c; bool ImageSpaceEffectRefraction_UpdateParams(unsigned char flag); };
 
@@ -263,7 +265,7 @@ bool C_00b5b460::ImageSpaceEffectRefraction_UpdateParams(unsigned char flag)
 {
     V_00b5b460 tmp;
     tmp = DAT_0116ef9c->m_2f8;
-    m_1c->m_00->FUN_00b23bc0(0, tmp.x, tmp.y, tmp.z, tmp.w);
+    m_1c->m_00->ImageSpaceShaderParam_SetPixelConstant(0, tmp.x, tmp.y, tmp.z, tmp.w);
     return true;
 }
 
@@ -271,17 +273,17 @@ bool C_00b5b460::ImageSpaceEffectRefraction_UpdateParams(unsigned char flag)
 
 struct G00404db0 { int f0; int f4; int F(int); };
 extern G00404db0* DAT_0106cdcc;
-struct B00404db0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(int); int f04; unsigned flags; int f0c; char pad10[0x48]; void FUN_00454480(B00404db0*); bool Flag14() const { return (flags >> 14) & 1; } bool GetBit(int n) const { return (flags >> n) & 1; } char FlagB() const { return (char)((flags >> 14) & 1); } };
-struct D00404db0 : B00404db0 { int f58; float f5c; int f60; int f64; int f68; char pad6c[4]; int f70; float f74; int f78; int f7c; int f80; int f84; int f88; int f8c; float f90; float f94; int f98; int f9c; int fa0; void FUN_00404c50(int*); void FUN_00404db0(B00404db0* src); };
+struct B00404db0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(int); int f04; unsigned flags; int f0c; char pad10[0x48]; void TESForm_CopyAllComponents(B00404db0*); bool Flag14() const { return (flags >> 14) & 1; } bool GetBit(int n) const { return (flags >> n) & 1; } char FlagB() const { return (char)((flags >> 14) & 1); } };
+struct D00404db0 : B00404db0 { int f58; float f5c; int f60; int f64; int f68; char pad6c[4]; int f70; float f74; int f78; int f7c; int f80; int f84; int f88; int f8c; float f90; float f94; int f98; int f9c; int fa0; void EffectSetting_SetCounterEffects(int*); void EffectSetting_Copy(B00404db0* src); };
 
 // pdb: EffectSetting::Copy | EffectSetting.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void D00404db0::FUN_00404db0(B00404db0* src)
+void D00404db0::EffectSetting_Copy(B00404db0* src)
 {
     D00404db0* d = dynamic_cast<D00404db0*>(src);
     if (!d)
         return;
-    B00404db0::FUN_00454480(src);
+    B00404db0::TESForm_CopyAllComponents(src);
     f58 = d->f58;
     f5c = d->f5c;
     f9c = d->f9c;
@@ -299,7 +301,7 @@ void D00404db0::FUN_00404db0(B00404db0* src)
     f84 = d->f84;
     f88 = d->f88;
     f8c = d->f8c;
-    FUN_00404c50(&d->fa0);
+    EffectSetting_SetCounterEffects(&d->fa0);
     if (!Flag14() && !f0c)
         v74(DAT_0106cdcc->F(1));
 }

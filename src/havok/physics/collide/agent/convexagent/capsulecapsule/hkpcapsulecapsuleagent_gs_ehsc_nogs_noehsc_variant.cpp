@@ -22,8 +22,8 @@ struct FUN_00d3b3d0_Class
     void hkpCapsuleCapsuleAgent_cleanup(int);
 };
 typedef void(__cdecl* HandlerFn)();
-void __cdecl FUN_00d3b420();
-void __cdecl FUN_00d3b420(const void* a, const void* b, const void* c, void* d);
+void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations_2();
+void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations_2(const void* a, const void* b, const void* c, void* d);
 
 #include <xmmintrin.h>
 #include <windows.h>
@@ -217,11 +217,11 @@ extern "C" void __cdecl FUN_00cd58b0(const Vec4* verticesA, float radiusA, const
 
 struct Agent : FUN_00d3b3d0_Class
 {
-    void FUN_00d3c060(const CdBody* bodyA, const CdBody* bodyB, const CollisionInput* input, Collector* collector);
+    void hkpCapsuleCapsuleAgent_processCollision(const CdBody* bodyA, const CdBody* bodyB, const CollisionInput* input, Collector* collector);
 };
 
 // @f3 0x009c57b0
-// Proposed name (inferred, medium confidence): hkpCapsuleCapsuleAgent::processCollision
+// name: inferred, medium confidence: hkpCapsuleCapsuleAgent::processCollision
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7f134[], DAT_00e32798[];
 namespace f3m_009c57b0 {
@@ -296,7 +296,7 @@ static __forceinline void GetClosest(const CdBody* bodyA, const CdBody* bodyB, c
     FUN_0096d120(capsuleA, capA->m_fSphereRadius, capsuleB, capB->m_fSphereRadius, points);
 }
 }
-void Agent::FUN_00d3c060(const CdBody* bodyA, const CdBody* bodyB, const CollisionInput* input, Collector* collector)
+void Agent::hkpCapsuleCapsuleAgent_processCollision(const CdBody* bodyA, const CdBody* bodyB, const CollisionInput* input, Collector* collector)
 {
     using namespace f3m_009c57b0;
     {

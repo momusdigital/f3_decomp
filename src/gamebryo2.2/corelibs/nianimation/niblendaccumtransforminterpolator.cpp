@@ -33,7 +33,7 @@ bool NiBlendAccumTransformInterpolator::UpdateAccumulatedTransform(float time, N
 struct Q
 {
     float w, x, y, z;
-    bool FUN_00a92660(const Q&) const;
+    bool NiColorA_OperatorEquals(const Q&) const;
 };
 struct T
 {
@@ -47,7 +47,7 @@ struct T
 // pdb params: kTransform
 bool T::Equals(const T& aOther) const
 {
-    return tx == aOther.tx && ty == aOther.ty && tz == aOther.tz && rot.FUN_00a92660(aOther.rot) &&
+    return tx == aOther.tx && ty == aOther.ty && tz == aOther.tz && rot.NiColorA_OperatorEquals(aOther.rot) &&
            scale == aOther.scale;
 }
 
@@ -92,7 +92,7 @@ extern int DAT_01096784;
 void __fastcall DestroyInterpolatorArray(void*);
 // @fnv 0x00a39290
 // pdb: NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator | NiBlendAccumTransformInterpolator.obj | fnv360_0822_retail, objrun, high
-void __fastcall FUN_00a39290(void* apObject, int unused)
+void __fastcall NiBlendAccumTransformInterpolator_Destructor(void* apObject, int unused)
 {
     ((void**)apObject)[0] = &DAT_01096784;
     g_memoryManager.Deallocate(((void**)apObject)[0x14]);
@@ -180,7 +180,7 @@ struct FUN_00a39720_shell : public NiBlendAccumTransformInterpolator
 
 struct FUN_00a37ec0_tgt
 {
-    void FUN_00a37ec0(NiStream*);
+    void NiBlendInterpolator_SaveBinary(NiStream*);
 };
 struct FUN_00a38b60_tgt
 {
@@ -195,7 +195,7 @@ struct FUN_00a59a90_tgt
 // pdb: NiBlendAccumTransformInterpolator::SaveBinary | NiBlendAccumTransformInterpolator.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void FUN_00a39720_shell::NiBlendAccumTransformInterpolator_SaveBinary(NiStream* kStream)
 {
-    ((FUN_00a37ec0_tgt*)this)->FUN_00a37ec0(kStream);
+    ((FUN_00a37ec0_tgt*)this)->NiBlendInterpolator_SaveBinary(kStream);
     unsigned char uc;
     for (uc = 0; uc < *((unsigned char*)this + 0xd); uc++)
     {
@@ -215,12 +215,12 @@ struct NiMemObject
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 struct FUN_00a39780_shell : public NiBlendAccumTransformInterpolator
 {
-    bool FUN_00a39780(NiObject*);
+    bool NiBlendAccumTransformInterpolator_IsEqual(NiObject*);
 };
 
 struct STUB_6FD0
 {
-    bool FUN_00a36fd0(NiObject*);
+    bool NiBlendInterpolator_IsEqual(NiObject*);
 };
 struct STUB_91C0
 {
@@ -230,9 +230,9 @@ struct STUB_91C0
 // @fnv 0x00a39780
 // pdb: NiBlendAccumTransformInterpolator::IsEqual | NiBlendAccumTransformInterpolator.obj | fnv360_0721_beta, objrun, medium
 // pdb params: pkObject
-bool FUN_00a39780_shell::FUN_00a39780(NiObject* pkObject)
+bool FUN_00a39780_shell::NiBlendAccumTransformInterpolator_IsEqual(NiObject* pkObject)
 {
-    if (!((STUB_6FD0*)this)->FUN_00a36fd0(pkObject))
+    if (!((STUB_6FD0*)this)->NiBlendInterpolator_IsEqual(pkObject))
         return false;
     return ((STUB_91C0*)((char*)this + 0x30))->Equals((char*)pkObject + 0x30);
 }
@@ -310,22 +310,22 @@ struct Base
     char d[0xd];
     unsigned char count;
     char e[2];
-    void FUN_00a37510(void*, void*);
+    void NiBlendInterpolator_CopyMembers(void*, void*);
 };
 struct Self : Base
 {
     char pad[0x20];
     QT acc;
     Item* items;
-    void FUN_00a3a450(Self* dest, void* arg);
+    void NiBlendAccumTransformInterpolator_CopyMembers(Self* dest, void* arg);
 };
-// Calls FUN_00a37510, allocates a new Item array of count elements, copies items into dest, and copies acc.
+// Calls NiBlendInterpolator_CopyMembers, allocates a new Item array of count elements, copies items into dest, and copies acc.
 // @fnv 0x00a3a450
 // pdb: NiBlendAccumTransformInterpolator::CopyMembers | NiBlendAccumTransformInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkDest, kCloning
-void Self::FUN_00a3a450(Self* dest, void* arg)
+void Self::NiBlendAccumTransformInterpolator_CopyMembers(Self* dest, void* arg)
 {
-    FUN_00a37510(dest, arg);
+    NiBlendInterpolator_CopyMembers(dest, arg);
     dest->items = new Item[count];
     for (unsigned char i = 0; i < count; i++)
         dest->items[i] = items[i];
@@ -420,7 +420,7 @@ struct Self
     void NormalizeWeights();
     bool UpdateAccumulatedTransform(float, NiObjectNET*, NiQuatTransform&);
     void FUN_00a39f60(unsigned char, float, NiObjectNET*);
-    bool FUN_00a39960(float, NiObjectNET*, NiQuatTransform&);
+    bool NiBlendAccumTransformInterpolator_BlendValues(float, NiObjectNET*, NiQuatTransform&);
     bool NiBlendAccumTransformInterpolator_Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue);
 };
 // @fnv 0x00a3a580
@@ -451,7 +451,7 @@ bool Self::NiBlendAccumTransformInterpolator_Update(float fTime, NiObjectNET* pk
                     FUN_00a39f60(uc, fUpdateTime, pkInterpTarget);
             }
         }
-        bResult = FUN_00a39960(fTime, pkInterpTarget, kValue);
+        bResult = NiBlendAccumTransformInterpolator_BlendValues(fTime, pkInterpTarget, kValue);
     }
     lastTime = fTime;
     return bResult;
@@ -470,15 +470,15 @@ struct FUN_00a39230 : BSFadeNode
 };
 struct Holder
 {
-    void FUN_00a3a450(FUN_00a39230*, void*);
+    void NiBlendAccumTransformInterpolator_CopyMembers(FUN_00a39230*, void*);
 };
-// Allocates a FUN_00a39230, passes it with p to Holder::FUN_00a3a450, and returns the new object.
+// Allocates a FUN_00a39230, passes it with p to Holder::NiBlendAccumTransformInterpolator_CopyMembers, and returns the new object.
 // @fnv 0x00a3a660
 // pdb: NiBlendAccumTransformInterpolator::CreateClone | NiBlendAccumTransformInterpolator.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(caller_sim), high
 FUN_00a39230* __fastcall NiBlendAccumTransformInterpolator_CreateClone(Holder* self, int unused, void* p)
 {
     FUN_00a39230* o = new FUN_00a39230;
-    self->FUN_00a3a450(o, p);
+    self->NiBlendAccumTransformInterpolator_CopyMembers(o, p);
     return o;
 }
 }  // namespace fnv_00a3a660
@@ -497,11 +497,11 @@ struct Arr
 };
 struct Sub
 {
-    void FUN_00a38cb0(Arr*);
+    void NiQuatTransform_GetViewerStrings(Arr*);
 };
 struct Base
 {
-    void FUN_00a38080(Arr*);
+    void NiBlendInterpolator_GetViewerStrings(Arr*);
 };
 struct Self : Base
 {
@@ -509,20 +509,21 @@ struct Self : Base
     Sub sub;
 };
 extern int g_011f371c;
-char* FUN_00a7d330(int);
-// Calls FUN_00a38080, appends the string from FUN_00a7d330(g_011f371c) to strs (growing if full), then calls sub.FUN_00a38cb0.
+char* NiGetViewerString_2(int);
+// Calls NiBlendInterpolator_GetViewerStrings, appends the string from NiGetViewerString_2(g_011f371c) to strs (growing if full), then calls sub.NiQuatTransform_GetViewerStrings.
 // @fnv 0x00a3a6b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendAccumTransformInterpolator::GetViewerStrings | NiBlendAccumTransformInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void __fastcall FUN_00a3a6b0(Self* self, int unused, Arr* strs)
+void __fastcall NiBlendAccumTransformInterpolator_GetViewerStrings(Self* self, int unused, Arr* strs)
 {
-    self->FUN_00a38080(strs);
-    char* s = FUN_00a7d330(g_011f371c);
+    self->NiBlendInterpolator_GetViewerStrings(strs);
+    char* s = NiGetViewerString_2(g_011f371c);
     unsigned int n = strs->m_usSize;
     if (n >= strs->m_usMaxSize)
         strs->SetSize(n + strs->m_usGrowBy);
     strs->SetAt(n, s);
-    self->sub.FUN_00a38cb0(strs);
+    self->sub.NiQuatTransform_GetViewerStrings(strs);
 }
 }  // namespace fnv_00a3a6b0
 
@@ -707,7 +708,7 @@ struct QQuatOps
 {
     float w, x, y, z;
     QQuatOps FUN_00a2bcf0(const QQuatOps&) const;
-    void FUN_004f0180(MatrixAccum*);
+    void NiQuaternion_ToRotation(MatrixAccum*);
 };
 extern QQuatOps DAT_011a9ea4;
 extern NiPoint3 DAT_011f426c;
@@ -715,7 +716,7 @@ QQuatOps* __cdecl FUN_00a6dc00(QQuatOps*, const QQuatOps&);
 struct MatrixAccum
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    NiPoint3 FUN_004b4500(const NiPoint3*);
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3*);
 };
 struct QXform
 {
@@ -724,7 +725,7 @@ struct QXform
     float scale;
     bool FUN_00a39180() const;
     void InvertTransform(QXform&);
-    QXform FUN_00a38a00(const QXform&) const;
+    QXform NiQuatTransform_OperatorMultiply(const QXform&) const;
     void SetTR()
     {
         translate = DAT_011f426c;
@@ -838,7 +839,7 @@ void AccumTarget::FUN_00a39f60(unsigned char index, float time, NiObjectNET* tar
             secondRotation = *source;
         }
         QQuatOps productRotation = firstRotation.FUN_00a2bcf0(secondRotation);
-        productRotation.FUN_004f0180(&state->rotation);
+        productRotation.NiQuaternion_ToRotation(&state->rotation);
     }
     if (time < state->time && !reset)
     {
@@ -856,9 +857,9 @@ void AccumTarget::FUN_00a39f60(unsigned char index, float time, NiObjectNET* tar
         QXform inverse;
         FUN_00494260(&inverse);
         state->value.InvertTransform(inverse);
-        state->delta = inverse.FUN_00a38a00(last);
+        state->delta = inverse.NiQuatTransform_OperatorMultiply(last);
         if (state->delta.translate.x != -3.4028234663852886e38)
-            state->delta.translate = state->rotation.FUN_004b4500(&state->delta.translate);
+            state->delta.translate = state->rotation.NiMatrix3_OperatorMultiply_2(&state->delta.translate);
         {
             QQuatOps secondRotation = DAT_011a9ea4;
             if (accumulated.rotate.x != -3.4028234663852886e38)
@@ -871,13 +872,13 @@ void AccumTarget::FUN_00a39f60(unsigned char index, float time, NiObjectNET* tar
                 firstRotation = *source;
             }
             QQuatOps productRotation = secondRotation.FUN_00a2bcf0(firstRotation);
-            productRotation.FUN_004f0180(&state->rotation);
+            productRotation.NiQuaternion_ToRotation(&state->rotation);
         }
         first.InvertTransform(inverse);
-        state->value = inverse.FUN_00a38a00(current);
+        state->value = inverse.NiQuatTransform_OperatorMultiply(current);
         if (state->value.translate.x != -3.4028234663852886e38)
-            state->value.translate = state->rotation.FUN_004b4500(&state->value.translate);
-        state->delta = state->delta.FUN_00a38a00(state->value);
+            state->value.translate = state->rotation.NiMatrix3_OperatorMultiply_2(&state->value.translate);
+        state->delta = state->delta.NiQuatTransform_OperatorMultiply(state->value);
         state->value = current;
     }
     else
@@ -888,9 +889,9 @@ void AccumTarget::FUN_00a39f60(unsigned char index, float time, NiObjectNET* tar
         QXform inverse;
         FUN_00494260(&inverse);
         state->value.InvertTransform(inverse);
-        state->delta = inverse.FUN_00a38a00(current);
+        state->delta = inverse.NiQuatTransform_OperatorMultiply(current);
         if (state->delta.translate.x != -3.4028234663852886e38)
-            state->delta.translate = state->rotation.FUN_004b4500(&state->delta.translate);
+            state->delta.translate = state->rotation.NiMatrix3_OperatorMultiply_2(&state->delta.translate);
         state->value = current;
     }
     reset = false;
@@ -903,7 +904,7 @@ struct Inner_00a6db50
     float w, x, y, z;
     void Set(float w, float x, float y, float z);
     Inner_00a6db50 Negate() const;
-    Inner_00a6db50 FUN_00a39120(float factor) const;
+    Inner_00a6db50 NiQuaternion_OperatorMultiply(float factor) const;
     Inner_00a6db50& operator+=(const Inner_00a6db50& other)
     {
         w = other.w + w;
@@ -954,13 +955,13 @@ struct BlendAccumState
     NiQuatTransform m_kAccumulatedTransform;
     AccumItem* m_pAccumulationData;
     bool m_bHasAccumulation;
-    bool FUN_00a39960(float time, void* target, NiQuatTransform& output);
+    bool NiBlendAccumTransformInterpolator_BlendValues(float time, void* target, NiQuatTransform& output);
 };
 // Combines available accumulated transform components, copies the result to output, and returns false if none are available or the result is invalid.
 // @fnv 0x00a39960
 // pdb: NiBlendAccumTransformInterpolator::BlendValues | NiBlendAccumTransformInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fTime, pkInterpTarget, kValue
-bool BlendAccumState::FUN_00a39960(float time, void* target, NiQuatTransform& output)
+bool BlendAccumState::NiBlendAccumTransformInterpolator_BlendValues(float time, void* target, NiQuatTransform& output)
 {
     float positionWeight = 1.0f;
     float current = 1.0f;
@@ -1020,7 +1021,7 @@ bool BlendAccumState::FUN_00a39960(float time, void* target, NiQuatTransform& ou
             {
                 bFirstRotation = false;
             }
-            kSourceRotation = kSourceRotation.FUN_00a39120(temp);
+            kSourceRotation = kSourceRotation.NiQuaternion_OperatorMultiply(temp);
             firstRotation += kSourceRotation;
             hasRotation = true;
         }
@@ -1070,7 +1071,7 @@ bool BlendAccumState::FUN_00a39960(float time, void* target, NiQuatTransform& ou
         }
         *reinterpret_cast<QXform*>(&m_kAccumulatedTransform) =
             reinterpret_cast<const QXform*>(&m_kAccumulatedTransform)
-                ->FUN_00a38a00(*reinterpret_cast<const QXform*>(&kIter));
+                ->NiQuatTransform_OperatorMultiply(*reinterpret_cast<const QXform*>(&kIter));
         if (m_kAccumulatedTransform.IsMarkedInvalid())
             return false;
         output = m_kAccumulatedTransform;

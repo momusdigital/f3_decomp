@@ -209,10 +209,10 @@ struct S_00e00830_Router
 struct S_00e00830_Ref
 {
     void* m_ptr;
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
     ~S_00e00830_Ref() throw()
     {
-        FUN_00cb0c00();
+        ShadowLightShader_RecreateRendererData();
     }
 };
 struct S_00e00830_Target
@@ -2217,7 +2217,7 @@ struct PtrMap
     void EnsureCapacity(Allocator& allocator, int count);
     void FUN_00cb1870(Allocator& allocator, unsigned int key, unsigned int value);
     unsigned int LookupHashEntry(unsigned int key, unsigned int defaultValue);
-    void FUN_00cb1fb0(unsigned int key);
+    void hkMapBase_remove_3(unsigned int key);
     void ProcessArgument(Allocator& allocator);
     void FUN_00a29680();
     __forceinline void insert(unsigned int key, unsigned int value)
@@ -2230,7 +2230,7 @@ struct PtrMap
     }
     __forceinline void remove(unsigned int key)
     {
-        FUN_00cb1fb0(key);
+        hkMapBase_remove_3(key);
     }
 };
 struct Vec4

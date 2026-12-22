@@ -43,7 +43,7 @@ struct FUN_00c32d80
 {
     virtual void base0();
     FUN_00c32d80();
-    void FUN_00c32de0(CloneShell*, void*);
+    void NiPSysModifierBoolCtlr_CopyMembers(CloneShell*, void*);
 };
 struct CloneShell : FUN_00c32d80
 {
@@ -55,24 +55,25 @@ inline void* __cdecl operator new(unsigned int, void* memory)
 }
 struct C_00c2b480 : FUN_00c32d80
 {
-    CloneShell* FUN_00c2b480(void* volatile argument);
+    CloneShell* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(void* volatile argument);
 };
-// Allocates a 0x40-byte CloneShell, constructs it, passes the argument to FUN_00c32de0, and returns the clone or null.
+// Allocates a 0x40-byte CloneShell, constructs it, passes the argument to NiPSysModifierBoolCtlr_CopyMembers, and returns the clone or null.
 // @fnv 0x00c2b480
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysEmitterPlanarAngleVarCtlr::CreateClone | NiPSysEmitterPlanarAngleVarCtlr.obj | tesv_win, caller_sim, low
-CloneShell* C_00c2b480::FUN_00c2b480(void* volatile argument)
+CloneShell* C_00c2b480::NiPSysEmitterPlanarAngleVarCtlr_CreateClone(void* volatile argument)
 {
     CloneShell* clone = (CloneShell*)NiMemObject::operator new(0x40);
     if (clone)
     {
         new ((void*)clone) CloneShell;
-        FUN_00c32de0(clone, argument);
+        NiPSysModifierBoolCtlr_CopyMembers(clone, argument);
     }
     else
     {
         void* processCopy = argument;
         clone = 0;
-        FUN_00c32de0(clone, processCopy);
+        NiPSysModifierBoolCtlr_CopyMembers(clone, processCopy);
     }
     return clone;
 }

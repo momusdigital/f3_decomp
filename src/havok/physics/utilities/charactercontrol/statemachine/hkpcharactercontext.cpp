@@ -5,12 +5,12 @@ extern int DAT_010c8198;
 
 struct FUN_00ca9670_cls
 {
-    void __thiscall FUN_00ca9670(float a, float b, float c);
+    void __thiscall hkpCharacterContext_setFilterParameters(float a, float b, float c);
 };
 // @fnv 0x00ca9670
 // pdb: hkpCharacterContext::setFilterParameters | hkpCharacterContext.obj | fnv360_0822_retail, objrun, medium
 // pdb params: gain, maxVelocity, maxAcceleration
-void __thiscall FUN_00ca9670_cls::FUN_00ca9670(float a, float b, float c)
+void __thiscall FUN_00ca9670_cls::hkpCharacterContext_setFilterParameters(float a, float b, float c)
 {
     *(float*)((char*)this + 0x24) = a;
     *(float*)((char*)this + 0x20) = b;
@@ -59,7 +59,7 @@ extern int DAT_010c8198;
 
 // @fnv 0x00ca9600
 // pdb: BaseProcess::GetCurrentProcedureIndex | BaseProcess.obj | fnv360_0822_retail, vtable, medium
-int __fastcall FUN_00ca9600(char* object)
+int __fastcall BaseProcess_GetCurrentProcedureIndex(char* object)
 {
     return *reinterpret_cast<int*>(object + 0x10);
 }

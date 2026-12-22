@@ -4,8 +4,9 @@
 extern "C" unsigned char DAT_01268414;
 
 // @fnv 0x00cbb950
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkBaseSystem::isInitialized | hkBaseSystem.obj | tesv_win, objrun_sim, low
-void __cdecl FUN_00cbb950(unsigned char* out)
+void __cdecl hkBaseSystem_isInitialized(unsigned char* out)
 {
     *out = DAT_01268414;
 }
@@ -13,15 +14,16 @@ void __cdecl FUN_00cbb950(unsigned char* out)
 extern unsigned char DAT_01268414;
 
 extern "C" void __cdecl SetThreadLocalValue(void* value);
-extern "C" void __cdecl FUN_00cb0db0();
+extern "C" void __cdecl hkMonitorStream_init();
 
 // @fnv 0x00cbb930
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkBaseSystem::initThread | hkBaseSystem.obj | fnv360_0822_debug, callee_sim, low
 // pdb params: memoryRouter
-int __cdecl FUN_00cbb930(void* value)
+int __cdecl hkBaseSystem_initThread(void* value)
 {
     SetThreadLocalValue(value);
-    FUN_00cb0db0();
+    hkMonitorStream_init();
     return 0;
 }
 
@@ -100,7 +102,7 @@ struct ObjA : RefObj
 struct ObjB : RefObj
 {
     int pad[5];
-    ObjB* FUN_00d27460(ObjA*, int);
+    ObjB* hkBufferedStreamWriter_Constructor_2(ObjA*, int);
 };
 
 inline void* hkAlloc(int n)
@@ -115,21 +117,21 @@ extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
 extern unsigned long DAT_010f3170;
 struct Buffer92 { char* data; int count; int capacity; };
 extern "C" const char* (__cdecl* DAT_010611a0)(int, Buffer92*);
-struct Heap92 { void* FUN_008f6d30(int size,int tag); void FUN_008f6d90(void* memory,int bytes,int tag); };
+struct Heap92 { void* FUN_008f6d30(int size,int tag); void hkThreadMemory_deallocateChunk(void* memory,int bytes,int tag); };
 struct Source92;
 struct SourceMethods92 { void (__thiscall* destroy)(Source92*,int); };
-struct Source92 { SourceMethods92* methods; unsigned short size; short references; int unk08; int unk0c; Source92* FUN_009af710(const char*); };
+struct Source92 { SourceMethods92* methods; unsigned short size; short references; int unk08; int unk0c; Source92* hkStdioStreamWriter_Constructor(const char*); };
 // pdb: hkNativeFileSystem::openWriter | hkBaseSystem.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 ObjB* __stdcall hkNativeFileSystem_openWriter(int name) {
  Buffer92 buffer; buffer.data=0; buffer.count=0; buffer.capacity=0x80000000;
  Heap92* heap=(Heap92*)FUN_00d9b080(DAT_010f3170);
  Source92* object=(Source92*)heap->FUN_008f6d30(0x10,0x1a); object->size=0x10;
- Source92* source=object->FUN_009af710(DAT_010611a0(name,&buffer));
+ Source92* source=object->hkStdioStreamWriter_Constructor(DAT_010611a0(name,&buffer));
  Heap92* secondHeap=(Heap92*)FUN_00d9b080(DAT_010f3170);
  ObjB* result=(ObjB*)secondHeap->FUN_008f6d30(0x1c,0x1a); result->m_usMemSizeAndFlags=0x1c;
- result=result->FUN_00d27460((ObjA*)source,0x1000);
+ result=result->hkBufferedStreamWriter_Constructor_2((ObjA*)source,0x1000);
  if(source->size!=0) { if(--source->references==0) source->methods->destroy(source,1); }
- if(!(buffer.capacity & 0x80000000)) {int capacity=buffer.capacity&0x3fffffff; Heap92* cleanup=(Heap92*)FUN_00d9b080(DAT_010f3170); cleanup->FUN_008f6d90(buffer.data,capacity,0x17);}
+ if(!(buffer.capacity & 0x80000000)) {int capacity=buffer.capacity&0x3fffffff; Heap92* cleanup=(Heap92*)FUN_00d9b080(DAT_010f3170); cleanup->hkThreadMemory_deallocateChunk(buffer.data,capacity,0x17);}
  return result;
 }
 
@@ -138,7 +140,7 @@ struct FUN_00cbc810_cls;
 
 struct FUN_00aa4060_cls
 {
-    void FUN_00aa4060(FUN_00cbc810_cls* node);
+    void MemoryManager_Deallocate(FUN_00cbc810_cls* node);
 };
 
 extern FUN_00aa4060_cls DAT_011f6238;
@@ -189,7 +191,7 @@ found:
             m_key = head_next->m_key;
             head_next->m_next = 0;
             head_next->FUN_00b4df30();
-            DAT_011f6238.FUN_00aa4060(head_next);
+            DAT_011f6238.MemoryManager_Deallocate(head_next);
             return;
         }
         m_key = 0;
@@ -198,7 +200,7 @@ found:
     prev->m_next = cur->m_next;
     cur->m_next = 0;
     cur->FUN_00b4df30();
-    DAT_011f6238.FUN_00aa4060(cur);
+    DAT_011f6238.MemoryManager_Deallocate(cur);
 }
 
 extern int DAT_01268790;
@@ -291,7 +293,7 @@ void __cdecl FUN_00cbb9c0()
 }  // namespace fnv_00cbb9c0
 
 namespace fnv_00cbbb10 {
-extern "C" void __cdecl FUN_00cbb930(int value);
+extern "C" void __cdecl hkBaseSystem_initThread(int value);
 
 struct FNV_Allocator
 {

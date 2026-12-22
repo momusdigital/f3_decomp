@@ -101,7 +101,7 @@ struct FNV_Owner
     FNV_Disp* p20;
     int* p24;
     int n28;
-    void FUN_00e608d0(FNV_V4* pA, FNV_V4* pOut);
+    void hkpConvexPieceShape_getSupportingVertexImpl(FNV_V4* pA, FNV_V4* pOut);
 };
 
 // @f3 0x00a97bc0
@@ -124,7 +124,7 @@ struct NativeSupportResult16
 
 // pdb: hkpConvexPieceShape::getSupportingVertexImpl | hkpConvexPieceShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: dir, supportingVertex
-void FNV_Owner::FUN_00e608d0(FNV_V4* pA, FNV_V4* pOut)
+void FNV_Owner::hkpConvexPieceShape_getSupportingVertexImpl(FNV_V4* pA, FNV_V4* pOut)
 {
     ShapeBuffer338 big;
     FNV_V4 support;

@@ -12,9 +12,9 @@ struct BoundE {float x,y,z,w; void set(double v,const float& a){x=v;y=v;z=v;w=a;
 extern const float DAT_00dcd894,DAT_00dcd898,DAT_00dcd89c,DAT_00dcd8a0;
 
 extern "C" unsigned long _tls_index;
-struct HeapE { void* FUN_0086b930(unsigned); }; extern HeapE DAT_01090a78;
+struct HeapE { void* MemoryManager_Allocate(unsigned); }; extern HeapE DAT_01090a78;
 inline void* operator new(unsigned,void* p){return p;}
-struct AllocE { static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void*); static void* operator new(unsigned,void* p){return p;} static void operator delete(void*,void*); };
+struct AllocE { static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void*); static void* operator new(unsigned,void* p){return p;} static void operator delete(void*,void*); };
 struct TlsE {
 int unk000;
 int unk004;
@@ -230,7 +230,7 @@ float unkc4;
 float unkc8;
 float unkcc;
 void FUN_0090ab20(float); bhkWorldCinfo(); virtual ~bhkWorldCinfo(){} };
-struct ListenerBaseE: AllocE { void* vt; int unk04,unk08,unk0c,unk10; ListenerBaseE(){FUN_008f1780();} void FUN_008f1780(); };
+struct ListenerBaseE: AllocE { void* vt; int unk04,unk08,unk0c,unk10; ListenerBaseE(){bhkWindListener_Constructor();} void bhkWindListener_Constructor(); };
 extern char DAT_00dcd71c;
 struct ListenerE:ListenerBaseE { ListenerE(){vt=&DAT_00dcd71c;} };
 struct FUN_00571420:AllocE {
@@ -257,10 +257,10 @@ int unk20;
 int unk24;
 FUN_00567d10(); };
 struct FUN_0056fa90:AllocE { int a,b,c,d,e; FUN_0056fa90(); };
-struct TargetE { void FUN_00903ae0(void*); void FUN_00903ce0(void*); };
+struct TargetE { void hkpWorld_addEntityListener(void*); void FUN_00903ce0(void*); };
 struct ArrayE {void** data; int size; unsigned cap; void append(void* p);};
-void __cdecl FUN_00901f10(ArrayE*,int);
-inline void ArrayE::append(void* p){if(size==(cap&0x3fffffff))FUN_00901f10(this,4);data[size++]=p;}
+void __cdecl hkArrayUtil__reserveMore(ArrayE*,int);
+inline void ArrayE::append(void* p){if(size==(cap&0x3fffffff))hkArrayUtil__reserveMore(this,4);data[size++]=p;}
 
 
 struct FUN_00908b80:AllocE {
@@ -360,17 +360,17 @@ int unkd0;
 int unkd4;
 int unkd8;
 int unkdc;
-static void* operator new(unsigned n){void* raw=DAT_01090a78.FUN_0086b930(n);unsigned char align=16-((unsigned)raw&15);raw=(char*)raw+align;((unsigned char*)raw)[-1]=align;return raw;} static void operator delete(void*);
+static void* operator new(unsigned n){void* raw=DAT_01090a78.MemoryManager_Allocate(n);unsigned char align=16-((unsigned)raw&15);raw=(char*)raw+align;((unsigned char*)raw)[-1]=align;return raw;} static void operator delete(void*);
 TargetE* safeGet(){if(this)return get();return 0;}
 FUN_00908b80(bhkWorldCinfo&);
-void FUN_004d9280(void*); void FUN_004d9310(void*); void FUN_004d9370(void*); void FUN_008d9060(VecE*); void FUN_008d69e0(int);
+void FUN_004d9280(void*); void FUN_004d9310(void*); void FUN_004d9370(void*); void FUN_008d9060(VecE*); void bhkWorld_SetVisualDebugger(int);
 };
-struct FUN_0056adf0:AllocE {int a,b; FUN_0056adf0();void FUN_0056ad60(TargetE*);};
+struct FUN_0056adf0:AllocE {int a,b; FUN_0056adf0();void FOIslandActivationListener_AddToWorld(TargetE*);};
 extern FUN_0056adf0* DAT_01071528; extern bool DAT_0106cafd;
 void* __cdecl FUN_00573620(); void* __cdecl FUN_00432f70();
 // pdb: TESObjectCELL::CreateWorld | TESObjectCELL.obj | fnv360_0822_retail, uvref, medium
 // pdb params: arCenter
-FUN_00908b80* __cdecl FUN_004e1e00(VecE* input){
+FUN_00908b80* __cdecl TESObjectCELL_CreateWorld(VecE* input){
  ContextE context;
  bhkWorldCinfo info;
  info.unk10=0;info.unk14=0;info.unk18=DAT_00dcd8a0;info.unk1c=0;
@@ -379,22 +379,22 @@ FUN_00908b80* __cdecl FUN_004e1e00(VecE* input){
  FUN_00908b80* world=new FUN_00908b80(info);
  world->safeGet();
  ListenerE* listener=new ListenerE;
- {TargetE* t=world->safeGet();if(t)t->FUN_00903ae0(listener);}
+ {TargetE* t=world->safeGet();if(t)t->hkpWorld_addEntityListener(listener);}
  world->list.append(listener);
  FUN_00571420* s1=new FUN_00571420;world->FUN_004d9280(s1?(char*)s1+8:0);
  world->FUN_004d9310(FUN_00573620());
  world->FUN_004d9370(new FUN_00567d10);
  void* runtime=FUN_00432f70();{TargetE* t=world->safeGet();if(t)t->FUN_00903ce0(runtime);}
  FUN_0056fa90* l2=new FUN_0056fa90;
- {TargetE* t=world->safeGet();if(t)t->FUN_00903ae0(l2);}
+ {TargetE* t=world->safeGet();if(t)t->hkpWorld_addEntityListener(l2);}
  world->list.append(l2);
  if(!DAT_01071528)DAT_01071528=new FUN_0056adf0;
- DAT_01071528->FUN_0056ad60(world->safeGet());
+ DAT_01071528->FOIslandActivationListener_AddToWorld(world->safeGet());
  world->low.set(DAT_00dcd898,pos.w);
  world->high.set(DAT_00dcd894,pos.w);
  world->FUN_008d9060(&pos);
  world->safeGet();world->finish();
- world->flag=!DAT_0106cafd;world->FUN_008d69e0(0);
+ world->flag=!DAT_0106cafd;world->bhkWorld_SetVisualDebugger(0);
  return world;
 }
 }   // namespace f3m_004e1e00

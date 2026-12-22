@@ -75,7 +75,7 @@ class Process
     int unk18;
     int unk1c;
     void* listenerVftable;
-    void FUN_00ddcb50();
+    void hkDebugDisplayProcess_Destructor();
 };
 // @f3 0x00a64750
 extern char DAT_00e86e68;
@@ -87,7 +87,7 @@ extern char FUN_00dcc494;
 extern ProcessManager* DAT_010f323c;
 
 // pdb: hkDebugDisplayProcess::~hkDebugDisplayProcess | hkDebugDisplayProcess.obj | fnv360_0822_retail, call_seq, medium
-void Process::FUN_00ddcb50()
+void Process::hkDebugDisplayProcess_Destructor()
 {
     vftable = &DAT_00e86e68;
     baseVftable = &DAT_00e86e48;
@@ -140,7 +140,7 @@ namespace fnv_00ddcbe0 {
 extern int DAT_01269cdc;
 // @fnv 0x00ddcbe0
 // pdb: hkpPhantomDisplayViewer::getProcessTag | hkpPhantomDisplayViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_00ddcbe0()
+int hkpPhantomDisplayViewer_getProcessTag()
 {
     return DAT_01269cdc;
 }
@@ -166,7 +166,7 @@ struct Process
     unsigned short unk04;
     unsigned short unk06;
     int unk08;
-    void FUN_00ddcb50();
+    void hkDebugDisplayProcess_Destructor();
     Process* FUN_00ddcc10(unsigned char flags);
 };
 }  // namespace fnv_00ddcc10
@@ -282,7 +282,7 @@ struct ForwarderBaseDDCA
 
 struct ForwarderInterfaceDDCA
 {
-    SinkDDCA* FUN_00ddca10(int a, int b, int c, int d);
+    SinkDDCA* hkDebugDisplayProcess_displayLine(int a, int b, int c, int d);
 };
 
 struct ForwarderDDCA : public ForwarderBaseDDCA, public ForwarderInterfaceDDCA
@@ -290,9 +290,10 @@ struct ForwarderDDCA : public ForwarderBaseDDCA, public ForwarderInterfaceDDCA
 };
 
 // @fnv 0x00ddca10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDebugDisplayProcess::displayLine | hkDebugDisplayProcess.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: start, end, color, id, tag
-SinkDDCA* ForwarderInterfaceDDCA::FUN_00ddca10(int aArg1, int aArg2, int aArg3, int aArg4)
+SinkDDCA* ForwarderInterfaceDDCA::hkDebugDisplayProcess_displayLine(int aArg1, int aArg2, int aArg3, int aArg4)
 {
     SinkDDCA* pkDelegate =
         reinterpret_cast<ForwarderBaseDDCA*>(reinterpret_cast<char*>(this) - sizeof(ForwarderBaseDDCA))->m_delegate;
@@ -374,13 +375,14 @@ struct FNVHolder
 class FUN_00ddc900_cls
 {
   public:
-    void FUN_00ddc900(int a, int b, int c, unsigned int d);
+    void hkDebugDisplayProcess_addGeometryInstance(int a, int b, int c, unsigned int d);
 };
 
 // @fnv 0x00ddc900
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDebugDisplayProcess::addGeometryInstance | hkDebugDisplayProcess.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: instID, transform, id, tag, shapeIdHint
-void FUN_00ddc900_cls::FUN_00ddc900(int a, int b, int c, unsigned int d)
+void FUN_00ddc900_cls::hkDebugDisplayProcess_addGeometryInstance(int a, int b, int c, unsigned int d)
 {
     FNVHolder* h = (FNVHolder*)((char*)this - 8);
     FNVTarget* t = h->m_target;
@@ -444,13 +446,14 @@ struct FNVHolder
 class FUN_00ddc980_cls
 {
   public:
-    void FUN_00ddc980(int a, int b, int c);
+    void hkDebugDisplayProcess_updateGeometry(int a, int b, int c);
 };
 
 // @fnv 0x00ddc980
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDebugDisplayProcess::updateGeometry | hkDebugDisplayProcess.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: transform, id, tag
-void FUN_00ddc980_cls::FUN_00ddc980(int aArg1, int aArg2, int aArg3)
+void FUN_00ddc980_cls::hkDebugDisplayProcess_updateGeometry(int aArg1, int aArg2, int aArg3)
 {
     FNVHolder* h = (FNVHolder*)((char*)this - 8);
     FNVTarget* t = h->m_target;
@@ -478,12 +481,13 @@ class FNVTarget
 class FUN_00ddc9a0_cls
 {
   public:
-    void FUN_00ddc9a0(int a, unsigned int b);
+    void hkDebugDisplayProcess_removeGeometry(int a, unsigned int b);
 };
 // @fnv 0x00ddc9a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDebugDisplayProcess::removeGeometry | hkDebugDisplayProcess.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: id, tag, shapeIdHint
-void FUN_00ddc9a0_cls::FUN_00ddc9a0(int aiArg, unsigned int auiParam)
+void FUN_00ddc9a0_cls::hkDebugDisplayProcess_removeGeometry(int aiArg, unsigned int auiParam)
 {
     FNVTarget* t = *(FNVTarget**)((char*)this - 8);
     void** pVTable = *(void***)t;
@@ -522,13 +526,14 @@ struct FNVHolder
 class FUN_00ddca30_cls
 {
   public:
-    void FUN_00ddca30(int a, int b, int c, int d, unsigned int e);
+    void hkDebugDisplayProcess_displayTriangle(int a, int b, int c, int d, unsigned int e);
 };
 
 // @fnv 0x00ddca30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDebugDisplayProcess::displayTriangle | hkDebugDisplayProcess.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: a, b, c, color, id, tag
-void FUN_00ddca30_cls::FUN_00ddca30(int aiArg1, int aiArg2, int aiArg3, int aiArg4, unsigned int auArg5)
+void FUN_00ddca30_cls::hkDebugDisplayProcess_displayTriangle(int aiArg1, int aiArg2, int aiArg3, int aiArg4, unsigned int auArg5)
 {
     FNVHolder* h = (FNVHolder*)((char*)this - 8);
     FNVTarget* t = h->m_target;
@@ -568,13 +573,13 @@ class FUN_00ddcaf0_cls
     void* m_20;
 
     void Helper();
-    FUN_00ddcaf0_cls* FUN_00ddcaf0();
+    FUN_00ddcaf0_cls* hkDebugDisplayProcess_Constructor();
 };
 
 // Initializes m_06, m_0c, m_08, m_20, and m_vtbl, calls Helper if DAT_01269cdc is zero, then dispatches m_20 via GlobalDispatcher.
 // @fnv 0x00ddcaf0
 // pdb: hkDebugDisplayProcess::hkDebugDisplayProcess | hkDebugDisplayProcess.obj | fnv360_0822_retail, objrun_prop, medium
-FUN_00ddcaf0_cls* FUN_00ddcaf0_cls::FUN_00ddcaf0()
+FUN_00ddcaf0_cls* FUN_00ddcaf0_cls::hkDebugDisplayProcess_Constructor()
 {
     unsigned char flag = 1;
     m_06 = 1;
@@ -617,7 +622,7 @@ struct TextReceiver : TargetIface
 struct TextEntry
 {
     void* vftable;
-    int FUN_00ddca70(const char* text, int color, int id, int tag);
+    int hkDebugDisplayProcess_display3dText(const char* text, int color, int id, int tag);
 };
 
 struct TextForwarder : OwnerHolder, TextEntry
@@ -625,9 +630,10 @@ struct TextForwarder : OwnerHolder, TextEntry
 };
 
 // @fnv 0x00ddca70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDebugDisplayProcess::display3dText | hkDebugDisplayProcess.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: text, pos, color, id, tag
-int TextEntry::FUN_00ddca70(const char* text, int color, int id, int tag)
+int TextEntry::hkDebugDisplayProcess_display3dText(const char* text, int color, int id, int tag)
 {
     __assume(this != 0);
     TextForwarder& owner = static_cast<TextForwarder&>(*this);

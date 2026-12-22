@@ -13,23 +13,23 @@ struct ShapeData
     int m_kPointB;
     int m_iThirdValue;
     int m_iFourthElementInteger;
-    void FUN_00d738f0(int);
-    void FUN_00d74a20();
-    ShapeData* FUN_00d74b20(ShapeRefArray* refs);
+    void _SharedShapeData_recursivelyParseShapeReferences(int);
+    void _SharedShapeData_removeSingleReferencedShapeData();
+    ShapeData* _SharedShapeData_Constructor(ShapeRefArray* refs);
 };
 
-// Resets the three fields, forwards each ref's value at offset 0x10 to FUN_00d738f0, then calls FUN_00d74a20 and returns this.
+// Resets the three fields, forwards each ref's value at offset 0x10 to _SharedShapeData_recursivelyParseShapeReferences, then calls _SharedShapeData_removeSingleReferencedShapeData and returns this.
 // @fnv 0x00d74b20
 // pdb: _SharedShapeData::_SharedShapeData | hkpTransformCollapseUtil.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: rigidBodies
-ShapeData* ShapeData::FUN_00d74b20(ShapeRefArray* refs)
+ShapeData* ShapeData::_SharedShapeData_Constructor(ShapeRefArray* refs)
 {
     m_kPointA = 0;
     m_kPointB = 0;
     m_iThirdValue = 0x80000000;
     for (int i = 0; i < refs->count; ++i)
-        FUN_00d738f0(*(int*)(refs->refs[i] + 0x10));
-    FUN_00d74a20();
+        _SharedShapeData_recursivelyParseShapeReferences(*(int*)(refs->refs[i] + 0x10));
+    _SharedShapeData_removeSingleReferencedShapeData();
     return this;
 }
 
@@ -59,7 +59,7 @@ int FUN_00d74980_Class::FindMappedValue(int value)
 //
 // Builds a 12-byte context object on the stack, initializes it to
 // (0, 0, 0x80000000), runs its setup pass, resets it, then delegates to the
-// helper FUN_00d739f0 and stores its result through the caller's out pointer.
+// helper InitHkClass_hkBallSocketChainData_19 and stores its result through the caller's out pointer.
 // Finally the context's cleanup pass runs and the function returns 0.
 
 struct FUN_00d74420_Context
@@ -67,12 +67,12 @@ struct FUN_00d74420_Context
     int m_kPointA;  // +0x00
     int m_kPointB;  // +0x04
     int m_iThirdValue;  // +0x08, initialized to 0x80000000
-    void FUN_00d738f0(int value);
-    void FUN_00d74a20();
+    void _SharedShapeData_recursivelyParseShapeReferences(int value);
+    void _SharedShapeData_removeSingleReferencedShapeData();
     void FUN_00d74aa0();
 };
 
-int FUN_00d739f0(int a1, int a2, FUN_00d74420_Context* ctx, int a3);
+int InitHkClass_hkBallSocketChainData_19(int a1, int a2, FUN_00d74420_Context* ctx, int a3);
 
 class hkMemoryAllocatorD748
 {
@@ -264,7 +264,7 @@ struct Cache_d74480
     int capacity;
     void SetEntryValue(Shp_d74480* source, Shp_d74480* replacement);
 };
-Shp_d74480* __cdecl FUN_00d739f0(Shp_d74480*, void*, Cache_d74480*, void*);
+Shp_d74480* __cdecl InitHkClass_hkBallSocketChainData_19(Shp_d74480*, void*, Cache_d74480*, void*);
 
 // Recursively processes a shape tree, replacing nodes with cached or newly allocated equivalents and storing results in the cache.
 // @f3 0x00a050e0
@@ -301,12 +301,12 @@ struct hkThreadMemory
 {
     static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(DAT_010f3170); }
     void* FUN_008f6d30(int nbytes, int cl);          // allocateChunk
-    void FUN_008f6d90(void* p, int nbytes, int cl);  // deallocateChunk
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cl);  // deallocateChunk
 };
 
 namespace hkArrayUtil {
 // grows the array for one more element
-void __cdecl FUN_00901f10(void* array, int sizeElem);
+void __cdecl hkArrayUtil__reserveMore(void* array, int sizeElem);
 }  // namespace hkArrayUtil
 
 template <typename T> struct hkArray
@@ -328,7 +328,7 @@ template <typename T> struct hkArray
         {
             int capacity = getCapacity();
             hkThreadMemory& memory = hkThreadMemory::getInstance();
-            memory.FUN_008f6d90(m_data, capacity * sizeof(T), HK_MEMORY_CLASS_ARRAY);
+            memory.hkThreadMemory_deallocateChunk(m_data, capacity * sizeof(T), HK_MEMORY_CLASS_ARRAY);
         }
     }
 
@@ -340,7 +340,7 @@ template <typename T> struct hkArray
     void pushBack(const T& t)
     {
         if (m_size == getCapacity())
-            hkArrayUtil::FUN_00901f10(this, sizeof(T));
+            hkArrayUtil::hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_size++] = t;
     }
 
@@ -548,7 +548,7 @@ inline const hkpShape* asShape(const void* shape)
 }
 
 // hkpTransformCollapseUtil::collapseTransformShape
-const hkpShape* __cdecl FUN_00a04480(const hkpShape* transformShape, const Options& options,
+const hkpShape* __cdecl hkpTransformCollapseUtil_collapseTransformShape(const hkpShape* transformShape, const Options& options,
                                      _SharedShapeData& sharedShapeData, Results& resultsOut);
 
 }  // namespace f3m_00a050e0
@@ -625,7 +625,7 @@ Shp_d74480* __cdecl ProcessShape(Shp_d74480* shape, void* context, Cache_d74480*
             newChild->removeReference();
             sharedShapeData.FUN_00a05790(hk::asShape(shape), newShape);
         }
-        result = hk::FUN_00a04480(newShape, options, sharedShapeData, resultsOut);
+        result = hk::hkpTransformCollapseUtil_collapseTransformShape(newShape, options, sharedShapeData, resultsOut);
         newShape->removeReference();
         break;
     }
@@ -648,7 +648,7 @@ Shp_d74480* __cdecl ProcessShape(Shp_d74480* shape, void* context, Cache_d74480*
             newChild->removeReference();
             sharedShapeData.FUN_00a05790(hk::asShape(shape), newShape);
         }
-        result = hk::FUN_00a04480(newShape, options, sharedShapeData, resultsOut);
+        result = hk::hkpTransformCollapseUtil_collapseTransformShape(newShape, options, sharedShapeData, resultsOut);
         newShape->removeReference();
         break;
     }
@@ -671,7 +671,7 @@ Shp_d74480* __cdecl ProcessShape(Shp_d74480* shape, void* context, Cache_d74480*
             newChild->removeReference();
             sharedShapeData.FUN_00a05790(hk::asShape(shape), newShape);
         }
-        result = hk::FUN_00a04480(newShape, options, sharedShapeData, resultsOut);
+        result = hk::hkpTransformCollapseUtil_collapseTransformShape(newShape, options, sharedShapeData, resultsOut);
         newShape->removeReference();
         break;
     }
@@ -705,7 +705,7 @@ struct hkShapeOutputD748
     int unk04;
     int unk08;
     int unk0C;
-    void FUN_00d73400() throw();
+    void hkpTransformCollapseUtil_Results_reset() throw();
 };
 
 struct hkShapeMapD748
@@ -713,7 +713,7 @@ struct hkShapeMapD748
     void* m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    hkShapeMapD748* FUN_00d74b20(hkShapeEntryArrayD748* refs) throw();
+    hkShapeMapD748* _SharedShapeData_Constructor(hkShapeEntryArrayD748* refs) throw();
     void FUN_00d74aa0() throw();
 };
 
@@ -726,9 +726,9 @@ hkReferencedObject* __cdecl ProcessShape(hkReferencedObject* shape, void* contex
 // pdb params: rigidBodies, options, resultsOut
 int __cdecl RemapCollisionShapes(hkShapeEntryArrayD748* refs, void* context, hkShapeOutputD748* out)
 {
-    out->FUN_00d73400();
+    out->hkpTransformCollapseUtil_Results_reset();
     hkShapeMapD748 map;
-    map.FUN_00d74b20(refs);
+    map._SharedShapeData_Constructor(refs);
 
     for (int i = 0; i < refs->m_iElementCount; ++i)
     {
@@ -794,18 +794,19 @@ template <class T> static __forceinline void PushBackD737(hkArrayD748<T>* a, con
 
 // Appends the child shapes of a shape to out: every list child for type 9, or the single child pointer for types 15, 12 and 11.
 // @f3 0x00a04270
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+// name: medium confidence, the symbol link and a separate reading agree
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 
 static __forceinline void PushBackShapeD737(hkArrayD748<const hkpShapeD737*>* a, const hkpShapeD737* t)
 {
     if (a->m_iElementCount == a->getCapacity())
-        FUN_00901f10(a, sizeof(const hkpShapeD737*));
+        hkArrayUtil__reserveMore(a, sizeof(const hkpShapeD737*));
     a->m_data[a->m_iElementCount] = t;
     a->m_iElementCount++;
 }
 
 // pdb: _getShapeChildren | hkpTransformCollapseUtil.obj | fnv360_0721_beta, objrun_prop, low
-static void FUN_00d737d0(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD737*>* out)
+static void _getShapeChildren(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD737*>* out)
 {
     switch (shape->m_type)
     {
@@ -833,13 +834,13 @@ static void FUN_00d737d0(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD7
 }
 void caller_of_FUN_00a04270(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD737*>* out)
 {
-    FUN_00d737d0(shape, out);
+    _getShapeChildren(shape, out);
 }
 
 
 void zz_probe_d737d0(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD737*>* out)
 {
-    FUN_00d737d0(shape, out);
+    _getShapeChildren(shape, out);
 }
 
 struct D74A20Ref
@@ -861,7 +862,7 @@ struct D74A20Array
 };
 
 // @f3 0x00a056a0
-// Proposed name (inferred, medium confidence): _SharedShapeData::removeSingleReferencedShapeData
+// name: inferred, medium confidence: _SharedShapeData::removeSingleReferencedShapeData
 static __forceinline void ReleaseRef(D74A20Ref* ref)
 {
     Shp_d74480* p = reinterpret_cast<Shp_d74480*>(ref);
@@ -876,7 +877,7 @@ static __forceinline void ReleaseRef(D74A20Ref* ref)
     }
 }
 
-void ShapeData::FUN_00d74a20()
+void ShapeData::_SharedShapeData_removeSingleReferencedShapeData()
 {
     D74A20Array* array = reinterpret_cast<D74A20Array*>(this);
     int index = array->m_iElementCount - 1;
@@ -1155,10 +1156,10 @@ class RefPairListD74
 };
 // Removes references from all pairs in m_pairs and then clears and releases the underlying array storage.
 // @f3 0x00a29d60
-// Proposed name (inferred, medium confidence): _SharedShapeData::~_SharedShapeData
+// name: inferred, medium confidence: _SharedShapeData::~_SharedShapeData
 struct Member1302{int unk00,unk04,unk08;void FUN_00922cf0();};struct Pair1302{void* key;Member1302 member04;};
-struct Heap1302{void FUN_008f6d90(void*,unsigned int,int);};extern unsigned long DAT_010f3170;extern "C" __declspec(dllimport) Heap1302* __stdcall FUN_00d9b080(unsigned long);
-struct ArrayView1302{Pair1302* data;int count;union {int capacity;struct {unsigned int length:30;unsigned int flags:2;} bits;};unsigned int GetCapacity() const {return bits.length;}void FUN_00a29c30(void*,Member1302*);void Release(unsigned int n){unsigned int masked=n;Heap1302* heap=FUN_00d9b080(DAT_010f3170);heap->FUN_008f6d90(data,masked*sizeof(Pair1302),0x17);}};
+struct Heap1302{void hkThreadMemory_deallocateChunk(void*,unsigned int,int);};extern unsigned long DAT_010f3170;extern "C" __declspec(dllimport) Heap1302* __stdcall FUN_00d9b080(unsigned long);
+struct ArrayView1302{Pair1302* data;int count;union {int capacity;struct {unsigned int length:30;unsigned int flags:2;} bits;};unsigned int GetCapacity() const {return bits.length;}void FUN_00a29c30(void*,Member1302*);void Release(unsigned int n){unsigned int masked=n;Heap1302* heap=FUN_00d9b080(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(data,masked*sizeof(Pair1302),0x17);}};
 
 void RefPairListD74::FUN_00d74aa0(){ArrayView1302& array=*reinterpret_cast<ArrayView1302*>(this);for(int i=0;i<array.count;++i){array.FUN_00a29c30(array.data[i].key,&array.data[i].member04);array.data[i].member04.FUN_00922cf0();}unsigned int cap=(unsigned int)array.capacity;if(!(cap&0x80000000u)){array.Release(array.GetCapacity());}}
 

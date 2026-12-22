@@ -3,8 +3,9 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a256c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a256c0 {
-// FUN_00a256c0 = Havok 5.5.0 hkpJobQueueUtils::finishDynamicsJob (hkpDynamics.lib, hkpDynamicsJobQueueUtils.obj;
+// hkpJobQueueUtils_finishIntegrateJob = Havok 5.5.0 hkpJobQueueUtils::finishDynamicsJob (hkpDynamics.lib, hkpDynamicsJobQueueUtils.obj;
 // source file per the object's records: Source\Physics\Dynamics\World\Simulation\Multithreaded\hkpDynamicsJobQueueUtils.cpp,
 // lines 405-798), with its file-static callee spawnBuildJacobiansJobs (game 0x00a25450, lines 360-402).
 // Written from the SDK headers and the library objects' debug records: the .cpp, hkpDynamicsJobs.h/.inl and
@@ -677,7 +678,7 @@ __forceinline hkpPostCollideJob::hkpPostCollideJob( const hkpAgentBaseJob& asj )
 
 struct hkpJobQueueUtils
 {
-	static hkJobQueue::JobCreationStatus __cdecl FUN_00a256c0( hkJobQueue& queue, hkJobQueue::DynamicData* data, const hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntryInput& newJobCreated );
+	static hkJobQueue::JobCreationStatus __cdecl hkpJobQueueUtils_finishIntegrateJob( hkJobQueue& queue, hkJobQueue::DynamicData* data, const hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntryInput& newJobCreated );
 };
 
 static void spawnBuildJacobiansJobs( const hkpDynamicsJob& dynamicsJob, const hkpBuildJacobianTaskHeader& taskHeader, hkJobQueue& queue, hkJobQueue::DynamicData* data, hkJobQueue::JobQueueEntryInput& newJobCreated )
@@ -690,7 +691,7 @@ static void spawnBuildJacobiansJobs( const hkpDynamicsJob& dynamicsJob, const hk
 
 // pdb: hkpJobQueueUtils::finishIntegrateJob | hkpDynamicsJobQueueUtils.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: queue, data, jobIn, newJobCreated
-hkJobQueue::JobCreationStatus __cdecl hkpJobQueueUtils::FUN_00a256c0( hkJobQueue& queue, hkJobQueue::DynamicData* data, const hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntryInput& newJobCreated )
+hkJobQueue::JobCreationStatus __cdecl hkpJobQueueUtils::hkpJobQueueUtils_finishIntegrateJob( hkJobQueue& queue, hkJobQueue::DynamicData* data, const hkJobQueue::JobQueueEntry& jobIn, hkJobQueue::JobQueueEntryInput& newJobCreated )
 {
 	int numJobsToFinish = 1;
 	const hkpDynamicsJob& job = reinterpret_cast<const hkpDynamicsJob&>(jobIn);

@@ -11,7 +11,7 @@ typedef void (*S_00d3ef70_GetPenetrationsFunc)(const S_00d3ef70_CdBody&, const S
 typedef void (*S_00d3ef70_GetClosestPointsFunc)(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 typedef void (*S_00d3ef70_LinearCastFunc)(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&, S_00d3ef70_Collector*);
 
-void FUN_00d3f040(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_9(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 void FUN_00d3e330(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 
 class InnerCls {
@@ -37,14 +37,14 @@ public:
     int m_i04;
     InnerCls *m_pInner;
     unsigned short m_w0c;
-    void FUN_00d3e2b0(int a1);
+    void hkpSphereCapsuleAgent_cleanup(int a1);
 };
 
 // @fnv 0x00d3e2b0
 inline void FUN_00d3e2b0_cls::v0(int aiValue) { aiValue; }
 
-// Proposed name (inferred, medium confidence): hkpSphereCapsuleAgent::cleanup
-void FUN_00d3e2b0_cls::FUN_00d3e2b0(int a1)
+// name: inferred, medium confidence: hkpSphereCapsuleAgent::cleanup
+void FUN_00d3e2b0_cls::hkpSphereCapsuleAgent_cleanup(int a1)
 {
     if (m_w0c != 0xffff) {
         m_pInner->v5(m_w0c, a1);
@@ -75,7 +75,7 @@ void __cdecl FUN_00d3e330(unsigned int a, unsigned int b, unsigned int c, FUN_00
 // @fnv 0x00d3f040
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticGetPenetrations | hkpSphereTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d3f040(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int uiValue)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_9(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int uiValue)
 {
     FUN_00d3f040_tmp t;
     t.value = uiValue;
@@ -92,13 +92,13 @@ struct AgentDispatchDescriptor {
 };
 struct CollisionDispatcher {
     void hkpSphereCapsuleAgent_getPenetrations(void* bodyB, void* bodyA, void* input, AgentDispatchDescriptor* descriptor);
-    void FUN_00d3f000(void* bodyA, void* bodyB, void* volatile input, unsigned int tag);
+    void hkpSymmetricAgentLinearCast_getPenetrations_10(void* bodyA, void* bodyB, void* volatile input, unsigned int tag);
 };
 // Builds an AgentDispatchDescriptor with the given tag and a fixed dispatch table, then calls hkpSphereCapsuleAgent_getPenetrations with the bodies swapped.
 // @fnv 0x00d3f000
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>::getPenetrations | hkpSphereCapsuleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CollisionDispatcher::FUN_00d3f000(void* bodyA, void* bodyB, void* volatile input, unsigned int tag)
+void CollisionDispatcher::hkpSymmetricAgentLinearCast_getPenetrations_10(void* bodyA, void* bodyB, void* volatile input, unsigned int tag)
 {
     AgentDispatchDescriptor descriptor;
     descriptor.tag = tag;
@@ -157,7 +157,7 @@ struct S_00d3ef70_Collector {
 };
 
 // @f3 0x009c80e0
-// Proposed name (inferred, medium confidence): hkpSphereCapsuleAgent::staticGetPenetrations
+// name: inferred, medium confidence: hkpSphereCapsuleAgent::staticGetPenetrations
 extern unsigned long DAT_0116913c;
 extern const char str_00e7f2c0[];
 extern const char str_00e32798[];
@@ -347,7 +347,7 @@ __forceinline void timerCommand(const char* name)
     }
 }
 
-void __cdecl FUN_0096fa60(const hkVector4& point, const hkVector4& start, const hkVector4& end,
+void __cdecl hkLineSegmentUtil_closestPointLineSeg(const hkVector4& point, const hkVector4& start, const hkVector4& end,
                           ClosestPointLineSegResult& result);
 
 }
@@ -371,7 +371,7 @@ void FUN_00d3e330(const S_00d3ef70_CdBody& bodyAIn, const S_00d3ef70_CdBody& bod
     transformPoints(bodyB.getTransform(), capsuleB->getVertices(), 2, &capsB[0]);
 
     ClosestPointLineSegResult result;
-    FUN_0096fa60(posA, capsB[0], capsB[1], result);
+    hkLineSegmentUtil_closestPointLineSeg(posA, capsB[0], capsB[1], result);
 
     hkVector4 aMinusB;
     aMinusB.setSub4(result.m_pointOnEdge, posA);

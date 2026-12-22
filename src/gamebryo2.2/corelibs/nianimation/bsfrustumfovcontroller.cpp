@@ -17,7 +17,7 @@ extern int DAT_0109780c;
 
 // @fnv 0x00a42ee0
 // pdb: BSFrustumFOVController::CreateObject | BSFrustumFOVController.obj | fnv360_0822_retail, objopen_prop, medium
-void* __cdecl FUN_00a42ee0()
+void* __cdecl BSFrustumFOVController_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x38);
     if (p)
@@ -68,12 +68,12 @@ struct StrArr
 char* __cdecl _FUN_00a7d330(void*);
 
 // @f3 0x00825cd0
-void __stdcall FUN_00825710(StrArr* pkStrings);
+void __stdcall NiObjectNET_GetViewerStrings(StrArr* pkStrings);
 // pdb: NiProperty::GetViewerStrings | NiProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkStrings
-void __stdcall FUN_00a42f10(StrArr* pkStrings)
+void __stdcall NiProperty_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00825710(pkStrings);
+    NiObjectNET_GetViewerStrings(pkStrings);
     char* pcString = _FUN_00a7d330(g_011f3ec8);
     unsigned int uiIndex = *(unsigned short*)((char*)pkStrings + 0xa);
     unsigned int uiSize = *(unsigned short*)((char*)pkStrings + 8);
@@ -331,7 +331,7 @@ class NiAVObjectA42D
 {
   public:
     virtual void vfn_00();
-    void FUN_00a6faf0(const NiFrustumA42D& kFrustum);
+    void NiCamera_SetViewFrustum(const NiFrustumA42D& kFrustum);
     int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30;
     int unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60;
     int unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90;
@@ -404,7 +404,7 @@ class NiCameraControllerA42D
   public:
     virtual void vfn_00();
     bool NiTimeController_DontDoUpdate(float fTime);
-    void FUN_00a42dc0(NiUpdateDataA42D& kUpdateData);
+    void BSFrustumFOVController_Update(NiUpdateDataA42D& kUpdateData);
 
     bool GetManagerControlled() const
     {
@@ -429,9 +429,10 @@ class NiCameraControllerA42D
 
 // Updates the camera controller time and, if not skipped, applies the interpolator's value to the target's view frustum bounds.
 // @fnv 0x00a42dc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSFrustumFOVController::Update | BSFrustumFOVController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData
-void NiCameraControllerA42D::FUN_00a42dc0(NiUpdateDataA42D& kUpdateData)
+void NiCameraControllerA42D::BSFrustumFOVController_Update(NiUpdateDataA42D& kUpdateData)
 {
     if (GetManagerControlled())
     {
@@ -454,7 +455,7 @@ void NiCameraControllerA42D::FUN_00a42dc0(NiUpdateDataA42D& kUpdateData)
             kFrustum.m_fRightBound = fValue;
             kFrustum.m_fTopBound = fValue * 0.75;
             kFrustum.m_fBottomBound = fValue * -0.75;
-            pkCamera->FUN_00a6faf0(kFrustum);
+            pkCamera->NiCamera_SetViewFrustum(kFrustum);
         }
     }
 }
@@ -481,17 +482,17 @@ class ObjA42E : public FUN_00a57640
         return BSFadeNode::operator new(n);
     }
 
-    void FUN_00a57620(ObjA42E* dest, CloningProcessObjA42E& cloning);
+    void NiBoolInterpController_CopyMembers(ObjA42E* dest, CloningProcessObjA42E& cloning);
     ObjA42E* BSFrustumFOVController_CreateClone(CloningProcessObjA42E& cloning);
 };
 
-// Allocates an ObjA42E, calls FUN_00a57620 with it and cloning, and returns the new object.
+// Allocates an ObjA42E, calls NiBoolInterpController_CopyMembers with it and cloning, and returns the new object.
 // @fnv 0x00a42e90
 // pdb: BSFrustumFOVController::CreateClone | BSFrustumFOVController.obj | fnv360_0822_retail, objopen_prop + bridge(vtable|objrun_open) + skyrim(caller_sim), high
 ObjA42E* ObjA42E::BSFrustumFOVController_CreateClone(CloningProcessObjA42E& cloning)
 {
     ObjA42E* p = new ObjA42E;
-    FUN_00a57620(p, cloning);
+    NiBoolInterpController_CopyMembers(p, cloning);
     return p;
 }
 

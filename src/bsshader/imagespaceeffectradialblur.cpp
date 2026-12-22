@@ -11,13 +11,13 @@ extern P03MM g_memoryManager;
 struct FUN_00b5a700_shell
 {
     void FUN_00b5a110();
-    void* FUN_00b5a700(int flag);
+    void* EnchantmentItem_ScalarDeletingDestructor(int flag);
 };
 
 // Calls FUN_00b5a110, then deallocates this via g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00b5a700
 // pdb: EnchantmentItem::`scalar deleting destructor' | EnchantmentItem.obj | fnv360_0822_retail, vtable_prefix, medium
-void* FUN_00b5a700_shell::FUN_00b5a700(int flag)
+void* FUN_00b5a700_shell::EnchantmentItem_ScalarDeletingDestructor(int flag)
 {
     FUN_00b5a110();
     if (flag & 1)
@@ -48,8 +48,8 @@ struct S_00b5a4a0_Param : S_00b5a4a0_EffectParam
     {
         g_00b5a4a0_mm.Deallocate(p);
     }
-    void FUN_00b8ab10(int a, int b);
-    void FUN_00b8a790(int idx, float x, float y, float z, float w);
+    void ImageSpaceShaderParam_InitConstantMap(int a, int b);
+    void ImageSpaceShaderParam_SetPixelConstant(int idx, float x, float y, float z, float w);
     int unk4;
     int unk8;
     int unkC;
@@ -87,7 +87,7 @@ struct S_00b5a4a0_Param : S_00b5a4a0_EffectParam
 
 struct S_00b5a4a0_ParamArray
 {
-    void FUN_00ba3aa0(unsigned int idx, S_00b5a4a0_EffectParam* const& p);
+    void NiTArray_SetAt_4(unsigned int idx, S_00b5a4a0_EffectParam* const& p);
 };
 
 struct S_00b5a4a0_Tex;
@@ -170,22 +170,22 @@ struct S_00b5a4a0
     int unk14;
     S_00b5a4a0_ParamArray m_params;
     void SetTextureArraySize(int n);
-    void FUN_00ba3c70(int idx, S_00b5a4a0_Tex* tex, S_00b5a4a0_Param* param, int d);
+    void ImageSpaceEffect_SetEffect(int idx, S_00b5a4a0_Tex* tex, S_00b5a4a0_Param* param, int d);
     void SetEffectParamAt(int a, int b, int c);
-    void FUN_00b5a4a0(S_00b5a4a0_Src* src, int unused);
+    void ImageSpaceEffectRadialBlur_Setup(S_00b5a4a0_Src* src, int unused);
 };
 
 // @fnv 0x00b5a4a0
 // pdb: ImageSpaceEffectRadialBlur::Setup | ImageSpaceEffectRadialBlur.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apManager, apParam
-void S_00b5a4a0::FUN_00b5a4a0(S_00b5a4a0_Src* src, int unused)
+void S_00b5a4a0::ImageSpaceEffectRadialBlur_Setup(S_00b5a4a0_Src* src, int unused)
 {
     SetTextureArraySize(1);
     S_00b5a4a0_Param* param = new S_00b5a4a0_Param;
-    param->FUN_00b8ab10(0, 2);
-    param->FUN_00b8a790(0, 0.1f, 0.0f, 0.0f, 0.0f);
-    FUN_00ba3c70(0, src->unk8->unkD8[g_00b5a4a0_index], param, 0);
-    m_params.FUN_00ba3aa0(0, param);
+    param->ImageSpaceShaderParam_InitConstantMap(0, 2);
+    param->ImageSpaceShaderParam_SetPixelConstant(0, 0.1f, 0.0f, 0.0f, 0.0f);
+    ImageSpaceEffect_SetEffect(0, src->unk8->unkD8[g_00b5a4a0_index], param, 0);
+    m_params.NiTArray_SetAt_4(0, param);
     SetEffectParamAt(0, 1, 0);
 }
 
@@ -325,40 +325,40 @@ struct ParamAccessor
 
 struct FUN_00b5a720_cls : S_00b5a4a0
 {
-    void FUN_00ba3ba0(int a, int b, int c, int d, int e, int f, int g);
-    void FUN_00b5a720(S_00b5a4a0_Src* src, int unused);
+    void ImageSpaceEffect_SetEffectInputs(int a, int b, int c, int d, int e, int f, int g);
+    void ImageSpaceEffectDepthRadialBlur_Setup(S_00b5a4a0_Src* src, int unused);
 };
 
 // Initializes two texture parameters from src, sets their values and flags, and registers them in m_params.
 // @fnv 0x00b5a720
 // pdb: ImageSpaceEffectDepthRadialBlur::Setup | ImageSpaceEffectRadialBlur.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apManager, apParam
-void FUN_00b5a720_cls::FUN_00b5a720(S_00b5a4a0_Src* src, int unused)
+void FUN_00b5a720_cls::ImageSpaceEffectDepthRadialBlur_Setup(S_00b5a4a0_Src* src, int unused)
 {
     S_00b5a4a0_Param* p;
 
     SetTextureArraySize(2);
 
     p = new S_00b5a4a0_Param();
-    p->FUN_00b8ab10(0, 2);
-    p->FUN_00b8a790(0, DAT_0101e2bc, 0.0f, 0.0f, 0.0f);
+    p->ImageSpaceShaderParam_InitConstantMap(0, 2);
+    p->ImageSpaceShaderParam_SetPixelConstant(0, DAT_0101e2bc, 0.0f, 0.0f, 0.0f);
 
     S_00b5a4a0_Tex* tex = src->unk8->unkD8[g_00b5a4a0_index];
-    FUN_00ba3c70(0, tex, p, 2);
+    ImageSpaceEffect_SetEffect(0, tex, p, 2);
 
-    m_params.FUN_00ba3aa0(0, p);
+    m_params.NiTArray_SetAt_4(0, p);
     SetEffectParamAt(0, 1, 1);
 
     p = new S_00b5a4a0_Param();
-    p->FUN_00b8ab10(0, 3);
-    p->FUN_00b8a790(0, 1.0f, DAT_01013974, DAT_01013d84, DAT_012023e0);
+    p->ImageSpaceShaderParam_InitConstantMap(0, 3);
+    p->ImageSpaceShaderParam_SetPixelConstant(0, 1.0f, DAT_01013974, DAT_01013d84, DAT_012023e0);
 
     ((ParamAccessor*)p)->byte56 = 0;
-    m_params.FUN_00ba3aa0(1, p);
+    m_params.NiTArray_SetAt_4(1, p);
 
-    FUN_00ba3ba0(1, 1, 2, 3, 0, 1, 0);
+    ImageSpaceEffect_SetEffectInputs(1, 1, 2, 3, 0, 1, 0);
 
-    FUN_00ba3c70(1, reinterpret_cast<S_00b5a4a0_Tex*>(src->unk8->unkCC), p, 0);
+    ImageSpaceEffect_SetEffect(1, reinterpret_cast<S_00b5a4a0_Tex*>(src->unk8->unkCC), p, 0);
     if (0)
-        m_params.FUN_00ba3aa0(0, p);
+        m_params.NiTArray_SetAt_4(0, p);
 }

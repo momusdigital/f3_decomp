@@ -27,7 +27,7 @@ void NiFloatData::SetColorKeys(TimedAnimationKey* keys, unsigned int count, Anim
 
 struct FUN_00a3cc80_shell : public NiFloatData
 {
-    void FUN_00a3cc80();
+    void NiFloatData_Destructor();
 };
 
 extern void(__cdecl* DAT_011f38a0[])(TimedAnimationKey*);
@@ -36,7 +36,7 @@ void __fastcall FUN_00a5d3d0(NiObject*);
 
 // @fnv 0x00a3cc80
 // pdb: NiFloatData::~NiFloatData | NiFloatData.obj | fnv360_0822_retail, call_seq, high
-void FUN_00a3cc80_shell::FUN_00a3cc80()
+void FUN_00a3cc80_shell::NiFloatData_Destructor()
 {
     *(const void***)this = vftable_NiFloatData;
     if (m_pKeyArray)
@@ -53,13 +53,13 @@ struct S00a3cc40
     unsigned int m_uiNumKeys;
     void* m_pKeyArray;
     int m_eRequestType;
-    void FUN_00a3cc40(float m_fStartTime, float m_fMaximumDistance);
+    void NiFloatData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance);
 };
 // Calls UpdateSlotStates with the key count, key pointer and two floats, then stores the updated key pointer back.
 // @fnv 0x00a3cc40
 // pdb: NiFloatData::GuaranteeKeysAtStartAndEnd | NiFloatData.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: fStartTime, fEndTime
-void S00a3cc40::FUN_00a3cc40(float m_fStartTime, float m_fMaximumDistance)
+void S00a3cc40::NiFloatData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance)
 {
     void* pkKeys = m_pKeyArray;
     UpdateSlotStates(0, m_eRequestType, &pkKeys, &m_uiNumKeys, m_fStartTime, m_fMaximumDistance);
@@ -153,19 +153,19 @@ struct FUN_00a3d050_shell
     unsigned int m_uiReserved;
     unsigned int m_uiNumKeys;
 
-    void FUN_00a3d050(StrArr* strings);
+    void NiFloatData_GetViewerStrings(StrArr* strings);
 };
 
 extern GlobalObjectO2_00a7b610* g_011f3748;
 
 void __stdcall AppendCameraPathEntries(StrArr* strings);
 char* __cdecl _FUN_00a7d330(GlobalObjectO2_00a7b610* object);
-char* __cdecl FUN_00a7d510(char const* name, unsigned int value);
+char* __cdecl NiGetViewerString_9(char const* name, unsigned int value);
 
 // @fnv 0x00a3d050
 // pdb: NiFloatData::GetViewerStrings | NiFloatData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pStrings
-void FUN_00a3d050_shell::FUN_00a3d050(StrArr* strings)
+void FUN_00a3d050_shell::NiFloatData_GetViewerStrings(StrArr* strings)
 {
     AppendCameraPathEntries(strings);
 
@@ -178,7 +178,7 @@ void FUN_00a3d050_shell::FUN_00a3d050(StrArr* strings)
 
     strings->SetAt(index, value);
 
-    value = FUN_00a7d510("m_uiNumKeys", m_uiNumKeys);
+    value = NiGetViewerString_9("m_uiNumKeys", m_uiNumKeys);
     index = strings->m_uiNumSlots;
     capacity = strings->m_uiCapacity;
 
@@ -232,7 +232,7 @@ void FUN_00a3cfd0_shell::WriteToStream(NiStream* stream)
 
 struct FUN_00a3ce20_shell : public NiFloatData
 {
-    void FUN_00a3ce20(float m_fStartTime, float m_fMaximumDistance, NiFloatData** ppResult);
+    void NiFloatData_GetSequenceData(float m_fStartTime, float m_fMaximumDistance, NiFloatData** ppResult);
     void NiObject_CreateDeepCopy(NiFloatData** ppOut);
 };
 
@@ -259,7 +259,7 @@ extern void __cdecl NiAnimationKey_CopySequence(int, int, TimedAnimationKey*, un
 // @fnv 0x00a3ce20
 // pdb: NiFloatData::GetSequenceData | NiFloatData.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: fStartTime, fEndTime, aspFloatData
-void FUN_00a3ce20_shell::FUN_00a3ce20(float m_fStartTime, float m_fMaximumDistance, NiFloatData** ppResult)
+void FUN_00a3ce20_shell::NiFloatData_GetSequenceData(float m_fStartTime, float m_fMaximumDistance, NiFloatData** ppResult)
 {
     NiFloatData* pData = 0;
     NiObject_CreateDeepCopy(&pData);

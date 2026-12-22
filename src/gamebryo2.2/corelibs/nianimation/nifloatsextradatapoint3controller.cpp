@@ -12,7 +12,7 @@ extern int EmptyFS;
 
 // @fnv 0x00a4ecd0
 // pdb: NiFloatsExtraDataPoint3Controller::CreateObject | NiFloatsExtraDataPoint3Controller.obj | fnv360_0822_retail, objrun, medium
-int* __cdecl FUN_00a4ecd0()
+int* __cdecl NiFloatsExtraDataPoint3Controller_CreateObject()
 {
     int* p = (int*)BSFadeNode::operator new(0x48);
     if (p)
@@ -35,12 +35,12 @@ struct NiFloatsExtraDataPoint3Controller : NiPSysModifierCtlr {
     char pad[0x3c];
     int m_iFloatsExtraDataIndex;
     int m_kCtlrID;
-    NiFloatsExtraDataPoint3Controller* FUN_00a4ec80(void* proc);
+    NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller_CreateClone(void* proc);
 };
 // @fnv 0x00a4ec80
 // pdb: NiFloatsExtraDataPoint3Controller::CreateClone | NiFloatsExtraDataPoint3Controller.obj | fnv360_0822_retail, objrun_sim, high
 // pdb params: kCloning
-NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::FUN_00a4ec80(void* proc)
+NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_CreateClone(void* proc)
 {
     NiFloatsExtraDataPoint3Controller* p = (NiFloatsExtraDataPoint3Controller*)BSFadeNode::operator new(0x48);
     if (p) {
@@ -72,12 +72,13 @@ struct NiPSysModifierCtlr {
 struct NiFloatsExtraDataPoint3Controller : NiPSysModifierCtlr {
     char _pad[0x40];
     float m_fPoint3Value;
-    void FUN_00a4ee90(NiStream&);
+    void NiFloatsExtraDataPoint3Controller_LoadBinary(NiStream&);
 };
 // @fnv 0x00a4ee90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatsExtraDataPoint3Controller::LoadBinary | NiFloatsExtraDataPoint3Controller.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void NiFloatsExtraDataPoint3Controller::FUN_00a4ee90(NiStream& stream)
+void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_LoadBinary(NiStream& stream)
 {
     NiPSysModifierCtlr::LoadBinary(stream);
     NiBinaryStream* __restrict input = stream.m_pUnderlyingStream;
@@ -99,12 +100,12 @@ struct Vec12 {
 extern void* g_011f3fc4;
 
 char* __cdecl _FUN_00a7d330(void* value);
-char* __cdecl FUN_00a7d4d0(char const* name, int value);
+char* __cdecl NiGetViewerString_8(char const* name, int value);
 
 int* __fastcall InitTimeController(int*);
 extern int DAT_0109917c;
 extern int EmptyFS;
-int* __cdecl FUN_00a4ecd0();
+int* __cdecl NiFloatsExtraDataPoint3Controller_CreateObject();
 
 
 struct NiRTTI;
@@ -119,13 +120,13 @@ extern GlobalObjectO2_00a7b610 g_011f3f70;
 
 extern void* g_011f3fc4;
 char* __cdecl _FUN_00a7d330(void* value);
-char* __cdecl FUN_00a7d4d0(char const* name, int value);
+char* __cdecl NiGetViewerString_8(char const* name, int value);
 
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct Vec12Sink {
-    int FUN_00a49650(Vec12 v);
+    int NiPoint3Interpolator_Destructor(Vec12 v);
 };
 
 struct FUN_00a4eb50_cls {
@@ -148,9 +149,9 @@ int FUN_00a4eb50_cls::NiFloatsExtraDataPoint3Controller_CreatePoseInterpolator(i
     v.x = stub->GetValueAt(m_40);
     v.y = stub->GetValueAt(m_40 + 1);
     v.z = stub->GetValueAt(m_40 + 2);
-    Vec12Sink* p = (Vec12Sink*)FUN_00aa13e0(0x20);
+    Vec12Sink* p = (Vec12Sink*)NiMemObject_OperatorNew(0x20);
     if (p != 0) {
-        return p->FUN_00a49650(v);
+        return p->NiPoint3Interpolator_Destructor(v);
     }
     return 0;
 }
@@ -158,7 +159,7 @@ int FUN_00a4eb50_cls::NiFloatsExtraDataPoint3Controller_CreatePoseInterpolator(i
 extern "C" int DAT_0109917c;
 extern "C" char* DAT_0109b220;
 extern "C" void (__stdcall* DAT_00fdf1c4)(void*);
-void __cdecl FUN_00aa1460(void* ptr, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* ptr, unsigned int size);
 
 struct FUN_00a4ed10_cls {
     void* vptr;
@@ -196,7 +197,7 @@ FUN_00a4ed10_cls* FUN_00a4ed10_cls::Destroy(unsigned char acFlags)
     }
     FUN_00a572d0();
     if (acFlags & 1) {
-        FUN_00aa1460(this, 0x48);
+        NiMemObject_OperatorDelete(this, 0x48);
     }
     return this;
 }

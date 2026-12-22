@@ -347,8 +347,8 @@ struct Workspace
 {
     L4096 contacts;
     L128 state;
-    void __thiscall FUN_00d33670(Arg4&);
-    void __thiscall FUN_00d33600(const Shape&, const Shape&, Arg4&, void*);
+    void __thiscall InitHkClass_hkTypedBroadPhaseHandle_4(Arg4&);
+    void __thiscall hkpProcessCollisionOutputBackup_rollbackOutput(const Shape&, const Shape&, Arg4&, void*);
 };
 
 struct Obj
@@ -522,8 +522,8 @@ struct Rec12
     void* unk;
 };
 
-void FUN_00d33670(void* a);
-void FUN_00d33600(void* a, void* b, void* c, void* d);
+void InitHkClass_hkTypedBroadPhaseHandle_4(void* a);
+void hkpProcessCollisionOutputBackup_rollbackOutput(void* a, void* b, void* c, void* d);
 void* FUN_00cb22f0(void* a, void* b);
 void hkpConvexListAgent_switchToGskMode(void* a);
 void hkpConvexListAgent_switchToStreamMode(void* a);
@@ -743,7 +743,7 @@ __forceinline void Agent::processCached(const Shape& a, const Shape& b, const Ar
             if (!(cachedDistance < -scratch.radius))
                 return;
         }
-        ws.FUN_00d33600(a, b, d, m_08);
+        ws.hkpProcessCollisionOutputBackup_rollbackOutput(a, b, d, m_08);
         hkpConvexListAgent_switchToStreamMode(d.m_04);
         retry = true;
         return;
@@ -793,14 +793,14 @@ struct BigFO {
  VFO vec;
 };
 struct WorkspaceFO {
- void FUN_009bd4a0(Arg4&);
- void FUN_009bd1a0(const Shape&,const Shape&,Arg4&,void*);
+ void hkpProcessCollisionOutputBackup_Constructor(Arg4&);
+ void hkpProcessCollisionOutputBackup_rollbackOutput(const Shape&,const Shape&,Arg4&,void*);
 };
 struct CollFO { void FUN_00925300(Obj*,Obj*); };
 struct AgentFO {
- void FUN_009bd610(void*);
- void FUN_009bdca0(void*);
- void FUN_009cc920(const Shape&,const Shape&,const Arg3&,Arg4&);
+ void hkpConvexListAgent_switchToGskMode_2(void*);
+ void hkpConvexListAgent_switchToStreamMode_2(void*);
+ void hkpPredGskfAgent_processCollision(const Shape&,const Shape&,const Arg3&,Arg4&);
 };
 struct ScratchFO {
  virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0c(); virtual void vf10();
@@ -813,8 +813,8 @@ struct ScratchFO {
  int* end;
 };
 }
-extern "C" int FUN_00a345e0(SStruct*,void*,void*,void*);
-extern "C" void __cdecl FUN_00a2b910(void*,int,const void*,void*,int*,void*);
+extern "C" int hkpGsk_getClosestPoint(SStruct*,void*,void*,void*);
+extern "C" void __cdecl hkAgent1nMachine_Process_2(void*,int,const void*,void*,int*,void*);
 namespace n9bdcf0
 {
 static __forceinline void motionFO(const Obj& a,const Obj& b,float dt,VFO& v) {
@@ -858,7 +858,7 @@ static __forceinline bool cachedFO(Agent* self,const Shape& a,const Shape& b,con
   manager.vptr=&DAT_00e7ed28; manager.flag=0;
   manager.saved=self->m_08;
   self->m_08=&manager;
-  ((AgentFO*)self)->FUN_009cc920(a,b,c,d);
+  ((AgentFO*)self)->hkpPredGskfAgent_processCollision(a,b,c,d);
   self->m_08=manager.saved;
   if(!manager.flag) {
    if(!self->m_32 || self->m_85) return false;
@@ -871,8 +871,8 @@ static __forceinline bool cachedFO(Agent* self,const Shape& a,const Shape& b,con
    float pen=2.0f*minimumFO(radA,radB);
    if(!(self->m_20w.w < -pen)) return false;
   }
-  ((WorkspaceFO*)&ws)->FUN_009bd1a0(a,b,d,self->m_08);
-  ((AgentFO*)self)->FUN_009bdca0(d.m_04);
+  ((WorkspaceFO*)&ws)->hkpProcessCollisionOutputBackup_rollbackOutput(a,b,d,self->m_08);
+  ((AgentFO*)self)->hkpConvexListAgent_switchToStreamMode_2(d.m_04);
   return true;
  }
 }
@@ -900,7 +900,7 @@ void __thiscall Agent::hkpConvexListAgent_processCollision(const Shape& a,const 
  }
  head=b.m_00;
  n9bdcf0::motionFO(*a.m_08,*b.m_08,c.m_58,vec);
- ((n9bdcf0::WorkspaceFO*)&ws)->FUN_009bd4a0(d);
+ ((n9bdcf0::WorkspaceFO*)&ws)->hkpProcessCollisionOutputBackup_Constructor(d);
  if(m_84) goto project;
 stream: {
   D33ProfBuf* p=(D33ProfBuf*)DAT_00d9b080(DAT_0126835c);
@@ -923,12 +923,12 @@ stream: {
    query.a0=a.m_00; query.b0=b.m_00;
    query.pCo=&co; query.pObjA=a.m_08;
    query.f=*(const float*)&c.unk04;
-   if(!FUN_00a345e0(&query,&m_0c,&m_20w,&point)) {
+   if(!hkpGsk_getClosestPoint(&query,&m_0c,&m_20w,&point)) {
     streaming().distance=-m_20w.w;
     goto sqrtpath;
    }
-   ((n9bdcf0::AgentFO*)this)->FUN_009bd610(d.m_04);
-   ((n9bdcf0::WorkspaceFO*)&ws)->FUN_009bd1a0(a,b,d,m_08);
+   ((n9bdcf0::AgentFO*)this)->hkpConvexListAgent_switchToGskMode_2(d.m_04);
+   ((n9bdcf0::WorkspaceFO*)&ws)->hkpProcessCollisionOutputBackup_rollbackOutput(a,b,d,m_08);
   } else goto sqrtpath;
  }
 project:
@@ -951,7 +951,7 @@ sqrtpath: {
   else arr=(int*)pool->allocate(bytes);
   for(int i=0;i<count;++i) arr[i]=i;
   arr[count]=-1;
-  FUN_00a2b910(&streaming(),0,&big,(void*)&head->unk14,arr,&d);
+  hkAgent1nMachine_Process_2(&streaming(),0,&big,(void*)&head->unk14,arr,&d);
   pool=(n9bdcf0::ScratchFO*)DAT_00d9b080(DAT_010f3170);
   pool->cursor=arr;
   if(arr==pool->block) pool->release(arr);

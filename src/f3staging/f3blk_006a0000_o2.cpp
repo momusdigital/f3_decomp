@@ -83,7 +83,7 @@ extern float DAT_0116f26c;
 extern float FUN_00f628bc;
 
 // pdb: NightEyeEffect::ApplyVisualEffect | NightEyeEffect.obj | fnv360_0822_retail, call_seq, medium
-void __cdecl FUN_006b8760() {
+void __cdecl NightEyeEffect_ApplyVisualEffect() {
     FNV_006b8760_Target* target =
         (*(*DAT_0116ef9c).unk08).unk0C;
 
@@ -322,12 +322,12 @@ class LightAttachHolder
     TESObjectLIGH* m_pkLight;
     NiPointer<NiPointLight> m_spPointLight;
     float m_fScale;
-    void FUN_006b1fa0(unsigned int formID, NiNode* parent);
+    void MagicLight_Init(unsigned int formID, NiNode* parent);
 };
 
 // pdb: MagicLight::Init | MagicLight.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiLightID, apObj
-void LightAttachHolder::FUN_006b1fa0(unsigned int formID, NiNode* parent)
+void LightAttachHolder::MagicLight_Init(unsigned int formID, NiNode* parent)
 {
     TESForm* form = LookupFormByID(formID);
     m_pkLight = dynamic_cast<TESObjectLIGH*>(form);
@@ -423,7 +423,7 @@ struct Saver6a1110 {
 
 // pdb: ActiveEffect::SaveActiveEffect | ActiveEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apEffect, apActor
-void FUN_006a1110(Saver6a1110* saver, int arg)
+void ActiveEffect_SaveActiveEffect(Saver6a1110* saver, int arg)
 {
     if (g_saveState6a1110->unk80 >= 0x2a) {
         unsigned int value = saver->Vfn10(arg);
@@ -544,41 +544,41 @@ public:
     unsigned char unk5C;
     bool resolved5D;
 
-    void FUN_006bd1e0(void* file);
-    void FUN_006bb970();
-    void FUN_006bbe10(void* file);
+    void ValueModifierEffect_FinishInitLoadGame(void* file);
+    void TelekinesisEffect_CreateSpring();
+    void TelekinesisEffect_FinishInitLoadGame(void* file);
 };
 
 // pdb: TelekinesisEffect::FinishInitLoadGame | TelekinesisEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Linked6bbe10::FUN_006bbe10(void* file)
+void Linked6bbe10::TelekinesisEffect_FinishInitLoadGame(void* file)
 {
-    FUN_006bd1e0(file);
+    ValueModifierEffect_FinishInitLoadGame(file);
     if (ref58)
         ref58 = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID((unsigned int)ref58));
     if (ref58)
-        FUN_006bb970();
+        TelekinesisEffect_CreateSpring();
     resolved5D = true;
 }
 
 // @f3 0x006baab0
 namespace f3m_006baab0 {
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 }
 extern f3m_006baab0::Heap DAT_01090a78;
 namespace f3m_006baab0 {
 struct Node {
-    void FUN_00406400(int arg);
+    void MagicItem_Preload(int arg);
 };
 struct Obj {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     Obj(int a, Node* b, int c);
-    void FUN_006a2f50(Obj* dst);
-    Obj* FUN_006baab0();
+    void AssociatedItemEffect_CopyData(Obj* dst);
+    Obj* SummonCreatureEffect_Copy();
 
     int unk00;
     int unk04;
@@ -601,9 +601,9 @@ struct Obj {
 };
 
 // pdb: SummonCreatureEffect::Copy | SummonCreatureEffect.obj | fnv360_0721_retail, vtable, medium
-Obj* Obj::FUN_006baab0() {
+Obj* Obj::SummonCreatureEffect_Copy() {
     Obj* dst = new Obj(unk28, unk08, unk0C);
-    FUN_006a2f50(dst);
+    AssociatedItemEffect_CopyData(dst);
     dst->unk4C = unk4C;
     dst->unk50 = unk50;
     dst->unk54 = unk54;
@@ -615,7 +615,7 @@ Obj* Obj::FUN_006baab0() {
     dst->unk6C = unk6C;
     dst->unk70 = unk70;
     if (unk71 && !dst->unk71 && unk08)
-        unk08->FUN_00406400(0);
+        unk08->MagicItem_Preload(0);
     dst->unk71 = unk71;
     return dst;
 }
@@ -644,13 +644,13 @@ struct Owner859 {
     int unk40;
     int unk44;
     void* value48;
-    void FUN_006a1e60(void* argument);
-    void FUN_006a3020(void* argument);
+    void ActiveEffect_InitLoadGame(void* argument);
+    void AssociatedItemEffect_InitLoadGame(void* argument);
 };
 // pdb: AssociatedItemEffect::InitLoadGame | AssociatedItemEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor
-void Owner859::FUN_006a3020(void* argument) {
-    FUN_006a1e60(argument);
+void Owner859::AssociatedItemEffect_InitLoadGame(void* argument) {
+    ActiveEffect_InitLoadGame(argument);
     void* value = value48;
     if (value) value48 = TESForm_GetFormByNumericID(value);
 }
@@ -678,13 +678,13 @@ namespace f3m_006a02b0 {
 struct Owner935 {
     int unk00, unk04, unk08, unk0C, unk10, unk14;
     int index18, value1C;
-    int FUN_006a0260(int argument);
-    bool FUN_006a02b0(int argument, int value);
+    int DebugTextManager_FindPageIndex(int argument);
+    bool DebugTextManager_SetScreenDebugPage(int argument, int value);
 };
 // pdb: DebugTextManager::SetScreenDebugPage | DebugTextManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apScreen, aiSubPage
-bool Owner935::FUN_006a02b0(int argument, int value) {
-    int index = FUN_006a0260(argument);
+bool Owner935::DebugTextManager_SetScreenDebugPage(int argument, int value) {
+    int index = DebugTextManager_FindPageIndex(argument);
     if (index != -1) {
         index18 = index;
         value1C = value;
@@ -702,13 +702,13 @@ struct Stream {
     unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();
 };
 struct Target {
-    void FUN_00635dd0(void* item, Callback cb);
+    void BSSimpleList_Insert(void* item, Callback cb);
 };
 }
 using namespace f3m_006a2e20;
 void __cdecl ActiveEffect_RevertActiveEffectList(Stream* s, Target* t);
-void* __cdecl FUN_006a1310(Stream* s);
-void __cdecl FUN_006b7a70();
+void* __cdecl ActiveEffect_LoadActiveEffect_2(Stream* s);
+void __cdecl MagicTarget_ActiveEffectListCompareFn();
 
 // pdb: ActiveEffect::LoadActiveEffectList | ActiveEffect.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_gap_sim), high
 void __cdecl ActiveEffect_LoadActiveEffectList(Stream* s, Target* t)
@@ -716,9 +716,9 @@ void __cdecl ActiveEffect_LoadActiveEffectList(Stream* s, Target* t)
     ActiveEffect_RevertActiveEffectList(s, t);
     unsigned int n = s->BGSLoadGameBuffer_LoadVariableSizedValue();
     for (unsigned int i = 0; i < n; i++) {
-        void* item = FUN_006a1310(s);
+        void* item = ActiveEffect_LoadActiveEffect_2(s);
         if (item)
-            t->FUN_00635dd0(item, FUN_006b7a70);
+            t->BSSimpleList_Insert(item, MagicTarget_ActiveEffectListCompareFn);
     }
 }
 }   // namespace f3m_006a2e20
@@ -733,11 +733,11 @@ struct Table {
     int count;
     char unk18[8];
     Entry entries[1];
-    int FUN_006a0260(const char* name);
+    int DebugTextManager_FindPageIndex(const char* name);
 };
 // pdb: DebugTextManager::FindPageIndex | DebugTextManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apPage
-int Table::FUN_006a0260(const char* name)
+int Table::DebugTextManager_FindPageIndex(const char* name)
 {
     int result = -1;
     for (int i = 0; i < count && result == -1; i++) {
@@ -770,7 +770,7 @@ struct Flag {
     int unk1C;
     void TESPackage_SetPackType(int n);
 };
-void* __cdecl FUN_005a9b40(int n);
+void* __cdecl TESPackage_CreatePackage(int n);
 
 struct Held {
     virtual void vf000();
@@ -849,7 +849,7 @@ struct Held {
     int unk88;
     int unk8C;
 };
-void __cdecl FUN_008d7b90(Held* h, int a, int b, int c, int d);
+void __cdecl bhkWorld_SetMotion_2(Held* h, int a, int b, int c, int d);
 struct Gauge {
     virtual int vf00(int a);
     virtual void vf04();
@@ -1645,13 +1645,13 @@ struct Actor {
     unsigned char unkF8;
     void Actor_SetLifeState(int a);
     void Actor_SetGhost(int a);
-    void FUN_004eeae0(void* p);
+    void TESObjectREFR_SetLocationOnReference(void* p);
     void Actor_SetWantWeaponDrawn(int a);
-    void FUN_004f9c50();
-    void FUN_00701b40(Held* h);
+    void TESObjectREFR_InitAnimation();
+    void Actor_InitLightingPropertyPtr(Held* h);
 };
 struct Holder {
-    Actor* FUN_006b6c70();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 struct Ctrl28 {
     virtual void vf00();
@@ -1725,7 +1725,7 @@ struct Node10 {
     virtual void vfD8();
     virtual void vDC(int a);
     void FUN_004e6030(void* p);
-    void FUN_004e6070(void* p);
+    void bhkRigidBody_GetRotation(void* p);
 };
 struct Rec {
     int unk00;
@@ -1734,7 +1734,7 @@ struct Rec {
     int unk0C;
     Node10* unk10;
 };
-Rec* __cdecl FUN_00424fe0(Held* h);
+Rec* __cdecl bhkCollisionObject_GetbhkCollisionObject(Held* h);
 struct Main {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20;
     Holder* unk24;
@@ -1745,17 +1745,17 @@ struct Main {
     int unk54; int unk58; int unk5C;
     int unk60; int unk64; int unk68;
     void FUN_006a2e00(int a);
-    void FUN_006b99a0();
+    void ReanimateEffect_Start();
 };
 // pdb: ReanimateEffect::Start | ReanimateEffect.obj | fnv360_0721_retail, vtable, medium
-void Main::FUN_006b99a0()
+void Main::ReanimateEffect_Start()
 {
     Ctrl28* c = unk28;
     if (!c) {
         FUN_006a2e00(1);
         return;
     }
-    Actor* a = unk24 ? unk24->FUN_006b6c70() : 0;
+    Actor* a = unk24 ? unk24->MagicTarget_GetTargetAsActor() : 0;
     if (a && a->v22C(0)) {
         a->vD4(0);
         a->Actor_SetLifeState(4);
@@ -1768,31 +1768,31 @@ void Main::FUN_006b99a0()
         a->Actor_SetGhost(1);
         a->v2C0(unk28->vf2C());
         if (a->v1D0())
-            a->FUN_004eeae0(&a->v1D0()->unk8C);
+            a->TESObjectREFR_SetLocationOnReference(&a->v1D0()->unk8C);
         a->v1C4();
         a->unk60->v620(0);
         a->Actor_SetWantWeaponDrawn(0);
         a->v3A8(0x10, (float)((double)a->unk9C.vf00(0x10) - a->unk9C.vf0C(0x10)), 0);
         if (a->v1D0()) {
-            a->FUN_004f9c50();
-            a->FUN_00701b40(a->v1D0());
+            a->TESObjectREFR_InitAnimation();
+            a->Actor_InitLightingPropertyPtr(a->v1D0());
         }
-        Flag* fl = (Flag*)FUN_005a9b40(0x1b);
+        Flag* fl = (Flag*)TESPackage_CreatePackage(0x1b);
         fl->TESPackage_SetPackType(0x1b);
         fl->unk1C |= 0x1006;
         fl->unk18 = 0x19;
         a->v2F4(fl, true, true);
         Held* h = a->v1D0();
         if (h) {
-            FUN_008d7b90(h, 1, 1, 0, 1);
+            bhkWorld_SetMotion_2(h, 1, 1, 0, 1);
             h = h->v9C(FixedStr(DAT_00dbfbb8));
             if (h) {
-                Rec* r = FUN_00424fe0(h);
+                Rec* r = bhkCollisionObject_GetbhkCollisionObject(h);
                 if (r) {
                     unk48 = r->unk10;
                     unk48->vDC(6);
                     unk48->FUN_004e6030(&unk54);
-                    unk48->FUN_004e6070(&unk60);
+                    unk48->bhkRigidBody_GetRotation(&unk60);
                 }
             }
         }
@@ -1803,9 +1803,9 @@ void Main::FUN_006b99a0()
 }   // namespace f3m_006b99a0
 
 // @f3 0x006b3b70
-struct B3B70Base { int unk00; int unk04; int unk08; void* FUN_00403750(int a, int b); };
-struct B3B70Ctr { int unk00; int unk04; int unk08; B3B70Base sub0C; void* FUN_004060d0(int arg); };
-extern "C" void* __cdecl FUN_006ad8b0(void* p);
+struct B3B70Base { int unk00; int unk04; int unk08; void* EffectItemList_GetCostliestEffect(int a, int b); };
+struct B3B70Ctr { int unk00; int unk04; int unk08; B3B70Base sub0C; void* MagicItem_GetAVEffect(int arg); };
+extern "C" void* __cdecl MagicCaster_GetMagicCasterByNumericID(void* p);
 extern "C" B3B70Ctr* __cdecl FUN_00406050(B3B70Ctr* p);
 
 struct B3B70Obj {
@@ -1821,32 +1821,32 @@ struct B3B70Obj {
     B3B70Ctr* unk90;
     void* unk94;
     void* unk98;
-    void FUN_007658e0(int a, int b);
+    void MobileObject_InitLoadGame(int a, int b);
     int FUN_007650b0();
-    void FUN_006b3b70(int a, int b);
+    void MagicProjectile_InitLoadGame(int a, int b);
 };
 
-struct B3B70Mgr { void FUN_0078bd00(void* p, int v); void FUN_0078bce0(void* p, int v, int a, int b, int c); };
-struct B3B70Sel { void FUN_006dd040(void* p); };
+struct B3B70Mgr { void ProcessLists_RemoveReference(void* p, int v); void FUN_0078bce0(void* p, int v, int a, int b, int c); };
+struct B3B70Sel { void TESSaveLoadGame_AddFormToDeferredDeletionsList(void* p); };
 extern B3B70Mgr DAT_0107c0a0;
 extern B3B70Sel* DAT_01079ca4;
 
 // pdb: MagicProjectile::InitLoadGame | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiOldFlags
-void B3B70Obj::FUN_006b3b70(int a, int b)
+void B3B70Obj::MagicProjectile_InitLoadGame(int a, int b)
 {
     void* v8C = unk8C;
-    unk8C = FUN_006ad8b0(v8C);
+    unk8C = MagicCaster_GetMagicCasterByNumericID(v8C);
     B3B70Ctr* v90 = unk90;
     unk90 = FUN_00406050(v90);
-    unk94 = ((B3B70Base*)((char*)unk90 + 0xc))->FUN_00403750(2, 0);
-    unk98 = unk90->FUN_004060d0(0);
+    unk94 = ((B3B70Base*)((char*)unk90 + 0xc))->EffectItemList_GetCostliestEffect(2, 0);
+    unk98 = unk90->MagicItem_GetAVEffect(0);
     vf1C8(0);
-    FUN_007658e0(a, b);
-    DAT_0107c0a0.FUN_0078bd00(this, FUN_007650b0());
+    MobileObject_InitLoadGame(a, b);
+    DAT_0107c0a0.ProcessLists_RemoveReference(this, FUN_007650b0());
     DAT_0107c0a0.FUN_0078bce0(this, FUN_007650b0(), 0, 0, 0);
     if (!unk8C || !unk90)
-        DAT_01079ca4->FUN_006dd040(this);
+        DAT_01079ca4->TESSaveLoadGame_AddFormToDeferredDeletionsList(this);
 }
 
 // @f3 0x006a92b0
@@ -2415,17 +2415,17 @@ struct Self6a92 {
     int unkB0;
     int unkB4;
     Node6a92* unkB8;
-    Obj6a92* FUN_00764ea0();
+    Obj6a92* MobileObject_GetCharController();
     void TESForm_SetDisabled(int a);
-    void FUN_006a92b0(float dt);
+    void MagicBallProjectile_Update(float dt);
 };
-extern Ref6a92* FUN_00424d50(void* tbl, Form6a92* f);
+extern Ref6a92* BSFaceGenMorphData_DynamicCast(void* tbl, Form6a92* f);
 
 inline bool Bit5_6a92(unsigned int f) { return (f >> 5) & 1; }
 inline float Scale6a92(float v) { return (float)(v * 6.999040126800537); }
 // pdb: MagicBallProjectile::Update | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDelta
-void Self6a92::FUN_006a92b0(float dt)
+void Self6a92::MagicBallProjectile_Update(float dt)
 {
     if (dt >= 60.0)
         v0C4(1);
@@ -2435,7 +2435,7 @@ void Self6a92::FUN_006a92b0(float dt)
             unkA4 = 1;
         case 1:
             if (!Bit5_6a92(unk08)) {
-                float h = Scale6a92(FUN_00764ea0()->unk3C8);
+                float h = Scale6a92(MobileObject_GetCharController()->unk3C8);
                 if (h >= v1F4()->z) {
                     v304(*v1F4(), 0, 0, 1);
                 }
@@ -2464,7 +2464,7 @@ void Self6a92::FUN_006a92b0(float dt)
             break;
         case 2: {
             Ent6a92* e = v1D0();
-            Ref6a92* r = FUN_00424d50(DAT_01091f04, e ? e->unk0C : 0);
+            Ref6a92* r = BSFaceGenMorphData_DynamicCast(DAT_01091f04, e ? e->unk0C : 0);
             if (r) {
                 Info6a92* i = r->FUN_0044dbf0(Str6a92(0xdc0a00));
                 if (!i || i->unk34 > i->unk30 || i->unk44 == 0) {
@@ -2500,8 +2500,8 @@ public:
 struct Selector
 {
     int Script_CloneLocals();
-    void FUN_005166e0(int value);
-    void FUN_005166e0(int a, int b);
+    void Script_RunScriptEffectStart(int value);
+    void Script_RunScriptEffectStart(int a, int b);
 };
 
 struct Menu
@@ -2527,29 +2527,30 @@ struct Menu
     Selector* selector;
     int selected;
 
-    void FUN_006b9f30();
+    void ScriptEffect_Start();
 };
 
 // pdb: ScriptEffect::Start | ScriptEffect.obj | fnv360_0721_retail, vtable, medium
-void Menu::FUN_006b9f30()
+void Menu::ScriptEffect_Start()
 {
     if (selector) {
         int value = selector->Script_CloneLocals();
         selected = value;
-        selector->FUN_005166e0(mapper->vf04(), value);
+        selector->Script_RunScriptEffectStart(mapper->vf04(), value);
     }
 }
 }
 }   // namespace f3m_006b9f30
 
 // @f3 0x006a7760
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a7760 {
 struct File67{char pad[0x80];unsigned char version;};
-unsigned short __stdcall FUN_006a1980(int arg);
+unsigned short __stdcall ActiveEffect_GetSaveSize(int arg);
 // pdb: DisintegrateArmorEffect::GetSaveSize | DisintegrateArmorEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apActor
-int __stdcall FUN_006a7760(int arg){
-    int size=FUN_006a1980(arg);
+int __stdcall DisintegrateArmorEffect_GetSaveSize(int arg){
+    int size=ActiveEffect_GetSaveSize(arg);
     if(((File67*)DAT_01079ca4)->version>=0x37)size+=4;
     return size;
 }
@@ -2632,7 +2633,7 @@ struct FUN_00516560 {
  FUN_00516560();
  void FUN_00518ea0();
  ~FUN_00516560() { FUN_00518ea0(); }
- void FUN_00518670(Buffer*);
+ void ScriptLocals_LoadGame_2(Buffer*);
 };
 struct Script { FUN_00516560* Script_CloneLocals(); };
 struct Effect {
@@ -2656,21 +2657,21 @@ struct Effect {
  unsigned unk44;
  Script* script;
  FUN_00516560* locals;
- void FUN_006a23a0(Buffer*);
- void FUN_006ba1a0(Buffer*);
+ void ActiveEffect_LoadGame_3(Buffer*);
+ void ScriptEffect_LoadGame_2(Buffer*);
 };
 // pdb: ScriptEffect::LoadGame | ScriptEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Effect::FUN_006ba1a0(Buffer* buffer) {
- FUN_006a23a0(buffer);
+void Effect::ScriptEffect_LoadGame_2(Buffer* buffer) {
+ ActiveEffect_LoadGame_3(buffer);
  unsigned char hasLocals=0;
  buffer->FUN_006e0750(&hasLocals,1);
  if(hasLocals) {
   if(!locals) locals=script->Script_CloneLocals();
-  if(locals) locals->FUN_00518670(buffer);
+  if(locals) locals->ScriptLocals_LoadGame_2(buffer);
   else {
    FUN_00516560 temporary;
-   temporary.FUN_00518670(buffer);
+   temporary.ScriptLocals_LoadGame_2(buffer);
   }
  }
 }
@@ -2684,7 +2685,7 @@ struct Obj6a{virtual void v0();virtual void v1();virtual void v2();virtual void 
 struct Node6a{Obj6a* item;Node6a* next;};
 // pdb: ActiveEffect::RevertActiveEffectList | ActiveEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActiveEffectList, apActor
-void __cdecl FUN_006a2210(Node6a* node,void* arg){
+void __cdecl ActiveEffect_RevertActiveEffectList_2(Node6a* node,void* arg){
     for(;node;node=node->next){
         if(!node->next&&!node->item)return;
         node->item->v13(arg);
@@ -2719,11 +2720,11 @@ public:
  virtual void slot12();
  virtual MagicItem* GetSelectedMagicItem();
  bool Apply(MagicTarget* target, Position0515 position, MagicItem* item, ActiveEffect* effect, bool immediate) { return target->AddEffectToTarget(this,item,effect,immediate); }
- bool FUN_006adbd0(ActiveEffect*);
+ bool TargetSelf(ActiveEffect*);
 };
 // pdb: MagicCaster::TargetSelf | MagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apActiveEffect
-bool MagicCaster::FUN_006adbd0(ActiveEffect* effect) {
+bool MagicCaster::TargetSelf(ActiveEffect* effect) {
  MagicTarget* target;
  bool result=false;
  target=dynamic_cast<MagicTarget*>(this);
@@ -2759,7 +2760,7 @@ public:
     virtual void Unk004();
     virtual void Unk008();
     virtual void Unk00C();
-    virtual void FUN_006afeb0(SpellItem* spell, MagicTarget* target, bool immediate);
+    virtual void MagicCaster_TransferDisease(SpellItem* spell, MagicTarget* target, bool immediate);
     virtual void Unk014();
     virtual void Unk018();
     virtual void Unk01C();
@@ -2772,17 +2773,17 @@ public:
     virtual void Unk038();
     virtual void Unk03C();
     virtual void SetSelectedMagicItem(MagicItem* item);
-    void FUN_006aee30(float value, BoundObject* object, bool immediate, float radiusSquared, bool flag);
+    void MagicCaster_FindTargets(float value, BoundObject* object, bool immediate, float radiusSquared, bool flag);
 };
 
 // pdb: MagicCaster::TransferDisease | MagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, apDesiredTarget, abLoadCast
-void MagicCaster::FUN_006afeb0(SpellItem* spell, MagicTarget* target, bool immediate)
+void MagicCaster::MagicCaster_TransferDisease(SpellItem* spell, MagicTarget* target, bool immediate)
 {
     if (spell->GetSpellType() == 1 && target)
     {
         SetSelectedMagicItem(spell);
-        FUN_006aee30(0.0f, 0, immediate, 1.0f, false);
+        MagicCaster_FindTargets(0.0f, 0, immediate, 1.0f, false);
     }
 }
 }
@@ -2808,17 +2809,17 @@ FUN_006b8ca0::~FUN_006b8ca0()
 
 // @f3 0x006bbe80
 namespace f3m_006bbe80 {
-int __cdecl FUN_00619420();
+int __cdecl Interface_GetTelekinesisREFR();
 struct Obj6bb{
     char pad[0x58];int time;char pad5c;bool m5d;
-    void FUN_006bcc80();void FUN_006bb970();
-    void FUN_006bbe80();
+    void FUN_006bcc80();void TelekinesisEffect_CreateSpring();
+    void TelekinesisEffect_Start();
 };
 // pdb: TelekinesisEffect::Start | TelekinesisEffect.obj | fnv360_0721_retail, vtable, medium
-void Obj6bb::FUN_006bbe80(){
+void Obj6bb::TelekinesisEffect_Start(){
     FUN_006bcc80();
-    time=FUN_00619420();
-    FUN_006bb970();
+    time=Interface_GetTelekinesisREFR();
+    TelekinesisEffect_CreateSpring();
     m5d=false;
 }
 }   // namespace f3m_006bbe80
@@ -2849,17 +2850,17 @@ struct MagicCaster {
     virtual void SetSelectedMagicItem(MagicItem*);
     virtual void slot44();
     virtual void SetMagicTarget(MagicTarget*);
-    void FUN_006aee30(float, BoundObject*, bool, float, bool);
-    void FUN_006afe60(MagicItem*, bool, MagicTarget*, float, bool);
+    void MagicCaster_FindTargets(float, BoundObject*, bool, float, bool);
+    void CastSpellImmediate(MagicItem*, bool, MagicTarget*, float, bool);
 };
 // pdb: MagicCaster::CastSpellImmediate | MagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, abLoadCast, apDesiredTarget, afEffectivenessMult, abAdjustOnlyHostileEffectiveness
-void MagicCaster::FUN_006afe60(MagicItem* pItem, bool bArg1, MagicTarget* pTarget, float fValue, bool bArg2)
+void MagicCaster::CastSpellImmediate(MagicItem* pItem, bool bArg1, MagicTarget* pTarget, float fValue, bool bArg2)
 {
     if (pTarget)
         SetMagicTarget(pTarget);
     SetSelectedMagicItem(pItem);
-    FUN_006aee30(0.0f, 0, bArg1, fValue, bArg2);
+    MagicCaster_FindTargets(0.0f, 0, bArg1, fValue, bArg2);
 }
 
 }
@@ -2920,16 +2921,16 @@ public:
     int unk44;
     int unk48;
     int formId;
-    void FUN_006a3020(void* argument);
+    void AssociatedItemEffect_InitLoadGame(void* argument);
     void FUN_006a2e00(bool immediate);
-    void FUN_006ba9d0(void* argument);
+    void SummonCreatureEffect_InitLoadGame(void* argument);
 };
 
 // pdb: SummonCreatureEffect::InitLoadGame | SummonCreatureEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Effect::FUN_006ba9d0(void* argument)
+void Effect::SummonCreatureEffect_InitLoadGame(void* argument)
 {
-    FUN_006a3020(argument);
+    AssociatedItemEffect_InitLoadGame(argument);
     int savedFormId = formId;
     if (savedFormId)
     {
@@ -2942,7 +2943,7 @@ void Effect::FUN_006ba9d0(void* argument)
 }   // namespace f3m_006ba9d0
 
 // @f3 0x006a8f30
-// Proposed name (inferred, medium confidence): MobileObject::DeleteCurrentProcess
+// name: inferred, medium confidence: MobileObject::DeleteCurrentProcess
 namespace f3m_006a8f30 {
 namespace f3_006a8f30 {
 struct Owner {
@@ -2988,7 +2989,7 @@ struct Owner {
     int unk9c;
     NiRefObject* object;
 };
-void __fastcall FUN_006a8f30(Owner* pThis, int, NiRefObject* pObj)
+void __fastcall MobileObject_DeleteCurrentProcess(Owner* pThis, int, NiRefObject* pObj)
 {
     NiRefObject*& spField = pThis->object;
     if (spField != pObj)
@@ -3025,9 +3026,9 @@ void* Sub6b6::FUN_006b6c90(){
 // @f3 0x006b3560
 // Projectile time-delta update, adapted from FNV Class_0081df60::Update.
 namespace f3_0377 {
-struct Clock { float FUN_0078bd10(); };
+struct Clock { float ProcessLists_GetSystemTimeClock(); };
 extern Clock DAT_0107c0a0;
-struct Interface { float FUN_00617c50(int); };
+struct Interface { float FaderManager_GetFaderAlpha(int); };
 extern Interface* DAT_01075974;
 struct Projectile {
     virtual void vf_000();
@@ -3260,14 +3261,14 @@ struct Projectile {
     int unk94;
     int unk98;
     float unk9c;
-    void FUN_006b3560(int mode);
+    void MagicProjectile_Process(int mode);
 };
 // pdb: MagicProjectile::Process | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDelta
-void Projectile::FUN_006b3560(int mode)
+void Projectile::MagicProjectile_Process(int mode)
 {
     float delta;
-    float time = DAT_0107c0a0.FUN_0078bd10();
+    float time = DAT_0107c0a0.ProcessLists_GetSystemTimeClock();
     delta = time - unk9c;
     if (unk9c > time || unk9c < 0.0)
     {
@@ -3276,7 +3277,7 @@ void Projectile::FUN_006b3560(int mode)
             delta = time;
     }
     unk9c = time;
-    if (DAT_01075974->FUN_00617c50(1) > 0.0)
+    if (DAT_01075974->FaderManager_GetFaderAlpha(1) > 0.0)
         return;
     unk88 += delta;
     UpdateDelta(delta);
@@ -3294,7 +3295,7 @@ struct FUN_006e17e0_Class {
 
 // pdb: FalloutAudio::SaveGame | FalloutAudio.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apSaveGameBuffer
-void __cdecl FUN_006bd7b0(void* arg) {
+void __cdecl FalloutAudio_SaveGame(void* arg) {
     FUN_006e17e0_Class* obj = static_cast<FUN_006e17e0_Class*>(arg);
     obj->Method(DAT_01079048, 0);
 }
@@ -3331,7 +3332,7 @@ class FUN_006b6bc0 : public FUN_006b3e70
   public:
     FUN_006b6bc0(int iParam1, int iParam2, int iParam3, int iParam4, NiPoint3_8229 kPoint1, NiPoint3_8229 kPoint2);
     virtual ~FUN_006b6bc0();
-    void FUN_00769230();
+    void MobileObject_InitHavok();
 };
 
 // @fnv 0x00822920
@@ -3341,7 +3342,7 @@ FUN_006b6bc0::FUN_006b6bc0(int iParam1, int iParam2, int iParam3, int iParam4, N
                            NiPoint3_8229 kPoint2)
     : FUN_006b3e70(iParam1, iParam2, iParam3, iParam4, kPoint1, kPoint2)
 {
-    FUN_00769230();
+    MobileObject_InitHavok();
 }
 }   // namespace f3m_006b6bc0
 
@@ -3547,11 +3548,11 @@ struct Effect {
     Body* body;
     int state;
     void FUN_0078c030(Actor* actor);
-    void FUN_006b9950(Actor* actor);
+    void ReanimateEffect_Revert(Actor* actor);
 };
 // pdb: ReanimateEffect::Revert | ReanimateEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void Effect::FUN_006b9950(Actor* actor) {
+void Effect::ReanimateEffect_Revert(Actor* actor) {
     FUN_0078c030(actor);
     if (state < 50 && actor && actor->Check() && body)
         body->SetState(1);
@@ -3560,19 +3561,20 @@ void Effect::FUN_006b9950(Actor* actor) {
 }   // namespace f3m_006b9950
 
 // @f3 0x006a8b10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a8b10 {
 struct Data6a8{char pad[0x8c];int list;};
-void __cdecl FUN_006a89b0(int* list);
-struct Ref6a8{Data6a8* FUN_006b6c70();};
+void __cdecl LightEffect_AttachBestLightEffect(int* list);
+struct Ref6a8{Data6a8* MagicTarget_GetTargetAsActor();};
 struct Obj6a8{
     char pad[0x24];Ref6a8* ref;
-    void FUN_006a8b10();
+    void LightEffect_Start();
 };
 // pdb: LightEffect::Start | LightEffect.obj | fnv360_0721_retail, vtable, low
-void Obj6a8::FUN_006a8b10(){
+void Obj6a8::LightEffect_Start(){
     if(ref){
-        Data6a8* d=ref->FUN_006b6c70();
-        if(d)FUN_006a89b0(&d->list);
+        Data6a8* d=ref->MagicTarget_GetTargetAsActor();
+        if(d)LightEffect_AttachBestLightEffect(&d->list);
     }
 }
 }   // namespace f3m_006a8b10
@@ -3587,8 +3589,8 @@ public:
 };
 class Dark6a6:public FUN_006bc930{
 public:
-    static void* operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}
-    static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+    static void* operator new(unsigned int size){return DAT_01090a78.MemoryManager_Allocate(size);}
+    static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
     Dark6a6(int caster,int item,int effect):FUN_006bc930(caster,item,effect){}
     virtual ~Dark6a6(){}
 };
@@ -3596,10 +3598,10 @@ struct Src6a6{
     virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();
     virtual void v17(Dark6a6* e);
     int m4;int item;int effect;char pad10[0x18];int caster;
-    Dark6a6* FUN_006a6c50();
+    Dark6a6* DarknessEffect_Copy();
 };
 // pdb: DarknessEffect::Copy | DarknessEffect.obj | fnv360_0822_retail, objrun, medium
-Dark6a6* Src6a6::FUN_006a6c50(){
+Dark6a6* Src6a6::DarknessEffect_Copy(){
     Dark6a6* e=new Dark6a6(caster,item,effect);
     v17(e);
     return e;
@@ -3610,14 +3612,14 @@ Dark6a6* Src6a6::FUN_006a6c50(){
 namespace f3m_006ad8f0 {
 namespace n6ad8f0 {
 struct Obj {
-    bool FUN_006ad8f0(int a, float* scale, int* offset, int d);
+    bool MagicCaster_CheckCast(int a, float* scale, int* offset, int d);
 };
 }
 using namespace n6ad8f0;
 
 // pdb: MagicCaster::CheckCast | MagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, afEffectStrength, apReason, abUseBaseMagicka
-bool Obj::FUN_006ad8f0(int a, float* scale, int* offset, int d)
+bool Obj::MagicCaster_CheckCast(int a, float* scale, int* offset, int d)
 {
     if (scale)
         *scale = 1.0f;
@@ -3633,10 +3635,10 @@ struct SoundHandle {
     unsigned int id;
     bool flag;
     unsigned int state;
-    bool FUN_00bd00c0(int arg);
+    bool BSSoundHandle_Play(int arg);
 };
 struct AudioManager {
-    SoundHandle FUN_00bcfcd0(const char* name, unsigned int flags);
+    SoundHandle BSAudio_GetSoundHandleByName(const char* name, unsigned int flags);
 };
 extern AudioManager* DAT_011790c8;
 }
@@ -3645,8 +3647,8 @@ using namespace n6bd920;
 // pdb: FalloutAudio::MysteriousStrangerKillsTarget | FalloutAudio.obj | fnv360_0721_beta, ustr_rel + bridge(ustr_rel|ustr_rel), high
 void FalloutAudio_MysteriousStrangerKillsTarget()
 {
-    SoundHandle h = n6bd920::DAT_011790c8->FUN_00bcfcd0("MUSMysteriousStrangerA02", 0x200101);
-    h.FUN_00bd00c0(0);
+    SoundHandle h = n6bd920::DAT_011790c8->BSAudio_GetSoundHandleByName("MUSMysteriousStrangerA02", 0x200101);
+    h.BSSoundHandle_Play(0);
 }
 
 // @f3 0x006bd1b0
@@ -3659,12 +3661,12 @@ struct Obj {
     Inner* inner;
     char pad10[0x38];
     int type;
-    int FUN_006bd1b0();
+    int ValueModifierEffect_IsCausingDamage();
 };
 }
 
 // pdb: ValueModifierEffect::IsCausingDamage | ValueModifierEffect.obj | fnv360_0822_retail, objrun, medium
-int n6bd1b0::Obj::FUN_006bd1b0()
+int n6bd1b0::Obj::ValueModifierEffect_IsCausingDamage()
 {
     if (type == 0x10) {
         unsigned int f = inner->data->flags;
@@ -3680,7 +3682,7 @@ namespace Load0532 {
 struct Actor;
 struct SaveLoadGame {
     void FUN_006db490(void*, unsigned int);
-    unsigned char FUN_006dcdd0(unsigned int*, int);
+    unsigned char TESSaveLoadGame_LoadNumericID(unsigned int*, int);
 };
 extern SaveLoadGame* DAT_01079ca4;
 struct Vector3 { float x,y,z; };
@@ -3710,16 +3712,16 @@ struct Effect {
     Vector3 position;
     Vector3 rotation;
     unsigned char pending;
-    void FUN_006a2ff0(Actor*);
-    void FUN_006ba940(Actor*);
+    void AssociatedItemEffect_LoadGame(Actor*);
+    void SummonCreatureEffect_LoadGame(Actor*);
 };
 // pdb: SummonCreatureEffect::LoadGame | SummonCreatureEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Effect::FUN_006ba940(Actor* actor) {
+void Effect::SummonCreatureEffect_LoadGame(Actor* actor) {
     unsigned int id;
     unsigned char forced;
-    FUN_006a2ff0(actor);
-    forced = DAT_01079ca4->FUN_006dcdd0(&id,4);
+    AssociatedItemEffect_LoadGame(actor);
+    forced = DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&id,4);
     actorId = (Actor*)id;
     DAT_01079ca4->FUN_006db490(&loaded,1);
     if (!id && !forced) {
@@ -3885,7 +3887,7 @@ FUN_006a04c0::FUN_006a04c0(void* a, void* b, void* c) : n6a04c0::Base(a, b, c)
 // @f3 0x006b6d00
 namespace f3m_006b6d00 {
 namespace n6b6d00 {
-struct Obj { bool FUN_00402190(); };
+struct Obj { bool EffectItem_IsUsageMonitorEffect(); };
 struct Item { char pad[8]; int id; Obj* obj; bool enabled; };
 struct Node { Item* data; Node* next; };
 struct Owner {
@@ -3902,7 +3904,7 @@ bool Owner::MagicTarget_IsSpellTarget(int id, bool any)
     for (; n && !found; n = n->next)
     {
         Item* it = n->data;
-        if (it && it->id == id && (any || it->enabled) && !it->obj->FUN_00402190())
+        if (it && it->id == id && (any || it->enabled) && !it->obj->EffectItem_IsUsageMonitorEffect())
             found = true;
     }
     return found;
@@ -3912,10 +3914,10 @@ bool Owner::MagicTarget_IsSpellTarget(int id, bool any)
 
 // @f3 0x006a7070
 namespace f3m_006a7070 {
-struct DispatchState { bool FUN_006a1260(void*); void FUN_006a2e00(int); bool FUN_006a7070(void*); };
+struct DispatchState { bool ActiveEffect_CheckDeletedCaster(void*); void FUN_006a2e00(int); bool TurnUndeadEffect_CheckDeletedCaster(void*); };
 // pdb: TurnUndeadEffect::CheckDeletedCaster | TurnUndeadEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apCaster
-bool DispatchState::FUN_006a7070(void* value) { bool result=FUN_006a1260(value); if(result) FUN_006a2e00(1); return result; }
+bool DispatchState::TurnUndeadEffect_CheckDeletedCaster(void* value) { bool result=ActiveEffect_CheckDeletedCaster(value); if(result) FUN_006a2e00(1); return result; }
 }   // namespace f3m_006a7070
 
 // @f3 0x006b4a60
@@ -3952,13 +3954,13 @@ struct Effect {
     unsigned int unk5c;
     unsigned int unk60;
     unsigned int unk64;
-    void FUN_006b1b80(Buffer*);
-    void FUN_006b4a60(Buffer*);
+    void MagicHitEffect_SaveGame(Buffer*);
+    void MagicShaderHitEffect_SaveGame_2(Buffer*);
 };
 // pdb: MagicShaderHitEffect::SaveGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Effect::FUN_006b4a60(Buffer* buffer) {
-    FUN_006b1b80(buffer);
+void Effect::MagicShaderHitEffect_SaveGame_2(Buffer* buffer) {
+    MagicHitEffect_SaveGame(buffer);
     buffer->FUN_006e1830(&flag28,1,0);
     buffer->FUN_006e1830(&unk34,4,0);
     buffer->FUN_006e1830(&unk60,4,0);
@@ -3974,19 +3976,19 @@ void Effect::FUN_006b4a60(Buffer* buffer) {
 namespace StateCloseA {
 struct Item { int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;void* value78; };
 struct State { int unk00;int unk04;int unk08;int unk0c;int unk10;Item* item14; };
-struct Manager { void FUN_00791090(void*,void*); };
+struct Manager { void ProcessLists_FinishMagicShaderHitEffect(void*,void*); };
 extern Manager DAT_0107c0a0;
 struct Owner {
  int unk00;int unk04;int unk08;State* state0c;
  int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;
  void* value58;
- void FUN_006bbc40();void FUN_006bce80();void TelekinesisEffect_Finish();
+ void TelekinesisEffect_RemoveSpring();void ValueModifierEffect_Finish();void TelekinesisEffect_Finish();
 };
 // pdb: TelekinesisEffect::Finish | TelekinesisEffect.obj | fnv360_0721_retail, vtable + skyrim(vtable), high
 void Owner::TelekinesisEffect_Finish(){
- FUN_006bbc40();
- DAT_0107c0a0.FUN_00791090(value58,state0c->item14->value78);
- FUN_006bce80();
+ TelekinesisEffect_RemoveSpring();
+ DAT_0107c0a0.ProcessLists_FinishMagicShaderHitEffect(value58,state0c->item14->value78);
+ ValueModifierEffect_Finish();
 }
 }
 
@@ -4049,11 +4051,11 @@ struct Owner {
  unsigned int unk38;
  unsigned int unk3c;
  Node* entries;
- unsigned short FUN_006a1980(int arg);
+ unsigned short ActiveEffect_GetSaveSize(int arg);
 };
 // pdb: ActiveEffect::GetSaveSize | ActiveEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor
-unsigned short Owner::FUN_006a1980(int arg){
+unsigned short Owner::ActiveEffect_GetSaveSize(int arg){
  unsigned short size=0x1c;
  if(DAT_01079ca4->version>=0x2a){
   size=0x1d;
@@ -4073,7 +4075,7 @@ unsigned short Owner::FUN_006a1980(int arg){
 // @f3 0x006a30c0
 namespace f3m_006a30c0 {
 // pdb: bhkCharacterController::QCinfoSize | bhkCharacterListenerSpell.obj | fnv360_0721_beta, objrun, medium
-int __cdecl FUN_006a30c0() {
+int __cdecl bhkCharacterController_QCinfoSize() {
     return 0xc0;
 }
 }   // namespace f3m_006a30c0
@@ -4085,14 +4087,14 @@ struct Item;
 struct Table { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; void (__thiscall *update)(Item*,int); };
 struct Item { Table* table; };
 struct Node { Item* item; Node* next; };
-void* __cdecl FUN_006ad8b0(void*);
+void* __cdecl MagicCaster_GetMagicCasterByNumericID(void*);
 void* __cdecl MagicTarget_GetMagicTargetByNumericID(void*);
 void* __cdecl FUN_00406050(void*);
-struct Owner { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; void* unk24; void* unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Node* unk40; void* unk44; void FUN_006a25b0(int); };
+struct Owner { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; void* unk24; void* unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Node* unk40; void* unk44; void ActiveEffect_InitLoadGame_2(int); };
 // pdb: ActiveEffect::InitLoadGame | ActiveEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_006a25b0(int value) {
- unk28=unk28 ? FUN_006ad8b0(unk28) : 0;
+void Owner::ActiveEffect_InitLoadGame_2(int value) {
+ unk28=unk28 ? MagicCaster_GetMagicCasterByNumericID(unk28) : 0;
  unk24=unk24 ? MagicTarget_GetMagicTargetByNumericID(unk24) : 0;
  unk44=unk44 ? FUN_00406050(unk44) : 0;
  for(Node* n=unk40;n;n=n->next) if(n->item) n->item->table->update(n->item,value);
@@ -4102,17 +4104,17 @@ void Owner::FUN_006a25b0(int value) {
 
 // @f3 0x006bab90
 namespace f3m_006bab90 {
-struct Object6bab { Object6bab* FUN_006baa20(int,int,int); };
+struct Object6bab { Object6bab* SummonCreatureEffect_Constructor(int,int,int); };
 struct Allocation6bab {
     Object6bab* object;
-    ~Allocation6bab() { if(object) DAT_01090a78.FUN_0086ba60(object); }
+    ~Allocation6bab() { if(object) DAT_01090a78.MemoryManager_Deallocate(object); }
 };
 // pdb: SummonCreatureEffect::Instantiate | SummonCreatureEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-Object6bab* FUN_006bab90(int first,int second,int third)
+Object6bab* SummonCreatureEffect_Instantiate(int first,int second,int third)
 {
-    Allocation6bab pending = { (Object6bab*)DAT_01090a78.FUN_0086b930(0x74) };
-    Object6bab* result = pending.object ? pending.object->FUN_006baa20(first,second,third) : 0;
+    Allocation6bab pending = { (Object6bab*)DAT_01090a78.MemoryManager_Allocate(0x74) };
+    Object6bab* result = pending.object ? pending.object->SummonCreatureEffect_Constructor(first,second,third) : 0;
     pending.object = 0;
     return result;
 }
@@ -4156,26 +4158,26 @@ template<> class BSSimpleArray<NiPointer<ParticleShaderProperty>,1024> {
 public:
  virtual ~BSSimpleArray(){Clear();}
  void Clear(){
-  if(buffer){FUN_005e5240(buffer,size);Free(buffer);buffer=0;storage=0;size=0;}
+  if(buffer){BSSimpleArray__DestructItems(buffer,size);Free(buffer);buffer=0;storage=0;size=0;}
  }
  virtual NiPointer<ParticleShaderProperty>* Allocate(unsigned int);
  virtual void Free(NiPointer<ParticleShaderProperty>*);
  NiPointer<ParticleShaderProperty>* buffer;
  unsigned int size;unsigned int storage;
- void FUN_005e5240(NiPointer<ParticleShaderProperty>*,unsigned int);
- void FUN_006b5840();
+ void BSSimpleArray__DestructItems(NiPointer<ParticleShaderProperty>*,unsigned int);
+ void BSSimpleArray_Add_4();
 };
 
 // pdb: BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::Add | MagicShaderHitEffect.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aValue
-void BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::FUN_006b5840(){this->BSSimpleArray::~BSSimpleArray();}
+void BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::BSSimpleArray_Add_4(){this->BSSimpleArray::~BSSimpleArray();}
 
 // @f3 0x006b9db0
 // Proposed name (inferred, medium confidence): ScriptEffect::ScriptEffect
 extern char DAT_00e0c0fc;
 namespace f3m_006b9db0 {
 namespace Task0558 {
-struct EffectItem { void* FUN_00402150(); };
+struct EffectItem { void* EffectItem_GetScript(); };
 struct FUN_006a13f0 {
     void* vtable;
     int unk04;
@@ -4206,7 +4208,7 @@ struct FUN_006b9db0 : FUN_006a13f0 {
 };
 FUN_006b9db0::FUN_006b9db0(void* caster, void* item, EffectItem* effect) : FUN_006a13f0(caster, item, effect) {
     vtable = &DAT_00e0c0fc;
-    script = effect->FUN_00402150();
+    script = effect->EffectItem_GetScript();
     unknown = 0;
 }
 }
@@ -4219,6 +4221,7 @@ int Forward820::FUN_006be820(int a,int b) { return FUN_007f67a0(&unk104,a,b); }
 }   // namespace f3m_006be820
 
 // @f3 0x006a8b30
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a8b30 {
 namespace E6A8B30 { struct Object {
  int unk00;
@@ -4256,8 +4259,8 @@ namespace E6A8B30 { struct Object {
  int unk80;
  int unk84;
  int unk88;
-int unk8c; }; struct Provider { Object* FUN_006b6c70(); }; }
-void __cdecl FUN_006a89b0(int*);
+int unk8c; }; struct Provider { Object* MagicTarget_GetTargetAsActor(); }; }
+void __cdecl LightEffect_AttachBestLightEffect(int*);
 struct Effect6A8B30 {
  int unk00;
  int unk04;
@@ -4268,9 +4271,9 @@ struct Effect6A8B30 {
  int unk18;
  int unk1c;
  int unk20;
-E6A8B30::Provider* provider; void FUN_006a8920(); void FUN_006a8b30(); };
+E6A8B30::Provider* provider; void LightEffect_DetachLight(); void LightEffect_Finish(); };
 // pdb: LightEffect::Finish | LightEffect.obj | fnv360_0721_retail, vtable, low
-void Effect6A8B30::FUN_006a8b30() { FUN_006a8920(); if(provider) { E6A8B30::Object* object=provider->FUN_006b6c70(); if(object) FUN_006a89b0(&object->unk8c); } }
+void Effect6A8B30::LightEffect_Finish() { LightEffect_DetachLight(); if(provider) { E6A8B30::Object* object=provider->MagicTarget_GetTargetAsActor(); if(object) LightEffect_AttachBestLightEffect(&object->unk8c); } }
 }   // namespace f3m_006a8b30
 
 // @f3 0x006bb710
@@ -4309,7 +4312,7 @@ struct Save {
  unsigned int unk78;
  unsigned int unk7c;
  unsigned char version;
- void FUN_006defa0(void*,unsigned int);void FUN_006db460(void*,unsigned int);
+ void TESSaveLoadGame_SaveNumericID(void*,unsigned int);void FUN_006db460(void*,unsigned int);
 };
 extern Save* DAT_01079ca4;
 struct Form {int unk00;int unk04;int unk08;unsigned int id;};
@@ -4337,15 +4340,15 @@ struct Owner {
  unsigned int unk50;
  unsigned int unk54;
  Form* form;
- void ActiveEffect_SaveGame(int);void FUN_006bb710(int);
+ void ActiveEffect_SaveGame(int);void TelekinesisEffect_SaveGame(int);
 };
 // pdb: TelekinesisEffect::SaveGame | TelekinesisEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner::FUN_006bb710(int arg){
+void Owner::TelekinesisEffect_SaveGame(int arg){
  ActiveEffect_SaveGame(arg);
  unsigned int id=0;
  if(form) id=form->id;
- DAT_01079ca4->FUN_006defa0(&id,4);
+ DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id,4);
  if(DAT_01079ca4->version>=0x40){
   DAT_01079ca4->FUN_006db460(&unk50,4);
   DAT_01079ca4->FUN_006db460(&unk54,4);
@@ -4355,9 +4358,9 @@ void Owner::FUN_006bb710(int arg){
 
 // @f3 0x006ba260
 namespace f3m_006ba260 {
-struct Heap6ba2 { void FUN_0086ba60(void*); };
+struct Heap6ba2 { void MemoryManager_Deallocate(void*); };
 namespace G6ba2 { extern Heap6ba2 DAT_01090a78; extern void* DAT_00e0c0fc; }
-struct Script6ba2 { void FUN_00518ea0(); ~Script6ba2() { FUN_00518ea0(); } static void operator delete(void* p) { G6ba2::DAT_01090a78.FUN_0086ba60(p); } };
+struct Script6ba2 { void FUN_00518ea0(); ~Script6ba2() { FUN_00518ea0(); } static void operator delete(void* p) { G6ba2::DAT_01090a78.MemoryManager_Deallocate(p); } };
 struct Effect6ba2 {
     void* table;
     int unk04;
@@ -4621,16 +4624,16 @@ struct ActorTable {
  int unk37C;
  void (__thiscall *set)(Actor*,int,float); };
 struct Actor { ActorTable* table; void Actor_UpdateAlpha(); };
-struct Owner { void FUN_0078c030(Item*); void FUN_006a5da0(Item*); };
+struct Owner { void FUN_0078c030(Item*); void ChameleonEffect_Revert_2(Item*); };
 // pdb: ChameleonEffect::Revert | ChameleonEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_006a5da0(Item* item) { Actor* a=item->table->get(item); FUN_0078c030(item); if(DAT_0116ef70 && DAT_0116efb0>=2) a->table->set(a,1,0.0f); else a->Actor_UpdateAlpha(); }
+void Owner::ChameleonEffect_Revert_2(Item* item) { Actor* a=item->table->get(item); FUN_0078c030(item); if(DAT_0116ef70 && DAT_0116efb0>=2) a->table->set(a,1,0.0f); else a->Actor_UpdateAlpha(); }
 }
 }   // namespace f3m_006a5da0
 
 // @f3 0x006a6a10
 namespace f3m_006a6a10 {
-struct Heap6a6a { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap6a6a { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 namespace G6a6a { extern Heap6a6a DAT_01090a78; extern void* DAT_00e0a32c; }
 struct Effect6a6a {
     void* table;
@@ -4654,8 +4657,8 @@ struct Effect6a6a {
     int type;
     int index;
     void FUN_006a13f0(int,int,int);
-    static void* operator new(unsigned int n) { return G6a6a::DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { G6a6a::DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return G6a6a::DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { G6a6a::DAT_01090a78.MemoryManager_Deallocate(p); }
     Effect6a6a(int a,int b,int c) { FUN_006a13f0(a,b,c); table=&G6a6a::DAT_00e0a32c; type=10; index=-1; }
 };
 Effect6a6a* FUN_006a6a10(int a,int b,int c) { return new Effect6a6a(a,b,c); }
@@ -4663,10 +4666,10 @@ Effect6a6a* FUN_006a6a10(int a,int b,int c) { return new Effect6a6a(a,b,c); }
 
 // @f3 0x006a2f90
 namespace f3m_006a2f90 {
-extern unsigned short __stdcall FUN_006a1980(int);
+extern unsigned short __stdcall ActiveEffect_GetSaveSize(int);
 // pdb: ValueAndConditionsEffect::GetSaveSize | ValueAndConditionsEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor
-unsigned short __stdcall FUN_006a2f90(int value) { unsigned short result=FUN_006a1980(value); result+=4; return result; }
+unsigned short __stdcall ValueAndConditionsEffect_GetSaveSize(int value) { unsigned short result=ActiveEffect_GetSaveSize(value); result+=4; return result; }
 }   // namespace f3m_006a2f90
 
 // @f3 0x006be8e0
@@ -4705,7 +4708,7 @@ struct SoundHandle {
     }
     void BSSoundHandle_Stop();
     void BSSoundHandle_Release();
-    void FUN_00bd0410(unsigned duration);
+    void BSSoundHandle_FadeOutAndRelease(unsigned duration);
     void FUN_00bd03e0(unsigned duration);
 };
 struct SoundManager {
@@ -4719,19 +4722,19 @@ extern float DAT_01079094;
 extern float DAT_010790bc;
 extern const double DAT_00db8c48;
 extern char DAT_00db3438[];
-extern bool __cdecl FUN_00619160();
+extern bool __cdecl Interface_IsInMenuMode();
 
 // pdb: FalloutAudio::SetAcousticSpace | FalloutAudio.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSpace
-void __cdecl FUN_006bdbd0(SoundInput* input)
+void __cdecl FalloutAudio_SetAcousticSpace(SoundInput* input)
 {
     if (DAT_0107904c != input) {
         SoundData* data = input->data30;
-        if (FUN_00619160()) {
+        if (Interface_IsInMenuMode()) {
             DAT_00f6c288.BSSoundHandle_Stop();
             DAT_00f6c288.BSSoundHandle_Release();
         } else {
-            DAT_00f6c288.FUN_00bd0410(static_cast<unsigned>(DAT_01079094 * DAT_00db8c48));
+            DAT_00f6c288.BSSoundHandle_FadeOutAndRelease(static_cast<unsigned>(DAT_01079094 * DAT_00db8c48));
         }
         if (data) {
             const char* name = data->name34;
@@ -4782,10 +4785,10 @@ namespace N6B1AF0 { struct Loader {
  int unk78;
  int unk7c;
 unsigned char version; void FUN_006db490(void*,unsigned); }; extern Loader* DAT_01079ca4; }
-struct Owner6B1AF0 { int unk00; int unk04; int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;unsigned char unk24; void FUN_006b1af0(int,int); };
+struct Owner6B1AF0 { int unk00; int unk04; int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;unsigned char unk24; void MagicHitEffect_LoadGame(int,int); };
 // pdb: MagicHitEffect::LoadGame | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget
-void Owner6B1AF0::FUN_006b1af0(int a,int b) { N6B1AF0::DAT_01079ca4->FUN_006db490(&unk20,4); N6B1AF0::DAT_01079ca4->FUN_006db490(&unk24,1); if(N6B1AF0::DAT_01079ca4->version>=0x72) N6B1AF0::DAT_01079ca4->FUN_006db490(&unk08,4); unk18=a;unk1c=b; }
+void Owner6B1AF0::MagicHitEffect_LoadGame(int a,int b) { N6B1AF0::DAT_01079ca4->FUN_006db490(&unk20,4); N6B1AF0::DAT_01079ca4->FUN_006db490(&unk24,1); if(N6B1AF0::DAT_01079ca4->version>=0x72) N6B1AF0::DAT_01079ca4->FUN_006db490(&unk08,4); unk18=a;unk1c=b; }
 }   // namespace f3m_006b1af0
 
 // @f3 0x006b7070
@@ -4802,11 +4805,11 @@ struct Node {Item* item;Node* next;};
 struct Dispatch {int unk00;int unk04;Node* (__thiscall* head)(void*);};
 struct Owner {
     Dispatch* table;
-    void FUN_006b7070(void*,void*,void*);
+    void MagicTarget_Dispel_2(void*,void*,void*);
 };
 // pdb: MagicTarget::Dispel | MagicTarget.obj | fnv360_0822_retail, call_gap, medium, conflict (bridge: MagicTarget::IsAddicted)
 // pdb params: apEffect, apSpell, apCaster
-void Owner::FUN_006b7070(void* owner,void* category,void* filter) {
+void Owner::MagicTarget_Dispel_2(void* owner,void* category,void* filter) {
     Node* node=table->head(this);
     if(node) {
         do {
@@ -4826,9 +4829,10 @@ void Owner::FUN_006b7070(void* owner,void* category,void* filter) {
 }   // namespace f3m_006b7070
 
 // @f3 0x006bca20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006bca20 {
 namespace SmallFactory {
-struct Heap { void* FUN_0086b930(unsigned);void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
 struct Object {
  int unk00;
  int unk04;
@@ -4849,18 +4853,18 @@ struct Object {
  int unk40;
  int unk44;
  int unk48;
- Object(int,int,int); static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); } static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ Object(int,int,int); static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); } static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 }
 // pdb: ValueModifierEffect::Instantiate | ValueModifierEffect.obj | fnv360_0822_retail, objrun, low
 // pdb params: apCaster, apSpell, apEffect
-SmallFactory::Object* FUN_006bca20(int a,int b,int c) { return new SmallFactory::Object(a,b,c); }
+SmallFactory::Object* ValueModifierEffect_Instantiate(int a,int b,int c) { return new SmallFactory::Object(a,b,c); }
 }   // namespace f3m_006bca20
 
 // @f3 0x006a7790
 namespace f3m_006a7790 {
 class TESBoundObject { public: virtual ~TESBoundObject(); };
-struct Biped6A7790 { bool FUN_00451f80(unsigned,int,int); };
+struct Biped6A7790 { bool TESBipedModelForm_FillsBipedSlot(unsigned,int,int); };
 class TESObjectARMO : public TESBoundObject { public:
  int unk04;
  int unk08;
@@ -4943,10 +4947,10 @@ struct Owner6A7790 {
  int unk3c;
  int unk40;
  int unk44;
-N6A7790::Marker* marker; void ActiveEffect_SaveGame(int); void FUN_006a7790(int); };
+N6A7790::Marker* marker; void ActiveEffect_SaveGame(int); void DisintegrateArmorEffect_SaveGame(int); };
 // pdb: DisintegrateArmorEffect::SaveGame | DisintegrateArmorEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner6A7790::FUN_006a7790(int arg) { ActiveEffect_SaveGame(arg); if(N6A7790::DAT_01079ca4->version>=0x37) { arg=-1; if(marker && marker->object) { TESObjectARMO* armor=dynamic_cast<TESObjectARMO*>(marker->object); if(armor) for(unsigned i=0;i<20;++i) if(armor->biped.FUN_00451f80(i,0,0)) { arg=i; break; } } N6A7790::DAT_01079ca4->FUN_006db460(&arg,4); } }
+void Owner6A7790::DisintegrateArmorEffect_SaveGame(int arg) { ActiveEffect_SaveGame(arg); if(N6A7790::DAT_01079ca4->version>=0x37) { arg=-1; if(marker && marker->object) { TESObjectARMO* armor=dynamic_cast<TESObjectARMO*>(marker->object); if(armor) for(unsigned i=0;i<20;++i) if(armor->biped.TESBipedModelForm_FillsBipedSlot(i,0,0)) { arg=i; break; } } N6A7790::DAT_01079ca4->FUN_006db460(&arg,4); } }
 }   // namespace f3m_006a7790
 
 // @f3 0x006a5e90
@@ -4956,12 +4960,12 @@ struct ValueModifierEffect {
  int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;
  ValueModifierEffect(void*,void*,void*);
 };
-namespace AllocA {struct EffectHeapA {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};
+namespace AllocA {struct EffectHeapA {void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};
 extern EffectHeapA DAT_01090a78;}
 struct ChameleonEffect:ValueModifierEffect {
  ChameleonEffect(void* a,void* b,void* c):ValueModifierEffect(a,b,c){}
- static void* operator new(unsigned int size){return AllocA::DAT_01090a78.FUN_0086b930(size);}
- static void operator delete(void* p){AllocA::DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(unsigned int size){return AllocA::DAT_01090a78.MemoryManager_Allocate(size);}
+ static void operator delete(void* p){AllocA::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 // pdb: ChameleonEffect::Copy | ChameleonEffect.obj | fnv360_0822_retail, objrun_open, low
 ChameleonEffect* __cdecl FUN_006a5e90(void* a,void* b,void* c){return new ChameleonEffect(a,b,c);}
@@ -4969,20 +4973,20 @@ ChameleonEffect* __cdecl FUN_006a5e90(void* a,void* b,void* c){return new Chamel
 
 // @f3 0x006ba4e0
 namespace f3m_006ba4e0 {
-struct FUN_006ba480 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c; FUN_006ba480(int,int,int); static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); } static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } };
+struct FUN_006ba480 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c; FUN_006ba480(int,int,int); static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); } static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } };
 struct Owner4e0; struct Table4e0 {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void* unk20;void* unk24;void* unk28;void* unk2c;void* unk30;void* unk34;void* unk38;void* unk3c;void* unk40; void (__thiscall* attach)(Owner4e0*,FUN_006ba480*); };
-struct Owner4e0 { Table4e0* table; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; FUN_006ba480* FUN_006ba4e0(); };
+struct Owner4e0 { Table4e0* table; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; FUN_006ba480* ShieldEffect_Copy(); };
 // pdb: ShieldEffect::Copy | ShieldEffect.obj | fnv360_0822_retail, objrun, medium
-FUN_006ba480* Owner4e0::FUN_006ba4e0() { FUN_006ba480* item=new FUN_006ba480(unk28,unk08,unk0c); table->attach(this,item); return item; }
+FUN_006ba480* Owner4e0::ShieldEffect_Copy() { FUN_006ba480* item=new FUN_006ba480(unk28,unk08,unk0c); table->attach(this,item); return item; }
 }   // namespace f3m_006ba4e0
 
 // @f3 0x006a7430
 namespace f3m_006a7430 {
 namespace SmallDelete {
-extern int DAT_00e0a484;struct Heap { void FUN_0086ba60(void*); };extern Heap DAT_01090a78;
-struct Object { int* table;void FUN_006a2740();Object* FUN_006a7430(unsigned); };
+extern int DAT_00e0a484;struct Heap { void MemoryManager_Deallocate(void*); };extern Heap DAT_01090a78;
+struct Object { int* table;void FUN_006a2740();Object* DetectLifeEffect_ScalarDeletingDestructor(unsigned); };
 // pdb: DetectLifeEffect::`scalar deleting destructor' | DetectLifeEffect.obj | fnv360_0721_retail, vtable, medium
-Object* Object::FUN_006a7430(unsigned flags) { table=&DAT_00e0a484;FUN_006a2740();if(flags&1) DAT_01090a78.FUN_0086ba60(this);return this; }
+Object* Object::DetectLifeEffect_ScalarDeletingDestructor(unsigned flags) { table=&DAT_00e0a484;FUN_006a2740();if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this);return this; }
 }
 }   // namespace f3m_006a7430
 
@@ -5000,18 +5004,18 @@ struct SmallClear {
  int unk20;
  int unk24;
  int unk28;
- bool FUN_006a1260(int);
+ bool ActiveEffect_CheckDeletedCaster(int);
 };
 // pdb: ActiveEffect::CheckDeletedCaster | ActiveEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCaster
-bool SmallClear::FUN_006a1260(int value) { bool result=false; if(value==unk28) { unk28=0;result=true; } return result; }
+bool SmallClear::ActiveEffect_CheckDeletedCaster(int value) { bool result=false; if(value==unk28) { unk28=0;result=true; } return result; }
 }   // namespace f3m_006a1260
 
 // @f3 0x006b55b0
 namespace f3m_006b55b0 {
 struct Array55b0; extern int DAT_00e0b8a4; extern void (__thiscall* DAT_00e0b8ac)(Array55b0*,void*); struct Array55b0 { void* table; void* data; unsigned size; unsigned capacity; Array55b0* FUN_006b55b0(unsigned); };
 // pdb: BSSimpleArray<char *,1024>::`scalar deleting destructor' | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: `anonymous namespace'::CombinedNodeFilterFunction)
-Array55b0* Array55b0::FUN_006b55b0(unsigned mode) { table=&DAT_00e0b8a4; if(data) { DAT_00e0b8ac(this,data); data=0; capacity=0; size=0; } if(mode&1) DAT_01090a78.FUN_0086ba60(this); return this; }
+Array55b0* Array55b0::FUN_006b55b0(unsigned mode) { table=&DAT_00e0b8a4; if(data) { DAT_00e0b8ac(this,data); data=0; capacity=0; size=0; } if(mode&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; }
 }   // namespace f3m_006b55b0
 
 // @f3 0x006bc360
@@ -5083,7 +5087,7 @@ struct Actor {void (__thiscall **methods)(Actor*,Target*);
  unsigned int unkf4;
  bool active;
 };
-struct Source {Actor* FUN_006b6c70();};
+struct Source {Actor* MagicTarget_GetTargetAsActor();};
 struct Target {Target* FUN_006ad230();};
 struct Owner {
  unsigned int unk00;
@@ -5104,12 +5108,12 @@ struct Owner {
  unsigned int unk40;
  unsigned int unk44;
  bool enabled;
- void FUN_006bc360();
+ void TurnUndeadEffect_Finish();
 };
 // pdb: TurnUndeadEffect::Finish | TurnUndeadEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006bc360(){
+void Owner::TurnUndeadEffect_Finish(){
  if(enabled){
-  Actor* actor=source?source->FUN_006b6c70():0;
+  Actor* actor=source?source->MagicTarget_GetTargetAsActor():0;
   Target* other=target?target->FUN_006ad230():0;
   if(actor&&actor->active){
    actor->methods[0x10a](actor,other);
@@ -5122,10 +5126,10 @@ void Owner::FUN_006bc360(){
 
 // @f3 0x006a44e0
 namespace f3m_006a44e0 {
-struct FUN_006a3f60 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8; FUN_006a3f60(int,int,int); static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); } static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } };
+struct FUN_006a3f60 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8; FUN_006a3f60(int,int,int); static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); } static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } };
 // pdb: BoundItemEffect::Instantiate | BoundItemEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-FUN_006a3f60* __cdecl FUN_006a44e0(int a,int b,int c) { return new FUN_006a3f60(a,b,c); }
+FUN_006a3f60* __cdecl BoundItemEffect_Instantiate(int a,int b,int c) { return new FUN_006a3f60(a,b,c); }
 }   // namespace f3m_006a44e0
 
 // @f3 0x006bc930
@@ -5215,6 +5219,7 @@ Effect6bc* Effect6bc::FUN_006bc930(int first, int second, Item6bc* item) {
 }
 
 // @f3 0x006b9fe0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace SizePlusA {
 struct File {
  unsigned int unk00;
@@ -5252,7 +5257,7 @@ struct File {
  unsigned char version;
 };
 extern File* DAT_01079ca4;
-struct Child {unsigned short FUN_00516a20();};
+struct Child {unsigned short ScriptLocals_GetSaveSize();};
 struct Owner {
  unsigned int unk00;
  unsigned int unk04;
@@ -5274,23 +5279,23 @@ struct Owner {
  unsigned int unk44;
  unsigned int unk48;
  Child* child;
- unsigned short FUN_006a1980(int);unsigned short FUN_006b9fe0(int);
+ unsigned short ActiveEffect_GetSaveSize(int);unsigned short ScriptEffect_GetSaveSize(int);
 };
 // pdb: ScriptEffect::GetSaveSize | ScriptEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apActor
-unsigned short Owner::FUN_006b9fe0(int arg){
- unsigned short size=FUN_006a1980(arg);
+unsigned short Owner::ScriptEffect_GetSaveSize(int arg){
+ unsigned short size=ActiveEffect_GetSaveSize(arg);
  if(DAT_01079ca4->version>=0x2a)size+=2;
- if(child)size+=child->FUN_00516a20();
+ if(child)size+=child->ScriptLocals_GetSaveSize();
  return size;
 }
 }
 
 // @f3 0x006a8d30
-// Proposed name (inferred, medium confidence): bhkCharacterControllerCinfo::SetPosition
+// name: inferred, medium confidence: bhkCharacterControllerCinfo::SetPosition
 namespace f3m_006a8d30 {
-struct Vector8d30 { float x; float y; float z; void FUN_006a8d30(const Vector8d30*); };
-void Vector8d30::FUN_006a8d30(const Vector8d30* source) { x=(float)(source->x*0.1428767293691635); y=(float)(source->y*0.1428767293691635); z=(float)(source->z*0.1428767293691635); }
+struct Vector8d30 { float x; float y; float z; void bhkCharacterControllerCinfo_SetPosition(const Vector8d30*); };
+void Vector8d30::bhkCharacterControllerCinfo_SetPosition(const Vector8d30* source) { x=(float)(source->x*0.1428767293691635); y=(float)(source->y*0.1428767293691635); z=(float)(source->z*0.1428767293691635); }
 }   // namespace f3m_006a8d30
 
 // @f3 0x006a3990
@@ -5410,7 +5415,7 @@ struct Context {
  int unk078;
  int unk07C;
  unsigned char version;unsigned char unk81;unsigned char unk82;unsigned char unk83;int unk84;unsigned char* bytes;bool TESSaveLoadGame_UseSaveGameBlocks(); };extern Context* DAT_01079ca4;extern bool DAT_01079d20;
-struct Item { unsigned short FUN_0047dca0(); };
+struct Item { unsigned short ItemChange_GetSaveSize(); };
 struct Owner {
  int unk000;
  int unk004;
@@ -5431,10 +5436,10 @@ struct Owner {
  int unk040;
  int unk044;
  int unk048;
- Item* primary;Item* entries[20];unsigned short FUN_006a2f90(int);unsigned short FUN_006a3990(int); };
+ Item* primary;Item* entries[20];unsigned short ValueAndConditionsEffect_GetSaveSize(int);unsigned short BoundItemEffect_GetSaveSize(int); };
 // pdb: BoundItemEffect::GetSaveSize | BoundItemEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-unsigned short Owner::FUN_006a3990(int flag) { unsigned short total=FUN_006a2f90(flag);unsigned short original=total;if(DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks()) total+=6;++total;if(primary) total+=primary->FUN_0047dca0();for(unsigned i=0;i<20;++i) { ++total;if(entries[i]) total+=entries[i]->FUN_0047dca0(); } if(DAT_01079d20) { unsigned char* bytes=DAT_01079ca4->bytes;if(bytes) { Lookup* lookup=TESForm_GetFormByNumericID(*(unsigned*)bytes);unsigned packed=*(unsigned*)(bytes+5);Table* table=lookup->table;FUN_00c24b70(DAT_00db4360,(unsigned short)total-(unsigned short)original,*(unsigned*)bytes,table->name(lookup),packed,0x29B,DAT_00e09fa0); } } if(DAT_01079ca4->version>=65) total+=5;if(DAT_01079ca4->version>=107) total+=1;return total; }
+unsigned short Owner::BoundItemEffect_GetSaveSize(int flag) { unsigned short total=ValueAndConditionsEffect_GetSaveSize(flag);unsigned short original=total;if(DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks()) total+=6;++total;if(primary) total+=primary->ItemChange_GetSaveSize();for(unsigned i=0;i<20;++i) { ++total;if(entries[i]) total+=entries[i]->ItemChange_GetSaveSize(); } if(DAT_01079d20) { unsigned char* bytes=DAT_01079ca4->bytes;if(bytes) { Lookup* lookup=TESForm_GetFormByNumericID(*(unsigned*)bytes);unsigned packed=*(unsigned*)(bytes+5);Table* table=lookup->table;FUN_00c24b70(DAT_00db4360,(unsigned short)total-(unsigned short)original,*(unsigned*)bytes,table->name(lookup),packed,0x29B,DAT_00e09fa0); } } if(DAT_01079ca4->version>=65) total+=5;if(DAT_01079ca4->version>=107) total+=1;return total; }
 }
 }   // namespace f3m_006a3990
 
@@ -5641,11 +5646,11 @@ struct Owner6a7c {
     int unk14;
     int unk18;
     float value;
-    bool FUN_006a7c60(MagicTarget*);
+    bool FrenzyEffect_CheckTarget(MagicTarget*);
 };
 // pdb: FrenzyEffect::CheckTarget | FrenzyEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apTarget
-bool Owner6a7c::FUN_006a7c60(MagicTarget* target) {
+bool Owner6a7c::FrenzyEffect_CheckTarget(MagicTarget* target) {
     Character* character=dynamic_cast<Character*>(target);
     if(character && !character->table->blocked(character,0) && !character->table->unavailable(character)) {
         float amount=value;
@@ -5657,7 +5662,7 @@ bool Owner6a7c::FUN_006a7c60(MagicTarget* target) {
 
 // @f3 0x006a67c0
 namespace f3m_006a67c0 {
-namespace N6A67C0 { struct Actor; struct Provider { Actor* FUN_006b6c70(); }; }
+namespace N6A67C0 { struct Actor; struct Provider { Actor* MagicTarget_GetTargetAsActor(); }; }
 struct Effect6A67C0 {
 int unk00;
 int unk04;
@@ -5677,33 +5682,33 @@ int unk38;
 int unk3c;
 int unk40;
 int unk44;
-float amount; void FUN_006a6650(N6A67C0::Actor*); void FUN_006a67c0(float); };
+float amount; void ConcussionEffect_CheckApplyConcussion(N6A67C0::Actor*); void ConcussionEffect_Update(float); };
 // pdb: ConcussionEffect::Update | ConcussionEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Effect6A67C0::FUN_006a67c0(float delta) { amount+=delta; if(provider) { N6A67C0::Actor* actor=provider->FUN_006b6c70();if(actor) FUN_006a6650(actor); } }
+void Effect6A67C0::ConcussionEffect_Update(float delta) { amount+=delta; if(provider) { N6A67C0::Actor* actor=provider->MagicTarget_GetTargetAsActor();if(actor) ConcussionEffect_CheckApplyConcussion(actor); } }
 }   // namespace f3m_006a67c0
 
 // @f3 0x006bae00
 namespace f3m_006bae00 {
-namespace Actionae00 { struct Actor; struct Source { Actor* FUN_006b6c70(); }; struct Receiver; struct Table {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;void* unk100;void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0;void* unk1f4;void* unk1f8;void* unk1fc;void* unk200;void* unk204;void* unk208;void* unk20c;void* unk210;void* unk214;void* unk218;void* unk21c;void* unk220;void* unk224;void* unk228; bool (__thiscall* blocked)(Receiver*,int); }; struct Receiver { Table* table; }; extern Actor* DAT_0107a104; extern void __cdecl FUN_006a6180(Receiver*,Actor*);
-struct Action {int unk00;float unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;Source* unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;Receiver* unk4c;int unk50;float unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c; bool active; void FUN_006bacb0(Actor*); void FUN_006bac10(); void FUN_006a2e00(int); void FUN_006bae00(int); };
+namespace Actionae00 { struct Actor; struct Source { Actor* MagicTarget_GetTargetAsActor(); }; struct Receiver; struct Table {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;void* unk100;void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0;void* unk1f4;void* unk1f8;void* unk1fc;void* unk200;void* unk204;void* unk208;void* unk20c;void* unk210;void* unk214;void* unk218;void* unk21c;void* unk220;void* unk224;void* unk228; bool (__thiscall* blocked)(Receiver*,int); }; struct Receiver { Table* table; }; extern Actor* DAT_0107a104; extern void __cdecl CommandEffect_UpdateCommandedActor(Receiver*,Actor*);
+struct Action {int unk00;float unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;Source* unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;Receiver* unk4c;int unk50;float unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c; bool active; void SummonCreatureEffect_DoSummon(Actor*); void SummonCreatureEffect_LimitPlayerSummonedCreatures(); void FUN_006a2e00(int); void SummonCreatureEffect_Update(int); };
 // pdb: SummonCreatureEffect::Update | SummonCreatureEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Action::FUN_006bae00(int) { if(unk24) { Actor* actor=unk24->FUN_006b6c70(); if(actor && (!active || (unk4c && !unk4c->table->blocked(unk4c,0)))) { if(unk04>=unk54 && !active) { FUN_006bacb0(actor); if(actor==DAT_0107a104) FUN_006bac10(); active=true; } if(unk4c && !unk4c->table->blocked(unk4c,0)) FUN_006a6180(unk4c,actor); return; } } FUN_006a2e00(0); } }
+void Action::SummonCreatureEffect_Update(int) { if(unk24) { Actor* actor=unk24->MagicTarget_GetTargetAsActor(); if(actor && (!active || (unk4c && !unk4c->table->blocked(unk4c,0)))) { if(unk04>=unk54 && !active) { SummonCreatureEffect_DoSummon(actor); if(actor==DAT_0107a104) SummonCreatureEffect_LimitPlayerSummonedCreatures(); active=true; } if(unk4c && !unk4c->table->blocked(unk4c,0)) CommandEffect_UpdateCommandedActor(unk4c,actor); return; } } FUN_006a2e00(0); } }
 }   // namespace f3m_006bae00
 
 // @f3 0x006b1bc0
 namespace f3m_006b1bc0 {
 namespace LoadFieldsA {
-struct File {void FUN_006e0750(void*,unsigned int);void FUN_006e06d0(void*);};
+struct File {void FUN_006e0750(void*,unsigned int);void BGSLoadGameBuffer_LoadFormID_2(void*);};
 struct Owner {
  int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;
  void* form;unsigned int value;bool flag;
- void FUN_005af520(File*);void FUN_006b1bc0(File*);
+ void BSTempEffect_LoadGame_2(File*);void MagicHitEffect_LoadGame_2(File*);
 };
 // pdb: MagicHitEffect::LoadGame | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_006b1bc0(File* file){FUN_005af520(file);file->FUN_006e0750(&value,4);file->FUN_006e0750(&flag,1);file->FUN_006e06d0(&form);}
+void Owner::MagicHitEffect_LoadGame_2(File* file){BSTempEffect_LoadGame_2(file);file->FUN_006e0750(&value,4);file->FUN_006e0750(&flag,1);file->BGSLoadGameBuffer_LoadFormID_2(&form);}
 }
 }   // namespace f3m_006b1bc0
 
@@ -5805,7 +5810,7 @@ struct Controller6bac {
 struct Category6bac { unsigned char flags; int unk04; int unk08; int unk0c; };
 namespace G6bac { extern Controller6bac* DAT_0107a104; extern const float DAT_00db7260; extern Category6bac DAT_00f462b8[]; extern int DAT_00f62b8c; }
 // pdb: SummonCreatureEffect::LimitPlayerSummonedCreatures | SummonCreatureEffect.obj | fnv360_0721_retail, call_seq, medium
-void FUN_006bac10() {
+void SummonCreatureEffect_LimitPlayerSummonedCreatures() {
     Container6bac* container=&G6bac::DAT_0107a104->container;
     Node6bac* node=container->table->head(container);
     float maximum=G6bac::DAT_00db7260;
@@ -5861,11 +5866,11 @@ struct Owner {
  unsigned int unk74;
  unsigned int unk78;
  unsigned char unk7c;unsigned char unk7d;unsigned char unk7e;unsigned char flag;
- void FUN_006a8d70(unsigned char);
+ void MobileObject_SetRunsInLow(unsigned char);
 };
 // pdb: MobileObject::SetRunsInLow | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abFlag
-void Owner::FUN_006a8d70(unsigned char value){flag=value;}
+void Owner::MobileObject_SetRunsInLow(unsigned char value){flag=value;}
 }
 }   // namespace f3m_006a8d70
 
@@ -5997,7 +6002,7 @@ Outer* Owner::FUN_006ad230() { Item* item=table->get(this);if(item && item->tabl
 // @f3 0x006bcaa0
 namespace f3m_006bcaa0 {
 struct Actor6bca { float FUN_006f50c0(float,void*); };
-struct Caster6bca { Actor6bca* FUN_006b6c70(); };
+struct Caster6bca { Actor6bca* MagicTarget_GetTargetAsActor(); };
 struct Target6bca { void* FUN_006ad230(); };
 struct Definition6bca {
     int unk00;
@@ -6073,15 +6078,15 @@ struct Table6bca {
     unsigned (__thiscall* type)(Owner6bca*);
 };
 namespace G6bca { extern Category6bca* DAT_01073eb8[]; }
-struct Owner6bca { Table6bca* table; int unk04; int unk08; Context6bca* context; int unk10; int unk14; int unk18; float value; int unk20; Caster6bca* caster; Target6bca* target; unsigned Kind(){return table->type(this);} bool HasMarker(){return context->marker!=0;} void FUN_006a27c0(); void FUN_006bcaa0(); };
+struct Owner6bca { Table6bca* table; int unk04; int unk08; Context6bca* context; int unk10; int unk14; int unk18; float value; int unk20; Caster6bca* caster; Target6bca* target; unsigned Kind(){return table->type(this);} bool HasMarker(){return context->marker!=0;} void ActiveEffect_Finalize(); void ValueModifierEffect_Finalize(); };
 // pdb: ValueModifierEffect::Finalize | ValueModifierEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner6bca::FUN_006bcaa0() {
-    Actor6bca* actor=caster ? caster->FUN_006b6c70() : 0;
+void Owner6bca::ValueModifierEffect_Finalize() {
+    Actor6bca* actor=caster ? caster->MagicTarget_GetTargetAsActor() : 0;
     Definition6bca* definition=context->definition;
     unsigned kind=Kind();
     bool first=definition->First();
     bool second=G6bca::DAT_01073eb8[kind]->Second();
-    if(first && second) { FUN_006a27c0(); return; }
+    if(first && second) { ActiveEffect_Finalize(); return; }
     if(first || second) {
         value=-value;
         if(actor && Kind()==16 && HasMarker()) {
@@ -6089,16 +6094,16 @@ void Owner6bca::FUN_006bcaa0() {
             value=actor->FUN_006f50c0(value,argument);
         }
     }
-    FUN_006a27c0();
+    ActiveEffect_Finalize();
 }
 }   // namespace f3m_006bcaa0
 
 // @f3 0x006b1b60
 namespace f3m_006b1b60 {
-namespace copy1b { struct Source { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; }; struct Owner { int unk00; int unk04; int unk08; int unk0C; void FUN_006b1b60(int,Source*); };
+namespace copy1b { struct Source { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; }; struct Owner { int unk00; int unk04; int unk08; int unk0C; void MagicHitEffect_InitLoadGame(int,Source*); };
 // pdb: MagicHitEffect::InitLoadGame | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget
-void Owner::FUN_006b1b60(int,Source* source) { if(source) unk0C=source->unk3C; }
+void Owner::MagicHitEffect_InitLoadGame(int,Source* source) { if(source) unk0C=source->unk3C; }
 }
 }   // namespace f3m_006b1b60
 
@@ -6138,10 +6143,10 @@ int unk74;
 int unk78;
 int unk7c;
 unsigned char version; };extern Loader* DAT_01079ca4; }
-struct Owner6BA3F0 {unsigned short FUN_006a1980(int);unsigned FUN_006ba3f0(int);};
+struct Owner6BA3F0 {unsigned short ActiveEffect_GetSaveSize(int);unsigned ShieldEffect_GetSaveSize(int);};
 // pdb: ShieldEffect::GetSaveSize | ShieldEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-unsigned Owner6BA3F0::FUN_006ba3f0(int arg) {unsigned result=FUN_006a1980(arg);if(N6BA3F0::DAT_01079ca4->version>=0x6e)result+=4;return result;}
+unsigned Owner6BA3F0::ShieldEffect_GetSaveSize(int arg) {unsigned result=ActiveEffect_GetSaveSize(arg);if(N6BA3F0::DAT_01079ca4->version>=0x6e)result+=4;return result;}
 }   // namespace f3m_006ba3f0
 
 // @f3 0x006ba5e0
@@ -6152,10 +6157,10 @@ struct Table { int unk000; int unk004; int unk008; int unk00C; int unk010; int u
 struct Actor { Table* table; };
 struct Data { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; unsigned int flags; bool First(){return (flags>>1)&1;} };
 struct Config { int unk000; int unk004; int unk008; int unk00C; int unk010; Data* data; };
-struct Owner { int unk000; int unk004; int unk008; Config* config; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int kind; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int id; void FUN_006ba5e0(Actor*,float); };
+struct Owner { int unk000; int unk004; int unk008; Config* config; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int kind; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int id; void ShieldEffect_ModifyAdditionalActorValue(Actor*,float); };
 // pdb: ShieldEffect::ModifyAdditionalActorValue | ShieldEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor, afModifier
-void Owner::FUN_006ba5e0(Actor* actor,float value) {
+void Owner::ShieldEffect_ModifyAdditionalActorValue(Actor* actor,float value) {
  if(actor && id!=0x49) {
  if(kind==4) actor->table->direct(actor,id,value);
  else if(config->data->First()) actor->table->first(actor,id,value,0);
@@ -6168,23 +6173,23 @@ void Owner::FUN_006ba5e0(Actor* actor,float value) {
 // @f3 0x006a6280
 namespace f3m_006a6280 {
 namespace pair628 {
-struct First { void* FUN_006b6c70(); }; struct Second { void* FUN_006ad230(); };
-void __cdecl FUN_006a6120(void*,void*);
-struct Owner { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; First* first; Second* second; void FUN_006a6280(); };
+struct First { void* MagicTarget_GetTargetAsActor(); }; struct Second { void* FUN_006ad230(); };
+void __cdecl CommandEffect_InitCommandedActor(void*,void*);
+struct Owner { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; First* first; Second* second; void CommandEffect_Start(); };
 // pdb: CommandEffect::Start | CommandEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006a6280() {
- First* a=first; void* firstValue=a ? a->FUN_006b6c70() : 0;
+void Owner::CommandEffect_Start() {
+ First* a=first; void* firstValue=a ? a->MagicTarget_GetTargetAsActor() : 0;
  Second* b=second; void* secondValue=b ? b->FUN_006ad230() : 0;
- if(firstValue && secondValue) FUN_006a6120(firstValue,secondValue);
+ if(firstValue && secondValue) CommandEffect_InitCommandedActor(firstValue,secondValue);
 }
 }
 }   // namespace f3m_006a6280
 
 // @f3 0x006bd790
 namespace f3m_006bd790 {
-namespace Cached790 { struct Manager { void* FUN_0043bcc0(const char*); }; extern Manager* DAT_0106cdcc; extern void* DAT_01079048; extern const char DAT_00e07898[];
+namespace Cached790 { struct Manager { void* TESDataHandler_GetSound_2(const char*); }; extern Manager* DAT_0106cdcc; extern void* DAT_01079048; extern const char DAT_00e07898[];
 // pdb: FalloutAudio::GetNoActivationSound | FalloutAudio.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_006bd790() { if(!DAT_01079048) DAT_01079048=DAT_0106cdcc->FUN_0043bcc0(DAT_00e07898); return DAT_01079048; } }
+void* __cdecl FalloutAudio_GetNoActivationSound() { if(!DAT_01079048) DAT_01079048=DAT_0106cdcc->TESDataHandler_GetSound_2(DAT_00e07898); return DAT_01079048; } }
 }   // namespace f3m_006bd790
 
 // @f3 0x006bd5c0
@@ -6335,10 +6340,10 @@ public:
     int unkF4;
     unsigned char unkF8;
 
-    void FUN_006bce80();
-    FNV_006a7e40_Object* FUN_006b6c70();
-    void FUN_007095b0(FNV_006a7e40_Object* argument);
-    void FUN_006a7e40();
+    void ValueModifierEffect_Finish();
+    FNV_006a7e40_Object* MagicTarget_GetTargetAsActor();
+    void Actor_RemoveFleeTarget(FNV_006a7e40_Object* argument);
+    void FrenzyEffect_Finish();
 
     // pdb: TESForm::IsActor (slot 64; F3 TESForm vtable 78 slots = FNV360_PDB TESForm 78, Actor's slot 64 returns true)
     virtual char IsActor() { return 0; }
@@ -6550,11 +6555,11 @@ extern FNV_006a7e40_Object** DAT_0107c0a8;
 extern unsigned int DAT_0107c0c4;
 
 // pdb: FrenzyEffect::Finish | FrenzyEffect.obj | fnv360_0721_retail, vtable, medium
-void FNV_006a7e40_Object::FUN_006a7e40() {
-    FUN_006bce80();
+void FNV_006a7e40_Object::FrenzyEffect_Finish() {
+    ValueModifierEffect_Finish();
 
     if (unk4C == 0 && unk24 != 0) {
-        FNV_006a7e40_Object* target = unk24->FUN_006b6c70();
+        FNV_006a7e40_Object* target = unk24->MagicTarget_GetTargetAsActor();
 
         if (target != 0 && target->unkF8 != 0) {
             target->vf428(0);
@@ -6564,7 +6569,7 @@ void FNV_006a7e40_Object::FUN_006a7e40() {
 
                 if (object != target && object != 0) {
                     if (object->IsActor() != 0) {
-                        object->FUN_007095b0(target);
+                        object->Actor_RemoveFleeTarget(target);
 
                         if (object->unkF8 != 0)
                             object->vf428(target);
@@ -6816,7 +6821,7 @@ struct FNV_006a80c0_Object : FNV_006a80c0_VtableBase {
 
 // pdb: InvisibilityEffect::Revert | InvisibilityEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void __stdcall FUN_006a80c0(int* param) {
+void __stdcall InvisibilityEffect_Revert(int* param) {
     int* value = param;
     FUN_0078c030(value);
 
@@ -6834,6 +6839,7 @@ void __stdcall FUN_006a80c0(int* param) {
 }   // namespace f3m_006a80c0
 
 // @f3 0x006bebf0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace PlaybackTickA {
 struct Clock;struct Player;
 struct ClockOps {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void (__stdcall *Advance)(Clock*,double);};
@@ -6849,19 +6855,19 @@ extern unsigned short DAT_0107903c;
 extern bool DAT_0107903a;
 extern float DAT_01079034;
 extern const float DAT_00dbe8fc;
-struct UI {float FUN_00bcf760();};
+struct UI {float BSAudio_GetMusicVolume();};
 extern UI* DAT_011790c8;
-void __cdecl FUN_006be9e0(float,int);
+void __cdecl FalloutAudioMedia_SetVolume(float,int);
 // pdb: FalloutAudioMedia::MediaPlay | FalloutAudioMedia.obj | fnv360_1110_retail, call_seq, low, conflict (bridge: XMPOverrideBackgroundMusic)
-void __cdecl FUN_006bebf0(){
+void __cdecl FalloutAudioMedia_MediaPlay(){
  if(!DAT_00f6c32c||!(DAT_01079028&1)||!DAT_01079104||!DAT_01079110)return;
  if(DAT_01079108>0.0){DAT_01079104->ops->Advance(DAT_01079104,DAT_01079108);DAT_01079108=0.0;}
  int state=DAT_01079110->ops->State(DAT_01079110);
  if(DAT_01079028&4)DAT_01079110->ops->Update(DAT_01079110);
  if(state>=0)DAT_01079028|=2;
- if(DAT_0107903c==8)DAT_01079034=DAT_011790c8->FUN_00bcf760();
+ if(DAT_0107903c==8)DAT_01079034=DAT_011790c8->BSAudio_GetMusicVolume();
  if(DAT_0107903c==9&&DAT_0107903a)DAT_01079034=DAT_00dbe8fc;
- if(DAT_01079028&1){if((DAT_01079028&8)&&(DAT_01079028&0x10))return;FUN_006be9e0(DAT_01079034,0);}
+ if(DAT_01079028&1){if((DAT_01079028&8)&&(DAT_01079028&0x10))return;FalloutAudioMedia_SetVolume(DAT_01079034,0);}
 }
 }
 
@@ -6898,7 +6904,7 @@ struct Info {
  int unk08;
  int unk0C;
  int unk10;
- Config* config;};struct Object {void* FUN_006b6c70();};
+ Config* config;};struct Object {void* MagicTarget_GetTargetAsActor();};
 struct Owner {
  int unk00;
  int unk04;
@@ -6907,10 +6913,10 @@ struct Owner {
  int unk10;
  int unk14;
  int unk18;
- float speed;float progress;Object* object;int unk28;int kind;void FUN_006bcda0(float);void FUN_006ba5e0(void*,float);void FUN_006ba6a0(float);};
+ float speed;float progress;Object* object;int unk28;int kind;void ValueModifierEffect_Update(float);void ShieldEffect_ModifyAdditionalActorValue(void*,float);void ShieldEffect_Update(float);};
 // pdb: ShieldEffect::Update | ShieldEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Owner::FUN_006ba6a0(float amount) {FUN_006bcda0(amount);unsigned char bit=(unsigned char)(info->config->flags>>1);if(!(bit&1)){void* target=object?object->FUN_006b6c70():0;if(progress>0.0f || kind==4){amount*=speed;FUN_006ba5e0(target,amount);}}}
+void Owner::ShieldEffect_Update(float amount) {ValueModifierEffect_Update(amount);unsigned char bit=(unsigned char)(info->config->flags>>1);if(!(bit&1)){void* target=object?object->MagicTarget_GetTargetAsActor():0;if(progress>0.0f || kind==4){amount*=speed;ShieldEffect_ModifyAdditionalActorValue(target,amount);}}}
 }
 }   // namespace f3m_006ba6a0
 
@@ -7185,7 +7191,7 @@ struct ActorTable6a57 {
     Result6a57* (__thiscall* result)(Actor6a57*);
 };
 struct Actor6a57 { ActorTable6a57* table; };
-struct Caster6a57 { Actor6a57* FUN_006b6c70(); };
+struct Caster6a57 { Actor6a57* MagicTarget_GetTargetAsActor(); };
 struct Owner6a57 {
     int unk00;
     int unk04;
@@ -7197,14 +7203,14 @@ struct Owner6a57 {
     int unk1c;
     int unk20;
     Caster6a57* caster;
-    void FUN_006bce80();
-    void FUN_006a57b0();
+    void ValueModifierEffect_Finish();
+    void CalmEffect_Finish();
 };
 // pdb: CalmEffect::Finish | CalmEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner6a57::FUN_006a57b0() {
-    FUN_006bce80();
+void Owner6a57::CalmEffect_Finish() {
+    ValueModifierEffect_Finish();
     if(caster) {
-        Actor6a57* actor=caster->FUN_006b6c70();
+        Actor6a57* actor=caster->MagicTarget_GetTargetAsActor();
         if(actor && actor->table->result(actor)) actor->table->result(actor)->FUN_00c24b70();
     }
 }
@@ -7228,18 +7234,18 @@ unsigned int __cdecl FUN_006be970(){
 // @f3 0x006b8820
 namespace f3m_006b8820 {
 namespace notify882 {
-extern void* DAT_0107a104; void __cdecl FUN_006b8760();
-struct Owner { void FUN_006a1e60(void*); void FUN_006b8820(void*); };
+extern void* DAT_0107a104; void __cdecl NightEyeEffect_ApplyVisualEffect();
+struct Owner { void ActiveEffect_InitLoadGame(void*); void NightEyeEffect_InitLoadGame(void*); };
 // pdb: NightEyeEffect::InitLoadGame | NightEyeEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner::FUN_006b8820(void* actor) { FUN_006a1e60(actor); if(actor==DAT_0107a104) FUN_006b8760(); }
+void Owner::NightEyeEffect_InitLoadGame(void* actor) { ActiveEffect_InitLoadGame(actor); if(actor==DAT_0107a104) NightEyeEffect_ApplyVisualEffect(); }
 }
 }   // namespace f3m_006b8820
 
 // @f3 0x006a7ab0
 namespace f3m_006a7ab0 {
 namespace SmallClone {
-struct Owner;struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern int DAT_00e0a63c;
+struct Owner;struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern int DAT_00e0a63c;
 struct Product {int* table;
  int unk04;
  int unk08;
@@ -7258,7 +7264,7 @@ struct Product {int* table;
  int unk3C;
  int unk40;
  int unk44;
- void FUN_006a13f0(int,int,int);Product(int a,int b,int c){FUN_006a13f0(a,b,c);table=&DAT_00e0a63c;}static void* operator new(unsigned n) throw(){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+ void FUN_006a13f0(int,int,int);Product(int a,int b,int c){FUN_006a13f0(a,b,c);table=&DAT_00e0a63c;}static void* operator new(unsigned n) throw(){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct Table {
  int unk00;
  int unk04;
@@ -7285,13 +7291,14 @@ struct Owner {Table* table;int unk04;int second;int third;
  int unk1C;
  int unk20;
  int unk24;
- int first;Product* FUN_006a7ab0();};
+ int first;Product* DispelEffect_Copy();};
 // pdb: DispelEffect::Copy | DispelEffect.obj | fnv360_0721_retail, vtable, medium
-Product* Owner::FUN_006a7ab0(){Product* p=new Product(first,second,third);table->notify(this,p);return p;}
+Product* Owner::DispelEffect_Copy(){Product* p=new Product(first,second,third);table->notify(this,p);return p;}
 }
 }   // namespace f3m_006a7ab0
 
 // @f3 0x006ba450
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Update6ba4 {
 struct Manager {
     int unk00;
@@ -7352,11 +7359,11 @@ struct Owner {
     int unk48;
     int data;
     void ActiveEffect_LoadGame(int);
-    void FUN_006ba450(int);
+    void ShieldEffect_LoadGame(int);
 };
 // pdb: ShieldEffect::LoadGame | ShieldEffect.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: DisguiseEffect::LoadGame)
 // pdb params: apActor
-void Owner::FUN_006ba450(int arg) {
+void Owner::ShieldEffect_LoadGame(int arg) {
     ActiveEffect_LoadGame(arg);
     if(DAT_01079ca4->version>=110) DAT_01079ca4->FUN_006db490(&data,4);
 }
@@ -7367,8 +7374,8 @@ namespace f3m_006b0580 {
 namespace SmallUniquePair {
 struct Item;struct Table {int unk00;int (__thiscall *key)(Item*);};struct Item {Table* table;};
 struct Info {int unk00;int unk04;int id;int value;};
-struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;
-struct Node {int key;int value;Node* next;Node(int a,int b,Node* n):key(a),value(b),next(n){} static void* operator new(unsigned n) throw(){return DAT_01090a78.FUN_0086b930(n);}};
+struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;
+struct Node {int key;int value;Node* next;Node(int a,int b,Node* n):key(a),value(b),next(n){} static void* operator new(unsigned n) throw(){return DAT_01090a78.MemoryManager_Allocate(n);}};
 struct Owner {
  int unk00;
  int unk04;
@@ -7418,10 +7425,10 @@ struct Owner {
  int unkB4;
  int unkB8;
  int unkBC;
- Node* head;bool FUN_006b0580(Item*,Info*);};
+ Node* head;bool MagicFogProjectile_CheckAddTarget(Item*,Info*);};
 // pdb: MagicFogProjectile::CheckAddTarget | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpellTarget, apEffect
-bool Owner::FUN_006b0580(Item* item,Info* info) {if(!item || !info)return false;if(info->id!=id)return true;int key=item->table->key(item);int value=info->value;for(Node* node=head;node;node=node->next)if(node->key==key && node->value==value)return false;head=new Node(key,value,head);return true;}
+bool Owner::MagicFogProjectile_CheckAddTarget(Item* item,Info* info) {if(!item || !info)return false;if(info->id!=id)return true;int key=item->table->key(item);int value=info->value;for(Node* node=head;node;node=node->next)if(node->key==key && node->value==value)return false;head=new Node(key,value,head);return true;}
 }
 }   // namespace f3m_006b0580
 
@@ -7741,27 +7748,28 @@ struct Owner {int* table;
  int unk4D4;
  int unk4D8;
  int unk4DC;
- int value;void FUN_008f1290(int);Owner* FUN_006a3070(int,int);};
+ int value;void FUN_008f1290(int);Owner* bhkCharacterListenerSpell_Constructor(int,int);};
 // pdb: bhkCharacterListenerSpell::bhkCharacterListenerSpell | bhkCharacterListenerSpell.obj | fnv360_0822_retail, uvref, medium
 // pdb params: arInfo, apProjectile
-Owner* Owner::FUN_006a3070(int first,int second){FUN_008f1290(first);table=&DAT_00e09e54;table260=&DAT_00e09e44;table290=&DAT_00e09e28;value=second;return this;}
+Owner* Owner::bhkCharacterListenerSpell_Constructor(int first,int second){FUN_008f1290(first);table=&DAT_00e09e54;table260=&DAT_00e09e44;table290=&DAT_00e09e28;value=second;return this;}
 }
 }   // namespace f3m_006a3070
 
 // @f3 0x006a2e00
 namespace f3m_006a2e00 {
-struct State2e00 { int unk00; int unk04; int unk08; int unk0c; unsigned char unk10; unsigned char unk11; unsigned char unk12; bool active; void FUN_006a27e0(float); void FUN_006a2e00(bool); };
+struct State2e00 { int unk00; int unk04; int unk08; int unk0c; unsigned char unk10; unsigned char unk11; unsigned char unk12; bool active; void ActiveEffect_UpdateEffect(float); void FUN_006a2e00(bool); };
 // pdb: ActiveEffect::Dispel | ActiveEffect.obj | fnv360_0822_retail, call_seq, low
 // pdb params: abNow
-void State2e00::FUN_006a2e00(bool reset) { active=true; if(reset) FUN_006a27e0(0.0f); }
+void State2e00::FUN_006a2e00(bool reset) { active=true; if(reset) ActiveEffect_UpdateEffect(0.0f); }
 }   // namespace f3m_006a2e00
 
 // @f3 0x006bc830
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006bc830 {
-struct Actorc830; struct Tablec830 {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;void* unk100;void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0;void* unk1f4;void* unk1f8;void* unk1fc;void* unk200;void* unk204;void* unk208;void* unk20c;void* unk210;void* unk214;void* unk218;void* unk21c;void* unk220;void* unk224;void* unk228; bool (__thiscall* blocked)(Actorc830*,int); }; struct Actorc830 { Tablec830* table; }; struct Handlec830 { Actorc830* FUN_006b6c70(); };
+struct Actorc830; struct Tablec830 {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;void* unk100;void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0;void* unk1f4;void* unk1f8;void* unk1fc;void* unk200;void* unk204;void* unk208;void* unk20c;void* unk210;void* unk214;void* unk218;void* unk21c;void* unk220;void* unk224;void* unk228; bool (__thiscall* blocked)(Actorc830*,int); }; struct Actorc830 { Tablec830* table; }; struct Handlec830 { Actorc830* MagicTarget_GetTargetAsActor(); };
 // pdb: ValueModifierEffect::CheckTarget | ValueModifierEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apTarget
-int __stdcall FUN_006bc830(Handlec830* handle) { if(handle) { Actorc830* actor=handle->FUN_006b6c70(); if(actor && !actor->table->blocked(actor,0)) return 1; } return 0; }
+int __stdcall ValueModifierEffect_CheckTarget(Handlec830* handle) { if(handle) { Actorc830* actor=handle->MagicTarget_GetTargetAsActor(); if(actor && !actor->table->blocked(actor,0)) return 1; } return 0; }
 }   // namespace f3m_006bc830
 
 // @f3 0x006a21c0
@@ -7788,9 +7796,9 @@ void __cdecl FUN_006a21c0(Node* list,Owner* owner) {
 
 // @f3 0x006a7930
 namespace f3m_006a7930 {
-namespace Create7930 { struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; extern int DAT_00e0a59c; struct Created { void* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; void FUN_006a13f0(int,int,int); Created(int a,int b,int c) { FUN_006a13f0(a,b,c); table=&DAT_00e0a59c; } static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); } static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } }; struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28; void FUN_006a1080(Created*); Created* FUN_006a7930(); };
+namespace Create7930 { struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; extern int DAT_00e0a59c; struct Created { void* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; void FUN_006a13f0(int,int,int); Created(int a,int b,int c) { FUN_006a13f0(a,b,c); table=&DAT_00e0a59c; } static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); } static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } }; struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28; void ActiveEffect_CopyData(Created*); Created* DisintegrateWeaponEffect_Copy(); };
 // pdb: DisintegrateWeaponEffect::Copy | DisintegrateWeaponEffect.obj | fnv360_0721_retail, vtable, medium
-Created* Owner::FUN_006a7930() { Created* result=new Created(unk28,unk08,unk0c); FUN_006a1080(result); return result; } }
+Created* Owner::DisintegrateWeaponEffect_Copy() { Created* result=new Created(unk28,unk08,unk0c); ActiveEffect_CopyData(result); return result; } }
 }   // namespace f3m_006a7930
 
 // @f3 0x006b8530
@@ -7842,13 +7850,13 @@ void N6B8530::Owner::FUN_006b8530(unsigned type,void* context){for(Node* node=He
 
 // @f3 0x006b9e30
 namespace Factory6b9e {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct Object {Object* FUN_006b9db0(void*,void*,void*);};
 struct Allocation {
     void* ptr;
     Allocation(void* p):ptr(p){}
-    ~Allocation(){if(ptr)DAT_01090a78.FUN_0086ba60(ptr);}
+    ~Allocation(){if(ptr)DAT_01090a78.MemoryManager_Deallocate(ptr);}
 };
 struct Dispatch {
     int unk00;
@@ -7879,11 +7887,11 @@ struct Owner {
     int unk20;
     int unk24;
     void* first;
-    Object* FUN_006b9e30();
+    Object* ScriptEffect_Copy();
 };
 // pdb: ScriptEffect::Copy | ScriptEffect.obj | fnv360_0721_retail, vtable, medium
-Object* Owner::FUN_006b9e30() {
-    Object* memory=(Object*)DAT_01090a78.FUN_0086b930(0x50);
+Object* Owner::ScriptEffect_Copy() {
+    Object* memory=(Object*)DAT_01090a78.MemoryManager_Allocate(0x50);
     Object* result;
     {
         Allocation allocation(memory);
@@ -7930,33 +7938,33 @@ struct Dispatch {
 };
 struct Owner {
     Dispatch* table;
-    void FUN_006aee30(float,int,int,float,int);
-    void FUN_006afe20(Input*,int);
+    void MagicCaster_FindTargets(float,int,int,float,int);
+    void MagicCaster_CastRadiation(Input*,int);
 };
 // pdb: MagicCaster::CastRadiation | MagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, abLoadCast
-void Owner::FUN_006afe20(Input* input,int arg) {
+void Owner::MagicCaster_CastRadiation(Input* input,int arg) {
     table->bind(this,input ? &input->member : 0);
-    FUN_006aee30(0.0f,0,arg,1.0f,0);
+    MagicCaster_FindTargets(0.0f,0,arg,1.0f,0);
 }
 }
 }   // namespace f3m_006afe20
 
 // @f3 0x006bbd90
 namespace f3m_006bbd90 {
-struct Object6bbd { Object6bbd* FUN_006bb7e0(int,int,int); };
-struct Heap6bbd { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Object6bbd { Object6bbd* TelekinesisEffect_Constructor(int,int,int); };
+struct Heap6bbd { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 namespace G6bbd { extern Heap6bbd DAT_01090a78; }
 struct Allocation6bbd {
     Object6bbd* object;
-    ~Allocation6bbd() { if(object) G6bbd::DAT_01090a78.FUN_0086ba60(object); }
+    ~Allocation6bbd() { if(object) G6bbd::DAT_01090a78.MemoryManager_Deallocate(object); }
 };
 // pdb: TelekinesisEffect::Instantiate | TelekinesisEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-Object6bbd* FUN_006bbd90(int first,int second,int third)
+Object6bbd* TelekinesisEffect_Instantiate(int first,int second,int third)
 {
-    Allocation6bbd pending={(Object6bbd*)G6bbd::DAT_01090a78.FUN_0086b930(0x60)};
-    Object6bbd* result=pending.object ? pending.object->FUN_006bb7e0(first,second,third) : 0;
+    Allocation6bbd pending={(Object6bbd*)G6bbd::DAT_01090a78.MemoryManager_Allocate(0x60)};
+    Object6bbd* result=pending.object ? pending.object->TelekinesisEffect_Constructor(first,second,third) : 0;
     pending.object=0;
     return result;
 }
@@ -8071,30 +8079,31 @@ void*(__thiscall* query)(Form*);
 };struct Form {Table* table;__forceinline bool Check(){return table->check(this);}__forceinline void* Query(){return table->query(this);}};Form* TESForm_GetFormByNumericID(unsigned);}
 // pdb: MagicCaster::GetMagicCasterByNumericID | MagicCaster.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiFormID
-void* FUN_006ad8b0(unsigned id){N6AD8B0::Form* form=N6AD8B0::TESForm_GetFormByNumericID(id);if(form&&form->Check())return form->Query();return 0;}
+void* MagicCaster_GetMagicCasterByNumericID(unsigned id){N6AD8B0::Form* form=N6AD8B0::TESForm_GetFormByNumericID(id);if(form&&form->Check())return form->Query();return 0;}
 
 }   // namespace f3m_006ad8b0
 
 // @f3 0x006bd1e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006bd1e0 {
 namespace refreshd1 {
 struct Owner; struct Actor;
 struct ActorTable { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; bool (__thiscall *valid)(Actor*); int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; void (__thiscall *modify)(Actor*,int,float,void*); int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; void (__thiscall *direct)(Actor*,int,float); };
 struct Actor { ActorTable* table; };
-struct First { Actor* FUN_006b6c70(); }; struct Second { void* FUN_006ad230(); };
+struct First { Actor* MagicTarget_GetTargetAsActor(); }; struct Second { void* FUN_006ad230(); };
 struct Mode { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; unsigned char value; }; extern Mode* DAT_01079ca4;
 struct Data { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; unsigned int flags; bool Enabled(){return (flags>>1)&1;} };
 struct Config { int unk000; int unk004; int unk008; int unk00C; int unk010; Data* data; };
 struct OwnerTable { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int (__thiscall *id)(Owner*); };
-struct Owner { OwnerTable* table; int unk04; int unk08; Config* config; int unk10; int unk14; unsigned int flags; float amount; int unk20; First* first; Second* second; bool Enabled(){return (flags>>8)&1;} void FUN_006a1f00(void*); void FUN_006bd1e0(void*); };
+struct Owner { OwnerTable* table; int unk04; int unk08; Config* config; int unk10; int unk14; unsigned int flags; float amount; int unk20; First* first; Second* second; bool Enabled(){return (flags>>8)&1;} void ActiveEffect_FinishInitLoadGame(void*); void ValueModifierEffect_FinishInitLoadGame(void*); };
 // pdb: ValueModifierEffect::FinishInitLoadGame | ValueModifierEffect.obj | fnv360_0721_retail, vtable, low, conflict (skyrim: ValueModifierEffect::CheckAdjustNoNegativeMagnitude)
 // pdb params: apActor
-void Owner::FUN_006bd1e0(void* argument) {
- FUN_006a1f00(argument);
+void Owner::ValueModifierEffect_FinishInitLoadGame(void* argument) {
+ ActiveEffect_FinishInitLoadGame(argument);
  if(DAT_01079ca4->value>=0x5f && DAT_01079ca4->value<0x62) {
  First* current=first;
  if(current) {
- Actor* actor=current->FUN_006b6c70();
+ Actor* actor=current->MagicTarget_GetTargetAsActor();
  if(actor && actor->table->valid(actor) && Enabled() && config->data->Enabled()) {
  Second* other=second; void* source=other ? other->FUN_006ad230() : 0;
  float value=amount;
@@ -9207,8 +9216,8 @@ struct FUN_006a03d0 {
     unsigned int unk1118;
     unsigned int unk111c;
     FUN_006a03d0();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 extern FUN_006a03d0* DAT_01077ae0;
 // pdb: DebugTextManager::Initialize | DebugTextManager.obj | fnv360_0822_retail, call_seq, low
@@ -9220,24 +9229,24 @@ void __cdecl FUN_006a0440() {
 namespace f3m_006ba160 {
 struct Peer6ba160 {
     void FUN_006e1830(unsigned char*, int, int);
-    void FUN_00518520(Peer6ba160*);
+    void ScriptLocals_SaveGame_2(Peer6ba160*);
 };
 struct Target6ba160 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48;
     Peer6ba160* field4c;
-    void FUN_006a2240(Peer6ba160*);
+    void ActiveEffect_SaveGame_2(Peer6ba160*);
     void FUN_006ba160(Peer6ba160*);
 };
 // pdb: ScriptEffect::SaveGame | ScriptEffect.obj | fnv360_0721_retail, vtable, low, conflict (skyrim: DisguiseEffect::EvaluateActiveStatus)
 // pdb params: apSaveGameBuffer
 void Target6ba160::FUN_006ba160(Peer6ba160* arg) {
-    FUN_006a2240(arg);
+    ActiveEffect_SaveGame_2(arg);
     unsigned char active = field4c != 0;
     arg->FUN_006e1830(&active, 1, 0);
     if (active)
-        field4c->FUN_00518520(arg);
+        field4c->ScriptLocals_SaveGame_2(arg);
 }
 Target6ba160* volatile g_obj;
 Peer6ba160* volatile g_peer;
@@ -9516,11 +9525,11 @@ struct Owner {
  unsigned int unk41c;
  unsigned int unk420;
  Child* child;
- void FUN_006a8fd0(int);
+ void bhkCharacterController_SetCollisionFilter(int);
 };
 // pdb: bhkCharacterController::SetCollisionFilter | MagicBallProjectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiFilter
-void Owner::FUN_006a8fd0(int value){Child* current=child;if(current){Inner* inner=current->inner;if(inner){Sub* sub=inner->Get();if(sub)sub->value=value;}current->methods[0x30](current);}}
+void Owner::bhkCharacterController_SetCollisionFilter(int value){Child* current=child;if(current){Inner* inner=current->inner;if(inner){Sub* sub=inner->Get();if(sub)sub->value=value;}current->methods[0x30](current);}}
 }
 }   // namespace f3m_006a8fd0
 
@@ -9531,29 +9540,30 @@ struct ValueModifierEffect {
  int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;
  ValueModifierEffect(void*,void*,void*);
 };
-namespace AllocA {struct EffectHeapA {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};
+namespace AllocA {struct EffectHeapA {void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};
 extern EffectHeapA DAT_01090a78;}
 struct NightEyeEffect:ValueModifierEffect {
  NightEyeEffect(void* a,void* b,void* c):ValueModifierEffect(a,b,c){}
- static void* operator new(unsigned int size){return AllocA::DAT_01090a78.FUN_0086b930(size);}
- static void operator delete(void* p){AllocA::DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(unsigned int size){return AllocA::DAT_01090a78.MemoryManager_Allocate(size);}
+ static void operator delete(void* p){AllocA::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 // pdb: NightEyeEffect::Copy | NightEyeEffect.obj | fnv360_0822_retail, objrun_open, low
 NightEyeEffect* __cdecl FUN_006b86f0(void* a,void* b,void* c){return new NightEyeEffect(a,b,c);}
 }   // namespace f3m_006b86f0
 
 // @f3 0x006a74f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a74f0 {
-namespace Cleanup74f0 { struct Ref; struct Table { void* unk00; void* (__thiscall* actor)(Ref*); }; struct Ref { Table* table; }; extern void* DAT_0107a104; extern bool DAT_010781b0; struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20; Ref* ref; void FUN_006bcc80(); void FUN_006a74f0(); };
+namespace Cleanup74f0 { struct Ref; struct Table { void* unk00; void* (__thiscall* actor)(Ref*); }; struct Ref { Table* table; }; extern void* DAT_0107a104; extern bool DAT_010781b0; struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20; Ref* ref; void FUN_006bcc80(); void DetectLifeEffect_Start(); };
 // pdb: DetectLifeEffect::Start | DetectLifeEffect.obj | fnv360_0721_retail, vtable, low
-void Owner::FUN_006a74f0() { FUN_006bcc80(); if(ref->table->actor(ref)==DAT_0107a104) DAT_010781b0=false; } }
+void Owner::DetectLifeEffect_Start() { FUN_006bcc80(); if(ref->table->actor(ref)==DAT_0107a104) DAT_010781b0=false; } }
 }   // namespace f3m_006a74f0
 
 // @f3 0x006b6ed0
 namespace f3m_006b6ed0 {
-namespace Sum6ed0 { struct Entry { int unk00; int unk04; int unk08; void* key; int unk10; int unk14; int unk18; float value; }; struct Node { Entry* value; Node* next; bool Empty() { return !next && !value; } Entry*& Item() { return value; } }; struct Sub { void* FUN_00403640(); }; struct Input { int unk00; int unk04; int unk08; Sub sub; }; struct Owner; struct Table { void* unk00; void* unk04; Node* (__thiscall* list)(Owner*); }; struct Owner { Table* table; bool MagicTarget_IsSpellTarget(Input*,int); float MagicTarget_GetUsageMonitorEffectMagnitude(Input*); };
+namespace Sum6ed0 { struct Entry { int unk00; int unk04; int unk08; void* key; int unk10; int unk14; int unk18; float value; }; struct Node { Entry* value; Node* next; bool Empty() { return !next && !value; } Entry*& Item() { return value; } }; struct Sub { void* EffectItemList_GetUsageMonitorEffect(); }; struct Input { int unk00; int unk04; int unk08; Sub sub; }; struct Owner; struct Table { void* unk00; void* unk04; Node* (__thiscall* list)(Owner*); }; struct Owner { Table* table; bool MagicTarget_IsSpellTarget(Input*,int); float MagicTarget_GetUsageMonitorEffectMagnitude(Input*); };
 // pdb: MagicTarget::GetUsageMonitorEffectMagnitude | MagicTarget.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(caller), high
-float Owner::MagicTarget_GetUsageMonitorEffectMagnitude(Input* input) { float result=0.0f; if(input) { void* key=input->sub.FUN_00403640(); if(key && MagicTarget_IsSpellTarget(input,1)) { for(Node* node=table->list(this);node;node=node->next) { if(node->Empty()) break; Entry* entry=node->Item(); if(entry && entry->key==key) result+=entry->value; } } } return result; } }
+float Owner::MagicTarget_GetUsageMonitorEffectMagnitude(Input* input) { float result=0.0f; if(input) { void* key=input->sub.EffectItemList_GetUsageMonitorEffect(); if(key && MagicTarget_IsSpellTarget(input,1)) { for(Node* node=table->list(this);node;node=node->next) { if(node->Empty()) break; Entry* entry=node->Item(); if(entry && entry->key==key) result+=entry->value; } } } return result; } }
 }   // namespace f3m_006b6ed0
 
 // @f3 0x006afdd0
@@ -9586,15 +9596,15 @@ virtual void v34();
 virtual void v38();
 virtual void v3c();
 virtual void Select(MagicItem603*);
-void FUN_006aee30(float,void*,bool,float,bool);
-void FUN_006afdd0(Spell603*,bool);
+void MagicCaster_FindTargets(float,void*,bool,float,bool);
+void MagicCaster_CastAddiction(Spell603*,bool);
 };
 // pdb: MagicCaster::CastAddiction | MagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, abLoadCast
-void Caster603::FUN_006afdd0(Spell603* spell,bool immediate) {
+void Caster603::MagicCaster_CastAddiction(Spell603* spell,bool immediate) {
     if(spell->item.GetSpellType()==10) {
         Select(&spell->item);
-        FUN_006aee30(0.0f,0,immediate,1.0f,false);
+        MagicCaster_FindTargets(0.0f,0,immediate,1.0f,false);
     }
 }
 }   // namespace f3m_006afdd0
@@ -9603,14 +9613,14 @@ void Caster603::FUN_006afdd0(Spell603* spell,bool immediate) {
 extern void* DAT_00e0c00c[];
 namespace f3m_006b9090 {
 namespace clone909 {
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
 struct FUN_006bc930 { void** table; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; FUN_006bc930(void*,void*,void*); };
-struct Paralysis : FUN_006bc930 { Paralysis(void* a,void* b,void* c):FUN_006bc930(a,b,c){table=DAT_00e0c00c;} static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);} };
+struct Paralysis : FUN_006bc930 { Paralysis(void* a,void* b,void* c):FUN_006bc930(a,b,c){table=DAT_00e0c00c;} static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);} };
 struct Owner;
 struct Table { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; void (__thiscall *attach)(Owner*,Paralysis*); };
-struct Owner { Table* table; int unk04; void* unk08; void* unk0C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; void* unk28; Paralysis* FUN_006b9090(); };
+struct Owner { Table* table; int unk04; void* unk08; void* unk0C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; void* unk28; Paralysis* ParalysisEffect_Copy(); };
 // pdb: ParalysisEffect::Copy | ParalysisEffect.obj | fnv360_0822_retail, objrun, medium
-Paralysis* Owner::FUN_006b9090() { Paralysis* result=new Paralysis(unk28,unk08,unk0C); table->attach(this,result); return result; }
+Paralysis* Owner::ParalysisEffect_Copy() { Paralysis* result=new Paralysis(unk28,unk08,unk0C); table->attach(this,result); return result; }
 }
 }   // namespace f3m_006b9090
 
@@ -9661,7 +9671,7 @@ struct Actor {
  unsigned int unk98;
  Values values;
 };
-struct Source {Actor* FUN_006b6c70();};
+struct Source {Actor* MagicTarget_GetTargetAsActor();};
 struct Owner {
  unsigned int unk00;
  unsigned int unk04;
@@ -9682,16 +9692,16 @@ struct Owner {
  unsigned int unk40;
  unsigned int unk44;
  int valueId;
- void FUN_006bce80();void FUN_006a6bb0();
+ void ValueModifierEffect_Finish();void DarknessEffect_Finish();
 };
-void __cdecl FUN_00adbf10(void*,float);
+void __cdecl BSShaderManager_RecursiveSetForcedDarkness(void*,float);
 // pdb: DarknessEffect::Finish | DarknessEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006a6bb0(){
- FUN_006bce80();
- if(source){Actor* actor=source->FUN_006b6c70();if(actor&&actor->methods[0x74](actor)){
+void Owner::DarknessEffect_Finish(){
+ ValueModifierEffect_Finish();
+ if(source){Actor* actor=source->MagicTarget_GetTargetAsActor();if(actor&&actor->methods[0x74](actor)){
   float value=(float)(1.0-actor->values.methods[3](&actor->values,valueId)/100.0);
   if(value<0.0f)value=0.0f;else if(value>1.0f)value=1.0f;
-  FUN_00adbf10(actor->methods[0x74](actor),value);
+  BSShaderManager_RecursiveSetForcedDarkness(actor->methods[0x74](actor),value);
  }}
 }
 }
@@ -9701,14 +9711,14 @@ void Owner::FUN_006a6bb0(){
 extern void* DAT_00e0a414[];
 namespace f3m_006a6ea0 {
 namespace clone6ea {
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
 struct FUN_006a13f0 { void** table; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; FUN_006a13f0(void*,void*,void*); };
-struct Demoralize : FUN_006a13f0 { unsigned char flag; Demoralize(void* a,void* b,void* c):FUN_006a13f0(a,b,c){table=DAT_00e0a414;flag=0;} static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);} };
+struct Demoralize : FUN_006a13f0 { unsigned char flag; Demoralize(void* a,void* b,void* c):FUN_006a13f0(a,b,c){table=DAT_00e0a414;flag=0;} static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);} };
 struct Owner;
 struct Table { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; void (__thiscall *attach)(Owner*,Demoralize*); };
-struct Owner { Table* table; int unk04; void* unk08; void* unk0C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; void* unk28; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; unsigned char flag; Demoralize* FUN_006a6ea0(); };
+struct Owner { Table* table; int unk04; void* unk08; void* unk0C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; void* unk28; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; unsigned char flag; Demoralize* DemoralizeEffect_Copy(); };
 // pdb: DemoralizeEffect::Copy | DemoralizeEffect.obj | fnv360_0721_retail, vtable, medium
-Demoralize* Owner::FUN_006a6ea0() { Demoralize* result=new Demoralize(unk28,unk08,unk0C); result->flag=flag; table->attach(this,result); return result; }
+Demoralize* Owner::DemoralizeEffect_Copy() { Demoralize* result=new Demoralize(unk28,unk08,unk0C); result->flag=flag; table->attach(this,result); return result; }
 }
 }   // namespace f3m_006a6ea0
 
@@ -9717,15 +9727,15 @@ extern char DAT_00f46078[],DAT_00f47aa8[];
 namespace f3m_006b1c00 {
 namespace ResolveReferenceA {
 void* __cdecl TESForm_GetFormByNumericID(unsigned int);
-void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 union Reference {unsigned int savedId;void* resolved;};
-struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;Reference reference;void FUN_0078c030(void*);void* FUN_006b1c00(void*);};
+struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;Reference reference;void FUN_0078c030(void*);void* MagicHitEffect_InitLoadGame_2(void*);};
 // pdb: MagicHitEffect::InitLoadGame | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void* Owner::FUN_006b1c00(void* file){
+void* Owner::MagicHitEffect_InitLoadGame_2(void* file){
  FUN_0078c030(file);
  void* result;
- if(reference.savedId)result=FUN_00c0050a(TESForm_GetFormByNumericID(reference.savedId),0,DAT_00f46078,DAT_00f47aa8,0);
+ if(reference.savedId)result=__RTDynamicCast_2(TESForm_GetFormByNumericID(reference.savedId),0,DAT_00f46078,DAT_00f47aa8,0);
  else result=0;
  reference.resolved=result;
  return result;
@@ -9736,7 +9746,7 @@ void* Owner::FUN_006b1c00(void* file){
 // @f3 0x006a5880
 #include <new>
 namespace Factory6a58 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 extern int DAT_00e0a06c;
 struct Object {
@@ -9761,8 +9771,8 @@ struct Object {
     int unk48;
     void FUN_006bc930(void*,void*,void*);
     Object(void*a,void*b,void*c){FUN_006bc930(a,b,c);table=&DAT_00e0a06c;}
-    static void* operator new(size_t n){return DAT_01090a78.FUN_0086b930(n);}
-    static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+    static void* operator new(size_t n){return DAT_01090a78.MemoryManager_Allocate(n);}
+    static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 // pdb: CalmEffect::Copy | CalmEffect.obj | fnv360_0822_retail, objrun_open, low
 Object* __cdecl FUN_006a5880(void* a,void* b,void* c) {return new Object(a,b,c);}
@@ -9855,14 +9865,14 @@ struct Owner6a8d {
     int unkb0;
     int unkb4;
     Object6a8d* object;
-    void FUN_006b3a30(void*);
+    void MagicProjectile_SaveGame(void*);
     void FUN_00454330(const void*,unsigned int);
-    void FUN_006a8de0(void*);
+    void MagicBallProjectile_SaveGame(void*);
 };
 // pdb: MagicBallProjectile::SaveGame | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void Owner6a8d::FUN_006a8de0(void* argument) {
-    FUN_006b3a30(argument);
+void Owner6a8d::MagicBallProjectile_SaveGame(void* argument) {
+    MagicProjectile_SaveGame(argument);
     FUN_00454330(&unka0,4);
     FUN_00454330(&unk80,4);
     if(G6a8d::DAT_01079ca4->version<100) FUN_00454330(&unk84,4);
@@ -9931,11 +9941,11 @@ struct Owner {
  unsigned int unk40;
  unsigned int unk44;
  unsigned int value;
- void ActiveEffect_SaveGame(void*);void FUN_006bb300(void*);
+ void ActiveEffect_SaveGame(void*);void SunDamageEffect_SaveGame(void*);
 };
 // pdb: SunDamageEffect::SaveGame | SunDamageEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void Owner::FUN_006bb300(void* file){ActiveEffect_SaveGame(file);if(DAT_01079ca4->version>=0x71)DAT_01079ca4->FUN_006db460(&value,4);}
+void Owner::SunDamageEffect_SaveGame(void* file){ActiveEffect_SaveGame(file);if(DAT_01079ca4->version>=0x71)DAT_01079ca4->FUN_006db460(&value,4);}
 }
 
 // @f3 0x006b33c0
@@ -10073,28 +10083,28 @@ struct DataA6b33c0 {
     int unk04, unk08, unk0c;
     void BGSSaveGameBuffer_SaveString(int, int);
     int BGSSaveGameBuffer_StartVariableSizedValue();
-    void FUN_006e16e0(int, int);
+    void BGSSaveGameBuffer_SaveVariableSizedValue_2(int, int);
 };
 struct Name6b33c0 { int unk00, unk04, unk08; const char* name; };
 struct Target6b33c0 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, value2c;
     Name6b33c0* name30;
-    void FUN_006b1b80(DataA6b33c0*);
-    void FUN_006b33c0(DataA6b33c0*);
+    void MagicHitEffect_SaveGame(DataA6b33c0*);
+    void MagicModelHitEffect_SaveGame_3(DataA6b33c0*);
 };
-extern int __cdecl FUN_00424d50(const char*, const char*);
-extern void __cdecl FUN_004eb2e0(int, DataA6b33c0*, float);
+extern int __cdecl BSFaceGenMorphData_DynamicCast(const char*, const char*);
+extern void __cdecl TESObjectREFR_SaveControllerManager_2(int, DataA6b33c0*, float);
 // pdb: MagicModelHitEffect::SaveGame | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Target6b33c0::FUN_006b33c0(DataA6b33c0* arg) {
-    FUN_006b1b80(arg);
+void Target6b33c0::MagicModelHitEffect_SaveGame_3(DataA6b33c0* arg) {
+    MagicHitEffect_SaveGame(arg);
     arg->BGSSaveGameBuffer_SaveString(value2c, 0);
     Name6b33c0* path = name30;
     int name = 0;
     if (path) {
         path = (Name6b33c0*)path->name;
-        name = FUN_00424d50(DAT_01091f04, (const char*)path);
+        name = BSFaceGenMorphData_DynamicCast(DAT_01091f04, (const char*)path);
     }
     int result = arg->BGSSaveGameBuffer_StartVariableSizedValue();
     int old = arg->unk0c;
@@ -10102,18 +10112,18 @@ void Target6b33c0::FUN_006b33c0(DataA6b33c0* arg) {
         DataB6b33c0* value = arg->get();
         if (value)
             value->v1e4();
-        FUN_004eb2e0(name, arg, DAT_00db38b8);
+        TESObjectREFR_SaveControllerManager_2(name, arg, DAT_00db38b8);
     }
-    arg->FUN_006e16e0(arg->unk0c - old, result);
+    arg->BGSSaveGameBuffer_SaveVariableSizedValue_2(arg->unk0c - old, result);
 }
 }   // namespace f3m_006b33c0
 
 // @f3 0x006b1a70
 namespace f3m_006b1a70 {
 namespace ClearFieldA {
-struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;void* value;void FUN_006b1a70();};
+struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;void* value;void MagicHitEffect_ClearTarget();};
 // pdb: MagicHitEffect::ClearTarget | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
-void Owner::FUN_006b1a70(){value=0;}
+void Owner::MagicHitEffect_ClearTarget(){value=0;}
 }
 }   // namespace f3m_006b1a70
 
@@ -10123,11 +10133,11 @@ struct Owner006a05b0
 {
     char pad[0x48];
     int value;
-    int FUN_006a05b0(int a);
+    int LowProcess_SetSecondGenericLocation(int a);
 };
 // pdb: LowProcess::SetSecondGenericLocation | HighProcess.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apLoc
-int Owner006a05b0::FUN_006a05b0(int a)
+int Owner006a05b0::LowProcess_SetSecondGenericLocation(int a)
 {
     value = a;
     return a;
@@ -10157,7 +10167,7 @@ namespace n6a5e00 {
 
 struct Heap
 {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 
 class FUN_006bc930
@@ -10226,7 +10236,7 @@ public:
     int m_24;
     int m_28;
 
-    D6a5e00* FUN_006a5e00();
+    D6a5e00* ChameleonEffect_Copy();
 };
 
 }  // namespace n6a5e00
@@ -10236,11 +10246,11 @@ using n6a5e00::Tgt6a5e00;
 
 void* n6a5e00::FUN_006bc930::operator new(unsigned int size)
 {
-    return DAT_01090a78.FUN_0086b930(size);
+    return DAT_01090a78.MemoryManager_Allocate(size);
 }
 
 // pdb: ChameleonEffect::Copy | ChameleonEffect.obj | fnv360_0721_retail, vtable, medium
-D6a5e00* Tgt6a5e00::FUN_006a5e00()
+D6a5e00* Tgt6a5e00::ChameleonEffect_Copy()
 {
     D6a5e00* dst = new D6a5e00(m_28, m_08, m_0C);
     v17(dst);
@@ -10278,11 +10288,11 @@ extern char DAT_00f46078[],DAT_00f49898[];
 namespace f3m_006a6520 {
 namespace ImageSpaceLookup {
 void* __cdecl TESForm_GetFormByNumericID(unsigned int);
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 // pdb: TESImageSpaceModifier::GetConcussion | ConcussionEffect.obj | fnv360_0822_retail, call_seq, medium
-void* __cdecl FUN_006a6520(){
+void* __cdecl TESImageSpaceModifier_GetConcussion(){
  if(!DAT_00f4ef39)return 0;
- if(!DAT_01070c04)DAT_01070c04=FUN_00c0050a(TESForm_GetFormByNumericID(0x164),0,DAT_00f46078,DAT_00f49898,0);
+ if(!DAT_01070c04)DAT_01070c04=__RTDynamicCast_2(TESForm_GetFormByNumericID(0x164),0,DAT_00f46078,DAT_00f49898,0);
  return DAT_01070c04;
 }
 }
@@ -10344,33 +10354,33 @@ struct Owner{
  int unknown3c;
  int unknown40;
  int unknown44;
- int value;void ActiveEffect_LoadGame(void*);void FUN_006bb330(void*);};}
+ int value;void ActiveEffect_LoadGame(void*);void SunDamageEffect_LoadGame(void*);};}
 // pdb: SunDamageEffect::LoadGame | SunDamageEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void N6BB330::Owner::FUN_006bb330(void* arg){ActiveEffect_LoadGame(arg);if(DAT_01079ca4->version>=0x71)FUN_006db490(&value,4);}
+void N6BB330::Owner::SunDamageEffect_LoadGame(void* arg){ActiveEffect_LoadGame(arg);if(DAT_01079ca4->version>=0x71)FUN_006db490(&value,4);}
 }   // namespace f3m_006bb330
 
 // @f3 0x006b4760
 namespace f3m_006b4760 {
 namespace SaveHitEffect {
 struct Form {int unk00,unk04,unk08;unsigned int id;};
-struct Manager {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c; unsigned char version;void FUN_006db460(const void*,unsigned int);void FUN_006defa0(const unsigned int*,unsigned int);};extern Manager* DAT_01079ca4;
+struct Manager {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c; unsigned char version;void FUN_006db460(const void*,unsigned int);void TESSaveLoadGame_SaveNumericID(const unsigned int*,unsigned int);};extern Manager* DAT_01079ca4;
 struct Effect {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24; unsigned char state;Form* form;int unk30;unsigned int value;void FUN_006b1aa0(void*,void*);void FUN_006b4760(void*,void*);};
 // pdb: MagicShaderHitEffect::SaveGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, low
 // pdb params: apEffect, apTarget
 void Effect::FUN_006b4760(void* first,void* second){
  FUN_006b1aa0(first,second);DAT_01079ca4->FUN_006db460(&value,4);
- if(DAT_01079ca4->version>=55){DAT_01079ca4->FUN_006db460(&state,1);unsigned int id=0;Form* object=form;if(object)id=object->id;DAT_01079ca4->FUN_006defa0(&id,4);}
+ if(DAT_01079ca4->version>=55){DAT_01079ca4->FUN_006db460(&state,1);unsigned int id=0;Form* object=form;if(object)id=object->id;DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id,4);}
 }
 }
 }   // namespace f3m_006b4760
 
 // @f3 0x006bb2d0
 namespace f3m_006bb2d0 {
-namespace Adjustb2d0 { struct Manager {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c; unsigned char level; }; extern Manager* DAT_01079ca4; extern unsigned short __stdcall FUN_006a1980(int);
+namespace Adjustb2d0 { struct Manager {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c; unsigned char level; }; extern Manager* DAT_01079ca4; extern unsigned short __stdcall ActiveEffect_GetSaveSize(int);
 // pdb: SunDamageEffect::GetSaveSize | SunDamageEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-unsigned __stdcall FUN_006bb2d0(int value) { unsigned result=FUN_006a1980(value); if(DAT_01079ca4->level>=113) result+=4; return result; } }
+unsigned __stdcall SunDamageEffect_GetSaveSize(int value) { unsigned result=ActiveEffect_GetSaveSize(value); if(DAT_01079ca4->level>=113) result+=4; return result; } }
 }   // namespace f3m_006bb2d0
 
 // @f3 0x006b71f0
@@ -10397,10 +10407,10 @@ struct Item {
 };
 struct Node {Item* item;Node* next;};
 struct Dispatch {int unk00;int unk04;Node* (__thiscall* head)(void*);};
-struct Owner {Dispatch* table;void FUN_006b71f0(void*,int);};
+struct Owner {Dispatch* table;void MagicTarget_Dispel_4(void*,int);};
 // pdb: MagicTarget::Dispel | MagicTarget.obj | fnv360_0822_debug, caller, medium
 // pdb params: apEnchantmentSource, abNow
-void Owner::FUN_006b71f0(void* filter,int action) {
+void Owner::MagicTarget_Dispel_4(void* filter,int action) {
     if(filter) {
         Node* node=table->head(this);
         if(node) {
@@ -10421,21 +10431,21 @@ extern int DAT_00f6b908,DAT_00f6b8b4;
 namespace f3m_006a2f50 {
 namespace copy2f5 {
 struct Effect { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; unsigned int value; };
-Effect* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-struct Owner { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; unsigned int value; void FUN_006a1080(void*); void FUN_006a2f50(void*); };
+Effect* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+struct Owner { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; unsigned int value; void ActiveEffect_CopyData(void*); void AssociatedItemEffect_CopyData(void*); };
 // pdb: AssociatedItemEffect::CopyData | AssociatedItemEffect.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apDestination
-void Owner::FUN_006a2f50(void* target) { FUN_006a1080(target); Effect* effect=FUN_00c0050a(target,0,&DAT_00f6b8b4,&DAT_00f6b908,0); if(effect) effect->value=value; }
+void Owner::AssociatedItemEffect_CopyData(void* target) { ActiveEffect_CopyData(target); Effect* effect=__RTDynamicCast_2(target,0,&DAT_00f6b8b4,&DAT_00f6b908,0); if(effect) effect->value=value; }
 }
 }   // namespace f3m_006a2f50
 
 // @f3 0x006be850
-// Proposed name (inferred, medium confidence): CBSAReader::ScalarDeletingDestructor
+// name: inferred, medium confidence: CBSAReader::ScalarDeletingDestructor
 namespace deletee85 {
 extern void* DAT_00e0c7e4[]; extern void* DAT_00e0c7a4[]; extern void* DAT_00e0c788[];
-struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
-struct Owner {void** table00;int unk04;int unk08;void** table0C;void** table10;void FUN_007f7a10();void* FUN_006be850(unsigned int);};
-void* Owner::FUN_006be850(unsigned int flags) {table00=DAT_00e0c7e4;table0C=DAT_00e0c7a4;table10=DAT_00e0c788;FUN_007f7a10();if(flags&1) DAT_01090a78.FUN_0086ba60(this);return this;}
+struct Heap {void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
+struct Owner {void** table00;int unk04;int unk08;void** table0C;void** table10;void CAsyncReader_Destructor();void* CBSAReader_ScalarDeletingDestructor(unsigned int);};
+void* Owner::CBSAReader_ScalarDeletingDestructor(unsigned int flags) {table00=DAT_00e0c7e4;table0C=DAT_00e0c7a4;table10=DAT_00e0c788;CAsyncReader_Destructor();if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 
 // @f3 0x006ba710
@@ -10470,7 +10480,7 @@ struct Config {
  int unk08;
  int unk0C;
  int unk10;
- Config* config;};struct Object {void* FUN_006b6c70();};
+ Config* config;};struct Object {void* MagicTarget_GetTargetAsActor();};
 struct Owner {
  int unk00;
  int unk04;
@@ -10479,9 +10489,9 @@ struct Owner {
  int unk10;
  int unk14;
  int unk18;
- float speed;int unk20;Object* object;void FUN_006bce80();void FUN_006ba5e0(void*,float);void FUN_006ba710();};
+ float speed;int unk20;Object* object;void ValueModifierEffect_Finish();void ShieldEffect_ModifyAdditionalActorValue(void*,float);void ShieldEffect_Finish();};
 // pdb: ShieldEffect::Finish | ShieldEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006ba710(){FUN_006bce80();unsigned char bit=(unsigned char)(info->config->flags>>1);if(bit&1){void* target=object?object->FUN_006b6c70():0;FUN_006ba5e0(target,-speed);}}
+void Owner::ShieldEffect_Finish(){ValueModifierEffect_Finish();unsigned char bit=(unsigned char)(info->config->flags>>1);if(bit&1){void* target=object?object->MagicTarget_GetTargetAsActor():0;ShieldEffect_ModifyAdditionalActorValue(target,-speed);}}
 }
 }   // namespace f3m_006ba710
 
@@ -10489,10 +10499,10 @@ void Owner::FUN_006ba710(){FUN_006bce80();unsigned char bit=(unsigned char)(info
 namespace f3m_006b25f0 {
 namespace SerializedStringSize {
 extern "C" unsigned int __cdecl strlen(const char*);
-struct Owner {void** methods;int unk04,unk08,unk0c,unk10,unk14,unk18;void* context;int unk20,unk24,unk28;const char* text;unsigned short FUN_006b25f0();};
+struct Owner {void** methods;int unk04,unk08,unk0c,unk10,unk14,unk18;void* context;int unk20,unk24,unk28;const char* text;unsigned short MagicModelHitEffect_GetSaveSize();};
 typedef unsigned short (__thiscall *BaseSize)(Owner*,int,void*);
 // pdb: MagicModelHitEffect::GetSaveSize | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
-unsigned short Owner::FUN_006b25f0(){unsigned int length=strlen(text);unsigned short result=((BaseSize)methods[51])(this,0,context);result+=(unsigned short)length;result+=5;return result;}
+unsigned short Owner::MagicModelHitEffect_GetSaveSize(){unsigned int length=strlen(text);unsigned short result=((BaseSize)methods[51])(this,0,context);result+=(unsigned short)length;result+=5;return result;}
 }
 }   // namespace f3m_006b25f0
 
@@ -10501,9 +10511,9 @@ namespace f3m_006bb360 {
 namespace QueryPlayerEffect {
 struct Value {};
 struct Player {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88; Value value;};extern Player* DAT_0107a104;
-struct Owner {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;Value* target;float FUN_006bb140();bool FUN_006bb360();};
+struct Owner {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;Value* target;float SunDamageEffect_GetDamageAmount();bool SunDamageEffect_IsCausingDamage();};
 // pdb: SunDamageEffect::IsCausingDamage | SunDamageEffect.obj | fnv360_0721_retail, vtable, medium
-bool Owner::FUN_006bb360(){Value* playerValue=DAT_0107a104?&DAT_0107a104->value:0;if(target==playerValue&&FUN_006bb140()>0.01f)return true;return false;}
+bool Owner::SunDamageEffect_IsCausingDamage(){Value* playerValue=DAT_0107a104?&DAT_0107a104->value:0;if(target==playerValue&&SunDamageEffect_GetDamageAmount()>0.01f)return true;return false;}
 }
 }   // namespace f3m_006bb360
 
@@ -10517,21 +10527,21 @@ typedef void (__thiscall *ApplyMagnitude)(Actor*,void*,float);
 typedef void (__thiscall *AdjustState)(Actor*,int,int,int);
 // pdb: CommandEffect::CleanupCommandedActor | CommandEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTarget, apCaster, abClearCommandingActor
-void __cdecl FUN_006a6210(Actor* actor,void* context,bool reset){Object* object=actor->object;if(object&&reset)((ResetObject)object->methods[328])(object,0);((ApplyMagnitude)actor->methods[276])(actor,context,-100.0f);((AdjustState)actor->methods[231])(actor,1,-100,0);}
+void __cdecl CommandEffect_CleanupCommandedActor(Actor* actor,void* context,bool reset){Object* object=actor->object;if(object&&reset)((ResetObject)object->methods[328])(object,0);((ApplyMagnitude)actor->methods[276])(actor,context,-100.0f);((AdjustState)actor->methods[231])(actor,1,-100,0);}
 }
 }   // namespace f3m_006a6210
 
 // @f3 0x006a3920
 namespace f3m_006a3920 {
-namespace Remove3920 { struct Array { void** data; unsigned short size; }; struct Owner { Array* FUN_006a38a0(); }; struct Input { int unk00; int unk04; Owner* owner; }; struct Target { void FUN_006a37f0(Owner*); }; extern int DAT_00f6ba64,DAT_00f68788; extern void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+namespace Remove3920 { struct Array { void** data; unsigned short size; }; struct Owner { Array* FUN_006a38a0(); }; struct Input { int unk00; int unk04; Owner* owner; }; struct Target { void bhkTelekinesisListener_Finish(Owner*); }; extern int DAT_00f6ba64,DAT_00f68788; extern void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 // pdb: bhkTelekinesisListener::RemoveTelekinesisListeners | bhkTelekinesisListener.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apBody
-void __cdecl FUN_006a3920(Input* input) { Owner* owner=input?input->owner:0; for(int index=0;index<owner->FUN_006a38a0()->size;++index) { void* item=owner->FUN_006a38a0()->data[index]; Target* target=(Target*)FUN_00c0050a(item,0,&DAT_00f68788,&DAT_00f6ba64,0); if(target) { target->FUN_006a37f0(owner); index=0; } } } }
+void __cdecl bhkTelekinesisListener_RemoveTelekinesisListeners(Input* input) { Owner* owner=input?input->owner:0; for(int index=0;index<owner->FUN_006a38a0()->size;++index) { void* item=owner->FUN_006a38a0()->data[index]; Target* target=(Target*)__RTDynamicCast_2(item,0,&DAT_00f68788,&DAT_00f6ba64,0); if(target) { target->bhkTelekinesisListener_Finish(owner); index=0; } } } }
 }   // namespace f3m_006a3920
 
 // @f3 0x006b87f0
 namespace f3m_006b87f0 {
-namespace Update{struct Link;struct Table{void*unk00;void*(__thiscall*Get)(Link*);};struct Link{Table*table;};extern void* DAT_0107a104;void __cdecl FUN_006b8760();struct Owner{
+namespace Update{struct Link;struct Table{void*unk00;void*(__thiscall*Get)(Link*);};struct Link{Table*table;};extern void* DAT_0107a104;void __cdecl NightEyeEffect_ApplyVisualEffect();struct Owner{
 unsigned unk00;
 unsigned unk04;
 unsigned unk08;
@@ -10542,7 +10552,7 @@ unsigned unk18;
 unsigned unk1c;
 unsigned unk20;
 // pdb: NightEyeEffect::Finish | NightEyeEffect.obj | fnv360_0721_retail, vtable, medium
-Link*link;void FUN_006bce80();void FUN_006b87f0();};void Owner::FUN_006b87f0(){FUN_006bce80();if(link->table->Get(link)==DAT_0107a104)FUN_006b8760();}}
+Link*link;void ValueModifierEffect_Finish();void NightEyeEffect_Finish();};void Owner::NightEyeEffect_Finish(){ValueModifierEffect_Finish();if(link->table->Get(link)==DAT_0107a104)NightEyeEffect_ApplyVisualEffect();}}
 }   // namespace f3m_006b87f0
 
 // @f3 0x006b9f60
@@ -10550,21 +10560,22 @@ namespace f3m_006b9f60 {
 namespace cleanup9f6 {
 struct Data {void FUN_00518ea0();};struct Object;
 struct Table {int unk00;void* (__thiscall *get)(Object*,Data*);};struct Object {Table* table;void* Get(Data* data){return table->get(this,data);}};
-struct Manager {void FUN_00516710(void*);};
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Owner {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; Object* object;int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; Manager* manager;Data* data;void FUN_006b9f60();};
+struct Manager {void Script_RunScriptEffectFinish(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct Owner {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; Object* object;int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; Manager* manager;Data* data;void ScriptEffect_Finish();};
 // pdb: ScriptEffect::Finish | ScriptEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006b9f60() {
- if(manager) {Object* receiver=object;Data* input=data;void* key=receiver->Get(input);manager->FUN_00516710(key);}
+void Owner::ScriptEffect_Finish() {
+ if(manager) {Object* receiver=object;Data* input=data;void* key=receiver->Get(input);manager->Script_RunScriptEffectFinish(key);}
  Data* current=data;
- if(current) {current->FUN_00518ea0();DAT_01090a78.FUN_0086ba60(current);data=0;}
+ if(current) {current->FUN_00518ea0();DAT_01090a78.MemoryManager_Deallocate(current);data=0;}
 }
 }
 }   // namespace f3m_006b9f60
 
 // @f3 0x006a2ff0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a2ff0 {
-namespace N6A2FF0 {struct Reader{void FUN_006dcdd0(void*,unsigned);};extern Reader* DAT_01079ca4;struct Owner{
+namespace N6A2FF0 {struct Reader{void TESSaveLoadGame_LoadNumericID(void*,unsigned);};extern Reader* DAT_01079ca4;struct Owner{
  int unknown00;
  int unknown04;
  int unknown08;
@@ -10583,35 +10594,35 @@ namespace N6A2FF0 {struct Reader{void FUN_006dcdd0(void*,unsigned);};extern Read
  int unknown3c;
  int unknown40;
  int unknown44;
- unsigned value;void ActiveEffect_LoadGame(unsigned);void FUN_006a2ff0(unsigned);};}
+ unsigned value;void ActiveEffect_LoadGame(unsigned);void AssociatedItemEffect_LoadGame(unsigned);};}
 // pdb: AssociatedItemEffect::LoadGame | AssociatedItemEffect.obj | fnv360_0721_retail, vtable, low, conflict (skyrim: CommandEffect::LoadGame)
 // pdb params: apActor
-void N6A2FF0::Owner::FUN_006a2ff0(unsigned arg){ActiveEffect_LoadGame(arg);DAT_01079ca4->FUN_006dcdd0(&arg,4);value=arg;}
+void N6A2FF0::Owner::AssociatedItemEffect_LoadGame(unsigned arg){ActiveEffect_LoadGame(arg);DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&arg,4);value=arg;}
 }   // namespace f3m_006a2ff0
 
 // @f3 0x006a0750
 namespace f3m_006a0750 {
-namespace Create0750 { struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; struct FUN_006a04c0 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58; FUN_006a04c0(int,int,int); static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); } static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } }; struct Owner; struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void* unk20;void* unk24;void* unk28;void* unk2c;void* unk30;void* unk34;void* unk38;void* unk3c;void* unk40; void (__thiscall* attach)(Owner*,FUN_006a04c0*); }; struct Owner { Table* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28; FUN_006a04c0* FUN_006a0750(); };
+namespace Create0750 { struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; struct FUN_006a04c0 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58; FUN_006a04c0(int,int,int); static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); } static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } }; struct Owner; struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void* unk20;void* unk24;void* unk28;void* unk2c;void* unk30;void* unk34;void* unk38;void* unk3c;void* unk40; void (__thiscall* attach)(Owner*,FUN_006a04c0*); }; struct Owner { Table* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28; FUN_006a04c0* AbsorbEffect_Copy(); };
 // pdb: AbsorbEffect::Copy | AbsorbEffect.obj | fnv360_0822_retail, objrun, medium
-FUN_006a04c0* Owner::FUN_006a0750() { FUN_006a04c0* item=new FUN_006a04c0(unk28,unk08,unk0c); table->attach(this,item); return item; } }
+FUN_006a04c0* Owner::AbsorbEffect_Copy() { FUN_006a04c0* item=new FUN_006a04c0(unk28,unk08,unk0c); table->attach(this,item); return item; } }
 }   // namespace f3m_006a0750
 
 // @f3 0x006a8a50
 namespace Factory6a8a {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
-struct Object {Object* FUN_006a8420(void*,void*,void*);};
+struct Object {Object* LightEffect_Constructor(void*,void*,void*);};
 struct Allocation {
     void* ptr;Allocation(void*p):ptr(p){}
-    ~Allocation(){if(ptr)DAT_01090a78.FUN_0086ba60(ptr);}
+    ~Allocation(){if(ptr)DAT_01090a78.MemoryManager_Deallocate(ptr);}
 };
 // pdb: LightEffect::Instantiate | LightEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-Object* __cdecl FUN_006a8a50(void* first,void* second,void* third) {
-    Object* memory=(Object*)DAT_01090a78.FUN_0086b930(0x4c);
+Object* __cdecl LightEffect_Instantiate(void* first,void* second,void* third) {
+    Object* memory=(Object*)DAT_01090a78.MemoryManager_Allocate(0x4c);
     Allocation allocation(memory);
     if(memory) {
-        Object* result=memory->FUN_006a8420(first,second,third);
+        Object* result=memory->LightEffect_Constructor(first,second,third);
         allocation.ptr=0;
         return result;
     }
@@ -10626,13 +10637,13 @@ struct Stream { void FUN_006e1830(void*,unsigned,int); };
 struct Object {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48;
  int unk4c;
- void FUN_006a2240(Stream*);
- void FUN_006bc680(Stream*);
+ void ActiveEffect_SaveGame_2(Stream*);
+ void ValueAndConditionsEffect_SaveGame_2(Stream*);
 };
 // pdb: ValueAndConditionsEffect::SaveGame | ValueAndConditionsEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Object::FUN_006bc680(Stream* stream) {
- FUN_006a2240(stream);
+void Object::ValueAndConditionsEffect_SaveGame_2(Stream* stream) {
+ ActiveEffect_SaveGame_2(stream);
  stream->FUN_006e1830(&unk4c,4,0);
 }
 }
@@ -10650,21 +10661,21 @@ namespace N6A7400 {struct Target;struct Table{void*unknown00;void*(__thiscall*ge
  int unknown18;
  int unknown1c;
  int unknown20;
- Target*target;void FUN_006bce80();void FUN_006a7400();};}
+ Target*target;void ValueModifierEffect_Finish();void DetectLifeEffect_Finish();};}
 // pdb: DetectLifeEffect::Finish | DetectLifeEffect.obj | fnv360_0721_retail, vtable, medium
-void N6A7400::Owner::FUN_006a7400(){FUN_006bce80();if(target->Get()==DAT_0107a104)DAT_010781b0=false;}
+void N6A7400::Owner::DetectLifeEffect_Finish(){ValueModifierEffect_Finish();if(target->Get()==DAT_0107a104)DAT_010781b0=false;}
 }   // namespace f3m_006a7400
 
 // @f3 0x006a8cc0
 namespace lockcc0 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 extern void* DAT_00e0a814[];
 struct FUN_006a13f0 {void** table; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; FUN_006a13f0(int,int,int);};
 struct LockEffect: FUN_006a13f0 {
  LockEffect(int a,int b,int c):FUN_006a13f0(a,b,c){table=DAT_00e0a814;}
- static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 // pdb: LockEffect::Instantiate | LockEffect.obj | fnv360_0721_retail, caller_sim, low
 // pdb params: apCaster, apSpell, apEffect
@@ -10674,7 +10685,7 @@ LockEffect* __cdecl FUN_006a8cc0(int a,int b,int c){return new LockEffect(a,b,c)
 // @f3 0x006ba140
 namespace f3m_006ba140 {
 namespace SmallForwardUpdate {
-struct Child {void FUN_00518ed0();};struct Owner {
+struct Child {void ScriptLocals_Revert();};struct Owner {
  int unk00;
  int unk04;
  int unk08;
@@ -10694,10 +10705,10 @@ struct Child {void FUN_00518ed0();};struct Owner {
  int unk40;
  int unk44;
  int unk48;
- Child* child;void FUN_0078c030(void*);void FUN_006ba140(void*);};
+ Child* child;void FUN_0078c030(void*);void ScriptEffect_Revert(void*);};
 // pdb: ScriptEffect::Revert | ScriptEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void Owner::FUN_006ba140(void* argument){FUN_0078c030(argument);if(child)child->FUN_00518ed0();}
+void Owner::ScriptEffect_Revert(void* argument){FUN_0078c030(argument);if(child)child->ScriptLocals_Revert();}
 }
 }   // namespace f3m_006ba140
 
@@ -10722,32 +10733,32 @@ void*unk38;
 void*unk3c;
 // pdb: ActiveEffect::FinishLoadActiveEffectList | ActiveEffect.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apLoadGameBuffer, apActiveEffectList
-void(__thiscall*Apply)(Object*,void*);};struct Object{Table*table;};struct Node{Object*object;Node*next;};void __cdecl FUN_006a2710(void*argument,Node*node){while(node){Object*object=node->object;if(object)object->table->Apply(object,argument);node=node->next;}}}
+void(__thiscall*Apply)(Object*,void*);};struct Object{Table*table;};struct Node{Object*object;Node*next;};void __cdecl ActiveEffect_FinishLoadActiveEffectList(void*argument,Node*node){while(node){Object*object=node->object;if(object)object->table->Apply(object,argument);node=node->next;}}}
 }   // namespace f3m_006a2710
 
 // @f3 0x006a7200
-// Proposed name (inferred, medium confidence): ChameleonEffect::Update
+// name: inferred, medium confidence: ChameleonEffect::Update
 namespace f3m_006a7200 {
-struct Owner6A7200{void FUN_006bcda0(float);void FUN_006a7200(float);};
-void Owner6A7200::FUN_006a7200(float value){FUN_006bcda0(value);}
+struct Owner6A7200{void ValueModifierEffect_Update(float);void ChameleonEffect_Update(float);};
+void Owner6A7200::ChameleonEffect_Update(float value){ValueModifierEffect_Update(value);}
 }   // namespace f3m_006a7200
 
 // @f3 0x006bd350
 namespace f3m_006bd350 {
-namespace Castd350 { extern int DAT_00f6bab4,DAT_00f6ba98; extern void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+namespace Castd350 { extern int DAT_00f6bab4,DAT_00f6ba98; extern void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 // pdb: VampirismEffect::CheckTarget | VampirismEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apTarget
-int __stdcall FUN_006bd350(void* object) { return FUN_00c0050a(object,0,&DAT_00f6ba98,&DAT_00f6bab4,0)!=0; } }
+int __stdcall VampirismEffect_CheckTarget(void* object) { return __RTDynamicCast_2(object,0,&DAT_00f6ba98,&DAT_00f6bab4,0)!=0; } }
 }   // namespace f3m_006bd350
 
 // @f3 0x006a8da0
 namespace f3m_006a8da0 {
 namespace sizeda0 {
 struct Version {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; unsigned char version;};extern Version* DAT_01079ca4;
-struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int kind;unsigned short FUN_006b3a00(void*);unsigned FUN_006a8da0(void*);};
+struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int kind;unsigned short MagicProjectile_GetSaveSize(void*);unsigned MagicBallProjectile_GetSaveSize(void*);};
 // pdb: MagicBallProjectile::GetSaveSize | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-unsigned Owner::FUN_006a8da0(void* arg){unsigned result=(unsigned short)(FUN_006b3a00(arg)+8);if(DAT_01079ca4->version<100)result+=4;result+=8;if(kind==2)result+=4;return result;}
+unsigned Owner::MagicBallProjectile_GetSaveSize(void* arg){unsigned result=(unsigned short)(MagicProjectile_GetSaveSize(arg)+8);if(DAT_01079ca4->version<100)result+=4;result+=8;if(kind==2)result+=4;return result;}
 }
 }   // namespace f3m_006a8da0
 
@@ -10777,13 +10788,13 @@ int mode;
 };
 extern State* DAT_01079ca4;
 extern Actor* DAT_0107a104;
-extern void __cdecl FUN_006b8760();
-struct Effect { void FUN_0078c030(Actor*); void FUN_006b8840(Actor*); };
+extern void __cdecl NightEyeEffect_ApplyVisualEffect();
+struct Effect { void FUN_0078c030(Actor*); void NightEyeEffect_Revert(Actor*); };
 // pdb: NightEyeEffect::Revert | NightEyeEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Effect::FUN_006b8840(Actor* actor) {
+void Effect::NightEyeEffect_Revert(Actor* actor) {
  FUN_0078c030(actor);
- if(!DAT_01079ca4->mode && actor==DAT_0107a104) FUN_006b8760();
+ if(!DAT_01079ca4->mode && actor==DAT_0107a104) NightEyeEffect_ApplyVisualEffect();
 }
 }
 
@@ -10794,18 +10805,18 @@ struct Actor;struct Other;extern float DAT_00dc3b0c;
 struct Sub;struct SubTable {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; int unk424; int unk428; int unk42c; int unk430; int unk434; int unk438; int unk43c; int unk440; int unk444; int unk448; int unk44c; int unk450; int unk454; int unk458; int unk45c; int unk460; int unk464; int unk468; int unk46c; int unk470; int unk474; int unk478; int unk47c; int unk480; int unk484; int unk488; int unk48c; int unk490; int unk494; int unk498; int unk49c; int unk4a0; int unk4a4; int unk4a8; int unk4ac; int unk4b0; int unk4b4; int unk4b8; int unk4bc; int unk4c0; int unk4c4; int unk4c8; int unk4cc; int unk4d0; int unk4d4; int unk4d8; int unk4dc; int unk4e0; int unk4e4; int unk4e8; int unk4ec; int unk4f0; int unk4f4; int unk4f8; int unk4fc; int unk500; int unk504; int unk508; int unk50c; int unk510; int unk514; int unk518; int unk51c; void (__thiscall *set)(Sub*,int);};struct Sub {SubTable* table;};
 struct Table {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; void (__thiscall *action)(Actor*,int,int,int);int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; int unk424; int unk428; int unk42c; int unk430; int unk434; int unk438; int unk43c; int unk440; int unk444; int unk448; int unk44c; void (__thiscall *apply)(Actor*,Other*,float);};
 struct Actor {Table* table;int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; Sub* sub;void Apply(Other* other){table->apply(this,other,-100.0f);}};
-struct RefA {Actor* FUN_006b6c70();};struct RefB {Other* FUN_006ad230();};
+struct RefA {Actor* MagicTarget_GetTargetAsActor();};struct RefB {Other* FUN_006ad230();};
 
-struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; RefA* a;RefB* b;void FUN_006a6340();};
+struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; RefA* a;RefB* b;void CommandEffect_Finish();};
 // pdb: CommandEffect::Finish | CommandEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006a6340(){Actor* actor=a?a->FUN_006b6c70():0;Other* other=b?b->FUN_006ad230():0;if(actor && other){Sub* sub=actor->sub;if(sub)sub->table->set(sub,0);actor->Apply(other);actor->table->action(actor,1,-100,0);}}
+void Owner::CommandEffect_Finish(){Actor* actor=a?a->MagicTarget_GetTargetAsActor():0;Other* other=b?b->FUN_006ad230():0;if(actor && other){Sub* sub=actor->sub;if(sub)sub->table->set(sub,0);actor->Apply(other);actor->table->action(actor,1,-100,0);}}
 }
 }   // namespace f3m_006a6340
 
 // @f3 0x006ba3b0
 namespace current6ba {
 extern char DAT_00f6c16c, DAT_00f6b8b4;
-extern void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+extern void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Effect {
 int unk00;
 int unk04;
@@ -10827,14 +10838,14 @@ int unk40;
 int unk44;
 int unk48;
 int state;
- void FUN_006bc7f0(void*);
- void FUN_006ba3b0(void*);
+ void ValueModifierEffect_CopyData(void*);
+ void ShieldEffect_CopyData(void*);
 };
 // pdb: ShieldEffect::CopyData | ShieldEffect.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apDestination
-void Effect::FUN_006ba3b0(void* other) {
- FUN_006bc7f0(other);
- Effect* effect=(Effect*)FUN_00c0050a(other,0,&DAT_00f6b8b4,&DAT_00f6c16c,0);
+void Effect::ShieldEffect_CopyData(void* other) {
+ ValueModifierEffect_CopyData(other);
+ Effect* effect=(Effect*)__RTDynamicCast_2(other,0,&DAT_00f6b8b4,&DAT_00f6c16c,0);
  if(effect) effect->state=state;
 }
 }
@@ -10858,11 +10869,11 @@ struct Parent6b4240 {
     unsigned int unk14;
     Base6b4240 base;
 };
-extern int __cdecl FUN_006b4110(int value);
+extern int __cdecl MagicProjectile_Clone3D(int value);
 // pdb: MagicProjectile::Clone3D | MagicProjectile.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apAVEffect
-int __cdecl FUN_006b4240(Parent6b4240* parent) {
-    return FUN_006b4110(parent->base.slot14());
+int __cdecl MagicProjectile_Clone3D_2(Parent6b4240* parent) {
+    return MagicProjectile_Clone3D(parent->base.slot14());
 }
 }   // namespace f3m_006b4240
 
@@ -10870,11 +10881,11 @@ int __cdecl FUN_006b4240(Parent6b4240* parent) {
 namespace Copy6bc5 {
 struct Object;
 extern char DAT_00f6c04c,DAT_00f6b8b4;
-Object* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-struct Object {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int value;void FUN_006bc7f0(void*);void FUN_006bc540(void*);};
+Object* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+struct Object {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int value;void ValueModifierEffect_CopyData(void*);void ValueAndConditionsEffect_CopyData(void*);};
 // pdb: ValueAndConditionsEffect::CopyData | ValueAndConditionsEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apDestination
-void Object::FUN_006bc540(void* target){FUN_006bc7f0(target);Object* result=FUN_00c0050a(target,0,&DAT_00f6b8b4,&DAT_00f6c04c,0);if(result)result->value=value;}
+void Object::ValueAndConditionsEffect_CopyData(void* target){ValueModifierEffect_CopyData(target);Object* result=__RTDynamicCast_2(target,0,&DAT_00f6b8b4,&DAT_00f6c04c,0);if(result)result->value=value;}
 }
 
 // @f3 0x006b47d0
@@ -10914,12 +10925,12 @@ int unk78;
 int unk7c;
 unsigned char version;
  void FUN_006db490(void*,unsigned);
- void FUN_006dcdd0(void*,unsigned);
+ void TESSaveLoadGame_LoadNumericID(void*,unsigned);
 };
 extern Stream* DAT_01079ca4;
 extern char DAT_00f460fc,DAT_00f46078;
 extern void* __cdecl TESForm_GetFormByNumericID(unsigned);
-extern void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+extern void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Effect {
 int unk00;
 int unk04;
@@ -10935,25 +10946,25 @@ unsigned char mode;
  void* form;
  int unk30;
  int value;
- void FUN_006b1af0(int,unsigned);
- void FUN_006b47d0(int,unsigned);
+ void MagicHitEffect_LoadGame(int,unsigned);
+ void MagicShaderHitEffect_LoadGame(int,unsigned);
 };
 // pdb: MagicShaderHitEffect::LoadGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget
-void Effect::FUN_006b47d0(int first,unsigned id) {
- FUN_006b1af0(first,id);
+void Effect::MagicShaderHitEffect_LoadGame(int first,unsigned id) {
+ MagicHitEffect_LoadGame(first,id);
  DAT_01079ca4->FUN_006db490(&value,4);
  if(DAT_01079ca4->version>=0x37) {
   DAT_01079ca4->FUN_006db490(&mode,1);
-  DAT_01079ca4->FUN_006dcdd0(&id,4);
-  if(id) form=FUN_00c0050a(TESForm_GetFormByNumericID(id),0,&DAT_00f46078,&DAT_00f460fc,0);
+  DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&id,4);
+  if(id) form=__RTDynamicCast_2(TESForm_GetFormByNumericID(id),0,&DAT_00f46078,&DAT_00f460fc,0);
  }
 }
 }
 
 // @f3 0x006a8370
 namespace f3m_006a8370 {
-namespace InvisibleFactory{struct Heap{void*FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern void* DAT_00e0a72c[];struct Effect{void**table;
+namespace InvisibleFactory{struct Heap{void*MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern void* DAT_00e0a72c[];struct Effect{void**table;
 unsigned unk04;
 unsigned unk08;
 unsigned unk0c;
@@ -10974,7 +10985,7 @@ unsigned unk44;
 unsigned unk48;
 // pdb: InvisibilityEffect::Instantiate | InvisibilityEffect.obj | fnv360_0721_retail, caller_sim, low
 // pdb params: apCaster, apSpell, apEffect
-void FUN_006bc930(void*,void*,void*);};struct Pending{Effect*effect;~Pending(){if(effect)DAT_01090a78.FUN_0086ba60(effect);}};Effect* __cdecl FUN_006a8370(void*first,void*second,void*third){Pending pending={(Effect*)DAT_01090a78.FUN_0086b930(sizeof(Effect))};Effect*effect=pending.effect;Effect*result=0;if(effect){effect->FUN_006bc930(first,second,third);effect->table=DAT_00e0a72c;result=effect;}pending.effect=0;return result;}}
+void FUN_006bc930(void*,void*,void*);};struct Pending{Effect*effect;~Pending(){if(effect)DAT_01090a78.MemoryManager_Deallocate(effect);}};Effect* __cdecl FUN_006a8370(void*first,void*second,void*third){Pending pending={(Effect*)DAT_01090a78.MemoryManager_Allocate(sizeof(Effect))};Effect*effect=pending.effect;Effect*result=0;if(effect){effect->FUN_006bc930(first,second,third);effect->table=DAT_00e0a72c;result=effect;}pending.effect=0;return result;}}
 }   // namespace f3m_006a8370
 
 // @f3 0x006b25d0
@@ -10991,10 +11002,10 @@ int state;
  void* target;
  int unk20,unk24,unk28;
  void* effect;
- unsigned char FUN_006b25d0();
+ unsigned char MagicModelHitEffect_CheckShouldSave();
 };
 // pdb: MagicModelHitEffect::CheckShouldSave | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
-unsigned char Effect::FUN_006b25d0() { if(state==0 && target && effect) return 1; return 0; }
+unsigned char Effect::MagicModelHitEffect_CheckShouldSave() { if(state==0 && target && effect) return 1; return 0; }
 }
 }   // namespace f3m_006b25d0
 
@@ -11263,25 +11274,25 @@ void*unk408;
 void*unk40c;
 // pdb: InvisibilityEffect::FinishInitLoadGame | InvisibilityEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor
-void(__thiscall*SetValue)(Actor*,float);};struct Actor{Table*table;void Actor_UpdateAlpha();};extern bool DAT_0116ef70;extern int DAT_0116efb0;extern Actor*DAT_0107a104;extern float DAT_00e0a720;struct Owner{void FUN_006bd1e0(Actor*);void FUN_006a8060(Actor*);};void Owner::FUN_006a8060(Actor*actor){FUN_006bd1e0(actor);if(DAT_0116ef70&&DAT_0116efb0>=2&&actor==DAT_0107a104){actor->table->SetValue(actor,1.0f);actor->table->SetState(actor,1,DAT_00e0a720);}else actor->Actor_UpdateAlpha();}}
+void(__thiscall*SetValue)(Actor*,float);};struct Actor{Table*table;void Actor_UpdateAlpha();};extern bool DAT_0116ef70;extern int DAT_0116efb0;extern Actor*DAT_0107a104;extern float DAT_00e0a720;struct Owner{void ValueModifierEffect_FinishInitLoadGame(Actor*);void InvisibilityEffect_FinishInitLoadGame(Actor*);};void Owner::InvisibilityEffect_FinishInitLoadGame(Actor*actor){ValueModifierEffect_FinishInitLoadGame(actor);if(DAT_0116ef70&&DAT_0116efb0>=2&&actor==DAT_0107a104){actor->table->SetValue(actor,1.0f);actor->table->SetState(actor,1,DAT_00e0a720);}else actor->Actor_UpdateAlpha();}}
 }   // namespace f3m_006a8060
 
 // @f3 0x006b8db0
 extern void* DAT_00e0bf9c;
 namespace f3m_006b8db0 {
 namespace Clone6b8d {
-struct Heap{void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap{void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Item{void* table; int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44; void FUN_006a13f0(int,int,int);
- static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
  Item(int a,int b,int c){FUN_006a13f0(a,b,c);table=&DAT_00e0bf9c;}
 };
-struct Allocation{void* ptr;Allocation(void* p):ptr(p){}~Allocation(){if(ptr)DAT_01090a78.FUN_0086ba60(ptr);}};
+struct Allocation{void* ptr;Allocation(void* p):ptr(p){}~Allocation(){if(ptr)DAT_01090a78.MemoryManager_Deallocate(ptr);}};
 struct Owner;
 struct Table{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; void (__thiscall* attach)(Owner*,Item*);};
-struct Owner{Table* table;int unk04,arg2,arg3;int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int arg1;Item* FUN_006b8db0();};
+struct Owner{Table* table;int unk04,arg2,arg3;int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int arg1;Item* OpenEffect_Copy();};
 // pdb: OpenEffect::Copy | OpenEffect.obj | fnv360_0721_retail, vtable, medium
-Item* Owner::FUN_006b8db0(){
+Item* Owner::OpenEffect_Copy(){
  Item* result=new Item(arg1,arg2,arg3);
  table->attach(this,result);
  return result;
@@ -11306,31 +11317,32 @@ DAT_01079028&=~1u;}}}
 
 // @f3 0x006bd2c0
 namespace clone2c0 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Active;
 struct Table {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; void (__thiscall *copy)(Active*,Active*);};
-struct Active {Table* table;int unk04;int arg08,arg0c;int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int arg28;int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; Active* FUN_006bd2c0();};
+struct Active {Table* table;int unk04;int arg08,arg0c;int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int arg28;int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; Active* VampirismEffect_Copy();};
 struct FUN_006a13f0: Active {FUN_006a13f0(int,int,int);};
 extern Table DAT_00e0c514;
 struct VampirismEffect:FUN_006a13f0 {
  VampirismEffect(int a,int b,int c):FUN_006a13f0(a,b,c){table=&DAT_00e0c514;}
- static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 // pdb: VampirismEffect::Copy | VampirismEffect.obj | fnv360_0721_retail, vtable, medium
-Active* Active::FUN_006bd2c0(){Active* result=new VampirismEffect(arg28,arg08,arg0c);table->copy(this,result);return result;}
+Active* Active::VampirismEffect_Copy(){Active* result=new VampirismEffect(arg28,arg08,arg0c);table->copy(this,result);return result;}
 }
 
 // @f3 0x006a6600
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a6600 {
 namespace QueryUsableActor {
 struct Actor {void** methods;};
-struct Object {Actor* FUN_006b6c70();};
-struct Owner {bool FUN_006a6600(Object*);};
+struct Object {Actor* MagicTarget_GetTargetAsActor();};
+struct Owner {bool ConcussionEffect_CheckTarget(Object*);};
 typedef bool (__thiscall *TestArgument)(Actor*,int);typedef bool (__thiscall *Test)(Actor*);
 // pdb: ConcussionEffect::CheckTarget | ConcussionEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apTarget
-bool Owner::FUN_006a6600(Object* object){if(object){Actor* actor=object->FUN_006b6c70();if(actor&&!((TestArgument)actor->methods[139])(actor,0)&&!((Test)actor->methods[186])(actor))return true;}return false;}
+bool Owner::ConcussionEffect_CheckTarget(Object* object){if(object){Actor* actor=object->MagicTarget_GetTargetAsActor();if(actor&&!((TestArgument)actor->methods[139])(actor,0)&&!((Test)actor->methods[186])(actor))return true;}return false;}
 }
 }   // namespace f3m_006a6600
 
@@ -11341,19 +11353,19 @@ struct Manager {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int 
 struct Effect {void** methods;};struct Node {Effect* data;Node* next;};
 struct Info {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54; unsigned int flags;};
 struct Link {int unk00,unk04,unk08,unk0c,unk10;Info* info;};
-struct Registry {void FUN_00793f90(Effect*);};extern Registry DAT_0107c0a0;
-struct Owner {int unk00;int unk04;int unk08;Link* link;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c; Node* effects;void FUN_006a17d0();void FUN_006a1f00(void*);};
+struct Registry {void ProcessLists_AddTempEffect(Effect*);};extern Registry DAT_0107c0a0;
+struct Owner {int unk00;int unk04;int unk08;Link* link;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c; Node* effects;void ActiveEffect_StartSound();void ActiveEffect_FinishInitLoadGame(void*);};
 typedef void (__thiscall *Restore)(Effect*,Owner*,void*,int);
 static __forceinline unsigned char Bit10(unsigned int flags){return (unsigned char)(flags>>10)&1;}
 // pdb: ActiveEffect::FinishInitLoadGame | ActiveEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor
-void Owner::FUN_006a1f00(void* context){if(DAT_01079ca4->version>=42){Node* node=effects;while(node){if(!node->next&&!node->data)break;Effect* effect=node->data;((Restore)effect->methods[55])(effect,this,context,0);DAT_0107c0a0.FUN_00793f90(effect);node=node->next;}}if(Bit10(link->info->flags))FUN_006a17d0();}
+void Owner::ActiveEffect_FinishInitLoadGame(void* context){if(DAT_01079ca4->version>=42){Node* node=effects;while(node){if(!node->next&&!node->data)break;Effect* effect=node->data;((Restore)effect->methods[55])(effect,this,context,0);DAT_0107c0a0.ProcessLists_AddTempEffect(effect);node=node->next;}}if(Bit10(link->info->flags))ActiveEffect_StartSound();}
 }
 }   // namespace f3m_006a1f00
 
 // @f3 0x006bc3e0
 namespace current6bc {
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 extern char DAT_00e0c3b4;
 struct FUN_006a13f0 {
@@ -11380,8 +11392,8 @@ FUN_006a13f0(void*,void*,void*);
 struct TurnUndeadEffect : FUN_006a13f0 {
  bool active;
  TurnUndeadEffect(void* a,void* b,void* c):FUN_006a13f0(a,b,c) { table=&DAT_00e0c3b4; active=false; }
- static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
- static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+ static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 // pdb: TurnUndeadEffect::Instantiate | TurnUndeadEffect.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: apCaster, apSpell, apEffect
@@ -11392,18 +11404,18 @@ TurnUndeadEffect* __cdecl FUN_006bc3e0(void* a,void* b,void* c) { return new Tur
 namespace f3m_006bc6b0 {
 namespace Transfer6bc6 {
 struct Stream;struct Table{unsigned char (__thiscall* version)(Stream*);};struct Stream{Table* table;void FUN_006e0750(void*,unsigned);};
-struct Object{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int value;void FUN_006a23a0(Stream*);void FUN_006bc6b0(Stream*);};
+struct Object{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int value;void ActiveEffect_LoadGame_3(Stream*);void ValueAndConditionsEffect_LoadGame_2(Stream*);};
 // pdb: ValueAndConditionsEffect::LoadGame | ValueAndConditionsEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Object::FUN_006bc6b0(Stream* stream){FUN_006a23a0(stream);if(stream->table->version(stream)>=8)stream->FUN_006e0750(&value,4);}
+void Object::ValueAndConditionsEffect_LoadGame_2(Stream* stream){ActiveEffect_LoadGame_3(stream);if(stream->table->version(stream)>=8)stream->FUN_006e0750(&value,4);}
 }
 }   // namespace f3m_006bc6b0
 
 // @f3 0x006a6a90
 namespace f3m_006a6a90 {
 struct ActiveEffect {virtual ~ActiveEffect();int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; ActiveEffect(void*,void*,void*);};
-namespace CureHeapA {struct Heap {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
-struct CureEffect:ActiveEffect {unsigned int kind;int target;CureEffect(void* a,void* b,void* c):ActiveEffect(a,b,c),kind(5),target(-1){}static void* operator new(unsigned int size){return CureHeapA::DAT_01090a78.FUN_0086b930(size);}static void operator delete(void* p){CureHeapA::DAT_01090a78.FUN_0086ba60(p);}};
+namespace CureHeapA {struct Heap {void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
+struct CureEffect:ActiveEffect {unsigned int kind;int target;CureEffect(void* a,void* b,void* c):ActiveEffect(a,b,c),kind(5),target(-1){}static void* operator new(unsigned int size){return CureHeapA::DAT_01090a78.MemoryManager_Allocate(size);}static void operator delete(void* p){CureHeapA::DAT_01090a78.MemoryManager_Deallocate(p);}};
 CureEffect* __cdecl FUN_006a6a90(void* a,void* b,void* c){return new CureEffect(a,b,c);}
 }   // namespace f3m_006a6a90
 
@@ -11430,22 +11442,22 @@ void Owner::MagicTarget_Dispel() {
 // @f3 0x006a8fb0
 namespace f3m_006a8fb0 {
 // pdb: bhkWorld::QDebugDisplay | GridCell.obj | fnv360_0822_debug, call_gap, low
-namespace optionalfb0 {struct Ref {int FUN_008f9c90(int);};struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; Ref* ref;int FUN_006a8fb0();};int Owner::FUN_006a8fb0(){Ref* receiver=ref;if(receiver)return receiver->FUN_008f9c90(0);return 0;}}
+namespace optionalfb0 {struct Ref {int bhkWorldObject_GetAVObject(int);};struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; Ref* ref;int FUN_006a8fb0();};int Owner::FUN_006a8fb0(){Ref* receiver=ref;if(receiver)return receiver->bhkWorldObject_GetAVObject(0);return 0;}}
 }   // namespace f3m_006a8fb0
 
 // @f3 0x006a7130
 namespace f3m_006a7130 {
 namespace write130 {
 struct Context {void FUN_006db490(void*,unsigned);};extern Context* DAT_01079ca4;
-struct Owner {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; unsigned char value;void ActiveEffect_LoadGame(void*);void FUN_006a7130(void*);};
+struct Owner {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; unsigned char value;void ActiveEffect_LoadGame(void*);void TurnUndeadEffect_LoadGame(void*);};
 // pdb: TurnUndeadEffect::LoadGame | TurnUndeadEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner::FUN_006a7130(void* arg){ActiveEffect_LoadGame(arg);DAT_01079ca4->FUN_006db490(&value,1);}
+void Owner::TurnUndeadEffect_LoadGame(void* arg){ActiveEffect_LoadGame(arg);DAT_01079ca4->FUN_006db490(&value,1);}
 }
 }   // namespace f3m_006a7130
 
 // @f3 0x006ad910
-// Proposed name (inferred, medium confidence): bhkCharacterController::GetCollisionGroup
+// name: inferred, medium confidence: bhkCharacterController::GetCollisionGroup
 namespace f3m_006ad910 {
 struct FlagsRecord {
  int unk00;
@@ -11737,9 +11749,9 @@ struct Owner {
  int unk41C;
  int unk420;
  Link* link;
- unsigned int FUN_006ad910();
+ unsigned int bhkCharacterController_GetCollisionGroup();
 };
-unsigned int Owner::FUN_006ad910() {
+unsigned int Owner::bhkCharacterController_GetCollisionGroup() {
  if(link) return link->ReadFlags()>>16;
  return 0;
 }
@@ -11748,7 +11760,7 @@ unsigned int Owner::FUN_006ad910() {
 // @f3 0x006a3750
 namespace f3m_006a3750 {
 // pdb: bhkTelekinesisListener::`scalar deleting destructor' | bhkTelekinesisListener.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-namespace ListenerDelete{extern void*DAT_00e01b5c[];extern void*DAT_00dcd094[];extern void*DAT_00de70e8[];struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct hkpCollisionListener{void**table;void Reset(){table=DAT_00de70e8;}};struct hkpEntityListener{void**table;void Reset(){table=DAT_00dcd094;}};struct hkpEntityActivationListener{void**table;void Reset(){table=DAT_00e01b5c;}};struct Owner:hkpCollisionListener,hkpEntityListener,hkpEntityActivationListener{Owner*FUN_006a3750(unsigned);};Owner*Owner::FUN_006a3750(unsigned flags){static_cast<hkpEntityActivationListener*>(this)->Reset();static_cast<hkpEntityListener*>(this)->Reset();static_cast<hkpCollisionListener*>(this)->Reset();if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}}
+namespace ListenerDelete{extern void*DAT_00e01b5c[];extern void*DAT_00dcd094[];extern void*DAT_00de70e8[];struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct hkpCollisionListener{void**table;void Reset(){table=DAT_00de70e8;}};struct hkpEntityListener{void**table;void Reset(){table=DAT_00dcd094;}};struct hkpEntityActivationListener{void**table;void Reset(){table=DAT_00e01b5c;}};struct Owner:hkpCollisionListener,hkpEntityListener,hkpEntityActivationListener{Owner*bhkTelekinesisListener_ScalarDeletingDestructor(unsigned);};Owner*Owner::bhkTelekinesisListener_ScalarDeletingDestructor(unsigned flags){static_cast<hkpEntityActivationListener*>(this)->Reset();static_cast<hkpEntityListener*>(this)->Reset();static_cast<hkpCollisionListener*>(this)->Reset();if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}}
 }   // namespace f3m_006a3750
 
 // @f3 0x006a7620
@@ -11756,7 +11768,7 @@ extern bool DAT_0108c66c;
 extern const char DAT_00e0a554[];
 namespace f3m_006a7620 {
 namespace current6a76 {
-struct Value { const char* FUN_0047d5b0(); };
+struct Value { const char* ItemChange_GetFullName(); };
 struct Actor;
 struct Table {
 void* unk000;
@@ -12002,8 +12014,8 @@ void* unk3bc;
 void* unk3c0;
 void (__thiscall* apply)(Actor*,Value*,float,bool);
 };
-struct Actor { Table* table; Value* FUN_006f6930(int); const char* FUN_004e9a10(); };
-struct Ref { Actor* FUN_006b6c70(); };
+struct Actor { Table* table; Value* FUN_006f6930(int); const char* TESObjectREFR_GetFullName(); };
+struct Ref { Actor* MagicTarget_GetTargetAsActor(); };
 extern void __cdecl FUN_006195d0(const char*,...);
 struct Effect {
 int unk00;
@@ -12025,17 +12037,17 @@ int unk3c;
 int unk40;
 int unk44;
 Value* value;
- void FUN_006a7620();
+ void DisintegrateArmorEffect_Start();
 };
 // pdb: DisintegrateArmorEffect::Start | DisintegrateArmorEffect.obj | fnv360_0822_retail, ustr, medium
-void Effect::FUN_006a7620() {
+void Effect::DisintegrateArmorEffect_Start() {
  if(ref) {
-  Actor* actor=ref->FUN_006b6c70();
+  Actor* actor=ref->MagicTarget_GetTargetAsActor();
   if(actor) {
    value=actor->FUN_006f6930(0);
    if(value) {
     actor->table->apply(actor,value,amount,true);
-    if(DAT_0108c66c) { float magnitude=amount; FUN_006195d0(DAT_00e0a554,actor->FUN_004e9a10(),value->FUN_0047d5b0(),(double)magnitude); }
+    if(DAT_0108c66c) { float magnitude=amount; FUN_006195d0(DAT_00e0a554,actor->TESObjectREFR_GetFullName(),value->ItemChange_GetFullName(),(double)magnitude); }
    }
   }
  }
@@ -12044,20 +12056,21 @@ void Effect::FUN_006a7620() {
 }   // namespace f3m_006a7620
 
 // @f3 0x006ba8b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006ba8b0 {
 namespace serial8b0 {
-struct Context {void FUN_006defa0(void*,unsigned);void FUN_006db460(void*,unsigned);};extern Context* DAT_01079ca4;
+struct Context {void TESSaveLoadGame_SaveNumericID(void*,unsigned);void FUN_006db460(void*,unsigned);};extern Context* DAT_01079ca4;
 struct Ref {int unk00,unk04,unk08;unsigned id;};struct Vec {float x,y,z;};
-struct Owner {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; Ref* ref;unsigned char flag,unk51,unk52,unk53;float scalar;Vec first,second;void FUN_006a2fb0(void*);void FUN_006ba8b0(void*);};
+struct Owner {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; Ref* ref;unsigned char flag,unk51,unk52,unk53;float scalar;Vec first,second;void AssociatedItemEffect_SaveGame(void*);void SummonCreatureEffect_SaveGame(void*);};
 // pdb: SummonCreatureEffect::SaveGame | SummonCreatureEffect.obj | fnv360_0721_retail, vtable, low, conflict (skyrim: DisguiseEffect::InitiatePlayerDetectionFunctor::operator())
 // pdb params: apActor
-void Owner::FUN_006ba8b0(void* arg){FUN_006a2fb0(arg);unsigned id=0;if(ref)id=ref->id;DAT_01079ca4->FUN_006defa0(&id,4);DAT_01079ca4->FUN_006db460(&flag,1);if(!ref){DAT_01079ca4->FUN_006db460(&scalar,4);DAT_01079ca4->FUN_006db460(&first,12);DAT_01079ca4->FUN_006db460(&second,12);}}
+void Owner::SummonCreatureEffect_SaveGame(void* arg){AssociatedItemEffect_SaveGame(arg);unsigned id=0;if(ref)id=ref->id;DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&id,4);DAT_01079ca4->FUN_006db460(&flag,1);if(!ref){DAT_01079ca4->FUN_006db460(&scalar,4);DAT_01079ca4->FUN_006db460(&first,12);DAT_01079ca4->FUN_006db460(&second,12);}}
 }
 }   // namespace f3m_006ba8b0
 
 // @f3 0x006a1280
 namespace f3m_006a1280 {
-namespace Serialize{struct Writer{unsigned unk00,unk04,unk08;unsigned position;void BGSSaveGameBuffer_SaveFormID(unsigned,unsigned);void FUN_006e1830(const void*,unsigned,bool);void BGSSaveGameBuffer_SaveVariableSizedValue(unsigned);unsigned BGSSaveGameBuffer_StartVariableSizedValue();void FUN_006e16e0(unsigned,unsigned);};struct Form{
+namespace Serialize{struct Writer{unsigned unk00,unk04,unk08;unsigned position;void BGSSaveGameBuffer_SaveFormID(unsigned,unsigned);void FUN_006e1830(const void*,unsigned,bool);void BGSSaveGameBuffer_SaveVariableSizedValue(unsigned);unsigned BGSSaveGameBuffer_StartVariableSizedValue();void BGSSaveGameBuffer_SaveVariableSizedValue_2(unsigned,unsigned);};struct Form{
 unsigned unk00;
 unsigned unk04;
 unsigned unk08;
@@ -12098,26 +12111,27 @@ unsigned unk90;
 unsigned unk94;
 // pdb: ActiveEffect::SaveActiveEffect | ActiveEffect.obj | fnv360_0822_debug, caller_sim, low, conflict (skyrim: TESDataHandler::GetClearingData)
 // pdb params: apSaveGameBuffer, apEffect
-unsigned kind;};struct Entry{unsigned unk00,unk04,unk08,unk0c,unk10;Form*form;};struct Array{unsigned char FUN_00403810(Entry*);};struct Source{unsigned unk00,unk04,unk08;Array array;unsigned FUN_00406000();};struct Object;struct Table{void*unk00;void*unk04;void*unk08;void*unk0c;void*unk10;void(__thiscall*Save)(Object*,Writer*);};struct Object{Table*table;unsigned unk04;Source*source;Entry*entry;};void __cdecl FUN_006a1280(Writer*writer,Object*object){unsigned key=object->source?object->source->FUN_00406000():0;writer->BGSSaveGameBuffer_SaveFormID(key,0);unsigned char index=object->source->array.FUN_00403810(object->entry);writer->FUN_006e1830(&index,1,false);writer->BGSSaveGameBuffer_SaveVariableSizedValue(object->entry->form->kind);unsigned marker=writer->BGSSaveGameBuffer_StartVariableSizedValue();unsigned start=writer->position;object->table->Save(object,writer);writer->FUN_006e16e0(writer->position-start,marker);}}
+unsigned kind;};struct Entry{unsigned unk00,unk04,unk08,unk0c,unk10;Form*form;};struct Array{unsigned char EffectItemList_GetEffectItemIndex(Entry*);};struct Source{unsigned unk00,unk04,unk08;Array array;unsigned MagicItem_GetMagicItemFormID();};struct Object;struct Table{void*unk00;void*unk04;void*unk08;void*unk0c;void*unk10;void(__thiscall*Save)(Object*,Writer*);};struct Object{Table*table;unsigned unk04;Source*source;Entry*entry;};void __cdecl FUN_006a1280(Writer*writer,Object*object){unsigned key=object->source?object->source->MagicItem_GetMagicItemFormID():0;writer->BGSSaveGameBuffer_SaveFormID(key,0);unsigned char index=object->source->array.EffectItemList_GetEffectItemIndex(object->entry);writer->FUN_006e1830(&index,1,false);writer->BGSSaveGameBuffer_SaveVariableSizedValue(object->entry->form->kind);unsigned marker=writer->BGSSaveGameBuffer_StartVariableSizedValue();unsigned start=writer->position;object->table->Save(object,writer);writer->BGSSaveGameBuffer_SaveVariableSizedValue_2(writer->position-start,marker);}}
 }   // namespace f3m_006a1280
 
 // @f3 0x006a5670
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a5670 {
 namespace gate670 {
 struct Actor;struct Table {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; bool (__thiscall *first)(Actor*,int);int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; bool (__thiscall *second)(Actor*);};
 struct Actor {Table* table;int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; unsigned char active;unsigned short Actor_GetLevel();};
-struct Ref {Actor* FUN_006b6c70();};bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned,float);
-struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; float value;bool FUN_006a5670(Ref*);};
+struct Ref {Actor* MagicTarget_GetTargetAsActor();};bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned,float);
+struct Owner {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; float value;bool CalmEffect_CheckTarget(Ref*);};
 // pdb: CalmEffect::CheckTarget | CalmEffect.obj | fnv360_0721_retail, vtable, low, conflict (skyrim: ReanimateEffect::CheckTarget)
 // pdb params: apTarget
-bool Owner::FUN_006a5670(Ref* ref){if(ref){Actor* actor=ref->FUN_006b6c70();if(actor && !actor->table->first(actor,0) && !actor->table->second(actor) && actor->active){float amount=value;if(MagicFormulas_CheckTargetLevelMagnitude(actor->Actor_GetLevel(),amount))return true;}}return false;}
+bool Owner::CalmEffect_CheckTarget(Ref* ref){if(ref){Actor* actor=ref->MagicTarget_GetTargetAsActor();if(actor && !actor->table->first(actor,0) && !actor->table->second(actor) && actor->active){float amount=value;if(MagicFormulas_CheckTargetLevelMagnitude(actor->Actor_GetLevel(),amount))return true;}}return false;}
 }
 }   // namespace f3m_006a5670
 
 // @f3 0x006b97f0
 #include <new>
 namespace Factory {
-struct Heap {void* FUN_0086b930(unsigned int);};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};
 extern Heap DAT_01090a78;
 struct Object {
  int unk00;
@@ -12158,8 +12172,8 @@ struct Allocation {
 };
 // pdb: ReanimateEffect::Instantiate | ReanimateEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-Object* __cdecl FUN_006b97f0(void* first,void* second,void* third) {
- Object* object=(Object*)DAT_01090a78.FUN_0086b930(sizeof(Object));
+Object* __cdecl ReanimateEffect_Instantiate(void* first,void* second,void* third) {
+ Object* object=(Object*)DAT_01090a78.MemoryManager_Allocate(sizeof(Object));
  Allocation guard(object);
  if(object) {
   Object* result=object->FUN_006b91e0(first,second,third);
@@ -12576,31 +12590,32 @@ namespace N6A6180 {struct Actor;struct Object{
  int unknownec;
  int unknownf0;
  int unknownf4;
- bool blocked;bool FUN_006f55c0();void FUN_0078c030(Actor*);};extern Actor*DAT_0107a104;}
+ bool blocked;bool Actor_IsRunningRunOnce();void FUN_0078c030(Actor*);};extern Actor*DAT_0107a104;}
 // pdb: CommandEffect::UpdateCommandedActor | CommandEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTarget, apCaster
-void FUN_006a6180(N6A6180::Actor*actor,N6A6180::Actor*target){using namespace N6A6180;if(actor->context){if(actor->context->GetTarget()!=target)actor->context->SetTarget(target);if(!actor->blocked){Object*other=0;if(target!=N6A6180::DAT_0107a104)other=target->context->GetObject();Object*self=actor->context->GetObject();if((!other||other->type==0x12)&&(!self||!actor->FUN_006f55c0()))actor->FUN_0078c030(target);}}}
+void CommandEffect_UpdateCommandedActor(N6A6180::Actor*actor,N6A6180::Actor*target){using namespace N6A6180;if(actor->context){if(actor->context->GetTarget()!=target)actor->context->SetTarget(target);if(!actor->blocked){Object*other=0;if(target!=N6A6180::DAT_0107a104)other=target->context->GetObject();Object*self=actor->context->GetObject();if((!other||other->type==0x12)&&(!self||!actor->Actor_IsRunningRunOnce()))actor->FUN_0078c030(target);}}}
 }   // namespace f3m_006a6180
 
 // @f3 0x006b48d0
 namespace f3m_006b48d0 {
 // pdb: MagicShaderHitEffect::CheckShouldSave | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-namespace Valid{extern void*DAT_0106c868;struct Owner{unsigned unk00,unk04,unk08,unk0c,unk10,unk14;unsigned first;void*second;unsigned unk20,unk24;bool disabled;unsigned char unk29,unk2a,unk2b;unsigned unk2c;void*resource;bool FUN_006b48d0();};bool Owner::FUN_006b48d0(){if(first==0&&second&&resource&&!disabled&&resource!=DAT_0106c868)return true;return false;}}
+namespace Valid{extern void*DAT_0106c868;struct Owner{unsigned unk00,unk04,unk08,unk0c,unk10,unk14;unsigned first;void*second;unsigned unk20,unk24;bool disabled;unsigned char unk29,unk2a,unk2b;unsigned unk2c;void*resource;bool MagicShaderHitEffect_CheckShouldSave();};bool Owner::MagicShaderHitEffect_CheckShouldSave(){if(first==0&&second&&resource&&!disabled&&resource!=DAT_0106c868)return true;return false;}}
 }   // namespace f3m_006b48d0
 
 // @f3 0x006bb6e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006bb6e0 {
 namespace size6e0 {struct Context {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; unsigned char version;};extern Context* DAT_01079ca4;
-struct Owner {unsigned short FUN_006a1980(void*);unsigned FUN_006bb6e0(void*);};
+struct Owner {unsigned short ActiveEffect_GetSaveSize(void*);unsigned TelekinesisEffect_GetSaveSize(void*);};
 // pdb: TelekinesisEffect::GetSaveSize | TelekinesisEffect.obj | fnv360_0822_retail, objrun, low
 // pdb params: apActor
-unsigned Owner::FUN_006bb6e0(void* arg){unsigned size=(unsigned short)(FUN_006a1980(arg)+4);if(DAT_01079ca4->version>=64)size+=8;return size;}}
+unsigned Owner::TelekinesisEffect_GetSaveSize(void* arg){unsigned size=(unsigned short)(ActiveEffect_GetSaveSize(arg)+4);if(DAT_01079ca4->version>=64)size+=8;return size;}}
 }   // namespace f3m_006bb6e0
 
 // @f3 0x006bc6e0
 namespace ChildFactory {
 extern void* DAT_00e0c424[];
-struct Heap {void* FUN_0086b930(unsigned int);};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};
 extern Heap DAT_01090a78;
 struct Child {
  void** table;
@@ -12625,7 +12640,7 @@ struct Child {
  int index;
  void FUN_006bc930(void*,void*,void*);
  Child(void* first,void* second,void* third) {FUN_006bc930(first,second,third);table=DAT_00e0c424;index=-1;}
- static void* operator new(unsigned int size) throw() {return DAT_01090a78.FUN_0086b930(size);}
+ static void* operator new(unsigned int size) throw() {return DAT_01090a78.MemoryManager_Allocate(size);}
 };
 struct Owner;
 struct OwnerTable {
@@ -12655,10 +12670,10 @@ struct Owner {
  void* third;
  int unk10,unk14,unk18,unk1C,unk20,unk24;
  void* first;
- Child* FUN_006bc6e0();
+ Child* ValueAndConditionsEffect_Copy();
 };
 // pdb: ValueAndConditionsEffect::Copy | ValueAndConditionsEffect.obj | fnv360_0721_retail, vtable, medium
-Child* Owner::FUN_006bc6e0() {
+Child* Owner::ValueAndConditionsEffect_Copy() {
  Child* child=new Child(first,second,third);
  table->attach(this,child);
  return child;
@@ -12691,7 +12706,7 @@ unsigned unk4c;
 unsigned unk50;
 unsigned unk54;
 // pdb: ShieldEffect::Start | ShieldEffect.obj | fnv360_0721_retail, vtable, medium
-unsigned flags;bool Enabled(){return(flags>>1)&1;}};struct Entry{unsigned unk00,unk04,unk08,unk0c,unk10;Form*form;};struct Link{void*FUN_006b6c70();};struct Owner{unsigned unk00,unk04,unk08;Entry*entry;unsigned unk10,unk14,unk18;float amplitude,time;Link*link;void FUN_006bcc80();void FUN_006ba5e0(void*,float);void FUN_006ba640();};void Owner::FUN_006ba640(){FUN_006bcc80();if(entry->form->Enabled()||time==0.0f){void*target=link?link->FUN_006b6c70():0;FUN_006ba5e0(target,amplitude);}}}
+unsigned flags;bool Enabled(){return(flags>>1)&1;}};struct Entry{unsigned unk00,unk04,unk08,unk0c,unk10;Form*form;};struct Link{void*MagicTarget_GetTargetAsActor();};struct Owner{unsigned unk00,unk04,unk08;Entry*entry;unsigned unk10,unk14,unk18;float amplitude,time;Link*link;void FUN_006bcc80();void ShieldEffect_ModifyAdditionalActorValue(void*,float);void ShieldEffect_Start();};void Owner::ShieldEffect_Start(){FUN_006bcc80();if(entry->form->Enabled()||time==0.0f){void*target=link?link->MagicTarget_GetTargetAsActor():0;ShieldEffect_ModifyAdditionalActorValue(target,amplitude);}}}
 }   // namespace f3m_006ba640
 
 // @f3 0x006b24e0
@@ -12821,17 +12836,17 @@ void*(__thiscall*Get)(Source*);};struct Source{Table*table;};struct Owner{void F
 // @f3 0x006bc7f0
 namespace CopyModifierEffect {
 extern char DAT_00f6b8b4[],DAT_00f6b890[];
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-struct Effect {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; unsigned int value;void FUN_006a1080(void*);void FUN_006bc7f0(void*);};
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+struct Effect {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; unsigned int value;void ActiveEffect_CopyData(void*);void ValueModifierEffect_CopyData(void*);};
 // pdb: ValueModifierEffect::CopyData | ValueModifierEffect.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apDestination
-void Effect::FUN_006bc7f0(void* other){FUN_006a1080(other);Effect* modifier=(Effect*)FUN_00c0050a(other,0,DAT_00f6b8b4,DAT_00f6b890,0);if(modifier)modifier->value=value;}
+void Effect::ValueModifierEffect_CopyData(void* other){ActiveEffect_CopyData(other);Effect* modifier=(Effect*)__RTDynamicCast_2(other,0,DAT_00f6b8b4,DAT_00f6b890,0);if(modifier)modifier->value=value;}
 }
 
 // @f3 0x006b6d50
 namespace f3m_006b6d50 {
 namespace MatchingEntries {
-struct State {bool FUN_00402190();};
+struct State {bool EffectItem_IsUsageMonitorEffect();};
 struct Item {int unk00,unk04;void* key;State* state;unsigned char active;};
 struct Node {Item* item;Node* next;};
 struct Owner;
@@ -12840,12 +12855,12 @@ struct Owner {Table* table;bool FUN_006b6d50(void*,Item*);};
 // pdb: MagicTarget::IsLastEffect | MagicTarget.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apSpell, apLastEffect
 bool Owner::FUN_006b6d50(void* key,Item* excluded) {
- if(excluded->state->FUN_00402190()) return false;
+ if(excluded->state->EffectItem_IsUsageMonitorEffect()) return false;
  Node* node=table->getEntries(this);
  unsigned int count=0;
  while(node) {
   Item* item=node->item;
-  if(item && item->key==key && item->active && !item->state->FUN_00402190() && item!=excluded) ++count;
+  if(item && item->key==key && item->active && !item->state->EffectItem_IsUsageMonitorEffect() && item!=excluded) ++count;
   node=node->next;
  }
  return count==0;
@@ -12857,15 +12872,15 @@ bool Owner::FUN_006b6d50(void* key,Item* excluded) {
 extern char DAT_00f46078[],DAT_00f47aa8[],DAT_00f46980[];
 namespace f3m_006b4980 {
 namespace LoadMagicHitEffect {
-struct Manager {void FUN_006dcdd0(unsigned int*,unsigned int);};extern Manager* DAT_01079ca4;
-void* __cdecl TESForm_GetFormByNumericID(unsigned int);void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+struct Manager {void TESSaveLoadGame_LoadNumericID(unsigned int*,unsigned int);};extern Manager* DAT_01079ca4;
+void* __cdecl TESForm_GetFormByNumericID(unsigned int);void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Cell {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;unsigned short unk24;unsigned char type;};
 struct Reference {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38; Cell* cell;};
-struct Effect {void** methods;int unk04,unk08,unk0c,unk10,unk14,unk18;Reference* object;bool FUN_006b4980();};
+struct Effect {void** methods;int unk04,unk08,unk0c,unk10,unk14,unk18;Reference* object;bool MagicShaderHitEffect_LoadGame_2();};
 typedef void (__thiscall *Bind)(Effect*,int,Reference*);
 typedef void (__thiscall *Apply)(Effect*,int,Reference*,void*);
 // pdb: MagicShaderHitEffect::LoadGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-bool Effect::FUN_006b4980(){bool valid=true;unsigned int objectId;DAT_01079ca4->FUN_006dcdd0(&objectId,4);object=(Reference*)FUN_00c0050a(TESForm_GetFormByNumericID(objectId),0,DAT_00f46078,DAT_00f47aa8,0);if(!object||!object->cell||object->cell->type!=6)valid=false;unsigned int shaderId;DAT_01079ca4->FUN_006dcdd0(&shaderId,4);void* shader=FUN_00c0050a(TESForm_GetFormByNumericID(shaderId),0,DAT_00f46078,DAT_00f46980,0);if(!shader)valid=false;((Bind)methods[53])(this,0,object);if(valid){((Bind)methods[54])(this,0,object);((Apply)methods[55])(this,0,object,shader);}return valid;}
+bool Effect::MagicShaderHitEffect_LoadGame_2(){bool valid=true;unsigned int objectId;DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&objectId,4);object=(Reference*)__RTDynamicCast_2(TESForm_GetFormByNumericID(objectId),0,DAT_00f46078,DAT_00f47aa8,0);if(!object||!object->cell||object->cell->type!=6)valid=false;unsigned int shaderId;DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&shaderId,4);void* shader=__RTDynamicCast_2(TESForm_GetFormByNumericID(shaderId),0,DAT_00f46078,DAT_00f46980,0);if(!shader)valid=false;((Bind)methods[53])(this,0,object);if(valid){((Bind)methods[54])(this,0,object);((Apply)methods[55])(this,0,object,shader);}return valid;}
 }
 }   // namespace f3m_006b4980
 
@@ -12914,17 +12929,17 @@ unsigned kind;
 };
 struct Form { int unk00,unk04,unk08,unk0c,unk10;Descriptor* descriptor; };
 struct Effect { int unk00,unk04,unk08;Form* form; unsigned char unk10,unk11,unk12,inactive;int unk14,unk18;float magnitude;
- void FUN_006a8920(); void LightEffect_AttachLight();
+ void LightEffect_DetachLight(); void LightEffect_AttachLight();
 };
 struct Node { Effect* effect;Node* next; bool Empty(){return !next&&!effect;} };
 struct Owner;
 struct Table {void* unk00;void* unk04;Node* (__thiscall* get)(Owner*);};
 struct Owner {Table* table;};
 extern char DAT_00f6bdac,DAT_00f6b8b4;
-extern void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+extern void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 // pdb: LightEffect::AttachBestLightEffect | LightEffect.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: apTarget
-void __cdecl FUN_006a89b0(Owner* owner) {
+void __cdecl LightEffect_AttachBestLightEffect(Owner* owner) {
  if(!owner) return;
  Effect* best=0;
  Node* list=owner->table->get(owner);
@@ -12933,9 +12948,9 @@ void __cdecl FUN_006a89b0(Owner* owner) {
   while(node&&!node->Empty()) {
    Effect* effect=node->effect;
    if(effect && effect->form->descriptor->kind==0xd && !effect->inactive) {
-    Effect* candidate=(Effect*)FUN_00c0050a(effect,0,&DAT_00f6b8b4,&DAT_00f6bdac,0);
-    if(best && !(best->magnitude<candidate->magnitude)) candidate->FUN_006a8920();
-    else { if(best) best->FUN_006a8920(); best=candidate; }
+    Effect* candidate=(Effect*)__RTDynamicCast_2(effect,0,&DAT_00f6b8b4,&DAT_00f6bdac,0);
+    if(best && !(best->magnitude<candidate->magnitude)) candidate->LightEffect_DetachLight();
+    else { if(best) best->LightEffect_DetachLight(); best=candidate; }
    }
    node=node->next;
   }
@@ -12948,12 +12963,12 @@ void __cdecl FUN_006a89b0(Owner* owner) {
 namespace f3m_006a7d30 {
 // pdb: TurnUndeadEffect::GetSaveSize | TurnUndeadEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apActor
-namespace Query6a7d {struct Object{unsigned short FUN_006a1980(int);unsigned short FUN_006a7d30(int);};unsigned short Object::FUN_006a7d30(int value){unsigned short result=FUN_006a1980(value);++result;return result;}}
+namespace Query6a7d {struct Object{unsigned short ActiveEffect_GetSaveSize(int);unsigned short FUN_006a7d30(int);};unsigned short Object::FUN_006a7d30(int value){unsigned short result=ActiveEffect_GetSaveSize(value);++result;return result;}}
 }   // namespace f3m_006a7d30
 
 // @f3 0x006b8f80
 namespace current6b8 {
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 extern char DAT_00e0bf9c;
 struct FUN_006a13f0 { void* table;
@@ -12978,8 +12993,8 @@ FUN_006a13f0(void*,void*,void*);
 };
 struct Effect : FUN_006a13f0 {
  Effect(void* a,void* b,void* c):FUN_006a13f0(a,b,c) { table=&DAT_00e0bf9c; }
- static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
- static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+ static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 // pdb: OpenEffect::Instantiate | OpenEffect.obj | fnv360_0721_retail, caller_sim, low
 // pdb params: apCaster, apSpell, apEffect
@@ -12989,17 +13004,17 @@ Effect* __cdecl FUN_006b8f80(void* a,void* b,void* c) { return new Effect(a,b,c)
 // @f3 0x006b9eb0
 namespace f3m_006b9eb0 {
 struct ActiveEffect {virtual ~ActiveEffect();int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;};
-namespace ScriptHeapA {struct Heap {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
-struct ScriptEffect:ActiveEffect {void* script;unsigned int state;ScriptEffect(void*,void*,void*);static void* operator new(unsigned int size){return ScriptHeapA::DAT_01090a78.FUN_0086b930(size);}static void operator delete(void* p){ScriptHeapA::DAT_01090a78.FUN_0086ba60(p);}};
+namespace ScriptHeapA {struct Heap {void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
+struct ScriptEffect:ActiveEffect {void* script;unsigned int state;ScriptEffect(void*,void*,void*);static void* operator new(unsigned int size){return ScriptHeapA::DAT_01090a78.MemoryManager_Allocate(size);}static void operator delete(void* p){ScriptHeapA::DAT_01090a78.MemoryManager_Deallocate(p);}};
 // pdb: ScriptEffect::Instantiate | ScriptEffect.obj | fnv360_0721_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-ScriptEffect* __cdecl FUN_006b9eb0(void* a,void* b,void* c){return new ScriptEffect(a,b,c);}
+ScriptEffect* __cdecl ScriptEffect_Instantiate(void* a,void* b,void* c){return new ScriptEffect(a,b,c);}
 }   // namespace f3m_006b9eb0
 
 // @f3 0x006b1980
 namespace f3m_006b1980 {
 // pdb: MagicHitEffect::MagicHitEffect | MagicHitEffect.obj | fnv360_0822_retail, call_seq, medium
-namespace Init{extern void*DAT_00e0b30c[];extern const float DAT_00db9568;struct Owner{void**table;unsigned unk04;float value;unsigned unk0c,unk10,unk14;void*first;void*second;float elapsed;bool active;void FUN_005af350(unsigned,float);Owner*FUN_006b1980();};Owner*Owner::FUN_006b1980(){FUN_005af350(0,0.0f);elapsed=0.0f;table=DAT_00e0b30c;second=0;value=3.402823466e+38F;first=0;active=false;return this;}}
+namespace Init{extern void*DAT_00e0b30c[];extern const float DAT_00db9568;struct Owner{void**table;unsigned unk04;float value;unsigned unk0c,unk10,unk14;void*first;void*second;float elapsed;bool active;void FUN_005af350(unsigned,float);Owner*MagicHitEffect_Constructor();};Owner*Owner::MagicHitEffect_Constructor(){FUN_005af350(0,0.0f);elapsed=0.0f;table=DAT_00e0b30c;second=0;value=3.402823466e+38F;first=0;active=false;return this;}}
 }   // namespace f3m_006b1980
 
 // @f3 0x006aff00
@@ -13011,17 +13026,17 @@ struct Menu {
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void SetTarget(void* target);
-    void FUN_006aee30(float start, int a, int b, float end, int c);
-    void FUN_006aff00(void* target, int a, int b);
+    void MagicCaster_FindTargets(float start, int a, int b, float end, int c);
+    void MagicCaster_CastWornEnchantment(void* target, int a, int b);
 };
 }
 // pdb: MagicCaster::CastWornEnchantment | MagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, apSource, abLoadCast
-void n6aff00::Menu::FUN_006aff00(void* target, int a, int b)
+void n6aff00::Menu::MagicCaster_CastWornEnchantment(void* target, int a, int b)
 {
     if (target) {
         SetTarget(target);
-        FUN_006aee30(0.0f, a, b, 1.0f, 0);
+        MagicCaster_FindTargets(0.0f, a, b, 1.0f, 0);
     }
 }
 }   // namespace f3m_006aff00
@@ -13064,7 +13079,7 @@ bool n6b6e10::Menu::MagicTarget_HasEffect(int id)
 
 // @f3 0x006a7520
 namespace f3m_006a7520 {
-namespace EffectFactory{struct Heap{void*FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern void* DAT_00e0a484[];struct Effect{void**table;
+namespace EffectFactory{struct Heap{void*MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern void* DAT_00e0a484[];struct Effect{void**table;
 unsigned unk04;
 unsigned unk08;
 unsigned unk0c;
@@ -13084,17 +13099,17 @@ unsigned unk40;
 unsigned unk44;
 unsigned unk48;
 // pdb: DetectLifeEffect::Copy | DetectLifeEffect.obj | fnv360_0822_retail, objrun_open, low
-void FUN_006bc930(void*,void*,void*);};struct Pending{Effect*effect;~Pending(){if(effect)DAT_01090a78.FUN_0086ba60(effect);}};Effect* __cdecl FUN_006a7520(void*first,void*second,void*third){Pending pending={(Effect*)DAT_01090a78.FUN_0086b930(sizeof(Effect))};Effect*effect=pending.effect;Effect*result=0;if(effect){effect->FUN_006bc930(first,second,third);effect->table=DAT_00e0a484;result=effect;}pending.effect=0;return result;}}
+void FUN_006bc930(void*,void*,void*);};struct Pending{Effect*effect;~Pending(){if(effect)DAT_01090a78.MemoryManager_Deallocate(effect);}};Effect* __cdecl FUN_006a7520(void*first,void*second,void*third){Pending pending={(Effect*)DAT_01090a78.MemoryManager_Allocate(sizeof(Effect))};Effect*effect=pending.effect;Effect*result=0;if(effect){effect->FUN_006bc930(first,second,third);effect->table=DAT_00e0a484;result=effect;}pending.effect=0;return result;}}
 }   // namespace f3m_006a7520
 
 // @f3 0x006b0140
 namespace f3m_006b0140 {
 namespace ClearEffectNodes {
 struct Node {int unk00,unk04;Node* next;};
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8;int unkac;int unkb0;int unkb4;int unkb8;int unkbc; Node* head;void MagicFogProjectile_ClearTargetList();};
 // pdb: MagicFogProjectile::ClearTargetList | MagicFogProjectile.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
-void Owner::MagicFogProjectile_ClearTargetList(){while(head){Node* node=head;head=node->next;DAT_01090a78.FUN_0086ba60(node);}head=0;}
+void Owner::MagicFogProjectile_ClearTargetList(){while(head){Node* node=head;head=node->next;DAT_01090a78.MemoryManager_Deallocate(node);}head=0;}
 }
 }   // namespace f3m_006b0140
 
@@ -13118,7 +13133,7 @@ void*unk34;
 void*unk38;
 void*unk3c;
 void*unk40;
-void(__thiscall*Copy)(Effect*,Effect*);};extern void*DAT_00e0a6ac[];struct Heap{void*FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Effect{Table*table;unsigned unk04;void*first;void*second;
+void(__thiscall*Copy)(Effect*,Effect*);};extern void*DAT_00e0a6ac[];struct Heap{void*MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Effect{Table*table;unsigned unk04;void*first;void*second;
 unsigned unk10;
 unsigned unk14;
 unsigned unk18;
@@ -13135,20 +13150,20 @@ unsigned unk40;
 unsigned unk44;
 unsigned unk48;
 // pdb: FrenzyEffect::Copy | FrenzyEffect.obj | fnv360_0721_retail, vtable, medium
-bool active;unsigned char unk4d,unk4e,unk4f;void FUN_006bc930(void*,void*,void*);Effect*Initialize(void*a,void*b,void*c){FUN_006bc930(a,b,c);table=(Table*)DAT_00e0a6ac;active=false;return this;}Effect*FUN_006a7db0();};struct Pending{Effect*effect;~Pending(){if(effect)DAT_01090a78.FUN_0086ba60(effect);}};Effect*Effect::FUN_006a7db0(){Effect*copy;{Pending pending={(Effect*)DAT_01090a78.FUN_0086b930(sizeof(Effect))};copy=pending.effect?pending.effect->Initialize(third,first,second):0;copy->active=active;pending.effect=0;}table->Copy(this,copy);return copy;}}
+bool active;unsigned char unk4d,unk4e,unk4f;void FUN_006bc930(void*,void*,void*);Effect*Initialize(void*a,void*b,void*c){FUN_006bc930(a,b,c);table=(Table*)DAT_00e0a6ac;active=false;return this;}Effect*FrenzyEffect_Copy();};struct Pending{Effect*effect;~Pending(){if(effect)DAT_01090a78.MemoryManager_Deallocate(effect);}};Effect*Effect::FrenzyEffect_Copy(){Effect*copy;{Pending pending={(Effect*)DAT_01090a78.MemoryManager_Allocate(sizeof(Effect))};copy=pending.effect?pending.effect->Initialize(third,first,second):0;copy->active=active;pending.effect=0;}table->Copy(this,copy);return copy;}}
 }   // namespace f3m_006a7db0
 
 // @f3 0x006a7820
 namespace f3m_006a7820 {
 namespace LoadEffectOwnedObject {
 struct Manager {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c; unsigned char version;void FUN_006db490(int*,unsigned int);};extern Manager* DAT_01079ca4;
-struct Owned {void FUN_0047fd30();};struct Service {Owned* FUN_00483eb0(int,bool);};struct Query {Service* FUN_0040ab00();};
+struct Owned {void FUN_0047fd30();};struct Service {Owned* InventoryChanges_GetWornItem(int,bool);};struct Query {Service* FUN_0040ab00();};
 struct Actor {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c; Query query;};
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Effect {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; Owned* object;void ActiveEffect_LoadGame(Actor*);void FUN_006a7820(Actor*);};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct Effect {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; Owned* object;void ActiveEffect_LoadGame(Actor*);void DisintegrateArmorEffect_LoadGame(Actor*);};
 // pdb: DisintegrateArmorEffect::LoadGame | DisintegrateArmorEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Effect::FUN_006a7820(Actor* actor){ActiveEffect_LoadGame(actor);if(DAT_01079ca4->version>=55){int id;DAT_01079ca4->FUN_006db490(&id,4);if(id!=-1){Service* service=actor->query.FUN_0040ab00();if(service)object=service->FUN_00483eb0(id,true);Owned* old=object;if(old){old->FUN_0047fd30();DAT_01090a78.FUN_0086ba60(old);}}}}
+void Effect::DisintegrateArmorEffect_LoadGame(Actor* actor){ActiveEffect_LoadGame(actor);if(DAT_01079ca4->version>=55){int id;DAT_01079ca4->FUN_006db490(&id,4);if(id!=-1){Service* service=actor->query.FUN_0040ab00();if(service)object=service->InventoryChanges_GetWornItem(id,true);Owned* old=object;if(old){old->FUN_0047fd30();DAT_01090a78.MemoryManager_Deallocate(old);}}}}
 }
 }   // namespace f3m_006a7820
 
@@ -13231,10 +13246,10 @@ namespace N6B0620 {struct Node{int unknown00,unknown04;Node*next;};struct Manage
  int unknowna0;
  int unknowna4;
  int unknowna8;
- unsigned mode;int unknownb0,unknownb4,unknownb8,unknownbc;Node*list;unsigned short FUN_006b3a00(unsigned);unsigned FUN_006b0620(unsigned);};}
+ unsigned mode;int unknownb0,unknownb4,unknownb8,unknownbc;Node*list;unsigned short MagicProjectile_GetSaveSize(unsigned);unsigned MagicFogProjectile_GetSaveSize(unsigned);};}
 // pdb: MagicFogProjectile::GetSaveSize | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-unsigned N6B0620::Owner::FUN_006b0620(unsigned flags){unsigned size=(unsigned short)(FUN_006b3a00(flags)+20);if(mode==1)size+=4;if(DAT_01079ca4->version>=0x71){size+=6;for(Node*node=list;node;node=node->next)size+=5;}return size;}
+unsigned N6B0620::Owner::MagicFogProjectile_GetSaveSize(unsigned flags){unsigned size=(unsigned short)(MagicProjectile_GetSaveSize(flags)+20);if(mode==1)size+=4;if(DAT_01079ca4->version>=0x71){size+=6;for(Node*node=list;node;node=node->next)size+=5;}return size;}
 }   // namespace f3m_006b0620
 
 // @f3 0x006a5c40
@@ -13464,13 +13479,14 @@ namespace N6A5C40 {extern bool DAT_0116ef70;extern int DAT_0116efb0;struct Targe
  void*unknown374;
  void*unknown378;
  void*unknown37c;
- void(__thiscall*act)(Target*,int,float);};struct Target{Table*table;__forceinline void Act(int mode,float value){table->act(this,mode,value);}void Actor_UpdateAlpha();};struct Owner{void FUN_0078c030(Target*);void FUN_006a5c40(Target*);};}
+ void(__thiscall*act)(Target*,int,float);};struct Target{Table*table;__forceinline void Act(int mode,float value){table->act(this,mode,value);}void Actor_UpdateAlpha();};struct Owner{void FUN_0078c030(Target*);void ChameleonEffect_Revert(Target*);};}
 // pdb: ChameleonEffect::Revert | ChameleonEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void N6A5C40::Owner::FUN_006a5c40(Target*target){FUN_0078c030(target);if(DAT_0116ef70&&DAT_0116efb0>=2)target->Act(1,0.0f);else target->Actor_UpdateAlpha();}
+void N6A5C40::Owner::ChameleonEffect_Revert(Target*target){FUN_0078c030(target);if(DAT_0116ef70&&DAT_0116efb0>=2)target->Act(1,0.0f);else target->Actor_UpdateAlpha();}
 }   // namespace f3m_006a5c40
 
 // @f3 0x006a7d80
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a7d80 {
 namespace LoadEffect{struct Reader{void FUN_006db490(void*,unsigned);};extern Reader*DAT_01079ca4;struct Owner{
 unsigned unk00;
@@ -13494,7 +13510,7 @@ unsigned unk44;
 unsigned unk48;
 // pdb: FrenzyEffect::LoadGame | FrenzyEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apActor
-bool active;void ActiveEffect_LoadGame(void*);void FUN_006a7d80(void*);};void Owner::FUN_006a7d80(void*context){ActiveEffect_LoadGame(context);DAT_01079ca4->FUN_006db490(&active,sizeof(active));}}
+bool active;void ActiveEffect_LoadGame(void*);void FrenzyEffect_LoadGame(void*);};void Owner::FrenzyEffect_LoadGame(void*context){ActiveEffect_LoadGame(context);DAT_01079ca4->FUN_006db490(&active,sizeof(active));}}
 }   // namespace f3m_006a7d80
 
 // @f3 0x006a79c0
@@ -13502,7 +13518,7 @@ extern bool DAT_0108c66c;
 extern const char DAT_00e0a5f4[];
 namespace f3m_006a79c0 {
 namespace n6a79c0 {
-struct Item { const char* FUN_0047d5b0(); };
+struct Item { const char* ItemChange_GetFullName(); };
 struct Process {
     virtual void v000();
     virtual void v001();
@@ -13833,24 +13849,24 @@ struct Actor {
     virtual void Apply(Item* item, float amount, int flag);
     char pad4[0x5c];
     Process* process;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
-struct Target { Actor* FUN_006b6c70(); };
+struct Target { Actor* MagicTarget_GetTargetAsActor(); };
 void __cdecl FUN_006195d0(const char* fmt, ...);
 struct Menu {
     char pad[0x1c];
     float amount;
     char pad20[4];
     Target* target;
-    void FUN_006a79c0();
+    void DisintegrateWeaponEffect_Start();
 };
 }
 // pdb: DisintegrateWeaponEffect::Start | DisintegrateWeaponEffect.obj | fnv360_0822_retail, ustr, medium
-void n6a79c0::Menu::FUN_006a79c0()
+void n6a79c0::Menu::DisintegrateWeaponEffect_Start()
 {
     if (!target)
         return;
-    Actor* actor = target->FUN_006b6c70();
+    Actor* actor = target->MagicTarget_GetTargetAsActor();
     if (!actor)
         return;
     Item* item = actor->process->GetItem();
@@ -13858,7 +13874,7 @@ void n6a79c0::Menu::FUN_006a79c0()
         actor->Apply(item, amount, 0);
     if (DAT_0108c66c) {
         float v = amount;
-        FUN_006195d0(DAT_00e0a5f4, actor->FUN_004e9a10(), item->FUN_0047d5b0(), v);
+        FUN_006195d0(DAT_00e0a5f4, actor->TESObjectREFR_GetFullName(), item->ItemChange_GetFullName(), v);
     }
 }
 }   // namespace f3m_006a79c0
@@ -13905,8 +13921,8 @@ clear_flag:
 // @f3 0x006a6ce0
 namespace f3m_006a6ce0 {
 struct Base6bc930 {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     Base6bc930(int a, int b, int c);
     virtual ~Base6bc930();
     int unk04;
@@ -14032,10 +14048,10 @@ struct Obj {
     virtual unsigned short GetSize(int a, int b);
     char pad[0x1c - 4];
     int unk1c;
-    unsigned short FUN_006b4900();
+    unsigned short MagicShaderHitEffect_GetSaveSize_2();
 };
 // pdb: MagicShaderHitEffect::GetSaveSize | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-unsigned short Obj::FUN_006b4900()
+unsigned short Obj::MagicShaderHitEffect_GetSaveSize_2()
 {
     unsigned short size = GetSize(0, unk1c);
     size += 8;
@@ -14045,18 +14061,19 @@ unsigned short Obj::FUN_006b4900()
 }   // namespace f3m_006b4900
 
 // @f3 0x006ad260
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006ad260 {
 namespace n6ad260 {
 struct Obj;
-void __cdecl FUN_00401dd0(Obj* obj, int a, int b, int c);
+void __cdecl EffectArchetypes_Activate(Obj* obj, int a, int b, int c);
 struct Obj {
-    void FUN_006ad260(int a, int b, int c);
+    void MagicCaster_CreateActiveEffect(int a, int b, int c);
 };
 // pdb: MagicCaster::CreateActiveEffect | MagicCaster.obj | fnv360_0822_debug, vtable, low, conflict (skyrim: MagicCaster::StartCastImpl)
 // pdb params: apSpell, apEffectItem, apSource
-void Obj::FUN_006ad260(int a, int b, int c)
+void Obj::MagicCaster_CreateActiveEffect(int a, int b, int c)
 {
-    FUN_00401dd0(this, a, b, c);
+    EffectArchetypes_Activate(this, a, b, c);
 }
 }
 }   // namespace f3m_006ad260
@@ -14071,11 +14088,11 @@ struct Second {
     virtual void v1();
     virtual void v2();
     virtual bool IsValid();
-    Derived* FUN_006b6c70();
+    Derived* MagicTarget_GetTargetAsActor();
 };
 struct Derived : First, Second {};
 // pdb: MagicTarget::GetTargetAsActor | MagicTarget.obj | fnv360_0822_retail, call_seq, medium
-Derived* Second::FUN_006b6c70()
+Derived* Second::MagicTarget_GetTargetAsActor()
 {
     if (IsValid())
         return static_cast<Derived*>(this);
@@ -14087,7 +14104,7 @@ Derived* Second::FUN_006b6c70()
 // @f3 0x006b7330
 namespace f3m_006b7330 {
 namespace n6b7330 {
-struct Key { bool FUN_004028b0(void* other); };
+struct Key { bool EffectItem_Compare(void* other); };
 struct Form { char pad[0xc]; void* key; };
 struct Item {
     int unk00;
@@ -14099,7 +14116,7 @@ struct Item {
     char pad14[0x28 - 0x14];
     int target;
     __forceinline int MatchesTarget(int t) { if (t) return target == t; return 1; }
-    __forceinline int MatchesForm(Form* form) { if (form) { void* other = form->key; return !key->FUN_004028b0(other); } return 1; }
+    __forceinline int MatchesForm(Form* form) { if (form) { void* other = form->key; return !key->EffectItem_Compare(other); } return 1; }
 };
 struct Node { Item* item; Node* next; };
 struct Owner {
@@ -14133,6 +14150,7 @@ bool Owner::FUN_006b7330(int type, int target, Form* form)
 }   // namespace f3m_006b7330
 
 // @f3 0x006a2630
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n6a2630 {
 struct Ref {
     virtual void v000();
@@ -14185,7 +14203,7 @@ struct Ref {
     virtual void Update(int arg);
 };
 struct Node { Ref* item; Node* next; };
-struct Manager { void FUN_00793f90(Ref* ref); };
+struct Manager { void ProcessLists_AddTempEffect(Ref* ref); };
 extern Manager DAT_0107c0a0;
 struct Base { char pad[0x58]; unsigned int flags; };
 struct Inner { char pad[0x14]; Base* base; };
@@ -14194,21 +14212,21 @@ struct Cell {
     Inner* inner;
     char pad10[0x40 - 0x10];
     Node* refs;
-    void FUN_006a17d0();
-    void FUN_006a2630(int arg);
+    void ActiveEffect_StartSound();
+    void ActiveEffect_FinishLoadGame(int arg);
 };
 // pdb: ActiveEffect::FinishLoadGame | ActiveEffect.obj | fnv360_0721_retail, vtable, low, conflict (skyrim: ActiveEffect::ShouldDispelOnDeath)
 // pdb params: apLoadGameBuffer
-void Cell::FUN_006a2630(int arg)
+void Cell::ActiveEffect_FinishLoadGame(int arg)
 {
     if ((char)(inner->base->flags >> 10) & 1)
-        FUN_006a17d0();
+        ActiveEffect_StartSound();
     for (Node* n = refs; n; n = n->next)
     {
         if (Ref* r = n->item)
         {
             r->Update(arg);
-            DAT_0107c0a0.FUN_00793f90(r);
+            DAT_0107c0a0.ProcessLists_AddTempEffect(r);
         }
     }
 }
@@ -14216,19 +14234,19 @@ void Cell::FUN_006a2630(int arg)
 
 // @f3 0x006ba560
 namespace n6ba560 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* memory); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 }
 class FUN_006ba480 {
   public:
     FUN_006ba480(int a, int b, int c);
     char pad[0x50];
-    static void* operator new(unsigned int size) { return n6ba560::DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { n6ba560::DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return n6ba560::DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { n6ba560::DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 // pdb: ShieldEffect::Instantiate | ShieldEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-FUN_006ba480* __cdecl FUN_006ba560(int a, int b, int c)
+FUN_006ba480* __cdecl ShieldEffect_Instantiate(int a, int b, int c)
 {
     return new FUN_006ba480(a, b, c);
 }
@@ -14237,7 +14255,7 @@ FUN_006ba480* __cdecl FUN_006ba560(int a, int b, int c)
 namespace f3m_006a2690 {
 namespace n6a2690 {
 struct Node { void* item; Node* next; };
-struct Stream { int BGSSaveGameBuffer_StartVariableSizedValue(); void FUN_006e16e0(int count, int mark); };
+struct Stream { int BGSSaveGameBuffer_StartVariableSizedValue(); void BGSSaveGameBuffer_SaveVariableSizedValue_2(int count, int mark); };
 void __cdecl FUN_006a1280(Stream* s, void* item);
 // pdb: ActiveEffect::SaveActiveEffectList | ActiveEffect.obj | fnv360_0822_debug, caller_sim, low, conflict (skyrim: ActiveEffect::ClearTarget)
 // pdb params: apSaveGameBuffer, apActiveEffectList
@@ -14251,23 +14269,23 @@ void __cdecl FUN_006a2690(Stream* s, Node* node)
             count++;
         }
     }
-    s->FUN_006e16e0(count, mark);
+    s->BGSSaveGameBuffer_SaveVariableSizedValue_2(count, mark);
 }
 }
 }   // namespace f3m_006a2690
 
 // @f3 0x006a6650
 namespace n6a6650 {
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f60b54;
-struct SoundHandle { int unk00; int unk04; int unk08; void FUN_00bd00c0(); };
-struct Audio { SoundHandle FUN_00bcfcd0(const char* name, int flags, int unk); };
+struct SoundHandle { int unk00; int unk04; int unk08; void BSSoundHandle_Play(); };
+struct Audio { SoundHandle BSAudio_GetSoundHandleByName(const char* name, int flags, int unk); };
 extern Audio* DAT_011790c8;
 struct Globals { char pad[0x5b8]; bool unk5b8; };
 extern Globals* DAT_0107a104;
 extern bool DAT_0107801c;
 extern float DAT_00f62bbc;
-int __cdecl FUN_006a6520(float value, int unk);
+int __cdecl TESImageSpaceModifier_GetConcussion(float value, int unk);
 void __cdecl ImageSpaceModifierInstanceForm_Trigger(int id);
 struct Handler { virtual void v0(); virtual void v1(); virtual int v2(int type); };
 struct Actor;
@@ -14497,24 +14515,24 @@ struct Actor {
     Process* process;
     char pad64[0x9c - 0x64];
     Handler handler;
-    float FUN_006fa030();
+    float Actor_GetPerceptionCondition();
 };
 struct Obj {
     char pad[0x48];
     float timer;
-    void FUN_006a6650(Actor* actor);
+    void ConcussionEffect_CheckApplyConcussion(Actor* actor);
 };
 // pdb: ConcussionEffect::CheckApplyConcussion | ConcussionEffect.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apTarget
-void Obj::FUN_006a6650(Actor* actor)
+void Obj::ConcussionEffect_CheckApplyConcussion(Actor* actor)
 {
     if (timer > DAT_00f62bbc) {
         timer = 0.0f;
-        if (actor->FUN_006fa030() == 0.0f && !actor->handler.v2(0x48)) {
+        if (actor->Actor_GetPerceptionCondition() == 0.0f && !actor->handler.v2(0x48)) {
             DAT_0107801c = true;
             if (actor->v215() && !DAT_0107a104->unk5b8) {
-                ImageSpaceModifierInstanceForm_Trigger(FUN_006a6520(*DAT_00f60b54.FUN_00401eb0(), 0));
-                DAT_011790c8->FUN_00bcfcd0("FXCrippleHead", 0x101, 0).FUN_00bd00c0();
+                ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier_GetConcussion(*DAT_00f60b54.Setting_GetFloat(), 0));
+                DAT_011790c8->BSAudio_GetSoundHandleByName("FXCrippleHead", 0x101, 0).BSSoundHandle_Play();
             }
             actor->process->v16(actor, 0, 2, 1, 0, 1);
             DAT_0107801c = false;
@@ -14527,18 +14545,18 @@ void Obj::FUN_006a6650(Actor* actor)
 namespace f3m_006bc860 {
 namespace Adjust6bc8 {
 struct Member;struct MemberTable{int unk00,unk04,unk08;float (__thiscall* query)(Member*,unsigned);};struct Member{MemberTable* table;};
-struct Data{int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; Member member;};struct Parent{Data* FUN_006b6c70();};
+struct Data{int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; Member member;};struct Parent{Data* MagicTarget_GetTargetAsActor();};
 struct Object;struct Table{int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; unsigned (__thiscall* type)(Object*);};
-struct Object{Table* table;int unk004; int unk008; int unk00c; int unk010; int unk014; unsigned flags;int unk01c; int unk020; Parent* parent;float FUN_006bc860(float);};
+struct Object{Table* table;int unk004; int unk008; int unk00c; int unk010; int unk014; unsigned flags;int unk01c; int unk020; Parent* parent;float ValueModifierEffect_CheckAdjustNoNegativeMagnitude(float);};
 inline bool InR(int t,int lo,int hi){return t>=lo && t<=hi;}
 // pdb: ValueModifierEffect::CheckAdjustNoNegativeMagnitude | ValueModifierEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afMagnitude
-float Object::FUN_006bc860(float value){
+float Object::ValueModifierEffect_CheckAdjustNoNegativeMagnitude(float value){
  float result=value;
  if((unsigned char)(flags>>7)&1) return value;
  {
   if((InR(table->type(this),5,11) || InR(table->type(this),12,31) || InR(table->type(this),32,45)) && value<=0){
-   Data* data=parent?parent->FUN_006b6c70():0;
+   Data* data=parent?parent->MagicTarget_GetTargetAsActor():0;
    Member* receiver=&data->member;MemberTable* methods=receiver->table;
    float sum=value+methods->query(receiver,table->type(this));
    if(sum<0)result=value-sum;
@@ -14554,8 +14572,8 @@ extern int DAT_00e0a4fc;
 namespace f3m_006a76a0 {
 namespace f3m_006a76a0 {
 struct Q76a0 {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void FUN_006a13f0(int first, int second, int third);
     Q76a0(int first, int second, int third)
     {
@@ -14570,7 +14588,7 @@ struct Q76a0 {
 }
 // pdb: DisintegrateArmorEffect::Instantiate | DisintegrateArmorEffect.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-f3m_006a76a0::Q76a0* __cdecl FUN_006a76a0(int first, int second, int third)
+f3m_006a76a0::Q76a0* __cdecl DisintegrateArmorEffect_Instantiate(int first, int second, int third)
 {
     return new f3m_006a76a0::Q76a0(first, second, third);
 }
@@ -14579,26 +14597,26 @@ f3m_006a76a0::Q76a0* __cdecl FUN_006a76a0(int first, int second, int third)
 // @f3 0x006a56f0
 namespace f3m_006a56f0 {
 namespace n6a56f0 {
-struct Thing { void FUN_00798b00(); };
+struct Thing { void CombatController_StartCalmed(); };
 struct Actor {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151(); virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158(); virtual void v159(); virtual void v160(); virtual void v161(); virtual void v162(); virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166(); virtual void v167(); virtual void v168(); virtual void v169(); virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174(); virtual void v175(); virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182(); virtual void v183(); virtual void v184(); virtual void v185(); virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190(); virtual void v191(); virtual void v192(); virtual void v193(); virtual void v194(); virtual void v195(); virtual void v196(); virtual void v197(); virtual void v198(); virtual void v199(); virtual void v200(); virtual void v201(); virtual void v202(); virtual void v203(); virtual void v204(); virtual void v205(); virtual void v206(); virtual void v207(); virtual void v208(); virtual void v209(); virtual void v210(); virtual void v211(); virtual void v212(); virtual void v213(); virtual void v214(); virtual void v215(); virtual void v216(); virtual void v217(); virtual void v218(); virtual void v219(); virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223(); virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228(); virtual void v229(); virtual void v230(); virtual void v231(); virtual void v232(); virtual void v233(); virtual void v234(); virtual void v235(); virtual void v236(); virtual void v237(); virtual void v238(); virtual void v239(); virtual void v240(); virtual void v241(); virtual void v242(); virtual void v243(); virtual void v244(); virtual void v245(); virtual void v246(); virtual void v247(); virtual void v248(); virtual void v249(); virtual void v250(); virtual void v251(); virtual void v252(); virtual void v253(); virtual void v254(); virtual void v255(); virtual void v256(); virtual void v257(); virtual void v258(); virtual void v259(); virtual void v260(); virtual void v261(); virtual void v262(); 
     virtual Thing* v263();
 };
-struct Ref { Actor* FUN_006b6c70(); };
+struct Ref { Actor* MagicTarget_GetTargetAsActor(); };
 struct Obj {
     char pad[0x24];
     Ref* ref;
     void FUN_006bcc80();
-    void FUN_006a56f0();
+    void CalmEffect_Start();
 };
 // pdb: CalmEffect::Start | CalmEffect.obj | fnv360_0721_retail, vtable, medium
-void Obj::FUN_006a56f0()
+void Obj::CalmEffect_Start()
 {
     FUN_006bcc80();
     if (ref) {
-        Actor* actor = ref->FUN_006b6c70();
+        Actor* actor = ref->MagicTarget_GetTargetAsActor();
         if (actor && actor->v263())
-            actor->v263()->FUN_00798b00();
+            actor->v263()->CombatController_StartCalmed();
     }
 }
 }
@@ -14607,13 +14625,13 @@ void Obj::FUN_006a56f0()
 // @f3 0x006b9870
 namespace f3m_006b9870 {
 
-short __stdcall FUN_006a1980(int value);
+short __stdcall ActiveEffect_GetSaveSize(int value);
 
 // pdb: ReanimateEffect::GetSaveSize | ReanimateEffect.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: ReanimateEffect::~ReanimateEffect)
 // pdb params: apActor
 short __stdcall FUN_006b9870(int value)
 {
-    short result = FUN_006a1980(value);
+    short result = ActiveEffect_GetSaveSize(value);
     result += 0x24;
     return result;
 }
@@ -14627,22 +14645,22 @@ struct Item {
     unsigned int flags;
     char pad1c[0x44 - 0x1c];
     int unk44;
-    void FUN_006a1630(float time, int flag);
+    void ActiveEffect_EvaluateConditions(float time, int flag);
 };
 struct Node { Item* item; Node* next; };
 struct Owner {
     virtual void v0(); virtual void v1();
     virtual Node* v2();
-    void FUN_006b7520();
+    void MagicTarget_EvaluateSpellConditions();
 };
 // pdb: MagicTarget::EvaluateSpellConditions | MagicTarget.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: TESObjectREFR::QIsPlayer)
-void Owner::FUN_006b7520()
+void Owner::MagicTarget_EvaluateSpellConditions()
 {
     for (Node* node = v2(); node; ) {
         Item* item = node->item;
         node = node->next;
         if (item && (((char)(item->flags >> 7) & 1) || item->unk44))
-            item->FUN_006a1630(0.0f, 1);
+            item->ActiveEffect_EvaluateConditions(0.0f, 1);
     }
 }
 }
@@ -14672,12 +14690,12 @@ struct Self6a10f0 {
     int unk34;
     int unk38;
     Arg6a10f0* unk3C;
-    void FUN_006a10f0(Arg6a10f0* arg);
+    void ActiveEffect_SetEnchantmentSource(Arg6a10f0* arg);
 };
 
 // pdb: ActiveEffect::SetEnchantmentSource | ActiveEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSource
-void Self6a10f0::FUN_006a10f0(Arg6a10f0* arg)
+void Self6a10f0::ActiveEffect_SetEnchantmentSource(Arg6a10f0* arg)
 {
     unk3C = arg;
     if (arg != 0 && (arg->unk04 == 0x18 || arg->unk04 == 0x1a))
@@ -14715,24 +14733,25 @@ namespace f3m_006b0130 {
 namespace f3m_006b0130 {
 
 struct Owner {
-    bool FUN_006aff40(int value);
-    bool FUN_006b0130();
+    bool MagicCaster_ReleaseCast(int value);
+    bool MagicCaster_StartCast();
 };
 
 // pdb: MagicCaster::StartCast | MagicCaster.obj | fnv360_0822_retail, vtable, medium
-bool Owner::FUN_006b0130() {
-    return FUN_006aff40(0);
+bool Owner::MagicCaster_StartCast() {
+    return MagicCaster_ReleaseCast(0);
 }
 
 }
 }   // namespace f3m_006b0130
 
 // @f3 0x006a68d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a68d0 {
 struct HelperOwner;
 
 struct HelperOwner {
-    int FUN_006b70e0(int value);
+    int MagicTarget_Dispel_3(int value);
     int FUN_006b8530(int value, int flags);
 };
 
@@ -14758,16 +14777,16 @@ struct Owner {
     int unk48;
     int unk4C;
 
-    int FUN_006a68d0();
+    int CureEffect_Start();
 };
 
 // pdb: CureEffect::Start | CureEffect.obj | fnv360_0721_retail, vtable, low
-int Owner::FUN_006a68d0()
+int Owner::CureEffect_Start()
 {
     int value = unk4C;
 
     if (value == -1)
-        return unk24->FUN_006b70e0(unk48);
+        return unk24->MagicTarget_Dispel_3(unk48);
 
     return unk24->FUN_006b8530(value, 0);
 }
@@ -14789,11 +14808,11 @@ struct Obj6a8d60 {
     int unk20;
     int unk24;
     float f28;
-    float FUN_006a8d60(float x);
+    float MobileObject_GetHeading(float x);
 };
 // pdb: MobileObject::GetHeading | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abIgnoreImmobile
-float __thiscall Obj6a8d60::FUN_006a8d60(float x) { return f28; }
+float __thiscall Obj6a8d60::MobileObject_GetHeading(float x) { return f28; }
 }
 }   // namespace f3m_006a8d60
 
@@ -14816,22 +14835,22 @@ public:
     int unk00;
     int unk04;
     int unk08;
-    void FUN_00bd00c0(int arg);
+    void BSSoundHandle_Play(int arg);
 };
 
 class SoundManager {
 public:
-    void FUN_00bcfcd0(SoundRef* out, const char* name, int flags);
+    void BSAudio_GetSoundHandleByName(SoundRef* out, const char* name, int flags);
     void BSAudio_Precache(const char* name, int flags);
 };
 
 extern SoundManager* DAT_011790c8;
 
 // pdb: FalloutAudio::MysteriousStrangerAppears | FalloutAudio.obj | fnv360_0822_retail, ustr, medium
-void __cdecl FUN_006bd8d0() {
+void __cdecl FalloutAudio_MysteriousStrangerAppears() {
     SoundRef ref;
-    DAT_011790c8->FUN_00bcfcd0(&ref, "MUSMysteriousStrangerA01", 0x210101);
-    ref.FUN_00bd00c0(0);
+    DAT_011790c8->BSAudio_GetSoundHandleByName(&ref, "MUSMysteriousStrangerA01", 0x210101);
+    ref.BSSoundHandle_Play(0);
     DAT_011790c8->BSAudio_Precache("MUSMysteriousStrangerA02", 0x20200101);
 }
 
@@ -14848,8 +14867,8 @@ struct Base {
 };
 
 struct Child : Base {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     Child(int a, int b, int c) : Base(a, b, c) {}
     virtual void cvf00();
     virtual void cvf04();
@@ -14903,11 +14922,11 @@ struct Owner {
     int unk24;
     int unk28;
     int unk2C;
-    Child* FUN_006b8660();
+    Child* NightEyeEffect_Copy();
 };
 
 // pdb: NightEyeEffect::Copy | NightEyeEffect.obj | fnv360_0721_retail, vtable, medium
-Child* Owner::FUN_006b8660()
+Child* Owner::NightEyeEffect_Copy()
 {
     Child* p = new Child(unk28, unk08, unk0C);
     vf44(p);
@@ -14956,11 +14975,11 @@ struct Saver6b2620 {
     int unk24;
     int unk28;
     char* unk2C;
-    void FUN_006b2620();
+    void MagicModelHitEffect_SaveGame();
 };
 
 // pdb: MagicModelHitEffect::SaveGame | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
-void Saver6b2620::FUN_006b2620()
+void Saver6b2620::MagicModelHitEffect_SaveGame()
 {
     unsigned int formID = unk1C->unk0C;
     g_saveState6a1110->Write6defa0(&formID, 4);
@@ -15282,7 +15301,7 @@ public:
 
 // pdb: ReanimateEffect::CheckTarget | ReanimateEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apTarget
-bool __stdcall FUN_006b9c40(RefSrc6b9c40* src)
+bool __stdcall ReanimateEffect_CheckTarget(RefSrc6b9c40* src)
 {
     Character* chr = dynamic_cast<Character*>(src->vf04());
     if (!chr)
@@ -15345,17 +15364,17 @@ struct Cls6b3ad0 {
     int unk94;
     int unk98;
     int unk9c;
-    void FUN_00765650(int a, int b);
+    void MobileObject_LoadGame(int a, int b);
     void FUN_00454360(void* buf, int size);
     void FUN_00454340(void* buf, int size);
-    void FUN_006b3ad0(int a, int b);
+    void MagicProjectile_LoadGame(int a, int b);
 };
 
 // pdb: MagicProjectile::LoadGame | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void Cls6b3ad0::FUN_006b3ad0(int a, int b)
+void Cls6b3ad0::MagicProjectile_LoadGame(int a, int b)
 {
-    FUN_00765650(a, b);
+    MobileObject_LoadGame(a, b);
     int v1;
     FUN_00454360(&v1, 4);
     unk8c = v1;
@@ -15428,13 +15447,13 @@ struct Self {
     virtual void v24();
     virtual bool v28(void* p1, Caster* p2, In3* p3, int flag);
     virtual bool v2C(void* p1, Caster* p2, In3* p3);
-    bool FUN_006b85b0(void* p1, Caster* p2, In3* p3, int p4);
-    bool FUN_006b7bc0(void* p1, Caster* p2, In3* p3);
+    bool MagicTarget_AddTarget(void* p1, Caster* p2, In3* p3, int p4);
+    bool MagicTarget_CheckAddEffect(void* p1, Caster* p2, In3* p3);
 };
 
 // pdb: MagicTarget::AddTarget | MagicTarget.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCaster, apSpell, apActiveEffect, abAreaTarget
-bool Self::FUN_006b85b0(void* p1, Caster* p2, In3* p3, int p4)
+bool Self::MagicTarget_AddTarget(void* p1, Caster* p2, In3* p3, int p4)
 {
     Caster* caster = *(Caster* volatile*)&p2;
     if (p3->unk0C->unk0C != 0)
@@ -15457,7 +15476,7 @@ bool Self::FUN_006b85b0(void* p1, Caster* p2, In3* p3, int p4)
             }
         }
     }
-    return FUN_006b7bc0(p1, caster, p3);
+    return MagicTarget_CheckAddEffect(p1, caster, p3);
 }
 
 }
@@ -15468,20 +15487,20 @@ namespace F3Load6bb780 {
 struct Stream {
     unsigned char prefix[0x80];
     unsigned char version;
-    void FUN_006dcdd0(void*, unsigned);
+    void TESSaveLoadGame_LoadNumericID(void*, unsigned);
     void FUN_006db490(void*, unsigned);
 };
 struct Object {
     unsigned char prefix[0x50];
     unsigned field50, field54, field58;
     void ActiveEffect_LoadGame(void*);
-    void FUN_006bb780(void*);
+    void TelekinesisEffect_LoadGame(void*);
 };
 // pdb: TelekinesisEffect::LoadGame | TelekinesisEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Object::FUN_006bb780(void* input) {
+void Object::TelekinesisEffect_LoadGame(void* input) {
     ActiveEffect_LoadGame(input);
-    ((Stream*)DAT_01079ca4)->FUN_006dcdd0(&input, 4);
+    ((Stream*)DAT_01079ca4)->TESSaveLoadGame_LoadNumericID(&input, 4);
     field58 = (unsigned)input;
     if (((Stream*)DAT_01079ca4)->version >= 0x40) {
         ((Stream*)DAT_01079ca4)->FUN_006db490(&field50, 4);
@@ -15499,11 +15518,11 @@ struct Owner6aa8d0
     unsigned int unk04;
     unsigned int unk08;
 
-    unsigned char __thiscall FUN_006aa8d0();
+    unsigned char __thiscall MagicProjectile_IsActive();
 };
 
 // pdb: MagicProjectile::IsActive | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
-unsigned char Owner6aa8d0::FUN_006aa8d0()
+unsigned char Owner6aa8d0::MagicProjectile_IsActive()
 {
     return (unsigned char)~(unsigned char)(unk08 >> 5) & 1;
 }
@@ -15513,10 +15532,10 @@ unsigned char Owner6aa8d0::FUN_006aa8d0()
 namespace f3m_006a8d80 {
 struct Obj6a8 { int unk00; int unk04; unsigned int flags; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int type;
     bool IsFlag5() const { return (flags >> 5) & 1; }
-    int FUN_006a8d80();
+    int MagicBallProjectile_IsActive();
 };
 // pdb: MagicBallProjectile::IsActive | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
-int Obj6a8::FUN_006a8d80() {
+int Obj6a8::MagicBallProjectile_IsActive() {
     if (type == 2 || IsFlag5()) return 0;
     return 1;
 }
@@ -15542,7 +15561,7 @@ void __cdecl FUN_006a2190(Node6a* node, void* arg)
 // @f3 0x006a8110
 class Alloc0086b930 {
 public:
-    void* FUN_0086b930(unsigned int auiSize);
+    void* MemoryManager_Allocate(unsigned int auiSize);
 };
 extern Alloc0086b930 g_allocInvisEffect;
 
@@ -15575,7 +15594,7 @@ struct NewInvisibilityEffect {
 
     static void* operator new(unsigned int auiSize)
     {
-        return g_allocInvisEffect.FUN_0086b930(auiSize);
+        return g_allocInvisEffect.MemoryManager_Allocate(auiSize);
     }
 
     NewInvisibilityEffect(int ai1, int ai2, void* ap3)
@@ -15617,11 +15636,11 @@ public:
     virtual void vf16();
     virtual void vf17(NewInvisibilityEffect* apEffect);
 
-    NewInvisibilityEffect* FUN_006a8110();
+    NewInvisibilityEffect* InvisibilityEffect_Copy();
 };
 
 // pdb: InvisibilityEffect::Copy | InvisibilityEffect.obj | fnv360_0822_retail, objrun, medium
-NewInvisibilityEffect* InvisibilityEffect::FUN_006a8110()
+NewInvisibilityEffect* InvisibilityEffect::InvisibilityEffect_Copy()
 {
     NewInvisibilityEffect* obj =
         new NewInvisibilityEffect(unk28, unk08, (void*)unk0C);
@@ -15659,10 +15678,10 @@ struct Owner6a8 {
     virtual void vfn40();
     virtual void AddItem(Item6a8* item);
     int unk04, unk08, unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28;
-    Item6a8* FUN_006a8530();
+    Item6a8* LightEffect_Copy();
 };
 // pdb: LightEffect::Copy | LightEffect.obj | fnv360_0822_retail, objrun, medium
-Item6a8* Owner6a8::FUN_006a8530() {
+Item6a8* Owner6a8::LightEffect_Copy() {
     Item6a8* item = new Item6a8(unk28, unk08, unk0C);
     AddItem(item);
     return item;
@@ -15677,10 +15696,10 @@ struct FUN_006b58f0 {
     virtual ~FUN_006b58f0();
     virtual void unk1();
     virtual void Release(void* p);
-    void FUN_005e5240(void* p, unsigned n);
+    void BSSimpleArray__DestructItems(void* p, unsigned n);
     void Clear() {
         if (data) {
-            FUN_005e5240(data, unk08);
+            BSSimpleArray__DestructItems(data, unk08);
             Release(data);
             data = 0; unk0C = 0; unk08 = 0;
         }
@@ -15698,7 +15717,7 @@ FUN_006b58f0::~FUN_006b58f0() {
 extern void* DAT_00e0bd38[];
 namespace f3m_006b7600 {
 namespace destroy760 {
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
 struct Node { void* item; Node* next; };
 struct List { Node head; Node* Head(){return &head;} void FUN_006c8220(); void FreeItems(); ~List(){FUN_006c8220();} };
 struct FUN_006b7600 { virtual void v0(); int unk04; List list; ~FUN_006b7600(); };
@@ -15706,7 +15725,7 @@ __forceinline void List::FreeItems() {
  for(Node* node=Head();node;node=node->next) {
  if(!node->next && !node->item) break;
  void* item=node->item;
- if(item) DAT_01090a78.FUN_0086ba60(item);
+ if(item) DAT_01090a78.MemoryManager_Deallocate(item);
  }
 }
 // pdb: MagicTarget::~MagicTarget | MagicTarget.obj | fnv360_0822_debug, caller, medium
@@ -15742,14 +15761,14 @@ struct Menu {
     Selector* selector;    // 0x48
     Target* selected;      // 0x4C
     void ActiveEffect_LoadGame(int arg);
-    void FUN_006ba0b0(int arg);
+    void ScriptEffect_LoadGame(int arg);
 };
 
 extern Stream* DAT_01079ca4;
 
 // pdb: ScriptEffect::LoadGame | ScriptEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Menu::FUN_006ba0b0(int arg)
+void Menu::ScriptEffect_LoadGame(int arg)
 {
     ActiveEffect_LoadGame(arg);
 
@@ -15775,7 +15794,7 @@ void Menu::FUN_006ba0b0(int arg)
 
 // @f3 0x006b8470
 namespace f3m_006b8470 {
-struct Item221 {unsigned int unk00,unk04,key,unk0c;unsigned char unk10,started,unk12,marked;unsigned int unk14,flags;void FUN_006a27e0(float);};
+struct Item221 {unsigned int unk00,unk04,key,unk0c;unsigned char unk10,started,unk12,marked;unsigned int unk14,flags;void ActiveEffect_UpdateEffect(float);};
 struct Node221{Item221* item;Node221* next;};
 struct Component221{int FUN_004d5230();};
 struct Target221{
@@ -15937,10 +15956,10 @@ unsigned int unk54;
 unsigned int unk58;
 unsigned int unk5c;
 void* present;};
-struct Owner221{virtual void v0();virtual Target221* GetTarget();virtual Node221* GetList();virtual bool NeedsCheck();void FUN_006b8470(unsigned int key);};
+struct Owner221{virtual void v0();virtual Target221* GetTarget();virtual Node221* GetList();virtual bool NeedsCheck();void MagicTarget_StartSpell(unsigned int key);};
 // pdb: MagicTarget::StartSpell | MagicTarget.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSpell
-void Owner221::FUN_006b8470(unsigned int key){
+void Owner221::MagicTarget_StartSpell(unsigned int key){
  Node221* node=GetList();
  if(NeedsCheck()){
   Container221* owner=(Container221*)((char*)this-0x8c);
@@ -15955,7 +15974,7 @@ void Owner221::FUN_006b8470(unsigned int key){
    if(!next && !node->item)break;
    Item221* item=node->item;
    if(item && item->key==key){
-    if(!item->started){item->FUN_006a27e0(0.1f);next=node->next;}
+    if(!item->started){item->ActiveEffect_UpdateEffect(0.1f);next=node->next;}
     if(item->marked)item->flags|=0x80000000;
    }
    node=next;
@@ -15966,7 +15985,7 @@ void Owner221::FUN_006b8470(unsigned int key){
 
 // @f3 0x006ba880
 namespace f3m_006ba880 {
-unsigned short __stdcall FUN_006a2f90(int arg);
+unsigned short __stdcall ValueAndConditionsEffect_GetSaveSize(int arg);
 
 struct Offset4C {
     int unk00;
@@ -15989,14 +16008,14 @@ struct Offset4C {
     int unk44;
     int unk48;
     int unk4C;
-    int FUN_006ba880(int arg);
+    int SummonCreatureEffect_GetSaveSize(int arg);
 };
 
 // pdb: SummonCreatureEffect::GetSaveSize | SummonCreatureEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-int Offset4C::FUN_006ba880(int arg)
+int Offset4C::SummonCreatureEffect_GetSaveSize(int arg)
 {
-    int size = (unsigned short)(FUN_006a2f90(arg) + 5);
+    int size = (unsigned short)(ValueAndConditionsEffect_GetSaveSize(arg) + 5);
     if (unk4C == 0)
         size += 0x1c;
     return size;
@@ -16006,7 +16025,7 @@ int Offset4C::FUN_006ba880(int arg)
 // @f3 0x006baff0
 namespace f3m_006baff0 {
 namespace F3_6baff0 {
-struct Heap { void* FUN_0086b930(unsigned); }; extern Heap DAT_01090a78;
+struct Heap { void* MemoryManager_Allocate(unsigned); }; extern Heap DAT_01090a78;
 struct Base { virtual void v0();
 virtual void v1();
 virtual void v2();
@@ -16025,11 +16044,11 @@ virtual void v14();
 virtual void v15();
 virtual void v16();
  virtual void copy(Base*); char x[0x44]; Base(int,int,int); virtual ~Base(); };
-struct Clone: Base { float value; char a,b; char tail[2]; Clone(int,int,int); virtual ~Clone(); static void* operator new(unsigned n) throw(){return DAT_01090a78.FUN_0086b930(n);} };
+struct Clone: Base { float value; char a,b; char tail[2]; Clone(int,int,int); virtual ~Clone(); static void* operator new(unsigned n) throw(){return DAT_01090a78.MemoryManager_Allocate(n);} };
 Clone::Clone(int p,int q,int r):Base(p,q,r),value(0.0f) { b=0; a=0; }
-struct Source { void** table; int x; int a,b; char pad[0x18]; int c; char gap[0x1c]; float value; char a1,b1; Clone* FUN_006baff0(); };
+struct Source { void** table; int x; int a,b; char pad[0x18]; int c; char gap[0x1c]; float value; char a1,b1; Clone* SunDamageEffect_Copy(); };
 // pdb: SunDamageEffect::Copy | SunDamageEffect.obj | fnv360_0721_retail, vtable, medium
-Clone* Source::FUN_006baff0(){Clone* p=new Clone(c,a,b); ((void (__thiscall*)(Source*,Clone*))table[17])(this,p); p->value=value; p->a=a1; p->b=b1; return p;}
+Clone* Source::SunDamageEffect_Copy(){Clone* p=new Clone(c,a,b); ((void (__thiscall*)(Source*,Clone*))table[17])(this,p); p->value=value; p->a=a1; p->b=b1; return p;}
 }
 }   // namespace f3m_006baff0
 
@@ -16068,10 +16087,10 @@ struct Owner6a5 {
     virtual void vfn40();
     virtual void AddItem(Item6a5* item);
     int unk04, unk08, unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28;
-    Item6a5* FUN_006a57f0();
+    Item6a5* CalmEffect_Copy();
 };
 // pdb: CalmEffect::Copy | CalmEffect.obj | fnv360_0721_retail, vtable, medium
-Item6a5* Owner6a5::FUN_006a57f0() {
+Item6a5* Owner6a5::CalmEffect_Copy() {
     Item6a5* item = new Item6a5(unk28, unk08, unk0C);
     AddItem(item);
     return item;
@@ -16084,11 +16103,11 @@ namespace f3m_006a8920 {
 struct Data6a8 {
     char pad[0x8c];
     int list;
-    void FUN_004eddf0(bool immediate);
+    void TESObjectREFR_KillLight(bool immediate);
 };
 
 struct Ref6a8 {
-    Data6a8* FUN_006b6c70();
+    Data6a8* MagicTarget_GetTargetAsActor();
 };
 
 struct Handler {
@@ -16118,7 +16137,7 @@ struct Obj48 : NiRefObject {
 };
 
 struct Visitor {
-    void FUN_00ae5ed0(Obj48* object);
+    void ShadowSceneNode_RemoveLight(Obj48* object);
 };
 
 struct Owner {
@@ -16141,27 +16160,27 @@ struct Owner {
     int unk40;
     int unk44;
     Obj48* object;
-    void FUN_006a8920();
+    void LightEffect_DetachLight();
 };
 
 extern Visitor* DAT_0116efb8;
 extern int DAT_01078408;
 
 // pdb: LightEffect::DetachLight | LightEffect.obj | fnv360_0721_retail, call_seq, medium
-void Owner::FUN_006a8920()
+void Owner::LightEffect_DetachLight()
 {
-    Data6a8* data = ref ? ref->FUN_006b6c70() : 0;
+    Data6a8* data = ref ? ref->MagicTarget_GetTargetAsActor() : 0;
 
     if (object) {
         if (DAT_0116efb8)
-            DAT_0116efb8->FUN_00ae5ed0(object);
+            DAT_0116efb8->ShadowSceneNode_RemoveLight(object);
 
         Handler* handler = object->handler;
         if (handler)
             handler->vE8(object);
 
         if (data)
-            data->FUN_004eddf0(true);
+            data->TESObjectREFR_KillLight(true);
 
         if (object) {
             object->DecRefCount();
@@ -16179,26 +16198,26 @@ void Owner::FUN_006a8920()
 namespace f3m_006bd3f0 {
 class Actor {public:virtual void v0();};
 class Character:public Actor {};
-void __stdcall FUN_006a1e60(Actor*);
+void __stdcall ActiveEffect_InitLoadGame(Actor*);
 // pdb: VampirismEffect::InitLoadGame | VampirismEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-Character* __stdcall FUN_006bd3f0(Actor* actor){FUN_006a1e60(actor);return dynamic_cast<Character*>(actor);}
+Character* __stdcall VampirismEffect_InitLoadGame(Actor* actor){ActiveEffect_InitLoadGame(actor);return dynamic_cast<Character*>(actor);}
 }   // namespace f3m_006bd3f0
 
 // @f3 0x006b1b80
 namespace f3m_006b1b80 {
 namespace F3_6b1b80 {
 struct Stream { void FUN_006e1830(void*,unsigned,int); void FUN_006e17e0(int,int); };
-struct Owner { char pad[0x1c]; int n; int x; char y; void FUN_005af4e0(Stream*); void FUN_006b1b80(Stream*); };
+struct Owner { char pad[0x1c]; int n; int x; char y; void BSTempEffect_SaveGame_2(Stream*); void MagicHitEffect_SaveGame(Stream*); };
 // pdb: MagicHitEffect::SaveGame | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner::FUN_006b1b80(Stream* s){ FUN_005af4e0(s); s->FUN_006e1830(&x,4,0); s->FUN_006e1830(&y,1,0); s->FUN_006e17e0(n,0); }
+void Owner::MagicHitEffect_SaveGame(Stream* s){ BSTempEffect_SaveGame_2(s); s->FUN_006e1830(&x,4,0); s->FUN_006e1830(&y,1,0); s->FUN_006e17e0(n,0); }
 }
 }   // namespace f3m_006b1b80
 
 // @f3 0x006a2fb0
 namespace f3m_006a2fb0 {
-namespace Notify228{struct Extra228{unsigned int unk00,unk04,unk08;void*value;};struct Manager228{void FUN_006defa0(void**,int);};extern Manager228* DAT_01079ca4;struct Owner228{
+namespace Notify228{struct Extra228{unsigned int unk00,unk04,unk08;void*value;};struct Manager228{void TESSaveLoadGame_SaveNumericID(void**,int);};extern Manager228* DAT_01079ca4;struct Owner228{
 unsigned int unk00;
 unsigned int unk04;
 unsigned int unk08;
@@ -16217,10 +16236,10 @@ unsigned int unk38;
 unsigned int unk3c;
 unsigned int unk40;
 unsigned int unk44;
-Extra228* extra;void ActiveEffect_SaveGame(void*);void FUN_006a2fb0(void*);};
+Extra228* extra;void ActiveEffect_SaveGame(void*);void AssociatedItemEffect_SaveGame(void*);};
 // pdb: AssociatedItemEffect::SaveGame | AssociatedItemEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner228::FUN_006a2fb0(void* value){ActiveEffect_SaveGame(value);Extra228* current=extra;value=0;if(current)value=current->value;DAT_01079ca4->FUN_006defa0(&value,4);}
+void Owner228::AssociatedItemEffect_SaveGame(void* value){ActiveEffect_SaveGame(value);Extra228* current=extra;value=0;if(current)value=current->value;DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&value,4);}
 }
 }   // namespace f3m_006a2fb0
 
@@ -16275,12 +16294,12 @@ struct FNV_006a7d50_Object {
     int unk48;
     int unk4C;
 
-    void __thiscall FUN_006a7d50(int value);
+    void __thiscall FrenzyEffect_SaveGame(int value);
 };
 
 // pdb: FrenzyEffect::SaveGame | FrenzyEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void __thiscall FNV_006a7d50_Object::FUN_006a7d50(int value)
+void __thiscall FNV_006a7d50_Object::FrenzyEffect_SaveGame(int value)
 {
     ActiveEffect_SaveGame(value);
     reinterpret_cast<FNV_006a7d50_Owner*>(DAT_01079ca4)->FUN_006db460(
@@ -16314,18 +16333,18 @@ struct FNV_006a83e0_Obj {
     virtual void vf50();
 };
 
-void __stdcall FUN_006a1f00(unsigned int value);
+void __stdcall ActiveEffect_FinishInitLoadGame(unsigned int value);
 
 class FNV_006a83e0_Owner : public FNV_006a83e0_Obj {
 public:
-    void FUN_006a83e0(unsigned int value);
+    void LightEffect_FinishInitLoadGame(unsigned int value);
 };
 
 // pdb: LightEffect::FinishInitLoadGame | LightEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void FNV_006a83e0_Owner::FUN_006a83e0(unsigned int value)
+void FNV_006a83e0_Owner::LightEffect_FinishInitLoadGame(unsigned int value)
 {
-    FUN_006a1f00(value);
+    ActiveEffect_FinishInitLoadGame(value);
     this->vf50();
 }
 }   // namespace f3m_006a83e0
@@ -16338,7 +16357,7 @@ double __cdecl FUN_00c00d40(double);
 struct Source;
 struct SourceTable {void* unk00;void* (__thiscall *get)(Source*);};
 struct Source {SourceTable* table;};
-struct Checker {bool FUN_005ae140(void*,int);};
+struct Checker {bool TESCondition_IsTrue_2(void*,int);};
 struct Holder {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;Checker checker;};
 inline float Evaluate(float value) {return (float)FUN_00c00d40(value);}
 struct Owner {
@@ -16353,12 +16372,12 @@ struct Owner {
  Source* source;
  int unk28,unk2C,unk30,unk34,unk38,unk3C,unk40;
  void* trigger;
- bool FUN_006a1520();
- void FUN_006a1630(float,bool);
+ bool ActiveEffect_CheckDisplacementSpellOnTarget();
+ void ActiveEffect_EvaluateConditions(float,bool);
 };
 // pdb: ActiveEffect::EvaluateConditions | ActiveEffect.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: afTimeDelta, abForceUpdate
-void Owner::FUN_006a1630(float delta,bool force) {
+void Owner::ActiveEffect_EvaluateConditions(float delta,bool force) {
  unsigned char bit=(unsigned char)(flags>>7);
  if((bit&1) || trigger) {
   Source* receiver=source;
@@ -16370,8 +16389,8 @@ void Owner::FUN_006a1630(float delta,bool force) {
     if(Evaluate((current+delta)/scale)==before) return;
    }
    Holder* receiverHolder=holder;
-   bool valid=receiverHolder->checker.FUN_005ae140(receiver->table->get(receiver),0);
-   valid &= !FUN_006a1520();
+   bool valid=receiverHolder->checker.TESCondition_IsTrue_2(receiver->table->get(receiver),0);
+   valid &= !ActiveEffect_CheckDisplacementSpellOnTarget();
    if(valid && !active && ready && !blocked) {pending=0;ready=0;}
    active=valid;
   }
@@ -16382,7 +16401,7 @@ void Owner::FUN_006a1630(float delta,bool force) {
 
 // @f3 0x006a7ce0
 namespace f3m_006a7ce0 {
-struct First { void* FUN_006b6c70(); };
+struct First { void* MagicTarget_GetTargetAsActor(); };
 struct Second { int FUN_006ad230(); };
 struct Candidate {
     int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
@@ -16391,13 +16410,13 @@ struct Candidate {
     int unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48;
     unsigned char unk4c;
     void FUN_006bcc80();
-    void FUN_006a7ce0();
+    void FrenzyEffect_Start();
 };
 // pdb: FrenzyEffect::Start | FrenzyEffect.obj | fnv360_0721_retail, vtable, medium
-void Candidate::FUN_006a7ce0() {
+void Candidate::FrenzyEffect_Start() {
     FUN_006bcc80();
     void* first;
-    if (unk24 != 0) first = unk24->FUN_006b6c70();
+    if (unk24 != 0) first = unk24->MagicTarget_GetTargetAsActor();
     else first = 0;
     int second;
     if (unk28 != 0) second = unk28->FUN_006ad230();
@@ -16407,10 +16426,11 @@ void Candidate::FUN_006a7ce0() {
 }   // namespace f3m_006a7ce0
 
 // @f3 0x006a8620
+// name: medium confidence, the symbol link and a separate reading agree
 class FNV_006a8620_Global {
 public:
-    int FUN_00ae1d30(void* value);
-    void FUN_00ae3160(void* value, int flag);
+    int ShadowSceneNode_GetLight(void* value);
+    void ShadowSceneNode_AddLight(void* value, int flag);
 };
 
 extern FNV_006a8620_Global* DAT_0116efb8;
@@ -16436,21 +16456,21 @@ struct FNV_006a8620_Owner {
     int unk44;
     void* unk48;
 
-    void FUN_006a8620(int value);
+    void LightEffect_Update(int value);
 };
 
 // pdb: LightEffect::Update | LightEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: afSecondsElapsed
-void FNV_006a8620_Owner::FUN_006a8620(int value) {
+void FNV_006a8620_Owner::LightEffect_Update(int value) {
     void* item = unk48;
 
     if (item != 0) {
         FNV_006a8620_Global* manager = DAT_0116efb8;
 
         if (manager != 0) {
-            if (manager->FUN_00ae1d30(item) == 0) {
+            if (manager->ShadowSceneNode_GetLight(item) == 0) {
                 item = unk48;
-                manager->FUN_00ae3160(item, 1);
+                manager->ShadowSceneNode_AddLight(item, 1);
             }
         }
     }
@@ -16555,11 +16575,11 @@ void FUN_006ad1f0_Obj::FUN_006ad1f0(int a)
 namespace f3m_006b3a00 {
 namespace f3m_006b3a00 {
 struct QFile6b3a { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; unsigned char version; };
-unsigned short __stdcall FUN_007655b0(int arg);
+unsigned short __stdcall MobileObject_GetSaveSize(int arg);
 // pdb: MagicProjectile::GetSaveSize | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-int __stdcall FUN_006b3a00(int arg) {
-    unsigned short size = FUN_007655b0(arg) + 12;
+int __stdcall MagicProjectile_GetSaveSize(int arg) {
+    unsigned short size = MobileObject_GetSaveSize(arg) + 12;
     int result = size;
     unsigned char v = ((QFile6b3a*)DAT_01079ca4)->version;
     if (v >= 0x48) result += 4;
@@ -16795,11 +16815,11 @@ bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(int, float);
 struct QA106 {
  int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
  float unk1c;
- bool FUN_006a63b0(MagicTarget* target);
+ bool CommandHumanoidEffect_CheckTarget(MagicTarget* target);
 };
 // pdb: CommandHumanoidEffect::CheckTarget | CommandHumanoidEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apTarget
-bool QA106::FUN_006a63b0(MagicTarget* target) {
+bool QA106::CommandHumanoidEffect_CheckTarget(MagicTarget* target) {
  Character* c = dynamic_cast<Character*>(target);
  if (!c) return false;
  if (c->IsDead()) return false;
@@ -16809,6 +16829,7 @@ bool QA106::FUN_006a63b0(MagicTarget* target) {
 }   // namespace f3m_006a63b0
 
 // @f3 0x006bc300
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006bc300 {
 namespace f3m_006bc300 {
 
@@ -17084,7 +17105,7 @@ struct QObj {
 };
 
 struct QH24 {
-    QObj* FUN_006b6c70();
+    QObj* MagicTarget_GetTargetAsActor();
 };
 
 struct QH28 {
@@ -17111,13 +17132,13 @@ struct QMain {
     int unk40;
     int unk44;
     unsigned char unk48;
-    void FUN_006bc300();
+    void TurnUndeadEffect_Start();
 };
 
 // pdb: TurnUndeadEffect::Start | TurnUndeadEffect.obj | fnv360_0721_retail, vtable, low
-void QMain::FUN_006bc300()
+void QMain::TurnUndeadEffect_Start()
 {
-    QObj* o = unk24 ? unk24->FUN_006b6c70() : 0;
+    QObj* o = unk24 ? unk24->MagicTarget_GetTargetAsActor() : 0;
     void* p = unk28 ? unk28->FUN_006ad230() : 0;
     if (o && p && o->vf41C()) {
         o->vf41C()->FUN_00634f80(p, 0);
@@ -17133,14 +17154,14 @@ namespace f3m_006a7730 {
 namespace f3m_006a7730 {
 struct QActor;
 struct QHolder {
-    QActor* FUN_006b6c70();
+    QActor* MagicTarget_GetTargetAsActor();
 };
 }
 // pdb: SummonCreatureEffect::CheckTarget | SummonCreatureEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apTarget
-bool __stdcall FUN_006a7730(f3m_006a7730::QHolder* h)
+bool __stdcall SummonCreatureEffect_CheckTarget(f3m_006a7730::QHolder* h)
 {
-    f3m_006a7730::QActor* a = h ? h->FUN_006b6c70() : 0;
+    f3m_006a7730::QActor* a = h ? h->MagicTarget_GetTargetAsActor() : 0;
     return a != 0;
 }
 }   // namespace f3m_006a7730
@@ -17150,8 +17171,8 @@ namespace f3m_006a6980 {
 namespace f3m_006a6980 {
 class FUN_006a13f0 {
 public:
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     FUN_006a13f0(int a, int b, int c);
     virtual ~FUN_006a13f0();
     int unk04[17];
@@ -17174,8 +17195,8 @@ namespace f3m_006b9120 {
 namespace f3m_006b9120 {
 class FUN_006bc930 {
 public:
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     FUN_006bc930(int a, int b, int c);
     virtual ~FUN_006bc930();
     int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48;
@@ -17189,7 +17210,7 @@ public:
 
 // pdb: ParalysisEffect::Instantiate | ParalysisEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-f3m_006b9120::FUN_006bc930* FUN_006b9120(int a, int b, int c) {
+f3m_006b9120::FUN_006bc930* ParalysisEffect_Instantiate(int a, int b, int c) {
     return new f3m_006b9120::QDerived(a, b, c);
 }
 }   // namespace f3m_006b9120
@@ -17321,7 +17342,7 @@ public:
     struct EffectList {
         int unk00;
         bool FUN_00403690();
-        bool FUN_00403500();
+        bool EffectItemList_HasTargetEffect();
     };
     virtual void Unk00();
     virtual void Unk04();
@@ -17361,12 +17382,12 @@ public:
     virtual void SetMagicTarget(MagicTarget* target);
     int unk04;
     int unk08;
-    bool FUN_006ad970(MagicItem* item, MagicTarget* target, bool flag);
+    bool MagicCaster_CastSpell(MagicItem* item, MagicTarget* target, bool flag);
 };
 
 // pdb: MagicCaster::CastSpell | MagicCaster.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSpell, apDesiredTarget, abLoadCast
-bool Caster::FUN_006ad970(MagicItem* item, MagicTarget* target, bool flag)
+bool Caster::MagicCaster_CastSpell(MagicItem* item, MagicTarget* target, bool flag)
 {
     if (item->effects.FUN_00403690()) {
         unk08 = 5;
@@ -17389,7 +17410,7 @@ bool Caster::FUN_006ad970(MagicItem* item, MagicTarget* target, bool flag)
     }
     SetSelectedMagicItem(item);
     SetMagicTarget(target);
-    if (item->effects.FUN_00403500() && target)
+    if (item->effects.EffectItemList_HasTargetEffect() && target)
         Unk1C();
     else
         Unk20();
@@ -17440,19 +17461,19 @@ struct QActor {
     virtual bool v21c();
     unsigned short Actor_GetLevel();
 };
-struct QHolder { QActor* FUN_006b6c70(); };
+struct QHolder { QActor* MagicTarget_GetTargetAsActor(); };
 struct QObj {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     float unk1c;
-    bool FUN_006a5f00(QHolder* h);
+    bool CommandCreatureEffect_CheckTarget(QHolder* h);
 };
 static inline QActor* GetReady(QHolder* h) {
-    QActor* a = h ? h->FUN_006b6c70() : 0;
+    QActor* a = h ? h->MagicTarget_GetTargetAsActor() : 0;
     return a && a->v21c() ? a : 0;
 }
 // pdb: CommandCreatureEffect::CheckTarget | CommandCreatureEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apTarget
-bool QObj::FUN_006a5f00(QHolder* h) {
+bool QObj::CommandCreatureEffect_CheckTarget(QHolder* h) {
     QActor* a = GetReady(h);
     if (!a) return false;
     float scale = unk1c;
@@ -17481,7 +17502,7 @@ public:
 };
 // pdb: OpenEffect::CheckTarget | OpenEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apTarget
-bool __stdcall FUN_006b8ee0(MagicTarget* t)
+bool __stdcall OpenEffect_CheckTarget(MagicTarget* t)
 {
     NonActorMagicTarget* n = dynamic_cast<NonActorMagicTarget*>(t);
     if (n && n->target.GetParentRef()) {
@@ -17504,7 +17525,7 @@ struct QFile1a80 { int unk00; int unk04; int unk08; int unk0c; int unk10; int un
   unsigned char version; };
 // pdb: MagicHitEffect::GetSaveSize | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget
-int __stdcall FUN_006b1a80(int a, int b) {
+int __stdcall MagicHitEffect_GetSaveSize(int a, int b) {
     int r = 5;
     if (((QFile1a80*)DAT_01079ca4)->version >= 0x72) r = 9;
     return r;
@@ -17536,8 +17557,8 @@ struct Obj {
     int unk40;
     int unk44;
 
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
     void FUN_006a13f0(int first, int second, int third);
     Obj(int first, int second, int third) {
@@ -17555,49 +17576,51 @@ Obj* __cdecl FUN_006bd380(int first, int second, int third) {
 }   // namespace f3m_006bd380
 
 // @f3 0x006bc470
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006bc470 {
 namespace F3_6bc470 {
 struct Stream { void FUN_006db460(void*,unsigned); }; extern Stream* DAT_01079ca4;
-struct Owner { char pad[0x48]; char b; void ActiveEffect_SaveGame(void*); void FUN_006bc470(void*); };
+struct Owner { char pad[0x48]; char b; void ActiveEffect_SaveGame(void*); void TurnUndeadEffect_SaveGame(void*); };
 // pdb: TurnUndeadEffect::SaveGame | TurnUndeadEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apActor
-void Owner::FUN_006bc470(void* p) { ActiveEffect_SaveGame(p); DAT_01079ca4->FUN_006db460(&b,1); }
+void Owner::TurnUndeadEffect_SaveGame(void* p) { ActiveEffect_SaveGame(p); DAT_01079ca4->FUN_006db460(&b,1); }
 }
 }   // namespace f3m_006bc470
 
 // @f3 0x006b87c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace N6B87C0 {
 struct Actor6b8;
 extern Actor6b8* DAT_0107a104;
 struct Target6b8 { virtual void vfn00(); virtual Actor6b8* GetActor(); };
-void FUN_006b8760();
+void NightEyeEffect_ApplyVisualEffect();
 struct Obj6b8 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18; float scale; int unk20; Target6b8* target;
     void FUN_006bcc80();
-    void FUN_006b87c0();
+    void NightEyeEffect_Start();
 };
 // pdb: NightEyeEffect::Start | NightEyeEffect.obj | fnv360_0822_retail, objrun, low, conflict (bridge: NightEyeEffect::InitLoadGame)
-void Obj6b8::FUN_006b87c0() {
+void Obj6b8::NightEyeEffect_Start() {
     scale = 1.0f;
     FUN_006bcc80();
-    if (target->GetActor() == DAT_0107a104) FUN_006b8760();
+    if (target->GetActor() == DAT_0107a104) NightEyeEffect_ApplyVisualEffect();
 }
 }
 
 // @f3 0x006a62c0
 namespace f3m_006a62c0 {
 namespace F3_6a62c0 {
-struct Actor { void** vtable; }; struct First { Actor* FUN_006b6c70(); }; struct Second { void* FUN_006ad230(); }; void __cdecl FUN_006a6180(Actor*,void*);
-struct Owner { char pad[0x24]; First* one; Second* two; void FUN_006a2e00(int); void FUN_006a62c0(int); };
+struct Actor { void** vtable; }; struct First { Actor* MagicTarget_GetTargetAsActor(); }; struct Second { void* FUN_006ad230(); }; void __cdecl CommandEffect_UpdateCommandedActor(Actor*,void*);
+struct Owner { char pad[0x24]; First* one; Second* two; void FUN_006a2e00(int); void CommandEffect_Update(int); };
 // pdb: CommandEffect::Update | CommandEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Owner::FUN_006a62c0(int ignored) { Actor* a=one?one->FUN_006b6c70():0; void* b=two?two->FUN_006ad230():0; if(a && b) { if(((bool (__thiscall*)(Actor*,int))a->vtable[139])(a,0) || ((bool (__thiscall*)(Actor*))a->vtable[186])(a)) FUN_006a2e00(0); else FUN_006a6180(a,b); } }
+void Owner::CommandEffect_Update(int ignored) { Actor* a=one?one->MagicTarget_GetTargetAsActor():0; void* b=two?two->FUN_006ad230():0; if(a && b) { if(((bool (__thiscall*)(Actor*,int))a->vtable[139])(a,0) || ((bool (__thiscall*)(Actor*))a->vtable[186])(a)) FUN_006a2e00(0); else CommandEffect_UpdateCommandedActor(a,b); } }
 }
 }   // namespace f3m_006a62c0
 
 // @f3 0x006a85b0
 namespace f3m_006a85b0 {
-// Stand-ins for FUN_006a85b0.
+// Stand-ins for LightEffect_CopyData.
 // The object reached through +0x48 is Gamebryo's refcounted base: vfptr at 0,
 // refcount at +4, and DeleteThis() in vtable slot 1 (right after the virtual dtor).
 class NiRefObject
@@ -17637,7 +17660,7 @@ class ActiveEffect
     NiPointer<NiRefObject> unk48;
 
     void CopyTo(ActiveEffect* apTarget);
-    void FUN_006a85b0(ActiveEffect* apTarget);
+    void LightEffect_CopyData(ActiveEffect* apTarget);
 };
 
 class LightEffect : public ActiveEffect
@@ -17646,7 +17669,7 @@ class LightEffect : public ActiveEffect
 
 // pdb: LightEffect::CopyData | LightEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apDestination
-void ActiveEffect::FUN_006a85b0(ActiveEffect* apTarget)
+void ActiveEffect::LightEffect_CopyData(ActiveEffect* apTarget)
 {
     CopyTo(apTarget);
 
@@ -17659,17 +17682,17 @@ void ActiveEffect::FUN_006a85b0(ActiveEffect* apTarget)
 }   // namespace f3m_006a85b0
 
 // @f3 0x006a8f80
-// Proposed name (inferred, medium confidence): bhkCharacterController::SetQuickSimulate
+// name: inferred, medium confidence: bhkCharacterController::SetQuickSimulate
 namespace f3m_006a8f80 {
 namespace F3_6a8f80 {
-struct Obj { char pad[0x294]; unsigned flags; void FUN_006a8f80(bool); };
-void Obj::FUN_006a8f80(bool on) { if(on) flags |= 0x100000; else flags &= ~0x100000u; }
+struct Obj { char pad[0x294]; unsigned flags; void bhkCharacterController_SetQuickSimulate(bool); };
+void Obj::bhkCharacterController_SetQuickSimulate(bool on) { if(on) flags |= 0x100000; else flags &= ~0x100000u; }
 }
 }   // namespace f3m_006a8f80
 
 // @f3 0x006a7460
 namespace f3m_006a7460 {
-namespace Create243{extern int DAT_00e0a484;struct Heap243{void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap243 DAT_01090a78;struct FUN_006bc930{void* vtable;
+namespace Create243{extern int DAT_00e0a484;struct Heap243{void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap243 DAT_01090a78;struct FUN_006bc930{void* vtable;
 unsigned int unk04;
 unsigned int unk08;
 unsigned int unk0c;
@@ -17688,7 +17711,7 @@ unsigned int unk3c;
 unsigned int unk40;
 unsigned int unk44;
 unsigned int unk48;
-FUN_006bc930(unsigned int,unsigned int,unsigned int);};struct Node243:FUN_006bc930{static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}Node243(unsigned int a,unsigned int b,unsigned int c):FUN_006bc930(a,b,c){vtable=&DAT_00e0a484;}};struct Owner243{
+FUN_006bc930(unsigned int,unsigned int,unsigned int);};struct Node243:FUN_006bc930{static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}Node243(unsigned int a,unsigned int b,unsigned int c):FUN_006bc930(a,b,c){vtable=&DAT_00e0a484;}};struct Owner243{
 virtual void v0();
 virtual void v1();
 virtual void v2();
@@ -17717,9 +17740,9 @@ unsigned int field1c;
 unsigned int field20;
 unsigned int field24;
 unsigned int field28;
-Node243* FUN_006a7460();};
+Node243* DetectLifeEffect_Copy();};
 // pdb: DetectLifeEffect::Copy | DetectLifeEffect.obj | fnv360_0721_retail, vtable, medium
-Node243* Owner243::FUN_006a7460(){Node243* node=new Node243(field28,field08,field0c);Add(node);return node;}
+Node243* Owner243::DetectLifeEffect_Copy(){Node243* node=new Node243(field28,field08,field0c);Add(node);return node;}
 }
 }   // namespace f3m_006a7460
 
@@ -17990,7 +18013,7 @@ virtual void v260();
 virtual void v261();
 virtual void v262();
 virtual void* GetTarget();
-};struct Link244{Actor244* FUN_006b6c70();};struct Owner244{
+};struct Link244{Actor244* MagicTarget_GetTargetAsActor();};struct Owner244{
 unsigned int unk00;
 unsigned int unk04;
 unsigned int unk08;
@@ -18000,16 +18023,16 @@ unsigned int unk14;
 unsigned int unk18;
 unsigned int unk1c;
 unsigned int unk20;
-Link244* link;void FUN_006bcda0(float);void FUN_006a2e00(int);void FUN_006a5730(float);};
+Link244* link;void ValueModifierEffect_Update(float);void FUN_006a2e00(int);void CalmEffect_Update(float);};
 // pdb: CalmEffect::Update | CalmEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Owner244::FUN_006a5730(float elapsed){FUN_006bcda0(elapsed);if(link){Actor244* actor=link->FUN_006b6c70();if(actor){bool missing;if(actor->GetTarget()){actor->GetTarget();missing=false;}else missing=true;if(actor->Check(0)||actor->OtherCheck()||!missing)FUN_006a2e00(0);}}}
+void Owner244::CalmEffect_Update(float elapsed){ValueModifierEffect_Update(elapsed);if(link){Actor244* actor=link->MagicTarget_GetTargetAsActor();if(actor){bool missing;if(actor->GetTarget()){actor->GetTarget();missing=false;}else missing=true;if(actor->Check(0)||actor->OtherCheck()||!missing)FUN_006a2e00(0);}}}
 }
 }   // namespace f3m_006a5730
 
 // @f3 0x006a6fd0
 namespace f3m_006a6fd0 {
-// stand-ins for FUN_006a6fd0
+// stand-ins for DemoralizeEffect_Finish
 struct S338 {
     virtual void vf000();
     virtual void vf001();
@@ -18554,11 +18577,11 @@ struct ObjF8 {
     int unkF0;
     int unkF4;
     unsigned char unkF8;
-    bool FUN_006f7060(int a);
-    void FUN_007095b0(void* p);
+    bool Actor_IsFleeing(int a);
+    void Actor_RemoveFleeTarget(void* p);
 };
 
-struct H24 { Actor* FUN_006b6c70(); };
+struct H24 { Actor* MagicTarget_GetTargetAsActor(); };
 struct C28 { void* FUN_006ad230(); };
 
 struct Ctl6a6f {
@@ -18581,15 +18604,15 @@ struct Ctl6a6f {
     int unk40;
     int unk44;
     unsigned char unk48;
-    void FUN_006a6fd0();
+    void DemoralizeEffect_Finish();
 };
 
 // pdb: DemoralizeEffect::Finish | DemoralizeEffect.obj | fnv360_0721_retail, vtable, medium
-void Ctl6a6f::FUN_006a6fd0()
+void Ctl6a6f::DemoralizeEffect_Finish()
 {
     if (!unk48)
         return;
-    ObjF8* x = unk24 ? (ObjF8*)unk24->FUN_006b6c70() : 0;
+    ObjF8* x = unk24 ? (ObjF8*)unk24->MagicTarget_GetTargetAsActor() : 0;
     void* y = unk28 ? unk28->FUN_006ad230() : 0;
     if (x) {
         if (x->unkF8) {
@@ -18600,8 +18623,8 @@ void Ctl6a6f::FUN_006a6fd0()
                     s->v338(x, y, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
             }
         } else {
-            if (x->FUN_006f7060(0))
-                x->FUN_007095b0(y);
+            if (x->Actor_IsFleeing(0))
+                x->Actor_RemoveFleeTarget(y);
         }
     }
 }
@@ -18645,12 +18668,12 @@ struct Obj {
     char unk70;          // 0x70
     char unk71;          // 0x71
     void FUN_006a2e70(int first, int second, int third);
-    Obj* FUN_006baa20(int first, int second, int third);
+    Obj* SummonCreatureEffect_Constructor(int first, int second, int third);
 };
 
 // pdb: SummonCreatureEffect::SummonCreatureEffect | SummonCreatureEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCaster, apSpell, apEffect
-Obj* Obj::FUN_006baa20(int first, int second, int third) {
+Obj* Obj::SummonCreatureEffect_Constructor(int first, int second, int third) {
     FUN_006a2e70(first, second, third);
     unk54 = 0.0f;
     vtable00 = &DAT_00e0c1e4;
@@ -18669,18 +18692,18 @@ Obj* Obj::FUN_006baa20(int first, int second, int third) {
 namespace f3m_006b8bd0 {
 class C6b8bd0 {
 public:
-    bool FUN_006b85b0(int a0, int a1, int a2, int a3);
-    void FUN_006b8190(float f);
-    bool FUN_006b8bd0(int a0, int a1, int a2, int a3);
+    bool MagicTarget_AddTarget(int a0, int a1, int a2, int a3);
+    void MagicTarget_UpdateTarget(float f);
+    bool NonActorMagicTarget_AddTarget(int a0, int a1, int a2, int a3);
 };
 
 // pdb: NonActorMagicTarget::AddTarget | NonActorMagicTarget.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCaster, apSpell, apActiveEffect, abAreaTarget
-bool C6b8bd0::FUN_006b8bd0(int a0, int a1, int a2, int a3)
+bool C6b8bd0::NonActorMagicTarget_AddTarget(int a0, int a1, int a2, int a3)
 {
-    bool r = FUN_006b85b0(a0, a1, a2, a3);
+    bool r = MagicTarget_AddTarget(a0, a1, a2, a3);
     if (r)
-        FUN_006b8190(1.0f);
+        MagicTarget_UpdateTarget(1.0f);
     return r;
 }
 }   // namespace f3m_006b8bd0
@@ -18692,7 +18715,7 @@ namespace f3m_006bc9a0 {
 // The 0x4c-byte object built here; its constructor lives at 0x6bc930.
 class FUN_006bc930 {
 public:
-    static void* operator new(unsigned int size) { return ::DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return ::DAT_01090a78.MemoryManager_Allocate(size); }
     FUN_006bc930(int first, void* second, int third);
 
     int unk00;
@@ -18737,7 +18760,7 @@ public:
     virtual void vf40() {}
     virtual void vf44(FUN_006bc930* object) {}
 
-    FUN_006bc930* FUN_006bc9a0();
+    FUN_006bc930* ValueModifierEffect_Copy();
 
     int unk04;
     int unk08;
@@ -18752,7 +18775,7 @@ public:
 };
 
 // pdb: ValueModifierEffect::Copy | ValueModifierEffect.obj | fnv360_0822_retail, objrun, medium
-FUN_006bc930* Outer::FUN_006bc9a0() {
+FUN_006bc930* Outer::ValueModifierEffect_Copy() {
     FUN_006bc930* object = new FUN_006bc930(unk28, (void*)unk08, unk0C);
     vf44(object);
     return object;
@@ -18763,13 +18786,14 @@ FUN_006bc930* Outer::FUN_006bc9a0() {
 
 // @f3 0x006a7bb0
 namespace f3m_006a7bb0 {
-namespace Filter257{struct Owner257;struct Node257{Owner257* item;Node257* next;};struct Source257{virtual void v0();virtual void v4();virtual Node257* List();};struct Provider257{void* FUN_006ad230();};struct Metric257{virtual void v0();virtual float Get(void*);};struct Component257{virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual int State();unsigned int unk04,unk08;Metric257 metric;};struct Info257{unsigned int unk00,unk04,unk08;void*child;};extern float DAT_00f62910;struct Owner257{unsigned int unk00,unk04;Component257*component;Info257*info;unsigned int unk10,unk14,unk18;float value;unsigned int unk20;Source257*source;Provider257*provider;void FUN_006a2e00(int);void FUN_006a7bb0();};
+namespace Filter257{struct Owner257;struct Node257{Owner257* item;Node257* next;};struct Source257{virtual void v0();virtual void v4();virtual Node257* List();};struct Provider257{void* FUN_006ad230();};struct Metric257{virtual void v0();virtual float Get(void*);};struct Component257{virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual int State();unsigned int unk04,unk08;Metric257 metric;};struct Info257{unsigned int unk00,unk04,unk08;void*child;};extern float DAT_00f62910;struct Owner257{unsigned int unk00,unk04;Component257*component;Info257*info;unsigned int unk10,unk14,unk18;float value;unsigned int unk20;Source257*source;Provider257*provider;void FUN_006a2e00(int);void DispelEffect_Start();};
 // pdb: DispelEffect::Start | DispelEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner257::FUN_006a7bb0(){Node257*node=source->List();bool missing=info->child==0;void*context=provider?provider->FUN_006ad230():0;if(node){do{Node257*next=node->next;if(!next&&!node->item)break;Owner257*item=node->item;if(item && item!=this){Component257*part=item->component;if(!part->State()){float threshold=value;if(part->metric.Get(missing?context:0)<=DAT_00f62910*threshold)item->FUN_006a2e00(0);}}node=next;}while(node);}}
+void Owner257::DispelEffect_Start(){Node257*node=source->List();bool missing=info->child==0;void*context=provider?provider->FUN_006ad230():0;if(node){do{Node257*next=node->next;if(!next&&!node->item)break;Owner257*item=node->item;if(item && item!=this){Component257*part=item->component;if(!part->State()){float threshold=value;if(part->metric.Get(missing?context:0)<=DAT_00f62910*threshold)item->FUN_006a2e00(0);}}node=next;}while(node);}}
 }
 }   // namespace f3m_006a7bb0
 
 // @f3 0x006ba420
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006ba420 {
 struct Eff6ba420 {
     int unk00;
@@ -18793,12 +18817,12 @@ struct Eff6ba420 {
     int unk48;
     void* locals;
     void ActiveEffect_SaveGame(void* stream);
-    void FUN_006ba420(void* stream);
+    void ShieldEffect_SaveGame(void* stream);
 };
 
 // pdb: ShieldEffect::SaveGame | ShieldEffect.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: DisguiseEffect::SaveGame)
 // pdb params: apActor
-void Eff6ba420::FUN_006ba420(void* stream)
+void Eff6ba420::ShieldEffect_SaveGame(void* stream)
 {
     ActiveEffect_SaveGame(stream);
     if (g_saveState6a1110->unk80 >= 0x6e)
@@ -18810,16 +18834,16 @@ void Eff6ba420::FUN_006ba420(void* stream)
 namespace f3m_006b9fb0 {
 namespace N6B9FB0 {
 struct Interp6b9 { virtual void vfn00(); virtual int Evaluate(int key, float time); };
-struct Target6b9 { void FUN_00516740(int value); };
+struct Target6b9 { void Script_RunScriptEffectUpdate(int value); };
 struct Obj6b9 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; Interp6b9* interp; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; Target6b9* target; int key;
-    void FUN_006b9fb0(float time);
+    void ScriptEffect_Update(float time);
 };
 // pdb: ScriptEffect::Update | ScriptEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Obj6b9::FUN_006b9fb0(float time) {
+void Obj6b9::ScriptEffect_Update(float time) {
     if (target) {
         int k = key;
-        target->FUN_00516740(interp->Evaluate(k, time));
+        target->Script_RunScriptEffectUpdate(interp->Evaluate(k, time));
     }
 }
 }
@@ -18890,7 +18914,7 @@ struct Actor679;
 struct ActorArg { Actor679* p; };
 
 struct Actor679 : f3m_006b99a0::Actor {
-    void FUN_0071ac50(ActorArg q, float f);
+    void Actor_Kill(ActorArg q, float f);
 };
 
 struct Ctrl679 {
@@ -18927,18 +18951,18 @@ public:
     int unk40;
     int unk44;
     int unk48;
-    void FUN_006bcda0(float amount);
+    void ValueModifierEffect_Update(float amount);
 };
 
 // pdb: ValueModifierEffect::Update | ValueModifierEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Main679::FUN_006bcda0(float amount)
+void Main679::ValueModifierEffect_Update(float amount)
 {
     bool v = unk0c->ptr14->b01;
     if (v)
         return;
 
-    Actor679* a = unk24 ? (Actor679*)unk24->FUN_006b6c70() : 0;
+    Actor679* a = unk24 ? (Actor679*)unk24->MagicTarget_GetTargetAsActor() : 0;
 
     bool w = f18;
     if (!(w || f20 > 0.0f || unk2c == 4 || unk2c == 1))
@@ -18955,10 +18979,10 @@ void Main679::FUN_006bcda0(float amount)
 
     if (unk28) {
         ActorArg t = { unk28->FUN_006ad230() };
-        a->FUN_0071ac50(t, 0.0f);
+        a->Actor_Kill(t, 0.0f);
     } else {
         ActorArg u = { 0 };
-        a->FUN_0071ac50(u, 0.0f);
+        a->Actor_Kill(u, 0.0f);
     }
 }
 
@@ -18990,14 +19014,14 @@ struct C6a8400 {
     virtual void vf4C();
     virtual void vf50();
 
-    void FUN_006a2630(int arg);
-    void FUN_006a8400(int arg);
+    void ActiveEffect_FinishLoadGame(int arg);
+    void LightEffect_FinishLoadGame(int arg);
 };
 
 // pdb: LightEffect::FinishLoadGame | LightEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void C6a8400::FUN_006a8400(int arg) {
-    FUN_006a2630(arg);
+void C6a8400::LightEffect_FinishLoadGame(int arg) {
+    ActiveEffect_FinishLoadGame(arg);
     vf50();
 }
 }   // namespace f3m_006a8400
@@ -19027,8 +19051,8 @@ struct C6bc650 {
     int unk44;
     int unk48;
     int unk4C;
-    void FUN_00a89af0(int arg);
-    void FUN_006bc650(int arg);
+    void ActiveEffect_LoadGame_2(int arg);
+    void ValueAndConditionsEffect_LoadGame(int arg);
 };
 
 struct C6bc650Stream {
@@ -19037,9 +19061,9 @@ struct C6bc650Stream {
 
 // pdb: ValueAndConditionsEffect::LoadGame | ValueAndConditionsEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void C6bc650::FUN_006bc650(int arg)
+void C6bc650::ValueAndConditionsEffect_LoadGame(int arg)
 {
-    FUN_00a89af0(arg);
+    ActiveEffect_LoadGame_2(arg);
     ((C6bc650Stream*)DAT_01079ca4)->FUN_006db490(&unk4C, 4);
 }
 }   // namespace f3m_006bc650
@@ -19311,7 +19335,7 @@ virtual void v260();
 virtual void v261();
 virtual void v262();
 virtual Target272* GetTarget();
-bool FUN_006f7060(int);void Actor_EndInterruptPackage(int);};struct Link272{Actor272* FUN_006b6c70();};struct Provider272{Other272* FUN_006ad230();};struct Owner272{
+bool Actor_IsFleeing(int);void Actor_EndInterruptPackage(int);};struct Link272{Actor272* MagicTarget_GetTargetAsActor();};struct Provider272{Other272* FUN_006ad230();};struct Owner272{
 unsigned int unk00;
 unsigned int unk04;
 unsigned int unk08;
@@ -19330,19 +19354,20 @@ unsigned int unk38;
 unsigned int unk3c;
 unsigned int unk40;
 unsigned int unk44;
-unsigned char applied;void FUN_006a6f30();};
+unsigned char applied;void DemoralizeEffect_Start();};
 // pdb: DemoralizeEffect::Start | DemoralizeEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner272::FUN_006a6f30(){Actor272*actor=link?link->FUN_006b6c70():0;Other272*other=provider?provider->FUN_006ad230():0;if(actor&&other){if(actor->GetTarget()){actor->GetTarget()->FUN_00634f80(other,0);applied=1;}else if(!actor->FUN_006f7060(0)){actor->Actor_EndInterruptPackage(0);actor->Apply(other,1,1,1,0,0,-1.0f,-1.0f);applied=1;}}}
+void Owner272::DemoralizeEffect_Start(){Actor272*actor=link?link->MagicTarget_GetTargetAsActor():0;Other272*other=provider?provider->FUN_006ad230():0;if(actor&&other){if(actor->GetTarget()){actor->GetTarget()->FUN_00634f80(other,0);applied=1;}else if(!actor->Actor_IsFleeing(0)){actor->Actor_EndInterruptPackage(0);actor->Apply(other,1,1,1,0,0,-1.0f,-1.0f);applied=1;}}}
 }
 }   // namespace f3m_006a6f30
 
 // @f3 0x006a3880
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a3880 {
 
 namespace f3m_006a3880 {
 struct B {
     int head;
-    void FUN_006a37f0(int x);
+    void bhkTelekinesisListener_Finish(int x);
 };
 struct C {
     int unk00;
@@ -19350,14 +19375,14 @@ struct C {
     int unk08;
     int unk0C;
     unsigned char byte10;
-    void FUN_006a3880(int x);
+    void bhkTelekinesisListener_entityDeactivatedCallback(int x);
 };
 // pdb: bhkTelekinesisListener::entityDeactivatedCallback | bhkTelekinesisListener.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: hkpTriggerVolume::entityAddedCallback)
 // pdb params: apEntity
-void C::FUN_006a3880(int x) {
+void C::bhkTelekinesisListener_entityDeactivatedCallback(int x) {
     if (byte10 != 0) {
         B* base = (B*)(&this->unk00) - 2;
-        base->FUN_006a37f0(x);
+        base->bhkTelekinesisListener_Finish(x);
     }
 }
 }
@@ -19368,11 +19393,11 @@ namespace f3m_006b1f80 {
 namespace N6B1F80 {
 struct Obj6b1 {
     int unk00, unk04, unk08, unk0C; float elapsed; float duration; bool flag;
-    void FUN_006b1f80(bool f, float d);
+    void MagicLight_Fade(bool f, float d);
 };
 // pdb: MagicLight::Fade | MagicLight.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: hkpPropertyValue::getReal)
 // pdb params: abIn, afTime
-void Obj6b1::FUN_006b1f80(bool f, float d) {
+void Obj6b1::MagicLight_Fade(bool f, float d) {
     duration = d;
     flag = f;
     elapsed = 0.0f;
@@ -19419,22 +19444,22 @@ void ActiveEffect_InitLoadActiveEffectList(void* arg, FUN_006a26e0_Node* node)
 namespace N6BA030 {
 struct Save6ba { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; unsigned char version; void FUN_006db460(void* data, unsigned int size); };
 extern Save6ba* DAT_01079ca4;
-struct Anim6ba { unsigned short FUN_00516a20(); void FUN_00516af0(); };
+struct Anim6ba { unsigned short ScriptLocals_GetSaveSize(); void ScriptLocals_SaveGame(); };
 struct Obj6ba { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; Anim6ba* anim;
     void ActiveEffect_SaveGame(void* stream);
-    void FUN_006ba030(void* stream);
+    void ScriptEffect_SaveGame(void* stream);
 };
 // pdb: ScriptEffect::SaveGame | ScriptEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Obj6ba::FUN_006ba030(void* stream) {
+void Obj6ba::ScriptEffect_SaveGame(void* stream) {
     ActiveEffect_SaveGame(stream);
     unsigned int state = 0;
     if (DAT_01079ca4->version >= 0x2a) {
-        if (anim) state = anim->FUN_00516a20();
+        if (anim) state = anim->ScriptLocals_GetSaveSize();
         DAT_01079ca4->FUN_006db460(&state, 2);
     }
     if (DAT_01079ca4->version < 0x2a) state = 1;
-    if ((unsigned short)state) anim->FUN_00516af0();
+    if ((unsigned short)state) anim->ScriptLocals_SaveGame();
 }
 }
 
@@ -19547,7 +19572,7 @@ int Caster6ad::MagicCaster_GetMagicCasterFormID() {
 namespace f3m_006b1ea0 {
 namespace N6B1EA0 {
 struct FUN_006b1ea0;
-struct List6b1 { void FUN_00421610(FUN_006b1ea0** item); };
+struct List6b1 { void BSSimpleList_Remove(FUN_006b1ea0** item); };
 struct Owner6b1 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; List6b1* list; };
 struct FUN_005af3a0 { virtual ~FUN_005af3a0(); int unk04, unk08, unk0C, unk10, unk14; };
 struct FUN_006b1ea0 : FUN_005af3a0 {
@@ -19560,7 +19585,7 @@ FUN_006b1ea0::~FUN_006b1ea0() {
     if (owner) {
         List6b1* list = owner->list;
         FUN_006b1ea0* self = this;
-        if (list) list->FUN_00421610(&self);
+        if (list) list->BSSimpleList_Remove(&self);
     }
     owner = 0;
 }
@@ -19632,7 +19657,7 @@ void Obj6ad::FUN_006ad7e0(float dt) {
 
 // @f3 0x006a5f60
 namespace f3m_006a5f60 {
-namespace Create283{extern int DAT_00e0a15c;struct Heap283{void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap283 DAT_01090a78;struct FUN_006a6060{void* vtable;
+namespace Create283{extern int DAT_00e0a15c;struct Heap283{void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap283 DAT_01090a78;struct FUN_006a6060{void* vtable;
 unsigned int unk04;
 unsigned int unk08;
 unsigned int unk0c;
@@ -19651,7 +19676,7 @@ unsigned int unk3c;
 unsigned int unk40;
 unsigned int unk44;
 
-FUN_006a6060(unsigned int,unsigned int,unsigned int);};struct Node283:FUN_006a6060{static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}Node283(unsigned int a,unsigned int b,unsigned int c):FUN_006a6060(a,b,c){vtable=&DAT_00e0a15c;}};struct Owner283{
+FUN_006a6060(unsigned int,unsigned int,unsigned int);};struct Node283:FUN_006a6060{static void* operator new(unsigned int n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}Node283(unsigned int a,unsigned int b,unsigned int c):FUN_006a6060(a,b,c){vtable=&DAT_00e0a15c;}};struct Owner283{
 virtual void v0();
 virtual void v1();
 virtual void v2();
@@ -19680,9 +19705,9 @@ unsigned int field1c;
 unsigned int field20;
 unsigned int field24;
 unsigned int field28;
-Node283* FUN_006a5f60();};
+Node283* CommandCreatureEffect_Copy();};
 // pdb: CommandCreatureEffect::Copy | CommandCreatureEffect.obj | fnv360_0721_retail, vtable, medium
-Node283* Owner283::FUN_006a5f60(){Node283* node=new Node283(field28,field08,field0c);Add(node);return node;}
+Node283* Owner283::CommandCreatureEffect_Copy(){Node283* node=new Node283(field28,field08,field0c);Add(node);return node;}
 }
 }   // namespace f3m_006a5f60
 
@@ -19722,12 +19747,12 @@ struct Src {
     int unk24;
     int unk28;
 
-    Dst* FUN_006bb8f0();
+    Dst* TelekinesisEffect_Copy();
 };
 
 struct Dst {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
     virtual void vf00();
 
@@ -19760,7 +19785,7 @@ struct Dst {
 };
 
 // pdb: TelekinesisEffect::Copy | TelekinesisEffect.obj | fnv360_0822_retail, objrun, medium
-Dst* Src::FUN_006bb8f0() {
+Dst* Src::TelekinesisEffect_Copy() {
     Dst* p = new Dst(unk28, unk08, unk0C);
     vf44(p);
     return p;
@@ -19793,16 +19818,16 @@ struct Obj6aa6 {
     int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c;
     int unkA0; int unkA4;
     Node6aa6* list;
-    int FUN_006aa6f0(int arg);
+    int MagicBoltProjectile_GetSaveSize(int arg);
 };
 
-unsigned short __stdcall FUN_006b3a00(int arg);
+unsigned short __stdcall MagicProjectile_GetSaveSize(int arg);
 
 // pdb: MagicBoltProjectile::GetSaveSize | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-int Obj6aa6::FUN_006aa6f0(int arg)
+int Obj6aa6::MagicBoltProjectile_GetSaveSize(int arg)
 {
-    unsigned short n = FUN_006b3a00(arg) + 8;
+    unsigned short n = MagicProjectile_GetSaveSize(arg) + 8;
     int size = n;
     unsigned char v = ((Ver6aa6*)DAT_01079ca4)->version;
     if (v >= 0x30)
@@ -19840,16 +19865,16 @@ struct Effect6a {
     int unk3C;
     int unk40;
     int unk44;
-    void FUN_006a1630(float value, bool immediate);
-    void FUN_006a27c0();
+    void ActiveEffect_EvaluateConditions(float value, bool immediate);
+    void ActiveEffect_Finalize();
 };
 
 // pdb: ActiveEffect::Finalize | ActiveEffect.obj | fnv360_0721_retail, vtable, medium
-void Effect6a::FUN_006a27c0()
+void Effect6a::ActiveEffect_Finalize()
 {
     unsigned char bit = (unsigned char)(unk18 >> 7);
     if ((bit & 1) || unk44 != 0)
-        FUN_006a1630(0.0f, true);
+        ActiveEffect_EvaluateConditions(0.0f, true);
 }
 }   // namespace f3m_006a27c0
 
@@ -19875,10 +19900,10 @@ unsigned int unk3c;
 unsigned int unk40;
 unsigned int unk44;
 unsigned int unk48;
-unsigned int value;void ActiveEffect_SaveGame(void*);void FUN_006bc620(void*);};
+unsigned int value;void ActiveEffect_SaveGame(void*);void ValueAndConditionsEffect_SaveGame(void*);};
 // pdb: ValueAndConditionsEffect::SaveGame | ValueAndConditionsEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner290::FUN_006bc620(void*input){ActiveEffect_SaveGame(input);DAT_01079ca4->FUN_006db460(&value,4);}
+void Owner290::ValueAndConditionsEffect_SaveGame(void*input){ActiveEffect_SaveGame(input);DAT_01079ca4->FUN_006db460(&value,4);}
 }
 }   // namespace f3m_006bc620
 
@@ -20122,21 +20147,21 @@ struct Actor {
 };
 
 struct Holder {
-    Actor* FUN_006b6c70();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 
 struct Main {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20;
     Holder* unk24;
     void FUN_006bcc80();
-    void FUN_006b8ff0();
+    void ParalysisEffect_Start();
 };
 
 // pdb: ParalysisEffect::Start | ParalysisEffect.obj | fnv360_0721_retail, vtable, medium
-void Main::FUN_006b8ff0()
+void Main::ParalysisEffect_Start()
 {
     if (!unk24) return;
-    Actor* a = unk24->FUN_006b6c70();
+    Actor* a = unk24->MagicTarget_GetTargetAsActor();
     if (!a) return;
     a->MobileObject_StopCurrentDialogue();
     a->vf234();
@@ -20189,8 +20214,8 @@ namespace f3m_006bc770 {
 namespace f3m_006bc770 {
 
 struct Obj {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     Obj(int first, void* second, int third);
     virtual void vf00();
     virtual void vf04();
@@ -20238,14 +20263,15 @@ f3m_006bc770::Derived* __cdecl FUN_006bc770(int first, void* second, int third)
 namespace match_006b9890 {
 struct Stream { void FUN_006db460(void*, unsigned int); };
 extern Stream* DAT_01079ca4;
-struct Object { char pad[0x4c]; int a,b; char c[12],d[16]; void ActiveEffect_SaveGame(void*); void FUN_006b9890(void*); };
+struct Object { char pad[0x4c]; int a,b; char c[12],d[16]; void ActiveEffect_SaveGame(void*); void ReanimateEffect_SaveGame(void*); };
 // pdb: ReanimateEffect::SaveGame | ReanimateEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Object::FUN_006b9890(void* x) { ActiveEffect_SaveGame(x); DAT_01079ca4->FUN_006db460(&a,4); DAT_01079ca4->FUN_006db460(&b,4); DAT_01079ca4->FUN_006db460(c,12); DAT_01079ca4->FUN_006db460(d,16); }
+void Object::ReanimateEffect_SaveGame(void* x) { ActiveEffect_SaveGame(x); DAT_01079ca4->FUN_006db460(&a,4); DAT_01079ca4->FUN_006db460(&b,4); DAT_01079ca4->FUN_006db460(c,12); DAT_01079ca4->FUN_006db460(d,16); }
 
 }
 
 // @f3 0x006a1f70
+// name: medium confidence, the symbol link and a separate reading agree
 namespace SizeEffectRecords {
 struct Object {void** methods;};
 struct Node {Object* data;Node* next;};
@@ -20260,7 +20286,7 @@ typedef const char* (__thiscall *Describe)(Object*);
 static __forceinline unsigned int ExtraSize(){unsigned int extra=0;if(DAT_01079ca4->version>=42)extra=2;return extra;}
 // pdb: ActiveEffect::GetActiveEffectListSaveSize | ActiveEffect.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apActiveEffectList, apActor
-unsigned short __cdecl FUN_006a1f70(Node* list,void* context){
+unsigned short __cdecl ActiveEffect_GetActiveEffectListSaveSize(Node* list,void* context){
  unsigned short total=0;
  if(DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks())total=6;
  total+=2;
@@ -20353,20 +20379,20 @@ struct Act {
     int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8;
     Act* unkCC;
     void FUN_00454010(int v);
-    void FUN_004fac30(Held* h);
-    void FUN_004f9c50();
-    float FUN_004e6d80();
+    void TESObjectREFR_Set3DSimple(Held* h);
+    void TESObjectREFR_InitAnimation();
+    float TESObjectREFR_GetScale();
     Matrix FUN_004e7c10();
-    Held* FUN_006b4260(int unused);
+    Held* MagicProjectile_Load3D(int unused);
 };
 
-Held* __cdecl FUN_006b4110(int v);
-void __cdecl FUN_008da3b0(Held* h, int v);
+Held* __cdecl MagicProjectile_Clone3D(int v);
+void __cdecl bhkNiCollisionObject_ResetSim(Held* h, int v);
 void __cdecl TESObjectREFR_AddAddonNodes(Held* h);
 
 // pdb: MagicProjectile::Load3D | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abBackgroundLoading
-Held* Act::FUN_006b4260(int unused)
+Held* Act::MagicProjectile_Load3D(int unused)
 {
     Held* h = 0;
     bool b5 = unk08.b5;
@@ -20375,16 +20401,16 @@ Held* Act::FUN_006b4260(int unused)
         return 0;
     if (!v1D0()) {
         int v = ((Mid98*)unk98)->sub18.v14();
-        h = FUN_006b4110(v);
+        h = MagicProjectile_Clone3D(v);
         if (h) {
             bool b4 = unk1C->flags08.b4;
             if (b4)
                 FUN_00454010(1);
-            FUN_004fac30(h);
+            TESObjectREFR_Set3DSimple(h);
             Point* p = v1F4();
             h->p58 = *p;
             h->m34 = FUN_004e7c10();
-            FUN_008da3b0(h, 1);
+            bhkNiCollisionObject_ResetSim(h, 1);
             Other* o = h->FUN_00824a50(DAT_0116d6e0);
             if (o) {
                 bool ob4 = o->flags0C.b4;
@@ -20393,8 +20419,8 @@ Held* Act::FUN_006b4260(int unused)
                     TESObjectREFR_AddAddonNodes(h);
             }
             h->unkCC = this;
-            FUN_004f9c50();
-            h->f64 = fabs(FUN_004e6d80());
+            TESObjectREFR_InitAnimation();
+            h->f64 = fabs(TESObjectREFR_GetScale());
         }
     }
     return h;
@@ -20417,7 +20443,7 @@ struct Cont9C {
     int unk08;
     unsigned short unk0C;
     int unk10;
-    void FUN_00aaab30();
+    void NiTArray_RemoveAll_2();
 };
 
 struct f3m_x {
@@ -20553,11 +20579,11 @@ struct Ent18 {
 };
 
 struct SingletonTarget {
-    void FUN_00429640(void* form, int a, int b);
+    void ModelLoader_ReleaseModel(void* form, int a, int b);
 };
 
 struct Del6b {
-    void FUN_006b21b0();
+    void MagicLight_Destructor();
 };
 
 struct Inner {
@@ -20582,7 +20608,7 @@ struct Inner {
     virtual void v48(int a);
     Del6b* unk04;
     int unk08;
-    void FUN_006adab0();
+    void MagicCaster_InterruptCast();
 };
 
 struct Outer {
@@ -20626,7 +20652,7 @@ struct Outer {
 extern f3m_006adab0::SingletonTarget* g_011f42c0;
 
 // pdb: MagicCaster::InterruptCast | MagicCaster.obj | fnv360_0822_retail, call_gap, medium
-void f3m_006adab0::Inner::FUN_006adab0()
+void f3m_006adab0::Inner::MagicCaster_InterruptCast()
 {
     f3m_006adab0::f3m_big* b = v2C();
     Outer* o = (b && b->v100()) ? (Outer*)((char*)this - 0x80) : 0;
@@ -20637,13 +20663,13 @@ void f3m_006adab0::Inner::FUN_006adab0()
         if (x && x->cont9C.unk0C > 0)
         {
             flag = true;
-            x->cont9C.FUN_00aaab30();
+            x->cont9C.NiTArray_RemoveAll_2();
         }
         Del6b* p = unk04;
         if (p)
         {
-            p->FUN_006b21b0();
-            DAT_01090a78.FUN_0086ba60(p);
+            p->MagicLight_Destructor();
+            DAT_01090a78.MemoryManager_Deallocate(p);
         }
         unk04 = 0;
     }
@@ -20653,7 +20679,7 @@ void f3m_006adab0::Inner::FUN_006adab0()
         v24(v34(), 0);
         if (flag)
         {
-            f3m_006adab0::Ent18* e = (f3m_006adab0::Ent18*)((B3B70Ctr*)v34())->FUN_004060d0(0);
+            f3m_006adab0::Ent18* e = (f3m_006adab0::Ent18*)((B3B70Ctr*)v34())->MagicItem_GetAVEffect(0);
             if (e)
             {
                 unsigned int len = e->str18.len;
@@ -20662,7 +20688,7 @@ void f3m_006adab0::Inner::FUN_006adab0()
                 else
                     len = (unsigned short)len;
                 if (len > 0)
-                    g_011f42c0->FUN_00429640(e->str18.v14(), 0, 1);
+                    g_011f42c0->ModelLoader_ReleaseModel(e->str18.v14(), 0, 1);
             }
         }
         v40(0);
@@ -20674,10 +20700,10 @@ void f3m_006adab0::Inner::FUN_006adab0()
 namespace match_006b98f0 {
 struct Stream { void FUN_006db490(void*, unsigned int); };
 extern Stream* DAT_01079ca4;
-struct Object { char pad[0x4c]; int a,b; char c[12],d[16]; void ActiveEffect_LoadGame(void*); void FUN_006b98f0(void*); };
+struct Object { char pad[0x4c]; int a,b; char c[12],d[16]; void ActiveEffect_LoadGame(void*); void ReanimateEffect_LoadGame(void*); };
 // pdb: ReanimateEffect::LoadGame | ReanimateEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Object::FUN_006b98f0(void* x) { ActiveEffect_LoadGame(x); DAT_01079ca4->FUN_006db490(&a,4); DAT_01079ca4->FUN_006db490(&b,4); DAT_01079ca4->FUN_006db490(c,12); DAT_01079ca4->FUN_006db490(d,16); }
+void Object::ReanimateEffect_LoadGame(void* x) { ActiveEffect_LoadGame(x); DAT_01079ca4->FUN_006db490(&a,4); DAT_01079ca4->FUN_006db490(&b,4); DAT_01079ca4->FUN_006db490(c,12); DAT_01079ca4->FUN_006db490(d,16); }
 
 }
 
@@ -20686,8 +20712,8 @@ extern int DAT_00e0a4fc;
 namespace f3m_006a7590 {
 namespace f3m_006a7590 {
 struct Obj {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void FUN_006a13f0(int first, int second, int third);
     Obj(int a, int b, int c) { FUN_006a13f0(a, b, c); vtable00 = &DAT_00e0a4fc; unk48 = 0; }
     void* vtable00;
@@ -20698,13 +20724,13 @@ struct Owner {
     int unk00, unk04, unk08, unk0C;
     int unk10,unk14,unk18,unk1C,unk20,unk24;
     int unk28;
-    void FUN_006a1080(Obj* o);
-    Obj* FUN_006a7590();
+    void ActiveEffect_CopyData(Obj* o);
+    Obj* DisintegrateArmorEffect_Copy();
 };
 // pdb: DisintegrateArmorEffect::Copy | DisintegrateArmorEffect.obj | fnv360_0721_retail, vtable, medium
-Obj* Owner::FUN_006a7590() {
+Obj* Owner::DisintegrateArmorEffect_Copy() {
     Obj* o = new Obj(unk28, unk08, unk0C);
-    FUN_006a1080(o);
+    ActiveEffect_CopyData(o);
     return o;
 }
 }
@@ -20734,8 +20760,8 @@ FUN_006aa8e0::~FUN_006aa8e0()
 // @f3 0x006a14a0
 namespace f3m_006a14a0 {
 namespace m6a14a0 {
-struct Alloc {void* FUN_0086b930(unsigned);}; extern Alloc DAT_01090a78;
-struct Item { char pad[0x48]; Item(int,int,int); static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void*); };
+struct Alloc {void* MemoryManager_Allocate(unsigned);}; extern Alloc DAT_01090a78;
+struct Item { char pad[0x48]; Item(int,int,int); static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void*); };
 struct Owner {virtual void v0();
 virtual void v1();
 virtual void v2();
@@ -20753,16 +20779,16 @@ virtual void v13();
 virtual void v14();
 virtual void v15();
 virtual void v16();
-virtual void notify(Item*); int pad04; int v08,v0c; int pad10[6]; int v28; Item* FUN_006a14a0(); };
+virtual void notify(Item*); int pad04; int v08,v0c; int pad10[6]; int v28; Item* ActiveEffect_Copy(); };
 // pdb: ActiveEffect::Copy | ActiveEffect.obj | fnv360_0721_retail, vtable, medium
-Item* Owner::FUN_006a14a0(){ Item* item = new Item(v28,v08,v0c); notify(item); return item; }
+Item* Owner::ActiveEffect_Copy(){ Item* item = new Item(v28,v08,v0c); notify(item); return item; }
 }
 }   // namespace f3m_006a14a0
 
 // @f3 0x006a67f0
 namespace q67 {
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
     void FUN_0086b9f0(void* memory);
 };
 extern Heap DAT_01090a78;
@@ -20788,7 +20814,7 @@ public:
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44(void* value);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* memory) { DAT_01090a78.FUN_0086b9f0(memory); }
     int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44;
 };
@@ -20799,11 +20825,11 @@ public:
     virtual ~Q67();
     int unk48;
     int unk4C;
-    Q67* FUN_006a67f0();
+    Q67* CureEffect_Copy();
 };
 
 // pdb: CureEffect::Copy | CureEffect.obj | fnv360_0721_retail, vtable, medium
-Q67* Q67::FUN_006a67f0()
+Q67* Q67::CureEffect_Copy()
 {
     Q67* r;
     if (unk4C == -1)
@@ -20816,6 +20842,7 @@ Q67* Q67::FUN_006a67f0()
 }
 
 // @f3 0x006b73b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006b73b0 {
 class MagicItem {
 public:
@@ -20837,7 +20864,7 @@ public:
 };
 
 namespace f3m_006b73b0 {
-struct QKey { bool FUN_004028b0(QKey* other); };
+struct QKey { bool EffectItem_Compare(QKey* other); };
 struct QEffect {
     int unk00; int unk04;
     MagicItem* unk08;
@@ -20847,7 +20874,7 @@ struct QEffect {
     float unk20;
     int unk24;
     void* unk28;
-    int KeyDiffers(QEffect* o) { QKey* k = o->unk0C; return !unk0C->FUN_004028b0(k); }
+    int KeyDiffers(QEffect* o) { QKey* k = o->unk0C; return !unk0C->EffectItem_Compare(k); }
 };
 struct QNode { QEffect* item; QNode* next; };
 class QOwner {
@@ -20855,12 +20882,12 @@ public:
     virtual void vf00();
     virtual void vf04();
     virtual QNode* GetList();
-    bool FUN_006b73b0(MagicItem* item, void* caster, QEffect* effect);
+    bool MagicTarget_StackEffectDuration(MagicItem* item, void* caster, QEffect* effect);
 };
 
 // pdb: MagicTarget::StackEffectDuration | MagicTarget.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apSpell, apCaster, apActiveEffect
-bool QOwner::FUN_006b73b0(MagicItem* item, void* caster, QEffect* effect)
+bool QOwner::MagicTarget_StackEffectDuration(MagicItem* item, void* caster, QEffect* effect)
 {
     bool found = false;
     QNode* node = GetList();
@@ -21513,7 +21540,7 @@ struct EquipmentRestore {
     unsigned char armorModelsLoaded;
     unsigned char needsUpdate;
     void Clear(int);
-    void FUN_006a5010();
+    void BoundItemEffect_DoSummon();
 };
 
 void RestoreList::Remove(RestoreExtra** element)
@@ -21547,7 +21574,7 @@ void RestoreList::Remove(RestoreExtra** element)
 }
 
 // pdb: BoundItemEffect::DoSummon | BoundItemEffect.obj | fnv360_0721_retail, call_seq, medium
-void EquipmentRestore::FUN_006a5010()
+void EquipmentRestore::BoundItemEffect_DoSummon()
 {
     RestoreActor* actor = ref ? ref->GetActor() : 0;
     TESForm* source = item;
@@ -21645,31 +21672,31 @@ void EquipmentRestore::FUN_006a5010()
 extern int DAT_00e0b890;
 namespace f3m_006b5990 {
 namespace task0635 {
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
 struct Owner {
  virtual void vf00(); virtual void vf04(); virtual void vf08(void* data);
  void* m_pData;
  unsigned int m_uiSize;
  unsigned int m_uiReservedSize;
- void FUN_005e5240(void* data, unsigned int size);
- Owner* FUN_006b5990(unsigned char flags);
+ void BSSimpleArray__DestructItems(void* data, unsigned int size);
+ Owner* BSSimpleArray_ScalarDeletingDestructor_87(unsigned char flags);
 };
 // @fnv 0x00cbaec0
 // pdb: BSSimpleArray<NiPointer<NiAVObject>,1024>::`scalar deleting destructor' | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-Owner* __thiscall Owner::FUN_006b5990(unsigned char flags)
+Owner* __thiscall Owner::BSSimpleArray_ScalarDeletingDestructor_87(unsigned char flags)
 {
     void* oldData = m_pData;
     *reinterpret_cast<int**>(this) = &DAT_00e0b890;
     if (oldData)
     {
-        FUN_005e5240(oldData, m_uiSize);
+        BSSimpleArray__DestructItems(oldData, m_uiSize);
         vf08(m_pData);
         m_pData = 0;
         m_uiReservedSize = 0;
         m_uiSize = 0;
     }
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
@@ -21681,7 +21708,7 @@ Owner* __thiscall Owner::FUN_006b5990(unsigned char flags)
 namespace task0634 {
 extern int DAT_00e0b87c;
 struct Heap {
-    void FUN_0086ba60(void* object);
+    void MemoryManager_Deallocate(void* object);
 };
 extern Heap DAT_01090a78;
 struct ObjectHeader {
@@ -21694,23 +21721,23 @@ struct ArrayObject {
     void* data;
     unsigned int size;
     unsigned int reserved;
-    void FUN_005e5240(void* data, unsigned int count);
-    ArrayObject* FUN_006b5930(unsigned char flags);
+    void BSSimpleArray__DestructItems(void* data, unsigned int count);
+    ArrayObject* BSSimpleArray_ScalarDeletingDestructor_86(unsigned char flags);
 };
 // pdb: BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::`scalar deleting destructor' | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-ArrayObject* ArrayObject::FUN_006b5930(unsigned char flags)
+ArrayObject* ArrayObject::BSSimpleArray_ScalarDeletingDestructor_86(unsigned char flags)
 {
     void* oldData = data;
     reinterpret_cast<ObjectHeader*>(this)->vtable = &DAT_00e0b87c;
     if (oldData) {
-        FUN_005e5240(oldData, size);
+        BSSimpleArray__DestructItems(oldData, size);
         FreeData(data);
         data = 0;
         reserved = 0;
         size = 0;
     }
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }
@@ -21805,11 +21832,11 @@ struct Object {
     int unk84;
     int unk88;
     int value;
-    bool FUN_006b3c30(int expected);
+    bool MagicProjectile_CheckDeletedCaster(int expected);
 };
 // pdb: MagicProjectile::CheckDeletedCaster | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCaster
-bool Object::FUN_006b3c30(int expected)
+bool Object::MagicProjectile_CheckDeletedCaster(int expected)
 {
     bool changed = false;
     if (expected == value) {
@@ -21875,8 +21902,8 @@ int unk74;
 int unk78;
 int unk7C;
 unsigned char version; void FUN_006db490(void*,unsigned); }; extern Reader* reader07;
-struct Heap {void* FUN_0086b930(unsigned);}; extern Heap heap07;
-struct Node { int key; unsigned value; Node* next; Node(int a,unsigned b,Node* c):key(a),value(b),next(c){} static void* operator new(unsigned n) throw() {return heap07.FUN_0086b930(n);} };
+struct Heap {void* MemoryManager_Allocate(unsigned);}; extern Heap heap07;
+struct Node { int key; unsigned value; Node* next; Node(int a,unsigned b,Node* c):key(a),value(b),next(c){} static void* operator new(unsigned n) throw() {return heap07.MemoryManager_Allocate(n);} };
 struct Owner {
 virtual void vf000();
 virtual void vf004();
@@ -22040,15 +22067,16 @@ int unkB4;
 int unkB8;
 int unkBC;
 Node* head; int saved;
-void MagicFogProjectile_ClearTargetList(); void FUN_006b3ad0(int,int); void FUN_00454340(void*,unsigned); void FUN_00454360(void*,unsigned); void FUN_006b07c0(int a,int b); };
+void MagicFogProjectile_ClearTargetList(); void MagicProjectile_LoadGame(int,int); void FUN_00454340(void*,unsigned); void FUN_00454360(void*,unsigned); void MagicFogProjectile_LoadGame(int a,int b); };
 // pdb: MagicFogProjectile::LoadGame | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void Owner::FUN_006b07c0(int a,int b) { MagicFogProjectile_ClearTargetList(); vf1C4(); FUN_006b3ad0(a,b); FUN_00454340(&unkA0,4); FUN_00454340(&unk80,4); FUN_00454340(&unkA4,4); reader07->FUN_006db490(&unkAC,4); FUN_00454340(&unkB0,4); if(unkAC==1) {FUN_00454340(&b,4);saved=b;} if(reader07->version>=0x71) {FUN_00454340(&unkA8,4);FUN_00454340(&a,2);for(unsigned i=0;i<(unsigned short)a;++i) {int key;FUN_00454360(&key,4);FUN_00454340(&b,1);head=new Node(key,(unsigned char)b,head);}} }
+void Owner::MagicFogProjectile_LoadGame(int a,int b) { MagicFogProjectile_ClearTargetList(); vf1C4(); MagicProjectile_LoadGame(a,b); FUN_00454340(&unkA0,4); FUN_00454340(&unk80,4); FUN_00454340(&unkA4,4); reader07->FUN_006db490(&unkAC,4); FUN_00454340(&unkB0,4); if(unkAC==1) {FUN_00454340(&b,4);saved=b;} if(reader07->version>=0x71) {FUN_00454340(&unkA8,4);FUN_00454340(&a,2);for(unsigned i=0;i<(unsigned short)a;++i) {int key;FUN_00454360(&key,4);FUN_00454340(&b,1);head=new Node(key,(unsigned char)b,head);}} }
 }
 }   // namespace f3m_006b07c0
 
 // @f3 0x006b7a70
-// FUN_006b7a70 - builds two "%c%.30s%.1f%.1f" description strings and compares them.
+// name: medium confidence, the symbol link and a separate reading agree
+// MagicTarget_ActiveEffectListCompareFn - builds two "%c%.30s%.1f%.1f" description strings and compares them.
 namespace f3m_006b7a70 {
 
 struct a43840_Mem {
@@ -22098,7 +22126,7 @@ extern "C" int __cdecl stricmp(const char* first, const char* second);
 
 // pdb: MagicTarget::ActiveEffectListCompareFn | MagicTarget.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apCompare1, apCompare2
-int __cdecl FUN_006b7a70(f3m_006b7a70::Obj6b7a70* a, f3m_006b7a70::Obj6b7a70* b)
+int __cdecl MagicTarget_ActiveEffectListCompareFn(f3m_006b7a70::Obj6b7a70* a, f3m_006b7a70::Obj6b7a70* b)
 {
     char buf1[0x100];
     char buf2[0x100];
@@ -22120,7 +22148,7 @@ int __cdecl FUN_006b7a70(f3m_006b7a70::Obj6b7a70* a, f3m_006b7a70::Obj6b7a70* b)
 // @f3 0x006a7ee0
 // Proposed name (inferred, low confidence): FrenzyEffect::CreateInstance
 namespace Task1152 {
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 extern void* DAT_00e0a6ac[];
 struct Base {
@@ -22131,8 +22159,8 @@ struct Base {
 struct Derived : Base {
     bool flag;
     Derived(int a,int b,int c):Base(a,b,c) { table=DAT_00e0a6ac; flag=false; }
-    static void* operator new(unsigned int n) throw() {return DAT_01090a78.FUN_0086b930(n);}
-    static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+    static void* operator new(unsigned int n) throw() {return DAT_01090a78.MemoryManager_Allocate(n);}
+    static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 Derived* __cdecl FUN_006a7ee0(int a,int b,int c) {return new Derived(a,b,c);}
 }
@@ -22140,7 +22168,7 @@ Derived* __cdecl FUN_006a7ee0(int a,int b,int c) {return new Derived(a,b,c);}
 // @f3 0x006b3860
 namespace f3m_006b3860 {
 namespace task1144 {
-struct Memory {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Memory DAT_01090a78;
+struct Memory {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Memory DAT_01090a78;
 struct Sub {
 virtual void v00();
 virtual void v04();
@@ -22193,16 +22221,16 @@ int unk9c;
 int unka0;
 int unka4;
 int unka8;
-FUN_004aad20();static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
-struct Manager {void FUN_00444630(FUN_004aad20*);};extern Manager* DAT_0106cdcc;extern FUN_004aad20* DAT_0107874c;
+FUN_004aad20();static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
+struct Manager {void TESDataHandler_AddFormToDataHandler(FUN_004aad20*);};extern Manager* DAT_0106cdcc;extern FUN_004aad20* DAT_0107874c;
 // pdb: MagicProjectile::GetDummyObjectReference | MagicProjectile.obj | fnv360_0822_retail, ustr, medium
-FUN_004aad20* __cdecl FUN_006b3860(){if(!DAT_0107874c){FUN_004aad20* p=new FUN_004aad20();p->sub.SetName("marker_error.nif");DAT_0107874c=p;DAT_0106cdcc->FUN_00444630(DAT_0107874c);}return DAT_0107874c;}
+FUN_004aad20* __cdecl MagicProjectile_GetDummyObjectReference(){if(!DAT_0107874c){FUN_004aad20* p=new FUN_004aad20();p->sub.SetName("marker_error.nif");DAT_0107874c=p;DAT_0106cdcc->TESDataHandler_AddFormToDataHandler(DAT_0107874c);}return DAT_0107874c;}
 }
 }   // namespace f3m_006b3860
 
 // @f3 0x006a70a0
 namespace task1154 {
-struct Heap {void* FUN_0086b930(unsigned);};
+struct Heap {void* MemoryManager_Allocate(unsigned);};
 extern Heap DAT_01090a78;
 struct Base {
  virtual void v0();
@@ -22229,7 +22257,7 @@ struct Object:Base {
  virtual void v0();
  bool flag;
  Object(int a,int b,int c):Base(a,b,c),flag(false) {}
- static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
+ static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
 };
 Object* FUN_006a70a0(int a,int b,int c){return new Object(a,b,c);}
 }
@@ -22238,7 +22266,7 @@ Object* FUN_006a70a0(int a,int b,int c){return new Object(a,b,c);}
 #include <stddef.h>
 namespace f3m_006a6090 {
 namespace task1150 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern int DAT_00e0a1cc;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern int DAT_00e0a1cc;
 struct FUN_006a13f0 { FUN_006a13f0(void*,void*,void*);int* vtable;
 unsigned unk04;
 unsigned unk08;
@@ -22258,7 +22286,7 @@ unsigned unk3c;
 unsigned unk40;
 unsigned unk44;
 };
-struct Effect: FUN_006a13f0 { static void* operator new(size_t n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);} Effect(void*a,void*b,void*c):FUN_006a13f0(a,b,c){vtable=&DAT_00e0a1cc;} };
+struct Effect: FUN_006a13f0 { static void* operator new(size_t n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);} Effect(void*a,void*b,void*c):FUN_006a13f0(a,b,c){vtable=&DAT_00e0a1cc;} };
 struct Object {
 virtual void vf00();
 virtual void vf04();
@@ -22279,10 +22307,10 @@ virtual void vf3c();
 virtual void vf40();
 virtual void Apply(Effect*);
 unsigned unk04;void*item;void*effectItem;unsigned unk10,unk14,unk18,unk1c,unk20,unk24;void*caster;
-Effect* FUN_006a6090();
+Effect* CommandEffect_Copy();
 };
 // pdb: CommandEffect::Copy | CommandEffect.obj | fnv360_0721_retail, vtable, medium
-Effect* Object::FUN_006a6090(){Effect* result=new Effect(caster,item,effectItem);Apply(result);return result;}
+Effect* Object::CommandEffect_Copy(){Effect* result=new Effect(caster,item,effectItem);Apply(result);return result;}
 }
 }   // namespace f3m_006a6090
 
@@ -22290,7 +22318,7 @@ Effect* Object::FUN_006a6090(){Effect* result=new Effect(caster,item,effectItem)
 namespace f3m_006bb0b0 {
 namespace Task1145 {
 struct Caster; struct Item; struct Effect;
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086b9f0(void*);}; extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void FUN_0086b9f0(void*);}; extern Heap DAT_01090a78;
 struct FUN_006a13f0 {
  virtual void Slot0();
  unsigned unk04;
@@ -22316,7 +22344,7 @@ struct SunEffect : FUN_006a13f0 {
  virtual void Slot0();
  float value48; unsigned char flag4c,flag4d;
  SunEffect(Caster* a,Item* b,Effect* c):FUN_006a13f0(a,b,c) { value48=0.0f;flag4d=0;flag4c=0; }
- static void* operator new(unsigned size) {return DAT_01090a78.FUN_0086b930(size);}
+ static void* operator new(unsigned size) {return DAT_01090a78.MemoryManager_Allocate(size);}
  static void operator delete(void* p) {DAT_01090a78.FUN_0086b9f0(p);}
 };
 SunEffect* FUN_006bb0b0(Caster* a,Item* b,Effect* c) {return new SunEffect(a,b,c);}
@@ -22327,7 +22355,7 @@ SunEffect* FUN_006bb0b0(Caster* a,Item* b,Effect* c) {return new SunEffect(a,b,c
 namespace f3m_006a6420 {
 namespace Task1151 {
 struct Caster;struct Item;struct Effect;
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086b9f0(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void FUN_0086b9f0(void*);};extern Heap DAT_01090a78;
 struct FUN_006a6060 {virtual void Slot0();
 unsigned unk04;
 unsigned unk08;
@@ -22351,7 +22379,7 @@ FUN_006a6060(Caster*,Item*,Effect*);
 struct EffectStorage:FUN_006a6060 {
  virtual void Slot0();
  EffectStorage(Caster* a,Item* b,Effect* c):FUN_006a6060(a,b,c) {}
- static void* operator new(unsigned n) {return DAT_01090a78.FUN_0086b930(n);}
+ static void* operator new(unsigned n) {return DAT_01090a78.MemoryManager_Allocate(n);}
  static void operator delete(void* p) {DAT_01090a78.FUN_0086b9f0(p);}
 };
 struct Owner {
@@ -22375,10 +22403,10 @@ virtual void v40();
 virtual void ApplyEffect(FUN_006a6060*);
  unsigned unk04;Item* item08;Effect* effect0c;
  unsigned unk10,unk14,unk18,unk1c,unk20,unk24;Caster* caster28;
- FUN_006a6060* FUN_006a6420();
+ FUN_006a6060* CommandHumanoidEffect_Copy();
 };
 // pdb: CommandHumanoidEffect::Copy | CommandHumanoidEffect.obj | fnv360_0721_retail, vtable, medium
-FUN_006a6060* Owner::FUN_006a6420() {FUN_006a6060* effect=new EffectStorage(caster28,item08,effect0c);ApplyEffect(effect);return effect;}
+FUN_006a6060* Owner::CommandHumanoidEffect_Copy() {FUN_006a6060* effect=new EffectStorage(caster28,item08,effect0c);ApplyEffect(effect);return effect;}
 }
 }   // namespace f3m_006a6420
 
@@ -22386,7 +22414,7 @@ FUN_006a6060* Owner::FUN_006a6420() {FUN_006a6060* effect=new EffectStorage(cast
 extern int DAT_00e0a814;
 namespace f3m_006a8b60 {
 namespace task1153 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct FUN_006a13f0 {
 void* vtable;
 unsigned unk04;
@@ -22410,8 +22438,8 @@ FUN_006a13f0(void*,void*,void*);
 };
 struct Effect: FUN_006a13f0 {
 Effect(void* caster,void* item,void* effect): FUN_006a13f0(caster,item,effect) {vtable=&DAT_00e0a814;}
-static void* operator new(unsigned n) throw() {return DAT_01090a78.FUN_0086b930(n);}
-static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+static void* operator new(unsigned n) throw() {return DAT_01090a78.MemoryManager_Allocate(n);}
+static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Table {
 void* slot00;
@@ -22433,9 +22461,9 @@ void* slot3c;
 void* slot40;
 void(__thiscall* Apply)(void*,Effect*);
 };
-struct Owner {Table* vtable;unsigned unk04;void* item;void* effect;unsigned unk10,unk14,unk18,unk1c,unk20,unk24;void* caster;Effect* FUN_006a8b60();};
+struct Owner {Table* vtable;unsigned unk04;void* item;void* effect;unsigned unk10,unk14,unk18,unk1c,unk20,unk24;void* caster;Effect* LockEffect_Copy();};
 // pdb: LockEffect::Copy | LockEffect.obj | fnv360_0721_retail, vtable, medium
-Effect* Owner::FUN_006a8b60() {Effect* p=new Effect(caster,item,effect);vtable->Apply(this,p);return p;}
+Effect* Owner::LockEffect_Copy() {Effect* p=new Effect(caster,item,effect);vtable->Apply(this,p);return p;}
 }
 }   // namespace f3m_006a8b60
 
@@ -22443,7 +22471,7 @@ Effect* Owner::FUN_006a8b60() {Effect* p=new Effect(caster,item,effect);vtable->
 namespace f3m_006a6900 {
 namespace Task1161 {
 struct Caster; struct Item; struct Effect;
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086b9f0(void*);}; extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void FUN_0086b9f0(void*);}; extern Heap DAT_01090a78;
 struct FUN_006a13f0 {
  virtual void Slot0();
  unsigned unk04;
@@ -22469,7 +22497,7 @@ struct ValueEffect : FUN_006a13f0 {
  virtual void Slot0();
  int value48,value4c;
  ValueEffect(Caster* a,Item* b,Effect* c,int value):FUN_006a13f0(a,b,c) { value48=value;value4c=-1; }
- static void* operator new(unsigned size) {return DAT_01090a78.FUN_0086b930(size);}
+ static void* operator new(unsigned size) {return DAT_01090a78.MemoryManager_Allocate(size);}
  static void operator delete(void* p) {DAT_01090a78.FUN_0086b9f0(p);}
 };
 ValueEffect* FUN_006a6900(Caster* a,Item* b,Effect* c) {return new ValueEffect(a,b,c,1);}
@@ -22479,7 +22507,7 @@ ValueEffect* FUN_006a6900(Caster* a,Item* b,Effect* c) {return new ValueEffect(a
 // @f3 0x006bc270
 namespace f3m_006bc270 {
 namespace effect1195 { void __cdecl FUN_00401010(void*);
-struct Heap {void* FUN_0086b930(unsigned); }; extern Heap DAT_01090a78; extern void* DAT_00e0c3b4;
+struct Heap {void* MemoryManager_Allocate(unsigned); }; extern Heap DAT_01090a78; extern void* DAT_00e0c3b4;
 struct FUN_006a13f0 { FUN_006a13f0(void*,void*,void*);
 unsigned unk00;
 unsigned unk04;
@@ -22502,7 +22530,7 @@ unsigned unk44;
 };
 struct Spawned : FUN_006a13f0 { unsigned char state;
 Spawned(void* a,void* b,void* c):FUN_006a13f0(a,b,c){*(void**)this=&DAT_00e0c3b4;state=0;}
-static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void* p){FUN_00401010(p);}
+static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void* p){FUN_00401010(p);}
 };
 struct Owner {
 virtual void v00();
@@ -22540,17 +22568,18 @@ unsigned f38;
 unsigned f3c;
 unsigned f40;
 unsigned f44;
-unsigned char state; Spawned* FUN_006bc270(); };
+unsigned char state; Spawned* TurnUndeadEffect_Copy(); };
 // pdb: TurnUndeadEffect::Copy | TurnUndeadEffect.obj | fnv360_0721_retail, vtable, medium
-Spawned* Owner::FUN_006bc270(){Spawned* p=new Spawned(f28,f08,f0c);p->state=state;clone(p);return p;}
+Spawned* Owner::TurnUndeadEffect_Copy(){Spawned* p=new Spawned(f28,f08,f0c);p->state=state;clone(p);return p;}
 }
 }   // namespace f3m_006bc270
 
 // @f3 0x006a2240
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a2240 {
 namespace task1262 {
-struct SaveFormBuf {void FUN_006e1830(void*,unsigned,int);void BGSSaveGameBuffer_SaveFormID(unsigned,unsigned);void FUN_006e17e0(void*,int);unsigned BGSSaveGameBuffer_StartVariableSizedValue();void FUN_006e16e0(int,unsigned);};
-struct CasterIDShell {unsigned MagicCaster_GetMagicCasterFormID();};struct TargetIDShell {unsigned FUN_006b6c90();};struct SpellIDShell {unsigned FUN_00406000();};
+struct SaveFormBuf {void FUN_006e1830(void*,unsigned,int);void BGSSaveGameBuffer_SaveFormID(unsigned,unsigned);void FUN_006e17e0(void*,int);unsigned BGSSaveGameBuffer_StartVariableSizedValue();void BGSSaveGameBuffer_SaveVariableSizedValue_2(int,unsigned);};
+struct CasterIDShell {unsigned MagicCaster_GetMagicCasterFormID();};struct TargetIDShell {unsigned FUN_006b6c90();};struct SpellIDShell {unsigned MagicItem_GetMagicItemFormID();};
 struct SaveHitEffect
 {
     virtual void s00();
@@ -22599,11 +22628,11 @@ struct SaveHitEffect
 };
 
 struct SaveHitNode {SaveHitEffect* item;SaveHitNode* next;SaveHitEffect*& GetItem(){return item;}SaveHitNode* GetNext(){return next;}};
-struct ActiveEffectSaveShell {unsigned u0;float m_fEffectMagnitude;unsigned u8,uc;bool bActive,bEffectFlag,bWasPlaying,bPickResultFound,m_bEffectState;unsigned iFlags;float m_fElapsedTime,fDuration;TargetIDShell* pTarget;CasterIDShell* m_pEffectInstance;unsigned u2c,u30,u34,u38;void*pSource;SaveHitNode*pHitEffectList;SpellIDShell*pMagicItem;void FUN_006a2240(SaveFormBuf*);};
+struct ActiveEffectSaveShell {unsigned u0;float m_fEffectMagnitude;unsigned u8,uc;bool bActive,bEffectFlag,bWasPlaying,bPickResultFound,m_bEffectState;unsigned iFlags;float m_fElapsedTime,fDuration;TargetIDShell* pTarget;CasterIDShell* m_pEffectInstance;unsigned u2c,u30,u34,u38;void*pSource;SaveHitNode*pHitEffectList;SpellIDShell*pMagicItem;void ActiveEffect_SaveGame_2(SaveFormBuf*);};
 // @fnv 0x00806230
 // pdb: ActiveEffect::SaveGame | ActiveEffect.obj | fnv360_0721_retail, vtable, low, conflict (skyrim: ActiveEffect::EvaluateActiveStatus)
 // pdb params: apSaveGameBuffer
-void ActiveEffectSaveShell::FUN_006a2240(SaveFormBuf* apBuffer)
+void ActiveEffectSaveShell::ActiveEffect_SaveGame_2(SaveFormBuf* apBuffer)
 {
     apBuffer->FUN_006e1830(&m_fEffectMagnitude, 4, 0);
     apBuffer->FUN_006e1830(&bActive, 1, 0);
@@ -22616,7 +22645,7 @@ void ActiveEffectSaveShell::FUN_006a2240(SaveFormBuf* apBuffer)
     apBuffer->FUN_006e1830(&iFlags, 4, 0);
     apBuffer->BGSSaveGameBuffer_SaveFormID(m_pEffectInstance ? m_pEffectInstance->MagicCaster_GetMagicCasterFormID() : 0, 0);
     apBuffer->BGSSaveGameBuffer_SaveFormID(pTarget ? pTarget->FUN_006b6c90() : 0, 0);
-    apBuffer->BGSSaveGameBuffer_SaveFormID(pMagicItem ? pMagicItem->FUN_00406000() : 0, 0);
+    apBuffer->BGSSaveGameBuffer_SaveFormID(pMagicItem ? pMagicItem->MagicItem_GetMagicItemFormID() : 0, 0);
     apBuffer->FUN_006e17e0(pSource, 0);
     int iCount7 = 0;
     unsigned int uiOffset2 = apBuffer->BGSSaveGameBuffer_StartVariableSizedValue();
@@ -22633,7 +22662,7 @@ void ActiveEffectSaveShell::FUN_006a2240(SaveFormBuf* apBuffer)
         }
         pNode = pNode->GetNext();
     }
-    apBuffer->FUN_006e16e0(iCount7, uiOffset2);
+    apBuffer->BGSSaveGameBuffer_SaveVariableSizedValue_2(iCount7, uiOffset2);
 }
 
 }
@@ -22691,7 +22720,7 @@ struct Actor6a6d {
     Component6a6d component;
     Process6a6d* Process(){ Process6a6d* result; if(this==Context6a6d.actor) result=Context6a6d.process; else { State6a6d* current=state; result=current ? current->Process() : 0; } return result; }
 };
-extern void FUN_00adbf10(Process6a6d*,float);
+extern void BSShaderManager_RecursiveSetForcedDarkness(Process6a6d*,float);
 struct Owner6a6d {
     int unk00;
     int unk04;
@@ -22712,16 +22741,16 @@ struct Owner6a6d {
     int unk40;
     int unk44;
     unsigned int type;
-    void FUN_006bd1e0(Actor6a6d*);
-    void FUN_006a6d50(Actor6a6d*);
+    void ValueModifierEffect_FinishInitLoadGame(Actor6a6d*);
+    void DarknessEffect_FinishInitLoadGame(Actor6a6d*);
 };
 // pdb: DarknessEffect::FinishInitLoadGame | DarknessEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner6a6d::FUN_006a6d50(Actor6a6d* actor) {
-    FUN_006bd1e0(actor);
+void Owner6a6d::DarknessEffect_FinishInitLoadGame(Actor6a6d* actor) {
+    ValueModifierEffect_FinishInitLoadGame(actor);
     float value=(float)(1.0-actor->component.table->value(&actor->component,type)/100.0);
     if(value<0.0f)value=0.0f;else if(value>1.0f)value=1.0f;
-    if(actor->Process()) FUN_00adbf10(actor->Process(),value);
+    if(actor->Process()) BSShaderManager_RecursiveSetForcedDarkness(actor->Process(),value);
 }
 }   // namespace f3m_006a6d50
 
@@ -22914,13 +22943,13 @@ struct Actor {
     LoadedData* loaded;
     Root* GetRoot() { if (this == state.cachedActor) return state.cachedRoot; Root* root; if (loaded) root = loaded->root; else root = 0; return root; }
 };
-extern void __cdecl FUN_00adbf10(Root*, float);
-struct Effect { void FUN_0078c030(Actor*); void FUN_006a6e20(Actor*); };
+extern void __cdecl BSShaderManager_RecursiveSetForcedDarkness(Root*, float);
+struct Effect { void FUN_0078c030(Actor*); void DarknessEffect_Revert(Actor*); };
 // pdb: DarknessEffect::Revert | DarknessEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Effect::FUN_006a6e20(Actor* actor) {
+void Effect::DarknessEffect_Revert(Actor* actor) {
     FUN_0078c030(actor);
-    if (actor->GetRoot()) FUN_00adbf10(actor->GetRoot(), 1.0f);
+    if (actor->GetRoot()) BSShaderManager_RecursiveSetForcedDarkness(actor->GetRoot(), 1.0f);
 }
 }   // namespace f3m_006a6e20
 
@@ -22991,15 +23020,15 @@ struct MagicBase6b59 {
     int unk1c;
     int unk20;
     bool flag24;
-    void FUN_006b1980();
+    void MagicHitEffect_Constructor();
     void FUN_006b1ea0();
-    MagicBase6b59() { FUN_006b1980(); }
+    MagicBase6b59() { MagicHitEffect_Constructor(); }
     ~MagicBase6b59() { FUN_006b1ea0(); }
 };
 struct Ref6b59;
 struct Table6b59 { void* unk00; void (__thiscall* destroy)(Ref6b59*); };
 struct Ref6b59 { Table6b59* table; long references; void IncRefCount(){InterlockedIncrement(&references);} void DecRefCount(){if(InterlockedDecrement(&references)==0)table->destroy(this);} };
-struct ArrayFirst6b59 { void* table; void* buffer; unsigned size; unsigned storage; ArrayFirst6b59(MagicBase6b59* owner) { owner->table=&G6b59::DAT_00e0b8bc; table=&G6b59::DAT_00e0b87c; buffer=0; size=0; storage=0; } void FUN_006b5840(); ~ArrayFirst6b59(){FUN_006b5840();} };
+struct ArrayFirst6b59 { void* table; void* buffer; unsigned size; unsigned storage; ArrayFirst6b59(MagicBase6b59* owner) { owner->table=&G6b59::DAT_00e0b8bc; table=&G6b59::DAT_00e0b87c; buffer=0; size=0; storage=0; } void BSSimpleArray_Add_4(); ~ArrayFirst6b59(){BSSimpleArray_Add_4();} };
 struct ArraySecond6b59 { void* table; void* buffer; unsigned size; unsigned storage; ArraySecond6b59():table(&G6b59::DAT_00e0b890),buffer(0),size(0),storage(0){} void FUN_006b58f0(); ~ArraySecond6b59(){FUN_006b58f0();} };
 struct Shader6b59 : MagicBase6b59 {
     bool flag28;
@@ -23031,7 +23060,7 @@ Shader6b59::Shader6b59() : first(this) {
 
 // @f3 0x006ad940
 namespace f3m_006ad940 {
-namespace N6AD940 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Resource {void FUN_006b21b0();~Resource(){FUN_006b21b0();}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};}
+namespace N6AD940 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Resource {void MagicLight_Destructor();~Resource(){MagicLight_Destructor();}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};}
 struct Owner6AD940 {N6AD940::Resource* resource;virtual ~Owner6AD940();};
 // pdb: MagicCaster::~MagicCaster | MagicCaster.obj | fnv360_0721_beta, call_seq, high
 Owner6AD940::~Owner6AD940(){delete resource;resource=0;}
@@ -23043,7 +23072,7 @@ namespace f3m_6a0600 {
 struct QOwner;
 struct QRef4c : NiRefObject { int unk08;int unk0C;int unk10;int unk14; QOwner* owner; };
 struct QOwner { virtual void v000();virtual void v004();virtual void v008();virtual void v00c();virtual void v010();virtual void v014();virtual void v018();virtual void v01c();virtual void v020();virtual void v024();virtual void v028();virtual void v02c();virtual void v030();virtual void v034();virtual void v038();virtual void v03c();virtual void v040();virtual void v044();virtual void v048();virtual void v04c();virtual void v050();virtual void v054();virtual void v058();virtual void v05c();virtual void v060();virtual void v064();virtual void v068();virtual void v06c();virtual void v070();virtual void v074();virtual void v078();virtual void v07c();virtual void v080();virtual void v084();virtual void v088();virtual void v08c();virtual void v090();virtual void v094();virtual void v098();virtual void v09c();virtual void v0a0();virtual void v0a4();virtual void v0a8();virtual void v0ac();virtual void v0b0();virtual void v0b4();virtual void v0b8();virtual void v0bc();virtual void v0c0();virtual void v0c4();virtual void v0c8();virtual void v0cc();virtual void v0d0();virtual void v0d4();virtual void v0d8();virtual void v0dc();virtual void v0e0();virtual void v0e4(); virtual void vE8(QRef4c* obj); };
-void __cdecl FUN_00b43510(QRef4c* a, NiRefObject* b);
+void __cdecl BoltShader_Stop(QRef4c* a, NiRefObject* b);
 struct QBase6a {
     virtual ~QBase6a();
     int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;int unk3C;int unk40;int unk44;int unk48;
@@ -23057,7 +23086,7 @@ struct Q6a0600 : QBase6a {
 };
 // pdb: AbsorbEffect::~AbsorbEffect | AbsorbEffect.obj | fnv360_0721_retail, call_seq, medium
 Q6a0600::~Q6a0600() {
-    FUN_00b43510(unk4C, unk58);
+    BoltShader_Stop(unk4C, unk58);
     unk58 = 0;
     if (unk4C) {
         QOwner* o = unk4C->owner;
@@ -23109,14 +23138,14 @@ Owner227::Owner227(void* input){value=input;vtable=&DAT_00e0bf30;inner.vtable=&D
 
 // @f3 0x006a2740
 namespace f3m_006a2740 {
-namespace N6A2740 {struct Heap {void FUN_0086ba60(void*) throw();};extern Heap DAT_01090a78;struct Item {
+namespace N6A2740 {struct Heap {void MemoryManager_Deallocate(void*) throw();};extern Heap DAT_01090a78;struct Item {
 int unk00;
 int unk04;
 int unk08;
 int unk0c;
 int unk10;
 int unk14;
-void* owner;int unk1c;int unk20;unsigned char active;};struct List {Item* data;List* next;void FUN_006c8220() throw();~List() throw(){FUN_006c8220();}static void operator delete(void* p) throw(){DAT_01090a78.FUN_0086ba60(p);} };struct Handle {int unk00;int unk04;int unk08;int unk0c;bool BSSoundHandle_IsValid() throw();void BSSoundHandle_Stop() throw();void BSSoundHandle_Release() throw();void Clear(){if(BSSoundHandle_IsValid()){BSSoundHandle_Stop();BSSoundHandle_Release();}}~Handle() throw(){Clear();}};}
+void* owner;int unk1c;int unk20;unsigned char active;};struct List {Item* data;List* next;void FUN_006c8220() throw();~List() throw(){FUN_006c8220();}static void operator delete(void* p) throw(){DAT_01090a78.MemoryManager_Deallocate(p);} };struct Handle {int unk00;int unk04;int unk08;int unk0c;bool BSSoundHandle_IsValid() throw();void BSSoundHandle_Stop() throw();void BSSoundHandle_Release() throw();void Clear(){if(BSSoundHandle_IsValid()){BSSoundHandle_Stop();BSSoundHandle_Release();}}~Handle() throw(){Clear();}};}
 struct Effect6A2740 {virtual ~Effect6A2740();
 int unk04;
 int unk08;
@@ -23183,12 +23212,12 @@ namespace f3m_006bd7d0 {
 class TESForm{public:virtual void v0();};
 class TESSound:public TESForm{};
 namespace Sound291{
-struct Input291{unsigned int FUN_006e0670();};
+struct Input291{unsigned int BGSLoadGameBuffer_LoadFormID();};
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 extern TESSound* DAT_01079048;
 // pdb: FalloutAudio::LoadGame | FalloutAudio.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: apLoadGameBuffer
-void __cdecl FUN_006bd7d0(Input291* input){DAT_01079048=dynamic_cast<TESSound*>(TESForm_GetFormByNumericID(input->FUN_006e0670()));}
+void __cdecl FalloutAudio_LoadGame(Input291* input){DAT_01079048=dynamic_cast<TESSound*>(TESForm_GetFormByNumericID(input->BGSLoadGameBuffer_LoadFormID()));}
 }
 }   // namespace f3m_006bd7d0
 
@@ -23238,9 +23267,9 @@ struct hkpEntity {
 };
 
 struct hkpWorld {
-    void FUN_0090b490(hkpCollisionListener* listener);
-    void FUN_0090b880(hkpEntityListener* listener);
-    void FUN_0090ba10(hkpEntityActivationListener* listener);
+    void hkpEntity_addContactListener(hkpCollisionListener* listener);
+    void hkpEntity_addEntityListener(hkpEntityListener* listener);
+    void hkpEntity_addEntityActivationListener(hkpEntityActivationListener* listener);
 };
 
 class bhkCollisionListener : public hkpCollisionListener {
@@ -23268,15 +23297,15 @@ bhkTelekinesisListener::bhkTelekinesisListener(int first, hkpEntity* entity, int
     unk18 = false;
     if (unk10) {
         if (unk10->unk08)
-            unk10->unk08->FUN_0090b490(this);
+            unk10->unk08->hkpEntity_addContactListener(this);
     }
     if (unk10) {
         if (unk10->unk08)
-            unk10->unk08->FUN_0090b880(this);
+            unk10->unk08->hkpEntity_addEntityListener(this);
     }
     if (unk10) {
         if (unk10->unk08)
-            unk10->unk08->FUN_0090ba10(this);
+            unk10->unk08->hkpEntity_addEntityActivationListener(this);
     }
 }
 
@@ -23379,7 +23408,7 @@ struct ShaderData
 
 struct SpellItem
 {
-    ShaderData* FUN_004060d0(int index);
+    ShaderData* MagicItem_GetAVEffect(int index);
 };
 
 struct EffectArgs
@@ -23477,7 +23506,7 @@ struct EffectShader
 
 struct ShaderManager
 {
-    void FUN_00429eb0(int id, int a, int b, int c, int d, int e);
+    void ModelLoader_LoadFile(int id, int a, int b, int c, int d, int e);
 };
 extern ShaderManager* DAT_0106ca70;
 
@@ -23499,7 +23528,7 @@ struct PlayerState
 };
 struct Player
 {
-    PlayerState* FUN_0076ff40(int index);
+    PlayerState* PlayerCharacter_Get3D_2(int index);
 };
 extern Player* DAT_0107a104;
 
@@ -23543,7 +23572,7 @@ MagicShaderHitEffect::MagicShaderHitEffect(void* caster, f3m_006b5ae0::EffectArg
     : f3m_006b5ae0::FUN_006b19d0(caster, args)
 {
     shader = 0;
-    shader = (f3m_006b5ae0::EffectShader*)args->spell->FUN_004060d0(0)->unk078;
+    shader = (f3m_006b5ae0::EffectShader*)args->spell->MagicItem_GetAVEffect(0)->unk078;
     unk34 = 0.0f;
     node = 0;
     property = 0;
@@ -23551,7 +23580,7 @@ MagicShaderHitEffect::MagicShaderHitEffect(void* caster, f3m_006b5ae0::EffectArg
     unk64 = unk60 = 1.0f;
     unk2C = 0;
     if (target == f3m_006b5ae0::DAT_0107a104)
-        isPlayer = f3m_006b5ae0::DAT_0107a104->FUN_0076ff40(0) && !(f3m_006b5ae0::DAT_0107a104->FUN_0076ff40(0)->flags & 1);
+        isPlayer = f3m_006b5ae0::DAT_0107a104->PlayerCharacter_Get3D_2(0) && !(f3m_006b5ae0::DAT_0107a104->PlayerCharacter_Get3D_2(0)->flags & 1);
     else
         isPlayer = false;
     if (shader && shader->owner) {
@@ -23559,7 +23588,7 @@ MagicShaderHitEffect::MagicShaderHitEffect(void* caster, f3m_006b5ae0::EffectArg
         while (entry) {
             if (!entry->next && !entry->data)
                 break;
-            f3m_006b5ae0::DAT_0106ca70->FUN_00429eb0(entry->data->id, 0, 1, 0, 0, 0);
+            f3m_006b5ae0::DAT_0106ca70->ModelLoader_LoadFile(entry->data->id, 0, 1, 0, 0, 0);
             entry = entry->next;
         }
     }
@@ -23754,7 +23783,7 @@ bool Owner::FUN_006b6dc0(void* key,bool all) {
 namespace f3m_006a5ff0 {
 namespace Task1343 {
 struct Caster; struct Item; struct Effect;
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086b9f0(void*);}; extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void FUN_0086b9f0(void*);}; extern Heap DAT_01090a78;
 struct FUN_006a6060 {
  virtual void Slot0();
  unsigned unk04;
@@ -23780,7 +23809,7 @@ struct ValueEffect : FUN_006a6060 {
  virtual void Slot0();
 
  ValueEffect(Caster* a,Item* b,Effect* c):FUN_006a6060(a,b,c) {}
- static void* operator new(unsigned size) {return DAT_01090a78.FUN_0086b930(size);}
+ static void* operator new(unsigned size) {return DAT_01090a78.MemoryManager_Allocate(size);}
  static void operator delete(void* p) {DAT_01090a78.FUN_0086b9f0(p);}
 };
 // pdb: CommandCreatureEffect::Copy | CommandCreatureEffect.obj | fnv360_0822_retail, objrun_open, low
@@ -23792,7 +23821,7 @@ ValueEffect* FUN_006a5ff0(Caster* a,Item* b,Effect* c) {return new ValueEffect(a
 namespace f3m_006a7b40 {
 namespace Task1344 {
 struct Caster; struct Item; struct Effect;
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086b9f0(void*);}; extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void FUN_0086b9f0(void*);}; extern Heap DAT_01090a78;
 struct FUN_006a13f0 {
  virtual void Slot0();
  unsigned unk04;
@@ -23817,7 +23846,7 @@ struct FUN_006a13f0 {
 struct ValueEffect : FUN_006a13f0 {
  virtual void Slot0();
  ValueEffect(Caster* a,Item* b,Effect* c):FUN_006a13f0(a,b,c) {}
- static void* operator new(unsigned size) {return DAT_01090a78.FUN_0086b930(size);}
+ static void* operator new(unsigned size) {return DAT_01090a78.MemoryManager_Allocate(size);}
  static void operator delete(void* p) {DAT_01090a78.FUN_0086b9f0(p);}
 };
 // pdb: DispelEffect::Copy | DispelEffect.obj | fnv360_0822_retail, objrun_open, low
@@ -23826,6 +23855,7 @@ ValueEffect* FUN_006a7b40(Caster* a,Item* b,Effect* c) {return new ValueEffect(a
 }   // namespace f3m_006a7b40
 
 // @f3 0x006a7160
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a7160 {
 namespace gate160 {struct Target;struct Table {
 void* unk000;
@@ -24079,23 +24109,24 @@ int unkf4;
 int unkf8;
 // pdb: DemoralizeEffect::CheckTarget | DemoralizeEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apTarget
-int state;unsigned short Actor_GetLevel();};struct Object {Target* FUN_006b6c70();};unsigned char __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned,float);extern char DAT_00f6ba98[];extern char DAT_00f6bc74[];void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;float value;float GetValue(){return value;}bool FUN_006a7160(Object*);};bool Owner::FUN_006a7160(Object* object){if(object){Target* target=object->FUN_006b6c70();if(target && !target->table->first(target,0) && !target->table->second(target) && MagicFormulas_CheckTargetLevelMagnitude(target->Actor_GetLevel(),GetValue())){if(FUN_00c0050a(object,0,DAT_00f6ba98,DAT_00f6bc74,0) || target->state!=4)return true;}}return false;}}
+int state;unsigned short Actor_GetLevel();};struct Object {Target* MagicTarget_GetTargetAsActor();};unsigned char __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned,float);extern char DAT_00f6ba98[];extern char DAT_00f6bc74[];void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);struct Owner {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;float value;float GetValue(){return value;}bool DemoralizeEffect_CheckTarget(Object*);};bool Owner::DemoralizeEffect_CheckTarget(Object* object){if(object){Target* target=object->MagicTarget_GetTargetAsActor();if(target && !target->table->first(target,0) && !target->table->second(target) && MagicFormulas_CheckTargetLevelMagnitude(target->Actor_GetLevel(),GetValue())){if(__RTDynamicCast_2(object,0,DAT_00f6ba98,DAT_00f6bc74,0) || target->state!=4)return true;}}return false;}}
 }   // namespace f3m_006a7160
 
 // @f3 0x006a6560
 namespace f3m_006a6560 {
-namespace Clone6aBatch {extern void* DAT_00e0a2ac;struct Object {void* table;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; float value;void FUN_006a13f0(int,int,int);static void* operator new(unsigned n){return ::DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){::DAT_01090a78.FUN_0086ba60(p);}Object(int a,int b,int c){FUN_006a13f0(a,b,c);value=0.0f;table=&DAT_00e0a2ac;}};struct Owner;struct Methods {void* unk00; void* unk04; void* unk08; void* unk0C; void* unk10; void* unk14; void* unk18; void* unk1C; void* unk20; void* unk24; void* unk28; void* unk2C; void* unk30; void* unk34; void* unk38; void* unk3C; void* unk40; void (__thiscall* dispatch)(Owner*,Object*);};struct Owner{Methods* table;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; float value;Object* FUN_006a6560();};
+namespace Clone6aBatch {extern void* DAT_00e0a2ac;struct Object {void* table;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; float value;void FUN_006a13f0(int,int,int);static void* operator new(unsigned n){return ::DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){::DAT_01090a78.MemoryManager_Deallocate(p);}Object(int a,int b,int c){FUN_006a13f0(a,b,c);value=0.0f;table=&DAT_00e0a2ac;}};struct Owner;struct Methods {void* unk00; void* unk04; void* unk08; void* unk0C; void* unk10; void* unk14; void* unk18; void* unk1C; void* unk20; void* unk24; void* unk28; void* unk2C; void* unk30; void* unk34; void* unk38; void* unk3C; void* unk40; void (__thiscall* dispatch)(Owner*,Object*);};struct Owner{Methods* table;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; float value;Object* ConcussionEffect_Copy();};
 // pdb: ConcussionEffect::Copy | ConcussionEffect.obj | fnv360_0721_retail, vtable, medium
-Object* Owner::FUN_006a6560(){Object* result=new Object(unk28,unk08,unk0C);result->value=value;table->dispatch(this,result);return result;}
+Object* Owner::ConcussionEffect_Copy(){Object* result=new Object(unk28,unk08,unk0C);result->value=value;table->dispatch(this,result);return result;}
 }
 }   // namespace f3m_006a6560
 
 // @f3 0x006bc4a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006bc4a0 {
-namespace ActorGate6bc {extern int DAT_00f6ba98,DAT_00f6bc74;bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned,float);void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);struct Actor;struct Methods {void* unk000; void* unk004; void* unk008; void* unk00C; void* unk010; void* unk014; void* unk018; void* unk01C; void* unk020; void* unk024; void* unk028; void* unk02C; void* unk030; void* unk034; void* unk038; void* unk03C; void* unk040; void* unk044; void* unk048; void* unk04C; void* unk050; void* unk054; void* unk058; void* unk05C; void* unk060; void* unk064; void* unk068; void* unk06C; void* unk070; void* unk074; void* unk078; void* unk07C; void* unk080; void* unk084; void* unk088; void* unk08C; void* unk090; void* unk094; void* unk098; void* unk09C; void* unk0A0; void* unk0A4; void* unk0A8; void* unk0AC; void* unk0B0; void* unk0B4; void* unk0B8; void* unk0BC; void* unk0C0; void* unk0C4; void* unk0C8; void* unk0CC; void* unk0D0; void* unk0D4; void* unk0D8; void* unk0DC; void* unk0E0; void* unk0E4; void* unk0E8; void* unk0EC; void* unk0F0; void* unk0F4; void* unk0F8; void* unk0FC; void* unk100; void* unk104; void* unk108; void* unk10C; void* unk110; void* unk114; void* unk118; void* unk11C; void* unk120; void* unk124; void* unk128; void* unk12C; void* unk130; void* unk134; void* unk138; void* unk13C; void* unk140; void* unk144; void* unk148; void* unk14C; void* unk150; void* unk154; void* unk158; void* unk15C; void* unk160; void* unk164; void* unk168; void* unk16C; void* unk170; void* unk174; void* unk178; void* unk17C; void* unk180; void* unk184; void* unk188; void* unk18C; void* unk190; void* unk194; void* unk198; void* unk19C; void* unk1A0; void* unk1A4; void* unk1A8; void* unk1AC; void* unk1B0; void* unk1B4; void* unk1B8; void* unk1BC; void* unk1C0; void* unk1C4; void* unk1C8; void* unk1CC; void* unk1D0; void* unk1D4; void* unk1D8; void* unk1DC; void* unk1E0; void* unk1E4; void* unk1E8; void* unk1EC; void* unk1F0; void* unk1F4; void* unk1F8; void* unk1FC; void* unk200; void* unk204; void* unk208; void* unk20C; void* unk210; void* unk214; void* unk218; void* unk21C; void* unk220; void* unk224; void* unk228; bool (__thiscall* blocked)(Actor*,int);void* unk230; void* unk234; void* unk238; void* unk23C; void* unk240; void* unk244; void* unk248; void* unk24C; void* unk250; void* unk254; void* unk258; void* unk25C; void* unk260; void* unk264; void* unk268; void* unk26C; void* unk270; void* unk274; void* unk278; void* unk27C; void* unk280; void* unk284; void* unk288; void* unk28C; void* unk290; void* unk294; void* unk298; void* unk29C; void* unk2A0; void* unk2A4; void* unk2A8; void* unk2AC; void* unk2B0; void* unk2B4; void* unk2B8; void* unk2BC; void* unk2C0; void* unk2C4; void* unk2C8; void* unk2CC; void* unk2D0; void* unk2D4; void* unk2D8; void* unk2DC; void* unk2E0; void* unk2E4; bool (__thiscall* unavailable)(Actor*);};struct Actor {Methods* table;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int kind;unsigned short Actor_GetLevel();};struct Holder{Actor* FUN_006b6c70();};struct Owner{int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;float amount;float Amount(){return amount;}bool FUN_006bc4a0(Holder*);};
+namespace ActorGate6bc {extern int DAT_00f6ba98,DAT_00f6bc74;bool __cdecl MagicFormulas_CheckTargetLevelMagnitude(unsigned,float);void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);struct Actor;struct Methods {void* unk000; void* unk004; void* unk008; void* unk00C; void* unk010; void* unk014; void* unk018; void* unk01C; void* unk020; void* unk024; void* unk028; void* unk02C; void* unk030; void* unk034; void* unk038; void* unk03C; void* unk040; void* unk044; void* unk048; void* unk04C; void* unk050; void* unk054; void* unk058; void* unk05C; void* unk060; void* unk064; void* unk068; void* unk06C; void* unk070; void* unk074; void* unk078; void* unk07C; void* unk080; void* unk084; void* unk088; void* unk08C; void* unk090; void* unk094; void* unk098; void* unk09C; void* unk0A0; void* unk0A4; void* unk0A8; void* unk0AC; void* unk0B0; void* unk0B4; void* unk0B8; void* unk0BC; void* unk0C0; void* unk0C4; void* unk0C8; void* unk0CC; void* unk0D0; void* unk0D4; void* unk0D8; void* unk0DC; void* unk0E0; void* unk0E4; void* unk0E8; void* unk0EC; void* unk0F0; void* unk0F4; void* unk0F8; void* unk0FC; void* unk100; void* unk104; void* unk108; void* unk10C; void* unk110; void* unk114; void* unk118; void* unk11C; void* unk120; void* unk124; void* unk128; void* unk12C; void* unk130; void* unk134; void* unk138; void* unk13C; void* unk140; void* unk144; void* unk148; void* unk14C; void* unk150; void* unk154; void* unk158; void* unk15C; void* unk160; void* unk164; void* unk168; void* unk16C; void* unk170; void* unk174; void* unk178; void* unk17C; void* unk180; void* unk184; void* unk188; void* unk18C; void* unk190; void* unk194; void* unk198; void* unk19C; void* unk1A0; void* unk1A4; void* unk1A8; void* unk1AC; void* unk1B0; void* unk1B4; void* unk1B8; void* unk1BC; void* unk1C0; void* unk1C4; void* unk1C8; void* unk1CC; void* unk1D0; void* unk1D4; void* unk1D8; void* unk1DC; void* unk1E0; void* unk1E4; void* unk1E8; void* unk1EC; void* unk1F0; void* unk1F4; void* unk1F8; void* unk1FC; void* unk200; void* unk204; void* unk208; void* unk20C; void* unk210; void* unk214; void* unk218; void* unk21C; void* unk220; void* unk224; void* unk228; bool (__thiscall* blocked)(Actor*,int);void* unk230; void* unk234; void* unk238; void* unk23C; void* unk240; void* unk244; void* unk248; void* unk24C; void* unk250; void* unk254; void* unk258; void* unk25C; void* unk260; void* unk264; void* unk268; void* unk26C; void* unk270; void* unk274; void* unk278; void* unk27C; void* unk280; void* unk284; void* unk288; void* unk28C; void* unk290; void* unk294; void* unk298; void* unk29C; void* unk2A0; void* unk2A4; void* unk2A8; void* unk2AC; void* unk2B0; void* unk2B4; void* unk2B8; void* unk2BC; void* unk2C0; void* unk2C4; void* unk2C8; void* unk2CC; void* unk2D0; void* unk2D4; void* unk2D8; void* unk2DC; void* unk2E0; void* unk2E4; bool (__thiscall* unavailable)(Actor*);};struct Actor {Methods* table;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int kind;unsigned short Actor_GetLevel();};struct Holder{Actor* MagicTarget_GetTargetAsActor();};struct Owner{int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;float amount;float Amount(){return amount;}bool TurnUndeadEffect_CheckTarget(Holder*);};
 // pdb: TurnUndeadEffect::CheckTarget | TurnUndeadEffect.obj | fnv360_0721_retail, vtable, low
 // pdb params: apTarget
-bool Owner::FUN_006bc4a0(Holder* holder){Actor* actor;if(!holder)goto failed;actor=holder->FUN_006b6c70();if(!actor)goto failed;if(actor->table->blocked(actor,0))goto failed;if(actor->table->unavailable(actor))goto failed;if(!MagicFormulas_CheckTargetLevelMagnitude(actor->Actor_GetLevel(),Amount()))goto failed;if(FUN_00c0050a(holder,0,&DAT_00f6ba98,&DAT_00f6bc74,0))goto failed;if(actor->kind==4)return true;goto failed;failed:return false;}
+bool Owner::TurnUndeadEffect_CheckTarget(Holder* holder){Actor* actor;if(!holder)goto failed;actor=holder->MagicTarget_GetTargetAsActor();if(!actor)goto failed;if(actor->table->blocked(actor,0))goto failed;if(actor->table->unavailable(actor))goto failed;if(!MagicFormulas_CheckTargetLevelMagnitude(actor->Actor_GetLevel(),Amount()))goto failed;if(__RTDynamicCast_2(holder,0,&DAT_00f6ba98,&DAT_00f6bc74,0))goto failed;if(actor->kind==4)return true;goto failed;failed:return false;}
 }
 }   // namespace f3m_006bc4a0
 
@@ -24371,7 +24402,7 @@ struct Effect {
     static void* operator new(unsigned n) { return FUN_0089eb90(n); }
     static void operator delete(void* p) { FUN_0089ebc0(p); }
 };
-struct Manager { void FUN_00793f90(Effect*); void FUN_00791090(Actor*,void*); };
+struct Manager { void ProcessLists_AddTempEffect(Effect*); void ProcessLists_FinishMagicShaderHitEffect(Actor*,void*); };
 extern Manager DAT_0107c0a0;
 // pdb: DetectLifeEffect::CheckActorDetected | DetectLifeEffect.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apTarget, abCurrentlyDetected
@@ -24385,12 +24416,12 @@ bool __cdecl FUN_006a7220(Actor* actor,bool remove) {
         if(range>delta.SquaredLength() && !actor->Status(0) && !actor->GetProcess()->state && !((unsigned char)(actor->unk08>>23)&1)) {
             if(!remove) {
                 Effect* effect=new Effect(actor,data,FUN_00db38b8);
-                if(effect->Ready()) { DAT_0107c0a0.FUN_00793f90(effect); return true; }
+                if(effect->Ready()) { DAT_0107c0a0.ProcessLists_AddTempEffect(effect); return true; }
                 delete effect;
             }
             return true;
         }
-        if(remove) DAT_0107c0a0.FUN_00791090(actor,data);
+        if(remove) DAT_0107c0a0.ProcessLists_FinishMagicShaderHitEffect(actor,data);
     }
     return false;
 }
@@ -24910,8 +24941,8 @@ struct Player : Ref {
     void* activeEffect;
     unsigned field5fc;
     Effect* currentEffect;
-    void FUN_0076cd20(bool);
-    Scene* FUN_0076ff40(bool);
+    void PlayerCharacter_GetBiped_2(bool);
+    Scene* PlayerCharacter_Get3D_2(bool);
 };
 extern Player* DAT_0107a104;
 struct Process {
@@ -25082,14 +25113,14 @@ void Effect::FUN_006b4c00(bool* actorFound,bool* weaponFound,float* radius,Scene
     if(actor) {
         if((Player*)actor!=DAT_0107a104) ((Ref*)actor)->ResetActor();
         else if(!DAT_0107a104->activeEffect || DAT_0107a104->currentEffect!=this)
-            DAT_0107a104->FUN_0076cd20(!alternate);
+            DAT_0107a104->PlayerCharacter_GetBiped_2(!alternate);
     }
     Ref* reference=(Ref*)GetTarget();
     if(!disabled) {
         if(reference) {
             result=reference->GetScene();
             if(((Ref*)GetTarget())->IsActor()) {
-                if((Player*)GetTarget()==DAT_0107a104) result=DAT_0107a104->FUN_0076ff40(!alternate);
+                if((Player*)GetTarget()==DAT_0107a104) result=DAT_0107a104->PlayerCharacter_Get3D_2(!alternate);
                 *actorFound=true;
             } else if(dynamic_cast<TESObjectWEAP*>(GetBase())) {
                 *weaponFound=true;
@@ -25114,9 +25145,9 @@ namespace Update6bcc80 {
 struct Actor; struct Owner;
 struct Values { float (__thiscall **methods)(Values*,int); };
 struct Process { void (__thiscall **methods)(Process*,float); };
-struct Actor { unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; unsigned unk3c; unsigned unk40; unsigned unk44; unsigned unk48; unsigned unk4c; unsigned unk50; unsigned unk54; unsigned unk58; unsigned unk5c;Process* process; unsigned unk64; unsigned unk68; unsigned unk6c; unsigned unk70; unsigned unk74; unsigned unk78; unsigned unk7c; unsigned unk80; unsigned unk84; unsigned unk88; unsigned unk8c; unsigned unk90; unsigned unk94; unsigned unk98;Values values; void FUN_0071ac50(void*,float); void FUN_0076df50(); };
+struct Actor { unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; unsigned unk3c; unsigned unk40; unsigned unk44; unsigned unk48; unsigned unk4c; unsigned unk50; unsigned unk54; unsigned unk58; unsigned unk5c;Process* process; unsigned unk64; unsigned unk68; unsigned unk6c; unsigned unk70; unsigned unk74; unsigned unk78; unsigned unk7c; unsigned unk80; unsigned unk84; unsigned unk88; unsigned unk8c; unsigned unk90; unsigned unk94; unsigned unk98;Values values; void Actor_Kill(void*,float); void PlayerCharacter_ReportRadiationChange(); };
 extern Actor* DAT_0107a104;
-struct Source { Actor* FUN_006b6c70(); };
+struct Source { Actor* MagicTarget_GetTargetAsActor(); };
 struct Target { void* FUN_006ad230(); };
 struct Definition { unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; unsigned unk3c; unsigned unk40; unsigned unk44; unsigned unk48; unsigned unk4c; unsigned unk50; unsigned unk54;unsigned flags; bool First(){return (flags>>1)&1;} bool Second(){return (flags>>2)&1;} };
 struct Context { unsigned unk00,unk04,unk08,unk0c,unk10; Definition* definition; unsigned EffectItem_GetDuration(); };
@@ -25124,25 +25155,25 @@ struct Owner {
  virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void Apply(Actor*,float,int);
  unsigned unk04,unk08; Context* context; unsigned unk10,unk14,flags; float amount; unsigned unk20; Source* source; Target* target; unsigned mode; unsigned unk30; unsigned unk34; unsigned unk38; unsigned unk3c; unsigned unk40; unsigned unk44;unsigned kind;
  bool Enabled(){return (flags>>8)&1;}
- float FUN_006bc860(float); void FUN_006bcb50(); void FUN_006bcc80();
+ float ValueModifierEffect_CheckAdjustNoNegativeMagnitude(float); void ValueModifierEffect_ShowAttributeReductionMessage(); void FUN_006bcc80();
 };
 // pdb: ActiveEffect::InitLoadGame | ActiveEffect.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: apActor
 void Owner::FUN_006bcc80() {
- Actor* actor=source?source->FUN_006b6c70():0;
+ Actor* actor=source?source->MagicTarget_GetTargetAsActor():0;
  if(context->definition->First() || (!context->EffectItem_GetDuration() && !Enabled() && mode!=4 && mode!=1)) {
-  float result=FUN_006bc860(amount);
+  float result=ValueModifierEffect_CheckAdjustNoNegativeMagnitude(amount);
   amount=result; Apply(actor,amount,-1);
   if(kind==7 && amount<0.0f && actor->values.methods[3](&actor->values,16)<=1.0f) {
    void* other=target?target->FUN_006ad230():0;
-   actor->FUN_0071ac50(other,0.0f);
+   actor->Actor_Kill(other,0.0f);
   }
  }
  if(kind==54 && context->definition->Second()) {
   if(actor) { Process* process=actor->process; if(process) { void (__thiscall* update)(Process*,float)=process->methods[0x1d2]; update(process,amount); } }
-  Actor* player=DAT_0107a104; if(actor==player) player->FUN_0076df50();
+  Actor* player=DAT_0107a104; if(actor==player) player->PlayerCharacter_ReportRadiationChange();
  }
- FUN_006bcb50();
+ ValueModifierEffect_ShowAttributeReductionMessage();
 }
 }
 
@@ -25150,10 +25181,10 @@ void Owner::FUN_006bcc80() {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 namespace Resolve6ab6e0 {
 struct Vec3 { float x,y,z; };
-char* __cdecl FUN_008242a0(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 struct FixedString {
     char* text;
-    FixedString(const char* value) : text(FUN_008242a0(value)) {}
+    FixedString(const char* value) : text(NiGlobalStringTable_AddString(value)) {}
     ~FixedString() { if(text!=FUN_00e207a8) InterlockedDecrement((long*)(text-8)); }
 };
 struct Node {
@@ -25334,7 +25365,7 @@ struct Sound {
     void BSSoundHandle_Release();
     void FUN_00bd0290(float,float,float);
     void FUN_00bd0470(Node*);
-    void FUN_00bd00c0(int);
+    void BSSoundHandle_Play(int);
 };
 struct AudioManager { Sound FUN_00bcfbb0(const char*,unsigned); };
 extern AudioManager* DAT_011790c8;
@@ -25425,15 +25456,15 @@ struct Owner : RefView {
     Node* follow;
     union { unsigned id; TESObjectREFR* ref; } target;
     Sound sound;
-    void FUN_006b3b70(int,int);
-    void FUN_006aa9b0();
-    void FUN_004fac30(void*);
-    void FUN_006ab6e0(int,int);
+    void MagicProjectile_InitLoadGame(int,int);
+    void MagicBoltProjectile_Init3D();
+    void TESObjectREFR_Set3DSimple(void*);
+    void MagicBoltProjectile_InitLoadGame(int,int);
 };
 // pdb: MagicBoltProjectile::InitLoadGame | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiOldFlags
-void Owner::FUN_006ab6e0(int a,int b) {
-    FUN_006b3b70(a,b);
+void Owner::MagicBoltProjectile_InitLoadGame(int a,int b) {
+    MagicProjectile_InitLoadGame(a,b);
     if(target.id) {
         target.ref=dynamic_cast<TESObjectREFR*>(::TESForm_GetFormByNumericID(target.id));
         if(target.ref) {
@@ -25444,8 +25475,8 @@ void Owner::FUN_006ab6e0(int a,int b) {
             }
         }
     }
-    FUN_006aa9b0();
-    FUN_004fac30(loaded);
+    MagicBoltProjectile_Init3D();
+    TESObjectREFR_Set3DSimple(loaded);
     attachment->TESObjectCELL_AddReference(this,0);
     if(source->model) {
         const char* path=source->model->path;
@@ -25456,7 +25487,7 @@ void Owner::FUN_006ab6e0(int a,int b) {
             Vec3 position=*Position();
             handle->FUN_00bd0290(position.x,position.y,position.z);
             handle->FUN_00bd0470(follow);
-            handle->FUN_00bd00c0(1);
+            handle->BSSoundHandle_Play(1);
         }
     }
 }
@@ -25466,7 +25497,7 @@ void Owner::FUN_006ab6e0(int a,int b) {
 namespace f3m_006a64b0 {
 namespace Task1511 {
 struct Caster;struct Item;struct Effect;
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086b9f0(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void FUN_0086b9f0(void*);};extern Heap DAT_01090a78;
 struct FUN_006a6060 {virtual void Slot0();
 unsigned unk04;
 unsigned unk08;
@@ -25490,7 +25521,7 @@ FUN_006a6060(Caster*,Item*,Effect*);
 struct EffectStorage:FUN_006a6060 {
  virtual void Slot0();
  EffectStorage(Caster* a,Item* b,Effect* c):FUN_006a6060(a,b,c) {}
- static void* operator new(unsigned n) {return DAT_01090a78.FUN_0086b930(n);}
+ static void* operator new(unsigned n) {return DAT_01090a78.MemoryManager_Allocate(n);}
  static void operator delete(void* p) {DAT_01090a78.FUN_0086b9f0(p);}
 };
 // pdb: CommandHumanoidEffect::Instantiate | CommandHumanoidEffect.obj | fnv360_0721_retail, caller_sim, low
@@ -25522,7 +25553,7 @@ virtual void v3c();
 virtual void v40(int);
 virtual void v44();
 virtual void v48(int);
-int unk04; int unk08; bool FUN_006aff40(int); void action(float,int,int,float,int); };
+int unk04; int unk08; bool MagicCaster_ReleaseCast(int); void action(float,int,int,float,int); };
 struct Parent {
 virtual void v000();
 virtual void v004();
@@ -25815,7 +25846,7 @@ struct Resource { void* p; int unk04; ~Resource() { if(p) g_manager_x.release(p)
 extern const char name_a[], name_b[]; extern Info* lookup(Obj*,int,const char*,const char*,int); extern void effect(void*,int,int,int,float); struct Audio { void play(int,float); };
 // pdb: MagicCaster::ReleaseCast | MagicCaster.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSource
-bool Base::FUN_006aff40(int arg) {
+bool Base::MagicCaster_ReleaseCast(int arg) {
  if (!v34()) return false;
  float value = 0.0f;
  Obj* temp = v34(); Info* info = lookup(temp,0,name_a,name_b,0);
@@ -25888,8 +25919,8 @@ struct Inner6b25 {
 struct Mid6b25 { int f00, f04, f08, f0c, f10; Inner6b25* f14; };
 struct Source6b25 { int f00, f04, f08; Mid6b25* f0c; };
 struct Reader6b25 { void FUN_006db490(void*, unsigned int); };
-struct Heap6b25 { void* FUN_0086b930(unsigned int); void FUN_006b1af0(void); };
-struct Ctl6b25 { void FUN_0042cac0(void*); };
+struct Heap6b25 { void* MemoryManager_Allocate(unsigned int); void MagicHitEffect_LoadGame(void); };
+struct Ctl6b25 { void ModelLoader_QueueModel_5(void*); };
 namespace G6b25 {
     extern Reader6b25* DAT_01079ca4;
     extern Heap6b25 DAT_01090a78;
@@ -25898,24 +25929,24 @@ namespace G6b25 {
 struct Owner6b25 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28;
     unsigned char* payload;
-    void FUN_006b1af0(Source6b25*, unsigned short);
-    void FUN_006b2520(Source6b25*, unsigned short);
+    void MagicHitEffect_LoadGame(Source6b25*, unsigned short);
+    void MagicModelHitEffect_LoadGame(Source6b25*, unsigned short);
 };
 // pdb: MagicModelHitEffect::LoadGame | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget
-void Owner6b25::FUN_006b2520(Source6b25* source, unsigned short length) {
-    FUN_006b1af0(source, length);
+void Owner6b25::MagicModelHitEffect_LoadGame(Source6b25* source, unsigned short length) {
+    MagicHitEffect_LoadGame(source, length);
     if (source) {
         if (source->f0c->f14->m_18.Slot14()) {
             void* r = ((Sub6b25B*)&source->f0c->f14->m_18)->Slot14(5, 0, 0, 1, 0, 0);
-            G6b25::DAT_0106ca70->FUN_0042cac0(r);
+            G6b25::DAT_0106ca70->ModelLoader_QueueModel_5(r);
         }
     }
     unsigned short count;
     G6b25::DAT_01079ca4->FUN_006db490(&count, 2);
     if (count) {
         unsigned int size = count + 2;
-        unsigned char* block = (unsigned char*)G6b25::DAT_01090a78.FUN_0086b930(size);
+        unsigned char* block = (unsigned char*)G6b25::DAT_01090a78.MemoryManager_Allocate(size);
         *(unsigned short*)block = count;
         G6b25::DAT_01079ca4->FUN_006db490(block + 2, count);
         payload = block;
@@ -25976,7 +26007,7 @@ struct Info {
     int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;
     void* context;
 };
-struct Query { Info* FUN_004060d0(unsigned int); };
+struct Query { Info* MagicItem_GetAVEffect(unsigned int); };
 struct Object { int unk00, unk04; Query* query; };
 
 // The two call sites are real virtual slots: 0xc0/4 = 48 (refresh) and 0x94/4 = 37 (update).
@@ -26000,17 +26031,17 @@ struct Effect {
     int unk28, unk2c;
     void* context;
 
-    void FUN_008dae70(Object*, void*, int);
-    void FUN_006b4860(Object*, void*, void*);
+    void MagicHitEffect_FinishInitLoadGame(Object*, void*, int);
+    void MagicShaderHitEffect_FinishInitLoadGame(Object*, void*, void*);
 };
 
 // pdb: MagicShaderHitEffect::FinishInitLoadGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget, apData
-void Effect::FUN_006b4860(Object* object, void* arg, void* fallback)
+void Effect::MagicShaderHitEffect_FinishInitLoadGame(Object* object, void* arg, void* fallback)
 {
-    FUN_008dae70(object, arg, 0);
+    MagicHitEffect_FinishInitLoadGame(object, arg, 0);
     if (object)
-        context = object->query->FUN_004060d0(0)->context;
+        context = object->query->MagicItem_GetAVEffect(0)->context;
     else
         context = fallback;
     float savedElapsed = elapsed;
@@ -26026,7 +26057,7 @@ void Effect::FUN_006b4860(Object* object, void* arg, void* fallback)
 extern int DAT_00f46090,DAT_00f460a8,DAT_00f460c0;
 namespace f3m_006a1520 {
 namespace Task1714 {
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Magic {virtual void s0();virtual void s1();virtual void s2();virtual void s3();virtual void s4();virtual void s5();virtual int GetSpellType();};
 struct Effect;struct Node {Effect* item;Node* next;};
 struct Target {virtual void s0();virtual void s1();virtual Node* GetEffects();virtual bool IsActor();int unk04,unk08,unk0c;};
@@ -26035,9 +26066,9 @@ struct ActorBase {virtual void s0();int unk04;int unk08;int unk0c;int unk10;int 
 struct Actor:ActorBase,Target {Values values;};
 struct Potion {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8;int unkac;int unkb0;int unkb4;int unkb8;int unkbc;void*spell;};
 struct Effect {int unk00,unk04;Magic* spell;int unk0c;bool active;};
-struct Owner {int unk00,unk04;Magic*spell;int unk0c,unk10,unk14,unk18,unk1c,unk20;Target* target;int unk28,unk2c,unk30,unk34,unk38,unk3c,unk40;Magic*magic;Target* GetTarget(){return target;}bool FUN_006a1520();};
+struct Owner {int unk00,unk04;Magic*spell;int unk0c,unk10,unk14,unk18,unk1c,unk20;Target* target;int unk28,unk2c,unk30,unk34,unk38,unk3c,unk40;Magic*magic;Target* GetTarget(){return target;}bool ActiveEffect_CheckDisplacementSpellOnTarget();};
 // pdb: ActiveEffect::CheckDisplacementSpellOnTarget | ActiveEffect.obj | fnv360_0822_retail, call_seq, medium
-bool Owner::FUN_006a1520(){bool result=false;bool ignore=false;if(target->IsActor()){Actor*actor=static_cast<Actor*>(target);if(actor){if(actor->values.Get(0x48)>0)ignore=true;}}void* spellCast=FUN_00c0050a(spell,0,&DAT_00f460a8,&DAT_00f46090,0);if(magic&&GetTarget()){Node*node=GetTarget()->GetEffects();while(node&&!result){Effect*item=node->item;if(item&&item->active){if(item->spell==magic)result=true;else if(item->spell->GetSpellType()==7){Potion*potion=(Potion*)FUN_00c0050a(item->spell,0,&DAT_00f460a8,&DAT_00f460c0,0);if(potion&&potion->spell==spellCast)result=true;}}node=node->next;}}if(result&&ignore)result=false;return result;}
+bool Owner::ActiveEffect_CheckDisplacementSpellOnTarget(){bool result=false;bool ignore=false;if(target->IsActor()){Actor*actor=static_cast<Actor*>(target);if(actor){if(actor->values.Get(0x48)>0)ignore=true;}}void* spellCast=__RTDynamicCast_2(spell,0,&DAT_00f460a8,&DAT_00f46090,0);if(magic&&GetTarget()){Node*node=GetTarget()->GetEffects();while(node&&!result){Effect*item=node->item;if(item&&item->active){if(item->spell==magic)result=true;else if(item->spell->GetSpellType()==7){Potion*potion=(Potion*)__RTDynamicCast_2(item->spell,0,&DAT_00f460a8,&DAT_00f460c0,0);if(potion&&potion->spell==spellCast)result=true;}}node=node->next;}}if(result&&ignore)result=false;return result;}
 }
 
 }   // namespace f3m_006a1520
@@ -26070,12 +26101,12 @@ namespace Task1796 {
 struct Ref{virtual void v000();virtual void v004();virtual void v008();virtual void v00c();virtual void v010();virtual void v014();virtual void v018();virtual void v01c();virtual void v020();virtual void v024();virtual void v028();virtual void v02c();virtual void v030();virtual void v034();virtual void v038();virtual void v03c();virtual void v040();virtual void v044();virtual void v048();virtual void v04c();virtual void v050();virtual void v054();virtual void v058();virtual void v05c();virtual void v060();virtual void v064();virtual void v068();virtual void v06c();virtual void v070();virtual void v074();virtual void v078();virtual void v07c();virtual void v080();virtual void v084();virtual void v088();virtual void v08c();virtual void v090();virtual void v094();virtual void v098();virtual void v09c();virtual void v0a0();virtual void v0a4();virtual void v0a8();virtual void v0ac();virtual void v0b0();virtual void v0b4();virtual void v0b8();virtual void v0bc();virtual void v0c0();virtual void v0c4();virtual void v0c8();virtual void v0cc();virtual void v0d0();virtual void v0d4();virtual void v0d8();virtual void v0dc();virtual void v0e0();virtual void v0e4();virtual void v0e8();virtual void v0ec();virtual void v0f0();virtual void v0f4();virtual void v0f8();virtual void v0fc();virtual void v100();virtual void v104();virtual void v108();virtual void v10c();virtual void v110();virtual void v114();virtual void v118();virtual void v11c();virtual void v120();virtual void v124();virtual void v128();virtual void v12c();virtual void v130();virtual void v134();virtual void v138();virtual void v13c();virtual void v140();virtual void v144();virtual void v148();virtual void v14c();virtual void v150();virtual void v154();virtual void v158();virtual void v15c();virtual void v160();virtual void v164();virtual void v168();virtual void v16c();virtual void v170();virtual void v174();virtual void v178();virtual void v17c();virtual void v180();virtual void v184();virtual void v188();virtual void v18c();virtual void v190();virtual void v194();virtual void v198();virtual void v19c();virtual void v1a0();virtual void v1a4();virtual void v1a8();virtual void v1ac();virtual void v1b0();virtual void v1b4();virtual void v1b8();virtual void v1bc();virtual void v1c0();virtual void v1c4();virtual void v1c8();virtual void v1cc();virtual void*Get();};
 struct FixedString{const char*data;FixedString(const char*);~FixedString();};
 struct Sequence{virtual void v000();virtual void v004();virtual void v008();virtual void v00c();virtual void v010();virtual void v014();virtual void v018();virtual void v01c();virtual void v020();virtual void v024();virtual void v028();virtual void v02c();virtual void v030();virtual void v034();virtual void v038();virtual void v03c();virtual void v040();virtual void v044();virtual void v048();virtual void v04c();virtual void v050();virtual void v054();virtual void v058();virtual void v05c();virtual void v060();virtual void v064();virtual void v068();virtual void v06c();virtual void v070();virtual void v074();virtual void v078();virtual void v07c();virtual void v080();virtual void v084();virtual void v088();virtual void Stop(float,bool);int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int state;int unk28,unk2c;float start,end;int unk38,unk3c,unk40;void*active;float GetStart(){return end;}float GetEnd(){return start;}bool Active(){return active!=0;}int State(){return state;}};
-struct Manager{Sequence*FUN_0044dbf0(const FixedString&);};extern int DAT_01091f04;Manager*__cdecl FUN_00424d50(void*,void*);
+struct Manager{Sequence*FUN_0044dbf0(const FixedString&);};extern int DAT_01091f04;Manager*__cdecl BSFaceGenMorphData_DynamicCast(void*,void*);
 struct Retained{int unk00,unk04,unk08;void*object;void*GetObject(){return object;}};
-struct Effect{virtual void v000();virtual void v004();virtual void v008();virtual void v00c();virtual void v010();virtual void v014();virtual void v018();virtual void v01c();virtual void v020();virtual void v024();virtual void v028();virtual void v02c();virtual void v030();virtual void v034();virtual void v038();virtual void v03c();virtual void v040();virtual void v044();virtual void v048();virtual void v04c();virtual void v050();virtual void v054();virtual void v058();virtual void v05c();virtual void v060();virtual void v064();virtual void v068();virtual void v06c();virtual void v070();virtual void v074();virtual void v078();virtual void v07c();virtual void v080();virtual void v084();virtual void v088();virtual void v08c();virtual void v090();virtual void v094();virtual void v098();virtual void v09c();virtual void v0a0();virtual void v0a4();virtual void v0a8();virtual void v0ac();virtual void v0b0();virtual void v0b4();virtual void v0b8();virtual void v0bc();virtual void v0c0();virtual void v0c4();virtual void Update();int unk04;float particle;int unk0c,unk10,unk14,unk18;Ref*target;float time;bool playing;unsigned char unk25,unk26,unk27;int unk28,unk2c;Retained*retained;Retained*GetRetained(){return retained;}bool FUN_006b1a20(float);bool FUN_006b2e30(float);};
+struct Effect{virtual void v000();virtual void v004();virtual void v008();virtual void v00c();virtual void v010();virtual void v014();virtual void v018();virtual void v01c();virtual void v020();virtual void v024();virtual void v028();virtual void v02c();virtual void v030();virtual void v034();virtual void v038();virtual void v03c();virtual void v040();virtual void v044();virtual void v048();virtual void v04c();virtual void v050();virtual void v054();virtual void v058();virtual void v05c();virtual void v060();virtual void v064();virtual void v068();virtual void v06c();virtual void v070();virtual void v074();virtual void v078();virtual void v07c();virtual void v080();virtual void v084();virtual void v088();virtual void v08c();virtual void v090();virtual void v094();virtual void v098();virtual void v09c();virtual void v0a0();virtual void v0a4();virtual void v0a8();virtual void v0ac();virtual void v0b0();virtual void v0b4();virtual void v0b8();virtual void v0bc();virtual void v0c0();virtual void v0c4();virtual void Update();int unk04;float particle;int unk0c,unk10,unk14,unk18;Ref*target;float time;bool playing;unsigned char unk25,unk26,unk27;int unk28,unk2c;Retained*retained;Retained*GetRetained(){return retained;}bool MagicHitEffect_Update(float);bool MagicModelHitEffect_Update(float);};
 // pdb: MagicModelHitEffect::Update | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afTimeDelta
-bool Effect::FUN_006b2e30(float dt){if(!target||!target->Get()||!FUN_006b1a20(dt))return false;if(GetRetained()){Update();Manager*manager=FUN_00424d50(&DAT_01091f04,GetRetained()->GetObject());if(manager){Sequence*seq=manager->FUN_0044dbf0(FixedString("SpecialIdle_HitEffect"));if(seq){if(seq->GetStart()>seq->GetEnd()&&seq->Active()){if(seq->State()==2||playing){playing=true;seq->Stop(0.0f,false);particle=time;}}}}}if(playing){if(time>(double)particle+2.0)return false;}return true;}
+bool Effect::MagicModelHitEffect_Update(float dt){if(!target||!target->Get()||!MagicHitEffect_Update(dt))return false;if(GetRetained()){Update();Manager*manager=BSFaceGenMorphData_DynamicCast(&DAT_01091f04,GetRetained()->GetObject());if(manager){Sequence*seq=manager->FUN_0044dbf0(FixedString("SpecialIdle_HitEffect"));if(seq){if(seq->GetStart()>seq->GetEnd()&&seq->Active()){if(seq->State()==2||playing){playing=true;seq->Stop(0.0f,false);particle=time;}}}}}if(playing){if(time>(double)particle+2.0)return false;}return true;}
 }
 
 
@@ -26084,14 +26115,14 @@ bool Effect::FUN_006b2e30(float dt){if(!target||!target->Get()||!FUN_006b1a20(dt
 
 // @f3 0x006b3470
 namespace n6b3470 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Queued {
-    void FUN_006e05f0();
-    ~Queued() { FUN_006e05f0(); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    void BGSLoadGameBuffer_Destructor();
+    ~Queued() { BGSLoadGameBuffer_Destructor(); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
-struct Holder { void* data; Queued* BGSLoadGameSubBuffer_CreateLoadFormBuffer(int flag); operator bool() const { return data != 0; } void Release() { DAT_01090a78.FUN_0086ba60(data); data = 0; } };
+struct Holder { void* data; Queued* BGSLoadGameSubBuffer_CreateLoadFormBuffer(int flag); operator bool() const { return data != 0; } void Release() { DAT_01090a78.MemoryManager_Deallocate(data); data = 0; } };
 struct Stats { unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; unsigned unk3c; unsigned unk40; unsigned unk44; unsigned unk48; unsigned unk4c; unsigned unk50; unsigned unk54; unsigned unk58; unsigned unk5c; unsigned unk60; unsigned unk64; unsigned unk68; unsigned unk6c; unsigned unk70; unsigned unk74; unsigned unk78; unsigned unk7c; unsigned unk80; unsigned unk84; unsigned unk88; unsigned unk8c; unsigned unk90; unsigned unk94; unsigned unk98; unsigned unk9c; unsigned unka0; unsigned unka4; unsigned unka8; unsigned unkac; unsigned unkb0; unsigned unkb4; unsigned unkb8; unsigned unkbc; unsigned unkc0; unsigned unkc4; unsigned unkc8; unsigned unkcc; float scale; };
 struct Obj {
     virtual void v000();
@@ -26221,8 +26252,8 @@ struct Form { virtual void v0(); virtual void v1(); virtual void v2(); virtual O
 struct Info { unsigned unk00,unk04,unk08; int id; int GetRoot() const { return id; } };
 struct Map;
 extern Map DAT_01091f04;
-void* __cdecl FUN_00424d50(Map* map, int id);
-void __cdecl FUN_004eb390(void* ref, Queued* q, float scale);
+void* __cdecl BSFaceGenMorphData_DynamicCast(Map* map, int id);
+void __cdecl TESObjectREFR_LoadControllerManager_2(void* ref, Queued* q, float scale);
 struct Menu {
     virtual void v000();
     virtual void v001();
@@ -26280,15 +26311,15 @@ struct Menu {
     Info* info;
     unsigned unk34;
     Holder holder;
-    void FUN_008cbd30(Form* form);
-    void FUN_006b3470(Form* form);
+    void CombatProcedureUseCombatItem_InitLoadGame(Form* form);
+    void MagicModelHitEffect_FinishLoadGame(Form* form);
 };
 }
 // pdb: MagicModelHitEffect::FinishLoadGame | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void n6b3470::Menu::FUN_006b3470(Form* form)
+void n6b3470::Menu::MagicModelHitEffect_FinishLoadGame(Form* form)
 {
-    FUN_008cbd30(form);
+    CombatProcedureUseCombatItem_InitLoadGame(form);
     float savedValue = value;
     char savedFlag = flag;
     v048();
@@ -26296,13 +26327,13 @@ void n6b3470::Menu::FUN_006b3470(Form* form)
     flag = savedFlag;
     if (holder) {
         void* ref = 0;
-        if (info) ref = FUN_00424d50(&DAT_01091f04, info->GetRoot());
+        if (info) ref = BSFaceGenMorphData_DynamicCast(&DAT_01091f04, info->GetRoot());
         if (ref) {
             Obj* obj = form->GetObj();
             Stats* stats = obj ? obj->GetStats() : 0;
             float scale = stats ? stats->scale : -1.0f;
             Queued* q = holder.BGSLoadGameSubBuffer_CreateLoadFormBuffer(0);
-            FUN_004eb390(ref, q, scale);
+            TESObjectREFR_LoadControllerManager_2(ref, q, scale);
             if (q)
                 delete q;
         }
@@ -26372,7 +26403,7 @@ struct Reference {
  int unk88;
  Vec3 position;
 };
-struct Subject {void FUN_00b447f0(float,float,float,bool);};
+struct Subject {void BoltShaderProperty_UpdateAndMoveBolt(float,float,float,bool);};
 struct Record {Subject* subject;Output* output;Vec3 position;Reference* reference;Reference* target;};
 struct Controller {
  int unk00;
@@ -26427,11 +26458,11 @@ struct Controller {
  int unkc4;
  int unkc8;
  float previousTime;
- void FUN_006aad90(float,Record*);
+ void MagicBoltProjectile_UpdateBranch(float,Record*);
 };
 // pdb: MagicBoltProjectile::UpdateBranch | MagicBoltProjectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afDelta, apBranch
-void Controller::FUN_006aad90(float dt,Record* record)
+void Controller::MagicBoltProjectile_UpdateBranch(float dt,Record* record)
 {
  Output* output=record->output;
  if(record->reference)record->position=record->reference->position;
@@ -26439,7 +26470,7 @@ void Controller::FUN_006aad90(float dt,Record* record)
  Vec3 direction=record->target->position-record->position;
  bool update=true;
  if(!(currentTime-previousTime>DAT_00f62aa8))update=false;
- record->subject->FUN_00b447f0(dt,direction.Length(),speed,update);
+ record->subject->BoltShaderProperty_UpdateAndMoveBolt(dt,direction.Length(),speed,update);
  Vec3 flat=direction;flat.z=0.0f;
  float horizontal=flat.Length();
  float pitch=(float)atan2(direction.z,horizontal);
@@ -26513,24 +26544,24 @@ virtual void slot0d0();
 virtual void SetReference(int,Ref*);
 virtual void Prepare(int,Ref*);
 virtual void SetText(int,Ref*,char*);
-int unk04,unk08,unk0c,unk10,unk14,unk18;Ref* ref;int unk20,unk24;bool loaded;bool FUN_006b26a0();};
-struct File {void FUN_006dcdd0(void*,unsigned int);void FUN_006db490(void*,unsigned int);};
+int unk04,unk08,unk0c,unk10,unk14,unk18;Ref* ref;int unk20,unk24;bool loaded;bool MagicModelHitEffect_LoadGame_2();};
+struct File {void TESSaveLoadGame_LoadNumericID(void*,unsigned int);void FUN_006db490(void*,unsigned int);};
 extern File* DAT_01079ca4;
 void* __cdecl TESForm_GetFormByNumericID(unsigned int);
-void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 extern char DAT_00f46078[],DAT_00f47aa8[];
-struct Heap {void* FUN_0086b930(unsigned int);};
+struct Heap {void* MemoryManager_Allocate(unsigned int);};
 extern Heap DAT_01090a78;
 
 }
-inline void* operator new[](unsigned int size,LoadReferenceTextA::Heap& heap){return heap.FUN_0086b930(size);}
+inline void* operator new[](unsigned int size,LoadReferenceTextA::Heap& heap){return heap.MemoryManager_Allocate(size);}
 namespace LoadReferenceTextA {
 // pdb: MagicModelHitEffect::LoadGame | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
-bool Owner::FUN_006b26a0(){
+bool Owner::MagicModelHitEffect_LoadGame_2(){
  unsigned int id;
  bool valid=true;
- DAT_01079ca4->FUN_006dcdd0(&id,4);
- ref=static_cast<Ref*>(FUN_00c0050a(TESForm_GetFormByNumericID(id),0,DAT_00f46078,DAT_00f47aa8,0));
+ DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&id,4);
+ ref=static_cast<Ref*>(__RTDynamicCast_2(TESForm_GetFormByNumericID(id),0,DAT_00f46078,DAT_00f47aa8,0));
  if(!ref||!ref->base||ref->base->kind!=6)valid=false;
  unsigned char length;
  DAT_01079ca4->FUN_006db490(&length,1);
@@ -26549,7 +26580,7 @@ bool Owner::FUN_006b26a0(){
 namespace SaveAB560 {
 struct Vec3 { unsigned x,y,z; };
 struct FormId { unsigned value; FormId():value(0){} };
-struct Quat { float x,y,z,w; void FUN_00837260(const void*); };
+struct Quat { float x,y,z,w; void NiQuaternion_FromRotation(const void*); };
 struct Spatial {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30;
  int rotation34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54;
@@ -26565,7 +26596,7 @@ struct Writer {
  void FUN_006db460(const void*,unsigned);
 };
 extern Writer* g_writer_ab560;
-Ref* __cdecl FUN_004e7b90(void*);
+Ref* __cdecl TESObjectREFR_FindReferenceFor3D(void*);
 struct Owner {
  typedef Spatial* (__thiscall *GetSpatial)(Owner*);
  GetSpatial* methods;
@@ -26573,15 +26604,15 @@ struct Owner {
  int unk80,unk84,unk88,unk8c,unk90,unk94,unk98,unk9c;
  Scale* scale; int unkA4;Node* nodes;
  int unkAc,unkB0,unkB4,unkB8;Ref* reference;int unkC0,unkC4,unkC8,unkCc;
- void FUN_006b3a30(void*);
+ void MagicProjectile_SaveGame(void*);
  void FUN_00454330(const void*,unsigned);
  void TESForm_SaveNumericID(const void*,unsigned);
- void FUN_006ab560(void*);
+ void MagicBoltProjectile_SaveGame(void*);
 };
 // pdb: MagicBoltProjectile::SaveGame | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void Owner::FUN_006ab560(void* argument) {
- FUN_006b3a30(argument);
+void Owner::MagicBoltProjectile_SaveGame(void* argument) {
+ MagicProjectile_SaveGame(argument);
  g_writer_ab560->FUN_006db460(&unkA4,4);
  FUN_00454330(&unk80,4);
  if(g_writer_ab560->version>=0x30) {
@@ -26589,7 +26620,7 @@ void Owner::FUN_006ab560(void* argument) {
   Vec3 position={spatial->position.x,spatial->position.y,spatial->position.z};
   FUN_00454330(&position,12);
   Quat rotation;
-  rotation.FUN_00837260(&methods[116](this)->rotation34);
+  rotation.NiQuaternion_FromRotation(&methods[116](this)->rotation34);
   g_writer_ab560->FUN_006db460(&rotation,16);
   float value=0.0f;
   if(scale)value=scale->value;
@@ -26606,7 +26637,7 @@ void Owner::FUN_006ab560(void* argument) {
  for(Node* node=nodes;node;node=node->next) {
   entryId=0;
   if(node->object) {
-   Ref* form=FUN_004e7b90(node->object);
+   Ref* form=TESObjectREFR_FindReferenceFor3D(node->object);
    if(form)entryId=form->id;
   }
   TESForm_SaveNumericID(&entryId,4);
@@ -26630,7 +26661,7 @@ struct QStr {
     unsigned int FUN_0045a840();
 };
 struct QEntry { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; QStr str18; };
-struct QSub { void* FUN_00403750(void* a, int b); };
+struct QSub { void* EffectItemList_GetCostliestEffect(void* a, int b); };
 struct QModel { int unk00; int unk04; int unk08; void* unk0C; };
 struct QCtr {
     virtual void v00();
@@ -26642,19 +26673,19 @@ struct QCtr {
     virtual int v18();
     int unk04; int unk08;
     QSub sub0C;
-    QEntry* FUN_004060d0(int arg);
+    QEntry* MagicItem_GetAVEffect(int arg);
 };
 struct QScene;
 struct QLoader {
-    QScene* FUN_00429eb0(const char* name, int a, int b, int c, int d, int e);
-    void FUN_00429640(const char* name, int a, int b);
+    QScene* ModelLoader_LoadFile(const char* name, int a, int b, int c, int d, int e);
+    void ModelLoader_ReleaseModel(const char* name, int a, int b);
 };
 extern QLoader* DAT_0106ca70;
 extern char DAT_00dd83b4;
 extern char DAT_00dd0868;
-float __cdecl FUN_004784f0(QScene* scene, void* a, void* b);
+float __cdecl FindTimeForNoteKey(QScene* scene, void* a, void* b);
 struct QActor;
-struct QHolder { QActor* FUN_006b6c70(); };
+struct QHolder { QActor* MagicTarget_GetTargetAsActor(); };
 struct QEffect {
     int unk00; int unk04;
     QCtr* unk08;
@@ -26668,32 +26699,32 @@ struct QEffect {
     int unk90; int unk94; int unk98; int unk9C;
     float unkA0;
     void FUN_006a2e00(int a);
-    void FUN_006a4560();
+    void BoundItemEffect_Start();
 };
 // pdb: BoundItemEffect::Start | BoundItemEffect.obj | fnv360_0822_retail, ustr_rel, medium
-void QEffect::FUN_006a4560()
+void QEffect::BoundItemEffect_Start()
 {
-    QActor* actor = unk24 ? unk24->FUN_006b6c70() : 0;
+    QActor* actor = unk24 ? unk24->MagicTarget_GetTargetAsActor() : 0;
     if (unk48 && actor)
     {
         if (unk08 && unk0C)
         {
-            QEntry* entry = unk08->FUN_004060d0(0);
+            QEntry* entry = unk08->MagicItem_GetAVEffect(0);
             void* id = unk0C->unk0C;
-            void* model = unk08->sub0C.FUN_00403750(id, 0);
+            void* model = unk08->sub0C.EffectItemList_GetCostliestEffect(id, 0);
             QStr* str = &entry->str18;
             if (str->FUN_0045a840() > 0)
             {
-                QScene* scene = DAT_0106ca70->FUN_00429eb0(str->v14(), 0, 1, 0, 0, 0);
+                QScene* scene = DAT_0106ca70->ModelLoader_LoadFile(str->v14(), 0, 1, 0, 0, 0);
                 if (unk08->v18() != 4)
                 {
                     if (scene)
-                        unkA0 = FUN_004784f0(scene, &DAT_00dd83b4, &DAT_00dd0868);
+                        unkA0 = FindTimeForNoteKey(scene, &DAT_00dd83b4, &DAT_00dd0868);
                 }
                 else
                     unkA0 = 0.0f;
                 if (unk0C != model)
-                    DAT_0106ca70->FUN_00429640(str->v14(), 0, 1);
+                    DAT_0106ca70->ModelLoader_ReleaseModel(str->v14(), 0, 1);
             }
         }
         return;
@@ -26707,9 +26738,9 @@ namespace N6B3A30 {
 struct Loader { int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c; unsigned char version; };
 extern Loader* DAT_01079ca4;
 struct Ref8C { int MagicCaster_GetMagicCasterFormID(); };
-struct Ref90 { int FUN_00406000(); };
+struct Ref90 { int MagicItem_GetMagicItemFormID(); };
 struct Base {
-    void FUN_00765600(int value);
+    void MobileObject_SaveGame(int value);
 };
 struct Obj : Base {
     void* vtable00;
@@ -26723,17 +26754,17 @@ struct Obj : Base {
     int unk9c;
     void TESForm_SaveNumericID(void* data, unsigned size);
     void FUN_00454330(void* data, unsigned size);
-    void FUN_006b3a30(int value);
+    void MagicProjectile_SaveGame(int value);
 };
 }
 using namespace N6B3A30;
 // pdb: MagicProjectile::SaveGame | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void Obj::FUN_006b3a30(int value) {
-    FUN_00765600(value);
+void Obj::MagicProjectile_SaveGame(int value) {
+    MobileObject_SaveGame(value);
     int a = unk8c->MagicCaster_GetMagicCasterFormID();
     TESForm_SaveNumericID(&a, 4);
-    int b = unk90->FUN_00406000();
+    int b = unk90->MagicItem_GetMagicItemFormID();
     TESForm_SaveNumericID(&b, 4);
     FUN_00454330(&unk9c, 4);
     if (DAT_01079ca4->version >= 0x48)
@@ -26801,7 +26832,7 @@ struct Table {
     void* slotCC;
     void (__thiscall* save)(Owner*,unsigned int,Ref*);
 };
-struct Stream {void __thiscall FUN_006defa0(void*,unsigned int);};
+struct Stream {void __thiscall TESSaveLoadGame_SaveNumericID(void*,unsigned int);};
 extern Stream* DAT_01079ca4;
 struct Owner {
     Table* vtable;
@@ -26809,14 +26840,14 @@ struct Owner {
     Ref* first;
     unsigned int unk20,unk24,unk28,unk2C;
     Ref* second;
-    void FUN_006b4920();
+    void MagicShaderHitEffect_SaveGame();
 };
 // pdb: MagicShaderHitEffect::SaveGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-void Owner::FUN_006b4920(){
+void Owner::MagicShaderHitEffect_SaveGame(){
     unsigned int firstId=first->id;
-    DAT_01079ca4->FUN_006defa0(&firstId,4);
+    DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&firstId,4);
     unsigned int secondId=second->id;
-    DAT_01079ca4->FUN_006defa0(&secondId,4);
+    DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&secondId,4);
     vtable->save(this,0,first);
 }
 }
@@ -26828,24 +26859,24 @@ extern void* DAT_00e0b8bc; extern void* DAT_00e0b87c; extern void* DAT_00e0b890;
 struct Ref { virtual void Slot(); virtual void Destroy(); long count; void DecRefCount(){if(InterlockedDecrement(&count)==0) Destroy();} };
 struct P { Ref* object; P():object(0){} ~P(){if(object)object->DecRefCount();} P& operator=(Ref* p){if(object!=p){if(object)object->DecRefCount(); object=p;} return *this;} };
 struct PlayerState { int a00;int a04;int a08;int a0c;int a10;int a14;int a18;int a1c;int a20;int a24;int a28;int a2c;unsigned char flags; };
-struct Player { PlayerState* FUN_0076ff40(int); }; extern Player* DAT_0107a104;
+struct Player { PlayerState* PlayerCharacter_Get3D_2(int); }; extern Player* DAT_0107a104;
 struct Entry {int a; int id;}; struct Node {Entry* data;Node* next;}; struct List {int a;int b;int c;int d;int e;int f;int g;Node head;};
 struct Shader { 
 int field0; int field1; int field2; int field3; int field4; int field5; int field6; int field7; int field8; int field9; int field10; int field11; int field12; int field13; int field14; int field15; int field16; int field17; int field18; int field19; int field20; int field21; int field22; int field23; int field24; int field25; int field26; int field27; int field28; int field29; int field30; int field31; int field32; int field33; int field34; int field35; int field36; int field37; int field38; int field39; int field40; int field41; int field42; int field43; int field44; int field45; int field46; int field47; int field48; int field49; int field50; int field51; int field52; int field53; int field54; int field55; int field56; int field57; int field58; int field59; int field60; int field61; int field62; int field63; int field64; int field65; int field66;
  List* owner; };
-struct Manager {void FUN_00429eb0(int,int,int,int,int,int);}; extern Manager* DAT_0106ca70;
+struct Manager {void ModelLoader_LoadFile(int,int,int,int,int,int);}; extern Manager* DAT_0106ca70;
 struct Base {void* table;int a04;float duration;int a0c;int a10;int a14;int a18;Player* target;int a20;int a24; void FUN_006b19d0(void*,void*);void FUN_006b1ea0();Base(void* a){FUN_006b19d0(a,0);}~Base(){FUN_006b1ea0();}};
-struct A {void* table;void* data;unsigned size;unsigned cap;A(Base* b){b->table=&DAT_00e0b8bc;table=&DAT_00e0b87c;data=0;size=0;cap=0;}void FUN_006b5840();~A(){FUN_006b5840();}};
+struct A {void* table;void* data;unsigned size;unsigned cap;A(Base* b){b->table=&DAT_00e0b8bc;table=&DAT_00e0b87c;data=0;size=0;cap=0;}void BSSimpleArray_Add_4();~A(){BSSimpleArray_Add_4();}};
 struct B {void* table;void* data;unsigned size;unsigned cap;B():table(&DAT_00e0b890),data(0),size(0),cap(0){}void FUN_006b58f0();~B(){FUN_006b58f0();}};
 extern float FUN_00db9568; inline double ClampDuration(float t){if(t<0.0f)return FUN_00db9568;return t;} struct FUN_006b5c50 : Base {bool flag28;int unk2c;Shader* shader;float value34;A first;P ref48;bool player;B second;float value60;float value64;P ref68;void SetDuration(double value){duration=(float)value;} FUN_006b5c50(void*,Shader*,float);};
 // pdb: MagicShaderHitEffect::MagicShaderHitEffect | MagicShaderHitEffect.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: UIUtils::ShowHUDMessage)
 // pdb params: apTarget, apEffectData, afTime
-FUN_006b5c50::FUN_006b5c50(void* actor,Shader* s,float time):Base(actor),first(this){shader=s;value34=0.0f;ref68=(Ref*)0;ref48=(Ref*)0;flag28=false;unk2c=0;value64=value60=1.0f;if(target==DAT_0107a104)player=DAT_0107a104->FUN_0076ff40(0)&&!(DAT_0107a104->FUN_0076ff40(0)->flags&1);else player=false;SetDuration(ClampDuration(time));Shader* current=*(Shader* volatile*)&shader;if(current&&current->owner){Node* entry=&current->owner->head;while(entry){if(!entry->next&&!entry->data)break;DAT_0106ca70->FUN_00429eb0(entry->data->id,0,1,0,0,0);entry=entry->next;}}}
+FUN_006b5c50::FUN_006b5c50(void* actor,Shader* s,float time):Base(actor),first(this){shader=s;value34=0.0f;ref68=(Ref*)0;ref48=(Ref*)0;flag28=false;unk2c=0;value64=value60=1.0f;if(target==DAT_0107a104)player=DAT_0107a104->PlayerCharacter_Get3D_2(0)&&!(DAT_0107a104->PlayerCharacter_Get3D_2(0)->flags&1);else player=false;SetDuration(ClampDuration(time));Shader* current=*(Shader* volatile*)&shader;if(current&&current->owner){Node* entry=&current->owner->head;while(entry){if(!entry->next&&!entry->data)break;DAT_0106ca70->ModelLoader_LoadFile(entry->data->id,0,1,0,0,0);entry=entry->next;}}}
 }
 
 // @f3 0x006bb530
 namespace f3m_006bb530 {
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f62780;
 extern Setting DAT_00f62774;
 extern float DAT_00f6c1bc;
@@ -26856,7 +26887,7 @@ struct Actor {
     ActorTable* table; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38;
     Cell* cell;
     bool TESObjectREFR_GetInterior();
-    void FUN_006ff9e0(int, int);
+    void Actor_TriggerPain(int, int);
 };
 struct Source { virtual void unused(); virtual Actor* GetActor(); };
 extern Actor* DAT_0107a104;
@@ -26865,13 +26896,13 @@ struct Action {
     Source* source; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48;
     unsigned char unk4c;
     bool skip;
-    void FUN_006bb390(bool);
-    float FUN_006bb140();
-    void FUN_006bb530(float);
+    void SunDamageEffect_UpdateHitEffect(bool);
+    float SunDamageEffect_GetDamageAmount();
+    void SunDamageEffect_Update(float);
 };
 // pdb: SunDamageEffect::Update | SunDamageEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Action::FUN_006bb530(float delta) {
+void Action::SunDamageEffect_Update(float delta) {
     if (skip) {
         skip = false;
         return;
@@ -26880,20 +26911,20 @@ void Action::FUN_006bb530(float delta) {
         Actor* actor = source->GetActor();
         Cell* cell = actor->cell;
         if (actor->TESObjectREFR_GetInterior() && !(cell && (cell->flags & 0x80))) {
-            FUN_006bb390(false);
+            SunDamageEffect_UpdateHitEffect(false);
             if (actor == DAT_0107a104)
-                DAT_00f6c1bc = *DAT_00f62780.FUN_00401eb0();
+                DAT_00f6c1bc = *DAT_00f62780.Setting_GetFloat();
         } else {
-            float amount = FUN_006bb140();
-            FUN_006bb390(amount > 0.01f);
+            float amount = SunDamageEffect_GetDamageAmount();
+            SunDamageEffect_UpdateHitEffect(amount > 0.01f);
             if (actor == DAT_0107a104 && amount > 0.01f) {
                 amount *= delta;
                 DAT_0107a104->table->apply(DAT_0107a104, amount, 0.0f, 0);
                 if (DAT_00f6c1bc < 0.0f) {
-                    DAT_0107a104->FUN_006ff9e0(1, 1);
-                    DAT_00f6c1bc = *DAT_00f62774.FUN_00401eb0();
+                    DAT_0107a104->Actor_TriggerPain(1, 1);
+                    DAT_00f6c1bc = *DAT_00f62774.Setting_GetFloat();
                 } else if (DAT_00f6c1bc == 3.4028234663852886e+38) {
-                    DAT_00f6c1bc = *DAT_00f62780.FUN_00401eb0();
+                    DAT_00f6c1bc = *DAT_00f62780.Setting_GetFloat();
                 }
                 DAT_00f6c1bc -= delta;
             }
@@ -26903,9 +26934,10 @@ void Action::FUN_006bb530(float delta) {
 }
 
 // @f3 0x006bb390
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006bb390 {
 void* __cdecl FUN_0089eb90(unsigned int);
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Actor;
 struct Source { virtual void unused(); virtual Actor* GetActor(); };
@@ -26918,19 +26950,19 @@ struct FUN_006b5c50 {
     bool finished; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68;
     FUN_006b5c50(Actor*, void*, float);
     static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Node {
     FUN_006b5c50* item;
     Node* next;
     Node(FUN_006b5c50* first) { item = first; next = 0; }
     ~Node() { FUN_006c8220(); }
-    bool FUN_00645c20();
+    bool BSSimpleList_IsEmpty();
     void FUN_006c8220();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
-struct Manager { void FUN_00793f90(FUN_006b5c50*); void FUN_00791090(Actor*, void*); };
+struct Manager { void ProcessLists_AddTempEffect(FUN_006b5c50*); void ProcessLists_FinishMagicShaderHitEffect(Actor*, void*); };
 extern Manager DAT_0107c0a0;
 struct Form { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; void* model; };
 struct Definition { int unk00; int unk04; int unk08; int unk0c; int unk10; Form* form; void* Model() { return form->model; } };
@@ -26942,20 +26974,20 @@ struct Action {
     int kind;
     int unk30; int unk34; int unk38; int unk3c;
     Node* list;
-    void FUN_006bb390(bool);
+    void SunDamageEffect_UpdateHitEffect(bool);
     void Release(Node* current) { if (current) { current->FUN_006c8220();
             delete list;
             list = 0; } }
 };
 // pdb: SunDamageEffect::UpdateHitEffect | SunDamageEffect.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: abDamaging
-void Action::FUN_006bb390(bool enable) {
+void Action::SunDamageEffect_UpdateHitEffect(bool enable) {
     Form* form = definition->form;
     void* model = form->model;
     if (!model || !source || kind != 4) return;
     if (enable) {
         Node* current = list;
-        if (list && !current->FUN_00645c20()) return;
+        if (list && !current->BSSimpleList_IsEmpty()) return;
         if (current) {
             current->FUN_006c8220();
             delete list;
@@ -26963,7 +26995,7 @@ void Action::FUN_006bb390(bool enable) {
         }
         FUN_006b5c50* object = new FUN_006b5c50(source->GetActor(), model, -1.0f);
         if (object->table->start(object)) {
-            DAT_0107c0a0.FUN_00793f90(object);
+            DAT_0107c0a0.ProcessLists_AddTempEffect(object);
             list = new Node(object);
             object->owner = this;
         } else {
@@ -26982,7 +27014,7 @@ void Action::FUN_006bb390(bool enable) {
             list->FUN_006c8220();
             delete list;
             list = 0;
-            DAT_0107c0a0.FUN_00791090(source->GetActor(), model);
+            DAT_0107c0a0.ProcessLists_FinishMagicShaderHitEffect(source->GetActor(), model);
         }
     }
 }
@@ -26994,22 +27026,22 @@ struct Actor;
 struct Combat { void** table; };
 struct Second { Actor* FUN_006ad230(); };
 struct Data { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; unsigned int flags; bool Enabled() { return (flags >> 1) & 1; } };
-struct Context { int unk00; int unk04; int unk08; int marker; int unk10; Data* data; bool FUN_004023b0(); };
+struct Context { int unk00; int unk04; int unk08; int marker; int unk10; Data* data; bool EffectItem_IsHostile(); };
 struct Actor {
     void** table; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; Combat* combat;
-    bool FUN_006f4a10();
+    bool Actor_GetEssential();
     bool IsReady() { return ((bool (__thiscall*)(Actor*))table[215])(this); }
 };
 extern Actor* DAT_0107a104;
 extern void* DAT_0107a79c;
-void __cdecl FUN_006f2050(void*, int, Actor*, double);
+void __cdecl TaskQueueInterface_QueueScriptFunctionCall(void*, int, Actor*, double);
 struct Owner {
     void** table; int unk04; int unk08; Context* context; int unk10; int unk14; unsigned int flags; int unk1c; int unk20; int unk24; Second* second; int mode; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int defaultKind; bool Flag7() { return (flags >> 7) & 1; }
-    void FUN_006bd020(Actor* target, float amount, int kindArg);
+    void ValueModifierEffect_ModifyActorValue(Actor* target, float amount, int kindArg);
 };
 // pdb: ValueModifierEffect::ModifyActorValue | ValueModifierEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor, afModifier, aeOverrideActorValue
-void Owner::FUN_006bd020(Actor* target, float amount, int kindArg) {
+void Owner::ValueModifierEffect_ModifyActorValue(Actor* target, float amount, int kindArg) {
     if (target) {
         int kind = kindArg == -1 ? defaultKind : kindArg;
         bool active = mode == 4 && !Flag7();
@@ -27018,39 +27050,40 @@ void Owner::FUN_006bd020(Actor* target, float amount, int kindArg) {
             return;
         }
         Actor* other = second ? second->FUN_006ad230() : 0;
-        if (!context->marker || !context->FUN_004023b0()) other = 0;
+        if (!context->marker || !context->EffectItem_IsHostile()) other = 0;
         if (context->data->Enabled()) {
             ((void (__thiscall*)(Actor*, int, float, Actor*))target->table[230])(target, kind, amount, other);
             return;
         }
-        if (other && amount < 0.0f && kind == 16 && other->IsReady() && target != other && target->combat && !target->FUN_006f4a10()) {
+        if (other && amount < 0.0f && kind == 16 && other->IsReady() && target != other && target->combat && !target->Actor_GetEssential()) {
             ((void (__thiscall*)(Combat*, Actor*, float))target->combat->table[456])(target->combat, DAT_0107a104, -amount);
         }
         ((void (__thiscall*)(Actor*, int, float, Actor*))target->table[234])(target, kind, amount, other);
         if (amount < 0.0f && kind == 16) {
-            FUN_006f2050(DAT_0107a79c, 0x116c, target, -amount);
+            TaskQueueInterface_QueueScriptFunctionCall(DAT_0107a79c, 0x116c, target, -amount);
         }
     }
 }
 }
 
 // @f3 0x006a9100
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 namespace f3m_006a9100 {
 extern char* FUN_00e207a8;
 extern float DAT_0106caf8;
 extern int DAT_01091f04;
-char* __cdecl FUN_008242a0(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 struct FixedString {
     char* text;
-    FixedString(const char* value) : text(FUN_008242a0(value)) {}
+    FixedString(const char* value) : text(NiGlobalStringTable_AddString(value)) {}
     ~FixedString() { if (text != FUN_00e207a8) InterlockedDecrement((long*)(text - 8)); }
 };
 struct Point { float x, y, z; };
 struct Matrix {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    void FUN_00823930(float, float, float);
+    void NiMatrix3_FromEulerAnglesZXY(float, float, float);
 };
 struct Update { float time; bool first; bool second; bool third; bool fourth; bool fifth; };
 struct Node {
@@ -27059,10 +27092,10 @@ struct Node {
     void* GetKey() { return unk0c; }
     void FUN_008264c0(Update*);
 };
-void __cdecl FUN_00aabca0(Node*);
+void __cdecl BSUtilities_ProcessSelectiveUpdate(Node*);
 struct Sequence {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; float limit;
-    void FUN_008aecd0(int, int, float, float, int, int);
+    void NiControllerSequence_Activate(int, int, float, float, int, int);
 };
 struct Map { bool FUN_00bea7b0(char*, Sequence**); };
 struct Manager {
@@ -27071,7 +27104,7 @@ struct Manager {
     void NiControllerManager_DeactivateAll(float);
     Sequence* Find(const FixedString& name) { Sequence* found; return sequences.FUN_00bea7b0(name.text, &found) ? found : 0; }
 };
-Manager* __cdecl FUN_00424d50(void*, void*);
+Manager* __cdecl BSFaceGenMorphData_DynamicCast(void*, void*);
 struct Owner {
     void** table; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     Point angles;
@@ -27079,25 +27112,25 @@ struct Owner {
     float speed;
     Node* GetNode() { return ((Node* (__thiscall*)(Owner*))table[116])(this); }
     Point* GetPosition() { return ((Point* (__thiscall*)(Owner*))table[125])(this); }
-    void FUN_006a9100();
+    void MagicBallProjectile_Init3D();
 };
 // pdb: MagicBallProjectile::Init3D | MagicBallProjectile.obj | fnv360_0822_retail, call_gap, low
-void Owner::FUN_006a9100() {
+void Owner::MagicBallProjectile_Init3D() {
     Node* node = GetNode();
     if (node) {
         node->scale = fabs(speed);
         node->position = *GetPosition();
         Point rot = angles;
         Matrix matrix;
-        matrix.FUN_00823930(rot.z, rot.x, rot.y);
+        matrix.NiMatrix3_FromEulerAnglesZXY(rot.z, rot.x, rot.y);
         node->rotation = matrix;
-        FUN_00aabca0(node);
-        Manager* manager = FUN_00424d50(&DAT_01091f04, node->GetKey());
+        BSUtilities_ProcessSelectiveUpdate(node);
+        Manager* manager = BSFaceGenMorphData_DynamicCast(&DAT_01091f04, node->GetKey());
         if (manager) {
             Sequence* sequence = manager->Find(FixedString("SpecialIdle_Projectile"));
             if (sequence) {
                 manager->NiControllerManager_DeactivateAll(0.0f);
-                sequence->FUN_008aecd0(0, 0, 1.0f, 0.0f, 0, 0);
+                sequence->NiControllerSequence_Activate(0, 0, 1.0f, 0.0f, 0, 0);
                 manager->flags |= 8;
                 sequence->limit = -3.4028234663852886e+38f;
                 Update update = { (float)(DAT_0106caf8 - 0.10000000149011612), true, false, false, false, false };
@@ -27454,8 +27487,8 @@ struct Actor {
 };
 extern Actor* DAT_0107a104;
 struct Changes { Entry* InventoryChanges_WearingObject(TESForm*, int); };
-Changes* __cdecl FUN_0047e090(Actor*);
-struct Ref { Actor* FUN_006b6c70(); };
+Changes* __cdecl InventoryChanges_GetInventoryChanges(Actor*);
+struct Ref { Actor* MagicTarget_GetTargetAsActor(); };
 struct Owner {
     int unk00; float elapsed; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20;
     Ref* ref;
@@ -27464,20 +27497,20 @@ struct Owner {
     int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c;
     float delay;
     unsigned char started; unsigned char unkA5; unsigned char unkA6; unsigned char unkA7; unsigned char pending;
-    void FUN_006a5010();
+    void BoundItemEffect_DoSummon();
     void FUN_006a2e00(int);
-    void FUN_006a5510(float);
+    void BoundItemEffect_Update(float);
 };
 // pdb: BoundItemEffect::Update | BoundItemEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Owner::FUN_006a5510(float) {
+void Owner::BoundItemEffect_Update(float) {
     if (!started) {
         if (elapsed >= delay) {
-            FUN_006a5010();
+            BoundItemEffect_DoSummon();
             started = 1;
         }
     } else {
-        Actor* actor = ref ? ref->FUN_006b6c70() : 0;
+        Actor* actor = ref ? ref->MagicTarget_GetTargetAsActor() : 0;
         TESForm* source = item;
         TESObjectWEAP* weapon = dynamic_cast<TESObjectWEAP*>(source);
         if (actor && actor->GetProcess() && weapon) {
@@ -27498,7 +27531,7 @@ void Owner::FUN_006a5510(float) {
             source = item;
             TESObjectARMO* armor = dynamic_cast<TESObjectARMO*>(source);
             if (armor) {
-                Changes* changes = FUN_0047e090(actor);
+                Changes* changes = InventoryChanges_GetInventoryChanges(actor);
                 Entry* entry = changes->InventoryChanges_WearingObject(armor, 1);
                 if (entry) {
                     pending = 0;
@@ -27511,12 +27544,13 @@ void Owner::FUN_006a5510(float) {
 }
 
 // @f3 0x006a2040
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a2040 {
 extern char DAT_01079d20;
 extern char DAT_00e09d38[];
 extern char DAT_00db5d40[];
 extern void __cdecl FUN_00c24b70(const char* fmt, ...);
-extern void __cdecl FUN_006a1110(void* item, void* arg);
+extern void __cdecl ActiveEffect_SaveActiveEffect(void* item, void* arg);
 class Form {
 public:
     virtual void v000();virtual void v004();virtual void v008();virtual void v00c();virtual void v010();virtual void v014();virtual void v018();virtual void v01c();virtual void v020();virtual void v024();virtual void v028();virtual void v02c();virtual void v030();virtual void v034();virtual void v038();virtual void v03c();virtual void v040();virtual void v044();virtual void v048();virtual void v04c();virtual void v050();virtual void v054();virtual void v058();virtual void v05c();virtual void v060();virtual void v064();virtual void v068();virtual void v06c();virtual void v070();virtual void v074();virtual void v078();virtual void v07c();virtual void v080();virtual void v084();virtual void v088();virtual void v08c();virtual void v090();virtual void v094();virtual void v098();virtual void v09c();virtual void v0a0();virtual void v0a4();virtual void v0a8();virtual void v0ac();virtual void v0b0();virtual void v0b4();virtual void v0b8();virtual void v0bc();virtual void v0c0();virtual void v0c4();virtual void v0c8();virtual void v0cc();virtual void v0d0();virtual void v0d4();virtual void v0d8();virtual void v0dc();virtual void v0e0();virtual void v0e4();virtual void v0e8();virtual void v0ec();virtual void v0f0();virtual void v0f4();virtual void v0f8();virtual void v0fc();virtual void v100();virtual void v104();virtual void v108();virtual void v10c();virtual void v110();virtual void v114();virtual void v118();virtual void v11c();virtual void v120();virtual void v124();virtual void v128();virtual void v12c();
@@ -27540,7 +27574,7 @@ struct Node {
 };
 // pdb: ActiveEffect::SaveActiveEffectList | ActiveEffect.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apActiveEffectList, apActor
-void __cdecl FUN_006a2040(Node* node, void* arg) {
+void __cdecl ActiveEffect_SaveActiveEffectList(Node* node, void* arg) {
     int blockSize = 0;
     char* sizePos = 0;
     char* start = DAT_01079ca4->pos;
@@ -27556,7 +27590,7 @@ void __cdecl FUN_006a2040(Node* node, void* arg) {
     DAT_01079ca4->FUN_006db460(&count, 2);
     if (node) {
         while (!node->IsEmpty()) {
-            FUN_006a1110(node->data, arg);
+            ActiveEffect_SaveActiveEffect(node->data, arg);
             count++;
             node = node->next;
             if (!node) break;
@@ -27584,7 +27618,7 @@ struct Writer {
     int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c;
     unsigned char version;
     void FUN_006db460(void*, unsigned int);
-    void FUN_006defa0(void*, unsigned int);
+    void TESSaveLoadGame_SaveNumericID(void*, unsigned int);
 };
 extern Writer* DAT_01079ca4;
 struct Owner;
@@ -27671,13 +27705,13 @@ void Owner::ActiveEffect_SaveGame(void* arg) {
     DAT_01079ca4->FUN_006db460(&unk20, 4);
     int firstId = 0;
     if (first) firstId = first->MagicCaster_GetMagicCasterFormID();
-    DAT_01079ca4->FUN_006defa0(&firstId, 4);
+    DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&firstId, 4);
     int secondId = 0;
     if (second) secondId = second->FUN_006b6c90();
-    DAT_01079ca4->FUN_006defa0(&secondId, 4);
+    DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&secondId, 4);
     int thirdId = 0;
     if (third) thirdId = third->id;
-    DAT_01079ca4->FUN_006defa0(&thirdId, 4);
+    DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&thirdId, 4);
     if (DAT_01079ca4->version >= 0x2a) {
         unsigned char count = 0;
         unsigned char* countPosition = DAT_01079ca4->position;
@@ -27779,14 +27813,14 @@ struct Actor {
     Values unk9c;
     float TESObjectREFR_GetHealth();
 };
-struct Player : Actor { void FUN_0076df50(); };
+struct Player : Actor { void PlayerCharacter_ReportRadiationChange(); };
 extern Player* DAT_0107a104;
 struct Base14 {
     bool Bit1() const { return (unk58 >> 1) & 1; }
     bool Bit2() const { return (unk58 >> 2) & 1; }
  int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; unsigned unk58; };
 struct Base0c { int unk000; int unk004; int unk008; int unk00c; int unk010; Base14* unk14; };
-struct Holder { Actor* FUN_006b6c70(); };
+struct Holder { Actor* MagicTarget_GetTargetAsActor(); };
 struct Self {
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058();
     virtual int v5c();
@@ -27800,16 +27834,16 @@ struct Self {
     Caster* unk28;
     int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044;
     int unk48;
-    float FUN_006bc860(float value);
-    void FUN_006bce80();
+    float ValueModifierEffect_CheckAdjustNoNegativeMagnitude(float value);
+    void ValueModifierEffect_Finish();
 };
 // pdb: ValueModifierEffect::Finish | ValueModifierEffect.obj | fnv360_0721_retail, vtable, medium
-void Self::FUN_006bce80()
+void Self::ValueModifierEffect_Finish()
 {
-    Actor* a = unk24 ? unk24->FUN_006b6c70() : 0;
+    Actor* a = unk24 ? unk24->MagicTarget_GetTargetAsActor() : 0;
     if (unk0c->unk14->Bit1()) {
         if (a && unk1c > 0.0f) {
-            float m = FUN_006bc860(-unk1c) + unk1c;
+            float m = ValueModifierEffect_CheckAdjustNoNegativeMagnitude(-unk1c) + unk1c;
             if (v5c() == 0x10) {
                 if (a->TESObjectREFR_GetHealth() + m <= unk1c + 1.0f)
                     m += 1.0f;
@@ -27834,7 +27868,7 @@ void Self::FUN_006bce80()
                 p->v74c(unk1c);
         }
         if (a == DAT_0107a104)
-            DAT_0107a104->FUN_0076df50();
+            DAT_0107a104->PlayerCharacter_ReportRadiationChange();
     }
 }
 }
@@ -27861,10 +27895,10 @@ struct Task {
     int unk34;
     int unk38;
     int handle;
-    bool FUN_006b3900();
+    bool MagicProjectile_ChangeProcessLevel();
 };
 // pdb: MagicProjectile::ChangeProcessLevel | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
-bool Task::FUN_006b3900()
+bool Task::MagicProjectile_ChangeProcessLevel()
 {
     bool result = true;
     int h = handle;
@@ -27882,7 +27916,7 @@ struct Point2f80 {
     float x;
     float y;
     float z;
-    bool FUN_00914770(const Point2f80& a_rOther) const;
+    bool NiPoint3_OperatorNotEquals(const Point2f80& a_rOther) const;
 };
 
 struct Matrix2f80 {
@@ -28449,7 +28483,7 @@ struct Player2f80 : public Ref2f80 {
     int unk5a0;
     int unk5a4;
     unsigned char ucFlag5a8;
-    Node2f80* FUN_0076ff40(int a_iIndex);
+    Node2f80* PlayerCharacter_Get3D_2(int a_iIndex);
 };
 
 extern Player2f80* DAT_0107a104;
@@ -28473,20 +28507,20 @@ struct Owner2f80 {
     unsigned char unk2b;
     int unk2c;
     Node2f80* pTarget;
-    void FUN_006b1e40(Node2f80* a_pTarget);
-    void FUN_006b2f80();
+    void MagicHitEffect_UpdateParentCell(Node2f80* a_pTarget);
+    void MagicModelHitEffect_UpdatePosition();
 };
 
 // pdb: MagicModelHitEffect::UpdatePosition | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
-void Owner2f80::FUN_006b2f80() {
+void Owner2f80::MagicModelHitEffect_UpdatePosition() {
     Node2f80* pNode;
     if (pRef == DAT_0107a104) {
         ucFlag29 = DAT_0107a104->ucFlag5a8;
-        pNode = DAT_0107a104->FUN_0076ff40(0);
+        pNode = DAT_0107a104->PlayerCharacter_Get3D_2(0);
     } else {
         pNode = pRef->Get3D();
     }
-    FUN_006b1e40(pTarget);
+    MagicHitEffect_UpdateParentCell(pTarget);
     if (!pNode)
         return;
 
@@ -28502,7 +28536,7 @@ void Owner2f80::FUN_006b2f80() {
                     Node2f80* pGrandChild = pSecond->ppChildren[0];
                     if (pGrandChild) {
                         Node2f80* pThird = pGrandChild->GetAsNode();
-                        if (pThird && pThird->kTranslate.FUN_00914770(DAT_0108ec68))
+                        if (pThird && pThird->kTranslate.NiPoint3_OperatorNotEquals(DAT_0108ec68))
                             bLower = false;
                     }
                 }
@@ -28543,7 +28577,7 @@ struct Color {
         b = (float)(b / 255.0);
     }
 };
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f627f8;
 extern Setting DAT_00f62450;
 extern Setting DAT_00f627ec;
@@ -28587,17 +28621,17 @@ struct Actor {
     virtual void v1d4();
     virtual void v1d8();
     virtual Vec3* v1dc(Vec3* out);
-    int FUN_004e7f90();
-    float FUN_004e6d80();
-    float FUN_006f5de0();
+    int TESObjectREFR_GetSpellEffectLight();
+    float TESObjectREFR_GetScale();
+    float Actor_GetHeight();
     void FUN_004edca0(Light* l);
 };
 struct Player : Actor {
-    Scene* FUN_0076ff40(int index);
+    Scene* PlayerCharacter_Get3D_2(int index);
 };
 extern Player* DAT_0107a104;
-struct Holder { Actor* FUN_006b6c70(); };
-struct Manager { void FUN_00ae3160(Light* l, int flag); };
+struct Holder { Actor* MagicTarget_GetTargetAsActor(); };
+struct Manager { void ShadowSceneNode_AddLight(Light* l, int flag); };
 extern Manager* DAT_0116efb8;
 struct Record {
     int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0;
@@ -28621,8 +28655,8 @@ struct Self {
 // pdb: LightEffect::AttachLight | LightEffect.obj | fnv360_0822_retail, udata, high
 void Self::LightEffect_AttachLight()
 {
-    Actor* a = unk24 ? unk24->FUN_006b6c70() : 0;
-    if (!unk48 && a && !a->FUN_004e7f90() && DAT_01078408 <= FUN_00f627cc) {
+    Actor* a = unk24 ? unk24->MagicTarget_GetTargetAsActor() : 0;
+    if (!unk48 && a && !a->TESObjectREFR_GetSpellEffectLight() && DAT_01078408 <= FUN_00f627cc) {
         Base14* b1 = unk0c->unk14;
         Record* data = b1->unk70;
         if (data) {
@@ -28638,20 +28672,20 @@ void Self::LightEffect_AttachLight()
             }
             {
                 float t = unk1c;
-                float val = (float)((double)(t + *DAT_00f627f8.FUN_00401eb0()) * *DAT_00f62450.FUN_00401eb0());
+                float val = (float)((double)(t + *DAT_00f627f8.Setting_GetFloat()) * *DAT_00f62450.Setting_GetFloat());
                 unk48->FUN_004b02f0(Vec3(val, 0.0f, 0.0f));
             }
             unk48->SetDimmer(data->unkb4);
             if (DAT_0116efb8)
-                DAT_0116efb8->FUN_00ae3160(unk48, 1);
+                DAT_0116efb8->ShadowSceneNode_AddLight(unk48, 1);
             {
-                float x = (float)((double)a->FUN_004e6d80() * *DAT_00f627ec.FUN_00401eb0());
+                float x = (float)((double)a->TESObjectREFR_GetScale() * *DAT_00f627ec.Setting_GetFloat());
                 Vec3 tmp;
-                float y = (float)(((double)a->v1dc(&tmp)->y + *DAT_00f627d4.FUN_00401eb0()) * a->FUN_004e6d80());
-                float z = (float)((double)a->FUN_004e6d80() * *DAT_00f627e0.FUN_00401eb0() + a->FUN_006f5de0());
+                float y = (float)(((double)a->v1dc(&tmp)->y + *DAT_00f627d4.Setting_GetFloat()) * a->TESObjectREFR_GetScale());
+                float z = (float)((double)a->TESObjectREFR_GetScale() * *DAT_00f627e0.Setting_GetFloat() + a->Actor_GetHeight());
                 unk48->FUN_0047b180(x, y, z);
             }
-            ScenePtr scene(a == (Actor*)DAT_0107a104 ? DAT_0107a104->FUN_0076ff40(0) : a->v1d0());
+            ScenePtr scene(a == (Actor*)DAT_0107a104 ? DAT_0107a104->PlayerCharacter_Get3D_2(0) : a->v1d0());
             scene->vdc(unk48, 1);
             a->FUN_004edca0(unk48);
             DAT_01078408 += 1;
@@ -28700,14 +28734,14 @@ namespace Own6b4730 {
 
     extern Version* DAT_01079ca4;
 
-    struct HitEffect { unsigned short FUN_006b1a80(int first, int second); unsigned FUN_006b4730(int first, int second); };
+    struct HitEffect { unsigned short MagicHitEffect_GetSaveSize(int first, int second); unsigned MagicShaderHitEffect_GetSaveSize(int first, int second); };
 }
 
 // pdb: MagicShaderHitEffect::GetSaveSize | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget
-unsigned Own6b4730::HitEffect::FUN_006b4730(int first, int second)
+unsigned Own6b4730::HitEffect::MagicShaderHitEffect_GetSaveSize(int first, int second)
 {
-    unsigned short value = FUN_006b1a80(first, second);
+    unsigned short value = MagicHitEffect_GetSaveSize(first, second);
     value = (unsigned short)(value + 4);
 
     unsigned result = (unsigned short)value;
@@ -28752,12 +28786,13 @@ FUN_006b8d10::FUN_006b8d10(void* owner) : ExtraData(0x33), FUN_006b75c0() {
 }   // namespace f3m_006b8d10
 
 // @f3 0x006a1e60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a1e60 {
 // Identity-only RTTI fragments; actual ancestry independently verified.
 class TESObject: public TESForm {};
 class TESBoundObject: public TESObject {};
 namespace N6A1E60 {
-void* FUN_006ad8b0(void*);void* MagicTarget_GetMagicTargetByNumericID(void*);TESForm* TESForm_GetFormByNumericID(void*);
+void* MagicCaster_GetMagicCasterByNumericID(void*);void* MagicTarget_GetMagicTargetByNumericID(void*);TESForm* TESForm_GetFormByNumericID(void*);
 struct Manager {
  int unknown00;
  int unknown04;
@@ -28863,12 +28898,12 @@ struct Owner{
  int unknown20;
  void* effect;void* caster;int unknown2c,unknown30,unknown34,unknown38;TESBoundObject* item;Node* callbacks;
  __forceinline void RestoreEffect(){if(effect)effect=MagicTarget_GetMagicTargetByNumericID(effect);}
- void FUN_006a1e60(void*);
+ void ActiveEffect_InitLoadGame(void*);
 };}
 // pdb: ActiveEffect::InitLoadGame | ActiveEffect.obj | fnv360_0721_retail, vtable, low, conflict (skyrim: ActiveEffect::FinishLoadGame)
 // pdb params: apActor
-void N6A1E60::Owner::FUN_006a1e60(void* arg){
- if(caster)caster=FUN_006ad8b0(caster);
+void N6A1E60::Owner::ActiveEffect_InitLoadGame(void* arg){
+ if(caster)caster=MagicCaster_GetMagicCasterByNumericID(caster);
  void* previous=effect;
  RestoreEffect();
  TESBoundObject* saved=item;
@@ -28884,10 +28919,11 @@ void N6A1E60::Owner::FUN_006a1e60(void* arg){
 }   // namespace f3m_006a1e60
 
 // @f3 0x006a27e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace worker06_2008 {
 struct Effect;
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct HitList {void FUN_006c8220(); ~HitList(){FUN_006c8220();} static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);} };
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct HitList {void FUN_006c8220(); ~HitList(){FUN_006c8220();} static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);} };
 struct Setting { unsigned int unk00;
 unsigned int unk04;
 unsigned int unk08;
@@ -28960,7 +28996,7 @@ unsigned int unk90;
 unsigned int unk94;
 unsigned int unk98;
 unsigned int unk9c;unsigned char food; bool IsFood(){return (food&2)!=0;} };
-struct Potion:ItemBase,MagicItem {bool FUN_0047cb20();};
+struct Potion:ItemBase,MagicItem {bool AlchemyItem_IsFood();};
 struct MagicTarget {virtual void Slot00();
 virtual void* Reference();
 virtual void Slot08();
@@ -29141,10 +29177,10 @@ unsigned int unk88;};
 struct Actor:ActorBase,MagicTarget{};
 struct Sound {unsigned id; unsigned flags; unsigned time; bool BSSoundHandle_IsValid(); void BSSoundHandle_Stop();};
 extern void* DAT_0107a104;
-extern "C" bool FUN_00619160();
+extern "C" bool Interface_IsInMenuMode();
 extern "C" int FUN_00887da0(Setting*);
-extern "C" bool FUN_00724400();
-extern "C" HitList* FUN_006b1c50(Effect*);
+extern "C" bool AILinearTaskThreadManager_ShouldQueue3DTask();
+extern "C" HitList* MagicHitEffect_InstantiateHitEffects(Effect*);
 struct Queue {void FUN_006f27a0(Effect*);};extern Queue* DAT_0107a79c;
 struct Effect {virtual void Slot00();
 virtual void Slot04();
@@ -29169,21 +29205,21 @@ virtual void Slot4c();
 virtual void Start();
 virtual void Finish();float age; MagicItem* spell; EffectItem* effect;
 bool active,started,finished,done; unsigned unk14; unsigned flags; float magnitude; float duration; MagicTarget* target; void* caster; int type; Sound sound; void* source; HitList* hits; void* unk44;
-void FUN_006a1630(float,bool); void FUN_006a17d0();
+void ActiveEffect_EvaluateConditions(float,bool); void ActiveEffect_StartSound();
 bool Has(unsigned f){return (flags&f)!=0;} void Add(unsigned f){flags|=f;} void Clear(unsigned f){flags&=~f;}
 Setting* GetSetting(){return effect->setting;}
 float Age(){return age;} float Duration(){return duration;}
-void FUN_006a27e0(float elapsed);
+void ActiveEffect_UpdateEffect(float elapsed);
 };
 // pdb: ActiveEffect::UpdateEffect | ActiveEffect.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afSecondsElapsed
-void Effect::FUN_006a27e0(float elapsed){
- if(Has(0x80)||unk44) FUN_006a1630(elapsed,false);
+void Effect::ActiveEffect_UpdateEffect(float elapsed){
+ if(Has(0x80)||unk44) ActiveEffect_EvaluateConditions(elapsed,false);
  if(elapsed>0.0&&!done){
   MagicItem* item=spell; MagicTarget* tar=target; void* ref=tar->Reference();
   bool permanent=type==1||type==4||type==10;
   if(!started&&!finished&&active){
-   if(ref==DAT_0107a104&&FUN_00619160())Add(0x20);else FUN_006a17d0();
+   if(ref==DAT_0107a104&&Interface_IsInMenuMode())Add(0x20);else ActiveEffect_StartSound();
    Start();
    if(!done&&!finished){
     if(!Has(1)&&!GetSetting()->Has(0x8000000)){
@@ -29191,12 +29227,12 @@ void Effect::FUN_006a27e0(float elapsed){
       if(type==4)Add(4);
       Ingredient* ingredient=item->Type()==8?static_cast<Ingredient*>(item):0;
       Potion* potion=item->Type()==7?static_cast<Potion*>(item):0;
-      bool food=ingredient?ingredient->IsFood():(potion?potion->FUN_0047cb20():false);
+      bool food=ingredient?ingredient->IsFood():(potion?potion->AlchemyItem_IsFood():false);
       if(!food){
-       if(ref==DAT_0107a104&&FUN_00619160())Add(0x40);
+       if(ref==DAT_0107a104&&Interface_IsInMenuMode())Add(0x40);
        else{
         if(hits){hits->FUN_006c8220();delete hits;hits=0;}
-        if(FUN_00724400())DAT_0107a79c->FUN_006f27a0(this);else hits=FUN_006b1c50(this);
+        if(AILinearTaskThreadManager_ShouldQueue3DTask())DAT_0107a79c->FUN_006f27a0(this);else hits=MagicHitEffect_InstantiateHitEffects(this);
        }
       }
      }
@@ -29211,12 +29247,12 @@ void Effect::FUN_006a27e0(float elapsed){
    }else age+=elapsed;
    if(active){
     bool deferredHit=Has(0x40);bool deferredSound=Has(0x20);
-    if((deferredHit||deferredSound)&&ref==DAT_0107a104&&!FUN_00619160()){
+    if((deferredHit||deferredSound)&&ref==DAT_0107a104&&!Interface_IsInMenuMode()){
      if(deferredHit){
       if(hits){hits->FUN_006c8220();delete hits;hits=0;}
-      hits=FUN_006b1c50(this);Clear(0x40);
+      hits=MagicHitEffect_InstantiateHitEffects(this);Clear(0x40);
      }
-     if(deferredSound){FUN_006a17d0();Clear(0x20);}
+     if(deferredSound){ActiveEffect_StartSound();Clear(0x20);}
     }
     Update(updateTime);
    }
@@ -29898,7 +29934,7 @@ struct Second_006a6120 {
 };
 // pdb: CommandEffect::InitCommandedActor | CommandEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTarget, apCaster
-void __cdecl FUN_006a6120(void* firstRaw, void* secondRaw) {
+void __cdecl CommandEffect_InitCommandedActor(void* firstRaw, void* secondRaw) {
     First_006a6120* firstObject = (First_006a6120*)firstRaw;
     Second_006a6120* secondObject = (Second_006a6120*)secondRaw;
     float value = DAT_00dc0bc8;
@@ -29914,7 +29950,7 @@ void __cdecl FUN_006a6120(void* firstRaw, void* secondRaw) {
 
 // @f3 0x006a5b40
 namespace f3m_006a5b40 {
-namespace Blend275{extern double DAT_00db38b0,DAT_00db38a8;extern unsigned char DAT_0116ef70;extern int DAT_0116efb0;float __cdecl FUN_00407b70();float __cdecl FUN_00407b60();inline double Normalize275(float value,float low,float high){return (value-low)/(high-low);}inline float Blend275(float low,float high,double value){return low+(high-low)*value;}struct Metric275{virtual void v0();virtual void v4();virtual void v8();virtual float Get(unsigned int);};struct Actor275{
+namespace Blend275{extern double DAT_00db38b0,DAT_00db38a8;extern unsigned char DAT_0116ef70;extern int DAT_0116efb0;float __cdecl MagicSystem_GetChameleonMaxRefraction();float __cdecl FUN_00407b60();inline double Normalize275(float value,float low,float high){return (value-low)/(high-low);}inline float Blend275(float low,float high,double value){return low+(high-low)*value;}struct Metric275{virtual void v0();virtual void v4();virtual void v8();virtual float Get(unsigned int);};struct Actor275{
 
 virtual void v0();
 
@@ -30552,11 +30588,11 @@ unsigned int unk40;
 
 unsigned int unk44;
 
-unsigned int mode;void FUN_006bd1e0(Actor275*);void FUN_006a5b40(Actor275*);};
+unsigned int mode;void ValueModifierEffect_FinishInitLoadGame(Actor275*);void ChameleonEffect_FinishInitLoadGame(Actor275*);};
 
 // pdb: ChameleonEffect::FinishInitLoadGame | ChameleonEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner275::FUN_006a5b40(Actor275*actor){FUN_006bd1e0(actor);if(DAT_0116ef70 && DAT_0116efb0>=2){actor->Prepare(1.0f);float value=(float)(actor->metric.Get(mode)/100.0);value=value<DAT_00db38b0?0.0:value;value=value>DAT_00db38a8?1.0:value;float*p=&value;*p=value;float low=FUN_00407b70();float high=FUN_00407b60();actor->Set(1,Blend275(low,high,Normalize275(1.0f-value,0.0f,1.0f)));}else actor->Actor_UpdateAlpha();}
+void Owner275::ChameleonEffect_FinishInitLoadGame(Actor275*actor){ValueModifierEffect_FinishInitLoadGame(actor);if(DAT_0116ef70 && DAT_0116efb0>=2){actor->Prepare(1.0f);float value=(float)(actor->metric.Get(mode)/100.0);value=value<DAT_00db38b0?0.0:value;value=value>DAT_00db38a8?1.0:value;float*p=&value;*p=value;float low=MagicSystem_GetChameleonMaxRefraction();float high=FUN_00407b60();actor->Set(1,Blend275(low,high,Normalize275(1.0f-value,0.0f,1.0f)));}else actor->Actor_UpdateAlpha();}
 
 }
 
@@ -30575,7 +30611,7 @@ int unk0C;
 int unk10;
 int unk14;
 MagicItem magic; };
-struct Effects { void* FUN_00403640(); };
+struct Effects { void* EffectItemList_GetUsageMonitorEffect(); };
 struct Item {
 int unk00;
 int unk04;
@@ -30624,7 +30660,7 @@ int unkB8;
 int unkBC;
 Spell* addiction; float chance; float GetChance() const {return chance;} };
 struct Target { virtual void v0(); virtual void v4(); virtual void v8(); virtual bool IsActor();
-float MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem*); bool MagicTarget_IsAddicted(MagicItem*,bool); void FUN_006b7070(void*,MagicItem*,void*); void FUN_006b74d0(MagicItem*,MagicItem*); void FUN_006b7520(); bool FUN_006b77c0(Item*); };
+float MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem*); bool MagicTarget_IsAddicted(MagicItem*,bool); void MagicTarget_Dispel_2(void*,MagicItem*,void*); void FUN_006b74d0(MagicItem*,MagicItem*); void MagicTarget_EvaluateSpellConditions(); bool MagicTarget_CheckAddiction(Item*); };
 struct Primary {
 virtual void v000();
 virtual void v004();
@@ -30876,40 +30912,40 @@ int unk7C;
 };
 struct Caster {virtual void v0(); virtual void Cast(Spell*,bool); int unk04; int unk08; };
 struct ActorView : Primary, Caster, Target {};
-struct Setting { float* FUN_00401eb0(); }; extern Setting DAT_00f62bdc;
-struct Random { unsigned FUN_0086c4b0(int); }; Random* FUN_0044a2d0();
-void __cdecl FUN_00543420(int,ActorView*,float*); void __cdecl FUN_0048c3a0(int,int); void* __cdecl TESForm_GetFormByNumericID(unsigned);
-extern char DAT_00f49898, DAT_00f46078; void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-int __cdecl FUN_00403230(char*,unsigned,const char*,...); void __cdecl FUN_0061b850(const char*,int,void*,const char*,float); void __cdecl ImageSpaceModifierInstanceForm_Trigger(void*,float,void*);
+struct Setting { float* Setting_GetFloat(); }; extern Setting DAT_00f62bdc;
+struct Random { unsigned BSRandom_UnsignedInt(int); }; Random* FUN_0044a2d0();
+void __cdecl BGSEntryPoint_HandleEntryPoint(int,ActorView*,float*); void __cdecl FUN_0048c3a0(int,int); void* __cdecl TESForm_GetFormByNumericID(unsigned);
+extern char DAT_00f49898, DAT_00f46078; void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+int __cdecl FUN_00403230(char*,unsigned,const char*,...); void __cdecl Interface_ShowMessage(const char*,int,void*,const char*,float); void __cdecl ImageSpaceModifierInstanceForm_Trigger(void*,float,void*);
 // pdb: MagicTarget::CheckAddiction | MagicTarget.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apSpell
-bool Target::FUN_006b77c0(Item* item) {
+bool Target::MagicTarget_CheckAddiction(Item* item) {
  float chance=item?item->GetChance():0.0f;
  if(!item||!item->addiction||chance==0.0) return false;
  ActorView* actor=IsActor() ? static_cast<ActorView*>(this):0;
  if(!actor) return false;
- void* effect=item->effects.FUN_00403640();
+ void* effect=item->effects.EffectItemList_GetUsageMonitorEffect();
  if(effect) {
  float resistance=MagicTarget_GetUsageMonitorEffectMagnitude(&item->magic);
- if(resistance<=*DAT_00f62bdc.FUN_00401eb0()) return false;
- else chance=(resistance-*DAT_00f62bdc.FUN_00401eb0())/100.0;
+ if(resistance<=*DAT_00f62bdc.Setting_GetFloat()) return false;
+ else chance=(resistance-*DAT_00f62bdc.Setting_GetFloat())/100.0;
  }
- FUN_00543420(0x17,actor,&chance);
+ BGSEntryPoint_HandleEntryPoint(0x17,actor,&chance);
  Random* rng=FUN_0044a2d0();
- int roll=rng->FUN_0086c4b0(-1)%100;
- if(chance*100.0<=roll) { FUN_006b7520(); return false; }
+ int roll=rng->BSRandom_UnsignedInt(-1)%100;
+ if(chance*100.0<=roll) { MagicTarget_EvaluateSpellConditions(); return false; }
  bool show=actor->IsPlayer()&&!actor->MagicTarget_IsAddicted(&item->magic,true);
- if(effect) FUN_006b7070(effect,&item->magic,0);
+ if(effect) MagicTarget_Dispel_2(effect,&item->magic,0);
  actor->Cast(item->addiction,false);
  MagicItem* addiction=item->addiction?&item->addiction->magic:0;
  MagicItem* magic=&item->magic;
  FUN_006b74d0(magic,addiction);
  if(show) {
  FUN_0048c3a0(10,1);
- void* mod=FUN_00c0050a(TESForm_GetFormByNumericID(0x19482),0,&DAT_00f46078,&DAT_00f49898,0);
+ void* mod=__RTDynamicCast_2(TESForm_GetFormByNumericID(0x19482),0,&DAT_00f46078,&DAT_00f49898,0);
  char buffer[260];
  FUN_00403230(buffer,sizeof(buffer),DAT_00f653c4,magic->name?magic->name:DAT_00db3438);
- FUN_0061b850(buffer,1,0,DAT_00e0bd68,2.0f);
+ Interface_ShowMessage(buffer,1,0,DAT_00e0bd68,2.0f);
  ImageSpaceModifierInstanceForm_Trigger(mod,1.0f,0); return true;
  }
  return false;
@@ -30965,11 +31001,11 @@ struct FUN_006b0560_Object {
     int unkA8;
     int unkAC;
 
-    unsigned int FUN_006b0560();
+    unsigned int MagicFogProjectile_IsActive();
 };
 
 // pdb: MagicFogProjectile::IsActive | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
-unsigned int FUN_006b0560_Object::FUN_006b0560()
+unsigned int FUN_006b0560_Object::MagicFogProjectile_IsActive()
 {
     unsigned int result = 1;
 
@@ -30993,7 +31029,7 @@ namespace f3m_006adc20 {
 namespace W06_2098 {
 struct Vec { float x,y,z; };
 struct Target;struct Ref;struct Item;struct ActorTarget;
-struct Target { ActorTarget* FUN_006b6c70(); };
+struct Target { ActorTarget* MagicTarget_GetTargetAsActor(); };
 struct ActorTarget {
     virtual void slot0();
     virtual void slot1();
@@ -31280,7 +31316,7 @@ struct ActorTarget {
     virtual void slot282();
     virtual void slot283();
     virtual void notify(int,int,float);
- bool FUN_006f7ba0();
+ bool Actor_GetGhost();
 };
 struct Ref {
     virtual void slot0();
@@ -31400,7 +31436,7 @@ struct Ref {
     virtual void slot114();
     virtual void slot115();
     virtual int eligible();
-float FUN_004e7e00(Vec*);
+float TESObjectREFR_GetDistanceFromPoint(Vec*);
 };
 struct Filter {
     virtual void slot0();
@@ -31611,9 +31647,9 @@ struct Magic {
     virtual void slot4();
     virtual void slot5();
     virtual int kind();
-int unk04,unk08; struct Effects { int FUN_004037f0(); } effects;
+int unk04,unk08; struct Effects { int EffectItemList_GetAssociatedSkill(); } effects;
 };
-struct Area { int FUN_00402310(); };
+struct Area { int EffectItem_GetArea(); };
 struct Item {int unk00,unk04,unk08; Area* areaValue; Area* area(){return areaValue;} };
 struct Node { Ref* value;Node* link; Ref** data(){return &value;} Node* next(){return link;} };
 struct Caster {
@@ -31641,7 +31677,7 @@ void Caster::FUN_006adc20(Magic* magic, Item* item, int enabled, Vec pos, Target
 {
     if (!enabled)
         return;
-    int radius5 = item->area()->FUN_00402310();
+    int radius5 = item->area()->EffectItem_GetArea();
     if (radius5 > 0)
     {
         radius5 *= (int)(DAT_00f62454 * scale);
@@ -31655,13 +31691,13 @@ void Caster::FUN_006adc20(Magic* magic, Item* item, int enabled, Vec pos, Target
             {
                 Target* target = ref5->target();
                 bool isSource = false;
-                ActorTarget* actorA = target ? target->FUN_006b6c70() : 0;
+                ActorTarget* actorA = target ? target->MagicTarget_GetTargetAsActor() : 0;
                 if (source7)
                     isSource = actorA == source7;
                 if (target && !isSource && target != exclude && ref5->eligible())
                 {
-                    float distance4 = ref5->FUN_004e7e00(&pos);
-                    if (distance4 <= radius5 && (!actorA || !actorA->FUN_006f7ba0()))
+                    float distance4 = ref5->TESObjectREFR_GetDistanceFromPoint(&pos);
+                    if (distance4 <= radius5 && (!actorA || !actorA->Actor_GetGhost()))
                     {
                         if (!filter || filter->accepts(target, item))
                         {
@@ -31673,7 +31709,7 @@ void Caster::FUN_006adc20(Magic* magic, Item* item, int enabled, Vec pos, Target
                                 {
                                     notified5 = true;
                                     *done = true;
-                                    source7->notify(magic->effects.FUN_004037f0(), 1, 0.0f);
+                                    source7->notify(magic->effects.EffectItemList_GetAssociatedSkill(), 1, 0.0f);
                                 }
                             }
                         }
@@ -31714,7 +31750,7 @@ public:
 class OpenEffect : public ActiveEffect
 {
 public:
-    void FUN_006b8e40();
+    void OpenEffect_Start();
 };
 
 struct Ref6b8e;
@@ -31737,14 +31773,14 @@ public:
 struct Ref6b8e
 {
     int TESObjectREFR_GetLock();
-    int FUN_004e7630();
+    int TESObjectREFR_GetLockLevel();
     void TESObjectREFR_UnLock();
 };
 
 int REFR_LOCK_NumericValueToEnum(int value);
 
 // pdb: OpenEffect::Start | OpenEffect.obj | fnv360_0721_retail, vtable, medium
-void OpenEffect::FUN_006b8e40()
+void OpenEffect::OpenEffect_Start()
 {
     MagicTarget* pTarget = target;
     NonActorMagicTarget* pNonActor = dynamic_cast<NonActorMagicTarget*>(pTarget);
@@ -31755,7 +31791,7 @@ void OpenEffect::FUN_006b8e40()
     int count = pNonActor->target.GetParentRef()->TESObjectREFR_GetLock();
     float fMagnitude = magnitude;
     int level = REFR_LOCK_NumericValueToEnum((int)fMagnitude);
-    int required = REFR_LOCK_NumericValueToEnum(pNonActor->target.GetParentRef()->FUN_004e7630());
+    int required = REFR_LOCK_NumericValueToEnum(pNonActor->target.GetParentRef()->TESObjectREFR_GetLockLevel());
     if (count && level >= required)
         pNonActor->target.GetParentRef()->TESObjectREFR_UnLock();
 }
@@ -31782,7 +31818,7 @@ struct Item6b74d0 {
     int unk3c;
     int unk40;
     int unk44;
-    void FUN_006a1630(float value, bool flag);
+    void ActiveEffect_EvaluateConditions(float value, bool flag);
 };
 
 struct Node6b74d0 {
@@ -31807,7 +31843,7 @@ void Owner6b74d0::FUN_006b74d0(int value, int key) {
         node = node->next;
         if (item && item->unk08 == key) {
             item->unk44 = value;
-            item->FUN_006a1630(0.0f, true);
+            item->ActiveEffect_EvaluateConditions(0.0f, true);
         }
     }
 }
@@ -31818,7 +31854,7 @@ namespace Save541
 {
 extern bool DAT_01079d20;
 extern const char DAT_00e09fa0[], DAT_00db5d40[];
-struct Item { void FUN_0047dd50(); };
+struct Item { void ItemChange_SaveGame(); };
 struct Form { void** table; };
 Form* __cdecl TESForm_GetFormByNumericID(unsigned int);
 void __cdecl FUN_00c24b70(const char*, int, unsigned int, const char*, unsigned int, int, const char*);
@@ -31851,14 +31887,14 @@ struct Owner
     unsigned char state;
     char pada5[3];
     unsigned char flag;
-    void FUN_006a2fb0(void*);
-    void FUN_006a3a80(void*);
+    void AssociatedItemEffect_SaveGame(void*);
+    void BoundItemEffect_SaveGame(void*);
 };
 // pdb: BoundItemEffect::SaveGame | BoundItemEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Owner::FUN_006a3a80(void* argument)
+void Owner::BoundItemEffect_SaveGame(void* argument)
 {
-    FUN_006a2fb0(argument);
+    AssociatedItemEffect_SaveGame(argument);
     Stream* stream = DAT_01079ca4;
     unsigned int tag;
     unsigned int zero = 0;
@@ -31880,7 +31916,7 @@ void Owner::FUN_006a3a80(void* argument)
         present = true;
     DAT_01079ca4->FUN_006db460(const_cast<const bool*>(&present), 1);
     if (*const_cast<const bool*>(&present))
-        item->FUN_0047dd50();
+        item->ItemChange_SaveGame();
     Item** current = items;
     int remaining = 20;
     do
@@ -31890,7 +31926,7 @@ void Owner::FUN_006a3a80(void* argument)
             present = true;
         DAT_01079ca4->FUN_006db460(const_cast<const bool*>(&present), 1);
         if (*const_cast<const bool*>(&present))
-            (*current)->FUN_0047dd50();
+            (*current)->ItemChange_SaveGame();
         ++current;
     } while (--remaining);
     stream = DAT_01079ca4;
@@ -31946,7 +31982,7 @@ public:
     int unk04;
     FUN_006b7a20_Node unk08;
 
-    void FUN_006b76e0(int value0, int value1, int value2);
+    void MagicTarget_Dispel_5(int value0, int value1, int value2);
     void FUN_006b7a20();
 };
 
@@ -31959,8 +31995,8 @@ void FUN_006b7a20_Owner::FUN_006b7a20() {
         int* data = reinterpret_cast<int*>(node->unk00);
 
         if (data != 0) {
-            FUN_006b76e0(data[0], data[1], data[2]);
-            DAT_01090a78.FUN_0086ba60(data);
+            MagicTarget_Dispel_5(data[0], data[1], data[2]);
+            DAT_01090a78.MemoryManager_Deallocate(data);
         }
 
         node = reinterpret_cast<FUN_006b7a20_Node*>(node->unk04);
@@ -32002,7 +32038,7 @@ struct FNV_006b0900_Helper {
 };
 
 struct FNV_006b0900_Owner {
-    void FUN_006b21b0();
+    void MagicLight_Destructor();
 };
 
 class FUN_006b0900_Class {
@@ -32060,7 +32096,7 @@ public:
 
     void MagicFogProjectile_ClearTargetList();
     void FUN_006b3fa0();
-    void FUN_006b0900();
+    void MagicFogProjectile_Destructor();
 };
 
 struct FUN_006b0900_Guard {
@@ -32069,7 +32105,7 @@ struct FUN_006b0900_Guard {
 };
 
 // pdb: MagicFogProjectile::~MagicFogProjectile | MagicFogProjectile.obj | fnv360_0822_retail, call_seq, medium
-void FUN_006b0900_Class::FUN_006b0900()
+void FUN_006b0900_Class::MagicFogProjectile_Destructor()
 {
     FUN_006b0900_Guard guard;
     guard.self = this;
@@ -32095,8 +32131,8 @@ void FUN_006b0900_Class::FUN_006b0900()
 
     FNV_006b0900_Owner* owner = unkC4;
     if (owner) {
-        owner->FUN_006b21b0();
-        DAT_01090a78.FUN_0086ba60(owner);
+        owner->MagicLight_Destructor();
+        DAT_01090a78.MemoryManager_Deallocate(owner);
     }
 
     unkC4 = 0;
@@ -32555,7 +32591,7 @@ virtual void v5f8();
 virtual void v5fc();
 virtual void v600();
 virtual void v604();
-virtual int State();void FUN_0072fd20(W06_2134::Actor*,int);
+virtual int State();void HighProcess_FadeIn(W06_2134::Actor*,int);
 };
 namespace W06_2134 {
 struct AV {virtual void v0();virtual void v4();virtual int Get(int);};
@@ -32824,7 +32860,7 @@ unsigned unk094;
 unsigned unk098;
 AV av; BaseProcess* GetCurrentProcess(){return process;} void Actor_UpdateAlpha();
 };
-struct Target {Actor* FUN_006b6c70();};
+struct Target {Actor* MagicTarget_GetTargetAsActor();};
 struct Name {
 virtual void v000();
 virtual void v004();
@@ -32915,7 +32951,7 @@ unsigned unk038;
 static void* operator new(unsigned n){return FUN_0089eb90(n);}
 FUN_006b29b0(Actor*,int);
 };
-struct Lists {void FUN_00793f90(FUN_006b29b0*);};
+struct Lists {void ProcessLists_AddTempEffect(FUN_006b29b0*);};
 extern Lists DAT_0107c0a0;extern Actor* DAT_0107a104;
 extern bool DAT_0116ef70;extern int DAT_0116efb0;
 bool Runtime(){return DAT_0116ef70 && DAT_0116efb0>=2;}
@@ -32936,19 +32972,19 @@ unsigned unk038;
 unsigned unk03c;
 unsigned unk040;
 unsigned unk044;int avIndex;
-void FUN_006bce80();void FUN_006a81a0();
+void ValueModifierEffect_Finish();void InvisibilityEffect_Finish();
 };
 // pdb: InvisibilityEffect::Finish | InvisibilityEffect.obj | fnv360_0721_retail, vtable, medium
-void Effect::FUN_006a81a0(){
- FUN_006bce80();
- Actor* actor=target?target->FUN_006b6c70():0;
+void Effect::InvisibilityEffect_Finish(){
+ ValueModifierEffect_Finish();
+ Actor* actor=target?target->MagicTarget_GetTargetAsActor():0;
  if(actor && actor->av.Get(avIndex)==0.0f){
   if(Runtime() && actor==DAT_0107a104) actor->SetFloat(1,0.0f);
-  else {HighProcess* process=dynamic_cast<HighProcess*>(actor->GetCurrentProcess());if(process && process->State()!=4) process->FUN_0072fd20(actor,0);}
+  else {HighProcess* process=dynamic_cast<HighProcess*>(actor->GetCurrentProcess());if(process && process->State()!=4) process->HighProcess_FadeIn(actor,0);}
   actor->Actor_UpdateAlpha();
   FUN_006b29b0* effect=0;
   if(item->setting->Length()>0) effect=new FUN_006b29b0(actor,item->setting->name.Value(-1.0f));
-  if(effect && effect->Valid()) DAT_0107c0a0.FUN_00793f90(effect);
+  if(effect && effect->Valid()) DAT_0107c0a0.ProcessLists_AddTempEffect(effect);
   else delete effect;
  }
 }
@@ -32966,7 +33002,7 @@ struct Buf {
 extern Buf* DAT_01079ca4;
 struct Form { char pad[0xc]; int mc; };
 struct Node { Form* m0; int m4; Node* m8; };
-struct Set { bool FUN_00403810(int k); };
+struct Set { bool EffectItemList_GetEffectItemIndex(int k); };
 struct Holder { char pad[0xc]; Set mc; };
 struct Val { char pad[0x10]; float m10; };
 struct Self {
@@ -32983,16 +33019,16 @@ struct Self {
     char padb4[0xc];
     Node* mc0;
     Val* mc4;
-    void FUN_006b3a30(int a);
+    void MagicProjectile_SaveGame(int a);
     void FUN_00454330(const void* p, unsigned int n);
     void TESForm_SaveNumericID(const void* p, unsigned int n);
-    void FUN_006b0670(int a);
+    void MagicFogProjectile_SaveGame(int a);
 };
 // pdb: MagicFogProjectile::SaveGame | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void Self::FUN_006b0670(int a)
+void Self::MagicFogProjectile_SaveGame(int a)
 {
-    FUN_006b3a30(a);
+    MagicProjectile_SaveGame(a);
     FUN_00454330(&ma0, 4);
     FUN_00454330(&m80, 4);
     FUN_00454330(&ma4, 4);
@@ -33022,7 +33058,7 @@ void Self::FUN_006b0670(int a)
             TESForm_SaveNumericID(&id, 4);
             bool b = false;
             if (m90 && n->m4)
-                b = m90->mc.FUN_00403810(n->m4);
+                b = m90->mc.EffectItemList_GetEffectItemIndex(n->m4);
             FUN_00454330(&b, 1);
             count++;
         }
@@ -33034,10 +33070,10 @@ void Self::FUN_006b0670(int a)
 // @f3 0x006aa740
 namespace f3m_006aa740 {
 namespace task2154 {
-struct Heap{void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;
+struct Heap{void* MemoryManager_Allocate(unsigned int);};extern Heap DAT_01090a78;
 struct Vec{float x,y,z;};struct Quat{float x,y,z,w;};extern const Quat DAT_00f72f04;
-struct Entry{unsigned value; static void* operator new[](unsigned n){return DAT_01090a78.FUN_0086b930(n);}};
-struct Data{Vec pos;Quat rot;int extra;Entry* ids;Data(){ids=0;}static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}};
+struct Entry{unsigned value; static void* operator new[](unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}};
+struct Data{Vec pos;Quat rot;int extra;Entry* ids;Data(){ids=0;}static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}};
 struct Save{
 int unk00;
 int unk04;
@@ -33365,11 +33401,11 @@ int unkc0;
 int unkc4;
 int unkc8;
 int unkcc;
-void FUN_006b3ad0(int,int);void FUN_00454340(void*,int);void FUN_00454360(void*,int);void FUN_006aa740(int,int);};
+void MagicProjectile_LoadGame(int,int);void FUN_00454340(void*,int);void FUN_00454360(void*,int);void MagicBoltProjectile_LoadGame(int,int);};
 // pdb: MagicBoltProjectile::LoadGame | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void Object::FUN_006aa740(int a,int b){
- Reset();FUN_006b3ad0(a,b);DAT_01079ca4->FUN_006db490(&unka4,4);FUN_00454340(&unk80,4);
+void Object::MagicBoltProjectile_LoadGame(int a,int b){
+ Reset();MagicProjectile_LoadGame(a,b);DAT_01079ca4->FUN_006db490(&unka4,4);FUN_00454340(&unk80,4);
  Data* data=new Data;
  if(DAT_01079ca4->version>=0x30){FUN_00454340(&data->pos,12);DAT_01079ca4->FUN_006db490(&data->rot,16);FUN_00454340(&data->extra,4);}
  if(DAT_01079ca4->version<0x30){data->pos=*DAT_0107a104->Position();data->rot=DAT_00f72f04;}
@@ -33441,12 +33477,12 @@ struct GameSound
 {
     bool FUN_00bd0190(unsigned short ausValue);
     void FUN_00bd0440(unsigned char aucA, unsigned char aucB);
-    void FUN_00bd0310(float afMin, float afMax);
+    void BSSoundHandle_SetMinMax(float afMin, float afMax);
     void FUN_00bd0340(unsigned short aus0, unsigned short aus1, unsigned short aus2, unsigned short aus3,
                       unsigned short aus4);
-    void FUN_00bd0370(unsigned short ausValue);
+    void BSSoundHandle_SetReverbAttenuation(unsigned short ausValue);
     void FUN_00bd04f0(unsigned int auiValue);
-    bool FUN_00bd0240(unsigned char aucValue);
+    bool BSSoundHandle_SetFrequencyVariance(unsigned char aucValue);
 };
 
 }  // namespace N6bd420
@@ -33476,15 +33512,15 @@ unsigned int __cdecl FUN_006bd420(GameSound* apSound, void* apForm, unsigned int
         uiMax2 = 0x3c;
     if (SoundAssetTmp->GetA() || SoundAssetTmp->GetB())
         apSound->FUN_00bd0440(SoundAssetTmp->GetA(), SoundAssetTmp->GetB());
-    apSound->FUN_00bd0310((float)uiMin * 5.0, (float)uiMax2 * 100.0);
+    apSound->BSSoundHandle_SetMinMax((float)uiMin * 5.0, (float)uiMax2 * 100.0);
     apSound->FUN_00bd0340(SoundAssetTmp->GetShortAt(0), SoundAssetTmp->GetShortAt(1), SoundAssetTmp->GetShortAt(2),
                           SoundAssetTmp->GetShortAt(3), SoundAssetTmp->GetShortAt(4));
-    apSound->FUN_00bd0370(SoundAssetTmp->GetShort5A());
+    apSound->BSSoundHandle_SetReverbAttenuation(SoundAssetTmp->GetShort5A());
     apSound->FUN_00bd04f0(SoundAssetTmp->GetByte5C());
     if (SoundAssetTmp->GetData().uiFlags & 1)
     {
         uiFlags |= 0x40;
-        apSound->FUN_00bd0240(SoundAssetTmp->GetData().ucStaticAtten);
+        apSound->BSSoundHandle_SetFrequencyVariance(SoundAssetTmp->GetData().ucStaticAtten);
     }
     if (SoundAssetTmp->GetData().uiFlags & 0x800)
         uiFlags |= 0x8000000;
@@ -33653,7 +33689,7 @@ int f7c;
 int f80;
 int f84;
 int f88;
-Obj* owner; void FUN_006a9ca0(int a,int b); void init(int,int); Node* get(); unsigned int* getbits(int*); };
+Obj* owner; void MagicBallProjectile_FinishInitLoadGame(int a,int b); void init(int,int); Node* get(); unsigned int* getbits(int*); };
 struct Holder { int f00; int f04; Inner* inner; unsigned int* bits(int*); };
 struct Inner { int f00; int f04; int f08; int f0c; int f10; int f14; int f18; unsigned int bits; };
 struct Result { int f00; int f04; int f08; int f0c; Holder* holder; };
@@ -33978,7 +34014,7 @@ Target* target; void bits(int*); };
 extern Result* __cdecl lookup(int); extern int __cdecl fallback(); extern unsigned int FUN_00f79e58; extern float DAT_01078750; extern float FUN_00f62958;
 // pdb: MagicBallProjectile::FinishInitLoadGame | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiOldFlags
-void Obj::FUN_006a9ca0(int a,int b) {
+void Obj::MagicBallProjectile_FinishInitLoadGame(int a,int b) {
  init(a,b); Node* n=get(); if(n) { unsigned int hi; if(owner && owner->v02c()) { Obj* p=owner->v02c(); Obj* q=p->v100()?p:0; if(q) hi=q->getbits(&b)[0]>>16; else { Result* r=lookup(p->v1d0()); if(r && r->holder) hi=r->holder->bits(&b)[0]>>16; else hi=fallback(); } } else { Result* r=lookup(v1d0()); if(r && r->holder) { Inner* p=r->holder->inner; Inner* q=p ? (Inner*)((char*)p+16) : 0; hi=(q ? q->bits : 0)>>16; } else { FUN_00f79e58=(FUN_00f79e58+1)&65535; if(!FUN_00f79e58) FUN_00f79e58=10; hi=FUN_00f79e58; } } n->bits(&b); hi <<= 16; unsigned int lo=(*(volatile int*)&b & 0xff80) | 7; hi |= lo; Target* t=n->target; if(t) { Inner* p=t->inner; Inner* q=p ? (Inner*)((char*)p+16) : 0; if(q) q->bits=hi; t->v0c0(); } } if((owner ? owner->v02c():0)!=(Obj*)DAT_0107a104) DAT_01078750+=FUN_00f62958; }
 
 
@@ -33991,7 +34027,7 @@ void Obj::FUN_006a9ca0(int a,int b) {
 
 // @f3 0x006bacb0
 namespace f3m_006bacb0 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 extern const char DAT_00e0c264[];
 extern const char DAT_00e0c23c[];
@@ -34000,7 +34036,7 @@ struct BSString {
     char* m_data;
     unsigned short m_dataLen;
     unsigned short m_bufLen;
-    ~BSString() { if (m_data) DAT_01090a78.FUN_0086ba60(m_data); }
+    ~BSString() { if (m_data) DAT_01090a78.MemoryManager_Deallocate(m_data); }
     const char* c_str() { return m_data; }
 };
 struct Named { BSString FUN_00402a10(); };
@@ -34587,23 +34623,23 @@ class Ref {
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     Proc* process;
-    void FUN_004eeae0(Point* pos);
-    bool FUN_004e68e0(int a);
+    void TESObjectREFR_SetLocationOnReference(Point* pos);
+    bool TESObjectREFR_SetDelete(int a);
     Proc* GetProcess() { return process; }
 };
 struct Actor {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
     TESObjectCELL* parentCell;
     TESWorldSpace* FUN_004e8880();
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
     TESObjectCELL* GetParentCell() { return parentCell; }
 };
-struct Target { Actor* FUN_006b6c70(); };
+struct Target { Actor* MagicTarget_GetTargetAsActor(); };
 struct Handler {
-    Ref* FUN_0043def0(TESBoundObject* obj, Point* pos, Point* rot, TESObjectCELL* cell, TESWorldSpace* world, int a, int b, int c);
+    Ref* TESDataHandler_CreateReferenceAtLocation(TESBoundObject* obj, Point* pos, Point* rot, TESObjectCELL* cell, TESWorldSpace* world, int a, int b, int c);
 };
 extern Handler* DAT_0106cdcc;
-void __cdecl FUN_006a6120(Ref* ref, Actor* actor);
+void __cdecl CommandEffect_InitCommandedActor(Ref* ref, Actor* actor);
 struct Summon {
     int unk00, unk04, unk08;
     EffectItem* effectItem;
@@ -34618,13 +34654,13 @@ struct Summon {
     Target* GetTarget() { return target; }
     TESForm* GetForm() { return form; }
     Named* GetNamed() { return effectItem->named; }
-    void FUN_006bacb0(int unused);
+    void SummonCreatureEffect_DoSummon(int unused);
 };
 // pdb: SummonCreatureEffect::DoSummon | SummonCreatureEffect.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pOwner
-void Summon::FUN_006bacb0(int unused)
+void Summon::SummonCreatureEffect_DoSummon(int unused)
 {
-    Actor* actor = GetTarget() ? GetTarget()->FUN_006b6c70() : 0;
+    Actor* actor = GetTarget() ? GetTarget()->MagicTarget_GetTargetAsActor() : 0;
     if (!actor)
         return;
     Ref* ref;
@@ -34635,22 +34671,22 @@ void Summon::FUN_006bacb0(int unused)
     }
     else
     {
-        ref = DAT_0106cdcc->FUN_0043def0(pCreatureForm, &unk58, &unk64, actor->GetParentCell(), actor->FUN_004e8880(), 0, 0, 0);
+        ref = DAT_0106cdcc->TESDataHandler_CreateReferenceAtLocation(pCreatureForm, &unk58, &unk64, actor->GetParentCell(), actor->FUN_004e8880(), 0, 0, 0);
         if (ref)
         {
             if (ref->IsActor())
             {
                 unk4C = ref;
-                unk4C->FUN_004eeae0(&unk58);
+                unk4C->TESObjectREFR_SetLocationOnReference(&unk58);
                 unk4C->SetDisabled(0);
                 unk4C->Update3D();
-                FUN_006a6120(unk4C, actor);
+                CommandEffect_InitCommandedActor(unk4C, actor);
                 unk4C->GetProcess()->SetSomething(1);
             }
             else
             {
-                FUN_00887da0(DAT_00e0c23c, actor->FUN_004e9a10());
-                ref->FUN_004e68e0(1);
+                FUN_00887da0(DAT_00e0c23c, actor->TESObjectREFR_GetFullName());
+                ref->TESObjectREFR_SetDelete(1);
             }
         }
     }
@@ -34660,7 +34696,7 @@ void Summon::FUN_006bacb0(int unused)
 // @f3 0x006b0ef0
 #include <string.h>
 namespace f3m_006b0ef0 {
-struct Heap6b0ef0 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
+struct Heap6b0ef0 { void* MemoryManager_Allocate(unsigned int bytes); void MemoryManager_Deallocate(void* p); };
 namespace n6b0ef0 { extern Heap6b0ef0 DAT_01090a78; }
 struct Sound6b0ef0 {
     unsigned int id; bool flag; unsigned int state;
@@ -34690,10 +34726,10 @@ struct Light6b0ef0 {
     float fade;
     unsigned int unk14, unk18;
     Light6b0ef0(unsigned int id, void* root);
-    void FUN_006b1f80(bool b, float f);
+    void MagicLight_Fade(bool b, float f);
     void SetFade(float f) { fade = f; }
-    static void* operator new(unsigned int n) { return n6b0ef0::DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { n6b0ef0::DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return n6b0ef0::DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { n6b0ef0::DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Map6b0ef0 { int EffectItemList_GetEffectItemByIndex(unsigned char k); };
 struct Mapper6b0ef0 { unsigned int unk00, unk04, unk08; Map6b0ef0 map; };
@@ -34718,19 +34754,19 @@ struct Owner6b0ef0 {
     Sound6b0ef0 m_kSound;
     Node6b0ef0* m_pkRefs;
     Light6b0ef0* m_pkLight;
-    void FUN_006b3b70(int a, int b);
-    void FUN_006b0b80();
+    void MagicProjectile_InitLoadGame(int a, int b);
+    void MagicFogProjectile_Init3D();
     Sound6b0ef0 MobileObject_PlaySound(unsigned int id, int a, int b, int c);
     Base6b0ef0* GetBase() { return base; }
     Mapper6b0ef0* GetMapper() { return mapper; }
-    void FUN_006b0ef0(int a, int b);
+    void MagicFogProjectile_InitLoadGame(int a, int b);
 };
 // pdb: MagicFogProjectile::InitLoadGame | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiOldFlags
-void Owner6b0ef0::FUN_006b0ef0(int a, int b)
+void Owner6b0ef0::MagicFogProjectile_InitLoadGame(int a, int b)
 {
-    FUN_006b3b70(a, b);
-    FUN_006b0b80();
+    MagicProjectile_InitLoadGame(a, b);
+    MagicFogProjectile_Init3D();
     unk3c->TESObjectCELL_AddReference(this, 0);
     if (mode != 1 && GetBase()->GetSound()) {
         unsigned int uiSoundID = GetBase()->GetSound()->GetFormID();
@@ -34744,7 +34780,7 @@ void Owner6b0ef0::FUN_006b0ef0(int a, int b)
     if (Get3D() && GetBase()->GetLight()) {
         m_pkLight = new Light6b0ef0(GetBase()->GetLight()->GetFormID(), Get3D());
         if (m_pkLight) {
-            m_pkLight->FUN_006b1f80(0, m_fBoundRadius);
+            m_pkLight->MagicLight_Fade(0, m_fBoundRadius);
             m_pkLight->SetFade(fFade);
         }
     }
@@ -34765,9 +34801,9 @@ void Owner6b0ef0::FUN_006b0ef0(int a, int b)
 
 // @f3 0x006a4b20
 namespace N6a4b20 {
-struct ItemExtra { void FUN_0040b9a0(); void FUN_0040b940(); };
+struct ItemExtra { void ExtraDataList_RemoveCannotWearExtra(); void FUN_0040b940(); };
 struct ExtraList { ItemExtra* first; ItemExtra*& Head() { return first; } };
-struct Entry { ExtraList* GetList() { return (ExtraList*)extra; } ItemExtra** extra; int unk04; TESBoundObject* object; TESBoundObject* getObject() const {return object;} void FUN_0047ce10(); void FUN_0047fd30(); Entry* FUN_00483eb0(); };
+struct Entry { ExtraList* GetList() { return (ExtraList*)extra; } ItemExtra** extra; int unk04; TESBoundObject* object; TESBoundObject* getObject() const {return object;} void FUN_0047ce10(); void FUN_0047fd30(); Entry* InventoryChanges_GetWornItem(); };
 struct CountList {
  virtual void v000();
  virtual void v004();
@@ -35212,14 +35248,14 @@ struct TargetActor {
  int unk5c;
  ActorProcess* process60;
  void Actor_QueueUnEquipObject(TESBoundObject*,int,int,int,int,int);
- int FUN_004e8650(TESBoundObject*);
+ int Actor_GetItemCountinContainer(TESBoundObject*);
  void Actor_QueueEquipObject(TESBoundObject*,int,int,int,int,int);
- EventResult FUN_00765b90(const char*,int,unsigned,int);
+ EventResult MobileObject_PlaySoundByEditorName(const char*,int,unsigned,int);
 };
-struct Controller { TargetActor* FUN_006b6c70(); };
-struct Pool { void FUN_0086ba60(void*); };
+struct Controller { TargetActor* MagicTarget_GetTargetAsActor(); };
+struct Pool { void MemoryManager_Deallocate(void*); };
 extern Pool DAT_01090a78;
-struct EventManager { void FUN_00429640(void*,int,int); };
+struct EventManager { void ModelLoader_ReleaseModel(void*,int,int); };
 extern EventManager* DAT_0106ca70;
 class NiMemObject { public: static void* operator new(unsigned); static void operator delete(void*); };
 class FUN_006b29b0 : public NiMemObject { public:
@@ -35288,7 +35324,7 @@ class FUN_006b29b0 : public NiMemObject { public:
  int unk38;
  FUN_006b29b0(TargetActor*,void*,float);
 };
-struct TaskManager { void FUN_00793f90(FUN_006b29b0*); };
+struct TaskManager { void ProcessLists_AddTempEffect(FUN_006b29b0*); };
 extern TaskManager DAT_0107c0a0;
 struct Root { 
  int unk00;
@@ -35316,8 +35352,8 @@ struct SelectionDetail {
  int unk14;
  CountList list18;
 };
-struct SelectionList { Selection* FUN_00403750(int,int); };
-struct SelectionTree { int unk00,unk04,unk08; SelectionList list0c; Root* FUN_004060d0(int); };
+struct SelectionList { Selection* EffectItemList_GetCostliestEffect(int,int); };
+struct SelectionTree { int unk00,unk04,unk08; SelectionList list0c; Root* MagicItem_GetAVEffect(int); };
 struct CleanupState {
  int unk00,unk04;
  SelectionTree* tree08; SelectionTree* getTree() const { return tree08; }
@@ -35343,37 +35379,37 @@ struct CleanupState {
  unsigned char activea4,cleara5,cleara6,cleara7;
  TESForm* getForm() { return form48; }
  Entry* getEntry() { return entry4c; }
- void FUN_006a4b20();
+ void BoundItemEffect_Finish();
 };
-extern InventoryBase* __cdecl FUN_0047e090(TargetActor*);
-extern bool __cdecl FUN_006a4960(TargetActor*,Entry*,CleanupState*);
+extern InventoryBase* __cdecl InventoryChanges_GetInventoryChanges(TargetActor*);
+extern bool __cdecl BoundItemEffect_FindConflictingBoundItems(TargetActor*,Entry*,CleanupState*);
 // pdb: BoundItemEffect::Finish | BoundItemEffect.obj | fnv360_0822_retail, ustr, medium
-void CleanupState::FUN_006a4b20() {
- TargetActor* actor=controller24?controller24->FUN_006b6c70():0;
+void CleanupState::BoundItemEffect_Finish() {
+ TargetActor* actor=controller24?controller24->MagicTarget_GetTargetAsActor():0;
  if(!activea4 || !actor) return;
  TESObjectWEAP* weapon=dynamic_cast<TESObjectWEAP*>(getForm());
  TESObjectARMO* armor=dynamic_cast<TESObjectARMO*>(getForm());
  if(weapon) {
-  InventoryBase* inventory=FUN_0047e090(actor);
+  InventoryBase* inventory=InventoryChanges_GetInventoryChanges(actor);
   Entry* found=inventory->InventoryChanges_WearingObject(weapon,0);
-  if(found) ((ItemExtra*)found)->FUN_0040b9a0();
+  if(found) ((ItemExtra*)found)->ExtraDataList_RemoveCannotWearExtra();
   actor->Actor_QueueUnEquipObject(weapon,1,0,0,0,1);
   actor->equipVirtual(weapon,0,1,0,0,0,0,0,1,0);
   if(entry4c) {
    ItemExtra* extra=entry4c->GetList()?*&entry4c->GetList()->Head():0;
-   if(actor->FUN_004e8650(entry4c->getObject())>=1)
+   if(actor->Actor_GetItemCountinContainer(entry4c->getObject())>=1)
     actor->Actor_QueueEquipObject(entry4c->getObject(),1,0,1,0,1);
    if(cleara6) {
     TESBoundObject* base=entry4c->getObject();
     TESObjectWEAP* previous=dynamic_cast<TESObjectWEAP*>(base);
     if(previous && ((CountList*)&previous->model)->FUN_0045a840()>0)
-     DAT_0106ca70->FUN_00429640(((CountList*)&previous->model)->select(),0,1);
+     DAT_0106ca70->ModelLoader_ReleaseModel(((CountList*)&previous->model)->select(),0,1);
     cleara6=0;
    }
    if(extra)extra->FUN_0040b940();
    getEntry()->FUN_0047ce10();
    Entry* removed=entry4c;
-   if(removed) {removed->FUN_0047fd30(); DAT_01090a78.FUN_0086ba60(removed);}
+   if(removed) {removed->FUN_0047fd30(); DAT_01090a78.MemoryManager_Deallocate(removed);}
    entry4c=0;
    actor->process60->notify(1);
   }
@@ -35381,9 +35417,9 @@ void CleanupState::FUN_006a4b20() {
   int sex=0;
   TESNPC* npc=dynamic_cast<TESNPC*>(actor->getBase());
   if(npc)sex=npc->ModelIndex();
-  InventoryBase* inventory=FUN_0047e090(actor);
+  InventoryBase* inventory=InventoryChanges_GetInventoryChanges(actor);
   Entry* found=inventory->InventoryChanges_WearingObject(armor,0);
-  if(found)((ItemExtra*)found)->FUN_0040b9a0();
+  if(found)((ItemExtra*)found)->ExtraDataList_RemoveCannotWearExtra();
   actor->Actor_QueueUnEquipObject(armor,1,0,0,0,1);
   actor->equipVirtual(armor,0,1,0,0,0,0,0,1,0);
   int index=0;
@@ -35396,19 +35432,19 @@ void CleanupState::FUN_006a4b20() {
      ItemExtra* extra=0;
      if(entry->extra)extra=*entry->extra;
      bool changed=false;
-     if(actor->FUN_004e8650(entry->getObject())>=1) {
+     if(actor->Actor_GetItemCountinContainer(entry->getObject())>=1) {
       actor->Actor_QueueEquipObject(entry->getObject(),1,0,1,0,1);
-      Entry* current=actor->inventory40.FUN_0040ab00(index,0)->FUN_00483eb0();
+      Entry* current=actor->inventory40.FUN_0040ab00(index,0)->InventoryChanges_GetWornItem();
       if(!current || current->getObject()!=entry->getObject())
-       changed=FUN_006a4960(actor,entry,this);
-      if(current){current->FUN_0047fd30();DAT_01090a78.FUN_0086ba60(current);}
+       changed=BoundItemEffect_FindConflictingBoundItems(actor,entry,this);
+      if(current){current->FUN_0047fd30();DAT_01090a78.MemoryManager_Deallocate(current);}
      }
      if(cleara7 && entry->getObject() && !changed) {
       TESBipedModelForm* biped=dynamic_cast<TESBipedModelForm*>(entry->getObject());
-      if(biped) DAT_0106ca70->FUN_00429640(((BipedForm*)biped)->FUN_00452240(sex),0,1);
+      if(biped) DAT_0106ca70->ModelLoader_ReleaseModel(((BipedForm*)biped)->FUN_00452240(sex),0,1);
      }
      if(extra)extra->FUN_0040b940();
-     entry->FUN_0047ce10();entry->FUN_0047fd30();DAT_01090a78.FUN_0086ba60(entry);
+     entry->FUN_0047ce10();entry->FUN_0047fd30();DAT_01090a78.MemoryManager_Deallocate(entry);
      *cursor=0;
     }
    }
@@ -35418,15 +35454,15 @@ void CleanupState::FUN_006a4b20() {
   cleara7=0;
  }
  if(actor->ready() && actor->process60 && !actor->process60->unk28 && tree08 && selection0c) {
-  Root* root=getTree()->FUN_004060d0(0);
-  Selection* selected=getTree()->list0c.FUN_00403750(getSel()->getKey(),0);
+  Root* root=getTree()->MagicItem_GetAVEffect(0);
+  Selection* selected=getTree()->list0c.EffectItemList_GetCostliestEffect(getSel()->getKey(),0);
   if(getSel()==selected) {
    if(getSel()->detail14->list18.FUN_0045a840()>0) {
     FUN_006b29b0* task=new FUN_006b29b0(actor,root->list18.select(),-1.0f);
-    if(task->valid())DAT_0107c0a0.FUN_00793f90(task);else delete task;
-    if(cleara5) { DAT_0106ca70->FUN_00429640(root->list18.select(),0,1); cleara5=0; }
+    if(task->valid())DAT_0107c0a0.ProcessLists_AddTempEffect(task);else delete task;
+    if(cleara5) { DAT_0106ca70->ModelLoader_ReleaseModel(root->list18.select(),0,1); cleara5=0; }
    }
-   actor->FUN_00765b90("ITMBoundDisappear",0,0x40000102,1);
+   actor->MobileObject_PlaySoundByEditorName("ITMBoundDisappear",0,0x40000102,1);
   }
  }
  controller24=0;activea4=0;
@@ -35472,7 +35508,7 @@ struct Node60 {
 };
 
 struct B3B70Mgr {
-    void FUN_0078bd00(void* p, int v);
+    void ProcessLists_RemoveReference(void* p, int v);
 };
 extern B3B70Mgr DAT_0107c0a0;
 
@@ -35499,7 +35535,7 @@ struct Ent18 {
 };
 
 struct SingletonTarget {
-    void FUN_00429640(void* ref);
+    void ModelLoader_ReleaseModel(void* ref);
 };
 extern SingletonTarget* DAT_0106ca70;
 
@@ -35543,7 +35579,7 @@ struct FUN_006b3fa0 : Base0, ChildCell {
     int unk94;   // 0x94
     Ent18* unk98;   // 0x98
     int unk9c;   // 0x9c
-    void FUN_007665f0(int arg);
+    void MobileObject_CleanUpOtherMobileObjects(int arg);
     virtual ~FUN_006b3fa0();
 };
 
@@ -35553,7 +35589,7 @@ FUN_006b3fa0::~FUN_006b3fa0()
     if (unk60)
     {
         int handle = unk60->unk28;
-        DAT_0107c0a0.FUN_0078bd00(this, handle);
+        DAT_0107c0a0.ProcessLists_RemoveReference(this, handle);
     }
 
     Ent18* e = unk98;
@@ -35568,13 +35604,13 @@ FUN_006b3fa0::~FUN_006b3fa0()
         if (len > 0)
         {
             void* ref = s->v14(0, 1);
-            DAT_0106ca70->FUN_00429640(ref);
+            DAT_0106ca70->ModelLoader_ReleaseModel(ref);
         }
     }
 
     GameGlobal* game = DAT_0106cdcc;
     if (!game->unk5a9)
-        FUN_007665f0(0);
+        MobileObject_CleanUpOtherMobileObjects(0);
 }
 
 }
@@ -35621,7 +35657,7 @@ struct FUN_006b2440 {
     float unk14;
     bool unk18;
     FUN_006b2440(int a, int b);
-    void FUN_006b1fa0(int a, int b);
+    void MagicLight_Init(int a, int b);
 };
 // pdb: MagicLight::MagicLight | MagicLight.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiLightID, apObj
@@ -35632,7 +35668,7 @@ FUN_006b2440::FUN_006b2440(int a, int b) {
     unk10 = 0.0f;
     unk14 = 0.0f;
     unk18 = false;
-    FUN_006b1fa0(a, b);
+    MagicLight_Init(a, b);
 }
 }
 }   // namespace f3m_006b2440
@@ -35732,7 +35768,7 @@ struct Info { int pad[0x58/4]; unsigned int flags; };
 struct Base { int pad[5]; Info* info; };
 struct Target;
 struct Sub { Target* FUN_006ad230(); };
-void __cdecl FUN_00b43510(Node* node, int value);
+void __cdecl BoltShader_Stop(Node* node, int value);
 struct X {
     virtual void vf00();
     virtual void vf04();
@@ -35776,20 +35812,20 @@ struct X {
     Ptr<Node> unk4c;
     int unk50, unk54;
     int unk58;
-    void FUN_006bce80();
-    float FUN_006bc860(float v);
-    void FUN_006a0850();
+    void ValueModifierEffect_Finish();
+    float ValueModifierEffect_CheckAdjustNoNegativeMagnitude(float v);
+    void AbsorbEffect_Finish();
 };
 // pdb: AbsorbEffect::Finish | AbsorbEffect.obj | fnv360_0721_retail, vtable, medium
-void X::FUN_006a0850() {
-    FUN_006bce80();
+void X::AbsorbEffect_Finish() {
+    ValueModifierEffect_Finish();
     if ((unsigned char)(unk0c->info->flags >> 1) & 1) {
         Target* t = unk28 ? unk28->FUN_006ad230() : 0;
         float v = unk1c;
-        float r = FUN_006bc860(v);
+        float r = ValueModifierEffect_CheckAdjustNoNegativeMagnitude(v);
         vf60(t, r, -1);
     }
-    FUN_00b43510(unk4c, unk58);
+    BoltShader_Stop(unk4c, unk58);
     if (unk4c) {
         Parent* p = unk4c->parent;
         if (p) p->vfe8(unk4c);
@@ -35803,10 +35839,10 @@ void X::FUN_006a0850() {
 namespace f3m_006b9ca0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 namespace f3m_006b9ca0 {
-char* __cdecl FUN_008242a0(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 struct FixedStr {
     char* p;
-    FixedStr(const char* s) : p(FUN_008242a0(s)) {}
+    FixedStr(const char* s) : p(NiGlobalStringTable_AddString(s)) {}
     ~FixedStr() { if (p != FUN_00e207a8) InterlockedDecrement((long*)(p - 8)); }
 };
 struct Bone {
@@ -35909,7 +35945,7 @@ struct Node {
     virtual void vf098();
     virtual Node* v9C(const FixedStr& s);
 };
-void __cdecl FUN_008d7b90(Node* h, int a, int b, int c, int d);
+void __cdecl bhkWorld_SetMotion_2(Node* h, int a, int b, int c, int d);
 struct Rec {
     int unk00;
     int unk04;
@@ -35917,7 +35953,7 @@ struct Rec {
     int unk0C;
     Bone* unk10;
 };
-Rec* __cdecl FUN_00424fe0(Node* h);
+Rec* __cdecl bhkCollisionObject_GetbhkCollisionObject(Node* h);
 struct Ctrl {
     virtual void vf000();
     virtual void vf004();
@@ -36101,14 +36137,14 @@ struct ReanimateState {
     int unk40; int unk44;
     Bone* unk48;
     int state;
-    void FUN_006a1f00(Actor* actor);
-    void FUN_006b9ca0(Actor* actor);
+    void ActiveEffect_FinishInitLoadGame(Actor* actor);
+    void ReanimateEffect_FinishInitLoadGame(Actor* actor);
 };
 // pdb: ReanimateEffect::FinishInitLoadGame | ReanimateEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void ReanimateState::FUN_006b9ca0(Actor* actor)
+void ReanimateState::ReanimateEffect_FinishInitLoadGame(Actor* actor)
 {
-    FUN_006a1f00(actor);
+    ActiveEffect_FinishInitLoadGame(actor);
     Node* root = actor->v1D0();
     if (root) {
         Ctrl* ctrl = actor->Actor_GetFaceAnimationData();
@@ -36119,10 +36155,10 @@ void ReanimateState::FUN_006b9ca0(Actor* actor)
                 ctrl->vD8(false, false);
         }
         if (state < 30)
-            FUN_008d7b90(root, 1, 1, 0, 1);
+            bhkWorld_SetMotion_2(root, 1, 1, 0, 1);
         Node* spine = root->v9C(FixedStr(DAT_00dbfbb8));
         if (spine) {
-            Rec* r = FUN_00424fe0(spine);
+            Rec* r = bhkCollisionObject_GetbhkCollisionObject(spine);
             if (r) {
                 unk48 = r->unk10;
                 unk48->vDC(6);
@@ -36165,14 +36201,14 @@ struct Ref {
     char pad2c[0x3c - 0x2c];
     void* node;
 };
-struct Src { Ref* FUN_006b6c70(); };
+struct Src { Ref* MagicTarget_GetTargetAsActor(); };
 struct Inner { virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc(); virtual void v10(); virtual int Get(); };
 struct Holder { char pad[0x18]; Inner inner; };
 struct Info { char pad[0x14]; Holder* holder; };
-struct Effect { char pad[0x18]; void* node; void FUN_005b3be0(const char* name); };
-struct Sound { void FUN_00406400(int a); };
-Effect* FUN_005b4d20(void* node, float scale, int model, Pt dir, Pt pos, float f, int a, int b);
-float FUN_004784f0(void* node, const char* a, const char* b);
+struct Effect { char pad[0x18]; void* node; void BSTempEffectParticle_PlaySequence(const char* name); };
+struct Sound { void MagicItem_Preload(int a); };
+Effect* BSTempEffectParticle_Spawn(void* node, float scale, int model, Pt dir, Pt pos, float f, int a, int b);
+float FindTimeForNoteKey(void* node, const char* a, const char* b);
 }
 using namespace ns6baea0;
 struct Obj6baea0 {
@@ -36188,13 +36224,13 @@ struct Obj6baea0 {
     Pt pos;
     char pad70;
     bool started;
-    void FUN_006baea0();
+    void SummonCreatureEffect_Start();
 };
 // pdb: SummonCreatureEffect::Start | SummonCreatureEffect.obj | fnv360_0822_retail, ustr, medium
-void Obj6baea0::FUN_006baea0()
+void Obj6baea0::SummonCreatureEffect_Start()
 {
     if (!src) return;
-    Ref* ref = src->FUN_006b6c70();
+    Ref* ref = src->MagicTarget_GetTargetAsActor();
     if (!ref) return;
     pos = ref->pos;
     Pt* rot = ref->GetAngle();
@@ -36202,12 +36238,12 @@ void Obj6baea0::FUN_006baea0()
     float a = -pos.z;
     Pt v(-sinf(a), cosf(a), 0.0f);
     void* node = ref->node;
-    Effect* e = FUN_005b4d20(node, 1.0f, info->holder->inner.Get(), v * 64.0, *rot, 1.0f, 7, 0);
-    e->FUN_005b3be0("SpecialIdle_SummonEffect");
+    Effect* e = BSTempEffectParticle_Spawn(node, 1.0f, info->holder->inner.Get(), v * 64.0, *rot, 1.0f, 7, 0);
+    e->BSTempEffectParticle_PlaySequence("SpecialIdle_SummonEffect");
     void* enode = e->node;
-    time = FUN_004784f0(enode, "SpecialIdle_SummonEffect", "Hit");
+    time = FindTimeForNoteKey(enode, "SpecialIdle_SummonEffect", "Hit");
     if (!started && sound) {
-        sound->FUN_00406400(0);
+        sound->MagicItem_Preload(0);
         started = true;
     }
 }
@@ -36233,12 +36269,12 @@ extern float DAT_00f62b50;
 namespace f3m_006a0900 {
 
 namespace f3_006a0900 {
-char* __cdecl FUN_008242a0(const char* value);
+char* __cdecl NiGlobalStringTable_AddString(const char* value);
 void* __cdecl FUN_0089eb90(unsigned int size);
 
 struct FixedString {
     char* text;
-    FixedString(const char* value) : text(FUN_008242a0(value)) {}
+    FixedString(const char* value) : text(NiGlobalStringTable_AddString(value)) {}
     ~FixedString() { if (text != FUN_00e207a8) InterlockedDecrement((long*)(text - 8)); }
 };
 
@@ -36263,7 +36299,7 @@ public:
     static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
     static void operator delete(void* memory);
     Property* FUN_00824a50(void* name);
-    bool FUN_008248c0(void* name, Property* property);
+    bool NiObjectNET_AddExtraData(void* name, Property* property);
     int unk008;
     int unk00C;
     int unk010;
@@ -36816,7 +36852,7 @@ public:
     virtual Actor6a0* GetActor();
 };
 
-Emitter* __cdecl FUN_00b43980(SceneNode* node, int flags);
+Emitter* __cdecl BoltShader_Start(SceneNode* node, int flags);
 
 struct Effect6a0 {
     virtual ~Effect6a0();
@@ -36842,17 +36878,17 @@ struct Effect6a0 {
     NiPointer<Bone> m_bone50;
     NiPointer<Bone> m_bone54;
     NiPointer<Emitter> m_emitter;
-    void FUN_006a0900();
+    void AbsorbEffect_Start3D();
 };
 
 // pdb: AbsorbEffect::Start3D | AbsorbEffect.obj | fnv360_0822_retail, call_seq, medium
-void Effect6a0::FUN_006a0900()
+void Effect6a0::AbsorbEffect_Start3D()
 {
     m_node = new SceneNode(0);
     Property* property = m_node->FUN_00824a50(DAT_0116d6e0);
     if (!property) {
         property = new Property;
-        m_node->FUN_008248c0(DAT_0116d6e0, property);
+        m_node->NiObjectNET_AddExtraData(DAT_0116d6e0, property);
     }
     property->m_flags |= 1;
     Source24* source24 = m_24;
@@ -36865,7 +36901,7 @@ void Effect6a0::FUN_006a0900()
     Skeleton6a0* skeleton = owner ? owner->m_A0->m_10 : 0;
     skeleton->Attach(m_node, 1);
     m_emitter = 0;
-    m_emitter = FUN_00b43980(m_node, 1);
+    m_emitter = BoltShader_Start(m_node, 1);
     HolderD8* holder = second->GetHolder();
     if (holder) {
         Holder78* inner = holder->m_D8;
@@ -36917,12 +36953,12 @@ extern void* PTR_00e0a88c[],*PTR_00e0a880[];
 extern void* DAT_0107a104;
 extern float DAT_00f62958,DAT_01078750;
 extern const double DAT_00db38b0;
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct NativeProjectilePrefix37 { virtual ~NativeProjectilePrefix37(); int unk04,unk08,unk0c,unk10,unk14; };
 struct NativeChildCell37 { virtual void ChildCellOp(); };
 struct FUN_006b3fa0 : NativeProjectilePrefix37, NativeChildCell37 {int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;Object* object;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8; virtual ~FUN_006b3fa0();};
 struct Timer {int unk00,unk04,unk08;bool BSSoundHandle_IsValid();void BSSoundHandle_Stop();void BSSoundHandle_Release();};
-struct Payload {void FUN_006b21b0();};
+struct Payload {void MagicLight_Destructor();};
 static __forceinline float Clamp(float value){if(value<DAT_00db38b0)return 0.0f;return value;}
 namespace Native_FUN_006a9000 {
 struct MagicBallProjectile : FUN_006b3fa0 {Timer timer;Payload* payload;virtual ~MagicBallProjectile(); virtual void ChildCellOp();};
@@ -36931,12 +36967,13 @@ MagicBallProjectile::~MagicBallProjectile(){
  Object* object=this->object;void* owner=object?((GetOwner)object->methods[11])(object):0;
  if(owner!=DAT_0107a104){float amount=Clamp(DAT_00f62958);DAT_01078750-=amount;}
  if(timer.BSSoundHandle_IsValid()){timer.BSSoundHandle_Stop();if(timer.BSSoundHandle_IsValid())timer.BSSoundHandle_Release();}
- Payload* old=payload;if(old){old->FUN_006b21b0();DAT_01090a78.FUN_0086ba60(old);}payload=0;
+ Payload* old=payload;if(old){old->MagicLight_Destructor();DAT_01090a78.MemoryManager_Deallocate(old);}payload=0;
 }
 }
 }
 
 // @f3 0x006a0ce0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a0ce0 {
 struct Vec3
 {
@@ -36969,11 +37006,11 @@ struct Reference
 };
 struct Subject
 {
-    void FUN_00b447f0(float, float, float, bool);
+    void BoltShaderProperty_UpdateAndMoveBolt(float, float, float, bool);
 };
 struct Setting
 {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_00f62b58;
 extern bool DAT_01077c7c;
@@ -36984,11 +37021,11 @@ struct Controller
     Reference* reference;
     Reference* target;
     Subject* subject;
-    void FUN_006a0ce0(float dt);
+    void AbsorbEffect_Update3D(float dt);
 };
 // pdb: AbsorbEffect::Update3D | AbsorbEffect.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afDelta
-void Controller::FUN_006a0ce0(float dt)
+void Controller::AbsorbEffect_Update3D(float dt)
 {
     if (!reference || !target || !output || !subject || DAT_01077c7c)
         return;
@@ -37007,7 +37044,7 @@ void Controller::FUN_006a0ce0(float dt)
     rotation.FUN_00823a50(heading, 0.0f, -pitch);
     output->rotation = rotation;
     Subject* s = subject;
-    s->FUN_00b447f0(dt, horizontal, *DAT_00f62b58.FUN_00401eb0(), false);
+    s->BoltShaderProperty_UpdateAndMoveBolt(dt, horizontal, *DAT_00f62b58.Setting_GetFloat(), false);
 }
 }
 
@@ -37062,27 +37099,27 @@ struct AVObject_4110
 };
 struct Model_4110
 {
-    AVObject_4110* FUN_008257a0(CloningProcess_4110& cp);
+    AVObject_4110* NiObject_Clone_2(CloningProcess_4110& cp);
 };
 struct Loader_4110
 {
-    Model_4110* FUN_00429eb0(const char* path, int a, int b, int c, int d, int e);
+    Model_4110* ModelLoader_LoadFile(const char* path, int a, int b, int c, int d, int e);
 };
 extern Loader_4110* DAT_0106ca70;
 }
 using namespace f3m_006b4110;
 // pdb: MagicProjectile::Clone3D | MagicProjectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apFilename
-AVObject_4110* __cdecl FUN_006b4110(const char* path)
+AVObject_4110* __cdecl MagicProjectile_Clone3D(const char* path)
 {
     AVObject_4110* obj = 0;
     if (path && *path)
     {
-        Model_4110* model = f3m_006b4110::DAT_0106ca70->FUN_00429eb0(path, 0, 1, 0, 0, 0);
+        Model_4110* model = f3m_006b4110::DAT_0106ca70->ModelLoader_LoadFile(path, 0, 1, 0, 0, 0);
         if (model)
         {
             CloningProcess_4110 cp(0x101);
-            obj = model->FUN_008257a0(cp);
+            obj = model->NiObject_Clone_2(cp);
             if (obj)
             {
                 obj->m_uiFlags &= ~1u;
@@ -37139,7 +37176,7 @@ struct MagicTarget {
     void** table00;
     Node* GetList() { return ((Node* (__thiscall*)(MagicTarget*))table00[2])(this); }
     bool IsActive() { return ((bool (__thiscall*)(MagicTarget*))table00[3])(this); }
-    bool FUN_006b6f50(int id);
+    bool MagicTarget_HasRecoverableActorValueEffect(int id);
 };
 struct Actor : Ref, MagicTarget {
     bool Check() { return ((bool (__thiscall*)(Actor*))Ref::table00[0xd7])(this); }
@@ -37147,7 +37184,7 @@ struct Actor : Ref, MagicTarget {
 
 // pdb: MagicTarget::HasRecoverableActorValueEffect | MagicTarget.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aeWhich
-bool MagicTarget::FUN_006b6f50(int id)
+bool MagicTarget::MagicTarget_HasRecoverableActorValueEffect(int id)
 {
     bool found = false;
     if (IsActive()) {
@@ -37281,16 +37318,16 @@ struct Manager {
 };
 extern Manager* DAT_01079ca4;
 
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 struct Item {
     int unk00; int unk04; int count;
     Item();
     ~Item();
-    void FUN_004804f0();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    void ItemChange_LoadGame_2();
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct ActiveEffect {
@@ -37298,7 +37335,7 @@ struct ActiveEffect {
     int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c;
     int unk40; int unk44;
-    void FUN_006a2ff0(void* arg);
+    void AssociatedItemEffect_LoadGame(void* arg);
 };
 
 struct BoundItemEffect : ActiveEffect {
@@ -37311,14 +37348,14 @@ struct BoundItemEffect : ActiveEffect {
     unsigned char unka6;
     unsigned char unka7;
     unsigned char unka8;
-    void FUN_006a3c40(void* arg);
+    void BoundItemEffect_LoadGame(void* arg);
 };
 
 // pdb: BoundItemEffect::LoadGame | BoundItemEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void BoundItemEffect::FUN_006a3c40(void* arg)
+void BoundItemEffect::BoundItemEffect_LoadGame(void* arg)
 {
-    FUN_006a2ff0(arg);
+    AssociatedItemEffect_LoadGame(arg);
     unsigned short size = 0;
     unsigned int start = 0;
     if (DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks()) {
@@ -37339,13 +37376,13 @@ void BoundItemEffect::FUN_006a3c40(void* arg)
     DAT_01079ca4->FUN_006db490(&present, 1);
     if (present) {
         primary = new Item;
-        primary->FUN_004804f0();
+        primary->ItemChange_LoadGame_2();
     }
     for (int i = 0; i < 20; i++) {
         DAT_01079ca4->FUN_006db490(&present, 1);
         if (present) {
             entries[i] = new Item;
-            entries[i]->FUN_004804f0();
+            entries[i]->ItemChange_LoadGame_2();
             if (!entries[i]->count) {
                 delete entries[i];
                 entries[i] = 0;
@@ -37394,7 +37431,7 @@ public:
     void DecRefCount() { if (InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };
 
-struct Property : RefCounted { void FUN_00826560(int mode); };
+struct Property : RefCounted { void NiAVObject_AttachParent(int mode); };
 struct Node : RefCounted {};
 
 template <class T> struct RefPointer {
@@ -37415,15 +37452,15 @@ template <class T> struct RefPointer {
 struct Scene;
 struct EffectShader {
     int unk00; int unk04; int unk08; unsigned int formID;
-    void FUN_004acd90(Scene* scene, Node* node);
+    void TESEffectShader_StopTextureShader(Scene* scene, Node* node);
     void FUN_004abee0(Property* property, void* item);
 };
 
 struct Sound;
 extern Sound* DAT_011790c8;
-struct Sound { void FUN_00bcf630(Scene* scene, float volume, int flags); static Sound* GetSingleton() { return DAT_011790c8; } };
+struct Sound { void BSAudio_StopMovingSounds(Scene* scene, float volume, int flags); static Sound* GetSingleton() { return DAT_011790c8; } };
 
-struct Player { Scene* FUN_0076ff40(bool firstPerson); };
+struct Player { Scene* PlayerCharacter_Get3D_2(bool firstPerson); };
 extern Player* DAT_0107a104;
 
 struct Ref {
@@ -37466,11 +37503,11 @@ struct PropertyArray {
     void** pBuffer;
     unsigned int iSize;
     unsigned int iAlloc;
-    void FUN_005e5240(void** buffer, unsigned int count);
+    void BSSimpleArray__DestructItems(void** buffer, unsigned int count);
     void Clear()
     {
         if (pBuffer) {
-            FUN_005e5240(pBuffer, iSize);
+            BSSimpleArray__DestructItems(pBuffer, iSize);
             Free(pBuffer);
             pBuffer = 0;
             iAlloc = 0;
@@ -37495,26 +37532,26 @@ struct MagicShaderHitEffect {
     float unk60;
     float unk64;
     RefPointer<Node> node;
-    void FUN_006b5600();
+    void ClearTarget();
 };
 
 // pdb: MagicShaderHitEffect::ClearTarget | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-void MagicShaderHitEffect::FUN_006b5600()
+void MagicShaderHitEffect::ClearTarget()
 {
     if (target && shader && (shader->formID == 0x852fe || shader->formID == 0x84a51))
-        Sound::GetSingleton()->FUN_00bcf630(target->Get3D(), 1.0f, 0);
+        Sound::GetSingleton()->BSAudio_StopMovingSounds(target->Get3D(), 1.0f, 0);
     if (node) {
         if (target == (Ref*)DAT_0107a104) {
-            Scene* scene = DAT_0107a104->FUN_0076ff40(true);
+            Scene* scene = DAT_0107a104->PlayerCharacter_Get3D_2(true);
             if (scene)
-                shader->FUN_004acd90(scene, node);
-            scene = DAT_0107a104->FUN_0076ff40(false);
+                shader->TESEffectShader_StopTextureShader(scene, node);
+            scene = DAT_0107a104->PlayerCharacter_Get3D_2(false);
             if (scene)
-                shader->FUN_004acd90(scene, node);
+                shader->TESEffectShader_StopTextureShader(scene, node);
         } else if (target) {
             Scene* scene = target->Get3D();
             if (scene)
-                shader->FUN_004acd90(scene, node);
+                shader->TESEffectShader_StopTextureShader(scene, node);
         }
     }
     if (property) {
@@ -37523,7 +37560,7 @@ void MagicShaderHitEffect::FUN_006b5600()
     }
     properties.Clear();
     if (property)
-        property->FUN_00826560(0);
+        property->NiAVObject_AttachParent(0);
     property = 0;
     node = 0;
     target = 0;
@@ -37538,7 +37575,7 @@ namespace f3m_006b70e0 {
 
 namespace f3m_006b70e0 {
 
-void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
+void* __cdecl __RTDynamicCast_2(void*, int, const void*, const void*, int);
 
 struct EffectBase {
     virtual void v00();
@@ -37576,7 +37613,7 @@ struct Actor {
 };
 
 struct Food {
-    bool FUN_00403450();
+    bool EffectItemList_CanBePoison();
 };
 
 struct AlchemyItem {
@@ -37594,7 +37631,7 @@ struct MagicItem {
     virtual int GetType();
 };
 
-inline bool IsFood(MagicItem* m) { AlchemyItem* a = (AlchemyItem*)FUN_00c0050a(m, 0, &DAT_00f460a8, &DAT_00f460c0, 0); return a ? a->food.FUN_00403450() : false; }
+inline bool IsFood(MagicItem* m) { AlchemyItem* a = (AlchemyItem*)__RTDynamicCast_2(m, 0, &DAT_00f460a8, &DAT_00f460c0, 0); return a ? a->food.EffectItemList_CanBePoison() : false; }
 struct Item {
     int unk00, unk04;
     MagicItem* magic;
@@ -37618,15 +37655,15 @@ struct Dispatch {
 
 struct Owner {
     Dispatch* table;
-    void FUN_006b70e0(int type);
+    void MagicTarget_Dispel_3(int type);
 };
 
 // pdb: MagicTarget::Dispel | MagicTarget.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: aeSpellType
-void Owner::FUN_006b70e0(int type)
+void Owner::MagicTarget_Dispel_3(int type)
 {
     if (type == 1) {
-        Actor* actor = (Actor*)FUN_00c0050a(table->target(this), 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+        Actor* actor = (Actor*)__RTDynamicCast_2(table->target(this), 0, DAT_00f47aa8, DAT_00f47ac4, 0);
         while (actor) {
             EffectNode* node = &actor->holder->effects;
             if (!node) return;
@@ -37706,7 +37743,7 @@ struct Sky {
     float unkf0;
     float unkf4;
     float FUN_0057a450();
-    float FUN_0057a510();
+    float Sky_GetSunsetEnd();
 };
 
 struct Game {
@@ -37715,19 +37752,19 @@ struct Game {
 };
 extern Game* DAT_0107a0d8;
 
-float __cdecl FUN_005858d0(float, float, float, float, int, float, bool);
+float __cdecl MagicFormulas_CalcSunDamage(float, float, float, float, int, float, bool);
 
 struct Owner {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     float unk1c;
     int unk20;
     Target* target;
-    float FUN_006bb140();
+    float SunDamageEffect_GetDamageAmount();
 };
 
 inline float LerpByte(float a, float b, unsigned char x) { return a + (b - a) * (x * (1.0f / 255.0f)); }
 // pdb: SunDamageEffect::GetDamageAmount | SunDamageEffect.obj | fnv360_0721_retail, call_seq, medium
-float Owner::FUN_006bb140()
+float Owner::SunDamageEffect_GetDamageAmount()
 {
     Target* tg = target;
     Actor* actor = tg ? tg->GetActor() : 0;
@@ -37737,7 +37774,7 @@ float Owner::FUN_006bb140()
     Sky* sky = DAT_0107a0d8->sky;
     float a = sky->unkec;
     float b = sky->FUN_0057a450();
-    float c = sky->FUN_0057a510();
+    float c = sky->Sky_GetSunsetEnd();
     float t = sky->climate10 ? LerpByte(lo, hi, sky->climate10->unkbd) : 0.0f;
     if (sky->climate14) {
         float d = sky->unkf4;
@@ -37752,7 +37789,7 @@ float Owner::FUN_006bb140()
             flag = true;
     }
     float e = unk1c;
-    return FUN_005858d0(e, a, b, c, 1, t, flag);
+    return MagicFormulas_CalcSunDamage(e, a, b, c, 1, t, flag);
     }
     return 0.0f;
 }
@@ -37767,7 +37804,7 @@ extern double FUN_00db38a8;
 namespace f3m_006a58f0 {
 namespace f3m_006a58f0 {
 
-float __cdecl FUN_00407b70();
+float __cdecl MagicSystem_GetChameleonMaxRefraction();
 float __cdecl FUN_00407b60();
 
 struct ValueOwner {
@@ -37789,7 +37826,7 @@ typedef void (__thiscall *Fn410)(Actor*, float);
 typedef void (__thiscall *Fn380)(Actor*, int, float);
 
 struct Source {
-    Actor* FUN_006b6c70();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 
 
@@ -37799,13 +37836,13 @@ struct Owner {
     int unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
     int unk48;
     void FUN_006bcc80();
-    void FUN_006a58f0();
+    void ChameleonEffect_Start();
 };
 
 // pdb: ChameleonEffect::Start | ChameleonEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006a58f0()
+void Owner::ChameleonEffect_Start()
 {
-    Actor* actor = source ? source->FUN_006b6c70() : 0;
+    Actor* actor = source ? source->MagicTarget_GetTargetAsActor() : 0;
     FUN_006bcc80();
     if (actor) {
         if (DAT_0116ef70 && DAT_0116efb0 >= 2) {
@@ -37813,7 +37850,7 @@ void Owner::FUN_006a58f0()
             float x = actor->values.GetValue(unk48) / 100.0;
             float y = x < FUN_00db38b0 ? 0.0f : x;
             float z = y > FUN_00db38a8 ? 1.0f : y;
-            float a = FUN_00407b70();
+            float a = MagicSystem_GetChameleonMaxRefraction();
             float b = FUN_00407b60();
             x = 1.0f - z;
             float lo = 0.0f, hi = 1.0f;
@@ -37835,7 +37872,7 @@ struct Vec3 { float x, y, z; };
 struct Sound {
     unsigned id; bool flag; unsigned state;
     void FUN_00bd0290(float x, float y, float z);
-    void FUN_00bd00c0(int arg);
+    void BSSoundHandle_Play(int arg);
 };
 
 struct AudioManager { Sound FUN_00bcfbb0(const char* path, unsigned flags); };
@@ -37905,7 +37942,7 @@ struct ControllerHolder : Controller {
 struct Process {
     char pad[0x424];
     ControllerHolder* holder;
-    void FUN_0061f4f0(int* flags);
+    void bhkCharacterController_GetCollisionFilter(int* flags);
 };
 
 struct Clip { int unk00, unk04, unk08; const char* path; };
@@ -37913,7 +37950,7 @@ struct Data { char pad[0x8c]; Clip* clip; };
 
 struct Mover;
 struct Track {
-    void FUN_006af9e0(int a, int b, Vec3 pos, Mover* mover, int arg, int zero, float ratio, float scale);
+    void MagicCaster_FindTargets_2(int a, int b, Vec3 pos, Mover* mover, int arg, int zero, float ratio, float scale);
 };
 
 struct Mover {
@@ -38055,19 +38092,19 @@ struct Mover {
     float total;
     int unka8;
     int state;
-    Process* FUN_00764ea0();
-    void FUN_006b0d90(int a0, int a1, int a2, int a3, int arg, bool silent);
+    Process* MobileObject_GetCharController();
+    void MagicFogProjectile_Collide(int a0, int a1, int a2, int a3, int arg, bool silent);
 };
 
 // pdb: MagicFogProjectile::Collide | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aContactPoint, apTargetBody, apCollidee, abFizzle
-void Mover::FUN_006b0d90(int a0, int a1, int a2, int a3, int arg, bool silent)
+void Mover::MagicFogProjectile_Collide(int a0, int a1, int a2, int a3, int arg, bool silent)
 {
     {
         int flags;
-        FUN_00764ea0()->FUN_0061f4f0(&flags);
+        MobileObject_GetCharController()->bhkCharacterController_GetCollisionFilter(&flags);
         int newFlags = flags | 0x4000;
-        Process* process = FUN_00764ea0();
+        Process* process = MobileObject_GetCharController();
         ControllerHolder* holder = process->holder;
         if (holder) {
             PartB* b = holder->part;
@@ -38083,13 +38120,13 @@ void Mover::FUN_006b0d90(int a0, int a1, int a2, int a3, int arg, bool silent)
         int b = unk3c;
         int a = unk90;
         Track* t = track;
-        t->FUN_006af9e0(a, b, *GetPos(), this, arg, 0, ratio, 1.0f);
+        t->MagicCaster_FindTargets_2(a, b, *GetPos(), this, arg, 0, ratio, 1.0f);
     }
     if (data->clip && !silent) {
         Sound sound = DAT_011790c8->FUN_00bcfbb0(data->clip->path, 0x102);
         Vec3 pos = *GetPos();
         sound.FUN_00bd0290(pos.x, pos.y, pos.z);
-        sound.FUN_00bd00c0(0);
+        sound.BSSoundHandle_Play(0);
     }
 }
 
@@ -38100,10 +38137,10 @@ void Mover::FUN_006b0d90(int a0, int a1, int a2, int a3, int arg, bool silent)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 namespace f3m_006b2a90 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
-inline void NiFree(void* p) { DAT_01090a78.FUN_0086ba60(p); }
-struct Cache { void FUN_00429640(const char* name, int a, int b); };
+inline void NiFree(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
+struct Cache { void ModelLoader_ReleaseModel(const char* name, int a, int b); };
 extern Cache* DAT_0106ca70;
 
 class NiRefObject {
@@ -38230,7 +38267,7 @@ MagicModelHitEffect::~MagicModelHitEffect()
     }
     controller = 0;
     if (name && *name) {
-        f3m_006b2a90::DAT_0106ca70->FUN_00429640(name, 0, 1);
+        f3m_006b2a90::DAT_0106ca70->ModelLoader_ReleaseModel(name, 0, 1);
         if (ownsName)
             f3m_006b2a90::NiFree(name);
     }
@@ -38332,7 +38369,7 @@ struct RetainedNode {
             pointer->Release();
     }
 };
-struct Heap { void FUN_0086ba60(void* address); };
+struct Heap { void MemoryManager_Deallocate(void* address); };
 extern Heap DAT_01090a78;
 struct Entry {
     RetainedNode controller, root;
@@ -38340,7 +38377,7 @@ struct Entry {
     RetainedNode attachment14, attachment18;
     Entry* next;
     ~Entry();
-    static void operator delete(void* value) { DAT_01090a78.FUN_0086ba60(value); }
+    static void operator delete(void* value) { DAT_01090a78.MemoryManager_Deallocate(value); }
 };
 struct Sound {
     unsigned int id, state, flags;
@@ -38388,7 +38425,7 @@ extern Player* DAT_0107a104;
 extern const float DAT_00f62964;
 extern const double DAT_00db38b0;
 extern float DAT_01078750;
-void __cdecl FUN_00b43510(Node*, Node*);
+void __cdecl BoltShader_Stop(Node*, Node*);
 
 struct ProjectilePrefix {
     virtual ~ProjectilePrefix();
@@ -38440,7 +38477,7 @@ struct MagicBoltProjectile : FUN_006b3fa0 {
     virtual ~MagicBoltProjectile();
 };
 struct ProjectileList {
-    void FUN_00421610(MagicBoltProjectile* const&);
+    void BSSimpleList_Remove(MagicBoltProjectile* const&);
 };
 extern ProjectileList DAT_0107c110;
 
@@ -38462,10 +38499,10 @@ MagicBoltProjectile::~MagicBoltProjectile()
         DAT_01078750 -= delta;
     }
 
-    DAT_0107c110.FUN_00421610(this);
+    DAT_0107c110.BSSimpleList_Remove(this);
     Node* previousController = controller.pointer;
     Node* previousRoot = root.pointer;
-    FUN_00b43510(previousRoot, previousController);
+    BoltShader_Stop(previousRoot, previousController);
     controller.Clear();
     AttachToParent(root.pointer);
     attachmentB8.Clear();
@@ -38479,7 +38516,7 @@ MagicBoltProjectile::~MagicBoltProjectile()
             Node* entryController = entry->controller.pointer;
             Entry* successor = entry->next;
             Node* entryRoot = entry->root.pointer;
-            FUN_00b43510(entryRoot, entryController);
+            BoltShader_Stop(entryRoot, entryController);
             entries->controller.Clear();
             AttachToParent(entries->root.pointer);
             entries->root.Clear();
@@ -38498,7 +38535,7 @@ MagicBoltProjectile::~MagicBoltProjectile()
 }
 
 // @f3 0x006aa6b0
-// Proposed name (inferred, medium confidence): bhkCharacterController::GetGamePosition
+// name: inferred, medium confidence: bhkCharacterController::GetGamePosition
 namespace f3m_006aa6b0 {
 
 namespace f3m_006aa6b0 {
@@ -38509,17 +38546,17 @@ __declspec(align(16)) struct Vec4_6aa { float x; float y; float z; float w; };
 
 class Obj6aa {
 public:
-    void FUN_008ea1f0(Vec4_6aa* out);
-    void FUN_006aa6b0(float* result);
+    void bhkCharacterController_GetPosition(Vec4_6aa* out);
+    void bhkCharacterController_GetGamePosition(float* result);
 };
 
 }
 using namespace f3m_006aa6b0;
 
-void Obj6aa::FUN_006aa6b0(float* result)
+void Obj6aa::bhkCharacterController_GetGamePosition(float* result)
 {
     Vec4_6aa v;
-    FUN_008ea1f0(&v);
+    bhkCharacterController_GetPosition(&v);
     result[0] = v.x * 6.999040126800537;
     result[1] = v.y * 6.999040126800537;
     result[2] = v.z * 6.999040126800537;
@@ -38543,14 +38580,14 @@ class TESBoundObject
 class TESNPC : public TESBoundObject
 {
   public:
-    void FUN_00559110(void* apRace);
+    void SwapEyes(void* apRace);
 };
 
 class ThreeByThreeMatrix
 {
   public:
     float m[3][3];
-    void FUN_00a59780(float afX, float afY, float afZ);
+    void NiMatrix3_FromEulerAnglesZYX(float afX, float afY, float afZ);
 };
 
 float __cdecl FUN_0040ebd0(float afA, float afB);
@@ -38599,7 +38636,7 @@ struct __declspec(align(16)) hkQuaternion
     float x, y, z, w;
     hkQuaternion() {}
     hkQuaternion& FUN_00924360(const hkRotation& r);
-    void FUN_009243a0(const hkQuaternion& a, const hkQuaternion& b, float t);
+    void hkQuaternion_setSlerp(const hkQuaternion& a, const hkQuaternion& b, float t);
 };
 
 inline void NiToHkQuat(hkQuaternion* out, const NiQuaternion* in)
@@ -38621,14 +38658,14 @@ inline float ATan2(float y, float x)
 }
 
 hkVector4& __cdecl FUN_00468f10(hkVector4& out, const NiPoint3& in);
-void __cdecl FUN_004e5db0(hkRotation& out, const ThreeByThreeMatrix& in);
-void __cdecl FUN_00915d30(NiAVObject* apNode, float afTime);
+void __cdecl NI2HK_2(hkRotation& out, const ThreeByThreeMatrix& in);
+void __cdecl bhkBlendController_DoGetUp(NiAVObject* apNode, float afTime);
 
 
 struct bhkRigidBody
 {
     void FUN_004e6030(NiPoint3& out);
-    void FUN_008ff5a0(const hkVector4& pos, const hkQuaternion& rot, float afInvDelta, float afB);
+    void bhkRigidBody_ApplyKeyframe(const hkVector4& pos, const hkQuaternion& rot, float afInvDelta, float afB);
 };
 
 struct Animation
@@ -39150,7 +39187,7 @@ class Process
 struct ExtraList
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    void FUN_00411950(int a);
+    void ExtraDataList_SetRagDollData(int a);
 };
 
 class Actor
@@ -39341,18 +39378,18 @@ class Actor
     TESBoundObject* GetBaseForm() { return baseForm; }
     Process* GetProcess() { return process; }
     ExtraList* GetExtraList() { return &extraList; }
-    void FUN_00701ab0(bool abReload);
+    void Actor_ReloadTargets(bool abReload);
     void Actor_SetLifeState(int aiAction);
     void Actor_SetGhost(bool abFlag);
     FaceGenData* Actor_GetFaceAnimationData();
 };
 
-void __cdecl FUN_006a6120(Actor* apTarget, Actor* apCaster);
-void __cdecl FUN_006a6180(Actor* apTarget, Actor* apCaster);
+void __cdecl CommandEffect_InitCommandedActor(Actor* apTarget, Actor* apCaster);
+void __cdecl CommandEffect_UpdateCommandedActor(Actor* apTarget, Actor* apCaster);
 
 struct MagicTarget
 {
-    Actor* FUN_006b6c70();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 
 class MagicCaster
@@ -39389,14 +39426,14 @@ struct LiftEffect
     MagicTarget* GetTarget() { return target; }
     MagicCaster* GetCaster() { return caster; }
     void FUN_006a2e00(bool abForce);
-    void FUN_006b9320(float afSecondsElapsed);
+    void ReanimateEffect_Update(float afSecondsElapsed);
 };
 
 // pdb: ReanimateEffect::Update | ReanimateEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void LiftEffect::FUN_006b9320(float afSecondsElapsed)
+void LiftEffect::ReanimateEffect_Update(float afSecondsElapsed)
 {
-    Actor* ptarget = GetTarget() ? GetTarget()->FUN_006b6c70() : 0;
+    Actor* ptarget = GetTarget() ? GetTarget()->MagicTarget_GetTargetAsActor() : 0;
     Actor* pcaster = GetCaster() ? GetCaster()->FUN_006ad230() : 0;
     if (!pcaster)
     {
@@ -39442,16 +39479,16 @@ void LiftEffect::FUN_006b9320(float afSecondsElapsed)
             float afDepth = DAT_00f6c110;
             float fy = 0.5f;
             ThreeByThreeMatrix matrix;
-            matrix.FUN_00a59780(fx, fy, afDepth);
+            matrix.NiMatrix3_FromEulerAnglesZYX(fx, fy, afDepth);
             hkRotation kHkRotation;
-            FUN_004e5db0(kHkRotation, matrix);
+            NI2HK_2(kHkRotation, matrix);
             hkQuaternion startRot;
             NiToHkQuat(&startRot, &rot);
             hkQuaternion endRot;
             endRot.FUN_00924360(kHkRotation);
             hkQuaternion hkquat;
-            hkquat.FUN_009243a0(startRot, endRot, fLerp);
-            body->FUN_008ff5a0(hkpos, hkquat, 1.0f / afSecondsElapsed, 1.0f);
+            hkquat.hkQuaternion_setSlerp(startRot, endRot, fLerp);
+            body->bhkRigidBody_ApplyKeyframe(hkpos, hkquat, 1.0f / afSecondsElapsed, 1.0f);
             Actor* pactor = ptarget;
             pactor->Unk_B0(GetCaster()->Unk_0B());
         }
@@ -39462,13 +39499,13 @@ void LiftEffect::FUN_006b9320(float afSecondsElapsed)
             if (pNode && panim)
             {
                 state = 30;
-                ptarget->FUN_00701ab0(true);
+                ptarget->Actor_ReloadTargets(true);
                 panim->Animation_PlayGroup(0, 0, -1, -1);
-                FUN_00915d30(pNode, 0.0f);
+                bhkBlendController_DoGetUp(pNode, 0.0f);
                 Process* pprocess = ptarget->GetProcess();
                 if (!pprocess->unk28)
                     pprocess->Unk_1BB(false);
-                ptarget->GetExtraList()->FUN_00411950(0);
+                ptarget->GetExtraList()->ExtraDataList_SetRagDollData(0);
                 stateTime = elapsed;
             }
         }
@@ -39483,7 +39520,7 @@ void LiftEffect::FUN_006b9320(float afSecondsElapsed)
                     bhkWorld_SetMotion(pNode, 6, true, false, true);
                 TESNPC* pnpc = dynamic_cast<TESNPC*>(ptarget->GetBaseForm());
                 if (pnpc)
-                    pnpc->FUN_00559110(DAT_01072138);
+                    pnpc->SwapEyes(DAT_01072138);
                 FaceGenData* pFaceGen = ptarget->Actor_GetFaceAnimationData();
                 if (pFaceGen)
                     pFaceGen->Unk_36(false, false);
@@ -39496,13 +39533,13 @@ void LiftEffect::FUN_006b9320(float afSecondsElapsed)
                 state = 50;
                 ptarget->Actor_SetLifeState(4);
                 ptarget->Actor_SetGhost(false);
-                FUN_006a6120(ptarget, pcaster);
+                CommandEffect_InitCommandedActor(ptarget, pcaster);
             }
         }
         else if (state == 50)
         {
             ptarget->GetProcess()->Unk_18F(false);
-            FUN_006a6180(ptarget, pcaster);
+            CommandEffect_UpdateCommandedActor(ptarget, pcaster);
         }
     }
 }
@@ -39516,12 +39553,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 namespace N6ac2e0
 {
 extern const char* DAT_00e207a8;
-const char* __cdecl FUN_008242a0(const char*);
+const char* __cdecl NiGlobalStringTable_AddString(const char*);
 
 struct NiFixedString
 {
     const char* m_kHandle;
-    __forceinline NiFixedString(const char* text) : m_kHandle(FUN_008242a0(text)) {}
+    __forceinline NiFixedString(const char* text) : m_kHandle(NiGlobalStringTable_AddString(text)) {}
     __forceinline ~NiFixedString()
     {
         if (m_kHandle != DAT_00e207a8)
@@ -39652,7 +39689,7 @@ struct Emitter
     __forceinline void SetFlag(bool v) { m_bFlag = v; }
     void FUN_00b44410();
 };
-Emitter* __cdecl FUN_00b43980(Node*, int);
+Emitter* __cdecl BoltShader_Start(Node*, int);
 
 struct Ref
 {
@@ -39680,7 +39717,7 @@ struct __declspec(align(16)) hkVector4
 
 struct Controller
 {
-    void FUN_008ea1f0(hkVector4*);
+    void bhkCharacterController_GetPosition(hkVector4*);
 };
 
 struct NiPoint3
@@ -39697,7 +39734,7 @@ struct NiPtr
 
 struct MemoryManager
 {
-    void* FUN_0086b930(unsigned int);
+    void* MemoryManager_Allocate(unsigned int);
 };
 extern MemoryManager g_memoryManager;
 
@@ -39707,7 +39744,7 @@ struct Entry
     NiPoint3 pos;
     NiPtr source, target;
     Entry* next;
-    static void* operator new(unsigned int n) { return g_memoryManager.FUN_0086b930(n); }
+    static void* operator new(unsigned int n) { return g_memoryManager.MemoryManager_Allocate(n); }
 };
 
 struct Projectile
@@ -39728,21 +39765,21 @@ struct Projectile
     Ref* ref;
     __forceinline int GetKey() { return key94; }
     __forceinline Cell* GetParentCell() { return parentCell; }
-    Controller* FUN_00764ea0();
-    void FUN_006aad90(float, Entry*);
-    void FUN_006ac2e0(Owner* owner, Arg* arg);
+    Controller* MobileObject_GetCharController();
+    void MagicBoltProjectile_UpdateBranch(float, Entry*);
+    void MagicBoltProjectile_AddAreaTarget(Owner* owner, Arg* arg);
 };
 
 // pdb: MagicBoltProjectile::AddAreaTarget | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apTarget, apActiveEffect
-void Projectile::FUN_006ac2e0(Owner* owner, Arg* arg)
+void Projectile::MagicBoltProjectile_AddAreaTarget(Owner* owner, Arg* arg)
 {
     if (arg && (arg->GetKey() != GetKey() || ref == owner->GetRef()))
         return;
     NewNode* s = new NewNode(0);
     Node* a = GetParentCell()->GetDynamicNode();
     a->AttachChild(s, true);
-    Emitter* h = FUN_00b43980(s, 0);
+    Emitter* h = BoltShader_Start(s, 0);
     if (h)
     {
         h->SetBranchNumBolts(*DAT_00f62a50.Int());
@@ -39760,8 +39797,8 @@ void Projectile::FUN_006ac2e0(Owner* owner, Arg* arg)
         h->FUN_00b44410();
     }
     hkVector4 v;
-    Controller* c = FUN_00764ea0();
-    c->FUN_008ea1f0(&v);
+    Controller* c = MobileObject_GetCharController();
+    c->bhkCharacterController_GetPosition(&v);
     NiPoint3 i;
     i.x = v.x * 6.999040126800537;
     i.y = v.y * 6.999040126800537;
@@ -39787,14 +39824,14 @@ void Projectile::FUN_006ac2e0(Owner* owner, Arg* arg)
     cf->target.FUN_008e9650(eb);
     cf->pos = i;
     cf->next = entries;
-    FUN_006aad90(0.0f, cf);
+    MagicBoltProjectile_UpdateBranch(0.0f, cf);
     entries = cf;
 }
 }
 
 // @f3 0x006ac670
 namespace f3m_006ac670 {
-// FUN_006ac670: an actor creates its havok character controller when it has none, then (re)attaches it to the
+// MagicBoltProjectile_InitHavok: an actor creates its havok character controller when it has none, then (re)attaches it to the
 // havok world of its parent cell. Written from the machine code (no FNV twin found).
 
 class NiAVObject;
@@ -39806,8 +39843,8 @@ class NiPoint3
 };
 
 bool bhkWorld_SetMotion(NiAVObject* apNode, int aiMode, bool abA, bool abB, bool abC);
-bool FUN_00c69ee0(NiAVObject* apNode, bool abRecurse, bool abForce);
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+bool bhkWorld_RemoveObjects(NiAVObject* apNode, bool abRecurse, bool abForce);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern "C" void __cdecl operator_delete_sized(void* pvMem, unsigned int uiSize);
 void FUN_00c8cd00(void* p);
 
@@ -39915,7 +39952,7 @@ struct CapsuleShape
     int unk08;
     int unk0c;
     int unk10;
-    static void* operator new(unsigned int size) { return FUN_00aa13e0(size); }
+    static void* operator new(unsigned int size) { return NiMemObject_OperatorNew(size); }
     static void operator delete(void* p, unsigned int size) { operator_delete_sized(p, size); }
     CapsuleShape(float radius, int count);
 };
@@ -39951,12 +39988,12 @@ struct CharCtrlCinfo
     int ibc;
     CharCtrlCinfo(int type);
     ~CharCtrlCinfo();
-    void FUN_006a8f30(CapsuleShape* shape);
+    void MobileObject_DeleteCurrentProcess(CapsuleShape* shape);
 };
 
 struct ControllerNode
 {
-    NiAVObject* FUN_008f9c90(int index);
+    NiAVObject* bhkWorldObject_GetAVObject(int index);
 };
 
 struct PhantomHolder
@@ -40514,9 +40551,9 @@ class CharController
     void DecRefCount();
     void FUN_008e9e90(int time, Actor* actor);
     void bhkCharacterController_SetWorld(bhkWorld* world);
-    void FUN_004e94e0(NiAVObject* node);
+    void bhkCharacterController_SetNiObject(NiAVObject* node);
     NiAVObject* FUN_006a8fb0();
-    NiAVObject* GetNode() { return nodeHolder ? nodeHolder->FUN_008f9c90(0) : 0; }
+    NiAVObject* GetNode() { return nodeHolder ? nodeHolder->bhkWorldObject_GetAVObject(0) : 0; }
     void bhkCharacterController_SetPosition(const hkVector4& position);
     void SetPositionNi(const NiPoint3& pos)
     {
@@ -40526,7 +40563,7 @@ class CharController
         v.z = pos.z * DAT_00dbe7c0;
         bhkCharacterController_SetPosition(v);
     }
-    FilterInfo FUN_0061f4f0();
+    FilterInfo bhkCharacterController_GetCollisionFilter();
 
 };
 
@@ -40712,7 +40749,7 @@ class Process
 class CellExtra
 {
   public:
-    bhkWorld* FUN_00410f00();
+    bhkWorld* ExtraDataList_GetbhkWorld();
 };
 
 class Cell
@@ -40730,7 +40767,7 @@ class Cell
     unsigned int flags;
     CellExtra extra;
     bool IsInterior() { return flags & 1; }
-    float FUN_004d5350();
+    float TESObjectCELL_GetWaterHeight();
 };
 
 class RefLink
@@ -40774,10 +40811,10 @@ class IdSource
 
 using namespace N6ac670;
 
-N6ac670::CollisionHolder* FUN_00477d90(NiAVObject* node);
+N6ac670::CollisionHolder* FindFirstCollisionObject(NiAVObject* node);
 unsigned int FUN_0051de60();
 void FUN_008f3510(NiAVObject* node);
-void FUN_00aeeca0(NiAVObject* node, int flag);
+void BSShaderUtil_RecursiveSetPropertyWireframe(NiAVObject* node, int flag);
 extern N6ac670::bhkWorld* DAT_01071564;
 extern N6ac670::IdSource* DAT_01079ca4;
 extern bool DAT_0107a0f2;
@@ -40947,33 +40984,33 @@ class Actor
     int unk88;
     RefLink* link;
 
-    CharController* FUN_00764ea0();
-    FilterInfo FUN_00766b00();
-    void FUN_006ac670();
+    CharController* MobileObject_GetCharController();
+    FilterInfo MobileObject_GetCollisionFilter();
+    void MagicBoltProjectile_InitHavok();
 };
 
 // Collision filter info for a reference's 3D: its collision object's system group, or a new group.
 static __forceinline unsigned int GetNodeFilter3D(Actor* a)
 {
-    CollisionHolder* holder = FUN_00477d90(a->Get3D());
+    CollisionHolder* holder = FindFirstCollisionObject(a->Get3D());
     if (holder && holder->collision)
         return (holder->collision->FUN_00424270().GetSystemGroup() << 16) | 7;
     return (FUN_0051de60() << 16) | 7;
 }
 
 // pdb: MagicBoltProjectile::InitHavok | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
-void Actor::FUN_006ac670()
+void Actor::MagicBoltProjectile_InitHavok()
 {
     if (!process || process->processLevel != 0)
         return;
 
-    CharController* controller = FUN_00764ea0();
+    CharController* controller = MobileObject_GetCharController();
     Cell* cell = parentCell;
     bhkWorld* world;
     if (cell)
     {
         if (cell->IsInterior())
-            world = cell->extra.FUN_00410f00();
+            world = cell->extra.ExtraDataList_GetbhkWorld();
         else
             world = DAT_01071564;
     }
@@ -40991,7 +41028,7 @@ void Actor::FUN_006ac670()
         cinfo.position.z = pos->z * DAT_00dbe7c0;
         cinfo.world = world;
         cinfo.f90 = 0.0f;
-        cinfo.FUN_006a8f30(new CapsuleShape(1.0f, 1));
+        cinfo.MobileObject_DeleteCurrentProcess(new CapsuleShape(1.0f, 1));
         cinfo.b94 = false;
         if (!DAT_01079ca4->FUN_008257f0())
         {
@@ -41001,7 +41038,7 @@ void Actor::FUN_006ac670()
             {
                 if (ref->IsActor())
                 {
-                    unsigned int group = ref->FUN_00766b00().GetSystemGroup();
+                    unsigned int group = ref->MobileObject_GetCollisionFilter().GetSystemGroup();
                     cinfo.filter = (group << 16) | 7;
                 }
                 else
@@ -41022,7 +41059,7 @@ void Actor::FUN_006ac670()
     }
 
     if (cell && world)
-        controller->f3c8 = cell->FUN_004d5350() * DAT_00dbe7c0;
+        controller->f3c8 = cell->TESObjectCELL_GetWaterHeight() * DAT_00dbe7c0;
     else
         controller->f3c8 = DAT_00e0abd0;
 
@@ -41034,11 +41071,11 @@ void Actor::FUN_006ac670()
     NiAVObject* node = Get3D();
     if (controller->GetNode() != node)
     {
-        controller->FUN_004e94e0(node);
+        controller->bhkCharacterController_SetNiObject(node);
         if (world && world->enabled)
         {
             controller->SetEnabled(0);
-            FUN_00aeeca0(controller->FUN_006a8fb0(), 1);
+            BSShaderUtil_RecursiveSetPropertyWireframe(controller->FUN_006a8fb0(), 1);
         }
         FUN_008f3510(node);
         bhkWorld_SetMotion(node, 6, true, false, true);
@@ -41048,13 +41085,13 @@ void Actor::FUN_006ac670()
     if (current != world)
     {
         if (current)
-            FUN_00c69ee0(node, true, false);
+            bhkWorld_RemoveObjects(node, true, false);
         pos.z += 8.0;
     }
     if (world)
     {
         controller->SetPositionNi(pos);
-        FilterInfo filter = controller->FUN_0061f4f0();
+        FilterInfo filter = controller->bhkCharacterController_GetCollisionFilter();
         world->AddObject(node, 1, 0, filter.GetSystemGroup(), 0);
     }
 }
@@ -41082,7 +41119,7 @@ void* __cdecl FUN_0089eb90(unsigned int size);
 struct Point { float x, y, z; };
 struct Matrix {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    void FUN_00823930(float, float, float);
+    void NiMatrix3_FromEulerAnglesZXY(float, float, float);
 };
 struct NiColorA {
     float r, g, b, a;
@@ -41103,7 +41140,7 @@ public:
     static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
     static void operator delete(void* memory);
     Property* FUN_00824a50(void* name);
-    bool FUN_008248c0(void* name, Property* property);
+    bool NiObjectNET_AddExtraData(void* name, Property* property);
     int unk008;
     int unk00C;
     int unk010;
@@ -41227,7 +41264,7 @@ public:
     unsigned char m_177;
     void FUN_00b44410();
 };
-Emitter* __cdecl FUN_00b43980(SceneNode* node, int flags);
+Emitter* __cdecl BoltShader_Start(SceneNode* node, int flags);
 class Owner {
 public:
     virtual void v000();
@@ -41400,10 +41437,10 @@ public:
     int unk0B0;
     int unk0B4;
     NiPointer<SceneNode> m_nodeB8;
-    void FUN_006aa9b0();
+    void MagicBoltProjectile_Init3D();
 };
 // pdb: MagicBoltProjectile::Init3D | MagicBoltProjectile.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_006aa9b0()
+void Owner::MagicBoltProjectile_Init3D()
 {
     m_nodeB8 = new SceneNode(0);
     m_nodeB8->worldPosition = *GetPosition();
@@ -41412,15 +41449,15 @@ void Owner::FUN_006aa9b0()
     Property* property = m_nodeAC->FUN_00824a50(DAT_0116d6e0);
     if (!property) {
         property = new Property;
-        m_nodeAC->FUN_008248c0(DAT_0116d6e0, property);
+        m_nodeAC->NiObjectNET_AddExtraData(DAT_0116d6e0, property);
     }
     property->m_flags |= 1;
     m_emitter = 0;
     Point rot = angles;
     Matrix matrix;
-    matrix.FUN_00823930(rot.z, rot.x, rot.y);
+    matrix.NiMatrix3_FromEulerAnglesZXY(rot.z, rot.x, rot.y);
     m_nodeAC->rotation = matrix;
-    m_emitter = FUN_00b43980(m_nodeAC, 1);
+    m_emitter = BoltShader_Start(m_nodeAC, 1);
     Emitter* emitter = m_emitter;
     if (emitter) {
         emitter->m_128 = DAT_00f629b8;
@@ -41720,8 +41757,8 @@ struct Act {
     Av9C unk9C;
     void Actor_UpdateAlpha();
 };
-struct Hold { Act* FUN_006b6c70(); };
-float __cdecl FUN_00407b70();
+struct Hold { Act* MagicTarget_GetTargetAsActor(); };
+float __cdecl MagicSystem_GetChameleonMaxRefraction();
 float __cdecl FUN_00407b60();
 inline double InvLerp(float x, float a, float b) { return (x - a) / (b - a); }
 inline float Lerp(float a, float b, double t) { return a + (b - a) * t; }
@@ -41745,15 +41782,15 @@ struct Mn {
     int unk40;
     int unk44;
     int unk48;
-    void FUN_006bce80();
-    void FUN_006a5a10();
+    void ValueModifierEffect_Finish();
+    void ChameleonEffect_Finish();
 };
 // pdb: ChameleonEffect::Finish | ChameleonEffect.obj | fnv360_0721_retail, vtable, medium
-void Mn::FUN_006a5a10()
+void Mn::ChameleonEffect_Finish()
 {
-    FUN_006bce80();
+    ValueModifierEffect_Finish();
     if (!unk24) return;
-    Act* a = unk24->FUN_006b6c70();
+    Act* a = unk24->MagicTarget_GetTargetAsActor();
     if (!a) return;
     if (DAT_0116ef70 && DAT_0116efb0 >= 2) {
         float r = a->unk9C.vf0C(unk48) / 100.0;
@@ -41761,7 +41798,7 @@ void Mn::FUN_006a5a10()
         float d = (c > DAT_00db38a8) ? 1.0f : c;
         if (d > 0.0f) {
             float t = 1.0f - d / 100.0;
-            float v = Lerp(FUN_00407b70(), FUN_00407b60(), InvLerp(t, 0.0f, 1.0f));
+            float v = Lerp(MagicSystem_GetChameleonMaxRefraction(), FUN_00407b60(), InvLerp(t, 0.0f, 1.0f));
             a->v380(1, v);
             return;
         }
@@ -41778,11 +41815,11 @@ namespace W06_2256 {
 
 class MemoryManagerAA2 {
 public:
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 class a43840_Mem {
 public:
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern MemoryManagerAA2 DAT_01090a78;
 
@@ -41816,8 +41853,8 @@ public:
 
 class X12 {
 public:
- static inline void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
- static inline void operator delete(void* p) { ((a43840_Mem*)&DAT_01090a78)->FUN_0086ba60(p); }
+ static inline void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+ static inline void operator delete(void* p) { ((a43840_Mem*)&DAT_01090a78)->MemoryManager_Deallocate(p); }
 
 
     void* m_list;
@@ -41825,7 +41862,7 @@ public:
     TESBoundObject* m_form;
     X12(const X12& src);
     ~X12();
-    void FUN_0047deb0();
+    void ItemChange_InitLoadGame();
 };
 
 class RefrBase {
@@ -41952,7 +41989,7 @@ public:
 
 class Addr24 {
 public:
-    Refr* FUN_006b6c70();
+    Refr* MagicTarget_GetTargetAsActor();
 };
 
 class Blk {
@@ -41973,26 +42010,26 @@ public:
     unsigned char bA5;
     unsigned char bA6;
     unsigned char bA7;
-    void FUN_006a3020(int arg);
-    void FUN_006a4650(int arg);
+    void AssociatedItemEffect_InitLoadGame(int arg);
+    void BoundItemEffect_InitLoadGame(int arg);
 };
 
 class CallTarget {
 public:
-    void FUN_0042cac0(void* value);
+    void ModelLoader_QueueModel_5(void* value);
 };
 extern CallTarget* DAT_0106ca70;
 extern void* DAT_01079ca4;
 
 // pdb: BoundItemEffect::InitLoadGame | BoundItemEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Obj::FUN_006a4650(int arg)
+void Obj::BoundItemEffect_InitLoadGame(int arg)
 {
-    FUN_006a3020(arg);
+    AssociatedItemEffect_InitLoadGame(arg);
 
     Refr* p;
     if (p24)
-        p = p24->FUN_006b6c70();
+        p = p24->MagicTarget_GetTargetAsActor();
     else
         p = 0;
 
@@ -42008,7 +42045,7 @@ void Obj::FUN_006a4650(int arg)
                     len = w->sub3C.sLen;
                 if (len > 0) {
                     bA6 = 1;
-                    DAT_0106ca70->FUN_0042cac0((void*)w->sub3C.s14(0, 0, 0, 1, 0, 0));
+                    DAT_0106ca70->ModelLoader_QueueModel_5((void*)w->sub3C.s14(0, 0, 0, 1, 0, 0));
                 }
             }
         }
@@ -42025,14 +42062,14 @@ void Obj::FUN_006a4650(int arg)
                 TESBipedModelForm* bm = dynamic_cast<TESBipedModelForm*>(e->m_form);
                 if (bm) {
                     bA7 = 1;
-                    DAT_0106ca70->FUN_0042cac0(((BipedView*)bm)->FUN_00452240(biped, 0, 0, 0, 1, 1, 0));
+                    DAT_0106ca70->ModelLoader_QueueModel_5(((BipedView*)bm)->FUN_00452240(biped, 0, 0, 0, 1, 1, 0));
                 }
             }
         }
     }
 
     if (p4C) {
-        p4C->FUN_0047deb0();
+        p4C->ItemChange_InitLoadGame();
         if (*(unsigned char*)((char*)DAT_01079ca4 + 0x80) < 0x61) {
             X12* t = new X12(*p4C);
             delete p4C;
@@ -42045,7 +42082,7 @@ void Obj::FUN_006a4650(int arg)
     for (int i = 0; i < 20; i++) {
         X12** slot = &p50[i];
         if (*slot) {
-            (*slot)->FUN_0047deb0();
+            (*slot)->ItemChange_InitLoadGame();
             if (*(unsigned char*)((char*)DAT_01079ca4 + 0x80) < 0x61) {
                 X12* t = new X12(**slot);
                 delete *slot;
@@ -42075,8 +42112,8 @@ namespace w5_006a2eb0 {
 extern void* DAT_00e09dbc;
 struct Heap
 {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 struct EffectData
@@ -42102,8 +42139,8 @@ struct ActiveEffectBase
 struct ClonedEffect : ActiveEffectBase
 {
     void* value48;
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
     ClonedEffect(int caster, int item, EffectItem* effect)
     {
         FUN_006a13f0(caster, item, effect);
@@ -42126,10 +42163,10 @@ struct ActiveEffect
     EffectItem* effect0c;
     int unk10, unk14, unk18, unk1c, unk20, unk24;
     int caster28;
-    ClonedEffect* FUN_006a2eb0();
+    ClonedEffect* AssociatedItemEffect_Copy();
 };
 // pdb: AssociatedItemEffect::Copy | AssociatedItemEffect.obj | fnv360_0721_retail, vtable, medium
-ClonedEffect* ActiveEffect::FUN_006a2eb0()
+ClonedEffect* ActiveEffect::AssociatedItemEffect_Copy()
 {
     ClonedEffect* result = new ClonedEffect(caster28, item08, effect0c);
     CopyTo(result);
@@ -42615,15 +42652,15 @@ struct ActorA
     ProcessA* m_60;
     char pad64[0x38];
     ValueOwner m_9c;
-    float FUN_004edbf0(ActorA* other, int a, int b);
+    float TESObjectREFR_GetDistanceFromReference(ActorA* other, int a, int b);
 };
 struct SourceA { ActorA* FUN_006ad230(); };
-struct SourceB { ActorA* FUN_006b6c70(); };
+struct SourceB { ActorA* MagicTarget_GetTargetAsActor(); };
 struct Inner { char pad[0x58]; unsigned int m_58; };
 struct Outer { char pad[0x14]; Inner* m_14; };
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f62564;
-double FUN_005827d0(float value);
+double CombatFormulas_CalcWeaponReach(float value);
 struct EffectA
 {
     virtual void vf000();
@@ -42660,18 +42697,18 @@ struct EffectA
     float m_20;
     SourceB* m_24;
     SourceA* m_28;
-    void FUN_006bcda0(float dt);
+    void ValueModifierEffect_Update(float dt);
     void FUN_006a2e00(int flag);
-    void FUN_006a0ce0(float dt);
-    void FUN_006a0ec0(float dt);
+    void AbsorbEffect_Update3D(float dt);
+    void AbsorbEffect_Update(float dt);
 };
 // pdb: AbsorbEffect::Update | AbsorbEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void EffectA::FUN_006a0ec0(float dt)
+void EffectA::AbsorbEffect_Update(float dt)
 {
-    FUN_006bcda0(dt);
+    ValueModifierEffect_Update(dt);
     ActorA* target = m_28 ? m_28->FUN_006ad230() : 0;
-    ActorA* caster = m_24 ? m_24->FUN_006b6c70() : 0;
+    ActorA* caster = m_24 ? m_24->MagicTarget_GetTargetAsActor() : 0;
     if (!((unsigned char)(m_0c->m_14->m_58 >> 1) & 1) && m_20 > 0.0f)
     {
         vf5c();
@@ -42687,8 +42724,8 @@ void EffectA::FUN_006a0ec0(float dt)
         FUN_006a2e00(0);
     else
     {
-        float d = target->FUN_004edbf0(caster, 0, 0);
-        if (d > FUN_005827d0(*DAT_00f62564.FUN_00401eb0()))
+        float d = target->TESObjectREFR_GetDistanceFromReference(caster, 0, 0);
+        if (d > CombatFormulas_CalcWeaponReach(*DAT_00f62564.Setting_GetFloat()))
             FUN_006a2e00(0);
         else if (ProcessA* p = target->m_60)
         {
@@ -42698,7 +42735,7 @@ void EffectA::FUN_006a0ec0(float dt)
         }
     }
     if (!m_13)
-        FUN_006a0ce0(dt);
+        AbsorbEffect_Update3D(dt);
 }
 }
 
@@ -42710,7 +42747,7 @@ struct LightParent : NiNode {
     virtual void DetachLight(NiPointLight* light);
 };
 struct LightRegistry {
-    void FUN_00ae5ed0(NiPointLight* light);
+    void ShadowSceneNode_RemoveLight(NiPointLight* light);
 };
 extern LightRegistry* DAT_0116efb8;
 
@@ -42735,7 +42772,7 @@ NativeLightAttachment::~NativeLightAttachment()
     LightRegistry* registry = f3_light_attachment::DAT_0116efb8;
     if (registry) {
         NiPointLight* light = pointLight.m_pObject;
-        registry->FUN_00ae5ed0(light);
+        registry->ShadowSceneNode_RemoveLight(light);
     }
     pointLight = static_cast<NiPointLight*>(0);
     definition = 0;
@@ -42763,7 +42800,7 @@ namespace SoundResolve6bdab0 {
     };
 
     struct DataHandler {
-        SoundForm* FUN_0043bcc0(const char* name);
+        SoundForm* TESDataHandler_GetSound_2(const char* name);
         void* TESDataHandler_CountCompiled();
         bool IsLoading() const {
             return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x5a6);
@@ -42776,11 +42813,11 @@ namespace SoundResolve6bdab0 {
 
     // pdb: FalloutAudio::ResolveSoundName | FalloutAudio.obj | fnv360_0822_retail, ustr, medium
     // pdb params: apFormName, apFilename, aiSoundTypeFlags, apSettingsContext
-    bool __cdecl FUN_006bdab0(const char* name, char* path, unsigned* playbackFlags, SoundForm** form)
+    bool __cdecl FalloutAudio_ResolveSoundName(const char* name, char* path, unsigned* playbackFlags, SoundForm** form)
     {
         if (!name)
             return false;
-        SoundForm* sound = DAT_0106cdcc->FUN_0043bcc0(name);
+        SoundForm* sound = DAT_0106cdcc->TESDataHandler_GetSound_2(name);
         if (sound) {
             const char* source = sound->filePath;
             if (path) {
@@ -42814,7 +42851,7 @@ namespace ActorUpdate6a5c80 {
     using f3m_006a58f0::f3m_006a58f0::Actor;
     using f3m_006a58f0::f3m_006a58f0::Fn410;
     using f3m_006a58f0::f3m_006a58f0::Fn380;
-    using f3m_006a58f0::f3m_006a58f0::FUN_00407b70;
+    using f3m_006a58f0::f3m_006a58f0::MagicSystem_GetChameleonMaxRefraction;
     using f3m_006a58f0::f3m_006a58f0::FUN_00407b60;
 
     struct Item {
@@ -42830,23 +42867,23 @@ namespace ActorUpdate6a5c80 {
         unsigned unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
         unsigned unk30, unk34, unk38, unk3c, unk40, unk44;
         int valueIndex;
-        void FUN_006a2630(Item*);
-        void FUN_006a5c80(Item*);
+        void ActiveEffect_FinishLoadGame(Item*);
+        void ChameleonEffect_FinishLoadGame(Item*);
     };
 
     // pdb: ChameleonEffect::FinishLoadGame | ChameleonEffect.obj | fnv360_0721_retail, vtable, medium
     // pdb params: apLoadGameBuffer
-    void Owner::FUN_006a5c80(Item* item)
+    void Owner::ChameleonEffect_FinishLoadGame(Item* item)
     {
         Actor* actor = item->GetActor();
-        FUN_006a2630(item);
+        ActiveEffect_FinishLoadGame(item);
         if (active) {
             if (DAT_0116ef70 && DAT_0116efb0 >= 2) {
                 ((Fn410)actor->methods[260])(actor, 1.0f);
                 float x = actor->values.GetValue(valueIndex) / 100.0;
                 float y = x < FUN_00db38b0 ? 0.0f : x;
                 float z = y > FUN_00db38a8 ? 1.0f : y;
-                float a = FUN_00407b70();
+                float a = MagicSystem_GetChameleonMaxRefraction();
                 float b = FUN_00407b60();
                 x = 1.0f - z;
                 float lo = 0.0f, hi = 1.0f;
@@ -42886,8 +42923,8 @@ struct FUN_006a03d0 {
     unsigned int unk001c;
     Entry6a03 entries[64];
     FUN_006a03d0();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 inline BucketMap6a03::BucketMap6a03() {
         unsigned int zero = 0;
@@ -42937,18 +42974,18 @@ struct NiMatrix3 {
                         m10 * p.x + m11 * p.y + m12 * p.z,
                         m20 * p.x + m21 * p.y + m22 * p.z);
     }
-    NiPoint3 FUN_004752c0(const NiPoint3& p) const;
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3& p) const;
 };
 
 extern NiPoint3 DAT_00f725a4;
 extern char* FUN_00e207a8;
 extern const char DAT_00dbfbb8[];
 extern const char DAT_00dc0a00[];
-char* __cdecl FUN_008242a0(const char*);
+char* __cdecl NiGlobalStringTable_AddString(const char*);
 
 struct FixedString {
     char* text;
-    FixedString(const char* value) : text(FUN_008242a0(value)) {}
+    FixedString(const char* value) : text(NiGlobalStringTable_AddString(value)) {}
     ~FixedString() { if (text != FUN_00e207a8) InterlockedDecrement((long*)(text - 8)); }
 };
 
@@ -43016,13 +43053,13 @@ struct Node {
 struct SmartNode { Node* node; void FUN_008e9650(Node*); };
 
 struct Controller {
-    void FUN_00b44960(float fA, float fB, float fC, bool bFlag);
+    void BoltShaderProperty_UpdateBolt(float fA, float fB, float fC, bool bFlag);
 };
 
 struct Sound {
     unsigned id; bool flag; unsigned state;
     void FUN_00bd0290(float x, float y, float z);
-    void FUN_00bd00c0(int arg);
+    void BSSoundHandle_Play(int arg);
 };
 struct AudioManager { Sound FUN_00bcfbb0(const char* path, unsigned flags); };
 extern AudioManager* DAT_011790c8;
@@ -43075,10 +43112,10 @@ struct Data {
     Clip* m_pClip;
 };
 
-struct Item { int FUN_00402310(); };
+struct Item { int EffectItem_GetArea(); };
 
-struct Effect { void FUN_005b3be0(const char* name); };
-Effect* FUN_005b4d20(void* pkCell, float fScale, int iType, NiPoint3 kStart, NiPoint3 kEnd, float fAlpha, int iA, int iB);
+struct Effect { void BSTempEffectParticle_PlaySequence(const char* name); };
+Effect* BSTempEffectParticle_Spawn(void* pkCell, float fScale, int iType, NiPoint3 kStart, NiPoint3 kEnd, float fAlpha, int iA, int iB);
 
 struct PartA { int a0, a4, a8, ac; };
 struct PartB { int b00, b04, b08, b0c, b10, b14, b18; int flags; };
@@ -43413,7 +43450,7 @@ struct Process {
     int unk41c;
     int unk420;
     ControllerHolder* holder;
-    void FUN_0061f4f0(Handle* pkHandle);
+    void bhkCharacterController_GetCollisionFilter(Handle* pkHandle);
     inline void SetHandle(int iFlags)
     {
         ControllerHolder* pkHolder = holder;
@@ -43428,7 +43465,7 @@ struct Process {
 
 struct Ref;
 struct Track {
-    void FUN_006af9e0(int a, void* pkCell, NiPoint3 kPos, Ref* pkSource, Ref* pkTarget, int iZero, float fRatio, float fScale);
+    void MagicCaster_FindTargets_2(int a, void* pkCell, NiPoint3 kPos, Ref* pkSource, Ref* pkTarget, int iZero, float fRatio, float fScale);
 };
 
 struct Ref {
@@ -43648,7 +43685,7 @@ struct Ref {
 };
 
 struct Actor : Ref {
-    bool FUN_006f7ba0();
+    bool Actor_GetGhost();
 };
 
 struct Player : Ref {
@@ -44043,35 +44080,35 @@ struct Projectile : Ref {
 
     inline float GetUnk9c() { return m_f9c; }
     inline void SetState(int iValue) { m_ia4 = iValue; }
-    Process* FUN_00764ea0();
-    void FUN_006b3c60(NiPoint3 kPos, NiPoint3 kDir, int iIndex);
-    void FUN_006ab0c0(NiPoint3 kPos, int iIndex, Ref* pkTarget, bool bSilent);
+    Process* MobileObject_GetCharController();
+    void MagicProjectile_ApplyCollisionForce(NiPoint3 kPos, NiPoint3 kDir, int iIndex);
+    void MagicBoltProjectile_Collide(NiPoint3 kPos, int iIndex, Ref* pkTarget, bool bSilent);
 };
 
 // Port of FNV AEProjectile::Impact (magicboltprojectile.cpp): projectile impact at kPos.
 // pdb: MagicBoltProjectile::Collide | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aContactPoint, apTargetBody, apCollidee, abFizzle
-void Projectile::FUN_006ab0c0(NiPoint3 kPos, int iIndex, Ref* pkTarget, bool bSilent)
+void Projectile::MagicBoltProjectile_Collide(NiPoint3 kPos, int iIndex, Ref* pkTarget, bool bSilent)
 {
     Actor* pkHitActor = (pkTarget && pkTarget->IsActor()) ? (Actor*)pkTarget : 0;
-    if (pkHitActor && pkHitActor->FUN_006f7ba0())
+    if (pkHitActor && pkHitActor->Actor_GetGhost())
         return;
 
     m_fcc = GetUnk9c();
-    if (FUN_00764ea0())
+    if (MobileObject_GetCharController())
     {
-        if (FUN_00764ea0()->m_kFlags.IsSet(0x8000))
+        if (MobileObject_GetCharController()->m_kFlags.IsSet(0x8000))
             v196();
         Handle kHandle;
-        FUN_00764ea0()->FUN_0061f4f0(&kHandle);
+        MobileObject_GetCharController()->bhkCharacterController_GetCollisionFilter(&kHandle);
         int iNewFlags = kHandle.m_iData | 0x4000;
-        FUN_00764ea0()->SetHandle(iNewFlags);
+        MobileObject_GetCharController()->SetHandle(iNewFlags);
     }
     SetState(1);
 
     Node* pkNode = GetNode3D();
     if (pkNode)
-        FUN_006b3c60(kPos, (pkNode->m_kWorldRotate * DAT_00f725a4).Copy(), iIndex);
+        MagicProjectile_ApplyCollisionForce(kPos, (pkNode->m_kWorldRotate * DAT_00f725a4).Copy(), iIndex);
 
     if (pkTarget)
     {
@@ -44087,7 +44124,7 @@ void Projectile::FUN_006ab0c0(NiPoint3 kPos, int iIndex, Ref* pkTarget, bool bSi
     {
         NiPoint3 kWorldPos = GetNode3D()->GetTranslate();
         float fDist = (kWorldPos - kPos).Length();
-        m_spController->FUN_00b44960(0.01f, fDist, m_f80, false);
+        m_spController->BoltShaderProperty_UpdateBolt(0.01f, fDist, m_f80, false);
     }
 
     if (!bSilent)
@@ -44095,17 +44132,17 @@ void Projectile::FUN_006ab0c0(NiPoint3 kPos, int iIndex, Ref* pkTarget, bool bSi
         void* pkCell = GetParentCell();
         int a = unk90;
         Track* pkTrack = m_pkTrack;
-        pkTrack->FUN_006af9e0(a, pkCell, *GetPosition(), this, pkTarget, 0, 1.0f, 1.0f);
+        pkTrack->MagicCaster_FindTargets_2(a, pkCell, *GetPosition(), this, pkTarget, 0, 1.0f, 1.0f);
     }
 
     m_pkSource = 0;
     if (m_pkData->m_kArea.GetValue())
     {
-        m_pkItem->FUN_00402310();
+        m_pkItem->EffectItem_GetArea();
         int iAreaType = m_pkData->m_kArea.GetValue();
-        NiPoint3 akStart = GetNode3D() ? GetNode3D()->GetRotateC().FUN_004752c0(DAT_00f725a4) : DAT_00f725a4;
-        Effect* pkAreaIdle = FUN_005b4d20(GetParentCell(), 5.0f, iAreaType, akStart, kPos, 1.0f, 7, 0);
-        pkAreaIdle->FUN_005b3be0(DAT_00dc0a00);
+        NiPoint3 akStart = GetNode3D() ? GetNode3D()->GetRotateC().NiMatrix3_OperatorMultiply_2(DAT_00f725a4) : DAT_00f725a4;
+        Effect* pkAreaIdle = BSTempEffectParticle_Spawn(GetParentCell(), 5.0f, iAreaType, akStart, kPos, 1.0f, 7, 0);
+        pkAreaIdle->BSTempEffectParticle_PlaySequence(DAT_00dc0a00);
     }
 
     if (m_pkData->m_pClip && !bSilent)
@@ -44113,7 +44150,7 @@ void Projectile::FUN_006ab0c0(NiPoint3 kPos, int iIndex, Ref* pkTarget, bool bSi
         Sound kSound = DAT_011790c8->FUN_00bcfbb0(m_pkData->m_pClip->path, 0x102);
         NiPoint3 kSoundLoc = *GetPosition();
         kSound.FUN_00bd0290(kSoundLoc.x, kSoundLoc.y, kSoundLoc.z);
-        kSound.FUN_00bd00c0(0);
+        kSound.BSSoundHandle_Play(0);
     }
 }
 
@@ -44125,7 +44162,7 @@ void Projectile::FUN_006ab0c0(NiPoint3 kPos, int iIndex, Ref* pkTarget, bool bSi
 
 namespace f3m_006aee30 {
 
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f62558;
 extern Setting DAT_00f625f4;
 extern Setting DAT_00f62600;
@@ -44136,7 +44173,7 @@ extern int DAT_00f460c0;
 extern int DAT_00f467a0;
 extern int DAT_00f46a7c;
 extern int DAT_00f46090;
-void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 
 struct NiPoint3
 {
@@ -44188,10 +44225,10 @@ struct Instance
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
     Node* node;
-    void FUN_005b3be0(const char*);
+    void BSTempEffectParticle_PlaySequence(const char*);
     Node* GetNode() { return node; }
 };
-Instance* __cdecl FUN_005b4d20(void* cell, float, const char*, NiPoint3, NiPoint3, float, int, int);
+Instance* __cdecl BSTempEffectParticle_Spawn(void* cell, float, const char*, NiPoint3, NiPoint3, float, int, int);
 
 struct Form
 {
@@ -44219,9 +44256,9 @@ struct EffectItem
     EffectSetting* setting;
     int GetRange() { return range; }
     EffectSetting* GetEffectSetting() { return setting; }
-    bool FUN_004023b0();
-    int FUN_00402310();
-    float FUN_00402690();
+    bool EffectItem_IsHostile();
+    int EffectItem_GetArea();
+    float EffectItem_GetRawCost();
 };
 
 struct ActiveEffect
@@ -44253,11 +44290,11 @@ struct EffectNode
 };
 struct EffectItemList : EffectListBase, EffectNode
 {
-    bool FUN_00403450();
-    bool FUN_00403550();
-    bool FUN_00403500();
-    EffectItem* FUN_00403750(int range, bool area);
-    int FUN_004037f0();
+    bool EffectItemList_CanBePoison();
+    bool EffectItemList_HasTouchEffect();
+    bool EffectItemList_HasTargetEffect();
+    EffectItem* EffectItemList_GetCostliestEffect(int range, bool area);
+    int EffectItemList_GetAssociatedSkill();
 };
 
 struct FullName
@@ -44274,7 +44311,7 @@ struct FullName
 
 struct MagicItem : FullName, EffectItemList
 {
-    MagicArt* FUN_004060d0(bool);
+    MagicArt* MagicItem_GetAVEffect(bool);
 };
 
 struct SpellItem
@@ -44317,7 +44354,7 @@ struct MagicTarget
 {
     virtual bool AddTarget(MagicCaster* caster, MagicItem* spell, ActiveEffect* effect, bool flag);
     virtual Object* GetObject();
-    void FUN_006b77c0(AlchemyItem*);
+    void MagicTarget_CheckAddiction(AlchemyItem*);
 };
 
 struct Object
@@ -44615,7 +44652,7 @@ struct Object
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
     NiPoint3* GetRotation() { return &rotation; }
     void* GetParentCell() { return parentCell; }
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 
 struct Actor;
@@ -44648,11 +44685,11 @@ struct MagicCaster
     Actor* GetActor();
     void FUN_006ae670(MagicItem*, bool, NiPoint3, Context*);
     __declspec(noalias) void FUN_006adc20(MagicItem*, ActiveEffect*, void*, NiPoint3, MagicTarget*, bool, Context*, bool*, float);
-    void FUN_006ae960(NiPoint3, void*, MagicItem*, EffectItem*, Context*, float, float);
-    bool FUN_006ae070(MagicTarget*, MagicItem*);
-    void FUN_006ae220(Actor*, NiPoint3, EffectItem*, float);
-    void FUN_006ad450();
-    void FUN_006aee30(float power, Form* source, bool immediate, float multiplier, bool flag);
+    void MagicCaster_DoExplosion(NiPoint3, void*, MagicItem*, EffectItem*, Context*, float, float);
+    bool MagicCaster_CheckWillKill(MagicTarget*, MagicItem*);
+    void MagicCaster_ExplodeActor(Actor*, NiPoint3, EffectItem*, float);
+    void MagicCaster_FireProjectile();
+    void MagicCaster_FindTargets(float power, Form* source, bool immediate, float multiplier, bool flag);
 };
 
 struct Actor : Object, MagicCaster, MagicTarget
@@ -44670,22 +44707,22 @@ inline Actor* MagicCaster::GetActor()
 
 struct ModelLoader
 {
-    void FUN_00429640(const char*, bool, int);
+    void ModelLoader_ReleaseModel(const char*, bool, int);
 };
 extern ModelLoader* DAT_0106ca70;
 extern Object* DAT_0107a104;
 
 float __cdecl FUN_00401e20(float, float);
-float __cdecl FUN_007b8c50(Object*, Object*, bool);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Object*, Object*, bool);
 bool __cdecl FUN_004057f0(Form*, int, EffectSetting*, bool);
 void __cdecl FUN_00584aa0(float*, float*, float, float, int, int, float, float, float, int);
 void __cdecl FUN_00584d20(float*, float, float, int, int, float, float, float, int);
 void __cdecl FUN_00584e70(float*, float, float, int, int, float, float, float, int);
-float __cdecl FUN_0047ca30(float, float);
+float __cdecl BSRoundToNearest(float, float);
 
 // pdb: MagicCaster::FindTargets | MagicCaster.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afEffectStrength, apSource, abLoadCast, afEffectivenessMult, abAdjustOnlyHostileEffectiveness
-void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float multiplier, bool abFlag4)
+void MagicCaster::MagicCaster_FindTargets(float power, Form* source, bool immediate, float multiplier, bool abFlag4)
 {
     MagicItem* spellB = GetSpell();
     if (!spellB)
@@ -44696,14 +44733,14 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
     MagicTarget* target6 = 0;
     bool didTarget2;
     bool potion = spellB->GetSpellType() == 7;
-    bool touchPotionSlot30 = potion && spellB->FUN_00403450();
-    AlchemyItem* alchemy2 = potion ? (AlchemyItem*)FUN_00c0050a(spellB, 0, &DAT_00f460a8, &DAT_00f460c0, 0) : 0;
-    if (spellB->FUN_00403550() || touchPotionSlot30)
+    bool touchPotionSlot30 = potion && spellB->EffectItemList_CanBePoison();
+    AlchemyItem* alchemy2 = potion ? (AlchemyItem*)__RTDynamicCast_2(spellB, 0, &DAT_00f460a8, &DAT_00f460c0, 0) : 0;
+    if (spellB->EffectItemList_HasTouchEffect() || touchPotionSlot30)
     {
         didTarget2 = source ? source->GetFormType() == 0x29 : false;
         if (!didTarget2 && spellB->GetSpellType() == 6)
         {
-            EnchantmentItem* enchantment = (EnchantmentItem*)FUN_00c0050a(spellB, 0, &DAT_00f460a8, &DAT_00f467a0, 0);
+            EnchantmentItem* enchantment = (EnchantmentItem*)__RTDynamicCast_2(spellB, 0, &DAT_00f460a8, &DAT_00f467a0, 0);
             if (enchantment)
                 didTarget2 = enchantment->GetCastingType() == 2;
         }
@@ -44714,13 +44751,13 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
             target6 = GetCurrentMagicTarget();
             if (target6 && !source && !didTarget2 && target6->GetObject())
             {
-                float reach = *DAT_00f62558.FUN_00401eb0();
+                float reach = *DAT_00f62558.Setting_GetFloat();
                 if (casterObjectSlot2->IsActor() &&
                     (casterObjectSlot2 == DAT_0107a104 || !target6->GetObject()->IsActor() ||
                      target6->GetObject()->GetActorType() != 9))
                     reach = casterObjectSlot2->GetReach();
-                reach *= FUN_00401e20(1.0f, casterObjectSlot2->FUN_004e6d80());
-                if (FUN_007b8c50(casterObjectSlot2, target6->GetObject(), false) > reach)
+                reach *= FUN_00401e20(1.0f, casterObjectSlot2->TESObjectREFR_GetScale());
+                if (CombatUtilities_GetDistanceBetweenFacingActors(casterObjectSlot2, target6->GetObject(), false) > reach)
                     target6 = 0;
             }
         }
@@ -44732,10 +44769,10 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
     Object* aTargetObject = target6 ? target6->GetObject() : 0;
     didTarget2 = false;
     MagicItem* castSpell9 = spellB;
-    IngredientItem* ingredientSlot11 = (IngredientItem*)FUN_00c0050a(castSpell9, 0, &DAT_00f460a8, &DAT_00f46a7c, 0);
-    EffectItem* kSelfEffect = castSpell9->FUN_00403750(0, false);
-    EffectItem* aTouchEffect = castSpell9->FUN_00403750(1, false);
-    SpellItem* spellFormSlot1 = (SpellItem*)FUN_00c0050a(spellB, 0, &DAT_00f460a8, &DAT_00f46090, 0);
+    IngredientItem* ingredientSlot11 = (IngredientItem*)__RTDynamicCast_2(castSpell9, 0, &DAT_00f460a8, &DAT_00f46a7c, 0);
+    EffectItem* kSelfEffect = castSpell9->EffectItemList_GetCostliestEffect(0, false);
+    EffectItem* aTouchEffect = castSpell9->EffectItemList_GetCostliestEffect(1, false);
+    SpellItem* spellFormSlot1 = (SpellItem*)__RTDynamicCast_2(spellB, 0, &DAT_00f460a8, &DAT_00f46090, 0);
     Context contextSlot12;
     contextSlot12.FUN_006c8220();
     if (aTargetObject)
@@ -44774,15 +44811,15 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
                         FUN_00584d20(&_duration, _cost, power, 6, 0, 0, 0, 0, 0);
                     else if (_settings->GetFlag(7) && !_settings->GetFlag(8))
                         FUN_00584e70(&magnitude, _cost, power, 6, 0, 0, 0, 0, 0);
-                    _duration = FUN_0047ca30(_duration, 1.0f);
-                    magnitude = FUN_0047ca30(magnitude, 1.0f);
+                    _duration = BSRoundToNearest(_duration, 1.0f);
+                    magnitude = BSRoundToNearest(magnitude, 1.0f);
                     active->SetDuration(_duration);
                     active->SetMagnitude(magnitude);
                 }
                 break;
             }
             case 0:
-                if (!abFlag4 || (abFlag4 && active->GetEffectItem()->FUN_004023b0()))
+                if (!abFlag4 || (abFlag4 && active->GetEffectItem()->EffectItem_IsHostile()))
                     active->FUN_006a1730(Effectiveness(false, 0) * multiplier);
                 break;
             case 7: {
@@ -44818,7 +44855,7 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
                 {
                     if (target6->AddTarget(this, spellB, active, false))
                         didTarget2 = true;
-                    if (effect->FUN_00402310() > 0 && aTargetObject)
+                    if (effect->EffectItem_GetArea() > 0 && aTargetObject)
                     {
                         bool blocked = false;
                         FUN_006adc20(spellB, active, aTargetObject->GetParentCell(), *aTargetObject->GetPosition(),
@@ -44828,7 +44865,7 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
                     }
                 }
                 else if (!touchPotionSlot30 && spellFormSlot1 && spellFormSlot1->IsFlag80() &&
-                         effect->FUN_00402310() > 0 && casterActorSlot25)
+                         effect->EffectItem_GetArea() > 0 && casterActorSlot25)
                 {
                     bool blocked = false;
                     FUN_006adc20(spellB, active, casterActorSlot25->GetParentCell(),
@@ -44845,8 +44882,8 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
         else
             cursorA = static_cast<EffectItemList*>(cursorA->GetNext());
     }
-    MagicArt* artSlot15 = spellB->FUN_004060d0(false);
-    EffectItem* areaEffect7 = spellB->FUN_00403750(1, true);
+    MagicArt* artSlot15 = spellB->MagicItem_GetAVEffect(false);
+    EffectItem* areaEffect7 = spellB->EffectItemList_GetCostliestEffect(1, true);
     bool specialSlot29 = spellFormSlot1 && spellFormSlot1->IsFlag80();
     Object* areaTarget3 =
         aTargetObject ? aTargetObject : ((casterActorSlot25 && specialSlot29) ? casterActorSlot25 : 0);
@@ -44857,21 +44894,21 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
         position = provider3 ? *provider3->GetWorldTranslate() : *areaTarget3->GetPosition();
         if (areaEffect7)
         {
-            FUN_006ae960(position, areaTarget3->GetParentCell(), spellB, areaEffect7, &contextSlot12, 1.0f, 1.0f);
+            MagicCaster_DoExplosion(position, areaTarget3->GetParentCell(), spellB, areaEffect7, &contextSlot12, 1.0f, 1.0f);
             if (artSlot15 && artSlot15->model.FUN_0045a840())
             {
                 NiPoint3 direction(-sin(-areaTarget3->GetRotation()->x), cos(-areaTarget3->GetRotation()->x), 0);
                 Instance* instance2 =
-                    FUN_005b4d20(areaTarget3->GetParentCell(), 1.0f, artSlot15->model.GetModelFilePath(), direction,
+                    BSTempEffectParticle_Spawn(areaTarget3->GetParentCell(), 1.0f, artSlot15->model.GetModelFilePath(), direction,
                                  position, 1.0f, 7, 0);
-                instance2->FUN_005b3be0(DAT_00dc0a00);
+                instance2->BSTempEffectParticle_PlaySequence(DAT_00dc0a00);
                 if (instance2->GetNode())
                 {
-                    float areaScale = (float)((double)areaEffect7->FUN_00402310() * *DAT_00f625f4.FUN_00401eb0());
-                    if (areaScale > *DAT_00f62600.FUN_00401eb0())
-                        areaScale = *DAT_00f62600.FUN_00401eb0();
-                    else if (areaScale < *DAT_00f6260c.FUN_00401eb0())
-                        areaScale = *DAT_00f6260c.FUN_00401eb0();
+                    float areaScale = (float)((double)areaEffect7->EffectItem_GetArea() * *DAT_00f625f4.Setting_GetFloat());
+                    if (areaScale > *DAT_00f62600.Setting_GetFloat())
+                        areaScale = *DAT_00f62600.Setting_GetFloat();
+                    else if (areaScale < *DAT_00f6260c.Setting_GetFloat())
+                        areaScale = *DAT_00f6260c.Setting_GetFloat();
                     instance2->GetNode()->SetScale(areaScale);
                 }
             }
@@ -44879,25 +44916,25 @@ void MagicCaster::FUN_006aee30(float power, Form* source, bool immediate, float 
         else if (areaTarget3->IsActor() && aTouchEffect && aTouchEffect->GetEffectSetting()->GetFlag(0x1d))
         {
             Actor* actor = static_cast<Actor*>(areaTarget3);
-            if (FUN_006ae070(actor, spellB))
-                FUN_006ae220(actor, position, aTouchEffect, aTouchEffect->FUN_00402690());
+            if (MagicCaster_CheckWillKill(actor, spellB))
+                MagicCaster_ExplodeActor(actor, position, aTouchEffect, aTouchEffect->EffectItem_GetRawCost());
         }
     }
     contextSlot12.FUN_006c8220();
-    if (spellB->FUN_00403500())
-        FUN_006ad450();
+    if (spellB->EffectItemList_HasTargetEffect())
+        MagicCaster_FireProjectile();
     else if (didTarget2 && casterActorSlot25 && (spellB->GetSpellType() == 0 || spellB->GetSpellType() == 5))
-        casterActorSlot25->UseSkill(spellB->FUN_004037f0(), 1, 0.0f);
+        casterActorSlot25->UseSkill(spellB->EffectItemList_GetAssociatedSkill(), 1, 0.0f);
     if (releaseModel && artSlot15 && artSlot15->model.path.Length() > 0)
-        DAT_0106ca70->FUN_00429640(artSlot15->model.GetModelFilePath(), false, 1);
+        DAT_0106ca70->ModelLoader_ReleaseModel(artSlot15->model.GetModelFilePath(), false, 1);
     SetSpell(0);
     SetMagicTarget(0);
     SetState(0);
     if (potion && casterActorSlot25)
     {
-        AlchemyItem* consumed = (AlchemyItem*)FUN_00c0050a(spellB, 0, &DAT_00f460a8, &DAT_00f460c0, 0);
+        AlchemyItem* consumed = (AlchemyItem*)__RTDynamicCast_2(spellB, 0, &DAT_00f460a8, &DAT_00f460c0, 0);
         if (consumed)
-            casterActorSlot25->FUN_006b77c0(consumed);
+            casterActorSlot25->MagicTarget_CheckAddiction(consumed);
     }
 }
 
@@ -45429,15 +45466,15 @@ struct Target {
     bool thirdPerson;
     bool GetThirdPerson() { return thirdPerson; }
 };
-struct Loader { Object* FUN_00429eb0(const char*,int,bool,bool,bool,bool); void FUN_00429640(const char*,bool,unsigned); };
+struct Loader { Object* ModelLoader_LoadFile(const char*,int,bool,bool,bool,bool); void ModelLoader_ReleaseModel(const char*,bool,unsigned); };
 extern Loader* DAT_0106ca70;
 extern Target* DAT_0107a104;
 extern unsigned DAT_01090bb0;
 inline unsigned GetTimeStamp() { return DAT_01090bb0; }
 extern int DAT_01091f04;
-Manager* __cdecl FUN_00424d50(const void*,void*);
-Object* __cdecl FUN_006b4110(const char*);
-void __cdecl FUN_00aabca0(Object*);
+Manager* __cdecl BSFaceGenMorphData_DynamicCast(const void*,void*);
+Object* __cdecl MagicProjectile_Clone3D(const char*);
+void __cdecl BSUtilities_ProcessSelectiveUpdate(Object*);
 struct Ptr { Object* value; Ptr& FUN_008e9650(Object*); Object* operator->() const { return value; } };
 struct Owner {
     virtual void slot000();
@@ -45499,10 +45536,10 @@ struct Owner {
     bool firstPerson,thirdPerson; unsigned short unk2a;
     const char* filename;
     Ptr retained;
-    bool FUN_006b2bd0();
+    bool MagicModelHitEffect_Init();
 };
 // pdb: MagicModelHitEffect::Init | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
-bool Owner::FUN_006b2bd0() {
+bool Owner::MagicModelHitEffect_Init() {
     if(effect) {
         firstTime=effect->GetAge();
         wasPlaying=!effect->GetSetting()->IsFlagSet(0x400);
@@ -45512,25 +45549,25 @@ bool Owner::FUN_006b2bd0() {
             if(target==DAT_0107a104) thirdPerson=DAT_0107a104->GetThirdPerson();
             if(filename) {
                 if(*filename) {
-                    Object* model=DAT_0106ca70->FUN_00429eb0(filename,0,true,false,false,false);
+                    Object* model=DAT_0106ca70->ModelLoader_LoadFile(filename,0,true,false,false,false);
                     if(model) {
-                        Manager* manager=FUN_00424d50(&DAT_01091f04,model->GetControllers());
+                        Manager* manager=BSFaceGenMorphData_DynamicCast(&DAT_01091f04,model->GetControllers());
                         if(manager) {
                             Sequence* sequence=manager->FUN_0044dbf0(FixedString("SpecialIdle_HitEffect"));
                             if(!sequence) return false;
                         }
                     }
-                    retained.FUN_008e9650(FUN_006b4110(filename));
-                    DAT_0106ca70->FUN_00429640(filename,false,1);
+                    retained.FUN_008e9650(MagicProjectile_Clone3D(filename));
+                    DAT_0106ca70->ModelLoader_ReleaseModel(filename,false,1);
                     if(retained.operator->()) {
                         if(target->GetNode()) {
                             Attach();
-                            FUN_00aabca0(retained.operator->());
+                            BSUtilities_ProcessSelectiveUpdate(retained.operator->());
                             {
                                 UpdateData data(static_cast<float>(static_cast<float>(GetTimeStamp())/1000.0),true,false);
                                 retained.operator->()->FUN_008264c0(data);
                             }
-                            Manager* manager=FUN_00424d50(&DAT_01091f04,retained.operator->()->GetControllers());
+                            Manager* manager=BSFaceGenMorphData_DynamicCast(&DAT_01091f04,retained.operator->()->GetControllers());
                             if(manager) {
                                 Sequence* sequence=manager->FUN_0044dbf0(FixedString("SpecialIdle_HitEffect"));
                                 if(sequence) {
@@ -45953,7 +45990,7 @@ struct Source {
     virtual void s08(); virtual void s09(); virtual void s10();
     virtual Actor* GetActor();
 };
-struct Target { Vec3 FUN_006aa6b0(); };
+struct Target { Vec3 bhkCharacterController_GetGamePosition(); };
 struct Camera {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
@@ -45962,12 +45999,12 @@ struct Camera {
     Source* source;
     int unk90, unk94, unk98, unk9c, unka0, unka4, unka8;
     Node* node;
-    Target* FUN_00764ea0();
-    bool FUN_006aaef0();
+    Target* MobileObject_GetCharController();
+    bool MagicBoltProjectile_PostProcess();
 };
 
 // pdb: MagicBoltProjectile::PostProcess | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
-bool Camera::FUN_006aaef0()
+bool Camera::MagicBoltProjectile_PostProcess()
 {
     Actor* actor;
     Node* actorNode;
@@ -45980,7 +46017,7 @@ bool Camera::FUN_006aaef0()
         actor = 0;
         actorNode = 0;
     }
-    Target* target = FUN_00764ea0();
+    Target* target = MobileObject_GetCharController();
     if (!actorNode || !target || !node) return true;
     if (distance < 0.5f && actor == DAT_0107a104 && !DAT_0107a104->flag5a8)
     {
@@ -45990,7 +46027,7 @@ bool Camera::FUN_006aaef0()
     if (distance > 0.0f) {
         Node* n = node;
         Vec3 origin = n->worldPosition;
-        Vec3 point = target->FUN_006aa6b0();
+        Vec3 point = target->bhkCharacterController_GetGamePosition();
         Vec3 flat;
         flat.x = point.x - origin.x;
         flat.y = point.y - origin.y;
@@ -46016,10 +46053,10 @@ bool Camera::FUN_006aaef0()
 
 // @f3 0x006abcd0
 #include <math.h>
-class ThreeByThreeMatrix { public: float m[9]; void FUN_00a59780(float,float,float); };
+class ThreeByThreeMatrix { public: float m[9]; void NiMatrix3_FromEulerAnglesZYX(float,float,float); };
 namespace z6abc {
 using namespace f3m_006a92b0;
-struct Data : Obj6a92 {void FUN_006aa6b0(Pt6a92*); void FUN_0061f4f0(unsigned*); void FUN_006a8fd0(unsigned);};
+struct Data : Obj6a92 {void bhkCharacterController_GetGamePosition(Pt6a92*); void bhkCharacterController_GetCollisionFilter(unsigned*); void bhkCharacterController_SetCollisionFilter(unsigned);};
 struct Timer {int unk00,unk04,unk08;float unk0c; bool BSSoundHandle_IsValid();void BSSoundHandle_Stop();void BSSoundHandle_Release();};
 struct Owner;
 struct Tracker : NiRefObject {
@@ -46115,7 +46152,7 @@ struct Tracker : NiRefObject {
     int unk16c;
     int unk170;
     unsigned char unk174;
-    void FUN_00b44960(float,float,float,bool);
+    void BoltShaderProperty_UpdateBolt(float,float,float,bool);
     bool FUN_008257f0();
 };
 struct Link;
@@ -46183,7 +46220,7 @@ struct ChildOwner {
 struct Child : NiRefObject {int unk08,unk0c,unk10,unk14;ChildOwner* unk18;};
 struct Link : f3m_006aa8e0::FUN_006aa8e0 {
     Link* unk1c;
-    static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+    static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Node {
     int unk00;
@@ -46246,11 +46283,11 @@ struct Height {float value; __forceinline Height(float x):value(x){} __forceinli
 struct Owner : Self6a92 {
     int unkBC;
     Timer unkC0;
-    void FUN_006aad90(float,Link*);
-    void FUN_006abcd0(float);
-    __forceinline Data* GetData() {return static_cast<Data*>(FUN_00764ea0());}
+    void MagicBoltProjectile_UpdateBranch(float,Link*);
+    void MagicBoltProjectile_Update(float);
+    __forceinline Data* GetData() {return static_cast<Data*>(MobileObject_GetCharController());}
     __forceinline Tracker* Tracking() {return reinterpret_cast<Tracker*>(unkA0);}
-    __forceinline void Advance(float dt,float distance,float speed,bool active) { Tracking()->FUN_00b44960(dt,distance,speed,active); }
+    __forceinline void Advance(float dt,float distance,float speed,bool active) { Tracking()->BoltShaderProperty_UpdateBolt(dt,distance,speed,active); }
     __forceinline Tracker*& TrackingRef() {return reinterpret_cast<Tracker*&>(unkA0);}
     __forceinline Tracker* TrackingByRef() {int& p=unkA0; return reinterpret_cast<Tracker*>(p);}
     __forceinline Tracker* TrackingCV() {return reinterpret_cast<Tracker*>(*(const int*)&unkA0);}
@@ -46260,7 +46297,7 @@ struct Owner : Self6a92 {
 };
 // pdb: MagicBoltProjectile::Update | MagicBoltProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDelta
-void Owner::FUN_006abcd0(float dt) {
+void Owner::MagicBoltProjectile_Update(float dt) {
     if(dt==0.0f || Bit5_6a92(unk08)) return;
     Ent6a92* ent=v1D0();
     Pt6a92 position;
@@ -46275,10 +46312,10 @@ void Owner::FUN_006abcd0(float dt) {
         Pt6a92 movement;
         movement.x=0.0f;movement.y=unk80*dt;movement.z=0.0f;
         Pt6a92 old=DAT_0108ec68;
-        if(GetData()) GetData()->FUN_006aa6b0(&old);
+        if(GetData()) GetData()->bhkCharacterController_GetGamePosition(&old);
         v250(dt,&movement,15);
         Pt6a92 now=DAT_0108ec68;
-        if(GetData()) GetData()->FUN_006aa6b0(&now);
+        if(GetData()) GetData()->bhkCharacterController_GetGamePosition(&now);
         Pt6a92 delta;
         delta.x=now.x-old.x;delta.y=now.y-old.y;delta.z=now.z-old.z;
         float total=unk84+delta.FUN_00432bd0();
@@ -46289,7 +46326,7 @@ void Owner::FUN_006abcd0(float dt) {
         Link* previous=0;
         Link* current=Links();
         while(current) {
-            FUN_006aad90(dt,current);
+            MagicBoltProjectile_UpdateBranch(dt,current);
             Tracker* tracker=static_cast<Tracker*>(current->unk00.m_pObject);
             Link* next=current->unk1c;
             if(!tracker->unk174 && tracker->unk078>=tracker->unk07c) {
@@ -46315,29 +46352,29 @@ void Owner::FUN_006abcd0(float dt) {
             delta.y=target->unk8c.y-position.y;
             delta.z=target->unk8c.z-position.z;
             if(!active || Scale()*unk80 > (float)Tracking()->unk140*Tracking()->unk144) {
-                TrackingRef()->FUN_00b44960(dt,delta.FUN_00432bd0(),unk80,active);
+                TrackingRef()->BoltShaderProperty_UpdateBolt(dt,delta.FUN_00432bd0(),unk80,active);
             }
             dt=delta.z;
             delta.z=0.0f;
             double vertical=dt;
             dt=(float)atan2(vertical,(double)delta.FUN_00432bd0());
             ThreeByThreeMatrix matrix;
-            matrix.FUN_00a59780((float)atan2((double)delta.x,(double)delta.y),0.0f,-dt);
+            matrix.NiMatrix3_FromEulerAnglesZYX((float)atan2((double)delta.x,(double)delta.y),0.0f,-dt);
             reinterpret_cast<Rotated*>(unkAC)->unk34=matrix;
         } else if(GetData()) {
             Pt6a92 current;
-            GetData()->FUN_006aa6b0(&current);
+            GetData()->bhkCharacterController_GetGamePosition(&current);
             Pt6a92 delta;
             delta.x=position.x-current.x;delta.y=position.y-current.y;delta.z=position.z-current.z;
             float distance=delta.FUN_00432bd0();
             if(!active || Scale()*unk80 > (float)Tracking()->unk140*Tracking()->unk144)
-                Tracking()->FUN_00b44960(dt,distance,unk80,active);
+                Tracking()->BoltShaderProperty_UpdateBolt(dt,distance,unk80,active);
             if(Tracking()->FUN_008257f0()) {
                 unkA4=2;
                 unsigned flags;
-                GetData()->FUN_0061f4f0(&flags);
+                GetData()->bhkCharacterController_GetCollisionFilter(&flags);
                 unsigned updated=flags|0x4000;
-                GetData()->FUN_006a8fd0(updated);
+                GetData()->bhkCharacterController_SetCollisionFilter(updated);
             }
         }
     }
@@ -46396,7 +46433,7 @@ class FloatSetting {
   public:
     int m_id;
     bool BSSoundHandle_IsValid();
-    void FUN_00bd01c0(float value);
+    void BSSoundHandle_SetVolume(float value);
 };
 
 class LightFader {
@@ -46416,7 +46453,7 @@ class VObj {
 
 class LightMgr {
   public:
-    void FUN_006af9e0(void* a, void* b, Point2250 pos, FogProj* owner,
+    void MagicCaster_FindTargets_2(void* a, void* b, Point2250 pos, FogProj* owner,
                     int c, int d, float frac, float one);
 };
 
@@ -46627,13 +46664,13 @@ class FogProj {
     LightMgr* unk8C; void* unk90; int unk94; int unk98; int unk9C;
     float unkA0; float unkA4; int unkA8; void* unkAC; int unkB0;
     FloatSetting unkB4; int unkB8; int unkBC; int unkC0; LightFader* unkC4;
-    FnData* FUN_764ea0();
-    void FUN_006b0180(float delta);
+    FnData* MobileObject_GetCharController();
+    void MagicFogProjectile_Update(float delta);
 };
 
 // pdb: MagicFogProjectile::Update | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDelta
-void FogProj::FUN_006b0180(float delta)
+void FogProj::MagicFogProjectile_Update(float delta)
 {
     if (delta >= FUN_00db3e10)
         vf0C4(1);
@@ -46643,7 +46680,7 @@ void FogProj::FUN_006b0180(float delta)
             unsigned char bits = (unsigned char)(unk08 >> 5);
             if (bits & 1) return;
             {
-                volatile float level = Height2250(FUN_764ea0()->unk3C8);
+                volatile float level = Height2250(MobileObject_GetCharController()->unk3C8);
                 Point2250* pos = vf1F4();
                 if (pos->z <= level) {
                     vf304(*vf1F4(), 0, 0, 1);
@@ -46654,7 +46691,7 @@ void FogProj::FUN_006b0180(float delta)
                 motion.y = unk80 * delta;
                 motion.z = 0.0f;
                 float fade = 1.0f - delta * FUN_00f62658;
-                FUN_764ea0()->unk3D4 = fade;
+                MobileObject_GetCharController()->unk3D4 = fade;
 
                 Point2250 before = *vf1F4();
                 vf250(delta, &motion, 0xf);
@@ -46686,7 +46723,7 @@ void FogProj::FUN_006b0180(float delta)
         if (unkB4.BSSoundHandle_IsValid()) {
             float half = unkA4 * FUN_00db7de8;
             if (unkA0 > half)
-                unkB4.FUN_00bd01c0(1.0f - (unkA0 - half) / half);
+                unkB4.BSSoundHandle_SetVolume(1.0f - (unkA0 - half) / half);
         }
         int oldStep = (int)Floor2250(old / FUN_00f62664);
         int newStep = (int)Floor2250(unkA0 / FUN_00f62664);
@@ -46695,7 +46732,7 @@ void FogProj::FUN_006b0180(float delta)
             if (frac > 0.0f) {
                 void* b = unk3C; void* a = unk90;
                 LightMgr* mgr = unk8C;
-                mgr->FUN_006af9e0(a, b, *vf1F4(), this, 0, 0, frac, 1.0f);
+                mgr->MagicCaster_FindTargets_2(a, b, *vf1F4(), this, 0, 0, frac, 1.0f);
             }
         }
     }
@@ -46707,10 +46744,10 @@ void FogProj::FUN_006b0180(float delta)
 namespace f3m_006a17d0 {
 extern "C" void _ReadWriteBarrier(void);
 namespace W17 {
-struct Handle { int id; char state; int unk08; bool BSSoundHandle_IsValid(); void BSSoundHandle_Stop(); void BSSoundHandle_Release(); void FUN_00bd0290(float,float,float); bool FUN_00bd00c0(bool); };
+struct Handle { int id; char state; int unk08; bool BSSoundHandle_IsValid(); void BSSoundHandle_Stop(); void BSSoundHandle_Release(); void FUN_00bd0290(float,float,float); bool BSSoundHandle_Play(bool); };
 struct Vec {float x,y,z;};
 struct Actor {void** vt;};
-struct Ref {void** vt; Actor* FUN_006b6c70();};
+struct Ref {void** vt; Actor* MagicTarget_GetTargetAsActor();};
 struct NameT { void* p; };
 struct Desc { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20; };
 struct Sound {int unk00,unk04,unk08; NameT name; int unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40; Desc desc;};
@@ -46719,20 +46756,20 @@ struct Link {int unk00,unk04,unk08,unk0c,unk10; Info* info;};
 struct Manager { void FUN_00bcfbb0(Handle*,NameT,int); }; extern Manager* manager17;
 int __cdecl FUN_00541960(int);
 struct Playback {Handle* MobileObject_PlaySound(Handle*,NameT,bool,int,int);};
-struct Owner {int unk00,unk04; Actor* controller; Link* link; int unk10,unk14,unk18,unk1c,unk20; Ref* ref; int unk28,unk2c; Handle handle; void FUN_006a17d0();};
+struct Owner {int unk00,unk04; Actor* controller; Link* link; int unk10,unk14,unk18,unk1c,unk20; Ref* ref; int unk28,unk2c; Handle handle; void ActiveEffect_StartSound();};
 // pdb: ActiveEffect::StartSound | ActiveEffect.obj | fnv360_0721_retail, call_seq, medium
-void Owner::FUN_006a17d0() {
+void Owner::ActiveEffect_StartSound() {
  Sound* s=link->info->sound;
  NameT name; if (s) name = s->name; else name.p = 0;
  _ReadWriteBarrier();
  if(name.p && ref && ((int (__thiscall*)(Actor*))controller->vt[6])(controller)!=4) {
   Handle h; h.id=-1; h.state=0; h.unk08=0;
-  Actor* a=ref ? ref->FUN_006b6c70() : 0;
+  Actor* a=ref ? ref->MagicTarget_GetTargetAsActor() : 0;
   bool loop=(link->info->flags >> 10)&1;
   s=link->info->sound;
   if(s) { Desc d=s->desc; loop=FUN_00541960(d.unk04)!=0; }
   if(a) { Handle tmp; Handle* result=((Playback*)a)->MobileObject_PlaySound(&tmp,name,loop,loop ? 0x112 : 0x102,0); h.id=result->id; h.state=result->state; h.unk08=result->unk08; }
-  else { Actor* target=((Actor* (__thiscall*)(Ref*))ref->vt[1])(ref); if(target) {Handle tmp; manager17->FUN_00bcfbb0(&tmp,name,0x102); Vec* p=((Vec* (__thiscall*)(Actor*))target->vt[125])(target); Vec v=*p; tmp.FUN_00bd0290(v.x,v.y,v.z); tmp.FUN_00bd00c0(loop); } }
+  else { Actor* target=((Actor* (__thiscall*)(Ref*))ref->vt[1])(ref); if(target) {Handle tmp; manager17->FUN_00bcfbb0(&tmp,name,0x102); Vec* p=((Vec* (__thiscall*)(Actor*))target->vt[125])(target); Vec v=*p; tmp.FUN_00bd0290(v.x,v.y,v.z); tmp.BSSoundHandle_Play(loop); } }
   if(loop) {Handle* hp=&handle; if(hp->BSSoundHandle_IsValid()) {hp->BSSoundHandle_Stop();hp->BSSoundHandle_Release();} hp->id=h.id; hp->state=h.state; hp->unk08=h.unk08;}
  }
 }
@@ -46780,7 +46817,7 @@ struct EffectList
     ActiveEffect* item;
     EffectList* next;
     void FUN_006c8220();
-    void FUN_00635dd0(ActiveEffect* item, SortFn fn);
+    void BSSimpleList_Insert(ActiveEffect* item, SortFn fn);
 };
 
 extern SaveLoad* DAT_01079ca4;
@@ -46792,14 +46829,14 @@ extern char DAT_00db5ea8[];
 extern char DAT_00db5e48[];
 LoadForm* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
 void __cdecl FUN_00887da0(const char* fmt, ...);
-ActiveEffect* __cdecl FUN_006a11b0(void* stream);
-int __cdecl FUN_006b7a70(ActiveEffect* a, ActiveEffect* b);
+ActiveEffect* __cdecl ActiveEffect_LoadActiveEffect(void* stream);
+int __cdecl MagicTarget_ActiveEffectListCompareFn(ActiveEffect* a, ActiveEffect* b);
 
 
 
 // pdb: ActiveEffect::LoadActiveEffectList | ActiveEffect.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apActiveEffectList, apActor
-void __cdecl FUN_006a2b50(EffectList* list, void* stream)
+void __cdecl ActiveEffect_LoadActiveEffectList_2(EffectList* list, void* stream)
 {
     unsigned short blockSize = 0;
     unsigned int start = 0;
@@ -46828,10 +46865,10 @@ void __cdecl FUN_006a2b50(EffectList* list, void* stream)
     unsigned short count;
     DAT_01079ca4->FUN_006db490(&count, 2);
     for (int i = 0; i < count; i++) {
-        ActiveEffect* effect = FUN_006a11b0(stream);
+        ActiveEffect* effect = ActiveEffect_LoadActiveEffect(stream);
         dynamic_cast<VampirismEffect*>(effect);
         if (effect)
-            list->FUN_00635dd0(effect, FUN_006b7a70);
+            list->BSSimpleList_Insert(effect, MagicTarget_ActiveEffectListCompareFn);
     }
     if (DAT_01079ca4->TESSaveLoadGame_UseSaveGameBlocks()) {
         SaveLoad* sl = DAT_01079ca4;
@@ -46858,13 +46895,13 @@ void __cdecl FUN_006a2b50(EffectList* list, void* stream)
 // @f3 0x006b7690
 namespace f3m_006b7690 {
 struct Memory {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern Memory DAT_01090a78;
 struct Triple {
     int first, second, third;
     Triple() : first(0), second(0), third(0) {}
-    static void* operator new(unsigned int n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned int n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 struct List {
     __declspec(noalias) void FUN_0049fac0(Triple** item);
@@ -46873,11 +46910,11 @@ struct Owner {
     int unk00;
     int unk04;
     List list;
-    void FUN_006b7690(int first, int second, int third);
+    void MagicTarget_QueueSpellDispel(int first, int second, int third);
 };
 // pdb: MagicTarget::QueueSpellDispel | MagicTarget.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apSpell, apCaster, apActiveEffect
-void Owner::FUN_006b7690(int first, int second, int third)
+void Owner::MagicTarget_QueueSpellDispel(int first, int second, int third)
 {
     Triple* rec = new Triple;
     rec->first = first;
@@ -46888,7 +46925,8 @@ void Owner::FUN_006b7690(int first, int second, int third)
 }
 
 // @f3 0x006b4dc0
-// stand-ins for FUN_006b4dc0 (0x006b4dc0)
+// name: medium confidence, the symbol link and a separate reading agree
+// stand-ins for MagicShaderHitEffect_UpdatePosition (0x006b4dc0)
 
 namespace b6b4dc0 {
 extern void* DAT_0107a104;
@@ -47403,7 +47441,7 @@ public:
     int unk5fc;
     void* unk600;
     void Update(NiUpdateData& data);
-    Obj* FUN_0076ff40(int flag);
+    Obj* PlayerCharacter_Get3D_2(int flag);
     const ThreeByThreeMatrix& GetWorldRotate() const { return m_kWorldRotate; }
     const Point3& GetWorldTranslate() const { return m_kWorldTranslate; }
     Obj* GetParent() const { return unk18; }
@@ -47418,12 +47456,12 @@ public:
     unsigned char unk29, unk2a, unk2b;
     int unk2c, unk30, unk34, unk38, unk3c, unk40, unk44;
     Obj* unk48;
-    void FUN_006b1e40(Obj* object);
+    void MagicHitEffect_UpdateParentCell(Obj* object);
     void FUN_006b4c00(bool& flag1, bool& flag2, float& value, Obj** out1, Obj** out2);
-    void FUN_006b4dc0();
+    void MagicShaderHitEffect_UpdatePosition();
 };
 
-extern void* __cdecl FUN_00424d50(void* table, Obj* object);
+extern void* __cdecl BSFaceGenMorphData_DynamicCast(void* table, Obj* object);
 
 
 ThreeByThreeMatrix ThreeByThreeMatrix::Inverse() const
@@ -47474,17 +47512,17 @@ Point3 Point3::operator-(const Point3& r) const
     return result;
 }
 // pdb: MagicShaderHitEffect::UpdatePosition | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, low
-void COwner::FUN_006b4dc0()
+void COwner::MagicShaderHitEffect_UpdatePosition()
 {
     bool bSame = unk1c == (Obj*)DAT_0107a104;
     bool bA = bSame && DAT_0107a104 && ((Obj*)DAT_0107a104)->unk600 == (void*)this;
     bool bB = bSame && DAT_0107a104
-        && ((Obj*)DAT_0107a104)->FUN_0076ff40(0)
-        && (((Obj*)DAT_0107a104)->FUN_0076ff40(0)->unk30 & 1);
+        && ((Obj*)DAT_0107a104)->PlayerCharacter_Get3D_2(0)
+        && (((Obj*)DAT_0107a104)->PlayerCharacter_Get3D_2(0)->unk30 & 1);
 
     Obj* pObj;
     if (!unk28) {
-        pObj = bSame ? ((Obj*)DAT_0107a104)->FUN_0076ff40(0) : unk1c->v116();
+        pObj = bSame ? ((Obj*)DAT_0107a104)->PlayerCharacter_Get3D_2(0) : unk1c->v116();
     } else {
         bool flag;
         float value;
@@ -47497,8 +47535,8 @@ void COwner::FUN_006b4dc0()
     if (unk48 && pObj) {
         ThreeByThreeMatrix kRotate = unk28 ? pObj->m_kWorldRotate : DAT_00f72574;
         if (!bA) {
-            if (bB && ((Obj*)DAT_0107a104)->FUN_0076ff40(1)) {
-                Obj* found = (Obj*)FUN_00424d50(&DAT_0108f200, ((Obj*)DAT_0107a104)->FUN_0076ff40(1));
+            if (bB && ((Obj*)DAT_0107a104)->PlayerCharacter_Get3D_2(1)) {
+                Obj* found = (Obj*)BSFaceGenMorphData_DynamicCast(&DAT_0108f200, ((Obj*)DAT_0107a104)->PlayerCharacter_Get3D_2(1));
                 if (found && found != unk48->unk18)
                     found->v055(unk48, 1);
                 unk48->m_kLocalRotate = unk48->GetParent()->GetWorldRotate().Inverse() * kRotate;
@@ -47515,9 +47553,9 @@ void COwner::FUN_006b4dc0()
     }
 
     if (bB || bA)
-        FUN_006b1e40(0);
+        MagicHitEffect_UpdateParentCell(0);
     else
-        FUN_006b1e40(unk48);
+        MagicHitEffect_UpdateParentCell(unk48);
 }
 
 } // namespace
@@ -47525,22 +47563,22 @@ void COwner::FUN_006b4dc0()
 // @f3 0x006b3110
 namespace f3m_006b3110 {
 namespace SmallExtraSize {
-struct Info {int unk00;int unk04;int unk08;void* key;};extern int DAT_01091f04;void* FUN_00424d50(int*,void*);unsigned short FUN_004ea010(void*);
+struct Info {int unk00;int unk04;int unk08;void* key;};extern int DAT_01091f04;void* BSFaceGenMorphData_DynamicCast(int*,void*);unsigned short TESObjectREFR_GetControllerManagerSaveSize(void*);
 struct Owner {
  int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;
  Info* info;
- unsigned short FUN_006b1a80(int,int);
- unsigned short FUN_006b3110(int,int);
+ unsigned short MagicHitEffect_GetSaveSize(int,int);
+ unsigned short MagicModelHitEffect_GetSaveSize_2(int,int);
 };
 // pdb: MagicModelHitEffect::GetSaveSize | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget
-unsigned short Owner::FUN_006b3110(int first,int second){
- unsigned short size=FUN_006b1a80(first,second)+2;
+unsigned short Owner::MagicModelHitEffect_GetSaveSize_2(int first,int second){
+ unsigned short size=MagicHitEffect_GetSaveSize(first,second)+2;
  Info* path = info;
  if(path){
   path = (Info*)path->key;
-  void* extra=FUN_00424d50(&DAT_01091f04,path);
-  if(extra)size+=FUN_004ea010(extra);
+  void* extra=BSFaceGenMorphData_DynamicCast(&DAT_01091f04,path);
+  if(extra)size+=TESObjectREFR_GetControllerManagerSaveSize(extra);
  }
  return size;
 }
@@ -47569,21 +47607,21 @@ struct ScaleNode : f3m_006a9100::Node {
 struct Effect : f3m_006a9100::Owner {
     Sound m_kSound;
     Light* m_pkLight;
-    void FUN_006b3b70(int a, int b);
+    void MagicProjectile_InitLoadGame(int a, int b);
     Sound MobileObject_PlaySound(unsigned int id, int a, int b, int c);
     Base* GetBase() { return reinterpret_cast<Base*>(unk98); }
     f3m_006a9100::Node* GetNode() {
         return static_cast<f3m_006a9100::Node*>(reinterpret_cast<f3m_006b0ef0::Owner6b0ef0*>(this)->Get3D());
     }
-    void FUN_006a9a80(int a, int b);
+    void MagicBallProjectile_InitLoadGame(int a, int b);
 };
 
 // pdb: MagicBallProjectile::InitLoadGame | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiOldFlags
-void Effect::FUN_006a9a80(int a, int b)
+void Effect::MagicBallProjectile_InitLoadGame(int a, int b)
 {
-    FUN_006b3b70(a, b);
-    FUN_006a9100();
+    MagicProjectile_InitLoadGame(a, b);
+    MagicBallProjectile_Init3D();
     reinterpret_cast<f3m_006b0ef0::Link6b0ef0*>(unk3c)->TESObjectCELL_AddReference(
         reinterpret_cast<f3m_006b0ef0::Owner6b0ef0*>(this), 0);
     if (unka4 != 2 && GetBase()->GetSound()) {
@@ -47603,12 +47641,12 @@ void Effect::FUN_006a9a80(int a, int b)
         m_pkLight = new Light(GetBase()->GetLight()->GetFormID(), reinterpret_cast<f3m_006b0ef0::Owner6b0ef0*>(this)->Get3D());
         if (unka4 == 2 && m_pkLight) {
             f3m_006a9100::Node* node = GetNode();
-            Manager* manager = f3m_006b2e30::Task1796::FUN_00424d50(
+            Manager* manager = f3m_006b2e30::Task1796::BSFaceGenMorphData_DynamicCast(
                 &f3m_006b2e30::Task1796::DAT_01091f04, node ? node->GetKey() : 0);
             if (manager) {
                 Sequence* sequence = manager->FUN_0044dbf0(FixedString(DAT_00dc0a00));
                 if (sequence) {
-                    m_pkLight->FUN_006b1f80(0, (float)(sequence->start * DAT_00dbe5e0));
+                    m_pkLight->MagicLight_Fade(0, (float)(sequence->start * DAT_00dbe5e0));
                     m_pkLight->SetFade(oldFade);
                 }
             }
@@ -47666,7 +47704,7 @@ struct Proc {
 
 struct Counter {
     int unk00, unk04, unk08;
-    bool FUN_00403250();
+    bool EffectItemList_IsHostile();
 };
 
 struct Target {
@@ -47676,7 +47714,7 @@ struct Target {
 
 struct Owner {
     void* FUN_006ad230();
-    bool FUN_006ae070(Proc* a, Target* b);
+    bool MagicCaster_CheckWillKill(Proc* a, Target* b);
 };
 
 float FUN_00401e20(float, float);
@@ -47688,13 +47726,13 @@ using namespace N6ae070;
 
 // pdb: MagicCaster::CheckWillKill | MagicCaster.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTarget, apSpell
-bool Owner::FUN_006ae070(Proc* a, Target* b)
+bool Owner::MagicCaster_CheckWillKill(Proc* a, Target* b)
 {
     if (!a || !b) return false;
     if (!a->Get()) return false;
     if (!a->Get()->IsValid()) return false;
     if (!a->Get()->Ref()) return false;
-    if (!b->counter.FUN_00403250()) return false;
+    if (!b->counter.EffectItemList_IsHostile()) return false;
     void* t = FUN_006ad230();
     Base* actor = a->Get();
     float base = actor->TESObjectREFR_GetHealth();
@@ -47778,12 +47816,12 @@ struct Effect {
     bool Removed() { return IsFlagSet(EFFECT_DEAD); }
     bool Alive() { return !Removed(); }
     bool HasConditions() { return ((unsigned int)flags >> 7) & 1; }
-    void FUN_006a27e0(float);
+    void ActiveEffect_UpdateEffect(float);
 };
 struct Node {
     Effect* data;
     Node* next;
-    void FUN_00421610(Effect**);
+    void BSSimpleList_Remove(Effect**);
 };
 struct Actor { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; void* process; };
 struct MagicTarget {
@@ -47798,21 +47836,21 @@ struct MagicTarget {
     bool FUN_006b6d50(MagicItem*, Effect*);
     bool MagicTarget_IsAddicted(MagicItem*, int);
     void FUN_006b7a20();
-    void FUN_006b8190(float);
+    void MagicTarget_UpdateTarget(float);
 };
 struct Base00 { virtual void v00(); int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; };
 struct ValueOwner { virtual void v00(); virtual void v04(); virtual int GetValue(int); };
 struct Player : Base00, MagicTarget, ValueOwner {};
 extern Player* DAT_0107a104;
-struct Manager { void FUN_006f36f0(Effect*); };
+struct Manager { void MagicTarget_RemoveEffect(Effect*); };
 extern Manager* DAT_0107a79c;
 int __cdecl FUN_00403230(char*, int, const char*, ...);
-void __cdecl FUN_0061b850(const char*, int, int, const char*, float);
+void __cdecl Interface_ShowMessage(const char*, int, int, const char*, float);
 TESForm* __cdecl FUN_00508e40(int);
-void __cdecl FUN_004c27e0(TESImageSpaceModifier*, float, int);
+void __cdecl ImageSpaceModifierInstanceForm_TriggerIfNotActive(TESImageSpaceModifier*, float, int);
 // pdb: MagicTarget::UpdateTarget | MagicTarget.obj | fnv360_0822_retail, ustr, medium
 // pdb params: afSecondsElapsed
-void MagicTarget::FUN_006b8190(float dt) {
+void MagicTarget::MagicTarget_UpdateTarget(float dt) {
     Node* head = GetList();
     Node* cur = head;
     if (v0c()) {
@@ -47831,7 +47869,7 @@ void MagicTarget::FUN_006b8190(float dt) {
             if (bshouldUpdate && (e->mode == 1 || e->mode == 4 || e->mode == 10) && e->context->data->Enabled() && e->started)
                 bshouldUpdate = e->HasConditions() || e->unk44;
             if (bshouldUpdate)
-                e->FUN_006a27e0(dt);
+                e->ActiveEffect_UpdateEffect(dt);
             if (!bdead && e->finished) {
                 e->flags |= 0x80000000;
                 MagicItem* item = e->item;
@@ -47844,12 +47882,12 @@ void MagicTarget::FUN_006b8190(float dt) {
                     } else {
                         FUN_00403230(buffer, 0x104, FUN_00f653b8, item->Name());
                     }
-                    FUN_0061b850(buffer, 0, 0, "UIHealthChemsWearOff", 2.0f);
+                    Interface_ShowMessage(buffer, 0, 0, "UIHealthChemsWearOff", 2.0f);
                     {
                         AlchemyItem* potion = dynamic_cast<AlchemyItem*>(item);
                         if (potion && potion->unkc0) {
                             TESImageSpaceModifier* modifier = dynamic_cast<TESImageSpaceModifier*>(FUN_00508e40(0x14));
-                            if (modifier) FUN_004c27e0(modifier, 1.0f, 0);
+                            if (modifier) ImageSpaceModifierInstanceForm_TriggerIfNotActive(modifier, 1.0f, 0);
                         }
                     }
                 }
@@ -47858,9 +47896,9 @@ done:
             if (e->Removed()) {
                 if (cur == head) next = cur;
                 Effect* self = e;
-                GetList()->FUN_00421610(&self);
+                GetList()->BSSimpleList_Remove(&self);
                 Remove(e);
-                if (DAT_0106cd30 > 1 && DAT_0107af89) DAT_0107a79c->FUN_006f36f0(e);
+                if (DAT_0106cd30 > 1 && DAT_0107af89) DAT_0107a79c->MagicTarget_RemoveEffect(e);
                 else e->Destroy(1);
             }
         }
@@ -47872,17 +47910,18 @@ done:
 }
 
 // @f3 0x006b3610
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006b3610 {
 struct Vector3 { float x, y, z; };
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Manager { void FUN_0078bce0(void* p, int v, int a, int b, int c); };
 extern Manager DAT_0107c0a0;
 struct Timer { int unk00; int unk04; int unk08; int unk0c; int unk10; unsigned int time14; };
-struct ProjectileBase { int FUN_004049d0(); };
+struct ProjectileBase { int EffectSetting_GetProjectileType(); };
 struct Allocated {
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct FUN_006aa2b0 : Allocated {
     FUN_006aa2b0(void* a, int d, Timer* timer, unsigned int time, Vector3 first, Vector3 second, unsigned int b, unsigned int c);
@@ -47903,12 +47942,12 @@ struct FUN_006b6bc0 : Allocated {
 
 // pdb: MagicProjectile::Launch | MagicProjectile.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCaster, apData3D, apLight, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation
-void __cdecl FUN_006b3610(void* a, unsigned int b, unsigned int c, int d, Timer* timer, ProjectileBase* projectile,
+void __cdecl MagicProjectile_Launch(void* a, unsigned int b, unsigned int c, int d, Timer* timer, ProjectileBase* projectile,
                           Vector3 first, Vector3 second)
 {
     void* result = 0;
     unsigned int currentTime = projectile ? (unsigned int)projectile : timer->time14;
-    switch (projectile->FUN_004049d0()) {
+    switch (projectile->EffectSetting_GetProjectileType()) {
     case 0:
         result = new FUN_006aa2b0(a, d, timer, currentTime, first, second, b, c);
         break;
@@ -47932,14 +47971,14 @@ extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
 namespace f3m_006b3260 {
 namespace n6b3260 {
 extern char DAT_00f4e9f4[], DAT_00f50b30[];
-struct Pool { void* FUN_0086b930(unsigned int n); void FUN_0086ba60(void* p); };
+struct Pool { void* MemoryManager_Allocate(unsigned int n); void MemoryManager_Deallocate(void* p); };
 extern Pool DAT_01090a78;
 struct NiRTTI;
 extern NiRTTI DAT_01091f04;
 struct NiObject;
-void* __cdecl FUN_00424d50(NiRTTI* t, NiObject* o);
+void* __cdecl BSFaceGenMorphData_DynamicCast(NiRTTI* t, NiObject* o);
 struct Obj;
-void __cdecl FUN_004ea1a0(void* node, Obj* o, float f);
+void __cdecl TESObjectREFR_LoadControllerManager(void* node, Obj* o, float f);
 struct Obj { int unk00; int unk04; int unk08; NiObject* mc; NiObject* GetObject() { return mc; } };
 struct Named {
     virtual void v0();
@@ -48198,14 +48237,14 @@ struct Self {
     void* m2c;
     Obj* m30;
     Obj* GetRetained() { return m30; }
-    void FUN_008dae70(A* a, Actor* b, int c);
-    void FUN_006b3260(A* a, Actor* b, void* c);
+    void MagicHitEffect_FinishInitLoadGame(A* a, Actor* b, int c);
+    void MagicModelHitEffect_FinishInitLoadGame(A* a, Actor* b, void* c);
 };
 // pdb: MagicModelHitEffect::FinishInitLoadGame | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget, apData
-void Self::FUN_006b3260(A* a, Actor* b, void* c)
+void Self::MagicModelHitEffect_FinishInitLoadGame(A* a, Actor* b, void* c)
 {
-    FUN_008dae70(a, b, 0);
+    MagicHitEffect_FinishInitLoadGame(a, b, 0);
     void* old = m2c;
     if (a)
         m2c = a->mc->m14->m18.V14();
@@ -48221,7 +48260,7 @@ void Self::FUN_006b3260(A* a, Actor* b, void* c)
     unsigned short out;
     DAT_01079ca4->FUN_006db490(&out, 2);
     if (GetRetained()) {
-        void* node = FUN_00424d50(&DAT_01091f04, GetRetained()->GetObject());
+        void* node = BSFaceGenMorphData_DynamicCast(&DAT_01091f04, GetRetained()->GetObject());
         if (node) {
             float scale = -1.0f;
             if (b && b->V100() && a) {
@@ -48229,11 +48268,11 @@ void Self::FUN_006b3260(A* a, Actor* b, void* c)
                 if (p && p->V1b4())
                     scale = p->V1b4()->md0;
             }
-            FUN_004ea1a0(node, GetRetained(), scale);
+            TESObjectREFR_LoadControllerManager(node, GetRetained(), scale);
         }
     }
     DAT_01079ca4->m14 = saved;
-    DAT_01090a78.FUN_0086ba60(old);
+    DAT_01090a78.MemoryManager_Deallocate(old);
     V94(0.0f);
 }
 }
@@ -48263,19 +48302,19 @@ struct Node { virtual void v000(); virtual void v004(); virtual void v008(); vir
 };
 struct Obj { Flags FUN_00424270(); };
 struct Data { int unk000; int unk004; int unk008; int unk00c; Obj* unk10; };
-Data* __cdecl FUN_00477d90(void* p);
-void __cdecl FUN_006a3920(Obj* o);
+Data* __cdecl FindFirstCollisionObject(void* p);
+void __cdecl bhkTelekinesisListener_RemoveTelekinesisListeners(Obj* o);
 struct Listener { void FUN_00ad2840(int v); };
-Listener* __cdecl FUN_00424d50(void* table, void* key);
+Listener* __cdecl BSFaceGenMorphData_DynamicCast(void* table, void* key);
 extern char DAT_0116eeec;
-struct Heap { void* FUN_0086b930(unsigned size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 void* __cdecl FUN_0089eb90(unsigned size);
 void __cdecl FUN_0089ebb0(void* p);
 struct FUN_006a3650 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18;
-    static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     FUN_006a3650(Node* ref, Obj* obj, Flags flags);
 };
 struct Actor { void FUN_006bb6b0(Vec3* out); };
@@ -48285,9 +48324,9 @@ struct Controller {
     int unk598; int unk59c; int unk5a0;
     float unk5a4;
     Actor* Get594() { return unk594; }
-    void FUN_00780cc0();
+    void PlayerCharacter_DestroyMouseSpring();
     void PlayerCharacter_CreateMouseSpring(Node* ref, int kind, float value);
-    void FUN_00701790(Vec3* a, Vec3* b, int c);
+    void Actor_GetEyeVector(Vec3* a, Vec3* b, int c);
 };
 extern Controller* DAT_0107a104;
 struct Save { bool FUN_008257f0(); };
@@ -48301,7 +48340,7 @@ struct FUN_006b5c50 {
     virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
     virtual bool vc0();
 };
-struct Registry { void FUN_00793f90(FUN_006b5c50* e); };
+struct Registry { void ProcessLists_AddTempEffect(FUN_006b5c50* e); };
 extern Registry DAT_0107c0a0;
 struct Base14 { int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; void* unk78; };
 struct Base0c {
@@ -48318,10 +48357,10 @@ struct Self {
     Node* unk58;
     void* Data78() { return unk0c->Get14()->unk78; }
     void FUN_006a2e00(int a);
-    void FUN_006bb970();
+    void TelekinesisEffect_CreateSpring();
 };
 // pdb: TelekinesisEffect::CreateSpring | TelekinesisEffect.obj | fnv360_0822_retail, call_seq, medium
-void Self::FUN_006bb970()
+void Self::TelekinesisEffect_CreateSpring()
 {
     Node* r = unk58;
     if (r && unk28) {
@@ -48329,24 +48368,24 @@ void Self::FUN_006bb970()
         if (f0->unk04 != 0x1b) {
             void* p = r->v1d0();
             if (p) {
-                Data* d = FUN_00477d90(p);
+                Data* d = FindFirstCollisionObject(p);
                 if (d) {
                     Obj* o = d->unk10;
                     if (o) {
-                        FUN_006a3920(o);
+                        bhkTelekinesisListener_RemoveTelekinesisListeners(o);
                         if ((o->FUN_00424270().value & 0x7f) == 4 || (o->FUN_00424270().value & 0x7f) == 5) {
                             new FUN_006a3650(unk58, o, o->FUN_00424270());
-                        Listener* l = FUN_00424d50(&DAT_0116eeec, p);
+                        Listener* l = BSFaceGenMorphData_DynamicCast(&DAT_0116eeec, p);
                         if (l)
                             l->FUN_00ad2840(6);
                         if (DAT_0107a104->unk594)
-                            DAT_0107a104->FUN_00780cc0();
+                            DAT_0107a104->PlayerCharacter_DestroyMouseSpring();
                         if (!DAT_01079ca4->FUN_008257f0())
                             unk50 = 10000.0f;
                         DAT_0107a104->PlayerCharacter_CreateMouseSpring(unk58, 3, unk50);
                         Vec3 a;
                         Vec3 b;
-                        DAT_0107a104->FUN_00701790(&a, &b, 1);
+                        DAT_0107a104->Actor_GetEyeVector(&a, &b, 1);
                         if (!DAT_01079ca4->FUN_008257f0()) {
                             Vec3 v;
                             DAT_0107a104->Get594()->FUN_006bb6b0(&v);
@@ -48361,7 +48400,7 @@ void Self::FUN_006bb970()
                         if (unk0c->unk14->unk78) {
                             FUN_006b5c50* e = new FUN_006b5c50(unk58, Data78(), -1.0f);
                             if (e->vc0())
-                                DAT_0107c0a0.FUN_00793f90(e);
+                                DAT_0107c0a0.ProcessLists_AddTempEffect(e);
                             else
                                 e->Destroy(1);
                         }
@@ -48381,14 +48420,15 @@ void Self::FUN_006bb970()
 }
 
 // @f3 0x006af9e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006af9e0 {
 namespace Task1977 {
 struct Vec {float x,y,z;};struct Caster;struct Ref;struct Spell;struct Effect;
 struct Special {const char* item;Special* next;Special():item(0),next(0){}void FUN_006c8220();~Special(){FUN_006c8220();}};
 struct Setting {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned flags;bool Has(unsigned f){return (flags&f)!=0;}};
-struct Item {unsigned unk00,unk04,unk08;int type;unsigned unk10;Setting* setting;Setting* GetSetting(){return setting;}float FUN_00402690();};
+struct Item {unsigned unk00,unk04,unk08;int type;unsigned unk10;Setting* setting;Setting* GetSetting(){return setting;}float EffectItem_GetRawCost();};
 struct Effect {virtual ~Effect();unsigned unk04,unk08,unk0c,unk10,unk14,flags;void AddFlags(unsigned f){flags|=f;}void FUN_006a1730(float);};
-struct Node {Item* item;Node* next;Item** GetItem(){return &item;}Node* Next(){return next;}};struct Prefix {unsigned unknown;};struct List : Prefix,Node {Item* FUN_00403750(int,int);int FUN_004037f0();};
+struct Node {Item* item;Node* next;Item** GetItem(){return &item;}Node* Next(){return next;}};struct Prefix {unsigned unknown;};struct List : Prefix,Node {Item* EffectItemList_GetCostliestEffect(int,int);int EffectItemList_GetAssociatedSkill();};
 struct SpellBase {virtual void v0();
 virtual void v1();
 virtual void v2();
@@ -48397,7 +48437,7 @@ virtual void v4();
 virtual void v5();
 virtual int GetSpellType();unsigned unk04,unk08;};struct Spell:SpellBase,List {};
 struct MagicTarget {virtual bool Apply(Caster*,Spell*,Effect*,bool);};
-struct Stats {int FUN_004049d0();};
+struct Stats {int EffectSetting_GetProjectileType();};
 struct Ref {virtual void v0();
 virtual void v1();
 virtual void v2();
@@ -48706,21 +48746,21 @@ virtual void v18();
 virtual Effect* CreateActiveEffect(Spell*,Item*,int);Ref* FUN_006ad230();
 void FUN_006ae670(Spell*,int,Vec,Special*);
 __declspec(noalias) void FUN_006adc20(Spell*,Effect*,int,Vec,MagicTarget*,Ref*,Special*,bool*,float);
-void FUN_006ae960(Vec,int,Spell*,Item*,Special*,float,float);
-bool FUN_006ae070(MagicTarget*,Spell*);
-void FUN_006ae220(Ref*,Vec,Item*,float);
-void FUN_006af9e0(Spell*,int,Vec,Ref*,Ref*,int,float,float);
+void MagicCaster_DoExplosion(Vec,int,Spell*,Item*,Special*,float,float);
+bool MagicCaster_CheckWillKill(MagicTarget*,Spell*);
+void MagicCaster_ExplodeActor(Ref*,Vec,Item*,float);
+void MagicCaster_FindTargets_2(Spell*,int,Vec,Ref*,Ref*,int,float,float);
 };
 
 // pdb: MagicCaster::FindTargets | MagicCaster.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apSpell, apCell, aLocation, apProjectile, apCollidee, abLoadCast, afPowerScale, afAreaScale
-void Caster::FUN_006af9e0(Spell* spell, int flags, Vec position, Ref* source, Ref* target,
+void Caster::MagicCaster_FindTargets_2(Spell* spell, int flags, Vec position, Ref* source, Ref* target,
                                    int unused, float effectiveness, float magnitude)
 {
     List* targets = spell;
     float entry = spell->GetSpellType() == 0 ? GetCasterEffectiveness(false, 0.0f) : 1.0f;
     entry *= effectiveness;
-    Item* notified = spell->FUN_00403750(2, 0);
+    Item* notified = spell->EffectItemList_GetCostliestEffect(2, 0);
     Special special;
     special.FUN_006c8220();
     FUN_006ae670(spell, 2, position, &special);
@@ -48749,7 +48789,7 @@ void Caster::FUN_006af9e0(Spell* spell, int flags, Vec position, Ref* source, Re
                     if ((ref && !modifier && spell->GetSpellType() == 0) || spell->GetSpellType() == 5)
                     {
                         modifier = true;
-                        ref->NotifySpell(spell->FUN_004037f0(),1,0.0f);
+                        ref->NotifySpell(spell->EffectItemList_GetAssociatedSkill(),1,0.0f);
                     }
                 }
             }
@@ -48759,17 +48799,17 @@ void Caster::FUN_006af9e0(Spell* spell, int flags, Vec position, Ref* source, Re
         }
         targets = static_cast<List*>(targets->Next());
     }
-    bool primary = source->stats->FUN_004049d0() == 3;
-    Item* secondary = spell->FUN_00403750(2, 1);
+    bool primary = source->stats->EffectSetting_GetProjectileType() == 3;
+    Item* secondary = spell->EffectItemList_GetCostliestEffect(2, 1);
     if (primary == 0)
     {
         if (secondary)
-            FUN_006ae960(position, flags, spell, secondary, &special, effectiveness, magnitude);
+            MagicCaster_DoExplosion(position, flags, spell, secondary, &special, effectiveness, magnitude);
         else if (target && target->IsActor() && notified && notified->GetSetting()->Has(0x20000000))
         {
             Ref* actor = target;
-            if (FUN_006ae070(reinterpret_cast<MagicTarget*>(&actor->caster), spell))
-                FUN_006ae220(actor, position, notified, notified->FUN_00402690());
+            if (MagicCaster_CheckWillKill(reinterpret_cast<MagicTarget*>(&actor->caster), spell))
+                MagicCaster_ExplodeActor(actor, position, notified, notified->EffectItem_GetRawCost());
         }
     }
     special.FUN_006c8220();
@@ -48796,14 +48836,14 @@ struct ActorAux:Slots<263>{virtual Aux* Get();};
 struct Actor {float AdjustRot(int n){return ((Adjust*)this)->Get(n);}float FUN_00765430();Aux* GetAux(){return ((ActorAux*)this)->Get();}};
 struct Effect {float Distance()const{return *(const float*)((const char*)this+0x74);}};
 struct Item;
-struct Effects {Item* FUN_00403750(int,int);};
-struct Spell {unsigned a,b,c;Effects effects;Effect* FUN_004060d0(int);};
+struct Effects {Item* EffectItemList_GetCostliestEffect(int,int);};
+struct Spell {unsigned a,b,c;Effects effects;Effect* MagicItem_GetAVEffect(int);};
 struct Node {const Point& Pos()const{return *(const Point*)((const char*)this+0x8c);}};
-struct Setting {unsigned type;float value;float* FUN_00401eb0();};extern Setting DAT_00f62618;
+struct Setting {unsigned type;float value;float* Setting_GetFloat();};extern Setting DAT_00f62618;
 Point FUN_007b9c70(Ref*,Ref*,float,float,int);
-Point FUN_007b91a0(Point,Ref*,float,float,int);
+Point CombatUtilities_GetAngleToProjectedTarget(Point,Ref*,float,float,int);
 struct Caster;
-void FUN_006b3610(Caster*,int,void*,Spell*,Item*,Effect*,Point,Point);
+void MagicProjectile_Launch(Caster*,int,void*,Spell*,Item*,Effect*,Point,Point);
 struct Caster {
 virtual void slot0();
 virtual void slot1();
@@ -48819,20 +48859,20 @@ virtual void slot10();
 virtual Ref* GetCasterReference();virtual Node* GetMagicNode();virtual Spell* GetSelectedMagicItem();virtual void slot14();virtual void slot15();virtual void slot16();virtual Target* GetCurrentMagicTarget();
 void* apTargetLight;
 Actor* GetCasterActor(){Ref* r=GetCasterReference();return r&&((IsActor*)r)->Get()?(Actor*)((char*)this-0x80):0;}
-void FUN_006ad450();
+void MagicCaster_FireProjectile();
 };
 // pdb: MagicCaster::FireProjectile | MagicCaster.obj | fnv360_0822_retail, call_gap, medium
-void Caster::FUN_006ad450(){
+void Caster::MagicCaster_FireProjectile(){
  if(!GetSelectedMagicItem())return;
  Ref* s=GetCasterReference();Actor* h=GetCasterActor();Ref* p=GetCurrentMagicTarget()?GetCurrentMagicTarget()->Reference():0;
- Item* i=GetSelectedMagicItem()->effects.FUN_00403750(2,0);Effect* a=GetSelectedMagicItem()->FUN_004060d0(0);
+ Item* i=GetSelectedMagicItem()->effects.EffectItemList_GetCostliestEffect(2,0);Effect* a=GetSelectedMagicItem()->MagicItem_GetAVEffect(0);
  if(!i)return;
  if(s){Point b;Point q=DAT_0108ec68;Point cf=DAT_0108ec68;
  if(h){cf.z=h->AdjustRot(0);cf.x=h->FUN_00765430();b=*s->Pos();float delta=s->Upper().z-s->Lower().z;q.z=delta*DAT_00de7d18;b+=q;}
  else{float distance=a->Distance()*DAT_00f62618.value;const Point& rot=s->Rotation();cf=FUN_007b9c70(s,p,distance,0.0f,2)+rot;b=*s->Pos();b.z+=(s->Upper().z-s->Lower().z)*0.5;}
  Node* eb=GetMagicNode();if(eb)b=eb->Pos();
- if(this!=(DAT_0107a104?(Caster*)((char*)DAT_0107a104+0x80):0)&&h&&p){float aAux=*DAT_00f62618.FUN_00401eb0()*(a?a->Distance():1.0f);float mode=0;Aux* aux=h->GetAux();int elev=aux?aux->FUN_007995b0():1;cf=FUN_007b91a0(b,p,aAux,mode,elev);}
- FUN_006b3610(this,0,apTargetLight,GetSelectedMagicItem(),i,a,b,cf);apTargetLight=0;
+ if(this!=(DAT_0107a104?(Caster*)((char*)DAT_0107a104+0x80):0)&&h&&p){float aAux=*DAT_00f62618.Setting_GetFloat()*(a?a->Distance():1.0f);float mode=0;Aux* aux=h->GetAux();int elev=aux?aux->FUN_007995b0():1;cf=CombatUtilities_GetAngleToProjectedTarget(b,p,aAux,mode,elev);}
+ MagicProjectile_Launch(this,0,apTargetLight,GetSelectedMagicItem(),i,a,b,cf);apTargetLight=0;
  }
 }
 }
@@ -48845,11 +48885,11 @@ extern const char DAT_00dc0a00[];
 extern const float DAT_00f625f8;
 extern const float DAT_00f62604;
 extern const float DAT_00f62610;
-char* __cdecl FUN_008242a0(const char* s);
+char* __cdecl NiGlobalStringTable_AddString(const char* s);
 
 struct Str95d0 {
     char* data;
-    Str95d0(const char* s) : data(FUN_008242a0(s)) {}
+    Str95d0(const char* s) : data(NiGlobalStringTable_AddString(s)) {}
     ~Str95d0()
     {
         if (data != FUN_00e207a8)
@@ -48900,7 +48940,7 @@ struct Seq95d0 {
     int unk40;
     int unk44;
     float unk48;
-    void FUN_008aecd0(int a, int b, float c, float d, int e, int f);
+    void NiControllerSequence_Activate(int a, int b, float c, float d, int e, int f);
 };
 
 struct SeqMap95d0 {
@@ -49077,7 +49117,7 @@ struct Ref95d0 {
     virtual void v0F8();
     virtual void v0FC();
     virtual bool v100();
-    bool FUN_006f7ba0();
+    bool Actor_GetGhost();
 };
 
 struct Flags95d0 {
@@ -49422,12 +49462,12 @@ struct Actor95d0 {
     int unk41C;
     int unk420;
     Holder95d0* unk424;
-    void FUN_0061f4f0(unsigned int* out);
+    void bhkCharacterController_GetCollisionFilter(unsigned int* out);
     Holder95d0* GetHolder() { return unk424; }
 };
 
 struct Mgr94_95d0 {
-    int FUN_00402310();
+    int EffectItem_GetArea();
 };
 struct Form98_95d0 {
     int unk00;
@@ -49478,7 +49518,7 @@ struct Snd95d0 {
     int unk04;
     int unk08;
     void FUN_00bd0290(float x, float y, float z);
-    void FUN_00bd00c0(int a);
+    void BSSoundHandle_Play(int a);
 };
 struct Audio95d0 {
     Snd95d0 FUN_00bcfbb0(Node95d0* obj, int flags);
@@ -49490,14 +49530,14 @@ struct Timer95d0 {
 };
 struct Self95d0;
 struct Proc8C_95d0 {
-    void FUN_006af9e0(int a, int b, Pt95d0 pos, Self95d0* self, Ref95d0* ref, int c, float d, float e);
+    void MagicCaster_FindTargets_2(int a, int b, Pt95d0 pos, Self95d0* self, Ref95d0* ref, int c, float d, float e);
 };
 struct Node_b8_95d0 {
-    void FUN_006b1f80(int a, float b);
+    void MagicLight_Fade(int a, float b);
 };
 inline bool IsBusy95d0(Ref95d0* r)
 {
-    return r && r->v100() && r->FUN_006f7ba0();
+    return r && r->v100() && r->Actor_GetGhost();
 }
 inline float Scale95d0(float v) { return (float)(v * 0.75); }
 
@@ -49745,28 +49785,28 @@ struct Self95d0 {
     int unkB0;
     int unkB4;
     Node_b8_95d0* unkB8;
-    void FUN_004eeae0(Pt95d0* pos);
-    Actor95d0* FUN_00764ea0();
-    void FUN_006b3c60(Pt95d0 a, Pt95d0 b, int c);
-    void FUN_006a95d0(Pt95d0 pos, int arg, Ref95d0* ref, bool skip);
+    void TESObjectREFR_SetLocationOnReference(Pt95d0* pos);
+    Actor95d0* MobileObject_GetCharController();
+    void MagicProjectile_ApplyCollisionForce(Pt95d0 a, Pt95d0 b, int c);
+    void MagicBallProjectile_Collide(Pt95d0 pos, int arg, Ref95d0* ref, bool skip);
 };
 
 // pdb: MagicBallProjectile::Collide | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aContactPoint, apTargetBody, apCollidee, abFizzle
-void Self95d0::FUN_006a95d0(Pt95d0 pos, int arg, Ref95d0* ref, bool skip)
+void Self95d0::MagicBallProjectile_Collide(Pt95d0 pos, int arg, Ref95d0* ref, bool skip)
 {
     if (IsBusy95d0(ref))
         return;
-    float scale = (float)unk94->FUN_00402310() * DAT_00f625f8;
+    float scale = (float)unk94->EffectItem_GetArea() * DAT_00f625f8;
     unkA8 = scale;
     if (scale > DAT_00f62604)
         unkA8 = DAT_00f62604;
     else if (scale < DAT_00f62610)
         unkA8 = DAT_00f62610;
-    FUN_004eeae0(&pos);
+    TESObjectREFR_SetLocationOnReference(&pos);
     Node95d0* node = v1D0();
     if (node) {
-        FUN_006b3c60(pos, node->unk68 * DAT_00f725a4, arg);
+        MagicProjectile_ApplyCollisionForce(pos, node->unk68 * DAT_00f725a4, arg);
         if (!skip) {
             node->unk58 = pos;
             Node95d0* named = node->GetObjectByName(Str95d0(DAT_00e0abc4));
@@ -49776,13 +49816,13 @@ void Self95d0::FUN_006a95d0(Pt95d0 pos, int arg, Ref95d0* ref, bool skip)
     }
     if (unkAC.BSSoundHandle_IsValid())
         unkAC.BSSoundHandle_Stop();
-    if (FUN_00764ea0() && !skip) {
-        if (FUN_00764ea0()->unk290.Get() & 0x8000)
+    if (MobileObject_GetCharController() && !skip) {
+        if (MobileObject_GetCharController()->unk290.Get() & 0x8000)
             v310();
         unsigned int raw;
-        FUN_00764ea0()->FUN_0061f4f0(&raw);
+        MobileObject_GetCharController()->bhkCharacterController_GetCollisionFilter(&raw);
         unsigned int flags = raw | 0x4000;
-        Holder95d0* h = FUN_00764ea0()->GetHolder();
+        Holder95d0* h = MobileObject_GetCharController()->GetHolder();
         if (h) {
             Info95d0* info = h->unk08;
             if (info)
@@ -49795,7 +49835,7 @@ void Self95d0::FUN_006a95d0(Pt95d0 pos, int arg, Ref95d0* ref, bool skip)
         int v3C = unk3C;
         int v90 = unk90;
         Proc8C_95d0* proc = unk8C;
-        proc->FUN_006af9e0(v90, v3C, *v1F4(), this, ref, 0, 1.0f, 1.0f);
+        proc->MagicCaster_FindTargets_2(v90, v3C, *v1F4(), this, ref, 0, 1.0f, 1.0f);
     }
     Node95d0* root = v1D0();
     if (root) {
@@ -49811,11 +49851,11 @@ void Self95d0::FUN_006a95d0(Pt95d0 pos, int arg, Ref95d0* ref, bool skip)
                 }
                 if (seq) {
                     ctrl->NiControllerManager_DeactivateAll(0.0f);
-                    seq->FUN_008aecd0(0, 0, 1.0f, 0.0f, 0, 0);
+                    seq->NiControllerSequence_Activate(0, 0, 1.0f, 0.0f, 0, 0);
                     ctrl->unk08 |= 8;
                     seq->unk48 = -3.402823466e+38F;
                     if (unkB8)
-                        unkB8->FUN_006b1f80(0, Scale95d0(seq->unk30));
+                        unkB8->MagicLight_Fade(0, Scale95d0(seq->unk30));
                 }
             }
         }
@@ -49824,12 +49864,13 @@ void Self95d0::FUN_006a95d0(Pt95d0 pos, int arg, Ref95d0* ref, bool skip)
         Snd95d0 snd = DAT_011790c8->FUN_00bcfbb0(unk98->unk8C->unk0C, 0x102);
         Pt95d0 p = *v1F4();
         snd.FUN_00bd0290(p.x, p.y, p.z);
-        snd.FUN_00bd00c0(0);
+        snd.BSSoundHandle_Play(0);
     }
 }
 }
 
 // @f3 0x006b1c50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace S6b1c50 {
 void* __cdecl FUN_0089eb90(unsigned);
 void __cdecl FUN_0089ebc0(void*);
@@ -49905,16 +49946,16 @@ struct EffectB : Effect {
     EffectB(void* target) { FUN_006b5ae0(target); }
     void FUN_006b5ae0(void*);
 };
-struct Manager { void FUN_00793f90(Effect*); };
+struct Manager { void ProcessLists_AddTempEffect(Effect*); };
 extern Manager DAT_0107c0a0;
-struct Heap { void* FUN_0086b930(unsigned); };
+struct Heap { void* MemoryManager_Allocate(unsigned); };
 extern Heap DAT_01090a78;
 struct List {
     Effect* data;
     List* next;
     List(Effect* e) : data(e), next(0) {}
     void FUN_0049fac0(Effect* const& e);
-    static void* operator new(unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 extern bool DAT_0107adc4;
 extern bool DAT_0107a0f2;
@@ -49923,7 +49964,7 @@ using namespace S6b1c50;
 
 // pdb: MagicHitEffect::InstantiateHitEffects | MagicHitEffect.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apEffect
-List* __cdecl FUN_006b1c50(Owner* owner) {
+List* __cdecl MagicHitEffect_InstantiateHitEffects(Owner* owner) {
     List* list = 0;
     Data* data = owner->form->data;
     if (data->Flag12() && S6b1c50::DAT_0107adc4)
@@ -49931,7 +49972,7 @@ List* __cdecl FUN_006b1c50(Owner* owner) {
     if (!owner->Flag2() && !S6b1c50::DAT_0107a0f2) {
         Effect* effect = new EffectA(owner->source->GetTarget(owner));
         if (effect->Ready()) {
-            S6b1c50::DAT_0107c0a0.FUN_00793f90(effect);
+            S6b1c50::DAT_0107c0a0.ProcessLists_AddTempEffect(effect);
             list = new List(effect);
         } else {
             delete effect;
@@ -49942,7 +49983,7 @@ List* __cdecl FUN_006b1c50(Owner* owner) {
         {
             Effect* entry = effect;
             if (effect->Ready()) {
-                S6b1c50::DAT_0107c0a0.FUN_00793f90(effect);
+                S6b1c50::DAT_0107c0a0.ProcessLists_AddTempEffect(effect);
                 if (list) {
                     list->FUN_0049fac0(entry);
                     return list;
@@ -50110,7 +50151,7 @@ struct F3A00 {
     float unkA4;
     float unkA8;
 
-    void FUN_006b0a00(F3A00Arg* argument);
+    void MagicFogProjectile_AdjustParticles(F3A00Arg* argument);
 };
 
 
@@ -50153,7 +50194,7 @@ inline void ScaleB00(float& v, float s) { v = s * v; }
 inline float MulA00(float a, float b) { return a * b; }
 // pdb: MagicFogProjectile::AdjustParticles | MagicFogProjectile.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apav
-void F3A00::FUN_006b0a00(F3A00Arg* argument)
+void F3A00::MagicFogProjectile_AdjustParticles(F3A00Arg* argument)
 {
     float x = unkA4 * FUN_00f62634;
     float y = unkA8 * FUN_00f6264c;
@@ -50179,7 +50220,7 @@ void F3A00::FUN_006b0a00(F3A00Arg* argument)
     } else {
         if (((F3A00Vt*)argument)->v0C()) {
             for (unsigned i = 0; i < argument->unkA6; ++i)
-                FUN_006b0a00(argument->unkA0[i]);
+                MagicFogProjectile_AdjustParticles(argument->unkA0[i]);
         }
     }
 }
@@ -50187,12 +50228,12 @@ void F3A00::FUN_006b0a00(F3A00Arg* argument)
 
 // @f3 0x006a4960
 namespace f3m_006a4960 {
-extern "C" void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, const void*, const void*, int);
 extern char DAT_00f460fc[], DAT_00f469f4[], DAT_00f6b8b4[], DAT_00f6bacc[], DAT_00f46078[], DAT_00f46b3c[];
-struct Pool { void* FUN_0086b930(unsigned int n); void FUN_0086ba60(void* p); };
+struct Pool { void* MemoryManager_Allocate(unsigned int n); void MemoryManager_Deallocate(void* p); };
 extern Pool DAT_01090a78;
-inline void* DynCast(void* p, const void* from, const void* to) { return FUN_00c0050a(p, 0, from, to, 0); }
-struct Slots { bool FUN_00451f80(int slot, int a, int b); };
+inline void* DynCast(void* p, const void* from, const void* to) { return __RTDynamicCast_2(p, 0, from, to, 0); }
+struct Slots { bool TESBipedModelForm_FillsBipedSlot(int slot, int a, int b); };
 struct Node {
     void* data;
     Node* next;
@@ -50216,8 +50257,8 @@ public:
 struct Wrapper { int unk00, unk04; void* form; };
 class Attachment {
 public:
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     Attachment(Wrapper* source);
     int unk00, unk04, unk08;
 };
@@ -50233,7 +50274,7 @@ struct Item {
 };
 // pdb: BoundItemEffect::FindConflictingBoundItems | BoundItemEffect.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apTarget, apDisplacedItem, apSource
-bool __cdecl FUN_006a4960(Host* host, Wrapper* source, Item* skip) {
+bool __cdecl BoundItemEffect_FindConflictingBoundItems(Host* host, Wrapper* source, Item* skip) {
     Slots* wanted = source ? (Slots*)DynCast(source->form, DAT_00f460fc, DAT_00f469f4) : 0;
     if (host && wanted) {
         ListOwner* list = &host->list;
@@ -50243,7 +50284,7 @@ bool __cdecl FUN_006a4960(Host* host, Wrapper* source, Item* skip) {
                 Form* form = (Form*)DynCast(item->form, DAT_00f46078, DAT_00f46b3c);
                 if (form) {
                     for (int i = 0; i < 0x14; i++) {
-                        if (wanted->FUN_00451f80(i, 0, 0) && form->slots.FUN_00451f80(i, 0, 0) && !item->attachments[i]) {
+                        if (wanted->TESBipedModelForm_FillsBipedSlot(i, 0, 0) && form->slots.TESBipedModelForm_FillsBipedSlot(i, 0, 0) && !item->attachments[i]) {
                             item->attachments[i] = new Attachment(source);
                             return true;
                         }
@@ -50270,14 +50311,14 @@ struct Object {
  virtual void v20();virtual void v24();virtual void v28();virtual void v2c();
  virtual void v30();virtual void v34();virtual void v38();virtual void v3c();
  virtual void attach(Member*);
- void FUN_006aee30(float,int,void*,float,int);
- void FUN_006afd80(Input*,void*);
+ void MagicCaster_FindTargets(float,int,void*,float,int);
+ void MagicCaster_CastAbility(Input*,void*);
 };
 // pdb: MagicCaster::CastAbility | MagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, abLoadCast
-void Object::FUN_006afd80(Input* input,void* context) {
+void Object::MagicCaster_CastAbility(Input* input,void* context) {
  Member* member=&input->member;
- if(member->type()==4){attach(member);FUN_006aee30(0.0f,0,context,1.0f,0);}
+ if(member->type()==4){attach(member);MagicCaster_FindTargets(0.0f,0,context,1.0f,0);}
 }
 }
 }   // namespace f3m_006afd80
@@ -50336,12 +50377,12 @@ virtual void vb8();
 virtual void vbc();
 virtual void rebuild();
 int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;float value;unsigned char flag;
-void FUN_008cbd30(void*);void FUN_006b4bb0(void*);
+void CombatProcedureUseCombatItem_InitLoadGame(void*);void MagicShaderHitEffect_FinishLoadGame(void*);
 };
 // pdb: MagicShaderHitEffect::FinishLoadGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Object::FUN_006b4bb0(void* arg) {
-FUN_008cbd30(arg);float saved=value;unsigned char savedFlag=flag;rebuild();value=saved;flag=savedFlag;reset(0.0f);
+void Object::MagicShaderHitEffect_FinishLoadGame(void* arg) {
+CombatProcedureUseCombatItem_InitLoadGame(arg);float saved=value;unsigned char savedFlag=flag;rebuild();value=saved;flag=savedFlag;reset(0.0f);
 }
 }
 }   // namespace f3m_006b4bb0
@@ -50468,10 +50509,10 @@ virtual void v1c8();
 virtual void v1cc();
 virtual void* active();int unk04;unsigned flags;bool blocked()const{return(flags>>5)&1;}
 };
-struct Object {int unk00,unk04;float threshold;int unk0c,unk10,unk14,unk18;Owner* owner;float elapsed;bool triggered;bool FUN_006b1a20(float);};
+struct Object {int unk00,unk04;float threshold;int unk0c,unk10,unk14,unk18;Owner* owner;float elapsed;bool triggered;bool MagicHitEffect_Update(float);};
 // pdb: MagicHitEffect::Update | MagicHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afTimeDelta
-bool Object::FUN_006b1a20(float delta){
+bool Object::MagicHitEffect_Update(float delta){
 elapsed+=delta;
 if(owner && owner->active() && !owner->blocked()) {if(elapsed>threshold)triggered=true;return true;}
 return false;
@@ -50548,44 +50589,45 @@ void Object::FUN_006b23e0(Target* replacement){if(enabled){Target* old=target;if
 // @f3 0x006a1080
 namespace f3m_006a1080 {
 namespace Copy6a1080 {
-struct Object {int unk00;float value04;int value08,value0c;unsigned char value10,value11,value12,value13,value14;unsigned char unk15;unsigned short unk16;int value18;float value1c,value20;int value24,value28,value2c,unk30,unk34,unk38,value3c,unk40,value44;void FUN_006a1080(Object*);};
+struct Object {int unk00;float value04;int value08,value0c;unsigned char value10,value11,value12,value13,value14;unsigned char unk15;unsigned short unk16;int value18;float value1c,value20;int value24,value28,value2c,unk30,unk34,unk38,value3c,unk40,value44;void ActiveEffect_CopyData(Object*);};
 // pdb: ActiveEffect::CopyData | ActiveEffect.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDestination
-void Object::FUN_006a1080(Object* out){out->value04=value04;out->value08=value08;out->value0c=value0c;out->value10=value10;out->value11=value11;out->value12=value12;out->value13=value13;out->value14=value14;out->value1c=value1c;out->value20=value20;out->value24=value24;out->value28=value28;out->value2c=value2c;out->value3c=value3c;out->value18=value18;out->value44=value44;}
+void Object::ActiveEffect_CopyData(Object* out){out->value04=value04;out->value08=value08;out->value0c=value0c;out->value10=value10;out->value11=value11;out->value12=value12;out->value13=value13;out->value14=value14;out->value1c=value1c;out->value20=value20;out->value24=value24;out->value28=value28;out->value2c=value2c;out->value3c=value3c;out->value18=value18;out->value44=value44;}
 }
 }   // namespace f3m_006a1080
 
 // @f3 0x006a6740
 namespace f3m_006a6740 {
 namespace Create6a6740 {
-struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;extern char DAT_00e0a2ac;
+struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;extern char DAT_00e0a2ac;
 struct FUN_006a13f0 {void* vtable;int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; FUN_006a13f0(void*,void*,void*);};
-struct Derived:FUN_006a13f0 {float value;Derived(void* a,void* b,void* c):FUN_006a13f0(a,b,c){value=0;vtable=&DAT_00e0a2ac;}void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}void operator delete(void*);};
+struct Derived:FUN_006a13f0 {float value;Derived(void* a,void* b,void* c):FUN_006a13f0(a,b,c){value=0;vtable=&DAT_00e0a2ac;}void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}void operator delete(void*);};
 // pdb: ConcussionEffect::Instantiate | ConcussionEffect.obj | fnv360_1110_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-Derived* FUN_006a6740(void* a,void* b,void* c){return new Derived(a,b,c);}
+Derived* ConcussionEffect_Instantiate(void* a,void* b,void* c){return new Derived(a,b,c);}
 }
 }   // namespace f3m_006a6740
 
 // @f3 0x006a07d0
 namespace f3m_006a07d0 {
 namespace Create07d0 {
-struct Heap {void* FUN_0086b930(unsigned);}; extern Heap DAT_01090a78;
-struct FUN_006a04c0 {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; FUN_006a04c0(void*,void*,void*);static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);}; extern Heap DAT_01090a78;
+struct FUN_006a04c0 {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; FUN_006a04c0(void*,void*,void*);static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void*);};
 // pdb: AbsorbEffect::Instantiate | AbsorbEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apCaster, apSpell, apEffect
-FUN_006a04c0* FUN_006a07d0(void* a,void* b,void* c){return new FUN_006a04c0(a,b,c);}
+FUN_006a04c0* AbsorbEffect_Instantiate(void* a,void* b,void* c){return new FUN_006a04c0(a,b,c);}
 }
 }   // namespace f3m_006a07d0
 
 // @f3 0x006a11b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a11b0 {
 struct SaveLoadGame6a11b0 {
     int u00, u04, u08, u0c, u10, u14, u18, u1c, u20, u24, u28, u2c, u30, u34, u38, u3c;
     int u40, u44, u48, u4c, u50, u54, u58, u5c, u60, u64, u68, u6c, u70, u74, u78, u7c;
     unsigned char version80;
     void FUN_006db490(void* dst, unsigned int size);
-    unsigned char FUN_006dcdd0(unsigned int* dst, int size);
+    unsigned char TESSaveLoadGame_LoadNumericID(unsigned int* dst, int size);
     void TESSaveLoadGame_AdvanceBuffer(unsigned int size);
 };
 extern SaveLoadGame6a11b0* DAT_01079ca4;
@@ -50612,24 +50654,24 @@ struct Result6a11b0 {
 };
 
 Form6a11b0* __cdecl FUN_00406050(unsigned int id);
-Result6a11b0* __cdecl FUN_00401dd0(int a, Form6a11b0* form, void* item, int b);
+Result6a11b0* __cdecl EffectArchetypes_Activate(int a, Form6a11b0* form, void* item, int b);
 
 // pdb: ActiveEffect::LoadActiveEffect | ActiveEffect.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apActor
-Result6a11b0* __cdecl FUN_006a11b0(int arg0) {
+Result6a11b0* __cdecl ActiveEffect_LoadActiveEffect(int arg0) {
     unsigned short sz = 0x1c;
     if (DAT_01079ca4->version80 >= 0x2a) {
         DAT_01079ca4->FUN_006db490(&sz, 2);
     }
     unsigned int id;
-    DAT_01079ca4->FUN_006dcdd0(&id, 4);
+    DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&id, 4);
     unsigned char idx;
     DAT_01079ca4->FUN_006db490(&idx, 1);
     Form6a11b0* form = FUN_00406050(id);
     if (form) {
         void* item = form->sub0c.EffectItemList_GetEffectItemByIndex(idx);
         if (item) {
-            Result6a11b0* res = FUN_00401dd0(0, form, item, 0);
+            Result6a11b0* res = EffectArchetypes_Activate(0, form, item, 0);
             res->v08(arg0);
             return res;
         }
@@ -50670,7 +50712,7 @@ struct Pool {
     int unk40, unk44;
     void* free48;
     int count4C;
-    void* FUN_008f6800(int blocks, int size);
+    void* hkThreadMemory_onRowEmpty(int blocks, int size);
 };
 
 struct Range {
@@ -50691,7 +50733,7 @@ struct RangePair {
             pool->count4C--;
             pool->free48 = *(void**)p;
         } else {
-            p = pool->FUN_008f6800(2, 4);
+            p = pool->hkThreadMemory_onRowEmpty(2, 4);
         }
         return p;
     }
@@ -50723,10 +50765,10 @@ RangePair* Owner::FUN_006a38a0()
 namespace f3m_006b9760 {
 namespace Update6b9760 {
 struct Global {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; int unk424; int unk428; int unk42c; int unk430; int unk434; int unk438; int unk43c; int unk440; int unk444; int unk448; int unk44c; int unk450; int unk454; int unk458; int unk45c; int unk460; int unk464; int unk468; int unk46c; int unk470; int unk474; int unk478; int unk47c; int unk480; int unk484; int unk488; int unk48c; int unk490; int unk494; int unk498; int unk49c; int unk4a0; int unk4a4; int unk4a8; int unk4ac; int unk4b0; int unk4b4; int unk4b8; int unk4bc; int unk4c0; int unk4c4; int unk4c8; int unk4cc; int unk4d0; int unk4d4; int unk4d8; int unk4dc; int unk4e0; int unk4e4; int unk4e8; int unk4ec; int unk4f0; int unk4f4; int unk4f8; int unk4fc; int unk500; int unk504; int unk508; int unk50c; int unk510; int unk514; int unk518; int unk51c; int unk520; int unk524; int unk528; int unk52c; int unk530; int unk534; int unk538; int unk53c; int unk540; int unk544; int unk548; int unk54c; int unk550; int unk554; int unk558; int unk55c; int unk560; int unk564; int unk568; int unk56c; int unk570; int unk574; int unk578; int unk57c; int unk580; int unk584; int unk588; int unk58c; int unk590; int unk594; int unk598; int unk59c; int unk5a0; int unk5a4; char unk5a8;bool disabled;};extern Global* DAT_0106cdcc;
-struct Actor {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual bool check(int);void Actor_SetGhost(int);void FUN_0071ac50(int,float);};struct Source {Actor* FUN_006b6c70();};struct Link {void* FUN_006ad230();};struct Node {virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac(); virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc(); virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc(); virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void set(int);};void FUN_006a6210(Actor*,void*,int);
-struct Object {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;Source* source;Link* link;int unk2c,unk30,unk34,unk38,unk3c,unk40,unk44;Node* node;int level;void FUN_006b9760();};
+struct Actor {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual bool check(int);void Actor_SetGhost(int);void Actor_Kill(int,float);};struct Source {Actor* MagicTarget_GetTargetAsActor();};struct Link {void* FUN_006ad230();};struct Node {virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac(); virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc(); virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc(); virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void set(int);};void CommandEffect_CleanupCommandedActor(Actor*,void*,int);
+struct Object {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;Source* source;Link* link;int unk2c,unk30,unk34,unk38,unk3c,unk40,unk44;Node* node;int level;void ReanimateEffect_Finish();};
 // pdb: ReanimateEffect::Finish | ReanimateEffect.obj | fnv360_0721_retail, vtable, medium
-void Object::FUN_006b9760(){if(!DAT_0106cdcc->disabled&&source){Actor* a=source->FUN_006b6c70();if(a){if(level<50){a->Actor_SetGhost(0);if(node)node->set(1);a->FUN_0071ac50(0,0.0f);}else if(!a->check(0))a->FUN_0071ac50(0,0.0f);if(link){void* data=link->FUN_006ad230();if(data)FUN_006a6210(a,data,0);}}}}
+void Object::ReanimateEffect_Finish(){if(!DAT_0106cdcc->disabled&&source){Actor* a=source->MagicTarget_GetTargetAsActor();if(a){if(level<50){a->Actor_SetGhost(0);if(node)node->set(1);a->Actor_Kill(0,0.0f);}else if(!a->check(0))a->Actor_Kill(0,0.0f);if(link){void* data=link->FUN_006ad230();if(data)CommandEffect_CleanupCommandedActor(a,data,0);}}}}
 }
 }   // namespace f3m_006b9760
 
@@ -50736,10 +50778,10 @@ namespace Destroy272 {
 struct State {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; int unk2b8; int unk2bc; int unk2c0; int unk2c4; int unk2c8; int unk2cc; int unk2d0; int unk2d4; int unk2d8; int unk2dc; int unk2e0; int unk2e4; int unk2e8; int unk2ec; int unk2f0; int unk2f4; int unk2f8; int unk2fc; int unk300; int unk304; int unk308; int unk30c; int unk310; int unk314; int unk318; int unk31c; int unk320; int unk324; int unk328; int unk32c; int unk330; int unk334; int unk338; int unk33c; int unk340; int unk344; int unk348; int unk34c; int unk350; int unk354; int unk358; int unk35c; int unk360; int unk364; int unk368; int unk36c; int unk370; int unk374; int unk378; int unk37c; int unk380; int unk384; int unk388; int unk38c; int unk390; int unk394; int unk398; int unk39c; int unk3a0; int unk3a4; int unk3a8; int unk3ac; int unk3b0; int unk3b4; int unk3b8; int unk3bc; int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3d8; int unk3dc; int unk3e0; int unk3e4; int unk3e8; int unk3ec; int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c; int unk420; int unk424; int unk428; int unk42c; int unk430; int unk434; int unk438; int unk43c; int unk440; int unk444; int unk448; int unk44c; int unk450; int unk454; int unk458; int unk45c; int unk460; int unk464; int unk468; int unk46c; int unk470; int unk474; int unk478; int unk47c; int unk480; int unk484; int unk488; int unk48c; int unk490; int unk494; int unk498; int unk49c; int unk4a0; int unk4a4; int unk4a8; int unk4ac; int unk4b0; int unk4b4; int unk4b8; int unk4bc; int unk4c0; int unk4c4; int unk4c8; int unk4cc; int unk4d0; int unk4d4; int unk4d8; int unk4dc; int unk4e0; int unk4e4; int unk4e8; int unk4ec; int unk4f0; int unk4f4; int unk4f8; int unk4fc; int unk500; int unk504; int unk508; int unk50c; int unk510; int unk514; int unk518; int unk51c; int unk520; int unk524; int unk528; int unk52c; int unk530; int unk534; int unk538; int unk53c; int unk540; int unk544; int unk548; int unk54c; int unk550; int unk554; int unk558; int unk55c; int unk560; int unk564; int unk568; int unk56c; int unk570; int unk574; int unk578; int unk57c; int unk580; int unk584; int unk588; int unk58c; int unk590; int unk594; int unk598; int unk59c; int unk5a0; int unk5a4;char unk5a8;bool disabled; __forceinline bool isDisabled(){return disabled;}};extern State* DAT_0106cdcc;
 struct Base {virtual ~Base(){} int unk04,unk08;};
 struct FUN_006ad940 {virtual ~FUN_006ad940();int unk04,unk08,unk0c,unk10;};
-struct Resource {void FUN_004f3150();};
+struct Resource {void TESObjectREFR_CleanUpTraps();};
 struct FUN_006b8b20:Base,FUN_006ad940 {Resource* resource;void NonActorMagicCaster_CleanUpOtherMobileObjects();virtual ~FUN_006b8b20();};
 // pdb: NonActorMagicCaster::~NonActorMagicCaster | NonActorMagicCaster.obj | fnv360_0822_retail, call_seq, high
-FUN_006b8b20::~FUN_006b8b20(){if(!DAT_0106cdcc->isDisabled()){if(resource)resource->FUN_004f3150();NonActorMagicCaster_CleanUpOtherMobileObjects();}}
+FUN_006b8b20::~FUN_006b8b20(){if(!DAT_0106cdcc->isDisabled()){if(resource)resource->TESObjectREFR_CleanUpTraps();NonActorMagicCaster_CleanUpOtherMobileObjects();}}
 }
 
 }   // namespace f3m_006b8b20
@@ -50747,13 +50789,13 @@ FUN_006b8b20::~FUN_006b8b20(){if(!DAT_0106cdcc->isDisabled()){if(resource)resour
 // @f3 0x006a37f0
 namespace f3m_006a37f0 {
 namespace Save298 {
-struct Source {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc();virtual void* query();};struct Target {void FUN_00ad2840(int);};extern char DAT_00f661d4,DAT_00f493a4;void* FUN_00c0050a(void*,int,void*,void*,int);
+struct Source {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc();virtual void* query();};struct Target {void FUN_00ad2840(int);};extern char DAT_00f661d4,DAT_00f493a4;void* __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Data {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28;int value;};struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();virtual void commit();int unk04;Data* data;};
-struct Object;struct Stream {void FUN_0090b020(Object*);void FUN_0090b960(int*);void hkpEntity_removeEntityActivationListener(int*);};
-struct Object {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c();virtual void finish(int);int first,second;Source* source;Item* item;int value;void FUN_006a37f0(Stream*);};
+struct Object;struct Stream {void FUN_0090b020(Object*);void hkpEntity_removeEntityListener(int*);void hkpEntity_removeEntityActivationListener(int*);};
+struct Object {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c();virtual void finish(int);int first,second;Source* source;Item* item;int value;void bhkTelekinesisListener_Finish(Stream*);};
 // pdb: bhkTelekinesisListener::Finish | bhkTelekinesisListener.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apEntity
-void Object::FUN_006a37f0(Stream* stream){if(source){void* raw=source->query();Target* p=(Target*)FUN_00c0050a(raw,0,&DAT_00f493a4,&DAT_00f661d4,0);if(p)p->FUN_00ad2840(2);}Item* p=item;int v=*(volatile int*)&value;if(p){Data* d=p->data;if(d){char* sub=(char*)d+0x10;if(sub)*(int*)(sub+0x1c)=v;}}p->commit();stream->FUN_0090b020(this);stream->FUN_0090b960(&first);stream->hkpEntity_removeEntityActivationListener(&second);finish(1);}
+void Object::bhkTelekinesisListener_Finish(Stream* stream){if(source){void* raw=source->query();Target* p=(Target*)__RTDynamicCast_2(raw,0,&DAT_00f493a4,&DAT_00f661d4,0);if(p)p->FUN_00ad2840(2);}Item* p=item;int v=*(volatile int*)&value;if(p){Data* d=p->data;if(d){char* sub=(char*)d+0x10;if(sub)*(int*)(sub+0x1c)=v;}}p->commit();stream->FUN_0090b020(this);stream->hkpEntity_removeEntityListener(&first);stream->hkpEntity_removeEntityActivationListener(&second);finish(1);}
 }
 
 }   // namespace f3m_006a37f0
@@ -50761,20 +50803,20 @@ void Object::FUN_006a37f0(Stream* stream){if(source){void* raw=source->query();T
 // @f3 0x006bd6f0
 namespace f3m_006bd6f0 {
 namespace Stop310 {
-extern bool DAT_0107903f;extern void* DAT_0107904c;extern float DAT_01079094;extern double DAT_00db8c48;bool FUN_00619160();
-struct Sound {void BSSoundHandle_Stop();void BSSoundHandle_Release();void FUN_00bd0410(unsigned);};extern Sound DAT_00f6c288;struct Manager {void FUN_00bcf700(int);};extern Manager* DAT_011790c8;
+extern bool DAT_0107903f;extern void* DAT_0107904c;extern float DAT_01079094;extern double DAT_00db8c48;bool Interface_IsInMenuMode();
+struct Sound {void BSSoundHandle_Stop();void BSSoundHandle_Release();void BSSoundHandle_FadeOutAndRelease(unsigned);};extern Sound DAT_00f6c288;struct Manager {void FUN_00bcf700(int);};extern Manager* DAT_011790c8;
 // pdb: FalloutAudio::ClearAcousticSpace | FalloutAudio.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apSpace
-void FUN_006bd6f0(void* object){if(!DAT_0107903f&&(!object||object==DAT_0107904c)&&DAT_0107904c){if(FUN_00619160()){DAT_00f6c288.BSSoundHandle_Stop();DAT_00f6c288.BSSoundHandle_Release();}else DAT_00f6c288.FUN_00bd0410((unsigned)(DAT_01079094*DAT_00db8c48));DAT_0107904c=0;DAT_011790c8->FUN_00bcf700(0);}}
+void FalloutAudio_ClearAcousticSpace(void* object){if(!DAT_0107903f&&(!object||object==DAT_0107904c)&&DAT_0107904c){if(Interface_IsInMenuMode()){DAT_00f6c288.BSSoundHandle_Stop();DAT_00f6c288.BSSoundHandle_Release();}else DAT_00f6c288.BSSoundHandle_FadeOutAndRelease((unsigned)(DAT_01079094*DAT_00db8c48));DAT_0107904c=0;DAT_011790c8->FUN_00bcf700(0);}}
 }
 }   // namespace f3m_006bd6f0
 
 // @f3 0x006a6b10
 namespace f3m_006a6b10 {
 namespace Clamp347 {
-struct Values{virtual void v0();virtual void v4();virtual void v8();virtual float get(int);};struct Actor{virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void* get();int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; Values values;};struct Provider{Actor* FUN_006b6c70();};extern double DAT_00dba730;void FUN_00adbf10(void*,float);
+struct Values{virtual void v0();virtual void v4();virtual void v8();virtual float get(int);};struct Actor{virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void* get();int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; Values values;};struct Provider{Actor* MagicTarget_GetTargetAsActor();};extern double DAT_00dba730;void BSShaderManager_RecursiveSetForcedDarkness(void*,float);
 // pdb: DarknessEffect::Start | DarknessEffect.obj | fnv360_0721_retail, vtable, medium
-struct Owner{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; Provider* provider;int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int key;void FUN_006bcc80();void FUN_006a6b10();};void Owner::FUN_006a6b10(){Provider* p=provider;Actor* actor=p?p->FUN_006b6c70():0;FUN_006bcc80();if(actor&&actor->get()){float value=(float)(1.0-actor->values.get(key)/DAT_00dba730);if(value<0.0f)value=0.0f;else if(value>1.0f)value=1.0f;FUN_00adbf10(actor->get(),value);}}
+struct Owner{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; Provider* provider;int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int key;void FUN_006bcc80();void DarknessEffect_Start();};void Owner::DarknessEffect_Start(){Provider* p=provider;Actor* actor=p?p->MagicTarget_GetTargetAsActor():0;FUN_006bcc80();if(actor&&actor->get()){float value=(float)(1.0-actor->values.get(key)/DAT_00dba730);if(value<0.0f)value=0.0f;else if(value>1.0f)value=1.0f;BSShaderManager_RecursiveSetForcedDarkness(actor->get(),value);}}
 }
 }   // namespace f3m_006a6b10
 
@@ -50816,16 +50858,16 @@ struct LoadedForm
     int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0;
     int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8;
     void FUN_00454340(void* data, unsigned int size);
-    void FUN_006b3ad0(int a, int b);
-    void FUN_006a8e80(int a, int b);
+    void MagicProjectile_LoadGame(int a, int b);
+    void MagicBallProjectile_LoadGame(int a, int b);
 };
 
 // pdb: MagicBallProjectile::LoadGame | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void LoadedForm::FUN_006a8e80(int a, int b)
+void LoadedForm::MagicBallProjectile_LoadGame(int a, int b)
 {
     InitLoad();
-    FUN_006b3ad0(a, b);
+    MagicProjectile_LoadGame(a, b);
     FUN_00454340(&unka0, 4);
     FUN_00454340(&unk80, 4);
     if (DAT_01079ca4->version < 0x64)
@@ -50846,10 +50888,10 @@ namespace f3m_006ba2e0 {
 extern const char DAT_00f6b8b4[], DAT_00f6c144[];
 struct PoolHeap
 {
-    void* FUN_0086b930(unsigned int bytes);
+    void* MemoryManager_Allocate(unsigned int bytes);
 };
 extern PoolHeap DAT_01090a78;
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* baseType, const void* targetType, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* baseType, const void* targetType, int isReference);
 
 struct ScriptVar
 {
@@ -50869,7 +50911,7 @@ struct EventListExtra
 {
     int unk00;
     int unk04;
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
 };
 
 struct ScriptEventList
@@ -50879,8 +50921,8 @@ struct ScriptEventList
     int unk08;
     VarNode* vars;
     EventListExtra* extra;
-    void FUN_00518470(ScriptEventList* source);
-    void FUN_005168c0(int id, double value);
+    void ScriptLocals_CopyActionList(ScriptEventList* source);
+    void ScriptLocals_SetVariable(int id, double value);
 };
 
 struct Script
@@ -50895,27 +50937,27 @@ struct ScriptEffect
     int unk40; int unk44;
     Script* script;
     ScriptEventList* eventList;
-    void FUN_006a1080(void* target);
-    void FUN_006ba2e0(void* target);
+    void ActiveEffect_CopyData(void* target);
+    void ScriptEffect_CopyData(void* target);
 };
 
 // pdb: ScriptEffect::CopyData | ScriptEffect.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apDestination
-void ScriptEffect::FUN_006ba2e0(void* target)
+void ScriptEffect::ScriptEffect_CopyData(void* target)
 {
-    FUN_006a1080(target);
-    ScriptEffect* effect = (ScriptEffect*)FUN_00c0050a(target, 0, DAT_00f6b8b4, DAT_00f6c144, 0);
+    ActiveEffect_CopyData(target);
+    ScriptEffect* effect = (ScriptEffect*)__RTDynamicCast_2(target, 0, DAT_00f6b8b4, DAT_00f6c144, 0);
     if (effect)
     {
         effect->script = script;
         if (script && eventList)
         {
             effect->eventList = script->Script_CloneLocals();
-            effect->eventList->FUN_00518470(eventList);
+            effect->eventList->ScriptLocals_CopyActionList(eventList);
             for (VarNode* node = eventList->vars; node && !node->IsEmpty(); node = node->next)
             {
                 ScriptVar* var = node->item;
-                effect->eventList->FUN_005168c0(var->id, var->data);
+                effect->eventList->ScriptLocals_SetVariable(var->id, var->data);
             }
             if (eventList->extra)
                 effect->eventList->extra = new EventListExtra;
@@ -50929,18 +50971,18 @@ namespace f3m_006b9030 {
 struct Vtbl6b9 { char padTo22C[0x22C];
                          unsigned char (__thiscall *queryAt22C)(void* self, unsigned long flag); };
 struct TableBed6b9 { struct Vtbl6b9* vtable; };
-class Other6b9 { public: void FUN_006bcda0(float angle); };
-class FieldBed6b9 { public: struct QueryBed* FUN_006b6c70(); };
+class Other6b9 { public: void ValueModifierEffect_Update(float angle); };
+class FieldBed6b9 { public: struct QueryBed* MagicTarget_GetTargetAsActor(); };
 class Setter6b9 { public: void FUN_006a2e00(unsigned long flag); };
 class Holder6b9 { public: char padTo24[0x24];
                    void* field24;
-                   void FUN_006b9030(float value); };
+                   void ParalysisEffect_Update(float value); };
 // pdb: ParalysisEffect::Update | ParalysisEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: afSecondsElapsed
-void Holder6b9::FUN_006b9030(float value) {
-    ((struct Other6b9*)this)->FUN_006bcda0(value);
+void Holder6b9::ParalysisEffect_Update(float value) {
+    ((struct Other6b9*)this)->ValueModifierEffect_Update(value);
     if (this->field24 != 0) {
-        struct QueryBed* answer = ((struct FieldBed6b9*)this->field24)->FUN_006b6c70();
+        struct QueryBed* answer = ((struct FieldBed6b9*)this->field24)->MagicTarget_GetTargetAsActor();
         if (answer != 0) {
             struct TableBed6b9* tabled = (struct TableBed6b9*)answer;
             if (tabled->vtable->queryAt22C(answer, 0u) != 0) {
@@ -51003,7 +51045,7 @@ bool __cdecl FUN_006bd800(ns_006bd800::SoundForm6bd800* sound, ns_006bd800::Poin
 }
 
 // @f3 0x006b3170
-extern "C" void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, const void*, const void*, int);
 extern char DAT_00f4e9f4[];
 extern char DAT_00f50b30[];
 extern char DAT_01091f04[];
@@ -51018,9 +51060,9 @@ inline void Write(const void* p, unsigned int n) {
 }
 }
 
-void* __cdecl FUN_00424d50(void*, void*);
-unsigned short __cdecl FUN_004ea010(void*);
-void __cdecl FUN_004ea0a0(void*, float);
+void* __cdecl BSFaceGenMorphData_DynamicCast(void*, void*);
+unsigned short __cdecl TESObjectREFR_GetControllerManagerSaveSize(void*);
+void __cdecl TESObjectREFR_SaveControllerManager(void*, float);
 
 struct Info6b3170 {
     int unk00;
@@ -51102,29 +51144,29 @@ struct Owner6b3170 {
     Info6b3170* info30;
     Info6b3170* GetRetained() { return info30; }
     void FUN_006b1aa0(void*, void*);
-    void FUN_006b3170(void* first, Target6b3170* second);
+    void MagicModelHitEffect_SaveGame_2(void* first, Target6b3170* second);
 };
 
 // pdb: MagicModelHitEffect::SaveGame | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apEffect, apTarget
-void Owner6b3170::FUN_006b3170(void* first, Target6b3170* second)
+void Owner6b3170::MagicModelHitEffect_SaveGame_2(void* first, Target6b3170* second)
 {
     FUN_006b1aa0(first, second);
     void* extra = 0;
     if (GetRetained())
-        extra = FUN_00424d50(DAT_01091f04, GetRetained()->GetObject());
+        extra = BSFaceGenMorphData_DynamicCast(DAT_01091f04, GetRetained()->GetObject());
     unsigned int size = 0;
     if (extra)
-        size = FUN_004ea010(extra);
+        size = TESObjectREFR_GetControllerManagerSaveSize(extra);
     NS6b3170::Write(&size, 2);
     if ((unsigned short)size != 0) {
         float val = -1.0f;
         if (second && second->v100() && first) {
-            Casted6b3170* casted = (Casted6b3170*)FUN_00c0050a(second->GetProcess(), 0, DAT_00f4e9f4, DAT_00f50b30, 0);
+            Casted6b3170* casted = (Casted6b3170*)__RTDynamicCast_2(second->GetProcess(), 0, DAT_00f4e9f4, DAT_00f50b30, 0);
             if (casted && casted->v1b4())
                 val = casted->v1b4()->valD0;
         }
-        FUN_004ea0a0(extra, val);
+        TESObjectREFR_SaveControllerManager(extra, val);
     }
 }
 
@@ -51132,7 +51174,7 @@ void Owner6b3170::FUN_006b3170(void* first, Target6b3170* second)
 namespace f3m_006b76e0 {
 namespace NS6b76e0 {
 struct SubOwner {
-    bool FUN_004028b0(SubOwner* other);
+    bool EffectItem_Compare(SubOwner* other);
 };
 
 struct Item {
@@ -51177,13 +51219,13 @@ struct Owner {
     unsigned char unk04;
     bool updating;
 
-    void FUN_006b7690(int category, int filter, Item* item);
-    void FUN_006b76e0(int category, int filter, Item* target);
+    void MagicTarget_QueueSpellDispel(int category, int filter, Item* item);
+    void MagicTarget_Dispel_5(int category, int filter, Item* target);
 };
 
 // pdb: MagicTarget::Dispel | MagicTarget.obj | fnv360_0822_debug, caller, medium
 // pdb params: apSpell, apCaster, apActiveEffect
-void Owner::FUN_006b76e0(int category, int filter, Item* target)
+void Owner::MagicTarget_Dispel_5(int category, int filter, Item* target)
 {
     Node* node = GetList();
     if (node) {
@@ -51196,9 +51238,9 @@ void Owner::FUN_006b76e0(int category, int filter, Item* target)
                 if (target) {
     if (target->Same3c(item)) {
         SubOwner* other = target->owner;
-        if (!item->owner->FUN_004028b0(other)) {
+        if (!item->owner->EffectItem_Compare(other)) {
             if (updating)
-                FUN_006b7690(category, filter, item);
+                MagicTarget_QueueSpellDispel(category, filter, item);
             else
                 item->FUN_006a2e00(1);
             break;
@@ -51206,7 +51248,7 @@ void Owner::FUN_006b76e0(int category, int filter, Item* target)
     }
 } else {
     if (updating)
-        FUN_006b7690(category, filter, item);
+        MagicTarget_QueueSpellDispel(category, filter, item);
     else
         item->FUN_006a2e00(1);
 }
@@ -51223,23 +51265,23 @@ using namespace NS6b76e0;
 namespace f3m_006ba7d0 {
 namespace Small469 {
 struct Actor;
-struct Process {int u00,u04,u08,u0c,u10,u14,u18,u1c,u20,u24;int state;void FUN_0072fdc0(Actor*);};
-struct Actor {void** vtable; int unk04,unk08,unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c; Process* process;void FUN_0071ac50(int,float);};
-struct Source {void* FUN_006b6c70();};
+struct Process {int u00,u04,u08,u0c,u10,u14,u18,u1c,u20,u24;int state;void HighProcess_FadeAndDelete(Actor*);};
+struct Actor {void** vtable; int unk04,unk08,unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c; Process* process;void Actor_Kill(int,float);};
+struct Source {void* MagicTarget_GetTargetAsActor();};
 struct Toggle {void MagicItem_Unload(int);};
-void __cdecl FUN_006a6210(Actor*,void*,int);
-struct Owner {int unk00;int unk04;Toggle* toggle;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;Source* source;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;Actor* actor;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c; unsigned char flag70,active;void FUN_006ba7d0();};
+void __cdecl CommandEffect_CleanupCommandedActor(Actor*,void*,int);
+struct Owner {int unk00;int unk04;Toggle* toggle;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;Source* source;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;Actor* actor;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c; unsigned char flag70,active;void SummonCreatureEffect_Finish();};
 // pdb: SummonCreatureEffect::Finish | SummonCreatureEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006ba7d0(){
- void* value = source ? source->FUN_006b6c70() : 0;
+void Owner::SummonCreatureEffect_Finish(){
+ void* value = source ? source->MagicTarget_GetTargetAsActor() : 0;
  if(actor && value){
   if(actor->process && !actor->process->state){
    typedef bool (__thiscall *Query)(Actor*,int);
-   if(!((Query)actor->vtable[0x22c/4])(actor,0)) actor->FUN_0071ac50(0,0.0f);
-   actor->process->FUN_0072fdc0(actor);
-   FUN_006a6210(actor,value,1);
+   if(!((Query)actor->vtable[0x22c/4])(actor,0)) actor->Actor_Kill(0,0.0f);
+   actor->process->HighProcess_FadeAndDelete(actor);
+   CommandEffect_CleanupCommandedActor(actor,value,1);
   }else{
-   FUN_006a6210(actor,value,1);
+   CommandEffect_CleanupCommandedActor(actor,value,1);
    typedef void (__thiscall *Set)(Actor*,int);
    ((Set)actor->vtable[0xc4/4])(actor,1);
   }
@@ -51256,9 +51298,9 @@ namespace Small498 {
 struct State {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; unsigned flags;};
 struct Link {int unk00,unk04,unk08,unk0c,unk10;State* state;};
 struct Target {void* FUN_006ad230();};
-struct Owner {void** table;int unk04,unk08;Link* link;int unk10,unk14,unk18;float amount,time;int unk24;Target* target;void FUN_006bcc80();void FUN_006bcb50();void FUN_006a0900();void FUN_006a0e60();};
+struct Owner {void** table;int unk04,unk08;Link* link;int unk10,unk14,unk18;float amount,time;int unk24;Target* target;void FUN_006bcc80();void ValueModifierEffect_ShowAttributeReductionMessage();void AbsorbEffect_Start3D();void AbsorbEffect_Start();};
 // pdb: AbsorbEffect::Start | AbsorbEffect.obj | fnv360_0721_retail, vtable, medium
-void Owner::FUN_006a0e60(){FUN_006bcc80();if(((unsigned char)(link->state->flags>>1)&1)||time==0.0f){void* p=target?target->FUN_006ad230():0;typedef void (__thiscall *Apply)(Owner*,void*,float,int);((Apply)table[0x60/4])(this,p,-amount,-1);}FUN_006bcb50();FUN_006a0900();}
+void Owner::AbsorbEffect_Start(){FUN_006bcc80();if(((unsigned char)(link->state->flags>>1)&1)||time==0.0f){void* p=target?target->FUN_006ad230():0;typedef void (__thiscall *Apply)(Owner*,void*,float,int);((Apply)table[0x60/4])(this,p,-amount,-1);}ValueModifierEffect_ShowAttributeReductionMessage();AbsorbEffect_Start3D();}
 }
 }   // namespace f3m_006a0e60
 
@@ -51317,12 +51359,12 @@ struct Owner6B1 {
     int unk10,unk14,unk18;                                 
     struct Source6B1* source;                        
 
-    void FUN_006b1e40(struct Param6B1* target);      
+    void MagicHitEffect_UpdateParentCell(struct Param6B1* target);      
 };
 
 // pdb: MagicHitEffect::UpdateParentCell | MagicHitEffect.obj | fnv360_0822_retail, caller, medium
 // pdb params: apRoot
-void Owner6B1::FUN_006b1e40(Param6B1* target){
+void Owner6B1::MagicHitEffect_UpdateParentCell(Param6B1* target){
  if(source){lookup=source->lookup3C;if(target && lookup && lookup->FUN_004d5230()){
   Holder18* holder=target->holder18;
   if(holder){void* value=holder->value18;if(lookup->FUN_004d5230()==value)return;}
@@ -51344,12 +51386,12 @@ struct TESBoundObject;
 struct TESEffectShader;
 
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int formId);
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* baseType, const void* targetType, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* baseType, const void* targetType, int isReference);
 
 struct Buffer_6b4ae0 {
     virtual unsigned char GetVersion();
     void FUN_006e0750(void* data, unsigned int size);
-    unsigned int FUN_006e0670();
+    unsigned int BGSLoadGameBuffer_LoadFormID();
 };
 
 struct Owner_6b4ae0 {
@@ -51364,15 +51406,15 @@ struct Owner_6b4ae0 {
     int unk50; int unk54; int unk58; int unk5c;
     int unk60;
     int unk64;
-    void FUN_006b1bc0(Buffer_6b4ae0* buffer);
-    void FUN_006b4ae0(Buffer_6b4ae0* buffer);
+    void MagicHitEffect_LoadGame_2(Buffer_6b4ae0* buffer);
+    void MagicShaderHitEffect_LoadGame_3(Buffer_6b4ae0* buffer);
 };
 
 // pdb: MagicShaderHitEffect::LoadGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner_6b4ae0::FUN_006b4ae0(Buffer_6b4ae0* buffer)
+void Owner_6b4ae0::MagicShaderHitEffect_LoadGame_3(Buffer_6b4ae0* buffer)
 {
-    FUN_006b1bc0(buffer);
+    MagicHitEffect_LoadGame_2(buffer);
     buffer->FUN_006e0750(&unk28, 1);
     buffer->FUN_006e0750(&unk34, 4);
     if (buffer->GetVersion() >= 8) {
@@ -51380,8 +51422,8 @@ void Owner_6b4ae0::FUN_006b4ae0(Buffer_6b4ae0* buffer)
         buffer->FUN_006e0750(&unk64, 4);
     }
     buffer->FUN_006e0750(&unk4c, 1);
-    unk2c = (TESBoundObject*)FUN_00c0050a(TESForm_GetFormByNumericID(buffer->FUN_006e0670()), 0, DAT_00f46078, DAT_00f460fc, 0);
-    unk30 = (TESEffectShader*)FUN_00c0050a(TESForm_GetFormByNumericID(buffer->FUN_006e0670()), 0, DAT_00f46078, DAT_00f46980, 0);
+    unk2c = (TESBoundObject*)__RTDynamicCast_2(TESForm_GetFormByNumericID(buffer->BGSLoadGameBuffer_LoadFormID()), 0, DAT_00f46078, DAT_00f460fc, 0);
+    unk30 = (TESEffectShader*)__RTDynamicCast_2(TESForm_GetFormByNumericID(buffer->BGSLoadGameBuffer_LoadFormID()), 0, DAT_00f46078, DAT_00f46980, 0);
 }
 }
 }   // namespace f3m_006b4ae0
@@ -51391,7 +51433,7 @@ namespace f3m_006b7270 {
 
 extern char DAT_00f460a8[];
 extern char DAT_00f467a0[];
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* baseType, const void* targetType, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* baseType, const void* targetType, int isReference);
 
 struct EnchantmentItem_6b7270 {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
@@ -51418,12 +51460,12 @@ struct Node_6b7270 {
 struct MagicTarget_6b7270 {
     void** vtbl;
     Node_6b7270* GetEffectList() { return ((Node_6b7270*(__thiscall*)(MagicTarget_6b7270*))vtbl[0x08 / 4])(this); }
-    void FUN_006b7270(int arg);
+    void MagicTarget_DispelAllSpells(int arg);
 };
 
 // pdb: MagicTarget::DispelAllSpells | MagicTarget.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: abnow
-void MagicTarget_6b7270::FUN_006b7270(int arg)
+void MagicTarget_6b7270::MagicTarget_DispelAllSpells(int arg)
 {
     Node_6b7270* node = GetEffectList();
     while (node) {
@@ -51439,7 +51481,7 @@ void MagicTarget_6b7270::FUN_006b7270(int arg)
             effect->FUN_006a2e00(arg);
         } else {
             EnchantmentItem_6b7270* enchantment =
-                (EnchantmentItem_6b7270*)FUN_00c0050a(item, 0, DAT_00f460a8, DAT_00f467a0, 0);
+                (EnchantmentItem_6b7270*)__RTDynamicCast_2(item, 0, DAT_00f460a8, DAT_00f467a0, 0);
             if (enchantment && !enchantment->unk34)
                 effect->FUN_006a2e00(arg);
         }
@@ -51458,7 +51500,7 @@ struct Buffer
     int unk04;
     int unk08;
     unsigned int unk0c;
-    void FUN_006e06d0(void* form);
+    void BGSLoadGameBuffer_LoadFormID_2(void* form);
     void FUN_006e0750(void* data, unsigned int size);
     unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();
 };
@@ -51541,15 +51583,15 @@ struct Result
     virtual void vf6();
     virtual void vf7(Buffer* buffer);
 };
-Result* __cdecl FUN_00401dd0(int a, Form* form, Entry* entry, int c);
-void __cdecl FUN_006cd570(const char* format, ...);
+Result* __cdecl EffectArchetypes_Activate(int a, Form* form, Entry* entry, int c);
+void __cdecl BGSSaveLoadGame_SaveGameWarning(const char* format, ...);
 
 // pdb: ActiveEffect::LoadActiveEffect | ActiveEffect.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apLoadGameBuffer
-Result* __cdecl FUN_006a1310(Buffer* buffer)
+Result* __cdecl ActiveEffect_LoadActiveEffect_2(Buffer* buffer)
 {
     Form* form = 0;
-    buffer->FUN_006e06d0(&form);
+    buffer->BGSLoadGameBuffer_LoadFormID_2(&form);
     unsigned int formId = (unsigned int)form;
     form = form ? FUN_00406050((unsigned int)form) : 0;
     bool flag = false;
@@ -51561,13 +51603,13 @@ Result* __cdecl FUN_006a1310(Buffer* buffer)
         if (entry && entry->unk14->unk98 == version)
         {
             buffer->BGSLoadGameBuffer_LoadVariableSizedValue();
-            Result* result = FUN_00401dd0(0, form, entry, 0);
+            Result* result = EffectArchetypes_Activate(0, form, entry, 0);
             result->vf7(buffer);
             return result;
         }
     }
     buffer->unk0c += buffer->BGSLoadGameBuffer_LoadVariableSizedValue();
-    FUN_006cd570(DAT_00e09c70, formId, flag, version);
+    BGSSaveLoadGame_SaveGameWarning(DAT_00e09c70, formId, flag, version);
     return 0;
 }
 
@@ -51575,6 +51617,7 @@ Result* __cdecl FUN_006a1310(Buffer* buffer)
 }   // namespace f3m_006a1310
 
 // @f3 0x006a7f80
+// name: medium confidence, the symbol link and a separate reading agree
 namespace c4_006a7f80 {
 
 extern bool DAT_0116ef70;
@@ -51582,7 +51625,7 @@ extern int DAT_0116efb0;
 extern const float DAT_00e0a720;
 extern char DAT_00f4e9f4[];
 extern char DAT_00f4ea10[];
-void* __cdecl FUN_00c0050a(void* object, int offset, void* sourceType, void* targetType, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int offset, void* sourceType, void* targetType, int isReference);
 
 struct ValueOwner
 {
@@ -52290,12 +52333,12 @@ struct Process
 
 inline Process* AsProcess(void* object)
 {
-    return (Process*)FUN_00c0050a(object, 0, DAT_00f4e9f4, DAT_00f4ea10, 0);
+    return (Process*)__RTDynamicCast_2(object, 0, DAT_00f4e9f4, DAT_00f4ea10, 0);
 }
 
 struct Reference
 {
-    Actor* FUN_006b6c70();
+    Actor* MagicTarget_GetTargetAsActor();
 };
 
 struct Effect
@@ -52320,13 +52363,13 @@ struct Effect
     int unk44;
     int unk48;
     void FUN_006bcc80();
-    void FUN_006a7f80();
+    void InvisibilityEffect_Start();
 };
 
 // pdb: InvisibilityEffect::Start | InvisibilityEffect.obj | fnv360_0721_retail, vtable, low
-void Effect::FUN_006a7f80()
+void Effect::InvisibilityEffect_Start()
 {
-    Actor* actor = unk24 ? unk24->FUN_006b6c70() : 0;
+    Actor* actor = unk24 ? unk24->MagicTarget_GetTargetAsActor() : 0;
     FUN_006bcc80();
     if (!actor)
         return;
@@ -52352,7 +52395,7 @@ namespace ns_6b4080 {
 struct Node;
 struct NodeHolder
 {
-    Node* FUN_008f9c90(int index);
+    Node* bhkWorldObject_GetAVObject(int index);
 };
 struct Process
 {
@@ -52673,9 +52716,9 @@ struct Process
     int unk41c;
     int unk420;
     NodeHolder* unk424;
-    void FUN_008ecaa0();
+    void bhkCharacterController_KillDisplayGeometry();
 };
-void __cdecl FUN_00aeeca0(Node* node, int flag);
+void __cdecl BSShaderUtil_RecursiveSetPropertyWireframe(Node* node, int flag);
 struct Owner
 {
     virtual void v000();
@@ -52875,27 +52918,27 @@ struct Owner
     virtual void v308();
     virtual void v30c();
     virtual void v310();
-    Process* FUN_00764ea0();
-    void FUN_006b3930();
-    void FUN_006b4080(bool flag);
+    Process* MobileObject_GetCharController();
+    void MagicProjectile_KillAreaEffectGeometry();
+    void MagicProjectile_SetDisplayGeometry(bool flag);
 };
 // pdb: MagicProjectile::SetDisplayGeometry | MagicProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abTF
-void Owner::FUN_006b4080(bool flag)
+void Owner::MagicProjectile_SetDisplayGeometry(bool flag)
 {
-    Process* process = FUN_00764ea0();
+    Process* process = MobileObject_GetCharController();
     if (process)
     {
         if (flag)
         {
             process->v0cc(0);
-            FUN_00aeeca0(process->unk424 ? process->unk424->FUN_008f9c90(0) : 0, 1);
+            BSShaderUtil_RecursiveSetPropertyWireframe(process->unk424 ? process->unk424->bhkWorldObject_GetAVObject(0) : 0, 1);
             v310();
         }
         else
         {
-            process->FUN_008ecaa0();
-            FUN_006b3930();
+            process->bhkCharacterController_KillDisplayGeometry();
+            MagicProjectile_KillAreaEffectGeometry();
         }
     }
 }
@@ -52906,10 +52949,10 @@ void Owner::FUN_006b4080(bool flag)
 extern float DAT_00f62bc8,DAT_00f62bd4;
 namespace f3m_006bc590 {
 namespace Small547 {
-struct Owner {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48; int selected;void FUN_006bd020(void*,float,int);void FUN_006bc590(void*,float,int);};
+struct Owner {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48; int selected;void ValueModifierEffect_ModifyActorValue(void*,float,int);void ValueAndConditionsEffect_ModifyActorValue(void*,float,int);};
 // pdb: ValueAndConditionsEffect::ModifyActorValue | ValueAndConditionsEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor, afModifier, aeOverrideActorValue
-void Owner::FUN_006bc590(void* object,float value,int unused){if(selected!=-1){float remaining=DAT_00f62bc8*value;FUN_006bd020(object,value,selected);FUN_006bd020(object,remaining,-1);}else{FUN_006bd020(object,value,-1);value*=DAT_00f62bd4;for(int i=25;i<32;++i)FUN_006bd020(object,value,i);}}
+void Owner::ValueAndConditionsEffect_ModifyActorValue(void* object,float value,int unused){if(selected!=-1){float remaining=DAT_00f62bc8*value;ValueModifierEffect_ModifyActorValue(object,value,selected);ValueModifierEffect_ModifyActorValue(object,remaining,-1);}else{ValueModifierEffect_ModifyActorValue(object,value,-1);value*=DAT_00f62bd4;for(int i=25;i<32;++i)ValueModifierEffect_ModifyActorValue(object,value,i);}}
 }
 
 }   // namespace f3m_006bc590
@@ -52920,8 +52963,8 @@ extern unsigned DAT_0107902c,DAT_01079030,DAT_01079028;extern int DAT_01079130;e
 namespace f3m_006bf300 {
 namespace Small553 {
 typedef unsigned (__stdcall *Clock)();extern Clock const DAT_00d9b090;
-void __cdecl FUN_006becf0(unsigned short,int,int);void __cdecl FUN_006bebf0();
-void __cdecl FUN_006bf300(unsigned short id){if((DAT_0107902c||DAT_01079030)&&DAT_01079038==id)return;unsigned now=DAT_00d9b090();DAT_01079030=now+DAT_01079130/2;DAT_0107902c=now;DAT_01079038=id;if(!(DAT_01079028&2)){DAT_00f6c26c=DAT_00f6c270;DAT_01079034=0.0f;DAT_01079028=(DAT_01079028&~8u)|0x10;FUN_006becf0(id,0,0);FUN_006bebf0();}else if(DAT_0107903c!=id)DAT_01079028|=8;}
+void __cdecl FUN_006becf0(unsigned short,int,int);void __cdecl FalloutAudioMedia_MediaPlay();
+void __cdecl FUN_006bf300(unsigned short id){if((DAT_0107902c||DAT_01079030)&&DAT_01079038==id)return;unsigned now=DAT_00d9b090();DAT_01079030=now+DAT_01079130/2;DAT_0107902c=now;DAT_01079038=id;if(!(DAT_01079028&2)){DAT_00f6c26c=DAT_00f6c270;DAT_01079034=0.0f;DAT_01079028=(DAT_01079028&~8u)|0x10;FUN_006becf0(id,0,0);FalloutAudioMedia_MediaPlay();}else if(DAT_0107903c!=id)DAT_01079028|=8;}
 }
 }   // namespace f3m_006bf300
 
@@ -52989,19 +53032,19 @@ struct Actor {
   }
 };
 
-extern "C" void __cdecl FUN_00900ce0(Root*, int, int);
+extern "C" void __cdecl bhkRigidBody_SetFixed(Root*, int, int);
 
 struct Effect {
   void FUN_0078c030(Actor*);
-  void FUN_006b9190(Actor*);
+  void ParalysisEffect_Revert(Actor*);
 };
 
 // pdb: ParalysisEffect::Revert | ParalysisEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void Effect::FUN_006b9190(Actor* actor) {
+void Effect::ParalysisEffect_Revert(Actor* actor) {
   FUN_0078c030(actor);
   Root* root = actor->GetRoot();
-  if (root) FUN_00900ce0(root, 0, 1);
+  if (root) bhkRigidBody_SetFixed(root, 0, 1);
 }
 
 } // namespace ns_006b9190
@@ -53017,7 +53060,7 @@ struct Interface {
     virtual void* Get();
 };
 struct Object { unsigned unk00,unk04,unk08,unk0c,unk10,unk14; Interface part; };
-struct Items { Object* FUN_004060d0(int); };
+struct Items { Object* MagicItem_GetAVEffect(int); };
 struct Context {unsigned unk00,unk04;Items* items;};
 struct FUN_006b28e0 : MagicHitEffect {
     bool active,ready;unsigned short unk2a;void* object;
@@ -53033,7 +53076,7 @@ FUN_006b28e0::FUN_006b28e0(void* actor,Context* context)
     second=(EffectRef6b*)0;
     ready=false;
     object=0;
-    object=context->items->FUN_004060d0(0)->part.Get();
+    object=context->items->MagicItem_GetAVEffect(0)->part.Get();
     active=false;
 }
 }
@@ -53042,12 +53085,12 @@ FUN_006b28e0::FUN_006b28e0(void* actor,Context* context)
 // @f3 0x006b2790
 namespace Load6b2790 {
 struct Stream { void* BGSLoadGameBuffer_LoadString(int); };
-struct Name { void FUN_006e0ad0(Stream*); };
+struct Name { void BGSLoadGameSubBuffer_LoadGame(Stream*); };
 struct Query { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void* Get(); };
 struct Nested { int unk00, unk04, unk08, unk0c, unk10, unk14; Query query; };
 struct Parent { int unk00, unk04, unk08, unk0c, unk10; Nested* nested; };
 struct Holder { int unk00, unk04, unk08; Parent* parent; };
-struct Manager { void FUN_0042cac0(void* item, int a, int b, int c, int d, int e, int f); };
+struct Manager { void ModelLoader_QueueModel_5(void* item, int a, int b, int c, int d, int e, int f); };
 extern Manager* DAT_0106ca70;
 struct Object {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
@@ -53057,19 +53100,19 @@ struct Object {
     void* value;
     int unk30, unk34;
     Name name;
-    void FUN_006b1bc0(Stream*);
-    void FUN_006b2790(Stream*);
+    void MagicHitEffect_LoadGame_2(Stream*);
+    void MagicModelHitEffect_LoadGame_3(Stream*);
 };
 // pdb: MagicModelHitEffect::LoadGame | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Object::FUN_006b2790(Stream* stream)
+void Object::MagicModelHitEffect_LoadGame_3(Stream* stream)
 {
-    FUN_006b1bc0(stream);
+    MagicHitEffect_LoadGame_2(stream);
     value = stream->BGSLoadGameBuffer_LoadString(0);
     loaded = true;
-    name.FUN_006e0ad0(stream);
+    name.BGSLoadGameSubBuffer_LoadGame(stream);
     if (holder && holder->parent->nested->query.Get())
-        DAT_0106ca70->FUN_0042cac0(holder->parent->nested->query.Get(), 5, 0, 0, 1, 0, 0);
+        DAT_0106ca70->ModelLoader_QueueModel_5(holder->parent->nested->query.Get(), 5, 0, 0, 1, 0, 0);
 }
 }
 
@@ -53078,8 +53121,8 @@ struct QRtti;
 struct QNode;
 extern QRtti DAT_0116eeec;
 bool FUN_00424d20(const QRtti* rtti, void* obj);
-unsigned int FUN_00b27590();
-void FUN_00aeeec0(QNode* node, float alpha);
+unsigned int ParticleShader_GetNumParticles();
+void BSShaderUtil_RecursiveSetPropertyFadeAlpha(QNode* node, float alpha);
 
 struct QProc {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24;
@@ -53233,8 +53276,8 @@ struct QForm {
     float unk140;
     float unk144;
     float unk148;
-    float FUN_004ace40(float a, float b, float c, bool d);
-    void FUN_004ad060(QLight* l, float a, float b, float c, bool d);
+    float TESEffectShader_AnimateParticleEffectBirthrate(float a, float b, float c, bool d);
+    void TESEffectShader_AnimateTextureEffect(QLight* l, float a, float b, float c, bool d);
     float GetK1(bool b) const { return !b ? unk13C : unk140; }
     float GetK2(bool b) const { if (!b) return unk13C; return unk140; }
     float GetK3(bool b) const { float r; if (!b) r = unk13C; else r = unk140; return r; }
@@ -53253,7 +53296,7 @@ struct QEmit {
     int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118;
     int unk11C; int unk120; int unk124; int unk128; int unk12C;
     float unk130;
-    void FUN_00b29e00(float t, bool a, bool b);
+    void ParticleShaderProperty_UpdateParticles(float t, bool a, bool b);
 };
 struct QFade {
     virtual void vc000(); virtual void vc004(); virtual void vc008();
@@ -53292,10 +53335,10 @@ struct QBase {
     float unk60;
     float unk64;
     QLight* unk68;
-    bool FUN_006b1a20(float dt);
+    bool MagicHitEffect_Update(float dt);
 };
 struct QThis : QBase {
-    bool FUN_006b5020(float dt);
+    bool MagicShaderHitEffect_Update(float dt);
 };
 #include <math.h>
 inline float QMin(float a, float b) { return a < b ? a : b; }
@@ -53332,9 +53375,9 @@ inline float QClamp(float v)
 }
 // pdb: MagicShaderHitEffect::Update | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afTimeDelta
-bool QThis::FUN_006b5020(float dt)
+bool QThis::MagicShaderHitEffect_Update(float dt)
 {
-    if (!FUN_006b1a20(dt) || !unk1C || !unk1C->vb1D0())
+    if (!MagicHitEffect_Update(dt) || !unk1C || !unk1C->vb1D0())
         return false;
     unk34 += dt;
     bool done = unk24;
@@ -53356,19 +53399,19 @@ bool QThis::FUN_006b5020(float dt)
         for (unsigned int i = 0; i < unk40; i++)
         {
             float w = unk3C[i]->unk78;
-            total += w * (float)FUN_00b27590();
+            total += w * (float)ParticleShader_GetNumParticles();
         }
-        float left = unk30->FUN_004ace40(total, dt, unk34, unk24);
+        float left = unk30->TESEffectShader_AnimateParticleEffectBirthrate(total, dt, unk34, unk24);
         if (left > 0.0f)
             done = false;
         for (unsigned int j = 0; j < unk40; j++) {
-            float cnt = (float)FUN_00b27590();
+            float cnt = (float)ParticleShader_GetNumParticles();
             float take = (left < cnt) ? left : cnt;
             QEmit* e = unk3C[j];
             left -= take;
-            e->unk78 = take / (float)FUN_00b27590();
+            e->unk78 = take / (float)ParticleShader_GetNumParticles();
             e->unk130 = mult;
-            e->FUN_00b29e00(unk34, false, true);
+            e->ParticleShaderProperty_UpdateParticles(unk34, false, true);
             if (e->unk70 > 0)
                 done = false;
         }
@@ -53386,13 +53429,13 @@ bool QThis::FUN_006b5020(float dt)
             float f = QMax(0.01f, k);
             float v = f + (1.0f - f) * unk64;
             for (unsigned int i = 0; i < unk58; i++) {
-                FUN_00aeeec0(unk54[i]->vc00C(), unk60);
+                BSShaderUtil_RecursiveSetPropertyFadeAlpha(unk54[i]->vc00C(), unk60);
                 unk54[i]->unk64 = fabsf(v);
             }
         }
     }
     if (unk68) {
-        unk30->FUN_004ad060(unk68, dt, unk34, unk20, unk24);
+        unk30->TESEffectShader_AnimateTextureEffect(unk68, dt, unk34, unk20, unk24);
         unk68->unk18 *= mult;
         unk68->unk28 *= mult;
         if (unk68->unk48 > 0.0f || unk68->unk38 > 0.0f)
@@ -53521,6 +53564,7 @@ bool Owner::FUN_006b6e50()
 }
 
 // @f3 0x006b3c60
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace NativeImpulse887 {
 extern double DAT_00dbe7c0;
@@ -53555,7 +53599,7 @@ struct Body {
  virtual void v44();
  virtual void v48();
  virtual void Apply(const Vec4&,const Vec4&);
- float FUN_008f8410();
+ float hkpMotion_getMass_2();
 };
 struct Flags {unsigned int u00,u04,u08,u0c,u10,u14,u18,flags;};
 struct Link {
@@ -53648,22 +53692,22 @@ struct Object {
  unsigned int u04;
  Link* link;
  unsigned int GetFlags()const{return link?link->GetFlags():0;}
- float Mass()const{return link?link->body.FUN_008f8410():0.0f;}
+ float Mass()const{return link?link->body.hkpMotion_getMass_2():0.0f;}
 };
-struct Setting {float* FUN_00401eb0();};
+struct Setting {float* Setting_GetFloat();};
 extern Setting DAT_00f60734;
 extern float DAT_00f60708,DAT_00f60714,DAT_00f60720,DAT_00f6072c,DAT_00f60744;
 extern double DAT_00e0b860;
 }
 // pdb: MagicProjectile::ApplyCollisionForce | MagicProjectile.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aContactPoint, aDirection, apTargetBody
-void __stdcall FUN_006b3c60(float px,float py,float pz,float dx,float dy,float dz,NativeImpulse887::Object* obj) {
+void __stdcall MagicProjectile_ApplyCollisionForce(float px,float py,float pz,float dx,float dy,float dz,NativeImpulse887::Object* obj) {
  using namespace NativeImpulse887;
  Point3 a(px,py,pz),b(dx,dy,dz);
  if(!obj || !obj->Ready())return;
  double value;
  switch(obj->GetFlags()&0x7f){
- case 14:value=*DAT_00f60734.FUN_00401eb0();break;
+ case 14:value=*DAT_00f60734.Setting_GetFloat();break;
  case 8:case 29:value=DAT_00f6072c;break;
  case 2:case 10:value=DAT_00f60720;break;
  default:value=DAT_00f60714;break;
@@ -53705,7 +53749,7 @@ struct Context6bcb50 {
     bool Flag2() { return definition->Flag2(); }
     bool IsA() { if (!definition->Uses()) return false; switch (value10) { case 5: case 6: case 7: case 8: case 9: case 10: case 11: return true; } return false; }
     bool IsB() { if (!definition->Uses()) return false; switch (value10) { case 32: case 33: case 34: case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 45: return true; } return false; }
-    bool FUN_004023b0();
+    bool EffectItem_IsHostile();
     int FUN_00401f10();
 };
 struct Target6bcb50 { int unk00; };
@@ -53717,28 +53761,28 @@ struct Player6bcb50 {
 };
 extern Player6bcb50* DAT_0107a104;
 struct Item6bcb50 { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual int GetType(); };
-const char* __cdecl FUN_005a2840(int);
-void __cdecl FUN_0061b850(const char*, int, int, const char*, float);
+const char* __cdecl ActorValue_GetActorValueName(int);
+void __cdecl Interface_ShowMessage(const char*, int, int, const char*, float);
 struct Effect6bcb50 {
     int unk00; int unk04; Item6bcb50* item; Context6bcb50* context; int unk10; int unk14; unsigned flags; int unk1c; int unk20; Target6bcb50* caster;
     bool Enabled() { return (flags >> 8) & 1; }
-    void FUN_006bcb50();
+    void ValueModifierEffect_ShowAttributeReductionMessage();
 };
 // pdb: ValueModifierEffect::ShowAttributeReductionMessage | ValueModifierEffect.obj | fnv360_0721_retail, call_seq, medium
-void Effect6bcb50::FUN_006bcb50()
+void Effect6bcb50::ValueModifierEffect_ShowAttributeReductionMessage()
 {
     Target6bcb50* player = DAT_0107a104 ? &DAT_0107a104->target : 0;
     if (caster != player) return;
     if (context->IsA() || context->IsB()) {
-        if (!context->FUN_004023b0()) return;
+        if (!context->EffectItem_IsHostile()) return;
         if (item->GetType() == 4) return;
         if (context->Flag2()) {
             bool drained = context->Flag1() || Enabled();
             const char* verb = drained ? DAT_00f65598.value : DAT_00f6558c.value;
             const char* your = DAT_00f62d00.value;
             char buffer[200];
-            sprintf(buffer, "%s %s %s", your, FUN_005a2840(context->FUN_00401f10()), verb);
-            FUN_0061b850(buffer, 0, 0, 0, 2.0f);
+            sprintf(buffer, "%s %s %s", your, ActorValue_GetActorValueName(context->FUN_00401f10()), verb);
+            Interface_ShowMessage(buffer, 0, 0, 0, 2.0f);
         }
     }
 }
@@ -53817,7 +53861,7 @@ struct Object6ade {
     int u40, u44, u48, u4c, u50, u54, u58, u5c;
     Process6ade* process;
     int u64, u68, u6c, u70, u74, u78, u7c;
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 
 struct Actor6ade;
@@ -53832,7 +53876,7 @@ struct MagicCaster6ade {
     virtual Object6ade* GetCasterObject();
     int mc04, mc08;
     Actor6ade* GetActor();
-    MagicTarget6ade* FUN_006ade30();
+    MagicTarget6ade* MagicCaster_GetTouchTarget();
 };
 
 struct Actor6ade : Object6ade, MagicCaster6ade, MagicTarget6ade {};
@@ -53858,21 +53902,21 @@ extern const float DAT_00f601ec;
 extern const float DAT_00db9568;
 extern const double DAT_00dc2d78;
 
-float __cdecl FUN_007b8c50(Object6ade* a, Object6ade* b, bool flag);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Object6ade* a, Object6ade* b, bool flag);
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor6ade* caster, Actor6ade* target, float* outDist);
-Actor6ade* __cdecl FUN_00c0050a(void* ptr, int off, void* fromType, void* toType, int isRef);
+Actor6ade* __cdecl __RTDynamicCast_2(void* ptr, int off, void* fromType, void* toType, int isRef);
 
 // pdb: MagicCaster::GetTouchTarget | MagicCaster.obj | fnv360_0822_retail, vtable, medium
-MagicTarget6ade* MagicCaster6ade::FUN_006ade30()
+MagicTarget6ade* MagicCaster6ade::MagicCaster_GetTouchTarget()
 {
     Actor6ade* casterActor = GetActor();
-    float reach = casterActor ? casterActor->GetReach() * casterActor->FUN_004e6d80() : DAT_00f601ec;
+    float reach = casterActor ? casterActor->GetReach() * casterActor->TESObjectREFR_GetScale() : DAT_00f601ec;
     Object6ade* casterObj = casterActor ? static_cast<Object6ade*>(casterActor) : GetCasterObject();
 
     Actor6ade* bestActor = 0;
     float bestDist = DAT_00db9568;
 
-    if (FUN_007b8c50(casterObj, DAT_0107a104, false) <= reach) {
+    if (CombatUtilities_GetDistanceBetweenFacingActors(casterObj, DAT_0107a104, false) <= reach) {
         float dist = DAT_00db9568;
         if (!casterActor || CombatUtilities_IsTargetWithinStrikeAngle(casterActor, DAT_0107a104, &dist)) {
             if (dist <= DAT_00dc2d78) {
@@ -53888,7 +53932,7 @@ MagicTarget6ade* MagicCaster6ade::FUN_006ade30()
         Node6ade* node = 0;
         while (actor) {
             if (actor != casterObj && !actor->GetDead(false) && actor->Get3D()) {
-                if (FUN_007b8c50(casterObj, actor, false) <= reach) {
+                if (CombatUtilities_GetDistanceBetweenFacingActors(casterObj, actor, false) <= reach) {
                     float dist = DAT_00db9568;
                     if (!casterActor || CombatUtilities_IsTargetWithinStrikeAngle(casterActor, actor, &dist)) {
                         if (dist <= bestDist) {
@@ -53900,14 +53944,14 @@ MagicTarget6ade* MagicCaster6ade::FUN_006ade30()
             }
             if (!node || !node->item)
                 break;
-            actor = FUN_00c0050a(node->item, 0, &DAT_00f47ac4, &DAT_00f6bab4, 0);
+            actor = __RTDynamicCast_2(node->item, 0, &DAT_00f47ac4, &DAT_00f6bab4, 0);
             node = node->next;
             while (actor && (!actor->process || actor->process->level != 0)) {
                 if (!node) {
                     actor = 0;
                     break;
                 }
-                actor = FUN_00c0050a(node->item, 0, &DAT_00f47ac4, &DAT_00f6bab4, 0);
+                actor = __RTDynamicCast_2(node->item, 0, &DAT_00f47ac4, &DAT_00f6bab4, 0);
                 node = node->next;
             }
         }
@@ -53949,11 +53993,11 @@ int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk0
 int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060;
 int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088;
 Obj* owner;
-void FUN_006b10d0(int a, int b);
-void FUN_007698d0(int a, int b);
-Node* FUN_00764ea0();
+void MagicFogProjectile_FinishInitLoadGame(int a, int b);
+void MobileObject_FinishInitLoadGame(int a, int b);
+Node* MobileObject_GetCharController();
 };
-struct Cast { unsigned int* FUN_00766b00(int* out); };
+struct Cast { unsigned int* MobileObject_GetCollisionFilter(int* out); };
 struct Holder { int unk00; int unk04; Inner* inner; unsigned int* FUN_00424270(int* out); };
 struct Inner { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; unsigned int bits; };
 struct Result { int unk00; int unk04; int unk08; int unk0c; Holder* holder; };
@@ -53992,34 +54036,34 @@ int unk3c0; int unk3c4; int unk3c8; int unk3cc; int unk3d0; int unk3d4; int unk3
 int unk3f0; int unk3f4; int unk3f8; int unk3fc; int unk400; int unk404; int unk408; int unk40c; int unk410; int unk414; int unk418; int unk41c;
 int unk420;
 Target* target;
-void FUN_0061f4f0(int* out);
+void bhkCharacterController_GetCollisionFilter(int* out);
 };
-extern Result* __cdecl FUN_00477d90(int type);
+extern Result* __cdecl FindFirstCollisionObject(int type);
 extern int __cdecl FUN_0051de60();
-extern void* __cdecl FUN_00c0050a(void* object, int offset, void* from, void* to, int isReference);
+extern void* __cdecl __RTDynamicCast_2(void* object, int offset, void* from, void* to, int isReference);
 
 // pdb: MagicFogProjectile::FinishInitLoadGame | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiOldFlags
-void Obj::FUN_006b10d0(int a, int b)
+void Obj::MagicFogProjectile_FinishInitLoadGame(int a, int b)
 {
- FUN_007698d0(a, b);
- Node* n = FUN_00764ea0();
+ MobileObject_FinishInitLoadGame(a, b);
+ Node* n = MobileObject_GetCharController();
  if (n) {
   unsigned int hi;
   if (owner && owner->v02c()) {
    Obj* p = owner->v02c();
-   Cast* q = (Cast*)FUN_00c0050a(p, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
+   Cast* q = (Cast*)__RTDynamicCast_2(p, 0, DAT_00f47aa8, DAT_00f47ac4, 0);
    if (q)
-    hi = q->FUN_00766b00(&b)[0] >> 16;
+    hi = q->MobileObject_GetCollisionFilter(&b)[0] >> 16;
    else {
-    Result* r = FUN_00477d90(p->v1d0());
+    Result* r = FindFirstCollisionObject(p->v1d0());
     if (r && r->holder)
      hi = r->holder->FUN_00424270(&b)[0] >> 16;
     else
      hi = FUN_0051de60();
    }
   } else {
-   Result* r = FUN_00477d90(v1d0());
+   Result* r = FindFirstCollisionObject(v1d0());
    if (r && r->holder) {
     Inner* p = r->holder->inner;
     Inner* q = p ? (Inner*)((char*)p + 16) : 0;
@@ -54031,7 +54075,7 @@ void Obj::FUN_006b10d0(int a, int b)
     hi = DAT_00f79e58;
    }
   }
-  n->FUN_0061f4f0(&b);
+  n->bhkCharacterController_GetCollisionFilter(&b);
   hi <<= 16;
   unsigned int lo = (*(volatile int*)&b & 0xff80) | 7;
   hi |= lo;
@@ -54052,12 +54096,13 @@ void Obj::FUN_006b10d0(int a, int b)
 }   // namespace f3m_006b10d0
 
 // @f3 0x006a3110
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a3110 {
 extern float DAT_01092a50[4];
-void* __cdecl FUN_008f1bf0(void* collidable);
-void* __cdecl FUN_004e7b90(void* object);
+void* __cdecl bhkUtilFunctions_GetNiAVObject(void* collidable);
+void* __cdecl TESObjectREFR_FindReferenceFor3D(void* object);
 
-struct Proxy_6a3110 { const float* FUN_0091dda0(); };
+struct Proxy_6a3110 { const float* hkpCharacterProxy_getLinearVelocity(); };
 struct Owner_6a3110 { int unk00; int unk04; Proxy_6a3110* proxy; };
 struct Player_6a3110 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; void* unk598; };
 extern Player_6a3110* DAT_0107a104;
@@ -54095,20 +54140,20 @@ struct Listener_6a3110 {
     {
         Owner_6a3110* owner = GetOwner();
         if (owner && owner->proxy)
-            return owner->proxy->FUN_0091dda0();
+            return owner->proxy->hkpCharacterProxy_getLinearVelocity();
         return DAT_01092a50;
     }
     void* GetReference(Collidable_6a3110* collidable)
     {
-        void* object = FUN_008f1bf0(collidable);
-        return object ? FUN_004e7b90(object) : 0;
+        void* object = bhkUtilFunctions_GetNiAVObject(collidable);
+        return object ? TESObjectREFR_FindReferenceFor3D(object) : 0;
     }
-    void FUN_006a3110(EntryList_6a3110* entries, Contacts_6a3110* contacts);
+    void bhkCharacterListenerSpell_processConstraintsCallback(EntryList_6a3110* entries, Contacts_6a3110* contacts);
 };
 
 // pdb: bhkCharacterListenerSpell::processConstraintsCallback | bhkCharacterListenerSpell.obj | fnv360_0721_beta, caller_sim, low
 // pdb params: arManifold, arInput
-void Listener_6a3110::FUN_006a3110(EntryList_6a3110* entries, Contacts_6a3110* contacts)
+void Listener_6a3110::bhkCharacterListenerSpell_processConstraintsCallback(EntryList_6a3110* entries, Contacts_6a3110* contacts)
 {
     int count = contacts->count;
     for (int i = 0; i < count; i++)
@@ -54155,7 +54200,7 @@ class NiPoint3
     float x, y, z;
 };
 
-bool FUN_008d7b90(NiAVObject* apNode, int aiMode, bool abA, bool abB, bool abC);
+bool bhkWorld_SetMotion_2(NiAVObject* apNode, int aiMode, bool abA, bool abB, bool abC);
 bool FUN_008d7720(NiAVObject* apNode, bool abRecurse, bool abForce);
 extern "C" void* __cdecl FUN_0089eb90(unsigned int size);
 extern "C" void __cdecl operator_delete_sized(void* pvMem, unsigned int uiSize);
@@ -54171,7 +54216,7 @@ extern "C" MemoryManagerAA2 g_memoryManager;
 class PhantomRef
 {
   public:
-    void* FUN_0091ddd0();
+    void* hkpCharacterProxy_getShapePhantom_2();
 };
 
 extern const double DAT_00dbe7c0;
@@ -54301,12 +54346,12 @@ struct CharCtrlCinfo
     int ibc;
     CharCtrlCinfo(int type);
     ~CharCtrlCinfo();
-    void FUN_006a8f30(CapsuleShape* shape);
+    void MobileObject_DeleteCurrentProcess(CapsuleShape* shape);
 };
 
 struct ControllerNode
 {
-    NiAVObject* FUN_008f9c90(int index);
+    NiAVObject* bhkWorldObject_GetAVObject(int index);
 };
 
 struct PhantomHolder
@@ -54864,11 +54909,11 @@ class CharController
     void DecRefCount();
     void FUN_008e9e90(int time, Actor* actor);
     void bhkCharacterController_SetWorld(bhkWorld* world);
-    void FUN_004e94e0(NiAVObject* node);
+    void bhkCharacterController_SetNiObject(NiAVObject* node);
     NiAVObject* FUN_006a8fb0();
-    NiAVObject* GetNode() { return nodeHolder ? nodeHolder->FUN_008f9c90(0) : 0; }
+    NiAVObject* GetNode() { return nodeHolder ? nodeHolder->bhkWorldObject_GetAVObject(0) : 0; }
     void bhkCharacterController_SetPosition(const hkVector4& position);
-    void FUN_004e6580(const NiPoint3& pos)
+    void bhkCharacterController_SetPosition_2(const NiPoint3& pos)
     {
         hkVector4 v;
         v.x = pos.x * DAT_00dbe7c0;
@@ -54876,7 +54921,7 @@ class CharController
         v.z = pos.z * DAT_00dbe7c0;
         bhkCharacterController_SetPosition(v);
     }
-    FilterInfo FUN_0061f4f0();
+    FilterInfo bhkCharacterController_GetCollisionFilter();
 
 };
 
@@ -55062,7 +55107,7 @@ class Process
 class CellExtra
 {
   public:
-    bhkWorld* FUN_00410f00();
+    bhkWorld* ExtraDataList_GetbhkWorld();
 };
 
 class Cell
@@ -55080,7 +55125,7 @@ class Cell
     unsigned int flags;
     CellExtra extra;
     bool IsInterior() { return flags & 1; }
-    float FUN_004d5350();
+    float TESObjectCELL_GetWaterHeight();
 };
 
 class RefLink
@@ -55124,10 +55169,10 @@ class IdSource
 
 using namespace N6ac670;
 
-N6ac670::CollisionHolder* FUN_00477d90(NiAVObject* node);
+N6ac670::CollisionHolder* FindFirstCollisionObject(NiAVObject* node);
 unsigned int FUN_0051de60();
 void FUN_008f3510(NiAVObject* node);
-void FUN_00aeeca0(NiAVObject* node, int flag);
+void BSShaderUtil_RecursiveSetPropertyWireframe(NiAVObject* node, int flag);
 extern N6ac670::bhkWorld* DAT_01071564;
 extern N6ac670::IdSource* DAT_01079ca4;
 extern bool DAT_0107a0f2;
@@ -55297,33 +55342,33 @@ class Actor
     int unk88;
     RefLink* link;
 
-    CharController* FUN_00764ea0();
-    FilterInfo FUN_00766b00();
-    void FUN_006a9e40();
+    CharController* MobileObject_GetCharController();
+    FilterInfo MobileObject_GetCollisionFilter();
+    void MagicBallProjectile_InitHavok();
 };
 
 
 static __forceinline unsigned int GetNodeFilter3D(Actor* a)
 {
-    CollisionHolder* holder = FUN_00477d90(a->Get3D());
+    CollisionHolder* holder = FindFirstCollisionObject(a->Get3D());
     if (holder && holder->collision)
         return (holder->collision->FUN_00424270().GetSystemGroup() << 16) | 7;
     return (FUN_0051de60() << 16) | 7;
 }
 
 // pdb: MagicBallProjectile::InitHavok | MagicBallProjectile.obj | fnv360_0822_retail, vtable, medium
-void Actor::FUN_006a9e40()
+void Actor::MagicBallProjectile_InitHavok()
 {
     if (!process || process->processLevel != 0)
         return;
 
-    CharController* controller = FUN_00764ea0();
+    CharController* controller = MobileObject_GetCharController();
     Cell* cell = parentCell;
     bhkWorld* world;
     if (cell)
     {
         if (cell->IsInterior())
-            world = cell->extra.FUN_00410f00();
+            world = cell->extra.ExtraDataList_GetbhkWorld();
         else
             world = DAT_01071564;
     }
@@ -55341,7 +55386,7 @@ void Actor::FUN_006a9e40()
         cinfo.position.z = pos->z * DAT_00dbe7c0;
         cinfo.world = world;
         cinfo.f90 = 0.0f;
-        cinfo.FUN_006a8f30(new CapsuleShape(1.0f, 1));
+        cinfo.MobileObject_DeleteCurrentProcess(new CapsuleShape(1.0f, 1));
         cinfo.b94 = false;
         if (!DAT_01079ca4->FUN_008257f0())
         {
@@ -55351,7 +55396,7 @@ void Actor::FUN_006a9e40()
             {
                 if (ref->IsActor())
                 {
-                    unsigned int group = ref->FUN_00766b00().GetSystemGroup();
+                    unsigned int group = ref->MobileObject_GetCollisionFilter().GetSystemGroup();
                     cinfo.filter = (group << 16) | 7;
                 }
                 else
@@ -55372,11 +55417,11 @@ void Actor::FUN_006a9e40()
     }
 
     if (cell && world)
-        controller->f3c8 = cell->FUN_004d5350() * DAT_00dbe7c0;
+        controller->f3c8 = cell->TESObjectCELL_GetWaterHeight() * DAT_00dbe7c0;
     else
         controller->f3c8 = DAT_00e0abd0;
 
-    void* phantom = controller->phantom ? controller->phantom->FUN_0091ddd0() : 0;
+    void* phantom = controller->phantom ? controller->phantom->hkpCharacterProxy_getShapePhantom_2() : 0;
     HkObject* hkObject = ((PhantomHolder*)phantom)->hkObject;
     bhkWorld* current = hkObject ? hkObject->GetWorld() : 0;
 
@@ -55384,14 +55429,14 @@ void Actor::FUN_006a9e40()
     NiAVObject* node = Get3D();
     if (controller->GetNode() != node)
     {
-        controller->FUN_004e94e0(node);
+        controller->bhkCharacterController_SetNiObject(node);
         if (world && world->enabled)
         {
             controller->SetEnabled(0);
-            FUN_00aeeca0(controller->FUN_006a8fb0(), 1);
+            BSShaderUtil_RecursiveSetPropertyWireframe(controller->FUN_006a8fb0(), 1);
         }
         FUN_008f3510(node);
-        FUN_008d7b90(node, 6, true, false, true);
+        bhkWorld_SetMotion_2(node, 6, true, false, true);
     }
 
     NiPoint3 pos = *GetPos();
@@ -55403,8 +55448,8 @@ void Actor::FUN_006a9e40()
     }
     if (world)
     {
-        controller->FUN_004e6580(pos);
-        FilterInfo filter = controller->FUN_0061f4f0();
+        controller->bhkCharacterController_SetPosition_2(pos);
+        FilterInfo filter = controller->bhkCharacterController_GetCollisionFilter();
         world->AddObject(node, 1, 0, filter.GetSystemGroup(), 0);
     }
 }
@@ -55415,12 +55460,12 @@ namespace f3m_006aa4b0
 {
 extern char* DAT_00e207a8;
 extern const char DAT_00e0abd4[];
-char* __cdecl FUN_008242a0(const char* s);
+char* __cdecl NiGlobalStringTable_AddString(const char* s);
 
 struct BSFixedString
 {
     char* h;
-    BSFixedString(const char* s) { h = FUN_008242a0(s); }
+    BSFixedString(const char* s) { h = NiGlobalStringTable_AddString(s); }
     ~BSFixedString()
     {
         if (h != DAT_00e207a8)
@@ -55574,8 +55619,8 @@ struct NiAVObject
     NiPoint3 m_localTranslate;
     float m_localScale;
 
-    void FUN_008245d0(const BSFixedString& name);
-    void FUN_004236f0(Material* property);
+    void NiObjectNET_SetName(const BSFixedString& name);
+    void NiAVObject_AttachProperty(Material* property);
 };
 
 NiAVObject* __cdecl BSTestObjects_CreateSphere(float radius, int a, int b, int c);
@@ -55589,7 +55634,7 @@ void __cdecl FUN_008f6020(void* object, NiPoint3* color);
 
 struct BaseForm
 {
-    int FUN_00402310();
+    int EffectItem_GetArea();
 };
 
 struct MagicProjectile
@@ -55715,13 +55760,13 @@ struct MagicProjectile
     char m_pad04[0x90];
     BaseForm* m_baseForm;
 
-    ObjectRef FUN_00766b00();
-    void FUN_006aa4b0();
+    ObjectRef MobileObject_GetCollisionFilter();
+    void MagicFogProjectile_BuildAreaEffectGeometry();
 };
 }
 
 // pdb: MagicFogProjectile::BuildAreaEffectGeometry | MagicFogProjectile.obj | fnv360_0822_retail, vtable, medium
-void f3m_006aa4b0::MagicProjectile::FUN_006aa4b0()
+void f3m_006aa4b0::MagicProjectile::MagicFogProjectile_BuildAreaEffectGeometry()
 {
     NiAVObject* root = Get3D();
     if (!root || root->GetObjectByName(BSFixedString(DAT_00e0abd4)))
@@ -55730,25 +55775,25 @@ void f3m_006aa4b0::MagicProjectile::FUN_006aa4b0()
     if (node)
     {
         float scale = root->m_localScale;
-        float radius = m_baseForm->FUN_00402310() * DAT_00f62450.m_value / scale;
+        float radius = m_baseForm->EffectItem_GetArea() * DAT_00f62450.m_value / scale;
         NiAVObject* sphere = BSTestObjects_CreateSphere(radius, 10, 10, 0);
-        sphere->FUN_008245d0(BSFixedString(DAT_00e0abd4));
+        sphere->NiObjectNET_SetName(BSFixedString(DAT_00e0abd4));
         sphere->m_localTranslate = DAT_0108ec68;
         NiPoint3 zero(0.0f, 0.0f, 0.0f);
-        FUN_008f6020(FUN_00766b00().m_pObject, &zero);
+        FUN_008f6020(MobileObject_GetCollisionFilter().m_pObject, &zero);
         Material* material = new Material;
         material->SetEmittance(zero);
-        sphere->FUN_004236f0(material);
+        sphere->NiAVObject_AttachProperty(material);
         node->AttachChild(sphere, true);
         node->FUN_008268a0();
     }
 }
 
 // @f3 0x006be9e0
-// Proposed name (inferred, medium confidence): FalloutAudioMedia::SetVolume
+// name: inferred, medium confidence: FalloutAudioMedia::SetVolume
 #include <math.h>
 struct AudioSettings6be {
-    float FUN_00bcf720();
+    float BSAudio_GetMasterVolume();
 };
 struct AudioOutput6be {
     int (__stdcall **vtable)(AudioOutput6be*, int);
@@ -55762,13 +55807,13 @@ extern unsigned char DAT_0107903a;
 extern unsigned short DAT_0107903c;
 extern const double DAT_00e054e8;
 extern unsigned char DAT_0107903b;
-void FUN_006be9e0(float level, bool save)
+void FalloutAudioMedia_SetVolume(float level, bool save)
 {
     if (level < 0.0f) level = 0.0f;
     else if (level > 1.0f) level = 1.0f;
     if (DAT_0107903b) level = DAT_010790d8;
     DAT_01079034 = save ? (DAT_00f6c270 = level) : level;
-    level *= ((AudioSettings6be*)n6bd920::DAT_011790c8)->FUN_00bcf720();
+    level *= ((AudioSettings6be*)n6bd920::DAT_011790c8)->BSAudio_GetMasterVolume();
     level *= level;
     float logarithm = log10f(level);
     int attenuation = (int)(logarithm * DAT_00e054e8);
@@ -55812,7 +55857,7 @@ struct S006b22b0_Source {
     int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C;
     int unkA0;
     unsigned int m_uiColor;
-    void FUN_004b1b10(Light6b** light, int flags);
+    void TESObjectLIGH_Update_2(Light6b** light, int flags);
 };
 struct S006b22b0_Fade {
     int unk00;
@@ -55844,7 +55889,7 @@ void S006b22b0_Fade::MagicLight_Update(float dt) {
         color *= (float)(dt / DAT_00dbeb78);
         m_pkLight->SetDiffuseColor(color);
     }
-    m_pkSource->FUN_004b1b10(&m_pkLight, 0);
+    m_pkSource->TESObjectLIGH_Update_2(&m_pkLight, 0);
 }
 }
 }   // namespace f3m_006b22b0
@@ -55949,7 +55994,7 @@ struct FogEffectSetting
 struct FogEffectItem
 {
     int EffectItem_GetDuration();
-    int FUN_00402310();
+    int EffectItem_GetArea();
 };
 struct FogSoundHandle
 {
@@ -55960,7 +56005,7 @@ struct FogSoundHandle
     FogSoundHandle() : id(~0u), followsReference(false), unk08(0) {}
     bool BSSoundHandle_IsValid();
     bool BSSoundHandle_Release();
-    void FUN_00bd01c0(float);
+    void BSSoundHandle_SetVolume(float);
     FogSoundHandle& operator=(const FogSoundHandle& rhs) {
         id = rhs.id;
         followsReference = rhs.followsReference;
@@ -55997,7 +56042,7 @@ class MagicFogProjectile;
 struct FogController
 {
     void FUN_006b24e0(MagicFogProjectile*);
-    void FUN_006b1f80(bool, float);
+    void MagicLight_Fade(bool, float);
 };
 struct FogCell
 {
@@ -56024,9 +56069,9 @@ class MagicProjectile : public FogReferenceForm, public TESChildCell
 public:
     MagicProjectile(FogCaster*, MagicItem*, FogEffectItem*, FogEffectSetting*, FogVector3, FogVector3);
     virtual ~MagicProjectile();
-    void FUN_004fac30(TESObjectREFR*);
-    void FUN_006b4260(TESObjectREFR*);
-    FogPhysicsWrapper* FUN_00764ea0();
+    void TESObjectREFR_Set3DSimple(TESObjectREFR*);
+    void MagicProjectile_Load3D(TESObjectREFR*);
+    FogPhysicsWrapper* MobileObject_GetCharController();
     FogSoundHandle MobileObject_PlaySound(unsigned int, bool, unsigned int, bool);
     void FUN_006b4390();
 
@@ -56077,8 +56122,8 @@ public:
     MagicFogProjectile(FogCaster*, MagicItem*, FogEffectItem*, FogEffectSetting*, FogVector3, FogVector3,
                        TESObjectREFR*, FogController*);
     virtual ~MagicFogProjectile();
-    void FUN_006b0b80();
-    void FUN_006b1280();
+    void MagicFogProjectile_Init3D();
+    void MagicFogProjectile_InitHavok();
 
     float elapsed;
     float duration;
@@ -56099,7 +56144,7 @@ MagicFogProjectile::MagicFogProjectile(FogCaster* source, MagicItem* item, FogEf
 {
     float effectDuration = static_cast<float>(effect->EffectItem_GetDuration());
     duration = effectDuration > DAT_00f62670 ? effectDuration : DAT_00f62670;
-    float effectMagnitude = static_cast<float>(effect->FUN_00402310());
+    float effectMagnitude = static_cast<float>(effect->EffectItem_GetArea());
     magnitude = effectMagnitude > DAT_00f6267c ? effectMagnitude : DAT_00f6267c;
     speed = setting->speed * DAT_00f6261c;
     unkAC = 0;
@@ -56109,14 +56154,14 @@ MagicFogProjectile::MagicFogProjectile(FogCaster* source, MagicItem* item, FogEf
     scale = 1.0f;
 
     if (reference)
-        FUN_004fac30(reference);
+        TESObjectREFR_Set3DSimple(reference);
     else
-        FUN_006b4260(0);
-    FUN_006b0b80();
-    FUN_006b1280();
+        MagicProjectile_Load3D(0);
+    MagicFogProjectile_Init3D();
+    MagicFogProjectile_InitHavok();
 
     FogPhysicsVector vector = {DAT_00db7260, 0.0f, 0.0f, 0.0f};
-    FogPhysicsWrapper* wrapper = FUN_00764ea0();
+    FogPhysicsWrapper* wrapper = MobileObject_GetCharController();
     if (wrapper && wrapper->physics)
         wrapper->physics->hkpCharacterProxy_setLinearVelocity(vector);
     cell->TESObjectCELL_AddReference(this, false);
@@ -56128,14 +56173,14 @@ MagicFogProjectile::MagicFogProjectile(FogCaster* source, MagicItem* item, FogEf
         if (sound.BSSoundHandle_IsValid())
             sound.BSSoundHandle_Release();
         sound = MobileObject_PlaySound(soundId, true, 0x40000102, true);
-        sound.FUN_00bd01c0(1.0f);
+        sound.BSSoundHandle_SetVolume(1.0f);
     }
 
     if (optionalController)
     {
         optionalController->FUN_006b24e0(this);
         controller = optionalController;
-        optionalController->FUN_006b1f80(false, duration);
+        optionalController->MagicLight_Fade(false, duration);
     }
     FUN_006b4390();
     void* casterReference = caster ? caster->GetReference() : 0;
@@ -56153,17 +56198,17 @@ namespace Task1977 {
 
 struct Mob6ae670;
 struct Node6ae670 { Mob6ae670* item; Node6ae670* next; };
-struct AeItem6ae670 { int FUN_00402310(); };
+struct AeItem6ae670 { int EffectItem_GetArea(); };
 struct AeList6ae670 { void FUN_0049fac0(void* const& arItem); };
-struct AeCanTarget6ae670 { bool FUN_006ae540(Vec akPos, void* apActor); };
+struct AeCanTarget6ae670 { bool MagicCaster_RunExplosionLOSPick(Vec akPos, void* apActor); };
 
 struct Mob6ae670 {
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02C(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04C(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05C(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06C(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07C(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08C(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09C(); virtual void v0A0(); virtual void v0A4(); virtual void v0A8(); virtual void v0AC(); virtual void v0B0(); virtual void v0B4(); virtual void v0B8(); virtual void v0BC(); virtual void v0C0(); virtual void v0C4(); virtual void v0C8(); virtual void v0CC(); virtual void v0D0(); virtual void v0D4(); virtual void v0D8(); virtual void v0DC(); virtual void v0E0(); virtual void v0E4(); virtual void v0E8(); virtual void v0EC(); virtual void v0F0(); virtual void v0F4(); virtual void v0F8(); virtual void v0FC(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11C(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12C(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13C(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14C(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15C(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16C(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17C(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18C(); virtual void v190(); virtual void v194(); virtual void v198();
     virtual int GetMagicTarget();
     virtual void v1A0(); virtual void v1A4(); virtual void v1A8(); virtual void v1AC(); virtual void v1B0(); virtual void v1B4(); virtual void v1B8(); virtual void v1BC(); virtual void v1C0(); virtual void v1C4(); virtual void v1C8(); virtual void v1CC();
     virtual void* GetNiNode();
-    float FUN_004e7e00(Vec* apPos);
-    bool FUN_006f7ba0();
+    float TESObjectREFR_GetDistanceFromPoint(Vec* apPos);
+    bool Actor_GetGhost();
 };
 struct MobLow6ae670 { void* u00[24]; void* process; };  // process at +0x60
 struct MobProc6ae670 { void* u00[10]; int unk28; };
@@ -56173,7 +56218,7 @@ extern unsigned int DAT_0107c0c4;
 extern Mob6ae670* DAT_0107a104;
 extern int DAT_00f460a8, DAT_00f46090, DAT_00f47c40, DAT_00f47ac4, DAT_00f6bab4;
 extern float DAT_00f62454;
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* fromType, const void* toType, int isRef);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* fromType, const void* toType, int isRef);
 
 // pdb: MagicCaster::FindExplosionLOS | MagicCaster.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apSpell, aeRange, aSpellLocation, apActorList
@@ -56187,14 +56232,14 @@ void Caster::FUN_006ae670(Spell* apItem, int auiEffectCode, Vec akPos, Special* 
     while (pIter && (pIter->next != 0 || pIter->item != 0))
     {
         Item* pEffect = *pIter->GetItem();
-        if (pEffect && pEffect->type == auiEffectCode && ((AeItem6ae670*)pEffect)->FUN_00402310() > iMaxAreaA)
-            iMaxAreaA = ((AeItem6ae670*)pEffect)->FUN_00402310();
+        if (pEffect && pEffect->type == auiEffectCode && ((AeItem6ae670*)pEffect)->EffectItem_GetArea() > iMaxAreaA)
+            iMaxAreaA = ((AeItem6ae670*)pEffect)->EffectItem_GetArea();
         pIter = static_cast<List*>(pIter->Next());
     }
     if (!iMaxAreaA)
         return;
 
-    void* pSpell5 = FUN_00c0050a(apItem, 0, &DAT_00f460a8, &DAT_00f46090, 0);
+    void* pSpell5 = __RTDynamicCast_2(apItem, 0, &DAT_00f460a8, &DAT_00f46090, 0);
     bool bNoCheck2 = pSpell5 != 0 && (*(unsigned char*)((char*)pSpell5 + 0x40) & 0x10) != 0;
     float fRadius4 = (float)iMaxAreaA * DAT_00f62454;
     Mob6ae670* m_pEffectInstance;
@@ -56211,26 +56256,26 @@ void Caster::FUN_006ae670(Spell* apItem, int auiEffectCode, Vec akPos, Special* 
         {
             int iValid = pMobile4->GetMagicTarget();
             bool bIsCaster = false;
-            Mob6ae670* pActor4 = (Mob6ae670*)FUN_00c0050a(pMobile4, 0, &DAT_00f47c40, &DAT_00f47ac4, 0);
+            Mob6ae670* pActor4 = (Mob6ae670*)__RTDynamicCast_2(pMobile4, 0, &DAT_00f47c40, &DAT_00f47ac4, 0);
             if (m_pEffectInstance)
                 bIsCaster = pActor4 == m_pEffectInstance;
             if (iValid && !bIsCaster && pMobile4->GetNiNode())
             {
-                float fDist = pMobile4->FUN_004e7e00(&akPos);
-                if (fDist <= fRadius4 && (!pActor4 || !pActor4->FUN_006f7ba0()) &&
-                    (bNoCheck2 || ((AeCanTarget6ae670*)this)->FUN_006ae540(akPos, pActor4)))
+                float fDist = pMobile4->TESObjectREFR_GetDistanceFromPoint(&akPos);
+                if (fDist <= fRadius4 && (!pActor4 || !pActor4->Actor_GetGhost()) &&
+                    (bNoCheck2 || ((AeCanTarget6ae670*)this)->MagicCaster_RunExplosionLOSPick(akPos, pActor4)))
                 {
                     ((AeList6ae670*)apTargets)->FUN_0049fac0(pActor4);
                 }
             }
             if (pNode && pNode->item)
             {
-                pMobile4 = (Mob6ae670*)FUN_00c0050a(pNode->item, 0, &DAT_00f47ac4, &DAT_00f6bab4, 0);
+                pMobile4 = (Mob6ae670*)__RTDynamicCast_2(pNode->item, 0, &DAT_00f47ac4, &DAT_00f6bab4, 0);
                 pNode = pNode->next;
                 while (pMobile4 && (!((MobLow6ae670*)pMobile4)->process || ((MobProc6ae670*)((MobLow6ae670*)pMobile4)->process)->unk28 != 0))
                 {
                     if (pNode)
-                        pMobile4 = (Mob6ae670*)FUN_00c0050a(pNode->item, 0, &DAT_00f47ac4, &DAT_00f6bab4, 0);
+                        pMobile4 = (Mob6ae670*)__RTDynamicCast_2(pNode->item, 0, &DAT_00f47ac4, &DAT_00f6bab4, 0);
                     else
                         pMobile4 = 0;
                     if (pNode)
@@ -56244,9 +56289,9 @@ void Caster::FUN_006ae670(Spell* apItem, int auiEffectCode, Vec akPos, Special* 
 
     if (DAT_0107a104 != m_pEffectInstance && DAT_0107a104->GetNiNode())
     {
-        float fPlayerDist = DAT_0107a104->FUN_004e7e00(&akPos);
-        if (fPlayerDist <= fRadius4 && !DAT_0107a104->FUN_006f7ba0() &&
-            (bNoCheck2 || ((AeCanTarget6ae670*)this)->FUN_006ae540(akPos, DAT_0107a104)))
+        float fPlayerDist = DAT_0107a104->TESObjectREFR_GetDistanceFromPoint(&akPos);
+        if (fPlayerDist <= fRadius4 && !DAT_0107a104->Actor_GetGhost() &&
+            (bNoCheck2 || ((AeCanTarget6ae670*)this)->MagicCaster_RunExplosionLOSPick(akPos, DAT_0107a104)))
         {
             ((AeList6ae670*)apTargets)->FUN_0049fac0(DAT_0107a104);
         }
@@ -56294,8 +56339,8 @@ struct NiTransform
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-    void FUN_00477790(NiTransform& kDest) const;
-    NiPoint3* FUN_004bbdf0(NiPoint3* out, const NiPoint3& kPt) const;
+    void NiTransform_Invert(NiTransform& kDest) const;
+    NiPoint3* NiTransform_OperatorMultiply(NiPoint3* out, const NiPoint3& kPt) const;
 };
 
 struct NiAVObject
@@ -56575,7 +56620,7 @@ struct BaseProcess
 
 struct EffectItem
 {
-    int FUN_00402310();
+    int EffectItem_GetArea();
 };
 
 struct Object
@@ -56867,7 +56912,7 @@ struct Object
     int unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     BaseProcess* process;
     int unk64, unk68, unk6c, unk70, unk74, unk78, unk7c;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 
 struct MagicCaster
@@ -56887,7 +56932,7 @@ struct MagicCaster
     int unk04;
     int state;
     Actor* GetActor();
-    void FUN_006ae220(Actor* target, NiPoint3 pos, EffectItem* item, float fParam);
+    void MagicCaster_ExplodeActor(Actor* target, NiPoint3 pos, EffectItem* item, float fParam);
 };
 
 struct MagicTarget
@@ -56904,7 +56949,7 @@ struct ActorValueOwner
 
 struct Actor : Object, MagicCaster, MagicTarget, ActorValueOwner
 {
-    float FUN_006f6590();
+    float Actor_GetFatiguePercentage();
 };
 
 inline Actor* MagicCaster::GetActor()
@@ -56927,7 +56972,7 @@ void __cdecl FUN_006195d0(const char*, ...);
 
 // pdb: MagicCaster::ExplodeActor | MagicCaster.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apTargetActor, aSourceLoc, apDominantEffect, afSpellCost
-void MagicCaster::FUN_006ae220(Actor* target, NiPoint3 pos, EffectItem* item, float fParam)
+void MagicCaster::MagicCaster_ExplodeActor(Actor* target, NiPoint3 pos, EffectItem* item, float fParam)
 {
     float height = target->GetBoundMax().z - target->GetBoundMin().z;
     {
@@ -56939,10 +56984,10 @@ void MagicCaster::FUN_006ae220(Actor* target, NiPoint3 pos, EffectItem* item, fl
         *(int*)&center.z = z;
         center.z += height * 0.75;
         NiPoint3 delta = center - pos;
-        float r = FUN_00585870((int)fParam, (int)(item->FUN_00402310() * DAT_00f62454),
+        float r = FUN_00585870((int)fParam, (int)(item->EffectItem_GetArea() * DAT_00f62454),
                                sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z),
                                target->FUN_005a29a0(10), target->FUN_005a29a0(11),
-                               target->FUN_006f6590());
+                               target->Actor_GetFatiguePercentage());
         if (r > DAT_00f625a4)
             r = DAT_00f625a4;
         if (r > DAT_00f62598)
@@ -56960,21 +57005,22 @@ void MagicCaster::FUN_006ae220(Actor* target, NiPoint3 pos, EffectItem* item, fl
                 if (node)
                 {
                     NiTransform inverse;
-                    node->m_kWorld.FUN_00477790(inverse);
-                    NiPoint3 t1; a = *inverse.FUN_004bbdf0(&t1, pos);
-                    b = *inverse.FUN_004bbdf0(&pos, center);
+                    node->m_kWorld.NiTransform_Invert(inverse);
+                    NiPoint3 t1; a = *inverse.NiTransform_OperatorMultiply(&t1, pos);
+                    b = *inverse.NiTransform_OperatorMultiply(&pos, center);
                 }
                 target->v468(caster, r * 2.0f, 0.0f, &b, &a);
             }
         }
         if (r > 0.0f && DAT_0108c66c)
-            FUN_006195d0(DAT_00e0af8c, (double)r, target->FUN_004e9a10());
+            FUN_006195d0(DAT_00e0af8c, (double)r, target->TESObjectREFR_GetFullName());
     }
 }
 
 }
 
 // @f3 0x006a3250
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006a3250 {
 
 struct NiPoint3
@@ -58092,9 +58138,9 @@ class Debug807
 };
 extern Debug807* DAT_0107a0d8;
 
-void* __cdecl FUN_008f1bf0(hkCollidable_807* pkCollidable);
-TESObjectREFR* __cdecl FUN_004e7b90(void* pvObject);
-void __cdecl FUN_0056ac90(NiMatrix3& kOut, const hkRotation_807& kIn);
+void* __cdecl bhkUtilFunctions_GetNiAVObject(hkCollidable_807* pkCollidable);
+TESObjectREFR* __cdecl TESObjectREFR_FindReferenceFor3D(void* pvObject);
+void __cdecl HK2NI_2(NiMatrix3& kOut, const hkRotation_807& kIn);
 NiNode* __cdecl FUN_00479c00(float fSize, const ColorA807& kColor, int iType);
 
 inline void HavokToNi807(NiPoint3& kOut, const hkVector4_807& kIn)
@@ -58272,17 +58318,17 @@ class Listener807
     TESObjectREFR* GetRef(hkCollidable_807* pkCollidable)
     {
         TESObjectREFR* pkRef = 0;
-        void* pvObject = FUN_008f1bf0(pkCollidable);
+        void* pvObject = bhkUtilFunctions_GetNiAVObject(pkCollidable);
         if (pvObject)
-            pkRef = FUN_004e7b90(pvObject);
+            pkRef = TESObjectREFR_FindReferenceFor3D(pvObject);
         return pkRef;
     }
-    void FUN_006a3250(Event807* pkEvent);
+    void bhkCharacterListenerSpell_contactPointAddedCallback(Event807* pkEvent);
 };
 
 // pdb: bhkCharacterListenerSpell::contactPointAddedCallback | bhkCharacterListenerSpell.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: point
-void Listener807::FUN_006a3250(Event807* pkEvent)
+void Listener807::bhkCharacterListenerSpell_contactPointAddedCallback(Event807* pkEvent)
 {
     MagicProjectile* pkProjectile = dynamic_cast<MagicProjectile*>(GetRef(pkEvent->m_pkCollidableA));
     if (!pkProjectile)
@@ -58317,7 +58363,7 @@ void Listener807::FUN_006a3250(Event807* pkEvent)
             pkNodeA->AttachChild(pkLineA);
             NiMatrix3 kRotA;
             const hkRotation_807& kRA = kCopy.m_pkBodyA->m_pkTransform->m_kRotation;
-            FUN_0056ac90(kRotA, kRA);
+            HK2NI_2(kRotA, kRA);
             pkLineA->m_kRotate = kRotA;
             NiPoint3 kPosA;
             hkTransform_807* pkTA = kCopy.m_pkBodyA->m_pkTransform;
@@ -58330,7 +58376,7 @@ void Listener807::FUN_006a3250(Event807* pkEvent)
             NiNode* pkLineB = new NiNode(0);
             pkNodeB->AttachChild(pkLineB);
             NiMatrix3 kRotB;
-            FUN_0056ac90(kRotB, kCopy.m_pkBodyB->m_pkTransform->m_kRotation);
+            HK2NI_2(kRotB, kCopy.m_pkBodyB->m_pkTransform->m_kRotation);
             pkLineB->m_kRotate = kRotB;
             NiPoint3 kPosB;
             HavokToNiPoint807(kPosB, kCopy.m_pkBodyB->m_pkTransform->m_kTranslation);
@@ -58382,7 +58428,7 @@ struct NPCView { void* FUN_0054a930(); };
 struct BipedView { void* FUN_00452240(void*, int, int, int, int, int, int); };
 
 namespace f3m_006a4280 {
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Ref {
     int unk00;
@@ -58390,10 +58436,10 @@ struct Ref {
     TESBoundObject* form;
     TESBoundObject* GetForm() { return form; }
     Ref(Ref* src);
-    static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
-struct Ctl { void FUN_0042cac0(void*); };
+struct Ctl { void ModelLoader_QueueModel_5(void*); };
 extern Ctl* DAT_0106ca70;
 struct BaseObj { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; TESBoundObject* unk1c; TESBoundObject* GetForm() { return unk1c; } };
 struct Owner24 { virtual void v00(); virtual BaseObj* Get(); };
@@ -58411,16 +58457,16 @@ struct Clone {
     char unka7;
     int unka8;
     Clone(int, int, int);
-    static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
-    void FUN_006a2f50(Clone* dst);
-    Clone* FUN_006a4280();
+    static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
+    void AssociatedItemEffect_CopyData(Clone* dst);
+    Clone* BoundItemEffect_Copy();
 };
 // pdb: BoundItemEffect::Copy | BoundItemEffect.obj | fnv360_0721_retail, vtable, medium
-Clone* Clone::FUN_006a4280()
+Clone* Clone::BoundItemEffect_Copy()
 {
     Clone* dst = new Clone(unk28, unk08, unk0c);
-    FUN_006a2f50(dst);
+    AssociatedItemEffect_CopyData(dst);
     if (unk4c)
         dst->unk4c = new Ref(unk4c);
     for (int i = 0; i < 20; i++)
@@ -58430,7 +58476,7 @@ Clone* Clone::FUN_006a4280()
         WeapView* weap = (WeapView*)dynamic_cast<TESObjectWEAP*>(unk4c->GetForm());
         if (weap && weap->model.path.Length() > 0) {
             dst->unka6 = 1;
-            DAT_0106ca70->FUN_0042cac0(weap->model.GetModel(0, 0, 0, 1, 1, 0));
+            DAT_0106ca70->ModelLoader_QueueModel_5(weap->model.GetModel(0, 0, 0, 1, 1, 0));
         }
     }
     if (unka7) {
@@ -58446,7 +58492,7 @@ Clone* Clone::FUN_006a4280()
                 BipedView* b = (BipedView*)dynamic_cast<TESBipedModelForm*>(refs[i]->form);
                 if (b) {
                     dst->unka7 = 1;
-                    DAT_0106ca70->FUN_0042cac0(b->FUN_00452240(r, 0, 0, 0, 1, 1, 0));
+                    DAT_0106ca70->ModelLoader_QueueModel_5(b->FUN_00452240(r, 0, 0, 0, 1, 1, 0));
                 }
             }
         }
@@ -58463,10 +58509,10 @@ struct Reader {
     unsigned char version;
     unsigned char Version() { return version; }
     void FUN_006db490(void*, unsigned int);
-    void FUN_006dcdd0(void*, unsigned int);
+    void TESSaveLoadGame_LoadNumericID(void*, unsigned int);
 };
 extern Reader* DAT_01079ca4;
-struct Heap { void* FUN_0086b930(unsigned int); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); };
 extern Heap DAT_01090a78;
 void* __cdecl FUN_0089eb90(unsigned int);
 void __cdecl FUN_00401000(void*);
@@ -58536,7 +58582,7 @@ public:
     T data;
     List<T>* next;
     List(T& value) : data(value), next(0) {}
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     void AddHead(T& value)
     {
         if (!value)
@@ -58577,11 +58623,11 @@ void Owner::ActiveEffect_LoadGame(void* arg)
     DAT_01079ca4->FUN_006db490(&unk14, 1);
     DAT_01079ca4->FUN_006db490(&unk1c, 4);
     DAT_01079ca4->FUN_006db490(&unk20, 4);
-    DAT_01079ca4->FUN_006dcdd0(&a, 4);
+    DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&a, 4);
     unk28 = a;
-    DAT_01079ca4->FUN_006dcdd0(&h, 4);
+    DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&h, 4);
     unk24 = h;
-    DAT_01079ca4->FUN_006dcdd0(&f, 4);
+    DAT_01079ca4->TESSaveLoadGame_LoadNumericID(&f, 4);
     unk3c = f;
     if (DAT_01079ca4->Version() >= 42) {
         DAT_01079ca4->FUN_006db490(&g, 1);
@@ -58618,17 +58664,17 @@ void Owner::ActiveEffect_LoadGame(void* arg)
 namespace f3m_006a23a0 {
 extern char DAT_00f46078;
 extern char DAT_00f460fc;
-void* __cdecl FUN_00c0050a(void* object, int zero, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int zero, char* from, char* to, int isReference);
 void* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
 void __cdecl FUN_00887da0(const char* format, ...);
 void* __cdecl FUN_0089eb90(unsigned int size);
 void __cdecl FUN_0089ebd0(void* p);
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Buffer {
     void FUN_006e0750(void* data, unsigned int size);
-    void FUN_006e06d0(void* ref);
-    unsigned int FUN_006e0670();
+    void BGSLoadGameBuffer_LoadFormID_2(void* ref);
+    unsigned int BGSLoadGameBuffer_LoadFormID();
     unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();
 };
 struct Owner;
@@ -58667,8 +58713,8 @@ struct Node {
         }
     }
     Node(Effect* i) : item(i), next(0) {}
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Owner {
     int unk00;
@@ -58681,12 +58727,12 @@ struct Owner {
     void* form3c;
     Node* list40;
     int ref44;
-    void FUN_006a23a0(Buffer* buffer);
+    void ActiveEffect_LoadGame_3(Buffer* buffer);
 };
 
 // pdb: ActiveEffect::LoadGame | ActiveEffect.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_006a23a0(Buffer* buffer)
+void Owner::ActiveEffect_LoadGame_3(Buffer* buffer)
 {
     buffer->FUN_006e0750(&unk04, 4);
     buffer->FUN_006e0750(&b10, 1);
@@ -58697,10 +58743,10 @@ void Owner::FUN_006a23a0(Buffer* buffer)
     buffer->FUN_006e0750(&unk1c, 4);
     buffer->FUN_006e0750(&unk20, 4);
     buffer->FUN_006e0750(&unk18, 4);
-    buffer->FUN_006e06d0(&ref28);
-    buffer->FUN_006e06d0(&ref24);
-    buffer->FUN_006e06d0(&ref44);
-    form3c = FUN_00c0050a(TESForm_GetFormByNumericID(buffer->FUN_006e0670()), 0, &DAT_00f46078, &DAT_00f460fc, 0);
+    buffer->BGSLoadGameBuffer_LoadFormID_2(&ref28);
+    buffer->BGSLoadGameBuffer_LoadFormID_2(&ref24);
+    buffer->BGSLoadGameBuffer_LoadFormID_2(&ref44);
+    form3c = __RTDynamicCast_2(TESForm_GetFormByNumericID(buffer->BGSLoadGameBuffer_LoadFormID()), 0, &DAT_00f46078, &DAT_00f460fc, 0);
     unsigned int count = buffer->BGSLoadGameBuffer_LoadVariableSizedValue();
     for (unsigned int i = 0; i < count; ++i) {
         unsigned char type = 0;
@@ -58731,7 +58777,7 @@ void Owner::FUN_006a23a0(Buffer* buffer)
 
 // @f3 0x006a4010
 namespace f3m_006a4010 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Str61 { char* data; unsigned short len; unsigned int GetLength() const { return len == 0xFFFF ? (unsigned int)strlen(data) : len; } };
 struct Model {
@@ -58744,7 +58790,7 @@ struct Model {
     Str61 str;
     unsigned int GetModelLength() const { return str.GetLength(); }
 };
-struct Manager { void FUN_00429640(void* model, int a, int b); };
+struct Manager { void ModelLoader_ReleaseModel(void* model, int a, int b); };
 extern Manager* DAT_0106ca70;
 struct Inner { void FUN_0040b940(); };
 struct InnerList { Inner* first; Inner* Head() { return first; } };
@@ -58757,7 +58803,7 @@ struct Slot {
     void FUN_0047ce10();
     void FUN_0047fd30();
     ~Slot() { FUN_0047fd30(); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct ShapeBase {
     virtual void s00();
@@ -58770,12 +58816,12 @@ struct Setting {
     int unk0c;
     int GetCode() const { return unk0c; }
 };
-struct Sub0c { void* FUN_00403750(int id, int flag); };
+struct Sub0c { void* EffectItemList_GetCostliestEffect(int id, int flag); };
 struct Owner {
     int unk00; int unk04; int unk08;
     Sub0c unk0c;
-    Shape* FUN_004060d0(int index);
-    void* Find2(Setting* setting) { return unk0c.FUN_00403750(setting->unk0c, 0); }
+    Shape* MagicItem_GetAVEffect(int index);
+    void* Find2(Setting* setting) { return unk0c.EffectItemList_GetCostliestEffect(setting->unk0c, 0); }
 };
 struct Base1c { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; TESBoundObject* unk1c; TESBoundObject* GetBaseObject() const { return unk1c; } };
 struct Target {
@@ -58823,7 +58869,7 @@ FUN_006a4010::~FUN_006a4010()
         WeaponView* weapon = (WeaponView*)dynamic_cast<TESObjectWEAP*>(form);
         if (weapon) {
             if (weapon->GetModelLength() > 0)
-                DAT_0106ca70->FUN_00429640(weapon->v14(), 0, 1);
+                DAT_0106ca70->ModelLoader_ReleaseModel(weapon->v14(), 0, 1);
         }
     }
     if (unka7) {
@@ -58837,7 +58883,7 @@ FUN_006a4010::~FUN_006a4010()
                 TESBipedModelForm* biped = dynamic_cast<TESBipedModelForm*>(unk50[i]->GetType());
                 if (biped) {
                     unka7 = true;
-                    DAT_0106ca70->FUN_00429640(((BipedView*)biped)->FUN_00452240(index), 0, 1);
+                    DAT_0106ca70->ModelLoader_ReleaseModel(((BipedView*)biped)->FUN_00452240(index), 0, 1);
                 }
             }
         }
@@ -58863,10 +58909,10 @@ FUN_006a4010::~FUN_006a4010()
         }
     }
     if (unka5 && GetItem() && GetEffectItem()) {
-        Shape* shape = GetItem()->FUN_004060d0(0);
-        void* found = GetItem()->unk0c.FUN_00403750(GetEffectItem()->GetCode(), 0);
+        Shape* shape = GetItem()->MagicItem_GetAVEffect(0);
+        void* found = GetItem()->unk0c.EffectItemList_GetCostliestEffect(GetEffectItem()->GetCode(), 0);
         if (shape->GetModelLength() > 0 && GetEffectItem() == found)
-            DAT_0106ca70->FUN_00429640(shape->v14(), 0, 1);
+            DAT_0106ca70->ModelLoader_ReleaseModel(shape->v14(), 0, 1);
         unka5 = false;
     }
 }
@@ -58877,7 +58923,7 @@ namespace f3m_006b7bc0 {
 
 struct MemoryHeap
 {
-    void FUN_0086ba60(void* pMemory);
+    void MemoryManager_Deallocate(void* pMemory);
 };
 extern MemoryHeap DAT_01090a78;
 
@@ -58889,7 +58935,7 @@ struct BSString
     ~BSString()
     {
         if (m_data)
-            DAT_01090a78.FUN_0086ba60(m_data);
+            DAT_01090a78.MemoryManager_Deallocate(m_data);
         m_data = 0;
         m_usCapacity = 0;
         m_usLength = 0;
@@ -58924,7 +58970,7 @@ struct EffectItem
     EffectSetting* pSetting;
     EffectSetting* GetEffectSetting() const { return pSetting; }
     bool IsArchetypeFlagged() const { return GetEffectSetting()->IsArchetypeFlagged(); }
-    bool FUN_004023b0();
+    bool EffectItem_IsHostile();
     BSString FUN_00402af0();
     int EffectItem_GetMagnitude();
     int EffectItem_GetDuration();
@@ -58932,7 +58978,7 @@ struct EffectItem
 
 struct EffectItemList
 {
-    EffectItem* FUN_00403640();
+    EffectItem* EffectItemList_GetUsageMonitorEffect();
 };
 
 struct MagicItem
@@ -58977,7 +59023,7 @@ struct TESObjectREFR
     int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c, unk020, unk024, unk028, unk02c, unk030;
     int unk034, unk038, unk03c;
     ExtraDataList kExtraList;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 
 struct MagicTarget;
@@ -59034,10 +59080,10 @@ struct ActiveEffectList
     bool IsEmpty() const { return !m_pkNext && !m_item; }
     ActiveEffect* GetItem() const { return m_item; }
     ActiveEffectList* GetNext() const { return m_pkNext; }
-    void FUN_00635dd0(ActiveEffect* pEffect, bool (__cdecl* pfnCompare)(ActiveEffect*, ActiveEffect*));
+    void BSSimpleList_Insert(ActiveEffect* pEffect, bool (__cdecl* pfnCompare)(ActiveEffect*, ActiveEffect*));
 };
 
-bool __cdecl FUN_006b7a70(ActiveEffect* pA, ActiveEffect* pB);
+bool __cdecl MagicTarget_ActiveEffectListCompareFn(ActiveEffect* pA, ActiveEffect* pB);
 
 struct ValueModifierEffect
 {
@@ -59059,10 +59105,10 @@ struct MagicTarget
     int unk04, unk08;
 
     bool MagicTarget_IsAddicted(MagicItem* pSpell, bool bArg);
-    void FUN_006b76e0(MagicItem* pSpell, MagicCaster* pCaster, ActiveEffect* pEffect);
-    bool FUN_006b73b0(MagicItem* pSpell, MagicCaster* pCaster, ActiveEffect* pEffect);
+    void MagicTarget_Dispel_5(MagicItem* pSpell, MagicCaster* pCaster, ActiveEffect* pEffect);
+    bool MagicTarget_StackEffectDuration(MagicItem* pSpell, MagicCaster* pCaster, ActiveEffect* pEffect);
     bool FUN_006b7330(MagicItem* pSpell, MagicCaster* pCaster, ActiveEffect* pEffect);
-    bool FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEffect* pEffect);
+    bool MagicTarget_CheckAddEffect(MagicCaster* pCaster, MagicItem* pSpell, ActiveEffect* pEffect);
 };
 
 struct MobileObject
@@ -59093,13 +59139,13 @@ extern char DAT_00f6c04c;
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 void __cdecl Script_SetActionFlag(EffectSetting* pSetting, ExtraDataList* pExtraList, int iFlag);
 void __cdecl FUN_006195d0(const char* pFormat, ...);
-void __cdecl FUN_00543420(int iEntryPoint, Actor* pActor, float* pValue);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int iEntryPoint, Actor* pActor, float* pValue);
 bool __cdecl FUN_00407b80(EffectItem* pA, EffectItem* pB);
-int __cdecl FUN_006854b0();
+int __cdecl StatsMenu_GetTargetedBodyPart();
 
 // pdb: MagicTarget::CheckAddEffect | MagicTarget.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apCaster, apSpell, apActiveEffect
-bool MagicTarget::FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEffect* pEffect)
+bool MagicTarget::MagicTarget_CheckAddEffect(MagicCaster* pCaster, MagicItem* pSpell, ActiveEffect* pEffect)
 {
     TESObjectREFR* pRef = GetTargetRef();
     if (pRef)
@@ -59111,21 +59157,21 @@ bool MagicTarget::FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEf
     {
         if (DAT_0106c814)
             FUN_006195d0("Target: %s FULLY RESISTED Spell: %s Effect: %s",
-                         GetTargetRef() ? GetTargetRef()->FUN_004e9a10() : "{NULL}", pSpell->kFullName.CStr(),
+                         GetTargetRef() ? GetTargetRef()->TESObjectREFR_GetFullName() : "{NULL}", pSpell->kFullName.CStr(),
                          pEffect->GetEffectItem()->FUN_00402af0().String(), fEffectiveness);
         return false;
     }
-    if (CanResistHostile() && pEffect->GetEffectItem()->FUN_004023b0())
+    if (CanResistHostile() && pEffect->GetEffectItem()->EffectItem_IsHostile())
         return false;
     if (!pEffect->IsValidTarget(this))
     {
         if (DAT_0106c814)
             FUN_006195d0("Invalid Target: Target: %s Spell: %s Effect: %s",
-                         GetTargetRef() ? GetTargetRef()->FUN_004e9a10() : "{NULL}", pSpell->kFullName.CStr(),
+                         GetTargetRef() ? GetTargetRef()->TESObjectREFR_GetFullName() : "{NULL}", pSpell->kFullName.CStr(),
                          pEffect->GetEffectItem()->FUN_00402af0().String());
         return false;
     }
-    EffectItem* pScriptEffect = pSpell->kEffects.FUN_00403640();
+    EffectItem* pScriptEffect = pSpell->kEffects.EffectItemList_GetUsageMonitorEffect();
     if (pEffect->GetEffectItem() == pScriptEffect)
     {
         if (MagicTarget_IsAddicted(pSpell, true))
@@ -59152,20 +59198,20 @@ bool MagicTarget::FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEf
         if (pActor)
         {
             float fDuration = pEffect->GetDuration();
-            FUN_00543420(0x18, pActor, &fDuration);
+            BGSEntryPoint_HandleEntryPoint(0x18, pActor, &fDuration);
             pEffect->SetDuration(fDuration);
         }
     }
     else if (pSpell->GetType() == 7)
     {
         AlchemyItem* pPotion = (AlchemyItem*)__RTDynamicCast(pSpell, 0, &DAT_00f460a8, &DAT_00f460c0, 0);
-        if (pPotion && pPotion->unk0c0 && !pEffect->GetEffectItem()->FUN_004023b0())
+        if (pPotion && pPotion->unk0c0 && !pEffect->GetEffectItem()->EffectItem_IsHostile())
         {
             Actor* pActor = IsActor() ? static_cast<Actor*>(this) : 0;
             if (pActor)
             {
                 float fDuration = pEffect->GetDuration();
-                FUN_00543420(0x19, pActor, &fDuration);
+                BGSEntryPoint_HandleEntryPoint(0x19, pActor, &fDuration);
                 pEffect->SetDuration(fDuration);
             }
         }
@@ -59175,7 +59221,7 @@ bool MagicTarget::FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEf
         ValueModifierEffect* pModifier =
             (ValueModifierEffect*)__RTDynamicCast(pEffect, 0, &DAT_00f6b8b4, &DAT_00f6c04c, 0);
         if (pModifier)
-            pModifier->FUN_006bc580(FUN_006854b0());
+            pModifier->FUN_006bc580(StatsMenu_GetTargetedBodyPart());
     }
     bool bDispel = true;
     bool bStack = false;
@@ -59190,7 +59236,7 @@ bool MagicTarget::FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEf
             {
                 ActiveEffect* pCurrent = pNode->GetItem();
                 if (pCurrent && FUN_00407b80(pEffect->GetEffectItem(), pCurrent->GetEffectItem()))
-                    FUN_006b76e0(pCurrent->GetSpell(), 0, pCurrent);
+                    MagicTarget_Dispel_5(pCurrent->GetSpell(), 0, pCurrent);
                 pNode = pNode->GetNext();
             }
         }
@@ -59219,10 +59265,10 @@ bool MagicTarget::FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEf
         }
     }
     if (bDispel)
-        FUN_006b76e0(pSpell, pCaster, pEffect);
+        MagicTarget_Dispel_5(pSpell, pCaster, pEffect);
     else if (bStack)
     {
-        if (FUN_006b73b0(pSpell, pCaster, pEffect))
+        if (MagicTarget_StackEffectDuration(pSpell, pCaster, pEffect))
             return true;
     }
     else if (bReset)
@@ -59238,13 +59284,13 @@ bool MagicTarget::FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEf
         pClone->FUN_006a1730(fEffectiveness);
     if (GetActiveEffectList())
     {
-        GetActiveEffectList()->FUN_00635dd0(pClone, FUN_006b7a70);
+        GetActiveEffectList()->BSSimpleList_Insert(pClone, MagicTarget_ActiveEffectListCompareFn);
         EffectAdded(pClone);
         pClone->Start();
         if (DAT_0106c814)
             FUN_006195d0("Effect %s from spell %s added to %s. Mag: %.2f/%d Dur: %.2f/%d",
                          pClone->GetEffectItem()->FUN_00402af0().String(), pSpell->kFullName.CStr(),
-                         pRef ? pRef->FUN_004e9a10() : "{NULL}", pClone->GetMagnitude(),
+                         pRef ? pRef->TESObjectREFR_GetFullName() : "{NULL}", pClone->GetMagnitude(),
                          pClone->GetEffectItem()->EffectItem_GetMagnitude(), pClone->GetDuration(),
                          pClone->GetEffectItem()->EffectItem_GetDuration());
         return true;
@@ -59259,7 +59305,7 @@ bool MagicTarget::FUN_006b7bc0(MagicCaster* pCaster, MagicItem* pSpell, ActiveEf
 extern const double FUN_00dc0ac8;
 namespace task1974 {
 struct World; extern World* DAT_01071564;
-struct WorldList { unsigned int unk00; World* FUN_00410f00(); };
+struct WorldList { unsigned int unk00; World* ExtraDataList_GetbhkWorld(); };
 struct Cell {
  unsigned int unk00;
  unsigned int unk04;
@@ -59271,7 +59317,7 @@ struct Cell {
  unsigned int unk1c;
  unsigned int unk20;
  unsigned int flags24; WorldList worlds;
- World* FUN_004543c0(){return flags24&1 ? worlds.FUN_00410f00() : DAT_01071564;}
+ World* FUN_004543c0(){return flags24&1 ? worlds.ExtraDataList_GetbhkWorld() : DAT_01071564;}
 };
 struct Ref {
  virtual void slot0();
@@ -59664,11 +59710,11 @@ struct Player {
  unsigned int unk58c;
  unsigned int unk590;
  Target* grab; Ref* ref; unsigned int mode; unsigned int unk5a0; float strength;
- Target* GetFloatAsUInt(){return grab;} Ref* FUN_0089f4e0(){return ref;} unsigned int GetField63C(){return mode;} float GetTelekinesisStrength(){return strength;} void SetField644(float x){strength=x;} void FUN_00784c40(float);
+ Target* GetFloatAsUInt(){return grab;} Ref* NiBinaryStream_Destructor(){return ref;} unsigned int GetField63C(){return mode;} float GetTelekinesisStrength(){return strength;} void SetField644(float x){strength=x;} void PlayerCharacter_UpdateMouseSpring(float);
 };
 extern Player* DAT_0107a104;
-struct Input {int FUN_00be97a0(int,int);};struct OS {Input* FUN_006e4eb0();};extern OS* DAT_0107a0d4;
-struct Setting {float* FUN_00401eb0();};
+struct Input {int Controls_GetUserAction(int,int);};struct OS {Input* FUN_006e4eb0();};extern OS* DAT_0107a0d4;
+struct Setting {float* Setting_GetFloat();};
 extern Setting DAT_00f62804,DAT_00f62810,DAT_00f6281c,DAT_00f62828,DAT_00f628ac,DAT_00f62450;
 struct Effect {
  unsigned int unk00;
@@ -59692,59 +59738,59 @@ struct Effect {
  unsigned int unk48;
  unsigned int unk4c;
  float strength,velocity;Ref* target;bool released,skipCost;
- void FUN_006bcda0(float);void FUN_006a2e00(bool);Ref* FUN_0045cd60(){return caster;}float GetFloatAtOffset1C(){return magnitude;}void FUN_006bbea0(float);
+ void ValueModifierEffect_Update(float);void FUN_006a2e00(bool);Ref* FUN_0045cd60(){return caster;}float GetFloatAtOffset1C(){return magnitude;}void TelekinesisEffect_Update(float);
 };
 // pdb: TelekinesisEffect::Update | TelekinesisEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afSecondsElapsed
-void Effect::FUN_006bbea0(float delta)
+void Effect::TelekinesisEffect_Update(float delta)
 {
     float& vel = velocity;
-    FUN_006bcda0(delta);
+    ValueModifierEffect_Update(delta);
     GrabObject* node = DAT_0107a104->GetFloatAsUInt()->GetNodeC();
     Target* grab = DAT_0107a104->GetFloatAsUInt();
     if (node && node->object)
     {
-        World* casterWorld = FUN_0045cd60() && DAT_0107a104->FUN_0089f4e0()->FUN_008d6f30()
+        World* casterWorld = FUN_0045cd60() && DAT_0107a104->NiBinaryStream_Destructor()->FUN_008d6f30()
                                  ? FUN_0045cd60()->GetReference()->FUN_008d6f30()->FUN_004543c0()
                                  : 0;
-        World* playerWorld = DAT_0107a104->FUN_0089f4e0() && DAT_0107a104->FUN_0089f4e0()->FUN_008d6f30()
-                                 ? DAT_0107a104->FUN_0089f4e0()->FUN_008d6f30()->FUN_004543c0()
+        World* playerWorld = DAT_0107a104->NiBinaryStream_Destructor() && DAT_0107a104->NiBinaryStream_Destructor()->FUN_008d6f30()
+                                 ? DAT_0107a104->NiBinaryStream_Destructor()->FUN_008d6f30()->FUN_004543c0()
                                  : 0;
-        if (grab && target == DAT_0107a104->FUN_0089f4e0() && DAT_0107a104->GetField63C() == 3 &&
+        if (grab && target == DAT_0107a104->NiBinaryStream_Destructor() && DAT_0107a104->GetField63C() == 3 &&
             casterWorld == playerWorld)
         {
-            if (DAT_0107a0d4->FUN_006e4eb0()->FUN_00be97a0(6, 0) && DAT_0107a0d4->FUN_006e4eb0()->FUN_00be97a0(4, 0))
+            if (DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(6, 0) && DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(4, 0))
             {
-                if (velocity > *DAT_00f62804.FUN_00401eb0() + *DAT_00f62810.FUN_00401eb0() * FUN_00dc0ac8)
+                if (velocity > *DAT_00f62804.Setting_GetFloat() + *DAT_00f62810.Setting_GetFloat() * FUN_00dc0ac8)
                     released = true;
                 FUN_006a2e00(false);
             }
-            else if (DAT_0107a0d4->FUN_006e4eb0()->FUN_00be97a0(4, 0))
+            else if (DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(4, 0))
             {
-                if (velocity < *DAT_00f62804.FUN_00401eb0())
-                    velocity = *DAT_00f62804.FUN_00401eb0();
-                velocity += *DAT_00f62810.FUN_00401eb0() * delta;
-                if (velocity > *DAT_00f6281c.FUN_00401eb0())
-                    velocity = *DAT_00f6281c.FUN_00401eb0();
+                if (velocity < *DAT_00f62804.Setting_GetFloat())
+                    velocity = *DAT_00f62804.Setting_GetFloat();
+                velocity += *DAT_00f62810.Setting_GetFloat() * delta;
+                if (velocity > *DAT_00f6281c.Setting_GetFloat())
+                    velocity = *DAT_00f6281c.Setting_GetFloat();
             }
-            else if (DAT_0107a0d4->FUN_006e4eb0()->FUN_00be97a0(6, 0))
+            else if (DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(6, 0))
             {
-                if (velocity > -*DAT_00f62804.FUN_00401eb0())
-                    velocity = -*DAT_00f62804.FUN_00401eb0();
-                velocity -= *DAT_00f62810.FUN_00401eb0() * delta;
-                if (velocity < -*DAT_00f6281c.FUN_00401eb0())
-                    velocity = -*DAT_00f6281c.FUN_00401eb0();
+                if (velocity > -*DAT_00f62804.Setting_GetFloat())
+                    velocity = -*DAT_00f62804.Setting_GetFloat();
+                velocity -= *DAT_00f62810.Setting_GetFloat() * delta;
+                if (velocity < -*DAT_00f6281c.Setting_GetFloat())
+                    velocity = -*DAT_00f6281c.Setting_GetFloat();
             }
             else
                 velocity = 0.0f;
             strength = vel * delta + DAT_0107a104->GetTelekinesisStrength();
-            if (strength < *DAT_00f62828.FUN_00401eb0())
-                strength = *DAT_00f62828.FUN_00401eb0();
-            if (strength > *DAT_00f628ac.FUN_00401eb0() * (*DAT_00f62450.FUN_00401eb0() * GetFloatAtOffset1C()))
-                strength = GetFloatAtOffset1C() * *DAT_00f62450.FUN_00401eb0() * *DAT_00f628ac.FUN_00401eb0();
+            if (strength < *DAT_00f62828.Setting_GetFloat())
+                strength = *DAT_00f62828.Setting_GetFloat();
+            if (strength > *DAT_00f628ac.Setting_GetFloat() * (*DAT_00f62450.Setting_GetFloat() * GetFloatAtOffset1C()))
+                strength = GetFloatAtOffset1C() * *DAT_00f62450.Setting_GetFloat() * *DAT_00f628ac.Setting_GetFloat();
             DAT_0107a104->SetField644(strength);
             if (!skipCost)
-                DAT_0107a104->FUN_00784c40(delta);
+                DAT_0107a104->PlayerCharacter_UpdateMouseSpring(delta);
             skipCost = false;
             return;
         }
@@ -59767,12 +59813,12 @@ extern float DAT_00f62454;
 extern double DAT_00db7de8, DAT_00dbe7c0;
 extern unsigned int DAT_00f79e58;
 extern int DAT_010f3170;
-struct Alloc { void FUN_008f6d90(void*,int,int); };
+struct Alloc { void hkThreadMemory_deallocateChunk(void*,int,int); };
 extern Alloc* (__stdcall *DAT_00d9b080)(int);
 struct BoundsArray {
  void* storage; int count; int capacity;
  BoundsArray():storage(0),count(0),capacity(0x80000000) {}
- ~BoundsArray() { if(!(capacity&0x80000000)) { int count=capacity&0x3fffffff; Alloc* allocator=DAT_00d9b080(DAT_010f3170); allocator->FUN_008f6d90(storage,count*8,23); } }
+ ~BoundsArray() { if(!(capacity&0x80000000)) { int count=capacity&0x3fffffff; Alloc* allocator=DAT_00d9b080(DAT_010f3170); allocator->hkThreadMemory_deallocateChunk(storage,count*8,23); } }
 };
 struct Bounds { unsigned id; int unk04; unsigned char mode; BoundsArray entries; int unk18,unk1c; Vec min,max;
  Bounds() { unk04=0;mode=2;max.w=min.w=0.0f; }
@@ -59831,7 +59877,7 @@ struct WorldResult {
  Hits hits;
 };
 struct Query { int unk00,unk04; WorldResult* result; int unk0c,unk10,unk14;
- Hits* GetHits(){return result ? &result->hits : 0;} Query(Bounds* b) { FUN_004e63f0(b); } void FUN_004e63f0(Bounds*); ~Query() { FUN_0090df60(); } void FUN_0090df60(); void FUN_008f9b20(void*); void FUN_0090c2c0(); };
+ Hits* GetHits(){return result ? &result->hits : 0;} Query(Bounds* b) { FUN_004e63f0(b); } void FUN_004e63f0(Bounds*); ~Query() { FUN_0090df60(); } void FUN_0090df60(); void bhkWorldObject_Add(void*); void bhkPhantom_Remove(); };
 struct EffectData {
  int unk00;
  int unk04;
@@ -59858,9 +59904,9 @@ struct EffectData {
  unsigned flags; float factor; float Factor(){return factor;} unsigned char Area() { return (unsigned char)(flags>>29); } };
 struct Effect { int unk00,unk04,unk08,type,unk10; EffectData* data;
  bool Area() { return (data->flags & 0x20000000)!=0; } EffectData* GetData(){return data;} int GetType(){ return type; } float GetFactor(){return data->factor;}
- int FUN_00402310(); int EffectItem_GetMagnitude(); int EffectItem_GetDuration(); };
+ int EffectItem_GetArea(); int EffectItem_GetMagnitude(); int EffectItem_GetDuration(); };
 struct World { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20; unsigned flags; int group;
- void* FUN_00410f00(); };
+ void* ExtraDataList_GetbhkWorld(); };
 extern void* DAT_01071564;
 struct Target {
  virtual void slot000();
@@ -60003,28 +60049,28 @@ struct Target {
  virtual void slot224();
  virtual void slot228();
  virtual bool blocked(int);
- float FUN_004e7e00(Point*); bool FUN_006f7ba0();
+ float TESObjectREFR_GetDistanceFromPoint(Point*); bool Actor_GetGhost();
 };
 extern Target* DAT_0107a104;
 struct Link { Target* item; Link* next; };
-extern float __cdecl FUN_005856a0(float,int,int,int,bool);
+extern float __cdecl MagicFormulas_GetMagicEffectCost(float,int,int,int,bool);
 
 __forceinline void Convert(Vec* out,const Point& in) {
  out->x=in.x*DAT_00dbe7c0;
  out->y=in.y*DAT_00dbe7c0;
  out->z=in.z*DAT_00dbe7c0;
 }
-struct Receiver : Target { bool FUN_006ae070(void*,void*); void FUN_006ad2b0(void*,Point,Effect*,float); void FUN_006ae220(Target*,Point,Effect*,float);
- void FUN_006ae960(Point,World*,void*,Effect*,Link*,float,float);
+struct Receiver : Target { bool MagicCaster_CheckWillKill(void*,void*); void MagicCaster_ExplodeRigidBody(void*,Point,Effect*,float); void MagicCaster_ExplodeActor(Target*,Point,Effect*,float);
+ void MagicCaster_DoExplosion(Point,World*,void*,Effect*,Link*,float,float);
 };
 // pdb: MagicCaster::DoExplosion | MagicCaster.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aSourceLoc, apCell, apSpell, apDominantEffect, aTargetList, afPowerScale, afAreaScale
-void Receiver::FUN_006ae960(Point position,World* world,void* filter,Effect* effectArg,Link* list,float scale,float radiusScale) {
+void Receiver::MagicCaster_DoExplosion(Point position,World* world,void* filter,Effect* effectArg,Link* list,float scale,float radiusScale) {
  Effect* effect=effectArg;
  EffectData* data=effect->data; unsigned flags=data->flags; if((unsigned char)(flags>>29)&1) {
- float radius=effect->FUN_00402310()*DAT_00f62454*radiusScale;
+ float radius=effect->EffectItem_GetArea()*DAT_00f62454*radiusScale;
  if(radius>0.0f) {
- float magnitude=FUN_005856a0(effect->GetData()->Factor(),effect->FUN_00402310(),(int)(effect->EffectItem_GetDuration()*scale),(int)(effect->EffectItem_GetMagnitude()*scale),effect->GetType()==2);
+ float magnitude=MagicFormulas_GetMagicEffectCost(effect->GetData()->Factor(),effect->EffectItem_GetArea(),(int)(effect->EffectItem_GetDuration()*scale),(int)(effect->EffectItem_GetMagnitude()*scale),effect->GetType()==2);
  float extent=radius*DAT_00db7de8;
  Bounds bounds;
  Convert(&bounds.min,position+Point(-extent,-extent,-extent));
@@ -60032,14 +60078,14 @@ void Receiver::FUN_006ae960(Point position,World* world,void* filter,Effect* eff
  DAT_00f79e58=(DAT_00f79e58+1)&0xffff; if(!DAT_00f79e58) DAT_00f79e58=10;
  bounds.id=(DAT_00f79e58<<16)|0x29;
  Query query(&bounds);
- query.FUN_008f9b20(world->flags&1 ? ((World*)&world->group)->FUN_00410f00() : DAT_01071564);
+ query.bhkWorldObject_Add(world->flags&1 ? ((World*)&world->group)->ExtraDataList_GetbhkWorld() : DAT_01071564);
  Hits* hits=query.GetHits();
- for(int i=0;i<hits->Count();++i) { Hit* hit=hits->Get(i); { void* object=hit->Object(); if(object) FUN_006ad2b0(object,position,effect,magnitude); } }
- query.FUN_0090c2c0();
+ for(int i=0;i<hits->Count();++i) { Hit* hit=hits->Get(i); { void* object=hit->Object(); if(object) MagicCaster_ExplodeRigidBody(object,position,effect,magnitude); } }
+ query.bhkPhantom_Remove();
  Link* cursor=list;
  Target* owner=get(); Target* actor= owner && owner->eligible() ? (Target*)((char*)this-0x80) : 0;
- if(cursor) do { Target* target=cursor->item; if(!target) break; { target=target->eligible()?target:0; if(target && target!=actor && target->active()) { float distance=target->FUN_004e7e00(&position); if(distance<=radius && !target->blocked(0) && !target->FUN_006f7ba0() && FUN_006ae070((char*)target+0x8c,filter)) FUN_006ae220(target,position,effect,magnitude); } } cursor=cursor->next; } while(cursor);
- if(DAT_0107a104 && DAT_0107a104!=actor && DAT_0107a104->active()) { float distance=DAT_0107a104->FUN_004e7e00(&position); if(distance<=radius && !DAT_0107a104->blocked(0) && !DAT_0107a104->FUN_006f7ba0() && FUN_006ae070(DAT_0107a104?(char*)DAT_0107a104+0x8c:0,filter)) FUN_006ae220(DAT_0107a104,position,effect,magnitude); }
+ if(cursor) do { Target* target=cursor->item; if(!target) break; { target=target->eligible()?target:0; if(target && target!=actor && target->active()) { float distance=target->TESObjectREFR_GetDistanceFromPoint(&position); if(distance<=radius && !target->blocked(0) && !target->Actor_GetGhost() && MagicCaster_CheckWillKill((char*)target+0x8c,filter)) MagicCaster_ExplodeActor(target,position,effect,magnitude); } } cursor=cursor->next; } while(cursor);
+ if(DAT_0107a104 && DAT_0107a104!=actor && DAT_0107a104->active()) { float distance=DAT_0107a104->TESObjectREFR_GetDistanceFromPoint(&position); if(distance<=radius && !DAT_0107a104->blocked(0) && !DAT_0107a104->Actor_GetGhost() && MagicCaster_CheckWillKill(DAT_0107a104?(char*)DAT_0107a104+0x8c:0,filter)) MagicCaster_ExplodeActor(DAT_0107a104,position,effect,magnitude); }
  }
  }
 }
@@ -60407,7 +60453,7 @@ struct SoundForm
 
 struct DataHandler
 {
-    SoundForm* FUN_0043bc60(unsigned int id);
+    SoundForm* TESDataHandler_GetSound(unsigned int id);
 };
 
 extern DataHandler* DAT_0106cdcc;
@@ -60416,9 +60462,9 @@ unsigned int __cdecl FUN_00541960(unsigned int);
 
 // pdb: FalloutAudio::ResolveSoundID | FalloutAudio.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: aiFormID, apFilename, aiSoundTypeFlags, apSettingsContext
-bool __cdecl FUN_006bd9c0(unsigned int id, char* path, unsigned int* playbackFlags, SoundForm** form)
+bool __cdecl FalloutAudio_ResolveSoundID(unsigned int id, char* path, unsigned int* playbackFlags, SoundForm** form)
 {
-    SoundForm* sound = DAT_0106cdcc->FUN_0043bc60(id);
+    SoundForm* sound = DAT_0106cdcc->TESDataHandler_GetSound(id);
     DataHandler* handler = DAT_0106cdcc;
     if (sound && path) {
         FUN_00c007fc(path, 260, sound->filePath ? sound->filePath : "");
@@ -60445,6 +60491,7 @@ bool __cdecl FUN_006bd9c0(unsigned int id, char* path, unsigned int* playbackFla
 }
 
 // @f3 0x006b61b0
+// name: medium confidence, the symbol link and a separate reading agree
 extern const char DAT_00e0b9c0[], DAT_00e0b9a8[], DAT_00db8cac[], DAT_00dbe3dc[];
 extern const double DAT_00e0b9a0;
 #include <math.h>
@@ -61621,12 +61668,12 @@ struct PropertyArray
     unsigned int GetSize() { return size; }
     ParticleShaderProperty* GetAt(unsigned int i) { return buffer[i]; }
     int FUN_006b5880(const PropertyPtr& p);
-    void FUN_005e5240(ParticleShaderProperty** p, unsigned int n);
+    void BSSimpleArray__DestructItems(ParticleShaderProperty** p, unsigned int n);
     __forceinline void RemoveAll()
     {
         if (buffer)
         {
-            FUN_005e5240(buffer, size);
+            BSSimpleArray__DestructItems(buffer, size);
             Free(buffer);
             buffer = 0;
             storage = 0;
@@ -61732,7 +61779,7 @@ struct MagicShaderHitEffect : MagicHitEffect
     Ptr<TexEffectData> spTexEffectData;
     void GetSceneGraphData(bool& isActor, bool& isWeapon, float& extent, NiAVObject*& shaderObject,
                            NiAVObject*& particleObject);
-    bool FUN_006b61b0();
+    bool MagicShaderHitEffect_Init();
 };
 
 void MagicShaderHitEffect::GetSceneGraphData(bool& isActor, bool& isWeapon, float& extent, NiAVObject*& shaderObject,
@@ -61782,7 +61829,7 @@ void MagicShaderHitEffect::GetSceneGraphData(bool& isActor, bool& isWeapon, floa
 }
 
 // pdb: MagicShaderHitEffect::Init | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: ShaderReferenceEffect::StartParticleShaders)
-bool MagicShaderHitEffect::FUN_006b61b0()
+bool MagicShaderHitEffect::MagicShaderHitEffect_Init()
 {
     if (GetEffect())
     {
@@ -61984,12 +62031,12 @@ bool MagicShaderHitEffect::FUN_006b61b0()
 #include <math.h>
 namespace f3m_006b0b80 {
 struct Pt { float x, y, z; };
-struct Mat { float m[9]; void FUN_00823930(float a, float b, float c); };
-char* __cdecl FUN_008242a0(const char* s);
+struct Mat { float m[9]; void NiMatrix3_FromEulerAnglesZXY(float a, float b, float c); };
+char* __cdecl NiGlobalStringTable_AddString(const char* s);
 extern char* DAT_00e207a8;
 struct FStr {
     char* h;
-    FStr(const char* s) { h = FUN_008242a0(s); }
+    FStr(const char* s) { h = NiGlobalStringTable_AddString(s); }
     ~FStr() { if (h != DAT_00e207a8) InterlockedDecrement((long*)(h - 8)); }
     operator const char*() const { return h; }
 };
@@ -62047,11 +62094,11 @@ struct Node {
     void FUN_008264c0(const Upd& upd);
     int GetControllers() const { return unk0c; }
 };
-void __cdecl FUN_00aabca0(Node* node);
+void __cdecl BSUtilities_ProcessSelectiveUpdate(Node* node);
 struct Seq {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44;
     float unk48;
-    bool FUN_008aecd0(int a, int b, float c, float d, int e, int f);
+    bool NiControllerSequence_Activate(int a, int b, float c, float d, int e, int f);
 };
 struct SeqMapEntry {SeqMapEntry* next;const char* key;Seq* value;};
 struct SeqMap {
@@ -62079,7 +62126,7 @@ struct Holder {
 };
 struct Registry {};
 extern Registry DAT_01091f04;
-Holder* __cdecl FUN_00424d50(Registry* reg, int key);
+Holder* __cdecl BSFaceGenMorphData_DynamicCast(Registry* reg, int key);
 struct Upd {
     float time;
     bool b0, b1, b2, b3, b4;
@@ -62216,11 +62263,11 @@ struct Ref {
     Pt rot;
     int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac;
     float unkb0;
-    void FUN_006b0a00(NiAVObj* obj);
-    void FUN_006b0b80();
+    void MagicFogProjectile_AdjustParticles(NiAVObj* obj);
+    void MagicFogProjectile_Init3D();
 };
 // pdb: MagicFogProjectile::Init3D | MagicFogProjectile.obj | fnv360_0822_retail, call_seq, medium
-void Ref::FUN_006b0b80()
+void Ref::MagicFogProjectile_Init3D()
 {
     Node* root = GetRoot();
     if (!root)
@@ -62229,17 +62276,17 @@ void Ref::FUN_006b0b80()
     root->pos = *GetPos();
     Pt r = rot;
     Mat m;
-    m.FUN_00823930(r.z, r.x, r.y);
+    m.NiMatrix3_FromEulerAnglesZXY(r.z, r.x, r.y);
     root->rot = m;
-    FUN_00aabca0(root);
+    BSUtilities_ProcessSelectiveUpdate(root);
     NiAVObj* obj;
     {
         FStr name(DAT_00e0abc4);
         obj = root->GetObjectByName(name);
     }
     if (obj)
-        FUN_006b0a00(obj);
-    Holder* holder = FUN_00424d50(&DAT_01091f04, root->GetControllers());
+        MagicFogProjectile_AdjustParticles(obj);
+    Holder* holder = BSFaceGenMorphData_DynamicCast(&DAT_01091f04, root->GetControllers());
     if (!holder)
         return;
     Seq* seq;
@@ -62251,7 +62298,7 @@ void Ref::FUN_006b0b80()
     if (!seq)
         return;
     holder->NiControllerManager_DeactivateAll(0.0f);
-    seq->FUN_008aecd0(0, 0, 1.0f, 0.0f, 0, 0);
+    seq->NiControllerSequence_Activate(0, 0, 1.0f, 0.0f, 0, 0);
     holder->unk08 |= 8;
     seq->unk48 = -3.402823466e+38f;
     Upd upd;
@@ -62266,6 +62313,7 @@ void Ref::FUN_006b0b80()
 }
 
 // @f3 0x006ad2b0
+// name: medium confidence, the symbol link and a separate reading agree
 extern const double DAT_00db88e8;
 extern const double DAT_00dbe7c0;
 extern float DAT_00f62454;
@@ -62294,11 +62342,11 @@ struct Motion {
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
     virtual void v40(); virtual void v44(); virtual void v48(const Vector4* impulse);
-    float FUN_008f8410();
+    float hkpMotion_getMass_2();
 };
 
 struct Source {
-    int FUN_00402310();
+    int EffectItem_GetArea();
 };
 
 struct Actor {
@@ -62324,14 +62372,14 @@ float __cdecl FUN_00585870(int level, int count, float distance, int a4, int a5,
 // blocks are probably two inlined helpers in the real source.
 // pdb: MagicCaster::ExplodeRigidBody | MagicCaster.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRigidBody, aSourceLoc, apDominantEffect, afSpellCost
-void __stdcall FUN_006ad2b0(Actor* actor, NiPoint3 point, Source* source, float level)
+void __stdcall MagicCaster_ExplodeRigidBody(Actor* actor, NiPoint3 point, Source* source, float level)
 {
     float strength;
     NiPoint3 force;
     {
         NiPoint3 dir = NiPoint3(actor->position.x * DAT_00db88e8, actor->position.y * DAT_00db88e8,
                                 actor->position.z * DAT_00db88e8) - point;
-        strength = FUN_00585870((int)level, (int)(source->FUN_00402310() * DAT_00f62454), dir.NiPoint3_UnitizeGetLength(), 0, 0, 0.0f);
+        strength = FUN_00585870((int)level, (int)(source->EffectItem_GetArea() * DAT_00f62454), dir.NiPoint3_UnitizeGetLength(), 0, 0, 0.0f);
         if (!(strength > 0.0f))
             return;
         if (strength > DAT_00f625a4)
@@ -62347,7 +62395,7 @@ void __stdcall FUN_006ad2b0(Actor* actor, NiPoint3 point, Source* source, float 
         impulse(0) = force.x * DAT_00dbe7c0;
         impulse(1) = force.y * DAT_00dbe7c0;
         impulse(2) = force.z * DAT_00dbe7c0;
-        impulse.mul4(actor->motion.FUN_008f8410());
+        impulse.mul4(actor->motion.hkpMotion_getMass_2());
         actor->FUN_0090b500();
         actor->FUN_0090b500();
         actor->motion.v48(&impulse);
@@ -62374,7 +62422,7 @@ struct S6becf0_UI {
     int unk00;
     bool unk04;
     bool unk05;
-    float FUN_00bcf760();
+    float BSAudio_GetMusicVolume();
     double FUN_00bcf770();
 };
 
@@ -62382,12 +62430,12 @@ struct S6becf0_Name { int unk00; const char* unk04; const char* GetText() { retu
 struct S6becf0_Form { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; S6becf0_Name unk18; };
 struct S6becf0_Ref {
     int unk00; int unk04; unsigned int unk08;
-    S6becf0_Form* FUN_004d55b0(int);
+    S6becf0_Form* TESObjectCELL_GetMusicType(int);
     bool IsFlag3() { return (unk08 >> 3) & 1; }
 };
 struct S6becf0_Main { S6becf0_Ref* FUN_00435750(); };
 
-struct S6becf0_Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct S6becf0_Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern S6becf0_Heap DAT_01090a78;
 
 struct FUN_006c0b30 {
@@ -62396,8 +62444,8 @@ struct FUN_006c0b30 {
     int unk108;
     int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134;
     FUN_006c0b30(const char*);
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct S6becf0_IUnk {
@@ -62445,8 +62493,8 @@ struct FUN_006be780Base {
 struct FUN_006be780 : FUN_006be780Base, S6becf0_IFilter {
     int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4;
     FUN_006be780(FUN_006c0b30* s, FUN_007f3aa0* mt, HRESULT* hr);
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 extern bool DAT_00f6c32c;
@@ -62486,7 +62534,7 @@ void* __cdecl FUN_00508e40(int index);
 void __cdecl FUN_006bd640(char* path);
 bool __cdecl FUN_006be890(char* dest, unsigned short type, int a, int b);
 int __cdecl FUN_00404050(const char* a, const char* b);
-void __cdecl FUN_006be9e0(float, int);
+void __cdecl FalloutAudioMedia_SetVolume(float, int);
 extern "C" int __cdecl FUN_00c007fc(char* dest, unsigned int size, const char* src);
 extern "C" int __cdecl FUN_00c01ef0(const char* a, const char* b);
 
@@ -62508,7 +62556,7 @@ bool __cdecl FUN_006becf0(unsigned short type, const char* path, bool force)
         // puts the return block, not the fall-through, after the type-0 test.
         if (DAT_0107903c == 5 && (type == 3 || type == 0))
             goto fail;
-        DAT_00f6c270 = DAT_011790c8->FUN_00bcf760();
+        DAT_00f6c270 = DAT_011790c8->BSAudio_GetMusicVolume();
     }
     if (type == 3)
         goto clear;
@@ -62523,8 +62571,8 @@ bool __cdecl FUN_006becf0(unsigned short type, const char* path, bool force)
                 goto clear;
         } else if (type == 0xFFFF && DAT_0107a0d8->FUN_00435750()
             && DAT_0107a0d8->FUN_00435750()->IsFlag3()
-            && DAT_0107a0d8->FUN_00435750()->FUN_004d55b0(0)
-            && (name = &DAT_0107a0d8->FUN_00435750()->FUN_004d55b0(0)->unk18)->GetText()) {
+            && DAT_0107a0d8->FUN_00435750()->TESObjectCELL_GetMusicType(0)
+            && (name = &DAT_0107a0d8->FUN_00435750()->TESObjectCELL_GetMusicType(0)->unk18)->GetText()) {
             file = name->GetText();
         }
         if (file)
@@ -62571,7 +62619,7 @@ chosen:
     } else if (type == 0xFFFF) {
         DAT_01079054 = 0;
         if (DAT_0107a0d8->FUN_00435750() && (DAT_0107a0d8->FUN_00435750()->IsFlag3()))
-            return FUN_006bdcd0(DAT_0107a0d8->FUN_00435750()->FUN_004d55b0(0));
+            return FUN_006bdcd0(DAT_0107a0d8->FUN_00435750()->TESObjectCELL_GetMusicType(0));
         DAT_0107903c = 0;
         FUN_006beb00();
         return FUN_006bdcd0(FUN_00508e40(9));
@@ -62633,7 +62681,7 @@ chosen:
         DAT_010790fc->QueryInterface(DAT_00e0c880, &DAT_01079104);
         DAT_010790fc->QueryInterface(DAT_00e0c870, &DAT_01079114);
         if (!(DAT_01079028 & 0x18))
-            FUN_006be9e0(DAT_01079034, 0);
+            FalloutAudioMedia_SetVolume(DAT_01079034, 0);
         FUN_00c007fc(DAT_01078e18, 0x104, buf);
         DAT_01079028 |= 1;
         DAT_0107903c = type;
@@ -62829,7 +62877,7 @@ struct Lookup {
     Child* unk10;
 };
 
-Lookup* __cdecl FUN_00477d90(void* key);
+Lookup* __cdecl FindFirstCollisionObject(void* key);
 unsigned int __cdecl FUN_0051de60();
 void* __cdecl MagicTarget_GetMagicTargetByNumericID(unsigned int id);
 
@@ -62839,12 +62887,12 @@ extern float DAT_01078750;
 extern void* DAT_0107a104;
 
 struct Heap {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 
 struct Probe {
-    void FUN_00b44960(float a, float dist, float b, bool aimed);
+    void BoltShaderProperty_UpdateBolt(float a, float dist, float b, bool aimed);
     bool FUN_008257f0();
 };
 
@@ -62966,7 +63014,7 @@ struct Actor {
     virtual void va1C8();
     virtual void va1CC();
     virtual void* v1D0();
-    PackedId* FUN_00766b00(PackedId* out);
+    PackedId* MobileObject_GetCollisionFilter(PackedId* out);
 };
 
 struct Caster {
@@ -63251,8 +63299,8 @@ struct Visual {
     int unk41C;
     int unk420;
     Child* unk424;
-    unsigned int* FUN_0061f4f0(unsigned int* out);
-    void FUN_006a8fd0(unsigned int packed);
+    unsigned int* bhkCharacterController_GetCollisionFilter(unsigned int* out);
+    void bhkCharacterController_SetCollisionFilter(unsigned int packed);
     void SetPacked(int packed)
     {
         Child* child = unk424;
@@ -63506,16 +63554,16 @@ struct Beam {
     BeamNode* unkAC;
     int unkB0;
     Target* unkB4;
-    void FUN_007698d0(int a, int b);
-    Visual* FUN_00764ea0();
+    void MobileObject_FinishInitLoadGame(int a, int b);
+    Visual* MobileObject_GetCharController();
     void MagicBoltProjectile_FinishInitLoadGame(int a, int b);
 };
 
 // pdb: MagicBoltProjectile::FinishInitLoadGame | MagicBoltProjectile.obj | fnv360_0721_beta, udata + bridge(vtable|vtable), high
 void Beam::MagicBoltProjectile_FinishInitLoadGame(int a, int b)
 {
-    FUN_007698d0(a, b);
-    Visual* vis = FUN_00764ea0();
+    MobileObject_FinishInitLoadGame(a, b);
+    Visual* vis = MobileObject_GetCharController();
     if (vis) {
         unsigned int id;
         unsigned int flags;
@@ -63523,9 +63571,9 @@ void Beam::MagicBoltProjectile_FinishInitLoadGame(int a, int b)
             Actor* actor = unk8C->v2C();
             Actor* picked = actor->v100() ? actor : 0;
             if (picked) {
-                id = picked->FUN_00766b00((PackedId*)&flags)->high;
+                id = picked->MobileObject_GetCollisionFilter((PackedId*)&flags)->high;
             } else {
-                Lookup* found = FUN_00477d90(actor->v1D0());
+                Lookup* found = FindFirstCollisionObject(actor->v1D0());
                 if (found && found->unk10) {
                     PackedId* r = found->unk10->FUN_00424270((PackedId*)&flags);
                     id = r->high;
@@ -63533,7 +63581,7 @@ void Beam::MagicBoltProjectile_FinishInitLoadGame(int a, int b)
                     id = FUN_0051de60();
             }
         } else {
-            Lookup* found = FUN_00477d90(v1D0());
+            Lookup* found = FindFirstCollisionObject(v1D0());
             if (found && found->unk10) {
                 Ext3D* ext = found->unk10->GetExt();
                 id = (ext ? ext->unk1C : 0) >> 16;
@@ -63546,7 +63594,7 @@ void Beam::MagicBoltProjectile_FinishInitLoadGame(int a, int b)
                 }
             }
         }
-        vis->FUN_0061f4f0(&flags);
+        vis->bhkCharacterController_GetCollisionFilter(&flags);
         const unsigned int& low = flags & 0xff80 | 7;
         vis->SetPacked(id << 16 | low);
     }
@@ -63572,7 +63620,7 @@ void Beam::MagicBoltProjectile_FinishInitLoadGame(int a, int b)
             float fx = d.x;
             double xy = (double)fx * fx + (double)d.y * d.y;
             float dist = sqrtf((float)(xy + d.z * d.z));
-            unkA0->FUN_00b44960(packet->unk1C, dist, unk80, aimed);
+            unkA0->BoltShaderProperty_UpdateBolt(packet->unk1C, dist, unk80, aimed);
             double dzd = d.z;
             float zero = 0.0f;
             float hyp = sqrtf((float)(xy + zero * zero));
@@ -63587,13 +63635,13 @@ void Beam::MagicBoltProjectile_FinishInitLoadGame(int a, int b)
             f.y = packet->pos.y - pos.y;
             f.z = packet->pos.z - pos.z;
             float dist = sqrtf(f.x * f.x + f.y * f.y + f.z * f.z);
-            unkA0->FUN_00b44960(packet->unk1C, dist, unk80, aimed);
+            unkA0->BoltShaderProperty_UpdateBolt(packet->unk1C, dist, unk80, aimed);
             if (unkA0->FUN_008257f0() || unkA4 == 2) {
                 unkA4 = 2;
                 unsigned int flags;
-                FUN_00764ea0()->FUN_0061f4f0(&flags);
+                MobileObject_GetCharController()->bhkCharacterController_GetCollisionFilter(&flags);
                 unsigned int word = flags | 0x4000;
-                FUN_00764ea0()->SetPacked(word);
+                MobileObject_GetCharController()->SetPacked(word);
             }
         }
     }
@@ -63609,7 +63657,7 @@ void Beam::MagicBoltProjectile_FinishInitLoadGame(int a, int b)
                 v308(obj, 0);
         }
     }
-    DAT_01090a78.FUN_0086ba60(packet);
+    DAT_01090a78.MemoryManager_Deallocate(packet);
 }
 
 }
@@ -63632,7 +63680,7 @@ struct NiRefObject {
 };
 
 struct NiNode : NiRefObject {
-    void FUN_00826560(NiNode* parent);
+    void NiAVObject_AttachParent(NiNode* parent);
 };
 
 template <class T> struct NiPtr {
@@ -63660,13 +63708,13 @@ template <class T> struct TArray {
     T* m_pData;
     unsigned int m_uiSize;
     unsigned int m_uiAlloc;
-    void FUN_005e5240(T* data, unsigned int count);
+    void BSSimpleArray__DestructItems(T* data, unsigned int count);
     unsigned int GetSize() { return m_uiSize; }
     T GetAt(unsigned int i) { return m_pData[i]; }
     void RemoveAll()
     {
         if (m_pData) {
-            FUN_005e5240(m_pData, m_uiSize);
+            BSSimpleArray__DestructItems(m_pData, m_uiSize);
             Free(m_pData);
             m_pData = 0;
             m_uiAlloc = 0;
@@ -63724,7 +63772,7 @@ struct Ref {
     virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8();
     virtual void v1cc();
     virtual NiNode* Get3D();
-    NiNode* FUN_0076ff40(bool firstPerson);
+    NiNode* PlayerCharacter_Get3D_2(bool firstPerson);
 };
 
 struct BSString {
@@ -63784,21 +63832,21 @@ struct EffectShader {
     int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148;
     TESTexture fillTexture;
     TESTexture particleTexture;
-    void FUN_004acd90(NiNode* node, NiNode* root);
+    void TESEffectShader_StopTextureShader(NiNode* node, NiNode* root);
     void FUN_004abee0(NiNode* node, NiNode* child);
 };
 
 struct AudioManager {
     static AudioManager* Get() { return (AudioManager*)DAT_011790c8; }
-    void FUN_00bcf630(NiNode* node, float volume, int flags);
+    void BSAudio_StopMovingSounds(NiNode* node, float volume, int flags);
 };
 
 struct TES {
-    void FUN_00435310(const char* path, int flags);
+    void TES_RemoveTextureImage(const char* path, int flags);
 };
 
 struct ModelLoader {
-    void FUN_00429640(const char* path, int a, int b);
+    void ModelLoader_ReleaseModel(const char* path, int a, int b);
 };
 
 extern void* DAT_0107a104;
@@ -63837,16 +63885,16 @@ FUN_006b5dd0::~FUN_006b5dd0()
         m_pReference = 0;
     if (m_spRootNode) {
         if (m_pReference == (Ref*)DAT_0107a104) {
-            NiNode* node = ((Ref*)DAT_0107a104)->FUN_0076ff40(true);
+            NiNode* node = ((Ref*)DAT_0107a104)->PlayerCharacter_Get3D_2(true);
             if (node)
-                m_pShader->FUN_004acd90(node, m_spRootNode);
-            node = ((Ref*)DAT_0107a104)->FUN_0076ff40(false);
+                m_pShader->TESEffectShader_StopTextureShader(node, m_spRootNode);
+            node = ((Ref*)DAT_0107a104)->PlayerCharacter_Get3D_2(false);
             if (node)
-                m_pShader->FUN_004acd90(node, m_spRootNode);
+                m_pShader->TESEffectShader_StopTextureShader(node, m_spRootNode);
         } else if (m_pReference) {
             NiNode* node = m_pReference->Get3D();
             if (node)
-                m_pShader->FUN_004acd90(node, m_spRootNode);
+                m_pShader->TESEffectShader_StopTextureShader(node, m_spRootNode);
         }
     }
     if (m_spNode) {
@@ -63862,28 +63910,28 @@ FUN_006b5dd0::~FUN_006b5dd0()
     }
     m_kNodeArray.RemoveAll();
     if (m_spNode)
-        m_spNode->FUN_00826560(0);
+        m_spNode->NiAVObject_AttachParent(0);
     m_spNode = 0;
     m_spRootNode = 0;
     if (m_pShader) {
         if (m_pReference && (m_pShader->formID == 0x852fe || m_pShader->formID == 0x84a51))
-            AudioManager::Get()->FUN_00bcf630(m_pReference->Get3D(), 1.0f, 0);
+            AudioManager::Get()->BSAudio_StopMovingSounds(m_pReference->Get3D(), 1.0f, 0);
         char path[260];
         // The raw pointer is tested with the same accessor in both arms (a guess at the source): it keeps the
         // pointer alive beside the accessor result, which gives the original its mov ecx,[..]; mov eax,ecx copy.
         const char* raw = m_pShader->particleTexture.ddsPath.pString;
         sprintf_s(path, 0x104, "%s\\%s", "Textures", raw ? m_pShader->particleTexture.GetPath() : m_pShader->particleTexture.GetPath());
-        ((TES*)DAT_0107a0d8)->FUN_00435310(path, 0);
+        ((TES*)DAT_0107a0d8)->TES_RemoveTextureImage(path, 0);
         if (m_pShader->fillTexture.ddsPath.Length() > 0) {
             sprintf_s(path, 0x104, "%s\\%s", "Textures", m_pShader->fillTexture.GetPath());
-            ((TES*)DAT_0107a0d8)->FUN_00435310(path, 0);
+            ((TES*)DAT_0107a0d8)->TES_RemoveTextureImage(path, 0);
         }
         if (m_pShader && m_pShader->addons) {
             ModelNode* node = &m_pShader->addons->list;
             while (node) {
                 if (!node->next && !node->item)
                     break;
-                ((ModelLoader*)DAT_0106ca70)->FUN_00429640(node->item->GetFilename(), 1, 1);
+                ((ModelLoader*)DAT_0106ca70)->ModelLoader_ReleaseModel(node->item->GetFilename(), 1, 1);
                 node = node->next;
             }
         }
@@ -64046,14 +64094,14 @@ struct S006aa2b0_Owner : S006aa2b0_B0, S006aa2b0_B1 {
 
     S006aa2b0_Owner(void *a, void *b, void *c, void *d, S006aa2b0_Pt3 p, S006aa2b0_Pt3 q);
     ~S006aa2b0_Owner();
-    void FUN_004fac30(void *p);
-    void FUN_006b4260(int v);
-    void FUN_006a9100();
-    void FUN_006a9e40();
-    S006aa2b0_Node *FUN_00764ea0();
+    void TESObjectREFR_Set3DSimple(void *p);
+    void MagicProjectile_Load3D(int v);
+    void MagicBallProjectile_Init3D();
+    void MagicBallProjectile_InitHavok();
+    S006aa2b0_Node *MobileObject_GetCharController();
     S006aa2b0_Handle MobileObject_PlaySound(void *data, int a, int b, int c);
     void FUN_006b4390();
-    void FUN_004542b0(unsigned int flags);
+    void TESForm_AddChange(unsigned int flags);
 };
 
 struct S006aa2b0_Mover {
@@ -64089,17 +64137,17 @@ FUN_006aa2b0::FUN_006aa2b0(void *a, void *b, void *c, void *d, S006aa2b0_Pt3 p, 
     speedA0 = 0.0f;
     factorA8 = 1.0f;
     if (init)
-        FUN_004fac30(init);
+        TESObjectREFR_Set3DSimple(init);
     else
-        FUN_006b4260(0);
-    FUN_006a9100();
-    FUN_006a9e40();
+        MagicProjectile_Load3D(0);
+    MagicBallProjectile_Init3D();
+    MagicBallProjectile_InitHavok();
     S006aa2b0_Quat rot;
     rot.w = DAT_00db7260;
     rot.x = 0.0f;
     rot.y = 0.0f;
     rot.z = 0.0f;
-    S006aa2b0_Node *node = FUN_00764ea0();
+    S006aa2b0_Node *node = MobileObject_GetCharController();
     if (node && node->ctrl08)
         node->ctrl08->hkpCharacterProxy_setLinearVelocity(&rot);
     mgr3c->TESObjectCELL_AddReference(this, 0);
@@ -64117,7 +64165,7 @@ FUN_006aa2b0::FUN_006aa2b0(void *a, void *b, void *c, void *d, S006aa2b0_Pt3 p, 
     FUN_006b4390();
     if ((obj8c ? obj8c->v2c() : 0) != DAT_0107a104)
         DAT_01078750 += DAT_00f62958;
-    FUN_004542b0(0x10000000);
+    TESForm_AddChange(0x10000000);
 }
 
 } // namespace f3m_006aa2b0
@@ -64191,9 +64239,9 @@ struct __declspec(align(16)) AllHitsCollector {
     unsigned int capacityAndFlags, unk1c;
     WorldRayHit inplaceHits[8];
     AllHitsCollector() { FUN_0046a820(); }
-    ~AllHitsCollector() { FUN_0046a920(); }
+    ~AllHitsCollector() { hkpAllRayHitCollector_Destructor(); }
     void FUN_0046a820();
-    void FUN_0046a920();
+    void hkpAllRayHitCollector_Destructor();
 };
 
 struct FilterInfo {
@@ -64287,7 +64335,7 @@ struct PhysicsWorld {
 };
 
 struct WorldHolder {
-    PhysicsWorld* FUN_00410f00();
+    PhysicsWorld* ExtraDataList_GetbhkWorld();
 };
 
 extern PhysicsWorld* DAT_01071564;
@@ -64304,7 +64352,7 @@ struct Cell {
     int unk020;
     unsigned char flags, unk25, unk26, unk27;
     WorldHolder world;
-    __forceinline PhysicsWorld* GetWorld() { return (flags & 1) ? world.FUN_00410f00() : DAT_01071564; }
+    __forceinline PhysicsWorld* GetWorld() { return (flags & 1) ? world.ExtraDataList_GetbhkWorld() : DAT_01071564; }
 };
 
 struct Shooter {
@@ -64323,7 +64371,7 @@ struct Shooter {
 };
 
 struct Owner {
-    FilterInfo FUN_0061f4f0();
+    FilterInfo bhkCharacterController_GetCollisionFilter();
 };
 
 struct Actor {
@@ -64902,9 +64950,9 @@ struct Actor {
     int unk5ec;
     int unk5f0;
     float eyeScale;
-    Owner* FUN_00764ea0();
-    FilterInfo FUN_00766b00();
-    float FUN_004e6d80();
+    Owner* MobileObject_GetCharController();
+    FilterInfo MobileObject_GetCollisionFilter();
+    float TESObjectREFR_GetScale();
     __forceinline Shooter* GetShooter() { return shooter; }
     __forceinline Cell* GetCell() { return cell; }
     __forceinline float GetEyeScale() { return eyeScale; }
@@ -64914,7 +64962,7 @@ struct Actor {
 extern Actor* DAT_0107a104;
 
 void* __cdecl FUN_004780d0(Collidable*);
-Actor* __cdecl FUN_004e7b90(void*);
+Actor* __cdecl TESObjectREFR_FindReferenceFor3D(void*);
 
 __forceinline CollidableOwner* GetOwner(Collidable* root)
 {
@@ -64938,15 +64986,15 @@ void Actor::FUN_006b4390()
     Point3 playerPos, myPos, dir;
     myPos = *Position();
     playerPos = *DAT_0107a104->Position();
-    playerPos.z = playerPos.z + DAT_0107a104->FUN_004e6d80() * DAT_0107a104->GetEyeScale();
+    playerPos.z = playerPos.z + DAT_0107a104->TESObjectREFR_GetScale() * DAT_0107a104->GetEyeScale();
     dir = myPos - playerPos;
 
-    Owner* owner = FUN_00764ea0();
+    Owner* owner = MobileObject_GetCharController();
     FilterInfo filter(0);
     if (owner)
-        filter = owner->FUN_0061f4f0();
+        filter = owner->bhkCharacterController_GetCollisionFilter();
     else
-        filter = DAT_0107a104->FUN_00766b00();
+        filter = DAT_0107a104->MobileObject_GetCollisionFilter();
     pick.SetFilter(filter);
     pick.SetFrom(playerPos);
     pick.FUN_00469bd0(playerPos + dir);
@@ -64960,7 +65008,7 @@ void Actor::FUN_006b4390()
             void* object = FUN_004780d0(hit.root);
             if (object) {
                 void* form = GetOwnerForm(hit.root);
-                Actor* actor = FUN_004e7b90(object);
+                Actor* actor = TESObjectREFR_FindReferenceFor3D(object);
                 if (actor != DAT_0107a104 && actor != this && !actor->IsDead() && form) {
                     Point3 pos = playerPos + dir * hit.fraction;
                     OnHit(pos, form, actor, 0);
@@ -64990,7 +65038,7 @@ struct TESObjectREFR {
     LockData* TESObjectREFR_GetLock();
     LockData* TESObjectREFR_AddLock();
     void TESObjectREFR_AddLockChange();
-    void FUN_004ec600();
+    void TESObjectREFR_Lock();
 };
 
 class MagicTarget {
@@ -65011,7 +65059,7 @@ public:
     MagicTargetRef targetRef;
 };
 
-NonActorMagicTarget* __cdecl FUN_00c0050a(MagicTarget*, int, void*, void*, int);
+NonActorMagicTarget* __cdecl __RTDynamicCast_2(MagicTarget*, int, void*, void*, int);
 
 class ActiveEffect {
 public:
@@ -65030,14 +65078,14 @@ public:
 
 class LockEffect : public ActiveEffect {
 public:
-    void FUN_006a8bf0();
+    void LockEffect_Start();
 };
 
 // pdb: LockEffect::Start | LockEffect.obj | fnv360_0721_retail, vtable, medium
-void LockEffect::FUN_006a8bf0()
+void LockEffect::LockEffect_Start()
 {
     MagicTarget* pTarget = target;
-    NonActorMagicTarget* pNonActor = FUN_00c0050a(pTarget, 0, &DAT_00f6ba98, &DAT_00f502a8, 0);
+    NonActorMagicTarget* pNonActor = __RTDynamicCast_2(pTarget, 0, &DAT_00f6ba98, &DAT_00f502a8, 0);
     if (!pNonActor)
         return;
     if (!pNonActor->targetRef.GetParentRef())
@@ -65053,14 +65101,14 @@ void LockEffect::FUN_006a8bf0()
     created->key = 0;
     created->flags = 2;
     pNonActor->targetRef.GetParentRef()->TESObjectREFR_AddLockChange();
-    pNonActor->targetRef.GetParentRef()->FUN_004ec600();
+    pNonActor->targetRef.GetParentRef()->TESObjectREFR_Lock();
 }
 
 }
 }   // namespace f3m_006a8bf0
 
 // @f3 0x006bdd60
-// Proposed name (inferred, medium confidence): NiTMapBase::~NiTMapBase
+// name: inferred, medium confidence: NiTMapBase::~NiTMapBase
 extern int DAT_00e0c5c0;
 namespace f3m_006bdd60 {
 namespace f3m_006bdd60 {
@@ -65070,9 +65118,9 @@ struct Obj {
     int unk04;
     void* unk08;
     void FUN_006bd950();
-    void FUN_006bdd60();
+    void NiTMapBase_Destructor_14();
 };
-void Obj::FUN_006bdd60() {
+void Obj::NiTMapBase_Destructor_14() {
     vtable = &DAT_00e0c5c0;
     FUN_006bd950();
     FUN_0089e890(unk08);
@@ -65081,7 +65129,7 @@ void Obj::FUN_006bdd60() {
 }   // namespace f3m_006bdd60
 
 // @f3 0x006b5580
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00e0b8a4;
 namespace f3m_006b5580 {
 namespace f3m_006b5580 {
@@ -65091,9 +65139,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void FUN_006b5580();
+    void BSSimpleArray_Destructor_73();
 };
-void SimpleArray::FUN_006b5580() {
+void SimpleArray::BSSimpleArray_Destructor_73() {
     vtable = &DAT_00e0b8a4;
     if (data) {
         DAT_00e0b8ac(data);
@@ -65177,10 +65225,10 @@ struct ParticleSystem {
     unsigned int m_emitterCount;
     int unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
     AnimTimer* m_timer;
-    void FUN_006b54e0();
+    void MagicShaderHitEffect_ResetAlphaTimer();
 };
 // pdb: MagicShaderHitEffect::ResetAlphaTimer | MagicShaderHitEffect.obj | fnv360_0822_debug, caller, medium
-void ParticleSystem::FUN_006b54e0() {
+void ParticleSystem::MagicShaderHitEffect_ResetAlphaTimer() {
     float elapsed = 0.0f;
     if (m_timer) {
         float a = m_timer->m_timeA;
@@ -65285,12 +65333,12 @@ using ::f3m_006becf0::DAT_01079120;
 using ::f3m_006becf0::DAT_01079148;
 using ::f3m_006becf0::DAT_011790c8;
 using ::f3m_006becf0::FUN_006bdcd0;
-using ::f3m_006becf0::FUN_006be9e0;
+using ::f3m_006becf0::FalloutAudioMedia_SetVolume;
 using ::f3m_006becf0::FUN_006beb00;
 using ::f3m_006becf0::FUN_006c0dc0;
 using ::f3m_006becf0::FUN_00c01ef0;
 using ::f3m_006becf0::FUN_006becf0;
-void FUN_006bebf0();
+void FalloutAudioMedia_MediaPlay();
 void FUN_006bf300(unsigned short type, const char* path, float volume);
 
 inline bool TryMediaLock()
@@ -65320,7 +65368,7 @@ void __cdecl FUN_006bf3a0()
         else
             DAT_00f6c270 = DAT_011790c8->FUN_00bcf770() * FUN_006c0dc0();
     } else {
-        DAT_00f6c270 = DAT_011790c8->FUN_00bcf760();
+        DAT_00f6c270 = DAT_011790c8->BSAudio_GetMusicVolume();
     }
 
     // DirectShow positions are in seconds. The audio clock and tolerance are in milliseconds.
@@ -65362,13 +65410,13 @@ void __cdecl FUN_006bf3a0()
         }
         if (DAT_0107903c == 8) {
             if (FUN_006becf0(8, DAT_01078e18, false))
-                FUN_006bebf0();
+                FalloutAudioMedia_MediaPlay();
         } else {
             if (DAT_0107903c != 5)
                 FUN_006bdcd0(music);
             else
                 FUN_006becf0(5, 0, false);
-            FUN_006bebf0();
+            FalloutAudioMedia_MediaPlay();
         }
         fnv_LeaveCriticalSection(&DAT_01079148);
         return;
@@ -65392,13 +65440,13 @@ void __cdecl FUN_006bf3a0()
             DAT_01079030 = now + *DAT_0107912c.FUN_004241e0() / 2;
             DAT_01079034 = 0.0f;
             FUN_006becf0(DAT_01079038, 0, false);
-            FUN_006bebf0();
+            FalloutAudioMedia_MediaPlay();
         } else if (DAT_01079028 & 1) {
             DAT_01079034 = DAT_00f6c270 - fade;
         } else {
             DAT_01079028 &= ~8u;
         }
-        FUN_006be9e0(DAT_01079034, 0);
+        FalloutAudioMedia_SetVolume(DAT_01079034, 0);
     } else if ((DAT_01079028 & 1) && (DAT_01079028 & 16)) {
         fade = DAT_01079034 - DAT_00f6c270;
         if (fabsf(fade) <= 0.09f) {
@@ -65411,16 +65459,16 @@ void __cdecl FUN_006bf3a0()
         } else {
             DAT_01079034 -= DAT_00e0c820;
         }
-        FUN_006be9e0(DAT_01079034, 0);
+        FalloutAudioMedia_SetVolume(DAT_01079034, 0);
     } else if (!(DAT_01079028 & 1) && DAT_0107903c != 3) {
         if (FUN_00c01ef0(DAT_01078e18, DAT_00e0c814))
             DAT_0107903c = 0;
         if (DAT_0107903c != 5) {
             FUN_006bdcd0(music);
-            FUN_006bebf0();
+            FalloutAudioMedia_MediaPlay();
         } else {
             FUN_006becf0(5, 0, false);
-            FUN_006bebf0();
+            FalloutAudioMedia_MediaPlay();
         }
     } else if (DAT_01079034 != DAT_00f6c270) {
         fade = DAT_00f6c270 - DAT_01079034;
@@ -65430,7 +65478,7 @@ void __cdecl FUN_006bf3a0()
             DAT_01079034 += DAT_00e0c820;
         else
             DAT_01079034 -= DAT_00e0c820;
-        FUN_006be9e0(DAT_01079034, 0);
+        FalloutAudioMedia_SetVolume(DAT_01079034, 0);
     } else if (DAT_0107903c == 3 && music && music->path.FUN_0045a840() > 0) {
         DAT_0107903c = 0;
     }
@@ -65462,7 +65510,7 @@ void __cdecl FUN_006bf3a0()
                 goto done;
             if (DAT_0107903c == 5 && !DAT_0108c988->FUN_007a8580() && !sameMusic) {
                 if (FUN_006becf0(6, 0, false))
-                    FUN_006bebf0();
+                    FalloutAudioMedia_MediaPlay();
                 else
                     FUN_006bf300(0xffff, 0, 1.0f);
             } else if (DAT_0107903c != 9 && DAT_0107903c != 5 && DAT_0107903c != 8 &&
@@ -65561,8 +65609,8 @@ struct Listener {
 };
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* block);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* block);
 };
 inline Heap& GameHeap() { return reinterpret_cast<Heap&>(::DAT_01090a78); }
 
@@ -65579,26 +65627,26 @@ struct SoundHandle {
         state = other.state;
         return *this;
     }
-    static void* operator new(unsigned int bytes) { return GameHeap().FUN_0086b930(bytes); }
-    static void operator delete(void* block) { GameHeap().FUN_0086ba60(block); }
+    static void* operator new(unsigned int bytes) { return GameHeap().MemoryManager_Allocate(bytes); }
+    static void operator delete(void* block) { GameHeap().MemoryManager_Deallocate(block); }
     bool FUN_00bd0160();                       // IsPlaying
     bool BSSoundHandle_IsValid();                       // IsValid
     bool FUN_00bd03e0(unsigned int millis);    // FadeInPlay
-    bool FUN_00bd0410(unsigned int millis);    // FadeOutAndRelease
-    bool FUN_00bd00c0(bool loop);
+    bool BSSoundHandle_FadeOutAndRelease(unsigned int millis);    // FadeOutAndRelease
+    bool BSSoundHandle_Play(bool loop);
     bool FUN_00bd0290(float x, float y, float z);
 };
 
 struct Audio {
     Listener* CurrentListener() { return fieldAt<Listener*>(this, 0x10); }
     bool FUN_00bcf840();
-    void FUN_00bd0030(const char* name, unsigned int flags, Sound* sound);
+    void BSAudio_Precache_3(const char* name, unsigned int flags, Sound* sound);
     void FUN_00bcf700(unsigned int environment);
-    SoundHandle FUN_00bcfcd0(const char* editorID, unsigned int flags);
+    SoundHandle BSAudio_GetSoundHandleByName(const char* editorID, unsigned int flags);
     SoundHandle FUN_00bcfc40(const char* fileName, unsigned int flags, Sound* sound);
     void FUN_00bcfea0(float time, unsigned int flags);
 };
-struct DataHandler { Sound* FUN_0043bcc0(const char* editorID); };
+struct DataHandler { Sound* TESDataHandler_GetSound_2(const char* editorID); };
 struct Weather {
     unsigned int Flags() { return fieldAt<unsigned char>(this, 0xc3); }
 };
@@ -65629,9 +65677,9 @@ struct SoundMap {
         }
         return false;
     }
-    void FUN_00880f70(unsigned int key, SoundHandle* value);
+    void NiTMapBase_SetAt_11(unsigned int key, SoundHandle* value);
     bool FUN_00899cf0(unsigned int key);
-    void FUN_0089a5d0(void*& pos, unsigned int& key, SoundHandle*& value) const {
+    void NiTMapBase_GetNext_7(void*& pos, unsigned int& key, SoundHandle*& value) const {
         Item* item = static_cast<Item*>(pos);
         key = item->key;
         value = item->value;
@@ -65659,7 +65707,7 @@ struct SoundMap {
 struct Setting {
     void* vtable;
     float value;
-    float* FUN_00401eb0() {
+    float* Setting_GetFloat() {
         if (this)
             return &value;
         DAT_0116d104 = 0.0f;
@@ -65667,9 +65715,9 @@ struct Setting {
     }
 };
 
-void FUN_006bdbd0(AcousticSpace* space);
-void FUN_006bd6f0(AcousticSpace* space);
-void FUN_006c4480();
+void FalloutAudio_SetAcousticSpace(AcousticSpace* space);
+void FalloutAudio_ClearAcousticSpace(AcousticSpace* space);
+void ImpactMixer_InitFootsteps();
 unsigned int FUN_00541960(unsigned int flags);
 bool FUN_00491770(float chance);
 unsigned int FUN_00456900();
@@ -65688,22 +65736,22 @@ extern region_audio::SoundMap DAT_00f6c294;
 extern region_audio::Setting DAT_010790a0, DAT_0107906c;
 
 // pdb: FalloutAudio::UpdateRegionSounds | FalloutAudio.obj | fnv360_0822_retail, ustr, medium
-void FUN_006bde30()
+void FalloutAudio_UpdateRegionSounds()
 {
     using namespace region_audio;
     SoundHandle* existingHandle;
     SoundList* sounds = DAT_0107a104->RegionSounds();
     bool submerged = DAT_011790c8->FUN_00bcf840();
     if (!DAT_01079048) {
-        DAT_01079048 = DAT_0106cdcc->FUN_0043bcc0("UIActivateNothing");
+        DAT_01079048 = DAT_0106cdcc->TESDataHandler_GetSound_2("UIActivateNothing");
         if (DAT_01079048)
-            DAT_011790c8->FUN_00bd0030(DAT_01079048->Filename(), 0x121, DAT_01079048);
+            DAT_011790c8->BSAudio_Precache_3(DAT_01079048->Filename(), 0x121, DAT_01079048);
     }
     if (!DAT_0107904c && DAT_0107a104 && DAT_0107a104->ParentCell() &&
         DAT_0107a104->ParentCell()->FUN_004d3690())
-        FUN_006bdbd0(DAT_0107a104->ParentCell()->FUN_004d3690());
+        FalloutAudio_SetAcousticSpace(DAT_0107a104->ParentCell()->FUN_004d3690());
     else if (!DAT_0107a104 || !DAT_0107a104->ParentCell())
-        FUN_006bd6f0(0);
+        FalloutAudio_ClearAcousticSpace(0);
 
     if (DAT_0107904c && DAT_0107904c->SoundRegion()) {
         RegionData* data = DAT_0107904c->SoundRegion()->DataList()->TESRegionDataList_Find(7);
@@ -65716,14 +65764,14 @@ void FUN_006bde30()
         DAT_011790c8->FUN_00bcf700(0);
 
     if (submerged && DAT_0107a104->ParentCell() && !DAT_00f6c27c.FUN_00bd0160()) {
-        DAT_00f6c27c = DAT_011790c8->FUN_00bcfcd0("AMBUnderwaterLP", 0x2101);
+        DAT_00f6c27c = DAT_011790c8->BSAudio_GetSoundHandleByName("AMBUnderwaterLP", 0x2101);
         DAT_00f6c27c.assumeSuccess = true;
-        DAT_00f6c27c.FUN_00bd00c0(false);
+        DAT_00f6c27c.BSSoundHandle_Play(false);
     }
     else if ((!submerged || !DAT_0107a104->ParentCell()) && DAT_00f6c27c.FUN_00bd0160())
-        DAT_00f6c27c.FUN_00bd0410(300);
+        DAT_00f6c27c.BSSoundHandle_FadeOutAndRelease(300);
 
-    FUN_006c4480();
+    ImpactMixer_InitFootsteps();
     if (DAT_0107903e)
         return;
     Sky* sky = DAT_0107a0d8->GetSky();
@@ -65762,17 +65810,17 @@ void FUN_006bde30()
                 SoundHandle* loop = new SoundHandle;
                 *loop = DAT_011790c8->FUN_00bcfc40(sound->Filename(), 0x11011, sound);
                 loop->assumeSuccess = true;
-                DAT_00f6c294.FUN_00880f70(sound->ID(), loop);
-                loop->FUN_00bd03e0(static_cast<unsigned int>(*DAT_010790a0.FUN_00401eb0() * 1000.0));
+                DAT_00f6c294.NiTMapBase_SetAt_11(sound->ID(), loop);
+                loop->FUN_00bd03e0(static_cast<unsigned int>(*DAT_010790a0.Setting_GetFloat() * 1000.0));
             }
             else if (looping && found) {
                 if (existingHandle->FUN_00bd0160() && !allowed) {
-                    existingHandle->FUN_00bd0410(static_cast<unsigned int>(*DAT_0107906c.FUN_00401eb0() * 1000.0));
+                    existingHandle->BSSoundHandle_FadeOutAndRelease(static_cast<unsigned int>(*DAT_0107906c.Setting_GetFloat() * 1000.0));
                     DAT_00f6c294.FUN_00899cf0(sound->ID());
                     delete existingHandle;
                 }
                 else if (existingHandle->BSSoundHandle_IsValid() && !existingHandle->FUN_00bd0160() && allowed)
-                    existingHandle->FUN_00bd03e0(static_cast<unsigned int>(*DAT_010790a0.FUN_00401eb0() * 1000.0));
+                    existingHandle->FUN_00bd03e0(static_cast<unsigned int>(*DAT_010790a0.Setting_GetFloat() * 1000.0));
             }
             else if (!looping && allowed) {
                 float probability = static_cast<float>(static_cast<float>(entry->chance) / 20000000.0);
@@ -65794,7 +65842,7 @@ void FUN_006bde30()
                     location.y += y;
                     location.z = static_cast<float>(location.z + 256.0);
                     playback.FUN_00bd0290(location.x, location.y, location.z);
-                    playback.FUN_00bd00c0(false);
+                    playback.BSSoundHandle_Play(false);
                 }
             }
             cursor = cursor->next;
@@ -65804,7 +65852,7 @@ void FUN_006bde30()
         void* pos = DAT_00f6c294.FUN_004d4210();
         cursor = sounds;
         while (pos) {
-            DAT_00f6c294.FUN_0089a5d0(pos, key, existingHandle);
+            DAT_00f6c294.NiTMapBase_GetNext_7(pos, key, existingHandle);
             while (cursor && !cursor->IsEmpty()) {
                 if (key == cursor->item->sound->ID()) {
                     keep = true;
@@ -65815,7 +65863,7 @@ void FUN_006bde30()
             if (!keep) {
                 DAT_00f6c294.FUN_00899cf0(key);
                 pos = DAT_00f6c294.FUN_004d4210();
-                existingHandle->FUN_00bd0410(static_cast<unsigned int>(*DAT_0107906c.FUN_00401eb0() * 1000.0));
+                existingHandle->BSSoundHandle_FadeOutAndRelease(static_cast<unsigned int>(*DAT_0107906c.Setting_GetFloat() * 1000.0));
                 delete existingHandle;
             }
         }
@@ -65825,10 +65873,10 @@ void FUN_006bde30()
         void* pos = DAT_00f6c294.FUN_004d4210();
         while (pos) {
             unsigned int key;
-            DAT_00f6c294.FUN_0089a5d0(pos, key, existingHandle);
+            DAT_00f6c294.NiTMapBase_GetNext_7(pos, key, existingHandle);
             DAT_00f6c294.FUN_00899cf0(key);
             pos = DAT_00f6c294.FUN_004d4210();
-            existingHandle->FUN_00bd0410(300);
+            existingHandle->BSSoundHandle_FadeOutAndRelease(300);
             delete existingHandle;
         }
     }

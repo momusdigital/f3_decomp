@@ -10,8 +10,8 @@ struct TransformRecord {
     float unk18;
     float unk1C;
     float unk20;
-    bool __thiscall FUN_00a58990(unsigned int parameter, float* result);
-    void __thiscall FUN_00a58b00(unsigned int parameter, float* result);
+    bool __thiscall NiMatrix3_Tridiagonal(unsigned int parameter, float* result);
+    void __thiscall NiMatrix3_QLAlgorithm(unsigned int parameter, float* result);
     void __thiscall GetMatrix(unsigned int parameter, float* output);
 };
 
@@ -22,8 +22,8 @@ void TransformRecord::GetMatrix(unsigned int parameter, float* pafMatrix)
 {
     TransformRecord recordCopy = *this;
     float intermediate[2];
-    bool negate = recordCopy.FUN_00a58990(parameter, intermediate);
-    recordCopy.FUN_00a58b00(parameter, intermediate);
+    bool negate = recordCopy.NiMatrix3_Tridiagonal(parameter, intermediate);
+    recordCopy.NiMatrix3_QLAlgorithm(parameter, intermediate);
     pafMatrix[0] = recordCopy.unk00;
     pafMatrix[1] = recordCopy.unk0C;
     pafMatrix[2] = recordCopy.unk18;
@@ -329,7 +329,7 @@ struct Point314 {float x,y,z;};
 // @fnv 0x00a582f0
 // pdb: NiMatrix3::TransformVertices | NiMatrix3.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: rot, trn, uiVertexCount, pInVertex, pOutVertex
-extern "C" void FUN_00a582f0(const float* matrix,const float* translation,unsigned int count,const Point314* source,Point314* destination) {
+extern "C" void NiMatrix3_TransformVertices(const float* matrix,const float* translation,unsigned int count,const Point314* source,Point314* destination) {
  for(unsigned int i=0;i<count;++i) {
   destination[i].x=matrix[0]*source[i].x+translation[0]+matrix[1]*source[i].y+source[i].z*matrix[2];
   destination[i].y=matrix[3]*source[i].x+translation[1]+matrix[4]*source[i].y+matrix[5]*source[i].z;
@@ -343,13 +343,13 @@ class Matrix3A588 {
 public:
     float m_afEntries[3][3];
 
-    Matrix3A588 FUN_00a588a0(const Matrix3A588& kMat) const;
+    Matrix3A588 NiMatrix3_TransposeTimes(const Matrix3A588& kMat) const;
 };
 
 // @fnv 0x00a588a0
 // pdb: NiMatrix3::TransposeTimes | NiMatrix3.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: mat
-Matrix3A588 Matrix3A588::FUN_00a588a0(const Matrix3A588& kMat) const
+Matrix3A588 Matrix3A588::NiMatrix3_TransposeTimes(const Matrix3A588& kMat) const
 {
     Matrix3A588 kPrd;
     kPrd.m_afEntries[0][0] = m_afEntries[0][0] * kMat.m_afEntries[0][0] + m_afEntries[1][0] * kMat.m_afEntries[1][0]
@@ -374,22 +374,23 @@ Matrix3A588 Matrix3A588::FUN_00a588a0(const Matrix3A588& kMat) const
 }
 
 // Rotation matrix builder: three angles -> 3x3 matrix (Z * (Y * X) style composition).
-// FUN_00a59660: thiscall, three float angles on the stack.
+// NiMatrix3_FromEulerAnglesZXY: thiscall, three float angles on the stack.
 
 struct Mat3 {
     float m[9];
-    Mat3* FUN_0043f8d0(Mat3* pResult, Mat3* pInput);
+    Mat3* NiMatrix3_OperatorMultiply(Mat3* pResult, Mat3* pInput);
 };
 
 struct FUN_00a59660_cls {
     Mat3 value;
-    void FUN_00a59660(float fAngle1, float fAngle2, float fAngle3);
+    void NiMatrix3_FromEulerAnglesZXY(float fAngle1, float fAngle2, float fAngle3);
 };
 
 // @fnv 0x00a59660
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMatrix3::FromEulerAnglesZXY | NiMatrix3.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: fZAngle, fXAngle, fYAngle
-void FUN_00a59660_cls::FUN_00a59660(float fAngle1, float fAngle2, float fAngle3)
+void FUN_00a59660_cls::NiMatrix3_FromEulerAnglesZXY(float fAngle1, float fAngle2, float fAngle3)
 {
     Mat3 kMat[4];
     float fSin, fCos;
@@ -427,8 +428,8 @@ void FUN_00a59660_cls::FUN_00a59660(float fAngle1, float fAngle2, float fAngle3)
     kMat[2].m[7] = 0.0f;
     kMat[2].m[8] = 1.0f;
 
-    Mat3* pFirst = kMat[0].FUN_0043f8d0(&kMat[3], &kMat[1]);
-    Mat3* pSecond = kMat[2].FUN_0043f8d0(&kMat[0], pFirst);
+    Mat3* pFirst = kMat[0].NiMatrix3_OperatorMultiply(&kMat[3], &kMat[1]);
+    Mat3* pSecond = kMat[2].NiMatrix3_OperatorMultiply(&kMat[0], pFirst);
     value = *pSecond;
 }
 
@@ -523,13 +524,13 @@ void FUN_00a58550_cls::GetAxisAngle(float* angle, float* apAxisX, float* apAxisY
 
 struct S_00a58990 {
     float unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
-    bool FUN_00a58990(float* diag, float* subd);
+    bool NiMatrix3_Tridiagonal(float* diag, float* subd);
 };
 
 // Writes diagonal and subdiagonal values from the matrix fields and updates those fields in place.
 // @fnv 0x00a58990
-// Proposed name (inferred, medium confidence): NiMatrix3::Tridiagonal
-bool S_00a58990::FUN_00a58990(float* diag, float* subd)
+// name: inferred, medium confidence: NiMatrix3::Tridiagonal
+bool S_00a58990::NiMatrix3_Tridiagonal(float* diag, float* subd)
 {
     float m01 = unk04;
     float m02 = unk08;
@@ -633,13 +634,14 @@ bool S_00a592c0_Matrix3::DecomposeToEulerAngles(float& rfXAngle, float& rfYAngle
 struct Matrix161 {
     float entry[3][3];
 
-    Matrix161* FUN_0043f8d0(Matrix161* result, const Matrix161* other) const;
-    void FUN_00a59540(float xAngle, float yAngle, float zAngle);
+    Matrix161* NiMatrix3_OperatorMultiply(Matrix161* result, const Matrix161* other) const;
+    void NiMatrix3_FromEulerAnglesXYZ(float xAngle, float yAngle, float zAngle);
 };
 
 // @fnv 0x00a59540
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMatrix3::FromEulerAnglesXYZ | NiMatrix3.obj | tesv_win, hash, low
-void Matrix161::FUN_00a59540(float xAngle, float yAngle, float zAngle)
+void Matrix161::NiMatrix3_FromEulerAnglesXYZ(float xAngle, float yAngle, float zAngle)
 {
     Matrix161 rotations[3];
     float sine, cosine;
@@ -683,8 +685,8 @@ void Matrix161::FUN_00a59540(float xAngle, float yAngle, float zAngle)
     z.entry[2][2] = 1.0f;
 
     Matrix161 temporary;
-    Matrix161* yz = y.FUN_0043f8d0(&temporary, &z);
-    *this = *x.FUN_0043f8d0(&y, yz);
+    Matrix161* yz = y.NiMatrix3_OperatorMultiply(&temporary, &z);
+    *this = *x.NiMatrix3_OperatorMultiply(&y, yz);
 }
 
 struct ThreeByThreeMatrix {
@@ -696,14 +698,14 @@ struct ThreeByThreeMatrix {
         m[3] = d; m[4] = e; m[5] = f;
         m[6] = g; m[7] = h; m[8] = i;
     }
-    ThreeByThreeMatrix FUN_0043f8d0(const ThreeByThreeMatrix& r) const;
-    void FUN_00a59780(float fZ, float fY, float fX);
+    ThreeByThreeMatrix NiMatrix3_OperatorMultiply(const ThreeByThreeMatrix& r) const;
+    void NiMatrix3_FromEulerAnglesZYX(float fZ, float fY, float fX);
 };
 
 // @fnv 0x00a59780
 // pdb: NiMatrix3::FromEulerAnglesZYX | NiMatrix3.obj | fnv360_0721_beta, caller, medium
 // pdb params: fZAngle, fYAngle, fXAngle
-void ThreeByThreeMatrix::FUN_00a59780(float fZ, float fY, float fX)
+void ThreeByThreeMatrix::NiMatrix3_FromEulerAnglesZYX(float fZ, float fY, float fX)
 {
     float c,s;
     fnv_SinCos(fX,s,c);
@@ -712,11 +714,11 @@ void ThreeByThreeMatrix::FUN_00a59780(float fZ, float fY, float fX)
     ThreeByThreeMatrix kY(c, 0.0f, -s, 0.0f, 1.0f, 0.0f, s, 0.0f, c);
     fnv_SinCos(fZ,s,c);
     ThreeByThreeMatrix kZ(c, s, 0.0f, -s, c, 0.0f, 0.0f, 0.0f, 1.0f);
-    *this = kZ.FUN_0043f8d0(kY.FUN_0043f8d0(kX));
+    *this = kZ.NiMatrix3_OperatorMultiply(kY.NiMatrix3_OperatorMultiply(kX));
 }
 
 
-ThreeByThreeMatrix ThreeByThreeMatrix::FUN_0043f8d0(const ThreeByThreeMatrix& r) const
+ThreeByThreeMatrix ThreeByThreeMatrix::NiMatrix3_OperatorMultiply(const ThreeByThreeMatrix& r) const
 {
     ThreeByThreeMatrix product;
     for(int c=0;c<3;++c)
@@ -745,7 +747,7 @@ char* FloatMatrix3::ToString(const char* name) {
 }
 
 struct EigenMatrixRow { float first, second, third; };
-struct EigenMatrix { float cell[3][3]; bool FUN_00a58b00(float* diagonal, float* subdiagonal); };
+struct EigenMatrix { float cell[3][3]; bool NiMatrix3_QLAlgorithm(float* diagonal, float* subdiagonal); };
 static __forceinline void EigenRotate(float& left, float& right, float cosine, float sine)
 {
     float oldRight = right;
@@ -758,8 +760,8 @@ static __forceinline void EigenRotate(float& left, float& right, float cosine, f
 
 // Iteratively updates the matrix and diagonal and subdiagonal arrays, returning true when both subdiagonal entries are zero.
 // @fnv 0x00a58b00
-// Proposed name (inferred, medium confidence): NiMatrix3::QLAlgorithm
-bool EigenMatrix::FUN_00a58b00(float* diagonal, float* subdiagonal)
+// name: inferred, medium confidence: NiMatrix3::QLAlgorithm
+bool EigenMatrix::NiMatrix3_QLAlgorithm(float* diagonal, float* subdiagonal)
 {
     EigenMatrix* matrix = this;
     float scratch, sine, cosine, sum, difference, discriminant, low, high;

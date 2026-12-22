@@ -49,12 +49,12 @@ struct CF6DE0HandlePair
 
 struct CF6DE0PhantomBroadPhaseListener
 {
-    void FUN_00cf6de0(CF6DE0HandlePair& pair);
+    void hkpPhantomBroadPhaseListener_addCollisionPair(CF6DE0HandlePair& pair);
 };
 
 // @fnv 0x00cf6de0
-// Proposed name (inferred, medium confidence): hkpPhantomBroadPhaseListener::addCollisionPair
-void CF6DE0PhantomBroadPhaseListener::FUN_00cf6de0(CF6DE0HandlePair& pair)
+// name: inferred, medium confidence: hkpPhantomBroadPhaseListener::addCollisionPair
+void CF6DE0PhantomBroadPhaseListener::hkpPhantomBroadPhaseListener_addCollisionPair(CF6DE0HandlePair& pair)
 {
     if (pair.m_kPointA->m_type == 2)
     {

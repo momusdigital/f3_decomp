@@ -484,7 +484,7 @@ void FUN_00a37260_shell::UpdateNormalizedWeights()
 extern const char* const g_011f371c_arg1;
 // @fnv 0x00a36960
 // pdb: BSCullingProcess::GetRTTI | BGSDecalManager.obj | fnv360_0822_retail, vtable, medium
-const char* const* __cdecl FUN_00a36960()
+const char* const* __cdecl BSCullingProcess_GetRTTI()
 {
     return &g_011f371c_arg1;
 }
@@ -671,7 +671,7 @@ struct StreamS;
 struct InterpS
 {
     virtual void v0();
-    bool FUN_00a81fe0(StreamS& s);
+    bool BSNodeReferences_RegisterStreamables(StreamS& s);
     virtual void v1();
     virtual void v2();
     virtual void v3();
@@ -737,10 +737,10 @@ struct BlendInterpS : InterpS
 };
 // Registers the base streamables, then registers each item's interpolator when the flag bit is clear; returns false if the base call fails.
 // @fnv 0x00a36f80
-// Proposed name (inferred, medium confidence): NiBlendInterpolator::RegisterStreamables
-bool __fastcall FUN_00a36f80(BlendInterpS* self, int, StreamS& kStream)
+// name: inferred, medium confidence: NiBlendInterpolator::RegisterStreamables
+bool __fastcall NiBlendInterpolator_RegisterStreamables(BlendInterpS* self, int, StreamS& kStream)
 {
-    if (!self->FUN_00a81fe0(kStream))
+    if (!self->BSNodeReferences_RegisterStreamables(kStream))
         return false;
     if (!(self->m_uiObjectFlags & 1))
     {
@@ -809,13 +809,13 @@ struct BlendS
     InterpS* m_pSingleInterpolator;
     float m_fWeightThreshold;
     float m_fSingleInterpolatorTime;
-    bool FUN_00ba87d0(ObjS* o);
+    bool BSMultiBoundRoom_IsEqual(ObjS* o);
 };
 // @fnv 0x00a36fd0
-// Proposed name (inferred, medium confidence): NiBlendInterpolator::IsEqual
-bool __fastcall FUN_00a36fd0(BlendS* self, int, ObjS* pkObject)
+// name: inferred, medium confidence: NiBlendInterpolator::IsEqual
+bool __fastcall NiBlendInterpolator_IsEqual(BlendS* self, int, ObjS* pkObject)
 {
-    if (!self->FUN_00ba87d0(pkObject))
+    if (!self->BSMultiBoundRoom_IsEqual(pkObject))
         return false;
     BlendS* pkDest = (BlendS*)pkObject;
     if (self->m_ucArraySize != pkDest->m_ucArraySize)
@@ -1242,8 +1242,8 @@ extern "C" char UNK_01096af4, UNK_01096adc, UNK_01096ac4;
 extern "C" char UNK_01096ab4, UNK_01096aa4;
 extern "C" char UNK_01095dbc, UNK_01096a98, UNK_01096a8c;
 extern "C" char UNK_01096a78, UNK_01096a68;
-extern "C" unsigned int __cdecl FUN_00a7d330(void*);
-extern "C" unsigned int __cdecl FUN_00a7d410(const void*, unsigned int);
+extern "C" unsigned int __cdecl NiGetViewerString_2(void*);
+extern "C" unsigned int __cdecl NiGetViewerString_5(const void*, unsigned int);
 struct ViewerBool
 {
     bool flag;
@@ -1253,10 +1253,10 @@ union ViewerValue
     unsigned int value;
     ViewerBool boolean;
 };
-extern "C" unsigned int __cdecl FUN_00a7d370(const void*, ViewerBool);
-extern "C" unsigned int __cdecl FUN_00a7d4d0(const void*, int);
-extern "C" unsigned int __cdecl FUN_00a7d550(const void*, float);
-extern "C" unsigned int __cdecl FUN_00a7d5e0(const void*, void*);
+extern "C" unsigned int __cdecl NiGetViewerString_3(const void*, ViewerBool);
+extern "C" unsigned int __cdecl NiGetViewerString_8(const void*, int);
+extern "C" unsigned int __cdecl NiGetViewerString_10(const void*, float);
+extern "C" unsigned int __cdecl NiGetViewerString_12(const void*, void*);
 struct InterpolatorRegistry
 {
     LinkedInterpolator* func_0x00a2e570(NiInterpolator*, unsigned int);
@@ -1264,43 +1264,43 @@ struct InterpolatorRegistry
 class BlendSerializer : public NiBlendInterpolator
 {
   public:
-    void FUN_00a38080(NiStream* stream);
+    void NiBlendInterpolator_GetViewerStrings(NiStream* stream);
 };
 // Appends viewer strings for the blend interpolator's fields and, for each array entry with a linked interpolator, its priority, weights and interpolator strings.
 // @fnv 0x00a38080
 // pdb: NiBlendInterpolator::GetViewerStrings | NiBlendInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void BlendSerializer::FUN_00a38080(NiStream* stream)
+void BlendSerializer::NiBlendInterpolator_GetViewerStrings(NiStream* stream)
 {
     this->NiInterpolator::GetViewerStrings((NiViewerStringsArray*)stream);
     unsigned int uiValue;
     {
         ViewerValue temp;
-        temp.value = FUN_00a7d330(DAT_011f36fc);
+        temp.value = NiGetViewerString_2(DAT_011f36fc);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d410(&UNK_01096b68, this->m_ucArraySize);
+        temp.value = NiGetViewerString_5(&UNK_01096b68, this->m_ucArraySize);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d410(&UNK_01096b54, DAT_011a83ff);
+        temp.value = NiGetViewerString_5(&UNK_01096b54, DAT_011a83ff);
         stream->AppendValue(temp.value);
         temp.boolean.flag = (this->m_uiObjectFlags & 1) != 0;
-        temp.value = FUN_00a7d370(&UNK_01096b40, temp.boolean);
+        temp.value = NiGetViewerString_3(&UNK_01096b40, temp.boolean);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d550(&UNK_01096b2c, this->m_fWeightThreshold);
+        temp.value = NiGetViewerString_10(&UNK_01096b2c, this->m_fWeightThreshold);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d4d0(&UNK_01096b1c, this->m_cHighPriority);
+        temp.value = NiGetViewerString_8(&UNK_01096b1c, this->m_cHighPriority);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d4d0(&UNK_01096b08, this->m_cNextHighPriority);
+        temp.value = NiGetViewerString_8(&UNK_01096b08, this->m_cNextHighPriority);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d550(&UNK_01096af4, this->m_fHighSumOfWeights);
+        temp.value = NiGetViewerString_10(&UNK_01096af4, this->m_fHighSumOfWeights);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d550(&UNK_01096adc, this->m_fNextHighSumOfWeights);
+        temp.value = NiGetViewerString_10(&UNK_01096adc, this->m_fNextHighSumOfWeights);
         stream->AppendValue(temp.value);
         temp.boolean.flag = ((this->m_uiObjectFlags >> 1) & 1) != 0;
-        temp.value = FUN_00a7d370(&UNK_01096ac4, temp.boolean);
+        temp.value = NiGetViewerString_3(&UNK_01096ac4, temp.boolean);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d410(&UNK_01096ab4, this->m_ucInterpCount);
+        temp.value = NiGetViewerString_5(&UNK_01096ab4, this->m_ucInterpCount);
         stream->AppendValue(temp.value);
-        temp.value = FUN_00a7d410(&UNK_01096aa4, this->m_ucSingleIdx);
+        temp.value = NiGetViewerString_5(&UNK_01096aa4, this->m_ucSingleIdx);
         stream->AppendValue(temp.value);
     }
     for (unsigned int index = 0; index < this->m_ucArraySize; ++index)
@@ -1317,15 +1317,15 @@ void BlendSerializer::FUN_00a38080(NiStream* stream)
             if (linked)
             {
                 void* linkedObject = linked->m_object;
-                uiValue = FUN_00a7d5e0(&UNK_01095dbc, linkedObject);
+                uiValue = NiGetViewerString_12(&UNK_01095dbc, linkedObject);
                 stream->AppendValue(uiValue);
-                uiValue = FUN_00a7d410(&UNK_01096a98, (unsigned char)this->m_pInterpArray[index].m_cPriority);
+                uiValue = NiGetViewerString_5(&UNK_01096a98, (unsigned char)this->m_pInterpArray[index].m_cPriority);
                 stream->AppendValue(uiValue);
-                uiValue = FUN_00a7d550(&UNK_01096a8c, this->m_pInterpArray[index].m_fWeight);
+                uiValue = NiGetViewerString_10(&UNK_01096a8c, this->m_pInterpArray[index].m_fWeight);
                 stream->AppendValue(uiValue);
-                uiValue = FUN_00a7d550(&UNK_01096a78, this->m_pInterpArray[index].m_fNormalizedWeight);
+                uiValue = NiGetViewerString_10(&UNK_01096a78, this->m_pInterpArray[index].m_fNormalizedWeight);
                 stream->AppendValue(uiValue);
-                uiValue = FUN_00a7d550(&UNK_01096a68, this->m_pInterpArray[index].m_fEaseSpinner);
+                uiValue = NiGetViewerString_10(&UNK_01096a68, this->m_pInterpArray[index].m_fEaseSpinner);
                 stream->AppendValue(uiValue);
                 NiInterpolator* finalInterpolator = this->m_pInterpArray[index].m_spControllerInterpolator.m_pObject;
                 finalInterpolator->GetViewerStrings((NiViewerStringsArray*)stream);
@@ -1558,13 +1558,13 @@ struct SBObject : SBBase
     int m_iValue28;
     int m_iValue2C;
 
-    void FUN_00a37ec0(SBStream& arStream);
+    void NiBlendInterpolator_SaveBinary(SBStream& arStream);
 };
 
 // Serializes the base fields, then unless flag bit 1 is set writes the extra bytes and values, each entry, and the link ID.
 // @fnv 0x00a37ec0
-// Proposed name (inferred, medium confidence): NiBlendInterpolator::SaveBinary
-void SBObject::FUN_00a37ec0(SBStream& arStream)
+// name: inferred, medium confidence: NiBlendInterpolator::SaveBinary
+void SBObject::NiBlendInterpolator_SaveBinary(SBStream& arStream)
 {
     SBBase::SaveBinary(arStream);
     SBStreamSaveBinary(arStream, m_ucFlags);

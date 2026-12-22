@@ -6,9 +6,9 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 extern volatile long DAT_0106ca6c;
 extern char DAT_00db785c;
 
-struct C_00424d00 { void* vt; void FUN_00424d00(); };
-// Proposed name (inferred, medium confidence): BSTask::~BSTask
-void C_00424d00::FUN_00424d00()
+struct C_00424d00 { void* vt; void BSTask_Destructor(); };
+// name: inferred, medium confidence: BSTask::~BSTask
+void C_00424d00::BSTask_Destructor()
 {
     vt = &DAT_00db785c;
     InterlockedDecrement(&DAT_0106ca6c);
@@ -16,22 +16,22 @@ void C_00424d00::FUN_00424d00()
 
 // ---- family f155
 
-void* __cdecl FUN_00aab350(void*, void*, int);
+void* __cdecl BSUtilities_GetObjectByName(void*, void*, int);
 
 // pdb: BSUtilities::GetObjectByName | BipedAnim.obj | fnv360_0822_debug, call_gap, low
 // pdb params: apScene, apName
 void* FUN_00470720(void* a, void* b)
 {
-    return FUN_00aab350(a, b, 1);
+    return BSUtilities_GetObjectByName(a, b, 1);
 }
 
 // ---- family f156
 
 
 
-struct C_0047cb70 { int a, b, c; void* FUN_0047cb70(); };
+struct C_0047cb70 { int a, b, c; void* ItemChange_Constructor(); };
 // pdb: ItemChange::ItemChange | InventoryChanges.obj | fnv360_0822_retail, call_seq, medium
-void* C_0047cb70::FUN_0047cb70()
+void* C_0047cb70::ItemChange_Constructor()
 {
     c = 0;
     a = 0;

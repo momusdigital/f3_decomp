@@ -4,7 +4,7 @@
 extern "C"
 {
     void* __cdecl FUN_00c85750(void);
-    void __cdecl FUN_00c856c0(void*, void*);
+    void __cdecl InitSetting_fLeveledActorMultHard(void*, void*);
 }
 struct Buffer
 {
@@ -42,9 +42,9 @@ struct E06490MemoryRouter
     }
 };
 
-void __cdecl FUN_00c856c0(E06490Allocator* alloc, void* p);
-extern "C" void __cdecl FUN_00cb1280(void* dst, int c, int n);
-extern "C" void __cdecl FUN_00cb1260(void* dst, const void* src, int nbytes);
+void __cdecl InitSetting_fLeveledActorMultHard(E06490Allocator* alloc, void* p);
+extern "C" void __cdecl hkString_memSet(void* dst, int c, int n);
+extern "C" void __cdecl hkString_memCpy(void* dst, const void* src, int nbytes);
 
 struct E06490Stack
 {
@@ -75,8 +75,8 @@ void E06490Stack::hkpMoppCodeGenerator_resize()
     int newCapacity = m_pRayCursor * 2;
     FUN_008f6f60_obj* heap = (FUN_008f6f60_obj*)tlsGetValue(DAT_010f3170);
     char* newBuffer = (char*)heap->FUN_008f6f60(newCapacity, 0x28);
-    FUN_00cb1280(newBuffer, 0xcd, m_pRayCursor);
-    FUN_00cb1260(newBuffer + m_pRayCursor, m_buffer, m_pRayCursor);
+    hkString_memSet(newBuffer, 0xcd, m_pRayCursor);
+    hkString_memCpy(newBuffer + m_pRayCursor, m_buffer, m_pRayCursor);
     char* oldBuffer = m_buffer;
     m_pRayCursor *= 2;
     FUN_008f6f60_obj* heap2 = (FUN_008f6f60_obj*)tlsGetValue(DAT_010f3170);
@@ -143,8 +143,8 @@ FUN_00e065f0::FUN_00e065f0(int iSize)
 }
 
 #include <xmmintrin.h>
-extern "C" void __cdecl FUN_00c908c0(void* heap, void* arr, int n, int elemSize);
-extern "C" void __cdecl FUN_00cb1260(void* dst, const void* src, int n);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(void* heap, void* arr, int n, int elemSize);
+extern "C" void __cdecl hkString_memCpy(void* dst, const void* src, int n);
 
 struct S_00e064f0_Heap
 {
@@ -181,7 +181,7 @@ struct S_00e064f0_Arr
     {
         S_00e064f0_Router& r = S_00e064f0_Router::GetMonitorStream();
         if ((int)(m_cap & 0x3fffffff) < n)
-            FUN_00c908c0(r.m10, this, n, 1);
+            InitSetting_iMaxArrowsInQuiver(r.m10, this, n, 1);
     }
     __forceinline void GrowArrayCapacity(S_00e064f0_Heap& a, int n)
     {
@@ -189,7 +189,7 @@ struct S_00e064f0_Arr
         if (c < n)
         {
             int dbl = c * 2;
-            FUN_00c908c0(&a, this, (n < dbl) ? dbl : n, 1);
+            InitSetting_iMaxArrowsInQuiver(&a, this, (n < dbl) ? dbl : n, 1);
         }
     }
     void SetSizeAndGrow(int n)

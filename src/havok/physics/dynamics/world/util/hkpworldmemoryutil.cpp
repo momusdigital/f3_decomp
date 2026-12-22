@@ -74,7 +74,7 @@ unsigned __int64 __cdecl __rdtsc(void);
 
 // If GetA is non-null and vtbl24 returns false, records profiler ticks around a vtbl10 call, then calls FUN_00d88040(0) if DAT_01269200 is set.
 // @f3 0x00902ea0
-// Proposed name (inferred, medium confidence): hkpWorldMemoryUtil::watchHeapMemory
+// name: inferred, medium confidence: hkpWorldMemoryUtil::watchHeapMemory
 #include <windows.h>
 
 extern "C" void _ReadWriteBarrier(void);
@@ -196,7 +196,7 @@ __forceinline void D01D20Stamp(D01D20TlsFn tls, const char* name, unsigned long&
     }
 }
 
-unsigned long __fastcall FUN_00d01d20(const D01D20Target* p)
+unsigned long __fastcall hkpWorldMemoryUtil_watchHeapMemory(const D01D20Target* p)
 {
     unsigned long tickSlot;
     unsigned long status = p->m_pStatus->QueryStatus();

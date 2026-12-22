@@ -14,7 +14,7 @@ void __cdecl hkConvexListAgent3_invalidateTim(int aiUnused, int pObject, int c)
 }
 
 void __cdecl SetFlagAndCall(int, int, int);
-void __cdecl FUN_00d32bd0(int, int, int);
+void __cdecl TESSpellList_ClearDataComponent(int, int, int);
 void __cdecl hkConvexListAgent3_calcStatistics(int, int, int);
 void __cdecl hkConvexListAgent3_warpTime(int, int, int);
 
@@ -32,7 +32,7 @@ struct FUN_00d32ae0_vt
     virtual void f7();
 };
 
-void __cdecl FUN_00a26d90(void*, void*, void*);
+void __cdecl hkpAgentMachineUtil_calc1nStatistics(void*, void*, void*);
 
 // pdb: hkConvexListAgent3::calcStatistics | hkpConvexListAgent3.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 void __cdecl hkConvexListAgent3_calcStatistics(int aiUnused, int b, int c)
@@ -43,14 +43,14 @@ void __cdecl hkConvexListAgent3_calcStatistics(int aiUnused, int b, int c)
     FUN_00d32ae0_vt* agent = *reinterpret_cast<FUN_00d32ae0_vt**>(reinterpret_cast<char*>(&c) + 4);
 
     agent->f4("hkConvexListAgent3");
-    FUN_00a26d90(reinterpret_cast<char*>(b) + 0x10, reinterpret_cast<void*>(c), agent);
+    hkpAgentMachineUtil_calc1nStatistics(reinterpret_cast<char*>(b) + 0x10, reinterpret_cast<void*>(c), agent);
     agent->f5();
 }
 
 
-void __cdecl _FUN_00da35f0(void*, float, float, int);
+void __cdecl hkAgent1nMachine_WarpTime(void*, float, float, int);
 
-// If the object's byte at offset 0xb lacks flag 0x20, forwards its fields at +0x10 plus three stack arguments to _FUN_00da35f0.
+// If the object's byte at offset 0xb lacks flag 0x20, forwards its fields at +0x10 plus three stack arguments to hkAgent1nMachine_WarpTime.
 // @fnv 0x00d32b40
 // pdb: hkConvexListAgent3::warpTime | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun + bridge(hash|objrun) + skyrim(hash), high
 void __cdecl hkConvexListAgent3_warpTime(int aiUnused, int aiArg1, int aiArg2)
@@ -66,7 +66,7 @@ void __cdecl hkConvexListAgent3_warpTime(int aiUnused, int aiArg1, int aiArg2)
     StackArguments* pStackArgs = reinterpret_cast<StackArguments*>(&aiArg1);
     if (!(reinterpret_cast<unsigned char*>(pStackArgs->object)[0xb] & 0x20))
     {
-        _FUN_00da35f0(reinterpret_cast<unsigned char*>(pStackArgs->object) + 0x10, pStackArgs->first,
+        hkAgent1nMachine_WarpTime(reinterpret_cast<unsigned char*>(pStackArgs->object) + 0x10, pStackArgs->first,
                       pStackArgs->second, pStackArgs->third);
     }
 }
@@ -166,12 +166,13 @@ struct FnvCpu_FUN_00d33230_CpuOwner
     unsigned int unk04;
     unsigned int unk08;
     FnvCpu_FUN_00d33230_CpuInterface* target;
-    void FUN_00d33230(int arg0);
+    void hkpMalleableConstraintData_getRuntimeInfo(int arg0);
 };
 // @fnv 0x00d33230
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpMalleableConstraintData::getRuntimeInfo | hkpMalleableConstraintData.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: wantRuntime, infoOut
-void FnvCpu_FUN_00d33230_CpuOwner::FUN_00d33230(int arg0)
+void FnvCpu_FUN_00d33230_CpuOwner::hkpMalleableConstraintData_getRuntimeInfo(int arg0)
 {
     target->Invoke(arg0);
 }
@@ -198,7 +199,7 @@ struct Self
 // @fnv 0x00d33240
 // pdb: hkpMapPointsToSubShapeContactMgr::processContactImpl | hkpConvexListAgent3.obj | fnv360_0822_retail, vtable, high
 // pdb params: a, b, input, collisionData
-void __fastcall FUN_00d33240(Self* self, int unused, int arg)
+void __fastcall hkpMapPointsToSubShapeContactMgr_processContactImpl(Self* self, int unused, int arg)
 {
     self->unk0c->vfn18(arg);
 }
@@ -381,14 +382,14 @@ void __cdecl FUN_00ec44d0(void* target, const void* input, unsigned int byteCoun
 struct Container
 {
     unsigned int tag;
-    void FUN_00d33600(void* unusedA, void* unusedB, char* source, Callback* callback);
+    void hkpProcessCollisionOutputBackup_rollbackOutput(void* unusedA, void* unusedB, char* source, Callback* callback);
 };
 
 // Compares the source's time field with this object's, notifies the callback and copies the value block on change, then copies the tag and payload.
 // @fnv 0x00d33600
 // pdb: hkpProcessCollisionOutputBackup::rollbackOutput | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: bodyA, bodyB, output, mgr
-void Container::FUN_00d33600(void* unusedA, void* unusedB, char* source, Callback* callback)
+void Container::hkpProcessCollisionOutputBackup_rollbackOutput(void* unusedA, void* unusedB, char* source, Callback* callback)
 {
     float sourceTime = *reinterpret_cast<float*>(source + 0x3030);
     char* destination = reinterpret_cast<char*>(this);
@@ -410,12 +411,12 @@ void Container::FUN_00d33600(void* unusedA, void* unusedB, char* source, Callbac
 
 void __cdecl hkAgent1nMachine_Destroy(int* data, void* collector, void* input, void* output);
 
-void __cdecl FUN_00d41860();
+void __cdecl TESSpellList_FreeSpellList();
 // @fnv 0x00d32bd0
 // pdb: TESSpellList::ClearDataComponent | TESSpellList.obj | fnv360_0822_retail, vtable, medium
-void __cdecl FUN_00d32bd0(int a, int b, int c)
+void __cdecl TESSpellList_ClearDataComponent(int a, int b, int c)
 {
-    FUN_00d41860();
+    TESSpellList_FreeSpellList();
 }
 
 struct hkpAgent3FuncsD331
@@ -457,7 +458,7 @@ class hkpCollisionDispatcherD331
 
 // Initializes a hkpAgent3FuncsD331 via FUN_00d33140 and adds two entries to pkDispatcher for type pairs 0x12/0x16 and 0x16/0x16.
 // @f3 0x009bcf60
-void __cdecl FUN_009bcf00(hkpAgent3FuncsD331& kFuncs);
+void __cdecl hkConvexListAgent3_initAgentFunc(hkpAgent3FuncsD331& kFuncs);
 
 // pdb: hkConvexListAgent3::registerAgent3 | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun_prop, high
 // pdb params: dispatcher
@@ -465,7 +466,7 @@ void __cdecl FUN_009bcf00(hkpAgent3FuncsD331& kFuncs);
 void __cdecl hkConvexListAgent3_registerAgent3(hkpCollisionDispatcherD331* pkDispatcher)
 {
     __declspec(align(16)) hkpAgent3FuncsD331 kFuncs;
-    FUN_009bcf00(kFuncs);
+    hkConvexListAgent3_initAgentFunc(kFuncs);
     pkDispatcher->AddEntry(kFuncs, 1, 0x15);
     pkDispatcher->AddEntry(kFuncs, 0x15, 0x15);
 }
@@ -613,14 +614,14 @@ struct LargeOutput
     CollisionState state;
     void* data;
 };
-class FUN_00d33670
+class InitHkClass_hkTypedBroadPhaseHandle_4
 {
   public:
     int header;
     unsigned char data[0x1008];
     int unk100c;
     CollisionState state;
-    FUN_00d33670(const LargeOutput& src);
+    InitHkClass_hkTypedBroadPhaseHandle_4(const LargeOutput& src);
 };
 
 #include <xmmintrin.h>
@@ -743,18 +744,18 @@ struct Agent
     unsigned char flags;
     StateRecord state;
 };
-struct FUN_00d33670
+struct InitHkClass_hkTypedBroadPhaseHandle_4
 {
     int count;
     int owner;
     int unk08, unk0c;
     Contact contacts[128];
     CacheState cache;
-    FUN_00d33670(Output*);
-    void FUN_00d33600(Body*, Body*, Output*, Manager*);
+    InitHkClass_hkTypedBroadPhaseHandle_4(Output*);
+    void hkpProcessCollisionOutputBackup_rollbackOutput(Body*, Body*, Output*, Manager*);
 };
 void __cdecl hkAgent1nMachine_Destroy(Cache*, int, Manager*, int);
-void __cdecl FUN_00d41860(int, Agent*, Manager*, int);
+void __cdecl TESSpellList_FreeSpellList(int, Agent*, Manager*, int);
 
 }  // namespace fnv_00d32cd0
 
@@ -775,13 +776,13 @@ class hkpLinearCastProcessorD334
 class hkpConvexListLinearCastD334 : public hkpConvexListProcessorD333
 {
   public:
-    int FUN_00d334c0(const hkpCdBodyD333* a1, const hkpCdBodyD333* a2, int a3, int a4, float a5, int a6,
+    int hkpMapPointsToSubShapeContactMgr_removeContactPointImpl_2(const hkpCdBodyD333* a1, const hkpCdBodyD333* a2, int a3, int a4, float a5, int a6,
                      hkpGskCacheD333* a7, int a8, int a9);
 };
 
 // Resolves shape collection sub-shapes for both bodies if needed, then delegates to the linear cast processor's process method.
 // @f3 0x009bd350
-int hkpConvexListLinearCastD334::FUN_00d334c0(const hkpCdBodyD333* apBodyA, const hkpCdBodyD333* apBodyB, int a3,
+int hkpConvexListLinearCastD334::hkpMapPointsToSubShapeContactMgr_removeContactPointImpl_2(const hkpCdBodyD333* apBodyA, const hkpCdBodyD333* apBodyB, int a3,
                                               int a4, float a5, int a6, hkpGskCacheD333* apCache, int a8, int a9)
 {
     hkpCdBodyD333 wrapper2;

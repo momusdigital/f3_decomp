@@ -9,7 +9,7 @@ namespace f3m_0072eb80 {
 namespace workerA72eb {
 struct Point {float x,y,z;};
 struct Record {int unk00,unk04,unk08;int extra;int unk10,unk14,unk18;unsigned id;};
-struct State {unsigned FUN_005ad6b0();Record* FUN_005ad6c0();unsigned FUN_005ad6d0();unsigned FUN_005ad6e0();};
+struct State {unsigned FUN_005ad6b0();Record* FUN_005ad6c0();unsigned PackageTarget_GetTargObject();unsigned FUN_005ad6e0();};
 struct SourceA {int unk00,unk04;Record*record;};
 struct SourceB {
  int unk00;
@@ -280,7 +280,7 @@ bool Owner::FUN_0072eb80(Actor*actor,unsigned group) {
   int extra=record->extra; unsigned id=record->id; result=actor->FUN_006f64a0(id,0,1,extra,&point);
   break;
  }
- case 1: result=actor->FUN_006f64a0(state->FUN_005ad6d0(),0,group,0,&point);break;
+ case 1: result=actor->FUN_006f64a0(state->PackageTarget_GetTargObject(),0,group,0,&point);break;
  case 2: result=actor->FUN_006f64a0(0,state->FUN_005ad6e0(),group,0,&point);break;
  }
  return result;
@@ -294,9 +294,10 @@ bool Owner::FUN_0072eb80(Actor*actor,unsigned group) {
 }   // namespace f3m_0072eb80
 
 // @f3 0x00731b60
+// name: medium confidence, the symbol link and a separate reading agree
 #include <intrin.h>
 namespace f3m_00731b60 {
-namespace switchb60 {struct R2{bool FUN_00552a30();};struct Connection {
+namespace switchb60 {struct R2{bool TESIdleForm_GetNoAttacking();};struct Connection {
 int unk00;
 int unk04;
 int unk08;
@@ -308,7 +309,7 @@ int unk1c;
 int unk20;
 int unk24;
 int unk28;
-R2* value;R2* Get(){return this?value:0;}};struct Sub{int FUN_0054bef0();};struct Extra {
+R2* value;R2* Get(){return this?value:0;}};struct Sub{int TESAnimGroup_GetType_2();};struct Extra {
 int unk00;
 int unk04;
 int unk08;
@@ -683,6 +684,6 @@ void* unk3d4;
 void* unk3d8;
 void* unk3dc;
 // pdb: HighProcess::CanAttack | HighProcess.obj | fnv360_0822_retail, caller_sim, low
-int (__thiscall *state)(Owner*);};struct Owner {Table* table;Reference* ReferenceValue(){return table->reference(this);}int State(){return table->state(this);}bool FUN_00731b60();};bool Owner::FUN_00731b60(){Reference* p=ReferenceValue();switch(State()+1){case 3:case 6:if(p){Extra* extra=p->extra;if(extra){switch(extra->sub->FUN_0054bef0()){case 0xa7:case 0xb2:return false;}}}case 0:case 4:case 5:case 7:case 8:if(p&&p->kind!=0xff)return false;break;default:return false;}Global* g=DAT_0107a104;if(this==g->current){if(g->PlayerCharacter_IsPipboyActive())return false;}else if(p){R2* r=p->connection->Get();_ReadWriteBarrier();if(r&&r->FUN_00552a30())return false;}return true;}}
+int (__thiscall *state)(Owner*);};struct Owner {Table* table;Reference* ReferenceValue(){return table->reference(this);}int State(){return table->state(this);}bool HighProcess_CanAttack();};bool Owner::HighProcess_CanAttack(){Reference* p=ReferenceValue();switch(State()+1){case 3:case 6:if(p){Extra* extra=p->extra;if(extra){switch(extra->sub->TESAnimGroup_GetType_2()){case 0xa7:case 0xb2:return false;}}}case 0:case 4:case 5:case 7:case 8:if(p&&p->kind!=0xff)return false;break;default:return false;}Global* g=DAT_0107a104;if(this==g->current){if(g->PlayerCharacter_IsPipboyActive())return false;}else if(p){R2* r=p->connection->Get();_ReadWriteBarrier();if(r&&r->TESIdleForm_GetNoAttacking())return false;}return true;}}
 
 }   // namespace f3m_00731b60

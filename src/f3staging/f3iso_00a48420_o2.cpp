@@ -22,7 +22,7 @@ struct XmlNode_9730 {
     XmlNode_9730* asEnd() { return type == 2 ? this : 0; }
 };
 struct XmlElement_9730 : XmlNode_9730 {
-    const char* FUN_00a80eb0(const char* attribute, const char* defaultValue);
+    const char* hkXmlParser_StartElement_getAttribute(const char* attribute, const char* defaultValue);
 };
 
 static bool FUN_00a48420(const char* className)
@@ -45,23 +45,23 @@ struct XmlReader_9730 {
     unsigned int m_depth;
     int m_readObjects;
     int m_stop;
-    int FUN_00a81960(XmlNode_9730** node, void* stream);
+    int hkXmlParser_nextNode(XmlNode_9730** node, void* stream);
     int FUN_00a49670(XmlElement_9730* element, XmlNode_9730** node, void* stream);
     int FUN_00a49730(XmlNode_9730** node, void* stream);
 };
 
 int XmlReader_9730::FUN_00a49730(XmlNode_9730** node, void* stream)
 {
-    int result = FUN_00a81960(node, stream);
+    int result = hkXmlParser_nextNode(node, stream);
     if (result == 0 && m_stop == 0) {
         if (XmlElement_9730* element = (*node)->asElement()) {
-            const char* className = element->FUN_00a80eb0("class", 0);
+            const char* className = element->hkXmlParser_StartElement_getAttribute("class", 0);
             if (!(m_depth > 0) && (hkString_strCmp(element->cString(), "hkobject") || FUN_00a48420(className))) {
                 if (m_readObjects && !hkString_strCmp(element->cString(), "hkobject") && FUN_00a48420(className))
                     result = FUN_00a49670(element, node, stream);
             } else {
                 m_depth++;
-                if (!hkString_strCmp(element->cString(), "hkparam") && !hkString_strCmp("attributes", element->FUN_00a80eb0("name", 0))) {
+                if (!hkString_strCmp(element->cString(), "hkparam") && !hkString_strCmp("attributes", element->hkXmlParser_StartElement_getAttribute("name", 0))) {
                     m_depth--;
                     result = FUN_00a49670(element, node, stream);
                 }

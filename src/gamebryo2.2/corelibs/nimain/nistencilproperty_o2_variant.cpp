@@ -12,16 +12,16 @@ class NiStencilProperty
 class NiObject;
 struct EqBase
 {
-    bool FUN_00a62140(NiObject*);
-    bool FUN_00a6f070(NiObject*);
+    bool NiSequenceStreamHelper_IsEqual(NiObject*);
+    bool NiStencilProperty_IsEqual(NiObject*);
 };
 // @fnv 0x00a6f070
 // pdb: NiStencilProperty::IsEqual | NiStencilProperty.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkObject
-bool EqBase::FUN_00a6f070(NiObject* pkObject)
+bool EqBase::NiStencilProperty_IsEqual(NiObject* pkObject)
 {
     NiStencilProperty* pkStencil = (NiStencilProperty*)pkObject;
-    if (FUN_00a62140(pkObject) &&
+    if (NiSequenceStreamHelper_IsEqual(pkObject) &&
         *(unsigned short*)((char*)pkStencil + 0x18) == *(unsigned short*)((char*)this + 0x18) &&
         *(unsigned int*)((char*)pkStencil + 0x1c) == *(unsigned int*)((char*)this + 0x1c) &&
         *(unsigned int*)((char*)pkStencil + 0x20) == *(unsigned int*)((char*)this + 0x20))
@@ -36,7 +36,7 @@ void* __cdecl NiMalloc(unsigned int size);
 // @fnv 0x00a6f2d0
 // pdb: NiStencilProperty::GetViewerString | NiStencilProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix, eMode
-char* FUN_00a6f2d0(const char* name, int stencil)
+char* NiStencilProperty_GetViewerString_3(const char* name, int stencil)
 {
     unsigned int length = strlen(name) + 0x16;
     char* result = (char*)NiMalloc(length);
@@ -82,8 +82,9 @@ struct S00a6f4d0
 extern S00a6f4d0* DAT_011f4a14;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 // @fnv 0x00a6f4d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiStencilProperty::_SDMShutdown | NiStencilProperty.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: NiImageConverter::_SDMShutdown)
-void FUN_00a6f4d0()
+void NiStencilProperty__SDMShutdown()
 {
     if (DAT_011f4a14)
     {
@@ -99,7 +100,7 @@ void* __cdecl NiMalloc(unsigned int size);
 // @fnv 0x00a6f1e0
 // pdb: NiStencilProperty::GetViewerString | NiStencilProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix, eAct
-char* FUN_00a6f1e0(const char* name, int stencil)
+char* NiStencilProperty_GetViewerString_2(const char* name, int stencil)
 {
     unsigned int size = strlen(name) + 22;
     char* result = (char*)NiMalloc(size);
@@ -138,7 +139,7 @@ struct NiObject
 struct CloningProcess;
 struct NiCullingProperty
 {
-    void FUN_00a5d7a0(void*, CloningProcess&);
+    void NiProperty_CopyMembers(void*, CloningProcess&);
 };
 struct NiPropertyCtorStub
 {
@@ -168,7 +169,7 @@ void* FUN_00a6f390::MakeClone(CloningProcess& kCloning)
         {
             pkObject = 0;
         }
-        ((NiCullingProperty*)this)->FUN_00a5d7a0(pkObject, kCloning);
+        ((NiCullingProperty*)this)->NiProperty_CopyMembers(pkObject, kCloning);
         *(unsigned short*)((char*)pkObject + 0x18) = *(unsigned short*)((char*)this + 0x18);
         *(unsigned int*)((char*)pkObject + 0x1c) = *(unsigned int*)((char*)this + 0x1c);
         *(unsigned int*)((char*)pkObject + 0x20) = *(unsigned int*)((char*)this + 0x20);
@@ -185,7 +186,7 @@ void* FUN_00a6f390::MakeClone(CloningProcess& kCloning)
 // @fnv 0x00a6f0b0
 // pdb: NiStencilProperty::GetViewerString | NiStencilProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcPrefix, eFunc
-char* FUN_00a6f0b0(const char* name, int test)
+char* NiStencilProperty_GetViewerString(const char* name, int test)
 {
     unsigned int size = strlen(name) + 22;
     char* result = (char*)NiMalloc(size);
@@ -239,7 +240,7 @@ struct Writer
 };
 struct Base
 {
-    void FUN_00a5d7b0(Stream*);
+    void NiSequenceStreamHelper_SaveBinary(Stream*);
 };
 struct Property : Base
 {
@@ -247,14 +248,14 @@ struct Property : Base
     unsigned int unk04, unk08, unk0c, unk10, unk14;
     unsigned short mode;
     unsigned int flags, mask;
-    void FUN_00a6f740(Stream*);
+    void NiStencilProperty_SaveBinary(Stream*);
 };
 // @fnv 0x00a6f740
 // pdb: NiStencilProperty::SaveBinary | NiStencilProperty.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void Property::FUN_00a6f740(Stream* stream)
+void Property::NiStencilProperty_SaveBinary(Stream* stream)
 {
-    FUN_00a5d7b0(stream);
+    NiSequenceStreamHelper_SaveBinary(stream);
     unsigned int size = 2;
     Writer* __restrict w = stream->writer();
     w->bytesWritten += w->write(w, &mode, 2, &size, 1);
@@ -286,19 +287,19 @@ struct FUN_00a62a40_this
     void AppendString(StrArr*);
 };
 extern char* DAT_011f4a0c;
-char* __cdecl FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d370(const char*, bool);
-char* __cdecl FUN_00a7d510(const char*, unsigned int);
-char* __cdecl FUN_00a6f0b0(const char*, int);
-char* __cdecl FUN_00a6f1e0(const char*, int);
-char* __cdecl FUN_00a6f2d0(const char*, int);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_3(const char*, bool);
+char* __cdecl NiGetViewerString_9(const char*, unsigned int);
+char* __cdecl NiStencilProperty_GetViewerString(const char*, int);
+char* __cdecl NiStencilProperty_GetViewerString_2(const char*, int);
+char* __cdecl NiStencilProperty_GetViewerString_3(const char*, int);
 struct StencilDebugProperty : FUN_00a62a40_this
 {
     void* vtable;
     unsigned int refCount, unk08, unk0c, unk10, unk14;
     unsigned short mode;
     unsigned int reference, mask;
-    void FUN_00a6f7d0(StrArr*);
+    void NiStencilProperty_GetViewerStrings(StrArr*);
 };
 // @f3 0x00839c70
 struct S_00a5f640_Arr;
@@ -308,26 +309,26 @@ struct Property284
 };
 // pdb: NiStencilProperty::GetViewerStrings | NiStencilProperty.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pcStrings
-void StencilDebugProperty::FUN_00a6f7d0(StrArr* strings)
+void StencilDebugProperty::NiStencilProperty_GetViewerStrings(StrArr* strings)
 {
     ((Property284*)this)->AppendString((S_00a5f640_Arr*)strings);
-    strings->Append(FUN_00a7d330(DAT_011f4a0c));
+    strings->Append(NiGetViewerString_2(DAT_011f4a0c));
     bool enabled = (mode & 1) != 0;
-    strings->Append(FUN_00a7d370("Enabled", enabled));
+    strings->Append(NiGetViewerString_3("Enabled", enabled));
     unsigned int ref = reference;
-    strings->Append(FUN_00a7d510("m_uiRef", ref));
+    strings->Append(NiGetViewerString_9("m_uiRef", ref));
     unsigned int m = mask;
-    strings->Append(FUN_00a7d510("m_uiMask", m));
+    strings->Append(NiGetViewerString_9("m_uiMask", m));
     int testFunc = mode >> 12;
-    strings->Append(FUN_00a6f0b0("Test Funtion", testFunc));
+    strings->Append(NiStencilProperty_GetViewerString("Test Funtion", testFunc));
     int failAction = (mode >> 1) & 7;
-    strings->Append(FUN_00a6f1e0("Test Fail Action", failAction));
+    strings->Append(NiStencilProperty_GetViewerString_2("Test Fail Action", failAction));
     int depthFailAction = (mode >> 4) & 7;
-    strings->Append(FUN_00a6f1e0("Depth Fail Action", depthFailAction));
+    strings->Append(NiStencilProperty_GetViewerString_2("Depth Fail Action", depthFailAction));
     int passAction = (mode >> 7) & 7;
-    strings->Append(FUN_00a6f1e0("Test Pass Action", passAction));
+    strings->Append(NiStencilProperty_GetViewerString_2("Test Pass Action", passAction));
     int drawMode = (mode >> 10) & 3;
-    strings->Append(FUN_00a6f2d0("Draw Mode", drawMode));
+    strings->Append(NiStencilProperty_GetViewerString_3("Draw Mode", drawMode));
 }
 
 
@@ -526,12 +527,12 @@ struct Stencil
     unsigned short mode;
     unsigned int flags, mask;
     void FUN_00a5d7f0(Input&);
-    void FUN_00a6f500(Input& stream);
+    void NiStencilProperty_LoadBinary(Input& stream);
 };
 // @fnv 0x00a6f500
 // pdb: NiStencilProperty::LoadBinary | NiStencilProperty.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void Stencil::FUN_00a6f500(Input& stream)
+void Stencil::NiStencilProperty_LoadBinary(Input& stream)
 {
     FUN_00a5d7f0(stream);
     if (stream.version < 0x14010002)
@@ -597,7 +598,7 @@ class StencilRefObj
 
 // @fnv 0x00a6f450
 // pdb: NiStencilProperty::_SDMInit | NiStencilProperty.obj | fnv360_0822_retail, call_gap, medium
-void FUN_00a6f450()
+void NiStencilProperty__SDMInit()
 {
     StencilRefObj* obj = (StencilRefObj*)BSFadeNode::operator new(0x24);
     if (obj != 0)

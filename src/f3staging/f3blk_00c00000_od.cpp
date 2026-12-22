@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00c163f0
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" char __ImageBase;
 namespace f3m_00c163f0 {
 extern "C" unsigned long __cdecl _exception_code(void);
@@ -23,7 +24,7 @@ struct IMAGE_SECTION_HEADER_ {
 extern "C" int __cdecl FUN_00c16370(unsigned char* pImageBase);
 extern "C" IMAGE_SECTION_HEADER_* __cdecl FUN_00c163a0(unsigned char* pImageBase, unsigned long rva);
 // pdb: _IsNonwritableInCurrentImage | pesect.obj | tesv_win, call_gap, low
-extern "C" int __cdecl FUN_00c163f0(unsigned char* pTarget)
+extern "C" int __cdecl _IsNonwritableInCurrentImage(unsigned char* pTarget)
 {
     unsigned char* pImageBase;
     unsigned long rvaTarget;

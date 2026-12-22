@@ -99,7 +99,7 @@ BhkRigidBody::BhkRigidBody()
 // @fnv 0x00c8d1d0
 // pdb: bhkRigidBody::SetPosRot | bhkRigidBody.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arPos, arRot
-void bhkRigidBody::FUN_00c8d1d0(const NiPoint3& p, const NiQuaternion& q)
+void bhkRigidBody::SetPosRot(const NiPoint3& p, const NiQuaternion& q)
 {
     if (this)
     {

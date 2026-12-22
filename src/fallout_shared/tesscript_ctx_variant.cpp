@@ -6,7 +6,7 @@
 class ScriptLoader : public Script
 {
   public:
-    bool FUN_005ab9f0(TESFile* file);
+    bool Script_Load(TESFile* file);
 };
 
 // @f3 0x00519300
@@ -14,19 +14,19 @@ class ScriptLoader : public Script
 #include <string.h>
 namespace Task2037 {
 extern const char DAT_00dd4034[];
-struct Heap{void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap{void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct File {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;char filename[0x23c];unsigned chunkSize;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;char unk298;bool endian;
-int TESFile_GetTESForm();int TESFile_GetTESChunk();bool TESFile_NextChunk();void FUN_00447d60(void*,unsigned);void FUN_00448800(void*);
+int TESFile_GetTESForm();int TESFile_GetTESChunk();bool TESFile_NextChunk();void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(void*);
 unsigned GetChunkSize(){return chunkSize;}bool IsEndianConversionRequired(){return endian;}const char* GetFilename(){return filename;}
-void Read(void* p,unsigned n){FUN_00447d60(p,n);}void Read(void* p){FUN_00448800(p);}
+void Read(void* p,unsigned n){TESFile_GetChunkData_2(p,n);}void Read(void* p){TESFile_GetChunkData_3(p);}
 };
-struct Name{char* text;unsigned short len,cap;void FUN_004019c0(const char*,unsigned);};
-struct FUN_005413d0{int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;Name name;FUN_005413d0();void FUN_00541380(File*);static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
-struct Reference{Name name;void* pForm;unsigned m_uiFormID;Reference(){name.text=0;name.len=0;name.cap=0;pForm=0;m_uiFormID=0;}static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Name{char* text;unsigned short len,cap;void BSStringT_Set(const char*,unsigned);};
+struct FUN_005413d0{int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;Name name;FUN_005413d0();void FUN_00541380(File*);static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
+struct Reference{Name name;void* pForm;unsigned m_uiFormID;Reference(){name.text=0;name.len=0;name.cap=0;pForm=0;m_uiFormID=0;}static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 template<class T>struct List{
  T item;List* next;
  List(const T& value):item(value),next(0){}
- static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
+ static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
  void FUN_0061c430(T const& value){
   if(!value)return;
   List* tail=this;
@@ -115,15 +115,15 @@ virtual void v74();
 virtual void v75();
 virtual const char* GetName();
 virtual bool SetID(const char*);
-int unk004;int unk008;int unk00c;int unk010;int unk014;Header header;char* source;char* data;int unk034;int unk038;int unk03c;int unk040;List<Reference*> references;List<FUN_005413d0*> variables;void FUN_00454410(File*);
+int unk004;int unk008;int unk00c;int unk010;int unk014;Header header;char* source;char* data;int unk034;int unk038;int unk03c;int unk040;List<Reference*> references;List<FUN_005413d0*> variables;void TESForm_LoadForm_2(File*);
 };
-inline char* AllocateZeroed(unsigned count,unsigned size){unsigned bytes=count*size;char* p=(char*)DAT_01090a78.FUN_0086b930(bytes);memset(p,0,bytes);return p;}
+inline char* AllocateZeroed(unsigned count,unsigned size){unsigned bytes=count*size;char* p=(char*)DAT_01090a78.MemoryManager_Allocate(bytes);memset(p,0,bytes);return p;}
 void __cdecl FUN_00887da0(const char*,...);
 }
 // @fnv 0x005ab9f0
 // pdb: Script::Load | TESScript.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pFile
-bool ScriptLoader::FUN_005ab9f0(TESFile* originalFile)
+bool ScriptLoader::Script_Load(TESFile* originalFile)
 {
     using namespace Task2037;
     File* file=(File*)originalFile;
@@ -138,7 +138,7 @@ bool ScriptLoader::FUN_005ab9f0(TESFile* originalFile)
     Reference* referenceID;
     if (file->TESFile_GetTESForm() != 0x11)
         return false;
-    ((Owner*)this)->FUN_00454410(file);
+    ((Owner*)this)->TESForm_LoadForm_2(file);
     while (size = file->TESFile_GetTESChunk())
     {
         switch (size)
@@ -166,7 +166,7 @@ bool ScriptLoader::FUN_005ab9f0(TESFile* originalFile)
             {
                 variableName = (char*)_alloca(file->GetChunkSize());
                 file->Read(variableName, 0x200);
-                chunk->name.FUN_004019c0(variableName, 0);
+                chunk->name.BSStringT_Set(variableName, 0);
             }
             break;
         case 0x41444353:

@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x006e2c20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006e2c20 {
 namespace Mode6e2c {
 struct Data {
@@ -18,9 +19,9 @@ struct Data {
     int unk20;
     float mode;
 };
-struct Owner {int unk00;Data* data;int FUN_006e2c20();};
+struct Owner {int unk00;Data* data;int Calendar_GetSeason();};
 // pdb: Calendar::GetSeason | calendar.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: `anonymous namespace'::FindTimeSpanForHour)
-int Owner::FUN_006e2c20() {
+int Owner::Calendar_GetSeason() {
     int result=0;
     int mode=data ? (signed char)data->mode : 7;
     switch(mode) {
@@ -442,9 +443,9 @@ struct Q6Obj {
     int unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24;
     int unk28;
 };
-struct Q6Ai { bool FUN_007dde30(); void FUN_007df740(); };
+struct Q6Ai { bool ActorMover_ComputePathPassesThroughPlayersArea(); void FUN_007df740(); };
 struct Q6List { void MagicTarget_Dispel(); };
-struct Q6Mgr { void FUN_00882710(void*); };
+struct Q6Mgr { void Menu_DoKey(void*); };
 struct Q6Mgr2 { void BGSSaveLoadGame_UnloadForm(void*, int); };
 extern Q6Ref* DAT_0107a104;
 extern Q6Mgr* DAT_01079ca4;
@@ -698,8 +699,8 @@ struct Q6Self {
     Q6Ai* unk184;
     bool Actor_ChangeProcessLevel();
     void TESObjectREFR_Disable();
-    bool FUN_004eb8f0();
-    bool FUN_00722cc0();
+    bool TESObjectREFR_GetRefPersists();
+    bool Actor_CheckSummonedActor();
     void Actor_DispelPermanentMagic();
     void Actor_CastPermanentMagic(int);
 };
@@ -716,7 +717,7 @@ bool Q6Self::Actor_ChangeProcessLevel() {
     }
     if (cur) {
         Q6Proc* p = unk60->GetProc();
-        if (p && p->unk18 == 8 && unk60->GetBase() == DAT_0107a104 && !unk184->FUN_007dde30())
+        if (p && p->unk18 == 8 && unk60->GetBase() == DAT_0107a104 && !unk184->ActorMover_ComputePathPassesThroughPlayersArea())
             unk184->FUN_007df740();
     }
     switch (cur) {
@@ -725,12 +726,12 @@ bool Q6Self::Actor_ChangeProcessLevel() {
     case 2: On2(); goto common;
     case 3: On3();
     common:
-        if (FUN_004eb8f0()) return true;
-        if (FUN_00722cc0() || !unk3C) goto kill;
+        if (TESObjectREFR_GetRefPersists()) return true;
+        if (Actor_CheckSummonedActor() || !unk3C) goto kill;
         Actor_DispelPermanentMagic();
         unk8C.MagicTarget_Dispel();
         Actor_CastPermanentMagic(0);
-        DAT_01079ca4->FUN_00882710(this);
+        DAT_01079ca4->Menu_DoKey(this);
         DAT_01079858->BGSSaveLoadGame_UnloadForm(this, 0);
         goto kill;
     }

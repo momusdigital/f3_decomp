@@ -15,7 +15,7 @@ struct Cls_00d24670 {
     virtual void v30();
     virtual float getH(int x, int y);
     virtual void getFlip(bool& flip);
-    void FUN_00d24670(int x, int y, float fx, float fy, __m128* nrm, float* height, int* flag);
+    void InitHkClass_hkSimpleContactConstraintDataInfo(int x, int y, float fx, float fy, __m128* nrm, float* height, int* flag);
 };
 struct hkInfoD260 {
     int unk00;
@@ -41,7 +41,7 @@ public:
     hkInfoD260* m_info;
 };
 struct FUN_00d24b50_Obj {
-    void __thiscall FUN_00d24b50(void* object, int flags, hkBoolD260 flag2, float f, hkCollectorD260* collector);
+    void __thiscall hkpSampledHeightFieldShape_castRayInternal(void* object, int flags, hkBoolD260 flag2, float f, hkCollectorD260* collector);
 };
 class hkShapeD260 : public FUN_00d24b50_Obj {
 public:
@@ -79,7 +79,7 @@ struct Val1 {
     Val1(const Val1& o) : m_00(o.m_00) {}
 };
 struct Host {
-    void FUN_00d24b50(int a1, int a2, Val1 v, float f, Local12* pLocal);
+    void hkpSampledHeightFieldShape_castRayInternal(int a1, int a2, Val1 v, float f, Local12* pLocal);
     void hkpSampledHeightFieldShape_castRayWithCollectorImpl(int a1, int a2, const Arg3* a3);
 };
 struct __declspec(align(16)) RayData {
@@ -104,7 +104,7 @@ struct Obj {
     int unk20;
     float unk24;
 
-    void FUN_00d24b50(RayData* data, void* arg2, hkBoolD260 arg3, float arg4, void* arg5);
+    void hkpSampledHeightFieldShape_castRayInternal(RayData* data, void* arg2, hkBoolD260 arg3, float arg4, void* arg5);
     void hkpSampledHeightFieldShape_castSphere(Input* input, void* arg2, void* arg3);
 };
 extern "C" __m128 _mm_mul_ps(__m128, __m128);
@@ -738,7 +738,7 @@ static void __cdecl registerHeightFieldFunctions();
 virtual hkBoolR IntersectRayWithShape(const ShapeRayCastQuery&input,ShapeRayCastOutput&output)const;
 virtual void CastRayWithCollector(const ShapeRayCastQuery&input,const hkpCdBody&cdBody,hkpRayHitCollector&collector)const;
 public:
-void FUN_00d24b50(const ShapeRayCastQuery&input,const hkpCdBody&cdBody,hkBoolR reportPenetratingStartPosition,hkReal maxExtraPenetration,hkpRayHitCollector&collector)const;
+void hkpSampledHeightFieldShape_castRayInternal(const ShapeRayCastQuery&input,const hkpCdBody&cdBody,hkBoolR reportPenetratingStartPosition,hkReal maxExtraPenetration,hkpRayHitCollector&collector)const;
 __forceinline void _getHeightAndNormalAt(int xPos,int zPos,hkReal subX,hkReal subZ,hkVector4_&normalOut,hkReal&heightOut,int&triangleIndexOut)const;
 public:
 void GetHeightAndNormalAt(int xPos,int zPos,hkReal subX,hkReal subZ,hkVector4_&normalOut,hkReal&heightOut,int&triangleIndexOut)const;
@@ -831,7 +831,7 @@ triangleIndexOut=0;
 }
 }
 // @f3 0x009a6260
-// Proposed name (inferred, medium confidence): hkpSampledHeightFieldShape::castRayInternal
+// name: inferred, medium confidence: hkpSampledHeightFieldShape::castRayInternal
 // Diagnostic reconstruction of the heightfield ray cast at 0x009a6260 (audit variant 2: pack-native integer/vector member reads, SDK direct-member lane access in operator=, setAll3, add4, mul4(scalar); dead declarations removed; SDK term order in the height helper; twin parentheses).
 // The walk retains the control-flow jumps from the SDK debug records and the New Vegas twin.
 extern "C" double __cdecl sqrt(double);
@@ -1232,7 +1232,7 @@ __forceinline void hkpSampledHeightFieldShape::_getHeightAndNormalAt( int x, int
 	}
 }
 }
-void SampledHeightRayCastView::FUN_00d24b50(const ShapeRayCastQuery& rayInput, const hkpCdBody& cdBody, hkBoolR reportPenetratingStartPosition, hkReal maxExtraPenetration, ::hkpRayHitCollector& rayCollector) const
+void SampledHeightRayCastView::hkpSampledHeightFieldShape_castRayInternal(const ShapeRayCastQuery& rayInput, const hkpCdBody& cdBody, hkBoolR reportPenetratingStartPosition, hkReal maxExtraPenetration, ::hkpRayHitCollector& rayCollector) const
 {
 	typedef hk9a6::hkReal hkReal;
 	typedef hk9a6::hkUint32 hkUint32;

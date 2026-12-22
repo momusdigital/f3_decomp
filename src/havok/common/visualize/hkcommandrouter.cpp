@@ -11,20 +11,20 @@ struct FUN_00cb18f0_t
 {
     int unk00;
     int unk04;
-    int FUN_00cb1fb0(int value);
+    int hkMapBase_remove_3(int value);
 };
 struct FUN_00dd95b0_Outer
 {
     int unk00;
     int unk04;
     FUN_00cb18f0_t output;
-    void FUN_00dd95b0(FUN_00dd95b0_Source* source);
+    void hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* source);
 };
-// Gets a byte buffer and count from source and feeds each byte to output.FUN_00cb1fb0.
+// Gets a byte buffer and count from source and feeds each byte to output.hkMapBase_remove_3.
 // @fnv 0x00dd95b0
 // pdb: hkCommandRouter::unregisterProcess | hkCommandRouter.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: handler
-void FUN_00dd95b0_Outer::FUN_00dd95b0(FUN_00dd95b0_Source* source)
+void FUN_00dd95b0_Outer::hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* source)
 {
     int count;
     const char* bytes;
@@ -32,7 +32,7 @@ void FUN_00dd95b0_Outer::FUN_00dd95b0(FUN_00dd95b0_Source* source)
     count = 0;
     source->GetBytes(&bytes, &count);
     for (int i = 0; i < count; ++i)
-        output.FUN_00cb1fb0((unsigned char)bytes[i]);
+        output.hkMapBase_remove_3((unsigned char)bytes[i]);
 }
 
 struct InputProvider
@@ -56,7 +56,7 @@ struct MessageProcessor
 // @f3 0x00a615c0
 struct FUN_00922710_Sink
 {
-    void __thiscall FUN_00922710(int value, InputProvider* source);
+    void __thiscall hkMapBase_insert(int value, InputProvider* source);
 };
 
 // pdb: hkCommandRouter::registerProcess | hkCommandRouter.obj | fnv360_0822_retail, call_gap_sim, low, conflict (bridge: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::reserve)
@@ -70,7 +70,7 @@ void MessageProcessor::ProcessInputData(InputProvider* source)
 
     for (int index = 0; index < length; ++index)
     {
-        reinterpret_cast<FUN_00922710_Sink*>(&sink)->FUN_00922710(bytes[index], source);
+        reinterpret_cast<FUN_00922710_Sink*>(&sink)->hkMapBase_insert(bytes[index], source);
     }
 }
 
@@ -124,7 +124,7 @@ struct S_00dd9660_Router
     }
 };
 
-int __cdecl FUN_00c908c0(S_00dd9660_Heap& alloc, void* arr, int reqCapacity, int elemSize) throw();
+int __cdecl InitSetting_iMaxArrowsInQuiver(S_00dd9660_Heap& alloc, void* arr, int reqCapacity, int elemSize) throw();
 
 struct S_00dd9660_CharArray
 {
@@ -143,7 +143,7 @@ struct S_00dd9660_CharArray
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(char));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(char));
         }
     }
     __forceinline void _setSize(S_00dd9660_Heap& alloc, int n) throw()
@@ -213,20 +213,20 @@ struct S_00dd9660_IArchive
     S_00dd9660_StreamReader* m_pStreamReader;
     char m_bStreamResult;
 
-    void FUN_00dd8fe0(void* buf, int elemSize, int nelem);
-    void FUN_00ddac60(S_00dd9660_Vector4& v);
+    void hkIArchive_readArrayGeneric(void* buf, int elemSize, int nelem);
+    void hkDisplaySerializeIStream_readQuadVector4(S_00dd9660_Vector4& v);
     S_00dd9660_Bool GetStreamResult();
 
     __forceinline hkUint8 read8u()
     {
         hkUint8 c;
-        FUN_00dd8fe0(&c, 1, 1);
+        hkIArchive_readArrayGeneric(&c, 1, 1);
         return c;
     }
     __forceinline hkUint64 read64u()
     {
         hkUint64 c;
-        FUN_00dd8fe0(&c, 8, 1);
+        hkIArchive_readArrayGeneric(&c, 8, 1);
         return c;
     }
 };

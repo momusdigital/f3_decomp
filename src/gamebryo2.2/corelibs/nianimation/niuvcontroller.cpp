@@ -203,20 +203,21 @@ struct MyStream
 struct Base44
 {
     char _0[0x44];
-    void FUN_00a6d730(MyStream* kStream);
+    void NiTimeController_SaveBinary(MyStream* kStream);
 };
 struct MyCtrl : Base44
 {
     unsigned short m_usValue;
     void* m_pData;
-    void FUN_00a46070(MyStream* kStream);
+    void NiUVController_SaveBinary(MyStream* kStream);
 };
 // @fnv 0x00a46070
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUVController::SaveBinary | NiUVController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kStream
-void MyCtrl::FUN_00a46070(MyStream* kStream)
+void MyCtrl::NiUVController_SaveBinary(MyStream* kStream)
 {
-    Base44::FUN_00a6d730(kStream);
+    Base44::NiTimeController_SaveBinary(kStream);
     kStream->m_pBackingStream->Write(&m_usValue, 2);
     kStream->SaveObject(m_pData);
 }
@@ -228,7 +229,7 @@ struct StrArr
 };
 struct BaseCall
 {
-    void FUN_00a6d830(StrArr*);
+    void NiObject_GetViewerStrings(StrArr*);
 };
 char* _FUN_00a7d330(const char*);
 struct NiUVController
@@ -238,7 +239,7 @@ struct NiUVController
 // @fnv 0x00a46150
 void NiUVController::FUN_00a46150(StrArr* pStrArr)
 {
-    ((BaseCall*)this)->FUN_00a6d830(pStrArr);
+    ((BaseCall*)this)->NiObject_GetViewerStrings(pStrArr);
     char* s = _FUN_00a7d330((const char*)g_011f3f18);
     unsigned int a = *(unsigned short*)((char*)pStrArr + 0xA);
     unsigned int b = *(unsigned short*)((char*)pStrArr + 8);
@@ -283,18 +284,19 @@ struct NiUVData
 struct BasePad
 {
     char _pad[0x48];
-    bool __thiscall FUN_00a6d0f0(NiStream&);
+    bool __thiscall NiTimeController_RegisterStreamables(NiStream&);
 };
 struct NiUVController : BasePad
 {
     NiUVData* m_pData;
-    bool __thiscall FUN_00a45970(NiStream&);
+    bool __thiscall RegisterStreamables(NiStream&);
 };
 // @fnv 0x00a45970
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUVController::RegisterStreamables | NiUVController.obj | tesv_win, objrun_prop, low
-bool __thiscall NiUVController::FUN_00a45970(NiStream& kStream)
+bool __thiscall NiUVController::RegisterStreamables(NiStream& kStream)
 {
-    if (!FUN_00a6d0f0(kStream))
+    if (!NiTimeController_RegisterStreamables(kStream))
         return false;
     NiUVData* pkUVData = m_pData;
     if (pkUVData)
@@ -319,13 +321,14 @@ struct NiUVController
     NiTimeController m_TimeController;
     char _pad[0x4B];
     bool m_bUpdateEnabled;
-    void FUN_00a45cf0(NiUpdateData& UpdateData);
+    void Update(NiUpdateData& UpdateData);
 };
 
 // @fnv 0x00a45cf0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUVController::Update | NiUVController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData
-void NiUVController::FUN_00a45cf0(NiUpdateData& UpdateData)
+void NiUVController::Update(NiUpdateData& UpdateData)
 {
     if (!m_TimeController.AdvanceController(UpdateData.fTime))
         m_bUpdateEnabled = 1;
@@ -478,7 +481,7 @@ struct HolderF
     int unk17;
     RefObjF* m48;
     void __thiscall ResetRefObject();
-    void __thiscall FUN_00a6d450();
+    void __thiscall NiTimeController_SetTarget();
 };
 
 // @fnv 0x00a45b40
@@ -490,7 +493,7 @@ void HolderF::ResetRefObject()
     p->m3c = 0.0f;
     p->m40 = 1.0f;
     p->m44 = 1.0f;
-    FUN_00a6d450();
+    NiTimeController_SetTarget();
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -562,7 +565,7 @@ FUN_00a45b60::~FUN_00a45b60() throw()
     owner.Reset();
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size) throw();
+void* __cdecl NiMemObject_OperatorNew(unsigned int size) throw();
 extern int DAT_01098064;
 
 struct SpawnedObject
@@ -593,7 +596,7 @@ struct SpawnedObject
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 
     SpawnedObject() throw()
@@ -613,7 +616,7 @@ struct SpawnedObject
 // Allocates and default-constructs a SpawnedObject, then returns the new instance.
 // @fnv 0x00a45f50
 // pdb: NiUVController::CreateObject | NiUVController.obj | fnv360_0822_retail, objrun, medium
-SpawnedObject* __cdecl FUN_00a45f50() throw()
+SpawnedObject* __cdecl NiUVController_CreateObject() throw()
 {
     SpawnedObject* p = new SpawnedObject();
     return p;
@@ -642,7 +645,7 @@ struct MyStreamWriter : MyStream
 };
 struct MyUVController : MyCtrl
 {
-    void FUN_00a6d5e0(MyStreamWriter* stream);
+    void NiTimeController_LoadBinary(MyStreamWriter* stream);
     void WriteToStream(MyStreamWriter* stream);
 };
 
@@ -651,7 +654,7 @@ struct MyUVController : MyCtrl
 // pdb params: kStream
 void MyUVController::WriteToStream(MyStreamWriter* stream)
 {
-    FUN_00a6d5e0(stream);
+    NiTimeController_LoadBinary(stream);
     stream->Output()->Write(&m_usValue, sizeof(m_usValue));
     stream->NiStream_ReadLinkID();
 }
@@ -737,13 +740,14 @@ class A59A0Node : public A59A0Base
     unsigned short unk46;
     A59A0Pointer<A59A0Object> m_spChild;
 
-    bool FUN_00a459a0(A59A0Base* pkObject);
+    bool NiUVController_IsEqual(A59A0Base* pkObject);
 };
 
 // @fnv 0x00a459a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUVController::IsEqual | NiUVController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkObject
-bool A59A0Node::FUN_00a459a0(A59A0Base* pkObject)
+bool A59A0Node::NiUVController_IsEqual(A59A0Base* pkObject)
 {
     A59A0Node* pkOther = (A59A0Node*)pkObject;
     if (!A59A0Base::IsEqual(pkOther))
@@ -764,7 +768,7 @@ bool A59A0Node::FUN_00a459a0(A59A0Base* pkObject)
 struct CloneableObj
 {
     void* m_pVTable;
-    void __thiscall FUN_00a6cfe0(void* pObject);
+    void __thiscall NiTimeController_CopyMembers(void* pObject);
 };
 
 struct Base106
@@ -788,7 +792,7 @@ struct MyUVData : Base106
     virtual ~MyUVData();
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     MyUVData() throw()
     {
@@ -824,13 +828,13 @@ struct MyNiUVController
     unsigned short unk46;
     RefObj_00a45fa0* m48;
 
-    void __thiscall FUN_00a6cfe0(void* pObject, unsigned int flags);
+    void __thiscall NiTimeController_CopyMembers(void* pObject, unsigned int flags);
     unsigned int* __thiscall CloneUVData(unsigned int flags);
 };
 
 void __fastcall FUN_00a6d220(void* pObject);
 
-// Allocates a MyUVData, initialises it via FUN_00a6cfe0, copies m34/m38/m3C/m40/m44 and the m48 reference, and returns it.
+// Allocates a MyUVData, initialises it via NiTimeController_CopyMembers, copies m34/m38/m3C/m40/m44 and the m48 reference, and returns it.
 // @fnv 0x00a460c0
 // pdb: NiUVController::CreateClone | NiUVController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kCloning
@@ -838,7 +842,7 @@ unsigned int* __thiscall MyNiUVController::CloneUVData(unsigned int flags)
 {
     MyUVData* pUVData = new MyUVData;
 
-    FUN_00a6cfe0(pUVData, flags);
+    NiTimeController_CopyMembers(pUVData, flags);
 
     pUVData->m34 = m34;
     pUVData->m3C = m3C;
@@ -996,7 +1000,7 @@ struct UVGeomData
     unsigned short unk0a;
     unsigned short m_usTrianglePoints;
     UVPoint* __thiscall FUN_00a66960(unsigned short usSet);
-    void __thiscall FUN_00a67090(unsigned short usFlags);
+    void __thiscall NiGeometryData_MarkAsChanged(unsigned short usFlags);
     unsigned short GetTextureSets()
     {
         return m_usTrianglePoints & 1;
@@ -1171,6 +1175,6 @@ void UVController::UpdateUVTransform()
     pkUV->m_fTilingU = fAnimTilingU;
     pkUV->m_fTilingV = fAnimTilingV;
 
-    pkData->FUN_00a67090(8);
+    pkData->NiGeometryData_MarkAsChanged(8);
     m_bChanged = false;
 }

@@ -24,7 +24,6 @@ struct FUN_004060b0_Holder
     void FUN_004060b0();
 };
 
-// pdb: BSSimpleList<char const *>::IsEmpty | MagicItem.obj | fnv360_0721_beta, objrun, medium
 void FUN_004060b0_Holder::FUN_004060b0()
 {
     if (object)
@@ -57,12 +56,13 @@ ExtraEnableStateParent::ExtraEnableStateParent() : BSExtraData(0x37), parent(0),
 }   // namespace f3m_0041dd00
 
 // @f3 0x00412380
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00412380 {
 
 struct AeHeap
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern AeHeap DAT_01090a78;
 
@@ -87,8 +87,8 @@ public:
     virtual ~BSExtraData();
     virtual bool IsNotEqual(const BSExtraData* pkCompare) const;
 
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
     unsigned char cEtype;
     BSExtraData* pNext;
@@ -108,14 +108,14 @@ class ExtraDataList
 public:
     BSExtraData* BaseExtraList_GetExtraData(unsigned char type);
     void BaseExtraList_AddExtra(BSExtraData* pkExtra);
-    void FUN_0040a3f0(unsigned char type);
+    void BaseExtraList_RemoveExtra_2(unsigned char type);
 
-    void FUN_00412380(BSOcclusionPlane* pkPlane);
+    void ExtraDataList_SetOcclusionPlane(BSOcclusionPlane* pkPlane);
 };
 
 // pdb: ExtraDataList::SetOcclusionPlane | ExtraDataList.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apPlane
-void ExtraDataList::FUN_00412380(BSOcclusionPlane* pkPlane)
+void ExtraDataList::ExtraDataList_SetOcclusionPlane(BSOcclusionPlane* pkPlane)
 {
     if (pkPlane)
     {
@@ -133,12 +133,13 @@ void ExtraDataList::FUN_00412380(BSOcclusionPlane* pkPlane)
     }
     else
     {
-        FUN_0040a3f0(0x71);
+        BaseExtraList_RemoveExtra_2(0x71);
     }
 }
 }   // namespace f3m_00412380
 
 // @f3 0x00411080
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00411080 {
 
 
@@ -246,11 +247,11 @@ public:
         g_extraListLock411080.Unlock();
         return extra;
     }
-    void FUN_00411080(TESRegionList* list);
+    void ExtraDataList_SetRegionList(TESRegionList* list);
 };
 // pdb: ExtraDataList::SetRegionList | ExtraDataList.obj | fnv360_0822_retail, call_seq, low
 // pdb params: apList
-void ExtraDataList::FUN_00411080(TESRegionList* list)
+void ExtraDataList::ExtraDataList_SetRegionList(TESRegionList* list)
 {
     ExtraRegionList* extra = (ExtraRegionList*)GetByType(4);
     if (!list)
@@ -271,6 +272,7 @@ void ExtraDataList::FUN_00411080(TESRegionList* list)
 }   // namespace f3m_00411080
 
 // @f3 0x0040b330
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0040b330 {
 
 
@@ -372,11 +374,11 @@ public:
         g_extraListLock40b330.Unlock();
         return extra;
     }
-    void FUN_0040b330(float value);
+    void ExtraDataList_SetCharge(float value);
 };
 // pdb: ExtraDataList::SetCharge | ExtraDataList.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afCharge
-void ExtraDataList::FUN_0040b330(float value)
+void ExtraDataList::ExtraDataList_SetCharge(float value)
 {
     ExtraCharge* extra = (ExtraCharge*)GetByType(0x28);
     if (extra)

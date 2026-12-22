@@ -63,7 +63,7 @@ NiQuaternion __cdecl TimedRotationKey::InterpolatePosition(float fTime, TimedRot
 // @fnv 0x00a92660
 // pdb: NiColorA::operator== | BGSPrimitive.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: c
-int __fastcall FUN_00a92660(const float* pThis, int, const float* q)
+int __fastcall NiColorA_OperatorEquals(const float* pThis, int, const float* q)
 {
     return pThis[0] == q[0] && pThis[1] == q[1] && pThis[2] == q[2] && pThis[3] == q[3];
 }
@@ -74,7 +74,7 @@ extern void* _DAT_011f3740;
 
 // @fnv 0x00a3ca40
 // pdb: BSMultiBoundOBB::GetRTTI | BGSPrimitive.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00a3ca40()
+void* __cdecl BSMultiBoundOBB_GetRTTI()
 {
     return &_DAT_011f3740;
 }

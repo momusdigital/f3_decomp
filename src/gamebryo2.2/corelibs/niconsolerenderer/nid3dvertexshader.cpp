@@ -20,11 +20,12 @@ struct FUN_00e89ac0_Class
     int unk2c;
     int unk30;
     int unk34;
-    void FUN_00e89ac0();
+    void NiD3DPixelShader_DestroyRendererData();
 };
 // @fnv 0x00e89ac0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DPixelShader::DestroyRendererData | NiD3DPixelShader.obj | fnv360_0721_beta, objopen_prop, low, conflict (bridge: NiD3DVertexShader::DestroyRendererData)
-void FUN_00e89ac0_Class::FUN_00e89ac0()
+void FUN_00e89ac0_Class::NiD3DPixelShader_DestroyRendererData()
 {
     if (unk34 != 0)
     {

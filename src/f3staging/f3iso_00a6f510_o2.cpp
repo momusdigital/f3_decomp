@@ -6,7 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00a6f510
-// Proposed name (inferred, medium confidence): finishLoadedObjecthkpBridgeConstraintAtom
+// name: inferred, medium confidence: finishLoadedObjecthkpBridgeConstraintAtom
 #include <new>
 namespace f3m_00a6f510 {
 
@@ -41,7 +41,7 @@ struct hkpBridgeConstraintAtom : hkpConstraintAtom
     }
 };
 
-void __cdecl FUN_00a6f510(void* storage)
+void __cdecl finishLoadedObjecthkpBridgeConstraintAtom(void* storage)
 {
     hkFinishLoadedObjectFlag flag;
     flag.m_finishing = 1;

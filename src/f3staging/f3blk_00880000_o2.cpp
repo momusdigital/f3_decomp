@@ -4,7 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0089ae90
-struct Heap8 { void* FUN_0086b930(unsigned int); };
+struct Heap8 { void* MemoryManager_Allocate(unsigned int); };
 extern Heap8 DAT_01090a78;
 extern unsigned char DAT_01400000;
 struct Buffer8 {
@@ -12,24 +12,24 @@ struct Buffer8 {
     void* unk04;
     unsigned int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
     unsigned int unk3c;
-    Buffer8* FUN_00899f20();
+    Buffer8* NiGeometryBufferData_Constructor();
 };
 struct Destination8 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14;
     unsigned short index18, unk1a;
     Buffer8* buffer1c;
 };
-struct Owner8 { void FUN_0089e520(Buffer8*); void FUN_0089ae90(Destination8*); };
+struct Owner8 { void NiGeometryGroup_AddObject(Buffer8*); void NiDynamicGeometryGroup_AddObject_2(Destination8*); };
 // pdb: NiDynamicGeometryGroup::AddObject | NiDynamicGeometryGroup.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkScreenTexture
-void Owner8::FUN_0089ae90(Destination8* destination) {
+void Owner8::NiDynamicGeometryGroup_AddObject_2(Destination8* destination) {
     if (!destination->buffer1c) {
-        Buffer8* ptr = (Buffer8*)DAT_01090a78.FUN_0086b930(0x54);
-        Buffer8* buffer = ptr ? ptr->FUN_00899f20() : 0;
+        Buffer8* ptr = (Buffer8*)DAT_01090a78.MemoryManager_Allocate(0x54);
+        Buffer8* buffer = ptr ? ptr->NiGeometryBufferData_Constructor() : 0;
         buffer->unk3c = 4;
         destination->buffer1c = buffer;
         buffer->unk04 = &DAT_01400000;
-        FUN_0089e520(buffer);
+        NiGeometryGroup_AddObject(buffer);
         destination->index18 = 0xffff;
     }
 }
@@ -585,7 +585,7 @@ struct Render24 {
 };
 extern Render24* DAT_0108f048;
 extern unsigned char DAT_0108f20c;
-Object24* __cdecl FUN_00424d50(const void*,Object24*);
+Object24* __cdecl BSFaceGenMorphData_DynamicCast(const void*,Object24*);
 Data24* __cdecl FUN_0087bfe0(Object24*,void*);
 struct Owner24 { unsigned int unk00,unk04,unk08; void* stream; bool FUN_0088ba60(Object24*,void*,void*); };
 // pdb: NiXenonTextureManager::PrecacheTexture | NiXenonTextureManager.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiDX9Renderer::PrecacheTexture)
@@ -597,7 +597,7 @@ bool Owner24::FUN_0088ba60(Object24* object, void* unused1, void* unused2) {
     DAT_00d9b09c(lock);
     Data24* data=object->data;
     if(!data) {
-        Object24* found=FUN_00424d50(&DAT_0108f20c,object);
+        Object24* found=BSFaceGenMorphData_DynamicCast(&DAT_0108f20c,object);
         if(found) data=FUN_0087bfe0(found,stream);
         else { DAT_00d9b0a0(lock); return false; }
     }
@@ -689,7 +689,7 @@ template <class T> struct DynamicMapData
                 return table[i];
         return 0;
     }
-    void FUN_0089a5d0(void*& pos, const char*& key, T*& value)
+    void NiTMapBase_GetNext_7(void*& pos, const char*& key, T*& value)
     {
         MapEntryData<T>* item = (MapEntryData<T>*)pos;
         key = item->key;
@@ -742,14 +742,14 @@ struct DynamicGroupData
     DynamicArrayData<DynamicSetData> streamSets;
     DynamicArrayData<DynamicChipData> streamChips;
     unsigned int nextIndex;
-    void FUN_0089e500();
-    void FUN_0089aae0();
+    void NiGeometryGroup_Destructor();
+    void NiDynamicGeometryGroup_Destructor();
 };
 
-// Iterates the set and chip maps and stream arrays, destroys entries, updates vtables, clears a matching global pointer, and calls FUN_0089e500.
+// Iterates the set and chip maps and stream arrays, destroys entries, updates vtables, clears a matching global pointer, and calls NiGeometryGroup_Destructor.
 // @fnv 0x00e95880
 // pdb: NiDynamicGeometryGroup::~NiDynamicGeometryGroup | NiDynamicGeometryGroup.obj | fnv360_0822_retail, caller_sim, high
-void DynamicGroupData::FUN_0089aae0()
+void DynamicGroupData::NiDynamicGeometryGroup_Destructor()
 {
     vtable = &DAT_00e2bf00;
     DynamicSetData* set;
@@ -758,7 +758,7 @@ void DynamicGroupData::FUN_0089aae0()
     while (setPos)
     {
         const char* key;
-        sets.FUN_0089a5d0(setPos, key, set);
+        sets.NiTMapBase_GetNext_7(setPos, key, set);
         sets.FUN_00899cf0(key);
         if (set)
         {
@@ -770,7 +770,7 @@ void DynamicGroupData::FUN_0089aae0()
     while (chipPos)
     {
         const char* key;
-        chips.FUN_0089a5d0(chipPos, key, chip);
+        chips.NiTMapBase_GetNext_7(chipPos, key, chip);
         chips.FUN_00899cf0(key);
         chip->buffer = 0;
         delete chip;
@@ -795,10 +795,11 @@ void DynamicGroupData::FUN_0089aae0()
     FUN_0089e890(streamSets.data);
     chips.Destroy(&DAT_00e2bed8, &DAT_00e2beb8);
     sets.Destroy(&DAT_00e2be98, &DAT_00e2be78);
-    FUN_0089e500();
+    NiGeometryGroup_Destructor();
 }
 
 // @f3 0x00880240
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00880240 {
 namespace fo3_00880240 {
 void* __cdecl FUN_00c00610(void*,int,unsigned int);
@@ -822,7 +823,7 @@ struct FUN_00880240_Info {
 // @fnv 0x00e77eb0
 // pdb: NiD3DShaderDeclaration::Pack_UnsignedShortToUnsignedByte | NiXenonShaderDeclaration.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kParams
-unsigned int FUN_00880240(FUN_00880240_Info* pkInfo)
+unsigned int NiD3DShaderDeclaration_Pack_UnsignedShortToUnsignedByte(FUN_00880240_Info* pkInfo)
 {
     unsigned int uiSize = 0;
     unsigned short* psSrc = pkInfo->psSrc;
@@ -899,11 +900,11 @@ void O886790::FUN_00886790(unsigned char v) { value = v; }
 
 // @f3 0x0088ee40
 namespace f3m_0088ee40 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct O {
     ~O();
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 extern O* DAT_01091a18;
 }
@@ -983,15 +984,15 @@ void __cdecl FUN_00899740(P899740* p) { p->f14 = 8; p->f18 = 1; if (p->f8 & 0x80
 // @f3 0x0089feb0
 namespace f3m_0089feb0 {
 namespace f3m_0089feb0 { extern int (__stdcall* DAT_00d9b1b8)(void* h); }
-struct O89feb0 { char pad[0x1c]; int f1c; char pad2[4]; void* h; int FUN_0089feb0(); };
+struct O89feb0 { char pad[0x1c]; int f1c; char pad2[4]; void* h; int NiThread_SystemSuspend(); };
 // pdb: NiThread::SystemSuspend | NiThread_Xenon.obj | fnv360_0822_retail, call_seq, medium
-int O89feb0::FUN_0089feb0() { if (!h) return -1; int r = f3m_0089feb0::DAT_00d9b1b8(h); if (r != -1) f1c = 1; return r; }
+int O89feb0::NiThread_SystemSuspend() { if (!h) return -1; int r = f3m_0089feb0::DAT_00d9b1b8(h); if (r != -1) f1c = 1; return r; }
 }   // namespace f3m_0089feb0
 
 // @f3 0x00888e70
 // Proposed name (inferred, low confidence): NiD3DPass::ShutdownPool
 namespace f3m_00888e70 {
-namespace f3m_00888e70 { struct Heap { void FUN_0086ba60(void* p); }; extern Heap DAT_01090a78; struct O { ~O(); static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } }; extern O* DAT_01091928; }
+namespace f3m_00888e70 { struct Heap { void MemoryManager_Deallocate(void* p); }; extern Heap DAT_01090a78; struct O { ~O(); static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } }; extern O* DAT_01091928; }
 void __cdecl FUN_00888e70() { delete f3m_00888e70::DAT_01091928; f3m_00888e70::DAT_01091928 = 0; }
 }   // namespace f3m_00888e70
 
@@ -1006,23 +1007,23 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void FUN_00555790(unsigned int);
-    void FUN_005b3880(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) FUN_00555790(index+growBy);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
 void* FUN_00847b50(const char*);
 struct Object {
-    void FUN_00862990(NameArray*);
+    void NiPersistentSrcTextureRendererData_GetViewerStrings(NameArray*);
     void FUN_0088cf60(NameArray*);
 };
 // pdb: NiXenonPersistentSrcTextureRendererData::GetViewerStrings | NiXenonPersistentSrcTextureRendererData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
 void Object::FUN_0088cf60(NameArray* names) {
-    FUN_00862990(names);
+    NiPersistentSrcTextureRendererData_GetViewerStrings(names);
     void* value=FUN_00847b50(DAT_0109195c);
     names->Append(value);
 }
@@ -1031,17 +1032,18 @@ void Object::FUN_0088cf60(NameArray* names) {
 }   // namespace f3m_0088cf60
 
 // @f3 0x008969d0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 namespace f3m_008969d0 {
 namespace task0752 {
 void __cdecl FUN_0089e890(void*);
 void* __cdecl FUN_0089e810(unsigned int);
 int __cdecl FUN_00c007fc(char*, unsigned int, const char*);
-struct FUN_008969d0_shell { void* m_vtbl; unsigned int value04; unsigned int type08; unsigned int unk0c; char* m_pcName; void FUN_008969d0(const char*); };
+struct FUN_008969d0_shell { void* m_vtbl; unsigned int value04; unsigned int type08; unsigned int unk0c; char* m_pcName; void NiD3DShaderProgram_SetShaderProgramName(const char*); };
 // @fnv 0x00be0920
 // pdb: NiD3DShaderProgram::SetShaderProgramName | NiD3DShaderProgramCreatorHLSL.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pszName
-void FUN_008969d0_shell::FUN_008969d0(const char* pszName)
+void FUN_008969d0_shell::NiD3DShaderProgram_SetShaderProgramName(const char* pszName)
 {
     if (!pszName || strcmp(pszName, "") == 0)
     {
@@ -1072,6 +1074,7 @@ void FUN_008969d0_shell::FUN_008969d0(const char* pszName)
 }   // namespace f3m_008969d0
 
 // @f3 0x0089b8d0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00e2c070;
 extern int DAT_00e2c050;
 extern int DAT_00e2c030;
@@ -1094,13 +1097,13 @@ struct FUN_00a2e460_cls
     FUN_00a2e460_node** m_ppkHashTable;
     unsigned int unk0c;
     unsigned char m_bOwnsNodes;
-    void FUN_0089b8d0();
+    void NiTStringTemplateMap_Destructor_10();
 };
 
 // Frees each stored value in the hash table when nodes are owned, then releases the table and resets the vtable pointers.
 // @fnv 0x00a2e460
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,NiPointer<NiShaderLibrary> >,NiPointer<NiShaderLibrary> >::~NiTStringTemplateMap<NiTPointerMap<char const *,NiPointer<NiShaderLibrary> >,NiPointer<NiShaderLibrary> > | NiD3DShaderFactory.obj | fnv360_0721_beta, objrun_open, low
-void FUN_00a2e460_cls::FUN_0089b8d0()
+void FUN_00a2e460_cls::NiTStringTemplateMap_Destructor_10()
 {
     m_ppVirtualMethodTable = &DAT_00e2c070;
     if (m_bOwnsNodes != 0)
@@ -1179,9 +1182,9 @@ unsigned int unk24;
 unsigned int unk28;
 unsigned int unk2c;
 unsigned int unk30;
-~Value301(){FUN_00899a00();}void FUN_00899a00();static void operator delete(void*p,unsigned int size){FUN_0089ec10(p,size);}};struct Node301{unsigned int unk00;};struct Map301{void*vtable;unsigned int size;Node301**buckets;__forceinline Node301* First(){for(unsigned int i=0;i<size;++i)if(buckets[i])return buckets[i];return 0;}void FUN_0089a5d0(Node301*&,unsigned int&,Value301* volatile&);void FUN_00899cf0(unsigned int);};struct Owner301{unsigned int unk00,unk04,unk08;Map301 map;void NiStaticGeometryGroup_Purge();};
+~Value301(){NiVBSet_Destructor();}void NiVBSet_Destructor();static void operator delete(void*p,unsigned int size){FUN_0089ec10(p,size);}};struct Node301{unsigned int unk00;};struct Map301{void*vtable;unsigned int size;Node301**buckets;__forceinline Node301* First(){for(unsigned int i=0;i<size;++i)if(buckets[i])return buckets[i];return 0;}void NiTMapBase_GetNext_7(Node301*&,unsigned int&,Value301* volatile&);void FUN_00899cf0(unsigned int);};struct Owner301{unsigned int unk00,unk04,unk08;Map301 map;void NiStaticGeometryGroup_Purge();};
 // pdb: NiStaticGeometryGroup::Purge | NiStaticGeometryGroup.obj | fnv360_0822_retail, call_gap + skyrim(objrun_prop), high
-void Owner301::NiStaticGeometryGroup_Purge(){Node301*position=map.First();while(position){unsigned int key;Value301* volatile value;map.FUN_0089a5d0(position,key,value);map.FUN_00899cf0(key);Value301*current=value;if(current){current->FUN_00899a00();FUN_0089ec10(current,sizeof(Value301));}}}
+void Owner301::NiStaticGeometryGroup_Purge(){Node301*position=map.First();while(position){unsigned int key;Value301* volatile value;map.NiTMapBase_GetNext_7(position,key,value);map.FUN_00899cf0(key);Value301*current=value;if(current){current->NiVBSet_Destructor();FUN_0089ec10(current,sizeof(Value301));}}}
 }
 }   // namespace f3m_00899e20
 
@@ -1191,7 +1194,7 @@ namespace task0931 {
 struct FUN_00c22440
 {
     FUN_00c22440();
-    void* __thiscall FUN_00c22460(unsigned int a);
+    void* __thiscall NiMaterialDescriptor_OperatorAssign(unsigned int a);
 };
 
 struct SubObj_e8db90
@@ -1251,7 +1254,7 @@ struct FUN_00886df0 : FUN_0088bb70, FieldsMid_e8db90
 // pdb params: pkDesc
 FUN_00886df0::FUN_00886df0(unsigned int a)
 {
-    m_3c.m_inner.FUN_00c22460(a);
+    m_3c.m_inner.NiMaterialDescriptor_OperatorAssign(a);
 }
 
 
@@ -1259,7 +1262,7 @@ FUN_00886df0::FUN_00886df0(unsigned int a)
 }   // namespace f3m_00886df0
 
 // @f3 0x008866f0
-// Proposed name (inferred, medium confidence): NiD3DPass::SetVertexShader
+// name: inferred, medium confidence: NiD3DPass::SetVertexShader
 namespace f3m_008866f0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -1288,8 +1291,8 @@ int unk4c;
 int unk50;
 int unk54;
 int unk58;
-Ref* ref;void FUN_008866f0(Ref*);};
-void Object::FUN_008866f0(Ref* value){Ref* old=ref;if(old!=value){if(old && !InterlockedDecrement(&old->refs))old->Delete();ref=value;if(value)InterlockedIncrement(&value->refs);}}
+Ref* ref;void NiD3DPass_SetVertexShader(Ref*);};
+void Object::NiD3DPass_SetVertexShader(Ref* value){Ref* old=ref;if(old!=value){if(old && !InterlockedDecrement(&old->refs))old->Delete();ref=value;if(value)InterlockedIncrement(&value->refs);}}
 }
 }   // namespace f3m_008866f0
 
@@ -1379,7 +1382,7 @@ bool __stdcall FUN_0089ba60(Obj89ba60* object) {
 }
 
 // @f3 0x0088b900
-// Proposed name (inferred, low confidence): NiDX9TextureManager::PrepareTextureForRendering
+// name: inferred, medium confidence (two separate readings agree): NiDX9TextureManager::PrepareTextureForRendering
 namespace f3m_0088b900 {
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -1408,7 +1411,7 @@ public:
 extern Renderer* DAT_0108f048;
 extern int DAT_0108f20c;
 
-void* __cdecl FUN_00424d50(void*, void*);
+void* __cdecl BSFaceGenMorphData_DynamicCast(void*, void*);
 void* __cdecl FUN_0087bfe0(void*, void*);
 
 class TexData;
@@ -1456,7 +1459,7 @@ public:
     int unk04;
     int unk08;
     void* m_pOwnerShader;             // 0x0c
-    void* FUN_0088b900(Texture* pkTexture, bool* pbChanged, bool* pbMipmap, bool* pbNonPow2);
+    void* NiDX9TextureManager_PrepareTextureForRendering(Texture* pkTexture, bool* pbChanged, bool* pbMipmap, bool* pbNonPow2);
 };
 
 inline bool IsPowerOfTwo(unsigned int x)
@@ -1466,7 +1469,7 @@ inline bool IsPowerOfTwo(unsigned int x)
     return (x & (x - 1)) == 0;
 }
 
-void* FUN_0088b900_shell::FUN_0088b900(Texture* pkTexture, bool* pbChanged, bool* pbMipmap, bool* pbNonPow2)
+void* FUN_0088b900_shell::NiDX9TextureManager_PrepareTextureForRendering(Texture* pkTexture, bool* pbChanged, bool* pbMipmap, bool* pbNonPow2)
 {
     *pbChanged = false;
     *pbMipmap = false;
@@ -1479,7 +1482,7 @@ void* FUN_0088b900_shell::FUN_0088b900(Texture* pkTexture, bool* pbChanged, bool
     TexData* pkData = pkTexture->m_pTextureRendererData;
     if (!pkData)
     {
-        void* pkSrc = FUN_00424d50(&DAT_0108f20c, pkTexture);
+        void* pkSrc = BSFaceGenMorphData_DynamicCast(&DAT_0108f20c, pkTexture);
         if (pkSrc)
         {
             pkData = (TexData*)FUN_0087bfe0(pkSrc, m_pOwnerShader);
@@ -1528,7 +1531,7 @@ template<class T> struct NiTArray {
     virtual ~NiTArray() throw();
     T* data;unsigned short capacity,count,liveCount,growBy;
     __forceinline NiTArray() throw() : capacity(0),count(0),liveCount(0),growBy(1) { data=0; }
-    void FUN_008a8a50() throw();
+    void NiTArray_RemoveAll() throw();
 };
 template<class T> struct NiTObjectArray : NiTArray<T> { __forceinline NiTObjectArray() throw() {} };
 struct NiShaderConstantMap {
@@ -1545,7 +1548,7 @@ struct NiD3DShaderConstantMap : NiShaderConstantMap {
 };
 // pdb: NiD3DShaderConstantMap::NiD3DShaderConstantMap | NiXenonFragmentShader.obj | fnv360_0822_retail, call_gap, low
 // pdb params: pkRenderer, eType
-NiD3DShaderConstantMap::NiD3DShaderConstantMap(unsigned int device,unsigned int type) throw() : NiShaderConstantMap(type),modified(true),unk30(0),unk34(0),unk38(0),unk3c(0),unk40(0) { FUN_00890b70(device);first.FUN_008a8a50(); }
+NiD3DShaderConstantMap::NiD3DShaderConstantMap(unsigned int device,unsigned int type) throw() : NiShaderConstantMap(type),modified(true),unk30(0),unk34(0),unk38(0),unk3c(0),unk40(0) { FUN_00890b70(device);first.NiTArray_RemoveAll(); }
 }
 }   // namespace f3m_00886f30
 
@@ -1577,7 +1580,7 @@ public:
         }
         return 0;
     }
-    void FUN_0089a5d0(void** pos, unsigned int* key, Value881** value) throw();
+    void NiTMapBase_GetNext_7(void** pos, unsigned int* key, Value881** value) throw();
 };
 
 class Map881 : public MapBase881 {
@@ -1599,7 +1602,7 @@ Owner881::~Owner881()
     while (pos) {
         unsigned int key;
         Value881* value;
-        m_map.FUN_0089a5d0(&pos, &key, &value);
+        m_map.NiTMapBase_GetNext_7(&pos, &key, &value);
         FUN_0089ec10(value, 0x48);
     }
 }
@@ -1627,7 +1630,7 @@ FUN_00888b40::FUN_00888b40():table(&DAT_00e2a648),a(0),b(0),c(0),array(DAT_00f76
 #include <string.h>
 namespace f3m_0089f040 {
 namespace Write439 {
-unsigned FUN_00c06cf8(const void*,unsigned,unsigned,void*);
+unsigned crt_fwrite(const void*,unsigned,unsigned,void*);
 struct Buffer {
  int unk00,unk04,unk08,unk0c;
  unsigned capacity,unk14,position,unk1c;
@@ -1635,7 +1638,7 @@ struct Buffer {
  void* file;
  int unk28;
  bool writable;
- bool FUN_0089edd0();
+ bool NiFile_Flush();
  unsigned NiFile_FileWrite(const char*,unsigned);
 };
 // pdb: NiFile::FileWrite | NiFile_Xenon.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(objrun), high
@@ -1651,8 +1654,8 @@ unsigned Buffer::NiFile_FileWrite(const char* source,unsigned count) {
    done=available;
    position=capacity;
   }
-  if(!FUN_0089edd0()) return 0;
-  if(count>=capacity) return done+FUN_00c06cf8(source,1,count,file);
+  if(!NiFile_Flush()) return 0;
+  if(count>=capacity) return done+crt_fwrite(source,1,count,file);
  }
  memcpy(data+position,source,count);
  position+=count;
@@ -1675,7 +1678,7 @@ struct Stream {
  int unk00,unk04,unk08,unk0c;
  unsigned int capacity,available,position,total;
  char* buffer; FILE* file; int unk28; bool enabled;
- void FUN_0089edd0();
+ void NiFile_Flush();
  unsigned int FUN_0089ef80(char*,unsigned int);
 };
 // pdb: NiFile::Seek | NiFile_Xenon.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiFile::FileRead)
@@ -1692,7 +1695,7 @@ unsigned int Stream::FUN_0089ef80(char* dest,unsigned int size) {
    size-=remaining;
    copied=remaining;
   }
-  FUN_0089edd0();
+  NiFile_Flush();
   if(size>capacity) {
    unsigned int read=fread(dest,1,size,file);
    total+=read;
@@ -1720,13 +1723,13 @@ unsigned int Stream::FUN_0089ef80(char* dest,unsigned int size) {
 
 // @f3 0x0089de80
 namespace f3m_0089de80 {
-bool __cdecl FUN_00897bf0(void* object);
+bool __cdecl NiD3DShaderProgramFactory_RecreatePixelShader(void* object);
 struct QueryAdapterA73 {
     void FUN_0089de80();
 };
 // pdb: NiD3DVertexShader::RecreateRendererData | NiD3DVertexShader.obj | fnv360_0721_beta, objopen_prop, low
 void QueryAdapterA73::FUN_0089de80() {
-    FUN_00897bf0(this);
+    NiD3DShaderProgramFactory_RecreatePixelShader(this);
 }
 }   // namespace f3m_0089de80
 
@@ -1811,7 +1814,7 @@ void FUN_0088d420()
 
 // @f3 0x0089dff0
 namespace f3m_0089dff0 {
-void FUN_00897ba0(void*);
+void NiD3DShaderProgramFactory_RecreateVertexShader(void*);
 
 struct Object89dff0
 {
@@ -1821,7 +1824,7 @@ struct Object89dff0
 // pdb: NiD3DPixelShader::RecreateRendererData | NiD3DPixelShader.obj | fnv360_0721_beta, objopen_prop, low, conflict (bridge: NiD3DVertexShader::RecreateRendererData)
 void Object89dff0::FUN_0089dff0()
 {
-    FUN_00897ba0(this);
+    NiD3DShaderProgramFactory_RecreateVertexShader(this);
 }
 }   // namespace f3m_0089dff0
 
@@ -1837,11 +1840,11 @@ struct PointerList {
     int m_allocator;
     int m_count;
     ListNode* m_head;
-    void* FUN_00897ca0(ListNode** pos);
+    void* NiD3DShaderProgramFactory_GetFirstProgramDirectory(ListNode** pos);
 };
 // pdb: NiD3DShaderProgramFactory::GetFirstProgramDirectory | NiD3DShaderProgramFactory.obj | fnv360_1110_retail, objrun, medium
 // pdb params: kIter
-void* PointerList::FUN_00897ca0(ListNode** pos) {
+void* PointerList::NiD3DShaderProgramFactory_GetFirstProgramDirectory(ListNode** pos) {
     ListNode* node = m_head;
     *pos = node;
     if (node) {
@@ -1872,7 +1875,7 @@ struct Renderer {
 };
 // pdb: NiD3DShaderProgramFactory::SetD3DRenderer | NiD3DShaderProgramFactory.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkD3DRenderer
-void __cdecl FUN_00897c30(Renderer* renderer) {
+void __cdecl NiD3DShaderProgramFactory_SetD3DRenderer(Renderer* renderer) {
     g_renderer_00897c30 = renderer;
     if (renderer) {
         D3DDevice* dev = renderer->m_device;
@@ -1898,6 +1901,7 @@ void __cdecl FUN_00897c30(Renderer* renderer) {
 }   // namespace f3m_00897c30
 
 // @f3 0x00894a80
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_01091ac0;
 extern int DAT_01090998[];
 namespace f3m_00894a80 {
@@ -1918,24 +1922,24 @@ struct Device {
     virtual void V60(); virtual void V64(); virtual void V68(); virtual void V6c(); virtual void V70();
     virtual bool V74(Obj* obj, void* data, int flags);
 };
-int __cdecl FUN_008669a0(int a, int b, int c);
-int __cdecl FUN_00866530(int a, unsigned int* b, int* c);
-bool __cdecl FUN_00893d10(void* data, int offset, int a, int b, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9, int p10);
+int __cdecl NiShaderConstantMap_GetDynamicEffectForObject(int a, int b, int c);
+int __cdecl NiShaderConstantMap_LookUpObjectMappingType(int a, unsigned int* b, int* c);
+bool __cdecl NiD3DShaderConstantMap_GetDynamicEffectData(void* data, int offset, int a, int b, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9, int p10);
 // pdb: NiD3DShaderConstantMap::SetObjectConstant | NiD3DShaderConstantMap.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkShaderProgram, pkEntry, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass
-int __stdcall FUN_00894a80(Device* device, Obj* obj, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9, int p10)
+int __stdcall NiD3DShaderConstantMap_SetObjectConstant(Device* device, Obj* obj, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9, int p10)
 {
     int result = 0;
     int u = obj->unk18;
     int t = DAT_01090998[obj->unk15];
-    int r = FUN_008669a0(p7, t, u);
+    int r = NiShaderConstantMap_GetDynamicEffectForObject(p7, t, u);
     int a = obj->unk10;
     unsigned int index;
     int other;
-    if (!FUN_00866530(a, &index, &other))
+    if (!NiShaderConstantMap_LookUpObjectMappingType(a, &index, &other))
         return 0x10;
     unsigned int half = index * 8;
-    if (!FUN_00893d10(&DAT_01091ac0, half * 2, a, r, p2, p3, p4, p5, p6, p7, p8, p9, p10))
+    if (!NiD3DShaderConstantMap_GetDynamicEffectData(&DAT_01091ac0, half * 2, a, r, p2, p3, p4, p5, p6, p7, p8, p9, p10))
         result = 0x60;
     if (!device->V74(obj, &DAT_01091ac0, 0))
         result = 0x50;
@@ -1945,6 +1949,7 @@ int __stdcall FUN_00894a80(Device* device, Obj* obj, int p2, int p3, int p4, int
 }   // namespace f3m_00894a80
 
 // @f3 0x00884620
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00884620 {
 namespace f3m_00884620 {
 
@@ -2011,11 +2016,11 @@ struct TextureInfo {
     BaseTex* texture;
     unsigned int levelCount;
 
-    bool FUN_00884620(BaseTex* texture);
+    bool NiDX9TextureData_InitializeFromD3DTexture(BaseTex* texture);
 };
 
 // pdb: NiDX9TextureData::InitializeFromD3DTexture | NiDX9TextureData.obj | tesv_win, caller_sim, low
-bool TextureInfo::FUN_00884620(BaseTex* texture)
+bool TextureInfo::NiDX9TextureData_InitializeFromD3DTexture(BaseTex* texture)
 {
     levelCount = texture->GetLevelCount();
     ResourceType type = texture->GetType();

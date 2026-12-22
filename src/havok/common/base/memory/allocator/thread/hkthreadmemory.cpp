@@ -110,11 +110,11 @@ struct D2C520ThreadMemory
     D2C520FreeList m_kFreeListEntries[17];
     int m_iDofCount[17];
 
-    void FUN_00d2c520(int rowIndex);
+    void hkThreadMemory_clearRow(int rowIndex);
 };
 
 // @f3 0x008f6960
-// Proposed name (inferred, medium confidence): hkThreadMemory::clearRow
+// name: inferred, medium confidence: hkThreadMemory::clearRow
 struct TMAllocW130
 {
     virtual void unk00();
@@ -141,7 +141,7 @@ struct TMW130
     int m_iDofCount[17];
 };
 
-void D2C520ThreadMemory::FUN_00d2c520(int rowIndex)
+void D2C520ThreadMemory::hkThreadMemory_clearRow(int rowIndex)
 {
     TMW130* self = reinterpret_cast<TMW130*>(this);
     int numElem = self->m_kFreeListEntries[rowIndex].m_iBlockCount;
@@ -193,11 +193,11 @@ struct FUN_00d2c7a0_class
     int unk08;
     int unk0c;
     FUN_00d2c7a0_Slot slots[17];
-    void __thiscall FUN_00d2c520(int index);
+    void __thiscall hkThreadMemory_clearRow(int index);
     void __thiscall FUN_00d2c7a0();
 };
 
-// Iterates the 17 slots backwards and calls FUN_00d2c520 on each index whose slot holds an object.
+// Iterates the 17 slots backwards and calls hkThreadMemory_clearRow on each index whose slot holds an object.
 // @f3 0x008f6d00
 struct SlotOrig
 {
@@ -272,11 +272,11 @@ struct Owner219
     CacheSlot219 caches[17];
     int blockSizes[17];
 
-    void FUN_00d2c450(int index, Node219* out, void* p);
+    void hkThreadMemory_onRowFull(int index, Node219* out, void* p);
 };
 // Uses blockSizes[index] to release out directly when batchThreshold is zero; otherwise trims cache batches and pushes out onto its head.
 // @f3 0x008f6890
-// Proposed name (inferred, medium confidence): hkThreadMemory::onRowFull
+// name: inferred, medium confidence: hkThreadMemory::onRowFull
 struct AllocSlots219
 {
     virtual void s0();
@@ -286,7 +286,7 @@ struct AllocSlots219
     virtual void s4(void* out, int blockSize, void* extra);
 };
 
-void Owner219::FUN_00d2c450(int aiSizeIndex, Node219* apBlock, void* p)
+void Owner219::hkThreadMemory_onRowFull(int aiSizeIndex, Node219* apBlock, void* p)
 {
     int blockSize = reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0xc0)[aiSizeIndex];
     int threshold = *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x34);

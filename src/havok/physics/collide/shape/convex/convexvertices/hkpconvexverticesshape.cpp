@@ -23,18 +23,18 @@ void FUN_00d58d60_t::hkpConvexVerticesShape_getFirstVertex(float* out)
 
 struct FUN_00d591d0_class : public hkpConvexVerticesShape
 {
-    void FUN_00d591d0(void*, float, int);
+    void hkpConvexVerticesShape_getAabbImpl_2(void*, float, int);
 };
 
-void __cdecl FUN_00d26230(void*, void*, void*, float, int);
+void __cdecl hkAabbUtil_calcAabb_3(void*, void*, void*, float, int);
 
 // Transforms the local AABB (half extents and centre) to world space, grown by the radius plus the tolerance.
 // @fnv 0x00d591d0
 // pdb: hkpConvexVerticesShape::getAabbImpl | hkpConvexVerticesShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: localToWorld, tolerance, out
-void FUN_00d591d0_class::FUN_00d591d0(void* a, float afDelta, int c)
+void FUN_00d591d0_class::hkpConvexVerticesShape_getAabbImpl_2(void* a, float afDelta, int c)
 {
-    FUN_00d26230(a, &m_kAabbHalfExtents, &m_kAabbCenter, m_fSphereRadius + afDelta, c);
+    hkAabbUtil_calcAabb_3(a, &m_kAabbHalfExtents, &m_kAabbCenter, m_fSphereRadius + afDelta, c);
 }
 
 struct Vec4 { float x, y, z, w; };
@@ -320,14 +320,14 @@ typedef hkUint16 hkpVertexId;
 class hkpConvexVerticesShapeImpl : public hkpConvexVerticesShape
 {
 public:
-    void FUN_00d59060(const hkpVertexId* ids, int numIds, Vector4WithInt24W* verticesOut) const;
+    void hkpConvexVerticesShape_convertVertexIdsToVerticesImpl(const hkpVertexId* ids, int numIds, Vector4WithInt24W* verticesOut) const;
 };
 
 // Copies numIds rotated vertex positions from m_kRotatedVertices into verticesOut, packing each vertexId into the w field.
 // @fnv 0x00d59060
 // pdb: hkpConvexVerticesShape::convertVertexIdsToVerticesImpl | hkpConvexVerticesShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: ids, numIds, verticesOut
-void hkpConvexVerticesShapeImpl::FUN_00d59060(const hkpVertexId* ids, int numIds, Vector4WithInt24W* verticesOut) const
+void hkpConvexVerticesShapeImpl::hkpConvexVerticesShape_convertVertexIdsToVerticesImpl(const hkpVertexId* ids, int numIds, Vector4WithInt24W* verticesOut) const
 {
     int i = numIds - 1;
     __assume(i >= 0);
@@ -347,7 +347,7 @@ void hkpConvexVerticesShapeImpl::FUN_00d59060(const hkpVertexId* ids, int numIds
 }
 
 class SpliceAllocator;
-void __cdecl FUN_00c908c0(SpliceAllocator& allocator,void* array,int capacity,int elementBytes);
+void __cdecl InitSetting_iMaxArrowsInQuiver(SpliceAllocator& allocator,void* array,int capacity,int elementBytes);
 
 class hkMemoryAllocatorD598 {
 public:
@@ -565,14 +565,14 @@ struct VertArray96Q {
         {
             int cap2 = cap + cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(reinterpret_cast<SpliceAllocator&>(alloc), this, newSize, sizeof(hkVec4Q));
+            InitSetting_iMaxArrowsInQuiver(reinterpret_cast<SpliceAllocator&>(alloc), this, newSize, sizeof(hkVec4Q));
         }
         m_iElementCount = n;
     }
 };
 
 struct ConvexVertsQ_d59200 : ConvexVertsQ {
-    void FUN_00d59200(VertArray96Q& vertices) const;
+    void hkpConvexVerticesShape_getOriginalVertices(VertArray96Q& vertices) const;
 };
 
 // @f3 0x009e8020
@@ -587,19 +587,19 @@ struct Shape458 {
     int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
     Bundle458* bundles; int size,capacity,count;
 };
-void __cdecl FUN_00901e90(Array458*,int,int);
+void __cdecl hkArrayUtil__reserve(Array458*,int,int);
 __forceinline void Resize458(Array458& array,int count) {
     int capacity=array.capacity&0x3fffffff;
     if(capacity<count) {
         int doubled=capacity+capacity;
         int target=count<doubled?doubled:count;
-        FUN_00901e90(&array,target,16);
+        hkArrayUtil__reserve(&array,target,16);
     }
     array.size=count;
 }
 // pdb: hkpConvexVerticesShape::getOriginalVertices | hkpConvexVerticesShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: vertices
-void ConvexVertsQ_d59200::FUN_00d59200(VertArray96Q& vertices) const {
+void ConvexVertsQ_d59200::hkpConvexVerticesShape_getOriginalVertices(VertArray96Q& vertices) const {
     Array458& array=reinterpret_cast<Array458&>(vertices);
     const Shape458* shape=reinterpret_cast<const Shape458*>(this);
     Resize458(array,shape->count);
@@ -698,22 +698,22 @@ struct ConvexVerticesShape
     Array<FourVectors> m_kRotatedVertices;
     int m_iStridedVertexCount;
 
-    void FUN_00d59900(const float* vertexIn, int byteStriding, int numVertices);
+    void hkpConvexVerticesShape_copyVertexData(const float* vertexIn, int byteStriding, int numVertices);
 };
 
 // Stores numVertices, copies vertexIn into m_kRotatedVertices padded to a multiple of four, and computes the AABB center and half-extents.
 // @f3 0x009e80c0
-// Proposed name (inferred, medium confidence): hkpConvexVerticesShape::copyVertexData
+// name: inferred, medium confidence: hkpConvexVerticesShape::copyVertexData
 __forceinline void ResizeLocal(Array<FourVectors>& array, int n) {
     int cap = array.m_iCapacityState & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
         int target = n < cap2 ? cap2 : n;
-        FUN_00901e90(reinterpret_cast<Array458*>(&array),target,sizeof(FourVectors));
+        hkArrayUtil__reserve(reinterpret_cast<Array458*>(&array),target,sizeof(FourVectors));
     }
     array.m_iElementCount = n;
 }
-void ConvexVerticesShape::FUN_00d59900(const float* vertexIn, int byteStriding, int numVertices)
+void ConvexVerticesShape::hkpConvexVerticesShape_copyVertexData(const float* vertexIn, int byteStriding, int numVertices)
 {
     m_iStridedVertexCount = numVertices;
     int paddedSize = (numVertices + 3) & ~3;

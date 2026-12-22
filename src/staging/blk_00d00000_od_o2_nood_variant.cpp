@@ -49,13 +49,13 @@ struct BigState
     char unk127;
     float unk128;
 
-    BigState& FUN_00d105b0(const BigState& o);
+    BigState& hkpSolverInfo_OperatorAssign(const BigState& o);
 };
 
 // @f3 0x00990200
 // pdb: hkpSolverInfo::operator= | hkpContinuousSimulation.obj | fnv360_0822_debug, call_gap, high
 // pdb params: __that
-BigState& BigState::FUN_00d105b0(const BigState& o)
+BigState& BigState::hkpSolverInfo_OperatorAssign(const BigState& o)
 {
     unk00 = o.unk00;
     unk04 = o.unk04;
@@ -247,7 +247,7 @@ struct __declspec(align(16)) FUN_00c9ce00_cls
     void FUN_00c9ce00(int);
 };
 // @f3 0x009d4840
-// Proposed name (inferred, medium confidence): getVtablehkpEntity
+// name: inferred, medium confidence: getVtablehkpEntity
 struct FUN_0090b6c0_arg
 {
     int iValue;
@@ -385,7 +385,7 @@ struct __declspec(align(16)) Holder200
     void FUN_0090b6c0(FUN_0090b6c0_arg);
 };
 extern int DAT_00e35e28;
-int FUN_00d1f1a0()
+int getVtablehkpEntity()
 {
     Holder200 h;
     FUN_0090b6c0_arg kArg;

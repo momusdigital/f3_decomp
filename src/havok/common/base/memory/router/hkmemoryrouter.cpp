@@ -16,7 +16,7 @@ struct HeapBlockHeader
 class F3MemHeap
 {
   public:
-    void FUN_008f6d90(void* block, unsigned int size, unsigned int tag);
+    void hkThreadMemory_deallocateChunk(void* block, unsigned int size, unsigned int tag);
     void FUN_008f7010(char* data);
 };
 
@@ -32,7 +32,7 @@ void F3MemHeap::FUN_008f7010(char* data)
     unsigned int size = header->size + 0x10;
     char* block = data - header->offset;
     header->magic = 0xdeadbeef;
-    FUN_008f6d90(block, size, tag);
+    hkThreadMemory_deallocateChunk(block, size, tag);
 }
 }   // namespace f3m_008f7010
 
@@ -51,7 +51,7 @@ struct HeapBlockHeader
 class F3MemHeap
 {
   public:
-    void FUN_008f6d90(void* block, unsigned int size, unsigned int tag);
+    void hkThreadMemory_deallocateChunk(void* block, unsigned int size, unsigned int tag);
     void FUN_008f6f90(char* data);
 };
 
@@ -66,7 +66,7 @@ void F3MemHeap::FUN_008f6f90(char* data)
     unsigned int size = header->size + 0x10;
     unsigned int tag = header->tag;
     header->magic = 0xdeadbeef;
-    FUN_008f6d90(header, size, tag);
+    hkThreadMemory_deallocateChunk(header, size, tag);
 }
 }   // namespace f3m_008f6f90
 

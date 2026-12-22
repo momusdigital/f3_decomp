@@ -30,6 +30,7 @@ void __stdcall BGSSaveLoadManager_GetVersionInfo(char* output,unsigned int capac
 }   // namespace f3m_006d4190
 
 // @f3 0x006deb90
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_006deb90 {
 
 
@@ -88,14 +89,14 @@ extern char* DAT_0106ce10;
 extern "C" int __cdecl FUN_00c02aeb(const char* apOld, const char* apNew);
 
 struct SaveLoadStandIn6deb90 {
-    void FUN_006de180(char* apName);
-    void FUN_006dcd70(BSFile* apFile, int a);
-    BSFile* FUN_006deb90(BSFile* apFile, const char* apName, int aeMode);
+    void TESSaveLoadGame_GenerateSaveGameFileName(char* apName);
+    void TESSaveLoadGame_DeleteSaveGame(BSFile* apFile, int a);
+    BSFile* TESSaveLoadGame_PrepForLoadSave(BSFile* apFile, const char* apName, int aeMode);
 };
 
 // pdb: TESSaveLoadGame::PrepForLoadSave | TESSaveLoadGame.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apFile, asFileName, aeAction
-BSFile* SaveLoadStandIn6deb90::FUN_006deb90(BSFile* apFile, const char* apName, int aeMode)
+BSFile* SaveLoadStandIn6deb90::TESSaveLoadGame_PrepForLoadSave(BSFile* apFile, const char* apName, int aeMode)
 {
     char tmpPath[0x104];
     char baseName[0x104];
@@ -107,7 +108,7 @@ BSFile* SaveLoadStandIn6deb90::FUN_006deb90(BSFile* apFile, const char* apName, 
     if (apFile) {
         strcpy_s(savePath, 0x104, apFile->m_path);
     } else {
-        if (!apName) FUN_006de180(name);
+        if (!apName) TESSaveLoadGame_GenerateSaveGameFileName(name);
         else strcpy_s(name, 0x104, apName);
         sprintf_s(savePath, 0x104, "%s%s%s.ess", DAT_0116d880, DAT_0106ce10, name);
         if (aeMode == 0) {
@@ -142,10 +143,10 @@ BSFile* SaveLoadStandIn6deb90::FUN_006deb90(BSFile* apFile, const char* apName, 
                 char* ext = baseName + len - 4;
                 if (_strnicmp(ext, ".ess", 4) == 0) *ext = 0;
             }
-            FUN_006dcd70(apFile, 0);
+            TESSaveLoadGame_DeleteSaveGame(apFile, 0);
             if (_strnicmp(baseName, "Save ", 5) != 0 && strstr(baseName, "autosave") == 0)
-                return FUN_006deb90(0, baseName, 0);
-            return FUN_006deb90(0, 0, 0);
+                return TESSaveLoadGame_PrepForLoadSave(0, baseName, 0);
+            return TESSaveLoadGame_PrepForLoadSave(0, 0, 0);
         }
         return new BSFile(savePath, 1, 0x20000, 0);
     case 1: {
@@ -163,22 +164,23 @@ BSFile* SaveLoadStandIn6deb90::FUN_006deb90(BSFile* apFile, const char* apName, 
 }   // namespace f3m_006deb90
 
 // @f3 0x006d4840
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 namespace f3m_006d4840 {
 namespace SaveLoad0372 {
 struct SaveLoadFile {
     void FUN_006cda70(char* filename);
-    void FUN_006cd9a0();
+    void BGSSaveLoadFile_Open();
 };
 int __cdecl FUN_00c05a0f(const char* filename, int mode);
 SaveLoadFile* __cdecl FUN_006cda90(char* filename, bool write, unsigned int bufferSize);
 struct SaveLoadManager {
     void FUN_006d47a0(char* filename, char* fullPath, bool write);
-    SaveLoadFile* FUN_006d4840(char* filename, bool write, int bufferType, int deviceID);
+    SaveLoadFile* BGSSaveLoadManager_OpenSaveFile(char* filename, bool write, int bufferType, int deviceID);
 };
 // pdb: BGSSaveLoadManager::OpenSaveFile | BGSSaveLoadManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apFileName, abWrite, aeBufferType, aiDeviceID
-SaveLoadFile* SaveLoadManager::FUN_006d4840(char* filename, bool write, int bufferType, int deviceID)
+SaveLoadFile* SaveLoadManager::BGSSaveLoadManager_OpenSaveFile(char* filename, bool write, int bufferType, int deviceID)
 {
     unsigned int bufferSize;
     SaveLoadFile* file;
@@ -196,7 +198,7 @@ SaveLoadFile* SaveLoadManager::FUN_006d4840(char* filename, bool write, int buff
     }
     file = FUN_006cda90(fullPath, write, bufferSize);
     file->FUN_006cda70(filename);
-    file->FUN_006cd9a0();
+    file->BGSSaveLoadFile_Open();
     return file;
 }
 }
@@ -228,14 +230,14 @@ bool FUN_006d51a0_Owner::FUN_006d51a0()
 namespace f3m_006d5bf0 {
 
 namespace f3m_6d5bf0 {
-struct Heap { void* FUN_0086b930(unsigned int size); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); };
 extern Heap DAT_01090a78;
 extern const char DAT_00dc0ad4[];
 extern const char DAT_00e0828c[];
 struct Item {
     int unk00, unk04;
     unsigned int unk08;
-    void FUN_006cdc90();
+    void BGSSaveLoadFileEntry_LoadData();
     bool FUN_006cddc0();
     bool FUN_006cddd0();
 };
@@ -243,7 +245,7 @@ struct List {
     Item* head;
     int unk04;
     List() { head = 0; unk04 = 0; }
-    static void* operator new(unsigned int size) throw() { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 struct Mgr {
     List* list;
@@ -252,7 +254,7 @@ struct Mgr {
     void FUN_006d4e80();
     void FUN_006d5980();
     void FUN_006d46e0(char* path);
-    void FUN_006d5a40(char* name, int a, int b);
+    void BGSSaveLoadManager_AddSaveGame(char* name, int a, int b);
     void FUN_006d5bf0();
 };
 // pdb: BGSSaveLoadManager::IsSaveFileNameCustom | BGSSaveLoadManager.obj | fnv360_0822_debug, objrun, low
@@ -273,12 +275,12 @@ void Mgr::FUN_006d5bf0()
     if (h != INVALID_HANDLE_VALUE) {
         do {
             if (fd.nFileSizeLow)
-                FUN_006d5a40(fd.cFileName, -1, 0);
+                BGSSaveLoadManager_AddSaveGame(fd.cFileName, -1, 0);
         } while (FindNextFileA(h, &fd));
         FindClose(h);
         Item* p = list->head;
         if (p && count <= 1) {
-            p->FUN_006cdc90();
+            p->BGSSaveLoadFileEntry_LoadData();
             count = p->unk08;
             if (!p->FUN_006cddc0() && !p->FUN_006cddd0())
                 count++;
@@ -310,18 +312,18 @@ FUN_006c09c0::~FUN_006c09c0() {
 }   // namespace f3m_006c09c0
 
 // @f3 0x006d4900
-// Proposed name (inferred, medium confidence): BGSSaveLoadManager::CloseSaveFile
+// name: inferred, medium confidence: BGSSaveLoadManager::CloseSaveFile
 #include <windows.h>
 #include <string.h>
 extern int DAT_01079b70;
 namespace f3m_006d4900 {
 namespace BackupRotation6d4900 {
-struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
-struct FUN_006cd980 {char filename[260];void* file;~FUN_006cd980();static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct Heap {void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
+struct FUN_006cd980 {char filename[260];void* file;~FUN_006cd980();static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 int __cdecl FUN_00c05a0f(const char*,int);
 int __cdecl FUN_00c02aeb(const char*,const char*);
-struct Manager {void FUN_006d47a0(char*,char*,unsigned char);void FUN_006d4900(FUN_006cd980*,int);};
-void Manager::FUN_006d4900(FUN_006cd980* header,int rotate) {
+struct Manager {void FUN_006d47a0(char*,char*,unsigned char);void BGSSaveLoadManager_CloseSaveFile(FUN_006cd980*,int);};
+void Manager::BGSSaveLoadManager_CloseSaveFile(FUN_006cd980* header,int rotate) {
  char base[260];
  char source[260];
  char destination[260];

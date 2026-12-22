@@ -175,12 +175,12 @@ extern void(__stdcall* DAT_00fdf1c0)(void*);
 struct FUN_00a30160_cls : public NiMultiTargetTransformController
 {
     unsigned short m_usNumTargets;
-    void FUN_00a30160();
+    void NiMultiTargetTransformController_ClearInterpolators();
 };
 
 // @fnv 0x00a30160
 // pdb: NiMultiTargetTransformController::ClearInterpolators | NiMultiTargetTransformController.obj | fnv360_0822_retail, objrun, medium
-void FUN_00a30160_cls::FUN_00a30160()
+void FUN_00a30160_cls::NiMultiTargetTransformController_ClearInterpolators()
 {
     if (m_usNumTargets == 0)
         return;

@@ -45,15 +45,15 @@ struct FUN_00b66c40_t
     unsigned int uiFlags2;
     char pad28[0xc];
     float fTime;
-    float FUN_00b66c40();
+    float BSShaderPPLightingProperty_GetEnvMapLODFade();
 };
 // @f3 0x00aea020
-// Proposed name (inferred, medium confidence): BSShaderPPLightingProperty::GetEnvMapLODFade
+// name: inferred, medium confidence: BSShaderPPLightingProperty::GetEnvMapLODFade
 extern float DAT_0116f24c;
 extern float DAT_0116f250;
 extern float DAT_0116f254;
 extern float DAT_0116f258;
-float FUN_00b66c40_t::FUN_00b66c40()
+float FUN_00b66c40_t::BSShaderPPLightingProperty_GetEnvMapLODFade()
 {
     bool bFadeInActive = (uiFlags & 0x80) > 0 && DAT_0116f250 > 0.0f;
     bool bFadeOut = (uiFlags & 0x20000) > 0 && DAT_0116f258 > 0.0f;
@@ -255,12 +255,12 @@ class FUN_00b66b80_cls
     unsigned int unk30;
     float m_34;
 
-    float FUN_00b66b80();
+    float BSShaderPPLightingProperty_GetSpecularLODFade();
 };
 
 // @f3 0x00ae9f70
-// Proposed name (inferred, medium confidence): BSShaderPPLightingProperty::GetSpecularLODFade
-float FUN_00b66b80_cls::FUN_00b66b80()
+// name: inferred, medium confidence: BSShaderPPLightingProperty::GetSpecularLODFade
+float FUN_00b66b80_cls::BSShaderPPLightingProperty_GetSpecularLODFade()
 {
     bool ok = (m_20 & 1u) > 0 && DAT_011f9458 > 0.0f;
     float result = 1.0f;

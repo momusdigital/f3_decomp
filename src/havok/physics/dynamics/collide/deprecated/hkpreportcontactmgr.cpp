@@ -136,8 +136,8 @@ struct ContactRecord
     void* m_kCollidable;
 };
 struct ContactEvent;
-void __cdecl FUN_00d01900(void* collidable, ContactEvent* eventData);
-void __cdecl FUN_00d001c0(ContactRecord* record, ContactEvent* eventData);
+void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved_2(void* collidable, ContactEvent* eventData);
+void __cdecl hkpEntityCallbackUtil_fireContactPointRemovedInternal_2(ContactRecord* record, ContactEvent* eventData);
 
 struct ContactDispatcher
 {
@@ -307,8 +307,8 @@ struct Contact
     Owner* owner;
     unsigned int state;
 };
-void __cdecl FUN_00d01900(World*, Contact*);
-void __cdecl FUN_00d001c0(Entity*, Contact*);
+void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved_2(World*, Contact*);
+void __cdecl hkpEntityCallbackUtil_fireContactPointRemovedInternal_2(Entity*, Contact*);
 struct Owner
 {
     unsigned unk000;
@@ -319,7 +319,7 @@ struct Owner
     Entity* b;
     void hkpReportContactMgr_removeContactPointImpl(unsigned short flags, unsigned int state);
 };
-// Builds a Contact from the owner's entities and state, calls FUN_00d01900 on the world, then calls FUN_00d001c0 on each active entity.
+// Builds a Contact from the owner's entities and state, calls hkpWorldCallbackUtil_fireContactPointRemoved_2 on the world, then calls hkpEntityCallbackUtil_fireContactPointRemovedInternal_2 on each active entity.
 // @f3 0x00986960
 void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved(World* world, Contact* eventData);
 void __cdecl hkpEntityCallbackUtil_fireContactPointRemovedInternal(Entity* entity, Contact* eventData);
@@ -378,7 +378,7 @@ struct S_Cfca40_Element
 {
     void* m_ppVirtualMethodTable;
     unsigned short m_allocatedBytes;
-    void FUN_00cfc5a0(void* context, void* first, void* second);
+    void hkpReportContactMgr_Constructor(void* context, void* first, void* second);
 };
 struct S_Cfca40_Factory
 {
@@ -407,7 +407,7 @@ void S_Cfca40_Factory::hkpReportContactMgr_Factory_createContactMgr(S_Cfca40_Adj
     S_Cfca40_TlsHeap* pHeap = static_cast<S_Cfca40_TlsHeap*>(TlsGetValue(DAT_010f3170));
     S_Cfca40_Element* pElement = static_cast<S_Cfca40_Element*>(pHeap->Allocate(0x1c, 0x22));
     pElement->m_allocatedBytes = 0x1c;
-    pElement->FUN_00cfc5a0(m_iValueAtOffset0C, firstData, secondData);
+    pElement->hkpReportContactMgr_Constructor(m_iValueAtOffset0C, firstData, secondData);
 }
 
 
@@ -571,7 +571,7 @@ struct ContactPointProcessingData
 };
 
 struct hkpWorld;
-void FUN_00d01850(hkpWorld* world, ContactPointProcessingData& event);
+void hkpWorldCallbackUtil_fireContactPointAdded(hkpWorld* world, ContactPointProcessingData& event);
 void FUN_00d00110(hkpRigidBody* entity, ContactPointProcessingData& event);
 
 struct hkpSimpleConstraintContactMgr
@@ -767,7 +767,7 @@ struct CollisionPoint
     }
 };
 
-void FUN_00d01850(int a, void* b);
+void hkpWorldCallbackUtil_fireContactPointAdded(int a, void* b);
 void FUN_00d00110(void* a, void* b);
 
 struct CollisionOwner
@@ -792,10 +792,10 @@ struct CollisionOwner
                      CollisionStateData* a9);
 };
 
-// Builds a CollisionPoint, passes it to FUN_00d01850 and to FUN_00d00110 for bodies with unk204 set; calls vf20 if unk020 is 1, else sets a8->unk000.
+// Builds a CollisionPoint, passes it to hkpWorldCallbackUtil_fireContactPointAdded and to FUN_00d00110 for bodies with unk204 set; calls vf20 if unk020 is 1, else sets a8->unk000.
 // @f3 0x009867e0
 void FUN_00988bb0(int a, void* b);
-void FUN_00988180(void* a, void* b);
+void hkpEntityCallbackUtil_fireContactPointAddedInternal(void* a, void* b);
 // pdb: hkpReportContactMgr::addContactPointImpl | hkpReportContactMgr.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkpReportContactMgr::addToiImpl)
 // pdb params: a, b, input, output, contactCache, pcp
 int CollisionOwner::FUN_00cfc760(Word a1, int a2, int a3, CollisionStateData* apStateData, float a5, int a6, int a7,
@@ -811,10 +811,10 @@ int CollisionOwner::FUN_00cfc760(Word a1, int a2, int a3, CollisionStateData* ap
     FUN_00988bb0(this->unk00C, &pObj);
 
     if ((bool)*(unsigned short*)((char*)y + 0x1f4))
-        FUN_00988180(y, &pObj);
+        hkpEntityCallbackUtil_fireContactPointAddedInternal(y, &pObj);
 
     if (!!*(unsigned short*)((char*)pBodyB + 0x1f4))
-        FUN_00988180(pBodyB, &pObj);
+        hkpEntityCallbackUtil_fireContactPointAddedInternal(pBodyB, &pObj);
 
     if (1 == pObj.unk020)
     {

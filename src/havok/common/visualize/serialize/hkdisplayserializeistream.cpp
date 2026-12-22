@@ -39,14 +39,15 @@ struct FUN_00ddac60_Obj
     float unk0C;
 };
 
-void __stdcall FUN_00dd8fe0(FUN_00ddac60_Obj* obj, int a, int b);
+void __stdcall hkIArchive_readArrayGeneric(FUN_00ddac60_Obj* obj, int a, int b);
 
 // @fnv 0x00ddac60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDisplaySerializeIStream::readQuadVector4 | hkDisplaySerializeIStream.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: `anonymous namespace'::Reader::readFloat)
 // pdb params: v
-void __stdcall FUN_00ddac60(FUN_00ddac60_Obj* obj)
+void __stdcall hkDisplaySerializeIStream_readQuadVector4(FUN_00ddac60_Obj* obj)
 {
-    FUN_00dd8fe0(obj, 4, 3);
+    hkIArchive_readArrayGeneric(obj, 4, 3);
     obj->unk0C = 0.0f;
 }
 
@@ -63,23 +64,24 @@ struct ArrayPair
 };
 struct FUN_00ddacd0_shell
 {
-    void __thiscall FUN_00dd8fe0(void* output, int elementSize, int count);
-    void __thiscall FUN_00ddac60(void* output);
+    void __thiscall hkIArchive_readArrayGeneric(void* output, int elementSize, int count);
+    void __thiscall hkDisplaySerializeIStream_readQuadVector4(void* output);
     void __thiscall hkDisplaySerializeIStream_readTriangle(void* output);
-    void __thiscall FUN_00ddacd0(ArrayPair* arrays);
+    void __thiscall hkDisplaySerializeIStream_readGeometry(ArrayPair* arrays);
 };
 // @f3 0x00a62a00
-extern "C" void __cdecl FUN_00901e90(void*,int,int);
-struct F3ArrayReader {void FUN_00a62980(void*); void FUN_00a62920(void*);};
+// name: medium confidence, the symbol link and a separate reading agree
+extern "C" void __cdecl hkArrayUtil__reserve(void*,int,int);
+struct F3ArrayReader {void FUN_00a62980(void*); void hkDisplaySerializeIStream_readTriangle_2(void*);};
 // pdb: hkDisplaySerializeIStream::readGeometry | hkDisplaySerializeIStream.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: `anonymous namespace'::Reader::readBitfield)
 // pdb params: g
-void __thiscall FUN_00ddacd0_shell::FUN_00ddacd0(ArrayPair* arrays)
+void __thiscall FUN_00ddacd0_shell::hkDisplaySerializeIStream_readGeometry(ArrayPair* arrays)
 {
     ArrayPair* originalArrays;
     int& remaining=reinterpret_cast<int&>(arrays);
     {
         int firstCount;
-        FUN_00dd8fe0(&firstCount, 4, 1);
+        hkIArchive_readArrayGeneric(&firstCount, 4, 1);
         originalArrays=arrays;
         if (firstCount > 0)
         {
@@ -94,7 +96,7 @@ void __thiscall FUN_00ddacd0_shell::FUN_00ddacd0(ArrayPair* arrays)
                     int grown = capacity * 2;
                     if (!(needed < grown))
                         grown = needed;
-                    FUN_00901e90(array, grown, 16);
+                    hkArrayUtil__reserve(array, grown, 16);
                 }
                 array->size = size + 1;
                 void* output = (char*)array->data + size * 16;
@@ -104,7 +106,7 @@ void __thiscall FUN_00ddacd0_shell::FUN_00ddacd0(ArrayPair* arrays)
     }
     {
 
-        FUN_00dd8fe0(&remaining, 4, 1);
+        hkIArchive_readArrayGeneric(&remaining, 4, 1);
         int secondCount=*(volatile int*)&remaining;
         if (secondCount > 0)
         {
@@ -119,11 +121,11 @@ void __thiscall FUN_00ddacd0_shell::FUN_00ddacd0(ArrayPair* arrays)
                     int grown = capacity * 2;
                     if (!(needed < grown))
                         grown = needed;
-                    FUN_00901e90(array, grown, 12);
+                    hkArrayUtil__reserve(array, grown, 12);
                 }
                 array->size = size + 1;
                 void* output = (char*)array->data + size * 12;
-                reinterpret_cast<F3ArrayReader*>(this)->FUN_00a62920(output);
+                reinterpret_cast<F3ArrayReader*>(this)->hkDisplaySerializeIStream_readTriangle_2(output);
             }
         }
     }
@@ -140,7 +142,7 @@ struct __declspec(align(16)) Vec4
 };
 struct FUN_008cd6a0_Class
 {
-    void FUN_00cb2d90(void* value);
+    void hkRotation_set_2(void* value);
     int unk00;
     int unk04;
     int unk08;
@@ -157,17 +159,17 @@ struct FUN_008cd6a0_Class
 };
 struct hkIArchive
 {
-    void FUN_00dd8fe0(void* destination, int componentSize, int components);
+    void hkIArchive_readArrayGeneric(void* destination, int componentSize, int components);
 };
 struct hkDisplaySerializeIStream : hkIArchive
 {
-    void FUN_00ddac80(FUN_008cd6a0_Class* target);
+    void readTransform(FUN_008cd6a0_Class* target);
 };
-// Reads a 3-component vector (w set to 1.0f) into target->unk30 and a 4-component value that is passed to target->FUN_00cb2d90.
+// Reads a 3-component vector (w set to 1.0f) into target->unk30 and a 4-component value that is passed to target->hkRotation_set_2.
 // @f3 0x00a629a0
 struct CB2FC0Object
 {
-    void FUN_00cb2d90(void* value);
+    void hkRotation_set_2(void* value);
 };
 
 struct FUN_008cd6a0_View
@@ -181,24 +183,24 @@ struct FUN_008cd6a0_View
 
 // pdb: hkDisplaySerializeIStream::readTransform | hkDisplaySerializeIStream.obj | fnv360_0822_retail, objrun, medium
 // pdb params: t
-void hkDisplaySerializeIStream::FUN_00ddac80(FUN_008cd6a0_Class* target)
+void hkDisplaySerializeIStream::readTransform(FUN_008cd6a0_Class* target)
 {
     Vec4 source;
     Vec4 destination;
     FUN_00ddacd0_shell* stream = (FUN_00ddacd0_shell*)this;
-    stream->FUN_00dd8fe0(&source, 4, 3);
+    stream->hkIArchive_readArrayGeneric(&source, 4, 3);
     source.w = 1.0f;
-    stream->FUN_00dd8fe0(&destination, 4, 4);
+    stream->hkIArchive_readArrayGeneric(&destination, 4, 4);
     FUN_008cd6a0_View* view = (FUN_008cd6a0_View*)target;
     view->x = source.x;
     view->y = source.y;
     view->z = source.z;
     view->w = source.w;
-    ((CB2FC0Object*)target)->FUN_00cb2d90(&destination);
+    ((CB2FC0Object*)target)->hkRotation_set_2(&destination);
 }
 
 
-// Reads three 4-byte integers via FUN_00dd8fe0 and stores them sequentially into the output buffer.
+// Reads three 4-byte integers via hkIArchive_readArrayGeneric and stores them sequentially into the output buffer.
 // @fnv 0x00ddac00
 // pdb: hkDisplaySerializeIStream::readTriangle | hkDisplaySerializeIStream.obj | fnv360_0822_retail, objrun + bridge(hash|caller_sim), high
 void __thiscall FUN_00ddacd0_shell::hkDisplaySerializeIStream_readTriangle(void* output)
@@ -206,17 +208,17 @@ void __thiscall FUN_00ddacd0_shell::hkDisplaySerializeIStream_readTriangle(void*
     int* dst = (int*)output;
     {
         int val1;
-        FUN_00dd8fe0(&val1, 4, 1);
+        hkIArchive_readArrayGeneric(&val1, 4, 1);
         dst[0] = val1;
     }
     {
         int val2;
-        FUN_00dd8fe0(&val2, 4, 1);
+        hkIArchive_readArrayGeneric(&val2, 4, 1);
         dst[1] = val2;
     }
     {
         int val3;
-        FUN_00dd8fe0(&val3, 4, 1);
+        hkIArchive_readArrayGeneric(&val3, 4, 1);
         dst[2] = val3;
     }
 }

@@ -107,7 +107,7 @@ void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations(const Body47& bodyA,co
 }   // namespace f3m_009c47e0
 
 // @f3 0x009d4b00
-// Proposed name (inferred, medium confidence): hkpStorageSampledHeightFieldShape::collideSpheres
+// name: inferred, medium confidence: hkpStorageSampledHeightFieldShape::collideSpheres
 namespace f3m_009d4b00 {
 
 
@@ -346,10 +346,10 @@ struct hkpStorageSampledHeightFieldShape
 
 	}
 
-	void FUN_009d4b00(const CollideSpheresInput& input, hkVector4* outputArray) const;
+	void collideSpheres(const CollideSpheresInput& input, hkVector4* outputArray) const;
 };
 
-void hkpStorageSampledHeightFieldShape::FUN_009d4b00(const CollideSpheresInput& input, hkVector4* outputArray) const
+void hkpStorageSampledHeightFieldShape::collideSpheres(const CollideSpheresInput& input, hkVector4* outputArray) const
 {
     const hkSphere* sphere = input.m_spheres;
     int j = 0;

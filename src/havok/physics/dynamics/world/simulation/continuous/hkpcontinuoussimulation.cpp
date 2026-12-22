@@ -87,6 +87,7 @@ struct S_00d0c6d0_ByteArray {
 
 // Scans entries from *idx onward and swaps each entry whose two pair bodies both map to byte 0x10 in table to the front, advancing *idx.
 // @f3 0x0098d420
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_00d0c6d0_Body {
     int unk0;
     int unk4;
@@ -141,7 +142,7 @@ struct FUN_00d0c6d0_Obj {
     S_00d0c6d0_Pair* m_pair;
 };
 // pdb: hkLs_toiActivateConstraintsLinkingActivatedEntities | hkpContinuousSimulation.obj | tesv_win, call_gap, low
-void FUN_00d0c6d0(S_00d0c6d0_EntryArray* aEntries, int* aIndex, S_00d0c6d0_ByteArray* table) {
+void hkLs_toiActivateConstraintsLinkingActivatedEntities_2(S_00d0c6d0_EntryArray* aEntries, int* aIndex, S_00d0c6d0_ByteArray* table) {
     for (int i = *aIndex; i < aEntries->m_iElementCount; i++) {
         S_00d0c6d0_Pair* pair = ((FUN_00d0c6d0_Obj*)aEntries->m_data[i].m_obj)->m_pair;
         FUN_00d0c6d0_Body** b = (FUN_00d0c6d0_Body**)pair->m_apEntities;
@@ -163,15 +164,15 @@ Manager* __cdecl FUN_00c85750();
 void __cdecl hkpContinuousSimulation_processAgentCollideContinuous();
 struct S_00d0f2e0
 {
-    void* FUN_00cf9480(void* a, void* b, void* c, void (__cdecl *pfnCallback)(), int iFlags);
-    void* FUN_00d0f2e0(void* a, void* b, void* c);
+    void* hkpSimulation_processAgentsOfEntities(void* a, void* b, void* c, void (__cdecl *pfnCallback)(), int iFlags);
+    void* hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous(void* a, void* b, void* c);
 };
 // @fnv 0x00d0f2e0
 // pdb: hkpContinuousSimulation::collideEntitiesNarrowPhaseContinuous | hkpContinuousSimulation.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: entities, numEntities, input
-void* S_00d0f2e0::FUN_00d0f2e0(void* a, void* b, void* c)
+void* S_00d0f2e0::hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous(void* a, void* b, void* c)
 {
-    return FUN_00cf9480(a, b, c, hkpContinuousSimulation_processAgentCollideContinuous, 0);
+    return hkpSimulation_processAgentsOfEntities(a, b, c, hkpContinuousSimulation_processAgentCollideContinuous, 0);
 }
 
 struct TimeStep {float start,end,delta,inverse;};
@@ -193,8 +194,8 @@ void __cdecl FUN_00d1a330(World*,Body**,int);
 struct Controller {
  virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual void slot5();virtual void slot6();virtual void slot7();virtual void process(Body**,int,Context*,int);
  int flags,kind,capacity,mode;float start,end;
- void FUN_00d0d3f0(Body**,int,Context*,int);
- void FUN_00d0f2e0(Body**,int,World*);
+ void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(Body**,int,Context*,int);
+ void hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous(Body**,int,World*);
  void hkpContinuousSimulation_reintegrateAndRecollideEntities(Body**,int,Context*,int);
 };
 // Runs the controller's update on bodies: sets a temporary time step, processes active bodies, applies optional passes, then restores the world time step.
@@ -234,11 +235,11 @@ struct ControllerVtableView
 
 void __cdecl hkSweptTransformUtil_backStepMotionState(float fStart, void* pState);
 void __cdecl hkRigidMotionUtilStep(TimeStep* pStep, Body** apBodies, int iCount, int iSize);
-void __cdecl FUN_0099a2d0(World* pWorld, Body** apBodies, int iCount);
+void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(World* pWorld, Body** apBodies, int iCount);
 struct ControllerMemberView
 {
     void FUN_0098df40(Body** apBodies, int iCount, Context* pContext, int iMode);
-    void FUN_0098e4a0(Body** apBodies, int iCount, World* pWorld);
+    void hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous(Body** apBodies, int iCount, World* pWorld);
 };
 
 // pdb: hkpContinuousSimulation::reintegrateAndRecollideEntities | hkpContinuousSimulation.obj | fnv360_0822_retail, vtable, high
@@ -263,13 +264,13 @@ void Controller::hkpContinuousSimulation_reintegrateAndRecollideEntities(Body** 
         for (int i = 0; i < count; ++i)
             hkSweptTransformUtil_backStepMotionState(start, (void*)((char*)bodies[i] + 0xE0));
         hkRigidMotionUtilStep(&step, bodies, count, 0xD0);
-        FUN_0099a2d0(ctx->m_pWorld, bodies, count);
+        hkpEntityAabbUtil_entityBatchRecalcAabb(ctx->m_pWorld, bodies, count);
     }
     ((ControllerVtableView*)this)->process(bodies, count, context, ViewBool(true));
     if (flags & 2)
         ((ControllerMemberView*)this)->FUN_0098df40(bodies, count, context, 0);
     if (flags & 4)
-        ((ControllerMemberView*)this)->FUN_0098e4a0(bodies, count, ctx->m_pWorld);
+        ((ControllerMemberView*)this)->hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous(bodies, count, ctx->m_pWorld);
     if (--ctx->m_iDepth == 0 && !ctx->m_ucLocked && ctx->m_iPending)
         ctx->FUN_00902550();
     ctx->m_pWorld->time() = saved;
@@ -448,7 +449,7 @@ struct FUN_00d0bd30_p {
 // Scans arr for the index whose fabs value times scale exceeds a threshold derived from p and tbl, returning that index or -1.
 // @f3 0x0098ce40
 // pdb: hkLs_areVelocitiesOk | hkpContinuousSimulation.obj | tesv_win, call_seq, medium
-int __cdecl FUN_00d0bd30(float scale, FUN_00d0bd30_p* pParams, float* pafValues, int aiCount, char** ppTable)
+int __cdecl hkLs_areVelocitiesOk_2(float scale, FUN_00d0bd30_p* pParams, float* pafValues, int aiCount, char** ppTable)
 {
     FUN_00d0bd30_q* q = pParams->m_00;
     char* pRowBase = *ppTable + ((int)q->m_1c << 6);
@@ -702,7 +703,7 @@ struct SrcA {
 
 void __cdecl ResizeAudioStream(void* alloc, Vec* vec, unsigned int elemSize);
 int __cdecl FUN_00d9f6f0(int a, int b, int c, int d, void* e);
-int __cdecl FUN_00d0bd30(float f, Entry* entry, void* out, int a, int b);
+int __cdecl hkLs_areVelocitiesOk_2(float f, Entry* entry, void* out, int a, int b);
 
 // @f3 0x0098d790
 struct ChildX {
@@ -728,7 +729,7 @@ struct ChildX {
 };
 int __cdecl FUN_00a27c00(int a, int b, int c, int d, void* e);
 int __cdecl FUN_0098ce40(float f, Entry* entry, void* out, int a, int b);
-void __cdecl FUN_00901f10(Vec* vec, unsigned int elemSize);
+void __cdecl hkArrayUtil__reserveMore(Vec* vec, unsigned int elemSize);
 
 // pdb: hkLs_toiCheckFinalValidityOfCriticalConstraints | hkpContinuousSimulation.obj | tesv_win, call_gap, low
 unsigned char* __cdecl CollectMatchingEntries(unsigned char* pResult, SrcA* pSrc, Vec* pVec, int a4, Vec* dst)
@@ -750,7 +751,7 @@ unsigned char* __cdecl CollectMatchingEntries(unsigned char* pResult, SrcA* pSrc
                     }
                     result = 0;
                     if (dst->m_04 == (int)(dst->m_08 & 0x3fffffff)) {
-                        FUN_00901f10(dst, 0xc);
+                        hkArrayUtil__reserveMore(dst, 0xc);
                     }
                     Entry* pNewEntry = &dst->m_00[dst->m_04];
                     dst->m_04++;
@@ -1213,7 +1214,7 @@ struct S_00d0d150 {
 // @f3 0x0098c830
 extern const char FUN_00e7db88[];
 extern S_00d0d150_Error* DAT_010f3364;
-struct EventErrorStreamStub { int a,b,c; void FUN_00923070(void*,int); void FUN_00943710(const char*); void FUN_00943a60(); };
+struct EventErrorStreamStub { int a,b,c; void FUN_00923070(void*,int); void hkOstream_OperatorShiftLeft_3(const char*); void FUN_00943a60(); };
 extern const char FUN_00e7db40[];
 static __forceinline void CopyEventFloat(char* dest,int dstOffset,const char* src,int srcOffset)
 {
@@ -1228,7 +1229,7 @@ void S_00d0d150::QueueToiEvent(const S_00d0d150_CollisionOutput& result,const S_
         unsigned int buf[128];
         EventErrorStreamStub stream;
         stream.FUN_00923070(buf,512);
-        stream.FUN_00943710(FUN_00e7db88);
+        stream.hkOstream_OperatorShiftLeft_3(FUN_00e7db88);
         DAT_010f3364->message(1,0xf0323454,(const char*)buf,FUN_00e7db40,0x399);
         stream.FUN_00943a60();
         return;
@@ -1585,8 +1586,8 @@ struct FUN_010f3400_obj {
     int unk04;
 };
 extern FUN_010f3400_obj* DAT_010f3400;
-struct FUN_0098c830_cls { void FUN_0098c830(ThingS* apS, ThingX* apX); };
-void __cdecl FUN_00999610(ThingX* apX, ThingP* apP, ThingS* apS, int aiValue);
+struct FUN_0098c830_cls { void hkpContinuousSimulation_addToiEvent(ThingS* apS, ThingX* apX); };
+void __cdecl hkAgentNnMachine_ProcessAgent(ThingX* apX, ThingP* apP, ThingS* apS, int aiValue);
 extern float FUN_00de6e60;
 extern double FUN_00de7348;
 
@@ -1601,7 +1602,7 @@ void FUN_00d0daa0_cls::hkpContinuousSimulation_processAgentCollideContinuous(Thi
     unsigned char bKind = apX->m_bKind;
     apP->m_afEntries = (ThingEntry*)(apP->m_pTable + 0x1c20 + (((int)(char)bKind) << 6));
     apP->unk10 = apP->m_afEntries->m_iValue;
-    FUN_00999610(apX, apP, apS, (int)apX->m_pObject);
+    hkAgentNnMachine_ProcessAgent(apX, apP, apS, (int)apX->m_pObject);
     FUN_010f3400_obj* pObj = DAT_010f3400;
     unsigned char bFlag;
     unsigned char* pRes = pObj->v60(&bFlag, 0);
@@ -1611,7 +1612,7 @@ void FUN_00d0daa0_cls::hkpContinuousSimulation_processAgentCollideContinuous(Thi
             apX->m_pObject->v18(apX->m_iA, apX->m_iB, apP, apS);
         }
         if (apS->m_blk3000.m_fValue != FUN_00de7348) {
-            reinterpret_cast<FUN_0098c830_cls*>(this)->FUN_0098c830(apS, apX);
+            reinterpret_cast<FUN_0098c830_cls*>(this)->hkpContinuousSimulation_addToiEvent(apS, apX);
         }
     }
 }
@@ -1777,7 +1778,7 @@ unsigned unk0bc;
 unsigned unk0c0;
 unsigned unk0c4;
 unsigned unk0c8;
-unsigned unk0cc;Motion motion;Bool FUN_008dd0c0();};
+unsigned unk0cc;Motion motion;Bool hkpEntity_isFixedOrKeyframed();};
 struct Manager {
 unsigned unk000;
 unsigned unk004;
@@ -1843,7 +1844,7 @@ void __cdecl hkLs_doSimpleCollisionResponse(void* context, CollisionEvent* rawEv
         if (bodyA->motion.type != 7 && bodyA->motion.type != 6) queue->add(bodyA);
         else queue->add(bodyB);
     } else if (result.velocityA >= 0.0f && result.velocityB < 0.0f) {
-        if (bodyB->FUN_008dd0c0()) {
+        if (bodyB->hkpEntity_isFixedOrKeyframed()) {
             queue->add(bodyA);
         } else {
             queue->add(bodyB);
@@ -2083,7 +2084,7 @@ struct ArrStubF5 {
 };
 
 void hkSweptTransformUtil_lerp2(void* pTarget, float fValue, void* pMotion);
-void FUN_00901f10(ArrStubF5* arr, unsigned int size);
+void hkArrayUtil__reserveMore(ArrStubF5* arr, unsigned int size);
 
 // pdb: hkLs_collectAgentEntriesToProcess | hkpContinuousSimulation.obj | tesv_win, call_gap_sim, low
 void CollectUnsaturatedObjects(SrcL* pSource, int level, float fValue, unsigned char** ppFlags, ArrL<ObjL*>* out)
@@ -2107,7 +2108,7 @@ void CollectUnsaturatedObjects(SrcL* pSource, int level, float fValue, unsigned 
         }
         ArrStubF5* arr = (ArrStubF5*)out;
         if (arr->m_iCount == (arr->m_iCap & 0x3fffffff))
-            FUN_00901f10(arr, 4);
+            hkArrayUtil__reserveMore(arr, 4);
         arr->m_data[arr->m_iCount] = it.m_obj;
         arr->m_iCount++;
     }
@@ -2259,7 +2260,7 @@ void PartitionMotionPairs(PairEntryArray* apEntryArray, int* apiFixedCount, int 
 
 extern "C" void _ReadBarrier(void);
 extern "C" void _WriteBarrier(void);
-// FUN_00d0ef40 v1 - Havok collide step: monitor ticks, reverse vcall loop, two ctx array loops
+// hkpContinuousSimulation_collideInternal v1 - Havok collide step: monitor ticks, reverse vcall loop, two ctx array loops
 extern char DAT_010c41f8[]; // Et
 extern int DAT_01269200;
 
@@ -2634,12 +2635,12 @@ struct ThisFull {
     int unk024;
     int m_28; int m_2c;
     Elem70* m_30; int m_34;
-    void FUN_00d0d3f0(void*, int, Ctx*, int);
-    void FUN_00d0d8b0(BodyL*, void*);
+    void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(void*, int, Ctx*, int);
+    void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(BodyL*, void*);
 };
 
 union StepArg { Param* step; unsigned int tick; };
-// Calls vcall8 on queued elements, stores the step parameters in the context, then loops items calling FUN_00d0d3f0, then FUN_00d0d8b0 and FUN_00d01650.
+// Calls vcall8 on queued elements, stores the step parameters in the context, then loops items calling hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous, then hkpContinuousSimulation_collideIslandNarrowPhaseContinuous and FUN_00d01650.
 // @f3 0x0098f980
 struct CurrentCtx; struct CurrentElem70;
 struct CurrentThisFull {
@@ -2862,7 +2863,7 @@ namespace ConstraintStep1173 { extern const char DAT_00e7d3e4[], DAT_00e7d3cc[],
 void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(CurrentCtx*, BodyL*, Param*);
 // pdb: hkpContinuousSimulation::collideInternal | hkpContinuousSimulation.obj | fnv360_0822_retail, vtable, medium
 // pdb params: stepInfoIn
-void __fastcall FUN_00d0ef40(ThisFull* original, void* edx_unused, StepArg arg)
+void __fastcall hkpContinuousSimulation_collideInternal(ThisFull* original, void* edx_unused, StepArg arg)
 {
     CurrentThisFull* th = (CurrentThisFull*)original;
     unsigned int tA;
@@ -3231,7 +3232,7 @@ struct ThingXEntryArray_00d0c9c0 {
 
 // pdb: hkpContinuousSimulation::processAgentNnEntries | hkpContinuousSimulation.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: entries, numEntries, collisionInput, island, forceManifoldQualityType
-void __stdcall FUN_00d0c9c0(ThingX** apEntries, int aiCount, ThingP* apP, int aiValue)
+void __stdcall hkpContinuousSimulation_processAgentNnEntries(ThingX** apEntries, int aiCount, ThingP* apP, int aiValue)
 {
     ThingXEntryArray_00d0c9c0* entries = (ThingXEntryArray_00d0c9c0*)apEntries;
     ThingP* p = (ThingP*)aiCount;
@@ -3250,7 +3251,7 @@ void __stdcall FUN_00d0c9c0(ThingX** apEntries, int aiCount, ThingP* apP, int ai
         p->m_afEntries = (ThingEntry*)(p->m_pTable + 0x1da0);
         int kind = (signed char)x->m_bKind;
         p->unk10 = *(int*)(p->m_pTable + 0x1c30 + (kind << 6));
-        FUN_00999610(x, p, (ThingS*)&ctx, (int)x->m_pObject);
+        hkAgentNnMachine_ProcessAgent(x, p, (ThingS*)&ctx, (int)x->m_pObject);
         if (ctx.m_pData != ctx.m_kStorage) {
             x->m_pObject->v18(x->m_iA, x->m_iB, p, &ctx);
         }
@@ -3533,7 +3534,7 @@ struct S_00d0e210_World {
     }
 };
 
-void __cdecl FUN_00cc0ea0(S_00d0e210_Entity* entity, int arg) throw();
+void __cdecl CombatGroupStrategyAdvance_Execute(S_00d0e210_Entity* entity, int arg) throw();
 
 struct D0FE00TimerCommand {
     const char* m_pCommandName;
@@ -3576,22 +3577,22 @@ struct D10730MemoryRouter {
 
 extern "C" D10730MemoryRouter& __cdecl FUN_00c85750();
 
-struct FUN_00d10730 {
+struct InitHkClass_hkbStateMachineProspectiveTransitionInfo_3 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00d10730();
-    virtual ~FUN_00d10730();
+    InitHkClass_hkbStateMachineProspectiveTransitionInfo_3();
+    virtual ~InitHkClass_hkbStateMachineProspectiveTransitionInfo_3();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        FUN_00d10730* b = static_cast<FUN_00d10730*>(p);
+        InitHkClass_hkbStateMachineProspectiveTransitionInfo_3* b = static_cast<InitHkClass_hkbStateMachineProspectiveTransitionInfo_3*>(p);
         FUN_00c85750().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // @fnv 0x00d10730
-FUN_00d10730::FUN_00d10730()
+InitHkClass_hkbStateMachineProspectiveTransitionInfo_3::InitHkClass_hkbStateMachineProspectiveTransitionInfo_3()
 {
 }
 }  // namespace fnv_00d10730
@@ -3770,20 +3771,21 @@ __forceinline void Se4b0_visit(Se4b0_Body* body, Se4b0_Constraint* c, int level,
 }
 
 // @f3 0x0098e780
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
-void FUN_0098c240(void);
+void hkLs_toiActivateConstraintsLinkingToFixedAndKeyframedEntities_2(void);
 void FUN_0098c220(void);
 void FUN_00990430(void* base, int lo, int hi, void* cmp);
 void FUN_0098cd70(void* body, int level, float time, Se4b0_States* states, void* outArr);
 void hkSweptTransformUtil_lerp2(const Se4b0_Transform& swept, float time, Se4b0_Transform& transform);
-void FUN_008f6d90(void* data, unsigned int bytes, int tag);
-void FUN_00901f10(void* arr, unsigned int elemSize);
+void hkThreadMemory_deallocateChunk(void* data, unsigned int bytes, int tag);
+void hkArrayUtil__reserveMore(void* arr, unsigned int elemSize);
 struct S91_Stack {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
     virtual char* take(unsigned int n);
     virtual void put(void* p);
-    void FUN_008f6d90(void* data, unsigned int bytes, int tag);
+    void hkThreadMemory_deallocateChunk(void* data, unsigned int bytes, int tag);
     int u04, u08, u0c, u10, u14, u18, u1c;
     char* cur;
     int u24;
@@ -3850,7 +3852,7 @@ template<class T> struct S91_Arr {
     int m_iCapacityState;
     __forceinline void append(const T& value) {
         if (m_iElementCount == (m_iCapacityState & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_iElementCount] = value;
         m_iElementCount++;
     }
@@ -3887,7 +3889,7 @@ static __forceinline void S91_visit(S91_Body* body, S91_Constraint* c, int level
 }
 // pdb: hkLs_toiActivateEntitiesAndCheckConstraints | hkpContinuousSimulation.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: collisionInput, minPriorityToProcess, time, toBeActivated, entityState, newTouchedEntities, newTouchedConstraints
-void FUN_00d0e4b0(World* world, int level, float time, Se4b0_Arr<Se4b0_Body*>* bodies, Se4b0_States* states, Se4b0_Arr<Se4b0_Body*>* outBodies, Se4b0_Arr<ItemObj*>* outItems)
+void hkLs_toiActivateEntitiesAndCheckConstraints_2(World* world, int level, float time, Se4b0_Arr<Se4b0_Body*>* bodies, Se4b0_States* states, Se4b0_Arr<Se4b0_Body*>* outBodies, Se4b0_Arr<ItemObj*>* outItems)
 {
     {
         S91_IslandArr isl;
@@ -3930,7 +3932,7 @@ void FUN_00d0e4b0(World* world, int level, float time, Se4b0_Arr<Se4b0_Body*>* b
         if ((isl.m_iCapacityState & 0x80000000) == 0) {
             int capacity = isl.m_iCapacityState & 0x3fffffff;
             S91_Stack* heap = (S91_Stack*)TlsGetValue(DAT_010f3170);
-            heap->FUN_008f6d90(isl.m_data, capacity * 4, 23);
+            heap->hkThreadMemory_deallocateChunk(isl.m_data, capacity * 4, 23);
         }
     }
     for (int i = 0; i < bodies->m_iElementCount; i++) {
@@ -3944,7 +3946,7 @@ void FUN_00d0e4b0(World* world, int level, float time, Se4b0_Arr<Se4b0_Body*>* b
             S91_visit(body, reinterpret_cast<S91_Instance*>(body->slaves[k])->internal, level, time, states, outBodies, outItems);
         int n = outItems->m_iElementCount - firstItem;
         if (n > 1)
-            FUN_00990430(outItems->m_data + firstItem, 0, n - 1, (void*)FUN_0098c240);
+            FUN_00990430(outItems->m_data + firstItem, 0, n - 1, (void*)hkLs_toiActivateConstraintsLinkingToFixedAndKeyframedEntities_2);
         n = outBodies->m_iElementCount - firstBody;
         if (n > 1)
             FUN_00990430(outBodies->m_data + firstBody, 0, n - 1, (void*)FUN_0098c220);
@@ -4227,7 +4229,7 @@ struct Dispatcher {
     unsigned unk04, unk08, unk0c;
     int enabled;
     void __thiscall FUN_00d97050();
-    void __thiscall FUN_00d97060();
+    void __thiscall Destroy_sTestFile10();
 };
 struct Allocator {
     virtual void slot00(); virtual void slot04();
@@ -4457,7 +4459,7 @@ struct RenderParams {
     unsigned unk338;
     unsigned batchCount;
     void __thiscall EnterLock(unsigned);
-    void __thiscall FUN_00c91210(unsigned);
+    void __thiscall hkpWorld_unlockIslandForConstraintUpdate_2(unsigned);
 };
 struct CompressedBounds {
     unsigned minX, minY, minZ;
@@ -4546,7 +4548,8 @@ static __forceinline void Trace(unsigned char* event, unsigned char* category=0)
     }
 }
 // @f3 0x0098df40
-// FUN_00d0d3f0 (0x0098df40): Havok 5.5.0 hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous (hkpInternal):
+// name: medium confidence, the symbol link and a separate reading agree
+// hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous (0x0098df40): Havok 5.5.0 hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous (hkpInternal):
 // runs the broad phase for a set of entities of one island: gathers their expanded integer AABBs (recomputing an
 // invalid one), updates them in the 3-axis sweep broad phase under its lock, removes duplicate pairs, waits for the
 // solver's export, then removes and adds the collision agents of the changed pairs with the island locked.
@@ -4557,7 +4560,7 @@ static __forceinline void Trace(unsigned char* event, unsigned char* category=0)
 // which no SDK header ships, is declared from the hkpInternal library's debug records, with the bodies of its two inline
 // helpers (waitForSolverExport, removeAndAddPairs) written from the library's object code; they do not use the object,
 // and are static and public here. In the SDK the function is a member of hkpContinuousSimulation; its object is used only by a
-// debug-build assert, so the release code is the same as for the unit's __stdcall declaration of FUN_00d0d3f0, under
+// debug-build assert, so the release code is the same as for the unit's __stdcall declaration of hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous, under
 // which it is defined here, its parameters bound to the SDK's types at the top of the body. The clock read in
 // hkMonitorStream::TimerCommand::setTime is the SDK's own two-instruction block, the one the kit accepts: the plain
 // __rdtsc() form gives 1308 bytes of the function's 1364.
@@ -6190,11 +6193,11 @@ __forceinline void hkpContinuousSimulation::removeAndAddPairs( hkpWorld* world, 
 struct Source;
 struct RenderParams;
 
-// The function under the unit's declaration of FUN_00d0d3f0: its four parameters are the island's entities, their
+// The function under the unit's declaration of hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous: its four parameters are the island's entities, their
 // number, the world and the solver's export flag (the SDK's hkpEntity**, int, hkpWorld* and hkChar*).
 // pdb: hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous | hkpContinuousSimulation.obj | fnv360_0822_retail, strset, low
 // pdb params: entities, numEntities, world, exportFinished
-void __stdcall FUN_00d0d3f0(Source** sources, int count, RenderParams* context, void* marker)
+void __stdcall hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(Source** sources, int count, RenderParams* context, void* marker)
 {
 	using namespace f3m_0098df40;
 	hkpEntity** entities = reinterpret_cast<hkpEntity**>( sources );
@@ -6306,7 +6309,7 @@ struct S00d0d8b0_Out {
 };
 struct S00d0d8b0_Obj {
     void QueueToiEvent(S00d0d8b0_Out* out, ThingX* x);
-    void FUN_00d0d8b0(S00d0d8b0_Coll* coll, ThingP* p);
+    void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(S00d0d8b0_Coll* coll, ThingP* p);
 };
 static __forceinline void WriteClock(const char* name) {
     MonitorStreamD0* s = (MonitorStreamD0*)TlsGetValue(DAT_0126835c);
@@ -6323,7 +6326,7 @@ static __forceinline void WriteClock(const char* name) {
     }
 }
 // @f3 0x0098dae0
-// Proposed name (inferred, medium confidence): hkpContinuousSimulation::collideIslandNarrowPhaseContinuous
+// name: inferred, medium confidence: hkpContinuousSimulation::collideIslandNarrowPhaseContinuous
 namespace Task2273 {
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d2e4[],DAT_00e32798[];
@@ -6446,10 +6449,10 @@ virtual void v58();
 virtual void v5c();
 virtual Flag Query(int);int state;};
 extern State* DAT_010f3400;
-void __cdecl FUN_00999610(ThingX*,NativeP*,NativeOut*,ThingVCallObject*);
-struct NativeObj{void FUN_0098c830(NativeOut*,ThingX*);};
+void __cdecl hkAgentNnMachine_ProcessAgent(ThingX*,NativeP*,NativeOut*,ThingVCallObject*);
+struct NativeObj{void hkpContinuousSimulation_addToiEvent(NativeOut*,ThingX*);};
 }
-void S00d0d8b0_Obj::FUN_00d0d8b0(S00d0d8b0_Coll* originalColl,ThingP* originalP){
+void S00d0d8b0_Obj::hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(S00d0d8b0_Coll* originalColl,ThingP* originalP){
  using namespace Task2273;
  NativeColl* coll=(NativeColl*)originalColl;NativeP* p=(NativeP*)originalP;
  unsigned char* end;
@@ -6460,12 +6463,12 @@ void S00d0d8b0_Obj::FUN_00d0d8b0(S00d0d8b0_Coll* originalColl,ThingP* originalP)
  if(i==coll->m_kSectors.GetLogicalSize())end=rec+coll->m_lastSize;else end=rec+0x200;
  while(rec<end){ThingX* x=(ThingX*)rec;int kind=(signed char)x->m_bKind;int a=x->m_iA;int b=x->m_iB;
  p->entries=(ThingEntry*)(p->table+kind*64+0x1c20);p->cached=p->entries->m_iValue;
- out.reset();FUN_00999610(x,p,&out,x->m_pObject);
+ out.reset();hkAgentNnMachine_ProcessAgent(x,p,&out,x->m_pObject);
  State* state=Task2273::DAT_010f3400;
  if(!state->Query(0).value){state->state=1;Task2273::WriteClock(DAT_00e32798);return;}
  if(state->state==1){state->state=1;Task2273::WriteClock(DAT_00e32798);return;}
  if(out.m_firstFree!=&out.m_akContactPoints[0])x->m_pObject->v18(a,b,p,&out);
- if(out.hasToi())((NativeObj*)this)->FUN_0098c830(&out,x);
+ if(out.hasToi())((NativeObj*)this)->hkpContinuousSimulation_addToiEvent(&out,x);
  rec+=rec[3];
  }
  }
@@ -6508,7 +6511,7 @@ public:
     inline Heap& heap() {return *regular;}
 };
 struct ArrayOps {
-    static __declspec(nothrow) void __cdecl FUN_00c908c0(Heap&,void*,int,int) throw();
+    static __declspec(nothrow) void __cdecl InitSetting_iMaxArrowsInQuiver(Heap&,void*,int,int) throw();
     static __declspec(nothrow) void __cdecl ResizeAudioStream(Heap&,void*,int) throw();
     __forceinline static void GrowArray(Heap& a,void* p,int n) {ResizeAudioStream(a,p,n);}
 };
@@ -6553,7 +6556,7 @@ public:
         data=0;flags=Borrowed;
     }
     __forceinline void reserveWith(Heap& a,int n) {
-        const int capacity=getCapacity();if(capacity<n) {int doubled=2*capacity;int requested=(n<doubled)?doubled:n;ArrayOps::FUN_00c908c0(a,this,requested,sizeof(T));}
+        const int capacity=getCapacity();if(capacity<n) {int doubled=2*capacity;int requested=(n<doubled)?doubled:n;ArrayOps::InitSetting_iMaxArrowsInQuiver(a,this,requested,sizeof(T));}
     }
     __forceinline void pushBackUnchecked(const T& value) {
         copyElements(data+size,1,value);++size;
@@ -6735,26 +6738,26 @@ struct TraceStream {
     void __cdecl dontPrintf(const char*,const char*,...);
 };
 __declspec(nothrow) void FUN_00cf1b10(float,hkMotionState&) throw();
-__declspec(nothrow) void FUN_00d892d0() throw();
+__declspec(nothrow) void DestroySetting_fFurnitureMarker19DeltaZ() throw();
 __declspec(nothrow) void FUN_00d88670(Resources&,DynamicNode* const*,int) throw();
 __declspec(nothrow) BoolFlag FUN_00d88310(Resources&,DynamicNode**,int) throw();
 __declspec(nothrow) BoolFlag CheckTotalsWithinLimits(Resources&,Constraint**,int) throw();
 __declspec(nothrow) void FUN_00d88340(Resources&,int) throw();
 __declspec(nothrow) void FUN_00d88760(Resources&,Constraint**,int,List<SchemaRecord>&) throw();
 __declspec(nothrow) void FUN_00d0cb00(Resources&,ProcessInput&,List<SchemaRecord>&,int&,Constraint::ConstraintPriority,StateTable&,const List<DynamicNode*>&,List<DynamicNode*>&) throw();
-__declspec(nothrow) void FUN_00d0e4b0(ProcessInput&,Constraint::ConstraintPriority,float,const List<DynamicNode*>&,StateTable&,List<DynamicNode*>&,List<Constraint*>&) throw();
+__declspec(nothrow) void hkLs_toiActivateEntitiesAndCheckConstraints_2(ProcessInput&,Constraint::ConstraintPriority,float,const List<DynamicNode*>&,StateTable&,List<DynamicNode*>&,List<Constraint*>&) throw();
 __declspec(nothrow) void FUN_00d0cde0(float,SolverIsland*,StateTable&,List<DynamicNode*>&) throw();
-__declspec(nothrow) void FUN_00cc0ea0(DynamicNode*,const CollisionInput&) throw();
-__declspec(nothrow) void FUN_00d0bf30(Resources&,const List<DynamicNode*>&) throw();
+__declspec(nothrow) void CombatGroupStrategyAdvance_Execute(DynamicNode*,const CollisionInput&) throw();
+__declspec(nothrow) void InitHkClass_hkxVertexVectorDataChannel_2(Resources&,const List<DynamicNode*>&) throw();
 __declspec(nothrow) BoolFlag CollectMatchingEntries(Resources&,const List<SchemaRecord>&,ProcessInput&,List<Violation>*) throw();
 __declspec(nothrow) void FUN_00d8aac0(const ResourceInfo&,Schema*,Accumulator*,SolverElement*) throw();
 __declspec(nothrow) void FUN_00d88580(const ResourceInfo&,const TimeInterval&,const Accumulator*,DynamicNode* const*,int) throw();
 __declspec(nothrow) void UpdateIslandMotionStates(SolverIsland*,StateTable&,Resources&) throw();
 __declspec(nothrow) void PartitionMotionPairs(List<SchemaRecord>&,int&,int) throw();
-__declspec(nothrow) void FUN_00d0c6d0(List<SchemaRecord>&,int&,StateTable&) throw();
+__declspec(nothrow) void hkLs_toiActivateConstraintsLinkingActivatedEntities_2(List<SchemaRecord>&,int&,StateTable&) throw();
 
 struct SweepView {hkVector4 center0,center1,rotation0,rotation1,localCenter;};
-struct RotationSetter {__declspec(nothrow) void FUN_00cb2d90(void*);};
+struct RotationSetter {__declspec(nothrow) void hkRotation_set_2(void*);};
 struct TransformView {hkRotation rotation;hkVector4 translation;};
 __declspec(nothrow) void FUN_00cf1510(const SweepView&,float,TransformView&) throw();
 __forceinline void updateEntity(DynamicNode* node,float time) {
@@ -6762,7 +6765,7 @@ __forceinline void updateEntity(DynamicNode* node,float time) {
     FUN_00cf1510(*reinterpret_cast<SweepView*>(&m->m_vCenterOfMass0),time,*reinterpret_cast<TransformView*>(m));
 }
 __forceinline void restoreState(hkMotionState* m) {
-    reinterpret_cast<RotationSetter*>(m)->FUN_00cb2d90(&m->m_qRotation1);
+    reinterpret_cast<RotationSetter*>(m)->hkRotation_set_2(&m->m_qRotation1);
     __m128 center=m->m_vCenterOfMassLocal.m_vComponents;
     __m128 y=_mm_mul_ps(_mm_shuffle_ps(center,center,0x55),m->m_rotation.m_kColumn1.m_vComponents);
     __m128 x=_mm_mul_ps(_mm_shuffle_ps(center,center,0),m->m_rotation.m_kColumn0.m_vComponents);
@@ -6793,9 +6796,10 @@ struct SolveConstraint {
 };
 struct SolveRecord { SolveConstraint* constraint; void* schema; float depth; };
 extern "C" __declspec(nothrow) int __cdecl FUN_00d9f6f0(void*,void*,void*,int,float*) throw();
-extern "C" __declspec(nothrow) int __cdecl FUN_00d0bd30(float,SolveRecord*,float*,int,void*) throw();
+extern "C" __declspec(nothrow) int __cdecl hkLs_areVelocitiesOk_2(float,SolveRecord*,float*,int,void*) throw();
 
 // @f3 0x0098ec70
+// name: medium confidence, the symbol link and a separate reading agree
 // Fallout 3 copy of Havok 5.5.0 hkLs_localizedSolveToi (hkpContinuousSimulation.cpp), written on the SDK headers;
 // the same-file callees whose bodies the original file showed the compiler are defined above it (SDK records).
 namespace hk550 {
@@ -8525,7 +8529,7 @@ struct DynamicNode;
 struct StateTable;
 template <class T> class List;
 // pdb: hkLs_localizedSolveToi | hkpContinuousSimulation.obj | tesv_win, call_gap_sim, low
-int FUN_00d0f300( const Limits& limits, Resources& resources, PairEvent& pairEvent, ResourceManager& manager, Scene* scene, List<DynamicNode*>& active, StateTable& states, float ) {
+int hkLs_localizedSolveToi( const Limits& limits, Resources& resources, PairEvent& pairEvent, ResourceManager& manager, Scene* scene, List<DynamicNode*>& active, StateTable& states, float ) {
 	using namespace hk550;
 	using hk550::hkBool;
 	using hk550::hkMotionState;
@@ -8925,7 +8929,7 @@ struct Owner {
 extern int DAT_010cd45c;
 
 AllocHolder *__cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(Allocator *allocator, void *data, unsigned int capacity, unsigned int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(Allocator *allocator, void *data, unsigned int capacity, unsigned int elemSize);
 
 }  // namespace fnv_00d0d020
 
@@ -9212,7 +9216,7 @@ struct Self {
     int m_1b8;
     int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC;
     int unkE0;
-    void FUN_00d0d3f0(Elem** data, int n, Arg0* a0, int z);
+    void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(Elem** data, int n, Arg0* a0, int z);
     __forceinline void process(Arg0*, Elem**, int, void*);
     __forceinline void release(Entry70&);
     __forceinline void scan(const Island*,const SolverFlagView&,Arr70&);
@@ -9233,11 +9237,11 @@ __forceinline void Self::release(Entry70& event) {
 }
 __forceinline void Self::process(Arg0* world,Elem** data,int count,void* input) {
     if(count) {
-        FUN_00d0d3f0(data,count,world,0);
+        hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(data,count,world,0);
         if(DAT_01269200!=1)notify(data,count,input,&m_arr30.unk0c);
     }
 }
-int __cdecl FUN_00d0f300(const EventQuery&,SolverState&,Entry70&,PhaseObj&,Arg0*,PtrArr&,SolverFlagView&,float);
+int __cdecl hkLs_localizedSolveToi(const EventQuery&,SolverState&,Entry70&,PhaseObj&,Arg0*,PtrArr&,SolverFlagView&,float);
 
 struct SolveConstraint;
 
@@ -9285,22 +9289,22 @@ struct AdvanceSimulation {
     Res* m_p28;
     DWORD unk2C,unk30;
     DWORD m_34;
-    Res* FUN_00cf8820() throw();
+    Res* hkpSimulation_reCollideAfterStepFailure() throw();
     float hkpSimulation_snapSimulateTimeAndGetTimeToAdvanceTo() throw();
     Res* hkpContinuousSimulation_handleAllToisTill(float f) throw();
-    Res* FUN_00d0ed10();
+    Res* hkpContinuousSimulation_advanceTimeInternal();
 };
 
-// Under timers, calls FUN_00cf8820 if m_p28 is set, else hkpContinuousSimulation_handleAllToisTill when m_34 is set; returns the Res found, or clears m_p28 and returns null.
+// Under timers, calls hkpSimulation_reCollideAfterStepFailure if m_p28 is set, else hkpContinuousSimulation_handleAllToisTill when m_34 is set; returns the Res found, or clears m_p28 and returns null.
 // @fnv 0x00d0ed10
-// Proposed name (inferred, low confidence): hkpContinuousSimulation::advanceTimeInternal
-Res* AdvanceSimulation::FUN_00d0ed10()
+// name: inferred, medium confidence (two separate readings agree): hkpContinuousSimulation::advanceTimeInternal
+Res* AdvanceSimulation::hkpContinuousSimulation_advanceTimeInternal()
 {
     HK_TIME_CODE_BLOCK("Simulate", HK_NULL);
     if (m_p28)
     {
         HK_TIME_CODE_BLOCK("reCollideAfterStepFailure", HK_NULL);
-        Res* q = FUN_00cf8820();
+        Res* q = hkpSimulation_reCollideAfterStepFailure();
         if (q)
             return q;
     }

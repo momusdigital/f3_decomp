@@ -102,13 +102,13 @@ class hkpSimpleShapePhantomD1F5 : public FUN_00ca9520_class
     hkArrayD1F5<hkpSimpleShapePhantomCollisionDetailD1F5> m_kCollisionDetails;
     hkBoolD1F5 m_bOrderDirty;
 
-    void FUN_00d1f5a0(hkpCollidableD1F5* pkCollidable) throw();
+    void hkpSimpleShapePhantom_removeOverlappingCollidable(hkpCollidableD1F5* pkCollidable) throw();
 };
 
 // @f3 0x0099e780
 // pdb: hkpSimpleShapePhantom::removeOverlappingCollidable | hkpSimpleShapePhantom.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: collidable
-void hkpSimpleShapePhantomD1F5::FUN_00d1f5a0(hkpCollidableD1F5* pkCollidable) throw()
+void hkpSimpleShapePhantomD1F5::hkpSimpleShapePhantom_removeOverlappingCollidable(hkpCollidableD1F5* pkCollidable) throw()
 {
     char* self = reinterpret_cast<char*>(this);
     if (pkCollidable->getShape() != 0)

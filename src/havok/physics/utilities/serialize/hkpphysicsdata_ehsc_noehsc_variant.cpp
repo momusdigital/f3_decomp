@@ -386,10 +386,10 @@ class hkpWorld
         ((unsigned short*)p)[2] = (unsigned short)size;
         return p;
     }
-    hkpWorld* FUN_00c95a80(const FUN_00553540* info, unsigned int version = 0x111d4) throw();
+    hkpWorld* Constructor(const FUN_00553540* info, unsigned int version = 0x111d4) throw();
     __forceinline hkpWorld(const FUN_00553540* info) throw()
     {
-        FUN_00c95a80(info, 0x111d4);
+        Constructor(info, 0x111d4);
     }
     void FUN_00c97f80(hkpPhysicsSystem* system) throw();
     void hkpWorld_updateCollisionFilterOnWorld(int a, int b) throw();
@@ -750,11 +750,11 @@ struct SplitSystem : SplitRef
     }
 
     void AddShape(SplitBody*);
-    void FUN_00d064f0(void*);
-    void FUN_00d06540(SplitConstraint*);
-    void FUN_00d06590(SplitAction*);
+    void Init_hkpExtendedMeshShapeShapesSubpartClass(void*);
+    void hkpPhysicsSystem_addConstraint_2(SplitConstraint*);
+    void addAction(SplitAction*);
     void FUN_00d06130(int);
-    void FUN_00d061b0(int);
+    void Init_hkpTypedBroadPhaseHandleClass(int);
     void FUN_00d061f0(int);
     __forceinline const SplitArray<SplitBody*>& getRigidBodies() const
     {
@@ -962,7 +962,7 @@ static __forceinline void moveConnected(SplitSystem* from, SplitSystem* to, Spli
 }
 
 // @f3 0x009d8f20
-// Proposed name (inferred, medium confidence): hkpPhysicsData::splitPhysicsSystems
+// name: inferred, medium confidence: hkpPhysicsData::splitPhysicsSystems
 extern const char DAT_00e32744[];
 extern const char DAT_00e80160[];
 extern const char DAT_00e80174[];
@@ -974,7 +974,7 @@ extern TlsAccess DAT_00d9b080;
 struct ThreadMemory
 {
     void* FUN_008f6d30(unsigned int, int);
-    void FUN_008f6d90(void*, unsigned int, int);
+    void hkThreadMemory_deallocateChunk(void*, unsigned int, int);
 };
 struct LegacyBody;
 struct LegacySystem;
@@ -990,7 +990,7 @@ template<class T> struct LegacyArray
         {
             int count = capacity & 0x3fffffff;
             ThreadMemory* tls=(ThreadMemory*)DAT_00d9b080(DAT_010f3170);
-            tls->FUN_008f6d90(data,count*sizeof(T),0x17);
+            tls->hkThreadMemory_deallocateChunk(data,count*sizeof(T),0x17);
         }
     }
     __forceinline int GetLogicalSize() const { return size; }
@@ -1003,10 +1003,10 @@ template<class T> struct LegacyArray
     }
     __forceinline void AddBack(const T& value);
 };
-extern void __cdecl FUN_00901f10(void*, int);
+extern void __cdecl hkArrayUtil__reserveMore(void*, int);
 template<class T> __forceinline void LegacyArray<T>::AddBack(const T& value)
 {
-    if (size == (capacity & 0x3fffffff)) FUN_00901f10(this,sizeof(T));
+    if (size == (capacity & 0x3fffffff)) hkArrayUtil__reserveMore(this,sizeof(T));
     data[size] = value;
     ++size;
 }
@@ -1101,10 +1101,10 @@ struct LegacySystem : SplitRef
     unsigned long userData;
     SplitBool active;
     LegacySystem* FUN_0098a090();
-    void FUN_00989f70(LegacyBody*);
-    void FUN_0098a040(LegacyAction*);
+    void hkpPhysicsSystem_addRigidBody(LegacyBody*);
+    void hkpPhysicsSystem_addAction(LegacyAction*);
     void hkpPhysicsSystem_addConstraint(LegacyConstraint*);
-    void FUN_00989fb0(void*);
+    void hkpPhysicsSystem_addPhantom(void*);
     void FUN_00989e90(int);
     void FUN_00989ef0(int);
     void hkpPhysicsSystem_removeConstraint(int);
@@ -1134,7 +1134,7 @@ static __forceinline LegacySystem* makeSystemTls(TlsAccess access=DAT_00d9b080)
     return p->FUN_0098a090();
 }
 typedef int LegacySystem::*LegacyMember;
-static void FUN_009d8c20(LegacySystem* from, LegacySystem* volatile toArg, LegacyMember encoded)
+static void hkpPhysicsSystem_removeRigidBody_2(LegacySystem* from, LegacySystem* volatile toArg, LegacyMember encoded)
 {
     LegacySystem* to=toArg;
     LegacyBody* body;
@@ -1144,7 +1144,7 @@ static void FUN_009d8c20(LegacySystem* from, LegacySystem* volatile toArg, Legac
     if (toIndex == -1 && fromIndex != -1)
     {
         to->setActive(to->isActive() || body->FUN_0090b0e0());
-        to->FUN_00989f70(body);
+        to->hkpPhysicsSystem_addRigidBody(body);
         from->FUN_00989e90(fromIndex);
     }
 }
@@ -1152,20 +1152,20 @@ static __forceinline void moveConnected(LegacySystem* from, LegacySystem* to, Le
 {
     LegacyMember encoded;
     memcpy(&encoded,&body,4);
-    FUN_009d8c20(from,to,encoded);
+    hkpPhysicsSystem_removeRigidBody_2(from,to,encoded);
 }
 static __forceinline void splitLegacy(const LegacySystem* source, LegacyOutput& output)
 {
     TlsAccess firstAccess = DAT_00d9b080;
     LegacySystem* remaining = makeSystemTls(firstAccess);
     for (int i = 0; i < source->getRigidBodies().GetLogicalSize(); ++i)
-        remaining->FUN_00989f70(source->getRigidBodies()[i]);
+        remaining->hkpPhysicsSystem_addRigidBody(source->getRigidBodies()[i]);
     for (int i = 0; i < source->getActions().GetLogicalSize(); ++i)
-        remaining->FUN_0098a040(source->getActions()[i]);
+        remaining->hkpPhysicsSystem_addAction(source->getActions()[i]);
     for (int i = 0; i < source->getConstraints().GetLogicalSize(); ++i)
         remaining->hkpPhysicsSystem_addConstraint(source->getConstraints()[i]);
     for (int i = 0; i < source->getPhantomArray().GetLogicalSize(); ++i)
-        remaining->FUN_00989fb0(source->getPhantomArray()[i]);
+        remaining->hkpPhysicsSystem_addPhantom(source->getPhantomArray()[i]);
 
     const LegacyArray<LegacyBody*>& bodies = remaining->getRigidBodies();
     LegacySystem* fixed = makeSystemTls(firstAccess);
@@ -1177,7 +1177,7 @@ static __forceinline void splitLegacy(const LegacySystem* source, LegacyOutput& 
     {
         if (bodies[i]->isFixed())
         {
-            fixed->FUN_00989f70(bodies[i]);
+            fixed->hkpPhysicsSystem_addRigidBody(bodies[i]);
             remaining->FUN_00989e90(i);
         }
         else
@@ -1208,7 +1208,7 @@ static __forceinline void splitLegacy(const LegacySystem* source, LegacyOutput& 
         component->SetParentObject(DAT_00e80160);
         component->setUserData(remaining->getUserData());
         component->setActive(bodies[0]->FUN_0090b0e0());
-        component->FUN_00989f70(bodies[0]);
+        component->hkpPhysicsSystem_addRigidBody(bodies[0]);
         remaining->FUN_00989e90(0);
         bool changed = true;
         while (changed)
@@ -1243,7 +1243,7 @@ static __forceinline void splitLegacy(const LegacySystem* source, LegacyOutput& 
                         if (participants[k] == current)
                         {
                             changed = true;
-                            component->FUN_0098a040(actions[i]);
+                            component->hkpPhysicsSystem_addAction(actions[i]);
                             remaining->hkpPhysicsSystem_removeConstraint(i);
                             moved = true;
                             for (int l = 0; l < participants.GetLogicalSize(); ++l)
@@ -1266,12 +1266,12 @@ static __forceinline void splitLegacy(const LegacySystem* source, LegacyOutput& 
             if (body->getMotionType() == 6)
             {
                 keyframed->setActive(keyframed->isActive() || active);
-                keyframed->FUN_00989f70(body);
+                keyframed->hkpPhysicsSystem_addRigidBody(body);
             }
             else
             {
                 moving->setActive(moving->isActive() || active);
-                moving->FUN_00989f70(body);
+                moving->hkpPhysicsSystem_addRigidBody(body);
             }
             delete component;
         }
@@ -1300,13 +1300,13 @@ static __forceinline void splitLegacy(const LegacySystem* source, LegacyOutput& 
         phantomGroup->setUserData(remaining->getUserData());
         output.m_kPhantoms = phantomGroup;
         for (int i = 0; i < phantoms.GetLogicalSize(); ++i)
-            phantomGroup->FUN_00989fb0(phantoms[i]);
+            phantomGroup->hkpPhysicsSystem_addPhantom(phantoms[i]);
     }
     else
         output.m_kPhantoms = 0;
     delete remaining;
 }
-void FUN_00d4c3b0(const SplitSystem* source, SplitOutput& output)
+void hkpPhysicsData_splitPhysicsSystems(const SplitSystem* source, SplitOutput& output)
 {
     splitLegacy((const LegacySystem*)source, (LegacyOutput&)output);
 }

@@ -35,7 +35,8 @@ unsigned __stdcall FUN_00c21cb6(unsigned a)
 
 // pdb: XShowAchievementsUI | uiapithunk.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: dwUserIndex
-unsigned __stdcall FUN_00c21cbc(unsigned a)
+// name: medium confidence, the symbol link and a separate reading agree
+unsigned __stdcall XShowAchievementsUI(unsigned a)
 {
     return IMP_00d9b408(a);
 }
@@ -77,7 +78,7 @@ unsigned __stdcall FUN_00c21ce0(unsigned a)
 }
 
 // pdb: RtlUnwind | KERNEL32.dll | tesv_win, call_seq, medium
-unsigned __stdcall FUN_00c21d34(unsigned a)
+unsigned __stdcall crt_RtlUnwind(unsigned a)
 {
     return IMP_00d9b18c(a);
 }

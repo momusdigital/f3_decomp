@@ -21,14 +21,14 @@ struct hkLayerFilter
     hkBoolC m_defaultResult;
     int m_layerMasks[32];
 
-    hkBoolC FUN_00e455f0(int mask, int value);
+    hkBoolC hkpGroupCollisionFilter_isCollisionEnabled(int mask, int value);
 };
 
 // Returns m_defaultResult if mask or value is zero, otherwise ORs selected m_layerMasks entries per mask bits and returns whether value overlaps the result.
 // @fnv 0x00e455f0
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | fnv360_0822_retail, call_seq, high
 // pdb params: groupA, groupB
-hkBoolC hkLayerFilter::FUN_00e455f0(int mask, int value)
+hkBoolC hkLayerFilter::hkpGroupCollisionFilter_isCollisionEnabled(int mask, int value)
 {
     if (mask == 0 || value == 0)
     {
@@ -119,7 +119,7 @@ class hkpCollidableCollidableFilterE459
 class hkpShapeCollectionFilterE459
 {
   public:
-    virtual hkBoolE459 FUN_00e45910(const hkpCollisionInputE459& input, const hkpCdBodyE459& a, const hkpCdBodyE459& b,
+    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_4(const hkpCollisionInputE459& input, const hkpCdBodyE459& a, const hkpCdBodyE459& b,
                                     const hkpShapeContainerE459& containerShapeA,
                                     const hkpShapeContainerE459& containerShapeB, unsigned int keyA,
                                     unsigned int keyB) const = 0;
@@ -129,17 +129,17 @@ class hkpGroupCollisionFilterE459 : public hkReferencedObjectE459,
                                     public hkpShapeCollectionFilterE459
 {
   public:
-    hkBoolE459 FUN_00e455f0(unsigned int infoA, unsigned int infoB) const;
-    virtual hkBoolE459 FUN_00e45910(const hkpCollisionInputE459& input, const hkpCdBodyE459& a, const hkpCdBodyE459& b,
+    hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled(unsigned int infoA, unsigned int infoB) const;
+    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_4(const hkpCollisionInputE459& input, const hkpCdBodyE459& a, const hkpCdBodyE459& b,
                                     const hkpShapeContainerE459& containerShapeA,
                                     const hkpShapeContainerE459& containerShapeB, unsigned int keyA,
                                     unsigned int keyB) const;
 };
-// Gets the filter info for each shape key from its container and returns FUN_00e455f0 applied to both values.
+// Gets the filter info for each shape key from its container and returns hkpGroupCollisionFilter_isCollisionEnabled applied to both values.
 // @fnv 0x00e45910
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB
-hkBoolE459 hkpGroupCollisionFilterE459::FUN_00e45910(const hkpCollisionInputE459& input, const hkpCdBodyE459& a,
+hkBoolE459 hkpGroupCollisionFilterE459::hkpGroupCollisionFilter_isCollisionEnabled_4(const hkpCollisionInputE459& input, const hkpCdBodyE459& a,
                                                      const hkpCdBodyE459& b,
                                                      const hkpShapeContainerE459& containerShapeA,
                                                      const hkpShapeContainerE459& containerShapeB, unsigned int keyA,
@@ -147,7 +147,7 @@ hkBoolE459 hkpGroupCollisionFilterE459::FUN_00e45910(const hkpCollisionInputE459
 {
     unsigned int infoA = containerShapeA.GetFilterInfoForKey(keyA);
     unsigned int infoB = containerShapeB.GetFilterInfoForKey(keyB);
-    return FUN_00e455f0(infoA, infoB);
+    return hkpGroupCollisionFilter_isCollisionEnabled(infoA, infoB);
 }
 
 namespace fnv_00e45950 {
@@ -201,7 +201,7 @@ class hkpRayShapeCollectionFilterE459
 {
   public:
     virtual ~hkpRayShapeCollectionFilterE459();
-    virtual hkBoolE459 FUN_00e45950(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
+    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_5(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
                                     const hkpShapeContainerE459& bContainer, int bKey) const = 0;
 };
 
@@ -218,20 +218,20 @@ class hkpGroupCollisionFilterE459 : public hkReferencedObjectE459,
                                     public hkpRayCollidableFilterE459
 {
   public:
-    hkBoolE459 FUN_00e455f0(unsigned int infoA, unsigned int infoB) const;
-    virtual hkBoolE459 FUN_00e45950(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
+    hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled(unsigned int infoA, unsigned int infoB) const;
+    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_5(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
                                     const hkpShapeContainerE459& bContainer, int bKey) const;
 };
 
-// Gets the filter info for the shape key from the container and returns the result of FUN_00e455f0 with the input filter info.
+// Gets the filter info for the shape key from the container and returns the result of hkpGroupCollisionFilter_isCollisionEnabled with the input filter info.
 // @fnv 0x00e45950
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: aInput, shape, bContainer, bKey
-hkBoolE459 hkpGroupCollisionFilterE459::FUN_00e45950(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
+hkBoolE459 hkpGroupCollisionFilterE459::hkpGroupCollisionFilter_isCollisionEnabled_5(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
                                                      const hkpShapeContainerE459& bContainer, int bKey) const
 {
     unsigned int infoB = bContainer.GetFilterInfoForKey(bKey);
-    return FUN_00e455f0(aInput.m_uiFilterInfo, infoB);
+    return hkpGroupCollisionFilter_isCollisionEnabled(aInput.m_uiFilterInfo, infoB);
 }
 }  // namespace fnv_00e45950
 

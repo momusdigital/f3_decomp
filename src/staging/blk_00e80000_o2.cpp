@@ -53,11 +53,11 @@ int __thiscall FUN_00e87ea0_Class::CallVirtualWithFlags(void* pObject)
 }
 
 struct FUN_00e88710_Class {
-    void __thiscall FUN_00e88710(float* a, float* b);
+    void __thiscall NiD3DRenderState_GetCameraNearAndFar(float* a, float* b);
 };
 // @fnv 0x00e88710
-// Proposed name (inferred, medium confidence): NiD3DRenderState::GetCameraNearAndFar
-void __thiscall FUN_00e88710_Class::FUN_00e88710(float* a, float* b)
+// name: inferred, medium confidence: NiD3DRenderState::GetCameraNearAndFar
+void __thiscall FUN_00e88710_Class::NiD3DRenderState_GetCameraNearAndFar(float* a, float* b)
 {
     *a = *(float*)((char*)this + 0x78);
     *b = *(float*)((char*)this + 0x7c);
@@ -121,12 +121,13 @@ extern int DAT_010efc34;
 void __cdecl FUN_00e68830();
 
 struct FUN_00e8aa40_Class {
-    int __thiscall FUN_00e8aa40(bool flag);
+    int __thiscall NiDX9SourceCubeMapData_VectorDeletingDestructor(bool flag);
 };
 
 // @fnv 0x00e8aa40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDX9SourceCubeMapData::`vector deleting destructor' | NiDX9SourceCubeMapData.obj | tesv_win, objrun_prop, low
-int __thiscall FUN_00e8aa40_Class::FUN_00e8aa40(bool abFree)
+int __thiscall FUN_00e8aa40_Class::NiDX9SourceCubeMapData_VectorDeletingDestructor(bool abFree)
 {
     *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010efc34);
     FUN_00e68830();
@@ -138,7 +139,7 @@ int __thiscall FUN_00e8aa40_Class::FUN_00e8aa40(bool abFree)
 // @fnv 0x00e8b490
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,CombatThreat *> >,unsigned int,CombatThreat *>::SetValue | CombatThreatMap.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkItem, key, val
-void __stdcall FUN_00e8b490(int* paiValues, int iFirst, int iSecond)
+void __stdcall NiTMapBase_SetValue_10(int* paiValues, int iFirst, int iSecond)
 {
     paiValues[1] = iFirst;
     paiValues[2] = iSecond;
@@ -157,18 +158,18 @@ void FUN_00e933d0()
     DAT_0126fa14 = 0;
 }
 
-extern "C" void __cdecl FUN_00e93400();
+extern "C" void __cdecl ExtraFollower_Destructor();
 struct MemoryManager { void __thiscall Deallocate(void*); };
 extern MemoryManager g_memoryManager;
 struct FUN_00e93650_Class {
-    void* __thiscall FUN_00e93650(int unused);
+    void* __thiscall ExtraFollower_ScalarDeletingDestructor(int unused);
 };
-// Calls FUN_00e93400, then deallocates this via g_memoryManager if the low bit of the argument is set, and returns this.
+// Calls ExtraFollower_Destructor, then deallocates this via g_memoryManager if the low bit of the argument is set, and returns this.
 // @fnv 0x00e93650
 // pdb: ExtraFollower::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_retail, vtable, high
-void* __thiscall FUN_00e93650_Class::FUN_00e93650(int aiFlags)
+void* __thiscall FUN_00e93650_Class::ExtraFollower_ScalarDeletingDestructor(int aiFlags)
 {
-    FUN_00e93400();
+    ExtraFollower_Destructor();
     if (aiFlags & 1)
         g_memoryManager.Deallocate(this);
     return this;
@@ -272,12 +273,13 @@ void NiD3DShaderFactory::FUN_00e87ab0()
 }
 
 struct FUN_00e87af0_This {
-    void __thiscall FUN_00e87af0(void* renderer);
+    void __thiscall NiD3DShaderFactory_SetRenderer_2(void* renderer);
 };
 // @fnv 0x00e87af0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderFactory::SetRenderer | NiD3DShaderFactory.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: pkRenderer
-void __thiscall FUN_00e87af0_This::FUN_00e87af0(void* renderer)
+void __thiscall FUN_00e87af0_This::NiD3DShaderFactory_SetRenderer_2(void* renderer)
 {
     *(void**)((char*)this + 0x10fc) = renderer;
     if (renderer) {
@@ -294,12 +296,12 @@ void __thiscall FUN_00e87af0_This::FUN_00e87af0(void* renderer)
 }
 
 struct FUN_00e886d0_Class {
-    void __thiscall FUN_00e886d0(float a);
+    void __thiscall NiD3DRenderState_SetMaxFogValue(float a);
 };
 // Clamps a to a tiny minimum, stores it at offset 0x88, and stores 1/a - 1 at offset 0x84.
 // @fnv 0x00e886d0
-// Proposed name (inferred, medium confidence): NiD3DRenderState::SetMaxFogValue
-void __thiscall FUN_00e886d0_Class::FUN_00e886d0(float afValue)
+// name: inferred, medium confidence: NiD3DRenderState::SetMaxFogValue
+void __thiscall FUN_00e886d0_Class::NiD3DRenderState_SetMaxFogValue(float afValue)
 {
     if (afValue <= 0.0f)
         afValue = 9.999999747378752e-06f;
@@ -391,7 +393,7 @@ void __fastcall ClearFields(void* self)
     *(int*)((char*)self + 0xac) = 0;
 }
 
-extern "C" void __cdecl FUN_00aa1490(void*, unsigned int);
+extern "C" void __cdecl NiMemObject_OperatorDeleteArray(void*, unsigned int);
 struct FUN_00e89560_Class {
     void* m_ptr;
     void* m_obj;
@@ -401,7 +403,7 @@ struct FUN_00e89560_Class {
 void __thiscall FUN_00e89560_Class::FUN_00e89560()
 {
     if (m_ptr)
-        FUN_00aa1490((char*)m_ptr - 4, 0xb8);
+        NiMemObject_OperatorDeleteArray((char*)m_ptr - 4, 0xb8);
     void* obj = *(void**)((char*)this + 8);
     if (obj)
     {
@@ -420,12 +422,12 @@ struct NiConsoleRenderStateStub {
     void* m_ppVirtualMethodTable;
 };
 struct FUN_00e89760_Class {
-    void __thiscall FUN_00e89760(NiConsoleRendererStub* renderer);
+    void __thiscall NiD3DShaderProgram_SetD3DRenderer(NiConsoleRendererStub* renderer);
 };
 // @fnv 0x00e89760
 // pdb: NiD3DShaderProgram::SetD3DRenderer | NiD3DShaderProgram.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkD3DRenderer
-void __thiscall FUN_00e89760_Class::FUN_00e89760(NiConsoleRendererStub* renderer)
+void __thiscall FUN_00e89760_Class::NiD3DShaderProgram_SetD3DRenderer(NiConsoleRendererStub* renderer)
 {
     *(NiConsoleRendererStub**)((char*)this + 0x24) = renderer;
     if (renderer)
@@ -520,7 +522,7 @@ void __cdecl FUN_00e91b90()
 namespace fnv_00e91dc0 {
 struct NiD3DShaderFactory { static void __cdecl InitializePoint3(void); };
 void __cdecl AddKeyToList(int);
-void __cdecl FUN_00e91b40();
+void __cdecl NiD3DShaderProgramCreatorAsm_Create();
 void __cdecl FUN_00e91b90();
 
 }  // namespace fnv_00e91dc0
@@ -732,8 +734,8 @@ char FUN_00e8a1f0_Class::GetEntryData(int aiIndex, int* piValue, int* piField, c
 extern int DAT_010f0ac0;
 extern int DAT_0126fa50;
 // @fnv 0x00e91b40
-// Proposed name (inferred, medium confidence): NiD3DShaderProgramCreatorAsm::Create
-void __cdecl FUN_00e91b40()
+// name: inferred, medium confidence: NiD3DShaderProgramCreatorAsm::Create
+void __cdecl NiD3DShaderProgramCreatorAsm_Create()
 {
     NiD3DShaderProgramCreator* p = (NiD3DShaderProgramCreator*)BSFadeNode::operator new(0x10);
     if (p) {
@@ -831,15 +833,15 @@ void FUN_00e887d0_Class::SetFieldValues(int aiValue1, int aiValue2, int aiUnused
 struct FUN_00e88b00_Class {
     int m_auiShapeKeys[0x1100 / 4];
     virtual ~FUN_00e88b00_Class();
-    int __thiscall FUN_00e88b00();
+    int __thiscall NiD3DRenderState_Destructor();
     int __thiscall DestroyIfFlagged(bool flag);
 };
-// Calls FUN_00e88b00, then deletes this with size 0x1100 if flag bit 0 is set, and returns this.
+// Calls NiD3DRenderState_Destructor, then deletes this with size 0x1100 if flag bit 0 is set, and returns this.
 // @fnv 0x00e88bf0
 // Proposed name (inferred, medium confidence): NiD3DRenderState::ScalarDeletingDestructor
 int FUN_00e88b00_Class::DestroyIfFlagged(bool abDelete)
 {
-    FUN_00e88b00();
+    NiD3DRenderState_Destructor();
     if (abDelete & 1)
         operator delete(this, 0x1100);
     return (int)this;
@@ -847,7 +849,7 @@ int FUN_00e88b00_Class::DestroyIfFlagged(bool abDelete)
 
 // @fnv 0x00e8a240
 // pdb: NiPixelFormat::GetNumComponents | NiDX9TextureData.obj | tesv_win, call_seq, medium
-unsigned int __fastcall FUN_00e8a240(char* self, int)
+unsigned int __fastcall NiPixelFormat_GetNumComponents(char* self, int)
 {
     unsigned int count = 0;
     char* p = self + 0x14;
@@ -878,15 +880,16 @@ void __cdecl _NiFree(void*);
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
 struct FUN_00e8ceb0_Class {
-    void __thiscall FUN_00e8ceb0();
-    void* __thiscall FUN_00e8d200(bool flag);
+    void __thiscall NiD3DShaderFactory_Destructor();
+    void* __thiscall NiD3DShaderFactory_ScalarDeletingDestructor(bool flag);
 };
-// Calls FUN_00e8ceb0, then if flag bit 0 is set frees this with operator delete, and returns this.
+// Calls NiD3DShaderFactory_Destructor, then if flag bit 0 is set frees this with operator delete, and returns this.
 // @fnv 0x00e8d200
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderFactory::`scalar deleting destructor' | NiD3DShaderFactory.obj | fnv360_0822_retail, caller_sim, low
-void* FUN_00e8ceb0_Class::FUN_00e8d200(bool abFree)
+void* FUN_00e8ceb0_Class::NiD3DShaderFactory_ScalarDeletingDestructor(bool abFree)
 {
-    FUN_00e8ceb0();
+    NiD3DShaderFactory_Destructor();
     if (abFree & 1)
         operator delete(this, 0x100);
     return this;
@@ -897,7 +900,7 @@ struct FUN_00e8f800_Class {
     char m_auiShapeKeys[4];
     void* m_data;
 
-    void* __thiscall FUN_00e8f800(bool deleting);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_89(bool deleting);
 };
 
 extern unsigned char DAT_010f02b0[];
@@ -907,8 +910,9 @@ void __cdecl _NiFree(void* p);
 
 // Restores two vtable pointers, clears the map twice, releases m_data, and frees this when deleting is set.
 // @fnv 0x00e8f800
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,NiD3DShaderProgramCreator *>::`scalar deleting destructor' | NiD3DShaderProgramFactory.obj | fnv360_0721_beta, objrun_open, low
-void* __thiscall FUN_00e8f800_Class::FUN_00e8f800(bool deleting)
+void* __thiscall FUN_00e8f800_Class::NiTMapBase_ScalarDeletingDestructor_89(bool deleting)
 {
     m_vptr = DAT_010f02d0;
     reinterpret_cast<NiTMapBaseStub*>(this)->RemoveAll();
@@ -951,11 +955,11 @@ extern int DAT_010f0e30;
 void __cdecl _NiFree(void* p);
 
 struct FUN_00e93400_Class {
-    void __thiscall FUN_00e93400();
+    void __thiscall ExtraFollower_Destructor();
 };
 
 // @fnv 0x00e93400
-void __thiscall FUN_00e93400_Class::FUN_00e93400()
+void __thiscall FUN_00e93400_Class::ExtraFollower_Destructor()
 {
     char* self = reinterpret_cast<char*>(this);
     *(int*)self = (int)&DAT_010f0e30;
@@ -991,11 +995,11 @@ extern int DAT_010f0e90;
 void _NiFree(void* p);
 
 struct FUN_00e934d0_Class {
-    void FUN_00e934d0();
+    void ExtraPlayerCrimeList_Destructor();
 };
 
 // @fnv 0x00e934d0
-void FUN_00e934d0_Class::FUN_00e934d0()
+void FUN_00e934d0_Class::ExtraPlayerCrimeList_Destructor()
 {
     *(int*)this = (int)&DAT_010f0e90;
     if (*(char*)((char*)this + 0x10)) {
@@ -1047,16 +1051,16 @@ void __cdecl NiFree(void* p);
 extern int DAT_010f0e50;
 extern MemoryManager g_memoryManager;
 
-void __cdecl FUN_00e934d0();
+void __cdecl ExtraPlayerCrimeList_Destructor();
 struct FUN_00e936f0_Class {
-    void __thiscall FUN_00e934d0();
-    void* __thiscall FUN_00e936f0(bool b);
+    void __thiscall ExtraPlayerCrimeList_Destructor();
+    void* __thiscall ExtraPlayerCrimeList_ScalarDeletingDestructor(bool b);
 };
 // @fnv 0x00e936f0
 // pdb: ExtraPlayerCrimeList::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, high
-void* __thiscall FUN_00e936f0_Class::FUN_00e936f0(bool abFree)
+void* __thiscall FUN_00e936f0_Class::ExtraPlayerCrimeList_ScalarDeletingDestructor(bool abFree)
 {
-    FUN_00e934d0();
+    ExtraPlayerCrimeList_Destructor();
     if (abFree & 1)
         g_memoryManager.Deallocate(this);
     return this;
@@ -1193,12 +1197,13 @@ struct FUN_00e94850_Class {
     int m_auiShapeKeys;
     void* m_data;
 
-    int* __thiscall FUN_00e94850(int deleting);
+    int* __thiscall NiTMapBase_ScalarDeletingDestructor_95(int deleting);
 };
 
 // @fnv 0x00e94850
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,NiControllerSequence *>::`scalar deleting destructor' | NiControllerManager.obj | fnv360_0721_beta, objrun_open, low
-int* __thiscall FUN_00e94850_Class::FUN_00e94850(int deleting)
+int* __thiscall FUN_00e94850_Class::NiTMapBase_ScalarDeletingDestructor_95(int deleting)
 {
     m_ppVirtualMethodTable = &DAT_010f0fb4;
     reinterpret_cast<NiTMapBaseStub*>(this)->RemoveAll();
@@ -1318,13 +1323,13 @@ struct SpawnedObject {
 };
 
 struct GlobalHolder {
-    void __thiscall FUN_00aa4060(SpawnedObject* p);
+    void __thiscall MemoryManager_Deallocate(SpawnedObject* p);
 };
 
 extern SpawnedObject* DAT_0126f72c;
 extern GlobalHolder DAT_011f6238;
 
-// If DAT_0126f72c is non-null, calls ReleaseResources on it and FUN_00aa4060 on DAT_011f6238, then sets DAT_0126f72c to null.
+// If DAT_0126f72c is non-null, calls ReleaseResources on it and MemoryManager_Deallocate on DAT_011f6238, then sets DAT_0126f72c to null.
 // @fnv 0x00e803f0
 // pdb: BGSLoadedReferenceCollection::Destroy | BGSLoadedReferenceCollection.obj | fnv360_0822_retail, call_gap, low
 void __cdecl ClearSpawnedObject()
@@ -1332,7 +1337,7 @@ void __cdecl ClearSpawnedObject()
     SpawnedObject* p = DAT_0126f72c;
     if (DAT_0126f72c != 0) {
         DAT_0126f72c->ReleaseResources();
-        DAT_011f6238.FUN_00aa4060(p);
+        DAT_011f6238.MemoryManager_Deallocate(p);
     }
     DAT_0126f72c = 0;
 }
@@ -1619,7 +1624,7 @@ public:
 
 // Calls vtbl_slot68 with selector 0x16, the value at (&m_d4)[m_f4 + a1 * 2], 0 and a2, returning its result.
 // @fnv 0x00e879b0
-// Proposed name (inferred, medium confidence): NiD3DRenderState::SetCullMode
+// name: inferred, medium confidence: NiD3DRenderState::SetCullMode
 int FUN_00e879b0_cls::CallSlot68WithField(int aiIndex, int aiArg) {
     return vtbl_slot68(0x16, (&m_d4)[m_f4 + aiIndex * 2], 0, aiArg);
 }
@@ -1800,12 +1805,12 @@ public:
     virtual void v19();
     virtual void v1a(int a, unsigned int b, int c, int d);
 
-    void FUN_00e87c30(FUN_00e87c30_arg* a1);
+    void NiD3DRenderState_ApplyDitherProperty(FUN_00e87c30_arg* a1);
 };
 
 // @fnv 0x00e87c30
-// Proposed name (inferred, medium confidence): NiD3DRenderState::ApplyDitherProperty
-void FUN_00e87c30_cls::FUN_00e87c30(FUN_00e87c30_arg* a1)
+// name: inferred, medium confidence: NiD3DRenderState::ApplyDitherProperty
+void FUN_00e87c30_cls::NiD3DRenderState_ApplyDitherProperty(FUN_00e87c30_arg* a1)
 {
     this->v1a(0x1a, a1->unk18 & 1, 0, 0);
 }
@@ -1838,12 +1843,12 @@ struct C00e87ed0 {
     virtual void v24() = 0;
     virtual void v25() = 0;
     virtual void v26(int, int, int, int) = 0;
-    void __thiscall FUN_00e87ed0(void* p);
+    void __thiscall NiD3DRenderState_ApplySpecularProperty(void* p);
 };
 
 // @fnv 0x00e87ed0
-// Proposed name (inferred, medium confidence): NiD3DRenderState::ApplySpecularProperty
-void C00e87ed0::FUN_00e87ed0(void* apData) {
+// name: inferred, medium confidence: NiD3DRenderState::ApplySpecularProperty
+void C00e87ed0::NiD3DRenderState_ApplySpecularProperty(void* apData) {
     int flag = ((unsigned char*)apData)[0x18] & 1;
     this->v26(0x1d, flag, 0, 0);
 }
@@ -4758,15 +4763,15 @@ unsigned int E88980RenderState::GetSamplerStateId(unsigned int uiStage, unsigned
 
 struct FUN_00e88a20_cls
 {
-    void FUN_00e88a20(int a1, int a2);
+    void NiD3DRenderState_SetTexture(int a1, int a2);
 };
 
 typedef void (__stdcall *FUN_00e88a20_Slot)(void* self, int code, int value);
 
 // If the value at table[a1] differs from a2, stores a2 there and calls the holder's slot callback with (a1, a2).
 // @fnv 0x00e88a20
-// Proposed name (inferred, medium confidence): NiD3DRenderState::SetTexture
-void FUN_00e88a20_cls::FUN_00e88a20(int aiIndex, int auiValue)
+// name: inferred, medium confidence: NiD3DRenderState::SetTexture
+void FUN_00e88a20_cls::NiD3DRenderState_SetTexture(int aiIndex, int auiValue)
 {
     unsigned int* table = (unsigned int*)((char*)this + 0x10a0);
     if (table[aiIndex] != (unsigned int)auiValue)
@@ -6482,11 +6487,11 @@ struct FUN_00e89840_Class {
     ReleaseInterface* m_20;
     int m_24;
     int m_28;
-    void FUN_00e89840();
+    void NiD3DShaderProgram_Destructor();
 };
 // @fnv 0x00e89840
 // pdb: NiD3DShaderProgram::~NiD3DShaderProgram | NiD3DShaderProgram.obj | fnv360_0721_beta, objopen_prop, medium
-void FUN_00e89840_Class::FUN_00e89840()
+void FUN_00e89840_Class::NiD3DShaderProgram_Destructor()
 {
     m_ppVirtualMethodTable = &DAT_010ef73c;
     FUN_00aa10f0(m_0c);
@@ -7808,7 +7813,7 @@ bool E89B40Renderer::SetDeviceState(unsigned int uiA, unsigned int uiB, unsigned
 extern int DAT_010efb7c;
 extern int DAT_010a080c;
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00e8a9e0_mgr {
     virtual void v00();
@@ -7929,7 +7934,7 @@ FUN_00e8a9e0_cls* FUN_00e8a9e0_cls::FUN_00e8a9e0(unsigned char acFlags)
     m_vptr = (int)&DAT_010a080c;
     BaseCleanup();
     if (acFlags & 1) {
-        FUN_00aa1460(this, 0x6c);
+        NiMemObject_OperatorDelete(this, 0x6c);
     }
     return this;
 }
@@ -7962,7 +7967,7 @@ struct CubeMapSurface {
 };
 extern "C" void __cdecl FUN_00e68150(int a, unsigned int b, int c, int d);
 extern "C" void* __cdecl GetHResultName(int r);
-extern "C" void __cdecl FUN_00a29680(const char* fmt, unsigned int i, void* s);
+extern "C" void __cdecl TESFullName_ClearDataComponent(const char* fmt, unsigned int i, void* s);
 struct FUN_00e8aaf0_cls {
     int unk00;
     int unk04;
@@ -8005,7 +8010,7 @@ void FUN_00e8aaf0_cls::FUN_00e8aaf0(int pData, int iFace) {
         do {
             int r = src->GetSurfaceLevel(orig, i, &iFace);
             if (r < 0) {
-                FUN_00a29680("NiDX9SourceCubeMapData::CopyDataToSurface> Failed GetSurfaceLevel (%d)- %s", i, GetHResultName(r));
+                TESFullName_ClearDataComponent("NiDX9SourceCubeMapData::CopyDataToSurface> Failed GetSurfaceLevel (%d)- %s", i, GetHResultName(r));
                 return;
             }
             FUN_00e68150(pData, i, iFace, orig);
@@ -8043,7 +8048,7 @@ struct CubeMapSurface {
 };
 extern "C" void __cdecl FUN_00e683d0(int a, unsigned int b, int c, int d);
 extern "C" void* __cdecl GetHResultName(int r);
-extern "C" void __cdecl FUN_00a29680(const char* fmt, unsigned int i, void* s);
+extern "C" void __cdecl TESFullName_ClearDataComponent(const char* fmt, unsigned int i, void* s);
 struct FUN_00e8ab70_cls {
     int unk00;
     int unk04;
@@ -8085,7 +8090,7 @@ void FUN_00e8ab70_cls::FUN_00e8ab70(int aiData, int a2) {
         do {
             int r = src->GetSurfaceLevel(orig, i, &a2);
             if (r < 0) {
-                FUN_00a29680("NiDX9SourceCubeMapData::CopyDataToSurface> Failed GetSurfaceLevel (%d)- %s", i, GetHResultName(r));
+                TESFullName_ClearDataComponent("NiDX9SourceCubeMapData::CopyDataToSurface> Failed GetSurfaceLevel (%d)- %s", i, GetHResultName(r));
                 return;
             }
             FUN_00e683d0(aiData, i, a2, orig);
@@ -8351,15 +8356,16 @@ struct Target {
  unsigned int unk20,unk24,unk28,unk2c,unk30,unk34,unk38;
  unsigned int bits[8];
  void ClearBit(unsigned int index) { unsigned int word=index>>5; unsigned int mask=1<<(index&31); bits[word]&=~mask; }
- Item* FUN_00ee8ac0();
- void FUN_00e8b630();
+ Item* NiTMapBase_GetFirstPos();
+ void NiDX9LightManager_Destructor();
 };
 // Empties the map: removes and deletes all items, returns pooled nodes, releases object, clears both base maps and frees the bucket array.
 // @f3 0x00883ac0
+// name: inferred, medium confidence (two separate readings agree): NiDX9LightManager::~NiDX9LightManager
 struct F3TargetIface
 {
     void* FUN_004d4210();
-    void FUN_0089a5d0(Item** node, Key** key, Value** value);
+    void NiTMapBase_GetNext_7(Item** node, Key** key, Value** value);
 };
 struct F3Lock
 {
@@ -8382,12 +8388,12 @@ struct F3MapStrip
 extern int DAT_00e2a018;
 extern int DAT_00e29ff8;
 
-void Target::FUN_00e8b630()
+void Target::NiDX9LightManager_Destructor()
 {
  while(count) {
   struct F3Locals { Item* node; Key* key; Value* value; } l;
   l.node=(Item*)((F3TargetIface*)this)->FUN_004d4210();
-  ((F3TargetIface*)this)->FUN_0089a5d0(&l.node, &l.key, &l.value);
+  ((F3TargetIface*)this)->NiTMapBase_GetNext_7(&l.node, &l.key, &l.value);
   Key* key=*(Key* const volatile*)&l.key;
   ((NiTMapBase*)this)->RemoveAt((const char*)key);
   Value* value=*(Value* const volatile*)&l.value;
@@ -8570,7 +8576,7 @@ unsigned int unusedcc;
 unsigned int unusedd0; void (__stdcall *Notify)(void*, unsigned int, int); };
 struct Callback { CallbackVTable* vtbl; };
 extern "C" char __stdcall FUN_00a53c30(Record*, Item**);
-extern "C" void __cdecl FUN_00aa1460(Item*, unsigned int);
+extern "C" void __cdecl NiMemObject_OperatorDelete(Item*, unsigned int);
 struct Owner {
  unsigned int unk00;
 unsigned int unk04;
@@ -8609,7 +8615,7 @@ void Owner::DeactivateActiveItem(Record* record) {
    unsigned int position = index & 31;
    unsigned int mask = 1u << position;
    flags[word] &= ~mask;
-   FUN_00aa1460(item, 0x74);
+   NiMemObject_OperatorDelete(item, 0x74);
  } else if (FUN_00a53c30(original, &lookup)) {
    FUN_00e91fd0(original);
    Record* key = original;
@@ -8799,19 +8805,19 @@ FUN_00e8ead0::FUN_00e8ead0()
 }  // namespace fnv_00e8ead0
 
 namespace fnv_00e8f7c0 {
-// Candidate: FUN_00e8f7c0 — release/destructor-like routine for a render-object class.
+// Candidate: NiTMapBase_ScalarDeletingDestructor_17 — release/destructor-like routine for a render-object class.
 // Stores the class vtable, calls two module-level helpers, and optionally
 // unregisters the object from the global registry object at DAT_011f6238.
 
 extern unsigned char DAT_010f02b0[];
 
 struct FUN_00aa4060_Class {
-    void __thiscall FUN_00aa4060(void* object);
+    void __thiscall MemoryManager_Deallocate(void* object);
 };
 
 extern FUN_00aa4060_Class DAT_011f6238;
 
-void __cdecl FUN_00b601a0();
+void __cdecl NiTMapBase_RemoveAll();
 void __cdecl FUN_00aa10f0(void* data);
 
 struct FUN_00e8f7c0_Class {
@@ -8819,18 +8825,18 @@ struct FUN_00e8f7c0_Class {
     char m_auiShapeKeys[4];
     void* m_data;
 
-    void* FUN_00e8f7c0(unsigned char deleting);
+    void* NiTMapBase_ScalarDeletingDestructor_17(unsigned char deleting);
 };
 
 // @fnv 0x00e8f7c0
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,TESObjectREFR *> >,unsigned int,TESObjectREFR *>::`scalar deleting destructor' | BGSLoadedReferenceCollection.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00e8f7c0_Class::FUN_00e8f7c0(unsigned char deleting)
+void* FUN_00e8f7c0_Class::NiTMapBase_ScalarDeletingDestructor_17(unsigned char deleting)
 {
     m_vptr = (void*)&DAT_010f02b0;
-    FUN_00b601a0();
+    NiTMapBase_RemoveAll();
     FUN_00aa10f0(m_data);
     if (deleting & 1) {
-        DAT_011f6238.FUN_00aa4060(this);
+        DAT_011f6238.MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -9010,7 +9016,7 @@ extern int DAT_010c4cf8;
 void __cdecl FUN_00aa10f0(int aValue);
 
 struct FUN_00e94810_pool {
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern FUN_00e94810_pool DAT_011f6238;
 
@@ -9021,18 +9027,18 @@ struct FUN_00e94810_cls {
 
     void BaseCleanup();
 
-    FUN_00e94810_cls* FUN_00e94810(unsigned int acFlags);
+    FUN_00e94810_cls* NiTMapBase_ScalarDeletingDestructor_23(unsigned int acFlags);
 };
 
 // @fnv 0x00e94810
 // pdb: NiTMapBase<DFALL<NiTMapItem<NiAVObject *,TESObjectCELL::QUEUED_ATTACH> >,NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
-FUN_00e94810_cls* FUN_00e94810_cls::FUN_00e94810(unsigned int acFlags)
+FUN_00e94810_cls* FUN_00e94810_cls::NiTMapBase_ScalarDeletingDestructor_23(unsigned int acFlags)
 {
     m_vptr = (int)&DAT_010c4cf8;
     BaseCleanup();
     FUN_00aa10f0(m_08);
     if (acFlags & 1) {
-        DAT_011f6238.FUN_00aa4060(this);
+        DAT_011f6238.MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -9059,7 +9065,7 @@ FUN_00e95b60_cls* FUN_00e95b60_cls::Reset() {
 }
 
 struct S_00e97790_This {
-    void __thiscall FUN_00e98910(void* p);
+    void __thiscall NiD3DShaderConstantManager_Constructor(void* p);
 };
 
 
@@ -9083,7 +9089,7 @@ int FUN_00e97790_Class::InitFromSource(int a, int apSource)
     int zero = 0;
     int sixteen = zero + 0x10;
 
-    pThis->FUN_00e98910(reinterpret_cast<void*>(a));
+    pThis->NiD3DShaderConstantManager_Constructor(reinterpret_cast<void*>(a));
 
     *reinterpret_cast<int*>(this) =
         reinterpret_cast<int>(&DAT_010f1550);
@@ -9162,11 +9168,11 @@ void __cdecl FUN_00e984d0(FUN_00e984d0_Struct* pStruct, int aiArg1, int aiArg2)
 
 struct FnvCpu_FUN_00e98e10_CpuTarget { void FUN_00e98cb0(); };
 struct FnvCpu_FUN_00e98e10_CpuOwner {
-    void FUN_00e98e10();
+    void TESAIForm_ClearDataComponent();
 };
 // @fnv 0x00e98e10
 // pdb: TESAIForm::ClearDataComponent | TESAIForm.obj | fnv360_0822_retail, vtable, medium
-void FnvCpu_FUN_00e98e10_CpuOwner::FUN_00e98e10()
+void FnvCpu_FUN_00e98e10_CpuOwner::TESAIForm_ClearDataComponent()
 {
     reinterpret_cast<FnvCpu_FUN_00e98e10_CpuTarget*>(reinterpret_cast<char*>(this) + (24))->FUN_00e98cb0();
 }
@@ -9266,7 +9272,7 @@ struct FUN_00e9e840_Class
     virtual bool m_virtual08(int value);
     virtual bool m_virtual09(int value);
 
-    bool __thiscall FUN_00e9e840(int value);
+    bool __thiscall NiCapsuleBV_OperatorNotEquals(int value);
 };
 
 // @fnv 0x00e9e840
@@ -9322,7 +9328,8 @@ inline bool FUN_00e9e840_Class::m_virtual09(int value)
 
 // pdb: NiCapsuleBV::operator!= | NiCapsuleBV.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: kABV
-bool FUN_00e9e840_Class::FUN_00e9e840(int value)
+// name: medium confidence, the symbol link and a separate reading agree
+bool FUN_00e9e840_Class::NiCapsuleBV_OperatorNotEquals(int value)
 {
     return !m_virtual09(value);
 }
@@ -9896,7 +9903,7 @@ public:
     char* m_kHandle;
 };
 
-FixedStr* FUN_00a63ae0(unsigned int ItemUpdateArray);   // array new
+FixedStr* NiTNewInterface_Allocate(unsigned int ItemUpdateArray);   // array new
 void FUN_00a644a0(FixedStr* pkArray);           // array delete
 
 class FixedStrArray {
@@ -9918,7 +9925,7 @@ void FixedStrArray::FUN_00e8e290(unsigned int uiNewMaxSize)
         return;
     FixedStr* pkNew;
     if (uiNewMaxSize > 0) {
-        pkNew = FUN_00a63ae0(uiNewMaxSize);
+        pkNew = NiTNewInterface_Allocate(uiNewMaxSize);
         for (unsigned int i = 0; i < m_uiSize; i++)
             pkNew[i] = m_pBase[i];
     } else {
@@ -9973,7 +9980,7 @@ void E98CB0Arr::FUN_00e98cb0(bool bFree)
             if (p) {
                 p->second.Release();
                 p->first.Release();
-                DAT_011f6238.FUN_00aa4060((SpawnedObject*)p);
+                DAT_011f6238.MemoryManager_Deallocate((SpawnedObject*)p);
             }
         }
         for (unsigned short j = 0; j < m_usSize; j++)
@@ -10173,7 +10180,7 @@ FUN_00e881a0::FUN_00e881a0(void* renderer)
     int& firstSlot = m_10f0; firstSlot = 0;
     m_10f8 = 0;
     m_10fc = 0;
-    ((FUN_00e87af0_This*)this)->FUN_00e87af0(r);
+    ((FUN_00e87af0_This*)this)->NiD3DShaderFactory_SetRenderer_2(r);
 
     m_0c = 0;
     m_10 = 1;
@@ -10521,9 +10528,9 @@ struct ShadowSceneLightList { PoolNode* head; PoolNode* tail; unsigned int count
  __forceinline SceneLight* remove(PoolNode*& node) { if(node==head) { PoolNode* old=head; head=old->next; if(head) head->prev=0; else tail=0; SceneLight* element=(SceneLight*)old->data; recycle(old); --count; return element; } else if(node==tail) { return FUN_004edf00(); } else { PoolNode* prev=node->prev; PoolNode* next=node->next; if(prev)prev->next=next; if(next)next->prev=prev; SceneLight* element=(SceneLight*)node->data; recycle(node); --count; return element; } }
 };
 struct LightManager { unsigned int field00,field04,field08,field0c; ShadowSceneLightList active; LightDevice* device; MobileTargetObj* render; unsigned int field24,field28; unsigned char field2c; bool enabled; unsigned short field2e;
- unsigned int AllocateBitIndex(); void InsertOrUpdate(SceneLight*,ActiveLight*); void FUN_00e8b740(LightInput* input); };
+ unsigned int AllocateBitIndex(); void InsertOrUpdate(SceneLight*,ActiveLight*); void NiDX9LightManager_SetState(LightInput* input); };
 // @f3 0x00883be0
-// Proposed name (inferred, medium confidence): NiDX9LightManager::SetState
+// name: inferred, medium confidence: NiDX9LightManager::SetState
 extern long (__stdcall* const DAT_00d9b06c)(volatile long*,long,long);
 extern F3Lock DAT_0106e5a0; extern unsigned int DAT_0106e5a4; extern PoolNode* DAT_0106e588;
 __forceinline void LockRelease(volatile long* lock) { long owner=*lock; DAT_00d9b06c(lock,0,owner); }
@@ -10531,7 +10538,7 @@ struct LightListOps { PoolNode* head; PoolNode* tail; unsigned int count; void* 
  __forceinline void recycle(PoolNode* node) { node->data=0; DAT_0106e5a0.FUN_00409a80(0); node->prev=0; node->next=DAT_0106e588; --DAT_0106e5a4; DAT_0106e588=node; if (!DAT_0106e5a4) LockRelease((long*)&DAT_0106e5a0.value); }
  __forceinline SceneLight* remove(PoolNode*& node) { if(node==head) { return (SceneLight*)((NiTPointerListBase<NiTPointerAllocator<unsigned int>, char*>*)this)->RemoveHead(); } else if(node==tail) { return FUN_00469b60(); } else { PoolNode* prev=node->prev; PoolNode* next=node->next; if(prev)prev->next=next; if(next)next->prev=prev; SceneLight* element=(SceneLight*)node->data; recycle(node); --count; return element; } }
 };
-void LightManager::FUN_00e8b740(LightInput* input) {
+void LightManager::NiDX9LightManager_SetState(LightInput* input) {
 
  ColorWithAlpha ambient(0.0f,0.0f,0.0f);
  PoolNode* mark=active.head; while(mark) nextLight(mark)->active->stale=true;
@@ -10593,7 +10600,7 @@ struct S00e8f190_Cls {
     S00e8f190_Iface* __thiscall FUN_00e8f190(int a, int b, int c, int d, void* flag);
 };
 extern "C" const char str_010f0184[];
-// Calls object's vtable slot 27 to get an interface pointer; if flag is set, calls slot 13 on it; on failure calls FUN_00a29680 with a string and returns 0.
+// Calls object's vtable slot 27 to get an interface pointer; if flag is set, calls slot 13 on it; on failure calls TESFullName_ClearDataComponent with a string and returns 0.
 // @fnv 0x00e8f190
 // pdb: NiXenonIndexBufferManager::CreateIndexBuffer | NiXenonIBManager.obj | fnv360_0822_retail, objrun_prop, low, conflict (F3 string "NiDX9IndexBufferManager::CreateIndexBuffer FAILED")
 // pdb params: uiLength, uiUsage, eFormat, ePool, pkDesc
@@ -10608,7 +10615,7 @@ S00e8f190_Iface* __thiscall S00e8f190_Cls::FUN_00e8f190(int a, int b, int c, int
         }
         return result;
     }
-    ((void (__cdecl *)(const char*))FUN_00a29680)(str_010f0184);
+    ((void (__cdecl *)(const char*))TESFullName_ClearDataComponent)(str_010f0184);
     return 0;
 }
 
@@ -10660,11 +10667,11 @@ struct StageArray {
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void FUN_00e7fd20(unsigned int size) throw();
+    void NiTArray_SetSize_5(unsigned int size) throw();
     void Set(unsigned int index, const StagePtr& obj) throw();
     void SetAtGrow(unsigned int index, const StagePtr& obj) {
         if (index >= m_usMaxSize)
-            FUN_00e7fd20(index + m_usGrowBy);
+            NiTArray_SetSize_5(index + m_usGrowBy);
         Set(index, obj);
     }
 };
@@ -10739,7 +10746,7 @@ void S00e81b00_Caller(S00e81b00_Mat* dst, const S00e81b00_Mat* src) {
 typedef unsigned int UINT;
 typedef unsigned long DWORD;
 
-void __cdecl FUN_00aa1460(void* pvMem, unsigned int uiSize);
+void __cdecl NiMemObject_OperatorDelete(void* pvMem, unsigned int uiSize);
 
 class BSSpinLockE8B {
 public:
@@ -11348,13 +11355,13 @@ S00e8f360_IB* S00e8f360_Mgr::EnsureIndexBuffer(unsigned int minQuads, unsigned i
     {
         S00e8f360_IB* fresh = 0;
         if (m_device->CreateIndexBuffer(size, usage, S00e8f360_FMT16, pool, &fresh, 0) < 0) {
-            ((S00e8f360_LogFn)FUN_00a29680)(str_010f0184);
+            ((S00e8f360_LogFn)TESFullName_ClearDataComponent)(str_010f0184);
             fresh = 0;
         }
         buffer = fresh;
     }
     if (!buffer) {
-        ((S00e8f360_LogFn)FUN_00a29680)(str_010f0200);
+        ((S00e8f360_LogFn)TESFullName_ClearDataComponent)(str_010f0200);
         return 0;
     }
 fill:
@@ -11375,7 +11382,7 @@ fill:
             }
             buffer->Unlock();
         } else {
-            ((S00e8f360_LogFn)FUN_00a29680)(str_010eddd0);
+            ((S00e8f360_LogFn)TESFullName_ClearDataComponent)(str_010eddd0);
             buffer->Unlock();
             buffer->Release();
             buffer = 0;
@@ -11480,7 +11487,7 @@ IDirect3DIndexBuffer9Like* NiDX9IndexBufferManager::ResizeTempLineConnectivityIB
         pkIB = FUN_00e8f190(uiSize, uiUsage, 0x65, ePool, 0);
         if (pkIB == 0)
         {
-            reinterpret_cast<void (__cdecl*)(const char*)>(FUN_00a29680)("NiDX9IndexBufferManager::ResizeTempLineConnectivity> "
+            reinterpret_cast<void (__cdecl*)(const char*)>(TESFullName_ClearDataComponent)("NiDX9IndexBufferManager::ResizeTempLineConnectivity> "
                 "Failed to create index buffer\n");
             return 0;
         }
@@ -11513,7 +11520,7 @@ IDirect3DIndexBuffer9Like* NiDX9IndexBufferManager::ResizeTempLineConnectivityIB
         }
         else
         {
-            reinterpret_cast<void (__cdecl*)(const char*)>(FUN_00a29680)("NiDX9IndexBufferManager::PackBuffer> "
+            reinterpret_cast<void (__cdecl*)(const char*)>(TESFullName_ClearDataComponent)("NiDX9IndexBufferManager::PackBuffer> "
                 "Failed to lock index buffer\n");
             pkIB->Unlock();
             pkIB->Release();
@@ -11644,7 +11651,7 @@ struct FUN_00e93470_Class {
     unsigned int m_field08;
     unsigned int m_field0c;
     unsigned char m_copyText;
-    void __thiscall FUN_00e93470(FUN_00e93470_Output* out, const char* text, unsigned int data);
+    void __thiscall NiTStringTemplateMap_SetValue_2(FUN_00e93470_Output* out, const char* text, unsigned int data);
 };
 extern "C" void* __cdecl FUN_00aa1070(unsigned int length);
 extern "C" void __cdecl FUN_00ec65a6(void* destination, unsigned int length, const char* source);
@@ -11652,7 +11659,7 @@ extern "C" void __cdecl FUN_00ec65a6(void* destination, unsigned int length, con
 // @fnv 0x00e93470
 // pdb: NiTStringTemplateMap<NiTMap<char const *,IDLE_ANIM_ROOT *>,IDLE_ANIM_ROOT *>::SetValue | TESIdleManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem, pcKey, val
-void FUN_00e93470_Class::FUN_00e93470(FUN_00e93470_Output* out, const char* text, unsigned int data)
+void FUN_00e93470_Class::NiTStringTemplateMap_SetValue_2(FUN_00e93470_Output* out, const char* text, unsigned int data)
 {
     if (m_copyText) {
         const unsigned int length = (unsigned int)strlen(text) + 1;
@@ -11785,7 +11792,7 @@ FUN_00e9ec90::~FUN_00e9ec90() {
 static const void* kNull = 0;
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 extern "C" void _ReadWriteBarrier();
-void* FUN_00aa13e0(unsigned int size);
+void* NiMemObject_OperatorNew(unsigned int size);
 
 struct S00e8fa80_Node {
     volatile unsigned int key;
@@ -11809,7 +11816,7 @@ struct S00e8fa80_Obj {
     S00e8fa80_Node* GetOrCreateNode(int a, unsigned int b, int c);
 };
 
-void* FUN_00aa13e0(unsigned int size);
+void* NiMemObject_OperatorNew(unsigned int size);
 
 // Packs a and b into a key, looks up the selected map by c, and creates a new node if the key is not found.
 // @fnv 0x00e8fa80
@@ -11823,7 +11830,7 @@ S00e8fa80_Node* S00e8fa80_Obj::GetOrCreateNode(int aiHigh, unsigned int aiLow, i
     case 1:
         map = &map2c;
         if (!map->FUN_00a53c30(packed, result)) {
-            S00e8fa80_Node* node = (S00e8fa80_Node*)FUN_00aa13e0(0x1c);
+            S00e8fa80_Node* node = (S00e8fa80_Node*)NiMemObject_OperatorNew(0x1c);
             node->Initialize();
             node->key = packed;
             map->InsertOrUpdate(packed, node);
@@ -11833,7 +11840,7 @@ S00e8fa80_Node* S00e8fa80_Obj::GetOrCreateNode(int aiHigh, unsigned int aiLow, i
     case 0:
         map = &map1c;
         if (!map->FUN_00a53c30(packed, result)) {
-            S00e8fa80_Node* node = (S00e8fa80_Node*)FUN_00aa13e0(0x1c);
+            S00e8fa80_Node* node = (S00e8fa80_Node*)NiMemObject_OperatorNew(0x1c);
             node->Initialize();
             node->key = packed;
             map->InsertOrUpdate(packed, node);
@@ -11843,7 +11850,7 @@ S00e8fa80_Node* S00e8fa80_Obj::GetOrCreateNode(int aiHigh, unsigned int aiLow, i
     case 2:
         map = &map3c;
         if (!map->FUN_00a53c30(packed, result)) {
-            S00e8fa80_Node* node = (S00e8fa80_Node*)FUN_00aa13e0(0x1c);
+            S00e8fa80_Node* node = (S00e8fa80_Node*)NiMemObject_OperatorNew(0x1c);
             node->Initialize();
             node->key = packed;
             map->InsertOrUpdate(packed, node);
@@ -11867,7 +11874,7 @@ struct AllocationBlock {
 };
 
 struct FUN_00a64330_Obj {
-    unsigned int __thiscall FUN_00a64330(AllocationBlock** key);
+    unsigned int __thiscall NiTArray_AddFirstEmpty(AllocationBlock** key);
 };
 
 struct BlockAllocator {
@@ -11883,7 +11890,7 @@ struct BlockAllocator {
     unsigned int unk24;
     unsigned int unk28;
     FUN_00a64330_Obj unk2C;
-    unsigned int __thiscall FUN_00e98660(unsigned int size);
+    unsigned int __thiscall NiVBBlock_AllocateChip(unsigned int size);
 };
 
 extern int DAT_0126fa58;
@@ -11893,7 +11900,7 @@ void AllocateNodeList();
 // @fnv 0x00e98660
 // pdb: NiVBBlock::AllocateChip | NiVBBlock.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: uiSize
-unsigned int __thiscall BlockAllocator::FUN_00e98660(unsigned int size) {
+unsigned int __thiscall BlockAllocator::NiVBBlock_AllocateChip(unsigned int size) {
     if (unk24 < size) {
         return 0;
     }
@@ -11913,7 +11920,7 @@ unsigned int __thiscall BlockAllocator::FUN_00e98660(unsigned int size) {
     unk28 -= size;
 
     AllocationBlock* key = block;
-    block->unk00 = (void*)unk2C.FUN_00a64330(&key);
+    block->unk00 = (void*)unk2C.NiTArray_AddFirstEmpty(&key);
     return (unsigned int)block;
 }
 
@@ -12534,13 +12541,13 @@ struct FUN_00e88b00_Class {
     S_00e88b00_FastObject* unk10f8;
     int unk10fc;
 
-    void __thiscall FUN_00e88b00();
+    void __thiscall NiD3DRenderState_Destructor();
 };
 
 // Releases unk74, unk10f8 and unk100's object, calls unkf8.ReleaseGlobalSlot, then sets m_vptr to DAT_0101dce4 and calls DAT_00fdf1c4 on DAT_011f4400.
 // @fnv 0x00e88b00
-// Proposed name (inferred, medium confidence): NiD3DRenderState::~NiD3DRenderState
-void __thiscall FUN_00e88b00_Class::FUN_00e88b00()
+// name: inferred, medium confidence: NiD3DRenderState::~NiD3DRenderState
+void __thiscall FUN_00e88b00_Class::NiD3DRenderState_Destructor()
 {
     S_00e88b00_AllocFn fn = (S_00e88b00_AllocFn)DAT_00fdf1c4;
 
@@ -12591,14 +12598,14 @@ namespace fnv_00e8aa70 {
 
 extern char DAT_010efcf0[];
 extern char* __cdecl GetHResultName(int);
-extern void __cdecl FUN_00a29680(char*, char*);
+extern void __cdecl TESFullName_ClearDataComponent(char*, char*);
 
 struct CubeTextureResource
 {
     bool __thiscall FUN_00e8aa70();
 };
 
-// Creates a cube texture on the device and stores it at offset 0x64, or calls FUN_00a29680 with an error string and returns false on failure.
+// Creates a cube texture on the device and stores it at offset 0x64, or calls TESFullName_ClearDataComponent with an error string and returns false on failure.
 // @fnv 0x00e8aa70
 bool __thiscall CubeTextureResource::FUN_00e8aa70()
 {
@@ -12618,7 +12625,7 @@ bool __thiscall CubeTextureResource::FUN_00e8aa70()
 
     if (result < 0)
     {
-        FUN_00a29680(DAT_010efcf0, GetHResultName(result));
+        TESFullName_ClearDataComponent(DAT_010efcf0, GetHResultName(result));
         return false;
     }
     *reinterpret_cast<IDirect3DCubeTexture9**>(reinterpret_cast<char*>(this) + 0x64) = texture;
@@ -13740,10 +13747,10 @@ struct CreationContext {
         f = adapterFormat;
     }
 };
-extern void* __cdecl FUN_00aa13e0(unsigned int);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern TextureSurface* __cdecl DispatchIfHighBitSet(TextureInput*, unsigned int, int);
-extern ResourceManager* __cdecl FUN_00a76640();
-extern void __cdecl FUN_00a29680(const void*, ...);
+extern ResourceManager* __cdecl NiImageConverter_GetImageConverter();
+extern void __cdecl TESFullName_ClearDataComponent(const void*, ...);
 extern int __cdecl FUN_00e7bd20(TextureDescription*);
 extern char DAT_010efd88, DAT_010ed4dc;
 extern unsigned char DAT_011f4508;
@@ -13768,10 +13775,10 @@ DeviceResource* __cdecl FUN_00e8abf0(TextureInput* input, ResourceConfig* config
         if (renderTargets[slot + 1]) { ++slot; break; }
     }
     if (slot == 22) {
-        FUN_00a29680(&DAT_010efd88);
+        TESFullName_ClearDataComponent(&DAT_010efd88);
         return 0;
     }
-    void* allocation = FUN_00aa13e0(0x88);
+    void* allocation = NiMemObject_OperatorNew(0x88);
     DeviceResource* result = allocation ? reinterpret_cast<DeviceResource*>(new (allocation) PlainResource58(input, config)) : 0;
     DirectResource* directResource = input->GetDirect();
     const TextureInput::InputDescription& preferences = input->GetPreferences();
@@ -13782,7 +13789,7 @@ DeviceResource* __cdecl FUN_00e8abf0(TextureInput* input, ResourceConfig* config
         if (!surface) {
             void* resourceId = input->GetFilename();
             if (resourceId) {
-                ResourceManager* manager = FUN_00a76640();
+                ResourceManager* manager = NiImageConverter_GetImageConverter();
                 surface = manager->GetTexture(resourceId, (unsigned int)directResource, (unsigned int)directResource);
             } else {
                 surface = DispatchIfHighBitSet(input, 0x80000008, 1);
@@ -13794,7 +13801,7 @@ DeviceResource* __cdecl FUN_00e8abf0(TextureInput* input, ResourceConfig* config
     if (!directResource && !surface) {
         surface = DispatchIfHighBitSet(input, 0x80000008, 1);
         result->fallback = true;
-        FUN_00a29680(&DAT_010ed4dc, input->GetFilename());
+        TESFullName_ClearDataComponent(&DAT_010ed4dc, input->GetFilename());
     } else if (directResource) {
         TextureDescription* description = const_cast<TextureDescription*>(&directResource->GetDescription());
         unsigned int width = directResource->GetWidth();
@@ -13871,7 +13878,7 @@ DeviceResource* __cdecl FUN_00e8abf0(TextureInput* input, ResourceConfig* config
         if (result->fallback) {
             preparedSurface = surface;
         } else {
-            ResourceManager* manager = FUN_00a76640();
+            ResourceManager* manager = NiImageConverter_GetImageConverter();
             preparedSurface = manager->PrepareTexture(surface, prepared, surface, result->mipmaps);
         }
         if (!preparedSurface) {
@@ -13920,7 +13927,7 @@ struct ShaderComponent093 {
     short unk0a;
 };
 struct ShaderRequest093 {
-    unsigned int FUN_00e8a240();
+    unsigned int NiPixelFormat_GetNumComponents();
     int unknown00;
     unsigned int kind;
     int disabled;
@@ -13983,7 +13990,7 @@ void* __stdcall FUN_00e8a300(ShaderRequest093* request, ShaderTraits093* traits,
     char flag;
     char width;
     unsigned int kind = request->kind;
-    ShaderValidator093* validator = (ShaderValidator093*)FUN_00a76640();
+    ShaderValidator093* validator = (ShaderValidator093*)NiImageConverter_GetImageConverter();
     if (request->disabled) return 0;
     void* candidate;
     if (traits->kind == 4) {
@@ -14090,7 +14097,7 @@ void* __stdcall FUN_00e8a300(ShaderRequest093* request, ShaderTraits093* traits,
     format = 5;
     width = 0;
     if (((PixelComponentReader093*)request)->GetEntryData(0, &type, &format, (char*)&width, (char*)&flag) && (format == 2 || format == 1)) {
-        unsigned int count = request->FUN_00e8a240();
+        unsigned int count = request->NiPixelFormat_GetNumComponents();
         if (width == 16) {
             if (count < 2) {
                 candidate = choices->choice40;
@@ -14244,7 +14251,7 @@ void FUN_00e8b0c0_Class::FUN_00e8b0c0()
     if (a->m_68 == m_84 && !found) {
         return;
     }
-    FUN_00e8b0c0_Ret* pResult = ((FUN_00e8b0c0_Ret*)FUN_00a76640())->v5(a, m_14, a, m_6d);
+    FUN_00e8b0c0_Ret* pResult = ((FUN_00e8b0c0_Ret*)NiImageConverter_GetImageConverter())->v5(a, m_14, a, m_6d);
     m_84 = a->m_68;
     if (m_64 != 0) {
         for (unsigned int i = 0; i < pResult->m_6c; i++) {
@@ -14303,14 +14310,14 @@ struct FUN_00e98910_Class {
     FUN_00e98910_Target* unk80;
     void* unk84;
 
-    FUN_00e98910_Class* __thiscall FUN_00e98910(int* context);
+    FUN_00e98910_Class* __thiscall NiD3DShaderConstantManager_Constructor(int* context);
 };
 
 // @fnv 0x00e98910
 // pdb: NiD3DShaderConstantManager::NiD3DShaderConstantManager | NiD3DShaderConstantManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkD3DRenderer
 FUN_00e98910_Class* __thiscall
-FUN_00e98910_Class::FUN_00e98910(int* context) {
+FUN_00e98910_Class::NiD3DShaderConstantManager_Constructor(int* context) {
     this->unk00 = &DAT_0101dce4;
     this->unk04 = 0;
 
@@ -14362,7 +14369,7 @@ FUN_00e98910_Class::FUN_00e98910(int* context) {
 }
 
 extern "C" void __cdecl NiFree(void*);
-extern "C" void __cdecl FUN_00aa1490(void*, unsigned int);
+extern "C" void __cdecl NiMemObject_OperatorDeleteArray(void*, unsigned int);
 
 struct E895A0_Sdo {
     void FUN_00e89560();
@@ -14396,7 +14403,7 @@ void E895A0_Object::FUN_00e895a0()
     m_08 = 0;
     if (node) {
         if (node->m_block)
-            FUN_00aa1490((char*)node->m_block - 4, 0xb8);
+            NiMemObject_OperatorDeleteArray((char*)node->m_block - 4, 0xb8);
         if (node->m_next)
             node->m_next->DestroyScalarObject(1);
         g_memoryManager.Deallocate(node);
@@ -14629,13 +14636,13 @@ public:
     PointerMapE8F m_kMap1;
     PointerMapE8F m_kMap2;
 
-    void FUN_00e8f840();
+    void NiDX9IndexBufferManager_Destructor();
 };
 
 // Releases all index buffers and arrays in the three maps, clears device indices, releases device resources, and destroys the maps.
 // @f3 0x008899e0
 // pdb: NiDX9IndexBufferManager::~NiDX9IndexBufferManager | NiDX9IBManager.obj | tesv_win, objrun, medium
-void IndexBufferOwnerE8F::FUN_00e8f840()
+void IndexBufferOwnerE8F::NiDX9IndexBufferManager_Destructor()
 {
     *(void**)this = &kVtbl_NiDX9IndexBufferManager;
 
@@ -14737,7 +14744,7 @@ namespace ShaderSubtractData {
 // @fnv 0x00e83320
 // pdb: NiD3DShaderConstantMap::PerformOperatorSubtract | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: pkShaderProgram, pkEntry, eType1, eType2, bInverse, bTranspose
-int __stdcall FUN_00e83320(ConstantTarget* target, int reg, int typeA, int typeB, int aiUnused5, int aiUnused6) {
+int __stdcall NiD3DShaderConstantMap_PerformOperatorSubtract(ConstantTarget* target, int reg, int typeA, int typeB, int aiUnused5, int aiUnused6) {
     switch (typeA) {
         case 3:
         case 4:
@@ -14812,7 +14819,7 @@ extern "C" {
 // @fnv 0x00e82e70
 // pdb: NiD3DShaderConstantMap::PerformOperatorDivide | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: pkShaderProgram, pkEntry, eType1, eType2, bInverse, bTranspose
-int __stdcall FUN_00e82e70(ConstantTarget* target, int aiRegister, int type1, int type2, bool abInverse, bool abTranspose) {
+int __stdcall NiD3DShaderConstantMap_PerformOperatorDivide(ConstantTarget* target, int aiRegister, int type1, int type2, bool abInverse, bool abTranspose) {
     switch (type1) {
     case 9: {
         if (type2 < 3) {

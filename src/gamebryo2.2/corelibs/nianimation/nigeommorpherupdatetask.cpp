@@ -139,12 +139,13 @@ struct NiGeomMorpherUpdateTask : BaseTask
     int _pad[2];
     MorphController* m_pkMorphController;
     FakeGeo* m_spReferencedObject;
-    void FUN_00a56bb0();
+    void NiGeomMorpherUpdateTask_DoTask();
 };
 // If the global flag is clear and the geometry's reference count exceeds one, calls MorphFunc on the morph controller, then Tail.
 // @fnv 0x00a56bb0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeomMorpherUpdateTask::DoTask | NiGeomMorpherUpdateTask.obj | fnv360_0822_retail, objrun_prop, low
-void NiGeomMorpherUpdateTask::FUN_00a56bb0()
+void NiGeomMorpherUpdateTask::NiGeomMorpherUpdateTask_DoTask()
 {
     if (!DAT_011f5b08 && m_spReferencedObject->m_ref > 1)
         m_pkMorphController->MorphFunc();
@@ -230,8 +231,8 @@ void S_00a56c60::SetRefObjects(NiRefObject* nextFirst, NiRefObject* nextSecond)
     }
 }
 
-extern "C" void __cdecl FUN_00aa1460(void* apMemory, unsigned int aiSize);
-extern "C" void __cdecl FUN_00aa1490(void* apMemory, unsigned int aiSize);
+extern "C" void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int aiSize);
+extern "C" void __cdecl NiMemObject_OperatorDeleteArray(void* apMemory, unsigned int aiSize);
 
 class NiObject_00a56d40
 {
@@ -281,7 +282,7 @@ FUN_00a56d40_cls* FUN_00a56d40_cls::Destroy(unsigned char acFlags)
         }
         if (acFlags & 1)
         {
-            FUN_00aa1490(base, 0x14);
+            NiMemObject_OperatorDeleteArray(base, 0x14);
         }
         return (FUN_00a56d40_cls*)base;
     }
@@ -289,7 +290,7 @@ FUN_00a56d40_cls* FUN_00a56d40_cls::Destroy(unsigned char acFlags)
     ((S_00a56c10*)this)->ReleaseRefObjects();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x14);
+        NiMemObject_OperatorDelete(this, 0x14);
     }
     return this;
 }
@@ -444,7 +445,7 @@ class NiStreamLinkIDSet
 struct NiGeomMorpherUpdateTask;
 struct NiColorKey_K;
 struct FUN_00a5e3a0_Helper;
-NiColorKey_K* __cdecl FUN_00a2a1b0(unsigned int) throw();
+NiColorKey_K* __cdecl NiTNewInterface_Allocate_2(unsigned int) throw();
 
 struct FUN_00a56e60_Block
 {
@@ -455,7 +456,7 @@ struct FUN_00a56e60_Block
     FUN_00a56e60_Block(unsigned int ItemUpdateArray) : m_uiCount(ItemUpdateArray), m_pkNext(0)
     {
         if (ItemUpdateArray > 0)
-            m_pkTasks = (NiGeomMorpherUpdateTask*)FUN_00a2a1b0(ItemUpdateArray);
+            m_pkTasks = (NiGeomMorpherUpdateTask*)NiTNewInterface_Allocate_2(ItemUpdateArray);
         else
             m_pkTasks = 0;
     }

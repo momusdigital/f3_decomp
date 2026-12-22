@@ -199,7 +199,7 @@ struct TlsGuard_t
     }
 };
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 class OwnerBase_t
 {
@@ -212,7 +212,7 @@ class OwnerBase_t
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -487,7 +487,7 @@ static inline unsigned int C6A0B0IsEnabled(NiAVObject* pkObject)
 // @fnv 0x00c6a0b0
 // pdb: bhkWorld::EnableCollision | bhkWorld.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apObject, abEnable, abRecurse, abForce
-bool FUN_00c6a0b0(NiAVObject* pkObject, bool bValue, bool bRecurse, bool bForce)
+bool bhkWorld_EnableCollision(NiAVObject* pkObject, bool bValue, bool bRecurse, bool bForce)
 {
     bool bResult = false;
     if (pkObject && (bForce || C6A0B0IsEnabled(pkObject)))

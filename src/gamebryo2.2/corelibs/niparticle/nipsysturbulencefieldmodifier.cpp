@@ -18,22 +18,23 @@ struct NiObject
 struct NiPSysFieldModifier
 {
     char _pad[0x30];
-    bool __thiscall FUN_00c32060(NiObject* pkObject);
+    bool __thiscall NiPSysFieldModifier_IsEqual(NiObject* pkObject);
 };
 
 struct NiPSysTurbulenceFieldModifier : NiPSysFieldModifier
 {
     float m_fFrequency;
-    bool __thiscall FUN_00c27390(NiObject* pkObject);
+    bool __thiscall IsEqual(NiObject* pkObject);
 };
 
 // @fnv 0x00c27390
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysTurbulenceFieldModifier::IsEqual | NiPSysTurbulenceFieldModifier.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkObject
-bool __thiscall NiPSysTurbulenceFieldModifier::FUN_00c27390(NiObject* pkObject)
+bool __thiscall NiPSysTurbulenceFieldModifier::IsEqual(NiObject* pkObject)
 {
     NiPSysTurbulenceFieldModifier* pkDest;
-    if (!NiPSysFieldModifier::FUN_00c32060(pkObject))
+    if (!NiPSysFieldModifier::NiPSysFieldModifier_IsEqual(pkObject))
         return false;
     pkDest = (NiPSysTurbulenceFieldModifier*)pkObject;
     if (pkDest->m_fFrequency != m_fFrequency)
@@ -47,7 +48,7 @@ struct CloningProcess
 };
 struct NiPSysParticle
 {
-    void FUN_00c32020(NiPSysParticle*, CloningProcess*);
+    void NiPSysFieldModifier_CopyMembers(NiPSysParticle*, CloningProcess*);
 };
 struct BSFadeNode
 {
@@ -69,7 +70,7 @@ struct NiPSysFieldModifier_00c27670
     float m_fFieldMagnitude;
     float m_fFieldDistance;
     NiPSysFieldModifier_00c27670();
-    void FUN_00c32020(NiPSysParticle*, CloningProcess*);
+    void NiPSysFieldModifier_CopyMembers(NiPSysParticle*, CloningProcess*);
 };
 // @fnv 0x00c27670
 // pdb: NiPSysTurbulenceFieldModifier::CreateClone | NiPSysTurbulenceFieldModifier.obj | fnv360_1110_retail, objrun, medium
@@ -88,7 +89,7 @@ NiPSysFieldModifier_00c27670* __fastcall CloneFieldModifier(NiPSysFieldModifier_
     }
     else
         pkObject = 0;
-    ((NiPSysParticle*)self)->FUN_00c32020((NiPSysParticle*)pkObject, kCloning);
+    ((NiPSysParticle*)self)->NiPSysFieldModifier_CopyMembers((NiPSysParticle*)pkObject, kCloning);
     pkObject->m_fFrequency = self->m_fFrequency;
     if (pkObject->m_fFrequency < DAT_01032980)
         pkObject->m_fFieldMagnitude = DAT_01022958;
@@ -135,12 +136,12 @@ struct C27A30StringArray
     }
 };
 
-extern "C" char* __cdecl FUN_00a7d330(const char* pcText);
-char* __cdecl FUN_00a7d550(const char* pcPrefix, float fValue);
+extern "C" char* __cdecl NiGetViewerString_2(const char* pcText);
+char* __cdecl NiGetViewerString_10(const char* pcPrefix, float fValue);
 
 struct C27A30Base
 {
-    void FUN_00c322b0(C27A30StringArray* pkStrings);
+    void NiPSysFieldModifier_GetViewerStrings(C27A30StringArray* pkStrings);
 };
 
 struct C27A30Object : C27A30Base
@@ -161,19 +162,19 @@ struct C27A30Object : C27A30Base
     int unk2C;
     float m_fFrequency;
 
-    void FUN_00c27a30(C27A30StringArray* pkStrings);
+    void NiPSysTurbulenceFieldModifier_GetViewerStrings(C27A30StringArray* pkStrings);
 };
 
 // Appends the RTTI name and a formatted "Frequency" string for m_fFrequency to pkStrings after calling the base handler.
 // @fnv 0x00c27a30
 // pdb: NiPSysTurbulenceFieldModifier::GetViewerStrings | NiPSysTurbulenceFieldModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void C27A30Object::FUN_00c27a30(C27A30StringArray* pkStrings)
+void C27A30Object::NiPSysTurbulenceFieldModifier_GetViewerStrings(C27A30StringArray* pkStrings)
 {
-    C27A30Base::FUN_00c322b0(pkStrings);
-    char* pcString = FUN_00a7d330(ms_kRTTI.GetName());
+    C27A30Base::NiPSysFieldModifier_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_2(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d550("Frequency", m_fFrequency);
+    pcString = NiGetViewerString_10("Frequency", m_fFrequency);
     pkStrings->Add(pcString);
 }
 

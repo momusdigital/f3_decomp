@@ -83,7 +83,7 @@ bool NiColorInterpolator::IsColorConstant(unsigned short) const
     if (m_spColorData.m_pObject)
         return false;
 
-    return m_kColorValue.FUN_004a4cc0(DAT_011a9430) ? false : true;
+    return m_kColorValue.NiColorA_OperatorEquals(DAT_011a9430) ? false : true;
 }
 
 struct NiCloningProcess
@@ -163,17 +163,18 @@ struct FUN_00a3a8a0_t
     Item8* items;
 };
 // @fnv 0x00a3a8a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeomMorpherController::GetInterpolator | NiGeomMorpherController.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: usIndex
-void* __fastcall FUN_00a3a8a0(FUN_00a3a8a0_t* self, int unused, unsigned short idx)
+void* __fastcall NiGeomMorpherController_GetInterpolator(FUN_00a3a8a0_t* self, int unused, unsigned short idx)
 {
     return self->items[idx].p;
 }
 
 // Stores pkInterpolator into the morph controller's interpolator slot at usIndex, releasing the old interpolator and incrementing the new one's ref count.
 // @fnv 0x00a3a8b0
-// Proposed name (inferred, medium confidence): NiGeomMorpherController::SetInterpolator
-void __fastcall FUN_00a3a8b0(NiGeomMorpherController* self, int, NiInterpolator* pkInterpolator, unsigned short usIndex)
+// name: inferred, medium confidence: NiGeomMorpherController::SetInterpolator
+void __fastcall NiGeomMorpherController_SetInterpolator(NiGeomMorpherController* self, int, NiInterpolator* pkInterpolator, unsigned short usIndex)
 {
     NiInterpolator** slot = reinterpret_cast<NiInterpolator**>(&self->m_pInterpolatorItems[usIndex]);
     NiInterpolator* pOldInterpolator = *slot;
@@ -285,8 +286,9 @@ struct FUN_00a3aba0_t
     bool need;
 };
 // @fnv 0x00a3aba0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeomMorpherController::OnPreDisplay | NiGeomMorpherController.obj | tesv_win, caller_sim, low
-void __fastcall FUN_00a3aba0(FUN_00a3aba0_t* self, int)
+void __fastcall NiGeomMorpherController_OnPreDisplay(FUN_00a3aba0_t* self, int)
 {
     if (self->tgt && self->need)
     {
@@ -303,7 +305,7 @@ struct NiFloatInterpolator;
 struct NiStream;
 struct FUN_00a3ae50_shell : public NiGeomMorpherController
 {
-    void FUN_00a3ae50(NiInterpolator*, unsigned short);
+    void NiGeomMorpherController_SynchronizePoseInterpolator(NiInterpolator*, unsigned short);
 };
 
 struct GlobalObjectO2_00a7b610
@@ -312,6 +314,7 @@ struct GlobalObjectO2_00a7b610
 };
 // Reads a float from the morph data array at usIndex and passes it to the interpolator's SetFloatValue after a dynamic cast.
 // @f3 0x008b4e50
+// name: medium confidence, the symbol link and a separate reading agree
 struct RTTI440 { const char* name; const RTTI440* base; };
 extern const RTTI440 DAT_01091f90;
 struct Interpolator440 {
@@ -319,7 +322,7 @@ struct Interpolator440 {
     virtual void slot04();
     virtual const RTTI440* GetRTTI();
 };
-struct Pose440 { void FUN_008b6690(float value); };
+struct Pose440 { void NiFloatInterpolator_SetPoseValue(float value); };
 __forceinline bool IsPose440(const RTTI440* type) {
     while (type) {
         if (type == &DAT_01091f90)
@@ -342,12 +345,12 @@ struct Layout440 {
 };
 // pdb: NiGeomMorpherController::SynchronizePoseInterpolator | NiGeomMorpherController.obj | fnv360_0822_retail, objrun, low
 // pdb params: pkInterp, usIndex
-void FUN_00a3ae50_shell::FUN_00a3ae50(NiInterpolator* interpolator, unsigned short index) {
+void FUN_00a3ae50_shell::NiGeomMorpherController_SynchronizePoseInterpolator(NiInterpolator* interpolator, unsigned short index) {
     float value = 0.0f;
     Entry440* entries = reinterpret_cast<Layout440*>(this)->entries;
     if (entries)
         value = entries[index].value;
-    CastPose440(interpolator)->FUN_008b6690(value);
+    CastPose440(interpolator)->NiFloatInterpolator_SetPoseValue(value);
 }
 
 
@@ -359,7 +362,7 @@ struct GlobalObjectO2_00a7b610
 extern GlobalObjectO2_00a7b610 g_011f3728;
 // @fnv 0x00a3afd0
 // pdb: BSMultiBoundSphere::GetRTTI | BGSPrimitive.obj | fnv360_0822_retail, vtable_prefix, medium
-GlobalObjectO2_00a7b610* __cdecl FUN_00a3afd0()
+GlobalObjectO2_00a7b610* __cdecl BSMultiBoundSphere_GetRTTI()
 {
     return &g_011f3728;
 }
@@ -783,14 +786,15 @@ struct NiD3DShaderProgram
 struct FUN_00a3b5a0_shell : public NiGeomMorpherController
 {
     void ClearInterpolatorArray();
-    void FUN_00a3b5a0(NiStream& kStream);
+    void NiGeomMorpherController_LinkObject(NiStream& kStream);
 };
 
 // Links the object to the stream, reads morph data, sets per-target interpolators and key times depending on the stream version.
 // @fnv 0x00a3b5a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiGeomMorpherController::LinkObject | NiGeomMorpherController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_00a3b5a0_shell::FUN_00a3b5a0(NiStream& kStream)
+void FUN_00a3b5a0_shell::NiGeomMorpherController_LinkObject(NiStream& kStream)
 {
     typedef void(__thiscall * SetInterpolatorType)(NiGeomMorpherController*, const char*, unsigned int);
     typedef void(__thiscall * SetTimeType)(NiGeomMorpherController*, float, float);
@@ -944,7 +948,7 @@ class A3A750TimeController
 class A3A750Controller : public A3A750TimeController
 {
   public:
-    void FUN_00a3a750(A3A750Target* pkTarget);
+    void NiGeomMorpherController_SetTarget(A3A750Target* pkTarget);
 
     void* m_pkInterpolator;
     int unk3C;
@@ -954,8 +958,8 @@ class A3A750Controller : public A3A750TimeController
 };
 
 // @fnv 0x00a3a750
-// Proposed name (inferred, medium confidence): NiGeomMorpherController::SetTarget
-void A3A750Controller::FUN_00a3a750(A3A750Target* pkTarget)
+// name: inferred, medium confidence: NiGeomMorpherController::SetTarget
+void A3A750Controller::NiGeomMorpherController_SetTarget(A3A750Target* pkTarget)
 {
     if (pkTarget->IsAVObject())
     {
@@ -1081,7 +1085,7 @@ void FUN_00a3a7a0_cls::ApplyToAllItems(float afValue1, float afValue2)
 
 struct FUN_00a38fe0_shell
 {
-    bool __thiscall FUN_00a2f8b0(NiStream& stream);
+    bool __thiscall NiPSysResetOnLoopCtlr_RegisterStreamables(NiStream& stream);
 };
 
 struct FUN_00a3a7f0_target
@@ -1173,7 +1177,7 @@ bool __thiscall FUN_00a3a7f0_obj::LoadFromStream(NiStream* stream)
 {
     FUN_00a38fe0_shell* helper = reinterpret_cast<FUN_00a38fe0_shell*>(this);
 
-    if (!helper->FUN_00a2f8b0(*stream))
+    if (!helper->NiPSysResetOnLoopCtlr_RegisterStreamables(*stream))
         return false;
 
     void* morphData = *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x38);
@@ -1493,19 +1497,19 @@ struct FUN_00a3acb0_cls
 {
     char pad[0x3c];
     FUN_00a3acb0_item* items;
-    void FUN_00a6d0c0(void* p);
-    unsigned int FUN_008d3ed0();
+    void NiTimeController_ProcessClone(void* p);
+    unsigned int NiGeomMorpherController_GetNumTargets();
     void NiGeomMorpherController_ProcessClone(void* p);
 };
 
-// Calls FUN_00a6d0c0(p), then forwards p to Slot26 on each non-null item pointer in items up to FUN_008d3ed0().
+// Calls NiTimeController_ProcessClone(p), then forwards p to Slot26 on each non-null item pointer in items up to NiGeomMorpherController_GetNumTargets().
 // @fnv 0x00a3acb0
 // pdb: NiGeomMorpherController::ProcessClone | NiGeomMorpherController.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun) + skyrim(caller_sim), high
 void FUN_00a3acb0_cls::NiGeomMorpherController_ProcessClone(void* p)
 {
-    FUN_00a6d0c0(p);
+    NiTimeController_ProcessClone(p);
     unsigned short i;
-    for (i = 0; i < FUN_008d3ed0(); i++)
+    for (i = 0; i < NiGeomMorpherController_GetNumTargets(); i++)
     {
         FUN_00a3acb0_elem* pElem = (FUN_00a3acb0_elem*)items[i].p;
         if (pElem != 0)
@@ -1588,7 +1592,7 @@ FUN_00a3af10::~FUN_00a3af10() throw()
     }
 }
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00a3b530_cls
 {
@@ -1596,17 +1600,17 @@ struct FUN_00a3b530_cls
 
     void BaseCleanup();
 
-    FUN_00a3b530_cls* FUN_00a3b530(unsigned char acFlags);
+    FUN_00a3b530_cls* LoadedAreaBound_ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00a3b530
 // pdb: LoadedAreaBound::`scalar deleting destructor' | LoadedAreaBound.obj | fnv360_0822_retail, vtable, high
-FUN_00a3b530_cls* FUN_00a3b530_cls::FUN_00a3b530(unsigned char acFlags)
+FUN_00a3b530_cls* FUN_00a3b530_cls::LoadedAreaBound_ScalarDeletingDestructor(unsigned char acFlags)
 {
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x44);
+        NiMemObject_OperatorDelete(this, 0x44);
     }
     return this;
 }
@@ -1898,7 +1902,7 @@ void FUN_00a3b080_cls::ApplySetterArg(SetterArg* a1)
     }
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 extern int DAT_01096cec;
 
@@ -1956,7 +1960,7 @@ struct Obj_b10413 : public Base_b10413
     Obj_b10413(MorphData_b10413* pkData) throw();
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -2076,8 +2080,8 @@ struct MorphInterpItem
 class MorphController
 {
   public:
-    bool FUN_00c283f0(MorphObject* pkObject);  // NiInterpController::IsEqual
-    unsigned int FUN_008d3ed0();               // GetNumTargets
+    bool NiPSysResetOnLoopCtlr_IsEqual(MorphObject* pkObject);  // NiInterpController::IsEqual
+    unsigned int NiGeomMorpherController_GetNumTargets();               // GetNumTargets
     bool NiGeomMorpherController_IsEqual(MorphObject* pkObject);
 
     int unk00[14];
@@ -2089,7 +2093,7 @@ class MorphController
 // pdb: NiGeomMorpherController::IsEqual | NiGeomMorpherController.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun) + skyrim(caller_sim), high
 bool MorphController::NiGeomMorpherController_IsEqual(MorphObject* pkObject)
 {
-    if (!FUN_00c283f0(pkObject))
+    if (!NiPSysResetOnLoopCtlr_IsEqual(pkObject))
         return false;
 
     MorphController* pkMorph = (MorphController*)pkObject;
@@ -2097,7 +2101,7 @@ bool MorphController::NiGeomMorpherController_IsEqual(MorphObject* pkObject)
     if (!m_spMorphTargetData->IsEqual(pkMorph->m_spMorphTargetData))
         return false;
 
-    for (unsigned int i = 0; i < FUN_008d3ed0(); i++)
+    for (unsigned int i = 0; i < NiGeomMorpherController_GetNumTargets(); i++)
     {
         MorphInterpItem& kOther = pkMorph->m_pInterpolatorItems[i];
         if ((kOther.m_spControllerInterpolator && !m_pInterpolatorItems[i].m_spControllerInterpolator) ||
@@ -2242,7 +2246,7 @@ class NiStreamSV
 };
 struct S00c27120
 {
-    void FUN_00c27120(NiStreamSV&);
+    void NiPSysResetOnLoopCtlr_SaveBinary(NiStreamSV&);
 };
 struct NiGMCShell_a3b350 : NiGeomMorpherController
 {
@@ -2254,12 +2258,12 @@ struct NiGMCShell_a3b350 : NiGeomMorpherController
     }
     void NiGeomMorpherController_SaveBinary(NiStreamSV& stream);
 };
-// Calls FUN_00c27120, then saves a value, morph target link, update flag, target count, and interpolator links and weights.
+// Calls NiPSysResetOnLoopCtlr_SaveBinary, then saves a value, morph target link, update flag, target count, and interpolator links and weights.
 // @fnv 0x00a3b350
 // pdb: NiGeomMorpherController::SaveBinary | NiGeomMorpherController.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void NiGMCShell_a3b350::NiGeomMorpherController_SaveBinary(NiStreamSV& stream)
 {
-    reinterpret_cast<S00c27120*>(this)->FUN_00c27120(stream);
+    reinterpret_cast<S00c27120*>(this)->NiPSysResetOnLoopCtlr_SaveBinary(stream);
     stream.Save(m_uiObjectFlags);
     stream.SaveLink(m_spMorphTargetData.m_pObject);
     unsigned char bNeedsUpdate = m_bNeedsUpdate;

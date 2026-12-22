@@ -62,7 +62,7 @@ void __fastcall FUN_00a8d590(char* this_ptr, int, unsigned char* pSrcIndices, un
 int __cdecl NiStricmp(const char*, const char*);
 // @fnv 0x00a8c0e0
 // pdb: NiDDSReader::CanReadFile | NiDDSReader.obj | tesv_win, vtable, medium
-bool __stdcall FUN_00a8c0e0(const char* extension)
+bool __stdcall NiDDSReader_CanReadFile(const char* extension)
 {
     if (NiStricmp(extension, ".dds") != 0)
         return false;
@@ -269,7 +269,7 @@ void __cdecl FUN_00aa10f0(void* apMemory);
 class FUN_00a8d850_pool
 {
   public:
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern FUN_00a8d850_pool DAT_011f6238;
 
@@ -297,12 +297,12 @@ FUN_00a8d850_cls* FUN_00a8d850_cls::DestroyImageReader(unsigned char acFlags)
     *(int*)this = (int)&DAT_0109f4b0;
     FUN_00aa10f0(pFirst);
     void* pSecond = m_p16c;
-    DAT_011f6238.FUN_00aa4060(pSecond);
+    DAT_011f6238.MemoryManager_Deallocate(pSecond);
     *(int*)this = (int)&DAT_0109f3d0;
     DAT_00fdf058(lock);
     if (acFlags & 1)
     {
-        DAT_011f6238.FUN_00aa4060(this);
+        DAT_011f6238.MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -329,10 +329,10 @@ struct ClsImage
     unsigned int* m_p5c;
     int i60;
     int m_64;
-    ClsImage* FUN_00a7c190(int w, int h, NiPixelFormat* fmt, int a, int b);
-    void FUN_00a76a60(ClsSub* sub);
+    ClsImage* NiPixelData_Constructor_2(int w, int h, NiPixelFormat* fmt, int a, int b);
+    void NiPointer_OperatorAssign_7(ClsSub* sub);
 };
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern void __cdecl FUN_00aa10f0(void* p);
 extern void* __cdecl FUN_00aa1070(unsigned int size);
 extern void(__stdcall* DAT_00fdf05c)(void*);
@@ -426,11 +426,11 @@ ClsImage* ClsReader::ReadImage(ClsStream* stream, ClsImage* image)
     }
     else
     {
-        void* pImageMem = FUN_00aa13e0(0x74);
+        void* pImageMem = NiMemObject_OperatorNew(0x74);
         if (pImageMem != 0)
         {
             result = ((ClsImage*)pImageMem)
-                         ->FUN_00a7c190((int)(unsigned short)w10e, (int)(unsigned short)w110, &m_eFormat, 1, 1);
+                         ->NiPixelData_Constructor_2((int)(unsigned short)w10e, (int)(unsigned short)w110, &m_eFormat, 1, 1);
         }
         else
         {
@@ -440,7 +440,7 @@ ClsImage* ClsReader::ReadImage(ClsStream* stream, ClsImage* image)
     }
     if (b116 != 0)
     {
-        void* pSubMem = FUN_00aa13e0(0x24);
+        void* pSubMem = NiMemObject_OperatorNew(0x24);
         ClsSub* sub;
         if (pSubMem != 0)
         {
@@ -450,7 +450,7 @@ ClsImage* ClsReader::ReadImage(ClsStream* stream, ClsImage* image)
         {
             sub = 0;
         }
-        image->FUN_00a76a60(sub);
+        image->NiPointer_OperatorAssign_7(sub);
     }
     if (m_pRayCursor < (unsigned int)count)
     {
@@ -534,7 +534,7 @@ inline void ReadBinaryValue(NiBinaryStream& kStream, unsigned int& uiValue)
     NiBinaryStreamLoad(kStream, &uiValue, 1);
 }
 
-void __cdecl FUN_00a575b0(NiBinaryStream& kStream, unsigned int& uiValue);
+void __cdecl NiStreamLoadBinary_5(NiBinaryStream& kStream, unsigned int& uiValue);
 NiPixelFormat __cdecl CreateFromMasks(unsigned int uiBitsPerPixel, unsigned int uiRedMask, unsigned int uiGreenMask,
                                       unsigned int uiBlueMask, unsigned int uiAlphaMask);
 
@@ -579,7 +579,7 @@ class NiDDSReader : public NiImageReader
     bool IsValidBitDepth(unsigned int uiRedMask, unsigned int uiGreenMask, unsigned int uiBlueMask,
                                               unsigned int uiAlphaMask, unsigned int uiBitsPerPixel);
     NiPixelFormat NormalizePixelFormat(NiPixelFormat kFormat);
-    bool FUN_00a8c1e0(NiBinaryStream& kIst, unsigned int& uiWidth, unsigned int& uiHeight, NiPixelFormat& kFormat,
+    bool NiDDSReader_ReadHeader(NiBinaryStream& kIst, unsigned int& uiWidth, unsigned int& uiHeight, NiPixelFormat& kFormat,
                       bool& bMipmap, unsigned int& uiFaces);
 };
 
@@ -592,8 +592,8 @@ bool NiDDSReader::IsValidBitDepth(unsigned int uiRedMask, unsigned int uiGreenMa
 
 // Parses a DDS header from kIst, validating magic, size, and pixel format, then sets uiWidth, uiHeight, kFormat, bMipmap, and uiFaces.
 // @fnv 0x00a8c1e0
-// Proposed name (inferred, medium confidence): NiDDSReader::ReadHeader
-bool NiDDSReader::FUN_00a8c1e0(NiBinaryStream& kIst, unsigned int& uiWidth, unsigned int& uiHeight,
+// name: inferred, medium confidence: NiDDSReader::ReadHeader
+bool NiDDSReader::NiDDSReader_ReadHeader(NiBinaryStream& kIst, unsigned int& uiWidth, unsigned int& uiHeight,
                                NiPixelFormat& kFormat, bool& bMipmap, unsigned int& uiFaces)
 {
     Lock();
@@ -699,11 +699,11 @@ bool NiDDSReader::FUN_00a8c1e0(NiBinaryStream& kIst, unsigned int& uiWidth, unsi
         unsigned int uiGBitMask;
         unsigned int uiBBitMask;
         unsigned int uiABitMask;
-        FUN_00a575b0(kIst, uiRGBBitCount);
-        FUN_00a575b0(kIst, uiRBitMask);
-        FUN_00a575b0(kIst, uiGBitMask);
-        FUN_00a575b0(kIst, uiBBitMask);
-        FUN_00a575b0(kIst, uiABitMask);
+        NiStreamLoadBinary_5(kIst, uiRGBBitCount);
+        NiStreamLoadBinary_5(kIst, uiRBitMask);
+        NiStreamLoadBinary_5(kIst, uiGBitMask);
+        NiStreamLoadBinary_5(kIst, uiBBitMask);
+        NiStreamLoadBinary_5(kIst, uiABitMask);
         if (!(uiPFFlags & 0x1))
             uiABitMask = 0;
         if (!IsValidBitDepth(uiRBitMask, uiGBitMask, uiBBitMask, uiABitMask, uiRGBBitCount))
@@ -722,7 +722,7 @@ bool NiDDSReader::FUN_00a8c1e0(NiBinaryStream& kIst, unsigned int& uiWidth, unsi
     }
 
     unsigned int uiCaps1;
-    FUN_00a575b0(kIst, uiCaps1);
+    NiStreamLoadBinary_5(kIst, uiCaps1);
     if (!(uiCaps1 & 0x8) && !(uiCaps1 & 0x401000))
     {
         Unlock();
@@ -730,7 +730,7 @@ bool NiDDSReader::FUN_00a8c1e0(NiBinaryStream& kIst, unsigned int& uiWidth, unsi
     }
 
     unsigned int uiCaps2;
-    FUN_00a575b0(kIst, uiCaps2);
+    NiStreamLoadBinary_5(kIst, uiCaps2);
     if (uiCaps2 & 0x200000)
     {
         Unlock();
@@ -1151,12 +1151,12 @@ struct DDSReader : NiImageReader
     void(__fastcall* m_pfnPixelConverter)(char*, int, unsigned char*, unsigned char*);
     unsigned int d174;
     unsigned char b178, b179, b17a, b17b;
-    bool FUN_00a8dce0(ReadStream* stream, int* pA, int* pB, NiPixelFormat* pFmt, unsigned char* pByte, int* pFlag);
+    bool NiTGAReader_ReadHeader(ReadStream* stream, int* pA, int* pB, NiPixelFormat* pFmt, unsigned char* pByte, int* pFlag);
 };
 // Seeks to the start, reads fields, selects m_eFormat and a converter, and writes values to pFlag, pA, pB, pFmt, and pByte.
 // @fnv 0x00a8dce0
 // pdb: NiTGAReader::ReadHeader | NiTGAReader.obj | tesv_win, vtable, medium
-bool DDSReader::FUN_00a8dce0(ReadStream* stream, int* apWidth, int* apHeight, NiPixelFormat* apFormat,
+bool DDSReader::NiTGAReader_ReadHeader(ReadStream* stream, int* apWidth, int* apHeight, NiPixelFormat* apFormat,
                              unsigned char* pByte, int* pFlag)
 {
     ReadStream& kReadStream = *stream;

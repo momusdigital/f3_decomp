@@ -52,18 +52,18 @@ struct NiPSysModifier;
 
 struct NiParticleSystem
 {
-    void __thiscall FUN_00a74780(NiStream* kStream);
+    void __thiscall NiTriBasedGeom_LinkObject(NiStream* kStream);
     void __thiscall InsertSorted(NiPSysModifier* pkModifier);
     void __thiscall LoadModifiers(NiStream* kStream);
 };
 
-// Calls FUN_00a74780, reads a modifier count from the stream, then loads that many modifiers via InsertSorted.
+// Calls NiTriBasedGeom_LinkObject, reads a modifier count from the stream, then loads that many modifiers via InsertSorted.
 // @fnv 0x00c1b810
 // pdb: NiParticleSystem::SetSelectiveUpdateFlags | NiParticleSystem.obj | fnv360_0822_debug, objrun_open, low, conflict (skyrim: NiParticleSystem::LinkObject)
 // pdb params: bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid
 void __thiscall NiParticleSystem::LoadModifiers(NiStream* kStream)
 {
-    FUN_00a74780(kStream);
+    NiTriBasedGeom_LinkObject(kStream);
     unsigned int uiNumModifiers = kStream->GetLinkID();
     if (uiNumModifiers > 0)
     {
@@ -88,20 +88,20 @@ struct NiTPointerListBase
 };
 struct S_00a80580
 {
-    void __thiscall FUN_00a80580();
+    void __thiscall NiGeometry_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct C_00c1b9b0
 {
     void* __thiscall Destroy(unsigned int);
 };
-// Clears the list at offset 0xC8, calls FUN_00a80580, and if f has bit 0 set, deletes this with size 0x110; returns this.
+// Clears the list at offset 0xC8, calls NiGeometry_Destructor, and if f has bit 0 set, deletes this with size 0x110; returns this.
 // @fnv 0x00c1b9b0
 // Proposed name (inferred, medium confidence): NiParticleSystem::ScalarDeletingDestructor
 void* __thiscall C_00c1b9b0::Destroy(unsigned int auiFlags)
 {
     ((NiTPointerListBase*)((char*)this + 0xC8))->RemoveAll();
-    ((S_00a80580*)this)->FUN_00a80580();
+    ((S_00a80580*)this)->NiGeometry_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x110);
     return this;
@@ -155,7 +155,7 @@ struct S_00c1b060_Item
 };
 struct S_00c1b060_Base
 {
-    void FUN_00a80a10(S_00c1b060_Cloning* k);
+    void NiGeometry_ProcessClone(S_00c1b060_Cloning* k);
 };
 struct S_00c1b060_Sys : S_00c1b060_Base
 {
@@ -210,15 +210,16 @@ struct S_00c1b060_Sys : S_00c1b060_Base
     int unkC0;
     int unkC4;
     S_00c1b060_Item* unkC8;
-    void FUN_00c1b060(S_00c1b060_Cloning* k);
+    void NiParticleSystem_ProcessClone(S_00c1b060_Cloning* k);
 };
 // Calls the base clone handler, looks up this object in the cloning map, then calls ProcessClone on each item in the unkC8 list and on unkB8.
 // @fnv 0x00c1b060
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleSystem::ProcessClone | NiParticleSystem.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-void S_00c1b060_Sys::FUN_00c1b060(S_00c1b060_Cloning* pkCloning)
+void S_00c1b060_Sys::NiParticleSystem_ProcessClone(S_00c1b060_Cloning* pkCloning)
 {
-    FUN_00a80a10(pkCloning);
+    NiGeometry_ProcessClone(pkCloning);
     S_00c1b060_Obj* pkClone;
     pkCloning->m_pCloneMap->GetAt((S_00c1b060_Obj*)this, pkClone);
     S_00c1b060_Item* pos = unkC8;
@@ -497,12 +498,12 @@ struct Object
 {
     Object* __thiscall FUN_00c1b5c0();
 };
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 // @fnv 0x00c1b7f0
 // Proposed name (inferred, low confidence): NiParticleSystem::CreateObject
 Object* __cdecl FUN_00c1b7f0()
 {
-    Object* p = (Object*)FUN_00aa13e0(0x110);
+    Object* p = (Object*)NiMemObject_OperatorNew(0x110);
     if (p)
         return p->FUN_00c1b5c0();
     return 0;
@@ -515,13 +516,13 @@ struct BSFadeNode
 };
 struct CloneSource
 {
-    void __thiscall FUN_00c1b6f0(BSFadeNode*, unsigned int);
-    BSFadeNode* __thiscall FUN_00c1b9e0(unsigned int);
+    void __thiscall NiParticleSystem_CopyMembers(BSFadeNode*, unsigned int);
+    BSFadeNode* __thiscall NiParticleSystem_CreateClone(unsigned int);
 };
 // @fnv 0x00c1b9e0
 // pdb: NiParticleSystem::CreateClone | NiParticleSystem.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: kCloning
-BSFadeNode* CloneSource::FUN_00c1b9e0(unsigned int flags)
+BSFadeNode* CloneSource::NiParticleSystem_CreateClone(unsigned int flags)
 {
     void* memory = BSFadeNode::operator new(0x110);
     BSFadeNode* node;
@@ -529,7 +530,7 @@ BSFadeNode* CloneSource::FUN_00c1b9e0(unsigned int flags)
         node = ((BSFadeNode*)memory)->FUN_00c1b5c0();
     else
         node = 0;
-    FUN_00c1b6f0(node, flags);
+    NiParticleSystem_CopyMembers(node, flags);
     return node;
 }
 
@@ -627,14 +628,14 @@ struct FUN_00c1add0_cls
     Block13 m_blockB;
 
     void FUN_00a68c60(void* apValue);
-    void FUN_00c1add0(void* apValue);
+    void NiParticleSystem_UpdateWorldData(void* apValue);
 };
 
 // Calls FUN_00a68c60, copies m_blockA into m_blockB, and when m_bFlag is set overwrites m_blockA's tail fields and head with the DAT globals.
 // @fnv 0x00c1add0
 // pdb: NiParticleSystem::UpdateWorldData | NiParticleSystem.obj | fnv360_0822_retail, objrun, medium
 // pdb params: UpdateData
-void FUN_00c1add0_cls::FUN_00c1add0(void* apValue)
+void FUN_00c1add0_cls::NiParticleSystem_UpdateWorldData(void* apValue)
 {
     FUN_00a68c60(apValue);
     m_blockB = m_blockA;
@@ -784,13 +785,13 @@ struct FUN_00c1aee0_cls
     unsigned int unkC0;
     unsigned int unkC4;
     ListNode* m_c8;
-    void __thiscall FUN_00c1aee0(unsigned int arg);
+    void __thiscall NiParticleSystem_InitializeNewParticle(unsigned int arg);
 };
 // Walks the linked list at m_c8 and calls v36 on each node's m_08 item, passing m_b8 and arg.
 // @fnv 0x00c1aee0
 // pdb: NiParticleSystem::InitializeNewParticle | NiParticleSystem.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: usNewParticle
-void FUN_00c1aee0_cls::FUN_00c1aee0(unsigned int arg)
+void FUN_00c1aee0_cls::NiParticleSystem_InitializeNewParticle(unsigned int arg)
 {
     void* first = m_b8;
     ListNode* node = m_c8;
@@ -816,7 +817,7 @@ struct Vec4Obj
 
 struct S_00a80710
 {
-    void __thiscall FUN_00a80710();
+    void __thiscall NiGeometry_UpdateWorldBound();
 };
 
 class NiTransform;
@@ -908,14 +909,15 @@ struct FUN_00c1af60_cls
     unsigned char unkDB;
     unsigned int m_unkDC;
 
-    void __thiscall FUN_00c1af60();
+    void __thiscall NiParticleSystem_UpdateWorldBound();
 };
 
 // @fnv 0x00c1af60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleSystem::UpdateWorldBound | NiParticleSystem.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiGeometry::UpdateWorldBound)
-void __thiscall FUN_00c1af60_cls::FUN_00c1af60()
+void __thiscall FUN_00c1af60_cls::NiParticleSystem_UpdateWorldBound()
 {
-    ((S_00a80710*)this)->FUN_00a80710();
+    ((S_00a80710*)this)->NiGeometry_UpdateWorldBound();
     if (m_bC4 == 0)
     {
         return;
@@ -1022,13 +1024,13 @@ struct FUN_00c1b0f0_cls
     unsigned int unkC0;
     unsigned int unkC4;
     ListNode* m_c8;
-    void* FUN_00c1b0f0(unsigned int* key);
+    void* NiParticleSystem_GetModifierByName(unsigned int* key);
 };
 
 // Walks the linked list at m_c8 and returns the first item whose m_08 equals *key, or null if none matches.
 // @fnv 0x00c1b0f0
 // pdb: NiParticleSystem::GetModifierByName | BSTerrainEffect.obj | tesv_win, call_seq, medium
-void* FUN_00c1b0f0_cls::FUN_00c1b0f0(unsigned int* puiKey)
+void* FUN_00c1b0f0_cls::NiParticleSystem_GetModifierByName(unsigned int* puiKey)
 {
     ListNode* pos = m_c8;
     while (pos != 0)
@@ -1096,7 +1098,7 @@ struct S_00c1b260_Data
     int unk14;
     int unk18;
     int m_uiItemCount;
-    void FUN_00a67090(int flags);
+    void NiGeometryData_MarkAsChanged(int flags);
 };
 
 struct S_00c1b260_Mod
@@ -1271,7 +1273,7 @@ void S_00c1b260_System::NiParticleSystem_Do_UpdateSystem(float fTime)
     if (pkLast && pkLast->m_bModifierActive)
         pkLast->update(fTime, pkData);
 
-    pkData->FUN_00a67090(7);
+    pkData->NiGeometryData_MarkAsChanged(7);
     m_fLastTime = fTime;
     if (bWasEmpty && pkData->m_uiItemCount != 0)
     {
@@ -1288,7 +1290,7 @@ void S_00c1b260_System::NiParticleSystem_Do_UpdateSystem(float fTime)
     }
 }
 
-// Stand-in model for the objects touched by FUN_00c1b3a0.
+// Stand-in model for the objects touched by NiParticleSystem_LoadBinary.
 // The "sub" object is the per-object callback holder; the callback at +8 is
 // invoked with (self, &outFlag, 1, &outCount, 1) and returns a byte count.
 
@@ -1504,16 +1506,17 @@ struct Nps_c1b3a0
     int unkbc;
     int unkc0;
     unsigned char m_c4;
-    void __thiscall FUN_00a9b180(Obj_c1b3a0* pObj);
-    void __thiscall FUN_00c1b3a0(Obj_c1b3a0* pObj);
+    void __thiscall NiLines_LoadBinary(Obj_c1b3a0* pObj);
+    void __thiscall NiParticleSystem_LoadBinary(Obj_c1b3a0* pObj);
 };
 
 // @fnv 0x00c1b3a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleSystem::LoadBinary | NiParticleSystem.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: kStream
-void Nps_c1b3a0::FUN_00c1b3a0(Obj_c1b3a0* pObj)
+void Nps_c1b3a0::NiParticleSystem_LoadBinary(Obj_c1b3a0* pObj)
 {
-    FUN_00a9b180(pObj);
+    NiLines_LoadBinary(pObj);
     Sub_c1b3a0* pSub = pObj->m_24c;
     bool bFlag;
     int nResult;
@@ -1758,13 +1761,13 @@ class B1D0Node3D : public B1D0Base
     unsigned char unkD8;
     unsigned char m_ucMode;
 
-    bool FUN_00c1b1d0(B1D0Node3D* pkOther);
+    bool NiParticleSystem_IsEqual(B1D0Node3D* pkOther);
 };
 
 // Compares base data, m_ucType and m_ucMode with pkOther, then checks each bound in m_pkBounds has an equal match in pkOther's bounds.
 // @fnv 0x00c1b1d0
-// Proposed name (inferred, medium confidence): NiParticleSystem::IsEqual
-bool B1D0Node3D::FUN_00c1b1d0(B1D0Node3D* pkOther)
+// name: inferred, medium confidence: NiParticleSystem::IsEqual
+bool B1D0Node3D::NiParticleSystem_IsEqual(B1D0Node3D* pkOther)
 {
     if (!B1D0Base::IsEqual(pkOther))
         return false;
@@ -2061,14 +2064,15 @@ class FUN_00c1b400_cls : public BaseC1B400
         MODE_0
     } m_eValue;
 
-    void FUN_00c1b400(NiStreamC1B& kStream);
+    void NiParticleSystem_SaveBinary(NiStreamC1B& kStream);
 };
 
 // Saves the base data, the m_bFlag byte, the m_eValue enum, and the link IDs of each node in the m_pkHead list to kStream.
 // @fnv 0x00c1b400
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleSystem::SaveBinary | NiParticleSystem.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_00c1b400_cls::FUN_00c1b400(NiStreamC1B& kStream)
+void FUN_00c1b400_cls::NiParticleSystem_SaveBinary(NiStreamC1B& kStream)
 {
     BaseC1B400::SaveBinary(kStream);
     unsigned char ucFlag = m_bFlag;
@@ -2121,18 +2125,18 @@ struct FUN_00c1b850_list
 };
 struct C_0096ad30
 {
-    void __thiscall FUN_0096ad30(unsigned int n);
+    void __thiscall NiTArray_SetSize(unsigned int n);
 };
 struct C_0096ae90
 {
-    void __thiscall FUN_0096ae90(unsigned int idx, unsigned int* p);
+    void __thiscall NiTArray_SetAt_4(unsigned int idx, unsigned int* p);
 };
 
 extern unsigned int g_012024e0;
-unsigned int __cdecl FUN_00a7d330(unsigned int v);
-unsigned int __cdecl FUN_00a7d370(const char* s, unsigned int v);
-unsigned int __cdecl FUN_00a7d510(const char* s, unsigned int v);
-unsigned int __cdecl FUN_00a7d490(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_2(unsigned int v);
+unsigned int __cdecl NiGetViewerString_3(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_9(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_7(const char* s, unsigned int v);
 
 struct FUN_00c1b850_cls
 {
@@ -2190,59 +2194,59 @@ struct FUN_00c1b850_cls
     unsigned int unkCC;
     unsigned int m_d0;
     unsigned int unkD4;
-    void FUN_00a9b2e0(FUN_00c1b850_list* p);
+    void NiParticles_GetViewerStrings(FUN_00c1b850_list* p);
     void WriteParticleSystemInfo(FUN_00c1b850_list* a1);
 };
 
-// Appends World Space, NumMods, NumParticles and MaxParticles entries to the list via FUN_00a9b2e0 and FUN_0096ae90, growing it when full.
+// Appends World Space, NumMods, NumParticles and MaxParticles entries to the list via NiParticles_GetViewerStrings and NiTArray_SetAt_4, growing it when full.
 // @fnv 0x00c1b850
 // pdb: NiParticleSystem::GetViewerStrings | NiParticleSystem.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00c1b850_cls::WriteParticleSystemInfo(FUN_00c1b850_list* pList)
 {
-    FUN_00a9b2e0(pList);
-    unsigned int v = FUN_00a7d330(g_012024e0);
+    NiParticles_GetViewerStrings(pList);
+    unsigned int v = NiGetViewerString_2(g_012024e0);
     unsigned int uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 
-    v = FUN_00a7d370("World Space", m_c4);
+    v = NiGetViewerString_3("World Space", m_c4);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 
     unsigned int uiNumMods = m_d0;
-    v = FUN_00a7d510("NumMods", uiNumMods);
+    v = NiGetViewerString_9("NumMods", uiNumMods);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 
     unsigned int uiNumParticles = m_b8->m_50;
-    v = FUN_00a7d490("NumParticles", uiNumParticles);
+    v = NiGetViewerString_7("NumParticles", uiNumParticles);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 
     unsigned int uiMaxParticles = m_b8->m_08;
-    v = FUN_00a7d490("MaxParticles", uiMaxParticles);
+    v = NiGetViewerString_7("MaxParticles", uiMaxParticles);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->FUN_0096ad30(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->FUN_0096ae90(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -2312,8 +2316,8 @@ struct PointerList
     Node* m_pkHead;
     Node* m_pkTail;
     unsigned int m_uiCount;
-    void __thiscall FUN_00c1b4a0(NiPointer const* ptr);
-    void __thiscall FUN_00c1b520(Node* node, NiPointer const* ptr);
+    void __thiscall NiTPointerListBase_AddHead_2(NiPointer const* ptr);
+    void __thiscall NiTPointerListBase_InsertBefore_2(Node* node, NiPointer const* ptr);
     void __thiscall FUN_00a5a310(NiPointer const* ptr);
 };
 
@@ -2387,7 +2391,7 @@ void C_00c1b610::InsertSorted(Bound* pkBound)
         temp.m_object = pBound;
         if (pBound != 0)
             InterlockedIncrement(&pBound->m_lRefCount);
-        list->FUN_00c1b4a0(&temp);
+        list->NiTPointerListBase_AddHead_2(&temp);
         if (pBound != 0 && InterlockedDecrement(&pBound->m_lRefCount) == 0)
             pBound->DeleteThis();
     }
@@ -2402,7 +2406,7 @@ void C_00c1b610::InsertSorted(Bound* pkBound)
             {
                 temp.m_object = pBound;
                 InterlockedIncrement(&pBound->m_lRefCount);
-                list->FUN_00c1b520(node, &temp);
+                list->NiTPointerListBase_InsertBefore_2(node, &temp);
                 if (InterlockedDecrement(&pBound->m_lRefCount) == 0)
                     pBound->DeleteThis();
                 bFound = true;
@@ -2480,12 +2484,12 @@ struct Self
     Node* unk00;
     int unk04;
     Pool unk08;
-    Node* __thiscall FUN_00c1b520(Anchor* anchor, Ptr& ref);
+    Node* __thiscall NiTPointerListBase_InsertBefore_2(Anchor* anchor, Ptr& ref);
 };
 
 // @fnv 0x00c1b520
 // pdb: NiTPointerListBase<class NiTPointerAllocator<unsigned int>,class NiPointer<class NiPSysModifier> >::InsertBefore | NiParticleSystem.obj | tesv_win, call_seq, medium
-Node* __thiscall Self::FUN_00c1b520(Anchor* anchor, Ptr& ref)
+Node* __thiscall Self::NiTPointerListBase_InsertBefore_2(Anchor* anchor, Ptr& ref)
 {
     Node* node = unk08.FUN_0043a010();
     node->unk08 = ref;
@@ -2937,13 +2941,13 @@ struct FUN_00c1b0b0_cls : S_00c1b0b0_Base
     int unkC4;
     S_00c1b0b0_Item* unkC8;
 
-    bool __thiscall FUN_00c1b0b0(S_00c1b0b0_Stream* kStream);
+    bool __thiscall NiParticleSystem_RegisterStreamables(S_00c1b0b0_Stream* kStream);
 };
 
 // Calls the base routine, then invokes v21 on each linked element with kStream, and returns true if the base routine succeeds.
 // @fnv 0x00c1b0b0
-// Proposed name (inferred, medium confidence): NiParticleSystem::RegisterStreamables
-bool __thiscall FUN_00c1b0b0_cls::FUN_00c1b0b0(S_00c1b0b0_Stream* kStream)
+// name: inferred, medium confidence: NiParticleSystem::RegisterStreamables
+bool __thiscall FUN_00c1b0b0_cls::NiParticleSystem_RegisterStreamables(S_00c1b0b0_Stream* kStream)
 {
     if (!FUN_00a9b190(kStream))
         return false;
@@ -3093,7 +3097,7 @@ template <class TheAllocator, class T> class NiTPointerListBaseC1B
 class NiNodeC1B : public NiObject
 {
   public:
-    void FUN_00a9b140(NiNodeC1B* pDest, CloningProcess& kCloning);
+    void NiParticles_CopyMembers(NiNodeC1B* pDest, CloningProcess& kCloning);
     int unk08;
     int unk0C;
     int unk10;
@@ -3143,7 +3147,7 @@ class NiNodeC1B : public NiObject
 class BSMultiBoundNode : public NiNodeC1B
 {
   public:
-    void FUN_00c1b6f0(BSMultiBoundNode* pDest, CloningProcess& kCloning);
+    void NiParticleSystem_CopyMembers(BSMultiBoundNode* pDest, CloningProcess& kCloning);
     NiPointerC1B<BSMultiBound> m_spMultiBound;
     int unkBC;
     int unkC0;
@@ -3158,9 +3162,9 @@ class BSMultiBoundNode : public NiNodeC1B
 // @fnv 0x00c1b6f0
 // pdb: NiParticleSystem::CopyMembers | NiParticleSystem.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: pkDest, kCloning
-void BSMultiBoundNode::FUN_00c1b6f0(BSMultiBoundNode* pDest, CloningProcess& kCloning)
+void BSMultiBoundNode::NiParticleSystem_CopyMembers(BSMultiBoundNode* pDest, CloningProcess& kCloning)
 {
-    NiNodeC1B::FUN_00a9b140(pDest, kCloning);
+    NiNodeC1B::NiParticles_CopyMembers(pDest, kCloning);
 
     pDest->m_bC4 = m_bC4;
 
@@ -3232,13 +3236,13 @@ struct RefObjectList
     ListNode* m_pkTail;
     NodePoolView m_kItemCount;
 
-    void FUN_00c1b4a0(const NiRefObjectPtr& element);
+    void NiTPointerListBase_AddHead_2(const NiRefObjectPtr& element);
 };
 
 // @fnv 0x00c1b4a0
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiProperty> >::AddHead | MultiBoundMarkerData.obj | fnv360_0822_retail, call_seq, high
 // pdb params: element
-void RefObjectList::FUN_00c1b4a0(const NiRefObjectPtr& element)
+void RefObjectList::NiTPointerListBase_AddHead_2(const NiRefObjectPtr& element)
 {
     ListNode* pkNode = (ListNode*)m_kItemCount.AddHead();
     pkNode->m_element = element;

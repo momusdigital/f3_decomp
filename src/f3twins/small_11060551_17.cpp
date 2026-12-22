@@ -32,7 +32,7 @@ void FUN_00cfff60()
 
 // ---- family f137
 
-struct S_00836cd0 { void __thiscall FUN_00836cd0(float, float, float, float); };
+struct S_00836cd0 { void __thiscall NiQuaternion_Constructor(float, float, float, float); };
 extern const float DAT_00e2d108;
 extern S_00836cd0 DAT_01091f34;
 extern const float DAT_00db7260;
@@ -41,11 +41,11 @@ extern S_00836cd0 DAT_01092a08;
 // pdb: `dynamic initializer for 'NiQuatTransform::INVALID_ROTATE'' | NiQuatTransform.obj | tesv_win, objopen_prop, low
 void FUN_00d01320()
 {
-    DAT_01091f34.FUN_00836cd0(DAT_00e2d108, DAT_00e2d108, DAT_00e2d108, DAT_00e2d108);
+    DAT_01091f34.NiQuaternion_Constructor(DAT_00e2d108, DAT_00e2d108, DAT_00e2d108, DAT_00e2d108);
 }
 
 // pdb: `dynamic initializer for 'NiInterpolator::INVALID_QUATERNION'' | NiInterpolator.obj | fnv360_0822_debug, objrun_open, low
 void FUN_00d01d50()
 {
-    DAT_01092a08.FUN_00836cd0(DAT_00db7260, DAT_00db7260, DAT_00db7260, DAT_00db7260);
+    DAT_01092a08.NiQuaternion_Constructor(DAT_00db7260, DAT_00db7260, DAT_00db7260, DAT_00db7260);
 }

@@ -236,7 +236,7 @@ struct Owner
     int unk0C;
     SubObj sub;
     void FUN_00ce0d30(void* pose, Pose32* poseData);
-    int FUN_00ce1420(void* pose, int arg2, float time);
+    int hkaPoseMatchingUtility_addCandidatePose(void* pose, int arg2, float time);
 };
 
 struct __declspec(align(16)) Quaternion
@@ -293,7 +293,7 @@ static void FUN_00ce0ff0(SubObj* object, Pose32* pose)
 }
 
 // @f3 0x00960bd0
-// Proposed name (inferred, medium confidence): hkaPoseMatchingUtility::addCandidatePose
+// name: inferred, medium confidence: hkaPoseMatchingUtility::addCandidatePose
 #include <math.h>
 
 struct AxisVec
@@ -320,7 +320,7 @@ struct AxisQuat
 
 struct FUN_00960090_owner
 {
-    void FUN_00960090(void* pose, Pose32* poseData);
+    void hkaPoseMatchingUtility_computeOrientation(void* pose, Pose32* poseData);
 };
 
 struct PoseCopy
@@ -333,9 +333,9 @@ struct PoseCopy
     float f;
 };
 
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 
-static void FUN_009604c0(const AxisVec& axis, AxisQuat& rotation)
+static void hkRemoveTwist(const AxisVec& axis, AxisQuat& rotation)
 {
     float side[4];
     side[0] = 0.0f;
@@ -403,15 +403,15 @@ static void FUN_009604c0(const AxisVec& axis, AxisQuat& rotation)
     rotation = composed;
 }
 
-int Owner::FUN_00ce1420(void* pose, int arg2, float time)
+int Owner::hkaPoseMatchingUtility_addCandidatePose(void* pose, int arg2, float time)
 {
     Pose32 poseData;
     poseData.unk14 = time;
     poseData.unk10 = arg2;
-    ((FUN_00960090_owner*)this)->FUN_00960090(pose, &poseData);
-    FUN_009604c0(*(AxisVec*)&sub, *(AxisQuat*)&poseData);
+    ((FUN_00960090_owner*)this)->hkaPoseMatchingUtility_computeOrientation(pose, &poseData);
+    hkRemoveTwist(*(AxisVec*)&sub, *(AxisQuat*)&poseData);
     if (count == (capacity & 0x3FFFFFFF))
-        FUN_00901f10(this, 0x20);
+        hkArrayUtil__reserveMore(this, 0x20);
     PoseCopy* destination = (PoseCopy*)(data + count);
     PoseCopy* source = (PoseCopy*)&poseData;
     count += 1;

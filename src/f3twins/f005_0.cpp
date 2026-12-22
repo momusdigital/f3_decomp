@@ -546,7 +546,7 @@ void FUN_00a0b770()
 }
 
 // pdb: hkDebugPrintfAccumulators | hkpSolver.obj | fnv360_0822_retail, objrun, medium
-void FUN_00a0b780()
+void hkDebugPrintfAccumulators()
 {
 }
 
@@ -586,7 +586,7 @@ void FUN_00a4cb70()
 
 // pdb: hkLoadVelocityAccumulators | hkp1dBilateralConstraintBuildJacobian.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: in
-void FUN_00a4e400()
+void hkLoadVelocityAccumulators()
 {
 }
 
@@ -596,7 +596,7 @@ void FUN_00a545a0()
 }
 
 // pdb: hkGeomConvexHullBuilder::printEdges | hkGeomConvexHullBuilder.obj | tesv_win, objrun, medium
-void FUN_00a58cd0()
+void hkGeomConvexHullBuilder_printEdges()
 {
 }
 
@@ -605,7 +605,7 @@ void FUN_00a64a10()
 }
 
 // pdb: hkDisplayConvex::buildGeometry | hkDisplayConvex.obj | fnv360_0822_retail, vtable, medium
-void FUN_00a67b00()
+void hkDisplayConvex_buildGeometry()
 {
 }
 
@@ -962,7 +962,7 @@ void FUN_00a9d920()
 }
 
 // pdb: _fpclear | _fpinit_.obj | tesv_win, call_seq, medium
-void FUN_00c159eb()
+void _fpclear()
 {
 }
 

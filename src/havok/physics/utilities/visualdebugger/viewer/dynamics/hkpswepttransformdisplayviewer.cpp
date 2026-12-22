@@ -5,14 +5,14 @@ struct hkpSweptTransformDisplayViewer
 {
     int FindEntryIndex(int);
     void RemoveWorldData(int);
-    void FUN_00d64950(int a);
+    void hkpSweptTransformDisplayViewer_worldRemovedCallback(int a);
 };
 
 // Calls FindEntryIndex on the viewer at this-0x20 with a; if the returned index is non-negative, calls RemoveWorldData with it.
 // @fnv 0x00d64950
 // pdb: hkpSweptTransformDisplayViewer::worldRemovedCallback | hkpSweptTransformDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void hkpSweptTransformDisplayViewer::FUN_00d64950(int a)
+void hkpSweptTransformDisplayViewer::hkpSweptTransformDisplayViewer_worldRemovedCallback(int a)
 {
     hkpSweptTransformDisplayViewer* p = (hkpSweptTransformDisplayViewer*)((char*)this - 0x20);
     int r = p->FindEntryIndex(a);
@@ -20,20 +20,20 @@ void hkpSweptTransformDisplayViewer::FUN_00d64950(int a)
         p->RemoveWorldData(r);
 }
 
-extern "C" void FUN_00d64650();
+extern "C" void hkpSweptTransformDisplayViewer_addWorld();
 // @fnv 0x00d647f0
 // pdb: hkpSweptTransformDisplayViewer::worldAddedCallback | hkpSweptTransformDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void __fastcall FUN_00d647f0(void* self)
+void __fastcall hkpSweptTransformDisplayViewer_worldAddedCallback(void* self)
 {
-    ((void(__thiscall*)(void*))FUN_00d64650)((char*)self - 0x20);
+    ((void(__thiscall*)(void*))hkpSweptTransformDisplayViewer_addWorld)((char*)self - 0x20);
 }
 
 extern "C" int g_ptr_0x1268fd0;
 
 // @fnv 0x00d64970
 // pdb: BGSMoviePlayer::GetScreenHeight | BGSMoviePlayer.obj | fnv360_0822_retail, objrun, medium
-int __cdecl FUN_00d64970()
+int __cdecl BGSMoviePlayer_GetScreenHeight()
 {
     return g_ptr_0x1268fd0;
 }
@@ -113,7 +113,7 @@ class SweptTransformItem
     int unk04;
     SweptList** m_08;
 
-    void FUN_00d64120(SweptArg* a1);
+    void hkpSweptTransformDisplayViewer_entityRemovedCallback(SweptArg* a1);
 };
 
 extern "C" int g_ptr_0x1268fd0;
@@ -123,7 +123,7 @@ extern int DAT_011697ec;
 
 // pdb: hkpSweptTransformDisplayViewer::entityRemovedCallback | hkpSweptTransformDisplayViewer.obj | fnv360_0822_retail, objrun, medium
 // pdb params: entity
-void SweptTransformItem::FUN_00d64120(SweptArg* a1)
+void SweptTransformItem::hkpSweptTransformDisplayViewer_entityRemovedCallback(SweptArg* a1)
 {
     if (*(int*)&a1->m_10 == 0)
     {
@@ -257,7 +257,7 @@ void FUN_00d647b0_cls::NotifyItems()
             FUN_00d647b0_Listener* listener = (FUN_00d647b0_Listener*)((char*)this - 8);
             do
             {
-                ((FUN_00d647b0_Handler)FUN_00d64650)(listener, m_kNodePool->m_items[i]);
+                ((FUN_00d647b0_Handler)hkpSweptTransformDisplayViewer_addWorld)(listener, m_kNodePool->m_items[i]);
                 i++;
             } while (i < m_kNodePool->m_uiItemCount);
         }
@@ -426,7 +426,7 @@ struct __declspec(align(16)) D64020Transform
     D64020Vector4 m_vTranslation;
 };
 
-// sub ecx,8; jmp FUN_00d649c0 == MSVC adjustor thunk for the secondary base's override.
+// sub ecx,8; jmp InitHkClass_hkbStateMachine_20 == MSVC adjustor thunk for the secondary base's override.
 struct PrimaryBase
 {
     virtual void FUN_00d64980();
@@ -468,20 +468,20 @@ struct S_00d649c0_Router
     }
 };
 
-struct FUN_00d649c0
+struct InitHkClass_hkbStateMachine_20
 {
-    virtual ~FUN_00d649c0() throw();
+    virtual ~InitHkClass_hkbStateMachine_20() throw();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    FUN_00d649c0();
+    InitHkClass_hkbStateMachine_20();
     static void operator delete(void* p, unsigned int)
     {
-        FUN_00d649c0* b = static_cast<FUN_00d649c0*>(p);
+        InitHkClass_hkbStateMachine_20* b = static_cast<InitHkClass_hkbStateMachine_20*>(p);
         FUN_00c85750().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // @fnv 0x00d649c0
-FUN_00d649c0::FUN_00d649c0()
+InitHkClass_hkbStateMachine_20::InitHkClass_hkbStateMachine_20()
 {}

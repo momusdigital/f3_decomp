@@ -7,12 +7,12 @@
 extern unsigned char DAT_011f4a54;
 extern int DAT_011f4a50;
 int __cdecl FUN_00a74880();
-int __cdecl FUN_00a74900();
+int __cdecl NiTransformPointsPentium();
 void __cdecl FUN_00a74a10();
 int __cdecl FUN_00a74bc0();
 int __cdecl FUN_00a74cb0();
-void __cdecl FUN_00a74d80(int);
-void __cdecl FUN_00a74d90(int);
+void __cdecl NiProcessorSpecificCode_SetVectorTransformFunction(int);
+void __cdecl NiProcessorSpecificCode_SetPointTransformFunction(int);
 void __cdecl FUN_00a74da0();
 struct Vec3Local {
     float x;
@@ -56,8 +56,9 @@ struct ScaledMatrix {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
 };
 // @fnv 0x00a74900
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformPointsPentium | NiProcessor.obj | tesv_win, hash, low
-void __cdecl FUN_00a74900(unsigned short count, const Vec3Local* src,
+void __cdecl NiTransformPointsPentium(unsigned short count, const Vec3Local* src,
                         Vec3Local* dst, const XfRSLocal* xf) {
     unsigned int n = count;
     ScaledMatrix m;

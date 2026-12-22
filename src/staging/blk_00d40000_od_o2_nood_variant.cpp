@@ -578,8 +578,9 @@ class __declspec(align(16)) S00d4bec0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00d4bec0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpListShape | hkpCollideReflections.obj | tesv_win, objrun_prop, low
-const void* __cdecl FUN_00d4bec0()
+const void* __cdecl getVtablehkpListShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;

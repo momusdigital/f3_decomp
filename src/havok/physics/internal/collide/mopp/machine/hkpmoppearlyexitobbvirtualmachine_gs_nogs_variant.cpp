@@ -19,7 +19,7 @@ struct S_00e647e0 {
     hkBool m_bHasHit; char unk41; char unk42; char unk43;
     S_00e647e0_Input* m_pRayCastInput;
     void FUN_00e645b0(const void* a, const void* b, const void* c, S_00e647e0_Local* out);
-    void FUN_00e63f10(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
+    void queryOBBOnTree(S_00e647e0_Local* l, S_00e647e0_Shape* shape);
     hkBool SetupAndProcessShape(S_00e647e0_Input* input, const void* b, const void* c, const void* d);
 };
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
@@ -48,7 +48,7 @@ public:
     void* m_ppVirtualMethodTable;
     int m_usMemSizeAndFlags;
     void* m_pStreamWriter;
-    hkOstream& FUN_00cc01c0(const char* s);
+    hkOstream& hkOstream_OperatorShiftLeft_3(const char* s);
 };
 
 class hkErrStream : public hkOstream
@@ -97,7 +97,7 @@ public:
 
     static inline int read24(const unsigned char* PC) { return (((PC[0] << 8) + PC[1]) << 8) + PC[2]; }
 
-    void FUN_00e63f10(const CollisionShapeRecord* query, const unsigned char* PC);
+    void queryOBBOnTree(const CollisionShapeRecord* query, const unsigned char* PC);
 };
 
 }
@@ -105,7 +105,7 @@ public:
 // @f3 0x00a9a300
 // pdb: hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree | hkpMoppEarlyExitObbVirtualMachine.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: query, PC
-void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::FUN_00e63f10(const CollisionShapeRecord* query, const unsigned char* PC)
+void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree(const CollisionShapeRecord* query, const unsigned char* PC)
 {
     CollisionShapeRecord newQuery;
     int command;
@@ -192,7 +192,7 @@ void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::FUN_00e63f10(const CollisionS
                 PC += offset;
                 if (x >= low + radius)
                     continue;
-                FUN_00e63f10(query, PC - offset);
+                queryOBBOnTree(query, PC - offset);
             }
             continue;
 
@@ -209,7 +209,7 @@ void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::FUN_00e63f10(const CollisionS
                 PC += offset;
                 if (query->m_aiSecondCoordinates[command - 0x10] >= low)
                     continue;
-                FUN_00e63f10(query, PC - offset);
+                queryOBBOnTree(query, PC - offset);
             }
             continue;
 
@@ -225,7 +225,7 @@ void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::FUN_00e63f10(const CollisionS
                 PC += offset;
                 if (query->m_aiSecondCoordinates[command - 0x20] > high)
                     continue;
-                FUN_00e63f10(query, PC - offset);
+                queryOBBOnTree(query, PC - offset);
             }
             continue;
 
@@ -246,7 +246,7 @@ void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::FUN_00e63f10(const CollisionS
                 PC += offsetLeft;
                 if (query->m_aiSecondCoordinates[command - 0x23] >= low)
                     continue;
-                FUN_00e63f10(query, PC - offsetLeft + offsetRight);
+                queryOBBOnTree(query, PC - offsetLeft + offsetRight);
             }
             continue;
 
@@ -427,7 +427,7 @@ void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::FUN_00e63f10(const CollisionS
                 char buf[512];
                 hkErrStream ostr;
                 ostr.FUN_00cb1600(buf, sizeof(buf));
-                ostr.FUN_00cc01c0(DAT_010d5100);
+                ostr.hkOstream_OperatorShiftLeft_3(DAT_010d5100);
                 DAT_01268360->message(3, 0x1298fedd, buf, DAT_010ecfbc, 0x156);
                 ostr.FUN_00cc00e0();
             }

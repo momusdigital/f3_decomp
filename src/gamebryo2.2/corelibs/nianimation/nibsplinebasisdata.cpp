@@ -14,7 +14,7 @@ void NiBSplineBasisData::LoadBinary(NiStream& stream)
 
 struct FUN_00a52bb0_shell : public NiBSplineBasisData
 {
-    bool FUN_00a52bb0(NiObject*);
+    bool NiBSplineBasisData_IsEqual(NiObject*);
 };
 
 bool __stdcall IsSameAs(NiObject* pkObject);
@@ -22,7 +22,7 @@ bool __stdcall IsSameAs(NiObject* pkObject);
 // @fnv 0x00a52bb0
 // pdb: NiBSplineBasisData::IsEqual | NiBSplineBasisData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkObject
-bool FUN_00a52bb0_shell::FUN_00a52bb0(NiObject* pkObject)
+bool FUN_00a52bb0_shell::NiBSplineBasisData_IsEqual(NiObject* pkObject)
 {
     if (!IsSameAs(pkObject))
         return false;
@@ -32,17 +32,17 @@ bool FUN_00a52bb0_shell::FUN_00a52bb0(NiObject* pkObject)
 
 extern int DAT_01099f24;
 void __fastcall FUN_00a5d3d0(void* pThis);
-void __cdecl FUN_00aa1460(void* pMem, unsigned int uiSize);
+void __cdecl NiMemObject_OperatorDelete(void* pMem, unsigned int uiSize);
 
 // @fnv 0x00a52be0
 // pdb: NiBSplineBasisData::`scalar deleting destructor' | NiBSplineBasisData.obj | fnv360_0822_retail, objrun, medium
-void* __fastcall FUN_00a52be0(void* pThis, int, unsigned char flags)
+void* __fastcall NiBSplineBasisData_ScalarDeletingDestructor(void* pThis, int, unsigned char flags)
 {
     *reinterpret_cast<int**>(pThis) = &DAT_01099f24;
     FUN_00a5d3d0(pThis);
     if (flags & 1)
     {
-        FUN_00aa1460(pThis, 0x28);
+        NiMemObject_OperatorDelete(pThis, 0x28);
     }
     return pThis;
 }
@@ -63,7 +63,7 @@ namespace fnv_00a52c90 {
 struct ActorCombatGroup;
 extern int g_011f403c;
 void __stdcall AppendCameraPathEntries(void*);
-ActorCombatGroup* __cdecl FUN_00a7d330(int);
+ActorCombatGroup* __cdecl NiGetViewerString_2(int);
 struct ArrX
 {
     void SetSize(unsigned);
@@ -75,12 +75,13 @@ struct ArrX
     unsigned short m_usGrowBy;
 };
 // @fnv 0x00a52c90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatExtraDataController::GetViewerStrings | NiFloatExtraDataController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pkStrings
-void __stdcall FUN_00a52c90(ArrX* pArray)
+void __stdcall NiFloatExtraDataController_GetViewerStrings(ArrX* pArray)
 {
     AppendCameraPathEntries(pArray);
-    ActorCombatGroup* pObject = FUN_00a7d330(g_011f403c);
+    ActorCombatGroup* pObject = NiGetViewerString_2(g_011f403c);
     unsigned n = pArray->m_usSize;
     if (n >= pArray->m_usMaxSize)
         pArray->SetSize(n + pArray->m_usGrowBy);
@@ -129,7 +130,7 @@ FUN_00a51ab0_cls* FUN_00a51ab0_cls::FUN_00a51ab0(int a1, int a2, int a3)
     return this;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int uiSize);
+void* __cdecl NiMemObject_OperatorNew(unsigned int uiSize);
 
 class SplineBase
 {
@@ -164,7 +165,7 @@ class SplineObj : public SplineBase
     virtual ~SplineObj() throw();
     static void* operator new(unsigned int n) throw()
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     SplineBlock m_08;
 };
@@ -190,7 +191,7 @@ SplineObj* SplineOwner::NiBSplineBasisData_CreateClone(unsigned char flags)
     return pResult;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int uiSize);
+void* __cdecl NiMemObject_OperatorNew(unsigned int uiSize);
 
 class NiSplineBase
 {
@@ -199,7 +200,7 @@ class NiSplineBase
     virtual ~NiSplineBase();
     static void* operator new(unsigned int uiSize)
     {
-        return FUN_00aa13e0(uiSize);
+        return NiMemObject_OperatorNew(uiSize);
     }
     static void operator delete(void*)
     {}
@@ -252,14 +253,15 @@ class FUN_00a52c50_BasisData : public NiObject
   public:
     BSplineBasis<float, 3> m_kBSplineBasis;
     void SaveBinaryBase(NiStream& stream);
-    void FUN_00a52c50(NiStream& stream);
+    void NiBSplineBasisData_SaveBinary(NiStream& stream);
 };
 
 // Saves the base NiObject data and the BSplineBasis control point count to the given NiStream.
 // @fnv 0x00a52c50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineBasisData::SaveBinary | NiBSplineBasisData.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kStream
-void FUN_00a52c50_BasisData::FUN_00a52c50(NiStream& stream)
+void FUN_00a52c50_BasisData::NiBSplineBasisData_SaveBinary(NiStream& stream)
 {
     SaveBinaryBase(stream);
     WriteScalar(static_cast<NiStreamSave&>(stream).m_pBackingStream, m_kBSplineBasis.m_iNumControlPoints);

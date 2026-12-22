@@ -48,8 +48,8 @@ struct Node_cls
     int unk80;
     int unk84;
     Node_cls();
-    void FUN_00b8ab10(int a1, int a2);
-    void FUN_00b8a790(int a1, float f0, float f1, float f2, float f3);
+    void ImageSpaceShaderParam_InitConstantMap(int a1, int a2);
+    void ImageSpaceShaderParam_SetPixelConstant(int a1, float f0, float f1, float f2, float f3);
     static void* operator new(unsigned int size) throw()
     {
         return DAT_011f6238.FUN_00aa3e40(size);
@@ -129,7 +129,7 @@ struct Sub18_cls
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00ba3aa0(int a1, Node_cls** out);
+    void NiTArray_SetAt_4(int a1, Node_cls** out);
 };
 
 struct FUN_00c04aa0_cls
@@ -159,27 +159,27 @@ struct FUN_00c04aa0_cls
     float m_58;
     void SetTextureArraySize(int a1);
     void SetArrayEntry(int a1, int a2, int a3, int a4, int a5);
-    void FUN_00ba3c70(int a1, int a2, Node_cls* a3, int a4);
+    void ImageSpaceEffect_SetEffect(int a1, int a2, Node_cls* a3, int a4);
     void InitNode(Ctx_cls* a1, int a2);
 };
 
-// Creates a Node_cls, configures it, passes it to m_18, then calls SetArrayEntry and FUN_00ba3c70 using a1->m_08->m_d4.
+// Creates a Node_cls, configures it, passes it to m_18, then calls SetArrayEntry and ImageSpaceEffect_SetEffect using a1->m_08->m_d4.
 // @fnv 0x00c04aa0
 void FUN_00c04aa0_cls::InitNode(Ctx_cls* apCtx, int aiArg)
 {
     SetTextureArraySize(1);
     Node_cls* node = new Node_cls();
-    node->FUN_00b8ab10(0, 2);
+    node->ImageSpaceShaderParam_InitConstantMap(0, 2);
     node->m_55 = 0;
     node->m_56 = 0;
-    node->FUN_00b8a790(0, m_58, 0.0f, 0.0f, 0.0f);
+    node->ImageSpaceShaderParam_SetPixelConstant(0, m_58, 0.0f, 0.0f, 0.0f);
     {
         Node_cls* pNodeRef = node;
-        m_18.FUN_00ba3aa0(0, &pNodeRef);
+        m_18.NiTArray_SetAt_4(0, &pNodeRef);
     }
     SetArrayEntry(0, 1, 2, 0, 1);
     int iValue = apCtx->m_08->m_d4;
-    FUN_00ba3c70(0, iValue, node, 0);
+    ImageSpaceEffect_SetEffect(0, iValue, node, 0);
 }
 
 struct NiPoint3

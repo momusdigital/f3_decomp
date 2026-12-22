@@ -52,12 +52,12 @@ struct S_eb5ce0_Obj
     int unk60;
     float s64;
     float s68;
-    void FUN_00eb5ce0(int unused, const S_eb5ce0_Pt* d);
+    void NiSphereTriIntersector_ComputeContactInformation(int unused, const S_eb5ce0_Pt* d);
 };
 // Recomputes p20 from p3c, pA, pB and s64/s68, sets p2c to the negated result of FUN_00eb3830 on p3c, and offsets p20 by d*unk1c when mode is 2.
 // @fnv 0x00eb5ce0
-// Proposed name (inferred, medium confidence): NiSphereTriIntersector::ComputeContactInformation
-void S_eb5ce0_Obj::FUN_00eb5ce0(int unused, const S_eb5ce0_Pt* d)
+// name: inferred, medium confidence: NiSphereTriIntersector::ComputeContactInformation
+void S_eb5ce0_Obj::NiSphereTriIntersector_ComputeContactInformation(int unused, const S_eb5ce0_Pt* d)
 {
     p20 = (p3c + pA * s64) + pB * s68;
     S_eb5ce0_Pt n;

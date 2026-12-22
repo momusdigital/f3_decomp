@@ -75,7 +75,7 @@ struct NiMemStream
 // @fnv 0x00aa2e60
 // pdb: NiMemStream::MemRead | NiMemStream.obj | fnv360_1110_retail, objrun, medium
 // pdb params: pBuffer, uiBytes
-unsigned int FUN_00aa2e60(NiMemStream* stream, void* dest, unsigned int count)
+unsigned int NiMemStream_MemRead(NiMemStream* stream, void* dest, unsigned int count)
 {
     unsigned int available = stream->m_kRayEnd - stream->m_pos;
     if (count > available)
@@ -114,7 +114,7 @@ struct S_00aa2dd0
 };
 // Copies uSize bytes from pSrc into a temporary buffer, passes it to SwapBufferBySizes, writes it to pStream, frees the buffer and returns the write result.
 // @fnv 0x00aa2f20
-unsigned int __cdecl FUN_00aa2f20(NiMemStream* pStream, const void* pSrc, unsigned int uSize, void* pA, void* pB)
+unsigned int __cdecl NiMemStream_WriteAndSwap(NiMemStream* pStream, const void* pSrc, unsigned int uSize, void* pA, void* pB)
 {
     if (uSize <= 0)
         return 0;
@@ -127,10 +127,10 @@ unsigned int __cdecl FUN_00aa2f20(NiMemStream* pStream, const void* pSrc, unsign
 }
 
 namespace fnv_00aa2f80 {
-extern "C" void __cdecl FUN_00aa2e60(void*);
+extern "C" void __cdecl NiMemStream_MemRead(void*);
 extern "C" void __cdecl FUN_00aa2ea0(void*);
 extern "C" void __cdecl FUN_00aa2ec0(void*);
-extern "C" void __cdecl FUN_00aa2f20(void*);
+extern "C" void __cdecl NiMemStream_WriteAndSwap(void*);
 
 struct NiMemStream
 {
@@ -149,11 +149,11 @@ void NiMemStream::SetSwapMode(bool bDoSwap)
     if (bDoSwap)
     {
         m_read = FUN_00aa2ec0;
-        m_write = FUN_00aa2f20;
+        m_write = NiMemStream_WriteAndSwap;
     }
     else
     {
-        m_read = FUN_00aa2e60;
+        m_read = NiMemStream_MemRead;
         m_write = FUN_00aa2ea0;
     }
 }
@@ -167,7 +167,7 @@ int __cdecl SwapBufferBySizes(void*, unsigned int, void*, void*);
 unsigned int __cdecl FUN_00aa2ec0(NiMemStream* pStream, void* pData, unsigned int uLen, void* pA, void* pB);
 int __cdecl SwapBufferBySizes(void*, unsigned int, void*, void*);
 
-unsigned int __cdecl FUN_00aa2f20(NiMemStream* pStream, const void* pSrc, unsigned int uSize, void* pA, void* pB);
+unsigned int __cdecl NiMemStream_WriteAndSwap(NiMemStream* pStream, const void* pSrc, unsigned int uSize, void* pA, void* pB);
 
 // @fnv 0x00aa2ea0
 void __cdecl FUN_00aa2ea0(S_00aa2dd0* pThis, const void* pData, unsigned int uLen)
@@ -177,7 +177,7 @@ void __cdecl FUN_00aa2ea0(S_00aa2dd0* pThis, const void* pData, unsigned int uLe
 
 struct NiAlloc
 {
-    void __thiscall FUN_00aa4060(void* ptr);
+    void __thiscall MemoryManager_Deallocate(void* ptr);
 };
 extern NiAlloc DAT_011f6238;
 void __cdecl FUN_00aa10f0(void* ptr);
@@ -194,16 +194,16 @@ struct FUN_00aa2d90 : NiBinaryStream
     unsigned char flag20;
     unsigned char flag21;
 
-    void __thiscall FUN_00aa1d30();
+    void __thiscall NiBinaryStream_Destructor();
     virtual ~FUN_00aa2d90();
     // pdb: NiMemStream::`scalar deleting destructor' | NiMemStream.obj | fnv360_0822_retail, caller_sim, high
     static void operator delete(void* ptr)
     {
-        DAT_011f6238.FUN_00aa4060(ptr);
+        DAT_011f6238.MemoryManager_Deallocate(ptr);
     }
 };
 
-// When both flags are zero, passes buffer to FUN_00aa10f0, then calls FUN_00aa1d30.
+// When both flags are zero, passes buffer to FUN_00aa10f0, then calls NiBinaryStream_Destructor.
 // @fnv 0x00aa2d90
 FUN_00aa2d90::~FUN_00aa2d90()
 {
@@ -211,5 +211,5 @@ FUN_00aa2d90::~FUN_00aa2d90()
     {
         FUN_00aa10f0(buffer);
     }
-    FUN_00aa1d30();
+    NiBinaryStream_Destructor();
 }

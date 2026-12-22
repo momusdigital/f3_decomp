@@ -10,11 +10,11 @@
 extern char str_00e03f9c[], str_00e04758[];
 namespace f3m_0067c070 {
 int __cdecl FUN_00bea9e0(const char*);
-int __cdecl FUN_00becd70(const char*, int);
+int __cdecl Tile_AddUserTrait(const char*, int);
 struct Task1939Tile
 {
-    float FUN_00becf40(int trait);
-    bool FUN_00becf80(int trait);
+    float Tile_GetFloat(int trait);
+    bool Tile_IsTrue(int trait);
 };
 struct Task1939Item
 {
@@ -43,14 +43,14 @@ struct Task1939List : Task1939Base, Task1939Node
     Task1939Tile* scrollbar;
     const char* templateName;
     unsigned short count;
-    bool FUN_0067a880();
-    Task1939Tile* FUN_0067c070(unsigned int action);
+    bool ListBox_IsEnabled_14();
+    Task1939Tile* ListBox_GetHighlightTarget_14(unsigned int action);
 };
-float __cdecl FUN_0047ca30(float value, float step);
+float __cdecl BSRoundToNearest(float value, float step);
 // @fnv 0x007214b0
 // pdb: ListBox<StartMenu::Option *>::GetHighlightTarget | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-Task1939Tile* Task1939List::FUN_0067c070(unsigned int action)
+Task1939Tile* Task1939List::ListBox_GetHighlightTarget_14(unsigned int action)
 {
     Task1939Tile* result = 0;
     int delta = 0;
@@ -64,18 +64,18 @@ Task1939Tile* Task1939List::FUN_0067c070(unsigned int action)
         break;
     case 15:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          -container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0(str_00e03f9c)), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          -container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0(str_00e03f9c)), 1.0f)
                     : 0;
         break;
     case 16:
         delta = container
-                    ? (int)FUN_0047ca30(
-                          container->FUN_00becf40(0xfb0) / container->FUN_00becf40(FUN_00bea9e0(str_00e03f9c)), 1.0f)
+                    ? (int)BSRoundToNearest(
+                          container->Tile_GetFloat(0xfb0) / container->Tile_GetFloat(FUN_00bea9e0(str_00e03f9c)), 1.0f)
                     : 0;
         break;
     }
-    if (FUN_0067a880() && delta && count)
+    if (ListBox_IsEnabled_14() && delta && count)
     {
         int last = count - 1;
         int current;
@@ -83,7 +83,7 @@ Task1939Tile* Task1939List::FUN_0067c070(unsigned int action)
         Task1939Node* node;
         if (selected)
         {
-            index = (int)selected->FUN_00becf40(0xfac);
+            index = (int)selected->Tile_GetFloat(0xfac);
             if ((current = index + delta) < 0)
                 current = 0;
             else if (current > last)
@@ -100,16 +100,16 @@ Task1939Tile* Task1939List::FUN_0067c070(unsigned int action)
         {
             for (node = this; !result && node && *node->FUN_006815c0(); node = node->FUN_00726070())
             {
-                if ((*node->FUN_006815c0())->tile->FUN_00becf40(0xfac) == current)
+                if ((*node->FUN_006815c0())->tile->Tile_GetFloat(0xfac) == current)
                     result = (*node->FUN_006815c0())->tile;
             }
-            if (result && !result->FUN_00becf80(FUN_00becd70(str_00e04758, -1)))
+            if (result && !result->Tile_IsTrue(Tile_AddUserTrait(str_00e04758, -1)))
             {
                 result = 0;
                 if (delta > 0 && ++current > last)
                 {
                     current = last - 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70(str_00e04758, -1))) && current >= 0)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait(str_00e04758, -1))) && current >= 0)
                     {
                         result = GetAt(current--, false);
                     }
@@ -118,7 +118,7 @@ Task1939Tile* Task1939List::FUN_0067c070(unsigned int action)
                 else if (delta < 0 && --current < 0)
                 {
                     current = 1;
-                    while ((!result || !result->FUN_00becf80(FUN_00becd70(str_00e04758, -1))) && current <= last)
+                    while ((!result || !result->Tile_IsTrue(Tile_AddUserTrait(str_00e04758, -1))) && current <= last)
                     {
                         result = GetAt(current++, false);
                     }
@@ -139,14 +139,14 @@ extern int DAT_00e04758;
 namespace f3m_00660dc0 {
 namespace task1938 {
 struct Obj {
-    double FUN_00becf40(int id);
-    bool FUN_00becf80(int id);
+    double Tile_GetFloat(int id);
+    bool Tile_IsTrue(int id);
 };
 struct Item { Obj* obj; };
 struct Node { Item* item; Node* next; };
 int __cdecl FUN_00bea9e0(int*);
-int __cdecl FUN_00becd70(int*, int);
-float __cdecl FUN_0047ca30(float, float);
+int __cdecl Tile_AddUserTrait(int*, int);
+float __cdecl BSRoundToNearest(float, float);
 int __cdecl FUN_00c00690(float);
 
 struct FUN_00660dc0_cls {
@@ -162,13 +162,13 @@ struct FUN_00660dc0_cls {
     virtual void v3();
     virtual void v4();
     virtual Obj* v5(int, int);
-    bool FUN_00660d20();
-    Obj* FUN_00660dc0(int code);
+    bool ListBox_IsEnabled_11();
+    Obj* ListBox_GetHighlightTarget_11(int code);
 };
 
 // pdb: ListBox<BGSNote *>::GetHighlightTarget | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-Obj* FUN_00660dc0_cls::FUN_00660dc0(int code)
+Obj* FUN_00660dc0_cls::ListBox_GetHighlightTarget_11(int code)
 {
     Obj* found = 0;
     int v = 0;
@@ -177,26 +177,26 @@ Obj* FUN_00660dc0_cls::FUN_00660dc0(int code)
     case 1: v = -1; break;
     case 15:
         if (unk0c) {
-            double num = -unk0c->FUN_00becf40(0xfb0);
-            v = (int)FUN_0047ca30((float)(num / unk0c->FUN_00becf40(FUN_00bea9e0(&DAT_00e03f9c))), 1.0f);
+            double num = -unk0c->Tile_GetFloat(0xfb0);
+            v = (int)BSRoundToNearest((float)(num / unk0c->Tile_GetFloat(FUN_00bea9e0(&DAT_00e03f9c))), 1.0f);
         } else {
             v = 0;
         }
         break;
     case 16:
         if (unk0c) {
-            double num = unk0c->FUN_00becf40(0xfb0);
-            v = (int)FUN_0047ca30((float)(num / unk0c->FUN_00becf40(FUN_00bea9e0(&DAT_00e03f9c))), 1.0f);
+            double num = unk0c->Tile_GetFloat(0xfb0);
+            v = (int)BSRoundToNearest((float)(num / unk0c->Tile_GetFloat(FUN_00bea9e0(&DAT_00e03f9c))), 1.0f);
         } else {
             v = 0;
         }
         break;
     }
-    if (FUN_00660d20() && v != 0 && unk1c != 0) {
+    if (ListBox_IsEnabled_11() && v != 0 && unk1c != 0) {
         int last = unk1c - 1;
         int cur;
         if (unk10) {
-            cur = (int)unk10->FUN_00becf40(0xfac) + v;
+            cur = (int)unk10->Tile_GetFloat(0xfac) + v;
             if (cur < 0) cur = 0;
             else if (cur > last) cur = last;
         } else {
@@ -208,13 +208,13 @@ Obj* FUN_00660dc0_cls::FUN_00660dc0(int code)
         n = &list;
     scan:
         if (n && n->item) {
-            if (n->item->obj->FUN_00becf40(0xfac) == cur)
+            if (n->item->obj->Tile_GetFloat(0xfac) == cur)
                 found = n->item->obj;
             n = n->next;
             if (!found) goto scan;
         } else if (!found) goto end;
     check:
-        if (found->FUN_00becf80(FUN_00becd70(&DAT_00e04758, -1))) goto end;
+        if (found->Tile_IsTrue(Tile_AddUserTrait(&DAT_00e04758, -1))) goto end;
         found = 0;
         if (v > 0) {
             cur++;
@@ -225,7 +225,7 @@ Obj* FUN_00660dc0_cls::FUN_00660dc0(int code)
             if (cur >= 0) goto top;
             i = 1;
             for (;;) {
-                if (found && found->FUN_00becf80(FUN_00becd70(&DAT_00e04758, -1))) goto end;
+                if (found && found->Tile_IsTrue(Tile_AddUserTrait(&DAT_00e04758, -1))) goto end;
                 if (i > last) goto end;
                 found = v5(i, 0);
                 i++;
@@ -235,7 +235,7 @@ Obj* FUN_00660dc0_cls::FUN_00660dc0(int code)
     desc:
         i = last - 1;
         for (;;) {
-            if (found && found->FUN_00becf80(FUN_00becd70(&DAT_00e04758, -1))) goto end;
+            if (found && found->Tile_IsTrue(Tile_AddUserTrait(&DAT_00e04758, -1))) goto end;
             if (i < 0) goto end;
             found = v5(i, 0);
             i--;
@@ -288,17 +288,17 @@ struct SwMenu {
     bool m_bSleep;
 
     void FUN_00bfc570(SwTile* tile, bool propagate);
-    void FUN_00674820();
-    void FUN_00bfd010(int mode);
+    void SleepWaitMenu_SetTimeText();
+    void Menu_PrepForVisibility(int mode);
 };
 
 struct SwTile {
-    SwTile* FUN_00bf37b0(const char* path);
-    SwMenu* FUN_00beab90();
-    float FUN_00becf40(int id);
+    SwTile* Tile_ReadFile(const char* path);
+    SwMenu* Tile_GetMenu();
+    float Tile_GetFloat(int id);
     void FUN_00bee190(int id, float value, bool propagate);
     SwTile* Tile_GetChildByName(const char* name);
-    void FUN_00bf11a0(int id, const char* text, bool propagate);
+    void Tile_Set(int id, const char* text, bool propagate);
 };
 
 struct SwIface {
@@ -315,11 +315,11 @@ struct SwSound {
     bool flag;
     int m8;
     SwSound() : id(-1), flag(false), m8(0) {}
-    bool FUN_00bd00c0();
+    bool BSSoundHandle_Play();
 };
 
 struct SwAudio {
-    SwSound FUN_00bcfcd0(const char* name, int flags, int arg);
+    SwSound BSAudio_GetSoundHandleByName(const char* name, int flags, int arg);
 };
 
 extern SwIface* DAT_01075b24;
@@ -343,14 +343,14 @@ int __cdecl FUN_00c048fb(int c);
 
 // pdb: SleepWaitMenu::Create | SleepWaitMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: abSleep
-SwTile* __cdecl FUN_00674aa0(bool sleep)
+SwTile* __cdecl SleepWaitMenu_Create(bool sleep)
 {
     SwIface* interfaceState = DAT_01075b24;
     if (SwMenu* existing = Tile_GetMenuByClass(0x3f4))
         delete existing;
 
-    SwTile* loaded = interfaceState->unk9C->FUN_00bf37b0(DAT_00e07730);
-    DAT_01076fd8 = loaded->FUN_00beab90();
+    SwTile* loaded = interfaceState->unk9C->Tile_ReadFile(DAT_00e07730);
+    DAT_01076fd8 = loaded->Tile_GetMenu();
     if (DAT_01076fd8 && DAT_01076fd8->GetID() == 0x3f4) {
         DAT_01076fd8->FUN_00bfc570(loaded, false);
         int i = 0;
@@ -360,9 +360,9 @@ SwTile* __cdecl FUN_00674aa0(bool sleep)
                 return 0;
         }
 
-        DAT_011790c8->FUN_00bcfcd0(DAT_00dc552c, 0x121, 0).FUN_00bd00c0();
-        if (loaded->FUN_00becf40(0xfa7) == 6006.0f ||
-            loaded->FUN_00becf40(0xfa7) == DAT_00e04a70) {
+        DAT_011790c8->BSAudio_GetSoundHandleByName(DAT_00dc552c, 0x121, 0).BSSoundHandle_Play();
+        if (loaded->Tile_GetFloat(0xfa7) == 6006.0f ||
+            loaded->Tile_GetFloat(0xfa7) == DAT_00e04a70) {
             loaded->FUN_00bee190(0xfad, Tile_GetMaximumDepth(), true);
         }
 
@@ -374,19 +374,19 @@ SwTile* __cdecl FUN_00674aa0(bool sleep)
             strcpy_s(verb, sizeof(verb), DAT_00f6465c);
 
         sprintf_s(caption, sizeof(caption), DAT_00e06fe8, DAT_00f64680, verb);
-        DAT_01076fd8->slots[0]->FUN_00bf11a0(0xfc4, caption, true);
+        DAT_01076fd8->slots[0]->Tile_Set(0xfc4, caption, true);
         verb[0] = static_cast<char>(FUN_00c048fb(verb[0]));
-        DAT_01076fd8->slots[4]->FUN_00bf11a0(0xfc4, verb, true);
+        DAT_01076fd8->slots[4]->Tile_Set(0xfc4, verb, true);
 
         sprintf_s(caption, sizeof(caption), DAT_00e07728, DAT_00f6468c);
-        DAT_01076fd8->slots[2]->FUN_00bf11a0(0xfc4, caption, true);
-        DAT_01076fd8->FUN_00674820();
-        DAT_01076fd8->slots[5]->FUN_00bf11a0(0xfc4, DAT_00f62cac, true);
+        DAT_01076fd8->slots[2]->Tile_Set(0xfc4, caption, true);
+        DAT_01076fd8->SleepWaitMenu_SetTimeText();
+        DAT_01076fd8->slots[5]->Tile_Set(0xfc4, DAT_00f62cac, true);
 
         SwTile* root = DAT_01076fd8->unk04;
         const float opacity = DAT_01073294 * DAT_00dbeb78;
         root->Tile_GetChildByName(DAT_00e07718)->FUN_00bee190(0xfa9, opacity, true);
-        DAT_01076fd8->FUN_00bfd010(0);
+        DAT_01076fd8->Menu_PrepForVisibility(0);
         return loaded;
     } else if (DAT_01076fd8 && DAT_01076fd8->unk04) {
         delete DAT_01076fd8;

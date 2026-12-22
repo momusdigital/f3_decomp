@@ -18,7 +18,7 @@ struct S_c7a410_A
 };
 struct S_c7a410_B
 {
-    void FUN_00cb2d90(const void* p);
+    void hkRotation_set_2(const void* p);
     __m128 r[3];
 };
 struct S_c7a410_C
@@ -32,7 +32,7 @@ struct S_c7a410_C
 struct S_c7a410_D
 {
     void FUN_00c74b70(S_c7a410_A* b, S_c7a410_C* c);
-    void FUN_00cb2ca0(const S_c7a410_Vec* v, const void* o, float* out);
+    void decomposeRestAxis(const S_c7a410_Vec* v, const void* o, float* out);
     int unk00;
     int unk04;
     int unk08;
@@ -50,7 +50,7 @@ struct S_c7a410_Node
     virtual void v6();
     virtual void v7();
     virtual int GetType();
-    S_c7a410_Node* FUN_00cdf6c0();
+    S_c7a410_Node* hkpMalleableConstraintData_getWrappedConstraintData();
     void FUN_00cdf230(S_c7a410_B* t);
 };
 struct S_c7a410_Item
@@ -89,6 +89,7 @@ struct S_c7a410_Obj
 
 // Iterates indexed items, dispatches on node type, and reads per-item data from arr at 0x10 plus 0x30-byte strides.
 // @f3 0x008dcb80
+// name: medium confidence, the symbol link and a separate reading agree
 #include <xmmintrin.h>
 
 struct TNode;
@@ -126,8 +127,8 @@ struct TC
 
 struct TD
 {
-    void FUN_008db720(TA* b, TC* c);
-    void FUN_00924a70(const S_c7a410_Vec* v, const void* o, float* out);
+    void hkQuaternion_setInverseMul(TA* b, TC* c);
+    void hkQuaternion_decomposeRestAxis(const S_c7a410_Vec* v, const void* o, float* out);
     int unk00;
     int unk04;
     int unk08;
@@ -147,7 +148,7 @@ struct TNode
 
 // pdb: bhkRagdollController::bhkRagdollPoweredConstraintController::driveToPose | bhkRagdollController.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: hkaRagdollPoweredConstraintController::driveToPose)
 // pdb params: ragdoll, desiredPose
-void FUN_00c7a410(S_c7a410_Obj* obj, char* apBuffer)
+void bhkRagdollController_bhkRagdollPoweredConstraintController_driveToPose(S_c7a410_Obj* obj, char* apBuffer)
 {
     int iCount = obj->unk2c->unk10;
     for (int iIndex = 0; iIndex < iCount; iIndex++)
@@ -179,7 +180,7 @@ void FUN_00c7a410(S_c7a410_Obj* obj, char* apBuffer)
             TC c;
             ((TC*)&c)->FUN_008d3290(apBuffer + 0x10 + iIndex * 0x30, &a);
             TD d;
-            ((TD*)&d)->FUN_008db720(&b, &c);
+            ((TD*)&d)->hkQuaternion_setInverseMul(&b, &c);
             S_c7a410_Vec v;
             v.x = 1.0f;
             v.y = 0.0f;
@@ -187,7 +188,7 @@ void FUN_00c7a410(S_c7a410_Obj* obj, char* apBuffer)
             v.w = 0.0f;
             float out;
             TA o;
-            ((TD*)&d)->FUN_00924a70(&v, &o, &out);
+            ((TD*)&d)->hkQuaternion_decomposeRestAxis(&v, &o, &out);
             *(float*)((char*)p + 0xac) = out;
             break;
         }

@@ -23,15 +23,15 @@ struct GlobalDispatch
 };
 extern GlobalDispatch* DAT_01269b74;
 
-extern void* FUN_00d48d30(void* obj_b, int a2, int a3);
+extern void* InitHkClass_hkAngConstraintAtom_8(void* obj_b, int a2, int a3);
 
 namespace fnv_00d48f00 {
 void* __cdecl FUN_00cb1280(void* destination, int value, int size);
-int __cdecl FUN_00cb1290(const void* left, const void* right, int size);
+int __cdecl std_char_traits_compare(const void* left, const void* right, int size);
 int __cdecl FUN_00cb0fa0(const char* left, const char* right);
 const char* __cdecl FUN_00dc0fb0();
 int __cdecl CreateResourceFromArray(void* input, int arg2, int flags);
-int __cdecl FUN_00d48d30(void* input, int arg2, int arg3);
+int __cdecl InitHkClass_hkAngConstraintAtom_8(void* input, int arg2, int arg3);
 extern int DAT_011b7b88;
 struct Header180
 {
@@ -67,7 +67,7 @@ struct S_00d49310_Result
     S_00d49310_Result(int v) : m_uiFilterValue(v)
     {}
 };
-void FUN_00d48af0(void* stream, int* out) throw();
+void InitHkClass_hkBridgeConstraintAtom_8(void* stream, int* out) throw();
 
 int FUN_00cb0fa0(const char* a, const char* b);
 int FUN_00c009eb(const char* a, const char* b);
@@ -145,7 +145,7 @@ struct S00d48d30_Format
     int attach(struct S00d48d30_Stream* s, struct S00d48d30_Result* out);
 };
 
-void FUN_00d48af0(void* stream, int* out) throw();
+void InitHkClass_hkBridgeConstraintAtom_8(void* stream, int* out) throw();
 
 struct S00d48680_Arr
 {
@@ -172,7 +172,7 @@ struct S00d48680_Sys
 };
 
 extern "C" S00d48680_Sys* __cdecl FUN_00c85750();
-extern "C" void __cdecl FUN_00c908c0(S00d48680_Alloc* h, S00d48680_Arr* a, int cap, int flag);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(S00d48680_Alloc* h, S00d48680_Arr* a, int cap, int flag);
 
 struct S00d48680_Obj
 {
@@ -190,7 +190,7 @@ struct S00d48680_Obj
     virtual int v11();
 };
 
-// Reads data into arr from obj, growing the buffer via FUN_00c908c0 when the requested size exceeds the current capacity.
+// Reads data into arr from obj, growing the buffer via InitSetting_iMaxArrowsInQuiver when the requested size exceeds the current capacity.
 // @fnv 0x00d48680
 static void FUN_00d48680(S00d48680_Obj* apReader, S00d48680_Arr* apBuffer)
 {
@@ -208,7 +208,7 @@ static void FUN_00d48680(S00d48680_Obj* apReader, S00d48680_Arr* apBuffer)
             {
                 grow = iNeeded;
             }
-            FUN_00c908c0(&heap, apBuffer, grow, 1);
+            InitSetting_iMaxArrowsInQuiver(&heap, apBuffer, grow, 1);
         }
         apBuffer->m_iElementCount = iNeeded;
         apReader->v10(0, 0);
@@ -229,7 +229,7 @@ static void FUN_00d48680(S00d48680_Obj* apReader, S00d48680_Arr* apBuffer)
             {
                 iNeeded = grow;
             }
-            FUN_00c908c0(&heap, apBuffer, iNeeded, 1);
+            InitSetting_iMaxArrowsInQuiver(&heap, apBuffer, iNeeded, 1);
         }
         char* d = apBuffer->m_data;
         int iSize = apBuffer->m_iElementCount;
@@ -279,7 +279,7 @@ struct TypeRegistry : RegistryBase
     {
         types.clear();
     }
-    void FUN_00d47970(const TypeRegistry&) throw();
+    void hkTypeInfoRegistry_merge(const TypeRegistry&) throw();
 };
 struct RuntimeClass;
 struct ClassRegistry
@@ -405,7 +405,7 @@ struct LoadMemory
     int unk08;
     LoadAllocator* heap;
 };
-extern "C" int __cdecl FUN_00cb1290(const void*, const void*, int) throw();
+extern "C" int __cdecl std_char_traits_compare(const void*, const void*, int) throw();
 extern "C" const char* __cdecl FUN_00dc0fb0() throw();
 extern "C" Resource* __cdecl CreateResourceFromArray(const void*, int, const TypeRegistry*) throw();
 extern unsigned int DAT_011b7b88;
@@ -420,13 +420,13 @@ struct DeprecatedLoader
     virtual void v4();
     virtual Resource* load(LoadStream&, const LoadFormat&, LoadError*) throw();
 };
-static __declspec(nothrow) Resource* FUN_00d48760(LoadStream& input, const LoadFormat& format,
+static __declspec(nothrow) Resource* InitHkClass_hkPlaneShape_8(LoadStream& input, const LoadFormat& format,
                                                                        LoadError* error,
                                                                        const TypeRegistry& types) throw()
 {
     if (format.type == 2)
     {
-        if (FUN_00cb1290(&format.layout, &DAT_011b7b88, 4) == 0)
+        if (std_char_traits_compare(&format.layout, &DAT_011b7b88, 4) == 0)
         {
             if (format.version.Equals(FUN_00dc0fb0()))
             {
@@ -456,7 +456,7 @@ static __declspec(nothrow) Resource* FUN_00d48760(LoadStream& input, const LoadF
     return ((DeprecatedLoader*)DAT_01269b74)->load(input, format, error);
 }
 
-// Loads a resource via FUN_00d48760, resolves its class in classes, and constructs an ObjectResource from the parsed data.
+// Loads a resource via InitHkClass_hkPlaneShape_8, resolves its class in classes, and constructs an ObjectResource from the parsed data.
 // @fnv 0x00d48840
 LoadStream* volatile inputSource;
 LoadFormat* volatile formatSource;

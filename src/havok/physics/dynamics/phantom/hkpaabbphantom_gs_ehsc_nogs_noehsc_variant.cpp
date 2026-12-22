@@ -150,7 +150,7 @@ struct __declspec(align(16)) ShapeRayCastQuery
 };
 struct DummyNormal : public hkVector4
 {
-    void FUN_00c7f700(const void* rot, const void* dir);
+    void hkVector4_setRotatedDir_2(const void* rot, const void* dir);
 };
 struct DummyCollidable;
 struct WorldRayCastOutput
@@ -808,10 +808,10 @@ struct PhantomS
     int unkCC;
     CollidableS** m_overlapData;
     int m_overlapSize;
-    void FUN_00cf2880(const CollidableS* collA, const LinCastInputS& input, void* castCollector, void* startCollector);
+    void hkpAabbPhantom_linearCast(const CollidableS* collA, const LinCastInputS& input, void* castCollector, void* startCollector);
 };
 // @f3 0x00978d20
-// Proposed name (inferred, medium confidence): hkpAabbPhantom::linearCast
+// name: inferred, medium confidence: hkpAabbPhantom::linearCast
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0116913c;
 extern char DAT_00e7c970;
@@ -883,7 +883,7 @@ struct InputS {
     int unk68;
     int u6c;
 };
-void PhantomS::FUN_00cf2880(const CollidableS* collA,const LinCastInputS& query,void* collector,void* startCollector)
+void PhantomS::hkpAabbPhantom_linearCast(const CollidableS* collA,const LinCastInputS& query,void* collector,void* startCollector)
 {
     HK_TIMER_BEGIN("hkpAabbPhantom::linearCast", HK_NULL);
     V4 relative;

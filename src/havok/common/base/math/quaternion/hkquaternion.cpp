@@ -10,7 +10,7 @@ class FUN_005611c0_t
 {
   public:
     void FUN_005611c0();
-    void FUN_00cb2830(float* pts);
+    void hkQuaternion_setAndNormalize(float* pts);
 };
 
 static float g_sink2550;
@@ -21,7 +21,7 @@ extern "C" double cb2550_clobber(double x);
 // pts stays live across an ABI-clobbering call, so it gets a callee-saved
 // register home and the private convention passes it in esi; obj is read
 // exactly once, late, so it stays on the stack.
-static __declspec(noinline) void FUN_00cb2550(FUN_005611c0_t* obj, float* pts)
+static __declspec(noinline) void quaternionFromRotatation(FUN_005611c0_t* obj, float* pts)
 {
     float s = pts[0] * pts[1];
     s = (float)cb2550_clobber(s);
@@ -32,10 +32,11 @@ static __declspec(noinline) void FUN_00cb2550(FUN_005611c0_t* obj, float* pts)
 }
 
 // @fnv 0x00cb2830
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkQuaternion::setAndNormalize | hkQuaternion.obj | tesv_win, hash, low
-void FUN_005611c0_t::FUN_00cb2830(float* apPoints)
+void FUN_005611c0_t::hkQuaternion_setAndNormalize(float* apPoints)
 {
-    FUN_00cb2550(this, apPoints);
+    quaternionFromRotatation(this, apPoints);
     FUN_005611c0();
 }
 
@@ -44,7 +45,7 @@ void FUN_005611c0_t::FUN_00cb2830(float* apPoints)
 struct FUN_00cb24c0_cls
 {
     __m128 m_00;
-    void FUN_00c7f500(unsigned char* flag);
+    void hkVector4_isOk4(unsigned char* flag);
     unsigned char* IsNormalized(unsigned char* flag);
 };
 
@@ -52,13 +53,13 @@ struct FUN_00cb24c0_cls
 // @f3 0x00924140
 struct FUN_008d27a0_cls
 {
-    void FUN_008d27a0(unsigned char* flag);
+    void hkVector4_isOk4(unsigned char* flag);
 };
 
 // pdb: hkQuaternion::isOk | hkQuaternion.obj | tesv_win, objrun, medium
 unsigned char* FUN_00cb24c0_cls::IsNormalized(unsigned char* apResult)
 {
-    ((FUN_008d27a0_cls*)this)->FUN_008d27a0(apResult);
+    ((FUN_008d27a0_cls*)this)->hkVector4_isOk4(apResult);
     float* v = (float*)this;
     float fLengthSq = v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3];
     float fDiff = fLengthSq - 1.0;
@@ -136,7 +137,7 @@ struct S00cb2550_Quat
 #include <math.h>
 
 // pdb: quaternionFromRotatation | hkQuaternion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-static void FUN_00cb2550(S00cb2550_Quat* apQuat, const S00cb2550_Rot& arRot)
+static void quaternionFromRotatation(S00cb2550_Quat* apQuat, const S00cb2550_Rot& arRot)
 {
     S00cb2550_V4 v;
     float trace = arRot(0, 0) + arRot(1, 1) + arRot(2, 2);
@@ -178,11 +179,11 @@ S00cb2550_Rot g_r2550;
 void FUN_00cb2550_caller()
 {
     if (g_in2550)
-        FUN_00cb2550(&g_q2550, g_r2550);
+        quaternionFromRotatation(&g_q2550, g_r2550);
 }
 
 
 void S00cb2550_caller(S00cb2550_Quat* q, const S00cb2550_Rot& r)
 {
-    FUN_00cb2550(q, r);
+    quaternionFromRotatation(q, r);
 }

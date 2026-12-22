@@ -5,28 +5,29 @@
 
 struct S_00864a70 { int a; int pos; int c; int (__cdecl *fn)(S_00864a70*, void*, int, int*, int); };
 struct P_00864a70 { char pad[0x250]; S_00864a70* st; };
-struct C_00864a70 { char pad[0xc]; int v; void FUN_008459d0(P_00864a70*); void FUN_00864a70(P_00864a70*); };
+struct C_00864a70 { char pad[0xc]; int v; void NiExtraData_SaveBinary(P_00864a70*); void NiFloatExtraData_SaveBinary(P_00864a70*); };
 
 __forceinline void W_00864a70(S_00864a70* s, void* b, int len) { int n = len; s->pos += s->fn(s, b, len, &n, 1); }
 // pdb: NiFloatExtraData::SaveBinary | NiFloatExtraData.obj | fnv360_0822_retail, vtable, high
 // pdb params: kStream
-void C_00864a70::FUN_00864a70(P_00864a70* p)
+void C_00864a70::NiFloatExtraData_SaveBinary(P_00864a70* p)
 {
-    FUN_008459d0(p);
+    NiExtraData_SaveBinary(p);
     W_00864a70(p->st, &v, 4);
 }
 
 // ---- family f264
 
 struct V_008da210 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual bool Eq(void*); };
-struct C_008da210 { char p0[0xc]; unsigned short s; char p1[2]; V_008da210* f10; bool FUN_0084a7c0(C_008da210*); bool FUN_008da210(C_008da210*); };
+struct C_008da210 { char p0[0xc]; unsigned short s; char p1[2]; V_008da210* f10; bool NiCollisionObject_IsEqual(C_008da210*); bool bhkNiCollisionObject_IsEqual(C_008da210*); };
 __forceinline bool Call_008da210(V_008da210* p, void* a) { return p->Eq(a); }
 
 // pdb: bhkNiCollisionObject::IsEqual | bhkNiCollisionObject.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apObject
-bool C_008da210::FUN_008da210(C_008da210* o)
+// name: medium confidence, the symbol link and a separate reading agree
+bool C_008da210::bhkNiCollisionObject_IsEqual(C_008da210* o)
 {
-    bool r = FUN_0084a7c0(o);
+    bool r = NiCollisionObject_IsEqual(o);
     if (r) {
         V_008da210* p = f10;
         r = (p ? Call_008da210(p, o->f10) : (o->f10 == 0));
@@ -39,17 +40,17 @@ bool C_008da210::FUN_008da210(C_008da210* o)
 
 struct O_008da6f0; typedef int (__cdecl *PF_008da6f0)(O_008da6f0*, void*, int, int*, int);
 struct O_008da6f0 { char p0[4]; int cnt; PF_008da6f0 fn; };
-struct D_008da6f0 { char p0[0x24c]; O_008da6f0* o; void FUN_0082b560(); };
-struct C_008da6f0 { char p0[0xc]; char f[4]; void FUN_00a9f0c0(D_008da6f0*); void FUN_008da6f0(D_008da6f0*); };
+struct D_008da6f0 { char p0[0x24c]; O_008da6f0* o; void NiStream_ReadLinkID_2(); };
+struct C_008da6f0 { char p0[0xc]; char f[4]; void BSMultiBound_LoadBinary(D_008da6f0*); void bhkNiCollisionObject_LoadBinary(D_008da6f0*); };
 
 __forceinline void W_008da6f0(O_008da6f0* o, void* b, int len) { int n = len; o->cnt += o->fn(o, b, len, &n, 1); }
 // pdb: bhkNiCollisionObject::LoadBinary | bhkNiCollisionObject.obj | fnv360_0721_beta, objrun, medium
 // pdb params: arStream
-void C_008da6f0::FUN_008da6f0(D_008da6f0* d)
+void C_008da6f0::bhkNiCollisionObject_LoadBinary(D_008da6f0* d)
 {
-    FUN_00a9f0c0(d);
+    BSMultiBound_LoadBinary(d);
     W_008da6f0(d->o, f, 2);
-    d->FUN_0082b560();
+    d->NiStream_ReadLinkID_2();
 }
 
 // ---- family f267
@@ -57,14 +58,14 @@ void C_008da6f0::FUN_008da6f0(D_008da6f0* d)
 struct O_008da740; typedef int (__cdecl *PF_008da740)(O_008da740*, void*, int, int*, int);
 struct O_008da740 { char p0[4]; int cnt; char p1[4]; PF_008da740 fn; };
 struct D_008da740 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void*); char p0[0x250 - 4]; O_008da740* o; };
-struct C_008da740 { char p0[0xc]; char f[4]; void* g; void FUN_0084a7a0(D_008da740*); void FUN_008da740(D_008da740*); };
+struct C_008da740 { char p0[0xc]; char f[4]; void* g; void NiCollisionObject_SaveBinary(D_008da740*); void bhkNiCollisionObject_SaveBinary(D_008da740*); };
 
 __forceinline void W_008da740(O_008da740* o, void* b, int len) { int n = len; o->cnt += o->fn(o, b, len, &n, 1); }
 // pdb: bhkNiCollisionObject::SaveBinary | bhkNiCollisionObject.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
-void C_008da740::FUN_008da740(D_008da740* d)
+void C_008da740::bhkNiCollisionObject_SaveBinary(D_008da740* d)
 {
-    FUN_0084a7a0(d);
+    NiCollisionObject_SaveBinary(d);
     W_008da740(d->o, f, 2);
     d->v12(g);
 }
@@ -75,7 +76,7 @@ void C_008da740::FUN_008da740(D_008da740* d)
 
 // pdb: BSShaderAccumulator::IsShadowPass | BSShaderAccumulator.obj | fnv360_0822_retail, caller, medium
 // pdb params: auiPassEnum
-bool __cdecl FUN_00ae6910(unsigned a)
+bool __cdecl BSShaderAccumulator_IsShadowPass(unsigned a)
 {
     if ((a >= 0x1c4u && a <= 0x1c7u) || (a >= 0x231u && a <= 0x234u) || (a >= 0x284u && a <= 0x287u))
         return true;
@@ -754,11 +755,11 @@ Derived::Derived()
 
 // ---- family s001
 
-void FUN_007c9630();
-void FUN_0084b970();
-void FUN_00863120();
+void Projectile_InitLoadGame();
+void NiGeometry_SaveBinary();
+void NiParticleMeshes_IsEqual();
 void FUN_0088d3a0();
-void FUN_0088dfc0();
+void NiD3DShader_SetupShaderPrograms();
 void FUN_0088e0e0();
 void FUN_0085a270();
 void FUN_0088d370();
@@ -766,45 +767,46 @@ void FUN_0088d380();
 void FUN_0088e260();
 void FUN_0089de80();
 void FUN_0089dff0();
-void FUN_008d1520();
-void FUN_008d1620();
-void FUN_008d1680();
-void FUN_008d16b0();
-void FUN_008d16d0();
-void FUN_008d0d80();
+void NiFloatController_LoadBinary();
+void NiFloatController_LinkObject();
+void NiFloatController_RegisterStreamables_2();
+void NiFloatController_SaveBinary();
+void NiFloatController_IsEqual();
+void NiExtraDataController_RegisterStreamables();
 void FUN_008cd460();
 void FUN_008b6740();
-void FUN_008cd4e0();
-void FUN_008cd0d0();
-void FUN_008da210();
-void FUN_00abbe90();
-void FUN_00ac6230();
-void FUN_00ac6250();
-void FUN_00ad1ee0();
-void FUN_00ad2460();
+void NiBoolInterpolator_SaveBinary();
+void NiBoolInterpolator_IsEqual();
+void bhkNiCollisionObject_IsEqual();
+void NiPSysEmitterCtlr_LinkObject();
+void NiPSysVolumeEmitter_LinkObject();
+void NiPSysAirFieldModifier_RegisterStreamables();
+void NiPSysCollider_RegisterStreamables();
+void NiPSysModifierBoolCtlr_LinkObject();
 void FUN_00ad2680();
-void FUN_00ad2430();
-void FUN_00ad2440();
+void NiPSysModifierBoolCtlr_SaveBinary();
+void NiPSysModifierBoolCtlr_IsEqual();
 
 // pdb: MissileProjectile::InitLoadGame | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void FUN_007c11e0()
+void MissileProjectile_InitLoadGame()
 {
-    FUN_007c9630();
+    Projectile_InitLoadGame();
 }
 
 // pdb: NiLines::SaveBinary | NiLines.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_0083f800()
+// name: medium confidence, the symbol link and a separate reading agree
+void NiLines_SaveBinary()
 {
-    FUN_0084b970();
+    NiGeometry_SaveBinary();
 }
 
 // pdb: BSResizableTriShape::IsEqual | BSResizableTriShape.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void FUN_0085bf60()
+void BSResizableTriShape_IsEqual()
 {
-    FUN_00863120();
+    NiParticleMeshes_IsEqual();
 }
 
 // pdb: NiXenonFragmentShader::PreProcessPipeline | NiXenonFragmentShader.obj | fnv360_0721_beta, objrun_open, low, conflict (bridge: NiXenonFragmentShader::SetupRenderingPass)
@@ -817,7 +819,7 @@ void FUN_00886230()
 // Only jumps to 0x0088dfc0.
 void FUN_008862c0()
 {
-    FUN_0088dfc0();
+    NiD3DShader_SetupShaderPrograms();
 }
 
 // pdb: NiXenonFragmentShader::PrepareGeometryForRendering | NiXenonFragmentShader.obj | fnv360_0822_retail, caller_sim, low
@@ -859,7 +861,8 @@ void FUN_00898b60()
 }
 
 // pdb: NiD3DHLSLPixelShader::RecreateRendererData | NiD3DHLSLPixelShader.obj | fnv360_0721_beta, objopen_prop, low, conflict (bridge: NiD3DHLSLVertexShader::RecreateRendererData)
-void FUN_00899140()
+// name: medium confidence, the symbol link and a separate reading agree
+void NiD3DHLSLPixelShader_RecreateRendererData()
 {
     FUN_0089dff0();
 }
@@ -867,42 +870,46 @@ void FUN_00899140()
 // pdb: NiRollController::LoadBinary | NiRollController.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 void NiRollController_LoadBinary()
 {
-    FUN_008d1520();
+    NiFloatController_LoadBinary();
 }
 
 // pdb: NiRollController::LinkObject | NiRollController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: stream
-void FUN_008c2530()
+// name: medium confidence, the symbol link and a separate reading agree
+void NiRollController_LinkObject()
 {
-    FUN_008d1620();
+    NiFloatController_LinkObject();
 }
 
 // pdb: NiRollController::RegisterStreamables | NiRollController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: stream
-void FUN_008c2540()
+// name: medium confidence, the symbol link and a separate reading agree
+void NiRollController_RegisterStreamables()
 {
-    FUN_008d1680();
+    NiFloatController_RegisterStreamables_2();
 }
 
 // pdb: NiRollController::SaveBinary | NiRollController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: stream
-void FUN_008c2550()
+// name: medium confidence, the symbol link and a separate reading agree
+void NiRollController_SaveBinary()
 {
-    FUN_008d16b0();
+    NiFloatController_SaveBinary();
 }
 
 // pdb: NiRollController::IsEqual | NiRollController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pObject
-void FUN_008c2560()
+// name: medium confidence, the symbol link and a separate reading agree
+void NiRollController_IsEqual()
 {
-    FUN_008d16d0();
+    NiFloatController_IsEqual();
 }
 
 // pdb: NiColorExtraDataController::RegisterStreamables | NiColorExtraDataController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void FUN_008c8f20()
+void NiColorExtraDataController_RegisterStreamables()
 {
-    FUN_008d0d80();
+    NiExtraDataController_RegisterStreamables();
 }
 
 // pdb: NiBoolTimelineInterpolator::RegisterStreamables | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: NiBoolTimelineInterpolator::LoadBinary)
@@ -914,7 +921,7 @@ void FUN_008ccbf0()
 
 // pdb: NiBoolTimelineInterpolator::RegisterStreamables | NiBoolTimelineInterpolator.obj | fnv360_1110_retail, objrun_open, medium
 // pdb params: kStream
-void FUN_008ccc00()
+void NiBoolTimelineInterpolator_RegisterStreamables()
 {
     FUN_008b6740();
 }
@@ -922,75 +929,75 @@ void FUN_008ccc00()
 // pdb: NiBoolTimelineInterpolator::SaveBinary | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, objrun_prop + bridge(vtable|objrun_prop) + skyrim(caller_sim), high
 void NiBoolTimelineInterpolator_SaveBinary()
 {
-    FUN_008cd4e0();
+    NiBoolInterpolator_SaveBinary();
 }
 
 // pdb: NiBoolTimelineInterpolator::IsEqual | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, objrun_prop + bridge(vtable|objrun_sim) + skyrim(caller_sim), high
 void NiBoolTimelineInterpolator_IsEqual()
 {
-    FUN_008cd0d0();
+    NiBoolInterpolator_IsEqual();
 }
 
 // pdb: bhkCollisionObject::IsEqual | bhkCollisionObject.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apObject
 void FUN_008d1f50()
 {
-    FUN_008da210();
+    bhkNiCollisionObject_IsEqual();
 }
 
 // pdb: BSPSysMultiTargetEmitterCtlr::LinkObject | BSPSysMultiTargetEmitterCtlr.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void FUN_00ab4b70()
+void BSPSysMultiTargetEmitterCtlr_LinkObject()
 {
-    FUN_00abbe90();
+    NiPSysEmitterCtlr_LinkObject();
 }
 
 // pdb: BSPSysArrayEmitter::LinkObject | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-void FUN_00abf8d0()
+void BSPSysArrayEmitter_LinkObject()
 {
-    FUN_00ac6230();
+    NiPSysVolumeEmitter_LinkObject();
 }
 
 // pdb: BSPSysArrayEmitter::RegisterStreamables | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-void FUN_00abf8e0()
+void BSPSysArrayEmitter_RegisterStreamables()
 {
-    FUN_00ac6250();
+    NiPSysAirFieldModifier_RegisterStreamables();
 }
 
 // pdb: NiPSysPlanarCollider::RegisterStreamables | NiPSysPlanarCollider.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: CreateNS_NiPSysPositionModifier::Create)
 // pdb params: kStream
 void FUN_00ac91e0()
 {
-    FUN_00ad1ee0();
+    NiPSysCollider_RegisterStreamables();
 }
 
 // pdb: NiPSysModifierActiveCtlr::LinkObject | NiPSysModifierActiveCtlr.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun_prop) + skyrim(caller_sim), high
 void NiPSysModifierActiveCtlr_LinkObject()
 {
-    FUN_00ad2460();
+    NiPSysModifierBoolCtlr_LinkObject();
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::LinkObject | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0822_retail, objopen_prop, high
 // pdb params: kStream
-void FUN_00acf830()
+void NiPSysAirFieldAirFrictionCtlr_LinkObject()
 {
     FUN_00ad2680();
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::SaveBinary | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void FUN_00ad0c00()
+void NiPSysAirFieldAirFrictionCtlr_SaveBinary()
 {
-    FUN_00ad2430();
+    NiPSysModifierBoolCtlr_SaveBinary();
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::IsEqual | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void FUN_00ad0c10()
+void NiPSysAirFieldAirFrictionCtlr_IsEqual()
 {
-    FUN_00ad2440();
+    NiPSysModifierBoolCtlr_IsEqual();
 }
 
 // ---- family s002
@@ -2622,7 +2629,8 @@ extern char DAT_0116ee98;
 extern char DAT_0116eeb0;
 
 // pdb: NiLines::GetRTTI | NiLines.obj | fnv360_0822_retail, objrun_prop, low
-void* FUN_0083f810()
+// name: medium confidence, the symbol link and a separate reading agree
+void* NiLines_GetRTTI()
 {
     return &DAT_0108f448;
 }
@@ -2634,7 +2642,8 @@ void* NiScreenPolygon_GetRTTI()
 }
 
 // pdb: NiFloatController::GetRTTI | NiRollController.obj | fnv360_0822_retail, objopen_prop, low
-void* FUN_008c2570()
+// name: medium confidence, the symbol link and a separate reading agree
+void* NiFloatController_GetRTTI()
 {
     return &DAT_01092a30;
 }
@@ -2652,13 +2661,15 @@ void* NiPSysModifierActiveCtlr_GetRTTI()
 }
 
 // pdb: NiPSysAirFieldSpreadCtlr::GetRTTI | NiPSysAirFieldSpreadCtlr.obj | tesv_win, objrun_open, low
-void* FUN_00acf840()
+// name: medium confidence, the symbol link and a separate reading agree
+void* NiPSysAirFieldSpreadCtlr_GetRTTI()
 {
     return &DAT_0116ee98;
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::GetRTTI | NiPSysAirFieldAirFrictionCtlr.obj | tesv_win, objrun_open, low
-void* FUN_00ad0c20()
+// name: medium confidence, the symbol link and a separate reading agree
+void* NiPSysAirFieldAirFrictionCtlr_GetRTTI()
 {
     return &DAT_0116eeb0;
 }
@@ -3037,35 +3048,35 @@ extern S_00430ff0 DAT_0108d7d8;
 void __cdecl FUN_00d98110(void);
 
 // pdb: `dynamic initializer for 'fHealthBarSpeed'' | HighProcess.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf7e30()
+void Init_fHealthBarSpeed()
 {
     DAT_0107b5c8.FUN_00430ff0(&DAT_00e15ba8, DAT_00e01f4c);
     atexit(FUN_00d97860);
 }
 
 // pdb: `dynamic initializer for 'VATS::fVATSLightLevelMin'' | VATS.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfc730()
+void Init_VATS_fVATSLightLevelMin()
 {
     DAT_0108d08c.FUN_00430ff0(&DAT_00e1ceac, DAT_00db8d0c);
     atexit(FUN_00d97fa0);
 }
 
 // pdb: `dynamic initializer for 'VATS::fVATSLightLevelMax'' | VATS.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfc760()
+void Init_VATS_fVATSLightLevelMax()
 {
     DAT_0108d044.FUN_00430ff0(&DAT_00e1cec4, DAT_00e00d5c);
     atexit(FUN_00d97fb0);
 }
 
 // pdb: `dynamic initializer for 'fINIRunningAvoidanceConeAngle'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe630()
+void Init_fINIRunningAvoidanceConeAngle()
 {
     DAT_0108d788.FUN_00430ff0(&DAT_00e1ec80, DAT_00db99c8);
     atexit(FUN_00d98100);
 }
 
 // pdb: `dynamic initializer for 'fINIRepathingWaitDistance'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe660()
+void Init_fINIRepathingWaitDistance()
 {
     DAT_0108d7d8.FUN_00430ff0(&DAT_00e1eca4, DAT_00db8d0c);
     atexit(FUN_00d98110);
@@ -3146,29 +3157,29 @@ Derived::Derived()
 
 // ---- family s014
 
-void FUN_009cbfb0(int, char*);
-void FUN_009cbff0(int, char*);
-void FUN_009cc030(int, char*);
+void hkPredGskAgent3_removePoint_2(int, char*);
+void hkPredGskAgent3_commitPotential_2(int, char*);
+void hkPredGskAgent3_createZombie_2(int, char*);
 
 // pdb: hkConvexListAgent3::removePoint | hkpConvexListAgent3.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 void hkConvexListAgent3_removePoint(int a, char* b)
 {
     if (b[0xb] & 0x20)
-        FUN_009cbfb0(a, b);
+        hkPredGskAgent3_removePoint_2(a, b);
 }
 
 // pdb: hkConvexListAgent3::commitPotential | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 void hkConvexListAgent3_commitPotential(int a, char* b)
 {
     if (b[0xb] & 0x20)
-        FUN_009cbff0(a, b);
+        hkPredGskAgent3_commitPotential_2(a, b);
 }
 
 // pdb: hkConvexListAgent3::createZombie | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 void hkConvexListAgent3_createZombie(int a, char* b)
 {
     if (b[0xb] & 0x20)
-        FUN_009cc030(a, b);
+        hkPredGskAgent3_createZombie_2(a, b);
 }
 
 // ---- family s015

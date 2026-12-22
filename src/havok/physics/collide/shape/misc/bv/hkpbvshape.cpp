@@ -43,12 +43,12 @@ int __stdcall FUN_00c9d8b0(int a1)
 
 struct hkpBvShapeContainerView : hkpBvShape
 {
-    hkpSingleShapeContainer* FUN_00c9d920();
+    hkpSingleShapeContainer* NonActorMagicTarget_GetActiveEffectList();
 };
 
 // @fnv 0x00c9d920
 // pdb: NonActorMagicTarget::GetActiveEffectList | NonActorMagicTarget.obj | fnv360_0822_retail, vtable, medium
-hkpSingleShapeContainer* hkpBvShapeContainerView::FUN_00c9d920()
+hkpSingleShapeContainer* hkpBvShapeContainerView::NonActorMagicTarget_GetActiveEffectList()
 {
     return &m_pContainedShape;
 }
@@ -118,14 +118,14 @@ struct Rs_c9d9e0_Self
     int unk10;
     int unk14;
     Rs_c9d9e0_Shape* m_pChildAtom;
-    char* FUN_00c9d9e0(char* ret, int a, Rs_c9d9e0_Input* o);
+    char* hkpBvShape_castRayImpl(char* ret, int a, Rs_c9d9e0_Input* o);
 };
 
 // Wraps m_pChildAtom->V20 in timer records and a counter increment/decrement on o; zeroes o->unk00[counter + 8] afterwards if *ret is nonzero; returns ret.
 // @fnv 0x00c9d9e0
 // pdb: hkpBvShape::castRayImpl | hkpBvShape.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: input, results
-char* Rs_c9d9e0_Self::FUN_00c9d9e0(char* ret, int a, Rs_c9d9e0_Input* o)
+char* Rs_c9d9e0_Self::hkpBvShape_castRayImpl(char* ret, int a, Rs_c9d9e0_Input* o)
 {
     static_cast<Rs_c9d9e0_Stream*>(TlsGetValue(DAT_0126835c))->timer(str_010c7024);
     o->m_iValueAtOffset04++;
@@ -199,11 +199,11 @@ struct FUN_00c9da80_cls
     int unk10;
     int unk14;
     const hkpShape_c9da80* m_pChildShape;
-    void FUN_00c9da80(const void* pkInput, const hkpCdBody_c9da80& kParent, void* pkCollector) const;
+    void hkpBvShape_castRayWithCollectorImpl(const void* pkInput, const hkpCdBody_c9da80& kParent, void* pkCollector) const;
 };
 // Builds a temporary hkpCdBody wrapping m_pChildShape with kParent as parent and forwards the ray cast to the child shape's castRayWithCollector.
 // @f3 0x00916070
-// Proposed name (inferred, medium confidence): hkpBvShape::castRayWithCollectorImpl
+// name: inferred, medium confidence: hkpBvShape::castRayWithCollectorImpl
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
@@ -266,11 +266,11 @@ struct FUN_00c9da80_cls
     int unk10;
     int unk14;
     const hkpShape_c9da80* m_pChildShape;
-    void FUN_00c9da80(const void* pkInput, const hkpCdBody_c9da80& kParent, void* pkCollector) const;
+    void hkpBvShape_castRayWithCollectorImpl(const void* pkInput, const hkpCdBody_c9da80& kParent, void* pkCollector) const;
 };
 // Builds a temporary hkpCdBody wrapping m_pChildShape with kParent as parent and forwards the ray cast to the child shape's castRayWithCollector.
 // @fnv 0x00c9da80
-__forceinline void FUN_00c9da80_cls::FUN_00c9da80(const void* pkInput, const hkpCdBody_c9da80& kParent, void* pkCollector) const
+__forceinline void FUN_00c9da80_cls::hkpBvShape_castRayWithCollectorImpl(const void* pkInput, const hkpCdBody_c9da80& kParent, void* pkCollector) const
 {
     TimerCommand_c9da80("TtrcBvShape");
     hkpCdBody_c9da80 kBody;
@@ -286,14 +286,14 @@ __forceinline void FUN_00c9da80_cls::FUN_00c9da80(const void* pkInput, const hkp
 }
 // pdb: hkpBvShape::castRayWithCollectorImpl | hkpBvShape.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: input, cdBody, collector
-void FUN_00c9da80_cls::FUN_00c9da80(const void* input,const hkpCdBody_c9da80& parent,void* collector)const{reinterpret_cast<const Native1441::FUN_00c9da80_cls*>(this)->FUN_00c9da80(input,reinterpret_cast<const Native1441::hkpCdBody_c9da80&>(parent),collector);}
+void FUN_00c9da80_cls::hkpBvShape_castRayWithCollectorImpl(const void* input,const hkpCdBody_c9da80& parent,void* collector)const{reinterpret_cast<const Native1441::FUN_00c9da80_cls*>(this)->hkpBvShape_castRayWithCollectorImpl(input,reinterpret_cast<const Native1441::hkpCdBody_c9da80&>(parent),collector);}
 
 
 extern int DAT_0102e388;
 
 struct BvShapeReleaseView : hkpBvShape
 {
-    void FUN_00c9d930();
+    void hkpBinaryAction_Destructor();
 };
 
 // Releases the held shape reference and the contained shape (if non-null), rewriting the object's two vtable pointers to fixed addresses around the calls.
@@ -314,7 +314,7 @@ struct C9D930View
     FUN_009316f0_cls* unk1c;
 };
 // pdb: hkpBinaryAction::~hkpBinaryAction | hkpBinaryAction.obj | fnv360_0822_retail, call_seq, high
-void BvShapeReleaseView::FUN_00c9d930()
+void BvShapeReleaseView::hkpBinaryAction_Destructor()
 {
     C9D930View* self = (C9D930View*)this;
     self->vtbl = 0xe7ce74;

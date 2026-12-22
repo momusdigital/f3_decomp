@@ -42,14 +42,14 @@ struct FUN_00a40a20_shell : public NiBlendTransformInterpolator
 
 struct FUN_00a36fd0_tgt
 {
-    char FUN_00a36fd0(NiObject*);
+    char NiSkinInstance_RegisterStreamables(NiObject*);
 };
 
 // @fnv 0x00a40a20
 // pdb: BSDismemberSkinInstance::RegisterStreamables | BSDismemberSkinInstance.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(caller_sim), high
 bool FUN_00a40a20_shell::BSDismemberSkinInstance_RegisterStreamables(NiObject* pkObject)
 {
-    return ((FUN_00a36fd0_tgt*)this)->FUN_00a36fd0(pkObject);
+    return ((FUN_00a36fd0_tgt*)this)->NiSkinInstance_RegisterStreamables(pkObject);
 }
 
 class FUN_00a40980_base
@@ -74,7 +74,7 @@ class FUN_00a40980 : public FUN_00a40980_base
 FUN_00a40980::FUN_00a40980(int a, float b, int c) : FUN_00a40980_base(a, b, c)
 {}
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct NiBlendObject_b9169
 {
@@ -88,7 +88,7 @@ struct NiBlendObjectDerived_b9169 : NiBlendObject_b9169
     virtual void Update();
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -122,7 +122,7 @@ extern unsigned int DAT_011f370c;
 extern unsigned int DAT_011f3710;
 extern float DAT_01096b8c;
 
-void __stdcall FUN_00a37980(void* a1);
+void __stdcall NiBlendInterpolator_LoadBinary(void* a1);
 
 class FUN_00a40ab0_obj
 {
@@ -199,11 +199,12 @@ class QuatBlockArg
 };
 
 // @fnv 0x00a40ab0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendTransformInterpolator::LoadBinary | NiBlendTransformInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void __stdcall FUN_00a40ab0(FUN_00a40ab0_obj* a1)
+void __stdcall NiBlendTransformInterpolator_LoadBinary(FUN_00a40ab0_obj* a1)
 {
-    FUN_00a37980(a1);
+    NiBlendInterpolator_LoadBinary(a1);
     if (a1->m_uiD8 < 0xa01006e)
     {
         QuatBlockArg b;
@@ -245,23 +246,24 @@ template <class T> class AGPrimArray
 };
 typedef AGPrimArray<const char*> AGViewerStrings;
 extern "C" const char* DAT_011f3e64;
-void __stdcall FUN_00a38080(AGViewerStrings* pkStrings);
-const char* __cdecl FUN_00a7d330(const char* pcText);
+void __stdcall NiExtraData_GetViewerStrings(AGViewerStrings* pkStrings);
+const char* __cdecl NiGetViewerString_2(const char* pcText);
 
 // @fnv 0x00a41170
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiVertWeightsExtraData::GetViewerStrings | NiVertWeightsExtraData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pStrings
-void __stdcall FUN_00a41170(AGViewerStrings* pkStrings)
+void __stdcall NiVertWeightsExtraData_GetViewerStrings(AGViewerStrings* pkStrings)
 {
-    FUN_00a38080(pkStrings);
-    pkStrings->Add(FUN_00a7d330(DAT_011f3e64));
+    NiExtraData_GetViewerStrings(pkStrings);
+    pkStrings->Add(NiGetViewerString_2(DAT_011f3e64));
 }
 
 void __cdecl FUN_00a37510();
 
 // @fnv 0x00a40aa0
 // pdb: ExteriorCellLoader::CancelAllCellLoads | ExteriorCellLoader.obj | fnv360_0822_retail, call_seq, medium
-void __cdecl FUN_00a40aa0()
+void __cdecl ExteriorCellLoader_CancelAllCellLoads()
 {
     FUN_00a37510();
 }
@@ -379,13 +381,13 @@ struct BlendTransformInterpolator : NiBlendTransformInterpolator
             time = item.updateTime;
         return time != DAT_0109696c;
     }
-    bool FUN_00a40c10(float time, NiObjectNET* object, BlendTransform& output);
+    bool NiBlendTransformInterpolator_BlendValues(float time, NiObjectNET* object, BlendTransform& output);
 };
 // Blends available interpolator components into output, normalizing translation and scale by their weights and rotation by its length.
 // @fnv 0x00a40c10
 // pdb: NiBlendTransformInterpolator::BlendValues | NiBlendTransformInterpolator.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: fTime, pkInterpTarget, kValue
-bool BlendTransformInterpolator::FUN_00a40c10(float time, NiObjectNET* object, BlendTransform& output)
+bool BlendTransformInterpolator::NiBlendTransformInterpolator_BlendValues(float time, NiObjectNET* object, BlendTransform& output)
 {
     float translationWeight = 1.0f;
     float scaleWeight = 1.0f;

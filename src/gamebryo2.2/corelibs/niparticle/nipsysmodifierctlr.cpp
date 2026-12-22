@@ -32,13 +32,13 @@ struct NiParticleSystem
 };
 struct NiPSysModifierCtlr_shell : public NiTimeController, public NiParticleSystem
 {
-    void FUN_00c31500(NiObjectNET* pkTarget);
+    void NiPSysModifierCtlr_SetTarget(NiObjectNET* pkTarget);
 };
 // Clears the pointer at offset 0x3c, calls NiTimeController::SetTarget, and if the pointer at 0x2c is set, invokes the particle system method.
 // @fnv 0x00c31500
 // pdb: NiPSysModifierCtlr::SetTarget | NiPSysModifierCtlr.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkTarget
-void NiPSysModifierCtlr_shell::FUN_00c31500(NiObjectNET* pkTarget)
+void NiPSysModifierCtlr_shell::NiPSysModifierCtlr_SetTarget(NiObjectNET* pkTarget)
 {
     *(void**)((char*)this + 0x3c) = 0;
     NiTimeController::SetTarget(pkTarget);
@@ -58,13 +58,13 @@ struct FUN_00a39010_shell
 
 struct FUN_00a57130_shell
 {
-    void FUN_00a57130(NiStream&);
+    void NiPSysModifierCtlr_SaveBinary(NiStream&);
 };
 
 // @fnv 0x00a57130
 // pdb: NiPSysModifierCtlr::SaveBinary | NiPSysModifierCtlr.obj | fnv360_0822_retail, call_seq, high
 // pdb params: kStream
-void FUN_00a57130_shell::FUN_00a57130(NiStream& kStream)
+void FUN_00a57130_shell::NiPSysModifierCtlr_SaveBinary(NiStream& kStream)
 {
     FUN_00a39010_shell* pBase = (FUN_00a39010_shell*)this;
     pBase->FUN_00a39010(kStream);
@@ -156,7 +156,7 @@ unsigned char S_00c313a0::IsEquivalentTo(S_00c313a0* other)
 extern int DAT_010c08ac;
 extern int DAT_0109b220;
 extern int(__stdcall* DAT_00fdf1c4)(void* apMemory);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct NiPSysModifierRef
 {
@@ -210,7 +210,7 @@ FUN_00c314a0_cls* FUN_00c314a0_cls::Destroy(unsigned char acFlags)
     FUN_00a6d290();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x40);
+        NiMemObject_OperatorDelete(this, 0x40);
     }
     return this;
 }
@@ -229,7 +229,7 @@ struct NiParticleSystemRuntime
     virtual void DeleteThis();
     virtual void LoadBinary();
     virtual const NiRTTI* GetRTTI();
-    void* FUN_00c1b0f0(const void* pkName);
+    void* NiParticleSystem_GetModifierByName(const void* pkName);
 };
 
 struct NiPSysModifierCtlrRuntime : NiPSysModifierCtlr
@@ -252,7 +252,7 @@ bool NiPSysModifierCtlrRuntime::NiPSysModifierCtlr_InterpTargetIsCorrectType(NiP
             {
                 if (m_kTargetModifierName != DAT_0109b220 && m_pkTarget != 0)
                 {
-                    if (pkTarget->FUN_00c1b0f0(&m_kTargetModifierName))
+                    if (pkTarget->NiParticleSystem_GetModifierByName(&m_kTargetModifierName))
                     {
                         return true;
                     }
@@ -305,8 +305,8 @@ struct FUN_00c315b0_arr
     unsigned short m_iArrayLength;
     unsigned short unk0C;
     unsigned short m_iGrowBy;
-    void FUN_0096ad30(unsigned int newSize);
-    void FUN_0096ae90(unsigned int index, void*& item);
+    void NiTArray_SetSize(unsigned int newSize);
+    void NiTArray_SetAt_4(unsigned int index, void*& item);
 };
 
 struct FUN_00c315b0_cls
@@ -329,9 +329,9 @@ struct FUN_00c315b0_cls
     void AppendModifierInfo(void* arg);
 };
 
-extern void __stdcall FUN_00a390a0(FUN_00c315b0_arr* arr);
-extern void* __cdecl FUN_00a7d330(void* p);
-extern void* __cdecl FUN_00a7d5e0(const char* fmt, void* p);
+extern void __stdcall NiSingleInterpController_GetViewerStrings(FUN_00c315b0_arr* arr);
+extern void* __cdecl NiGetViewerString_2(void* p);
+extern void* __cdecl NiGetViewerString_12(const char* fmt, void* p);
 extern void* DAT_012027c8;
 
 // @fnv 0x00c315b0
@@ -340,32 +340,32 @@ extern void* DAT_012027c8;
 void FUN_00c315b0_cls::AppendModifierInfo(void* arg)
 {
     FUN_00c315b0_arr* arr = (FUN_00c315b0_arr*)arg;
-    FUN_00a390a0(arr);
-    void* v1 = FUN_00a7d330(DAT_012027c8);
+    NiSingleInterpController_GetViewerStrings(arr);
+    void* v1 = NiGetViewerString_2(DAT_012027c8);
     unsigned int count = arr->m_iArrayLength;
     if (count >= arr->m_iCap)
     {
         arg = v1;
-        arr->FUN_0096ad30(count + arr->m_iGrowBy);
+        arr->NiTArray_SetSize(count + arr->m_iGrowBy);
     }
     else
     {
         arg = v1;
     }
-    arr->FUN_0096ae90(count, arg);
+    arr->NiTArray_SetAt_4(count, arg);
     void* pModifierName = m_pModifierName;
-    void* pNameString = FUN_00a7d5e0("Modifier Name", pModifierName);
+    void* pNameString = NiGetViewerString_12("Modifier Name", pModifierName);
     count = arr->m_iArrayLength;
     if (count >= arr->m_iCap)
     {
         arg = pNameString;
-        arr->FUN_0096ad30(count + arr->m_iGrowBy);
+        arr->NiTArray_SetSize(count + arr->m_iGrowBy);
     }
     else
     {
         arg = pNameString;
     }
-    arr->FUN_0096ae90(count, arg);
+    arr->NiTArray_SetAt_4(count, arg);
 }
 
 struct BaseFake
@@ -374,12 +374,12 @@ struct BaseFake
 };
 struct FUN_00a57780_shell : BaseFake
 {
-    bool FUN_00a57780(NiStream&);
+    bool Interface_ClearTimer(NiStream&);
 };
 // @fnv 0x00a57780
 // pdb: Interface::ClearTimer | Interface.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apPointer
-bool FUN_00a57780_shell::FUN_00a57780(NiStream& stream)
+bool FUN_00a57780_shell::Interface_ClearTimer(NiStream& stream)
 {
     return RegisterInterpolatorStreamables(stream);
 }

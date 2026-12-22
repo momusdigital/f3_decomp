@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00981e50
-// Proposed name (inferred, medium confidence): hkpMultiThreadedSimulation::stepBeginSt
+// name: inferred, medium confidence: hkpMultiThreadedSimulation::stepBeginSt
 namespace f3m_00981e50 {
 extern unsigned long DAT_0126835c;
 namespace f3m_00981e50 {
@@ -321,10 +321,10 @@ struct hkpMultiThreadedSimulation
     hkJobQueueFlags* m_jobQueueFlags;
 
     void FUN_0097f4f0();                        // processActions
-    void FUN_00981e50(float physicsDeltaTime);  // stepBeginSt
+    void hkpMultiThreadedSimulation_stepBeginSt(float physicsDeltaTime);  // stepBeginSt
 };
 
-void FUN_00927c80(hkpWorld* world);   // cleanupDirtyIslands
+void hkpWorldOperationUtil_cleanupDirtyIslands(hkpWorld* world);   // cleanupDirtyIslands
 void FUN_00a0b770();
 
 extern hkpWeldingSinCosTableEntry DAT_0116bf50[];
@@ -334,7 +334,7 @@ extern const char DAT_00e7d300[];   // "TtSimulate"
 using namespace f3m_00981e50;
 
 // hkpMultiThreadedSimulation::stepBeginSt
-void hkpMultiThreadedSimulation::FUN_00981e50(float physicsDeltaTime)
+void hkpMultiThreadedSimulation::hkpMultiThreadedSimulation_stepBeginSt(float physicsDeltaTime)
 {
     hkMonitorStream::timerCommand(DAT_00e7d300);
 
@@ -347,7 +347,7 @@ void hkpMultiThreadedSimulation::FUN_00981e50(float physicsDeltaTime)
     m_world->m_collisionInput->m_stepInfo = physicsStepInfo;
 
     m_world->m_maintenanceMgr->performMaintenanceVf14(m_world, physicsStepInfo);
-    FUN_00927c80(m_world);
+    hkpWorldOperationUtil_cleanupDirtyIslands(m_world);
     m_world->hkpWorld_checkDeterminism();
     FUN_00a0b770();
 
@@ -853,7 +853,7 @@ struct hkJobQueue
 
     void FUN_00a214a0(int a);
     void FUN_00a21410(hkJobQueueFlags* flags);
-    void FUN_00a213f0(int a);
+    void hkJobQueue_unlockQueue(int a);
 };
 
 class hkpMultiThreadedSimulation
@@ -910,18 +910,18 @@ public:
     virtual void vf14();
     virtual void vf18();
 
-    void FUN_0098c830(const hkpProcessCollisionOutput& output, const hkpAgentNnEntry& entry);   // addToiEvent
+    void hkpContinuousSimulation_addToiEvent(const hkpProcessCollisionOutput& output, const hkpAgentNnEntry& entry);   // addToiEvent
     void hkpMultiThreadedSimulation_finishMtStep();   // stepEndSt
 };
 
 hkBool FUN_00981ac0(const hkpSimulationIsland* a, const hkpSimulationIsland* b);   // island ordering
 void FUN_00990430(hkpSimulationIsland** pArr, int d, int h, hkBool (*cmpLess)(const hkpSimulationIsland*, const hkpSimulationIsland*));   // hkAlgorithm::quickSortRecursive
-void FUN_00984d00(hkArray<hkpBroadPhaseHandlePair>* added, hkArray<hkpBroadPhaseHandlePair>* removed);   // removeDuplicatesFromLists
+void hkpTypedBroadPhaseDispatcher_removeDuplicates(hkArray<hkpBroadPhaseHandlePair>* added, hkArray<hkpBroadPhaseHandlePair>* removed);   // removeDuplicatesFromLists
 void sortPairList(hkArray<hkpBroadPhaseHandlePair>* pairs);   // sortPairList
 hkpSimulationIsland* hkpWorldOperationUtil_internalMergeTwoIslands(hkpWorld* world, hkpSimulationIsland* a, hkpSimulationIsland* b);   // internalMergeTwoIslands
 hkpAgentNnEntry* hkpWorldAgentUtil_addAgent(hkpCollidable* a, hkpCollidable* b, hkpProcessCollisionInput* input);   // addAgent
-void FUN_00999610(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& output, hkpContactMgr* mgr);   // hkAgentNnMachine_ProcessAgent
-hkpAgentNnEntry* FUN_00998710(const hkpCollidable* a, const hkpCollidable* b);   // hkAgentNnMachine_FindAgent
+void hkAgentNnMachine_ProcessAgent(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& output, hkpContactMgr* mgr);   // hkAgentNnMachine_ProcessAgent
+hkpAgentNnEntry* hkAgentNnMachine_FindAgent(const hkpCollidable* a, const hkpCollidable* b);   // hkAgentNnMachine_FindAgent
 void FUN_009447d0(hkpAgentNnEntry* entry);   // removeAgent
 void hkpWorldCallbackUtil_firePostCollideCallback(hkpWorld* world, const hkStepInfo& stepInfo);   // firePostCollideCallback
 
@@ -968,7 +968,7 @@ void hkpMultiThreadedSimulation::hkpMultiThreadedSimulation_finishMtStep()
     if (m_removedCrossIslandPairs.getSize() + m_addedCrossIslandPairs.getSize())
     {
         hkMonitorStream::timerBeginList(DAT_00e7d4ac, DAT_00e7d49c);
-        FUN_00984d00(&m_addedCrossIslandPairs, &m_removedCrossIslandPairs);
+        hkpTypedBroadPhaseDispatcher_removeDuplicates(&m_addedCrossIslandPairs, &m_removedCrossIslandPairs);
 
         hkMonitorStream::timerCommand(DAT_00e7d490);
         sortPairList(&m_addedCrossIslandPairs);
@@ -1012,7 +1012,7 @@ void hkpMultiThreadedSimulation::hkpMultiThreadedSimulation_finishMtStep()
                 input->m_createPredictiveAgents = input->m_collisionQualityInfo->m_useContinuousPhysics;
                 processOutput.reset();
 
-                FUN_00999610(entry, *input, processOutput, entry->m_contactMgr);
+                hkAgentNnMachine_ProcessAgent(entry, *input, processOutput, entry->m_contactMgr);
                 if (processOutput.hasContacts())
                 {
                     entry->m_contactMgr->processContact(*entryCollA, *entryCollB, *input, processOutput);
@@ -1020,7 +1020,7 @@ void hkpMultiThreadedSimulation::hkpMultiThreadedSimulation_finishMtStep()
                 if (processOutput.m_toi.m_time != (double)3.40282e38f)
                 {
                     m_toiQueueCriticalSection.FUN_00908a00();
-                    FUN_0098c830(processOutput, *entry);
+                    hkpContinuousSimulation_addToiEvent(processOutput, *entry);
                     m_toiQueueCriticalSection.leave();
                 }
             }
@@ -1032,7 +1032,7 @@ void hkpMultiThreadedSimulation::hkpMultiThreadedSimulation_finishMtStep()
         {
             hkpCollidable* collA = static_cast<hkpCollidable*>(m_removedCrossIslandPairs[i].m_a->getOwner());
             hkpCollidable* collB = static_cast<hkpCollidable*>(m_removedCrossIslandPairs[i].m_b->getOwner());
-            hkpAgentNnEntry* entry = FUN_00998710(collA, collB);
+            hkpAgentNnEntry* entry = hkAgentNnMachine_FindAgent(collA, collB);
             if (entry)
             {
                 FUN_009447d0(entry);
@@ -1064,7 +1064,7 @@ void hkpMultiThreadedSimulation::hkpMultiThreadedSimulation_finishMtStep()
         m_jobQueue.FUN_00a214a0(0);
         m_jobQueueFlags->m_flag10 = false;
         m_jobQueue.FUN_00a21410(m_jobQueueFlags);
-        m_jobQueue.FUN_00a213f0(0);
+        m_jobQueue.hkJobQueue_unlockQueue(0);
     }
 }
 

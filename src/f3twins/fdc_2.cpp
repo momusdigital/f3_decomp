@@ -36,7 +36,7 @@ void* __cdecl FUN_008a77e0();
 extern void* DAT_01070970;
 void* __cdecl FUN_008a7ad0();
 extern void* DAT_010709ec;
-void* __cdecl FUN_008a1330();
+void* __cdecl NiFloatKey_RegisterLoader();
 extern void* DAT_010709d4;
 extern void* DAT_010709e8;
 void* __cdecl FUN_008a1850();
@@ -45,7 +45,7 @@ void* __cdecl FUN_008a1fa0();
 extern void* DAT_010709e4;
 void* __cdecl FUN_008a2b20();
 extern void* DAT_010709d8;
-void* __cdecl FUN_008a3160();
+void* __cdecl NiRotKey_RegisterLoader();
 extern void* DAT_010709c0;
 extern void* DAT_010709a4;
 extern void* DAT_010709c4;
@@ -607,7 +607,7 @@ void FUN_00c95f80()
 
 void FUN_00c95ff0()
 {
-    DAT_010709ec = FUN_008a1330();
+    DAT_010709ec = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c96000()
@@ -632,7 +632,7 @@ void FUN_00c96030()
 
 void FUN_00c96040()
 {
-    DAT_010709d8 = FUN_008a3160();
+    DAT_010709d8 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c96050()
@@ -712,7 +712,7 @@ void FUN_00c96130()
 
 void FUN_00c963b0()
 {
-    DAT_01070a98 = FUN_008a1330();
+    DAT_01070a98 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c963c0()
@@ -732,7 +732,7 @@ void FUN_00c963e0()
 
 void FUN_00c963f0()
 {
-    DAT_01070a80 = FUN_008a3160();
+    DAT_01070a80 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c96400()
@@ -817,7 +817,7 @@ void FUN_00c964f0()
 
 void FUN_00c965c0()
 {
-    DAT_01070b14 = FUN_008a1330();
+    DAT_01070b14 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c965d0()
@@ -837,7 +837,7 @@ void FUN_00c965f0()
 
 void FUN_00c96600()
 {
-    DAT_01070afc = FUN_008a3160();
+    DAT_01070afc = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c96610()
@@ -922,7 +922,7 @@ void FUN_00c96700()
 
 void FUN_00c968c0()
 {
-    DAT_01070bb0 = FUN_008a1330();
+    DAT_01070bb0 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c968d0()
@@ -942,7 +942,7 @@ void FUN_00c968f0()
 
 void FUN_00c96900()
 {
-    DAT_01070b8c = FUN_008a3160();
+    DAT_01070b8c = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c96910()
@@ -1027,7 +1027,7 @@ void FUN_00c96a00()
 
 void FUN_00c96a40()
 {
-    DAT_01070bd0 = FUN_008a1330();
+    DAT_01070bd0 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c96a50()
@@ -1037,7 +1037,7 @@ void FUN_00c96a50()
 
 void FUN_00c96b00()
 {
-    DAT_01070be4 = FUN_008a1330();
+    DAT_01070be4 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c96b10()
@@ -1047,7 +1047,7 @@ void FUN_00c96b10()
 
 void FUN_00c96b70()
 {
-    DAT_01071388 = FUN_008a1330();
+    DAT_01071388 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c96b80()
@@ -1072,7 +1072,7 @@ void FUN_00c96c00()
 
 void FUN_00c96c10()
 {
-    DAT_01071370 = FUN_008a3160();
+    DAT_01071370 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c96c20()
@@ -1152,7 +1152,7 @@ void FUN_00c96d00()
 
 void FUN_00c96d90()
 {
-    DAT_010714e8 = FUN_008a1330();
+    DAT_010714e8 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c96da0()
@@ -1172,7 +1172,7 @@ void FUN_00c96dc0()
 
 void FUN_00c96dd0()
 {
-    DAT_010714b4 = FUN_008a3160();
+    DAT_010714b4 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c96de0()
@@ -1257,7 +1257,7 @@ void FUN_00c96ed0()
 
 void FUN_00c971e0()
 {
-    DAT_010715ac = FUN_008a1330();
+    DAT_010715ac = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c971f0()
@@ -1277,7 +1277,7 @@ void FUN_00c97210()
 
 void FUN_00c97220()
 {
-    DAT_01071598 = FUN_008a3160();
+    DAT_01071598 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c97230()
@@ -1362,7 +1362,7 @@ void FUN_00c97320()
 
 void FUN_00c975c0()
 {
-    DAT_01071734 = FUN_008a1330();
+    DAT_01071734 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c975d0()
@@ -1382,7 +1382,7 @@ void FUN_00c975f0()
 
 void FUN_00c97600()
 {
-    DAT_010716ec = FUN_008a3160();
+    DAT_010716ec = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c97610()
@@ -1467,7 +1467,7 @@ void FUN_00c97700()
 
 void FUN_00c978f0()
 {
-    DAT_01071828 = FUN_008a1330();
+    DAT_01071828 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c97900()
@@ -1487,7 +1487,7 @@ void FUN_00c97920()
 
 void FUN_00c97930()
 {
-    DAT_01071804 = FUN_008a3160();
+    DAT_01071804 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c97940()
@@ -1572,7 +1572,7 @@ void FUN_00c97a30()
 
 void FUN_00c97c50()
 {
-    DAT_010718b8 = FUN_008a1330();
+    DAT_010718b8 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c97c60()
@@ -1592,7 +1592,7 @@ void FUN_00c97c80()
 
 void FUN_00c97c90()
 {
-    DAT_010718a0 = FUN_008a3160();
+    DAT_010718a0 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c97ca0()
@@ -1677,7 +1677,7 @@ void FUN_00c97d90()
 
 void FUN_00c97e20()
 {
-    DAT_010718d8 = FUN_008a1330();
+    DAT_010718d8 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c97e30()
@@ -1687,7 +1687,7 @@ void FUN_00c97e30()
 
 void FUN_00c97e90()
 {
-    DAT_010718ec = FUN_008a1330();
+    DAT_010718ec = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c97ea0()
@@ -1697,7 +1697,7 @@ void FUN_00c97ea0()
 
 void FUN_00c980a0()
 {
-    DAT_01071a00 = FUN_008a1330();
+    DAT_01071a00 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c980b0()
@@ -1717,7 +1717,7 @@ void FUN_00c980d0()
 
 void FUN_00c980e0()
 {
-    DAT_010719e8 = FUN_008a3160();
+    DAT_010719e8 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c980f0()
@@ -1802,7 +1802,7 @@ void FUN_00c981e0()
 
 void FUN_00c98650()
 {
-    DAT_01071abc = FUN_008a1330();
+    DAT_01071abc = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c98660()
@@ -1822,7 +1822,7 @@ void FUN_00c98680()
 
 void FUN_00c98690()
 {
-    DAT_01071aa4 = FUN_008a3160();
+    DAT_01071aa4 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c986a0()
@@ -1907,7 +1907,7 @@ void FUN_00c98790()
 
 void FUN_00c98800()
 {
-    DAT_01071b5c = FUN_008a1330();
+    DAT_01071b5c = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c98810()
@@ -1927,7 +1927,7 @@ void FUN_00c98830()
 
 void FUN_00c98840()
 {
-    DAT_01071b48 = FUN_008a3160();
+    DAT_01071b48 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c98850()
@@ -2012,7 +2012,7 @@ void FUN_00c98940()
 
 void FUN_00c98a00()
 {
-    DAT_01071c18 = FUN_008a1330();
+    DAT_01071c18 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c98a10()
@@ -2032,7 +2032,7 @@ void FUN_00c98a30()
 
 void FUN_00c98a40()
 {
-    DAT_01071be0 = FUN_008a3160();
+    DAT_01071be0 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c98a50()
@@ -2117,7 +2117,7 @@ void FUN_00c98b40()
 
 void FUN_00c98c40()
 {
-    DAT_01071ca0 = FUN_008a1330();
+    DAT_01071ca0 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c98c50()
@@ -2137,7 +2137,7 @@ void FUN_00c98c70()
 
 void FUN_00c98c80()
 {
-    DAT_01071c88 = FUN_008a3160();
+    DAT_01071c88 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c98c90()
@@ -2222,7 +2222,7 @@ void FUN_00c98d80()
 
 void FUN_00c98df0()
 {
-    DAT_01071d08 = FUN_008a1330();
+    DAT_01071d08 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c98e00()
@@ -2242,7 +2242,7 @@ void FUN_00c98e20()
 
 void FUN_00c98e30()
 {
-    DAT_01071cf0 = FUN_008a3160();
+    DAT_01071cf0 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c98e40()
@@ -2327,7 +2327,7 @@ void FUN_00c98f30()
 
 void FUN_00c98fa0()
 {
-    DAT_01071d7c = FUN_008a1330();
+    DAT_01071d7c = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c98fb0()
@@ -2347,7 +2347,7 @@ void FUN_00c98fd0()
 
 void FUN_00c98fe0()
 {
-    DAT_01071d64 = FUN_008a3160();
+    DAT_01071d64 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c98ff0()
@@ -2432,7 +2432,7 @@ void FUN_00c990e0()
 
 void FUN_00c993b0()
 {
-    DAT_01071e30 = FUN_008a1330();
+    DAT_01071e30 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c993c0()
@@ -2452,7 +2452,7 @@ void FUN_00c993e0()
 
 void FUN_00c993f0()
 {
-    DAT_01071e18 = FUN_008a3160();
+    DAT_01071e18 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c99400()
@@ -2537,7 +2537,7 @@ void FUN_00c994f0()
 
 void FUN_00c997a0()
 {
-    DAT_01071e94 = FUN_008a1330();
+    DAT_01071e94 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c997b0()
@@ -2557,7 +2557,7 @@ void FUN_00c997d0()
 
 void FUN_00c997e0()
 {
-    DAT_01071e7c = FUN_008a3160();
+    DAT_01071e7c = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c997f0()
@@ -2642,7 +2642,7 @@ void FUN_00c998e0()
 
 void FUN_00c999a0()
 {
-    DAT_01071f04 = FUN_008a1330();
+    DAT_01071f04 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c999b0()
@@ -2662,7 +2662,7 @@ void FUN_00c999d0()
 
 void FUN_00c999e0()
 {
-    DAT_01071eec = FUN_008a3160();
+    DAT_01071eec = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c999f0()
@@ -2747,7 +2747,7 @@ void FUN_00c99ae0()
 
 void FUN_00c99b50()
 {
-    DAT_01071f68 = FUN_008a1330();
+    DAT_01071f68 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c99b60()
@@ -2767,7 +2767,7 @@ void FUN_00c99b80()
 
 void FUN_00c99b90()
 {
-    DAT_01071f50 = FUN_008a3160();
+    DAT_01071f50 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c99ba0()
@@ -2852,7 +2852,7 @@ void FUN_00c99c90()
 
 void FUN_00c99d00()
 {
-    DAT_01071fcc = FUN_008a1330();
+    DAT_01071fcc = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c99d10()
@@ -2872,7 +2872,7 @@ void FUN_00c99d30()
 
 void FUN_00c99d40()
 {
-    DAT_01071fb4 = FUN_008a3160();
+    DAT_01071fb4 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c99d50()
@@ -2957,7 +2957,7 @@ void FUN_00c99e40()
 
 void FUN_00c99f50()
 {
-    DAT_01072048 = FUN_008a1330();
+    DAT_01072048 = NiFloatKey_RegisterLoader();
 }
 
 void FUN_00c99f60()
@@ -2977,7 +2977,7 @@ void FUN_00c99f80()
 
 void FUN_00c99f90()
 {
-    DAT_01072030 = FUN_008a3160();
+    DAT_01072030 = NiRotKey_RegisterLoader();
 }
 
 void FUN_00c99fa0()

@@ -6,7 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00900260
-// Proposed name (inferred, low confidence): bhkRigidBody::GetAabb
+// name: inferred, medium confidence (two separate readings agree): bhkRigidBody::GetAabb
 namespace f3m_00900260 {
 namespace f3m_00900260 {
 struct Matrix;
@@ -98,9 +98,9 @@ struct Object {
         ShapePtr* r = h ? &h->shape : 0;
         return r ? r->Get() : 0;
     }
-    void FUN_00900260(Bounds* out);
+    void bhkRigidBody_GetAabb(Bounds* out);
 };
-void Object::FUN_00900260(Bounds* out)
+void Object::bhkRigidBody_GetAabb(Bounds* out)
 {
     Matrix m;
     vec(&m);
@@ -118,17 +118,18 @@ void Object::FUN_00900260(Bounds* out)
 }   // namespace f3m_00900260
 
 // @f3 0x0090a3a0
+// name: inferred, medium confidence (two separate readings agree): hkDebugDisplay::displayFrame
 namespace f3m_0090a3a0 {
 namespace gizmo90a3a0 {
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
-    void FUN_008d2b00(void* matrix, const Vec4* source);
+    void hkVector4_setTransformedPos_3(void* matrix, const Vec4* source);
 };
 struct AxisRenderer {
-    void FUN_009095d0(const Vec4* start, const Vec4* delta, unsigned int color, int mode);
-    void FUN_0090a3a0(void* matrix, float scale, int mode);
+    void hkDebugDisplay_displayArrow(const Vec4* start, const Vec4* delta, unsigned int color, int mode);
+    void hkDebugDisplay_displayFrame(void* matrix, float scale, int mode);
 };
-void AxisRenderer::FUN_0090a3a0(void* matrix, float scale, int mode)
+void AxisRenderer::hkDebugDisplay_displayFrame(void* matrix, float scale, int mode)
 {
     Vec4 input;
     Vec4 origin;
@@ -142,25 +143,25 @@ void AxisRenderer::FUN_0090a3a0(void* matrix, float scale, int mode)
     input.z = 0.0f;
     input.y = 0.0f;
     input.x = 0.0f;
-    origin.FUN_008d2b00(matrix, &input);
+    origin.hkVector4_setTransformedPos_3(matrix, &input);
 
     input.x = scale;
     input.y = 0.0f;
     input.z = 0.0f;
     input.w = 0.0f;
-    xAxis.FUN_008d2b00(matrix, &input);
+    xAxis.hkVector4_setTransformedPos_3(matrix, &input);
 
     input.x = 0.0f;
     input.y = scale;
     input.z = 0.0f;
     input.w = 0.0f;
-    yAxis.FUN_008d2b00(matrix, &input);
+    yAxis.hkVector4_setTransformedPos_3(matrix, &input);
 
     input.x = 0.0f;
     input.y = 0.0f;
     input.z = scale;
     input.w = 0.0f;
-    zAxis.FUN_008d2b00(matrix, &input);
+    zAxis.hkVector4_setTransformedPos_3(matrix, &input);
 
     xDelta.x = xAxis.x - origin.x;
     xDelta.y = xAxis.y - origin.y;
@@ -175,9 +176,9 @@ void AxisRenderer::FUN_0090a3a0(void* matrix, float scale, int mode)
     zDelta.z = zAxis.z - origin.z;
     zDelta.w = zAxis.w - origin.w;
 
-    FUN_009095d0(&origin, &xDelta, 0xffff0000u, mode);
-    FUN_009095d0(&origin, &yDelta, 0xff008000u, mode);
-    FUN_009095d0(&origin, &zDelta, 0xff0000ffu, mode);
+    hkDebugDisplay_displayArrow(&origin, &xDelta, 0xffff0000u, mode);
+    hkDebugDisplay_displayArrow(&origin, &yDelta, 0xff008000u, mode);
+    hkDebugDisplay_displayArrow(&origin, &zDelta, 0xff0000ffu, mode);
 }
 }
 }   // namespace f3m_0090a3a0
@@ -259,20 +260,20 @@ struct ObjectCtor {
     WordCtor unk6c;
 
     ObjectCtor* FUN_00983540(WorldCtor*);
-    ObjectCtor* FUN_00984b50();
-    ObjectCtor* FUN_009905d0(WorldCtor*);
-    ObjectCtor* FUN_009874c0(WorldCtor*);
-    ObjectCtor* FUN_00985fe0(void*,ObjectCtor*);
+    ObjectCtor* hkpTypedBroadPhaseDispatcher_Constructor();
+    ObjectCtor* hkpEntityEntityBroadPhaseListener_Constructor(WorldCtor*);
+    ObjectCtor* hkpSimpleConstraintContactMgr_Factory_Constructor(WorldCtor*);
+    ObjectCtor* hkpCollisionDispatcher_Constructor(void*,ObjectCtor*);
     ObjectCtor* FUN_00943410();
     ObjectCtor* FUN_00982160(WorldCtor*);
-    ObjectCtor* FUN_0098d900(WorldCtor*);
-    ObjectCtor* FUN_0097f1c0(WorldCtor*);
+    ObjectCtor* hkpContinuousSimulation_Constructor(WorldCtor*);
+    ObjectCtor* hkpSimulation_Constructor(WorldCtor*);
     ObjectCtor* FUN_0098b4c0(WorldCtor*);
     ObjectCtor* FUN_0090cff0(void*);
     ObjectCtor* FUN_0098bd20(WorldCtor*,int);
-    ObjectCtor* FUN_0098b900();
+    ObjectCtor* hkpDefaultWorldMaintenanceMgr_Constructor();
     void FUN_009316f0();
-    void FUN_00985630(void*);
+    void hkpCollisionDispatcher_initCollisionQualityInfo(void*);
     inline void addReference() { if(size) ++references; }
     inline void removeReference() {
         if(size) { --references; if(references==0) vtable->vf00(this,1); }
@@ -321,7 +322,7 @@ struct ThreadMemory {
     int unk08c;
     ObjectCtor* pool90;
     int unk094;
-    void* FUN_008f6800(int,int);
+    void* hkThreadMemory_onRowEmpty(int,int);
     void* FUN_008f6d30(int,int);
 };
 
@@ -331,7 +332,7 @@ template<int N,int C> inline void* poolAlloc() {
     Block** head=(Block**)((char*)m+0x38+8*N);
     Block* p=*head;
     void* result;
-    if(p) { --*(int*)(head+1); *head=p->next; result=p; } else result=m->FUN_008f6800(N,C);
+    if(p) { --*(int*)(head+1); *head=p->next; result=p; } else result=m->hkThreadMemory_onRowEmpty(N,C);
     return result;
 }
 struct FreeElemCtor { FreeElemCtor* next; };
@@ -344,11 +345,11 @@ template<class T,int C> inline T* allocObject(int size) {
 }
 inline void release(ObjectCtor* p) { p->removeReference(); }
 struct RawArrayCtor;
-extern void __cdecl FUN_00901f10(RawArrayCtor*,int);
+extern void __cdecl hkArrayUtil__reserveMore(RawArrayCtor*,int);
 struct RawArrayCtor {
     ObjectCtor** data; int count; unsigned capacity;
     inline void push(ObjectCtor* value) {
-        if(count==(capacity&0x3fffffffu)) FUN_00901f10(this,4);
+        if(count==(capacity&0x3fffffffu)) hkArrayUtil__reserveMore(this,4);
         data[count]=value;
         ++count;
     }
@@ -582,15 +583,15 @@ struct WorldCtor {
     unsigned char unk301;
     short unk302;
     WorldCtor* FUN_00904ea0(WorldInfoCtor*,int);
-    void FUN_009027a0(ObjectCtor*,int);
+    void hkpWorld_addEntity(ObjectCtor*,int);
 };
 
 struct StreamCtor {
     int unk00,unk04,unk08;
     StreamCtor* FUN_00923070(char*,int);
-    StreamCtor* FUN_00943710(const char*);
-    StreamCtor* FUN_009437d0(int);
-    StreamCtor* FUN_00943820(int);
+    StreamCtor* hkOstream_OperatorShiftLeft_3(const char*);
+    StreamCtor* hkOstream_OperatorShiftLeft_4(int);
+    StreamCtor* hkOstream_OperatorShiftLeft_5(int);
     void FUN_00943a60();
 };
 struct ErrorCtor {
@@ -599,7 +600,7 @@ struct ErrorCtor {
 };
 extern ErrorCtor* DAT_010f3364;
 extern unsigned char DAT_010f3230;
-extern void FUN_00990690(float,float);
+extern void hkpWeldingUtility_initWeldingTable(float,float);
 extern void* FUN_00990580();
 extern void __cdecl hkWorld_setupContactMgrFactories(WorldCtor*,ObjectCtor*);
 extern ObjectCtor* (__cdecl* DAT_01060de0)(Vec4*,Vec4*,int);
@@ -769,16 +770,16 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
         char buffer[0x200];
         StreamCtor stream;
         stream.FUN_00923070((char*)buffer,sizeof(buffer));
-        stream.FUN_00943710(DAT_00e34e6c)
-              ->FUN_009437d0(0xc544)
-              ->FUN_00943710(DAT_00e34e90)
-              ->FUN_00943820(version)
-              ->FUN_00943710(DAT_00e34eb0);
+        stream.hkOstream_OperatorShiftLeft_3(DAT_00e34e6c)
+              ->hkOstream_OperatorShiftLeft_4(0xc544)
+              ->hkOstream_OperatorShiftLeft_3(DAT_00e34e90)
+              ->hkOstream_OperatorShiftLeft_5(version)
+              ->hkOstream_OperatorShiftLeft_3(DAT_00e34eb0);
         DAT_010f3364->report(3,0x53c94b42,(char*)buffer,DAT_00e34e54,0xa50);
         stream.FUN_00943a60();
     }
     gravity=info->gravity;
-    FUN_00990690(info->snap,info->snapOther);
+    hkpWeldingUtility_initWeldingTable(info->snap,info->snapOther);
     snapConvex=info->snap;
     snapConcave=info->snap;
     weld=info->weld;
@@ -830,7 +831,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
     if(!wantIslands && deactivate) deactivate=wantIslands;
     singleActions=info->singleActions;
     object=(ObjectCtor*)poolAlloc<11,0x27>();
-    broadphaseDispatcher=object ? object->FUN_00984b50() : 0;
+    broadphaseDispatcher=object ? object->hkpTypedBroadPhaseDispatcher_Constructor() : 0;
     object=allocObject<ObjectCtor,4>(0xc);
     object->references=1;
     object->unk08.raw=&DAT_00e34ac8;
@@ -840,7 +841,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
     object->unk08.raw=&DAT_00e34ad8;
     phantomListener=object;
     object=allocObject<ObjectCtor,4>(0x10);
-    entityListener=object->FUN_009905d0(this);
+    entityListener=object->hkpEntityEntityBroadPhaseListener_Constructor(this);
     object=allocObject<ObjectCtor,4>(0xc);
     object->references=1;
     object->unk08.raw=&DAT_00e34ac8;
@@ -858,8 +859,8 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
     broadphaseDispatcher->unk4c.raw=borderListener ? &borderListener->unk08 : 0;
     broadphaseDispatcher->unk68.raw=borderListener ? &borderListener->unk08 : 0;
     broadphaseDispatcher->unk6c.raw=borderListener ? &borderListener->unk08 : 0;
-    ObjectCtor* agent=allocObject<ObjectCtor,0x22>(0xc)->FUN_009874c0(this);
-    dispatcher=allocObject<ObjectCtor,0x27>(0x1e50)->FUN_00985fe0((void*)&FUN_00990580,agent);
+    ObjectCtor* agent=allocObject<ObjectCtor,0x22>(0xc)->hkpSimpleConstraintContactMgr_Factory_Constructor(this);
+    dispatcher=allocObject<ObjectCtor,0x27>(0x1e50)->hkpCollisionDispatcher_Constructor((void*)&FUN_00990580,agent);
     release(agent);
     if(!info->filter) {
         object=allocObject<ObjectCtor,0x27>(0x30);
@@ -897,7 +898,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
     if(p) { --inputList->count; inputList->head=p->next; in=(CollisionInputCtor*)p; reg=(CollisionInputCtor*)p;
         // Fake match: redundant branch (assigns the value reg already has). It keeps the thread-memory pointer
         // alive past the two copies, so 'reg' stays in the popped block's register and is not moved.
-        if(inputMemory==0) reg=(CollisionInputCtor*)p; } else { in=(CollisionInputCtor*)inputMemory->FUN_008f6800(7,0x1f); reg=in; }
+        if(inputMemory==0) reg=(CollisionInputCtor*)p; } else { in=(CollisionInputCtor*)inputMemory->hkThreadMemory_onRowEmpty(7,0x1f); reg=in; }
     }
     input=reg;
     reg->dispatcher=dispatcher;
@@ -938,8 +939,8 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
         simulation=allocObject<ObjectCtor,0x15>(0x400)->FUN_00982160(this);
         minIsland=info->minIsland;
         break;
-    case 2: simulation=allocObject<ObjectCtor,0x15>(0x50)->FUN_0098d900(this); break;
-    case 1: simulation=allocObject<ObjectCtor,0x15>(0x2c)->FUN_0097f1c0(this); break;
+    case 2: simulation=allocObject<ObjectCtor,0x15>(0x50)->hkpContinuousSimulation_Constructor(this); break;
+    case 1: simulation=allocObject<ObjectCtor,0x15>(0x2c)->hkpSimulation_Constructor(this); break;
     }
     dirtyLock=newLock(4000);
     extraLock=newLock(4000);
@@ -957,7 +958,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
     config.contacts=info->generation>=1;
     config.one=1;config.three=2;config.four=3;config.five=4;
     config.weld=info->weld;
-    dispatcher->FUN_00985630(&config);
+    dispatcher->hkpCollisionDispatcher_initCollisionQualityInfo(&config);
     }
     input->agents=(char*)dispatcher+0x1c60;
     fixedIsland=allocObject<ObjectCtor,0x32>(0x6c)->FUN_0098b4c0(this);
@@ -974,7 +975,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
     body.unk90=0.0f;
     body.motionType=7;
     fixedBody=allocObject<ObjectCtor,0x2d>(0x200)->FUN_0090cff0(&body);
-    FUN_009027a0(fixedBody,1);
+    hkpWorld_addEntity(fixedBody,1);
     fixedBody->FUN_009316f0();
     setRange(time,0.0f,0.01666666753590107);
     input->time=&time;
@@ -983,7 +984,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
         int behavior=info->borderBehavior;
         broadphaseBorder=pendingBorder->FUN_0098bd20(this,behavior);
     } else broadphaseBorder=0;
-    kdTree=allocObject<ObjectCtor,0x15>(0x10)->FUN_0098b900();
+    kdTree=allocObject<ObjectCtor,0x15>(0x10)->hkpDefaultWorldMaintenanceMgr_Constructor();
     kdTree->vtable->vf0c(kdTree,this);
     if(info->simulationType!=3) threadCheck.hkMultiThreadCheck_disableChecks();
     jobs=(ObjectCtor*)new JobsCtor();
@@ -992,7 +993,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
 }
 
 // @f3 0x00916540
-// Proposed name (inferred, medium confidence): hkpBoxShape::getCollisionSpheres
+// name: inferred, medium confidence: hkpBoxShape::getCollisionSpheres
 namespace f3m_00916540 {
 namespace box916540 {
 // x87 (FPU build) four-float vector, 16-byte aligned.
@@ -1014,11 +1015,11 @@ struct BoxShape {
     int type;
     float radius;
     Vector4 halfExtents;
-    const Sphere* FUN_00916540(Sphere* sphereBuffer) const;
+    const Sphere* hkpBoxShape_getCollisionSpheres(Sphere* sphereBuffer) const;
 };
 // Writes the eight corner spheres of the box: every sign combination of the half extents, each with the
 // shape's convex radius in w.
-const Sphere* BoxShape::FUN_00916540(Sphere* sphereBuffer) const
+const Sphere* BoxShape::hkpBoxShape_getCollisionSpheres(Sphere* sphereBuffer) const
 {
     Vector4 extents = halfExtents;
     extents.w = radius;

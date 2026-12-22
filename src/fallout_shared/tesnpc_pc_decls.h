@@ -512,7 +512,7 @@ extern PlayerCharacter* g_thePlayer;
 bool FUN_00754d90(Actor*);
 void OpenDialogueMenu(int, TESObjectREFR*, TESTopic*, void*, int, bool);
 bool ShowMessage(const char*, int, const char*, const char*, float, bool);
-int FUN_00702640();
+int Actor_AddGunWobble();
 extern "C" int sprintf(char*, const char*, ...);
 class ContainerItemExtra
 {
@@ -637,7 +637,7 @@ class TESAIForm : public BaseFormComponent
     void FUN_0047f500(unsigned int);
     void SetServiceFlags(unsigned int, bool);
     void FUN_0047ef50(int, bool);
-    void FUN_0047ee00(int, bool);
+    void InventoryChanges_GetInventoryWeight(int, bool);
     void FUN_0047eed0(int, bool);
     void FUN_0047ef00(int, bool);
 };
@@ -1201,7 +1201,7 @@ class ExtraDismemberedLimbs
     BSSimpleArray<DismembermentPart*, 1024> parts;
     DismembermentPart* GetInfoAt(unsigned int);
 };
-bool FUN_004abfa0();
+bool TESEffectShader_AnimateValue();
 extern BSSimpleList<TESNPC*> DAT_011cb764;
 TESCombatStyle* FUN_00505000();
 class SceneObjectLookup

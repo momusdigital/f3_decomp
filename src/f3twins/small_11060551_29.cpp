@@ -28,21 +28,21 @@ struct C_007527c0 { void FUN_006f8d60(); };
 
 // pdb: MiddleHighProcess::DidPathingFail | MiddleHighProcess.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apActor
-void __stdcall FUN_007527c0(C_007527c0* p)
+void __stdcall MiddleHighProcess_DidPathingFail(C_007527c0* p)
 {
     p->FUN_006f8d60();
 }
 
 // ---- family f185
 
-void __stdcall FUN_007f3a50(void*);
+void __stdcall FreeMediaType(void*);
 extern "C" __declspec(dllimport) void __stdcall IMP_00d9b42c(void*);
 
 // Proposed name (inferred, low confidence): DeleteMediaType
 void __stdcall FUN_007f3ae0(void* p)
 {
     if (p) {
-        FUN_007f3a50(p);
+        FreeMediaType(p);
         IMP_00d9b42c(p);
     }
 }

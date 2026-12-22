@@ -35,11 +35,11 @@ void FUN_00d452a0::Method(float afValue, float agValue, void* arg)
         p2->v10(afValue, agValue, arg);
 }
 
-void __cdecl FUN_00d45f30();
-void __cdecl FUN_00d46010();
-void __cdecl FUN_00d46050();
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_8();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_12();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_12();
 void __cdecl FUN_00d45dd0();
-void __cdecl FUN_00d45af0();
+void __cdecl hkpBvAgent_staticGetClosestPoints();
 void __cdecl hkpBvAgent_staticLinearCast();
 
 struct TargetVtbl
@@ -132,11 +132,11 @@ struct FUN_00d45310_owner
     int unk08;
     int unk0c;
     FUN_00d45310_target* unk10;
-    void FUN_00d45310(int value);
+    void hkpBvAgent_commitPotential(int value);
 };
 // @fnv 0x00d45310
-// Proposed name (inferred, medium confidence): hkpBvAgent::commitPotential
-void FUN_00d45310_owner::FUN_00d45310(int value)
+// name: inferred, medium confidence: hkpBvAgent::commitPotential
+void FUN_00d45310_owner::hkpBvAgent_commitPotential(int value)
 {
     if (unk10)
         unk10->v12(value);
@@ -230,7 +230,7 @@ void __cdecl FUN_00d45dd0(int a, int b, int c, Functor_d46010* f);
 // @fnv 0x00d46010
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::staticGetPenetrations | hkpMultiSphereAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d46010(int aiArg1, int aiArg2, int aiArg3, int aiValue)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_12(int aiArg1, int aiArg2, int aiArg3, int aiValue)
 {
     Functor_d46010 f;
     f.m_uiFilterValue = aiValue;
@@ -424,17 +424,17 @@ struct FUN_00d46050_cls
     int d;
 };
 
-// Builds a FUN_00d46050_cls from DAT_0104da48 and a4, then calls FUN_00d45af0 with a2, a1, a3 and a pointer to it.
+// Builds a FUN_00d46050_cls from DAT_0104da48 and a4, then calls hkpBvAgent_staticGetClosestPoints with a2, a1, a3 and a pointer to it.
 // @fnv 0x00d46050
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::staticGetClosestPoints | hkpBvAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d46050(int aiArg1, int aiArg2, int aiArg3, int aiValue)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_12(int aiArg1, int aiArg2, int aiArg3, int aiValue)
 {
     FUN_00d46050_cls local;
     local.f = DAT_0104da48;
     local.d = aiValue;
     local.vt = &DAT_010ce7fc;
-    ((void(__cdecl*)(int, int, int, FUN_00d46050_cls*))FUN_00d45af0)(aiArg2, aiArg1, aiArg3, &local);
+    ((void(__cdecl*)(int, int, int, FUN_00d46050_cls*))hkpBvAgent_staticGetClosestPoints)(aiArg2, aiArg1, aiArg3, &local);
 }
 
 struct CallTarget_00d45350
@@ -443,12 +443,12 @@ struct CallTarget_00d45350
 };
 struct SearchObject
 {
-    int FUN_00d46180(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_6(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00d46180
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::updateShapeCollectionFilter | hkpBvAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, constraintOwner
-int SearchObject::FUN_00d46180(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
+int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_6(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     unsigned int callResult0 =
         (unsigned int)((CallTarget_00d45350*)this)->hkpBvAgent_updateShapeCollectionFilter((int)arg1, (int)arg0, (int)arg2, (int)arg3);
@@ -471,11 +471,11 @@ struct FUN_00d461a0_Owner
     int unk08;
     void* unk0c;
     void* unk10;
-    void FUN_00d45c50(int, int, int, void*);
+    void hkpMultiSphereAgent_getPenetrations(int, int, int, void*);
     virtual void DispatchWithArgs(int, int, int, int);
 };
 
-// Builds an argument struct from DAT_010ce81c and a4, then forwards a2, a1, a3 and the struct to FUN_00d45c50.
+// Builds an argument struct from DAT_010ce81c and a4, then forwards a2, a1, a3 and the struct to hkpMultiSphereAgent_getPenetrations.
 // @fnv 0x00d461a0
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::getPenetrations | hkpMultiSphereAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
@@ -485,7 +485,7 @@ void FUN_00d461a0_Owner::DispatchWithArgs(int aiArg1, int aiArg2, int aiArg3, in
     l.unk08 = aiArg4;
     l.unk04 = 0;
     l.unk00 = DAT_010ce81c;
-    this->FUN_00d45c50(aiArg2, aiArg1, aiArg3, &l);
+    this->hkpMultiSphereAgent_getPenetrations(aiArg2, aiArg1, aiArg3, &l);
 }
 
 namespace fnv_00d461e0 {
@@ -502,14 +502,14 @@ struct Rec
 struct FUN_00d461e0_Cls
 {
     void GetPenetrations(int, int, int, Rec*);
-    void FUN_00d461e0(int a1, int a2, int a3, int a4);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_12(int a1, int a2, int a3, int a4);
 };
 
 // Builds a Rec from a4, DAT_0104da48 and DAT_010ce7fc, then calls GetPenetrations with a2, a1, a3 and the Rec.
 // @fnv 0x00d461e0
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::getClosestPoints | hkpBvAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d461e0_Cls::FUN_00d461e0(int aiArg1, int aiArg2, int aiArg3, int aiValue)
+void FUN_00d461e0_Cls::hkpSymmetricAgentLinearCast_getClosestPoints_12(int aiArg1, int aiArg2, int aiArg3, int aiValue)
 {
     Rec rec;
     rec.m_i = aiValue;
@@ -617,8 +617,8 @@ union BeginRecordOrCollector
 };
 
 // @fnv 0x00d45af0
-// Proposed name (inferred, low confidence): hkpBvAgent::staticGetClosestPoints
-void __cdecl FUN_00d45af0(CdBody* bodyA, CdBody* bodyB, CollisionInput* input, void* collector)
+// name: inferred, medium confidence (two separate readings agree): hkpBvAgent::staticGetClosestPoints
+void __cdecl hkpBvAgent_staticGetClosestPoints(CdBody* bodyA, CdBody* bodyB, CollisionInput* input, void* collector)
 {
     CdBody child;
     BeginRecordOrCollector scratch;
@@ -707,10 +707,10 @@ struct S00d454c0_Owner
     void* m_pManager;
     S00d454c0_Filter* m_iFilter;
     S00d454c0_Agent* m_pCollisionAgent;
-    void FUN_00d454c0(CdBody* bodyA, CdBody* bodyB, S00d454c0_Input* input, S00d454c0_Result* result);
+    void hkpBvAgent_processCollision(CdBody* bodyA, CdBody* bodyB, S00d454c0_Input* input, S00d454c0_Result* result);
 };
 // @f3 0x009d3610
-// Proposed name (inferred, medium confidence): hkpBvAgent::processCollision
+// name: inferred, medium confidence: hkpBvAgent::processCollision
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0116913c;
 
@@ -760,7 +760,7 @@ inline void F1_TimerMark(const char* name)
     }
 }
 
-void S00d454c0_Owner::FUN_00d454c0(CdBody* bodyA, CdBody* bodyB, S00d454c0_Input* input, S00d454c0_Result* result)
+void S00d454c0_Owner::hkpBvAgent_processCollision(CdBody* bodyA, CdBody* bodyB, S00d454c0_Input* input, S00d454c0_Result* result)
 {
     F1_TimerBeginObj(DAT_010cf414, DAT_010cf404);
     BvShape* shape = bodyA->m_pCollisionShape;
@@ -1348,13 +1348,13 @@ struct S_00d45c50_BvAgent
     S_00d45c50_BvAgentBase* m_pBoundingVolumeAgent;
     S_00d45c50_Agent* m_pAgent;
 
-    void FUN_00d45c50(const S_00d45c50_CdBody& bodyA, const S_00d45c50_CdBody& bodyB, const S_00d45c50_Input& input,
+    void hkpMultiSphereAgent_getPenetrations(const S_00d45c50_CdBody& bodyA, const S_00d45c50_CdBody& bodyB, const S_00d45c50_Input& input,
                       S_00d45c50_Output& result);
 };
 
 // Checks bounding volume penetration between two collision bodies and, on hit, dispatches the contained-shape collision agent to fill the output result.
 // @fnv 0x00d45c50
-void S_00d45c50_BvAgent::FUN_00d45c50(const S_00d45c50_CdBody& bodyA, const S_00d45c50_CdBody& bodyB,
+void S_00d45c50_BvAgent::hkpMultiSphereAgent_getPenetrations(const S_00d45c50_CdBody& bodyA, const S_00d45c50_CdBody& bodyB,
                                       const S_00d45c50_Input& input, S_00d45c50_Output& result)
 {
     {
@@ -1636,7 +1636,7 @@ struct S_00d45dd0_Input
 
 // Checks BvShape containment for bodyA against bodyB, then queries penetrations on the contained shape if a hit is found.
 // @fnv 0x00d45dd0
-// Proposed name (inferred, low confidence): hkpBvAgent::staticGetPenetrations
+// name: inferred, medium confidence (two separate readings agree): hkpBvAgent::staticGetPenetrations
 void __cdecl FUN_00d45dd0(const S_00d45dd0_CdBody& bodyA, const S_00d45dd0_CdBody& bodyB, const S_00d45dd0_Input& input,
                           S_00d45dd0_CollectorBase& result)
 {
@@ -1959,7 +1959,7 @@ void Agent228::hkpBvAgent_linearCast(BvA* a1, BvB* a2, BvC* a3, DWORD a4, DWORD 
 
 
 namespace fnv_00d45f30 {
-// FUN_00d45f30 : cdecl 4-arg factory. Gets the global allocator holder,
+// InitHkClass_hkInterleavedSkeletalAnimation_8 : cdecl 4-arg factory. Gets the global allocator holder,
 // allocates a 0x14 byte block through the allocator's virtual Alloc slot,
 // stamps a 16-bit size at +4, runs the out-of-line base constructor with the
 // four arguments, stores the derived vtable and returns the block.
@@ -2002,7 +2002,7 @@ inline void* __cdecl operator new(unsigned int, void* p) throw()
 
 // Allocates a SpawnedObject via the holder's allocator, sets its size field to 0x14, and constructs it in place with the given arguments.
 // @fnv 0x00d45f30
-void* __cdecl FUN_00d45f30(int a1, int a2, int a3, int a4)
+void* __cdecl InitHkClass_hkInterleavedSkeletalAnimation_8(int a1, int a2, int a3, int a4)
 {
     SpawnedHolder* pHolder = FUN_00c85750();
     SpawnedAllocator* pAlloc = pHolder->m_pAllocator;

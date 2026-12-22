@@ -22,7 +22,7 @@ struct NiBinaryExtraData {
 
 namespace fnv_00c43110 {
 struct NiBinaryExtraData {
-    bool FUN_00a89ae0(void* arg);
+    bool Character_LoadGame_2(void* arg);
     bool FUN_00c43110(void* arg);
 };
 }  // namespace fnv_00c43110
@@ -259,7 +259,7 @@ void __cdecl FUN_00c4a8e0(void*);
 }  // namespace fnv_00c4a990
 
 extern "C" void* g_01202e7c;
-extern "C" void* __cdecl FUN_00a7d330(void*);
+extern "C" void* __cdecl NiGetViewerString_2(void*);
 
 void __cdecl FNV_Warning(const char* fmt, ...);
 
@@ -488,7 +488,7 @@ struct NiStream {
     NiObject* DeserializeObject();
 };
 
-char* __cdecl FUN_00a7d330(char const*);
+char* __cdecl NiGetViewerString_2(char const*);
 
 int __cdecl FUN_00c33090(int);
 
@@ -512,7 +512,7 @@ FUN_00c43660::FUN_00c43660()
     f2 = 0;
 }
 
-void __cdecl FUN_00a643b0(NiStream& stream, unsigned int& value);
+void __cdecl NiStreamLoadBinary_3(NiStream& stream, unsigned int& value);
 
 struct A51BF0Base {
     char pad[0xb4];
@@ -673,13 +673,13 @@ struct FUN_00c42b60_class;
 extern "C" char DAT_011f6238;
 typedef void (__stdcall *S_00c422d0_IAT_Fn)(void*);
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct SpawnedObject_b9874 {
     char m00[0x10];
     SpawnedObject_b9874();
     void Init(int* arg);
-    static void* operator new(unsigned int size) { return FUN_00aa13e0(size); }
+    static void* operator new(unsigned int size) { return NiMemObject_OperatorNew(size); }
 };
 
 struct S_00c437c0_Obj {
@@ -688,10 +688,10 @@ struct S_00c437c0_Obj {
     S_00c437c0_Obj();
 };
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct SpawnedObject_b9504 : FUN_00c43660 {
-    static void* operator new(unsigned int size) throw() { return FUN_00aa13e0(size); }
+    static void* operator new(unsigned int size) throw() { return NiMemObject_OperatorNew(size); }
 };
 
 // CopyStringBeforeColon
@@ -699,7 +699,7 @@ struct SpawnedObject_b9504 : FUN_00c43660 {
 
 class NiStream;
 
-void FUN_00a643b0(NiStream& kStream, bool& m_bHeaderParsed);
+void NiStreamLoadBinary_3(NiStream& kStream, bool& m_bHeaderParsed);
 
 extern "C" __declspec(dllimport) int __stdcall fnv_Import_TryEnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall fnv_Import_LeaveCriticalSection(void* cs);
@@ -751,7 +751,7 @@ namespace fnv_00c46420 {
 
 struct S_00aa4060_Class
 {
-    void FUN_00aa4060(void*);
+    void MemoryManager_Deallocate(void*);
 };
 
 extern S_00aa4060_Class DAT_011f6238;
@@ -770,7 +770,7 @@ extern int DAT_010c1c5c;
 
 class AudioPool {
 public:
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern AudioPool DAT_011f6238;
 
@@ -778,7 +778,7 @@ extern AudioPool DAT_011f6238;
 
 extern int DAT_010c1c5c;
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct NewObject_b9649 {
     unsigned int unk00;
@@ -827,7 +827,7 @@ struct NewObject_b9649 {
     unsigned int unkAC;
     unsigned int unkB0;
     NewObject_b9649();
-    static void* operator new(unsigned int size) { return FUN_00aa13e0(size); }
+    static void* operator new(unsigned int size) { return NiMemObject_OperatorNew(size); }
 };
 
 // Stand-in model of CheckProcStateAndPlane (0x00c47150, 252 bytes) - an /Od member function.
@@ -1206,7 +1206,7 @@ struct FUN_00c503d0 : FUN_00a5ecb0 {
 };
 }  // namespace fnv_00c503d0
 
-extern "C" void __cdecl FUN_005b5e40(void*, int);
+extern "C" void __cdecl hkpAabbPhantom_getMotionState(void*, int);
 
 struct NiRTTI { const char* m_pcName; const NiRTTI* m_pBaseRTTI; };
 
@@ -1277,7 +1277,7 @@ struct NiNodeStub : NiAVObjectStub {
 
 namespace fnv_00c515d0 {
 struct FNVHeap {
-    void FUN_00aa4060(void* allocation);
+    void MemoryManager_Deallocate(void* allocation);
 };
 extern FNVHeap DAT_011f6238;
 extern "C" void __cdecl FUN_00c516d0();
@@ -1513,8 +1513,8 @@ struct FUN_007530a0 {
     virtual ~FUN_007530a0() {}
 };
 
-struct FUN_00a7b300 {
-    virtual ~FUN_00a7b300() {}
+struct NiExtraData_Destructor {
+    virtual ~NiExtraData_Destructor() {}
 };
 
 struct BSShaderAccumulator {
@@ -1529,7 +1529,7 @@ struct BSShaderAccumulator {
     BSShaderAccumulator();
 };
 
-void __cdecl FUN_00a26df0(int a, int* out);
+void __cdecl NiStreamLoadBinary_2(int a, int* out);
 
 class NiMemObject {
 public:
@@ -1540,7 +1540,7 @@ extern "C" char DAT_011f6238;
 
 extern void* DAT_010c32c4;
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 struct PositionModifierInstance {
     FUN_00c5fd30 modifier;
     void* name;
@@ -1550,12 +1550,12 @@ struct PositionModifierInstance {
     float lastTime;
     void* next;
     static __forceinline void* operator new(unsigned int amount) {
-        return FUN_00aa13e0(amount);
+        return NiMemObject_OperatorNew(amount);
     }
 };
 
 struct MyStream;
-void FUN_00a26df0(MyStream* stream, void* value);
+void NiStreamLoadBinary_2(MyStream* stream, void* value);
 
 namespace fnv_00c41610 {
 #include <windows.h>
@@ -1563,7 +1563,7 @@ namespace fnv_00c41610 {
 
 }  // namespace fnv_00c41610
 
-char* __cdecl FUN_00a7d370(const char* name, bool value);
+char* __cdecl NiGetViewerString_3(const char* name, bool value);
 
 class BC45120CloningProcess;
 
@@ -1731,19 +1731,19 @@ struct FUN_00c47b50Vec3 {
 
 extern "C" __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, const char*, const char*, const char*);
 
-char* __cdecl FUN_00a7d370(const char* s, bool v);
+char* __cdecl NiGetViewerString_3(const char* s, bool v);
 
 struct StrArr;
 
-char* __cdecl FUN_00a7d330(char const* name);
+char* __cdecl NiGetViewerString_2(char const* name);
 
 struct GraphHeap {
     void* Allocate(unsigned int, unsigned int);
     void Deallocate(void*);
 };
-struct GraphMemory { GraphHeap* FUN_00aa42e0(); };
+struct GraphMemory { GraphHeap* MemoryManager_GetThreadScrapHeap(); };
 extern GraphMemory _g_memoryManager;
-void __cdecl FUN_005b5e40(const char*);
+void __cdecl hkpAabbPhantom_getMotionState(const char*);
 
 extern int DAT_010c1e88;
 
@@ -1935,7 +1935,7 @@ struct C52020Obj {
     float m_108;
     float m_10c;
     float m_110;
-    void FUN_00a6faf0(NiFrustum* apFrustum);
+    void NiCamera_SetViewFrustum(NiFrustum* apFrustum);
     void Update(const NiUpdateData& kData);
     void FUN_00c52020(float m_fFirstFloat, unsigned char ucFlag, C52020Obj* pObj, unsigned char ucArg4);
 };

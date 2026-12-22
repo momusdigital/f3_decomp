@@ -3,7 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00bb0250
-// Proposed name (inferred, medium confidence): std::_Uninit_copy
+// name: inferred, medium confidence: std::_Uninit_copy
 #include <vector>
 #include <string>
 #include <memory>
@@ -12,7 +12,7 @@ namespace f3m_00bb0250 {
 
 typedef std::vector<unsigned int> Elem;
 
-Elem* __cdecl FUN_00bb0250(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
+Elem* __cdecl std__Uninit_copy_5(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
                           std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _Dest;

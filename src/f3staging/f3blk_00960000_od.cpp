@@ -187,7 +187,7 @@ struct LineSegResult
     Vec4 m_pointOnEdge;
 };
 
-int __cdecl FUN_0096fa60(const Vec4& A, const Vec4& B, const Vec4& B2, LineSegResult& result)
+int __cdecl hkLineSegmentUtil_closestPointLineSeg(const Vec4& A, const Vec4& B, const Vec4& B2, LineSegResult& result)
 {
     Vec4 d12;
     d12.setSub4(A, B);
@@ -290,7 +290,7 @@ ClosestPointTriangleStatus __cdecl hkpCollideTriangleUtil_closestPointTriangle(
     {
         index += 8;
         LineSegResult cpls;
-        FUN_0096fa60(position, tri[getNextModulo3(index)], tri[getPrevModulo3(index)], cpls);
+        hkLineSegmentUtil_closestPointLineSeg(position, tri[getNextModulo3(index)], tri[getPrevModulo3(index)], cpls);
 
         result.hitDirection.setSub4(position, cpls.m_pointOnEdge);
         result.distance = result.hitDirection.normalizeWithLength3();
@@ -298,10 +298,10 @@ ClosestPointTriangleStatus __cdecl hkpCollideTriangleUtil_closestPointTriangle(
     else
     {
         LineSegResult cplsA;
-        FUN_0096fa60(position, tri[index], tri[getNextModulo3(index)], cplsA);
+        hkLineSegmentUtil_closestPointLineSeg(position, tri[index], tri[getNextModulo3(index)], cplsA);
 
         LineSegResult cplsB;
-        FUN_0096fa60(position, tri[getPrevModulo3(index)], tri[index], cplsB);
+        hkLineSegmentUtil_closestPointLineSeg(position, tri[getPrevModulo3(index)], tri[index], cplsB);
 
         Vec4 t0;
         t0.setSub4(position, cplsA.m_pointOnEdge);
@@ -352,7 +352,7 @@ __forceinline void S0096fee0_swap(T& a, T& b)
 }
 
 // pdb: hkpCollideTriangleUtil::calcTrianglePlaneDirections | hkpCollideTriangleUtil.obj | tesv_win, objrun, medium
-void __cdecl FUN_0096fee0(const Vec4* tri, const S0096fee0_TriCache& cache, S0096fee0_Matrix4& planeEquationsOut, Vec4& normalOut)
+void __cdecl hkpCollideTriangleUtil_calcTrianglePlaneDirections(const Vec4* tri, const S0096fee0_TriCache& cache, S0096fee0_Matrix4& planeEquationsOut, Vec4& normalOut)
 {
     Vec4 E0;
     E0.setSub4(tri[2], tri[1]);
@@ -414,7 +414,7 @@ static __forceinline void S0096de30_swap(T& a, T& b)
 }
 
 // pdb: hkCollideCapsuleUtil_calcTrianglePlaneDirections | hkpCollideCapsuleUtil.obj | tesv_win, objrun, medium
-static void FUN_0096de30(const Vec4* tri, Vec4& plane, const S0096de30_Scales& s, S0096de30_Matrix4& m)
+static void hkCollideCapsuleUtil_calcTrianglePlaneDirections_2(const Vec4* tri, Vec4& plane, const S0096de30_Scales& s, S0096de30_Matrix4& m)
 {
     Vec4 e0;
     e0.setSub4(tri[2], tri[1]);
@@ -457,11 +457,11 @@ extern S0096de30_Matrix4* volatile g_S0096de30_m;
 
 void S0096de30_caller()
 {
-    FUN_0096de30(g_S0096de30_tri, *g_S0096de30_plane, *g_S0096de30_scales, *g_S0096de30_m);
+    hkCollideCapsuleUtil_calcTrianglePlaneDirections_2(g_S0096de30_tri, *g_S0096de30_plane, *g_S0096de30_scales, *g_S0096de30_m);
 }
 
 // @f3 0x009644a0
-// Proposed name (inferred, low confidence): hkQsTransform::isApproximatelyEqual
+// name: inferred, medium confidence (two separate readings agree): hkQsTransform::isApproximatelyEqual
 namespace f3m_009644a0 {
 class S009644a0_Bool
 {
@@ -505,14 +505,14 @@ static __forceinline bool S009644a0_equals4(const Vec4& a, const Vec4& b, float 
 class S009644a0_QsTransform
 {
 public:
-    S009644a0_Bool FUN_009644a0(const S009644a0_QsTransform& other, float epsilon) const;
+    S009644a0_Bool hkQsTransform_isApproximatelyEqual(const S009644a0_QsTransform& other, float epsilon) const;
 
     Vec4 m_translation;
     Vec4 m_rotation;
     Vec4 m_scale;
 };
 
-S009644a0_Bool S009644a0_QsTransform::FUN_009644a0(const S009644a0_QsTransform& other, float epsilon) const
+S009644a0_Bool S009644a0_QsTransform::hkQsTransform_isApproximatelyEqual(const S009644a0_QsTransform& other, float epsilon) const
 {
     if (!S009644a0_equals3(m_translation, other.m_translation, epsilon))
     {
@@ -538,7 +538,7 @@ S009644a0_Bool S009644a0_QsTransform::FUN_009644a0(const S009644a0_QsTransform& 
 }   // namespace f3m_009644a0
 
 // @f3 0x0096ae60
-// Proposed name (inferred, medium confidence): bhkCharacterStateFlying::Update
+// name: inferred, medium confidence: bhkCharacterStateFlying::Update
 struct S96ae60_Input
 {
     float m00;
@@ -574,7 +574,7 @@ struct S96ae60_Node
 
 extern S96ae60_Timer g_S96ae60_timer;
 
-void __cdecl FUN_00a062a0(S96ae60_Input* input, Vec4* velocity);
+void __cdecl hkpCharacterMovementUtil_calculateMovement(S96ae60_Input* input, Vec4* velocity);
 
 static __forceinline void S96ae60_mul4(Vec4& v, float s)
 {
@@ -818,7 +818,7 @@ struct S96ae60_CtrlBase
 
 struct S96ae60_Ctrl : S96ae60_CtrlBase
 {
-    void FUN_008e8900();
+    void bhkCharacterController_UpdateState();
 
     Vec4 v2d0;
     int unk2e0;
@@ -886,7 +886,7 @@ struct S96ae60_Ctrl : S96ae60_CtrlBase
     float f408;
 };
 
-void __stdcall FUN_0096ae60(S96ae60_Ctrl* ctrl)
+void __stdcall bhkCharacterStateFlying_Update(S96ae60_Ctrl* ctrl)
 {
     S96ae60_Input input;
     input.m00 = ctrl->f3c0;
@@ -900,7 +900,7 @@ void __stdcall FUN_0096ae60(S96ae60_Ctrl* ctrl)
         input.m30 = ctrl->v2d0;
     else
         input.m30 = ctrl->v360;
-    FUN_00a062a0(&input, &ctrl->v390);
+    hkpCharacterMovementUtil_calculateMovement(&input, &ctrl->v390);
 
     float dt = (float)(ctrl->f408 * (double)0.9f);
     S96ae60_Timer* timer = ctrl->m08 ? ctrl->m08->FUN_0091dd60() : &g_S96ae60_timer;
@@ -918,7 +918,7 @@ void __stdcall FUN_0096ae60(S96ae60_Ctrl* ctrl)
     }
     if (ctrl->m350 != 11 && ctrl->m350 == 0)
     {
-        ctrl->FUN_008e8900();
+        ctrl->bhkCharacterController_UpdateState();
         Vec4 up;
         ctrl->GetNode();
         up = ctrl->GetNode()->m10;
@@ -983,7 +983,7 @@ static __forceinline void S977e_setRotatedDir(Vec4& out, const S977e_Rotation& r
 
 // pdb: hkSweptTransformUtil::warpTo | hkSweptTransformUtil.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: position, rotation, ms
-void __cdecl FUN_00977e70(const Vec4& position, const S977e_Quat& rotation, S977e_MotionState& ms)
+void __cdecl hkSweptTransformUtil_warpTo(const Vec4& position, const S977e_Quat& rotation, S977e_MotionState& ms)
 {
     S977e_SweptTransform& sweptTransform = ms.m_sweptTransform;
     ms.m_deltaAngle(3) = 0.0f;
@@ -1041,7 +1041,7 @@ bool __cdecl FUN_009792a0(const Vec4& a, const Vec4& b)
 }   // namespace f3m_009792a0
 
 // @f3 0x009769e0
-// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::setShapeVolumeMassProperties
+// name: inferred, medium confidence: hkpInertiaTensorComputer::setShapeVolumeMassProperties
 namespace f3m_009769e0 {
 namespace c4_009769e0 {
 
@@ -1105,12 +1105,12 @@ struct BodyInfo
     float m_mass;
 };
 
-void __cdecl FUN_009768c0(const Shape* shape, float mass, MassProperties& result);
+void __cdecl hkpInertiaTensorComputer_computeShapeVolumeMassProperties(const Shape* shape, float mass, MassProperties& result);
 
-void __cdecl FUN_009769e0(const Shape* shape, float mass, BodyInfo& bodyInfo)
+void __cdecl hkpInertiaTensorComputer_setShapeVolumeMassProperties(const Shape* shape, float mass, BodyInfo& bodyInfo)
 {
     MassProperties result;
-    FUN_009768c0(shape, mass, result);
+    hkpInertiaTensorComputer_computeShapeVolumeMassProperties(shape, mass, result);
     bodyInfo.m_mass = result.m_mass;
     bodyInfo.m_centerOfMass = result.m_centerOfMass;
     bodyInfo.m_inertiaTensor = result.m_inertiaTensor;
@@ -1276,6 +1276,7 @@ Bool TransformShape::hkpTransformShape_castRayImpl(const RayInput& input, RayOut
 }   // namespace f3m_0097df50
 
 // @f3 0x0097de00
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0097de00 {
 namespace f3m_0097de00 {
 
@@ -1324,12 +1325,12 @@ public:
     Vec4 m_rotation;
     hkTransform m_transform;
 
-    float FUN_0097de00(const Vec4& direction) const;
+    float hkpTransformShape_getMaximumProjection(const Vec4& direction) const;
 };
 
 // pdb: hkpTransformShape::getMaximumProjection | hkpTransformShape.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: direction
-float hkpTransformShape::FUN_0097de00(const Vec4& direction) const
+float hkpTransformShape::hkpTransformShape_getMaximumProjection(const Vec4& direction) const
 {
     Vec4 localDir;
     const float x = direction(0);
@@ -1370,12 +1371,12 @@ struct Matrix3
 
 struct Rotation : Matrix3
 {
-    void FUN_0096cac0();
+    void hkMatrix3_invertSymmetric_2();
 };
 }
 
 // pdb: hkMatrix3::invertSymmetric | hkMatrix3.obj | tesv_win, call_seq, medium
-void f3m_0096cac0::Rotation::FUN_0096cac0()
+void f3m_0096cac0::Rotation::hkMatrix3_invertSymmetric_2()
 {
     Matrix3& m = *this;
     Vec4 r0;
@@ -1395,7 +1396,7 @@ void f3m_0096cac0::Rotation::FUN_0096cac0()
 }   // namespace f3m_0096cac0
 
 // @f3 0x0096ba00
-// Proposed name (inferred, medium confidence): bhkCharacterStateJumping::Update
+// name: inferred, medium confidence: bhkCharacterStateJumping::Update
 // Jumping state Update: swing the character's up-row and drive the jump lift.
 
 #include <math.h>
@@ -1412,19 +1413,19 @@ struct TimerRow
 
 struct TimerOwner
 {
-    TimerRow* FUN_0091dda0();
+    TimerRow* hkpCharacterProxy_getLinearVelocity();
 };
 
 struct Ctrl
 {
-    void FUN_008ea1f0(Vec4* v);
+    void bhkCharacterController_GetPosition(Vec4* v);
 };
 
 struct Mod;
 
 struct ModHolder
 {
-    Mod* FUN_0092f420(int index);
+    Mod* hkpCharacterStateManager_getState(int index);
 };
 
 struct Mod
@@ -1453,11 +1454,11 @@ static __forceinline void M96c(Vec4& v, float rs)
     v(2) = v(2) * s;
     v(3) = v(3) * s;
 }
-void __stdcall FUN_0096ba00(S96ae60_Ctrl* ctrl)
+void __stdcall bhkCharacterStateJumping_Update(S96ae60_Ctrl* ctrl)
 {
     if (ctrl->m350 != 11 && (ctrl->m350 == 0 || ctrl->m350 == 3))
     {
-        ctrl->FUN_008e8900();
+        ctrl->bhkCharacterController_UpdateState();
         return;
     }
     *(volatile unsigned int*)&ctrl->m294 |= 0x2000;
@@ -1474,7 +1475,7 @@ void __stdcall FUN_0096ba00(S96ae60_Ctrl* ctrl)
     float ang = sqrtf(k);
     S96ae60_mul4(up, -ang);
     f3m_0096ba00::TimerRow* timer = ctrl->m08
-        ? ((f3m_0096ba00::TimerOwner*)ctrl->m08)->FUN_0091dda0()
+        ? ((f3m_0096ba00::TimerOwner*)ctrl->m08)->hkpCharacterProxy_getLinearVelocity()
         : &DAT_01092a50;
     Vec4 v;
     v(0) = timer->m00;
@@ -1484,16 +1485,17 @@ void __stdcall FUN_0096ba00(S96ae60_Ctrl* ctrl)
     ctrl->v390(1) = v(1) + up(1);
     ctrl->v390(2) = up(2) + 0.0;
     ctrl->v390(3) = v(3) + up(3);
-    ((f3m_0096ba00::Ctrl*)ctrl)->FUN_008ea1f0(&v);
+    ((f3m_0096ba00::Ctrl*)ctrl)->bhkCharacterController_GetPosition(&v);
     *(float*)&ctrl->unk3d0 = (float)(v(2) * FUN_00db88e8);
     ctrl->m350 = 2;
-    ctrl->FUN_008e8900();
+    ctrl->bhkCharacterController_UpdateState();
     *(volatile unsigned int*)&ctrl->m294 &= 0xFFFDFEFF;
-    f3m_0096ba00::Mod* mod = ((f3m_0096ba00::ModHolder*)ctrl->unk26c)->FUN_0092f420(ctrl->unk270);
+    f3m_0096ba00::Mod* mod = ((f3m_0096ba00::ModHolder*)ctrl->unk26c)->hkpCharacterStateManager_getState(ctrl->unk270);
     mod->v20(ctrl);
 }
 
 // @f3 0x0096c050
+// name: medium confidence, the symbol link and a separate reading agree
 extern const double DAT_00db88e8;
 extern float DAT_00e7c748;
 extern float DAT_00dc2148;
@@ -1507,11 +1509,11 @@ struct Mod
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void v20(S96ae60_Ctrl* ctrl);
 };
-struct ModHolder { Mod* FUN_0092f420(int index); };
+struct ModHolder { Mod* hkpCharacterStateManager_getState(int index); };
 
 struct CtrlX : S96ae60_Ctrl
 {
-    void FUN_008ea1f0(Vec4* out);
+    void bhkCharacterController_GetPosition(Vec4* out);
     void FUN_008e9380();
     char pad410[0x90];
     bool b4a0;
@@ -1523,23 +1525,23 @@ struct State
 {
     int unk00, unk04;
     bool b08;
-    void FUN_0096c050(CtrlX* ctrl);
+    void bhkCharacterStateOnGround_Update(CtrlX* ctrl);
 };
 
 // pdb: bhkCharacterStateOnGround::Update | bhkCharacterStateOnGround.obj | fnv360_0721_beta, caller_sim, low
 // pdb params: arInput
-void State::FUN_0096c050(CtrlX* ctrl)
+void State::bhkCharacterStateOnGround_Update(CtrlX* ctrl)
 {
     if (!((unsigned char)(ctrl->m294 >> 8) & 1) && !ctrl->b4a0)
     {
         if (b08)
             ctrl->v390(2) = 0.0f;
         Vec4 pos;
-        ctrl->FUN_008ea1f0(&pos);
+        ctrl->bhkCharacterController_GetPosition(&pos);
         *(float*)&ctrl->unk3d0 = (float)(pos(2) * DAT_00db88e8);
         ctrl->m350 = 2;
-        ctrl->FUN_008e8900();
-        ((ModHolder*)ctrl->unk26c)->FUN_0092f420(ctrl->unk270)->v20(ctrl);
+        ctrl->bhkCharacterController_UpdateState();
+        ((ModHolder*)ctrl->unk26c)->hkpCharacterStateManager_getState(ctrl->unk270)->v20(ctrl);
         return;
     }
     if (ctrl->b4a0)
@@ -1549,7 +1551,7 @@ void State::FUN_0096c050(CtrlX* ctrl)
         start(1) = ctrl->f4b4;
         start(2) = ctrl->f4b8;
         Vec4 pos;
-        ctrl->FUN_008ea1f0(&pos);
+        ctrl->bhkCharacterController_GetPosition(&pos);
         Vec4 d;
         d(0) = pos(0) - start(0);
         d(1) = pos(1) - start(1);
@@ -1569,7 +1571,7 @@ void State::FUN_0096c050(CtrlX* ctrl)
         input.m50.set(ctrl->f344, ctrl->f340, 0.0f);
     input.m60 = DAT_00dc2148;
     input.m70 = ctrl->v320;
-    FUN_00a062a0(&input, &ctrl->v390);
+    hkpCharacterMovementUtil_calculateMovement(&input, &ctrl->v390);
     if (!((unsigned char)(ctrl->m294 >> 11) & 1))
     {
         ctrl->v390(2) = input.m40(2);
@@ -1581,13 +1583,13 @@ void State::FUN_0096c050(CtrlX* ctrl)
     }
     ctrl->FUN_008e9380();
     if (ctrl->m350 != 11 && (ctrl->m350 != 1 || ((unsigned char)(ctrl->m294 >> 10) & 1)))
-        ctrl->FUN_008e8900();
+        ctrl->bhkCharacterController_UpdateState();
 }
 }
 }   // namespace f3m_0096c050
 
 // @f3 0x009738d0
-// Proposed name (inferred, low confidence): hkpInertiaTensorComputer::computeVertexCloudMassProperties
+// name: inferred, medium confidence (two separate readings agree): hkpInertiaTensorComputer::computeVertexCloudMassProperties
 // 0x009738d0: hkpInertiaTensorComputer::computeVertexCloudMassProperties(const hkReal* vertexIn, int striding,
 // int numVertices, hkReal mass, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities, a static member, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -2210,7 +2212,7 @@ class hkpInertiaTensorComputer
 		static hkResult __cdecl computeTriangleSurfaceMassProperties(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
 		static hkResult __cdecl computeCylinderVolumeMassProperties(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result);
 		static hkResult __cdecl computeVertexHullVolumeMassProperties(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties &result);
-		static hkResult __cdecl FUN_009738d0(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties &result);
+		static hkResult __cdecl hkpInertiaTensorComputer_computeVertexCloudMassProperties(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties &result);
 		static hkResult __cdecl computeGeometrySurfaceMassProperties(const hkGeometry* geom, hkReal surfaceThickness, hkBool distributeUniformly, hkReal mass, hkpMassProperties &result);
 		static void __cdecl computeGeometryVolumeMassProperties(const hkGeometry* geom, hkReal mass, hkpMassProperties &result);
 		static hkResult __cdecl computeGeometryVolumeMassPropertiesChecked(const hkGeometry* geom, hkReal mass, hkpMassProperties &result);
@@ -2227,7 +2229,7 @@ class hkpInertiaTensorComputer
 		static void __cdecl shiftInertiaToCom(hkVector4& shift, hkReal mass, hkMatrix3& inertia);
 		static void __cdecl shiftInertiaFromCom(hkVector4& shift, hkReal mass, hkMatrix3& inertia);
 };
-hkResult __cdecl hkpInertiaTensorComputer::FUN_009738d0(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties& result)
+hkResult __cdecl hkpInertiaTensorComputer::hkpInertiaTensorComputer_computeVertexCloudMassProperties(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties& result)
 {
 	if ( numVertices <= 0 )
 	{
@@ -3123,7 +3125,7 @@ class hkpInertiaTensorComputer
 		static hkResult __cdecl computeSphereSurfaceMassProperties( hkReal radius, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
 		static hkResult __cdecl computeBoxSurfaceMassProperties(const hkVector4& halfExtents, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
 		static hkResult __cdecl computeTriangleSurfaceMassProperties(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
-		static hkResult __cdecl FUN_00975310(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result);
+		static hkResult __cdecl hkpInertiaTensorComputer_computeCylinderVolumeMassProperties(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result);
 		static hkResult __cdecl computeVertexHullVolumeMassProperties(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties &result);
 		static hkResult __cdecl computeVertexCloudMassProperties(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties &result);
 		static hkResult __cdecl computeGeometrySurfaceMassProperties(const hkGeometry* geom, hkReal surfaceThickness, hkBool distributeUniformly, hkReal mass, hkpMassProperties &result);
@@ -3144,7 +3146,7 @@ class hkpInertiaTensorComputer
 };
 // pdb: hkpInertiaTensorComputer::computeCylinderVolumeMassProperties | hkpInertiaTensorComputer.obj | fnv360_0822_retail, objrun, medium
 // pdb params: startAxis, endAxis, radius, mass, result
-hkResult hkpInertiaTensorComputer::FUN_00975310(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result)
+hkResult hkpInertiaTensorComputer::hkpInertiaTensorComputer_computeCylinderVolumeMassProperties(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result)
 {
 	if (mass <= 0.0f)
 	{
@@ -3206,6 +3208,7 @@ hkResult hkpInertiaTensorComputer::FUN_00975310(const hkVector4& startAxis, cons
 }  // namespace f3m_00975310
 
 // @f3 0x00974950
+// name: medium confidence, the symbol link and a separate reading agree
 // 0x00974950: hkpInertiaTensorComputer::computeCapsuleVolumeMassProperties(const hkVector4& startAxis,
 // const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities,
 // compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -4058,7 +4061,7 @@ class hkpInertiaTensorComputer
 	public:
 		static hkResult __cdecl computeSphereVolumeMassProperties( hkReal radius, hkReal mass, hkpMassProperties& result);
 		static hkResult __cdecl computeBoxVolumeMassProperties(const hkVector4& halfExtents, hkReal mass, hkpMassProperties& result);
-		static hkResult __cdecl FUN_00974950( const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result);
+		static hkResult __cdecl hkpInertiaTensorComputer_computeCapsuleVolumeMassProperties( const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result);
 		static hkResult __cdecl computeSphereSurfaceMassProperties( hkReal radius, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
 		static hkResult __cdecl computeBoxSurfaceMassProperties(const hkVector4& halfExtents, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
 		static hkResult __cdecl computeTriangleSurfaceMassProperties(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
@@ -4083,7 +4086,7 @@ class hkpInertiaTensorComputer
 };
 // pdb: hkpInertiaTensorComputer::computeCapsuleVolumeMassProperties | hkpInertiaTensorComputer.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: hkInertiaTensorComputer::computeCapsuleVolumeMassProperties)
 // pdb params: startAxis, endAxis, radius, mass, result
-hkResult hkpInertiaTensorComputer::FUN_00974950(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result)
+hkResult hkpInertiaTensorComputer::hkpInertiaTensorComputer_computeCapsuleVolumeMassProperties(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result)
 {
 	if (mass <= 0.0f) {
 		return HK_FAILURE;
@@ -5402,7 +5405,7 @@ class hkpSimulation: public hkReferencedObject
 		static __forceinline void collideIslandNarrowPhaseDiscrete( hkpSimulationIsland* isle, const hkpProcessCollisionInput& input);
 		hkReal snapSimulateTimeAndGetTimeToAdvanceTo();
 		typedef void (hkpSimulation::*AgentEntryProcessFunction)(hkpAgentNnEntry*, const hkpProcessCollisionInput&, hkpProcessCollisionOutput&);
-		void FUN_0097fef0( hkpEntity** entities, int numEntities, const hkpProcessCollisionInput& input, AgentEntryProcessFunction processingFunction, FindContacts findExtraContacts );
+		void processAgentsOfEntities( hkpEntity** entities, int numEntities, const hkpProcessCollisionInput& input, AgentEntryProcessFunction processingFunction, FindContacts findExtraContacts );
 		void processAgentCollideDiscrete(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& processInput, hkpProcessCollisionOutput& processOutput);
 		void processAgentResetCollisionInformation(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& processInput, hkpProcessCollisionOutput& processOutput);
 	public:
@@ -5830,7 +5833,7 @@ static __forceinline void hkSimulation_setRotation( hkpRigidBody* body, const hk
 }
 // pdb: hkpSimulation::processAgentsOfEntities | hkpSimulation.obj | fnv360_0822_retail, objrun, medium
 // pdb params: entities, numEntities, processInput, processingFunction, findExtraContacts
-void hkpSimulation::FUN_0097fef0( hkpEntity** entities, int numEntities, const hkpProcessCollisionInput& processInput, AgentEntryProcessFunction processingFunction, FindContacts findExtraContacts )
+void hkpSimulation::processAgentsOfEntities( hkpEntity** entities, int numEntities, const hkpProcessCollisionInput& processInput, AgentEntryProcessFunction processingFunction, FindContacts findExtraContacts )
 {
 	hkPointerMapBase<hkUlong> processedEntities( numEntities );
 	__declspec(align(16)) typedef hkpProcessCollisionOutput hkAlignedCollisionOutput;
@@ -10917,6 +10920,7 @@ edges:
 }  // namespace f3m_0096e450
 
 // @f3 0x00973c80
+// name: medium confidence, the symbol link and a separate reading agree
 // 0x00973c80: hkpInertiaTensorComputer::computeTriangleSurfaceMassProperties(const hkVector4& v0, const hkVector4& v1,
 // const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities,
 // compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -11651,7 +11655,7 @@ class hkpInertiaTensorComputer
 		static hkResult __cdecl computeCapsuleVolumeMassProperties( const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result);
 		static hkResult __cdecl computeSphereSurfaceMassProperties( hkReal radius, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
 		static hkResult __cdecl computeBoxSurfaceMassProperties(const hkVector4& halfExtents, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
-		static hkResult __cdecl FUN_00973c80(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
+		static hkResult __cdecl hkpInertiaTensorComputer_computeTriangleSurfaceMassProperties(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result);
 		static hkResult __cdecl computeCylinderVolumeMassProperties(const hkVector4& startAxis, const hkVector4& endAxis, hkReal radius, hkReal mass, hkpMassProperties& result);
 		static hkResult __cdecl computeVertexHullVolumeMassProperties(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties &result);
 		static hkResult __cdecl computeVertexCloudMassProperties(const hkReal* vertexIn, int striding, int numVertices, hkReal mass, hkpMassProperties &result);
@@ -11694,7 +11698,7 @@ struct hkGeometry
 };
 // pdb: hkpInertiaTensorComputer::computeTriangleSurfaceMassProperties | hkpInertiaTensorComputer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: v0, v1, v2, mass, surfaceThickness, result
-hkResult hkpInertiaTensorComputer::FUN_00973c80(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result)
+hkResult hkpInertiaTensorComputer::hkpInertiaTensorComputer_computeTriangleSurfaceMassProperties(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, hkReal mass, hkReal surfaceThickness, hkpMassProperties& result)
 {
 	if (mass <= 0.0f)
 	{
@@ -11808,6 +11812,7 @@ void hkpInertiaTensorComputer::FUN_00971660(hkVector4& shift, hkReal mass, hkMat
 }  // namespace f3m_00973c80
 
 // @f3 0x0097cd50
+// name: inferred, medium confidence (two separate readings agree): hkpListShape::getAabbWithChildShapes
 // 0x0097cd50: hkpListShape::getAabbWithChildShapesForAgent(const hkpCollisionInput& collisionInput, const
 // hkpAabbUtil::OffsetAabbInput& input, hkBool32 useContinuousPhysics, const hkTransform& localToWorld, hkReal
 // tolerance, hkAabb& rootAabb, hk1AxisSweep::AabbInt* aabbs, int numAabbs) const of Havok 5.5.0 (hkpCollide,
@@ -13221,7 +13226,7 @@ class hkpListShape : public hkpShapeCollection
 		static void __cdecl registerGetAabbFunction( ShapeFuncs& sf );
 		virtual void calcStatistics( hkStatisticsCollector* collector) const;
 		virtual int calcSizeForSpu(const CalcSizeForSpuInput& input, int spuBufferSizeLeft) const;
-		int FUN_0097cd50(const hkpCollisionInput& collisionInput, const hkpAabbUtil::OffsetAabbInput& input, hkBool32 useContinuousPhysics, const hkTransform& localToWorld, hkReal tolerance, hkAabb& rootAabb, hk1AxisSweep::AabbInt* aabbs, int numAabbs) const;
+		int getAabbWithChildShapes(const hkpCollisionInput& collisionInput, const hkpAabbUtil::OffsetAabbInput& input, hkBool32 useContinuousPhysics, const hkTransform& localToWorld, hkReal tolerance, hkAabb& rootAabb, hk1AxisSweep::AabbInt* aabbs, int numAabbs) const;
 	public:
 		friend class hkpListAgent;
 		hkArray<struct ChildInfo>	m_childInfo;
@@ -13256,7 +13261,7 @@ inline void __cdecl hkVector4Util::convertAabbToUint32( const hkAabb& aabb, cons
     hkVector4Util::convertToUint32WithClip( aabb.m_min, offsetLow,  scale, hkVector4::getZero(), maxVal, aabbOut.m_min );
     hkVector4Util::convertToUint32WithClip( aabb.m_max, offsetHigh, scale, hkVector4::getZero(), maxVal, aabbOut.m_max );
 }
-int hkpListShape::FUN_0097cd50( const hkpCollisionInput& collisionInput, const hkpAabbUtil::OffsetAabbInput& input, hkBool32 useContinuousPhysics, const hkTransform& localToWorld, hkReal tolerance, hkAabb& rootAabb, hk1AxisSweep::AabbInt* aabbs, int numAabbs ) const
+int hkpListShape::getAabbWithChildShapes( const hkpCollisionInput& collisionInput, const hkpAabbUtil::OffsetAabbInput& input, hkBool32 useContinuousPhysics, const hkTransform& localToWorld, hkReal tolerance, hkAabb& rootAabb, hk1AxisSweep::AabbInt* aabbs, int numAabbs ) const
 {
     ShapeBuffer buffer;
     rootAabb.setEmpty();

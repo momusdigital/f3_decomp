@@ -34,11 +34,12 @@ struct StandIn
 {
     char _pad[0x24];
     RendererData* m_pTextureRendererData;
-    void FUN_00ee8460(RendererData* pkRendererData);
+    void NiRenderTargetGroup_SetRendererData(RendererData* pkRendererData);
 };
 // @fnv 0x00ee8460
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRenderTargetGroup::SetRendererData | NiRenderTargetGroup.obj | tesv_win, hash, low
-void StandIn::FUN_00ee8460(RendererData* pkRendererData)
+void StandIn::NiRenderTargetGroup_SetRendererData(RendererData* pkRendererData)
 {
     if (m_pTextureRendererData)
     {
@@ -61,12 +62,13 @@ typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 struct NiRenderTargetGroup
 {
     char _pad_0[0x24];
-    int FUN_00ee84d0() const;
+    int GetDepthStencilWidth() const;
 };
 
 // @fnv 0x00ee84d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRenderTargetGroup::GetDepthStencilWidth | NiRenderTargetGroup.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: NiRenderTargetGroup::GetDepthStencilBufferRendererData)
-int NiRenderTargetGroup::FUN_00ee84d0() const
+int NiRenderTargetGroup::GetDepthStencilWidth() const
 {
     const NiMemObject* p =
         *reinterpret_cast<const NiMemObject* const*>(reinterpret_cast<const unsigned char*>(this) + 0x20);
@@ -81,12 +83,13 @@ struct NiRenderTargetGroup
 {
     char _pad_0[0x20];
     void* m_depthStencil;
-    int FUN_00ee84e0() const;
+    int GetDepthStencilHeight() const;
 };
 
 // @fnv 0x00ee84e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRenderTargetGroup::GetDepthStencilHeight | NiRenderTargetGroup.obj | fnv360_0822_retail, objrun_open, low
-int NiRenderTargetGroup::FUN_00ee84e0() const
+int NiRenderTargetGroup::GetDepthStencilHeight() const
 {
     void* p =
         *reinterpret_cast<void**>(const_cast<unsigned char*>(reinterpret_cast<const unsigned char*>(this)) + 0x20);
@@ -160,13 +163,13 @@ void __cdecl FUN_00ee8560();
 struct NiRenderTargetGroup
 {
     char _pad_0[1];
-    void* __thiscall FUN_00ee87e0(unsigned int flags);
+    void* __thiscall NiDX9AdditionalDepthStencilBufferData_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls FUN_00ee8560, then if bit 0 of flags is set calls __Dummy_00b6fef0 on this with 0x28, and returns this.
 // @fnv 0x00ee87e0
-// Proposed name (inferred, medium confidence): NiDX9AdditionalDepthStencilBufferData::ScalarDeletingDestructor
-void* __thiscall NiRenderTargetGroup::FUN_00ee87e0(unsigned int flags)
+// name: inferred, medium confidence: NiDX9AdditionalDepthStencilBufferData::ScalarDeletingDestructor
+void* __thiscall NiRenderTargetGroup::NiDX9AdditionalDepthStencilBufferData_ScalarDeletingDestructor(unsigned int flags)
 {
     NiRenderTargetGroup* p = this;
     FUN_00ee8560();
@@ -187,14 +190,15 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 void __stdcall AppendCameraPathEntries(StrArr*);
-char* __cdecl FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_2(const char*);
 // @fnv 0x00ee8800
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysGravityStrengthCtlr::GetViewerStrings | NiPSysGravityStrengthCtlr.obj | fnv360_0721_retail, objrun_open, low
 // pdb params: pkStrings
-void __stdcall FUN_00ee8800(StrArr* pkStrings)
+void __stdcall NiPSysGravityStrengthCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     AppendCameraPathEntries(pkStrings);
-    char* pString = FUN_00a7d330(*(const char**)&g_012708ec);
+    char* pString = NiGetViewerString_2(*(const char**)&g_012708ec);
     unsigned int size = pkStrings->m_usSize;
     unsigned int max = pkStrings->m_usMax;
     if (size >= max)
@@ -579,13 +583,13 @@ struct SpawnedObject
     int m_1c;
 };
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 SpawnedObject* __fastcall FUN_00ee8500(void* mem);
 
 // @fnv 0x00ee8760
 // pdb: NiRenderTargetGroup::Create | NiRenderTargetGroup.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: pkBuffer, apkRenderer, pkDSBuffer
-SpawnedObject* __cdecl FUN_00ee8760(void* a1, SourceObject* apSource, void* a3)
+SpawnedObject* __cdecl NiRenderTargetGroup_Create_2(void* a1, SourceObject* apSource, void* a3)
 {
     if (apSource == 0)
     {
@@ -600,7 +604,7 @@ SpawnedObject* __cdecl FUN_00ee8760(void* a1, SourceObject* apSource, void* a3)
         return 0;
     }
     SpawnedObject* pSpawned;
-    void* mem = FUN_00aa13e0(0x28);
+    void* mem = NiMemObject_OperatorNew(0x28);
     if (mem != 0)
     {
         pSpawned = FUN_00ee8500(mem);

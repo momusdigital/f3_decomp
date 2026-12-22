@@ -101,7 +101,7 @@ struct S_00d3f780_Obj
     int unk4;
     S_00d3f780_Owner* unk8;
     unsigned short unkC;
-    void FUN_00d3f780(S_00d3f780_In* a, S_00d3f780_In* b, S_00d3f780_C* c, S_00d3f780_D* d);
+    void hkpSphereSphereAgent_processCollision(S_00d3f780_In* a, S_00d3f780_In* b, S_00d3f780_C* c, S_00d3f780_D* d);
 };
 
 // ---------------------------------------------------------------------------
@@ -119,7 +119,7 @@ extern "C" double __cdecl sqrt(double);
 // ---------------------------------------------------------------------------
 
 // @f3 0x009c9910
-// Proposed name (inferred, medium confidence): hkpSphereSphereAgent::processCollision
+// name: inferred, medium confidence: hkpSphereSphereAgent::processCollision
 #include <windows.h>
 #include <math.h>
 struct Vec_9c9910 { __declspec(align(16)) float x; float y,z,w;
@@ -130,7 +130,7 @@ extern const char DAT_00e7f30c[], DAT_00e32798[];
 extern const Vec_9c9910 DAT_010f3370;
 unsigned __int64 __cdecl __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
-void S_00d3f780_Obj::FUN_00d3f780(S_00d3f780_In* a,S_00d3f780_In* b,S_00d3f780_C* c,S_00d3f780_D* d) {
+void S_00d3f780_Obj::hkpSphereSphereAgent_processCollision(S_00d3f780_In* a,S_00d3f780_In* b,S_00d3f780_C* c,S_00d3f780_D* d) {
  volatile unsigned int tick;
  float inv=1.0f;
  {

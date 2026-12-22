@@ -90,8 +90,8 @@ struct P03MM
 extern P03MM g_memoryManager;
 
 // @fnv 0x00a6ef50
-// Proposed name (inferred, medium confidence): NiTFixedStringMap::NewItem
-void* __cdecl FUN_00a6ef50()
+// name: inferred, medium confidence: NiTFixedStringMap::NewItem
+void* __cdecl NiTFixedStringMap_NewItem()
 {
     void* p = g_memoryManager.Allocate(0xC);
     if (!p)
@@ -267,7 +267,7 @@ void __cdecl FUN_00a6e8e0(S_00a6e8e0_Object* object, S_00a6e8e0_Palette* palette
         FUN_00a6e8e0((S_00a6e8e0_Object*)children->m_children[i], palette);
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern "C" void* __cdecl FUN_00aa1070(unsigned int size);
 extern "C" void* __cdecl FUN_00ec61c0(void* buffer, int value, unsigned int size);
 extern "C" unsigned char DAT_01096284;
@@ -306,7 +306,7 @@ struct PaletteObject : PaletteBase
     void* scene;
     static __forceinline void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     __forceinline PaletteObject() throw() : PaletteBase(), hash(), scene(0)
     {}
@@ -474,13 +474,14 @@ inline void* FirstPos(const NiTFixedStringMap_NiAVObject___& m)
 
 struct PaletteShell : public NiDefaultAVObjectPalette
 {
-    void FUN_00a6e5b0(CloningProcess& kCloning);
+    void NiDefaultAVObjectPalette_ProcessClone(CloningProcess& kCloning);
 };
 
 // @fnv 0x00a6e5b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDefaultAVObjectPalette::ProcessClone | NiDefaultAVObjectPalette.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-void PaletteShell::FUN_00a6e5b0(CloningProcess& kCloning)
+void PaletteShell::NiDefaultAVObjectPalette_ProcessClone(CloningProcess& kCloning)
 {
     ((NiObjectCloneBase*)this)->ProcessClone(kCloning);
 
@@ -527,7 +528,7 @@ struct PaletteMap
     int unk04;
     void* unk08;
     unsigned int m_uiItemCount;
-    void* FUN_00ee8ac0();
+    void* NiTMapBase_GetFirstPos();
     void FUN_00a8f770(void** iterator, char** key, void** object);
 };
 class FUN_00a6e7b0_class
@@ -571,21 +572,21 @@ class FUN_00a6e7b0_class
     virtual int vf35(char** key);
     int unk04;
     PaletteMap m_map;
-    bool FUN_00a88a50(FUN_00a6e7b0_class* other);
+    bool Ni2DBuffer_IsEqual(FUN_00a6e7b0_class* other);
     bool NiDefaultAVObjectPalette_IsEqual(FUN_00a6e7b0_class* other);
 };
 // @fnv 0x00a6e7b0
 // pdb: NiDefaultAVObjectPalette::IsEqual | NiDefaultAVObjectPalette.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun) + skyrim(caller_sim), high
 bool FUN_00a6e7b0_class::NiDefaultAVObjectPalette_IsEqual(FUN_00a6e7b0_class* other)
 {
-    if (!FUN_00a88a50(other))
+    if (!Ni2DBuffer_IsEqual(other))
         return false;
     unsigned int num = m_map.m_uiItemCount;
     if (other->m_map.m_uiItemCount != num)
         return false;
     if (num)
     {
-        void* iterator = m_map.FUN_00ee8ac0();
+        void* iterator = m_map.NiTMapBase_GetFirstPos();
         if (iterator)
         {
             void(__stdcall * deallocate)(void*) = DAT_00fdf1c4;
@@ -619,8 +620,8 @@ struct StreamSaveShell : public NiStream
 
 struct PaletteSaveShell : public NiDefaultAVObjectPalette
 {
-    void FUN_00a6e6c0(NiStream& kStream);
-    void FUN_00a724d0(NiStream& kStream);
+    void NiDefaultAVObjectPalette_SaveBinary(NiStream& kStream);
+    void CombatProcedureUseCombatItem_InitLoadGame(NiStream& kStream);
 };
 
 typedef void(__thiscall* NiStreamLinkObject)(NiStream*, NiAVObject*);
@@ -632,11 +633,12 @@ template <class T> void WriteBinaryArray(NiBinaryStream& kOstr, const T* pValue,
 }
 
 // @fnv 0x00a6e6c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDefaultAVObjectPalette::SaveBinary | NiDefaultAVObjectPalette.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void PaletteSaveShell::FUN_00a6e6c0(NiStream& kStream)
+void PaletteSaveShell::NiDefaultAVObjectPalette_SaveBinary(NiStream& kStream)
 {
-    FUN_00a724d0(kStream);
+    CombatProcedureUseCombatItem_InitLoadGame(kStream);
 
     ((NiStreamLinkObject)kStream.m_ppVirtualMethodTable[12])(&kStream, m_pkScene);
 
@@ -674,7 +676,7 @@ struct ViewerMemoryManager
 };
 extern ViewerMemoryManager g_viewerMemoryManager;
 extern "C" int __cdecl sprintf(char*, const char*, ...);
-char* FUN_00a7d330(const char* pcName);
+char* NiGetViewerString_2(const char* pcName);
 extern const char* g_011f4a04;
 extern char* g_nullFixedStringHandle;
 struct ViewerStrings
@@ -747,16 +749,16 @@ struct PaletteHashViewer
 };
 struct NiDefaultAVObjectPaletteViewer : public NiDefaultAVObjectPalette
 {
-    void FUN_00a6ed90(ViewerStrings* pkStrings);
+    void NiDefaultAVObjectPalette_GetViewerStrings(ViewerStrings* pkStrings);
 };
 // Adds a formatted scene-name line and object-map keys to pkStrings, decrementing non-sentinel key handles.
 // @fnv 0x00a6ed90
 // pdb: NiDefaultAVObjectPalette::GetViewerStrings | NiDefaultAVObjectPalette.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
-void NiDefaultAVObjectPaletteViewer::FUN_00a6ed90(ViewerStrings* pkStrings)
+void NiDefaultAVObjectPaletteViewer::NiDefaultAVObjectPalette_GetViewerStrings(ViewerStrings* pkStrings)
 {
     ((PaletteBaseViewer*)this)->GetViewerStrings(pkStrings);
-    char* pcRTTI = FUN_00a7d330(g_011f4a04);
+    char* pcRTTI = NiGetViewerString_2(g_011f4a04);
     pkStrings->Add(pcRTTI);
     char* pcScene = (char*)g_viewerMemoryManager.Allocate(0x60);
     sprintf(pcScene, "m_pkScene = %s", m_pkScene->m_kName.m_kHandle ? m_pkScene->m_kName.m_kHandle : "UNKNOWN");

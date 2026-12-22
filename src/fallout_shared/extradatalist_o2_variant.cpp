@@ -138,7 +138,7 @@ template <class T> class MyList
 class B5Owner
 {
   public:
-    void FUN_00b5eed0(unsigned int key);
+    void ShadowSceneNode_RemoveLight(unsigned int key);
     void AddBound(const NiPointer<B5Item>& ptr);
     int unk000;
     int unk004;
@@ -269,7 +269,7 @@ class B5Owner
 // @fnv 0x00b5eed0
 // pdb: ShadowSceneNode::RemoveLight | ShadowSceneNode.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apLight
-void B5Owner::FUN_00b5eed0(unsigned int key)
+void B5Owner::ShadowSceneNode_RemoveLight(unsigned int key)
 {
     if (key == 0)
         return;

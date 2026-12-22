@@ -80,7 +80,7 @@ extern int DAT_01269cd8;
 
 // @fnv 0x00ddc820
 // pdb: hkpShapeDisplayViewer::getProcessTag | hkpShapeDisplayViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_00ddc820()
+int hkpShapeDisplayViewer_getProcessTag()
 {
     return DAT_01269cd8;
 }
@@ -112,7 +112,7 @@ __forceinline Singleton* GetSingleton()
     return reinterpret_cast<Singleton*>(FUN_00c85750());
 }
 void __cdecl ResizeAudioStream(Allocator* ctx, void* pVec, int elem);
-void __cdecl FUN_00c908c0(Allocator* ctx, void* pVec, int sz, int elem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(Allocator* ctx, void* pVec, int sz, int elem);
 struct SrcArr
 {
     int* m_pData;
@@ -207,7 +207,7 @@ __forceinline void ReserveChars(Allocator& allocator, CharVec* array, int count)
     if (cap < count)
     {
         int grown = cap + cap;
-        FUN_00c908c0(&allocator, array, count < grown ? grown : count, 1);
+        InitSetting_iMaxArrowsInQuiver(&allocator, array, count < grown ? grown : count, 1);
     }
 }
 struct Elem12
@@ -239,7 +239,7 @@ struct SObj
     int m_0c;
     int m_10;
 };
-void __cdecl FUN_00e0bd40(SObj* s, MiniStr* ms, int a, int b, Vec3* v3, void* g, Vec4* v4);
+void __cdecl hkObjectSerialize_writeObject(SObj* s, MiniStr* ms, int a, int b, Vec3* v3, void* g, Vec4* v4);
 struct Stream
 {
     void hkOArchive_write32u(int total);
@@ -728,7 +728,7 @@ struct Sbf00_Arr24
 extern int DAT_010d1508;
 extern int DAT_010d7e48;
 extern int DAT_010d7e28;
-void __cdecl FUN_00e0bd40(Sbf00_Ctx* a1, Sbf00_Name* a2, int a3, int a4, Sbf00_Sub* a5, void* a6, Sbf00_Arr24* a7);
+void __cdecl hkObjectSerialize_writeObject(Sbf00_Ctx* a1, Sbf00_Name* a2, int a3, int a4, Sbf00_Sub* a5, void* a6, Sbf00_Arr24* a7);
 struct SbfRef
 {
     void* m_pVtbl;

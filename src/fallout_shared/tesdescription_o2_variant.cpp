@@ -3,7 +3,7 @@
 
 #include "tesdescription_decls.h"
 extern "C" unsigned char DAT_011c54ba;
-unsigned char FUN_00401500();
+unsigned char AlchemyItem_CompareMagicItemData();
 struct TESObjectREFR;
 struct TESFullName : public BaseFormComponent
 {
@@ -63,7 +63,7 @@ struct FUN_00482c80_shell : public TESDescription
     void ClearParsedXML();
 };
 extern "C" unsigned char DAT_011c54ba;
-unsigned char FUN_00401500();
+unsigned char AlchemyItem_CompareMagicItemData();
 struct BSStr
 {
     bool Set(char const*, unsigned int);

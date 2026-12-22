@@ -6,7 +6,7 @@ struct hkInspectProcess;
 struct hkProcess;
 extern hkProcess* DAT_01269cd0;
 extern hkInspectProcess* DAT_01269cd4;
-void __cdecl FUN_00ddb710(hkProcess*);
+void __cdecl hkpWorldMemoryViewer_create(hkProcess*);
 struct hkProcessFactory
 {
     hkInspectProcess* __thiscall RegisterProcess(const char*, void(__cdecl*)(hkProcess*));
@@ -52,7 +52,7 @@ class hkSourceDDB6
     void* m_target;
 
     void FUN_00c90510() throw();
-    void FUN_00cd13c0(void(__cdecl* callback)(void*), void* userData) throw();
+    void InitSetting_sNoWaitInCombat(void(__cdecl* callback)(void*), void* userData) throw();
 };
 struct hkSourceListDDB6
 {
@@ -103,7 +103,7 @@ struct FnvCpu_FUN_00ddb710_CpuBlock
     unsigned short size;
     FnvCpu_FUN_00ddb710_CpuBlock* FUN_00ddb600(unsigned int value);
 };
-void* __cdecl FUN_00ddb710(unsigned int value);
+void* __cdecl hkpWorldMemoryViewer_create(unsigned int value);
 struct MemoryManager
 {
     virtual void unk0();
@@ -417,7 +417,7 @@ struct hkDisplayOStreamQ
     void hkOArchive_write8u(unsigned int cmd) throw();
     void FUN_00d607b0(const char* data, int size) throw();
 };
-int __cdecl FUN_00e0bd40(hkArrayStreamWriterQ* writer, hkStructureLayoutQ* layout, const void* object, int flags,
+int __cdecl hkObjectSerialize_writeObject(hkArrayStreamWriterQ* writer, hkStructureLayoutQ* layout, const void* object, int flags,
                          const void* original, const hkClassQ* pClassInfo, hkArrQ<hkObjectPatchQ>* patches) throw();
 struct hkInspectProcessQ
 {
@@ -480,7 +480,7 @@ int hkInspectProcessQ::FUN_00ddb770(const void* object, const hkClassQ* pClassIn
 
     hkArrQ<char> buffer;
     hkArrayStreamWriterQ writer(&buffer, 1);
-    int size = FUN_00e0bd40(&writer, &layout, object, 0, object, realClass, &patches);
+    int size = hkObjectSerialize_writeObject(&writer, &layout, object, 0, object, realClass, &patches);
     if (size != buffer.GetLogicalSize() || size < 1)
     {
         return -1;
@@ -523,30 +523,30 @@ Derived::Derived()
 typedef unsigned __int64 Wide;
 struct InputArchive
 {
-    void FUN_00dd8fe0(void* data, int width, int count);
-    int FUN_00dd90d0(void* data, int bytes);
+    void hkIArchive_readArrayGeneric(void* data, int width, int count);
+    int hkIArchive_readRaw(void* data, int bytes);
     __forceinline Wide readWide()
     {
         Wide value;
-        FUN_00dd8fe0(&value, 8, 1);
+        hkIArchive_readArrayGeneric(&value, 8, 1);
         return value;
     }
     __forceinline unsigned short readWord()
     {
         unsigned short value;
-        FUN_00dd8fe0(&value, 2, 1);
+        hkIArchive_readArrayGeneric(&value, 2, 1);
         return value;
     }
     __forceinline unsigned int ReadTag()
     {
         unsigned int value;
-        FUN_00dd8fe0(&value, 4, 1);
+        hkIArchive_readArrayGeneric(&value, 4, 1);
         return value;
     }
     __forceinline unsigned char readByte()
     {
         unsigned char value;
-        FUN_00dd8fe0(&value, 1, 1);
+        hkIArchive_readArrayGeneric(&value, 1, 1);
         return value;
     }
 };
@@ -578,7 +578,7 @@ static __forceinline HeapAllocator& getHeap()
 {
     return static_cast<HeapRouter*>(FUN_00c85750())->heap();
 }
-void __cdecl FUN_00c908c0(HeapAllocator&, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(HeapAllocator&, void*, int, int);
 void __cdecl ResizeAudioStream(HeapAllocator&, void*, int);
 template <class T> struct ListBase
 {
@@ -618,7 +618,7 @@ template <class T> struct ListBase
         if (getCapacity() < n)
         {
             int twice = 2 * getCapacity();
-            FUN_00c908c0(heap, this, n < twice ? twice : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(heap, this, n < twice ? twice : n, sizeof(T));
         }
     }
     __forceinline void resize(HeapAllocator& heap, int n)
@@ -682,7 +682,7 @@ template <class T> struct List : ListBase<T>
 struct MemberInfo;
 struct TypeInfo
 {
-    MemberInfo& FUN_00d46f60(int index);
+    MemberInfo& bhkBlendCollisionObjectAddRotation_SaveBinary(int index);
     const MemberInfo& FUN_00d46f20(int index) const;
 };
 struct MemberInfo
@@ -708,7 +708,7 @@ struct MemberInfo
         return subtype;
     }
 };
-static void* FUN_00ddb450(void* address, const List<unsigned short>& path, int depth, int kind,
+static void* _FindMemberItem(void* address, const List<unsigned short>& path, int depth, int kind,
                                                int subtype, const MemberInfo* field)
 {
     switch (kind)
@@ -737,7 +737,7 @@ static void* FUN_00ddb450(void* address, const List<unsigned short>& path, int d
     case 18: {
         int childIndex = path[depth + 1];
         void* child = static_cast<char*>(address) + childIndex * 16;
-        return FUN_00ddb450(child, path, depth + 1, 12, 0, field);
+        return _FindMemberItem(child, path, depth + 1, 12, 0, field);
     }
     case 20:
         return 0;
@@ -746,7 +746,7 @@ static void* FUN_00ddb450(void* address, const List<unsigned short>& path, int d
         int childIndex = path[depth + 1];
         List<char>* array = static_cast<List<char>*>(address);
         void* child = array->begin() + childIndex * field->GetTagValue();
-        return FUN_00ddb450(child, path, depth + 1, field->subtype, 0, field);
+        return _FindMemberItem(child, path, depth + 1, field->subtype, 0, field);
     }
     case 25: {
         const TypeInfo* type = field && field->type ? &field->FUN_00d86910() : 0;
@@ -754,7 +754,7 @@ static void* FUN_00ddb450(void* address, const List<unsigned short>& path, int d
         {
             int childIndex = path[depth + 1];
             const MemberInfo& child = type->FUN_00d46f20(childIndex);
-            return FUN_00ddb450(static_cast<char*>(address) + child.offset, path, depth + 1, child.kind, child.subtype,
+            return _FindMemberItem(static_cast<char*>(address) + child.offset, path, depth + 1, child.kind, child.subtype,
                                 &child);
         }
         break;
@@ -765,7 +765,7 @@ static void* FUN_00ddb450(void* address, const List<unsigned short>& path, int d
 void __cdecl FUN_00cb1260(void* destination, const void* source, int bytes);
 struct InspectInputBase
 {
-    virtual void FUN_00ddbae0(unsigned char);
+    virtual void hkInspectProcess_consumeCommand(unsigned char);
     int unk04;
     InputArchive* input;
     void* output;
@@ -776,7 +776,7 @@ struct InspectConsumer : hkReferencedObject, InspectInputBase
 {
     List<hkWrittenObjectQ> tracked;
     void* context;
-    virtual void FUN_00ddbae0(unsigned char command);
+    virtual void hkInspectProcess_consumeCommand(unsigned char command);
 };
 // @f3 0x00a638a0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -802,7 +802,7 @@ void __cdecl FUN_009234e0(void*,const void*,int);
 struct A63Input
 {
     void FUN_00a60ca0(void* data, int width, int count);
-    int FUN_00a60d90(void* data, int bytes);
+    int hkIArchive_readRaw(void* data, int bytes);
     __forceinline unsigned __int64 readWide()
     {
         unsigned __int64 value;
@@ -832,33 +832,33 @@ struct A63Input
 extern unsigned long DAT_010f3170;
 struct A63Heap {
  void* FUN_008f6d30(int bytes, int category);
- void FUN_008f6d90(void* data, int bytes, int category);
+ void hkThreadMemory_deallocateChunk(void* data, int bytes, int category);
 };
 static __forceinline A63Heap* A63heapNew() { return static_cast<A63Heap*>(TlsGetValue(DAT_010f3170)); }
-void __cdecl FUN_00901e90(void*, int, int);
-void __cdecl FUN_00901f10(void*, int);
-static __forceinline void A63releaseNew(void* p,int bytes) {A63heapNew()->FUN_008f6d90(p,bytes,23);}
+void __cdecl hkArrayUtil__reserve(void*, int, int);
+void __cdecl hkArrayUtil__reserveMore(void*, int);
+static __forceinline void A63releaseNew(void* p,int bytes) {A63heapNew()->hkThreadMemory_deallocateChunk(p,bytes,23);}
 template<class T> struct A63List {
  T* data; int size; int capacity;
  __forceinline A63List():data(0),size(0),capacity(0x80000000) {}
  __forceinline A63List(int n) { data=static_cast<T*>(A63heapNew()->FUN_008f6d30(n*sizeof(T),23));size=n;capacity=n; }
- __forceinline void dealloc(int count) { A63Heap* h=A63heapNew(); h->FUN_008f6d90(data,count*sizeof(T),23); }
+ __forceinline void dealloc(int count) { A63Heap* h=A63heapNew(); h->hkThreadMemory_deallocateChunk(data,count*sizeof(T),23); }
  __forceinline ~A63List() { if(!(capacity&0x80000000)) dealloc(capacity&0x3fffffff); }
- __forceinline void SetSizeAndGrow(int n) { if((capacity&0x3fffffff)<n) {int twice=2*(capacity&0x3fffffff); FUN_00901e90(this,n<twice?twice:n,sizeof(T));} size=n; }
+ __forceinline void SetSizeAndGrow(int n) { if((capacity&0x3fffffff)<n) {int twice=2*(capacity&0x3fffffff); hkArrayUtil__reserve(this,n<twice?twice:n,sizeof(T));} size=n; }
  __forceinline T& operator[](int i) {return data[i];}
  __forceinline const T& operator[](int i)const{return data[i];}
  __forceinline T* begin() {return data;}
  __forceinline int GetLogicalSize() const {return size;}
- __forceinline T& AllocatePair(){if(size==(capacity&0x3fffffff))FUN_00901f10(this,sizeof(T));return data[size++];}
+ __forceinline T& AllocatePair(){if(size==(capacity&0x3fffffff))hkArrayUtil__reserveMore(this,sizeof(T));return data[size++];}
  __forceinline void remove(int i){--size;data[i]=data[size];}
 };
 struct A63Consumer {
  virtual void baseSlot(); int unk04; A63Input* input; void* output; void* display; void* handler;
  A63List<A63Written> tracked; void* context;
- virtual void FUN_00ddbae0(unsigned char command);
+ virtual void hkInspectProcess_consumeCommand(unsigned char command);
 };
 struct A63Proc {
- int FUN_00a634a0(const void*,const A63Class*,hkBoolQ,A63List<A63Written>*);
+ int hkInspectProcess_writeObject(const void*,const A63Class*,hkBoolQ,A63List<A63Written>*);
 };
 extern const A63Class DAT_0116a994;
 
@@ -866,7 +866,7 @@ extern const A63Class DAT_0116a994;
 
 // pdb: hkInspectProcess::consumeCommand | hkInspectProcess.obj | fnv360_0822_retail, vtable, medium
 // pdb params: command
-void InspectConsumer::FUN_00ddbae0(unsigned char command)
+void InspectConsumer::hkInspectProcess_consumeCommand(unsigned char command)
 {
     using namespace f3m_00a638a0;
     switch (command)
@@ -882,13 +882,13 @@ void InspectConsumer::FUN_00ddbae0(unsigned char command)
         unsigned int bytes = reinterpret_cast<A63Input*>(this->input)->ReadTag();
         A63List<unsigned char> payload(bytes);
         payload.SetSizeAndGrow(bytes);
-        reinterpret_cast<A63Input*>(this->input)->FUN_00a60d90(payload.begin(), bytes);
+        reinterpret_cast<A63Input*>(this->input)->hkIArchive_readRaw(payload.begin(), bytes);
         if (objectID > 0 && classID > 0 && path.GetLogicalSize() > 0 && bytes > 0)
         {
             void* object = reinterpret_cast<void*>(unsigned int(objectID));
             A63Class* type = reinterpret_cast<A63Class*>(static_cast<unsigned int>(classID));
             const A63Member& field = type->hkClass_getMember(path[0]);
-            void* destination = ::FUN_00ddb450(static_cast<char*>(object) + field.getOffset(), reinterpret_cast<const ::List<unsigned short>&>(path), 0, field.getKind(),
+            void* destination = ::_FindMemberItem(static_cast<char*>(object) + field.getOffset(), reinterpret_cast<const ::List<unsigned short>&>(path), 0, field.getKind(),
                                              field.getSubtype(), reinterpret_cast<const ::MemberInfo*>(&field));
             if (destination)
                 FUN_009234e0(destination, payload.begin(), bytes);
@@ -905,7 +905,7 @@ void InspectConsumer::FUN_00ddbae0(unsigned char command)
             A63Class* type = reinterpret_cast<A63Class*>(unsigned int(classID));
             A63List<A63Written> visited;
             bool recurse = type == &DAT_0116a994 || (flags & 2);
-            reinterpret_cast<A63Proc*>(this)->FUN_00a634a0(
+            reinterpret_cast<A63Proc*>(this)->hkInspectProcess_writeObject(
                 object, type, recurse, &visited);
             int count = (*reinterpret_cast<A63List<A63Written>*>(&this->tracked)).GetLogicalSize();
             int i = 0;

@@ -12,7 +12,7 @@ struct NiBound
 {
     NiPoint3 m_kCenter;
     float m_fBoundRadius;
-    char* FUN_00a7fb20(const char* pPrefix);
+    char* NiBound_GetViewerString(const char* pPrefix);
 };
 void* _NiMalloc(unsigned int);
 int NiSprintf(char*, unsigned int, const char*, ...);
@@ -20,7 +20,7 @@ int NiSprintf(char*, unsigned int, const char*, ...);
 // @fnv 0x00a7fb20
 // pdb: NiBound::GetViewerString | NiBound.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pPrefix
-char* NiBound::FUN_00a7fb20(const char* pPrefix)
+char* NiBound::NiBound_GetViewerString(const char* pPrefix)
 {
     char* pString;
     unsigned int uiPrefixLen;

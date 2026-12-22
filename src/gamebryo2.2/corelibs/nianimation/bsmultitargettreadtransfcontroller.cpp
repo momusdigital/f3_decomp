@@ -19,14 +19,14 @@ GlobalObject_00a2e180::GlobalObject_00a2e180()
 
 struct FUN_00a35950_shell : public BSMultiTargetTreadTransfController
 {
-    void* FUN_00a35950();
+    void* TESTexture_GetDefaultPath();
 };
 
 extern int g_011f36e4;
 
 // @fnv 0x00a35950
 // pdb: TESTexture::GetDefaultPath | TESTexture.obj | fnv360_0721_beta, objrun, medium
-void* FUN_00a35950_shell::FUN_00a35950()
+void* FUN_00a35950_shell::TESTexture_GetDefaultPath()
 {
     return &g_011f36e4;
 }
@@ -229,11 +229,12 @@ struct Ctrl00a358b0
     char _0[52];
     Interp00a358b0* m_base;
     unsigned short m_num;
-    void __thiscall FUN_00a358b0(float afStartTime, float afEndTime);
+    void __thiscall BSMultiTargetTreadTransfController_GuaranteeTimeRange(float afStartTime, float afEndTime);
 };
 // @fnv 0x00a358b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSMultiTargetTreadTransfController::GuaranteeTimeRange | BSMultiTargetTreadTransfController.obj | tesv_win, objopen_prop, low
-void __thiscall Ctrl00a358b0::FUN_00a358b0(float afStartTime, float afEndTime)
+void __thiscall Ctrl00a358b0::BSMultiTargetTreadTransfController_GuaranteeTimeRange(float afStartTime, float afEndTime)
 {
     unsigned short us = 0;
     if (us < m_num)
@@ -300,9 +301,10 @@ struct InterpStub_00a2fac0
 };
 
 // @fnv 0x00a2fac0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformController::InterpolatorIsCorrectType | NiTransformController.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: pkInterpolator, usIndex
-bool __stdcall FUN_00a2fac0(InterpStub_00a2fac0* apInterpolator, unsigned short ausIndex)
+bool __stdcall NiTransformController_InterpolatorIsCorrectType(InterpStub_00a2fac0* apInterpolator, unsigned short ausIndex)
 {
     return apInterpolator->IsCorrectType();
 }
@@ -336,7 +338,7 @@ TreadEntry* FUN_00a35900_cls::FUN_00a35900(unsigned short usIndex, int aParam1, 
 }
 
 extern char DAT_01096694;
-void* __cdecl FUN_00aa13e0(unsigned int size) throw();
+void* __cdecl NiMemObject_OperatorNew(unsigned int size) throw();
 
 struct FUN_00a2f8c0
 {
@@ -367,7 +369,7 @@ struct TreadInterpolator : FUN_00a2f8c0
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     TreadInterpolator() throw()
     {
@@ -473,7 +475,7 @@ struct FUN_00a35fe0_shell
     Entry_00a35fe0** unk3C;
     unsigned short unk40;
 
-    unsigned short __thiscall FUN_00a35fe0(Target_00a35fe0* target, unsigned short id, void* value);
+    unsigned short __thiscall BSMultiTargetTreadTransfController_AddInterpolatorTarget(Target_00a35fe0* target, unsigned short id, void* value);
 };
 
 extern unsigned short DAT_01096320;
@@ -482,7 +484,7 @@ extern unsigned short DAT_01096320;
 // @fnv 0x00a35fe0
 // pdb: BSMultiTargetTreadTransfController::AddInterpolatorTarget | BSMultiTargetTreadTransfController.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apTarget, ausBlendIdx, apLink
-unsigned short __thiscall FUN_00a35fe0_shell::FUN_00a35fe0(Target_00a35fe0* target, unsigned short id, void* value)
+unsigned short __thiscall FUN_00a35fe0_shell::BSMultiTargetTreadTransfController_AddInterpolatorTarget(Target_00a35fe0* target, unsigned short id, void* value)
 {
     for (unsigned short index = 0; index < unk40; ++index)
     {
@@ -574,7 +576,7 @@ struct Holder
     Entry* m_14;
     Entry2* m_18;
     void AssignInterpolatorRef(unsigned int idx, SmartPtr<RefObj>& out) throw();
-    void FUN_00a32b80(unsigned int idx);
+    void NiControllerManager_RemoveSequence_2(unsigned int idx);
 };
 
 void Holder::AssignInterpolatorRef(unsigned int idx, SmartPtr<RefObj>& out) throw()
@@ -589,7 +591,7 @@ void Holder::AssignInterpolatorRef(unsigned int idx, SmartPtr<RefObj>& out) thro
 // @fnv 0x00a32b80
 // pdb: NiControllerManager::RemoveSequence | NiControllerManager.obj | fnv360_0721_retail, caller, medium
 // pdb params: pkSequence
-void Holder::FUN_00a32b80(unsigned int uiIndex)
+void Holder::NiControllerManager_RemoveSequence_2(unsigned int uiIndex)
 {
     SmartPtr<RefObj> sp;
     AssignInterpolatorRef(uiIndex, sp);
@@ -631,7 +633,7 @@ class NiQuaternion
   public:
     float w, x, y, z;
     void Slerp(float, const NiQuaternion&, const NiQuaternion&);
-    void FUN_004f0180(Mat112*);
+    void NiQuaternion_ToRotation(Mat112*);
 };
 extern Vec112 DAT_011a8400;
 extern NiQuaternion DAT_011f3704;
@@ -754,7 +756,7 @@ void Controller112::BSMultiTargetTreadTransfController_Update(float* time)
                         NiQuaternion rotation;
                         rotation.Slerp(1.0f - weight, rotation1, rotation0);
                         links[j]->node->position = position;
-                        rotation.FUN_004f0180(&links[j]->node->matrix);
+                        rotation.NiQuaternion_ToRotation(&links[j]->node->matrix);
                     }
                 }
             }
@@ -768,7 +770,7 @@ void __cdecl FUN_00aa10f0(void* p);
 
 struct S00a35960_Heap
 {
-    void __thiscall FUN_00aa4060(void* p);
+    void __thiscall MemoryManager_Deallocate(void* p);
 };
 
 struct S00a35960_Obj
@@ -804,12 +806,12 @@ void S00a35960_Cls::FUN_00a35960()
         }
         else
         {
-            ((S00a35960_Heap*)&DAT_011f6238)->FUN_00aa4060(h);
+            ((S00a35960_Heap*)&DAT_011f6238)->MemoryManager_Deallocate(h);
         }
     }
     for (unsigned short i = 0; i < m40; i++)
     {
-        ((S00a35960_Heap*)&DAT_011f6238)->FUN_00aa4060(m3c[i]);
+        ((S00a35960_Heap*)&DAT_011f6238)->MemoryManager_Deallocate(m3c[i]);
     }
     FUN_00aa10f0(m3c);
     FUN_00a6d290();

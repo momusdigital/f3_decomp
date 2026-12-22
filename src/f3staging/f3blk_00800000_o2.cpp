@@ -90,7 +90,7 @@ static void FUN_00817310(int i0,int i1,int i2,FaceBoxArg ba,FacePointArg pa,cons
  *t=bt;*sq=best;
  for(i=0;i<3;i++){p[i]+=bt*d[i];if(p[i]<-box.extent[i])p[i]=-box.extent[i];else if(p[i]>box.extent[i])p[i]=box.extent[i];}
 }
-static void FUN_00817a50(const OrientedBox& b,BoxVec3& p,DirArg da,FloatArg ta,FloatArg sa) {
+static void CaseNoZeros(const OrientedBox& b,BoxVec3& p,DirArg da,FloatArg ta,FloatArg sa) {
  float* t=ta.p; float* sq=sa.p;
  const BoxVec3& d=*da.p;
  BoxVec3 pm={p.x-b.extent[0],p.y-b.extent[1],p.z-b.extent[2]};
@@ -171,7 +171,7 @@ static void FUN_00817d90(const OrientedBox* box, const BoxVec3* direction, float
 
 // pdb: NiSqrDistance::Compute | NiDistSegBox.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: kSeg, kBox, fSegParam, fBoxParam0, fBoxParam1, fBoxParam2
-float __cdecl FUN_00817e80(const S00eb50f0_Seg* apSegment, const OrientedBox* box, float* pfLParam, float* pfBParam0,
+float __cdecl NiSqrDistance_Compute_5(const S00eb50f0_Seg* apSegment, const OrientedBox* box, float* pfLParam, float* pfBParam0,
                            float* pfBParam1, float* pfBParam2)
 {
     BoxVec3 kDiff = S00eb50f0_Sub(apSegment->origin, box->center);
@@ -211,7 +211,7 @@ float __cdecl FUN_00817e80(const S00eb50f0_Seg* apSegment, const OrientedBox* bo
             {
                 if (kWorldPosition.z > 0.0f)
                 {
-                    PointArg pa={&kPnt}; DirArg da={&kWorldPosition}; FloatArg ta={pfLParam},sa={&fSqrDistance}; FUN_00817a50(*box, pa, da, ta, sa);
+                    PointArg pa={&kPnt}; DirArg da={&kWorldPosition}; FloatArg ta={pfLParam},sa={&fSqrDistance}; CaseNoZeros(*box, pa, da, ta, sa);
                 }
                 else
                     FUN_00817b60(*box, 0, 1, 2, kPnt, kWorldPosition, pfLParam, fSqrDistance);
@@ -276,17 +276,17 @@ float __cdecl FUN_00817e80(const S00eb50f0_Seg* apSegment, const OrientedBox* bo
 }   // namespace f3m_00817e80
 
 // @f3 0x0080a1f0
-// Proposed name (inferred, medium confidence): NiBoxBV::CreateFromStream
+// name: inferred, medium confidence: NiBoxBV::CreateFromStream
 namespace Task0893 {
 struct Point3 {float x,y,z;};
 extern Point3 DAT_00f725bc,DAT_0108ec68,DAT_00f72598,DAT_00f725a4,DAT_00f725b0;
 struct Volume {virtual void LoadBinary(void*);};
-struct Helper {Volume* FUN_00803570(const Point3&,const Point3&,const Point3&,const Point3&,const Point3&);};
-struct Manager {void* FUN_0086b930(unsigned int);};
+struct Helper {Volume* NiBoxBV_Constructor(const Point3&,const Point3&,const Point3&,const Point3&,const Point3&);};
+struct Manager {void* MemoryManager_Allocate(unsigned int);};
 extern Manager DAT_01090a78;
-Volume* FUN_0080a1f0(void* stream) {
- Helper* helper=(Helper*)DAT_01090a78.FUN_0086b930(0x40);
- Volume* volume=helper ? helper->FUN_00803570(DAT_00f725bc,DAT_0108ec68,DAT_00f72598,DAT_00f725a4,DAT_00f725b0):0;
+Volume* NiBoxBV_CreateFromStream(void* stream) {
+ Helper* helper=(Helper*)DAT_01090a78.MemoryManager_Allocate(0x40);
+ Volume* volume=helper ? helper->NiBoxBV_Constructor(DAT_00f725bc,DAT_0108ec68,DAT_00f72598,DAT_00f725a4,DAT_00f725b0):0;
  volume->LoadBinary(stream);
  return volume;
 }

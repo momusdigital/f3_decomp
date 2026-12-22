@@ -1,14 +1,14 @@
 #include "f3_common.h"
 // src/gamebryo2.2/corelibs/nianimation/nibsplinecompcolorinterpolator.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibsplinecompcolorinterpolator.cpp)
 
-char __stdcall FUN_00a50b10(char);
+char __stdcall NiPersistentSrcTextureRendererData_RegisterStreamables(char);
 
 // @fnv 0x00a51210
 // pdb: NiXenonPersistentSrcTextureRendererData::RegisterStreamables | NiXenonPersistentSrcTextureRendererData.obj | fnv360_0822_retail, objopen_prop, low, conflict (skyrim: NiDX9PersistentSrcTextureRendererData::RegisterStreamables)
 // pdb params: kStream
 char __stdcall FUN_00a51210(char acValue)
 {
-    char r = FUN_00a50b10(acValue);
+    char r = NiPersistentSrcTextureRendererData_RegisterStreamables(acValue);
     return r != 0;
 }
 
@@ -36,17 +36,17 @@ void NiBSplineColorInterpolator::CopyTo(FUN_00a50110_obj* apTarget, CloningProce
     *(int*)((char*)apTarget + 0x2c) = *(int*)((char*)this + 0x2c);
 }
 
-void __fastcall FUN_00a57f80(void*);
+void __fastcall NiD3DShader_Destructor(void*);
 void __cdecl _delete(void*, unsigned int);
 struct NiBSplineCompColorInterpolator
 {
     void* Destroy(unsigned int);
 };
-// Calls FUN_00a57f80 on this, frees this with _delete when bit 0 of a is set, and returns this.
+// Calls NiD3DShader_Destructor on this, frees this with _delete when bit 0 of a is set, and returns this.
 // @fnv 0x00a51780
 void* NiBSplineCompColorInterpolator::Destroy(unsigned int auiFlags)
 {
-    FUN_00a57f80(this);
+    NiD3DShader_Destructor(this);
     if (auiFlags & 1)
         _delete(this, 0x3c);
     return this;
@@ -98,7 +98,7 @@ struct NiObject
 };
 struct FUN_00a51cf0_obj
 {
-    bool FUN_00a51cf0(NiObject*);
+    bool NiBSplineColorInterpolator_IsEqual(NiObject*);
 };
 struct NiBSplineCompColorInterpolator
 {
@@ -113,7 +113,7 @@ bool NiBSplineCompColorInterpolator::IsEqual(NiObject* pkObject)
 {
     NiBSplineCompColorInterpolator* pkDest;
     unsigned int uiIndex;
-    if (!((FUN_00a51cf0_obj*)this)->FUN_00a51cf0(pkObject))
+    if (!((FUN_00a51cf0_obj*)this)->NiBSplineColorInterpolator_IsEqual(pkObject))
         return false;
     pkDest = (NiBSplineCompColorInterpolator*)pkObject;
     for (uiIndex = 0; uiIndex < 2; uiIndex++)
@@ -231,7 +231,7 @@ struct RgbaColor
 };
 struct NiBSplineData
 {
-    void FUN_00a526b0(float ratio, RgbaColor* values, unsigned int components, void* controls, unsigned int index,
+    void NiBSplineData_GetCompactedValueDegree3(float ratio, RgbaColor* values, unsigned int components, void* controls, unsigned int index,
                       float offset, float scale);
 };
 struct CompColorInterpolator
@@ -265,7 +265,7 @@ char CompColorInterpolator::EvaluateColor(float time, void*, RgbaColor* output)
     {
         RgbaColor values;
         RgbaColor sampledColor;
-        spline->FUN_00a526b0((time - startTime) / (endTime - startTime), &values, 4, controlData, startIndex, bias,
+        spline->NiBSplineData_GetCompactedValueDegree3((time - startTime) / (endTime - startTime), &values, 4, controlData, startIndex, bias,
                              multiplier);
         sampledColor.r = values.r;
         sampledColor.g = values.g;
@@ -278,7 +278,7 @@ char CompColorInterpolator::EvaluateColor(float time, void*, RgbaColor* output)
     return 1;
 }
 
-extern void* __cdecl FUN_00aa13e0(unsigned int);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern const float DAT_01099c2c;
 extern int DAT_01099c34;
 struct NiBSplineColorInterpolator_a51a60 : NiBSplineColorInterpolator
@@ -309,7 +309,7 @@ struct ColorInterpolatorLayout
 // pdb: NiBSplineCompColorInterpolator::CreateClone | NiBSplineCompColorInterpolator.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(caller_sim), high
 ColorInterpolatorLayout* ColorInterpolatorLayout::NiBSplineCompColorInterpolator_CreateClone(CloningProcess& process)
 {
-    ColorInterpolatorLayout* __restrict result = (ColorInterpolatorLayout*)FUN_00aa13e0(0x3c);
+    ColorInterpolatorLayout* __restrict result = (ColorInterpolatorLayout*)NiMemObject_OperatorNew(0x3c);
     if (result)
     {
         result->FUN_00a51ab0(0, 0xffff, 0);

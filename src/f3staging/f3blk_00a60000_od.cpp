@@ -177,7 +177,7 @@ void This::FUN_00a7e460(Owner* owner, Node* node, Out* out)
 }
 
 // @f3 0x00a7d850
-// Proposed name (inferred, low confidence): hkSimpleConstraintUtil_getPointVelocity
+// name: inferred, medium confidence (two separate readings agree): hkSimpleConstraintUtil_getPointVelocity
 namespace f3m_00a7d850 {
 namespace hk7d850 {
 struct hkQuadReal { float v[4]; };
@@ -295,7 +295,7 @@ __forceinline void rotInvX(hkVector4& o, const hkMatrix3& r, const hkVector4& b)
     o.m_quad.v[3] = 0;
 }
 }
-void __cdecl FUN_00a7d850(const Frames* f, const Body* a, const Body* b, hkVector4* out)
+void __cdecl hkSimpleConstraintUtil_getPointVelocity(const Frames* f, const Body* a, const Body* b, hkVector4* out)
 {
     int dd0 = 1;
     hkVector4 va;
@@ -314,6 +314,7 @@ void __cdecl FUN_00a7d850(const Frames* f, const Body* a, const Body* b, hkVecto
 }   // namespace f3m_00a7d850
 
 // @f3 0x00a6c820
+// name: medium confidence, the symbol link and a separate reading agree
 unsigned int __cdecl PackColorBigEndian(float, float, float, float);
 namespace ZA6C820 {
 struct TransformQ;
@@ -403,12 +404,12 @@ struct ArcQ
 };
 struct AllocatorQ
 {
-    void FUN_008f6d90(void*, int, int);
+    void hkThreadMemory_deallocateChunk(void*, int, int);
 };
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
 struct ArrayQ;
-void __cdecl FUN_00901e90(ArrayQ*, int, int);
+void __cdecl hkArrayUtil__reserve(ArrayQ*, int, int);
 struct ArrayQ
 {
     ArcQ** data;
@@ -421,12 +422,12 @@ struct ArrayQ
         {
             int n = capacity & 0x3fffffff;
             AllocatorQ* a = (AllocatorQ*)DAT_00d9b080(DAT_010f3170);
-            a->FUN_008f6d90(data, n * 4, 0x17);
+            a->hkThreadMemory_deallocateChunk(data, n * 4, 0x17);
         }
     }
     void push(ArcQ* p)
     {
-        FUN_00901e90(this, 1, 4);
+        hkArrayUtil__reserve(this, 1, 4);
         count = 1;
         data[0] = p;
     }
@@ -450,7 +451,7 @@ struct HandlerQ
 struct PrimitiveQ
 {
     int unk00, unk04, unk08, unk0c;
-    void FUN_00a8f460(HandlerQ*);
+    void hkpPrimitiveDrawer_setDisplayHandler(HandlerQ*);
 };
 extern VecQ DAT_01092a50;
 struct HingeQ
@@ -461,23 +462,23 @@ struct HingeQ
     MatrixQ rotationA, rotationB;
     PrimitiveQ primitive;
     ArcQ arc;
-    void FUN_00a6aa20(ConstraintQ*, TransformQ*, TransformQ*);
-    void FUN_00a6a7b0(int);
-    void FUN_00a6a750(int);
-    void FUN_00a6c820(ConstraintQ*, HandlerQ*, int);
+    void hkpConstraintDrawer_updateCommonParameters(ConstraintQ*, TransformQ*, TransformQ*);
+    void hkpConstraintDrawer_drawBodyFrames(int);
+    void hkpConstraintDrawer_drawPivots(int);
+    void hkpRagdollLimitsDrawer_drawConstraint(ConstraintQ*, HandlerQ*, int);
 };
 // pdb: hkpRagdollLimitsDrawer::drawConstraint | hkpRagdollLimitsDrawer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: constraint, displayHandler, id, tag
-void HingeQ::FUN_00a6c820(ConstraintQ* constraint, HandlerQ* handler, int tag)
+void HingeQ::hkpRagdollLimitsDrawer_drawConstraint(ConstraintQ* constraint, HandlerQ* handler, int tag)
 {
     DataQ* data = constraint->data;
-    primitive.FUN_00a8f460(handler);
+    primitive.hkpPrimitiveDrawer_setDisplayHandler(handler);
     TransformQ worldA, worldB;
-    FUN_00a6aa20(constraint, &worldA, &worldB);
+    hkpConstraintDrawer_updateCommonParameters(constraint, &worldA, &worldB);
     pivotB.hkVector4_setTransformedPos(&worldA, &DAT_01092a50);
     pivotA.hkVector4_setTransformedPos(&worldB, &DAT_01092a50);
-    FUN_00a6a7b0(tag);
-    FUN_00a6a750(tag);
+    hkpConstraintDrawer_drawBodyFrames(tag);
+    hkpConstraintDrawer_drawPivots(tag);
     VecQ axisA, axisB;
     const MatrixQ* rb = &data->rotB;
     axisA.hkVector4_setRotatedDir(&rotationB, &rb->getColumn(0));
@@ -513,6 +514,7 @@ void HingeQ::FUN_00a6c820(ConstraintQ* constraint, HandlerQ* handler, int tag)
 }
 
 // @f3 0x00a6ec10
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_00a6ec10 {
@@ -561,11 +563,11 @@ struct __declspec(align(16)) S00a6ec10_Transform
 
 struct S00a6ec10_ThreadMem
 {
-    void FUN_008f6d90(void* p, int nbytes, int cls);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls);
 };
 
-extern void __cdecl FUN_00901e90(void* arr, int n, int elemSize);
-extern int __cdecl FUN_00921880(float r, float g, float b, float a);
+extern void __cdecl hkArrayUtil__reserve(void* arr, int n, int elemSize);
+extern int __cdecl hkColor_rgbFromFloats(float r, float g, float b, float a);
 
 template <class T>
 struct S00a6ec10_Array
@@ -580,7 +582,7 @@ struct S00a6ec10_Array
         {
             int cap = getCapacity();
             S00a6ec10_ThreadMem* mem = (S00a6ec10_ThreadMem*)S00a6ec10_ns::FUN_00d9b080(DAT_010f3170);
-            mem->FUN_008f6d90(m_data, cap * sizeof(T), 0x17);
+            mem->hkThreadMemory_deallocateChunk(m_data, cap * sizeof(T), 0x17);
         }
     }
     int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
@@ -589,7 +591,7 @@ struct S00a6ec10_Array
         if (getCapacity() < n)
         {
             int cap2 = 2 * getCapacity();
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(T));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(T));
         }
         m_size = n;
     }
@@ -644,7 +646,7 @@ struct S00a6ec10_Input
 struct S00a6ec10_C0
 {
     int unk00;
-    void FUN_00a8f460(S00a6ec10_Display* display);
+    void hkpPrimitiveDrawer_setDisplayHandler(S00a6ec10_Display* display);
 };
 
 struct __declspec(align(16)) S00a6ec10_Viewer
@@ -666,26 +668,26 @@ struct __declspec(align(16)) S00a6ec10_Viewer
     int unkCC;
     S00a6ec10_Geom arc;
 
-    void FUN_00a6aa20(S00a6ec10_Input* input, S00a6ec10_Transform& a, S00a6ec10_Transform& b);
-    void FUN_00a6a7b0(int id);
-    void FUN_00a6a750(int id);
-    void FUN_00a6ec10(S00a6ec10_Input* input, S00a6ec10_Display* display, int id);
+    void hkpConstraintDrawer_updateCommonParameters(S00a6ec10_Input* input, S00a6ec10_Transform& a, S00a6ec10_Transform& b);
+    void hkpConstraintDrawer_drawBodyFrames(int id);
+    void hkpConstraintDrawer_drawPivots(int id);
+    void hkpLimitedHingeDrawer_drawConstraint(S00a6ec10_Input* input, S00a6ec10_Display* display, int id);
 };
 
 // pdb: hkpLimitedHingeDrawer::drawConstraint | hkpLimitedHingeDrawer.obj | fnv360_0822_retail, call_gap, low
 // pdb params: constraint, displayHandler, id, tag
-void S00a6ec10_Viewer::FUN_00a6ec10(S00a6ec10_Input* input, S00a6ec10_Display* display, int id)
+void S00a6ec10_Viewer::hkpLimitedHingeDrawer_drawConstraint(S00a6ec10_Input* input, S00a6ec10_Display* display, int id)
 {
     S00a6ec10_Constraint* data = input->constraint;
-    unkC0.FUN_00a8f460(display);
+    unkC0.hkpPrimitiveDrawer_setDisplayHandler(display);
 
     S00a6ec10_Transform transA;
     S00a6ec10_Transform transB;
-    FUN_00a6aa20(input, transA, transB);
+    hkpConstraintDrawer_updateCommonParameters(input, transA, transB);
     pivotA.hkVector4_setTransformedPos(transA, data->pivot90);
     pivotB.hkVector4_setTransformedPos(transB, data->pivot50);
-    FUN_00a6a7b0(id);
-    FUN_00a6a750(id);
+    hkpConstraintDrawer_drawBodyFrames(id);
+    hkpConstraintDrawer_drawPivots(id);
 
     S00a6ec10_Vec4 perp;
     S00a6ec10_Vec4 axis;
@@ -701,7 +703,7 @@ void S00a6ec10_Viewer::FUN_00a6ec10(S00a6ec10_Input* input, S00a6ec10_Display* d
         end.add4(pivotA);
         start.setMul4((float)(scale * -0.5), axis);
         start.add4(pivotA);
-        display->displayLine(start, end, FUN_00921880(0.0f, 0.5f, 1.0f, 1.0f), id);
+        display->displayLine(start, end, hkColor_rgbFromFloats(0.0f, 0.5f, 1.0f, 1.0f), id);
     }
 
     if (data->limitsEnabled)
@@ -735,6 +737,7 @@ void S00a6ec10_Viewer::FUN_00a6ec10(S00a6ec10_Input* input, S00a6ec10_Display* d
 }   // namespace f3m_00a6ec10
 
 // @f3 0x00a6c270
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 #include <windows.h>
 namespace ZA6C270 {
@@ -806,7 +809,7 @@ float limit1;};
 struct P1 { unsigned unk00,unk04,unk08;Mat* mat; };
 struct PtrVec { void** buf; int len; int cap; };
 struct Renderer { virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual void v14();virtual void v18();virtual void v1c();virtual void v20();virtual void v24();virtual void v28();virtual void v2c();virtual void draw(PtrVec*,unsigned,int); };
-struct DrawHelper {unsigned unk00,unk04,unk08,unk0c; void FUN_00a8f460(Renderer*);void FUN_00a8f9c0(const Vec*,const Vec*,const Vec*,unsigned,float,int);};
+struct DrawHelper {unsigned unk00,unk04,unk08,unk0c; void hkpPrimitiveDrawer_setDisplayHandler(Renderer*);void hkpPrimitiveDrawer_displayArrow(const Vec*,const Vec*,const Vec*,unsigned,float,int);};
 struct ArcShape {
 unsigned unk000;
 unsigned unk004;
@@ -843,12 +846,12 @@ unsigned unk07c;
 unsigned unk080;
 unsigned unk084;
 unsigned unk088;
-unsigned unk08c;void FUN_00a6ba40(float,float,int,const Vec*,const Vec*);};
+unsigned unk08c;void hkDisplayCone_setParameters(float,float,int,const Vec*,const Vec*);};
 struct Quad {void FUN_00a6b470(const Vec*,const Vec*,const Vec*,const Vec*);};
-struct Allocator {void FUN_008f6d90(void*,int,int);};
+struct Allocator {void hkThreadMemory_deallocateChunk(void*,int,int);};
 extern unsigned DAT_010f3170;
-extern void __cdecl FUN_00901e90(PtrVec*,int,int);
-extern unsigned __cdecl FUN_00921850(int,int,int,int);
+extern void __cdecl hkArrayUtil__reserve(PtrVec*,int,int);
+extern unsigned __cdecl hkColor_rgbFromChars(int,int,int,int);
 struct This {
 unsigned unk000;
 unsigned unk004;
@@ -874,20 +877,20 @@ DrawHelper mC0;
 ArcShape mD0;
 ArcShape m160;
 ArcShape m1f0;Quad m280;
-void FUN_00a6c270(P1*,Renderer*,int);
-void FUN_00a6aa20(P1*,Transform*,Transform*);
-void FUN_00a6a750(int);
+void hkpConstraintChainDrawer_drawConstraint(P1*,Renderer*,int);
+void hkpConstraintDrawer_updateCommonParameters(P1*,Transform*,Transform*);
+void hkpConstraintDrawer_drawPivots(int);
 };
 // pdb: hkpConstraintChainDrawer::drawConstraint | hkpConstraintChainDrawer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: constraint, displayHandler, id, tag
-void This::FUN_00a6c270(P1* p1,Renderer* renderer,int tag) {
+void This::hkpConstraintChainDrawer_drawConstraint(P1* p1,Renderer* renderer,int tag) {
  Mat* mat=p1->mat;
  // Fake match: the const copy of the handler and the two named rotation references below only steer product operand order.
  Renderer* const rend=renderer;
  Vec* anchor;
- mC0.FUN_00a8f460(rend);
- { Transform a,b;FUN_00a6aa20(p1,&a,&b);(anchor=&m50)->hkVector4_setTransformedPos(&a,&DAT_01092a50);m40.hkVector4_setTransformedPos(&b,&DAT_01092a50); }
- FUN_00a6a750(tag);
+ mC0.hkpPrimitiveDrawer_setDisplayHandler(rend);
+ { Transform a,b;hkpConstraintDrawer_updateCommonParameters(p1,&a,&b);(anchor=&m50)->hkVector4_setTransformedPos(&a,&DAT_01092a50);m40.hkVector4_setTransformedPos(&b,&DAT_01092a50); }
+ hkpConstraintDrawer_drawPivots(tag);
  const Rotation& rA=m60;
  const Rotation& rB=m90;
  const Rotation& b=mat->rotationB;
@@ -900,29 +903,29 @@ void This::FUN_00a6c270(P1* p1,Renderer* renderer,int tag) {
  Vec temp;temp.setCross(a.col1,a.col0);temp.normalize();
  Vec t90;t90.hkVector4_setRotatedDir(&rA,&temp);
  Vec tc0;tc0.hkVector4_setRotatedDir(&rA,&(*(const Rotation* volatile*)&aHome)->col0);
- mC0.FUN_00a8f9c0(anchor,&t80,&t70,0xff008000,size,tag);
- mC0.FUN_00a8f9c0(&m40,&tc0,&t90,FUN_00921850(255,255,0,255),size,tag);
- mD0.FUN_00a6ba40(mat->angle,DAT_00dbe1e0,24,&t80,anchor);
+ mC0.hkpPrimitiveDrawer_displayArrow(anchor,&t80,&t70,0xff008000,size,tag);
+ mC0.hkpPrimitiveDrawer_displayArrow(&m40,&tc0,&t90,hkColor_rgbFromChars(255,255,0,255),size,tag);
+ mD0.hkDisplayCone_setParameters(mat->angle,DAT_00dbe1e0,24,&t80,anchor);
  Vec scale;scale.fill(DAT_00dbea4c);
  Quad* quad=&m280;quad->FUN_00a6b470(&t60,&t70,anchor,&scale);
  float limit0=mat->limit0;
- m160.FUN_00a6ba40((float)(DAT_00dce6b8-(double)absReal(mat->limit1)),DAT_00dbe1e0,24,&t60,anchor);
+ m160.hkDisplayCone_setParameters((float)(DAT_00dce6b8-(double)absReal(mat->limit1)),DAT_00dbe1e0,24,&t60,anchor);
  t60.x=-t60.x;t60.y=-t60.y;t60.z=-t60.z;t60.w=-t60.w;
- m1f0.FUN_00a6ba40((float)(DAT_00dce6b8-(double)absReal(limit0)),DAT_00dbe1e0,24,&t60,anchor);
+ m1f0.hkDisplayCone_setParameters((float)(DAT_00dce6b8-(double)absReal(limit0)),DAT_00dbe1e0,24,&t60,anchor);
  PtrVec vec1,vec3,vec2;
  vec1.buf=0;vec1.len=0;vec1.cap=0x80000000;
  vec3.buf=0;vec3.len=0;vec3.cap=0x80000000;
  vec2.buf=0;vec2.len=0;vec2.cap=0x80000000;
- FUN_00901e90(&vec1,1,4);vec1.len=1;
- if((vec2.cap&0x3fffffff)<1) {int n=(vec2.cap&0x3fffffff)*2;if(n<=1)n=1;FUN_00901e90(&vec2,n,4);}vec2.len=1;
- if((vec3.cap&0x3fffffff)<2) {int n=(vec3.cap&0x3fffffff)*2;if(n<=2)n=2;FUN_00901e90(&vec3,n,4);}vec3.len=2;
+ hkArrayUtil__reserve(&vec1,1,4);vec1.len=1;
+ if((vec2.cap&0x3fffffff)<1) {int n=(vec2.cap&0x3fffffff)*2;if(n<=1)n=1;hkArrayUtil__reserve(&vec2,n,4);}vec2.len=1;
+ if((vec3.cap&0x3fffffff)<2) {int n=(vec3.cap&0x3fffffff)*2;if(n<=2)n=2;hkArrayUtil__reserve(&vec3,n,4);}vec3.len=2;
  vec1.buf[0]=&mD0;vec3.buf[0]=&m160;vec3.buf[1]=&m1f0;vec2.buf[0]=quad;
- renderer->draw(&vec1,0xffffff00,tag);renderer->draw(&vec3,0xffff0000,tag);renderer->draw(&vec2,FUN_00921850(255,0,255,255),tag);
- if(!(vec2.cap&0x80000000)) {int capacity=vec2.cap&0x3fffffff;Allocator* heap=(Allocator*)TlsGetValue(DAT_010f3170);heap->FUN_008f6d90(vec2.buf,capacity*4,23);}
- if(!(vec3.cap&0x80000000)) {int capacity=vec3.cap&0x3fffffff;Allocator* heap=(Allocator*)TlsGetValue(DAT_010f3170);heap->FUN_008f6d90(vec3.buf,capacity*4,23);}
+ renderer->draw(&vec1,0xffffff00,tag);renderer->draw(&vec3,0xffff0000,tag);renderer->draw(&vec2,hkColor_rgbFromChars(255,0,255,255),tag);
+ if(!(vec2.cap&0x80000000)) {int capacity=vec2.cap&0x3fffffff;Allocator* heap=(Allocator*)TlsGetValue(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(vec2.buf,capacity*4,23);}
+ if(!(vec3.cap&0x80000000)) {int capacity=vec3.cap&0x3fffffff;Allocator* heap=(Allocator*)TlsGetValue(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(vec3.buf,capacity*4,23);}
  // Fake match: dead call, see discardedCrossTerms above.
  discardedCrossTerms(m60.col1,m90.col2);
- if(!(vec1.cap&0x80000000)) {int capacity=vec1.cap&0x3fffffff;Allocator* heap=(Allocator*)TlsGetValue(DAT_010f3170);heap->FUN_008f6d90(vec1.buf,capacity*4,23);}
+ if(!(vec1.cap&0x80000000)) {int capacity=vec1.cap&0x3fffffff;Allocator* heap=(Allocator*)TlsGetValue(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(vec1.buf,capacity*4,23);}
 }
 
 }
@@ -1025,8 +1028,8 @@ struct ThreadMemory {
     void* geometryFreeList;
     int geometryFreeCount;
     void* FUN_008f6d30(int bytes,int memoryClass) throw();
-    void FUN_008f6d90(void* data,int byteSize,int memoryClass) throw();
-    void* FUN_008f6800(int sizeClass,int memoryClass) throw();
+    void hkThreadMemory_deallocateChunk(void* data,int byteSize,int memoryClass) throw();
+    void* hkThreadMemory_onRowEmpty(int sizeClass,int memoryClass) throw();
     __forceinline void* AllocateChunk3() {
         void* slot=geometryFreeList;
         if (slot) {
@@ -1034,15 +1037,15 @@ struct ThreadMemory {
             geometryFreeList=*static_cast<void**>(slot);
             return slot;
         }
-        return FUN_008f6800(3,0x27);
+        return hkThreadMemory_onRowEmpty(3,0x27);
     }
 };
 extern unsigned long DAT_010f3170;
 __forceinline ThreadMemory* GetMemory() {
     return static_cast<ThreadMemory*>(TlsGetValue(DAT_010f3170));
 }
-void __cdecl FUN_00901e90(void* array,int capacity,int elementBytes) throw();
-void __cdecl FUN_00901f10(void* array,int elementBytes) throw();
+void __cdecl hkArrayUtil__reserve(void* array,int capacity,int elementBytes) throw();
+void __cdecl hkArrayUtil__reserveMore(void* array,int elementBytes) throw();
 template<class T> struct Array {
     T* data;
     int size;
@@ -1054,7 +1057,7 @@ template<class T> struct Array {
         if (capacity<needed) {
             int grown=capacity*2;
             int target=(needed<grown)?grown:needed;
-            FUN_00901e90(this,target,sizeof(T));
+            hkArrayUtil__reserve(this,target,sizeof(T));
         }
     }
     __forceinline void Resize(int count) {Reserve(count);size=count;}
@@ -1065,13 +1068,13 @@ template<class T> struct Array {
     }
     __forceinline T& ExpandOne() {return *ExpandBy(1);}
     __forceinline void Append(const T& value) {
-        if (size==Capacity()) FUN_00901f10(this,sizeof(T));
+        if (size==Capacity()) hkArrayUtil__reserveMore(this,sizeof(T));
         data[size]=value;
         ++size;
     }
     __forceinline void Release() {
         if ((capacityFlags&0x80000000u)==0)
-            GetMemory()->FUN_008f6d90(data,Capacity()*sizeof(T),0x17);
+            GetMemory()->hkThreadMemory_deallocateChunk(data,Capacity()*sizeof(T),0x17);
     }
     __forceinline T* Begin() {return data;}
 };
@@ -1207,7 +1210,7 @@ struct SegmentShape : Shape {
     float radius,secondRadius;
     unsigned int unk18,unk1c;
     Vec4 first,second;
-    float FUN_009e5240() const throw();
+    float hkpCylinderShape_getCylinderRadius() const throw();
     __forceinline float GetRadius() const {return radius;}
 };
 struct BoxShape : Shape {unsigned int unk10,unk14,unk18,unk1c;Vec4 halfExtents;};
@@ -1266,8 +1269,8 @@ struct Builder {
     unsigned int unk00,unk04;
     int detailA,detailB;
     DisplayMesh* cachedMesh;
-    DisplayMesh* FUN_00a65650(Array<DisplayObject*>& output) throw();
-    void FUN_00a65740(const Shape* shape,const Transform& parent,Array<DisplayObject*>& output);
+    DisplayMesh* hkpShapeDisplayBuilder_getCurrentRawGeometry(Array<DisplayObject*>& output) throw();
+    void hkpShapeDisplayBuilder_buildShapeDisplay(const Shape* shape,const Transform& parent,Array<DisplayObject*>& output);
 };
 typedef void (__cdecl* ShapeCallback)(const Shape*,const Transform&,Array<DisplayObject*>&,Builder*);
 struct Handler {ShapeCallback callback;int type;};
@@ -1277,7 +1280,7 @@ extern Registry* DAT_0116c4a0;
 
 // pdb: hkpShapeDisplayBuilder::buildShapeDisplay | hkpShapeDisplayBuilder.obj | fnv360_0822_retail, objrun, medium
 // pdb params: shape, transform, displayGeometries
-void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<DisplayObject*>& output)
+void Builder::hkpShapeDisplayBuilder_buildShapeDisplay(const Shape* shape,const Transform& parent,Array<DisplayObject*>& output)
 {
     switch (shape->type)
     {
@@ -1355,7 +1358,7 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
         Vec4 second;
         second.hkVector4_setTransformedPos(parent,cylinder->first);
         DisplayCylinder* display = new (AllocateRef<DisplayCylinder>()) DisplayCylinder(first,second,
-                                                                                      cylinder->FUN_009e5240(),9,1);
+                                                                                      cylinder->hkpCylinderShape_getCylinderRadius(),9,1);
         display->transform.FUN_008fda60(parent);
         output.Append(display);
         return;
@@ -1363,7 +1366,7 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
     case 23:
     {
         const RayShape* rays = static_cast<const RayShape*>(shape);
-        Geometry* geometry = FUN_00a65650(output)->geometry;
+        Geometry* geometry = hkpShapeDisplayBuilder_getCurrentRawGeometry(output)->geometry;
         int base = 0;
         for (int i=0;i<rays->count;++i)
         {
@@ -1406,7 +1409,7 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
         local.translation = translated->translation;
         Transform combined;
         combined.hkTransform_setMul(parent,local);
-        FUN_00a65740(translated->child,combined,output);
+        hkpShapeDisplayBuilder_buildShapeDisplay(translated->child,combined,output);
         return;
     }
     case 13:
@@ -1414,7 +1417,7 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
         const ConvexTransformShape* transformed = static_cast<const ConvexTransformShape*>(shape);
         Transform combined;
         combined.hkTransform_setMul(parent,transformed->local);
-        FUN_00a65740(transformed->child,combined,output);
+        hkpShapeDisplayBuilder_buildShapeDisplay(transformed->child,combined,output);
         return;
     }
     case 28:
@@ -1422,13 +1425,13 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
         const TransformShape* transformed = static_cast<const TransformShape*>(shape);
         Transform combined;
         combined.hkTransform_setMul(parent,transformed->local);
-        FUN_00a65740(transformed->child,combined,output);
+        hkpShapeDisplayBuilder_buildShapeDisplay(transformed->child,combined,output);
         return;
     }
     case 26:
     {
         const ChildShape* wrapper = static_cast<const ChildShape*>(shape);
-        FUN_00a65740(wrapper->child,parent,output);
+        hkpShapeDisplayBuilder_buildShapeDisplay(wrapper->child,parent,output);
         return;
     }
     case 9:
@@ -1442,7 +1445,7 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
             do
             {
                 const Shape* child = container->GetChild(key,scratch);
-                FUN_00a65740(child,parent,output);
+                hkpShapeDisplayBuilder_buildShapeDisplay(child,parent,output);
                 key = container->NextKey(key);
             } while (key!=0xffffffffu);
         }
@@ -1459,14 +1462,14 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
         for (unsigned int key=container->FirstKey();key!=0xffffffffu;key=container->NextKey(key))
         {
             const Shape* child = container->GetChild(key,scratch);
-            FUN_00a65740(child,parent,output);
+            hkpShapeDisplayBuilder_buildShapeDisplay(child,parent,output);
         }
         return;
     }
     case 4:
     {
         const TriangleShape* triangle = static_cast<const TriangleShape*>(shape);
-        Geometry* geometry = FUN_00a65650(output)->geometry;
+        Geometry* geometry = hkpShapeDisplayBuilder_getCurrentRawGeometry(output)->geometry;
         const int firstVertex = geometry->vertices.size;
         geometry->vertices.ExpandOne().hkVector4_setTransformedPos(parent,triangle->vertices[0]);
         geometry->vertices.ExpandOne().hkVector4_setTransformedPos(parent,triangle->vertices[1]);
@@ -1550,7 +1553,7 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
     case 14:
     {
         const HeightfieldShape* heightfield = static_cast<const HeightfieldShape*>(shape);
-        Geometry* geometry = FUN_00a65650(output)->geometry;
+        Geometry* geometry = hkpShapeDisplayBuilder_getCurrentRawGeometry(output)->geometry;
         Vec4 scale = heightfield->scale;
 
         for (int i=0;i<heightfield->xCount-1;i++)
@@ -2514,7 +2517,7 @@ extern "C" __forceinline void __cdecl hkPoweredChain_ComputeConstraintMatrix_Nex
 }
 // pdb: hkPoweredChain_BuildConstraintMatrixAndLuDecomposition | hkpPoweredChainSolverUtil.obj | fnv360_1110_retail, objrun, medium
 // pdb params: numConstraints, cfm, motorsState, j, jAng, va, accumsBase, triples, bufferSize
-void __cdecl FUN_00a7bcf0( int numConstraints, const hkpCfmParam& cfm, hkp3dAngularMotorSolverInfo* motorsState, hkp1Lin2AngJacobian* __restrict j, hkp2AngJacobian* __restrict jAng, hkpVelocityAccumulatorOffset* __restrict va, const hkpVelocityAccumulator* accumsBase, hkpConstraintChainMatrix6Triple* triples, int bufferSize )
+void __cdecl hkPoweredChain_BuildConstraintMatrixAndLuDecomposition( int numConstraints, const hkpCfmParam& cfm, hkp3dAngularMotorSolverInfo* motorsState, hkp1Lin2AngJacobian* __restrict j, hkp2AngJacobian* __restrict jAng, hkpVelocityAccumulatorOffset* __restrict va, const hkpVelocityAccumulator* accumsBase, hkpConstraintChainMatrix6Triple* triples, int bufferSize )
 {
 	hkMatrix6 mtxPrevOffdiag; mtxPrevOffdiag.setZero();
 	hkMatrix6* triplePrevUpper = &mtxPrevOffdiag;
@@ -2543,7 +2546,7 @@ void __cdecl FUN_00a7bcf0( int numConstraints, const hkpCfmParam& cfm, hkp3dAngu
 }   // namespace f3m_00a7bcf0
 
 // @f3 0x00a72e90
-// Proposed name (inferred, medium confidence): hkpMultiRayShape::getAabbImpl
+// name: inferred, medium confidence: hkpMultiRayShape::getAabbImpl
 // 0x00a72e90: hkpMultiRayShape::getAabbImpl(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
 // of Havok 5.5.0 (hkpCollide, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Transforms the start and end points of all rays into world space (into a local 16-ray inplace array) and returns
@@ -3529,7 +3532,7 @@ class hkpMultiRayShape : public hkpShape
 		};
 	public:
 		hkpMultiRayShape( const Ray* rays, int nRays, hkReal rayPenetrationDistance = 0.0f );
- 		void FUN_00a72e90( const hkTransform& localToWorld, hkReal tolerance, hkAabb& out  ) const;
+ 		void hkpMultiRayShape_getAabbImpl( const hkTransform& localToWorld, hkReal tolerance, hkAabb& out  ) const;
 		virtual void calcStatistics( hkStatisticsCollector* collector) const;
 		inline const hkArray<Ray>& getRays() const{ return m_rays; }
 		inline hkReal getRayPenetrationDistance() const{ return m_rayPenetrationDistance; }
@@ -3560,7 +3563,7 @@ inline void __cdecl hkVector4Util::transformPoints( const hkTransform& t, const 
 		vectorsOut[i]._setTransformedPos( unaliased, vectorsIn[i] );
 	} while( --i >= 0 );
 }
-void hkpMultiRayShape::FUN_00a72e90( const hkTransform& localToWorld, hkReal tolerance, hkAabb& out ) const
+void hkpMultiRayShape::hkpMultiRayShape_getAabbImpl( const hkTransform& localToWorld, hkReal tolerance, hkAabb& out ) const
 {
 	hkInplaceArrayAligned16<Ray,16> worldRays;
 	worldRays.setSize( m_rays.getSize() );
@@ -5184,7 +5187,7 @@ void hkpReorientAction::hkpReorientAction_applyAction( const hkStepInfo& stepInf
 }  // namespace f3m_00a73380
 
 // @f3 0x00a694a0
-// FUN_00a694a0 = the game's build of Havok 5.5.0 hkpConvexRadiusBuilder::buildShapeDisplay (hkpUtilities.lib,
+// hkpConvexRadiusBuilder_buildShapeDisplay = the game's build of Havok 5.5.0 hkpConvexRadiusBuilder::buildShapeDisplay (hkpUtilities.lib,
 // hkpConvexRadiusBuilder.obj), written from the SDK library's debug records and the Havok 5.5.0 SDK headers
 // (preprocessed and cut by tools\hktrim.py; data members and virtual functions kept). The three file-static
 // helpers are defined static here, which gives their calls the private register conventions of the original.
@@ -5192,7 +5195,7 @@ void hkpReorientAction::hkpReorientAction_applyAction( const hkStepInfo& stepInf
 // The convex-vertices test is written currentDist > ( RADIUS_EPSILON - convexRadius ): the parentheses emit no code
 // (the SDK library's unoptimized build is unchanged by them) but set the x87 operand order at plane 0 of the triangle case;
 // with them this source also reproduces the SDK library's release object exactly (hkcheck.py release: MATCH).
-// void hkpConvexRadiusBuilder::FUN_00a694a0(class hkpShape const *,class hkTransform const &,class hkArray<class hkDisplayGeometry *> &)  (?FUN_00a694a0@hkpConvexRadiusBuilder@@QAEXPBVhkpShape@@ABVhkTransform@@AAV?$hkArray@PAVhkDisplayGeometry@@@@@Z; Havok 5.5.0 hkpUtilities.lib / hkpConvexRadiusBuilder.obj)
+// void hkpConvexRadiusBuilder::hkpConvexRadiusBuilder_buildShapeDisplay(class hkpShape const *,class hkTransform const &,class hkArray<class hkDisplayGeometry *> &)  (?hkpConvexRadiusBuilder_buildShapeDisplay@hkpConvexRadiusBuilder@@QAEXPBVhkpShape@@ABVhkTransform@@AAV?$hkArray@PAVhkDisplayGeometry@@@@@Z; Havok 5.5.0 hkpUtilities.lib / hkpConvexRadiusBuilder.obj)
 // reduced by hktrim.py from sdk_game2.cpp; compile: cl -c -Ox -Ob1 -Oi -Ot -GF -MT -GS- -Z7 -TP -X
 typedef float  hkReal;
 typedef signed short	hkInt16;
@@ -5891,7 +5894,7 @@ class hkpConvexRadiusBuilder: public hkReferencedObject
 			                class MustEndWithSemiColon;
 			float m_minVisibleRadius;
 		};
-		void FUN_00a694a0(				const hkpShape* shape,
+		void hkpConvexRadiusBuilder_buildShapeDisplay(				const hkpShape* shape,
 											const hkTransform& transform,
 											hkArray<hkDisplayGeometry*>& displayGeometries);
 	protected:
@@ -6642,7 +6645,7 @@ static hkDisplayConvex* _createConvexDisplayFromPlanes( const hkArray<hkVector4>
 
 // pdb: hkpConvexRadiusBuilder::buildShapeDisplay | hkpConvexRadiusBuilder.obj | fnv360_0822_debug, objrun_prop, medium
 // pdb params: shape, transform, displayGeometries
-void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
+void hkpConvexRadiusBuilder::hkpConvexRadiusBuilder_buildShapeDisplay(		const hkpShape* shape,
 												const hkTransform& transform,
 												hkArray<hkDisplayGeometry*>& displayGeometries)
 {
@@ -6660,27 +6663,27 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 			const hkpConvexTranslateShape* ts = static_cast<const hkpConvexTranslateShape*>( shape );
 			hkTransform tst; tst.setIdentity();	tst.setTranslation( ts->getTranslation());
 			hkTransform T; T.setMul( transform, tst );
-			FUN_00a694a0( ts->getChildShape(), T, displayGeometries);
+			hkpConvexRadiusBuilder_buildShapeDisplay( ts->getChildShape(), T, displayGeometries);
 			break;
 		}
 		case HK_SHAPE_CONVEX_TRANSFORM:
 		{
 			const hkpConvexTransformShape* ts = static_cast<const hkpConvexTransformShape*>( shape );
 			hkTransform T; T.setMul( transform, ts->getTransform() );
-			FUN_00a694a0( ts->getChildShape(), T, displayGeometries);
+			hkpConvexRadiusBuilder_buildShapeDisplay( ts->getChildShape(), T, displayGeometries);
 			break;
 		}
 		case HK_SHAPE_TRANSFORM:
 		{
 			const hkpTransformShape* ts = static_cast<const hkpTransformShape*>( shape );
 			hkTransform T; T.setMul( transform, ts->getTransform() );
-			FUN_00a694a0( ts->getChildShape(), T, displayGeometries);
+			hkpConvexRadiusBuilder_buildShapeDisplay( ts->getChildShape(), T, displayGeometries);
 			break;
 		}
 		case HK_SHAPE_BV:
 		{
 			const hkpBvShape* bvShape = static_cast<const hkpBvShape*>( shape );
-			FUN_00a694a0( bvShape->getBoundingVolumeShape(), transform, displayGeometries);
+			hkpConvexRadiusBuilder_buildShapeDisplay( bvShape->getBoundingVolumeShape(), transform, displayGeometries);
 			break;
 		}
 		case HK_SHAPE_BV_TREE:
@@ -6692,7 +6695,7 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 			for (hkpShapeKey key = shapeContainer->getFirstKey(); key != 0xffffffff; key = shapeContainer->getNextKey( key ) )
 			{
 				const hkpShape* child = shapeContainer->getChildShape(key, buffer );
-				FUN_00a694a0(child, transform, displayGeometries);
+				hkpConvexRadiusBuilder_buildShapeDisplay(child, transform, displayGeometries);
 			}
 			break;
 		}
@@ -6703,7 +6706,7 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 			for (hkpShapeKey key = convexListShape->getFirstKey(); key != 0xffffffff; key = convexListShape->getNextKey( key ) )
 			{
 				const hkpShape* child = convexListShape->getChildShape(key, buffer );
-				FUN_00a694a0(child, transform, displayGeometries);
+				hkpConvexRadiusBuilder_buildShapeDisplay(child, transform, displayGeometries);
 			}
 			break;
 		}
@@ -6716,7 +6719,7 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 			for (hkpShapeKey key = container->getFirstKey(); container && key != 0xffffffff; key = container->getNextKey( key ) )
 			{
 				const hkpShape* child = container->getChildShape(key, buffer );
-				FUN_00a694a0(child, transform, displayGeometries);
+				hkpConvexRadiusBuilder_buildShapeDisplay(child, transform, displayGeometries);
 			}
 			break;
 		}
@@ -6730,7 +6733,7 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 				{
 					const hkpTriangleShape& triangleShape = *( static_cast< const hkpTriangleShape* >(
 						triangulatedConvexShape->m_displayMesh->getChildShape( triangulatedConvexShape->m_displayShapeKeys[i], buffer2 ) ));
-					FUN_00a694a0(&triangleShape, transform, displayGeometries);
+					hkpConvexRadiusBuilder_buildShapeDisplay(&triangleShape, transform, displayGeometries);
 				}
 			}
 			break;
@@ -6880,7 +6883,7 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 }
 
 // @f3 0x00a7ce70
-// Proposed name (inferred, medium confidence): hkSimpleConstraintUtil_InitInfo
+// name: inferred, medium confidence: hkSimpleConstraintUtil_InitInfo
 namespace f3m_00a7ce70 {
 // 0x00a7ce70: hkSimpleConstraintUtil_InitInfo(const hkpSimpleConstraintInfoInitInput& bodyA,
 // const hkpSimpleConstraintInfoInitInput& bodyB, const hkMatrix3& directions, hkpSimpleConstraintInfo& out)
@@ -7417,7 +7420,7 @@ struct hkpSimpleConstraintInfoInitInput
 	hkReal m_invMass;
 };
 
-void __cdecl FUN_00a7ce70(	const hkpSimpleConstraintInfoInitInput& bodyA, const hkpSimpleConstraintInfoInitInput& bodyB,
+void __cdecl hkSimpleConstraintUtil_InitInfo(	const hkpSimpleConstraintInfoInitInput& bodyA, const hkpSimpleConstraintInfoInitInput& bodyB,
 													const hkMatrix3& directions, hkpSimpleConstraintInfo& infoOut);
 namespace hkVector4Util
 {
@@ -7463,7 +7466,7 @@ static __forceinline void invertSymmetricWithEps( const hkMatrix3& m, hkMatrix3&
 	out.getColumn(1).setMul4( dinv, r1 );
 	out.getColumn(2).setMul4( dinv, r2 );
 }
-void __cdecl FUN_00a7ce70( const hkpSimpleConstraintInfoInitInput& bodyA, const hkpSimpleConstraintInfoInitInput& bodyB, const hkMatrix3& directions, hkpSimpleConstraintInfo& out )
+void __cdecl hkSimpleConstraintUtil_InitInfo( const hkpSimpleConstraintInfoInitInput& bodyA, const hkpSimpleConstraintInfoInitInput& bodyB, const hkMatrix3& directions, hkpSimpleConstraintInfo& out )
 {
 	const hkpSimpleConstraintInfoInitInput* in = &bodyA;
 	hkReal d = bodyA.m_invMass + bodyB.m_invMass;
@@ -7498,6 +7501,7 @@ void __cdecl FUN_00a7ce70( const hkpSimpleConstraintInfoInitInput& bodyA, const 
 }   // namespace f3m_00a7ce70
 
 // @f3 0x00a7b270
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00a7b270 {
 // 0x00a7b270: hkPoweredChain_ScanAndEnableMotors(const hkpChainSolverInfo& info, int& modifiedConstraintIndex,
 // int& modifiedCoordinateIndex, hkReal& impulse, hkp3dAngularMotorSolverInfo* motorsState) of Havok 5.5.0
@@ -8469,7 +8473,7 @@ static __forceinline hkReal calcTargetVelocity( const hkp2AngJacobian& jac, cons
 }
 // pdb: hkPoweredChain_ScanAndEnableMotors | hkpPoweredChainSolverUtil.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: info, modifiedConstraintIndex, modifiedCoordinateIndex, impulse, motorsState
-void __cdecl FUN_00a7b270( const hkpChainSolverInfo& info, int& modifiedConstraintIndex, int& modifiedCoordinateIndex, hkReal& impulse, hkp3dAngularMotorSolverInfo* motorsState )
+void __cdecl hkPoweredChain_ScanAndEnableMotors( const hkpChainSolverInfo& info, int& modifiedConstraintIndex, int& modifiedCoordinateIndex, hkReal& impulse, hkp3dAngularMotorSolverInfo* motorsState )
 {
 	const hkVector8* g = info.m_gTempBuffer + 1;
 	hkReal maxBreaching = 0.0f;
@@ -9448,7 +9452,7 @@ static __forceinline hkReal calcTargetVelocity( const hkp2AngJacobian& jac, cons
 	return calcTargetVelocityImpl( jac, mA, mB, solverInfo, tau, damping );
 }
 // pdb: hkPoweredChain_CalculateVelocities | hkpPoweredChainSolverUtil.obj | tesv_win, objrun, medium
-void __cdecl FUN_00a7a4c0( const hkpChainSolverInfo& info, hkVector8* velocities )
+void __cdecl hkPoweredChain_CalculateVelocities( const hkpChainSolverInfo& info, hkVector8* velocities )
 {
 	hkp1Lin2AngJacobian* j = info.m_j;
 	hkp2AngJacobian* jAng = info.m_jAng;

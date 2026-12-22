@@ -578,7 +578,7 @@ struct Modifier
     unsigned char GetKey();
 };
 bool __cdecl FUN_00702680(int, unsigned int);
-void __cdecl FUN_00704bc0();
+void __cdecl Interface_SetFirstChanceTextureRelease();
 
 }  // namespace fnv_00704af0
 
@@ -762,12 +762,12 @@ struct EventState {
     unsigned char pending;
 };
 extern EventState* DAT_01075b24;
-void __cdecl FUN_00bf3580(int);
+void __cdecl Tile_UpdateAll(int);
 // pdb: Interface::SetFirstChanceTextureRelease | Interface.obj | fnv360_0822_retail, call_gap, medium
-void FUN_00704bc0() {
+void Interface_SetFirstChanceTextureRelease() {
     if (DAT_01075b24 && DAT_01075b24->enabled) {
         DAT_01075b24->pending = 1;
-        FUN_00bf3580(0);
+        Tile_UpdateAll(0);
     }
 }
 
@@ -1712,11 +1712,11 @@ void FUN_00403d30(void*, int, unsigned);
 #include <string.h>
 struct F3Setting_61a210
 {
-    float FUN_00becf40(int id);
+    float Tile_GetFloat(int id);
 };
 struct F3Data_61a210
 {
-    void FUN_0061ee20(char* out);
+    void InterfaceManager_TutorialManager_Save(char* out);
 };
 struct F3Mgr_61a210
 {
@@ -1733,8 +1733,8 @@ struct F3Player_61a210
 extern F3Player_61a210* DAT_01076bb8;
 unsigned char FUN_006847a0();
 unsigned char FUN_00652de0();
-float FUN_0065d800();
-float FUN_0065d830();
+float MapMenu_GetLocalMapMagnification();
+float MapMenu_GetWorldMapMagnification();
 struct F3Buffer_61a210
 {
     void FUN_006e1830(void* data, unsigned size, int flags);
@@ -1742,11 +1742,11 @@ struct F3Buffer_61a210
 
 // pdb: Interface::SaveGame | Interface.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: apSaveGameBuffer
-void FUN_007066d0(Buffer* buffer_)
+void Interface_SaveGame_2(Buffer* buffer_)
 {
     F3Buffer_61a210* buffer = (F3Buffer_61a210*)buffer_;
     char text[100];
-    int length = (int)((F3Mgr_61a210*)DAT_01075b24)->settings->FUN_00becf40(0x1771);
+    int length = (int)((F3Mgr_61a210*)DAT_01075b24)->settings->Tile_GetFloat(0x1771);
     unsigned char a = FUN_006847a0();
     unsigned char b = FUN_00652de0();
     unsigned char c;
@@ -1758,13 +1758,13 @@ void FUN_007066d0(Buffer* buffer_)
     buffer->FUN_006e1830(&a, 1, 0);
     buffer->FUN_006e1830(&b, 1, 0);
     buffer->FUN_006e1830(&c, 1, 0);
-    float f1 = FUN_0065d800();
-    float f2 = FUN_0065d830();
+    float f1 = MapMenu_GetLocalMapMagnification();
+    float f2 = MapMenu_GetWorldMapMagnification();
     buffer->FUN_006e1830(&f1, 4, 0);
     buffer->FUN_006e1830(&f2, 4, 0);
     memset(text, 0, 100);
     int size = 4;
-    ((F3Mgr_61a210*)DAT_01075b24)->data.FUN_0061ee20(text);
+    ((F3Mgr_61a210*)DAT_01075b24)->data.InterfaceManager_TutorialManager_Save(text);
     buffer->FUN_006e1830(&size, 4, 0);
     buffer->FUN_006e1830(text, size, 0);
 }
@@ -2255,7 +2255,7 @@ struct V3Maker;
 struct Mesh34
 {
     void FUN_00439410(void*);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
     void FUN_004bc1f0(float, float, float);
 };
 
@@ -2956,7 +2956,7 @@ struct DisplayItem
 {
     DisplayForm* FUN_0044ddc0();
     DisplayForm* GetExtraForm();
-    float FUN_004bd400();
+    float TESObjectWEAP_ClearData();
     unsigned char FUN_004bd820();
     bool HasEffect(int);
     float FUN_004bcdb0(bool);

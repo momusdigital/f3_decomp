@@ -57,7 +57,7 @@ __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 // @fnv 0x00e98730
 // pdb: NiGeometryGroup::AddObject | NiGeometryGroup.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pkBuffData
-void __fastcall FUN_00e98730(int pObject, int, int pArg)
+void __fastcall NiGeometryGroup_AddObject(int pObject, int, int pArg)
 {
     InterlockedIncrement((long volatile*)(pObject + 4));
     *(int*)(pArg + 8) = pObject;
@@ -88,7 +88,7 @@ void* StandIn::Destroy(unsigned int auiFlags)
     return this;
 }
 
-// FUN_00e98710 : installs the NiGeometryGroup vtable into the group object
+// NiGeometryGroup_Destructor : installs the NiGeometryGroup vtable into the group object
 // and, when a D3D device is attached, releases that device through the
 // device's third virtual (the __stdcall Release slot).
 
@@ -98,12 +98,12 @@ struct FUN_00e98710_cls
     long m_lRefCount;
     void* m_pD3DDevice;
 
-    void FUN_00e98710();
+    void NiGeometryGroup_Destructor();
 };
 
 // @fnv 0x00e98710
 // pdb: NiGeometryGroup::~NiGeometryGroup | NiGeometryGroup.obj | fnv360_0822_retail, call_gap, high
-void FUN_00e98710_cls::FUN_00e98710()
+void FUN_00e98710_cls::NiGeometryGroup_Destructor()
 {
     m_pVTable = NiGeometryGroup_vtable;
 

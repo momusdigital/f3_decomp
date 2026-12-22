@@ -6,7 +6,7 @@ struct hkInspectProcess;
 struct hkProcess;
 extern hkProcess* DAT_01269cd0;
 extern hkInspectProcess* DAT_01269cd4;
-void __cdecl FUN_00ddb710(hkProcess*);
+void __cdecl hkpWorldMemoryViewer_create(hkProcess*);
 struct hkProcessFactory
 {
     hkInspectProcess* __thiscall RegisterProcess(const char*, void(__cdecl*)(hkProcess*));
@@ -52,7 +52,7 @@ class hkSourceDDB6
     void* m_target;
 
     void FUN_00c90510() throw();
-    void FUN_00cd13c0(void(__cdecl* callback)(void*), void* userData) throw();
+    void InitSetting_sNoWaitInCombat(void(__cdecl* callback)(void*), void* userData) throw();
 };
 struct hkSourceListDDB6
 {
@@ -103,7 +103,7 @@ struct FnvCpu_FUN_00ddb710_CpuBlock
     unsigned short size;
     FnvCpu_FUN_00ddb710_CpuBlock* FUN_00ddb600(unsigned int value);
 };
-void* __cdecl FUN_00ddb710(unsigned int value);
+void* __cdecl hkpWorldMemoryViewer_create(unsigned int value);
 struct MemoryManager
 {
     virtual void unk0();
@@ -268,7 +268,7 @@ struct Router_ddba
     }
     static Router_ddba& __cdecl FUN_00c85750() throw();
 };
-void __cdecl FUN_00c908c0(Heap_ddba* heap, void* array, int numElements, int sizeOfElement) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(Heap_ddba* heap, void* array, int numElements, int sizeOfElement) throw();
 
 struct hkBool_ddba
 {
@@ -298,7 +298,7 @@ template <class T> struct hkArray_ddba
         if (cap < n)
         {
             int cap2 = 2 * cap;
-            FUN_00c908c0(&heap, this, n < cap2 ? cap2 : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&heap, this, n < cap2 ? cap2 : n, sizeof(T));
         }
         m_iElementCount = n;
     }
@@ -329,25 +329,25 @@ struct Shape_ddba
     {
         return m_numPairs;
     }
-    void FUN_00ddba20(int unused);
+    void hkInspectProcess_step(int unused);
 };
 
 // @f3 0x00a637e0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 
-extern "C" void __cdecl FUN_00901e90(void* array, int numElements, int sizeOfElement);
+extern "C" void __cdecl hkArrayUtil__reserve(void* array, int numElements, int sizeOfElement);
 
 struct FUN_00ddba20_hits;
 
 struct FUN_00a634a0_Query
 {
-    void FUN_00a634a0(void* a, void* b, hkBool_ddba flag, FUN_00ddba20_hits& hits);
+    void hkInspectProcess_writeObject(void* a, void* b, hkBool_ddba flag, FUN_00ddba20_hits& hits);
 };
 
 struct FUN_008f6d90_Heap
 {
-    void FUN_008f6d90(void* data, int nbytes, int flags);
+    void hkThreadMemory_deallocateChunk(void* data, int nbytes, int flags);
 };
 
 struct FUN_00ddba20_hits
@@ -361,7 +361,7 @@ struct FUN_00ddba20_hits
 
 // pdb: hkInspectProcess::step | hkInspectProcess.obj | fnv360_0822_retail, vtable, medium
 // pdb params: frameTimeInMs
-void Shape_ddba::FUN_00ddba20(int unused)
+void Shape_ddba::hkInspectProcess_step(int unused)
 {
     FUN_00ddba20_hits hits;
     for (int i = 0; i < getNumPairs(); i++)
@@ -371,16 +371,16 @@ void Shape_ddba::FUN_00ddba20(int unused)
         if (cap < n)
         {
             int cap2 = 2 * cap;
-            FUN_00901e90(&hits, n < cap2 ? cap2 : n, sizeof(Hit_ddba));
+            hkArrayUtil__reserve(&hits, n < cap2 ? cap2 : n, sizeof(Hit_ddba));
         }
         hits.m_iElementCount = n;
-        ((FUN_00a634a0_Query*)((char*)this - 8))->FUN_00a634a0(m_pairs[i].m_kPointA, m_pairs[i].m_kPointB, false, hits);
+        ((FUN_00a634a0_Query*)((char*)this - 8))->hkInspectProcess_writeObject(m_pairs[i].m_kPointA, m_pairs[i].m_kPointB, false, hits);
     }
     if ((hits.m_iCapacityState & 0x80000000) == 0)
     {
         int cap = hits.m_iCapacityState & 0x3fffffff;
         FUN_008f6d90_Heap* heap = (FUN_008f6d90_Heap*)TlsGetValue(DAT_010f3170);
-        heap->FUN_008f6d90(hits.m_data, cap * 8, 0x17);
+        heap->hkThreadMemory_deallocateChunk(hits.m_data, cap * 8, 0x17);
     }
 }
 

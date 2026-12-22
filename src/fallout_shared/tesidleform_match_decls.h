@@ -135,7 +135,7 @@ class TESIdleForm : public TESForm, public TESModelAnim
     void UnregisterIdleForm();
     bool IsFlag40Set();
     NiFormArray* AssignParentPath();
-    bool FUN_005ff1d0();
+    bool PathingLOSGrid_Setup();
     unsigned int GetChildCount();
     TESIdleForm* GetChildByIndex(unsigned int);
     bool Load(TESFile* file);
@@ -244,7 +244,7 @@ class TESDataHandler
 {
   public:
     bool FUN_004516b0();
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
 };
 class IdleAnimationManager
 {

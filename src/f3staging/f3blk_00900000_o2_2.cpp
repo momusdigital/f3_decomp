@@ -27,12 +27,12 @@ struct ArrayBase {
 struct PrimitiveArray:ArrayBase {
     PrimitiveArray(){}
     ~PrimitiveArray();
-    void FUN_00910490(unsigned int);
-    void FUN_00910640(unsigned int,const Record*);
+    void NiTLargeArray_SetSize_4(unsigned int);
+    void NiTLargeArray_SetAt_4(unsigned int,const Record*);
     void Add(const Record& value) {
         unsigned int index=size;
-        if(index>=capacity)FUN_00910490(index+grow);
-        FUN_00910640(index,&value);
+        if(index>=capacity)NiTLargeArray_SetSize_4(index+grow);
+        NiTLargeArray_SetAt_4(index,&value);
     }
 };
 struct __declspec(align(16)) Vector4 {
@@ -77,7 +77,7 @@ extern float DAT_0104da48;
 namespace f3m_0090cff0 {
 namespace c_0090cff0 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
-struct UFloat8 { unsigned char v; void FUN_0090aba0(const float* f); };
+struct UFloat8 { unsigned char v; void hkUFloat8_OperatorAssign(const float* f); };
 struct Motion {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -136,7 +136,7 @@ struct Motion {
     int unkb8;
     UFloat8 maxLinear;
     UFloat8 maxAngular;
-    void FUN_008f8400(int c);
+    void hkpMotion_setDeactivationClass(int c);
     static void* operator new(unsigned int, void* p) { return p; }
 };
 struct FixedMotion : Motion {
@@ -171,7 +171,7 @@ struct CInfo {
     char unkb5;
     char unkb6;
 };
-void __cdecl FUN_0090c9b0(int type, const Vec4* pos, const Vec4* rot, float mass, const Vec4* inertia, const Vec4* com, float maxLinear, float maxAngular, void* buf);
+void __cdecl hkpRigidBody_createDynamicRigidMotion(int type, const Vec4* pos, const Vec4* rot, float mass, const Vec4* inertia, const Vec4* com, float maxLinear, float maxAngular, void* buf);
 struct Collidable {
     void* shape;
     int unk04;
@@ -320,7 +320,7 @@ struct Body : Base {
     float unk184;
     float unk188;
     void FUN_0090b500();
-    void FUN_0090c670(int c);
+    void hkpRigidBody_enableDeactivation(int c);
     void hkpRigidBody_updateCachedShapeInfo(void* p, Vec4* out);
     Body(const CInfo& info);
 };
@@ -333,9 +333,9 @@ Body::Body(const CInfo& info) : Base(info.shape)
     unk2c = info.unk00;
     if (info.motionType == 7) {
         Motion* m = new (&motiond0) FixedMotion(info.position, info.rotation);
-        m->maxLinear.FUN_0090aba0(&info.maxLinear);
-        m->maxAngular.FUN_0090aba0(&info.maxAngular);
-        m->FUN_008f8400(1);
+        m->maxLinear.hkUFloat8_OperatorAssign(&info.maxLinear);
+        m->maxAngular.hkUFloat8_OperatorAssign(&info.maxAngular);
+        m->hkpMotion_setDeactivationClass(1);
         unk18 = &motione0;
         if (info.unkac <= 0.0f)
             unk58 = DAT_0104da48;
@@ -343,8 +343,8 @@ Body::Body(const CInfo& info) : Base(info.shape)
             unk58 = info.unkac;
     } else {
         Motion* m = (Motion*)&motiond0;
-        FUN_0090c9b0(info.motionType, &info.position, &info.rotation, info.mass, info.inertia, &info.centerOfMass, info.maxLinear, info.maxAngular, &motiond0);
-        m->FUN_008f8400(info.unkb2);
+        hkpRigidBody_createDynamicRigidMotion(info.motionType, &info.position, &info.rotation, info.mass, info.inertia, &info.centerOfMass, info.maxLinear, info.maxAngular, &motiond0);
+        m->hkpMotion_setDeactivationClass(info.unkb2);
         FUN_0090b500();
         m->SetLinearVelocity(&info.linearVelocity);
         FUN_0090b500();
@@ -352,7 +352,7 @@ Body::Body(const CInfo& info) : Base(info.shape)
         unk18 = &motione0;
         unk58 = info.unkac;
     }
-    FUN_0090c670(info.unkb1);
+    hkpRigidBody_enableDeactivation(info.unkb1);
     unk184 = info.unk94;
     unk188 = info.unk98;
     if (unk10) {

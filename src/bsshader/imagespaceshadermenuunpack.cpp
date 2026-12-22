@@ -92,7 +92,7 @@ struct BSRenderedTexture : NiRefObject
 };
 struct ImageSpaceTexture
 {
-    BSRenderedTexture* FUN_00ba3770();
+    BSRenderedTexture* ImageSpaceTexture_GetRenderedTexture();
 };
 
 struct NiScreenElementsData
@@ -130,8 +130,8 @@ struct NiScreenElementsData
     bool FUN_00a87ae0(int a, int b, int c);
     bool SetRectangle(int i, float a, float b, float c, float d);
     void FUN_00a87900();
-    bool FUN_00a88130(int i, int j, float a, float b, float c, float d);
-    void FUN_00a67050(int a);
+    bool NiScreenElementsData_SetTextures(int i, int j, float a, float b, float c, float d);
+    void NiGeometryData_SetConsistency(int a);
 };
 
 struct NiUpdateData
@@ -196,9 +196,9 @@ struct NiScreenElements : NiRefObject
     HudOwner* unkc0;
     NiScreenElements(NiScreenElementsData* d);
     void AssignFixedString(NiFixedString* s);
-    void FUN_00a5a040();
-    void FUN_00a59c60(NiUpdateData* u);
-    void FUN_00a87790(ScreenSink* s);
+    void NiAVObject_UpdateProperties();
+    void NiAVObject_Update(NiUpdateData* u);
+    void NiScreenElements_Draw(ScreenSink* s);
 };
 
 struct ColorA
@@ -635,7 +635,7 @@ void HudInner::UpdateHudGeometry(int aiUnk, SurfaceOwner* apSurface, HudParam* a
             p = &DAT_01202410;
         if (DAT_011ae5d4)
         {
-            NiPointer<BSRenderedTexture> pTexture = (*unk2c)->FUN_00ba3770();
+            NiPointer<BSRenderedTexture> pTexture = (*unk2c)->ImageSpaceTexture_GetRenderedTexture();
             DAT_011f91ac->unk200.Release();
             NiScreenElements* pScreenElements =
                 new NiScreenElements(new NiScreenElementsData(false, false, 1, 1, 1, 4, 1, 2, 1));
@@ -664,14 +664,14 @@ void HudInner::UpdateHudGeometry(int aiUnk, SurfaceOwner* apSurface, HudParam* a
                 pScreenElements->unkb8->SetRectangle(i, fX, fY, fW, fH);
                 pScreenElements->unkb8->FUN_00a87900();
                 NiScreenElementsData* pScreenElementsData = pScreenElements->unkb8;
-                pScreenElementsData->FUN_00a88130(i, 0, v4, v5, e0, e1);
-                pScreenElements->unkb8->FUN_00a67050(0);
+                pScreenElementsData->NiScreenElementsData_SetTextures(i, 0, v4, v5, e0, e1);
+                pScreenElements->unkb8->NiGeometryData_SetConsistency(0);
                 NiFixedString sName(NiGlobalStringTable::AddString("Interface: HUD Unpack Geometry"));
                 pScreenElements->AssignFixedString(&sName);
             }
-            pScreenElements->FUN_00a5a040();
+            pScreenElements->NiAVObject_UpdateProperties();
             NiUpdateData ud;
-            pScreenElements->FUN_00a59c60(&ud);
+            pScreenElements->NiAVObject_Update(&ud);
             pScreenElements->unkc0 = (HudOwner*)((char*)this - 0x6c);
             DAT_011f91ac->unk200 = pScreenElements;
         }
@@ -685,7 +685,7 @@ void HudInner::UpdateHudGeometry(int aiUnk, SurfaceOwner* apSurface, HudParam* a
             if (DAT_011f4748->unk208 == true)
                 DAT_011f4748->vf64(&color);
         }
-        spr->FUN_00a87790(DAT_011f4748);
+        spr->NiScreenElements_Draw(DAT_011f4748);
         DAT_011ae5d4 = false;
     }
 }

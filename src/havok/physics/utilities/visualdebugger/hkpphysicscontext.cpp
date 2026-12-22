@@ -1,47 +1,48 @@
 #include "f3_common.h"
 // src/havok/physics/utilities/visualdebugger/hkpphysicscontext.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/hkpphysicscontext.cpp)
 
-void __cdecl FUN_00d6ad40();
+void __cdecl hkpBroadphaseViewer_registerViewer();
 
 // @f3 0x009542b0
-void __cdecl FUN_00d6ad40();
-void __cdecl FUN_009f7490();
-void __cdecl FUN_009f6a60();
-void __cdecl FUN_009f6290();
-void __cdecl FUN_009f57c0();
-void __cdecl FUN_009f5260();
+// name: medium confidence, the symbol link and a separate reading agree
+void __cdecl hkpBroadphaseViewer_registerViewer();
+void __cdecl hkpMidphaseViewer_registerViewer();
+void __cdecl hkpRigidBodyCentreOfMassViewer_registerViewer();
+void __cdecl hkpConstraintViewer_registerViewer();
+void __cdecl hkpConvexRadiusViewer_registerViewer();
+void __cdecl hkpActiveContactPointViewer_registerViewer();
 void __cdecl hkpInactiveContactPointViewer_registerViewer();
-void __cdecl FUN_009f5090();
-void __cdecl FUN_009f4250();
-void __cdecl FUN_009f3b60();
-void __cdecl FUN_009f3620();
-void __cdecl FUN_009f2850();
-void __cdecl FUN_009f1710();
-void __cdecl FUN_009f1170();
-void __cdecl FUN_009f05f0();
+void __cdecl hkpToiContactPointViewer_registerViewer();
+void __cdecl hkpRigidBodyInertiaViewer_registerViewer();
+void __cdecl hkpMousePickingViewer_registerViewer();
+void __cdecl hkpPhantomDisplayViewer_registerViewer();
+void __cdecl hkpShapeDisplayViewer_registerViewer();
+void __cdecl hkpSimulationIslandViewer_registerViewer();
+void __cdecl hkpSweptTransformDisplayViewer_registerViewer();
+void __cdecl hkpVehicleViewer_registerViewer();
 void __cdecl hkpWorldMemoryViewer_registerViewer();
-void __cdecl FUN_009ef4e0();
+void __cdecl hkpWorldSnapshotViewer_registerViewer();
 
 // pdb: hkpPhysicsContext::registerAllPhysicsProcesses | hkpPhysicsContext.obj | fnv360_0822_retail, call_gap_sim, low
-void __cdecl FUN_00cd1ed0()
+void __cdecl hkpPhysicsContext_registerAllPhysicsProcesses()
 {
-    FUN_00d6ad40();
-    FUN_009f7490();
-    FUN_009f6a60();
-    FUN_009f6290();
-    FUN_009f57c0();
-    FUN_009f5260();
+    hkpBroadphaseViewer_registerViewer();
+    hkpMidphaseViewer_registerViewer();
+    hkpRigidBodyCentreOfMassViewer_registerViewer();
+    hkpConstraintViewer_registerViewer();
+    hkpConvexRadiusViewer_registerViewer();
+    hkpActiveContactPointViewer_registerViewer();
     hkpInactiveContactPointViewer_registerViewer();
-    FUN_009f5090();
-    FUN_009f4250();
-    FUN_009f3b60();
-    FUN_009f3620();
-    FUN_009f2850();
-    FUN_009f1710();
-    FUN_009f1170();
-    FUN_009f05f0();
+    hkpToiContactPointViewer_registerViewer();
+    hkpRigidBodyInertiaViewer_registerViewer();
+    hkpMousePickingViewer_registerViewer();
+    hkpPhantomDisplayViewer_registerViewer();
+    hkpShapeDisplayViewer_registerViewer();
+    hkpSimulationIslandViewer_registerViewer();
+    hkpSweptTransformDisplayViewer_registerViewer();
+    hkpVehicleViewer_registerViewer();
     hkpWorldMemoryViewer_registerViewer();
-    FUN_009ef4e0();
+    hkpWorldSnapshotViewer_registerViewer();
 }
 
 
@@ -51,12 +52,12 @@ struct Owner
 };
 struct FUN_00cd1f60_cls
 {
-    void FUN_00cd1f60(int);
+    void hkpPhysicsContext_entityRemovedCallback(int);
 };
 // @fnv 0x00cd1f60
 // pdb: hkpPhysicsContext::entityRemovedCallback | hkpPhysicsContext.obj | fnv360_0822_debug, objrun, medium
 // pdb params: entity
-void FUN_00cd1f60_cls::FUN_00cd1f60(int value)
+void FUN_00cd1f60_cls::hkpPhysicsContext_entityRemovedCallback(int value)
 {
     Owner* owner = *(Owner**)((char*)this - 0x50);
     if (owner)
@@ -97,18 +98,18 @@ struct CD1FA0Primary
 
 struct CD1FA0Listener
 {
-    virtual void FUN_00cd1fa0(int value);
+    virtual void hkpPhysicsContext_phantomRemovedCallback(int value);
 };
 
 struct CD1FA0Object : CD1FA0Primary, CD1FA0Listener
 {
-    virtual void FUN_00cd1fa0(int value);
+    virtual void hkpPhysicsContext_phantomRemovedCallback(int value);
 };
 
 // @fnv 0x00cd1fa0
 // pdb: hkpPhysicsContext::phantomRemovedCallback | hkpPhysicsContext.obj | fnv360_0822_retail, vtable, medium
 // pdb params: phantom
-void CD1FA0Object::FUN_00cd1fa0(int value)
+void CD1FA0Object::hkpPhysicsContext_phantomRemovedCallback(int value)
 {
     if (m_target)
         m_target->UntrackObject(value);
@@ -177,7 +178,7 @@ struct Prefix
 struct Context
 {
     int contextState;
-    void FUN_00cd2020(int value);
+    void InitSetting_sOldDownloadsAvailable(int value);
 };
 struct Owner : Prefix, Context
 {
@@ -227,12 +228,12 @@ struct Prefix
     unsigned int f4c;
     unsigned int f50;
     unsigned int f54;
-    int __thiscall FUN_00cd2260(int value);
+    int __thiscall hkpPhysicsContext_removeWorld(int value);
 };
 struct FUN_00cd2460_class;
 struct Secondary
 {
-    virtual int FUN_00cd2460(int value);
+    virtual int hkpPhysicsContext_worldDeletedCallback(int value);
 };
 struct FUN_00cd2460_class : Prefix, Secondary
 {
@@ -240,9 +241,9 @@ struct FUN_00cd2460_class : Prefix, Secondary
 // @fnv 0x00cd2460
 // pdb: hkpPhysicsContext::worldDeletedCallback | hkpPhysicsContext.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: world
-int __thiscall Secondary::FUN_00cd2460(int value)
+int __thiscall Secondary::hkpPhysicsContext_worldDeletedCallback(int value)
 {
-    return reinterpret_cast<Prefix*>(reinterpret_cast<char*>(this) - sizeof(Prefix))->FUN_00cd2260(value);
+    return reinterpret_cast<Prefix*>(reinterpret_cast<char*>(this) - sizeof(Prefix))->hkpPhysicsContext_removeWorld(value);
 }
 
 struct AllocatorState
@@ -389,7 +390,7 @@ struct ConstraintCollectorSlot4
 };
 struct ConstraintCollectionSlot4
 {
-    void FUN_00953550(CD1FB0Stats* stats, const char* parent, const char* name);
+    void hkVisualDebugger_addTrackedObject(CD1FB0Stats* stats, const char* parent, const char* name);
 };
 const char g_CD1FB0ConstraintsName[] = "Constraints";
 // pdb: hkpPhysicsContext::constraintAddedCallback | hkpPhysicsContext.obj | fnv360_0822_retail, ustr_rel, high
@@ -401,7 +402,7 @@ void CD1FB0World::hkpPhysicsContext_constraintAddedCallback(CD1FB0Stats* stats)
     {
         ConstraintCollectorSlot4* collector = reinterpret_cast<ConstraintCollectorSlot4*>(stats->m_kCollector);
         if (collector && collector->getType() != 11)
-            reinterpret_cast<ConstraintCollectionSlot4*>(m_ppConstraints)->FUN_00953550(stats, g_CD1FB0Parent, g_CD1FB0ConstraintsName);
+            reinterpret_cast<ConstraintCollectionSlot4*>(m_ppConstraints)->hkVisualDebugger_addTrackedObject(stats, g_CD1FB0Parent, g_CD1FB0ConstraintsName);
     }
 }
 
@@ -492,11 +493,11 @@ struct S_00cd2080_Lists
 
 struct S_00cd2080_Param
 {
-    void FUN_00c917a0(void* listener) throw();
+    void hkpWorld_removeEntityListener(void* listener) throw();
     void FUN_00c917f0(void* listener) throw();
-    void FUN_00c91700(void* listener) throw();
+    void hkpWorld_removeActionListener(void* listener) throw();
     void FUN_00c91750(void* listener) throw();
-    S_00cd2080_Lists* FUN_00c929e0() throw();
+    S_00cd2080_Lists* hkpWorld_getWorldAsOneSystem() throw();
 };
 
 struct S_00cd2080_Class
@@ -535,11 +536,11 @@ struct S_00cd2080_Class
     int m_elementCount;
     int m_elementCapacity;
 
-    void FUN_00cd2080(S_00cd2080_Param* param) throw();
+    void hkpPhysicsContext_removeFromInspection(S_00cd2080_Param* param) throw();
 };
 
 // @fnv 0x00cd2080
-void S_00cd2080_Class::FUN_00cd2080(S_00cd2080_Param* param) throw()
+void S_00cd2080_Class::hkpPhysicsContext_removeFromInspection(S_00cd2080_Param* param) throw()
 {
     if (!this->m_target)
         return;
@@ -550,9 +551,9 @@ void S_00cd2080_Class::FUN_00cd2080(S_00cd2080_Param* param) throw()
     S_00cd2080_Listener* pListener1;
     S_00cd2080_Listener* pListener3;
     S_00cd2080_Listener* pListener2;
-    param->FUN_00c917a0(pListener0 = &this->m_listener0);
+    param->hkpWorld_removeEntityListener(pListener0 = &this->m_listener0);
     param->FUN_00c917f0(pListener1 = &this->m_listener1);
-    param->FUN_00c91700(pListener3 = &this->m_listener3);
+    param->hkpWorld_removeActionListener(pListener3 = &this->m_listener3);
     param->FUN_00c91750(pListener2 = &this->m_listener2);
 
     int idx;
@@ -584,7 +585,7 @@ done_search:
         }
     }
 
-    S_00cd2080_Lists* lists = param->FUN_00c929e0();
+    S_00cd2080_Lists* lists = param->hkpWorld_getWorldAsOneSystem();
     for (int iItem = 0; iItem < lists->m_0c; iItem++)
     {
         pListener0->onEvent((void*)lists->m_08[iItem]);
@@ -806,11 +807,12 @@ class CD2260World : public CD2260Primary, public CD2260Interface
     CD2260Array<CD2260Listener*> m_kListeners;
 
     void removeInternal(CD2260Object* object);
-    void FUN_00cd2260(CD2260Object* object);
+    void hkpPhysicsContext_removeWorld(CD2260Object* object);
 };
 
 // If object is in the array, removes this as its owner, notifies listeners via objectRemovedCallback, calls removeInternal and removes it from the array.
 // @f3 0x00954710
+// name: medium confidence, the symbol link and a separate reading agree
 class WorldView954 : public CD2260Primary, public CD2260Interface
 {
   public:
@@ -821,13 +823,13 @@ class WorldView954 : public CD2260Primary, public CD2260Interface
     CD2260Array<CD2260Object*> m_kTrackedObjects;
     CD2260Array<CD2260Listener*> m_kListeners;
 
-    void FUN_00954530(CD2260Object* object);
-    void FUN_00cd2260(CD2260Object* object);
+    void hkpPhysicsContext_removeFromInspection(CD2260Object* object);
+    void hkpPhysicsContext_removeWorld(CD2260Object* object);
 };
 
 // pdb: hkpPhysicsContext::removeWorld | hkpPhysicsContext.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: oldWorld
-void CD2260World::FUN_00cd2260(CD2260Object* object)
+void CD2260World::hkpPhysicsContext_removeWorld(CD2260Object* object)
 {
     WorldView954* view = reinterpret_cast<WorldView954*>(this);
     int index = view->m_kTrackedObjects.indexOf(object);
@@ -838,7 +840,7 @@ void CD2260World::FUN_00cd2260(CD2260Object* object)
             view->m_kListeners.m_data[i]->objectRemovedCallback(object);
         view->m_kTrackedObjects.m_iElementCount--;
         view->m_kTrackedObjects.m_data[index] = view->m_kTrackedObjects.m_data[view->m_kTrackedObjects.m_iElementCount];
-        view->FUN_00954530(object);
+        view->hkpPhysicsContext_removeFromInspection(object);
     }
 }
 
@@ -882,11 +884,11 @@ struct CD22Table
 struct CD22Registry
 {
     void IncrementCounter();
-    void FUN_00c93820(void* p);
-    void FUN_00c93860(void* p);
-    void FUN_00c937a0(void* p);
-    void FUN_00c937e0(void* p);
-    CD22Table* FUN_00c929e0();
+    void hkpWorld_addEntityListener(void* p);
+    void hkpWorld_addPhantomListener(void* p);
+    void hkpWorld_addActionListener(void* p);
+    void hkpWorld_addConstraintListener(void* p);
+    CD22Table* hkpWorld_getWorldAsOneSystem();
     void FUN_00c91c50(CD22Elem* e);
     void FUN_00c91190();
 };
@@ -953,12 +955,12 @@ void CD22Object::RegisterWithRegistry(CD22Registry* reg)
         return;
 
     reg->IncrementCounter();
-    reg->FUN_00c93820(&m_5c);
-    reg->FUN_00c93860(&m_60);
-    reg->FUN_00c937a0(&m_68);
-    reg->FUN_00c937e0(&m_64);
+    reg->hkpWorld_addEntityListener(&m_5c);
+    reg->hkpWorld_addPhantomListener(&m_60);
+    reg->hkpWorld_addActionListener(&m_68);
+    reg->hkpWorld_addConstraintListener(&m_64);
 
-    CD22Table* tbl = reg->FUN_00c929e0();
+    CD22Table* tbl = reg->hkpWorld_getWorldAsOneSystem();
     for (int i = 0; i < tbl->count0C; ++i)
         m_5c.Notify(tbl->items08[i]);
     for (int i = 0; i < tbl->count30; ++i)
@@ -979,7 +981,7 @@ void CD22Object::RegisterWithRegistry(CD22Registry* reg)
 
 struct SpawnedCallee
 {
-    void FUN_00cd2080(void* item);
+    void hkpPhysicsContext_removeFromInspection(void* item);
     void RegisterWithRegistry(void* item);
 };
 
@@ -1013,20 +1015,20 @@ struct FUN_00cd24d0_cls
     void** m_64;
     int m_68;
 
-    void FUN_00cd24d0(int value);
+    void hkpPhysicsContext_setOwner(int value);
 };
 
-// If m_04 was set, calls FUN_00cd2080 on each of m_68 entries in m_64, stores value in m_04, then calls RegisterWithRegistry on each entry when value is nonzero.
+// If m_04 was set, calls hkpPhysicsContext_removeFromInspection on each of m_68 entries in m_64, stores value in m_04, then calls RegisterWithRegistry on each entry when value is nonzero.
 // @fnv 0x00cd24d0
 // pdb: hkpPhysicsContext::setOwner | hkpPhysicsContext.obj | fnv360_0822_retail, vtable, medium
 // pdb params: vdb
-void FUN_00cd24d0_cls::FUN_00cd24d0(int value)
+void FUN_00cd24d0_cls::hkpPhysicsContext_setOwner(int value)
 {
     if (m_04 != 0)
     {
         for (int i = 0; i < m_68; ++i)
         {
-            ((SpawnedCallee*)((char*)this - 8))->FUN_00cd2080(m_64[i]);
+            ((SpawnedCallee*)((char*)this - 8))->hkpPhysicsContext_removeFromInspection(m_64[i]);
         }
     }
 
@@ -1089,6 +1091,7 @@ struct FUN_00cd2530_cls
 
 // If value is not already in m_items, appends it, notifies each sink via vfunc04 and calls RegisterWithRegistry.
 // @f3 0x00954790
+// name: medium confidence, the symbol link and a separate reading agree
 struct RCls
 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -1099,13 +1102,13 @@ struct RCls
     int unk74;
     Sink** m_sinks;
     int m_sinkCount;
-    void FUN_00954410(int value);
+    void hkpPhysicsContext_addForInspection(int value);
 };
 struct RItem
 {
-    void FUN_00903d20(void* param);
+    void hkpWorld_addWorldDeletionListener(void* param);
 };
-void __cdecl FUN_00901f10(void* array, int elementSize);
+void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 
 // pdb: hkpPhysicsContext::addWorld | hkpPhysicsContext.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: newWorld
@@ -1138,11 +1141,11 @@ found:
 
 notFound:
     void* param = self != 0 ? (char*)self + 0x58 : 0;
-    ((RItem*)pItem)->FUN_00903d20(param);
+    ((RItem*)pItem)->hkpWorld_addWorldDeletionListener(param);
 
     if (items->count == (items->capacity & 0x3fffffff))
     {
-        FUN_00901f10(items, 4);
+        hkArrayUtil__reserveMore(items, 4);
     }
     items->data[items->count] = (void*)pItem;
     items->count++;
@@ -1152,7 +1155,7 @@ notFound:
         self->m_sinks[i]->vfunc04(pItem);
     }
 
-    self->FUN_00954410(pItem);
+    self->hkpPhysicsContext_addForInspection(pItem);
 }
 
 
@@ -1163,13 +1166,13 @@ struct FUN_00cd2870_cls
 
     void BaseRelease();
 
-    FUN_00cd2870_cls* FUN_00cd2870(unsigned int aFlags);
+    FUN_00cd2870_cls* CTreeEngine_ScalarDeletingDestructor(unsigned int aFlags);
     static void operator delete(void* apMemory) throw();
 };
 
 // @fnv 0x00cd2870
 // pdb: CTreeEngine::`scalar deleting destructor' | TreeEngine.obj | fnv360_0822_retail, vtable, medium
-FUN_00cd2870_cls* FUN_00cd2870_cls::FUN_00cd2870(unsigned int aFlags)
+FUN_00cd2870_cls* FUN_00cd2870_cls::CTreeEngine_ScalarDeletingDestructor(unsigned int aFlags)
 {
     BaseRelease();
     if (aFlags & 1)
@@ -1539,7 +1542,7 @@ namespace fnv_00cd28c0 {
 // sub ecx,0x60; jmp DestroyIfFlagged == MSVC adjustor thunk (second base's vtable slot, this moved back by sizeof(PrimaryBase)=0x60).
 struct PrimaryBase
 {
-    virtual void FUN_00cd28c0();
+    virtual void InitSetting_sBrightness();
     int unk04;
     int unk08;
     int unk0C;
@@ -1567,14 +1570,14 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void FUN_00cd28c0();
+    virtual void InitSetting_sBrightness();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00cd28c0
-    virtual void FUN_00cd28c0();
+    virtual void InitSetting_sBrightness();
 };
 
 Derived::Derived()

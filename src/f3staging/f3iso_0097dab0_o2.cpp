@@ -33,12 +33,12 @@ struct ShapeContainer {
 struct FUN_0099f010 : ShapeBase, ShapeContainer {
     FUN_0099f010(int type);
 };
-void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
+void __cdecl hkArrayUtil__reserve(void* array, int capacity, int elementSize);
 __forceinline void ReserveChildren(ChildArray& children, int requested) {
     const int capacity = children.capacityFlags & 0x3fffffff;
     if (capacity < requested) {
         const int grown = 2 * capacity;
-        FUN_00901e90(&children, requested < grown ? grown : requested, sizeof(Entry));
+        hkArrayUtil__reserve(&children, requested < grown ? grown : requested, sizeof(Entry));
     }
 }
 struct FUN_0097dab0 : FUN_0099f010 {
@@ -47,14 +47,14 @@ struct FUN_0097dab0 : FUN_0099f010 {
     float halfExtents[4], center[4];
     int childIds[8];
     FUN_0097dab0(Shape** shapes, int count);
-    void FUN_0097adb0(Shape** shapes, int count, int* filters);
+    void hkpListShape_setShapes(Shape** shapes, int count, int* filters);
     void FUN_0097aae0();
 };
 // pdb: hkpListShape::hkpListShape | hkpListShape.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: shapeArray, numShapes, ref
 FUN_0097dab0::FUN_0097dab0(Shape** shapes, int count) : FUN_0099f010(10) {
     ReserveChildren(children, 4);
-    FUN_0097adb0(shapes, count, 0);
+    hkpListShape_setShapes(shapes, count, 0);
     FUN_0097aae0();
     for (int i = 0; i < 8; ++i)
         childIds[i] = -1;

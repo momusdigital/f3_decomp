@@ -1,15 +1,15 @@
 #include "f3_common.h"
 // src/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp)
 
-extern "C" bool __stdcall FUN_00a57780(void*);
+extern "C" bool __stdcall NiObject_IsEqual(void*);
 
 // @fnv 0x00a461c0
 // pdb: Ni2DBuffer::IsEqual | Ni2DBuffer.obj | fnv360_0822_retail, call_seq, high
 // pdb params: pkObject
-char __stdcall FUN_00a461c0(void* kStream)
+char __stdcall Ni2DBuffer_IsEqual(void* kStream)
 {
     char result = 0;
-    result = FUN_00a57780(kStream) ? 1 : 0;
+    result = NiObject_IsEqual(kStream) ? 1 : 0;
     return result;
 }
 
@@ -91,19 +91,20 @@ void S00a4d150::GetLightColor(NiPoint3& kValue)
 struct NiObject
 {
 };
-bool __stdcall FUN_00a57c10(void*);
+bool __stdcall NiBoolInterpController_IsEqual(void*);
 struct FUN_00a4d1d0_holder
 {
-    bool __thiscall FUN_00a4d1d0(NiObject* pkObject);
+    bool __thiscall NiLightColorController_IsEqual(NiObject* pkObject);
 };
-// Checks pkObject via FUN_00a57c10, then compares bit 0 of the inverted byte at offset 0x38 with the byte at this+0x38 and returns the result.
+// Checks pkObject via NiBoolInterpController_IsEqual, then compares bit 0 of the inverted byte at offset 0x38 with the byte at this+0x38 and returns the result.
 // @fnv 0x00a4d1d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLightColorController::IsEqual | NiLightColorController.obj | fnv360_0822_retail, objrun, low
 // pdb params: pkObject
-bool __thiscall FUN_00a4d1d0_holder::FUN_00a4d1d0(NiObject* pkObject)
+bool __thiscall FUN_00a4d1d0_holder::NiLightColorController_IsEqual(NiObject* pkObject)
 {
     NiLightColorController* pkControl = (NiLightColorController*)pkObject;
-    if (!FUN_00a57c10(pkControl))
+    if (!NiBoolInterpController_IsEqual(pkControl))
         return false;
     unsigned char v = *(unsigned char*)((char*)pkControl + 0x38);
     v = ~v;
@@ -128,7 +129,7 @@ struct NiObjectNET
 // @fnv 0x00a4d210
 // pdb: NiLightColorController::InterpTargetIsCorrectType | NiLightColorController.obj | fnv360_0721_retail, objrun, medium
 // pdb params: pkTarget
-bool __stdcall FUN_00a4d210(NiObjectNET* pkTarget)
+bool __stdcall NiLightColorController_InterpTargetIsCorrectType(NiObjectNET* pkTarget)
 {
     if (!pkTarget)
         return false;
@@ -191,7 +192,7 @@ struct NiStream
 struct Base840
 {
     char _0[0x38];
-    void __thiscall FUN_00a57c00(NiStream&);
+    void __thiscall NiBoolInterpController_SaveBinary(NiStream&);
 };
 struct Stand840 : Base840
 {
@@ -203,7 +204,7 @@ struct Stand840 : Base840
 // pdb params: kStream
 void __thiscall Stand840::WriteToStream(NiStream& stream)
 {
-    Base840::FUN_00a57c00(stream);
+    Base840::NiBoolInterpController_SaveBinary(stream);
     NiBinaryStream* __restrict out = stream._250;
     unsigned int size = 2;
     out->_4 += out->_c(out, &_38, 2, &size, 1);
@@ -211,7 +212,7 @@ void __thiscall Stand840::WriteToStream(NiStream& stream)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct RefObject
 {
@@ -362,7 +363,7 @@ void __thiscall Host::LoadActiveObject(VersionedDataBlock* stream)
     RefObject* source = stream->FUN_00a63430();
     if (source)
         InterlockedIncrement(&source->referenceCount);
-    void* memory = FUN_00aa13e0(sizeof(RefObject));
+    void* memory = NiMemObject_OperatorNew(sizeof(RefObject));
     RefObject* fresh = memory ? static_cast<RefObject*>(memory)->FUN_00a495f0(source) : 0;
     RefObject* old = activeObject;
     if (old != fresh)
@@ -414,14 +415,14 @@ struct NiTimeController
 // @f3 0x008c7190
 struct TimeGate_008b0270
 {
-    bool __thiscall FUN_008b0270(float value);
+    bool __thiscall NiTimeController_DontDoUpdate_2(float value);
 };
 struct OutputStandIn_0047
 {
     void __thiscall FUN_0047b1c0(const NiPoint3& value);
     void __thiscall FUN_0047b1f0(const NiColor& value);
 };
-void* __cdecl FUN_00424d50(FakeRTTI* type, NiObject* obj);
+void* __cdecl BSFaceGenMorphData_DynamicCast(FakeRTTI* type, NiObject* obj);
 
 // pdb: NiLightColorController::Update | NiLightColorController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: UpdateData
@@ -430,7 +431,7 @@ void NiTimeController::NiLightColorController_Update(float& parameter)
 {
     if ((unsigned char)(flags08 >> 5) & 1)
         value28 = DAT_01096324;
-    else if (((TimeGate_008b0270*)this)->FUN_008b0270(parameter))
+    else if (((TimeGate_008b0270*)this)->NiTimeController_DontDoUpdate_2(parameter))
     {
         if (controller34 == 0)
             return;
@@ -466,7 +467,7 @@ void NiTimeController::NiLightColorController_Update(float& parameter)
 
     if (output2c == 0)
         return;
-    OutputStandIn_0047* pOutput = (OutputStandIn_0047*)FUN_00424d50(&g_011f4a68_arg1, output2c);
+    OutputStandIn_0047* pOutput = (OutputStandIn_0047*)BSFaceGenMorphData_DynamicCast(&g_011f4a68_arg1, output2c);
     if ((flags38 & 1) != 0)
     {
         pOutput->FUN_0047b1c0(kClampedValues);

@@ -166,8 +166,8 @@ unsigned GetChunkSize(){return chunkSize;}
     unsigned short GetFormVersion(){return version;}
     int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    bool FUN_00448800(unsigned int*);
-    bool FUN_00447d60(void*, unsigned int);
+    bool TESFile_GetChunkData_3(unsigned int*);
+    bool TESFile_GetChunkData_2(void*, unsigned int);
 };
 extern "C" void* __cdecl _alloca(unsigned int);
 class BGSListForm;
@@ -253,7 +253,7 @@ class TESForm
     virtual void v12c();
     virtual void v130();
     virtual void SetEditorID(const char*);
-    void FUN_00454410(TESFile*);
+    void TESForm_LoadForm_2(TESFile*);
     void TESForm_SetInitialized(bool);
     void TESForm_LoadData(TESFile*, void*, unsigned short);
     unsigned char m_ucFormType;
@@ -286,12 +286,12 @@ class TESFullName
 class TESFullNameLoader
 {
   public:
-    static void FUN_00456560(TESFullName*, TESFile*);
+    static void TESFullName_LoadFullNameChunk(TESFullName*, TESFile*);
 };
 class TESModel
 {
   public:
-    static void FUN_00458210(TESModel*, TESFile*);
+    static void TESModel_LoadModelChunk(TESModel*, TESFile*);
     void* pVtbl;
     char* m_kModelObjectsItem;
     unsigned short sLen;
@@ -303,7 +303,7 @@ class TESModel
 class TESModelTextureSwap : public TESModel
 {
   public:
-    bool FUN_00459340(void*, unsigned int, unsigned int);
+    bool TESModelTextureSwap_UnpackTextureSwapChunkData(void*, unsigned int, unsigned int);
     void* pSwapListHead;
     void* pSwapListNext;
 };
@@ -320,7 +320,7 @@ class TESScriptableForm
 {
   public:
     void FUN_006ecd40(unsigned x){m_pFormScript=(void*)x;}
-    void FUN_0045a740(TESForm*);
+    void TESScriptableForm_InitItem(TESForm*);
     void* pVtbl;
     void* m_pFormScript;
     bool bResolved;
@@ -340,7 +340,7 @@ class TESWeightForm
 class BGSDestructibleObjectForm
 {
   public:
-    static void __cdecl FUN_0044c110(BGSDestructibleObjectForm*, TESFile*);
+    static void __cdecl BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm*, TESFile*);
     void* pVtbl;
     void* pData;
 };
@@ -374,14 +374,14 @@ struct FUN_004a3cc0_cobj : public TESBoundObjectBase,
 {
     BGSListForm* m_pCreatedObject;
     TESBoundObject* m_pWorkbenchKeyword;
-    bool FUN_004a3cc0(TESFile* apFile);
+    bool BGSConstructibleObject_Load(TESFile* apFile);
 };
 // @fnv 0x004f96f0
 // pdb: BGSConstructibleObject::Load | BGSConstructibleObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool FUN_004a3cc0_cobj::FUN_004a3cc0(TESFile* apFile)
+bool FUN_004a3cc0_cobj::BGSConstructibleObject_Load(TESFile* apFile)
 {
-    FUN_00454410(apFile);
+    TESForm_LoadForm_2(apFile);
     TESForm_SetInitialized(false);
     LocalChunkId chunkid;
     while ((chunkid = apFile->TESFile_GetTESChunk()) != 0)
@@ -390,7 +390,7 @@ bool FUN_004a3cc0_cobj::FUN_004a3cc0(TESFile* apFile)
         {
         case 0x44494445: {
             char* pEditorId = (char*)_alloca(apFile->GetChunkSize());
-            apFile->FUN_00447d60(pEditorId, 0x200);
+            apFile->TESFile_GetChunkData_2(pEditorId, 0x200);
             SetEditorID(pEditorId);
             break;
         }
@@ -398,19 +398,19 @@ bool FUN_004a3cc0_cobj::FUN_004a3cc0(TESFile* apFile)
             LoadBoundObject(apFile);
             break;
         case 0x4c4c5546:
-            TESFullNameLoader::FUN_00456560(this, apFile);
+            TESFullNameLoader::TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 0x4c444f4d:
         case 0x54444f4d:
         case 0x44534f4d:
         case 0x44444f4d:
-            TESModel::FUN_00458210(this, apFile);
+            TESModel::TESModel_LoadModelChunk(this, apFile);
             break;
         case 0x53444f4d: {
             unsigned int uiChunkSize = apFile->GetChunkSize();
             void* pChunkData = _alloca(uiChunkSize);
-            apFile->FUN_00447d60(pChunkData, uiChunkSize);
-            TESModelTextureSwap::FUN_00459340(pChunkData, uiChunkSize, apFile->GetFormVersion());
+            apFile->TESFile_GetChunkData_2(pChunkData, uiChunkSize);
+            TESModelTextureSwap::TESModelTextureSwap_UnpackTextureSwapChunkData(pChunkData, uiChunkSize, apFile->GetFormVersion());
             break;
         }
         case 0x4e4f4349:
@@ -421,27 +421,27 @@ bool FUN_004a3cc0_cobj::FUN_004a3cc0(TESFile* apFile)
             break;
         case 0x49524353: {
             unsigned int tempint = 0;
-            apFile->FUN_00448800(&tempint);
+            apFile->TESFile_GetChunkData_3(&tempint);
             TESScriptableForm::FUN_006ecd40(tempint);
-            TESScriptableForm::FUN_0045a740(this);
+            TESScriptableForm::TESScriptableForm_InitItem(this);
             break;
         }
         case 0x54534544:
         case 0x44545344:
-            BGSDestructibleObjectForm::FUN_0044c110(this, apFile);
+            BGSDestructibleObjectForm::BGSDestructibleObjectForm_LoadChunk(this, apFile);
             break;
         case 0x41544144:
             TESForm_LoadData(apFile, 0, 0);
             break;
         case 0x4d414e52: {
             unsigned int itempint = 0;
-            apFile->FUN_00448800(&itempint);
+            apFile->TESFile_GetChunkData_3(&itempint);
             m_pCreatedObject = (BGSListForm*)itempint;
             break;
         }
         case 0x4d414e43: {
             unsigned int itempint = 0;
-            apFile->FUN_00448800(&itempint);
+            apFile->TESFile_GetChunkData_3(&itempint);
             m_pWorkbenchKeyword = (TESBoundObject*)itempint;
             break;
         }

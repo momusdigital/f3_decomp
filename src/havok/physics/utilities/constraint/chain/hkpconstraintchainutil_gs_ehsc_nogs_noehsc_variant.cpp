@@ -65,7 +65,7 @@ __declspec(align(16)) struct XfOut_cls
 };
 struct FUN_00c7f690_cls
 {
-    void FUN_00c7f690(const __m128* m, const __m128* v);
+    void hkVector4_setTransformedInversePos(const __m128* m, const __m128* v);
 };
 struct XfSub_cls
 {
@@ -100,7 +100,7 @@ static char* XfSelectRec(char* rec)
     return 0;
 }
 void hkpConstraintChainUtil_addConstraintToBallSocketChain(XfScene_cls* a1, XfScene_cls* a2, const __m128* a3);
-// FUN_00e5b8f0: __cdecl, 317 bytes
+// hkpConstraintChainUtil_addConstraintToChain: __cdecl, 317 bytes
 // Two 16-byte keys are filled by FUN_00e5ad40; the sorted-list tail is compared against
 // the owner's keys; the matching branch hands a 32-byte pair to a sub-object or holder.
 struct __declspec(align(16)) Tmp16
@@ -166,7 +166,7 @@ struct ListB
     void FUN_00e5c460(unsigned int key);
 };
 int FUN_00e5ad40(KeyOwnerA* a, Tmp16* p, Tmp16* q);
-int FUN_00e5b8f0(KeyOwnerA* a1, ListB* a2, OwnerC* a3, ...);
+int hkpConstraintChainUtil_addConstraintToChain(KeyOwnerA* a1, ListB* a2, OwnerC* a3, ...);
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -188,7 +188,7 @@ struct S_00e5c370_Elem
         reinterpret_cast<__m128&>(b) = reinterpret_cast<const __m128&>(o.b);
     }
 };
-void __cdecl FUN_00c908c0(S_00e5c370_Alloc& alloc, void* arr, int numElem, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00e5c370_Alloc& alloc, void* arr, int numElem, int sizeElem);
 void __cdecl FUN_00d2cc70(void* dst, const void* src, int nbytes);
 template <typename T> struct S_00e5c370_ArrayBase
 {
@@ -206,7 +206,7 @@ template <typename T> struct S_00e5c370_ArrayBase
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(a, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(T));
         }
     }
 // @fnv 0x00e5c370
@@ -395,7 +395,7 @@ struct Stream
 {
     int unk00, unk04, unk08;
     void FUN_00cb1600(void*, int);
-    void FUN_00cc01c0(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00cc00e0();
 };
 struct Reporter;
@@ -462,7 +462,7 @@ public:
  __forceinline ScalarV4() {}
  __forceinline ScalarV4(const ScalarV4& o) { x=o.x; y=o.y; z=o.z; w=o.w; }
  __forceinline void operator=(const ScalarV4& o) { x=o.x; y=o.y; z=o.z; w=o.w; }
- void __thiscall FUN_008db720(const ScalarV4*,const ScalarV4*);
+ void __thiscall hkQuaternion_setInverseMul(const ScalarV4*,const ScalarV4*);
 };
 struct ScalarNode : RefObject {
 int unk008;
@@ -552,21 +552,21 @@ ScalarV4 position;
 struct ResultF3 : Edge {
  int unk1c,unk20,unk24,unk28;
  Array<Node*> nodes; void* action;
- void __thiscall FUN_00a50b70(Node*);
+ void __thiscall hkpConstraintChainInstance_addEntity_2(Node*);
  ResultF3* __thiscall FUN_00a50bd0(FUN_00e3b8f0*);
 };
 struct FUN_00a50bd0 : ResultF3 {
  FUN_00a50bd0(FUN_00e3b8f0*);
 };
 struct ChainF3 { void __thiscall hkpPoweredChainData_addConstraintInfoInBodySpace(const ScalarV4*,const ScalarV4*,const ScalarV4*,Body*,Body*,Body*); };
-struct StreamF3 { int unk00,unk04,unk08; void __thiscall FUN_00923070(void*,int); void __thiscall FUN_00943710(const char*); void __thiscall FUN_00943a60(); };
+struct StreamF3 { int unk00,unk04,unk08; void __thiscall FUN_00923070(void*,int); void __thiscall hkOstream_OperatorShiftLeft_3(const char*); void __thiscall FUN_00943a60(); };
 int __cdecl hkpConstraintUtils_getConstraintPivots(const Edge*,ScalarV4&,ScalarV4&);
 void __cdecl hkpConstraintUtils_getConstraintMotors(const void*,Body*&,Body*&,Body*&);
 __forceinline void RefObject::FUN_00c905b0() const {
  RefObject* self=const_cast<RefObject*>(this);
  if(self->sizeFlags) { --reinterpret_cast<short&>(self->refs); if(!self->refs) delete self; }
 }
-void ScalarV4::FUN_008db720(const ScalarV4* a,const ScalarV4* b) {
+void ScalarV4::hkQuaternion_setInverseMul(const ScalarV4* a,const ScalarV4* b) {
  float crossY=a->x*b->z-b->x*a->z;
  float crossZ=a->y*b->x-b->y*a->x;
  x=b->y*a->z-a->y*b->z;
@@ -586,7 +586,7 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& edges, Byt
     Node* start = edges.data[0]->getA();
     if (edges.size > 1 && (start == edges.data[1]->getA() || start == edges.data[1]->getB()))
         start = edges.data[0]->getB();
-    result->FUN_00a50b70(start);
+    result->hkpConstraintChainInstance_addEntity_2(start);
     Buffer buffer;
     for (int i = 0; i < edges.size; ++i)
     {
@@ -605,7 +605,7 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& edges, Byt
         if (hkpConstraintUtils_getConstraintPivots(edges[i], first, second) == 1)
         {
             validationStream.FUN_00923070(buffer, 512);
-            validationStream.FUN_00943710(str_00e88ca0);
+            validationStream.hkOstream_OperatorShiftLeft_3(str_00e88ca0);
             DAT_010f3364->vtable->report(DAT_010f3364, 1, 0xabbad88d, buffer, str_00e88c70, 183);
             validationStream.FUN_00943a60();
             chain->FUN_00c905b0();
@@ -618,7 +618,7 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& edges, Byt
             if (edges[i]->getB() != result->nodes.back())
             {
                 validationStream.FUN_00923070(buffer, 512);
-                validationStream.FUN_00943710(str_00e88c10);
+                validationStream.hkOstream_OperatorShiftLeft_3(str_00e88c10);
                 DAT_010f3364->vtable->report(DAT_010f3364, 1, 0xabbad88d, buffer, str_00e88c70, 194);
                 validationStream.FUN_00943a60();
                 chain->FUN_00c905b0();
@@ -627,13 +627,13 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& edges, Byt
             }
         }
         ScalarV4 rotation;
-        rotation.FUN_008db720(&((ScalarNode*)edges[i]->getA())->position, &((ScalarNode*)edges[i]->getB())->position);
+        rotation.hkQuaternion_setInverseMul(&((ScalarNode*)edges[i]->getA())->position, &((ScalarNode*)edges[i]->getB())->position);
         hkpConstraintUtils_getConstraintMotors(edges[i]->data, a, b, c);
         if (!a)
         {
             StreamF3 validationStream;
             validationStream.FUN_00923070(buffer, 512);
-            validationStream.FUN_00943710(str_00e88bd8);
+            validationStream.hkOstream_OperatorShiftLeft_3(str_00e88bd8);
             DAT_010f3364->vtable->report(DAT_010f3364, 1, 0xabba88d3, buffer, str_00e88c70, 207);
             validationStream.FUN_00943a60();
             chain->FUN_00c905b0();
@@ -654,10 +654,10 @@ FUN_00dd0530* __cdecl hkpConstraintChainUtil_buildPoweredChain(Edges& edges, Byt
         if (edges[i]->getA() == result->nodes.back())
         {
             chain->records[chain->count - 1].reversed = 1;
-            result->FUN_00a50b70(edges[i]->getB());
+            result->hkpConstraintChainInstance_addEntity_2(edges[i]->getB());
         }
         else
-            result->FUN_00a50b70(edges[i]->getA());
+            result->hkpConstraintChainInstance_addEntity_2(edges[i]->getA());
     }
     chain->FUN_00c905b0();
     return (FUN_00dd0530*)result;
@@ -778,7 +778,7 @@ template <typename T> struct S5ba30_ArrayOps
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(T));
         }
     }
     __forceinline void _setSize(S_00e5c370_Alloc& alloc, int n)
@@ -1009,10 +1009,10 @@ struct S5ba30_ErrStream
     void* m_pStreamWriter;
     S5ba30_ErrStream(void* buf, int bufSize);
     ~S5ba30_ErrStream();
-    S5ba30_ErrStream& FUN_00cc01c0(const char* str);
+    S5ba30_ErrStream& hkOstream_OperatorShiftLeft_3(const char* str);
     __forceinline S5ba30_ErrStream& operator<<(const char* str)
     {
-        return FUN_00cc01c0(str);
+        return hkOstream_OperatorShiftLeft_3(str);
     }
 };
 
@@ -1049,30 +1049,30 @@ template <typename K, typename V> struct OldPointerMap
     int mask;
     void FUN_00922cb0();
     void FUN_00922cf0();
-    S5ba30_MapBase::Iterator FUN_00922790(unsigned long) const;
-    int FUN_00922710(unsigned long, unsigned long);
+    S5ba30_MapBase::Iterator hkMapBase_findKey(unsigned long) const;
+    int hkMapBase_insert(unsigned long, unsigned long);
     OldPointerMap() { FUN_00922cb0(); }
     ~OldPointerMap() { FUN_00922cf0(); }
-    S5ba30_MapBase::Iterator findKey(K k) const { return FUN_00922790((unsigned long)k); }
+    S5ba30_MapBase::Iterator findKey(K k) const { return hkMapBase_findKey((unsigned long)k); }
     S5ba30_Bool isValid(S5ba30_MapBase::Iterator it) const { return (int)it <= mask; }
-    __forceinline void insert(K k, V v) { FUN_00922710((unsigned long)k, (unsigned long)v); }
+    __forceinline void insert(K k, V v) { hkMapBase_insert((unsigned long)k, (unsigned long)v); }
     V getValue(S5ba30_MapBase::Iterator it) const { return (V)data[mask+(int)it+1]; }
 };
 #include <windows.h>
 struct OldHeap {
-    void FUN_008f6d90(void*,int,int);
+    void hkThreadMemory_deallocateChunk(void*,int,int);
     static inline OldHeap* getPointer() { return static_cast<OldHeap*>(TlsGetValue(DAT_010f3170)); }
     static inline OldHeap& get() { OldHeap* heap=getPointer(); return *heap; }
 };
-void __cdecl FUN_00901f10(void*,int);
-void __cdecl FUN_00901e90(void*,int,int);
+void __cdecl hkArrayUtil__reserveMore(void*,int);
+void __cdecl hkArrayUtil__reserve(void*,int,int);
 template <typename T> __forceinline void oldGrow(S5ba30_ArrayOps<T>& a,int n) {
     int cap=a.getCapacity();
-    if(cap<n) { int twice=cap*2; FUN_00901e90(&a,n<twice?twice:n,sizeof(T)); }
+    if(cap<n) { int twice=cap*2; hkArrayUtil__reserve(&a,n<twice?twice:n,sizeof(T)); }
     a.m_iElementCount=n;
 }
 template <typename T> __forceinline void oldAdd(S5ba30_ArrayOps<T>& a,const T& t) {
-    if(a.m_iElementCount==a.getCapacity()) FUN_00901f10(&a,sizeof(T));
+    if(a.m_iElementCount==a.getCapacity()) hkArrayUtil__reserveMore(&a,sizeof(T));
     a.m_data[a.m_iElementCount++]=t;
 }
 template <typename T> struct OldArray : S5ba30_ArrayOps<T> {
@@ -1080,7 +1080,7 @@ template <typename T> struct OldArray : S5ba30_ArrayOps<T> {
     __forceinline const T& operator[](int i) const { return this->m_data[i]; }
     __forceinline OldArray() { this->m_data=0; this->m_iElementCount=0; this->m_iCapacityState=0x80000000; }
     __forceinline OldArray(T* p,int size,int capacity) { this->m_data=p; this->m_iElementCount=size; this->m_iCapacityState=capacity|0x80000000; }
-    __forceinline ~OldArray() { if((this->m_iCapacityState & 0x80000000)==0) OldHeap::get().FUN_008f6d90(this->m_data,this->getCapacity()*sizeof(T),0x17); }
+    __forceinline ~OldArray() { if((this->m_iCapacityState & 0x80000000)==0) OldHeap::get().hkThreadMemory_deallocateChunk(this->m_data,this->getCapacity()*sizeof(T),0x17); }
     __forceinline void SetSizeAndGrow(int n) { oldGrow(*this,n); }
     __forceinline void AddBack(const T& t) { oldAdd(*this,t); }
 };
@@ -1091,7 +1091,7 @@ template <typename T,unsigned N> struct OldInplaceArray : OldArray<T> {
 template <unsigned N> struct OldInplaceList : S5ba30_ArrayOps<int> {
     int storage[N];
     void init() { this->m_data=storage; this->m_iElementCount=0; this->m_iCapacityState=N|0x80000000; }
-    ~OldInplaceList() { if((this->m_iCapacityState & 0x80000000)==0) OldHeap::get().FUN_008f6d90(this->m_data,this->getCapacity()*4,0x17); }
+    ~OldInplaceList() { if((this->m_iCapacityState & 0x80000000)==0) OldHeap::get().hkThreadMemory_deallocateChunk(this->m_data,this->getCapacity()*4,0x17); }
     void AddBack(const int& t) { oldAdd(*this,t); }
 };
 // Fake match: this initialization helper isolates pointer/index symbol ranks.
@@ -1113,7 +1113,7 @@ S5ba30_Result __cdecl hkpConstraintChainUtil_findConstraintLinkBetweenEntities(c
         Buffer buffer;
         StreamF3 stream;
         stream.FUN_00923070(buffer, sizeof(buffer));
-        stream.FUN_00943710(str_00e88cdc);
+        stream.hkOstream_OperatorShiftLeft_3(str_00e88cdc);
         DAT_010f3364->vtable->report(DAT_010f3364, 1, 0xabba3bb3, buffer, str_00e88c70, 250);
         stream.FUN_00943a60();
         return S5ba30_FAILURE;

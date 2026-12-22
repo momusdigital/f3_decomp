@@ -18,18 +18,18 @@ __declspec(selectany) extern const char DAT_00e08554[]="Interface\\Icons\\Pipboy
 __declspec(selectany) extern const char DAT_00e0851c[]="Interface\\Icons\\PipboyImages\\Karma icons\\karma_bad.dds";
 __declspec(selectany) extern const char DAT_00e084e0[]="Interface\\Icons\\PipboyImages\\Karma icons\\karma_saintly.dds";
 __declspec(selectany) extern const char DAT_00e084a8[]="Interface\\Icons\\PipboyImages\\Karma icons\\karma_evil.dds";
-struct UITile { void FUN_00bf11a0(unsigned, const char*, bool); const char* Tile_GetString(unsigned); void FUN_00bee190(unsigned, float, bool); };
-struct HeapHolder { void FUN_0086ba60(void*); };
+struct UITile { void Tile_Set(unsigned, const char*, bool); const char* Tile_GetString(unsigned); void FUN_00bee190(unsigned, float, bool); };
+struct HeapHolder { void MemoryManager_Deallocate(void*); };
 extern HeapHolder DAT_01090a78;
 struct MenuString {
     char* text; unsigned short length, capacity;
     MenuString() : text(0), length(0), capacity(0) {}
-    ~MenuString() { char* old=text; if(old) DAT_01090a78.FUN_0086ba60(old); text=0; capacity=0; length=0; }
-    __declspec(noalias) bool FUN_004019c0(const char*, unsigned);
+    ~MenuString() { char* old=text; if(old) DAT_01090a78.MemoryManager_Deallocate(old); text=0; capacity=0; length=0; }
+    __declspec(noalias) bool BSStringT_Set(const char*, unsigned);
     __declspec(noalias) int FUN_00403a00(const char*, ...);
 };
 extern int __cdecl Format(MenuString*, const char*, ...);
-struct Item { void FUN_0047fd30(); int FUN_007270f0(); };
+struct Item { void FUN_0047fd30(); int BaseProcess_GetCurrentPackage(); };
 struct ValueOwner {
     virtual void v00(); virtual void v04(); virtual int CurrentInt(int);
     virtual float Current(int); virtual void v10(); virtual void v14(); virtual void v18(); virtual int Maximum(int);
@@ -91,12 +91,12 @@ extern const char* DAT_00f64c98;
 extern const char* DAT_00f6b5c8[];
 extern float DAT_00f61e9c;
 extern double DAT_00dba730;
-extern int __cdecl FUN_005850f0(int);
-extern unsigned __cdecl FUN_00becd70(const char*, int);
-extern int __cdecl FUN_0044f380(float);
-extern void __cdecl FUN_006844f0();
-extern void __cdecl FUN_00684530(void*, int);
-extern void __cdecl FUN_006845f0(void*, int);
+extern int __cdecl GamePlayFormulas_GetRequiredExperiencePoints(int);
+extern unsigned __cdecl Tile_AddUserTrait(const char*, int);
+extern int __cdecl TESActorBaseData_GetAlignmentForKarma(float);
+extern void __cdecl StatsMenu_UpdatePlayerTitle();
+extern void __cdecl StatsMenu_SPECIALUpdateFn(void*, int);
+extern void __cdecl StatsMenu_SkillsUpdateFn(void*, int);
 struct Entry { void* data; int key; };
 struct Node { Entry* item; Node* next; };
 struct List {
@@ -185,65 +185,65 @@ struct StatsMenu {
     unsigned unk214;
     unsigned unk218;
     unsigned char active;
-    int FUN_00684cd0(); void FUN_006843b0(); void FUN_00686ee0(); void FUN_00685b10();
+    int StatsMenu_GetFaceFileNumber(); void StatsMenu_UpdateRadLevel(); void UpdateActiveEffects(); void FUN_00685b10();
     __forceinline UITile* Root() { return (UITile*)unk4; }
     __forceinline UITile* VisibilityTile() { return tiles[9]; }
-    void FUN_006875c0(int value);
+    void StatsMenu_UpdateActorValue(int value);
     __forceinline void UpdateSlot(int i) {
         MenuString label;
         Item* old=slots[i].item;
-        if(old) { old->FUN_0047fd30(); DAT_01090a78.FUN_0086ba60(old); }
+        if(old) { old->FUN_0047fd30(); DAT_01090a78.MemoryManager_Deallocate(old); }
         slots[i].item=DAT_0107a104->FUN_004e8ab0(slots[i].key,0);
         bool enabled=slots[i].predicate(&slots[i].key);
         slots[i].GetTile()->FUN_00bee190(0xfaf,(float)enabled,true);
         if(i==0) {
             
-            if(slots[i].item) { label.FUN_00403a00(DAT_00e08464,slots[i].item->FUN_007270f0(),slots[i].GetTile()->Tile_GetString(0x1004)); VisibilityTile()->FUN_00bee190(0xfaf,1.f,true); }
-            else { const char* defaultText=slots[i].GetTile()->Tile_GetString(0x1004); label.FUN_004019c0(defaultText,0); if(active) FUN_00685b10(); VisibilityTile()->FUN_00bee190(0xfaf,0.f,true); }
+            if(slots[i].item) { label.FUN_00403a00(DAT_00e08464,slots[i].item->BaseProcess_GetCurrentPackage(),slots[i].GetTile()->Tile_GetString(0x1004)); VisibilityTile()->FUN_00bee190(0xfaf,1.f,true); }
+            else { const char* defaultText=slots[i].GetTile()->Tile_GetString(0x1004); label.BSStringT_Set(defaultText,0); if(active) FUN_00685b10(); VisibilityTile()->FUN_00bee190(0xfaf,0.f,true); }
 
         } else {
-            if(slots[i].item) label.FUN_00403a00(DAT_00e08464,slots[i].item->FUN_007270f0(),slots[i].GetTile()->Tile_GetString(0x1004));
-            else { const char* defaultText=slots[i].GetTile()->Tile_GetString(0x1004); label.FUN_004019c0(defaultText,0); }
+            if(slots[i].item) label.FUN_00403a00(DAT_00e08464,slots[i].item->BaseProcess_GetCurrentPackage(),slots[i].GetTile()->Tile_GetString(0x1004));
+            else { const char* defaultText=slots[i].GetTile()->Tile_GetString(0x1004); label.BSStringT_Set(defaultText,0); }
         }
-        slots[i].GetTile()->FUN_00bf11a0(0xfc4,label.text,true);
+        slots[i].GetTile()->Tile_Set(0xfc4,label.text,true);
     }
 };
 // pdb: StatsMenu::UpdateActorValue | StatsMenu.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aeWhich
-void StatsMenu::FUN_006875c0(int value) {
+void StatsMenu::StatsMenu_UpdateActorValue(int value) {
     MenuString formatted;
     int tileIndex, valueIndex;
     switch(value) {
     case 16: {
-        formatted.FUN_00403a00(DAT_00e055d0,FUN_00684cd0());
-        tiles[24]->FUN_00bf11a0(0xfcc,formatted.text,true);
+        formatted.FUN_00403a00(DAT_00e055d0,StatsMenu_GetFaceFileNumber());
+        tiles[24]->Tile_Set(0xfcc,formatted.text,true);
         
         formatted.FUN_00403a00(DAT_00e06008,DAT_0107a104->values.CurrentInt(16),DAT_0107a104->values.Maximum(16));
-        Root()->FUN_00bf11a0(0x1009,formatted.text,true);
+        Root()->Tile_Set(0x1009,formatted.text,true);
         if(DAT_0107a104) for(int i=0;i<3;++i) { switch(i) { case 0: UpdateSlot(i); break; } }
         break;
     }
     case 12: {
         
         formatted.FUN_00403a00(DAT_00e06008,DAT_0107a104->values.CurrentInt(12),DAT_0107a104->values.Maximum(12));
-        Root()->FUN_00bf11a0(0x100a,formatted.text,true); break;
+        Root()->Tile_Set(0x100a,formatted.text,true); break;
     }
     case 24: {
         int level=DAT_0107a104->Actor_GetLevel();
         if(level>=*DAT_00f62300.FUN_004241e0()) formatted.FUN_00403a00(DAT_00dbab78,DAT_00f64cd4);
-        else {  formatted.FUN_00403a00(DAT_00e06008,DAT_0107a104->values.CurrentInt(24),FUN_005850f0(DAT_0107a104->Actor_GetLevel()+1)); }
-        Root()->FUN_00bf11a0(0x100b,formatted.text,true); break;
+        else {  formatted.FUN_00403a00(DAT_00e06008,DAT_0107a104->values.CurrentInt(24),GamePlayFormulas_GetRequiredExperiencePoints(DAT_0107a104->Actor_GetLevel()+1)); }
+        Root()->Tile_Set(0x100b,formatted.text,true); break;
     }
     case 54:
-        FUN_006843b0();
+        StatsMenu_UpdateRadLevel();
         if(DAT_0107a104) { int i=0; do { if(i==2) UpdateSlot(i); ++i; } while(i<3); }
-        FUN_00686ee0(); break;
+        UpdateActiveEffects(); break;
     case 20: {
         int r=DAT_0107a104->values.FUN_005a29a0(20);
         int limit=(int)DAT_00f61e9c;
         formatted.FUN_00403a00(DAT_00e085c8,limit<r?limit:r);
-        tiles[38]->FUN_00bf11a0(0xfc4,formatted.text,true);
-        FUN_00686ee0(); break;
+        tiles[38]->Tile_Set(0xfc4,formatted.text,true);
+        UpdateActiveEffects(); break;
     }
     case 25: tileIndex=12; valueIndex=tileIndex+1; goto limb;
     case 26: tileIndex=14; valueIndex=tileIndex+1; goto limb;
@@ -254,23 +254,23 @@ void StatsMenu::FUN_006875c0(int value) {
     limb: {
         float ratio=(float)(DAT_0107a104->values.Current(value)/DAT_00dba730);
         formatted.FUN_00403a00(ratio>0?DAT_00e055b8:DAT_00e05598,DAT_00f6b5c8[value]);
-        tiles[tileIndex]->FUN_00bf11a0(0xfcc,formatted.text,true);
-        tiles[valueIndex]->FUN_00bee190(FUN_00becd70(DAT_00e035d8,-1),ratio,true);
+        tiles[tileIndex]->Tile_Set(0xfcc,formatted.text,true);
+        tiles[valueIndex]->FUN_00bee190(Tile_AddUserTrait(DAT_00e035d8,-1),ratio,true);
         if(active && DAT_0107a104) for(int i=0;i<3;++i) { switch(i) { case 0: UpdateSlot(i); break; } }
         break;
     }
     case 23:
-        switch(FUN_0044f380(DAT_0107a104->values.Current(23))) {
-        case 1: tiles[36]->FUN_00bf11a0(0xfcc,DAT_00e0858c,true); tiles[35]->FUN_00bf11a0(0xfc4,DAT_00f64c74,true); break;
-        case 0: tiles[36]->FUN_00bf11a0(0xfcc,DAT_00e08554,true); tiles[35]->FUN_00bf11a0(0xfc4,DAT_00f64c68,true); break;
-        case 2: tiles[36]->FUN_00bf11a0(0xfcc,DAT_00e0851c,true); tiles[35]->FUN_00bf11a0(0xfc4,DAT_00f64c80,true); break;
-        case 3: tiles[36]->FUN_00bf11a0(0xfcc,DAT_00e084e0,true); tiles[35]->FUN_00bf11a0(0xfc4,DAT_00f64c8c,true); break;
-        case 4: tiles[36]->FUN_00bf11a0(0xfcc,DAT_00e084a8,true); tiles[35]->FUN_00bf11a0(0xfc4,DAT_00f64c98,true); break;
+        switch(TESActorBaseData_GetAlignmentForKarma(DAT_0107a104->values.Current(23))) {
+        case 1: tiles[36]->Tile_Set(0xfcc,DAT_00e0858c,true); tiles[35]->Tile_Set(0xfc4,DAT_00f64c74,true); break;
+        case 0: tiles[36]->Tile_Set(0xfcc,DAT_00e08554,true); tiles[35]->Tile_Set(0xfc4,DAT_00f64c68,true); break;
+        case 2: tiles[36]->Tile_Set(0xfcc,DAT_00e0851c,true); tiles[35]->Tile_Set(0xfc4,DAT_00f64c80,true); break;
+        case 3: tiles[36]->Tile_Set(0xfcc,DAT_00e084e0,true); tiles[35]->Tile_Set(0xfc4,DAT_00f64c8c,true); break;
+        case 4: tiles[36]->Tile_Set(0xfcc,DAT_00e084a8,true); tiles[35]->Tile_Set(0xfc4,DAT_00f64c98,true); break;
         }
-        FUN_006844f0(); break;
+        StatsMenu_UpdatePlayerTitle(); break;
     default:
-        FUN_00684530(listA.Find(value),value);
-        FUN_006845f0(listB.Find(value),value);
+        StatsMenu_SPECIALUpdateFn(listA.Find(value),value);
+        StatsMenu_SkillsUpdateFn(listB.Find(value),value);
     }
 }
 }   // namespace f3m_006875c0

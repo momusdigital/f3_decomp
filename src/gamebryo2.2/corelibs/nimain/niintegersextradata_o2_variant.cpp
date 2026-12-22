@@ -16,7 +16,7 @@ extern "C" void __cdecl NiFreeAlias(void* p);
 extern int DAT_010a0c7c;
 struct FUN_00a7b300_shell
 {
-    void __thiscall FUN_00a7b300();
+    void __thiscall NiExtraData_Destructor();
 };
 struct FUN_00a99950_shell
 {
@@ -25,17 +25,18 @@ struct FUN_00a99950_shell
     int f08;
     int f0c;
     int f10;
-    void __thiscall FUN_00a99950();
+    void __thiscall NiIntegersExtraData_Destructor();
 };
 // @fnv 0x00a99950
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiIntegersExtraData::~NiIntegersExtraData | NiIntegersExtraData.obj | tesv_win, hash, low
-void __thiscall FUN_00a99950_shell::FUN_00a99950()
+void __thiscall FUN_00a99950_shell::NiIntegersExtraData_Destructor()
 {
     void* p = *(void**)((char*)this + 0x10);
     *(int*)this = (int)&DAT_010a0c7c;
     NiFreeAlias(p);
     *(int*)((char*)this + 0x10) = 0;
-    ((FUN_00a7b300_shell*)this)->FUN_00a7b300();
+    ((FUN_00a7b300_shell*)this)->NiExtraData_Destructor();
 }
 
 extern int DAT_010a0c7c;
@@ -50,8 +51,9 @@ struct NiExtraDataShell : NiExtraData
     void FUN_00a7b2e0();
 };
 // @fnv 0x00a99a10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiIntegersExtraData::CreateObject | NiIntegersExtraData.obj | fnv360_0822_retail, caller_sim, low
-NiExtraData* FUN_00a99a10()
+NiExtraData* NiIntegersExtraData_CreateObject()
 {
     NiExtraData* data = static_cast<NiExtraData*>(BSFadeNode::operator new(0x14));
     if (data)
@@ -67,7 +69,7 @@ NiExtraData* FUN_00a99a10()
 
 namespace fnv_00a99a50 {
 extern "C" void NiFreeAlias(void*);
-void __cdecl FUN_00a7b300();
+void __cdecl NiExtraData_Destructor();
 extern char DAT_010a0c7c;
 struct FUN_00a99a50_shell
 {
@@ -76,18 +78,18 @@ struct FUN_00a99a50_shell
     int b;
     int c;
     int d;
-    void __thiscall FUN_00a7b300();
-    FUN_00a99a50_shell* __thiscall FUN_00a99a50(int);
+    void __thiscall NiExtraData_Destructor();
+    FUN_00a99a50_shell* __thiscall NiFloatsExtraData_ScalarDeletingDestructor(int);
     void __cdecl operator delete(void* p, unsigned int);
 };
 // @fnv 0x00a99a50
 // pdb: NiFloatsExtraData::`scalar deleting destructor' | NiFloatsExtraData.obj | fnv360_0822_retail, objrun, medium
-FUN_00a99a50_shell* __thiscall FUN_00a99a50_shell::FUN_00a99a50(int flag)
+FUN_00a99a50_shell* __thiscall FUN_00a99a50_shell::NiFloatsExtraData_ScalarDeletingDestructor(int flag)
 {
     vtbl = (int)&DAT_010a0c7c;
     NiFreeAlias((void*)d);
     d = 0;
-    FUN_00a7b300();
+    NiExtraData_Destructor();
     if (flag & 1)
         operator delete(this, 0x14);
     return this;
@@ -131,14 +133,14 @@ struct FUN_00a99870_shell : public NiExtraData
 {
     unsigned int m_uiSize;
     int* m_piValue;
-    void FUN_00a7b330(void* pDest, void* pCloning);
+    void NiExtraData_CopyMembers(void* pDest, void* pCloning);
     void __thiscall NiIntegersExtraData_CopyMembers(FUN_00a99870_shell* pDest, void* pCloning);
 };
 // @fnv 0x00a99870
 // pdb: NiIntegersExtraData::CopyMembers | NiIntegersExtraData.obj | fnv360_0822_retail, call_dedup + bridge(call_seq|call_dedup) + skyrim(objrun_prop), high
 void __thiscall FUN_00a99870_shell::NiIntegersExtraData_CopyMembers(FUN_00a99870_shell* pDest, void* pCloning)
 {
-    FUN_00a7b330(pDest, pCloning);
+    NiExtraData_CopyMembers(pDest, pCloning);
     if (m_piValue && m_uiSize > 0)
     {
         pDest->m_uiSize = m_uiSize;
@@ -207,13 +209,13 @@ struct NiIntegersExtraDataView : NiExtraData
     unsigned int m_uiSize;
     int* m_piValue;
     void BaseGetViewerStrings(NiViewerStringsArray* pkStrings);
-    void FUN_00a99b20(NiViewerStringsArray* pkStrings);
+    void NiIntegersExtraData_GetViewerStrings(NiViewerStringsArray* pkStrings);
 };
 
 // @fnv 0x00a99b20
 // pdb: NiIntegersExtraData::GetViewerStrings | NiIntegersExtraData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pStrings
-void NiIntegersExtraDataView::FUN_00a99b20(NiViewerStringsArray* pkStrings)
+void NiIntegersExtraDataView::NiIntegersExtraData_GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
     pkStrings->Add(CreateDebugString(g_011f5f24));

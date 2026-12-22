@@ -57,7 +57,7 @@ void ImageSpaceManager::InitGeometry()
     m_pMenuBackgroundScreenGeometry = new NiScreenElements(m_pMenuBackgroundScreenElementsData);
     m_pMenuBackgroundScreenGeometry->GetData()->FUN_00a87ae0(4, 0, 0);
     m_pMenuBackgroundScreenGeometry->GetData()->SetRectangleBounds(0, DAT_01012054, 1.0f, DAT_010162c0, DAT_0104a494);
-    m_pMenuBackgroundScreenGeometry->GetData()->FUN_00a88130(0, 0, 0.0f, 0.0f, 1.0f, 1.0f);
+    m_pMenuBackgroundScreenGeometry->GetData()->NiScreenElementsData_SetTextures(0, 0, 0.0f, 0.0f, 1.0f, 1.0f);
     m_pMenuBackgroundScreenGeometry->GetData()->FUN_00a87900();
     m_pMenuBackgroundScreenGeometry->SetName(NiFixedString("Imagespace Effect Geometry"));
     m_pMenuBackgroundScreenGeometry->UpdateSceneObject();
@@ -336,13 +336,13 @@ void FUN_00b8af10_shell::RaiseHighestBlurRadius(float afBlurRadius)
 
 struct FUN_00b8af40_shell : public ImageSpaceManager
 {
-    void FUN_00b8af40(float);
+    void ImageSpaceManager_ApplyBlurRadiusParamModifierWeather(float);
 };
 
 // @fnv 0x00b8af40
 // pdb: ImageSpaceManager::ApplyBlurRadiusParamModifierWeather | ImageSpaceManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afBlurRadius
-void FUN_00b8af40_shell::FUN_00b8af40(float afBlurRadius)
+void FUN_00b8af40_shell::ImageSpaceManager_ApplyBlurRadiusParamModifierWeather(float afBlurRadius)
 {
     m_fWeatherBlurRadius += afBlurRadius;
 }
@@ -377,14 +377,14 @@ void FUN_00b8af90_shell::ImageSpaceManager_ApplyMotionBlurStrengthParamModifierW
 
 struct FUN_00b8afb0_shell : public ImageSpaceManager
 {
-    void FUN_00b8afb0(float);
+    void ImageSpaceManager_ApplyDoubleVisionParamModifier(float);
 };
 
 // Raises the stored double-vision value to afDoubleVision when the new value is greater.
 // @fnv 0x00b8afb0
 // pdb: ImageSpaceManager::ApplyDoubleVisionParamModifier | ImageSpaceManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: afDoubleVision
-void FUN_00b8afb0_shell::FUN_00b8afb0(float afDoubleVision)
+void FUN_00b8afb0_shell::ImageSpaceManager_ApplyDoubleVisionParamModifier(float afDoubleVision)
 {
     if (afDoubleVision > m_fWeatherDoubleVisionStrength)
         m_fWeatherDoubleVisionStrength = afDoubleVision;
@@ -483,7 +483,7 @@ void __fastcall ImageSpaceManager_ApplyCurrentParameterData(char* pThis, int, bo
 // Sets the first three entries of the bool array at self+0x58 to true and the fourth to false.
 // @fnv 0x00b8bc20
 // pdb: ImageSpaceEffectDepthOfField::DoStandard | ImageSpaceManager.obj | fnv360_0822_retail, objrun_open, medium
-void __fastcall FUN_00b8bc20(char* self, int)
+void __fastcall ImageSpaceEffectDepthOfField_DoStandard(char* self, int)
 {
     NiTArray<bool, NiTMallocInterface<bool> >* arr =
         reinterpret_cast<NiTArray<bool, NiTMallocInterface<bool> >*>(self + 0x58);
@@ -585,7 +585,7 @@ extern float DAT_012023f8;
 // @fnv 0x00b8b1e0
 // pdb: ImageSpaceManager::SetSunPosition | ImageSpaceManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aSunPos
-void __stdcall FUN_00b8b1e0(const int* aiValues)
+void __stdcall ImageSpaceManager_SetSunPosition(const int* aiValues)
 {
     *reinterpret_cast<int*>(&DAT_012023f4) = aiValues[0];
     *reinterpret_cast<int*>(&DAT_012023f8) = aiValues[1];
@@ -631,12 +631,12 @@ void __fastcall FUN_00b8b500(void* thisPtr, int aiUnused)
 struct FUN_00b8bc80_shell
 {
     NiTArray<bool, NiTMallocInterface<bool> > m_aiIndexedValues;  // at offset 0x58
-    void __thiscall FUN_00b8bc80();
+    void __thiscall ImageSpaceEffectDepthOfField_DoStandardMask();
 };
 // Sets the bool array at offset 0x58: index 0, 1 and 3 to true and index 2 to false.
 // @fnv 0x00b8bc80
 // pdb: ImageSpaceEffectDepthOfField::DoStandardMask | ImageSpaceManager.obj | fnv360_0822_retail, objrun_open, medium
-void __thiscall FUN_00b8bc80_shell::FUN_00b8bc80()
+void __thiscall FUN_00b8bc80_shell::ImageSpaceEffectDepthOfField_DoStandardMask()
 {
     NiTArray<bool, NiTMallocInterface<bool> >* p = (NiTArray<bool, NiTMallocInterface<bool> >*)((char*)this + 0x58);
     p->SetAt(0, true);
@@ -786,7 +786,7 @@ extern int DAT_010affa0;
 extern int DAT_010affc0;
 struct H_00c03a20
 {
-    void __thiscall FUN_00c03a20();
+    void __thiscall ImageSpaceShader_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct S_00b8bd50
@@ -799,7 +799,7 @@ void* __thiscall S_00b8bd50::FUN_00b8bd50(unsigned int flags)
 {
     *(int*)this = (int)&DAT_010affc0;
     *(int*)((char*)this + 0x6c) = (int)&DAT_010affa0;
-    ((H_00c03a20*)this)->FUN_00c03a20();
+    ((H_00c03a20*)this)->ImageSpaceShader_Destructor();
     if (flags & 1)
         _delete(this, 0xd0);
     return this;
@@ -911,17 +911,17 @@ extern int DAT_010b0174;
 void __cdecl _delete(void*, unsigned int);
 struct UnkClass
 {
-    void FUN_00c03a20();
+    void ImageSpaceShader_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
-// Resets two vtable pointers, calls FUN_00c03a20, and deletes this with size 0xd0 when flag bit 0 is set, returning this.
+// Resets two vtable pointers, calls ImageSpaceShader_Destructor, and deletes this with size 0xd0 when flag bit 0 is set, returning this.
 // @fnv 0x00b8bfa0
 // pdb: ImageSpaceShaderSunbeams::SetState | ImageSpaceManager.obj | fnv360_0822_debug, objrun, medium
 void* UnkClass::DestroyIfFlagged(unsigned int auiFlags)
 {
     *(int**)this = &DAT_010b0198;
     *(int**)((char*)this + 0x6c) = &DAT_010b0174;
-    FUN_00c03a20();
+    ImageSpaceShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xd0);
     return this;
@@ -1658,7 +1658,7 @@ struct ImageSpaceManagerHelper : public ImageSpaceManager
     void InitShaders();
     void InitTextures();
     void InitParams();
-    void FUN_00b977d0();
+    void ImageSpaceManager_Initialize();
 };
 
 struct ImageSpaceShaderParamGlobal
@@ -1676,8 +1676,9 @@ extern int DAT_011f4748;
 
 // Initializes shaders, textures, effects, params and a rendered texture once, guarded by a TLS alloc-state guard and a one-time flag.
 // @fnv 0x00b977d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceManager::Initialize | ImageSpaceManager.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void ImageSpaceManagerHelper::FUN_00b977d0()
+void ImageSpaceManagerHelper::ImageSpaceManager_Initialize()
 {
     TlsAllocStateGuard kGuard(0x27);
     if (!m_bEndOfFrameEffectsEnabled)
@@ -1732,12 +1733,12 @@ struct ScopedMemoryContext
     }
 };
 
-__declspec(noinline) void ImageSpaceManager::FUN_00b8b540(RgbaColor& color)
+__declspec(noinline) void ImageSpaceManager::ImageSpaceManager_ApplyTintColorParamModifier(RgbaColor& color)
 {
     m_fPartialRenderBlend = color.a;
 }
 
-__declspec(noinline) void ImageSpaceManager::FUN_00b8b610(RgbaColor& color)
+__declspec(noinline) void ImageSpaceManager::ApplyFadeColorParamModifier(RgbaColor& color)
 {
     m_fFadeColorAlpha = color.a;
 }
@@ -1831,8 +1832,8 @@ void DerivedImageSpaceManager::FUN_00b8ccb0()
         m_kBlendedParameterData.m_afColorAndAlphaParameters[i] -= diff;
     }
 
-    FUN_00b8b540(m_kPartialRenderColor);
-    FUN_00b8b610(m_kWeatherFadeColor);
+    ImageSpaceManager_ApplyTintColorParamModifier(m_kPartialRenderColor);
+    ApplyFadeColorParamModifier(m_kWeatherFadeColor);
 
     float fBlurStrength = m_fWeatherBlurRadius;
     if (fBlurStrength > m_fDoubleVisionStrength)
@@ -1992,8 +1993,8 @@ struct ImageSpaceEffectDepthOfFieldParams
             eMode = mode;
         }
     }
-    void FUN_00b8bc80();
-    void FUN_00b8bc20();
+    void ImageSpaceEffectDepthOfField_DoStandardMask();
+    void ImageSpaceEffectDepthOfField_DoStandard();
 };
 
 struct ImageSpaceEffectDepthRadialBlurParams
@@ -2168,11 +2169,11 @@ void FUN_00b8d020_class::FUN_00b8d020()
     pDOF->SetMode(m_eDepthOfFieldMode);
     if (m_bDepthOfFieldUsesObject)
     {
-        pDOF->FUN_00b8bc80();
+        pDOF->ImageSpaceEffectDepthOfField_DoStandardMask();
     }
     else
     {
-        pDOF->FUN_00b8bc20();
+        pDOF->ImageSpaceEffectDepthOfField_DoStandard();
     }
 
     ImageSpaceEffectDepthRadialBlurParams* pDepthRadialBlur =
@@ -2354,18 +2355,18 @@ class FUN_00b8b760_cls
 {
   public:
     int unk00;
-    void FUN_00b8b000(float a1, float a2, float a3, float a4, float a5, int* out);
-    void FUN_00b8b760(float a1, float a2, float a3, float a4, float a5, int a6);
+    void ImageSpaceManager_ApplyRadialBlurParamModifier(float a1, float a2, float a3, float a4, float a5, int* out);
+    void ImageSpaceManager_ApplyRadialBlurParamModifier_2(float a1, float a2, float a3, float a4, float a5, int a6);
 };
-// Calls FUN_00b59d30 with a6 and local, then passes a3 and a5 adjusted by a6's float bits to FUN_00b8b000.
+// Calls FUN_00b59d30 with a6 and local, then passes a3 and a5 adjusted by a6's float bits to ImageSpaceManager_ApplyRadialBlurParamModifier.
 // @fnv 0x00b8b760
 // pdb: ImageSpaceManager::ApplyRadialBlurParamModifier | ImageSpaceManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afStrength, afRampup, afStart, afRampDown, afDownStart, aBound
-void FUN_00b8b760_cls::FUN_00b8b760(float a1, float a2, float a3, float a4, float a5, int a6)
+void FUN_00b8b760_cls::ImageSpaceManager_ApplyRadialBlurParamModifier_2(float a1, float a2, float a3, float a4, float a5, int a6)
 {
     int local[2];
     FUN_00b59d30(a6, local, &a5 + 1);
-    FUN_00b8b000(a1, a2, *(float*)&a6 + a3, a4, *(float*)&a6 + a5, local);
+    ImageSpaceManager_ApplyRadialBlurParamModifier(a1, a2, *(float*)&a6 + a3, a4, *(float*)&a6 + a5, local);
 }
 
 namespace fnv_00b8b8d0 {
@@ -2380,10 +2381,10 @@ struct Point3
 extern char* DAT_011f917c;
 struct ImageSpaceDistanceEffect
 {
-    void FUN_00b8b0d0(float strength, int mode, float duration, float nearDistance, float farDistance);
+    void ImageSpaceManager_ApplyDepthOfFieldParamModifier(float strength, int mode, float duration, float nearDistance, float farDistance);
     void SetDistanceEffect(float strength, int mode, float duration, const Point3* position);
 };
-// Computes the distance from the position at DAT_011f917c + 0x8c and passes it as both bounds to FUN_00b8b0d0.
+// Computes the distance from the position at DAT_011f917c + 0x8c and passes it as both bounds to ImageSpaceManager_ApplyDepthOfFieldParamModifier.
 // @fnv 0x00b8b8d0
 // pdb: ImageSpaceManager::ApplyDepthOfFieldParamModifier | ImageSpaceManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afStrength, auiMode, afMaskConst, aBound
@@ -2393,7 +2394,7 @@ void ImageSpaceDistanceEffect::SetDistanceEffect(float strength, int mode, float
     const Point3 sample = *position;
     const Point3 delta = {sample.x - worldPosition.x, sample.y - worldPosition.y, sample.z - worldPosition.z};
     const float distance = delta.Length();
-    FUN_00b8b0d0(strength, mode, duration, distance, distance);
+    ImageSpaceManager_ApplyDepthOfFieldParamModifier(strength, mode, duration, distance, distance);
 }
 }  // namespace fnv_00b8b8d0
 
@@ -2479,14 +2480,14 @@ extern __declspec(thread) int BSAudioThreadContext;
 class FUN_00b8cb30_cls
 {
   public:
-    void FUN_00b8cb30(int mode, int idx, float* arr, float w);
+    void ImageSpaceManager_ApplyParamModifier(int mode, int idx, float* arr, float w);
 };
 
 // Sets BSAudioThreadContext to 0x27, selects a float by mode, applies two operations from arr and blends toward the result using w, then restores the context.
 // @fnv 0x00b8cb30
 // pdb: ImageSpaceManager::ApplyParamModifier | ImageSpaceManager.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aeEffect, uiParam, afValue, afStrength
-void FUN_00b8cb30_cls::FUN_00b8cb30(int mode, int aiIndex, float* apValues, float afWeight)
+void FUN_00b8cb30_cls::ImageSpaceManager_ApplyParamModifier(int mode, int aiIndex, float* apValues, float afWeight)
 {
     int iSavedContext = BSAudioThreadContext;
     BSAudioThreadContext = 0x27;
@@ -2637,10 +2638,10 @@ Derived::Derived()
 {}
 }  // namespace fnv_00b8bfd0
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 inline void* __cdecl operator new(unsigned int size)
 {
-    return FUN_00aa13e0(size);
+    return NiMemObject_OperatorNew(size);
 }
 void __cdecl operator delete(void*);
 struct TLSData
@@ -2860,7 +2861,7 @@ void PartialScreenGeometryReceiver::ImageSpaceManager_CreatePartialScreenGeometr
     this->m_pMenuBackgroundScreenElements->GetData()->FUN_00a87ae0(4, 0, 0);
     this->m_pMenuBackgroundScreenElements->GetData()->SetRectangleBounds(0, DAT_01012054, 1.0f, width, height);
     this->m_pMenuBackgroundScreenElements->GetData()->FUN_00a87900();
-    this->m_pMenuBackgroundScreenElements->GetData()->FUN_00a88130(0, 0, 0.0f, 0.0f, afWidth, afHeight);
+    this->m_pMenuBackgroundScreenElements->GetData()->NiScreenElementsData_SetTextures(0, 0, 0.0f, 0.0f, afWidth, afHeight);
     this->m_pMenuBackgroundScreenElements->UpdateSceneObject();
     NiUpdateData updateData = {0.0f, false, false, false, false, false};
     this->m_pMenuBackgroundScreenElements->Update(updateData);

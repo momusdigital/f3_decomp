@@ -46,7 +46,7 @@ class hkSourceDDB6
     void* m_target;
 
     void FUN_00c90510() throw();
-    void FUN_00cd13c0(void(__cdecl* callback)(void*), void* userData) throw();
+    void InitSetting_sNoWaitInCombat(void(__cdecl* callback)(void*), void* userData) throw();
 };
 
 struct hkSourceListDDB6
@@ -80,13 +80,13 @@ class FUN_00ddb600 : public hkRefObjDDB6, public hkListenerDDB6
 };
 
 // @f3 0x00a63380
-void __cdecl FUN_00a63350(void* userData);
+void __cdecl myTrackedObjectCallback(void* userData);
 
 struct hkSourceStandInDDB6
 {
     int unk00;
     void* m_target;
-    void FUN_009535d0(void(__cdecl* callback)(void*), void* userData) throw();
+    void hkVisualDebugger_addTrackedObjectCallback(void(__cdecl* callback)(void*), void* userData) throw();
 };
 
 // pdb: hkInspectProcess::hkInspectProcess | hkInspectProcess.obj | fnv360_0822_retail, objrun, medium
@@ -101,7 +101,7 @@ FUN_00ddb600::FUN_00ddb600(const hkSourceListDDB6& sources) throw()
         {
             observed->m_sReferenceCount++;
         }
-        ((hkSourceStandInDDB6*)m_pObservedSource)->FUN_009535d0(FUN_00a63350, this);
+        ((hkSourceStandInDDB6*)m_pObservedSource)->hkVisualDebugger_addTrackedObjectCallback(myTrackedObjectCallback, this);
     }
 }
 
@@ -621,7 +621,7 @@ struct hkDisplayOStreamQ
     void FUN_00d607b0(const char* data, int size) throw();
 };
 
-int __cdecl FUN_00e0bd40(hkArrayStreamWriterQ* writer, hkStructureLayoutQ* layout, const void* object, int flags,
+int __cdecl hkObjectSerialize_writeObject(hkArrayStreamWriterQ* writer, hkStructureLayoutQ* layout, const void* object, int flags,
                          const void* original, const hkClassQ* pClassInfo, hkArrQ<hkObjectPatchQ>* patches) throw();
 
 struct hkInspectProcessQ
@@ -688,7 +688,7 @@ int hkInspectProcessQ::FUN_00ddb770(const void* object, const hkClassQ* pClassIn
 
     hkArrQ<char> buffer;
     hkArrayStreamWriterQ writer(&buffer, 1);
-    int size = FUN_00e0bd40(&writer, &layout, object, 0, object, realClass, &patches);
+    int size = hkObjectSerialize_writeObject(&writer, &layout, object, 0, object, realClass, &patches);
     if (size != buffer.GetLogicalSize() || size < 1)
     {
         return -1;

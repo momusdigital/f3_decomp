@@ -130,21 +130,21 @@ struct StrArr
 
 struct FUN_00c319e0_cls : NiPSysModifier
 {
-    void FUN_00c319e0(StrArr* apViewerStrings);
+    void BSPSysMultiTargetEmitterCtlr_GetViewerStrings(StrArr* apViewerStrings);
 };
 
 // Appends the modifier's name, order and active flag as formatted strings to the given string array.
 // @f3 0x00ab5420
 struct Array482 {
     void* table;char** data;unsigned short capacity,size,effective,growth;
-    void FUN_00555790(unsigned int);void FUN_005b3880(unsigned int,char*&);
+    void NiTArray_SetSize(unsigned int);void NiTArray_SetAt_4(unsigned int,char*&);
     __forceinline void Add(char* value) {
         unsigned int index=size;
-        if(index>=capacity) FUN_00555790(index+growth);
-        FUN_005b3880(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growth);
+        NiTArray_SetAt_4(index,value);
     }
 };
-struct Base482 { void FUN_00abcb40(StrArr*); };
+struct Base482 { void NiPSysEmitterCtlr_GetViewerStrings(StrArr*); };
 struct Layout482 {
     unsigned int unk0,unk4,unk8,unkc,unk10,unk14,unk18,unk1c;
     unsigned int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
@@ -154,22 +154,22 @@ struct Layout482 {
 extern const char* DAT_0116db0c;
 extern const char DAT_00e8b13c[],DAT_00e8b128[];
 char* __cdecl FUN_00847b50(const char*);
-char* __cdecl FUN_00847e20(const char*,const char*);
-char* __cdecl FUN_00847ce0(const char*,unsigned int);
+char* __cdecl NiGetViewerString_11(const char*,const char*);
+char* __cdecl NiGetViewerString_7(const char*,unsigned int);
 // pdb: BSPSysMultiTargetEmitterCtlr::GetViewerStrings | BSPSysMultiTargetEmitterCtlr.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void FUN_00c319e0_cls::FUN_00c319e0(StrArr* strings) {
-    reinterpret_cast<Base482*>(this)->FUN_00abcb40(strings);
+void FUN_00c319e0_cls::BSPSysMultiTargetEmitterCtlr_GetViewerStrings(StrArr* strings) {
+    reinterpret_cast<Base482*>(this)->NiPSysEmitterCtlr_GetViewerStrings(strings);
     Array482* array=reinterpret_cast<Array482*>(strings);
     Layout482* owner=reinterpret_cast<Layout482*>(this);
     array->Add(FUN_00847b50(DAT_0116db0c));
-    array->Add(FUN_00847e20(DAT_00e8b13c,owner->name));
-    array->Add(FUN_00847ce0(DAT_00e8b128,owner->order));
+    array->Add(NiGetViewerString_11(DAT_00e8b13c,owner->name));
+    array->Add(NiGetViewerString_7(DAT_00e8b128,owner->order));
 }
 
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-void __cdecl FUN_00aa1460(void* pvMem, unsigned int uiSize);
+void __cdecl NiMemObject_OperatorDelete(void* pvMem, unsigned int uiSize);
 
 namespace c318 {
 extern char* DAT_0109b220;
@@ -201,19 +201,19 @@ class NamedC318 : public FUN_00a5d3d0
 
     static void operator delete(void* pvMem, unsigned int uiSize)
     {
-        FUN_00aa1460(pvMem, uiSize);
+        NiMemObject_OperatorDelete(pvMem, uiSize);
     }
 
     NiFixedStringC318 m_kName;
     int unk0C[3];
 
-    NamedC318* FUN_00c31870(unsigned int uiFlags);
+    NamedC318* NiPSysModifier_ScalarDeletingDestructor(unsigned int uiFlags);
 };
 
 // Releases the NamedC318 object, calling its destructor and freeing memory when uiFlags has bit 0 set, then returns this.
 // @fnv 0x00c31870
 // pdb: NiPSysModifier::`scalar deleting destructor' | NiPSysModifier.obj | fnv360_0822_retail, objrun, high
-NamedC318* NamedC318::FUN_00c31870(unsigned int uiFlags)
+NamedC318* NamedC318::NiPSysModifier_ScalarDeletingDestructor(unsigned int uiFlags)
 {
     this->NamedC318::~NamedC318();
     if (uiFlags & 1)

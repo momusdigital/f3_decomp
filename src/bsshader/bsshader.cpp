@@ -75,8 +75,8 @@ class BSRenderStateManager
 };
 
 extern unsigned int DAT_011f91e4;
-void __cdecl FUN_00b97e30(unsigned int, unsigned int);
-void __cdecl FUN_00b97e80(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetZWriteEnable(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetZFunc(unsigned int, unsigned int);
 
 // @fnv 0x00be0e50
 // pdb: BSShader::SetupGeometryNonFirstPass | BSShader.obj | fnv360_0721_beta, caller_sim, low, conflict (bridge: BSShader::RestoreGeometryNonFirstPass)
@@ -86,8 +86,8 @@ void __stdcall FUN_00be0e50(int)
     if (DAT_011f91e4 < 0x252 || DAT_011f91e4 > 0x256)
     {
         BSRenderStateManager::SetDepthBufferEnabled(true, (BSRENDERSTATE_LOCK)0);
-        FUN_00b97e30(0, 0);
-        FUN_00b97e80(2, 0);
+        BSRenderState_SetZWriteEnable(0, 0);
+        BSRenderState_SetZFunc(2, 0);
     }
 }
 
@@ -100,15 +100,15 @@ class BSRenderStateManager
   public:
     static void __cdecl SetDepthBufferEnabled(bool, BSRENDERSTATE_LOCK);
 };
-void __cdecl FUN_00b97e30(unsigned int, unsigned int);
-void __cdecl FUN_00b97e80(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetZWriteEnable(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetZFunc(unsigned int, unsigned int);
 
 // @fnv 0x00be0e90
 void __cdecl FUN_00be0e90()
 {
     BSRenderStateManager::SetDepthBufferEnabled(false, (BSRENDERSTATE_LOCK)0);
-    FUN_00b97e30(1, 0);
-    FUN_00b97e80(3, 0);
+    BSRenderState_SetZWriteEnable(1, 0);
+    BSRenderState_SetZFunc(3, 0);
 }
 }  // namespace fnv_00be0e90
 
@@ -506,7 +506,7 @@ struct BeamStage
     unsigned char m_byte5e;
 
     void ApplyPairToState(unsigned int);
-    void FUN_00e7def0(unsigned int);
+    void NiD3DTextureStage_SetFilterMode(unsigned int);
 };
 
 // @fnv 0x00be0cf0
@@ -530,7 +530,7 @@ void __cdecl ConfigureBeamStage(BeamStage* stage, unsigned int uiValue, unsigned
     stage->m_pTextureState->FUN_00e890c0(5, arg4, 0, false);
     stage->m_pTextureState->FUN_00e890c0(6, arg4, 0, false);
     stage->m_pTextureState->FUN_00e890c0(7, arg4, 0, false);
-    stage->FUN_00e7def0(bFlag ? 6 : 2);
+    stage->NiD3DTextureStage_SetFilterMode(bFlag ? 6 : 2);
 }
 
 struct M64Inner
@@ -550,7 +550,7 @@ struct M64Outer
 // @fnv 0x00be0fb0
 // pdb: BSShader::ClearPass | BSShader.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apPass
-void __stdcall FUN_00be0fb0(M64Outer* pOuter)
+void __stdcall BSShader_ClearPass(M64Outer* pOuter)
 {
     if (pOuter)
     {
@@ -565,7 +565,7 @@ void __stdcall FUN_00be0fb0(M64Outer* pOuter)
 }
 
 void __cdecl FUN_00b984d0(int, int);
-void __cdecl FUN_00b97ed0(bool, int);
+void __cdecl BSRenderState_SetAlphaTestEnable(bool, int);
 extern unsigned int DAT_011f91e4;
 
 struct Obj
@@ -581,7 +581,7 @@ struct StructA
     Obj* prop10;
 };
 
-// Derives two booleans from param_1's prop10/prop0 flags and DAT_011f91e4, then calls FUN_00b984d0 and FUN_00b97ed0 with them.
+// Derives two booleans from param_1's prop10/prop0 flags and DAT_011f91e4, then calls FUN_00b984d0 and BSRenderState_SetAlphaTestEnable with them.
 // @fnv 0x00be20e0
 // pdb: BSShader::SetupGeometryRenderStates | BSShader.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: apState, abFirstPass
@@ -611,7 +611,7 @@ void __stdcall FUN_00be20e0(StructA* pStruct, bool bCheckProp0)
     }
 
     FUN_00b984d0(bFlagA ? 3 : 1, 0);
-    FUN_00b97ed0(bFlagB, 0);
+    BSRenderState_SetAlphaTestEnable(bFlagB, 0);
 }
 
 struct StageReturn
@@ -643,8 +643,7 @@ extern StagePool* DAT_0126f6cc;
 
 // Gets a StageReturn from DAT_0126f6cc, marks it, and refcount-swaps it into output, releasing the previous one.
 // @fnv 0x00e7edf0
-// pdb: NiPointer<NiD3DPass>::operator= | NiD3DPass.obj | fnv360_0822_retail, call_dedup, medium
-// pdb params: ptr
+// name: inferred, medium confidence: NiD3DTextureStage::CreateNewStage
 void AssignStageFromPool(StageReturn*& output)
 {
     StageReturn* stage = DAT_0126f6cc->Get();
@@ -824,11 +823,11 @@ struct NiD3DPixelShader : public NiD3DShaderProgram
 typedef char _sizecheck_NiD3DPixelShader[sizeof(NiD3DPixelShader) == 48 ? 1 : -1];
 struct FUN_00be1750_shell : public BSShader
 {
-    NiD3DPixelShader* FUN_00be1750(char*, void*, char*, char*);
+    NiD3DPixelShader* BSShader_CompilePixelShaderHLSL(char*, void*, char*, char*);
 };
 
 int FUN_00ec8a19(const char*, const char*, unsigned int);
-int FUN_00ecda70(_iobuf*);
+int crt_fflush(_iobuf*);
 struct NiD3DGPUProgramCache
 {
     static const char* GetPixelShaderProfile(bool);
@@ -1241,7 +1240,7 @@ struct PixelSourceFile
 
 // pdb: BSShader::CompilePixelShaderHLSL | BSShader.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apFilename, apMacro, apTarget, apCacheName
-NiD3DPixelShader* FUN_00be1750_shell::FUN_00be1750(char* apFilename, void* apMacro, char* apTarget, char* apCacheName)
+NiD3DPixelShader* FUN_00be1750_shell::BSShader_CompilePixelShaderHLSL(char* apFilename, void* apMacro, char* apTarget, char* apCacheName)
 {
     bool bSourceExists;
     bool bfreeBuffer;
@@ -1389,7 +1388,7 @@ NiD3DPixelShader* FUN_00be1750_shell::FUN_00be1750(char* apFilename, void* apMac
                 _iobuf* pOutFile = fopen(pcachepath, (const char*)DAT_0106e798);
                 uiShaderSize = pCompiledCode->GetBufferSize();
                 fwrite(pCompiledCode->GetBufferPointer(), uiShaderSize, 1, pOutFile);
-                FUN_00ecda70(pOutFile);
+                crt_fflush(pOutFile);
                 fclose(pOutFile);
                 HasFileInArchives(pcachepath);
                 pshaderbuffer = (unsigned int*)pCompiledCode->GetBufferPointer();
@@ -1723,13 +1722,13 @@ struct LodShaderBase
 
 struct FUN_00b71b90_class : LodShaderBase
 {
-    void FUN_00be08b0();
+    void NiParticles_CopyMembers();
 };
 
 // @fnv 0x00be08b0
 // pdb: NiParticles::CopyMembers | NiParticles.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pDest, kCloning
-void FUN_00b71b90_class::FUN_00be08b0()
+void FUN_00b71b90_class::NiParticles_CopyMembers()
 {
     FUN_00e814b0();
 }
@@ -1754,9 +1753,10 @@ void __cdecl FUN_00b97fa0(int, int);
 void __cdecl AddToTwoCounters(int, int, int);
 // Reads alpha and data from input, checks flags and alpha values, then calls FUN_00b97fa0 and AddToTwoCounters with blend or default counters.
 // @fnv 0x00be1ff0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSShader::SetupGeometryAlphaBlending | BSShader.obj | fnv360_1110_retail, objrun_prop, low
 // pdb params: apState
-void __stdcall FUN_00be1ff0(Input818* input)
+void __stdcall BSShader_SetupGeometryAlphaBlending(Input818* input)
 {
     Alpha818* alpha = input->alpha;
     Data818* data = input->data;
@@ -1844,7 +1844,7 @@ struct ShaderPassTarget
     int unk5C;
     int unk60;
     int unk64;
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct PassHolder
 {
@@ -1896,7 +1896,7 @@ ShaderDerived::~ShaderDerived()
     if (p)
     {
         if (--p->unk64 == 0)
-            p->FUN_00e80190();
+            p->NiD3DPass_ReturnPassToPool();
         m_akPasses[0].m_pObject = 0;
     }
     DAT_011f9508->FUN_00e75340(this);

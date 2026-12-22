@@ -7,9 +7,9 @@ void* __cdecl FUN_00a4be10();
 struct NiLookAtInterpolator
 {
     virtual ~NiLookAtInterpolator();
-    void* __thiscall FUN_00a4c5c0(unsigned int flags);
+    void* __thiscall PathingSolution_ScalarDeletingDestructor(unsigned int flags);
 };
-extern "C" void __cdecl FUN_00a4be20();
+extern "C" void __cdecl PathingSolution_Destructor();
 extern "C" void __cdecl __Dummy_00b6fef0(void* p, unsigned int flags);
 class NiAVObject;
 struct NiFixedString
@@ -42,7 +42,7 @@ struct NiObject
 };
 struct Host_00a4bb80
 {
-    void __thiscall FUN_00a4bb80(CloningProcess&);
+    void __thiscall NiLookAtInterpolator_ProcessClone(CloningProcess&);
 };
 struct NiStream
 {
@@ -367,7 +367,7 @@ class A4BC40Data : public A4BC40Base
 };
 struct Builder
 {
-    void FUN_00a4c4b0(BSFadeNode*, unsigned int);
+    void NiLookAtInterpolator_CopyMembers(BSFadeNode*, unsigned int);
     BSFadeNode* CreateFadeNode(unsigned int);
 };
 struct Arg_b9286
@@ -378,12 +378,12 @@ struct Arg_b9286
     unsigned short m0a;
     unsigned short m0c;
     unsigned short m0e;
-    void __thiscall FUN_0096ad30(unsigned int n);
-    void __thiscall FUN_0096ae90(unsigned int n, void** out);
+    void __thiscall NiTArray_SetSize(unsigned int n);
+    void __thiscall NiTArray_SetAt_4(unsigned int n, void** out);
 };
 struct Holder_b9286
 {
-    void __thiscall FUN_00a38cb0(Arg_b9286* a);
+    void __thiscall NiQuatTransform_GetViewerStrings(Arg_b9286* a);
 };
 struct Obj_b9286
 {
@@ -414,7 +414,7 @@ struct Obj_b9286
     virtual void Visit(Arg_b9286* a);
 };
 extern "C" void* g_011f3f90;
-extern "C" void* __cdecl FUN_00a7d330(void* p);
+extern "C" void* __cdecl NiGetViewerString_2(void* p);
 extern "C" void* __cdecl FUN_00a7d5a0(const char* s, void* p);
 struct FUN_00a4c780_cls
 {
@@ -438,7 +438,7 @@ struct FUN_00a4c780_cls
 
     void __thiscall FUN_00a570b0(Arg_b9286* a);
 
-    void FUN_00a4c780(Arg_b9286* a);
+    void NiLookAtInterpolator_GetViewerStrings(Arg_b9286* a);
 };
 // LoadBinary: base interpolator data, flags, the linked object, the name, the transform and three linked interpolators.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);

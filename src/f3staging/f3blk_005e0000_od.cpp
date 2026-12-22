@@ -44,8 +44,8 @@ struct ChildCell {
 };
 class FUN_00bb3210_cls : public FormBase, public ChildCell, public MeshRefBase {
 public:
-    void* FUN_00bb3210();
-    void FUN_005b8960(unsigned short triangle, int edge, PointB9& first, PointB9& second);
+    void* NavMesh_GetNavMeshInfo();
+    void NavMesh_GetEdgeVertices_2(unsigned short triangle, int edge, PointB9& first, PointB9& second);
 };
 class NavMeshPtr {
 public:
@@ -74,8 +74,8 @@ public:
     unsigned cellKey;
     unsigned short unk24;
     unsigned char unk26;
-    bool FUN_005fcc10();
-    bool FUN_005fc8f0(NavMeshPtr*, unsigned short*);
+    bool PathingLocation_ResolveToClosestNavmeshAndTriangle();
+    bool PathingLocation_GetNavMeshAndTriangle(NavMeshPtr*, unsigned short*);
     PointB9 GetPosition() const { return position; }
 };
 
@@ -187,7 +187,7 @@ public:
     void FUN_005d04d0();
     void FUN_005d0260();
     void FUN_007ad4b0(unsigned, unsigned);
-    void FUN_007acb30(NavMeshSearchNode*, NavMeshSearchNode*, unsigned);
+    void BSSimpleArray__MoveItems_11(NavMeshSearchNode*, NavMeshSearchNode*, unsigned);
     void Clear() { if (pBuffer) iSize = 0; }
     __forceinline void Reserve(unsigned n) {
         if (GetCapacity() < n) {
@@ -199,7 +199,7 @@ public:
     void Erase(unsigned start, unsigned count) {
         if (count >= iSize) Clear();
         else {
-            FUN_007acb30(pBuffer+start, pBuffer+start+count, iSize-count-start);
+            BSSimpleArray__MoveItems_11(pBuffer+start, pBuffer+start+count, iSize-count-start);
             iSize -= count;
         }
     }
@@ -289,16 +289,16 @@ public:
     unsigned unk2084, unk2088;
     SearchList list;
     NavSearch() { FUN_005cc480(); }
-    ~NavSearch() { FUN_005cc4f0(); }
+    ~NavSearch() { NavMeshSearch_Destructor(); }
     void FUN_005cc480();
-    void FUN_005cc4f0();
-    bool FUN_005cd600(Holder*, NavMeshSearchNode&, NavMeshSearchNode&,
+    void NavMeshSearch_Destructor();
+    bool NavMeshSearch_BuildNodePath(Holder*, NavMeshSearchNode&, NavMeshSearchNode&,
         BSScrapArray<NavMeshSearchNode,1024>*, BSScrapArray<NavMeshSearchLink,1024>*,
         BSSimpleArray<const NavMeshInfo*,1024>*);
 };
 
 bool FUN_005f64f0(FUN_00cbadb0_Obj*);
-bool FUN_005ddda0(const PointB9*,const PointB9*,const PointB9*,const PointB9*,PointB9*);
+bool NavMeshMath_LineSegmentToLine2DIntersection(const PointB9*,const PointB9*,const PointB9*,const PointB9*,PointB9*);
 bool FUN_005dd4c0(const Point2&,const Point2&,const Point2&,const Point2&);
 extern unsigned char DAT_0107492c;
 
@@ -311,36 +311,36 @@ __forceinline void EraseFunnelSpan(BSScrapArray<NavMeshSearchNode,1024>* current
 
 // pdb: Pathing::ComputeApproximatePathingDistance | Pathfind.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aStartLocation, aGoalLocation, apAvoidNodeArray, apReturnDistance, apReturnNodes
-bool __cdecl FUN_005f69c0(PathingLocation* a, PathingLocation* b, void* options,
+bool __cdecl Pathing_ComputeApproximatePathingDistance(PathingLocation* a, PathingLocation* b, void* options,
                          float* distance, BSScrapArray<NavMeshSearchNode,1024>* out) {
     FUN_00cbadb0_Obj cnt;
     FUN_005f64f0(&cnt);
     BSSimpleArray<const NavMeshInfo*,1024> infos;
     for (unsigned i=0; i<cnt.GetSize(); ++i) {
         const NavMeshInfo* a;
-        a = (const NavMeshInfo*)cnt.GetAt(i)->FUN_00bb3210();
+        a = (const NavMeshInfo*)cnt.GetAt(i)->NavMesh_GetNavMeshInfo();
         infos.Add(a);
     }
-    if (!a->FUN_005fcc10()) {
+    if (!a->PathingLocation_ResolveToClosestNavmeshAndTriangle()) {
         if (distance) { PointB9 sp=a->GetPosition(); PointB9 ep=b->GetPosition(); const PointB9 d=ep-sp; *distance=d.InlineLength(); }
-        if (!b->FUN_005fcc10()) return true;
+        if (!b->PathingLocation_ResolveToClosestNavmeshAndTriangle()) return true;
         return false;
     }
-    if (!b->FUN_005fcc10()) {
+    if (!b->PathingLocation_ResolveToClosestNavmeshAndTriangle()) {
         if (distance) { PointB9 sp=a->GetPosition(); PointB9 ep=b->GetPosition(); sp=ep-sp; *distance=sp.InlineLength(); }
         return false;
     }
     NavMeshPtr p;
     unsigned short y;
     y = 0xffff;
-    if (!a->FUN_005fc8f0(&p,&y)) {
+    if (!a->PathingLocation_GetNavMeshAndTriangle(&p,&y)) {
         if (distance) { const PointB9 sp=b->GetPosition()-a->GetPosition(); float square=sp.y*sp.y + sp.x*sp.x + sp.z*sp.z; *distance=static_cast<float>(sqrt(square)); }
         return false;
     }
     NavMeshSearchNode start(p.object,(unsigned short)y);
     NavMeshPtr count;
     unsigned short j=0xffff;
-    if (!b->FUN_005fc8f0(&count,&j)) {
+    if (!b->PathingLocation_GetNavMeshAndTriangle(&count,&j)) {
         if (distance) { const PointB9 d=b->GetPosition()-a->GetPosition(); *distance=d.InlineLength(); }
         return false;
     }
@@ -355,7 +355,7 @@ bool __cdecl FUN_005f69c0(PathingLocation* a, PathingLocation* b, void* options,
     BSScrapArray<NavMeshSearchLink,1024> links(32);
     Holder firstNode;
     firstNode.FUN_005f1490(options);
-    if (!z.FUN_005cd600(&firstNode,start,end,current,&links,&infos)) {
+    if (!z.NavMeshSearch_BuildNodePath(&firstNode,start,end,current,&links,&infos)) {
         if (distance) *distance = (b->GetPosition()-a->GetPosition()).Length();
         return false;
     }
@@ -371,7 +371,7 @@ bool __cdecl FUN_005f69c0(PathingLocation* a, PathingLocation* b, void* options,
           do {
             PointB9 meshes=current->GetAt(i).GetPosition();
             PointB9 path,pForm;
-            links.GetAt(i).mesh->FUN_005b8960(links.GetAt(i).triangle,links.GetAt(i).edge,path,pForm);
+            links.GetAt(i).mesh->NavMesh_GetEdgeVertices_2(links.GetAt(i).triangle,links.GetAt(i).edge,path,pForm);
             unsigned linkIndex;
             linkIndex = i + 1;
             unsigned n;
@@ -380,10 +380,10 @@ bool __cdecl FUN_005f69c0(PathingLocation* a, PathingLocation* b, void* options,
                 PointB9 lastNode;
                 lastNode = current->GetAt(n).GetPosition();
                 PointB9 left,right,intersection;
-                { NavMeshSearchLink& lk = links.GetAt(linkIndex); lk.mesh->FUN_005b8960(lk.triangle,lk.edge,left,right); }
-                if (FUN_005ddda0(&left,&right,&meshes,&path,&intersection)) path=intersection;
+                { NavMeshSearchLink& lk = links.GetAt(linkIndex); lk.mesh->NavMesh_GetEdgeVertices_2(lk.triangle,lk.edge,left,right); }
+                if (NavMeshMath_LineSegmentToLine2DIntersection(&left,&right,&meshes,&path,&intersection)) path=intersection;
                 else path=left;
-                if (FUN_005ddda0(&left,&right,&meshes,&pForm,&intersection)) pForm=intersection;
+                if (NavMeshMath_LineSegmentToLine2DIntersection(&left,&right,&meshes,&pForm,&intersection)) pForm=intersection;
                 else pForm=right;
                 if (!FUN_005dd4c0(Point2(meshes),Point2(lastNode),Point2(path),Point2(pForm))) break;
             }
@@ -397,7 +397,7 @@ bool __cdecl FUN_005f69c0(PathingLocation* a, PathingLocation* b, void* options,
             PointB9 meshes;
             meshes = current->GetAt(i-1).GetPosition();
             PointB9 left,right;
-            links.GetAt(i-1).mesh->FUN_005b8960(links.GetAt(i-1).triangle,links.GetAt(i-1).edge,left,right);
+            links.GetAt(i-1).mesh->NavMesh_GetEdgeVertices_2(links.GetAt(i-1).triangle,links.GetAt(i-1).edge,left,right);
             PointB9 endMesh;
             endMesh = meshes-left;
             PointB9 v;

@@ -41,20 +41,20 @@ void* FUN_00a98ec0_shell::NiStringsExtraData_GetRTTI()
     return &g_011f5f14;
 }
 
-extern void __cdecl FUN_00a80580();
+extern void __cdecl NiGeometry_Destructor();
 extern "C" void __cdecl _delete(void*, unsigned int);
 struct FUN_00a98ed0_shell : public NiParticleMeshes
 {
-    void* FUN_00a98ed0(unsigned int flags);
+    void* NiParticleMeshes_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00a80580, then deletes this with _delete when flags has bit 1 set, and returns this.
+// Calls NiGeometry_Destructor, then deletes this with _delete when flags has bit 1 set, and returns this.
 // @fnv 0x00a98ed0
 // pdb: NiParticleMeshes::`scalar deleting destructor' | NiParticleMeshes.obj | fnv360_0822_retail, objrun, medium
-void* FUN_00a98ed0_shell::FUN_00a98ed0(unsigned int flags)
+void* FUN_00a98ed0_shell::NiParticleMeshes_ScalarDeletingDestructor(unsigned int flags)
 {
     NiParticleMeshes* p = this;
-    FUN_00a80580();
+    NiGeometry_Destructor();
     if (flags & 1)
         _delete(p, 0xcc);
     return p;
@@ -104,7 +104,7 @@ template <class T, class A> struct NiTPrimitiveArray
 typedef NiTPrimitiveArray<char*, NiTMallocInterface<char*> > StrArr2;
 struct Caller
 {
-    void FUN_00a9b2e0(StrArr2*);
+    void NiSingleInterpController_GetViewerStrings(StrArr2*);
     void AppendString(StrArr2*);
 };
 char* __cdecl _FUN_00a7d330(const char*);
@@ -115,7 +115,7 @@ extern const char* const g_011f5f14_arg1;
 // pdb params: pkStrings
 void Caller::AppendString(StrArr2* pkStrings)
 {
-    FUN_00a9b2e0(pkStrings);
+    NiSingleInterpController_GetViewerStrings(pkStrings);
     char* psz = _FUN_00a7d330(g_011f5f14_arg1);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMax;
@@ -317,17 +317,18 @@ struct S_00a98e30
     int unkC0;
     float unkC4;
     bool unkC8;
-    void FUN_00a59f90(S_00a98e30_Val* p, int x);
-    void FUN_00a98e30(S_00a98e30_Val* p, int x);
+    void NiAVObject_UpdateDownwardPass(S_00a98e30_Val* p, int x);
+    void NiParticleMeshes_UpdateDownwardPass(S_00a98e30_Val* p, int x);
 };
 // @fnv 0x00a98e30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleMeshes::UpdateDownwardPass | NiParticleMeshes.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: UpdateData, uFlags
-void S_00a98e30::FUN_00a98e30(S_00a98e30_Val* apVal, int x)
+void S_00a98e30::NiParticleMeshes_UpdateDownwardPass(S_00a98e30_Val* apVal, int x)
 {
     unkC4 = apVal->f;
     unkC8 = apVal->b;
-    FUN_00a59f90(apVal, x);
+    NiAVObject_UpdateDownwardPass(apVal, x);
 }
 
 struct S_00a98e50_UpdateData
@@ -391,13 +392,14 @@ struct S_00a98e50_Base
 struct S_00a98e50 : S_00a98e50_Base
 {
     float m_fLastTime;
-    void FUN_00a98e50(S_00a98e50_UpdateData& kData);
+    void NiParticleMeshes_UpdateSelectedDownwardPass(S_00a98e50_UpdateData& kData);
 };
 // Stores kData.m_fTime into m_fLastTime, then forwards kData to the base UpdateDownwardPassIfSelective.
 // @fnv 0x00a98e50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiParticleMeshes::UpdateSelectedDownwardPass | NiParticleMeshes.obj | fnv360_0822_retail, objrun, low, conflict (bridge: NiParticleMeshes::UpdateDownwardPass)
 // pdb params: UpdateData, uFlags
-void S_00a98e50::FUN_00a98e50(S_00a98e50_UpdateData& kData)
+void S_00a98e50::NiParticleMeshes_UpdateSelectedDownwardPass(S_00a98e50_UpdateData& kData)
 {
     m_fLastTime = kData.m_fTime;
     S_00a98e50_Base::UpdateDownwardPassIfSelective(kData);
@@ -480,7 +482,7 @@ void FUN_00a99070_shell::RenderTarget(NiRenderer* pkRenderer)
     m_pUserData->m_pkTarget->Render(pkRenderer);
 }
 
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern const char DAT_010a0a6c;
 
 struct CreatedObj
@@ -493,17 +495,17 @@ struct CreatedObj
 
 struct FUN_00a98f00_shell : public NiParticleMeshes
 {
-    void FUN_00a9b140(CreatedObj* pObj, void* pArg);
+    void NiParticles_CopyMembers(CreatedObj* pObj, void* pArg);
     CreatedObj* CreateAndInitObj(void* pArg);
 };
 
-// Allocates a 0xcc-byte CreatedObj, initialises it with a table pointer and flag, then passes it to FUN_00a9b140 with pArg and returns it.
+// Allocates a 0xcc-byte CreatedObj, initialises it with a table pointer and flag, then passes it to NiParticles_CopyMembers with pArg and returns it.
 // @fnv 0x00a98f00
 // pdb: NiParticleMeshes::CreateClone | NiParticleMeshes.obj | fnv360_0822_retail, objrun, low
 // pdb params: kCloning
 CreatedObj* FUN_00a98f00_shell::CreateAndInitObj(void* pArg)
 {
-    CreatedObj* pObj = (CreatedObj*)FUN_00aa13e0(0xcc);
+    CreatedObj* pObj = (CreatedObj*)NiMemObject_OperatorNew(0xcc);
     if (pObj != 0)
     {
         pObj->FUN_00a9b120();
@@ -514,7 +516,7 @@ CreatedObj* FUN_00a98f00_shell::CreateAndInitObj(void* pArg)
     {
         pObj = 0;
     }
-    FUN_00a9b140(pObj, pArg);
+    NiParticles_CopyMembers(pObj, pArg);
     return pObj;
 }
 
@@ -640,8 +642,8 @@ struct A98F60AVObject
 {
     virtual void UpdateWorldData(NiUpdateData& kData);
 
-    void FUN_00a5a040();
-    void FUN_00a29680();
+    void NiAVObject_UpdateProperties();
+    void TESFullName_ClearDataComponent();
 
     int unk04;
     int unk08;
@@ -702,8 +704,8 @@ void FUN_00a98f60::UpdateWorldData(NiUpdateData& kData)
     pkCamera->Update(kData, false);
     if (pkRenderer->m_bValueAt0C)
     {
-        FUN_00a5a040();
-        FUN_00a29680();
+        NiAVObject_UpdateProperties();
+        TESFullName_ClearDataComponent();
         pkRenderer->m_bValueAt0C = false;
     }
 }

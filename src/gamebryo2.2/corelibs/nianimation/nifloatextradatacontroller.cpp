@@ -73,7 +73,7 @@ extern GlobalObjectO2_00a7b610 g_011f3e6c;
 
 // @fnv 0x00a41230
 // pdb: BGSDecalNode::GetRTTI | BGSDecalNode.obj | fnv360_0822_retail, vtable, medium
-const GlobalObjectO2_00a7b610* __cdecl FUN_00a41230()
+const GlobalObjectO2_00a7b610* __cdecl BGSDecalNode_GetRTTI()
 {
     return &g_011f3e6c;
 }
@@ -152,16 +152,16 @@ struct ArrHelper
     void SetSize(unsigned int n);
     void SetAt(unsigned int i, ActorCombatGroup*& v);
 };
-void __stdcall FUN_00a57420(ArrHelper* a);
-ActorCombatGroup* __cdecl FUN_00a7d330(GlobalObjectO2_00a7b610* g);
+void __stdcall NiObject_GetViewerStrings(ArrHelper* a);
+ActorCombatGroup* __cdecl NiGetViewerString_2(GlobalObjectO2_00a7b610* g);
 
 // @fnv 0x00a41380
 // pdb: NiAVObjectPalette::GetViewerStrings | NiAVObjectPalette.obj | fnv360_0822_retail, call_gap, low
 // pdb params: pkStrings
 void __stdcall AppendGlobalObject(ArrHelper* pkStrings)
 {
-    FUN_00a57420(pkStrings);
-    ActorCombatGroup* v = FUN_00a7d330(g_011f3e6c);
+    NiObject_GetViewerStrings(pkStrings);
+    ActorCombatGroup* v = NiGetViewerString_2(g_011f3e6c);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);

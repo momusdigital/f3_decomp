@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0053a480
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 class TESForm;
 class TESObjectREFR;
@@ -11,7 +12,7 @@ class Actor;
 struct LeveledResolver53 {TESForm* FUN_0047e910(TESForm*);};
 struct InventoryResolver53 { int unk00; LeveledResolver53* FUN_0040ab00();};
 struct Process53;
-struct InventoryUpdate53 { int unk00; void FUN_006b71f0(TESForm*,int);};
+struct InventoryUpdate53 { int unk00; void MagicTarget_Dispel_4(TESForm*,int);};
 class TESForm { public:
 virtual void slot000();
 virtual void slot004();
@@ -165,7 +166,7 @@ int unk88;
 InventoryUpdate53 inventory8c;
 };
 class TESBoundObject : public TESForm {};
-class Actor : public TESObjectREFR { public: bool FUN_004e84e0(TESForm*); const char* FUN_006f7c80(TESForm*,int,int); };
+class Actor : public TESObjectREFR { public: bool TESObjectREFR_WearingObject(TESForm*); const char* Actor_GetPickUpSoundName(TESForm*,int,int); };
 
 struct Process53 {
 virtual void slot000();
@@ -221,23 +222,23 @@ virtual void Update(Actor*,int);
 };
 struct Extra53 {void ExtraDataList_SetCanNotWear(int);};
 struct Container53 {Extra53* InventoryChanges_WearingObject(TESForm*,int);};
-Container53* __cdecl FUN_0047e090(TESObjectREFR*);
-bool __cdecl FUN_00517950(void*,void*,void*,TESObjectREFR*,void*,void*,void*,TESForm**,int*,int*);
+Container53* __cdecl InventoryChanges_GetInventoryChanges(TESObjectREFR*);
+bool __cdecl Script_ParseParameters(void*,void*,void*,TESObjectREFR*,void*,void*,void*,TESForm**,int*,int*);
 void __cdecl Script_GetItemCountConditionFunction(TESObjectREFR*,TESForm*,int,double*);
 const char* __cdecl TESFullName_GetFullName(TESForm*);
-void __cdecl FUN_0061b850(const char*,int,const char*,const char*,float);
+void __cdecl Interface_ShowMessage(const char*,int,const char*,const char*,float);
 void __cdecl Interface_UpdateInventory();
 extern Actor* DAT_0107a104;
 extern const char* DAT_00f62da8;
 extern const char* DAT_00f62d78;
 extern const char DAT_00dc0c78[];
-struct Heap53 {void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*);};
+struct Heap53 {void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*);};
 extern Heap53 DAT_01090a78;
 struct FUN_006c8220 {
  TESForm* m_item; FUN_006c8220* m_pkNext;
  FUN_006c8220():m_item(0),m_pkNext(0){}
  FUN_006c8220(TESForm*const& item):m_item(item),m_pkNext(0){}
- static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+ static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
  __declspec(noinline) ~FUN_006c8220() { RemoveAll(); }
  void RemoveAll() {
   while (m_pkNext) {
@@ -248,7 +249,7 @@ struct FUN_006c8220 {
   }
   m_item = 0;
  }
- static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
  __declspec(noinline) void FUN_0049fac0(TESForm*const& item) {
   if (!item)
    return;
@@ -282,12 +283,12 @@ inline unsigned char GetFormType53(TESForm* form) { return form->type; }
 template<> __forceinline BSStringT<char>::BSStringT():pString(0),sLen(0),sMaxLen(0) {}
 // pdb: Script::RemoveItemFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
-bool __cdecl FUN_0053a480(void* p1,void* p2,TESObjectREFR* thisObj,void* p4,void* p5,void* p6,double* result,void* p8) {
+bool __cdecl Script_RemoveItemFunction(void* p1,void* p2,TESObjectREFR* thisObj,void* p4,void* p5,void* p6,double* result,void* p8) {
  TESForm* pRemoveForm=0;
  TESBoundObject* pObject=0;
  int iCount=0;
  int iNoMessage=0;
- if(!FUN_00517950(p1,p2,p8,thisObj,p4,p5,p6,&pRemoveForm,&iCount,&iNoMessage))
+ if(!Script_ParseParameters(p1,p2,p8,thisObj,p4,p5,p6,&pRemoveForm,&iCount,&iNoMessage))
   return false;
  if(thisObj && pRemoveForm) {
   FUN_006c8220 itemList;
@@ -327,8 +328,8 @@ bool __cdecl FUN_0053a480(void* p1,void* p2,TESObjectREFR* thisObj,void* p4,void
       iRemove=(int)dCount;
     }
     Extra53* pExtra=0;
-    if(pActor->FUN_004e84e0(pObject)) {
-     Container53* pContainer=FUN_0047e090(thisObj);
+    if(pActor->TESObjectREFR_WearingObject(pObject)) {
+     Container53* pContainer=InventoryChanges_GetInventoryChanges(thisObj);
      if(pContainer) {
       pExtra=pContainer->InventoryChanges_WearingObject(pObject,0);
       if(pExtra)
@@ -336,9 +337,9 @@ bool __cdecl FUN_0053a480(void* p1,void* p2,TESObjectREFR* thisObj,void* p4,void
      }
     }
     if(iRemove>0) {
-     bool bEquipped=pActor->FUN_004e84e0(pObject);
+     bool bEquipped=pActor->TESObjectREFR_WearingObject(pObject);
      if(bEquipped)
-      pActor->inventory8c.FUN_006b71f0(pObject,1);
+      pActor->inventory8c.MagicTarget_Dispel_4(pObject,1);
      pActor->Remove(pObject,pExtra,iRemove,0,0,0,0,0,1,0);
      if(pActor==DAT_0107a104) {
       if(!iNoMessage) {
@@ -349,10 +350,10 @@ bool __cdecl FUN_0053a480(void* p1,void* p2,TESObjectREFR* thisObj,void* p4,void
         sMessage.PrintfString("%s %s",TESFullName_GetFullName(pObject),DAT_00f62da8);
        switch(GetFormType53(pObject)) {
        case 0x19:case 0x1e:case 0x1f:case 0x28:case 0x29:case 0x2e:case 0x2f:case 0x32:
-        FUN_0061b850(sMessage.pString,0,DAT_00dc0c78,iNoMessage ? 0:DAT_0107a104->FUN_006f7c80(pObject,0,0),2.0f);
+        Interface_ShowMessage(sMessage.pString,0,DAT_00dc0c78,iNoMessage ? 0:DAT_0107a104->Actor_GetPickUpSoundName(pObject,0,0),2.0f);
         break;
        case 0x18:
-        FUN_0061b850(sMessage.pString,0,DAT_00dc0c78,iNoMessage ? 0:DAT_0107a104->FUN_006f7c80(pObject,0,0),2.0f);
+        Interface_ShowMessage(sMessage.pString,0,DAT_00dc0c78,iNoMessage ? 0:DAT_0107a104->Actor_GetPickUpSoundName(pObject,0,0),2.0f);
         break;
        }
       }

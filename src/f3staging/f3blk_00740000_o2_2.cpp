@@ -22,7 +22,7 @@ bool __stdcall FUN_0074a170(Item* item,int index) {
 // @f3 0x007555b0
 extern int* DAT_00f6ee80[]; extern const float DAT_00db38b8;
 namespace f3m_007555b0 {
-struct Target55 { bool FUN_006f8d70(); }; struct Aux55 { unsigned FUN_007ef480(); };
+struct Target55 { bool FUN_006f8d70(); }; struct Aux55 { unsigned SandBoxActorPackageData_GetProcedure(); };
 struct Entry55 {
 virtual void slot0();
 virtual void slot4();
@@ -280,15 +280,15 @@ int unk28;
 int unk2c;
 unsigned flags;
 int Lookup(int row) {return DAT_00f6ee80[row][column()];}
-bool FUN_007555b0(Target55*); };
+bool MiddleHighProcess_ShouldPickPackIdle(Target55*); };
 // pdb: MiddleHighProcess::ShouldPickPackIdle | MiddleHighProcess.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor
-bool Owner55::FUN_007555b0(Target55* target) {
+bool Owner55::MiddleHighProcess_ShouldPickPackIdle(Target55* target) {
 if(flags&0x40) return false;
 Entry55* entry=this->entry();
 bool result=false;
 int type=DAT_00f6ee80[entry->GetRow()][column()];
-if(type==42) { Aux55* aux=this->aux(); if(aux) type=aux->FUN_007ef480(); }
+if(type==42) { Aux55* aux=this->aux(); if(aux) type=aux->SandBoxActorPackageData_GetProcedure(); }
 switch(type) { case 0: case 1: case 4: case 5: case 6: case 7: case 27: case 28: case 30: case 34: case 44: case 47: case 49: case 53:
 if(entry->GetRow()==0) {if(entry->action(target,0,DAT_00db38b8,0)) result=true;}
 else {if(target->FUN_006f8d70()) result=true;}

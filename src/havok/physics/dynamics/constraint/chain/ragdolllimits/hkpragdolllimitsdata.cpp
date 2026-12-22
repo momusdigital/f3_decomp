@@ -3,24 +3,25 @@
 
 #include "havok/hkpRagdollLimitsData.h"
 
-extern "C" void __cdecl FUN_00d21a60(void* p, unsigned int x, unsigned int y);
+extern "C" void __cdecl hkpConstraintData_getConstraintInfoUtil(void* p, unsigned int x, unsigned int y);
 
 struct FUN_00d4f130_StandIn : public hkpRagdollLimitsData
 {
-    void FUN_00d4f130(unsigned int a);
+    void hkpRagdollLimitsData_getConstraintInfo(unsigned int a);
 };
 
 // @fnv 0x00d4f130
 // pdb: hkpRagdollLimitsData::getConstraintInfo | hkpRagdollLimitsData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: infoOut
-void FUN_00d4f130_StandIn::FUN_00d4f130(unsigned int auiValue)
+void FUN_00d4f130_StandIn::hkpRagdollLimitsData_getConstraintInfo(unsigned int auiValue)
 {
-    FUN_00d21a60(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), auiValue);
+    hkpConstraintData_getConstraintInfoUtil(&m_kBridgeAtoms, m_kBridgeAtoms.getSizeOfAllAtoms(), auiValue);
 }
 
 // @fnv 0x00d4f150
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRagdollLimitsData::getRuntimeInfo | hkpRagdollLimitsData.obj | tesv_win, objrun_open, low
-void __stdcall FUN_00d4f150(int aiUnused, int* b)
+void __stdcall hkpRagdollLimitsData_getRuntimeInfo(int aiUnused, int* b)
 {
     b[1] = 3;
     b[0] = 0x1c;
@@ -28,20 +29,22 @@ void __stdcall FUN_00d4f150(int aiUnused, int* b)
 
 struct hkPragdollLimitsData : public hkpRagdollLimitsData
 {
-    void __thiscall FUN_00d4f270(bool value);
+    void __thiscall hkpRagdollLimitsData_setConeLimitStabilization(bool value);
 };
 
 // @fnv 0x00d4f270
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRagdollLimitsData::setConeLimitStabilization | hkpRagdollLimitsData.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: enable
-void __thiscall hkPragdollLimitsData::FUN_00d4f270(bool value)
+void __thiscall hkPragdollLimitsData::hkpRagdollLimitsData_setConeLimitStabilization(bool value)
 {
     m_kBridgeAtoms.m_kConeLimit.m_memOffsetToAngleOffset = (unsigned char)((value ? 1 : 0) << 4);
 }
 
 // @fnv 0x00d4f290
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRagdollLimitsData::getType | hkpRagdollLimitsData.obj | fnv360_0822_retail, objrun_open, low
-int FUN_00d4f290()
+int hkpRagdollLimitsData_getType()
 {
     return 0x13;
 }
@@ -78,12 +81,13 @@ struct S00d4f170_StandIn : public hkpConstraintData
     hkpConeLimitConstraintAtom m_kConeLimit;
     hkpConeLimitConstraintAtom m_kPlaneLimit;
 
-    virtual char* __thiscall FUN_00d4f170(char* result);
+    virtual char* __thiscall hkpRagdollLimitsData_isValid(char* result);
 };
 // Sets *result to whether both rotations pass IsOrthonormal and the cone, plane and twist limit angles satisfy the checked comparisons; returns result.
 // @fnv 0x00d4f170
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRagdollLimitsData::isValid | hkpRagdollLimitsData.obj | tesv_win, objrun_open, low
-char* __thiscall S00d4f170_StandIn::FUN_00d4f170(char* result)
+char* __thiscall S00d4f170_StandIn::hkpRagdollLimitsData_isValid(char* result)
 {
     char* __restrict out = result;
     char* p;

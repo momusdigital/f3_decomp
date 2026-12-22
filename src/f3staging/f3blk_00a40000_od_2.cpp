@@ -144,7 +144,7 @@ namespace f3m_00a5b150 {
 // /MT /O2 /GS- /EHs-c- /Gy. The dot term order below is deliberate: it reproduces
 // the original's per-term operand loads.
 extern "C" void* (__stdcall* const DAT_00fdf044)(unsigned long);
-struct ZMemory {void FUN_008f6d90(void*,int,int); static __forceinline ZMemory& getInstance(){return *(ZMemory*)DAT_00fdf044(DAT_010f3170);}};
+struct ZMemory {void hkThreadMemory_deallocateChunk(void*,int,int); static __forceinline ZMemory& getInstance(){return *(ZMemory*)DAT_00fdf044(DAT_010f3170);}};
 struct ZScalar {float value; __forceinline ZScalar(float f):value(f){} __forceinline ZScalar operator*(const ZScalar& b)const{return ZScalar(value*b.value);} };
 struct __declspec(align(16)) ZV {
  float x,y,z,w;
@@ -156,15 +156,15 @@ struct __declspec(align(16)) ZV {
  __forceinline void normalize() { float s=x*x+y*y+z*z; float inv; if(s!=0.0f) inv=1.0f/(float)sqrt(s); else inv=0.0f; mul(inv); }
 };
 struct ZArray;
-void __cdecl FUN_00901f10(ZArray*,int);
+void __cdecl hkArrayUtil__reserveMore(ZArray*,int);
 struct ZArray {
  ZV* data;int size,capacity;
  __forceinline int getCapacity() const {return capacity&0x3fffffff;}
- __forceinline void append(const ZV& v) {if(size==(capacity&0x3fffffff))FUN_00901f10(this,16); ZV* dst=&data[size++];dst->set(v);}
+ __forceinline void append(const ZV& v) {if(size==(capacity&0x3fffffff))hkArrayUtil__reserveMore(this,16); ZV* dst=&data[size++];dst->set(v);}
 };
 struct ZTemp:ZArray {
  __forceinline ZTemp(){data=0;size=0;capacity=0x80000000;}
- __forceinline ~ZTemp(){if((capacity&0x80000000)==0){ZMemory::getInstance().FUN_008f6d90(data,getCapacity()*16,23);}}
+ __forceinline ~ZTemp(){if((capacity&0x80000000)==0){ZMemory::getInstance().hkThreadMemory_deallocateChunk(data,getCapacity()*16,23);}}
 };
 struct ZInput {const ZV* data;int count,stride;};
 struct ZSupportBase {virtual ~ZSupportBase();

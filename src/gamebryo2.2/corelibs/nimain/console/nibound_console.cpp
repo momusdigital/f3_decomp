@@ -296,12 +296,12 @@ bool __thiscall BSPackedAdditionalGeometryData::BSPackedAdditionalGeometryData_I
 
 struct FUN_00a7f560_shell
 {
-    void* __thiscall FUN_00a7f560(unsigned int uiBufferSize);
+    void* __thiscall NiBSPackedAGDDataBlock_AllocateBuffer(unsigned int uiBufferSize);
 };
 
 // @fnv 0x00a7f560
-// Proposed name (inferred, medium confidence): NiBSPackedAGDDataBlock::AllocateBuffer
-void* FUN_00a7f560_shell::FUN_00a7f560(unsigned int uiBufferSize)
+// name: inferred, medium confidence: NiBSPackedAGDDataBlock::AllocateBuffer
+void* FUN_00a7f560_shell::NiBSPackedAGDDataBlock_AllocateBuffer(unsigned int uiBufferSize)
 {
     void* p = NiRenderer::ms_pRenderer;
     void** vtbl = *(void***)p;

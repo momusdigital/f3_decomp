@@ -3,9 +3,9 @@
 
 // src/havok/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp)
 void FUN_00d374f0(int a, int b, int c, int d);
-void FUN_00d37860(int a, int b, int c, int d);
-void FUN_00d378a0(int a, int b, int c, int d);
-void FUN_00d37280(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(int a, int b, int c, int d);
+void hkpMultiRayConvexAgent_staticGetClosestPoints(int a, int b, int c, int d);
 struct S_00d37860_Base {
     virtual void f0();
     virtual void f1();
@@ -19,10 +19,10 @@ struct S_00d37860_Collector : S_00d37860_Base {
     virtual void f1();
 };
 void FUN_00d374f0(void* b, void* a, void* c, S_00d37860_Collector* collector);
-void FUN_00d37860(void* a, void* b, void* c, int filter);
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5(void* a, void* b, void* c, int filter);
 struct Payload { const char* name; float value; int id; };
-void FUN_00d37280(int, int, int, Payload*);
-void FUN_00d378a0(int a, int b, int c, int d);
+void hkpMultiRayConvexAgent_staticGetClosestPoints(int, int, int, Payload*);
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(int a, int b, int c, int d);
 struct D376B0Allocator;
 struct D376B0MemoryRouter {
     int unk00;
@@ -34,7 +34,7 @@ struct D376B0MemoryRouter {
     D376B0Allocator& heap() { return *m_pStreamAllocator; }
 };
 extern "C" D376B0MemoryRouter& __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(D376B0Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(D376B0Allocator* alloc, void* array, int numElements, int sizeElem);
 class D376B0ReferencedObject {
 public:
     D376B0ReferencedObject() : m_sReferenceCount(1) {}
@@ -61,7 +61,7 @@ struct D376B0IndexArray {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(unsigned short));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(unsigned short));
         }
         m_iElementCount = n;
     }
@@ -172,9 +172,9 @@ struct Contact378 {
     unsigned material;
     unsigned userData;
     unsigned other;
-    void __thiscall FUN_00c7f640(void*, void*);
+    void __thiscall hkVector4_setTransformedPos_2(void*, void*);
 };
-struct Normal378 { __m128 v; void __thiscall FUN_00c7f700(void*, void*); };
+struct Normal378 { __m128 v; void __thiscall hkVector4_setRotatedDir_2(void*, void*); };
 struct ContactBuffer378 { Contact378* current; int context; };
 struct ContactManager378 {
     virtual void slot0(); virtual void slot1(); virtual void slot2();
@@ -265,8 +265,8 @@ void Agent378::hkpMultiRayConvexAgent_processCollision(Body378* a, Body378* b, v
             position.y = inv*ray.from.y + fraction*ray.to.y;
             position.z = inv*ray.from.z + fraction*ray.to.z;
             position.w = inv*ray.from.w + fraction*ray.to.w;
-            contact->FUN_00c7f640(b->transform, &position);
-            ((Normal378*)&contact->normal)->FUN_00c7f700(b->transform, &hit.normal);
+            contact->hkVector4_setTransformedPos_2(b->transform, &position);
+            ((Normal378*)&contact->normal)->hkVector4_setRotatedDir_2(b->transform, &hit.normal);
             contact->normal.w = (hit.fraction - 1.0) * current->from.w + source->radius;
             if (indices[i] == 0xffff) {
                 unsigned short iContactPointId = manager->add(a, b, input, buffer, 0, contact);

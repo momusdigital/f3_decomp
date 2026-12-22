@@ -21,7 +21,7 @@ class NiRotData
     AnimationKey::KeyType m_eRequestType;
     unsigned char m_ucKeyDataSize;
 
-    void FUN_00a48220(TimedRotationKey* pkKeys, unsigned int uiNumKeys, AnimationKey::KeyType eType);
+    void NiRotData_ReplaceAnim(TimedRotationKey* pkKeys, unsigned int uiNumKeys, AnimationKey::KeyType eType);
 };
 
 extern unsigned char DAT_011f3764[];
@@ -31,7 +31,7 @@ extern void(__cdecl* DAT_011f38d0[])(TimedRotationKey*);
 // @fnv 0x00a48220
 // pdb: NiRotData::ReplaceAnim | NiRotData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pkKeys, uiNumKeys, eType
-void NiRotData::FUN_00a48220(TimedRotationKey* pkKeys, unsigned int uiNumKeys, AnimationKey::KeyType eInterpType)
+void NiRotData::NiRotData_ReplaceAnim(TimedRotationKey* pkKeys, unsigned int uiNumKeys, AnimationKey::KeyType eInterpType)
 {
     if (m_pKeyArray)
         DAT_011f38d0[m_eRequestType](m_pKeyArray);
@@ -62,11 +62,11 @@ struct Struct00a47ba0
 {
     int _0;
     void* _4;
-    void* FUN_00a47ba0(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_2(unsigned int);
 };
 // @fnv 0x00a47ba0
 // pdb: NiTArray<unsigned int,NiTMallocInterface<unsigned int> >::`scalar deleting destructor' | TESFile.obj | fnv360_0822_retail, vtable, medium
-void* Struct00a47ba0::FUN_00a47ba0(unsigned int auiFlags)
+void* Struct00a47ba0::NiTArray_ScalarDeletingDestructor_2(unsigned int auiFlags)
 {
     void* p = _4;
     ((void**)this)[0] = (void*)&DAT_0109844c;
@@ -90,11 +90,11 @@ struct StandIn
     TimedRotationKey* m_pKeyArray;
     int m_eRequestType;
     int _14;
-    void* FUN_00a481e0(unsigned int);
+    void* NiRotData_ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a481e0
 // pdb: NiRotData::`scalar deleting destructor' | NiRotData.obj | fnv360_0822_retail, objopen_prop, high
-void* StandIn::FUN_00a481e0(unsigned int auiFlags)
+void* StandIn::NiRotData_ScalarDeletingDestructor(unsigned int auiFlags)
 {
     TimedRotationKey* pk = m_pKeyArray;
     *(void**)this = (void*)&DAT_010984ec;
@@ -196,16 +196,16 @@ struct SelfStub
     virtual void v50();
     virtual void v51();
     virtual void v52(char*);
-    void FUN_00b702b0(char*, void*);
-    void FUN_00b665d0(char*, void*);
+    void BSShaderLightingProperty_CopyMembers(char*, void*);
+    void BSShaderPPLightingProperty_CopyMembers(char*, void*);
 };
-// Calls FUN_00b702b0 with the given arguments, then invokes v52 on the same char pointer.
+// Calls BSShaderLightingProperty_CopyMembers with the given arguments, then invokes v52 on the same char pointer.
 // @fnv 0x00b665d0
 // pdb: BSShaderPPLightingProperty::CopyMembers | BSShaderPPLightingProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pDest, arCloneData
-void SelfStub::FUN_00b665d0(char* a, void* b)
+void SelfStub::BSShaderPPLightingProperty_CopyMembers(char* a, void* b)
 {
-    FUN_00b702b0(a, b);
+    BSShaderLightingProperty_CopyMembers(a, b);
     v52(a);
 }
 
@@ -605,13 +605,13 @@ struct FUN_00a48380_cls : public NiObject
     int m_eRequestType;
     unsigned char m_ucKeyDataSize;
 
-    void FUN_00a48380(NiStream& kStream);
+    void NiRotData_LoadBinary(NiStream& kStream);
 };
 
-// Loads the key count and key type from the stream, creates and fills the key array, then stores it via FUN_00a48220.
+// Loads the key count and key type from the stream, creates and fills the key array, then stores it via NiRotData_ReplaceAnim.
 // @fnv 0x00a48380
-// Proposed name (inferred, medium confidence): NiRotData::LoadBinary
-void FUN_00a48380_cls::FUN_00a48380(NiStream& kStream)
+// name: inferred, medium confidence: NiRotData::LoadBinary
+void FUN_00a48380_cls::NiRotData_LoadBinary(NiStream& kStream)
 {
     NiObject::LoadBinary(kStream);
 
@@ -630,7 +630,7 @@ void FUN_00a48380_cls::FUN_00a48380(NiStream& kStream)
         FillDerivedValsFunction pfnFillDerivedFunc = g_apfnFillDerived[eRotType];
         pfnFillDerivedFunc(pkRotKeys, uiNumKeys, m_ucKeyDataSize);
 
-        reinterpret_cast<NiRotData*>(this)->FUN_00a48220(pkRotKeys, uiNumKeys, eRotType);
+        reinterpret_cast<NiRotData*>(this)->NiRotData_ReplaceAnim(pkRotKeys, uiNumKeys, eRotType);
     }
 }
 
@@ -834,14 +834,14 @@ struct RotDataLink_cls : public NiObject2
     int m_eRequestType;
     unsigned char m_ucKeyDataSize;
 
-    void FUN_00a48440(NiStream2& kStream);
+    void NiRotData_SaveBinary(NiStream2& kStream);
 };
 
 // Loads the object header, key count, request type, and key array from the stream using the key link function table.
 // @fnv 0x00a48440
 // pdb: NiRotData::SaveBinary | NiRotData.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: kStream
-void RotDataLink_cls::FUN_00a48440(NiStream2& kStream)
+void RotDataLink_cls::NiRotData_SaveBinary(NiStream2& kStream)
 {
     NiObject2::FUN_00a89af0(kStream);
     NiStreamLoadBinary2(kStream, m_uiNumKeys);
@@ -869,7 +869,7 @@ struct A48280Obj
     unsigned char m_ucKeyDataSize;
 
     void NiObject_CreateDeepCopy(A48280Obj** pObject);
-    void FUN_00a48220(TimedRotationKey* pkKeys, unsigned int uiNumKeys, AnimationKey::KeyType eType);
+    void NiRotData_ReplaceAnim(TimedRotationKey* pkKeys, unsigned int uiNumKeys, AnimationKey::KeyType eType);
     void CopyTo(float fTime, float fDuration, A48280Obj** ppRival);
 };
 
@@ -895,7 +895,7 @@ void A48280Obj::CopyTo(float fTime, float fDuration, A48280Obj** ppRival)
         TimedRotationKey* pKeys = 0;
         unsigned int uiNumKeys = 0;
         NiAnimationKey_CopySequence(2, m_eRequestType, m_pKeyArray, m_uiNumKeys, fTime, fDuration, &pKeys, &uiNumKeys);
-        pCopy->FUN_00a48220(pKeys, uiNumKeys, (AnimationKey::KeyType)m_eRequestType);
+        pCopy->NiRotData_ReplaceAnim(pKeys, uiNumKeys, (AnimationKey::KeyType)m_eRequestType);
     }
 
     A48280Obj* pOld = *ppRival;

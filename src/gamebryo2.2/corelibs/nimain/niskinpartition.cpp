@@ -31,7 +31,7 @@ const void* __cdecl NiDirectionalLight_GetRTTI()
 
 // @fnv 0x00a82600
 // pdb: NiTMapBase<class NiTPointerAllocator<unsigned int>,unsigned int,float>::SetValue | NiSkinPartition.obj | tesv_win, vtable, medium
-void __stdcall FUN_00a82600(int pTarget, int b, float c)
+void __stdcall NiTMapBase_SetValue_14(int pTarget, int b, float c)
 {
     *(float*)(pTarget + 8) = c;
     *(int*)(pTarget + 4) = b;
@@ -180,13 +180,13 @@ struct FUN_00a82710_shell
     void* m_p;
     unsigned int m_iElementCount;
     unsigned int m_uiItemCount;
-    void FUN_00a82710(unsigned int n);
+    void NiTSet_Realloc_2(unsigned int n);
 };
 
 // @fnv 0x00a82710
 // pdb: NiTSet<unsigned short,NiTMallocInterface<unsigned short> >::Realloc | NiSkinPartition.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiNewSize
-void FUN_00a82710_shell::FUN_00a82710(unsigned int n)
+void FUN_00a82710_shell::NiTSet_Realloc_2(unsigned int n)
 {
     if (n != m_iElementCount)
     {
@@ -255,12 +255,12 @@ struct MemoryManager
 extern MemoryManager g_memoryManager;
 struct S_00a82cf0
 {
-    void* FUN_00a82cf0(unsigned int);
+    void* NiTPointerMap_ScalarDeletingDestructor_27(unsigned int);
 };
 // Resets two vtable pointers, clears both maps, frees the pointer at offset 8, and deallocates this when f has bit 0 set.
 // @fnv 0x00a82cf0
-// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
-void* S_00a82cf0::FUN_00a82cf0(unsigned int auiFlags)
+// name: inferred, medium confidence: NiTPointerMap::ScalarDeletingDestructor
+void* S_00a82cf0::NiTPointerMap_ScalarDeletingDestructor_27(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_0109e52c;
     ((NiTMapBaseStub*)this)->RemoveAll();
@@ -278,10 +278,10 @@ struct C082d30
     unsigned short* f0;
     unsigned int f4;
     unsigned int f8;
-    void FUN_00a82710(unsigned int);
+    void NiTSet_Realloc_2(unsigned int);
     void NiSkinPartition_TriangleSet_AddTriangles(int, int*, unsigned int);
 };
-// Scans the first c entries of b and appends the index of each entry equal to a to f0, growing the buffer via FUN_00a82710 when full.
+// Scans the first c entries of b and appends the index of each entry equal to a to f0, growing the buffer via NiTSet_Realloc_2 when full.
 // @fnv 0x00a82d30
 // pdb: NiSkinPartition::TriangleSet::AddTriangles | NiSkinPartition.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: uiPartition, puiTriangleToPartition, uiTriangles
@@ -299,7 +299,7 @@ void C082d30::NiSkinPartition_TriangleSet_AddTriangles(int aiValue, int* paiValu
                     n = f4 * 2;
                 else
                     n = 1;
-                FUN_00a82710(n);
+                NiTSet_Realloc_2(n);
             }
             f0[f8++] = (unsigned short)i;
         }
@@ -348,13 +348,13 @@ struct FUN_00a826b0_shell
     void* m_p;
     unsigned int m_uiItemCount;
     unsigned int m_uiBufferCapacity;
-    void FUN_00a826b0(unsigned int n);
+    void NiTSet_Realloc(unsigned int n);
 };
 
 // @fnv 0x00a826b0
 // pdb: NiTSet<NiSkinPartition::Interaction,NiTMallocInterface<NiSkinPartition::Interaction> >::Realloc | NiSkinPartition.obj | fnv360_0822_retail, call_gap, medium, conflict (bridge: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,float>::`scalar deleting destructor')
 // pdb params: uiNewSize
-void FUN_00a826b0_shell::FUN_00a826b0(unsigned int n)
+void FUN_00a826b0_shell::NiTSet_Realloc(unsigned int n)
 {
     if (n == m_uiItemCount)
         return;
@@ -397,7 +397,7 @@ struct FUN_00a81ff0_elem
     int m_20;
     int m_24;
     int m_28;
-    bool FUN_00a81c90(const FUN_00a81ff0_elem* other);
+    bool NiSkinPartition_Partition_IsEqual(const FUN_00a81ff0_elem* other);
 };
 
 struct FUN_00a81ff0_cls
@@ -426,7 +426,7 @@ bool FUN_00a81ff0_cls::Equals(const FUN_00a81ff0_cls* other)
         int iOffset = (int)other->m_pElements - (int)m_pElements;
         do
         {
-            if (!a->FUN_00a81c90((FUN_00a81ff0_elem*)((int)a + iOffset)))
+            if (!a->NiSkinPartition_Partition_IsEqual((FUN_00a81ff0_elem*)((int)a + iOffset)))
                 return false;
             i++;
             a++;
@@ -459,7 +459,7 @@ struct S_00a82050_Class : S_00a82050_Base
     virtual void Unknown();
     virtual S_00a82050_Node* __thiscall GetNode();
 
-    void __thiscall FUN_00a82050(int, float);
+    void __thiscall NiTMapBase_SetAt_9(int, float);
 };
 
 S_00a82050_Base::~S_00a82050_Base()
@@ -468,7 +468,7 @@ S_00a82050_Base::~S_00a82050_Base()
 // Looks up the node matching iArg in the bucket at GetIndex(iArg) and sets its fValue to fArg, or inserts a new node at the bucket head and increments uCount.
 // @fnv 0x00a82050
 // pdb: NiTMapBase<class NiTPointerAllocator<unsigned int>,unsigned int,float>::SetAt | NiSkinPartition.obj | tesv_win, call_seq, medium
-void __thiscall S_00a82050_Class::FUN_00a82050(int aiKey, float afValue)
+void __thiscall S_00a82050_Class::NiTMapBase_SetAt_9(int aiKey, float afValue)
 {
     int iIndex;
     S_00a82050_Node* pNode;
@@ -700,7 +700,7 @@ struct WeightedMap
     virtual bool KeysEqual(void* left, void* right);
     unsigned int unk04;
     WeightedMapNode** buckets;
-    void FUN_00a82050(void* key, float weight);
+    void NiTMapBase_SetAt_9(void* key, float weight);
 };
 // For each of three group indices, inserts each entry's key and weight into the map only if the key is absent or its stored weight is lower.
 // @fnv 0x00a82530
@@ -727,7 +727,7 @@ void __stdcall MergeGroupWeights(WeightedMap* map, const unsigned short* groupIn
                 }
                 node = node->next;
             }
-            map->FUN_00a82050(key, group->entries[itemIndex].weight);
+            map->NiTMapBase_SetAt_9(key, group->entries[itemIndex].weight);
         nextItem:;
         }
     }
@@ -813,10 +813,10 @@ __forceinline bool EqualBuffers(const void* right, const void* left, unsigned in
 }
 struct PartitionCompare : NiSkinPartition::Partition
 {
-    bool FUN_00a81c90(const PartitionCompare* other);
+    bool NiSkinPartition_Partition_IsEqual(const PartitionCompare* other);
 };
 // @fnv 0x00a81c90
-bool PartitionCompare::FUN_00a81c90(const PartitionCompare* other)
+bool PartitionCompare::NiSkinPartition_Partition_IsEqual(const PartitionCompare* other)
 {
     if (m_usVertices != other->m_usVertices)
         return false;
@@ -1301,14 +1301,14 @@ class SkinPartitionOwner : public SkinObjectBase
     NiSkinPartition::Partition* m_pPartitions;
 
     virtual ~SkinPartitionOwner();
-    void FUN_00a846e0(SkinViewerStrings* pkStrings);
+    void NiSkinPartition_GetViewerStrings(SkinViewerStrings* pkStrings);
 };
 
 // Appends the RTTI name and one line per partition listing its bone count to the viewer strings array.
 // @fnv 0x00a846e0
 // pdb: NiSkinPartition::GetViewerStrings | NiSkinPartition.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void SkinPartitionOwner::FUN_00a846e0(SkinViewerStrings* pkStrings)
+void SkinPartitionOwner::NiSkinPartition_GetViewerStrings(SkinViewerStrings* pkStrings)
 {
     SkinObjectBase::GetViewerStrings(pkStrings);
     pkStrings->Add(SkinGetViewerString(g_kSkinPartitionRTTI.GetName()));
@@ -1756,14 +1756,15 @@ template <class T> inline void ReadBinaryValue(NiStream& kStream, T* ptVal, unsi
 
 struct PartitionLoader : NiSkinPartition::Partition
 {
-    void FUN_00a82d90(NiStream& kStream);
+    void NiSkinPartition_Partition_LoadBinary(NiStream& kStream);
 };
 
 // Reads skin partition vertex, triangle, strip, weight and bone palette data from kStream, allocating buffers as needed.
 // @fnv 0x00a82d90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSkinPartition::Partition::LoadBinary | NiSkinPartition.obj | fnv360_0822_retail, uconst, low
 // pdb params: kStream
-void PartitionLoader::FUN_00a82d90(NiStream& kStream)
+void PartitionLoader::NiSkinPartition_Partition_LoadBinary(NiStream& kStream)
 {
     ReadBinaryValue(kStream, &m_usVertices);
     ReadBinaryValue(kStream, &m_usTriangles);
@@ -1902,14 +1903,14 @@ class SaverA83C : public FUN_00a89af0_helper
     unsigned int m_uiCount;
     ElemA83C* m_pkElems;
 
-    void FUN_00a83ce0(NiStreamA83C& kStream);
+    void NiSkinPartition_SaveBinary(NiStreamA83C& kStream);
 };
 
 // Calls FUN_00a89af0, reads m_uiCount, then calls WriteToStream on each element.
 // @fnv 0x00a83ce0
 // pdb: NiSkinPartition::SaveBinary | NiSkinPartition.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-void SaverA83C::FUN_00a83ce0(NiStreamA83C& kStream)
+void SaverA83C::NiSkinPartition_SaveBinary(NiStreamA83C& kStream)
 {
     FUN_00a89af0(kStream);
     ReadBinaryValue(kStream, m_uiCount);
@@ -2165,7 +2166,7 @@ void __stdcall NiSkinPartition_CreateInitialBoneSets(ScriptProgram* mesh, BoneWe
                         if (set->Find(bone) == -1)
                         {
                             if (set->count == set->capacity)
-                                ((C082d30*)set)->FUN_00a82710(set->capacity > 0 ? 2 * set->capacity : 1);
+                                ((C082d30*)set)->NiTSet_Realloc_2(set->capacity > 0 ? 2 * set->capacity : 1);
                             set->data[set->count++] = bone;
                         }
                     }
@@ -2419,13 +2420,13 @@ struct WeightMap
         table = &DAT_0109e52c;
     }
 
-    __declspec(nothrow) void FUN_00b601a0() throw();
+    __declspec(nothrow) void NiTMapBase_RemoveAll() throw();
     __forceinline void Cleanup()
     {
         table = &DAT_0109e52c;
-        FUN_00b601a0();
+        NiTMapBase_RemoveAll();
         table = &DAT_0109e50c;
-        FUN_00b601a0();
+        NiTMapBase_RemoveAll();
         NiFreeAlias(buckets);
     }
 
@@ -2635,11 +2636,11 @@ bool Processor::NiSkinPartition_RemoveExcessInteractions(Geometry* geometry, uns
                     }
                     if (--count == maxTriangle)
                         break;
-                    map.FUN_00b601a0();
+                    map.NiTMapBase_RemoveAll();
                     MergeGroupWeights(&map, indices, groups);
                 }
             }
-            map.FUN_00b601a0();
+            map.NiTMapBase_RemoveAll();
         }
     }
 

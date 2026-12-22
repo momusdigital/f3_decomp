@@ -12,7 +12,7 @@ struct NameRegistry { NameMethods* methods; };
 struct TypeRegistry;
 struct TypeMethods { void* preceding[3]; void (__thiscall *add)(TypeRegistry*,void*); };
 struct TypeRegistry { TypeMethods* methods; };
-struct Table { void FUN_009b0320(void**,void**); };
+struct Table { void hkVtableClassRegistry_registerList(void**,void**); };
 extern NameRegistry* DAT_011693a0;
 extern TypeRegistry* DAT_011693a4;
 extern Table* DAT_011693a8;
@@ -28,6 +28,6 @@ BuiltinRegistry* BuiltinRegistry::FUN_009326c0() {
     void* current=*entries;
     TypeRegistry* registry=DAT_011693a4;
     while(current) { registry->methods->add(registry,current); current=*++entries; }
-    DAT_011693a8->FUN_009b0320(DAT_00e7c9c8,&DAT_00e7cb68);
+    DAT_011693a8->hkVtableClassRegistry_registerList(DAT_00e7c9c8,&DAT_00e7cb68);
     return this;
 }

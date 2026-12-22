@@ -11,12 +11,12 @@ struct NiParticlesData
 };
 struct NiParticleMeshesData : NiParticlesData
 {
-    void FUN_00a98a10(NiStream&);
+    void BSMultiBound_LoadBinary(NiStream&);
 };
 // @fnv 0x00a98a10
 // pdb: BSMultiBound::LoadBinary | BSMultiBound.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-void NiParticleMeshesData::FUN_00a98a10(NiStream& stream)
+void NiParticleMeshesData::BSMultiBound_LoadBinary(NiStream& stream)
 {
     NiParticlesData::LoadBinary(stream);
     stream.ResetStreamState();
@@ -558,7 +558,7 @@ struct A98BF0ParticlesData
     int unk4C;
     unsigned short m_usActiveVertices;
 
-    void FUN_00a964c0(unsigned short usParticle);
+    void NiParticlesData_RemoveParticle(unsigned short usParticle);
 };
 
 struct A98BF0ParticleMeshesData : A98BF0ParticlesData
@@ -595,7 +595,7 @@ void A98BF0ParticleMeshesData::NiParticleMeshesData_RemoveParticle(unsigned shor
         if (pkFinal)
             pkFinal->DecRefCount();
     }
-    FUN_00a964c0(usParticle);
+    NiParticlesData_RemoveParticle(usParticle);
 }
 
 extern "C" double __cdecl fabs(double);
@@ -611,7 +611,7 @@ struct NiMatrix3_a98
 struct NiQuaternion_a98
 {
     float w, x, y, z;
-    void FUN_004f0180(NiMatrix3_a98& kRot) const;
+    void NiQuaternion_ToRotation(NiMatrix3_a98& kRot) const;
 };
 
 struct Mesh_a98
@@ -735,7 +735,7 @@ void FUN_00a98c90_shell::NiParticleMeshesData_UpdateParticles()
         {
             pkMesh->m_kTranslate = m_pkVertex[i];
             if (m_pkRotations)
-                m_pkRotations[i].FUN_004f0180(pkMesh->m_kRotate);
+                m_pkRotations[i].NiQuaternion_ToRotation(pkMesh->m_kRotate);
             pkMesh->m_fScale = fabs(m_pfSizes[i] * m_pfRadii[i]);
         }
     }

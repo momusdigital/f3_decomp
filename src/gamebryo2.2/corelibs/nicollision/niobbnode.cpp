@@ -532,7 +532,7 @@ struct MyContext
     int unk78;
 
     void UpdateWorldBounds(void* detail);
-    int FUN_00eba680(void* other);
+    int NiOBBox_TestIntersection(void* other);
 };
 
 struct MyNode
@@ -569,7 +569,7 @@ bool MyNode::CompareTreeRecursive(MyNode* other, char* apThisData, char* apOther
         other->m_0x88 = idB;
     }
 
-    if (!this->context.FUN_00eba680(&other->context))
+    if (!this->context.NiOBBox_TestIntersection(&other->context))
         return false;
 
     if (!depthA || !depthB)
@@ -794,7 +794,7 @@ int RayTree::Intersect(RayTree* pOther, void* a2, void* a3, void* a4, void* a5, 
         pOther->context.UpdateWorldBounds((char*)a5 + 0x68);
         pOther->m_0x88 = *(volatile int*)&aiBoundsIdB;
     }
-    if (!context.FUN_00eba680(&pOther->context))
+    if (!context.NiOBBox_TestIntersection(&pOther->context))
         goto fail;
 
     if (!aiDepthA || !adDepthB)
@@ -859,14 +859,14 @@ static __forceinline float dotProduct(const V3& a, const V3& b)
 }
 struct RayNodeW7_Derived : RayNodeW7
 {
-    void FUN_00eb8dc0(const V3* vertices, int first, int last, const int* srcIndices, int* outLeft, int* outRight,
+    void NiOBBNode_DivideTriangles(const V3* vertices, int first, int last, const int* srcIndices, int* outLeft, int* outRight,
                       int* dstIndices);
 };
 
 // @f3 0x0081bb70
 // pdb: NiOBBNode::DivideTriangles | NiOBBNode.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pCentroid, i0, i1, pISplit, j0, j1, pOSplit
-void RayNodeW7_Derived::FUN_00eb8dc0(const V3* vertices, int first, int last, const int* srcIndices, int* outLeft,
+void RayNodeW7_Derived::NiOBBNode_DivideTriangles(const V3* vertices, int first, int last, const int* srcIndices, int* outLeft,
                                      int* outRight, int* dstIndices)
 {
 
@@ -959,7 +959,7 @@ struct S00eb9fa0_Node
     }
     void ComputeTriangleBounds(void* a0, const unsigned short* a1, const V3* a2, float* a3, V3* a4, int iStart,
                                int iEnd, int* a7);
-    __declspec(noalias) void FUN_00eb8dc0(V3* a5, int iStart, int iEnd, int* a7, int* piMid, int* piRight, int* a8);
+    __declspec(noalias) void NiOBBNode_DivideTriangles(V3* a5, int iStart, int iEnd, int* a7, int* piMid, int* piRight, int* a8);
     void BuildNode(void* a0, const unsigned short* a1, const V3* a2, const V3* a3, float* a4, V3* a5, int iStart,
                    int iEnd, int* a7, int* a8, int iMin);
 };
@@ -988,7 +988,7 @@ void S00eb9fa0_Node::BuildNode(void* a0, const unsigned short* apIndices, const 
         int iSplit, iNext;
         {
             int iMid, iRight;
-            FUN_00eb8dc0(a5, iStart, iEnd, a7, &iMid, &iRight, apOrder);
+            NiOBBNode_DivideTriangles(a5, iStart, iEnd, a7, &iMid, &iRight, apOrder);
             iSplit = iMid;
             iNext = iRight;
         }

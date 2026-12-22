@@ -26,7 +26,7 @@ struct TypeNode
 {
     TypeNode* FUN_00d46d60();
     int FUN_00d46f70();
-    Member* FUN_00d46f80(int);
+    Member* hkClass_getDeclaredMember(int);
 };
 // Walks a type node and its members, skipping nodes whose visited flags intersect mask, marking them visited, and invoking callback on each member.
 // @f3 0x009b2b60
@@ -51,7 +51,7 @@ void __cdecl VisitTypeMembers(TypeNode* node, VisitMap* visited, unsigned int ma
         ((VisitMapSet*)visited)->FUN_00cb1870(node, flags | mask);
         for (int i = 0; i < ((FUN_00d46f70_cls*)node)->FUN_00d46f70(); ++i)
         {
-            Member* member = node->FUN_00d46f80(i);
+            Member* member = node->hkClass_getDeclaredMember(i);
             TypeNode* child = member->FUN_00d86920();
             if (child)
                 VisitTypeMembers(child, visited, mask, callback);
@@ -88,7 +88,7 @@ struct TypeNode
 {
     TypeNode* FUN_00d46d60();
     int FUN_00d46f70();
-    Member* FUN_00d46f80(int);
+    Member* hkClass_getDeclaredMember(int);
 };
 struct Property
 {
@@ -126,7 +126,7 @@ void VisitTypeNode(TypeNode* node, VisitMap* visited)
         *reinterpret_cast<int*>(reinterpret_cast<char*>(ancestor) + offset) = 0;
         for (int i = 0; i < node->FUN_00d46f70(); ++i)
         {
-            Member* member = node->FUN_00d46f80(i);
+            Member* member = node->hkClass_getDeclaredMember(i);
             if (member->type)
                 VisitTypeNode(member->FUN_00d86910(), visited);
         }
@@ -143,7 +143,7 @@ void __cdecl UpdateStateFlags(void* data);
 
 extern void* g_E04D30Last;
 
-// Stand-in for the file-static FUN_00e04cc0: its body here is a placeholder; only its
+// Stand-in for the file-static updateConstraintInstance300_2: its body here is a placeholder; only its
 // existence as a static function (which MSVC calls with the argument in eax) matters.
 static __declspec(noinline) void E04D30Finish(void* registry)
 {
@@ -171,7 +171,7 @@ void __cdecl hkClass_updateMetadataInplace(void* registry, void* context, int le
 struct TraverseNode
 {
     const char* FUN_00d46d40();
-    char* FUN_00d46f80(int index) const;
+    char* hkClass_getDeclaredMember(int index) const;
 };
 struct TypeDefinition
 {
@@ -194,12 +194,12 @@ int __cdecl FUN_00cb0fa0(const char*, const char*);
 // @f3 0x009b2d30
 struct MapMethods
 {
-    unsigned int FUN_009227d0(void* node, int initial);
-    void FUN_00922710(void* node, unsigned int flags);
+    unsigned int hkMapBase_getWithDefault(void* node, int initial);
+    void hkMapBase_insert(void* node, unsigned int flags);
 };
 struct NodeMethods
 {
-    const char* FUN_009b0490();
+    const char* hkClass_getName();
     char* FUN_009b06b0(int index) const;
 };
 struct TypeDefinitionView
@@ -213,37 +213,37 @@ struct TypeDefinitionView
 };
 struct RegistryMethods
 {
-    TypeDefinitionView* FUN_009b0650(int index);
+    TypeDefinitionView* hkClass_getMember_2(int index);
 };
 extern const char DAT_00e459d4[];
 extern RegistryMethods DAT_011693b0;
 int __cdecl hkString_strCmp(const char*, const char*);
 // pdb: `anonymous namespace'::updateConstraintInstance300 | hkClassUpdate.obj | fnv360_0822_retail, caller_sim, medium
-static void FUN_00e04cc0(TraverseNode* node, VisitMap* visited)
+static void updateConstraintInstance300_2(TraverseNode* node, VisitMap* visited)
 {
     void* nodePtr = node;
     MapMethods* map = (MapMethods*)visited;
-    unsigned int flags = map->FUN_009227d0(nodePtr, 0);
+    unsigned int flags = map->hkMapBase_getWithDefault(nodePtr, 0);
     if ((flags & 4) == 0)
     {
-        map->FUN_00922710(nodePtr, flags | 4);
+        map->hkMapBase_insert(nodePtr, flags | 4);
         NodeMethods* nodeView = (NodeMethods*)node;
-        if (hkString_strCmp(nodeView->FUN_009b0490(), DAT_00e459d4) == 0)
+        if (hkString_strCmp(nodeView->hkClass_getName(), DAT_00e459d4) == 0)
         {
             char* member = nodeView->FUN_009b06b0(2);
-            TypeDefinitionView* definition = DAT_011693b0.FUN_009b0650(4);
+            TypeDefinitionView* definition = DAT_011693b0.hkClass_getMember_2(4);
             member[definition->fieldOffset] = 0x19;
         }
     }
 }
 volatile TraverseNode* g_node;
 volatile VisitMap* g_map;
-void CallTraversalProbe() { FUN_00e04cc0((TraverseNode*)g_node, (VisitMap*)g_map); }
+void CallTraversalProbe() { updateConstraintInstance300_2((TraverseNode*)g_node, (VisitMap*)g_map); }
 
 
 void CallTraversal(TraverseNode* node, VisitMap* visited)
 {
-    FUN_00e04cc0(node, visited);
+    updateConstraintInstance300_2(node, visited);
 }
 
 struct ParentNodeView : TypeNode

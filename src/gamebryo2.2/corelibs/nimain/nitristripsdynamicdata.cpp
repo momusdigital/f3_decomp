@@ -8,13 +8,13 @@ struct NiTriStripsDynamicData
     const unsigned short* m_pusStripLists;  // src: FNV360_PDB NiTriStripsData +0x4C
     unsigned short m_usActiveVertices;  // src: FNV360_PDB +0x50
     unsigned short m_usActiveTriangles;  // src: FNV360_PDB +0x52
-    void FUN_00a923c0(unsigned short& usStrips, const unsigned short*& pusStripLengths,
+    void NiTriStripsDynamicData_GetStripData(unsigned short& usStrips, const unsigned short*& pusStripLengths,
                       const unsigned short*& pusTriList, unsigned int& uiStripLengthSum);
 };
 
 // @fnv 0x00a923c0
-// Proposed name (inferred, medium confidence): NiTriStripsDynamicData::GetStripData
-void NiTriStripsDynamicData::FUN_00a923c0(unsigned short& usStrips, const unsigned short*& pusStripLengths,
+// name: inferred, medium confidence: NiTriStripsDynamicData::GetStripData
+void NiTriStripsDynamicData::NiTriStripsDynamicData_GetStripData(unsigned short& usStrips, const unsigned short*& pusStripLengths,
                                           const unsigned short*& pusTriList, unsigned int& uiStripLengthSum)
 {
     usStrips = 1;
@@ -68,13 +68,13 @@ struct FUN_00a92480_shell
 {
     unsigned char unk00[0x50];
     short m_usActiveVertices;  // src: FNV360_PDB NiTriStripsDynamicData +0x50
-    void __thiscall FUN_00a92480(short value);
+    void __thiscall NiTriStripsDynamicData_SetActiveVertexCount(short value);
 };
 
 // @fnv 0x00a92480
 // pdb: NiTriStripsDynamicData::SetActiveVertexCount | NiTriStripsDynamicData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: usActiveVertices
-void __thiscall FUN_00a92480_shell::FUN_00a92480(short value)
+void __thiscall FUN_00a92480_shell::NiTriStripsDynamicData_SetActiveVertexCount(short value)
 {
     m_usActiveVertices = value;
 }
@@ -392,8 +392,8 @@ struct A92590StringArray
     }
 };
 
-extern "C" char* __cdecl FUN_00a7d330(const char* pcText);
-char* __cdecl FUN_00a7d490(const char* pcPrefix, unsigned short usValue);
+extern "C" char* __cdecl NiGetViewerString_2(const char* pcText);
+char* __cdecl NiGetViewerString_7(const char* pcPrefix, unsigned short usValue);
 
 struct A92590Base
 {
@@ -427,21 +427,22 @@ struct A92590TriShapeData : A92590Base
     unsigned short m_usActiveVertices;
     unsigned short m_usActiveTriangles;
 
-    void FUN_00a92590(A92590StringArray* pkStrings);
+    void NiTriStripsDynamicData_GetViewerStrings(A92590StringArray* pkStrings);
 };
 
 // Appends the RTTI name and the active vertex and triangle counts to the viewer string array.
 // @fnv 0x00a92590
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriStripsDynamicData::GetViewerStrings | NiTriStripsDynamicData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void A92590TriShapeData::FUN_00a92590(A92590StringArray* pkStrings)
+void A92590TriShapeData::NiTriStripsDynamicData_GetViewerStrings(A92590StringArray* pkStrings)
 {
     A92590Base::GetViewerStrings(pkStrings);
-    char* pcString = FUN_00a7d330(ms_kRTTI.GetName());
+    char* pcString = NiGetViewerString_2(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d490("m_usActiveVertices", m_usActiveVertices);
+    pcString = NiGetViewerString_7("m_usActiveVertices", m_usActiveVertices);
     pkStrings->Add(pcString);
-    pcString = FUN_00a7d490("m_usActiveTriangles", m_usActiveTriangles);
+    pcString = NiGetViewerString_7("m_usActiveTriangles", m_usActiveTriangles);
     pkStrings->Add(pcString);
 }
 

@@ -13,20 +13,20 @@ struct NiRenderer
 };
 struct FUN_00a80610_shell
 {
-    void __thiscall FUN_00a80610(NiRenderer*);
-    void __thiscall FUN_00c25730(NiRenderer*);
+    void __thiscall NiGeometry_RenderImmediate(NiRenderer*);
+    void __thiscall BSStripParticleSystem_RenderImmediate(NiRenderer*);
 };
 // @fnv 0x00c25730
-// Proposed name (inferred, medium confidence): BSStripParticleSystem::RenderImmediate
-void __thiscall FUN_00a80610_shell::FUN_00c25730(NiRenderer* apkRenderer)
+// name: inferred, medium confidence: BSStripParticleSystem::RenderImmediate
+void __thiscall FUN_00a80610_shell::BSStripParticleSystem_RenderImmediate(NiRenderer* apkRenderer)
 {
-    this->FUN_00a80610(apkRenderer);
+    this->NiGeometry_RenderImmediate(apkRenderer);
     NiRenderer* pkRenderer = apkRenderer;
     if ((pkRenderer->m_iRendererState == 1 || pkRenderer->m_iRendererState == 2) && pkRenderer->m_bRendererFlagA == 1)
         ((void(__thiscall*)(NiRenderer*, FUN_00a80610_shell*))(*(void***)pkRenderer)[112])(pkRenderer, this);
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern unsigned int UNK_010be35c;
 struct ParticleSystem
 {
@@ -35,16 +35,16 @@ struct ParticleSystem
 };
 struct ParticleOwner
 {
-    void __thiscall FUN_00c1b6f0(ParticleSystem* object, unsigned int flags);
+    void __thiscall NiParticleSystem_CopyMembers(ParticleSystem* object, unsigned int flags);
     ParticleSystem* __thiscall CreateParticleSystem(unsigned int flags);
 };
-// Allocates a 0x110-byte ParticleSystem, initialises it and its vtable, passes it to FUN_00c1b6f0 with flags, and returns it.
+// Allocates a 0x110-byte ParticleSystem, initialises it and its vtable, passes it to NiParticleSystem_CopyMembers with flags, and returns it.
 // @fnv 0x00c257d0
 // pdb: BSStripParticleSystem::CreateClone | BSStripParticleSystem.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: kCloning
 ParticleSystem* ParticleOwner::CreateParticleSystem(unsigned int flags)
 {
-    ParticleSystem* object = static_cast<ParticleSystem*>(FUN_00aa13e0(0x110));
+    ParticleSystem* object = static_cast<ParticleSystem*>(NiMemObject_OperatorNew(0x110));
     if (object)
     {
         object->FUN_00c1b5c0();
@@ -54,16 +54,16 @@ ParticleSystem* ParticleOwner::CreateParticleSystem(unsigned int flags)
     {
         object = 0;
     }
-    this->FUN_00c1b6f0(object, flags);
+    this->NiParticleSystem_CopyMembers(object, flags);
     return object;
 }
 
-void __cdecl FUN_00c1b0b0();
+void __cdecl NiAmbientLight_LinkObject();
 // @fnv 0x00c21940
 // pdb: NiSpotLight::LinkObject | NiSpotLight.obj | fnv360_0822_retail, objrun_prop + bridge(vtable|objrun_prop) + skyrim(objrun), high
 void __cdecl NiSpotLight_LinkObject()
 {
-    FUN_00c1b0b0();
+    NiAmbientLight_LinkObject();
 }
 
 struct NiCullingProcess
@@ -85,13 +85,13 @@ void __thiscall FUN_00c256f0_cls::FUN_00c256f0(NiCullingProcess& a)
     NiGeometry::OnVisible(a);
 }
 
-void __cdecl FUN_00c1b3a0();
+void __cdecl NiLines_LoadBinary();
 // @fnv 0x00c25700
 // pdb: NiParticleMeshes::LoadBinary | NiParticleMeshes.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
 void __cdecl FUN_00c25700()
 {
-    FUN_00c1b3a0();
+    NiLines_LoadBinary();
 }
 
 extern "C" void __cdecl LoadModifiers();
@@ -103,20 +103,20 @@ void __cdecl FUN_00c25710()
     LoadModifiers();
 }
 
-void __cdecl FUN_00c1b400();
+void __cdecl NiLines_IsEqual();
 // @fnv 0x00c25720
 // pdb: NiParticleMeshes::IsEqual | NiParticleMeshes.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void __cdecl FUN_00c25720()
+void __cdecl NiParticleMeshes_IsEqual()
 {
-    FUN_00c1b400();
+    NiLines_IsEqual();
 }
 
-extern void FUN_00c1b1d0();
+extern void NiAmbientLight_RegisterStreamables();
 
 // @fnv 0x00c21950
 // pdb: NiSpotLight::RegisterStreamables | NiSpotLight.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(objrun), high
 void NiSpotLight_RegisterStreamables()
 {
-    FUN_00c1b1d0();
+    NiAmbientLight_RegisterStreamables();
 }

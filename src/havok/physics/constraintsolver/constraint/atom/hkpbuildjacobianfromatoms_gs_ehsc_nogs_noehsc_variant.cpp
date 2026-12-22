@@ -117,10 +117,10 @@ struct S00d6e280_Rec
 };
 
 // @f3 0x009fb410
-extern "C" void FUN_00a4e900(S00d6e280_Call* p, S00d6e280_Other* o, S00d6e280_Rec** cursor);
+extern "C" void hk1dLinearFrictionBuildJacobian(S00d6e280_Call* p, S00d6e280_Other* o, S00d6e280_Rec** cursor);
 extern const double FUN_00e20408;
 // pdb: buildJacobianFromLinFrictionAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void FUN_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
+static void buildJacobianFromLinFrictionAtom_2(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
                                               S00d6e280_Other* other, const S00d6e280_Arg* a1)
 {
     if (self->m_flag2 != 0)
@@ -142,7 +142,7 @@ static void FUN_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* s
             vbd[3] = vbp[3];
             c.c = self->m_f4;
             c.d = other->unk4c;
-            FUN_00a4e900(&c, other, cursor);
+            hk1dLinearFrictionBuildJacobian(&c, other, cursor);
             return;
         }
     }
@@ -159,7 +159,7 @@ int g_in2; int g_out2;
 S00d6e280_Rec** g_c; __m128* g_t; S00d6e280_Obj* g_s; S00d6e280_Other* g_o; const S00d6e280_Arg* g_a;
 void caller_of_FUN_00d6e280()
 {
-    FUN_00d6e280(g_c, g_t, g_s, g_o, g_a); g_out2 = g_in2;
+    buildJacobianFromLinFrictionAtom_2(g_c, g_t, g_s, g_o, g_a); g_out2 = g_in2;
 }
 
 
@@ -167,7 +167,7 @@ void __fastcall S00d6e280_Wrap(S00d6e280_Obj* self, S00d6e280_Other* other, S00d
 {
     S00d6e280_Rec* cur = 0;
     __m128* tab = 0;
-    FUN_00d6e280(&cur, tab, self, other, a1);
+    buildJacobianFromLinFrictionAtom_2(&cur, tab, self, other, a1);
 }
 
 struct FourFloatVector
@@ -435,11 +435,12 @@ struct __declspec(align(16)) S00d6f300_Info
     S00d6f300_Out out;
 };
 void ComputeJacobian(const __m128* n, const __m128* pos, S00d6f300_O* o, S00d6f300_Cmd* cur, S00d6f300_Info* info);
-void FUN_00dcfff0(void* h, S00d6f300_Info* info, S00d6f300_Out* out);
+void hkCalcMotorData(void* h, S00d6f300_Info* info, S00d6f300_Out* out);
 void FUN_00dd03c0(S00d6f300_Out* out, S00d6f300_O* o, S00d6f300_Cmd* cur, S00d6f300_Cmd** p);
 extern const double DAT_010c9300;
 
 // @f3 0x009fcb60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009fcb60 {
 struct S00d6f300_OView
 {
@@ -486,7 +487,7 @@ struct S00d6f300_Vec
 
 
 // pdb: buildJacobianFromLinMotorAtom | hkpBuildJacobianFromAtoms.obj | tesv_win, caller_sim, low
-static void FUN_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
+static void buildJacobianFromLinMotorAtom_2(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
                                               S00d6f300_Cmd** p)
 {
     unsigned char* base = reinterpret_cast<f3m_009fcb60::S00d6f300_OView*>(o)->m_4c;
@@ -510,7 +511,7 @@ static void FUN_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128
             info.ab = *(S00d6f300_Pair*)reinterpret_cast<f3m_009fcb60::S00d6f300_OView*>(o)->m_4c;
             info.c = s->m_08 - *b;
             info.d = *b - d.dot3(a3[s->m_03]);
-            FUN_00dcfff0(h, &info, &info.out);
+            hkCalcMotorData(h, &info, &info.out);
             FUN_00dd03c0(&info.out, o, cur, p);
             if (*b != s->m_08 || *a == 0)
             {
@@ -530,6 +531,6 @@ static void FUN_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128
 
 void S00d6f300_caller(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3, S00d6f300_Cmd** p)
 {
-    FUN_00d6f300(s, o, a2, a3, p);
-    FUN_00d6f300(s + 1, o, a2, a3, p);
+    buildJacobianFromLinMotorAtom_2(s, o, a2, a3, p);
+    buildJacobianFromLinMotorAtom_2(s + 1, o, a2, a3, p);
 }

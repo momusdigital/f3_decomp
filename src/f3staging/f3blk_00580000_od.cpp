@@ -4,11 +4,12 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0059da90
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
-struct Allocator59 { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Allocator59 { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Allocator59 DAT_01090a78;
-inline void* __cdecl operator new[](unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-inline void __cdecl operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+inline void* __cdecl operator new[](unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+inline void __cdecl operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 void* __cdecl FUN_0089e810(unsigned);
 void __cdecl FUN_0089e890(void*);
 void* __cdecl FUN_0089eb90(unsigned);
@@ -62,7 +63,7 @@ struct CopyPtr {
 };
 struct Geometry59 {
  void FUN_00ba1c50();
- void FUN_00ba1dd0();
+ void CSpeedTreeRT_SGeometry_Destructor();
  Geometry59() { FUN_00ba1c50(); }
  ~Geometry59();
  int unk00;
@@ -91,7 +92,7 @@ struct Geometry59 {
 };
 struct SpeedTree59 {
  unsigned short FUN_00ba1490();
- void FUN_00ba71d0(Geometry59&,unsigned int,short,short,short);
+ void CSpeedTreeRT_GetGeometry(Geometry59&,unsigned int,short,short,short);
  void FUN_00ba34f0();
  void FUN_00ba3540();
 };
@@ -139,7 +140,7 @@ template<class T> struct A94360Array {
 };
 template<class T> struct A94360PrimitiveArray : A94360Array<T> {
  A94360PrimitiveArray(unsigned int uiMaxSize=0,unsigned int uiGrowBy=1):A94360Array<T>(uiMaxSize,uiGrowBy) {}
- unsigned int FUN_00ab9e10(const T& element) { return this->SetAtGrow(this->m_usSize,element); }
+ unsigned int NiTArray_Add(const T& element) { return this->SetAtGrow(this->m_usSize,element); }
 };
 struct FUN_008403a0 : Ref59 {
  int unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;
@@ -149,7 +150,7 @@ struct FUN_008403a0 : Ref59 {
  unsigned short unk3a;
  int unk3c,unk40,unk44,unk48,unk4c;
  FUN_008403a0(unsigned short,Point59*,Point59*,void*,UV59*,unsigned short,unsigned,unsigned short,unsigned short,unsigned short*,unsigned short*);
- void FUN_00831380(unsigned);
+ void NiGeometryData_SetConsistency(unsigned);
  void SetKeepFlags(unsigned char uc) { m_ucKeepFlags=uc; }
  void SetCompressFlags(unsigned char uc) { m_ucCompressFlags=uc; }
 };
@@ -180,10 +181,10 @@ struct Owner59 {
  CopyPtr* m_pspLeafShapes;
  bool IsFinished() { return m_iState==2; }
  unsigned short GetNumBranchLODLevels() { return m_pTreeRuntime ? m_pTreeRuntime->FUN_00ba1490() : 0; }
- void FUN_0059da90();
+ void BSTreeModel_CreateBranchGeometry();
 };
 // pdb: BSTreeModel::CreateBranchGeometry | BSTreeModel.obj | fnv360_0822_retail, call_gap, low
-void Owner59::FUN_0059da90()
+void Owner59::BSTreeModel_CreateBranchGeometry()
 {
  unsigned int uiI;
  unsigned short usLOD;
@@ -196,7 +197,7 @@ void Owner59::FUN_0059da90()
  if(m_pspLeafShapes) { delete[] m_pspLeafShapes; m_pspLeafShapes=0; }
  usLODs=GetNumBranchLODLevels();
  if(usLODs<=0) return;
- m_pTreeRuntime->FUN_00ba71d0(kGeom,1,-1,-1,-1);
+ m_pTreeRuntime->CSpeedTreeRT_GetGeometry(kGeom,1,-1,-1,-1);
  if(!kGeom.pCoords || !kGeom.pNormals || !kGeom.pTexCoords || !kGeom.pColors || !kGeom.pLodFade || !kGeom.pWindIndices) return;
  usVerts=kGeom.usVertexCount;
  if(usVerts<=0) return;
@@ -211,7 +212,7 @@ void Owner59::FUN_0059da90()
   }
  }
  for(usLOD=0;usLOD<usLODs;usLOD++) {
-  m_pTreeRuntime->FUN_00ba71d0(kGeom,1,usLOD,-1,-1);
+  m_pTreeRuntime->CSpeedTreeRT_GetGeometry(kGeom,1,usLOD,-1,-1);
   usVerts=kGeom.usVertexCount;
   if(usVerts<=0 || !kGeom.pStripCount || !kGeom.ppStrips) continue;
   unsigned short* pusStripLengths=(unsigned short*)FUN_0089e810(2);
@@ -222,7 +223,7 @@ void Owner59::FUN_0059da90()
   Set59(pucUsed,0,kGeom.usVertexCount);
   for(uiI=0;uiI<*pusStripLengths;uiI++) pucUsed[pusStripLists[uiI]]=1;
   A94360PrimitiveArray<void*> kRemap(0,1);
-  for(usV=0;usV<kGeom.usVertexCount;usV++) if(pucUsed[usV]) kRemap.FUN_00ab9e10((void*)usV);
+  for(usV=0;usV<kGeom.usVertexCount;usV++) if(pucUsed[usV]) kRemap.NiTArray_Add((void*)usV);
   delete[] pucUsed;
   for(usV=0;usV<kRemap.GetSize();usV++) {
    unsigned int uiOld=(unsigned int)kRemap.GetAt(usV);
@@ -267,7 +268,7 @@ void Owner59::FUN_0059da90()
   Ptr59<FUN_00b35a80> spData(new FUN_00b35a80);
   spData->SetData(pkColors,kRemap.GetSize());
   m_pspLeafGeometry[usLOD]=new FUN_008403a0(kRemap.GetSize(),pkVerts,pkNormals,0,pkUVs,1,bNBT?0x1000:0,*kGeom.pStripCount-2,1,pusStripLengths,pusStripLists);
-  ((FUN_008403a0*)(Ref59*)m_pspLeafGeometry[usLOD])->FUN_00831380(0x4000);
+  ((FUN_008403a0*)(Ref59*)m_pspLeafGeometry[usLOD])->NiGeometryData_SetConsistency(0x4000);
   ((FUN_008403a0*)(Ref59*)m_pspLeafGeometry[usLOD])->SetKeepFlags(0x11);
   ((FUN_008403a0*)(Ref59*)m_pspLeafGeometry[usLOD])->SetCompressFlags(1);
   m_pspLeafShapes[usLOD]=new FUN_00b35f80(spData);

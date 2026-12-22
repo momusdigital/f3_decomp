@@ -10,13 +10,13 @@ struct FUN_00cd12b0_cls
     unsigned int* m_10;
     int m_14;
     void RemovePair(int);
-    void FUN_00cd12b0();
+    void hkVisualDebugger_endCapture();
 };
 
 // Scans the entries from the last index down to 0 and calls RemovePair for each entry whose first word is zero.
 // @f3 0x00953520
-// Proposed name (inferred, medium confidence): hkVisualDebugger::endCapture
-void FUN_00cd12b0_cls::FUN_00cd12b0() {
+// name: inferred, medium confidence: hkVisualDebugger::endCapture
+void FUN_00cd12b0_cls::hkVisualDebugger_endCapture() {
     for (int index = (int)m_10 - 1; index >= 0; --index)
         if (!((unsigned int*)m_iThirdValue)[index * 2])
             RemovePair(index);
@@ -56,7 +56,7 @@ struct hkVisualDebugger
     unsigned short m_iWordAt04;
 
     void FUN_00cd1970();
-    hkVisualDebugger* FUN_00cd1e40(unsigned int flags);
+    hkVisualDebugger* InitSetting_sDownloads(unsigned int flags);
 };
 
 struct hkErrorCD0D
@@ -93,7 +93,7 @@ struct hkOstreamCD0D
     char* m_pString;
     int m_uiLogicalSize;
     void FUN_00cc00e0() throw();
-    hkOstreamCD0D& FUN_00cc01c0(const char* pcString) throw();
+    hkOstreamCD0D& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamCD0D& WriteInt(int iValue) throw();
 };
 
@@ -123,9 +123,9 @@ void hkVisualDebuggerCD0D::CreateServer(int iListenPort)
             m_pkServer->listen(iListenPort);
             unsigned int auiReportBuf[0x80];
             FUN_00cb1600 kReportStream((char*)auiReportBuf, sizeof(auiReportBuf));
-            kReportStream.FUN_00cc01c0("Server created and will poll for new client(s) on port ")
+            kReportStream.hkOstream_OperatorShiftLeft_3("Server created and will poll for new client(s) on port ")
                 .WriteInt(iListenPort)
-                .FUN_00cc01c0(" every frame");
+                .hkOstream_OperatorShiftLeft_3(" every frame");
             DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 107);
             kReportStream.FUN_00cc00e0();
         }
@@ -133,7 +133,7 @@ void hkVisualDebuggerCD0D::CreateServer(int iListenPort)
         {
             unsigned int auiReportBuf[0x80];
             FUN_00cb1600 kReportStream((char*)auiReportBuf, sizeof(auiReportBuf));
-            kReportStream.FUN_00cc01c0(
+            kReportStream.hkOstream_OperatorShiftLeft_3(
                 "Server could not be created, please check that you platform supports sockets with the hkBase library");
             DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 111);
             kReportStream.FUN_00cc00e0();
@@ -143,7 +143,7 @@ void hkVisualDebuggerCD0D::CreateServer(int iListenPort)
     {
         unsigned int auiReportBuf[0x80];
         FUN_00cb1600 kReportStream((char*)auiReportBuf, sizeof(auiReportBuf));
-        kReportStream.FUN_00cc01c0(
+        kReportStream.hkOstream_OperatorShiftLeft_3(
             "Server has already been created, only one server allowed per visual debugger instance");
         DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 116);
         kReportStream.FUN_00cc00e0();
@@ -225,10 +225,10 @@ class NativeOwner1480
 
 struct hkCtrlStub
 {
-    void FUN_009ee8f0(int mode);
-    void FUN_009ee560(unsigned int flags);
+    void hkOArchive_write32u_2(int mode);
+    void hkOArchive_write8u_2(unsigned int flags);
     void hkOArchive_writeFloat32(float t);
-    hkTargetCD0E* FUN_009ee790();
+    hkTargetCD0E* hkOArchive_getStreamWriter();
 };
 
 // pdb: hkVisualDebugger::writeStep | hkVisualDebugger.obj | fnv360_0822_retail, call_seq, high
@@ -240,10 +240,10 @@ void hkOwnerCD0E::hkVisualDebugger_writeStep(int aiIndex, float t)
     if (e.m_item->m_uiContentCount.isActive())
     {
         hkCtrlStub* c = reinterpret_cast<hkCtrlStub*>(e.m_item->m_controller);
-        c->FUN_009ee8f0(5);
-        c->FUN_009ee560(0);
+        c->hkOArchive_write32u_2(5);
+        c->hkOArchive_write8u_2(0);
         c->hkOArchive_writeFloat32(t);
-        c->FUN_009ee790()->activate();
+        c->hkOArchive_getStreamWriter()->activate();
     }
 }
 
@@ -293,7 +293,7 @@ class hkpEntityTrackerCD11
     hkArrayCD11<hkpEntityCD11*> m_kActorEntries;
     hkArrayCD11<void*> m_entityData;
 
-    void FUN_00cd1140(hkpEntityCD11* pkEntity);
+    void hkVisualDebugger_removeTrackedObjectCallback(hkpEntityCD11* pkEntity);
 };
 
 // Finds pkEntity in the entity array and, if present, removes it and the matching entry from m_entityData.
@@ -301,7 +301,7 @@ class hkpEntityTrackerCD11
 namespace Task1561 {struct View {int padding[12];hkArrayCD11<hkpEntityCD11*> entries;hkArrayCD11<void*> details;};}
 // pdb: hkVisualDebugger::removeTrackedObjectCallback | hkVisualDebugger.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: callback
-void hkpEntityTrackerCD11::FUN_00cd1140(hkpEntityCD11* entity){
+void hkpEntityTrackerCD11::hkVisualDebugger_removeTrackedObjectCallback(hkpEntityCD11* entity){
  Task1561::View* self=(Task1561::View*)this;
  int i=self->entries.indexOf(entity);
  if(i>=0){
@@ -348,7 +348,7 @@ struct hkOstreamCD11
     char* m_pString;
     int m_uiLogicalSize;
     void FUN_00cc00e0() throw();
-    hkOstreamCD11& FUN_00cc01c0(const char* pcString) throw();
+    hkOstreamCD11& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamCD11& WriteInt(int iValue) throw();
 };
 
@@ -814,9 +814,9 @@ class hkVisualDebuggerCD1
 namespace f3m_00953e70 {
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
-struct Heap953 { void* FUN_008f6d30(int,int); void FUN_008f6d90(void*,int,int); };
-void __cdecl FUN_00901e90(void*,int,int);
-int __cdecl FUN_009233f0(const char*);
+struct Heap953 { void* FUN_008f6d30(int,int); void hkThreadMemory_deallocateChunk(void*,int,int); };
+void __cdecl hkArrayUtil__reserve(void*,int,int);
+int __cdecl hkString_strLen_2(const char*);
 void __cdecl FUN_009234e0(void*,const void*,int);
 struct String953 {
     char* data;
@@ -828,7 +828,7 @@ struct String953 {
         int cap = capacity & 0x3fffffff;
         if (cap < n) {
             int grow = cap * 2;
-            FUN_00901e90(this, n < grow ? grow : n, 1);
+            hkArrayUtil__reserve(this, n < grow ? grow : n, 1);
         }
         size = n;
     }
@@ -842,7 +842,7 @@ struct Stream953 {
     unsigned int a, b, c;
     Stream953(void* p, int n) { FUN_00923070(p, n); }
     void FUN_00923070(void*, int);
-    Stream953& FUN_00943710(const char*);
+    Stream953& hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00943a60();
 };
 struct Error953 {
@@ -904,21 +904,21 @@ __forceinline String953::~String953() {
     if ((capacity & 0x80000000) == 0) {
         int n = capacity & 0x3fffffff;
         Heap953* heap = static_cast<Heap953*>(DAT_00d9b080(DAT_010f3170));
-        heap->FUN_008f6d90(data, n, 0x17);
+        heap->hkThreadMemory_deallocateChunk(data, n, 0x17);
     }
 }
 __forceinline void String953::assign(const char* s) {
-    int n = FUN_009233f0(s) + 1;
+    int n = hkString_strLen_2(s) + 1;
     int cap = capacity & 0x3fffffff;
     if (cap < n) {
         int grow = cap * 2;
-        FUN_00901e90(this, n < grow ? grow : n, 1);
+        hkArrayUtil__reserve(this, n < grow ? grow : n, 1);
     }
     size = n;
     FUN_009234e0(data, s, n);
 }
 __forceinline String953& String953::operator=(const char* s) {
-    int len = FUN_009233f0(s);
+    int len = hkString_strLen_2(s);
     setLen(len + 1);
     FUN_009234e0(data, s, len + 1);
     return *this;
@@ -939,7 +939,7 @@ struct Self953 {
     String953** viewers;
     int viewerCount;
     int viewerCapacity;
-    void FUN_00953680(void*, void*, Writer953*);
+    void hkVisualDebugger_createClient(void*, void*, Writer953*);
 };
 namespace G953 {
 extern Error953* DAT_010f3364;
@@ -959,11 +959,11 @@ void hkVisualDebuggerCD1::CaptureSimulationState(const char* filename) throw() {
         {
             unsigned int reportBuf[128];
             Stream953 ostr(reportBuf, sizeof(reportBuf));
-            ostr.FUN_00943710(G953::DAT_00e7bec4).FUN_00943710(filename).FUN_00943710(G953::DAT_00dfa640);
+            ostr.hkOstream_OperatorShiftLeft_3(G953::DAT_00e7bec4).hkOstream_OperatorShiftLeft_3(filename).hkOstream_OperatorShiftLeft_3(G953::DAT_00dfa640);
             G953::DAT_010f3364->Message(0, -1, reinterpret_cast<const char*>(reportBuf), G953::DAT_00e7bb74, 129);
             ostr.FUN_00943a60();
         }
-        self->FUN_00953680(0, 0, w);
+        self->hkVisualDebugger_createClient(0, 0, w);
         w->release();
         Client953& client = self->clients[self->count - 1];
         String953 names;
@@ -980,14 +980,14 @@ void hkVisualDebuggerCD1::CaptureSimulationState(const char* filename) throw() {
         {
             unsigned int reportBuf[128];
             Stream953 ostr(reportBuf, sizeof(reportBuf));
-            ostr.FUN_00943710(names.data);
+            ostr.hkOstream_OperatorShiftLeft_3(names.data);
             G953::DAT_010f3364->Message(0, -1, reinterpret_cast<const char*>(reportBuf), G953::DAT_00e7bb74, 151);
             ostr.FUN_00943a60();
         }
     } else {
         unsigned int reportBuf[128];
         Stream953 ostr(reportBuf, sizeof(reportBuf));
-        ostr.FUN_00943710(G953::DAT_00e7be6c).FUN_00943710(filename).FUN_00943710(G953::DAT_00e7be7c);
+        ostr.hkOstream_OperatorShiftLeft_3(G953::DAT_00e7be6c).hkOstream_OperatorShiftLeft_3(filename).hkOstream_OperatorShiftLeft_3(G953::DAT_00e7be7c);
         G953::DAT_010f3364->Message(0, -1, reinterpret_cast<const char*>(reportBuf), G953::DAT_00e7bb74, 155);
         ostr.FUN_00943a60();
     }
@@ -1153,7 +1153,7 @@ struct Router_cd14
     }
     static Router_cd14& __cdecl FUN_00c85750() throw();
 };
-void __cdecl FUN_00c908c0(Heap_cd14* heap, void* array, int numElements, int sizeOfElement) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(Heap_cd14* heap, void* array, int numElements, int sizeOfElement) throw();
 
 template <class T> struct hkArray_cd14
 {
@@ -1169,7 +1169,7 @@ template <class T> struct hkArray_cd14
         if (cap < newSize)
         {
             int cap2 = 2 * cap;
-            FUN_00c908c0(&heap, this, newSize < cap2 ? cap2 : newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&heap, this, newSize < cap2 ? cap2 : newSize, sizeof(T));
         }
         m_iElementCount++;
         return m_data[n];
@@ -1241,7 +1241,7 @@ struct Server_cd14
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_009ef2c0(void* apCompilerInfo);
-void __cdecl FUN_00901e90(void* apArray, int aiCapacity, int aiElementSize);
+void __cdecl hkArrayUtil__reserve(void* apArray, int aiCapacity, int aiElementSize);
 struct HeapCd14F3
 {
     void* Allocate(unsigned int bytes, unsigned int tag);
@@ -1284,7 +1284,7 @@ struct ServerCd14F3
     int unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48;
     int** m_types;
     int m_numTypes;
-    void FUN_009530f0(int aiIndex, float afTime);
+    void hkVisualDebugger_writeStep_2(int aiIndex, float afTime);
 };
 // pdb: hkVisualDebugger::createClient | hkVisualDebugger.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: socket, reader, writer
@@ -1300,7 +1300,7 @@ void Server_cd14::AddEntry(const char* name, void* a, void* apCompilerInfo)
     if (cap < need)
     {
         int grow = cap * 2;
-        FUN_00901e90(&arr, need < grow ? grow : need, sizeof(EntryCd14F3));
+        hkArrayUtil__reserve(&arr, need < grow ? grow : need, sizeof(EntryCd14F3));
     }
     arr.m_iElementCount = need;
     EntryCd14F3& e = arr.m_data[n];
@@ -1317,7 +1317,7 @@ void Server_cd14::AddEntry(const char* name, void* a, void* apCompilerInfo)
         if (id >= 0)
             e.m_process->m_viewer.enable(id);
     }
-    self->FUN_009530f0(self->m_entries.m_iElementCount - 1, 0.0f);
+    self->hkVisualDebugger_writeStep_2(self->m_entries.m_iElementCount - 1, 0.0f);
 }
 
 
@@ -1378,7 +1378,7 @@ struct hkVisualDebuggerCD15
     hkStopwatchCD15 m_kFrameTimer;
 
     void AddEntry(char* a, char* b, char* c);
-    void FUN_00cd1520();
+    void hkVisualDebugger_pollForNewClients();
 };
 
 // Stops the timer, reports a message and client data when available, then restarts the timer if frame timing is enabled.
@@ -1408,7 +1408,7 @@ struct Server488 {
 struct Stream488 {
     unsigned int unk00,unk04,unk08;
     Stream488(char* data,int bytes){FUN_00923070(data,bytes);}
-    void FUN_00923070(char*,int);void FUN_00943710(const char*);void FUN_00943a60();
+    void FUN_00923070(char*,int);void hkOstream_OperatorShiftLeft_3(const char*);void FUN_00943a60();
 };
 struct Logger488 {
     virtual void slot00();virtual void slot04();virtual void slot08();
@@ -1421,10 +1421,10 @@ struct Layout488 {
     unsigned int unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48;
     unsigned int unk4c,unk50,unk54;
     bool timing;unsigned int unk5c;Timer488 timer;
-    void FUN_00953680(char*,char*,char*);
+    void hkVisualDebugger_createClient(char*,char*,char*);
 };
 // pdb: hkVisualDebugger::pollForNewClients | hkVisualDebugger.obj | fnv360_0822_retail, vtable, medium
-void hkVisualDebuggerCD15::FUN_00cd1520() {
+void hkVisualDebuggerCD15::hkVisualDebugger_pollForNewClients() {
     Layout488* owner=reinterpret_cast<Layout488*>(this);
     if(owner->timing) owner->timer.Stop();
     if(owner->server) {
@@ -1432,10 +1432,10 @@ void hkVisualDebuggerCD15::FUN_00cd1520() {
         if(client) {
             int buffer[128];
             Stream488 stream(reinterpret_cast<char*>(buffer),sizeof(buffer));
-            stream.FUN_00943710(Globals488::DAT_00e7bd30);
+            stream.hkOstream_OperatorShiftLeft_3(Globals488::DAT_00e7bd30);
             Globals488::DAT_010f3364->Message(0,-1,reinterpret_cast<char*>(buffer),Globals488::DAT_00e7bb74,0xe4);
             stream.FUN_00943a60();
-            owner->FUN_00953680(client,client+8,client+0x14);
+            owner->hkVisualDebugger_createClient(client,client+8,client+0x14);
         }
     }
     if(owner->timing) owner->timer.Start();
@@ -1716,7 +1716,7 @@ FUN_00cd1780::FUN_00cd1780(const hkArrayC17<hkProcessContextC17*>& kContexts,
     if (pkSelf->m_kProcessContexts.getCapacity() < kContexts.GetLogicalSize())
     {
         if ((pkSelf->m_kProcessContexts.m_iCapacityState & 0x80000000) == 0)
-            GetThreadMemory953a90()->FUN_008f6d90(pkSelf->m_kProcessContexts.m_data,
+            GetThreadMemory953a90()->hkThreadMemory_deallocateChunk(pkSelf->m_kProcessContexts.m_data,
                                                   pkSelf->m_kProcessContexts.getCapacity() * sizeof(hkProcessContextC17*), 0x17);
         f3m_00953e70::Heap953* pThreadMemory = GetThreadMemory953a90();
         pkSelf->m_kProcessContexts.m_data = static_cast<hkProcessContextC17**>(

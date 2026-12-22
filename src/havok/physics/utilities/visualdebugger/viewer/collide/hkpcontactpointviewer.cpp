@@ -55,7 +55,7 @@ struct hkpPhysicsContextWorldListener
     virtual void world1() throw();
     virtual void world2() throw();
     ContactArray* contacts;
-    void FUN_00de2980(void*) throw();
+    void hkpContactPointViewer_worldRemovedCallback(void*) throw();
 };
 struct hkpWorldViewerBase : hkBaseObject, hkProcess, hkpPhysicsContextWorldListener
 {
@@ -80,7 +80,7 @@ struct hkpContactPointViewer : hkpWorldViewerBase, hkpWorldPostSimulationListene
 __forceinline hkpContactPointViewer::~hkpContactPointViewer() throw()
 {
     for (int i = 0; this->contacts && i < this->contacts->size; ++i)
-        this->hkpPhysicsContextWorldListener::FUN_00de2980(this->contacts->data[i]);
+        this->hkpPhysicsContextWorldListener::hkpContactPointViewer_worldRemovedCallback(this->contacts->data[i]);
 }
 // @fnv 0x00de2a40
 // pdb: hkpContactPointViewer::~hkpContactPointViewer | hkpContactPointViewer.obj | fnv360_0822_retail, call_seq, medium
@@ -139,10 +139,10 @@ struct S_00de2fa0_Listener
 struct S_00de2fa0 : S_00de2fa0_Base0, S_00de2fa0_Listener
 {
     virtual void PostSimulationCallback(S_00de2fa0_Arg* a);
-    void FUN_00de2da0(void* elem);
+    void hkpContactPointViewer_drawAllContactPointsInIsland(void* elem);
 };
 
-// Writes profiler markers to the TLS stream, then iterates the array returned by vfn_0c and calls FUN_00de2da0 on each element.
+// Writes profiler markers to the TLS stream, then iterates the array returned by vfn_0c and calls hkpContactPointViewer_drawAllContactPointsInIsland on each element.
 // @fnv 0x00de2fa0
 // pdb: hkpContactPointViewer::postSimulationCallback | hkpContactPointViewer.obj | fnv360_0822_retail, vtable, low, conflict (F3 string "TthkpActiveContactPointViewer::postSimulationCallback")
 // pdb params: world
@@ -162,7 +162,7 @@ void S_00de2fa0::PostSimulationCallback(S_00de2fa0_Arg* apArg)
     S_00de2fa0_Array* arr = vfn_0c(apArg);
     for (int i = 0; i < arr->m_iElementCount; ++i)
     {
-        FUN_00de2da0(arr->m_data[i]);
+        hkpContactPointViewer_drawAllContactPointsInIsland(arr->m_data[i]);
     }
 
     StringCursor* stream2 = (StringCursor*)TlsGetValue(DAT_0126835c);
@@ -498,12 +498,12 @@ struct Node
 
     int unk30;
 
-    void FUN_00de2da0(Cont* c);
+    void hkpContactPointViewer_drawAllContactPointsInIsland(Cont* c);
 };
 
 // Iterates contact records in c, and for each unskipped object whose float value is at least unk2c, draws a point via FUN_00de2aa0.
 // @fnv 0x00de2da0
-void Node::FUN_00de2da0(Cont* apCont)
+void Node::hkpContactPointViewer_drawAllContactPointsInIsland(Cont* apCont)
 
 {
 

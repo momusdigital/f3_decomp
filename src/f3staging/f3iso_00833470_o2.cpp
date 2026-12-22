@@ -7,10 +7,10 @@
 
 // @f3 0x00833470
 struct NiNode;
-struct NiStream { char pad[0xd8]; unsigned m_uiNifVersion; unsigned FUN_0082a2b0(); void* FUN_0082a280(); };
-struct NiAVObject { void FUN_00827480(NiStream&); };
+struct NiStream { char pad[0xd8]; unsigned m_uiNifVersion; unsigned NiStream_GetNumberOfLinkIDs_2(); void* NiStream_GetObjectFromLinkID(); };
+struct NiAVObject { void NiAVObject_LinkObject(NiStream&); };
 struct List { NiTListItem<NiNode*>* m_pkHead; NiTListItem<NiNode*>* m_pkTail; struct {unsigned m_uiCount;} m_kItemCount; };
-struct NiDynamicEffect : NiAVObject { char pad[0xb8]; List m_kAffectedNodes; void FUN_00833470(NiStream&); };
+struct NiDynamicEffect : NiAVObject { char pad[0xb8]; List m_kAffectedNodes; void LinkObject(NiStream&); };
 namespace Native924 {
 typedef NiTListItem<NiNode*> Item;
 struct Lock { volatile long owner; void FUN_00409a80(int); };
@@ -18,12 +18,12 @@ extern Lock DAT_0106e5a0;
 extern int DAT_0106e5a4;
 extern Item* DAT_0106e588;
 extern long (__stdcall* DAT_00d9b06c)(volatile long*, long, long);
-void __cdecl FUN_00422ab0();
+void __cdecl NiTAbstractPoolAllocator_CreateFreeMem();
 static __forceinline Item* NewItem()
 {
     DAT_0106e5a0.FUN_00409a80(0);
     Item* item = DAT_0106e588;
-    if (!item) { FUN_00422ab0(); item = DAT_0106e588; }
+    if (!item) { NiTAbstractPoolAllocator_CreateFreeMem(); item = DAT_0106e588; }
     DAT_0106e588 = item->m_pkNext;
     item->m_element = 0;
     item->m_pkNext = 0;
@@ -38,15 +38,15 @@ static __forceinline Item* NewItem()
 }
 // pdb: NiDynamicEffect::LinkObject | NiDynamicEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-void NiDynamicEffect::FUN_00833470(NiStream& stream)
+void NiDynamicEffect::LinkObject(NiStream& stream)
 {
-    NiAVObject::FUN_00827480(stream);
+    NiAVObject::NiAVObject_LinkObject(stream);
     if (stream.m_uiNifVersion >= 0x0a00010e)
     {
-        unsigned int count = stream.FUN_0082a2b0();
+        unsigned int count = stream.NiStream_GetNumberOfLinkIDs_2();
         while (count--)
         {
-            NiNode* node = reinterpret_cast<NiNode*>(stream.FUN_0082a280());
+            NiNode* node = reinterpret_cast<NiNode*>(stream.NiStream_GetObjectFromLinkID());
             if (node)
             {
                 NiTListItem<NiNode*>* item = Native924::NewItem();

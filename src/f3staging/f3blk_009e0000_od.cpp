@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009e1ed0
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_0116913c;
 namespace f3m_009e1ed0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -18,18 +19,18 @@ struct __declspec(align(16)) VM {
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     unsigned int m_z0, m_z1;
     unsigned int unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64, unk68, unk6c;
-    void FUN_00a542a0(char* a, char* b, void* c, unsigned int d, Ctx* e);
+    void hkpMoppLongRayVirtualMachine_queryLongRay(char* a, char* b, void* c, unsigned int d, Ctx* e);
 };
 struct Frame { unsigned int m_codeStorage[0x10]; VM m_vm; };
 struct FUN_009e1ed0_cls {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     float unk20, unk24, unk28, unk2c; char* unk30; char* unk34;
-    char* FUN_009e1ed0(char* flag, unsigned int arg2, Ctx* ctx);
+    char* hkpMoppBvTreeShape_castRayImpl(char* flag, unsigned int arg2, Ctx* ctx);
 };
 
 // pdb: hkpMoppBvTreeShape::castRayImpl | hkpMoppBvTreeShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: input, results
-char* FUN_009e1ed0_cls::FUN_009e1ed0(char* flag, unsigned int arg2, Ctx* ctx)
+char* FUN_009e1ed0_cls::hkpMoppBvTreeShape_castRayImpl(char* flag, unsigned int arg2, Ctx* ctx)
 {
     Frame frame;
     Mon* mon = (Mon*)TlsGetValue(DAT_0116913c);
@@ -56,7 +57,7 @@ char* FUN_009e1ed0_cls::FUN_009e1ed0(char* flag, unsigned int arg2, Ctx* ctx)
     box.u20 = kA;
     box.u24 = size;
     box.u28 = size;
-    frame.m_vm.FUN_00a542a0(flag, this->unk34 ? this->unk34 + 0x10 : 0, &box, arg2, ctx);
+    frame.m_vm.hkpMoppLongRayVirtualMachine_queryLongRay(flag, this->unk34 ? this->unk34 + 0x10 : 0, &box, arg2, ctx);
     --ctx->depth;
     if (*flag != 0)
         ctx->slots[ctx->depth] = 0;
@@ -75,9 +76,10 @@ char* FUN_009e1ed0_cls::FUN_009e1ed0(char* flag, unsigned int arg2, Ctx* ctx)
 }   // namespace f3m_009e1ed0
 
 // @f3 0x009e0430
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009e0430 {
 namespace n9e0430 {
-void __cdecl FUN_00901f10(void* a, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* a, int elemSize);
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     hkVector4() {}
@@ -91,7 +93,7 @@ struct IntArray {
     void pushBack(const int& v)
     {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this, 4);
+            hkArrayUtil__reserveMore(this, 4);
         m_data[m_size] = v;
         m_size++;
     }
@@ -103,7 +105,7 @@ struct VecArray {
     void pushBack(const hkVector4& v)
     {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this, 0x10);
+            hkArrayUtil__reserveMore(this, 0x10);
         m_data[m_size++] = v;
     }
 };
@@ -118,10 +120,10 @@ struct Writer {
 struct Obj {
     int unk00;
     Writer* w;
-    int FUN_009e0430(unsigned char reg, float value);
+    int hkpConstraintConstructionKit_setLinearFriction(unsigned char reg, float value);
 };
 // pdb: hkpConstraintConstructionKit::setLinearFriction | hkpConstraintConstructionKit.obj | tesv_win, objrun_open, low
-int Obj::FUN_009e0430(unsigned char reg, float value)
+int Obj::hkpConstraintConstructionKit_setLinearFriction(unsigned char reg, float value)
 {
     w->ops.pushBack(0x15);
     int r = reg;
@@ -138,6 +140,7 @@ int Obj::FUN_009e0430(unsigned char reg, float value)
 }   // namespace f3m_009e0430
 
 // @f3 0x009f85c0
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned char DAT_00e817d9[];
 extern unsigned char DAT_00e817da[];
 namespace f3m_009f85c0 {
@@ -160,14 +163,14 @@ struct Info {
 };
 
 
-void __cdecl FUN_00a4e410(Planes* planes, int arg1, int arg3);
+void __cdecl hk1dAngularBilateralConstraintBuildJacobian(Planes* planes, int arg1, int arg3);
 
 inline void Copy(Vec4& d, const Vec4& s) { d.x = s.x; d.y = s.y; d.z = s.z; d.w = s.w; }
 inline void CopyNeg(Vec4& d, const Vec4& s) { d.x = -s.x; d.y = -s.y; d.z = -s.z; d.w = -s.w; }
 inline const Vec4& At(const char* base, unsigned int off) { return *(const Vec4*)(base + off); }
 
 // pdb: buildJacobianFrom2dAngAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objopen_prop, low
-static void FUN_009f85c0(const Info* info, const char* base, int arg1, const Vec4* sources, int arg3)
+static void buildJacobianFrom2dAngAtom_2(const Info* info, const char* base, int arg1, const Vec4* sources, int arg3)
 {
     unsigned int idx = info->type;
     unsigned int neg = DAT_00e817d9[idx];
@@ -176,10 +179,10 @@ static void FUN_009f85c0(const Info* info, const char* base, int arg1, const Vec
     Copy(planes.a, sources[idx]);
     Copy(planes.c, At(base, neg));
     Copy(planes.b, At(base, pos));
-    FUN_00a4e410(&planes, arg1, arg3);
+    hk1dAngularBilateralConstraintBuildJacobian(&planes, arg1, arg3);
     Copy(planes.c, At(base, pos));
     CopyNeg(planes.b, At(base, neg));
-    FUN_00a4e410(&planes, arg1, arg3);
+    hk1dAngularBilateralConstraintBuildJacobian(&planes, arg1, arg3);
 }
 
 const Info* volatile g_info;
@@ -190,7 +193,7 @@ int g_arg3;
 
 void Caller_009f85c0()
 {
-    FUN_009f85c0(g_info, g_base, g_arg1, g_sources, g_arg3);
+    buildJacobianFrom2dAngAtom_2(g_info, g_base, g_arg1, g_sources, g_arg3);
 }
 }
 }   // namespace f3m_009f85c0
@@ -221,9 +224,9 @@ struct Block {
     float a;
     float b;
 };
-void __cdecl FUN_00a4fb30(Block* block, int p1, int p2);
+void __cdecl hk1dLinearLimitBuildJacobian(Block* block, int p1, int p2);
 // pdb: buildJacobianFromLinLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void FUN_009f9e20(Info* info, Frame* self, Frame* other, int p1, int p2)
+static void buildJacobianFromLinLimitAtom_2(Info* info, Frame* self, Frame* other, int p1, int p2)
 {
     Block block;
     block.first = other->base;
@@ -231,9 +234,9 @@ static void FUN_009f9e20(Info* info, Frame* self, Frame* other, int p1, int p2)
     block.a = info->a;
     block.b = info->b;
     block.third = self->entries[info->index];
-    FUN_00a4fb30(&block, p1, p2);
+    hk1dLinearLimitBuildJacobian(&block, p1, p2);
 }
-void Caller(Frame* o, Frame* s, Info* i, int p1, int p2) { FUN_009f9e20(i, s, o, p1, p2); }
+void Caller(Frame* o, Frame* s, Info* i, int p1, int p2) { buildJacobianFromLinLimitAtom_2(i, s, o, p1, p2); }
 }
 }   // namespace f3m_009f9e20
 
@@ -241,10 +244,10 @@ void Caller(Frame* o, Frame* s, Info* i, int p1, int p2) { FUN_009f9e20(i, s, o,
 namespace S009f0d00_ns {
 
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 
 struct S009f0d00_ThreadMemory {
-    void FUN_008f6d90(void* p, int nbytes, int cls);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls);
 };
 
 }
@@ -262,7 +265,7 @@ struct S009f0d00_Array {
     void pushBack(const T& v)
     {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_size] = v;
         m_size++;
     }
@@ -395,7 +398,7 @@ struct S009f0d00_Ostream {
     int unk00;
     int unk04;
     int unk08;
-    S009f0d00_Ostream& FUN_00943710(const char* s);
+    S009f0d00_Ostream& hkOstream_OperatorShiftLeft_3(const char* s);
     void FUN_00923070(void* buf, int size);
     void FUN_00943a60();
 };
@@ -403,7 +406,7 @@ struct S009f0d00_Ostream {
 struct S009f0d00_BuilderEnv {
     int unk00;
     int unk04;
-    void FUN_00a655a0();
+    void hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_Constructor();
 };
 
 struct S009f0d00_Builder {
@@ -412,7 +415,7 @@ struct S009f0d00_Builder {
     int unk08;
     int unk0c;
     int unk10;
-    void FUN_00a655b0(S009f0d00_BuilderEnv* env);
+    void hkpShapeDisplayBuilder_Constructor(S009f0d00_BuilderEnv* env);
     void FUN_00a66d50(void* shape, S009f0d00_Array<S009f0d00_DisplayGeometry*>* out);
 };
 
@@ -430,7 +433,7 @@ struct S009f0d00_ViewerBase {
 };
 
 struct S009f0d00_EntityListener {
-    virtual void FUN_009f0d00(char* entity);
+    virtual void hkpSweptTransformDisplayViewer_entityAddedCallback(char* entity);
 };
 
 struct S009f0d00_Viewer : S009f0d00_ViewerBase, S009f0d00_EntityListener {
@@ -438,7 +441,7 @@ struct S009f0d00_Viewer : S009f0d00_ViewerBase, S009f0d00_EntityListener {
     S009f0d00_WorldData** m_worldEntities;
     int m_worldEntitiesSize;
     int FUN_009f0940(void* world);
-    void FUN_009f0d00(char* entity);
+    void hkpSweptTransformDisplayViewer_entityAddedCallback(char* entity);
 };
 
 }
@@ -452,7 +455,7 @@ namespace S009f0d00_ns {
 
 // pdb: hkpSweptTransformDisplayViewer::entityAddedCallback | hkpSweptTransformDisplayViewer.obj | fnv360_0822_retail, objrun, medium
 // pdb params: entity
-void S009f0d00_Viewer::FUN_009f0d00(char* entity)
+void S009f0d00_Viewer::hkpSweptTransformDisplayViewer_entityAddedCallback(char* entity)
 {
     if (*(void**)(entity + 0x10) == 0)
         return;
@@ -466,9 +469,9 @@ void S009f0d00_Viewer::FUN_009f0d00(char* entity)
     displayGeometries.m_capacityAndFlags = 0x80000000;
     {
         S009f0d00_BuilderEnv env;
-        env.FUN_00a655a0();
+        env.hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_Constructor();
         S009f0d00_Builder shapeBuilder;
-        shapeBuilder.FUN_00a655b0(&env);
+        shapeBuilder.hkpShapeDisplayBuilder_Constructor(&env);
         shapeBuilder.FUN_00a66d50(*(void**)(entity + 0x10), &displayGeometries);
 
         for (int i = displayGeometries.m_size - 1; i >= 0; i--) {
@@ -476,7 +479,7 @@ void S009f0d00_Viewer::FUN_009f0d00(char* entity)
                 char reportBuf[512];
                 S009f0d00_Ostream reportStream;
                 reportStream.FUN_00923070(reportBuf, sizeof(reportBuf));
-                reportStream.FUN_00943710("Unable to build display geometry from hkpShape geometry data");
+                reportStream.hkOstream_OperatorShiftLeft_3("Unable to build display geometry from hkpShape geometry data");
                 DAT_010f3364->message(0, -1, reportBuf, ".\\VisualDebugger\\Viewer\\Dynamics\\hkpSweptTransformDisplayViewer.cpp", 168);
                 reportStream.FUN_00943a60();
                 displayGeometries.removeAt(i);
@@ -507,7 +510,7 @@ void S009f0d00_Viewer::FUN_009f0d00(char* entity)
     {
         int n = displayGeometries.m_capacityAndFlags & 0x3fffffff;
         S009f0d00_ThreadMemory* mem = (S009f0d00_ThreadMemory*)FUN_00d9b080(DAT_010f3170);
-        mem->FUN_008f6d90(displayGeometries.m_data, n * sizeof(S009f0d00_DisplayGeometry*), 0x17);
+        mem->hkThreadMemory_deallocateChunk(displayGeometries.m_data, n * sizeof(S009f0d00_DisplayGeometry*), 0x17);
     }
 }
 
@@ -573,12 +576,12 @@ public:
     hkVector4 m_perpendicular2;
 
     __forceinline const hkVector4& getVertex(int i) const { return m_vertices[i]; }
-    void FUN_009e5870(const unsigned short* ids, int numIds, hkVector4* verticesOut) const;
+    void convertVertexIdsToVerticesImpl(const unsigned short* ids, int numIds, hkVector4* verticesOut) const;
 };
 
 // pdb: hkpCylinderShape::convertVertexIdsToVerticesImpl | hkpCylinderShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: ids, numIds, verticesOut
-void hkpCylinderShape::FUN_009e5870(const unsigned short* ids, int numIds, hkVector4* verticesOut) const
+void hkpCylinderShape::convertVertexIdsToVerticesImpl(const unsigned short* ids, int numIds, hkVector4* verticesOut) const
 {
     int i = numIds - 1;
     if (i >= 0) do {
@@ -615,7 +618,7 @@ void hkpCylinderShape::FUN_009e5870(const unsigned short* ids, int numIds, hkVec
 }   // namespace f3m_009e5870
 
 // @f3 0x009ed620
-// Proposed name (inferred, medium confidence): hkpConvexTransformShape::convertVertexIdsToVertices
+// name: inferred, medium confidence: hkpConvexTransformShape::convertVertexIdsToVertices
 namespace f3m_009ed620 {
 namespace f3m_009ed620 {
 
@@ -705,10 +708,10 @@ public:
     int unk1c;
     hkTransform m_transform;
 
-    void FUN_009ed620(const unsigned short* ids, int numIds, hkVector4* verticesOut) const;
+    void hkpConvexTransformShape_convertVertexIdsToVertices(const unsigned short* ids, int numIds, hkVector4* verticesOut) const;
 };
 
-void hkpTransformShape::FUN_009ed620(const unsigned short* ids, int numIds, hkVector4* verticesOut) const
+void hkpTransformShape::hkpConvexTransformShape_convertVertexIdsToVertices(const unsigned short* ids, int numIds, hkVector4* verticesOut) const
 {
     m_childShape->convertVertexIdsToVertices(ids, numIds, verticesOut);
     transformSpheres(m_transform, verticesOut, numIds, verticesOut);
@@ -718,7 +721,7 @@ void hkpTransformShape::FUN_009ed620(const unsigned short* ids, int numIds, hkVe
 }   // namespace f3m_009ed620
 
 // @f3 0x009e3e00
-// Proposed name (inferred, medium confidence): hkpExtendedMeshShape::getChildShape
+// name: inferred, medium confidence: hkpExtendedMeshShape::getChildShape
 #include <stddef.h>
 extern float DAT_00f7ad9c;
 extern int DAT_00e35ff4;
@@ -898,7 +901,7 @@ struct ExtendedMeshShape
     EmsTrianglesSubpart m_embeddedTrianglesSubpart;  // 60
     float m_triangleRadius;                    // a0
 
-    const EmsShape* FUN_009e3e00(unsigned int key, void* buffer) const;
+    const EmsShape* hkpExtendedMeshShape_getChildShape(unsigned int key, void* buffer) const;
 };
 
 static __forceinline void EmsMemCpy16(void* dst, const void* src, int numQuads)
@@ -936,7 +939,7 @@ static __forceinline void EmsGetIndices(const EmsTrianglesSubpart* part, unsigne
     }
 }
 
-const EmsShape* ExtendedMeshShape::FUN_009e3e00(unsigned int key, void* buffer) const
+const EmsShape* ExtendedMeshShape::hkpExtendedMeshShape_getChildShape(unsigned int key, void* buffer) const
 {
     unsigned int numBits = m_numBitsForSubpartIndex;
     unsigned int subpartIndex = (key & 0x7fffffff) >> (32 - numBits);
@@ -1025,7 +1028,7 @@ const EmsShape* ExtendedMeshShape::FUN_009e3e00(unsigned int key, void* buffer) 
 }   // namespace f3m_009e3e00
 
 // @f3 0x009fa0a0
-// Proposed name (inferred, low confidence): buildJacobianFromTwistLimitAtom
+// name: inferred, medium confidence (two separate readings agree): buildJacobianFromTwistLimitAtom
 #include <math.h>
 namespace f3m_009fa0a0 {
 // Havok 5.5 bulidJacobianFromTwistLimitAtom (hkpBuildJacobianFromAtoms.cpp, static). Layouts from the Havok 5.5
@@ -1206,7 +1209,7 @@ __forceinline void hkInternalConstraintUtils_inlineCalcRelativeAngle(
     axisOut = twist_axis_ws;
 }
 
-static hkResult FUN_009fa0a0(const hkpTwistLimitConstraintAtom& atom, const hkpConstraintQueryIn& in,
+static hkResult buildJacobianFromTwistLimitAtom(const hkpTwistLimitConstraintAtom& atom, const hkpConstraintQueryIn& in,
                              const hkTransform& baseA, const hkTransform& baseB,
                              hkp1dAngularLimitInfo& info, hkpConstraintQueryOut& out)
 {
@@ -1229,7 +1232,7 @@ hkResult hkSolverBuildJacobianTwistStandIn(const hkpTwistLimitConstraintAtom& at
                                            const hkTransform& baseA, const hkTransform& baseB,
                                            hkp1dAngularLimitInfo& info, hkpConstraintQueryOut& out)
 {
-    return FUN_009fa0a0(atom, in, baseA, baseB, info, out);
+    return buildJacobianFromTwistLimitAtom(atom, in, baseA, baseB, info, out);
 }
 
 } // namespace f3h_009fa0a0
@@ -1248,7 +1251,7 @@ __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
 using S009f6cd0_ns::FUN_00d9b080;
 
 
-void __cdecl FUN_00901e90(void* array, int numElements, int sizeOfElement);
+void __cdecl hkArrayUtil__reserve(void* array, int numElements, int sizeOfElement);
 
 struct S009f6cd0_MonStream {
     int unk00;
@@ -1265,7 +1268,7 @@ struct S009f6cd0_TimerCmd {
 
 struct S009f6cd0_ThreadMem {
     void* FUN_008f6d30(int numBytes, int category);
-    void FUN_008f6d90(void* p, int numBytes, int category);
+    void hkThreadMemory_deallocateChunk(void* p, int numBytes, int category);
 };
 
 __forceinline void S009f6cd0_timer(const char* name)
@@ -1349,7 +1352,7 @@ struct S009f6cd0_ElemArray {
     ~S009f6cd0_ElemArray()
     {
         if ((m_capacityAndFlags & 0x80000000) == 0)
-            S009f6cd0_mem()->FUN_008f6d90(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(S009f6cd0_Elem), 0x17);
+            S009f6cd0_mem()->hkThreadMemory_deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(S009f6cd0_Elem), 0x17);
     }
     int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
     int getSize() const { return m_size; }
@@ -1360,7 +1363,7 @@ struct S009f6cd0_ElemArray {
     {
         if (getCapacity() < n) {
             int cap2 = 2 * getCapacity();
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(S009f6cd0_Elem));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(S009f6cd0_Elem));
         }
     }
     __declspec(noinline) void FUN_00a82280(S009f6cd0_ElemArray& other)
@@ -1446,7 +1449,7 @@ struct S009f6cd0_PtrArray {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             int n = m_capacityAndFlags & 0x3fffffff;
             S009f6cd0_ThreadMem* mem = S009f6cd0_mem();
-            mem->FUN_008f6d90(m_data, n * sizeof(S009f6cd0_Elem*), 0x17);
+            mem->hkThreadMemory_deallocateChunk(m_data, n * sizeof(S009f6cd0_Elem*), 0x17);
         }
     }
 };
@@ -1527,7 +1530,7 @@ struct S009f6cd0_OuterBase {
 struct S009f6cd0_Self {
     int unk00;
     S009f6cd0_ObjectArray m_elems;
-    void FUN_009f6cd0(S009f6cd0_Param* param);
+    void hkpMidphaseViewer_postSimulationCallback(S009f6cd0_Param* param);
 };
 
 struct S009f6cd0_Outer : S009f6cd0_OuterBase, S009f6cd0_Self {
@@ -1535,7 +1538,7 @@ struct S009f6cd0_Outer : S009f6cd0_OuterBase, S009f6cd0_Self {
 
 // pdb: hkpMidphaseViewer::postSimulationCallback | hkpMidphaseViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void S009f6cd0_Self::FUN_009f6cd0(S009f6cd0_Param* param)
+void S009f6cd0_Self::hkpMidphaseViewer_postSimulationCallback(S009f6cd0_Param* param)
 {
     S009f6cd0_timer(DAT_00e8132c);
     m_elems.clear();
@@ -1580,7 +1583,7 @@ void S009f6cd0_Self::FUN_009f6cd0(S009f6cd0_Param* param)
 }   // namespace f3m_009f6cd0
 
 // @f3 0x009eaf10
-// Proposed name (inferred, medium confidence): getMeanAndCovariance
+// name: inferred, medium confidence: getMeanAndCovariance
 // 0x009eaf10: getMeanAndCovariance(const hkReal* vertexArray, int numVertices, int striding, hkMatrix3& cov,
 // hkVector4& mu, hkBool perturb) of Havok 5.5.0 (hkpInternal, hkpGeometryUtility.cpp; compiled with /MT /Ox /Ob1
 // /Oi /Ot /GF /GS-), a file-local (static) function.
@@ -2372,7 +2375,7 @@ class hkLocalArray : public hkArray<T>
 		}
 		T* m_localMemory;
 };
-static void FUN_009eaf10( const hkReal* vertexArray, int numVertices, int striding, hkMatrix3& cov, hkVector4& mu, hkBool perturb )
+static void getMeanAndCovariance( const hkReal* vertexArray, int numVertices, int striding, hkMatrix3& cov, hkVector4& mu, hkBool perturb )
 {
 	hkReal Ah = 0.0f;
 	int numTris = numVertices / 3;
@@ -2486,7 +2489,7 @@ void hkpGeometryUtility::calcObb( const hkStridedVertices& stridedVertsIn, hkVec
 	hkVector4 positionCov;
 	hkVector4 halfExtentsCov;
 	hkBool perturb = false;
-	FUN_009eaf10( vertexArray, numVertices, striding, cov, mu, perturb );
+	getMeanAndCovariance( vertexArray, numVertices, striding, cov, mu, perturb );
 	hkpGeometryUtility::getAxesFromCovariance( cov, axesCov[0], axesCov[1], axesCov[2] );
 	makeOBBUsingAxes( vertexArray, numVertices, striding, halfExtentsCov, axesCov, positionCov );
 	hkReal volCovariance = halfExtentsCov(0) * halfExtentsCov(1) * halfExtentsCov(2);
@@ -2526,14 +2529,14 @@ extern const char DAT_00e80c90[];
 extern const char DAT_00e32798[];
 namespace f3m_009f1730 {
 // hkpSimulationIslandViewer::postSimulationCallback (Havok 5.5 visual debugger, FPU hkVector4).
-// Helper classes as in the matched sibling FUN_009f6cd0 (hkObjectArray<hkDisplayAABB>::setSize, hkArray, timer).
+// Helper classes as in the matched sibling hkpMidphaseViewer_postSimulationCallback (hkObjectArray<hkDisplayAABB>::setSize, hkArray, timer).
 namespace f3m_009f1730 {
 namespace S9f1730_ns {
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
 }
 using S9f1730_ns::FUN_00d9b080;
 
-void __cdecl FUN_00901e90(void* array, int numElements, int sizeOfElement);
+void __cdecl hkArrayUtil__reserve(void* array, int numElements, int sizeOfElement);
 
 struct S9f1730_MonStream {
     int unk00;
@@ -2549,7 +2552,7 @@ struct S9f1730_TimerCmd {
 };
 
 struct S9f1730_ThreadMem {
-    void FUN_008f6d90(void* p, int numBytes, int category);
+    void hkThreadMemory_deallocateChunk(void* p, int numBytes, int category);
 };
 
 __forceinline void S9f1730_timer(const char* name)
@@ -2626,7 +2629,7 @@ struct S9f1730_ElemArray {
     ~S9f1730_ElemArray()
     {
         if ((m_capacityAndFlags & 0x80000000) == 0)
-            S9f1730_mem()->FUN_008f6d90(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(S9f1730_Elem), 0x17);
+            S9f1730_mem()->hkThreadMemory_deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(S9f1730_Elem), 0x17);
     }
     int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
     int getSize() const { return m_size; }
@@ -2636,7 +2639,7 @@ struct S9f1730_ElemArray {
     {
         if (getCapacity() < n) {
             int cap2 = 2 * getCapacity();
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(S9f1730_Elem));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(S9f1730_Elem));
         }
     }
     __declspec(noinline) void FUN_00a82280(S9f1730_ElemArray& other)
@@ -2703,7 +2706,7 @@ struct S9f1730_Array {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             int n = m_capacityAndFlags & 0x3fffffff;
             S9f1730_ThreadMem* mem = S9f1730_mem();
-            mem->FUN_008f6d90(m_data, n * sizeof(T), 0x17);
+            mem->hkThreadMemory_deallocateChunk(m_data, n * sizeof(T), 0x17);
         }
     }
     int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
@@ -2714,7 +2717,7 @@ struct S9f1730_Array {
     {
         if (getCapacity() < n) {
             int cap2 = 2 * getCapacity();
-            FUN_00901e90(this, n < cap2 ? cap2 : n, sizeof(T));
+            hkArrayUtil__reserve(this, n < cap2 ? cap2 : n, sizeof(T));
         }
     }
     void setSize(int n)
@@ -2800,7 +2803,7 @@ struct S9f1730_Self {
     bool m_showInactiveIslands;
     S9f1730_ObjectArray m_inactiveIslandDisplayGeometries;
     S9f1730_ObjectArray m_activeIslandDisplayGeometries;
-    void FUN_009f1730(S9f1730_World* world);
+    void hkpSimulationIslandViewer_postSimulationCallback(S9f1730_World* world);
 };
 
 struct S9f1730_Viewer : S9f1730_OuterBase, S9f1730_Self {
@@ -2808,7 +2811,7 @@ struct S9f1730_Viewer : S9f1730_OuterBase, S9f1730_Self {
 
 // pdb: hkpSimulationIslandViewer::postSimulationCallback | hkpSimulationIslandViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void S9f1730_Self::FUN_009f1730(S9f1730_World* world)
+void S9f1730_Self::hkpSimulationIslandViewer_postSimulationCallback(S9f1730_World* world)
 {
     S9f1730_timer(DAT_00e80c90);
 
@@ -2882,7 +2885,7 @@ void S9f1730_Self::FUN_009f1730(S9f1730_World* world)
 }   // namespace f3m_009f1730
 
 // @f3 0x009fac30
-// Proposed name (inferred, low confidence): buildJacobianFromRagdollMotorAtom
+// name: inferred, medium confidence (two separate readings agree): buildJacobianFromRagdollMotorAtom
 namespace f3m_009fac30 {
 // 0x009fac30: buildJacobianFromRagdollMotorAtom(const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in,
 // const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out) of Havok 5.5.0 (hkpConstraintSolver,
@@ -4118,7 +4121,7 @@ static __forceinline void __cdecl hkSkipSolverResults( hkUint8 numSolverResultsT
 	schema->initShiftSolverResultsPointer( numSolverResultsToSkip );
 	out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>( schema + 1 );
 }
-static __forceinline void __cdecl FUN_009fac30( const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
+static __forceinline void __cdecl buildJacobianFromRagdollMotorAtom_2( const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
 {
 	hkUint8* initialized = static_cast<hkUint8*>( hkAddByteOffset( in.m_constraintRuntime.val(), atom.m_initializedOffset ) );
 	hkReal* previousTargetAngles = static_cast<hkReal*>( hkAddByteOffset( in.m_constraintRuntime.val(), atom.m_previousTargetAnglesOffset ) );
@@ -4170,13 +4173,13 @@ static __forceinline void __cdecl FUN_009fac30( const hkpRagdollMotorConstraintA
 		hkSkipSolverResults( 3, out );
 	}
 }
-// A STAND-IN caller, not a function of the game: it only makes the compiler emit the static FUN_009fac30 above (see the head).
+// A STAND-IN caller, not a function of the game: it only makes the compiler emit the static buildJacobianFromRagdollMotorAtom_2 above (see the head).
 void __cdecl standInCallerOfRagdollMotorAtom( const hkpConstraintAtom* atoms, const hkpConstraintQueryIn& tmpIn, hkpConstraintQueryOut& out )
 {
 	hkpConstraintQueryIn in = tmpIn;
 	hkTransform baseA;
 	hkTransform baseB;
-	FUN_009fac30( *static_cast<const hkpRagdollMotorConstraintAtom*>( atoms ), in, baseA, baseB, out );
+	buildJacobianFromRagdollMotorAtom_2( *static_cast<const hkpRagdollMotorConstraintAtom*>( atoms ), in, baseA, baseB, out );
 }
 
 }  // namespace f3m_009fac30
@@ -4354,7 +4357,7 @@ class hkThreadMemory
 {
 	public:
 		        class MustEndWithSemiColon;
-		void FUN_008f6d90(void*, int nbytes, HK_MEMORY_CLASS );
+		void hkThreadMemory_deallocateChunk(void*, int nbytes, HK_MEMORY_CLASS );
 		virtual void* alignedAllocate(int alignment, int nbytes, HK_MEMORY_CLASS cl);
 		virtual void  alignedDeallocate(void* ptr);
 		virtual void setStackArea(void* buf, int nbytes);
@@ -4446,7 +4449,7 @@ class hkReferencedObject : public hkBaseObject
 namespace hkArrayUtil
 {
 	void __cdecl _reserve(void*, int numElem, int sizeElem);
-	void __cdecl FUN_00901f10(void* array, int sizeElem);
+	void __cdecl hkArrayUtil__reserveMore(void* array, int sizeElem);
 	void __cdecl _reduce(void* array, int sizeElem, char* inplaceMem, int requestedCapacity);
 }
 
@@ -4456,7 +4459,7 @@ template <typename T>
 class hkArray
 {
 		friend void __cdecl hkArrayUtil::_reserve(void*, int numElem, int sizeElem);
-		friend void __cdecl hkArrayUtil::FUN_00901f10(void* array, int sizeElem);
+		friend void __cdecl hkArrayUtil::hkArrayUtil__reserveMore(void* array, int sizeElem);
 		friend void __cdecl hkArrayUtil::_reduce(void* array, int sizeElem, char* inplaceMem, int requestedCapacity);
 		friend class hkObjectArray< hkArray<T> >;
 		friend class hkArraySpu;
@@ -4531,7 +4534,7 @@ __forceinline void hkArray<T>::releaseMemory()
 {
 	if( (m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
 	{
-		hkThreadMemory::getInstance().FUN_008f6d90( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
+		hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
 	}
 }
 
@@ -4554,7 +4557,7 @@ __forceinline void hkArray<T>::pushBack(const T& t)
 {
 	if(m_size == getCapacity())
 	{
-		hkArrayUtil::FUN_00901f10( this, sizeof(T) );
+		hkArrayUtil::hkArrayUtil__reserveMore( this, sizeof(T) );
 	}
 	m_data[m_size++] = t;
 }
@@ -5550,18 +5553,18 @@ class hkpVelocityAccumulatorOffset
 
 extern "C"
 {
-	void __cdecl FUN_009fcb10( const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out, hkpSolverResults* sr, int solverResultStriding );
-	hkp1Lin2AngJacobian* __cdecl FUN_00a523e0( hkpJacobianSchema* schema );
-	void __cdecl FUN_00a4e400( const hkpConstraintQueryIn& in );
-	void __cdecl FUN_00a4fe70( const hkVector4& posA, const hkVector4& posB, hkReal maxAllowedError, const hkpConstraintQueryIn& in, hkp1Lin2AngJacobian* jac );
-	void __cdecl FUN_00a51540( int numConstraints, hkReal tau, hkReal damping, hkReal cfm, hkpVelocityAccumulatorOffset* accumulators, const hkpVelocityAccumulator* baseAccum, hkp1Lin2AngJacobian* jacobians, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out );
+	void __cdecl hkBeginConstraints_2( const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out, hkpSolverResults* sr, int solverResultStriding );
+	hkp1Lin2AngJacobian* __cdecl hkJacobianBallSocketChainSchema_getJacobians( hkpJacobianSchema* schema );
+	void __cdecl hkLoadVelocityAccumulators( const hkpConstraintQueryIn& in );
+	void __cdecl hkStabilizedBallSocketConstraintBuildJacobian_noSchema( const hkVector4& posA, const hkVector4& posB, hkReal maxAllowedError, const hkpConstraintQueryIn& in, hkp1Lin2AngJacobian* jac );
+	void __cdecl hkBallSocketChainBuildJacobian( int numConstraints, hkReal tau, hkReal damping, hkReal cfm, hkpVelocityAccumulatorOffset* accumulators, const hkpVelocityAccumulator* baseAccum, hkp1Lin2AngJacobian* jacobians, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out );
 }
 
 // pdb: hkpBallSocketChainData::buildJacobian | hkpBallSocketChainData.obj | fnv360_0721_retail, objrun + bridge(caller_sim|vtable) + skyrim(caller_sim), high
 void hkpBallSocketChainData::hkpBallSocketChainData_buildJacobian( const hkpConstraintQueryIn &inChain, hkpConstraintQueryOut &out )
 {
 	hkpSolverResults* solverResults = static_cast<hkpSolverResults*>( inChain.m_constraintRuntime.val() );
-	FUN_009fcb10( inChain, out, solverResults, sizeof(hkpSolverResults) );
+	hkBeginConstraints_2( inChain, out, solverResults, sizeof(hkpSolverResults) );
 	hkpConstraintQueryIn newIn = inChain;
 	newIn.m_constraintInstance = 0;
 	newIn.m_constraintRuntime = 0;
@@ -5583,7 +5586,7 @@ void hkpBallSocketChainData::hkpBallSocketChainData_buildJacobian( const hkpCons
 		newIn.m_transformB = &cB->getTransform();
 		newIn.m_rhsFactor = newIn.m_substepInvDeltaTime;
 		newIn.m_virtMassFactor = 1.0f;
-		hkp1Lin2AngJacobian* jacobiansBase = FUN_00a523e0( out.m_jacobianSchemas );
+		hkp1Lin2AngJacobian* jacobiansBase = hkJacobianBallSocketChainSchema_getJacobians( out.m_jacobianSchemas );
 		hkp1Lin2AngJacobian* jacobians = jacobiansBase;
 		for (int i = 0; i < numConstraints; i++)
 		{
@@ -5596,11 +5599,11 @@ void hkpBallSocketChainData::hkpBallSocketChainData_buildJacobian( const hkpCons
 			newIn.m_transformB = &cB->getTransform();
 			hkVector4 posA; posA._setTransformedPos( *newIn.m_transformA, m_infos[i].m_pivotInA );
 			hkVector4 posB; posB._setTransformedPos( *newIn.m_transformB, m_infos[i].m_pivotInB );
-			FUN_00a4e400( newIn );
-			FUN_00a4fe70( posA, posB, m_maxErrorDistance, newIn, jacobians );
+			hkLoadVelocityAccumulators( newIn );
+			hkStabilizedBallSocketConstraintBuildJacobian_noSchema( posA, posB, m_maxErrorDistance, newIn, jacobians );
 			jacobians = hkAddByteOffset( jacobians, 0x90 );
 		}
-		FUN_00a51540( numConstraints, m_tau, m_damping, m_cfm, accumulators.begin(), baseAccum, jacobians, inChain, out );
+		hkBallSocketChainBuildJacobian( numConstraints, m_tau, m_damping, m_cfm, accumulators.begin(), baseAccum, jacobians, inChain, out );
 	}
 }
 }

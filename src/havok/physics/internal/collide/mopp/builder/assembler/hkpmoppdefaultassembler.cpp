@@ -682,13 +682,14 @@ struct FUN_00e06880_cls
     char* m_buf;
 
     void __thiscall Flush();
-    void __thiscall FUN_00e06880(char a, int v);
+    void __thiscall hkpMoppCodeGenerator_addCommand24(char a, int v);
 };
 
 // Writes the low three bytes of v and then a into the buffer from the end, flushing whenever the buffer fills.
 // @fnv 0x00e06880
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpMoppCodeGenerator::addCommand24 | hkpMoppDefaultAssembler.obj | tesv_win, hash, low
-void __thiscall FUN_00e06880_cls::FUN_00e06880(char acTrailingByte, int aiValue)
+void __thiscall FUN_00e06880_cls::hkpMoppCodeGenerator_addCommand24(char acTrailingByte, int aiValue)
 {
     m_buf[m_cap - m_uiItemCount - 1] = (char)aiValue;
     m_uiItemCount++;
@@ -1002,7 +1003,7 @@ struct S_00e06e00_Buf
     int unk10;
     void hkpMoppCodeGenerator_addCommand8(int tag, unsigned int v);
     void hkpMoppCodeGenerator_addCommand16(int tag, unsigned int v);
-    void FUN_00e06880(int tag, unsigned int v);
+    void hkpMoppCodeGenerator_addCommand24(int tag, unsigned int v);
     void FUN_00e069a0(int tag, unsigned int v);
 };
 
@@ -1101,7 +1102,7 @@ int S_00e06e00_Cls::hkpMoppDefaultAssembler_addTerminals(S_00e06e00_A0* a, S_00e
     }
     else if (v < (unsigned int)&DAT_01000000)
     {
-        buf->FUN_00e06880(0x52, v);
+        buf->hkpMoppCodeGenerator_addCommand24(0x52, v);
     }
     else
     {
@@ -1765,7 +1766,7 @@ struct AudioHolder
     AudioAllocator* m_pAllocator;
 };
 
-int __cdecl FUN_00cbfe20(float v);
+int __cdecl hkMath_hkFloorToInt(float v);
 
 struct FUN_00e094a0_floatpair
 {
@@ -1807,10 +1808,10 @@ void FUN_00e094a0_cls::BuildScaledRanges(FUN_00e094a0_floatset* pFloatSet, float
     {
         volatile float s = pValues[3];
         float v = (pFloatSet->pairs[i].lo - pValues[i]) * s;
-        this->m_0c[i].lo = FUN_00cbfe20(v);
+        this->m_0c[i].lo = hkMath_hkFloorToInt(v);
         volatile float fScale2 = pValues[3];
         float w = (pFloatSet->pairs[i].hi - pValues[i]) * fScale2;
-        this->m_0c[i].hi = FUN_00cbfe20(w) + 1;
+        this->m_0c[i].hi = hkMath_hkFloorToInt(w) + 1;
         int iSpan = this->m_0c[i].hi - this->m_0c[i].lo;
         if (best <= iSpan)
             best = iSpan;
@@ -1987,7 +1988,7 @@ void FUN_00e06ed0_Class::WriteOffsetDelta(int iTargetValue)
         else if (iOffset < 0xffff)
             m_pStreamWriter->hkpMoppCodeGenerator_addCommand16(6, iOffset);
         else if (iOffset < 0xffffff)
-            m_pStreamWriter->FUN_00e06880(7, iOffset);
+            m_pStreamWriter->hkpMoppCodeGenerator_addCommand24(7, iOffset);
         else
             m_pStreamWriter->FUN_00e069a0(8, iOffset);
     }
@@ -2269,10 +2270,10 @@ struct MyTree
 struct __declspec(align(8)) NativeKdCtx : KdCtx {
     explicit NativeKdCtx(const KdCtx& source):KdCtx(source) {}
     void FUN_00a85e30(KdNode*);
-    void FUN_00a88a60(KdNode*,void*);
+    void hkpMoppAssemblerNodeInfo_updateExtents(KdNode*,void*);
     void FUN_00a88b00();
 };
-extern int __cdecl FUN_00954d20(float);
+extern int __cdecl hkMath_hkFloatToInt_2(float);
 
 struct NativeTree1921
 {
@@ -2329,7 +2330,7 @@ int __thiscall MyTree::Recurse(KdNode* apNode, KdCtx* a, KdCtx* c)
             {
                 d = tree->f3c;
                 int cp;
-                cp = FUN_00954d20(d * q);
+                cp = hkMath_hkFloatToInt_2(d * q);
                 int pObj = 1 << lo;
                 if ((cp << 7) >= pObj)
                 {
@@ -2341,7 +2342,7 @@ int __thiscall MyTree::Recurse(KdNode* apNode, KdCtx* a, KdCtx* c)
                 }
             }
         }
-        unsigned int cp = (unsigned int)FUN_00954d20(tree->f3c * double(0.9f) * prev);
+        unsigned int cp = (unsigned int)hkMath_hkFloatToInt_2(tree->f3c * double(0.9f) * prev);
         int k = 0;
         while (cp)
         {
@@ -2370,7 +2371,7 @@ int __thiscall MyTree::Recurse(KdNode* apNode, KdCtx* a, KdCtx* c)
         {
             NativeKdCtx stCtx(*c);
             stCtx.FUN_00a85e30(k);
-            stCtx.FUN_00a88a60(k, &tree->unk30);
+            stCtx.hkpMoppAssemblerNodeInfo_updateExtents(k, &tree->unk30);
             stCtx.level = c->level + 1;
             stCtx.flag = 0;
             stCtx.FUN_00a88b00();
@@ -2678,7 +2679,7 @@ static void FUN_00e08320(BvArray<BvFixup>* destination, BvArray<BvFixup>* source
         out->offset = source->m_data[i].offset + adjustment;
     }
 }
-static int FUN_00e08380(BvTree* tree, FUN_00e065f0* source, BvArray<int>* refs, FUN_00e065f0* destination)
+static int copyCodeAndEmbedTerminals(BvTree* tree, FUN_00e065f0* source, BvArray<int>* refs, FUN_00e065f0* destination)
 {
     int padding = (-source->m_offset) & 3;
     if (!tree->m_converter)
@@ -2752,7 +2753,7 @@ void BvBuilder::FUN_00e08a60(BvNode* node, FUN_00e095d0_cls* parent, FUN_00e095d
                 FUN_00e06c40(offset + ((-offset) & 3), subRefs.m_iElementCount);
             }
             entry.m_pStreamWriter = new FUN_00e065f0(entry.m_iOwnerObjectOffset);
-            FUN_00e08380(m_iValueAt40, m_pStreamWriter, &subRefs, entry.m_pStreamWriter);
+            copyCodeAndEmbedTerminals(m_iValueAt40, m_pStreamWriter, &subRefs, entry.m_pStreamWriter);
             m_pStreamWriter->m_buffer.clear();
             subRefs.ClearAndRelease(GetHeap());
             writer.Destroy();
@@ -3050,6 +3051,7 @@ struct CodeCopySource : FUN_00e065f0
 
 // Writes converter-produced reference data and then source's data into destination, adjusts fixups, and returns how far destination's offset grew.
 // @f3 0x00a882d0
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void* __cdecl FUN_009234e0(void*, const void*, int);
@@ -3087,7 +3089,7 @@ struct BvScratch
     }
 };
 // pdb: copyCodeAndEmbedTerminals | hkpMoppDefaultAssembler.obj | fnv360_0822_retail, callee_sim, low, conflict (skyrim: hkReferencedObject::addReference)
-static int FUN_00e08380(BvTree* tree, CodeCopySource* source, BvArray<int>* refs,
+static int copyCodeAndEmbedTerminals(BvTree* tree, CodeCopySource* source, BvArray<int>* refs,
                                              FUN_00e065f0* destination)
 {
     int padding = (-source->m_offset) & 3;
@@ -3110,13 +3112,13 @@ static int FUN_00e08380(BvTree* tree, CodeCopySource* source, BvArray<int>* refs
 }
 int copy_code_caller_a882d0(BvTree* tree, CodeCopySource* source, BvArray<int>* refs, FUN_00e065f0* destination)
 {
-    return FUN_00e08380(tree, source, refs, destination);
+    return copyCodeAndEmbedTerminals(tree, source, refs, destination);
 }
 
 
 int copy_code_caller(BvTree* tree, CodeCopySource* source, BvArray<int>* refs, FUN_00e065f0* destination)
 {
-    return FUN_00e08380(tree, source, refs, destination);
+    return copyCodeAndEmbedTerminals(tree, source, refs, destination);
 }
 
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -3246,7 +3248,7 @@ struct __declspec(align(8)) MyRegion : public MyBounds
     void FUN_00e095d0(MyBounds* src, S_00e07da0_Node* node, void* p) throw();
 };
 
-extern "C" void __cdecl FUN_00e08380(AssemblerHelper*, ObjectWriter*, void*) throw();
+extern "C" void __cdecl copyCodeAndEmbedTerminals(AssemblerHelper*, ObjectWriter*, void*) throw();
 
 struct Tree : public FUN_00e09640_class
 {
@@ -3309,7 +3311,7 @@ typedef void(__thiscall* Vf18Fn)(Tree*, S_00e07da0_Node*, void*) throw();
 // records, and the inline bodies follow the unoptimized library build statement by statement.
 // Callees are named by game address (the SDK name is in the comment beside each).
 // The unit is compiled with /EHsc, the library was not, so the callees declared here carry throw(). The match
-// needs it on seven of them: the code generator's constructor and destructor, FUN_00a87db0, FUN_00a87cd0,
+// needs it on seven of them: the code generator's constructor and destructor, hkpMoppDefaultAssembler_calcChunkPoints, hkpMoppDefaultAssembler_calcTerminalIdsForChunks,
 // hkpMoppDefaultAssembler_assembleSubNodeIntoChunks, FUN_00a863b0 and the static FUN_00a882d0 (each is called while a local with a destructor lives).
 
 typedef float  hkReal;
@@ -3455,7 +3457,7 @@ class hkMemory;
 class hkThreadMemory
 {
 	public:
-		void FUN_008f6d90(void*, int nbytes, HK_MEMORY_CLASS ) throw();	// deallocateChunk
+		void hkThreadMemory_deallocateChunk(void*, int nbytes, HK_MEMORY_CLASS ) throw();	// deallocateChunk
 		__forceinline void* allocateStack(int nbytes);
 		__forceinline void deallocateStack(void* p);
 		virtual void* alignedAllocate(int alignment, int nbytes, HK_MEMORY_CLASS cl);
@@ -3585,7 +3587,7 @@ __forceinline void hkReferencedObject::addReference() const
 
 namespace hkArrayUtil
 {
-	void __cdecl FUN_00901f10(void* array, int sizeElem) throw();	// _reserveMore
+	void __cdecl hkArrayUtil__reserveMore(void* array, int sizeElem) throw();	// _reserveMore
 }
 template <typename T>
 class hkArray
@@ -3648,7 +3650,7 @@ __forceinline void hkArray<T>::releaseMemory()
 {
 	if( (m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
 	{
-		hkThreadMemory::getInstance().FUN_008f6d90( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
+		hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
 	}
 }
 template <typename T>
@@ -3661,7 +3663,7 @@ __forceinline T& hkArray<T>::expandOne( )
 {
 	if(m_size == getCapacity())
 	{
-		hkArrayUtil::FUN_00901f10( this, sizeof(T) );
+		hkArrayUtil::hkArrayUtil__reserveMore( this, sizeof(T) );
 	}
 	return m_data[m_size++];
 }
@@ -3872,7 +3874,7 @@ class hkpMoppAssemblerNodeInfo
 	protected:
 		hkpMoppAssemblerNodeInfo() {}
 		void FUN_00a85e30(const hkpMoppTreeNode* node) throw();	// updateOffsetAndSpread
-		void FUN_00a88a60(const hkpMoppTreeNode* node, const hkpMoppCode::CodeInfo& codeInfo) throw();	// updateExtents
+		void hkpMoppAssemblerNodeInfo_updateExtents(const hkpMoppTreeNode* node, const hkpMoppCode::CodeInfo& codeInfo) throw();	// updateExtents
 
 	public:
 		int m_level;
@@ -3892,7 +3894,7 @@ inline hkpMoppAssemblerNodeInfo::hkpMoppAssemblerNodeInfo(const hkpMoppAssembler
 {
 	*this = parentInfo;
 	FUN_00a85e30(node);
-	FUN_00a88a60(node, codeInfo);
+	hkpMoppAssemblerNodeInfo_updateExtents(node, codeInfo);
 
 	m_level = parentInfo.m_level + 1;
 	m_ignoreBandControlCode = false;
@@ -3901,7 +3903,7 @@ inline hkpMoppAssemblerNodeInfo::hkpMoppAssemblerNodeInfo(const hkpMoppAssembler
 
 inline hkpMoppAssemblerNodeInfo::hkpMoppAssemblerNodeInfo(const hkpMoppTreeNode* node, const hkpMoppCode::CodeInfo& codeInfo)
 {
-	FUN_00a88a60(node, codeInfo);
+	hkpMoppAssemblerNodeInfo_updateExtents(node, codeInfo);
 	m_currentBitsResolution = 16;
 	m_accumOffset[0] = m_accumOffset[1] = m_accumOffset[2] = 0;
 	m_level = -1;
@@ -3964,8 +3966,8 @@ class hkpMoppDefaultAssembler : public hkpMoppAssembler
 		virtual int getNumSplittingPlaneDirections() const;
 		virtual const hkpMoppSplittingPlaneDirection* getSplittingPlaneDirections() const;
 
-		int FUN_00a87db0(hkpMoppTreeNode* node, const hkpMoppAssemblerNodeInfo& parentInfo, hkpMoppAssemblerNodeInfo& currentInfo, hkArray<unsigned int>& chunkPrims) throw();	// calcChunkPoints
-		int FUN_00a87cd0(hkpMoppTreeNode* node, int chunkId, int idx) throw();	// calcTerminalIdsForChunks
+		int hkpMoppDefaultAssembler_calcChunkPoints(hkpMoppTreeNode* node, const hkpMoppAssemblerNodeInfo& parentInfo, hkpMoppAssemblerNodeInfo& currentInfo, hkArray<unsigned int>& chunkPrims) throw();	// calcChunkPoints
+		int hkpMoppDefaultAssembler_calcTerminalIdsForChunks(hkpMoppTreeNode* node, int chunkId, int idx) throw();	// calcTerminalIdsForChunks
 		void hkpMoppDefaultAssembler_assembleSubNodeIntoChunks(hkpMoppTreeNode* node, const hkpMoppAssemblerNodeInfo& parentInfo, hkpMoppAssemblerNodeInfo& currentInfo, int chunkId, hkArray<unsigned int>& terminals) throw();	// assembleSubNodeIntoChunks
 
 	protected:
@@ -4092,8 +4094,8 @@ void Tree::hkpMoppDefaultAssembler_assemble(S_00e07da0_Node* node, int arg2, int
 			hkpMoppCodeGenerator dummyCode( 0x100000 );
 			self->m_code = &dummyCode;
 
-			self->FUN_00a87db0( rootNode, parentInfo, dummyInfo, dummyPrims );
-			self->FUN_00a87cd0( rootNode, rootNode->m_assemblerData.m_chunkId, 0 );
+			self->hkpMoppDefaultAssembler_calcChunkPoints( rootNode, parentInfo, dummyInfo, dummyPrims );
+			self->hkpMoppDefaultAssembler_calcTerminalIdsForChunks( rootNode, rootNode->m_assemblerData.m_chunkId, 0 );
 		}
 
 		{

@@ -68,12 +68,12 @@ struct C00aa1d50
 {
     char pad00[0x4];
     int m4;
-    int FUN_00aa1d50();
+    int BaseProcess_GetCurrentPackage();
 };
 
 // @fnv 0x00aa1d50
 // pdb: BaseProcess::GetCurrentPackage | BaseProcess.obj | fnv360_0822_retail, vtable, medium
-int C00aa1d50::FUN_00aa1d50()
+int C00aa1d50::BaseProcess_GetCurrentPackage()
 {
     return m4;
 }

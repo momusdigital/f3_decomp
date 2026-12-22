@@ -221,7 +221,7 @@ struct FnvCpu_FUN_00d46cc0_CpuAllocatorHolder
 FnvCpu_FUN_00d46cc0_CpuAllocatorHolder* __cdecl FUN_00c85750();
 }  // namespace fnv_00d46cc0
 
-void __cdecl FUN_00cb1260(void* dst, const void* src, int nbytes);
+void __cdecl hkString_memCpy(void* dst, const void* src, int nbytes);
 
 class hkBoolD467
 {
@@ -254,8 +254,8 @@ struct hkMemoryRouterD468
 };
 
 extern "C" hkMemoryRouterD468& __cdecl FUN_00c85750() throw();
-void __cdecl FUN_00c908c0(hkMemoryAllocatorD468& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
-void __cdecl FUN_00cb1260(void* pvDst, const void* pvSrc, int iNumBytes) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD468& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl hkString_memCpy(void* pvDst, const void* pvSrc, int iNumBytes) throw();
 
 template <class T> class hkArrayD468
 {
@@ -275,7 +275,7 @@ template <class T> class hkArrayD468
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
     __forceinline void reserve(int n)
@@ -306,7 +306,7 @@ struct hkMemoryRouterD46B
 namespace fnvc_adapt {
 extern "C" hkMemoryRouterD46B& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(hkMemoryAllocatorD46B& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD46B& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 extern "C" void* __cdecl fnv_zlib_memset(void* pvDst, int iValue, unsigned int uiSize) throw();
 
 class hkArrayD46B
@@ -331,7 +331,7 @@ class hkArrayD46B
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(char));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(char));
         }
     }
     __forceinline void SetSizeAndGrow(int n, const char& fill)
@@ -366,7 +366,7 @@ class hkArrayStreamWriterD46B
 
 // Seeks m_offset to iRelOffset relative to eWhence, growing m_aiIndexedValues if needed, and returns 1 on negative offset.
 // @f3 0x00943d00
-void __cdecl FUN_00901e90(hkArrayD46B* array, int capacity, int elementSize);
+void __cdecl hkArrayUtil__reserve(hkArrayD46B* array, int capacity, int elementSize);
 
 __forceinline void GrowSeekArray(hkArrayD46B* array, int newSize, const char& fill)
 {
@@ -378,7 +378,7 @@ __forceinline void GrowSeekArray(hkArrayD46B* array, int newSize, const char& fi
         {
             int doubled = 2 * capacity;
             int newCapacity = newSize < doubled ? doubled : newSize;
-            FUN_00901e90(array, newCapacity, sizeof(char));
+            hkArrayUtil__reserve(array, newCapacity, sizeof(char));
         }
         for (int i = oldCount; i < newSize; ++i)
             array->m_data[i] = fill;
@@ -437,10 +437,10 @@ struct Router_d467
     }
 };
 
-void __cdecl FUN_00cb1260(void* dst, const void* src, int count);
+void __cdecl hkString_memCpy(void* dst, const void* src, int count);
 
-void __cdecl FUN_00c908c0(hkMemoryAllocatorD469* heap, void* array, int numElements, int sizeOfElement);
-void __cdecl FUN_00cb1260(void* dst, const void* src, int nbytes);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD469* heap, void* array, int numElements, int sizeOfElement);
+void __cdecl hkString_memCpy(void* dst, const void* src, int nbytes);
 
 template <class T> struct hkArray_d469
 {
@@ -466,7 +466,7 @@ template <class T> struct hkArray_d469
         if (cap < n)
         {
             int cap2 = 2 * cap;
-            FUN_00c908c0(&heap, this, n < cap2 ? cap2 : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&heap, this, n < cap2 ? cap2 : n, sizeof(T));
         }
     }
 };
@@ -477,15 +477,15 @@ struct hkArrayStreamWriter_d469
     int m_memSizeAndRefCount;
     hkArray_d469<char>* m_aiIndexedValues;
     int m_offset;
-    int FUN_00d46920(const void* mem, int size);
+    int hkArrayStreamWriter_write(const void* mem, int size);
 };
 
 // Copies size bytes from mem into the indexed values array at m_offset, growing the array if needed, then advances m_offset and returns size.
 // @f3 0x00943c70
-// Proposed name (inferred, medium confidence): hkArrayStreamWriter::write
+// name: inferred, medium confidence: hkArrayStreamWriter::write
 struct Array451;
 namespace Helpers451 {
-void __cdecl FUN_00901e90(Array451* array, int capacity, int stride);
+void __cdecl hkArrayUtil__reserve(Array451* array, int capacity, int stride);
 void __cdecl FUN_009234e0(void* destination, const void* source, int bytes);
 }
 struct Array451 {
@@ -498,7 +498,7 @@ struct Array451 {
         if (capacity < requested) {
             int doubled = capacity * 2;
             int target = requested < doubled ? doubled : requested;
-            Helpers451::FUN_00901e90(this,target,1);
+            Helpers451::hkArrayUtil__reserve(this,target,1);
         }
     }
 };
@@ -507,7 +507,7 @@ struct Layout451 {
     Array451* array;
     int offset;
 };
-int hkArrayStreamWriter_d469::FUN_00d46920(const void* memory, int size) {
+int hkArrayStreamWriter_d469::hkArrayStreamWriter_write(const void* memory, int size) {
     Layout451* self = reinterpret_cast<Layout451*>(this);
     int space = self->array->count - self->offset;
     if (size > space) {
@@ -553,7 +553,7 @@ struct V46a50Elem
 struct V46a50Owner
 {
     void doElem(V46a50Elem* e, int n);
-    void FUN_00d46a50(struct V46a50List* l);
+    void InitHkClass_hkbRigidBodyRagdollControlsModifier_13(struct V46a50List* l);
 };
 struct V46a50List
 {

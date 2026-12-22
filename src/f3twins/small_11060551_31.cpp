@@ -7,23 +7,23 @@ void* __cdecl FUN_0089eb90(unsigned int);
 struct B_008647d0 { B_008647d0() throw(); virtual void w(); int p[2]; };
 struct C_008647d0 : B_008647d0 { C_008647d0() { f10 = 0; f0c = 0; } virtual void w(); int f0c; int f10; static void* operator new(unsigned int s) { return FUN_0089eb90(s); } };
 // pdb: NiFloatsExtraData::CreateObject | NiFloatsExtraData.obj | fnv360_0822_retail, objrun, medium
-C_008647d0* FUN_008647d0()
+C_008647d0* NiFloatsExtraData_CreateObject()
 {
     return new C_008647d0;
 }
 
 // ---- family f210
 
-void __fastcall FUN_0086b510(void*);
+void __fastcall NiBackToFrontAccumulator_Destructor(void*);
 void FUN_0089ec10(void*, int);
 extern char DAT_00e26cac;
 
-struct C_00865dd0 { void* FUN_00865dd0(unsigned char); };
+struct C_00865dd0 { void* NiAlphaAccumulator_VectorDeletingDestructor(unsigned char); };
 // pdb: NiAlphaAccumulator::`vector deleting destructor' | NiAlphaAccumulator.obj | tesv_win, vtable_prefix, medium
-void* C_00865dd0::FUN_00865dd0(unsigned char f)
+void* C_00865dd0::NiAlphaAccumulator_VectorDeletingDestructor(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e26cac;
-    FUN_0086b510(this);
+    NiBackToFrontAccumulator_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 52);
     return this;
 }
@@ -31,23 +31,23 @@ void* C_00865dd0::FUN_00865dd0(unsigned char f)
 // ---- family f214
 
 struct S_00873cd0 { char pad[0x24]; int f24[3]; float f30; };
-void __cdecl FUN_00870a80(int, S_00873cd0*, int*, float);
+void __cdecl NiD3DUtility_GetD3DFromNi(int, S_00873cd0*, int*, float);
 
 // pdb: NiD3DUtility::GetD3DFromNi | BSShaderUtil.obj | tesv_win, caller_sim, low
 void FUN_00873cd0(int a, S_00873cd0* b)
 {
-    FUN_00870a80(a, b, b->f24, b->f30);
+    NiD3DUtility_GetD3DFromNi(a, b, b->f24, b->f30);
 }
 
 // ---- family f219
 
 
 
-struct S_008865a0 { int p[25]; int rc; void FUN_00888c10(); };
+struct S_008865a0 { int p[25]; int rc; void NiD3DPass_ReturnPassToPool(); };
 void __fastcall FUN_008865a0(S_008865a0** pp)
 {
     S_008865a0* p = *pp;
-    if (p && --p->rc == 0) p->FUN_00888c10();
+    if (p && --p->rc == 0) p->NiD3DPass_ReturnPassToPool();
 }
 
 // ---- family f220
@@ -74,19 +74,19 @@ char S_00886780::FUN_00886780(void)
 
 // ---- family f222
 
-struct P_0086ba60 { void FUN_0086ba60(void*); };
+struct P_0086ba60 { void MemoryManager_Deallocate(void*); };
 extern P_0086ba60 DAT_01090a78;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern char* DAT_00e207a8;
 extern char DAT_00e2a194;
 
-struct C_008867b0 { void* vt; char* f4; void* FUN_008867b0(unsigned char f); };
+struct C_008867b0 { void* vt; char* f4; void* NiFragmentShaderInstanceDescriptor_ScalarDeletingDestructor(unsigned char f); };
 // pdb: NiFragmentShaderInstanceDescriptor::`scalar deleting destructor' | NiXenonFragmentShader.obj | fnv360_0822_retail, objrun, medium
-void* C_008867b0::FUN_008867b0(unsigned char f)
+void* C_008867b0::NiFragmentShaderInstanceDescriptor_ScalarDeletingDestructor(unsigned char f)
 {
     if (f4 != DAT_00e207a8) InterlockedDecrement((volatile long*)(f4 - 8));
     vt = &DAT_00e2a194;
-    if (f & 1) DAT_01090a78.FUN_0086ba60(this);
+    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
@@ -96,7 +96,7 @@ void __cdecl FUN_008983b0(void*);
 extern char DAT_00e2b69c;
 struct T_0086ea50 { void __thiscall FUN_0086ea50(void*); };
 
-struct S_0089e000 { char pad[0x24]; T_0086ea50* o; int pad2[3]; int f34; void __thiscall FUN_0089ddf0(void); void __thiscall FUN_0089e000(void); };
+struct S_0089e000 { char pad[0x24]; T_0086ea50* o; int pad2[3]; int f34; void __thiscall NiD3DShaderProgram_Destructor(void); void __thiscall FUN_0089e000(void); };
 // pdb: NiD3DPixelShader::~NiD3DPixelShader | NiD3DPixelShader.obj | fnv360_0721_beta, objopen_prop, low, conflict (bridge: NiD3DVertexShader::~NiD3DVertexShader)
 void S_0089e000::FUN_0089e000(void)
 {
@@ -104,7 +104,7 @@ void S_0089e000::FUN_0089e000(void)
     FUN_008983b0(this);
     if (f34)
         o->FUN_0086ea50(this);
-    this->FUN_0089ddf0();
+    this->NiD3DShaderProgram_Destructor();
 }
 
 // ---- family f234
@@ -112,9 +112,9 @@ void S_0089e000::FUN_0089e000(void)
 extern char DAT_00e2bdb8;
 void __cdecl FUN_0089e890(void*);
 
-struct C_0089e390 { char pad[0x2c]; void* vt; void* f30; void FUN_0089e390(); };
+struct C_0089e390 { char pad[0x2c]; void* vt; void* f30; void NiVBBlock_Destructor(); };
 // pdb: NiVBBlock::~NiVBBlock | NiVBBlock.obj | fnv360_0822_retail, objrun_sim, medium
-void C_0089e390::FUN_0089e390()
+void C_0089e390::NiVBBlock_Destructor()
 {
     vt = &DAT_00e2bdb8;
     FUN_0089e890(f30);
@@ -130,15 +130,15 @@ C_0089f4c0::C_0089f4c0() { b = 0; c = 0; a = 0; }
 
 // ---- family f238
 
-void __cdecl FUN_008a3a60(int, char*);
+void __cdecl NiBoolKey_SaveBinary(int, char*);
 
 // pdb: NiStepBoolKey::SaveToStream | NiStepBoolKey.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: stream, pkKeys, uiNumKeys
-void FUN_008a6f30(int a, char* p, unsigned int n)
+void NiStepBoolKey_SaveToStream(int a, char* p, unsigned int n)
 {
     unsigned int i = n;
     while (i > 0) {
-        FUN_008a3a60(a, p);
+        NiBoolKey_SaveBinary(a, p);
         p += 8;
         i--;
     }
@@ -146,7 +146,7 @@ void FUN_008a6f30(int a, char* p, unsigned int n)
 
 // ---- family f240
 
-void __fastcall FUN_008b08c0(void*) throw();
+void __fastcall NiBlendInterpolator_Constructor(void*) throw();
 extern char DAT_00e2df84;
 
 struct D_008bac30
@@ -158,11 +158,11 @@ struct D_008bac30
 };
 D_008bac30::D_008bac30() throw()
 {
-    FUN_008b08c0(this);
+    NiBlendInterpolator_Constructor(this);
     vp = (void*)&DAT_00e2df84;
 }
-// Proposed name (inferred, medium confidence): NiBlendTransformInterpolator::CreateObject
-void* FUN_008bac30()
+// name: inferred, medium confidence: NiBlendTransformInterpolator::CreateObject
+void* NiBlendTransformInterpolator_CreateObject()
 {
     return new D_008bac30;
 }
@@ -170,14 +170,14 @@ void* FUN_008bac30()
 // ---- family f241
 
 void* __cdecl FUN_0089eb90(unsigned int);
-struct S_008bf0d0 { void* __thiscall FUN_008bf0d0(void); };
+struct S_008bf0d0 { void* __thiscall NiUVData_Constructor(void); };
 
 // Proposed name (inferred, low confidence): NiUVData::CreateObject
 void* FUN_008bf130()
 {
     S_008bf0d0* p = (S_008bf0d0*)FUN_0089eb90(0x4c);
     if (p)
-        return p->FUN_008bf0d0();
+        return p->NiUVData_Constructor();
     return 0;
 }
 
@@ -189,18 +189,18 @@ extern char DAT_00e30c8c;
 void __cdecl FUN_0089e890(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
-struct C_008cf000 { void* vt; char p1[0x38]; void* f3c; void* f40; char p2[8]; void* f4c; void* f50; char p3[8]; void* f5c; void FUN_008cee00(); void FUN_00837e80(); void* FUN_008cf000(unsigned char f); };
+struct C_008cf000 { void* vt; char p1[0x38]; void* f3c; void* f40; char p2[8]; void* f4c; void* f50; char p3[8]; void* f5c; void NiBoneLODController_CleanUp(); void NiTimeController_Destructor(); void* FUN_008cf000(unsigned char f); };
 // pdb: NiBoneLODController::~NiBoneLODController | NiBoneLODController.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: NiBoneLODController::`scalar deleting destructor')
 void* C_008cf000::FUN_008cf000(unsigned char f)
 {
     vt = &DAT_00e30cac;
-    FUN_008cee00();
+    NiBoneLODController_CleanUp();
     FUN_0089e890(f5c);
     f4c = &DAT_00e30c94;
     FUN_0089e890(f50);
     f3c = &DAT_00e30c8c;
     FUN_0089e890(f40);
-    FUN_00837e80();
+    NiTimeController_Destructor();
     if (f & 1) FUN_0089ec10(this, 0x68);
     return this;
 }
@@ -221,7 +221,7 @@ extern int DAT_00f79458;
 
 // pdb: bhkWorldCinfo::SetSimulationType | bhkWorld.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: aiType
-void FUN_008d30f0(int n)
+void bhkWorldCinfo_SetSimulationType(int n)
 {
     switch (n) {
     case 0:
@@ -241,14 +241,14 @@ void FUN_008d30f0(int n)
 
 // ---- family f253
 
-int __cdecl FUN_008f1bf0(void*);
+int __cdecl bhkUtilFunctions_GetNiAVObject(void*);
 
 struct S_008d4070 { char pad[0x80]; void* v; int __thiscall FUN_008d4070(void); };
 // pdb: bhkPickData::GetNiAVObject | bhkWorld.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: bhkTaskletManagerCallback::~bhkTaskletManagerCallback)
 int S_008d4070::FUN_008d4070(void)
 {
     if (v)
-        return FUN_008f1bf0(v);
+        return bhkUtilFunctions_GetNiAVObject(v);
     return 0;
 }
 

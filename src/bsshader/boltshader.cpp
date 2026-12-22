@@ -53,16 +53,16 @@ bool __fastcall BoltShader_LoadStagesAndPasses(char* pThis)
 
 struct X
 {
-    void FUN_00bc0f80();
+    void BoltShader_Destructor();
     void* DestroyIfFlagged(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00bc0f80, then if f has bit 1 set calls _delete on this with size 0x194, and returns this.
+// Calls BoltShader_Destructor, then if f has bit 1 set calls _delete on this with size 0x194, and returns this.
 // @fnv 0x00bc1540
 // pdb: BoltShader::`scalar deleting destructor' | BoltShader.obj | fnv360_0822_retail, objrun, high
 void* X::DestroyIfFlagged(unsigned int auiFlags)
 {
-    FUN_00bc0f80();
+    BoltShader_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x194);
     return this;
@@ -442,18 +442,19 @@ void __cdecl FUN_00b57e30(Obj_bc18d0* pkObj, int a2, int a3);
 
 // Clones a node from FUN_00bc15a0, attaches it to pkNode, gets property type 3, and if its m_iType1c is 0xf increments DAT_01201f54 and calls v39 on it.
 // @f3 0x00b43980
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_01177cd4;
-void __cdecl FUN_00ade300(Obj_bc18d0* pkObj, int a2, int a3);
+void __cdecl BSShaderManager_PrepareObject(Obj_bc18d0* pkObj, int a2, int a3);
 
 // pdb: BoltShader::Start | BoltShader.obj | fnv360_0822_retail, call_seq, low
 // pdb params: apNode, abStartFromPoint
-Prop_bc18d0* __cdecl FUN_00bc18d0(Obj_bc18d0* pkNode)
+Prop_bc18d0* __cdecl BoltShader_Start(Obj_bc18d0* pkNode)
 {
     if (pkNode)
     {
         Obj_bc18d0* pkClone = FUN_00bc15a0()->Clone();
         pkNode->AttachChild55(pkClone, true);
-        FUN_00ade300(pkClone, 0, 0);
+        BSShaderManager_PrepareObject(pkClone, 0, 0);
         Prop_bc18d0* pkProp = pkClone->GetProperty(3);
         int bIsShaderType = 0;
         if (pkProp)
@@ -485,7 +486,7 @@ struct Fn1470Result
 
 struct Fn1470Item
 {
-    Fn1470Result* FUN_00a59d30(int value);
+    Fn1470Result* NiAVObject_GetProperty(int value);
 };
 
 struct Fn1470Ref
@@ -612,9 +613,10 @@ extern Fn1470Ref* DAT_01201f58;
 
 // Calls Slot3c for each matching result; when the counter is nonpositive, releases and clears the global reference and resets the counter.
 // @f3 0x00b43510
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BoltShader::Stop | BoltShader.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apNode, apProp
-void __cdecl FUN_00bc1470(Fn1470Owner* pOwner, Fn1470Result* pWanted)
+void __cdecl BoltShader_Stop(Fn1470Owner* pOwner, Fn1470Result* pWanted)
 {
     if (pOwner == 0 || pWanted == 0)
     {
@@ -629,7 +631,7 @@ void __cdecl FUN_00bc1470(Fn1470Owner* pOwner, Fn1470Result* pWanted)
             Fn1470Result* r;
             if (item != 0)
             {
-                r = item->FUN_00a59d30(3);
+                r = item->NiAVObject_GetProperty(3);
             }
             else
             {
@@ -665,7 +667,7 @@ void __cdecl FUN_00bc1470(Fn1470Owner* pOwner, Fn1470Result* pWanted)
 }
 
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct MemoryManager
 {
@@ -709,9 +711,9 @@ class FUN_00ba63e0 : public NiObject
     int unk24;
     int unk28;
     FUN_00ba63e0(unsigned short, unsigned int);
-    void FUN_00a72ca0(unsigned int);
-    void FUN_00a72bb0(unsigned int, void*, unsigned int, unsigned int);
-    void FUN_00a726a0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+    void NiAdditionalGeometryData_SetDataBlockCount(unsigned int);
+    void NiAdditionalGeometryData_SetDataBlock(unsigned int, void*, unsigned int, unsigned int);
+    void NiAdditionalGeometryData_SetDataStream(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 };
 
 struct NiBound
@@ -1008,9 +1010,9 @@ Obj_bc18d0* FUN_00bc15a0()
     FUN_00a7b630* pkData = new FUN_00a7b630(usNumVertices, pVertices, 0, 0, 0, 0, 0, usNumTriangles, pIndices);
 
     FUN_00ba63e0* pkExt = new FUN_00ba63e0(usNumVertices, 1);
-    pkExt->FUN_00a72ca0(1);
-    pkExt->FUN_00a72bb0(0, GetOrCreateTable(), (unsigned short)usNumVertices * 4, 1);
-    pkExt->FUN_00a726a0(0, 0, 0, 1, usNumVertices, 4, 4);
+    pkExt->NiAdditionalGeometryData_SetDataBlockCount(1);
+    pkExt->NiAdditionalGeometryData_SetDataBlock(0, GetOrCreateTable(), (unsigned short)usNumVertices * 4, 1);
+    pkExt->NiAdditionalGeometryData_SetDataStream(0, 0, 0, 1, usNumVertices, 4, 4);
 
     pkData->FUN_00a67260(pkExt);
 

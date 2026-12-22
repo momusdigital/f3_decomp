@@ -22,17 +22,17 @@ int __cdecl FUN_00d67960()
 struct Item;
 struct Sink
 {
-    void FUN_00c9c670(Item*);
+    void hkpEntity_removeEntityListener(Item*);
 };
 struct Link
 {
-    void FUN_00cb1fb0(Sink*);
+    void hkMapBase_remove_3(Sink*);
 };
 struct Item
 {
     int value;
     Link link;
-    void FUN_00d67bc0(Sink*);
+    void InitHkClass_hkVehicleWheelCollide_15(Sink*);
 };
 struct Prefix
 {
@@ -44,10 +44,10 @@ struct Derived : Prefix, Item
 {
 };
 // @fnv 0x00d67bc0
-void Item::FUN_00d67bc0(Sink* sink)
+void Item::InitHkClass_hkVehicleWheelCollide_15(Sink* sink)
 {
-    sink->FUN_00c9c670(static_cast<Item*>(reinterpret_cast<Derived*>(reinterpret_cast<char*>(this) - sizeof(Prefix))));
-    link.FUN_00cb1fb0(sink);
+    sink->hkpEntity_removeEntityListener(static_cast<Item*>(reinterpret_cast<Derived*>(reinterpret_cast<char*>(this) - sizeof(Prefix))));
+    link.hkMapBase_remove_3(sink);
 }
 
 class PrimaryBase
@@ -318,7 +318,7 @@ struct SpawnedObject
     unsigned int unk00;
     unsigned int unk04;
     SpawnedObject* m_08;
-    void FUN_00c9c670(void* listener) throw();
+    void hkpEntity_removeEntityListener(void* listener) throw();
     void FUN_00c91a20(void* listener) throw();
     void ClearValue(void* listener) throw();
 };
@@ -370,7 +370,7 @@ struct Map
         return it <= m_hashModMask;
     }
 
-    void FUN_00cb1fb0(SpawnedObject* o) throw();
+    void hkMapBase_remove_3(SpawnedObject* o) throw();
 };
 
 struct Array
@@ -432,8 +432,8 @@ void FUN_00d67e30_cls::RemoveEntriesForObject(SpawnedObject* a1)
     for (int iMatch = 0; iMatch < size; iMatch++)
     {
         SpawnedObject** it = &out.m_data[iMatch];
-        (*it)->FUN_00c9c670((char*)this - 0x20 != 0 ? (void*)((char*)this + 0x10) : 0);
-        m_14.FUN_00cb1fb0(*it);
+        (*it)->hkpEntity_removeEntityListener((char*)this - 0x20 != 0 ? (void*)((char*)this + 0x10) : 0);
+        m_14.hkMapBase_remove_3(*it);
     }
 
     out.clear();
@@ -454,7 +454,7 @@ __declspec(align(16)) struct SquaredLanes
 
 struct PtrMapEntryObj
 {
-    void FUN_00c9c670(void* arg);
+    void hkpEntity_removeEntityListener(void* arg);
 };
 
 struct PtrMapEntry
@@ -492,7 +492,7 @@ struct FUN_00d67da0_cls
     void FUN_00d67da0(void*);
 };
 
-// Walks m_kStorage entries with a key other than -1, calls FUN_00c9c670 on each key with the address of m_i30, then calls m_kStorage.clear().
+// Walks m_kStorage entries with a key other than -1, calls hkpEntity_removeEntityListener on each key with the address of m_i30, then calls m_kStorage.clear().
 // @f3 0x009b03a0
 namespace f3m_009b03a0 {
 struct MapBool {
@@ -507,7 +507,7 @@ struct PointerMap {
     int numElems;
     int hashMod;
 
-    void FUN_00922710(unsigned long key, unsigned long value);
+    void hkMapBase_insert(unsigned long key, unsigned long value);
 
     int First() const
     {
@@ -547,7 +547,7 @@ void FUN_00d67da0_cls::FUN_00d67da0(void* other)
     const f3m_009b03a0::Registry& from = *(const f3m_009b03a0::Registry*)other;
     int it = from.map.First();
     while (from.map.IsValid(it)) {
-        self->map.FUN_00922710(from.map.Key(it), from.map.Value(it));
+        self->map.hkMapBase_insert(from.map.Key(it), from.map.Value(it));
         it = from.map.Next(it);
     }
 }

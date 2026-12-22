@@ -34,7 +34,7 @@ struct S_00d79f90_Opts
 struct S_00d79f90_Result
 {
     virtual ~S_00d79f90_Result();
-    void FUN_00d78720(float f, const S_00d79f90_Opts& opts);
+    void InitHkClass_hkxMaterialTextureStage_26(float f, const S_00d79f90_Opts& opts);
 };
 struct S_00d79f90_World
 {
@@ -174,7 +174,7 @@ struct D76250MemoryRouter {
     D76250Allocator& heap() { return *m_pStreamAllocator; }
 };
 namespace fnvc_adapt { extern "C" D76250MemoryRouter& __cdecl FUN_00c85750(); }
-void __cdecl FUN_00c908c0(D76250Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(D76250Allocator* alloc, void* array, int numElements, int sizeElem);
 struct D76250Vector4 {
     __m128 m_vComponents;
 
@@ -193,7 +193,7 @@ struct D76250VectorArray {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(D76250Vector4));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(D76250Vector4));
         }
     }
 
@@ -215,7 +215,7 @@ struct SortRec12 {
     unsigned int m4;
     float key;
 };
-void __cdecl FUN_00d7b160(SortRec12* base, int lo, int hi, int unkArg);
+void __cdecl InitHkClass_hkxNode_27(SortRec12* base, int lo, int hi, int unkArg);
 extern "C" {
 __m128 __cdecl _mm_sub_ps(__m128, __m128);
 __m128 __cdecl _mm_mul_ps(__m128, __m128);
@@ -257,7 +257,7 @@ struct DistanceLess {
         return values.first<values.second;
     }
 };
-void FUN_00d7aaf0(DistanceVector* pa,int lo,int hi,DistanceLess less);
+void InitHkClass_hkTyremarksWheel_21(DistanceVector* pa,int lo,int hi,DistanceLess less);
 struct S00d7d1c0_M08 {
     int f00;
     int f04;
@@ -361,13 +361,13 @@ struct FUN_00cc02d0_cls {
     int m_04;
     Cc0080Stream* m_08;
 
-    FUN_00cc02d0_cls* FUN_00cc02d0(int arg);
+    FUN_00cc02d0_cls* hkOstream_OperatorShiftLeft_5(int arg);
 };
 
 // @fnv 0x00cc02d0
 // pdb: hkOstream::operator<< | hkOStream.obj | fnv360_0822_debug, objrun, high
 // pdb params: u
-FUN_00cc02d0_cls* FUN_00cc02d0_cls::FUN_00cc02d0(int arg) {
+FUN_00cc02d0_cls* FUN_00cc02d0_cls::hkOstream_OperatorShiftLeft_5(int arg) {
     char buf[0x2728];
     hkString_snprintf(buf, 0x2728, str_010c1a98, arg);
     FUN_00cc0080(m_08, buf);
@@ -421,8 +421,8 @@ struct S00d756a0_Ostream {
     int m_04;
     int m_08;
     void FUN_00cb1600(char* buf, int size);
-    S00d756a0_Ostream* FUN_00cc01c0(const char* s);
-    S00d756a0_Ostream* FUN_00cc02d0(int v);
+    S00d756a0_Ostream* hkOstream_OperatorShiftLeft_3(const char* s);
+    S00d756a0_Ostream* hkOstream_OperatorShiftLeft_5(int v);
     void FUN_00cc00e0();
     S00d756a0_Ostream(char* buf, int size) { FUN_00cb1600(buf, size); }
     ~S00d756a0_Ostream() { FUN_00cc00e0(); }
@@ -570,7 +570,7 @@ struct S00d76120_Arr {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(D76250Vector4));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(D76250Vector4));
         }
     }
 
@@ -591,7 +591,7 @@ struct S00d76120_Arr {
         int cap = getCapacity();
         if (cap < want) {
             if (want < cap * 2) want = cap * 2;
-            FUN_00c908c0(&alloc, this, want, sizeof(D76250Vector4));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, want, sizeof(D76250Vector4));
         }
         m_iElementCount += n;
         return &m_data[oldSize];
@@ -644,7 +644,7 @@ struct S_00d76410_Router {
     S_00d76410_Alloc* m_pStreamAllocator;
     S_00d76410_Alloc& heap() { return *m_pStreamAllocator; }
 };
-void __cdecl FUN_00c908c0(S_00d76410_Alloc* alloc, void* array, int numElements, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00d76410_Alloc* alloc, void* array, int numElements, int elemSize);
 static __forceinline S_00d76410_Router& getRouter() { return *reinterpret_cast<S_00d76410_Router*>(FUN_00c85750()); }
 template <typename T>
 struct S_00d76410_Array {
@@ -658,7 +658,7 @@ struct S_00d76410_Array {
         if (getCapacity() < n) {
             int cap2 = 2 * getCapacity();
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(T));
         }
     }
     __forceinline void reserve(int n) { GrowArrayCapacity(getRouter().heap(), n); }
@@ -843,7 +843,7 @@ struct S_00d77380_Router {
     S_00d77380_Allocator& heap() { return *m_pStreamAllocator; }
 };
 namespace fnvc_adapt2 { extern "C" S_00d77380_Router& __cdecl FUN_00c85750(); }
-void __cdecl FUN_00c908c0(S_00d77380_Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00d77380_Allocator* alloc, void* array, int numElements, int sizeElem);
 
 struct S_00d77380_Vec4 {
     __m128 m_vComponents;
@@ -871,7 +871,7 @@ struct S_00d77380_Array {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(S_00d77380_Vec4));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(S_00d77380_Vec4));
         }
     }
     void SetSizeAndGrow(int n) { reserve(n); m_iElementCount = n; }
@@ -882,7 +882,7 @@ struct S_00d77380_Array {
 
 extern const char str_010d3574[];
 extern const float s_faderClearedAlpha;
-void __cdecl FUN_00c908c0(void*,void*,int,int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*,void*,int,int);
 extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_sub_ps(__m128, __m128);
 extern "C" __m128 _mm_add_ps(__m128, __m128);
@@ -895,9 +895,9 @@ extern "C" void _mm_store_ss(float*, __m128);
 struct ExportStream {
     int unk00,unk04,unk08;
     void FUN_00cb1600(char*,int);
-    ExportStream* FUN_00cc01c0(const char*,int,char*);
-    ExportStream* FUN_00cc02d0();
-    void FUN_00cc01c0();
+    ExportStream* hkOstream_OperatorShiftLeft_3(const char*,int,char*);
+    ExportStream* hkOstream_OperatorShiftLeft_5();
+    void hkOstream_OperatorShiftLeft_3();
     void FUN_00cc00e0();
 };
 struct OffsetArray {
@@ -907,7 +907,7 @@ struct OffsetArray {
     __forceinline void init() { data=0; size=0; capacity=0x80000000; }
     __forceinline void reserve(int n) {
         S_00d7a010_Router& router=S_00d7a010_Router::FUN_00c85750();
-        if((capacity&0x3fffffff)<n) FUN_00c908c0(router.m_pStreamAllocator,this,n,16);
+        if((capacity&0x3fffffff)<n) InitSetting_iMaxArrowsInQuiver(router.m_pStreamAllocator,this,n,16);
     }
     __forceinline void AddBack(const __m128& value) {
         S_00d7a010_Router& router=S_00d7a010_Router::FUN_00c85750();
@@ -1002,7 +1002,7 @@ struct CharBuffer
     char* end;
     unsigned int capacity;
     void FUN_00cb1600(char*, unsigned int);
-    CharBuffer* FUN_00cc01c0(const char*);
+    CharBuffer* hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00cc00e0();
 };
 
@@ -1053,12 +1053,12 @@ struct PoolBlock40
 };
 
 // @f3 0x008f6e10
-// Proposed name (inferred, medium confidence): hkThreadMemory::onStackOverflow
+// name: inferred, medium confidence: hkThreadMemory::onStackOverflow
 struct Stream8F6E10
 {
     int unk00, unk04, unk08;
     void FUN_00923070(char* buffer, int capacity);
-    void FUN_00943710(const char* text);
+    void hkOstream_OperatorShiftLeft_3(const char* text);
     void FUN_00943a60();
 };
 struct Reporter8F6E10
@@ -1085,17 +1085,17 @@ struct Allocator8F6E10
     char* begin;
     char* end;
 
-    char* FUN_008f6e10(int bytes);
+    char* hkThreadMemory_onStackOverflow(int bytes);
 };
 
-char* Allocator8F6E10::FUN_008f6e10(int bytes)
+char* Allocator8F6E10::hkThreadMemory_onStackOverflow(int bytes)
 {
     if (!cursor)
     {
         char buffer[512];
         Stream8F6E10 stream;
         stream.FUN_00923070(buffer, sizeof(buffer));
-        stream.FUN_00943710(DAT_00e33ee0);
+        stream.hkOstream_OperatorShiftLeft_3(DAT_00e33ee0);
         DAT_010f3364->Report(3, 0x2bebba62, buffer, DAT_00e33ec4, 301);
         stream.FUN_00943a60();
     }
@@ -1137,7 +1137,7 @@ struct CharBuffer
     char* end;
     unsigned int capacity;
     void FUN_00cb1600(char*, unsigned int);
-    CharBuffer* FUN_00cc01c0(const char*);
+    CharBuffer* hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00cc00e0();
 };
 
@@ -1242,7 +1242,7 @@ struct ProjectionHull {
         if(cached.m_iElementCount==0) build();
         FUN_00dea810(&cached,&dir,&out);
     }
-    float FUN_00d7c610(const D76250Vector4& direction,float& lower,float& upper);
+    float InitHkClass_hkPointToPlaneConstraintData_22(const D76250Vector4& direction,float& lower,float& upper);
 };
 static __forceinline float dot3(const D76250Vector4& a,const D76250Vector4& b) {
     __m128 p=_mm_mul_ps(a.m_vComponents,b.m_vComponents);
@@ -1256,9 +1256,9 @@ extern const char str_010d3574[];
 struct ExportStream {
     int unk00,unk04,unk08;
     void FUN_00cb1600(char*,int);
-    ExportStream* FUN_00cc01c0(const char*,int,char*);
-    ExportStream* FUN_00cc02d0();
-    void FUN_00cc01c0();
+    ExportStream* hkOstream_OperatorShiftLeft_3(const char*,int,char*);
+    ExportStream* hkOstream_OperatorShiftLeft_5();
+    void hkOstream_OperatorShiftLeft_3();
     void FUN_00cc00e0();
 };
 
@@ -1282,7 +1282,7 @@ template<class T> struct ExportArray {
         if(getCapacity()<n) {
             int cap2=getCapacity()*2;
             int newcap=n<cap2?cap2:n;
-            FUN_00c908c0(&a,this,newcap,sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a,this,newcap,sizeof(T));
         }
     }
     __forceinline void AddBack(const T& v) {
@@ -1392,7 +1392,7 @@ template<class T> struct PolygonArray {
         if (capacity() < n) {
             int cap2 = 2 * capacity();
             int newSize = n < cap2 ? cap2 : n;
-            FUN_00c908c0(&a, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a, this, newSize, sizeof(T));
         }
     }
     __forceinline void reserve(int n) {
@@ -1672,7 +1672,7 @@ struct S00d79ab0_ArrayUtil {
             t[i] = tcopy;
         }
     }
-    static __forceinline void GrowArrayCapacity(S_00d7a010_Alloc& a, void* array, int reqElem, int sizeElem) { FUN_00c908c0(&a, array, reqElem, sizeElem); }
+    static __forceinline void GrowArrayCapacity(S_00d7a010_Alloc& a, void* array, int reqElem, int sizeElem) { InitSetting_iMaxArrowsInQuiver(&a, array, reqElem, sizeElem); }
     static __forceinline void GrowArray(S_00d7a010_Alloc& a, void* array, int sizeElem) { ResizeAudioStream(&a, array, sizeElem); }
 };
 
@@ -1741,7 +1741,7 @@ struct S00d79ab0_RadialSort {
     __forceinline S00d79ab0_RadialSort(const S00d79ab0_Vector4& c) : m_kCenterPosition(c) {}
     const S00d79ab0_Vector4& m_kCenterPosition;
 };
-void __cdecl FUN_00d7aaf0(S00d79ab0_Vector4* pArr, int d, int h, S00d79ab0_RadialSort cmpLess);
+void __cdecl InitHkClass_hkTyremarksWheel_21(S00d79ab0_Vector4* pArr, int d, int h, S00d79ab0_RadialSort cmpLess);
 
 class S00d79ab0_Bool {
 public:
@@ -1918,7 +1918,7 @@ public:
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&a, this, newSize, sizeof(S00d7cf00_Vector4));
+            InitSetting_iMaxArrowsInQuiver(&a, this, newSize, sizeof(S00d7cf00_Vector4));
         }
     }
     __forceinline S00d7cf00_Vector4* _expandBy(D76250Allocator& a, int n)
@@ -2047,7 +2047,7 @@ struct S00d7cf00_Hull {
         for (const S00d7cf00_Vertex* v = m_firstVertex; v; v = v->m_next)
             *p++ = v->m_pObservedSource;
     }
-    float FUN_00d7cf00() const;
+    float InitHkClass_hkDashpotAction_22() const;
 };
 
 extern "C" __m128 __cdecl _mm_mul_ps(__m128 a, __m128 b);
@@ -2176,8 +2176,8 @@ struct S00d82ad0_Edge {
 struct S00d82ad0_Less {
 };
 
-void __cdecl FUN_00c908c0(void* alloc, void* arr, int n, int elemSize);
-void __cdecl FUN_00d7b160(S00d82ad0_Edge* data, int lo, int hi, S00d82ad0_Less cmp);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* arr, int n, int elemSize);
+void __cdecl InitHkClass_hkxNode_27(S00d82ad0_Edge* data, int lo, int hi, S00d82ad0_Less cmp);
 
 struct S00d82ad0_Alloc {
     virtual void v00();
@@ -2222,7 +2222,7 @@ struct S00d82ad0_VecArr {
         int cap = m_capFlags & 0x3fffffff;
         if (cap < newSize) {
             int c2 = cap + cap;
-            FUN_00c908c0(&a, this, newSize < c2 ? c2 : newSize, sizeof(S00d82ad0_Vec));
+            InitSetting_iMaxArrowsInQuiver(&a, this, newSize < c2 ? c2 : newSize, sizeof(S00d82ad0_Vec));
         }
         m_iElementCount += n;
         return m_data + oldSize;
@@ -2245,7 +2245,7 @@ struct S00d82ad0_EdgeArr {
     void reserve(int n)
     {
         S00d82ad0_Router* r = S00d82ad0_router();
-        if ((m_capFlags & 0x3fffffff) < n) FUN_00c908c0(r->m_pStreamAllocator, this, n, sizeof(S00d82ad0_Edge));
+        if ((m_capFlags & 0x3fffffff) < n) InitSetting_iMaxArrowsInQuiver(r->m_pStreamAllocator, this, n, sizeof(S00d82ad0_Edge));
     }
     S00d82ad0_Edge& AllocatePair()
     {
@@ -2404,10 +2404,10 @@ struct S00d82ad0_Hull {
         return r;
     }
 
-    bool FUN_00d82ad0(int numVerticesToKeep, bool abOptionalVertexReduction);
-    void FUN_00d827b0(S00d82ad0_VecArr& v);
+    bool Init_iPostProcessTaskWarningMilliseconds(int numVerticesToKeep, bool abOptionalVertexReduction);
+    void Init_hkpSimpleContactConstraintDataInfoClass_6(S00d82ad0_VecArr& v);
     void FUN_00d7d2a0();
-    void FUN_00d7b600();
+    void InitHkClass_hkRootLevelContainer_27();
     int FUN_00d81510(S00d82ad0_Vec* p, int n, int a, int b);
 };
 
@@ -2494,7 +2494,7 @@ struct HullMemory {
     int unk0c;
     HullAllocator* m_pAllocator;
 };
-void __cdecl FUN_00c908c0(HullAllocator* pAlloc, void* pArray, int iNewCap, int iElemSize) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(HullAllocator* pAlloc, void* pArray, int iNewCap, int iElemSize) throw();
 void __cdecl ResizeAudioStream(HullAllocator* pAlloc, void* pArray, int iElemSize) throw();
 struct ErrStream {
     int unk00;
@@ -2575,7 +2575,7 @@ struct VecArrayBase {
         int iCap = m_iCapAndFlags & 0x3fffffff;
         if (iCap < n) {
             int iCap2 = iCap * 2;
-            FUN_00c908c0((D76250Allocator*)pAlloc, this, n < iCap2 ? iCap2 : n, 16);
+            InitSetting_iMaxArrowsInQuiver((D76250Allocator*)pAlloc, this, n < iCap2 ? iCap2 : n, 16);
         }
     }
     __forceinline void PushBack(const HullVec& v) throw()
@@ -2679,7 +2679,7 @@ struct SampleTransform {
 struct SampleStream {
     int unk00,unk04,unk08;
     void FUN_00cb1600(char*,int);
-    void FUN_00cc01c0(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00cc00e0();
 };
 struct SampleTrivialVector { __m128 m_vComponents; };
@@ -2788,8 +2788,8 @@ struct PlanePointArray: D76250VectorArray {
     }
 };
 struct PlaneHull: ::PlaneHull {
-    int FUN_00d771c0(const PlaneVector*,int,int);
-    int FUN_00d774a0(const PlaneVector*,int,int);
+    int InitHkClass_hkSphereMotion_20(const PlaneVector*,int,int);
+    int InitHkClass_hkLinkedCollidable_20(const PlaneVector*,int,int);
 };
 
 }
@@ -3298,7 +3298,7 @@ struct BoxIterator {
     BoxFace* m_tri;
     int m_uiEdgeIndex;
     void FUN_00d7d220(BoxEdge e);
-    void FUN_00d7c970();
+    void InitHkClass_hkEntityDeactivator_22();
     operator const void*() const { return m_tri ? this : 0; }
 };
 
@@ -3439,7 +3439,7 @@ struct S00d81510_Router {
     S00d81510_Allocator* m_pStreamAllocator;
     __forceinline S00d81510_Allocator& heap() { return *m_pStreamAllocator; }
 };
-extern "C" void __cdecl FUN_00c908c0(S00d81510_Allocator* alloc, void* array, int numElements, int sizeElem);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(S00d81510_Allocator* alloc, void* array, int numElements, int sizeElem);
 
 template <typename T> __forceinline void S00d81510_construct(T* t, int n, S00d81510_TypeIsPod) {}
 template <typename T> __forceinline void S00d81510_destruct(T* t, int n, S00d81510_TypeIsPod) {}
@@ -3480,7 +3480,7 @@ public:
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(T));
         }
     }
     __forceinline void _setSize(S00d81510_Allocator& alloc, int n)
@@ -3578,7 +3578,7 @@ public:
     void FUN_00d7ac40(bool planar);
     bool FUN_00d7fb80();
     void FUN_00d7d2a0();
-    void FUN_00d7b600();
+    void InitHkClass_hkRootLevelContainer_27();
     int FUN_00d81510(const S00d81510_Vector4* points, int numPoints, bool planar, const S00d81510_Hull* domainSource);
 
     __forceinline S00d81510_Vertex transformChecked(const S00d81510_Vector4& x, bool& outOfRange) const
@@ -3697,7 +3697,7 @@ struct S83_ElementOps {
 struct S83_HeapAccess {
     __forceinline S83_Alloc& get(const void*) { return S83_heap(); }
 };
-extern void __cdecl FUN_00c908c0(S83_Alloc&,void*,int,int);
+extern void __cdecl InitSetting_iMaxArrowsInQuiver(S83_Alloc&,void*,int,int);
 extern void __cdecl ResizeAudioStream(S83_Alloc&,void*,int);
 template <class T> struct S83_ArrayBase {
     T* m_data;
@@ -3709,7 +3709,7 @@ template <class T> struct S83_ArrayBase {
         int oldCapacity=getCapacity();
         if(oldCapacity<required) {
             int doubled=oldCapacity*2;
-            FUN_00c908c0(heap,this,required<doubled?doubled:required,sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(heap,this,required<doubled?doubled:required,sizeof(T));
         }
     }
     __forceinline void resize(S83_Alloc& heap,int n) {
@@ -4237,7 +4237,7 @@ struct ExpandArray {
         if (cap<n) {
             int twice=cap*2;
             int newSize=n<twice?twice:n;
-            FUN_00c908c0(&heap,this,newSize,sizeof(ExpandVector));
+            InitSetting_iMaxArrowsInQuiver(&heap,this,newSize,sizeof(ExpandVector));
         }
     }
     __forceinline void SetSizeAndGrow(int n,const ExpandVector& value) {

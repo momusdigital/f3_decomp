@@ -490,7 +490,7 @@ struct ScratchGeometry {
     Lane128Q dimensions;
     float tolerance, radius, margin;
     unsigned char useA, useB, specialShape, useD, useE;
-    void FUN_00d54de0();
+    void InitHkClass_hkCdBody_11();
 };
 extern void* __cdecl hkpMoppUtility_buildCode(const void*, ScratchGeometry*, unsigned int);
 union Quaternion525 {
@@ -500,21 +500,21 @@ union Quaternion525 {
     Quaternion525& operator=(const Quaternion525& other) { value=other.value; return *this; }
 };
 struct StringArray525 : NiTObjectArray<char*> {
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int,char* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,char* const&);
     void append(char* const& value) {
         unsigned int index=m_usSize;
-        if(index>=m_usMaxSize) FUN_0096ad30(index+m_usGrowBy);
-        FUN_0096ae90(index,value);
+        if(index>=m_usMaxSize) NiTArray_SetSize(index+m_usGrowBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
 class PositionText525 {
 public:
     float x,y,z;
-    char* FUN_00a59af0(const char*);
+    char* NiPoint3_GetViewerString(const char*);
 };
-char* __cdecl FUN_00a7d330(void*);
-char* __cdecl FUN_00a7d550(const char*,float);
+char* __cdecl NiGetViewerString_2(void*);
+char* __cdecl NiGetViewerString_10(const char*,float);
 void __cdecl FUN_00458620(PositionText525*,const Quaternion525*);
 struct TlsState { int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; int unk0bc; int unk0c0; int unk0c4; int unk0c8; int unk0cc; int unk0d0; int unk0d4; int unk0d8; int unk0dc; int unk0e0; int unk0e4; int unk0e8; int unk0ec; int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4; int unk1a8; int unk1ac; int unk1b0; int unk1b4; int unk1b8; int unk1bc; int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc; int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc; int unk200; int unk204; int unk208; int unk20c; int unk210; int unk214; int unk218; int unk21c; int unk220; int unk224; int unk228; int unk22c; int unk230; int unk234; int unk238; int unk23c; int unk240; int unk244; int unk248; int unk24c; int unk250; int unk254; int unk258; int unk25c; int unk260; int unk264; int unk268; int unk26c; int unk270; int unk274; int unk278; int unk27c; int unk280; int unk284; int unk288; int unk28c; int unk290; int unk294; int unk298; int unk29c; int unk2a0; int unk2a4; int unk2a8; int unk2ac; int unk2b0; int unk2b4; };
 extern __declspec(thread) TlsState g_tlsState;
@@ -1244,8 +1244,8 @@ struct NameArr {
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int i, const unsigned int& v);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int i, const unsigned int& v);
 };
 struct __declspec(align(16)) Blk {
     int i0;
@@ -1257,14 +1257,14 @@ struct __declspec(align(16)) Blk {
     float z0;
     float z1, z2;
 };
-unsigned int __cdecl FUN_00a7d330(unsigned int v);
-namespace fnvc_adapt { unsigned int __cdecl FUN_00a7d550(const char* s, float f); }
+unsigned int __cdecl NiGetViewerString_2(unsigned int v);
+namespace fnvc_adapt { unsigned int __cdecl NiGetViewerString_10(const char* s, float f); }
 static void AddName(NameArr* arr, const unsigned int& v) {
     unsigned int n = arr->m_usSize;
     if (n >= arr->m_usMaxSize) {
-        arr->FUN_0096ad30(n + arr->m_usGrowBy);
+        arr->NiTArray_SetSize(n + arr->m_usGrowBy);
     }
-    arr->FUN_0096ae90(n, v);
+    arr->NiTArray_SetAt_4(n, v);
 }
 extern "C" void _mm_store_ss(float*, __m128);
 struct hkVec4Q {
@@ -1374,7 +1374,7 @@ struct ShapeObj_SI : hkpConvexShape
     }
     virtual ~ShapeObj_SI();
 };
-void* __cdecl FUN_00aa13e0(unsigned);
+void* __cdecl NiMemObject_OperatorNew(unsigned);
 void __cdecl FreeStorage(void*);
 using ::MemoryManager;
 using ::_g_memoryManager;
@@ -1446,7 +1446,7 @@ struct Mesh : FUN_00a5d3a0 {
 
     MeshPart* parts;
 
-    static void* operator new(unsigned n) { return FUN_00aa13e0(n); }
+    static void* operator new(unsigned n) { return NiMemObject_OperatorNew(n); }
 
     Mesh() : count(0), parts(0) {}
 
@@ -1784,10 +1784,10 @@ struct CloneOwner513 {
     unsigned int unk00;
     FUN_00d4fe80* source;
     void ReleaseObject(FUN_00d4fe80*, CloneData513*);
-    void FUN_00cc7600(FUN_00d4fe80*, CloneData513*);
+    void hkPrismaticConstraintCinfo_CloneData(FUN_00d4fe80*, CloneData513*);
 };
 // @f3 0x0094b1a0
-// Proposed name (inferred, medium confidence): hkPrismaticConstraintCinfo::CloneData
+// name: inferred, medium confidence: hkPrismaticConstraintCinfo::CloneData
 struct S_0094b1a0_ThreadMemory
 {
     static DWORD s_tlsIndex;
@@ -1869,7 +1869,7 @@ struct S_0094b1a0_Owner
     S_0094b1a0_Clone* source;
     void ReleaseObject(S_0094b1a0_Clone*, S_0094b1a0_Data*);
 };
-void CloneOwner513::FUN_00cc7600(FUN_00d4fe80* output_, CloneData513* data_)
+void CloneOwner513::hkPrismaticConstraintCinfo_CloneData(FUN_00d4fe80* output_, CloneData513* data_)
 {
     S_0094b1a0_Clone* output = (S_0094b1a0_Clone*)output_;
     S_0094b1a0_Data* data = (S_0094b1a0_Data*)data_;
@@ -3260,7 +3260,7 @@ public:
     CCEAE0Vector m_40;
 
     void bhkShape_CopyMembers(void* a1, CCEAE0Arg* a2);
-    void FUN_00cceae0(void* a1, CCEAE0Arg* a2);
+    void InitSetting_sRSMHair(void* a1, CCEAE0Arg* a2);
 };
 
 template<class T> struct NativeArray {
@@ -3480,7 +3480,7 @@ struct IkVector4
     ::__m128 m_vComponents;
     __forceinline IkVector4() {}
     __forceinline void operator=(const IkVector4& v) { m_vComponents = v.m_vComponents; }
-    void FUN_00c7f7a0(const hkQsTransform& t, const IkVector4& v);
+    void hkVector4_setTransformedPos_3(const hkQsTransform& t, const IkVector4& v);
 };
 
 struct QuadWords { unsigned int x,y,z,w; };

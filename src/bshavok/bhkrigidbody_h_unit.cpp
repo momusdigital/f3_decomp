@@ -46,13 +46,13 @@ struct FUN_00c8f5a0_Class
 // @f3 0x00900f00
 struct RigidBodyInfoAllocator
 {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern RigidBodyInfoAllocator DAT_01090a78;
 
 __forceinline void* __cdecl operator new(unsigned int size, RigidBodyInfoAllocator& allocator)
 {
-    unsigned char* storage = static_cast<unsigned char*>(allocator.FUN_0086b930(0xf0));
+    unsigned char* storage = static_cast<unsigned char*>(allocator.MemoryManager_Allocate(0xf0));
     unsigned char adjustment = static_cast<unsigned char>(16 - (reinterpret_cast<unsigned int>(storage) & 15));
     storage += adjustment;
     storage[-1] = adjustment;
@@ -60,7 +60,7 @@ __forceinline void* __cdecl operator new(unsigned int size, RigidBodyInfoAllocat
 }
 void __cdecl operator delete(void* memory, RigidBodyInfoAllocator& allocator);
 
-namespace task1800 { struct OwnerCallView { void FUN_008fe7a0(FUN_00c8f510*); }; }
+namespace task1800 { struct OwnerCallView { void bhkRigidBody_CopyCinfo(FUN_00c8f510*); }; }
 
 // pdb: bhkRigidBody::CreateCinfo | bhkRigidBody.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arCreated
@@ -71,7 +71,7 @@ FUN_00c8f510* FUN_00c8f5a0_Class::GetOrCreateRigidBodyInfo(unsigned char* wasCre
     {
         rigidBodyInfo = new (DAT_01090a78) FUN_00c8f510();
         if (havokObject)
-            ((task1800::OwnerCallView*)this)->FUN_008fe7a0(rigidBodyInfo);
+            ((task1800::OwnerCallView*)this)->bhkRigidBody_CopyCinfo(rigidBodyInfo);
         *wasCreated = 1;
     }
     else
@@ -298,31 +298,32 @@ class FUN_00c8d960_cls
     C8D9List m_kList;
 
     void FUN_00c9d530(C8D9Stream* pkStream);
-    void FUN_00c8d960(C8D9Stream* pkStream);
+    void bhkRigidBody_SaveBinary(C8D9Stream* pkStream);
 };
 
 // Creates Havok data, swaps endianness when not in mode 1, saves list count and item link IDs, then swaps endianness back.
 // @f3 0x008ff180
+// name: medium confidence, the symbol link and a separate reading agree
 struct DataFO3
 {
-    void FUN_008fe660();
+    void bhkRigidBodyCinfo_Endian();
 };
 
 struct ListFO3
 {
-    void FUN_0090ad10(C8D9Stream* pkStream);
+    void bhkEntity_SaveBinary(C8D9Stream* pkStream);
 };
 
 // pdb: bhkRigidBody::SaveBinary | bhkRigidBody.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void FUN_00c8d960_cls::FUN_00c8d960(C8D9Stream* pkStream)
+void FUN_00c8d960_cls::bhkRigidBody_SaveBinary(C8D9Stream* pkStream)
 {
     bool bCreated;
     C8D9HavokData* pkData = CreateHavokData(&bCreated);
     if (pkData && pkStream->m_ucMode != 1)
-        ((DataFO3*)pkData)->FUN_008fe660();
+        ((DataFO3*)pkData)->bhkRigidBodyCinfo_Endian();
 
-    ((ListFO3*)this)->FUN_0090ad10(pkStream);
+    ((ListFO3*)this)->bhkEntity_SaveBinary(pkStream);
 
     C8D9SaveBinary(pkStream, m_kList.ItemsInList());
 
@@ -332,5 +333,5 @@ void FUN_00c8d960_cls::FUN_00c8d960(C8D9Stream* pkStream)
     C8D9SaveBinary(pkStream, m_uiValue1);
 
     if (pkData && pkStream->m_ucMode != 1)
-        ((DataFO3*)pkData)->FUN_008fe660();
+        ((DataFO3*)pkData)->bhkRigidBodyCinfo_Endian();
 }

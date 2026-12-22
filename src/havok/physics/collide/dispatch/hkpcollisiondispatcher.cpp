@@ -66,10 +66,10 @@ struct S_00bfa260_Slot
 };
 struct S_01090a78
 {
-    void FUN_0086ba60(void* pMemory);
+    void MemoryManager_Deallocate(void* pMemory);
 };
-bool FUN_00619310();
-void* FUN_0061a5d0();
+bool Interface_IsDebugTextVisible();
+void* Interface_GetDebugTextRoot();
 extern char DAT_011797a4[];
 extern char DAT_01090a78[];
 extern long (__stdcall* DAT_00d9b064)(void*);
@@ -81,7 +81,7 @@ extern float FUN_00db38b8;
 void Owner::FreeBuffers()
 {
     S_00bfa260_Slot* p;
-    if (FUN_00619310())
+    if (Interface_IsDebugTextVisible())
     {
         DAT_00d9b09c(DAT_011797a4);
     }
@@ -91,7 +91,7 @@ void Owner::FreeBuffers()
     {
         if (p->obj != 0)
         {
-            void* iface = FUN_0061a5d0();
+            void* iface = Interface_GetDebugTextRoot();
             void** vt = *(void***)iface;
             ((void (__thiscall*)(void*, void*))vt[0x3a])(iface, p->obj);
             void* edi = p->obj;
@@ -110,7 +110,7 @@ void Owner::FreeBuffers()
             q->f24 = 0.0f;
             if (p->buf != 0)
             {
-                ((S_01090a78*)DAT_01090a78)->FUN_0086ba60(p->buf);
+                ((S_01090a78*)DAT_01090a78)->MemoryManager_Deallocate(p->buf);
             }
             double reset=FUN_00db38b8;
             p->buf = 0;
@@ -121,7 +121,7 @@ void Owner::FreeBuffers()
         }
         ++p;
     } while (--n != 0);
-    if (FUN_00619310())
+    if (Interface_IsDebugTextVisible())
     {
         DAT_00d9b0a0(DAT_011797a4);
     }
@@ -285,14 +285,14 @@ class FUN_00cfbbe0_cls
 {
   public:
     void __thiscall RegisterAgentType(void* p, int flag, int a2, int a3, int a4, int a5, int h, int g);
-    void __thiscall FUN_00cfbbe0(FUN_00cfbbe0_rec* a1, int a2, int a3);
+    void __thiscall hkpCollisionDispatcher_registerCollisionAgent(FUN_00cfbbe0_rec* a1, int a2, int a3);
 };
 
 // Copies a record into the array at offset 0x9a0 at the current index, calls RegisterAgentType on several sub-objects, and increments the index.
 // @fnv 0x00cfbbe0
 // pdb: hkpCollisionDispatcher::registerCollisionAgent | hkpCollisionDispatcher.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: f, typeA, typeB
-void FUN_00cfbbe0_cls::FUN_00cfbbe0(FUN_00cfbbe0_rec* pRecord, int a2, int a3)
+void FUN_00cfbbe0_cls::hkpCollisionDispatcher_registerCollisionAgent(FUN_00cfbbe0_rec* pRecord, int a2, int a3)
 {
     char* base = (char*)this;
     Owner* o = (Owner*)this;
@@ -574,7 +574,7 @@ struct FUN_00cfc030_cls
     unsigned short unk06;
     unsigned int unk08;
     void Reset_cfb080();
-    FUN_00cfc030_cls* FUN_00cfc030(unsigned int a1, unsigned int v);
+    FUN_00cfc030_cls* hkpCollisionDispatcher_Constructor(unsigned int a1, unsigned int v);
 };
 
 // Initializes the object by zeroing arrays, setting up a reference-counted pointer array from v, and initializing a bit rotation sequence.
@@ -590,7 +590,7 @@ struct HkRefCount
 
 // pdb: hkpCollisionDispatcher::hkpCollisionDispatcher | hkpCollisionDispatcher.obj | fnv360_0822_retail, call_gap, high
 // pdb params: defaultCollisionAgent, defaultContactMgrFactory
-FUN_00cfc030_cls* FUN_00cfc030_cls::FUN_00cfc030(unsigned int a1, unsigned int v)
+FUN_00cfc030_cls* FUN_00cfc030_cls::hkpCollisionDispatcher_Constructor(unsigned int a1, unsigned int v)
 {
     int one = 1;
     *(unsigned short*)&unk06 = one;
@@ -1605,7 +1605,7 @@ struct S00cfb080_State
     int unk1E2C;
     unsigned char* m_apucColor[4];  // 0x1E30
 
-    void FUN_00cfb080();
+    void hkpCollisionDispatcher_resetCreationFunctions();
 };
 
 // Initializes the state by zeroing map arrays, setting color buffers to 100, assigning allocation and notification callbacks, and calling FUN_00d923b0.
@@ -1613,7 +1613,7 @@ struct S00cfb080_State
 void FUN_00985090();
 void FUN_009850a0();
 void FUN_009850b0();
-void __cdecl FUN_00a260d0(S00cfb080_State* pkState);
+void __cdecl hkAgent3Bridge_registerAgent3(S00cfb080_State* pkState);
 
 struct S00cfb080_FlagWriter
 {
@@ -1622,7 +1622,7 @@ struct S00cfb080_FlagWriter
 };
 
 // pdb: hkpCollisionDispatcher::resetCreationFunctions | hkpCollisionDispatcher.obj | fnv360_0721_beta, caller, medium
-void S00cfb080_State::FUN_00cfb080()
+void S00cfb080_State::hkpCollisionDispatcher_resetCreationFunctions()
 {
     m_iDirtyA = 1;
     m_iDirtyB = 1;
@@ -1660,7 +1660,7 @@ void S00cfb080_State::FUN_00cfb080()
     m_i16D4 = 0;
     m_pfnNotify = FUN_009850b0;
     m_i16F0 = 0;
-    FUN_00a260d0(this);
+    hkAgent3Bridge_registerAgent3(this);
     S00cfb080_FlagWriter(m_bPending, false);
 
     if (m_apucColor[2])
@@ -1927,12 +1927,12 @@ struct Big
     Block blk[7];
     int unk1E20, unk1E24, unk1E28, unk1E2C, unk1E30, unk1E34, unk1E38, unk1E3C;
     float f1e40, f1e44;
-    void FUN_00cfb570(Src* src);
+    void hkpCollisionDispatcher_initCollisionQualityInfo(Src* src);
 };
 
 // Fills the 7 Block entries in blk from src with conditional overrides based on src flags, and fills the 100-byte table with fixed values.
 // @f3 0x00985630
-// Proposed name (inferred, medium confidence): hkpCollisionDispatcher::initCollisionQualityInfo
+// name: inferred, medium confidence: hkpCollisionDispatcher::initCollisionQualityInfo
 // Fills the six collision quality records and the 10 by 10 quality lookup table of the collision dispatcher
 // from the settings of the world.
 namespace cq985630 {
@@ -2292,7 +2292,7 @@ __forceinline void Dispatcher::initQualityInfo(QualityInput* input)
 
 // The stand-in classes of the pack for the dispatcher, its settings and its quality record do not describe the
 // layouts used here, so the body is written on the layouts above.
-void Big::FUN_00cfb570(Src* src)
+void Big::hkpCollisionDispatcher_initCollisionQualityInfo(Src* src)
 {
     ((cq985630::Dispatcher*)this)->initQualityInfo((cq985630::QualityInput*)src);
 }

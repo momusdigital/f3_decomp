@@ -135,7 +135,7 @@ extern "C" void __cdecl _Dummy_00b6fef0(void*, unsigned int);
 // Calls FUN_00b6fd30 on pThis, then if flags has bit 1 set calls _Dummy_00b6fef0 with pThis and 0x80, and returns pThis.
 // @fnv 0x00b6fef0
 // pdb: BSShaderNoLightingProperty::`scalar deleting destructor' | BSShaderNoLightingProperty.obj | fnv360_0822_retail, caller_sim, medium
-void* __fastcall FUN_00b6fef0(void* pThis, int, unsigned int flags)
+void* __fastcall BSShaderNoLightingProperty_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     FUN_00b6fd30(pThis);
     if (flags & 1)
@@ -211,22 +211,22 @@ void __fastcall FUN_00b70290(Dummy_00b70290* pThis, int edx_val, int arg)
 
 struct FUN_00b702b0_shell : public NiRTTI
 {
-    void FUN_00b702b0(char*, void*);
+    void BSShaderLightingProperty_CopyMembers(char*, void*);
 };
 
 struct _Helper_00ba8b10
 {
-    void FUN_00ba8b10(char* p1, void* p2);
+    void BSShaderProperty_CopyMembers(char* p1, void* p2);
 };
-static void (__thiscall _Helper_00ba8b10::*const _ref_00ba8b10)(char*, void*) = &_Helper_00ba8b10::FUN_00ba8b10;
+static void (__thiscall _Helper_00ba8b10::*const _ref_00ba8b10)(char*, void*) = &_Helper_00ba8b10::BSShaderProperty_CopyMembers;
 
-// Calls FUN_00ba8b10 with p1 and p2, then invokes the virtual function at offset 0xc8 with this and p1.
+// Calls BSShaderProperty_CopyMembers with p1 and p2, then invokes the virtual function at offset 0xc8 with this and p1.
 // @fnv 0x00b702b0
 // pdb: BSShaderLightingProperty::CopyMembers | BSShaderLightingProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pDest, arCloneData
-void FUN_00b702b0_shell::FUN_00b702b0(char* p1, void* p2)
+void FUN_00b702b0_shell::BSShaderLightingProperty_CopyMembers(char* p1, void* p2)
 {
-    ((_Helper_00ba8b10*)this)->FUN_00ba8b10(p1, p2);
+    ((_Helper_00ba8b10*)this)->BSShaderProperty_CopyMembers(p1, p2);
     typedef void(__thiscall * VFn)(void*, char*);
     (*(VFn*)((*(int*)this) + 0xc8))(this, p1);
 }
@@ -592,7 +592,7 @@ extern const double DAT_01026998;
 // @f3 0x00af34e0
 struct WaterShaderCall
 {
-    float FUN_00ae9f70();
+    float BSShaderPPLightingProperty_GetSpecularLODFade();
 };
 void FUN_004931f0(int, WaterTintRecord);
 extern const double FUN_00e090c8;
@@ -625,7 +625,7 @@ void UpdateWaterTint(unsigned int uiIndex, WaterStub* apWater, float fScale)
         {
             NiPoint3 kWorldPosition = pData->kWorldPosition;
             kWorldPosition.ComputeMagnitude();
-            float f = pShader ? ((WaterShaderCall*)pShader)->FUN_00ae9f70() : 1.0f;
+            float f = pShader ? ((WaterShaderCall*)pShader)->BSShaderPPLightingProperty_GetSpecularLODFade() : 1.0f;
             FUN_004931f0(uiIndex + 0x13,
                                WaterTintRecord(kWorldPosition.x, kWorldPosition.y, kWorldPosition.z, f));
         }
@@ -677,7 +677,7 @@ void UpdateWaterTint(unsigned int uiIndex, WaterStub* apWater, float fScale)
     float fAlpha = apWater->fD4;
     unsigned short usId = (unsigned short)DAT_011f91e4;
     if (usId >= 0x154 && usId <= 0x177 && pShader)
-        kColor *= ((WaterShaderCall*)pShader)->FUN_00ae9f70();
+        kColor *= ((WaterShaderCall*)pShader)->BSShaderPPLightingProperty_GetSpecularLODFade();
     DAT_011fa0d0[uiIndex] = RgbaColor(kColor.r, kColor.g, kColor.b, fAlpha);
     if (bF4)
     {
@@ -708,7 +708,7 @@ struct FUN_00b6f540_shell : public BSShaderLightingProperty
 
 struct _Helper_00ba8b10
 {
-    void FUN_00ba8b10(char*, void*);
+    void BSShaderProperty_CopyMembers(char*, void*);
 };
 
 struct _RCObj
@@ -729,7 +729,7 @@ struct _Vec4
 // Proposed name (inferred, medium confidence): BSShaderNoLightingProperty::CopyMembers
 void FUN_00b6f540_shell::CopyShaderLightingProperty(BSShaderLightingProperty* pDest, CloningProcess* arCloneData)
 {
-    reinterpret_cast<_Helper_00ba8b10*>(this)->FUN_00ba8b10(reinterpret_cast<char*>(pDest),
+    reinterpret_cast<_Helper_00ba8b10*>(this)->BSShaderProperty_CopyMembers(reinterpret_cast<char*>(pDest),
                                                             static_cast<void*>(arCloneData));
 
     _RCObj* oldVal = *reinterpret_cast<_RCObj**>(reinterpret_cast<char*>(pDest) + 0x60);
@@ -836,11 +836,11 @@ FUN_00b6fd30::~FUN_00b6fd30()
     m_pReferencedObject.Release();
 }
 
-bool __stdcall FUN_00c9a420(void* p);
+bool __stdcall Menu_DoKey(void* p);
 // @fnv 0x00b70270
 bool __stdcall FUN_00b70270(void* p)
 {
-    if (FUN_00c9a420(p))
+    if (Menu_DoKey(p))
         return true;
     return false;
 }
@@ -958,7 +958,7 @@ void __cdecl SetLightColor(unsigned int, FUN_00b71360_water*, float);
 // @fnv 0x00b71360
 // pdb: BSShaderLightingProperty::SetLight | BSShaderLightingProperty.obj | fnv360_1110_retail, call_gap, medium
 // pdb params: auiLightIndex, apLight, afForcedDarkness
-void __cdecl FUN_00b71360(unsigned int id, FUN_00b71360_water* w, float fValue)
+void __cdecl BSShaderLightingProperty_SetLight(unsigned int id, FUN_00b71360_water* w, float fValue)
 {
     FUN_00b71360_geom* g = (FUN_00b71360_geom*)*DAT_011f91e0;
     if (g->inner->type == 0x11)
@@ -977,7 +977,7 @@ void __cdecl FUN_00b71360(unsigned int id, FUN_00b71360_water* w, float fValue)
 extern const char g_011f9648_arg1[];
 // @fnv 0x00b71440
 // pdb: NiSingleShaderMaterial::GetRTTI | NiSingleShaderMaterial.obj | fnv360_0822_retail, udata, medium
-const char* __fastcall FUN_00b71440(void* self)
+const char* __fastcall NiSingleShaderMaterial_GetRTTI(void* self)
 {
     return g_011f9648_arg1;
 }
@@ -1003,7 +1003,7 @@ BSShaderLightingProperty* __fastcall DestroyShaderLightingProperty(BSShaderLight
 namespace fnv_00b71800 {
 struct _Helper_00ba8b10
 {
-    void FUN_00ba8b10(char*, void*);
+    void BSShaderProperty_CopyMembers(char*, void*);
 };
 struct BSFadeNode
 {
@@ -1045,11 +1045,11 @@ struct Owner;
 typedef void(__thiscall* OwnerFn)(Owner*, void*);
 
 // @fnv 0x00b71800
-// Proposed name (inferred, low confidence): BSShaderLightingProperty::CreateClone
-NewObj* __fastcall FUN_00b71800(_Helper_00ba8b10* self, int unused, void* arg)
+// name: inferred, medium confidence (two separate readings agree): BSShaderLightingProperty::CreateClone
+NewObj* __fastcall BSShaderLightingProperty_CreateClone(_Helper_00ba8b10* self, int unused, void* arg)
 {
     NewObj* o = new NewObj;
-    self->FUN_00ba8b10(reinterpret_cast<char*>(o), arg);
+    self->BSShaderProperty_CopyMembers(reinterpret_cast<char*>(o), arg);
     (*reinterpret_cast<OwnerFn**>(self))[0xc8 / 4](reinterpret_cast<Owner*>(self), o);
     return o;
 }
@@ -1084,17 +1084,18 @@ NewObj::NewObj()
 }
 struct SelfStub
 {
-    void FUN_00b702b0(NewObj*, int);
+    void BSShaderLightingProperty_CopyMembers(NewObj*, int);
 };
 
-// Allocates a NewObj, passes it with arg to FUN_00b702b0, and returns the new object.
+// Allocates a NewObj, passes it with arg to BSShaderLightingProperty_CopyMembers, and returns the new object.
 // @fnv 0x00bb4140
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: DistantLODShaderProperty::CreateClone | DistantLODShaderProperty.obj | fnv360_0822_retail, caller_sim, low, conflict (bridge: GeometryDecalShaderProperty::CreateClone)
 // pdb params: arCloneData
-NewObj* __fastcall FUN_00bb4140(SelfStub* self, int unused, int aiValue)
+NewObj* __fastcall DistantLODShaderProperty_CreateClone(SelfStub* self, int unused, int aiValue)
 {
     NewObj* o = new NewObj;
-    self->FUN_00b702b0(o, aiValue);
+    self->BSShaderLightingProperty_CopyMembers(o, aiValue);
     return o;
 }
 
@@ -1126,7 +1127,7 @@ extern FUN_00bb95e0_entry DAT_01201c80[];
 // @fnv 0x00bb95e0
 // pdb: Lighting30Shader::SetLight | Lighting30Shader.obj | fnv360_1110_retail, callee_sim, medium
 // pdb params: aiOffset, akData, akColor
-void FUN_00bb95e0(int aiIndex, int aiE, int aiF, int aiG, int aiH, int aiA, int aiB, int aiC, int aiD)
+void Lighting30Shader_SetLight(int aiIndex, int aiE, int aiF, int aiG, int aiH, int aiA, int aiB, int aiC, int aiD)
 {
     DAT_01201c80[aiIndex].e = aiE;
     DAT_01201c80[aiIndex].f = aiF;
@@ -1167,7 +1168,7 @@ static inline bool Skip_b70700(Light_b70700* p)
 // @fnv 0x00b70700
 // pdb: BSShaderLightingProperty::GetNextActiveNonShadowLight | BSShaderLightingProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aitIter
-Light_b70700* __stdcall FUN_00b70700(ListItem_b70700*& kPos)
+Light_b70700* __stdcall BSShaderLightingProperty_GetNextActiveNonShadowLight(ListItem_b70700*& kPos)
 {
     Light_b70700* p = 0;
     if (kPos)
@@ -1219,7 +1220,7 @@ struct LProp
 };
 float FUN_0040ebd0(float, float);
 void FUN_00bb95b0(unsigned int, LColorA);
-void FUN_00bb95e0(unsigned int, LColorA, LColorA);
+void Lighting30Shader_SetLight(unsigned int, LColorA, LColorA);
 extern LColorA DAT_011a9bd0;
 extern bool _DAT_011F941E;
 
@@ -1257,7 +1258,7 @@ void SetLightColor(unsigned int uiLightIndex, LProp* pLightProp, float fIntensit
         kB.b = kC.b * fScale;
     }
     kB.a = pLightProp->fAlpha;
-    FUN_00bb95e0(uiLightIndex, kA, kB);
+    Lighting30Shader_SetLight(uiLightIndex, kA, kB);
 }
 }  // namespace fnv_00b71130
 
@@ -1269,7 +1270,7 @@ struct LightingElem
 {
     unsigned char pad[0xec];
     bool bFlag;
-    void FUN_00ba01a0(void* arg, int zero);
+    void ShadowSceneLight_RemoveTriGeom(void* arg, int zero);
 };
 struct LItem
 {
@@ -1338,10 +1339,10 @@ struct FUN_00b71600_S
     void RemoveItemsAfterPos(void* arg);
 };
 
-// Removes every list item after pkPos, calls FUN_00ba01a0 on each element, resets iField38 when bFlag is set, then removes pkPos itself.
+// Removes every list item after pkPos, calls ShadowSceneLight_RemoveTriGeom on each element, resets iField38 when bFlag is set, then removes pkPos itself.
 // @f3 0x00af4210
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
-struct LightingElemCorrect { void FUN_00b221a0(void*, int); };
+struct LightingElemCorrect { void ShadowSceneLight_RemoveTriGeom(void*, int); };
 
 namespace NAF4210
 {
@@ -1424,7 +1425,7 @@ void FUN_00b71600_S::RemoveItemsAfterPos(void* arg)
             LightingElem* elem = it->m_element;
             it = it->m_pkNext;
             ((NAF4210::List*)&kList)->RemoveItemM(cur);
-            ((LightingElemCorrect*)elem)->FUN_00b221a0(arg, 0);
+            ((LightingElemCorrect*)elem)->ShadowSceneLight_RemoveTriGeom(arg, 0);
             if (elem->bFlag)
                 iField38 = 0;
         }
@@ -1653,7 +1654,7 @@ class B6FC20Base
     int unk05C;
     int unk060;
 
-    void FUN_00ba9380(B6FC20Stream& kStream);
+    void BSShaderProperty_SaveBinary(B6FC20Stream& kStream);
 };
 
 class B6FC20Object : public B6FC20Base
@@ -1674,7 +1675,7 @@ class B6FC20Object : public B6FC20Base
 // pdb params: kStream
 void B6FC20Object::SaveToStream(B6FC20Stream& kStream)
 {
-    FUN_00ba9380(kStream);
+    BSShaderProperty_SaveBinary(kStream);
     B6FC20SaveBinary(kStream, m_uiType);
     kStream.NiStream_SaveCString(m_pcName);
     B6FC20SaveBinary(kStream, m_kFogTint);
@@ -1764,14 +1765,14 @@ struct FalloffProperty : ViewerBaseProperty
     float m_fFalloffStopAngle;
     float m_fFalloffStartOpacity;
     float m_fFalloffStopOpacity;
-    void FUN_00b6ff20(NiViewerStringsArray* pkStrings);
+    void BSShaderNoLightingProperty_GetViewerStrings(NiViewerStringsArray* pkStrings);
 };
 
 // Appends the falloff RTTI name, base texture and, when flag 0x40 is set, the falloff angle and opacity values to pkStrings.
 // @fnv 0x00b6ff20
 // pdb: BSShaderNoLightingProperty::GetViewerStrings | BSShaderNoLightingProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
-void FalloffProperty::FUN_00b6ff20(NiViewerStringsArray* pkStrings)
+void FalloffProperty::BSShaderNoLightingProperty_GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     ViewerBaseProperty::GetViewerStrings(pkStrings);
     pkStrings->Add(CreateDebugString(g_kFalloffRTTI.m_pcName));
@@ -1816,15 +1817,15 @@ void __cdecl ResetColorSlots(int aiStartIndex)
 template <class T> class ViewerArray
 {
   public:
-    void FUN_0096ad30(unsigned int uiMaxSize);                  // SetSize
-    void FUN_0096ae90(unsigned int uiIndex, const T& element);  // SetAt
+    void NiTArray_SetSize(unsigned int uiMaxSize);                  // SetSize
+    void NiTArray_SetAt_4(unsigned int uiIndex, const T& element);  // SetAt
 
     unsigned int Add(const T& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
 
@@ -2010,7 +2011,7 @@ class BSShaderProperty__RenderPassArray
 };
 struct FUN_00ba8ab0_shell
 {
-    void FUN_00ba8ab0(float);
+    void BSShaderProperty_SetAlpha(float);
 };
 struct Fake_FUN_004a2020
 {
@@ -2114,7 +2115,7 @@ BSShaderProperty__RenderPassArray* RenderProperty::BuildRenderPassList(NiGeometr
             alpha = properties->alphaProperty->alpha * fFadeAlpha;
         else
             alpha = fFadeAlpha;
-        ((FUN_00ba8ab0_shell*)this)->FUN_00ba8ab0(alpha);
+        ((FUN_00ba8ab0_shell*)this)->BSShaderProperty_SetAlpha(alpha);
     }
     if (iLastRenderPassState == fullState)
         return pRenderPassList;
@@ -2193,13 +2194,13 @@ BSShaderProperty__RenderPassArray* RenderProperty::BuildRenderPassList(NiGeometr
 }
 
 
-void FUN_00ba92c0();
+void NiSequenceStreamHelper_RegisterStreamables();
 // @fnv 0x00b70260
 // pdb: NiAlphaProperty::RegisterStreamables | NiAlphaProperty.obj | fnv360_0822_retail, vtable, high
 // pdb params: kStream
-void FUN_00b70260()
+void NiAlphaProperty_RegisterStreamables()
 {
-    FUN_00ba92c0();
+    NiSequenceStreamHelper_RegisterStreamables();
 }
 
 struct FUN_00b704b0_t
@@ -2278,10 +2279,10 @@ class S00b700d0_Geom : public NiObjectNET
         return (const S00b700d0_RTTI*)GetRTTI() == r;
     }
 
-    NiProperty* FUN_00a59d30(unsigned int);
-    void FUN_00a5b230(unsigned int);
+    NiProperty* NiAVObject_GetProperty(unsigned int);
+    void NiAVObject_RemoveProperty_2(unsigned int);
     void FUN_00439410(S00b700d0_Alpha*);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
 
     int unk18;
     int unk1C;
@@ -2364,9 +2365,9 @@ bool S00b700d0_Shader::ApplyAlphaProperty(S00b700d0_Geom* geom)
         {
             if ((data->usFlags & 0x1e) == 0xc && !(data->usFlags & 0x1e0))
             {
-                NiProperty* old = geom->FUN_00a59d30(0);
+                NiProperty* old = geom->NiAVObject_GetProperty(0);
                 if (old != 0)
-                    geom->FUN_00a5b230(0);
+                    geom->NiAVObject_RemoveProperty_2(0);
                 S00b700d0_Alpha* alpha = new S00b700d0_Alpha;
                 alpha->FUN_00439390((unsigned char)data->usFlags & 0xffffff01u);
                 alpha->FUN_004393c0((data->usFlags >> 9) & 1);
@@ -2374,7 +2375,7 @@ bool S00b700d0_Shader::ApplyAlphaProperty(S00b700d0_Geom* geom)
                 alpha->m_usFlags ^= (alpha->m_usFlags ^ data->usFlags) & 0x1c00;
                 alpha->m_ucAlphaThreshold = data->ucThreshold;
                 geom->FUN_00439410(alpha);
-                geom->FUN_00a5a040();
+                geom->NiAVObject_UpdateProperties();
                 SetBit(ulFlags[1], iLastRenderPassState, 0x80000);
             }
         }
@@ -2529,7 +2530,7 @@ struct Lighting30Packet4
 };
 void __cdecl ApplyLighting30Packet(const Lighting30Packet4*, bool);
 void __cdecl FUN_00bb95b0(unsigned int, RgbaColor);
-void __cdecl FUN_00bb95e0(unsigned int, RgbaColor, RgbaColor);
+void __cdecl Lighting30Shader_SetLight(unsigned int, RgbaColor, RgbaColor);
 
 struct WaterShaderStub
 {
@@ -2794,7 +2795,7 @@ extern float DAT_011f9190;
 extern double DAT_010784d0;
 extern double DAT_01026998;
 
-// Computes water surface and deep colors from WaterStub data and shader, then emits a lighting packet via ApplyLighting30Packet and FUN_00bb95e0.
+// Computes water surface and deep colors from WaterStub data and shader, then emits a lighting packet via ApplyLighting30Packet and Lighting30Shader_SetLight.
 // @fnv 0x00b70de0
 void __cdecl ApplyWaterLighting(unsigned int id, WaterStub* water, float scale)
 {
@@ -2849,7 +2850,7 @@ void __cdecl ApplyWaterLighting(unsigned int id, WaterStub* water, float scale)
     if (DAT_011f941e && !DAT_011f9427)
         multiplier *= DAT_011f9190;
     color = data->m_kDeepColor;
-    FUN_00bb95e0(id, first, RgbaColor(color.r * multiplier, color.g * multiplier, color.b * multiplier, w->fD4));
+    Lighting30Shader_SetLight(id, first, RgbaColor(color.r * multiplier, color.g * multiplier, color.b * multiplier, w->fD4));
 }
 }  // namespace fnv_00b70de0
 
@@ -3009,7 +3010,7 @@ struct Bdf3e0_list
     int unk08;
     int unk0c;
     int count;
-    void FUN_00ba9ee0(int a, int b, int c, int d, int e, int f, int g, int h);
+    void BSShaderProperty_RenderPassArray_Add(int a, int b, int c, int d, int e, int f, int g, int h);
 };
 
 struct Bdf3e0_cls;
@@ -3097,26 +3098,26 @@ struct Bdf3e0_cls
     int unk38;
     Bdf3e0_list* list;
     Bdf3e0_node* BSShaderLightingProperty_GetFirstActiveNonShadowLight(int* it);
-    Bdf3e0_node* FUN_00b70700(int* it);
-    void FUN_00bdf3e0(int a0, int a1, unsigned short* a2, char a3, char* a4, int a5, char a6);
+    Bdf3e0_node* BSShaderLightingProperty_GetNextActiveNonShadowLight(int* it);
+    void BSShaderPPLightingProperty_AddLandscapePasses_2x(int a0, int a1, unsigned short* a2, char a3, char* a4, int a5, char a6);
 };
 
-// Walks three node iterators past defined vectors, computes an id from vt->vEC and flags, and appends a list entry via FUN_00ba9ee0 or increments *a2.
+// Walks three node iterators past defined vectors, computes an id from vt->vEC and flags, and appends a list entry via BSShaderProperty_RenderPassArray_Add or increments *a2.
 // @fnv 0x00bdf3e0
 // pdb: BSShaderPPLightingProperty::AddLandscapePasses_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apGeom, apSunlight, asCount, abUpdateList, abFirst, abSpecular, abProjShadow
-void Bdf3e0_cls::FUN_00bdf3e0(int a0, int a1, unsigned short* apCount, char acMode, char* apFlag, int a5, char acAdjust)
+void Bdf3e0_cls::BSShaderPPLightingProperty_AddLandscapePasses_2x(int a0, int a1, unsigned short* apCount, char acMode, char* apFlag, int a5, char acAdjust)
 {
     int it = 0;
     Bdf3e0_node* p = BSShaderLightingProperty_GetFirstActiveNonShadowLight(&it);
     while (p && p->info->vec.isDef())
-        p = FUN_00b70700(&it);
-    Bdf3e0_node* q = FUN_00b70700(&it);
+        p = BSShaderLightingProperty_GetNextActiveNonShadowLight(&it);
+    Bdf3e0_node* q = BSShaderLightingProperty_GetNextActiveNonShadowLight(&it);
     while (q && q->info->vec.isDef())
-        q = FUN_00b70700(&it);
-    Bdf3e0_node* r = FUN_00b70700(&it);
+        q = BSShaderLightingProperty_GetNextActiveNonShadowLight(&it);
+    Bdf3e0_node* r = BSShaderLightingProperty_GetNextActiveNonShadowLight(&it);
     while (r && r->info->vec.isDef())
-        r = FUN_00b70700(&it);
+        r = BSShaderLightingProperty_GetNextActiveNonShadowLight(&it);
     unsigned short s = vt->vEC(this);
     int n = s < 7 ? s : 7;
     bool f = (flags & 0x100000) > 0;
@@ -3128,7 +3129,7 @@ void Bdf3e0_cls::FUN_00bdf3e0(int a0, int a1, unsigned short* apCount, char acMo
         if (f)
             id += 2;
         if (acMode == 1)
-            list->FUN_00ba9ee0(a0, id, 1, 1, a1, 0, 0, 0);
+            list->BSShaderProperty_RenderPassArray_Add(a0, id, 1, 1, a1, 0, 0, 0);
         else
             ++*apCount;
     }
@@ -3140,14 +3141,14 @@ void Bdf3e0_cls::FUN_00bdf3e0(int a0, int a1, unsigned short* apCount, char acMo
         if (f)
             id += 2;
         if (acMode == 1)
-            list->FUN_00ba9ee0(a0, id, 1, 4, a1, (int)p, (int)q, (int)r);
+            list->BSShaderProperty_RenderPassArray_Add(a0, id, 1, 4, a1, (int)p, (int)q, (int)r);
         else
             ++*apCount;
     }
     *apFlag = 0;
     if (acMode == 1 && DAT_011f94ab != 0 && !((flags & 0x4000) > 0))
     {
-        list->FUN_00ba9ee0(a0, 0x230, 0, 1, a1, 0, 0, 0);
+        list->BSShaderProperty_RenderPassArray_Add(a0, 0x230, 0, 1, a1, 0, 0, 0);
         list->arr[list->count - 1]->unk0b = 9;
     }
     else
@@ -3174,7 +3175,7 @@ struct S00b70680_Helper
 // @fnv 0x00b70680
 // pdb: BSShaderLightingProperty::GetNextActiveLight | BSShaderLightingProperty.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aitIter
-ShadowSceneLight* __stdcall FUN_00b70680(NiTListItem<ShadowSceneLight*>*& iter)
+ShadowSceneLight* __stdcall BSShaderLightingProperty_GetNextActiveLight(NiTListItem<ShadowSceneLight*>*& iter)
 {
     NiTListItem<ShadowSceneLight*>* node = iter;
     ShadowSceneLight* light = 0;
@@ -3531,8 +3532,8 @@ struct List_b71560
     Node_b71560* tail;
     Pool_b71560 pool;
     void MoveNodeBefore(Node_b71560* pos, Node_b71560* node);
-    Node_b71560* FUN_00b713c0(Node_b71560* node, Light_b71560* const& item);
-    Node_b71560* FUN_00b58570(Light_b71560* const& item);
+    Node_b71560* NiTPointerListBase_InsertBefore(Node_b71560* node, Light_b71560* const& item);
+    Node_b71560* NiTPointerListBase_AddTail(Light_b71560* const& item);
 };
 
 struct Obj_b71560
@@ -3587,7 +3588,7 @@ void Obj_b71560::InsertOrMoveNode(Light_b71560* item, void* a2)
                 m_list60.MoveNodeBefore(m_list60.tail, p78);
             return;
         }
-        m_list60.FUN_00b713c0(p78, item);
+        m_list60.NiTPointerListBase_InsertBefore(p78, item);
         m_b74 = true;
         return;
     }
@@ -3595,7 +3596,7 @@ void Obj_b71560::InsertOrMoveNode(Light_b71560* item, void* a2)
     Light_b71560* light = item;
     if (!FindNodeByItemValue(light, key, &a2))
     {
-        m_list60.FUN_00b58570(item);
+        m_list60.NiTPointerListBase_AddTail(item);
     }
     m_b74 = true;
     if (light->byteEC)
@@ -3604,7 +3605,7 @@ void Obj_b71560::InsertOrMoveNode(Light_b71560* item, void* a2)
     }
 }
 
-Node_b71560* List_b71560::FUN_00b58570(Light_b71560* const& item)
+Node_b71560* List_b71560::NiTPointerListBase_AddTail(Light_b71560* const& item)
 {
     Node_b71560* node = pool.FUN_0043a010();
     node->item = item;
@@ -3619,7 +3620,7 @@ Node_b71560* List_b71560::FUN_00b58570(Light_b71560* const& item)
     return node;
 }
 
-Node_b71560* List_b71560::FUN_00b713c0(Node_b71560* pos, Light_b71560* const& item)
+Node_b71560* List_b71560::NiTPointerListBase_InsertBefore(Node_b71560* pos, Light_b71560* const& item)
 {
     Node_b71560* node = pool.FUN_0043a010();
     node->item = item;

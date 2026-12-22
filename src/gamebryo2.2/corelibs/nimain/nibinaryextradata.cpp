@@ -15,7 +15,7 @@ extern int DAT_0102e394;
 
 // @fnv 0x00a7f8e0
 // pdb: NiBinaryExtraData::CreateObject | NiBinaryExtraData.obj | fnv360_0822_retail, caller_sim, medium
-void* __cdecl FUN_00a7f8e0()
+void* __cdecl NiBinaryExtraData_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x14);
     if (p)
@@ -83,17 +83,17 @@ struct NiBinaryExtraData : NiExtraData
     int unk08;
     char* m_pData;
     unsigned int m_uiSize;
-    void FUN_00a7b4a0(NiStream& stream);
-    void FUN_00a7f9a0(NiStream& stream);
+    void NiExtraData_LoadBinary(NiStream& stream);
+    void LoadBinary(NiStream& stream);
 };
 
-// Calls FUN_00a7b4a0, reads m_uiSize from the stream, and if nonzero allocates m_pData and reads m_uiSize bytes into it.
+// Calls NiExtraData_LoadBinary, reads m_uiSize from the stream, and if nonzero allocates m_pData and reads m_uiSize bytes into it.
 // @fnv 0x00a7f9a0
 // pdb: NiBinaryExtraData::LoadBinary | NiBinaryExtraData.obj | fnv360_0822_retail, vtable, high
 // pdb params: kStream
-void NiBinaryExtraData::FUN_00a7f9a0(NiStream& stream)
+void NiBinaryExtraData::LoadBinary(NiStream& stream)
 {
-    FUN_00a7b4a0(stream);
+    NiExtraData_LoadBinary(stream);
     ReadBinaryValue(stream, m_uiSize);
     if (m_uiSize <= 0)
         return;
@@ -319,8 +319,8 @@ struct FUN_00a7fa90_obj
     unsigned short m_w0A;
     unsigned short unk0C;
     unsigned short m_w0E;
-    void FUN_0096ad30(unsigned int a);
-    void FUN_0096ae90(unsigned int a, void** out);
+    void NiTArray_SetSize(unsigned int a);
+    void NiTArray_SetAt_4(unsigned int a, void** out);
 };
 
 struct FUN_00a7fa90_cls
@@ -330,35 +330,35 @@ struct FUN_00a7fa90_cls
     unsigned int unk08;
     unsigned int unk0C;
     void* m_p10;
-    void FUN_00a7b580(FUN_00a7fa90_obj* s);
-    void FUN_00a7fa90(FUN_00a7fa90_obj* s);
+    void NiExtraData_GetViewerStrings(FUN_00a7fa90_obj* s);
+    void NiBinaryExtraData_GetViewerStrings(FUN_00a7fa90_obj* s);
 };
 
 extern unsigned int DAT_011f4ab8;
 extern char str_0109df4c[];
-void* __cdecl FUN_00a7d330(unsigned int v);
-void* __cdecl FUN_00a7d510(const char* fmt, void* v);
+void* __cdecl NiGetViewerString_2(unsigned int v);
+void* __cdecl NiGetViewerString_9(const char* fmt, void* v);
 
 // @fnv 0x00a7fa90
 // pdb: NiBinaryExtraData::GetViewerStrings | NiBinaryExtraData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pStrings
-void FUN_00a7fa90_cls::FUN_00a7fa90(FUN_00a7fa90_obj* pObj)
+void FUN_00a7fa90_cls::NiBinaryExtraData_GetViewerStrings(FUN_00a7fa90_obj* pObj)
 {
-    FUN_00a7b580(pObj);
-    void* r = FUN_00a7d330(DAT_011f4ab8);
+    NiExtraData_GetViewerStrings(pObj);
+    void* r = NiGetViewerString_2(DAT_011f4ab8);
     unsigned int a = pObj->m_w0A;
     if (a >= pObj->m_w08)
     {
-        pObj->FUN_0096ad30(a + pObj->m_w0E);
+        pObj->NiTArray_SetSize(a + pObj->m_w0E);
     }
-    pObj->FUN_0096ae90(a, &r);
-    r = FUN_00a7d510(str_0109df4c, m_p10);
+    pObj->NiTArray_SetAt_4(a, &r);
+    r = NiGetViewerString_9(str_0109df4c, m_p10);
     a = pObj->m_w0A;
     if (a >= pObj->m_w08)
     {
-        pObj->FUN_0096ad30(a + pObj->m_w0E);
+        pObj->NiTArray_SetSize(a + pObj->m_w0E);
     }
-    pObj->FUN_0096ae90(a, &r);
+    pObj->NiTArray_SetAt_4(a, &r);
 }
 
 struct FUN_00cb9c70_cls
@@ -367,12 +367,12 @@ struct FUN_00cb9c70_cls
 };
 struct FUN_00a89ae0_shell
 {
-    bool FUN_00a89ae0(int);
+    bool Character_LoadGame_2(int);
 };
 // @fnv 0x00a89ae0
 // pdb: Character::LoadGame | Character.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: aiFlags, aiCurrentFlags
-bool FUN_00a89ae0_shell::FUN_00a89ae0(int a)
+bool FUN_00a89ae0_shell::Character_LoadGame_2(int a)
 {
     return ((FUN_00cb9c70_cls*)this)->Check(a);
 }

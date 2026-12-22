@@ -236,7 +236,7 @@ struct AudioHolder
     int unk0c;
     AudioAllocator* m_pAllocator;
 };
-int __cdecl FUN_00cbfe20(float v);
+int __cdecl hkMath_hkFloorToInt(float v);
 // FUN_00e09540 - compute the level of an object from its bounding box.
 //
 // this : the object
@@ -595,7 +595,7 @@ static void FUN_00e08320(BvArray<BvFixup>* destination, BvArray<BvFixup>* source
         out->offset = source->m_data[i].offset + adjustment;
     }
 }
-static int FUN_00e08380(BvTree* tree, FUN_00e065f0* source, BvArray<int>* refs, FUN_00e065f0* destination);
+static int copyCodeAndEmbedTerminals(BvTree* tree, FUN_00e065f0* source, BvArray<int>* refs, FUN_00e065f0* destination);
 inline void* operator new(unsigned int, void* p)
 {
     return p;
@@ -751,7 +751,7 @@ struct P154Tree
 struct CodeCopySource : FUN_00e065f0
 {
 };
-static int FUN_00e08380(BvTree* tree, CodeCopySource* source, BvArray<int>* refs, FUN_00e065f0* destination);
+static int copyCodeAndEmbedTerminals(BvTree* tree, CodeCopySource* source, BvArray<int>* refs, FUN_00e065f0* destination);
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 struct ObjectWriter
 {
@@ -871,7 +871,7 @@ struct __declspec(align(8)) MyRegion : public MyBounds
     void FUN_00e09540() throw();
     void FUN_00e095d0(MyBounds* src, S_00e07da0_Node* node, void* p) throw();
 };
-extern "C" void __cdecl FUN_00e08380(AssemblerHelper*, ObjectWriter*, void*) throw();
+extern "C" void __cdecl copyCodeAndEmbedTerminals(AssemblerHelper*, ObjectWriter*, void*) throw();
 struct Tree : public FUN_00e09640_class
 {
     virtual void vf04() throw();
@@ -1001,7 +1001,7 @@ union hkVector4Copy
 
 hkReal hkMath_hkFloor(hkReal f);
 int hkMath_hkFloatToInt(hkReal f);
-int FUN_00cbfe20(hkReal f);
+int hkMath_hkFloorToInt(hkReal f);
 
 struct QuantNode
 {
@@ -1089,11 +1089,11 @@ static __forceinline int clampIndex(int i)
 // @f3 0x00a87330
 extern const double DAT_00dc0ac0;
 extern const double DAT_00e88620;
-extern float __cdecl FUN_00954ba0(float);
-extern int __cdecl FUN_00954d20(float);
+extern float __cdecl hkMath_hkFloor_2(float);
+extern int __cdecl hkMath_hkFloatToInt_2(float);
 extern int __cdecl FUN_00954c40(float);
 static __forceinline int QuantizeCellNative(float scale,double x) {
-    return FUN_00954d20(FUN_00954ba0(float(x*scale)));
+    return hkMath_hkFloatToInt_2(hkMath_hkFloor_2(float(x*scale)));
 }
 // pdb: hkpMoppDefaultAssembler::findPlanes | hkpMoppDefaultAssembler.obj | fnv360_0822_retail, uconst + bridge(uconst|uconst) + skyrim(uconst), high
 void KdQuantizer::hkpMoppDefaultAssembler_findPlanes(const QuantNode* node, const KdRegion* region, int* hiOut, int* loOut)

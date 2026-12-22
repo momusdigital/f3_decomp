@@ -586,7 +586,7 @@ template <class T> __forceinline void SolFreeStack(T* p)
 {
     SolRouter::GetMonitorStream().stack().deallocate(p);
 }
-extern void __cdecl FUN_00c908c0(SolHeap&, void*, int, int);
+extern void __cdecl InitSetting_iMaxArrowsInQuiver(SolHeap&, void*, int, int);
 extern void __cdecl FUN_00d2cc70(void*, const void*, int);
 extern char DAT_011b4284, DAT_01268ad4;
 struct SolSortState
@@ -679,7 +679,7 @@ template <class T> struct SolArrayBase
         {
             int twice = 2 * available;
             int target = n < twice ? twice : n;
-            FUN_00c908c0(heap, this, target, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(heap, this, target, sizeof(T));
         }
     }
     __forceinline void setSizeWith(SolHeap& heap, int n)
@@ -818,7 +818,7 @@ struct SolUpdater : SolAgent
 {
     SolArray<SolEntry> m_kEntries;
     SolBox m_kBoundingBox;
-    void FUN_00d2fac0(const SolBody&, const SolBody&, const SolInput&, SolOwner&);
+    void hkpBvTreeAgent_prepareCollisionPartners(const SolBody&, const SolBody&, const SolInput&, SolOwner&);
 };
 
 struct SolChildState
@@ -966,6 +966,7 @@ template <class E> struct SolMerge
     }
 };
 // @f3 0x009b8230
+// name: medium confidence, the symbol link and a separate reading agree
 // 0x009b8230: Havok 5.5.0 hkpBvTreeAgent::prepareCollisionPartners (hkpCollide.lib, hkpBvTreeAgent.obj).
 // The classes and inline definitions in namespace hk_009b8230 are the SDK's own, cut down to what this function uses;
 // hkpAgentDispatchUtil, hkAgentDispatchUtilHelper and the body are written from the SDK's unoptimized library object.
@@ -1136,7 +1137,7 @@ class hkThreadMemory
 	public:
 		        class MustEndWithSemiColon;
 		void* FUN_008f6d30( int nbytes, HK_MEMORY_CLASS cl );
-		void FUN_008f6d90(void*, int nbytes, HK_MEMORY_CLASS );
+		void hkThreadMemory_deallocateChunk(void*, int nbytes, HK_MEMORY_CLASS );
 		__forceinline void* allocateStack(int nbytes);
 		__forceinline void deallocateStack(void* p);
 		virtual void* alignedAllocate(int alignment, int nbytes, HK_MEMORY_CLASS cl);
@@ -1233,7 +1234,7 @@ class hkOstream;
 
 namespace hkArrayUtil
 {
-	void __cdecl FUN_00901e90(void*, int numElem, int sizeElem);
+	void __cdecl hkArrayUtil__reserve(void*, int numElem, int sizeElem);
 	void __cdecl _reserveMore(void* array, int sizeElem);
 	void __cdecl _reduce(void* array, int sizeElem, char* inplaceMem, int requestedCapacity);
 }
@@ -1243,7 +1244,7 @@ template <typename T> class hkObjectArray;
 template <typename T>
 class hkArray
 {
-		friend void __cdecl hkArrayUtil::FUN_00901e90(void*, int numElem, int sizeElem);
+		friend void __cdecl hkArrayUtil::hkArrayUtil__reserve(void*, int numElem, int sizeElem);
 		friend void __cdecl hkArrayUtil::_reserveMore(void* array, int sizeElem);
 		friend void __cdecl hkArrayUtil::_reduce(void* array, int sizeElem, char* inplaceMem, int requestedCapacity);
 		friend class hkObjectArray< hkArray<T> >;
@@ -1338,7 +1339,7 @@ __forceinline void hkArray<T>::releaseMemory()
 {
 	if( (m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
 	{
-		hkThreadMemory::getInstance().FUN_008f6d90( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
+		hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk( m_data, getCapacity() * int(sizeof(T)), HK_MEMORY_CLASS_ARRAY);
 	}
 }
 
@@ -1389,7 +1390,7 @@ __forceinline void hkArray<T>::reserve(int n)
 	{
 		int cap2 = 2 * capacity;
 		int newSize = (n < cap2) ? cap2 : n;
-		hkArrayUtil::FUN_00901e90(this, newSize, sizeof(T));
+		hkArrayUtil::hkArrayUtil__reserve(this, newSize, sizeof(T));
 	}
 }
 
@@ -2168,7 +2169,7 @@ class hkpNullAgent : public hkpCollisionAgent
 		virtual void linearCast( const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpLinearCastCollisionInput& input, hkpCdPointCollector& collector, hkpCdPointCollector* startCollector ){ }
 		virtual void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result){}
 		virtual void cleanup(hkpConstraintOwner& info){}
-		static hkpNullAgent* __cdecl FUN_00990590();
+		static hkpNullAgent* __cdecl hkpNullAgent_getNullAgent();
 };
 
 template <typename T>
@@ -2202,7 +2203,7 @@ namespace hkAlgorithm
 	{
 		quickSort( pArr, iSize, less<T>() );
 	}
-	void __cdecl FUN_009b5910(unsigned int *pArr, int d, int h, less<unsigned int> cmpLess);
+	void __cdecl hkAlgorithm_quickSortRecursive_7(unsigned int *pArr, int d, int h, less<unsigned int> cmpLess);
 }
 
 namespace hkAlgorithm
@@ -2214,7 +2215,7 @@ void __cdecl quickSort(T *pArr, int iSize, L cmpLess)
 	{
 		int	low = 0;
 		int high = iSize - 1;
-		FUN_009b5910(pArr,low,high, cmpLess);
+		hkAlgorithm_quickSortRecursive_7(pArr,low,high, cmpLess);
 	}
 }
 }
@@ -2362,7 +2363,7 @@ void __cdecl hkpAgentDispatchUtil<KEY,ENTRY,HELPER>::update( hkArray<ENTRY>& ent
 			}
 			else
 			{
-				newEntry->m_collisionAgent = hkpNullAgent::FUN_00990590();
+				newEntry->m_collisionAgent = hkpNullAgent::hkpNullAgent_getNullAgent();
 			}
 			newEntry->setKey( *newKey );
 			newEntry++;
@@ -2394,7 +2395,7 @@ void __cdecl hkpAgentDispatchUtil<KEY,ENTRY,HELPER>::update( hkArray<ENTRY>& ent
 		}
 		else
 		{
-			newEntry->m_collisionAgent = hkpNullAgent::FUN_00990590();
+			newEntry->m_collisionAgent = hkpNullAgent::hkpNullAgent_getNullAgent();
 		}
 		newEntry->setKey( *newKey );
 		newEntry++;
@@ -2460,7 +2461,7 @@ nextEntry:;
 			}
 			else
 			{
-				entry->m_collisionAgent = hkpNullAgent::FUN_00990590();
+				entry->m_collisionAgent = hkpNullAgent::hkpNullAgent_getNullAgent();
 			}
 			entry->setKey( *key );
 			entryEnd = entries.end();
@@ -2490,7 +2491,7 @@ class hkAgentDispatchUtilHelper
 }
 
 // pdb: hkpBvTreeAgent::prepareCollisionPartners | hkpBvTreeAgent.obj | tesv_win, caller_sim, low
-void SolUpdater::FUN_00d2fac0( const SolBody& bodyA, const SolBody& bodyB, const SolInput& input, SolOwner& constraintOwner )
+void SolUpdater::hkpBvTreeAgent_prepareCollisionPartners( const SolBody& bodyA, const SolBody& bodyB, const SolInput& input, SolOwner& constraintOwner )
 {
 	using namespace hk_009b8230;
 	hkpBvTreeAgent& agent = reinterpret_cast<hkpBvTreeAgent&>( *this );

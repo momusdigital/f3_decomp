@@ -34,7 +34,7 @@ struct BlockPoolMemoryRouter
 };
 
 extern "C" BlockPoolMemoryRouter& __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(BlockPoolAllocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(BlockPoolAllocator* alloc, void* array, int numElements, int sizeElem);
 void __cdecl ResizeAudioStream(void* alloc, void* array, int sizeElem);
 
 struct BlockPoolBlock
@@ -78,7 +78,7 @@ struct BlockPoolArray
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(BlockPoolBlock*));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(BlockPoolBlock*));
         }
     }
 
@@ -2151,13 +2151,13 @@ struct hkThreadMemoryF3
     int m_maxNumElemsOnFreeList;
     hkFreeListF3 m_free_list[17];
 
-    void FUN_008f6890(int row, void* p, int memClass);
-    void FUN_008f6d90(void* p, int nbytes, int memClass);
+    void hkThreadMemory_onRowFull(int row, void* p, int memClass);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int memClass);
 
     __forceinline void deallocateBlock512(void* p)
     {
         if (m_free_list[12].m_numElem >= m_maxNumElemsOnFreeList)
-            FUN_008f6890(12, p, 0x1f);
+            hkThreadMemory_onRowFull(12, p, 0x1f);
         else
             m_free_list[12].put(p);
     }
@@ -2230,7 +2230,7 @@ finished:
     {
         int n = blocks->m_iCapacityState & 0x3fffffff;
         hkThreadMemoryF3* mem = (hkThreadMemoryF3*)TlsGetValue(DAT_010f3170);
-        mem->FUN_008f6d90(blocks->m_data, n * 4, 0x17);
+        mem->hkThreadMemory_deallocateChunk(blocks->m_data, n * 4, 0x17);
     }
     else
     {
@@ -2274,7 +2274,7 @@ extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
 
 struct ThreadStreamMemory : hkThreadMemoryF3
 {
-    void* __thiscall FUN_008f6800(int, int);
+    void* __thiscall hkThreadMemory_onRowEmpty(int, int);
 
     __forceinline void* allocate()
     {
@@ -2286,14 +2286,14 @@ struct ThreadStreamMemory : hkThreadMemoryF3
             pool.m_head = *(void**)p;
             return p;
         }
-        return FUN_008f6800(12, 31);
+        return hkThreadMemory_onRowEmpty(12, 31);
     }
 
     __forceinline void release(void* p)
     {
         hkFreeListF3& pool = m_free_list[12];
         if (*(volatile int*)&pool.m_numElem >= m_maxNumElemsOnFreeList)
-            FUN_008f6890(12, p, 31);
+            hkThreadMemory_onRowFull(12, p, 31);
         else
             pool.put(p);
     }
@@ -2304,7 +2304,7 @@ __forceinline ThreadStreamMemory* memory()
     return (ThreadStreamMemory*)DAT_00fdf044(DAT_010f3170);
 }
 
-void __cdecl FUN_00901e90(BlockPoolArray*, int, int);
+void __cdecl hkArrayUtil__reserve(BlockPoolArray*, int, int);
 
 __forceinline void grow(BlockPoolArray* a, int n)
 {
@@ -2313,7 +2313,7 @@ __forceinline void grow(BlockPoolArray* a, int n)
     {
         int cap2 = 2 * cap;
         int newSize = (n < cap2) ? cap2 : n;
-        FUN_00901e90(a, newSize, sizeof(BlockPoolBlock*));
+        hkArrayUtil__reserve(a, newSize, sizeof(BlockPoolBlock*));
     }
 }
 

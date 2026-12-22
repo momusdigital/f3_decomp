@@ -92,12 +92,12 @@ void* __thiscall FUN_00c26380_shell::DestroyIfFlagged(unsigned int flags)
 
 struct FUN_00c25db0_shell : BSStripPSysData
 {
-    unsigned short __thiscall FUN_00c25db0(unsigned short index);
+    unsigned short __thiscall BSStripPSysData_GetPointCount(unsigned short index);
 };
 // @fnv 0x00c25db0
 // pdb: BSStripPSysData::GetPointCount | BSStripPSysData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: ausParticle
-unsigned short __thiscall FUN_00c25db0_shell::FUN_00c25db0(unsigned short index)
+unsigned short __thiscall FUN_00c25db0_shell::BSStripPSysData_GetPointCount(unsigned short index)
 {
     return pStripList[index].usPointCount;
 }
@@ -807,10 +807,10 @@ struct ArrHdr
     }
 };
 extern "C" void* g_01202680;
-extern "C" void* __cdecl FUN_00a7d330(void*);
-extern "C" void* __cdecl FUN_00a7d490(const char*, unsigned int);
-extern "C" void* __cdecl FUN_00a7d550(const char*, float);
-extern "C" void* __cdecl FUN_00a7d370(const char*, unsigned int);
+extern "C" void* __cdecl NiGetViewerString_2(void*);
+extern "C" void* __cdecl NiGetViewerString_7(const char*, unsigned int);
+extern "C" void* __cdecl NiGetViewerString_10(const char*, float);
+extern "C" void* __cdecl NiGetViewerString_3(const char*, unsigned int);
 extern "C" char str_010be5ec[], str_010be5dc[], str_010be5d0[], str_010be5c4[];
 struct FUN_00c26630_cls
 {
@@ -849,26 +849,26 @@ struct FUN_00c26630_cls
     unsigned short m80, unk82;
     float m84, m88;
     unsigned char m8c;
-    void FUN_00c255b0(struct ArrHdr* a);
-    void FUN_00c26630(void* p);
+    void NiPSysData_GetViewerStrings(struct ArrHdr* a);
+    void BSStripPSysData_GetViewerStrings(void* p);
 };
-// Calls FUN_00c255b0 on the array, then appends entries built from g_01202680, m80, m84, m88 and m8c via the FUN_00a7d3xx/d4xx/d5xx helpers.
+// Calls NiPSysData_GetViewerStrings on the array, then appends entries built from g_01202680, m80, m84, m88 and m8c via the FUN_00a7d3xx/d4xx/d5xx helpers.
 // @f3 0x00ac5c50
 // pdb: BSStripPSysData::GetViewerStrings | BSStripPSysData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00c26630_cls::FUN_00c26630(void* pArray)
+void FUN_00c26630_cls::BSStripPSysData_GetViewerStrings(void* pArray)
 {
     ArrHdr* a = (ArrHdr*)pArray;
-    FUN_00c255b0(a);
-    pArray = FUN_00a7d330(g_01202680);
+    NiPSysData_GetViewerStrings(a);
+    pArray = NiGetViewerString_2(g_01202680);
     a->Add(pArray);
-    pArray = FUN_00a7d490(str_010be5ec, m80);
+    pArray = NiGetViewerString_7(str_010be5ec, m80);
     a->Add(pArray);
-    pArray = FUN_00a7d550(str_010be5dc, m84);
+    pArray = NiGetViewerString_10(str_010be5dc, m84);
     a->Add(pArray);
-    pArray = FUN_00a7d550(str_010be5d0, m88);
+    pArray = NiGetViewerString_10(str_010be5d0, m88);
     a->Add(pArray);
-    pArray = FUN_00a7d370(str_010be5c4, m8c);
+    pArray = NiGetViewerString_3(str_010be5c4, m8c);
     a->Add(pArray);
 }
 
@@ -880,11 +880,11 @@ struct NiPSysData
 };
 struct FUN_00a817b0_shell : NiPSysData
 {
-    bool __thiscall FUN_00a817b0(NiStream& a);
+    bool __thiscall BGSMoviePlayer_PauseMusic(NiStream& a);
 };
 // @fnv 0x00a817b0
 // pdb: BGSMoviePlayer::PauseMusic | BGSMoviePlayer.obj | fnv360_0822_retail, objrun, medium
-bool __thiscall FUN_00a817b0_shell::FUN_00a817b0(NiStream& a)
+bool __thiscall FUN_00a817b0_shell::BGSMoviePlayer_PauseMusic(NiStream& a)
 {
     return RegisterStreamables(a);
 }
@@ -1160,7 +1160,7 @@ void FUN_00c26410_cls::BSStripPSysData_LoadBinary(S_00c26410_Stream* pkStream)
 }
 
 extern const void* DAT_010be514[];
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct StripBaseConstructorC263
 {
@@ -1178,7 +1178,7 @@ struct StripCloneC263 : S_00c26000_Strip
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 
     StripCloneC263* BSStripPSysData_CreateClone(S_00c26000_Proc& cloning);

@@ -9,7 +9,7 @@ extern NiRTTI g_011f3ee0;
 
 // @fnv 0x00a43ab0
 // pdb: NiBillboardNode::GetRTTI | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
-NiRTTI* __cdecl FUN_00a43ab0()
+NiRTTI* __cdecl NiBillboardNode_GetRTTI()
 {
     return &g_011f3ee0;
 }
@@ -63,7 +63,7 @@ BSRotAccumTransfInterpolator* CreateRotAccumTransfInterpolator()
 
 extern int DAT_011a9ea4;
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct FUN_00a3fa30_cls
 {
@@ -107,7 +107,7 @@ struct FUN_00a43e90_cls
 // pdb: BSRotAccumTransfInterpolator::CreateClone | BSRotAccumTransfInterpolator.obj | tesv_win, objrun_open, low
 BSRotAccumTransfInterpolator* FUN_00a43e90_cls::CreateInterpolator(int a)
 {
-    BSRotAccumTransfInterpolator* obj = (BSRotAccumTransfInterpolator*)FUN_00aa13e0(0x58);
+    BSRotAccumTransfInterpolator* obj = (BSRotAccumTransfInterpolator*)NiMemObject_OperatorNew(0x58);
     if (obj != 0)
     {
         ((FUN_00a3fa30_cls*)obj)->FUN_00a3fa30(0);
@@ -167,7 +167,7 @@ struct BaseInterp
         return 0;
     }
 
-    void __thiscall FUN_00a43330(int a);
+    void __thiscall BSMultiBoundOBB_LinkObject(int a);
 };
 
 struct FUN_00a43ac0_Class : BaseInterp
@@ -178,14 +178,14 @@ struct FUN_00a43ac0_Class : BaseInterp
     void __thiscall BSRotAccumTransfInterpolator_LinkObject(int a);
 };
 
-// Calls FUN_00a43330, then copies the first rotation key's quaternion into m_kRotValue when rotation keys exist.
+// Calls BSMultiBoundOBB_LinkObject, then copies the first rotation key's quaternion into m_kRotValue when rotation keys exist.
 // @fnv 0x00a43ac0
 // pdb: BSRotAccumTransfInterpolator::LinkObject | BSRotAccumTransfInterpolator.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: arStream
 // pdb: BSRotAccumTransfInterpolator::LinkObject | BSRotAccumTransfInterpolator.obj | fnv360_0822_retail, caller_sim, high (was: UpdateRotValue)
 void FUN_00a43ac0_Class::BSRotAccumTransfInterpolator_LinkObject(int a)
 {
-    FUN_00a43330(a);
+    BSMultiBoundOBB_LinkObject(a);
     unsigned int uiNumKeys;
     int eType;
     unsigned char ucSize;
@@ -196,40 +196,40 @@ void FUN_00a43ac0_Class::BSRotAccumTransfInterpolator_LinkObject(int a)
     }
 }
 
-void __cdecl FUN_00a3f7b0();
+void __cdecl TESFaction_ClearRankDataList();
 // @fnv 0x00a43a70
 // pdb: TESFaction::ClearData | TESFaction.obj | fnv360_0822_retail, vtable, medium
-void __cdecl FUN_00a43a70()
+void __cdecl TESFaction_ClearData()
 {
-    FUN_00a3f7b0();
+    TESFaction_ClearRankDataList();
 }
 
-extern void __cdecl FUN_00a3f870();
+extern void __cdecl TESObject_UnClone3D();
 
 // @fnv 0x00a43a80
 // pdb: TESNPC::UnClone3D | TESNPC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRequester
-void __cdecl FUN_00a43a80()
+void __cdecl TESNPC_UnClone3D()
 {
-    FUN_00a3f870();
+    TESObject_UnClone3D();
 }
 
 void __cdecl FUN_00a3f8a0();
 // @fnv 0x00a43a90
 // pdb: TESSkill::InitializeData | TESSkill.obj | fnv360_0822_retail, vtable, medium
-void __cdecl FUN_00a43a90()
+void __cdecl TESSkill_InitializeData()
 {
     FUN_00a3f8a0();
 }
 
-extern void FUN_00a3f8d0();
+extern void TESTopicInfo_GetResponseList();
 
 // @fnv 0x00a43aa0
 // pdb: TESTopicInfo::CloneResponseList | TESTopicInfo.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aResponseListWrapper
-void FUN_00a43aa0()
+void TESTopicInfo_CloneResponseList()
 {
-    FUN_00a3f8d0();
+    TESTopicInfo_GetResponseList();
 }
 
 #include <string.h>
@@ -255,7 +255,7 @@ struct QuaternionValue
         return r;
     }
     void FUN_00a38560();
-    void FUN_00a6df40(const void*);
+    void NiQuaternion_FromRotation(const void*);
 };
 struct QQuatOps : QuaternionValue
 {
@@ -315,7 +315,7 @@ struct RotAccumInterpolator
     unsigned short unk46;
     QuaternionValue previousRotation;
     void* FUN_00a3f990(unsigned int*, int*, unsigned char*);
-    void* FUN_0058cb00(unsigned int*, int*, unsigned char*);
+    void* NiTransformInterpolator_GetRotData(unsigned int*, int*, unsigned char*);
     void* FUN_00a3f9e0(unsigned int*, int*, unsigned char*);
     bool Evaluate(float time, RotationObject* object, TransformValue& result);
 };
@@ -347,7 +347,7 @@ bool RotAccumInterpolator::Evaluate(float time, RotationObject* object, Transfor
         value.position = FUN_00a27490(time, keys, type, count, index, stride);
         positionIndex = (unsigned short)index;
     }
-    keys = FUN_0058cb00(&count, &type, &stride);
+    keys = NiTransformInterpolator_GetRotData(&count, &type, &stride);
     if (count > 0)
     {
         index = rotationIndex;
@@ -356,7 +356,7 @@ bool RotAccumInterpolator::Evaluate(float time, RotationObject* object, Transfor
         {
             QQuatOps delta = rotation.FUN_00a2bcf0(FUN_00a6dc00(previousRotation));
             QQuatOps objectRotation;
-            objectRotation.FUN_00a6df40(&object->matrix00);
+            objectRotation.NiQuaternion_FromRotation(&object->matrix00);
             (QuaternionValue&)objectRotation = objectRotation.FUN_00a2bcf0(delta);
             objectRotation.FUN_00a38560();
             value.rotation = objectRotation;
@@ -395,7 +395,7 @@ struct a43df0_Counted
     int refCount;
 };
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00a43df0_cls
 {
@@ -423,13 +423,13 @@ struct FUN_00a43df0_cls
     int unk54;
 
     void BaseCleanup();
-    FUN_00a43df0_cls* FUN_00a43df0(unsigned char acFlags);
+    FUN_00a43df0_cls* BSRotAccumTransfInterpolator_ScalarDeletingDestructor(unsigned char acFlags);
 };
 
-// Decrements the referenced object's count and calls Release at zero, then calls BaseCleanup and FUN_00aa1460 when bit 0 is set.
+// Decrements the referenced object's count and calls Release at zero, then calls BaseCleanup and NiMemObject_OperatorDelete when bit 0 is set.
 // @fnv 0x00a43df0
 // pdb: BSRotAccumTransfInterpolator::`scalar deleting destructor' | BSRotAccumTransfInterpolator.obj | fnv360_0721_beta, objrun_open, high
-FUN_00a43df0_cls* FUN_00a43df0_cls::FUN_00a43df0(unsigned char acFlags)
+FUN_00a43df0_cls* FUN_00a43df0_cls::BSRotAccumTransfInterpolator_ScalarDeletingDestructor(unsigned char acFlags)
 {
     *(volatile int*)&m_vptr = (int)&DAT_01097af4;
     a43df0_Counted* pCounted = *(a43df0_Counted* volatile*)&m_pCounted;
@@ -443,7 +443,7 @@ FUN_00a43df0_cls* FUN_00a43df0_cls::FUN_00a43df0(unsigned char acFlags)
     BaseCleanup();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x58);
+        NiMemObject_OperatorDelete(this, 0x58);
     }
     return this;
 }

@@ -16,14 +16,15 @@ extern "C" const NiRTTI* __cdecl FUN_00a75f30()
 class NiTriStripsDataWork : public NiTriStripsData
 {
   public:
-    void FUN_00a75f40(unsigned short& rNumStrips, const unsigned short*& rStripLengths,
+    void NiTriStripsData_GetStripData(unsigned short& rNumStrips, const unsigned short*& rStripLengths,
                       const unsigned short*& rStripLists, unsigned int& rNumIndices);
 };
 
 // @fnv 0x00a75f40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriStripsData::GetStripData | NiTriStripsData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: usStrips, pusStripLengths, pusTriList, uiStripLengthSum
-void NiTriStripsDataWork::FUN_00a75f40(unsigned short& rNumStrips, const unsigned short*& rStripLengths,
+void NiTriStripsDataWork::NiTriStripsData_GetStripData(unsigned short& rNumStrips, const unsigned short*& rStripLengths,
                                        const unsigned short*& rStripLists, unsigned int& rNumIndices)
 {
     rNumStrips = m_usStrips;

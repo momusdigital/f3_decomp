@@ -9,7 +9,7 @@ struct NiTimeController
 struct NiLookAtController : NiTimeController
 {
     virtual ~NiLookAtController();
-    void* FUN_00a4cd40(unsigned int flags);
+    void* MagicModelHitEffect_ScalarDeletingDestructor(unsigned int flags);
 };
 
 void __cdecl FUN_00a6d290();
@@ -17,8 +17,9 @@ extern "C" void __cdecl _delete(void* p, unsigned int flags);
 
 // Calls FUN_00a6d290, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a4cd40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: MagicModelHitEffect::`scalar deleting destructor' | MagicModelHitEffect.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: bhkEntity::RemoveContactListener)
-void* __thiscall NiLookAtController::FUN_00a4cd40(unsigned int flags)
+void* __thiscall NiLookAtController::MagicModelHitEffect_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00a6d290();
     if (flags & 1)
@@ -48,12 +49,13 @@ struct NiLookAtController : NiTimeController
 {
     char _pad[0x34];
     NiAVObject* m_pkLookAt;
-    void FUN_00a4c840(NiStream&);
+    void NiLookAtController_LinkObject(NiStream&);
 };
 
 // @fnv 0x00a4c840
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLookAtController::LinkObject | NiLookAtController.obj | tesv_win, hash, low
-void NiLookAtController::FUN_00a4c840(NiStream& stream)
+void NiLookAtController::NiLookAtController_LinkObject(NiStream& stream)
 {
     NiTimeController::LinkObject(stream);
     m_pkLookAt = static_cast<NiAVObject*>(stream.GetLoadedObject());
@@ -66,7 +68,7 @@ struct NiStream
 };
 struct TCReg
 {
-    bool __thiscall FUN_00a6d0f0(NiStream&);
+    bool __thiscall NiTimeController_RegisterStreamables(NiStream&);
 };
 struct FakeAV
 {
@@ -97,13 +99,13 @@ struct S00a4c860
 {
     char _p[0x38];
     FakeAV* m;
-    bool __thiscall FUN_00a4c860(NiStream&);
+    bool __thiscall NiLookAtController_RegisterStreamables(NiStream&);
 };
 // @fnv 0x00a4c860
 // pdb: NiLookAtController::RegisterStreamables | NiLookAtController.obj | tesv_win, objrun, medium
-bool __thiscall S00a4c860::FUN_00a4c860(NiStream& s)
+bool __thiscall S00a4c860::NiLookAtController_RegisterStreamables(NiStream& s)
 {
-    if (!((TCReg*)this)->FUN_00a6d0f0(s))
+    if (!((TCReg*)this)->NiTimeController_RegisterStreamables(s))
         return false;
     if (m)
         m->v21(s);
@@ -302,16 +304,17 @@ struct LookAt : BaseLoad
     unsigned int unk2c;
     unsigned int unk30;
     unsigned short flags;
-    void FUN_00a4ce20(NiStream& stream);
+    void NiLookAtController_LoadBinary(NiStream& stream);
 };
 // @f3 0x008c6d60
+// name: medium confidence, the symbol link and a separate reading agree
 struct FnvBaseLoadStd
 {
-    void FUN_008381d0(NiStream& stream);
+    void NiTimeController_LoadBinary(NiStream& stream);
 };
 struct FnvStreamFinishStd
 {
-    void FUN_0082b560();
+    void NiStream_ReadLinkID_2();
 };
 struct BinaryInputRead : BinaryInput
 {
@@ -324,9 +327,9 @@ struct BinaryInputRead : BinaryInput
 
 // pdb: NiLookAtController::LoadBinary | NiLookAtController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void LookAt::FUN_00a4ce20(NiStream& stream)
+void LookAt::NiLookAtController_LoadBinary(NiStream& stream)
 {
-    reinterpret_cast<FnvBaseLoadStd*>(this)->FUN_008381d0(stream);
+    reinterpret_cast<FnvBaseLoadStd*>(this)->NiTimeController_LoadBinary(stream);
     StreamLayout& streamLayout = reinterpret_cast<StreamLayout&>(stream);
     if (streamLayout.version < 0x0a000102)
     {
@@ -336,7 +339,7 @@ void LookAt::FUN_00a4ce20(NiStream& stream)
     {
         reinterpret_cast<BinaryInputRead*>(streamLayout.input)->Read(&flags, 2);
     }
-    reinterpret_cast<FnvStreamFinishStd*>(&stream)->FUN_0082b560();
+    reinterpret_cast<FnvStreamFinishStd*>(&stream)->NiStream_ReadLinkID_2();
 }
 
 
@@ -384,11 +387,11 @@ class FUN_00a4ccd0_cls
     int unk34;
     FUN_00a4ccd0_Item* m_38;
 
-    void FUN_00a6d0c0(void* pArg);
+    void NiTimeController_ProcessClone(void* pArg);
     void LookupAndLinkItem(void* pArg);
 };
 
-// Calls FUN_00a6d0c0, looks up this in the item's map, and if m_38 is set resolves it via GetAt and stores the result on the looked-up item.
+// Calls NiTimeController_ProcessClone, looks up this in the item's map, and if m_38 is set resolves it via GetAt and stores the result on the looked-up item.
 // @fnv 0x00a4ccd0
 // pdb: NiLookAtController::ProcessClone | NiLookAtController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
@@ -401,7 +404,7 @@ void FUN_00a4ccd0_cls::LookupAndLinkItem(void* apItem)
     NiTStringPointerMap_00e93020* pMap;
 
     pItem = apItem;
-    FUN_00a6d0c0(pItem);
+    NiTimeController_ProcessClone(pItem);
     pMap = ((FUN_00a4ccd0_Item*)pItem)->m_pMgr;
     apItem = 0;
     pMap->GetAt(this, apItem);
@@ -601,7 +604,7 @@ struct StreamObj
 // The base class that owns the shared stream handling.
 struct Base44
 {
-    void FUN_00a6d730(StreamObj* stream);
+    void NiTimeController_SaveBinary(StreamObj* stream);
 };
 
 // The look-at data that is handed to the callback.
@@ -610,7 +613,7 @@ struct LookAtData
     unsigned int unk000;
 };
 
-// The controller that owns FUN_00a4cea0: the look-at data object sits at
+// The controller that owns NiLookAtController_SaveBinary: the look-at data object sits at
 // +0x34 and the renderer data pointer at +0x38.
 struct Ctl : Base44
 {
@@ -629,15 +632,15 @@ struct Ctl : Base44
     unsigned int unk030;
     LookAtData m34;
     FakeAV* m38;
-    void FUN_00a4cea0(StreamObj* stream);
+    void NiLookAtController_SaveBinary(StreamObj* stream);
 };
 
 // @fnv 0x00a4cea0
 // pdb: NiLookAtController::SaveBinary | NiLookAtController.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: kStream
-void Ctl::FUN_00a4cea0(StreamObj* stream)
+void Ctl::NiLookAtController_SaveBinary(StreamObj* stream)
 {
-    Base44::FUN_00a6d730(stream);
+    Base44::NiTimeController_SaveBinary(stream);
     Handler* handler = stream->m250;
     {
         // The out-value is kept in an inner block on purpose: that way the
@@ -660,7 +663,7 @@ struct FUN_00a6d220 : public BSFaceGenMorphData
 {
     FUN_00a6d220() throw();
     virtual void v00();
-    void FUN_00a6cfe0(FUN_00a6d220* pkDest, void* pkCloning);
+    void NiTimeController_CopyMembers(FUN_00a6d220* pkDest, void* pkCloning);
     int unk;
     unsigned short m_usFlags;
     unsigned short unk0a;
@@ -704,7 +707,7 @@ struct Clone_a4c : public FUN_00a6d220
     {
         return (m_34 & usMask) >> usPos;
     }
-    Clone_a4c* FUN_00a4cd60(void* pkCloning);
+    Clone_a4c* NiLookAtController_CreateClone_2(void* pkCloning);
     union
     {
         unsigned short m_34;
@@ -717,13 +720,14 @@ struct Clone_a4c : public FUN_00a6d220
     int m_38;
 };
 
-// Allocates a Clone_a4c, copies the base data via FUN_00a6cfe0, then copies m_34, bit 1, field 6 and m_38, and returns the clone.
+// Allocates a Clone_a4c, copies the base data via NiTimeController_CopyMembers, then copies m_34, bit 1, field 6 and m_38, and returns the clone.
 // @fnv 0x00a4cd60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLookAtController::CreateClone | NiLookAtController.obj | tesv_win, caller_sim, low
-Clone_a4c* Clone_a4c::FUN_00a4cd60(void* pkCloning)
+Clone_a4c* Clone_a4c::NiLookAtController_CreateClone_2(void* pkCloning)
 {
     Clone_a4c* pkClone = new Clone_a4c;
-    FUN_00a6cfe0(pkClone, pkCloning);
+    NiTimeController_CopyMembers(pkClone, pkCloning);
     pkClone->m_34 = m_34;
     pkClone->SetBit(GetBit(1), 1);
     pkClone->SetField(GetField(6, 1), 6, 1);
@@ -799,17 +803,18 @@ struct Eq4c
     unsigned int unk[14];
     EqAV4c* m_spObj;
 
-    bool FUN_00a6cc80(Eq4c* other);
-    bool FUN_00a4c890(Eq4c* other);
+    bool NiTimeController_IsEqual(Eq4c* other);
+    bool NiLookAtController_IsEqual(Eq4c* other);
 };
 
-// Compares this object with other via FUN_00a6cc80, checks m_spObj presence matches, and delegates to m_spObj->IsEqual.
+// Compares this object with other via NiTimeController_IsEqual, checks m_spObj presence matches, and delegates to m_spObj->IsEqual.
 // @fnv 0x00a4c890
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLookAtController::IsEqual | NiLookAtController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pkObject
-bool Eq4c::FUN_00a4c890(Eq4c* other)
+bool Eq4c::NiLookAtController_IsEqual(Eq4c* other)
 {
-    if (!FUN_00a6cc80(other))
+    if (!NiTimeController_IsEqual(other))
         return false;
     if ((m_spObj && !other->m_spObj) || (!m_spObj && other->m_spObj))
         return false;
@@ -861,8 +866,8 @@ struct S00a4c8e0_Pt
 struct S00a4c8e0_Mat
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    S00a4c8e0_Pt FUN_004b4500(const S00a4c8e0_Pt&) const;
-    S00a4c8e0_Mat FUN_00a588a0(const S00a4c8e0_Mat&) const;
+    S00a4c8e0_Pt NiMatrix3_OperatorMultiply_2(const S00a4c8e0_Pt&) const;
+    S00a4c8e0_Mat NiMatrix3_TransposeTimes(const S00a4c8e0_Mat&) const;
     void Identity()
     {
         m00 = 1;
@@ -970,7 +975,7 @@ void S00a4c8e0_Ctl::Update(float time)
     {
         parentRot = pParent->worldRotation;
         float parentScale = pParent->worldScale;
-        worldPos = pParent->worldTranslation + parentRot.FUN_004b4500(node->translation) * parentScale;
+        worldPos = pParent->worldTranslation + parentRot.NiMatrix3_OperatorMultiply_2(node->translation) * parentScale;
     }
     else
     {
@@ -1022,7 +1027,7 @@ void S00a4c8e0_Ctl::Update(float time)
             rot.Column2(at);
             break;
         }
-        rot = parentRot.FUN_00a588a0(rot);
+        rot = parentRot.NiMatrix3_TransposeTimes(rot);
     }
     node->rotation = rot;
 }

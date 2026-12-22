@@ -25,7 +25,7 @@ struct RefForm4E7B
     BaseForm4E7B* baseForm;
 };
 
-RefForm4E7B* FUN_004e7b90(RefNode4E7B* start);
+RefForm4E7B* TESObjectREFR_FindReferenceFor3D(RefNode4E7B* start);
 
 // pdb: GrenadeProjectile::ReportCollision | GrenadeProjectile.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apTargetController, aContactPoint, aContactNormal
@@ -34,7 +34,7 @@ int FUN_004eb6f0(RefNode4E7B* node)
     int result = 0;
     if (node != 0)
     {
-        RefForm4E7B* form = FUN_004e7b90(node);
+        RefForm4E7B* form = TESObjectREFR_FindReferenceFor3D(node);
         if (form != 0)
         {
             switch (form->baseForm->typeID)

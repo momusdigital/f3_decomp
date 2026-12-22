@@ -19,6 +19,7 @@ extern double DAT_01011588;
 
 // Returns a plus the product of the float setting from originalRuntimeFloatSetting289 and DAT_01011588.
 // @f3 0x00601d30
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00601d30 {
 
 namespace f3m_00601d30 {
@@ -72,15 +73,15 @@ struct S00601d30
     float f_b0;
     float f_b4;
 
-    void FUN_00601080(S00601d30* arg);
-    void FUN_00601d30(S00601d30* arg);
+    void PathingRequest_CopyTo(S00601d30* arg);
+    void PathingRequestClosePoint_CopyTo(S00601d30* arg);
 };
 
 // pdb: PathingRequestClosePoint::CopyTo | PathingRequestClosePoint.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BSTScatterTableBase<struct BSTScatterTableTraits<unsigned int,struct IBSTCreator<class BSPathingRequest> const *,struct BSTScatterTableDefaultKVStorage,struct BSTScatterTableDefaultHashPolicy<unsigned int>,struct BSTStaticHashMapBase<unsigned int,struct IBSTCreator<class BSPathingRequest> const *,64,struct BSTScatterTableDefaultHashPolicy>::Allocator<struct BSTScatterTableEntry<unsigned int,struct IBSTCreator<class BSPathingRequest> const *,struct BSTScatterTableDefaultKVStorage> >,64> >::BSTScatterTableBase<struct BSTScatterTableTraits<unsigned int,struct IBSTCreator<class BSPathingRequest> const *,struct BSTScatterTableDefaultKVStorage,struct BSTScatterTableDefaultHashPolicy<unsigned int>,struct BSTStaticHashMapBase<unsigned int,struct IBSTCreator<class BSPathingRequest> const *,64,struct BSTScatterTableDefaultHashPolicy>::Allocator<struct BSTScatterTableEntry<unsigned int,struct IBSTCreator<class BSPathingRequest> const *,struct BSTScatterTableDefaultKVStorage> >,64> >)
 // pdb params: apDest
-void S00601d30::FUN_00601d30(S00601d30* arg)
+void S00601d30::PathingRequestClosePoint_CopyTo(S00601d30* arg)
 {
-    FUN_00601080(arg);
+    PathingRequest_CopyTo(arg);
     arg->f_b0 = f_b0;
     arg->f_b4 = f_b4;
 }

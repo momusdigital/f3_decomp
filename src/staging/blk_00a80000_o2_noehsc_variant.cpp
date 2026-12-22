@@ -63,7 +63,7 @@ void __cdecl operator delete(void* p, unsigned int);
 void __cdecl FUN_00a9b8b0();
 void __cdecl FUN_00a9b9b0();
 static const float kPi = 3.1415927f;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct S_a819e0_O
 {
     virtual ~S_a819e0_O()
@@ -115,7 +115,7 @@ extern int DAT_0109e470;
 extern MemoryManager g_memoryManager;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
-void* __cdecl FUN_00aa13e0(unsigned int size) throw();
+void* __cdecl NiMemObject_OperatorNew(unsigned int size) throw();
 // FUN_00a87790: thiscall, 10 bytes.
 // Loads the vtable pointer of this, reads the function pointer stored in
 // vtable slot 0xdc and tail-jumps to it, forwarding the single stack
@@ -189,10 +189,10 @@ struct S_00a8f2c0_Obj
 };
 struct FUN_00aa4060_class
 {
-    void FUN_00aa4060(void* object);
+    void MemoryManager_Deallocate(void* object);
 };
 extern FUN_00aa4060_class DAT_011f6238;
-extern void* __cdecl FUN_00aa13e0(unsigned int);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int);
 void __declspec(noreturn) FUN_00aa0dc0();
 void __cdecl FUN_00a9b9b0();
 extern "C" void* DAT_0109b220;
@@ -394,7 +394,7 @@ template <class T> class S911d0_ArrayBase
         }
         m_pBase[uiIndex] = element;
     }
-    void FUN_00a90180(int iFlags);
+    void NiTArray_SetSize(int iFlags);
 
     T* m_pBase;
     unsigned short m_usMaxSize;
@@ -449,14 +449,14 @@ FUN_00a911d0::~FUN_00a911d0()
         m_kEntries.SetAt(i, 0);
         if (pkEntry)
         {
-            DAT_011f6238.FUN_00aa4060(pkEntry->m_pkName0);
-            DAT_011f6238.FUN_00aa4060(pkEntry->m_pkName1);
-            DAT_011f6238.FUN_00aa4060(pkEntry->m_pkName2);
+            DAT_011f6238.MemoryManager_Deallocate(pkEntry->m_pkName0);
+            DAT_011f6238.MemoryManager_Deallocate(pkEntry->m_pkName1);
+            DAT_011f6238.MemoryManager_Deallocate(pkEntry->m_pkName2);
             S911d0_Entry* pkDelete = pkEntry;
             DAT_011f5e50->FindOrAdd(&pkDelete);
         }
     }
-    m_kEntries.FUN_00a90180(0);
+    m_kEntries.NiTArray_SetSize(0);
 }
 
 extern void(__stdcall* DAT_00fdf05c)(void*);
@@ -627,11 +627,11 @@ struct BmpReader
     unsigned short bpp;
     unsigned int colorCount, dataOffset;
     bool flip;
-    NiPixelData* FUN_00a8e810(BmpStream& stream, NiPixelData* optional);
+    NiPixelData* NiBMPReader_ReadFile(BmpStream& stream, NiPixelData* optional);
 };
 // @fnv 0x00a8e810
 // pdb: NiBMPReader::ReadFile | NiBMPReader.obj | tesv_win, vtable, medium
-NiPixelData* BmpReader::FUN_00a8e810(BmpStream& stream, NiPixelData* optional)
+NiPixelData* BmpReader::NiBMPReader_ReadFile(BmpStream& stream, NiPixelData* optional)
 {
     bool mipmap;
     unsigned int w, h, faces;

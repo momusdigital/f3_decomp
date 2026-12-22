@@ -16,7 +16,7 @@ public:
 namespace f3m_00bbdff0 {
 class CTreeFileAccess {
 public:
-    int FUN_00ba92d0();
+    int CTreeFileAccess_ParseInt();
     float FUN_00ba92a0();
 };
 
@@ -38,18 +38,18 @@ public:
     float lodBillboard;
     float lodFade;
 
-    void FUN_00bbdff0(CTreeFileAccess& reader);
+    void CTreeEngine_ParseLodInfo(CTreeFileAccess& reader);
 };
 
 // pdb: CTreeEngine::ParseLodInfo | TreeEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void CLodParameters::FUN_00bbdff0(CTreeFileAccess& reader)
+void CLodParameters::CTreeEngine_ParseLodInfo(CTreeFileAccess& reader)
 {
-    int token = reader.FUN_00ba92d0();
+    int token = reader.CTreeFileAccess_ParseInt();
     do {
         switch (token) {
         case 0x232F:
-            lodLevels = reader.FUN_00ba92d0();
+            lodLevels = reader.CTreeFileAccess_ParseInt();
             break;
         case 0x2330:
             lodDistanceNear = reader.FUN_00ba92a0();
@@ -62,7 +62,7 @@ void CLodParameters::FUN_00bbdff0(CTreeFileAccess& reader)
             break;
         }
         case 0x2333:
-            lodStyle = reader.FUN_00ba92d0();
+            lodStyle = reader.CTreeFileAccess_ParseInt();
             break;
         case 0x2334:
             lodDistanceFar = reader.FUN_00ba92a0();
@@ -76,7 +76,7 @@ void CLodParameters::FUN_00bbdff0(CTreeFileAccess& reader)
         default:
             throw IdvFileError("malformed engine lod data", 0);
         }
-        token = reader.FUN_00ba92d0();
+        token = reader.CTreeFileAccess_ParseInt();
     } while (token != 0x232E);
 }
 }
@@ -122,18 +122,18 @@ f3m_00ba1140::Vec3 f3m_00ba1140::Vec3::FUN_00ba1140(const Matrix& t) const
 }   // namespace f3m_00ba1140
 
 // @f3 0x00ba8140
-// Proposed name (inferred, medium confidence): std::vector<CSpeedTreeRT*>::push_back
+// name: inferred, medium confidence: std::vector<CSpeedTreeRT*>::push_back
 #include <vector>
 namespace f3m_00ba8140 {
 
 namespace f3m_00ba8140 {
 // std::vector<int>::push_back, written out on a derived class (the library body, VC8 release)
 struct IntList : std::vector<int> {
-    void FUN_00ba8140(const int& value);
+    void std_vector_push_back_3(const int& value);
 };
 }
 
-void f3m_00ba8140::IntList::FUN_00ba8140(const int& value)
+void f3m_00ba8140::IntList::std_vector_push_back_3(const int& value)
 {
     if (size() < capacity())
         _Mylast = _Ufill(_Mylast, 1, value);
@@ -143,6 +143,7 @@ void f3m_00ba8140::IntList::FUN_00ba8140(const int& value)
 }   // namespace f3m_00ba8140
 
 // @f3 0x00bb21b0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <vector>
 #include <string.h>
 namespace f3m_00bb21b0 {
@@ -155,12 +156,12 @@ struct StripOwner {
  std::vector<std::vector<unsigned short*> > strips48;
  int unk58,unk5c,unk60,unk64;
  std::vector<float> positions68;
- void FUN_00bb1100();
- void FUN_00bb21b0(bool parity);
+ void CIndexedGeometry_DeleteIndexData();
+ void CIndexedGeometry_CombineStrips(bool parity);
 };
 // pdb: CIndexedGeometry::CombineStrips | IndexedGeometry.obj | fnv360_0822_retail, call_gap, low
 // pdb params: bToggleFaceOrdering
-void StripOwner::FUN_00bb21b0(bool parity)
+void StripOwner::CIndexedGeometry_CombineStrips(bool parity)
 {
  if ((unsigned short)(positions68.size() / 3) > 0)
  {
@@ -236,7 +237,7 @@ void StripOwner::FUN_00bb21b0(bool parity)
     countTable[i] = 0;
    }
   }
-  FUN_00bb1100();
+  CIndexedGeometry_DeleteIndexData();
   lengths38 = lengthTable;
   strips48 = stripTable;
   counts28 = countTable;
@@ -245,7 +246,7 @@ void StripOwner::FUN_00bb21b0(bool parity)
 }   // namespace f3m_00bb21b0
 
 // @f3 0x00bb9dd0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb9dd0 {
@@ -254,10 +255,10 @@ namespace f3m_00bb9dd0 {
 typedef std::vector<unsigned int> Elem;
 
 struct Vec : std::vector<Elem> {
-    void FUN_00bb9dd0(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_11(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::FUN_00bb9dd0(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_11(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -325,7 +326,7 @@ void Vec::FUN_00bb9dd0(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00bb9dd0
 
 // @f3 0x00bb8f50
-// Proposed name (inferred, medium confidence): std::_Uninit_move
+// name: inferred, medium confidence: std::_Uninit_move
 #include <vector>
 #include <string>
 #include <memory>
@@ -334,7 +335,7 @@ namespace f3m_00bb8f50 {
 
 typedef std::vector<unsigned int> Elem;
 
-Elem* __cdecl FUN_00bb8f50(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
+Elem* __cdecl std__Uninit_move_3(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
                           std::_Swap_move_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _Dest;
@@ -405,15 +406,15 @@ struct VectorB58 {
     const_iterator end() const { return const_iterator(_Mylast, this); }
 
     unsigned max_size() const { return (this->_Alval.max_size()); }
-    static void FUN_00bc5f00() { _THROW(std::length_error, "vector<T> too long"); }   // _Xlen
+    static void std_vector__Xlen() { _THROW(std::length_error, "vector<T> too long"); }   // _Xlen
 
-    bool FUN_00bb57d0(unsigned _Capacity)   // _Buy
+    bool std_vector__Buy_6(unsigned _Capacity)   // _Buy
     {
         _Myfirst = 0, _Mylast = 0, _Myend = 0;
         if (_Capacity == 0)
             return (false);
         else if (max_size() < _Capacity)
-            FUN_00bc5f00();
+            std_vector__Xlen();
         else
         {
             _Myfirst = this->_Alval.allocate(_Capacity);
@@ -429,17 +430,17 @@ struct VectorB58 {
                             std::_Ptr_cat(_First, _Ptr), std::_Range_checked_iterator_tag());
     }
 
-    void FUN_00bbdcd0();                      // _Tidy
+    void std_vector__Tidy_6();                      // _Tidy
 };
 
 VectorB58* VectorB58::FUN_00bb5880(const VectorB58& _Right)
 {
-    if (FUN_00bb57d0(_Right.size()))
+    if (std_vector__Buy_6(_Right.size()))
         try {
             _Mylast = _Ucopy(_Right.begin(), _Right.end(), _Myfirst);
         }
         catch (...) {
-            FUN_00bbdcd0();
+            std_vector__Tidy_6();
             throw;
         }
     return this;

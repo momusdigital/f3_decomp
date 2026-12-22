@@ -15,7 +15,7 @@ struct ByteTag
     {}
 };
 
-void __cdecl FUN_009b2ed0(void* apData, int aiFirst, int aiLast, ByteTag akTag);
+void __cdecl hkAlgorithm_quickSortRecursive(void* apData, int aiFirst, int aiLast, ByteTag akTag);
 
 struct SortableArray
 {
@@ -35,7 +35,7 @@ void SortableArray::hkpAllCdPointCollector_sortHits()
 {
     ByteTag kTag;
     if (m_iArrayLength > 1)
-        FUN_009b2ed0(m_pData, 0, m_iArrayLength - 1, kTag);
+        hkAlgorithm_quickSortRecursive(m_pData, 0, m_iArrayLength - 1, kTag);
 }
 
 #include <xmmintrin.h>

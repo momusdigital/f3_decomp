@@ -20,7 +20,7 @@ struct MemoryManager
 };
 
 MemoryManager* _D1A0E0GetMemoryRouter();
-void FUN_00d4ac70();
+void InitHkClass_hkAnimationContainer_9();
 
 struct ShapeSubpartStorage
 {
@@ -248,7 +248,7 @@ class FUN_00d4a180 : public FUN_00d56f10
 };
 
 // @f3 0x009d5090
-// Proposed name (inferred, medium confidence): hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape
+// name: inferred, medium confidence: hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape
 struct ArrD4A1F3
 {
     void* m_data;
@@ -454,10 +454,10 @@ class FUN_00cb0c00_class
   public:
     const char* m_pcText;
 
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
     ~FUN_00cb0c00_class()
     {
-        FUN_00cb0c00();
+        ShadowLightShader_RecreateRendererData();
     }
 };
 
@@ -546,10 +546,10 @@ class FUN_00cb0c00_class
   public:
     const char* m_pcText;
 
-    void FUN_00cb0c00() throw();
+    void ShadowLightShader_RecreateRendererData() throw();
     ~FUN_00cb0c00_class()
     {
-        FUN_00cb0c00();
+        ShadowLightShader_RecreateRendererData();
     }
 };
 
@@ -629,7 +629,7 @@ struct MaterialD4AC
     int unk00, unk04, unk08;
 };
 
-struct FUN_00d4ac70
+struct InitHkClass_hkAnimationContainer_9
 {
     struct hkpStorageExtendedMeshShape
     {
@@ -783,7 +783,7 @@ class FUN_00d569c0 : public hkpShapeD4AA, public hkpShapeContainerD4AA
     char m_padE8[0x8];
 
     FUN_00d569c0(hkReal fRadius, int iNumBitsForSubpartIndex) throw();
-    void FUN_00d55950() throw();
+    void InitHkClass_hkSetLocalRotationsConstraintAtom_11() throw();
 };
 
 class FUN_00d4aa70 : public FUN_00d569c0
@@ -794,13 +794,13 @@ class FUN_00d4aa70 : public FUN_00d569c0
     char m_pad108[0x8];
 
     FUN_00d4aa70(const FUN_00d569c0* pkMesh) throw();
-    void FUN_00d4a2b0(const hkpTrianglesSubpartD4AA& kPart) throw();
-    void FUN_00d49dc0(const hkpShapesSubpartD4AA& kPart) throw();
+    void InitHkClass_hkDisableEntityCollisionFilter_8(const hkpTrianglesSubpartD4AA& kPart) throw();
+    void InitHkClass_hkPhantom_8(const hkpShapesSubpartD4AA& kPart) throw();
 };
 
 typedef char fnv_check_d4aa70_a[(sizeof(FUN_00d4aa70) == 0x110) ? 1 : -1];
 
-// Constructs from pkMesh, copies its half extents, user data and welding data, calls FUN_00d4a2b0 and FUN_00d49dc0 per subpart, then FUN_00d55950.
+// Constructs from pkMesh, copies its half extents, user data and welding data, calls InitHkClass_hkDisableEntityCollisionFilter_8 and InitHkClass_hkPhantom_8 per subpart, then InitHkClass_hkSetLocalRotationsConstraintAtom_11.
 // @fnv 0x00d4aa70
 FUN_00d4aa70::FUN_00d4aa70(const FUN_00d569c0* pkMesh) throw()
     : FUN_00d569c0(pkMesh->m_fSphereRadius, pkMesh->m_iNumBitsForSubpartIndex)
@@ -810,13 +810,13 @@ FUN_00d4aa70::FUN_00d4aa70(const FUN_00d569c0* pkMesh) throw()
     m_bDisableWelding = pkMesh->m_bDisableWelding;
 
     for (int i = 0; i < pkMesh->m_kTrianglesSubparts.GetLogicalSize(); i++)
-        FUN_00d4a2b0(pkMesh->m_kTrianglesSubparts[i]);
+        InitHkClass_hkDisableEntityCollisionFilter_8(pkMesh->m_kTrianglesSubparts[i]);
     for (int i = 0; i < pkMesh->m_kShapesSubparts.GetLogicalSize(); i++)
-        FUN_00d49dc0(pkMesh->m_kShapesSubparts[i]);
+        InitHkClass_hkPhantom_8(pkMesh->m_kShapesSubparts[i]);
 
     m_kWeldingInfo = pkMesh->m_kWeldingInfo;
     m_eWeldingType = pkMesh->m_eWeldingType;
-    FUN_00d55950();
+    InitHkClass_hkSetLocalRotationsConstraintAtom_11();
 }
 }  // namespace fnv_00d4aa70
 
@@ -882,7 +882,7 @@ struct hkMemoryRouterD4AD
     }
 };
 extern "C" hkMemoryRouterD4AD& __cdecl FUN_00c85750();
-int __cdecl FUN_00c908c0(hkMemoryAllocatorD4AD& kAlloc, void* apvArray, int iNumElements, int iSizeOfElement);
+int __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorD4AD& kAlloc, void* apvArray, int iNumElements, int iSizeOfElement);
 
 template <class T> __forceinline void destructD4AD(T* t, int n)
 {
@@ -918,7 +918,7 @@ template <class T> class hkArrayD4AD
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
 
@@ -996,7 +996,7 @@ hkpExtendedMeshShapeShapesSubpartD4AD& hkpExtendedMeshShapeShapesSubpartD4AD::FU
 
 #include <string.h>
 
-void __cdecl FUN_00c908c0(void*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
 template <class T> __forceinline void constructWithCopy(T* p, int n, const T& t)
 {
@@ -1032,7 +1032,7 @@ struct HavokArrayUtilities
     static __forceinline void __cdecl GrowArrayCapacity(hkMemoryAllocator& alloc, void* array, int reqCapacity,
                                                         int sizeElem)
     {
-        FUN_00c908c0(&alloc, array, reqCapacity, sizeElem);
+        InitSetting_iMaxArrowsInQuiver(&alloc, array, reqCapacity, sizeElem);
     }
     static __forceinline void __cdecl GrowArray(hkMemoryAllocator& alloc, void* array, int sizeElem)
     {
@@ -1275,15 +1275,15 @@ class StorageMeshShape
     hkArr<MeshSubpartStorage*> m_kMeshSubparts;
 
     TrianglesSubpart* AppendElement();
-    void FUN_00d55950();
-    int FUN_00d55520(TrianglesSubpart& part);
+    void InitHkClass_hkSetLocalRotationsConstraintAtom_11();
+    int InitHkClass_hkMultiSphereShape_11(TrianglesSubpart& part);
 
-    int FUN_00d49dc0(const TrianglesSubpart& partIn);
+    int InitHkClass_hkPhantom_8(const TrianglesSubpart& partIn);
 };
 
 // Copies partIn into a new TrianglesSubpart, copies its vertex and material index data into MeshSubpartStorage, and returns the new subpart index.
 // @fnv 0x00d49dc0
-int StorageMeshShape::FUN_00d49dc0(const TrianglesSubpart& partIn)
+int StorageMeshShape::InitHkClass_hkPhantom_8(const TrianglesSubpart& partIn)
 {
     TrianglesSubpart& part = *AppendElement();
     m_kMeshSubparts.AddBack(new MeshSubpartStorage());
@@ -1390,8 +1390,8 @@ int StorageMeshShape::FUN_00d49dc0(const TrianglesSubpart& partIn)
         part.m_pIndexBase = materials.begin();
     }
 
-    FUN_00d55950();
-    m_numBitsOrSomething += FUN_00d55520(part);
+    InitHkClass_hkSetLocalRotationsConstraintAtom_11();
+    m_numBitsOrSomething += InitHkClass_hkMultiSphereShape_11(part);
     return m_kTrianglesSubparts.m_iElementCount - 1;
 }
 

@@ -7,10 +7,10 @@
 struct N_00b0fbd0 { N_00b0fbd0* a; N_00b0fbd0* b; int c; };
 struct P_00b0fbd0 { int count; N_00b0fbd0* FUN_00423640(); };
 struct L_00b0fbd0 { int p0; N_00b0fbd0* p4; N_00b0fbd0* p8; N_00b0fbd0* free; P_00b0fbd0 pool; };
-struct C_00b0fbd0 { L_00b0fbd0 lists[5]; int total; int FUN_00b0fbd0(int idx, int data); };
+struct C_00b0fbd0 { L_00b0fbd0 lists[5]; int total; int BSBatchRenderer_PassGroup_AddTail(int idx, int data); };
 // pdb: BSBatchRenderer::PassGroup::AddTail | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiBucket, apRenderPass
-int C_00b0fbd0::FUN_00b0fbd0(int idx, int data)
+int C_00b0fbd0::BSBatchRenderer_PassGroup_AddTail(int idx, int data)
 {
     L_00b0fbd0* l = &lists[idx];
     N_00b0fbd0* n = l->free;
@@ -40,17 +40,17 @@ int C_00b0fbd0::FUN_00b0fbd0(int idx, int data)
 // ---- family f384
 
 struct H_00bea7b0 { void FUN_00bea7b0(int, int*); };
-struct E_00b0f540 { void FUN_00b0f540(int); };
+struct E_00b0f540 { void BSBatchRenderer_PassGroup_Clear(int); };
 struct T_00b10420 { void BSBatchRenderer_PrepareNextRenderPass(int*, int, int); };
 
-struct C_00b10750 { void FUN_00b10750(int* a1, int a2, int a3, int a4); };
+struct C_00b10750 { void BSBatchRenderer_SkipNextRenderPass(int* a1, int a2, int a3, int a4); };
 // pdb: BSBatchRenderer::SkipNextRenderPass | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: auiPass, aiBucket, abFirstPass, abAlphaPass
-void C_00b10750::FUN_00b10750(int* a1, int a2, int a3, int a4)
+void C_00b10750::BSBatchRenderer_SkipNextRenderPass(int* a1, int a2, int a3, int a4)
 {
     int idx = 0;
     ((H_00bea7b0*)((char*)this + 0xc))->FUN_00bea7b0(*a1, &idx);
-    ((E_00b0f540*)(*(char**)((char*)this + 8) + idx * 0x68))->FUN_00b0f540(0);
+    ((E_00b0f540*)(*(char**)((char*)this + 8) + idx * 0x68))->BSBatchRenderer_PassGroup_Clear(0);
     ((T_00b10420*)this)->BSBatchRenderer_PrepareNextRenderPass(a1, a2, a3);
 }
 
@@ -62,7 +62,7 @@ struct B_00b3a3f0 { virtual void vf(); char f4; char pad[0x28 - 5]; B_00b3a3f0()
 struct G_00b3a3f0 { int a, b, c, d; };
 extern G_00b3a3f0 DAT_00f73220;
 extern G_00b3a3f0 DAT_01176580;
-struct S28_00b3a3f0 { void FUN_00555790(int); };
+struct S28_00b3a3f0 { void NiTArray_SetSize(int); };
 struct D_00b3a3f0 : B_00b3a3f0
 {
     virtual void vf();
@@ -71,7 +71,7 @@ struct D_00b3a3f0 : B_00b3a3f0
 // pdb: ImageSpaceEffectInterface::ImageSpaceEffectInterface | ImageSpaceEffectInterface.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 D_00b3a3f0::D_00b3a3f0()
 {
-    ((S28_00b3a3f0*)((char*)this + 0x28))->FUN_00555790(5);
+    ((S28_00b3a3f0*)((char*)this + 0x28))->NiTArray_SetSize(5);
     f4 = 0;
     DAT_01176580 = DAT_00f73220;
 }
@@ -85,13 +85,13 @@ struct O { void S(int); };
 struct X { char p0[8]; O* o8; O* oc; O* o10; };
 struct Y { void M(int, float, float, float, float); };
 struct Z { Y* y; };
-struct C { char p0[0x1c]; Z* z; char p1[0x2c - 0x20]; X* x; bool FUN_00b3b7f0(void*); };
+struct C { char p0[0x1c]; Z* z; char p1[0x2c - 0x20]; X* x; bool ImageSpaceEffectVATSScan_UpdateParams(void*); };
 }
 extern int DAT_011765d8, DAT_011765e0, DAT_011765dc;
 extern float DAT_0106894c, DAT_011765c4, DAT_01068948, DAT_011765d4, DAT_011765d0, DAT_011765cc, DAT_011765c8;
 // pdb: ImageSpaceEffectVATSScan::UpdateParams | ImageSpaceEffectVATSScan.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pParam
-bool n_00b3b7f0::C::FUN_00b3b7f0(void*)
+bool n_00b3b7f0::C::ImageSpaceEffectVATSScan_UpdateParams(void*)
 {
     x->oc->S(DAT_011765d8);
     x->o10->S(DAT_011765e0);
@@ -162,11 +162,11 @@ void C_00b43d20::FUN_00b43d20(int a)
 
 
 namespace n_00b43d70 {
-struct C { char p0[0x70]; float f70; char p1[0x78 - 0x74]; int i78; int i7c; char p2[0x140 - 0x80]; int i140; char p3[0x174 - 0x144]; bool b174; char p4[0x180 - 0x175]; float f180; int i184; int i188; void FUN_00b43d70(float, float); };
+struct C { char p0[0x70]; float f70; char p1[0x78 - 0x74]; int i78; int i7c; char p2[0x140 - 0x80]; int i140; char p3[0x174 - 0x144]; bool b174; char p4[0x180 - 0x175]; float f180; int i184; int i188; void BoltShaderProperty_CleanupBolt(float, float); };
 }
 // pdb: BoltShaderProperty::CleanupBolt | BoltShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afTimeDelta, afSpeed
-void n_00b43d70::C::FUN_00b43d70(float a, float b)
+void n_00b43d70::C::BoltShaderProperty_CleanupBolt(float a, float b)
 {
     float t = a * b;
     int n = (int)(a * ((float)i188 / f70));
@@ -205,11 +205,11 @@ D_00b46280::D_00b46280()
 
 
 
-struct S_00b46300 { char pad[0xac]; int a; int b; int c; float f; char g; void __thiscall FUN_00ab5d90(S_00b46300*, int); void __thiscall FUN_00b46300(S_00b46300*, int); };
-// Proposed name (inferred, medium confidence): BSOrderedNode::ScalarDeletingDestructor
-void S_00b46300::FUN_00b46300(S_00b46300* p, int q)
+struct S_00b46300 { char pad[0xac]; int a; int b; int c; float f; char g; void __thiscall BSNiNode_CopyMembers(S_00b46300*, int); void __thiscall BSOrderedNode_ScalarDeletingDestructor(S_00b46300*, int); };
+// name: inferred, medium confidence: BSOrderedNode::ScalarDeletingDestructor
+void S_00b46300::BSOrderedNode_ScalarDeletingDestructor(S_00b46300* p, int q)
 {
-    this->FUN_00ab5d90(p, q);
+    this->BSNiNode_CopyMembers(p, q);
     float t = f;
     p->a = a;
     p->b = b;
@@ -245,14 +245,15 @@ extern float DAT_00dc27fc;
 
 struct O_00b46940 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual bool v9c(float, void*, float*); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual bool vd4(); };
 struct Q_00b46940 { char pad[0xe4]; int r; };
-struct T_00b46940 { char pad8[8]; unsigned short fl; char pad9[0x1e]; float f28; Q_00b46940* q; char pad30[4]; O_00b46940* o; bool FUN_008b0270(float); void FUN_00b46940(float*); };
+struct T_00b46940 { char pad8[8]; unsigned short fl; char pad9[0x1e]; float f28; Q_00b46940* q; char pad30[4]; O_00b46940* o; bool NiTimeController_DontDoUpdate_2(float); void BSRefractionFirePeriodController_Update(float*); };
 // pdb: BSRefractionFirePeriodController::Update | BSRefractionFirePeriodController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: UpdateData
-void T_00b46940::FUN_00b46940(float* pf)
+// name: medium confidence, the symbol link and a separate reading agree
+void T_00b46940::BSRefractionFirePeriodController_Update(float* pf)
 {
     if ((unsigned char)(fl >> 5) & 1) {
         f28 = DAT_00e2cc48;
-    } else if (FUN_008b0270(*pf) && (!o || !o->vd4())) {
+    } else if (NiTimeController_DontDoUpdate_2(*pf) && (!o || !o->vd4())) {
         return;
     }
     if (o) {

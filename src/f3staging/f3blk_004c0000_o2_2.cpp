@@ -27,7 +27,7 @@ struct RefNode8410 {
 };
 
 struct Manager8410 {
-    void FUN_004c0260(void* ref);
+    void BGSLoadedReferenceCollection_AddReference(void* ref);
 };
 
 extern Manager8410* g_manager8410;
@@ -37,21 +37,22 @@ struct Cell8410 {
     CellLock8410 refLock;
     int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8;
     RefNode8410 refs;
-    void FUN_004d8410();
+    void TESObjectCELL_AddReferencesToLoadedReferenceCollection();
 };
 
 // pdb: TESObjectCELL::AddReferencesToLoadedReferenceCollection | TESObjectCELL.obj | fnv360_0721_beta, call_seq, medium
-void Cell8410::FUN_004d8410() {
+void Cell8410::TESObjectCELL_AddReferencesToLoadedReferenceCollection() {
     refLock.FUN_00409a80("TESObjectCELL::CellRefLockEnter()");
     for (RefNode8410* node = &refs; node; node = node->next) {
         if (node->item)
-            g_manager8410->FUN_004c0260(node->item);
+            g_manager8410->BGSLoadedReferenceCollection_AddReference(node->item);
     }
     refLock.Unlock();
 }
 }   // namespace f3m_004d8410
 
 // @f3 0x004d5fd0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004d5fd0 {
 
 
@@ -66,8 +67,8 @@ struct CellLock5fd0 {
 };
 
 struct CellRef5fd0 {
-    bool FUN_004e8f90();
-    bool FUN_004e8fe0();
+    bool TESObjectREFR_CanHaveSound();
+    bool TESObjectREFR_ShouldPlaySound();
     void TESObjectREFR_AttachSound(bool flag);
 };
 
@@ -640,20 +641,20 @@ struct Cell5fd0 {
     int unk0A4;
     int unk0A8;
     RefNode5fd0 refs;
-    void FUN_004d5fd0(bool flag);
+    void TESObjectCELL_AttachSounds(bool flag);
 };
 
 // pdb: TESObjectCELL::AttachSounds | TESObjectCELL.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abAttach
-void Cell5fd0::FUN_004d5fd0(bool flag)
+void Cell5fd0::TESObjectCELL_AttachSounds(bool flag)
 {
     if (!g_state5fd0->flag5A9 && !g_settings5fd0->Flag1()) {
         refLock.FUN_00409a80("TESObjectCELL::CellRefLockEnter()");
         for (RefNode5fd0* node = &refs; node; ) {
             CellRef5fd0* ref = node->item;
             node = node->next;
-            if (ref && ref->FUN_004e8f90()) {
-                if (!flag || ref->FUN_004e8fe0())
+            if (ref && ref->TESObjectREFR_CanHaveSound()) {
+                if (!flag || ref->TESObjectREFR_ShouldPlaySound())
                     ref->TESObjectREFR_AttachSound(flag);
             }
         }
@@ -809,13 +810,13 @@ public:
 char g_landInitialised;
 int g_landCount;
 
-void FUN_004ca670();
+void TESObjectLAND_InitializeStatics();
 
 // pdb: TESObjectLAND::TESObjectLAND | TESLand.obj | fnv360_0721_beta, call_seq, high
 TESObjectLAND::TESObjectLAND()
 {
     if (!g_landInitialised)
-        FUN_004ca670();
+        TESObjectLAND_InitializeStatics();
     unk1C = 0;
     unk20 = 0;
     flags04 = 0x42;
@@ -868,7 +869,7 @@ struct Item_004da190 {
 
 
 extern "C" void* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
-extern "C" void* __cdecl FUN_00c0050a(void* obj, int offset, const void* from, const void* to, int isRef);
+extern "C" void* __cdecl __RTDynamicCast_2(void* obj, int offset, const void* from, const void* to, int isRef);
 
 struct Base_004da190 {
     virtual void vf00();
@@ -885,7 +886,7 @@ struct Base_004da190 {
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual bool FUN_00455330(Item_004da190* item);
+    virtual bool TESForm_SavesBefore_2(Item_004da190* item);
     virtual bool vf3c(void* form);
 };
 
@@ -900,14 +901,14 @@ struct Cell_004da190 : Base_004da190 {
     int unk20;
     unsigned char unk24;
 
-    unsigned int FUN_004d4bb0();
+    unsigned int TESObjectCELL_GetGroupBlockKey();
     unsigned int FUN_004d4c00();
-    bool FUN_004da190(Item_004da190* item);
+    bool TESObjectCELL_SavesBefore_2(Item_004da190* item);
 };
 
 // pdb: TESObjectCELL::SavesBefore | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGroupFORM
-bool Cell_004da190::FUN_004da190(Item_004da190* item)
+bool Cell_004da190::TESObjectCELL_SavesBefore_2(Item_004da190* item)
 {
     bool result = false;
     if (item && item->type == DAT_00f4a768_x)
@@ -915,11 +916,11 @@ bool Cell_004da190::FUN_004da190(Item_004da190* item)
         switch (item->kind)
         {
         case 0:
-            result = Base_004da190::FUN_00455330(item);
+            result = Base_004da190::TESForm_SavesBefore_2(item);
             break;
 
         case 2:
-            if ((unk24 & 1) && FUN_004d4bb0() < item->unk08)
+            if ((unk24 & 1) && TESObjectCELL_GetGroupBlockKey() < item->unk08)
                 result = true;
             break;
 
@@ -931,14 +932,14 @@ bool Cell_004da190::FUN_004da190(Item_004da190* item)
         case 6:
         case 8:
         case 9:
-            if (void* cell = FUN_00c0050a(TESForm_GetFormByNumericID(item->unk08), 0, DAT_00f46078_x, DAT_00f47a3c_x, 0))
+            if (void* cell = __RTDynamicCast_2(TESForm_GetFormByNumericID(item->unk08), 0, DAT_00f46078_x, DAT_00f47a3c_x, 0))
                 result = vf3c(cell);
             break;
 
         case 4:
             if ((unk24 & 1) || (unk08 & 0x400))
                 result = true;
-            else if (FUN_004d4bb0() < item->unk08)
+            else if (TESObjectCELL_GetGroupBlockKey() < item->unk08)
                 result = true;
             break;
 
@@ -952,7 +953,7 @@ bool Cell_004da190::FUN_004da190(Item_004da190* item)
         case 1:
             if (unk24 & 1)
                 result = true;
-            else if (void* ws = FUN_00c0050a(TESForm_GetFormByNumericID(item->unk08), 0, DAT_00f46078_x, DAT_00f47a58_x, 0))
+            else if (void* ws = __RTDynamicCast_2(TESForm_GetFormByNumericID(item->unk08), 0, DAT_00f46078_x, DAT_00f47a58_x, 0))
                 result = vf3c(ws);
             break;
 
@@ -966,6 +967,7 @@ bool Cell_004da190::FUN_004da190(Item_004da190* item)
 }   // namespace f3m_004da190
 
 // @f3 0x004d8460
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004d8460 {
 namespace f3m_004d8460 {
 
@@ -993,7 +995,7 @@ struct SubNode {
     int u10; int u14; int u18; int u1c;
     int u20; int u24;
     unsigned char b28;
-    void FUN_00615370(struct Ref* r);
+    void BGSTerrainManager_ShowTree(struct Ref* r);
     void BGSTerrainManager_HideTree(struct Ref* r, bool b);
 };
 
@@ -1014,7 +1016,7 @@ struct Ref {
 };
 
 struct Mgr0b34 {
-    void FUN_004c0420(Ref* r);
+    void BGSLoadedReferenceCollection_RemoveReference(Ref* r);
 };
 extern Mgr0b34* DAT_01070b34;
 
@@ -1024,8 +1026,8 @@ struct Sky {
     int u20; int u24; int u28; int u2c;
     int u30;
     int u34;
-    int FUN_00b35640();
-    bool Check() { return u34 == 0 && FUN_00b35640(); }
+    int TES_GetWorldSpace();
+    bool Check() { return u34 == 0 && TES_GetWorldSpace(); }
 };
 extern Sky* DAT_0107a0d8;
 
@@ -1080,22 +1082,22 @@ struct Cell {
     int ua8;
     ListNode listAC;
 
-    void FUN_004d8460();
+    void TESObjectCELL_RemoveReferencesFromLoadedReferenceCollection();
 };
 
 // pdb: TESObjectCELL::RemoveReferencesFromLoadedReferenceCollection | TESObjectCELL.obj | fnv360_0822_retail, call_gap, low
-void Cell::FUN_004d8460()
+void Cell::TESObjectCELL_RemoveReferencesFromLoadedReferenceCollection()
 {
     lock80.FUN_00409a80(DAT_00dcd0a8);
     for (ListNode* n = &listAC; n; n = n->next) {
         Ref* r = n->item;
         if (r) {
-            DAT_01070b34->FUN_004c0420(r);
+            DAT_01070b34->BGSLoadedReferenceCollection_RemoveReference(r);
             if (DAT_0107a0d8->Check() && ((unsigned char)(r->base1c->flags08 >> 6) & 1)) {
                 Node3D* node = r->FUN_004e8880();
                 if (node) {
                     if (!((unsigned char)(r->flags08 >> 11) & 1))
-                        node->FUN_00501cc0()->FUN_00615370(r);
+                        node->FUN_00501cc0()->BGSTerrainManager_ShowTree(r);
                     else
                         node->FUN_00501cc0()->BGSTerrainManager_HideTree(r, true);
                     node->FUN_00501cc0()->b28 = 1;
@@ -1184,7 +1186,7 @@ struct ModFile
     unsigned char TESFile_GetTESForm();
     bool TESFile_SetOffset(unsigned int offset);
     int TESFile_GetTESChunk();
-    bool FUN_00447d60(void* buffer, unsigned int length);
+    bool TESFile_GetChunkData_2(void* buffer, unsigned int length);
     bool TESFile_NextChunk();
     unsigned int FormOffset() const { return formOffset; }
     unsigned int ChunkLength() const { return chunkLength; }
@@ -1215,7 +1217,7 @@ struct FUN_00aa5160
 struct TextureListPtr
 {
     FUN_00aa5160* list;
-    TextureListPtr& FUN_00ade450(FUN_00aa5160* p);
+    TextureListPtr& NiPointer_OperatorAssign_10(FUN_00aa5160* p);
     FUN_00aa5160* Get() const { return list; }
 };
 
@@ -1323,16 +1325,16 @@ public:
     int GridX() { return mesh ? mesh->gridX : (parentCell ? parentCell->TESObjectCELL_GetDataX() : 0); }
     int GridY() { return mesh ? mesh->gridY : (parentCell ? parentCell->TESObjectCELL_GetDataY() : 0); }
     ModFile* TESForm_GetFile(int index);
-    void FUN_004ce5e0(void* bytes, unsigned int length, CollisionData** out);
-    void FUN_004cb250();
+    void TESObjectLAND_ReadMoppCodeFromBuffer(void* bytes, unsigned int length, CollisionData** out);
+    void TESObjectLAND_AdjustTextureArrays();
     int FUN_004c8f00();
-    int FUN_004c8f20();
+    int TESObjectCELL_GetDataY_2();
     void FUN_004c9630(int quadrant, unsigned int point, int layerIndex, float opacity);
-    bool FUN_004cf050();
+    bool TESObjectLAND_LoadVerticesIntoArrays();
 };
 
 // pdb: TESObjectLAND::LoadVerticesIntoArrays | TESLand.obj | fnv360_0822_retail, ustr, medium
-bool LandForm::FUN_004cf050()
+bool LandForm::TESObjectLAND_LoadVerticesIntoArrays()
 {
     if (HasData())
         return true;
@@ -1393,7 +1395,7 @@ bool LandForm::FUN_004cf050()
             if (InWorldspace())
             {
                 unsigned int dataFlags;
-                reader->FUN_00447d60(&dataFlags, 4);
+                reader->TESFile_GetChunkData_2(&dataFlags, 4);
                 if (reader->swapBytes)
                     dataFlags = _byteswap_ulong(dataFlags);
                 dataFlags &= 7;
@@ -1404,13 +1406,13 @@ bool LandForm::FUN_004cf050()
         case 0x4443504d: {  // MPCD
             unsigned int length = reader->ChunkLength();
             unsigned char* bytes = (unsigned char*)g_memoryManager.Allocate(length);
-            reader->FUN_00447d60(bytes, length);
+            reader->TESFile_GetChunkData_2(bytes, length);
             if (mesh->collision)
             {
                 mesh->collision->ReleaseUse();
                 mesh->collision = 0;
             }
-            FUN_004ce5e0(bytes, length, &mesh->collision);
+            TESObjectLAND_ReadMoppCodeFromBuffer(bytes, length, &mesh->collision);
             if (mesh->collision)
             {
                 mesh->collision->AddUse();
@@ -1423,7 +1425,7 @@ bool LandForm::FUN_004cf050()
             if (flags & 1)
             {
                 HeightChunk heightChunk;
-                reader->FUN_00447d60(&heightChunk, sizeof(heightChunk));
+                reader->TESFile_GetChunkData_2(&heightChunk, sizeof(heightChunk));
                 if (reader->swapBytes)
                     *(unsigned int*)&heightChunk.baseHeight = _byteswap_ulong(*(unsigned int*)&heightChunk.baseHeight);
                 mesh->zBounds = NiPoint2(DAT_01016970, DAT_01015f5c);
@@ -1475,7 +1477,7 @@ bool LandForm::FUN_004cf050()
             if (flags & 1)
             {
                 NormalBytes normalChunk[1089];
-                reader->FUN_00447d60(normalChunk, sizeof(normalChunk));
+                reader->TESFile_GetChunkData_2(normalChunk, sizeof(normalChunk));
                 i = 0;
                 do
                 {
@@ -1500,7 +1502,7 @@ bool LandForm::FUN_004cf050()
             if (flags & 2)
             {
                 ColorBytes colorChunk[1089];
-                reader->FUN_00447d60(colorChunk, sizeof(colorChunk));
+                reader->TESFile_GetChunkData_2(colorChunk, sizeof(colorChunk));
                 i = 0;
                 do
                 {
@@ -1520,7 +1522,7 @@ bool LandForm::FUN_004cf050()
             {
                 TextureChunk baseChunk;
                 memset(&baseChunk, 0, sizeof(baseChunk));
-                reader->FUN_00447d60(&baseChunk, sizeof(baseChunk));
+                reader->TESFile_GetChunkData_2(&baseChunk, sizeof(baseChunk));
                 if (reader->swapBytes)
                 {
                     baseChunk.formID = _byteswap_ulong(baseChunk.formID);
@@ -1531,14 +1533,14 @@ bool LandForm::FUN_004cf050()
                 if (!mesh->quadTexture[baseChunk.quadrant])
                 {
                     FUN_00887da0("TEXTURES: Land (%i, %i) unable to find base texture ID (%08X) for block %i.",
-                                 FUN_004c8f00(), FUN_004c8f20(), baseChunk.formID, baseChunk.quadrant);
+                                 FUN_004c8f00(), TESObjectCELL_GetDataY_2(), baseChunk.formID, baseChunk.quadrant);
                     texturesBad = true;
                 }
                 else
                 {
                     TESLandTexture* landTexture = mesh->quadTexture[baseChunk.quadrant];
                     if (!textureList.Get())
-                        textureList.FUN_00ade450(new FUN_00aa5160(5));
+                        textureList.NiPointer_OperatorAssign_10(new FUN_00aa5160(5));
                     landTexture->FUN_004d2af0(5, textureList.Get());
                 }
             }
@@ -1548,7 +1550,7 @@ bool LandForm::FUN_004cf050()
             {
                 TextureChunk layerChunk;
                 memset(&layerChunk, 0, sizeof(layerChunk));
-                reader->FUN_00447d60(&layerChunk, sizeof(layerChunk));
+                reader->TESFile_GetChunkData_2(&layerChunk, sizeof(layerChunk));
                 if (reader->swapBytes)
                 {
                     layerChunk.formID = _byteswap_ulong(layerChunk.formID);
@@ -1557,7 +1559,7 @@ bool LandForm::FUN_004cf050()
                 if (layerChunk.layerIndex > 5)
                 {
                     FUN_00887da0("CELLS: Land (%i, %i) clamping invalid index %i for block %i.", FUN_004c8f00(),
-                                 FUN_004c8f20(), layerChunk.layerIndex, layerChunk.quadrant);
+                                 TESObjectCELL_GetDataY_2(), layerChunk.layerIndex, layerChunk.quadrant);
                     layerChunk.layerIndex = 5;
                     texturesBad = true;
                 }
@@ -1569,7 +1571,7 @@ bool LandForm::FUN_004cf050()
                     if (!landTexture)
                     {
                         FUN_00887da0("TEXTURES: Land (%i, %i) unable to find additional texture ID (%08X) for block %i.",
-                                     FUN_004c8f00(), FUN_004c8f20(), layerChunk.formID, layerChunk.quadrant);
+                                     FUN_004c8f00(), TESObjectCELL_GetDataY_2(), layerChunk.formID, layerChunk.quadrant);
                         texturesBad = true;
                     }
                 }
@@ -1579,7 +1581,7 @@ bool LandForm::FUN_004cf050()
                 if (landTexture)
                 {
                     if (!textureList.Get())
-                        textureList.FUN_00ade450(new FUN_00aa5160(5));
+                        textureList.NiPointer_OperatorAssign_10(new FUN_00aa5160(5));
                     landTexture->FUN_004d2af0(5, textureList.Get());
                 }
                 lastQuadrant = layerChunk.quadrant;
@@ -1595,7 +1597,7 @@ bool LandForm::FUN_004cf050()
                     if (length % 8 == 0)
                     {
                         OpacityEntry* entries = (OpacityEntry*)g_memoryManager.Allocate(length);
-                        reader->FUN_00447d60(entries, length);
+                        reader->TESFile_GetChunkData_2(entries, length);
                         unsigned int entryCount = length >> 3;
                         for (unsigned int n = 0; n < entryCount; n++)
                         {
@@ -1612,7 +1614,7 @@ bool LandForm::FUN_004cf050()
                     else
                     {
                         FUN_00887da0("TEXTURES: Land (%i, %i) found unrecognized vertex texture data in file %s.",
-                                     FUN_004c8f00(), FUN_004c8f20(), reader->Name());
+                                     FUN_004c8f00(), TESObjectCELL_GetDataY_2(), reader->Name());
                         texturesBad = true;
                     }
                 }
@@ -1623,7 +1625,7 @@ bool LandForm::FUN_004cf050()
         }
     } while (reader->TESFile_NextChunk());
     if (texturesBad)
-        FUN_004cb250();
+        TESObjectLAND_AdjustTextureArrays();
     if (gotHeights && !gotNormals)
         FUN_00887da0("CELLS: Land for cell (%i, %i) in file '%s' does not contain Normal Data.", GridX(), GridY(),
                      reader->Name());
@@ -1724,6 +1726,7 @@ void Cell::TESObjectCELL_AdjustCoordForNorthRotation(const NiPoint3& kIn, NiPoin
 }   // namespace f3m_004d3cc0
 
 // @f3 0x004db3e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004db3e0 {
 namespace CellMapPicture {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -1825,9 +1828,9 @@ struct Renderer {
     virtual void GetBackground(Color& color);
 };
 struct TextureManager {
-    BSRenderedTexture* FUN_00af1470(Renderer*, int, int, int, int);
+    BSRenderedTexture* BSTextureManager_BorrowRenderedTexture_2(Renderer*, int, int, int, int);
     BSRenderedTexture* FUN_00af0600(Renderer*, int, int, int);
-    void FUN_00af0de0(BSRenderedTexture*);
+    void BSTextureManager_ReturnRenderedTexture(BSRenderedTexture*);
 };
 struct SceneObject : RefObject {
     unsigned char objectState[0x30 - sizeof(RefObject)];
@@ -1909,14 +1912,14 @@ struct CullingProcess : CullingBase {
     CullingProcess(void* visible) : CullingBase(visible), mode(0), stackIndex(0), compoundFrustum(0) {}
     ~CullingProcess();
     void FUN_004691c0(Accumulator*);
-    void FUN_00aad3a0(int mode);
-    void FUN_00aad3d0();
+    void BSCullingProcess_PushCullMode(int mode);
+    void BSCullingProcess_PopCullMode();
 };
 struct ImageEffect;
 struct ImageSpace {
     unsigned int state[2];
     ImageEffect** effects;
-    void FUN_00b1cb50(ImageEffect*, Renderer*, BSRenderedTexture*, BSRenderedTexture*, int, bool);
+    void ImageSpaceManager_RenderEffect_2(ImageEffect*, Renderer*, BSRenderedTexture*, BSRenderedTexture*, int, bool);
 };
 extern Renderer* DAT_0116f2f8;
 extern TextureManager* DAT_0116ef98;
@@ -1924,7 +1927,7 @@ extern ImageSpace* DAT_0116ef9c;
 extern ShadowScene* DAT_0116efb8;
 extern FrameState* DAT_0108f048;
 extern bool DAT_01073c88;
-Accumulator* FUN_00ad5a50();
+Accumulator* BSShaderManager_GetAccumulator();
 SceneObject* FUN_00494140();
 TreeManager* FUN_0059baa0(bool create);
 void FUN_00aeec60(int flags, void* group);
@@ -1935,7 +1938,7 @@ inline bool BeginTexture(BSRenderedTexture* texture, int flags) {
 void FUN_00aeeb20();
 void FUN_00aeebd0();
 void FUN_00aef280(NiCamera*, SceneObject*, CullingProcess*);
-void FUN_00aef470(NiCamera*, Accumulator*, int);
+void BSShaderUtil_RenderScene(NiCamera*, Accumulator*, int);
 void FUN_00adaec0(Accumulator*);
 struct RenderData { SceneNode* node; };
 struct MapCell {
@@ -1947,22 +1950,22 @@ struct MapCell {
             return node->children[index];
         return 0;
     }
-    void __thiscall FUN_004db3e0(NiCamera* pkCamera, NiPointer<BSRenderedTexture>& spResult);
+    void __thiscall TESObjectCELL_TakeLocalMapPicture(NiCamera* pkCamera, NiPointer<BSRenderedTexture>& spResult);
 };
 
 // pdb: TESObjectCELL::TakeLocalMapPicture | TESObjectCELL.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apCamera, aspRenderedTexture
-void MapCell::FUN_004db3e0(NiCamera* pkCamera, NiPointer<BSRenderedTexture>& spResult)
+void MapCell::TESObjectCELL_TakeLocalMapPicture(NiCamera* pkCamera, NiPointer<BSRenderedTexture>& spResult)
 {
     MemoryContext memory;
-    NiPointer<Accumulator> oldAccumulator = FUN_00ad5a50();
+    NiPointer<Accumulator> oldAccumulator = BSShaderManager_GetAccumulator();
     CullingProcess culler(0);
     // The original constructs three texture references. Unwind state 3
     // destroys this one even though this rendering path leaves it null.
     NiPointer<BSRenderedTexture> spareTexture;
     NiPointer<BSRenderedTexture> output;
     NiPointer<BSRenderedTexture> shader;
-    shader = DAT_0116ef98->FUN_00af1470(DAT_0116f2f8, 29, 0, 0, 0);
+    shader = DAT_0116ef98->BSTextureManager_BorrowRenderedTexture_2(DAT_0116f2f8, 29, 0, 0, 0);
     output = DAT_0116ef98->FUN_00af0600(DAT_0116f2f8, 27, 0, 0);
     if (output && shader) {
         Color oldColor(0, 0, 0, 0);
@@ -1986,15 +1989,15 @@ void MapCell::FUN_004db3e0(NiCamera* pkCamera, NiPointer<BSRenderedTexture>& spR
         accum->activeScene = scene;
         culler.FUN_004691c0(accum);
         accum->renderMode = 9;
-        culler.FUN_00aad3a0(3);
+        culler.BSCullingProcess_PushCullMode(3);
         FUN_00aef280(pkCamera, scene, &culler);
-        culler.FUN_00aad3d0();
+        culler.BSCullingProcess_PopCullMode();
         if (GetChild(6)) {
-            culler.FUN_00aad3a0(1);
+            culler.BSCullingProcess_PushCullMode(1);
             FUN_00aef280(pkCamera, GetChild(6), &culler);
-            culler.FUN_00aad3d0();
+            culler.BSCullingProcess_PopCullMode();
         }
-        FUN_00aef470(pkCamera, accum, 0);
+        BSShaderUtil_RenderScene(pkCamera, accum, 0);
         culler.accumulator = 0;
         accum = 0;
         if (outsideFrame) FUN_00aeeb20();
@@ -2004,14 +2007,14 @@ void MapCell::FUN_004db3e0(NiCamera* pkCamera, NiPointer<BSRenderedTexture>& spR
         if (outsideFrame) FUN_00aeec60(7, output->FUN_00aee520());
         else BeginTexture(output, 7);
         ImageEffect* effect = DAT_0116ef9c->effects[14];
-        DAT_0116ef9c->FUN_00b1cb50(effect, DAT_0116f2f8, shader, output, 0, false);
+        DAT_0116ef9c->ImageSpaceManager_RenderEffect_2(effect, DAT_0116f2f8, shader, output, 0, false);
         if (outsideFrame) FUN_00aeeb20();
         else FUN_00aeebd0();
         scene->disableLightUpdate = oldDisable;
-        FUN_00ad5a50()->renderNoShader = true;
+        BSShaderManager_GetAccumulator()->renderNoShader = true;
         DAT_0116f2f8->SetBackground(oldColor);
     }
-    DAT_0116ef98->FUN_00af0de0(shader);
+    DAT_0116ef98->BSTextureManager_ReturnRenderedTexture(shader);
     spResult = output;
     FUN_00adaec0(oldAccumulator);
 }

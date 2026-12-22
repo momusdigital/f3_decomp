@@ -4,84 +4,85 @@
 
 void __fastcall FUN_008da650(void*);
 void FUN_0089ec10(void*, int);
-void __fastcall FUN_008fd900(void*);
-void __fastcall FUN_0091cf90(void*);
-void __fastcall FUN_0085fad0(void*);
-void __fastcall FUN_008c0ec0(void*);
+void __fastcall bhkTransformShape_Destructor(void*);
+void __fastcall bhkCapsuleShape_Destructor(void*);
+void __fastcall NiStringsExtraData_Destructor(void*);
+void __fastcall NiTextKeyExtraData_Destructor(void*);
 void __fastcall FUN_0096ab10(void*);
-void __fastcall FUN_008fca80(void*);
+void __fastcall bhkListShape_Destructor(void*);
 void __fastcall FUN_00911110(void*);
-void __fastcall FUN_00912360(void*);
+void __fastcall bhkNiTriStripsShape_Destructor(void*);
 void __fastcall FUN_0094d410(void*);
 void __fastcall FUN_0094de30(void*);
 void __fastcall FUN_009e28c0(void*);
-void __fastcall FUN_00950100(void*);
+void __fastcall bhkCylinderShape_Destructor(void*);
 void __fastcall FUN_00951610(void*);
-void __fastcall FUN_00952000(void*);
-void __fastcall FUN_00952240(void*);
-void __fastcall FUN_00950910(void*);
-void __fastcall FUN_00ae9c40(void*);
-void __fastcall FUN_00beb270(void*);
+void __fastcall bhkConvexSweepShape_Destructor(void*);
+void __fastcall bhkConvexListShape_Destructor(void*);
+void __fastcall bhkConvexVerticesShape_Destructor(void*);
+void __fastcall BSShaderPPLightingProperty_TangentSpaceData_Destructor(void*);
+void __fastcall Tile_Extra_Destructor(void*);
 
-struct C_004e9470 { void* FUN_004e9470(unsigned char); };
+struct C_004e9470 { void* bhkPCollisionObject_ScalarDeletingDestructor(unsigned char); };
 // pdb: bhkPCollisionObject::`scalar deleting destructor' | BSTreeNode.obj | fnv360_0822_retail, vtable_prefix, medium
-void* C_004e9470::FUN_004e9470(unsigned char f)
+void* C_004e9470::bhkPCollisionObject_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_008da650(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_0059fa60 { void* FUN_0059fa60(unsigned char); };
+struct C_0059fa60 { void* bhkTransformShape_ScalarDeletingDestructor(unsigned char); };
 // pdb: bhkTransformShape::`scalar deleting destructor' | BSTreeNode.obj | fnv360_0822_retail, vtable_prefix, high
-void* C_0059fa60::FUN_0059fa60(unsigned char f)
+void* C_0059fa60::bhkTransformShape_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_008fd900(this);
+    bhkTransformShape_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_0059fb30 { void* FUN_0059fb30(unsigned char); };
+struct C_0059fb30 { void* bhkCapsuleShape_ScalarDeletingDestructor(unsigned char); };
 // pdb: bhkCapsuleShape::`scalar deleting destructor' | BSTreeNode.obj | fnv360_0822_retail, vtable_prefix, high
-void* C_0059fb30::FUN_0059fb30(unsigned char f)
+void* C_0059fb30::bhkCapsuleShape_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_0091cf90(this);
+    bhkCapsuleShape_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_0085fc10 { void* FUN_0085fc10(unsigned char); };
+struct C_0085fc10 { void* NiStringsExtraData_ScalarDeletingDestructor(unsigned char); };
 // pdb: NiStringsExtraData::`scalar deleting destructor' | NiStringsExtraData.obj | fnv360_0822_retail, objrun, high
-void* C_0085fc10::FUN_0085fc10(unsigned char f)
+void* C_0085fc10::NiStringsExtraData_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_0085fad0(this);
+    NiStringsExtraData_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_008c1040 { void* FUN_008c1040(unsigned char); };
+struct C_008c1040 { void* NiTextKeyExtraData_ScalarDeletingDestructor(unsigned char); };
 // pdb: NiTextKeyExtraData::`scalar deleting destructor' | NiTextKeyExtraData.obj | fnv360_0822_retail, caller_sim, high
-void* C_008c1040::FUN_008c1040(unsigned char f)
+void* C_008c1040::NiTextKeyExtraData_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_008c0ec0(this);
+    NiTextKeyExtraData_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_008e9000 { void* FUN_008e9000(unsigned char); };
+struct C_008e9000 { void* bhkShapeCollection_ScalarDeletingDestructor(unsigned char); };
 // pdb: bhkShapeCollection::`scalar deleting destructor' | bhkCharacterController.obj | fnv360_0822_retail, caller_sim, low
-void* C_008e9000::FUN_008e9000(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_008e9000::bhkShapeCollection_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_0096ab10(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_008e90d0 { void* FUN_008e90d0(unsigned char); };
-// Proposed name (inferred, medium confidence): bhkListShape::ScalarDeletingDestructor
-void* C_008e90d0::FUN_008e90d0(unsigned char f)
+struct C_008e90d0 { void* bhkListShape_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: bhkListShape::ScalarDeletingDestructor
+void* C_008e90d0::bhkListShape_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_008fca80(this);
+    bhkListShape_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
@@ -95,101 +96,102 @@ void* C_009111d0::FUN_009111d0(unsigned char f)
     return this;
 }
 
-struct C_00912410 { void* FUN_00912410(unsigned char); };
-// Proposed name (inferred, medium confidence): bhkNiTriStripsShape::ScalarDeletingDestructor
-void* C_00912410::FUN_00912410(unsigned char f)
+struct C_00912410 { void* bhkNiTriStripsShape_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: bhkNiTriStripsShape::ScalarDeletingDestructor
+void* C_00912410::bhkNiTriStripsShape_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00912360(this);
+    bhkNiTriStripsShape_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_0094d4c0 { void* FUN_0094d4c0(unsigned char); };
-// Proposed name (inferred, medium confidence): bhkMoppBvTreeShape::ScalarDeletingDestructor
-void* C_0094d4c0::FUN_0094d4c0(unsigned char f)
+struct C_0094d4c0 { void* bhkMoppBvTreeShape_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: bhkMoppBvTreeShape::ScalarDeletingDestructor
+void* C_0094d4c0::bhkMoppBvTreeShape_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_0094d410(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_0094df10 { void* FUN_0094df10(unsigned char); };
+struct C_0094df10 { void* hkScaledMoppBvTreeShape_ScalarDeletingDestructor_2(unsigned char); };
 // pdb: hkScaledMoppBvTreeShape::`scalar deleting destructor' | bhkMoppBvTreeShape.obj | tesv_win, objrun_open, low
-void* C_0094df10::FUN_0094df10(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_0094df10::hkScaledMoppBvTreeShape_ScalarDeletingDestructor_2(unsigned char f)
 {
     FUN_0094de30(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_0094e5b0 { void* FUN_0094e5b0(unsigned char); };
-// Proposed name (inferred, medium confidence): bhkHeightFieldShape::ScalarDeletingDestructor
-void* C_0094e5b0::FUN_0094e5b0(unsigned char f)
+struct C_0094e5b0 { void* bhkHeightFieldShape_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: bhkHeightFieldShape::ScalarDeletingDestructor
+void* C_0094e5b0::bhkHeightFieldShape_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_009e28c0(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_009501d0 { void* FUN_009501d0(unsigned char); };
-// Proposed name (inferred, medium confidence): bhkCylinderShape::ScalarDeletingDestructor
-void* C_009501d0::FUN_009501d0(unsigned char f)
+struct C_009501d0 { void* bhkCylinderShape_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: bhkCylinderShape::ScalarDeletingDestructor
+void* C_009501d0::bhkCylinderShape_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00950100(this);
+    bhkCylinderShape_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_009516e0 { void* FUN_009516e0(unsigned char); };
-// Proposed name (inferred, medium confidence): bhkConvexTransformShape::ScalarDeletingDestructor
-void* C_009516e0::FUN_009516e0(unsigned char f)
+struct C_009516e0 { void* bhkConvexTransformShape_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: bhkConvexTransformShape::ScalarDeletingDestructor
+void* C_009516e0::bhkConvexTransformShape_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00951610(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_009520c0 { void* FUN_009520c0(unsigned char); };
-// Proposed name (inferred, medium confidence): bhkConvexSweepShape::ScalarDeletingDestructor
-void* C_009520c0::FUN_009520c0(unsigned char f)
+struct C_009520c0 { void* bhkConvexSweepShape_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: bhkConvexSweepShape::ScalarDeletingDestructor
+void* C_009520c0::bhkConvexSweepShape_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00952000(this);
+    bhkConvexSweepShape_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_00952380 { void* FUN_00952380(unsigned char); };
-// Proposed name (inferred, medium confidence): bhkConvexListShape::ScalarDeletingDestructor
-void* C_00952380::FUN_00952380(unsigned char f)
+struct C_00952380 { void* bhkConvexListShape_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: bhkConvexListShape::ScalarDeletingDestructor
+void* C_00952380::bhkConvexListShape_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00952240(this);
+    bhkConvexListShape_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_00970d20 { void* FUN_00970d20(unsigned char); };
+struct C_00970d20 { void* bhkCharControllerShape_ScalarDeletingDestructor(unsigned char); };
 // pdb: bhkCharControllerShape::`scalar deleting destructor' | bhkCharControllerShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void* C_00970d20::FUN_00970d20(unsigned char f)
+void* C_00970d20::bhkCharControllerShape_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00950910(this);
+    bhkConvexVerticesShape_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_00aea920 { void* FUN_00aea920(unsigned char); };
+struct C_00aea920 { void* BSShaderPPLightingProperty_TangentSpaceData_ScalarDeletingDestructor(unsigned char); };
 // pdb: BSShaderPPLightingProperty::TangentSpaceData::`scalar deleting destructor' | BSShaderPPLightingProperty.obj | fnv360_0822_retail, caller_sim, medium
-void* C_00aea920::FUN_00aea920(unsigned char f)
+void* C_00aea920::BSShaderPPLightingProperty_TangentSpaceData_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00ae9c40(this);
+    BSShaderPPLightingProperty_TangentSpaceData_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }
 
-struct C_00beb820 { void* FUN_00beb820(unsigned char); };
+struct C_00beb820 { void* Tile_Extra_ScalarDeletingDestructor(unsigned char); };
 // pdb: Tile::Extra::`scalar deleting destructor' | Tile.obj | fnv360_0822_retail, vtable, medium
-void* C_00beb820::FUN_00beb820(unsigned char f)
+void* C_00beb820::Tile_Extra_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00beb270(this);
+    Tile_Extra_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 20);
     return this;
 }

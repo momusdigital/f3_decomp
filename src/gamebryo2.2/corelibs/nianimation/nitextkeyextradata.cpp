@@ -52,12 +52,12 @@ struct NiTextKeyExtraData : NiMemObject
 {
     unsigned int m_uiNumKeys;
     void* m_pKeys;
-    void* __thiscall FUN_00a46ed0(unsigned int flags);
+    void* __thiscall LoadedFile_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // @fnv 0x00a46ed0
-// Proposed name (inferred, medium confidence): LoadedFile::ScalarDeletingDestructor
-void* __thiscall NiTextKeyExtraData::FUN_00a46ed0(unsigned int flags)
+// name: inferred, medium confidence: LoadedFile::ScalarDeletingDestructor
+void* __thiscall NiTextKeyExtraData::LoadedFile_ScalarDeletingDestructor(unsigned int flags)
 {
     DestroyKeyList();
     if (flags & 1)
@@ -68,11 +68,11 @@ void* __thiscall NiTextKeyExtraData::FUN_00a46ed0(unsigned int flags)
 struct NiStream;
 struct FakeBase00
 {
-    bool __thiscall FUN_00a7b290(NiStream*);
+    bool __thiscall NiExtraData_RegisterStreamables(NiStream*);
 };
 struct FakeKey00
 {
-    void __thiscall FUN_00a57850(NiStream*);
+    void __thiscall NiTextKey_RegisterStreamables(NiStream*);
 };
 // Calls the base loader on stream, then loads each of the 0xC-count keys at offset 0x10 from the stream, returning true on success.
 // @fnv 0x00a46b10
@@ -80,11 +80,11 @@ struct FakeKey00
 // pdb params: stream
 bool __fastcall LoadFromStream(NiTextKeyExtraData* _this, void* _edx, NiStream* stream)
 {
-    if (!((FakeBase00*)_this)->FUN_00a7b290(stream))
+    if (!((FakeBase00*)_this)->NiExtraData_RegisterStreamables(stream))
         return false;
     unsigned int uiI;
     for (uiI = 0; uiI < *(unsigned int*)((char*)_this + 0xC); ++uiI)
-        ((FakeKey00*)((char*)*(void**)((char*)_this + 0x10) + uiI * 8))->FUN_00a57850(stream);
+        ((FakeKey00*)((char*)*(void**)((char*)_this + 0x10) + uiI * 8))->NiTextKey_RegisterStreamables(stream);
     return true;
 }
 
@@ -108,14 +108,15 @@ struct A46BB0KeyData : A46BB0Object
     unsigned int m_uiNumKeys;
     A46BB0Key* m_pKeyArray;
 
-    bool FUN_00a46bb0(A46BB0Object* pkObject);
+    bool NiTextKeyExtraData_IsEqual(A46BB0Object* pkObject);
 };
 
 // Checks that pkObject is non-null, base-equal, has the same key count, and that every key's time and value match; returns true if so.
 // @fnv 0x00a46bb0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTextKeyExtraData::IsEqual | NiTextKeyExtraData.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiBoolData::IsEqual)
 // pdb params: pObject
-bool A46BB0KeyData::FUN_00a46bb0(A46BB0Object* pkObject)
+bool A46BB0KeyData::NiTextKeyExtraData_IsEqual(A46BB0Object* pkObject)
 {
     if (!pkObject)
         return false;
@@ -144,7 +145,7 @@ struct MM
 extern MM g_memoryManager;
 struct NiStringsExtraData
 {
-    void __thiscall FUN_00a7b300();
+    void __thiscall NiExtraData_Destructor();
 };
 struct FUN_00a46d50_class
 {
@@ -172,7 +173,7 @@ void FUN_00a46d50_class::DestroyKeyList()
         }
         g_memoryManager.Deallocate((char*)keys - 4);
     }
-    ((NiStringsExtraData*)this)->FUN_00a7b300();
+    ((NiStringsExtraData*)this)->NiExtraData_Destructor();
 }
 
 extern int DAT_0109b220;
@@ -203,21 +204,21 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize);
-    void FUN_0096ae90(unsigned int uiIndex, char* const& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char* const& element);
     unsigned int Add(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
     __forceinline unsigned int AddInline(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
         if (uiIndex >= m_usSize)
         {
             m_usSize = (unsigned short)(uiIndex + 1);
@@ -242,10 +243,10 @@ struct StrArray
     }
 };
 
-char* FUN_00a7d330(const char* s);
-char* FUN_00a7d510(const char* s, unsigned int v);
-char* FUN_00a7d550(const char* s, float v);
-char* FUN_00a7d5e0(const char* s, const char* v);
+char* NiGetViewerString_2(const char* s);
+char* NiGetViewerString_9(const char* s, unsigned int v);
+char* NiGetViewerString_10(const char* s, float v);
+char* NiGetViewerString_12(const char* s, const char* v);
 void* NiMalloc(unsigned int size);
 void NiFree(void* p);
 int NiSprintf(char* buf, unsigned int size, const char* fmt, ...);
@@ -271,7 +272,7 @@ struct ExtraDataBase
     void* m_vtbl;
     void* m_pcName;
     void* m_unk08;
-    void FUN_00a7b580(StrArray* pkStrings);
+    void NiExtraData_GetViewerStrings(StrArray* pkStrings);
 };
 
 struct TextKeyExtraData : ExtraDataBase
@@ -287,18 +288,18 @@ struct TextKeyExtraData : ExtraDataBase
 // pdb params: pStrings
 void TextKeyExtraData::WriteToStrings(StrArray* pkStrings)
 {
-    FUN_00a7b580(pkStrings);
-    pkStrings->Add(FUN_00a7d330((const char*)g_011f3f28));
-    pkStrings->Add(FUN_00a7d510("m_uiNumKeys", m_uiNumKeys));
+    NiExtraData_GetViewerStrings(pkStrings);
+    pkStrings->Add(NiGetViewerString_2((const char*)g_011f3f28));
+    pkStrings->Add(NiGetViewerString_9("m_uiNumKeys", m_uiNumKeys));
 
     for (unsigned int i = 0; i < m_uiNumKeys; i++)
     {
-        char* pcTimeString = FUN_00a7d550("Time", m_pKeys[i].GetTime());
-        char* pcTextString = FUN_00a7d5e0("Text", m_pKeys[i].GetText());
+        char* pcTimeString = NiGetViewerString_10("Time", m_pKeys[i].GetTime());
+        char* pcTextString = NiGetViewerString_12("Text", m_pKeys[i].GetText());
         unsigned int uiBufferSize = strlen(pcTimeString) + strlen(pcTextString) + 4;
         char* pcString = (char*)NiMalloc(uiBufferSize);
         NiSprintf(pcString, uiBufferSize, "%s : %s", pcTimeString, pcTextString);
-        char* pcEntryString = FUN_00a7d5e0("TextKey", pcString);
+        char* pcEntryString = NiGetViewerString_12("TextKey", pcString);
         pkStrings->AddInline(pcEntryString);
         NiFree(pcTimeString);
         NiFree(pcTextString);

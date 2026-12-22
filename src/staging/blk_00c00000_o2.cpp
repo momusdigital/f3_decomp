@@ -11,12 +11,12 @@ extern MemoryManager g_memoryManager;
 void __cdecl FUN_00c03270();
 struct FUN_00c033f0_class
 {
-    void* __thiscall FUN_00c033f0(int);
+    void* __thiscall ExtraWaterLightRefs_ScalarDeletingDestructor(int);
 };
 // Calls FUN_00c03270, then deallocates this via g_memoryManager when flag has bit 1 set, and returns this.
 // @fnv 0x00c033f0
 // pdb: ExtraWaterLightRefs::`scalar deleting destructor' | ExtraDataList.obj | fnv360_0822_retail, vtable, high
-void* __thiscall FUN_00c033f0_class::FUN_00c033f0(int flag)
+void* __thiscall FUN_00c033f0_class::ExtraWaterLightRefs_ScalarDeletingDestructor(int flag)
 {
     FUN_00c03270();
     if (flag & 1)
@@ -96,13 +96,13 @@ extern MemoryManager g_memoryManager;
 struct FUN_00c04710Class
 {
     void __thiscall FUN_00c04620();
-    FUN_00c04710Class* __thiscall FUN_00c04710(bool flag);
+    FUN_00c04710Class* __thiscall ExtraPatrolRefData_ScalarDeletingDestructor(bool flag);
 };
 
 // Calls FUN_00c04620, then deallocates this via g_memoryManager when flag's low bit is set, and returns this.
 // @fnv 0x00c04710
 // pdb: ExtraPatrolRefData::`scalar deleting destructor' | ExtraDataList.obj | fnv360_0822_retail, vtable, high
-FUN_00c04710Class* __thiscall FUN_00c04710Class::FUN_00c04710(bool abFree)
+FUN_00c04710Class* __thiscall FUN_00c04710Class::ExtraPatrolRefData_ScalarDeletingDestructor(bool abFree)
 {
     FUN_00c04620();
     if ((unsigned char)abFree & 1)
@@ -127,12 +127,12 @@ extern MemoryManager g_memoryManager;
 void __cdecl FUN_00c048b0();
 struct FUN_00c04a80_class
 {
-    void* __thiscall FUN_00c04a80(int);
+    void* __thiscall NiTMap_ScalarDeletingDestructor(int);
 };
 // Calls FUN_00c048b0, deallocates this via g_memoryManager when flag has bit 1 set, and returns this.
 // @fnv 0x00c04a80
 // pdb: NiTMap<TESObjectREFR *,bool>::`scalar deleting destructor' | ExtraDataList.obj | fnv360_0822_debug, vtable, medium
-void* __thiscall FUN_00c04a80_class::FUN_00c04a80(int flag)
+void* __thiscall FUN_00c04a80_class::NiTMap_ScalarDeletingDestructor(int flag)
 {
     FUN_00c048b0();
     if (flag & 1)
@@ -197,12 +197,12 @@ extern MemoryManager g_memoryManager;
 
 struct FUN_00c05160_class
 {
-    void* __thiscall FUN_00c05160(int);
+    void* __thiscall ExtraEditorID_ScalarDeletingDestructor(int);
 };
 
 // @fnv 0x00c05160
 // pdb: ExtraEditorID::`scalar deleting destructor' | ExtraDataList.obj | fnv360_0822_debug, vtable, high
-void* __thiscall FUN_00c05160_class::FUN_00c05160(int aiFlags)
+void* __thiscall FUN_00c05160_class::ExtraEditorID_ScalarDeletingDestructor(int aiFlags)
 {
     FUN_00c04da0();
     if (aiFlags & 1)
@@ -235,27 +235,27 @@ extern "C" void __cdecl FUN_00b7a870(int, int);
 // @fnv 0x00c1a2f0
 // pdb: SpeedTreeBranchShader::EnableConstantsForPass | SpeedTreeBranchShader_Update.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: usPassEnum
-void __stdcall FUN_00c1a2f0(unsigned short ausValue)
+void __stdcall SpeedTreeBranchShader_EnableConstantsForPass(unsigned short ausValue)
 {
     FUN_00b7a870(ausValue, 0);
 }
 
-void __fastcall FUN_00a89760(void*);
+void __fastcall PathingRequestLOS_Destructor(void*);
 
 extern "C" void __cdecl _delete(void*, unsigned int);
 
 struct NiScreenElements
 {
-    void FUN_00a89760();
+    void PathingRequestLOS_Destructor();
     void* DestroyIfRequested(bool);
 };
 
-// Calls FUN_00a89760, then if b has bit 0 set frees this with _delete, and returns this.
+// Calls PathingRequestLOS_Destructor, then if b has bit 0 set frees this with _delete, and returns this.
 // @fnv 0x00c1a450
 // pdb: PathingRequestLOS::`scalar deleting destructor' | PathingRequestLOS.obj | fnv360_0822_retail, vtable, high
 void* NiScreenElements::DestroyIfRequested(bool abFree)
 {
-    FUN_00a89760();
+    PathingRequestLOS_Destructor();
     if (abFree & 1)
         _delete(this, 0xd8);
     return this;
@@ -268,12 +268,13 @@ struct FUN_00a74480_holder
 };
 struct FUN_00c1a660_holder : FUN_00a74480_holder
 {
-    FUN_00c1a660_holder* FUN_00c1a660(unsigned int a);
+    FUN_00c1a660_holder* NiScreenElements_Constructor(unsigned int a);
 };
 // @fnv 0x00c1a660
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenElements::NiScreenElements | NiScreenElements.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: BSSceneGraph::GetCameraRoot)
 // pdb params: pkModelData
-FUN_00c1a660_holder* FUN_00c1a660_holder::FUN_00c1a660(unsigned int a)
+FUN_00c1a660_holder* FUN_00c1a660_holder::NiScreenElements_Constructor(unsigned int a)
 {
     FUN_00a74480(a);
     *reinterpret_cast<int*>(this) = reinterpret_cast<int>(&DAT_010bcdc8);
@@ -363,13 +364,13 @@ struct FUN_00c06f30_class
 {
     char pad[0x48];
     RefObject* m_sp48;
-    void __thiscall FUN_00c06f30(RefObject* p);
+    void __thiscall NiD3DPass_SetVertexShaderConstantMap(RefObject* p);
 };
 
 // Assigns p to m_sp48, releasing the previous reference and incrementing the new one's ref count when it differs.
 // @fnv 0x00c06f30
-// Proposed name (inferred, medium confidence): NiD3DPass::SetVertexShaderConstantMap
-void __thiscall FUN_00c06f30_class::FUN_00c06f30(RefObject* apRefObject)
+// name: inferred, medium confidence: NiD3DPass::SetVertexShaderConstantMap
+void __thiscall FUN_00c06f30_class::NiD3DPass_SetVertexShaderConstantMap(RefObject* apRefObject)
 {
     if (m_sp48 != apRefObject)
     {
@@ -548,11 +549,11 @@ struct FUN_00c03260_class
 {
     char pad[0x58];
     ImageSpaceTexture m_tex;
-    void FUN_00c03260();
+    void ImageSpaceEffectSunbeams_ReturnTextures();
 };
 // @fnv 0x00c03260
 // pdb: ImageSpaceEffectSunbeams::ReturnTextures | ImageSpaceEffectSunbeams.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00c03260_class::FUN_00c03260()
+void FUN_00c03260_class::ImageSpaceEffectSunbeams_ReturnTextures()
 {
     m_tex.AddRenderedTexture();
 }
@@ -885,12 +886,12 @@ bool FUN_00c046e0_class::FUN_00c046e0(int)
 struct FUN_00c054a0_class
 {
     void FUN_00c05250();
-    void* FUN_00c054a0(unsigned char a);
+    void* ExtraRoomRefData_ScalarDeletingDestructor(unsigned char a);
 };
 // Calls FUN_00c05250, then frees this via g_memoryManager.Deallocate when bit 0 of a is set, and returns this.
 // @fnv 0x00c054a0
 // pdb: ExtraRoomRefData::`scalar deleting destructor' | ExtraDataList.obj | fnv360_0822_debug, vtable, high
-void* FUN_00c054a0_class::FUN_00c054a0(unsigned char a)
+void* FUN_00c054a0_class::ExtraRoomRefData_ScalarDeletingDestructor(unsigned char a)
 {
     FUN_00c05250();
     if (a & 1)
@@ -901,12 +902,12 @@ void* FUN_00c054a0_class::FUN_00c054a0(unsigned char a)
 struct FUN_00c056a0_class
 {
     void __thiscall FUN_00c056a0();
-    FUN_00c056a0_class* __thiscall FUN_00c05760(char flag);
+    FUN_00c056a0_class* __thiscall ExtraInfoGeneralTopic_ScalarDeletingDestructor(char flag);
 };
 // Calls FUN_00c056a0, then frees this via g_memoryManager.Deallocate when flag bit 0 is set, and returns this.
 // @fnv 0x00c05760
 // pdb: ExtraInfoGeneralTopic::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_retail, vtable, high
-FUN_00c056a0_class* FUN_00c056a0_class::FUN_00c05760(char flag)
+FUN_00c056a0_class* FUN_00c056a0_class::ExtraInfoGeneralTopic_ScalarDeletingDestructor(char flag)
 {
     FUN_00c056a0();
     if (flag & 1)
@@ -973,15 +974,16 @@ struct FUN_00c1a480_class
 {
     int m_vtbl;
     int m_iWordAt04;
-    int __thiscall FUN_00a71cc0(int);
-    int __thiscall FUN_00c1a480(int a);
+    int __thiscall NiTriBasedGeom_Constructor(int);
+    int __thiscall NiTriShape_Constructor_2(int a);
 };
 // @fnv 0x00c1a480
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriShape::NiTriShape | NiTriShape.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: NiNode::GetAtChecked)
 // pdb params: pkModelData
-int FUN_00c1a480_class::FUN_00c1a480(int aiArg)
+int FUN_00c1a480_class::NiTriShape_Constructor_2(int aiArg)
 {
-    FUN_00a71cc0(aiArg);
+    NiTriBasedGeom_Constructor(aiArg);
     m_vtbl = (int)&DAT_010bcc90;
     return (int)this;
 }
@@ -1000,7 +1002,7 @@ struct StrArr
 
 struct FUN_00a7fb20_class
 {
-    char* __thiscall FUN_00a7fb20(char const* name);
+    char* __thiscall NiBound_GetViewerString(char const* name);
 };
 
 struct Holder
@@ -1014,7 +1016,7 @@ struct Holder
     void __thiscall AppendBoundInfo(StrArr* strings);
 };
 
-char* __cdecl FUN_00a7d490(char const* name, unsigned short value);
+char* __cdecl NiGetViewerString_7(char const* name, unsigned short value);
 
 // Appends the pLocalBound string and the instance count string to the given string array, growing it as needed.
 // @f3 0x00b8e780
@@ -1024,7 +1026,7 @@ void Holder::AppendBoundInfo(StrArr* strings)
 {
     AppendString(strings);
 
-    char* value = m_bound.FUN_00a7fb20("pLocalBound");
+    char* value = m_bound.NiBound_GetViewerString("pLocalBound");
     unsigned int index = strings->m_0A;
 
     if (index >= strings->m_08)
@@ -1032,7 +1034,7 @@ void Holder::AppendBoundInfo(StrArr* strings)
 
     strings->SetAt(index, value);
 
-    value = FUN_00a7d490("instance count", m_instanceCount);
+    value = NiGetViewerString_7("instance count", m_instanceCount);
     index = strings->m_0A;
 
     if (index >= strings->m_08)
@@ -1077,14 +1079,14 @@ struct StrArr
 
 struct Caller74690
 {
-    void __thiscall FUN_00a74690(StrArr* value);
+    void __thiscall NiTriShape_GetViewerStrings(StrArr* value);
 };
 
-char* __cdecl FUN_00a7d490(char const* text, unsigned short value);
+char* __cdecl NiGetViewerString_7(char const* text, unsigned short value);
 
 struct FUN_00a7fb20_class
 {
-    char* __thiscall FUN_00a7fb20(char const* text);
+    char* __thiscall NiBound_GetViewerString(char const* text);
 };
 
 struct FUN_00c1a740_class
@@ -1097,15 +1099,15 @@ struct FUN_00c1a740_class
     void __thiscall SetLocalBoundAndInstanceCount(StrArr* value);
 };
 
-// Calls FUN_00a74690, then appends the "pLocalBound" and "instance count" strings to the StrArr, growing it as needed.
+// Calls NiTriShape_GetViewerStrings, then appends the "pLocalBound" and "instance count" strings to the StrArr, growing it as needed.
 // @fnv 0x00c1a740
 // pdb: TallGrassTriShape::GetViewerStrings | TallGrassTriShape.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apStrings
 void __thiscall FUN_00c1a740_class::SetLocalBoundAndInstanceCount(StrArr* pStrArr)
 {
-    reinterpret_cast<Caller74690*>(this)->FUN_00a74690(pStrArr);
+    reinterpret_cast<Caller74690*>(this)->NiTriShape_GetViewerStrings(pStrArr);
 
-    char* text = m_c8.FUN_00a7fb20("pLocalBound");
+    char* text = m_c8.NiBound_GetViewerString("pLocalBound");
 
     unsigned int index = pStrArr->m_kPointA;
     if (index >= pStrArr->m_8)
@@ -1113,7 +1115,7 @@ void __thiscall FUN_00c1a740_class::SetLocalBoundAndInstanceCount(StrArr* pStrAr
 
     pStrArr->SetAt(index, text);
 
-    text = FUN_00a7d490("instance count", m_c4);
+    text = NiGetViewerString_7("instance count", m_c4);
 
     index = pStrArr->m_kPointA;
     if (index >= pStrArr->m_8)
@@ -1439,7 +1441,7 @@ extern unsigned char g_unk012023f0;
 
 // @fnv 0x00c03340
 // pdb: TESIdleManager::GetUsedItemActivate | TESIdleManager.obj | fnv360_0822_retail, call_seq, medium
-unsigned char __cdecl FUN_00c03340()
+unsigned char __cdecl TESIdleManager_GetUsedItemActivate()
 {
     return g_unk012023f0;
 }
@@ -1456,7 +1458,7 @@ struct Handle
 
 struct HandlePool
 {
-    void FUN_00aa4060(Handle* handle);
+    void MemoryManager_Deallocate(Handle* handle);
 };
 extern HandlePool DAT_011f6238;
 
@@ -1482,7 +1484,7 @@ struct ElementMap
     void* m_entries;
     int m_uiItemCount;
     int m_pRayCursor;
-    void FUN_00ba3aa0(unsigned int index, int* newValue);
+    void NiTArray_SetAt_4(unsigned int index, int* newValue);
 };
 
 struct Entry
@@ -1533,10 +1535,10 @@ FUN_00c03580::~FUN_00c03580()
         if (handle)
         {
             handle->FUN_00ba3a00();
-            DAT_011f6238.FUN_00aa4060(handle);
+            DAT_011f6238.MemoryManager_Deallocate(handle);
         }
         int cleared = 0;
-        m_handles.FUN_00ba3aa0(2, &cleared);
+        m_handles.NiTArray_SetAt_4(2, &cleared);
     }
 
     if (static_cast<HandleMapEntries*>(m_handles.m_entries)->m_third)
@@ -1545,10 +1547,10 @@ FUN_00c03580::~FUN_00c03580()
         if (handle)
         {
             handle->FUN_00ba3a00();
-            DAT_011f6238.FUN_00aa4060(handle);
+            DAT_011f6238.MemoryManager_Deallocate(handle);
         }
         int cleared = 0;
-        m_handles.FUN_00ba3aa0(3, &cleared);
+        m_handles.NiTArray_SetAt_4(3, &cleared);
     }
 
     if (static_cast<RefMapEntries*>(m_refs.m_entries)->m_pHeadNode)
@@ -1559,7 +1561,7 @@ FUN_00c03580::~FUN_00c03580()
             delete ref;
         }
         int cleared = 0;
-        m_refs.FUN_00ba3aa0(1, &cleared);
+        m_refs.NiTArray_SetAt_4(1, &cleared);
     }
 
     if (static_cast<RefMapEntries*>(m_refs.m_entries)->m_third)
@@ -1570,7 +1572,7 @@ FUN_00c03580::~FUN_00c03580()
             delete ref;
         }
         int cleared = 0;
-        m_refs.FUN_00ba3aa0(3, &cleared);
+        m_refs.NiTArray_SetAt_4(3, &cleared);
     }
 }
 
@@ -1590,13 +1592,13 @@ class FUN_00c036f0_sub5c;
 class FUN_00c036f0_sub28
 {
   public:
-    void FUN_00ba3aa0(int aiMode, FUN_00c036f0_sub5c** appRef);
+    void NiTArray_SetAt_4(int aiMode, FUN_00c036f0_sub5c** appRef);
 };
 
 class FUN_00c036f0_sub5c
 {
   public:
-    void FUN_00ba3840(int aiValue);
+    void ImageSpaceTexture_BorrowRenderedTexture(int aiValue);
 };
 
 class NiRefObject
@@ -1734,14 +1736,14 @@ struct ShaderOwner
 
     ShaderObj* CreateVertexShader(char* path, int* desc, void* p, char* name);
     ShaderObj* CreatePixelShader(char* path, int* desc, void* p, char* name);
-    void FUN_00c03ae0(ShaderDesc* vsDesc, ShaderDesc* psDesc, const char* name, void* vsArg, void* psArg);
+    void ImageSpaceShader_LoadShaders(ShaderDesc* vsDesc, ShaderDesc* psDesc, const char* name, void* vsArg, void* psArg);
 };
 
 // Builds vertex and pixel shader paths and names, creates the vertex shader, and creates the pixel shader only when psArg is non-null.
 // @fnv 0x00c03ae0
 // pdb: ImageSpaceShader::LoadShaders | ImageSpaceShader.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aVShader, aPShader, apcName, apcVTarget, apcPTarget
-void ShaderOwner::FUN_00c03ae0(ShaderDesc* pVertexDesc, ShaderDesc* pPixelDesc, const char* name, void* pVertexArg,
+void ShaderOwner::ImageSpaceShader_LoadShaders(ShaderDesc* pVertexDesc, ShaderDesc* pPixelDesc, const char* name, void* pVertexArg,
                                void* pPixelArg)
 {
     char path[0x104];
@@ -2335,7 +2337,7 @@ struct FUN_00a90180_class
 {
     unsigned int unk28, unk2c, unk30, unk34, unk38, unk3c;
     unsigned int unk40, unk44, unk48, unk4c, unk50, unk54;
-    void FUN_00a90180(unsigned int);
+    void NiTArray_SetSize(unsigned int);
 };
 struct FourFloats
 {
@@ -2367,7 +2369,7 @@ struct FUN_00c049c0 : FUN_00ba4080_class
 // pdb: ImageSpaceEffectMotionBlur::ImageSpaceEffectMotionBlur | ImageSpaceEffectMotionBlur.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 FUN_00c049c0::FUN_00c049c0() : vtable(&DAT_010bcaac), color(), m68(0), m69(0), m6a(0), m6c(0), m70(0), m74()
 {
-    region.FUN_00a90180(3);
+    region.NiTArray_SetSize(3);
     color = FourFloats(0.0f, DAT_01016248, 0.0f, 0.0f);
 }
 
@@ -2532,7 +2534,7 @@ struct Property
     int value04;
     int value08;
     int value0c;
-    void FUN_00ba3840(int count);
+    void ImageSpaceTexture_BorrowRenderedTexture(int count);
 };
 
 struct PropertyCollection
@@ -2550,7 +2552,7 @@ struct PropertyCollection
     int field28;
     int field2c;
     int field30;
-    void FUN_00ba3aa0(int index, Property** entry);
+    void NiTArray_SetAt_4(int index, Property** entry);
 };
 
 struct EffectProperties
@@ -2576,11 +2578,11 @@ struct EffectProperties
 void EffectProperties::InitProperties(int)
 {
     Property* entry = &first;
-    entry->FUN_00ba3840(26);
-    collection.FUN_00ba3aa0(2, &entry);
+    entry->ImageSpaceTexture_BorrowRenderedTexture(26);
+    collection.NiTArray_SetAt_4(2, &entry);
     entry = &second;
-    entry->FUN_00ba3840(26);
-    collection.FUN_00ba3aa0(3, &entry);
+    entry->ImageSpaceTexture_BorrowRenderedTexture(26);
+    collection.NiTArray_SetAt_4(3, &entry);
 }
 
 // Constructor-like method: base call, vtable store, field init, flag bit.
@@ -2653,22 +2655,22 @@ struct FUN_00c05880_cls
     unsigned int unkFC;
     unsigned int m_100;
     void FUN_00bb4520();
-    FUN_00c05880_cls* FUN_00c05880();
+    FUN_00c05880_cls* SpellItem_Constructor();
 };
 
 // @f3 0x00408db0
 struct FUN_00405930_base
 {
-    void FUN_00405930();
+    void MagicItemForm_Constructor();
 };
 extern void* DAT_00db552c;
 extern void* DAT_00db54e4;
 extern void* DAT_00db54cc;
 // pdb: SpellItem::SpellItem | SpellItem.obj | fnv360_0822_retail, call_dedup, medium
-FUN_00c05880_cls* FUN_00c05880_cls::FUN_00c05880()
+FUN_00c05880_cls* FUN_00c05880_cls::SpellItem_Constructor()
 {
     FUN_00405930_base* self = (FUN_00405930_base*)this;
-    self->FUN_00405930();
+    self->MagicItemForm_Constructor();
     unk34 = 0;
     unk3C = 0;
     *(unsigned char*)&unk40 = 0;
@@ -4166,7 +4168,7 @@ struct CpuOpaque;
 extern CpuOpaque DAT_012024b8;
 // @fnv 0x00c1a3a0
 // pdb: NiSingleInterpController::GetRTTI | NiSingleInterpController.obj | fnv360_0822_retail, objrun_sim, medium
-CpuOpaque* __cdecl FUN_00c1a3a0()
+CpuOpaque* __cdecl NiSingleInterpController_GetRTTI()
 {
     return &DAT_012024b8;
 }
@@ -4387,11 +4389,11 @@ class FUN_00c1a500_cls
     unsigned int m_iCC;
     unsigned int m_iD0;
     float m_fD4;
-    void FUN_00a71d30(unsigned int a1);
+    void NiTriStrips_RenderImmediate(unsigned int a1);
     void UpdateOutput(unsigned int a1);
 };
 
-// Copies m_iC8, m_iCC, m_iD0 and m_fD4 into the output struct at m_pOut20, then calls FUN_00a71d30 when m_wC4 is greater than zero.
+// Copies m_iC8, m_iCC, m_iD0 and m_fD4 into the output struct at m_pOut20, then calls NiTriStrips_RenderImmediate when m_wC4 is greater than zero.
 // @fnv 0x00c1a500
 // pdb: TallGrassTriStrips::RenderImmediate | TallGrassTriStrips.obj | fnv360_0721_retail, objrun, medium
 // pdb params: apRenderer
@@ -4407,7 +4409,7 @@ void FUN_00c1a500_cls::UpdateOutput(unsigned int a1)
     out->m_i08 = i08;
     if (m_wC4 > 0)
     {
-        FUN_00a71d30(a1);
+        NiTriStrips_RenderImmediate(a1);
     }
 }
 
@@ -4629,11 +4631,11 @@ struct S_00c1a6f0_Self
     unsigned int m_d0;
     float m_d4;
 
-    void __thiscall FUN_00a74600(int p);
+    void __thiscall NiTriShape_OnlyRenderImmediate(int p);
     void __thiscall CopyStateToDestination(int p);
 };
 
-// Copies m_c8, m_cc, m_d0 and m_d4 into the destination struct pointed to by m_20, then calls FUN_00a74600 if m_c4 is nonzero.
+// Copies m_c8, m_cc, m_d0 and m_d4 into the destination struct pointed to by m_20, then calls NiTriShape_OnlyRenderImmediate if m_c4 is nonzero.
 // @fnv 0x00c1a6f0
 // pdb: TallGrassTriShape::OnlyRenderImmediate | TallGrassTriShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRenderer
@@ -4649,7 +4651,7 @@ void __thiscall S_00c1a6f0_Self::CopyStateToDestination(int p)
     dst->c = c;
     if (m_c4 > 0)
     {
-        FUN_00a74600(p);
+        NiTriShape_OnlyRenderImmediate(p);
         return;
     }
 }
@@ -4690,7 +4692,7 @@ void __cdecl ReleaseObjectArray(int aiValue);
 class FUN_00c1d980_pool
 {
   public:
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern FUN_00c1d980_pool DAT_011f6238;
 
@@ -4699,19 +4701,19 @@ struct FUN_00c1d980_cls
     int m_vptr;
     int m_04;
 
-    FUN_00c1d980_cls* FUN_00c1d980(unsigned char acFlags);
+    FUN_00c1d980_cls* NiTLargeArray_ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00c1d980
 // pdb: NiTLargeArray<unsigned int,NiTMallocInterface<unsigned int> >::`scalar deleting destructor' | TESSaveLoadGame.obj | fnv360_0822_retail, vtable, high
-FUN_00c1d980_cls* FUN_00c1d980_cls::FUN_00c1d980(unsigned char acFlags)
+FUN_00c1d980_cls* FUN_00c1d980_cls::NiTLargeArray_ScalarDeletingDestructor(unsigned char acFlags)
 {
     int value = m_04;
     m_vptr = (int)&DAT_010bd698;
     ReleaseObjectArray(value);
     if (acFlags & 1)
     {
-        DAT_011f6238.FUN_00aa4060(this);
+        DAT_011f6238.MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -4724,7 +4726,7 @@ void __cdecl ReleaseObjectArray(int aiValue);
 class FUN_00c1d9b0_pool
 {
   public:
-    void FUN_00aa4060(void* apMemory);
+    void MemoryManager_Deallocate(void* apMemory);
 };
 extern FUN_00c1d9b0_pool DAT_011f6238;
 
@@ -4733,19 +4735,19 @@ struct FUN_00c1d9b0_cls
     int m_vptr;
     int m_04;
 
-    FUN_00c1d9b0_cls* FUN_00c1d9b0(unsigned char acFlags);
+    FUN_00c1d9b0_cls* NiTArray_ScalarDeletingDestructor_17(unsigned char acFlags);
 };
 
 // @fnv 0x00c1d9b0
 // pdb: NiTArray<TESRegion *,NiTMallocInterface<TESRegion *> >::`scalar deleting destructor' | PlayerCharacter.obj | fnv360_0822_retail, vtable, medium
-FUN_00c1d9b0_cls* FUN_00c1d9b0_cls::FUN_00c1d9b0(unsigned char acFlags)
+FUN_00c1d9b0_cls* FUN_00c1d9b0_cls::NiTArray_ScalarDeletingDestructor_17(unsigned char acFlags)
 {
     int value = m_04;
     m_vptr = (int)&DAT_010bd6a0;
     ReleaseObjectArray(value);
     if (acFlags & 1)
     {
-        DAT_011f6238.FUN_00aa4060(this);
+        DAT_011f6238.MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -4760,13 +4762,14 @@ struct FUN_00c1f4e0_cls
     int unk10;
     unsigned char m_b14;
 
-    void __thiscall FUN_00c1f4e0(unsigned char value);
+    void __thiscall NiPSysModifier_SetActive(unsigned char value);
 };
 
 // @fnv 0x00c1f4e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysModifier::SetActive | BSWindModifier.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: CreateNS_BSWindModifier::Create)
 // pdb params: bActive
-void FUN_00c1f4e0_cls::FUN_00c1f4e0(unsigned char value)
+void FUN_00c1f4e0_cls::NiPSysModifier_SetActive(unsigned char value)
 {
     m_b14 = value;
 }
@@ -4777,7 +4780,7 @@ struct DecompPass266
     void* unk04;
     void* m_resource;
     void ApplyPairToState(unsigned int value);
-    void FUN_00e7def0(unsigned int value);
+    void NiD3DTextureStage_SetFilterMode(unsigned int value);
 };
 struct ShaderPasses
 {
@@ -5037,7 +5040,7 @@ void __stdcall ApplyRendererToShaderPasses(unsigned int opcode, Renderer* render
         {
             DecompPass266* pTertiaryPass = g->m_passes->m_tertiary;
             pTertiaryPass->m_resource = resource->m_generator->FUN_004bc320(0);
-            pTertiaryPass->FUN_00e7def0(1);
+            pTertiaryPass->NiD3DTextureStage_SetFilterMode(1);
             pTertiaryPass->ApplyPairToState(0);
         }
     }
@@ -5942,7 +5945,7 @@ struct ClusterObj
     unsigned int unk60;
     int m_64;
     void __thiscall FUN_00e802b0(int idx, StageReturn* s);
-    void __thiscall FUN_00e80190();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 };
 struct ClusterPtr
 {
@@ -5960,7 +5963,7 @@ struct ClusterPtr
             if (m_pObject)
             {
                 if (--m_pObject->m_64 == 0)
-                    m_pObject->FUN_00e80190();
+                    m_pObject->NiD3DPass_ReturnPassToPool();
             }
             m_pObject = p;
             if (m_pObject)
@@ -5972,7 +5975,7 @@ struct ClusterPtr
         if (m_pObject)
         {
             if (--m_pObject->m_64 == 0)
-                m_pObject->FUN_00e80190();
+                m_pObject->NiD3DPass_ReturnPassToPool();
         }
     }
 };
@@ -6596,7 +6599,7 @@ struct InitRenderState
 InitRenderState* __cdecl FUN_00e7f5d0();
 struct RenderStateShaderPass : ShaderPass
 {
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, TexStage*);
     InitRenderState* const& GetRSG()
     {
@@ -6613,14 +6616,14 @@ struct InitShaderPassPtr
     ~InitShaderPassPtr()
     {
         if (m_p && --m_p->m_iObjectReferenceCount == 0)
-            m_p->FUN_00e80190();
+            m_p->NiD3DPass_ReturnPassToPool();
     }
     void operator=(const InitShaderPassPtr& other)
     {
         if (m_p != other.m_p)
         {
             if (m_p && --m_p->m_iObjectReferenceCount == 0)
-                m_p->FUN_00e80190();
+                m_p->NiD3DPass_ReturnPassToPool();
             m_p = other.m_p;
             if (m_p)
                 ++m_p->m_iObjectReferenceCount;
@@ -6655,7 +6658,7 @@ void __cdecl AssignStageFromPool(InitTexStagePtr*);
 void __cdecl ConfigureBeamStage(TexStage*, unsigned int, int, int, int);
 struct InitPassView
 {
-    void FUN_00b79950(RefTex*);
+    void NiD3DPass_SetVertexShader(RefTex*);
     void FUN_00b80600(RefTex*);
     void FUN_00b80040(int, int, bool);
 };
@@ -7332,7 +7335,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture094());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture094());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture0f8());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7372,7 +7375,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture098());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture098());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture0f8());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7412,7 +7415,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture09c());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture09c());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture0fc());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7452,7 +7455,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0a0());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0a0());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture0fc());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7492,7 +7495,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0a4());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0a4());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture100());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7532,7 +7535,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0a8());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0a8());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture100());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7563,7 +7566,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 4, 1, 2, 1);
         pass->FUN_00e802b0(4, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0cc());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0cc());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture114());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     ((InitPassView*)pass.m_p)->FUN_00b80040(2, 2, false);
@@ -7590,7 +7593,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 4, 1, 2, 1);
         pass->FUN_00e802b0(4, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0d0());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0d0());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture114());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     ((InitPassView*)pass.m_p)->FUN_00b80040(2, 2, false);
@@ -7617,7 +7620,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 4, 1, 2, 1);
         pass->FUN_00e802b0(4, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0d4());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0d4());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture118());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     ((InitPassView*)pass.m_p)->FUN_00b80040(2, 2, false);
@@ -7644,7 +7647,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 4, 1, 2, 1);
         pass->FUN_00e802b0(4, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0d8());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0d8());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture118());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     ((InitPassView*)pass.m_p)->FUN_00b80040(2, 2, false);
@@ -7678,7 +7681,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0dc());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0dc());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture11c());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7717,7 +7720,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0e0());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0e0());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture11c());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7756,7 +7759,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0e4());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0e4());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture120());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7795,7 +7798,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0e8());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0e8());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture120());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7834,7 +7837,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0ec());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0ec());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture124());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -7873,7 +7876,7 @@ void ShaderInitialization::FUN_00c124c0()
         ConfigureBeamStage(stage.m_p, 7, 3, 0, 1);
         pass->FUN_00e802b0(7, stage.m_p);
     }
-    ((InitPassView*)pass.m_p)->FUN_00b79950(GetTexture0f0());
+    ((InitPassView*)pass.m_p)->NiD3DPass_SetVertexShader(GetTexture0f0());
     ((InitPassView*)pass.m_p)->FUN_00b80600(GetTexture124());
     pass->GetRSG()->SetNodeValue(168, 15, true);
     pass->GetRSG()->SetNodeValue(27, 0, true);
@@ -8244,13 +8247,13 @@ struct FUN_00c1d8b0_class
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_00c1d8b0(unsigned int index, RefObject** value);
+    void NiTArray_SetAt_8(unsigned int index, RefObject** value);
 };
 
 // @fnv 0x00c1d8b0
 // pdb: NiTArray<NiPointer<NiShaderConstantMapEntry>,NiTNewInterface<NiPointer<NiShaderConstantMapEntry> > >::SetAt | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiIndex, element
-void FUN_00c1d8b0_class::FUN_00c1d8b0(unsigned int index, RefObject** value)
+void FUN_00c1d8b0_class::NiTArray_SetAt_8(unsigned int index, RefObject** value)
 {
     int one = 1;
     if ((*(unsigned char*)&_DAT_012024fc & one) == 0)
@@ -8384,14 +8387,14 @@ class NiObjectF42 : public NiRefObjectF42
 class FUN_00c1f420_Array : public NiTArrayF42<NiPointerF42<NiObjectF42> >
 {
   public:
-    unsigned int FUN_00c1f420(const NiPointerF42<NiObjectF42>& element);
+    unsigned int NiTArray_AddFirstEmpty_3(const NiPointerF42<NiObjectF42>& element);
 };
 
 // Finds the first empty slot in the array and stores element there, incrementing m_usESize; returns the index, or appends via SetAtGrow if none is free.
 // @fnv 0x00c1f420
 // pdb: NiTArray<NiPointer<NiGeometry>,NiTNewInterface<NiPointer<NiGeometry> > >::AddFirstEmpty | NiPSysMeshEmitter.obj | fnv360_0822_retail, call_gap, high
 // pdb params: element
-unsigned int FUN_00c1f420_Array::FUN_00c1f420(const NiPointerF42<NiObjectF42>& element)
+unsigned int FUN_00c1f420_Array::NiTArray_AddFirstEmpty_3(const NiPointerF42<NiObjectF42>& element)
 {
     if (element == NiPointerF42<NiObjectF42>(0))
         return (unsigned int)~0;
@@ -8534,7 +8537,7 @@ struct FNVCubeSurface
     {
         return m_faceCount;
     }
-    void __thiscall FUN_00e80190();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 
     void __thiscall FUN_00e802b0(void* currentFace, FNVFace* replacement);
 };
@@ -8759,7 +8762,7 @@ struct FNVCubeRef
     ~FNVCubeRef()
     {
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->FUN_00e80190();
+            surface->NiD3DPass_ReturnPassToPool();
     }
 
     void operator=(FNVCubeSurface* const& next)
@@ -8769,7 +8772,7 @@ struct FNVCubeRef
             return;
 
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->FUN_00e80190();
+            surface->NiD3DPass_ReturnPassToPool();
 
         surface = next;
 
@@ -9589,7 +9592,7 @@ struct P440Pass
     unsigned char capacity;
     unsigned char unk0b;
     P440Light** lights;
-    void FUN_00ba8c30();
+    void BSShaderProperty_RenderPass_FreeLightArray();
     void AllocateElemArray(unsigned char);
 };
 struct P440List
@@ -9599,7 +9602,7 @@ struct P440List
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int count;
-    void FUN_00ba9ee0(P440Geometry*, unsigned int, bool, unsigned char, P440Light*, P440Light*, P440Light*, P440Light*);
+    void BSShaderProperty_RenderPassArray_Add(P440Geometry*, unsigned int, bool, unsigned char, P440Light*, P440Light*, P440Light*, P440Light*);
 };
 struct P440Material
 {
@@ -10014,18 +10017,18 @@ struct P440Shader
         unsigned int bit = (unsigned int)index % 32;
         return ((word == 0 ? flags : flags2) & (1u << bit)) > 0;
     }
-    void FUN_00441130(int, bool);
+    void BSShaderProperty_SetFlag(int, bool);
     void EnsureNewObj(int);
     void EnsureBa9740Obj(int);
     void EnsureAllocated(int);
     void CreateSpawnedObjectIfMissing(int);
     void FUN_00ba95e0(int);
-    void FUN_00ba8ab0(float);
+    void BSShaderProperty_SetAlpha(float);
     void SortShadowSceneLights(P440Position*);
     P440Light* FUN_00b70590(void**);
-    P440Light* FUN_00b70680(void**);
+    P440Light* BSShaderLightingProperty_GetNextActiveLight(void**);
     P440Light* BSShaderLightingProperty_GetFirstActiveNonShadowLight(void**);
-    P440Light* FUN_00b70700(void**);
+    P440Light* BSShaderLightingProperty_GetNextActiveNonShadowLight(void**);
     P440List* GetPasses(P440Geometry*, unsigned int, int, unsigned int, P440Renderer*, int);
 };
 extern P440Renderer* DAT_011f4748;
@@ -10194,7 +10197,7 @@ struct S00c03c80_item
 };
 struct S00c03c80_entry
 {
-    S00c03c80_item* __thiscall FUN_00ba3780();
+    S00c03c80_item* __thiscall ImageSpaceTexture_GetTexture();
 };
 struct S00c03c80_meta
 {
@@ -10375,7 +10378,7 @@ void S00c03c80_cls::ProcessEntries()
     for (unsigned int i = 0; i < m_uiItemCount; ++i)
     {
         S00c03c80_item* item;
-        if (m_entries[i] != 0 && (item = m_entries[i]->FUN_00ba3780()) != 0)
+        if (m_entries[i] != 0 && (item = m_entries[i]->ImageSpaceTexture_GetTexture()) != 0)
         {
             if (m_processor != 0)
                 m_processor->ImageSpaceShaderParam_SetTexOffset(i, item->Get94(), (void*)item->Get98());
@@ -10772,12 +10775,12 @@ struct Shader
     void* field8c;
     void* field90;
     void* field94;
-    void* FUN_00c0abd0(unsigned int);
+    void* Lighting30Shader_GetRenderPass(unsigned int);
 };
 // Selects a DAT_01200xxx value and a Shader field by pass index, calls binding.FUN_00a5f860 on that field, and returns the DAT value.
 // @fnv 0x00c0abd0
-// Proposed name (inferred, medium confidence): Lighting30Shader::GetRenderPass
-void* Shader::FUN_00c0abd0(unsigned int pass)
+// name: inferred, medium confidence: Lighting30Shader::GetRenderPass
+void* Shader::Lighting30Shader_GetRenderPass(unsigned int pass)
 {
     void* result = 0;
     switch (pass)
@@ -11254,7 +11257,7 @@ struct TextureReceiver
 };
 struct C0CD80Pass
 {
-    unsigned int FUN_00e7def0(unsigned int code);
+    unsigned int NiD3DTextureStage_SetFilterMode(unsigned int code);
     unsigned int ApplyPairToState(unsigned int code);
 };
 struct C0CD80Item
@@ -11279,19 +11282,19 @@ struct C0CD80Mgr
 struct C0CD80Shader
 {
     void FUN_00bb9640(ShaderEntry* entry, ShaderInterface* iface);
-    void FUN_00c0cd80(unsigned int technique, Renderer* renderer);
+    void Lighting30Shader_UpdateDiffuseNormalStages(unsigned int technique, Renderer* renderer);
 };
 
 // For certain technique values, stores the renderer's primary and secondary objects, and a tertiary one from a manager item, into the global shader's passes.
 // @f3 0x00b8e1b0
-// Proposed name (inferred, medium confidence): Lighting30Shader::UpdateDiffuseNormalStages
+// name: inferred, medium confidence: Lighting30Shader::UpdateDiffuseNormalStages
 extern int DAT_01091980;
 extern int DAT_0116f300;
 extern unsigned int DAT_0116efd4;
 extern int DAT_0116efd0;
 extern unsigned int DAT_0116efa0;
 extern long DAT_01177a1c;
-void C0CD80Shader::FUN_00c0cd80(unsigned int technique, Renderer* renderer)
+void C0CD80Shader::Lighting30Shader_UpdateDiffuseNormalStages(unsigned int technique, Renderer* renderer)
 {
     GlobalShader* g = (GlobalShader*)DAT_01091980;
 
@@ -11323,9 +11326,9 @@ void C0CD80Shader::FUN_00c0cd80(unsigned int technique, Renderer* renderer)
                     DecompPass266* tertiary = g->m_passes->m_tertiary;
                     tertiary->m_resource = item->m_gen->FUN_004bc320(0);
                     if (DAT_0116efa0 == 3)
-                        ((C0CD80Pass*)tertiary)->FUN_00e7def0(1);
+                        ((C0CD80Pass*)tertiary)->NiD3DTextureStage_SetFilterMode(1);
                     else
-                        ((C0CD80Pass*)tertiary)->FUN_00e7def0(0);
+                        ((C0CD80Pass*)tertiary)->NiD3DTextureStage_SetFilterMode(0);
                     ((C0CD80Pass*)tertiary)->ApplyPairToState(0);
                     bool lit = ((BSShaderPPLightingProperty*)renderer)->FUN_004a2020(8);
                     lit = lit != 0;
@@ -11386,13 +11389,13 @@ struct BloodUpdater : ShaderUpdater
     void SetDstValueFromB(ShaderEntryTable* table, SplatterGeom* geom);
     void FUN_00c0bb20(ShaderEntryTable* table, SplatterGeom* geom);
     void SetupPassTextureStage(ShaderEntryTable* table, SplatterGeom* geom);
-    void FUN_00c0cf10(unsigned int kind, SplatterGeom* geom);
+    void Lighting30Shader_UpdatePassTextureStages(unsigned int kind, SplatterGeom* geom);
 };
 
 // Dispatches on kind to update shader entry table values from geom, calling helper methods like SetupTextureStages or SetNodeResultValue.
 // @f3 0x00b8e340
-// Proposed name (inferred, medium confidence): Lighting30Shader::UpdatePassTextureStages
-void BloodUpdater::FUN_00c0cf10(unsigned int kind, SplatterGeom* geom)
+// name: inferred, medium confidence: Lighting30Shader::UpdatePassTextureStages
+void BloodUpdater::Lighting30Shader_UpdatePassTextureStages(unsigned int kind, SplatterGeom* geom)
 {
     ShaderEntryTable* table = (ShaderEntryTable*)DAT_0126f74c;
     switch (kind)
@@ -11517,7 +11520,7 @@ void BloodUpdater::FUN_00c0cf10(unsigned int kind, SplatterGeom* geom)
 
 
 extern ClusterObj* DAT_01202230;
-extern "C" void __cdecl FUN_00e804d0(void* pSlot);
+extern "C" void __cdecl NiD3DPass_CreateNewPass(void* pSlot);
 struct C0D170Self
 {
     virtual void s00();
@@ -11609,7 +11612,7 @@ struct C0D170Self
     virtual void at158();
     bool FUN_00c0d170();
 };
-// Iterates 33 slots starting at DAT_01202230, calling FUN_00e804d0 on each, then calls at158 and returns true.
+// Iterates 33 slots starting at DAT_01202230, calling NiD3DPass_CreateNewPass on each, then calls at158 and returns true.
 // @fnv 0x00c0d170
 bool C0D170Self::FUN_00c0d170()
 {
@@ -11617,7 +11620,7 @@ bool C0D170Self::FUN_00c0d170()
     int n = 0x21;
     do
     {
-        FUN_00e804d0(slot);
+        NiD3DPass_CreateNewPass(slot);
         slot = (char*)slot + 4;
     } while (--n);
     this->at158();
@@ -11778,7 +11781,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* const& GetState()
     {
@@ -11795,14 +11798,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -11950,7 +11953,7 @@ struct __declspec(novtable) ISBaseA
     int unk64;
     int unk68;
     void FUN_00be2200();
-    void FUN_00be0870();
+    void BSShader_Initialize();
     ISBaseA()
     {
         FUN_00be2200();
@@ -12005,12 +12008,12 @@ struct ISEffect : ISBaseA, ISBaseB
     void SetupRenderer();
     ISEffect();
 };
-// Constructs an ISEffect, sets unk68 to 0x18, calls FUN_00be0870 and SetupRenderer.
+// Constructs an ISEffect, sets unk68 to 0x18, calls BSShader_Initialize and SetupRenderer.
 // @fnv 0x00c04570
 ISEffect::ISEffect()
 {
     unk68 = 0x18;
-    FUN_00be0870();
+    BSShader_Initialize();
     SetupRenderer();
 }
 
@@ -12223,7 +12226,7 @@ struct Shader04120
         }
     }
 };
-void __cdecl FUN_00e804d0(void*);
+void __cdecl NiD3DPass_CreateNewPass(void*);
 void __cdecl AssignStageFromPool(Pass04120*);
 void __cdecl ConfigureBeamStage(NiD3DPass*, unsigned int, int, int, int);
 struct Target04120
@@ -12333,7 +12336,7 @@ struct Target04120
 bool Target04120::ConfigureBeam()
 {
     Pass04120 pass;
-    FUN_00e804d0(&m_shader);
+    NiD3DPass_CreateNewPass(&m_shader);
     for (unsigned int i = 0; i < m_stageCount; ++i)
     {
         AssignStageFromPool(&pass);
@@ -12469,7 +12472,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
@@ -12486,14 +12489,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;

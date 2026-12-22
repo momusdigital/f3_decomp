@@ -24,7 +24,7 @@ void* ValueOwner::std_exception_what() {
 extern unsigned int DAT_0117a4a0;
 namespace f3m_00c17387 {
 // pdb: _initp_misc_rand_s | rand_s.obj | tesv_win, call_seq, medium
-void FUN_00c17387(unsigned int value) { DAT_0117a4a0 = value; }
+void _initp_misc_rand_s(unsigned int value) { DAT_0117a4a0 = value; }
 }   // namespace f3m_00c17387
 
 // @f3 0x00c04d8d
@@ -43,7 +43,7 @@ extern "C" Ptd* __cdecl FUN_00c0c229();
 
 // pdb: srand | rand.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: seed
-void __cdecl FUN_00c04d8d(int value) {
+void __cdecl crt_srand(int value) {
     f3_00c04d8d::FUN_00c0c229()->field14 = value;
 }
 }   // namespace f3m_00c04d8d
@@ -68,7 +68,7 @@ namespace f3m_00c0c07b {
 extern "C" __declspec(dllimport) unsigned long __stdcall FUN_00d9b078();
 
 // pdb: __crtTlsAlloc | tidtable.obj | tesv_win, objrun, medium
-unsigned long __stdcall FUN_00c0c07b(void* unused) {
+unsigned long __stdcall __crtTlsAlloc(void* unused) {
     return FUN_00d9b078();
 }
 }   // namespace f3m_00c0c07b
@@ -78,7 +78,7 @@ namespace f3m_00c068e5 {
 namespace f3_00c068e5 {
 void __cdecl FUN_00c16549(int lockId);
 // pdb: _unlockexit | crt0dat.obj | tesv_win, call_seq, medium
-void __cdecl FUN_00c068e5()
+void __cdecl _unlockexit()
 {
     FUN_00c16549(8);
 }
@@ -87,16 +87,16 @@ void __cdecl FUN_00c068e5()
 
 // @f3 0x00c06b3e
 namespace f3m_00c06b3e {
-void __cdecl FUN_00c06a2b(int code,int quick,int returnToCaller);
+void __cdecl doexit(int code,int quick,int returnToCaller);
 // pdb: _c_exit | crt0dat.obj | tesv_win, call_gap, low
-void __cdecl FUN_00c06b3e(){FUN_00c06a2b(0,1,1);}
+void __cdecl FUN_00c06b3e(){doexit(0,1,1);}
 }   // namespace f3m_00c06b3e
 
 // @f3 0x00c0cafb
 extern void* DAT_0117a1d4;
 namespace f3m_00c0cafb {
 // pdb: _initp_misc_purevirt | inithelp.obj | tesv_win, call_seq, medium
-void __cdecl FUN_00c0cafb(void* value){DAT_0117a1d4=value;}
+void __cdecl _initp_misc_purevirt(void* value){DAT_0117a1d4=value;}
 }   // namespace f3m_00c0cafb
 
 // @f3 0x00c01d61
@@ -105,7 +105,7 @@ namespace f3m_00c01d61 {
 
 // pdb: _initp_misc_invarg | invarg.obj | fnv360_0822_retail, udata, high
 // pdb params: enull
-extern "C" void* __cdecl FUN_00c01d61(void* p) {
+extern "C" void* __cdecl _initp_misc_invarg(void* p) {
     return DAT_01179af8 = p;
 }
 }   // namespace f3m_00c01d61
@@ -117,11 +117,11 @@ namespace f3_00c01b49 {
 struct Obj {
     const void* vftable;
     void FUN_00c01af5();
-    void FUN_00c01b49();
+    void std_bad_cast_Destructor();
 };
 
 // pdb: std::bad_cast::~bad_cast | cerr.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
-void Obj::FUN_00c01b49() {
+void Obj::std_bad_cast_Destructor() {
     vftable = &DAT_00eaab34;
     FUN_00c01af5();
 }
@@ -131,10 +131,10 @@ void Obj::FUN_00c01b49() {
 // @f3 0x00c07ab0
 namespace f3m_00c07ab0 {
 namespace f3m_00c07ab0 {
-extern "C" void __cdecl FUN_00c07983(int flag);
+extern "C" void __cdecl flsall(int flag);
 // pdb: _flushall | fflush.obj | fnv360_0822_retail, caller_sim, medium
-extern "C" void __cdecl FUN_00c07ab0() {
-    FUN_00c07983(1);
+extern "C" void __cdecl crt_flushall() {
+    flsall(1);
 }
 }
 }   // namespace f3m_00c07ab0
@@ -163,7 +163,7 @@ namespace f3m_00c17391 {
 extern int DAT_0117a4a4;
 }
 // pdb: _initp_misc_initcrit | initcrit.obj | tesv_win, call_seq, medium
-void __cdecl FUN_00c17391(int value)
+void __cdecl _initp_misc_initcrit(int value)
 {
     f3m_00c17391::DAT_0117a4a4 = value;
 }
@@ -176,7 +176,7 @@ namespace f3m_00c0c004 {
 void __cdecl FUN_00c0bf96(int);
 
 // pdb: _encoded_null | tidtable.obj | tesv_win, call_seq, medium
-void FUN_00c0c004()
+void _encoded_null()
 {
     FUN_00c0bf96(0);
 }
@@ -211,12 +211,12 @@ int __cdecl FUN_00c159dd()
 // @f3 0x00c06b2f
 namespace f3m_00c06b2f {
 namespace f3m_00c06b2f {
-void __cdecl FUN_00c06a2b(int code, int quick, int retcaller);
+void __cdecl doexit(int code, int quick, int retcaller);
 }
 // pdb: _cexit | crt0dat.obj | fnv360_0822_debug, objrun_open, low
 void __cdecl FUN_00c06b2f()
 {
-    f3m_00c06b2f::FUN_00c06a2b(0, 0, 1);
+    f3m_00c06b2f::doexit(0, 0, 1);
 }
 }   // namespace f3m_00c06b2f
 
@@ -231,12 +231,12 @@ void __cdecl _initp_heap_handler(int v)
 }   // namespace f3m_00c17151
 
 // @f3 0x00c05dae
-// Proposed name (inferred, medium confidence): check_managed_app
+// name: inferred, medium confidence: check_managed_app
 #include <windows.h>
 extern "C" IMAGE_DOS_HEADER __ImageBase;
 namespace f3m_00c05dae {
 
-int __cdecl FUN_00c05dae()
+int __cdecl check_managed_app()
 {
     if (__ImageBase.e_magic == IMAGE_DOS_SIGNATURE)
     {
@@ -255,12 +255,12 @@ int __cdecl FUN_00c05dae()
 namespace f3m_00c05fcf {
 namespace f3m_00c05fcf {
 extern "C" void __cdecl FUN_00c16105(void);
-extern "C" int __cdecl FUN_00c05def(void);
+extern "C" int __cdecl __tmainCRTStartup(void);
 // pdb: WinMainCRTStartup | wincrt0.obj | tesv_win, caller_sim, low
 extern "C" int __cdecl FUN_00c05fcf(void)
 {
     FUN_00c16105();
-    return FUN_00c05def();
+    return __tmainCRTStartup();
 }
 }
 }   // namespace f3m_00c05fcf
@@ -287,14 +287,14 @@ struct type_info_ {
     void* vfptr;
     void* _m_data;
     char _m_d_name[1];
-    void FUN_00c0019b();
+    void type_info_Destructor();
 };
-extern "C" void __cdecl FUN_00c0c6d0(type_info_* ti);
+extern "C" void __cdecl type_info__Type_info_dtor(type_info_* ti);
 // pdb: type_info::~type_info | typinfo.obj | tesv_win, uvref, medium
-void type_info_::FUN_00c0019b()
+void type_info_::type_info_Destructor()
 {
     vfptr = &DAT_00eaaa7c;
-    FUN_00c0c6d0(this);
+    type_info__Type_info_dtor(this);
 }
 }
 }   // namespace f3m_00c0019b

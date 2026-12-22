@@ -3,26 +3,26 @@
 
 #include "havok/hkpConstraintData.h"
 
-extern "C" void __cdecl FUN_00cb1280(void* dst, int n, int len);
+extern "C" void __cdecl hkString_memSet(void* dst, int n, int len);
 
 struct FUN_00d21a30_class
 {
-    void __thiscall FUN_00d21a30(int a, int b, int c);
+    void __thiscall hkpConstraintData_addInstance(int a, int b, int c);
 };
 
 // @fnv 0x00d21a30
 // pdb: hkpConstraintData::addInstance | hkpConstraintData.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: constraint, runtime, sizeOfRuntime
-void __thiscall FUN_00d21a30_class::FUN_00d21a30(int a, int pBuffer, int uiLength)
+void __thiscall FUN_00d21a30_class::hkpConstraintData_addInstance(int a, int pBuffer, int uiLength)
 {
     if (pBuffer)
-        FUN_00cb1280((void*)pBuffer, 0, uiLength);
+        hkString_memSet((void*)pBuffer, 0, uiLength);
 }
 
 // @fnv 0x00d21a50
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::CopyKey | LipSyncBackgroundManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aKey
-int __stdcall FUN_00d21a50(int a)
+int __stdcall LockFreeMap_CopyKey(int a)
 {
     return a;
 }
@@ -99,7 +99,7 @@ inline void addAngularFriction(GenericConstraintAtomScheme* out, int schema, int
 // @f3 0x009a1770
 // pdb: hkpConstraintData::getConstraintInfoUtil | hkpConstraintData.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: atoms, sizeOfAllAtoms, infoOut
-void __cdecl FUN_00d21a60(const hkpConstraintAtom* atoms, int sizeOfAllAtoms, GenericConstraintAtomScheme* info)
+void __cdecl hkpConstraintData_getConstraintInfoUtil(const hkpConstraintAtom* atoms, int sizeOfAllAtoms, GenericConstraintAtomScheme* info)
 {
     info->atoms = atoms;
     info->sizeOfAllAtoms = sizeOfAllAtoms;

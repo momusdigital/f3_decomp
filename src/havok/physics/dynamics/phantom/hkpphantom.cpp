@@ -189,7 +189,7 @@ struct hkArr {
 struct Fun_cls {
     void* m_unk[38];
     hkArr m_lsn;
-    void __thiscall FUN_00d07b50();
+    void __thiscall hkpPhantom_firePhantomRemoved();
     void __thiscall FUN_00d07af0();
 };
 struct LS_cls {
@@ -200,8 +200,9 @@ struct LS_cls {
 
 // Iterates the m_lsn array in reverse, calling phantomRemoved on each non-null entry, then calls FUN_00d07af0.
 // @f3 0x00989820
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Task1503 { struct View { int padding[35]; hkArr listeners; }; }
-static void FUN_00989760(hkArr* arr) {
+static void hkpPhantom_removeNullPhantomListeners(hkArr* arr) {
  for(int i=arr->m_iElementCount-1;i>=0;--i) {
   if(arr->m_data[i]==0) {
    arr->m_iElementCount--;
@@ -210,7 +211,7 @@ static void FUN_00989760(hkArr* arr) {
  }
 }
 // pdb: hkpPhantom::firePhantomRemoved | hkpPhantom.obj | tesv_win, call_gap, low
-void Fun_cls::FUN_00d07b50() {
+void Fun_cls::hkpPhantom_firePhantomRemoved() {
  for(int i=((Task1503::View*)this)->listeners.m_iElementCount-1;i>=0;--i) {
   void** slot=&((Task1503::View*)this)->listeners.m_data[i];
   if(((Task1503::View*)this)->listeners.m_data[i]) {
@@ -218,7 +219,7 @@ void Fun_cls::FUN_00d07b50() {
    listener->phantomRemoved(this);
   }
  }
- FUN_00989760(&((Task1503::View*)this)->listeners);
+ hkpPhantom_removeNullPhantomListeners(&((Task1503::View*)this)->listeners);
 }
 
 

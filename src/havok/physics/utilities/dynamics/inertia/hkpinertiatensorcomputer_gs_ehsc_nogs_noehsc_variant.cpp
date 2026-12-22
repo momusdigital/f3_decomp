@@ -137,6 +137,7 @@ static void FUN_00cebfd0(CE50Body* body, float scale)
     body->inertia.row2.z *= scale;
 }
 // @f3 0x009727c0
+// name: medium confidence, the symbol link and a separate reading agree
 struct __declspec(align(16)) FUN_00971350
 {
     float volume, mass;
@@ -146,7 +147,7 @@ struct __declspec(align(16)) FUN_00971350
 };
 
 // pdb: hkInertiaTensorComputer::computeBoxSurfaceMassProperties | hkInertiaTensorComputer.obj | tesv_win, caller_sim, low
-int __cdecl FUN_00cece50(float* src, float mass, float thickness, CE50Body* out, ...)
+int __cdecl hkInertiaTensorComputer_computeBoxSurfaceMassProperties(float* src, float mass, float thickness, CE50Body* out, ...)
 {
     if (!(mass <= 0.0f) && src[0] > thickness && src[1] > thickness &&
         src[2] > thickness && !(thickness <= 0.0f))
@@ -306,21 +307,21 @@ inline float MaxVal(float a, float b)
 }
 
 // @f3 0x009733c0
-// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassPropertiesChecked
+// name: inferred, medium confidence: hkpInertiaTensorComputer::computeGeometryVolumeMassPropertiesChecked
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;
 }
 
 struct NativeMassSolverCalls {
-    void FUN_00972d20(State* state, float* shift);
+    void InternalInertiaTensorComputer_compVolumeIntegrals(State* state, float* shift);
     void FUN_00971e80(float value, float ratio, float* vector, float* matrix);
 };
 
 void FUN_00971fc0(int first, int count, float* center, float* extent);
 void FUN_00971440(float* extent, float value, Pair* result);
 
-int __cdecl FUN_00ced8e0(State* self, float value, OutBlock* out)
+int __cdecl hkpInertiaTensorComputer_computeGeometryVolumeMassPropertiesChecked(State* self, float value, OutBlock* out)
 {
     if (value <= 0.0f)
         return 1;
@@ -359,7 +360,7 @@ int __cdecl FUN_00ced8e0(State* self, float value, OutBlock* out)
     a.y = -b.y;
     a.z = -b.z;
     a.w = -b.w;
-    reinterpret_cast<NativeMassSolverCalls*>(&w.solver)->FUN_00972d20(self, (float*)&a);
+    reinterpret_cast<NativeMassSolverCalls*>(&w.solver)->InternalInertiaTensorComputer_compVolumeIntegrals(self, (float*)&a);
     float r = w.solver.unk64;
     if (r <= 0.0f)
     {

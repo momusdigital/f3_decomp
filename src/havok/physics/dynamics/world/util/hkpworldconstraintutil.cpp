@@ -73,7 +73,7 @@ void __cdecl FUN_00cb1270(int a, int b, char* c);
 
 // Removes the record p->unk30 from its node lists, shifts the following records down, adjusts buffer sizes and counts, and calls FUN_00c905b0.
 // @f3 0x009a9220
-void __cdecl FUN_009234f0(int a, int b, char* c);
+void __cdecl hkString_memMove(int a, int b, char* c);
 
 /* Local view of the record / node pair, offsets taken from the assembly. */
 struct RRec;
@@ -171,7 +171,7 @@ void hkpWorldConstraintUtil_removeConstraint(S_00d27820_P* pp)
         delta = -(int)pRec->sz;
         int iTotal = pRec->sz + pRec->cnt;
         RBuf* pBuf = &d->buf;
-        FUN_009234f0(pRec->cnt, iTotal, pBuf->data + (pBuf->size - iTotal));
+        hkString_memMove(pRec->cnt, iTotal, pBuf->data + (pBuf->size - iTotal));
         pBuf->size -= pRec->sz;
         pRec->cnt = 0;
     }
@@ -368,11 +368,11 @@ struct hkpConstraintInstance
 
 extern const hkUint16 DAT_010cb7a8[];
 
-hkpModifierConstraintAtom* __cdecl FUN_00d277f0(hkpConstraintInstance* instance);
+hkpModifierConstraintAtom* __cdecl hkpWorldConstraintUtil_findLastModifier(hkpConstraintInstance* instance);
 
 // Splices newModifier into the modifier atom chain of instance, updating child pointers and accumulating solver stats on the owner.
 // @f3 0x009a9550
-// Proposed name (inferred, medium confidence): hkpWorldConstraintUtil::addModifier
+// name: inferred, medium confidence: hkpWorldConstraintUtil::addModifier
 struct hkpConstraintInstanceF3
 {
     int unk00;
@@ -409,13 +409,13 @@ struct hkpConstraintDataF3
     virtual void PopulateInfo(hkpConstraintDataInfo& infoOut) const;
 };
 
-void __cdecl FUN_00d27960(hkpConstraintInstance* instance, hkpConstraintOwner& constraintOwner,
+void __cdecl hkpWorldConstraintUtil_addModifier(hkpConstraintInstance* instance, hkpConstraintOwner& constraintOwner,
                           hkpModifierConstraintAtom* newModifier)
 {
     constraintOwner.checkAccessRw();
 
     hkpConstraintInstanceF3* instanceData = (hkpConstraintInstanceF3*)instance;
-    hkpModifierConstraintAtom* lastModifier = FUN_00d277f0(instance);
+    hkpModifierConstraintAtom* lastModifier = hkpWorldConstraintUtil_findLastModifier(instance);
     ConstraintRuntimeInfo* pConstraintInternal = instanceData->m_pConstraintInternal;
 
     if (newModifier->m_type == 0x1a && lastModifier)

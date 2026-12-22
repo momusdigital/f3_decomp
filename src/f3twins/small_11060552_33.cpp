@@ -4,9 +4,9 @@
 
 
 
-struct C_008db4d0 { char pad1[0x181]; char m181; char pad2[0x12]; int m194; void FUN_008db4d0(); };
+struct C_008db4d0 { char pad1[0x181]; char m181; char pad2[0x12]; int m194; void bhkRagdollController_ForceHeadTrack(); };
 // pdb: bhkRagdollController::ForceHeadTrack | bhkRagdollController.obj | fnv360_0822_retail, call_gap_sim, medium
-void C_008db4d0::FUN_008db4d0()
+void C_008db4d0::bhkRagdollController_ForceHeadTrack()
 {
     if (m194 == 0)
     {
@@ -35,13 +35,13 @@ void S_008db4f0::FUN_008db4f0(int i, float a, float b)
 
 // ---- family f275
 
-struct G_0086b930 { char* FUN_0086b930(int); };
+struct G_0086b930 { char* MemoryManager_Allocate(int); };
 extern G_0086b930 DAT_01090a78;
 
 // pdb: bhkRigidBodyT::SetLocalPos | bhkWorld.obj | tesv_win, objrun_prop, low
 void* __cdecl FUN_008dba50(int n)
 {
-    char* p = DAT_01090a78.FUN_0086b930(n + 16);
+    char* p = DAT_01090a78.MemoryManager_Allocate(n + 16);
     unsigned char pad = 16 - ((unsigned)p & 15);
     p += pad;
     p[-1] = pad;

@@ -182,13 +182,13 @@ struct ColorContainer
         float y;
         float z;
     } extraVector;
-    void FUN_00eae630(NiStream* stream);
+    void NiBox_SaveBinary(NiStream* stream);
 };
 // Saves the four colors and the extra vector to the stream, writing the vector as 12 bytes through the buffer's write function.
 // @fnv 0x00eae630
 // pdb: NiBox::SaveBinary | NiBox.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: stream
-void ColorContainer::FUN_00eae630(NiStream* stream)
+void ColorContainer::NiBox_SaveBinary(NiStream* stream)
 {
     firstColor.SaveBinary(*stream);
     NiColor* color = &secondColor;

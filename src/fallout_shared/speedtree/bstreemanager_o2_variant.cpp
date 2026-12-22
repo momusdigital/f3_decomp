@@ -25,7 +25,7 @@ struct originalRuntimeFloatSetting1295_t
     Setting_S* Float(void);
 };
 extern originalRuntimeFloatSetting1295_t originalRuntimeFloatSetting1295;
-float FUN_006655a0();
+float MapMenu_UpdateLocalMap();
 extern unsigned char __cdecl GetFirstProcessListByte(void);
 extern unsigned char* __cdecl _FUN_00664840(bool);
 unsigned char FUN_0054ee20(bool abCreateIfNotFound);

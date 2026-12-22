@@ -304,7 +304,7 @@ __forceinline void H_00d889b0(C_00d889b0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'PlaceableWaterGroup::spWadingWaterHeightMap'' | TESWater.obj | fnv360_0822_retail, udata, high
-void FUN_00d889b0()
+void Destroy_PlaceableWaterGroup_spWadingWaterHeightMap()
 {
     if (DAT_0106fe4c) H_00d889b0(DAT_0106fe4c);
 }
@@ -314,7 +314,7 @@ __forceinline void H_00d889e0(C_00d889e0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'PlaceableWaterGroup::spDepthMap'' | TESWater.obj | fnv360_0822_retail, udata, high
-void FUN_00d889e0()
+void Destroy_PlaceableWaterGroup_spDepthMap()
 {
     if (DAT_0106fe50) H_00d889e0(DAT_0106fe50);
 }
@@ -324,7 +324,7 @@ __forceinline void H_00d88a10(C_00d88a10* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'PlaceableWaterGroup::spWorldReflectionMap'' | TESWater.obj | fnv360_1110_retail, objrun, medium
-void FUN_00d88a10()
+void Destroy_PlaceableWaterGroup_spWorldReflectionMap()
 {
     if (DAT_0106fdc0) H_00d88a10(DAT_0106fdc0);
 }
@@ -334,7 +334,7 @@ __forceinline void H_00d88a40(C_00d88a40* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'PlaceableWaterGroup::spSkyReflectionMap'' | TESWater.obj | fnv360_1110_retail, objrun, medium
-void FUN_00d88a40()
+void Destroy_PlaceableWaterGroup_spSkyReflectionMap()
 {
     if (DAT_0106ff0c) H_00d88a40(DAT_0106ff0c);
 }
@@ -344,7 +344,7 @@ __forceinline void H_00d88a70(C_00d88a70* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'PlaceableWaterGroup::spWorldReflectionSorter'' | TESWater.obj | fnv360_1110_retail, objrun, medium
-void FUN_00d88a70()
+void Destroy_PlaceableWaterGroup_spWorldReflectionSorter()
 {
     if (DAT_0106ff94) H_00d88a70(DAT_0106ff94);
 }
@@ -354,7 +354,7 @@ __forceinline void H_00d88aa0(C_00d88aa0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'PlaceableWaterGroup::spSkyReflectionSorter'' | TESWater.obj | fnv360_1110_retail, objrun, medium
-void FUN_00d88aa0()
+void Destroy_PlaceableWaterGroup_spSkyReflectionSorter()
 {
     if (DAT_0106fec8) H_00d88aa0(DAT_0106fec8);
 }
@@ -364,7 +364,7 @@ __forceinline void H_00d88ad0(C_00d88ad0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'PlaceableWaterGroup::spWorldReflectionCamera'' | TESWater.obj | fnv360_1110_retail, objrun, medium
-void FUN_00d88ad0()
+void Destroy_PlaceableWaterGroup_spWorldReflectionCamera()
 {
     if (DAT_0106fe2c) H_00d88ad0(DAT_0106fe2c);
 }
@@ -374,7 +374,7 @@ __forceinline void H_00d88b00(C_00d88b00* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'PlaceableWaterGroup::spSkyReflectionCamera'' | TESWater.obj | fnv360_1110_retail, objrun, medium
-void FUN_00d88b00()
+void Destroy_PlaceableWaterGroup_spSkyReflectionCamera()
 {
     if (DAT_0106ff98) H_00d88b00(DAT_0106ff98);
 }
@@ -393,7 +393,7 @@ __forceinline void H_00d88e10(C_00d88e10* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'TESRegionDataLandscape::spDefaultEmptyMaskTextureProp'' | TESRegionDataLandscape.obj | fnv360_0822_retail, udata, high
-void FUN_00d88e10()
+void Destroy_TESRegionDataLandscape_spDefaultEmptyMaskTextureProp()
 {
     if (DAT_01070104) H_00d88e10(DAT_01070104);
 }
@@ -495,7 +495,7 @@ __forceinline void H_00d954a0(C_00d954a0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'BGSDistantTreeBlock::spSharedAlpha'' | BGSDistantTreeBlock.obj | fnv360_0721_beta, udata, high
-void FUN_00d954a0()
+void Destroy_BGSDistantTreeBlock_spSharedAlpha()
 {
     if (DAT_010757c8) H_00d954a0(DAT_010757c8);
 }
@@ -524,7 +524,7 @@ __forceinline void H_00d955b0(C_00d955b0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'BGSTerrainManager::spLODObjectRoot'' | BGSTerrainManager.obj | fnv360_0721_retail, udata, high
-void FUN_00d955b0()
+void Destroy_BGSTerrainManager_spLODObjectRoot()
 {
     if (DAT_0107585c) H_00d955b0(DAT_0107585c);
 }
@@ -534,7 +534,7 @@ __forceinline void H_00d95aa0(C_00d95aa0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'HUDMainMenu::spScopeModel'' | HUDMainMenu.obj | fnv360_0822_retail, udata, high
-void FUN_00d95aa0()
+void Destroy_HUDMainMenu_spScopeModel()
 {
     if (DAT_01076350) H_00d95aa0(DAT_01076350);
 }
@@ -553,7 +553,7 @@ __forceinline void H_00d95c40(C_00d95c40* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'LockPickMenu::spLockModel'' | LockPickMenu.obj | fnv360_0822_retail, udata, high
-void FUN_00d95c40()
+void Destroy_LockPickMenu_spLockModel()
 {
     if (DAT_01076b24) H_00d95c40(DAT_01076b24);
 }
@@ -630,7 +630,7 @@ __forceinline void H_00d96d30(C_00d96d30* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spWorldRoot'' | Main.obj | fnv360_0822_retail, objrun, medium
-void FUN_00d96d30()
+void Destroy_Main_spWorldRoot()
 {
     if (DAT_0107a224) H_00d96d30(DAT_0107a224);
 }
@@ -640,7 +640,7 @@ __forceinline void H_00d96d60(C_00d96d60* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spMenuRoot'' | Main.obj | fnv360_0822_retail, objrun, medium
-void FUN_00d96d60()
+void Destroy_Main_spMenuRoot()
 {
     if (DAT_0107a4f8) H_00d96d60(DAT_0107a4f8);
 }
@@ -650,7 +650,7 @@ __forceinline void H_00d96d90(C_00d96d90* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::sp3DMenuRoot'' | Main.obj | fnv360_0822_retail, objrun, medium
-void FUN_00d96d90()
+void Destroy_Main_sp3DMenuRoot()
 {
     if (DAT_0107a33c) H_00d96d90(DAT_0107a33c);
 }
@@ -660,7 +660,7 @@ __forceinline void H_00d96dc0(C_00d96dc0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spSkyRoot'' | Main.obj | fnv360_0822_retail, objrun, medium
-void FUN_00d96dc0()
+void Destroy_Main_spSkyRoot()
 {
     if (DAT_0107a1dc) H_00d96dc0(DAT_0107a1dc);
 }
@@ -670,7 +670,7 @@ __forceinline void H_00d96df0(C_00d96df0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spWeatherRoot'' | Main.obj | fnv360_0822_retail, objrun, medium
-void FUN_00d96df0()
+void Destroy_Main_spWeatherRoot()
 {
     if (DAT_0107a424) H_00d96df0(DAT_0107a424);
 }
@@ -680,7 +680,7 @@ __forceinline void H_00d96e20(C_00d96e20* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spParticleSystemManager'' | Main.obj | fnv360_0822_retail, objrun, medium
-void FUN_00d96e20()
+void Destroy_Main_spParticleSystemManager()
 {
     if (DAT_0107a3d8) H_00d96e20(DAT_0107a3d8);
 }
@@ -690,7 +690,7 @@ __forceinline void H_00d96e50(C_00d96e50* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spFog'' | Main.obj | fnv360_0822_retail, objrun, medium
-void FUN_00d96e50()
+void Destroy_Main_spFog()
 {
     if (DAT_0107a1b0) H_00d96e50(DAT_0107a1b0);
 }
@@ -700,7 +700,7 @@ __forceinline void H_00d96e80(C_00d96e80* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spMenuBGTexture'' | Main.obj | fnv360_0721_beta, udata, high
-void FUN_00d96e80()
+void Destroy_Main_spMenuBGTexture()
 {
     if (DAT_0107a3c0) H_00d96e80(DAT_0107a3c0);
 }
@@ -710,7 +710,7 @@ __forceinline void H_00d96eb0(C_00d96eb0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spInterfaceFXTex'' | Main.obj | fnv360_0822_retail, objrun, medium
-void FUN_00d96eb0()
+void Destroy_Main_spInterfaceFXTex()
 {
     if (DAT_0107a304) H_00d96eb0(DAT_0107a304);
 }
@@ -720,7 +720,7 @@ __forceinline void H_00d96ee0(C_00d96ee0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spVATSTex'' | Main.obj | fnv360_0822_retail, udata, high
-void FUN_00d96ee0()
+void Destroy_Main_spVATSTex()
 {
     if (DAT_0107a1e0) H_00d96ee0(DAT_0107a1e0);
 }
@@ -730,7 +730,7 @@ __forceinline void H_00d96f10(C_00d96f10* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'Main::spMenuBGGeometry'' | Main.obj | fnv360_0721_beta, udata, high
-void FUN_00d96f10()
+void Destroy_Main_spMenuBGGeometry()
 {
     if (DAT_0107a32c) H_00d96f10(DAT_0107a32c);
 }
@@ -749,7 +749,7 @@ __forceinline void H_00d98280(C_00d98280* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'NiAlphaProperty::ms_spDefault'' | NiAlphaProperty.obj | fnv360_0822_retail, udata, high
-void FUN_00d98280()
+void Destroy_NiAlphaProperty_ms_spDefault()
 {
     if (DAT_0108eda4) H_00d98280(DAT_0108eda4);
 }
@@ -777,7 +777,7 @@ __forceinline void H_00d983c0(C_00d983c0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'NiTexturingProperty::ms_spDefault'' | NiTexturingProperty.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
-void FUN_00d983c0()
+void Destroy_NiTexturingProperty_ms_spDefault()
 {
     if (DAT_0108f3a0) H_00d983c0(DAT_0108f3a0);
 }
@@ -787,7 +787,7 @@ __forceinline void H_00d98410(C_00d98410* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'NiStencilProperty::ms_spDefault'' | NiStencilProperty.obj | fnv360_0822_retail, udata, high
-void FUN_00d98410()
+void Destroy_NiStencilProperty_ms_spDefault()
 {
     if (DAT_0108f408) H_00d98410(DAT_0108f408);
 }
@@ -844,7 +844,7 @@ __forceinline void H_00d98580(C_00d98580* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'NiShadeProperty::ms_spDefault'' | NiShadeProperty.obj | fnv360_0822_retail, udata, high
-void FUN_00d98580()
+void Destroy_NiShadeProperty_ms_spDefault()
 {
     if (DAT_010908d8) H_00d98580(DAT_010908d8);
 }
@@ -854,7 +854,7 @@ __forceinline void H_00d985b0(C_00d985b0* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'NiFogProperty::ms_spDefault'' | NiFogProperty.obj | fnv360_0822_retail, udata, high
-void FUN_00d985b0()
+void Destroy_NiFogProperty_ms_spDefault()
 {
     if (DAT_01090930) H_00d985b0(DAT_01090930);
 }
@@ -873,7 +873,7 @@ __forceinline void H_00d98610(C_00d98610* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'NiCullingProperty::ms_spDefault'' | NiCullingProperty.obj | fnv360_0822_retail, udata, high
-void FUN_00d98610()
+void Destroy_NiCullingProperty_ms_spDefault()
 {
     if (DAT_01090970) H_00d98610(DAT_01090970);
 }
@@ -1000,7 +1000,7 @@ __forceinline void H_00d99250(C_00d99250* p)
     if (!IMP_00d9b064(&p->f)) p->v1();
 }
 // pdb: `dynamic atexit destructor for 'BSFadeNode::spFadeAlpha'' | BSFadeNode.obj | fnv360_0822_retail, udata, high
-void FUN_00d99250()
+void Destroy_BSFadeNode_spFadeAlpha()
 {
     if (DAT_0116ef00) H_00d99250(DAT_0116ef00);
 }

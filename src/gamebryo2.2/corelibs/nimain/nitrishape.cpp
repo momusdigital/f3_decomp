@@ -10,19 +10,19 @@ NiTriShape::NiTriShape(unsigned short numVertices, NiPoint3* vertices, NiPoint3*
                                         sharedNormalsArraySize, m_kNavMeshTriangleList))
 {}
 
-void __fastcall FUN_00a89760(void* pThis);
+void __fastcall NiTriBasedGeom_Destructor(void* pThis);
 
 struct FUN_00a74530_DelHelper : NiMemObject
 {
     static void operator delete(void*, size_t);
 };
 
-// Calls FUN_00a89760 on pThis, frees pThis with operator delete when flags has bit 0 set, and returns pThis.
+// Calls NiTriBasedGeom_Destructor on pThis, frees pThis with operator delete when flags has bit 0 set, and returns pThis.
 // @fnv 0x00a74530
 // pdb: NiTriStrips::`vector deleting destructor' | NiTriStrips.obj | tesv_win, vtable_prefix, medium
 void* __fastcall DestroyNiTriShape(void* pThis, int, unsigned int flags)
 {
-    FUN_00a89760(pThis);
+    NiTriBasedGeom_Destructor(pThis);
     if (flags & 1)
         FUN_00a74530_DelHelper::operator delete(pThis, 0xc4);
     return pThis;
@@ -58,18 +58,18 @@ struct BSScissorTriShape : public NiTriShape
 typedef char _sizecheck_BSScissorTriShape[sizeof(BSScissorTriShape) == 256 ? 1 : -1];
 struct FUN_00a74600_shell : public NiTriShape
 {
-    void FUN_00a74600(NiRenderer*);
+    void NiTriShape_OnlyRenderImmediate(NiRenderer*);
 };
 
-void FUN_00a80610();
+void NiGeometry_RenderImmediate();
 
-// Calls FUN_00a80610 on this, then if the renderer's state at offset 0x200 is 1 or 2 and byte 0x208 is 1, invokes renderer vtable slot 0x1b4 with this.
+// Calls NiGeometry_RenderImmediate on this, then if the renderer's state at offset 0x200 is 1 or 2 and byte 0x208 is 1, invokes renderer vtable slot 0x1b4 with this.
 // @fnv 0x00a74600
 // pdb: NiTriShape::OnlyRenderImmediate | NiTriShape.obj | fnv360_0822_debug, vtable, medium
 // pdb params: apkRenderer
-void FUN_00a74600_shell::FUN_00a74600(NiRenderer* apkRenderer)
+void FUN_00a74600_shell::NiTriShape_OnlyRenderImmediate(NiRenderer* apkRenderer)
 {
-    ((void(__thiscall*)(NiTriShape*, NiRenderer*))FUN_00a80610)(this, apkRenderer);
+    ((void(__thiscall*)(NiTriShape*, NiRenderer*))NiGeometry_RenderImmediate)(this, apkRenderer);
     int state = apkRenderer->m_eFrameState;
     if ((state == 1 || state == 2) && apkRenderer->m_bRenderTargetGroupActive == 1)
     {
@@ -266,20 +266,21 @@ FUN_00a89720::FUN_00a89720(void* a) : FUN_00a804e0(a)
 
 struct FUN_00a80610_This
 {
-    void __thiscall FUN_00a80610(void*);
+    void __thiscall NiGeometry_RenderImmediate(void*);
 };
 struct FUN_00a745c0_This
 {
-    void __thiscall FUN_00a745c0(void*);
+    void __thiscall NiTriShape_RenderImmediate(void*);
 };
-// Calls FUN_00a80610 on the renderer, then if renderer state at 0x200 is 1 or 2 and byte at 0x208 is 1, invokes vtable slot 107 with this.
+// Calls NiGeometry_RenderImmediate on the renderer, then if renderer state at 0x200 is 1 or 2 and byte at 0x208 is 1, invokes vtable slot 107 with this.
 // @fnv 0x00a745c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriShape::RenderImmediate | NiTriShape.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apkRenderer
-void __thiscall FUN_00a745c0_This::FUN_00a745c0(void* apkRenderer)
+void __thiscall FUN_00a745c0_This::NiTriShape_RenderImmediate(void* apkRenderer)
 {
     NiRenderer* pkRenderer = (NiRenderer*)apkRenderer;
-    ((FUN_00a80610_This*)this)->FUN_00a80610(pkRenderer);
+    ((FUN_00a80610_This*)this)->NiGeometry_RenderImmediate(pkRenderer);
     if ((pkRenderer->m_eFrameState == 1 || pkRenderer->m_eFrameState == 2) &&
         pkRenderer->m_bRenderTargetGroupActive == 1)
     {
@@ -303,20 +304,21 @@ struct BaseA
 {
     void FUN_00a897c0(StrArr*);
 };
-char* FUN_00a7d330(const char*);
+char* NiGetViewerString_2(const char*);
 extern const char* const g_011f5b34_arg1;
 struct FUN_00a74690_shell : BaseA
 {
-    void FUN_00a74690(StrArr* pkStrings);
+    void NiLightDimmerController_GetViewerStrings(StrArr* pkStrings);
 };
 // Calls the base handler, resolves g_011f5b34_arg1 to a string, grows pkStrings if its index reached the size, then stores the string at that index.
 // @fnv 0x00a74690
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLightDimmerController::GetViewerStrings | NiLightDimmerController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
-void FUN_00a74690_shell::FUN_00a74690(StrArr* pkStrings)
+void FUN_00a74690_shell::NiLightDimmerController_GetViewerStrings(StrArr* pkStrings)
 {
     FUN_00a897c0(pkStrings);
-    char* pStr = FUN_00a7d330(g_011f5b34_arg1);
+    char* pStr = NiGetViewerString_2(g_011f5b34_arg1);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -330,19 +332,19 @@ void FUN_00a9b190();
 // @fnv 0x00a74500
 // pdb: MagicModelHitEffect::InitLoadGame | MagicModelHitEffect.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apLoadGameBuffer
-void FUN_00a74500()
+void MagicModelHitEffect_InitLoadGame()
 {
     FUN_00a9b190();
 }
 
 class NiStream;
 
-void FUN_00a74780(NiStream& stream);
+void MagicCaster_CastAbility(NiStream& stream);
 
 // @fnv 0x00a98eb0
 // pdb: PlayerCharacter::CastAbility | PlayerCharacter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSpell, abLoadCast
-void FUN_00a98eb0(NiStream& stream)
+void PlayerCharacter_CastAbility(NiStream& stream)
 {
-    FUN_00a74780(stream);
+    MagicCaster_CastAbility(stream);
 }

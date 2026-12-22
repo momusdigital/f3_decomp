@@ -6,7 +6,7 @@ extern "C" void* DAT_011b5ff0;
 // @fnv 0x00d66bd0
 // pdb: hkpMousePickingViewer::getConsumableCommands | hkpMousePickingViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: commands, numCommands
-void __stdcall FUN_00d66bd0(void** pOut, void** pCount)
+void __stdcall hkpMousePickingViewer_getConsumableCommands(void** pOut, void** pCount)
 {
     *pOut = &DAT_011b5ff0;
     *pCount = (void*)3;
@@ -22,13 +22,13 @@ struct FUN_00d66cb0_class
     int m0;
     int m4;
     int m8;
-    void FUN_00d66cb0(int a);
+    void hkpMousePickingViewer_worldRemovedCallback(int a);
 };
 
 // @fnv 0x00d66cb0
 // pdb: hkpMousePickingViewer::worldRemovedCallback | hkpMousePickingViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void FUN_00d66cb0_class::FUN_00d66cb0(int aiValue)
+void FUN_00d66cb0_class::hkpMousePickingViewer_worldRemovedCallback(int aiValue)
 {
     if (aiValue == *(int*)((char*)this + 8))
         ((FUN_00d66c10_class*)((char*)this - 0x20))->RemoveAmbientLight();
@@ -92,7 +92,7 @@ struct hkBoolD66D
 __declspec(align(16)) struct hkVector4D66D
 {
     float x, y, z, w;
-    void FUN_00c7f690(const void* pkTransform, const hkVector4D66D& kPos);
+    void hkVector4_setTransformedInversePos(const void* pkTransform, const hkVector4D66D& kPos);
 };
 
 struct hkAllocatorD66D
@@ -131,7 +131,7 @@ struct FUN_00cbb560
 
 struct hkpWorldD66D
 {
-    void FUN_00c97370(FUN_00cbb560* pkAction);
+    void hkpWorld_addAction(FUN_00cbb560* pkAction);
 };
 
 struct hkpEntityD66D
@@ -180,11 +180,11 @@ hkBoolD66D MousePickD66D::PickEntity(hkUint64D66D uiCollidableUserData, const hk
             if (pkEntity->m_cMotionType != 5 && pkEntity->m_pkWorld == m_pkWorld)
             {
                 hkVector4D66D kPositionInRbLocal;
-                kPositionInRbLocal.FUN_00c7f690(pkEntity->m_kTransform, kPositionInWorld);
+                kPositionInRbLocal.hkVector4_setTransformedInversePos(pkEntity->m_kTransform, kPositionInWorld);
                 m_pkMouseSpring =
                     new FUN_00cbb560(kPositionInRbLocal, kPositionInWorld, 0.5f, 0.3f, 0.95f, pkEntity, 0);
                 m_pkMouseSpring->hkpMouseSpringAction_setMaxRelativeForce(m_fMaxRelativeForce);
-                m_pkWorld->FUN_00c97370(m_pkMouseSpring);
+                m_pkWorld->hkpWorld_addAction(m_pkMouseSpring);
             }
         }
     }
@@ -203,8 +203,8 @@ struct Derived;
 
 struct Stream
 {
-    void FUN_00ddac60(void* vec);
-    int FUN_00dd8fe0(void* buf, int size, int count);
+    void hkDisplaySerializeIStream_readQuadVector4(void* vec);
+    int hkIArchive_readArrayGeneric(void* buf, int size, int count);
     char* GetStreamResult(char* buf);
 };
 
@@ -217,12 +217,12 @@ struct Base2
     {
         return (Derived*)((char*)this - 8);
     }
-    void FUN_00d66e10(unsigned char type);
+    void hkpMousePickingViewer_consumeCommand(unsigned char type);
 };
 
 struct Derived
 {
-    void FUN_00d66c10();
+    void hkpMousePickingViewer_releaseObject();
     void DispatchToChild(void* vec);
     void PickEntity(char* str, int a, int b, void* vec);
 };
@@ -235,7 +235,7 @@ struct Buf4
 // @fnv 0x00d66e10
 // pdb: hkpMousePickingViewer::consumeCommand | hkpMousePickingViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: command
-void Base2::FUN_00d66e10(unsigned char type)
+void Base2::hkpMousePickingViewer_consumeCommand(unsigned char type)
 {
     Buf4 buf;
     union
@@ -252,10 +252,10 @@ void Base2::FUN_00d66e10(unsigned char type)
     switch (type)
     {
     case 0xb2:
-        getDerived()->FUN_00d66c10();
+        getDerived()->hkpMousePickingViewer_releaseObject();
         return;
     case 0xb1: {
-        stream->FUN_00ddac60(&u.b1_vec);
+        stream->hkDisplaySerializeIStream_readQuadVector4(&u.b1_vec);
         if (stream->GetStreamResult(&buf.b1)[0])
         {
             getDerived()->DispatchToChild(&u.b1_vec);
@@ -263,8 +263,8 @@ void Base2::FUN_00d66e10(unsigned char type)
         return;
     }
     case 0xb0: {
-        stream->FUN_00ddac60(&u.b0.vec);
-        stream->FUN_00dd8fe0(&u.b0.pair0, 8, 1);
+        stream->hkDisplaySerializeIStream_readQuadVector4(&u.b0.vec);
+        stream->hkIArchive_readArrayGeneric(&u.b0.pair0, 8, 1);
         if (stream->GetStreamResult(&buf.b2)[0])
         {
             getDerived()->PickEntity(&buf.b3, u.b0.pair0, u.b0.pair1, &u.b0.vec);
@@ -329,20 +329,20 @@ class FUN_00d66c10_cls
     hkpWorldD66C* m_pOwningWorld;
     hkpEntityD66C* m_pEntity;
 
-    void FUN_00d66c10();
+    void hkpMousePickingViewer_releaseObject();
 };
 
 // @f3 0x009f3ac0
 struct Node545 {void FUN_0090b500();};
 struct Child545 {virtual ~Child545();unsigned short size;short references;unsigned int active,unk0c,unk10,unk14;Node545* node;};
-struct Context545 {void FUN_009084b0(Child545*);};
+struct Context545 {void hkpWorld_removeAction_2(Child545*);};
 struct OwnerView545 {unsigned int unk0,unk4,unk8,unkc,unk10,unk14,unk18,unk1c,unk20,unk24;Context545* context;Child545* child;};
 // pdb: hkpMousePickingViewer::releaseObject | hkpMousePickingViewer.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00d66c10_cls::FUN_00d66c10() {
+void FUN_00d66c10_cls::hkpMousePickingViewer_releaseObject() {
     OwnerView545* owner=reinterpret_cast<OwnerView545*>(this);
     Child545* child=owner->child;
     if(child) {
-        if(child->active) {owner->context->FUN_009084b0(child);owner->child->node->FUN_0090b500();child=owner->child;}
+        if(child->active) {owner->context->hkpWorld_removeAction_2(child);owner->child->node->FUN_0090b500();child=owner->child;}
 
         if(child->size){if(--child->references==0)delete child;}
         owner->child=0;
@@ -384,14 +384,14 @@ class hkpMousePickingViewer : public FUN_00ddcc60::hkpWorldViewerBase,
     virtual void WorldDeletedCallback(void* pkWorld);
     virtual void ActionAddedCallback(void* pkAction);
 
-    void FUN_00d66c10() throw();
+    void hkpMousePickingViewer_releaseObject() throw();
 };
 
 // @fnv 0x00d66cd0
 // pdb: hkpMousePickingViewer::~hkpMousePickingViewer | hkpMousePickingViewer.obj | fnv360_0822_retail, objrun, high
 hkpMousePickingViewer::~hkpMousePickingViewer()
 {
-    FUN_00d66c10();
+    hkpMousePickingViewer_releaseObject();
 }
 }
 

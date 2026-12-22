@@ -7,7 +7,7 @@
 namespace f3m_006891d0 {
 // pdb: SurgeryMenu::GetIndexFromActorValue | SurgeryMenu.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aeLimb
-int __stdcall FUN_006891d0(int type) {
+int __stdcall SurgeryMenu_GetIndexFromActorValue(int type) {
  switch(type) {
  case 26: return 0;
  case 27: return 1;

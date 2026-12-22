@@ -16,11 +16,11 @@ struct InitObject
     unsigned short m_w06;
     SpawnedObject m_sub;
     unsigned int m_i10;
-    InitObject* FUN_00d97010();
+    InitObject* Destroy_sTestFile5();
 };
 
 // @fnv 0x00d97010
-InitObject* InitObject::FUN_00d97010()
+InitObject* InitObject::Destroy_sTestFile5()
 {
     m_w06 = 1;
     m_pGlobal = DAT_010d3f7c;
@@ -115,7 +115,7 @@ struct FUN_00d970c0_cls
 // @f3 0x0066afb0
 struct Obj66AFB0_fit
 {
-    float FUN_00becf40(int aiKey);
+    float Tile_GetFloat(int aiKey);
 };
 
 // pdb: RaceSexMenu::MenuOption::GetRange | RaceSexMenu.obj | fnv360_0822_retail, call_gap, low
@@ -124,8 +124,8 @@ void FUN_00d970c0_cls::FUN_00d970c0(void* apArg1, void* apArg2)
 {
     if (m_vptr)
     {
-        *(int*)apArg1 = (int)((Obj66AFB0_fit*)m_vptr)->FUN_00becf40(0x1006);
-        *(int*)apArg2 = (int)((Obj66AFB0_fit*)m_vptr)->FUN_00becf40(0x1007);
+        *(int*)apArg1 = (int)((Obj66AFB0_fit*)m_vptr)->Tile_GetFloat(0x1006);
+        *(int*)apArg2 = (int)((Obj66AFB0_fit*)m_vptr)->Tile_GetFloat(0x1007);
     }
 }
 

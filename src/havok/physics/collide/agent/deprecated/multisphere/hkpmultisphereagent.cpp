@@ -215,16 +215,16 @@ struct S_00d44e20_Collector
     {}
 };
 
-void FUN_00d445e0(void* b, void* a, void* c, S_00d44e20_Collector* collector);
+void hkpMultiSphereAgent_staticGetClosestPoints(void* b, void* a, void* c, S_00d44e20_Collector* collector);
 
-// Constructs a collector with the given filter and runs FUN_00d445e0 over b, a and c with it.
+// Constructs a collector with the given filter and runs hkpMultiSphereAgent_staticGetClosestPoints over b, a and c with it.
 // @fnv 0x00d44e20
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::staticGetClosestPoints | hkpMultiSphereAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d44e20(void* apFirst, void* apSecond, void* apThird, int filter)
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_11(void* apFirst, void* apSecond, void* apThird, int filter)
 {
     S_00d44e20_Collector collector(filter);
-    FUN_00d445e0(apSecond, apFirst, apThird, &collector);
+    hkpMultiSphereAgent_staticGetClosestPoints(apSecond, apFirst, apThird, &collector);
 }
 
 struct __declspec(novtable) S_00d44f50_Base
@@ -271,14 +271,14 @@ struct FUN_00d44f90_Data
 struct FUN_00d44f90_Class
 {
     void GetPenetrations(void* first, void* second, void* third, FUN_00d44f90_Data* data);
-    void FUN_00d44f90(void* first, void* second, void* third, unsigned int value);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_11(void* first, void* second, void* third, unsigned int value);
 };
 
 // Builds a data record from value, DAT_0104da48 and DAT_010ce7fc, then calls GetPenetrations with second, first and third.
 // @fnv 0x00d44f90
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::getClosestPoints | hkpMultiSphereAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d44f90_Class::FUN_00d44f90(void* first, void* second, void* third, unsigned int value)
+void FUN_00d44f90_Class::hkpSymmetricAgentLinearCast_getClosestPoints_11(void* first, void* second, void* third, unsigned int value)
 {
     FUN_00d44f90_Data data;
     data.value = value;
@@ -327,7 +327,7 @@ struct SpawnedObject
 AllocHolder* FUN_00c85750();
 
 // @fnv 0x00d44d00
-void* FUN_00d44d00(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
+void* InitHkClass_hkMotion_7(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     AllocHolder* pAllocHolder = FUN_00c85750();
     Allocator* pAllocator = pAllocHolder->m_pAllocator;
@@ -338,12 +338,12 @@ void* FUN_00d44d00(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
     return obj;
 }
 
-void FUN_00d44d00();
-void FUN_00d44de0();
-void FUN_00d44e20();
-void FUN_00d44cc0();
-void FUN_00d449f0();
-void FUN_00d445e0();
+void InitHkClass_hkMotion_7();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_11();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_11();
+void InitHkClass_hkSpatialRigidBodyDeactivator_7();
+void hkpTransformAgent_staticGetPenetrations();
+void hkpMultiSphereAgent_staticGetClosestPoints();
 void ProcessMultiSphereCollision();
 
 extern char DAT_010ce81c;
@@ -355,19 +355,19 @@ struct FUN_00d44de0_tmp
     unsigned int a4;
 };
 
-void __cdecl FUN_00d449f0(void* a, void* b, void* c, void* d);
+void __cdecl hkpTransformAgent_staticGetPenetrations(void* a, void* b, void* c, void* d);
 
-// Builds a temporary object holding a4 and a cleared flag, then calls FUN_00d449f0 with a2, a1, a3 and that object.
+// Builds a temporary object holding a4 and a cleared flag, then calls hkpTransformAgent_staticGetPenetrations with a2, a1, a3 and that object.
 // @fnv 0x00d44de0
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::staticGetPenetrations | hkpTransformAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d44de0(void* apArg1, void* apArg2, void* apArg3, unsigned int a4)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_11(void* apArg1, void* apArg2, void* apArg3, unsigned int a4)
 {
     FUN_00d44de0_tmp t;
     t.a4 = a4;
     t.flag = 0;
     t.vt = &DAT_010ce81c;
-    FUN_00d449f0(apArg2, apArg1, apArg3, &t);
+    hkpTransformAgent_staticGetPenetrations(apArg2, apArg1, apArg3, &t);
 }
 
 namespace fnv_00d450f0 {
@@ -838,7 +838,7 @@ void SphereDispatch::ProcessSpheres(const hkpCdBody& aBody, const hkpCdBody& aOt
 
 
 // @fnv 0x00d44cc0
-void FUN_00d44cc0(int a1, int a2, int a3, int a4)
+void InitHkClass_hkSpatialRigidBodyDeactivator_7(int a1, int a2, int a3, int a4)
 {
     AllocHolder* pAllocHolder = FUN_00c85750();
     SpawnedObject* obj = (SpawnedObject*)pAllocHolder->m_pAllocator->Alloc(0x38);
@@ -998,7 +998,7 @@ struct LocalHolder : AllocHolder
     }
 };
 struct S_00d44b00_Arr;
-extern void FUN_00c908c0(S_00d44b00_Alloc* a, S_00d44b00_Arr* arr, int n, int elemSize);
+extern void InitSetting_iMaxArrowsInQuiver(S_00d44b00_Alloc* a, S_00d44b00_Arr* arr, int n, int elemSize);
 struct S_00d44b00_Arr
 {
     S_00d44b00_Elem* m_data;
@@ -1010,7 +1010,7 @@ struct S_00d44b00_Arr
         if (cap < n)
         {
             int cap2 = cap * 2;
-            FUN_00c908c0(&a, this, (n < cap2) ? cap2 : n, 8);
+            InitSetting_iMaxArrowsInQuiver(&a, this, (n < cap2) ? cap2 : n, 8);
         }
     }
     S_00d44b00_Elem* expandByUnchecked(int n)
@@ -1387,7 +1387,7 @@ class S00d445e0_hkpCollisionDispatcher
 
 // Iterates over each sphere of a multi-sphere shape, transforms it into world space, and dispatches penetration queries against bodyB.
 // @fnv 0x00d445e0
-void FUN_00d445e0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
+void hkpMultiSphereAgent_staticGetClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
                   hkpCdBodyPairCollector& collector)
 {
     const hkpMultiSphereShape* msA = static_cast<const hkpMultiSphereShape*>(bodyA.getShape());
@@ -1448,7 +1448,7 @@ class S00d449f0_hkpCollisionDispatcher
 
 // Iterates over each sphere in a multi-sphere shape, transforms it, and queries penetrations against bodyB via the dispatcher's per-type collision function.
 // @fnv 0x00d449f0
-void FUN_00d449f0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
+void hkpTransformAgent_staticGetPenetrations(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const CollisionAgentContext& input,
                   hkpCdBodyPairCollector& collector)
 {
     const hkpMultiSphereShape* msA = static_cast<const hkpMultiSphereShape*>(bodyA.getShape());

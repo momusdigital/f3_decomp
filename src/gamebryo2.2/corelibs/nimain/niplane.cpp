@@ -27,13 +27,13 @@ struct FUN_00a69a60_Owner
     float m_f4;
     float m_f8;
     float m_fC;
-    char* FUN_00a69a60(const char* pPrefix);
+    char* NiPlane_GetViewerString(const char* pPrefix);
 };
 // Allocates a string sized from the prefix length and formats the four floats as "(%g,%g,%g), %g", returning the buffer.
 // @fnv 0x00a69a60
 // pdb: NiPlane::GetViewerString | NiPlane.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pPrefix
-char* FUN_00a69a60_Owner::FUN_00a69a60(const char* pPrefix)
+char* FUN_00a69a60_Owner::NiPlane_GetViewerString(const char* pPrefix)
 {
     char* pBuffer;
     unsigned int uiPrefixLen;

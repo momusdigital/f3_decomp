@@ -5,7 +5,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x008d2ea0
-// Proposed name (inferred, low confidence): updateFootIkGains
+// name: inferred, medium confidence (two separate readings agree): updateFootIkGains
 extern const char str_00e31f50[],str_00e31f48[],str_00e31f34[],str_00e31f18[];
 namespace f3m_008d2ea0 {
 namespace nested_reflected_float_copy {
@@ -16,21 +16,21 @@ struct hkClassMemberAccessor {
     void* object;const hkClassMember* member;
     hkClassMemberAccessor(const hkVariant&,const char*);
     const hkClassMember* FUN_0093d790() const;
-    void* FUN_0093d660();
+    void* hkClassMemberAccessor_getAddress();
     float* FUN_0093d6a0(int);
 };
-static void FUN_008d2ea0(const hkVariant& source,const hkVariant& destination) {
+static void updateFootIkGains(const hkVariant& source,const hkVariant& destination) {
     hkClassMemberAccessor from(source,str_00e31f48),to(destination,str_00e31f48);
-    hkVariant fromValue;fromValue.type=from.FUN_0093d790()->FUN_0093d890();fromValue.object=from.FUN_0093d660();
-    hkVariant toValue;toValue.type=to.FUN_0093d790()->FUN_0093d890();toValue.object=to.FUN_0093d660();
+    hkVariant fromValue;fromValue.type=from.FUN_0093d790()->FUN_0093d890();fromValue.object=from.hkClassMemberAccessor_getAddress();
+    hkVariant toValue;toValue.type=to.FUN_0093d790()->FUN_0093d890();toValue.object=to.hkClassMemberAccessor_getAddress();
     hkClassMemberAccessor oldField(fromValue,str_00e31f34),newField(toValue,str_00e31f18);
     *newField.FUN_0093d6a0(0)=*oldField.FUN_0093d6a0(0);
 }
 void FUN_008d2f50(const hkVariant& source,const hkVariant& destination) {
     hkClassMemberAccessor from(source,str_00e31f50),to(destination,str_00e31f50);
-    hkVariant fromValue;fromValue.type=from.FUN_0093d790()->FUN_0093d890();fromValue.object=from.FUN_0093d660();
-    hkVariant toValue;toValue.type=to.FUN_0093d790()->FUN_0093d890();toValue.object=to.FUN_0093d660();
-    FUN_008d2ea0(fromValue,toValue);
+    hkVariant fromValue;fromValue.type=from.FUN_0093d790()->FUN_0093d890();fromValue.object=from.hkClassMemberAccessor_getAddress();
+    hkVariant toValue;toValue.type=to.FUN_0093d790()->FUN_0093d890();toValue.object=to.hkClassMemberAccessor_getAddress();
+    updateFootIkGains(fromValue,toValue);
 }
 }
 }   // namespace f3m_008d2ea0

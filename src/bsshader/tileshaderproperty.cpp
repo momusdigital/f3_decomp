@@ -105,7 +105,7 @@ void TileShaderProperty::FUN_00bb7a10(NiTexture* apTexture)
 // words at +0x68..+0x74, a float at +0x78, more floats up to +0x88, a word at
 // +0x8c and four bytes at +0x90..+0x93.
 //
-// The base class part is copied by FUN_00ba8b10 (declared here, never defined:
+// The base class part is copied by BSShaderProperty_CopyMembers (declared here, never defined:
 // the game keeps it in another unit), the tile texture is copied with the
 // usual reference counting, and the remaining members are copied one by one.
 
@@ -154,7 +154,7 @@ struct FnvTileShaderProperty
     unsigned char m_unk92;  // +0x92
     unsigned char m_unk93;  // +0x93
 
-    void FUN_00ba8b10(FnvTileShaderProperty* dst, int flag);
+    void BSShaderProperty_CopyMembers(FnvTileShaderProperty* dst, int flag);
     void CopyTileShaderProperty(FnvTileShaderProperty* dst, int flag);
 };
 
@@ -163,7 +163,7 @@ struct FnvTileShaderProperty
 // pdb params: pDest, arCloneData
 void FnvTileShaderProperty::CopyTileShaderProperty(FnvTileShaderProperty* dst, int flag)
 {
-    FUN_00ba8b10(dst, flag);
+    BSShaderProperty_CopyMembers(dst, flag);
 
     NiTexture* pOldTile = dst->m_pkTile;
     if (pOldTile != m_pkTile)
@@ -522,7 +522,7 @@ struct NiStreamStub
 };
 struct FUN_sub94
 {
-    void FUN_004037f0(unsigned int a, int b);
+    void BSStringT_Set(unsigned int a, int b);
 };
 void __cdecl FUN_00aa10f0(unsigned int v);
 template <class T> inline void SaveBin(NiBinStream& kStream, const T& val)
@@ -571,20 +571,20 @@ struct FUN_00bb7b60_cls
     int m_8c;
     int unk90;
     FUN_sub94 m_94;
-    void FUN_00ba92c0(NiStreamStub* a1);
-    void FUN_00bb7b60(NiStreamStub* a1);
+    void BSShaderProperty_LoadBinary(NiStreamStub* a1);
+    void TileShaderProperty_LoadBinary(NiStreamStub* a1);
 };
-// Calls FUN_00ba92c0, saves m_8c to the backing stream, reads a value via NiStream_LoadCString, and passes it to m_94 and FUN_00aa10f0.
+// Calls BSShaderProperty_LoadBinary, saves m_8c to the backing stream, reads a value via NiStream_LoadCString, and passes it to m_94 and FUN_00aa10f0.
 // @fnv 0x00bb7b60
 // pdb: TileShaderProperty::LoadBinary | TileShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00bb7b60_cls::FUN_00bb7b60(NiStreamStub* a1)
+void FUN_00bb7b60_cls::TileShaderProperty_LoadBinary(NiStreamStub* a1)
 {
-    FUN_00ba92c0(a1);
+    BSShaderProperty_LoadBinary(a1);
     SaveBin(*a1->m_pBackingStream, m_8c);
     unsigned int v = 0;
     a1->NiStream_LoadCString(&v);
-    m_94.FUN_004037f0(v, 0);
+    m_94.BSStringT_Set(v, 0);
     FUN_00aa10f0(v);
 }
 
@@ -801,8 +801,8 @@ struct FUN_00bb7be0_cls
     int m_8c;
     int unk90;
     int m_94;
-    void FUN_00ba9380(NiStreamStub* a1);
-    void FUN_00bb7be0(NiStreamStub* a1);
+    void BSShaderProperty_SaveBinary(NiStreamStub* a1);
+    void TileShaderProperty_SaveBinary(NiStreamStub* a1);
 };
 
 template <class T> inline void SaveBin(NiBinStream& kStream, const T& val)
@@ -810,13 +810,13 @@ template <class T> inline void SaveBin(NiBinStream& kStream, const T& val)
     unsigned int uiSize = sizeof(T);
     kStream.BinaryWrite(&val, sizeof(T), &uiSize, 1);
 }
-// Calls FUN_00ba9380, writes m_8c to the backing stream via SaveBin, and calls a1->NiStream_SaveCString with m_94.
+// Calls BSShaderProperty_SaveBinary, writes m_8c to the backing stream via SaveBin, and calls a1->NiStream_SaveCString with m_94.
 // @fnv 0x00bb7be0
 // pdb: TileShaderProperty::SaveBinary | TileShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: kStream
-void FUN_00bb7be0_cls::FUN_00bb7be0(NiStreamStub* a1)
+void FUN_00bb7be0_cls::TileShaderProperty_SaveBinary(NiStreamStub* a1)
 {
-    FUN_00ba9380(a1);
+    BSShaderProperty_SaveBinary(a1);
     SaveBin(*a1->m_pBackingStream, m_8c);
     a1->NiStream_SaveCString(m_94);
 }
@@ -865,7 +865,7 @@ template <class T> class Pointer_bb7d
 class TexturePool_bb7d
 {
   public:
-    void FUN_00aa4060(void* pvHandle);
+    void MemoryManager_Deallocate(void* pvHandle);
 };
 extern TexturePool_bb7d DAT_011f6238;
 
@@ -877,7 +877,7 @@ struct PooledTexture_bb7d
     ~PooledTexture_bb7d()
     {
         if (m_pvHandle)
-            DAT_011f6238.FUN_00aa4060(m_pvHandle);
+            DAT_011f6238.MemoryManager_Deallocate(m_pvHandle);
         m_pvHandle = 0;
         m_usSecondValue = 0;
         m_usFirstValue = 0;
@@ -906,6 +906,7 @@ class FUN_00bb7d70 : public ShaderBase_bb7d
 
 // Destructor for FUN_00bb7d70 that releases the m_spTexture0 reference.
 // @fnv 0x00bb7d70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: TileShaderProperty::~TileShaderProperty | TileShaderProperty.obj | fnv360_0822_retail, objrun_open, low
 FUN_00bb7d70::~FUN_00bb7d70()
 {

@@ -23,11 +23,11 @@ struct NiObject;
 
 bool __stdcall IsSameAs(NiObject* pkObject);
 
-bool __stdcall FUN_00a88a50(NiObject* pkObject);
+bool __stdcall NiLightColorController_RegisterStreamables(NiObject* pkObject);
 // @fnv 0x00a88a50
 // pdb: NiLightColorController::RegisterStreamables | NiLightColorController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-bool __stdcall FUN_00a88a50(NiObject* pkObject)
+bool __stdcall NiLightColorController_RegisterStreamables(NiObject* pkObject)
 {
     if (IsSameAs(pkObject))
         return true;

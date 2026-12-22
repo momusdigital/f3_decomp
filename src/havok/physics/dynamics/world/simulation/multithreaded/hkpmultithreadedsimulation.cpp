@@ -250,7 +250,7 @@ struct FUN_00d026e0_cls
 
 // Resolves two records from pr, and either appends the pair to the array at world+0x6c or updates sub+0x14 and calls FUN_00cc0f40 based on a grid lookup.
 // @f3 0x00981c30
-void __cdecl FUN_00901f10(PairArray* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(PairArray* arr, int elemSize);
 void __cdecl hkpWorldAgentUtil_addAgent(char* a, char* b, char* c);
 // pdb: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::addCollisionPair | hkpMultithreadedSimulation.obj | fnv360_0822_retail, vtable, high
 // pdb params: pair
@@ -271,7 +271,7 @@ void FUN_00d026e0_cls::hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListen
         PairArray* arr = (PairArray*)(world + 0x6c);
         if (arr->m_iElementCount == (int)(arr->m_pRayCursor & 0x3fffffff))
         {
-            FUN_00901f10(arr, 8);
+            hkArrayUtil__reserveMore(arr, 8);
         }
         int first = aiPair[0];
         PairEntry* d = arr->m_data;
@@ -764,8 +764,8 @@ CpuAllocatorHolder* __cdecl FUN_00c85750();
 // are ignored; otherwise each phantom side is told about the other side's collidable.
 // For each pair member of type 3, calls v24 on the other member's owner's owner, passing the non-phantom member's owner.
 // @fnv 0x00d020f0
-// Proposed name (inferred, medium confidence): hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::removeCollisionPair
-void __stdcall FUN_00d020f0(S_00d02020_Pair* pair)
+// name: inferred, medium confidence: hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::removeCollisionPair
+void __stdcall hkpMultiThreadedSimulation_MtBroadPhaseBorderListener_removeCollisionPair(S_00d02020_Pair* pair)
 {
     if (pair->m_kPointA->m_type == 3 && pair->m_kPointB->m_type == 3)
         return;

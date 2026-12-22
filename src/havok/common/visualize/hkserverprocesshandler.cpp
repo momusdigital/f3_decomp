@@ -22,7 +22,7 @@ extern "C" void* DAT_011b5d38;
 // @fnv 0x00d60bf0
 // pdb: hkServerProcessHandler::getConsumableCommands | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, medium
 // pdb params: commands, numCommands
-void __stdcall FUN_00d60bf0(void** ppOut, void** b)
+void __stdcall hkServerProcessHandler_getConsumableCommands(void** ppOut, void** b)
 {
     *ppOut = &DAT_011b5d38;
     *(int*)b = 2;
@@ -46,13 +46,13 @@ struct FUN_00d607b0_s
 };
 struct FUN_00d60ca0_s
 {
-    int FUN_00d60ca0(int a, int b);
+    int hkServerProcessHandler_registerProcess(int a, int b);
 };
 int __cdecl hkString_strLen(int);
 // @fnv 0x00d60ca0
 // pdb: hkServerProcessHandler::registerProcess | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, medium
 // pdb params: name, id
-int FUN_00d60ca0_s::FUN_00d60ca0(int a, int b)
+int FUN_00d60ca0_s::hkServerProcessHandler_registerProcess(int a, int b)
 {
     int iClamped = hkString_strLen(a);
     if (iClamped > 0xffff)
@@ -96,7 +96,7 @@ struct FUN_00ddac60_Obj
 
 struct FUN_00ddacd0_shell : FUN_00ddac60_Obj
 {
-    void __thiscall FUN_00dd8fe0(void*, int, int);
+    void __thiscall hkIArchive_readArrayGeneric(void*, int, int);
 };
 
 struct FUN_00d60c10_VirtualBase
@@ -129,7 +129,7 @@ void FUN_00d60c10_s::HandleCommand(unsigned char ucCommand)
     case 0xc3: {
         int iValue;
 
-        m_pArchive->FUN_00dd8fe0(&iValue, 4, 1);
+        m_pArchive->hkIArchive_readArrayGeneric(&iValue, 4, 1);
         if (*m_pArchive->GetStreamResult(&ucCommand))
             ((FUN_00d60c10_VirtualBase*)((char*)this - 4))->FUN_00d60c10_v6(iValue);
         break;
@@ -139,7 +139,7 @@ void FUN_00d60c10_s::HandleCommand(unsigned char ucCommand)
         unsigned char ucStatus;
         int iValue;
 
-        m_pArchive->FUN_00dd8fe0(&iValue, 4, 1);
+        m_pArchive->hkIArchive_readArrayGeneric(&iValue, 4, 1);
         if (*m_pArchive->GetStreamResult(&ucStatus))
             ((FUN_00d60c10_VirtualBase*)((char*)this - 4))->FUN_00d60c10_v5(iValue);
         break;
@@ -169,12 +169,12 @@ struct FUN_00d60d40_Class
     FUN_00d60d40_Element** m_p;
     int m_uiItemCount;
 
-    int FUN_00d60d40(int value);
+    int hkServerProcessHandler_findProcessByTag(int value);
 };
 
 // pdb: hkServerProcessHandler::findProcessByTag | hkServerProcessHandler.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: tag
-int FUN_00d60d40_Class::FUN_00d60d40(int value)
+int FUN_00d60d40_Class::hkServerProcessHandler_findProcessByTag(int value)
 {
     int count = m_uiItemCount;
     int index = 0;
@@ -204,7 +204,7 @@ extern int DAT_01268fb8;
 
 // @fnv 0x00d61210
 // pdb: BSFaceGenManager::QFaceGenLockCount | BSFaceGenManager.obj | fnv360_0721_beta, objrun, medium
-int __cdecl FUN_00d61210()
+int __cdecl BSFaceGenManager_QFaceGenLockCount()
 {
     return DAT_01268fb8;
 }
@@ -219,12 +219,12 @@ class hkBaseD60B
 class hkObjD60B : public hkBaseD60B
 {
   public:
-    hkObjD60B* FUN_00d60bd0(unsigned int uiFlags) throw();
+    hkObjD60B* hkDebugDisplayHandler_ScalarDeletingDestructor(unsigned int uiFlags) throw();
 };
 
 // @fnv 0x00d60bd0
-// Proposed name (inferred, medium confidence): hkDebugDisplayHandler::ScalarDeletingDestructor
-hkObjD60B* hkObjD60B::FUN_00d60bd0(unsigned int uiFlags) throw()
+// name: inferred, medium confidence: hkDebugDisplayHandler::ScalarDeletingDestructor
+hkObjD60B* hkObjD60B::hkDebugDisplayHandler_ScalarDeletingDestructor(unsigned int uiFlags) throw()
 {
     this->hkBaseD60B::~hkBaseD60B();
     if (uiFlags & 1)
@@ -461,13 +461,13 @@ class hkObjD611
     int unk08;
     hkInnerD611* m_inner;
 
-    int FUN_00d611e0() const throw();
+    int hkProcess_isOk() const throw();
 };
 
 // Returns 1 if m_inner is non-null and its ForwardValueToObject() returns true, otherwise 0.
 // @fnv 0x00d611e0
 // pdb: hkProcess::isOk | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, medium
-int hkObjD611::FUN_00d611e0() const throw()
+int hkObjD611::hkProcess_isOk() const throw()
 {
     if (m_inner && m_inner->ForwardValueToObject())
         return 1;
@@ -607,7 +607,7 @@ template <class T> class hkArrayD60E
 class ListenerD60E
 {
   public:
-    virtual int FUN_00d60e80(int aiSoundId);
+    virtual int hkServerProcessHandler_createProcess(int aiSoundId);
 };
 
 class EntryD60E
@@ -653,38 +653,38 @@ class OwnerD60E : public OwnerBaseD60E, public ListenerD60E
     hkArrayD60E<EntryD60E*> m_kEntries;
     int m_unk44;
 
-    int FUN_00d60d40(int aiSoundId);
-    virtual int FUN_00d60e80(int aiSoundId);
+    int hkServerProcessHandler_findProcessByTag(int aiSoundId);
+    virtual int hkServerProcessHandler_createProcess(int aiSoundId);
 };
 
 // Creates an EntryD60E for aiSoundId via DAT_01269cd0, configures it with owner state, adds it to m_kEntries, and processes it through m_kEntryList.
 // @f3 0x009eee40
 struct StubCalleeD60E
 {
-    int FUN_009eed60(int aiSoundId);
+    int hkServerProcessHandler_findProcessByTag(int aiSoundId);
 };
 struct StubFactoryD60E
 {
-    EntryD60E* FUN_00a61000(int aiSoundId, void* pvParam);
+    EntryD60E* hkProcessFactory_createProcess(int aiSoundId, void* pvParam);
 };
 struct StubEntryListD60E
 {
     void FUN_00a615c0(EntryD60E* pkEntry);
 };
 extern int DAT_0116c490;
-void __cdecl FUN_00901f10(void* pArray, int iSizeElem);
+void __cdecl hkArrayUtil__reserveMore(void* pArray, int iSizeElem);
 // pdb: hkServerProcessHandler::createProcess | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, medium
 // pdb params: id
-int OwnerD60E::FUN_00d60e80(int aiSoundId)
+int OwnerD60E::hkServerProcessHandler_createProcess(int aiSoundId)
 {
     int aiId = aiSoundId;
-    if (((StubCalleeD60E*)this)->FUN_009eed60(aiId) >= 0)
+    if (((StubCalleeD60E*)this)->hkServerProcessHandler_findProcessByTag(aiId) >= 0)
     {
         return 0;
     }
     else
     {
-        EntryD60E* pkEntry = ((StubFactoryD60E*)DAT_0116c490)->FUN_00a61000(aiId, &m_unk44);
+        EntryD60E* pkEntry = ((StubFactoryD60E*)DAT_0116c490)->hkProcessFactory_createProcess(aiId, &m_unk44);
         if (pkEntry)
         {
             EntryD60E* const receiver = pkEntry;
@@ -695,7 +695,7 @@ int OwnerD60E::FUN_00d60e80(int aiSoundId)
             receiver->vfn_14();
             hkArrayD60E<EntryD60E*>& arr = m_kEntries;
             if (arr.m_iElementCount == (arr.m_iCapacityState & 0x3fffffff))
-                FUN_00901f10(&arr, sizeof(EntryD60E*));
+                hkArrayUtil__reserveMore(&arr, sizeof(EntryD60E*));
             arr.m_data[arr.m_iElementCount] = pkEntry;
             arr.m_iElementCount++;
             ((StubEntryListD60E*)&m_kEntryList)->FUN_00a615c0(pkEntry);
@@ -736,7 +736,7 @@ struct Item_d60e
 
 struct Listeners_d60e
 {
-    void FUN_00dd95b0(Item_d60e* item);
+    void hkCommandRouter_unregisterProcess(Item_d60e* item);
 };
 
 struct Part_d60e
@@ -745,7 +745,7 @@ struct Part_d60e
     Listeners_d60e m_kListeners;
     int unk20, unk24, unk28, unk2C;
     hkArray_d60e<Item_d60e*> m_items;
-    int FUN_00d60e20(void* key);
+    int hkServerProcessHandler_deleteProcess(void* key);
 };
 
 // Looks up an item by key in the owner, removes it from m_items, notifies m_kListeners, and deletes the item.
@@ -756,11 +756,11 @@ struct Item_d60eF3
 };
 struct Owner_d60eF3
 {
-    int FUN_009eed60(void* key);
+    int hkServerProcessHandler_findProcessByTag(void* key);
 };
 struct Listeners_d60eF3
 {
-    void FUN_00a61620(Item_d60eF3* item);
+    void hkCommandRouter_unregisterProcess(Item_d60eF3* item);
 };
 struct Part_d60eF3
 {
@@ -772,17 +772,17 @@ struct Part_d60eF3
 };
 // pdb: hkServerProcessHandler::deleteProcess | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, medium
 // pdb params: id
-int Part_d60e::FUN_00d60e20(void* key)
+int Part_d60e::hkServerProcessHandler_deleteProcess(void* key)
 {
     Part_d60eF3* self = (Part_d60eF3*)this;
-    int index = ((Owner_d60eF3*)((char*)this - 8))->FUN_009eed60(key);
+    int index = ((Owner_d60eF3*)((char*)this - 8))->hkServerProcessHandler_findProcessByTag(key);
     if (index >= 0)
     {
         Item_d60eF3* item = self->m_pItems[index];
         *(volatile int*)&self->m_iCount += -1;
         Item_d60eF3** data = *(Item_d60eF3** volatile*)&self->m_pItems;
         data[index] = data[self->m_iCount];
-        self->m_kListeners.FUN_00a61620(item);
+        self->m_kListeners.hkCommandRouter_unregisterProcess(item);
         if (item)
             item->deleteThis(1);
     }

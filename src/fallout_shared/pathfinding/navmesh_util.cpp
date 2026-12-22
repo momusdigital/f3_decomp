@@ -151,7 +151,7 @@ struct S006997b0
 {
     char _pad[0xE0];
     S0069afb0* p;
-    int FUN_006997b0(unsigned short, int);
+    int PathingLocation_Constructor_6(unsigned short, int);
 };
 // @f3 0x005fd4e0
 extern "C" int DAT_00dc4dc0;
@@ -163,7 +163,7 @@ struct S_5fcac0
 
 // pdb: PathingLocation::PathingLocation | PathingLocation.obj | fnv360_0822_debug, objrun, medium
 // pdb params: aLocation, apCell
-int S006997b0::FUN_006997b0(unsigned short a, int b)
+int S006997b0::PathingLocation_Constructor_6(unsigned short a, int b)
 {
     *(void**)this = (void*)&DAT_00dc4dc0;
     ((S_5fcac0*)this)->PathingLocation_SetupData(a, b, 0);
@@ -681,7 +681,7 @@ struct NavObstaclePtr
     NavObstaclePtr(int);
     NavObstaclePtr(const NavObstaclePtr&);
     ~NavObstaclePtr();
-    void FUN_006e5cc0(const NavObstaclePtr&);
+    void NiPointer_OperatorAssign_9(const NavObstaclePtr&);
     NavObstacleObject* FUN_00559450();
 };
 struct NavMap

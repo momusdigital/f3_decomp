@@ -12,17 +12,17 @@ struct Tile6 {
 struct Holder6 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28;
     Tile6* tiles[58];
-    void FUN_00646c00();
+    void HUDMainMenu_ClearAllSubtitlesAndMessages();
 };
 
 extern Holder6* DAT_010762b4;
 
 // pdb: HUDMainMenu::ResetHUDOpacity | HUDMainMenu.obj | fnv360_0822_debug, caller, medium
 // pdb params: afHUDOpacity
-void __cdecl FUN_006477e0(float value)
+void __cdecl HUDMainMenu_ResetHUDOpacity(float value)
 {
     if (!DAT_010762b4) return;
-    DAT_010762b4->FUN_00646c00();
+    DAT_010762b4->HUDMainMenu_ClearAllSubtitlesAndMessages();
     for (int i = 0; i < 58; i++) {
         switch (i - 14) {
         case 0: case 1: case 2: case 3: case 4: case 5:
@@ -42,9 +42,9 @@ namespace f3m_00654e20 {
 namespace Task1394 {
 struct LevelGamepadTile
 {
-    LevelGamepadTile* FUN_00bed3c0(int id);
-    bool FUN_00becf80(int trait);
-    void FUN_00bed970(int trait);
+    LevelGamepadTile* Tile_GetChildByID(int id);
+    bool Tile_IsTrue(int trait);
+    void Tile_PlayTileSound(int trait);
 };
 
 struct LevelGamepadList
@@ -81,7 +81,7 @@ class LevelGamepadView
     virtual void vfunc11();
     virtual void vfunc12();
     virtual void vfunc13();
-    virtual bool FUN_00654e20(int code, float val);
+    virtual bool LevelUpMenu_DoGamepad(int code, float val);
 
     int unk04;
     int unk08;
@@ -113,7 +113,7 @@ class LevelGamepadView
 // @fnv 0x00785ed0
 // pdb: LevelUpMenu::DoGamepad | LevelUpMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool LevelGamepadView::FUN_00654e20(int aiButtonCode, float afValue)
+bool LevelGamepadView::LevelUpMenu_DoGamepad(int aiButtonCode, float afValue)
 {
     bool bHandled = false;
     switch (aiButtonCode)
@@ -121,10 +121,10 @@ bool LevelGamepadView::FUN_00654e20(int aiButtonCode, float afValue)
     case 4:
         if (this->unk28 == 0 && this->list60.GetSelectedTile())
         {
-            LevelGamepadTile* pTile1 = this->list60.GetSelectedTile()->FUN_00bed3c0(12);
-            if (pTile1->FUN_00becf80(0xfa3))
+            LevelGamepadTile* pTile1 = this->list60.GetSelectedTile()->Tile_GetChildByID(12);
+            if (pTile1->Tile_IsTrue(0xfa3))
             {
-                pTile1->FUN_00bed970(0xfcb);
+                pTile1->Tile_PlayTileSound(0xfcb);
                 this->HandleClick(12, pTile1);
             }
             bHandled = true;
@@ -133,10 +133,10 @@ bool LevelGamepadView::FUN_00654e20(int aiButtonCode, float afValue)
     case 3:
         if (this->unk28 == 0 && this->list60.GetSelectedTile())
         {
-            LevelGamepadTile* pTile2 = this->list60.GetSelectedTile()->FUN_00bed3c0(13);
-            if (pTile2->FUN_00becf80(0xfa3))
+            LevelGamepadTile* pTile2 = this->list60.GetSelectedTile()->Tile_GetChildByID(13);
+            if (pTile2->Tile_IsTrue(0xfa3))
             {
-                pTile2->FUN_00bed970(0xfcb);
+                pTile2->Tile_PlayTileSound(0xfcb);
                 this->HandleClick(13, pTile2);
             }
             bHandled = true;
@@ -145,25 +145,25 @@ bool LevelGamepadView::FUN_00654e20(int aiButtonCode, float afValue)
     case 9:
         if (this->unk28 == 1 && this->list90.GetSelectedTile())
         {
-            this->list90.GetSelectedTile()->FUN_00bed970(0xfcb);
+            this->list90.GetSelectedTile()->Tile_PlayTileSound(0xfcb);
             this->HandleClick(11, this->list90.GetSelectedTile());
             bHandled = true;
         }
         else if (this->unk28 == 0)
         {
-            bHandled = this->FUN_00654e20(3, 1.0f);
+            bHandled = this->LevelUpMenu_DoGamepad(3, 1.0f);
         }
         break;
     case 10:
         if (this->unk28 == 1)
         {
-            this->tile4C->FUN_00bed970(0xfcb);
+            this->tile4C->Tile_PlayTileSound(0xfcb);
             this->HandleClick(8, 0);
             bHandled = true;
         }
         else if (this->unk28 == 0)
         {
-            bHandled = this->FUN_00654e20(4, 1.0f);
+            bHandled = this->LevelUpMenu_DoGamepad(4, 1.0f);
         }
         break;
     }

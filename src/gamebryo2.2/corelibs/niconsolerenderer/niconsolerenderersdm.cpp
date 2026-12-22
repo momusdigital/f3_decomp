@@ -43,11 +43,11 @@ extern int DAT_010f0a68;
 struct NiD3DShaderProgramCreator
 {
     void* vtable;
-    void* __thiscall FUN_00e91be0(unsigned int);
+    void* __thiscall NiD3DShaderProgramCreator_ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00e91be0
-// Proposed name (inferred, medium confidence): NiD3DShaderProgramCreator::ScalarDeletingDestructor
-void* __thiscall NiD3DShaderProgramCreator::FUN_00e91be0(unsigned int flags)
+// name: inferred, medium confidence: NiD3DShaderProgramCreator::ScalarDeletingDestructor
+void* __thiscall NiD3DShaderProgramCreator::NiD3DShaderProgramCreator_ScalarDeletingDestructor(unsigned int flags)
 {
     vtable = (void*)&DAT_010f0a68;
     if (flags & 1)

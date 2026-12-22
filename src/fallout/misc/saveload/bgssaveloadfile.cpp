@@ -42,8 +42,8 @@ struct FUN_008464f0_arg
 // @f3 0x007ab550
 struct FUN_008464f0_mem
 {
-    int FUN_00799390(char* owner, const char* str, int unk04);
-    void FUN_007993c0(int value);
+    int CombatController_GetLookAtTargetIndex(char* owner, const char* str, int unk04);
+    void CombatController_SetLookAtTarget(int value);
 };
 struct FUN_008464f0_obj
 {
@@ -55,8 +55,8 @@ struct FUN_008464f0_obj
 void __fastcall FUN_008464f0(char* pThis, FUN_008464f0_arg aStringArg)
 {
     FUN_008464f0_obj* self = (FUN_008464f0_obj*)pThis;
-    int r = self->unk04->FUN_00799390(pThis, aStringArg.str, aStringArg.unk04);
-    self->unk04->FUN_007993c0(r);
+    int r = self->unk04->CombatController_GetLookAtTargetIndex(pThis, aStringArg.str, aStringArg.unk04);
+    self->unk04->CombatController_SetLookAtTarget(r);
 }
 
 

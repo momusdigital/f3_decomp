@@ -38,22 +38,22 @@ bool* Matrix::HasFiniteValues(bool* pbFinite)
 class CB2FC0Object
 {
   public:
-    void FUN_00cb2d90(void* snapshot);
+    void hkRotation_set_2(void* snapshot);
 };
 
 class FUN_00ce50b0_cls
 {
   public:
-    void FUN_00ce50b0(CB2FC0Object* target);
+    void hkQsTransform_copyToTransformNoScale(CB2FC0Object* target);
 };
 
 // @f3 0x00964420
 // pdb: hkQsTransform::copyToTransformNoScale | hkQsTransform.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: transformOut
-void FUN_00ce50b0_cls::FUN_00ce50b0(CB2FC0Object* target)
+void FUN_00ce50b0_cls::hkQsTransform_copyToTransformNoScale(CB2FC0Object* target)
 {
     Matrix* self = (Matrix*)this;
-    target->FUN_00cb2d90(&self->values[4]);
+    target->hkRotation_set_2(&self->values[4]);
     float* dst = (float*)((char*)target + 0x30);
     dst[0] = self->values[0];
     dst[1] = self->values[1];

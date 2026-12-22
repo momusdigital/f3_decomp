@@ -28,7 +28,7 @@ struct AccumulatorContext
 {
     int unk00, unk04;
     NiRefObject* object;
-    void FUN_004dc540(NiRefObject*);
+    void BSSimpleList_RemoveAll(NiRefObject*);
 };
 extern AccumulatorContext* DAT_011f4748;
 struct NiNodeHolder
@@ -52,7 +52,7 @@ void FUN_00b6bee0(void* first, void* second, BSShaderAccumulator* accumulator)
         if (!DAT_012722bc)
         {
             NiNodeHolder guard(DAT_011f4748->object);
-            DAT_011f4748->FUN_004dc540(accumulator->texture);
+            DAT_011f4748->BSSimpleList_RemoveAll(accumulator->texture);
         }
         FUN_00b54ac0(accumulator->texture);
         accumulator->vfn_48(first, second, 0);

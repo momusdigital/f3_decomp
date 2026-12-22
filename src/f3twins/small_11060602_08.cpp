@@ -15,7 +15,7 @@ extern float DAT_0108f050;
 
 // pdb: ShadowLightShader::SetupGeometryConstants_HighDetailRange | ShadowLightShader.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: apGeometry
-void __stdcall FUN_00afbc50(int)
+void __stdcall ShadowLightShader_SetupGeometryConstants_HighDetailRange(int)
 {
     if (DAT_01174998->v) {
         V4_00afbc50 t;

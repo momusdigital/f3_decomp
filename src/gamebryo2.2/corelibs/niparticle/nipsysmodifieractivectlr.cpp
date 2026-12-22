@@ -14,8 +14,8 @@ void __fastcall FUN_00c31260(void*);
 extern int DAT_010c0d2c;
 
 // @fnv 0x00c32b60
-// Proposed name (inferred, medium confidence): NiLODData::NiLODData
-void* __fastcall FUN_00c32b60(void* pThis)
+// name: inferred, medium confidence: NiLODData::NiLODData
+void* __fastcall NiLODData_Constructor(void* pThis)
 {
     FUN_00c31260(pThis);
     *(int**)pThis = &DAT_010c0d2c;
@@ -51,9 +51,10 @@ struct Wrap_00a532d0
 
 // Reads a bool via virtual call at offset 0xf0, allocates a 0x18-byte BSFadeNode, and constructs it with that bool, returning null on allocation failure.
 // @fnv 0x00c32b80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBoolInterpController::CreatePoseInterpolator | NiBoolInterpController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: usIndex
-void* __fastcall FUN_00c32b80(void* pThis, int, unsigned short usUnused)
+void* __fastcall NiBoolInterpController_CreatePoseInterpolator(void* pThis, int, unsigned short usUnused)
 {
     bool bValue;
     (*(void(__thiscall**)(void*, bool*))(*(int*)pThis + 0xf0))(pThis, &bValue);
@@ -72,13 +73,13 @@ bool __fastcall FUN_00c32bc0(const void* pThis, int, void* pkInterpolator, unsig
 
 struct FUN_00c29d50_shell
 {
-    void __thiscall FUN_00c29d50(char* pOut);
+    void __thiscall NiPSysModifierActiveCtlr_GetTargetBoolValue(char* pOut);
 };
 
 // @fnv 0x00c29d50
 // pdb: NiPSysModifierActiveCtlr::GetTargetBoolValue | NiPSysModifierActiveCtlr.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bValue
-void __thiscall FUN_00c29d50_shell::FUN_00c29d50(char* pOut)
+void __thiscall FUN_00c29d50_shell::NiPSysModifierActiveCtlr_GetTargetBoolValue(char* pOut)
 {
     *pOut = *(char*)(*(int*)((char*)this + 0x3c) + 0x14);
 }
@@ -90,7 +91,7 @@ extern char const* const g_012026d0_arg1;
 
 // @fnv 0x00c32be0
 // pdb: NiBoolInterpController::GetRTTI | NiBoolInterpController.obj | fnv360_0822_retail, objrun_open, medium
-const char* __cdecl FUN_00c32be0()
+const char* __cdecl NiBoolInterpController_GetRTTI()
 {
     return reinterpret_cast<const char*>(&g_012026d0_arg1);
 }
@@ -103,7 +104,7 @@ struct BaseStandIn
 };
 struct PsStandIn
 {
-    NiPSysModifier* FUN_00c1b0f0(void*);
+    NiPSysModifier* NiParticleSystem_GetModifierByName(void*);
 };
 struct StandIn
 {
@@ -116,11 +117,11 @@ bool StandIn::FUN_00c29dd0(NiObjectNET* pkTarget)
     NiPSysModifier* pkModifier;
     if (!((BaseStandIn*)this)->NiPSysModifierCtlr_InterpTargetIsCorrectType(pkTarget))
         return false;
-    pkModifier = ((PsStandIn*)pkTarget)->FUN_00c1b0f0((void*)((char*)this + 0x38));
+    pkModifier = ((PsStandIn*)pkTarget)->NiParticleSystem_GetModifierByName((void*)((char*)this + 0x38));
     return pkModifier;
 }
 
-extern "C" void* __cdecl FUN_00a7d330(const void*);
+extern "C" void* __cdecl NiGetViewerString_2(const void*);
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_012026d0;
 struct StrArr
@@ -140,7 +141,7 @@ struct NiPSysModifierActiveCtlr : NiPSysModifierBoolCtlr
 void __thiscall NiPSysModifierActiveCtlr::FUN_00c29e00(StrArr* pArray)
 {
     FUN_00c32d30(pArray);
-    char* p = (char*)FUN_00a7d330((const void*)*(void**)(void*)&g_012026d0);
+    char* p = (char*)NiGetViewerString_2((const void*)*(void**)(void*)&g_012026d0);
     unsigned int uiIndex = *(unsigned short*)((char*)pArray + 0x0a);
     unsigned int n = *(unsigned short*)((char*)pArray + 0x08);
     if (uiIndex >= n)
@@ -148,7 +149,7 @@ void __thiscall NiPSysModifierActiveCtlr::FUN_00c29e00(StrArr* pArray)
     pArray->SetAt(uiIndex, p);
 }
 
-// FUN_00c29d60 (0x00c29d60, 31 bytes)
+// NiPSysModifierActiveCtlr_SetTargetBoolValue (0x00c29d60, 31 bytes)
 //
 //   mov edx, dword ptr [ecx + 0x3c]      ; target = this->unk3c
 //   mov eax, dword ptr [esp + 4]          ; the 4-byte stack argument
@@ -240,13 +241,13 @@ struct FNV_C29D60_Owner
     int unk34;
     int unk38;
     FNV_C29D60_Target* unk3c;
-    void FUN_00c29d60(unsigned int nValue);
+    void NiPSysModifierActiveCtlr_SetTargetBoolValue(unsigned int nValue);
 };
 
 // @fnv 0x00c29d60
 // pdb: NiPSysModifierActiveCtlr::SetTargetBoolValue | NiPSysModifierActiveCtlr.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bValue
-void FNV_C29D60_Owner::FUN_00c29d60(unsigned int nValue)
+void FNV_C29D60_Owner::NiPSysModifierActiveCtlr_SetTargetBoolValue(unsigned int nValue)
 {
     if (this->unk3c->unk14 != (unsigned char)nValue)
     {
@@ -305,13 +306,13 @@ extern "C" void __cdecl jmp_0xc32bf0();
 // @fnv 0x00c29d30
 // pdb: NiInterpolator::CopyMembers | NiInterpolator.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkDest, kCloning
-void FUN_00c29d30()
+void NiInterpolator_CopyMembers()
 {
     jmp_0xc32bf0();
 }
 
 #include <windows.h>
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct RefCountedStandIn
 {
@@ -353,7 +354,7 @@ void FUN_00c32bf0_cls::NiPSysModifierBoolCtlr_LinkObject(ArgStandIn* arg)
         return;
     }
     void* pSource = arg->FUN_00a63430();
-    void* n = FUN_00aa13e0(0x20);
+    void* n = NiMemObject_OperatorNew(0x20);
     RefCountedStandIn* pNew;
     if (n != 0)
     {

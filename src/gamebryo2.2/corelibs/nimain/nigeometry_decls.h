@@ -274,7 +274,7 @@ class NiBound
     }
     void Update(const NiBound&, const NiTransform&);
     void TransformPoint(const NiTransform&);
-    bool FUN_00a92660(const NiBound&);
+    bool NiColorA_OperatorEquals(const NiBound&);
 };
 extern NiBound DAT_011f4288;
 inline const NiBound& __fastcall PreviousBound(NiBound* b)
@@ -371,8 +371,8 @@ class NiAVObject
     void SetName(const NiFixedString&);
     void SetSelectiveUpdateFlags(bool&, bool, bool&);
     void CopyMemberData();
-    void FUN_00a5ac90(NiAVObject*, CloningProcess&);
-    void FUN_00a5abe0(NiAVObject*, void*, CloningProcess&);
+    void NiAVObject_CopyMembers(NiAVObject*, CloningProcess&);
+    void CloneProperties(NiAVObject*, void*, CloningProcess&);
     void AssignCollisionObject(NiCollisionObject*);
     unsigned int m_uiRefCount;  // src: FNV360_PDB +0x4 (old: m_pad18)
     NiFixedString m_kName;  // src: FNV360_PDB +0x8 (old: m_pad18)

@@ -46,12 +46,12 @@ FUN_00a963f0::FUN_00a963f0()
 struct FUN_00a967e0_class
 {
     unsigned short m_usActive;
-    void __thiscall FUN_00a967e0(unsigned short usActive);
+    void __thiscall NiParticlesData_SetActiveVertexCount(unsigned short usActive);
 };
 
 // @fnv 0x00a967e0
-// Proposed name (inferred, medium confidence): NiParticlesData::SetActiveVertexCount
-void __thiscall FUN_00a967e0_class::FUN_00a967e0(unsigned short usActive)
+// name: inferred, medium confidence: NiParticlesData::SetActiveVertexCount
+void __thiscall FUN_00a967e0_class::NiParticlesData_SetActiveVertexCount(unsigned short usActive)
 {
     unsigned short active = *(unsigned short*)((char*)this + 8);
     if (usActive <= active)
@@ -71,14 +71,14 @@ struct NiPSysData_StandIn
     }* m_pkParticleInfo;
     float* m_pfRotationSpeeds;
     void NiPSysData_RemoveParticle(unsigned short usParticle);
-    void FUN_00a964c0(unsigned short);
+    void NiParticlesData_RemoveParticle(unsigned short);
 };
 // @fnv 0x00c24cc0
 // pdb: NiPSysData::RemoveParticle | NiPSysData.obj | fnv360_0822_retail, call_gap_sim + bridge(vtable|objrun_prop) + skyrim(objopen_prop), high
 void NiPSysData_StandIn::NiPSysData_RemoveParticle(unsigned short usParticle)
 {
     unsigned short usLastParticle = m_50 - 1;
-    FUN_00a964c0(usParticle);
+    NiParticlesData_RemoveParticle(usParticle);
     if (usParticle != usLastParticle)
     {
         m_pkParticleInfo[usParticle] = m_pkParticleInfo[usLastParticle];
@@ -94,23 +94,23 @@ void _NiFreeAlias(void*);
 void _delete(void*, unsigned int);
 struct Holder00a96800
 {
-    void FUN_00a96800();
+    void NiParticlesData_Destructor();
 };
 struct S_00c25280
 {
     char _pad[0x70];
     void* _a70;
     void* _b74;
-    void* FUN_00c25280(unsigned int);
+    void* NiPSysData_ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00c25280
 // pdb: NiPSysData::`scalar deleting destructor' | NiPSysData.obj | fnv360_0822_retail, caller_sim, medium, conflict (bridge: NiParticlesData::`scalar deleting destructor')
-void* S_00c25280::FUN_00c25280(unsigned int f)
+void* S_00c25280::NiPSysData_ScalarDeletingDestructor(unsigned int f)
 {
     *(void**)this = (void*)&DAT_010be254;
     g_memoryManager.Deallocate(_a70);
     _NiFreeAlias(_b74);
-    ((Holder00a96800*)this)->FUN_00a96800();
+    ((Holder00a96800*)this)->NiParticlesData_Destructor();
     if (f & 1)
         _delete(this, 0x7c);
     return this;
@@ -121,7 +121,7 @@ extern int DAT_010be254;
 void __cdecl _NiFreeAlias(void*);
 struct Holder00a96800
 {
-    void FUN_00a96800();
+    void NiParticlesData_Destructor();
 };
 struct Unknown00c24ef0
 {
@@ -129,20 +129,21 @@ struct Unknown00c24ef0
     char pad[108];
     void* p70;
     void* p74;
-    void FUN_00c24ef0();
+    void NiPSysData_Destructor();
 };
 // @fnv 0x00c24ef0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysData::~NiPSysData | NiPSysData.obj | fnv360_0822_retail, caller_sim, low
-void Unknown00c24ef0::FUN_00c24ef0()
+void Unknown00c24ef0::NiPSysData_Destructor()
 {
     f0 = (void*)&DAT_010be254;
     g_memoryManager.Deallocate(p70);
     _NiFreeAlias(p74);
-    ((Holder00a96800*)this)->FUN_00a96800();
+    ((Holder00a96800*)this)->NiParticlesData_Destructor();
 }
 }  // namespace fnv_00c24ef0
 
-// Reconstruction of FUN_00c24d20.
+// Reconstruction of NiPSysData_ResolveAddedParticles.
 //
 // thiscall member of a NiPSysData-derived class (the game's vtable for the
 // class has 44 slots; slot 41 is the particle callback the body calls with
@@ -211,12 +212,13 @@ struct FnvPSysData
     unsigned short m_usNumActive;     // +0x78
     unsigned short m_usNumParticles;  // +0x7a
 
-    void FUN_00c24d20();
+    void NiPSysData_ResolveAddedParticles();
 };
 
 // @fnv 0x00c24d20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysData::ResolveAddedParticles | NiPSysData.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiObjectGarbage::Add)
-void FnvPSysData::FUN_00c24d20()
+void FnvPSysData::NiPSysData_ResolveAddedParticles()
 {
     if (m_usActive < m_usNumParticles)
     {
@@ -246,7 +248,7 @@ void FnvPSysData::FUN_00c24d20()
 }
 
 extern int DAT_010be254;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 class FUN_00c24da0_cls
 {
@@ -263,9 +265,9 @@ class FUN_00c24da0_cls
 
 // @fnv 0x00c24da0
 // pdb: NiPSysData::CreateObject | NiPSysData.obj | fnv360_0822_retail, objrun, medium
-FUN_00c24da0_cls* __cdecl FUN_00c24da0()
+FUN_00c24da0_cls* __cdecl NiPSysData_CreateObject()
 {
-    FUN_00c24da0_cls* p = (FUN_00c24da0_cls*)FUN_00aa13e0(0x7c);
+    FUN_00c24da0_cls* p = (FUN_00c24da0_cls*)NiMemObject_OperatorNew(0x7c);
     if (p != 0)
     {
         p->FUN_00a963f0();
@@ -408,9 +410,9 @@ struct StrArr
         SetAt(index, value);
     }
 };
-char* __cdecl FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d5a0(const char*, void*);
-char* __cdecl FUN_00a7d490(const char*, unsigned short);
+char* __cdecl NiGetViewerString_2(const char*);
+char* __cdecl NiGetViewerString_11(const char*, void*);
+char* __cdecl NiGetViewerString_7(const char*, unsigned short);
 extern const char* const g_01202680_arg1;
 extern const char DAT_010be340[];
 extern const char DAT_010be32c[];
@@ -449,22 +451,22 @@ struct Source08
     void* ptr70;
     void* ptr74;
     unsigned short value78, value7a;
-    void FUN_00a97420(StrArr*);
-    void FUN_00c255b0(StrArr*);
+    void NiParticlesData_GetViewerStrings(StrArr*);
+    void NiPSysData_GetViewerStrings(StrArr*);
 };
 // @f3 0x00ac5000
 extern const char* const g_012685ec_arg1;
 
 // pdb: NiPSysData::GetViewerStrings | NiPSysData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void Source08::FUN_00c255b0(StrArr* strings)
+void Source08::NiPSysData_GetViewerStrings(StrArr* strings)
 {
-    FUN_00a97420(strings);
-    strings->Add(FUN_00a7d330(g_012685ec_arg1));
-    strings->Add(FUN_00a7d5a0(DAT_010be340, ptr70));
-    strings->Add(FUN_00a7d5a0(DAT_010be32c, ptr74));
-    strings->Add(FUN_00a7d490(DAT_010be318, value78));
-    strings->Add(FUN_00a7d490(DAT_010be304, value7a));
+    NiParticlesData_GetViewerStrings(strings);
+    strings->Add(NiGetViewerString_2(g_012685ec_arg1));
+    strings->Add(NiGetViewerString_11(DAT_010be340, ptr70));
+    strings->Add(NiGetViewerString_11(DAT_010be32c, ptr74));
+    strings->Add(NiGetViewerString_7(DAT_010be318, value78));
+    strings->Add(NiGetViewerString_7(DAT_010be304, value7a));
 }
 
 
@@ -779,11 +781,12 @@ PSysDataClone* PSysDataCloneSrc::NiPSysData_CreateClone(void* kCloning)
 }
 
 // @f3 0x00ac4900
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00ac4900 {
 namespace fn_00ac4900 {
-struct PSysData : NiPSysData { unsigned short FUN_00ac4900(); };
+struct PSysData : NiPSysData { unsigned short NiPSysData_AddParticle(); };
 // pdb: NiPSysData::AddParticle | NiPSysData.obj | fnv360_0822_retail, objrun_sim, low
-unsigned short PSysData::FUN_00ac4900() {
+unsigned short PSysData::NiPSysData_AddParticle() {
     if (m_usNumActive == 0) {
         m_usNumParticles = m_usActive;
         if (m_usNumParticles < m_usVertices) {

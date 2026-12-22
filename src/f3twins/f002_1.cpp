@@ -47,7 +47,7 @@ void FUN_00cffaf0()
 }
 
 // pdb: `dynamic initializer for 'ISQRT_FACTOR'' | NiBSplineTransformInterpolator.obj | tesv_win, udata, high
-void FUN_00d00140()
+void Init_ISQRT_FACTOR()
 {
     float s = (float)sqrt(DAT_00db36a0);
     DAT_0108f3e4 = (float)(DAT_00db3698 * (DAT_00db36a8 / (s * DAT_00db36a0)));

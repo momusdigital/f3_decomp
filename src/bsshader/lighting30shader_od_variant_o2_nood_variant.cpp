@@ -89,10 +89,11 @@ struct S00bbe6b0_Renderer
     int unk10;
     int unk14;
     char* m_18;
-    void FUN_00bbe6b0(S00bbe6b0_Src* src, unsigned int id, int flag, void* out);
+    void Lighting30Shader_SetupGeometryConstants_ObjToCubemap(S00bbe6b0_Src* src, unsigned int id, int flag, void* out);
 };
 
 // @f3 0x00b40d30
+// name: medium confidence, the symbol link and a separate reading agree
 union Matrix1918 { S00bbe6b0_Mat named; float m[4][4]; };
 __forceinline Matrix1918* Identity1918(Matrix1918* m)
 {
@@ -114,7 +115,7 @@ S00bbe6b0_Mat* __stdcall FUN_00c2083e(S00bbe6b0_Mat* out, const S00bbe6b0_Mat* i
 void* FUN_00bffa60(void* dst, const void* src, unsigned int n);
 // pdb: Lighting30Shader::SetupGeometryConstants_ObjToCubemap | Lighting30Shader.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apRenderPass, auiCurrentPass, apSkin, aWorldTransform
-void S00bbe6b0_Renderer::FUN_00bbe6b0(S00bbe6b0_Src* src, unsigned int id, int flag, void* out)
+void S00bbe6b0_Renderer::Lighting30Shader_SetupGeometryConstants_ObjToCubemap(S00bbe6b0_Src* src, unsigned int id, int flag, void* out)
 {
     __declspec(align(16)) Matrix1918 mat;
     __declspec(align(16)) Matrix1918 world;

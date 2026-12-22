@@ -20,7 +20,7 @@ struct Prop
     char pad[0x20];
     unsigned int flags;
     void FUN_00ba8d00(bool);
-    void FUN_00441130(int, int);
+    void BSShaderProperty_SetFlag(int, int);
 };
 struct PropHelper
 {
@@ -48,7 +48,7 @@ struct Node
 // @fnv 0x00ba90a0
 // pdb: BSShaderProperty::ToggleMotionBlurRecurse | BSShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apObject
-void FUN_00ba90a0(Obj* apObj)
+void BSShaderProperty_ToggleMotionBlurRecurse(Obj* apObj)
 {
     if (!apObj)
         return;
@@ -67,7 +67,7 @@ void FUN_00ba90a0(Obj* apObj)
         {
             Obj* c = n->kids[i];
             if (c)
-                FUN_00ba90a0(c);
+                BSShaderProperty_ToggleMotionBlurRecurse(c);
         }
     }
 }
@@ -78,7 +78,7 @@ struct Prop
     char pad[0x20];
     unsigned char flags;
     void FUN_00ba8d00(int);
-    void FUN_00441130(int, int);
+    void BSShaderProperty_SetFlag(int, int);
 };
 struct PropHelper
 {
@@ -104,9 +104,10 @@ struct Node
     unsigned short count;
 };
 // @fnv 0x00ba9120
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSShaderProperty::SetMotionBlurRecurse | BSShaderProperty.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObject, abMotionBlur
-void FUN_00ba9120(Obj* pObj, int a)
+void BSShaderProperty_SetMotionBlurRecurse(Obj* pObj, int a)
 {
     if (!pObj)
         return;
@@ -125,7 +126,7 @@ void FUN_00ba9120(Obj* pObj, int a)
         {
             Obj* c = n->kids[i];
             if (c)
-                FUN_00ba9120(c, a);
+                BSShaderProperty_SetMotionBlurRecurse(c, a);
         }
     }
 }
@@ -137,7 +138,7 @@ struct Prop
     char pad[0x20];
     unsigned char flags;
     void FUN_00ba8d00(int);
-    void FUN_00441130(int, bool);
+    void BSShaderProperty_SetFlag(int, bool);
 };
 struct PropHelper
 {
@@ -165,7 +166,7 @@ struct Node
 // @fnv 0x00ba91a0
 // pdb: BSShaderProperty::SetFlagRecurse | BSShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject, aeFlag, abEnable
-void FUN_00ba91a0(Obj* pObj, int a, bool b)
+void BSShaderProperty_SetFlagRecurse(Obj* pObj, int a, bool b)
 {
     if (!pObj)
         return;
@@ -173,7 +174,7 @@ void FUN_00ba91a0(Obj* pObj, int a, bool b)
     {
         Prop* p = ((PropHelper*)pObj)->GetProperty(3);
         if (p)
-            p->FUN_00441130(a, b);
+            p->BSShaderProperty_SetFlag(a, b);
         return;
     }
     Node* n = pObj->v3();
@@ -184,7 +185,7 @@ void FUN_00ba91a0(Obj* pObj, int a, bool b)
         {
             Obj* c = n->kids[i];
             if (c)
-                FUN_00ba91a0(c, a, b);
+                BSShaderProperty_SetFlagRecurse(c, a, b);
         }
     }
 }
@@ -204,7 +205,7 @@ struct FUN_00ba8e50 : BSFadeNode
 // Allocates and constructs a new FUN_00ba8e50 (BSFadeNode-derived) object, returning the pointer.
 // @fnv 0x00ba9250
 // pdb: BSShaderProperty::CreateObject | BSShaderProperty.obj | fnv360_0822_retail, objrun, medium
-FUN_00ba8e50* FUN_00ba9250()
+FUN_00ba8e50* BSShaderProperty_CreateObject()
 {
     return new FUN_00ba8e50;
 }
@@ -438,7 +439,7 @@ void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // Calls FUN_00baa570 on self, then if bit 0 of flags is set calls __Dummy_00b6fef0 with self and 0x1e0, and returns self.
 // @fnv 0x00baced0
 // pdb: TallGrassShader::`scalar deleting destructor' | TallGrassShader.obj | fnv360_0822_retail, objrun, high
-void* __fastcall FUN_00baced0(void* self, int, unsigned int flags)
+void* __fastcall TallGrassShader_ScalarDeletingDestructor(void* self, int, unsigned int flags)
 {
     FUN_00baa570(self);
     if (flags & 1)
@@ -451,7 +452,7 @@ struct ImageSpaceTexture
 {
     NiTexture* GetTexture() const;
     void AddRenderedTexture();
-    void FUN_00ba38b0();
+    void ImageSpaceTexture_ClearTexture();
 };
 extern ImageSpaceTexture DAT_012005a4;
 // @fnv 0x00bad4a0
@@ -461,7 +462,7 @@ void FUN_00bad4a0()
     if (DAT_012005a4.GetTexture())
     {
         DAT_012005a4.AddRenderedTexture();
-        DAT_012005a4.FUN_00ba38b0();
+        DAT_012005a4.ImageSpaceTexture_ClearTexture();
     }
 }
 
@@ -801,7 +802,7 @@ struct NiPropertyState_stub
     virtual void v67();
     virtual void v68();
     virtual void v69();
-    void FUN_00a81430(FUN_00ba8e50*, unsigned int);
+    void NiShadeProperty_CopyMembers(FUN_00ba8e50*, unsigned int);
 };
 struct FUN_00ba8ff0_shell : NiPropertyState_stub
 {
@@ -821,7 +822,7 @@ struct FUN_00ba8ff0_shell : NiPropertyState_stub
 FUN_00ba8e50* FUN_00ba8ff0_shell::CreatePropertyStateCopy(unsigned int uiPass)
 {
     FUN_00ba8e50* pResult = new FUN_00ba8e50;
-    FUN_00a81430(pResult, uiPass);
+    NiShadeProperty_CopyMembers(pResult, uiPass);
     *(int*)((char*)pResult + 0x20) = f20;
     *(int*)((char*)pResult + 0x24) = f24;
     *(float*)((char*)pResult + 0x28) = f28;
@@ -851,13 +852,14 @@ static __forceinline void S_BinRead(S_00ba9380_Bin* bin, void* v, unsigned int b
 struct FUN_00ba9380_cls
 {
     void SaveToStream(void* pOther);
-    void FUN_00ba9380(void* pOther);
+    void BSShaderProperty_SaveBinary(void* pOther);
 };
 // Calls SaveToStream, then reads four 4-byte values from the stream at pOther+0x250 into this+0x58, this+0x20, this+0x24 and this+0x30.
 // @fnv 0x00ba9380
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSShaderProperty::SaveBinary | BSShaderProperty.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSLightingShaderMaterialBase::SaveBinary)
 // pdb params: kStream
-void FUN_00ba9380_cls::FUN_00ba9380(void* pOther)
+void FUN_00ba9380_cls::BSShaderProperty_SaveBinary(void* pOther)
 {
     char* pObj = (char*)pOther;
     SaveToStream(pOther);
@@ -876,7 +878,7 @@ extern int DAT_00ffdead;
 
 struct S_00ba9520_Heap
 {
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern S_00ba9520_Heap DAT_011f6238;
 
@@ -904,7 +906,7 @@ struct S_00ba9520_Base
     ~S_00ba9520_Base()
     {
         unk00 = (int)&DAT_010b8480;
-        DAT_011f6238.FUN_00aa4060(unk04);
+        DAT_011f6238.MemoryManager_Deallocate(unk04);
     }
 };
 
@@ -926,11 +928,11 @@ FUN_00ba9520::~FUN_00ba9520()
             pEntry->unk04 = 0;
             if (pEntry->unk0c != 0)
             {
-                DAT_011f6238.FUN_00aa4060(pEntry->unk0c);
+                DAT_011f6238.MemoryManager_Deallocate(pEntry->unk0c);
                 pEntry->unk0c = 0;
             }
             pEntry->unk0b = 0;
-            DAT_011f6238.FUN_00aa4060(pEntry);
+            DAT_011f6238.MemoryManager_Deallocate(pEntry);
         }
     }
     unk10 = &DAT_00ffdead;
@@ -961,7 +963,7 @@ struct AutoMemContext_bad060
     }
 };
 
-void __cdecl FUN_00e804d0(void*);
+void __cdecl NiD3DPass_CreateNewPass(void*);
 
 struct Shader_bad060 : BSShader
 {
@@ -977,14 +979,14 @@ bool Shader_bad060::FUN_00bad060()
     AutoMemContext_bad060 kContext(0x1c);
     for (int i = 0; i < 0x2c; ++i)
     {
-        FUN_00e804d0(&m_aspPass[i]);
+        NiD3DPass_CreateNewPass(&m_aspPass[i]);
     }
     ConfigureBeamPasses();
     return true;
 }
 
 extern __declspec(thread) int gShaderAllocationContext;
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern "C" char DAT_010a1e50, DAT_010af648, DAT_01011584;
 extern "C" char DAT_010b8c54, DAT_010b8c48, DAT_010b8c34, DAT_010b8c24;
 extern "C" char DAT_010b8c10, DAT_010b8bfc, DAT_010b8bec;
@@ -1006,7 +1008,7 @@ struct ShaderVariableMap : RefObj_bacd00
     ShaderVariableMap(void* context, int mode);
     static void* operator new(unsigned int)
     {
-        return FUN_00aa13e0(0x44);
+        return NiMemObject_OperatorNew(0x44);
     }
     virtual void Register(const void* name, unsigned int type, int a, int b, int c, const void* desc, int stride,
                           int count, const void* data, int optional);
@@ -1246,7 +1248,7 @@ struct S_00ba92c0_Stream;
 
 struct S_00ba92c0_Base
 {
-    void FUN_00a95190(S_00ba92c0_Stream& kStream);
+    void NiDitherProperty_LoadBinary(S_00ba92c0_Stream& kStream);
 };
 
 struct S_00ba92c0_Stream
@@ -1439,16 +1441,16 @@ struct S_00ba92c0_Prop : S_00ba92c0_Base
             unk38 = 0;
         uiFlags |= uiMask;
     }
-    void FUN_00ba92c0(S_00ba92c0_Stream& kStream);
+    void BSShaderProperty_LoadBinary(S_00ba92c0_Stream& kStream);
 };
 
 // Reads unk58, the two flag words, sets flag 0x8000 when bit 0x2000 is set, then reads unk30 from the stream's bin.
 // @fnv 0x00ba92c0
 // pdb: BSShaderProperty::LoadBinary | BSShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-void S_00ba92c0_Prop::FUN_00ba92c0(S_00ba92c0_Stream& kStream)
+void S_00ba92c0_Prop::BSShaderProperty_LoadBinary(S_00ba92c0_Stream& kStream)
 {
-    FUN_00a95190(kStream);
+    NiDitherProperty_LoadBinary(kStream);
     S_00ba92c0_BinRead(kStream.m_pkBin, &unk58, 4);
     for (int i = 0; i < 2; ++i)
         S_00ba92c0_BinRead(kStream.m_pkBin, &m_auiFlags[i], 4);
@@ -1709,7 +1711,7 @@ struct GrassShaderRef
 extern int DAT_011f91c0;
 extern bool DAT_011f948b, DAT_011f94a4, DAT_011f948a, DAT_011f9421;
 const char* __cdecl FUN_00b4f380(int);
-int __cdecl FUN_004dc060(int);
+int __cdecl BSShaderManager_GetShaderLevel(int);
 void __cdecl FUN_00be0c00(const char*, char*);
 int __cdecl FUN_00406d00(char*, unsigned int, const char*, ...);
 struct TallGrassPrograms
@@ -1790,9 +1792,9 @@ struct TallGrassPrograms
     int unk124;
     GrassShaderRef vertexPrograms[24];
     GrassShaderRef pixelPrograms[7];
-    GrassShader* FUN_00be0fe0(const char*, GrassMacro*, const char*, const char*);
-    GrassShader* FUN_00be1750(const char*, GrassMacro*, const char*, const char*);
-    void FUN_00baafc0();
+    GrassShader* BSShader_CompileVertexShaderHLSL(const char*, GrassMacro*, const char*, const char*);
+    GrassShader* BSShader_CompilePixelShaderHLSL(const char*, GrassMacro*, const char*, const char*);
+    void TallGrassShader_LoadShaders();
 };
 inline GrassMacro* FindGrassMacroEnd(GrassShaderDescriptor* desc)
 {
@@ -1821,7 +1823,7 @@ struct GrassScopeCurrent {
  ~GrassScopeCurrent() { thread->unk298 = previous; }
 };
 // pdb: TallGrassShader::LoadShaders | TallGrassShader.obj | fnv360_0822_retail, ustr, medium
-void TallGrassPrograms::FUN_00baafc0()
+void TallGrassPrograms::TallGrassShader_LoadShaders()
 {
     GrassScopeCurrent grassMemoryScope;
     GrassShaderDescriptor vertex[24];
@@ -2135,7 +2137,7 @@ void TallGrassPrograms::FUN_00baafc0()
                         FUN_00406d00(binaryShaderName, 260, "GRASS23x%03i.vso", index);
                         vertexShaderProfile = "vs_3_0";
                     }
-                    vertexPrograms[index] = FUN_00be0fe0(sourcePath, (GrassMacro*)vertex[index].macros,
+                    vertexPrograms[index] = BSShader_CompileVertexShaderHLSL(sourcePath, (GrassMacro*)vertex[index].macros,
                                                          vertexShaderProfile, binaryShaderName);
                 }
             }
@@ -2153,13 +2155,13 @@ void TallGrassPrograms::FUN_00baafc0()
                     vertexShaderProfile = "vs_3_0";
                 }
                 vertexPrograms[index] =
-                    FUN_00be0fe0(sourcePath, (GrassMacro*)vertex[index].macros, vertexShaderProfile, binaryShaderName);
+                    BSShader_CompileVertexShaderHLSL(sourcePath, (GrassMacro*)vertex[index].macros, vertexShaderProfile, binaryShaderName);
             }
         }
         for (int index = 0, pixelOffset = 0; pixelOffset < (int)sizeof(pixel);
              index++, pixelOffset += sizeof(GrassShaderDescriptor))
         {
-            if (index >= 4 && FUN_004dc060(0) < 5)
+            if (index >= 4 && BSShaderManager_GetShaderLevel(0) < 5)
                 continue;
             if (DAT_011f948b)
             {
@@ -2192,7 +2194,7 @@ void TallGrassPrograms::FUN_00baafc0()
                     }
                     else
                         shaderProfile = FUN_00b4f380(1);
-                    pixelPrograms[index] = FUN_00be1750(sourcePath,
+                    pixelPrograms[index] = BSShader_CompilePixelShaderHLSL(sourcePath,
                                                         (GrassMacro*)reinterpret_cast<GrassShaderDescriptor*>(
                                                             reinterpret_cast<char*>(pixel) + pixelOffset)
                                                             ->macros,
@@ -2225,7 +2227,7 @@ void TallGrassPrograms::FUN_00baafc0()
                 FUN_00be0c00(
                     reinterpret_cast<GrassShaderDescriptor*>(reinterpret_cast<char*>(pixel) + pixelOffset)->source,
                     sourcePath);
-                pixelPrograms[index] = FUN_00be1750(
+                pixelPrograms[index] = BSShader_CompilePixelShaderHLSL(
                     sourcePath,
                     (GrassMacro*)reinterpret_cast<GrassShaderDescriptor*>(reinterpret_cast<char*>(pixel) + pixelOffset)
                         ->macros,
@@ -2263,18 +2265,18 @@ class FUN_00ba94b0 : public MidLevel
 {
   public:
     int unk10;
-    void FUN_00ba8d30(unsigned int n);
+    void NiTArray_SetSize_3(unsigned int n);
     FUN_00ba94b0(unsigned int n);
 };
 
-// Constructs a FUN_00ba94b0 object by calling the MidLevel base constructor, zeroing unk10, and invoking FUN_00ba8d30.
+// Constructs a FUN_00ba94b0 object by calling the MidLevel base constructor, zeroing unk10, and invoking NiTArray_SetSize_3.
 // @fnv 0x00ba94b0
 // pdb: BSShaderProperty::RenderPassArray::RenderPassArray | BSShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiCount
 FUN_00ba94b0::FUN_00ba94b0(unsigned int n) : MidLevel(n)
 {
     unk10 = 0;
-    FUN_00ba8d30(n);
+    NiTArray_SetSize_3(n);
 }
 
 }
@@ -2284,7 +2286,7 @@ struct State_c160
     void SetNodeValue(unsigned int, unsigned int, bool);
 };
 State_c160* FUN_00e7f5d0();
-int FUN_004dc060(int);
+int BSShaderManager_GetShaderLevel(int);
 extern bool DAT_011f941e, DAT_011f9421;
 extern unsigned int DAT_011f9534, DAT_011f948c;
 extern float DAT_01200458;
@@ -2443,7 +2445,7 @@ void Shader_c160::ConfigureBeamPasses()
         else
             pixelIndex = 0;
         pass->Set(27, 0);
-        if (FUN_004dc060(0) >= 2)
+        if (BSShaderManager_GetShaderLevel(0) >= 2)
         {
             pass->Set(15, 1);
             pass->Set(25, 5);
@@ -2505,7 +2507,7 @@ void Shader_c160::ConfigureBeamPasses()
         }
         else
             pixelIndex = 1;
-        if (FUN_004dc060(0) >= 2)
+        if (BSShaderManager_GetShaderLevel(0) >= 2)
         {
             pass->Set(15, 1);
             pass->Set(25, 5);

@@ -43,13 +43,14 @@ struct FUN_00b6dd00_Owner
 {
     char m_acPad[0x78];
     NiTPointerListBase<NiTPointerAllocator<unsigned int>, char*> m_kList;
-    void FUN_00b6dd00(int iArg1, bool bArg2);
+    void BSTextureManager_Update(int iArg1, bool bArg2);
 };
 
 // @f3 0x00af1070
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSTextureManager::Update | BSTextureManager.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apCamera, abMenuMode
-void FUN_00b6dd00_Owner::FUN_00b6dd00(int iArg1, bool bArg2)
+void FUN_00b6dd00_Owner::BSTextureManager_Update(int iArg1, bool bArg2)
 {
     typedef NiTPointerListBase<NiTPointerAllocator<unsigned int>, char*> ListT;
     ListT* pkList = (ListT*)((char*)this + 0x60);
@@ -681,10 +682,11 @@ struct MultiBoundOwner
     int unk8c;
     MultiBoundList m_kInactiveList;
     MultiBoundList m_kActiveList;
-    void FUN_00b6d4c0(BSMultiBound* pkBound);
+    void BSTextureManager_ReturnFrustumShadowTexture(BSMultiBound* pkBound);
 };
 
 // @f3 0x00af08b0
+// name: medium confidence, the symbol link and a separate reading agree
 struct NativeOwner1765
 {
     int unk00;
@@ -724,7 +726,7 @@ struct NativeOwner1765
 
 // pdb: BSTextureManager::ReturnFrustumShadowTexture | BSTextureManager.obj | fnv360_0822_retail, call_seq, low, conflict (bridge: ShadowSceneNode::RemoveQueuedShadowLight)
 // pdb params: apTexToReturn
-void MultiBoundOwner::FUN_00b6d4c0(BSMultiBound* pkBound)
+void MultiBoundOwner::BSTextureManager_ReturnFrustumShadowTexture(BSMultiBound* pkBound)
 {
     NativeOwner1765* native=(NativeOwner1765*)this;
     if (!pkBound)
@@ -1131,13 +1133,14 @@ class RenderTargetManager
 
     RenderTexture* CreateRenderTarget(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight, int eFormat,
                                       int iUsage, unsigned int uiFlags, int a7, int a8, int a9, int a10);
-    RenderTexture* FUN_00b6d5e0(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
+    RenderTexture* BSTextureManager_BorrowRenderedTexture(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
                                 unsigned int uiFlags, int eFormat, int iUsage, int a7, int a8, int a9, int a10);
 };
 
 // @f3 0x00af09d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace task1875 {
-struct HeapManager1875 { void* FUN_0086b930(unsigned int); };
+struct HeapManager1875 { void* MemoryManager_Allocate(unsigned int); };
 
 struct RTEntry1875 {
     NiPointer<RenderTexture> m_spTexture;
@@ -1145,7 +1148,7 @@ struct RTEntry1875 {
     int m_iUsage;
     unsigned int m_uiValue1;
     bool m_bIsCubeMap;
-    static void* operator new(unsigned int n) { extern HeapManager1875 DAT_01090a78; return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned int n) { extern HeapManager1875 DAT_01090a78; return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 struct RTNode1875 { RTNode1875* m_pkNext; RTNode1875* m_pkPrev; RTEntry1875* m_element; };
 struct RTAllocator1875 {
@@ -1219,9 +1222,9 @@ class NativeManager1875
     RTList1875 m_kFreeList;
     RTList1875 m_kUsedList;
 
-    RenderTexture* FUN_00af0400(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight, int eFormat,
+    RenderTexture* BSTextureManager_CreateRenderedTexture(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight, int eFormat,
                                       int iUsage, unsigned int uiFlags, int a7, int a8, int a9, int a10);
-    RenderTexture* FUN_00b6d5e0(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
+    RenderTexture* BSTextureManager_BorrowRenderedTexture(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
                                 unsigned int uiFlags, int eFormat, int iUsage, int a7, int a8, int a9, int a10);
 };
 RTEntry1875* RTList1875::FUN_00496910(RTNode1875*& position)
@@ -1269,7 +1272,7 @@ extern bool DAT_0116ef92;
 }
 // pdb: BSTextureManager::BorrowRenderedTexture | BSTextureManager.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apRenderer, auiWidth, auiHeight, auFlags, aiD3DFormat, aiEDRAMFormat, aeType, aeMSAAType, apAliasTex, uiAliasOffset
-RenderTexture* RenderTargetManager::FUN_00b6d5e0(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
+RenderTexture* RenderTargetManager::BSTextureManager_BorrowRenderedTexture(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
                                                  unsigned int uiFlags, int eFormat, int iUsage, int a7, int a8, int a9,
                                                  int a10)
 {
@@ -1381,8 +1384,8 @@ RenderTexture* RenderTargetManager::FUN_00b6d5e0(NiRenderer* pkRenderer, unsigne
         pkFound->m_bIsCubeMap = true;
         pkFound->m_spTexture =
             (uiWidth > 0 && uiHeight > 0)
-                ? native->FUN_00af0400(pkRenderer, uiWidth, uiHeight, eFormat, iUsage, uiFlags, a7, a8, a9, a10)
-                : native->FUN_00af0400(pkRenderer, defaultWidth, defaultHeight, eFormat, iUsage, uiFlags, a7, a8, a9,
+                ? native->BSTextureManager_CreateRenderedTexture(pkRenderer, uiWidth, uiHeight, eFormat, iUsage, uiFlags, a7, a8, a9, a10)
+                : native->BSTextureManager_CreateRenderedTexture(pkRenderer, defaultWidth, defaultHeight, eFormat, iUsage, uiFlags, a7, a8, a9,
                                      a10);
     }
     else

@@ -70,7 +70,7 @@ struct AudioHolder
 namespace fnvc_adapt {
 AudioHolder* __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(void* apOwner, void* apArray, int aiSize, int aiAlign);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* apOwner, void* apArray, int aiSize, int aiAlign);
 
 struct SweptVirtualObj
 {
@@ -117,7 +117,7 @@ struct FUN_00d641f0_cls
 
 // @f3 0x009f0c30
 extern int DAT_011697ec;
-void __cdecl FUN_00901e90(void* array, int count, int elementSize);
+void __cdecl hkArrayUtil__reserve(void* array, int count, int elementSize);
 
 // pdb: hkpSweptTransformDisplayViewer::removeAllGeometries | hkpSweptTransformDisplayViewer.obj | fnv360_0822_retail, objrun, medium
 // pdb params: worldIndex
@@ -136,7 +136,7 @@ void FUN_00d641f0_cls::ClearSweptEntry(int index)
     SweptItemArray* array = &entry->m_04;
     int capacity = static_cast<int>(array->m_08 & 0x3fffffffu);
     if (capacity < 0)
-        FUN_00901e90(array, capacity * 2 > 0 ? capacity * 2 : 0, 4);
+        hkArrayUtil__reserve(array, capacity * 2 > 0 ? capacity * 2 : 0, 4);
     array->m_04 = 0;
 }
 
@@ -177,11 +177,11 @@ struct Buffer
     unsigned short state, references;
     Sink* stream;
     bool byteSwap;
-    void FUN_00d60830(Sink*, ByteSwap) throw();
+    void hkOArchive_Constructor(Sink*, ByteSwap) throw();
     void hkOArchive_write64u(unsigned int, unsigned int) throw();
     void WriteInt(unsigned int) throw();
     void hkOArchive_write32u(unsigned int) throw();
-    void FUN_00d60590() throw();
+    void hkOArchive_Destructor() throw();
 };
 
 // Serializes a1-a4, data pairs/triples, and payload into sink via buffer, returning total bytes written or -1 on failure.
@@ -197,17 +197,17 @@ static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigne
     unsigned int bytes;
     unsigned int count;
     Buffer buffer;
-    buffer.FUN_00d60830(sink, byteSwap);
+    buffer.hkOArchive_Constructor(sink, byteSwap);
     buffer.hkOArchive_write64u(a1, a2);
     if (!*sink->Get(&status))
     {
-        buffer.FUN_00d60590();
+        buffer.hkOArchive_Destructor();
         return -1;
     }
     buffer.hkOArchive_write64u(a3, a4);
     if (!*sink->Get(&status))
     {
-        buffer.FUN_00d60590();
+        buffer.hkOArchive_Destructor();
         return -1;
     }
     count = data->pairCount;
@@ -219,7 +219,7 @@ static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigne
         buffer.WriteInt(data->pairs[i].second);
         if (!*sink->Get(&status))
         {
-            buffer.FUN_00d60590();
+            buffer.hkOArchive_Destructor();
             return -1;
         }
         bytes += 8;
@@ -234,7 +234,7 @@ static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigne
         buffer.hkOArchive_write64u(((Task1491::Entry12*)data->triples)[i].third, 0);
         if (!*sink->Get(&status))
         {
-            buffer.FUN_00d60590();
+            buffer.hkOArchive_Destructor();
             return -1;
         }
         bytes += 20;
@@ -242,16 +242,16 @@ static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigne
     buffer.hkOArchive_write32u(payloadBytes);
     if (!*sink->Get(&status))
     {
-        buffer.FUN_00d60590();
+        buffer.hkOArchive_Destructor();
         return -1;
     }
     sink->Put(payload, payloadBytes);
     if (!*sink->Get(&status))
     {
-        buffer.FUN_00d60590();
+        buffer.hkOArchive_Destructor();
         return -1;
     }
-    buffer.FUN_00d60590();
+    buffer.hkOArchive_Destructor();
     return bytes + payloadBytes + 4;
 }
 
@@ -271,7 +271,7 @@ struct C68E30Allocator
     virtual void ReleaseBlock(void* p, int numBytes) throw();
 };
 
-void __cdecl FUN_00c908c0(void* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* array, int numElements, int sizeElem);
 
 struct hkBool
 {
@@ -336,7 +336,7 @@ template <typename T> struct hkArray
             int newCap = cap + cap;
             if (size >= newCap)
                 newCap = size;
-            FUN_00c908c0(&alloc, this, newCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newCap, sizeof(T));
         }
         m_iElementCount = size;
     }
@@ -352,12 +352,12 @@ template <typename T> struct hkArray
 #include <windows.h>
 extern DWORD DAT_010f3170;
 struct ReadAllocator {
- void FUN_008f6d90(void*, int, int);
+ void hkThreadMemory_deallocateChunk(void*, int, int);
  void* FUN_008f6f60(int, int);
  void FUN_008f6f90(void*);
- template <typename T> __forceinline void freeArray(T* const& data, int count) { FUN_008f6d90(data, count*int(sizeof(T)), 0x17); }
+ template <typename T> __forceinline void freeArray(T* const& data, int count) { hkThreadMemory_deallocateChunk(data, count*int(sizeof(T)), 0x17); }
 };
-void __cdecl FUN_00901e90(void*, int, int);
+void __cdecl hkArrayUtil__reserve(void*, int, int);
 template <typename T> __forceinline void ReleaseRelocs(hkArray<T>& a) throw() {
  if((a.m_iCapacityState&0x80000000)==0) {
   int n=a.m_iCapacityState&0x3fffffff;
@@ -366,12 +366,12 @@ template <typename T> __forceinline void ReleaseRelocs(hkArray<T>& a) throw() {
 }
 template <typename T> __forceinline void GrowRelocs(hkArray<T>& a,int size) throw() {
  int cap=a.m_iCapacityState&0x3fffffff;
- if(cap<size) {int newCap=cap+cap; if(size>=newCap)newCap=size; FUN_00901e90(&a,newCap,sizeof(T));}
+ if(cap<size) {int newCap=cap+cap; if(size>=newCap)newCap=size; hkArrayUtil__reserve(&a,newCap,sizeof(T));}
  a.m_iElementCount=size;
 }
 template <typename T> __forceinline void GrowItems(hkArray<T>& a,int size) throw() {
  int cap=a.m_iCapacityState&0x3fffffff;
- if(cap<size) {int size2=size; int newCap=cap+cap; int n=size; if(n<newCap)n=newCap; FUN_00901e90(&a,n,sizeof(T));}
+ if(cap<size) {int size2=size; int newCap=cap+cap; int n=size; if(n<newCap)n=newCap; hkArrayUtil__reserve(&a,n,sizeof(T));}
  a.m_iElementCount=size;
 }
 // pdb: hkObjectSerialize::readObject | hkObjectSerialize.obj | fnv360_0822_retail, objrun, medium
@@ -493,17 +493,17 @@ static int _writeData(Data* fixups, Sink* output, unsigned int idLow, unsigned i
     Buffer archive;
     ByteSwap endian;
     endian.value = swap;
-    archive.FUN_00d60830(output, endian);
+    archive.hkOArchive_Constructor(output, endian);
     archive.hkOArchive_write64u(idLow, idHigh);
     if (!*output->Get(&ok))
     {
-        archive.FUN_00d60590();
+        archive.hkOArchive_Destructor();
         return -1;
     }
     archive.hkOArchive_write64u(classLow, classHigh);
     if (!*output->Get(&ok))
     {
-        archive.FUN_00d60590();
+        archive.hkOArchive_Destructor();
         return -1;
     }
     count = fixups->pairCount;
@@ -515,7 +515,7 @@ static int _writeData(Data* fixups, Sink* output, unsigned int idLow, unsigned i
         archive.WriteInt(fixups->pairs[j].second);
         if (!*output->Get(&ok))
         {
-            archive.FUN_00d60590();
+            archive.hkOArchive_Destructor();
             return -1;
         }
         total += 8;
@@ -530,7 +530,7 @@ static int _writeData(Data* fixups, Sink* output, unsigned int idLow, unsigned i
         archive.hkOArchive_write64u(fixups->triples[j].third, 0);
         if (!*output->Get(&ok))
         {
-            archive.FUN_00d60590();
+            archive.hkOArchive_Destructor();
             return -1;
         }
         total += 20;
@@ -538,16 +538,16 @@ static int _writeData(Data* fixups, Sink* output, unsigned int idLow, unsigned i
     archive.hkOArchive_write32u(payloadSize);
     if (!*output->Get(&ok))
     {
-        archive.FUN_00d60590();
+        archive.hkOArchive_Destructor();
         return -1;
     }
     output->Put(payload, payloadSize);
     if (!*output->Get(&ok))
     {
-        archive.FUN_00d60590();
+        archive.hkOArchive_Destructor();
         return -1;
     }
-    archive.FUN_00d60590();
+    archive.hkOArchive_Destructor();
     return total + payloadSize + 4;
 }
 
@@ -578,6 +578,7 @@ extern char DAT_011b7b89;
 
 // Writes an object record to a sink by serializing its fixups and payload via _writeData, returning the total bytes written.
 // @f3 0x00a8bb00
+// name: medium confidence, the symbol link and a separate reading agree
 #include <windows.h>
 struct NativeFixup {
     int offset;
@@ -599,7 +600,7 @@ struct NativeWriteFixups {
     NativeFixupArray imports;
     NativeFixupArray exports;
     int extra;
-    void FUN_009b2fd0();
+    void hkRelocationInfo_Destructor();
 };
 struct NativeByteArray {
     union { char* data; NativeByteArray* nextFree; };
@@ -616,9 +617,9 @@ struct NativeArrayWriter {
 };
 struct NativeCopier {
     int unk00, unk04, unk08, unk0c;
-    void FUN_00a4c8d0(ObjectWriteInfo*);
-    void FUN_00a4c7a0(NativeArrayWriter*, int, unsigned int, NativeWriteFixups*);
-    void FUN_00a4c9c0();
+    void hkPlatformObjectWriter_Constructor(ObjectWriteInfo*);
+    void hkPlatformObjectWriter_writeObject(NativeArrayWriter*, int, unsigned int, NativeWriteFixups*);
+    void hkPlatformObjectWriter_Destructor();
 };
 struct NativeThreadMemory {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -627,22 +628,22 @@ struct NativeThreadMemory {
     int unk38, unk3c, unk40, unk44;
     NativeByteArray* cacheHead;
     int cacheCount;
-    void FUN_008f6d90(void*, int, int);
-    void FUN_008f6890(int, void*, int);
+    void hkThreadMemory_deallocateChunk(void*, int, int);
+    void hkThreadMemory_onRowFull(int, void*, int);
 };
 extern char DAT_00e7a244, DAT_00dcc494;
 extern unsigned long DAT_010f3170;
-extern void __cdecl FUN_00901f10(void*, int);
+extern void __cdecl hkArrayUtil__reserveMore(void*, int);
 // pdb: hkObjectSerialize::writeObject | hkObjectSerialize.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: s, destLayout, dataID, data, klass, globalFixups
-int __cdecl FUN_00e0bd40(Sink* sink, ObjectWriteInfo* layout, unsigned int idLow,
+int __cdecl hkObjectSerialize_writeObject(Sink* sink, ObjectWriteInfo* layout, unsigned int idLow,
                          unsigned int idHigh, int source, unsigned int size, ObjectWriteArrItem* output)
 {
     const int nonOwningCapacity = static_cast<int>(0x80000000u);
     const int capacityMask = 0x3fffffff;
     const int streamMemoryClass = 0x17;
     NativeCopier copier;
-    copier.FUN_00a4c8d0(layout);
+    copier.hkPlatformObjectWriter_Constructor(layout);
     NativeByteArray bytes;
     bytes.data = 0;
     bytes.size = 0;
@@ -663,16 +664,16 @@ int __cdecl FUN_00e0bd40(Sink* sink, ObjectWriteInfo* layout, unsigned int idLow
     fixups.exports.count = 0;
     fixups.exports.capacity = nonOwningCapacity;
     fixups.extra = 0;
-    copier.FUN_00a4c7a0(&writer, source, size, &fixups);
+    copier.hkPlatformObjectWriter_writeObject(&writer, source, size, &fixups);
     const int requested = output->m_iElementCount + fixups.tripleCount;
     const int capacity = output->m_cap & capacityMask;
     if (capacity < requested) {
         const int grown = capacity + capacity;
-        FUN_00901e90(output, requested >= grown ? requested : grown, sizeof(ObjectWriteItem));
+        hkArrayUtil__reserve(output, requested >= grown ? requested : grown, sizeof(ObjectWriteItem));
     }
     for (int i = 0; i < static_cast<int>(fixups.tripleCount); ++i) {
         if (output->m_iElementCount == (output->m_cap & capacityMask)) {
-            FUN_00901f10(output, sizeof(ObjectWriteItem));
+            hkArrayUtil__reserveMore(output, sizeof(ObjectWriteItem));
         }
         ObjectWriteItem& slot = output->m_data[output->m_iElementCount++];
         slot.m_00 = fixups.triples[i].offset;
@@ -682,7 +683,7 @@ int __cdecl FUN_00e0bd40(Sink* sink, ObjectWriteInfo* layout, unsigned int idLow
         slot.m_14 = 0;
     }
     int written = _writeData((Data*)&fixups, sink, idLow, idHigh, size, 0, bytes.data, bytes.size, ObjectWriteFlag(layout->m_01 != DAT_011b7b89));
-    fixups.FUN_009b2fd0();
+    fixups.hkRelocationInfo_Destructor();
     writer.vtable = &DAT_00e7a244;
     if (writer.skipRelease == 0) {
         NativeByteArray* header = writer.buffer;
@@ -691,7 +692,7 @@ int __cdecl FUN_00e0bd40(Sink* sink, ObjectWriteInfo* layout, unsigned int idLow
                 ((ReadAllocator*)::TlsGetValue(DAT_010f3170))->freeArray(header->data, header->capacity & capacityMask);
             NativeThreadMemory* memory = static_cast<NativeThreadMemory*>(::TlsGetValue(DAT_010f3170));
             if (static_cast<volatile NativeThreadMemory*>(memory)->cacheCount >= memory->cacheLimit) {
-                memory->FUN_008f6890(2, header, streamMemoryClass);
+                memory->hkThreadMemory_onRowFull(2, header, streamMemoryClass);
             } else {
                 NativeByteArray* head = memory->cacheHead;
                 ++memory->cacheCount;
@@ -703,7 +704,7 @@ int __cdecl FUN_00e0bd40(Sink* sink, ObjectWriteInfo* layout, unsigned int idLow
     writer.vtable = &DAT_00dcc494;
     if ((bytes.capacity & nonOwningCapacity) == 0)
         ((ReadAllocator*)::TlsGetValue(DAT_010f3170))->freeArray(bytes.data, bytes.capacity & capacityMask);
-    copier.FUN_00a4c9c0();
+    copier.hkPlatformObjectWriter_Destructor();
     return written;
 }
 

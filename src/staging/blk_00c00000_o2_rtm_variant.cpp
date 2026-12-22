@@ -179,12 +179,12 @@ class FUN_00c036f0_sub5c;
 class FUN_00c036f0_sub28
 {
   public:
-    void FUN_00ba3aa0(int aiMode, FUN_00c036f0_sub5c** appRef);
+    void NiTArray_SetAt_4(int aiMode, FUN_00c036f0_sub5c** appRef);
 };
 class FUN_00c036f0_sub5c
 {
   public:
-    void FUN_00ba3840(int aiValue);
+    void ImageSpaceTexture_BorrowRenderedTexture(int aiValue);
 };
 class NiRefObject
 {
@@ -781,7 +781,7 @@ struct ClusterObj
     unsigned int unk60;
     int m_64;
     void __thiscall FUN_00e802b0(int idx, StageReturn* s);
-    void __thiscall FUN_00e80190();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 };
 struct ClusterPtr
 {
@@ -799,7 +799,7 @@ struct ClusterPtr
             if (m_pObject)
             {
                 if (--m_pObject->m_64 == 0)
-                    m_pObject->FUN_00e80190();
+                    m_pObject->NiD3DPass_ReturnPassToPool();
             }
             m_pObject = p;
             if (m_pObject)
@@ -811,7 +811,7 @@ struct ClusterPtr
         if (m_pObject)
         {
             if (--m_pObject->m_64 == 0)
-                m_pObject->FUN_00e80190();
+                m_pObject->NiD3DPass_ReturnPassToPool();
         }
     }
 };
@@ -1168,7 +1168,7 @@ struct FNVCubeSurface
     {
         return m_faceCount;
     }
-    void __thiscall FUN_00e80190();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 
     void __thiscall FUN_00e802b0(void* currentFace, FNVFace* replacement);
 };
@@ -1203,7 +1203,7 @@ struct FNVCubeRef
     ~FNVCubeRef()
     {
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->FUN_00e80190();
+            surface->NiD3DPass_ReturnPassToPool();
     }
 
     void operator=(FNVCubeSurface* const& next)
@@ -1213,7 +1213,7 @@ struct FNVCubeRef
             return;
 
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->FUN_00e80190();
+            surface->NiD3DPass_ReturnPassToPool();
 
         surface = next;
 
@@ -1516,7 +1516,7 @@ struct P440Pass
     unsigned char capacity;
     unsigned char unk0b;
     P440Light** lights;
-    void FUN_00ba8c30();
+    void BSShaderProperty_RenderPass_FreeLightArray();
     void AllocateElemArray(unsigned char);
 };
 struct P440List
@@ -1526,7 +1526,7 @@ struct P440List
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int count;
-    void FUN_00ba9ee0(P440Geometry*, unsigned int, bool, unsigned char, P440Light*, P440Light*, P440Light*, P440Light*);
+    void BSShaderProperty_RenderPassArray_Add(P440Geometry*, unsigned int, bool, unsigned char, P440Light*, P440Light*, P440Light*, P440Light*);
 };
 struct P440Material
 {
@@ -1941,18 +1941,18 @@ struct P440Shader
         unsigned int bit = (unsigned int)index % 32;
         return ((word == 0 ? flags : flags2) & (1u << bit)) > 0;
     }
-    void FUN_00441130(int, bool);
+    void BSShaderProperty_SetFlag(int, bool);
     void EnsureNewObj(int);
     void EnsureBa9740Obj(int);
     void EnsureAllocated(int);
     void CreateSpawnedObjectIfMissing(int);
     void FUN_00ba95e0(int);
-    void FUN_00ba8ab0(float);
+    void BSShaderProperty_SetAlpha(float);
     void SortShadowSceneLights(P440Position*);
     P440Light* FUN_00b70590(void**);
-    P440Light* FUN_00b70680(void**);
+    P440Light* BSShaderLightingProperty_GetNextActiveLight(void**);
     P440Light* BSShaderLightingProperty_GetFirstActiveNonShadowLight(void**);
-    P440Light* FUN_00b70700(void**);
+    P440Light* BSShaderLightingProperty_GetNextActiveNonShadowLight(void**);
     P440List* GetPasses(P440Geometry*, unsigned int, int, unsigned int, P440Renderer*, int);
 };
 extern float DAT_011f9458, DAT_011f9460, DAT_011f9468, DAT_011f946c;
@@ -2009,7 +2009,7 @@ struct S00c03c80_item
 };
 struct S00c03c80_entry
 {
-    S00c03c80_item* __thiscall FUN_00ba3780();
+    S00c03c80_item* __thiscall ImageSpaceTexture_GetTexture();
 };
 struct S00c04f50_P3
 {
@@ -2039,7 +2039,7 @@ namespace ShaderSelection {
 extern void* DAT_01200ec0;
 }
 extern ClusterObj* DAT_01202230;
-extern "C" void __cdecl FUN_00e804d0(void* pSlot);
+extern "C" void __cdecl NiD3DPass_CreateNewPass(void* pSlot);
 namespace ShaderBias {
 struct RefObject
 {
@@ -2151,7 +2151,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* const& GetState()
     {
@@ -2168,14 +2168,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -2233,7 +2233,7 @@ struct __declspec(novtable) ISBaseA
     int unk64;
     int unk68;
     void FUN_00be2200();
-    void FUN_00be0870();
+    void BSShader_Initialize();
     ISBaseA()
     {
         FUN_00be2200();
@@ -2412,7 +2412,7 @@ struct Shader04120
         }
     }
 };
-void __cdecl FUN_00e804d0(void*);
+void __cdecl NiD3DPass_CreateNewPass(void*);
 void __cdecl AssignStageFromPool(Pass04120*);
 void __cdecl ConfigureBeamStage(NiD3DPass*, unsigned int, int, int, int);
 

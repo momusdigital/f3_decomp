@@ -57,7 +57,7 @@ struct Layout_BSExtraList
 };
 struct Global_01090a78
 {
-    void* FUN_0086ba60(void* p);
+    void* MemoryManager_Deallocate(void* p);
 };
 extern Global_01090a78 DAT_01090a78;
 // pdb: TESRegionData::SetPriority | TESRegionData.obj | tesv_win, call_gap, low
@@ -66,7 +66,7 @@ BSExtraData* BaseExtraList::FUN_00418200()
     Layout_BSExtraList* self = (Layout_BSExtraList*)this;
     BSExtraData* p = self->m_pExtra;
     if (p)
-        p = (BSExtraData*)DAT_01090a78.FUN_0086ba60(p);
+        p = (BSExtraData*)DAT_01090a78.MemoryManager_Deallocate(p);
     self->m_pExtra = 0;
     self->m_us6 = 0;
     self->m_us4 = 0;

@@ -14,13 +14,13 @@ struct NiSphere
 struct NiBSPNode : NiNode
 {
     NiSphere m_pSphere;
-    void FUN_00a9a710(NiStream& stream);
+    void NiBSPNode_LoadBinary(NiStream& stream);
 };
 
 // @fnv 0x00a9a710
 // pdb: NiBSPNode::LoadBinary | NiBSPNode.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: stream
-void NiBSPNode::FUN_00a9a710(NiStream& stream)
+void NiBSPNode::NiBSPNode_LoadBinary(NiStream& stream)
 {
     NiNode::LoadBinary(stream);
     ((NiSphere*)((char*)this + 0xac))->LoadBinary(stream);
@@ -36,14 +36,14 @@ struct NiAVObject
 };
 struct NiBSPNode : NiAVObject
 {
-    void __thiscall FUN_00a9a840(NiUpdateData&);
+    void __thiscall LightEffect_Revert(NiUpdateData&);
     void __thiscall FUN_00a9a760();
 };
 
 // @fnv 0x00a9a840
 // pdb: LightEffect::Revert | LightEffect.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apActor, apLoadGameBuffer
-void __thiscall NiBSPNode::FUN_00a9a840(NiUpdateData& aUpdateData)
+void __thiscall NiBSPNode::LightEffect_Revert(NiUpdateData& aUpdateData)
 {
     NiAVObject::UpdateWorldData(aUpdateData);
     FUN_00a9a760();
@@ -349,7 +349,7 @@ bool A9ACB0Node::IsEqualWithBound(A9ACB0Object* pkObject)
 }
 
 extern char vtable_010a1024;
-void* __cdecl FUN_00aa13e0(unsigned int bytes);
+void* __cdecl NiMemObject_OperatorNew(unsigned int bytes);
 struct ObjBase
 {
     void FUN_00a5ecb0(int);
@@ -360,7 +360,7 @@ struct SubObject
 };
 struct ChildNode
 {
-    void FUN_0060bef0(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
 };
 struct FourInts
 {
@@ -378,7 +378,7 @@ struct NodeOwner
 // pdb: NiRenderer::NiRenderer | NiRenderer.obj | fnv360_0822_debug, objopen_prop, low, conflict (skyrim: NiBSPNode::CreateObject)
 void* NodeOwner::FUN_00a9ae00(void* arg)
 {
-    char* memory = (char*)FUN_00aa13e0(0xcc);
+    char* memory = (char*)NiMemObject_OperatorNew(0xcc);
     char* result;
     if (memory)
     {
@@ -386,7 +386,7 @@ void* NodeOwner::FUN_00a9ae00(void* arg)
         *(void**)memory = &vtable_010a1024;
         ((SubObject*)(memory + 0xac))->FUN_00a69940();
         ((SubObject*)(memory + 0xbc))->FUN_00a69940();
-        ((ChildNode*)(memory + 0x9c))->FUN_0060bef0(2);
+        ((ChildNode*)(memory + 0x9c))->NiTArray_SetSize_2(2);
         *(unsigned short*)(memory + 0xaa) = 0;
         result = memory;
     }
@@ -404,7 +404,7 @@ __declspec(noreturn) void __cdecl ReadChildListFromStream();
 // @fnv 0x00a9a730
 // pdb: PlayerCharacter::AddTarget | PlayerCharacter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCaster, apSpell, apActiveEffect, abAreaTarget
-void __cdecl FUN_00a9a730()
+void __cdecl PlayerCharacter_AddTarget()
 {
     ReadChildListFromStream();
 }
@@ -413,7 +413,7 @@ void __cdecl RegisterChildStreamables();
 // @fnv 0x00a93c40
 // pdb: Creature::Set3D | Creature.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apObject, abTestProcessLevel
-void __cdecl FUN_00a93c40()
+void __cdecl Creature_Set3D()
 {
     RegisterChildStreamables();
 }
@@ -479,7 +479,7 @@ struct Plane_a9a760
 };
 // Transforms modelNormal and modelConstant into world space using rotation, translation, and scale.
 // @fnv 0x00a9a760
-// Proposed name (inferred, low confidence): NiBSPNode::UpdateWorldPlane
+// name: inferred, medium confidence (two separate readings agree): NiBSPNode::UpdateWorldPlane
 void Plane_a9a760::FUN_00a9a760()
 {
     Vec_a9a760 normal = rotation * modelNormal;
@@ -682,14 +682,15 @@ struct BSPNodeX
         m_kModelPlane.m_kPlaneNormal = normal;
         m_kModelPlane.m_fPlaneConstant += m_kModelPlane.m_kPlaneNormal * kTrn;
     }
-    void FUN_00a9a860(const ThreeByThreeMatrix& kMat, const NiPoint3& kTrn, bool bOnLeft);
+    void NiBSPNode_ApplyTransform(const ThreeByThreeMatrix& kMat, const NiPoint3& kTrn, bool bOnLeft);
 };
 
 // Applies the supplied matrix and translation to the node's model plane and passes them to each non-null child.
 // @fnv 0x00a9a860
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSPNode::ApplyTransform | NiBSPNode.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: mat, trn, bOnLeft
-void BSPNodeX::FUN_00a9a860(const ThreeByThreeMatrix& kMat, const NiPoint3& kTrn, bool bOnLeft)
+void BSPNodeX::NiBSPNode_ApplyTransform(const ThreeByThreeMatrix& kMat, const NiPoint3& kTrn, bool bOnLeft)
 {
     if (bOnLeft)
     {

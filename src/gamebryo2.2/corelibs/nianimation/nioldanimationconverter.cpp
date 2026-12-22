@@ -1,7 +1,7 @@
 #include "f3_common.h"
 // src/gamebryo2.2/corelibs/nianimation/nioldanimationconverter.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nioldanimationconverter.cpp)
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern char DAT_0109717c[];
 
 struct FUN_00a5d3a0_cls
@@ -16,7 +16,7 @@ struct FUN_00a5f860_cls
 
 struct FUN_00a48fe0_cls
 {
-    void FUN_00a48fe0(unsigned int a1, unsigned int a2, unsigned int a3);
+    void NiPosData_SetAnim(unsigned int a1, unsigned int a2, unsigned int a3);
 };
 
 struct SpawnedObject
@@ -39,19 +39,19 @@ struct FUN_00a42460_cls
     unsigned int unk14;
     void* m_18;
     unsigned int m_1c;
-    void FUN_00a42460(unsigned int a1, unsigned int a2, unsigned int a3);
+    void NiPoint3Interpolator_SetKeys(unsigned int a1, unsigned int a2, unsigned int a3);
 };
 
 // @fnv 0x00a42460
 // pdb: NiPoint3Interpolator::SetKeys | NiOldAnimationConverter.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pkKeys, uiNumKeys, eType
-void FUN_00a42460_cls::FUN_00a42460(unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3)
+void FUN_00a42460_cls::NiPoint3Interpolator_SetKeys(unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3)
 {
     if (auiArg2 > 0)
     {
         if (m_18 == 0)
         {
-            SpawnedObject* o = (SpawnedObject*)FUN_00aa13e0(0x18);
+            SpawnedObject* o = (SpawnedObject*)NiMemObject_OperatorNew(0x18);
             if (o != 0)
             {
                 ((FUN_00a5d3a0_cls*)o)->FUN_00a5d3a0();
@@ -67,14 +67,14 @@ void FUN_00a42460_cls::FUN_00a42460(unsigned int auiArg1, unsigned int auiArg2, 
             }
             ((FUN_00a5f860_cls*)&m_18)->FUN_00a5f860(o);
         }
-        ((FUN_00a48fe0_cls*)m_18)->FUN_00a48fe0(auiArg1, auiArg2, auiArg3);
+        ((FUN_00a48fe0_cls*)m_18)->NiPosData_SetAnim(auiArg1, auiArg2, auiArg3);
         m_1c = 0;
     }
     else
     {
         if (m_18 != 0)
         {
-            ((FUN_00a48fe0_cls*)m_18)->FUN_00a48fe0(0, 0, 0);
+            ((FUN_00a48fe0_cls*)m_18)->NiPosData_SetAnim(0, 0, 0);
         }
     }
 }
@@ -82,7 +82,7 @@ void FUN_00a42460_cls::FUN_00a42460(unsigned int auiArg1, unsigned int auiArg2, 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 
-void* __cdecl FUN_00aa13e0(unsigned int uiSize);
+void* __cdecl NiMemObject_OperatorNew(unsigned int uiSize);
 
 struct LcRTTI
 {
@@ -146,7 +146,7 @@ struct LcKeyData
     {
         return m_usNumB;
     }
-    void FUN_00a4e0b0(void* pkKeys, unsigned int uiElementCount, int eType);
+    void NiTransformData_SetPosAnim(void* pkKeys, unsigned int uiElementCount, int eType);
     void InitFromParams(void* pkKeys, unsigned int uiElementCount, int eType);
 };
 
@@ -235,7 +235,7 @@ struct LcKeys
 {
     char pad[0x20];
     LcKeys(int i);
-    void FUN_00a42460(void* pkKeys, unsigned int uiElementCount, int eType);
+    void NiPoint3Interpolator_SetKeys(void* pkKeys, unsigned int uiElementCount, int eType);
 };
 
 struct LcKeys2
@@ -260,8 +260,8 @@ struct LcInterp : LcCtlr
 
 struct LcTarget
 {
-    LcCtlr* FUN_00a5c570(const LcRTTI* pkRTTI) const;
-    void FUN_00a5c480(void* pkCtlr);
+    LcCtlr* NiObjectNET_GetController(const LcRTTI* pkRTTI) const;
+    void NiObjectNET_RemoveController(void* pkCtlr);
 };
 
 struct LcOld
@@ -283,16 +283,16 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
 {
     LcTarget* pkTarget = pkOld->m_pkTarget;
     bool bControllerCreated = false;
-    LcCtlr* pkCtlr = pkTarget->FUN_00a5c570(&DAT_011f36ec);
+    LcCtlr* pkCtlr = pkTarget->NiObjectNET_GetController(&DAT_011f36ec);
     LcSourceInterp* pkSrc;
     if (!pkCtlr || !(pkSrc = pkCtlr->GetInterpolator(0)) || !pkSrc->IsKindOfType(&DAT_011f3e50))
     {
         bControllerCreated = true;
-        pkCtlr = new (FUN_00aa13e0(0x38), 0) LcCtlrNew;
+        pkCtlr = new (NiMemObject_OperatorNew(0x38), 0) LcCtlrNew;
         CopyControllerSettings(pkOld, pkCtlr);
     }
 
-    LcInterp* pkInterp = new (FUN_00aa13e0(0x44), 0) LcInterp(0, 0, 0);
+    LcInterp* pkInterp = new (NiMemObject_OperatorNew(0x44), 0) LcInterp(0, 0, 0);
     pkInterp->m_i10 = pkOld->m_i38;
     pkInterp->FUN_00eea6d0(DAT_011f49e0);
     if (pkOld->m_uiObjectFlags & 1)
@@ -309,18 +309,18 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
         {
             if (pkData->GetNumA())
             {
-                LcKeys* pkKeys = new (FUN_00aa13e0(0x20), 0) LcKeys(0);
+                LcKeys* pkKeys = new (NiMemObject_OperatorNew(0x20), 0) LcKeys(0);
                 unsigned int uiElementCount;
                 int eType;
                 unsigned char ucSize;
                 void* pvKeyBuffer = pkData->FUN_00a3f990(uiElementCount, eType, ucSize);
-                pkKeys->FUN_00a42460(pvKeyBuffer, uiElementCount, eType);
-                pkData->m_pUserData->FUN_00a4e0b0(0, 0, 0);
+                pkKeys->NiPoint3Interpolator_SetKeys(pvKeyBuffer, uiElementCount, eType);
+                pkData->m_pUserData->NiTransformData_SetPosAnim(0, 0, 0);
                 pkInterp->FUN_00a42310(pkKeys);
             }
             if (pkData->GetNumB())
             {
-                LcKeys2* pkKeys = new (FUN_00aa13e0(0x18), 0) LcKeys2(0);
+                LcKeys2* pkKeys = new (NiMemObject_OperatorNew(0x18), 0) LcKeys2(0);
                 unsigned int uiElementCount;
                 int eType;
                 unsigned char ucSize;
@@ -337,7 +337,7 @@ extern "C" void __cdecl CreateInterpolator(LcOld* pkOld)
     if (bControllerCreated)
         pkCtlr->SetTarget(pkTarget);
     if (pkTarget)
-        pkTarget->FUN_00a5c480(pkOld);
+        pkTarget->NiObjectNET_RemoveController(pkOld);
     if (pkData)
         pkData->DecRefCount();
 }

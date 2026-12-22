@@ -21,12 +21,13 @@ struct NiPSysBombModifier : NiPSysModifier
 {
     char _pad[20];
     NiObject* m_pkBombObject;
-    void FUN_00c2e610(CloningProcess&);
+    void NiPSysBombModifier_ProcessClone(CloningProcess&);
 };
 // @fnv 0x00c2e610
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysBombModifier::ProcessClone | NiPSysBombModifier.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: kCloning
-void NiPSysBombModifier::FUN_00c2e610(CloningProcess& kCloning)
+void NiPSysBombModifier::NiPSysBombModifier_ProcessClone(CloningProcess& kCloning)
 {
     bool bFound;
     NiObject* pkClone;
@@ -88,16 +89,16 @@ struct BombMod : NiPSysBombModifier
     {
         return (NiObjVt*)m_pkBombObject;
     }
-    bool FUN_00c31830(NiObject* pkObject);
-    bool FUN_00c2eaf0(NiObject* pkObject);
+    bool NiPSysModifier_IsEqual(NiObject* pkObject);
+    bool NiPSysBombModifier_IsEqual(NiObject* pkObject);
 };
 
 // @fnv 0x00c2eaf0
 // pdb: NiPSysBombModifier::IsEqual | NiPSysBombModifier.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkObject
-bool BombMod::FUN_00c2eaf0(NiObject* pkObject)
+bool BombMod::NiPSysBombModifier_IsEqual(NiObject* pkObject)
 {
-    if (!FUN_00c31830(pkObject))
+    if (!NiPSysModifier_IsEqual(pkObject))
         return false;
 
     BombMod* pkDest = (BombMod*)pkObject;
@@ -122,9 +123,9 @@ bool BombMod::FUN_00c2eaf0(NiObject* pkObject)
 namespace fnv_00c2ed00 {
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610* g_01202790;
-char* __cdecl FUN_00a7d330(GlobalObjectO2_00a7b610*);
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
-char* __cdecl FUN_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_2(GlobalObjectO2_00a7b610*);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
+char* __cdecl NiGetViewerString_10(const char*, float);
 
 struct StrArr
 {
@@ -157,14 +158,14 @@ struct BombNamed
 struct BombPoint3
 {
     float x, y, z;
-    char* FUN_00a59af0(const char*) const;
+    char* NiPoint3_GetViewerString(const char*) const;
 };
 
 struct BombModBase
 {
     virtual void vfunc00();
     char pad04[0x14];
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 
 struct BombMod : BombModBase
@@ -214,15 +215,15 @@ struct BombMod : BombModBase
 // pdb params: pkStrings
 void BombMod::AppendToStrings(StrArr* pkStrings)
 {
-    FUN_00c319e0(pkStrings);
+    NiPSysModifier_GetViewerStrings(pkStrings);
 
-    pkStrings->Add(FUN_00a7d330(g_01202790));
-    pkStrings->Add(FUN_00a7d5e0("Bomb Object", m_pkBombObject ? m_pkBombObject->m_kName : "None"));
-    pkStrings->Add(m_kBombDirection.FUN_00a59af0("Bomb Axis"));
-    pkStrings->Add(FUN_00a7d550("Decay", m_fDistanceDecay));
-    pkStrings->Add(FUN_00a7d550("DeltaV", m_fDeltaVelocity));
-    pkStrings->Add(FUN_00a7d5e0("Decay Type", GetDecayTypeName(m_eBombDecayType)));
-    pkStrings->Add(FUN_00a7d5e0("Symmetry Type", GetSymmTypeName(m_eSymmetryType)));
+    pkStrings->Add(NiGetViewerString_2(g_01202790));
+    pkStrings->Add(NiGetViewerString_12("Bomb Object", m_pkBombObject ? m_pkBombObject->m_kName : "None"));
+    pkStrings->Add(m_kBombDirection.NiPoint3_GetViewerString("Bomb Axis"));
+    pkStrings->Add(NiGetViewerString_10("Decay", m_fDistanceDecay));
+    pkStrings->Add(NiGetViewerString_10("DeltaV", m_fDeltaVelocity));
+    pkStrings->Add(NiGetViewerString_12("Decay Type", GetDecayTypeName(m_eBombDecayType)));
+    pkStrings->Add(NiGetViewerString_12("Symmetry Type", GetSymmTypeName(m_eSymmetryType)));
 }
 }  // namespace fnv_00c2ed00
 
@@ -415,7 +416,7 @@ struct BombLoader
     float delta;
     DecayType decayType;
     SymmetryType symmetryType;
-    void FUN_00c318b0(ParticleStream&);
+    void NiPSysModifier_LoadBinary(ParticleStream&);
     void NiPSysBombModifier_LoadBinary(ParticleStream& stream);
 };
 // Loads the base data, then reads axis, decay, delta, decayType and symmetryType from the stream's input.
@@ -423,7 +424,7 @@ struct BombLoader
 // pdb: NiPSysBombModifier::LoadBinary | NiPSysBombModifier.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun) + skyrim(caller_sim), high
 void BombLoader::NiPSysBombModifier_LoadBinary(ParticleStream& stream)
 {
-    FUN_00c318b0(stream);
+    NiPSysModifier_LoadBinary(stream);
     stream.NiStream_ReadLinkID();
     axis.LoadBinary(stream);
     stream.input->ReadFloat(decay);
@@ -683,7 +684,7 @@ void NiPSysEmitterC2E::NiPSysBombModifier_SaveBinary(NiStreamC2E& kStream)
     C2EC40SaveBinary(kStream, m_fD);
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_010c01ec;
 extern int DAT_011a946c;
 extern int DAT_011a9470;
@@ -711,7 +712,7 @@ struct C2E570_Modifier : C2E570_Base
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     C2E570_Modifier()
     {
@@ -726,16 +727,16 @@ struct C2E570_Modifier : C2E570_Base
         m_30 = 0;
         m_34 = 0;
     }
-    void FUN_00c31780(C2E570_Modifier* clone, int arg);
+    void NiPSysModifier_CopyMembers(C2E570_Modifier* clone, int arg);
     C2E570_Modifier* NiPSysBombModifier_CreateClone(int arg);
 };
-// Creates a new modifier, calls FUN_00c31780 on it, copies m_1C, m_20, m_24, m_28, m_2C, m_30, and m_34, then returns it.
+// Creates a new modifier, calls NiPSysModifier_CopyMembers on it, copies m_1C, m_20, m_24, m_28, m_2C, m_30, and m_34, then returns it.
 // @fnv 0x00c2e570
 // pdb: NiPSysBombModifier::CreateClone | NiPSysBombModifier.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc + skyrim(caller_sim), high
 C2E570_Modifier* C2E570_Modifier::NiPSysBombModifier_CreateClone(int arg)
 {
     C2E570_Modifier* clone = new C2E570_Modifier;
-    FUN_00c31780(clone, arg);
+    NiPSysModifier_CopyMembers(clone, arg);
     clone->m_1C = m_1C;
     clone->m_20 = m_20;
     clone->m_24 = m_24;
@@ -813,7 +814,7 @@ struct ThreeByThreeMatrix
     float m_00, m_01, m_02;
     float m_10, m_11, m_12;
     float m_20, m_21, m_22;
-    BombPoint FUN_004b4500(const NiPoint3& pt) const;
+    BombPoint NiMatrix3_OperatorMultiply_2(const NiPoint3& pt) const;
 };
 struct NiTransform
 {
@@ -946,7 +947,7 @@ void BombModShell::NiPSysBombModifier_Update(float fTime, NiPSysData* pkData)
         kTargetInv.Multiply(&kBombToTarget, &kBombWorld);
 
         kTargetCenter = kBombToTarget.m_kTranslation;
-        kBombAxis = kBombToTarget.m_kOrientation.FUN_004b4500(m_kBombDirection);
+        kBombAxis = kBombToTarget.m_kOrientation.NiMatrix3_OperatorMultiply_2(m_kBombDirection);
         kBombAxis.FUN_004a0c10();
     }
 

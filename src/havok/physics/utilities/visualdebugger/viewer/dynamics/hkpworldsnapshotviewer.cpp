@@ -8,12 +8,12 @@ extern void __cdecl FUN_00ddcc60();
 
 struct FUN_00d62fe0_cls
 {
-    void __thiscall FUN_00d62fe0();
+    void __thiscall hkpWorldSnapshotViewer_Destructor();
 };
 
 // @fnv 0x00d62fe0
-// Proposed name (inferred, medium confidence): hkpWorldSnapshotViewer::~hkpWorldSnapshotViewer
-void __thiscall FUN_00d62fe0_cls::FUN_00d62fe0()
+// name: inferred, medium confidence: hkpWorldSnapshotViewer::~hkpWorldSnapshotViewer
+void __thiscall FUN_00d62fe0_cls::hkpWorldSnapshotViewer_Destructor()
 {
     *(int*)this = (int)&DAT_010d1720;
     *(int*)((char*)this + 8) = (int)&DAT_010d1700;
@@ -42,14 +42,14 @@ typedef void(__cdecl* SnapshotFn)();
 
 struct ProfileRegistry
 {
-    int FUN_00dd9380(const char* apName, SnapshotFn apfnHandler);
+    int hkProcessFactory_registerProcess(const char* apName, SnapshotFn apfnHandler);
 };
 
 extern ProfileRegistry* DAT_01269cd0;
 extern int DAT_01268fc4;
 extern int DAT_01268fc0;
 
-void __cdecl FUN_00d62f20();
+void __cdecl hkpWorldSnapshotViewer_createNative();
 void __cdecl AllocateRecordWithData();
 
 // Registers the two world-snapshot commands with the profile registry, storing their returned handles in DAT_01268fc4 and DAT_01268fc0.
@@ -58,8 +58,8 @@ void __cdecl AllocateRecordWithData();
 // pdb: hkpWorldSnapshotViewer::registerViewer | hkpWorldSnapshotViewer.obj | fnv360_0822_debug, udata, high (was: RegisterSnapshotCommands)
 void __cdecl hkpWorldSnapshotViewer_registerViewer()
 {
-    DAT_01268fc4 = DAT_01269cd0->FUN_00dd9380("* Grab World Snapshot Native", FUN_00d62f20);
-    DAT_01268fc0 = DAT_01269cd0->FUN_00dd9380("* Grab World Snapshot PC", AllocateRecordWithData);
+    DAT_01268fc4 = DAT_01269cd0->hkProcessFactory_registerProcess("* Grab World Snapshot Native", hkpWorldSnapshotViewer_createNative);
+    DAT_01268fc0 = DAT_01269cd0->hkProcessFactory_registerProcess("* Grab World Snapshot PC", AllocateRecordWithData);
 }
 
 struct FUN_00c7be20_cls;
@@ -108,7 +108,7 @@ struct FUN_00c7be20_cls
 
 // Grows the output array to hold m_48's element count, sets its size, then copies the elements from m_48->m_08 into it.
 // @f3 0x008e2fd0
-void __cdecl FUN_00901e90(FUN_00c7be20_arr* self, unsigned int newCap, int elemSize);
+void __cdecl hkArrayUtil__reserve(FUN_00c7be20_arr* self, unsigned int newCap, int elemSize);
 
 // pdb: bhkRagdollController::GetRBForBones | bhkRagdollController.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arBoneRBA
@@ -126,7 +126,7 @@ void FUN_00c7be20_cls::CopySourceArray(FUN_00c7be20_arr* out)
             {
                 newCap = iCount;
             }
-            FUN_00901e90(out, (unsigned int)newCap, 4);
+            hkArrayUtil__reserve(out, (unsigned int)newCap, 4);
         }
         *(int*)&out->m_uiItemCount = iCount;
         int iRemaining = m_48->m_0c;
@@ -205,7 +205,7 @@ struct FUN_00d63250_cls
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void FUN_00d62fe0();
+    void hkpWorldSnapshotViewer_Destructor();
 
     FUN_00d63250_cls* Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
@@ -213,23 +213,23 @@ struct FUN_00d63250_cls
 
 }  // namespace fnv_00d63250
 
-// Adjustor thunk for virtual FUN_00d63230 (sub ecx,8; jmp to the Derived implementation).
+// Adjustor thunk for virtual InitHkClass_hkWorldObject_14 (sub ecx,8; jmp to the Derived implementation).
 struct PrimaryBase
 {
-    virtual void FUN_00d63230();
+    virtual void InitHkClass_hkWorldObject_14();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d63230();
+    virtual void InitHkClass_hkWorldObject_14();
 };
 
 struct ThunkOwner : PrimaryBase, SecondaryBase
 {
     ThunkOwner();
 // @fnv 0x00d63230
-    virtual void FUN_00d63230();
+    virtual void InitHkClass_hkWorldObject_14();
 };
 
 ThunkOwner::ThunkOwner()

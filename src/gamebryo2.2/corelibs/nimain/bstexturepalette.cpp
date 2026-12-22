@@ -82,7 +82,7 @@ extern int DAT_011f4484;
 // @f3 0x00829710
 // pdb: BSTexturePalette::RemoveTexture | BSTexturePalette.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTexture
-bool FUN_00a61f30(const void* apTexture)
+bool BSTexturePalette_RemoveTexture(const void* apTexture)
 {
     bool bres = false;
     if (DAT_011f4468)
@@ -391,7 +391,7 @@ bool __cdecl FUN_00a616e0(TexMapIter& it)
 // Iterates texture cache entries, removes entries whose object ref count is 2 up to a limit, then decrements the last object's ref count.
 // @f3 0x008294a0
 // pdb: BSTexturePalette::PurgeUnusedTextures | BSTexturePalette.obj | fnv360_0822_retail, call_seq, medium
-void __cdecl FUN_00a61cd0()
+void __cdecl BSTexturePalette_PurgeUnusedTextures()
 {
     if (DAT_011f4468)
     {

@@ -4,10 +4,11 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0063c810
-int __cdecl FUN_00c047de(const char*);
+// name: medium confidence, the symbol link and a separate reading agree
+int __cdecl crt_atol(const char*);
 extern const char DAT_00e04f58[];
 extern const float DAT_00e04f54;
-struct HeapCredits { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct HeapCredits { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern HeapCredits DAT_01090a78;
 void* __cdecl FUN_0089eb90(unsigned);
 struct StreamCredits { virtual void Destroy(); virtual bool IsOpen(); };
@@ -128,7 +129,7 @@ struct NiNode : NodeInterfaceCredits {
  NiNode(unsigned short n);
  static void* operator new(unsigned n) {return FUN_0089eb90(n);}
  void SetPosition(const VecCredits& v){position=v;}
- void FUN_004236f0(void*);
+ void NiAVObject_AttachProperty(void*);
  void FUN_008268a0();void FUN_00c24b70();void FUN_008264c0(const UpdateCredits&);
 };
 struct NiProperty {
@@ -145,7 +146,7 @@ struct NiAlphaProperty : NiProperty {
 struct NodeRefCredits {NiNode* p;void FUN_008e9650(NiNode*);};
 struct FontCredits {
  unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;float height;
- NiNode* FUN_00bf6260(float,float,float,BSStringT<char>*,unsigned*,unsigned,float*,unsigned,unsigned);
+ NiNode* Font_MakeString(float,float,float,BSStringT<char>*,unsigned*,unsigned,float*,unsigned,unsigned);
 };
 extern FontCredits** DAT_011796f8;
 struct OwnerCredits {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;NiNode* node;};
@@ -162,20 +163,20 @@ struct Credits {
  unsigned unk24;
  OwnerCredits* owner; NodeRefCredits root;unsigned cursor,size;char* text;int font;unsigned align;int x,y;float color[4];
  void FUN_0063c2c0(BSStringT<char>*);
- NiNode* FUN_0063c350(BSStringT<char>*,int,int,float);
- void FUN_0063c810();
+ NiNode* CreditsMenu_CreateImage(BSStringT<char>*,int,int,float);
+ void CreditsMenu_InitCreditsRoot();
 };
 template<> inline BSStringT<char>::BSStringT(){pString=0;sLen=0;sMaxLen=0;}
-template<> inline BSStringT<char>::~BSStringT(){if(pString)DAT_01090a78.FUN_0086ba60(pString);pString=0;sMaxLen=0;sLen=0;}
-inline void releaseCredits(char* p) { DAT_01090a78.FUN_0086ba60(p); }
+template<> inline BSStringT<char>::~BSStringT(){if(pString)DAT_01090a78.MemoryManager_Deallocate(pString);pString=0;sMaxLen=0;sLen=0;}
+inline void releaseCredits(char* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 // pdb: CreditsMenu::InitCreditsRoot | CreditsMenu.obj | fnv360_0822_retail, call_gap, low
-void Credits::FUN_0063c810() {
+void Credits::CreditsMenu_InitCreditsRoot() {
  FileCredits file(DAT_00e04f58,0,0x2800,0);
  StreamCredits& stream=file;
  if (!stream.IsOpen()) return;
  {
   size=file.FUN_00bcd4a0()+1;
-  text=(char*)DAT_01090a78.FUN_0086b930(size);
+  text=(char*)DAT_01090a78.MemoryManager_Allocate(size);
   text[size-1]=0;
   if(file.Read(text,size-1)!=size-1){releaseCredits(text);text=0;return;}
   {
@@ -186,7 +187,7 @@ void Credits::FUN_0063c810() {
    parent->Attach(child,true);
    NiAlphaProperty* property=new NiAlphaProperty;
    property->flags|=1;
-   root.p->FUN_004236f0(property);
+   root.p->NiAVObject_AttachProperty(property);
    FontCredits* currentFont=DAT_011796f8[font];
    BSStringT<char> line;
    while(cursor<size){
@@ -199,7 +200,7 @@ void Credits::FUN_0063c810() {
      {
       FUN_0063c2c0(&line);
       unsigned options=0x500;
-      NiNode* node=currentFont->FUN_00bf6260(0.0f,0.0f,0.0f,&line,&options,align,color,1,1);
+      NiNode* node=currentFont->Font_MakeString(0.0f,0.0f,0.0f,&line,&options,align,color,1,1);
       node->SetPosition(VecCredits((float)x,0.0f,(float)y));
       root.p->Attach(node,true);
       float lineHeight=currentFont->height; y-=(int)lineHeight;
@@ -209,21 +210,21 @@ void Credits::FUN_0063c810() {
       switch(text[cursor]) {
        case 'X': {
         const char* value=text+cursor+2;
-        if(*value=='+')x+=FUN_00c047de(text+cursor+3);else if(*value=='-')x-=FUN_00c047de(text+cursor+3);else x=FUN_00c047de(value);
+        if(*value=='+')x+=crt_atol(text+cursor+3);else if(*value=='-')x-=crt_atol(text+cursor+3);else x=crt_atol(value);
         break;
        }
        case 'Y': {
         const char* value=text+cursor+2;
-        if(*value=='+')y-=FUN_00c047de(text+cursor+3);else if(*value=='-')y+=FUN_00c047de(text+cursor+3);else y=FUN_00c047de(value);
+        if(*value=='+')y-=crt_atol(text+cursor+3);else if(*value=='-')y+=crt_atol(text+cursor+3);else y=crt_atol(value);
         break;
        }
        case 'I': {
-        int width=FUN_00c047de(text+cursor+2);
-        int height=FUN_00c047de(text+cursor+7);
-        float alpha=FUN_00c047de(text+cursor+12)/255.0;
+        int width=crt_atol(text+cursor+2);
+        int height=crt_atol(text+cursor+7);
+        float alpha=crt_atol(text+cursor+12)/255.0;
         cursor+=16;
         FUN_0063c2c0(&line);
-        NiNode* image=FUN_0063c350(&line,width,height,alpha);
+        NiNode* image=CreditsMenu_CreateImage(&line,width,height,alpha);
         root.p->Attach(image,true);
         y-=height;break;
        }
@@ -232,10 +233,10 @@ void Credits::FUN_0063c810() {
        }
        case 'F': font=text[cursor+2]-'1';currentFont=DAT_011796f8[font];break;
        case 'C':
-        color[0]=FUN_00c047de(text+cursor+2)/255.0;
-        color[1]=FUN_00c047de(text+cursor+6)/255.0;
-        color[2]=FUN_00c047de(text+cursor+10)/255.0;
-        color[3]=FUN_00c047de(text+cursor+14)/255.0;break;
+        color[0]=crt_atol(text+cursor+2)/255.0;
+        color[1]=crt_atol(text+cursor+6)/255.0;
+        color[2]=crt_atol(text+cursor+10)/255.0;
+        color[3]=crt_atol(text+cursor+14)/255.0;break;
       }
       while(text[cursor]!='>') { ++cursor;if(cursor>=size)goto nextCharacter; }
       ++cursor;
@@ -257,6 +258,7 @@ void Credits::FUN_0063c810() {
 }
 
 // @f3 0x006242f0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdarg.h>
 #include <string.h>
 extern int* DAT_0107a104;
@@ -449,7 +451,7 @@ struct DebugExtras {
 
     short FUN_0040ac80();
 
-    void* FUN_0040c2c0();
+    void* ExtraDataList_GetPersistentCell();
 
     unsigned int unk040;
 
@@ -493,15 +495,15 @@ public:
 
     DebugExtras extras;
 
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 
     TESForm* TESObjectREFR_GetOwner();
 
-    bool FUN_004e7210();
+    bool TESObjectREFR_IsFurniture();
 
-    bool FUN_004ec140(int index, DebugMarker* data);
+    bool TESObjectREFR_GetMarkerAtIndex(int index, DebugMarker* data);
 
-    bool FUN_004e6e30(int index, int checkOccupancy);
+    bool TESObjectREFR_GetMarkerUsed(int index, int checkOccupancy);
 
     DebugLock* TESObjectREFR_GetLock();
 
@@ -1270,13 +1272,13 @@ struct DebugDelta {
 };
 struct DebugFurniture {
     bool TESFurniture_GetMarkerEnabled(int index);
-    void FUN_004ae080(DebugDelta* delta, unsigned int marker, float playerContext);
+    void TESFurniture_GetMarkerTargetOffset(DebugDelta* delta, unsigned int marker, float playerContext);
     float TESFurniture_GetMarkerHeadingOffset(unsigned int marker);
 };
 struct DebugPlayer {
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
-bool __cdecl FUN_004add90(unsigned int marker);
+bool __cdecl TESFurniture_IsSitMarker(unsigned int marker);
 
 struct DebugText {
     char* text;
@@ -1285,7 +1287,7 @@ struct DebugText {
     __forceinline ~DebugText()
     {
         if (text)
-            DAT_01090a78.FUN_0086ba60(text);
+            DAT_01090a78.MemoryManager_Deallocate(text);
     }
     bool Set(const char* value, unsigned int minimum);
     int FormatV(const char* format, va_list args);
@@ -1322,7 +1324,7 @@ struct DebugLock {
     unsigned int unk00;
     DebugKey* key;
     unsigned char flags;
-    int FUN_0041ece0(TESObjectREFR* reference);
+    int REFR_LOCK_GetLockLevel(TESObjectREFR* reference);
 };
 struct LockLabel {
     unsigned int unk00;
@@ -1340,8 +1342,8 @@ struct DebugCell {
     __forceinline const char* GetName() const { return fullName.GetName(); }
 };
 struct DebugTeleport {
-    DebugCell* FUN_00423840();
-    TESObjectREFR* FUN_004237e0();
+    DebugCell* DoorTeleportData_GetTeleportCell();
+    TESObjectREFR* DoorTeleportData_GetLinkedDoor();
 };
 struct DebugFont {
     unsigned int unk000;
@@ -1384,19 +1386,19 @@ bool DebugText::Set(const char* value, unsigned int minimum)
                 text[0] = 0;
         } else {
             if (text)
-                DAT_01090a78.FUN_0086ba60(text);
+                DAT_01090a78.MemoryManager_Deallocate(text);
             text = 0;
             capacity = 0;
         }
     } else {
         char* previous = text;
-        text = static_cast<char*>(DAT_01090a78.FUN_0086b930(required + 1));
+        text = static_cast<char*>(DAT_01090a78.MemoryManager_Allocate(required + 1));
         if (value)
             memmove(text, value, count + 1);
         else
             text[0] = 0;
         if (previous)
-            DAT_01090a78.FUN_0086ba60(previous);
+            DAT_01090a78.MemoryManager_Deallocate(previous);
         capacity = (required <= 0xffff ? static_cast<unsigned short>(required) : static_cast<unsigned short>(0xffff));
     }
     length = (count <= 0xffff ? static_cast<unsigned short>(count) : static_cast<unsigned short>(0xffff));
@@ -1422,9 +1424,9 @@ int __cdecl FUN_00403a00(DebugText* target, const char* format, ...)
 int __cdecl FUN_00c007fc(char* target, unsigned int size, const char* value);
 int __cdecl FUN_00c00fcc(char* target, unsigned int size, const char* value);
 struct DebugOverlay {
-    int FUN_00bfb050(const char* text, float x, float y, int style, int channel = -1, float duration = -1.0f, int a = 0, const void* b = 0);
+    int DebugText_Print(const char* text, float x, float y, int style, int channel = -1, float duration = -1.0f, int a = 0, const void* b = 0);
 };
-DebugOverlay* __cdecl FUN_00bfb7c0(bool create);
+DebugOverlay* __cdecl DebugText_Instance(bool create);
 
 struct DebugReferenceNode {
     TESObjectREFR* reference;
@@ -1493,10 +1495,10 @@ struct DebugInterfaceManager {
     unsigned int unk0e8;
     unsigned int unk0ec;
     TESObjectREFR* selectedReference;
-    void FUN_006242f0();
+    void InterfaceManager_DisplayCurrentPickRef();
 };
 // pdb: InterfaceManager::DisplayCurrentPickRef | InterfaceManager.obj | fnv360_0721_beta, ustr, low, conflict (skyrim: Console::DisplayRef)
-void DebugInterfaceManager::FUN_006242f0()
+void DebugInterfaceManager::InterfaceManager_DisplayCurrentPickRef()
 {
     int headingRow;
     int index;
@@ -1521,14 +1523,14 @@ void DebugInterfaceManager::FUN_006242f0()
         unsigned int actions;
         DebugText message;
         selectedReference = picked;
-        FUN_00403a00(&message, "\"%s\" (%08x)", selectedReference->FUN_004e9a10(), selectedReference->GetFormID());
-        FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)headingRow, 2, -1, -1.0f, 0, 0);
+        FUN_00403a00(&message, "\"%s\" (%08x)", selectedReference->TESObjectREFR_GetFullName(), selectedReference->GetFormID());
+        DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)headingRow, 2, -1, -1.0f, 0, 0);
 
         if (showDetails) {
             if (selectedReference->extras.FUN_0040ace0()) {
                 FUN_00403a00(&message, "Script name '%s' (%08x)", selectedReference->extras.FUN_0040ace0()->GetEditorName(),
                              selectedReference->extras.FUN_0040ace0()->GetFormID());
-                FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                 row += lineHeight;
             }
 
@@ -1538,7 +1540,7 @@ void DebugInterfaceManager::FUN_006242f0()
                     if (abo->GetProcess()->GetFurniture() != 0) {
                         FUN_00403a00(&message, "current Furniture '%s' (%08x)", abo->GetProcess()->GetFurniture()->GetEditorName(),
                                      abo->GetProcess()->GetFurniture()->GetFormID());
-                        FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                        DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                         row += lineHeight;
                     }
                 }
@@ -1547,13 +1549,13 @@ void DebugInterfaceManager::FUN_006242f0()
             if (selectedReference->TESObjectREFR_GetOwner()) {
                 FUN_00403a00(&message, "Owner name '%s' (%08x)", selectedReference->TESObjectREFR_GetOwner()->GetEditorName(),
                              selectedReference->TESObjectREFR_GetOwner()->GetFormID());
-                FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                 row += lineHeight;
             }
 
             if (selectedReference->extras.FUN_0040ac80() != 1) {
                 FUN_00403a00(&message, "Count %d", (int)selectedReference->extras.FUN_0040ac80());
-                FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                 row += lineHeight;
             }
 
@@ -1568,37 +1570,37 @@ void DebugInterfaceManager::FUN_006242f0()
                                      aco->GetProcess()->GetFurniture()->GetFormID(),
                                      aco->GetProcess()->GetFurnitureIndex());
                     }
-                    FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                    DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                     row += lineHeight;
                 }
             }
 
-            if (selectedReference->FUN_004e7210()) {
+            if (selectedReference->TESObjectREFR_IsFurniture()) {
                 FUN_00403a00(&message, "Orentation %d deg", (int)(selectedReference->rotationZ * DAT_00dcd110));
-                FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                 row += lineHeight;
                 DebugMarker marker;
                 int markerNumber;
                 marker.Reset(0xff);
                 markerNumber = 0;
-                while (selectedReference->FUN_004ec140(markerNumber, &marker)) {
+                while (selectedReference->TESObjectREFR_GetMarkerAtIndex(markerNumber, &marker)) {
                     DebugFurniture* furniture = selectedReference->GetBaseObject();
                     int markerId = (int)marker.GetIndex();
                     if (furniture->TESFurniture_GetMarkerEnabled(markerNumber)) {
                         DebugDelta delta;
-                        furniture->FUN_004ae080(&delta, marker.GetIndex(), reinterpret_cast<DebugPlayer*>(DAT_0107a104)->FUN_004e6d80());
-                        const char* used = selectedReference->FUN_004e6e30(markerNumber, 1) ? "USED" : "UNUSED";
-                        bool sit = FUN_004add90(markerId);
+                        furniture->TESFurniture_GetMarkerTargetOffset(&delta, marker.GetIndex(), reinterpret_cast<DebugPlayer*>(DAT_0107a104)->TESObjectREFR_GetScale());
+                        const char* used = selectedReference->TESObjectREFR_GetMarkerUsed(markerNumber, 1) ? "USED" : "UNUSED";
+                        bool sit = TESFurniture_IsSitMarker(markerId);
                         FUN_00403a00(&message, "%s Marker %d Delta %0.2f,%0.2f,%0.2f (%d deg) %s",
                                      sit ? "Sit" : "Sleep", markerId,
                                      (double)delta.x, (double)delta.y, (double)delta.z,
                                      (int)(furniture->TESFurniture_GetMarkerHeadingOffset(markerId) * DAT_00dcd110),
                                      used);
                     } else {
-                        bool sit = FUN_004add90(markerId);
+                        bool sit = TESFurniture_IsSitMarker(markerId);
                         FUN_00403a00(&message, "Disabled %s Marker %d", sit ? "Sit" : "Sleep", markerId);
                     }
-                    FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                    DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                     row += lineHeight;
                     markerNumber++;
                 }
@@ -1607,34 +1609,34 @@ void DebugInterfaceManager::FUN_006242f0()
             if (selectedReference->TESObjectREFR_GetLock()) {
                 DebugLock* lock = selectedReference->TESObjectREFR_GetLock();
                 FUN_00403a00(&message, "Lock '%s' %s.",
-                             reinterpret_cast<LockLabel**>(&DAT_00f47c7c)[lock->FUN_0041ece0(selectedReference)]->GetName(),
+                             reinterpret_cast<LockLabel**>(&DAT_00f47c7c)[lock->REFR_LOCK_GetLockLevel(selectedReference)]->GetName(),
                              (lock->flags & 1) ? "Locked" : "Unlocked");
-                FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                 row += lineHeight;
                 if (lock->key) {
                     FUN_00403a00(&message, "Key '%s'.", lock->key->GetName());
-                    FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                    DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                     row += lineHeight;
                 }
             }
 
             if (selectedReference->TESObjectREFR_GetTeleport()) {
                 DebugTeleport* teleport = selectedReference->TESObjectREFR_GetTeleport();
-                DebugCell* cell = teleport->FUN_00423840();
-                TESObjectREFR* door = teleport->FUN_004237e0();
+                DebugCell* cell = teleport->DoorTeleportData_GetTeleportCell();
+                TESObjectREFR* door = teleport->DoorTeleportData_GetLinkedDoor();
                 const char* cellName;
                 const char* doorName;
                 cellName = "Unknown";
                 doorName = "Unknown";
                 if (cell && cell->GetName()) {
                     cellName = cell->GetName();
-                } else if (door && door->GetExtraList()->FUN_0040c2c0()) {
+                } else if (door && door->GetExtraList()->ExtraDataList_GetPersistentCell()) {
                     cellName = "Persistent";
                 }
-                if (door && door->FUN_004e9a10())
-                    doorName = door->FUN_004e9a10();
+                if (door && door->TESObjectREFR_GetFullName())
+                    doorName = door->TESObjectREFR_GetFullName();
                 FUN_00403a00(&message, "Teleport Cell '%s' Door '%s'.", cellName, doorName);
-                FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                 row += lineHeight;
             }
 
@@ -1647,7 +1649,7 @@ void DebugInterfaceManager::FUN_006242f0()
                 if (actions & 4) FUN_00c00fcc(actionText, sizeof(actionText), ", OPEN");
                 if (actions & 8) FUN_00c00fcc(actionText, sizeof(actionText), ", OPEN_BY_DEFAULT");
                 FUN_00403a00(&message, actionText);
-                FUN_00bfb7c0(true)->FUN_00bfb050(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+                DebugText_Instance(true)->DebugText_Print(message.GetText(), DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
                 row += lineHeight;
             }
         }
@@ -1655,12 +1657,12 @@ void DebugInterfaceManager::FUN_006242f0()
         int elseLineH;
         selectedReference = 0;
         elseLineH = DAT_0107a258;
-        FUN_00bfb7c0(true)->FUN_00bfb050("", DAT_00dd90a8, (float)elseLineH, 2, -1, -1.0f, 0, 0);
+        DebugText_Instance(true)->DebugText_Print("", DAT_00dd90a8, (float)elseLineH, 2, -1, -1.0f, 0, 0);
     }
 
     endRow = row;
     while (row < DAT_01075cdc) {
-        FUN_00bfb7c0(true)->FUN_00bfb050("", DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
+        DebugText_Instance(true)->DebugText_Print("", DAT_00dd90a8, (float)row, 2, -1, -1.0f, 0, 0);
         row += lineHeight;
     }
     DAT_01075cdc = endRow;

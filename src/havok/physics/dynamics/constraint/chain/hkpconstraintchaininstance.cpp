@@ -130,7 +130,7 @@ struct hkpPhantomOverlapLayout
     hkArrayDD04<hkReferencedObjectDD04*> m_kTrackedObjects;
 };
 
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 
 // pdb: hkpConstraintChainInstance::addEntity | hkpConstraintChainInstance.obj | fnv360_0822_retail, call_gap, high
 // pdb params: entity
@@ -146,7 +146,7 @@ void hkpPhantomOverlapDD04::hkpConstraintChainInstance_addEntity(hkReferencedObj
     }
     hkArrayDD04<hkReferencedObjectDD04*>* arr = &self->m_kTrackedObjects;
     if (arr->m_iElementCount == arr->getCapacity())
-        FUN_00901f10(arr, 4);
+        hkArrayUtil__reserveMore(arr, 4);
     arr->m_data[arr->m_iElementCount] = pkObject;
     arr->m_iElementCount++;
     ((FUN_00c903a0_class*)pkObject)->hkSweptTransformUtil_setTimeInformation();
@@ -225,7 +225,7 @@ extern unsigned long DAT_010f3170;
 
 struct ThreadHeapDD05
 {
-    void FUN_008f6d90(void* p, unsigned int bytes, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int bytes, int tag);
 };
 
 class FUN_009316f0_cls
@@ -258,7 +258,7 @@ FUN_00dd05c0::~FUN_00dd05c0() throw()
     {
         unsigned int capacity = unk04[12] & 0x3fffffff;
         ThreadHeapDD05* heap = (ThreadHeapDD05*)TlsGetValue(DAT_010f3170);
-        heap->FUN_008f6d90((void*)unk04[10], capacity * 4, 0x17);
+        heap->hkThreadMemory_deallocateChunk((void*)unk04[10], capacity * 4, 0x17);
     }
 }
 

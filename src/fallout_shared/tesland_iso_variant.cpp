@@ -60,13 +60,13 @@ struct LandscapeSpecularView
     void* textureBc;
     void* textureC0;
     unsigned char* specularExponents;
-    void FUN_00b66640(unsigned char a, unsigned char b, unsigned char c, unsigned char d, unsigned char e,
+    void BSShaderPPLightingProperty_SetLandscapeSpecularExponents(unsigned char a, unsigned char b, unsigned char c, unsigned char d, unsigned char e,
                       unsigned char f, unsigned char g, unsigned char h, unsigned char i, unsigned char j);
 };
 // @fnv 0x00b66640
 // pdb: BSShaderPPLightingProperty::SetLandscapeSpecularExponents | BSShaderPPLightingProperty.obj | fnv360_0822_debug, call_gap_sim, medium
 // pdb params: aucDefSpec, aucSpec0, aucSpec1, aucSpec2, aucSpec3, aucSpec4, aucSpec5, aucSpec6, aucSpec7, aucSpec8
-void LandscapeSpecularView::FUN_00b66640(unsigned char a, unsigned char b, unsigned char c, unsigned char d,
+void LandscapeSpecularView::BSShaderPPLightingProperty_SetLandscapeSpecularExponents(unsigned char a, unsigned char b, unsigned char c, unsigned char d,
                                          unsigned char e, unsigned char f, unsigned char g, unsigned char h,
                                          unsigned char i, unsigned char j)
 {
@@ -87,7 +87,7 @@ void LandscapeSpecularView::FUN_00b66640(unsigned char a, unsigned char b, unsig
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
-void __cdecl FUN_00aa1460(void* p, unsigned int s);
+void __cdecl NiMemObject_OperatorDelete(void* p, unsigned int s);
 
 struct UploadBatchHeader
 {
@@ -848,10 +848,11 @@ class Mgr_e74120
     void PrepareGeometryPacket(void* p1, void* p2, void* p3, void* p4, int p5);
     void ApplyPacketUpdate(UploadBatchHeader* p1, void* p2, void* p3);
 
-    void FUN_00e74120();
+    void NiXenonRenderer_PerformPrecache();
 };
 
 // @f3 0x008790c0
+// name: medium confidence, the symbol link and a separate reading agree
 class MapIteration1973
 {
   public:
@@ -874,7 +875,7 @@ class MapIteration1973
         return 0;
     }
 
-    void FUN_0089a5d0(void*& pos, void*& key, UploadBatchItem*& val) const
+    void NiTMapBase_GetNext_7(void*& pos, void*& key, UploadBatchItem*& val) const
     {
         Mgr_e74120_MapItem* pkItem = (Mgr_e74120_MapItem*)pos;
         key = pkItem->m_key;
@@ -898,7 +899,7 @@ class MapIteration1973
     }
 };
 // pdb: NiXenonRenderer::PerformPrecache | NiXenonRenderer.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: NiDX9Renderer::PerformPrecache)
-void Mgr_e74120::FUN_00e74120()
+void Mgr_e74120::NiXenonRenderer_PerformPrecache()
 {
     EnterCriticalSection(&cs80);
     EnterCriticalSection(&cs100);
@@ -909,7 +910,7 @@ void Mgr_e74120::FUN_00e74120()
     {
         void* key;
         UploadBatchItem* val;
-        reinterpret_cast<MapIteration1973*>(&map)->FUN_0089a5d0(pos, key, val);
+        reinterpret_cast<MapIteration1973*>(&map)->NiTMapBase_GetNext_7(pos, key, val);
         if (!val)
             continue;
         if (key)
@@ -1028,7 +1029,7 @@ void Mgr_e74120::FUN_00e74120()
             h2->ClearOwnership();
             ApplyPacketUpdate(h, delList->unk04, delList->unk08);
         }
-        FUN_00aa1460(delList, sizeof(UploadBatchItem));
+        NiMemObject_OperatorDelete(delList, sizeof(UploadBatchItem));
         delList = nx;
     }
 
@@ -1160,6 +1161,7 @@ struct CacheMap
 };
 CacheMap* GetArrayHolder();
 // @f3 0x00adf4c0
+// name: medium confidence, the symbol link and a separate reading agree
 extern __declspec(thread) int g_tlsMemContext;
 struct TlsGuard
 {
@@ -1179,7 +1181,7 @@ struct MyMap
     MyEntry** table;
     unsigned int count;
 };
-MyMap* __cdecl FUN_00adf1f0();
+MyMap* __cdecl TallGrassShaderProperty_GetGrassMap();
 struct NativeLookup431
 {
     bool FUN_00bea7b0(const char*,void*&);
@@ -1188,7 +1190,7 @@ struct NativeLookup431
 struct MyItem
 {
     int FUN_00b59540(const char* s);
-    void FUN_00b59e70();
+    void TallGrassGroup_Destructor();
 };
 struct MyNode
 {
@@ -1215,26 +1217,26 @@ struct MyEntry
 };
 struct MyPool
 {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern MyPool DAT_01090a78;
 extern int DAT_0116f440;
 
 // pdb: TallGrassShaderProperty::RemoveFromTerrainChunk | TallGrassShaderProperty.obj | fnv360_0822_retail, call_gap, low
 // pdb params: alTerrainChunkSeed
-void FUN_00b61370(const char* key)
+void TallGrassShaderProperty_RemoveFromTerrainChunk(const char* key)
 {
     TlsGuard guard;
-    void* first = reinterpret_cast<MapIteration1973*>(FUN_00adf1f0())->GetFirstPos();
+    void* first = reinterpret_cast<MapIteration1973*>(TallGrassShaderProperty_GetGrassMap())->GetFirstPos();
     void* pos = first;
     UploadBatchItem* val = 0;
 
-    if (FUN_00adf1f0()->count > 0 && first)
+    if (TallGrassShaderProperty_GetGrassMap()->count > 0 && first)
     {
         do
         {
             void* mapkey;
-            reinterpret_cast<MapIteration1973*>(FUN_00adf1f0())->FUN_0089a5d0(pos, mapkey, val);
+            reinterpret_cast<MapIteration1973*>(TallGrassShaderProperty_GetGrassMap())->NiTMapBase_GetNext_7(pos, mapkey, val);
             MyEntry* current = reinterpret_cast<MyEntry*>(val);
             if (current)
             {
@@ -1269,8 +1271,8 @@ void FUN_00b61370(const char* key)
                                 entries->FUN_00ade560(bucket);
                                 entries->count--;
                             }
-                            item->FUN_00b59e70();
-                            DAT_01090a78.FUN_0086ba60(item);
+                            item->TallGrassGroup_Destructor();
+                            DAT_01090a78.MemoryManager_Deallocate(item);
                             DAT_0116f440--;
                         }
                     }

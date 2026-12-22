@@ -151,12 +151,12 @@ namespace f3m_0046c8c0 {
 
 void* __cdecl FUN_0089eb90(unsigned int bytes);
 void __cdecl FUN_0089ec10(void* memory);
-char* __cdecl FUN_008242a0(const char* text);
+char* __cdecl NiGlobalStringTable_AddString(const char* text);
 
 class FixedStringAL46 {
 public:
     char* m_handle;
-    FixedStringAL46(const char* text) { m_handle = FUN_008242a0(text); }
+    FixedStringAL46(const char* text) { m_handle = NiGlobalStringTable_AddString(text); }
     ~FixedStringAL46()
     {
         if (m_handle != g_nullStringHandleAL)
@@ -176,7 +176,7 @@ public:
         if (InterlockedDecrement(&m_refCount) == 0)
             DeleteThis();
     }
-    void FUN_008245d0(const FixedStringAL46& name);
+    void NiObjectNET_SetName(const FixedStringAL46& name);
     void FUN_008268a0();
     static void* operator new(size_t bytes) { return FUN_0089eb90(bytes); }
     static void operator delete(void* memory) { FUN_0089ec10(memory); }
@@ -251,14 +251,14 @@ public:
     int unk24;
     int unk28;
     NiPointer<PlaneObjAL46> m_plane;
-    void FUN_0046c8c0();
+    void BGSPrimitivePlane_Build();
 };
 
 // pdb: BGSPrimitivePlane::Build | BGSPrimitive.obj | fnv360_0822_retail, vtable, medium
-void PlaneOwnerAL46::FUN_0046c8c0()
+void PlaneOwnerAL46::BGSPrimitivePlane_Build()
 {
     m_plane = new PlaneObjAL46;
-    m_plane->FUN_008245d0("Plane");
+    m_plane->NiObjectNET_SetName("Plane");
     m_plane->FUN_008268a0();
 }
 }   // namespace f3m_0046c8c0
@@ -402,6 +402,7 @@ Obj46c770::Obj46c770() : unk14(0.0f)
 }   // namespace f3m_0046c770
 
 // @f3 0x00470960
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 extern const char* DAT_00f4c434[5];
 extern const char DAT_00dbfbfc[];
@@ -441,7 +442,7 @@ int FUN_00887da0(const char* fmt, void* a, void* b);
 
 // pdb: BipedAnim::GetSkinBipedObject | BipedAnim.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: BSDismemberSkinInstance::EnableAllParts)
 // pdb params: apObj, apLightingProperty
-int FUN_00470960(Obj470960* p1, Rec470960* p2)
+int BipedAnim_GetSkinBipedObject(Obj470960* p1, Rec470960* p2)
 {
     Rec470960* r = p2;
     if (r == 0) {
@@ -487,7 +488,7 @@ namespace f3m_00475020 {
 
 class Heap47 {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 
 class Obj47 {
@@ -495,26 +496,26 @@ public:
     void FUN_00474f10(void*, void*);
 };
 
-extern "C" Obj47* __cdecl FUN_00474ba0(int flag);
+extern "C" Obj47* __cdecl BSClonePools_GetInstance(int flag);
 
 class Ref47 {
 public:
     void* m_00;
     void* m_04;
     long m_08;
-    void FUN_00475020();
+    void BSCloneReserver_DecRefCount();
 };
 
 // pdb: BSCloneReserver::DecRefCount | BSClonePool.obj | fnv360_0822_retail, call_seq, medium
-void Ref47::FUN_00475020() {
+void Ref47::BSCloneReserver_DecRefCount() {
     if (InterlockedDecrement(&m_08) != 0)
         return;
     if (!this)
         return;
     if (m_00 != 0 && m_04 != 0) {
-        FUN_00474ba0(1)->FUN_00474f10(m_00, m_04);
+        BSClonePools_GetInstance(1)->FUN_00474f10(m_00, m_04);
     }
-    ((Heap47*)&DAT_01090a78)->FUN_0086ba60(this);
+    ((Heap47*)&DAT_01090a78)->MemoryManager_Deallocate(this);
 }
 }   // namespace f3m_00475020
 
@@ -583,8 +584,8 @@ public:
     int unkC8;
     int unkCC;
     float unkD0;
-    int FUN_00460af0(int a, int b);
-    void FUN_0045f220(float f, int a, int b);
+    int Animation_StartGroup_2(int a, int b);
+    void Animation_UpdateBipOnly(float f, int a, int b);
     int Animation_PlayGroup(int p1, int p2, int p3, int p4);
 };
 
@@ -624,8 +625,8 @@ int Owner_00461690::Animation_PlayGroup(int p1, int p2, int p3, int p4)
             case 1:
                 (&unk9C)[slot] = 0xff;
                 (&unk7C)[slot] = p3;
-                result = FUN_00460af0(key, p4);
-                FUN_0045f220(unkD0, 0, 1);
+                result = Animation_StartGroup_2(key, p4);
+                Animation_UpdateBipOnly(unkD0, 0, 1);
                 break;
             }
             break;
@@ -636,8 +637,8 @@ int Owner_00461690::Animation_PlayGroup(int p1, int p2, int p3, int p4)
         case 7:
         case 8:
         case 9:
-            result = FUN_00460af0(key, p4);
-            FUN_0045f220(unkD0, 0, 1);
+            result = Animation_StartGroup_2(key, p4);
+            Animation_UpdateBipOnly(unkD0, 0, 1);
             break;
         }
     }
@@ -649,12 +650,12 @@ int Owner_00461690::Animation_PlayGroup(int p1, int p2, int p3, int p4)
 namespace f3m_004792a0 {
 
 extern const char* DAT_00e207a8;
-struct AtomPool4792 { void FUN_0086ba60(void*); };
+struct AtomPool4792 { void MemoryManager_Deallocate(void*); };
 extern AtomPool4792 DAT_01090a78;
 struct Atom4792 {
  const char* text;
  ~Atom4792() { if(text!=DAT_00e207a8) InterlockedDecrement((volatile LONG*)text-2); }
- static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 extern Atom4792* DAT_0106e7c4;
 extern Atom4792* DAT_0106e7c8;
@@ -813,7 +814,7 @@ struct UpdateData {
     UpdateData(float t, bool c) : time(t), controllers(c), selective(false),
         rigid(false), transforms(false), updateBounds(false) {}
 };
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Vats { Reference* FUN_007cf350(); };
 extern Vats DAT_0108d098;
@@ -831,7 +832,7 @@ struct SequenceKind {
     int kind;
 };
 extern SequenceKind DAT_00f5ac8c[];
-extern bool __cdecl FUN_0054b820(unsigned short);
+extern bool __cdecl TESAnimGroup_IsAimAction(unsigned short);
 extern bool __cdecl FUN_0054bf00(unsigned short);
 extern int __cdecl TESAnimGroup_GetType(unsigned short);
 extern void __cdecl FUN_00887da0(const char*, ...);
@@ -1600,29 +1601,29 @@ struct Reference {
     unsigned int unk5c;
     Process* process;
     Process* GetProcess() const { return process; }
-    bool FUN_006f6c70();
-    void FUN_006ff040(int, Sequence*);
-    int FUN_006f7370();
+    bool Actor_IsWeaponDrawn();
+    void Actor_SetAnimAction(int, Sequence*);
+    int Actor_GetAnimAction();
     void Actor_SetHavokWeapon();
     unsigned int FUN_006f58b0();
     unsigned short Actor_GetAnimGroup(int,int,int,int);
-    float FUN_004e6d80();
-    AnimData* FUN_0076cce0(bool);
+    float TESObjectREFR_GetScale();
+    AnimData* PlayerCharacter_GetAnimation_2(bool);
 };
 struct Group {
     unsigned int unk00, unk04;
     unsigned char sectionPriority[8];
     unsigned short code;
-    double FUN_0054bb40(int);
-    bool FUN_0054bdd0();
-    int FUN_0054bef0();
+    double TESAnimGroup_GetTime(int);
+    bool TESAnimGroup_IsJumpingLoopAnim();
+    int TESAnimGroup_GetType_2();
     Vec3 FUN_0054bd40();
-    void FUN_0054bfa0(Reference*,float,float,Sequence*);
-    double GetActionTime(int i) { return FUN_0054bb40(i); }
-    bool IsReloadStart() { return FUN_0054b820(code); }
+    void TESAnimGroup_PlaySounds(Reference*,float,float,Sequence*);
+    double GetActionTime(int i) { return TESAnimGroup_GetTime(i); }
+    bool IsReloadStart() { return TESAnimGroup_IsAimAction(code); }
     bool IsReloadLoop() { return FUN_0054bf00(code); }
-    bool HasMoveData() { return FUN_0054bdd0(); }
-    int GetGroupType() { return FUN_0054bef0(); }
+    bool HasMoveData() { return TESAnimGroup_IsJumpingLoopAnim(); }
+    int GetGroupType() { return TESAnimGroup_GetType_2(); }
     Vec3 GetMoveVector() { return FUN_0054bd40(); }
     unsigned char GetSectionPriority(int i) { return sectionPriority[i]; }
 };
@@ -1662,10 +1663,10 @@ struct Sequence {
     unsigned int unk6c;
     unsigned int unk70;
     Group* group;
-    void FUN_00424390();
+    void KFModel_DecManualRefCount();
     void FUN_008ac830(float,int);
-    float FUN_0049cac0(float);
-    unsigned char FUN_0049caf0(const char*,int);
+    float BSAnimGroupSequence_GetScaledTime(float);
+    unsigned char BSAnimGroupSequence_GetPriority(const char*,int);
     int GetState() const { return state; }
     Group* GetAnimGroup() const { return group; }
     void* GetOwner() const { return owner; }
@@ -1674,18 +1675,18 @@ struct Sequence {
     float GetEndKeyTime() const { return endKey; }
     float GetBeginKeyTime() const { return timeOffset; }
     void SetTime(float t) { FUN_008ac830(t, 0); }
-    float GetEaseTime(float t) { return FUN_0049cac0(t); }
+    float GetEaseTime(float t) { return BSAnimGroupSequence_GetScaledTime(t); }
     Interpolator* GetInterpolator(int i) const { return interpolators[i].first; }
-    unsigned char GetPriority(const char* n, int i) { return FUN_0049caf0(n, i); }
+    unsigned char GetPriority(const char* n, int i) { return BSAnimGroupSequence_GetPriority(n, i); }
 };
 template <class T> struct List {
     T item; List* next;
     void FUN_006c8220();
-    void FUN_00421610(T*);
+    void BSSimpleList_Remove(T*);
     bool IsEmpty() const { return !next && !item; }
     T& GetItem() { return item; }
     List* GetNext() const { return next; }
-    void Remove(const T& t) { FUN_00421610(const_cast<T*>(&t)); }
+    void Remove(const T& t) { BSSimpleList_Remove(const_cast<T*>(&t)); }
     void RemoveHead() {
         List* node = next;
         if (node) {
@@ -1693,13 +1694,13 @@ template <class T> struct List {
             item = node->item;
             node->next = 0;
             node->FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(node);
+            DAT_01090a78.MemoryManager_Deallocate(node);
         } else {
             item = 0;
         }
     }
 };
-template <class T> void List<T>::FUN_00421610(T* key)
+template <class T> void List<T>::BSSimpleList_Remove(T* key)
 {
     if (!*key)
         return;
@@ -1719,7 +1720,7 @@ template <class T> void List<T>::FUN_00421610(T* key)
         prev->next = cur->next;
         cur->next = 0;
         cur->FUN_006c8220();
-        DAT_01090a78.FUN_0086ba60(cur);
+        DAT_01090a78.MemoryManager_Deallocate(cur);
     }
 }
 struct TimedEntry { void* target; float remaining; };
@@ -1853,9 +1854,9 @@ struct SequenceMap {
     virtual bool IsKeysEqual(unsigned short a, unsigned short b);
     unsigned int hashSize;
     MapItem** table;
-    bool FUN_0045c6e0(unsigned short key, SequenceBase*& value);
+    bool NiTMapBase_GetAt(unsigned short key, SequenceBase*& value);
 };
-bool SequenceMap::FUN_0045c6e0(unsigned short key, SequenceBase*& value)
+bool SequenceMap::NiTMapBase_GetAt(unsigned short key, SequenceBase*& value)
 {
     unsigned int index = KeyToHashIndex(key);
     MapItem* entry = table[index];
@@ -1898,15 +1899,15 @@ struct AnimData {
     unsigned int unk11c;
     Ptr<Idle> idles[2];
     List<TimedEntry*> timers;
-    void FUN_00461a70(Sequence*,bool);
+    void Animation_AddAnimation(Sequence*,bool);
     bool FUN_0045c980();
     void Animation_PlayGroup(unsigned short,int,int,int);
-    void FUN_0045feb0(Ptr<Idle>&);
-    void FUN_00460af0(unsigned short,int);
-    void FUN_0045e4c0(int,bool);
-    void FUN_0045dca0();
-    void FUN_00460090(bool,bool);
-    void FUN_00462020(Reference*,float,float);
+    void Animation_AnimIdleFree(Ptr<Idle>&);
+    void Animation_StartGroup_2(unsigned short,int);
+    void Animation_BlendOut(int,bool);
+    void Animation_ZeroGlobalTransform();
+    void Animation_SpecialIdleFree(bool,bool);
+    void Animation_Update(Reference*,float,float);
     Sequence* GetSectionSequence(int i) const {
         switch (i) { case 0x14: i=1; break; case 0x15: i=4; break; }
         return sections[i];
@@ -1928,10 +1929,10 @@ inline void Idle::Update(AnimData* anim)
 {
     if (state == 2 && (!sequence || sequence->GetState() == 0)) {
         state = 3;
-        if (actor && actor->FUN_006f7370() == 0xd)
-            actor->FUN_006ff040(-1, 0);
+        if (actor && actor->Actor_GetAnimAction() == 0xd)
+            actor->Actor_SetAnimAction(-1, 0);
         if (kind == 2 || kind == 3)
-            anim->FUN_00460090(true, false);
+            anim->Animation_SpecialIdleFree(true, false);
     }
 }
 
@@ -1942,7 +1943,7 @@ bool AnimData::FUN_0045c980()
 
 // pdb: Animation::Update | Animation.obj | fnv360_0822_retail, ustr, medium
 // pdb params: ownerObject, fSecondsPassed, forceTime
-void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
+void AnimData::Animation_Update(Reference* ref, float delta, float requestedTime)
 {
     if (FUN_0045c980()) {
         // Fake match: the flag and do-while keep this loop top-tested (one budget test, a jump back after the
@@ -1952,8 +1953,8 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
             if (DAT_0106de2c >= DAT_0106deb0)
                 break;
             Sequence* item = queue.GetItem();
-            FUN_00461a70(item, false);
-            item->FUN_00424390();
+            Animation_AddAnimation(item, false);
+            item->KFModel_DecManualRefCount();
             queue.RemoveHead();
             if (FUN_0045c980())
                 DAT_0106de2c++;
@@ -1968,11 +1969,11 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
             if (weapon && !weapon->GetAnimGroup()->IsReloadStart() && weapon->GetAnimGroup()->IsReloadLoop())
                 break;
         case 3:
-            if (attached->FUN_006f6c70()) {
+            if (attached->Actor_IsWeaponDrawn()) {
                 Animation_PlayGroup(queuedGroup, 1, -1, -1);
                 if (ref == DAT_0107a104)
                     DAT_0107a104->NotifyPendingGroup(queuedGroup, 1);
-                ref->FUN_006ff040(9, sections[4]);
+                ref->Actor_SetAnimAction(9, sections[4]);
             }
         default:
             queuedGroup = 0xff;
@@ -1990,7 +1991,7 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
                 else
                     node = node->GetNext();
                 timers.Remove(entry);
-                DAT_01090a78.FUN_0086ba60(entry);
+                DAT_01090a78.MemoryManager_Deallocate(entry);
                 if (!node && !timers.IsEmpty())
                     node = &timers;
             } else {
@@ -2011,10 +2012,10 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
                                  idles[idleIndex]->GetIdleSequence()->GetName());
                     idles[idleIndex] = 0;
                 } else if (idles[idleIndex]->GetIdleSequence()->GetState() == 0) {
-                    FUN_0045feb0(idles[idleIndex]);
+                    Animation_AnimIdleFree(idles[idleIndex]);
                 }
             } else if (idles[idleIndex]->IsFinished()) {
-                FUN_0045feb0(idles[idleIndex]);
+                Animation_AnimIdleFree(idles[idleIndex]);
             }
         }
     }
@@ -2044,7 +2045,7 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
         nextType = TESAnimGroup_GetType(pendingGroup[i]);
         if (groupType == 0xff && nextType != 0xff) {
             targetLoops[i] = nextLoops[i];
-            FUN_00460af0(pendingGroup[i], -1);
+            Animation_StartGroup_2(pendingGroup[i], -1);
             pendingGroup[i] = nextType = 0xff;
             groupType = TESAnimGroup_GetType(currentGroup[i]);
         }
@@ -2053,7 +2054,7 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
         previousTimes[i] = 0.0f;
         if (groupType == 0xff || !forward)
             continue;
-        previousTimes[i] = forward->FUN_0049cac0(time);
+        previousTimes[i] = forward->BSAnimGroupSequence_GetScaledTime(time);
     }
 
     if (requestedTime != -1.0f) {
@@ -2117,30 +2118,30 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
         if (update && seq->GetState() == 1) {
             switch (DAT_00f5ac8c[groupType].kind) {
             case 5:
-                if (action[i] < 4 && GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i] + 1))
+                if (action[i] < 4 && GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i] + 1))
                     action[i] = action[i] + 1;
-                if (action[i] == 4 && GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(4)) {
+                if (action[i] == 4 && GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(4)) {
                     if (nextType != 0xff) {
                         targetLoops[i] = nextLoops[i];
-                        FUN_00460af0(pendingGroup[i], -1);
+                        Animation_StartGroup_2(pendingGroup[i], -1);
                         pendingGroup[i] = nextType = 0xff;
                     } else {
-                        FUN_0045e4c0(i, false);
+                        Animation_BlendOut(i, false);
                     }
                 }
                 break;
             case 3:
             case 4:
             case 6:
-                if (action[i] < 2 && GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i] + 1))
+                if (action[i] < 2 && GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i] + 1))
                     action[i] = action[i] + 1;
-                if (action[i] == 2 && GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(2)) {
+                if (action[i] == 2 && GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(2)) {
                     if (nextType != 0xff) {
                         targetLoops[i] = nextLoops[i];
-                        FUN_00460af0(pendingGroup[i], -1);
+                        Animation_StartGroup_2(pendingGroup[i], -1);
                         pendingGroup[i] = nextType = 0xff;
                     } else {
-                        FUN_0045e4c0(i, false);
+                        Animation_BlendOut(i, false);
                         if (actor && (DAT_00f5ac8c[groupType].kind == 3 || DAT_00f5ac8c[groupType].kind == 4)) {
                             Process* process = actor->process;
                             if (process) {
@@ -2154,63 +2155,63 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
                 }
                 break;
             case 7:
-                if (action[i] < 4 && GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i] + 1))
+                if (action[i] < 4 && GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i] + 1))
                     action[i] = action[i] + 1;
-                if (action[i] == 4 && GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(4)) {
+                if (action[i] == 4 && GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(4)) {
                     if (nextType != 0xff) {
                         targetLoops[i] = nextLoops[i];
-                        FUN_00460af0(pendingGroup[i], -1);
+                        Animation_StartGroup_2(pendingGroup[i], -1);
                         pendingGroup[i] = nextType = 0xff;
                     } else {
-                        FUN_0045e4c0(i, false);
+                        Animation_BlendOut(i, false);
                     }
                 }
                 break;
             case 8:
-                if (action[i] < 3 && GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i] + 1))
+                if (action[i] < 3 && GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i] + 1))
                     action[i] = action[i] + 1;
-                if (action[i] == 3 && GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(3)) {
+                if (action[i] == 3 && GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(3)) {
                     if (nextType != 0xff) {
                         targetLoops[i] = nextLoops[i];
-                        FUN_00460af0(pendingGroup[i], -1);
+                        Animation_StartGroup_2(pendingGroup[i], -1);
                         pendingGroup[i] = nextType = 0xff;
                     } else {
-                        FUN_0045e4c0(i, false);
+                        Animation_BlendOut(i, false);
                     }
                 }
                 break;
             case 9:
-                if (action[i] < 3 && GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i] + 1))
+                if (action[i] < 3 && GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i] + 1))
                     action[i] = action[i] + 1;
                 if (action[i] == 2 && actor && actor->GetProcess() &&
-                    ((actor->GetProcess()->HoldsWeapon() && actor->FUN_006f7370() == 2) ||
+                    ((actor->GetProcess()->HoldsWeapon() && actor->Actor_GetAnimAction() == 2) ||
                      (attached == DAT_0107a104 && DAT_0108d0a0 == 4 && DAT_0108d098.FUN_007cf350())) &&
-                    previousTimes[i] <= seq->GetAnimGroup()->FUN_0054bb40(2)) {
-                    float loopTime = seq->GetAnimGroup()->FUN_0054bb40(2) - seq->GetAnimGroup()->FUN_0054bb40(1);
-                    while (GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i])) {
+                    previousTimes[i] <= seq->GetAnimGroup()->TESAnimGroup_GetTime(2)) {
+                    float loopTime = seq->GetAnimGroup()->TESAnimGroup_GetTime(2) - seq->GetAnimGroup()->TESAnimGroup_GetTime(1);
+                    while (GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i])) {
                         seq->SetTime(seq->GetLastTime(0) - loopTime);
                         previousTimes[i] = previousTimes[i] - loopTime;
                     }
                     action[i] = action[i] - 1;
                 }
-                if (DAT_0107ba33 && action[i] == 1 && previousTimes[i] <= seq->GetAnimGroup()->FUN_0054bb40(2)) {
-                    float loopTime = seq->GetAnimGroup()->FUN_0054bb40(2) - seq->GetAnimGroup()->FUN_0054bb40(1);
+                if (DAT_0107ba33 && action[i] == 1 && previousTimes[i] <= seq->GetAnimGroup()->TESAnimGroup_GetTime(2)) {
+                    float loopTime = seq->GetAnimGroup()->TESAnimGroup_GetTime(2) - seq->GetAnimGroup()->TESAnimGroup_GetTime(1);
                     seq->SetTime(seq->GetLastTime(0) + loopTime);
                     previousTimes[i] = previousTimes[i] + loopTime;
                     action[i] = action[i] + 1;
                 }
-                if (action[i] == 3 && GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(3)) {
+                if (action[i] == 3 && GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(3)) {
                     if (nextType != 0xff) {
                         targetLoops[i] = nextLoops[i];
-                        FUN_00460af0(pendingGroup[i], -1);
+                        Animation_StartGroup_2(pendingGroup[i], -1);
                         pendingGroup[i] = nextType = 0xff;
                     } else {
-                        FUN_0045e4c0(i, false);
+                        Animation_BlendOut(i, false);
                     }
                 }
                 break;
             case 2:
-                while (action[i] < 3 && GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i])) {
+                while (action[i] < 3 && GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i])) {
                     switch (action[i]) {
                     case 0:
                         action[i] = 1;
@@ -2224,30 +2225,30 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
                     }
                 }
                 if (nextType != 0xff) {
-                    if (GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(3)) {
+                    if (GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(3)) {
                         targetLoops[i] = nextLoops[i];
-                        FUN_00460af0(pendingGroup[i], -1);
+                        Animation_StartGroup_2(pendingGroup[i], -1);
                         pendingGroup[i] = nextType = 0xff;
                     }
-                } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(2) && targetLoops[i]) {
-                    FUN_0045dca0();
+                } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(2) && targetLoops[i]) {
+                    Animation_ZeroGlobalTransform();
                     action[i] = 1;
-                    float loopTime = seq->GetAnimGroup()->FUN_0054bb40(2) - seq->GetAnimGroup()->FUN_0054bb40(1);
+                    float loopTime = seq->GetAnimGroup()->TESAnimGroup_GetTime(2) - seq->GetAnimGroup()->TESAnimGroup_GetTime(1);
                     seq->SetTime(seq->GetLastTime(0) - loopTime);
                     previousTimes[i] = previousTimes[i] - loopTime;
                     if (targetLoops[i] != -1 && targetLoops[i] < 0xff)
                         targetLoops[i] = targetLoops[i] - 1;
-                } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(3)) {
+                } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(3)) {
                     if (currentIdle->GetIdleState() == 1)
                         currentIdle->SetIdleState(3);
                     else
-                        FUN_0045e4c0(i, false);
+                        Animation_BlendOut(i, false);
                 }
                 break;
             case 0:
             case 1:
                 if (!seq->GetOwner()) {
-                    while (action[i] < 1 && GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i])) {
+                    while (action[i] < 1 && GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i])) {
                         switch (action[i]) {
                         case 0:
                             action[i] = 1;
@@ -2258,35 +2259,35 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
                         }
                     }
                     if (nextType != 0xff) {
-                        if (GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(1)) {
+                        if (GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(1)) {
                             targetLoops[i] = nextLoops[i];
-                            FUN_00460af0(pendingGroup[i], -1);
+                            Animation_StartGroup_2(pendingGroup[i], -1);
                             pendingGroup[i] = nextType = 0xff;
                         }
-                    } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(1) && targetLoops[i]) {
+                    } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(1) && targetLoops[i]) {
                         action[i] = 0;
                         float loopTime = seq->GetEndKeyTime() - seq->GetBeginKeyTime();
                         seq->SetTime(seq->GetLastTime(0) - loopTime);
                         if (targetLoops[i] != -1)
                             targetLoops[i] = targetLoops[i] - 1;
-                    } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(1)) {
-                        FUN_0045e4c0(i, false);
+                    } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(1)) {
+                        Animation_BlendOut(i, false);
                     }
                 } else {
-                    if (action[i] == 0 && GetSequenceTime(seq) > seq->GetAnimGroup()->FUN_0054bb40(action[i]))
+                    if (action[i] == 0 && GetSequenceTime(seq) > seq->GetAnimGroup()->TESAnimGroup_GetTime(action[i]))
                         action[i] = 1;
                     if (nextType != 0xff) {
-                        if (GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(1)) {
+                        if (GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(1)) {
                             if (i == 1 && !(actor->FUN_006f58b0() & 0xf)) {
-                                FUN_0045e4c0(i, false);
+                                Animation_BlendOut(i, false);
                             } else {
                                 targetLoops[i] = nextLoops[i];
-                                FUN_00460af0(pendingGroup[i], -1);
+                                Animation_StartGroup_2(pendingGroup[i], -1);
                             }
                             pendingGroup[i] = nextType = 0xff;
                         }
-                    } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->FUN_0054bb40(1)) {
-                        FUN_0045e4c0(i, false);
+                    } else if (GetSequenceTime(seq) >= seq->GetAnimGroup()->TESAnimGroup_GetTime(1)) {
+                        Animation_BlendOut(i, false);
                     }
                 }
                 break;
@@ -2302,9 +2303,9 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
             unsigned short moveFlags = (unsigned short)actor->FUN_006f58b0();
             if (sections[1] && (moveFlags & 0xf)) {
                 int moveType = 0;
-                if (sections[1]->GetAnimGroup()->FUN_0054bdd0())
+                if (sections[1]->GetAnimGroup()->TESAnimGroup_IsJumpingLoopAnim())
                     useMove = true;
-                switch (sections[1]->GetAnimGroup()->FUN_0054bef0()) {
+                switch (sections[1]->GetAnimGroup()->TESAnimGroup_GetType_2()) {
                 case 0xa8:
                     useMove = true;
                     break;
@@ -2348,7 +2349,7 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
                         else if (moveFlags & 8)
                             moveType = 6;
                     }
-                    if (moveType == sections[1]->GetAnimGroup()->FUN_0054bef0()) {
+                    if (moveType == sections[1]->GetAnimGroup()->TESAnimGroup_GetType_2()) {
                         float timeMult = GetTimeMult();
                         move = sections[1]->GetAnimGroup()->FUN_0054bd40() * timeMult * DAT_0106de64 * movementRate;
                     } else {
@@ -2356,7 +2357,7 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
                         moveType = TESAnimGroup_GetType(moveGroup);
                         if (moveType) {
                             SequenceBase* baseSequence;
-                            if (sequenceMap->FUN_0045c6e0(moveGroup, baseSequence)) {
+                            if (sequenceMap->NiTMapBase_GetAt(moveGroup, baseSequence)) {
                                 Sequence* moveSequence = baseSequence->GetSequence(-1);
                                 if (moveSequence) {
                                     // Fake match: the 184 dead locals below emit no code. They only raise the number of symbols
@@ -2415,8 +2416,8 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
             deltaX = translateDelta.x;
             deltaY = translateDelta.y;
         }
-        deltaX = ref->FUN_004e6d80() * deltaX;
-        deltaY = ref->FUN_004e6d80() * deltaY;
+        deltaX = ref->TESObjectREFR_GetScale() * deltaX;
+        deltaY = ref->TESObjectREFR_GetScale() * deltaY;
         if (!useMove && !sections[1] && previousSequence && previousSequence->GetState()) {
             deltaY = 0.0f;
             deltaX = 0.0f;
@@ -2425,7 +2426,7 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
             previousSequence = 0;
     }
 
-    if (!(header->flags & 1) || (this == DAT_0107a104->FUN_0076cce0(true) && FUN_0061ab20())) {
+    if (!(header->flags & 1) || (this == DAT_0107a104->PlayerCharacter_GetAnimation_2(true) && FUN_0061ab20())) {
         for (i = 0; i < 8; i++) {
             switch (state) {
             case 0x17:
@@ -2472,10 +2473,10 @@ void AnimData::FUN_00462020(Reference* ref, float delta, float requestedTime)
                     playSounds = false;
                 }
                 if (playSounds) {
-                    float newTime = forward->FUN_0049cac0(time);
+                    float newTime = forward->BSAnimGroupSequence_GetScaledTime(time);
                     if (-3.4028234663852886e+38 != newTime && -3.4028234663852886e+38 != previousTimes[i] &&
                         newTime != previousTimes[i])
-                        forward->GetAnimGroup()->FUN_0054bfa0(ref, previousTimes[i], newTime, forward);
+                        forward->GetAnimGroup()->TESAnimGroup_PlaySounds(ref, previousTimes[i], newTime, forward);
                 }
             }
         }
@@ -2496,22 +2497,22 @@ namespace f3m_0046df60 {
 // stand-ins for the unnamed code and data this function uses
 // ---------------------------------------------------------------------------
 void* __cdecl FUN_0089eb90(unsigned int uiSize);  // operator new
-void __cdecl FUN_00ade300(void* pvA, void* pvB, void* pvC);
+void __cdecl BSShaderManager_PrepareObject(void* pvA, void* pvB, void* pvC);
 extern char* DAT_00e207a8;      // empty string sentinel
 extern double DAT_00f4b250[];   // 0x70 triples of doubles
 
 struct MemMgr
 {
-    void* FUN_0086b930(unsigned int uiSize);
-    void FUN_0086ba60(void*);
+    void* MemoryManager_Allocate(unsigned int uiSize);
+    void MemoryManager_Deallocate(void*);
 };
 extern MemMgr DAT_01090a78;
 
-char* __cdecl FUN_008242a0(const char* pcName);
+char* __cdecl NiGlobalStringTable_AddString(const char* pcName);
 struct RefStr
 {
     char* m_pcData;
-    RefStr(const char* s) : m_pcData(FUN_008242a0(s)) {}
+    RefStr(const char* s) : m_pcData(NiGlobalStringTable_AddString(s)) {}
     ~RefStr()
     {
         if (m_pcData != DAT_00e207a8)
@@ -2527,8 +2528,8 @@ struct RgbaColor
     float m_f08;
     float m_f0c;
     RgbaColor();
-    static void* operator new[](unsigned int uiSize) { return DAT_01090a78.FUN_0086b930(uiSize); }
-    static void operator delete[](void* pv) { DAT_01090a78.FUN_0086ba60(pv); }
+    static void* operator new[](unsigned int uiSize) { return DAT_01090a78.MemoryManager_Allocate(uiSize); }
+    static void operator delete[](void* pv) { DAT_01090a78.MemoryManager_Deallocate(pv); }
 };
 
 // refcounted node object (this+0x24 and this+0x2c)
@@ -2593,10 +2594,10 @@ struct NiNode
     long m_lRefCount;                               // +0x04
     void IncRefCount() { InterlockedIncrement(&m_lRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_lRefCount) == 0) vf01(); }
-    void FUN_004236f0(void* pvChild);
+    void NiAVObject_AttachProperty(void* pvChild);
     void* FUN_00826590(int iIndex);
     void FUN_008268a0();
-    void FUN_008245d0(const RefStr& rStr);
+    void NiObjectNET_SetName(const RefStr& rStr);
     void FUN_008264c0(void* pvDesc);
 };
 
@@ -2865,19 +2866,19 @@ struct MyThis
     NiMemberPtr<NiNode> m_pkNodeA;  // +0x24
     int m_i28;
     NiMemberPtr<NiNode> m_pkNodeB;  // +0x2c
-    void FUN_0046df60();
-    void FUN_0046d800(float fScale);
+    void BGSPrimitiveSphere_Build();
+    void BGSPrimitiveSphere_SetRadius(float fScale);
 };
 
 
 // pdb: BGSPrimitiveSphere::Build | BGSPrimitive.obj | fnv360_0822_retail, vtable, medium
-void MyThis::FUN_0046df60()
+void MyThis::BGSPrimitiveSphere_Build()
 {
     if (!m_pkNodeA)
     {
         RgbaColor* pQuads = new RgbaColor[0x70];
-        float* pfPos = (float*)DAT_01090a78.FUN_0086b930(0x540);
-        unsigned short* pusIdx = (unsigned short*)DAT_01090a78.FUN_0086b930(0xe0);
+        float* pfPos = (float*)DAT_01090a78.MemoryManager_Allocate(0x540);
+        unsigned short* pusIdx = (unsigned short*)DAT_01090a78.MemoryManager_Allocate(0xe0);
         for (int i = 0; i < 0x70; ++i)
         {
             pfPos[i * 3 + 0] = (float)DAT_00f4b250[i * 3 + 0] * m_f18;
@@ -2886,21 +2887,21 @@ void MyThis::FUN_0046df60()
             pQuads[i] = m_kQuad;
             pusIdx[i] = (unsigned short)i;
         }
-        unsigned short* pusCount = (unsigned short*)DAT_01090a78.FUN_0086b930(2);
+        unsigned short* pusCount = (unsigned short*)DAT_01090a78.MemoryManager_Allocate(2);
         *pusCount = 0x70;
 
         FUN_0083c020* pShape = new FUN_0083c020(0x70, pfPos, 0, pQuads, 0, 0, 0, 0x6e, 1,
                                                 pusCount, pusIdx);
         FUN_00af2240* pChild = new FUN_00af2240;
         pChild->m_iUnk58 = 0x21;
-        ((NiNode*)pShape)->FUN_004236f0(pChild);
-        FUN_00ade300(pShape, 0, 0);
+        ((NiNode*)pShape)->NiAVObject_AttachProperty(pChild);
+        BSShaderManager_PrepareObject(pShape, 0, 0);
         m_pkNodeA = (NiNode*)pShape;
 
         SPtr<NiAlphaProperty> spProp = new NiAlphaProperty;
-        spProp->FUN_008245d0(RefStr(DAT_00dbf100));
+        spProp->NiObjectNET_SetName(RefStr(DAT_00dbf100));
         spProp->m_us18 |= 1;
-        m_pkNodeA->FUN_004236f0(spProp);
+        m_pkNodeA->NiAVObject_AttachProperty(spProp);
 
         NiExtra* pkSlot = (NiExtra*)m_pkNodeA->FUN_00826590(3);
         if ((char)pkSlot->m_iFlags24 & 1)
@@ -2909,13 +2910,13 @@ void MyThis::FUN_0046df60()
 
         m_pkNodeB = (NiNode*)new FUN_00ad2a40;
         m_pkNodeB->SetUnk(m_pkNodeA, 1);
-        m_pkNodeB->FUN_008245d0(RefStr(DAT_00dbf114));
+        m_pkNodeB->NiObjectNET_SetName(RefStr(DAT_00dbf114));
         m_pkNodeB->FUN_008268a0();
         m_pkNodeA->FUN_008268a0();
     }
     else
     {
-        FUN_0046d800(m_f18);
+        BGSPrimitiveSphere_SetRadius(m_f18);
         Update(&m_kQuad.m_f00);
     }
 
@@ -2939,7 +2940,7 @@ struct S472750_AVObject;
 struct S472750_Node;
 struct S472750_Geometry;
 struct S472750_RTTI { const char* name; const S472750_RTTI* base; };
-struct S472750_Heap { void FUN_0086ba60(void* p); };
+struct S472750_Heap { void MemoryManager_Deallocate(void* p); };
 extern S472750_Heap DAT_01090a78;
 extern const S472750_RTTI DAT_0116eeec;
 extern const char DAT_00dbffd8[];
@@ -2954,7 +2955,7 @@ struct S472750_FixedString {
 
 struct S472750_Ptr {
     S472750_AVObject* m_pObject;
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     S472750_Ptr(S472750_AVObject* object = 0);
     ~S472750_Ptr();
     bool operator!=(S472750_AVObject* object) const { return m_pObject != object; }
@@ -2970,8 +2971,8 @@ struct S472750_Children {
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_004712a0();
-    void FUN_00470e10();
+    void NiTArray_Compact();
+    void NiTArray_UpdateSize();
     void UpdateSize()
     {
         while (m_usSize > 0)
@@ -3002,7 +3003,7 @@ struct S472750_PtrArrayBase {
     }
     virtual ~S472750_PtrArrayBase() { delete[] m_pBase; }
     static S472750_Ptr* Allocate(unsigned int count);
-    void FUN_005574c0(unsigned int maxSize)
+    void NiTArray_SetSize_2(unsigned int maxSize)
     {
         if (maxSize == m_usMaxSize)
             return;
@@ -3031,7 +3032,7 @@ struct S472750_PtrArrayBase {
             m_pBase = 0;
         delete[] saved;
     }
-    void FUN_00470f10(unsigned int index, const S472750_Ptr& element)
+    void NiTArray_SetAt(unsigned int index, const S472750_Ptr& element)
     {
         if (index >= m_usSize)
         {
@@ -3051,8 +3052,8 @@ struct S472750_PtrArrayBase {
     unsigned int SetAtGrow(unsigned int index, const S472750_Ptr& element)
     {
         if (index >= m_usMaxSize)
-            FUN_005574c0(index + m_usGrowBy);
-        FUN_00470f10(index, element);
+            NiTArray_SetSize_2(index + m_usGrowBy);
+        NiTArray_SetAt(index, element);
         return index;
     }
 };
@@ -3213,7 +3214,7 @@ inline S472750_Ptr& S472750_Ptr::operator=(const S472750_Ptr& other)
     return *this;
 }
 
-S472750_AVObject* __cdecl FUN_00aab440(S472750_Node* root, const S472750_FixedString& name, int a);
+S472750_AVObject* __cdecl BSUtilities_GetObjectByName_2(S472750_Node* root, const S472750_FixedString& name, int a);
 
 void __cdecl FUN_00887da0(const char* format, ...);
 
@@ -3246,7 +3247,7 @@ void __cdecl BipedAnim_AttachToSkeleton(S472750_Node* apSkeleton, S472750_AVObje
                 if (pbones[m])
                 {
                     const S472750_FixedString& name = pbones[m]->name08;
-                    pnewBone = FUN_00aab440(apSkeleton, name, 1);
+                    pnewBone = BSUtilities_GetObjectByName_2(apSkeleton, name, 1);
                     if (pnewBone)
                     {
                         pskin->SetBone(m, pnewBone);
@@ -3276,8 +3277,8 @@ void __cdecl BipedAnim_AttachToSkeleton(S472750_Node* apSkeleton, S472750_AVObje
     bool warned = false;
     if (pnode)
     {
-        pnode->children9C.FUN_004712a0();
-        pnode->children9C.FUN_00470e10();
+        pnode->children9C.NiTArray_Compact();
+        pnode->children9C.NiTArray_UpdateSize();
         BA5EFA0ObjectArray TempArray;
         for (int i = 0; i < pnode->GetArrayCount(); i++)
         {
@@ -3301,7 +3302,7 @@ void __cdecl BipedAnim_AttachToSkeleton(S472750_Node* apSkeleton, S472750_AVObje
                     BipedAnim_AttachToSkeleton(apSkeleton, pobj, apParentNode, abShowWarnings);
             }
         }
-        pnode->children9C.FUN_004712a0();
+        pnode->children9C.NiTArray_Compact();
         pnode->children9C.UpdateSize();
     }
 }

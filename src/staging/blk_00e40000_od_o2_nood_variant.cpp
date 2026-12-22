@@ -59,28 +59,28 @@ int __cdecl FUN_00e5cf00(void* a1, int a2, int a3, int a4)
 }
 
 struct __declspec(align(16)) Vec4E5 { float x, y, z, w; };
-struct TmpE5CF40 { Vec4E5 a, b; void FUN_00e64f00(int a, int b, int c); };
+struct TmpE5CF40 { Vec4E5 a, b; void hkpMoppSphereVirtualMachine_querySphere(int a, int b, int c); };
 // @fnv 0x00e5cf40
 // pdb: hkMoppSphereVirtualMachine_querySphere | hkpMoppMachine.obj | fnv360_0822_retail, objrun, medium
 // pdb params: code, sphere, primitives_out
-void __cdecl FUN_00e5cf40(int a, int b, int c)
+void __cdecl hkMoppSphereVirtualMachine_querySphere(int a, int b, int c)
 {
     TmpE5CF40 tmp;
-    tmp.FUN_00e64f00(a, b, c);
+    tmp.hkpMoppSphereVirtualMachine_querySphere(a, b, c);
 }
 
 struct __declspec(align(16)) FUN_00e5d010_Block {
     unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
     unsigned int unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c;
-    void __thiscall FUN_00dd1da0(int first,int second,int third);
+    void __thiscall hkpMoppObbVirtualMachine_queryAabb(int first,int second,int third);
 };
 // @fnv 0x00e5d010
 // pdb: hkMoppObbVirtualMachine_queryAabb | hkpMoppMachine.obj | fnv360_0822_retail, objrun, medium
 // pdb params: code, aabb, primitives_out
-extern "C" void __cdecl FUN_00e5d010(int first,int second,int third)
+extern "C" void __cdecl hkMoppObbVirtualMachine_queryAabb(int first,int second,int third)
 {
     FUN_00e5d010_Block instance;
-    instance.FUN_00dd1da0(first,second,third);
+    instance.hkpMoppObbVirtualMachine_queryAabb(first,second,third);
 }
 
 #include <math.h>
@@ -130,7 +130,7 @@ static const __declspec(align(16)) unsigned int AbsMask[4] = { 0x7fffffff, 0x7ff
 
 
 struct Query {
-  void FUN_00e65ee0(P1*, unsigned char*);
+  void hkpMoppFindAllVirtualMachine_queryOnTree(P1*, unsigned char*);
   __forceinline int classify(P1* state, unsigned char* stream, int offset, F8* bounds) {
     float r2 = center[3] * center[3];
     V4 sum, extent, outside;
@@ -144,7 +144,7 @@ struct Query {
     if(near2>r2) return 0;
     extent.add(sum);
     float far2=extent.lengthSquared3();
-    if(far2<r2){FUN_00e65ee0(state,stream+offset);return 1;}
+    if(far2<r2){hkpMoppFindAllVirtualMachine_queryOnTree(state,stream+offset);return 1;}
     return 2;
   }
   __forceinline int classifyLocal(P1* state, unsigned char* stream, int offset, F8* bounds) {
@@ -160,7 +160,7 @@ struct Query {
     if(near2>r2) return 0;
     extent.add(sum);
     float far2=extent.lengthSquared3();
-    if(far2<r2){FUN_00e65ee0(state,stream+offset);return 1;}
+    if(far2<r2){hkpMoppFindAllVirtualMachine_queryOnTree(state,stream+offset);return 1;}
     return 2;
   }
   Vec* results; int unk24; int unk28; int unk2c;

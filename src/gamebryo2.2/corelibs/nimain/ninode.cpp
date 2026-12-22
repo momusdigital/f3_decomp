@@ -29,7 +29,7 @@ NiAVObject* NiNode::GetObjectByName(const NiFixedString& name)
 // pdb params: pkDest, kCloning
 void NiNode::CopyMemberData(NiNode* target, CloningProcess& process)
 {
-    NiAVObject::FUN_00a5ac90(target, process);
+    NiAVObject::NiAVObject_CopyMembers(target, process);
     for (unsigned int i = 0; i < m_kChildren.m_usSize; ++i)
     {
         NiAVObject* child = m_kChildren.m_pBase[i];
@@ -268,13 +268,13 @@ struct BGSDecalNode : public NiNode
 typedef char _sizecheck_BGSDecalNode[sizeof(BGSDecalNode) == 224 ? 1 : -1];
 struct FUN_00a5db30_shell : public NiNode
 {
-    void FUN_00a5db30();
+    void NiNode_UpdateUpwardPass();
 };
 
 // Recomputes this node's world bound, then passes the update up to the parent.
 // @fnv 0x00a5db30
 // pdb: NiNode::UpdateUpwardPass | NiNode.obj | fnv360_0822_retail, vtable, medium
-void FUN_00a5db30_shell::FUN_00a5db30()
+void FUN_00a5db30_shell::NiNode_UpdateUpwardPass()
 {
     NiNode* pkParent = m_pkParent;
     UpdateWorldBound();
@@ -434,14 +434,14 @@ struct NiMemObject
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 struct FUN_00a5dce0_shell : public NiNode
 {
-    void FUN_00a5dce0(CloningProcess*);
+    void NiNode_ProcessClone(CloningProcess*);
 };
 
 // Processes the clone of this node and recursively processes each child node through the cloning map.
 // @fnv 0x00a5dce0
 // pdb: NiNode::ProcessClone | NiNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kCloning
-void FUN_00a5dce0_shell::FUN_00a5dce0(CloningProcess* kCloning)
+void FUN_00a5dce0_shell::NiNode_ProcessClone(CloningProcess* kCloning)
 {
     NiAVObject::ProcessClone(*kCloning);
 
@@ -487,12 +487,12 @@ struct BGSDecalNode : public NiNode
 typedef char _sizecheck_BGSDecalNode[sizeof(BGSDecalNode) == 224 ? 1 : -1];
 struct FUN_00a5dd40_shell : public NiNode
 {
-    void FUN_00a5dd40(NiStream*);
+    void NiNode_LoadBinary(NiStream*);
 };
 
 // @fnv 0x00a5dd40
-// Proposed name (inferred, medium confidence): NiNode::LoadBinary
-void FUN_00a5dd40_shell::FUN_00a5dd40(NiStream* kStream)
+// name: inferred, medium confidence: NiNode::LoadBinary
+void FUN_00a5dd40_shell::NiNode_LoadBinary(NiStream* kStream)
 {
     NiAVObject::LoadBinary(*kStream);
     kStream->ReadUnsignedInteger();
@@ -507,7 +507,7 @@ struct FUN_00a5e3a0_Helper
 {
     void NiNode_UpdatePropertiesUpward(NiPropertyState*& pkState);
     void* FUN_00aa3e40(unsigned int uiSize);
-    NiPropertyState* FUN_00a89ab0();
+    NiPropertyState* NiPropertyState_Constructor();
 };
 
 // @fnv 0x00a5e3a0
@@ -530,7 +530,7 @@ void __fastcall NiNode_UpdatePropertiesUpward(NiAVObject* pThis, int, NiProperty
     {
         FUN_00a5e3a0_Helper* pkMem = (FUN_00a5e3a0_Helper*)((FUN_00a5e3a0_Helper*)&g_memoryManager)->FUN_00aa3e40(0x1c);
         if (pkMem)
-            pkParentState = pkMem->FUN_00a89ab0();
+            pkParentState = pkMem->NiPropertyState_Constructor();
         else
             pkParentState = 0;
     }
@@ -558,7 +558,7 @@ struct NiMemObject
 // Calls FUN_00a5e930 on pThis, then frees pThis with NiMemObject::operator delete when flags has bit 0 set, and returns pThis.
 // @fnv 0x00a5ece0
 // pdb: NiNode::`scalar deleting destructor' | NiNode.obj | tesv_win, vtable_prefix, medium
-void* __fastcall FUN_00a5ece0(void* pThis, int, unsigned int flags)
+void* __fastcall NiNode_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
     FUN_00a5e930(pThis);
     if (flags & 1)
@@ -734,7 +734,7 @@ struct NodeStub
 // @fnv 0x00a5d8f0
 // pdb: BSParticleSystemManager::DetachChild | BSParticleSystemManager.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkChild
-void __fastcall FUN_00a5d8f0(NiNode* node, int, NiAVObject* pkChild)
+void __fastcall BSParticleSystemManager_DetachChild(NiNode* node, int, NiAVObject* pkChild)
 {
     RefStub* spRetainedObject = 0;
     ((NodeStub*)node)->InsertChild(pkChild, spRetainedObject);
@@ -746,15 +746,15 @@ void __fastcall FUN_00a5d8f0(NiNode* node, int, NiAVObject* pkChild)
 struct NiRenderer;
 struct BaseStub
 {
-    void FUN_00a59e50(NiRenderer*);
+    void NiAVObject_PurgeRendererData(NiRenderer*);
 };
 
-// Calls FUN_00a59e50 on the node, then calls PurgeRendererData on each non-null child in the node's child array.
+// Calls NiAVObject_PurgeRendererData on the node, then calls PurgeRendererData on each non-null child in the node's child array.
 // @fnv 0x00a5dc30
 // pdb: NiNode::PurgeRendererData | NiNode.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(objrun_sim), high
 void __fastcall NiNode_PurgeRendererData(NiNode* node, int, NiRenderer* pkRenderer)
 {
-    ((BaseStub*)node)->FUN_00a59e50(pkRenderer);
+    ((BaseStub*)node)->NiAVObject_PurgeRendererData(pkRenderer);
     for (unsigned int i = 0; i < node->m_kChildren.GetSize(); i++)
     {
         NiAVObject* pkChild = node->m_kChildren.GetAt(i);
@@ -838,16 +838,16 @@ struct ChildStub
 };
 struct BaseStub
 {
-    bool FUN_00a59f00(NiStream&);
+    bool NiAVObject_RegisterStreamables(NiStream&);
 };
 
-// Calls FUN_00a59f00 on the node, then registers streamables for each of its child pointers, returning false if the base call fails.
+// Calls NiAVObject_RegisterStreamables on the node, then registers streamables for each of its child pointers, returning false if the base call fails.
 // @fnv 0x00a5e5b0
 // pdb: NiNode::RegisterStreamables | NiNode.obj | fnv360_0822_retail, vtable, high
 // pdb params: kStream
 bool __fastcall RegisterChildStreamables(NiNode* node, int, NiStream& kStream)
 {
-    if (!((BaseStub*)node)->FUN_00a59f00(kStream))
+    if (!((BaseStub*)node)->NiAVObject_RegisterStreamables(kStream))
         return false;
     for (unsigned int i = 0; i < node->m_kChildren.GetSize(); i++)
     {
@@ -1013,26 +1013,26 @@ struct StrArr
 
 extern const char* DAT_011f4428;
 char* __cdecl _FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d370(const char*, bool);
+char* __cdecl NiGetViewerString_3(const char*, bool);
 
 struct FUN_00a5ea70_t
 {
     char pad_00[0x20];
     NiBound* m_kWorldBound;  // src: FNV360_PDB +0x20 (old: m_pkWorldBound)
 
-    void FUN_00a5ad00(StrArr*);
-    void FUN_00a5ea70(StrArr* pkStrings);
+    void NiAVObject_GetViewerStrings(StrArr*);
+    void NiNode_GetViewerStrings(StrArr* pkStrings);
 };
 
 // @fnv 0x00a5ea70
 // pdb: NiNode::GetViewerStrings | NiNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void FUN_00a5ea70_t::FUN_00a5ea70(StrArr* pkStrings)
+void FUN_00a5ea70_t::NiNode_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a5ad00(pkStrings);
+    NiAVObject_GetViewerStrings(pkStrings);
     pkStrings->Add(_FUN_00a7d330(DAT_011f4428));
     int bVisual = (m_kWorldBound && m_kWorldBound->m_fRadius != 0.0f) ? 1 : 0;
-    pkStrings->Add(FUN_00a7d370("m_bVisual", bVisual != 0));
+    pkStrings->Add(NiGetViewerString_3("m_bVisual", bVisual != 0));
 }
 
 struct StandInPt3
@@ -1061,7 +1061,7 @@ struct ThreeByThreeMatrix
 {
     float m_afEntries[3][3];
     ThreeByThreeMatrix operator*(const ThreeByThreeMatrix&) const;
-    ThreeByThreeMatrix FUN_00a588a0(const ThreeByThreeMatrix&) const;
+    ThreeByThreeMatrix NiMatrix3_TransposeTimes(const ThreeByThreeMatrix&) const;
     StandInPt3 operator*(const StandInPt3& p) const
     {
         return StandInPt3(m_afEntries[0][0] * p.x + m_afEntries[0][1] * p.y + m_afEntries[0][2] * p.z,
@@ -1138,7 +1138,7 @@ void StandInNode::NiNode_ApplyTransform(const ThreeByThreeMatrix& kMat, const St
     unsigned int i;
     if (bOnLeft)
     {
-        ThreeByThreeMatrix kM1 = m_kOrientation.FUN_00a588a0(kMat * m_kOrientation);
+        ThreeByThreeMatrix kM1 = m_kOrientation.NiMatrix3_TransposeTimes(kMat * m_kOrientation);
         StandInPt3 kT1 = ((kMat * m_kTranslation + kTrn - m_kTranslation) * m_kOrientation) / m_fScale;
         for (i = 0; i < m_usSize; i++)
         {
@@ -1409,14 +1409,14 @@ class NiObjectA5E : public NiRefObjectA5E
 class FUN_00a5ebe0_Array : public NiTArrayA5E<NiPointerA5E<NiObjectA5E> >
 {
   public:
-    unsigned int FUN_00a5ebe0(unsigned int uiIndex, const NiPointerA5E<NiObjectA5E>& element);
+    unsigned int NiTArray_InsertAt(unsigned int uiIndex, const NiPointerA5E<NiObjectA5E>& element);
 };
 
 // Inserts a non-null element at uiIndex, shifting existing entries up by one and returning the index, or ~0 if the element is null.
 // @fnv 0x00a5ebe0
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::InsertAt | NiNode.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiIndex, element
-unsigned int FUN_00a5ebe0_Array::FUN_00a5ebe0(unsigned int uiIndex, const NiPointerA5E<NiObjectA5E>& element)
+unsigned int FUN_00a5ebe0_Array::NiTArray_InsertAt(unsigned int uiIndex, const NiPointerA5E<NiObjectA5E>& element)
 {
     if (element == NiPointerA5E<NiObjectA5E>(0))
         return (unsigned int)~0;
@@ -1447,7 +1447,7 @@ class NiRefObject
 class FUN_00a5edc0_sub
 {
   public:
-    void FUN_00a5ebe0(NiRefObject* a1, NiRefObject** slot);
+    void NiTArray_InsertAt(NiRefObject* a1, NiRefObject** slot);
 };
 
 class FUN_00a5edc0_cls
@@ -1511,7 +1511,7 @@ void FUN_00a5edc0_cls::NiNode_InsertChildAt(NiRefObject* apArg, NiRefObject* apR
         apRefObject->NiAVObject_AttachParent(this);
         NiRefObject* pRefObject = apRefObject;
         pfnIncRef(rc);
-        m_sub.FUN_00a5ebe0(apArg, &pRefObject);
+        m_sub.NiTArray_InsertAt(apArg, &pRefObject);
         if (pfnDecRef(rc) == 0)
         {
             apRefObject->DeleteThis();
@@ -1615,7 +1615,7 @@ class BA5EFA0Node : public BA5EFA0AVObject
     virtual ~BA5EFA0Node();
 
     void CopyMemberData(BA5EFA0Node* pkDest, BA5EFA0CloningProcess& kCloning);
-    BA5EFA0Node* FUN_00a5efa0(BA5EFA0CloningProcess& kCloning);
+    BA5EFA0Node* NiNode_CreateClone(BA5EFA0CloningProcess& kCloning);
 
     BA5EFA0ObjectArray m_kChildren;  // src: FNV360_PDB +0x9C (old: m_kChildList)
 };
@@ -1623,7 +1623,7 @@ class BA5EFA0Node : public BA5EFA0AVObject
 // @fnv 0x00a5efa0
 // pdb: NiNode::CreateClone | NiNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kCloning
-BA5EFA0Node* BA5EFA0Node::FUN_00a5efa0(BA5EFA0CloningProcess& kCloning)
+BA5EFA0Node* BA5EFA0Node::NiNode_CreateClone(BA5EFA0CloningProcess& kCloning)
 {
     BA5EFA0Node* pkClone = new BA5EFA0Node;
     CopyMemberData(pkClone, kCloning);
@@ -1762,15 +1762,15 @@ struct S_00a5eb20_Arr
     unsigned short m_usESize;
     unsigned short m_usElementCount;
     unsigned short m_usGrowBy;
-    void FUN_0060bef0(unsigned int n);
-    void FUN_004b0310(unsigned int i, const S_00a5eb20_Ptr& e);
-    unsigned int FUN_00a5eb20(const S_00a5eb20_Ptr& e);
+    void NiTArray_SetSize_2(unsigned int n);
+    void NiTArray_SetAt(unsigned int i, const S_00a5eb20_Ptr& e);
+    unsigned int NiTArray_AddFirstEmpty_2(const S_00a5eb20_Ptr& e);
 };
 // Adds a ref-counted pointer to the array: reuses the first null slot or appends, growing the array if needed, and returns its index or -1 for a null pointer.
 // @fnv 0x00a5eb20
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::AddFirstEmpty | BSPortalGraph.obj | fnv360_0822_retail, call_seq, high
 // pdb params: element
-unsigned int S_00a5eb20_Arr::FUN_00a5eb20(const S_00a5eb20_Ptr& e)
+unsigned int S_00a5eb20_Arr::NiTArray_AddFirstEmpty_2(const S_00a5eb20_Ptr& e)
 {
     if (e == S_00a5eb20_Ptr(0))
         return (unsigned int)-1;
@@ -1785,8 +1785,8 @@ unsigned int S_00a5eb20_Arr::FUN_00a5eb20(const S_00a5eb20_Ptr& e)
     }
     unsigned int index = m_usESize;
     if (index >= m_usMaxSize)
-        FUN_0060bef0(m_usGrowBy + index);
-    FUN_004b0310(index, e);
+        NiTArray_SetSize_2(m_usGrowBy + index);
+    NiTArray_SetAt(index, e);
     return index;
 }
 
@@ -1820,11 +1820,11 @@ struct NiEqAVObject
 struct NiNodeEq : NiNode
 {
     bool NiAVObject_IsEqual(NiAVObject* pkObject);
-    bool FUN_00a5e600(NiAVObject* pkObject);
+    bool NiNode_IsEqual(NiAVObject* pkObject);
 };
 // @fnv 0x00a5e600
-// Proposed name (inferred, medium confidence): NiNode::IsEqual
-bool NiNodeEq::FUN_00a5e600(NiAVObject* pkObject)
+// name: inferred, medium confidence: NiNode::IsEqual
+bool NiNodeEq::NiNode_IsEqual(NiAVObject* pkObject)
 {
     if (!NiAVObject_IsEqual(pkObject))
         return false;
@@ -1904,17 +1904,17 @@ class NodeA5E8
     unsigned short m_usMaxSize;
     unsigned short m_usSize;
 
-    void FUN_00a5a900(NiStreamA5E8& kStream);
-    void FUN_00a5e880(NiStreamA5E8& kStream);
+    void NiAVObject_SaveBinary(NiStreamA5E8& kStream);
+    void NiNode_SaveBinary(NiStreamA5E8& kStream);
 };
 
 // Saves the node's size, child link IDs, and a terminating zero to the stream after calling the base save routine.
 // @fnv 0x00a5e880
 // pdb: NiNode::SaveBinary | NiNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void NodeA5E8::FUN_00a5e880(NiStreamA5E8& kStream)
+void NodeA5E8::NiNode_SaveBinary(NiStreamA5E8& kStream)
 {
-    FUN_00a5a900(kStream);
+    NiAVObject_SaveBinary(kStream);
     unsigned int ItemUpdateArray = m_usSize;
     NiStreamSaveBinaryA5E8(*kStream.m_pBackingStream, ItemUpdateArray);
     for (unsigned int i = 0; i < ItemUpdateArray; i++)
@@ -2075,7 +2075,7 @@ struct NiRefA
 struct S00a5e690_sub
 {
     unsigned int m_u00;
-    void __declspec(noinline) FUN_00869260(NiRefA*& out, unsigned int index);
+    void __declspec(noinline) NiTArray_RemoveAt(NiRefA*& out, unsigned int index);
 };
 
 struct S00a5e690_Obj
@@ -2127,13 +2127,14 @@ struct S00a5e690_Obj
     void GetChild(unsigned int index, NiRefA** out);
 };
 
-void S00a5e690_sub::FUN_00869260(NiRefA*& out, unsigned int index)
+void S00a5e690_sub::NiTArray_RemoveAt(NiRefA*& out, unsigned int index)
 {
     out = reinterpret_cast<NiRefA*>(index);
 }
 
 // Returns the child at index via out, releasing the previous value and any temporary reference.
 // @fnv 0x00a5e690
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiNode::DetachChildAt | NiNode.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: NiNode::DetachChild)
 // pdb params: i, aspAVObject
 void S00a5e690_Obj::GetChild(unsigned int index, NiRefA** out)
@@ -2148,7 +2149,7 @@ void S00a5e690_Obj::GetChild(unsigned int index, NiRefA** out)
             incFn(&n->m_uiRefCount);
             n->m_i18 = 0;
             NiRefA*& slot = reinterpret_cast<NiRefA*&>(index);
-            m_sub.FUN_00869260(slot, iIndex);
+            m_sub.NiTArray_RemoveAt(slot, iIndex);
             NiRefA* r = slot;
             if (r != 0)
             {
@@ -2291,7 +2292,7 @@ struct ChildArray
     {
         return m_pBase[i];
     }
-    RawPtr FUN_00869260(unsigned int i) throw();
+    RawPtr NiTArray_RemoveAt(unsigned int i) throw();
 };
 struct NodeStandIn
 {
@@ -2302,12 +2303,12 @@ struct NodeStandIn
     unsigned int unk64, unk68, unk6c, unk70, unk74, unk78, unk7c, unk80;
     unsigned int unk84, unk88, unk8c, unk90, unk94, unk98;
     ChildArray m_kChildren;  // src: FNV360_PDB +0x9C (old: m_kChildList)
-    void FUN_00a5e780(RefObj* pkChild, RefPtr& pChild);
+    void NiNode_DetachChild(RefObj* pkChild, RefPtr& pChild);
 };
 // @fnv 0x00a5e780
 // pdb: NiNode::DetachChild | NiNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkChild, aspAVObject
-void NodeStandIn::FUN_00a5e780(RefObj* pkChild, RefPtr& spRemovedChild)
+void NodeStandIn::NiNode_DetachChild(RefObj* pkChild, RefPtr& spRemovedChild)
 {
     for (unsigned int i = 0; i < m_kChildren.GetSize(); i++)
     {
@@ -2315,7 +2316,7 @@ void NodeStandIn::FUN_00a5e780(RefObj* pkChild, RefPtr& spRemovedChild)
         if (spChild && spChild == pkChild)
         {
             spChild->m_pkParent = 0;
-            m_kChildren.FUN_00869260(i);
+            m_kChildren.NiTArray_RemoveAt(i);
             spRemovedChild = spChild;
             return;
         }
@@ -2392,7 +2393,7 @@ struct Stream
 
 struct ObjectArray
 {
-    void FUN_0060bef0(unsigned int uiSize);
+    void NiTArray_SetSize_2(unsigned int uiSize);
 };
 
 class Node
@@ -2516,7 +2517,7 @@ void Node::ReadChildListFromStream(Stream* pkStream)
     unsigned int ItemUpdateArray = pkStream->NiStream_GetNumberOfLinkIDs();
     if (ItemUpdateArray)
     {
-        m_kChildren.FUN_0060bef0(ItemUpdateArray);
+        m_kChildren.NiTArray_SetSize_2(ItemUpdateArray);
         for (unsigned int i = 0; i < ItemUpdateArray; i++)
         {
             Object* pkChild = pkStream->FUN_00a63430();
@@ -2575,15 +2576,15 @@ struct ChildArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0060bef0(unsigned int uiSize) throw();
-    void FUN_004b0310(unsigned int uiIndex, const HeldChild& element) throw();
-    void FUN_00a5eb20(const HeldChild& element) throw();
+    void NiTArray_SetSize_2(unsigned int uiSize) throw();
+    void NiTArray_SetAt(unsigned int uiIndex, const HeldChild& element) throw();
+    void NiTArray_AddFirstEmpty_2(const HeldChild& element) throw();
     void Add(const HeldChild& element) throw()
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            FUN_0060bef0(uiIndex + m_usGrowBy);
-        FUN_004b0310(uiIndex, element);
+            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
+        NiTArray_SetAt(uiIndex, element);
     }
 };
 
@@ -2629,7 +2630,7 @@ struct ChildNode
     int unk94;
     int unk98;
     ChildArray m_kChildren;  // src: FNV360_PDB +0x9C (old: m_kChildList)
-    void FUN_00a5ed10(ChildObj* pkChild, bool firstAvailable) throw();
+    void NiNode_AttachChild(ChildObj* pkChild, bool firstAvailable) throw();
 };
 
 struct HeldChild
@@ -2656,7 +2657,7 @@ struct HeldChild
     }
 };
 
-void ChildArray::FUN_004b0310(unsigned int uiIndex, const HeldChild& element) throw()
+void ChildArray::NiTArray_SetAt(unsigned int uiIndex, const HeldChild& element) throw()
 {
     if (uiIndex >= m_usSize)
     {
@@ -2681,7 +2682,7 @@ void ChildArray::FUN_004b0310(unsigned int uiIndex, const HeldChild& element) th
             element.object->IncRefCount();
     }
 }
-void ChildArray::FUN_00a5eb20(const HeldChild& element) throw()
+void ChildArray::NiTArray_AddFirstEmpty_2(const HeldChild& element) throw()
 {
     if (!element.object)
         return;
@@ -2709,7 +2710,7 @@ void ChildArray::FUN_00a5eb20(const HeldChild& element) throw()
 // @fnv 0x00a5ed10
 // pdb: NiNode::AttachChild | NiNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkChild, bFirstAvail
-void ChildNode::FUN_00a5ed10(ChildObj* pkChild, bool firstAvailable)
+void ChildNode::NiNode_AttachChild(ChildObj* pkChild, bool firstAvailable)
 {
     if (pkChild)
     {
@@ -2717,7 +2718,7 @@ void ChildNode::FUN_00a5ed10(ChildObj* pkChild, bool firstAvailable)
         pkChild->NiAVObject_AttachParent(this);
         if (firstAvailable)
         {
-            m_kChildren.FUN_00a5eb20(pkChild);
+            m_kChildren.NiTArray_AddFirstEmpty_2(pkChild);
         }
         else
         {

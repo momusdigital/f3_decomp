@@ -6,34 +6,36 @@
 struct S_0043b7f0 { void FUN_0043b7f0(char*, int); };
 extern S_0043b7f0 DAT_01073a68;
 extern char DAT_00dfc0c0;
-void __cdecl FUN_00d94930();
+void __cdecl Destroy_BSFaceGenManager_uiNumActorsAllowedToMorph();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
 extern S_0043b7f0 DAT_01075d60;
 extern char DAT_00e04560;
 void __cdecl FUN_00d959d0();
 extern S_0043b7f0 DAT_010f2e1c;
 extern char DAT_00e33064;
-void __cdecl FUN_00d98c30();
+void __cdecl Destroy_bhkRagdollController_iNumFramesFootEaseOut();
 
 // pdb: `dynamic initializer for 'BSFaceGenManager::uiEGTClampSize'' | BSFaceGenManager.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSFaceGenManager::uiNumActorsAllowedToMorph'')
 void FUN_00cdf4c0()
 {
     DAT_01073a68.FUN_0043b7f0(&DAT_00dfc0c0, 30);
-    FUN_00c00d1f(FUN_00d94930);
+    FUN_00c00d1f(Destroy_BSFaceGenManager_uiNumActorsAllowedToMorph);
 }
 
 // pdb: `dynamic initializer for 'iConsoleTextXPos'' | MenuConsole.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6f10()
+// name: invented
+void InitSetting_iConsoleTextXPos_Menu()
 {
     DAT_01075d60.FUN_0043b7f0(&DAT_00e04560, 30);
     FUN_00c00d1f(FUN_00d959d0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::iNumFramesFootEaseOut'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02730()
+// name: invented
+void InitSetting_iNumFramesFootEaseOut_FootIK()
 {
     DAT_010f2e1c.FUN_0043b7f0(&DAT_00e33064, 30);
-    FUN_00c00d1f(FUN_00d98c30);
+    FUN_00c00d1f(Destroy_bhkRagdollController_iNumFramesFootEaseOut);
 }
 
 // ---- family f092

@@ -165,7 +165,7 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
 
 // Rotates 'rotation' so that it no longer twists about twistAxis.
 // pdb: hkRemoveTwist | hkaPoseMatchingUtility.obj | tesv_win, call_seq, medium
-static void FUN_009604c0(const hkVector4& twistAxis, hkQuaternion& rotation)
+static void hkRemoveTwist(const hkVector4& twistAxis, hkQuaternion& rotation)
 {
     hkVector4 perp;
     perp.setZero4();
@@ -187,8 +187,8 @@ static void FUN_009604c0(const hkVector4& twistAxis, hkQuaternion& rotation)
 }
 
 // Callers in the same file (the real ones are the hkaPoseMatchingUtility pose functions).
-void hkRemoveTwistCallerStandIn(const hkVector4& a, hkQuaternion& q) { FUN_009604c0(a, q); }
-void hkRemoveTwistCallerStandIn2(const hkVector4* a, hkQuaternion* q) { FUN_009604c0(a[1], q[2]); }
+void hkRemoveTwistCallerStandIn(const hkVector4& a, hkQuaternion& q) { hkRemoveTwist(a, q); }
+void hkRemoveTwistCallerStandIn2(const hkVector4* a, hkQuaternion* q) { hkRemoveTwist(a[1], q[2]); }
 
 } // namespace f3h_009604c0
 }   // namespace f3m_009604c0

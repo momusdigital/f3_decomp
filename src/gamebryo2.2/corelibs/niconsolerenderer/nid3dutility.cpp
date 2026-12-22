@@ -27,7 +27,7 @@ struct SplitPathOutputBuffers
 // @fnv 0x00e98430
 // pdb: NiD3DUtility::GetFileExtension | NiD3DUtility.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pcFilename, pcExt, uiMaxLen
-bool __cdecl FUN_00e98430(const char* pcFilename, char* pcDest, unsigned int uiDestSize)
+bool __cdecl NiD3DUtility_GetFileExtension(const char* pcFilename, char* pcDest, unsigned int uiDestSize)
 {
     SplitPathOutputBuffers buffers;
     unsigned int uiLen;

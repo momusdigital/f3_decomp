@@ -22,7 +22,7 @@ public:
 class BGSPlaceableWater : public TESForm {
 public:
     bool CompareBaseW(BGSPlaceableWater* other);
-    bool FUN_004a5d30(TESForm* other);
+    bool Compare(TESForm* other);
     int unk18;
     int unk1C;
     int unk20;
@@ -41,7 +41,7 @@ public:
 
 // pdb: BGSPlaceableWater::Compare | BGSPlaceableWater.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool BGSPlaceableWater::FUN_004a5d30(TESForm* other)
+bool BGSPlaceableWater::Compare(TESForm* other)
 {
     BGSPlaceableWater* otherWater = dynamic_cast<BGSPlaceableWater*>(other);
     if (!otherWater)
@@ -60,8 +60,8 @@ namespace f3m_004bfd80 {
 
 class EntryHeap {
 public:
-    void* FUN_0086b930(size_t size);
-    void FUN_0086ba60(void* pointer);
+    void* MemoryManager_Allocate(size_t size);
+    void MemoryManager_Deallocate(void* pointer);
 };
 extern EntryHeap DAT_01090a78;
 class FUN_00456190 {
@@ -153,14 +153,14 @@ public:
     unsigned int unk18, unk1C, unk20, unk24, unk28, unk2C;
     RegisteredEntry() { type = 0x61; memset(&unk18, 0, 6 * sizeof(unk18)); }
     virtual ~RegisteredEntry();
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* pointer) { DAT_01090a78.FUN_0086ba60(pointer); }
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* pointer) { DAT_01090a78.MemoryManager_Deallocate(pointer); }
 };
 extern RegisteredEntry* DAT_01070ac0;
 extern const char DAT_00dcb7d0[];
 class EntryRegistry {
 public:
-    void FUN_00444630(RegisteredEntry* entry);
+    void TESDataHandler_AddFormToDataHandler(RegisteredEntry* entry);
 };
 extern EntryRegistry* DAT_0106cdcc;
 // pdb: BGSEncounterZone::CreateNoZone | BGSEncounterZone.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
@@ -169,7 +169,7 @@ void BGSEncounterZone_CreateNoZone() {
         DAT_01070ac0 = new RegisteredEntry;
         DAT_01070ac0->Configure(0x1e, true);
         DAT_01070ac0->SetName(DAT_00dcb7d0);
-        DAT_0106cdcc->FUN_00444630(DAT_01070ac0);
+        DAT_0106cdcc->TESDataHandler_AddFormToDataHandler(DAT_01070ac0);
     }
 }
 
@@ -186,12 +186,12 @@ extern const float DAT_00db9568;
 namespace f3m_004a8c80 {
 namespace f3m_004a8c80 {
 
-unsigned int __fastcall FUN_004a8bb0(void* a, void* b, int c);
+unsigned int __fastcall BGSTerminal_GetHackDifficultyLockLevel(void* a, void* b, int c);
 
 // pdb: BGSTerminal::GetMinSkillRequiredToHack | BGSTerminal.obj | fnv360_0822_debug, call_seq + bridge(call_gap|call_seq), high
 float __fastcall BGSTerminal_GetMinSkillRequiredToHack(void* a, void* b, int c)
 {
-    switch (FUN_004a8bb0(a, b, c)) {
+    switch (BGSTerminal_GetHackDifficultyLockLevel(a, b, c)) {
     case 0: return DAT_01076230;
     case 1: return DAT_01076270;
     case 2: return DAT_01076284;
@@ -380,7 +380,7 @@ struct File {
     unsigned char TESFile_GetTESForm();
     int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    void FUN_00447d60(void*,unsigned);
+    void TESFile_GetChunkData_2(void*,unsigned);
 };
 struct Data {
     unsigned flags; unsigned short value,unk06;
@@ -390,7 +390,7 @@ struct Data {
     static void Swap32(unsigned* value) { *value=_byteswap_ulong(*value); }
     void Swap() { Swap16(&value); Swap32(&unk08); Swap32(&unk0c); Swap32(&unk10); Swap32(&unk14); Swap32(&unk18); }
 };
-void __cdecl FUN_00458210(void*,File*);
+void __cdecl TESModel_LoadModelChunk(void*,File*);
 struct Form {
     virtual void vf000();
     virtual void vf001();
@@ -488,32 +488,32 @@ struct Form {
     unsigned unk40;
     unsigned unk44;
     Data data;
-    void FUN_00454410(File*);
+    void TESForm_LoadForm_2(File*);
     void TESForm_SetInitialized(int);
     void TESForm_LoadData(File*,void*,unsigned);
-    bool FUN_004ae610(File*);
+    bool TESGrass_Load(File*);
 };
 // pdb: TESGrass::Load | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Form::FUN_004ae610(File* file) {
+bool Form::TESGrass_Load(File* file) {
     if(file->TESFile_GetTESForm()!=0x24) return false;
     Data* contents=&data;
     memset(contents,0,sizeof(*contents));
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     TESForm_SetInitialized(0);
     int chunk=file->TESFile_GetTESChunk();
     while(chunk) {
         switch(chunk) {
         case 0x44494445: {
             char* buffer=(char*)_alloca(file->chunkSize);
-            file->FUN_00447d60(buffer,0x200);
+            file->TESFile_GetChunkData_2(buffer,0x200);
             SetEditorID(buffer);
             break;
         }
         case 0x41544144: TESForm_LoadData(file,contents,0x20); break;
         case 0x444e424f: LoadBounds(file); break;
         case 0x4c444f4d:
-        case 0x54444f4d: FUN_00458210(this ? reinterpret_cast<char*>(this)+0x30:0,file); break;
+        case 0x54444f4d: TESModel_LoadModelChunk(this ? reinterpret_cast<char*>(this)+0x30:0,file); break;
         }
         if(chunk==0x41544144 && file->swapEndian) contents->Swap();
         if(!file->TESFile_NextChunk()) break;
@@ -532,30 +532,30 @@ namespace f3m_004bb210 {
 extern "C" void* __cdecl _alloca(size_t);
 namespace Tree2361 {
 inline void endian(float* p){unsigned* bits=(unsigned*)p;*bits=_byteswap_ulong(*bits);}
-struct File { char unknown000[0x25c]; unsigned size; char unknown260[0x39]; bool endian; unsigned char TESFile_GetTESForm(); int TESFile_GetTESChunk(); bool TESFile_NextChunk(); bool FUN_00447d60(void*,unsigned); };
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
-struct Seed { unsigned value; static void* operator new[](size_t n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete[](void*p){DAT_01090a78.FUN_0086ba60(p);} };
-struct Seeds {char unknown[16];void FUN_0076e130(); void FUN_00ab9e10(const unsigned&);};
+struct File { char unknown000[0x25c]; unsigned size; char unknown260[0x39]; bool endian; unsigned char TESFile_GetTESForm(); int TESFile_GetTESChunk(); bool TESFile_NextChunk(); bool TESFile_GetChunkData_2(void*,unsigned); };
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
+struct Seed { unsigned value; static void* operator new[](size_t n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete[](void*p){DAT_01090a78.MemoryManager_Deallocate(p);} };
+struct Seeds {char unknown[16];void FUN_0076e130(); void NiTArray_Add(const unsigned&);};
 struct Data {float curvature,angle,dimming,rock,rustle; int shadowRadius;float speed,leaf;void FUN_00409ea0();};
 struct Tree;
 struct Vtable {void* unknown000[56];void (__thiscall* bounds)(Tree*,File*);void* unknown0e4[20];void (__thiscall* editor)(Tree*,char*);};
-void __cdecl FUN_00458210(void*,File*);void __cdecl TESTexture_LoadTextureChunk(void*,File*);void __cdecl FUN_0044c110(void*,File*);
-struct Tree { Vtable* vt; char unknown004[0x2c];char model[0x18];char texture[0xc];char destructible[8];Seeds seeds;Data data;float billboard[2];void FUN_00454410(File*);bool FUN_004bb210(File*);};
+void __cdecl TESModel_LoadModelChunk(void*,File*);void __cdecl TESTexture_LoadTextureChunk(void*,File*);void __cdecl BGSDestructibleObjectForm_LoadChunk(void*,File*);
+struct Tree { Vtable* vt; char unknown004[0x2c];char model[0x18];char texture[0xc];char destructible[8];Seeds seeds;Data data;float billboard[2];void TESForm_LoadForm_2(File*);bool TESObjectTREE_Load(File*);};
 // pdb: TESObjectTREE::Load | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Tree::FUN_004bb210(File*file){
+bool Tree::TESObjectTREE_Load(File*file){
  if(file->TESFile_GetTESForm()!=37)return false;
- FUN_00454410(file);
+ TESForm_LoadForm_2(file);
  while(int chunk=file->TESFile_GetTESChunk()){
  switch(chunk){
- case 0x44494445:{char*id=(char*)_alloca(file->size);file->FUN_00447d60(id,512);vt->editor(this,id);break;}
+ case 0x44494445:{char*id=(char*)_alloca(file->size);file->TESFile_GetChunkData_2(id,512);vt->editor(this,id);break;}
  case 0x444e424f:vt->bounds(this,file);break;
- case 0x4c444f4d:case 0x54444f4d:FUN_00458210(this?model:0,file);break;
+ case 0x4c444f4d:case 0x54444f4d:TESModel_LoadModelChunk(this?model:0,file);break;
  case 0x4e4f4349:TESTexture_LoadTextureChunk(this?texture:0,file);break;
- case 0x54534544:case 0x44545344:FUN_0044c110(this?destructible:0,file);break;
- case 0x4d414e53:{unsigned size=file->size;if(!size || size%4)break;unsigned count=size/4;Seed*values=new Seed[count];memset(values,0,size);file->FUN_00447d60(values,size);seeds.FUN_0076e130();for(unsigned i=0;i<count;++i){if(file->endian)values[i].value=_byteswap_ulong(values[i].value);if(values[i].value>0)seeds.FUN_00ab9e10(values[i].value);}delete[]values;break;}
- case 0x4d414e43:if(file->size!=sizeof(Data))break;file->FUN_00447d60(&data,sizeof(Data));if(file->endian)data.FUN_00409ea0();if(data.shadowRadius<0)data.shadowRadius=128;break;
- case 0x4d414e42:if(file->size!=8)break;file->FUN_00447d60(billboard,8);if(file->endian){endian(&billboard[0]);endian(&billboard[1]);}break;
+ case 0x54534544:case 0x44545344:BGSDestructibleObjectForm_LoadChunk(this?destructible:0,file);break;
+ case 0x4d414e53:{unsigned size=file->size;if(!size || size%4)break;unsigned count=size/4;Seed*values=new Seed[count];memset(values,0,size);file->TESFile_GetChunkData_2(values,size);seeds.FUN_0076e130();for(unsigned i=0;i<count;++i){if(file->endian)values[i].value=_byteswap_ulong(values[i].value);if(values[i].value>0)seeds.NiTArray_Add(values[i].value);}delete[]values;break;}
+ case 0x4d414e43:if(file->size!=sizeof(Data))break;file->TESFile_GetChunkData_2(&data,sizeof(Data));if(file->endian)data.FUN_00409ea0();if(data.shadowRadius<0)data.shadowRadius=128;break;
+ case 0x4d414e42:if(file->size!=8)break;file->TESFile_GetChunkData_2(billboard,8);if(file->endian){endian(&billboard[0]);endian(&billboard[1]);}break;
  }
  if(!file->TESFile_NextChunk())break;
  }
@@ -973,11 +973,11 @@ struct Weapon {
     void Initialize(ChunkFile*);
     void Reset(int);
     void LoadData(ChunkFile*, int, int);
-    bool FUN_004bd470(ChunkFile* file);
+    bool TESObjectWEAP_Load(ChunkFile* file);
 };
 // pdb: TESObjectWEAP::Load | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Weapon::FUN_004bd470(ChunkFile* file) {
+bool Weapon::TESObjectWEAP_Load(ChunkFile* file) {
     if (file->Type() != 0x28) return false;
     Initialize(file);
     Reset(0);

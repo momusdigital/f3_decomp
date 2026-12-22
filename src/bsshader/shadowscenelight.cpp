@@ -267,7 +267,7 @@ struct GlobalObjectO2_00b9fda0
 
 // @fnv 0x00ba00e0
 // pdb: ShadowSceneLight::`scalar deleting destructor' | ShadowSceneLight.obj | fnv360_0822_retail, caller_sim, medium
-GlobalObjectO2_00b9fda0* __fastcall FUN_00ba00e0(GlobalObjectO2_00b9fda0* this_ptr, int /*edx*/, int param2)
+GlobalObjectO2_00b9fda0* __fastcall ShadowSceneLight_ScalarDeletingDestructor(GlobalObjectO2_00b9fda0* this_ptr, int /*edx*/, int param2)
 {
     this_ptr->~GlobalObjectO2_00b9fda0();
     if (param2 & 1)
@@ -387,17 +387,17 @@ struct List_b9fcc0
         }
         return 0;
     }
-    RefPtr_b9fcc0 FUN_00b9efa0(void*& kPos);
-    RefPtr_b9fcc0 FUN_00b9fcc0(const RefPtr_b9fcc0& element);
+    RefPtr_b9fcc0 NiTPointerListBase_RemovePos_2(void*& kPos);
+    RefPtr_b9fcc0 NiTPointerListBase_Remove_2(const RefPtr_b9fcc0& element);
 };
 
 // @fnv 0x00b9fcc0
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiProperty> >::Remove | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: element
-RefPtr_b9fcc0 List_b9fcc0::FUN_00b9fcc0(const RefPtr_b9fcc0& element)
+RefPtr_b9fcc0 List_b9fcc0::NiTPointerListBase_Remove_2(const RefPtr_b9fcc0& element)
 {
     void* kPos = FindPos(element);
-    return kPos ? FUN_00b9efa0(kPos) : element;
+    return kPos ? NiTPointerListBase_RemovePos_2(kPos) : element;
 }
 
 struct ListItem_b9e850
@@ -508,7 +508,7 @@ struct FencePtr
 };
 struct FUN_00c1b4a0_holder
 {
-    void FUN_00c1b4a0(FencePtr*);
+    void NiTPointerListBase_AddHead_2(FencePtr*);
 };
 struct FUN_00b9fba0_s
 {
@@ -525,7 +525,7 @@ void FUN_00b9fba0_s::FUN_00b9fba0()
         fence = reinterpret_cast<NiAVObject*>(new FUN_00a74480(0));
         fence->SetName("fence");
     }
-    reinterpret_cast<FUN_00c1b4a0_holder*>(self + 0xe0)->FUN_00c1b4a0(&fence);
+    reinterpret_cast<FUN_00c1b4a0_holder*>(self + 0xe0)->NiTPointerListBase_AddHead_2(&fence);
     *reinterpret_cast<int*>(self + 0x138) = *reinterpret_cast<int*>(self + 0xe0);
 }
 
@@ -590,6 +590,7 @@ struct FUN_00b9bc50_t
 
 // Computes a light's attenuation at apPoint from its dimmed color and distance/radius falloff, storing and returning the result at this+0xc.
 // @fnv 0x00b9bc50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ShadowSceneLight::GetLuminanceAtPoint | ShadowSceneLight.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apPoint, apIgnore
 float FUN_00b9bc50_t::ComputeLightAttenuation(V3 apPoint, NiLight* apIgnore)
@@ -616,11 +617,11 @@ struct BSTextureManager;
 extern BSTextureManager* DAT_011f91a8;
 struct LightD
 {
-    void FUN_00b9ef30();
+    void ShadowSceneLight_RemoveAllTriShapes();
 };
 struct ShadowRendererView
 {
-    void FUN_00b6d4c0(BSRenderedTexture* pTexture);
+    void BSTextureManager_ReturnFrustumShadowTexture(BSRenderedTexture* pTexture);
 };
 
 struct ShadowSceneArrayView
@@ -717,15 +718,16 @@ struct FUN_00b9f0c0_cls : public NiRefObject
 };
 
 // @fnv 0x00b9f0c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ShadowSceneLight::~ShadowSceneLight | ShadowSceneLight.obj | fnv360_0822_retail, caller_sim, low
 FUN_00b9f0c0_cls::~FUN_00b9f0c0_cls()
 {
-    ((LightD*)this)->FUN_00b9ef30();
+    ((LightD*)this)->ShadowSceneLight_RemoveAllTriShapes();
     m_spShadowTexture = 0;
     m_pMenuLight = 0;
     if (m_spLightRenderedTexture.m_pObject)
     {
-        reinterpret_cast<ShadowRendererView*>(DAT_011f91a8)->FUN_00b6d4c0(m_spLightRenderedTexture.m_pObject);
+        reinterpret_cast<ShadowRendererView*>(DAT_011f91a8)->BSTextureManager_ReturnFrustumShadowTexture(m_spLightRenderedTexture.m_pObject);
     }
     m_spLightRenderedTexture = 0;
     m_usEnabledState = 0;
@@ -991,7 +993,7 @@ struct FUN_00a69400
 {
     virtual void slot0();
     FUN_00a69400(void*);
-    void FUN_00a694a0(void*);
+    void NiCullingProcess_SetFrustum(void*);
     int unk04;
     int unk08;
     int unk0C;
@@ -1142,14 +1144,14 @@ struct LightView : NiRefObject
     void* unk138;
     AccumulatorView* unk13C;
     void RenderFaces();
-    void FUN_00bd7200(int);
+    void BSCubeMapCamera_SetupTransformation(int);
     void CullScene(WaterView*);
-    void FUN_00a59c60(UpdateView&);
+    void NiAVObject_Update(UpdateView&);
 };
 void FUN_00b6b8d0(unsigned int, void*);
 void FUN_00b6bee0(LightView*, void*, BSCullingProcess*);
-void FUN_00b6c0d0(LightView*, AccumulatorView*, int);
-void FUN_00b71360(unsigned int, WaterView*, float);
+void BSShaderUtil_RenderScene(LightView*, AccumulatorView*, int);
+void BSShaderLightingProperty_SetLight(unsigned int, WaterView*, float);
 void FUN_00b6b790();
 // @fnv 0x00bd77c0
 // pdb: BSCubeMapCamera::ClickCubeMap | BSCubeMapCamera.obj | fnv360_1110_retail, call_seq, medium
@@ -1166,7 +1168,7 @@ void LightView::RenderFaces()
     }
     for (int face = 0; face < 6; ++face)
     {
-        FUN_00bd7200(face);
+        BSCubeMapCamera_SetupTransformation(face);
         NiRefObject* texture = (unk130 ? unk130->unk30 : NiPointer<NiRefObject>());
         TextureView* pTextureView = (TextureView*)texture;
         pTextureView->unk48 = face;
@@ -1197,7 +1199,7 @@ void LightView::RenderFaces()
         if (!(unsigned short)(uiFaceBit & uiFaceMask))
         {
             UpdateView updateView;
-            FUN_00a59c60(updateView);
+            NiAVObject_Update(updateView);
             if (DAT_011f91b8 != 7)
             {
                 if (unk138)
@@ -1209,7 +1211,7 @@ void LightView::RenderFaces()
                     BSCullingProcess cullingProcess(0);
                     cullingProcess.unk0C = (int)this;
                     void* list = &unkDC;
-                    cullingProcess.FUN_00a694a0(list);
+                    cullingProcess.NiCullingProcess_SetFrustum(list);
                     AccumulatorView* pAccumulator = unk13C;
                     if (cullingProcess.unkC4 != pAccumulator)
                     {
@@ -1222,7 +1224,7 @@ void LightView::RenderFaces()
                     void* scene = unk138;
                     FUN_00b6bee0(this, scene, &cullingProcess);
                     AccumulatorView* pCurrentAccumulator = unk13C;
-                    FUN_00b6c0d0(this, pCurrentAccumulator, 0);
+                    BSShaderUtil_RenderScene(this, pCurrentAccumulator, 0);
                     if (cullingProcess.unkC4)
                     {
                         cullingProcess.unkC4->DecRefCount();
@@ -1232,7 +1234,7 @@ void LightView::RenderFaces()
             }
             else if (unk134)
             {
-                FUN_00b71360(0, unk134, 1.0f);
+                BSShaderLightingProperty_SetLight(0, unk134, 1.0f);
                 unk130 = (TextureView*)unk134->unk10C;
                 CullScene(unk134);
             }
@@ -1555,12 +1557,12 @@ class LightD
     int unk128;
     ShadowSceneLightList m_kList2;
 
-    void FUN_00b9ef30();
+    void ShadowSceneLight_RemoveAllTriShapes();
 };
 
 // Iterates m_kList1, calls AddWatcher on each lighting property, then removes all entries from m_kList1 and m_kList2.
 // @fnv 0x00b9ef30
-void LightD::FUN_00b9ef30()
+void LightD::ShadowSceneLight_RemoveAllTriShapes()
 {
     NodeB9E* pkPos = m_kList1.GetHeadPos();
     while (pkPos)
@@ -1593,14 +1595,14 @@ struct RemovalList
     RefPtr_b9fcc0 RemoveHead();
     RefPtr_b9fcc0 RemoveTail();
     void FreeItem(ListItem_b9fcc0*);
-    RefPtr_b9fcc0 FUN_00b9efa0(void*& position);
+    RefPtr_b9fcc0 NiTPointerListBase_RemovePos_2(void*& position);
 };
 
 // Removes the ListItem_b9fcc0 at position, updating the position pointer to the next item, and returns the removed RefPtr_b9fcc0 element.
 // @fnv 0x00b9efa0
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiAVObject> >::RemovePos | BSPortalGraph.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: kPos
-RefPtr_b9fcc0 RemovalList::FUN_00b9efa0(void*& position)
+RefPtr_b9fcc0 RemovalList::NiTPointerListBase_RemovePos_2(void*& position)
 {
     ListItem_b9fcc0* item = (ListItem_b9fcc0*)position;
     if (item == m_pkHead)
@@ -1650,7 +1652,7 @@ struct ShadowVector : NiPoint3
         return *this;
     }
     void FUN_004a0c10();
-    ShadowVector* FUN_0053d1a0(ShadowVector*, const ShadowVector&) const;
+    ShadowVector* NiPoint3_UnitCross(ShadowVector*, const ShadowVector&) const;
     ShadowVector& FUN_0063c8a0(const ShadowVector&);
 };
 struct ShadowTransform
@@ -1701,7 +1703,7 @@ struct NiMemObjectAllocation
 struct ShadowManager
 {
     BSRenderedTexture* ActivatePending();
-    void FUN_00b6d4c0(BSRenderedTexture*);
+    void BSTextureManager_ReturnFrustumShadowTexture(BSRenderedTexture*);
 };
 struct ShadowAccumulator : BSShaderAccumulator
 {
@@ -1872,7 +1874,7 @@ struct List_b9f480
         return r;
     }
     void MoveNodeBefore(Node_b9f480*, Node_b9f480*);
-    void FUN_00c1b4a0(GeomHolder_b9f480*);
+    void NiTPointerListBase_AddHead_2(GeomHolder_b9f480*);
 };
 struct ShadowSceneLight_b9f480
 {
@@ -2013,7 +2015,7 @@ void ShadowSceneLight_b9f480::AddGeometry(Geom_b9f480* geometry) {
 namespace fnv_00b9f780 {
 struct RenderPassSetup
 {
-    void FUN_00ba3130(int, int);
+    void MTRenderingSystem_WaitOnThreadStage(int, int);
 };
 extern RenderPassSetup g_01200088;
 struct RenderColor
@@ -2891,14 +2893,14 @@ struct PassRenderer
     void SetFromCamera(PassCamera*);
 };
 extern PassRenderer* DAT_011f9508;
-void FUN_00b6c0d0(NiCamera*, PassAccumulator*, int);
+void BSShaderUtil_RenderScene(NiCamera*, PassAccumulator*, int);
 void __stdcall FUN_00ee6de0(D3DXMATRIX*, D3DXMATRIX*, D3DXMATRIX*);
 void FUN_00b6b790();
 extern int DAT_011f91b0;
 struct PassTextureManager
 {
     BSRenderedTexture* ActivatePending();
-    void FUN_00b6d4c0(BSRenderedTexture*);
+    void BSTextureManager_ReturnFrustumShadowTexture(BSRenderedTexture*);
 };
 extern PassTextureManager* DAT_011f91a8;
 struct ImageSpaceTexture
@@ -2937,7 +2939,7 @@ struct PassDebug
 {
     void AddTexture(void*);
 };
-PassDebug* __cdecl FUN_00b55560(int);
+PassDebug* __cdecl BSShaderManager_GetShader(int);
 struct ShadowPass : ShadowSceneLight
 {
     void FUN_00b9f780(PassContext*, int);
@@ -2948,7 +2950,7 @@ struct ShadowPass : ShadowSceneLight
 // pdb params: arCuller, aiIndex
 void ShadowPass::FUN_00b9f780(PassContext* context, int pass)
 {
-    g_01200088.FUN_00ba3130(1, pass + 17);
+    g_01200088.MTRenderingSystem_WaitOnThreadStage(1, pass + 17);
     RenderColor previous = DAT_011a9bd0;
     DAT_011f4748->GetColor(&previous);
     {
@@ -2960,7 +2962,7 @@ void ShadowPass::FUN_00b9f780(PassContext* context, int pass)
     context->accum = reinterpret_cast<PassAccumulator*>(m_spShadowShaderAccumulator.m_pObject);
     PassAccumulator* renderAccum = reinterpret_cast<PassAccumulator*>(m_spShadowShaderAccumulator.m_pObject);
     NiCamera* renderCamera = m_pCamera.m_pObject;
-    FUN_00b6c0d0(renderCamera, renderAccum, 0);
+    BSShaderUtil_RenderScene(renderCamera, renderAccum, 0);
     {
         PassAccumulator* accum = reinterpret_cast<PassAccumulator*>(m_spShadowShaderAccumulator.m_pObject);
         if (accum->target.m_pObject)
@@ -3013,12 +3015,12 @@ void ShadowPass::FUN_00b9f780(PassContext* context, int pass)
         PassRenderer* renderer2 = DAT_011f9508;
         GetImageManager()->FUN_00b97550(17, renderer2, m_spLightRenderedTexture.m_pObject,
                                         m_spLightRenderedTexture.m_pObject, &param, 1);
-        DAT_011f91a8->FUN_00b6d4c0(texture);
+        DAT_011f91a8->BSTextureManager_ReturnFrustumShadowTexture(texture);
     }
     if (m_bLightFlag4)
     {
         void* texture = reinterpret_cast<RenderTextureView*>(m_spLightRenderedTexture.m_pObject)->FUN_004bc320(0);
-        PassDebug* debug = FUN_00b55560(9);
+        PassDebug* debug = BSShaderManager_GetShader(9);
         debug->AddTexture(texture);
     }
     m_bShadowFrustumInitialized = false;
@@ -3190,7 +3192,7 @@ struct RenderContextView_b9e
     DistanceScaleView_b9e* object;
 };
 namespace sb9e {
-extern "C" RenderContextView_b9e* __cdecl FUN_00b4f5c0();
+extern "C" RenderContextView_b9e* __cdecl BSShaderManager_GetAccumulator();
 extern "C" int DAT_011f91c0;
 extern "C" char DAT_011f91d8;
 extern "C" float DAT_011f9444, DAT_011f9448, DAT_011f9410, DAT_011ad834;
@@ -3318,19 +3320,20 @@ struct DirtyNodeView_b9e
 };
 struct TextureManagerView_b9e
 {
-    void FUN_00b6d4c0(BSRenderedTexture*);
+    void BSTextureManager_ReturnFrustumShadowTexture(BSRenderedTexture*);
 };
 namespace sb9e {
 extern "C" TextureManagerView_b9e* DAT_011f91a8;
 }
 struct ShadowUpdate_b9e : ShadowSceneLight
 {
-    __declspec(noalias) bool FUN_00b9c020(LightPositionView_b9e*, NiCamera*);
+    __declspec(noalias) bool ShadowSceneLight_FrustumFrustumIntersection(LightPositionView_b9e*, NiCamera*);
     bool FUN_00b9de90(NiBound, CameraCullView_b9e*, unsigned short);
-    void FUN_00b9e970(CameraCullView_b9e*);
+    void ShadowSceneLight_TestFrustumCull(CameraCullView_b9e*);
 };
 // Culls the shadow light against the camera frustum, computes distance-based fade factors, and marks lighting shaders dirty when state changes.
 // @f3 0x00b20b40
+// name: medium confidence, the symbol link and a separate reading agree
 namespace task1896 {
 struct LightView {
     void* vtable;
@@ -3374,7 +3377,7 @@ struct LightView {
 };
 struct CullCalls {
     __declspec(noalias) bool FUN_00b1e2f0(LightPositionView_b9e*, NiCamera*);
-    bool FUN_00b20210(NiBound, CameraCullView_b9e*, unsigned short);
+    bool ShadowSceneLight_CubeFaceFrustumFrustumIntersection(NiBound, CameraCullView_b9e*, unsigned short);
 };
 }
 struct AlphaPropertyLookup
@@ -3383,7 +3386,7 @@ struct AlphaPropertyLookup
 };
 struct TextureReleaseLookup
 {
-    void FUN_00af08b0(BSRenderedTexture*);
+    void BSTextureManager_ReturnFrustumShadowTexture(BSRenderedTexture*);
 };
 static inline int IsLightingShader(ShaderDirtyView_b9e* prop)
 {
@@ -3392,7 +3395,7 @@ static inline int IsLightingShader(ShaderDirtyView_b9e* prop)
 }
 // pdb: ShadowSceneLight::TestFrustumCull | ShadowSceneLight.obj | fnv360_0822_retail, call_gap, low
 // pdb params: arCuller
-void ShadowUpdate_b9e::FUN_00b9e970(CameraCullView_b9e* camera)
+void ShadowUpdate_b9e::ShadowSceneLight_TestFrustumCull(CameraCullView_b9e* camera)
 {
     task1896::LightView* self = reinterpret_cast<task1896::LightView*>(this);
     LightPositionView_b9e* light = (LightPositionView_b9e*)self->m_pMenuLight.m_pObject;
@@ -3431,7 +3434,7 @@ void ShadowUpdate_b9e::FUN_00b9e970(CameraCullView_b9e* camera)
         if (!contained && castShadow && CanCube_b9e() && self->m_bLightFlag1)
         {
             for (unsigned short face = 0; face < 6; ++face)
-                if (!reinterpret_cast<task1896::CullCalls*>(this)->FUN_00b20210(bound, camera, face))
+                if (!reinterpret_cast<task1896::CullCalls*>(this)->ShadowSceneLight_CubeFaceFrustumFrustumIntersection(bound, camera, face))
                     uiCullMask |= 1 << face;
         }
     }
@@ -3448,8 +3451,8 @@ cullDone:
         delta.y = bound.center.y - cameraPosition.y;
         delta.z = bound.center.z - cameraPosition.z;
         float distance = ShadowUpdateSqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) - bound.radius;
-        if (sb9e::FUN_00b4f5c0()->object)
-            distance *= sb9e::FUN_00b4f5c0()->object->scale;
+        if (sb9e::BSShaderManager_GetAccumulator()->object)
+            distance *= sb9e::BSShaderManager_GetAccumulator()->object->scale;
         if (distance < sb9e::DAT_011f9444 || sb9e::DAT_011f9448 == 0.0f)
             dimmer = 1.0f;
         else if (sb9e::DAT_011f9448 < distance)
@@ -3511,7 +3514,7 @@ cullDone:
         }
         if (self->m_fShadowParameter5 == 0.0f && self->m_spLightRenderedTexture.m_pObject)
         {
-            ((TextureReleaseLookup*)sb9e::DAT_011f91a8)->FUN_00af08b0(self->m_spLightRenderedTexture.m_pObject);
+            ((TextureReleaseLookup*)sb9e::DAT_011f91a8)->BSTextureManager_ReturnFrustumShadowTexture(self->m_spLightRenderedTexture.m_pObject);
             self->m_spLightRenderedTexture = 0;
         }
     }

@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00817a50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00817a50 {
 namespace fn_00817a50 {
 
@@ -194,7 +195,7 @@ static void FUN_00817310(
 }
 
 // pdb: CaseNoZeros | NiDistSegBox.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-static void FUN_00817a50(
+static void CaseNoZeros(
     const OrientedBox& rkBox,
     BoxVec3& rkPnt,
     const BoxVec3& rkDir,
@@ -240,7 +241,7 @@ void DistLin3Box3_CaseNoZeros_Caller(
     float* pfLParam,
     float* pfSqrDistance)
 {
-    FUN_00817a50(*pkBox, *pkPnt, *pkDir, pfLParam, *pfSqrDistance);
+    CaseNoZeros(*pkBox, *pkPnt, *pkDir, pfLParam, *pfSqrDistance);
 }
 
 }

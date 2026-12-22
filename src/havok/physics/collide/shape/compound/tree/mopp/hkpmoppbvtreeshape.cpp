@@ -47,7 +47,7 @@ class hkStatisticsCollectorD543
 class hkpShapeD543
 {
   public:
-    void FUN_00c90360(hkStatisticsCollectorD543* pkCollector, const hkClassD543* pkClass) const throw();
+    void InitSetting_sTerminalServerText3(hkStatisticsCollectorD543* pkCollector, const hkClassD543* pkClass) const throw();
 };
 
 class hkpSingleShapeContainerD543 : public hkpShapeD543
@@ -108,14 +108,14 @@ struct FUN_00d54350_Obj
 // @f3 0x009e1be0
 struct FUN_00dd1bf0_ObjF3
 {
-    void __thiscall FUN_00a52bd0(void* target, int a, int b, float c, int d);
+    void __thiscall hkpMoppObbVirtualMachine_queryObb(void* target, int a, int b, float c, int d);
 };
 // pdb: hkMoppBvTreeShapeBase::queryObb | hkpMoppBvTreeShape.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: obbToMopp, extent, tolerance, hits
 void __thiscall FUN_00d54350_Obj::ForwardToTarget(int a, int b, float c, int d)
 {
     FUN_00dd1bf0_Obj local;
-    ((FUN_00dd1bf0_ObjF3*)&local)->FUN_00a52bd0(*(void**)((char*)this + 0x10), a, b, c, d);
+    ((FUN_00dd1bf0_ObjF3*)&local)->hkpMoppObbVirtualMachine_queryObb(*(void**)((char*)this + 0x10), a, b, c, d);
 }
 
 
@@ -287,11 +287,12 @@ struct S00d54440_Obj
     S00d54440_Vtable* m_34;
     int m_38;
 
-    int FUN_00d54440(int, int);
+    int hkpMoppBvTreeShape_calcSizeForSpu(int, int);
 };
 
 // Returns -1 unless m_14->m_2C is 0 and m_34->v6(a, 0x100) is within 0..0x100; otherwise stores it in m_38 and returns 0x40.
 // @f3 0x009e1dd0
+// name: medium confidence, the symbol link and a separate reading agree
 struct Status427 {
     unsigned int unk00;
     unsigned int unk04;
@@ -336,7 +337,7 @@ struct Layout427 {
 };
 // pdb: hkpMoppBvTreeShape::calcSizeForSpu | hkpMoppBvTreeShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: input, spuBufferSizeLeft
-int S00d54440_Obj::FUN_00d54440(int argument, int bytes) {
+int S00d54440_Obj::hkpMoppBvTreeShape_calcSizeForSpu(int argument, int bytes) {
     Layout427* self = reinterpret_cast<Layout427*>(this);
     if (self->status->state == 1)
         return -1;
@@ -586,10 +587,11 @@ struct S00d54720_MoppShape
     S00d54720_Info m_kMoppInfo;
     int unk30;
     S00d54720_ChildShape* m_pContainedShape;
-    void FUN_00d54720(const void* a0, const void* cdBody, void* collector);
+    void hkpMoppBvTreeShape_castRayWithCollectorImpl(const void* a0, const void* cdBody, void* collector);
 };
 // Wraps a FUN_00dd2ed0 call in two timer records, passing the MOPP data and info, the contained shape's container, a0, a body built from cdBody, and collector.
 // @f3 0x009e1fd0
+// name: medium confidence, the symbol link and a separate reading agree
 struct __declspec(align(16)) S00d54720_VmF3
 {
     void* unk00;
@@ -620,11 +622,11 @@ struct __declspec(align(16)) S00d54720_VmF3
     void* unk64;
     void* unk68;
     void* unk6c;
-    void FUN_00a54420(const void* container, const void* code, const void* input, const S00d54720_Body* body, void* collector);
+    void hkpMoppLongRayVirtualMachine_queryLongRay_2(const void* container, const void* code, const void* input, const S00d54720_Body* body, void* collector);
 };
 // pdb: hkpMoppBvTreeShape::castRayWithCollectorImpl | hkpMoppBvTreeShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: input, cdBody, collector
-void S00d54720_MoppShape::FUN_00d54720(const void* apInput, const void* cdBody, void* collector)
+void S00d54720_MoppShape::hkpMoppBvTreeShape_castRayWithCollectorImpl(const void* apInput, const void* cdBody, void* collector)
 {
     timerD546("TtrcMopp");
     {
@@ -638,7 +640,7 @@ void S00d54720_MoppShape::FUN_00d54720(const void* apInput, const void* cdBody, 
         vm.unk44 = 0;
         body.unk00 = child;
         body.unk04 = 0;
-        vm.FUN_00a54420(child ? &child->container : 0, (const void*)unk10, apInput, &body, collector);
+        vm.hkpMoppLongRayVirtualMachine_queryLongRay_2(child ? &child->container : 0, (const void*)unk10, apInput, &body, collector);
     }
     timerD546("Et");
 }

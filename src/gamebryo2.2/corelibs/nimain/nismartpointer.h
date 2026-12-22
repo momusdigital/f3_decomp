@@ -60,7 +60,7 @@ NiPointer<KFModel>& NiPointer<KFModel>::operator=(KFModel* object)
             m_pObject->FUN_0044b050();
         m_pObject = object;
         if (m_pObject)
-            m_pObject->FUN_0044b010();
+            m_pObject->BGSDestructibleObjectForm_IsDestructible();
     }
     return *this;
 }

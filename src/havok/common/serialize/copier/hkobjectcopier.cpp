@@ -13,11 +13,12 @@ int __cdecl FUN_00e049c0(int a, int b)
 extern int DAT_0102e388;
 struct Object {
     int* vtable;
-    void FUN_00e03160();
+    void TESAttackDamageForm_Destructor();
 };
 // @fnv 0x00e03160
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: TESAttackDamageForm::~TESAttackDamageForm | TESAttackDamageForm.obj | fnv360_0822_retail, call_dedup, low
-void Object::FUN_00e03160() {
+void Object::TESAttackDamageForm_Destructor() {
     vtable = &DAT_0102e388;
 }
 
@@ -287,9 +288,9 @@ struct Scratch16 {
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
-    void FUN_00d60830(unsigned int a, unsigned int b);
+    void hkOArchive_Constructor(unsigned int a, unsigned int b);
     unsigned char* ForwardValueToObject(unsigned int* out);
-    void FUN_00d60590();
+    void hkOArchive_Destructor();
 };
 struct FUN_00e04920_cls {
     unsigned int unk00;
@@ -298,16 +299,16 @@ struct FUN_00e04920_cls {
     unsigned int unk0C;
     unsigned int unk10;
     unsigned char m_flag14;
-    unsigned int FUN_00e036b0(unsigned int a, unsigned int b, Scratch16* scratch, unsigned int c);
+    unsigned int hkObjectCopier_saveBody_2(unsigned int a, unsigned int b, Scratch16* scratch, unsigned int c);
     unsigned int hkObjectCopier_saveExtras(unsigned int a, unsigned int b, Scratch16* scratch,
                                 unsigned int c, unsigned int d, unsigned int e, unsigned int f);
     int hkObjectCopier_copyObject(unsigned int a1, unsigned int a2, unsigned int a3,
                      unsigned int a4, unsigned int a5);
 };
 
-// Calls FUN_00e036b0 and hkObjectCopier_saveExtras with a scratch object, then returns whether the byte from ForwardValueToObject is zero.
+// Calls hkObjectCopier_saveBody_2 and hkObjectCopier_saveExtras with a scratch object, then returns whether the byte from ForwardValueToObject is zero.
 // @f3 0x009b4850
-static __declspec(noinline) void FUN_009b33c0(VObj* p, int n)
+static __declspec(noinline) void objectCopierPadUp_2(VObj* p, int n)
 {
     FUN_00e03360_ext1(n);
     FUN_00e03360_ext2(p);
@@ -318,14 +319,14 @@ int FUN_00e04920_cls::hkObjectCopier_copyObject(unsigned int a1, unsigned int a2
                                    unsigned int a4, unsigned int a5)
 {
     Scratch16 scratch;
-    scratch.FUN_00d60830(a3, m_flag14);
-    unsigned int intermediate = FUN_00e036b0(a1, a2, &scratch, a4);
+    scratch.hkOArchive_Constructor(a3, m_flag14);
+    unsigned int intermediate = hkObjectCopier_saveBody_2(a1, a2, &scratch, a4);
     VObj* object = reinterpret_cast<VObj*>(a3);
-    FUN_009b33c0(object, 16);
+    objectCopierPadUp_2(object, 16);
     hkObjectCopier_saveExtras(a1, a2, &scratch, a4, intermediate, a5, 0);
-    FUN_009b33c0(object, 16);
+    objectCopierPadUp_2(object, 16);
     int success = (*scratch.ForwardValueToObject(&a1) == 0);
-    scratch.FUN_00d60590();
+    scratch.hkOArchive_Destructor();
     return success;
 }
 
@@ -352,7 +353,7 @@ struct MemRouter
 };
 
 inline MemRouter& Router() { return reinterpret_cast<MemRouter&>(FUN_00c85750()); }
-void __cdecl FUN_00c908c0(HeapAlloc* alloc, void* arr, int cap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(HeapAlloc* alloc, void* arr, int cap, int elemSize);
 extern "C" void* __cdecl FUN_00ec61c0(void* dst, int val, int n);
 
 static __forceinline void Construct(char* p, int c)
@@ -397,7 +398,7 @@ struct CharArray
         if (cap < n)
         {
             int c2 = cap + cap;
-            FUN_00c908c0(h, this, n < c2 ? c2 : n, 1);
+            InitSetting_iMaxArrowsInQuiver(h, this, n < c2 ? c2 : n, 1);
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -462,7 +463,7 @@ struct E3Arr {
 };
 extern unsigned int DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-void __cdecl FUN_00901e90(E3Arr* arr, int newCap, int elem);
+void __cdecl hkArrayUtil__reserve(E3Arr* arr, int newCap, int elem);
 
 // pdb: objectCopierPadUp | hkObjectCopier.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_seq) + skyrim(call_gap), high
 static void __cdecl objectCopierPadUp(Reader* apReader, int aiCount)
@@ -491,7 +492,7 @@ static void __cdecl objectCopierPadUp(Reader* apReader, int aiCount)
         int cap = a.m_cap & 0x3fffffff;
         if (cap < aiCount) {
             int c2 = cap + cap;
-            FUN_00901e90(&a, aiCount < c2 ? c2 : aiCount, 1);
+            hkArrayUtil__reserve(&a, aiCount < c2 ? c2 : aiCount, 1);
         }
         for (int i = old; i < aiCount; ++i)
             a.m_data[i] = 0;
@@ -528,7 +529,7 @@ struct DiagnosticWriter {
     int unk04;                                             // +4
     void* p;                                               // +8
     void FUN_00cb1600(void* buf, int size);                // (this,buf,size), ret 8
-    void FUN_00cc01c0(const char* msg);                    // (this,msg), ret 4
+    void hkOstream_OperatorShiftLeft_3(const char* msg);                    // (this,msg), ret 4
     void FUN_00cc00e0();                                   // (this), ret
 };
 
@@ -570,7 +571,7 @@ fail:
         unsigned int buf[128];
         DiagnosticWriter w;
         w.FUN_00cb1600(buf, 0x200);
-        w.FUN_00cc01c0(str_010ea3e4);
+        w.hkOstream_OperatorShiftLeft_3(str_010ea3e4);
         DAT_01268360->v3(3, 0x747e1e03u, (char*)buf, str_010ea3c8, 0xfb);
         w.FUN_00cc00e0();
         return;
@@ -639,7 +640,7 @@ struct Host {
     int f10;
     StreamObj* FUN_00d46fe0(int v);
     void hkObjectCopier_writeZero(StreamObj* a, Item* it);
-    int FUN_00e036b0(StreamObj* p0, StreamObj* p1, StreamObj* p2, DescriptorList* p3);
+    int hkObjectCopier_saveBody_2(StreamObj* p0, StreamObj* p1, StreamObj* p2, DescriptorList* p3);
 };
 extern int DAT_01044c28;
 extern int DAT_010ea4ac;
@@ -662,7 +663,7 @@ struct DiagnosticWriterOrig {
     int unk04;
     void* p;
     void FUN_00cb1600(void* buf, int size);
-    DiagnosticWriterOrig* FUN_00cc01c0(const void* msg);
+    DiagnosticWriterOrig* hkOstream_OperatorShiftLeft_3(const void* msg);
     void FUN_00cc00e0();
 };
 static DiagnosticWriterOrig& wch(DiagnosticWriter& w) { return *(DiagnosticWriterOrig*)&w; }
@@ -698,7 +699,7 @@ static void writePodArray(Target* obj, unsigned int type, unsigned int size, uns
         unsigned int storage[128];
         DiagnosticWriter w;
         w.FUN_00cb1600(storage, sizeof(storage));
-        w.FUN_00cc01c0((const char*)str_010ea3e4);
+        w.hkOstream_OperatorShiftLeft_3((const char*)str_010ea3e4);
         if (DAT_01268360->v3(3, 0x747e1e03, (char*)storage, (const char*)&DAT_010ea3c8, 0xfb)) __debugbreak();
         w.FUN_00cc00e0();
         return;
@@ -732,7 +733,7 @@ struct ValueArray { int* data; int size; int capacity; };
 struct Scratch { DiagnosticWriter bad; int out[2]; int pair[2]; int pair2[2]; int buf4[4]; DiagnosticWriter missing; };
 // Iterates descriptor items, compares matching items, dispatches by type, and writes values through the supplied stream.
 // @fnv 0x00e036b0
-int Host::FUN_00e036b0(StreamObj* apSourceStream, StreamObj* apLookupStream, StreamObj* apOutputStream, DescriptorList* apDescriptorList)
+int Host::hkObjectCopier_saveBody_2(StreamObj* apSourceStream, StreamObj* apLookupStream, StreamObj* apOutputStream, DescriptorList* apDescriptorList)
 {
     struct State0 { void* flagh2; int base; int index; int out40; } state0;
     struct State1 { EbpObj* ebp; int flagq; void* flagh1; LookupResult lookup; } state1;
@@ -833,11 +834,11 @@ int Host::FUN_00e036b0(StreamObj* apSourceStream, StreamObj* apLookupStream, Str
                     } else {
                         
                         scratch.missing.FUN_00cb1600(storage, 0x200);
-                        wch(scratch.missing).FUN_00cc01c0((const void*)&DAT_010ea47c)
-                          ->FUN_00cc01c0((const void*)apLookupStream->FUN_00d46d40())
-                          ->FUN_00cc01c0((const void*)&DAT_010ea4ac)
-                          ->FUN_00cc01c0((const void*)nb->getName())
-                          ->FUN_00cc01c0((const void*)&DAT_01044c28);
+                        wch(scratch.missing).hkOstream_OperatorShiftLeft_3((const void*)&DAT_010ea47c)
+                          ->hkOstream_OperatorShiftLeft_3((const void*)apLookupStream->FUN_00d46d40())
+                          ->hkOstream_OperatorShiftLeft_3((const void*)&DAT_010ea4ac)
+                          ->hkOstream_OperatorShiftLeft_3((const void*)nb->getName())
+                          ->hkOstream_OperatorShiftLeft_3((const void*)&DAT_01044c28);
                         DAT_01268360->v3(1, 0xabba5a55, (char*)storage, (const char*)&DAT_010ea3c8, 0x1b8);
                         scratch.missing.FUN_00cc00e0();
                         ebpInt = 0;
@@ -869,7 +870,7 @@ int Host::FUN_00e036b0(StreamObj* apSourceStream, StreamObj* apLookupStream, Str
                 do {
                     int v = ((DescriptorList*)h1)->FUN_00d470d0();
                     const char* pElementData = (const char*)iSourceOffset + v * k;
-                    this->FUN_00e036b0((StreamObj*)pElementData, (StreamObj*)h1, apOutputStream, (DescriptorList*)h2);
+                    this->hkObjectCopier_saveBody_2((StreamObj*)pElementData, (StreamObj*)h1, apOutputStream, (DescriptorList*)h2);
                     k++;
                 } while (k < iRemaining);
                 break;
@@ -940,7 +941,7 @@ int Host::FUN_00e036b0(StreamObj* apSourceStream, StreamObj* apLookupStream, Str
             case 22: default: {
                 
                         scratch.bad.FUN_00cb1600(storage, 0x200);
-                scratch.bad.FUN_00cc01c0((const char*)&DAT_010ea448);
+                scratch.bad.hkOstream_OperatorShiftLeft_3((const char*)&DAT_010ea448);
                 int iResult = DAT_01268360->v3(3, 0x641e3e03, (char*)storage, (const char*)&DAT_010ea3c8, 0x225);
                 if (iResult) __debugbreak();
                 scratch.bad.FUN_00cc00e0();

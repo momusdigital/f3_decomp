@@ -55,12 +55,12 @@ void _NiFreeAlias(void*);
 struct S
 {
     void RemoveObject(int, int);
-    void FUN_00a73080();
+    void NiAdditionalGeometryData_Destructor();
     char _pad[0x28];
 };
 // @fnv 0x00a73080
-// Proposed name (inferred, medium confidence): NiAdditionalGeometryData::~NiAdditionalGeometryData
-void S::FUN_00a73080()
+// name: inferred, medium confidence: NiAdditionalGeometryData::~NiAdditionalGeometryData
+void S::NiAdditionalGeometryData_Destructor()
 {
     *(void**)this = (void*)&DAT_0102e274;
     for (unsigned int i = 0; i < *(unsigned short*)((char*)this + 0x26); ++i)
@@ -139,7 +139,7 @@ void S00a72330::FUN_00a72330(unsigned int* out, unsigned int* idx, unsigned int)
 
 struct FUN_00aa4060_owner
 {
-    void __thiscall FUN_00aa4060(unsigned int value);
+    void __thiscall MemoryManager_Deallocate(unsigned int value);
 };
 
 extern FUN_00aa4060_owner DAT_011f6238;
@@ -152,18 +152,19 @@ class FUN_00a72530_owner
     unsigned int unk08;
     unsigned char unk0c;
 
-    void __thiscall FUN_00a72530(unsigned int value);
+    void __thiscall NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(unsigned int value);
 };
 
 // @fnv 0x00a72530
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiAdditionalGeometryData::NiAGDDataBlock::FreeBuffer | NiAdditionalGeometryData.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: pvBuffer
-void __thiscall FUN_00a72530_owner::FUN_00a72530(unsigned int value)
+void __thiscall FUN_00a72530_owner::NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(unsigned int value)
 {
     if (value == 0 && unk0c != 0)
         value = unk08;
 
-    DAT_011f6238.FUN_00aa4060(value);
+    DAT_011f6238.MemoryManager_Deallocate(value);
 }
 
 class NiBinaryStreamStub;
@@ -453,7 +454,7 @@ struct FUN_00a730e0_cls
     unsigned int m_pRayCursor;
     SceneElem* m_data;
 
-    void FUN_00a730e0(unsigned int newCount);
+    void NiAdditionalGeometryData_SetDataStreamCount(unsigned int newCount);
 };
 
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
@@ -461,7 +462,7 @@ extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 // @fnv 0x00a730e0
 // pdb: NiAdditionalGeometryData::SetDataStreamCount | NiAdditionalGeometryData.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: uiCount
-void FUN_00a730e0_cls::FUN_00a730e0(unsigned int newCount)
+void FUN_00a730e0_cls::NiAdditionalGeometryData_SetDataStreamCount(unsigned int newCount)
 {
     SceneElem* oldData = m_data;
     SceneElem* newData = new SceneElem[newCount];
@@ -547,7 +548,7 @@ FUN_00a734c0::FUN_00a734c0()
     m_18 = 0;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct Obj_a73e20
 {
@@ -556,9 +557,9 @@ struct Obj_a73e20
 
 // @fnv 0x00a73e20
 // pdb: NiAdditionalGeometryData::CreateObject | NiAdditionalGeometryData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-Obj_a73e20* __cdecl FUN_00a73e20()
+Obj_a73e20* __cdecl NiAdditionalGeometryData_CreateObject()
 {
-    Obj_a73e20* p = (Obj_a73e20*)FUN_00aa13e0(0x2c);
+    Obj_a73e20* p = (Obj_a73e20*)NiMemObject_OperatorNew(0x2c);
     if (p)
         return p->FUN_00a734c0();
     return 0;
@@ -618,13 +619,14 @@ class A2440Buffer
     unsigned int m_uiSize;
     unsigned char* m_pCompressedData;
 
-    bool FUN_00a72440(const A2440Buffer& kOther) const;
+    bool NiAdditionalGeometryData_NiAGDDataStream_IsEqual(const A2440Buffer& kOther) const;
 };
 
 // @f3 0x0083c820
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiAdditionalGeometryData::NiAGDDataStream::IsEqual | NiAdditionalGeometryData.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: NiAdditionalGeometryData::NiAGDDataBlock::IsEqual)
 // pdb params: pkOther
-bool A2440Buffer::FUN_00a72440(const A2440Buffer& other) const {
+bool A2440Buffer::NiAdditionalGeometryData_NiAGDDataStream_IsEqual(const A2440Buffer& other) const {
     if(m_uiSize!=other.m_uiSize) return false;
     int result=memcmp(m_pCompressedData,other.m_pCompressedData,m_uiSize);
     return result==0?true:false;
@@ -931,13 +933,13 @@ struct LBObject : LBObjectBase
     int unk18;
     LBTArray<LBBlock*> m_kBlocks;
 
-    void FUN_00a73160(LBStream& arStream);
+    void NiAdditionalGeometryData_LoadBinary(LBStream& arStream);
 };
 
 // @fnv 0x00a73160
 // pdb: NiAdditionalGeometryData::LoadBinary | NiAdditionalGeometryData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-void LBObject::FUN_00a73160(LBStream& arStream)
+void LBObject::NiAdditionalGeometryData_LoadBinary(LBStream& arStream)
 {
     LBObjectBase::LoadBinary(arStream);
     LBStreamLoadBinary(arStream, m_usKeyType);
@@ -1219,21 +1221,21 @@ struct ArrayArg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void FUN_0096ad30(unsigned int n);
-    void FUN_0096ae90(unsigned int idx, void* out);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, void* out);
 };
 
 extern const char str_0109d2f4[];
 extern const char str_0109d2dc[];
-unsigned int __cdecl FUN_00a7d510(const char* s, unsigned int v);
-unsigned int __cdecl FUN_00a7d5a0(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_9(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_11(const char* s, unsigned int v);
 
 struct FUN_00a73d90_cls
 {
     unsigned int unk00;
     unsigned int m_04;
     unsigned int m_08;
-    void FUN_00a73d90(ArrayArg* p);
+    void NiAdditionalGeometryData_NiAGDDataBlock_GetViewerStrings(ArrayArg* p);
 };
 
 static inline void AddVal(ArrayArg* p, unsigned int v)
@@ -1241,18 +1243,18 @@ static inline void AddVal(ArrayArg* p, unsigned int v)
     unsigned int idx = p->m_0a;
     if (idx >= p->m_08)
     {
-        p->FUN_0096ad30(idx + p->m_0e);
+        p->NiTArray_SetSize(idx + p->m_0e);
     }
-    p->FUN_0096ae90(idx, &v);
+    p->NiTArray_SetAt_4(idx, &v);
 }
 
 // @fnv 0x00a73d90
 // pdb: NiAdditionalGeometryData::NiAGDDataBlock::GetViewerStrings | NiAdditionalGeometryData.obj | fnv360_0822_debug, ustr_rel, medium
 // pdb params: pkStrings
-void FUN_00a73d90_cls::FUN_00a73d90(ArrayArg* p)
+void FUN_00a73d90_cls::NiAdditionalGeometryData_NiAGDDataBlock_GetViewerStrings(ArrayArg* p)
 {
-    AddVal(p, FUN_00a7d510(str_0109d2f4, m_04));
-    AddVal(p, FUN_00a7d5a0(str_0109d2dc, m_08));
+    AddVal(p, NiGetViewerString_9(str_0109d2f4, m_04));
+    AddVal(p, NiGetViewerString_11(str_0109d2dc, m_08));
 }
 
 template <class T> class NiTViewerArray
@@ -1356,13 +1358,13 @@ class NiAGDViewer : public NiObjectViewer
     int m_uiDataStreamEntryUnk;
     NiTViewerArray<NiAGDDataBlock*> m_aDataBlocks;
 
-    void FUN_00a73e40(NiViewerStringsArray* pkStrings);
+    void NiAdditionalGeometryData_GetViewerStrings(NiViewerStringsArray* pkStrings);
 };
 
 // @fnv 0x00a73e40
 // pdb: NiAdditionalGeometryData::GetViewerStrings | NiAdditionalGeometryData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkStrings
-void NiAGDViewer::FUN_00a73e40(NiViewerStringsArray* pkStrings)
+void NiAGDViewer::NiAdditionalGeometryData_GetViewerStrings(NiViewerStringsArray* pkStrings)
 {
     NiObjectViewer::GetViewerStrings(pkStrings);
 
@@ -1543,19 +1545,19 @@ struct StringArray73530
     unsigned short size;
     unsigned short effectiveSize;
     unsigned short growBy;
-    void FUN_0096a610(const char* const* value);
-    void FUN_0096ad30(unsigned int capacity);
-    void FUN_0096ae90(unsigned int index, const char* const* value);
+    void NiTArray_Add(const char* const* value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, const char* const* value);
     void Append(const char* const& value)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
-        FUN_0096ae90(index, &value);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, &value);
     }
 };
-const char* __cdecl FUN_00a7d5e0(const char*, const char*);
-const char* __cdecl FUN_00a7d370(const char*, bool);
+const char* __cdecl NiGetViewerString_12(const char*, const char*);
+const char* __cdecl NiGetViewerString_3(const char*, bool);
 struct Descriptor73530
 {
     unsigned char flags;
@@ -1564,12 +1566,12 @@ struct Descriptor73530
         switch (flags & 6)
         {
         case 2:
-            return FUN_00a7d5e0("        Consistency", "MUTABLE");
+            return NiGetViewerString_12("        Consistency", "MUTABLE");
         case 3:
             goto staticConsistency;
         default:
         staticConsistency:
-            return FUN_00a7d5e0("        Consistency", "STATIC");
+            return NiGetViewerString_12("        Consistency", "STATIC");
         }
     }
     __forceinline void AppendConsistency(StringArray73530* output) const
@@ -1578,177 +1580,177 @@ struct Descriptor73530
         switch (flags & 6)
         {
         case 2:
-            value = FUN_00a7d5e0("        Consistency", "MUTABLE");
+            value = NiGetViewerString_12("        Consistency", "MUTABLE");
             output->Append(value);
             break;
         case 3:
             goto staticConsistency;
         default:
         staticConsistency:
-            value = FUN_00a7d5e0("        Consistency", "STATIC");
+            value = NiGetViewerString_12("        Consistency", "STATIC");
             output->Append(value);
             break;
         }
     }
     unsigned int type, unitSize, totalSize, stride, blockIndex, blockOffset;
-    void FUN_00a73530(StringArray73530* output);
+    void NiAdditionalGeometryData_NiAGDDataStream_GetViewerStrings(StringArray73530* output);
 };
 // @fnv 0x00a73530
 // pdb: NiAdditionalGeometryData::NiAGDDataStream::GetViewerStrings | NiAdditionalGeometryData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void Descriptor73530::FUN_00a73530(StringArray73530* output)
+void Descriptor73530::NiAdditionalGeometryData_NiAGDDataStream_GetViewerStrings(StringArray73530* output)
 {
     const char* value;
     switch (type)
     {
     case 0:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_INVALID");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_INVALID");
+        output->NiTArray_Add(&value);
         break;
     case 1:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_FLOAT1");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_FLOAT1");
+        output->NiTArray_Add(&value);
         break;
     case 2:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_FLOAT2");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_FLOAT2");
+        output->NiTArray_Add(&value);
         break;
     case 3:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_FLOAT3");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_FLOAT3");
+        output->NiTArray_Add(&value);
         break;
     case 4:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_FLOAT4");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_FLOAT4");
+        output->NiTArray_Add(&value);
         break;
     case 5:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_LONG1");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_LONG1");
+        output->NiTArray_Add(&value);
         break;
     case 6:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_LONG2");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_LONG2");
+        output->NiTArray_Add(&value);
         break;
     case 7:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_LONG3");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_LONG3");
+        output->NiTArray_Add(&value);
         break;
     case 8:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_LONG4");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_LONG4");
+        output->NiTArray_Add(&value);
         break;
     case 9:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_ULONG1");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_ULONG1");
+        output->NiTArray_Add(&value);
         break;
     case 10:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_ULONG2");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_ULONG2");
+        output->NiTArray_Add(&value);
         break;
     case 11:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_ULONG3");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_ULONG3");
+        output->NiTArray_Add(&value);
         break;
     case 12:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_ULONG4");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_ULONG4");
+        output->NiTArray_Add(&value);
         break;
     case 13:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_SHORT1");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_SHORT1");
+        output->NiTArray_Add(&value);
         break;
     case 14:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_SHORT2");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_SHORT2");
+        output->NiTArray_Add(&value);
         break;
     case 15:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_SHORT3");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_SHORT3");
+        output->NiTArray_Add(&value);
         break;
     case 16:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_SHORT4");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_SHORT4");
+        output->NiTArray_Add(&value);
         break;
     case 17:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_USHORT1");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_USHORT1");
+        output->NiTArray_Add(&value);
         break;
     case 18:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_USHORT2");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_USHORT2");
+        output->NiTArray_Add(&value);
         break;
     case 19:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_USHORT3");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_USHORT3");
+        output->NiTArray_Add(&value);
         break;
     case 20:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_USHORT4");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_USHORT4");
+        output->NiTArray_Add(&value);
         break;
     case 21:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_BYTE1");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_BYTE1");
+        output->NiTArray_Add(&value);
         break;
     case 22:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_BYTE2");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_BYTE2");
+        output->NiTArray_Add(&value);
         break;
     case 23:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_BYTE3");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_BYTE3");
+        output->NiTArray_Add(&value);
         break;
     case 24:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_BYTE4");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_BYTE4");
+        output->NiTArray_Add(&value);
         break;
     case 25:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_UBYTE1");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_UBYTE1");
+        output->NiTArray_Add(&value);
         break;
     case 26:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_UBYTE2");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_UBYTE2");
+        output->NiTArray_Add(&value);
         break;
     case 27:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_UBYTE3");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_UBYTE3");
+        output->NiTArray_Add(&value);
         break;
     case 28:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_UBYTE4");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_UBYTE4");
+        output->NiTArray_Add(&value);
         break;
     case 29:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_BLEND1");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_BLEND1");
+        output->NiTArray_Add(&value);
         break;
     case 30:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_BLEND2");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_BLEND2");
+        output->NiTArray_Add(&value);
         break;
     case 31:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_BLEND3");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_BLEND3");
+        output->NiTArray_Add(&value);
         break;
     case 32:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_BLEND4");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_BLEND4");
+        output->NiTArray_Add(&value);
         break;
     case 33:
-        value = FUN_00a7d5e0("        m_uiType", "AGD_NITYPE_COUNT");
-        output->FUN_0096a610(&value);
+        value = NiGetViewerString_12("        m_uiType", "AGD_NITYPE_COUNT");
+        output->NiTArray_Add(&value);
         break;
     default:
-        value = FUN_00a7d5e0("        m_uiType", "UNKNOWN!!!");
+        value = NiGetViewerString_12("        m_uiType", "UNKNOWN!!!");
         output->Append(value);
         break;
     }
-    output->Append((const char*)FUN_00a7d510("        m_uiUnitSize", unitSize));
-    output->Append((const char*)FUN_00a7d510("        m_uiTotalSize", totalSize));
-    output->Append((const char*)FUN_00a7d510("        m_uiStride", stride));
-    output->Append((const char*)FUN_00a7d510("        m_uiBlockIndex", blockIndex));
-    output->Append((const char*)FUN_00a7d510("        m_uiBlockOffset", blockOffset));
+    output->Append((const char*)NiGetViewerString_9("        m_uiUnitSize", unitSize));
+    output->Append((const char*)NiGetViewerString_9("        m_uiTotalSize", totalSize));
+    output->Append((const char*)NiGetViewerString_9("        m_uiStride", stride));
+    output->Append((const char*)NiGetViewerString_9("        m_uiBlockIndex", blockIndex));
+    output->Append((const char*)NiGetViewerString_9("        m_uiBlockOffset", blockOffset));
     bool keepValue = (flags & 1) != 0;
-    output->Append(FUN_00a7d370("        Keep", keepValue));
+    output->Append(NiGetViewerString_3("        Keep", keepValue));
     AppendConsistency(output);
 }
 
@@ -1848,7 +1850,7 @@ bool NiAGDObject::NiAdditionalGeometryData_IsEqual(NiObject* pkObject)
         {
             if (!pkBlock)
                 return false;
-            if (!pkBlock->FUN_00a72440(*pkOtherBlock))
+            if (!pkBlock->NiAdditionalGeometryData_NiAGDDataStream_IsEqual(*pkOtherBlock))
                 return false;
         }
     }

@@ -7,17 +7,18 @@ struct FUN_00eae690_Class
 {
     char pad[0x18];
     float m_f;
-    char FUN_00eb60e0(const FUN_00eae690_Class& o);
-    int FUN_00eae690(const FUN_00eae690_Class& o);
+    char NiSegment_OperatorEquals(const FUN_00eae690_Class& o);
+    int NiCapsule_OperatorEquals(const FUN_00eae690_Class& o);
 };
 
-// Returns 1 when FUN_00eb60e0(o) succeeds and m_f equals o.m_f, otherwise 0.
+// Returns 1 when NiSegment_OperatorEquals(o) succeeds and m_f equals o.m_f, otherwise 0.
 // @fnv 0x00eae690
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCapsule::operator== | NiCapsule.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: kCapsule
-int FUN_00eae690_Class::FUN_00eae690(const FUN_00eae690_Class& aOther)
+int FUN_00eae690_Class::NiCapsule_OperatorEquals(const FUN_00eae690_Class& aOther)
 {
-    if (FUN_00eb60e0(aOther) && !(m_f != aOther.m_f))
+    if (NiSegment_OperatorEquals(aOther) && !(m_f != aOther.m_f))
         return 1;
     return 0;
 }
@@ -29,9 +30,10 @@ struct FUN_00eb60e0_t
 
 // Compares the six floats of p and q and returns 1 if all are equal, otherwise 0.
 // @fnv 0x00eb60e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSegment::operator== | NiSegment.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: kSegment
-int __fastcall FUN_00eb60e0(FUN_00eb60e0_t* p, int, FUN_00eb60e0_t* q)
+int __fastcall NiSegment_OperatorEquals(FUN_00eb60e0_t* p, int, FUN_00eb60e0_t* q)
 {
     if (!(p->a[0] != q->a[0] || p->a[1] != q->a[1] || p->a[2] != q->a[2] || p->a[3] != q->a[3] || p->a[4] != q->a[4] ||
           p->a[5] != q->a[5]))
@@ -47,12 +49,12 @@ extern MemoryManager _g_memoryManager;
 struct Isect
 {
     void FUN_00eae6d0();
-    Isect* FUN_00eaee30(char);
+    Isect* ExtraLinkedRefChildren_ScalarDeletingDestructor(char);
 };
 // Calls FUN_00eae6d0, then deallocates this via _g_memoryManager if flag has bit 1 set, and returns this.
 // @fnv 0x00eaee30
 // pdb: ExtraLinkedRefChildren::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, high
-Isect* Isect::FUN_00eaee30(char flag)
+Isect* Isect::ExtraLinkedRefChildren_ScalarDeletingDestructor(char flag)
 {
     FUN_00eae6d0();
     if (flag & 1)
@@ -331,7 +333,7 @@ FUN_00eb5e30::FUN_00eb5e30(S_00eb5e30_Obj* pObj, const S_00eb5e30_V3* pOrigin, c
 
 struct FUN_00aa4060_Class
 {
-    void* __thiscall FUN_00aa4060(void* object);
+    void* __thiscall MemoryManager_Deallocate(void* object);
 };
 
 extern FUN_00aa4060_Class DAT_011f6238;
@@ -339,18 +341,18 @@ extern FUN_00aa4060_Class DAT_011f6238;
 struct FUN_00eb6b50_Class
 {
     void __thiscall FUN_00eb8ab0();
-    int __thiscall FUN_00eb6b50(unsigned char flags);
+    int __thiscall ExtraActivateRefChildren_ScalarDeletingDestructor(unsigned char flags);
 };
 
-// Calls FUN_00eb8ab0, and if bit 0 of flags is set passes this to DAT_011f6238.FUN_00aa4060; returns this as int.
+// Calls FUN_00eb8ab0, and if bit 0 of flags is set passes this to DAT_011f6238.MemoryManager_Deallocate; returns this as int.
 // @fnv 0x00eb6b50
 // pdb: ExtraActivateRefChildren::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, high
-int __thiscall FUN_00eb6b50_Class::FUN_00eb6b50(unsigned char flags)
+int __thiscall FUN_00eb6b50_Class::ExtraActivateRefChildren_ScalarDeletingDestructor(unsigned char flags)
 {
     this->FUN_00eb8ab0();
     if ((flags & 1) != 0)
     {
-        DAT_011f6238.FUN_00aa4060(this);
+        DAT_011f6238.MemoryManager_Deallocate(this);
     }
     return reinterpret_cast<int>(this);
 }
@@ -403,7 +405,7 @@ class FUN_00eb8ab0
 
 // Destructor that deletes m_pkPrimary and, if it was non-null, also deletes m_pkSecondary.
 // @fnv 0x00eb8ab0
-// Proposed name (inferred, medium confidence): NiOBBNode::~NiOBBNode
+// name: inferred, medium confidence: NiOBBNode::~NiOBBNode
 FUN_00eb8ab0::~FUN_00eb8ab0()
 {
     if (m_pkPrimary)
@@ -437,14 +439,15 @@ class TransformEAE
     MatrixEAE m_kRotate;
     float m_afScale[3];
 
-    bool FUN_00eae520(const TransformEAE& kOther) const;
+    bool NiBox_OperatorEquals(const TransformEAE& kOther) const;
 };
 
 // Compares translation, rotation rows and scale against kOther and returns true only if all components match.
 // @fnv 0x00eae520
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBox::operator== | NiBox.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kBox
-bool TransformEAE::FUN_00eae520(const TransformEAE& kOther) const
+bool TransformEAE::NiBox_OperatorEquals(const TransformEAE& kOther) const
 {
     if (!(m_kTranslate == kOther.m_kTranslate))
         return false;
@@ -573,8 +576,8 @@ struct Segment3
 {
     Vec3 origin, direction;
 };
-extern float __cdecl FUN_00eaff20(const Segment3*, const Triangle3*, float*, float*, float*);
-extern float __cdecl FUN_00eb1d20(const Segment3*, const Triangle3*, float*, float*, float*);
+extern float __cdecl NiSqrDistance_Compute_2(const Segment3*, const Triangle3*, float*, float*, float*);
+extern float __cdecl NiSqrDistance_Compute_3(const Segment3*, const Triangle3*, float*, float*, float*);
 }  // namespace fnv_00eb3230
 
 struct FUN_00eb5f10_Tail
@@ -722,7 +725,7 @@ class Node
 // Allocates a new Node object on the heap and returns its pointer.
 // @fnv 0x00ead090
 // pdb: NiCollisionData::CreateObject | NiCollisionData.obj | fnv360_0822_retail, caller_sim, medium
-Node* FUN_00ead090()
+Node* NiCollisionData_CreateObject()
 {
     return new Node;
 }
@@ -826,12 +829,12 @@ struct TrianglePointSet
     NiPoint3 m_kPoint1;
     NiPoint3 m_kPoint2;
 };
-float __cdecl FUN_00eaf310(const OriginDirectionPair& kSeg0, const OriginDirectionPair& kSeg1, float& fSeg0Param,
+float __cdecl NiSqrDistance_Compute(const OriginDirectionPair& kSeg0, const OriginDirectionPair& kSeg1, float& fSeg0Param,
                            float& fSeg1Param);
-float __cdecl FUN_00eb6150(const NiPoint3& kPnt, const TrianglePointSet& kPgm, float& fPgmParam0, float& fPgmParam1);
+float __cdecl NiSqrDistance_Compute_6(const NiPoint3& kPnt, const TrianglePointSet& kPgm, float& fPgmParam0, float& fPgmParam1);
 // @fnv 0x00eaff20
-// Proposed name (inferred, low confidence): NiSqrDistance::Compute
-float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointSet& kPgm, float& fR, float& fS,
+// name: inferred, medium confidence (two separate readings agree): NiSqrDistance::Compute
+float __cdecl NiSqrDistance_Compute_2(const OriginDirectionPair& kSeg, const TrianglePointSet& kPgm, float& fR, float& fS,
                            float& fT)
 {
     NiPoint3 kNormal = kPgm.m_kPoint1.Cross(kPgm.m_kPoint2);
@@ -880,11 +883,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -893,7 +896,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                             fS = fS0;
                             fT = fT0;
                         }
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         fR0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -907,9 +910,9 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         fR0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -923,11 +926,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -936,7 +939,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                             fS = fS0;
                             fT = fT0;
                         }
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         fR0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -953,9 +956,9 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fS);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fS);
                         fT = 0.0f;
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         fR0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -967,16 +970,16 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     }
                     else if (fT <= 1.0f)
                     {
-                        fSqrDist = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS, fT);
+                        fSqrDist = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS, fT);
                         fR = 0.0f;
                     }
                     else
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fS);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fS);
                         fT = 1.0f;
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         fR0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -993,11 +996,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1006,7 +1009,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                             fS = fS0;
                             fT = fT0;
                         }
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         fR0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1020,9 +1023,9 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         fR0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1036,11 +1039,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1049,7 +1052,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                             fS = fS0;
                             fT = fT0;
                         }
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         fR0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1069,11 +1072,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1087,18 +1090,18 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
                     }
                     else
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1115,7 +1118,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fS);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fS);
                         fT = 0.0f;
                     }
                     else if (fT <= 1.0f)
@@ -1130,7 +1133,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fS);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fS);
                         fT = 1.0f;
                     }
                 }
@@ -1140,11 +1143,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1158,18 +1161,18 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
                     }
                     else
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1189,11 +1192,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1203,7 +1206,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                             fT = fT0;
                         }
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
                         fR0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1217,11 +1220,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
-                        fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
                         fR0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1235,11 +1238,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 0.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1249,7 +1252,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                             fT = fT0;
                         }
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
                         fR0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1266,10 +1269,10 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fS);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fS);
                         fT = 0.0f;
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
                         fR0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1282,17 +1285,17 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     else if (fT <= 1.0f)
                     {
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist = FUN_00eb6150(kPnt, kPgm, fS, fT);
+                        fSqrDist = NiSqrDistance_Compute_6(kPnt, kPgm, fS, fT);
                         fR = 1.0f;
                     }
                     else
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fS);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fS);
                         fT = 1.0f;
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
                         fR0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1309,11 +1312,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1323,7 +1326,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                             fT = fT0;
                         }
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
                         fR0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1337,10 +1340,10 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
                         fR0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1354,11 +1357,11 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                     {
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fT);
                         fS = 1.0f;
                         kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
                         kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
                         fT0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1368,7 +1371,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
                             fT = fT0;
                         }
                         kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-                        fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+                        fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
                         fR0 = 1.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1386,10 +1389,10 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
     // segment and parallelogram are parallel
     kSegPgm.Origin() = kPgm.m_kStartPoint;
     kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-    fSqrDist = FUN_00eaf310(kSeg, kSegPgm, fR, fS);
+    fSqrDist = NiSqrDistance_Compute(kSeg, kSegPgm, fR, fS);
     fT = 0.0f;
     kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-    fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fT0);
+    fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fT0);
     fS0 = 0.0f;
     if (fSqrDist0 < fSqrDist)
     {
@@ -1400,7 +1403,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
     }
     kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint2;
     kSegPgm.m_kLightVector = kPgm.m_kPoint1;
-    fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fS0);
+    fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fS0);
     fT0 = 1.0f;
     if (fSqrDist0 < fSqrDist)
     {
@@ -1411,7 +1414,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
     }
     kSegPgm.Origin() = kPgm.m_kStartPoint + kPgm.m_kPoint1;
     kSegPgm.m_kLightVector = kPgm.m_kPoint2;
-    fSqrDist0 = FUN_00eaf310(kSeg, kSegPgm, fR0, fT0);
+    fSqrDist0 = NiSqrDistance_Compute(kSeg, kSegPgm, fR0, fT0);
     fS0 = 1.0f;
     if (fSqrDist0 < fSqrDist)
     {
@@ -1420,7 +1423,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
         fS = fS0;
         fT = fT0;
     }
-    fSqrDist0 = FUN_00eb6150(kSeg.m_kStartPoint, kPgm, fS0, fT0);
+    fSqrDist0 = NiSqrDistance_Compute_6(kSeg.m_kStartPoint, kPgm, fS0, fT0);
     fR0 = 0.0f;
     if (fSqrDist0 < fSqrDist)
     {
@@ -1430,7 +1433,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
         fT = fT0;
     }
     kPnt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
-    fSqrDist0 = FUN_00eb6150(kPnt, kPgm, fS0, fT0);
+    fSqrDist0 = NiSqrDistance_Compute_6(kPnt, kPgm, fS0, fT0);
     fR0 = 1.0f;
     if (fSqrDist0 < fSqrDist)
     {
@@ -1443,7 +1446,7 @@ float __cdecl FUN_00eaff20(const OriginDirectionPair& kSeg, const TrianglePointS
 }
 
 namespace fnv_00eb1d20 {
-// FUN_00eb1d20: squared distance between a segment and a triangle (Eberly's
+// NiSqrDistance_Compute_3: squared distance between a segment and a triangle (Eberly's
 // Segment3/Triangle3 SqrDistance), returning the segment and triangle params.
 
 class NiPoint3
@@ -1500,14 +1503,14 @@ struct Triangle3D
 };
 
 extern double DAT_0101dae8;
-float FUN_00eaf310(const OriginDirectionPair& kSeg0, const OriginDirectionPair& kSeg1, float& fSeg0Param,
+float NiSqrDistance_Compute(const OriginDirectionPair& kSeg0, const OriginDirectionPair& kSeg1, float& fSeg0Param,
                    float& fSeg1Param);
 float GetSquaredDistanceToTriangle(const NiPoint3& kPnt, const Triangle3D& kTri, float& fTriParam0, float& fTriParam1);
 
 // Returns the squared distance between segment kSeg and triangle kTri, writing segment parameter fR and triangle parameters fS and fT at the closest points.
 // @fnv 0x00eb1d20
-// Proposed name (inferred, low confidence): NiSqrDistance::Compute
-float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, float& fR, float& fS, float& fT)
+// name: inferred, medium confidence (two separate readings agree): NiSqrDistance::Compute
+float NiSqrDistance_Compute_3(const OriginDirectionPair& kSeg, const Triangle3D& kTri, float& fR, float& fS, float& fT)
 {
     NiPoint3 kDiff = kTri.m_kStartPoint - kSeg.m_kStartPoint;
     float fA00 = kSeg.m_kLightVector * kSeg.m_kLightVector;
@@ -1562,11 +1565,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                     {
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                         fS = 0.0f;
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1589,7 +1592,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                     {
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                         fS = 0.0f;
                         fSqrDist0 = GetSquaredDistanceToTriangle(kSeg.m_kStartPoint, kTri, fS0, fT0);
                         fR0 = 0.0f;
@@ -1606,7 +1609,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fS);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fS);
                     fT = 0.0f;
                     fSqrDist0 = GetSquaredDistanceToTriangle(kSeg.m_kStartPoint, kTri, fS0, fT0);
                     fR0 = 0.0f;
@@ -1630,11 +1633,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                     fS = 0.0f;
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fT0);
+                    fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fT0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist)
                     {
@@ -1657,11 +1660,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fS);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fS);
                     fT = 0.0f;
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fT0);
+                    fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fT0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist)
                     {
@@ -1684,7 +1687,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                     fS = 1.0f - fT;
                     fSqrDist0 = GetSquaredDistanceToTriangle(kSeg.m_kStartPoint, kTri, fS0, fT0);
                     fR0 = 0.0f;
@@ -1708,11 +1711,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                     {
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                         fS = 0.0f;
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1726,7 +1729,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                     {
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                         fS = 0.0f;
                     }
                 }
@@ -1734,7 +1737,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fS);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fS);
                     fT = 0.0f;
                 }
                 else  // region 0
@@ -1748,11 +1751,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                     fS = 0.0f;
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fT0);
+                    fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fT0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist)
                     {
@@ -1766,11 +1769,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fS);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fS);
                     fT = 0.0f;
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fT0);
+                    fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fT0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist)
                     {
@@ -1784,7 +1787,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                     fS = 1.0f - fT;
                 }
             }
@@ -1799,11 +1802,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                     {
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                         fS = 0.0f;
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                        fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fS0);
+                        fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fS0);
                         fT0 = 0.0f;
                         if (fSqrDist0 < fSqrDist)
                         {
@@ -1827,7 +1830,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                     {
                         kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                         kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                        fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                        fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                         fS = 0.0f;
                         kPt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
                         fSqrDist0 = GetSquaredDistanceToTriangle(kPt, kTri, fS0, fT0);
@@ -1845,7 +1848,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fS);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fS);
                     fT = 0.0f;
                     kPt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
                     fSqrDist0 = GetSquaredDistanceToTriangle(kPt, kTri, fS0, fT0);
@@ -1871,11 +1874,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                     fS = 0.0f;
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fT0);
+                    fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fT0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist)
                     {
@@ -1899,11 +1902,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint;
                     kTriSeg.m_kLightVector = kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fS);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fS);
                     fT = 0.0f;
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist0 = FUN_00eaf310(kSeg, kTriSeg, fR0, fT0);
+                    fSqrDist0 = NiSqrDistance_Compute(kSeg, kTriSeg, fR0, fT0);
                     fS0 = 1.0f - fT0;
                     if (fSqrDist0 < fSqrDist)
                     {
@@ -1927,7 +1930,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
                 {
                     kTriSeg.m_kStartPoint = kTri.m_kStartPoint + kTri.m_kPoint1;
                     kTriSeg.m_kLightVector = kTri.m_kPoint2 - kTri.m_kPoint1;
-                    fSqrDist = FUN_00eaf310(kSeg, kTriSeg, fR, fT);
+                    fSqrDist = NiSqrDistance_Compute(kSeg, kTriSeg, fR, fT);
                     fS = 1.0f - fT;
                     kPt = kSeg.m_kStartPoint + kSeg.m_kLightVector;
                     fSqrDist0 = GetSquaredDistanceToTriangle(kPt, kTri, fS0, fT0);
@@ -1951,11 +1954,11 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
         OriginDirectionPair& triangleEdge = kTriSeg;
         edgeOrigin = kTri.m_kStartPoint;
         triangleEdge.m_kLightVector = kTri.m_kPoint1;
-        fSqrDist = FUN_00eaf310(kSeg, triangleEdge, fR, fS);
+        fSqrDist = NiSqrDistance_Compute(kSeg, triangleEdge, fR, fS);
         fT = 0.0f;
 
         triangleEdge.m_kLightVector = kTri.m_kPoint2;
-        fSqrDist0 = FUN_00eaf310(kSeg, triangleEdge, fR0, fT0);
+        fSqrDist0 = NiSqrDistance_Compute(kSeg, triangleEdge, fR0, fT0);
         fS0 = 0.0f;
         if (fSqrDist0 < fSqrDist)
         {
@@ -1967,7 +1970,7 @@ float FUN_00eb1d20(const OriginDirectionPair& kSeg, const Triangle3D& kTri, floa
 
         edgeOrigin = kTri.m_kPoint1 + edgeOrigin;
         triangleEdge.m_kLightVector = triangleEdge.m_kLightVector - kTri.m_kPoint1;
-        fSqrDist0 = FUN_00eaf310(kSeg, triangleEdge, fR0, fT0);
+        fSqrDist0 = NiSqrDistance_Compute(kSeg, triangleEdge, fR0, fT0);
         fS0 = 1.0f - fT0;
         if (fSqrDist0 < fSqrDist)
         {
@@ -2309,7 +2312,7 @@ extern int volatile probeAxis0, probeAxis1, probeAxis2;
 struct Alloc139
 {
     void* FUN_00aa3e40(unsigned int);
-    void FUN_00aa4060(void*);
+    void MemoryManager_Deallocate(void*);
 };
 
 void* NiMalloc(unsigned int);
@@ -2327,7 +2330,7 @@ struct Point139
     }
     static void operator delete[](void* p)
     {
-        DAT_011f6238.FUN_00aa4060(p);
+        DAT_011f6238.MemoryManager_Deallocate(p);
     };
     Point139 operator-(const Point139& b) const
     {
@@ -2665,8 +2668,8 @@ float __cdecl DistanceSquaredToSegment(const NiPoint3&, const OriginDirectionPai
 
 // Returns the squared distance from kPnt to the region spanned from m_kStartPoint by m_kPoint1 and m_kPoint2, writing the clamped parameters to fS and fT.
 // @fnv 0x00eb6150
-// Proposed name (inferred, low confidence): NiSqrDistance::Compute
-float __cdecl FUN_00eb6150(const NiPoint3& kPnt, const TrianglePointSet& kPgm, float& fS, float& fT)
+// name: inferred, medium confidence (two separate readings agree): NiSqrDistance::Compute
+float __cdecl NiSqrDistance_Compute_6(const NiPoint3& kPnt, const TrianglePointSet& kPgm, float& fS, float& fT)
 {
     NiPoint3 kDiff = kPgm.m_kStartPoint - kPnt;
     float fA00 = kPgm.m_kPoint1.Dot(kPgm.m_kPoint1);

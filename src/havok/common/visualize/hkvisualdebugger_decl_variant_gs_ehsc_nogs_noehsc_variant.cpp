@@ -14,7 +14,7 @@ struct FUN_00cd12b0_cls
     unsigned int* m_10;
     int m_14;
     void RemovePair(int);
-    void FUN_00cd12b0();
+    void hkVisualDebugger_endCapture();
 };
 struct BSFadeNode
 {
@@ -55,7 +55,7 @@ struct hkVisualDebugger
     unsigned short m_iWordAt04;
 
     void FUN_00cd1970();
-    hkVisualDebugger* FUN_00cd1e40(unsigned int flags);
+    hkVisualDebugger* InitSetting_sDownloads(unsigned int flags);
 };
 struct hkErrorCD0D
 {
@@ -88,7 +88,7 @@ struct hkOstreamCD0D
     char* m_pString;
     int m_uiLogicalSize;
     void FUN_00cc00e0() throw();
-    hkOstreamCD0D& FUN_00cc01c0(const char* pcString) throw();
+    hkOstreamCD0D& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamCD0D& WriteInt(int iValue) throw();
 };
 struct hkVisualDebuggerCD0D : hkVisualDebugger
@@ -193,7 +193,7 @@ class hkpEntityTrackerCD11
     hkArrayCD11<hkpEntityCD11*> m_kActorEntries;
     hkArrayCD11<void*> m_entityData;
 
-    void FUN_00cd1140(hkpEntityCD11* pkEntity);
+    void hkVisualDebugger_removeTrackedObjectCallback(hkpEntityCD11* pkEntity);
 };
 struct FUN_00cd12e0_element
 {
@@ -255,7 +255,7 @@ struct FUN_00cc00e0
 struct FUN_00cb1600 : FUN_00cc00e0
 {
     FUN_00cb1600(void*, int);
-    void FUN_00cc01c0(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
 };
 struct ClientProcess
 {
@@ -301,14 +301,14 @@ struct VisualDebugger523 : DebuggerReference523
     int numFrames;
     void hkVisualDebugger_writeStep(int, float);
     void RemovePair(int);
-    void FUN_00cd0ec0(float timeStep);
+    void hkVisualDebugger_step(float timeStep);
 };
 // @f3 0x00953150
 namespace Task1679 {
 TickCount FUN_009ee520();TickCount FUN_009ee530();double FUN_009ee500(TickCount,TickCount);
 extern DebugReport* DAT_010f3364;
 struct FUN_00943a60 {virtual ~FUN_00943a60();unsigned short memorySize,referenceCount;void*writer;};
-struct FUN_00923070:FUN_00943a60 {FUN_00923070(void*,int);void FUN_00943710(const char*);};
+struct FUN_00923070:FUN_00943a60 {FUN_00923070(void*,int);void hkOstream_OperatorShiftLeft_3(const char*);};
 struct View : DebuggerReference523
 {
     unsigned int unk08;
@@ -323,7 +323,7 @@ struct View : DebuggerReference523
     bool running;
     unsigned char unk81, unk82, unk83;
     int numFrames;
-    void FUN_009530f0(int,float);
+    void hkVisualDebugger_writeStep_2(int,float);
     void hkVisualDebugger_deleteClient(int);
 
 };
@@ -331,7 +331,7 @@ struct View : DebuggerReference523
 }
 // pdb: hkVisualDebugger::step | hkVisualDebugger.obj | fnv360_0822_retail, vtable, medium
 // pdb params: frameTimeInMs
-void VisualDebugger523::FUN_00cd0ec0(float timeStep)
+void VisualDebugger523::hkVisualDebugger_step(float timeStep)
 {
     Task1679::View* self=(Task1679::View*)this;
     float stepTime = 16.0f;
@@ -358,7 +358,7 @@ void VisualDebugger523::FUN_00cd0ec0(float timeStep)
         if (client->handler->process.alive())
         {
             client->handler->process.step(stepTime);
-            self->FUN_009530f0(index, stepTime);
+            self->hkVisualDebugger_writeStep_2(index, stepTime);
         }
         ClientHandler* handler = client->handler;
         if (!handler->process.alive())
@@ -367,7 +367,7 @@ void VisualDebugger523::FUN_00cd0ec0(float timeStep)
             {
                 char buffer[512];
                 Task1679::FUN_00923070 stream(buffer, 512);
-                stream.FUN_00943710("Client has died, cleaning up (host name not available at present)");
+                stream.hkOstream_OperatorShiftLeft_3("Client has died, cleaning up (host name not available at present)");
                 Task1679::DAT_010f3364->report(0, -1, buffer, ".\\hkVisualDebugger.cpp", 0x11c);
             }
             Task1679::DAT_010f3364->end();

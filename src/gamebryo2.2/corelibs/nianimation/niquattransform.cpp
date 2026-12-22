@@ -88,12 +88,12 @@ struct QXform
     {
         m_kTranslate.x = kInvalidTransformValue;
     }
-    QXform FUN_00a38a00(const QXform& kXform) const;
+    QXform NiQuatTransform_OperatorMultiply(const QXform& kXform) const;
 };
 // @fnv 0x00a38a00
 // pdb: NiQuatTransform::operator* | NiQuatTransform.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: kTransform
-QXform QXform::FUN_00a38a00(const QXform& kXform) const
+QXform QXform::NiQuatTransform_OperatorMultiply(const QXform& kXform) const
 {
     QXform kResult;
     if (IsScaleValid() && kXform.IsScaleValid())
@@ -155,14 +155,14 @@ struct ViewerStrings
 
 struct QXformViewer : QXform
 {
-    void FUN_00a38cb0(ViewerStrings* pkStrings);
+    void NiQuatTransform_GetViewerStrings(ViewerStrings* pkStrings);
 };
 
 // Appends the class name and, when valid, the translate, rotate and scale members to the viewer string list.
 // @fnv 0x00a38cb0
 // pdb: NiQuatTransform::GetViewerStrings | NiQuatTransform.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void QXformViewer::FUN_00a38cb0(ViewerStrings* pkStrings)
+void QXformViewer::NiQuatTransform_GetViewerStrings(ViewerStrings* pkStrings)
 {
     char* pcString = GetViewerStringName("NiQuatTransform");
     pkStrings->Add(pcString);
@@ -234,13 +234,13 @@ struct QXform2
     {
         return m_kTranslate.x != -3.4028234663852886e38;
     }
-    QXform2 FUN_00a38830(const QXform2& kXform) const;
+    QXform2 NiQuatTransform_HierApply(const QXform2& kXform) const;
 };
 
 // @fnv 0x00a38830
 // pdb: NiQuatTransform::HierApply | NiQuatTransform.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: kTransform
-QXform2 QXform2::FUN_00a38830(const QXform2& kXform) const
+QXform2 QXform2::NiQuatTransform_HierApply(const QXform2& kXform) const
 {
     QXform2 kRes;
     float fScale = 1.0f;
@@ -589,7 +589,7 @@ class ThreeByThreeMatrix
 };
 struct QuatRotate
 {
-    void FUN_004f0180(ThreeByThreeMatrix& kRot) const;
+    void NiQuaternion_ToRotation(ThreeByThreeMatrix& kRot) const;
 };
 extern char DAT_011a9448;
 static const double DAT_010241b0 = -3.4028234663852886e+38;
@@ -624,7 +624,7 @@ void FUN_00a386a0_shell::Inverse(NiQuatTransform& kDest)
     {
         *(NiQuaternionConjugateValue*)&kDest.m_kRotate =
             NiQuaternionConjugate(*(NiQuaternionConjugateValue*)&m_kRotate);
-        ((QuatRotate*)&kDest.m_kRotate)->FUN_004f0180(kRot);
+        ((QuatRotate*)&kDest.m_kRotate)->NiQuaternion_ToRotation(kRot);
     }
     if (m_kTranslate.x == DAT_010241b0)
     {

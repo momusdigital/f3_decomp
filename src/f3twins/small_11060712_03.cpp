@@ -5,10 +5,10 @@
 extern bool DAT_0106dd0e;
 int __cdecl TESForm___AddChunkData(int, void*, int);
 #include <stdlib.h>
-struct S00405e90 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int v9(); int pad[26]; unsigned f6c; void FUN_00405e90(); };
+struct S00405e90 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int v9(); int pad[26]; unsigned f6c; void IngredientItem_Endian_2(); };
 
-// Proposed name (inferred, medium confidence): IngredientItem::Endian
-void S00405e90::FUN_00405e90()
+// name: inferred, medium confidence: IngredientItem::Endian
+void S00405e90::IngredientItem_Endian_2()
 {
     if (DAT_0106dd0e)
         f6c = _byteswap_ulong(f6c);
@@ -22,27 +22,27 @@ void S00405e90::FUN_00405e90()
 struct V004a54b0 { virtual void del(int); };
 struct S004a54b0 { V004a54b0* p0; V004a54b0* p1; int f8; int fc; float f10, f14, f18; S004a54b0(int); ~S004a54b0() { if (p0) p0->del(1); if (p1) p1->del(1); } };
 struct S2004a54b0 : S004a54b0 { S2004a54b0() : S004a54b0(0x101) { f10 = f14 = f18 = 1.0f; } };
-struct T004a54b0 { void* FUN_008257a0(S004a54b0*); };
-struct M004a54b0 { T004a54b0* FUN_00429eb0(void*, int, int, int, int, int); };
+struct T004a54b0 { void* NiObject_Clone_2(S004a54b0*); };
+struct M004a54b0 { T004a54b0* ModelLoader_LoadFile(void*, int, int, int, int, int); };
 struct Q004a54b0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void* v5(); };
 struct P004a54b0 { char pad[0x3c]; Q004a54b0 q; };
 extern P004a54b0* DAT_010716a0;
 extern M004a54b0* DAT_0106ca70;
 struct A004a54b0 { char pad[0xd1]; bool fd1; };
-struct C004a54b0 { void* FUN_004b2df0(A004a54b0*, int); void* FUN_004a54b0(A004a54b0*, int); };
+struct C004a54b0 { void* TESBoundObject_Clone3D_2(A004a54b0*, int); void* BGSExplosion_Clone3D(A004a54b0*, int); };
 
 // pdb: BGSExplosion::Clone3D | BGSExplosion.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pRequester, deepCopy
-void* C004a54b0::FUN_004a54b0(A004a54b0* a, int b)
+void* C004a54b0::BGSExplosion_Clone3D(A004a54b0* a, int b)
 {
     void* r = 0;
     if (!a->fd1)
-        return FUN_004b2df0(a, b);
+        return TESBoundObject_Clone3D_2(a, b);
     void* o = DAT_010716a0->q.v5();
-    T004a54b0* t = DAT_0106ca70->FUN_00429eb0(o, 0, 1, 0, 0, 0);
+    T004a54b0* t = DAT_0106ca70->ModelLoader_LoadFile(o, 0, 1, 0, 0, 0);
     S2004a54b0 s;
     if (t)
-        r = t->FUN_008257a0(&s);
+        r = t->NiObject_Clone_2(&s);
     return r;
 }
 
@@ -50,21 +50,21 @@ void* C004a54b0::FUN_004a54b0(A004a54b0* a, int b)
 
 struct R004a7000 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual R004a7000* v4(); char pad[0x2c]; unsigned f30; void SetFlag(unsigned m) { f30 |= m; } };
 struct L004a7000 { int a[7]; L004a7000(float); ~L004a7000(); };
-struct Y004a7000 { R004a7000* FUN_008257a0(L004a7000*); };
+struct Y004a7000 { R004a7000* NiObject_Clone_2(L004a7000*); };
 struct A004a7000;
 struct G004a7000 { bool TESDataHandler_IsFormIDCreated(int); };
 extern G004a7000* DAT_0106cdcc;
 struct H004a7000 { char pad[0x244]; unsigned f244; bool Bit1() const { return (f244 >> 1) & 1; } };
 extern H004a7000* DAT_01079858;
 struct K004a7000 { R004a7000* BSClonePools_RequestClone(void*); };
-K004a7000* __cdecl FUN_00474ba0(int);
-struct C004a7000 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91(); virtual void v92(); virtual void* v93(A004a7000*); char pad[0x5c]; unsigned f60; R004a7000* FUN_004b2df0(A004a7000*, int); void FUN_004b2830(A004a7000*); R004a7000* FUN_004a7000(A004a7000*, int); };
+K004a7000* __cdecl BSClonePools_GetInstance(int);
+struct C004a7000 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91(); virtual void v92(); virtual void* v93(A004a7000*); char pad[0x5c]; unsigned f60; R004a7000* TESBoundObject_Clone3D_2(A004a7000*, int); void TESObject_UnClone3D(A004a7000*); R004a7000* BGSProjectile_Clone3D(A004a7000*, int); };
 struct E004a7000 { int f0; int f4; C004a7000* f8; };
 struct A004a7000 { int f0; int f4; int f8; int f0c; char pad[0x12c]; E004a7000* f13c; int Id() const { return f0c; } C004a7000* F8() const { return f13c->f8; } };
 
 // pdb: BGSProjectile::Clone3D | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pRequester, deepCopy
-R004a7000* C004a7000::FUN_004a7000(A004a7000* a, int b)
+R004a7000* C004a7000::BGSProjectile_Clone3D(A004a7000* a, int b)
 {
     R004a7000* r = 0;
     if (a) {
@@ -73,19 +73,19 @@ R004a7000* C004a7000::FUN_004a7000(A004a7000* a, int b)
             Y004a7000* y = (Y004a7000*)a->F8()->v93(0);
             L004a7000 l(1.0f);
             if (y)
-                r = y->FUN_008257a0(&l);
+                r = y->NiObject_Clone_2(&l);
         } else {
             void* z = v93(a);
             if (z && DAT_0106cdcc->TESDataHandler_IsFormIDCreated(a->Id()) && !DAT_01079858->Bit1())
-                r = FUN_00474ba0(1)->BSClonePools_RequestClone(z);
+                r = BSClonePools_GetInstance(1)->BSClonePools_RequestClone(z);
             if (!r) {
-                r = FUN_004b2df0(a, b);
+                r = TESBoundObject_Clone3D_2(a, b);
                 if (z)
-                    FUN_004b2830(a);
+                    TESObject_UnClone3D(a);
             }
         }
     } else {
-        r = FUN_004b2df0(a, 1);
+        r = TESBoundObject_Clone3D_2(a, 1);
     }
     if (r && r->v4())
         r->v4()->SetFlag(0x8000);

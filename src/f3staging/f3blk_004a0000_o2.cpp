@@ -5,7 +5,7 @@
 
 // @f3 0x004b0c10
 struct FUN_004b0c10_Base {
-    void __thiscall FUN_0045bef0(int value);
+    void __thiscall TESValueForm_LoadGame_2(int value);
 };
 
 struct FUN_004b0c10_Obj {
@@ -46,16 +46,16 @@ struct FUN_004b0c10_Obj {
     int unk88;
     FUN_004b0c10_Base unk8C;
 
-    void __thiscall FUN_004b0c10(int value);
+    void __thiscall TESObjectLIGH_LoadGame_2(int value);
 };
 
-void __stdcall FUN_00454390(int value);
+void __stdcall TESForm_LoadGame(int value);
 
 // pdb: TESObjectLIGH::LoadGame | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __thiscall FUN_004b0c10_Obj::FUN_004b0c10(int value) {
-    FUN_00454390(value);
-    unk8C.FUN_0045bef0(value);
+void __thiscall FUN_004b0c10_Obj::TESObjectLIGH_LoadGame_2(int value) {
+    TESForm_LoadGame(value);
+    unk8C.TESValueForm_LoadGame_2(value);
 }
 
 // @f3 0x004ae420
@@ -87,10 +87,10 @@ struct FUN_004ae420_Owner {
     int unk60;
     unsigned char flag64 : 1;
     unsigned char unk64b : 7;
-    unsigned char FUN_004ae420();
+    unsigned char TESGrass_GetVertexLighting();
 };
 // pdb: TESGrass::GetVertexLighting | TESGrass.obj | fnv360_0822_retail, vtable, medium
-unsigned char FUN_004ae420_Owner::FUN_004ae420() {
+unsigned char FUN_004ae420_Owner::TESGrass_GetVertexLighting() {
     return flag64;
 }
 
@@ -104,11 +104,11 @@ extern "C" int __cdecl FUN_004ba420()
 // @f3 0x004b1c70
 struct AddrBc
 {
-    void* FUN_004b1c70();
+    void* TESObjectLIGH_GetEmittanceColor();
 };
 
 // pdb: TESObjectLIGH::GetEmittanceColor | TESLight.obj | fnv360_0822_retail, vtable, medium
-void* AddrBc::FUN_004b1c70()
+void* AddrBc::TESObjectLIGH_GetEmittanceColor()
 {
     return reinterpret_cast<char*>(this) + 0xbc;
 }
@@ -205,50 +205,50 @@ struct FUN_004a3f70_Obj {
     FUN_004a3f70_Node* unkA8;
     FUN_004a3f70_Node* unkAC;
 
-    void FUN_004a3f70();
-    void FUN_004547d0();
-    void FUN_00456390();
-    void FUN_00458e40(int, int, int);
-    void FUN_0045b8e0(int);
-    void FUN_0044da00(int);
-    void FUN_0045a6b0();
-    void FUN_0044a890();
-    void FUN_00455860();
-    void FUN_00454860();
+    void BGSConstructibleObject_Save();
+    void TESForm_StartForm();
+    void TESFullName_Save();
+    void TESModelTextureSwap_Save(int, int, int);
+    void TESTexture_Save(int);
+    void BGSMessageIcon_Save(int);
+    void TESScriptableForm_Save();
+    void BGSDestructibleObjectForm_Save();
+    void TESForm_SaveData();
+    void TESForm_CloseForm();
 };
 
-void __cdecl FUN_00454890(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk(unsigned int, unsigned int);
 
 // pdb: BGSConstructibleObject::Save | BGSConstructibleObject.obj | fnv360_0822_retail, vtable, medium
-void FUN_004a3f70_Obj::FUN_004a3f70() {
+void FUN_004a3f70_Obj::BGSConstructibleObject_Save() {
     char* base = reinterpret_cast<char*>(this);
 
-    this->FUN_004547d0();
+    this->TESForm_StartForm();
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x30)->FUN_00456390();
+    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x30)->TESFullName_Save();
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x3C)->FUN_00458e40(
+    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x3C)->TESModelTextureSwap_Save(
         0x4C444F4D, 0x54444F4D, 0x53444F4D);
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x5C)->FUN_0045b8e0(0x4E4F4349);
+    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x5C)->TESTexture_Save(0x4E4F4349);
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x8C)->FUN_0044da00(0x4F43494D);
+    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x8C)->BGSMessageIcon_Save(0x4F43494D);
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x68)->FUN_0045a6b0();
+    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x68)->TESScriptableForm_Save();
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x84)->FUN_0044a890();
+    reinterpret_cast<FUN_004a3f70_Obj*>(base + 0x84)->BGSDestructibleObjectForm_Save();
 
-    this->FUN_00455860();
+    this->TESForm_SaveData();
 
     if (this->unkA8 != 0) {
-        FUN_00454890(0x4D414E52, this->unkA8->unk0C);
+        TESForm_AddChunk(0x4D414E52, this->unkA8->unk0C);
     }
 
     if (this->unkAC != 0) {
-        FUN_00454890(0x4D414E43, this->unkAC->unk0C);
+        TESForm_AddChunk(0x4D414E43, this->unkAC->unk0C);
     }
 
-    this->FUN_00454860();
+    this->TESForm_CloseForm();
 }
 
 // @f3 0x004ba9d0
@@ -263,11 +263,11 @@ struct Obj {
     void** items;
     char pad2[2];
     unsigned short count;
-    void* FUN_004ba9d0();
+    void* TESObjectTREE_GetRandomSeed();
 };
 
 // pdb: TESObjectTREE::GetRandomSeed | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
-void* Obj::FUN_004ba9d0() {
+void* Obj::TESObjectTREE_GetRandomSeed() {
     unsigned int n = count;
     if (!n) return 0;
     RandGen* gen = FUN_0044a2d0();
@@ -315,21 +315,21 @@ struct FUN_00401b10
     ~FUN_00401b10();
 };
 
-void FUN_0061d5a0(int a1, void* apRef, int a3, int a4, int a5);
-float FUN_0047ca30(float a1, float a2);
-char* FUN_005a2840(int a1);
+void Interface_QueueMenuCreate(int a1, void* apRef, int a3, int a4, int a5);
+float BSRoundToNearest(float a1, float a2);
+char* ActorValue_GetActorValueName(int a1);
 void FUN_00403a00(FUN_00401b10* pMsg, char* pArg, char* pName, int a4);
-void FUN_0061b850(char* pText, int a2, const char* pStr, int a4, float a5);
-void FUN_0044e120(void* apRef, void* apActor);
+void Interface_ShowMessage(char* pText, int a2, const char* pStr, int a4, float a5);
+void BGSOpenCloseForm_HandleActivate(void* apRef, void* apActor);
 
 struct HackObj
 {
-    void FUN_004a9800(void* apRef, void* apActor);
+    void BGSTerminal_HandleOpenFinish(void* apRef, void* apActor);
 };
 
 // pdb: BGSTerminal::HandleOpenFinish | BGSTerminal.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef
-void HackObj::FUN_004a9800(void* apRef, void* apActor)
+void HackObj::BGSTerminal_HandleOpenFinish(void* apRef, void* apActor)
 {
     if (apRef && apActor == DAT_0107a104)
     {
@@ -337,49 +337,49 @@ void HackObj::FUN_004a9800(void* apRef, void* apActor)
         {
         case 0:
         case 1:
-            FUN_0061d5a0(3, apRef, 0, 0, 1);
+            Interface_QueueMenuCreate(3, apRef, 0, 0, 1);
             break;
         case 2:
         case 3:
-            FUN_0061d5a0(2, apRef, 0, 0, 1);
+            Interface_QueueMenuCreate(2, apRef, 0, 0, 1);
             break;
         case 4:
             {
                 FUN_00401b10 kMsg;
                 char* pStr = DAT_00f4d9a0;
-                FUN_00403a00(&kMsg, pStr, FUN_005a2840(0x28),
-                             (int)FUN_0047ca30(((HackPath*)((char*)this - 0x70))->BGSTerminal_GetMinSkillRequiredToHack(apRef), 1.0f));
-                FUN_0061b850(kMsg.pString, 0,
+                FUN_00403a00(&kMsg, pStr, ActorValue_GetActorValueName(0x28),
+                             (int)BSRoundToNearest(((HackPath*)((char*)this - 0x70))->BGSTerminal_GetMinSkillRequiredToHack(apRef), 1.0f));
+                Interface_ShowMessage(kMsg.pString, 0,
                              "Interface\\Icons\\Message Icons\\glow_message_vaultboy_sad.dds",
                              0, 2.0f);
             }
             break;
         }
-        FUN_0044e120(apRef, apActor);
+        BGSOpenCloseForm_HandleActivate(apRef, apActor);
     }
 }
 
 // @f3 0x004a7ca0
 class FUN_004a7ca0_Stream {
 public:
-    void FUN_006e06d0(int* out);
+    void BGSLoadGameBuffer_LoadFormID_2(int* out);
 };
 
 
 class FUN_004a7ca0_Owner {
 public:
-    void FUN_004b3df0(FUN_004a7ca0_Stream* s);
-    void FUN_004a7ca0(FUN_004a7ca0_Stream* s);
+    void TESObjectACTI_LoadGame(FUN_004a7ca0_Stream* s);
+    void BGSTalkingActivator_LoadGame(FUN_004a7ca0_Stream* s);
 };
 
 // pdb: BGSTalkingActivator::LoadGame | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void FUN_004a7ca0_Owner::FUN_004a7ca0(FUN_004a7ca0_Stream* s)
+void FUN_004a7ca0_Owner::BGSTalkingActivator_LoadGame(FUN_004a7ca0_Stream* s)
 {
-    FUN_004b3df0(s);
+    TESObjectACTI_LoadGame(s);
     unsigned int flags = *(unsigned int*)((char*)s + 0x17);
     if ((unsigned char)(flags >> 23) & 1) {
-        s->FUN_006e06d0((int*)((char*)this + 0x84));
+        s->BGSLoadGameBuffer_LoadFormID_2((int*)((char*)this + 0x84));
     }
 }
 
@@ -387,7 +387,7 @@ void FUN_004a7ca0_Owner::FUN_004a7ca0(FUN_004a7ca0_Stream* s)
 class FUN_004b6000_Inner {
 public:
     int unk00;
-    void FUN_0045be80(unsigned int value);
+    void TESValueForm_SaveGame(unsigned int value);
 };
 
 class FUN_004b6000_Target {
@@ -397,7 +397,7 @@ public:
 
 extern FUN_004b6000_Target* DAT_01079ca4;
 
-void __stdcall FUN_004553f0(unsigned int value);
+void __stdcall TESForm_SaveGame_2(unsigned int value);
 
 class FUN_004b6000_Obj {
 public:
@@ -436,14 +436,14 @@ public:
     int unk80;
     FUN_004b6000_Inner unk84;
 
-    void FUN_004b6000(unsigned int value);
+    void TESObjectBOOK_SaveGame(unsigned int value);
 };
 
 // pdb: TESObjectBOOK::SaveGame | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void FUN_004b6000_Obj::FUN_004b6000(unsigned int value) {
-    FUN_004553f0(value);
-    unk84.FUN_0045be80(value);
+void FUN_004b6000_Obj::TESObjectBOOK_SaveGame(unsigned int value) {
+    TESForm_SaveGame_2(value);
+    unk84.TESValueForm_SaveGame(value);
 
     if (value & 0x20) {
         DAT_01079ca4->FUN_006db460((char*)this + 0xC1, 1);
@@ -452,7 +452,7 @@ void FUN_004b6000_Obj::FUN_004b6000(unsigned int value) {
 
 // @f3 0x004b8410
 struct Item4b8410;
-bool __cdecl FUN_004b7dd0(Item4b8410 *item);
+bool __cdecl TESObjectDOOR_CanBeRandomTeleport(Item4b8410 *item);
 struct Node4b8410 {
     Item4b8410 *item;
     Node4b8410 *next;
@@ -501,7 +501,7 @@ struct Owner4b8410 {
 bool Owner4b8410::FUN_004b8410(Item4b8410 *item)
 {
     bool result = false;
-    if (item && FUN_004b7dd0(item)) {
+    if (item && TESObjectDOOR_CanBeRandomTeleport(item)) {
         for (Node4b8410 *node = &list88; node; node = node->next) {
             if (node->item == item) {
                 result = true;
@@ -522,7 +522,7 @@ struct Biped4b4480 {
 };
 struct Part4b4480 {
     int unk00;
-    void FUN_0044ab80(Armor4b4480 *armor);
+    void BGSDestructibleObjectForm_InitItem(Armor4b4480 *armor);
 };
 struct Armor4b4480 {
     virtual void v000();
@@ -686,16 +686,16 @@ struct Armor4b4480 {
     Part4b4480 unk14C;
     bool GetFlag4b4480(unsigned int bit) const { return ((unk08 >> bit) & 1) != 0; }
     void TESForm_SetInitialized(int value);
-    void FUN_004b4480();
+    void TESObjectARMA_InitItem();
 };
 
 // pdb: TESObjectARMA::InitItem | TESObjectARMA.obj | fnv360_0822_retail, vtable, medium
-void Armor4b4480::FUN_004b4480()
+void Armor4b4480::TESObjectARMA_InitItem()
 {
     if (!GetFlag4b4480(3)) {
         if (unk70.unk04 == 0)
             FUN_00887da0("MASTERFILE: Armor '%s' needs to have biped slots selected in the editor.", v130());
-        unk14C.FUN_0044ab80(this);
+        unk14C.BGSDestructibleObjectForm_InitItem(this);
         unk70.TESBipedModelForm_InitItem(this);
         TESForm_SetInitialized(1);
     }
@@ -823,7 +823,7 @@ void EncounterZone_4bf910::BGSEncounterZone_InitItem()
 }
 
 // @f3 0x004b4cf0
-// Proposed name (inferred, medium confidence): TESObjectARMO::InitializeData
+// name: inferred, medium confidence: TESObjectARMO::InitializeData
 class ResetState
 {
 public:
@@ -922,9 +922,9 @@ public:
     unsigned int unk170;
     unsigned int unk174;
     unsigned int pending;
-    void FUN_004b4cf0();
+    void TESObjectARMO_InitializeData();
 };
-void ResetState::FUN_004b4cf0()
+void ResetState::TESObjectARMO_InitializeData()
 {
     pending = 0;
     state = 3;
@@ -945,6 +945,7 @@ FUN_004aa090::FUN_004aa090() : first(0), second(0), active(false)
 }
 
 // @f3 0x004bfba0
+// name: medium confidence, the symbol link and a separate reading agree
 class FormStandIn_4bfba0
 {
 public:
@@ -969,7 +970,7 @@ public:
     virtual void SetFlags_048(unsigned int flags);
 
     unsigned short ComputeIndex_4bfb20();
-    void FUN_004bfba0();
+    void BGSEncounterZone_DetermineLevel();
 
     int unk04;
     int unk08;
@@ -985,7 +986,7 @@ public:
 };
 
 // pdb: BGSEncounterZone::DetermineLevel | BGSEncounterZone.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: BGSEncounterZone::QMatchPCBelowMin)
-void FormStandIn_4bfba0::FUN_004bfba0()
+void FormStandIn_4bfba0::BGSEncounterZone_DetermineLevel()
 {
     if (unk2C == 0)
     {
@@ -1018,11 +1019,11 @@ struct Stub004b65d0 {
     int unk4c;
     int unk50;
     int unk54;
-    void FUN_004b65d0();
+    void TESObjectCLOT_InitializeData();
 };
 
 // pdb: TESObjectCLOT::InitializeData | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
-void Stub004b65d0::FUN_004b65d0() {
+void Stub004b65d0::TESObjectCLOT_InitializeData() {
     unk54 = 3;
 }
 
@@ -1050,11 +1051,11 @@ public:
     int unk48;
     int unk4C;
     int unk50;
-    void FUN_004a56f0();
+    void BGSMovableStatic_InitializeData();
 };
 
 // pdb: BGSMovableStatic::InitializeData | BGSMovableStatic.obj | fnv360_0822_retail, vtable, medium
-void StandInA::FUN_004a56f0() { unk50 = 0; }
+void StandInA::BGSMovableStatic_InitializeData() { unk50 = 0; }
 
 // @f3 0x004bc700
 struct Stub004bc700 {
@@ -1157,12 +1158,12 @@ class FloraListStandIn_4ad660
 public:
     void Add_454480(TESForm* form);
 
-    void FUN_004ad660(TESForm* form);
+    void TESFlora_Copy(TESForm* form);
 };
 
 // pdb: TESFlora::Copy | TESFlora.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void FloraListStandIn_4ad660::FUN_004ad660(TESForm* form)
+void FloraListStandIn_4ad660::TESFlora_Copy(TESForm* form)
 {
     if (dynamic_cast<TESFlora*>(form))
         Add_454480(form);
@@ -1216,12 +1217,12 @@ public:
 class BGSTalkingActivator : public TESObjectACTI {
 public:
     int unk88;
-    void FUN_004a79a0(TESForm* source);
+    void BGSTalkingActivator_Copy(TESForm* source);
 };
 
 // pdb: BGSTalkingActivator::Copy | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void BGSTalkingActivator::FUN_004a79a0(TESForm* source)
+void BGSTalkingActivator::BGSTalkingActivator_Copy(TESForm* source)
 {
     BGSTalkingActivator* other = dynamic_cast<BGSTalkingActivator*>(source);
     if (other) {
@@ -1254,12 +1255,12 @@ struct Stub004ae3d0 {
     int unk48;
     int unk4c;
     int unk50;
-    void FUN_004ae3d0(int v);
+    void TESGrass_SetUnderwaterState(int v);
 };
 
 // pdb: TESGrass::SetUnderwaterState | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeUnderwater
-void Stub004ae3d0::FUN_004ae3d0(int v) {
+void Stub004ae3d0::TESGrass_SetUnderwaterState(int v) {
     unk50 = v;
 }
 
@@ -1293,12 +1294,12 @@ struct Stub004bafc0 {
     int unk64;
     int unk68;
     float unk6c;
-    void FUN_004bafc0(float v);
+    void TESObjectTREE_SetCurveScalar(float v);
 };
 
 // pdb: TESObjectTREE::SetCurveScalar | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afCurveScalar
-void Stub004bafc0::FUN_004bafc0(float v) {
+void Stub004bafc0::TESObjectTREE_SetCurveScalar(float v) {
     unk6c = v;
 }
 
@@ -1351,11 +1352,11 @@ struct Header4a62e0 {
     unsigned long unk2C;
     unsigned long unk30;
     unsigned long unk34;
-    void FUN_004a62e0();
+    void BGSProjectileData_Endian();
 };
 
 // pdb: BGSProjectileData::Endian | BGSProjectile.obj | fnv360_0721_beta, call_seq, medium
-void Header4a62e0::FUN_004a62e0()
+void Header4a62e0::BGSProjectileData_Endian()
 {
     SwapEndian4a62e0(unk00);
     SwapEndian4a62e0(unk04);
@@ -1404,7 +1405,7 @@ void EndianRecord::FUN_004bfe50()
 // @f3 0x004ba440
 struct FUN_004ba440_Sub
 {
-    void FUN_0044ab80(void* arg);
+    void BGSDestructibleObjectForm_InitItem(void* arg);
 };
 
 struct FUN_004ba440_Obj
@@ -1419,11 +1420,11 @@ struct FUN_004ba440_Obj
 class FUN_004ba440_Class
 {
 public:
-    void FUN_004ba440();
+    void TESObjectTREE_InitItem();
 };
 
 // pdb: TESObjectTREE::InitItem | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
-void FUN_004ba440_Class::FUN_004ba440()
+void FUN_004ba440_Class::TESObjectTREE_InitItem()
 {
     FUN_004ba440_Obj* obj = reinterpret_cast<FUN_004ba440_Obj*>(this);
 
@@ -1435,12 +1436,13 @@ void FUN_004ba440_Class::FUN_004ba440()
     if (!isBitSet)
     {
         FUN_004ba440_Sub* sub = reinterpret_cast<FUN_004ba440_Sub*>(reinterpret_cast<char*>(obj) + 0x54);
-        sub->FUN_0044ab80(obj);
+        sub->BGSDestructibleObjectForm_InitItem(obj);
         obj->TESForm_SetInitialized(1);
     }
 }
 
 // @f3 0x004b2340
+// name: medium confidence, the symbol link and a separate reading agree
 struct ObjectBounds4b2340 {
     short x1;
     short y1;
@@ -1632,12 +1634,12 @@ struct BoundObject4b2340 {
     int unk20;
     ObjectBounds4b2340 bounds;
 
-    void FUN_004b2340(ModFile4b2340* file);
+    void TESBoundObject_LoadObjectBound(ModFile4b2340* file);
 };
 
 // pdb: TESBoundObject::LoadObjectBound | TESObject.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: apFile
-void BoundObject4b2340::FUN_004b2340(ModFile4b2340* file)
+void BoundObject4b2340::TESBoundObject_LoadObjectBound(ModFile4b2340* file)
 {
     if (file && file->GetChunkType4487d0() == 'DNBO') {
         file->ReadChunkData447d60(&bounds, 12);
@@ -1710,11 +1712,11 @@ public:
     int unk74;
     int unk78;
     float value;
-    void FUN_004bb040(float replacement);
+    void TESObjectTREE_SetLeafDimming(float replacement);
 };
 // pdb: TESObjectTREE::SetLeafDimming | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDimming
-void FloatValueOwner::FUN_004bb040(float replacement)
+void FloatValueOwner::TESObjectTREE_SetLeafDimming(float replacement)
 {
     value = replacement;
 }
@@ -1761,12 +1763,12 @@ public:
     DebrisNode4a4ae0 dataList;
 
     void AddData4a4830(unsigned char percentage, const char* modelPath, unsigned char flags);
-    void FUN_004a4ae0(TESForm* source);
+    void BGSDebris_Copy(TESForm* source);
 };
 
 // pdb: BGSDebris::Copy | BGSDebris.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void BGSDebris::FUN_004a4ae0(TESForm* source)
+void BGSDebris::BGSDebris_Copy(TESForm* source)
 {
     BGSDebris* debris = dynamic_cast<BGSDebris*>(source);
     if (!debris)
@@ -1787,8 +1789,8 @@ namespace f3m_004a1050 {
 class CloneHeap
 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern CloneHeap DAT_01090a78;
 class TESRegionDataWeather // src: F3_EXE vtable 0x00dc38b8 (old: FUN_004a0f10)
@@ -1797,12 +1799,12 @@ public:
     virtual ~TESRegionDataWeather();
     int unk04; int unk08; int unk0C;
     TESRegionDataWeather(const TESRegionDataWeather& source);
-    static void* operator new(size_t bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
-    TESRegionDataWeather* FUN_004a1050();
+    static void* operator new(size_t bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
+    TESRegionDataWeather* TESRegionDataWeather_Copy();
 };
 // pdb: TESRegionDataWeather::Copy | TESRegionDataWeather.obj | fnv360_1110_retail, objopen_prop, medium
-TESRegionDataWeather* TESRegionDataWeather::FUN_004a1050()
+TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_Copy()
 {
     return new TESRegionDataWeather(*this);
 }
@@ -1843,11 +1845,11 @@ struct Header4ab1b0 {
 	unsigned long unk38;
 	unsigned long unk3C;
 
-	void FUN_004ab1b0();
+	void SimpleCombatStyleData_Endian();
 };
 
 // pdb: SimpleCombatStyleData::Endian | TESCombatStyle.obj | fnv360_0822_retail, call_seq, medium
-void Header4ab1b0::FUN_004ab1b0()
+void Header4ab1b0::SimpleCombatStyleData_Endian()
 {
 	SwapEndian4ab1b0(unk00);
 	SwapEndian4ab1b0(unk04);
@@ -1868,21 +1870,21 @@ void Header4ab1b0::FUN_004ab1b0()
 
 // @f3 0x004b5fc0
 struct Part5fc0 {
-    unsigned short FUN_0045be60(unsigned int flags);
+    unsigned short TESValueForm_GetSaveSize(unsigned int flags);
 };
 
 struct Form5fc0 {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80;
     Part5fc0 part;
-    unsigned short FUN_00454310(unsigned int flags);
-    unsigned short FUN_004b5fc0(unsigned int flags);
+    unsigned short TESForm_GetSaveSize(unsigned int flags);
+    unsigned short TESObjectBOOK_GetSaveSize(unsigned int flags);
 };
 
 // pdb: TESObjectBOOK::GetSaveSize | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-unsigned short Form5fc0::FUN_004b5fc0(unsigned int flags) {
-    unsigned short size = FUN_00454310(flags);
-    size += part.FUN_0045be60(flags);
+unsigned short Form5fc0::TESObjectBOOK_GetSaveSize(unsigned int flags) {
+    unsigned short size = TESForm_GetSaveSize(flags);
+    size += part.TESValueForm_GetSaveSize(flags);
     if (flags & 0x20)
         size++;
     return size;
@@ -1995,7 +1997,7 @@ public:
 class TESBoundObject : public TESObject {
 public:
     int unk28; int unk2C;
-    void FUN_00454480(TESForm* form);
+    void TESForm_CopyAllComponents(TESForm* form);
 };
 
 class BGSPlaceableWater : public TESBoundObject {
@@ -2003,15 +2005,15 @@ public:
     int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44;
     int unk48;
     int unk4C;
-    void FUN_004a5cf0(TESForm* form);
+    void BGSPlaceableWater_Copy(TESForm* form);
 };
 
 // pdb: BGSPlaceableWater::Copy | BGSPlaceableWater.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void BGSPlaceableWater::FUN_004a5cf0(TESForm* form) {
+void BGSPlaceableWater::BGSPlaceableWater_Copy(TESForm* form) {
     BGSPlaceableWater* other = dynamic_cast<BGSPlaceableWater*>(form);
     if (other) {
-        FUN_00454480(other);
+        TESForm_CopyAllComponents(other);
         unk48 = other->unk48;
         unk4C = other->unk4C;
     }
@@ -2102,11 +2104,11 @@ struct FUN_004a6330_Data
     ResettableP6 unkA4;
     int unkBC;
 
-    void FUN_004a6330();
+    void BGSProjectile_InitializeData();
 };
 
 // pdb: BGSProjectile::InitializeData | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
-void FUN_004a6330_Data::FUN_004a6330()
+void FUN_004a6330_Data::BGSProjectile_InitializeData()
 {
     settings.Init();
     unkA4.Reset();
@@ -2153,7 +2155,7 @@ void HandleFormP13(FormP13* form, RefP13* ref);
 
 // pdb: TESObjectCONT::HandleOpenFinish | TESObjectCONT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef
-void __stdcall FUN_004b7570(FormP13* form, RefP13* ref)
+void __stdcall TESObjectCONT_HandleOpenFinish(FormP13* form, RefP13* ref)
 {
     if (form && ref == g_thePlayerP13) {
         NotifyFormP13(1, form, 0, 0, 1);
@@ -2222,12 +2224,12 @@ class LevelHolderAE4
     unsigned char minValue;   // 49
     unsigned char value;      // 4A
 
-    bool FUN_004ae4f0(unsigned char newValue);
+    bool TESGrass_SetMaxSlopeDegrees(unsigned char newValue);
 };
 
 // pdb: TESGrass::SetMaxSlopeDegrees | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: acMaxSlopeDegrees
-bool LevelHolderAE4::FUN_004ae4f0(unsigned char newValue)
+bool LevelHolderAE4::TESGrass_SetMaxSlopeDegrees(unsigned char newValue)
 {
     if (newValue > 90 || newValue < minValue)
         return false;
@@ -2236,6 +2238,7 @@ bool LevelHolderAE4::FUN_004ae4f0(unsigned char newValue)
 }
 
 // @f3 0x004b2c20
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" void* __cdecl memchr(const void* buf, int ch, unsigned int count);
 
 struct CharTraitsB2C
@@ -2250,7 +2253,7 @@ class StringB2C
 
     const char* Myptr() const { return BUF_SIZE <= myRes ? bx.ptr : bx.buf; }
 
-    unsigned int FUN_004b2c20(const char* ptr, unsigned int off, unsigned int count) const;
+    unsigned int std_basic_string_find(const char* ptr, unsigned int off, unsigned int count) const;
 
     int unk00;
     union
@@ -2264,7 +2267,7 @@ class StringB2C
 
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find | TESObject.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: _Ptr, _Off, _Count
-unsigned int StringB2C::FUN_004b2c20(const char* ptr, unsigned int off, unsigned int count) const
+unsigned int StringB2C::std_basic_string_find(const char* ptr, unsigned int off, unsigned int count) const
 {
     if (count == 0 && off <= mySize)
         return off;
@@ -2284,6 +2287,7 @@ unsigned int StringB2C::FUN_004b2c20(const char* ptr, unsigned int off, unsigned
 }
 
 // @f3 0x004a7e90
+// name: medium confidence, the symbol link and a separate reading agree
 struct BaseFormP15
 {
     void* vtbl;
@@ -2317,7 +2321,7 @@ extern RefListP15 g_refListP15;
 
 // pdb: BGSTalkingActivator::AddRadioStation | BGSTalkingActivator.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apRef
-void FUN_004a7e90(RefP15* ref)
+void BGSTalkingActivator_AddRadioStation(RefP15* ref)
 {
     if (ref) {
         BaseFormP15* base = ref->baseForm;
@@ -2333,33 +2337,33 @@ struct FUN_004a1220_Obj
 {
     unsigned int m_00;
     unsigned int m_04;
-    void FUN_004a1220();
+    void TESRegionGrassObject_REGION_GRASS_OBJECT_FILE_DATA_Endian();
 };
 
 // pdb: TESRegionGrassObject::REGION_GRASS_OBJECT_FILE_DATA::Endian | TESRegionGrassObject.obj | fnv360_0822_retail, call_seq, medium
-void FUN_004a1220_Obj::FUN_004a1220()
+void FUN_004a1220_Obj::TESRegionGrassObject_REGION_GRASS_OBJECT_FILE_DATA_Endian()
 {
     *(volatile unsigned int*)&m_00 = _byteswap_ulong(*(volatile unsigned int*)&m_00);
     *(volatile unsigned int*)&m_04 = _byteswap_ulong(*(volatile unsigned int*)&m_04);
 }
 
 // @f3 0x004ba320
-extern "C" int __cdecl FUN_00c0050a(int a0, int a1, const char* s, int a3, int a4);
+extern "C" int __cdecl __RTDynamicCast_2(int a0, int a1, const char* s, int a3, int a4);
 
 struct FUN_004ba320_Obj
 {
-    void FUN_00454480(int v);
-    void FUN_004ba320(int v);
+    void TESForm_CopyAllComponents(int v);
+    void TESObjectSTAT_Copy(int v);
 };
 
 // pdb: TESObjectSTAT::Copy | TESObjectSTAT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void FUN_004ba320_Obj::FUN_004ba320(int v)
+void FUN_004ba320_Obj::TESObjectSTAT_Copy(int v)
 {
-    int r = FUN_00c0050a(v, 0, "|\xaa\xea", 0xf49688, 0);
+    int r = __RTDynamicCast_2(v, 0, "|\xaa\xea", 0xf49688, 0);
     if (r)
     {
-        FUN_00454480(r);
+        TESForm_CopyAllComponents(r);
     }
 }
 
@@ -2479,11 +2483,11 @@ class ActorB27
     virtual void vf170();
     virtual ProcessB27* Get174(bool arg);
 
-    bool FUN_004b2720();
+    bool TESObject_ReplaceModel();
 };
 
 // pdb: TESObject::ReplaceModel | TESObject.obj | fnv360_0822_retail, vtable, medium
-bool ActorB27::FUN_004b2720()
+bool ActorB27::TESObject_ReplaceModel()
 {
     ProcessB27* process = Get174(false);
     process->FUN_008268a0();
@@ -2523,7 +2527,7 @@ struct FUN_004aa0c0_Src
     int unk38;
     int unk3C;
     FUN_0040ab00_Obj sub40;
-    unsigned char FUN_006f6ff0();
+    unsigned char Actor_IsAlarmed();
 };
 
 struct FUN_004aa0c0_Out
@@ -2540,11 +2544,12 @@ FUN_004aa0c0_Out* FUN_004aa0c0_Out::FUN_004aa0c0(FUN_004aa0c0_Src* src)
 {
     m_00 = src->unk1C;
     m_04 = src->sub40.FUN_0040ab00();
-    m_08 = src->FUN_006f6ff0();
+    m_08 = src->Actor_IsAlarmed();
     return this;
 }
 
 // @f3 0x004a8380
+// name: medium confidence, the symbol link and a separate reading agree
 struct Actor4a8380 {
     bool Test4e7210();
     bool Test4ec110(bool flag);
@@ -2556,7 +2561,7 @@ struct Ref4a8380 {
 
 // pdb: BGSTerminal::IsTerminalRefInUse | BGSTerminal.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRef
-bool FUN_004a8380(Ref4a8380* ref)
+bool BGSTerminal_IsTerminalRefInUse(Ref4a8380* ref)
 {
     bool result = false;
     if (ref) {
@@ -2596,6 +2601,7 @@ FUN_004a03e0::FUN_004a03e0()
 }
 
 // @f3 0x004bfcf0
+// name: medium confidence, the symbol link and a separate reading agree
 struct SourceU4bf {
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
@@ -2606,7 +2612,7 @@ struct SourceU4bf {
 class TargetU4bf {
 public:
     void Load_78c030(SourceU4bf* src);
-    void FUN_004bfcf0(SourceU4bf* src);
+    void BGSEncounterZone_Revert(SourceU4bf* src);
     int unk00; int unk04; int unk08; int unk0C;
     int unk10; int unk14; int unk18; int unk1C;
     int unk20;
@@ -2617,7 +2623,7 @@ public:
 
 // pdb: BGSEncounterZone::Revert | BGSEncounterZone.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSEncounterZone::QNeverReset)
 // pdb params: apLoadGameBuffer
-void TargetU4bf::FUN_004bfcf0(SourceU4bf* src)
+void TargetU4bf::BGSEncounterZone_Revert(SourceU4bf* src)
 {
     Load_78c030(src);
     if (src->unk2C & 0x80000000)
@@ -2657,12 +2663,12 @@ struct FlagHolder4ae430 {
     int unk5C;
     int unk60;
     unsigned char flags64;
-    void FUN_004ae430(bool set);
+    void TESGrass_SetVertexLighting(bool set);
 };
 
 // pdb: TESGrass::SetVertexLighting | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abFlag
-void FlagHolder4ae430::FUN_004ae430(bool set)
+void FlagHolder4ae430::TESGrass_SetVertexLighting(bool set)
 {
     if (set)
         flags64 |= 1;
@@ -2671,8 +2677,9 @@ void FlagHolder4ae430::FUN_004ae430(bool set)
 }
 
 // @f3 0x004bd280
+// name: medium confidence, the symbol link and a separate reading agree
 struct Node_d280;
-Node_d280* FUN_00aab350(Node_d280* root, const char* name, int recursive);
+Node_d280* BSUtilities_GetObjectByName(Node_d280* root, const char* name, int recursive);
 
 struct WeaponForm_d280 {
     int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c;
@@ -2694,26 +2701,26 @@ struct WeaponForm_d280 {
     int unk1c0; int unk1c4; int unk1c8; int unk1cc; int unk1d0; int unk1d4; int unk1d8; int unk1dc;
     int unk1e0; int unk1e4; int unk1e8; int unk1ec; int unk1f0; int unk1f4; int unk1f8; int unk1fc;
     const char* projectileNodeName;
-    Node_d280* FUN_004bd280(Node_d280* root);
+    Node_d280* TESObjectWEAP_GetFireNode(Node_d280* root);
 };
 // pdb: TESObjectWEAP::GetFireNode | TESObjectWEAP.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'WEAPON_PROJECTILE_NODE_BACKUP'')
 // pdb params: apObject
-Node_d280* WeaponForm_d280::FUN_004bd280(Node_d280* root)
+Node_d280* WeaponForm_d280::TESObjectWEAP_GetFireNode(Node_d280* root)
 {
     const char* name;
     if ((flags100 & 0x20) && projectileNodeName && projectileNodeName[0])
         name = projectileNodeName;
     else
         name = "ProjectileNode";
-    Node_d280* node = FUN_00aab350(root, name, 1);
+    Node_d280* node = BSUtilities_GetObjectByName(root, name, 1);
     if (!node)
-        node = FUN_00aab350(root, "##ProjectileNode", 1);
+        node = BSUtilities_GetObjectByName(root, "##ProjectileNode", 1);
     return node;
 }
 
 // @f3 0x004b0ba0
 struct FUN_004b0ba0_Inner {
-    void __thiscall FUN_0045be80(int value);
+    void __thiscall TESValueForm_SaveGame(int value);
 };
 
 struct FUN_004b0ba0_Standin {
@@ -2754,35 +2761,35 @@ struct FUN_004b0ba0_Standin {
     int unk88;
     FUN_004b0ba0_Inner unk8C;
 
-    void __thiscall FUN_004553f0(int value);
-    void __thiscall FUN_004b0ba0(int value);
+    void __thiscall TESForm_SaveGame_2(int value);
+    void __thiscall TESObjectLIGH_SaveGame(int value);
 };
 
 // pdb: TESObjectLIGH::SaveGame | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void __thiscall FUN_004b0ba0_Standin::FUN_004b0ba0(int value) {
-    FUN_004553f0(value);
-    unk8C.FUN_0045be80(value);
+void __thiscall FUN_004b0ba0_Standin::TESObjectLIGH_SaveGame(int value) {
+    TESForm_SaveGame_2(value);
+    unk8C.TESValueForm_SaveGame(value);
 }
 
 // @f3 0x004adc60
 struct FUN_004adc60_Sub30 {
-    void FUN_00456390();
+    void TESFullName_Save();
 };
 
 struct FUN_004adc60_Sub3C {
-    void FUN_00458e40(int a, int b, int c);
+    void TESModelTextureSwap_Save(int a, int b, int c);
 };
 
 struct FUN_004adc60_Sub5C {
-    void FUN_0045a6b0();
+    void TESScriptableForm_Save();
 };
 
 struct FUN_004adc60_Sub68 {
-    void FUN_0044a890();
+    void BGSDestructibleObjectForm_Save();
 };
 
-void FUN_00455710(int tag, int value);
+void TESForm_AddChunk_3(int tag, int value);
 
 struct Shader447 {
     int unk00;
@@ -2819,19 +2826,19 @@ struct Shader447 {
     int unk7C;
     int unk80;
     int unk84;
-    void FUN_00b874f0();
+    void TESForm_StartForm();
     bool InitPasses();
-    bool FUN_004adc60();
+    bool TESFurniture_Save();
 };
 
 // pdb: TESFurniture::Save | TESFurniture.obj | fnv360_0822_retail, vtable, medium
-bool Shader447::FUN_004adc60() {
-    FUN_00b874f0();
-    reinterpret_cast<FUN_004adc60_Sub30*>(&unk30)->FUN_00456390();
-    reinterpret_cast<FUN_004adc60_Sub3C*>(&unk3C)->FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    reinterpret_cast<FUN_004adc60_Sub5C*>(&unk5C)->FUN_0045a6b0();
-    reinterpret_cast<FUN_004adc60_Sub68*>(&unk68)->FUN_0044a890();
-    FUN_00455710(0x4d414e4d, unk84);
+bool Shader447::TESFurniture_Save() {
+    TESForm_StartForm();
+    reinterpret_cast<FUN_004adc60_Sub30*>(&unk30)->TESFullName_Save();
+    reinterpret_cast<FUN_004adc60_Sub3C*>(&unk3C)->TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    reinterpret_cast<FUN_004adc60_Sub5C*>(&unk5C)->TESScriptableForm_Save();
+    reinterpret_cast<FUN_004adc60_Sub68*>(&unk68)->BGSDestructibleObjectForm_Save();
+    TESForm_AddChunk_3(0x4d414e4d, unk84);
     return InitPasses();
 }
 
@@ -2839,7 +2846,7 @@ bool Shader447::FUN_004adc60() {
 int FUN_00509780(int key);
 
 struct Sub4bc {
-    int FUN_0050a0f0(int value);
+    int BGSImpactDataSet_GetImpactData(int value);
 };
 
 struct Holder4bc {
@@ -2980,7 +2987,7 @@ int Holder4bc::FUN_004bc720(int key)
     Sub4bc* sub = sub1f8;
     int result = 0;
     if (sub)
-        result = sub->FUN_0050a0f0(FUN_00509780(key));
+        result = sub->BGSImpactDataSet_GetImpactData(FUN_00509780(key));
     return result;
 }
 
@@ -3024,11 +3031,11 @@ struct Reset4b6 {
     int unk08c;
     int unk090;
     bool flag094;
-    void FUN_004b6ec0();
+    void TESObjectCONT_InitializeData();
 };
 
 // pdb: TESObjectCONT::InitializeData | TESObjectCONT.obj | fnv360_0822_retail, vtable, medium
-void Reset4b6::FUN_004b6ec0()
+void Reset4b6::TESObjectCONT_InitializeData()
 {
     flag094 = false;
     unk08c = 0;
@@ -3094,11 +3101,11 @@ struct Reset4b5 {
     int unk0b8;
     int unk0bc;
     PackedC0 packedC0;
-    void FUN_004b5a40();
+    void TESObjectBOOK_InitializeData();
 };
 
 // pdb: TESObjectBOOK::InitializeData | TESObjectBOOK.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void Reset4b5::FUN_004b5a40()
+void Reset4b5::TESObjectBOOK_InitializeData()
 {
     packedC0.all = 0;
     packedC0.bytes.hi = 0xff;
@@ -3108,7 +3115,7 @@ void Reset4b5::FUN_004b5a40()
 // @f3 0x004b6700
 struct AeComponent58
 {
-    void FUN_0045be80(void* arg);
+    void TESValueForm_SaveGame(void* arg);
 };
 
 struct AeFormB6700
@@ -3137,16 +3144,16 @@ struct AeFormB6700
     int unk54;
     AeComponent58 comp58;
 
-    void FUN_004553f0(void* arg);
-    void FUN_004b6700(void* arg);
+    void TESForm_SaveGame_2(void* arg);
+    void TESObjectCLOT_SaveGame(void* arg);
 };
 
 // pdb: TESObjectCLOT::SaveGame | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void AeFormB6700::FUN_004b6700(void* arg)
+void AeFormB6700::TESObjectCLOT_SaveGame(void* arg)
 {
-    FUN_004553f0(arg);
-    comp58.FUN_0045be80(arg);
+    TESForm_SaveGame_2(arg);
+    comp58.TESValueForm_SaveGame(arg);
 }
 
 // @f3 0x004b3a80
@@ -3155,11 +3162,11 @@ struct Obj004b3a80
     int unk00;
     int unk04;
     unsigned int unk08;
-    int FUN_004b3a80();
+    int TESObjectACTI_GetNonPipboyRadio();
 };
 
 // pdb: TESObjectACTI::GetNonPipboyRadio | TESObjectACTI.obj | fnv360_0721_retail, objrun, medium
-int Obj004b3a80::FUN_004b3a80()
+int Obj004b3a80::TESObjectACTI_GetNonPipboyRadio()
 {
     return (unk08 & 0x10000000) != 0;
 }
@@ -3324,12 +3331,12 @@ public:
     TreeData4bb4b0 data6C;
     int unk8C;
     int unk90;
-    void FUN_004bb4b0(TESForm* src);
+    void TESObjectTREE_Copy(TESForm* src);
 };
 
 // pdb: TESObjectTREE::Copy | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void TESObjectTREE::FUN_004bb4b0(TESForm* src)
+void TESObjectTREE::TESObjectTREE_Copy(TESForm* src)
 {
     TESObjectTREE* other = dynamic_cast<TESObjectTREE*>(src);
     if (other)
@@ -3681,7 +3688,7 @@ struct AFCondTarget {
 };
 
 struct AFCondList {
-    bool FUN_004dad20(AFCondForm* form);
+    bool TESObjectCELL_IsActorBaseCellOwner(AFCondForm* form);
     int TESObjectCELL_GetOwner();
 };
 
@@ -3695,19 +3702,19 @@ struct AFCondFilter {
     AFCondList* exclude;
     AFCondCounter* counter;
     bool FUN_004aa020(AFCondTarget* target, bool flag);
-    bool FUN_004aa1e0(AFCondTarget* target, bool flag);
+    bool DoorLock_CanActorIgnoreDoorLock_2(AFCondTarget* target, bool flag);
 };
 
 // pdb: DoorLock::CanActorIgnoreDoorLock | DoorLock.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apActorLockData, abmovement
-bool AFCondFilter::FUN_004aa1e0(AFCondTarget* target, bool flag)
+bool AFCondFilter::DoorLock_CanActorIgnoreDoorLock_2(AFCondTarget* target, bool flag)
 {
     bool result = false;
     if (target) {
         if (!counter || (counter->count == 0 && flag)) {
             result = true;
-        } else if (include && include->FUN_004dad20(target->form)) {
-            if (!exclude || !exclude->TESObjectCELL_GetOwner() || exclude->FUN_004dad20(target->form))
+        } else if (include && include->TESObjectCELL_IsActorBaseCellOwner(target->form)) {
+            if (!exclude || !exclude->TESObjectCELL_GetOwner() || exclude->TESObjectCELL_IsActorBaseCellOwner(target->form))
                 result = true;
         } else if (FUN_004aa020(target, true)) {
             result = true;
@@ -3836,11 +3843,11 @@ struct AFLevelHolder {
     unsigned char unk11D;
     unsigned char unk11E;
     unsigned char level;
-    int FUN_004bc750();
+    int TESObjectWEAP_GetEmbeddedWeaponConditionValue();
 };
 
 // pdb: TESObjectWEAP::GetEmbeddedWeaponConditionValue | TESObjectWEAP.obj | fnv360_0822_retail, objrun, medium
-int AFLevelHolder::FUN_004bc750()
+int AFLevelHolder::TESObjectWEAP_GetEmbeddedWeaponConditionValue()
 {
     int result = -1;
     if (flags & 0x20) {
@@ -3853,12 +3860,12 @@ int AFLevelHolder::FUN_004bc750()
 
 // @f3 0x004b0bc0
 struct Member_0bc0 {
-    void FUN_0045bea0(void* a, void* b);
+    void TESValueForm_LoadGame(void* a, void* b);
 };
 
 struct Obj_0bc0 {
-    void FUN_00455410(void* a, void* b);
-    void FUN_004b0bc0(void* a, void* b);
+    void TESForm_LoadGame_2(void* a, void* b);
+    void TESObjectLIGH_LoadGame(void* a, void* b);
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
     int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C;
@@ -3869,15 +3876,15 @@ struct Obj_0bc0 {
 
 // pdb: TESObjectLIGH::LoadGame | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void Obj_0bc0::FUN_004b0bc0(void* a, void* b)
+void Obj_0bc0::TESObjectLIGH_LoadGame(void* a, void* b)
 {
-    FUN_00455410(a, b);
-    unk8C.FUN_0045bea0(a, b);
+    TESForm_LoadGame_2(a, b);
+    unk8C.TESValueForm_LoadGame(a, b);
 }
 
 // @f3 0x004ba610
 struct Heap_a610 {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 
 extern Heap_a610 g_heap_a610;
@@ -3892,8 +3899,8 @@ struct Obj_a610 {
 // pdb: TREE_BILLBOARD_DATA::~TREE_BILLBOARD_DATA | TESObjectTREE.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: TESWeather::SetImageSpace)
 void Obj_a610::FUN_004ba610()
 {
-    g_heap_a610.FUN_0086ba60(unk14);
-    g_heap_a610.FUN_0086ba60(unk18);
+    g_heap_a610.MemoryManager_Deallocate(unk14);
+    g_heap_a610.MemoryManager_Deallocate(unk18);
 }
 
 // @f3 0x004afde0
@@ -3903,16 +3910,16 @@ class TESLevSpell : public TESForm
 public:
     virtual ~TESLevSpell();
 
-    void FUN_00454480(TESForm* src);  // copy base form data
-    void FUN_004afde0(TESForm* src);
+    void TESForm_CopyAllComponents(TESForm* src);  // copy base form data
+    void TESLevSpell_Copy(TESForm* src);
 };
 
 // pdb: TESLevSpell::Copy | TESLevSpell.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void TESLevSpell::FUN_004afde0(TESForm* src)
+void TESLevSpell::TESLevSpell_Copy(TESForm* src)
 {
     if (dynamic_cast<TESLevSpell*>(src))
-        FUN_00454480(src);
+        TESForm_CopyAllComponents(src);
 }
 
 // @f3 0x004a59f0
@@ -3935,7 +3942,7 @@ public:
 
 class TESForm : public BaseFormComponent {
 public:
-    virtual void FUN_004a59f0(TESForm* form);
+    virtual void BGSMovableStatic_Copy(TESForm* form);
     int unk04; int unk08; int unk0C; int unk10; int unk14;
 };
 
@@ -3947,7 +3954,7 @@ public:
 class TESBoundObject : public TESObject {
 public:
     int unk28; int unk2C;
-    void FUN_00454480(TESForm* form);
+    void TESForm_CopyAllComponents(TESForm* form);
 };
 
 class TESModel : public BaseFormComponent {
@@ -3965,20 +3972,20 @@ class TESObjectSTAT : public TESBoundObject, public TESModelTextureSwap {
 
 class BGSMovableStatic : public TESFullName, public BGSDestructibleObjectForm, public TESObjectSTAT {
 public:
-    virtual void FUN_004a59f0(TESForm* form);
+    virtual void BGSMovableStatic_Copy(TESForm* form);
     void* soundLoop;              // 64
     unsigned char unk68;          // 68
 };
 
 // pdb: BGSMovableStatic::Copy | BGSMovableStatic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void BGSMovableStatic::FUN_004a59f0(TESForm* form)
+void BGSMovableStatic::BGSMovableStatic_Copy(TESForm* form)
 {
     BGSMovableStatic* other = dynamic_cast<BGSMovableStatic*>(form);
     if (other) {
         soundLoop = other->soundLoop;
         unk68 = other->unk68;
-        FUN_00454480(other);
+        TESForm_CopyAllComponents(other);
     }
 }
 
@@ -3992,12 +3999,12 @@ struct Owner4ae4b0
     int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44;
     unsigned char percent48;
 
-    bool FUN_004ae4b0(unsigned char value);
+    bool TESGrass_SetDensity(unsigned char value);
 };
 
 // pdb: TESGrass::SetDensity | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: acDensity
-bool Owner4ae4b0::FUN_004ae4b0(unsigned char value)
+bool Owner4ae4b0::TESGrass_SetDensity(unsigned char value)
 {
     if (value <= 100) {
         percent48 = value;
@@ -4015,8 +4022,8 @@ public:
 
 class TESForm : public BaseFormComponent {
 public:
-    virtual void FUN_004b4340(TESForm* form);
-    void FUN_00454480(TESForm* form);
+    virtual void TESObjectANIO_Copy(TESForm* form);
+    void TESForm_CopyAllComponents(TESForm* form);
     int unk04; int unk08; int unk0C; int unk10; int unk14;
 };
 
@@ -4032,17 +4039,17 @@ public:
 
 class TESObjectANIO : public TESForm, public TESModelTextureSwap {
 public:
-    virtual void FUN_004b4340(TESForm* form);
+    virtual void TESObjectANIO_Copy(TESForm* form);
     int animationID;   // 38
 };
 
 // pdb: TESObjectANIO::Copy | TESObjectANIO.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void TESObjectANIO::FUN_004b4340(TESForm* form)
+void TESObjectANIO::TESObjectANIO_Copy(TESForm* form)
 {
     TESObjectANIO* other = dynamic_cast<TESObjectANIO*>(form);
     if (other) {
-        FUN_00454480(form);
+        TESForm_CopyAllComponents(form);
         animationID = other->animationID;
     }
 }
@@ -4178,11 +4185,11 @@ public:
     void** items;
     unsigned short capacity;
     unsigned short count;
-    void* FUN_004ba6e0(unsigned char index);
+    void* TESObjectTREE_GetSeedAtIndex(unsigned char index);
 };
 // pdb: TESObjectTREE::GetSeedAtIndex | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiIndex
-void* IndexedOwner::FUN_004ba6e0(unsigned char index) {
+void* IndexedOwner::TESObjectTREE_GetSeedAtIndex(unsigned char index) {
     if (index != 0xff && count) {
         unsigned short position = index;
         if (position >= count)
@@ -4193,6 +4200,7 @@ void* IndexedOwner::FUN_004ba6e0(unsigned char index) {
 }
 
 // @f3 0x004bbcf0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdlib.h>
 class EndianFields {
 public:
@@ -4230,10 +4238,10 @@ public:
     volatile unsigned long unk7c;
     volatile unsigned long unk80;
     volatile unsigned long unk84;
-    void FUN_004bbcf0();
+    void OBJ_WEAP_Endian();
 };
 // pdb: OBJ_WEAP::Endian | TESObjectWEAP.obj | fnv360_0822_retail, call_dedup, low
-void EndianFields::FUN_004bbcf0() {
+void EndianFields::OBJ_WEAP_Endian() {
     unk04 = _byteswap_ulong(unk04);
     unk08 = _byteswap_ulong(unk08);
     unk10 = _byteswap_ulong(unk10);
@@ -4415,10 +4423,10 @@ public:
     unsigned int unk108;
     BGSDebris* debris;
     void TESForm_SetInitialized(bool value);
-    void FUN_004ab750();
+    void TESEffectShader_InitItem();
 };
 // pdb: TESEffectShader::InitItem | TESEffectShader.obj | fnv360_0822_retail, vtable, medium
-void DebrisOwner::FUN_004ab750() {
+void DebrisOwner::TESEffectShader_InitItem() {
     if (!IsDisabled()) {
         BGSDebris* value = debris;
         if (value) {
@@ -4432,9 +4440,10 @@ void DebrisOwner::FUN_004ab750() {
 }   // namespace f3m_004ab750
 
 // @f3 0x004bfd50
+// name: medium confidence, the symbol link and a separate reading agree
 class EntryHeap {
 public:
-    void FUN_0086ba60(void* pointer);
+    void MemoryManager_Deallocate(void* pointer);
 };
 extern EntryHeap DAT_01090a78;
 class EntryBase {
@@ -4444,20 +4453,20 @@ public:
 class RegisteredEntry : public EntryBase {
 public:
     virtual ~RegisteredEntry() {}
-    void* FUN_004bfd50(unsigned int flags);
+    void* BGSEncounterZone_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: BGSEncounterZone::`scalar deleting destructor' | BGSEncounterZone.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSLocation::QLocationCleared)
-void* RegisteredEntry::FUN_004bfd50(unsigned int flags) {
+void* RegisteredEntry::BGSEncounterZone_ScalarDeletingDestructor(unsigned int flags) {
     this->RegisteredEntry::~RegisteredEntry();
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
 // @f3 0x004aa370
 class CountedComponent {
 public:
-    unsigned short FUN_0045be60(int flags);
+    unsigned short TESValueForm_GetSaveSize(int flags);
 };
 class CountedOwner {
 public:
@@ -4492,21 +4501,22 @@ public:
     unsigned int unk70;
     unsigned int unk74;
     CountedComponent component;
-    unsigned short FUN_00454310(int flags);
-    unsigned short FUN_004aa370(int flags);
+    unsigned short TESForm_GetSaveSize(int flags);
+    unsigned short TESCaravanMoney_GetSaveSize(int flags);
 };
 // pdb: TESCaravanMoney::GetSaveSize | TESCaravan.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-unsigned short CountedOwner::FUN_004aa370(int flags) {
-    unsigned short result = FUN_00454310(flags);
-    result += component.FUN_0045be60(flags);
+unsigned short CountedOwner::TESCaravanMoney_GetSaveSize(int flags) {
+    unsigned short result = TESForm_GetSaveSize(flags);
+    result += component.TESValueForm_GetSaveSize(flags);
     return result;
 }
 
 // @f3 0x004a84b0
+// name: medium confidence, the symbol link and a separate reading agree
 class StatusExtras {
 public:
-    unsigned int FUN_0040bc00();
+    unsigned int ExtraDataList_GetTerminalState();
 };
 class StatusRecord {
 public:
@@ -4528,17 +4538,17 @@ public:
     unsigned int unk3c;
     StatusExtras extras;
 };
-void FUN_00543420(unsigned int index, void* context, float* value);
+void BGSEntryPoint_HandleEntryPoint(unsigned int index, void* context, float* value);
 // pdb: BGSTerminal::IsLockedOut | BGSTerminal.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRef
-bool FUN_004a84b0(StatusRecord* record) {
+bool BGSTerminal_IsLockedOut(StatusRecord* record) {
     if (record) {
-        switch (record->extras.FUN_0040bc00() & 0x7f) {
+        switch (record->extras.ExtraDataList_GetTerminalState() & 0x7f) {
         case 0:
             return false;
         case 1: {
             float value = 0.0f;
-            FUN_00543420(0x14, DAT_0107a104, &value);
+            BGSEntryPoint_HandleEntryPoint(0x14, DAT_0107a104, &value);
             return value == 0.0f;
         }
         default:
@@ -4553,11 +4563,11 @@ extern const float DAT_00db38b8;
 class Position2D {
 public:
     float x, y;
-    float FUN_004a23b0(const Position2D* other);
+    float TESRegionPoint_GetDistanceSquared(const Position2D* other);
 };
 // pdb: TESRegionPoint::GetDistanceSquared | TESRegionPoint.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apOther
-float Position2D::FUN_004a23b0(const Position2D* other) {
+float Position2D::TESRegionPoint_GetDistanceSquared(const Position2D* other) {
     if (!other)
         return DAT_00db38b8;
     float deltaX = x - other->x;
@@ -4566,10 +4576,11 @@ float Position2D::FUN_004a23b0(const Position2D* other) {
 }
 
 // @f3 0x004a0a30
+// name: medium confidence, the symbol link and a separate reading agree
 class HeapAL_4a0 {
 public:
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern HeapAL_4a0 g_heapAL_4a0;
 
@@ -4578,8 +4589,8 @@ class SourceAL_4a0;
 class ChildAL_4a0 {
 public:
     ChildAL_4a0(SourceAL_4a0* source);
-    static void* operator new(unsigned int size) { return g_heapAL_4a0.FUN_0086b930(size); }
-    static void operator delete(void* memory) { g_heapAL_4a0.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return g_heapAL_4a0.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { g_heapAL_4a0.MemoryManager_Deallocate(memory); }
     int unk00;
     int unk04;
     int unk08;
@@ -4590,16 +4601,17 @@ public:
 class SourceAL_4a0 {
 public:
     int unk00;
-    ChildAL_4a0* FUN_004a0a30();
+    ChildAL_4a0* TESRegionDataSound_Copy();
 };
 
 // pdb: TESRegionDataSound::Copy | TESRegionDataSound.obj | fnv360_0721_beta, caller_sim, low
-ChildAL_4a0* SourceAL_4a0::FUN_004a0a30()
+ChildAL_4a0* SourceAL_4a0::TESRegionDataSound_Copy()
 {
     return new ChildAL_4a0(this);
 }
 
 // @f3 0x004bfec0
+// name: medium confidence, the symbol link and a separate reading agree
 extern bool DAT_0106dd0e;
 
 struct RecData4bfec0 {
@@ -4628,22 +4640,22 @@ public:
     int unk14;
     RecData4bfec0 data;   // 18
 
-    void FUN_004547d0();
-    void FUN_00454ab0(void* buffer, unsigned int size);
-    bool FUN_00454860();
-    bool FUN_004bfec0();
+    void TESForm_StartForm();
+    void TESForm___SaveData(void* buffer, unsigned int size);
+    bool TESForm_CloseForm();
+    bool TESLoadScreenType_Save();
 };
 
 // pdb: TESLoadScreenType::Save | TESLoadScreenType.obj | fnv360_0822_retail, caller_sim, low
-bool Form4bfec0::FUN_004bfec0()
+bool Form4bfec0::TESLoadScreenType_Save()
 {
-    FUN_004547d0();
+    TESForm_StartForm();
     if (DAT_0106dd0e)
         data.FUN_004bfe50();
-    FUN_00454ab0(&data, sizeof(data));
+    TESForm___SaveData(&data, sizeof(data));
     if (DAT_0106dd0e)
         data.FUN_004bfe50();
-    return FUN_00454860();
+    return TESForm_CloseForm();
 }
 
 // @f3 0x004a2270
@@ -4667,27 +4679,27 @@ extern "C" unsigned int __cdecl strlen(const char* text);
 extern "C" int __cdecl strcpy_s(char* dest, unsigned int size, const char* source);
 
 struct Heap_41e0 {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap_41e0 DAT_01090a78;
 
 struct Named_41e0 {
     int unk00;
     char* name;
-    void FUN_004a41e0(const char* text);
+    void BGSDebrisData_SetFileName(const char* text);
 };
 
 // pdb: BGSDebrisData::SetFileName | BGSDebris.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apFileName
-void Named_41e0::FUN_004a41e0(const char* text)
+void Named_41e0::BGSDebrisData_SetFileName(const char* text)
 {
     if (name)
-        DAT_01090a78.FUN_0086ba60(name);
+        DAT_01090a78.MemoryManager_Deallocate(name);
     name = 0;
     if (text) {
         unsigned int size = strlen(text) + 1;
-        name = (char*)DAT_01090a78.FUN_0086b930(size);
+        name = (char*)DAT_01090a78.MemoryManager_Allocate(size);
         strcpy_s(name, size, text);
     }
 }
@@ -4697,12 +4709,12 @@ void Named_41e0::FUN_004a41e0(const char* text)
 struct Cls_004bafe0 {
     char pad[0x70];
     float m_70;
-    void FUN_004bafe0(float val);
+    void TESObjectTREE_SetMinimumLeafAngle(float val);
 };
 
 // pdb: TESObjectTREE::SetMinimumLeafAngle | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afAngle
-void Cls_004bafe0::FUN_004bafe0(float val) {
+void Cls_004bafe0::TESObjectTREE_SetMinimumLeafAngle(float val) {
     m_70 = val;
 }
 
@@ -4710,12 +4722,12 @@ void Cls_004bafe0::FUN_004bafe0(float val) {
 struct Cls_004bb000 {
     char pad[0x74];
     float m_74;
-    void FUN_004bb000(float val);
+    void TESObjectTREE_SetMaximumLeafAngle(float val);
 };
 
 // pdb: TESObjectTREE::SetMaximumLeafAngle | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afAngle
-void Cls_004bb000::FUN_004bb000(float val) {
+void Cls_004bb000::TESObjectTREE_SetMaximumLeafAngle(float val) {
     m_74 = val;
 }
 
@@ -4730,12 +4742,12 @@ inline bool NearAL_4a2(float a, float b, double epsilon)
 struct Point2AL_4a2 {
     float x;
     float y;
-    bool FUN_004a22e0(const Point2AL_4a2& other);
+    bool TESRegionPoint_OperatorEquals(const Point2AL_4a2& other);
 };
 
 // pdb: TESRegionPoint::operator== | TESRegionPoint.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aRP
-bool Point2AL_4a2::FUN_004a22e0(const Point2AL_4a2& other)
+bool Point2AL_4a2::TESRegionPoint_OperatorEquals(const Point2AL_4a2& other)
 {
     if (NearAL_4a2(other.x, x, 0.001f) && NearAL_4a2(other.y, y, 0.001f))
         return true;
@@ -4743,6 +4755,7 @@ bool Point2AL_4a2::FUN_004a22e0(const Point2AL_4a2& other)
 }
 
 // @f3 0x004bf990
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004bf990 {
 class TESForm
 {
@@ -4755,7 +4768,7 @@ public:
     int unk10;
     int unk14;
 
-    void FUN_00454480(TESForm* source);
+    void TESForm_CopyAllComponents(TESForm* source);
 };
 
 class BGSEncounterZone : public TESForm
@@ -4766,17 +4779,17 @@ public:
     int unk18;
     int unk1C;
 
-    void FUN_004bf990(TESForm* source);
+    void BGSEncounterZone_Copy(TESForm* source);
 };
 
 // pdb: BGSEncounterZone::Copy | BGSEncounterZone.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSEncounterZone::SetDetachTime)
 // pdb params: apCopy
-void BGSEncounterZone::FUN_004bf990(TESForm* source)
+void BGSEncounterZone::BGSEncounterZone_Copy(TESForm* source)
 {
     BGSEncounterZone* zone = dynamic_cast<BGSEncounterZone*>(source);
     if (zone)
     {
-        FUN_00454480(zone);
+        TESForm_CopyAllComponents(zone);
         unk18 = zone->unk18;
         unk1C = zone->unk1C;
     }
@@ -4787,12 +4800,12 @@ void BGSEncounterZone::FUN_004bf990(TESForm* source)
 struct Cls_004bb020 {
     char pad[0x78];
     float m_78;
-    void FUN_004bb020(float val);
+    void TESObjectTREE_SetBranchDimming(float val);
 };
 
 // pdb: TESObjectTREE::SetBranchDimming | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDimming
-void Cls_004bb020::FUN_004bb020(float val) {
+void Cls_004bb020::TESObjectTREE_SetBranchDimming(float val) {
     m_78 = val;
 }
 
@@ -4853,18 +4866,18 @@ public:
     int unk4C;
     int unk50;
     unsigned char unk54;
-    bool FUN_00454550(void* object);
-    bool FUN_004a5a30(TESForm* form);
+    bool TESForm_CompareAllComponents(void* object);
+    bool BGSMovableStatic_Compare(TESForm* form);
 };
 
 // pdb: BGSMovableStatic::Compare | BGSMovableStatic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool FUN_004a5a30_Owner::FUN_004a5a30(TESForm* form)
+bool FUN_004a5a30_Owner::BGSMovableStatic_Compare(TESForm* form)
 {
     BGSMovableStatic* object = dynamic_cast<BGSMovableStatic*>(form);
     if (object == 0)
         return true;
-    if (FUN_00454550(&object->unk14))
+    if (TESForm_CompareAllComponents(&object->unk14))
         return true;
     if (unk54 != object->unk68)
         return true;
@@ -4875,7 +4888,7 @@ bool FUN_004a5a30_Owner::FUN_004a5a30(TESForm* form)
 
 // @f3 0x004b9e30
 struct AR4b9e30_Member {
-    void __thiscall FUN_0045bef0(void* file);
+    void __thiscall TESValueForm_LoadGame_2(void* file);
 };
 struct AR4b9e30_Form {
     int unk00;
@@ -4909,21 +4922,21 @@ struct AR4b9e30_Form {
     int unk70;
     AR4b9e30_Member unk74;
 
-    void __thiscall FUN_00454390(void* file);
-    void __thiscall FUN_004b9e30(void* file);
+    void __thiscall TESForm_LoadGame(void* file);
+    void __thiscall TESObjectMISC_LoadGame_2(void* file);
 };
 // pdb: TESObjectMISC::LoadGame | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __thiscall AR4b9e30_Form::FUN_004b9e30(void* file) {
-    FUN_00454390(file);
-    unk74.FUN_0045bef0(file);
+void __thiscall AR4b9e30_Form::TESObjectMISC_LoadGame_2(void* file) {
+    TESForm_LoadGame(file);
+    unk74.TESValueForm_LoadGame_2(file);
 }
 
 // @f3 0x004bc7e0
 class InnerAP84 {
 public:
     int unk00;
-    void FUN_0045be80(unsigned int value);
+    void TESValueForm_SaveGame(unsigned int value);
 };
 class ObjAP84 {
 public:
@@ -4962,21 +4975,21 @@ public:
     int unk80;
     InnerAP84 unk84;
 
-    void FUN_004553f0(unsigned int value);
-    void FUN_004bc7e0(unsigned int value);
+    void TESForm_SaveGame_2(unsigned int value);
+    void TESObjectWEAP_SaveGame(unsigned int value);
 };
 // pdb: TESObjectWEAP::SaveGame | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void ObjAP84::FUN_004bc7e0(unsigned int value)
+void ObjAP84::TESObjectWEAP_SaveGame(unsigned int value)
 {
-    FUN_004553f0(value);
-    unk84.FUN_0045be80(value);
+    TESForm_SaveGame_2(value);
+    unk84.TESValueForm_SaveGame(value);
 }
 
 // @f3 0x004a2370
 namespace f3m_004a2370 {
 struct FUN_004a2370_Allocator {
-    float* FUN_0086b930(unsigned int size);
+    float* MemoryManager_Allocate(unsigned int size);
 };
 
 extern FUN_004a2370_Allocator DAT_01090a78;
@@ -4994,7 +5007,7 @@ void __thiscall FUN_004a2370_Owner::FUN_004a2370(float* destination) {
     float* result = destination;
 
     if (result == 0) {
-        result = DAT_01090a78.FUN_0086b930(8);
+        result = DAT_01090a78.MemoryManager_Allocate(8);
         if (result != 0) {
             float* zero = result;
             zero[0] = 0.0f;
@@ -5091,7 +5104,7 @@ void FUN_004a7650_Owner::BGSTalkingActivator_InitializeData()
 // @f3 0x004a23f0
 // pdb: TESRegionPoint::XIntercept | TESRegionPoint.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apVertex1, apVertex2, afTestY
-float __cdecl FUN_004a23f0(float* first, float* second, float value)
+float __cdecl TESRegionPoint_XIntercept(float* first, float* second, float value)
 {
     if (first != 0 && second != 0)
     {
@@ -5144,47 +5157,47 @@ struct FUN_004b9ca0_Inner {
     int unk94;
     int unk98;
     int unk9C;
-    void FUN_0044e5c0();
+    void BGSPickupPutdownSounds_Save();
 };
 
 struct FUN_004b9ca0_Obj : public FUN_004a3f70_Obj {
-    void __thiscall FUN_004b9ca0();
+    void __thiscall TESObjectMISC_Save();
 };
 
 // pdb: TESObjectMISC::Save | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
-void __thiscall FUN_004b9ca0_Obj::FUN_004b9ca0()
+void __thiscall FUN_004b9ca0_Obj::TESObjectMISC_Save()
 {
-    this->FUN_004547d0();
+    this->TESForm_StartForm();
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x30)->FUN_00456390();
+    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x30)->TESFullName_Save();
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x3C)->FUN_00458e40(
+    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x3C)->TESModelTextureSwap_Save(
         0x4C444F4D, 0x54444F4D, 0x53444F4D);
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x5C)->FUN_0045b8e0(0x4E4F4349);
+    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x5C)->TESTexture_Save(0x4E4F4349);
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x8C)->FUN_0044da00(0x4F43494D);
+    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x8C)->BGSMessageIcon_Save(0x4F43494D);
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x68)->FUN_0045a6b0();
+    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x68)->TESScriptableForm_Save();
 
-    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x84)->FUN_0044a890();
+    reinterpret_cast<FUN_004a3f70_Obj*>(reinterpret_cast<char*>(this) + 0x84)->BGSDestructibleObjectForm_Save();
 
-    reinterpret_cast<FUN_004b9ca0_Inner*>(reinterpret_cast<char*>(this) + 0x9C)->FUN_0044e5c0();
+    reinterpret_cast<FUN_004b9ca0_Inner*>(reinterpret_cast<char*>(this) + 0x9C)->BGSPickupPutdownSounds_Save();
 
-    this->FUN_00455860();
+    this->TESForm_SaveData();
 
-    this->FUN_00454860();
+    this->TESForm_CloseForm();
 }
 
 // @f3 0x004b4470
 struct Cls_004b4470 {
     char pad[0x178];
     int m_178;
-    void FUN_004b4470();
+    void TESObjectARMA_InitializeData();
 };
 
 // pdb: TESObjectARMA::InitializeData | TESObjectARMA.obj | fnv360_0822_retail, vtable, medium
-void Cls_004b4470::FUN_004b4470() {
+void Cls_004b4470::TESObjectARMA_InitializeData() {
     m_178 = 0;
 }
 
@@ -5193,11 +5206,11 @@ struct FUN_004ae480_class
 {
     int unk00[25];
     char unk64;
-    unsigned char FUN_004ae480();
+    unsigned char TESGrass_GetFitToSlope();
 };
 
 // pdb: TESGrass::GetFitToSlope | TESGrass.obj | fnv360_0822_retail, vtable, medium
-unsigned char FUN_004ae480_class::FUN_004ae480()
+unsigned char FUN_004ae480_class::TESGrass_GetFitToSlope()
 {
     return (unk64 & 4) != 0;
 }
@@ -5207,19 +5220,20 @@ struct FUN_004ae450_class
 {
     int unk00[25];
     char unk64;
-    unsigned char FUN_004ae450();
+    unsigned char TESGrass_GetUniformScaling();
 };
 
 // pdb: TESGrass::GetUniformScaling | TESGrass.obj | fnv360_0822_retail, vtable, medium
-unsigned char FUN_004ae450_class::FUN_004ae450()
+unsigned char FUN_004ae450_class::TESGrass_GetUniformScaling()
 {
     return (unk64 & 2) != 0;
 }
 
 // @f3 0x004aa3f0
+// name: medium confidence, the symbol link and a separate reading agree
 class CopyMember {
 public:
-    void FUN_0045bed0(void* source);
+    void TESValueForm_SaveGame_2(void* source);
 };
 class CopyOwner {
 public:
@@ -5228,19 +5242,19 @@ public:
     unsigned int unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C;
     unsigned int unk60, unk64, unk68, unk6C, unk70, unk74;
     CopyMember member78;
-    void FUN_00454370(void* source);
-    void FUN_004aa3f0(void* source);
+    void TESForm_SaveGame(void* source);
+    void TESCaravanMoney_SaveGame_2(void* source);
 };
 // pdb: TESCaravanMoney::SaveGame | TESCaravan.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BSTDerivedCreator<class PathingLockData,class BSPathingLockData>::BSTDerivedCreator<class PathingLockData,class BSPathingLockData>)
 // pdb params: apSaveGameBuffer
-void CopyOwner::FUN_004aa3f0(void* source) {
-    FUN_00454370(source);
-    member78.FUN_0045bed0(source);
+void CopyOwner::TESCaravanMoney_SaveGame_2(void* source) {
+    TESForm_SaveGame(source);
+    member78.TESValueForm_SaveGame_2(source);
 }
 
 // @f3 0x004aaeb0
 // pdb: TESCombatStyle::GetDefaultCombatStyle | TESCombatStyle.obj | fnv360_0822_retail, call_seq, medium
-TESForm* FUN_004aaeb0()
+TESForm* TESCombatStyle_GetDefaultCombatStyle()
 {
     return LookupFormByID_455190(0x3D);
 }
@@ -5255,11 +5269,11 @@ struct FUN_004b8530_Class
 {
     char unk000[0x88];
     Sub_004b8530 sub;
-    void FUN_004b8530();
+    void TESObjectDOOR_ClearData();
 };
 
 // pdb: TESObjectDOOR::ClearData | TESObjectDOOR.obj | fnv360_0822_retail, vtable, medium
-void FUN_004b8530_Class::FUN_004b8530()
+void FUN_004b8530_Class::TESObjectDOOR_ClearData()
 {
     sub.FUN_006c8220();
 }
@@ -5268,12 +5282,12 @@ void FUN_004b8530_Class::FUN_004b8530()
 struct Cls_004ae3b0 {
     char pad[0x4c];
     short m_4c;
-    void FUN_004ae3b0(short val);
+    void TESGrass_SetDistanceFromWaterLevel(short val);
 };
 
 // pdb: TESGrass::SetDistanceFromWaterLevel | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: asDistanceFromWaterLevel
-void Cls_004ae3b0::FUN_004ae3b0(short val) {
+void Cls_004ae3b0::TESGrass_SetDistanceFromWaterLevel(short val) {
     m_4c = val;
 }
 
@@ -5299,11 +5313,11 @@ struct Cls_004b7c20 {
     char pad[0x84];
     unsigned char pad_bits : 2;
     unsigned char flag : 1;
-    bool FUN_004b7c20() const;
+    bool TESObjectDOOR_IsHidden() const;
 };
 
 // pdb: TESObjectDOOR::IsHidden | TESObjectDOOR.obj | fnv360_0822_retail, call_seq, medium
-bool Cls_004b7c20::FUN_004b7c20() const {
+bool Cls_004b7c20::TESObjectDOOR_IsHidden() const {
     return flag;
 }
 
@@ -5337,11 +5351,11 @@ bool Cls_004b7c60::TESObjectDOOR_IsSlidingDoor() const {
 struct FUN_004add30_Class {
     char pad[0x84];
     unsigned int flags;
-    unsigned char FUN_004add30() const;
+    unsigned char TESFurniture_CanSitOn() const;
 };
 
 // pdb: TESFurniture::CanSitOn | TESFurniture.obj | fnv360_0822_retail, call_gap, medium
-unsigned char FUN_004add30_Class::FUN_004add30() const {
+unsigned char FUN_004add30_Class::TESFurniture_CanSitOn() const {
     unsigned char r = flags >> 30;
     r &= 1;
     return r;
@@ -5349,7 +5363,7 @@ unsigned char FUN_004add30_Class::FUN_004add30() const {
 
 // @f3 0x004b0b70
 class CountComponent {
-public: unsigned short FUN_0045be60(void* input);
+public: unsigned short TESValueForm_GetSaveSize(void* input);
 };
 class CountOwner {
 public:
@@ -5389,14 +5403,14 @@ public:
     unsigned int unk84;
     unsigned int unk88;
     CountComponent component;
-    unsigned short FUN_00454310(void* input);
-    unsigned short FUN_004b0b70(void* input);
+    unsigned short TESForm_GetSaveSize(void* input);
+    unsigned short TESObjectLIGH_GetSaveSize(void* input);
 };
 // pdb: TESObjectLIGH::GetSaveSize | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-unsigned short CountOwner::FUN_004b0b70(void* input) {
-    unsigned short result = FUN_00454310(input);
-    result += component.FUN_0045be60(input);
+unsigned short CountOwner::TESObjectLIGH_GetSaveSize(void* input) {
+    unsigned short result = TESForm_GetSaveSize(input);
+    result += component.TESValueForm_GetSaveSize(input);
     return result;
 }
 
@@ -5404,12 +5418,12 @@ unsigned short CountOwner::FUN_004b0b70(void* input) {
 struct Cls_004bb090 {
     char pad[0x84];
     float m_84;
-    void FUN_004bb090(float val);
+    void TESObjectTREE_SetRockSpeed(float val);
 };
 
 // pdb: TESObjectTREE::SetRockSpeed | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afRockSpeed
-void Cls_004bb090::FUN_004bb090(float val) {
+void Cls_004bb090::TESObjectTREE_SetRockSpeed(float val) {
     m_84 = val;
 }
 
@@ -5417,11 +5431,11 @@ void Cls_004bb090::FUN_004bb090(float val) {
 struct Cls_004a3320 {
     char pad[0x108];
     int m_108;
-    bool FUN_004a3320();
+    bool GameSettingCollection_Close();
 };
 
 // pdb: GameSettingCollection::Close | XGameSetting.obj | fnv360_0822_retail, vtable, medium
-bool Cls_004a3320::FUN_004a3320() {
+bool Cls_004a3320::GameSettingCollection_Close() {
     m_108 = 0;
     return true;
 }
@@ -5431,11 +5445,11 @@ struct Cls_004add40 {
     char pad[0x84];
     int pad_bits : 31;
     int flag : 1;
-    bool FUN_004add40() const;
+    bool TESFurniture_CanSleepOn() const;
 };
 
 // pdb: TESFurniture::CanSleepOn | TESFurniture.obj | fnv360_0822_retail, call_gap, medium
-bool Cls_004add40::FUN_004add40() const {
+bool Cls_004add40::TESFurniture_CanSleepOn() const {
     return flag;
 }
 
@@ -5466,12 +5480,12 @@ FUN_004a2730::FUN_004a2730(unsigned char flag) {
 struct Cls_004bb0b0 {
     char pad[0x88];
     float m_88;
-    void FUN_004bb0b0(float val);
+    void TESObjectTREE_SetRustleSpeed(float val);
 };
 
 // pdb: TESObjectTREE::SetRustleSpeed | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afRustleSpeed
-void Cls_004bb0b0::FUN_004bb0b0(float val) {
+void Cls_004bb0b0::TESObjectTREE_SetRustleSpeed(float val) {
     m_88 = val;
 }
 
@@ -5480,11 +5494,11 @@ struct Cls_004a3ba0 {
     char pad[0xa8];
     int m_a8;
     int m_ac;
-    void FUN_004a3ba0();
+    void BGSConstructibleObject_InitializeData();
 };
 
 // pdb: BGSConstructibleObject::InitializeData | BGSConstructibleObject.obj | fnv360_0822_retail, vtable, medium
-void Cls_004a3ba0::FUN_004a3ba0() {
+void Cls_004a3ba0::BGSConstructibleObject_InitializeData() {
     m_a8 = 0;
     m_ac = 0;
 }
@@ -5493,19 +5507,19 @@ void Cls_004a3ba0::FUN_004a3ba0() {
 struct Cls_004a3310 {
     char pad[0x108];
     int m_108;
-    bool FUN_004a3310(int dummy) const;
+    bool GameSettingCollection_Open(int dummy) const;
 };
 
 // pdb: GameSettingCollection::Open | XGameSetting.obj | fnv360_1110_retail, objrun, medium
 // pdb params: abWrite
-bool Cls_004a3310::FUN_004a3310(int dummy) const {
+bool Cls_004a3310::GameSettingCollection_Open(int dummy) const {
     return m_108 != 0;
 }
 
 // @f3 0x004add80
 // pdb: TESFurniture::IsSleepMarker | TESFurniture.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNumber
-bool FUN_004add80(unsigned int val)
+bool TESFurniture_IsSleepMarker(unsigned int val)
 {
     bool result = false;
     if (val < 10)
@@ -5533,11 +5547,11 @@ bool TestObj::FUN_004abed0(unsigned char mask) {
 class SerializedPart {
 public:
     unsigned int unk00;
-    void FUN_00456390();
-    void FUN_00458e40(unsigned int first, unsigned int second, unsigned int third);
-    void FUN_0045a6b0();
+    void TESFullName_Save();
+    void TESModelTextureSwap_Save(unsigned int first, unsigned int second, unsigned int third);
+    void TESScriptableForm_Save();
     void FUN_00452730();
-    void FUN_0044a890();
+    void BGSDestructibleObjectForm_Save();
 };
 struct NamedFormRecord { unsigned int unk00, unk04, unk08, identifier; };
 class SerializedOwner {
@@ -5580,23 +5594,23 @@ public:
     NamedFormRecord* sound8C;
     NamedFormRecord* quest90;
     unsigned char flags94;
-    void FUN_004547d0();
-    void FUN_00454ab0(unsigned char* value, unsigned int bytes);
-    void FUN_00454860();
-    void FUN_004b7360();
+    void TESForm_StartForm();
+    void TESForm___SaveData(unsigned char* value, unsigned int bytes);
+    void TESForm_CloseForm();
+    void TESObjectCONT_Save();
 };
 // pdb: TESObjectCONT::Save | TESObjectCONT.obj | fnv360_0822_retail, vtable, medium
-void SerializedOwner::FUN_004b7360() {
-    FUN_004547d0();
-    part3C.FUN_00456390();
-    part48.FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    part68.FUN_0045a6b0();
+void SerializedOwner::TESObjectCONT_Save() {
+    TESForm_StartForm();
+    part3C.TESFullName_Save();
+    part48.TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    part68.TESScriptableForm_Save();
     part30.FUN_00452730();
-    part7C.FUN_0044a890();
-    FUN_00454ab0(&flags94, 1);
-    if (sound8C) FUN_00454890(0x4d414e53, sound8C->identifier);
-    if (quest90) FUN_00454890(0x4d414e51, quest90->identifier);
-    FUN_00454860();
+    part7C.BGSDestructibleObjectForm_Save();
+    TESForm___SaveData(&flags94, 1);
+    if (sound8C) TESForm_AddChunk(0x4d414e53, sound8C->identifier);
+    if (quest90) TESForm_AddChunk(0x4d414e51, quest90->identifier);
+    TESForm_CloseForm();
 }
 
 // @f3 0x004b8870
@@ -5622,9 +5636,9 @@ struct DoorReferenceNode {
             tail->item = cached;
     }
 };
-class DoorHeap { public: void* FUN_0086b930(unsigned int bytes); };
+class DoorHeap { public: void* MemoryManager_Allocate(unsigned int bytes); };
 extern DoorHeap DAT_01090a78;
-void* DoorReferenceNode::operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+void* DoorReferenceNode::operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
 class TESObjectDOOR : public TESForm {
 public:
     unsigned int unk04;
@@ -5659,12 +5673,12 @@ public:
     unsigned int value78, value7C, value80;
     unsigned char flags84;
     DoorReferenceNode references;
-    void FUN_00454480(TESForm* source);
-    void FUN_004b8870(TESForm* source);
+    void TESForm_CopyAllComponents(TESForm* source);
+    void TESObjectDOOR_Copy(TESForm* source);
 };
 // pdb: TESObjectDOOR::Copy | TESObjectDOOR.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void TESObjectDOOR::FUN_004b8870(TESForm* source) {
+void TESObjectDOOR::TESObjectDOOR_Copy(TESForm* source) {
     TESObjectDOOR* other = dynamic_cast<TESObjectDOOR*>(source);
     if (other) {
         references.FUN_006c8220();
@@ -5679,7 +5693,7 @@ void TESObjectDOOR::FUN_004b8870(TESForm* source) {
         value78 = other->value78;
         value7C = other->value7C;
         value80 = other->value80;
-        FUN_00454480(source);
+        TESForm_CopyAllComponents(source);
     }
 }
 
@@ -5688,19 +5702,19 @@ void TESObjectDOOR::FUN_004b8870(TESForm* source) {
 
 // @f3 0x004a9e80
 namespace SimpleRelease {
-class Heap { public: void FUN_0086ba60(void* memory); };
+class Heap { public: void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 }
 class OptionalAllocation {
 public:
     unsigned int unk00, unk04;
     void* data;
-    void FUN_004a9e80();
+    void DoorLock_Destructor();
 };
 // pdb: DoorLock::~DoorLock | DoorLock.obj | fnv360_0822_retail, call_seq, medium
-void OptionalAllocation::FUN_004a9e80() {
+void OptionalAllocation::DoorLock_Destructor() {
     if (data)
-        SimpleRelease::DAT_01090a78.FUN_0086ba60(data);
+        SimpleRelease::DAT_01090a78.MemoryManager_Deallocate(data);
 }
 
 // @f3 0x004ada70
@@ -5814,11 +5828,11 @@ public:
     unsigned int unkEC;
     unsigned int unkF0;
     signed char indexF4;
-    unsigned int FUN_004bf4f0();
+    unsigned int TESObjectWEAP_GetObjectTypeName();
 };
 extern unsigned int DAT_00f4eba0[];
 // pdb: TESObjectWEAP::GetObjectTypeName | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
-unsigned int SimpleOwner196::FUN_004bf4f0() {
+unsigned int SimpleOwner196::TESObjectWEAP_GetObjectTypeName() {
     return DAT_00f4eba0[indexF4];
 }
 
@@ -5872,17 +5886,17 @@ public:
     unsigned int unk9C;
     unsigned int unkA0;
     VirtualPart206 part;
-    void FUN_004a63c0();
+    void BGSProjectile_ClearData();
 };
 // pdb: BGSProjectile::ClearData | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
-void VirtualOwner206::FUN_004a63c0() {
+void VirtualOwner206::BGSProjectile_ClearData() {
     part.Action04();
 }
 
 // @f3 0x004add90
 // pdb: TESFurniture::IsSitMarker | TESFurniture.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aiNumber
-bool FUN_004add90(unsigned int value) {
+bool TESFurniture_IsSitMarker(unsigned int value) {
     bool result = false;
     if (value - 10 <= 10)
         result = true;
@@ -5895,10 +5909,10 @@ class ClearPayload208 {
 public:
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14;
     unsigned char payload[0x2c];
-    void FUN_004bfea0();
+    void BGSLightingTemplate_InitializeData();
 };
 // pdb: BGSLightingTemplate::InitializeData | BGSLightingTemplate.obj | fnv360_0822_retail, vtable, medium
-void ClearPayload208::FUN_004bfea0() {
+void ClearPayload208::BGSLightingTemplate_InitializeData() {
     memset(payload, 0, sizeof(payload));
 }
 
@@ -5982,10 +5996,10 @@ struct Endian4abb60 {
     volatile unsigned long unk128;
     volatile unsigned long unk12c;
     volatile unsigned long unk130;
-    void FUN_004abb60();
+    void EffectShaderData_Endian();
 };
 // pdb: EffectShaderData::Endian | TESEffectShader.obj | fnv360_0822_retail, call_seq, medium
-void Endian4abb60::FUN_004abb60() {
+void Endian4abb60::EffectShaderData_Endian() {
     unk004 = _byteswap_ulong(unk004);
     unk008 = _byteswap_ulong(unk008);
     unk00c = _byteswap_ulong(unk00c);
@@ -6224,11 +6238,11 @@ struct Source {
     float f128;
     unsigned int f12c;
     unsigned int f130;
-void FUN_004ac5b0(struct Dest*,Ref*);
+void TESEffectShader_SetupParticleShader(struct Dest*,Ref*);
 };
 // pdb: TESEffectShader::SetupParticleShader | TESEffectShader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apProperty, apTex
-void Source::FUN_004ac5b0(Dest* dst,Ref* ref){
+void Source::TESEffectShader_SetupParticleShader(Dest* dst,Ref* ref){
 Ref* old=dst->f118; if(old!=ref){ if(old && !InterlockedDecrement(&old->count))old->destroy(); dst->f118=ref; if(ref)InterlockedIncrement(&ref->count); }
 dst->f7c=f9c;
 dst->f80=fa0;
@@ -6267,17 +6281,17 @@ dst->f114=f80;
 }
 
 // @f3 0x004a0370
-class OutputString212 { public: void FUN_004019c0(const char* text, unsigned int length); };
+class OutputString212 { public: void BSStringT_Set(const char* text, unsigned int length); };
 class StringSource212 {
 public:
     unsigned int unk00, unk04;
     const char* text;
-    void FUN_004a0370(OutputString212* output);
+    void TESRegionDataMap_GetMapName(OutputString212* output);
 };
 // pdb: TESRegionDataMap::GetMapName | TESRegionDataMap.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aMapName
-void StringSource212::FUN_004a0370(OutputString212* output) {
-    output->FUN_004019c0(text, 0);
+void StringSource212::TESRegionDataMap_GetMapName(OutputString212* output) {
+    output->BSStringT_Set(text, 0);
 }
 
 // @f3 0x004a22c0
@@ -6353,10 +6367,10 @@ public:
         return result;
     }
     void TESForm_SetInitialized(int enabled);
-    void FUN_004bffe0();
+    void ActorValueInfo_InitItem();
 };
 // pdb: ActorValueInfo::InitItem | ActorValue.obj | fnv360_0822_retail, vtable, medium
-void StateFlag216::FUN_004bffe0() {
+void StateFlag216::ActorValueInfo_InitItem() {
     if (!IsSet())
         TESForm_SetInitialized(1);
 }
@@ -6372,7 +6386,7 @@ public:
 FUN_004a22a0::FUN_004a22a0(const FUN_004a22a0& other) : x(other.x), y(other.y) {}
 
 // @f3 0x004a8510
-class OptionalExtras219 { public: void FUN_0040a3f0(int type); };
+class OptionalExtras219 { public: void BaseExtraList_RemoveExtra_2(int type); };
 class OptionalOwner219 {
 public:
     unsigned int unk00;
@@ -6395,9 +6409,9 @@ public:
 };
 // pdb: BGSTerminal::ResetState | BGSTerminal.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRef
-void FUN_004a8510(OptionalOwner219* owner) {
+void BGSTerminal_ResetState(OptionalOwner219* owner) {
     if (owner)
-        owner->extras.FUN_0040a3f0(0x50);
+        owner->extras.BaseExtraList_RemoveExtra_2(0x50);
 }
 
 // @f3 0x004bcc80
@@ -6532,10 +6546,10 @@ public:
     unsigned int unk1F8;
     unsigned int unk1FC;
     void* value200;
-    void* FUN_004bcc80();
+    void* TESObjectWEAP_GetEmbeddedWeaponNode();
 };
 // pdb: TESObjectWEAP::GetEmbeddedWeaponNode | TESObjectWEAP.obj | fnv360_0822_retail, call_seq, medium
-void* FlaggedValue220::FUN_004bcc80() {
+void* FlaggedValue220::TESObjectWEAP_GetEmbeddedWeaponNode() {
     if (flags100 & 0x20)
         return value200;
     return 0;
@@ -6628,11 +6642,11 @@ public:
     virtual void Unk144();
     virtual void Unk148();
     virtual void Action14C(unsigned int value, int flags);
-    void FUN_004b2380(unsigned int value);
+    void TESBoundObject_Clone3D(unsigned int value);
 };
 // pdb: TESBoundObject::Clone3D | TESObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pRequester
-void VirtualOwner222::FUN_004b2380(unsigned int value) {
+void VirtualOwner222::TESBoundObject_Clone3D(unsigned int value) {
     Action14C(value, 0);
 }
 
@@ -6640,12 +6654,12 @@ void VirtualOwner222::FUN_004b2380(unsigned int value) {
 struct Cls_004ae460 {
     char pad[0x64];
     unsigned char flags;
-    void FUN_004ae460(bool enable);
+    void TESGrass_SetUniformScaling(bool enable);
 };
 
 // pdb: TESGrass::SetUniformScaling | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abFlag
-void Cls_004ae460::FUN_004ae460(bool enable) {
+void Cls_004ae460::TESGrass_SetUniformScaling(bool enable) {
     if (enable)
         flags |= 2;
     else
@@ -6674,12 +6688,12 @@ void Cls_004b7c00::FUN_004b7c00() {
 struct Cls_004bb060 {
     char pad[0x80];
     int m_80;
-    void FUN_004bb060(float val);
+    void TESObjectTREE_SetShadowRadius(float val);
 };
 
 // pdb: TESObjectTREE::SetShadowRadius | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiRadius
-void Cls_004bb060::FUN_004bb060(float val) {
+void Cls_004bb060::TESObjectTREE_SetShadowRadius(float val) {
     m_80 = (int)val;
 }
 
@@ -6687,12 +6701,12 @@ void Cls_004bb060::FUN_004bb060(float val) {
 struct Cls_004ae490 {
     char pad[0x64];
     unsigned char flags;
-    void FUN_004ae490(bool enable);
+    void TESGrass_SetFitToSlope(bool enable);
 };
 
 // pdb: TESGrass::SetFitToSlope | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abFlag
-void Cls_004ae490::FUN_004ae490(bool enable) {
+void Cls_004ae490::TESGrass_SetFitToSlope(bool enable) {
     if (enable)
         flags |= 4;
     else
@@ -6708,11 +6722,11 @@ struct Cls_004bf7b0 {
     int m_24;
     int m_28;
     int m_2c;
-    void FUN_004bf7b0();
+    void BGSEncounterZone_InitializeData();
 };
 
 // pdb: BGSEncounterZone::InitializeData | BGSEncounterZone.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void Cls_004bf7b0::FUN_004bf7b0() {
+void Cls_004bf7b0::BGSEncounterZone_InitializeData() {
     m_18 = 0;
     m_1c = 0;
     m_20 = 0;
@@ -6894,13 +6908,13 @@ struct Reader {
  unsigned int unk290;
  unsigned int unk294;
  unsigned char unk298,endian;
- unsigned char TESFile_GetTESForm(); unsigned int TESFile_GetTESChunk(); bool TESFile_NextChunk(); void FUN_00447d60(void*,unsigned int); void FUN_00448800(unsigned int*);
+ unsigned char TESFile_GetTESForm(); unsigned int TESFile_GetTESChunk(); bool TESFile_NextChunk(); void TESFile_GetChunkData_2(void*,unsigned int); void TESFile_GetChunkData_3(unsigned int*);
 };
 struct Item { unsigned int form,count; };
 struct FUN_00408e30; struct Entry { unsigned int form,count; FUN_00408e30* extra; };
 extern Entry* DAT_01070990;
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct FUN_00408e30 { int a,b,c; FUN_00408e30(); void FUN_00408e50(Reader*); static void* operator new(size_t n) {return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); } };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct FUN_00408e30 { int a,b,c; FUN_00408e30(); void FUN_00408e50(Reader*); static void* operator new(size_t n) {return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); } };
 struct Inventory {
  unsigned int unk00;
  unsigned int unk04;
@@ -6922,7 +6936,7 @@ struct Model {
  unsigned int unk14;
  unsigned int unk18;
  unsigned int unk1c;
-void FUN_00459340(void*,unsigned int,unsigned int);
+void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned int,unsigned int);
 };
 struct Script {
  unsigned int unk00;
@@ -6930,7 +6944,7 @@ struct Script {
  unsigned int unk08;
  unsigned int unk0c;
  unsigned int unk10;
-void FUN_0045a740(void*);
+void TESScriptableForm_InitItem(void*);
 };
 struct Dest {
  unsigned int unk00;
@@ -7029,30 +7043,30 @@ struct Base {
  unsigned int unk24;
  unsigned int unk28;
  unsigned int unk2c;
- void FUN_00454410(Reader*); void TESForm_SetInitialized(int); void TESForm_LoadData(Reader*,void*,int);
+ void TESForm_LoadForm_2(Reader*); void TESForm_SetInitialized(int); void TESForm_LoadData(Reader*,void*,int);
 };
-void __cdecl FUN_00456560(Full*,Reader*); void __cdecl FUN_00458210(Model*,Reader*); void __cdecl FUN_0044c110(Dest*,Reader*);
-struct Owner : Base,Inventory,Full,Model,Script,Dest { unsigned int form8c,form90; bool flag94; bool FUN_004b7010(Reader*); };
+void __cdecl TESFullName_LoadFullNameChunk(Full*,Reader*); void __cdecl TESModel_LoadModelChunk(Model*,Reader*); void __cdecl BGSDestructibleObjectForm_LoadChunk(Dest*,Reader*);
+struct Owner : Base,Inventory,Full,Model,Script,Dest { unsigned int form8c,form90; bool flag94; bool TESObjectCONT_Load(Reader*); };
 // pdb: TESObjectCONT::Load | TESObjectCONT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool __fastcall FUN_004b7010(Owner* self,void*,Reader* r) {
+bool __fastcall TESObjectCONT_Load(Owner* self,void*,Reader* r) {
  if(r->TESFile_GetTESForm()!=0x1b) return false;
- self->FUN_00454410(r); self->TESForm_SetInitialized(0);
+ self->TESForm_LoadForm_2(r); self->TESForm_SetInitialized(0);
  void* buffer; unsigned int id90; int tag;
- while((tag=r->TESFile_GetTESChunk())!=0) { switch(tag) { case 0x53444f4d: { unsigned int n=r->size; buffer=_alloca(n); r->FUN_00447d60(buffer,n); (*(Owner* volatile*)&self)->FUN_00459340(buffer,n,r->version); break; }
- case 0x4c444f4d: case 0x44534f4d: case 0x54444f4d: FUN_00458210(self,r); break;
+ while((tag=r->TESFile_GetTESChunk())!=0) { switch(tag) { case 0x53444f4d: { unsigned int n=r->size; buffer=_alloca(n); r->TESFile_GetChunkData_2(buffer,n); (*(Owner* volatile*)&self)->TESModelTextureSwap_UnpackTextureSwapChunkData(buffer,n,r->version); break; }
+ case 0x4c444f4d: case 0x44534f4d: case 0x54444f4d: TESModel_LoadModelChunk(self,r); break;
  case 0x41544144: self->TESForm_LoadData(r,&self->flag94,1); break;
- case 0x44494445: { buffer=_alloca(r->size); r->FUN_00447d60(buffer,0x200); self->SetName((char*)buffer); break; }
+ case 0x44494445: { buffer=_alloca(r->size); r->TESFile_GetChunkData_2(buffer,0x200); self->SetName((char*)buffer); break; }
  case 0x444e424f: self->Bounds(r); break;
- case 0x44444f4d: FUN_00458210(self,r); break;
+ case 0x44444f4d: TESModel_LoadModelChunk(self,r); break;
  { unsigned int id;
- case 0x49524353: { id=0; r->FUN_00448800(&id); self->Script::unk04=id; self->FUN_0045a740(self); break; }
- case 0x4d414e53: { id=0; r->FUN_00448800(&id); self->form8c=id; break; }
+ case 0x49524353: { id=0; r->TESFile_GetChunkData_3(&id); self->Script::unk04=id; self->TESScriptableForm_InitItem(self); break; }
+ case 0x4d414e53: { id=0; r->TESFile_GetChunkData_3(&id); self->form8c=id; break; }
  }
- case 0x4c4c5546: FUN_00456560(self,r); break;
- case 0x4d414e51: { id90=0; r->FUN_00448800(&id90); self->form90=id90; break; }
- case 0x4f544e43: case 0x44454f43: { switch(r->TESFile_GetTESChunk()) { case 0x4f544e43: { Item x; memset(&x,0,sizeof(x)); r->FUN_00447d60(&x,8); if(r->endian) {x.form=_byteswap_ulong(x.form);x.count=_byteswap_ulong(x.count);} DAT_01070990=self->FUN_00452d10(&x); break; } case 0x44454f43: if(DAT_01070990) { FUN_00408e30* e=new FUN_00408e30; DAT_01070990->extra=e; e->FUN_00408e50(r); DAT_01070990=0; } break; } break; }
- case 0x44545344: case 0x54534544: FUN_0044c110(self,r); break;
+ case 0x4c4c5546: TESFullName_LoadFullNameChunk(self,r); break;
+ case 0x4d414e51: { id90=0; r->TESFile_GetChunkData_3(&id90); self->form90=id90; break; }
+ case 0x4f544e43: case 0x44454f43: { switch(r->TESFile_GetTESChunk()) { case 0x4f544e43: { Item x; memset(&x,0,sizeof(x)); r->TESFile_GetChunkData_2(&x,8); if(r->endian) {x.form=_byteswap_ulong(x.form);x.count=_byteswap_ulong(x.count);} DAT_01070990=self->FUN_00452d10(&x); break; } case 0x44454f43: if(DAT_01070990) { FUN_00408e30* e=new FUN_00408e30; DAT_01070990->extra=e; e->FUN_00408e50(r); DAT_01070990=0; } break; } break; }
+ case 0x44545344: case 0x54534544: BGSDestructibleObjectForm_LoadChunk(self,r); break;
 
  } if(!r->TESFile_NextChunk()) break; } return true; }
 }
@@ -7103,21 +7117,21 @@ unsigned int FUN_004a68f0_Obj::BGSProjectile_GetProjectileRefFormType() {
 // @f3 0x004a7bc0
 struct FUN_004a7bc0_Sub40 {
     void ExtraDataList_SetTalkingActorExtra(void* a, void* b);
-    int* FUN_0040e350();
+    int* ExtraDataList_GetTalkingActorExtra();
 };
 struct FUN_004a7bc0_Owner {
-    int FUN_004a7bc0(void* arg);
+    int BGSTalkingActivator_AddMobileObjectExtra(void* arg);
 };
 // pdb: BGSTalkingActivator::AddMobileObjectExtra | BGSTalkingActivator.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRef
-int FUN_004a7bc0_Owner::FUN_004a7bc0(void* arg) {
+int FUN_004a7bc0_Owner::BGSTalkingActivator_AddMobileObjectExtra(void* arg) {
     FormStandIn_4bfba0* obj = reinterpret_cast<FormStandIn_4bfba0*>(arg);
     FUN_004a7bc0_Sub40* sub = reinterpret_cast<FUN_004a7bc0_Sub40*>(reinterpret_cast<char*>(arg) + 0x40);
     int result = 0;
     sub->ExtraDataList_SetTalkingActorExtra(this, arg);
     obj->SetFlags_048(0x80000000);
-    if (sub->FUN_0040e350() != 0) {
-        result = sub->FUN_0040e350()[3];
+    if (sub->ExtraDataList_GetTalkingActorExtra() != 0) {
+        result = sub->ExtraDataList_GetTalkingActorExtra()[3];
     }
     return result;
 }
@@ -7191,26 +7205,26 @@ extern "C" void _ReadWriteBarrier();
 extern unsigned char DAT_0106dd0e;
 struct Node900 { unsigned int unk00,unk04,unk08,unk0c; };
 struct Helper900 {
-void FUN_004547d0();
-void FUN_00456390();
-void FUN_00458e40(int,int,int);
+void TESForm_StartForm();
+void TESFullName_Save();
+void TESModelTextureSwap_Save(int,int,int);
 void TESModel_SaveFlags(int);
-void FUN_0045b8e0(int);
-void FUN_0044da00(int);
-void FUN_0045a6b0();
-void FUN_004539d0();
-void FUN_00449cf0();
-void FUN_0044a890();
-void FUN_0044e830();
-void FUN_0044ced0();
-void FUN_00449e50();
-void FUN_0044e5c0();
-void FUN_00457d90(int,int);
-void FUN_00455860();
-void FUN_004bbcf0();
-void FUN_00454860();
+void TESTexture_Save(int);
+void BGSMessageIcon_Save(int);
+void TESScriptableForm_Save();
+void TESEnchantableForm_Save();
+void BGSAmmoForm_Save();
+void BGSDestructibleObjectForm_Save();
+void BGSRepairItemList_Save();
+void BGSEquipType_Save();
+void BGSBipedModelList_Save();
+void BGSPickupPutdownSounds_Save();
+void TESModel_Save(int,int);
+void TESForm_SaveData();
+void OBJ_WEAP_Endian();
+void TESForm_CloseForm();
 };
-void __cdecl FUN_00454890(unsigned int,unsigned int);
+void __cdecl TESForm_AddChunk(unsigned int,unsigned int);
 void __cdecl FUN_00455560(unsigned int,const void*,unsigned int);
 void __cdecl TESForm___AddChunkData(unsigned int,const void*,unsigned int);
 union Word900 { unsigned short word; struct { unsigned char lo,hi; } bytes; };
@@ -7348,53 +7362,53 @@ char* unk200;
 unsigned short unk204; unsigned short unk206;
 unsigned int unk208;
 unsigned int length() const { return unk204==0xffff ? (unsigned int)strlen(unk200) : unk204; }
-void FUN_004bc900();
+void TESObjectWEAP_Save();
 };
 // pdb: TESObjectWEAP::Save | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
-void Obj900::FUN_004bc900() {
-FUN_004547d0();
-reinterpret_cast<Helper900*>(&unk30)->FUN_00456390();
-reinterpret_cast<Helper900*>(&unk3c)->FUN_00458e40(0x4c444f4d,0x54444f4d,0x53444f4d);
+void Obj900::TESObjectWEAP_Save() {
+TESForm_StartForm();
+reinterpret_cast<Helper900*>(&unk30)->TESFullName_Save();
+reinterpret_cast<Helper900*>(&unk3c)->TESModelTextureSwap_Save(0x4c444f4d,0x54444f4d,0x53444f4d);
 reinterpret_cast<Helper900*>(&unk3c)->TESModel_SaveFlags(0x44444f4d);
-reinterpret_cast<Helper900*>(&unk5c)->FUN_0045b8e0(0x4e4f4349);
-reinterpret_cast<Helper900*>(&unkd0)->FUN_0044da00(0x4f43494d);
-reinterpret_cast<Helper900*>(&unk68)->FUN_0045a6b0();
-reinterpret_cast<Helper900*>(&unk74)->FUN_004539d0();
-reinterpret_cast<Helper900*>(&unka4)->FUN_00449cf0();
-reinterpret_cast<Helper900*>(&unkb4)->FUN_0044a890();
-reinterpret_cast<Helper900*>(&unkbc)->FUN_0044e830();
-reinterpret_cast<Helper900*>(&unkc4)->FUN_0044ced0();
-reinterpret_cast<Helper900*>(&unke0)->FUN_00449e50();
-reinterpret_cast<Helper900*>(&unke8)->FUN_0044e5c0();
-reinterpret_cast<Helper900*>(&unk18c)->FUN_00457d90(0x32444f4d,0x54324f4d);
-if (unk100 & 4) { reinterpret_cast<Helper900*>(&unk1a4)->FUN_00457d90(0x33444f4d,0x54334f4d); if(unk1d4) FUN_00454890(0x44534645,unk1d4->unk0c); }
-reinterpret_cast<Helper900*>(&unk1bc)->FUN_00457d90(0x34444f4d,0x54344f4d);
+reinterpret_cast<Helper900*>(&unk5c)->TESTexture_Save(0x4e4f4349);
+reinterpret_cast<Helper900*>(&unkd0)->BGSMessageIcon_Save(0x4f43494d);
+reinterpret_cast<Helper900*>(&unk68)->TESScriptableForm_Save();
+reinterpret_cast<Helper900*>(&unk74)->TESEnchantableForm_Save();
+reinterpret_cast<Helper900*>(&unka4)->BGSAmmoForm_Save();
+reinterpret_cast<Helper900*>(&unkb4)->BGSDestructibleObjectForm_Save();
+reinterpret_cast<Helper900*>(&unkbc)->BGSRepairItemList_Save();
+reinterpret_cast<Helper900*>(&unkc4)->BGSEquipType_Save();
+reinterpret_cast<Helper900*>(&unke0)->BGSBipedModelList_Save();
+reinterpret_cast<Helper900*>(&unke8)->BGSPickupPutdownSounds_Save();
+reinterpret_cast<Helper900*>(&unk18c)->TESModel_Save(0x32444f4d,0x54324f4d);
+if (unk100 & 4) { reinterpret_cast<Helper900*>(&unk1a4)->TESModel_Save(0x33444f4d,0x54334f4d); if(unk1d4) TESForm_AddChunk(0x44534645,unk1d4->unk0c); }
+reinterpret_cast<Helper900*>(&unk1bc)->TESModel_Save(0x34444f4d,0x54344f4d);
 if(length()) { _ReadWriteBarrier(); FUN_00455560(0x4d414e4e,unk200,length()+1); }
-if(unk1f8) FUN_00454890(0x4d414e49,unk1f8->unk0c);
-if(unk1fc) FUN_00454890(0x4d414e57,unk1fc->unk0c);
-if(unk1d8) FUN_00454890(0x4d414e53,unk1d8->unk0c);
-if(unk1dc) FUN_00454890(0x4d414e58,unk1dc->unk0c);
-if(unk1e0) FUN_00454890(0x374d414e,unk1e0->unk0c);
-if(unk1e4) FUN_00454890(0x4d414e54,unk1e4->unk0c);
-if(unk1e8) FUN_00454890(0x364d414e,unk1e8->unk0c);
-if(unk1ec) FUN_00454890(0x4d414e55,unk1ec->unk0c);
-if(unk1f0) FUN_00454890(0x394d414e,unk1f0->unk0c);
-if(unk1f4) FUN_00454890(0x384d414e,unk1f4->unk0c);
-FUN_00455860();
+if(unk1f8) TESForm_AddChunk(0x4d414e49,unk1f8->unk0c);
+if(unk1fc) TESForm_AddChunk(0x4d414e57,unk1fc->unk0c);
+if(unk1d8) TESForm_AddChunk(0x4d414e53,unk1d8->unk0c);
+if(unk1dc) TESForm_AddChunk(0x4d414e58,unk1dc->unk0c);
+if(unk1e0) TESForm_AddChunk(0x374d414e,unk1e0->unk0c);
+if(unk1e4) TESForm_AddChunk(0x4d414e54,unk1e4->unk0c);
+if(unk1e8) TESForm_AddChunk(0x364d414e,unk1e8->unk0c);
+if(unk1ec) TESForm_AddChunk(0x4d414e55,unk1ec->unk0c);
+if(unk1f0) TESForm_AddChunk(0x394d414e,unk1f0->unk0c);
+if(unk1f4) TESForm_AddChunk(0x384d414e,unk1f4->unk0c);
+TESForm_SaveData();
 Node900* saved1=unk118;
 unk118=reinterpret_cast<Node900*>(saved1 ? saved1->unk0c : 0);
-if(DAT_0106dd0e) reinterpret_cast<Helper900*>(&unkf4)->FUN_004bbcf0();
+if(DAT_0106dd0e) reinterpret_cast<Helper900*>(&unkf4)->OBJ_WEAP_Endian();
 TESForm___AddChunkData(0x4d414e44,&unkf4,0x88);
-if(DAT_0106dd0e) reinterpret_cast<Helper900*>(&unkf4)->FUN_004bbcf0();
+if(DAT_0106dd0e) reinterpret_cast<Helper900*>(&unkf4)->OBJ_WEAP_Endian();
 Node900* saved2=unk188;
 unk188=reinterpret_cast<Node900*>(saved2 ? saved2->unk0c : 0);
 if(DAT_0106dd0e) { reinterpret_cast<Endian900*>(&unk17c)->swap(); }
 TESForm___AddChunkData(0x54445243,&unk17c,0x10);
 if(DAT_0106dd0e) { reinterpret_cast<Endian900*>(&unk17c)->swap(); }
-FUN_00454890(0x4d414e56,unk208);
+TESForm_AddChunk(0x4d414e56,unk208);
 unk118=saved1;
 unk188=saved2;
-FUN_00454860();
+TESForm_CloseForm();
 }
 }   // namespace f3m_004bc900
 
@@ -8148,11 +8162,11 @@ int f6d8;
 int f6dc;
 int f6e0;
 int f6e4;
-double FUN_006fa060();
+double Actor_GetEyeLevel_2();
 bool TESObjectREFR_IsAnOwner(Ref*,int);
 int TESObjectREFR_GetOwner(int);
 void Actor_TrespassAlarm(Ref*,int);
-Obj3* FUN_0076cce0(int,int);
+Obj3* PlayerCharacter_GetAnimation_2(int,int);
 };
 struct Proc {
 virtual void v0();
@@ -8194,7 +8208,7 @@ int f38;
 int f3c;
 int f40;
 struct Properties { int a,b,c,d,e,f,g,h,i; } properties; const char* GetName() const { return name ? name : &DAT_00db3438; } const Properties& GetProperties() const { return properties; } };
-struct Effect { int a,b,c; Settings::Properties properties; void Copy(Settings* src) { properties=src->GetProperties(); } void FUN_00bcfc40(Effect*,const char*,unsigned,Settings*); void FUN_00bd0290(float,float,float); void FUN_00bd0470(Node*); void FUN_00bd00c0(int); };
+struct Effect { int a,b,c; Settings::Properties properties; void Copy(Settings* src) { properties=src->GetProperties(); } void FUN_00bcfc40(Effect*,const char*,unsigned,Settings*); void FUN_00bd0290(float,float,float); void FUN_00bd0470(Node*); void BSSoundHandle_Play(int); };
 struct Transform {
 int f0;
 int f4;
@@ -8212,7 +8226,7 @@ int f30;
 int f34;
 int f38;
 int f3c;
-void FUN_004107a0(Effect*); };
+void ExtraDataList_SetActivateLoopSound(Effect*); };
 struct Owner {
 int f0;
 int f4;
@@ -8249,14 +8263,14 @@ Ref* callback;
 int f80;
 bool TESObjectACTI_Activate(Ref*,Ref*,int,int,int); };
 extern int DAT_0107ba38; extern int DAT_0106e7e8; extern Effect* DAT_011790c8; extern const char DAT_00db3438;
-void TESIdleManager_SetUsedItem(Owner*); void TESIdleManager_SetUsedItemActivate(int); void TESIdleManager_SetUsedItemLevel(int); unsigned FUN_00541960(int); void FUN_0044e120(Ref*,Ref*); int BGSOpenCloseForm_GetOpenState(Ref*); void FalloutRadio_ActivateRadio(Ref*,bool);
+void TESIdleManager_SetUsedItem(Owner*); void TESIdleManager_SetUsedItemActivate(int); void TESIdleManager_SetUsedItemLevel(int); unsigned FUN_00541960(int); void BGSOpenCloseForm_HandleActivate(Ref*,Ref*); int BGSOpenCloseForm_GetOpenState(Ref*); void FalloutRadio_ActivateRadio(Ref*,bool);
 // pdb: TESObjectACTI::Activate | TESObjectACTI.obj | fnv360_0721_beta, udata + bridge(vtable|vtable), high
 bool Owner::TESObjectACTI_Activate(Ref* src,Ref* dst,int a,int b,int c) {
  bool special=false;
  if(dst && dst->v100()) {
   TESIdleManager_SetUsedItem(this); TESIdleManager_SetUsedItemActivate(1);
   float sz;
-  float z=(double)dst->v1f4()->z + dst->FUN_006fa060() - dst->v37c();
+  float z=(double)dst->v1f4()->z + dst->Actor_GetEyeLevel_2() - dst->v37c();
   sz=src->v1f4()->z;
   int mode=0;
   if(src->v218()) mode=1; else if(sz>z) mode=1;
@@ -8268,8 +8282,8 @@ bool Owner::TESObjectACTI_Activate(Ref* src,Ref* dst,int a,int b,int c) {
    DAT_0107ba38=(int)callback;
    *((unsigned char*)DAT_0107a104+0x6e6)=1;
    special=true;
-   ((Ref*)DAT_0107a104)->FUN_0076cce0(1,1)->Animation_ClearGroup(0.0f);
-   ((Ref*)DAT_0107a104)->FUN_0076cce0(0,1)->Animation_ClearGroup(0.0f);
+   ((Ref*)DAT_0107a104)->PlayerCharacter_GetAnimation_2(1,1)->Animation_ClearGroup(0.0f);
+   ((Ref*)DAT_0107a104)->PlayerCharacter_GetAnimation_2(0,1)->Animation_ClearGroup(0.0f);
   }
   if(!src->TESObjectREFR_IsAnOwner(dst,1)) dst->Actor_TrespassAlarm(src,src->TESObjectREFR_GetOwner(-1));
  }
@@ -8285,13 +8299,13 @@ bool Owner::TESObjectACTI_Activate(Ref* src,Ref* dst,int a,int b,int c) {
    flags=FUN_00541960(effect.properties.b);
   }
   DAT_011790c8->FUN_00bcfc40(&effect,settings->GetName(),flags|0x40000102,settings);
-  if(special) ((Transform*)((char*)DAT_0107a104+0x40))->FUN_004107a0(&effect);
+  if(special) ((Transform*)((char*)DAT_0107a104+0x40))->ExtraDataList_SetActivateLoopSound(&effect);
   effect.FUN_00bd0290(pos.x,pos.y,pos.z);
   effect.FUN_00bd0470(src->v1d0());
-  effect.FUN_00bd00c0(0);
+  effect.BSSoundHandle_Play(0);
  }
  if(callback) callback->v124(src,dst,a,b,c);
- FUN_0044e120(src,dst);
+ BGSOpenCloseForm_HandleActivate(src,dst);
  if(f80) {
   bool flag=false;
   int kind=BGSOpenCloseForm_GetOpenState(src);
@@ -8304,7 +8318,7 @@ bool Owner::TESObjectACTI_Activate(Ref* src,Ref* dst,int a,int b,int c) {
 
 // @f3 0x004afe50
 struct FUN_004afe50_Sub {
-    void FUN_00457480(void* arg);
+    void TESLeveledList_InitItem(void* arg);
 };
 struct FUN_004afe50_Obj {
     int unk00;
@@ -8314,10 +8328,10 @@ struct FUN_004afe50_Obj {
 };
 class FUN_004afe50_Class {
 public:
-    void FUN_004afe50();
+    void TESLevSpell_InitItem();
 };
 // pdb: TESLevSpell::InitItem | TESLevSpell.obj | fnv360_0822_retail, vtable, medium
-void FUN_004afe50_Class::FUN_004afe50()
+void FUN_004afe50_Class::TESLevSpell_InitItem()
 {
     FUN_004afe50_Obj* obj = reinterpret_cast<FUN_004afe50_Obj*>(this);
     unsigned int* pVal = &(obj->unk08);
@@ -8326,7 +8340,7 @@ void FUN_004afe50_Class::FUN_004afe50()
     bool isBitSet = (shifted & 1);
     if (!isBitSet) {
         FUN_004afe50_Sub* sub = reinterpret_cast<FUN_004afe50_Sub*>(reinterpret_cast<char*>(obj) + 0x30);
-        sub->FUN_00457480(obj);
+        sub->TESLeveledList_InitItem(obj);
         obj->TESForm_SetInitialized(1);
     }
 }
@@ -8447,11 +8461,11 @@ struct Owner4ac {
  int unk110;
  int unk114;
  float val118;
- FUN_00b668b0* FUN_004ac9e0(Arg4ac*,Ref4ac*,Ref4ac*);
+ FUN_00b668b0* TESEffectShader_CreateTextureShaderData(Arg4ac*,Ref4ac*,Ref4ac*);
 };
 // pdb: TESEffectShader::CreateTextureShaderData | TESEffectShader.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apObject, apTex, apBlockOutTex
-FUN_00b668b0* Owner4ac::FUN_004ac9e0(Arg4ac* arg,Ref4ac* a,Ref4ac* b) {
+FUN_00b668b0* Owner4ac::TESEffectShader_CreateTextureShaderData(Arg4ac* arg,Ref4ac* a,Ref4ac* b) {
  FUN_00b668b0* out=new FUN_00b668b0;
  unsigned int c1=color28,c2=color50;
  out->ref08=0;
@@ -8470,50 +8484,50 @@ FUN_00b668b0* Owner4ac::FUN_004ac9e0(Arg4ac* arg,Ref4ac* a,Ref4ac* b) {
 
 // @f3 0x004b5e20
 struct FUN_004b5e20_Node {
-    void FUN_004547d0();
-    void FUN_00456390();
-    void FUN_00458e40(int a, int b, int c);
-    void FUN_0045b8e0(int value);
-    void FUN_0044da00(int value);
-    void FUN_0045a6b0();
-    void FUN_004539d0();
+    void TESForm_StartForm();
+    void TESFullName_Save();
+    void TESModelTextureSwap_Save(int a, int b, int c);
+    void TESTexture_Save(int value);
+    void BGSMessageIcon_Save(int value);
+    void TESScriptableForm_Save();
+    void TESEnchantableForm_Save();
     void TESDescription_Save();
-    void FUN_0044a890();
-    void FUN_0044e5c0();
-    void FUN_00454ab0(void* p, int n);
-    void FUN_00454860();
-    void FUN_004b5e20();
+    void BGSDestructibleObjectForm_Save();
+    void BGSPickupPutdownSounds_Save();
+    void TESForm___SaveData(void* p, int n);
+    void TESForm_CloseForm();
+    void TESObjectBOOK_Save();
 };
 
 // pdb: TESObjectBOOK::Save | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
-void FUN_004b5e20_Node::FUN_004b5e20()
+void FUN_004b5e20_Node::TESObjectBOOK_Save()
 {
     char* base = reinterpret_cast<char*>(this);
 
-    this->FUN_004547d0();
+    this->TESForm_StartForm();
 
-    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x30)->FUN_00456390();
+    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x30)->TESFullName_Save();
 
-    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x3C)->FUN_00458e40(
+    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x3C)->TESModelTextureSwap_Save(
         0x4C444F4D, 0x54444F4D, 0x53444F4D);
 
-    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x5C)->FUN_0045b8e0(0x4E4F4349);
+    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x5C)->TESTexture_Save(0x4E4F4349);
 
-    reinterpret_cast<FUN_004b5e20_Node*>(base + 0xA4)->FUN_0044da00(0x4F43494D);
+    reinterpret_cast<FUN_004b5e20_Node*>(base + 0xA4)->BGSMessageIcon_Save(0x4F43494D);
 
-    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x68)->FUN_0045a6b0();
+    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x68)->TESScriptableForm_Save();
 
-    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x74)->FUN_004539d0();
+    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x74)->TESEnchantableForm_Save();
 
     reinterpret_cast<FUN_004b5e20_Node*>(base + 0x94)->TESDescription_Save();
 
-    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x9C)->FUN_0044a890();
+    reinterpret_cast<FUN_004b5e20_Node*>(base + 0x9C)->BGSDestructibleObjectForm_Save();
 
-    reinterpret_cast<FUN_004b5e20_Node*>(base + 0xB4)->FUN_0044e5c0();
+    reinterpret_cast<FUN_004b5e20_Node*>(base + 0xB4)->BGSPickupPutdownSounds_Save();
 
-    this->FUN_00454ab0(base + 0xC0, 2);
+    this->TESForm___SaveData(base + 0xC0, 2);
 
-    this->FUN_00454860();
+    this->TESForm_CloseForm();
 }
 
 // @f3 0x004a5150
@@ -8560,25 +8574,25 @@ struct FUN_004a5150_Obj {
     int unk9C;
     int unkA0;
     int unkA4;
-    void FUN_00454480(int v);
-    void FUN_004a5150(int form);
+    void TESForm_CopyAllComponents(int v);
+    void BGSExplosion_Copy(int form);
 };
 extern char DAT_00f496f4;
 void* __cdecl FUN_00ec44d0(void* dst, const void* src, unsigned int n);
 // pdb: BGSExplosion::Copy | BGSExplosion.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void FUN_004a5150_Obj::FUN_004a5150(int form)
+void FUN_004a5150_Obj::BGSExplosion_Copy(int form)
 {
-    FUN_004a5150_Obj* other = (FUN_004a5150_Obj*)FUN_00c0050a(form, 0, "|\xaa\xea", (int)&DAT_00f496f4, 0);
+    FUN_004a5150_Obj* other = (FUN_004a5150_Obj*)__RTDynamicCast_2(form, 0, "|\xaa\xea", (int)&DAT_00f496f4, 0);
     if (other) {
-        FUN_00454480((int)other);
+        TESForm_CopyAllComponents((int)other);
         FUN_00ec44d0(&unk74, &other->unk74, 0x34);
         unk70 = other->unk70;
     }
 }
 
 // @f3 0x004b4550
-extern "C" int __cdecl FUN_00c0050a(int a0, int a1, const char* s, int a3, int a4);
+extern "C" int __cdecl __RTDynamicCast_2(int a0, int a1, const char* s, int a3, int a4);
 struct FUN_004b4550_Obj
 {
     int unk000;
@@ -8677,28 +8691,28 @@ struct FUN_004b4550_Obj
     int unk174;
     int unk178;
 
-    void FUN_00454480(FUN_004b4550_Obj* v);
-    void FUN_004b4550(FUN_004b4550_Obj* v);
+    void TESForm_CopyAllComponents(FUN_004b4550_Obj* v);
+    void TESObjectARMA_Copy(FUN_004b4550_Obj* v);
 };
 // pdb: TESObjectARMA::Copy | TESObjectARMA.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void FUN_004b4550_Obj::FUN_004b4550(FUN_004b4550_Obj* v)
+void FUN_004b4550_Obj::TESObjectARMA_Copy(FUN_004b4550_Obj* v)
 {
-    int r = FUN_00c0050a((int)v, 0, "|\xaa\xea", 0xf46b3c, 0);
+    int r = __RTDynamicCast_2((int)v, 0, "|\xaa\xea", 0xf46b3c, 0);
     if (r)
     {
         unk178 = v->unk178;
-        FUN_00454480(v);
+        TESForm_CopyAllComponents(v);
     }
 }
 
 // @f3 0x004aa870
-// Proposed name (inferred, medium confidence): TESAmmo::Copy
-extern "C" int __cdecl FUN_00c0050a(int a0, int a1, const char* s, int a3, int a4);
+// name: inferred, medium confidence: TESAmmo::Copy
+extern "C" int __cdecl __RTDynamicCast_2(int a0, int a1, const char* s, int a3, int a4);
 struct Sub_b4a870
 {
     int value;
-    void FUN_004019c0(int a, int b);
+    void BSStringT_Set(int a, int b);
 };
 struct FUN_004aa870_Obj
 {
@@ -8746,19 +8760,19 @@ struct FUN_004aa870_Obj
     Sub_b4a870 unkA4;
     int unk0A8;
 
-    void FUN_00454480(FUN_004aa870_Obj* v);
-    void FUN_004aa870(FUN_004aa870_Obj* v);
+    void TESForm_CopyAllComponents(FUN_004aa870_Obj* v);
+    void TESAmmo_Copy(FUN_004aa870_Obj* v);
 };
-void FUN_004aa870_Obj::FUN_004aa870(FUN_004aa870_Obj* v)
+void FUN_004aa870_Obj::TESAmmo_Copy(FUN_004aa870_Obj* v)
 {
-    FUN_004aa870_Obj* r = (FUN_004aa870_Obj*)FUN_00c0050a((int)v, 0, "|\xaa\xea", 0xf47ad8, 0);
+    FUN_004aa870_Obj* r = (FUN_004aa870_Obj*)__RTDynamicCast_2((int)v, 0, "|\xaa\xea", 0xf47ad8, 0);
     if (r)
     {
-        FUN_00454480(v);
+        TESForm_CopyAllComponents(v);
         unk09C = r->unk09C;
         unk0A0 = r->unk0A0;
         unk004 = r->unk004;
-        unkA4.FUN_004019c0(r->unkA4.value, 0);
+        unkA4.BSStringT_Set(r->unkA4.value, 0);
     }
 }
 
@@ -8827,15 +8841,15 @@ public:
     unsigned int unkA4;
     unsigned int flags;
     unsigned char IsEnabled() const { unsigned char result = static_cast<unsigned char>(flags >> 1); return result & 1; }
-    bool FUN_004b2430(unsigned int first, unsigned int second, unsigned int third, unsigned int fourth, unsigned int fifth);
-    bool FUN_004b0b50(unsigned int first, unsigned int second, unsigned int third, unsigned int fourth, unsigned int fifth);
+    bool TESBoundObject_Activate(unsigned int first, unsigned int second, unsigned int third, unsigned int fourth, unsigned int fifth);
+    bool TESObjectLIGH_Activate(unsigned int first, unsigned int second, unsigned int third, unsigned int fourth, unsigned int fifth);
 };
 // pdb: TESObjectLIGH::Activate | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aiCount
-bool ConditionalForward235::FUN_004b0b50(unsigned int first, unsigned int second, unsigned int third, unsigned int fourth, unsigned int fifth) {
+bool ConditionalForward235::TESObjectLIGH_Activate(unsigned int first, unsigned int second, unsigned int third, unsigned int fourth, unsigned int fifth) {
     if (!IsEnabled())
         return false;
-    return FUN_004b2430(first, second, third, fourth, fifth);
+    return TESBoundObject_Activate(first, second, third, fourth, fifth);
 }
 
 // @f3 0x004bfaa0
@@ -8893,11 +8907,11 @@ int Cls_004b80e0::FUN_004b80e0() {
 struct Cls_004ae360 {
     char pad[0x49];
     unsigned char val;
-    float FUN_004ae360();
+    float TESGrass_GetMinSlope();
 };
 
 // pdb: TESGrass::GetMinSlope | TESGrass.obj | fnv360_0822_retail, vtable, medium
-float Cls_004ae360::FUN_004ae360() {
+float Cls_004ae360::TESGrass_GetMinSlope() {
     return (float)(val * 0.01745329238474369);
 }
 
@@ -8905,11 +8919,11 @@ float Cls_004ae360::FUN_004ae360() {
 struct Cls_004ae380 {
     char pad[0x4a];
     unsigned char val;
-    float FUN_004ae380();
+    float TESGrass_GetMaxSlope();
 };
 
 // pdb: TESGrass::GetMaxSlope | TESGrass.obj | fnv360_0822_retail, vtable, medium
-float Cls_004ae380::FUN_004ae380() {
+float Cls_004ae380::TESGrass_GetMaxSlope() {
     return (float)(val * 0.01745329238474369);
 }
 
@@ -8940,22 +8954,23 @@ FUN_004a0620::FUN_004a0620() : unk00(0), unk04(15), unk08(0) {}
 
 // @f3 0x004a0f90
 struct RecordWriter240 {
-    void FUN_00500810(unsigned int tag);
+    void TESWeatherList_Save(unsigned int tag);
 };
 struct RecordComponent240 {
     unsigned int unk00;
     unsigned int unk04;
     RecordWriter240 writer;
-    void FUN_0049e910();
-    void FUN_004a0f90();
+    void TESRegionData_Save();
+    void TESRegionDataWeather_Save();
 };
 // pdb: TESRegionDataWeather::Save | TESRegionDataWeather.obj | fnv360_0822_retail, caller_sim, medium
-void RecordComponent240::FUN_004a0f90() {
-    FUN_0049e910();
-    writer.FUN_00500810(0x54574452);
+void RecordComponent240::TESRegionDataWeather_Save() {
+    TESRegionData_Save();
+    writer.TESWeatherList_Save(0x54574452);
 }
 
 // @f3 0x004a8360
+// name: medium confidence, the symbol link and a separate reading agree
 struct Owner243 {
     unsigned int unk00;
     unsigned int unk04;
@@ -8997,17 +9012,17 @@ struct Owner243 {
     unsigned int value94;
     unsigned int value98;
     void FUN_004b3410();
-    void FUN_004a8360();
+    void BGSTerminal_InitializeData();
 };
 // pdb: BGSTerminal::InitializeData | BGSTerminal.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSTalkingActivator::SetObjectVoiceType)
-void Owner243::FUN_004a8360() {
+void Owner243::BGSTerminal_InitializeData() {
     FUN_004b3410();
     value94 = 0;
     value98 = 0;
 }
 
 // @f3 0x004afb90
-struct Component244 { void FUN_00456f20(); };
+struct Component244 { void TESLeveledList_Save(); };
 struct Owner244 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9022,15 +9037,15 @@ struct Owner244 {
     unsigned int unk28;
     unsigned int unk2C;
     Component244 component;
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004afb90();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void TESLevSpell_Save();
 };
 // pdb: TESLevSpell::Save | TESLevSpell.obj | fnv360_0822_retail, vtable, medium
-void Owner244::FUN_004afb90() {
-    FUN_004547d0();
-    component.FUN_00456f20();
-    FUN_00454860();
+void Owner244::TESLevSpell_Save() {
+    TESForm_StartForm();
+    component.TESLeveledList_Save();
+    TESForm_CloseForm();
 }
 
 // @f3 0x004aa0a0
@@ -9066,12 +9081,12 @@ struct T {
     char pad0[0x49];
     unsigned char unk49;
     unsigned char unk4a;
-    unsigned char __thiscall FUN_004ae4d0(unsigned char arg);
+    unsigned char __thiscall TESGrass_SetMinSlopeDegrees(unsigned char arg);
 };
 
 // pdb: TESGrass::SetMinSlopeDegrees | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: acMinSlopeDegrees
-unsigned char __thiscall T::FUN_004ae4d0(unsigned char arg)
+unsigned char __thiscall T::TESGrass_SetMinSlopeDegrees(unsigned char arg)
 {
     if (arg > 0x5a || arg > this->unk4a)
         return 0;
@@ -9152,10 +9167,10 @@ struct Owner253 {
     unsigned int unkBC;
     unsigned char unkC0;
     unsigned char index;
-    int FUN_004b5f90();
+    int TESObjectBOOK_GetTeaches();
 };
 // pdb: TESObjectBOOK::GetTeaches | TESObjectBOOK.obj | fnv360_0822_retail, call_gap, medium
-int Owner253::FUN_004b5f90() {
+int Owner253::TESObjectBOOK_GetTeaches() {
     if (index == 255) return -1;
     return ActorValue_ToActorValue(2, index);
 }
@@ -9275,7 +9290,7 @@ int Owner261::FUN_004ad9d0() {
 }
 
 // @f3 0x004aa410
-struct Component263 { void FUN_0045bef0(unsigned int flags); };
+struct Component263 { void TESValueForm_LoadGame_2(unsigned int flags); };
 struct Owner263 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9308,18 +9323,18 @@ struct Owner263 {
     unsigned int unk70;
     unsigned int unk74;
     Component263 component;
-    void FUN_00454390(unsigned int flags);
-    void FUN_004aa410(unsigned int flags);
+    void TESForm_LoadGame(unsigned int flags);
+    void TESCaravanMoney_LoadGame_2(unsigned int flags);
 };
 // pdb: TESCaravanMoney::LoadGame | TESCaravan.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner263::FUN_004aa410(unsigned int flags) {
-    FUN_00454390(flags);
-    component.FUN_0045bef0(flags);
+void Owner263::TESCaravanMoney_LoadGame_2(unsigned int flags) {
+    TESForm_LoadGame(flags);
+    component.TESValueForm_LoadGame_2(flags);
 }
 
 // @f3 0x004b4ff0
-struct Component264 { void FUN_0045bef0(unsigned int flags); };
+struct Component264 { void TESValueForm_LoadGame_2(unsigned int flags); };
 struct Owner264 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9344,18 +9359,18 @@ struct Owner264 {
     unsigned int unk50;
     unsigned int unk54;
     Component264 component;
-    void FUN_00454390(unsigned int flags);
-    void FUN_004b4ff0(unsigned int flags);
+    void TESForm_LoadGame(unsigned int flags);
+    void TESObjectCLOT_LoadGame_2(unsigned int flags);
 };
 // pdb: TESObjectCLOT::LoadGame | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner264::FUN_004b4ff0(unsigned int flags) {
-    FUN_00454390(flags);
-    component.FUN_0045bef0(flags);
+void Owner264::TESObjectCLOT_LoadGame_2(unsigned int flags) {
+    TESForm_LoadGame(flags);
+    component.TESValueForm_LoadGame_2(flags);
 }
 
 // @f3 0x004b6720
-struct Component265 { void FUN_0045bed0(unsigned int flags); };
+struct Component265 { void TESValueForm_SaveGame_2(unsigned int flags); };
 struct Owner265 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9380,18 +9395,18 @@ struct Owner265 {
     unsigned int unk50;
     unsigned int unk54;
     Component265 component;
-    void FUN_00454370(unsigned int flags);
-    void FUN_004b6720(unsigned int flags);
+    void TESForm_SaveGame(unsigned int flags);
+    void TESObjectCLOT_SaveGame_2(unsigned int flags);
 };
 // pdb: TESObjectCLOT::SaveGame | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner265::FUN_004b6720(unsigned int flags) {
-    FUN_00454370(flags);
-    component.FUN_0045bed0(flags);
+void Owner265::TESObjectCLOT_SaveGame_2(unsigned int flags) {
+    TESForm_SaveGame(flags);
+    component.TESValueForm_SaveGame_2(flags);
 }
 
 // @f3 0x004b9dc0
-struct Component266 { void FUN_0045be80(unsigned int flags); };
+struct Component266 { void TESValueForm_SaveGame(unsigned int flags); };
 struct Owner266 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9423,18 +9438,18 @@ struct Owner266 {
     unsigned int unk6C;
     unsigned int unk70;
     Component266 component;
-    void FUN_004553f0(unsigned int flags);
-    void FUN_004b9dc0(unsigned int flags);
+    void TESForm_SaveGame_2(unsigned int flags);
+    void TESObjectMISC_SaveGame(unsigned int flags);
 };
 // pdb: TESObjectMISC::SaveGame | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void Owner266::FUN_004b9dc0(unsigned int flags) {
-    FUN_004553f0(flags);
-    component.FUN_0045be80(flags);
+void Owner266::TESObjectMISC_SaveGame(unsigned int flags) {
+    TESForm_SaveGame_2(flags);
+    component.TESValueForm_SaveGame(flags);
 }
 
 // @f3 0x004b9e10
-struct Component267 { void FUN_0045bed0(unsigned int flags); };
+struct Component267 { void TESValueForm_SaveGame_2(unsigned int flags); };
 struct Owner267 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9466,18 +9481,19 @@ struct Owner267 {
     unsigned int unk6C;
     unsigned int unk70;
     Component267 component;
-    void FUN_00454370(unsigned int flags);
-    void FUN_004b9e10(unsigned int flags);
+    void TESForm_SaveGame(unsigned int flags);
+    void TESObjectMISC_SaveGame_2(unsigned int flags);
 };
 // pdb: TESObjectMISC::SaveGame | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner267::FUN_004b9e10(unsigned int flags) {
-    FUN_00454370(flags);
-    component.FUN_0045bed0(flags);
+void Owner267::TESObjectMISC_SaveGame_2(unsigned int flags) {
+    TESForm_SaveGame(flags);
+    component.TESValueForm_SaveGame_2(flags);
 }
 
 // @f3 0x004a83f0
-struct Extra272 { unsigned char FUN_0040bc00(); };
+// name: medium confidence, the symbol link and a separate reading agree
+struct Extra272 { unsigned char ExtraDataList_GetTerminalState(); };
 struct Owner272 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9499,15 +9515,15 @@ struct Owner272 {
 };
 // pdb: BGSTerminal::IsHacked | BGSTerminal.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRef
-bool __cdecl FUN_004a83f0(Owner272* owner) {
+bool __cdecl BGSTerminal_IsHacked(Owner272* owner) {
     bool result = false;
-    if (owner && (owner->extra.FUN_0040bc00() & 0x80) != 0) result = true;
+    if (owner && (owner->extra.ExtraDataList_GetTerminalState() & 0x80) != 0) result = true;
     return result;
 }
 
 // @f3 0x004b23a0
 struct Owner273;
-unsigned int __cdecl FUN_00457c30(Owner273* owner);
+unsigned int __cdecl TESModel_GetModel(Owner273* owner);
 struct Owner273 {
     virtual void Slot000() = 0;
     virtual void Slot004() = 0;
@@ -9605,11 +9621,11 @@ struct Owner273 {
     virtual void Slot174() = 0;
     virtual void Slot178() = 0;
     virtual void SetValue(unsigned int value) = 0;
-    void FUN_004b23a0();
+    void TESBoundObject_ReplaceModel();
 };
 // pdb: TESBoundObject::ReplaceModel | TESObject.obj | fnv360_0822_retail, vtable, medium
-void Owner273::FUN_004b23a0() {
-    SetValue(FUN_00457c30(this));
+void Owner273::TESBoundObject_ReplaceModel() {
+    SetValue(TESModel_GetModel(this));
 }
 
 // @f3 0x004a5e00
@@ -9670,10 +9686,10 @@ struct Owner283 {
     unsigned int unk48;
     Water283* water;
     unsigned char GetFlag() const { return static_cast<unsigned char>(flags >> 3) & 1; }
-    Water283* FUN_004a5e00();
+    Water283* BGSPlaceableWater_GetWaterType();
 };
 // pdb: BGSPlaceableWater::GetWaterType | BGSPlaceableWater.obj | fnv360_0822_retail, vtable, medium
-Water283* Owner283::FUN_004a5e00() {
+Water283* Owner283::BGSPlaceableWater_GetWaterType() {
     Water283* result = water;
     if (result && GetFlag()) {
         Water283* parent = result->parent;
@@ -9683,7 +9699,7 @@ Water283* Owner283::FUN_004a5e00() {
 }
 
 // @f3 0x004b0bf0
-struct Component284 { void FUN_0045bed0(unsigned int context); };
+struct Component284 { void TESValueForm_SaveGame_2(unsigned int context); };
 struct Owner284 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9721,18 +9737,18 @@ struct Owner284 {
     unsigned int unk84;
     unsigned int unk88;
     Component284 component;
-    void FUN_00454370(unsigned int context);
-    void FUN_004b0bf0(unsigned int context);
+    void TESForm_SaveGame(unsigned int context);
+    void TESObjectLIGH_SaveGame_2(unsigned int context);
 };
 // pdb: TESObjectLIGH::SaveGame | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner284::FUN_004b0bf0(unsigned int context) {
-    FUN_00454370(context);
-    component.FUN_0045bed0(context);
+void Owner284::TESObjectLIGH_SaveGame_2(unsigned int context) {
+    TESForm_SaveGame(context);
+    component.TESValueForm_SaveGame_2(context);
 }
 
 // @f3 0x004bc830
-struct Component285 { void FUN_0045bed0(unsigned int context); };
+struct Component285 { void TESValueForm_SaveGame_2(unsigned int context); };
 struct Owner285 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9768,18 +9784,18 @@ struct Owner285 {
     unsigned int unk7C;
     unsigned int unk80;
     Component285 component;
-    void FUN_00454370(unsigned int context);
-    void FUN_004bc830(unsigned int context);
+    void TESForm_SaveGame(unsigned int context);
+    void TESObjectWEAP_SaveGame_2(unsigned int context);
 };
 // pdb: TESObjectWEAP::SaveGame | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner285::FUN_004bc830(unsigned int context) {
-    FUN_00454370(context);
-    component.FUN_0045bed0(context);
+void Owner285::TESObjectWEAP_SaveGame_2(unsigned int context) {
+    TESForm_SaveGame(context);
+    component.TESValueForm_SaveGame_2(context);
 }
 
 // @f3 0x004bc850
-struct Component286 { void FUN_0045bef0(unsigned int context); };
+struct Component286 { void TESValueForm_LoadGame_2(unsigned int context); };
 struct Owner286 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9815,14 +9831,14 @@ struct Owner286 {
     unsigned int unk7C;
     unsigned int unk80;
     Component286 component;
-    void FUN_00454390(unsigned int context);
-    void FUN_004bc850(unsigned int context);
+    void TESForm_LoadGame(unsigned int context);
+    void TESObjectWEAP_LoadGame_2(unsigned int context);
 };
 // pdb: TESObjectWEAP::LoadGame | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner286::FUN_004bc850(unsigned int context) {
-    FUN_00454390(context);
-    component.FUN_0045bef0(context);
+void Owner286::TESObjectWEAP_LoadGame_2(unsigned int context) {
+    TESForm_LoadGame(context);
+    component.TESValueForm_LoadGame_2(context);
 }
 
 // @f3 0x004a0670
@@ -9857,10 +9873,10 @@ struct Object294 {
     void* vtable;
     unsigned int referenceCount;
     void FUN_00825830();
-    void* FUN_004ba500(unsigned int flags);
+    void* BSTextureSet_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: BSTextureSet::`scalar deleting destructor' | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
-void* Object294::FUN_004ba500(unsigned int flags) {
+void* Object294::BSTextureSet_ScalarDeletingDestructor(unsigned int flags) {
     FUN_00825830();
     if (flags & 1) FUN_0089ec10(this, sizeof(*this));
     return this;
@@ -9868,7 +9884,7 @@ void* Object294::FUN_004ba500(unsigned int flags) {
 
 // @f3 0x004a7480
 struct Owner302;
-struct Model302 { void FUN_00458ea0(Owner302* owner); };
+struct Model302 { void TESModelTextureSwap_InitItem(Owner302* owner); };
 struct Owner302 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9885,12 +9901,12 @@ struct Owner302 {
     Model302 model;
     unsigned char IsInitialized() const { return static_cast<unsigned char>(flags >> 3) & 1; }
     void TESForm_SetInitialized(unsigned int enabled);
-    void FUN_004a7480();
+    void BGSStaticCollection_InitItem();
 };
 // pdb: BGSStaticCollection::InitItem | BGSStaticCollection.obj | fnv360_0822_retail, caller_sim, medium
-void Owner302::FUN_004a7480() {
+void Owner302::BGSStaticCollection_InitItem() {
     if (!IsInitialized()) {
-        model.FUN_00458ea0(this);
+        model.TESModelTextureSwap_InitItem(this);
         TESForm_SetInitialized(1);
     }
 }
@@ -9907,13 +9923,13 @@ struct Owner304 {
     unsigned int unk1C;
     unsigned int unk20;
     unsigned int count;
-    unsigned char FUN_004a29e0(unsigned int mode);
+    unsigned char TESRegionPointList_SelfIntersects(unsigned int mode);
     bool FUN_004a31c0(bool check);
 };
 // pdb: TESRegionPointList::Validate | TESRegionPointList.obj | fnv360_0822_retail, call_seq, low
 // pdb params: abMinPointsTest
 bool Owner304::FUN_004a31c0(bool check) {
-    if ((check && count < 3) || FUN_004a29e0(1)) return false;
+    if ((check && count < 3) || TESRegionPointList_SelfIntersects(1)) return false;
     return true;
 }
 
@@ -9941,7 +9957,8 @@ bool Owner305::FUN_004bfaf0(Object305* object) {
 }
 
 // @f3 0x004aa3c0
-struct Component316 { void FUN_0045bea0(unsigned int first, unsigned int second); };
+// name: medium confidence, the symbol link and a separate reading agree
+struct Component316 { void TESValueForm_LoadGame(unsigned int first, unsigned int second); };
 struct Owner316 {
     unsigned int unk00;
     unsigned int unk04;
@@ -9974,18 +9991,18 @@ struct Owner316 {
     unsigned int unk70;
     unsigned int unk74;
     Component316 component;
-    void FUN_00455410(unsigned int first, unsigned int second);
-    void FUN_004aa3c0(unsigned int first, unsigned int second);
+    void TESForm_LoadGame_2(unsigned int first, unsigned int second);
+    void TESCaravanMoney_LoadGame(unsigned int first, unsigned int second);
 };
 // pdb: TESCaravanMoney::LoadGame | TESCaravan.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: AutoRegisterCreator<class PathingLockData,class BSTSmartPointerPathingFactoryManager<class BSPathingLockData,64> >::AutoRegisterCreator<class PathingLockData,class BSTSmartPointerPathingFactoryManager<class BSPathingLockData,64> >)
 // pdb params: aiFlags, aiCurrentFlags
-void Owner316::FUN_004aa3c0(unsigned int first, unsigned int second) {
-    FUN_00455410(first, second);
-    component.FUN_0045bea0(first, second);
+void Owner316::TESCaravanMoney_LoadGame(unsigned int first, unsigned int second) {
+    TESForm_LoadGame_2(first, second);
+    component.TESValueForm_LoadGame(first, second);
 }
 
 // @f3 0x004b4f90
-struct Component317 { unsigned short FUN_0045be60(unsigned int context); };
+struct Component317 { unsigned short TESValueForm_GetSaveSize(unsigned int context); };
 struct Owner317 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10010,20 +10027,20 @@ struct Owner317 {
     unsigned int unk50;
     unsigned int unk54;
     Component317 component;
-    unsigned short FUN_00454310(unsigned int context);
-    unsigned short FUN_004b4f90(unsigned int context);
+    unsigned short TESForm_GetSaveSize(unsigned int context);
+    unsigned short TESObjectCLOT_GetSaveSize(unsigned int context);
 };
 // pdb: TESObjectCLOT::GetSaveSize | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-unsigned short Owner317::FUN_004b4f90(unsigned int context) {
-    unsigned short first = FUN_00454310(context);
-    unsigned short second = component.FUN_0045be60(context);
+unsigned short Owner317::TESObjectCLOT_GetSaveSize(unsigned int context) {
+    unsigned short first = TESForm_GetSaveSize(context);
+    unsigned short second = component.TESValueForm_GetSaveSize(context);
     first += second;
     return first;
 }
 
 // @f3 0x004b4fc0
-struct Component318 { void FUN_0045bea0(unsigned int first, unsigned int second); };
+struct Component318 { void TESValueForm_LoadGame(unsigned int first, unsigned int second); };
 struct Owner318 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10048,18 +10065,18 @@ struct Owner318 {
     unsigned int unk50;
     unsigned int unk54;
     Component318 component;
-    void FUN_00455410(unsigned int first, unsigned int second);
-    void FUN_004b4fc0(unsigned int first, unsigned int second);
+    void TESForm_LoadGame_2(unsigned int first, unsigned int second);
+    void TESObjectCLOT_LoadGame(unsigned int first, unsigned int second);
 };
 // pdb: TESObjectCLOT::LoadGame | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void Owner318::FUN_004b4fc0(unsigned int first, unsigned int second) {
-    FUN_00455410(first, second);
-    component.FUN_0045bea0(first, second);
+void Owner318::TESObjectCLOT_LoadGame(unsigned int first, unsigned int second) {
+    TESForm_LoadGame_2(first, second);
+    component.TESValueForm_LoadGame(first, second);
 }
 
 // @f3 0x004b9d90
-struct Component319 { unsigned short FUN_0045be60(unsigned int context); };
+struct Component319 { unsigned short TESValueForm_GetSaveSize(unsigned int context); };
 struct Owner319 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10091,20 +10108,20 @@ struct Owner319 {
     unsigned int unk6C;
     unsigned int unk70;
     Component319 component;
-    unsigned short FUN_00454310(unsigned int context);
-    unsigned short FUN_004b9d90(unsigned int context);
+    unsigned short TESForm_GetSaveSize(unsigned int context);
+    unsigned short TESObjectMISC_GetSaveSize(unsigned int context);
 };
 // pdb: TESObjectMISC::GetSaveSize | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-unsigned short Owner319::FUN_004b9d90(unsigned int context) {
-    unsigned short first = FUN_00454310(context);
-    unsigned short second = component.FUN_0045be60(context);
+unsigned short Owner319::TESObjectMISC_GetSaveSize(unsigned int context) {
+    unsigned short first = TESForm_GetSaveSize(context);
+    unsigned short second = component.TESValueForm_GetSaveSize(context);
     first += second;
     return first;
 }
 
 // @f3 0x004b9de0
-struct Component320 { void FUN_0045bea0(unsigned int first, unsigned int second); };
+struct Component320 { void TESValueForm_LoadGame(unsigned int first, unsigned int second); };
 struct Owner320 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10136,18 +10153,18 @@ struct Owner320 {
     unsigned int unk6C;
     unsigned int unk70;
     Component320 component;
-    void FUN_00455410(unsigned int first, unsigned int second);
-    void FUN_004b9de0(unsigned int first, unsigned int second);
+    void TESForm_LoadGame_2(unsigned int first, unsigned int second);
+    void TESObjectMISC_LoadGame(unsigned int first, unsigned int second);
 };
 // pdb: TESObjectMISC::LoadGame | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void Owner320::FUN_004b9de0(unsigned int first, unsigned int second) {
-    FUN_00455410(first, second);
-    component.FUN_0045bea0(first, second);
+void Owner320::TESObjectMISC_LoadGame(unsigned int first, unsigned int second) {
+    TESForm_LoadGame_2(first, second);
+    component.TESValueForm_LoadGame(first, second);
 }
 
 // @f3 0x004a6000
-// Proposed name (inferred, medium confidence): BGSPlaceableWater::InitializeData
+// name: inferred, medium confidence: BGSPlaceableWater::InitializeData
 struct Owner323 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10169,9 +10186,9 @@ struct Owner323 {
     unsigned int unk44;
     volatile unsigned int flags48;
     unsigned int flags4C;
-    void FUN_004a6000();
+    void BGSPlaceableWater_InitializeData();
 };
-void Owner323::FUN_004a6000() {
+void Owner323::BGSPlaceableWater_InitializeData() {
     flags48 = 0;
     flags4C = 0;
     flags48 |= 0xA4D;
@@ -10181,7 +10198,7 @@ void Owner323::FUN_004a6000() {
 }
 
 // @f3 0x004a7450
-struct Model328 { void FUN_00458e40(unsigned int model, unsigned int data, unsigned int textures); };
+struct Model328 { void TESModelTextureSwap_Save(unsigned int model, unsigned int data, unsigned int textures); };
 struct Owner328 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10196,15 +10213,15 @@ struct Owner328 {
     unsigned int unk28;
     unsigned int unk2C;
     Model328 model;
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004a7450();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void BGSStaticCollection_Save();
 };
 // pdb: BGSStaticCollection::Save | BGSStaticCollection.obj | fnv360_0822_retail, caller_sim, medium
-void Owner328::FUN_004a7450() {
-    FUN_004547d0();
-    model.FUN_00458e40(0x4C444F4D, 0x54444F4D, 0x53444F4D);
-    FUN_00454860();
+void Owner328::BGSStaticCollection_Save() {
+    TESForm_StartForm();
+    model.TESModelTextureSwap_Save(0x4C444F4D, 0x54444F4D, 0x53444F4D);
+    TESForm_CloseForm();
 }
 
 // @f3 0x004a7d30
@@ -10259,17 +10276,17 @@ struct Owner329 {
     unsigned int unk80;
     unsigned int value84;
     void FUN_0078c030(Context329* context);
-    void FUN_004a7d30(Context329* context);
+    void BGSTalkingActivator_Revert(Context329* context);
 };
 // pdb: BGSTalkingActivator::Revert | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner329::FUN_004a7d30(Context329* context) {
+void Owner329::BGSTalkingActivator_Revert(Context329* context) {
     FUN_0078c030(context);
     if (context->GetFlag()) value84 = 0;
 }
 
 // @f3 0x004a83c0
-struct Extra330 { void* FUN_0040ad00(unsigned int type, unsigned int create); };
+struct Extra330 { void* ExtraDataList_GetScriptLocals(unsigned int type, unsigned int create); };
 struct Object330 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10315,11 +10332,11 @@ struct Owner330 {
 // pdb params: apActivator
 void Owner330::FUN_004a83c0(Object330* object) {
     flag38 = 0;
-    component.Script_Run(object, object->extras.FUN_0040ad00(0, 1));
+    component.Script_Run(object, object->extras.ExtraDataList_GetScriptLocals(0, 1));
 }
 
 // @f3 0x004bc7b0
-struct Component331 { unsigned short FUN_0045be60(unsigned int context); };
+struct Component331 { unsigned short TESValueForm_GetSaveSize(unsigned int context); };
 struct Owner331 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10355,20 +10372,20 @@ struct Owner331 {
     unsigned int unk7C;
     unsigned int unk80;
     Component331 component;
-    unsigned short FUN_00454310(unsigned int context);
-    unsigned short FUN_004bc7b0(unsigned int context);
+    unsigned short TESForm_GetSaveSize(unsigned int context);
+    unsigned short TESObjectWEAP_GetSaveSize(unsigned int context);
 };
 // pdb: TESObjectWEAP::GetSaveSize | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-unsigned short Owner331::FUN_004bc7b0(unsigned int context) {
-    unsigned short first = FUN_00454310(context);
-    unsigned short second = component.FUN_0045be60(context);
+unsigned short Owner331::TESObjectWEAP_GetSaveSize(unsigned int context) {
+    unsigned short first = TESForm_GetSaveSize(context);
+    unsigned short second = component.TESValueForm_GetSaveSize(context);
     first += second;
     return first;
 }
 
 // @f3 0x004bc800
-struct Component332 { void FUN_0045bea0(unsigned int first, unsigned int second); };
+struct Component332 { void TESValueForm_LoadGame(unsigned int first, unsigned int second); };
 struct Owner332 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10404,14 +10421,14 @@ struct Owner332 {
     unsigned int unk7C;
     unsigned int unk80;
     Component332 component;
-    void FUN_00455410(unsigned int first, unsigned int second);
-    void FUN_004bc800(unsigned int first, unsigned int second);
+    void TESForm_LoadGame_2(unsigned int first, unsigned int second);
+    void TESObjectWEAP_LoadGame(unsigned int first, unsigned int second);
 };
 // pdb: TESObjectWEAP::LoadGame | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void Owner332::FUN_004bc800(unsigned int first, unsigned int second) {
-    FUN_00455410(first, second);
-    component.FUN_0045bea0(first, second);
+void Owner332::TESObjectWEAP_LoadGame(unsigned int first, unsigned int second) {
+    TESForm_LoadGame_2(first, second);
+    component.TESValueForm_LoadGame(first, second);
 }
 
 // @f3 0x004a52b0
@@ -10479,7 +10496,7 @@ const char* Owner334::FUN_004a52b0() {
 
 // @f3 0x004ae240
 struct Owner335;
-struct Component335 { void FUN_0044ab80(Owner335* owner); };
+struct Component335 { void BGSDestructibleObjectForm_InitItem(Owner335* owner); };
 struct Owner335 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10509,15 +10526,15 @@ struct Owner335 {
     unsigned int unk64;
     Component335 component;
     unsigned char IsInitialized() const { return static_cast<unsigned char>(flags >> 3) & 1; }
-    void FUN_004adcc0();
+    void TESFurniture_VerifyMarkers();
     void TESForm_SetInitialized(unsigned int enabled);
-    void FUN_004ae240();
+    void TESFurniture_InitItem();
 };
 // pdb: TESFurniture::InitItem | TESFurniture.obj | fnv360_0822_retail, vtable, medium
-void Owner335::FUN_004ae240() {
+void Owner335::TESFurniture_InitItem() {
     if (!IsInitialized()) {
-        component.FUN_0044ab80(this);
-        FUN_004adcc0();
+        component.BGSDestructibleObjectForm_InitItem(this);
+        TESFurniture_VerifyMarkers();
         TESForm_SetInitialized(1);
     }
 }
@@ -10623,12 +10640,12 @@ Item* Cls_004a1ba0::FUN_004a1ba0(int target_id) {
 struct Cls_004ae540 {
     char pad[0x58];
     float m_58;
-    bool FUN_004ae540(float val);
+    bool TESGrass_SetHeightRange(float val);
 };
 
 // pdb: TESGrass::SetHeightRange | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afRange
-bool Cls_004ae540::FUN_004ae540(float val) {
+bool Cls_004ae540::TESGrass_SetHeightRange(float val) {
     if (val >= 0.0f && val <= 1.0f) {
         m_58 = val;
         return true;
@@ -10637,7 +10654,8 @@ bool Cls_004ae540::FUN_004ae540(float val) {
 }
 
 // @f3 0x004a8530
-struct Extra338 { signed char FUN_0040bc20(); };
+// name: medium confidence, the symbol link and a separate reading agree
+struct Extra338 { signed char ExtraDataList_GetTerminalLockState(); };
 struct Object338 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10697,13 +10715,13 @@ struct Owner338 {
     unsigned int unk90;
     unsigned int unk94;
     signed char fallback;
-    int FUN_004a8530(Object338* object);
+    int BGSTerminal_GetRawDifficulty(Object338* object);
 };
 // pdb: BGSTerminal::GetRawDifficulty | BGSTerminal.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRef
-int Owner338::FUN_004a8530(Object338* object) {
+int Owner338::BGSTerminal_GetRawDifficulty(Object338* object) {
     signed char value = -1;
-    if (object) value = object->extras.FUN_0040bc20();
+    if (object) value = object->extras.ExtraDataList_GetTerminalLockState();
     if (value < 0) return fallback;
     return value;
 }
@@ -10714,16 +10732,17 @@ struct Form341 {
     unsigned char type;
     unsigned int flags;
     unsigned char GetFlag() const { return static_cast<unsigned char>(flags >> 17) & 1; }
-    unsigned char FUN_004b3a80();
+    unsigned char TESObjectACTI_GetNonPipboyRadio();
 };
 // pdb: BGSTalkingActivator::IsNonPipboyRadioStation | BGSTalkingActivator.obj | fnv360_0822_retail, objrun_sim, low
 bool __cdecl FUN_004a7a50(Form341* form) {
     bool result = false;
-    if (form && form->type == 0x16 && form->GetFlag() && form->FUN_004b3a80()) result = true;
+    if (form && form->type == 0x16 && form->GetFlag() && form->TESObjectACTI_GetNonPipboyRadio()) result = true;
     return result;
 }
 
 // @f3 0x004af180
+// name: medium confidence, the symbol link and a separate reading agree
 struct Owner342;
 struct ComponentA342 {
     unsigned int unk00;
@@ -10733,9 +10752,9 @@ struct ComponentA342 {
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
-    void FUN_00457480(Owner342* owner);
+    void TESLeveledList_InitItem(Owner342* owner);
 };
-struct ComponentB342 { void FUN_00458ea0(Owner342* owner); };
+struct ComponentB342 { void TESModelTextureSwap_InitItem(Owner342* owner); };
 struct Owner342 {
     unsigned int unk00;
     unsigned int unk04;
@@ -10753,13 +10772,13 @@ struct Owner342 {
     ComponentB342 second;
     unsigned char IsInitialized() const { return static_cast<unsigned char>(flags >> 3) & 1; }
     void TESForm_SetInitialized(unsigned int enabled);
-    void FUN_004af180();
+    void TESLevCreature_InitItem();
 };
 // pdb: TESLevCreature::InitItem | TESLevCreature.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: TESLevSpell::InitItem)
-void Owner342::FUN_004af180() {
+void Owner342::TESLevCreature_InitItem() {
     if (!IsInitialized()) {
-        first.FUN_00457480(this);
-        second.FUN_00458ea0(this);
+        first.TESLeveledList_InitItem(this);
+        second.TESModelTextureSwap_InitItem(this);
         TESForm_SetInitialized(1);
     }
 }
@@ -10768,12 +10787,12 @@ void Owner342::FUN_004af180() {
 struct Cls_004ae570 {
     char pad[0x5c];
     float m_5c;
-    bool FUN_004ae570(float val);
+    bool TESGrass_SetColorRange(float val);
 };
 
 // pdb: TESGrass::SetColorRange | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afRange
-bool Cls_004ae570::FUN_004ae570(float val) {
+bool Cls_004ae570::TESGrass_SetColorRange(float val) {
     if (val >= 0.0f && val <= 1.0f) {
         m_5c = val;
         return true;
@@ -10943,10 +10962,10 @@ struct Owner347 : Primary347 {
         if (alternate.GetName()[0]) return &alternate;
         return 0;
     }
-    FullName347* FUN_004bc780();
+    FullName347* TESObjectWEAP_GetWorldTESModel();
 };
 // pdb: TESObjectWEAP::GetWorldTESModel | TESObjectWEAP.obj | fnv360_0822_retail, call_seq, medium
-FullName347* Owner347::FUN_004bc780() {
+FullName347* Owner347::TESObjectWEAP_GetWorldTESModel() {
     FullName347* name = GetAlternate();
     if (!name) return &fallback;
     return name;
@@ -10988,12 +11007,12 @@ FUN_004a46d0::FUN_004a46d0() { formType = 0x52; }
 struct Cls_004ae5a0 {
     char pad[0x60];
     float m_60;
-    bool FUN_004ae5a0(float val);
+    bool TESGrass_SetWavePeriod(float val);
 };
 
 // pdb: TESGrass::SetWavePeriod | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afPeriod
-bool Cls_004ae5a0::FUN_004ae5a0(float val) {
+bool Cls_004ae5a0::TESGrass_SetWavePeriod(float val) {
     if (val > 0.0f && val <= 100.0) {
         m_60 = val;
         return true;
@@ -11005,12 +11024,12 @@ bool Cls_004ae5a0::FUN_004ae5a0(float val) {
 struct Cls_004ae510 {
     char pad[0x54];
     float m_54;
-    bool FUN_004ae510(float val);
+    bool TESGrass_SetPositionRange(float val);
 };
 
 // pdb: TESGrass::SetPositionRange | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afRange
-bool Cls_004ae510::FUN_004ae510(float val) {
+bool Cls_004ae510::TESGrass_SetPositionRange(float val) {
     if (val >= 0.0f && val <= 512.0f) {
         m_54 = val;
         return true;
@@ -11069,13 +11088,13 @@ struct Owner356 {
     unsigned int unk7C;
     unsigned int unk80;
     unsigned int value84;
-    void FUN_004b3db0(Context356* context);
-    void FUN_004a7c70(Context356* context);
+    void TESObjectACTI_SaveGame(Context356* context);
+    void BGSTalkingActivator_SaveGame(Context356* context);
 };
 // pdb: BGSTalkingActivator::SaveGame | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner356::FUN_004a7c70(Context356* context) {
-    FUN_004b3db0(context);
+void Owner356::BGSTalkingActivator_SaveGame(Context356* context) {
+    TESObjectACTI_SaveGame(context);
     if (context->GetFlag()) context->FUN_006e17e0(value84, 0);
 }
 
@@ -11085,12 +11104,12 @@ struct Obj_004ba6b0 {
     void** items;
     char pad2[2];
     unsigned short count;
-    char FUN_004ba6b0(void* item);
+    char TESObjectTREE_GetIndexForSeed(void* item);
 };
 
 // pdb: TESObjectTREE::GetIndexForSeed | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSeed
-char Obj_004ba6b0::FUN_004ba6b0(void* item) {
+char Obj_004ba6b0::TESObjectTREE_GetIndexForSeed(void* item) {
     char res = -1;
     unsigned int i = 0;
     unsigned int n = count;
@@ -11163,14 +11182,14 @@ struct Primary361 {
     virtual ~Primary361();
     unsigned int unk04;
     unsigned int unk08;
-    void FUN_00459780(Form361* form);
+    void TESProduceForm_InitItem(Form361* form);
 };
 struct Form361 {
     virtual ~Form361();
     unsigned int unk04;
     unsigned int flags;
     unsigned char IsInitialized() const { return static_cast<unsigned char>(flags >> 3) & 1; }
-    void FUN_004b3430();
+    void TESObjectACTI_InitItem();
     void TESForm_SetInitialized(unsigned int enabled);
     void TESFlora_InitItem();
 };
@@ -11178,30 +11197,30 @@ struct Combined361 : Primary361, Form361 {};
 // pdb: TESFlora::InitItem | TESFlora.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(objrun_open), high
 void Form361::TESFlora_InitItem() {
     if (!IsInitialized()) {
-        FUN_004b3430();
+        TESObjectACTI_InitItem();
         unsigned int ownerAddress = reinterpret_cast<unsigned int>(this) - sizeof(Primary361);
         Form361* form = ownerAddress ? this : 0;
-        static_cast<Combined361*>(this)->FUN_00459780(form);
+        static_cast<Combined361*>(this)->TESProduceForm_InitItem(form);
         TESForm_SetInitialized(1);
     }
 }
 
 // @f3 0x004aee10
 struct FUN_004aee10_Obj {
-    void FUN_004547d0();
-    void FUN_00456f20();
-    void FUN_00458e40(int, int, int);
-    void FUN_00454860();
-    void FUN_004aee10();
+    void TESForm_StartForm();
+    void TESLeveledList_Save();
+    void TESModelTextureSwap_Save(int, int, int);
+    void TESForm_CloseForm();
+    void TESLevCreature_Save();
 };
 
 // pdb: TESLevCreature::Save | TESLevCreature.obj | fnv360_0822_retail, vtable, medium
-void FUN_004aee10_Obj::FUN_004aee10() {
+void FUN_004aee10_Obj::TESLevCreature_Save() {
     char* base = reinterpret_cast<char*>(this);
-    this->FUN_004547d0();
-    reinterpret_cast<FUN_004aee10_Obj*>(base + 0x30)->FUN_00456f20();
-    reinterpret_cast<FUN_004aee10_Obj*>(base + 0x4c)->FUN_00458e40(0x4C444F4D, 0x54444F4D, 0x53444F4D);
-    this->FUN_00454860();
+    this->TESForm_StartForm();
+    reinterpret_cast<FUN_004aee10_Obj*>(base + 0x30)->TESLeveledList_Save();
+    reinterpret_cast<FUN_004aee10_Obj*>(base + 0x4c)->TESModelTextureSwap_Save(0x4C444F4D, 0x54444F4D, 0x53444F4D);
+    this->TESForm_CloseForm();
 }
 
 // @f3 0x004af110
@@ -11209,15 +11228,15 @@ extern void* DAT_00f46078;
 extern void* DAT_00f4e53c;
 
 struct FUN_004af110_Obj {
-    void FUN_00454480(int v);
-    void FUN_004af110(int v);
+    void TESForm_CopyAllComponents(int v);
+    void TESLevCharacter_Copy(int v);
 };
 
 // pdb: TESLevCharacter::Copy | TESLevCharacter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void FUN_004af110_Obj::FUN_004af110(int v) {
-    if (FUN_00c0050a(v, 0, (const char*)&DAT_00f46078, (int)&DAT_00f4e53c, 0)) {
-        FUN_00454480(v);
+void FUN_004af110_Obj::TESLevCharacter_Copy(int v) {
+    if (__RTDynamicCast_2(v, 0, (const char*)&DAT_00f46078, (int)&DAT_00f4e53c, 0)) {
+        TESForm_CopyAllComponents(v);
     }
 }
 
@@ -11228,16 +11247,16 @@ __pragma(intrinsic(memcmp))
 struct Owner4b5 {
     unsigned char pad[0xc0];
     PackedC0 packedC0;
-    bool FUN_00454550(Owner4b5* r);
-    bool FUN_004b5f00(void* arg);
+    bool TESForm_CompareAllComponents(Owner4b5* r);
+    bool TESObjectBOOK_Compare(void* arg);
 };
 
 // pdb: TESObjectBOOK::Compare | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Owner4b5::FUN_004b5f00(void* arg) {
-    Owner4b5* r = (Owner4b5*)FUN_00c0050a((int)arg, 0, (const char*)0xf46078, 0xf4e950, 0);
+bool Owner4b5::TESObjectBOOK_Compare(void* arg) {
+    Owner4b5* r = (Owner4b5*)__RTDynamicCast_2((int)arg, 0, (const char*)0xf46078, 0xf4e950, 0);
     if (!r) return true;
-    if (FUN_00454550(r)) return true;
+    if (TESForm_CompareAllComponents(r)) return true;
     return memcmp(&packedC0, &r->packedC0, 2) != 0 ? true : false;
 }
 
@@ -11245,17 +11264,17 @@ bool Owner4b5::FUN_004b5f00(void* arg) {
 namespace f3m_004af9d0 {
 extern char DAT_00f46078;
 extern char DAT_00f4a644;
-void* __cdecl FUN_00c0050a(int object, int zero, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(int object, int zero, char* from, char* to, int isReference);
 struct FUN_004af9d0_Obj {
-    void FUN_00454480(int other);
-    void FUN_004af9d0(int other);
+    void TESForm_CopyAllComponents(int other);
+    void TESLevItem_Copy(int other);
 };
 // pdb: TESLevItem::Copy | TESLevItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void FUN_004af9d0_Obj::FUN_004af9d0(int other)
+void FUN_004af9d0_Obj::TESLevItem_Copy(int other)
 {
-    if (FUN_00c0050a(other, 0, &DAT_00f46078, &DAT_00f4a644, 0))
-        FUN_00454480(other);
+    if (__RTDynamicCast_2(other, 0, &DAT_00f46078, &DAT_00f4a644, 0))
+        TESForm_CopyAllComponents(other);
 }
 }
 
@@ -11268,11 +11287,11 @@ TESForm* __cdecl LookupFormByID_455190(unsigned int formID);
 void __cdecl WarningMessage_887da0(const char* format, ...);
 extern char DAT_00f46078;
 extern char DAT_00f46060;
-void* __cdecl FUN_00c0050a(TESForm* object, int zero, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(TESForm* object, int zero, char* from, char* to, int isReference);
 class FUN_004b0360_Obj;
-struct Part3c { void FUN_00458ea0(FUN_004b0360_Obj* owner); };
-struct Part78 { void FUN_0045a740(FUN_004b0360_Obj* owner); };
-struct Part94 { void FUN_0044ab80(FUN_004b0360_Obj* owner); };
+struct Part3c { void TESModelTextureSwap_InitItem(FUN_004b0360_Obj* owner); };
+struct Part78 { void TESScriptableForm_InitItem(FUN_004b0360_Obj* owner); };
+struct Part94 { void BGSDestructibleObjectForm_InitItem(FUN_004b0360_Obj* owner); };
 class FUN_004b0360_Obj
 {
 public:
@@ -11371,21 +11390,21 @@ public:
     bool IsDeleted() const { return (flags >> 3) & 1; }
     TESFile* GetFile_455470(int index);
     void Finish_454240(bool value);
-    void FUN_004b0360();
+    void TESObjectLIGH_InitItem();
 };
 // pdb: TESObjectLIGH::InitItem | TESLight.obj | fnv360_0822_retail, vtable, medium
-void FUN_004b0360_Obj::FUN_004b0360()
+void FUN_004b0360_Obj::TESObjectLIGH_InitItem()
 {
     if (IsDeleted())
         return;
-    unk78.FUN_0045a740(this);
-    unk94.FUN_0044ab80(this);
-    unk3c.FUN_00458ea0(this);
+    unk78.TESScriptableForm_InitItem(this);
+    unk94.BGSDestructibleObjectForm_InitItem(this);
+    unk3c.TESModelTextureSwap_InitItem(this);
     if (sound)
     {
         unsigned int soundID = (unsigned int)sound;
         ResolveFormID_454a40(&soundID, GetFile_455470(-1));
-        sound = FUN_00c0050a(LookupFormByID_455190(soundID), 0, &DAT_00f46078, &DAT_00f46060, 0);
+        sound = __RTDynamicCast_2(LookupFormByID_455190(soundID), 0, &DAT_00f46078, &DAT_00f46060, 0);
         if (!sound)
             WarningMessage_887da0("MASTERFILE: Unable to find sound (%08X) on object '%s'.", soundID, GetEditorName_130());
     }
@@ -11394,15 +11413,15 @@ void FUN_004b0360_Obj::FUN_004b0360()
 }
 
 // @f3 0x004a2670
-// Proposed name (inferred, medium confidence): TESRegionPoint::GetDistance
+// name: inferred, medium confidence: TESRegionPoint::GetDistance
 #include <math.h>
 namespace f3m_004a2670 {
 struct FUN_004a2670_Point {
     float x;
     float y;
-    float FUN_004a2670(const FUN_004a2670_Point* other);
+    float TESRegionPoint_GetDistance(const FUN_004a2670_Point* other);
 };
-float FUN_004a2670_Point::FUN_004a2670(const FUN_004a2670_Point* other)
+float FUN_004a2670_Point::TESRegionPoint_GetDistance(const FUN_004a2670_Point* other)
 {
     if (!other)
         return -1.0f;
@@ -11416,7 +11435,7 @@ float FUN_004a2670_Point::FUN_004a2670(const FUN_004a2670_Point* other)
 namespace f3m_004a4830 {
 extern "C" unsigned int __cdecl strlen(const char* text);
 struct Heap4a4830 {
-    void* FUN_0086b930(unsigned int bytes);
+    void* MemoryManager_Allocate(unsigned int bytes);
 };
 extern Heap4a4830 DAT_01090a78;
 struct Entry4a4830 {
@@ -11426,29 +11445,30 @@ struct Entry4a4830 {
     bool unk08;
     int unk0C;
     Entry4a4830() : type(10), flag(0), text(0), unk08(false), unk0C(0) {}
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    void FUN_004a41e0(const char* value);
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    void BGSDebrisData_SetFileName(const char* value);
 };
 struct FUN_004a4830_Obj {
-    void FUN_004a4770(Entry4a4830* entry);
-    Entry4a4830* FUN_004a4830(unsigned char type, const char* text, unsigned char flag);
+    void BGSDebris_AddDebrisData(Entry4a4830* entry);
+    Entry4a4830* BGSDebris_AddDebrisData_2(unsigned char type, const char* text, unsigned char flag);
 };
 // pdb: BGSDebris::AddDebrisData | BGSDebris.obj | fnv360_0822_retail, call_gap, high
 // pdb params: acPercentage, apFileName, acFlags
-Entry4a4830* FUN_004a4830_Obj::FUN_004a4830(unsigned char type, const char* text, unsigned char flag)
+Entry4a4830* FUN_004a4830_Obj::BGSDebris_AddDebrisData_2(unsigned char type, const char* text, unsigned char flag)
 {
     if (!text || !type || !strlen(text))
         return 0;
     Entry4a4830* entry = new Entry4a4830;
     entry->type = type;
-    entry->FUN_004a41e0(text);
+    entry->BGSDebrisData_SetFileName(text);
     entry->flag = flag;
-    FUN_004a4770(entry);
+    BGSDebris_AddDebrisData(entry);
     return entry;
 }
 }
 
 // @f3 0x004ae080
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004ae080 {
 struct Point4ae080 {
     float x, y, z;
@@ -11475,7 +11495,7 @@ struct Entry4ae080 {
 extern Entry4ae080 DAT_00f4daa0[];
 // pdb: TESFurniture::GetMarkerTargetOffset | TESFurniture.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiIndex, afScale
-Point4ae080 __stdcall FUN_004ae080(unsigned int index, float scale)
+Point4ae080 __stdcall TESFurniture_GetMarkerTargetOffset(unsigned int index, float scale)
 {
     Point4ae080 result = DAT_0108ec68;
     if (index - 1 <= 0x27) {
@@ -11625,11 +11645,11 @@ struct FUN_004ab7c0_Obj {
     int unk160;
     FUN_004ab7c0_Base unk164;
 
-    void __thiscall FUN_00454480(void* value);
-    void __thiscall FUN_004ab7c0(int value);
+    void __thiscall TESForm_CopyAllComponents(void* value);
+    void __thiscall TESEffectShader_Copy(int value);
 };
 
-void * __cdecl FUN_00c0050a(int value, int a2, int a3, int a4, int a5);
+void * __cdecl __RTDynamicCast_2(int value, int a2, int a3, int a4, int a5);
 void __cdecl FUN_00bffa60(void* destination, void* source, int size);
 
 void FUN_004ab7c0_Base::v000() {}
@@ -11638,17 +11658,17 @@ void FUN_004ab7c0_Base::v008(void* value) {}
 
 static volatile int FUN_004ab7c0_sink;
 
-void __declspec(noinline) FUN_004ab7c0_Obj::FUN_00454480(void* value) {
+void __declspec(noinline) FUN_004ab7c0_Obj::TESForm_CopyAllComponents(void* value) {
     FUN_004ab7c0_sink = reinterpret_cast<int>(value);
 }
 
 // pdb: TESEffectShader::Copy | TESEffectShader.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void __thiscall FUN_004ab7c0_Obj::FUN_004ab7c0(int value) {
-    void* object = FUN_00c0050a(value, 0, 0xF46078, 0xF46980, 0);
+void __thiscall FUN_004ab7c0_Obj::TESEffectShader_Copy(int value) {
+    void* object = __RTDynamicCast_2(value, 0, 0xF46078, 0xF46980, 0);
 
     if (object != 0) {
-        FUN_00454480(object);
+        TESForm_CopyAllComponents(object);
 
         FUN_00bffa60(
             reinterpret_cast<char*>(this) + 0x18,
@@ -11715,20 +11735,20 @@ FUN_004a5b50::FUN_004a5b50()
 namespace f3m_004af5d0 {
 extern char DAT_00f46078;
 extern char DAT_00f4d5cc;
-void* FUN_00c0050a(void* obj, int offset, void* from, void* to, int isRef);
+void* __RTDynamicCast_2(void* obj, int offset, void* from, void* to, int isRef);
 class Obj
 {
 public:
-    void* FUN_00454480(void* form);
-    void* FUN_004af5d0(void* form);
+    void* TESForm_CopyAllComponents(void* form);
+    void* TESLevCreature_Copy(void* form);
 };
 // pdb: TESLevCreature::Copy | TESLevCreature.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void* Obj::FUN_004af5d0(void* form)
+void* Obj::TESLevCreature_Copy(void* form)
 {
-    void* result = FUN_00c0050a(form, 0, &DAT_00f46078, &DAT_00f4d5cc, 0);
+    void* result = __RTDynamicCast_2(form, 0, &DAT_00f46078, &DAT_00f4d5cc, 0);
     if (result)
-        result = FUN_00454480(form);
+        result = TESForm_CopyAllComponents(form);
     return result;
 }
 }
@@ -11737,24 +11757,24 @@ void* Obj::FUN_004af5d0(void* form)
 namespace f3m_004afe10 {
 struct DynCast_4afe10
 {
-    unsigned char FUN_00454550(int v);
-    unsigned char FUN_004afe10(int v);
+    unsigned char TESForm_CompareAllComponents(int v);
+    unsigned char TESLevSpell_Compare(int v);
 };
 
 // pdb: TESLevSpell::Compare | TESLevSpell.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-unsigned char DynCast_4afe10::FUN_004afe10(int v)
+unsigned char DynCast_4afe10::TESLevSpell_Compare(int v)
 {
-    int r = FUN_00c0050a(v, 0, "|\xaa\xea", 0xf4af34, 0);
+    int r = __RTDynamicCast_2(v, 0, "|\xaa\xea", 0xf4af34, 0);
     if (!r)
         return 1;
-    return FUN_00454550(r) != 0;
+    return TESForm_CompareAllComponents(r) != 0;
 }
 }   // namespace f3m_004afe10
 
 // @f3 0x004a66c0
 namespace f3m_004a66c0 {
-extern "C" void* __cdecl FUN_00c0050a(void* obj, int offset, void* from, void* to, int isRef);
+extern "C" void* __cdecl __RTDynamicCast_2(void* obj, int offset, void* from, void* to, int isRef);
 extern "C" void* __cdecl FUN_00bffa60(void* dst, const void* src, unsigned int size);
 extern char DAT_00f46078;
 extern char DAT_00f49808;
@@ -11764,8 +11784,8 @@ struct Component {
     virtual void CopyFrom(Component* other);
 };
 struct Form {
-    void FUN_00454480(Form* other);
-    void FUN_004a66c0(Form* other);
+    void TESForm_CopyAllComponents(Form* other);
+    void BGSProjectile_Copy(Form* other);
     char unk00[0x60];
     char unk60[0x44];
     Component unkA4;
@@ -11774,11 +11794,11 @@ struct Form {
 };
 // pdb: BGSProjectile::Copy | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void Form::FUN_004a66c0(Form* other)
+void Form::BGSProjectile_Copy(Form* other)
 {
-    Form* src = (Form*)FUN_00c0050a(other, 0, &DAT_00f46078, &DAT_00f49808, 0);
+    Form* src = (Form*)__RTDynamicCast_2(other, 0, &DAT_00f46078, &DAT_00f49808, 0);
     if (src) {
-        FUN_00454480(src);
+        TESForm_CopyAllComponents(src);
         unkA4.CopyFrom(&src->unkA4);
         unkBC = src->unkBC;
         FUN_00bffa60(unk60, src->unk60, 0x44);
@@ -11823,12 +11843,13 @@ FUN_004a4100::FUN_004a4100() : unka8(0), unkac(0)
 }   // namespace f3m_004a4100
 
 // @f3 0x004a4670
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" unsigned int __cdecl strlen(const char*);
 
 namespace f3m_004a4670 {
 
 struct Mgr {
-    void FUN_0042cb60(const char* name, void* data, int a, int b, int c, int d, int e, int f);
+    void ModelLoader_QueueModel_6(const char* name, void* data, int a, int b, int c, int d, int e, int f);
 };
 
 struct Entry {
@@ -11845,18 +11866,18 @@ struct Link {
 struct Owner {
     int unk00;
     Link list;
-    void FUN_004a4670(int a, int b);
+    void BGSDebris_QueueFiles(int a, int b);
 };
 
 extern Mgr* DAT_0106ca70;
 
 // pdb: BGSDebris::QueueFiles | BGSDebris.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSDebris::QueueModelsImpl)
 // pdb params: aePriority, apParent
-void Owner::FUN_004a4670(int a, int b) {
+void Owner::BGSDebris_QueueFiles(int a, int b) {
     for (Link* l = &list; l; l = l->next) {
         Entry* e = l->item;
         if (e && e->name && strlen(e->name))
-            DAT_0106ca70->FUN_0042cb60(e->name, &e->data, a, b, 1, 1, 0, 0);
+            DAT_0106ca70->ModelLoader_QueueModel_6(e->name, &e->data, a, b, 1, 1, 0, 0);
     }
 }
 
@@ -11905,11 +11926,11 @@ struct FUN_004bd190_Obj {
     String4bd190 text;
     int unkE4[0x12];
     Holder12c* holder12c;
-    void FUN_004bd190(int a, int b);
+    void TESObjectWEAP_QueueFiles(int a, int b);
 };
 // pdb: TESObjectWEAP::QueueFiles | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aePriority, apParent
-void FUN_004bd190_Obj::FUN_004bd190(int a, int b)
+void FUN_004bd190_Obj::TESObjectWEAP_QueueFiles(int a, int b)
 {
     if (name.str.Length())
         DAT_0106ca70->ModelLoader_QueueModel(&name, a, b, 0, 1, 0, 0);
@@ -11929,19 +11950,19 @@ void FUN_004bd190_Obj::FUN_004bd190(int a, int b)
 namespace f3m_004b5a60 {
 struct Ctrl4b5a60_3c {
     int unk00;
-    void FUN_00458ea0(void *p);
+    void TESModelTextureSwap_InitItem(void *p);
 };
 struct Ctrl4b5a60_68 {
     int unk00;
-    void FUN_0045a740(void *p);
+    void TESScriptableForm_InitItem(void *p);
 };
 struct Ctrl4b5a60_74 {
     int unk00;
-    void FUN_00453a90(void *p);
+    void TESEnchantableForm_InitItem(void *p);
 };
 struct Ctrl4b5a60_b4 {
     int unk00;
-    void FUN_0044e680(void *p);
+    void BGSPickupPutdownSounds_InitItem(void *p);
 };
 
 union Pack4b5a60 {
@@ -12006,19 +12027,19 @@ struct Reset4b5a60 {
     Pack4b5a60 packedC0;
     bool GetFlag4b5a60(unsigned int bit) const { return ((unk008 >> bit) & 1) != 0; }
     void TESForm_SetInitialized(int value);
-    void FUN_004b5a60();
+    void TESObjectBOOK_InitItem();
 };
 
 // pdb: TESObjectBOOK::InitItem | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
-void Reset4b5a60::FUN_004b5a60()
+void Reset4b5a60::TESObjectBOOK_InitItem()
 {
     if (GetFlag4b5a60(3))
         return;
-    unk068.FUN_0045a740(this);
-    unk074.FUN_00453a90(this);
-    unk09c.FUN_0044ab80(this);
-    unk03c.FUN_00458ea0(this);
-    unk0b4.FUN_0044e680(this);
+    unk068.TESScriptableForm_InitItem(this);
+    unk074.TESEnchantableForm_InitItem(this);
+    unk09c.BGSDestructibleObjectForm_InitItem(this);
+    unk03c.TESModelTextureSwap_InitItem(this);
+    unk0b4.BGSPickupPutdownSounds_InitItem(this);
     if (packedC0.bytes.hi != 0xff) {
         int conv = ActorValue_ToActorValue(2, packedC0.bytes.hi);
         if (conv < 0x20 || conv > 0x2e)
@@ -12030,7 +12051,7 @@ void Reset4b5a60::FUN_004b5a60()
 
 // @f3 0x004b6ee0
 namespace f3m_004b6ee0 {
-// 0x004b6ee0 - FUN_004b6ee0
+// 0x004b6ee0 - TESObjectCONT_InitItem
 class TESFile;
 
 class Sub30
@@ -12171,7 +12192,7 @@ class ItemForm : public TESForm
     Sub7C m_sub7C;
     TESSound* m_pField8C;
     TESSound* m_pField90;
-    void FUN_004b6ee0();
+    void TESObjectCONT_InitItem();
 };
 
 unsigned int TESForm::GetFormID()
@@ -12185,7 +12206,7 @@ bool TESForm::IsFormInitialized() const
 }
 
 // pdb: TESObjectCONT::InitItem | TESObjectCONT.obj | fnv360_0822_retail, vtable, medium
-void ItemForm::FUN_004b6ee0()
+void ItemForm::TESObjectCONT_InitItem()
 {
     if (IsFormInitialized())
         return;
@@ -12265,17 +12286,17 @@ public:
     int unk90;
     unsigned char unk94;
 
-    void FUN_00454480(TESForm* form);
-    void FUN_004b73f0(TESForm* form);
+    void TESForm_CopyAllComponents(TESForm* form);
+    void TESObjectCONT_Copy(TESForm* form);
 };
 
 // pdb: TESObjectCONT::Copy | TESObjectCONT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void TESObjectCONT::FUN_004b73f0(TESForm* form)
+void TESObjectCONT::TESObjectCONT_Copy(TESForm* form)
 {
     TESObjectCONT* other = dynamic_cast<TESObjectCONT*>(form);
     if (other) {
-        FUN_00454480(form);
+        TESForm_CopyAllComponents(form);
         unk94 = other->unk94;
         unk8c = other->unk8c;
         unk90 = other->unk90;
@@ -12340,11 +12361,11 @@ struct Owner719 {
     int unk1c;
     int unk20;
     Bounds719 bounds;
-    void FUN_004b2180(const Owner719* other);
+    void TESBoundObject_CopyBoundData(const Owner719* other);
 };
 // pdb: TESBoundObject::CopyBoundData | TESObject.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apCopy
-void Owner719::FUN_004b2180(const Owner719* other)
+void Owner719::TESBoundObject_CopyBoundData(const Owner719* other)
 {
     bounds.first = other->bounds.first;
     bounds.second = other->bounds.second;
@@ -12407,8 +12428,8 @@ public:
 
 class BGSConstructibleObject : public TESForm {
 public:
-    void FUN_004b9d20(BGSConstructibleObject* other);
-    void FUN_004a4010(TESForm* other);
+    void TESObjectMISC_Copy(BGSConstructibleObject* other);
+    void BGSConstructibleObject_Copy(TESForm* other);
     int unk18;
     int unk1C;
     int unk20;
@@ -12451,11 +12472,11 @@ public:
 
 // pdb: BGSConstructibleObject::Copy | BGSConstructibleObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void BGSConstructibleObject::FUN_004a4010(TESForm* other)
+void BGSConstructibleObject::BGSConstructibleObject_Copy(TESForm* other)
 {
     BGSConstructibleObject* source = dynamic_cast<BGSConstructibleObject*>(other);
     if (source) {
-        FUN_004b9d20(source);
+        TESObjectMISC_Copy(source);
         unkA8 = source->unkA8;
         unkAC = source->unkAC;
     }
@@ -12472,17 +12493,17 @@ class BGSStaticCollection : public TESForm {
 public:
 };
 struct FUN_004a74e0_Owner {
-    unsigned char FUN_00454550(BGSStaticCollection* coll);
-    bool FUN_004a74e0(TESForm* form);
+    unsigned char TESForm_CompareAllComponents(BGSStaticCollection* coll);
+    bool BGSStaticCollection_Compare(TESForm* form);
 };
 // pdb: BGSStaticCollection::Compare | BGSStaticCollection.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool FUN_004a74e0_Owner::FUN_004a74e0(TESForm* form)
+bool FUN_004a74e0_Owner::BGSStaticCollection_Compare(TESForm* form)
 {
     BGSStaticCollection* coll = dynamic_cast<BGSStaticCollection*>(form);
     if (!coll)
         return true;
-    return FUN_00454550(coll);
+    return TESForm_CompareAllComponents(coll);
 }
 }   // namespace f3m_004a74e0
 
@@ -12568,7 +12589,7 @@ namespace f3m_004a3080 {
 class Heap3080
 {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap3080 DAT_01090a78;
 struct Node3080 {
@@ -12596,22 +12617,22 @@ public:
             list.item = next->item;
             next->next = 0;
             next->~Node3080();
-            DAT_01090a78.FUN_0086ba60(next);
+            DAT_01090a78.MemoryManager_Deallocate(next);
         } else {
             list.item = 0;
         }
         return item;
     }
-    void FUN_004a3080();
+    void TESRegionPointList_Clear();
 };
 // pdb: TESRegionPointList::Clear | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
-void Owner3080::FUN_004a3080()
+void Owner3080::TESRegionPointList_Clear()
 {
     while (count > 0) {
         void* item = RemoveHead();
         count--;
         if (item && ownsItems)
-            DAT_01090a78.FUN_0086ba60(item);
+            DAT_01090a78.MemoryManager_Deallocate(item);
     }
     count = 0;
     minX = minY = 3.402823466e+38F;
@@ -12660,17 +12681,17 @@ struct Shader4acd90 : Prop4acd90
     int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC;
     int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8;
     int keyDC;
-    void FUN_00aea960(int flag);
+    void BSShaderPPLightingProperty_SetTextureEffectData(int flag);
 };
 
 struct Owner4acd90
 {
-    void FUN_004acd90(Obj4acd90* obj, int key);
+    void TESEffectShader_StopTextureShader(Obj4acd90* obj, int key);
 };
 
 // pdb: TESEffectShader::StopTextureShader | TESEffectShader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject, apTexEffectData
-void Owner4acd90::FUN_004acd90(Obj4acd90* obj, int key)
+void Owner4acd90::TESEffectShader_StopTextureShader(Obj4acd90* obj, int key)
 {
     if (!obj)
         return;
@@ -12680,7 +12701,7 @@ void Owner4acd90::FUN_004acd90(Obj4acd90* obj, int key)
         int ok = prop && prop->shaderType1C >= 7 && prop->shaderType1C <= 11;
         Shader4acd90* shader = ok ? (Shader4acd90*)prop : 0;
         if (shader && shader->keyDC == key)
-            shader->FUN_00aea960(0);
+            shader->BSShaderPPLightingProperty_SetTextureEffectData(0);
     }
     else
     {
@@ -12688,7 +12709,7 @@ void Owner4acd90::FUN_004acd90(Obj4acd90* obj, int key)
         if (node)
         {
             for (unsigned int i = 0; i < node->sizeA6; i++)
-                FUN_004acd90(node->childrenA0[i], key);
+                TESEffectShader_StopTextureShader(node->childrenA0[i], key);
         }
     }
 }
@@ -12705,13 +12726,13 @@ public:
 
 class Member84 {
 public:
-    void FUN_0045bed0(Stream* s);
+    void TESValueForm_SaveGame_2(Stream* s);
 };
 
 class Owner {
 public:
-    void FUN_00454370(Stream* s);
-    void FUN_004b6080(Stream* s);
+    void TESForm_SaveGame(Stream* s);
+    void TESObjectBOOK_SaveGame_2(Stream* s);
 };
 
 }
@@ -12720,10 +12741,10 @@ using namespace f3m_004b6080;
 
 // pdb: TESObjectBOOK::SaveGame | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner::FUN_004b6080(Stream* s)
+void Owner::TESObjectBOOK_SaveGame_2(Stream* s)
 {
-    FUN_00454370(s);
-    ((Member84*)((char*)this + 0x84))->FUN_0045bed0(s);
+    TESForm_SaveGame(s);
+    ((Member84*)((char*)this + 0x84))->TESValueForm_SaveGame_2(s);
     unsigned int flags = *(unsigned int*)((char*)s + 0x17);
     if ((unsigned char)(flags >> 5) & 1) {
         s->FUN_006e1830((char*)this + 0xc1, 1, 0);
@@ -12783,7 +12804,7 @@ public:
 class TESBoundObject7450 : public TESObject7450 {
 public:
     int unk28; int unk2C;
-    bool FUN_00454550(TESForm* form);
+    bool TESForm_CompareAllComponents(TESForm* form);
 };
 class TESObjectCONT : public TESBoundObject7450 {
 public:
@@ -12793,16 +12814,16 @@ public:
     int unk8C;
     int unk90;
     unsigned char unk94;
-    bool FUN_004b7450(TESForm* form);
+    bool TESObjectCONT_Compare(TESForm* form);
 };
 // pdb: TESObjectCONT::Compare | TESObjectCONT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool TESObjectCONT::FUN_004b7450(TESForm* form)
+bool TESObjectCONT::TESObjectCONT_Compare(TESForm* form)
 {
     TESObjectCONT* other = dynamic_cast<TESObjectCONT*>(form);
     if (!other)
         return true;
-    if (FUN_00454550(other))
+    if (TESForm_CompareAllComponents(other))
         return true;
     if (unk94 != other->unk94)
         return true;
@@ -12843,10 +12864,10 @@ struct Owner905 {
     unsigned char active10;
     int value14;
     void FUN_00845b60(void* argument);
-    Owner905* FUN_004a38c0();
+    Owner905* BGSAddonNodeSoundHandleExtra_Constructor();
 };
 // pdb: BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra | BGSAddonNode.obj | fnv360_0822_retail, call_gap, high
-Owner905* Owner905::FUN_004a38c0() {
+Owner905* Owner905::BGSAddonNodeSoundHandleExtra_Constructor() {
     FUN_00845b60(DAT_010701b0);
     vtable00 = &DAT_00dc3d8c;
     _ReadWriteBarrier();
@@ -12865,14 +12886,14 @@ struct FUN_004a8c50_Obj {
     int unk08;
     int unk0C;
 
-    int FUN_004a8bb0(int value);
+    int BGSTerminal_GetHackDifficultyLockLevel(int value);
     int FUN_004a8c50(int value);
 };
 
 // pdb: BGSTerminal::GetHackMiniGameValue | BGSTerminal.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: ConcreteObjectFormFactory<class BGSTalkingActivator,26,33,0>::ConcreteObjectFormFactory<class BGSTalkingActivator,26,33,0>)
 // pdb params: apRef
 int __thiscall FUN_004a8c50_Obj::FUN_004a8c50(int value) {
-    int result = this->FUN_004a8bb0(value);
+    int result = this->BGSTerminal_GetHackDifficultyLockLevel(value);
     result += result;
     int bit = this->unk0C & 1;
     result += bit + 4;
@@ -12898,11 +12919,11 @@ struct Oscillator {
     float amplitude;
     float frequency;
 
-    float FUN_004abf00(float time);
+    float TESEffectShader_CalculateEdgeEffectPulse(float time);
 };
 // pdb: TESEffectShader::CalculateEdgeEffectPulse | TESEffectShader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afTime
-float Oscillator::FUN_004abf00(float time)
+float Oscillator::TESEffectShader_CalculateEdgeEffectPulse(float time)
 {
     if (amplitude > 0.0f) {
         float s = sinf(DAT_00f4da68 * time * frequency);
@@ -12920,11 +12941,11 @@ void __cdecl FUN_00887da0(const char *fmt, ...);
 struct Obj;
 struct Comp3C {
     int unk00;
-    void FUN_0045a740(Obj *owner);
+    void TESScriptableForm_InitItem(Obj *owner);
 };
 struct Comp48 {
     int unk00;
-    void FUN_00453a90(Obj *owner);
+    void TESEnchantableForm_InitItem(Obj *owner);
 };
 struct Comp68 {
     int unk00;
@@ -12933,7 +12954,7 @@ struct Comp68 {
 };
 struct Comp144 {
     int unk00;
-    void FUN_0044ab80(Obj *owner);
+    void BGSDestructibleObjectForm_InitItem(Obj *owner);
 };
 struct Obj {
     virtual void v000();
@@ -13095,17 +13116,17 @@ struct Obj {
     Comp144 unk144;
     bool GetFlag(unsigned int bit) const { return ((unk08 >> bit) & 1) != 0; }
     void TESForm_SetInitialized(int value);
-    void FUN_004b65e0();
+    void TESObjectCLOT_InitItem();
 };
 // pdb: TESObjectCLOT::InitItem | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
-void Obj::FUN_004b65e0()
+void Obj::TESObjectCLOT_InitItem()
 {
     if (!GetFlag(3)) {
         if (unk68.unk04 == 0)
             FUN_00887da0("MASTERFILE: Clothing '%s' needs to have biped slots selected in the editor.", v130());
-        unk3C.FUN_0045a740(this);
-        unk48.FUN_00453a90(this);
-        unk144.FUN_0044ab80(this);
+        unk3C.TESScriptableForm_InitItem(this);
+        unk48.TESEnchantableForm_InitItem(this);
+        unk144.BGSDestructibleObjectForm_InitItem(this);
         unk68.TESBipedModelForm_InitItem(this);
         TESForm_SetInitialized(1);
     }
@@ -13177,25 +13198,26 @@ FUN_004b40a0::~FUN_004b40a0()
 }   // namespace f3m_004b40a0
 
 // @f3 0x004ad690
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004ad690 {
 struct FUN_004ad690_Obj {
-    unsigned char FUN_00454550(void* value);
-    unsigned char FUN_004ad690(int value);
+    unsigned char TESForm_CompareAllComponents(void* value);
+    unsigned char TESFlora_Compare(int value);
 };
 
-int __cdecl FUN_00c0050a(int value, int a2, int a3, int a4, int a5);
+int __cdecl __RTDynamicCast_2(int value, int a2, int a3, int a4, int a5);
 
 // pdb: TESFlora::Compare | TESFlora.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BSStringT<char,4294967295,class DynamicMemoryManagementPol>::IsEmpty)
 // pdb params: apCompare
-unsigned char FUN_004ad690_Obj::FUN_004ad690(int value) {
-    int result = FUN_00c0050a(value, 0, 0xf46078, 0xf4da90, 0);
+unsigned char FUN_004ad690_Obj::TESFlora_Compare(int value) {
+    int result = __RTDynamicCast_2(value, 0, 0xf46078, 0xf4da90, 0);
 
     if (result == 0) {
         return 1;
     }
 
     void* data = reinterpret_cast<void*>(result + 0xc);
-    unsigned char status = this->FUN_00454550(data);
+    unsigned char status = this->TESForm_CompareAllComponents(data);
     return status != 0;
 }
 }   // namespace f3m_004ad690
@@ -13218,10 +13240,10 @@ struct FUN_004b0320_Obj
     float unkB0;
     float unkB4;
     int unkB8;
-    void FUN_004b0320();
+    void TESObjectLIGH_InitializeData();
 };
 // pdb: TESObjectLIGH::InitializeData | TESLight.obj | fnv360_0822_retail, vtable, medium
-void FUN_004b0320_Obj::FUN_004b0320()
+void FUN_004b0320_Obj::TESObjectLIGH_InitializeData()
 {
     unkB8 = 0;
     memset(&unk9C, 0, 20);
@@ -13260,11 +13282,11 @@ public:
     int unk14;
     int unk18;
     Node entries;
-    bool FUN_004a4340(TESForm* form);
+    bool BGSDebris_Compare(TESForm* form);
 };
 // pdb: BGSDebris::Compare | BGSDebris.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool BGSDebris::FUN_004a4340(TESForm* form)
+bool BGSDebris::BGSDebris_Compare(TESForm* form)
 {
     BGSDebris* other = dynamic_cast<BGSDebris*>(form);
     if (!other)
@@ -13334,13 +13356,13 @@ public:
 }
 class TESObjectACTI : public f3m_004b39c0::FormBase_4b39c0 {
 public:
-    unsigned char FUN_00454550(TESObjectACTI* other);
-    bool FUN_004b39c0(TESForm* form);
+    unsigned char TESForm_CompareAllComponents(TESObjectACTI* other);
+    bool TESObjectACTI_Compare(TESForm* form);
 };
 
 // pdb: TESObjectACTI::Compare | TESObjectACTI.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool TESObjectACTI::FUN_004b39c0(TESForm* form)
+bool TESObjectACTI::TESObjectACTI_Compare(TESForm* form)
 {
     TESObjectACTI* other = dynamic_cast<TESObjectACTI*>(form);
     if (!other)
@@ -13353,20 +13375,20 @@ bool TESObjectACTI::FUN_004b39c0(TESForm* form)
         return true;
     if (unk80 != other->unk80)
         return true;
-    if (FUN_00454550(other)) return true;
+    if (TESForm_CompareAllComponents(other)) return true;
     return false;
 }
 }   // namespace f3m_004b39c0
 
 // @f3 0x004b99a0
-// Proposed name (inferred, medium confidence): TESObjectMISC::InitItem
+// name: inferred, medium confidence: TESObjectMISC::InitItem
 namespace f3m_004b99a0 {
 namespace f3m_004b99a0 {
 struct Obj;
-struct Comp3C { int unk00; void FUN_00458ea0(Obj *owner); };
-struct Comp68 { int unk00; void FUN_0045a740(Obj *owner); };
-struct Comp84 { int unk00; void FUN_0044ab80(Obj *owner); };
-struct Comp9C { int unk00; void FUN_0044e680(Obj *owner); };
+struct Comp3C { int unk00; void TESModelTextureSwap_InitItem(Obj *owner); };
+struct Comp68 { int unk00; void TESScriptableForm_InitItem(Obj *owner); };
+struct Comp84 { int unk00; void BGSDestructibleObjectForm_InitItem(Obj *owner); };
+struct Comp9C { int unk00; void BGSPickupPutdownSounds_InitItem(Obj *owner); };
 struct Obj {
     int unk00;
     int unk04;
@@ -13383,15 +13405,15 @@ struct Obj {
     Comp9C unk9C;
     bool GetFlag(unsigned int bit) const { return ((unk08 >> bit) & 1) != 0; }
     void TESForm_SetInitialized(int value);
-    void FUN_004b99a0();
+    void TESObjectMISC_InitItem();
 };
-void Obj::FUN_004b99a0()
+void Obj::TESObjectMISC_InitItem()
 {
     if (!GetFlag(3)) {
-        unk68.FUN_0045a740(this);
-        unk84.FUN_0044ab80(this);
-        unk3C.FUN_00458ea0(this);
-        unk9C.FUN_0044e680(this);
+        unk68.TESScriptableForm_InitItem(this);
+        unk84.BGSDestructibleObjectForm_InitItem(this);
+        unk3C.TESModelTextureSwap_InitItem(this);
+        unk9C.BGSPickupPutdownSounds_InitItem(this);
         TESForm_SetInitialized(1);
     }
 }
@@ -13413,17 +13435,17 @@ public:
 class Stub004b66c0
 {
 public:
-    unsigned char FUN_00454550(TESObjectCLOT* clot);
-    bool FUN_004b66c0(TESForm* form);
+    unsigned char TESForm_CompareAllComponents(TESObjectCLOT* clot);
+    bool TESObjectCLOT_Compare(TESForm* form);
 };
 // pdb: TESObjectCLOT::Compare | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Stub004b66c0::FUN_004b66c0(TESForm* form)
+bool Stub004b66c0::TESObjectCLOT_Compare(TESForm* form)
 {
     TESObjectCLOT* clot = dynamic_cast<TESObjectCLOT*>(form);
     if (!clot)
         return true;
-    if (FUN_00454550(clot))
+    if (TESForm_CompareAllComponents(clot))
         return true;
     return false;
 }
@@ -13727,13 +13749,13 @@ public:
     int unk7C;
     int unk80;
     int unk84;
-    void FUN_00454480(TESForm* form);
-    void FUN_004b3960(TESForm* source);
+    void TESForm_CopyAllComponents(TESForm* form);
+    void TESObjectACTI_Copy(TESForm* source);
 };
 
 // pdb: TESObjectACTI::Copy | TESObjectACTI.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void TESObjectACTI::FUN_004b3960(TESForm* source)
+void TESObjectACTI::TESObjectACTI_Copy(TESForm* source)
 {
     TESObjectACTI* other = dynamic_cast<TESObjectACTI*>(source);
     if (other) {
@@ -13741,7 +13763,7 @@ void TESObjectACTI::FUN_004b3960(TESForm* source)
         unk78 = other->unk78;
         unk7C = other->v140();
         unk80 = other->unk80;
-        FUN_00454480(source);
+        TESForm_CopyAllComponents(source);
     }
 }
 }   // namespace f3m_004b3960
@@ -13770,13 +13792,13 @@ struct FUN_004abf50_Owner {
     int unk38;
     float unk3c;
     float unk40;
-    float FUN_004abf50(float t);
+    float TESEffectShader_CalculateFillEffectPulse(float t);
 };
 
 
 // pdb: TESEffectShader::CalculateFillEffectPulse | TESEffectShader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afTime
-float FUN_004abf50_Owner::FUN_004abf50(float t) {
+float FUN_004abf50_Owner::TESEffectShader_CalculateFillEffectPulse(float t) {
     if (unk3c > 0.0f) {
         t = sinf(FUN_00f4da68 * t * unk40);
         return t * unk3c;
@@ -13884,7 +13906,7 @@ namespace f3m_004bd400 {
 class Heap_d400
 {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap_d400 DAT_01090a78;
 class Sub_d400
@@ -13906,16 +13928,16 @@ public:
     void* data200;
     short count204;
     short capacity206;
-    void FUN_004bd400();
+    void TESObjectWEAP_ClearData();
 };
 // pdb: TESObjectWEAP::ClearData | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
-void Obj_d400::FUN_004bd400()
+void Obj_d400::TESObjectWEAP_ClearData()
 {
     sub18c.Fn1();
     sub1a4.Fn1();
     sub1bc.Fn1();
     if (data200)
-        DAT_01090a78.FUN_0086ba60(data200);
+        DAT_01090a78.MemoryManager_Deallocate(data200);
     data200 = 0;
     capacity206 = 0;
     count204 = 0;
@@ -13951,7 +13973,7 @@ FUN_004a0e90::~FUN_004a0e90()
 }   // namespace f3m_004a0e90
 
 // @f3 0x004b2130
-// Proposed name (inferred, medium confidence): BOUND_DATA::Endian
+// name: inferred, medium confidence: BOUND_DATA::Endian
 #include <stdlib.h>
 namespace f3m_004b2130 {
 namespace f3m_004b2130 {
@@ -13968,10 +13990,10 @@ struct Header4b2
     unsigned short unk06;
     unsigned short unk08;
     unsigned short unk0a;
-    void FUN_004b2130();
+    void BOUND_DATA_Endian();
 };
 
-void Header4b2::FUN_004b2130()
+void Header4b2::BOUND_DATA_Endian()
 {
     Swap16_4b2(&unk06);
     Swap16_4b2(&unk08);
@@ -14040,12 +14062,12 @@ void FUN_004b21a0_cls::FUN_004b21a0(float* __restrict out)
 // @f3 0x004b6640
 namespace f3m_004b6640 {
 namespace f3m_004b6640 {
-struct Sub30 { int unk00; int unk04; int unk08; void FUN_00456390(); };
-struct Sub3C { int unk00; int unk04; int unk08; void FUN_0045a6b0(); };
-struct Sub48 { void FUN_004539d0(); };
-struct Sub68 { void FUN_00451950(); };
-struct Sub144 { int unk00; int unk04; void FUN_0044a890(); };
-struct Sub14C { void FUN_0044ced0(); };
+struct Sub30 { int unk00; int unk04; int unk08; void TESFullName_Save(); };
+struct Sub3C { int unk00; int unk04; int unk08; void TESScriptableForm_Save(); };
+struct Sub48 { void TESEnchantableForm_Save(); };
+struct Sub68 { void TESBipedModelForm_Save(); };
+struct Sub144 { int unk00; int unk04; void BGSDestructibleObjectForm_Save(); };
+struct Sub14C { void BGSEquipType_Save(); };
 struct Form_6640
 {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
@@ -14058,25 +14080,25 @@ struct Form_6640
     char pad68[0xdb];
     Sub144 sub144;
     Sub14C sub14C;
-    void FUN_004547d0();
-    void FUN_00455860();
-    bool FUN_00454860();
-    bool FUN_004b6640();
+    void TESForm_StartForm();
+    void TESForm_SaveData();
+    bool TESForm_CloseForm();
+    bool TESObjectCLOT_Save();
 };
 }
 using namespace f3m_004b6640;
 // pdb: TESObjectCLOT::Save | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
-bool Form_6640::FUN_004b6640()
+bool Form_6640::TESObjectCLOT_Save()
 {
-    FUN_004547d0();
-    sub30.FUN_00456390();
-    sub3C.FUN_0045a6b0();
-    sub48.FUN_004539d0();
-    sub68.FUN_00451950();
-    sub144.FUN_0044a890();
-    sub14C.FUN_0044ced0();
-    FUN_00455860();
-    return FUN_00454860();
+    TESForm_StartForm();
+    sub30.TESFullName_Save();
+    sub3C.TESScriptableForm_Save();
+    sub48.TESEnchantableForm_Save();
+    sub68.TESBipedModelForm_Save();
+    sub144.BGSDestructibleObjectForm_Save();
+    sub14C.BGSEquipType_Save();
+    TESForm_SaveData();
+    return TESForm_CloseForm();
 }
 }   // namespace f3m_004b6640
 
@@ -14089,31 +14111,31 @@ public:
 };
 class BSStr {
 public:
-    bool FUN_004019c0(const char* text, unsigned int length);
+    bool BSStringT_Set(const char* text, unsigned int length);
     int unk00;
     int unk04;
 };
 }
 using namespace f3m_004b3df0;
-void __stdcall FUN_00454390(Stream* s);
+void __stdcall TESForm_LoadGame(Stream* s);
 
 class Owner4b3df0 {
 public:
     int unk00[0x34 / 4];
     BSStr unk34;
-    void FUN_004b3df0(Stream* s);
+    void TESObjectACTI_LoadGame(Stream* s);
 };
 
 // pdb: TESObjectACTI::LoadGame | TESObjectACTI.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner4b3df0::FUN_004b3df0(Stream* s)
+void Owner4b3df0::TESObjectACTI_LoadGame(Stream* s)
 {
     char buffer[0x104];
-    FUN_00454390(s);
+    TESForm_LoadGame(s);
     unsigned int flags = *(unsigned int*)((char*)s + 0x17);
     if ((unsigned char)(flags >> 2) & 1) {
         s->BGSLoadGameBuffer_LoadString(buffer);
-        unk34.FUN_004019c0(buffer, 0);
+        unk34.BSStringT_Set(buffer, 0);
     }
 }
 }   // namespace f3m_004b3df0
@@ -14144,7 +14166,7 @@ static __forceinline void Check_004b7dd0(Item4b8410* item, bool& result)
 }
 // pdb: TESObjectDOOR::CanBeRandomTeleport | TESObjectDOOR.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apForm
-bool __cdecl FUN_004b7dd0(Item4b8410* item)
+bool __cdecl TESObjectDOOR_CanBeRandomTeleport(Item4b8410* item)
 {
     bool r = false;
     if (item) Check_004b7dd0(item, r);
@@ -14161,13 +14183,13 @@ public:
     void FUN_006e0750(void* data, int count);
 };
 }
-void __stdcall FUN_004b3df0(f3m_004a8630::Stream* s);
+void __stdcall TESObjectACTI_LoadGame(f3m_004a8630::Stream* s);
 // pdb: BGSTerminal::LoadGame | BGSTerminal.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __stdcall FUN_004a8630(f3m_004a8630::Stream* s)
+void __stdcall BGSTerminal_LoadGame(f3m_004a8630::Stream* s)
 {
     f3m_004a8630::Stream* p = s;
-    FUN_004b3df0(p);
+    TESObjectACTI_LoadGame(p);
     if (*(unsigned int*)((char*)p + 0x17) & 0x80000000) {
         if (p->GetVersion() < 13)
             p->FUN_006e0750(&s, 1);
@@ -14176,15 +14198,16 @@ void __stdcall FUN_004a8630(f3m_004a8630::Stream* s)
 }   // namespace f3m_004a8630
 
 // @f3 0x004a7e20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004a7e20 {
-class ListHeap { public: void* FUN_0086b930(unsigned int bytes); };
+class ListHeap { public: void* MemoryManager_Allocate(unsigned int bytes); };
 extern ListHeap DAT_01090a78;
 struct FloatNode
 {
     float item;
     FloatNode* next;
     FloatNode(float v) : item(v), next(0) {}
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
     static void operator delete(void* p);
 };
 }
@@ -14193,11 +14216,11 @@ class FloatList_4a7e
 public:
     float item;
     f3m_004a7e20::FloatNode* next;
-    void FUN_004a7e20(const float* value);
+    void BSSimpleList_AddHead_2(const float* value);
 };
 // pdb: BSSimpleList<float>::AddHead | BGSTalkingActivator.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: item
-void FloatList_4a7e::FUN_004a7e20(const float* value)
+void FloatList_4a7e::BSSimpleList_AddHead_2(const float* value)
 {
     if (*value != 0.0f)
     {
@@ -14222,10 +14245,10 @@ struct Obj_004a28a0 {
     int unk08;
     int unk0C;
     float unk10;
-    float FUN_004a28a0();
+    float TESRegionPointList_GetMinX();
 };
 // pdb: TESRegionPointList::GetMinX | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
-float Obj_004a28a0::FUN_004a28a0()
+float Obj_004a28a0::TESRegionPointList_GetMinX()
 {
     float best = 3.402823466e+38F;
     if (unk10 < 3.4028234663852886e+38)
@@ -14681,14 +14704,14 @@ struct Player_7d60 {
     BaseProcess* Process() { return *(BaseProcess**)((char*)this + 0x60); }
     void SetRef(Ref_7d60* r) { *(Ref_7d60**)((char*)this + 0x5e4) = r; }
 };
-Ref_7d60* FUN_004e7b90(void* arg);
+Ref_7d60* TESObjectREFR_FindReferenceFor3D(void* arg);
 extern Player_7d60* DAT_0107a104;
 
 // pdb: TESObjectDOOR::AutoDoorCallback | TESObjectDOOR.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apDoor3D
 void FUN_004b7d60(void* arg)
 {
-    Ref_7d60* ref = FUN_004e7b90(arg);
+    Ref_7d60* ref = TESObjectREFR_FindReferenceFor3D(arg);
     if (ref && ref->baseForm1C->typeID04 == 0x1c && !ref->IsBit23()) {
         HighProcess* hp = dynamic_cast<HighProcess*>(DAT_0107a104->Process());
         if (hp && hp->vf608() != 4)
@@ -14741,7 +14764,7 @@ void Cls4b27e0::FUN_004b27e0() {
 }   // namespace f3m_004b27e0
 
 // @f3 0x004b4e60
-// Proposed name (inferred, medium confidence): TESObjectARMO::Copy
+// name: inferred, medium confidence: TESObjectARMO::Copy
 namespace f3m_004b4e60 {
 class TESObjectARMO : public TESForm
 {
@@ -14840,14 +14863,14 @@ public:
     int unk170;
     int unk174;
     int unk178;
-    void FUN_00454480(TESForm* form);
-    void FUN_004b4e60(TESForm* form);
+    void TESForm_CopyAllComponents(TESForm* form);
+    void TESObjectARMO_Copy(TESForm* form);
 };
-void TESObjectARMO::FUN_004b4e60(TESForm* form)
+void TESObjectARMO::TESObjectARMO_Copy(TESForm* form)
 {
     TESObjectARMO* other = dynamic_cast<TESObjectARMO*>(form);
     if (other) {
-        FUN_00454480(form);
+        TESForm_CopyAllComponents(form);
         unk178 = other->unk178;
     }
 }
@@ -14901,11 +14924,11 @@ public:
     int unk080;
     TESForm* actor;
     void FUN_0078c030(FUN_004a7cd0_Stream* s);
-    void FUN_004a7cd0(FUN_004a7cd0_Stream* s);
+    void BGSTalkingActivator_InitLoadGame(FUN_004a7cd0_Stream* s);
 };
 // pdb: BGSTalkingActivator::InitLoadGame | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void FUN_004a7cd0_Owner::FUN_004a7cd0(FUN_004a7cd0_Stream* s)
+void FUN_004a7cd0_Owner::BGSTalkingActivator_InitLoadGame(FUN_004a7cd0_Stream* s)
 {
     FUN_0078c030(s);
     unsigned int flags = *(unsigned int*)((char*)s + 0x17);
@@ -14951,12 +14974,13 @@ FUN_004af6c0::FUN_004af6c0()
 }   // namespace f3m_004af6c0
 
 // @f3 0x004ab600
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004ab600 {
 extern unsigned char DAT_0106dd0e;
 void __cdecl TESForm___AddChunkData(unsigned int, const void*, unsigned int);
-struct Data40_ab600 { unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0C; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1C; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2C; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3C; void FUN_004ab1b0(); };
-struct Data54_ab600 { unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0C; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1C; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2C; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3C; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4C; unsigned int unk50; void FUN_004ab230(); };
-struct Data5C_ab600 { unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0C; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1C; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2C; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3C; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4C; unsigned int unk50; unsigned int unk54; unsigned int unk58; void FUN_004ab2e0(); };
+struct Data40_ab600 { unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0C; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1C; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2C; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3C; void SimpleCombatStyleData_Endian(); };
+struct Data54_ab600 { unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0C; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1C; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2C; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3C; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4C; unsigned int unk50; void AdvancedCombatStyleData_Endian(); };
+struct Data5C_ab600 { unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0C; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1C; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2C; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3C; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4C; unsigned int unk50; unsigned int unk54; unsigned int unk58; void CombatStyleData_Endian(); };
 struct Obj_ab600 {
     int unk00;
     int unk04;
@@ -14967,30 +14991,30 @@ struct Obj_ab600 {
     Data40_ab600 data18;
     Data5C_ab600 data58;
     Data54_ab600 dataB4;
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004ab600();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void TESCombatStyle_Save();
 };
 // pdb: TESCombatStyle::Save | TESCombatStyle.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSProcedureFlee::Process)
-void Obj_ab600::FUN_004ab600()
+void Obj_ab600::TESCombatStyle_Save()
 {
-    FUN_004547d0();
+    TESForm_StartForm();
     if (DAT_0106dd0e)
-        data58.FUN_004ab2e0();
+        data58.CombatStyleData_Endian();
     TESForm___AddChunkData(0x44545343, &data58, sizeof(data58));
     if (DAT_0106dd0e)
-        data58.FUN_004ab2e0();
+        data58.CombatStyleData_Endian();
     if (DAT_0106dd0e)
-        dataB4.FUN_004ab230();
+        dataB4.AdvancedCombatStyleData_Endian();
     TESForm___AddChunkData(0x44415343, &dataB4, sizeof(dataB4));
     if (DAT_0106dd0e)
-        dataB4.FUN_004ab230();
+        dataB4.AdvancedCombatStyleData_Endian();
     if (DAT_0106dd0e)
-        data18.FUN_004ab1b0();
+        data18.SimpleCombatStyleData_Endian();
     TESForm___AddChunkData(0x44535343, &data18, sizeof(data18));
     if (DAT_0106dd0e)
-        data18.FUN_004ab1b0();
-    FUN_00454860();
+        data18.SimpleCombatStyleData_Endian();
+    TESForm_CloseForm();
 }
 }
 
@@ -15064,8 +15088,8 @@ FUN_004bb570::FUN_004bb570() {
 
 // @f3 0x004ace40
 namespace f3m_004ace40 {
-// FUN_004ace40: thiscall, 4 stack params (float, float, float, int); forwards them with a
-// 5-float by-value struct built from this+0x88..0x98 to FUN_004abfa0 (thiscall, callee pops 0x24).
+// TESEffectShader_AnimateParticleEffectBirthrate: thiscall, 4 stack params (float, float, float, int); forwards them with a
+// 5-float by-value struct built from this+0x88..0x98 to TESEffectShader_AnimateValue (thiscall, callee pops 0x24).
 struct Vec5 {
     float p0;
     float p1;
@@ -15090,13 +15114,13 @@ public:
     float unk90;
     float unk94;
     float unk98;
-    void FUN_004abfa0(float a, float b, float c, int d, float v0, float v1, float v2, float v3, float v4);
-    void FUN_004ace40(float a, float b, float c, int d);
+    void TESEffectShader_AnimateValue(float a, float b, float c, int d, float v0, float v1, float v2, float v3, float v4);
+    void TESEffectShader_AnimateParticleEffectBirthrate(float a, float b, float c, int d);
 };
 
 // pdb: TESEffectShader::AnimateParticleEffectBirthrate | TESEffectShader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afCurrentBirthrate, afTimeDelta, afTime, abFade
-void FUN_004ace40_Owner::FUN_004ace40(float a, float b, float c, int d)
+void FUN_004ace40_Owner::TESEffectShader_AnimateParticleEffectBirthrate(float a, float b, float c, int d)
 {
     Vec5 t;
     t.p0 = unk98;
@@ -15104,7 +15128,7 @@ void FUN_004ace40_Owner::FUN_004ace40(float a, float b, float c, int d)
     t.p2 = unk8c;
     t.p3 = unk90;
     t.p4 = unk88;
-    FUN_004abfa0(a, b, c, d, t.p4, t.p3, t.p2, t.p1, t.p0);
+    TESEffectShader_AnimateValue(a, b, c, d, t.p4, t.p3, t.p2, t.p1, t.p0);
 }
 }   // namespace f3m_004ace40
 
@@ -15137,17 +15161,17 @@ public:
     int unk50;
     int unk54;
     Data4_4a37e0 unk58;
-    bool FUN_00454550(TESForm* form);
-    bool FUN_004a37e0(TESForm* form);
+    bool TESForm_CompareAllComponents(TESForm* form);
+    bool BGSAddonNode_Compare(TESForm* form);
 };
 // pdb: BGSAddonNode::Compare | BGSAddonNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool BGSAddonNode::FUN_004a37e0(TESForm* form)
+bool BGSAddonNode::BGSAddonNode_Compare(TESForm* form)
 {
     BGSAddonNode* other = dynamic_cast<BGSAddonNode*>(form);
     if (!other)
         return true;
-    if (FUN_00454550(other))
+    if (TESForm_CompareAllComponents(other))
         return true;
     if (unk50 != other->unk50)
         return true;
@@ -15160,12 +15184,13 @@ bool BGSAddonNode::FUN_004a37e0(TESForm* form)
 }   // namespace f3m_004a37e0
 
 // @f3 0x004a8de0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004a8de0 {
 double __stdcall BGSTerminal_GetMinSkillRequiredToHack(int value);
 inline int Compare1021(volatile double wanted, int value) { return BGSTerminal_GetMinSkillRequiredToHack(value) <= wanted; }
 // pdb: BGSTerminal::IsHackEligible | BGSTerminal.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: ConcreteObjectFormFactory<class BGSTalkingActivator,26,33,0>::`scalar deleting destructor')
 // pdb params: apItemActivated, afSkill
-int __stdcall FUN_004a8de0(int value, float target) { return Compare1021(target, value); }
+int __stdcall BGSTerminal_IsHackEligible(int value, float target) { return Compare1021(target, value); }
 }   // namespace f3m_004a8de0
 
 // @f3 0x004b2660
@@ -15173,13 +15198,13 @@ namespace f3m_004b2660 {
 struct Owner1028;
 struct Other1028 { int FUN_004f5730(); };
 int __cdecl FUN_004522f0(Owner1028* owner, Other1028* other);
-void __cdecl FUN_00457c30(Owner1028* owner);
+void __cdecl TESModel_GetModel(Owner1028* owner);
 struct Owner1028 { void FUN_004b2660(Other1028* other); };
 // pdb: TESObject::GetModelFileName | TESObject.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apRef
 void Owner1028::FUN_004b2660(Other1028* other) {
     if (other && other->FUN_004f5730()) return;
-    if (!FUN_004522f0(this, other)) FUN_00457c30(this);
+    if (!FUN_004522f0(this, other)) TESModel_GetModel(this);
 }
 }   // namespace f3m_004b2660
 
@@ -15262,7 +15287,7 @@ public:
     Str_4b0f10 name;
 };
 struct Target_4b0f10 {
-    int FUN_00429640(const char* text, int a, int b);
+    int ModelLoader_ReleaseModel(const char* text, int a, int b);
 };
 extern Target_4b0f10* DAT_0106ca70;
 class Obj_4b0f10 {
@@ -15270,16 +15295,16 @@ public:
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
     Name_4b0f10 fullName;
-    void FUN_004b0f10(int unused);
+    void TESObjectLIGH_UnClone3D(int unused);
 };
 
 // pdb: TESObjectLIGH::UnClone3D | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pRequester
-void Obj_4b0f10::FUN_004b0f10(int unused)
+void Obj_4b0f10::TESObjectLIGH_UnClone3D(int unused)
 {
     if (fullName.name.Length()) {
         const char* text = fullName.GetName();
-        DAT_0106ca70->FUN_00429640(text, 1, 1);
+        DAT_0106ca70->ModelLoader_ReleaseModel(text, 1, 1);
     }
 }
 }
@@ -15313,13 +15338,13 @@ struct Owner1029 {
     int unk2C;
     int unk30;
     Text1029 text34;
-    void FUN_00454370(Target1029* target);
-    void FUN_004b3db0(Target1029* target);
+    void TESForm_SaveGame(Target1029* target);
+    void TESObjectACTI_SaveGame(Target1029* target);
 };
 // pdb: TESObjectACTI::SaveGame | TESObjectACTI.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner1029::FUN_004b3db0(Target1029* target) {
-    FUN_00454370(target);
+void Owner1029::TESObjectACTI_SaveGame(Target1029* target) {
+    TESForm_SaveGame(target);
     unsigned int flags = *reinterpret_cast<const volatile unsigned int*>(&target->flags17);
     flags >>= 2;
     if ((unsigned char)flags & 1) {
@@ -15334,7 +15359,7 @@ namespace f3m_004b3a40 {
 struct Owner1034 {
     int unk00, unk04;
     unsigned int flags08;
-    void FUN_004542b0(int reason);
+    void TESForm_AddChange(int reason);
     void FUN_004b3a40(bool enabled);
 };
 // pdb: TESObjectACTI::SetContinuousBroadcast | TESObjectACTI.obj | fnv360_0822_retail, caller_sim, low
@@ -15343,7 +15368,7 @@ void Owner1034::FUN_004b3a40(bool enabled) {
     unsigned int flags = flags08;
     if (enabled) flags08 = flags | 0x40000000u;
     else flags08 = flags & ~0x40000000u;
-    FUN_004542b0(1);
+    TESForm_AddChange(1);
 }
 }   // namespace f3m_004b3a40
 
@@ -15360,7 +15385,7 @@ struct Point2
 {
     float x;
     float y;
-    bool FUN_004a22e0(const Point2& other);
+    bool TESRegionPoint_OperatorEquals(const Point2& other);
 };
 struct Point3 : Point2
 {
@@ -15371,7 +15396,7 @@ struct Point3 : Point2
 // pdb params: apPoint, afDistance
 bool Point3::FUN_004a26c0(Point2* other, float otherZ)
 {
-    if (other && Near(z, otherZ, 0.001f) && other->FUN_004a22e0(*this))
+    if (other && Near(z, otherZ, 0.001f) && other->TESRegionPoint_OperatorEquals(*this))
         return true;
     return false;
 }
@@ -15385,17 +15410,17 @@ class TESLevCharacter : public TESForm
 {
 public:
     virtual ~TESLevCharacter();
-    bool FUN_00454550(TESForm* other);
-    bool FUN_004af140(TESForm* other);
+    bool TESForm_CompareAllComponents(TESForm* other);
+    bool TESLevCharacter_Compare(TESForm* other);
 };
 // pdb: TESLevCharacter::Compare | TESLevCharacter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool TESLevCharacter::FUN_004af140(TESForm* other)
+bool TESLevCharacter::TESLevCharacter_Compare(TESForm* other)
 {
     TESLevCharacter* lev = dynamic_cast<TESLevCharacter*>(other);
     if (!lev)
         return true;
-    if (FUN_00454550(lev))
+    if (TESForm_CompareAllComponents(lev))
         return true;
     return false;
 }
@@ -15435,11 +15460,11 @@ struct Header4ab2e0 {
 	unsigned long unk54;
 	unsigned long unk58;
 
-	void FUN_004ab2e0();
+	void CombatStyleData_Endian();
 };
 
 // pdb: CombatStyleData::Endian | TESCombatStyle.obj | fnv360_0822_retail, call_seq, medium
-void Header4ab2e0::FUN_004ab2e0()
+void Header4ab2e0::CombatStyleData_Endian()
 {
 	SwapEndian4ab2e0(unk04);
 	SwapEndian4ab2e0(unk08);
@@ -15501,18 +15526,18 @@ typedef int (__cdecl *FUN_00c0050a_i5)(int a0, int a1, int a2, int a3, int a4);
 
 struct FUN_004b9d20_Obj
 {
-    void FUN_00454480(int v);
-    void FUN_004b9d20(int v);
+    void TESForm_CopyAllComponents(int v);
+    void TESObjectMISC_Copy(int v);
 };
 
 // pdb: TESObjectMISC::Copy | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void FUN_004b9d20_Obj::FUN_004b9d20(int v)
+void FUN_004b9d20_Obj::TESObjectMISC_Copy(int v)
 {
-    int r = ((FUN_00c0050a_i5)FUN_00c0050a)(v, 0, 0xf46078, 0xf4966c, 0);
+    int r = ((FUN_00c0050a_i5)__RTDynamicCast_2)(v, 0, 0xf46078, 0xf4966c, 0);
     if (r)
     {
-        FUN_00454480(v);
+        TESForm_CopyAllComponents(v);
     }
 }
 }   // namespace f3m_004b9d20
@@ -15567,7 +15592,7 @@ struct FUN_004ad320_Object {
     void* unk74;
     int unk78;
     void* unk7C;
-    void FUN_004ad320();
+    void TESFlora_Destructor();
 };
 
 struct FUN_004ad320_Guard {
@@ -15578,7 +15603,7 @@ struct FUN_004ad320_Guard {
 };
 
 // pdb: TESFlora::~TESFlora | TESFlora.obj | fnv360_0721_beta, objrun, high
-void FUN_004ad320_Object::FUN_004ad320() {
+void FUN_004ad320_Object::TESFlora_Destructor() {
     FUN_004ad320_Guard g(this);
     FUN_004ad320_Inner* p = &unk0C;
     unk00 = &DAT_dc5ea8;
@@ -15596,21 +15621,21 @@ void FUN_004ad320_Object::FUN_004ad320() {
 namespace f3m_004a0390 {
 struct FUN_004a0390_Inner {
     void* unk00;
-    void __thiscall FUN_004019c0(int value, int flag);
+    void __thiscall BSStringT_Set(int value, int flag);
 };
 
 struct FUN_004a0390_Obj {
     int unk00;
     int unk04;
     FUN_004a0390_Inner unk08;
-    bool __thiscall FUN_004a0390(int value);
+    bool __thiscall TESRegionDataMap_SetMapName(int value);
 };
 
 int __cdecl FUN_00c009eb(void* object, int value);
 
 // pdb: TESRegionDataMap::SetMapName | TESRegionDataMap.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apMapName
-bool __thiscall FUN_004a0390_Obj::FUN_004a0390(int value)
+bool __thiscall FUN_004a0390_Obj::TESRegionDataMap_SetMapName(int value)
 {
     FUN_004a0390_Inner* inner = &unk08;
     int result;
@@ -15626,7 +15651,7 @@ bool __thiscall FUN_004a0390_Obj::FUN_004a0390(int value)
     result = value == 0 ? 1 : -1;
 check:
     if (result != 0) {
-        inner->FUN_004019c0(value, 0);
+        inner->BSStringT_Set(value, 0);
         return true;
     }
 fail:
@@ -15637,7 +15662,7 @@ fail:
 // @f3 0x004a0510
 struct MM_011f6238
 {
-    void FUN_00aa4060(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern MM_011f6238 DAT_011f6238;
 
@@ -15663,7 +15688,7 @@ public:
 FUN_004a0510::~FUN_004a0510()
 {
     if (unk08)
-        DAT_011f6238.FUN_00aa4060(unk08);
+        DAT_011f6238.MemoryManager_Deallocate(unk08);
     unk08 = 0;
     unk0E = 0;
     unk0C = 0;
@@ -15699,11 +15724,11 @@ public:
     Base_00cfd660 head;
     unsigned char unk0C;
 
-    void FUN_004a1ff0();
+    void TESRegionList_Clear();
 };
 
 // pdb: TESRegionList::Clear | TESRegionList.obj | fnv360_0721_beta, call_seq, medium
-void TESRegionList::FUN_004a1ff0()
+void TESRegionList::TESRegionList_Clear()
 {
     for (Region4a1ff0* region = head.unk00; region != 0; region = head.unk00) {
         Base_00cfd660* node = head.unk04;
@@ -15712,7 +15737,7 @@ void TESRegionList::FUN_004a1ff0()
             head.unk00 = node->unk00;
             node->unk04 = 0;
             node->target();
-            f3m_004a1050::DAT_01090a78.FUN_0086ba60(node);
+            f3m_004a1050::DAT_01090a78.MemoryManager_Deallocate(node);
         } else {
             head.unk00 = 0;
         }
@@ -15740,12 +15765,12 @@ struct List {
     Node* head;
     Node* tail;
 
-    void FUN_004b2bd0(Node* node);
+    void TESObjectList_lnk_Append(Node* node);
 };
 
 // pdb: TESObjectList::lnk_Append | TESObject.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: lpNew
-void List::FUN_004b2bd0(Node* node) {
+void List::TESObjectList_lnk_Append(Node* node) {
     Node* after = tail;
     node->prev = after;
     if (after) {
@@ -15783,7 +15808,7 @@ struct Obj {
     int unk68;
     int unk6C;
     float unk70;
-    void FUN_004abfa0(float x, float y, float z, int flags, float a, float b, float c, float d, float e);
+    void TESEffectShader_AnimateValue(float x, float y, float z, int flags, float a, float b, float c, float d, float e);
     void FUN_004acf50(float x, float y, float z, int flags);
 };
 // pdb: TESEffectShader::CalculateEdgeEffectPulse | TESEffectShader.obj | fnv360_0721_beta, call_dedup, low
@@ -15796,7 +15821,7 @@ void Obj::FUN_004acf50(float x, float y, float z, int flags)
     p.m2 = unk58;
     p.m3 = unk5C;
     p.m4 = unk54;
-    FUN_004abfa0(x, y, z, flags, p.m4, p.m3, p.m2, p.m1, p.m0);
+    TESEffectShader_AnimateValue(x, y, z, flags, p.m4, p.m3, p.m2, p.m1, p.m0);
 }
 }
 }   // namespace f3m_004acf50
@@ -15805,8 +15830,8 @@ void Obj::FUN_004acf50(float x, float y, float z, int flags)
 namespace f3m_004a8ce0 {
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 
@@ -15821,12 +15846,12 @@ struct Str {
     void SetLength(unsigned int n) { len = n <= 0xffff ? (unsigned short)n : 0xffff; }
     void SetMaxLength(unsigned int n) { cap = n <= 0xffff ? (unsigned short)n : 0xffff; }
 
-    bool FUN_004a8ce0(const Str& src);
+    bool BSStringT_Set_2(const Str& src);
 };
 
 // pdb: BSStringT<char>::Set | ExtraDataObjects.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: arString
-bool Str::FUN_004a8ce0(const Str& src) {
+bool Str::BSStringT_Set_2(const Str& src) {
     unsigned int n;
     if (src.len == 0xffff)
         n = strlen(src.data);
@@ -15837,17 +15862,17 @@ bool Str::FUN_004a8ce0(const Str& src) {
             FUN_00bffa60(data, src.data, n + 1);
         } else {
             if (data)
-                DAT_01090a78.FUN_0086ba60(data);
+                DAT_01090a78.MemoryManager_Deallocate(data);
             data = 0;
             n = 0;
             cap = (unsigned short)n;
         }
     } else {
         char* old = data;
-        data = (char*)DAT_01090a78.FUN_0086b930(n + 1);
+        data = (char*)DAT_01090a78.MemoryManager_Allocate(n + 1);
         FUN_00bffa60(data, src.data, n + 1);
         if (old)
-            DAT_01090a78.FUN_0086ba60(old);
+            DAT_01090a78.MemoryManager_Deallocate(old);
         SetMaxLength(n);
     }
     SetLength(n);
@@ -15860,8 +15885,8 @@ bool Str::FUN_004a8ce0(const Str& src) {
 namespace f3m_004a4240 {
 extern "C" unsigned int __cdecl strlen(const char*);
 struct Heap4a4240 {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap4a4240 DAT_01090a78;
 int __cdecl FUN_00c007fc(char* dst, unsigned int size, const char* src);
@@ -15882,29 +15907,29 @@ struct Node4a4240 {
 struct FUN_004a4240_Obj {
     int unk00[7];
     Node4a4240 dataList;
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004a4240();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void BGSDebris_Save();
 };
 // pdb: BGSDebris::Save | BGSDebris.obj | fnv360_0822_retail, vtable, medium
-void FUN_004a4240_Obj::FUN_004a4240()
+void FUN_004a4240_Obj::BGSDebris_Save()
 {
-    FUN_004547d0();
+    TESForm_StartForm();
     for (Node4a4240* node = &dataList; node; node = node->next) {
         Data4a4240* data = node->data;
         if (data && data->modelPath && strlen(data->modelPath)) {
             unsigned int size = strlen(data->modelPath) + 3;
-            char* buf = (char*)DAT_01090a78.FUN_0086b930(size);
+            char* buf = (char*)DAT_01090a78.MemoryManager_Allocate(size);
             buf[0] = data->percentage;
             char* path = buf + 1;
             FUN_00c007fc(path, size, data->modelPath);
             path[strlen(data->modelPath) + 1] = data->flags;
             FUN_00455560(0x41544144, buf, size);
-            DAT_01090a78.FUN_0086ba60(buf);
+            DAT_01090a78.MemoryManager_Deallocate(buf);
             data->textures.FUN_00634f80(0x54444f4d, data->modelPath);
         }
     }
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 }
 
@@ -15912,7 +15937,7 @@ void FUN_004a4240_Obj::FUN_004a4240()
 namespace f3m_004a85a0 {
 namespace f3m_004a85a0 {
 struct Part4a85a0 {
-    unsigned char FUN_0040bc20();
+    unsigned char ExtraDataList_GetTerminalLockState();
 };
 struct Other4a85a0 {
     int unk00[16];
@@ -15928,7 +15953,7 @@ bool FUN_004a85a0_Obj::BGSTerminal_IsUnlocked(Other4a85a0* other)
 {
     bool flag = (flags99 >> 1) & 1;
     if (other) {
-        unsigned char r = other->part.FUN_0040bc20();
+        unsigned char r = other->part.ExtraDataList_GetTerminalLockState();
         if (r == 0xfe)
             return true;
         if (r != 0xff)
@@ -15940,6 +15965,7 @@ bool FUN_004a85a0_Obj::BGSTerminal_IsUnlocked(Other4a85a0* other)
 }   // namespace f3m_004a85a0
 
 // @f3 0x004aa0f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004aa0f0 {
 class Actor;
 struct Process {
@@ -16228,7 +16254,7 @@ public:
     virtual bool IsPlayerReady();
     char unk04[0x38];
     Process* unk3C;
-    bool FUN_006f6ff0();
+    bool Actor_IsAlarmed();
 };
 extern Actor* DAT_0107a104;
 
@@ -16236,13 +16262,13 @@ struct Detector {
     int unk00;
     Process* unk04;
     Package* unk08;
-    bool FUN_004a9f60(Actor* actor, int value);
-    bool FUN_004aa0f0(Actor* actor, int unused, bool flag);
+    bool DoorLock_IsAnOwner(Actor* actor, int value);
+    bool DoorLock_CanActorIgnoreDoorLock(Actor* actor, int unused, bool flag);
 };
 
 // pdb: DoorLock::CanActorIgnoreDoorLock | DoorLock.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apActor, abactivate, abmovement
-bool Detector::FUN_004aa0f0(Actor* actor, int unused, bool flag)
+bool Detector::DoorLock_CanActorIgnoreDoorLock(Actor* actor, int unused, bool flag)
 {
     bool result = false;
     if (actor) {
@@ -16256,9 +16282,9 @@ bool Detector::FUN_004aa0f0(Actor* actor, int unused, bool flag)
             else if (unk04->TESObjectCELL_IsActorCellOwner(actor))
                 result = true;
         }
-        else if (actor != DAT_0107a104 && FUN_004a9f60(actor, 1))
+        else if (actor != DAT_0107a104 && DoorLock_IsAnOwner(actor, 1))
             result = true;
-        else if (actor->IsActor() && actor->FUN_006f6ff0())
+        else if (actor->IsActor() && actor->Actor_IsAlarmed())
             result = true;
         else if (actor == DAT_0107a104 && DAT_0107a104->IsPlayerReady() && unk04 && unk08 && unk08->unk00 != 'd') {
             unsigned char flags = unk04->unk24;
@@ -16285,17 +16311,17 @@ public:
     int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C;
     int unk80; int unk84;
     int unk88;
-    bool FUN_004b39c0(TESForm* other);
-    bool FUN_004a79e0(TESForm* other);
+    bool TESObjectACTI_Compare(TESForm* other);
+    bool BGSTalkingActivator_Compare(TESForm* other);
 };
 // pdb: BGSTalkingActivator::Compare | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool BGSTalkingActivator::FUN_004a79e0(TESForm* source)
+bool BGSTalkingActivator::BGSTalkingActivator_Compare(TESForm* source)
 {
     BGSTalkingActivator* other = dynamic_cast<BGSTalkingActivator*>(source);
     if (!other)
         return true;
-    if (FUN_004b39c0(source))
+    if (TESObjectACTI_Compare(source))
         return true;
     if (unk88 != other->unk88)
         return true;
@@ -16315,7 +16341,7 @@ struct NameString
     unsigned short capacity;
     NameString() : data(0), length(0), capacity(0) {}
     ~NameString();
-    bool FUN_004019c0(const char* text, unsigned short size);
+    bool BSStringT_Set(const char* text, unsigned short size);
     int Compare(const char* text) const
     {
         if (text && data)
@@ -16327,7 +16353,7 @@ struct NameString
     NameString& operator=(const char* text)
     {
         if (Compare(text))
-            FUN_004019c0(text, 0);
+            BSStringT_Set(text, 0);
         return *this;
     }
 };
@@ -16390,10 +16416,10 @@ public:
     Mat_4bbdf0 m_Rotate;
     Pt_4bbdf0 m_Translate;
     float m_fScale;
-    Pt_4bbdf0 FUN_004bbdf0(const Pt_4bbdf0& kP) const;
+    Pt_4bbdf0 NiTransform_OperatorMultiply(const Pt_4bbdf0& kP) const;
 };
 // pdb: NiTransform::operator* | TESObjectREFR_ExtraData.obj | tesv_win, call_seq, medium
-Pt_4bbdf0 Xform_4bbdf0::FUN_004bbdf0(const Pt_4bbdf0& kP) const
+Pt_4bbdf0 Xform_4bbdf0::NiTransform_OperatorMultiply(const Pt_4bbdf0& kP) const
 {
     return ((m_Rotate * kP) * m_fScale) + m_Translate;
 }
@@ -16402,7 +16428,7 @@ Pt_4bbdf0 Xform_4bbdf0::FUN_004bbdf0(const Pt_4bbdf0& kP) const
 
 // @f3 0x004a3790
 namespace f3m_004a3790 {
-// FUN_004a3790: thiscall(TESForm* form), dynamic_cast to BGSAddonNode, copy 3 dwords from it.
+// BGSAddonNode_Copy: thiscall(TESForm* form), dynamic_cast to BGSAddonNode, copy 3 dwords from it.
 class TESForm {
 public:
     virtual ~TESForm() {}
@@ -16459,16 +16485,16 @@ public:
     int unk50;
     int unk54;
     int unk58;
-    void FUN_00454480(BGSAddonNode* node);
-    void FUN_004a3790(TESForm* form);
+    void TESForm_CopyAllComponents(BGSAddonNode* node);
+    void BGSAddonNode_Copy(TESForm* form);
 };
 
 // pdb: BGSAddonNode::Copy | BGSAddonNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void FUN_004a3790_owner_stub::FUN_004a3790(TESForm* form) {
+void FUN_004a3790_owner_stub::BGSAddonNode_Copy(TESForm* form) {
     BGSAddonNode* node = dynamic_cast<BGSAddonNode*>(form);
     if (node) {
-        FUN_00454480(node);
+        TESForm_CopyAllComponents(node);
         unk50 = node->unk50;
         unk54 = node->unk54;
         unk58 = node->unk58;
@@ -16479,9 +16505,9 @@ void FUN_004a3790_owner_stub::FUN_004a3790(TESForm* form) {
 // @f3 0x004aa330
 namespace f3m_004aa330 {
 struct Owner1073;
-struct ComponentA1073 { int head00; void FUN_0044ab80(Owner1073* owner); };
-struct ComponentB1073 { int head00; void FUN_00458ea0(Owner1073* owner); };
-struct ComponentC1073 { int head00; void FUN_0044e680(Owner1073* owner); };
+struct ComponentA1073 { int head00; void BGSDestructibleObjectForm_InitItem(Owner1073* owner); };
+struct ComponentB1073 { int head00; void TESModelTextureSwap_InitItem(Owner1073* owner); };
+struct ComponentC1073 { int head00; void BGSPickupPutdownSounds_InitItem(Owner1073* owner); };
 struct Owner1073 {
     int unk00, unk04;
     unsigned int flags08;
@@ -16520,16 +16546,16 @@ struct Owner1073 {
     int unk8C;
     ComponentC1073 component90;
     void TESForm_SetInitialized(bool flag);
-    void FUN_004aa330();
+    void TESCasinoChips_InitItem();
 };
 // pdb: TESCasinoChips::InitItem | TESCasinoChips.obj | fnv360_0822_retail, caller_sim, medium
-void Owner1073::FUN_004aa330() {
+void Owner1073::TESCasinoChips_InitItem() {
     unsigned int flags = flags08;
     flags >>= 3;
     if (!((unsigned char)flags & 1)) {
-        component88.FUN_0044ab80(this);
-        component3C.FUN_00458ea0(this);
-        component90.FUN_0044e680(this);
+        component88.BGSDestructibleObjectForm_InitItem(this);
+        component3C.TESModelTextureSwap_InitItem(this);
+        component90.BGSPickupPutdownSounds_InitItem(this);
         TESForm_SetInitialized(true);
     }
 }
@@ -16564,7 +16590,7 @@ struct Stream1077 {
     unsigned char flags17;
     void FUN_006e0750(void* data, int size);
 };
-struct Component1077 { int head00; void FUN_0045bef0(Stream1077* stream); };
+struct Component1077 { int head00; void TESValueForm_LoadGame_2(Stream1077* stream); };
 struct Owner1077 {
     int unk00;
     int unk04;
@@ -16615,14 +16641,14 @@ struct Owner1077 {
     int unkB8;
     int unkBC;
     unsigned char unkC0, valueC1;
-    void FUN_00454390(Stream1077* stream);
-    void FUN_004b60c0(Stream1077* stream);
+    void TESForm_LoadGame(Stream1077* stream);
+    void TESObjectBOOK_LoadGame_2(Stream1077* stream);
 };
 // pdb: TESObjectBOOK::LoadGame | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner1077::FUN_004b60c0(Stream1077* stream) {
-    FUN_00454390(stream);
-    component84.FUN_0045bef0(stream);
+void Owner1077::TESObjectBOOK_LoadGame_2(Stream1077* stream) {
+    TESForm_LoadGame(stream);
+    component84.TESValueForm_LoadGame_2(stream);
     unsigned int flags = *reinterpret_cast<const unsigned int*>(&stream->flags17);
     flags >>= 5;
     if ((unsigned char)flags & 1) stream->FUN_006e0750(&valueC1, 1);
@@ -16630,41 +16656,42 @@ void Owner1077::FUN_004b60c0(Stream1077* stream) {
 }   // namespace f3m_004b60c0
 
 // @f3 0x004ad610
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004ad610 {
 struct FUN_004ad610_obj {
-    void FUN_004547d0();
-    void FUN_00456390();
-    void FUN_00458e40(int, int, int);
-    void FUN_0045a6b0();
-    void FUN_0044a890();
-    void FUN_00459640();
-    void FUN_00454860();
+    void TESForm_StartForm();
+    void TESFullName_Save();
+    void TESModelTextureSwap_Save(int, int, int);
+    void TESScriptableForm_Save();
+    void BGSDestructibleObjectForm_Save();
+    void TESProduceForm_Save();
+    void TESForm_CloseForm();
 };
 
 struct FUN_004ad610_cls {
     int unk00;
-    void FUN_004ad610();
+    void TESFlora_Save();
 };
 
 // pdb: TESFlora::Save | TESFlora.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: TESFlora::Activate)
-void FUN_004ad610_cls::FUN_004ad610()
+void FUN_004ad610_cls::TESFlora_Save()
 {
     char* base = reinterpret_cast<char*>(this);
 
-    reinterpret_cast<FUN_004ad610_obj*>(this)->FUN_004547d0();
+    reinterpret_cast<FUN_004ad610_obj*>(this)->TESForm_StartForm();
 
-    reinterpret_cast<FUN_004ad610_obj*>(base + 0x30)->FUN_00456390();
+    reinterpret_cast<FUN_004ad610_obj*>(base + 0x30)->TESFullName_Save();
 
-    reinterpret_cast<FUN_004ad610_obj*>(base + 0x3C)->FUN_00458e40(
+    reinterpret_cast<FUN_004ad610_obj*>(base + 0x3C)->TESModelTextureSwap_Save(
         0x4C444F4D, 0x54444F4D, 0x53444F4D);
 
-    reinterpret_cast<FUN_004ad610_obj*>(base + 0x5C)->FUN_0045a6b0();
+    reinterpret_cast<FUN_004ad610_obj*>(base + 0x5C)->TESScriptableForm_Save();
 
-    reinterpret_cast<FUN_004ad610_obj*>(base + 0x68)->FUN_0044a890();
+    reinterpret_cast<FUN_004ad610_obj*>(base + 0x68)->BGSDestructibleObjectForm_Save();
 
-    reinterpret_cast<FUN_004ad610_obj*>(base - 0x0C)->FUN_00459640();
+    reinterpret_cast<FUN_004ad610_obj*>(base - 0x0C)->TESProduceForm_Save();
 
-    reinterpret_cast<FUN_004ad610_obj*>(base)->FUN_00454860();
+    reinterpret_cast<FUN_004ad610_obj*>(base)->TESForm_CloseForm();
 }
 }   // namespace f3m_004ad610
 
@@ -16694,10 +16721,10 @@ struct Owner1091 {
     int value50;
     float value54, value58, value5C, value60;
     unsigned char flag64;
-    void FUN_004ae5d0();
+    void TESGrass_InitializeData();
 };
 // pdb: TESGrass::InitializeData | TESGrass.obj | fnv360_0822_retail, vtable, medium
-void Owner1091::FUN_004ae5d0() {
+void Owner1091::TESGrass_InitializeData() {
     value54 = 32.0f;
     first48 = 0x1e;
     flag49 = 0;
@@ -16760,15 +16787,15 @@ FUN_004afb10::~FUN_004afb10() {
 // @f3 0x004a2050
 namespace f3m_004a2050 {
 struct Pair1098 { float first00, second04; void FUN_004a2270(); };
-struct Owner1098 { void FUN_004a1d00(int key, const Pair1098* pair, int extra); void FUN_004a2050(int key, const Pair1098* source, int extra); };
+struct Owner1098 { void TESRegionList_GetDerivedData(int key, const Pair1098* pair, int extra); void TESRegionList_GetDerivedData_2(int key, const Pair1098* source, int extra); };
 // pdb: TESRegionList::GetDerivedData | TESRegionList.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeFind, arPoint, apWorldSpace
-void Owner1098::FUN_004a2050(int key, const Pair1098* source, int extra) {
+void Owner1098::TESRegionList_GetDerivedData_2(int key, const Pair1098* source, int extra) {
     Pair1098 pair;
     pair.FUN_004a2270();
     pair.first00 = source->first00;
     pair.second04 = source->second04;
-    FUN_004a1d00(key, &pair, extra);
+    TESRegionList_GetDerivedData(key, &pair, extra);
 }
 }   // namespace f3m_004a2050
 
@@ -16776,7 +16803,7 @@ void Owner1098::FUN_004a2050(int key, const Pair1098* source, int extra) {
 namespace f3m_004a7c10 {
 class FUN_004a7c10_Obj {
 public:
-    int __thiscall FUN_004a7c10(int a2);
+    int __thiscall BGSTalkingActivator_SetTempRef(int a2);
     virtual void _v00(); virtual void _v01(); virtual void _v02(); virtual void _v03();
     virtual void _v04(); virtual void _v05(); virtual void _v06(); virtual void _v07();
     virtual void _v08(); virtual void _v09(); virtual void _v0a(); virtual void _v0b();
@@ -16796,7 +16823,7 @@ inline int FUN_004a7c10_Obj::_v4c(char* arg){ return 0; }
 
 // pdb: BGSTalkingActivator::SetTempRef | BGSTalkingActivator.obj | fnv360_0721_beta, objrun, medium
 // pdb params: pref
-int FUN_004a7c10_Obj::FUN_004a7c10(int a2)
+int FUN_004a7c10_Obj::BGSTalkingActivator_SetTempRef(int a2)
 {
     int result = 0;
     int v4;
@@ -16863,22 +16890,22 @@ struct FUN_004a4060_Obj {
     int unkA8;
     int unkAC;
 
-    unsigned char FUN_004b9d50(FUN_004a4060_Obj* other);
-    unsigned char __thiscall FUN_004a4060(int value);
+    unsigned char TESObjectMISC_Compare(FUN_004a4060_Obj* other);
+    unsigned char __thiscall BGSConstructibleObject_Compare(int value);
 };
 
-FUN_004a4060_Obj* __cdecl FUN_00c0050a(int value, int a2, int a3, int a4, int a5);
+FUN_004a4060_Obj* __cdecl __RTDynamicCast_2(int value, int a2, int a3, int a4, int a5);
 
 // pdb: BGSConstructibleObject::Compare | BGSConstructibleObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-unsigned char __thiscall FUN_004a4060_Obj::FUN_004a4060(int value)
+unsigned char __thiscall FUN_004a4060_Obj::BGSConstructibleObject_Compare(int value)
 {
-    FUN_004a4060_Obj* other = FUN_00c0050a(value, 0, 0xf46078, 0xf4d664, 0);
+    FUN_004a4060_Obj* other = __RTDynamicCast_2(value, 0, 0xf46078, 0xf4d664, 0);
 
     if (other == 0)
         return 1;
 
-    if (FUN_004b9d50(other) != 0)
+    if (TESObjectMISC_Compare(other) != 0)
         return 1;
 
     if (unkA8 != other->unkA8)
@@ -17031,11 +17058,11 @@ struct FUN_004ab230_cls {
     unsigned int unk48;
     unsigned int unk4c;
     unsigned int unk50;
-    void FUN_004ab230();
+    void AdvancedCombatStyleData_Endian();
 };
 
 // pdb: AdvancedCombatStyleData::Endian | TESCombatStyle.obj | fnv360_0822_retail, call_seq, medium
-void FUN_004ab230_cls::FUN_004ab230()
+void FUN_004ab230_cls::AdvancedCombatStyleData_Endian()
 {
     *(volatile unsigned int*)&unk00 = _byteswap_ulong(*(volatile unsigned int*)&unk00);
     *(volatile unsigned int*)&unk04 = _byteswap_ulong(*(volatile unsigned int*)&unk04);
@@ -17064,10 +17091,10 @@ void FUN_004ab230_cls::FUN_004ab230()
 // @f3 0x004a19b0
 namespace f3m_004a19b0 {
 struct Node1113 { void* value00; Node1113* next04; void FUN_0061c430(void** value); };
-struct Owner1113 { int unk00; Node1113 head04; int unk0C; unsigned int count10; bool FUN_004a19b0(void* value); };
+struct Owner1113 { int unk00; Node1113 head04; int unk0C; unsigned int count10; bool TESRegionGrassObjectList_Add(void* value); };
 // pdb: TESRegionGrassObjectList::Add | TESRegionGrassObjectList.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject
-bool Owner1113::FUN_004a19b0(void* value) {
+bool Owner1113::TESRegionGrassObjectList_Add(void* value) {
     if (value) {
         Node1113* node = &head04;
         while (node) {
@@ -17094,7 +17121,7 @@ struct Model1114 {
     int unk14;
     int unk18;
     int unk1C;
-    void FUN_00458e40(unsigned int model, unsigned int texture, unsigned int slots);
+    void TESModelTextureSwap_Save(unsigned int model, unsigned int texture, unsigned int slots);
 };
 struct Data1114 { int unk00, unk04, unk08; unsigned int id0C; };
 struct Owner1114 {
@@ -17106,16 +17133,16 @@ struct Owner1114 {
     int unk14;
     Model1114 model18;
     Data1114* data38;
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004b4300();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void TESObjectANIO_Save();
 };
 // pdb: TESObjectANIO::Save | TESObjectANIO.obj | fnv360_0822_retail, vtable, medium
-void Owner1114::FUN_004b4300() {
-    FUN_004547d0();
-    model18.FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    if (data38) FUN_00454890(0x41544144, data38->id0C);
-    FUN_00454860();
+void Owner1114::TESObjectANIO_Save() {
+    TESForm_StartForm();
+    model18.TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    if (data38) TESForm_AddChunk(0x41544144, data38->id0C);
+    TESForm_CloseForm();
 }
 }   // namespace f3m_004b4300
 
@@ -17123,7 +17150,7 @@ void Owner1114::FUN_004b4300() {
 namespace n1119 {
 struct Manager1119 { void FUN_006db490(void* data, int size); };
 extern Manager1119* DAT_01079ca4;
-struct Component1119 { int head00; void FUN_0045bea0(unsigned int flags, void* argument); };
+struct Component1119 { int head00; void TESValueForm_LoadGame(unsigned int flags, void* argument); };
 struct Owner1119 {
     int unk00;
     int unk04;
@@ -17174,25 +17201,26 @@ struct Owner1119 {
     int unkB8;
     int unkBC;
     unsigned char unkC0, valueC1;
-    void FUN_00455410(unsigned int flags, void* argument);
-    void FUN_004b6040(unsigned int flags, void* argument);
+    void TESForm_LoadGame_2(unsigned int flags, void* argument);
+    void TESObjectBOOK_LoadGame(unsigned int flags, void* argument);
 };
 // pdb: TESObjectBOOK::LoadGame | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags, aiCurrentFlags
-void Owner1119::FUN_004b6040(unsigned int flags, void* argument) {
-    FUN_00455410(flags, argument);
-    component84.FUN_0045bea0(flags, argument);
+void Owner1119::TESObjectBOOK_LoadGame(unsigned int flags, void* argument) {
+    TESForm_LoadGame_2(flags, argument);
+    component84.TESValueForm_LoadGame(flags, argument);
     if (flags & 0x20) DAT_01079ca4->FUN_006db490(&valueC1, 1);
 }
 }
 
 // @f3 0x004bfc70
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004bfc70 {
-// FUN_004bfc70: thiscall (this = owner) with one stack arg (reader object).
-// Calls stdcall FUN_00454390(reader), then reads bit 1 of the dword at reader+0x17
+// BGSEncounterZone_LoadGame: thiscall (this = owner) with one stack arg (reader object).
+// Calls stdcall TESForm_LoadGame(reader), then reads bit 1 of the dword at reader+0x17
 // (1-byte temp zeroed, Read(&tmp,1)), then if bit 31 is set: virtual kind >= 8 ? Read(owner+0x20,0x10) : Read(buf,8).
 
-void __stdcall FUN_00454390(int value);
+void __stdcall TESForm_LoadGame(int value);
 
 struct FUN_004bfc70_Reader {
     virtual unsigned char GetKind();
@@ -17220,13 +17248,13 @@ struct FUN_004bfc70_Owner {
     int unk28;
     int unk2c;
 
-    void __thiscall FUN_004bfc70(FUN_004bfc70_Reader* r);
+    void __thiscall BGSEncounterZone_LoadGame(FUN_004bfc70_Reader* r);
 };
 
 // pdb: BGSEncounterZone::LoadGame | BGSEncounterZone.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSEncounterZone::ShouldReset)
 // pdb params: apLoadGameBuffer
-void FUN_004bfc70_Owner::FUN_004bfc70(FUN_004bfc70_Reader* r) {
-    FUN_00454390((int)r);
+void FUN_004bfc70_Owner::BGSEncounterZone_LoadGame(FUN_004bfc70_Reader* r) {
+    TESForm_LoadGame((int)r);
     unsigned int flags = *(unsigned int*)((char*)r + 0x17);
     if ((unsigned char)(flags >> 1) & 1) {
         unsigned char tmp = 0;
@@ -17246,16 +17274,16 @@ void FUN_004bfc70_Owner::FUN_004bfc70(FUN_004bfc70_Reader* r) {
 // @f3 0x004bc8a0
 extern char DAT_00f47aa8, DAT_00f47ac4;
 namespace f3m_004bc8a0 {
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* base, const void* target, int flags);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* base, const void* target, int flags);
 struct Owner1120 {
-    void FUN_004b2430(int first, void* object, int third, int fourth, int fifth);
-    void FUN_004bc8a0(int first, void* object, int third, int fourth, int fifth);
+    void TESBoundObject_Activate(int first, void* object, int third, int fourth, int fifth);
+    void TESObjectWEAP_Activate(int first, void* object, int third, int fourth, int fifth);
 };
 // pdb: TESObjectWEAP::Activate | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount
-void Owner1120::FUN_004bc8a0(int first, void* object, int third, int fourth, int fifth) {
-    FUN_00c0050a(object, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
-    FUN_004b2430(first, object, third, fourth, fifth);
+void Owner1120::TESObjectWEAP_Activate(int first, void* object, int third, int fourth, int fifth) {
+    __RTDynamicCast_2(object, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
+    TESBoundObject_Activate(first, object, third, fourth, fifth);
 }
 }   // namespace f3m_004bc8a0
 
@@ -17275,11 +17303,11 @@ struct FUN_004a2990_cls {
     int unk14;
     int unk18;
     float unk1c;
-    float FUN_004a2990();
+    float TESRegionPointList_GetMaxY();
 };
 
 // pdb: TESRegionPointList::GetMaxY | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
-float FUN_004a2990_cls::FUN_004a2990()
+float FUN_004a2990_cls::TESRegionPointList_GetMaxY()
 {
     float best = -3.4028234663852886e+38f;
     if (unk1c > -3.4028234663852886e+38)
@@ -17301,22 +17329,22 @@ float FUN_004a2990_cls::FUN_004a2990()
 namespace f3m_004b38b0 {
 struct FUN_004b38b0_Sub30 {
     int unk00, unk04, unk08;
-    void FUN_00456390();
+    void TESFullName_Save();
 };
 
 struct FUN_004b38b0_Sub3c {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    void FUN_00458e40(unsigned int a, unsigned int b, unsigned int c);
+    void TESModelTextureSwap_Save(unsigned int a, unsigned int b, unsigned int c);
 };
 
 struct FUN_004b38b0_Sub5c {
     int unk00, unk04, unk08;
-    void FUN_0045a6b0();
+    void TESScriptableForm_Save();
 };
 
 struct FUN_004b38b0_Sub68 {
     int unk00, unk04, unk08;
-    void FUN_0044a890();
+    void BGSDestructibleObjectForm_Save();
 };
 
 struct FUN_004b38b0_Rec {
@@ -17334,34 +17362,34 @@ struct FUN_004b38b0_cls {
     FUN_004b38b0_Rec* unk78;
     FUN_004b38b0_Rec* unk7c;
     FUN_004b38b0_Rec* unk80;
-    void FUN_004b38b0();
-    void FUN_004547d0();
-    void FUN_00454860();
+    void TESObjectACTI_Save();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
 };
 
-void __cdecl FUN_00454890(unsigned int tag, int value);
+void __cdecl TESForm_AddChunk(unsigned int tag, int value);
 
 // pdb: TESObjectACTI::Save | TESObjectACTI.obj | fnv360_0822_retail, vtable, medium
-void FUN_004b38b0_cls::FUN_004b38b0()
+void FUN_004b38b0_cls::TESObjectACTI_Save()
 {
-    FUN_004547d0();
-    unk30.FUN_00456390();
-    unk3c.FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    unk5c.FUN_0045a6b0();
-    unk68.FUN_0044a890();
+    TESForm_StartForm();
+    unk30.TESFullName_Save();
+    unk3c.TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    unk5c.TESScriptableForm_Save();
+    unk68.BGSDestructibleObjectForm_Save();
     if (unk74 != 0) {
-        FUN_00454890(0x4d414e53, unk74->value);
+        TESForm_AddChunk(0x4d414e53, unk74->value);
     }
     if (unk78 != 0) {
-        FUN_00454890(0x4d414e56, unk78->value);
+        TESForm_AddChunk(0x4d414e56, unk78->value);
     }
     if (unk7c != 0) {
-        FUN_00454890(0x4d414e57, unk7c->value);
+        TESForm_AddChunk(0x4d414e57, unk7c->value);
     }
     if (unk80 != 0) {
-        FUN_00454890(0x4d414e52, unk80->value);
+        TESForm_AddChunk(0x4d414e52, unk80->value);
     }
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 }   // namespace f3m_004b38b0
 
@@ -17384,12 +17412,12 @@ struct ProcessB23
 
 struct MgrB23
 {
-    void FUN_00429640(void* p, int a, int b);
+    void ModelLoader_ReleaseModel(void* p, int a, int b);
 };
 
 extern MgrB23* DAT_0106ca70;
 
-void* FUN_00457c30(void* p);
+void* TESModel_GetModel(void* p);
 
 class ActorB23
 {
@@ -17408,15 +17436,15 @@ class ActorB23
     virtual void vf160(); virtual void vf164(); virtual void vf168(); virtual void vf16C(); virtual void vf170();
     virtual ProcessB23* Get174(bool arg);
 
-    bool FUN_004b23c0(int unk);
+    bool TESBoundObject_ReplaceModel_2(int unk);
 };
 
 // pdb: TESBoundObject::ReplaceModel | TESObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pfilename
-bool ActorB23::FUN_004b23c0(int unk)
+bool ActorB23::TESBoundObject_ReplaceModel_2(int unk)
 {
-    void* r = FUN_00457c30(this);
-    DAT_0106ca70->FUN_00429640(r, 1, 1);
+    void* r = TESModel_GetModel(this);
+    DAT_0106ca70->ModelLoader_ReleaseModel(r, 1, 1);
     ProcessB23* process = Get174(false);
     process->FUN_008268a0();
     ParamsB23 params;
@@ -17471,8 +17499,8 @@ public:
     int unk7C;
     int unk80;
     int unk84;
-    bool FUN_00454550(TESForm* other);
-    bool FUN_004addb0(TESForm* other);
+    bool TESForm_CompareAllComponents(TESForm* other);
+    bool TESFurniture_Compare(TESForm* other);
 };
 
 class TESFurniture : public TESForm
@@ -17483,12 +17511,12 @@ public:
 
 // pdb: TESFurniture::Compare | TESFurniture.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool TESForm::FUN_004addb0(TESForm* other)
+bool TESForm::TESFurniture_Compare(TESForm* other)
 {
     TESFurniture* f = dynamic_cast<TESFurniture*>(other);
     if (!f)
         return true;
-    if (FUN_00454550(f))
+    if (TESForm_CompareAllComponents(f))
         return true;
     return unk84 != f->unk84 ? true : false;
 }
@@ -17496,18 +17524,18 @@ bool TESForm::FUN_004addb0(TESForm* other)
 
 // @f3 0x004aaec0
 namespace f3m_004aaec0 {
-// FUN_004aaec0: copy three sub-blocks from a looked-up source, or zero them if none.
+// TESCombatStyle_InitializeData: copy three sub-blocks from a looked-up source, or zero them if none.
 char* __cdecl TESForm_GetFormByNumericID(int id);
 void* __cdecl FUN_00bffa60(void* dst, const void* src, unsigned int n);
 void* __cdecl FUN_00c00610(void* dst, int value, unsigned int n);
 
 class Owner {
 public:
-    void FUN_004aaec0();
+    void TESCombatStyle_InitializeData();
 };
 
 // pdb: TESCombatStyle::InitializeData | TESCombatStyle.obj | fnv360_0822_retail, vtable, medium
-void Owner::FUN_004aaec0() {
+void Owner::TESCombatStyle_InitializeData() {
     char* self = reinterpret_cast<char*>(this);
     char* src = TESForm_GetFormByNumericID(0x3d);
     if (src != 0) {
@@ -17533,8 +17561,8 @@ public:
     int unk04;
     int unk08;
     Obj4a17a0(int a, int b) : unk04(a), unk08(b) {}
-    static void* operator new(size_t bytes) { return f3m_004a1050::DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* memory) { f3m_004a1050::DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(size_t bytes) { return f3m_004a1050::DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* memory) { f3m_004a1050::DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 
 class Host4a17a0
@@ -17558,6 +17586,7 @@ Obj4a17a0* Host4a17a0::TESRegionGrassObject_Copy(Obj4a17a0* p)
 }   // namespace f3m_004a17a0
 
 // @f3 0x004a2160
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_004a2160 {
 struct Vector1166 {
@@ -17566,7 +17595,7 @@ struct Vector1166 {
 };
 // pdb: TESRegionObject::ConvertNormalToAngle | TESRegionObject.obj | fnv360_0822_debug, call_gap, low
 // pdb params: aNormal
-float __cdecl FUN_004a2160(Vector1166 input) {
+float __cdecl TESRegionObject_ConvertNormalToAngle(Vector1166 input) {
  Vector1166 value=input;
  float& x=input.x;
  x=value.NiPoint3_UnitizeGetLength();
@@ -17579,10 +17608,10 @@ float __cdecl FUN_004a2160(Vector1166 input) {
 namespace f3m_004b2790 {
 struct List1169;
 struct Node1169 { int unk00,unk04,unk08,unk0C,unk10,unk14; List1169* owner; Node1169* previous; Node1169* next; };
-struct List1169 { int count; Node1169* head; Node1169* tail; void FUN_004b2790(Node1169*); };
+struct List1169 { int count; Node1169* head; Node1169* tail; void TESObjectList_lnk_Remove(Node1169*); };
 // pdb: TESObjectList::lnk_Remove | TESObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: lpNode
-void List1169::FUN_004b2790(Node1169* node) {
+void List1169::TESObjectList_lnk_Remove(Node1169* node) {
  if(node==head)head=head->next;
  if(node==tail)tail=tail->previous;
  if(node->previous)node->previous->next=node->next;
@@ -17597,13 +17626,13 @@ namespace f3m_004a4770 {
 extern "C" unsigned int __cdecl strlen(const char*);
 struct Entry1171 { unsigned char enabled,unk01,unk02,unk03; const char* text; };
 void __cdecl FUN_004a4190(Entry1171*);
-struct List1171 { void FUN_00635dd0(Entry1171*,void (__cdecl*)(Entry1171*)); };
-struct Owner1171 { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; List1171 list1C; bool FUN_004a4770(Entry1171*); };
+struct List1171 { void BSSimpleList_Insert(Entry1171*,void (__cdecl*)(Entry1171*)); };
+struct Owner1171 { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; List1171 list1C; bool BGSDebris_AddDebrisData(Entry1171*); };
 // pdb: BGSDebris::AddDebrisData | BGSDebris.obj | fnv360_0822_retail, call_seq, high
 // pdb params: apDebrisData
-bool Owner1171::FUN_004a4770(Entry1171* entry) {
+bool Owner1171::BGSDebris_AddDebrisData(Entry1171* entry) {
  if(entry && entry->enabled && entry->text && strlen(entry->text)) {
-  list1C.FUN_00635dd0(entry,FUN_004a4190);
+  list1C.BSSimpleList_Insert(entry,FUN_004a4190);
   return true;
  }
  return false;
@@ -17647,12 +17676,12 @@ float __stdcall TESFurniture_GetMarkerHeadingOffset(unsigned int index)
 // @f3 0x004b2430
 extern char DAT_00f47ac4,DAT_00f47aa8;
 namespace f3m_004b2430 {
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Target1183 { virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02C(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03C(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04C(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05C(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06C(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07C(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08C(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09C(); virtual void v0A0(); virtual void v0A4(); virtual void v0A8(); virtual void v0AC(); virtual void v0B0(); virtual void v0B4(); virtual void v0B8(); virtual void v0BC(); virtual void v0C0(); virtual void v0C4(); virtual void v0C8(); virtual void v0CC(); virtual void v0D0(); virtual void v0D4(); virtual void v0D8(); virtual void v0DC(); virtual void v0E0(); virtual void v0E4(); virtual void v0E8(); virtual void v0EC(); virtual void v0F0(); virtual void v0F4(); virtual void v0F8(); virtual void v0FC(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10C(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11C(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12C(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13C(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14C(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15C(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16C(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17C(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18C(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19C(); virtual void v1A0(); virtual void v1A4(); virtual void v1A8(); virtual void v1AC(); virtual void v1B0(); virtual void v1B4(); virtual void v1B8(); virtual void v1BC(); virtual void v1C0(); virtual void v1C4(); virtual void v1C8(); virtual void v1CC(); virtual void v1D0(); virtual void v1D4(); virtual void v1D8(); virtual void v1DC(); virtual void v1E0(); virtual void v1E4(); virtual void v1E8(); virtual void v1EC(); virtual void v1F0(); virtual void v1F4(); virtual void v1F8(); virtual void v1FC(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20C(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21C(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22C(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23C(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24C(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25C(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26C(); virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27C(); virtual void v280(); virtual void v284(); virtual void v288(); virtual void v28C(); virtual void v290(); virtual void v294(); virtual void v298(); virtual void v29C(); virtual void v2A0(); virtual void v2A4(); virtual void v2A8(); virtual void v2AC(); virtual void v2B0(); virtual void v2B4(); virtual void v2B8(); virtual void v2BC(); virtual void v2C0(); virtual void v2C4(); virtual void v2C8(); virtual void v2CC(); virtual void v2D0(); virtual void v2D4(); virtual void v2D8(); virtual void v2DC(); virtual void v2E0(); virtual void v2E4(); virtual void v2E8(); virtual void v2EC(); virtual void v2F0(); virtual void v2F4(); virtual void v2F8(); virtual void v2FC(); virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30C(); virtual void v310(); virtual void v314(); virtual void v318(); virtual void v31C(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32C(); virtual void v330(); virtual void v334(); virtual void v338(); virtual void v33C(); virtual void v340(); virtual void v344(); virtual void v348(); virtual void v34C(); virtual void v350(); virtual void v354(); virtual void v358(); virtual void v35C(); virtual void v360(); virtual void v364(); virtual void v368(); virtual void v36C(); virtual void v370(); virtual void v374(); virtual void v378(); virtual void v37C(); virtual void v380(); virtual void v384(); virtual void v388(); virtual void v38C(); virtual void v390(); virtual void v394(); virtual void v398(); virtual void v39C(); virtual void v3A0(); virtual void v3A4(); virtual void v3A8(); virtual void v3AC(); virtual void v3B0(); virtual void v3B4(); virtual void v3B8(); virtual void v3BC(); virtual void v3C0(); virtual void v3C4(); virtual void v3C8(); virtual void Apply(void*,int,int); };
 // pdb: TESBoundObject::Activate | TESObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount
-bool __stdcall FUN_004b2430(void* first,void* input,int third,int fourth,int fifth) {
- Target1183* target=(Target1183*)FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+bool __stdcall TESBoundObject_Activate(void* first,void* input,int third,int fourth,int fifth) {
+ Target1183* target=(Target1183*)__RTDynamicCast_2(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
  if(target && first) { target->Apply(first,fifth,third); return true; }
  return false;
 }
@@ -17707,14 +17736,14 @@ struct FUN_004bf8b0_Obj {
     int unk18;
     int unk1C;
 
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004bf8b0();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void BGSEncounterZone_Save();
 };
 
 // pdb: BGSEncounterZone::Save | BGSEncounterZone.obj | fnv360_0822_retail, vtable, medium
-void FUN_004bf8b0_Obj::FUN_004bf8b0() {
-    this->FUN_004547d0();
+void FUN_004bf8b0_Obj::BGSEncounterZone_Save() {
+    this->TESForm_StartForm();
 
     FUN_004bf8b0_Node* p = reinterpret_cast<FUN_004bf8b0_Node*>(this->unk18);
     if (p != 0) {
@@ -17728,7 +17757,7 @@ void FUN_004bf8b0_Obj::FUN_004bf8b0() {
         this->unk18 = (int)_byteswap_ulong((unsigned long)this->unk18);
     }
     this->unk18 = reinterpret_cast<int>(p);
-    this->FUN_00454860();
+    this->TESForm_CloseForm();
 }
 }   // namespace f3m_004bf8b0
 
@@ -17739,36 +17768,36 @@ namespace f3m_004b4da0 {
 void __cdecl TESForm___AddChunkData(unsigned int tag, void* p, unsigned int size);
 
 struct FUN_004b4da0_Obj {
-    void FUN_004547d0();
-    void FUN_00456390();
-    void FUN_0045a6b0();
-    void FUN_004539d0();
-    void FUN_00451950();
-    void FUN_0044a890();
-    void FUN_0044e830();
-    void FUN_00449e50();
-    void FUN_0044ced0();
-    void FUN_0044e5c0();
-    void FUN_00455860();
-    void FUN_00454860();
-    void FUN_004b4da0();
+    void TESForm_StartForm();
+    void TESFullName_Save();
+    void TESScriptableForm_Save();
+    void TESEnchantableForm_Save();
+    void TESBipedModelForm_Save();
+    void BGSDestructibleObjectForm_Save();
+    void BGSRepairItemList_Save();
+    void BGSBipedModelList_Save();
+    void BGSEquipType_Save();
+    void BGSPickupPutdownSounds_Save();
+    void TESForm_SaveData();
+    void TESForm_CloseForm();
+    void TESObjectARMO_Save();
 };
 
 // pdb: TESObjectARMO::Save | TESObjectARMO.obj | fnv360_0822_retail, vtable, medium
-void FUN_004b4da0_Obj::FUN_004b4da0() {
+void FUN_004b4da0_Obj::TESObjectARMO_Save() {
     char* base = reinterpret_cast<char*>(this);
 
-    this->FUN_004547d0();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x30)->FUN_00456390();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x3C)->FUN_0045a6b0();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x48)->FUN_004539d0();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x70)->FUN_00451950();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x14C)->FUN_0044a890();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x15C)->FUN_0044e830();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x164)->FUN_00449e50();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x154)->FUN_0044ced0();
-    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x16C)->FUN_0044e5c0();
-    this->FUN_00455860();
+    this->TESForm_StartForm();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x30)->TESFullName_Save();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x3C)->TESScriptableForm_Save();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x48)->TESEnchantableForm_Save();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x70)->TESBipedModelForm_Save();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x14C)->BGSDestructibleObjectForm_Save();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x15C)->BGSRepairItemList_Save();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x164)->BGSBipedModelList_Save();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x154)->BGSEquipType_Save();
+    reinterpret_cast<FUN_004b4da0_Obj*>(base + 0x16C)->BGSPickupPutdownSounds_Save();
+    this->TESForm_SaveData();
 
     if (DAT_0106dd0e != 0) {
         unsigned short* f = reinterpret_cast<unsigned short*>(base + 0x178);
@@ -17780,11 +17809,12 @@ void FUN_004b4da0_Obj::FUN_004b4da0() {
         *w = _byteswap_ushort(*w);
     }
 
-    this->FUN_00454860();
+    this->TESForm_CloseForm();
 }
 }   // namespace f3m_004b4da0
 
 // @f3 0x004bfc20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004bfc20 {
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 struct Buffer1199 {
@@ -17795,11 +17825,11 @@ struct Buffer1199 {
  void FUN_006e1830(const void*,unsigned int,int);
 };
 struct State1199 { int first,second,third,fourth; };
-struct Owner1199 { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; unsigned char unk1C,unk1D,flags1E,unk1F; State1199 state20; void FUN_00454370(Buffer1199*); void FUN_004bfc20(Buffer1199*); };
+struct Owner1199 { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; unsigned char unk1C,unk1D,flags1E,unk1F; State1199 state20; void TESForm_SaveGame(Buffer1199*); void BGSEncounterZone_SaveGame(Buffer1199*); };
 // pdb: BGSEncounterZone::SaveGame | BGSEncounterZone.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSEncounterZone::DetermineLevel)
 // pdb params: apSaveGameBuffer
-void Owner1199::FUN_004bfc20(Buffer1199* buffer) {
- FUN_00454370(buffer);
+void Owner1199::BGSEncounterZone_SaveGame(Buffer1199* buffer) {
+ TESForm_SaveGame(buffer);
  if(buffer->Flag1()) { bool flag=(flags1E&1)!=0; buffer->FUN_006e1830(&flag,1,0); }
  if(buffer->Flags()&0x80000000u)buffer->FUN_006e1830(&state20,16,0);
 }
@@ -17808,10 +17838,10 @@ void Owner1199::FUN_004bfc20(Buffer1199* buffer) {
 // @f3 0x004a3330
 namespace f3m_004a3330 {
 struct Lookup1209 { bool FUN_00bea7b0(unsigned int,void**); };
-struct Owner1209 { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual bool Apply(void*);virtual void v18();virtual void Finish(); unsigned char active04,unk05,unk06,unk07; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; void* context108;Lookup1209 lookup10C;bool FUN_004a3330(void*,unsigned int); };
+struct Owner1209 { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual bool Apply(void*);virtual void v18();virtual void Finish(); unsigned char active04,unk05,unk06,unk07; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; void* context108;Lookup1209 lookup10C;bool GameSettingCollection_ReadSetting_2(void*,unsigned int); };
 // pdb: GameSettingCollection::ReadSetting | XGameSetting.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile, apKey
-bool Owner1209::FUN_004a3330(void* input,unsigned int key) {
+bool Owner1209::GameSettingCollection_ReadSetting_2(void* input,unsigned int key) {
  bool result=false;
  active04=0;context108=input;input=0;
  lookup10C.FUN_00bea7b0(key,&input);
@@ -17868,11 +17898,11 @@ public:
     float unkA0;
     int unkA4;
 
-    void FUN_004a4bd0();
+    void BGSExplosion_InitializeData();
 };
 
 // pdb: BGSExplosion::InitializeData | BGSExplosion.obj | fnv360_0822_retail, vtable, medium
-void FUN_004a4bd0_Obj::FUN_004a4bd0()
+void FUN_004a4bd0_Obj::BGSExplosion_InitializeData()
 {
     float zero = 0.0f;
 
@@ -17958,11 +17988,11 @@ struct Target {
 struct Owner {
     char unk00[0x60];
     unsigned int flags;
-    int FUN_004a6890(Target* target);
+    int BGSProjectile_GetPreCloneCount(Target* target);
 };
 // pdb: BGSProjectile::GetPreCloneCount | BGSProjectile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apSourceWeapon
-int Owner::FUN_004a6890(Target* target)
+int Owner::BGSProjectile_GetPreCloneCount(Target* target)
 {
     unsigned int mode = flags & 0xf0000;
     int result = 5;
@@ -18066,21 +18096,21 @@ FUN_004a75d0::~FUN_004a75d0() {
 
 // @f3 0x004ba350
 namespace f3m_004ba350 {
-extern "C" void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+extern "C" void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 extern char DAT_00f46078;
 extern char DAT_00f49688;
 struct Obj {
-    char FUN_00454550(void* form);
-    bool FUN_004ba350(void* form);
+    char TESForm_CompareAllComponents(void* form);
+    bool TESObjectSTAT_Compare(void* form);
 };
 // pdb: TESObjectSTAT::Compare | TESObjectSTAT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Obj::FUN_004ba350(void* form)
+bool Obj::TESObjectSTAT_Compare(void* form)
 {
-    void* r = FUN_00c0050a(form, 0, &DAT_00f46078, &DAT_00f49688, 0);
+    void* r = __RTDynamicCast_2(form, 0, &DAT_00f46078, &DAT_00f49688, 0);
     if (!r)
         return true;
-    return FUN_00454550(r) ? true : false;
+    return TESForm_CompareAllComponents(r) ? true : false;
 }
 }
 
@@ -18094,12 +18124,12 @@ public:
     virtual ~FUN_004a0450();
     int unk04; int unk08; int unk0C;
     FUN_004a0450(const FUN_004a0450& source);
-    static void* operator new(size_t bytes) { return f3m_004a1050::DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* memory) { f3m_004a1050::DAT_01090a78.FUN_0086ba60(memory); }
-    FUN_004a0450* FUN_004a0590();
+    static void* operator new(size_t bytes) { return f3m_004a1050::DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* memory) { f3m_004a1050::DAT_01090a78.MemoryManager_Deallocate(memory); }
+    FUN_004a0450* TESRegionDataMap_Copy();
 };
 // pdb: TESRegionDataMap::Copy | TESRegionDataMap.obj | tesv_win, vtable_prefix, medium
-FUN_004a0450* FUN_004a0450::FUN_004a0590()
+FUN_004a0450* FUN_004a0450::TESRegionDataMap_Copy()
 {
     return new FUN_004a0450(*this);
 }
@@ -18121,11 +18151,11 @@ struct FUN_004a2940_Obj {
     int unk0C;
     int unk10;
     float unk14;
-    float FUN_004a2940();
+    float TESRegionPointList_GetMinY();
 };
 
 // pdb: TESRegionPointList::GetMinY | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
-float FUN_004a2940_Obj::FUN_004a2940()
+float FUN_004a2940_Obj::TESRegionPointList_GetMinY()
 {
     float result = 3.402823466e+38f;
     if (unk14 < 3.4028234663852886e+38)
@@ -18142,6 +18172,7 @@ float FUN_004a2940_Obj::FUN_004a2940()
 }   // namespace f3m_004a2940
 
 // @f3 0x004bf9d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004bf9d0 {
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 class TESForm {
@@ -18170,20 +18201,20 @@ public:
     CellDetachData GameData;
 };
 struct ZoneBaseComparison {
-    bool FUN_00454550(TESForm*);
+    bool TESForm_CompareAllComponents(TESForm*);
 };
 struct ZoneComparison : BGSEncounterZone {
-    bool FUN_004bf9d0(TESForm* other);
+    bool BGSEncounterZone_Compare(TESForm* other);
 };
 // @fnv 0x00526000
 // pdb: BGSEncounterZone::Compare | BGSEncounterZone.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSEncounterZone::SetAttachTime)
 // pdb params: apCompare
-bool ZoneComparison::FUN_004bf9d0(TESForm* other)
+bool ZoneComparison::BGSEncounterZone_Compare(TESForm* other)
 {
     BGSEncounterZone* zone = dynamic_cast<BGSEncounterZone*>(other);
     if (!zone)
         return true;
-    if (reinterpret_cast<ZoneBaseComparison*>(this)->FUN_00454550(zone))
+    if (reinterpret_cast<ZoneBaseComparison*>(this)->TESForm_CompareAllComponents(zone))
         return true;
     if (memcmp(&Data, &zone->Data, sizeof(Data)))
         return true;
@@ -18566,16 +18597,16 @@ public:
     int m_iLockLevel;
     TESGlobal* m_pLockLevelGlobal;
     FUN_004a9de0(TESObjectREFR*);
-    void FUN_004a9e80();
-    ~FUN_004a9de0() { FUN_004a9e80(); }
+    void DoorLock_Destructor();
+    ~FUN_004a9de0() { DoorLock_Destructor(); }
 };
-bool __cdecl FUN_004b7c70(FUN_004a9de0*, Actor*, TESObjectREFR*, bool, bool);
+bool __cdecl TESObjectDOOR_CanActorIgnoreLock(FUN_004a9de0*, Actor*, TESObjectREFR*, bool, bool);
 // pdb: TESObjectDOOR::CanActorIgnoreLock | TESObjectDOOR.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apDoorRef, apActor, abactivate, abmovement
 bool __cdecl FUN_004b7ce0(TESObjectREFR* door, Actor* actor, bool activate, bool movement)
 {
     FUN_004a9de0 lock(door);
-    return FUN_004b7c70(&lock, actor, door, activate, movement);
+    return TESObjectDOOR_CanActorIgnoreLock(&lock, actor, door, activate, movement);
 }
 }   // namespace f3m_004b7ce0
 
@@ -18815,14 +18846,14 @@ struct FUN_006c8220 {
 
 struct FUN_004a47c0 : public FUN_00455a70, public PreloadableComponent {
     FUN_006c8220 dataList;
-    virtual void FUN_004a4700();
+    virtual void BGSDebris_ClearData();
     virtual ~FUN_004a47c0();
 };
 
 // pdb: BGSDebris::`scalar deleting destructor' | BGSDebris.obj | fnv360_0822_retail, caller_sim, low
 FUN_004a47c0::~FUN_004a47c0()
 {
-    FUN_004a4700();
+    BGSDebris_ClearData();
 }
 }   // namespace f3m_004a47c0
 
@@ -18892,7 +18923,7 @@ struct TESBoundObject;
 struct TESObjectREFR;
 struct TESActorBase;
 struct InventoryChanges {
-    bool FUN_0047eae0(TESBoundObject*, int, int, int&, unsigned int, TESObjectREFR*);
+    bool InventoryChanges_ContainerHasObjects(TESBoundObject*, int, int, int&, unsigned int, TESObjectREFR*);
 };
 struct PathingActorData {
     TESActorBase* m_pActorBaseFormItem;
@@ -18904,7 +18935,7 @@ struct LockExtraData {
     unsigned char unk01, unk02, unk03;
     TESBoundObject* pKey;
     char cFlags;
-    int FUN_0041ece0(TESObjectREFR*);
+    int REFR_LOCK_GetLockLevel(TESObjectREFR*);
     bool IsLocked() { return (cFlags & 1) != 0; }
 };
 struct KeySearch { int iCount; };
@@ -18913,13 +18944,13 @@ struct DoorAccessData {
     void* sourceCell;
     void* destinationCell;
     LockExtraData* m_pTeleportData;
-    bool FUN_004aa1e0(const PathingActorData*, bool);
-    bool FUN_004aa280(const PathingActorData*, TESObjectREFR*, bool&);
+    bool DoorLock_CanActorIgnoreDoorLock_2(const PathingActorData*, bool);
+    bool DoorLock_CanActorUnlockDoorLock(const PathingActorData*, TESObjectREFR*, bool&);
 };
 // FNV door-unlock structure with Fallout 3 call bindings.
 // pdb: DoorLock::CanActorUnlockDoorLock | DoorLock.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActorLockData, apDoorRef, abOutMustPick
-bool DoorAccessData::FUN_004aa280(const PathingActorData* pActorData, TESObjectREFR* pRef, bool& bNeedsKey)
+bool DoorAccessData::DoorLock_CanActorUnlockDoorLock(const PathingActorData* pActorData, TESObjectREFR* pRef, bool& bNeedsKey)
 {
     KeySearch kSearch;
     bool bCanUnlock = false;
@@ -18927,16 +18958,16 @@ bool DoorAccessData::FUN_004aa280(const PathingActorData* pActorData, TESObjectR
     bNeedsKey = false;
     if (pActorData != 0)
     {
-        if (FUN_004aa1e0(pActorData, false))
+        if (DoorLock_CanActorIgnoreDoorLock_2(pActorData, false))
             bCanUnlock = true;
         else if (m_pTeleportData->IsLocked())
         {
             if (m_pTeleportData->pKey != 0 && pActorData->m_pInventoryChangesValue != 0 &&
-                pActorData->m_pInventoryChangesValue->FUN_0047eae0(m_pTeleportData->pKey, 0, 1, kSearch.iCount,
+                pActorData->m_pInventoryChangesValue->InventoryChanges_ContainerHasObjects(m_pTeleportData->pKey, 0, 1, kSearch.iCount,
                                                                           0, 0))
                 bCanUnlock = true;
-            else if (m_pTeleportData->FUN_0041ece0(pRef) != 5 && pActorData->m_pInventoryChangesValue != 0 &&
-                     pActorData->m_pInventoryChangesValue->FUN_0047eae0(DAT_01071684, 0, 1, kSearch.iCount, 0,
+            else if (m_pTeleportData->REFR_LOCK_GetLockLevel(pRef) != 5 && pActorData->m_pInventoryChangesValue != 0 &&
+                     pActorData->m_pInventoryChangesValue->InventoryChanges_ContainerHasObjects(DAT_01071684, 0, 1, kSearch.iCount, 0,
                                                                                0))
             {
                 bCanUnlock = true;
@@ -18953,12 +18984,12 @@ bool DoorAccessData::FUN_004aa280(const PathingActorData* pActorData, TESObjectR
 
 // @f3 0x004a18f0
 namespace f3m_004a18f0 {
-struct Heap1290{void FUN_0086ba60(void*);};extern Heap1290 DAT_01090a78;
+struct Heap1290{void MemoryManager_Deallocate(void*);};extern Heap1290 DAT_01090a78;
 struct Item1290{virtual void Slot00();virtual void Slot04();virtual ~Item1290();};
 struct Node1290{Item1290* item;Node1290* next;void FUN_006c8220();};
 struct Owner1290{int unk00;Node1290 head;bool owns0C;int count10;void TESRegionGrassObjectList_Clear();};
 // pdb: TESRegionGrassObjectList::Clear | TESRegionGrassObjectList.obj | fnv360_0822_retail, call_seq + skyrim(caller), high
-void Owner1290::TESRegionGrassObjectList_Clear(){for(Item1290* item=head.item;item;item=head.item){Node1290* next=head.next;if(next){head.next=next->next;head.item=next->item;next->next=0;next->FUN_006c8220();reinterpret_cast<Heap1290&>(DAT_01090a78).FUN_0086ba60(next);}else head.item=0;if(owns0C)delete item;}count10=0;}
+void Owner1290::TESRegionGrassObjectList_Clear(){for(Item1290* item=head.item;item;item=head.item){Node1290* next=head.next;if(next){head.next=next->next;head.item=next->item;next->next=0;next->FUN_006c8220();reinterpret_cast<Heap1290&>(DAT_01090a78).MemoryManager_Deallocate(next);}else head.item=0;if(owns0C)delete item;}count10=0;}
 }   // namespace f3m_004a18f0
 
 // @f3 0x004b7c70
@@ -18966,10 +18997,10 @@ namespace f3m_004b7c70 {
 struct Actor1292;
 struct Process1292{void** vtable;void* Owner(){return reinterpret_cast<void*(__thiscall*)(Process1292*)>(vtable[0x128/4])(this);}};
 struct Actor1292{void** vtable;int unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C,unk30,unk34,unk38,unk3C,unk40,unk44,unk48,unk4C,unk50,unk54,unk58,unk5C;Process1292* process60;bool Actor_IsFollowing();bool Special(){return reinterpret_cast<bool(__thiscall*)(Actor1292*)>(vtable[0x438/4])(this);}};
-struct Context1292{int TESObjectREFR_GetTeleport();};struct Handler1292{bool FUN_004aa0f0(Actor1292*,int,int);};
+struct Context1292{int TESObjectREFR_GetTeleport();};struct Handler1292{bool DoorLock_CanActorIgnoreDoorLock(Actor1292*,int,int);};
 // pdb: TESObjectDOOR::CanActorIgnoreLock | TESObjectDOOR.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDoorLock, apActor, apDoorRef, abactivate, abmovement
-bool __cdecl FUN_004b7c70(Handler1292* handler,Actor1292* actor,Context1292* context,int arg4,int arg5){bool result=false;if(actor&&handler){if((actor->Actor_IsFollowing()&&actor->process60->Owner()==DAT_0107a104&&context->TESObjectREFR_GetTeleport())||actor->Special())result=true;else result=handler->FUN_004aa0f0(actor,arg4,arg5);}return result;}
+bool __cdecl TESObjectDOOR_CanActorIgnoreLock(Handler1292* handler,Actor1292* actor,Context1292* context,int arg4,int arg5){bool result=false;if(actor&&handler){if((actor->Actor_IsFollowing()&&actor->process60->Owner()==DAT_0107a104&&context->TESObjectREFR_GetTeleport())||actor->Special())result=true;else result=handler->DoorLock_CanActorIgnoreDoorLock(actor,arg4,arg5);}return result;}
 }   // namespace f3m_004b7c70
 
 // @f3 0x004a1950
@@ -19001,11 +19032,11 @@ struct Ref1291{void** vtable;int unk04,unk08,unk0C,unk10,unk14,unk18;Form1291* b
 struct Relation1291{int TESActorBaseData_GetFactionRank(Form1291*,bool);};
 struct ActorBase1291{int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;Relation1291 relation30;};
 struct State1291{int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20;float value24;};
-struct Owner1291{int unk00,unk04,unk08;Form1291* target0C;int limit10;State1291* state14;__forceinline bool Evaluate(Ref1291*,bool);bool FUN_004a9f60(Ref1291*,bool);};
-__forceinline bool Owner1291::Evaluate(Ref1291* ref,bool force){bool result=true;Form1291* base=ref->Base();if(!base)base=ref->base1C;ActorBase1291* actor=0;switch(base->Type()){case 0x2a:case 0x2b:actor=(ActorBase1291*)FUN_00c0050a((int)base,0,&DAT_00f460fc,(int)&DAT_00f47bbc,0);break;}if(target0C!=base){Form1291* ammo=0;if(target0C&&target0C->type04==8)ammo=target0C;if(!ammo||!force){if(!state14||!state14->value24)result=false;}if(ammo&&actor){if(actor->relation30.TESActorBaseData_GetFactionRank(ammo,ref==reinterpret_cast<Ref1291*>(DAT_0107a104))<limit10)return false;}}return result;}
+struct Owner1291{int unk00,unk04,unk08;Form1291* target0C;int limit10;State1291* state14;__forceinline bool Evaluate(Ref1291*,bool);bool DoorLock_IsAnOwner(Ref1291*,bool);};
+__forceinline bool Owner1291::Evaluate(Ref1291* ref,bool force){bool result=true;Form1291* base=ref->Base();if(!base)base=ref->base1C;ActorBase1291* actor=0;switch(base->Type()){case 0x2a:case 0x2b:actor=(ActorBase1291*)__RTDynamicCast_2((int)base,0,&DAT_00f460fc,(int)&DAT_00f47bbc,0);break;}if(target0C!=base){Form1291* ammo=0;if(target0C&&target0C->type04==8)ammo=target0C;if(!ammo||!force){if(!state14||!state14->value24)result=false;}if(ammo&&actor){if(actor->relation30.TESActorBaseData_GetFactionRank(ammo,ref==reinterpret_cast<Ref1291*>(DAT_0107a104))<limit10)return false;}}return result;}
 // pdb: DoorLock::IsAnOwner | DoorLock.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor, abUseFaction
-bool Owner1291::FUN_004a9f60(Ref1291* ref,bool force){bool result=false;if(target0C&&ref)result=Evaluate(ref,force);return result;}
+bool Owner1291::DoorLock_IsAnOwner(Ref1291* ref,bool force){bool result=false;if(target0C&&ref)result=Evaluate(ref,force);return result;}
 }   // namespace f3m_004a9f60
 
 // @f3 0x004a1c20
@@ -19105,46 +19136,46 @@ bool Owner245::FUN_004b83f0() { if(value8C) goto success; if(value88) {success: 
 namespace f3m_004b4d10 {
 struct FUN_004b4d10_Part3C {
     int unk00;
-    void __thiscall FUN_0045a740(Armor4b4480 *armor);
+    void __thiscall TESScriptableForm_InitItem(Armor4b4480 *armor);
 };
 
 struct FUN_004b4d10_Part48 {
     int unk00;
-    void __thiscall FUN_00453a90(Armor4b4480 *armor);
+    void __thiscall TESEnchantableForm_InitItem(Armor4b4480 *armor);
 };
 
 struct FUN_004b4d10_Part15C {
     int unk00;
-    void __thiscall FUN_0044e850(Armor4b4480 *armor);
+    void __thiscall BGSRepairItemList_InitItem(Armor4b4480 *armor);
 };
 
 struct FUN_004b4d10_Part164 {
     int unk00;
-    void __thiscall FUN_00449f30(Armor4b4480 *armor);
+    void __thiscall BGSBipedModelList_InitItem(Armor4b4480 *armor);
 };
 
 struct FUN_004b4d10_Part16C {
     int unk00;
-    void __thiscall FUN_0044e680(Armor4b4480 *armor);
+    void __thiscall BGSPickupPutdownSounds_InitItem(Armor4b4480 *armor);
 };
 
 struct FUN_004b4d10_Owner : public Armor4b4480 {
-    void FUN_004b4d10();
+    void TESObjectARMO_InitItem();
 };
 
 // pdb: TESObjectARMO::InitItem | TESObjectARMO.obj | fnv360_0822_retail, vtable, medium
-void FUN_004b4d10_Owner::FUN_004b4d10()
+void FUN_004b4d10_Owner::TESObjectARMO_InitItem()
 {
     if (!GetFlag4b4480(3)) {
         if (unk70.unk04 == 0)
             FUN_00887da0("MASTERFILE: Armor '%s' needs to have biped slots selected in the editor.", v130());
-        reinterpret_cast<FUN_004b4d10_Part3C *>(reinterpret_cast<char *>(this) + 0x3C)->FUN_0045a740(this);
-        reinterpret_cast<FUN_004b4d10_Part48 *>(reinterpret_cast<char *>(this) + 0x48)->FUN_00453a90(this);
-        unk14C.FUN_0044ab80(this);
+        reinterpret_cast<FUN_004b4d10_Part3C *>(reinterpret_cast<char *>(this) + 0x3C)->TESScriptableForm_InitItem(this);
+        reinterpret_cast<FUN_004b4d10_Part48 *>(reinterpret_cast<char *>(this) + 0x48)->TESEnchantableForm_InitItem(this);
+        unk14C.BGSDestructibleObjectForm_InitItem(this);
         unk70.TESBipedModelForm_InitItem(this);
-        reinterpret_cast<FUN_004b4d10_Part15C *>(reinterpret_cast<char *>(this) + 0x15C)->FUN_0044e850(this);
-        reinterpret_cast<FUN_004b4d10_Part164 *>(reinterpret_cast<char *>(this) + 0x164)->FUN_00449f30(this);
-        reinterpret_cast<FUN_004b4d10_Part16C *>(reinterpret_cast<char *>(this) + 0x16C)->FUN_0044e680(this);
+        reinterpret_cast<FUN_004b4d10_Part15C *>(reinterpret_cast<char *>(this) + 0x15C)->BGSRepairItemList_InitItem(this);
+        reinterpret_cast<FUN_004b4d10_Part164 *>(reinterpret_cast<char *>(this) + 0x164)->BGSBipedModelList_InitItem(this);
+        reinterpret_cast<FUN_004b4d10_Part16C *>(reinterpret_cast<char *>(this) + 0x16C)->BGSPickupPutdownSounds_InitItem(this);
         TESForm_SetInitialized(1);
     }
 }
@@ -19159,18 +19190,18 @@ public:
 
 class StaticCollectionCopy91 {
 public:
-    void FUN_00454480(TESForm* form);
-    void FUN_004a74b0(TESForm* form);
+    void TESForm_CopyAllComponents(TESForm* form);
+    void BGSStaticCollection_Copy(TESForm* form);
 };
 
 // pdb: BGSStaticCollection::Copy | BGSStaticCollection.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void StaticCollectionCopy91::FUN_004a74b0(TESForm* form)
+void StaticCollectionCopy91::BGSStaticCollection_Copy(TESForm* form)
 {
     BGSStaticCollection* other = dynamic_cast<BGSStaticCollection*>(form);
     if (!other)
         return;
-    FUN_00454480(other);
+    TESForm_CopyAllComponents(other);
 }
 }   // namespace f3m_004a74b0
 
@@ -19184,19 +19215,19 @@ struct FUN_004a7920_Node {
 };
 
 struct FUN_004a7920_Sub30 {
-    void FUN_00456390();
+    void TESFullName_Save();
 };
 struct FUN_004a7920_Sub3C {
-    void FUN_00458e40(int a, int b, int c);
+    void TESModelTextureSwap_Save(int a, int b, int c);
 };
 struct FUN_004a7920_Sub5C {
-    void FUN_0045a6b0();
+    void TESScriptableForm_Save();
 };
 struct FUN_004a7920_Sub68 {
-    void FUN_0044a890();
+    void BGSDestructibleObjectForm_Save();
 };
 
-void __cdecl FUN_00454890(unsigned int tag, unsigned int value);
+void __cdecl TESForm_AddChunk(unsigned int tag, unsigned int value);
 
 struct FUN_004a7920_Obj {
     int unk00;
@@ -19235,35 +19266,35 @@ struct FUN_004a7920_Obj {
     int unk84;
     FUN_004a7920_Node* unk88;
 
-    void FUN_004a7920();
-    void FUN_004547d0();
-    void FUN_00454860();
+    void BGSTalkingActivator_Save();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
 };
 
 // pdb: BGSTalkingActivator::Save | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
-void FUN_004a7920_Obj::FUN_004a7920() {
+void FUN_004a7920_Obj::BGSTalkingActivator_Save() {
     char* base = reinterpret_cast<char*>(this);
 
-    this->FUN_004547d0();
+    this->TESForm_StartForm();
 
-    reinterpret_cast<FUN_004a7920_Sub30*>(base + 0x30)->FUN_00456390();
+    reinterpret_cast<FUN_004a7920_Sub30*>(base + 0x30)->TESFullName_Save();
 
-    reinterpret_cast<FUN_004a7920_Sub3C*>(base + 0x3C)->FUN_00458e40(
+    reinterpret_cast<FUN_004a7920_Sub3C*>(base + 0x3C)->TESModelTextureSwap_Save(
         0x4C444F4D, 0x54444F4D, 0x53444F4D);
 
-    reinterpret_cast<FUN_004a7920_Sub5C*>(base + 0x5C)->FUN_0045a6b0();
+    reinterpret_cast<FUN_004a7920_Sub5C*>(base + 0x5C)->TESScriptableForm_Save();
 
-    reinterpret_cast<FUN_004a7920_Sub68*>(base + 0x68)->FUN_0044a890();
+    reinterpret_cast<FUN_004a7920_Sub68*>(base + 0x68)->BGSDestructibleObjectForm_Save();
 
     if (this->unk74 != 0) {
-        FUN_00454890(0x4D414E53, this->unk74->unk0C);
+        TESForm_AddChunk(0x4D414E53, this->unk74->unk0C);
     }
 
     if (this->unk88 != 0) {
-        FUN_00454890(0x4D414E56, this->unk88->unk0C);
+        TESForm_AddChunk(0x4D414E56, this->unk88->unk0C);
     }
 
-    this->FUN_00454860();
+    this->TESForm_CloseForm();
 }
 }   // namespace f3m_004a7920
 
@@ -19383,11 +19414,11 @@ struct Furn4adcc0 {
     Model4adcc0 model;
     char pad40[0x44];
     int unk84;
-    void FUN_004adcc0();
+    void TESFurniture_VerifyMarkers();
 };
 
 // pdb: TESFurniture::VerifyMarkers | TESFurniture.obj | fnv360_0822_retail, ustr, medium
-void Furn4adcc0::FUN_004adcc0()
+void Furn4adcc0::TESFurniture_VerifyMarkers()
 {
     bool b = (flags >> 14) & 1;
     if (b)
@@ -19406,9 +19437,9 @@ void Furn4adcc0::FUN_004adcc0()
 namespace f3m_004a5040 {
 struct Form4a5040 { char pad[0xc]; unsigned int refID; };
 struct Part4a5040 {
-    void FUN_00456390();
-    void FUN_00457d90(unsigned int a, unsigned int b);
-    void FUN_004539d0();
+    void TESFullName_Save();
+    void TESModel_Save(unsigned int a, unsigned int b);
+    void TESEnchantableForm_Save();
     void TESImageSpaceModifiableForm_Save();
 };
 struct Data4a5040 {
@@ -19435,18 +19466,18 @@ struct Owner4a5040 {
     char pad69[0x70 - 0x69];
     Form4a5040* unk70;
     Data4a5040 data;
-    void FUN_004547d0();
-    void FUN_00454ab0(void* p, unsigned int size);
-    void FUN_00454860();
-    void FUN_004a5040();
+    void TESForm_StartForm();
+    void TESForm___SaveData(void* p, unsigned int size);
+    void TESForm_CloseForm();
+    void BGSExplosion_Save();
 };
 // pdb: BGSExplosion::Save | BGSExplosion.obj | fnv360_0822_retail, vtable, medium
-void Owner4a5040::FUN_004a5040()
+void Owner4a5040::BGSExplosion_Save()
 {
-    FUN_004547d0();
-    name.FUN_00456390();
-    model.FUN_00457d90(0x4C444F4D, 0x54444F4D);
-    p54.FUN_004539d0();
+    TESForm_StartForm();
+    name.TESFullName_Save();
+    model.TESModel_Save(0x4C444F4D, 0x54444F4D);
+    p54.TESEnchantableForm_Save();
     p68.TESImageSpaceModifiableForm_Save();
     Form4a5040* s0c = data.f0c;
     data.f0c = ToID4a5040(s0c);
@@ -19457,14 +19488,14 @@ void Owner4a5040::FUN_004a5040()
     Form4a5040* s1c = data.f1c;
     data.f1c = ToID4a5040(s1c);
     if (n4a5040::DAT_0106dd0e) data.FUN_004a4b50();
-    FUN_00454ab0(&data, 0x34);
+    TESForm___SaveData(&data, 0x34);
     if (n4a5040::DAT_0106dd0e) data.FUN_004a4b50();
     data.f0c = s0c;
     data.f10 = s10;
     data.f20 = s20;
     data.f1c = s1c;
-    if (unk70) FUN_00454890(0x4D414E49, unk70->refID);
-    FUN_00454860();
+    if (unk70) TESForm_AddChunk(0x4D414E49, unk70->refID);
+    TESForm_CloseForm();
 }
 }   // namespace f3m_004a5040
 
@@ -19538,11 +19569,11 @@ struct Obj4b2280 {
     int unk20;
     Bound4b2280 bounds;
 
-    void FUN_004b2280();
+    void TESBoundObject_SaveObjectBound();
 };
 
 // pdb: TESBoundObject::SaveObjectBound | TESObject.obj | fnv360_0822_retail, vtable, medium
-void Obj4b2280::FUN_004b2280() {
+void Obj4b2280::TESBoundObject_SaveObjectBound() {
     if (n4b2280::DAT_0106dd0e)
         bounds.Swap();
     TESForm___AddChunkData('DNBO', &bounds, 12);
@@ -19607,11 +19638,11 @@ struct TESFullName {
 struct BGSDestructibleObjectForm {
     virtual ~BGSDestructibleObjectForm();
     int unk04;
-    void FUN_0044ab80(TESForm* form);
+    void BGSDestructibleObjectForm_InitItem(TESForm* form);
 };
 
 struct TESModel {
-    void FUN_00458ea0(TESForm* form);
+    void TESModelTextureSwap_InitItem(TESForm* form);
 };
 
 class TESForm {
@@ -19635,7 +19666,7 @@ public:
     virtual void v040();
     virtual void v044();
     virtual void v048();
-    virtual void FUN_004a5700();
+    virtual void BGSMovableStatic_InitItem();
     virtual void v050();
     virtual void v054();
     virtual void v058();
@@ -19726,16 +19757,16 @@ struct TESObjectSTAT : TESForm {
 
 struct BGSMovableStatic : TESFullName, BGSDestructibleObjectForm, TESObjectSTAT {
     TESSound* loopingSound;
-    void FUN_004a5700();
+    void BGSMovableStatic_InitItem();
 };
 
 // pdb: BGSMovableStatic::InitItem | BGSMovableStatic.obj | fnv360_0822_retail, vtable, medium
-void BGSMovableStatic::FUN_004a5700()
+void BGSMovableStatic::BGSMovableStatic_InitItem()
 {
     if (IsFormInitialized())
         return;
-    BGSDestructibleObjectForm::FUN_0044ab80(this);
-    model.FUN_00458ea0(this);
+    BGSDestructibleObjectForm::BGSDestructibleObjectForm_InitItem(this);
+    model.TESModelTextureSwap_InitItem(this);
     unsigned int soundID = (unsigned int)loopingSound;
     if (soundID) {
         TESForm_AddCompileIndex(&soundID, TESForm_GetFile(-1));
@@ -19755,7 +19786,7 @@ extern "C" unsigned __cdecl strlen(const char*);
 
 extern void __cdecl FUN_00455560(unsigned tag, const char* data, unsigned size);
 struct SaveComponent90 {
-    void FUN_0044e5c0();
+    void BGSPickupPutdownSounds_Save();
 };
 struct SavedData9C {
     unsigned long value;
@@ -19810,37 +19841,37 @@ public:
     unsigned unk98;
     SavedData9C data;
     BSStringT<char> name;
-    void FUN_004547d0();
-    void FUN_00454ab0(const void*, unsigned);
-    void FUN_00454860();
-    void FUN_004aa430();
+    void TESForm_StartForm();
+    void TESForm___SaveData(const void*, unsigned);
+    void TESForm_CloseForm();
+    void TESAmmo_Save();
 };
 
 // pdb: TESAmmo::Save | TESAmmo.obj | fnv360_0822_retail, vtable, medium
-void SaveRecord::FUN_004aa430()
+void SaveRecord::TESAmmo_Save()
 {
-    FUN_004547d0();
-    reinterpret_cast<FUN_004a3f70_Obj*>(&unk30)->FUN_00456390();
-    reinterpret_cast<FUN_004a3f70_Obj*>(&unk3c)->FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    reinterpret_cast<FUN_004a3f70_Obj*>(&unk5c)->FUN_0045b8e0(0x4e4f4349);
-    reinterpret_cast<FUN_004a3f70_Obj*>(&unk68)->FUN_0044da00(0x4f43494d);
-    reinterpret_cast<FUN_004a3f70_Obj*>(&unk88)->FUN_0044a890();
-    reinterpret_cast<SaveComponent90*>(&unk90)->FUN_0044e5c0();
+    TESForm_StartForm();
+    reinterpret_cast<FUN_004a3f70_Obj*>(&unk30)->TESFullName_Save();
+    reinterpret_cast<FUN_004a3f70_Obj*>(&unk3c)->TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    reinterpret_cast<FUN_004a3f70_Obj*>(&unk5c)->TESTexture_Save(0x4e4f4349);
+    reinterpret_cast<FUN_004a3f70_Obj*>(&unk68)->BGSMessageIcon_Save(0x4f43494d);
+    reinterpret_cast<FUN_004a3f70_Obj*>(&unk88)->BGSDestructibleObjectForm_Save();
+    reinterpret_cast<SaveComponent90*>(&unk90)->BGSPickupPutdownSounds_Save();
     if (DAT_0106dd0e)
         data.value = _byteswap_ulong(data.value);
-    FUN_00454ab0(&data, 8);
+    TESForm___SaveData(&data, 8);
     if (DAT_0106dd0e)
         data.value = _byteswap_ulong(data.value);
     if (SavedTextLength(name))
         FUN_00455560(0x4d414e4f, name.pString, SavedTextLength(name) + 1);
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 }   // namespace f3m_004aa430
 
 // @f3 0x004b0930
 namespace f3m_004b0930 {
 extern char DAT_00f46078, DAT_00f469a0;
-extern void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
+extern void* __cdecl __RTDynamicCast_2(void*, int, void*, void*, int);
 class Owner {
 public:
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -19851,17 +19882,17 @@ public:
     unsigned unk9c, unka0, unka4, unka8, unkac, unkb0;
     float valueb4;
     unsigned valueb8;
-    bool FUN_00454550(Owner*);
-    bool FUN_004b0930(void*);
+    bool TESForm_CompareAllComponents(Owner*);
+    bool TESObjectLIGH_Compare(void*);
 };
 // pdb: TESObjectLIGH::Compare | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Owner::FUN_004b0930(void* input)
+bool Owner::TESObjectLIGH_Compare(void* input)
 {
-    Owner* other = static_cast<Owner*>(FUN_00c0050a(input, 0, &DAT_00f46078, &DAT_00f469a0, 0));
+    Owner* other = static_cast<Owner*>(__RTDynamicCast_2(input, 0, &DAT_00f46078, &DAT_00f469a0, 0));
     if (!other)
         return true;
-    if (FUN_00454550(other))
+    if (TESForm_CompareAllComponents(other))
         return true;
     if (valueb8 != other->valueb8)
         return true;
@@ -20009,16 +20040,16 @@ public:
     unsigned unk34;
     unsigned unk38;
     Name name3c;
-    Object* FUN_004b29c0(unsigned);
-    Object* FUN_004b0a40(unsigned);
+    Object* TESObject_LoadGraphics(unsigned);
+    Object* TESObjectLIGH_LoadGraphics(unsigned);
 };
 // pdb: TESObjectLIGH::LoadGraphics | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRef
-Object* Owner::FUN_004b0a40(unsigned argument)
+Object* Owner::TESObjectLIGH_LoadGraphics(unsigned argument)
 {
     Object* result;
     if (strlen(name3c.Get()))
-        result = FUN_004b29c0(argument);
+        result = TESObject_LoadGraphics(argument);
     else
         result = new Object(0);
     if (result && !result->State()) {
@@ -20034,7 +20065,7 @@ Object* Owner::FUN_004b0a40(unsigned argument)
 
 // @f3 0x004a6730
 namespace f3m_004a6730 {
-extern "C" void* __cdecl FUN_00c0050a(void* obj, int offset, void* from, void* to, int isRef);
+extern "C" void* __cdecl __RTDynamicCast_2(void* obj, int offset, void* from, void* to, int isRef);
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 extern char DAT_00f46078;
 extern char DAT_00f49808;
@@ -20046,8 +20077,8 @@ struct QComp {
 };
 struct QProjData { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; };
 struct QForm {
-    bool FUN_00454550(QForm* other);
-    bool FUN_004a6730(QForm* other);
+    bool TESForm_CompareAllComponents(QForm* other);
+    bool BGSProjectile_Compare(QForm* other);
     char unk00[0x60];
     QProjData unk60;
     QComp unkA4;
@@ -20056,12 +20087,12 @@ struct QForm {
 };
 // pdb: BGSProjectile::Compare | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool QForm::FUN_004a6730(QForm* other)
+bool QForm::BGSProjectile_Compare(QForm* other)
 {
-    QForm* src = (QForm*)FUN_00c0050a(other, 0, &DAT_00f46078, &DAT_00f49808, 0);
+    QForm* src = (QForm*)__RTDynamicCast_2(other, 0, &DAT_00f46078, &DAT_00f49808, 0);
     if (!src)
         return true;
-    if (FUN_00454550(src))
+    if (TESForm_CompareAllComponents(src))
         return true;
     if (memcmp(&unk60, &src->unk60, 0x44) != 0)
         return true;
@@ -20082,21 +20113,21 @@ struct QPoly4a {
     QNode4a head;
     int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     unsigned int count;
-    float FUN_004a28a0();
-    float FUN_004a28f0();
-    float FUN_004a2940();
-    float FUN_004a2990();
-    bool FUN_004a2a70(QPt4a* pt);
+    float TESRegionPointList_GetMinX();
+    float TESRegionPointList_GetMaxX();
+    float TESRegionPointList_GetMinY();
+    float TESRegionPointList_GetMaxY();
+    bool TESRegionPointList_IsInsideRegion(QPt4a* pt);
 };
-float __cdecl FUN_004a23f0(float* first, float* second, float value);
+float __cdecl TESRegionPoint_XIntercept(float* first, float* second, float value);
 // pdb: TESRegionPointList::IsInsideRegion | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTest
-bool QPoly4a::FUN_004a2a70(QPt4a* pt) {
+bool QPoly4a::TESRegionPointList_IsInsideRegion(QPt4a* pt) {
     int crossings = 0;
     if (pt == 0 || count < 3) return false;
     float x = pt->x;
     float y = pt->y;
-    if (x < FUN_004a28a0() || x > FUN_004a28f0() || y < FUN_004a2940() || y > FUN_004a2990())
+    if (x < TESRegionPointList_GetMinX() || x > TESRegionPointList_GetMaxX() || y < TESRegionPointList_GetMinY() || y > TESRegionPointList_GetMaxY())
         return false;
     QNode4a* node = &head;
     do {
@@ -20107,7 +20138,7 @@ bool QPoly4a::FUN_004a2a70(QPt4a* pt) {
         float ax = a->x;
         float bx = b->x;
         if ((ax > x && bx > x) ||
-            ((ax > x || bx > x) && FUN_004a23f0(&a->x, &b->x, y) > x)) {
+            ((ax > x || bx > x) && TESRegionPoint_XIntercept(&a->x, &b->x, y) > x)) {
             float ay = a->y;
             float by = b->y;
             if ((ay > y && by <= y) || (ay <= y && by > y))
@@ -20136,7 +20167,7 @@ struct TESFormRef
 
 struct TESModel
 {
-    void FUN_00457d90(unsigned int modelChunk, unsigned int textureChunk);
+    void TESModel_Save(unsigned int modelChunk, unsigned int textureChunk);
 };
 
 struct DNAMData
@@ -20156,16 +20187,16 @@ struct SavedForm
     int unk34; int unk38; int unk3C; int unk40; int unk44;
     DNAMData dnam;
 
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004a61c0();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void BGSPlaceableWater_Save();
 };
 
 // pdb: BGSPlaceableWater::Save | BGSPlaceableWater.obj | fnv360_0822_retail, vtable, medium
-void SavedForm::FUN_004a61c0()
+void SavedForm::BGSPlaceableWater_Save()
 {
-    FUN_004547d0();
-    model.FUN_00457d90(0x4C444F4D, 0x54444F4D);
+    TESForm_StartForm();
+    model.TESModel_Save(0x4C444F4D, 0x54444F4D);
     DNAMData data = dnam;
     TESFormRef* f = (TESFormRef*)dnam.form;
     data.form = f ? f->refID : 0;
@@ -20174,16 +20205,16 @@ void SavedForm::FUN_004a61c0()
     TESForm___AddChunkData(0x4D414E44, &data, 8);
     if (DAT_0106dd0e)
         data.Swap();
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 }
 }   // namespace f3m_004a61c0
 
 // @f3 0x004b01e0
 namespace q4b01e0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
-int __cdecl FUN_007ff3f0(int i);
+int __cdecl MagicSystem_MagicSchoolToSkill(int i);
 struct Source {
     virtual void v00();
     virtual void v04();
@@ -20197,8 +20228,8 @@ struct QList {
     QList(void* i) { item = i; next = 0; }
     ~QList() { FUN_006c8220(); }
     void FUN_006c8220();
-    static void* operator new(unsigned int size) throw() { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     bool Contains(void* x) {
         QList* n = this;
         do {
@@ -20217,7 +20248,7 @@ struct QList {
     }
 };
 struct Q4b01e0 {
-    QList* FUN_004b0070(int i, void* r);
+    QList* TESLevSpell_GetLeveledSpells(int i, void* r);
     QList* FUN_004b01e0(char* owner);
 };
 // pdb: TESLevSpell::GetLeveledSpells | TESLevSpell.obj | fnv360_0822_retail, caller_sim, low
@@ -20227,7 +20258,7 @@ QList* Q4b01e0::FUN_004b01e0(char* owner)
     QList* result = 0;
     for (int i = 0; i < 6; i++) {
         Source* src = (Source*)(owner + 0x9c);
-        QList* n = FUN_004b0070(i, src->Get(FUN_007ff3f0(i)));
+        QList* n = TESLevSpell_GetLeveledSpells(i, src->Get(MagicSystem_MagicSchoolToSkill(i)));
         QList* list = n;
         if (!n) continue;
         for (; n; n = n->next) {
@@ -20277,7 +20308,7 @@ struct FUN_004a8ea0_Sub10 {
     FUN_004a8ea0_Sub10();
     ~FUN_004a8ea0_Sub10();
     void __thiscall TESForm_SetInitialized(int value);
-    void __thiscall FUN_004553b0();
+    void __thiscall TESForm_SetTemporary();
 };
 
 struct FUN_004a8ea0_Sub64 {
@@ -20304,7 +20335,7 @@ struct FUN_004a8ea0_Obj {
 FUN_004a8ea0_Obj::FUN_004a8ea0_Obj()
 {
     unk10.TESForm_SetInitialized(0);
-    unk10.FUN_004553b0();
+    unk10.TESForm_SetTemporary();
     unk10.unk28 = 0;
     unk6C = 0;
     unk70 = 0;
@@ -20313,11 +20344,12 @@ FUN_004a8ea0_Obj::FUN_004a8ea0_Obj()
 }   // namespace f3m_004a8ea0
 
 // @f3 0x004aa3a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004aa3a0 {
 class FUN_004aa3a0_Inner {
 public:
     int unk00;
-    void FUN_0045be80(unsigned int value);
+    void TESValueForm_SaveGame(unsigned int value);
 };
 
 class FUN_004aa3a0_Obj {
@@ -20354,15 +20386,15 @@ public:
     int unk74;
     FUN_004aa3a0_Inner unk78;
 
-    void FUN_004aa3a0(unsigned int value);
+    void TESCaravanMoney_SaveGame(unsigned int value);
 };
 
 // pdb: TESCaravanMoney::SaveGame | TESCaravan.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: PathingLockData::GetClassType)
 // pdb params: aiFlags
-void FUN_004aa3a0_Obj::FUN_004aa3a0(unsigned int value)
+void FUN_004aa3a0_Obj::TESCaravanMoney_SaveGame(unsigned int value)
 {
-    FUN_004553f0(value);
-    unk78.FUN_0045be80(value);
+    TESForm_SaveGame_2(value);
+    unk78.TESValueForm_SaveGame(value);
 }
 }   // namespace f3m_004aa3a0
 
@@ -20374,12 +20406,12 @@ struct SForm { int unk00; int unk04; int unk08; unsigned int unk0c; };
 
 struct SSub
 {
-    void FUN_00456390();
-    void FUN_00458e40(int, int, int);
-    void FUN_0045a6b0();
-    void FUN_0044a890();
+    void TESFullName_Save();
+    void TESModelTextureSwap_Save(int, int, int);
+    void TESScriptableForm_Save();
+    void BGSDestructibleObjectForm_Save();
     void TESDescription_Save();
-    void FUN_00516660();
+    void Script_SaveResultScript();
     void FUN_005addd0();
 };
 
@@ -20419,9 +20451,9 @@ struct SItem
 
 struct SNode { SItem* item; SNode* next; };
 
-void __cdecl FUN_00454890(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk(unsigned int, unsigned int);
 void __cdecl FUN_00455560(unsigned int, const void*, unsigned int);
-void __cdecl FUN_00455710(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk_3(unsigned int, unsigned int);
 void __cdecl FUN_004556a0(unsigned int, unsigned char);
 void __cdecl TESForm___AddChunkData(unsigned int, const void*, unsigned int);
 
@@ -20466,24 +20498,24 @@ struct SaveForm
     SForm* unk94;
     int unk98;
 
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004a8a10();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void BGSTerminal_Save();
 };
 
 // pdb: BGSTerminal::Save | BGSTerminal.obj | fnv360_0822_retail, vtable, medium
-void SaveForm::FUN_004a8a10()
+void SaveForm::BGSTerminal_Save()
 {
-    FUN_004547d0();
-    reinterpret_cast<SSub*>(&unk30)->FUN_00456390();
-    reinterpret_cast<SSub*>(&unk3c)->FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    reinterpret_cast<SSub*>(&unk5c)->FUN_0045a6b0();
-    reinterpret_cast<SSub*>(&unk68)->FUN_0044a890();
+    TESForm_StartForm();
+    reinterpret_cast<SSub*>(&unk30)->TESFullName_Save();
+    reinterpret_cast<SSub*>(&unk3c)->TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    reinterpret_cast<SSub*>(&unk5c)->TESScriptableForm_Save();
+    reinterpret_cast<SSub*>(&unk68)->BGSDestructibleObjectForm_Save();
     reinterpret_cast<SSub*>(&unk84)->TESDescription_Save();
     if (unk74)
-        FUN_00454890(0x4d414e53, unk74->unk0c);
+        TESForm_AddChunk(0x4d414e53, unk74->unk0c);
     if (unk94)
-        FUN_00454890(0x4d414e50, unk94->unk0c);
+        TESForm_AddChunk(0x4d414e50, unk94->unk0c);
     TESForm___AddChunkData(0x4d414e44, &unk98, 4);
 
     for (SNode* node = &unk8c; node; )
@@ -20496,20 +20528,20 @@ void SaveForm::FUN_004a8a10()
         if (item->unk00)
             FUN_00455560(0x54585449, item->unk00, strlen(item->unk00) + 1);
         else
-            FUN_00455710(0x54585449, 0);
+            TESForm_AddChunk_3(0x54585449, 0);
         if (item->unk08)
             FUN_00455560(0x4d414e52, item->unk08, strlen(item->unk08) + 1);
         else
-            FUN_00455710(0x4d414e52, 0);
+            TESForm_AddChunk_3(0x4d414e52, 0);
         FUN_004556a0(0x4d414e41, item->unk74);
         if (item->unk6c)
-            FUN_00454890(0x4d414e49, item->unk6c->unk0c);
+            TESForm_AddChunk(0x4d414e49, item->unk6c->unk0c);
         if (item->unk70)
-            FUN_00454890(0x4d414e54, item->unk70->unk0c);
-        reinterpret_cast<SSub*>(&item->unk10)->FUN_00516660();
+            TESForm_AddChunk(0x4d414e54, item->unk70->unk0c);
+        reinterpret_cast<SSub*>(&item->unk10)->Script_SaveResultScript();
         reinterpret_cast<SSub*>(&item->unk64)->FUN_005addd0();
     }
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 
 }
@@ -20613,18 +20645,18 @@ struct QArmo4ea0 {
     int unk170;
     int unk174;
     int unk178;
-    bool FUN_00454550(QArmo4ea0* r);
-    bool FUN_004b4ea0(TESForm* form);
+    bool TESForm_CompareAllComponents(QArmo4ea0* r);
+    bool TESObjectARMO_Compare(TESForm* form);
 };
 class TESObjectARMO : public TESForm {
 };
 // pdb: TESObjectARMO::Compare | TESObjectARMO.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool QArmo4ea0::FUN_004b4ea0(TESForm* form)
+bool QArmo4ea0::TESObjectARMO_Compare(TESForm* form)
 {
     QArmo4ea0* r = (QArmo4ea0*)dynamic_cast<TESObjectARMO*>(form);
     if (!r) return true;
-    if (FUN_00454550(r)) return true;
+    if (TESForm_CompareAllComponents(r)) return true;
     return memcmp(&unk178, &r->unk178, 4) != 0 ? true : false;
 }
 }   // namespace f3m_004b4ea0
@@ -20644,14 +20676,14 @@ class TESSound : public TESForm {};
 class BGSImpactDataSet : public TESForm {};
 class TESObjectSTAT : public TESForm {};
 
-struct WeaponPart_00449f30 { unsigned int unk00; void FUN_00449f30(Weapon407c40*); };
-struct WeaponPart_0045a740 { unsigned int unk00; void FUN_0045a740(Weapon407c40*); };
-struct WeaponPart_00453a90 { unsigned int unk00; void FUN_00453a90(Weapon407c40*); };
-struct WeaponPart_00449d80 { unsigned int unk00; void FUN_00449d80(Weapon407c40*); };
-struct WeaponPart_0044ab80 { unsigned int unk00; void FUN_0044ab80(Weapon407c40*); };
-struct WeaponPart_00458ea0 { unsigned int unk00; void FUN_00458ea0(Weapon407c40*); };
-struct WeaponPart_0044e850 { unsigned int unk00; void FUN_0044e850(Weapon407c40*); };
-struct WeaponPart_0044e680 { unsigned int unk00; void FUN_0044e680(Weapon407c40*); };
+struct WeaponPart_00449f30 { unsigned int unk00; void BGSBipedModelList_InitItem(Weapon407c40*); };
+struct WeaponPart_0045a740 { unsigned int unk00; void TESScriptableForm_InitItem(Weapon407c40*); };
+struct WeaponPart_00453a90 { unsigned int unk00; void TESEnchantableForm_InitItem(Weapon407c40*); };
+struct WeaponPart_00449d80 { unsigned int unk00; void BGSAmmoForm_InitItem(Weapon407c40*); };
+struct WeaponPart_0044ab80 { unsigned int unk00; void BGSDestructibleObjectForm_InitItem(Weapon407c40*); };
+struct WeaponPart_00458ea0 { unsigned int unk00; void TESModelTextureSwap_InitItem(Weapon407c40*); };
+struct WeaponPart_0044e850 { unsigned int unk00; void BGSRepairItemList_InitItem(Weapon407c40*); };
+struct WeaponPart_0044e680 { unsigned int unk00; void BGSPickupPutdownSounds_InitItem(Weapon407c40*); };
 
 class Weapon407c40 {
 public:
@@ -20863,21 +20895,21 @@ public:
     unsigned int GetFormID() { return formID0C; }
     void* TESForm_GetFile(int);
     void TESForm_SetInitialized(bool);
-    void FUN_004bc040();
+    void TESObjectWEAP_InitItem();
 };
 
 // pdb: TESObjectWEAP::InitItem | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
-void Weapon407c40::FUN_004bc040()
+void Weapon407c40::TESObjectWEAP_InitItem()
 {
     if(IsInitialized()) return;
-    part0e0.FUN_00449f30(this);
-    part068.FUN_0045a740(this);
-    part074.FUN_00453a90(this);
-    part0a4.FUN_00449d80(this);
-    part0b4.FUN_0044ab80(this);
-    part03c.FUN_00458ea0(this);
-    part0bc.FUN_0044e850(this);
-    part0e8.FUN_0044e680(this);
+    part0e0.BGSBipedModelList_InitItem(this);
+    part068.TESScriptableForm_InitItem(this);
+    part074.TESEnchantableForm_InitItem(this);
+    part0a4.BGSAmmoForm_InitItem(this);
+    part0b4.BGSDestructibleObjectForm_InitItem(this);
+    part03c.TESModelTextureSwap_InitItem(this);
+    part0bc.BGSRepairItemList_InitItem(this);
+    part0e8.BGSPickupPutdownSounds_InitItem(this);
     unsigned int formID = (unsigned int)ref118;
     if(formID) {
         ::TESForm_AddCompileIndex(&formID,TESForm_GetFile(-1));
@@ -20965,7 +20997,7 @@ void Weapon407c40::FUN_004bc040()
 // @f3 0x004b6c80
 namespace f3m_004b6c80 {
 struct QHeap {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern QHeap DAT_01090a78;
 
@@ -20982,7 +21014,7 @@ struct QTail {
     ~QTail() {
         unsigned int p = unk34;
         if (p)
-            DAT_01090a78.FUN_0086ba60((void*)p);
+            DAT_01090a78.MemoryManager_Deallocate((void*)p);
         unk34 = 0;
         unk3A = 0;
         unk38 = 0;
@@ -21165,11 +21197,11 @@ class TESObjectWEAP : public TESForm { public:
     int unk1fc;
     Text text200; int unk208;
     void basecopy(TESForm*);
-    void FUN_004bdd70(TESForm*);
+    void TESObjectWEAP_Copy(TESForm*);
 };
 // pdb: TESObjectWEAP::Copy | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void TESObjectWEAP::FUN_004bdd70(TESForm* source) {
+void TESObjectWEAP::TESObjectWEAP_Copy(TESForm* source) {
     TESObjectWEAP* other = dynamic_cast<TESObjectWEAP*>(source);
     if (other) {
         basecopy(source);
@@ -21206,7 +21238,7 @@ void TESObjectWEAP::FUN_004bdd70(TESForm* source) {
 namespace Z4b75 {
 struct Proc; struct State; struct Key; struct Lock;
 struct Vec {float x,y,z;};
-struct Unlockable {void FUN_00460090(int,int);};
+struct Unlockable {void Animation_SpecialIdleFree(int,int);};
 }
 class TESObjectREFR {
 public:
@@ -21349,13 +21381,13 @@ int unk4;int unk8;int unkc;int unk10;int unk14;int unk18;int unk1c;int unk20;int
  bool TESObjectREFR_IsAnOwner(Actor*,int); Z4b75::Lock* TESObjectREFR_GetLock(); Z4b75::State* FUN_004e7690(); void TESObjectREFR_AddLockChange(); int TESObjectREFR_GetOwner(); void TESObjectREFR_Activate(TESObjectREFR*,int,int,int);
 };
 class Actor : public TESObjectREFR {
-public: bool FUN_006f64a0(Z4b75::Key*,int,int,int,int*); void FUN_0070c030(TESObjectREFR*,void*,int,int,int);
+public: bool FUN_006f64a0(Z4b75::Key*,int,int,int,int*); void Actor_StealAlarm(TESObjectREFR*,void*,int,int,int);
 };
 namespace Z4b75 {
 struct FullName {int unk00;const char* name;const char* Name() {return name?name:"";} };
 struct Key {int unk0;int unk4;int unk8;int unkc;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;FullName fullname;const char* Name() {return fullname.Name();} };
 struct Lock {int unk00; Key* key; unsigned flags;};
-struct Level {void REFR_LOCK_SetLocked(int);int FUN_0041ece0(TESObjectREFR*);bool REFR_LOCK_IsBroken();};
+struct Level {void REFR_LOCK_SetLocked(int);int REFR_LOCK_GetLockLevel(TESObjectREFR*);bool REFR_LOCK_IsBroken();};
 struct State {int unk00,unk04,unk08;Level* level;};
 struct Proc {
 virtual void v0();
@@ -21377,21 +21409,21 @@ virtual void v3c();
 virtual void v40();
 virtual void Activate(Actor*,int,int,int,int,int);
 };
-struct Handle {int unk00,unk04,unk08;void FUN_00bd00c0(int);void FUN_00bd0290(float,float,float);};
-struct Audio {Handle* FUN_00bcfcd0(Handle*,const char*,unsigned);Handle* FUN_00bcfbb0(Handle*,const char*,unsigned);};
+struct Handle {int unk00,unk04,unk08;void BSSoundHandle_Play(int);void FUN_00bd0290(float,float,float);};
+struct Audio {Handle* BSAudio_GetSoundHandleByName(Handle*,const char*,unsigned);Handle* FUN_00bcfbb0(Handle*,const char*,unsigned);};
 struct Callback {virtual void Activate(TESObjectREFR*,Actor*);};
 struct Effect {int unk00,unk04,unk08;const char* name;};
-struct Owner {int unk0;int unk4;int unk8;int unkc;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;Callback callback;int unk88;Effect* effect;bool FUN_004b75b0(TESObjectREFR*,TESObjectREFR*,int,void*,int);};
+struct Owner {int unk0;int unk4;int unk8;int unkc;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;Callback callback;int unk88;Effect* effect;bool TESObjectCONT_Activate(TESObjectREFR*,TESObjectREFR*,int,void*,int);};
 extern Actor* DAT_0107a104; extern TESObjectREFR* DAT_0107092c;extern Key* DAT_01071684;extern Audio* DAT_011790c8;extern char* DAT_00f64f2c;extern char* DAT_00f64f14;
 void __cdecl FUN_00403230(char*,unsigned,const char*,...);
-void __cdecl FUN_0061b850(const char*,int,const char*,int,float);
-void __cdecl FUN_00543420(int,Actor*,float*);
-void __cdecl FUN_00619dd0(TESObjectREFR*,int,int);
+void __cdecl Interface_ShowMessage(const char*,int,const char*,int,float);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int,Actor*,float*);
+void __cdecl Interface_CreateLockPickMenu(TESObjectREFR*,int,int);
 void __cdecl TESIdleManager_SetUsedItem(Key*);void __cdecl TESIdleManager_SetUsedItemActivate(int);void __cdecl TESIdleManager_SetUsedItemLevel(int);
-int __cdecl BGSOpenCloseForm_GetOpenState(TESObjectREFR*);void __cdecl FUN_0044e120(TESObjectREFR*,Actor*);
+int __cdecl BGSOpenCloseForm_GetOpenState(TESObjectREFR*);void __cdecl BGSOpenCloseForm_HandleActivate(TESObjectREFR*,Actor*);
 // pdb: TESObjectCONT::Activate | TESObjectCONT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount
-bool Owner::FUN_004b75b0(TESObjectREFR* source,TESObjectREFR* target,int unused,void* action,int extra) {
+bool Owner::TESObjectCONT_Activate(TESObjectREFR* source,TESObjectREFR* target,int unused,void* action,int extra) {
  Actor* actor=dynamic_cast<Actor*>(target);
  int found=0;
  if(actor) {
@@ -21405,10 +21437,10 @@ bool Owner::FUN_004b75b0(TESObjectREFR* source,TESObjectREFR* target,int unused,
        DAT_0107092c=source;
        State* state=source->FUN_004e7690();if(state) {state->level->REFR_LOCK_SetLocked(0);source->TESObjectREFR_AddLockChange();}
        Handle sound;
-       DAT_011790c8->FUN_00bcfcd0(&sound,"UILockpickingUnlock",0x121)->FUN_00bd00c0(0);
+       DAT_011790c8->BSAudio_GetSoundHandleByName(&sound,"UILockpickingUnlock",0x121)->BSSoundHandle_Play(0);
        char message[256];
        FUN_00403230(message,0xff,DAT_00f64f2c,lock->key->Name());
-       FUN_0061b850(message,0,"Interface\\Icons\\Message Icons\\glow_message_key.dds",0,2.0f);
+       Interface_ShowMessage(message,0,"Interface\\Icons\\Message Icons\\glow_message_key.dds",0,2.0f);
        DAT_0107092c->TESObjectREFR_Activate(DAT_0107a104,0,0,1);
        DAT_0107092c=0;
        return true;
@@ -21416,14 +21448,14 @@ bool Owner::FUN_004b75b0(TESObjectREFR* source,TESObjectREFR* target,int unused,
    } else if(!DAT_0107092c) {
      if(actor==DAT_0107a104) {
        State* state=source->FUN_004e7690();
-       float f=0.0f;FUN_00543420(0x20,DAT_0107a104,&f);
-       if(state && (state->level->FUN_0041ece0(source)==5 || state->level->REFR_LOCK_IsBroken())) {
-         FUN_0061b850(DAT_00f64f14,0,"Interface\\Icons\\Message Icons\\glow_message_padlock.dds",0,2.0f);
+       float f=0.0f;BGSEntryPoint_HandleEntryPoint(0x20,DAT_0107a104,&f);
+       if(state && (state->level->REFR_LOCK_GetLockLevel(source)==5 || state->level->REFR_LOCK_IsBroken())) {
+         Interface_ShowMessage(DAT_00f64f14,0,"Interface\\Icons\\Message Icons\\glow_message_padlock.dds",0,2.0f);
          return false;
        }
-       FUN_00619dd0(source,0,0);return false;
+       Interface_CreateLockPickMenu(source,0,0);return false;
      }
-     Unlockable* object=actor->Unlockable();if(object) object->FUN_00460090(1,0);
+     Unlockable* object=actor->Unlockable();if(object) object->Animation_SpecialIdleFree(1,0);
      TESIdleManager_SetUsedItem(DAT_01071684);TESIdleManager_SetUsedItemActivate(1);TESIdleManager_SetUsedItemLevel(1);
      actor->proc->Activate(actor,0,2,1,0,1);
      TESIdleManager_SetUsedItem(0);TESIdleManager_SetUsedItemActivate(0);TESIdleManager_SetUsedItemLevel(-1);
@@ -21435,16 +21467,16 @@ bool Owner::FUN_004b75b0(TESObjectREFR* source,TESObjectREFR* target,int unused,
    if(effect && source && source->Node()) {
      Handle sound;
      DAT_011790c8->FUN_00bcfbb0(&sound,effect->name,0x102);
-     Vec pos=*source->Position();sound.FUN_00bd0290(pos.x,pos.y,pos.z);sound.FUN_00bd00c0(0);
+     Vec pos=*source->Position();sound.FUN_00bd0290(pos.x,pos.y,pos.z);sound.BSSoundHandle_Play(0);
    }
  }
  if(actor==DAT_0107a104) {
    if(BGSOpenCloseForm_GetOpenState(source)==1) callback.Activate(source,actor);
-   else FUN_0044e120(source,actor);
+   else BGSOpenCloseForm_HandleActivate(source,actor);
    return true;
  }
  if(action) source->Action(action,0,extra,0,0,actor,0,0,1,0);
- if(actor->Active() && !source->TESObjectREFR_IsAnOwner(actor,1) && source->TESObjectREFR_GetOwner()) actor->FUN_0070c030(source,action,extra,1,0);
+ if(actor->Active() && !source->TESObjectREFR_IsAnOwner(actor,1) && source->TESObjectREFR_GetOwner()) actor->Actor_StealAlarm(source,action,extra,1,0);
  return true;
  }
  return false;
@@ -21459,7 +21491,7 @@ namespace f3m_004a6ba0 {
 extern "C" unsigned int __cdecl strlen(const char* text);
 extern "C" void _ReadWriteBarrier();
 extern unsigned char DAT_0106dd0e;
-void __cdecl FUN_00454890(unsigned int, unsigned int);
+void __cdecl TESForm_AddChunk(unsigned int, unsigned int);
 void __cdecl FUN_00455560(unsigned int, const void*, unsigned int);
 
 struct Node6ba0 {
@@ -21479,13 +21511,13 @@ struct Str6ba0 {
 };
 
 struct Helper6ba0 {
-    void FUN_004547d0();
-    void FUN_00456390();
-    void FUN_00457d90(int, int);
-    void FUN_0044a890();
-    void FUN_004a62e0();
-    void FUN_00454ab0(void* buffer, unsigned int size);
-    bool FUN_00454860();
+    void TESForm_StartForm();
+    void TESFullName_Save();
+    void TESModel_Save(int, int);
+    void BGSDestructibleObjectForm_Save();
+    void BGSProjectileData_Endian();
+    void TESForm___SaveData(void* buffer, unsigned int size);
+    bool TESForm_CloseForm();
 };
 
 struct Obj6ba0 {
@@ -21540,21 +21572,21 @@ struct Obj6ba0 {
     unsigned int unkBC;
 
     unsigned int length() const { return unkAC == 0xffff ? (unsigned int)strlen(unkA8) : unkAC; }
-    bool FUN_004a6ba0();
+    bool BGSProjectile_Save();
 };
 
 // pdb: BGSProjectile::Save | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
-bool Obj6ba0::FUN_004a6ba0()
+bool Obj6ba0::BGSProjectile_Save()
 {
     char* base = reinterpret_cast<char*>(this);
 
-    reinterpret_cast<Helper6ba0*>(this)->FUN_004547d0();
+    reinterpret_cast<Helper6ba0*>(this)->TESForm_StartForm();
 
-    reinterpret_cast<Helper6ba0*>(base + 0x30)->FUN_00456390();
+    reinterpret_cast<Helper6ba0*>(base + 0x30)->TESFullName_Save();
 
-    reinterpret_cast<Helper6ba0*>(base + 0x3C)->FUN_00457d90(0x4C444F4D, 0x54444F4D);
+    reinterpret_cast<Helper6ba0*>(base + 0x3C)->TESModel_Save(0x4C444F4D, 0x54444F4D);
 
-    reinterpret_cast<Helper6ba0*>(base + 0x58)->FUN_0044a890();
+    reinterpret_cast<Helper6ba0*>(base + 0x58)->BGSDestructibleObjectForm_Save();
 
     Node6ba0* saved70 = unk70;
     unk70 = saved70 ? reinterpret_cast<Node6ba0*>(saved70->unk0c) : 0;
@@ -21572,14 +21604,14 @@ bool Obj6ba0::FUN_004a6ba0()
     unkA0 = savedA0 ? reinterpret_cast<Node6ba0*>(savedA0->unk0c) : 0;
 
     if (DAT_0106dd0e)
-        reinterpret_cast<Helper6ba0*>(base + 0x60)->FUN_004a62e0();
+        reinterpret_cast<Helper6ba0*>(base + 0x60)->BGSProjectileData_Endian();
 
     Helper6ba0* data = reinterpret_cast<Helper6ba0*>(base + 0x60);
 
-    reinterpret_cast<Helper6ba0*>(this)->FUN_00454ab0(data, 0x44);
+    reinterpret_cast<Helper6ba0*>(this)->TESForm___SaveData(data, 0x44);
 
     if (DAT_0106dd0e)
-        data->FUN_004a62e0();
+        data->BGSProjectileData_Endian();
 
     unk70 = saved70;
     unk74 = saved74;
@@ -21596,11 +21628,11 @@ bool Obj6ba0::FUN_004a6ba0()
         FUN_00455560(0x314D414E, reinterpret_cast<Str6ba0*>(base + 0xA4)->v14(), length() + 1);
     }
     else
-        reinterpret_cast<Helper6ba0*>(base + 0xA4)->FUN_00457d90(0x314D414E, 0x324D414E);
+        reinterpret_cast<Helper6ba0*>(base + 0xA4)->TESModel_Save(0x314D414E, 0x324D414E);
 
-    FUN_00454890(0x4D414E56, unkBC);
+    TESForm_AddChunk(0x4D414E56, unkBC);
 
-    return reinterpret_cast<Helper6ba0*>(this)->FUN_00454860();
+    return reinterpret_cast<Helper6ba0*>(this)->TESForm_CloseForm();
 }
 
 }
@@ -21612,37 +21644,37 @@ namespace f3m_004b0730 {
 
 extern unsigned char DAT_0106dd0e;
 
-void __cdecl FUN_00455710(unsigned int tag, float value);
-void __cdecl FUN_00454890(unsigned int tag, unsigned int value);
+void __cdecl TESForm_AddChunk_3(unsigned int tag, float value);
+void __cdecl TESForm_AddChunk(unsigned int tag, unsigned int value);
 
 struct Sub30 {
     int unk00, unk04, unk08;
-    void FUN_00456390();
+    void TESFullName_Save();
 };
 
 struct Sub3c {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
-    void FUN_00458e40(unsigned int a, unsigned int b, unsigned int c);
+    void TESModelTextureSwap_Save(unsigned int a, unsigned int b, unsigned int c);
 };
 
 struct Sub5c {
     int unk00, unk04, unk08;
-    void FUN_0045b8e0(unsigned int value);
+    void TESTexture_Save(unsigned int value);
 };
 
 struct Sub68 {
     int unk00, unk04, unk08, unk0c;
-    void FUN_0044da00(unsigned int value);
+    void BGSMessageIcon_Save(unsigned int value);
 };
 
 struct Sub78 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
-    void FUN_0045a6b0();
+    void TESScriptableForm_Save();
 };
 
 struct Sub94 {
     int unk00, unk04;
-    void FUN_0044a890();
+    void BGSDestructibleObjectForm_Save();
 };
 
 struct SavedData {
@@ -21675,42 +21707,43 @@ struct Cls_004b0730 {
     float unkB4;
     NamedForm* unkB8;
 
-    void FUN_004547d0();
-    void FUN_00454ab0(void* p, unsigned int n);
-    void FUN_00454860();
-    void FUN_004b0730();
+    void TESForm_StartForm();
+    void TESForm___SaveData(void* p, unsigned int n);
+    void TESForm_CloseForm();
+    void TESObjectLIGH_Save();
 };
 
 // pdb: TESObjectLIGH::Save | TESLight.obj | fnv360_0822_retail, vtable, medium
-void Cls_004b0730::FUN_004b0730()
+void Cls_004b0730::TESObjectLIGH_Save()
 {
-    FUN_004547d0();
-    unk3c.FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    unk78.FUN_0045a6b0();
-    unk94.FUN_0044a890();
+    TESForm_StartForm();
+    unk3c.TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    unk78.TESScriptableForm_Save();
+    unk94.BGSDestructibleObjectForm_Save();
     if (data.unk0c & 2) {
-        unk30.FUN_00456390();
-        unk5c.FUN_0045b8e0(0x4e4f4349);
-        unk68.FUN_0044da00(0x4f43494d);
+        unk30.TESFullName_Save();
+        unk5c.TESTexture_Save(0x4e4f4349);
+        unk68.BGSMessageIcon_Save(0x4f43494d);
     } else {
         data.unk0c &= ~0x20u;
         data.unk00 = 0xffffffff;
     }
     if (DAT_0106dd0e)
         data.Swap();
-    FUN_00454ab0(&data, sizeof(data));
+    TESForm___SaveData(&data, sizeof(data));
     if (DAT_0106dd0e)
         data.Swap();
-    FUN_00455710(0x4d414e46, unkB4);
+    TESForm_AddChunk_3(0x4d414e46, unkB4);
     if (unkB8 != 0) {
-        FUN_00454890(0x4d414e53, unkB8->identifier);
+        TESForm_AddChunk(0x4d414e53, unkB8->identifier);
     }
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 
 }
 
 // @f3 0x004b4590
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004b4590 {
 extern "C" int __cdecl memcmp(const void*,const void*,unsigned int);
 class TESForm { public: virtual ~TESForm(); };
@@ -21810,14 +21843,14 @@ unsigned unk170;
 unsigned unk174;
 unsigned data178;
 };
-struct BaseComparison {bool FUN_00454550(TESForm*);};
-struct Comparison:TESObjectARMA {bool FUN_004b4590(TESForm*);};
+struct BaseComparison {bool TESForm_CompareAllComponents(TESForm*);};
+struct Comparison:TESObjectARMA {bool TESObjectARMA_Compare(TESForm*);};
 // pdb: TESObjectARMA::Compare | TESObjectARMA.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: TESObjectARMO::InitItem)
 // pdb params: apCompare
-bool Comparison::FUN_004b4590(TESForm* other) {
+bool Comparison::TESObjectARMA_Compare(TESForm* other) {
  TESObjectARMA* obj=dynamic_cast<TESObjectARMA*>(other);
  if(!obj) return true;
- if(reinterpret_cast<BaseComparison*>(this)->FUN_00454550(obj)) return true;
+ if(reinterpret_cast<BaseComparison*>(this)->TESForm_CompareAllComponents(obj)) return true;
  if (memcmp(&data178,&obj->data178,sizeof(data178))) return true;
  return false;
 }
@@ -21948,12 +21981,12 @@ virtual void slot1d4();
 virtual bool slot1d8();
 virtual void slot1dc();
 virtual bool slot1e0();
-bool FUN_00454550(TESForm*);
-bool FUN_004ae890(TESForm*);
+bool TESForm_CompareAllComponents(TESForm*);
+bool TESGrass_Compare(TESForm*);
 };
 // pdb: TESGrass::Compare | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool TESGrass::FUN_004ae890(TESForm* other) {TESGrass* grass=dynamic_cast<TESGrass*>(other);if(!grass)return true;if(FUN_00454550(grass))return true;
+bool TESGrass::TESGrass_Compare(TESForm* other) {TESGrass* grass=dynamic_cast<TESGrass*>(other);if(!grass)return true;if(TESForm_CompareAllComponents(grass))return true;
 if(slot180()!=grass->slot180()) return true;
 if(slot188()!=grass->slot188()) return true;
 if(slot190()!=grass->slot190()) return true;
@@ -22468,7 +22501,7 @@ class BGSTerminal : public TESObjectACTI, public TESDescription {
 public:
     virtual ~BGSTerminal();
     void FUN_00c24b70();
-    void FUN_004a9b30();
+    void BGSTerminal_ClearMenuItemList();
     TerminalMenuList menuItems;
 };
 
@@ -22476,7 +22509,7 @@ public:
 BGSTerminal::~BGSTerminal()
 {
     FUN_00c24b70();
-    FUN_004a9b30();
+    BGSTerminal_ClearMenuItemList();
 }
 }   // namespace f3m_004a9d00
 
@@ -22558,7 +22591,7 @@ TESRegionGrassObjectList::TESRegionGrassObjectList(unsigned char f) : flag(f), v
 namespace f3m_004b2db0 {
 class TESObject;
 struct Owner277 {
-    void FUN_004b2790(TESObject* object) throw();
+    void TESObjectList_lnk_Remove(TESObject* object) throw();
 };
 class FUN_00455a70 {
 public:
@@ -22577,13 +22610,13 @@ public:
 // pdb: TESBoundObject::~TESBoundObject | TESObject.obj | fnv360_0822_retail, call_seq, medium
 TESObject::~TESObject() throw() {
     Owner277* current = owner;
-    if (current) current->FUN_004b2790(this);
+    if (current) current->TESObjectList_lnk_Remove(this);
 }
 }   // namespace f3m_004b2db0
 
 // @f3 0x004ab430
 namespace Heap326 {
-struct Heap { void FUN_0086ba60(void* memory); };
+struct Heap { void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 }
 class FUN_00455a70 {
@@ -22600,7 +22633,7 @@ public:
     virtual ~FUN_004ab430() throw();
     // pdb: TESCombatStyle::`scalar deleting destructor' | TESCombatStyle.obj | fnv360_0822_retail, vtable, medium
     static void operator delete(void* memory) {
-        Heap326::DAT_01090a78.FUN_0086ba60(memory);
+        Heap326::DAT_01090a78.MemoryManager_Deallocate(memory);
     }
 };
 FUN_004ab430::~FUN_004ab430() throw() {}
@@ -22625,14 +22658,14 @@ struct Ref {
 };
 
 struct Manager {
-    void FUN_00429640(void* node, bool a, bool b);
+    void ModelLoader_ReleaseModel(void* node, bool a, bool b);
 };
 
 struct Owner63e0 {
     char unk00[0x60];
     unsigned int unk60;
-    void FUN_004b2830(Ref* ref);
-    void FUN_004a63e0(Ref* ref);
+    void TESObject_UnClone3D(Ref* ref);
+    void BGSProjectile_UnClone3D(Ref* ref);
 };
 
 }
@@ -22642,7 +22675,7 @@ extern Manager* DAT_0106ca70;
 
 // pdb: BGSProjectile::UnClone3D | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRequester
-void Owner63e0::FUN_004a63e0(Ref* ref)
+void Owner63e0::BGSProjectile_UnClone3D(Ref* ref)
 {
     if (!ref)
         return;
@@ -22652,14 +22685,14 @@ void Owner63e0::FUN_004a63e0(Ref* ref)
             Node3D* n = h->unk08;
             if (n) {
                 void* node = n->FUN_004b2660(0);
-                DAT_0106ca70->FUN_00429640(node, true, true);
+                DAT_0106ca70->ModelLoader_ReleaseModel(node, true, true);
                 return;
             }
         }
-        FUN_004b2830(ref);
+        TESObject_UnClone3D(ref);
         return;
     }
-    FUN_004b2830(ref);
+    TESObject_UnClone3D(ref);
 }
 }   // namespace f3m_004a63e0
 
@@ -22771,15 +22804,15 @@ TESObjectACTI::TESObjectACTI()
 // @f3 0x004b6690
 namespace f3m_004b6690 {
 extern char DAT_00f46078, DAT_00f4a700;
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* baseType, const void* targetType, int flags);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* baseType, const void* targetType, int flags);
 struct Owner1001 {
-    void FUN_00454480(void* object);
-    void FUN_004b6690(void* object);
+    void TESForm_CopyAllComponents(void* object);
+    void TESObjectCLOT_Copy(void* object);
 };
 // pdb: TESObjectCLOT::Copy | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void Owner1001::FUN_004b6690(void* object) {
-    if (FUN_00c0050a(object, 0, &DAT_00f46078, &DAT_00f4a700, 0)) FUN_00454480(object);
+void Owner1001::TESObjectCLOT_Copy(void* object) {
+    if (__RTDynamicCast_2(object, 0, &DAT_00f46078, &DAT_00f4a700, 0)) TESForm_CopyAllComponents(object);
 }
 }   // namespace f3m_004b6690
 
@@ -22788,12 +22821,12 @@ namespace f3m_004b33d0 {
 class Child
 {
 public:
-    void FUN_004b2790(void* owner) throw();
+    void TESObjectList_lnk_Remove(void* owner) throw();
 };
 class CloneHeap
 {
 public:
-    void FUN_0086ba60(void* memory) throw();
+    void MemoryManager_Deallocate(void* memory) throw();
 };
 extern CloneHeap DAT_01090a78;
 class Base
@@ -22811,11 +22844,11 @@ public:
     int unk14;
     Child* m_18;
     // pdb: TESObject::`scalar deleting destructor' | TESObject.obj | fnv360_0822_retail, vtable, low
-    static void operator delete(void* memory) throw() { DAT_01090a78.FUN_0086ba60(memory); }
+    static void operator delete(void* memory) throw() { DAT_01090a78.MemoryManager_Deallocate(memory); }
     __forceinline void Body() throw()
     {
         if (m_18)
-            m_18->FUN_004b2790(this);
+            m_18->TESObjectList_lnk_Remove(this);
     }
     virtual ~FUN_004b33d0() throw();
 };
@@ -22832,7 +22865,7 @@ namespace f3m_004a3ab0 {
 class CloneHeap
 {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern CloneHeap DAT_01090a78;
 struct Holder {
@@ -22841,13 +22874,13 @@ struct Holder {
         if (name != EmptyFS)
             InterlockedDecrement((volatile long*)(name - 8));
     }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 extern Holder* DAT_010701b0;
 }
 using namespace f3m_004a3ab0;
 // pdb: BGSAddonNodeSoundHandleExtra::KillSDM | BGSAddonNode.obj | fnv360_0822_retail, call_seq, medium
-extern "C" void __cdecl FUN_004a3ab0()
+extern "C" void __cdecl BGSAddonNodeSoundHandleExtra_KillSDM()
 {
     delete DAT_010701b0;
     DAT_010701b0 = 0;
@@ -22943,24 +22976,24 @@ struct Holder_4a0fb0 {
     void Leave() { InterlockedDecrement(&DAT_0116d6bc); if (DAT_0116d6bc < 0) DAT_0116d6bc = 0; }
 };
 struct List_4a0fb0 { int unk00; };
-void __cdecl FUN_00500d20(List_4a0fb0* list, int file, Region_4a0fb0* region);
+void __cdecl TESWeatherList_LoadWeatherListChunk(List_4a0fb0* list, int file, Region_4a0fb0* region);
 void __cdecl FUN_00887da0(const char* fmt, ...);
 struct Owner_4a0fb0 {
     int unk00; int unk04;
     List_4a0fb0 list;
-    void __thiscall FUN_004a0fb0(int file, Region_4a0fb0* region);
+    void __thiscall TESRegionDataWeather_LoadRegionDataWeather(int file, Region_4a0fb0* region);
 };
 }
 using namespace f3m_004a0fb0;
 // pdb: TESRegionDataWeather::LoadRegionDataWeather | TESRegionDataWeather.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apFile, apRegion
-void __thiscall Owner_4a0fb0::FUN_004a0fb0(int file, Region_4a0fb0* region)
+void __thiscall Owner_4a0fb0::TESRegionDataWeather_LoadRegionDataWeather(int file, Region_4a0fb0* region)
 {
 
     int before = g_tls_4a0fb0.warnings;
     Holder_4a0fb0 h;
     h.Enter();
-    FUN_00500d20(&list, file, region);
+    TESWeatherList_LoadWeatherListChunk(&list, file, region);
     h.Leave();
     if (g_tls_4a0fb0.warnings > before && region)
         FUN_00887da0("Warnings were encountered while loading weather list chunk from region %s", region->v130());
@@ -22971,8 +23004,8 @@ namespace f3m_004a6f10 {
 class CloneHeap_4a6f10
 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern CloneHeap_4a6f10 DAT_01090a78;
 namespace f3m_004a6f10 {
@@ -22992,7 +23025,7 @@ struct ArrayData_4a6f10
     {
         void* p = data;
         if (p)
-            DAT_01090a78.FUN_0086ba60(p);
+            DAT_01090a78.MemoryManager_Deallocate(p);
         data = 0;
         size = 0;
         capacity = 0;
@@ -23045,8 +23078,8 @@ namespace f3m_004a9540 {
 class CloneHeap_4a9540
 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern CloneHeap_4a9540 DAT_01090a78;
 namespace f3m_004a9540 {
@@ -23059,7 +23092,7 @@ struct ArrayData_4a9540
     {
         void* p = data;
         if (p)
-            DAT_01090a78.FUN_0086ba60(p);
+            DAT_01090a78.MemoryManager_Deallocate(p);
         data = 0;
         size = 0;
         capacity = 0;
@@ -23094,58 +23127,58 @@ FUN_004a9540::~FUN_004a9540()
 // @f3 0x004af600
 namespace f3m_004af600 {
 extern char DAT_00f46078, DAT_00f4d5cc;
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* base, const void* derived, int flags);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* base, const void* derived, int flags);
 struct Owner1074 {
-    unsigned char FUN_00454550(void* object);
-    bool FUN_004af600(void* source);
+    unsigned char TESForm_CompareAllComponents(void* object);
+    bool TESLevCreature_Compare(void* source);
 };
 // pdb: TESLevCreature::Compare | TESLevCreature.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Owner1074::FUN_004af600(void* source) {
-    void* typed = FUN_00c0050a(source, 0, &DAT_00f46078, &DAT_00f4d5cc, 0);
+bool Owner1074::TESLevCreature_Compare(void* source) {
+    void* typed = __RTDynamicCast_2(source, 0, &DAT_00f46078, &DAT_00f4d5cc, 0);
     if (!typed) return true;
-    return FUN_00454550(typed) ? true : false;
+    return TESForm_CompareAllComponents(typed) ? true : false;
 }
 }   // namespace f3m_004af600
 
 // @f3 0x004afa00
 namespace f3m_004afa00 {
 extern char DAT_00f46078, DAT_00f4a644;
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* base, const void* derived, int flags);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* base, const void* derived, int flags);
 struct Owner1075 {
-    unsigned char FUN_00454550(void* object);
-    bool FUN_004afa00(void* source);
+    unsigned char TESForm_CompareAllComponents(void* object);
+    bool TESLevItem_Compare(void* source);
 };
 // pdb: TESLevItem::Compare | TESLevItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Owner1075::FUN_004afa00(void* source) {
-    void* typed = FUN_00c0050a(source, 0, &DAT_00f46078, &DAT_00f4a644, 0);
+bool Owner1075::TESLevItem_Compare(void* source) {
+    void* typed = __RTDynamicCast_2(source, 0, &DAT_00f46078, &DAT_00f4a644, 0);
     if (!typed) return true;
-    return FUN_00454550(typed) ? true : false;
+    return TESForm_CompareAllComponents(typed) ? true : false;
 }
 }   // namespace f3m_004afa00
 
 // @f3 0x004b9d50
 namespace f3m_004b9d50 {
 extern char DAT_00f46078, DAT_00f4966c;
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* base, const void* derived, int flags);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* base, const void* derived, int flags);
 struct Owner1078 {
-    unsigned char FUN_00454550(void* object);
-    bool FUN_004b9d50(void* source);
+    unsigned char TESForm_CompareAllComponents(void* object);
+    bool TESObjectMISC_Compare(void* source);
 };
 // pdb: TESObjectMISC::Compare | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Owner1078::FUN_004b9d50(void* source) {
-    void* typed = FUN_00c0050a(source, 0, &DAT_00f46078, &DAT_00f4966c, 0);
+bool Owner1078::TESObjectMISC_Compare(void* source) {
+    void* typed = __RTDynamicCast_2(source, 0, &DAT_00f46078, &DAT_00f4966c, 0);
     if (!typed) return true;
-    return FUN_00454550(typed) ? true : false;
+    return TESForm_CompareAllComponents(typed) ? true : false;
 }
 }   // namespace f3m_004b9d50
 
 // @f3 0x004b5eb0
 namespace f3m_004b5eb0 {
 extern char DAT_00f4e950, DAT_00f46078;
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct CopyForm1135 {
  int unk00;
  int unk04;
@@ -23196,14 +23229,14 @@ struct CopyForm1135 {
  int unkB8;
  int unkBC;
  unsigned short unkC0;
- void FUN_00454480(CopyForm1135*);
- void FUN_004b5eb0(CopyForm1135* other);
+ void TESForm_CopyAllComponents(CopyForm1135*);
+ void TESObjectBOOK_Copy(CopyForm1135* other);
 };
 // pdb: TESObjectBOOK::Copy | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void CopyForm1135::FUN_004b5eb0(CopyForm1135* other) {
- CopyForm1135* typed=(CopyForm1135*)FUN_00c0050a(other,0,&DAT_00f46078,&DAT_00f4e950,0);
- if(typed) { FUN_00454480(other); unkC0=typed->unkC0; }
+void CopyForm1135::TESObjectBOOK_Copy(CopyForm1135* other) {
+ CopyForm1135* typed=(CopyForm1135*)__RTDynamicCast_2(other,0,&DAT_00f46078,&DAT_00f4e950,0);
+ if(typed) { TESForm_CopyAllComponents(other); unkC0=typed->unkC0; }
 }
 }   // namespace f3m_004b5eb0
 
@@ -23237,7 +23270,7 @@ BGSDebris::~BGSDebris()
 // @f3 0x004aa530
 namespace f3m_004aa530 {
 extern "C" void* __cdecl memset(void*,int,unsigned int);
-class CloneHeap { public: void FUN_0086ba60(void* memory); };
+class CloneHeap { public: void MemoryManager_Deallocate(void* memory); };
 extern CloneHeap DAT_01090a78;
 
 struct PairA53_Zero
@@ -23293,15 +23326,15 @@ public:
     void* unkA4;
     unsigned short unkA8;
     unsigned short unkAA;
-    void FUN_004aa530();
+    void TESAmmo_InitializeData();
 };
 
 // pdb: TESAmmo::InitializeData | TESAmmo.obj | fnv360_0822_retail, vtable, medium
-void FUN_004aa530_Owner::FUN_004aa530()
+void FUN_004aa530_Owner::TESAmmo_InitializeData()
 {
     memset(&pair9C,0,sizeof(pair9C));
     if (unkA4)
-        DAT_01090a78.FUN_0086ba60(unkA4);
+        DAT_01090a78.MemoryManager_Deallocate(unkA4);
     unkA4 = 0;
     unkAA = 0;
     unkA8 = 0;
@@ -23312,36 +23345,36 @@ void FUN_004aa530_Owner::FUN_004aa530()
 namespace f3m_004ae840 {
 void* __cdecl FUN_00bffa60(void*,const void*,unsigned int);
 extern char DAT_00f4e500,DAT_00f46078;
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Form1156 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44;
  int data48[8];
- void FUN_00454480(Form1156*);
- void FUN_004ae840(void*);
+ void TESForm_CopyAllComponents(Form1156*);
+ void TESGrass_Copy(void*);
 };
 // pdb: TESGrass::Copy | TESGrass.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void Form1156::FUN_004ae840(void* input) {
- Form1156* typed=(Form1156*)FUN_00c0050a(input,0,&DAT_00f46078,&DAT_00f4e500,0);
- if(typed) { FUN_00454480(typed); FUN_00bffa60(data48,typed->data48,sizeof(data48)); }
+void Form1156::TESGrass_Copy(void* input) {
+ Form1156* typed=(Form1156*)__RTDynamicCast_2(input,0,&DAT_00f46078,&DAT_00f4e500,0);
+ if(typed) { TESForm_CopyAllComponents(typed); FUN_00bffa60(data48,typed->data48,sizeof(data48)); }
 }
 }   // namespace f3m_004ae840
 
 // @f3 0x004b4380
 namespace f3m_004b4380 {
 extern char DAT_00f49824,DAT_00f46078;
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Form1162 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38;
- bool FUN_00454550(Form1162*);
- bool FUN_004b4380(void*);
+ bool TESForm_CompareAllComponents(Form1162*);
+ bool TESObjectANIO_Compare(void*);
 };
 // pdb: TESObjectANIO::Compare | TESObjectANIO.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Form1162::FUN_004b4380(void* input) {
- Form1162* typed=(Form1162*)FUN_00c0050a(input,0,&DAT_00f46078,&DAT_00f49824,0);
+bool Form1162::TESObjectANIO_Compare(void* input) {
+ Form1162* typed=(Form1162*)__RTDynamicCast_2(input,0,&DAT_00f46078,&DAT_00f49824,0);
  if(!typed)return true;
- if(FUN_00454550(typed))return true;
+ if(TESForm_CompareAllComponents(typed))return true;
  return unk38 != typed->unk38 ? true : false;
 }
 }   // namespace f3m_004b4380
@@ -23349,13 +23382,13 @@ bool Form1162::FUN_004b4380(void* input) {
 // @f3 0x004ae270
 namespace f3m_004ae270 {
 extern char DAT_00f4e4b8,DAT_00f46078;
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
-struct Form1168 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; void FUN_00454480(void*); void FUN_004adcc0(); void FUN_004ae270(void*); };
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+struct Form1168 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; void TESForm_CopyAllComponents(void*); void TESFurniture_VerifyMarkers(); void TESFurniture_Copy(void*); };
 // pdb: TESFurniture::Copy | TESFurniture.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void Form1168::FUN_004ae270(void* input) {
- Form1168* typed=(Form1168*)FUN_00c0050a(input,0,&DAT_00f46078,&DAT_00f4e4b8,0);
- if(typed) { FUN_00454480(input); unk84=typed->unk84; FUN_004adcc0(); }
+void Form1168::TESFurniture_Copy(void* input) {
+ Form1168* typed=(Form1168*)__RTDynamicCast_2(input,0,&DAT_00f46078,&DAT_00f4e4b8,0);
+ if(typed) { TESForm_CopyAllComponents(input); unk84=typed->unk84; TESFurniture_VerifyMarkers(); }
 }
 }   // namespace f3m_004ae270
 
@@ -23701,12 +23734,12 @@ FUN_004b8ba0::~FUN_004b8ba0()
 // @f3 0x004a34a0
 namespace f3m_004a34a0 {
 extern char DAT_00f46060,DAT_00f46078,DAT_00dc3d4c;
-void TESForm_AddCompileIndex(unsigned int*,void*);void* TESForm_GetFormByNumericID(unsigned int);void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);void __cdecl FUN_00887da0(const char*,unsigned int,const char*);
-struct Model1270{void FUN_00458ea0(void*);};
+void TESForm_AddCompileIndex(unsigned int*,void*);void* TESForm_GetFormByNumericID(unsigned int);void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);void __cdecl FUN_00887da0(const char*,unsigned int,const char*);
+struct Model1270{void TESModelTextureSwap_InitItem(void*);};
 struct Owner1270{void** vtable;int unk04;unsigned int flags08;int unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;Model1270 model30;int unk34,unk38,unk3C,unk40,unk44,unk48,unk4C,unk50;void* sound54;
- bool Initialized()const{return (flags08>>3)&1;}void* TESForm_GetFile(int);void TESForm_SetInitialized(bool);const char* Name(){return reinterpret_cast<const char* (__thiscall*)(Owner1270*)>(vtable[0x130/4])(this);}void FUN_004a34a0();};
+ bool Initialized()const{return (flags08>>3)&1;}void* TESForm_GetFile(int);void TESForm_SetInitialized(bool);const char* Name(){return reinterpret_cast<const char* (__thiscall*)(Owner1270*)>(vtable[0x130/4])(this);}void BGSAddonNode_InitItem();};
 // pdb: BGSAddonNode::InitItem | BGSAddonNode.obj | fnv360_0822_retail, vtable, medium
-void Owner1270::FUN_004a34a0(){if(!Initialized()){model30.FUN_00458ea0(this);if(sound54){unsigned int id=(unsigned int)sound54;TESForm_AddCompileIndex(&id,TESForm_GetFile(-1));sound54=FUN_00c0050a(TESForm_GetFormByNumericID(id),0,&DAT_00f46078,&DAT_00f46060,0);if(!sound54)FUN_00887da0(&DAT_00dc3d4c,id,Name());}TESForm_SetInitialized(true);}}
+void Owner1270::BGSAddonNode_InitItem(){if(!Initialized()){model30.TESModelTextureSwap_InitItem(this);if(sound54){unsigned int id=(unsigned int)sound54;TESForm_AddCompileIndex(&id,TESForm_GetFile(-1));sound54=__RTDynamicCast_2(TESForm_GetFormByNumericID(id),0,&DAT_00f46078,&DAT_00f46060,0);if(!sound54)FUN_00887da0(&DAT_00dc3d4c,id,Name());}TESForm_SetInitialized(true);}}
 }   // namespace f3m_004a34a0
 
 // @f3 0x004a3960
@@ -23714,12 +23747,12 @@ namespace f3m_004a3960 {
 class F3StringAllocator
 {
 public:
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 
 extern F3StringAllocator DAT_01090a78;
-extern char* __cdecl FUN_008242a0(const char* text);
+extern char* __cdecl NiGlobalStringTable_AddString(const char* text);
 
 class NiFixedString;
 extern NiFixedString EmptyFS;
@@ -23731,12 +23764,12 @@ public:
 
     void* operator new(unsigned int size)
     {
-        return DAT_01090a78.FUN_0086b930(size);
+        return DAT_01090a78.MemoryManager_Allocate(size);
     }
 
     void operator delete(void* memory)
     {
-        DAT_01090a78.FUN_0086ba60(memory);
+        DAT_01090a78.MemoryManager_Deallocate(memory);
     }
 
     NiFixedString(const char* text)
@@ -23744,7 +23777,7 @@ public:
         if (text == 0)
             m_kHandle = EmptyFS.m_kHandle;
         else
-            m_kHandle = FUN_008242a0(text);
+            m_kHandle = NiGlobalStringTable_AddString(text);
     }
 };
 
@@ -23949,12 +23982,12 @@ class TESRegionList : public n4a2090::RegionNode {
 public:
     virtual ~TESRegionList();
     bool owned;
-    void FUN_004a1ff0();
+    void TESRegionList_Clear();
 };
 // pdb: TESRegionList::~TESRegionList | TESRegionList.obj | fnv360_0822_retail, call_seq, high
 TESRegionList::~TESRegionList()
 {
-    FUN_004a1ff0();
+    TESRegionList_Clear();
     if (owned && --n4a2090::DAT_01070170 == 0) {
         for (unsigned int i = 0; i < 8; ++i) {
             if (n4a2090::Shared* p = n4a2090::DAT_01070130[i].first) {
@@ -23990,7 +24023,7 @@ public:
     float x,y,z;
     NiPoint3() {}
     NiPoint3(float a,float b,float c) : x(a),y(b),z(c) {}
-    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.MemoryManager_Allocate(size); }
 };
 
 struct NiPoint2 {
@@ -23998,7 +24031,7 @@ public:
     float x,y;
     NiPoint2() {}
     NiPoint2(float a,float b) : x(a),y(b) {}
-    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.MemoryManager_Allocate(size); }
 };
 
 class RgbaColor {
@@ -24006,8 +24039,8 @@ public:
     float r,g,b,a;
     RgbaColor();
     RgbaColor(float red,float green,float blue,float alpha) : r(red),g(green),b(blue),a(alpha) {}
-    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* memory) { f3m_004a1050::DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* memory) { f3m_004a1050::DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 
 enum NiGeometryData__DataFlags { QuadNBT1577=0x1000 };
@@ -24130,19 +24163,19 @@ Derived::Derived() {type=0x21;}
 
 // @f3 0x004a31f0
 namespace Task1233 {
-struct Heap {void FUN_0086ba60(void*);};
+struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
-struct ScaleResult {static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
+struct ScaleResult {static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct FUN_006c8220 {void* item;FUN_006c8220* next;~FUN_006c8220();};
 struct RegionPointList:FUN_006c8220 {
  ScaleResult* result;bool ownsPoints;
  float minX,minY,maxX,maxY;unsigned distance,count;
- void FUN_004a3080();
+ void TESRegionPointList_Clear();
  ~RegionPointList();
 };
 // pdb: TESRegionPointList::~TESRegionPointList | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
 RegionPointList::~RegionPointList() {
- FUN_004a3080();
+ TESRegionPointList_Clear();
  if(result) delete result;
 }
 }
@@ -24537,10 +24570,10 @@ struct ProjectileData {
 };
 struct BGSProjectile : TESBoundObject,TESFullName,TESModel,BGSPreloadable,BGSDestructibleObjectForm {
  ProjectileData data;TESModel projectileModel;
- BGSProjectile();virtual ~BGSProjectile();void FUN_004a6330();
+ BGSProjectile();virtual ~BGSProjectile();void BGSProjectile_InitializeData();
 };
 // pdb: BGSProjectile::BGSProjectile | BGSProjectile.obj | fnv360_0822_retail, call_gap, medium
-BGSProjectile::BGSProjectile() { formType=0x33;FUN_004a6330(); }
+BGSProjectile::BGSProjectile() { formType=0x33;BGSProjectile_InitializeData(); }
 }
 }   // namespace f3m_004a7160
 
@@ -24736,13 +24769,13 @@ unsigned unk28;
 
 unsigned unk2c;
 
-TreeNameView model;void FUN_004ba470(char*);};
+TreeNameView model;void TESObjectTREE_GetBillboardTextureFilename(char*);};
 
 // @fnv 0x0051c3b0
 
 // pdb: TESObjectTREE::GetBillboardTextureFilename | TESObjectTREE.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apOutString
-void Tree::FUN_004ba470(char* dst)
+void Tree::TESObjectTREE_GetBillboardTextureFilename(char* dst)
 
 {
 
@@ -24909,10 +24942,10 @@ struct TESObjectWEAP {
  void* effectShader;void* sound1;void* sound2;void* sound3;void* sound4;void* sound5;
  void* sound6;void* sound7;void* sound8;void* impactDataSet;void* firstPersonObject;
  unsigned int unk200,unk204,soundLevel;
- void FUN_004bbea0();
+ void TESObjectWEAP_InitializeData();
 };
 // pdb: TESObjectWEAP::InitializeData | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
-void TESObjectWEAP::FUN_004bbea0() {
+void TESObjectWEAP::TESObjectWEAP_InitializeData() {
  FUN_00c00610(&data,0,sizeof(data));
  data.ammoUse=1;data.actionPoints=5.0f;data.minimumSpread=0.0f;data.bodyPartChance=10.0f;data.unknownFloat=1.0f;
  data.baseVATSChance=5;data.reloadAnimation=0;data.attackAnimation=255;data.gripAnimation=255;data.projectile=0;data.projectileCount=1;
@@ -24932,7 +24965,7 @@ void TESObjectWEAP::FUN_004bbea0() {
 namespace f3m_004aaa00 {
 
 struct HeapAAA00 {
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern HeapAAA00 g_heapAAA00;
 
@@ -24956,7 +24989,7 @@ class EPA_Entry {
 public:
     ~EPA_Entry() {
         if (void* p = data)
-            g_heapAAA00.FUN_0086ba60(p);
+            g_heapAAA00.MemoryManager_Deallocate(p);
         data = 0;
         unk06 = 0;
         unk04 = 0;
@@ -25045,7 +25078,7 @@ public:
 // pdb: TESAmmo::~TESAmmo | TESAmmo.obj | fnv360_0822_retail, call_seq, medium
 FUN_004aaa00::~FUN_004aaa00() {
     if (unkA4)
-        g_heapAAA00.FUN_0086ba60(unkA4);
+        g_heapAAA00.MemoryManager_Deallocate(unkA4);
     unkA4 = 0;
     unkAA = 0;
     unkA8 = 0;
@@ -25057,22 +25090,22 @@ FUN_004aaa00::~FUN_004aaa00() {
 extern void* DAT_00f46078;
 extern void* DAT_00f4985c;
 namespace f3m_004aaf40 {
-void* __cdecl FUN_00c0050a(int a0, int a1, const void* from, const void* to, int flags);
+void* __cdecl __RTDynamicCast_2(int a0, int a1, const void* from, const void* to, int flags);
 void* __cdecl FUN_00bffa60(void* dst, const void* src, unsigned int n);
 
 struct C4aaf40 {
-    void FUN_00454480(void* src);
-    void FUN_004aaf40(int a);
+    void TESForm_CopyAllComponents(void* src);
+    void TESCombatStyle_Copy(int a);
 };
 
 // pdb: TESCombatStyle::Copy | TESCombatStyle.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void C4aaf40::FUN_004aaf40(int a)
+void C4aaf40::TESCombatStyle_Copy(int a)
 {
     char* self = reinterpret_cast<char*>(this);
-    void* src = FUN_00c0050a(a, 0, &DAT_00f46078, &DAT_00f4985c, 0);
+    void* src = __RTDynamicCast_2(a, 0, &DAT_00f46078, &DAT_00f4985c, 0);
     if (src) {
-        FUN_00454480(src);
+        TESForm_CopyAllComponents(src);
         char* p = reinterpret_cast<char*>(src);
         FUN_00bffa60(self + 0x58, p + 0x58, 0x5c);
         FUN_00bffa60(self + 0xb4, p + 0xb4, 0x54);
@@ -25092,7 +25125,7 @@ struct List
 {
     ItemA* item;
     List* next;
-    bool FUN_00645c20();
+    bool BSSimpleList_IsEmpty();
 };
 
 struct Sub
@@ -25104,7 +25137,7 @@ struct Sub
 struct SubX
 {
     unsigned char pad[0x54];
-    bool FUN_00517360(SubX* other);
+    bool Script_CompareResultScripts(SubX* other);
 };
 
 struct SubY
@@ -25124,7 +25157,7 @@ struct ItemA
     unsigned char unk74;
 };
 
-void* __cdecl FUN_00c0050a(int object, int zero, const char* from, const char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(int object, int zero, const char* from, const char* to, int isReference);
 
 struct Foo
 {
@@ -25132,15 +25165,15 @@ struct Foo
     List lst;
     int unk94;
     unsigned int unk98;
-    unsigned char FUN_004b39c0(void* obj);
-    bool FUN_004a9960(void* param);
+    unsigned char TESObjectACTI_Compare(void* obj);
+    bool BGSTerminal_Compare(void* param);
 };
 
 // pdb: BGSTerminal::Compare | BGSTerminal.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Foo::FUN_004a9960(void* param)
+bool Foo::BGSTerminal_Compare(void* param)
 {
-    Foo* r = (Foo*)FUN_00c0050a((int)param, 0, (const char*)0xf46078, (const char*)0xf4d9a8, 0);
+    Foo* r = (Foo*)__RTDynamicCast_2((int)param, 0, (const char*)0xf46078, (const char*)0xf4d9a8, 0);
     if (!r)
         return true;
     if (unk94 != r->unk94)
@@ -25159,7 +25192,7 @@ bool Foo::FUN_004a9960(void* param)
             n2++;
     if (n1 != n2)
         return true;
-    while (theirs && !theirs->FUN_00645c20() && mine && !mine->FUN_00645c20())
+    while (theirs && !theirs->BSSimpleList_IsEmpty() && mine && !mine->BSSimpleList_IsEmpty())
     {
         ItemA* a = theirs->item;
         ItemA* b = mine->item;
@@ -25167,7 +25200,7 @@ bool Foo::FUN_004a9960(void* param)
             return true;
         if (b->s8.FUN_004a9940(&a->s8))
             return true;
-        if (b->s10.FUN_00517360(&a->s10))
+        if (b->s10.Script_CompareResultScripts(&a->s10))
             return true;
         if (b->s64.TESCondition_Compare(&a->s64))
             return true;
@@ -25180,7 +25213,7 @@ bool Foo::FUN_004a9960(void* param)
         mine = mine->next;
         theirs = theirs->next;
     }
-    return FUN_004b39c0(r);
+    return TESObjectACTI_Compare(r);
 }
 }   // namespace f3m_004a9960
 
@@ -25197,25 +25230,25 @@ struct Data4a51a0 {
 
 struct FUN_004a51a0_Obj;
 
-FUN_004a51a0_Obj* __cdecl FUN_00c0050a(int object, int zero, char* from, char* to, int isReference);
+FUN_004a51a0_Obj* __cdecl __RTDynamicCast_2(int object, int zero, char* from, char* to, int isReference);
 
 struct FUN_004a51a0_Obj {
     int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;
     int unk70;
     Data4a51a0 unk74;
     Data4a51a0* GetData(){return &unk74;}
-    bool FUN_00454550(FUN_004a51a0_Obj* other);
-    bool FUN_004a51a0(int other);
+    bool TESForm_CompareAllComponents(FUN_004a51a0_Obj* other);
+    bool BGSExplosion_Compare(int other);
 };
 
 // pdb: BGSExplosion::Compare | BGSExplosion.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool FUN_004a51a0_Obj::FUN_004a51a0(int other)
+bool FUN_004a51a0_Obj::BGSExplosion_Compare(int other)
 {
-    FUN_004a51a0_Obj* that = FUN_00c0050a(other, 0, &DAT_00f46078, &DAT_00f496f4, 0);
+    FUN_004a51a0_Obj* that = __RTDynamicCast_2(other, 0, &DAT_00f46078, &DAT_00f496f4, 0);
     if (!that)
         return true;
-    if (FUN_00454550(that))
+    if (TESForm_CompareAllComponents(that))
         return true;
     if (memcmp(&unk74, that->GetData(), sizeof(unk74)))
         return true;
@@ -25226,8 +25259,8 @@ bool FUN_004a51a0_Obj::FUN_004a51a0(int other)
 // @f3 0x004b9e50
 namespace f3m_004b9e50 {
 namespace Task1590 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct String {char* data;unsigned short length,capacity;~String(){if(data)Task1590::DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct String {char* data;unsigned short length,capacity;~String(){if(data)Task1590::DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}};
 struct Base0 {virtual void v();int padding[11];~Base0();};
 struct FullName {virtual void v();String name;};
 struct Model {virtual void v();int padding[7];~Model();};
@@ -25953,12 +25986,12 @@ int unk6d8;
 int unk6dc;
 int unk6e0;
 unsigned short unk6e4;bool flag6e6;
-float FUN_006fa060(); Action* FUN_0076cce0(int,int); bool FUN_004a5e40(Ref*,Ref*,bool,int,int);
+float Actor_GetEyeLevel_2(); Action* PlayerCharacter_GetAnimation_2(int,int); bool BGSPlaceableWater_Activate(Ref*,Ref*,bool,int,int);
 };
 extern Ref* DAT_0107a104;extern Ref* DAT_0107ba38;void TESIdleManager_SetUsedItem(Ref*);void TESIdleManager_SetUsedItemActivate(int);void TESIdleManager_SetUsedItemLevel(int);
 // pdb: BGSPlaceableWater::Activate | BGSPlaceableWater.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aiCount
-bool Ref::FUN_004a5e40(Ref* source, Ref* target, bool allow, int aiArgA,
+bool Ref::BGSPlaceableWater_Activate(Ref* source, Ref* target, bool allow, int aiArgA,
                                            int aiArgB)
 {
     Ref* form_ = GetActivationForm();
@@ -25969,7 +26002,7 @@ bool Ref::FUN_004a5e40(Ref* source, Ref* target, bool allow, int aiArgA,
         Ref* actor = target;
         TESIdleManager_SetUsedItem(this);
         TESIdleManager_SetUsedItemActivate(1);
-        float height2 = actor->FUN_006fa060() + actor->Position().z - actor->GroundOffset();
+        float height2 = actor->Actor_GetEyeLevel_2() + actor->Position().z - actor->GroundOffset();
         float sourceHeight = source->Position().z;
         int mode = 0;
         if (!source->IsForced())
@@ -25992,8 +26025,8 @@ bool Ref::FUN_004a5e40(Ref* source, Ref* target, bool allow, int aiArgA,
         {
             DAT_0107ba38 = form_;
             DAT_0107a104->flag6e6 = true;
-            DAT_0107a104->FUN_0076cce0(1, 1)->Animation_ClearGroup(0.0f);
-            DAT_0107a104->FUN_0076cce0(0, 1)->Animation_ClearGroup(0.0f);
+            DAT_0107a104->PlayerCharacter_GetAnimation_2(1, 1)->Animation_ClearGroup(0.0f);
+            DAT_0107a104->PlayerCharacter_GetAnimation_2(0, 1)->Animation_ClearGroup(0.0f);
         }
     }
     return form_->Activate(source, target, allow, aiArgA, aiArgB);
@@ -26050,11 +26083,11 @@ struct TESEffectShader : TESForm {
   char pad[0x14];
   char data18[0x134];
   Sub4ab850 s14c; Sub4ab850 s158; Sub4ab850 s164;
-  unsigned char FUN_004ab850(TESForm* other);
+  unsigned char TESEffectShader_Compare(TESForm* other);
 };
 // pdb: TESEffectShader::Compare | TESEffectShader.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-unsigned char TESEffectShader::FUN_004ab850(TESForm* other) {
+unsigned char TESEffectShader::TESEffectShader_Compare(TESForm* other) {
   TESEffectShader* o = dynamic_cast<TESEffectShader*>(other);
   if (!o) return 1;
   if (Same(o)) return 1;
@@ -26077,7 +26110,7 @@ namespace f3m_004a1ac0 {
 namespace Native1683 {
 // TESRegionGrassObjectList_MergeLists: thiscall(float a, list owner*, float b), ret 0xc.
 // a and b: values above 1.0 are percentages (/100); both must end in [0,1] (else return).
-// Then walk the BSSimpleList at owner+4: for each item whose v004() is true, pass item->v014(0) to FUN_004a19b0.
+// Then walk the BSSimpleList at owner+4: for each item whose v004() is true, pass item->v014(0) to TESRegionGrassObjectList_Add.
 
 struct Item1683
 {
@@ -26098,7 +26131,7 @@ struct Owner4b0
 struct FUN_004a1ac0_cls
 {
     int unk00;
-    void FUN_004a19b0(int v);
+    void TESRegionGrassObjectList_Add(int v);
     void TESRegionGrassObjectList_MergeLists(float a, Owner4b0* owner, float b);
 };
 
@@ -26114,7 +26147,7 @@ void FUN_004a1ac0_cls::TESRegionGrassObjectList_MergeLists(float a, Owner4b0* ow
         if (!node->m_item)
             break;
         if (node->m_item->v004() != 0)
-            FUN_004a19b0(node->m_item->v014(0));
+            TESRegionGrassObjectList_Add(node->m_item->v014(0));
     }
 }
 
@@ -26124,8 +26157,8 @@ void FUN_004a1ac0_cls::TESRegionGrassObjectList_MergeLists(float a, Owner4b0* ow
 // @f3 0x004bf540
 namespace f3m_004bf540 {
 namespace weapon_native_mi {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct String8 {char* data;unsigned short length,capacity;__forceinline String8():data(0),length(0),capacity(0){}__forceinline ~String8(){if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct String8 {char* data;unsigned short length,capacity;__forceinline String8():data(0),length(0),capacity(0){}__forceinline ~String8(){if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}};
 struct FullName {virtual void Interface();String8 text;__forceinline FullName(){}};
 struct Preloadable {virtual void Interface();__forceinline Preloadable(){}};
 struct BoundObject {virtual ~BoundObject();unsigned char formType04,unk05;unsigned short unk06;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;BoundObject();};
@@ -26148,18 +26181,18 @@ struct PickupSounds {virtual void Interface();unsigned int unk04;PickupSounds();
 struct Model {virtual void Interface();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;Model();~Model();};
 struct Icon:Texture {__forceinline Icon(){}};
 struct WeaponData {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6C;unsigned int unk70;unsigned int unk74;unsigned int unk78;unsigned int unk7C;unsigned int unk80;unsigned int unk84;unsigned int unk88;unsigned int unk8C;unsigned int unk90;unsigned int unk94;unsigned int unk98;};
-struct Weapon:BoundObject,FullName,ModelTextureSwap,Icon,Scriptable,Enchantable,ValueForm,WeightForm,HealthForm,AttackForm,AmmoForm,ClipForm,DestructibleForm,RepairForm,EquipForm,Preloadable,MessageIcon,BipedModelList,PickupSounds {WeaponData data;Model firstModel,secondModel,thirdModel;unsigned int unk1D4;unsigned int unk1D8;unsigned int unk1DC;unsigned int unk1E0;unsigned int unk1E4;unsigned int unk1E8;unsigned int unk1EC;unsigned int unk1F0;unsigned int unk1F4;unsigned int unk1F8;unsigned int unk1FC;String8 finalText;Weapon();virtual ~Weapon();void FUN_004bbea0();};
+struct Weapon:BoundObject,FullName,ModelTextureSwap,Icon,Scriptable,Enchantable,ValueForm,WeightForm,HealthForm,AttackForm,AmmoForm,ClipForm,DestructibleForm,RepairForm,EquipForm,Preloadable,MessageIcon,BipedModelList,PickupSounds {WeaponData data;Model firstModel,secondModel,thirdModel;unsigned int unk1D4;unsigned int unk1D8;unsigned int unk1DC;unsigned int unk1E0;unsigned int unk1E4;unsigned int unk1E8;unsigned int unk1EC;unsigned int unk1F0;unsigned int unk1F4;unsigned int unk1F8;unsigned int unk1FC;String8 finalText;Weapon();virtual ~Weapon();void TESObjectWEAP_InitializeData();};
 typedef char WeaponLayoutSize[(sizeof(Weapon)==0x208)?1:-1];
 // pdb: TESObjectWEAP::TESObjectWEAP | TESObjectWEAP.obj | fnv360_0822_retail, call_gap, medium
-Weapon::Weapon(){static_cast<BoundObject&>(*this).formType04=0x28;FUN_004bbea0();}
+Weapon::Weapon(){static_cast<BoundObject&>(*this).formType04=0x28;TESObjectWEAP_InitializeData();}
 }
 }   // namespace f3m_004bf540
 
 // @f3 0x004bf2a0
 namespace f3m_004bf2a0 {
 namespace weapon_native_mi {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct String8 {char* data;unsigned short length,capacity;__forceinline String8():data(0),length(0),capacity(0){}__forceinline ~String8(){if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct String8 {char* data;unsigned short length,capacity;__forceinline String8():data(0),length(0),capacity(0){}__forceinline ~String8(){if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}};
 struct FullName {virtual void Interface();String8 text;__forceinline FullName(){}};
 struct Preloadable {virtual void Interface();__forceinline Preloadable(){}};
 struct BoundObject {virtual ~BoundObject();unsigned char formType04,unk05;unsigned short unk06;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;BoundObject();};
@@ -26182,17 +26215,17 @@ struct PickupSounds {virtual void Interface();unsigned int unk04;PickupSounds();
 struct Model {virtual void Interface();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;Model();~Model();};
 struct Icon:Texture {__forceinline Icon(){}};
 struct WeaponData {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6C;unsigned int unk70;unsigned int unk74;unsigned int unk78;unsigned int unk7C;unsigned int unk80;unsigned int unk84;unsigned int unk88;unsigned int unk8C;unsigned int unk90;unsigned int unk94;unsigned int unk98;};
-struct Weapon:BoundObject,FullName,ModelTextureSwap,Icon,Scriptable,Enchantable,ValueForm,WeightForm,HealthForm,AttackForm,AmmoForm,ClipForm,DestructibleForm,RepairForm,EquipForm,Preloadable,MessageIcon,BipedModelList,PickupSounds {WeaponData data;Model firstModel,secondModel,thirdModel;unsigned int unk1D4;unsigned int unk1D8;unsigned int unk1DC;unsigned int unk1E0;unsigned int unk1E4;unsigned int unk1E8;unsigned int unk1EC;unsigned int unk1F0;unsigned int unk1F4;unsigned int unk1F8;unsigned int unk1FC;String8 finalText;Weapon();virtual ~Weapon();void FUN_004bd400();};
+struct Weapon:BoundObject,FullName,ModelTextureSwap,Icon,Scriptable,Enchantable,ValueForm,WeightForm,HealthForm,AttackForm,AmmoForm,ClipForm,DestructibleForm,RepairForm,EquipForm,Preloadable,MessageIcon,BipedModelList,PickupSounds {WeaponData data;Model firstModel,secondModel,thirdModel;unsigned int unk1D4;unsigned int unk1D8;unsigned int unk1DC;unsigned int unk1E0;unsigned int unk1E4;unsigned int unk1E8;unsigned int unk1EC;unsigned int unk1F0;unsigned int unk1F4;unsigned int unk1F8;unsigned int unk1FC;String8 finalText;Weapon();virtual ~Weapon();void TESObjectWEAP_ClearData();};
 typedef char WeaponLayoutSize[(sizeof(Weapon)==0x208)?1:-1];
 // pdb: TESObjectWEAP::~TESObjectWEAP | TESObjectWEAP.obj | fnv360_0822_retail, call_seq, medium
-Weapon::~Weapon(){FUN_004bd400();}
+Weapon::~Weapon(){TESObjectWEAP_ClearData();}
 }
 }   // namespace f3m_004bf2a0
 
 // @f3 0x004b1b50
 namespace f3m_004b1b50 {
 namespace task1684 {
-struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
 struct FUN_004b2db0 {virtual void v0()=0; char pad[44];~FUN_004b2db0();};
 struct FUN_00459580 {virtual void v0()=0; char pad[28];~FUN_00459580();};
 struct FUN_0045bd00 {virtual void v0()=0; char pad[8];~FUN_0045bd00();};
@@ -26201,7 +26234,7 @@ struct Script {virtual void v0()=0; char pad[8];};
 struct FUN_0045c0b0 {virtual void v0()=0; char pad[4];~FUN_0045c0b0();};
 struct FUN_0045bf20 {virtual void v0()=0; char pad[4];~FUN_0045bf20();};
 struct FUN_0044c060 {virtual void v0()=0; char pad[4];~FUN_0044c060();};
-struct Text {void* text; unsigned short length,capacity; ~Text(){if(text)DAT_01090a78.FUN_0086ba60(text);text=0;capacity=0;length=0;}};
+struct Text {void* text; unsigned short length,capacity; ~Text(){if(text)DAT_01090a78.MemoryManager_Deallocate(text);text=0;capacity=0;length=0;}};
 struct FullName {virtual void v0()=0; Text text;};
 struct FUN_004b1b50: FUN_004b2db0,FullName,FUN_00459580,FUN_0045bd00,FUN_0044d990,Script,FUN_0045c0b0,FUN_0045bf20,FUN_0044c060 {virtual ~FUN_004b1b50();};
 // pdb: TESObjectLIGH::~TESObjectLIGH | TESLight.obj | fnv360_0822_retail, call_seq, medium
@@ -26212,8 +26245,8 @@ FUN_004b1b50::~FUN_004b1b50(){}
 // @f3 0x004b6100
 namespace f3m_004b6100 {
 namespace Task1685 {
-struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
-struct String {char* data;unsigned short length,capacity;~String(){if(data)Task1685::DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}};
+struct Heap {void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
+struct String {char* data;unsigned short length,capacity;~String(){if(data)Task1685::DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}};
 struct Base {virtual void v();int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;~Base();};
 struct Name {virtual void v();String name;};
 struct Model {virtual void v();int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;~Model();};
@@ -26234,27 +26267,27 @@ FUN_004b6100::~FUN_004b6100(){}
 
 // @f3 0x004b4120
 namespace q4b4120 {
-struct Sub {void FUN_00458ea0(void*);int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;};
+struct Sub {void TESModelTextureSwap_InitItem(void*);int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;};
 extern char DAT_00f49cf4,DAT_00f46078;
 void __cdecl TESForm_AddCompileIndex(unsigned*,void*);
 void* __cdecl TESForm_GetFormByNumericID(unsigned);
-void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 struct Object {
  int unk00,unk04;unsigned flags;int unk0c,unk10,unk14;
  Sub sub;void* item;
  unsigned char IsInitialized() const {return static_cast<unsigned char>(flags>>3)&1;}
  void* TESForm_GetFile(int);
  void TESForm_SetInitialized(bool);
- void FUN_004b4120();
+ void TESObjectANIO_InitItem();
 };
 // pdb: TESObjectANIO::InitItem | TESObjectANIO.obj | fnv360_0822_retail, vtable, medium
-void Object::FUN_004b4120() {
+void Object::TESObjectANIO_InitItem() {
  if(IsInitialized()) return;
- sub.FUN_00458ea0(this);
+ sub.TESModelTextureSwap_InitItem(this);
  if(item) {
   unsigned id=(unsigned)item;
   TESForm_AddCompileIndex(&id,TESForm_GetFile(-1));
-  item=FUN_00c0050a(TESForm_GetFormByNumericID(id),0,&DAT_00f46078,&DAT_00f49cf4,0);
+  item=__RTDynamicCast_2(TESForm_GetFormByNumericID(id),0,&DAT_00f46078,&DAT_00f49cf4,0);
  }
  TESForm_SetInitialized(true);
 }
@@ -26264,8 +26297,8 @@ void Object::FUN_004b4120() {
 namespace f3m_004aad20 {
 namespace ammo_construct1982 {
 extern "C" void* __cdecl memset(void*,int,unsigned int);
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct String8 {char* data;unsigned short length,capacity;__forceinline void Clear(){if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}__forceinline String8():data(0),length(0),capacity(0){}__forceinline ~String8(){if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;length=0;}};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct String8 {char* data;unsigned short length,capacity;__forceinline void Clear(){if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}__forceinline String8():data(0),length(0),capacity(0){}__forceinline ~String8(){if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;length=0;}};
 struct FullName {virtual void Interface();String8 text;__forceinline FullName(){}};
 struct BoundObject {virtual ~BoundObject();unsigned char formType04,unk05;unsigned short unk06;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;BoundObject();};
 struct ModelTextureSwap {virtual void Interface();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;ModelTextureSwap();~ModelTextureSwap();};
@@ -26292,11 +26325,11 @@ union WordBytes{unsigned short value;struct{unsigned char low,high;} bytes;};
 struct GrassData{unsigned int unk00;unsigned short unitsFromSurface;unsigned char unk06,unk07;unsigned int waterState,positionRangeBits,heightRangeBits,wavePeriodBits,wavePhaseBits,flags1C;
  __forceinline void Swap(){unitsFromSurface=_byteswap_ushort(unitsFromSurface);SwapWord32(waterState);SwapWord32(positionRangeBits);SwapWord32(heightRangeBits);SwapWord32(wavePeriodBits);SwapWord32(wavePhaseBits);}
 };
-struct Model24{unsigned int unk00,unk04,unk08,unk0C,unk10,unk14;void FUN_00457d90(unsigned int,unsigned int);};
-struct Grass{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C; Model24 model;GrassData data;void FUN_004547d0();void FUN_00454ab0(const GrassData*,unsigned int);void FUN_00454860();void FUN_004ae790();};
+struct Model24{unsigned int unk00,unk04,unk08,unk0C,unk10,unk14;void TESModel_Save(unsigned int,unsigned int);};
+struct Grass{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C; Model24 model;GrassData data;void TESForm_StartForm();void TESForm___SaveData(const GrassData*,unsigned int);void TESForm_CloseForm();void TESGrass_Save();};
 typedef char DataSize[(sizeof(GrassData)==0x20)?1:-1];
 // pdb: TESGrass::Save | TESGrass.obj | fnv360_0822_retail, vtable, medium
-void Grass::FUN_004ae790(){FUN_004547d0();model.FUN_00457d90(0x4c444f4d,0x54444f4d);if(DAT_0106dd0e)data.Swap();FUN_00454ab0(&data,sizeof(data));if(DAT_0106dd0e)data.Swap();FUN_00454860();}
+void Grass::TESGrass_Save(){TESForm_StartForm();model.TESModel_Save(0x4c444f4d,0x54444f4d);if(DAT_0106dd0e)data.Swap();TESForm___SaveData(&data,sizeof(data));if(DAT_0106dd0e)data.Swap();TESForm_CloseForm();}
 }
 
 // @f3 0x004aa8e0
@@ -26305,7 +26338,7 @@ extern "C" int __cdecl _stricmp(const char*,const char*);
 namespace task1839 {
 extern char DAT_00f46078,DAT_00f47ad8;
 struct Record;
-Record* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+Record* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Data {unsigned int first,second;};
 struct Text {const char* data;int Compare(const Text& other){
  if(other.data){if(data)return _stricmp(data,other.data);}
@@ -26355,15 +26388,15 @@ unsigned int unk098;
 
 Data values; Text text;
 Data* GetData(){return &values;}
-bool FUN_00454550(Record*);
-bool FUN_004aa8e0(void*);
+bool TESForm_CompareAllComponents(Record*);
+bool TESAmmo_Compare(void*);
 };
 // pdb: TESAmmo::Compare | TESAmmo.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Record::FUN_004aa8e0(void* object){
- Record* other=FUN_00c0050a(object,0,&DAT_00f46078,&DAT_00f47ad8,0);
+bool Record::TESAmmo_Compare(void* object){
+ Record* other=__RTDynamicCast_2(object,0,&DAT_00f46078,&DAT_00f47ad8,0);
  if(!other)return true;
- if(FUN_00454550(other))return true;
+ if(TESForm_CompareAllComponents(other))return true;
  if(memcmp(&values,other->GetData(),sizeof(values)))return true;
  if(text.Compare(other->text))return true;
  return false;
@@ -26373,22 +26406,22 @@ bool Record::FUN_004aa8e0(void* object){
 // @f3 0x004a7a80
 namespace task1864 {
 struct Ref;struct Holder {unsigned unk00,unk04,unk08;Ref* speaker;};
-struct Extra {Holder* FUN_0040e350();void ExtraDataList_SetTalkingActorExtra(void*,Ref*);};
+struct Extra {Holder* ExtraDataList_GetTalkingActorExtra();void ExtraDataList_SetTalkingActorExtra(void*,Ref*);};
 struct Package {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned char type;Ref* DialoguePackage_GetActorStartedConversation();};
 struct Ref {virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual void v18();virtual void v1c();virtual void v20();virtual void v24();virtual void v28();virtual void v2c();virtual void v30();virtual void v34();virtual void v38();virtual void v3c();virtual void v40();virtual void v44();virtual void SetFlag(unsigned);virtual void v4c();virtual void v50();virtual void v54();virtual void v58();virtual void v5c();virtual void v60();virtual void v64();virtual void v68();virtual void v6c();virtual void v70();virtual void v74();virtual void v78();virtual void v7c();virtual void v80();virtual void v84();virtual void v88();virtual void v8c();virtual void v90();virtual void v94();virtual void v98();virtual void v9c();virtual void va0();virtual void va4();virtual void va8();virtual void vac();virtual void vb0();virtual void vb4();virtual void vb8();virtual void vbc();virtual void vc0();virtual void vc4();virtual void vc8();virtual void vcc();virtual void vd0();virtual void vd4();virtual void vd8();virtual void vdc();virtual void ve0();virtual void ve4();virtual void ve8();virtual void vec();virtual void vf0();virtual void vf4();virtual void vf8();virtual bool IsActor();virtual bool IsBase();virtual void v104();virtual void v108();virtual void v10c();virtual void v110();virtual void v114();virtual void v118();virtual void v11c();virtual void v120();virtual void v124();virtual void v128();virtual void v12c();virtual void v130();virtual void v134();virtual void v138();virtual void v13c();virtual void v140();virtual void v144();virtual void v148();virtual void v14c();virtual void v150();virtual void v154();virtual void v158();virtual void v15c();virtual void v160();virtual void v164();virtual void v168();virtual void v16c();virtual void v170();virtual void v174();virtual void v178();virtual void v17c();virtual void v180();virtual void v184();virtual void v188();virtual void v18c();virtual void v190();virtual void v194();virtual void v198();virtual void v19c();virtual void v1a0();virtual void v1a4();virtual void v1a8();virtual void v1ac();virtual void v1b0();virtual void v1b4();virtual void v1b8();virtual void v1bc();virtual void v1c0();virtual void v1c4();virtual void v1c8();virtual void v1cc();virtual void v1d0();virtual void v1d4();virtual void v1d8();virtual void v1dc();virtual void v1e0();virtual void v1e4();virtual void v1e8();virtual void v1ec();virtual void v1f0();virtual void v1f4();virtual void v1f8();virtual void v1fc();virtual void v200();virtual void v204();virtual void v208();virtual void v20c();virtual void v210();virtual void v214();virtual void v218();virtual void v21c();virtual void v220();virtual void v224();virtual void v228();virtual void v22c();virtual void v230();virtual void v234();virtual void v238();virtual void v23c();virtual void v240();virtual void v244();virtual void v248();virtual void v24c();virtual void v250();virtual void v254();virtual void v258();virtual void v25c();virtual void v260();virtual void v264();virtual void v268();virtual void v26c();virtual void v270();virtual void v274();virtual void v278();virtual void v27c();virtual void Start(Ref*,int,int,int,int,int,int,int,int);unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;Extra extra;Extra* GetExtra(){return &extra;}Ref* TESObjectREFR_AddTalkingActivatorMobileObjectREFR();Package* MobileObject_GetCurrentPackage();};
 extern Ref* DAT_0107a104;extern const char* DAT_00f62e74;extern float DAT_00dbcbd0;
-void __cdecl FUN_0061b850(const char*,int,int,int,float);
-struct Menu {void FUN_007d0710(int,int);};extern Menu DAT_0108d098;
-void __cdecl FUN_0061d5a0(int,Ref*,int,unsigned,int);
-struct Owner {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;bool FUN_004a7a80(Ref*,Ref*,int,int,int);};
+void __cdecl Interface_ShowMessage(const char*,int,int,int,float);
+struct Menu {void VATS_QuitVATSPlayback(int,int);};extern Menu DAT_0108d098;
+void __cdecl Interface_QueueMenuCreate(int,Ref*,int,unsigned,int);
+struct Owner {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;bool BGSTalkingActivator_Activate(Ref*,Ref*,int,int,int);};
 // pdb: BGSTalkingActivator::Activate | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIDFlag, apObjectToGet, aiCount
-bool Owner::FUN_004a7a80(Ref* ref,Ref* target,int a,int b,int c){
-if(target==DAT_0107a104){Holder* holder=ref->GetExtra()->FUN_0040e350();if(holder && holder->speaker){FUN_0061b850(DAT_00f62e74,0,0,0,DAT_00dbcbd0);return false;}}
+bool Owner::BGSTalkingActivator_Activate(Ref* ref,Ref* target,int a,int b,int c){
+if(target==DAT_0107a104){Holder* holder=ref->GetExtra()->ExtraDataList_GetTalkingActorExtra();if(holder && holder->speaker){Interface_ShowMessage(DAT_00f62e74,0,0,0,DAT_00dbcbd0);return false;}}
 Ref* speaker=0;
-if(ref->IsActor())speaker=ref;else{ref->GetExtra()->ExtraDataList_SetTalkingActorExtra(this,ref);ref->SetFlag(0x80000000);Holder* holder=ref->GetExtra()->FUN_0040e350();speaker=holder->speaker;}
+if(ref->IsActor())speaker=ref;else{ref->GetExtra()->ExtraDataList_SetTalkingActorExtra(this,ref);ref->SetFlag(0x80000000);Holder* holder=ref->GetExtra()->ExtraDataList_GetTalkingActorExtra();speaker=holder->speaker;}
 Ref* targetForm=0;if(!target->IsBase())targetForm=target->TESObjectREFR_AddTalkingActivatorMobileObjectREFR();else targetForm=target;
-if(speaker){if(target==DAT_0107a104){DAT_0108d098.FUN_007d0710(0,0);FUN_0061d5a0(4,speaker,0,unk84,1);}else{
+if(speaker){if(target==DAT_0107a104){DAT_0108d098.VATS_QuitVATSPlayback(0,0);Interface_QueueMenuCreate(4,speaker,0,unk84,1);}else{
 Package* package=0;if(speaker->MobileObject_GetCurrentPackage() && speaker->MobileObject_GetCurrentPackage()->type==0x1c)package=speaker->MobileObject_GetCurrentPackage();
 if(package && package->DialoguePackage_GetActorStartedConversation()==targetForm)return true;else speaker->Start(targetForm,0,0,1,0,0,0,0,0);
 }}
@@ -26481,10 +26514,10 @@ struct Defaults
     float value128;
     float value12c;
     float value130;
-    void FUN_004ab970();
+    void EffectShaderData_Initialize();
 };
 // pdb: EffectShaderData::Initialize | TESEffectShader.obj | fnv360_0822_retail, objrun, medium
-void Defaults::FUN_004ab970()
+void Defaults::EffectShaderData_Initialize()
 {
     enabled = false;
     value4 = 5;
@@ -26566,7 +26599,7 @@ void Defaults::FUN_004ab970()
 
 // @f3 0x004a9b30
 namespace f3m_4a9b30 {
-class Heap4a9b30 { public: void FUN_0086ba60(void* memory); };
+class Heap4a9b30 { public: void MemoryManager_Deallocate(void* memory); };
 extern Heap4a9b30 DAT_01090a78;
 struct Item4a9b30 { void FUN_004a9540(); };
 struct Node4a9b30 { Item4a9b30* item; Node4a9b30* next; void FUN_006c8220(); };
@@ -26574,16 +26607,16 @@ struct Term4a9b30 {
   int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88;
   Node4a9b30 head;
   __forceinline bool IsEmpty() { return !head.next && !head.item; }
-  void FUN_004a9b30();
+  void BGSTerminal_ClearMenuItemList();
 };
 // pdb: BGSTerminal::ClearMenuItemList | BGSTerminal.obj | fnv360_0822_retail, call_gap, medium
-void Term4a9b30::FUN_004a9b30() {
+void Term4a9b30::BGSTerminal_ClearMenuItemList() {
   while (!IsEmpty()) {
   Node4a9b30* L = &head;
     Node4a9b30* n = L->next; Item4a9b30* it = L->item;
-    if (n) { L->next = n->next; L->item = n->item; n->next = 0; n->FUN_006c8220(); DAT_01090a78.FUN_0086ba60(n); }
+    if (n) { L->next = n->next; L->item = n->item; n->next = 0; n->FUN_006c8220(); DAT_01090a78.MemoryManager_Deallocate(n); }
     else L->item = 0;
-    if (it) { it->FUN_004a9540(); DAT_01090a78.FUN_0086ba60(it); }
+    if (it) { it->FUN_004a9540(); DAT_01090a78.MemoryManager_Deallocate(it); }
   }
 }
 }
@@ -26594,8 +26627,8 @@ void Term4a9b30::FUN_004a9b30() {
 namespace f3m_004a19f0 {
 class Heap4a19f0 {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap4a19f0 DAT_01090a78;
 }
@@ -26635,11 +26668,11 @@ public:
     ItemSet4a19f0(bool aDeep) : deep(aDeep), count(0) {}
 
     static void* operator new(size_t bytes) {
-        return f3m_004a19f0::DAT_01090a78.FUN_0086b930(bytes);
+        return f3m_004a19f0::DAT_01090a78.MemoryManager_Allocate(bytes);
     }
 
     static void operator delete(void* memory) {
-        f3m_004a19f0::DAT_01090a78.FUN_0086ba60(memory);
+        f3m_004a19f0::DAT_01090a78.MemoryManager_Deallocate(memory);
     }
 
     ItemSet4a19f0* TESRegionGrassObjectList_Copy(int* out);
@@ -26717,7 +26750,7 @@ ItemSet4a19f0* ItemSet4a19f0::TESRegionGrassObjectList_Copy(int* out)
 // @f3 0x004a3110
 #include <float.h>
 namespace n4a3110 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Item {
     Item* FUN_004a2370(int flags);
@@ -26730,7 +26763,7 @@ struct List {
     float min10, min14, max18, max1C;
     unsigned int capacity20;
     unsigned int unk24;
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     __forceinline List(bool flag) {
         data = 0;
         next = 0;
@@ -26742,20 +26775,20 @@ struct List {
         unk08 = 0;
     }
     bool FUN_004a2fc0(Item* item, float weight);
-    List* FUN_004a3110(List* dst);
+    List* TESRegionPointList_Copy(List* dst);
 };
 }
 using namespace n4a3110;
 // pdb: TESRegionPointList::Copy | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCopyInto
-List* List::FUN_004a3110(List* dst) {
+List* List::TESRegionPointList_Copy(List* dst) {
     if (!dst)
         dst = new List(owns);
     for (List* node = this; node; node = node->next) {
         if (dst->owns) {
             Item* copy = node->data->FUN_004a2370(0);
             if (!dst->FUN_004a2fc0(copy, 0.0f))
-                DAT_01090a78.FUN_0086ba60(copy);
+                DAT_01090a78.MemoryManager_Deallocate(copy);
         } else
             dst->FUN_004a2fc0(node->data, 0.0f);
     }
@@ -26882,7 +26915,7 @@ public:
     unsigned int GetFormID() const { return refID; }
 
     bool IsDeleted() const { return (flags >> 3) & 1; }
-    void FUN_004b3430();
+    void TESObjectACTI_InitItem();
     TESFile* GetFile_455470(int index);
     void Finish_454240(bool value);
     void BGSTalkingActivator_InitItem();
@@ -26894,13 +26927,13 @@ void TESObjectACTI_4a7660::BGSTalkingActivator_InitItem()
 {
     if (IsDeleted())
         return;
-    FUN_004b3430();
+    TESObjectACTI_InitItem();
     unk84 = 0;
     unsigned int formID = (unsigned int)voiceType;
     if (formID)
     {
         ResolveFormID_454a40(&formID, GetFile_455470(-1));
-        int form = FUN_00c0050a((int)LookupFormByID_455190(formID), 0, &DAT_00f46078, (int)&DAT_00f496a4, 0);
+        int form = __RTDynamicCast_2((int)LookupFormByID_455190(formID), 0, &DAT_00f46078, (int)&DAT_00f496a4, 0);
         voiceType = (TESForm*)form;
         if (!form)
             ::FUN_00887da0("MASTERFILE: Could not find voice type (%08X) for activator '%s' (%08X).", formID, GetEditorName_130(), GetFormID());
@@ -26948,7 +26981,7 @@ namespace f3m_004b3e60 {
 
 class Heap4b3e60 {
 public:
-    void FUN_0086ba60(void* memory);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap4b3e60 DAT_01090a78;
 
@@ -26966,7 +26999,7 @@ struct ArrayData {
     {
         void* p = data;
         if (p)
-            DAT_01090a78.FUN_0086ba60(p);
+            DAT_01090a78.MemoryManager_Deallocate(p);
         data = 0;
         capacity = 0;
         size = 0;
@@ -27016,19 +27049,19 @@ Obj4b3e60::~Obj4b3e60()
 // @f3 0x004ba720
 #include <stdlib.h>
 namespace f3m_004ba720 {
-namespace heapa720 { struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78; }
+namespace heapa720 { struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; }
 extern unsigned char DAT_0106dd0e;
 void* __cdecl FUN_00c00610(void* dst, int value, unsigned int size);
-void __cdecl FUN_00455b30(unsigned int tag, void* data, unsigned int size);
+void __cdecl TESForm_AddChunkArray_2(unsigned int tag, void* data, unsigned int size);
 void __cdecl TESForm___AddChunkData(unsigned int tag, void* data, unsigned int size);
 struct Id720
 {
     unsigned int value;
-    static void* operator new[](unsigned int size) { return heapa720::DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new[](unsigned int size) { return heapa720::DAT_01090a78.MemoryManager_Allocate(size); }
 };
-struct Model720 { void FUN_00457d90(unsigned int tag1, unsigned int tag2); };
-struct Icon720 { void FUN_0045b8e0(unsigned int tag); };
-struct Sub720 { void FUN_0044a890(); };
+struct Model720 { void TESModel_Save(unsigned int tag1, unsigned int tag2); };
+struct Icon720 { void TESTexture_Save(unsigned int tag); };
+struct Sub720 { void BGSDestructibleObjectForm_Save(); };
 struct Data720
 {
     unsigned int unk00, unk04, unk08, unk0C, unk10, value14, unk18, unk1C;
@@ -27059,17 +27092,17 @@ struct Form720
     int unk68;
     Data720 data6C;
     unsigned short unk8C;
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004ba720();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void TESObjectTREE_Save();
 };
 // pdb: TESObjectTREE::Save | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
-void Form720::FUN_004ba720()
+void Form720::TESObjectTREE_Save()
 {
-    FUN_004547d0();
-    model30.FUN_00457d90(0x4c444f4d, 0x54444f4d);
-    icon48.FUN_0045b8e0(0x4e4f4349);
-    sub54.FUN_0044a890();
+    TESForm_StartForm();
+    model30.TESModel_Save(0x4c444f4d, 0x54444f4d);
+    icon48.TESTexture_Save(0x4e4f4349);
+    sub54.BGSDestructibleObjectForm_Save();
     if (count66 > 0)
     {
         unsigned int count = count66;
@@ -27080,7 +27113,7 @@ void Form720::FUN_004ba720()
             if (ids60[i] > 0)
                 buffer[i].value = ids60[i];
         }
-        FUN_00455b30(0x4d414e53, buffer, count);
+        TESForm_AddChunkArray_2(0x4d414e53, buffer, count);
     }
     if ((int)data6C.value14 < 0)
         data6C.value14 = 0x80;
@@ -27089,8 +27122,8 @@ void Form720::FUN_004ba720()
     TESForm___AddChunkData(0x4d414e43, &data6C, sizeof(data6C));
     if (DAT_0106dd0e)
         data6C.Swap();
-    FUN_00455b30(0x4d414e42, &unk8C, 2);
-    FUN_00454860();
+    TESForm_AddChunkArray_2(0x4d414e42, &unk8C, 2);
+    TESForm_CloseForm();
 }
 }
 
@@ -27098,7 +27131,7 @@ void Form720::FUN_004ba720()
 #include <math.h>
 namespace f3m_004abfa0 {
 
-unsigned int __cdecl FUN_00b27590();
+unsigned int __cdecl ParticleShader_GetNumParticles();
 float __cdecl FUN_00401e20(float a_fFirst, float a_fSecond);
 
 inline float Abs4abf(float a_fValue) {
@@ -27107,7 +27140,7 @@ inline float Abs4abf(float a_fValue) {
 
 // pdb: TESEffectShader::AnimateValue | TESEffectShader.obj | fnv360_1110_retail, objrun, medium
 // pdb params: afCurrentValue, afTimeDelta, afTime, abFade, afFadeIn, afFadeOut, afFullTime, afFullValue, afPersistentValue
-float __stdcall FUN_004abfa0(float a_fCurrent, float a_fDelta, float a_fTime, bool a_bLoop, float a_fRampUp,
+float __stdcall TESEffectShader_AnimateValue(float a_fCurrent, float a_fDelta, float a_fTime, bool a_bLoop, float a_fRampUp,
                              float a_fRampDown, float a_fHold, float a_fPeak, float a_fEnd) {
     if (a_bLoop && !(a_fRampUp + a_fHold > a_fTime)) {
         float fRate = 0.0f;
@@ -27115,7 +27148,7 @@ float __stdcall FUN_004abfa0(float a_fCurrent, float a_fDelta, float a_fTime, bo
             fRate = Abs4abf(a_fPeak - a_fEnd) * (1.0f / a_fRampDown);
         if (fRate < 0.33f)
             fRate = 0.33f;
-        float fValue = a_fCurrent - (float)(FUN_00b27590() * a_fDelta * fRate);
+        float fValue = a_fCurrent - (float)(ParticleShader_GetNumParticles() * a_fDelta * fRate);
         if (0.0 > fValue)
             a_fCurrent = 0.0f;
         else
@@ -27138,11 +27171,12 @@ float __stdcall FUN_004abfa0(float a_fCurrent, float a_fDelta, float a_fTime, bo
 }   // namespace f3m_004abfa0
 
 // @f3 0x004b0070
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004b0070 {
 
 struct MemoryHeap
 {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern MemoryHeap DAT_01090a78;
 
@@ -27163,7 +27197,7 @@ struct SpellNode
     SpellNode* next;
     SpellNode() : item(0), next(0) {}
     SpellNode(::SpellItem* spell) : item(spell), next(0) {}
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void*) {}
     void FUN_0049fac0(::SpellItem** spell);
     void AddHead(::SpellItem* spell)
@@ -27203,12 +27237,12 @@ public:
     LevelNode list;
 
     ::SpellItem* FUN_004b0020(int a, int b);
-    SpellNode* FUN_004b0070(int a, int b);
+    SpellNode* TESLevSpell_GetLeveledSpells(int a, int b);
 };
 
 // pdb: TESLevSpell::GetLeveledSpells | TESLevSpell.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aeSchool, asLevel
-SpellNode* LevSpell::FUN_004b0070(int a, int b)
+SpellNode* LevSpell::TESLevSpell_GetLeveledSpells(int a, int b)
 {
     SpellNode* result = 0;
     if (leveled.FUN_00456990())
@@ -27428,9 +27462,9 @@ unsigned int unk28c;
 unsigned int unk290;
 unsigned int unk294;
 unsigned char unk298,special299;
-unsigned char TESFile_GetTESForm();bool FUN_00446f00();void* FUN_00467bb0(){return saved264;}
+unsigned char TESFile_GetTESForm();bool TESFile_GetMaster();void* FUN_00467bb0(){return saved264;}
 int TESFile_GetTESChunk();unsigned GetField25C(){return size25c;}
-void FUN_00447d60(void*,unsigned);void FUN_00448800(void*);bool FUN_00401680(){return special299!=0;}bool TESFile_NextChunk();
+void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(void*);bool FUN_00401680(){return special299!=0;}bool TESFile_NextChunk();
 };
 struct Form
 {
@@ -27519,33 +27553,33 @@ struct Form
     unsigned int unk14;
 };
 struct FUN_00408e30 {unsigned unk00,unk04,unk08;FUN_00408e30();void FUN_00408e50(File*);static void* operator new(unsigned);static void operator delete(void*);};
-struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;
-void* FUN_00408e30::operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
+struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;
+void* FUN_00408e30::operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
 void FUN_00408e30::operator delete(void* p){::operator delete(p);}
 struct Leveled {unsigned unk00,unk04;FUN_00408e30* extra;};extern Leveled* DAT_01070604;
 struct List {unsigned unk00,unk04,unk08;unsigned char chance0c,flags0d;unsigned short unk0e;void* global10;unsigned unk14,unk18;
-void FUN_00456960(unsigned char);Leveled* FUN_00457270(unsigned short,unsigned short,void*,int);};
-struct Model {unsigned unk00;bool FUN_00459340(void*,unsigned,unsigned);};
-void FUN_00458210(Model*,File*);
+void TESLeveledList_SetChanceNone(unsigned char);Leveled* TESLeveledList_AddLeveledObject(unsigned short,unsigned short,void*,int);};
+struct Model {unsigned unk00;bool TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned,unsigned);};
+void TESModel_LoadModelChunk(Model*,File*);
 struct Loader:Form {unsigned unk18,unk1c,unk20,unk24,unk28,unk2c;List list;Model model;
-void FUN_00454410(File*);void TESForm_SetInitialized(bool);bool FUN_004aee40(File*);};
+void TESForm_LoadForm_2(File*);void TESForm_SetInitialized(bool);bool TESLevCharacter_Load(File*);};
 struct Entry {unsigned short level,pad;void* form;unsigned short count,pad2;
 void Swap(){level=_byteswap_ushort(level);form=(void*)_byteswap_ulong((unsigned long)form);count=_byteswap_ushort(count);}};
 // pdb: TESLevCharacter::Load | TESLevCharacter.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Loader::FUN_004aee40(File* file)
+bool Loader::TESLevCharacter_Load(File* file)
 {
     unsigned char ucFormType = file->TESFile_GetTESForm();
     if (ucFormType != 45)
         return false;
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     do
     {
         switch ((int)file->TESFile_GetTESChunk())
         {
         case 0x44494445: {
             char* editorID = (char*)_alloca(file->GetField25C());
-            file->FUN_00447d60(editorID, 512);
+            file->TESFile_GetChunkData_2(editorID, 512);
             SetEditorId(editorID);
             break;
         }
@@ -27559,10 +27593,10 @@ bool Loader::FUN_004aee40(File* file)
             case 0x4f4c564c: {
                 Entry levelEntry;
                 memset(&levelEntry, 0, 12);
-                file->FUN_00447d60(&levelEntry, 12);
+                file->TESFile_GetChunkData_2(&levelEntry, 12);
                 if (file->FUN_00401680())
                     levelEntry.Swap();
-                DAT_01070604 = list.FUN_00457270(levelEntry.level, levelEntry.count, levelEntry.form, 0);
+                DAT_01070604 = list.TESLeveledList_AddLeveledObject(levelEntry.level, levelEntry.count, levelEntry.form, 0);
                 break;
             }
             case 0x44454f43:
@@ -27578,16 +27612,16 @@ bool Loader::FUN_004aee40(File* file)
             break;
         case 0x444c564c: {
             unsigned char chance = 0;
-            file->FUN_00447d60(&chance, 0);
-            list.FUN_00456960(chance);
+            file->TESFile_GetChunkData_2(&chance, 0);
+            list.TESLeveledList_SetChanceNone(chance);
             break;
         }
         case 0x464c564c:
-            file->FUN_00447d60(&list.flags0d, 0);
+            file->TESFile_GetChunkData_2(&list.flags0d, 0);
             break;
         case 0x474c564c: {
             unsigned int global = 0;
-            file->FUN_00448800(&global);
+            file->TESFile_GetChunkData_3(&global);
             list.global10 = (void*)global;
             break;
         }
@@ -27595,14 +27629,14 @@ bool Loader::FUN_004aee40(File* file)
         case 0x54444f4d:
         case 0x44534f4d:
         case 0x44444f4d:
-            FUN_00458210(this ? &model : 0, file);
+            TESModel_LoadModelChunk(this ? &model : 0, file);
             break;
         case 0x53444f4d: {
             void* textureData;
             unsigned int chunkSize = file->GetField25C();
             textureData = _alloca(chunkSize);
-            file->FUN_00447d60(textureData, chunkSize);
-            model.FUN_00459340(textureData, chunkSize, file->version254);
+            file->TESFile_GetChunkData_2(textureData, chunkSize);
+            model.TESModelTextureSwap_UnpackTextureSwapChunkData(textureData, chunkSize, file->version254);
             break;
         }
         }
@@ -27786,16 +27820,16 @@ unsigned int unk28C;
 unsigned int unk290;
 unsigned int unk294;
 char unk298;bool endian299;
-unsigned char TESFile_GetTESForm();unsigned int TESFile_GetTESChunk();void FUN_00447d60(void*,unsigned);void FUN_00448800(unsigned*);bool TESFile_NextChunk();
+unsigned char TESFile_GetTESForm();unsigned int TESFile_GetTESChunk();void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(unsigned*);bool TESFile_NextChunk();
 unsigned GetChunkSize(){return size25c;} unsigned short GetFormVersion(){return version254;} bool IsEndianConversionRequired(){return endian299;}
 };
 struct LeveledObject { unsigned short level,pad;TESForm* form;ContainerItemExtra* extra;
 void SwapEndian(){level=_byteswap_ushort(level);form=(TESForm*)_byteswap_ulong((unsigned long)form);*(unsigned short*)&extra=_byteswap_ushort(*(unsigned short*)&extra);}
 };
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct FUN_00408e30 {unsigned owner,global;float condition;
 FUN_00408e30();bool FUN_00408e50(TESFile*);
-static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}
+static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct TESForm {
 virtual void v000();
@@ -27887,33 +27921,33 @@ unsigned int unk020;
 unsigned int unk024;
 unsigned int unk028;
 unsigned int unk02C;
-void FUN_00454410(TESFile*);void TESForm_SetInitialized(bool);
+void TESForm_LoadForm_2(TESFile*);void TESForm_SetInitialized(bool);
 };
 struct TESLeveledList {
 unsigned int unk000;
 unsigned int unk004;
 unsigned int unk008;
 unsigned char chance,m_ucChanceNone;unsigned short pad;TESGlobal* m_pLevelGlobal;unsigned unk14,unk18;
-LeveledObject* FUN_00457270(unsigned short,unsigned short,TESForm*,ContainerItemExtra*);void FUN_00456960(unsigned char);
+LeveledObject* TESLeveledList_AddLeveledObject(unsigned short,unsigned short,TESForm*,ContainerItemExtra*);void TESLeveledList_SetChanceNone(unsigned char);
 };
-struct TESModel { unsigned modelData; static void FUN_00458210(TESModel*,TESFile*);bool FUN_00459340(void*,unsigned,unsigned);};
-struct TESLevCharacter:TESForm,TESLeveledList,TESModel { bool FUN_004af300(TESFile*);};
+struct TESModel { unsigned modelData; static void TESModel_LoadModelChunk(TESModel*,TESFile*);bool TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned,unsigned);};
+struct TESLevCharacter:TESForm,TESLeveledList,TESModel { bool TESLevCreature_Load(TESFile*);};
 extern LeveledObject* DAT_0107066c;
 // pdb: TESLevCreature::Load | TESLevCreature.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool TESLevCharacter::FUN_004af300(TESFile* file)
+bool TESLevCharacter::TESLevCreature_Load(TESFile* file)
 {
     unsigned char ucFormType = file->TESFile_GetTESForm();
     if (ucFormType != 44)
         return false;
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     do
     {
         switch ((int)file->TESFile_GetTESChunk())
         {
         case 0x44494445: {
             char* editorID = (char*)_alloca(file->GetChunkSize());
-            file->FUN_00447d60(editorID, 512);
+            file->TESFile_GetChunkData_2(editorID, 512);
             SetEditorID_AtRuntime(editorID);
             break;
         }
@@ -27934,10 +27968,10 @@ bool TESLevCharacter::FUN_004af300(TESFile* file)
                     unsigned short pad2;
                 } levelEntry;
                 memset(&levelEntry, 0, 12);
-                file->FUN_00447d60(&levelEntry, 12);
+                file->TESFile_GetChunkData_2(&levelEntry, 12);
                 if (file->IsEndianConversionRequired())
                     ((LeveledObject*)&levelEntry)->SwapEndian();
-                DAT_0107066c = FUN_00457270(levelEntry.level, levelEntry.count, levelEntry.form, 0);
+                DAT_0107066c = TESLeveledList_AddLeveledObject(levelEntry.level, levelEntry.count, levelEntry.form, 0);
                 break;
             }
             case 0x44454f43:
@@ -27953,16 +27987,16 @@ bool TESLevCharacter::FUN_004af300(TESFile* file)
             break;
         case 0x444c564c: {
             unsigned char chance = 0;
-            file->FUN_00447d60(&chance, 0);
-            FUN_00456960(chance);
+            file->TESFile_GetChunkData_2(&chance, 0);
+            TESLeveledList_SetChanceNone(chance);
             break;
         }
         case 0x464c564c:
-            file->FUN_00447d60(&m_ucChanceNone, 0);
+            file->TESFile_GetChunkData_2(&m_ucChanceNone, 0);
             break;
         case 0x474c564c: {
             unsigned int global = 0;
-            file->FUN_00448800(&global);
+            file->TESFile_GetChunkData_3(&global);
             m_pLevelGlobal = (TESGlobal*)global;
             break;
         }
@@ -27970,14 +28004,14 @@ bool TESLevCharacter::FUN_004af300(TESFile* file)
         case 0x54444f4d:
         case 0x44534f4d:
         case 0x44444f4d:
-            TESModel::FUN_00458210(this, file);
+            TESModel::TESModel_LoadModelChunk(this, file);
             break;
         case 0x53444f4d: {
             void* textureData;
             unsigned int chunkSize = file->GetChunkSize();
             textureData = _alloca(chunkSize);
-            file->FUN_00447d60(textureData, chunkSize);
-            FUN_00459340(textureData, chunkSize, file->GetFormVersion());
+            file->TESFile_GetChunkData_2(textureData, chunkSize);
+            TESModelTextureSwap_UnpackTextureSwapChunkData(textureData, chunkSize, file->GetFormVersion());
             break;
         }
         }
@@ -28020,7 +28054,7 @@ struct FUN_004aced0_Obj {
     int unk68;
     float unk6C;
 
-    void FUN_004abfa0(float x, float y, float z, int flags,
+    void TESEffectShader_AnimateValue(float x, float y, float z, int flags,
                       float first, float second, float third, float fourth, float fifth);
     void FUN_004aced0(float x, float y, float z, int flags);
 };
@@ -28035,7 +28069,7 @@ void FUN_004aced0_Obj::FUN_004aced0(float x, float y, float z, int flags)
     p.third = unk30;
     p.fourth = unk34;
     p.fifth = unk2C;
-    FUN_004abfa0(x, y, z, flags, p.fifth, p.fourth, p.third, p.second, p.first);
+    TESEffectShader_AnimateValue(x, y, z, flags, p.fifth, p.fourth, p.third, p.second, p.first);
 }
 }   // namespace f3m_004aced0
 
@@ -28050,7 +28084,7 @@ extern char* DAT_00f6474c;
 extern char DAT_00dc0c38[];
 struct SettingsAE : Owner261 {
     bool FUN_004ad9d0();
-    bool FUN_0078dbe0(bool value);
+    bool ProcessLists_AreHostilActorsNear(bool value);
     void FUN_0078d8c0();
 };
 extern SettingsAE DAT_0107c0a0;
@@ -28748,20 +28782,20 @@ struct Target {
     float f640;
     int TESObjectREFR_GetOwner();
     bool TESObjectREFR_IsAnOwner(Target* target, int flag);
-    bool FUN_004ec240(V3* pos, int a2, int a3, EntryAE* entry, int* index, int a6);
+    bool TESObjectREFR_GetClosestFreeMarker(V3* pos, int a2, int a3, EntryAE* entry, int* index, int a6);
     void FUN_00775570(int flag);
-    void FUN_00770700(Target* other);
+    void PlayerCharacter_InitiateSitSleepPackage(Target* other);
     bool TESObjectREFR_GetInterior();
 };
 
-void* __cdecl FUN_00c0050a(void* object, int unused, const void* base, const void* target, int flags);
+void* __cdecl __RTDynamicCast_2(void* object, int unused, const void* base, const void* target, int flags);
 void __cdecl FUN_0061b900(int flag);
 
 // pdb: TESFurniture::Activate | TESFurniture.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjectToGet, aicount
-bool __stdcall FUN_004ade00(Target* a1, Target* a2, int a3, int a4, int a5)
+bool __stdcall TESFurniture_Activate(Target* a1, Target* a2, int a3, int a4, int a5)
 {
-    Target* target = (Target*)FUN_00c0050a(a2, 0, &DAT_00f47aa8, &DAT_00f4e4d4, 0);
+    Target* target = (Target*)__RTDynamicCast_2(a2, 0, &DAT_00f47aa8, &DAT_00f4e4d4, 0);
     if (!target)
         return false;
     if (target->v214() == 0) {
@@ -28769,35 +28803,35 @@ bool __stdcall FUN_004ade00(Target* a1, Target* a2, int a3, int a4, int a5)
         int index = 0;
         entry.unk0C = 0;
         entry.unk0E = 0xFF;
-        if (!a1->FUN_004ec240(a2->v1f4(), 1, 1, &entry, &index, 1))
+        if (!a1->TESObjectREFR_GetClosestFreeMarker(a2->v1f4(), 1, 1, &entry, &index, 1))
             return false;
         if (entry.unk0E < 10) {
             if (a1->TESObjectREFR_GetOwner() && !a1->TESObjectREFR_IsAnOwner(target, 1)) {
                 if (target != (Target*)DAT_0107a104)
                     return true;
-                FUN_0061b850(DAT_00f62e68, 0, DAT_00dc0c38, 0, 2.0f);
+                Interface_ShowMessage(DAT_00f62e68, 0, DAT_00dc0c38, 0, 2.0f);
                 return false;
             }
             if (target == (Target*)DAT_0107a104) {
                 if (((Target*)DAT_0107a104)->unk3C->FUN_004d4c50()) {
-                    FUN_0061b850(DAT_00f646f8, 0, DAT_00dc0c38, 0, 2.0f);
+                    Interface_ShowMessage(DAT_00f646f8, 0, DAT_00dc0c38, 0, 2.0f);
                     return false;
                 }
             }
             if (((Target*)DAT_0107a104)->v438()) {
-                FUN_0061b850(DAT_00f6471c, 0, DAT_00dc0c38, 0, 2.0f);
+                Interface_ShowMessage(DAT_00f6471c, 0, DAT_00dc0c38, 0, 2.0f);
                 return true;
             }
-            if (DAT_0107c0a0.FUN_0078dbe0(((Target*)DAT_0107a104)->TESObjectREFR_GetInterior())) {
-                FUN_0061b850(DAT_00f64734, 0, DAT_00dc0c38, 0, 2.0f);
+            if (DAT_0107c0a0.ProcessLists_AreHostilActorsNear(((Target*)DAT_0107a104)->TESObjectREFR_GetInterior())) {
+                Interface_ShowMessage(DAT_00f64734, 0, DAT_00dc0c38, 0, 2.0f);
                 return true;
             }
             if (DAT_0107c0a0.FUN_004ad9d0()) {
-                FUN_0061b850(DAT_00f64740, 0, DAT_00dc0c38, 0, 2.0f);
+                Interface_ShowMessage(DAT_00f64740, 0, DAT_00dc0c38, 0, 2.0f);
                 return true;
             }
             if (((Target*)DAT_0107a104)->unk8C.FUN_006b6e50()) {
-                FUN_0061b850(DAT_00f6474c, 0, DAT_00dc0c38, 0, 2.0f);
+                Interface_ShowMessage(DAT_00f6474c, 0, DAT_00dc0c38, 0, 2.0f);
                 return true;
             }
             DAT_0107c0a0.FUN_0078d8c0();
@@ -28806,7 +28840,7 @@ bool __stdcall FUN_004ade00(Target* a1, Target* a2, int a3, int a4, int a5)
         }
         target->FUN_00775570(1);
         target->f640 = 0.0f;
-        target->FUN_00770700(a1);
+        target->PlayerCharacter_InitiateSitSleepPackage(a1);
         return true;
     }
     target->FUN_00775570(1);
@@ -28824,7 +28858,7 @@ struct Node {
     void FUN_006c8220();
     void RemoveHead();
 };
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 inline void Node::RemoveHead()
@@ -28835,7 +28869,7 @@ inline void Node::RemoveHead()
         item = n->item;
         n->next = 0;
         n->FUN_006c8220();
-        DAT_01090a78.FUN_0086ba60(n);
+        DAT_01090a78.MemoryManager_Deallocate(n);
     } else {
         item = 0;
     }
@@ -28854,7 +28888,7 @@ int Owner::FUN_004a0d20()
     for (Node* n = Head(); n && n->item; n = Head()) {
         void* item = n->item;
         n->RemoveHead();
-        DAT_01090a78.FUN_0086ba60(item);
+        DAT_01090a78.MemoryManager_Deallocate(item);
     }
     Node* h = Head();
     if (h->next == 0 && h->item == 0)
@@ -28864,11 +28898,12 @@ int Owner::FUN_004a0d20()
 }
 
 // @f3 0x004a4420
+// name: medium confidence, the symbol link and a separate reading agree
 namespace task2052 {
 struct Vec3 {float x,y,z;void FUN_00468d00();};
-struct Random {unsigned int FUN_0086c4b0(unsigned int);};
+struct Random {unsigned int BSRandom_UnsignedInt(unsigned int);};
 Random* FUN_0044a2d0();
-inline float RandomUnit(){Random* rng=FUN_0044a2d0(); unsigned int value=rng->FUN_0086c4b0(0xffffffff);return (float)(value*2.0f*2.3283064365386963e-10-1.0);}
+inline float RandomUnit(){Random* rng=FUN_0044a2d0(); unsigned int value=rng->BSRandom_UnsignedInt(0xffffffff);return (float)(value*2.0f*2.3283064365386963e-10-1.0);}
 struct DItem {signed char chance;unsigned char flags;unsigned short unk02;void* model;bool IsFlagSet(){return flags&1;}};
 struct DNode {DItem* item;DNode* next;};
 void* FUN_0089eb90(unsigned int);
@@ -28888,7 +28923,7 @@ static void operator delete(void* p,unsigned int n){FUN_0089ec10(p,n);}
 FUN_005afdd0(void*,float,void*,int,Vec3*,Vec3*,Vec3*,Vec3*,float,int,int);
 };
 extern Vec3 DAT_0108ec68;
-void FUN_005b4d20(void*,float,void*,Vec3,Vec3,float,int,int);
+void BSTempEffectParticle_Spawn(void*,float,void*,Vec3,Vec3,float,int,int);
 struct Debris {
 unsigned int unk00;
 unsigned int unk04;
@@ -28898,12 +28933,12 @@ unsigned int unk10;
 unsigned int unk14;
 unsigned int unk18;
 DNode list;
-void FUN_004a4420(void*,Vec3*,unsigned int,float);
+void BGSDebris_SpawnDebris(void*,Vec3*,unsigned int,float);
 };
 // @fnv 0x004fa6f0
 // pdb: BGSDebris::SpawnDebris | BGSDebris.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCell, arLocation, aiNumParticles, afScale
-void Debris::FUN_004a4420(void* a1, Vec3* apPosition, unsigned int count, float scale)
+void Debris::BGSDebris_SpawnDebris(void* a1, Vec3* apPosition, unsigned int count, float scale)
 {
     if (!a1)
         return;
@@ -28933,7 +28968,7 @@ void Debris::FUN_004a4420(void* a1, Vec3* apPosition, unsigned int count, float 
                 }
                 else
                 {
-                    FUN_005b4d20(a1, 10.0f, d9->model, v4, *apPosition, (float)(scale * 10.0), 7, 0);
+                    BSTempEffectParticle_Spawn(a1, 10.0f, d9->model, v4, *apPosition, (float)(scale * 10.0), 7, 0);
                 }
                 i8++;
             }
@@ -28948,8 +28983,8 @@ void Debris::FUN_004a4420(void* a1, Vec3* apPosition, unsigned int count, float 
 namespace f3m_004ad710 {
 
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* ptr);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* ptr);
 };
 extern Heap DAT_01090a78;
 
@@ -28962,11 +28997,11 @@ extern const char DAT_00dc5eb8;
 extern char* DAT_00f4da7c;
 extern char* DAT_00f4da88;
 
-void* __cdecl FUN_00c0050a(void* pObj, int vfDelta, const void* pSrcType, const void* pTargetType, int isReference);
+void* __cdecl __RTDynamicCast_2(void* pObj, int vfDelta, const void* pSrcType, const void* pTargetType, int isReference);
 unsigned int __cdecl FUN_00456900();
 
 struct Calendar {
-    int FUN_006e2c20();
+    int Calendar_GetSeason();
 };
 extern Calendar DAT_01079f68;
 
@@ -28984,8 +29019,8 @@ struct FUN_00401b10 {
 };
 
 void __cdecl FUN_00403a00(FUN_00401b10* pStr, const char* pFmt, ...);
-void __cdecl FUN_0061b850(const char* pMsg, int a2, const char* pIcon, int a4, float fTime);
-void __cdecl FUN_0061a730(int iSound);
+void __cdecl Interface_ShowMessage(const char* pMsg, int a2, const char* pIcon, int a4, float fTime);
+void __cdecl Interface_PlayMenuSound(int iSound);
 
 struct BSSoundHandle {
     unsigned int iSoundID;
@@ -29003,11 +29038,11 @@ struct BSSoundHandle {
         eState = rhs.eState;
         return *this;
     }
-    bool FUN_00bd00c0(bool bLoop);
+    bool BSSoundHandle_Play(bool bLoop);
 };
 
 struct BSAudio {
-    BSSoundHandle FUN_00bcfcd0(const char* pName, unsigned int uiFlags);
+    BSSoundHandle BSAudio_GetSoundHandleByName(const char* pName, unsigned int uiFlags);
 };
 extern BSAudio* DAT_011790c8;
 
@@ -29024,11 +29059,11 @@ struct FUN_0040eda0 {
     FUN_0040eda0();
     void ExtraDataList_SetCount(short sCount);
     Script* FUN_0040ace0();
-    void FUN_0040b480(Script* pScript);
-    void FUN_0040b510(ScriptLocals* pLocals);
-    ScriptLocals* FUN_0040ad00();
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* ptr) { DAT_01090a78.FUN_0086ba60(ptr); }
+    void ExtraDataList_SetScript(Script* pScript);
+    void ExtraDataList_SetScriptLocals(ScriptLocals* pLocals);
+    ScriptLocals* ExtraDataList_GetScriptLocals();
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* ptr) { DAT_01090a78.MemoryManager_Deallocate(ptr); }
 };
 
 struct TESObjectREFR {
@@ -29042,8 +29077,8 @@ struct TESObjectREFR {
 
 struct FUN_004f9970 : public TESObjectREFR {
     FUN_004f9970();
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* ptr) { DAT_01090a78.FUN_0086ba60(ptr); }
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* ptr) { DAT_01090a78.MemoryManager_Deallocate(ptr); }
 };
 
 struct BaseFormComponent {
@@ -29054,7 +29089,7 @@ struct TESScriptableForm : public BaseFormComponent {
     Script* pFormScript;
     Script* GetFormScript() { return pFormScript; }
     static Script* GetFormScript(void* pForm) {
-        TESScriptableForm* pScriptable = (TESScriptableForm*)FUN_00c0050a(pForm, 0, &DAT_00f46078, &DAT_00f461fc, 0);
+        TESScriptableForm* pScriptable = (TESScriptableForm*)__RTDynamicCast_2(pForm, 0, &DAT_00f46078, &DAT_00f461fc, 0);
         return pScriptable ? pScriptable->GetFormScript() : 0;
     }
 };
@@ -29095,7 +29130,7 @@ struct Actor {
     virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17C();
     virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18C();
     virtual void v190(IngredientItem* pItem, FUN_0040eda0* pExtra, int iCount);
-    void FUN_004e8350(IngredientItem* pItem, FUN_0040eda0* pExtra, int iCount);
+    void TESObjectREFR_AddBoundObjectItem(IngredientItem* pItem, FUN_0040eda0* pExtra, int iCount);
 };
 extern Actor* DAT_0107a104;
 
@@ -29112,24 +29147,24 @@ public:
 
 class TESObjectACTI : public BaseFormComponent {
 public:
-    virtual bool FUN_004ad710(TESObjectREFR* pItemActivated, TESObjectREFR* pActionRef, bool bSound, void* pObjectToGet, int iCount);
+    virtual bool TESFlora_Activate(TESObjectREFR* pItemActivated, TESObjectREFR* pActionRef, bool bSound, void* pObjectToGet, int iCount);
 };
 
 class TESFlora : public TESProduceForm, public TESObjectACTI {
 public:
-    virtual bool FUN_004ad710(TESObjectREFR* pItemActivated, TESObjectREFR* pActionRef, bool bSound, void* pObjectToGet, int iCount);
+    virtual bool TESFlora_Activate(TESObjectREFR* pItemActivated, TESObjectREFR* pActionRef, bool bSound, void* pObjectToGet, int iCount);
 };
 
 // pdb: TESFlora::Activate | TESFlora.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjectToGet, aiCount
-bool TESFlora::FUN_004ad710(TESObjectREFR* pItemActivated, TESObjectREFR* pActionRef, bool bSound, void* pObjectToGet, int iCount) {
-    Actor* pActor = (Actor*)FUN_00c0050a(pActionRef, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
+bool TESFlora::TESFlora_Activate(TESObjectREFR* pItemActivated, TESObjectREFR* pActionRef, bool bSound, void* pObjectToGet, int iCount) {
+    Actor* pActor = (Actor*)__RTDynamicCast_2(pActionRef, 0, &DAT_00f47aa8, &DAT_00f47ac4, 0);
     if (!pItemActivated || !pActor)
         return true;
 
     bool bSuccess = false;
     if (!pItemActivated->GetEmpty() && GetFormIngredient()) {
-        unsigned char cChance = GetProductionChance(DAT_01079f68.FUN_006e2c20());
+        unsigned char cChance = GetProductionChance(DAT_01079f68.Calendar_GetSeason());
         if (cChance > 0 && FUN_00456900() % 100 < cChance)
             bSuccess = true;
     }
@@ -29141,27 +29176,27 @@ bool TESFlora::FUN_004ad710(TESObjectREFR* pItemActivated, TESObjectREFR* pActio
             FUN_0040eda0* pExtraData = new FUN_0040eda0();
             pExtraData->ExtraDataList_SetCount(1);
             if (pExtraData && !pExtraData->FUN_0040ace0()) {
-                pExtraData->FUN_0040b480(pScript);
-                pExtraData->FUN_0040b510(pExtraData->FUN_0040ace0()->Script_CloneLocals());
+                pExtraData->ExtraDataList_SetScript(pScript);
+                pExtraData->ExtraDataList_SetScriptLocals(pExtraData->FUN_0040ace0()->Script_CloneLocals());
                 FUN_004f9970* pTempRef = new FUN_004f9970();
-                pScript->Script_Run(pTempRef, pExtraData->FUN_0040ad00(), 0, 0);
+                pScript->Script_Run(pTempRef, pExtraData->ExtraDataList_GetScriptLocals(), 0, 0);
             }
             pActor->v190(pIngredient, pExtraData, 1);
         } else {
-            pActor->FUN_004e8350(pIngredient, 0, 1);
+            pActor->TESObjectREFR_AddBoundObjectItem(pIngredient, 0, 1);
         }
 
         if (pActor == DAT_0107a104) {
             FUN_00401b10 cMessage;
             FUN_00403a00(&cMessage, DAT_00f4da7c, pIngredient->GetFullName());
-            FUN_0061b850(cMessage.String(), 0, 0, 0, 2.0f);
+            Interface_ShowMessage(cMessage.String(), 0, 0, 0, 2.0f);
             BSSoundHandle kSound;
-            kSound = DAT_011790c8->FUN_00bcfcd0(&DAT_00dc5eb8, 0x120);
-            kSound.FUN_00bd00c0(false);
+            kSound = DAT_011790c8->BSAudio_GetSoundHandleByName(&DAT_00dc5eb8, 0x120);
+            kSound.BSSoundHandle_Play(false);
         }
     } else if (pActor == DAT_0107a104) {
-        FUN_0061b850(DAT_00f4da88, 0, 0, 0, 2.0f);
-        FUN_0061a730(0x1d);
+        Interface_ShowMessage(DAT_00f4da88, 0, 0, 0, 2.0f);
+        Interface_PlayMenuSound(0x1d);
     }
 
     pItemActivated->TESForm_SetEmpty(true);
@@ -29176,14 +29211,14 @@ bool TESFlora::FUN_004ad710(TESObjectREFR* pItemActivated, TESObjectREFR* pActio
 namespace w4b79e0 {
 
 struct Heap {
-    void* FUN_0086b930(unsigned int);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 
 // Pointee of the pointer owned by the 0x3c base: its operator delete goes to the game heap.
 struct Deletable {
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 // 0x00, size 0x30
@@ -29218,7 +29253,7 @@ struct Owner {
     unsigned short w06;
     ~Owner()
     {
-        if (ptr) DAT_01090a78.FUN_0086ba60(ptr);
+        if (ptr) DAT_01090a78.MemoryManager_Deallocate(ptr);
         ptr = 0;
         w06 = 0;
         w04 = 0;
@@ -29456,21 +29491,21 @@ unsigned unk28c;
 unsigned unk290;
 unsigned unk294;
 unsigned char unk298,endian;
-unsigned char TESFile_GetTESForm();unsigned TESFile_GetTESChunk();bool TESFile_NextChunk();void FUN_00447d60(void*,unsigned);void FUN_00448800(unsigned*);
+unsigned char TESFile_GetTESForm();unsigned TESFile_GetTESChunk();bool TESFile_NextChunk();void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(unsigned*);
 };
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct FUN_00408e30 {
  unsigned owner,rank;float condition;
  FUN_00408e30();bool FUN_00408e50(Reader*);
- static void* operator new(size_t n){return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(size_t n){return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Entry {unsigned short level,unused2;void* form;unsigned short count,unuseda;
  void SwapEndian(){level=_byteswap_ushort(level);form=(void*)_byteswap_ulong((unsigned)form);count=_byteswap_ushort(count);}
 };
 struct StoredEntry {unsigned unk00,unk04;FUN_00408e30* extra;};extern StoredEntry* DAT_010706e4;
 struct List {unsigned unk00,unk04,unk08;unsigned char chance,flags,unk0e,unk0f;unsigned global;
- void FUN_00456960(unsigned char);StoredEntry* FUN_00457270(unsigned short,unsigned short,void*,FUN_00408e30*);
+ void TESLeveledList_SetChanceNone(unsigned char);StoredEntry* TESLeveledList_AddLeveledObject(unsigned short,unsigned short,void*,FUN_00408e30*);
 };
 struct Form {
 virtual void slot000();
@@ -29563,25 +29598,25 @@ unsigned unk24;
 unsigned unk28;
 unsigned unk2c;
 List list;
-void FUN_00454410(Reader*);void TESForm_SetInitialized(bool);bool FUN_004afbb0(Reader*);
+void TESForm_LoadForm_2(Reader*);void TESForm_SetInitialized(bool);bool TESLevSpell_Load(Reader*);
 };
 // pdb: TESLevSpell::Load | TESLevSpell.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Form::FUN_004afbb0(Reader* file){
+bool Form::TESLevSpell_Load(Reader* file){
  unsigned char type=file->TESFile_GetTESForm();if(type!=0x4c)return false;
- FUN_00454410(file);
+ TESForm_LoadForm_2(file);
  do {
   switch((int)file->TESFile_GetTESChunk()) {
-   case 0x44494445: {char* editorId=(char*)_alloca(file->size);file->FUN_00447d60(editorId,512);SetEditorId(editorId);break;}
+   case 0x44494445: {char* editorId=(char*)_alloca(file->size);file->TESFile_GetChunkData_2(editorId,512);SetEditorId(editorId);break;}
    case 0x444e424f: ReadBounds(file);break;
    case 0x4f4c564c: case 0x44454f43:
     switch((int)file->TESFile_GetTESChunk()) {
-     case 0x4f4c564c:{Entry entry;memset(&entry,0,12);file->FUN_00447d60(&entry,12);if(file->endian)entry.SwapEndian();DAT_010706e4=list.FUN_00457270(entry.level,entry.count,entry.form,0);break;}
+     case 0x4f4c564c:{Entry entry;memset(&entry,0,12);file->TESFile_GetChunkData_2(&entry,12);if(file->endian)entry.SwapEndian();DAT_010706e4=list.TESLeveledList_AddLeveledObject(entry.level,entry.count,entry.form,0);break;}
      case 0x44454f43:if(DAT_010706e4){FUN_00408e30* extra=new FUN_00408e30;extra->FUN_00408e50(file);DAT_010706e4->extra=extra;DAT_010706e4=0;}break;
     }break;
-   case 0x444c564c:{unsigned char chance=0;file->FUN_00447d60(&chance,0);list.FUN_00456960(chance);break;}
-   case 0x464c564c:file->FUN_00447d60(&list.flags,0);break;
-   case 0x474c564c:{unsigned global=0;file->FUN_00448800(&global);list.global=global;break;}
+   case 0x444c564c:{unsigned char chance=0;file->TESFile_GetChunkData_2(&chance,0);list.TESLeveledList_SetChanceNone(chance);break;}
+   case 0x464c564c:file->TESFile_GetChunkData_2(&list.flags,0);break;
+   case 0x474c564c:{unsigned global=0;file->TESFile_GetChunkData_3(&global);list.global=global;break;}
   }
  }while(file->TESFile_NextChunk());
  TESForm_SetInitialized(false);return true;
@@ -29764,12 +29799,12 @@ unsigned unk28c;
 unsigned unk290;
 unsigned unk294;
 char unk298;bool endian;
-unsigned char TESFile_GetTESForm();int TESFile_GetTESChunk();void FUN_00447d60(void*,unsigned);void FUN_00448800(void*);bool TESFile_NextChunk();};
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct FUN_00408e30 {unsigned unk0,unk4,unk8;FUN_00408e30();void FUN_00408e50(File*);static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}};
+unsigned char TESFile_GetTESForm();int TESFile_GetTESChunk();void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(void*);bool TESFile_NextChunk();};
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct FUN_00408e30 {unsigned unk0,unk4,unk8;FUN_00408e30();void FUN_00408e50(File*);static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct LeveledObject {unsigned short level,unk2;unsigned form;unsigned short count,unkA;void SwapEndian(){level=_byteswap_ushort(level);form=_byteswap_ulong(form);count=_byteswap_ushort(count);}};
 struct Stored {unsigned unk0,unk4;FUN_00408e30*extra;};extern Stored* DAT_0107067c;
-struct List {unsigned unk0,unk4,unk8;unsigned char unkC,flags;unsigned short unkE;unsigned global;void FUN_00456960(unsigned char);Stored* FUN_00457270(unsigned short,unsigned short,unsigned,void*);};
+struct List {unsigned unk0,unk4,unk8;unsigned char unkC,flags;unsigned short unkE;unsigned global;void TESLeveledList_SetChanceNone(unsigned char);Stored* TESLeveledList_AddLeveledObject(unsigned short,unsigned short,unsigned,void*);};
 struct Self {
 virtual void Slot000();
 virtual void Slot004();
@@ -29860,23 +29895,23 @@ unsigned unk020;
 unsigned unk024;
 unsigned unk028;
 unsigned unk02c;
-List list;void FUN_00454410(File*);void TESForm_SetInitialized(bool);bool FUN_004af7a0(File*);};
+List list;void TESForm_LoadForm_2(File*);void TESForm_SetInitialized(bool);bool TESLevItem_Load(File*);};
 // pdb: TESLevItem::Load | TESLevItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Self::FUN_004af7a0(File* file){
+bool Self::TESLevItem_Load(File* file){
  unsigned char formType=file->TESFile_GetTESForm();if(formType!=0x34)return false;
- FUN_00454410(file);
+ TESForm_LoadForm_2(file);
  do {switch(file->TESFile_GetTESChunk()){
- case 0x44494445:{char* editor=(char*)_alloca(file->chunkSize);file->FUN_00447d60(editor,512);SetEditorID(editor);break;}
+ case 0x44494445:{char* editor=(char*)_alloca(file->chunkSize);file->TESFile_GetChunkData_2(editor,512);SetEditorID(editor);break;}
  case 0x444e424f:ReadBounds(file);break;
  case 0x4f4c564c:case 0x44454f43:
   switch(file->TESFile_GetTESChunk()){
-   case 0x4f4c564c:{LeveledObject entry;memset(&entry,0,12);file->FUN_00447d60(&entry,12);if(file->endian)entry.SwapEndian();DAT_0107067c=list.FUN_00457270(entry.level,entry.count,entry.form,0);break;}
+   case 0x4f4c564c:{LeveledObject entry;memset(&entry,0,12);file->TESFile_GetChunkData_2(&entry,12);if(file->endian)entry.SwapEndian();DAT_0107067c=list.TESLeveledList_AddLeveledObject(entry.level,entry.count,entry.form,0);break;}
    case 0x44454f43:if(DAT_0107067c){FUN_00408e30*extra=new FUN_00408e30;extra->FUN_00408e50(file);DAT_0107067c->extra=extra;DAT_0107067c=0;}break;
   }break;
- case 0x444c564c:{unsigned char chance=0;file->FUN_00447d60(&chance,0);list.FUN_00456960(chance);break;}
- case 0x464c564c:file->FUN_00447d60(&list.flags,0);break;
- case 0x474c564c:{unsigned global=0;file->FUN_00448800(&global);list.global=global;break;}
+ case 0x444c564c:{unsigned char chance=0;file->TESFile_GetChunkData_2(&chance,0);list.TESLeveledList_SetChanceNone(chance);break;}
+ case 0x464c564c:file->TESFile_GetChunkData_2(&list.flags,0);break;
+ case 0x474c564c:{unsigned global=0;file->TESFile_GetChunkData_3(&global);list.global=global;break;}
  }}while(file->TESFile_NextChunk());
  TESForm_SetInitialized(false);return true;
 }
@@ -29884,24 +29919,25 @@ bool Self::FUN_004af7a0(File* file){
 }   // namespace f3m_004af7a0
 
 // @f3 0x004a2c20
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 #include <stddef.h>
 namespace f3m_004a2c20 {
 namespace region2093 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct FUN_004a2270 {
  float x,y;FUN_004a2270();
- float FUN_004a23b0(FUN_004a2270*);float FUN_004a2670(FUN_004a2270*);void FUN_004a2370(void*);
+ float TESRegionPoint_GetDistanceSquared(FUN_004a2270*);float TESRegionPoint_GetDistance(FUN_004a2270*);void FUN_004a2370(void*);
 };
 typedef FUN_004a2270 RegionPointMatch;
 struct RegionNodeMatch {RegionPointMatch* point;RegionNodeMatch* next;RegionPointMatch** GetItem(){return &point;}RegionNodeMatch* GetNext(){return next;}};
 struct Cache:RegionPointMatch {float range,value;bool FUN_004a26c0(RegionPointMatch*,float);
-static void* operator new(size_t n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
-struct RegionMatch:RegionNodeMatch {Cache* cache;bool FUN_004a2a70(RegionPointMatch*);float FUN_004a2c20(RegionPointMatch*,float);};
+static void* operator new(size_t n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
+struct RegionMatch:RegionNodeMatch {Cache* cache;bool TESRegionPointList_IsInsideRegion(RegionPointMatch*);float TESRegionPointList_GetScaleBasedOnLocation(RegionPointMatch*,float);};
 // @fnv 0x004f8560
 // pdb: TESRegionPointList::GetScaleBasedOnLocation | TESRegionPointList.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apTest, afDistInsideAtMax
-float RegionMatch::FUN_004a2c20(RegionPointMatch* point, float range)
+float RegionMatch::TESRegionPointList_GetScaleBasedOnLocation(RegionPointMatch* point, float range)
 {
     float j;             // squared distance to the current endpoint
     float a;             // squared distance to the following endpoint
@@ -29918,7 +29954,7 @@ float RegionMatch::FUN_004a2c20(RegionPointMatch* point, float range)
     d = false;
     if (cache && cache->FUN_004a26c0(point, range))
         return cache->value;
-    h = FUN_004a2a70(point);
+    h = TESRegionPointList_IsInsideRegion(point);
     if (!point || !h)
         return 0.0f;
     if (range < 1.0 && h)
@@ -29933,10 +29969,10 @@ float RegionMatch::FUN_004a2c20(RegionPointMatch* point, float range)
             l = this;
             d = true;
         }
-        j = point->FUN_004a23b0(*g->GetItem());
-        a = point->FUN_004a23b0(*l->GetItem());
-        c = (*g->GetItem())->FUN_004a2670(*l->GetItem());
-        b = (*g->GetItem())->FUN_004a23b0(*l->GetItem());
+        j = point->TESRegionPoint_GetDistanceSquared(*g->GetItem());
+        a = point->TESRegionPoint_GetDistanceSquared(*l->GetItem());
+        c = (*g->GetItem())->TESRegionPoint_GetDistance(*l->GetItem());
+        b = (*g->GetItem())->TESRegionPoint_GetDistanceSquared(*l->GetItem());
         e = b - a + j;
         e /= (2.0 * c);
         if (e >= c)
@@ -30482,16 +30518,16 @@ FUN_004a1230::FUN_004a1230(GrassIds* apGrassIds)
 namespace T2101 {
 struct Form {int vptr;unsigned char type;};
 struct Ref {Form* TESObjectREFR_GetOwner();bool TESObjectREFR_IsAnOwner(Ref*,bool);};
-struct Player {int PlayerCharacter_GetTerminalAccess(Ref*);void FUN_0076ca80(int);};
+struct Player {int PlayerCharacter_GetTerminalAccess(Ref*);void PlayerCharacter_RewardKarma(int);};
 extern Player* DAT_0107a104;
-bool __cdecl FUN_0061aab0();int __cdecl BGSOpenCloseForm_GetOpenState(Ref*);bool __cdecl FUN_004a8380(Ref*);
+bool __cdecl Interface_IsPipboyOpening();int __cdecl BGSOpenCloseForm_GetOpenState(Ref*);bool __cdecl BGSTerminal_IsTerminalRefInUse(Ref*);
 struct FUN_00401b10 {char* data;unsigned short length,capacity;FUN_00401b10():data(0),length(0),capacity(0){}~FUN_00401b10();operator const char*()const{return data;}};
-struct Sound {int id,state,flags;bool FUN_00bd00c0(bool);};
-struct Audio {Sound FUN_00bcfcd0(const char*,unsigned int);};extern Audio* DAT_011790c8;
+struct Sound {int id,state,flags;bool BSSoundHandle_Play(bool);};
+struct Audio {Sound BSAudio_GetSoundHandleByName(const char*,unsigned int);};extern Audio* DAT_011790c8;
 extern const char* DAT_00f4d9a0;extern const char* DAT_00f62e74;
-struct Setting {float* FUN_00401eb0();};extern Setting DAT_00f5eeb0;
-const char* __cdecl FUN_005a2840(int);int __cdecl FUN_00403a00(FUN_00401b10*,const char*,...);float __cdecl FUN_0047ca30(float,float);
-bool __cdecl FUN_0061b850(const char*,int,const char*,const char*,float);
+struct Setting {float* Setting_GetFloat();};extern Setting DAT_00f5eeb0;
+const char* __cdecl ActorValue_GetActorValueName(int);int __cdecl FUN_00403a00(FUN_00401b10*,const char*,...);float __cdecl BSRoundToNearest(float,float);
+bool __cdecl Interface_ShowMessage(const char*,int,const char*,const char*,float);
 struct Activate {virtual void Run(Ref*,Ref*);};
 struct Values {virtual void v0();virtual void v4();virtual void v8();virtual float Get(int);};
 struct OwnerActor {
@@ -30575,7 +30611,7 @@ int unknown028;
 int unknown02c;
 int unknown030;
 unsigned int flags;bool Test(){return (flags>>1)&1;}};
-unsigned int __cdecl FUN_0044f380(float);void __cdecl FUN_0044e120(Ref*,Ref*);
+unsigned int __cdecl TESActorBaseData_GetAlignmentForKarma(float);void __cdecl BGSOpenCloseForm_HandleActivate(Ref*,Ref*);
 struct Terminal {
 int unknown000;
 int unknown004;
@@ -30616,30 +30652,30 @@ int unknown08c;
 int unknown090;
 int unknown094;
 unsigned char unknown98,flags99;
-float BGSTerminal_GetMinSkillRequiredToHack(Ref*);bool FUN_004a95e0(Ref*,Ref*,int,int,int);
+float BGSTerminal_GetMinSkillRequiredToHack(Ref*);bool BGSTerminal_Activate(Ref*,Ref*,int,int,int);
 };
 // pdb: BGSTerminal::Activate | BGSTerminal.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIDFlag, apObjectToGet, aiCount
-bool Terminal::FUN_004a95e0(Ref* target,Ref* user,int arg3,int arg4,int arg5){
- if(FUN_0061aab0())return false;
+bool Terminal::BGSTerminal_Activate(Ref* target,Ref* user,int arg3,int arg4,int arg5){
+ if(Interface_IsPipboyOpening())return false;
  else if(BGSOpenCloseForm_GetOpenState(target)==1)activation.Run(target,user);
  else if(user==(Ref*)DAT_0107a104&&DAT_0107a104->PlayerCharacter_GetTerminalAccess(target)==4){
   FUN_00401b10 message;
   const char* format=DAT_00f4d9a0;
-  FUN_00403a00(&message,format,FUN_005a2840(40),(int)FUN_0047ca30(BGSTerminal_GetMinSkillRequiredToHack(target),1.0f));
-  FUN_0061b850(message,0,"Interface\\Icons\\Message Icons\\glow_message_vaultboy_angry.dds",0,2.0f);
-  DAT_011790c8->FUN_00bcfcd0("UIPopUpMessageGeneral",0x121).FUN_00bd00c0(false);
- }else if(user==(Ref*)DAT_0107a104&&FUN_004a8380(target)){
-  FUN_0061b850(DAT_00f62e74,0,0,0,2.0f);return false;
+  FUN_00403a00(&message,format,ActorValue_GetActorValueName(40),(int)BSRoundToNearest(BGSTerminal_GetMinSkillRequiredToHack(target),1.0f));
+  Interface_ShowMessage(message,0,"Interface\\Icons\\Message Icons\\glow_message_vaultboy_angry.dds",0,2.0f);
+  DAT_011790c8->BSAudio_GetSoundHandleByName("UIPopUpMessageGeneral",0x121).BSSoundHandle_Play(false);
+ }else if(user==(Ref*)DAT_0107a104&&BGSTerminal_IsTerminalRefInUse(target)){
+  Interface_ShowMessage(DAT_00f62e74,0,0,0,2.0f);return false;
  }else{
   Ref* actor=user;
   if(target->TESObjectREFR_GetOwner()&&!target->TESObjectREFR_IsAnOwner(actor,true)&&!(flags99&2)){
    bool crime=false;Form* owner=target->TESObjectREFR_GetOwner();int unused=0;
    if(owner->type==8){Faction* faction=(Faction*)owner;if(!faction->Test())crime=true;}
-   else{OwnerActor* pOwnerActor=(OwnerActor*)owner;unsigned int rank=FUN_0044f380(pOwnerActor->values.Get(23));if(rank!=2&&rank!=4)crime=true;}
-   if(crime)DAT_0107a104->FUN_0076ca80((int)*DAT_00f5eeb0.FUN_00401eb0());
+   else{OwnerActor* pOwnerActor=(OwnerActor*)owner;unsigned int rank=TESActorBaseData_GetAlignmentForKarma(pOwnerActor->values.Get(23));if(rank!=2&&rank!=4)crime=true;}
+   if(crime)DAT_0107a104->PlayerCharacter_RewardKarma((int)*DAT_00f5eeb0.Setting_GetFloat());
   }
-  FUN_0044e120(target,user);
+  BGSOpenCloseForm_HandleActivate(target,user);
  }
  return true;
 }
@@ -30838,7 +30874,7 @@ unsigned unk258;
 unsigned chunkSize;
 unsigned char TESFile_GetTESForm();
 int TESFile_GetTESChunk();
-bool FUN_00447d60(void*,unsigned);
+bool TESFile_GetChunkData_2(void*,unsigned);
 bool TESFile_NextChunk();
 unsigned GetChunkSize(){return chunkSize;}
 };
@@ -30847,16 +30883,16 @@ struct ModelList {
 unsigned char state;
 void* items;
 ModelList():state(0),items(0){}
-~ModelList(){FUN_00457c90();}
-void FUN_00457c90();
-void FUN_00458000(File*,Owner*,const char*);
+~ModelList(){TESTextureList_ClearData();}
+void TESTextureList_ClearData();
+void TESTextureList_Load(File*,Owner*,const char*);
 };
 struct Entry { unsigned char chance; const char* path; ModelList model; };
-struct Heap {void* FUN_0086b930(unsigned); void FUN_0086ba60(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 }
-inline void* __cdecl operator new[](unsigned n){return Debris2117::DAT_01090a78.FUN_0086b930(n);}
-inline void __cdecl operator delete[](void*p){Debris2117::DAT_01090a78.FUN_0086ba60(p);}
+inline void* __cdecl operator new[](unsigned n){return Debris2117::DAT_01090a78.MemoryManager_Allocate(n);}
+inline void __cdecl operator delete[](void*p){Debris2117::DAT_01090a78.MemoryManager_Deallocate(p);}
 namespace Debris2117 {
 extern const char DAT_00dc42e8[],DAT_00db6d50[];
 int __cdecl FUN_00887da0(const char*,...);
@@ -30942,21 +30978,21 @@ virtual const char* GetName();
 virtual bool SetEditorID(const char*);
 int unk04,unk08; unsigned formID;
 unsigned GetFormID(){return formID;}
-void FUN_00454410(File*);
+void TESForm_LoadForm_2(File*);
 void TESForm_SetInitialized(bool);
-Entry* FUN_004a4830(char,const char*,char);
-bool FUN_004a48e0(File*);
+Entry* BGSDebris_AddDebrisData_2(char,const char*,char);
+bool BGSDebris_Load(File*);
 };
 // pdb: BGSDebris::Load | BGSDebris.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Owner::FUN_004a48e0(File* file)
+bool Owner::BGSDebris_Load(File* file)
 {
     // Local identifiers preserve MSVC9 stack-slot ordering.
     unsigned char v0 = file->TESFile_GetTESForm();
     if (v0 != 0x52)
         return false;
     ClearData();
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     TESForm_SetInitialized(false);
     Entry* v1 = 0;  // most recently loaded debris entry
     while (int v2 = file->TESFile_GetTESChunk())
@@ -30965,7 +31001,7 @@ bool Owner::FUN_004a48e0(File* file)
         {
         case 0x44494445: {
             char* v3 = (char*)_alloca(file->GetChunkSize());
-            file->FUN_00447d60(v3, 512);
+            file->TESFile_GetChunkData_2(v3, 512);
             SetEditorID(v3);
             break;
         }
@@ -30977,7 +31013,7 @@ bool Owner::FUN_004a48e0(File* file)
             unsigned int v5 = file->GetChunkSize();
             unsigned char* v6 = new unsigned char[v5];
             unsigned char* v4 = v6;
-            file->FUN_00447d60(v4, v5);
+            file->TESFile_GetChunkData_2(v4, v5);
             unsigned char* v7 = v4 + v5;
             if (v4 < v7)
             {
@@ -30992,19 +31028,19 @@ bool Owner::FUN_004a48e0(File* file)
                     v8 = *v4;
                     v4++;
                 }
-                v1 = FUN_004a4830(v10, v9, v8);
+                v1 = BGSDebris_AddDebrisData_2(v10, v9, v8);
             }
             delete[] v6;
             break;
         }
         case 0x54444f4d:
             if (v1)
-                v1->model.FUN_00458000(file, this, v1->path);
+                v1->model.TESTextureList_Load(file, this, v1->path);
             else
             {
                 FUN_00887da0(DAT_00dc42e8, GetName(), GetFormID());
                 ModelList v11;
-                v11.FUN_00458000(file, this, DAT_00db6d50);
+                v11.TESTextureList_Load(file, this, DAT_00db6d50);
             }
             break;
         }
@@ -31045,7 +31081,7 @@ struct NiNode : NiAVObject {
 };
 // pdb: FindLight | TESLight.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apNode
-NiAVObject* __cdecl FUN_004b0fe0(NiAVObject* obj)
+NiAVObject* __cdecl FindLight(NiAVObject* obj)
 {
     if (!obj)
         return 0;
@@ -31057,7 +31093,7 @@ NiAVObject* __cdecl FUN_004b0fe0(NiAVObject* obj)
         {
             if (child->IsNode())
             {
-                NiAVObject* r = FUN_004b0fe0(child);
+                NiAVObject* r = FindLight(child);
                 if (r)
                     return r;
             }
@@ -31077,30 +31113,30 @@ NiAVObject* __cdecl FUN_004b0fe0(NiAVObject* obj)
 #include <stdlib.h>
 namespace f3m_004b44d0 {
 union Swap4b44 { unsigned short word; struct { unsigned char lo, hi; }; };
-struct Init4b44 { void FUN_004547d0(); };
+struct Init4b44 { void TESForm_StartForm(); };
 struct FUN_004b44d0_Obj {
-    bool FUN_004b44d0();
+    bool TESObjectARMA_Save();
 };
 struct FUN_004b44d0_Sub70 {
-    void FUN_00451950();
+    void TESBipedModelForm_Save();
 };
 struct FUN_004b44d0_Sub154 {
-    void FUN_0044ced0();
+    void BGSEquipType_Save();
 };
 struct FUN_004b44d0_Self {
-    void FUN_00455860();
-    bool FUN_00454860();
+    void TESForm_SaveData();
+    bool TESForm_CloseForm();
 };
 void __cdecl TESForm___AddChunkData(unsigned int, void*, int);
 
 // pdb: TESObjectARMA::Save | TESObjectARMA.obj | fnv360_0822_retail, vtable, medium
-bool FUN_004b44d0_Obj::FUN_004b44d0() {
+bool FUN_004b44d0_Obj::TESObjectARMA_Save() {
     char* base = reinterpret_cast<char*>(this);
-    reinterpret_cast<Init4b44*>(this)->FUN_004547d0();
-    reinterpret_cast<FUN_004adc60_Sub30*>(base + 0x30)->FUN_00456390();
-    reinterpret_cast<FUN_004b44d0_Sub70*>(base + 0x70)->FUN_00451950();
-    reinterpret_cast<FUN_004b44d0_Sub154*>(base + 0x154)->FUN_0044ced0();
-    reinterpret_cast<FUN_004b44d0_Self*>(this)->FUN_00455860();
+    reinterpret_cast<Init4b44*>(this)->TESForm_StartForm();
+    reinterpret_cast<FUN_004adc60_Sub30*>(base + 0x30)->TESFullName_Save();
+    reinterpret_cast<FUN_004b44d0_Sub70*>(base + 0x70)->TESBipedModelForm_Save();
+    reinterpret_cast<FUN_004b44d0_Sub154*>(base + 0x154)->BGSEquipType_Save();
+    reinterpret_cast<FUN_004b44d0_Self*>(this)->TESForm_SaveData();
     if (DAT_0106dd0e != 0) {
         *reinterpret_cast<unsigned short*>(base + 0x178) = _byteswap_ushort(*reinterpret_cast<unsigned short*>(base + 0x178));
     }
@@ -31109,12 +31145,13 @@ bool FUN_004b44d0_Obj::FUN_004b44d0() {
     if (DAT_0106dd0e != 0) {
         *reinterpret_cast<unsigned short*>(dst) = _byteswap_ushort(*reinterpret_cast<unsigned short*>(dst));
     }
-    return reinterpret_cast<FUN_004b44d0_Self*>(this)->FUN_00454860();
+    return reinterpret_cast<FUN_004b44d0_Self*>(this)->TESForm_CloseForm();
 }
 
 }   // namespace f3m_004b44d0
 
 // @f3 0x004b6290
+// name: medium confidence, the symbol link and a separate reading agree
 struct W06AV {virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual void v18();virtual int Base(int);};
 struct W06Actor {virtual ~W06Actor();
 virtual void v004();
@@ -31414,8 +31451,8 @@ bool inCombat;
 namespace W06_2152 {
 extern W06Actor* DAT_0107a104;
 extern const char* DAT_00f6528c;extern const char* DAT_00f6372c;
-bool FUN_00619160();void FUN_0061b850(const char*,int,const char*,const char*,float);
-int ActorValue_ToActorValue(int,unsigned);void FUN_00543420(int,W06Actor*,...);void FUN_0048c3a0(int,int);const char* FUN_005a2840(int);
+bool Interface_IsInMenuMode();void Interface_ShowMessage(const char*,int,const char*,const char*,float);
+int ActorValue_ToActorValue(int,unsigned);void BGSEntryPoint_HandleEntryPoint(int,W06Actor*,...);void FUN_0048c3a0(int,int);const char* ActorValue_GetActorValueName(int);
 struct String {char* data;unsigned short length,capacity;String():data(0),length(0),capacity(0){} void FUN_00401b10();~String(){FUN_00401b10();}};
 void FUN_00403a00(String*,const char*,...);
 struct Book {
@@ -31468,16 +31505,16 @@ unsigned unk0b4;
 unsigned unk0b8;
 unsigned unk0bc;unsigned char unk0c0,skill;
 int Skill(){unsigned raw=skill;if(raw==255) return -1;return ActorValue_ToActorValue(2,raw);}
-bool FUN_004b6290(TESObjectREFR*);
+bool TESObjectBOOK_Read(TESObjectREFR*);
 };
 // pdb: TESObjectBOOK::Read | TESObjectBOOK.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apActionRef
-bool Book::FUN_004b6290(TESObjectREFR* reference){
+bool Book::TESObjectBOOK_Read(TESObjectREFR* reference){
  bool applied=false;
  W06Actor* actor=(W06Actor*)dynamic_cast<Actor*>(reference);
  if(!actor->CanUseSkillBook()) return applied;
- if(actor->inCombat && !FUN_00619160()){
-  FUN_0061b850(DAT_00f6528c,0,0,0,2.0f);return applied;
+ if(actor->inCombat && !Interface_IsInMenuMode()){
+  Interface_ShowMessage(DAT_00f6528c,0,0,0,2.0f);return applied;
  }
  unsigned raw=skill;
  if((unsigned char)raw!=255){
@@ -31485,12 +31522,12 @@ bool Book::FUN_004b6290(TESObjectREFR* reference){
  if((unsigned)(index-32)<=13){
   if(DAT_0107a104->av.Base(index)<200){
    float amount=1.0f;String message;
-   W06_2152::FUN_00543420(11,DAT_0107a104,&amount);
+   W06_2152::BGSEntryPoint_HandleEntryPoint(11,DAT_0107a104,&amount);
    DAT_0107a104->ModActorValue(index,amount,0);
    FUN_0048c3a0(15,1);
    const char* format=DAT_00f6372c;
-   FUN_00403a00(&message,format,FUN_005a2840(index),(int)amount);
-   FUN_0061b850(message.data,1,0,0,2.0f);
+   FUN_00403a00(&message,format,ActorValue_GetActorValueName(index),(int)amount);
+   Interface_ShowMessage(message.data,1,0,0,2.0f);
    applied=true;
   }
  }
@@ -31504,33 +31541,33 @@ namespace f3m_004aaba0 {
 
 struct Heap
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 
 extern char* DAT_00e207a8;
-extern "C++" char* __cdecl FUN_008242a0(const char* text);
+extern "C++" char* __cdecl NiGlobalStringTable_AddString(const char* text);
 
 struct String
 {
     char* data;
     unsigned short length;
     unsigned short capacity;
-    int FUN_00403870(const char* format, char* args);
-    bool FUN_004019c0(const char* text, unsigned int capacity);
+    int BSStringT_VSPrintF(const char* format, char* args);
+    bool BSStringT_Set(const char* text, unsigned int capacity);
     String() : data(0), length(0), capacity(0) {}
     ~String()
     {
         if (data)
-            DAT_01090a78.FUN_0086ba60(data);
+            DAT_01090a78.MemoryManager_Deallocate(data);
         data = 0;
         capacity = 0;
         length = 0;
     }
 };
 
-bool String::FUN_004019c0(const char* text, unsigned int minimum)
+bool String::BSStringT_Set(const char* text, unsigned int minimum)
 {
     unsigned int len = text ? strlen(text) : 0;
     unsigned int cap = len > minimum ? len : minimum;
@@ -31546,7 +31583,7 @@ bool String::FUN_004019c0(const char* text, unsigned int minimum)
         else
         {
             if (data)
-                DAT_01090a78.FUN_0086ba60(data);
+                DAT_01090a78.MemoryManager_Deallocate(data);
             data = 0;
             capacity = 0;
         }
@@ -31554,30 +31591,30 @@ bool String::FUN_004019c0(const char* text, unsigned int minimum)
     else
     {
         char* previous = data;
-        data = (char*)DAT_01090a78.FUN_0086b930(cap + 1);
+        data = (char*)DAT_01090a78.MemoryManager_Allocate(cap + 1);
         if (text)
             memcpy(data, text, len + 1);
         else
             data[0] = 0;
         if (previous)
-            DAT_01090a78.FUN_0086ba60(previous);
+            DAT_01090a78.MemoryManager_Deallocate(previous);
         capacity = (unsigned short)cap;
     }
     length = (unsigned short)len;
     return len != 0;
 }
 int __cdecl FUN_00c010b9(char* buffer, const char* format, char* args);
-int String::FUN_00403870(const char* format, char* args)
+int String::BSStringT_VSPrintF(const char* format, char* args)
 {
     char buffer[1024];
     int result = FUN_00c010b9(buffer, format, args);
-    FUN_004019c0(buffer, 0);
+    BSStringT_Set(buffer, 0);
     return result;
 }
 int __cdecl FUN_00403a00(String* str, const char* format, ...)
 {
     char* args = (char*)(&format + 1);
-    int result = str->FUN_00403870(format, args);
+    int result = str->BSStringT_VSPrintF(format, args);
     args = 0;
     return result;
 }
@@ -31590,7 +31627,7 @@ struct FixedString
         if (text == 0)
             handle = DAT_00e207a8;
         else
-            handle = FUN_008242a0(text);
+            handle = NiGlobalStringTable_AddString(text);
     }
     ~FixedString()
     {
@@ -31653,7 +31690,7 @@ struct Root
     virtual Child* GetObjectByName(const FixedString& name);
 };
 
-void __cdecl FUN_00900500(Root* root);
+void __cdecl bhkRigidBody_RemoveAllActionConstraints(Root* root);
 
 struct Extra40
 {
@@ -31684,15 +31721,15 @@ struct Ref
 
 struct Shell
 {
-    Root* FUN_004b2df0(Ref* ref, bool flag);
-    Root* FUN_004aaba0(Ref* ref, bool flag);
+    Root* TESBoundObject_Clone3D_2(Ref* ref, bool flag);
+    Root* TESAmmo_Clone3D(Ref* ref, bool flag);
 };
 
 // pdb: TESAmmo::Clone3D | TESAmmo.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pRequester, deepCopy
-Root* Shell::FUN_004aaba0(Ref* ref, bool flag)
+Root* Shell::TESAmmo_Clone3D(Ref* ref, bool flag)
 {
-    Root* root = FUN_004b2df0(ref, flag);
+    Root* root = TESBoundObject_Clone3D_2(ref, flag);
     int start = ref ? ref->GetExtra()->FUN_0040ac80() : 1;
     if (root && start < DAT_00f4d9e0)
     {
@@ -31702,7 +31739,7 @@ Root* Shell::FUN_004aaba0(Ref* ref, bool flag)
             child = root->GetObjectByName(ArrowNodeName());
             if (child)
                 child->GetParent()->RemoveChild(child);
-            FUN_00900500(root);
+            bhkRigidBody_RemoveAllActionConstraints(root);
         }
         else
         {
@@ -31894,9 +31931,9 @@ class TESObjectREFR_4a
     TESObjectCELL_4a* GetParentCell() { return parentCell; }
     TESWorldSpace_4a* FUN_004e8880();
     TESObjectREFR_4a* FUN_004e7ae0();
-    float FUN_004e7b00();
+    float TESObjectREFR_GetRadioStationRadius();
     RADIO_RANGE_TYPE FUN_004e7b60();
-    float FUN_004e7e00(const NiPoint3_4a& pos);
+    float TESObjectREFR_GetDistanceFromPoint(const NiPoint3_4a& pos);
 };
 
 template <class T> class BSSimpleArray_4a
@@ -31966,9 +32003,9 @@ enum DOOR_LOCK_DISPOSITION
     R4A_LOCKS
 };
 
-bool __cdecl FUN_005f3f90(const PathingLocation_4a&, const PathingLocation_4a&, PathingPath_4a*,
+bool __cdecl Pathing_BuildTeleportDoorPath(const PathingLocation_4a&, const PathingLocation_4a&, PathingPath_4a*,
                           TELEPORT_DOOR_PATH_RESTRICTION, float, void*, DOOR_LOCK_DISPOSITION);
-float __cdecl FUN_005f4110(const PathingLocation_4a&, const PathingLocation_4a&, float, void*, DOOR_LOCK_DISPOSITION);
+float __cdecl Pathing_ComputeTeleportDoorPathLength(const PathingLocation_4a&, const PathingLocation_4a&, float, void*, DOOR_LOCK_DISPOSITION);
 
 class RefList_4a
 {
@@ -32025,7 +32062,7 @@ extern RefList_4a DAT_01070338;
 
 // pdb: BGSTalkingActivator::GetRadioStationsInRangeOfRef | BGSTalkingActivator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apListenRef, apOutList, apDistancesList
-void __cdecl FUN_004a7ec0(N4a7ec0::TESObjectREFR_4a* ref, N4a7ec0::RefList_4a* stations, N4a7ec0::FloatList_4a* distances)
+void __cdecl BGSTalkingActivator_GetRadioStationsInRangeOfRef(N4a7ec0::TESObjectREFR_4a* ref, N4a7ec0::RefList_4a* stations, N4a7ec0::FloatList_4a* distances)
 {
     using namespace N4a7ec0;
     if (!stations || !ref || !ref->GetParentCell())
@@ -32055,11 +32092,11 @@ void __cdecl FUN_004a7ec0(N4a7ec0::TESObjectREFR_4a* ref, N4a7ec0::RefList_4a* s
                 else
                 {
                     if (m_pContainingWorldspace)
-                        fDistance = ref->FUN_004e7e00(*pExteriorRef->GetPos());
+                        fDistance = ref->TESObjectREFR_GetDistanceFromPoint(*pExteriorRef->GetPos());
                     else
-                        fDistance = FUN_005f4110(PathingLocation_4a(pCurrentRadioStation), PathingLocation_4a(ref),
-                                                 pCurrentRadioStation->FUN_004e7b00(), 0, R4A_LOCKS);
-                    if (fDistance < pCurrentRadioStation->FUN_004e7b00())
+                        fDistance = Pathing_ComputeTeleportDoorPathLength(PathingLocation_4a(pCurrentRadioStation), PathingLocation_4a(ref),
+                                                 pCurrentRadioStation->TESObjectREFR_GetRadioStationRadius(), 0, R4A_LOCKS);
+                    if (fDistance < pCurrentRadioStation->TESObjectREFR_GetRadioStationRadius())
                         bReferencePresent = true;
                 }
             }
@@ -32085,7 +32122,7 @@ void __cdecl FUN_004a7ec0(N4a7ec0::TESObjectREFR_4a* ref, N4a7ec0::RefList_4a* s
                 else
                 {
                     PathingPath_4a path;
-                    if (FUN_005f3f90(PathingLocation_4a(pCurrentRadioStation), PathingLocation_4a(ref), &path,
+                    if (Pathing_BuildTeleportDoorPath(PathingLocation_4a(pCurrentRadioStation), PathingLocation_4a(ref), &path,
                                      R4A_ONE_WORLDSPACE, 0.0f, 0, R4A_IGNORE_LOCKS))
                     {
                         bReferencePresent = true;
@@ -32110,7 +32147,7 @@ void __cdecl FUN_004a7ec0(N4a7ec0::TESObjectREFR_4a* ref, N4a7ec0::RefList_4a* s
                     PathingPath_4a path;
                     if ((ref->GetParentCell() && pCurrentRadioStation->GetParentCell() &&
                          ref->GetParentCell() == pCurrentRadioStation->GetParentCell()) ||
-                        FUN_005f3f90(PathingLocation_4a(pCurrentRadioStation), PathingLocation_4a(ref), &path,
+                        Pathing_BuildTeleportDoorPath(PathingLocation_4a(pCurrentRadioStation), PathingLocation_4a(ref), &path,
                                      R4A_INTERIOR_ONLY, 0.0f, 0, R4A_IGNORE_LOCKS))
                     {
                         bReferencePresent = true;
@@ -32150,20 +32187,20 @@ void __cdecl FUN_004a7ec0(N4a7ec0::TESObjectREFR_4a* ref, N4a7ec0::RefList_4a* s
 // @f3 0x004a2e30
 #include <stdlib.h>
 namespace f3m_004a2e30 {
-struct Heap4a2e30 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* memory); };
+struct Heap4a2e30 { void* MemoryManager_Allocate(unsigned int bytes); void MemoryManager_Deallocate(void* memory); };
 extern Heap4a2e30 DAT_01090a78;
 extern const char DAT_00dc3b3c[];  // "Invalid Region Point List data in file \"%s\"."
 void __cdecl FUN_00887da0(const char* apFormat, ...);  // Warning
 struct NiPoint2 {
     float x, y;
-    static void* operator new[](size_t n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete[](void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new[](size_t n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete[](void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 struct RegionPoint {
     float x, y;
     RegionPoint(NiPoint2* apPoint);
-    static void* operator new(size_t n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(size_t n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 class TESFile4a2e30 {
 public:
@@ -32178,7 +32215,7 @@ public:
     unsigned char unk298;
     bool m_bBigEndian;  // +0x299
     unsigned int TESFile_GetTESChunk();                                  // GetChunkID
-    void FUN_00447d60(void* apBuffer, unsigned int auSize);      // GetChunkData
+    void TESFile_GetChunkData_2(void* apBuffer, unsigned int auSize);      // GetChunkData
     unsigned int GetChunkSize() { return m_uiChunkSize; }
     bool IsEndianConversionRequired() { return m_bBigEndian; }
     const char* GetFilename() { return m_Filename; }
@@ -32209,7 +32246,7 @@ bool RegionPointList4a2e30::TESRegionPointList_LoadPoints(TESFile4a2e30* apFile)
         }
         if (size && n) {
             NiPoint2* pElementBuffer = new NiPoint2[n];
-            apFile->FUN_00447d60(pElementBuffer, size);
+            apFile->TESFile_GetChunkData_2(pElementBuffer, size);
             iCount = 0;
             for (unsigned int i = 0; i < n; ++i) {
                 NiPoint2* s = &pElementBuffer[i];
@@ -32240,7 +32277,7 @@ bool RegionPointList4a2e30::TESRegionPointList_LoadPoints(TESFile4a2e30* apFile)
 
 // @f3 0x004a9ea0
 namespace f3m_004a9ea0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Rec {
     unsigned char b0;
@@ -32249,10 +32286,10 @@ struct Rec {
     int ic;
     int i10;
     Rec() { b0 = 0; i4 = 0; b8 = 0; i10 = 0; ic = 0; }
-    static void* operator new(unsigned int size) throw() { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
-struct Sub { int FUN_00423840(); };
+struct Sub { int DoorTeleportData_GetTeleportCell(); };
 struct Src {
     int unk00;
     int unk04;
@@ -32288,7 +32325,7 @@ struct Dst {
 void Dst::FUN_004a9ea0(Src* src) {
     unk00 = src->unk3c;
     Sub* s = src->TESObjectREFR_GetTeleport();
-    if (s) unk04 = s->FUN_00423840();
+    if (s) unk04 = s->DoorTeleportData_GetTeleportCell();
     else unk04 = 0;
     Rec* r = src->TESObjectREFR_GetLock();
     if (r) {
@@ -32316,7 +32353,7 @@ struct Point2 {
 }
 // pdb: TESRegionPoint::LineSegmentsIntersect | TESRegionPoint.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apP1, apP2, apR1, apR2
-bool FUN_004a2440(const f3m_004a2440::Point2* a, const f3m_004a2440::Point2* b,
+bool TESRegionPoint_LineSegmentsIntersect(const f3m_004a2440::Point2* a, const f3m_004a2440::Point2* b,
                   const f3m_004a2440::Point2* c, const f3m_004a2440::Point2* d)
 {
     if (!a || !b || !c || !d)
@@ -32385,7 +32422,7 @@ extern Form* DAT_01071678;
 extern Form* DAT_0107167c;
 extern Form* DAT_01071680;
 extern Form* DAT_01071688;
-const char* __cdecl FUN_00457c30(Form* form);
+const char* __cdecl TESModel_GetModel(Form* form);
 int __cdecl TESModel_GetModelLength(Form* form);
 int __cdecl FUN_00c009eb(const char* a, const char* b);
 inline bool IsReservedID(unsigned int id) { if (id >= 100 && id <= 119) return true; return false; }
@@ -32411,7 +32448,7 @@ bool __fastcall TESObject_IsMarker(Form* form)
             return true;
         break;
     case 0x15: {
-        const char* model = FUN_00457c30(form);
+        const char* model = TESModel_GetModel(form);
         if (!FUN_00c009eb(model, "EditorMarker.NIF"))
             return true;
         break;
@@ -32429,7 +32466,7 @@ extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 namespace f3m_004ba8a0 {
 extern char DAT_00f46078;
 extern char DAT_00f493dc;
-void* __cdecl FUN_00c0050a(void* object, int zero, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int zero, char* from, char* to, int isReference);
 struct Block20 {
     unsigned int unk00;
     unsigned int unk04;
@@ -32572,14 +32609,14 @@ public:
     Block20 block6C;
     float unk8C;
     float unk90;
-    bool FUN_00454550(Obj* other);
-    bool FUN_004ba8a0(void* object);
+    bool TESForm_CompareAllComponents(Obj* other);
+    bool TESObjectTREE_Compare(void* object);
 };
 // pdb: TESObjectTREE::Compare | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Obj::FUN_004ba8a0(void* object)
+bool Obj::TESObjectTREE_Compare(void* object)
 {
-    Obj* other = (Obj*)FUN_00c0050a(object, 0, &DAT_00f46078, &DAT_00f493dc, 0);
+    Obj* other = (Obj*)__RTDynamicCast_2(object, 0, &DAT_00f46078, &DAT_00f493dc, 0);
     if (!other)
         return true;
     if (memcmp(&block6C, other->GetBlock(), sizeof(Block20)))
@@ -32595,7 +32632,7 @@ bool Obj::FUN_004ba8a0(void* object)
         if (list60[i] != other->list60[i])
             return true;
     }
-    return FUN_00454550(other) ? true : false;
+    return TESForm_CompareAllComponents(other) ? true : false;
 }
 }
 
@@ -32603,8 +32640,8 @@ bool Obj::FUN_004ba8a0(void* object)
 namespace f3m_004b8970 {
 class Heap {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 class Item;
@@ -32615,8 +32652,8 @@ struct Node {
     Node(Item* item) : data(item), next(0) {}
     ~Node() { FUN_006c8220(); }
     void FUN_006c8220();
-    static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
     __forceinline void Append(Item* const& item) {
         Node* last = this;
         while (last->next)
@@ -32636,7 +32673,7 @@ struct Node {
     }
 };
 struct Timer {
-    float FUN_006e2a90();
+    float Calendar_GetHour();
 };
 extern Timer DAT_01079f68;
 struct Data60 {
@@ -32678,7 +32715,7 @@ public:
     unsigned int unk58;
     unsigned int unk5C;
     Data60* data60;
-    bool FUN_006f9b70(Manager* manager);
+    bool Actor_CouldBeFollowing(Manager* manager);
     void FUN_006f8cf0();
 };
 struct Group {
@@ -32690,7 +32727,7 @@ struct Group {
 struct Registry {
     Group* FUN_0040dd80();
     void FUN_0040dd90();
-    void FUN_004175f0(Item* item);
+    void ExtraDataList_RemoveFollower(Item* item);
 };
 class Manager {
 public:
@@ -32714,7 +32751,7 @@ public:
 };
 extern Manager* DAT_0107a104;
 // pdb: TESObjectDOOR::PlayerPullFollower | TESObjectDOOR.obj | fnv360_0822_retail, call_seq, medium
-void FUN_004b8970()
+void TESObjectDOOR_PlayerPullFollower()
 {
     Group* group = DAT_0107a104->registry40.FUN_0040dd80();
     if (!group)
@@ -32726,16 +32763,16 @@ void FUN_004b8970()
         copy->Append(node->data);
     for (; iter && iter->data; iter = iter->next) {
         Item* item = iter->data;
-        if (!item->FUN_006f9b70(DAT_0107a104)) {
+        if (!item->Actor_CouldBeFollowing(DAT_0107a104)) {
             removed->AddHead(item);
         } else {
             item->FUN_006f8cf0();
             Data60* data = item->data60;
-            data->time20 = DAT_01079f68.FUN_006e2a90() - 1.0;
+            data->time20 = DAT_01079f68.Calendar_GetHour() - 1.0;
         }
     }
     for (Node* node = removed; node && node->data; node = node->next)
-        DAT_0107a104->registry40.FUN_004175f0(node->data);
+        DAT_0107a104->registry40.ExtraDataList_RemoveFollower(node->data);
     removed->FUN_006c8220();
     delete removed;
     if (!group->list0C->next && !group->list0C->data)
@@ -32744,12 +32781,13 @@ void FUN_004b8970()
 }
 
 // @f3 0x004b3430
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004b3430 {
 class TESFile;
 class TESForm;
 class Station {
 public:
-    bool FUN_00401800();
+    bool TESObjectCELL_GetOffLimits();
 };
 void __cdecl TESForm_AddCompileIndex(unsigned int* formID, TESFile* file);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
@@ -32758,11 +32796,11 @@ extern char DAT_00f46078;
 extern char DAT_00f46060;
 extern char DAT_00f47b2c;
 extern char DAT_00f4d84c;
-void* __cdecl FUN_00c0050a(TESForm* object, int zero, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(TESForm* object, int zero, char* from, char* to, int isReference);
 class Activator;
-struct Part3C { void FUN_00458ea0(Activator* owner); };
-struct Part5C { void FUN_0045a740(Activator* owner); };
-struct Part68 { void FUN_0044ab80(Activator* owner); };
+struct Part3C { void TESModelTextureSwap_InitItem(Activator* owner); };
+struct Part5C { void TESScriptableForm_InitItem(Activator* owner); };
+struct Part68 { void BGSDestructibleObjectForm_InitItem(Activator* owner); };
 class Activator {
 public:
     virtual void Slot000();
@@ -32887,43 +32925,43 @@ public:
     bool IsDeleted() const { return (flags08 >> 3) & 1; }
     TESFile* TESForm_GetFile(int index);
     void TESForm_SetInitialized(bool value);
-    void FUN_004b3430();
+    void TESObjectACTI_InitItem();
 };
 // pdb: TESObjectACTI::InitItem | TESObjectACTI.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: TESObjectACTI::InitActivatorData)
-void Activator::FUN_004b3430()
+void Activator::TESObjectACTI_InitItem()
 {
     if (IsDeleted())
         return;
-    part5C.FUN_0045a740(this);
-    part68.FUN_0044ab80(this);
-    part3C.FUN_00458ea0(this);
+    part5C.TESScriptableForm_InitItem(this);
+    part68.BGSDestructibleObjectForm_InitItem(this);
+    part3C.TESModelTextureSwap_InitItem(this);
     unsigned int id;
     id = (unsigned int)loopSound74;
     if (id) {
         TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        loopSound74 = FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f46060, 0);
+        loopSound74 = __RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f46060, 0);
         if (!loopSound74)
             FUN_00887da0("MASTERFILE: Could not find looping sound (%08X) for activator '%s' (%08X).", id, GetEditorName(), GetFormID());
     }
     id = (unsigned int)activateSound78;
     if (id) {
         TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        activateSound78 = FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f46060, 0);
+        activateSound78 = __RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f46060, 0);
         if (!activateSound78)
             FUN_00887da0("MASTERFILE: Could not find activate sound (%08X) for activator '%s' (%08X).", id, GetEditorName(), GetFormID());
     }
     id = (unsigned int)water7C;
     if (id) {
         TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        water7C = FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f47b2c, 0);
+        water7C = __RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f47b2c, 0);
         if (!water7C)
             FUN_00887da0("MASTERFILE: Could not find water form (%08X) for activator '%s' (%08X).", id, GetEditorName(), GetFormID());
     }
     id = (unsigned int)radio80;
     if (id) {
         TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-        radio80 = (Station*)FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f4d84c, 0);
-        if (!radio80 || !radio80->FUN_00401800()) {
+        radio80 = (Station*)__RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f4d84c, 0);
+        if (!radio80 || !radio80->TESObjectCELL_GetOffLimits()) {
             FUN_00887da0("MASTERFILE: Could not find radio station (%08X) for activator '%s' (%08X).", id, GetEditorName(), GetFormID());
             radio80 = 0;
         }
@@ -32934,7 +32972,7 @@ void Activator::FUN_004b3430()
 
 // @f3 0x004b1140
 namespace Task2201 {
-extern char* __cdecl FUN_008242a0(const char*);
+extern char* __cdecl NiGlobalStringTable_AddString(const char*);
 extern const char* DAT_00e207a8;
 extern long (__stdcall* DAT_00d9b064)(volatile long*);
 extern void __cdecl FUN_0089ec10(void*,unsigned);
@@ -32948,7 +32986,7 @@ struct Color
 struct FixedString
 {
     const char* text;
-    FixedString(const char* t) : text(t ? FUN_008242a0(t) : DAT_00e207a8) {}
+    FixedString(const char* t) : text(t ? NiGlobalStringTable_AddString(t) : DAT_00e207a8) {}
     ~FixedString() { if(text!=DAT_00e207a8) DAT_00d9b064((volatile long*)(text-8)); }
 };
 struct FUN_00847f00
@@ -33014,7 +33052,7 @@ struct FUN_00847f00
     FUN_00847f00();
     static __forceinline void* operator new(unsigned int size);
     static __forceinline void operator delete(void* p, unsigned int size) { FUN_0089ec10(p,size); }
-    void FUN_008245d0(const FixedString&);
+    void NiObjectNET_SetName(const FixedString&);
     void FUN_004bc280(const Color& c) { ambient=c; ++revision; }
     void FUN_0050dd50(const Color& c) { diffuse=c; ++revision; }
     void SetEffectColor(const Color& c) { effect=c; ++revision; }
@@ -33320,22 +33358,22 @@ struct Reference
     float TESObjectREFR_GetRelevantWaterHeight();
     void FUN_00454220(bool);
     void FUN_004f2e80(Light*);
-    float FUN_004e73d0();
+    float TESObjectREFR_GetRadius();
     ObjectPointerProvider* FUN_005d43c0() { return &list; }
 };
 struct Manager
 {
-    void FUN_00ae3160(Light*, bool);
+    void ShadowSceneNode_AddLight(Light*, bool);
 };
 extern Manager* DAT_0116efb8;
 inline Manager* FUN_00450b80(int) {return DAT_0116efb8;}
 bool __cdecl TESObjectREFR_HasAddonNodes(Scene*);
-void __cdecl FUN_004b0f60(Scene*);
+void __cdecl TESObjectLIGH_StopParticlesRecursive(Scene*);
 extern const char* DAT_0106e82c;
 inline const char* FUN_0050de10() {return DAT_0106e82c;}
-Light* __cdecl FUN_004b0fe0(Scene*);
+Light* __cdecl FindLight(Scene*);
 void __cdecl FUN_00403230(char*, unsigned int, const char*, ...);
-void __cdecl FUN_004b0ce0(Light*, unsigned int);
+void __cdecl SetLightAttenuation(Light*, unsigned int);
 extern const char DAT_00dc8030[];
 extern const Color DAT_0108f450;
 extern const double DAT_00dbeb78;
@@ -33481,7 +33519,7 @@ Light* LightForm::TESObjectLIGH_GenDynamic(Reference* reference, Scene* pScene, 
             if (base->FUN_00401170() == 30 && TESObjectREFR_HasAddonNodes(pScene))
             {
                 reference->FUN_00454220(true);
-                FUN_004b0f60(pScene);
+                TESObjectLIGH_StopParticlesRecursive(pScene);
             }
             if (!reference->IsPersistent() && (flags & 0x20))
                 return 0;
@@ -33500,13 +33538,13 @@ Light* LightForm::TESObjectLIGH_GenDynamic(Reference* reference, Scene* pScene, 
         rootSlot19 = extra->GetScene();
     if (!rootSlot19)
         rootSlot19 = pScene;
-    lightSlot12 = FUN_004b0fe0(rootSlot19);
+    lightSlot12 = FindLight(rootSlot19);
     if (!lightSlot12)
     {
         char name[260];
         FUN_00403230(name, 260, DAT_00dc8030, Name());
         lightSlot12 = new Light;
-        lightSlot12->FUN_008245d0(FixedString(name));
+        lightSlot12->NiObjectNET_SetName(FixedString(name));
         rootSlot19->Attach(lightSlot12, true);
     }
     if (reference)
@@ -33515,7 +33553,7 @@ Light* LightForm::TESObjectLIGH_GenDynamic(Reference* reference, Scene* pScene, 
     lightSlot12->FUN_0050dd50(DAT_0108f450);
     float radiusValueSlot21 = (float)radius;
     if (reference)
-        radiusValueSlot21 = reference->FUN_004e73d0();
+        radiusValueSlot21 = reference->TESObjectREFR_GetRadius();
     lightSlot12->FUN_0050dd50(Color(radiusValueSlot21, radiusValueSlot21, radiusValueSlot21));
     lightSlot12->SetEffectColor(tintSlot1);
     Parent* parentSlot6;
@@ -33530,10 +33568,10 @@ Light* LightForm::TESObjectLIGH_GenDynamic(Reference* reference, Scene* pScene, 
     if (!(reference && reference->FUN_005d43c0()->FUN_0040cd60()) ||
         (reference && reference->FUN_005d43c0()->FUN_0040cd60() &&
          reference->FUN_005d43c0()->FUN_0040cd60()->FUN_008256d0()))
-        FUN_00450b80(0)->FUN_00ae3160(lightSlot12, force ? true : FUN_0050dd90());
+        FUN_00450b80(0)->ShadowSceneNode_AddLight(lightSlot12, force ? true : FUN_0050dd90());
     if (lightSlot12)
     {
-        FUN_004b0ce0(lightSlot12, (unsigned int)radiusValueSlot21);
+        SetLightAttenuation(lightSlot12, (unsigned int)radiusValueSlot21);
         lightSlot12->FUN_0050dd20(fade);
     }
     return lightSlot12;
@@ -33551,7 +33589,7 @@ void __cdecl TESForm_AddCompileIndex(TESForm** value, void* file);
 TESForm* __cdecl TESForm_GetFormByNumericID(TESForm* encoded);
 
 struct BGSDestructibleObjectForm {
-    void FUN_0044ab80(TESForm* form);
+    void BGSDestructibleObjectForm_InitItem(TESForm* form);
 };
 
 class Owner : public TESForm {
@@ -33604,13 +33642,13 @@ public:
     TESSound* unk098;
     TESSound* unk09c;
     TESObjectWEAP* unk0a0;
-    void FUN_004a6940();
+    void BGSProjectile_InitItem();
 };
 
 // pdb: BGSProjectile::InitItem | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
-void Owner::FUN_004a6940() {
+void Owner::BGSProjectile_InitItem() {
     if (!IsDisabled()) {
-        unk058.FUN_0044ab80(this);
+        unk058.BGSDestructibleObjectForm_InitItem(this);
         TESForm* value;
         value = unk070;
         if (value) {
@@ -33867,14 +33905,14 @@ struct File {
  unsigned int unk258,size;
  int TESFile_GetTESChunk();
  bool TESFile_NextChunk();
- void FUN_00447d60(void*,unsigned int);
+ void TESFile_GetChunkData_2(void*,unsigned int);
  unsigned int GetChunkSize(){return size;}
 };
 struct Model {
  unsigned int modelData;
- void FUN_00459340(void*,unsigned int,unsigned short);
+ void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned int,unsigned short);
 };
-void FUN_00458210(Model*,File*);
+void TESModel_LoadModelChunk(Model*,File*);
 struct Base {
  virtual void slot0();
  virtual void slot1();
@@ -33967,20 +34005,20 @@ struct Base {
  unsigned int field2c;
 };
 struct Collection: Base,Model {
- void FUN_00454410(File*);
- bool FUN_004a7330(File*);
+ void TESForm_LoadForm_2(File*);
+ bool BGSStaticCollection_Load(File*);
 };
 // pdb: BGSStaticCollection::Load | BGSStaticCollection.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Collection::FUN_004a7330(File* file){
- FUN_00454410(file);
+bool Collection::BGSStaticCollection_Load(File* file){
+ TESForm_LoadForm_2(file);
  int chunk;
  while((chunk=file->TESFile_GetTESChunk())!=0){
  switch(chunk){
- case 0x44494445:{char* id=(char*)_alloca(file->GetChunkSize());file->FUN_00447d60(id,512);SetEditorID(id);break;}
+ case 0x44494445:{char* id=(char*)_alloca(file->GetChunkSize());file->TESFile_GetChunkData_2(id,512);SetEditorID(id);break;}
  case 0x444e424f:ReadBounds(file);break;
- case 0x4c444f4d:case 0x44444f4d:case 0x44534f4d:case 0x54444f4d:FUN_00458210(this,file);break;
- case 0x53444f4d:{struct Chunk{unsigned int size;void* data;} c;c.size=file->GetChunkSize();c.data=_alloca(c.size);file->FUN_00447d60(c.data,c.size);FUN_00459340(c.data,c.size,file->version);break;}
+ case 0x4c444f4d:case 0x44444f4d:case 0x44534f4d:case 0x54444f4d:TESModel_LoadModelChunk(this,file);break;
+ case 0x53444f4d:{struct Chunk{unsigned int size;void* data;} c;c.size=file->GetChunkSize();c.data=_alloca(c.size);file->TESFile_GetChunkData_2(c.data,c.size);TESModelTextureSwap_UnpackTextureSwapChunkData(c.data,c.size,file->version);break;}
  }
  if(!file->TESFile_NextChunk())break;
  }
@@ -34145,10 +34183,10 @@ int unk244;
 int unk248;
 int unk24c;
 int unk250;
-unsigned short version;unsigned short unk256;int unk258;unsigned size;int TESFile_GetTESChunk();bool TESFile_NextChunk();void FUN_00447d60(void*,unsigned);void FUN_00448800(unsigned*);};
+unsigned short version;unsigned short unk256;int unk258;unsigned size;int TESFile_GetTESChunk();bool TESFile_NextChunk();void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(unsigned*);};
 struct Owner;
-struct Name {int a,b,c;};struct Model {int a,b,c,d,e,f,g,h;void FUN_00459340(void*,unsigned,unsigned short);};struct ScriptPart {int a;unsigned script;int c;void FUN_0045a740(Owner*);};struct Destruct {int a,b;};
-void FUN_00456560(Name*,File*);void FUN_00458210(Model*,File*);void FUN_0044c110(Destruct*,File*);
+struct Name {int a,b,c;};struct Model {int a,b,c,d,e,f,g,h;void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned,unsigned short);};struct ScriptPart {int a;unsigned script;int c;void TESScriptableForm_InitItem(Owner*);};struct Destruct {int a,b;};
+void TESFullName_LoadFullNameChunk(Name*,File*);void TESModel_LoadModelChunk(Model*,File*);void BGSDestructibleObjectForm_LoadChunk(Destruct*,File*);
 struct Owner {
 virtual void v0();
 virtual void v1();
@@ -34240,18 +34278,18 @@ int unk24;
 int unk28;
 int unk2c;
 Name name;Model model;ScriptPart script;Destruct destruct;int unk70,unk74,unk78,unk7c,unk80;unsigned markers;
-void FUN_00454410(File*);void TESForm_SetInitialized(bool);bool FUN_004ada80(File*);};
+void TESForm_LoadForm_2(File*);void TESForm_SetInitialized(bool);bool TESFurniture_Load(File*);};
 // pdb: TESFurniture::Load | TESFurniture.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Owner::FUN_004ada80(File* file){int chunk;FUN_00454410(file);TESForm_SetInitialized(false);while((chunk=file->TESFile_GetTESChunk())!=0){switch(chunk){
-case 0x44494445:{char* id=(char*)_alloca(file->size);file->FUN_00447d60(id,0x200);Editor(id);break;}
+bool Owner::TESFurniture_Load(File* file){int chunk;TESForm_LoadForm_2(file);TESForm_SetInitialized(false);while((chunk=file->TESFile_GetTESChunk())!=0){switch(chunk){
+case 0x44494445:{char* id=(char*)_alloca(file->size);file->TESFile_GetChunkData_2(id,0x200);Editor(id);break;}
 case 0x444e424f:Bounds(file);break;
-case 0x4c4c5546:FUN_00456560(this?&name:0,file);break;
-case 0x4c444f4d:case 0x44444f4d:case 0x54444f4d:case 0x44534f4d:FUN_00458210(this?&model:0,file);break;
-case 0x53444f4d:{unsigned size=file->size;void* data=_alloca(size);file->FUN_00447d60(data,size);model.FUN_00459340(data,size,file->version);break;}
-case 0x49524353:{unsigned id=0;file->FUN_00448800(&id);script.script=id;script.FUN_0045a740(this);break;}
-case 0x54534544:case 0x44545344:FUN_0044c110(this?&destruct:0,file);break;
-case 0x4d414e4d:file->FUN_00448800(&markers);break;}
+case 0x4c4c5546:TESFullName_LoadFullNameChunk(this?&name:0,file);break;
+case 0x4c444f4d:case 0x44444f4d:case 0x54444f4d:case 0x44534f4d:TESModel_LoadModelChunk(this?&model:0,file);break;
+case 0x53444f4d:{unsigned size=file->size;void* data=_alloca(size);file->TESFile_GetChunkData_2(data,size);model.TESModelTextureSwap_UnpackTextureSwapChunkData(data,size,file->version);break;}
+case 0x49524353:{unsigned id=0;file->TESFile_GetChunkData_3(&id);script.script=id;script.TESScriptableForm_InitItem(this);break;}
+case 0x54534544:case 0x44545344:BGSDestructibleObjectForm_LoadChunk(this?&destruct:0,file);break;
+case 0x4d414e4d:file->TESFile_GetChunkData_3(&markers);break;}
 if(!file->TESFile_NextChunk())break;}return true;}
 }
 }   // namespace f3m_004ada80
@@ -34428,10 +34466,10 @@ unsigned unk28c;
 unsigned unk290;
 unsigned unk294;
 unsigned char unk298,endian;
-unsigned char TESFile_GetTESForm();int TESFile_GetTESChunk();void FUN_00447d60(void*,unsigned);void FUN_00448800(unsigned*);void TESFile_GetChunkData(unsigned short*);bool TESFile_NextChunk();
+unsigned char TESFile_GetTESForm();int TESFile_GetTESChunk();void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(unsigned*);void TESFile_GetChunkData(unsigned short*);bool TESFile_NextChunk();
 };
 struct Data {void FUN_004a4b50();};
-void FUN_00456560(void*,File*);void FUN_00458210(void*,File*);
+void TESFullName_LoadFullNameChunk(void*,File*);void TESModel_LoadModelChunk(void*,File*);
 struct Explosion {
 virtual void v000();
 virtual void v004();
@@ -34540,24 +34578,24 @@ unsigned unk68;
 unsigned unk6c;
 unsigned unk70;
 Data data;
-void FUN_00454410(File*);void TESForm_SetInitialized(bool);void TESForm_LoadData(File*,void*,unsigned);bool FUN_004a4e40(File*);
+void TESForm_LoadForm_2(File*);void TESForm_SetInitialized(bool);void TESForm_LoadData(File*,void*,unsigned);bool BGSExplosion_Load(File*);
 };
 // pdb: BGSExplosion::Load | BGSExplosion.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Explosion::FUN_004a4e40(File* file){
+bool Explosion::BGSExplosion_Load(File* file){
 if(file->TESFile_GetTESForm()!=0x51)return false;
-Clear();FUN_00454410(file);TESForm_SetInitialized(false);
+Clear();TESForm_LoadForm_2(file);TESForm_SetInitialized(false);
 int chunkID;
 while((chunkID=file->TESFile_GetTESChunk())!=0){switch(chunkID){
-case 0x44494445:{char* id=(char*)_alloca(file->chunkSize);file->FUN_00447d60(id,0x200);Editor(id);break;}
+case 0x44494445:{char* id=(char*)_alloca(file->chunkSize);file->TESFile_GetChunkData_2(id,0x200);Editor(id);break;}
 case 0x444e424f:Bounds(file);break;
-case 0x4c4c5546:FUN_00456560(&unk30,file);break;
-case 0x4c444f4d:case 0x54444f4d:FUN_00458210(&unk3c,file);break;
-case 0x4d414e45:case 0x4d544945:{unsigned value=0;file->FUN_00448800(&value);unk58=value;break;}
+case 0x4c4c5546:TESFullName_LoadFullNameChunk(&unk30,file);break;
+case 0x4c444f4d:case 0x54444f4d:TESModel_LoadModelChunk(&unk3c,file);break;
+case 0x4d414e45:case 0x4d544945:{unsigned value=0;file->TESFile_GetChunkData_3(&value);unk58=value;break;}
 case 0x4d414e41:case 0x544d4145:{unsigned amount=0;file->TESFile_GetChunkData((unsigned short*)&amount);*(unsigned short*)&unk5c=(unsigned short)amount;break;}
 case 0x41544144:TESForm_LoadData(file,&data,0x34);break;
-case 0x4d414e4d:{unsigned value=0;file->FUN_00448800(&value);unk6c=value;break;}
-case 0x4d414e49:{unsigned value=0;file->FUN_00448800(&value);unk70=value;break;}
+case 0x4d414e4d:{unsigned value=0;file->TESFile_GetChunkData_3(&value);unk6c=value;break;}
+case 0x4d414e49:{unsigned value=0;file->TESFile_GetChunkData_3(&value);unk70=value;break;}
 }
 if(chunkID==0x41544144 && file->endian)data.FUN_004a4b50();
 if(!file->TESFile_NextChunk())break;
@@ -34725,14 +34763,14 @@ struct File {
  void TESFile_GetTESForm();
  int TESFile_GetTESChunk();
  bool TESFile_NextChunk();
- void FUN_00447d60(void*,unsigned int);
+ void TESFile_GetChunkData_2(void*,unsigned int);
  unsigned int GetChunkSize(){return size;}
 };
 struct Model {
  unsigned int modelData;
- void FUN_00459340(void*,unsigned int,unsigned short);
+ void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned int,unsigned short);
 };
-void FUN_00458210(Model*,File*);
+void TESModel_LoadModelChunk(Model*,File*);
 struct Base {
  virtual void slot0();
  virtual void slot1();
@@ -34825,21 +34863,21 @@ struct Base {
  unsigned int field2c;
 };
 struct Collection: Base,Model {
- void FUN_00454410(File*);
- bool FUN_004ba1f0(File*);
+ void TESForm_LoadForm_2(File*);
+ bool TESObjectSTAT_Load(File*);
 };
 // pdb: TESObjectSTAT::Load | TESObjectSTAT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Collection::FUN_004ba1f0(File* file){
+bool Collection::TESObjectSTAT_Load(File* file){
  file->TESFile_GetTESForm();
- FUN_00454410(file);
+ TESForm_LoadForm_2(file);
  int chunk;
  while((chunk=file->TESFile_GetTESChunk())!=0){
  switch(chunk){
- case 0x44494445:{char* id=(char*)_alloca(file->GetChunkSize());file->FUN_00447d60(id,512);SetEditorID(id);break;}
+ case 0x44494445:{char* id=(char*)_alloca(file->GetChunkSize());file->TESFile_GetChunkData_2(id,512);SetEditorID(id);break;}
  case 0x444e424f:ReadBounds(file);break;
- case 0x4c444f4d:case 0x44444f4d:case 0x44534f4d:case 0x54444f4d:FUN_00458210(this,file);break;
- case 0x53444f4d:{struct Chunk{unsigned int size;void* data;} c;c.size=file->GetChunkSize();c.data=_alloca(c.size);file->FUN_00447d60(c.data,c.size);FUN_00459340(c.data,c.size,file->version);break;}
+ case 0x4c444f4d:case 0x44444f4d:case 0x44534f4d:case 0x54444f4d:TESModel_LoadModelChunk(this,file);break;
+ case 0x53444f4d:{struct Chunk{unsigned int size;void* data;} c;c.size=file->GetChunkSize();c.data=_alloca(c.size);file->TESFile_GetChunkData_2(c.data,c.size);TESModelTextureSwap_UnpackTextureSwapChunkData(c.data,c.size,file->version);break;}
  }
  if(!file->TESFile_NextChunk())break;
  }
@@ -35004,13 +35042,13 @@ struct File {
  unsigned int unk24c;
  unsigned int unk250;
  unsigned short version,unk256; unsigned int unk258; unsigned int size;
- int TESFile_GetTESChunk();bool TESFile_NextChunk();void FUN_00447d60(void*,unsigned int);void FUN_00448800(unsigned int*);
+ int TESFile_GetTESChunk();bool TESFile_NextChunk();void TESFile_GetChunkData_2(void*,unsigned int);void TESFile_GetChunkData_3(unsigned int*);
  unsigned int GetChunkSize(){return size;} unsigned short GetFormVersion(){return version;}
 };
-struct FullName {int a,b,c;static void __cdecl FUN_00456560(FullName*,File*);};
-struct Model {int a,b,c,d,e,f,g,h;static void __cdecl FUN_00458210(Model*,File*);void FUN_00459340(void*,unsigned int,unsigned int);};
-struct ScriptPart {int a;void* script;int c;void FUN_0045a740(void*);};
-struct Destruct {int a,b,c;static void __cdecl FUN_0044c110(Destruct*,File*);};
+struct FullName {int a,b,c;static void __cdecl TESFullName_LoadFullNameChunk(FullName*,File*);};
+struct Model {int a,b,c,d,e,f,g,h;static void __cdecl TESModel_LoadModelChunk(Model*,File*);void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned int,unsigned int);};
+struct ScriptPart {int a;void* script;int c;void TESScriptableForm_InitItem(void*);};
+struct Destruct {int a,b,c;static void __cdecl BGSDestructibleObjectForm_LoadChunk(Destruct*,File*);};
 struct Base {
  virtual void vf000();
  virtual void vf004();
@@ -35101,30 +35139,30 @@ struct Base {
  int unk24;
  int unk28;
  int unk2c;
- void FUN_00454410(File*);void TESForm_SetInitialized(bool);
+ void TESForm_LoadForm_2(File*);void TESForm_SetInitialized(bool);
 };
 struct Activator:Base,FullName,Model,ScriptPart,Destruct {
  unsigned int sound,voice,radio,extra;
- bool FUN_004b3650(File* file);
+ bool TESObjectACTI_Load(File* file);
 };
 // pdb: TESObjectACTI::Load | TESObjectACTI.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Activator::FUN_004b3650(File* file){
- FUN_00454410(file);TESForm_SetInitialized(false);
+bool Activator::TESObjectACTI_Load(File* file){
+ TESForm_LoadForm_2(file);TESForm_SetInitialized(false);
  int chunk;
  while((chunk=file->TESFile_GetTESChunk())!=0){
   switch(chunk){
-  case 'DIDE':{char* id=(char*)_alloca(file->GetChunkSize());file->FUN_00447d60(id,512);SetEditor(id);}break;
+  case 'DIDE':{char* id=(char*)_alloca(file->GetChunkSize());file->TESFile_GetChunkData_2(id,512);SetEditor(id);}break;
   case 'DNBO':ReadBounds(file);break;
-  case 'LLUF':FullName::FUN_00456560(this,file);break;
-  case 'LDOM':case 'TDOM':case 'DDOM':case 'DSOM':Model::FUN_00458210(this,file);break;
-  case 'SDOM':{unsigned int size=file->GetChunkSize();void* data=_alloca(size);file->FUN_00447d60(data,size);FUN_00459340(data,size,file->GetFormVersion());}break;
-  case 'IRCS':{unsigned int id=0;file->FUN_00448800(&id);script=(void*)id;FUN_0045a740(this);}break;
-  case 'TSED':case 'DTSD':Destruct::FUN_0044c110(this,file);break;
-  case 'MANS':{unsigned int id=0;file->FUN_00448800(&id);sound=id;}break;
-  case 'MANV':{unsigned int id=0;file->FUN_00448800(&id);voice=id;}break;
-  case 'MANW':{unsigned int id=0;file->FUN_00448800(&id);radio=id;}break;
-  case 'MANR':{unsigned int id=0;file->FUN_00448800(&id);extra=id;}break;
+  case 'LLUF':FullName::TESFullName_LoadFullNameChunk(this,file);break;
+  case 'LDOM':case 'TDOM':case 'DDOM':case 'DSOM':Model::TESModel_LoadModelChunk(this,file);break;
+  case 'SDOM':{unsigned int size=file->GetChunkSize();void* data=_alloca(size);file->TESFile_GetChunkData_2(data,size);TESModelTextureSwap_UnpackTextureSwapChunkData(data,size,file->GetFormVersion());}break;
+  case 'IRCS':{unsigned int id=0;file->TESFile_GetChunkData_3(&id);script=(void*)id;TESScriptableForm_InitItem(this);}break;
+  case 'TSED':case 'DTSD':Destruct::BGSDestructibleObjectForm_LoadChunk(this,file);break;
+  case 'MANS':{unsigned int id=0;file->TESFile_GetChunkData_3(&id);sound=id;}break;
+  case 'MANV':{unsigned int id=0;file->TESFile_GetChunkData_3(&id);voice=id;}break;
+  case 'MANW':{unsigned int id=0;file->TESFile_GetChunkData_3(&id);radio=id;}break;
+  case 'MANR':{unsigned int id=0;file->TESFile_GetChunkData_3(&id);extra=id;}break;
   }
   if(!file->TESFile_NextChunk())break;
  }
@@ -35288,10 +35326,10 @@ int unk244;
 int unk248;
 int unk24c;
 int unk250;
-unsigned short version;unsigned short unk256;int unk258;unsigned size;int TESFile_GetTESChunk();bool TESFile_NextChunk();void FUN_00447d60(void*,unsigned);void FUN_00448800(unsigned*);};
+unsigned short version;unsigned short unk256;int unk258;unsigned size;int TESFile_GetTESChunk();bool TESFile_NextChunk();void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(unsigned*);};
 struct Owner;
-struct Name {int a,b,c;};struct Model {int a,b,c,d,e,f,g,h;void FUN_00459340(void*,unsigned,unsigned short);};struct ScriptPart {int a;unsigned script;int c;void FUN_0045a740(Owner*);};struct Destruct {int a,b;};
-void FUN_00456560(Name*,File*);void FUN_00458210(Model*,File*);void FUN_0044c110(Destruct*,File*);
+struct Name {int a,b,c;};struct Model {int a,b,c,d,e,f,g,h;void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned,unsigned short);};struct ScriptPart {int a;unsigned script;int c;void TESScriptableForm_InitItem(Owner*);};struct Destruct {int a,b;};
+void TESFullName_LoadFullNameChunk(Name*,File*);void TESModel_LoadModelChunk(Model*,File*);void BGSDestructibleObjectForm_LoadChunk(Destruct*,File*);
 struct Owner {
 virtual void v0();
 virtual void v1();
@@ -35383,19 +35421,19 @@ int unk24;
 int unk28;
 int unk2c;
 Name name;Model model;ScriptPart script;Destruct destruct;int unk70,unk74,unk78,unk7c,unk80;unsigned markers;unsigned field88;
-void FUN_00454410(File*);void TESForm_SetInitialized(bool);bool FUN_004a7710(File*);};
+void TESForm_LoadForm_2(File*);void TESForm_SetInitialized(bool);bool BGSTalkingActivator_Load(File*);};
 // pdb: BGSTalkingActivator::Load | BGSTalkingActivator.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Owner::FUN_004a7710(File* file){int chunk;FUN_00454410(file);TESForm_SetInitialized(false);while((chunk=file->TESFile_GetTESChunk())!=0){switch(chunk){
-case 0x44494445:{char* id=(char*)_alloca(file->size);file->FUN_00447d60(id,0x200);Editor(id);break;}
+bool Owner::BGSTalkingActivator_Load(File* file){int chunk;TESForm_LoadForm_2(file);TESForm_SetInitialized(false);while((chunk=file->TESFile_GetTESChunk())!=0){switch(chunk){
+case 0x44494445:{char* id=(char*)_alloca(file->size);file->TESFile_GetChunkData_2(id,0x200);Editor(id);break;}
 case 0x444e424f:Bounds(file);break;
-case 0x4c4c5546:FUN_00456560(this?&name:0,file);break;
-case 0x4c444f4d:case 0x44444f4d:case 0x54444f4d:case 0x44534f4d:FUN_00458210(this?&model:0,file);break;
-case 0x53444f4d:{unsigned size=file->size;void* data=_alloca(size);file->FUN_00447d60(data,size);model.FUN_00459340(data,size,file->version);break;}
-case 0x49524353:{unsigned id=0;file->FUN_00448800(&id);script.script=id;script.FUN_0045a740(this);break;}
-case 0x54534544:case 0x44545344:FUN_0044c110(this?&destruct:0,file);break;
-case 0x4d414e53:{unsigned id=0;file->FUN_00448800(&id);unk74=id;break;}
-case 0x4d414e56:{unsigned id=0;file->FUN_00448800(&id);field88=id;break;}}
+case 0x4c4c5546:TESFullName_LoadFullNameChunk(this?&name:0,file);break;
+case 0x4c444f4d:case 0x44444f4d:case 0x54444f4d:case 0x44534f4d:TESModel_LoadModelChunk(this?&model:0,file);break;
+case 0x53444f4d:{unsigned size=file->size;void* data=_alloca(size);file->TESFile_GetChunkData_2(data,size);model.TESModelTextureSwap_UnpackTextureSwapChunkData(data,size,file->version);break;}
+case 0x49524353:{unsigned id=0;file->TESFile_GetChunkData_3(&id);script.script=id;script.TESScriptableForm_InitItem(this);break;}
+case 0x54534544:case 0x44545344:BGSDestructibleObjectForm_LoadChunk(this?&destruct:0,file);break;
+case 0x4d414e53:{unsigned id=0;file->TESFile_GetChunkData_3(&id);unk74=id;break;}
+case 0x4d414e56:{unsigned id=0;file->TESFile_GetChunkData_3(&id);field88=id;break;}}
 if(!file->TESFile_NextChunk())break;}return true;}
 }
 }   // namespace f3m_004a7710
@@ -35418,15 +35456,15 @@ struct TESFile {
     bool IsEndianConversionRequired() { return bigEndian; }
     unsigned char TESFile_GetTESForm();
     unsigned int TESFile_GetTESChunk();
-    bool FUN_00447d60(void* buffer, unsigned int maxSize);
-    bool FUN_00448800(unsigned int* value);
+    bool TESFile_GetChunkData_2(void* buffer, unsigned int maxSize);
+    bool TESFile_GetChunkData_3(unsigned int* value);
     bool TESFile_NextChunk();
 };
 
 struct BSString {
     char* data;
     unsigned short length, capacity;
-    bool FUN_004019c0(const char* text, unsigned int length);
+    bool BSStringT_Set(const char* text, unsigned int length);
 };
 
 struct TESForm {
@@ -35450,7 +35488,7 @@ struct TESForm {
     virtual void v75(); virtual void v76();
     virtual bool SetEditorID_AtRuntime(const char* editorID);
     unsigned int unk04, unk08, unk0c, unk10, unk14;
-    void FUN_00454410(TESFile* file);
+    void TESForm_LoadForm_2(TESFile* file);
     void TESForm_SetInitialized(bool initialized);
     bool TESForm_LoadData(TESFile* file, void* data, unsigned int size);
 };
@@ -35462,15 +35500,15 @@ struct TESBoundObject : TESForm {
 struct TESFullName {
     virtual void v00();
     BSString cFullName;
-    static void __cdecl FUN_00456560(TESFullName* fullName, TESFile* file);
+    static void __cdecl TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
 };
 
 struct TESModel {
     virtual void v00();
     BSString cModel;
     unsigned int unk0c, unk10, unk14, unk18, unk1c;
-    static void __cdecl FUN_00458210(TESModel* model, TESFile* file);
-    void FUN_00459340(void* data, unsigned int size, unsigned short version);
+    static void __cdecl TESModel_LoadModelChunk(TESModel* model, TESFile* file);
+    void TESModelTextureSwap_UnpackTextureSwapChunkData(void* data, unsigned int size, unsigned short version);
 };
 
 struct TESTexture {
@@ -35498,7 +35536,7 @@ struct TESWeightForm {
 struct BGSDestructibleObjectForm {
     virtual void v00();
     void* data;
-    static void __cdecl FUN_0044c110(BGSDestructibleObjectForm* form, TESFile* file);
+    static void __cdecl BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* form, TESFile* file);
 };
 
 struct BGSPickupPutdownSounds {
@@ -35519,17 +35557,17 @@ struct TESAmmo : TESBoundObject, TESFullName, TESModel, TESTexture, BGSMessageIc
                  TESWeightForm, BGSDestructibleObjectForm, BGSPickupPutdownSounds {
     AmmoData data;               // +0x9c
     BSString m_kPrimaryString;   // +0xa4
-    bool FUN_004aa580(TESFile* file);
+    bool TESAmmo_Load(TESFile* file);
 };
 
 // pdb: TESAmmo::Load | TESAmmo.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool TESAmmo::FUN_004aa580(TESFile* file)
+bool TESAmmo::TESAmmo_Load(TESFile* file)
 {
     unsigned char type = file->TESFile_GetTESForm();
     if (type != 41)
         return false;
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     TESForm_SetInitialized(false);
     int chunk;
     while (chunk = file->TESFile_GetTESChunk())
@@ -35538,7 +35576,7 @@ bool TESAmmo::FUN_004aa580(TESFile* file)
         {
         case 0x44494445: {
             char* pEditorID = (char*)_alloca(file->GetChunkSize());
-            file->FUN_00447d60(pEditorID, 512);
+            file->TESFile_GetChunkData_2(pEditorID, 512);
             SetEditorID_AtRuntime(pEditorID);
             break;
         }
@@ -35546,19 +35584,19 @@ bool TESAmmo::FUN_004aa580(TESFile* file)
             readOBNDSubRecord(file);
             break;
         case 0x4c4c5546:
-            TESFullName::FUN_00456560(this, file);
+            TESFullName::TESFullName_LoadFullNameChunk(this, file);
             break;
         case 0x4c444f4d:
         case 0x54444f4d:
         case 0x44444f4d:
         case 0x44534f4d:
-            TESModel::FUN_00458210(this, file);
+            TESModel::TESModel_LoadModelChunk(this, file);
             break;
         case 0x53444f4d: {
             unsigned int size = file->GetChunkSize();
             void* swap = _alloca(size);
-            file->FUN_00447d60(swap, size);
-            TESModel::FUN_00459340(swap, size, file->GetFormVersion());
+            file->TESFile_GetChunkData_2(swap, size);
+            TESModel::TESModelTextureSwap_UnpackTextureSwapChunkData(swap, size, file->GetFormVersion());
             break;
         }
         case 0x4e4f4349:
@@ -35569,17 +35607,17 @@ bool TESAmmo::FUN_004aa580(TESFile* file)
             break;
         case 0x54534544:
         case 0x44545344:
-            BGSDestructibleObjectForm::FUN_0044c110(this, file);
+            BGSDestructibleObjectForm::BGSDestructibleObjectForm_LoadChunk(this, file);
             break;
         case 0x4d414e59: {
             unsigned int pickup = 0;
-            file->FUN_00448800(&pickup);
+            file->TESFile_GetChunkData_3(&pickup);
             SetPickupSound(pickup);
             break;
         }
         case 0x4d414e5a: {
             unsigned int putdown = 0;
-            file->FUN_00448800(&putdown);
+            file->TESFile_GetChunkData_3(&putdown);
             SetPutdownSound(putdown);
             break;
         }
@@ -35588,8 +35626,8 @@ bool TESAmmo::FUN_004aa580(TESFile* file)
             break;
         case 0x4d414e4f: {
             char* pDescription = (char*)_alloca(file->GetChunkSize());
-            file->FUN_00447d60(pDescription, 0);
-            m_kPrimaryString.FUN_004019c0(pDescription, 0);
+            file->TESFile_GetChunkData_2(pDescription, 0);
+            m_kPrimaryString.BSStringT_Set(pDescription, 0);
             break;
         }
         }
@@ -35620,12 +35658,12 @@ struct BSStr {
 struct Str {
     int vtbl;
     BSStr path;
-    void FUN_0045b8e0(unsigned int type);
+    void TESTexture_Save(unsigned int type);
 };
 struct Form { int unk00; int unk04; int unk08; unsigned int refID; };
 struct Data {
     int unk00;
-    void FUN_004abb60();
+    void EffectShaderData_Endian();
 };
 
 struct Owner {
@@ -35637,37 +35675,37 @@ struct Owner {
     Str icon;
     Str icon2;
     Str name7;
-    void FUN_004547d0();
-    void FUN_00454ab0(void* buffer, unsigned int size);
-    bool FUN_00454860();
-    bool FUN_004ac3a0();
+    void TESForm_StartForm();
+    void TESForm___SaveData(void* buffer, unsigned int size);
+    bool TESForm_CloseForm();
+    bool TESEffectShader_Save();
 };
 
 // pdb: TESEffectShader::Save | TESEffectShader.obj | fnv360_0822_retail, vtable, medium
-bool Owner::FUN_004ac3a0()
+bool Owner::TESEffectShader_Save()
 {
-    FUN_004547d0();
+    TESForm_StartForm();
     if (icon.path.Length() == 0)
         FUN_00455560(0x4e4f4349, icon.path.CStr(), icon.path.Length() + 1);
     else
-        icon.FUN_0045b8e0(0x4e4f4349);
+        icon.TESTexture_Save(0x4e4f4349);
     if (icon2.path.Length() == 0)
         FUN_00455560(0x324f4349, icon2.path.CStr(), icon2.path.Length() + 1);
     else
-        icon2.FUN_0045b8e0(0x324f4349);
+        icon2.TESTexture_Save(0x324f4349);
     if (name7.path.Length() == 0)
         FUN_00455560(0x374d414e, name7.path.CStr(), name7.path.Length() + 1);
     else
-        name7.FUN_0045b8e0(0x374d414e);
+        name7.TESTexture_Save(0x374d414e);
     Form* saved = link;
     link = (Form*)(saved ? saved->refID : 0);
     if (DAT_0106dd0e)
-        data.FUN_004abb60();
-    FUN_00454ab0(&data, 0x134);
+        data.EffectShaderData_Endian();
+    TESForm___SaveData(&data, 0x134);
     if (DAT_0106dd0e)
-        data.FUN_004abb60();
+        data.EffectShaderData_Endian();
     link = saved;
-    return FUN_00454860();
+    return TESForm_CloseForm();
 }
 }
 }   // namespace f3m_004ac3a0
@@ -36154,7 +36192,7 @@ struct FUN_0083f500 : RefObject { int unk08;
 
  FUN_0083f500(RefObject*);
 
- void FUN_004236f0(RefObject*);
+ void NiAVObject_AttachProperty(RefObject*);
 
 };
 
@@ -36798,17 +36836,17 @@ struct Owner {
 
  float minValue,maxValue;
 
- BillboardNode* FUN_004bb660(bool);
+ BillboardNode* TESObjectTREE_BuildDistant3D(bool);
 
  void FUN_004baa00(void*,NiPointer<RefObject>*);
 
- void FUN_004ba470(char*);
+ void TESObjectTREE_GetBillboardTextureFilename(char*);
 
 };
 
 // pdb: TESObjectTREE::BuildDistant3D | TESObjectTREE.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abZUp
-BillboardNode* Owner::FUN_004bb660(bool input) {
+BillboardNode* Owner::TESObjectTREE_BuildDistant3D(bool input) {
 
  if ((minValue>0.0f && minValue<=200.0) || (maxValue>0.0f && maxValue<=350.0f)) return 0;
 
@@ -36822,15 +36860,15 @@ BillboardNode* Owner::FUN_004bb660(bool input) {
 
  NiPointer<RefObject>* g=(NiPointer<RefObject>*)&FUN_0059baa0(1)->node; RefObject* global=g->m_pObject;
 
- if(global)root->FUN_004236f0(global);
+ if(global)root->NiAVObject_AttachProperty(global);
 
  FUN_00b2ab40* object=new FUN_00b2ab40;
 
- root->FUN_004236f0(object);
+ root->NiAVObject_AttachProperty(object);
 
  char path[260];
 
- FUN_004ba470(path);
+ TESObjectTREE_GetBillboardTextureFilename(path);
 
  FUN_004bb570* config=new FUN_004bb570;
 
@@ -36894,22 +36932,22 @@ struct File {
     unsigned char TESFile_GetTESForm();
     int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    void FUN_00447d60(void*, unsigned);
-    void FUN_00448800(void*);
+    void TESFile_GetChunkData_2(void*, unsigned);
+    void TESFile_GetChunkData_3(void*);
     __forceinline unsigned ChunkSize() const { return chunkSize; }
 };
 
 struct Light;
 struct FullName {};
 struct Model {
-    void FUN_00459340(void*, unsigned, unsigned short);
+    void TESModelTextureSwap_UnpackTextureSwapChunkData(void*, unsigned, unsigned short);
 };
 struct Icon {};
 struct SmallIcon {};
 struct Script {
     unsigned unk00;
     unsigned id;
-    void FUN_0045a740(Light*);
+    void TESScriptableForm_InitItem(Light*);
 };
 struct Destructible {};
 union Word {
@@ -36930,11 +36968,11 @@ struct LightData {
     }
 };
 
-void __cdecl FUN_00456560(FullName*, File*);
-void __cdecl FUN_00458210(Model*, File*);
+void __cdecl TESFullName_LoadFullNameChunk(FullName*, File*);
+void __cdecl TESModel_LoadModelChunk(Model*, File*);
 void __cdecl TESTexture_LoadTextureChunk(Icon*, File*);
 void __cdecl FUN_0044d910(SmallIcon*, File*);
-void __cdecl FUN_0044c110(Destructible*, File*);
+void __cdecl BGSDestructibleObjectForm_LoadChunk(Destructible*, File*);
 
 struct Light {
     virtual void slot000();
@@ -37033,20 +37071,20 @@ struct Light {
     float fadeAmount;
     unsigned sound;
 
-    void FUN_00454410(File*);
+    void TESForm_LoadForm_2(File*);
     void TESForm_SetInitialized(unsigned);
     void TESForm_LoadData(File*, void*, unsigned);
-    bool FUN_004b0410(File*);
+    bool TESObjectLIGH_Load(File*);
 };
 
 // pdb: TESObjectLIGH::Load | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Light::FUN_004b0410(File* file)
+bool Light::TESObjectLIGH_Load(File* file)
 {
     if (file->TESFile_GetTESForm() != 30)
         return false;
 
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     TESForm_SetInitialized(0);
     data.fieldOfView.scalar = 0.0f;
     data.falloff.scalar = 0.0f;
@@ -37056,7 +37094,7 @@ bool Light::FUN_004b0410(File* file)
         switch (chunk) {
         case 0x44494445: {
             char* editorId = static_cast<char*>(_alloca(file->ChunkSize()));
-            file->FUN_00447d60(editorId, 512);
+            file->TESFile_GetChunkData_2(editorId, 512);
             SetEditorID(editorId);
             break;
         }
@@ -37064,19 +37102,19 @@ bool Light::FUN_004b0410(File* file)
             ReadBounds(file);
             break;
         case 0x4c4c5546:
-            FUN_00456560(&fullName, file);
+            TESFullName_LoadFullNameChunk(&fullName, file);
             break;
         case 0x4c444f4d:
         case 0x54444f4d:
         case 0x44534f4d:
         case 0x44444f4d:
-            FUN_00458210(&model, file);
+            TESModel_LoadModelChunk(&model, file);
             break;
         case 0x53444f4d: {
             unsigned size = file->ChunkSize();
             void* buffer = _alloca(size);
-            file->FUN_00447d60(buffer, size);
-            model.FUN_00459340(buffer, size, file->version);
+            file->TESFile_GetChunkData_2(buffer, size);
+            model.TESModelTextureSwap_UnpackTextureSwapChunkData(buffer, size, file->version);
             break;
         }
         case 0x4e4f4349:
@@ -37087,24 +37125,24 @@ bool Light::FUN_004b0410(File* file)
             break;
         case 0x49524353: {
             unsigned id = 0;
-            file->FUN_00448800(&id);
+            file->TESFile_GetChunkData_3(&id);
             script.id = id;
-            script.FUN_0045a740(this);
+            script.TESScriptableForm_InitItem(this);
             break;
         }
         case 0x54534544:
         case 0x44545344:
-            FUN_0044c110(&destructible, file);
+            BGSDestructibleObjectForm_LoadChunk(&destructible, file);
             break;
         case 0x41544144:
             TESForm_LoadData(file, &data, sizeof(data));
             break;
         case 0x4d414e46:
-            file->FUN_00448800(&fadeAmount);
+            file->TESFile_GetChunkData_3(&fadeAmount);
             break;
         case 0x4d414e53: {
             unsigned id = 0;
-            file->FUN_00448800(&id);
+            file->TESFile_GetChunkData_3(&id);
             sound = id;
             break;
         }
@@ -37293,16 +37331,16 @@ TESBoundObject* base; NiPoint3 rotation;
 TESBoundObject* FUN_007af430(){return base;}
 const NiPoint3& FUN_00430830()const{return rotation;}
 void* TESObjectREFR_GetTeleport(); TeleportableReference* TESObjectREFR_AddTeleport();
-DoorRef* FUN_004e77f0(); NiPoint3* FUN_004e7e60(NiPoint3*,float);
+DoorRef* FUN_004e77f0(); NiPoint3* TESObjectREFR_GetDeltaForAngle(NiPoint3*,float);
 };
 struct TeleportableReference {void FUN_004237f0(DoorRef*);void FUN_00423800(const NiPoint3&);void FUN_00423820(const NiPoint3&);};
-struct Setting {float* FUN_00401eb0();};
+struct Setting {float* Setting_GetFloat();};
 extern Setting DAT_00f4e9d0,DAT_00f4e9dc;
 float __cdecl FUN_00401e20(float,float);
 // @fnv 0x00519810
 // pdb: TESObjectDOOR::LinkRandomTeleportDoors | TESObjectDOOR.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apDoor1, apDoor2
-void __cdecl FUN_004b7e20(DoorRef* apDoorA, DoorRef* apDoorB)
+void __cdecl TESObjectDOOR_LinkRandomTeleportDoors(DoorRef* apDoorA, DoorRef* apDoorB)
 {
     if (apDoorA && apDoorB && apDoorA != apDoorB)
     {
@@ -37316,8 +37354,8 @@ void __cdecl FUN_004b7e20(DoorRef* apDoorA, DoorRef* apDoorB)
                 TeleportableReference* pTeleportDataB = apDoorB->TESObjectREFR_AddTeleport();
                 if (pTeleportDataA && pTeleportDataB)
                 {
-                    float fDist = *DAT_00f4e9d0.FUN_00401eb0();
-                    float afValueAfterThirdFloat = FUN_00401e20(fDist, *DAT_00f4e9dc.FUN_00401eb0() + 100.0);
+                    float fDist = *DAT_00f4e9d0.Setting_GetFloat();
+                    float afValueAfterThirdFloat = FUN_00401e20(fDist, *DAT_00f4e9dc.Setting_GetFloat() + 100.0);
                     double fPi = 3.1415927410125732;
 
                     pTeleportDataA->FUN_004237f0(apDoorB);
@@ -37330,7 +37368,7 @@ void __cdecl FUN_004b7e20(DoorRef* apDoorA, DoorRef* apDoorB)
                     else
                     {
                         NiPoint3 kOffsetB;
-                        apDoorB->FUN_004e7e60(&kOffsetB, fPi);
+                        apDoorB->TESObjectREFR_GetDeltaForAngle(&kOffsetB, fPi);
                         if (pBaseDoorB->FUN_00517fa0())
                             kOffsetB.FUN_006b1f50(afValueAfterThirdFloat);
                         else
@@ -37349,7 +37387,7 @@ void __cdecl FUN_004b7e20(DoorRef* apDoorA, DoorRef* apDoorB)
                     else
                     {
                         NiPoint3 kOffsetA;
-                        apDoorA->FUN_004e7e60(&kOffsetA, fPi);
+                        apDoorA->TESObjectREFR_GetDeltaForAngle(&kOffsetA, fPi);
                         if (pBaseA->FUN_00517fa0())
                             kOffsetA.FUN_006b1f50(afValueAfterThirdFloat);
                         else
@@ -37370,8 +37408,8 @@ void __cdecl FUN_004b7e20(DoorRef* apDoorA, DoorRef* apDoorB)
 namespace lane4b92 {
 struct Ref; struct Process; struct Teleport; struct Player; struct Key; struct Level;
 struct Vec {float x,y,z;};
-struct Handle {int id; unsigned char flag; int data; Handle():id(-1),flag(0),data(0){} ~Handle(){} Handle(const Handle& h):id(h.id),flag(h.flag),data(h.data){} Handle& operator=(const Handle& h){id=h.id;flag=h.flag;data=h.data;return *this;} void Assign(const Handle& h){id=h.id;flag=h.flag;data=h.data;} void FUN_00bd0290(float,float,float); void FUN_00bd00c0(int=0);};
-struct Audio {unsigned int unk00;unsigned short unk04;unsigned char busy06;unsigned char unk07;Handle FUN_00bcfbb0(const char*,unsigned);Handle FUN_00bcfcd0(const char*,unsigned);void FUN_00bcfe20(int);};
+struct Handle {int id; unsigned char flag; int data; Handle():id(-1),flag(0),data(0){} ~Handle(){} Handle(const Handle& h):id(h.id),flag(h.flag),data(h.data){} Handle& operator=(const Handle& h){id=h.id;flag=h.flag;data=h.data;return *this;} void Assign(const Handle& h){id=h.id;flag=h.flag;data=h.data;} void FUN_00bd0290(float,float,float); void BSSoundHandle_Play(int=0);};
+struct Audio {unsigned int unk00;unsigned short unk04;unsigned char busy06;unsigned char unk07;Handle FUN_00bcfbb0(const char*,unsigned);Handle BSAudio_GetSoundHandleByName(const char*,unsigned);void FUN_00bcfe20(int);};
 struct Effect {int unk00,unk04,unk08;const char* name;const char* GetName(){return name;} };
 struct Extra {unsigned unk00;Key* object;unsigned flags;bool Locked(){return (flags&1)!=0;} };
 struct Info {unsigned unk00,unk04,unk08;Level* object;void Clear();};
@@ -37791,16 +37829,16 @@ Process* GetProcess(){return process60;}
 bool Disabled(){return (static_cast<unsigned char>(flags08>>23)&1)!=0;}
 Teleport* TESObjectREFR_GetTeleport();Extra* TESObjectREFR_GetLock();Info* FUN_004e7690();void TESObjectREFR_AddLockChange();
 bool FUN_006f64a0(Key*,int,int,int,unsigned*);
-int FUN_0041ece0(Ref*);bool REFR_LOCK_IsBroken();void REFR_LOCK_SetLocked(int);
-void TESObjectREFR_Activate(Ref*,int,int,int);void FUN_00460090(int,int);
-bool FUN_0076c8e0();void HighProcess_FadeOut(Ref*,Ref*,int);
-Ref* FUN_00423840();int FUN_00423850();bool TESObjectREFR_GetInterior();void FUN_00772c90();
-int FUN_00bd8090();void FUN_004eeae0(int);bool TES_IsCellLoaded(Ref*,int);Vec* FUN_00bd81e0();
-void FUN_004e8750(float);void FUN_004e8710(float);void FUN_006f7f40(int);
+int REFR_LOCK_GetLockLevel(Ref*);bool REFR_LOCK_IsBroken();void REFR_LOCK_SetLocked(int);
+void TESObjectREFR_Activate(Ref*,int,int,int);void Animation_SpecialIdleFree(int,int);
+bool PlayerCharacter_IsSleepingorResting();void HighProcess_FadeOut(Ref*,Ref*,int);
+Ref* DoorTeleportData_GetTeleportCell();int DoorTeleportData_GetTeleportWorldSpace();bool TESObjectREFR_GetInterior();void FUN_00772c90();
+int FUN_00bd8090();void TESObjectREFR_SetLocationOnReference(int);bool TES_IsCellLoaded(Ref*,int);Vec* FUN_00bd81e0();
+void FUN_004e8750(float);void TESObjectREFR_SetAngleOnReferenceX(float);void Actor_SetForceUpdateQuest(int);
 };
-struct Level {int FUN_0041ece0(Ref*);bool REFR_LOCK_IsBroken();void REFR_LOCK_SetLocked(int);};
+struct Level {int REFR_LOCK_GetLockLevel(Ref*);bool REFR_LOCK_IsBroken();void REFR_LOCK_SetLocked(int);};
 inline void Info::Clear(){object->REFR_LOCK_SetLocked(0);}
-struct Teleport {Ref* FUN_00423840();int FUN_00423850();int FUN_00bd8090();Vec* FUN_00bd81e0();};
+struct Teleport {Ref* DoorTeleportData_GetTeleportCell();int DoorTeleportData_GetTeleportWorldSpace();int FUN_00bd8090();Vec* FUN_00bd81e0();};
 struct Key:Z4b75::Key {};
 struct Process {
 virtual void v000();
@@ -38540,14 +38578,14 @@ extern Audio* DAT_011790c8;
 extern float DAT_00dbcbd0,DAT_00db9568;
 extern const char* DAT_00f4e9ec;extern const char* DAT_00f64f14;extern const char* DAT_00f64f2c;
 extern char DAT_00dc0c38,DAT_00dc9e98,DAT_00dc9ed0,DAT_00dc9f04,DAT_00db3438,DAT_00f47ac4,DAT_00f47aa8;
-Ref* __cdecl FUN_00c0050a(Ref*,int,void*,void*,int);
-void __cdecl FUN_0061b850(const char*,int,const char*,int,float);
-void __cdecl FUN_004b7e20(Ref*,Ref*);
+Ref* __cdecl __RTDynamicCast_2(Ref*,int,void*,void*,int);
+void __cdecl Interface_ShowMessage(const char*,int,const char*,int,float);
+void __cdecl TESObjectDOOR_LinkRandomTeleportDoors(Ref*,Ref*);
 bool __cdecl FUN_004b7ce0(Ref*,Ref*,int,int);
-void __cdecl FUN_00543420(int,Ref*,float*);
-void __cdecl FUN_0061a730(int);void __cdecl FUN_00619dd0(Ref*,int,int);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int,Ref*,float*);
+void __cdecl Interface_PlayMenuSound(int);void __cdecl Interface_CreateLockPickMenu(Ref*,int,int);
 void __cdecl TESIdleManager_SetUsedItem(Key*);void __cdecl TESIdleManager_SetUsedItemActivate(int);void __cdecl TESIdleManager_SetUsedItemLevel(int);
-void __cdecl FUN_004ee3e0(Ref*,Ref*,int);void __cdecl FUN_0044e120(Ref*,Ref*);
+void __cdecl TESObjectREFR_MoveRefToNewSpace(Ref*,Ref*,int);void __cdecl BGSOpenCloseForm_HandleActivate(Ref*,Ref*);
 int __cdecl FUN_00403230(char*,unsigned,const char*,...);
 struct Owner {
 unsigned unk00;
@@ -38585,11 +38623,11 @@ unsigned unk7c,unk80,unk84;Ref* unk88;Ref* unk8c;
 Ref* FUN_004b8e70(Ref*,Ref*);void FUN_004b91c0(Ref*);
 Effect* GetSound(){return effect;}
 bool CanRandom(){return unk8c||unk88;}
-bool FUN_004b92b0(Ref*,Ref*,int,int,int);
+bool TESObjectDOOR_Activate(Ref*,Ref*,int,int,int);
 };
 // pdb: TESObjectDOOR::Activate | TESObjectDOOR.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aicount
-bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int arg5)
+bool Owner::TESObjectDOOR_Activate(Ref* reference, Ref* activator, int arg3, int arg4, int arg5)
 {
     if (!reference || reference->Disabled())
         return false;
@@ -38600,11 +38638,11 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
         Ref* destination = FUN_004b8e70(reference, activator);
         if (!destination)
         {
-            FUN_0061b850(DAT_00f4e9ec, 0,
+            Interface_ShowMessage(DAT_00f4e9ec, 0,
                                   &DAT_00dc0c38, 0, DAT_00dbcbd0);
             return false;
         }
-        FUN_004b7e20(reference, destination);
+        TESObjectDOOR_LinkRandomTeleportDoors(reference, destination);
         teleport = reference->TESObjectREFR_GetTeleport();
         if (!teleport)
             return false;
@@ -38632,16 +38670,16 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
                     {
                         Info* statePart1 = reference->FUN_004e7690();
                         float skillPart1 = 0.0f;
-                        FUN_00543420(32, DAT_0107a104, &skillPart1);
+                        BGSEntryPoint_HandleEntryPoint(32, DAT_0107a104, &skillPart1);
                         if (statePart1 &&
-                            (statePart1->object->FUN_0041ece0(reference) == 5 || statePart1->object->REFR_LOCK_IsBroken()))
+                            (statePart1->object->REFR_LOCK_GetLockLevel(reference) == 5 || statePart1->object->REFR_LOCK_IsBroken()))
                         {
-                            FUN_0061b850(DAT_00f64f14, 0,
+                            Interface_ShowMessage(DAT_00f64f14, 0,
                                                   &DAT_00dc9e98, 0, DAT_00dbcbd0);
-                            FUN_0061a730(18);
+                            Interface_PlayMenuSound(18);
                         }
                         else
-                            FUN_00619dd0(reference, 0, 0);
+                            Interface_CreateLockPickMenu(reference, 0, 0);
                         return false;
                     }
                     else if (!hasSkeleton)
@@ -38650,7 +38688,7 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
                     {
                         Ref* animationPart1 = actor->v1e4();
                         if (animationPart1)
-                            animationPart1->FUN_00460090(1, 0);
+                            animationPart1->Animation_SpecialIdleFree(1, 0);
                         TESIdleManager_SetUsedItem(DAT_01071684);
                         TESIdleManager_SetUsedItemActivate(1);
                         TESIdleManager_SetUsedItemLevel(1);
@@ -38675,11 +38713,11 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
                         statePart3->Clear();
                         reference->TESObjectREFR_AddLockChange();
                     }
-                    DAT_011790c8->FUN_00bcfcd0(&DAT_00dc9f04, 0x121).FUN_00bd00c0();
+                    DAT_011790c8->BSAudio_GetSoundHandleByName(&DAT_00dc9f04, 0x121).BSSoundHandle_Play();
                     char message[256];
                     FUN_00403230(message, 255, DAT_00f64f2c,
                                  lockA->object->Name());
-                    FUN_0061b850(message, 0, &DAT_00dc9ed0, 0, DAT_00dbcbd0);
+                    Interface_ShowMessage(message, 0, &DAT_00dc9ed0, 0, DAT_00dbcbd0);
                     ((Ref*)DAT_01070998)->TESObjectREFR_Activate(DAT_0107a104, 0, 0, 1);
                     DAT_01070998 = 0;
                     return true;
@@ -38691,16 +38729,16 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
                 {
                     Info* statePart4 = reference->FUN_004e7690();
                     float skillPart2_2 = 0.0f;
-                    FUN_00543420(32, DAT_0107a104, &skillPart2_2);
+                    BGSEntryPoint_HandleEntryPoint(32, DAT_0107a104, &skillPart2_2);
                     if (statePart4 &&
-                        (statePart4->object->FUN_0041ece0(reference) == 5 || statePart4->object->REFR_LOCK_IsBroken()))
+                        (statePart4->object->REFR_LOCK_GetLockLevel(reference) == 5 || statePart4->object->REFR_LOCK_IsBroken()))
                     {
-                        FUN_0061b850(DAT_00f64f14, 0,
+                        Interface_ShowMessage(DAT_00f64f14, 0,
                                               &DAT_00dc9e98, 0, DAT_00dbcbd0);
-                        FUN_0061a730(18);
+                        Interface_PlayMenuSound(18);
                     }
                     else
-                        FUN_00619dd0(reference, 0, 0);
+                        Interface_CreateLockPickMenu(reference, 0, 0);
                     return false;
                 }
                 else if (!hasSkeleton)
@@ -38709,7 +38747,7 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
                 {
                     Ref* animationPart2 = actor->v1e4();
                     if (animationPart2)
-                        animationPart2->FUN_00460090(1, 0);
+                        animationPart2->Animation_SpecialIdleFree(1, 0);
                     TESIdleManager_SetUsedItem(DAT_01071684);
                     TESIdleManager_SetUsedItemActivate(1);
                     TESIdleManager_SetUsedItemLevel(1);
@@ -38729,7 +38767,7 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
     }
     if (teleport && actor)
     {
-        if (!(DAT_0107a104)->FUN_0076c8e0() && !process1->unk28 && process1->v608() != 4)
+        if (!(DAT_0107a104)->PlayerCharacter_IsSleepingorResting() && !process1->unk28 && process1->v608() != 4)
         {
             if (GetSound() && reference && reference->v1d0())
             {
@@ -38743,7 +38781,7 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
                     Vec position = *reference->v1f4();
                     sound.FUN_00bd0290(position.x, position.y, position.z);
                 }
-                sound.FUN_00bd00c0(0);
+                sound.BSSoundHandle_Play(0);
                 if (actor == DAT_0107a104 && !DAT_011790c8->busy06)
                     for (int i = 0; i < 4; ++i)
                         DAT_011790c8->FUN_00bcfe20(0);
@@ -38754,8 +38792,8 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
             else
                 return false;
         }
-        Ref* cell = teleport->FUN_00423840();
-        int world = teleport->FUN_00423850();
+        Ref* cell = teleport->DoorTeleportData_GetTeleportCell();
+        int world = teleport->DoorTeleportData_GetTeleportWorldSpace();
         actor->GetProcess()->v134(reference);
         if (actor == DAT_0107a104)
         {
@@ -38768,18 +38806,18 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
         }
         else
         {
-            activator->FUN_004eeae0(teleport->FUN_00bd8090());
+            activator->TESObjectREFR_SetLocationOnReference(teleport->FUN_00bd8090());
             if (cell && DAT_0107a0d8->TES_IsCellLoaded(cell, 0))
             {
                 activator->FUN_004e8750(teleport->FUN_00bd81e0()->z);
-                activator->FUN_004e8710(0.0f);
+                activator->TESObjectREFR_SetAngleOnReferenceX(0.0f);
             }
             else
-                activator->FUN_004e8710(DAT_00db9568);
+                activator->TESObjectREFR_SetAngleOnReferenceX(DAT_00db9568);
             Ref* actorAgain = reinterpret_cast<Ref*>(dynamic_cast<Actor*>(reinterpret_cast<TESObjectREFR*>(activator)));
             if (actorAgain)
-                actorAgain->FUN_006f7f40(0);
-            FUN_004ee3e0(activator, cell, world);
+                actorAgain->Actor_SetForceUpdateQuest(0);
+            TESObjectREFR_MoveRefToNewSpace(activator, cell, world);
         }
     }
     else
@@ -38790,7 +38828,7 @@ bool Owner::FUN_004b92b0(Ref* reference, Ref* activator, int arg3, int arg4, int
             statePart6->Clear();
             reference->TESObjectREFR_AddLockChange();
         }
-        FUN_0044e120(reference, activator);
+        BGSOpenCloseForm_HandleActivate(reference, activator);
     }
     return true;
 }
@@ -38803,11 +38841,11 @@ namespace f3m_004afea0 {
 extern char DAT_00f46078[];
 extern char DAT_00f460a8[];
 extern char DAT_00f4af34[];
-struct Rnd { unsigned int FUN_0086c4b0(int max); };
+struct Rnd { unsigned int BSRandom_UnsignedInt(int max); };
 Rnd* __cdecl FUN_0044a2d0();
 inline Rnd* rng() { Rnd* g = FUN_0044a2d0(); return g; }
-struct Str { const char* FUN_004037f0(); };
-int __cdecl FUN_0044f5b0(const char* s);
+struct Str { const char* EffectItemList_GetAssociatedSkill(); };
+int __cdecl CombatProcedureMove_GetType(const char* s);
 struct Form { void* vt; };
 struct Entry { Form* form; unsigned short count; unsigned short level; };
 struct Node { Entry* data; Node* next; };
@@ -38833,7 +38871,7 @@ void LevList::FUN_004afea0(int id, unsigned short level, Form** outForm, unsigne
     *outCount = 0;
     Chance* ch = &chance;
     unsigned char none = ch->GetChanceNone();
-    if (none > 0 && (int)(rng()->FUN_0086c4b0(-1) % 100) < (int)none)
+    if (none > 0 && (int)(rng()->BSRandom_UnsignedInt(-1) % 100) < (int)none)
         return;
     unsigned int num = 1;
     Node* best = 0;
@@ -38843,7 +38881,7 @@ void LevList::FUN_004afea0(int id, unsigned short level, Form** outForm, unsigne
         LevForm* lf = (LevForm*)__RTDynamicCast(e->form, 0, DAT_00f46078, DAT_00f460a8, 0);
         int lvl = e->level;
         if (lvl > (int)level) break;
-        if (lf && FUN_0044f5b0(lf->name.FUN_004037f0()) != id) break;
+        if (lf && CombatProcedureMove_GetType(lf->name.EffectItemList_GetAssociatedSkill()) != id) break;
         if (lvl > maxLevel && (maxLevel == 0 || !ch->FUN_00456970())) {
             num = 1;
             best = node;
@@ -38853,7 +38891,7 @@ void LevList::FUN_004afea0(int id, unsigned short level, Form** outForm, unsigne
         }
     }
     if (!best) return;
-    unsigned int r = rng()->FUN_0086c4b0(-1) % num;
+    unsigned int r = rng()->BSRandom_UnsignedInt(-1) % num;
     Node* node = best;
     while (r != 0) {
         node = node->next;
@@ -38985,10 +39023,10 @@ struct This6 {
   unsigned int unknown40;
   unsigned int unknown44;
   WaterData6 data48;
-  void FUN_00454410(Rec6* r);
+  void TESForm_LoadForm_2(Rec6* r);
   void TESForm_SetInitialized(int v);
   void TESForm_LoadData(Rec6* r, void* buf, int size);
-  bool FUN_004a6030(Rec6* rec);
+  bool BGSPlaceableWater_Load(Rec6* rec);
   unsigned int& Flags() { return data48.flags; }
 };
 
@@ -39165,19 +39203,19 @@ struct Rec6 {
   char TESFile_GetTESForm();
   int TESFile_GetTESChunk();
   bool TESFile_NextChunk();
-  void FUN_00447d60(void* buf, int size);
+  void TESFile_GetChunkData_2(void* buf, int size);
 };
 
-void __cdecl FUN_00458210(void* dst, Rec6* r);
+void __cdecl TESModel_LoadModelChunk(void* dst, Rec6* r);
 
 struct Pair6 { unsigned short a; unsigned int b; };
 
 // pdb: BGSPlaceableWater::Load | BGSPlaceableWater.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool This6::FUN_004a6030(Rec6* rec) {
+bool This6::BGSPlaceableWater_Load(Rec6* rec) {
     if (rec->TESFile_GetTESForm() != 0x23) return false;
     v018();
-    FUN_00454410(rec);
+    TESForm_LoadForm_2(rec);
     TESForm_SetInitialized(0);
     int token = rec->TESFile_GetTESChunk();
     while (token) {
@@ -39187,7 +39225,7 @@ bool This6::FUN_004a6030(Rec6* rec) {
             break;
         case 0x44494445: {
             char* buf = (char*)_alloca(rec->unk25c);
-            rec->FUN_00447d60(buf, 0x200);
+            rec->TESFile_GetChunkData_2(buf, 0x200);
             v134(buf);
             break; }
         case 0x41544144: {
@@ -39207,10 +39245,10 @@ bool This6::FUN_004a6030(Rec6* rec) {
             break; }
         case 0x4c444f4d:
         case 0x54444f4d:
-            FUN_00458210(&unknown30, rec);
+            TESModel_LoadModelChunk(&unknown30, rec);
             break;
         case 0x4d414e44: {
-            rec->FUN_00447d60(&data48.flags, 8);
+            rec->TESFile_GetChunkData_2(&data48.flags, 8);
             if (rec->unk254 < 9) Flags() &= 0xbfffffff;
             if (rec->unk299) {
                 data48.Swap();
@@ -39231,7 +39269,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 namespace n4b2830 {
 struct Ref {
     const char* FUN_004f5730();
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 struct ModelEntry {
     int unk00;
@@ -39244,8 +39282,8 @@ struct ModelHandle {
     ~ModelHandle() { if (entry) InterlockedDecrement(&entry->refCount); }
 };
 struct Manager {
-    void FUN_00429640(const char* path, bool a, bool b);
-    bool FUN_00427200(const char* path, ModelHandle* out);
+    void ModelLoader_ReleaseModel(const char* path, bool a, bool b);
+    bool ModelLoader_FindModel(const char* path, ModelHandle* out);
 };
 extern Manager* DAT_0106ca70;
 extern int DAT_010707e0;
@@ -39254,19 +39292,19 @@ struct Form;
 extern Form* DAT_01071644;
 extern Form* DAT_0107166c;
 const char* __cdecl FUN_004522f0(Form* form, Ref* ref);
-const char* __cdecl FUN_00457c30(Form* form);
+const char* __cdecl TESModel_GetModel(Form* form);
 
 struct Form {
     void* vtbl;
     unsigned char typeID;
-    void FUN_004b26a0(Ref* ref, char* out);
+    void TESObject_GetScaledModelFileName(Ref* ref, char* out);
     void FUN_00555c10();
-    void FUN_004b2830(Ref* ref);
+    void TESObject_UnClone3D(Ref* ref);
 };
 
 // pdb: TESObject::UnClone3D | TESObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRequester
-void Form::FUN_004b2830(Ref* ref)
+void Form::TESObject_UnClone3D(Ref* ref)
 {
     if (this == DAT_01071644 || this == DAT_0107166c)
         ref = 0;
@@ -39276,22 +39314,22 @@ void Form::FUN_004b2830(Ref* ref)
     if (!path)
         path = FUN_004522f0(this, ref);
     if (!path)
-        path = FUN_00457c30(this);
+        path = TESModel_GetModel(this);
     if (path && *path) {
-        if (ref && ref->FUN_004e6d80() != 1.0f) {
+        if (ref && ref->TESObjectREFR_GetScale() != 1.0f) {
             char buffer[260];
-            FUN_004b26a0(ref, buffer);
-            DAT_0106ca70->FUN_00429640(buffer, true, true);
+            TESObject_GetScaledModelFileName(ref, buffer);
+            DAT_0106ca70->ModelLoader_ReleaseModel(buffer, true, true);
             ModelHandle handle;
-            bool loaded = DAT_0106ca70->FUN_00427200(buffer, &handle) && handle.entry->count > 0;
+            bool loaded = DAT_0106ca70->ModelLoader_FindModel(buffer, &handle) && handle.entry->count > 0;
             if (!loaded) {
-                DAT_0106ca70->FUN_00429640(path, true, true);
+                DAT_0106ca70->ModelLoader_ReleaseModel(path, true, true);
                 --DAT_010707e0;
             } else {
                 --DAT_010707e4;
             }
         } else {
-            DAT_0106ca70->FUN_00429640(path, true, true);
+            DAT_0106ca70->ModelLoader_ReleaseModel(path, true, true);
         }
     }
     if (typeID == 0x2a)
@@ -39476,7 +39514,7 @@ struct FormFile2346
 
     unsigned char TESFile_GetTESForm();
     int TESFile_GetTESChunk();
-    bool FUN_00447d60(void* destination, unsigned int size);
+    bool TESFile_GetChunkData_2(void* destination, unsigned int size);
     bool TESFile_NextChunk();
 };
 
@@ -39498,7 +39536,7 @@ struct Shader2346
     int unk34;
     int unk38;
     int unk3c;
-    void FUN_004ab1b0();
+    void SimpleCombatStyleData_Endian();
 };
 
 struct Texture2346
@@ -39526,7 +39564,7 @@ struct Texture2346
     int unk50;
     int unk54;
     int unk58;
-    void FUN_004ab2e0();
+    void CombatStyleData_Endian();
 };
 
 struct Color2346
@@ -39552,7 +39590,7 @@ struct Color2346
     int unk48;
     int unk4c;
     int unk50;
-    void FUN_004ab230();
+    void AdvancedCombatStyleData_Endian();
 };
 
 struct Form2346
@@ -39639,20 +39677,20 @@ struct Form2346
     Shader2346 shader;
     Texture2346 texture;
     Color2346 color;
-    void FUN_00454410(FormFile2346* file);
+    void TESForm_LoadForm_2(FormFile2346* file);
     void TESForm_SetInitialized(bool initializing);
-    bool FUN_004ab460(FormFile2346* file);
+    bool TESCombatStyle_Load(FormFile2346* file);
 };
 
 // pdb: TESCombatStyle::Load | TESCombatStyle.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Form2346::FUN_004ab460(FormFile2346* file)
+bool Form2346::TESCombatStyle_Load(FormFile2346* file)
 {
     if (file->TESFile_GetTESForm() != 0x4a)
         return false;
 
     Reset();
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     TESForm_SetInitialized(false);
 
     int chunk;
@@ -39663,32 +39701,32 @@ bool Form2346::FUN_004ab460(FormFile2346* file)
         case 0x44494445:
         {
             char* editorID = static_cast<char*>(_alloca(file->chunkSize));
-            file->FUN_00447d60(editorID, 0x200);
+            file->TESFile_GetChunkData_2(editorID, 0x200);
             SetEditorID(editorID);
             break;
         }
         case 0x44415343:
-            file->FUN_00447d60(&color, 0x54);
+            file->TESFile_GetChunkData_2(&color, 0x54);
             if (file->endian)
-                color.FUN_004ab230();
+                color.AdvancedCombatStyleData_Endian();
             break;
         case 0x444e424f:
             ReadBounds(file);
             break;
         case 0x44545343:
-            file->FUN_00447d60(&texture, 0x5c);
+            file->TESFile_GetChunkData_2(&texture, 0x5c);
             if (file->endian)
-                texture.FUN_004ab2e0();
+                texture.CombatStyleData_Endian();
             break;
         case 0x44535343:
-            file->FUN_00447d60(&shader, 0x40);
+            file->TESFile_GetChunkData_2(&shader, 0x40);
             if (file->endian)
             {
                 unsigned int size = file->chunkSize;
                 char saved[0x40];
                 if (size < 0x40)
                     FUN_00bffa60(saved, &shader, 0x40);
-                shader.FUN_004ab1b0();
+                shader.SimpleCombatStyleData_Endian();
                 if (size < 0x40)
                     FUN_00bffa60(reinterpret_cast<char*>(&shader) + size, saved + size, 0x40 - size);
             }
@@ -39883,10 +39921,10 @@ struct RecordReader {
     unsigned char TESFile_GetTESForm();
     int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    void FUN_00447d60(void*, unsigned int);
-    void FUN_00448800(unsigned int*);
+    void TESFile_GetChunkData_2(void*, unsigned int);
+    void TESFile_GetChunkData_3(unsigned int*);
     void TESFile_GetChunkData(unsigned short*);
-    void ReadChunkInt(unsigned int* p) { FUN_00448800(p); }
+    void ReadChunkInt(unsigned int* p) { TESFile_GetChunkData_3(p); }
     void ReadChunkData(unsigned short* p) { TESFile_GetChunkData(p); }
     unsigned int GetField25C() { return chunkSize; }
     unsigned short FUN_00403570() { return version; }
@@ -39914,17 +39952,17 @@ struct Model {
     unsigned int unk018;
     unsigned int unk01c;
 };
-void __cdecl FUN_004580b0(Model*, RecordReader*);
-void __cdecl FUN_00459450(Model*, RecordReader*);
-void __cdecl FUN_00458210(Model*, RecordReader*);
-void __cdecl FUN_00456560(void*, RecordReader*);
-void __cdecl FUN_0044c110(void*, RecordReader*);
+void __cdecl TESModel_LoadModelTextureChunk(Model*, RecordReader*);
+void __cdecl TESModelTextureSwap_LoadModelTextureSwapChunk(Model*, RecordReader*);
+void __cdecl TESModel_LoadModelChunk(Model*, RecordReader*);
+void __cdecl TESFullName_LoadFullNameChunk(void*, RecordReader*);
+void __cdecl BGSDestructibleObjectForm_LoadChunk(void*, RecordReader*);
 struct Icon {
     unsigned int vtable;
     unsigned int text;
     unsigned short length, capacity;
-    bool FUN_004019c0(const char*, unsigned int);
-    void AssignTextureName(const char* p) { ((Icon*)((char*)this+4))->FUN_004019c0(p,0); }
+    bool BSStringT_Set(const char*, unsigned int);
+    void AssignTextureName(const char* p) { ((Icon*)((char*)this+4))->BSStringT_Set(p,0); }
 };
 struct MessageIcon {
     unsigned int unk000;
@@ -39937,7 +39975,7 @@ struct MessageIcon {
 struct ScriptPart {
     unsigned int vtable, script, unk08;
     void SetScript(unsigned int id) { script=id; }
-    void FUN_0045a740(ClothingLoader*);
+    void TESScriptableForm_InitItem(ClothingLoader*);
 };
 struct EnchantPart {
     unsigned int vtable, enchantment;
@@ -40059,19 +40097,19 @@ struct ClothingLoader {
     MessageIcon messageIcon[2];
     Model modelRDT;
     EquipPart equip;
-    void FUN_00454410(RecordReader*);
+    void TESForm_LoadForm_2(RecordReader*);
     void TESForm_SetInitialized(int);
     void TESForm_LoadData(RecordReader*,int,int);
-    bool FUN_004b6740(RecordReader*);
+    bool TESObjectCLOT_Load(RecordReader*);
 };
 // pdb: TESObjectCLOT::Load | TESObjectCLOT.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool ClothingLoader::FUN_004b6740(RecordReader* reader)
+bool ClothingLoader::TESObjectCLOT_Load(RecordReader* reader)
 {
     unsigned char marker = reader->TESFile_GetTESForm();
     if (marker != 0x1a)
         return false;
-    FUN_00454410(reader);
+    TESForm_LoadForm_2(reader);
     TESForm_SetInitialized(0);
     int chunk;
     while ((chunk = reader->TESFile_GetTESChunk()) != 0)
@@ -40080,7 +40118,7 @@ bool ClothingLoader::FUN_004b6740(RecordReader* reader)
         {
         case 0x44494445: {
             char* pEditorId = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(pEditorId, 0x200);
+            reader->TESFile_GetChunkData_2(pEditorId, 0x200);
             SetEditorID_AtRuntime(pEditorId);
             break;
         }
@@ -40089,14 +40127,14 @@ bool ClothingLoader::FUN_004b6740(RecordReader* reader)
             break;
         }
         case 0x4c4c5546: {
-            FUN_00456560(this ? (void*)((char*)this + 0x30) : 0, reader);
+            TESFullName_LoadFullNameChunk(this ? (void*)((char*)this + 0x30) : 0, reader);
             break;
         }
         case 0x49524353: {
             unsigned int formID = 0;
             reader->ReadChunkInt(&formID);
             script.SetScript(formID);
-            script.FUN_0045a740(this);
+            script.TESScriptableForm_InitItem(this);
             break;
         }
         case 0x4d544945:
@@ -40117,7 +40155,7 @@ bool ClothingLoader::FUN_004b6740(RecordReader* reader)
             if (reader->FUN_00403570() < 11)
             {
                 unsigned int bipedData;
-                reader->FUN_00447d60(&bipedData, 4);
+                reader->TESFile_GetChunkData_2(&bipedData, 4);
                 if (reader->FUN_00401680())
                     reinterpret_cast<BipedFlags*>(&bipedData)->SwapLegacy();
                 this->bipedFlags = ((unsigned char*)&bipedData)[2];
@@ -40125,7 +40163,7 @@ bool ClothingLoader::FUN_004b6740(RecordReader* reader)
             }
             else
             {
-                reader->FUN_00447d60(&this->partMask, 8);
+                reader->TESFile_GetChunkData_2(&this->partMask, 8);
                 if (reader->FUN_00401680())
                     reinterpret_cast<BipedFlags*>(&this->partMask)->SwapModern();
             }
@@ -40134,101 +40172,101 @@ bool ClothingLoader::FUN_004b6740(RecordReader* reader)
         }
         case 0x54434d42: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->modelRDT.SetModelFilePath(buffer);
             break;
         }
         case 0x4c444f4d: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->bipedModel[0].SetModelFilePath(buffer);
             break;
         }
         case 0x54444f4d: {
-            FUN_004580b0(&this->bipedModel[0], reader);
+            TESModel_LoadModelTextureChunk(&this->bipedModel[0], reader);
             break;
         }
         case 0x53444f4d: {
-            FUN_00459450(&this->bipedModel[0], reader);
+            TESModelTextureSwap_LoadModelTextureSwapChunk(&this->bipedModel[0], reader);
             break;
         }
         case 0x44444f4d: {
-            FUN_00458210(&this->bipedModel[0], reader);
+            TESModel_LoadModelChunk(&this->bipedModel[0], reader);
             break;
         }
         case 0x44534f4d: {
-            FUN_00458210(&this->bipedModel[1], reader);
+            TESModel_LoadModelChunk(&this->bipedModel[1], reader);
             break;
         }
         case 0x32444f4d: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->groundModel[0].SetModelFilePath(buffer);
             break;
         }
         case 0x54324f4d: {
-            FUN_004580b0(&this->groundModel[0], reader);
+            TESModel_LoadModelTextureChunk(&this->groundModel[0], reader);
             break;
         }
         case 0x53324f4d: {
-            FUN_00459450(&this->groundModel[0], reader);
+            TESModelTextureSwap_LoadModelTextureSwapChunk(&this->groundModel[0], reader);
             break;
         }
         case 0x4e4f4349: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->icon[0].AssignTextureName(buffer);
             break;
         }
         case 0x4f43494d: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->messageIcon[0].SetMessageIconTextureName(buffer);
             break;
         }
         case 0x3243494d: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->messageIcon[1].SetMessageIconTextureName(buffer);
             break;
         }
         case 0x33444f4d: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->bipedModel[1].SetModelFilePath(buffer);
             break;
         }
         case 0x54334f4d: {
-            FUN_004580b0(&this->bipedModel[1], reader);
+            TESModel_LoadModelTextureChunk(&this->bipedModel[1], reader);
             break;
         }
         case 0x53334f4d: {
-            FUN_00459450(&this->bipedModel[1], reader);
+            TESModelTextureSwap_LoadModelTextureSwapChunk(&this->bipedModel[1], reader);
             break;
         }
         case 0x34444f4d: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->groundModel[1].SetModelFilePath(buffer);
             break;
         }
         case 0x54344f4d: {
-            FUN_004580b0(&this->groundModel[1], reader);
+            TESModel_LoadModelTextureChunk(&this->groundModel[1], reader);
             break;
         }
         case 0x53344f4d: {
-            FUN_00459450(&this->groundModel[1], reader);
+            TESModelTextureSwap_LoadModelTextureSwapChunk(&this->groundModel[1], reader);
             break;
         }
         case 0x324f4349: {
             char* buffer = (char*)_alloca(reader->GetField25C());
-            reader->FUN_00447d60(buffer, 0);
+            reader->TESFile_GetChunkData_2(buffer, 0);
             this->icon[1].AssignTextureName(buffer);
             break;
         }
         case 0x44545344:
         case 0x54534544: {
-            FUN_0044c110(this ? (void*)((char*)this + 0x144) : 0, reader);
+            BGSDestructibleObjectForm_LoadChunk(this ? (void*)((char*)this + 0x144) : 0, reader);
             break;
         }
         case 0x50595445: {
@@ -40429,7 +40467,7 @@ unsigned int unk28c;
 unsigned int unk290;
 unsigned int unk294;
 unsigned char unk298; unsigned char unk299; unsigned short unk29a;
-unsigned char TESFile_GetTESForm(); int TESFile_GetTESChunk(); bool TESFile_NextChunk(); void FUN_00447d60(void*,unsigned int); void FUN_00448800(unsigned int*); void TESFile_GetChunkData(unsigned int*);
+unsigned char TESFile_GetTESForm(); int TESFile_GetTESChunk(); bool TESFile_NextChunk(); void TESFile_GetChunkData_2(void*,unsigned int); void TESFile_GetChunkData_3(unsigned int*); void TESFile_GetChunkData(unsigned int*);
 };
 struct ModelPart {
 virtual void unkV0();
@@ -40447,12 +40485,12 @@ int unk14;
 int unk18;
 int unk1c;
 };
-struct IconPart { int unk00; int unk04; void FUN_004019c0(const char*,unsigned int); };
+struct IconPart { int unk00; int unk04; void BSStringT_Set(const char*,unsigned int); };
 struct PathPart { int unk00; int unk04; void FUN_0044dad0(const char*); };
-struct ScriptPart { int unk00; int unk04; int unk08; int unk0c; void FUN_0045a740(void*); };
+struct ScriptPart { int unk00; int unk04; int unk08; int unk0c; void TESScriptableForm_InitItem(void*); };
 struct LegacyBody { unsigned short flags; unsigned char data; unsigned char unk03; };
-void __cdecl FUN_00458210(ModelPart*,RecordFile*); void __cdecl FUN_00459450(ModelPart*,RecordFile*); void __cdecl FUN_004580b0(ModelPart*,RecordFile*);
-void __cdecl FUN_00456560(void*,RecordFile*); void __cdecl FUN_0044c110(void*,RecordFile*);
+void __cdecl TESModel_LoadModelChunk(ModelPart*,RecordFile*); void __cdecl TESModelTextureSwap_LoadModelTextureSwapChunk(ModelPart*,RecordFile*); void __cdecl TESModel_LoadModelTextureChunk(ModelPart*,RecordFile*);
+void __cdecl TESFullName_LoadFullNameChunk(void*,RecordFile*); void __cdecl BGSDestructibleObjectForm_LoadChunk(void*,RecordFile*);
 struct ArmorRecord {
 virtual void unkV0();
 virtual void unkV1();
@@ -40584,48 +40622,48 @@ unsigned int unk16c;
 unsigned int unk170;
 unsigned int unk174;
 unsigned short unk178; unsigned char unk17a; unsigned char unk17b;
-void FUN_00454410(RecordFile*); void TESForm_SetInitialized(int); unsigned int FUN_00454fe0(); void TESForm_LoadData(RecordFile*,void*,unsigned int); bool FUN_004b5010(RecordFile*);
+void TESForm_LoadForm_2(RecordFile*); void TESForm_SetInitialized(int); unsigned int TESForm_GetDataSizeAdded(); void TESForm_LoadData(RecordFile*,void*,unsigned int); bool TESObjectARMO_Load(RecordFile*);
 };
 // pdb: TESObjectARMO::Load | TESObjectARMO.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool ArmorRecord::FUN_004b5010(RecordFile* file) {
+bool ArmorRecord::TESObjectARMO_Load(RecordFile* file) {
 if (file->TESFile_GetTESForm()!=0x18) return false;
-FUN_00454410(file); TESForm_SetInitialized(0);
+TESForm_LoadForm_2(file); TESForm_SetInitialized(0);
 int chunk=file->TESFile_GetTESChunk();
 while(chunk) { switch(chunk) {
-case 0x32444f4d: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); model2.Set(text); break; }
-case 0x33444f4d: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); model3.Set(text); break; }
-case 0x34444f4d: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); model4.Set(text); break; }
-case 0x4c444f4d: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); model.Set(text); break; }
-case 0x54434d42: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); bmc.Set(text); break; }
-case 0x3243494d: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); mic2.FUN_0044dad0(text); break; }
-case 0x4f43494d: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); mico.FUN_0044dad0(text); break; }
-case 0x324f4349: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); icon2.FUN_004019c0(text,0); break; }
-case 0x4e4f4349: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); icon.FUN_004019c0(text,0); break; }
-case 0x44444f4d: FUN_00458210(&model,file); break;
-case 0x44534f4d: FUN_00458210(&model3,file); break;
-case 0x53324f4d: FUN_00459450(&model2,file); break;
-case 0x53334f4d: FUN_00459450(&model3,file); break;
-case 0x53344f4d: FUN_00459450(&model4,file); break;
-case 0x53444f4d: FUN_00459450(&model,file); break;
-case 0x54324f4d: FUN_004580b0(&model2,file); break;
-case 0x54334f4d: FUN_004580b0(&model3,file); break;
-case 0x54344f4d: FUN_004580b0(&model4,file); break;
-case 0x54444f4d: FUN_004580b0(&model,file); break;
-case 0x41544144: { if(file->unk25c-FUN_00454fe0()==2) { ShortData data; data.rating=0; TESForm_LoadData(file,&data,2); if(file->unk299) data.rating=swapShort(data.rating); unk178=data.rating; unk17a=0; } else TESForm_LoadData(file,0,0); break; }
-case 0x44494445: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0x200); SetEditor(text); break; }
+case 0x32444f4d: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); model2.Set(text); break; }
+case 0x33444f4d: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); model3.Set(text); break; }
+case 0x34444f4d: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); model4.Set(text); break; }
+case 0x4c444f4d: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); model.Set(text); break; }
+case 0x54434d42: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); bmc.Set(text); break; }
+case 0x3243494d: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); mic2.FUN_0044dad0(text); break; }
+case 0x4f43494d: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); mico.FUN_0044dad0(text); break; }
+case 0x324f4349: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); icon2.BSStringT_Set(text,0); break; }
+case 0x4e4f4349: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); icon.BSStringT_Set(text,0); break; }
+case 0x44444f4d: TESModel_LoadModelChunk(&model,file); break;
+case 0x44534f4d: TESModel_LoadModelChunk(&model3,file); break;
+case 0x53324f4d: TESModelTextureSwap_LoadModelTextureSwapChunk(&model2,file); break;
+case 0x53334f4d: TESModelTextureSwap_LoadModelTextureSwapChunk(&model3,file); break;
+case 0x53344f4d: TESModelTextureSwap_LoadModelTextureSwapChunk(&model4,file); break;
+case 0x53444f4d: TESModelTextureSwap_LoadModelTextureSwapChunk(&model,file); break;
+case 0x54324f4d: TESModel_LoadModelTextureChunk(&model2,file); break;
+case 0x54334f4d: TESModel_LoadModelTextureChunk(&model3,file); break;
+case 0x54344f4d: TESModel_LoadModelTextureChunk(&model4,file); break;
+case 0x54444f4d: TESModel_LoadModelTextureChunk(&model,file); break;
+case 0x41544144: { if(file->unk25c-TESForm_GetDataSizeAdded()==2) { ShortData data; data.rating=0; TESForm_LoadData(file,&data,2); if(file->unk299) data.rating=swapShort(data.rating); unk178=data.rating; unk17a=0; } else TESForm_LoadData(file,0,0); break; }
+case 0x44494445: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0x200); SetEditor(text); break; }
 case 0x444e424f: ReadBounds(file); break;
-case 0x49524353: { unsigned int value=0; file->FUN_00448800(&value); script.unk04=value; script.FUN_0045a740(this); break; }
-case 0x4c504552: { unsigned int value=0; file->FUN_00448800(&value); unk160=value; break; }
-case 0x4c504942: { unsigned int value=0; file->FUN_00448800(&value); unk168=value; break; }
-case 0x4d414e5a: { unsigned int value=0; file->FUN_00448800(&value); unk174=value; break; }
-case 0x4d414e59: { unsigned int value=0; file->FUN_00448800(&value); unk170=value; break; }
-case 0x4d414e45: case 0x4d544945: { unsigned int value=0; file->FUN_00448800(&value); unk4c=value; break; }
-case 0x50595445: { unsigned int value=0; file->FUN_00448800(&value); unk158=value; break; }
-case 0x4c4c5546: FUN_00456560(this ? &unk30 : 0,file); break;
-case 0x4d414e44: { *(unsigned int*)&unk178=0; file->FUN_00447d60(&unk178,4); if(file->unk299) unk178=swapShort(unk178); break; }
-case 0x54444d42: { if(file->unk254<11) { LegacyBody legacy; file->FUN_00447d60(&legacy,4); if(file->unk299) legacy.flags=swapShort(legacy.flags); unk78=legacy.data; unk74=legacy.flags; } else { file->FUN_00447d60(&unk74,8); if(file->unk299) unk74=_byteswap_ulong(unk74); } unk78&=0xef; break; }
-case 0x54534544: case 0x44545344: FUN_0044c110(this ? &bmc.unk18 : 0,file); break;
+case 0x49524353: { unsigned int value=0; file->TESFile_GetChunkData_3(&value); script.unk04=value; script.TESScriptableForm_InitItem(this); break; }
+case 0x4c504552: { unsigned int value=0; file->TESFile_GetChunkData_3(&value); unk160=value; break; }
+case 0x4c504942: { unsigned int value=0; file->TESFile_GetChunkData_3(&value); unk168=value; break; }
+case 0x4d414e5a: { unsigned int value=0; file->TESFile_GetChunkData_3(&value); unk174=value; break; }
+case 0x4d414e59: { unsigned int value=0; file->TESFile_GetChunkData_3(&value); unk170=value; break; }
+case 0x4d414e45: case 0x4d544945: { unsigned int value=0; file->TESFile_GetChunkData_3(&value); unk4c=value; break; }
+case 0x50595445: { unsigned int value=0; file->TESFile_GetChunkData_3(&value); unk158=value; break; }
+case 0x4c4c5546: TESFullName_LoadFullNameChunk(this ? &unk30 : 0,file); break;
+case 0x4d414e44: { *(unsigned int*)&unk178=0; file->TESFile_GetChunkData_2(&unk178,4); if(file->unk299) unk178=swapShort(unk178); break; }
+case 0x54444d42: { if(file->unk254<11) { LegacyBody legacy; file->TESFile_GetChunkData_2(&legacy,4); if(file->unk299) legacy.flags=swapShort(legacy.flags); unk78=legacy.data; unk74=legacy.flags; } else { file->TESFile_GetChunkData_2(&unk74,8); if(file->unk299) unk74=_byteswap_ulong(unk74); } unk78&=0xef; break; }
+case 0x54534544: case 0x44545344: BGSDestructibleObjectForm_LoadChunk(this ? &bmc.unk18 : 0,file); break;
 case 0x4d414e41: case 0x544d4145: { unsigned int value=0; file->TESFile_GetChunkData(&value); unk50=value; break; }
 default: break;
 }
@@ -40635,14 +40673,14 @@ if(!file->TESFile_NextChunk()) break; chunk=file->TESFile_GetTESChunk();
 }   // namespace f3m_004b5010
 
 // @f3 0x004a08a0
-// Proposed name (inferred, medium confidence): TESRegionDataSound::Save
+// name: inferred, medium confidence: TESRegionDataSound::Save
 #include <stdlib.h>
 extern bool DAT_0106dd0e;
 extern "C" void _ReadWriteBarrier(void);
 namespace n4a08a0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* memory); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
-void __cdecl FUN_00454890(unsigned int tag, unsigned int value);
+void __cdecl TESForm_AddChunk(unsigned int tag, unsigned int value);
 void __cdecl TESForm___AddChunkData(unsigned int tag, const void* data, unsigned int size);
 struct Form { int unk00; int unk04; int unk08; unsigned int formID; };
 struct SoundItem { unsigned int sound; unsigned int flags; unsigned int chance; };
@@ -40657,8 +40695,8 @@ struct FUN_004a0620 {
         chance = _byteswap_ulong(chance);
     }
 
-    static void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Node {
     FUN_004a0620* item;
@@ -40675,17 +40713,17 @@ struct RegionData {
     virtual void v20();
     virtual Form* GetMusic();
     int unk04; int unk08;
-    void FUN_0049e910();
+    void TESRegionData_Save();
 };
 struct RegionDataSound : RegionData, SoundList {
-    void FUN_004a08a0();
+    void TESRegionDataSound_Save();
 };
 
-void RegionDataSound::FUN_004a08a0()
+void RegionDataSound::TESRegionDataSound_Save()
 {
-    FUN_0049e910();
+    TESRegionData_Save();
     if (GetMusic())
-        FUN_00454890(0x4f4d4452, GetMusic()->formID);
+        TESForm_AddChunk(0x4f4d4452, GetMusic()->formID);
     unsigned int count = Count();
     if (count) {
         Node* node = &first;
@@ -40711,7 +40749,7 @@ void RegionDataSound::FUN_004a08a0()
 #include <new>
 namespace f3m_004a1d00 {
 
-struct Heap4a1d { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap4a1d { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap4a1d DAT_01090a78;
 
 struct Value4a1d {
@@ -40721,7 +40759,7 @@ struct Value4a1d {
  virtual void Combine(Value4a1d*, unsigned int);
  unsigned char exclusive, disabled, priority, unk07;
 };
-struct Filter4a1d { bool FUN_004a2a70(void*); };
+struct Filter4a1d { bool TESRegionPointList_IsInsideRegion(void*); };
 struct FilterNode4a1d { Filter4a1d* data; FilterNode4a1d* next; };
 struct Values4a1d { Value4a1d* TESRegionDataList_Find(unsigned int); };
 struct Item4a1d { int unk00,unk04; unsigned int flags; int unk0c,unk10,unk14; Values4a1d* values; FilterNode4a1d* filters; void* owner;
@@ -40742,7 +40780,7 @@ struct VptrHolder4a1d { void* vptr; };
 struct Collection4a1d : VptrHolder4a1d, Node4a1d {
  bool flag;
  __forceinline Collection4a1d() {vptr=&DAT_00dc3ad4;flag=false;}
- static void* operator new(size_t n) { return DAT_01090a78.FUN_0086b930(n); }
+ static void* operator new(size_t n) { return DAT_01090a78.MemoryManager_Allocate(n); }
  void FUN_004a1cd0(Item4a1d*);
  bool ListEquals(Collection4a1d*);
 };
@@ -40757,11 +40795,11 @@ struct Cache4a1d { Value4a1d* result; Collection4a1d* list; };
 extern Cache4a1d DAT_01070130[];
 struct Owner4a1d {
  int unk00; Node4a1d list;
- Value4a1d* FUN_004a1d00(unsigned int index,void* filter,void* owner);
+ Value4a1d* TESRegionList_GetDerivedData(unsigned int index,void* filter,void* owner);
 };
 // pdb: TESRegionList::GetDerivedData | TESRegionList.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aeFind, apPoint, apWorldSpace
-Value4a1d* Owner4a1d::FUN_004a1d00(unsigned int index,void* filter,void* owner) {
+Value4a1d* Owner4a1d::TESRegionList_GetDerivedData(unsigned int index,void* filter,void* owner) {
  bool exclusive=false;
  unsigned short highest=0;
  Value4a1d* preferred=0;
@@ -40777,7 +40815,7 @@ Value4a1d* Owner4a1d::FUN_004a1d00(unsigned int index,void* filter,void* owner) 
   if(filter) {
    FilterNode4a1d* f=item->filters;
    while(f && f->data) {
-    if(f->data->FUN_004a2a70(filter)) {candidates->FUN_004a1cd0(item);break;}
+    if(f->data->TESRegionPointList_IsInsideRegion(filter)) {candidates->FUN_004a1cd0(item);break;}
     f=f->next;
    }
   } else {
@@ -40927,10 +40965,10 @@ unsigned int unka8;
 static void* operator new(size_t n) { return FUN_0089eb90(n); }
 float GetScale() const { return unk64; }
 void SetScale(float scale) { unk64=(float)fabs(scale); }
-FUN_0082ea60(unsigned int); FUN_0082ea60* FUN_008257a0(CloneContext*); void* FUN_00824a50(void*); void* FUN_00434470(int);
+FUN_0082ea60(unsigned int); FUN_0082ea60* NiObject_Clone_2(CloneContext*); void* FUN_00824a50(void*); void* FUN_00434470(int);
 };
 struct ContextOwned { virtual ~ContextOwned(); };
-struct CloneContext { ContextOwned* first; ContextOwned* second; unsigned int unk08; unsigned int unk0c; float x,y,z; void SetScale(float scale) {x=y=z=scale;} void FUN_00471430(unsigned int); void FUN_00471550(float); CloneContext(unsigned int value){FUN_00471430(value);} CloneContext(unsigned int value,float s){FUN_00471430(value); SetScale(s);} CloneContext(float value){FUN_00471550(value);} ~CloneContext() { if(first) delete first; if(second) delete second; } };
+struct CloneContext { ContextOwned* first; ContextOwned* second; unsigned int unk08; unsigned int unk0c; float x,y,z; void SetScale(float scale) {x=y=z=scale;} void FUN_00471430(unsigned int); void BSCloningProcess_Constructor(float); CloneContext(unsigned int value){FUN_00471430(value);} CloneContext(unsigned int value,float s){FUN_00471430(value); SetScale(s);} CloneContext(float value){BSCloningProcess_Constructor(value);} ~CloneContext() { if(first) delete first; if(second) delete second; } };
 struct ParentInfo { int unk00; int unk04; int unk08; const char* unk0c; bool HasName()const{return unk0c!=0;} const char* GetName()const{return unk0c;} };
 struct ParentLink { ParentInfo* unk00; };
 struct ModelParent : FUN_0082ea60 {
@@ -41033,18 +41071,18 @@ int unk10;
 int unk14;
 int unk18;
 SceneForm* base; SceneForm* GetBase() const{return base;}
-void FUN_00454010(bool); float FUN_004e6d80(); const char* FUN_004e9a10();
+void FUN_00454010(bool); float TESObjectREFR_GetScale(); const char* TESObjectREFR_GetFullName();
 };
 struct ScaleValue {float value;ScaleValue(float x):value(x){}};
-__forceinline bool SameScale(float x, ModelReference* reference) {ScaleValue saved(x);return reference->FUN_004e6d80()==saved.value;}
+__forceinline bool SameScale(float x, ModelReference* reference) {ScaleValue saved(x);return reference->TESObjectREFR_GetScale()==saved.value;}
 struct ExtraState { int unk00; int unk04; int unk08; unsigned int flags; unsigned char HasFlag(unsigned char bit) const { return (unsigned char)(flags>>bit)&1; } };
 struct PathLookup { int FUN_0044dbf0(void*); };
-PathLookup* __cdecl FUN_00424d50(void*,const char*); bool __cdecl FUN_00478250(FUN_0082ea60*); bool __cdecl TESHavokUtilities_Should3DRagDoll(ModelReference*,FUN_0082ea60*); bool __cdecl TESModelTextureSwap_HasTextureSwap(ModelForm*,ModelReference*); bool __cdecl FUN_004ec6c0(FUN_0082ea60*); inline int __cdecl DebugPrint(const char*,...) { return 0; }
+PathLookup* __cdecl BSFaceGenMorphData_DynamicCast(void*,const char*); bool __cdecl HasMorpherController_2(FUN_0082ea60*); bool __cdecl TESHavokUtilities_Should3DRagDoll(ModelReference*,FUN_0082ea60*); bool __cdecl TESModelTextureSwap_HasTextureSwap(ModelForm*,ModelReference*); bool __cdecl FindEmittanceProperty(FUN_0082ea60*); inline int __cdecl DebugPrint(const char*,...) { return 0; }
 inline bool NeedsClone(ModelReference* ref,FUN_0082ea60* node) { return !TESHavokUtilities_Should3DRagDoll(ref,node); }
 extern ModelForm* DAT_01071644; extern ModelForm* DAT_0107166c; extern void* DAT_0116d6e0; extern void* DAT_0106e838; extern int DAT_010707e0; extern TransformMatrix DAT_00f72574; extern unsigned int DAT_0108ec68; extern unsigned int DAT_0108ec6c; extern unsigned int DAT_0108ec70; extern char DAT_01091f04; extern const char DAT_00dc8e08[], DAT_00dc8dd0[];
 struct FUN_004250d0 { unsigned int unk00; volatile long references; volatile long uses; FUN_0082ea60* node; void IncRefCount() {InterlockedIncrement(&references);} void DecRefCount() {InterlockedDecrement(&references);}
-FUN_004250d0(const char*,FUN_0082ea60*); void FUN_00425030(); ~FUN_004250d0(){FUN_00425030();} static void* operator new(size_t n) { return f3m_004a1050::DAT_01090a78.FUN_0086b930(n); } static void operator delete(void* p) { f3m_004a1050::DAT_01090a78.FUN_0086ba60(p); } };
-struct ModelCache { void FUN_00427200(const char*,NiPointer<FUN_004250d0>*); bool FUN_00424850(const char*,FUN_004250d0*); }; extern ModelCache* DAT_0106ca70;
+FUN_004250d0(const char*,FUN_0082ea60*); void FUN_00425030(); ~FUN_004250d0(){FUN_00425030();} static void* operator new(size_t n) { return f3m_004a1050::DAT_01090a78.MemoryManager_Allocate(n); } static void operator delete(void* p) { f3m_004a1050::DAT_01090a78.MemoryManager_Deallocate(p); } };
+struct ModelCache { void ModelLoader_FindModel(const char*,NiPointer<FUN_004250d0>*); bool FUN_00424850(const char*,FUN_004250d0*); }; extern ModelCache* DAT_0106ca70;
 struct ForcedCloner { FUN_0082ea60* FUN_00435e70(FUN_0082ea60*,const CloneContext*); }; extern ForcedCloner* DAT_0107a0d8;
 struct ModelForm {
 virtual void unkV00();
@@ -41143,11 +41181,11 @@ virtual void unkV170();
 virtual FUN_0082ea60* Load(ModelReference*);
 unsigned char type; unsigned char unk05; unsigned short unk06; unsigned int flags;
 unsigned char HasFlag(unsigned char bit) const { return (unsigned char)(flags>>bit)&1; }
-FUN_0082ea60* FUN_004b2df0(ModelReference*,bool); void FUN_004b26a0(ModelReference*,char*);
+FUN_0082ea60* TESBoundObject_Clone3D_2(ModelReference*,bool); void TESObject_GetScaledModelFileName(ModelReference*,char*);
 };
 // pdb: TESBoundObject::Clone3D | TESObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pRequester, deepCopy
-FUN_0082ea60* ModelForm::FUN_004b2df0(ModelReference* reference,bool force) {
+FUN_0082ea60* ModelForm::TESBoundObject_Clone3D_2(ModelReference* reference,bool force) {
 FUN_0082ea60* result=0;
 if(this==DAT_01071644 || this==DAT_0107166c) reference=0;
 FUN_0082ea60* original=Load(reference);
@@ -41158,12 +41196,12 @@ if(!force && original->unk04==1) {
 bool checkOriginal=true;
 switch(type) {
 case 0x15: case 0x2b:
- if(FUN_00478250(original)) force=true;
+ if(HasMorpherController_2(original)) force=true;
  checkOriginal=false; break;
 case 0x1c: {
  FUN_0082ea60* parent=original->AsNode();
  if(parent && parent->FUN_00434470(0) && ((ParentLink*)parent->unka0)->unk00->HasName()) {
-  PathLookup* found=FUN_00424d50(&DAT_01091f04,((ParentLink*)parent->unka0)->unk00->GetName());
+  PathLookup* found=BSFaceGenMorphData_DynamicCast(&DAT_01091f04,((ParentLink*)parent->unka0)->unk00->GetName());
   if(found && found->FUN_0044dbf0(DAT_0106e838)) checkOriginal=false;
  }
  break;
@@ -41174,18 +41212,18 @@ default: checkOriginal=!TESHavokUtilities_Should3DRagDoll(reference,original); b
 }
 if(checkOriginal) {
  ExtraState* state=(ExtraState*)original->FUN_00824a50(DAT_0116d6e0);
- if(!(state && state->HasFlag(4)) && !TESModelTextureSwap_HasTextureSwap(this,reference) && !FUN_004ec6c0(original)) {
+ if(!(state && state->HasFlag(4)) && !TESModelTextureSwap_HasTextureSwap(this,reference) && !FindEmittanceProperty(original)) {
   if(!reference || SameScale(original->unk64,reference)) {result=original;goto reset_result;}
  }
 }
 }
-{ float scale=1.0f; if(reference) scale=reference->FUN_004e6d80(); float sourceScale=original->unk64; if(sourceScale==scale) scale=1.0f; else if(scale==0.0f) { DebugPrint(DAT_00dc8e08,reference->FUN_004e9a10()); scale=1.0f; }
+{ float scale=1.0f; if(reference) scale=reference->TESObjectREFR_GetScale(); float sourceScale=original->unk64; if(sourceScale==scale) scale=1.0f; else if(scale==0.0f) { DebugPrint(DAT_00dc8e08,reference->TESObjectREFR_GetFullName()); scale=1.0f; }
 CloneContext context((unsigned int)0x101,scale);
-if(force) { FUN_0082ea60* clone=DAT_0107a0d8->FUN_00435e70(original,&context); if(clone && clone->AsNode()) result=clone->AsNode(); else { FUN_0082ea60* node=new FUN_0082ea60(0); node->Attach(clone,true); result=node; } } else result=original->FUN_008257a0(&context);
+if(force) { FUN_0082ea60* clone=DAT_0107a0d8->FUN_00435e70(original,&context); if(clone && clone->AsNode()) result=clone->AsNode(); else { FUN_0082ea60* node=new FUN_0082ea60(0); node->Attach(clone,true); result=node; } } else result=original->NiObject_Clone_2(&context);
 if(scale!=1.0f && original->GetScale()==1.0f) {
-result->SetScale(scale); char key[260]; FUN_004b26a0(reference,key); NiPointer<FUN_004250d0> entry; DAT_0106ca70->FUN_00427200(key,&entry);
-FUN_004250d0* cached=entry.m_pObject; if(!cached) { entry=new FUN_004250d0(key,result); InterlockedIncrement(&entry->uses); if(!DAT_0106ca70->FUN_00424850(key,entry.m_pObject)) { FUN_004250d0* failed=entry.m_pObject; if(failed) { entry=(FUN_004250d0*)0; delete failed; } } else ++DAT_010707e0; CloneContext unitContext(1.0f); result=result->FUN_008257a0(&unitContext); }
-else { if(cached->node) { volatile double cachedScale=cached->node->GetScale(); if(reference->FUN_004e6d80()==cachedScale) return LoadAgain(reference,force); }
+result->SetScale(scale); char key[260]; TESObject_GetScaledModelFileName(reference,key); NiPointer<FUN_004250d0> entry; DAT_0106ca70->ModelLoader_FindModel(key,&entry);
+FUN_004250d0* cached=entry.m_pObject; if(!cached) { entry=new FUN_004250d0(key,result); InterlockedIncrement(&entry->uses); if(!DAT_0106ca70->FUN_00424850(key,entry.m_pObject)) { FUN_004250d0* failed=entry.m_pObject; if(failed) { entry=(FUN_004250d0*)0; delete failed; } } else ++DAT_010707e0; CloneContext unitContext(1.0f); result=result->NiObject_Clone_2(&unitContext); }
+else { if(cached->node) { volatile double cachedScale=cached->node->GetScale(); if(reference->TESObjectREFR_GetScale()==cachedScale) return LoadAgain(reference,force); }
 DebugPrint(DAT_00dc8dd0,key); }
 }
 }
@@ -41223,7 +41261,7 @@ struct Manager
     unsigned int unk00;
     unsigned short unk04;
     bool blocked;
-    void FUN_00bd0030(const char*, unsigned int, Resource*);
+    void BSAudio_Precache_3(const char*, unsigned int, Resource*);
 };
 extern Manager* DAT_011790c8;
 struct Request
@@ -41288,25 +41326,25 @@ struct FUN_00aa5fa0
 struct Node
 {
     BSPlayerDistanceCheckController* FUN_00825200(const int*);
-    void FUN_00825110(BSPlayerDistanceCheckController*);
+    void NiObjectNET_RemoveController(BSPlayerDistanceCheckController*);
     FUN_00aa5fa0* FUN_00824a50(const char*);
-    void FUN_008248c0(const char*, FUN_00aa5fa0*);
+    void NiObjectNET_AddExtraData(const char*, FUN_00aa5fa0*);
 };
 struct Owner
 {
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0c; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1c; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2c; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3c; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4c; unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5c; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6c; unsigned int unk70; unsigned int unk74;
     NiPointer<Resource> resource;
     unsigned int unk7c, unk80, flags;
-    Node* FUN_004b2380(Request*);
+    Node* TESBoundObject_Clone3D(Request*);
     Node* TESObjectDOOR_Clone3D(Request*);
 };
 
 // pdb: TESObjectDOOR::Clone3D | TESObjectDOOR.obj | fnv360_0721_beta, udata + bridge(vtable|vtable) + skyrim(caller_sim), high
 Node* Owner::TESObjectDOOR_Clone3D(Request* request)
 {
-    Node* node = FUN_004b2380(request);
+    Node* node = TESBoundObject_Clone3D(request);
     if (resource && !DAT_011790c8->blocked)
-        DAT_011790c8->FUN_00bd0030(resource->GetName(), 0x121, resource);
+        DAT_011790c8->BSAudio_Precache_3(resource->GetName(), 0x121, resource);
     if (node)
     {
         BSPlayerDistanceCheckController* controller = node->FUN_00825200(&DAT_0107b324);
@@ -41323,12 +41361,12 @@ Node* Owner::TESObjectDOOR_Clone3D(Request* request)
             if (!extra)
             {
                 extra = new FUN_00aa5fa0;
-                node->FUN_008248c0(DAT_0116d6e0, extra);
+                node->NiObjectNET_AddExtraData(DAT_0116d6e0, extra);
             }
             extra->flags |= 1;
         }
         else if (controller)
-            node->FUN_00825110(controller);
+            node->NiObjectNET_RemoveController(controller);
     }
     return node;
 }
@@ -41345,12 +41383,12 @@ struct File {
     char m299;
     unsigned char TESFile_GetTESForm();
     unsigned int TESFile_GetTESChunk();
-    void FUN_00447d60(void* buf, int size);
+    void TESFile_GetChunkData_2(void* buf, int size);
     bool TESFile_NextChunk();
 };
 struct Model { char pad[0xc]; };
-struct Data { void FUN_004abb60(); };
-unsigned int __cdecl FUN_00b27590();
+struct Data { void EffectShaderData_Endian(); };
+unsigned int __cdecl ParticleShader_GetNumParticles();
 void __cdecl TESTexture_LoadTextureChunk(Model* p, File* f);
 struct Form {
     virtual void v000();
@@ -41440,19 +41478,19 @@ struct Form {
     Model m14c;
     Model m158;
     Model m164;
-    void FUN_00454410(File* f);
+    void TESForm_LoadForm_2(File* f);
     void TESForm_SetInitialized(int a);
     void TESForm_LoadData(File* f, void* p, int size);
-    bool FUN_004ac1c0(File* f);
+    bool TESEffectShader_Load(File* f);
 };
 // pdb: TESEffectShader::Load | TESEffectShader.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Form::FUN_004ac1c0(File* f)
+bool Form::TESEffectShader_Load(File* f)
 {
     if (f->TESFile_GetTESForm() != 0x4f)
         return false;
     InitDefaults();
-    FUN_00454410(f);
+    TESForm_LoadForm_2(f);
     TESForm_SetInitialized(0);
     for (int sig = f->TESFile_GetTESChunk(); sig; sig = f->TESFile_GetTESChunk())
     {
@@ -41460,10 +41498,10 @@ bool Form::FUN_004ac1c0(File* f)
         {
         case 0x41544144:
             if (f->m299)
-                m18.FUN_004abb60();
+                m18.EffectShaderData_Endian();
             TESForm_LoadData(f, &m18, 0x134);
             if (f->m299)
-                m18.FUN_004abb60();
+                m18.EffectShaderData_Endian();
             break;
         case 0x374d414e:
             TESTexture_LoadTextureChunk(&m164, f);
@@ -41480,7 +41518,7 @@ bool Form::FUN_004ac1c0(File* f)
         case 0x44494445:
         {
             char* buf = (char*)_alloca(f->m25c);
-            f->FUN_00447d60(buf, 0x200);
+            f->TESFile_GetChunkData_2(buf, 0x200);
             SetEditorID(buf);
             break;
         }
@@ -41489,9 +41527,9 @@ bool Form::FUN_004ac1c0(File* f)
             break;
     }
     if (m94 <= 1.0f && m94 > 0.0f)
-        m94 *= (float)FUN_00b27590();
+        m94 *= (float)ParticleShader_GetNumParticles();
     if (m98 <= 1.0f && m98 > 0.0f)
-        m98 *= (float)FUN_00b27590();
+        m98 *= (float)ParticleShader_GetNumParticles();
     return true;
 }
 }
@@ -41508,15 +41546,15 @@ struct File {
     int m25c;
     unsigned char TESFile_GetTESForm();
     int TESFile_GetTESChunk();
-    void FUN_00448800(int* out);
-    void FUN_00447d60(void* buf, int size);
+    void TESFile_GetChunkData_3(int* out);
+    void TESFile_GetChunkData_2(void* buf, int size);
     bool TESFile_NextChunk();
 };
 struct Model {
     char pad[0x20];
-    void FUN_00459340(void* buf, int size, unsigned short v);
+    void TESModelTextureSwap_UnpackTextureSwapChunkData(void* buf, int size, unsigned short v);
 };
-void __cdecl FUN_00458210(Model* m, File* f);
+void __cdecl TESModel_LoadModelChunk(Model* m, File* f);
 struct Form {
     virtual void v000();
     virtual void v001();
@@ -41599,16 +41637,16 @@ struct Form {
     char pad04[0x14];
     Model m18;
     int m38;
-    void FUN_00454410(File* f);
-    bool FUN_004b4190(File* f);
+    void TESForm_LoadForm_2(File* f);
+    bool TESObjectANIO_Load(File* f);
 };
 // pdb: TESObjectANIO::Load | TESObjectANIO.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Form::FUN_004b4190(File* f)
+bool Form::TESObjectANIO_Load(File* f)
 {
     if (f->TESFile_GetTESForm() != 0x4d)
         return false;
-    FUN_00454410(f);
+    TESForm_LoadForm_2(f);
     for (int sig = f->TESFile_GetTESChunk(); sig; sig = f->TESFile_GetTESChunk())
     {
         switch (sig)
@@ -41619,21 +41657,21 @@ bool Form::FUN_004b4190(File* f)
         case 0x44534f4d:
         {
             Form* self = this;
-            FUN_00458210(self ? &self->m18 : 0, f);
+            TESModel_LoadModelChunk(self ? &self->m18 : 0, f);
             break;
         }
         case 0x53444f4d:
         {
             int size = f->m25c;
             char* buf = (char*)_alloca(size);
-            f->FUN_00447d60(buf, size);
-            m18.FUN_00459340(buf, size, f->m254);
+            f->TESFile_GetChunkData_2(buf, size);
+            m18.TESModelTextureSwap_UnpackTextureSwapChunkData(buf, size, f->m254);
             break;
         }
         case 0x41544144:
         {
             int v = 0;
-            f->FUN_00448800(&v);
+            f->TESFile_GetChunkData_3(&v);
             m38 = v;
             break;
         }
@@ -41643,7 +41681,7 @@ bool Form::FUN_004b4190(File* f)
         case 0x44494445:
         {
             char* buf = (char*)_alloca(f->m25c);
-            f->FUN_00447d60(buf, 0x200);
+            f->TESFile_GetChunkData_2(buf, 0x200);
             SetEditorID(buf);
             break;
         }
@@ -41815,14 +41853,14 @@ unsigned short version; unsigned short unk256;
 unsigned int unk258;
 unsigned int unk25c;
 unsigned char TESFile_GetTESForm(); unsigned int TESFile_GetTESChunk();
-void FUN_00448800(unsigned int*); void FUN_00447d60(void*,unsigned int); bool TESFile_NextChunk();
+void TESFile_GetChunkData_3(unsigned int*); void TESFile_GetChunkData_2(void*,unsigned int); bool TESFile_NextChunk();
 };
-struct ScriptPart { void FUN_0045a740(void*); };
+struct ScriptPart { void TESScriptableForm_InitItem(void*); };
 struct RefPart { void FUN_0049fac0(unsigned int*); __forceinline void assign(unsigned int value) { FUN_0049fac0(&value); } };
-struct ModelPart { void FUN_00459340(void*,unsigned int,unsigned int); };
-void __cdecl FUN_00456560(void*,Reader*);
-void __cdecl FUN_00458210(void*,Reader*);
-void __cdecl FUN_0044c110(void*,Reader*);
+struct ModelPart { void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned int,unsigned int); };
+void __cdecl TESFullName_LoadFullNameChunk(void*,Reader*);
+void __cdecl TESModel_LoadModelChunk(void*,Reader*);
+void __cdecl BGSDestructibleObjectForm_LoadChunk(void*,Reader*);
 void __cdecl TESForm_AddCompileIndex(unsigned int*,Reader*);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
 struct Obj {
@@ -41938,33 +41976,33 @@ TESSound* f7c;
 TESSound* f80;
 unsigned int f84;
 RefPart f88;
-void FUN_00454410(Reader*); void TESForm_SetInitialized(int);
+void TESForm_LoadForm_2(Reader*); void TESForm_SetInitialized(int);
 __forceinline void* full() { return this ? &f30 : 0; }
 __forceinline void* model() { return this ? &f3c : 0; }
 __forceinline void* dest() { return this ? &f68 : 0; }
-bool FUN_004b8540(Reader*);
+bool TESObjectDOOR_Load(Reader*);
 };
 // pdb: TESObjectDOOR::Load | TESObjectDOOR.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Obj::FUN_004b8540(Reader* r) {
+bool Obj::TESObjectDOOR_Load(Reader* r) {
  if(r->TESFile_GetTESForm()!=0x1c) return false;
- FUN_00454410(r); TESForm_SetInitialized(0);
+ TESForm_LoadForm_2(r); TESForm_SetInitialized(0);
  unsigned int id;
  int chunk=r->TESFile_GetTESChunk();
  while(chunk) {
  switch(chunk) {
- case 0x44494445: { char* name=(char*)_alloca(r->unk25c); r->FUN_00447d60(name,512); FUN_virtual134(name); break; }
+ case 0x44494445: { char* name=(char*)_alloca(r->unk25c); r->TESFile_GetChunkData_2(name,512); FUN_virtual134(name); break; }
  case 0x444e424f: FUN_virtuale0(r); break;
- case 0x44534f4d: case 0x4c444f4d: case 0x44444f4d: case 0x54444f4d: FUN_00458210(model(),r); break;
- case 0x4c4c5546: FUN_00456560(full(),r); break;
- case 0x49524353: {id=0; r->FUN_00448800(&id); f60=id; f5c.FUN_0045a740(this); break;}
- case 0x4d414e41: {id=0; r->FUN_00448800(&id); TESForm_AddCompileIndex(&id,r); f7c=dynamic_cast<TESSound*>(TESForm_GetFormByNumericID(id)); break;}
- case 0x4d414e53: {id=0; r->FUN_00448800(&id); TESForm_AddCompileIndex(&id,r); f78=dynamic_cast<TESSound*>(TESForm_GetFormByNumericID(id)); break;}
- case 0x4d414e46: r->FUN_00447d60(&f84,1); break;
- case 0x4d414e42: {id=0; r->FUN_00448800(&id); TESForm_AddCompileIndex(&id,r); f80=dynamic_cast<TESSound*>(TESForm_GetFormByNumericID(id)); break;}
- case 0x4d414e54: {id=0; r->FUN_00448800(&id); f88.assign(id); break;}
- case 0x44545344: case 0x54534544: FUN_0044c110(dest(),r); break;
- case 0x53444f4d: {unsigned int size=r->unk25c; void* data=_alloca(size); r->FUN_00447d60(data,size); f3c.FUN_00459340(data,size,r->version); break;}
+ case 0x44534f4d: case 0x4c444f4d: case 0x44444f4d: case 0x54444f4d: TESModel_LoadModelChunk(model(),r); break;
+ case 0x4c4c5546: TESFullName_LoadFullNameChunk(full(),r); break;
+ case 0x49524353: {id=0; r->TESFile_GetChunkData_3(&id); f60=id; f5c.TESScriptableForm_InitItem(this); break;}
+ case 0x4d414e41: {id=0; r->TESFile_GetChunkData_3(&id); TESForm_AddCompileIndex(&id,r); f7c=dynamic_cast<TESSound*>(TESForm_GetFormByNumericID(id)); break;}
+ case 0x4d414e53: {id=0; r->TESFile_GetChunkData_3(&id); TESForm_AddCompileIndex(&id,r); f78=dynamic_cast<TESSound*>(TESForm_GetFormByNumericID(id)); break;}
+ case 0x4d414e46: r->TESFile_GetChunkData_2(&f84,1); break;
+ case 0x4d414e42: {id=0; r->TESFile_GetChunkData_3(&id); TESForm_AddCompileIndex(&id,r); f80=dynamic_cast<TESSound*>(TESForm_GetFormByNumericID(id)); break;}
+ case 0x4d414e54: {id=0; r->TESFile_GetChunkData_3(&id); f88.assign(id); break;}
+ case 0x44545344: case 0x54534544: BGSDestructibleObjectForm_LoadChunk(dest(),r); break;
+ case 0x53444f4d: {unsigned int size=r->unk25c; void* data=_alloca(size); r->TESFile_GetChunkData_2(data,size); f3c.TESModelTextureSwap_UnpackTextureSwapChunkData(data,size,r->version); break;}
  }
  if(!r->TESFile_NextChunk()) break;
  chunk=r->TESFile_GetTESChunk();
@@ -42134,8 +42172,8 @@ unsigned GetChunkSize(){return chunkSize;}
     unsigned short GetFormVersion(){return version;}
     int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    bool FUN_00448800(unsigned int*);
-    bool FUN_00447d60(void*, unsigned int);
+    bool TESFile_GetChunkData_3(unsigned int*);
+    bool TESFile_GetChunkData_2(void*, unsigned int);
 };
 extern "C" void* __cdecl _alloca(unsigned int);
 class BGSListForm;
@@ -42221,7 +42259,7 @@ class TESForm
     virtual void v12c();
     virtual void v130();
     virtual void SetEditorID(const char*);
-    void FUN_00454410(TESFile*);
+    void TESForm_LoadForm_2(TESFile*);
     void TESForm_SetInitialized(bool);
     void TESForm_LoadData(TESFile*, void*, unsigned short);
     unsigned char m_ucFormType;
@@ -42254,12 +42292,12 @@ class TESFullName
 class TESFullNameLoader
 {
   public:
-    static void FUN_00456560(TESFullName*, TESFile*);
+    static void TESFullName_LoadFullNameChunk(TESFullName*, TESFile*);
 };
 class TESModel
 {
   public:
-    static void FUN_00458210(TESModel*, TESFile*);
+    static void TESModel_LoadModelChunk(TESModel*, TESFile*);
     void* pVtbl;
     char* m_kModelObjectsItem;
     unsigned short sLen;
@@ -42271,7 +42309,7 @@ class TESModel
 class TESModelTextureSwap : public TESModel
 {
   public:
-    bool FUN_00459340(void*, unsigned int, unsigned int);
+    bool TESModelTextureSwap_UnpackTextureSwapChunkData(void*, unsigned int, unsigned int);
     void* pSwapListHead;
     void* pSwapListNext;
 };
@@ -42288,7 +42326,7 @@ class TESScriptableForm
 {
   public:
     void FUN_006ecd40(unsigned x){m_pFormScript=(void*)x;}
-    void FUN_0045a740(TESForm*);
+    void TESScriptableForm_InitItem(TESForm*);
     void* pVtbl;
     void* m_pFormScript;
     bool bResolved;
@@ -42308,7 +42346,7 @@ class TESWeightForm
 class BGSDestructibleObjectForm
 {
   public:
-    static void __cdecl FUN_0044c110(BGSDestructibleObjectForm*, TESFile*);
+    static void __cdecl BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm*, TESFile*);
     void* pVtbl;
     void* pData;
 };
@@ -42340,14 +42378,14 @@ struct FUN_004b99f0_cobj : public TESBoundObjectBase,
                            public BGSMessageIcon,
                            public BGSPickupPutdownSounds
 {
-    bool FUN_004b99f0(TESFile* apFile);
+    bool TESObjectMISC_Load(TESFile* apFile);
 };
 // @fnv 0x004f96f0
 // pdb: TESObjectMISC::Load | TESObjectMISC.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool FUN_004b99f0_cobj::FUN_004b99f0(TESFile* apFile)
+bool FUN_004b99f0_cobj::TESObjectMISC_Load(TESFile* apFile)
 {
-    FUN_00454410(apFile);
+    TESForm_LoadForm_2(apFile);
     TESForm_SetInitialized(false);
     LocalChunkId chunkid;
     while ((chunkid = apFile->TESFile_GetTESChunk()) != 0)
@@ -42356,7 +42394,7 @@ bool FUN_004b99f0_cobj::FUN_004b99f0(TESFile* apFile)
         {
         case 0x44494445: {
             char* pEditorId = (char*)_alloca(apFile->GetChunkSize());
-            apFile->FUN_00447d60(pEditorId, 0x200);
+            apFile->TESFile_GetChunkData_2(pEditorId, 0x200);
             SetEditorID(pEditorId);
             break;
         }
@@ -42364,19 +42402,19 @@ bool FUN_004b99f0_cobj::FUN_004b99f0(TESFile* apFile)
             LoadBoundObject(apFile);
             break;
         case 0x4c4c5546:
-            TESFullNameLoader::FUN_00456560(this, apFile);
+            TESFullNameLoader::TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 0x4c444f4d:
         case 0x54444f4d:
         case 0x44534f4d:
         case 0x44444f4d:
-            TESModel::FUN_00458210(this, apFile);
+            TESModel::TESModel_LoadModelChunk(this, apFile);
             break;
         case 0x53444f4d: {
             unsigned int uiChunkSize = apFile->GetChunkSize();
             void* pChunkData = _alloca(uiChunkSize);
-            apFile->FUN_00447d60(pChunkData, uiChunkSize);
-            TESModelTextureSwap::FUN_00459340(pChunkData, uiChunkSize, apFile->GetFormVersion());
+            apFile->TESFile_GetChunkData_2(pChunkData, uiChunkSize);
+            TESModelTextureSwap::TESModelTextureSwap_UnpackTextureSwapChunkData(pChunkData, uiChunkSize, apFile->GetFormVersion());
             break;
         }
         case 0x4e4f4349:
@@ -42387,27 +42425,27 @@ bool FUN_004b99f0_cobj::FUN_004b99f0(TESFile* apFile)
             break;
         case 0x49524353: {
             unsigned int tempint = 0;
-            apFile->FUN_00448800(&tempint);
+            apFile->TESFile_GetChunkData_3(&tempint);
             TESScriptableForm::FUN_006ecd40(tempint);
-            TESScriptableForm::FUN_0045a740(this);
+            TESScriptableForm::TESScriptableForm_InitItem(this);
             break;
         }
         case 0x54534544:
         case 0x44545344:
-            BGSDestructibleObjectForm::FUN_0044c110(this, apFile);
+            BGSDestructibleObjectForm::BGSDestructibleObjectForm_LoadChunk(this, apFile);
             break;
         case 0x41544144:
             TESForm_LoadData(apFile, 0, 0);
             break;
         case 0x4d414e59: {
             unsigned int itempint = 0;
-            apFile->FUN_00448800(&itempint);
+            apFile->TESFile_GetChunkData_3(&itempint);
             pPickUpSound = (void*)itempint;
             break;
         }
         case 0x4d414e5a: {
             unsigned int itempint = 0;
-            apFile->FUN_00448800(&itempint);
+            apFile->TESFile_GetChunkData_3(&itempint);
             pPutDownSound = (void*)itempint;
             break;
         }
@@ -42421,6 +42459,7 @@ bool FUN_004b99f0_cobj::FUN_004b99f0(TESFile* apFile)
 }   // namespace f3m_004b99f0
 
 // @f3 0x004a0690
+// name: medium confidence, the symbol link and a separate reading agree
 extern const double DAT_00dc3780;
 namespace f3m_004a0690 {
 namespace n4a0690 {
@@ -42443,12 +42482,12 @@ struct Value {
     unsigned char f5;
     unsigned char f6;
     void FUN_0049e960(unsigned char v);
-    void FUN_004a0690(Value* o, int enable);
+    void TESRegionDataSound_BlendInto(Value* o, int enable);
 };
 
 // pdb: TESRegionDataSound::BlendInto | TESRegionDataSound.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: apRegionData, aiTotalBlending
-void Value::FUN_004a0690(Value* o, int enable)
+void Value::TESRegionDataSound_BlendInto(Value* o, int enable)
 {
     if (!o || o->GetType() != 7 || !enable)
         return;
@@ -42494,14 +42533,14 @@ void Value::FUN_004a0690(Value* o, int enable)
 namespace n4b2830 {
 // pdb: TESObject::GetScaledModelFileName | TESObject.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apRef, apScaledFileName
-void Form::FUN_004b26a0(Ref* ref, char* out) {
+void Form::TESObject_GetScaledModelFileName(Ref* ref, char* out) {
     int unk;
     const char* name;
     if (!ref || !(name = ref->FUN_004f5730())) {
         name = FUN_004522f0(this, ref);
-        if (!name) name = FUN_00457c30(this);
+        if (!name) name = TESModel_GetModel(this);
     }
-    float f = ref->FUN_004e6d80() * 100.0f;
+    float f = ref->TESObjectREFR_GetScale() * 100.0f;
     int i = fnv_FloatToInt(f);
     int __cdecl FUN_00403230(char* buf, unsigned int size, const char* fmt, ...);
     FUN_00403230(out, 0x104, "%s%i", name, i);
@@ -42580,16 +42619,17 @@ FUN_004a6250::FUN_004a6250() {
 }   // namespace f3m_004a6250
 
 // @f3 0x004bbca0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004bbca0 {
 namespace f3m_004bbca0 {
 struct Matrix3 {
     float m[3][3];
-    void FUN_004bbca0(float angle);
+    void NiMatrix3_MakeXRotation(float angle);
 };
 
 // pdb: NiMatrix3::MakeXRotation | TESObjectWEAP.obj | fnv360_0721_beta, call_gap, low, conflict (skyrim: hkVector4::setXYZ)
 // pdb params: fAngle
-void Matrix3::FUN_004bbca0(float angle)
+void Matrix3::NiMatrix3_MakeXRotation(float angle)
 {
     float s, c;
     fnv_SinCos(angle, s, c);
@@ -42623,7 +42663,7 @@ struct L_self_4a8bb0 {
     unsigned char unk99;
 };
 struct L_target_40_4a8bb0 {
-    signed char FUN_0040bc20();
+    signed char ExtraDataList_GetTerminalLockState();
 };
 struct L_target_4a8bb0 {
     int unk00; int unk04; int unk08; int unk0C;
@@ -42631,7 +42671,7 @@ struct L_target_4a8bb0 {
     int unk20; int unk24; int unk28; int unk2C;
     int unk30; int unk34; int unk38; int unk3C;
     L_target_40_4a8bb0 sub40;
-    int FUN_004ec070(int value);
+    int TESObjectREFR_GetCalcLevel(int value);
 };
 struct L_global_4a8bb0 {
     unsigned short Actor_GetLevel();
@@ -42641,14 +42681,14 @@ extern float FUN_00f4d910;
 
 // pdb: BGSTerminal::GetHackDifficultyLockLevel | BGSTerminal.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: ConcreteFormFactory<class BGSTalkingActivator,26>::ConcreteFormFactory<class BGSTalkingActivator,26>)
 // pdb params: apRef
-int __thiscall f3m_004a8c50::FUN_004a8c50_Obj::FUN_004a8bb0(int target)
+int __thiscall f3m_004a8c50::FUN_004a8c50_Obj::BGSTerminal_GetHackDifficultyLockLevel(int target)
 {
     using namespace f3m_004a8c50;
     L_self_4a8bb0* self = (L_self_4a8bb0*)this;
     L_target_4a8bb0* tgt = (L_target_4a8bb0*)target;
 
     signed char val;
-    if (!tgt || (val = tgt->sub40.FUN_0040bc20()) < 0) {
+    if (!tgt || (val = tgt->sub40.ExtraDataList_GetTerminalLockState()) < 0) {
         val = self->unk98;
     }
 
@@ -42656,7 +42696,7 @@ int __thiscall f3m_004a8c50::FUN_004a8c50_Obj::FUN_004a8bb0(int target)
     if (self->unk99 & 1) {
         unsigned int modifier;
         if (tgt) {
-            modifier = tgt->FUN_004ec070(0);
+            modifier = tgt->TESObjectREFR_GetCalcLevel(0);
         } else {
             modifier = ((L_global_4a8bb0*)(void*)DAT_0107a104)->Actor_GetLevel();
         }
@@ -42668,14 +42708,15 @@ int __thiscall f3m_004a8c50::FUN_004a8c50_Obj::FUN_004a8bb0(int target)
 }
 
 // @f3 0x004a0ac0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004a0ac0 {
 extern char DAT_00f46078;
 extern char DAT_00f47b10;
-void* __cdecl FUN_00c0050a(void* object, int zero, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int zero, char* from, char* to, int isReference);
 void __cdecl TESForm_AddCompileIndex(unsigned int* formID, void* file);
 void* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
-struct DataHandler { unsigned int FUN_0043bc60(unsigned int formID); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
+struct DataHandler { unsigned int TESDataHandler_GetSound(unsigned int formID); };
 extern DataHandler* DAT_0106cdcc;
 extern Heap DAT_01090a78;
 struct File {
@@ -42848,8 +42889,8 @@ struct File {
     unsigned char unk298;
     unsigned char swap299;
     int TESFile_GetTESChunk();
-    void FUN_00447d60(void* buffer, unsigned int size);
-    void FUN_00448800(unsigned int* formID);
+    void TESFile_GetChunkData_2(void* buffer, unsigned int size);
+    void TESFile_GetChunkData_3(unsigned int* formID);
 };
 inline void Swap32(unsigned int* p) { *p = _byteswap_ulong(*p); }
 inline void Swap32r(unsigned int& v) { v = _byteswap_ulong(v); }
@@ -42861,30 +42902,30 @@ struct Owner {
     int unk04;
     unsigned int unk08;
     List list0c;
-    bool FUN_004a0ac0(File* file);
+    bool TESRegionDataSound_LoadRegionDataSound(File* file);
 };
 }
-inline void* __cdecl operator new(unsigned int size, f3m_004a0ac0::Heap* heap) { return heap->FUN_0086b930(size); }
-inline void __cdecl operator delete(void* p, f3m_004a0ac0::Heap* heap) { heap->FUN_0086ba60(p); }
+inline void* __cdecl operator new(unsigned int size, f3m_004a0ac0::Heap* heap) { return heap->MemoryManager_Allocate(size); }
+inline void __cdecl operator delete(void* p, f3m_004a0ac0::Heap* heap) { heap->MemoryManager_Deallocate(p); }
 
 // pdb: TESRegionDataSound::LoadRegionDataSound | TESRegionDataSound.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apFile
-bool f3m_004a0ac0::Owner::FUN_004a0ac0(File* file)
+bool f3m_004a0ac0::Owner::TESRegionDataSound_LoadRegionDataSound(File* file)
 {
     if (!file || (file->TESFile_GetTESChunk() != 0x444d4452 && file->TESFile_GetTESChunk() != 0x44534452))
         return false;
     if (file->TESFile_GetTESChunk() == 0x444d4452) {
         unsigned int value = 0;
-        file->FUN_00447d60(&value, 0);
+        file->TESFile_GetChunkData_2(&value, 0);
         return true;
     } else if (file->TESFile_GetTESChunk() == 0x4f4d4452) {
         unsigned int formID = 0;
-        file->FUN_00448800(&formID);
+        file->TESFile_GetChunkData_3(&formID);
         if (formID) {
             if (file->swap299)
                 unk08 = _byteswap_ulong(unk08);
             TESForm_AddCompileIndex(&formID, file);
-            void* music = FUN_00c0050a(TESForm_GetFormByNumericID(formID), 0, &DAT_00f46078, &DAT_00f47b10, 0);
+            void* music = __RTDynamicCast_2(TESForm_GetFormByNumericID(formID), 0, &DAT_00f46078, &DAT_00f47b10, 0);
             SetMusic(music);
             return true;
         }
@@ -42893,7 +42934,7 @@ bool f3m_004a0ac0::Owner::FUN_004a0ac0(File* file)
         if (file->size25c == 4)
             return false;
         ::FUN_004a0620* entries = new ::FUN_004a0620[count];
-        file->FUN_00447d60(entries, count * 12);
+        file->TESFile_GetChunkData_2(entries, count * 12);
         for (unsigned int i = 0; i < count; ++i) {
             ::FUN_004a0620* entry = new (&f3m_004a0ac0::DAT_01090a78) ::FUN_004a0620;
             *entry = entries[i];
@@ -42904,11 +42945,11 @@ bool f3m_004a0ac0::Owner::FUN_004a0ac0(File* file)
                 Swap32(&entry->unk08);
             }
             TESForm_AddCompileIndex(&entry->unk00, file);
-            if (entry->unk00 && DAT_0106cdcc->FUN_0043bc60(entry->unk00)) {
-                entry->unk00 = DAT_0106cdcc->FUN_0043bc60(entry->unk00);
+            if (entry->unk00 && DAT_0106cdcc->TESDataHandler_GetSound(entry->unk00)) {
+                entry->unk00 = DAT_0106cdcc->TESDataHandler_GetSound(entry->unk00);
                 list0c.FUN_0061c430(&item);
             } else {
-                f3m_004a0ac0::DAT_01090a78.FUN_0086ba60(entry);
+                f3m_004a0ac0::DAT_01090a78.MemoryManager_Deallocate(entry);
             }
         }
         delete[] entries;
@@ -42921,12 +42962,12 @@ namespace f3m_004a4c30 {
 
 extern char DAT_00f469a0, DAT_00f46078, DAT_00f46060, DAT_00f498bc, DAT_00f460fc, DAT_00dc43a0, DAT_00dc4348;
 void* __cdecl TESForm_GetFormByNumericID(unsigned int id);
-void* __cdecl FUN_00c0050a(void* form, int a2, void* classData, void* typeData, int a5);
+void* __cdecl __RTDynamicCast_2(void* form, int a2, void* classData, void* typeData, int a5);
 void __cdecl TESForm_AddCompileIndex(unsigned int* id, void* file);
 void __cdecl FUN_00887da0(const char* text, unsigned int id, const char* name, unsigned int formID);
 
 class BGSImpactData_004a4c30;
-struct Part54_4a4c30 { void FUN_00453a90(BGSImpactData_004a4c30* owner); };
+struct Part54_4a4c30 { void TESEnchantableForm_InitItem(BGSImpactData_004a4c30* owner); };
 struct Part68_4a4c30 { void TESImageSpaceModifiableForm_InitItem(BGSImpactData_004a4c30* owner); };
 
 class BGSImpactData_004a4c30 {
@@ -43029,45 +43070,45 @@ public:
     unsigned int GetFormID() const { return formID0C; }
     void* TESForm_GetFile(int index);
     void TESForm_SetInitialized(bool value);
-    void FUN_004a4c30();
+    void BGSExplosion_InitItem();
 };
 
 // pdb: BGSExplosion::InitItem | BGSExplosion.obj | fnv360_0822_retail, vtable, medium
-void BGSImpactData_004a4c30::FUN_004a4c30()
+void BGSImpactData_004a4c30::BGSExplosion_InitItem()
 {
     if (!Initialized()) {
         unsigned int id;
         id = (unsigned int)ptr80;
         if (id) {
             TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-            ptr80 = FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f469a0, 0);
+            ptr80 = __RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f469a0, 0);
         }
         id = (unsigned int)ptr84;
         if (id) {
             TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-            ptr84 = FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f46060, 0);
+            ptr84 = __RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f46060, 0);
         }
         id = (unsigned int)ptr94;
         if (id) {
             TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-            ptr94 = FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f46060, 0);
+            ptr94 = __RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f46060, 0);
         }
         id = (unsigned int)ptr90;
         if (id) {
             TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-            ptr90 = FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f498bc, 0);
+            ptr90 = __RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f498bc, 0);
             if (!ptr90)
                 FUN_00887da0(&DAT_00dc43a0, id, GetName(), GetFormID());
         }
         id = (unsigned int)ptr70;
         if (id) {
             TESForm_AddCompileIndex(&id, TESForm_GetFile(-1));
-            ptr70 = FUN_00c0050a(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f460fc, 0);
+            ptr70 = __RTDynamicCast_2(TESForm_GetFormByNumericID(id), 0, &DAT_00f46078, &DAT_00f460fc, 0);
             if (!ptr70)
                 FUN_00887da0(&DAT_00dc4348, id, GetName(), GetFormID());
         }
         part68.TESImageSpaceModifiableForm_InitItem(this);
-        part54.FUN_00453a90(this);
+        part54.TESEnchantableForm_InitItem(this);
         TESForm_SetInitialized(true);
     }
 }
@@ -43089,10 +43130,10 @@ struct Bound4b2220 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
     Pt4b2220 min;
     Pt4b2220 max;
-    float FUN_004b2220();
+    float TESBoundObject_GetBoundSize();
 };
 // pdb: TESBoundObject::GetBoundSize | TESObject.obj | fnv360_0822_debug, caller, medium
-float Bound4b2220::FUN_004b2220() {
+float Bound4b2220::TESBoundObject_GetBoundSize() {
     Pt4b2220 delta=min-max;
     unsigned int sum=delta.LengthSquared();
     float len = (float)sqrt((double)(int)sum);
@@ -43148,26 +43189,26 @@ struct Ctrl {
 
     float FUN_004aced0(float x, float y, float z, int flags);
     float FUN_004acf50(float x, float y, float z, int flags);
-    float FUN_004abf50(float t);
-    float FUN_004abf00(float time);
-    void FUN_004ad060(ObjP* p, float b, float c, float d, int flags);
+    float TESEffectShader_CalculateFillEffectPulse(float t);
+    float TESEffectShader_CalculateEdgeEffectPulse(float time);
+    void TESEffectShader_AnimateTextureEffect(ObjP* p, float b, float c, float d, int flags);
 };
 
 // pdb: TESEffectShader::AnimateTextureEffect | TESEffectShader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pData, afTimeDelta, afAlphaTime, afTime, abFade
-void Ctrl::FUN_004ad060(ObjP* p, float b, float c, float d, int flags)
+void Ctrl::TESEffectShader_AnimateTextureEffect(ObjP* p, float b, float c, float d, int flags)
 {
     if (!p)
         return;
     p->v2C.w = FUN_004aced0(p->v2C.w, b, c, flags);
     p->v0C = p->v2C;
-    float w1 = p->v0C.w = FUN_004abf50(d) * p->v0C.w + p->v0C.w;
+    float w1 = p->v0C.w = TESEffectShader_CalculateFillEffectPulse(d) * p->v0C.w + p->v0C.w;
     w1 = w1 < DAT_00db38b0 ? 0.0 : w1;
     w1 = w1 > DAT_00db38a8 ? 1.0 : w1;
     p->v0C.w = *(volatile float*)&w1;
     p->v3C.w = FUN_004acf50(p->v3C.w, b, c, flags);
     p->v1C = p->v3C;
-    float w2 = p->v1C.w = FUN_004abf00(d) * p->v1C.w + p->v1C.w;
+    float w2 = p->v1C.w = TESEffectShader_CalculateEdgeEffectPulse(d) * p->v1C.w + p->v1C.w;
     w2 = w2 < DAT_00db38b0 ? 0.0 : w2;
     w2 = w2 > DAT_00db38a8 ? 1.0 : w2;
     p->v1C.w = *(volatile float*)&w2;
@@ -43244,8 +43285,8 @@ namespace f3m_004a2770 {
 
 class HeapObject {
 public:
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 
 extern HeapObject DAT_01090a78;
@@ -43253,8 +43294,8 @@ extern HeapObject DAT_01090a78;
 struct Entry {
     unsigned int unk00;
     unsigned int unk04;
-    static void* operator new[](unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete[](void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new[](unsigned int bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete[](void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 
 struct Node {
@@ -43264,7 +43305,7 @@ struct Node {
 
 }
 
-void __cdecl FUN_00455b30(unsigned int tag, const void* data, unsigned int count);
+void __cdecl TESForm_AddChunkArray_2(unsigned int tag, const void* data, unsigned int count);
 
 class List_004a2770 : public f3m_004a2770::Node {
 public:
@@ -43275,13 +43316,13 @@ public:
     unsigned int unk18;
     unsigned int unk1C;
     unsigned int unk20;
-    void FUN_004a2770();
+    void TESRegionPointList_Save();
 };
 
 // pdb: TESRegionPointList::Save | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
-void List_004a2770::FUN_004a2770()
+void List_004a2770::TESRegionPointList_Save()
 {
-    FUN_00454890(0x494c5052, unk20);
+    TESForm_AddChunk(0x494c5052, unk20);
 
     f3m_004a2770::Node* node = this;
     if (!next && !item)
@@ -43310,12 +43351,13 @@ void List_004a2770::FUN_004a2770()
     }
 
     if (i)
-        FUN_00455b30(0x444c5052, buffer, i * 2);
+        TESForm_AddChunkArray_2(0x444c5052, buffer, i * 2);
 
     delete[] buffer;
 }
 
 // @f3 0x004bd2d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004bd2d0 {
 namespace z4bd2d0 {
 struct Pt { float x, y, z; };
@@ -43559,33 +43601,33 @@ struct Ref {
  virtual Node* GetMagicNode(); // 0x20c
  unsigned int r1_00; unsigned int r1_04; unsigned int r1_08; unsigned int r1_0c; unsigned int r1_10; unsigned int r1_14; unsigned int r1_18; unsigned int r1_1c; unsigned int r1_20; unsigned int r1_24; Pt pos;
  unsigned int r2_00; unsigned int r2_04; unsigned int r2_08; unsigned int r2_0c; unsigned int r2_10; unsigned int r2_14; unsigned int r2_18; unsigned int r2_1c; unsigned int r2_20; unsigned int r2_24; Proc* process;
- float FUN_006f5de0();
- Node* FUN_0076ff90();
- void* FUN_0076cd20(Hand h);
+ float Actor_GetHeight();
+ Node* PlayerCharacter_GetCurrent3D();
+ void* PlayerCharacter_GetBiped_2(Hand h);
  unsigned int r3_00; unsigned int r3_04; unsigned int r3_08; unsigned int r3_0c; unsigned int r3_10; unsigned int r3_14; unsigned int r3_18; unsigned int r3_1c; unsigned int r3_20; unsigned int r3_24; unsigned int r3_28; unsigned int r3_2c; unsigned int r3_30; unsigned int r3_34; unsigned int r3_38; unsigned int r3_3c; unsigned int r3_40; unsigned int r3_44; unsigned int r3_48; unsigned int r3_4c; unsigned int r3_50; unsigned int r3_54; unsigned int r3_58; unsigned int r3_5c; unsigned int r3_60; unsigned int r3_64; unsigned int r3_68; unsigned int r3_6c; unsigned int r3_70; unsigned int r3_74; unsigned int r3_78; unsigned int r3_7c; unsigned int r3_80; unsigned int r3_84; unsigned int r3_88; unsigned int r3_8c; unsigned int r3_90; unsigned int r3_94; unsigned int r3_98; unsigned int r3_9c; unsigned int r3_a0; unsigned int r3_a4; unsigned int r3_a8; unsigned int r3_ac; unsigned int r3_b0; unsigned int r3_b4; unsigned int r3_b8; unsigned int r3_bc; unsigned int r3_c0; unsigned int r3_c4; unsigned int r3_c8; unsigned int r3_cc; unsigned int r3_d0; unsigned int r3_d4; unsigned int r3_d8; unsigned int r3_dc; unsigned int r3_e0; unsigned int r3_e4; unsigned int r3_e8; unsigned int r3_ec; unsigned int r3_f0; unsigned int r3_f4; unsigned int r3_f8; unsigned int r3_fc; unsigned int r3_100; unsigned int r3_104; unsigned int r3_108; unsigned int r3_10c; unsigned int r3_110; unsigned int r3_114; unsigned int r3_118; unsigned int r3_11c; unsigned int r3_120; unsigned int r3_124; unsigned int r3_128; unsigned int r3_12c; unsigned int r3_130; unsigned int r3_134; unsigned int r3_138; unsigned int r3_13c; unsigned int r3_140; unsigned int r3_144; unsigned int r3_148; unsigned int r3_14c; unsigned int r3_150; unsigned int r3_154; unsigned int r3_158; unsigned int r3_15c; unsigned int r3_160; unsigned int r3_164; unsigned int r3_168; unsigned int r3_16c; unsigned int r3_170; unsigned int r3_174; unsigned int r3_178; unsigned int r3_17c; unsigned int r3_180; unsigned int r3_184; unsigned int r3_188; unsigned int r3_18c; unsigned int r3_190; unsigned int r3_194; unsigned int r3_198; unsigned int r3_19c; unsigned int r3_1a0; unsigned int r3_1a4; unsigned int r3_1a8; unsigned int r3_1ac; unsigned int r3_1b0; unsigned int r3_1b4; unsigned int r3_1b8; unsigned int r3_1bc; unsigned int r3_1c0; unsigned int r3_1c4; unsigned int r3_1c8; unsigned int r3_1cc; unsigned int r3_1d0; unsigned int r3_1d4; unsigned int r3_1d8; unsigned int r3_1dc; unsigned int r3_1e0; unsigned int r3_1e4; unsigned int r3_1e8; unsigned int r3_1ec; unsigned int r3_1f0; unsigned int r3_1f4; unsigned int r3_1f8; unsigned int r3_1fc; unsigned int r3_200; unsigned int r3_204; unsigned int r3_208; unsigned int r3_20c; unsigned int r3_210; unsigned int r3_214; unsigned int r3_218; unsigned int r3_21c; unsigned int r3_220; unsigned int r3_224; unsigned int r3_228; unsigned int r3_22c; unsigned int r3_230; unsigned int r3_234; unsigned int r3_238; unsigned int r3_23c; unsigned int r3_240; unsigned int r3_244; unsigned int r3_248; unsigned int r3_24c; unsigned int r3_250; unsigned int r3_254; unsigned int r3_258; unsigned int r3_25c; unsigned int r3_260; unsigned int r3_264; unsigned int r3_268; unsigned int r3_26c; unsigned int r3_270; unsigned int r3_274; unsigned int r3_278; unsigned int r3_27c; unsigned int r3_280; unsigned int r3_284; unsigned int r3_288; unsigned int r3_28c; unsigned int r3_290; unsigned int r3_294; unsigned int r3_298; unsigned int r3_29c; unsigned int r3_2a0; unsigned int r3_2a4; unsigned int r3_2a8; unsigned int r3_2ac; unsigned int r3_2b0; unsigned int r3_2b4; unsigned int r3_2b8; unsigned int r3_2bc; unsigned int r3_2c0; unsigned int r3_2c4; unsigned int r3_2c8; unsigned int r3_2cc; unsigned int r3_2d0; unsigned int r3_2d4; unsigned int r3_2d8; unsigned int r3_2dc; unsigned int r3_2e0; unsigned int r3_2e4; unsigned int r3_2e8; unsigned int r3_2ec; unsigned int r3_2f0; unsigned int r3_2f4; unsigned int r3_2f8; unsigned int r3_2fc; unsigned int r3_300; unsigned int r3_304; unsigned int r3_308; unsigned int r3_30c; unsigned int r3_310; unsigned int r3_314; unsigned int r3_318; unsigned int r3_31c; unsigned int r3_320; unsigned int r3_324; unsigned int r3_328; unsigned int r3_32c; unsigned int r3_330; unsigned int r3_334; unsigned int r3_338; unsigned int r3_33c; unsigned int r3_340; unsigned int r3_344; unsigned int r3_348; unsigned int r3_34c; unsigned int r3_350; unsigned int r3_354; unsigned int r3_358; unsigned int r3_35c; unsigned int r3_360; unsigned int r3_364; unsigned int r3_368; unsigned int r3_36c; unsigned int r3_370; unsigned int r3_374; unsigned int r3_378; unsigned int r3_37c; unsigned int r3_380; unsigned int r3_384; unsigned int r3_388; unsigned int r3_38c; unsigned int r3_390; unsigned int r3_394; unsigned int r3_398; unsigned int r3_39c; unsigned int r3_3a0; unsigned int r3_3a4; unsigned int r3_3a8; unsigned int r3_3ac; unsigned int r3_3b0; unsigned int r3_3b4; unsigned int r3_3b8; unsigned int r3_3bc; unsigned int r3_3c0; unsigned int r3_3c4; unsigned int r3_3c8; unsigned int r3_3cc; unsigned int r3_3d0; unsigned int r3_3d4; unsigned int r3_3d8; unsigned int r3_3dc; unsigned int r3_3e0; unsigned int r3_3e4; unsigned int r3_3e8; unsigned int r3_3ec; unsigned int r3_3f0; unsigned int r3_3f4; unsigned int r3_3f8; unsigned int r3_3fc; unsigned int r3_400; unsigned int r3_404; unsigned int r3_408; unsigned int r3_40c; unsigned int r3_410; unsigned int r3_414; unsigned int r3_418; unsigned int r3_41c; unsigned int r3_420; unsigned int r3_424; unsigned int r3_428; unsigned int r3_42c; unsigned int r3_430; unsigned int r3_434; unsigned int r3_438; unsigned int r3_43c; unsigned int r3_440; unsigned int r3_444; unsigned int r3_448; unsigned int r3_44c; unsigned int r3_450; unsigned int r3_454; unsigned int r3_458; unsigned int r3_45c; unsigned int r3_460; unsigned int r3_464; unsigned int r3_468; unsigned int r3_46c; unsigned int r3_470; unsigned int r3_474; unsigned int r3_478; unsigned int r3_47c; unsigned int r3_480; unsigned int r3_484; unsigned int r3_488; unsigned int r3_48c; unsigned int r3_490; unsigned int r3_494; unsigned int r3_498; unsigned int r3_49c; unsigned int r3_4a0; unsigned int r3_4a4; unsigned int r3_4a8; unsigned int r3_4ac; unsigned int r3_4b0; unsigned int r3_4b4; unsigned int r3_4b8; unsigned int r3_4bc; unsigned int r3_4c0; unsigned int r3_4c4; unsigned int r3_4c8; unsigned int r3_4cc; unsigned int r3_4d0; unsigned int r3_4d4; unsigned int r3_4d8; unsigned int r3_4dc; unsigned int r3_4e0; unsigned int r3_4e4; unsigned int r3_4e8; unsigned int r3_4ec; unsigned int r3_4f0; unsigned int r3_4f4; unsigned int r3_4f8; unsigned int r3_4fc; unsigned int r3_500; unsigned int r3_504; unsigned int r3_508; unsigned int r3_50c; unsigned int r3_510; unsigned int r3_514; unsigned int r3_518; unsigned int r3_51c; unsigned int r3_520; unsigned int r3_524; unsigned int r3_528; unsigned int r3_52c; unsigned int r3_530; unsigned int r3_534; unsigned int r3_538; unsigned int r3_53c; unsigned int r3_540; Hand hand;
 };
 struct Weapon {
  unsigned int w_00; unsigned int w_04; unsigned int w_08; unsigned int w_0c; unsigned int w_10; unsigned int w_14; unsigned int w_18; unsigned int w_1c; unsigned int w_20; unsigned int w_24; unsigned int w_28; unsigned int w_2c; unsigned int w_30; unsigned int w_34; unsigned int w_38; unsigned int w_3c; unsigned int w_40; unsigned int w_44; unsigned int w_48; unsigned int w_4c; unsigned int w_50; unsigned int w_54; unsigned int w_58; unsigned int w_5c; unsigned int w_60; unsigned int w_64; unsigned int w_68; unsigned int w_6c; unsigned int w_70; unsigned int w_74; unsigned int w_78; unsigned int w_7c; unsigned int w_80; unsigned int w_84; unsigned int w_88; unsigned int w_8c; unsigned int w_90; unsigned int w_94; unsigned int w_98; unsigned int w_9c; unsigned int w_a0; unsigned int w_a4; unsigned int w_a8; unsigned int w_ac; unsigned int w_b0; unsigned int w_b4; unsigned int w_b8; unsigned int w_bc; unsigned int w_c0; unsigned int w_c4; unsigned int w_c8; unsigned int w_cc; unsigned int w_d0; unsigned int w_d4; unsigned int w_d8; unsigned int w_dc; unsigned int w_e0; unsigned int w_e4; unsigned int w_e8; unsigned int w_ec; unsigned int w_f0; unsigned char weaponType;
- Node* FUN_004bd280(Node* root);
- Pt* FUN_004bd2d0(Pt* __restrict out, Ref* __restrict ref);
+ Node* TESObjectWEAP_GetFireNode(Node* root);
+ Pt* TESObjectWEAP_CalculateReleasePoint(Pt* __restrict out, Ref* __restrict ref);
 };
 // pdb: TESObjectWEAP::CalculateReleasePoint | TESObjectWEAP.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apSource
-Pt* Weapon::FUN_004bd2d0(Pt* __restrict out, Ref* __restrict ref) {
+Pt* Weapon::TESObjectWEAP_CalculateReleasePoint(Pt* __restrict out, Ref* __restrict ref) {
  Ref* actor = ref->IsActor() ? ref : 0;
  Proc* proc = actor ? actor->process : 0;
  bool isPlayer = actor == (Ref*)DAT_0107a104;
  Pt* __restrict pos = *(Pt* volatile*)&out;
  *pos = ref->pos;
  Node* node;
- if (actor) pos->z += actor->FUN_006f5de0();
+ if (actor) pos->z += actor->Actor_GetHeight();
  if (actor && proc && (weaponType == 10 || weaponType == 11 || weaponType == 12)) {
   void* bone;
-  if (isPlayer) { Hand h = ((Ref*)DAT_0107a104)->hand; bone = ((Ref*)DAT_0107a104)->FUN_0076cd20(h); }
+  if (isPlayer) { Hand h = ((Ref*)DAT_0107a104)->hand; bone = ((Ref*)DAT_0107a104)->PlayerCharacter_GetBiped_2(h); }
   else bone = actor->GetWeaponBone();
   node = proc->GetWeaponNode(bone);
  } else if (proc) node = ref->GetMagicNode();
- else node = FUN_004bd280(isPlayer ? ((Ref*)DAT_0107a104)->FUN_0076ff90() : ref->GetRoot3D());
+ else node = TESObjectWEAP_GetFireNode(isPlayer ? ((Ref*)DAT_0107a104)->PlayerCharacter_GetCurrent3D() : ref->GetRoot3D());
  if (node) *pos = node->world;
  return pos;
 }
@@ -43616,11 +43658,11 @@ struct Value {
     unsigned char f5;
     unsigned char f6;
     void FUN_0049e960(unsigned char v);
-    void FUN_004a0130(Value* o, int enable);
+    void TESRegionDataMap_BlendInto(Value* o, int enable);
 };
 
 // pdb: TESRegionDataMap::BlendInto | TESRegionDataMap.obj | tesv_win, vtable_prefix, medium
-void Value::FUN_004a0130(Value* o, int enable)
+void Value::TESRegionDataMap_BlendInto(Value* o, int enable)
 {
     if (!o || o->GetType() != 4 || !enable)
         return;
@@ -43667,7 +43709,7 @@ namespace f3m_004aafb0 {
 
 extern char DAT_00f46078;
 extern char DAT_00f4985c;
-void* __cdecl FUN_00c0050a(void* object, int offset, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int offset, char* from, char* to, int isReference);
 
 class TESForm
 {
@@ -43738,19 +43780,19 @@ public:
     int unkFC;
     int unk100;
     int unk104;
-    bool FUN_00454550(TESForm* other);
+    bool TESForm_CompareAllComponents(TESForm* other);
     void* Get58() { return &unk58; }
     void* GetB4() { return &unkB4; }
     void* Get18() { return &unk18; }
-    bool FUN_004aafb0(TESForm* other);
+    bool TESCombatStyle_Compare(TESForm* other);
 };
 
 // pdb: TESCombatStyle::Compare | TESCombatStyle.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool TESForm::FUN_004aafb0(TESForm* other) {
-    TESForm* r = (TESForm*)FUN_00c0050a(other, 0, &DAT_00f46078, &DAT_00f4985c, 0);
+bool TESForm::TESCombatStyle_Compare(TESForm* other) {
+    TESForm* r = (TESForm*)__RTDynamicCast_2(other, 0, &DAT_00f46078, &DAT_00f4985c, 0);
     if (!r) return true;
-    if (FUN_00454550(r)) return true;
+    if (TESForm_CompareAllComponents(r)) return true;
     if (memcmp(&unk58, r->Get58(), 0x5c) != 0) return true;
     if (memcmp(&unkB4, &r->unkB4, 0x54) != 0) return true;
     return memcmp(&unk18, &r->unk18, 0x40);
@@ -43761,7 +43803,7 @@ bool TESForm::FUN_004aafb0(TESForm* other) {
 namespace f3m_004bdef0_draft {
 extern char DAT_00f46078;
 extern char DAT_00f46a14;
-void* __cdecl FUN_00c0050a(void* object, int zero, char* from, char* to, int isReference);
+void* __cdecl __RTDynamicCast_2(void* object, int zero, char* from, char* to, int isReference);
 struct Part {
     virtual void Unk00();
     virtual void Unk04();
@@ -43850,14 +43892,14 @@ struct Weapon {
     int unk1f8; int unk1fc;
     BSString name200;
     int unk208;
-    bool FUN_00454550(Weapon* other);
-    char FUN_004bdef0(void* object);
+    bool TESForm_CompareAllComponents(Weapon* other);
+    char TESObjectWEAP_Compare(void* object);
 };
 __forceinline char Body(Weapon* self, void* object)
 {
-    Weapon* other = (Weapon*)FUN_00c0050a(object, 0, &DAT_00f46078, &DAT_00f46a14, 0);
+    Weapon* other = (Weapon*)__RTDynamicCast_2(object, 0, &DAT_00f46078, &DAT_00f46a14, 0);
     if (!other) return true;
-    if (self->FUN_00454550(other)) return true;
+    if (self->TESForm_CompareAllComponents(other)) return true;
     if (self->part18c.Differs(&other->part18c)) return true;
     if (self->part1bc.Differs(&other->part1bc)) return true;
     if (self->part1a4.Differs(&other->part1a4)) return true;
@@ -43879,7 +43921,7 @@ __forceinline char Body(Weapon* self, void* object)
 }
 // pdb: TESObjectWEAP::Compare | TESObjectWEAP.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-char Weapon::FUN_004bdef0(void* object) { return Body(this, object); }
+char Weapon::TESObjectWEAP_Compare(void* object) { return Body(this, object); }
 }
 
 // @f3 0x004a1450
@@ -43898,15 +43940,15 @@ struct LandCoord {
  int a24,a28,a2c,a30,a34,a38,a3c,vertex0,vertex1,vertex2;
  bool upperTriangle,swapAxes;
 };
-struct LandWorld { float FUN_005010d0(); };
+struct LandWorld { float TESWorldSpace_GetDefaultLandHeight(); };
 struct LandCell { LandWorld* FUN_004d3780(); };
 struct Terrain {
  int a00,a04,a08,a0c,a10,a14,a18,a1c; LandCell* parent;
- Identity* FUN_004ce270(Vec2*);
- bool FUN_004ccb20(Vec2*,Vec*,Vec*);
- bool FUN_004cb4f0(LandCoord*,Vec2*,bool);
- void FUN_004cad60(int,int,Vec*);
- bool FUN_004cd3e0(LandCoord*,float*);
+ Identity* TESObjectLAND_GetMainTexture_2(Vec2*);
+ bool TESObjectLAND_GetLandNormal_2(Vec2*,Vec*,Vec*);
+ bool TESObjectLAND_GetCoordData(LandCoord*,Vec2*,bool);
+ void TESObjectLAND_GetVertex(int,int,Vec*);
+ bool TESObjectLAND_GetLandHeight_2(LandCoord*,float*);
  bool TESObjectLAND_GetLandHeight(Vec2*,float*);
 };
 struct Owner {
@@ -44025,7 +44067,7 @@ struct Cell {
 
  int u00,u04,u08,u0c,u10,u14,u18,u1c,u20; unsigned int flags;
 
- Terrain* TESObjectCELL_GetLand(); float FUN_004d5350(); float TESObjectCELL_GetScaleBasedOnLocation(Vec2*,int,void*);
+ Terrain* TESObjectCELL_GetLand(); float TESObjectCELL_GetWaterHeight(); float TESObjectCELL_GetScaleBasedOnLocation(Vec2*,int,void*);
 
 };
 
@@ -44034,7 +44076,7 @@ struct World { Cell* TESDataHandler_GetCellFromWorldCoord(float,float,WorldSpace
 
 extern World* DAT_0106cdcc;
 
-float __cdecl FUN_004a2160(Vec);
+float __cdecl TESRegionObject_ConvertNormalToAngle(Vec);
 
 inline float Absolute(float value) { return (float)fabs((double)value); }
 inline float AsFloat(unsigned short value) { return (float)value; }
@@ -44067,7 +44109,7 @@ float Filter::TESRegionGrassObject_GetGenerateChance(Vec2* input,WorldSpace* con
 
  if(vf00c()) {
 
- Identity* identity=cell->TESObjectCELL_GetLand()->FUN_004ce270(input);
+ Identity* identity=cell->TESObjectCELL_GetLand()->TESObjectLAND_GetMainTexture_2(input);
 
  if(!identity) return 0.0f;
 
@@ -44080,7 +44122,7 @@ float Filter::TESRegionGrassObject_GetGenerateChance(Vec2* input,WorldSpace* con
  {
  float threshold=AsFloat(owner->vf1a0());
 
- float reference=cell->FUN_004d5350();
+ float reference=cell->TESObjectCELL_GetWaterHeight();
 
  float height;
 
@@ -44111,9 +44153,9 @@ float Filter::TESRegionGrassObject_GetGenerateChance(Vec2* input,WorldSpace* con
  }
  Vec closest,normal;
 
- if(cell->TESObjectCELL_GetLand()->FUN_004ccb20(input,&closest,&normal)) {
+ if(cell->TESObjectCELL_GetLand()->TESObjectLAND_GetLandNormal_2(input,&closest,&normal)) {
 
- float slope=FUN_004a2160(closest);
+ float slope=TESRegionObject_ConvertNormalToAngle(closest);
 
  if((double)slope>owner->vf19c()) return 0.0f;
 
@@ -44139,7 +44181,7 @@ extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" void* __cdecl _alloca(unsigned int);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-extern char* __cdecl FUN_008242a0(const char*);
+extern char* __cdecl NiGlobalStringTable_AddString(const char*);
 extern void* __cdecl FUN_0089eb90(unsigned int);
 extern void __cdecl FUN_0089ec10(void*, unsigned int);
 
@@ -44157,7 +44199,7 @@ struct BSStringT {
 
 struct FixedString {
     const char* text;
-    FixedString(const char* t) { if (!t) text = DAT_00e207a8; else text = FUN_008242a0(t); }
+    FixedString(const char* t) { if (!t) text = DAT_00e207a8; else text = NiGlobalStringTable_AddString(t); }
     ~FixedString() {
         if (text != DAT_00e207a8)
             InterlockedDecrement((volatile long*)(text - 8));
@@ -44191,7 +44233,7 @@ struct FUN_00ad2a40 {
     ~FUN_00ad2a40();
     static void* operator new(unsigned int n) { return FUN_0089eb90(n); }
     static void operator delete(void* p, unsigned int n) { FUN_0089ec10(p, n); }
-    void FUN_008245d0(const FixedString&);
+    void NiObjectNET_SetName(const FixedString&);
     void FUN_008268a0();
 };
 
@@ -44206,7 +44248,7 @@ struct ModelNode {
     long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (!InterlockedDecrement(&refCount)) DeleteThis(); }
-    FUN_00ad2a40* FUN_008257a0(CloneContext*);
+    FUN_00ad2a40* NiObject_Clone_2(CloneContext*);
 };
 
 template <class T> class NiPointer {
@@ -44220,7 +44262,7 @@ public:
 
 struct ModelRef {
     void FUN_00454010(bool);
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 
 struct LightForm {
@@ -44340,12 +44382,12 @@ struct LightForm {
 
     bool HasFlag(unsigned char bit) const { return (unsigned char)(flags >> bit) & 1; }
     FUN_00ad2a40* TESObjectLIGH_GenDynamic(ModelRef*, FUN_00ad2a40*, bool);
-    FUN_00ad2a40* FUN_004b1cc0(ModelRef* reference);
+    FUN_00ad2a40* TESObjectLIGH_Clone3D(ModelRef* reference);
 };
 
 // pdb: TESObjectLIGH::Clone3D | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pRequester
-FUN_00ad2a40* LightForm::FUN_004b1cc0(ModelRef* reference)
+FUN_00ad2a40* LightForm::TESObjectLIGH_Clone3D(ModelRef* reference)
 {
     FUN_00ad2a40* result = 0;
     NiPointer<ModelNode> unused;
@@ -44357,7 +44399,7 @@ FUN_00ad2a40* LightForm::FUN_004b1cc0(ModelRef* reference)
         if (this->name.Length() == 0) {
             result = original->v10();
             if (result)
-                result->FUN_008245d0(FixedString(Name()));
+                result->NiObjectNET_SetName(FixedString(Name()));
         }
 
         if (HasFlag(4) && reference)
@@ -44365,12 +44407,12 @@ FUN_00ad2a40* LightForm::FUN_004b1cc0(ModelRef* reference)
 
         float scale = 1.0f;
         if (reference)
-            scale = reference->FUN_004e6d80();
+            scale = reference->TESObjectREFR_GetScale();
 
         CloneContext context(0x101, scale);
 
         if (this->name.Length() != 0) {
-            result = original->FUN_008257a0(&context);
+            result = original->NiObject_Clone_2(&context);
         } else if (!result) {
             result = new FUN_00ad2a40;
         }
@@ -44388,22 +44430,22 @@ FUN_00ad2a40* LightForm::FUN_004b1cc0(ModelRef* reference)
 // @f3 0x004a9bc0
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned);
 namespace f3m_004a9bc0 {
-struct Heap{void*FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
+struct Heap{void*MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 extern int DAT_00f4d9a8,DAT_00f46078;
-void*__cdecl FUN_00c0050a(void*,int,void*,void*,int);
-struct String{char*data;unsigned short len,cap;__declspec(noinline) String&FUN_004a8ce0(const String& s){len=s.len;return *this;}};
+void*__cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
+struct String{char*data;unsigned short len,cap;__declspec(noinline) String&BSStringT_Set_2(const String& s){len=s.len;return *this;}};
 // pdb: Script::CopyResultScript | TESScript.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_seq), high
 struct Script{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;__declspec(noinline) void Script_CopyResultScript(Script* s){unk00=s->unk00;}};
 // pdb: TESCondition::Copy | TESCondition.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 struct Conditions{int head,tail;__declspec(noinline) void TESCondition_Copy(Conditions* c,bool){head=c->head;}};
-struct FUN_004a8ea0{String response,menu;Script script;Conditions conditions;void*note;void*terminal;unsigned char flags,unk75,unk76,unk77;FUN_004a8ea0();static void*operator new(unsigned n){return f3m_004a9bc0::DAT_01090a78.FUN_0086b930(n);}static void operator delete(void*p){f3m_004a9bc0::DAT_01090a78.FUN_0086ba60(p);}};
-__forceinline FUN_004a8ea0* InitItem(FUN_004a8ea0* item,FUN_004a8ea0* from){item->response.FUN_004a8ce0(from->response);item->menu.FUN_004a8ce0(from->menu);item->note=from->note;item->terminal=from->terminal;item->flags=from->flags;item->script.Script_CopyResultScript(&from->script);item->conditions.TESCondition_Copy(&from->conditions,false);return item;}
+struct FUN_004a8ea0{String response,menu;Script script;Conditions conditions;void*note;void*terminal;unsigned char flags,unk75,unk76,unk77;FUN_004a8ea0();static void*operator new(unsigned n){return f3m_004a9bc0::DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void*p){f3m_004a9bc0::DAT_01090a78.MemoryManager_Deallocate(p);}};
+__forceinline FUN_004a8ea0* InitItem(FUN_004a8ea0* item,FUN_004a8ea0* from){item->response.BSStringT_Set_2(from->response);item->menu.BSStringT_Set_2(from->menu);item->note=from->note;item->terminal=from->terminal;item->flags=from->flags;item->script.Script_CopyResultScript(&from->script);item->conditions.TESCondition_Copy(&from->conditions,false);return item;}
 struct Node{FUN_004a8ea0*item;Node*next;bool IsEmpty(){return !next&&!item;}FUN_004a8ea0*GetItem(){return item;}Node*GetNext(){return next;}void FUN_0061c430(FUN_004a8ea0**);};
-struct Terminal{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;Node items;void*password;int data;void*GetPassword(){return password;}void SetPassword(void*p){password=p;}void FUN_004a9b30();void FUN_004b3960(Terminal*);Node*GetItems(){return &items;}void FUN_004a9bc0(void*);};
+struct Terminal{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;Node items;void*password;int data;void*GetPassword(){return password;}void SetPassword(void*p){password=p;}void BGSTerminal_ClearMenuItemList();void TESObjectACTI_Copy(Terminal*);Node*GetItems(){return &items;}void BGSTerminal_Copy(void*);};
 // pdb: BGSTerminal::Copy | BGSTerminal.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void Terminal::FUN_004a9bc0(void*form){Terminal*src=(Terminal*)FUN_00c0050a(form,0,&DAT_00f46078,&DAT_00f4d9a8,0);if(!src)return;Node*iter=0;SetPassword(src->GetPassword());memcpy(&data,&src->data,sizeof(data));FUN_004a9b30();iter=src->GetItems();while(iter&&!iter->IsEmpty()){FUN_004a8ea0*from=iter->GetItem();iter=iter->GetNext();FUN_004a8ea0*p;{p=new FUN_004a8ea0;}{InitItem(p,from);FUN_004a8ea0*q=p;items.FUN_0061c430(&q);}}FUN_004b3960(src);}
+void Terminal::BGSTerminal_Copy(void*form){Terminal*src=(Terminal*)__RTDynamicCast_2(form,0,&DAT_00f46078,&DAT_00f4d9a8,0);if(!src)return;Node*iter=0;SetPassword(src->GetPassword());memcpy(&data,&src->data,sizeof(data));BGSTerminal_ClearMenuItemList();iter=src->GetItems();while(iter&&!iter->IsEmpty()){FUN_004a8ea0*from=iter->GetItem();iter=iter->GetNext();FUN_004a8ea0*p;{p=new FUN_004a8ea0;}{InitItem(p,from);FUN_004a8ea0*q=p;items.FUN_0061c430(&q);}}TESObjectACTI_Copy(src);}
 }
 
 // @f3 0x004a0290
@@ -44415,7 +44457,7 @@ extern void __cdecl FUN_00455560(unsigned int tag, const char* data, unsigned in
 namespace f3m_004a0290 {
 
 struct Obj4a0290 {
-    void FUN_0049e910();
+    void TESRegionData_Save();
     int unk00;
     int unk04;
     char* pString;
@@ -44428,7 +44470,7 @@ struct Obj4a0290 {
 // pdb: TESRegionDataMap::Save | TESRegionDataMap.obj | fnv360_0822_retail, caller_sim, low
 void Obj4a0290::FUN_004a0290()
 {
-    FUN_0049e910();
+    TESRegionData_Save();
     if (length()) {
         _ReadWriteBarrier();
         FUN_00455560(0x504d4452, pString, length() + 1);
@@ -44442,15 +44484,15 @@ void Obj4a0290::FUN_004a0290()
 namespace f3m_004a47c0 {
 
 struct Heap4a4700 {
-    void* FUN_0086b930(unsigned int bytes);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int bytes);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap4a4700 DAT_01090a78;
 
 struct ModelList4a4700 {
     unsigned char state;
     int items;
-    void FUN_00457c90();
+    void TESTextureList_ClearData();
 };
 
 struct DebrisModelEntry {
@@ -44460,16 +44502,16 @@ struct DebrisModelEntry {
 };
 
 // pdb: BGSDebris::ClearData | BGSDebris.obj | fnv360_0822_retail, vtable, medium
-void FUN_004a47c0::FUN_004a4700()
+void FUN_004a47c0::BGSDebris_ClearData()
 {
     while (dataList.next != 0 || dataList.item != 0)
     {
         DebrisModelEntry* entry = dataList.item;
         if (entry != 0)
         {
-            DAT_01090a78.FUN_0086ba60(entry->text);
-            entry->model.FUN_00457c90();
-            DAT_01090a78.FUN_0086ba60(entry);
+            DAT_01090a78.MemoryManager_Deallocate(entry->text);
+            entry->model.TESTextureList_ClearData();
+            DAT_01090a78.MemoryManager_Deallocate(entry);
         }
         if (dataList.next != 0)
         {
@@ -44478,7 +44520,7 @@ void FUN_004a47c0::FUN_004a4700()
             dataList.item = node->item;
             node->next = 0;
             node->~FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(node);
+            DAT_01090a78.MemoryManager_Deallocate(node);
         }
         else
         {
@@ -44583,8 +44625,8 @@ struct ZPtr {
 struct ZInput { int unk00,unk04,unk08; float unk0c; };
 struct ZManager { void FUN_006f2560(ZObject*); };
 extern ZManager* DAT_0107a79c;
-bool FUN_00724400();
-struct ZRandom { unsigned int FUN_0086c4b0(int); };
+bool AILinearTaskThreadManager_ShouldQueue3DTask();
+struct ZRandom { unsigned int BSRandom_UnsignedInt(int); };
 struct ZOwner {
  unsigned int unk00;
  unsigned int unk04;
@@ -44632,13 +44674,13 @@ struct ZOwner {
  unsigned int unkac;
  unsigned int unkb0;
  float unkb4;
- bool FUN_004b1580(ZPtr object, float* target, ZInput* input);
+ bool TESObjectLIGH_Update(ZPtr object, float* target, ZInput* input);
 };
-static unsigned int zRand() {ZRandom* r=(ZRandom*)FUN_0044a2d0();return r->FUN_0086c4b0(-1);}
+static unsigned int zRand() {ZRandom* r=(ZRandom*)FUN_0044a2d0();return r->BSRandom_UnsignedInt(-1);}
 static float zSine(float x) { return (float)sin(x); }
 // pdb: TESObjectLIGH::Update | TESLight.obj | fnv360_0822_retail, call_seq, high
 // pdb params: aspLight, apWantDimmer, apExtra
-bool ZOwner::FUN_004b1580(ZPtr object, float* target, ZInput* input)
+bool ZOwner::TESObjectLIGH_Update(ZPtr object, float* target, ZInput* input)
 {
  bool result=false;
  ZObject* p=object.p;
@@ -44662,7 +44704,7 @@ bool ZOwner::FUN_004b1580(ZPtr object, float* target, ZInput* input)
       }
      } else {
       ZRandom* generator=(ZRandom*)FUN_0044a2d0();
-      unsigned int r=generator->FUN_0086c4b0(-1);
+      unsigned int r=generator->BSRandom_UnsignedInt(-1);
       zDivMod(r,75u,r);
       *target=(float)(((float)r*DAT_00dc8028+0.25)*unkb4);
      }
@@ -44692,7 +44734,7 @@ bool ZOwner::FUN_004b1580(ZPtr object, float* target, ZInput* input)
   struct Vec {float x,y,z;};
   {Vec v;v.x=amplitude*sx;v.y=amplitude*sy;v.z=amplitude*sz;
    *(Vec*)&p->unk58=v;}
-  if(FUN_00724400()) DAT_0107a79c->FUN_006f2560(p);
+  if(AILinearTaskThreadManager_ShouldQueue3DTask()) DAT_0107a79c->FUN_006f2560(p);
   else {ParamsB27 params;params.value=0.0f;params.flag04=false;params.flag05=false;params.flag06=false;params.flag07=false;params.flag08=false;p->FUN_008264c0(&params);}
   float a=zSine((float)(dz*3.0));
   float b=zSine((float)(dy*DAT_00dc8070));
@@ -44713,11 +44755,11 @@ namespace f3m_004a5990 {
 
 namespace f3m_004a5990 {
 
-struct SubM14 { void FUN_00456390(); };
-struct SubM8  { void FUN_0044a890(); };
+struct SubM14 { void TESFullName_Save(); };
+struct SubM8  { void BGSDestructibleObjectForm_Save(); };
 
 struct SubP30 {
-    void FUN_00458e40(unsigned int firstTag, unsigned int secondTag, unsigned int thirdTag);
+    void TESModelTextureSwap_Save(unsigned int firstTag, unsigned int secondTag, unsigned int thirdTag);
 };
 
 struct Linked4A5 {
@@ -44730,35 +44772,36 @@ struct Owner4A5 {
     struct Linked4A5* linked;
     char tail[1];
 
-    void FUN_004547d0();
-    void FUN_004a5990();
-    void FUN_00454ab0(void* blockAt54, unsigned int one);
-    void FUN_00454860();
+    void TESForm_StartForm();
+    void BGSMovableStatic_Save();
+    void TESForm___SaveData(void* blockAt54, unsigned int one);
+    void TESForm_CloseForm();
 };
 
-void __cdecl FUN_00454890(unsigned int fourcc, unsigned long value);
+void __cdecl TESForm_AddChunk(unsigned int fourcc, unsigned long value);
 
 // pdb: BGSMovableStatic::Save | BGSMovableStatic.obj | fnv360_0822_retail, vtable, medium
-void Owner4A5::FUN_004a5990() {
-    this->FUN_004547d0();
+void Owner4A5::BGSMovableStatic_Save() {
+    this->TESForm_StartForm();
 
-    ((struct SubM14*)((char*)this - 0x14))->FUN_00456390();
-    ((struct SubP30*)((char*)this + 0x30))->FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    ((struct SubM8*)((char*)this - 8))->FUN_0044a890();
+    ((struct SubM14*)((char*)this - 0x14))->TESFullName_Save();
+    ((struct SubP30*)((char*)this + 0x30))->TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    ((struct SubM8*)((char*)this - 8))->BGSDestructibleObjectForm_Save();
 
-    this->FUN_00454ab0((void*)((char*)this + 0x54), 1);
+    this->TESForm___SaveData((void*)((char*)this + 0x54), 1);
 
     if (this->linked != 0) {
-        FUN_00454890(0x4d414e53, this->linked->value0C);
+        TESForm_AddChunk(0x4d414e53, this->linked->value0C);
     }
 
-    this->FUN_00454860();
+    this->TESForm_CloseForm();
 }
 
 }
 }   // namespace f3m_004a5990
 
 // @f3 0x004ab370
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_004ab370 {
 namespace f3m_004ab370 {
 struct Obj4ab370 {
@@ -44772,12 +44815,12 @@ struct Obj4ab370 {
     bool b9a;
     bool b9b;
     bool b9c;
-    bool FUN_004ab370(int kind);
+    bool TESCombatStyle_GetPowerAttackChance(int kind);
 };
 
 // pdb: TESCombatStyle::GetPowerAttackChance | TESCombatStyle.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aePowerAttack
-bool Obj4ab370::FUN_004ab370(int kind) {
+bool Obj4ab370::TESCombatStyle_GetPowerAttackChance(int kind) {
     switch (kind) {
     case 0x5c:
         return b98;
@@ -44799,7 +44842,7 @@ bool Obj4ab370::FUN_004ab370(int kind) {
 // @f3 0x004a8410
 namespace f3m_004a8410 {
 namespace Flags4a8410 {
-struct State { unsigned char FUN_0040bc00(); void ExtraDataList_SetTerminalState(unsigned char); };
+struct State { unsigned char ExtraDataList_GetTerminalState(); void ExtraDataList_SetTerminalState(unsigned char); };
 struct Object {
 virtual void slot0();
 virtual void slot1();
@@ -44841,7 +44884,7 @@ State state;
 // pdb params: apRef, abVal
 void FUN_004a8410(Object* object,bool enabled) {
  if(object) {
- unsigned char flags=object->state.FUN_0040bc00();
+ unsigned char flags=object->state.ExtraDataList_GetTerminalState();
  if(enabled) flags|=0x80; else flags&=0x7f;
  object->state.ExtraDataList_SetTerminalState(flags);
  object->mark(0x80000000);
@@ -44854,9 +44897,9 @@ void FUN_004a8410(Object* object,bool enabled) {
 #include <float.h>
 namespace f3m_004a28f0 {
 namespace Max4a28f0 {
-struct Node { float* value; Node* next; int unk08,unk0c,unk10,unk14; float cached; float FUN_004a28f0(); };
+struct Node { float* value; Node* next; int unk08,unk0c,unk10,unk14; float cached; float TESRegionPointList_GetMaxX(); };
 // pdb: TESRegionPointList::GetMaxX | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
-float Node::FUN_004a28f0() {
+float Node::TESRegionPointList_GetMaxX() {
  float maximum=-FLT_MAX;
  if(cached > (double)-FLT_MAX) return cached;
  for(Node* node=this;node;node=node->next) {
@@ -44918,10 +44961,10 @@ int unk48;
 TESWaterForm* water;
 void TESForm_SetInitialized(int);
 bool IsResolved() const { return (flags>>3)&1; }
-void FUN_004a5c80();
+void BGSPlaceableWater_InitItem();
 };
 // pdb: BGSPlaceableWater::InitItem | BGSPlaceableWater.obj | fnv360_0822_retail, vtable, medium
-void Object::FUN_004a5c80() {
+void Object::BGSPlaceableWater_InitItem() {
  if(!IsResolved()) {
  unsigned id=(unsigned)water;
  if(id) {
@@ -44935,6 +44978,7 @@ void Object::FUN_004a5c80() {
 }
 
 // @f3 0x004b0f60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Recurse4b0f60 {
 struct Vector {float x,y,z;};
 struct Property {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;Vector vector;int unk34,unk38,unk3c,unk40;unsigned version;};
@@ -44985,11 +45029,11 @@ int unk9c;
 extern Vector DAT_0108f450;
 // pdb: TESObjectLIGH::StopParticlesRecursive | TESLight.obj | fnv360_0822_retail, call_gap, low
 // pdb params: pNode
-void FUN_004b0f60(Node* root) {
+void TESObjectLIGH_StopParticlesRecursive(Node* root) {
  for(unsigned i=0;i<root->count;i++) {
  Node* node=root->children[i];
  if(node) {
- if(node->group()) FUN_004b0f60(node);
+ if(node->group()) TESObjectLIGH_StopParticlesRecursive(node);
  else {
  Property* p=node->FUN_00826590(2);
  if(p) { p->vector=DAT_0108f450; ++p->version; }
@@ -45048,7 +45092,7 @@ struct Obj {
 
 // pdb: SetLightAttenuation | TESLight.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apLight, aiRadius
-void FUN_004b0ce0(Obj* obj, unsigned int amount)
+void SetLightAttenuation(Obj* obj, unsigned int amount)
 {
     if (!obj)
         return;
@@ -45111,13 +45155,13 @@ done_rtti:
 #include <new>
 namespace TerminalLoad {
 struct Reader : Fresh7010::Reader {
- bool FUN_00447d60(void*,unsigned int);
+ bool TESFile_GetChunkData_2(void*,unsigned int);
 };
 struct Form;
 struct Text {
  char* data;
  unsigned short length,capacity;
- void FUN_004019c0(const char*,unsigned int);
+ void BSStringT_Set(const char*,unsigned int);
 };
 template<class T> struct PointerList {
  T* item;
@@ -45128,7 +45172,7 @@ template<class T> struct PointerList {
    while(tail->next)tail=tail->next;
    if(!tail->item)tail->item=value;
    else {
-    PointerList* node=(PointerList*)Fresh7010::DAT_01090a78.FUN_0086b930(sizeof(PointerList));
+    PointerList* node=(PointerList*)Fresh7010::DAT_01090a78.MemoryManager_Allocate(sizeof(PointerList));
     if(node){node->item=value;node->next=0;}
     tail->next=node;
    }
@@ -45140,8 +45184,8 @@ struct Reference {
  Form* form;
  unsigned int variableIndex;
  Reference() {name.data=0;name.length=0;name.capacity=0;form=0;variableIndex=0;}
- static void* operator new(size_t n) throw(){return Fresh7010::DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p){Fresh7010::DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(size_t n) throw(){return Fresh7010::DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p){Fresh7010::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct FUN_005413d0 {
  unsigned int index,unk04;
@@ -45151,8 +45195,8 @@ struct FUN_005413d0 {
  Text name;
  FUN_005413d0();
  void FUN_00541380(Reader*);
- static void* operator new(size_t n){return Fresh7010::DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p){Fresh7010::DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(size_t n){return Fresh7010::DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p){Fresh7010::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 extern FUN_005413d0* DAT_010703e0;
 struct ScriptInfo {
@@ -45183,8 +45227,8 @@ struct FUN_004a8ea0 {
  Form* submenu;
  unsigned char flags;
  FUN_004a8ea0();
- static void* operator new(size_t n){return Fresh7010::DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p){Fresh7010::DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(size_t n){return Fresh7010::DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p){Fresh7010::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Component {
  virtual void Initialize();
@@ -45201,26 +45245,26 @@ struct Model : Component {
 };
 struct ModelSwap : Model {
  unsigned int unk18,unk1c;
- void FUN_00459340(void*,unsigned int,unsigned int);
+ void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned int,unsigned int);
 };
 struct Scriptable : Component {
  Form* script;
  unsigned char flags;
- void FUN_0045a740(void*);
+ void TESScriptableForm_InitItem(void*);
 };
 struct Destructible : Component {void* data;};
 struct OpenClose : Component {};
 void FUN_00453570(Text*,Reader*);
-void FUN_00456560(FullName*,Reader*);
-void FUN_00458210(ModelSwap*,Reader*);
-void FUN_0044c110(Destructible*,Reader*);
+void TESFullName_LoadFullNameChunk(FullName*,Reader*);
+void TESModel_LoadModelChunk(ModelSwap*,Reader*);
+void BGSDestructibleObjectForm_LoadChunk(Destructible*,Reader*);
 struct OwnerSound {Form* sound;unsigned int unk78,unk7c,unk80;};
 struct OwnerDescription : Text {};
 struct Owner : Fresh7010::Base, FullName, ModelSwap, Scriptable, Destructible, OpenClose, OwnerSound, OwnerDescription {
  PointerList<FUN_004a8ea0> entries;
  Form* password;
  unsigned int terminalData;
- bool FUN_004a8f40(Reader*);
+ bool BGSTerminal_Load(Reader*);
 };
 typedef char checkText[(sizeof(Text)==8)?1:-1];
 typedef char checkReference[(sizeof(Reference)==16)?1:-1];
@@ -45230,8 +45274,8 @@ typedef char checkEntry[(sizeof(FUN_004a8ea0)==0x78)?1:-1];
 typedef char checkOwner[(sizeof(Owner)==0x9c)?1:-1];
 // pdb: BGSTerminal::Load | BGSTerminal.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Owner::FUN_004a8f40(Reader* r) {
- FUN_00454410(r);
+bool Owner::BGSTerminal_Load(Reader* r) {
+ TESForm_LoadForm_2(r);
  TESForm_SetInitialized(0);
  FUN_004a8ea0* menu=0;
  void* buffer;
@@ -45242,47 +45286,47 @@ bool Owner::FUN_004a8f40(Reader* r) {
   case 0x43534544: FUN_00453570(static_cast<OwnerDescription*>(this),r);break;
   case 0x41445443: if(menu)menu->conditions.FUN_005ae230(r);break;
   case 0x41444353: {
-   unsigned int n=r->size;buffer=_alloca(n);memset(buffer,0,n);r->FUN_00447d60(buffer,0);
+   unsigned int n=r->size;buffer=_alloca(n);memset(buffer,0,n);r->TESFile_GetChunkData_2(buffer,0);
    menu->resultScript.FUN_00517160(n,buffer);break;
   }
   case 0x444e424f: Bounds(r);break;
-  case 0x44494445: buffer=_alloca(r->size);r->FUN_00447d60(buffer,0x200);SetName((char*)buffer);break;
+  case 0x44494445: buffer=_alloca(r->size);r->TESFile_GetChunkData_2(buffer,0x200);SetName((char*)buffer);break;
   case 0x49524353: {
-   unsigned int id=0;r->FUN_00448800(&id);Scriptable::script=(Form*)id;Scriptable::FUN_0045a740(this);break;
+   unsigned int id=0;r->TESFile_GetChunkData_3(&id);Scriptable::script=(Form*)id;Scriptable::TESScriptableForm_InitItem(this);break;
   }
-  case 0x4d414e41: if(menu)r->FUN_00447d60(&menu->flags,1);break;
-  case 0x4c4c5546: FUN_00456560(this,r);break;
-  case 0x4d414e44: r->FUN_00447d60(&terminalData,4);break;
-  case 0x4d414e49: if(menu){unsigned int id=0;r->FUN_00448800(&id);menu->note=(Form*)id;}break;
-  case 0x4d414e50: {unsigned int id=0;r->FUN_00448800(&id);password=(Form*)id;break;}
-  case 0x4d414e53: {unsigned int id=0;r->FUN_00448800(&id);sound=(Form*)id;break;}
-  case 0x4d414e52: if(menu){buffer=_alloca(r->size);r->FUN_00447d60(buffer,0);menu->resultText.FUN_004019c0((char*)buffer,0);}break;
-  case 0x4d414e54: if(menu){idT=0;r->FUN_00448800(&idT);menu->submenu=(Form*)idT;}break;
+  case 0x4d414e41: if(menu)r->TESFile_GetChunkData_2(&menu->flags,1);break;
+  case 0x4c4c5546: TESFullName_LoadFullNameChunk(this,r);break;
+  case 0x4d414e44: r->TESFile_GetChunkData_2(&terminalData,4);break;
+  case 0x4d414e49: if(menu){unsigned int id=0;r->TESFile_GetChunkData_3(&id);menu->note=(Form*)id;}break;
+  case 0x4d414e50: {unsigned int id=0;r->TESFile_GetChunkData_3(&id);password=(Form*)id;break;}
+  case 0x4d414e53: {unsigned int id=0;r->TESFile_GetChunkData_3(&id);sound=(Form*)id;break;}
+  case 0x4d414e52: if(menu){buffer=_alloca(r->size);r->TESFile_GetChunkData_2(buffer,0);menu->resultText.BSStringT_Set((char*)buffer,0);}break;
+  case 0x4d414e54: if(menu){idT=0;r->TESFile_GetChunkData_3(&idT);menu->submenu=(Form*)idT;}break;
   case 0x4f524353: {
-   Reference* ref=new Reference;Reference* raw=ref;r->FUN_00448800(&idO);raw->form=(Form*)idO;
+   Reference* ref=new Reference;Reference* raw=ref;r->TESFile_GetChunkData_3(&idO);raw->form=(Form*)idO;
    menu->resultScript.references.FUN_0061c430(ref);break;
   }
-  case 0x52484353: r->FUN_00447d60(&menu->resultScript.info,0);if(r->endian)menu->resultScript.info.FUN_00409db0();break;
-  case 0x44444f4d:case 0x4c444f4d:case 0x44534f4d:case 0x54444f4d: FUN_00458210(this,r);break;
+  case 0x52484353: r->TESFile_GetChunkData_2(&menu->resultScript.info,0);if(r->endian)menu->resultScript.info.FUN_00409db0();break;
+  case 0x44444f4d:case 0x4c444f4d:case 0x44534f4d:case 0x54444f4d: TESModel_LoadModelChunk(this,r);break;
   case 0x53444f4d: {
-   unsigned int n=r->size;buffer=_alloca(n);r->FUN_00447d60(buffer,n);ModelSwap::FUN_00459340(buffer,n,r->version);break;
+   unsigned int n=r->size;buffer=_alloca(n);r->TESFile_GetChunkData_2(buffer,n);ModelSwap::TESModelTextureSwap_UnpackTextureSwapChunkData(buffer,n,r->version);break;
   }
   case 0x44534c53:case 0x52564353:
    if(r->TESFile_GetTESChunk()==0x44534c53) {
     DAT_010703e0=new FUN_005413d0;DAT_010703e0->FUN_00541380(r);
     menu->resultScript.variables.FUN_0061c430(DAT_010703e0);
    } else if(DAT_010703e0) {
-    buffer=_alloca(r->size);r->FUN_00447d60(buffer,0x200);DAT_010703e0->name.FUN_004019c0((char*)buffer,0);
+    buffer=_alloca(r->size);r->TESFile_GetChunkData_2(buffer,0x200);DAT_010703e0->name.BSStringT_Set((char*)buffer,0);
    }
    break;
-  case 0x44545344:case 0x54534544: FUN_0044c110(this,r);break;
+  case 0x44545344:case 0x54534544: BGSDestructibleObjectForm_LoadChunk(this,r);break;
   case 0x56524353: {
-   Reference* ref=new Reference;Reference* raw=ref;r->FUN_00448800(&idV);raw->variableIndex=idV;
+   Reference* ref=new Reference;Reference* raw=ref;r->TESFile_GetChunkData_3(&idV);raw->variableIndex=idV;
    menu->resultScript.references.FUN_0061c430(ref);break;
   }
   case 0x54585449: {
-   unsigned int n=r->size;buffer=_alloca(n);r->FUN_00447d60(buffer,0);FUN_004a8ea0* value=new FUN_004a8ea0;
-   value->text.FUN_004019c0((char*)buffer,0);FUN_004a8ea0* current=value;
+   unsigned int n=r->size;buffer=_alloca(n);r->TESFile_GetChunkData_2(buffer,0);FUN_004a8ea0* value=new FUN_004a8ea0;
+   value->text.BSStringT_Set((char*)buffer,0);FUN_004a8ea0* current=value;
    if(value)entries.FUN_0061c430(current);menu=value;break;
   }
   }
@@ -45310,7 +45354,7 @@ struct Obj_4a52e0 {
 };
 
 struct Target_4a52e0 {
-    int FUN_00429640(const char* text, int a, int b);
+    int ModelLoader_ReleaseModel(const char* text, int a, int b);
 };
 
 extern Obj_4a52e0* DAT_010716a0;
@@ -45325,17 +45369,17 @@ struct Arg_4a52e0 {
     bool flagD1;
 };
 
-void __stdcall FUN_004b2830(Arg_4a52e0* arg);
+void __stdcall TESObject_UnClone3D(Arg_4a52e0* arg);
 
 // pdb: BGSExplosion::UnClone3D | BGSExplosion.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRequester
-void __stdcall FUN_004a52e0(Arg_4a52e0* arg) {
+void __stdcall BGSExplosion_UnClone3D(Arg_4a52e0* arg) {
     if (!arg->flagD1) {
-        FUN_004b2830(arg);
+        TESObject_UnClone3D(arg);
         return;
     }
     const char* text = DAT_010716a0->fullName.GetName();
-    DAT_0106ca70->FUN_00429640(text, 1, 1);
+    DAT_0106ca70->ModelLoader_ReleaseModel(text, 1, 1);
 }
 }
 
@@ -45346,11 +45390,11 @@ extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 namespace f3m_004ba570 {
 struct Elem12 {
     float x; float y; float z;
-    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.MemoryManager_Allocate(size); }
 };
 struct Elem4 {
     float value;
-    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new[](size_t size) { return f3m_004a1050::DAT_01090a78.MemoryManager_Allocate(size); }
 };
 struct FUN_004ba570 {
     int unk00; int unk04; int unk08; int unk0c;
@@ -45378,7 +45422,7 @@ FUN_004ba570::FUN_004ba570(int a, int b, int c, int d, unsigned int n, const Ele
 // @f3 0x004bcca0
 namespace f3m_4bcca0 {
 struct Setting {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 }
 extern f3m_4bcca0::Setting DAT_00f5f39c;
@@ -45394,7 +45438,7 @@ struct Sub84 {
     int m_40, m_44, m_48, m_4c, m_50, m_54, m_58, m_5c;
     int m_60, m_64, m_68, m_6c, m_70, m_74;
     float m_78;
-    double FUN_0044afd0();
+    double BGSExplosion_GetRadiusBSUnits();
 };
 
 struct Sub118 {
@@ -45420,11 +45464,11 @@ struct Owner4bcca0 {
     int m_f8, m_fc, m_100, m_104, m_108, m_10c, m_110, m_114;
     Sub118* m_118;
 
-    int FUN_004bcca0();
+    int TESObjectWEAP_GetCombatWeaponType();
 };
 
 // pdb: TESObjectWEAP::GetCombatWeaponType | TESObjectWEAP.obj | fnv360_0822_retail, ustr, medium
-int Owner4bcca0::FUN_004bcca0()
+int Owner4bcca0::TESObjectWEAP_GetCombatWeaponType()
 {
     int state = m_f4;
     switch (state) {
@@ -45442,9 +45486,9 @@ int Owner4bcca0::FUN_004bcca0()
         Sub118* sub = m_118;
         if (sub && sub->m_84) {
             float v78 = sub->m_84->m_78;
-            if (v78 > *DAT_00f5f39c.FUN_00401eb0()) {
-                double vAf = sub->m_84->FUN_0044afd0();
-                if (vAf > *DAT_00f5f3a8.FUN_00401eb0()) {
+            if (v78 > *DAT_00f5f39c.Setting_GetFloat()) {
+                double vAf = sub->m_84->BGSExplosion_GetRadiusBSUnits();
+                if (vAf > *DAT_00f5f3a8.Setting_GetFloat()) {
                     return 0;
                 }
             }
@@ -45466,23 +45510,23 @@ int Owner4bcca0::FUN_004bcca0()
 // @f3 0x004b2490
 namespace f3m_004b2490 {
 namespace Lookup4b2490 {
-struct Data {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int value;};struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual Data* get();};struct Target {void FUN_004e7720(int);};struct Object;
-struct Manager {Item* FUN_0059bac0(Target*,Object*);};Manager* FUN_0059baa0(int);
-struct Object {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void set(Item*);unsigned char type;Item* FUN_004b2490(Target*,int);};
+struct Data {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int value;};struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual Data* get();};struct Target {void TESObjectREFR_SetSeed(int);};struct Object;
+struct Manager {Item* BSTreeManager_CreateTreeForReference(Target*,Object*);};Manager* FUN_0059baa0(int);
+struct Object {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void set(Item*);unsigned char type;Item* TESBoundTreeObject_Clone3D(Target*,int);};
 // pdb: TESBoundTreeObject::Clone3D | TESObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pRequester, deepCopy
-Item* Object::FUN_004b2490(Target* target,int){Item* result=0;if(type!=37)return 0;if(FUN_0059baa0(1))result=FUN_0059baa0(1)->FUN_0059bac0(target,this);set(result);if(result&&result->get()&&target)target->FUN_004e7720(result->get()->value);return result;}
+Item* Object::TESBoundTreeObject_Clone3D(Target* target,int){Item* result=0;if(type!=37)return 0;if(FUN_0059baa0(1))result=FUN_0059baa0(1)->BSTreeManager_CreateTreeForReference(target,this);set(result);if(result&&result->get()&&target)target->TESObjectREFR_SetSeed(result->get()->value);return result;}
 }
 }   // namespace f3m_004b2490
 
 // @f3 0x004a29e0
 namespace f3m_004a29e0 {
 namespace Polygon290 {
-struct Node {void* value;Node* next;};bool FUN_004a2440(void*,void*,void*,void*);
-struct Object:Node {int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20;unsigned count;bool FUN_004a29e0(bool);};
+struct Node {void* value;Node* next;};bool TESRegionPoint_LineSegmentsIntersect(void*,void*,void*,void*);
+struct Object:Node {int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20;unsigned count;bool TESRegionPointList_SelfIntersects(bool);};
 // pdb: TESRegionPointList::SelfIntersects | TESRegionPointList.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abClosePolygon
-bool Object::FUN_004a29e0(bool closed){if(count<4)return false;Node* a=this;Node* b=next;Node* c=b->next;while(c){Node* d=c->next;bool end=false;do{if(!d){if(closed&&a!=this)d=this;end=true;}if(a&&c&&d&&FUN_004a2440(a->value,b->value,c->value,d->value))return true;c=d;if(d)d=d->next;}while(!end);a=b;b=b->next;c=b->next;}return false;}
+bool Object::TESRegionPointList_SelfIntersects(bool closed){if(count<4)return false;Node* a=this;Node* b=next;Node* c=b->next;while(c){Node* d=c->next;bool end=false;do{if(!d){if(closed&&a!=this)d=this;end=true;}if(a&&c&&d&&TESRegionPoint_LineSegmentsIntersect(a->value,b->value,c->value,d->value))return true;c=d;if(d)d=d->next;}while(!end);a=b;b=b->next;c=b->next;}return false;}
 }
 }   // namespace f3m_004a29e0
 
@@ -45522,11 +45566,11 @@ struct BSString {
 struct Map {
     unsigned unk00, unk04;
     BSString mapName;
-    bool FUN_004a0300(File* file);
+    bool TESRegionDataMap_LoadRegionDataMap(File* file);
 };
 // pdb: TESRegionDataMap::LoadRegionDataMap | TESRegionDataMap.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apFile
-bool Map::FUN_004a0300(File* file) {
+bool Map::TESRegionDataMap_LoadRegionDataMap(File* file) {
     if (!file || file->GetChunkID() != 0x504d4452)
         return false;
     char* chunk = (char*)_alloca(file->GetChunkSize());
@@ -45556,12 +45600,12 @@ struct ListNode {
     bool IsEmpty() const { return !next && !item; }
 };
 
-struct Part30 { void FUN_00456390(); };
-struct Part3C { void FUN_00458e40(unsigned int a, unsigned int b, unsigned int c); };
-struct Part5C { void FUN_0045a6b0(); };
-struct Part68 { void FUN_0044a890(); };
+struct Part30 { void TESFullName_Save(); };
+struct Part3C { void TESModelTextureSwap_Save(unsigned int a, unsigned int b, unsigned int c); };
+struct Part5C { void TESScriptableForm_Save(); };
+struct Part68 { void BGSDestructibleObjectForm_Save(); };
 
-void __cdecl FUN_00454890(unsigned int tag, unsigned int value);
+void __cdecl TESForm_AddChunk(unsigned int tag, unsigned int value);
 void __cdecl FUN_004556a0(unsigned int tag, unsigned int value);
 
 struct Door4b8100 {
@@ -45582,32 +45626,32 @@ struct Door4b8100 {
     unsigned char unk85, unk86, unk87;
     ListNode list88;
 
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004b8100();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void TESObjectDOOR_Save();
 };
 
 // pdb: TESObjectDOOR::Save | TESObjectDOOR.obj | fnv360_0822_retail, vtable, medium
-void Door4b8100::FUN_004b8100()
+void Door4b8100::TESObjectDOOR_Save()
 {
-    FUN_004547d0();
-    part30.FUN_00456390();
-    part3C.FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    part5C.FUN_0045a6b0();
-    part68.FUN_0044a890();
+    TESForm_StartForm();
+    part30.TESFullName_Save();
+    part3C.TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    part5C.TESScriptableForm_Save();
+    part68.BGSDestructibleObjectForm_Save();
     if (form78)
-        FUN_00454890(0x4d414e53, form78->formID);
+        TESForm_AddChunk(0x4d414e53, form78->formID);
     if (form7C)
-        FUN_00454890(0x4d414e41, form7C->formID);
+        TESForm_AddChunk(0x4d414e41, form7C->formID);
     if (form80)
-        FUN_00454890(0x4d414e42, form80->formID);
+        TESForm_AddChunk(0x4d414e42, form80->formID);
     FUN_004556a0(0x4d414e46, flags);
     ListNode* node = this ? &list88 : 0;
     while (node && !node->IsEmpty()) {
-        FUN_00454890(0x4d414e54, node->item->formID);
+        TESForm_AddChunk(0x4d414e54, node->item->formID);
         node = node->next;
     }
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 
 }
@@ -45623,13 +45667,13 @@ inline bool QEndianSwapOnSave() { return DAT_0106dd0e; }
 struct Sound { unsigned unk00, unk04, unk08, formID; };
 struct ModelSwap {
     unsigned unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
-    void FUN_00458e40(unsigned, unsigned, unsigned);
+    void TESModelTextureSwap_Save(unsigned, unsigned, unsigned);
 };
 struct AddonNodeData {
     unsigned short index; unsigned char flags; unsigned char pad;
     void Swap() { index = _byteswap_ushort(index); }
 };
-void __cdecl FUN_00454890(unsigned id, unsigned value);
+void __cdecl TESForm_AddChunk(unsigned id, unsigned value);
 void __cdecl TESForm___AddChunkData(unsigned id, void* data, unsigned size);
 struct Node {
     virtual void v0();
@@ -45638,23 +45682,23 @@ struct Node {
     unsigned uiIndex;
     Sound* sound;
     AddonNodeData data;
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_004a3700();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void BGSAddonNode_Save();
 };
 // pdb: BGSAddonNode::Save | BGSAddonNode.obj | fnv360_0822_retail, vtable, medium
-void Node::FUN_004a3700() {
-    FUN_004547d0();
-    model.FUN_00458e40(0x4c444f4d, 0x54444f4d, 0x53444f4d);
-    FUN_00454890(0x41544144, uiIndex);
+void Node::BGSAddonNode_Save() {
+    TESForm_StartForm();
+    model.TESModelTextureSwap_Save(0x4c444f4d, 0x54444f4d, 0x53444f4d);
+    TESForm_AddChunk(0x41544144, uiIndex);
     if (sound) {
         unsigned itempint = sound->formID;
-        FUN_00454890(0x4d414e53, itempint);
+        TESForm_AddChunk(0x4d414e53, itempint);
     }
     if (QEndianSwapOnSave()) data.Swap();
     TESForm___AddChunkData(0x4d414e44, &data, 4);
     if (QEndianSwapOnSave()) data.Swap();
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 }
 }   // namespace f3m_004a3700
@@ -45727,13 +45771,13 @@ FUN_004b2ce0::FUN_004b2ce0()
 // @f3 0x004a2fc0
 namespace f3m_004a2fc0 {
 namespace Region396 {
-struct Point { float x,y; float FUN_004a23b0(const Point*); };
+struct Point { float x,y; float TESRegionPoint_GetDistanceSquared(const Point*); };
 struct List {
  Point* first; void* next; int unk08,unk0c;
  float minX,minY,maxX,maxY; int unk20,count;
  void FUN_0049fac0(Point* const*);
- bool FUN_004a29e0(unsigned int);
- void FUN_00415d70();
+ bool TESRegionPointList_SelfIntersects(unsigned int);
+ void BSSimpleList_RemoveHead();
  bool FUN_004a2fc0(Point*,float);
 };
 // pdb: TESRegionPointList::Add | TESRegionPointList.obj | fnv360_0822_retail, call_dedup, low
@@ -45741,9 +45785,9 @@ struct List {
 bool List::FUN_004a2fc0(Point* incoming,float radius) {
  Point* point=incoming;
  if(!point) return false;
- if(first && first->FUN_004a23b0(point) < double(radius)*double(radius)) return false;
+ if(first && first->TESRegionPoint_GetDistanceSquared(point) < double(radius)*double(radius)) return false;
  FUN_0049fac0(&incoming);
- if(FUN_004a29e0(0)) { FUN_00415d70(); return false; }
+ if(TESRegionPointList_SelfIntersects(0)) { BSSimpleList_RemoveHead(); return false; }
  ++count;
  if(point->x<minX) minX=point->x;
  if(point->y<minY) minY=point->y;
@@ -45758,7 +45802,7 @@ bool List::FUN_004a2fc0(Point* incoming,float radius) {
 
 // @f3 0x004b91c0
 namespace Travel412 {
-struct Heap { void* FUN_0086b930(unsigned int); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); };
 extern Heap DAT_01090a78;
 struct Vec { float x,y,z; };
 struct Cell {
@@ -45773,14 +45817,14 @@ int unk1c;
 int unk20;
 unsigned char flags;
 };
-struct Extra { Cell* FUN_00423840(); void* FUN_00423850(); const Vec* FUN_00bd8090(); const Vec* FUN_00bd81e0(); };
+struct Extra { Cell* DoorTeleportData_GetTeleportCell(); void* DoorTeleportData_GetTeleportWorldSpace(); const Vec* FUN_00bd8090(); const Vec* FUN_00bd81e0(); };
 struct Owner;
 struct Ref { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; Owner* base; Extra* TESObjectREFR_GetTeleport(); };
 void __cdecl FUN_004b8da0();
 struct FUN_00432e50 {
 void* world; Cell* cell; Vec position,rotation; bool enabled; void (__cdecl *callback)(); Ref* reference; int unk2c,unk30;
 FUN_00432e50() throw();
-static void* operator new(unsigned int n) throw() { return DAT_01090a78.FUN_0086b930(n); }
+static void* operator new(unsigned int n) throw() { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 struct Manager {
 int unk00;
@@ -45798,7 +45842,7 @@ int unk2c;
 int unk30;
 int unk34;
 int unk38;
-Cell* cell; void FUN_007882f0(FUN_00432e50*);
+Cell* cell; void PlayerCharacter_RequestPositionPlayer(FUN_00432e50*);
 };
 extern Manager* DAT_0107a104;
 extern bool DAT_0107099c;
@@ -45809,15 +45853,15 @@ void Owner::FUN_004b91c0(Ref* reference) {
  if(reference && reference->base==this) {
   Extra* extra=reference->TESObjectREFR_GetTeleport();
   if(extra) {
-   Cell* cell=extra->FUN_00423840();
-   void* world=extra->FUN_00423850();
+   Cell* cell=extra->DoorTeleportData_GetTeleportCell();
+   void* world=extra->DoorTeleportData_GetTeleportWorldSpace();
    FUN_00432e50* task=new FUN_00432e50;
    task->position=*extra->FUN_00bd8090();
    task->rotation=*extra->FUN_00bd81e0();
    task->enabled=false; task->callback=FUN_004b8da0; task->reference=reference;
    if(cell && (cell->flags&1)) task->cell=cell;
    else task->world=world;
-   DAT_0107a104->FUN_007882f0(task);
+   DAT_0107a104->PlayerCharacter_RequestPositionPlayer(task);
    Cell* current=DAT_0107a104->cell;
    if(current) DAT_0107099c=(current->flags&1)!=0; else DAT_0107099c=false;
   }
@@ -45828,19 +45872,19 @@ void Owner::FUN_004b91c0(Ref* reference) {
 // @f3 0x004ac990
 namespace f3m_004ac990 {
 struct Ret4ac990;
-extern Ret4ac990* __cdecl FUN_00b28b70(int a, int b);
+extern Ret4ac990* __cdecl ParticleShader_Start(int a, int b);
 struct Ret4ac990 { void FUN_00b290a0(float f); };
 struct Owner4ac990 {
     Ret4ac990* FUN_004ac990(int a1, int a2, void* c, float f);
-    void FUN_004ac5b0(Ret4ac990* p, void* c);
+    void TESEffectShader_SetupParticleShader(Ret4ac990* p, void* c);
 };
 // pdb: TESEffectShader::StartParticleShader | TESEffectShader.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apRootObject, apTargetObject, apTex, afTime
 Ret4ac990* Owner4ac990::FUN_004ac990(int a1, int a2, void* c, float f)
 {
     if (c) {
-        Ret4ac990* p = FUN_00b28b70(a1, a2);
-        FUN_004ac5b0(p, c);
+        Ret4ac990* p = ParticleShader_Start(a1, a2);
+        TESEffectShader_SetupParticleShader(p, c);
         p->FUN_00b290a0(f);
         return p;
     }
@@ -45925,7 +45969,7 @@ extern Actor* DAT_0107a104;
 extern Key* DAT_01071684;
 // pdb: TESObjectCONT::CanActivate | TESObjectCONT.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apItemActivated, apActionRef, abAllowLockpicking
-bool __stdcall FUN_004b74c0(Ref* source,Actor* actor,bool fallback) {
+bool __stdcall TESObjectCONT_CanActivate(Ref* source,Actor* actor,bool fallback) {
  if(!actor || !actor->isActor()) return false;
  Lock* lock=source->TESObjectREFR_GetLock();
  if(!lock || !(lock->flags&1)) return true;
@@ -45949,11 +45993,11 @@ struct Ptr {
 };
 struct Record {Ptr object;float target;};
 struct Input;
-struct Owner {bool FUN_004b1580(Ptr,float*,Input*);bool FUN_004b1b10(Record*,Input*);};
+struct Owner {bool TESObjectLIGH_Update(Ptr,float*,Input*);bool TESObjectLIGH_Update_2(Record*,Input*);};
 // pdb: TESObjectLIGH::Update | TESLight.obj | fnv360_0822_retail, call_seq, high
 // pdb params: apLight, apExtra
-bool Owner::FUN_004b1b10(Record* record,Input* input) {
- return FUN_004b1580(record->object,&record->target,input);
+bool Owner::TESObjectLIGH_Update_2(Record* record,Input* input) {
+ return TESObjectLIGH_Update(record->object,&record->target,input);
 }
 }
 }   // namespace f3m_004b1b10
@@ -45999,15 +46043,15 @@ public:
     struct LightData {unsigned time,radius,color,flags,falloff,fov;} light;
     float fadeAmount;
     unsigned int unk0b8;
-    void FUN_00454480(TESForm* form);
-    void FUN_004b0890(TESForm* form);
+    void TESForm_CopyAllComponents(TESForm* form);
+    void TESObjectLIGH_Copy(TESForm* form);
 };
 // pdb: TESObjectLIGH::Copy | TESLight.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopy
-void TESObjectLIGH::FUN_004b0890(TESForm* form) {
+void TESObjectLIGH::TESObjectLIGH_Copy(TESForm* form) {
     TESObjectLIGH* other = dynamic_cast<TESObjectLIGH*>(form);
     if (other) {
-        FUN_00454480(form);
+        TESForm_CopyAllComponents(form);
         light = other->light;
         fadeAmount = other->fadeAmount;
         unk0b8 = other->unk0b8;
@@ -46019,6 +46063,7 @@ void TESObjectLIGH::FUN_004b0890(TESForm* form) {
 }   // namespace f3m_004b0890
 
 // @f3 0x004a6e50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace ns_004a6e50 {
 
 struct BSString {
@@ -46122,12 +46167,12 @@ struct Parent : PrimaryBase, StringBase {
   int unkA0;
   StringBase text50;
 
-  void FUN_004a6e50(int a, int b);
+  void BGSProjectile_QueueFiles(int a, int b);
 };
 
 // pdb: BGSProjectile::QueueFiles | BGSProjectile.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSProjectile::QueueModelsImpl)
 // pdb params: aePriority, apParent
-void Parent::FUN_004a6e50(int a, int b) {
+void Parent::BGSProjectile_QueueFiles(int a, int b) {
   if (reinterpret_cast<Parent*>(reinterpret_cast<char*>(this) - 0x54)->str.Length()) {
     DAT_0106ca70->ModelLoader_QueueModel(
         reinterpret_cast<Parent*>(reinterpret_cast<char*>(this) - 0x54),
@@ -46159,8 +46204,8 @@ void Parent::FUN_004a6e50(int a, int b) {
 // @f3 0x004a5a90
 namespace f3m_004a5a90 {
 namespace Small556 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct __declspec(novtable) StringBase {virtual void Slot0();char* data;unsigned short size,capacity;virtual ~StringBase(){if(data)DAT_01090a78.FUN_0086ba60(data);data=0;capacity=0;size=0;}};
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
+struct __declspec(novtable) StringBase {virtual void Slot0();char* data;unsigned short size,capacity;virtual ~StringBase(){if(data)DAT_01090a78.MemoryManager_Deallocate(data);data=0;capacity=0;size=0;}};
 struct FUN_0044c060 {virtual void Slot0();unsigned unk04;virtual ~FUN_0044c060();};
 struct ModelFirst {virtual void Slot0();unsigned unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;};
 struct ModelSecond {virtual void Slot0();unsigned unk04,unk08,unk0c,unk10;};
@@ -46222,9 +46267,9 @@ struct FileStandIn {
 
     bool TESFile_NextChunk();
     int TESFile_GetTESChunk();
-    bool FUN_00447d60(void* buffer, unsigned int size);
-    bool FUN_00448800(int* value);
-    bool FUN_00448800(float* value);
+    bool TESFile_GetChunkData_2(void* buffer, unsigned int size);
+    bool TESFile_GetChunkData_3(int* value);
+    bool TESFile_GetChunkData_3(float* value);
 };
 
 union SettingValue {
@@ -46237,37 +46282,37 @@ struct SettingStandIn {
     SettingValue value;
     int key;
 
-    bool FUN_00a9da90(char* text);
+    bool Setting_OperatorAssign(char* text);
 };
 
-int __cdecl FUN_00a9d930(int key);
+int __cdecl Setting_GetType(int key);
 
 struct Loader4a3260 {
     int unk000, unk004, unk008, unk00C, unk010, unk014, unk018, unk01C, unk020, unk024, unk028, unk02C, unk030, unk034, unk038, unk03C, unk040, unk044, unk048, unk04C, unk050, unk054, unk058, unk05C, unk060, unk064, unk068, unk06C, unk070, unk074, unk078, unk07C, unk080, unk084, unk088, unk08C, unk090, unk094, unk098, unk09C, unk0A0, unk0A4, unk0A8, unk0AC, unk0B0, unk0B4, unk0B8, unk0BC, unk0C0, unk0C4, unk0C8, unk0CC, unk0D0, unk0D4, unk0D8, unk0DC, unk0E0, unk0E4, unk0E8, unk0EC, unk0F0, unk0F4, unk0F8, unk0FC, unk100, unk104;
     FileStandIn* file;
-    bool FUN_004a3260(SettingStandIn* setting);
+    bool GameSettingCollection_ReadSetting(SettingStandIn* setting);
 };
 
 // pdb: GameSettingCollection::ReadSetting | XGameSetting.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arSetting
-bool Loader4a3260::FUN_004a3260(SettingStandIn* setting)
+bool Loader4a3260::GameSettingCollection_ReadSetting(SettingStandIn* setting)
 {
     bool result = false;
     FileStandIn* f = file;
     if (f) {
         f->TESFile_NextChunk();
         if (f->TESFile_GetTESChunk() == 0x41544144) {
-            switch (FUN_00a9d930(setting->key)) {
+            switch (Setting_GetType(setting->key)) {
             case 3:
-                result = f->FUN_00448800(&setting->value.i);
+                result = f->TESFile_GetChunkData_3(&setting->value.i);
                 break;
             case 5:
-                result = f->FUN_00448800(&setting->value.f);
+                result = f->TESFile_GetChunkData_3(&setting->value.f);
                 break;
             case 6: {
                 char* buf = (char*)_alloca(f->chunkSize);
-                result = f->FUN_00447d60(buf, 0);
-                setting->FUN_00a9da90(buf);
+                result = f->TESFile_GetChunkData_2(buf, 0);
+                setting->Setting_OperatorAssign(buf);
                 break; }
             }
         }
@@ -46400,7 +46445,7 @@ struct Node {
  virtual void slot1cc();
  virtual void* Get3D();
 };
-struct Extra {Node* FUN_004237e0();};
+struct Extra {Node* DoorTeleportData_GetLinkedDoor();};
 struct Effect {unsigned unk00,unk04,unk08;const char* name;};
 struct Base {
  unsigned unk00;
@@ -46467,25 +46512,25 @@ struct Player {
  unsigned unk38;
  Cell* cell;
 };
-struct Handle {unsigned id;bool success;int state;void FUN_00bd00c0(bool);};
+struct Handle {unsigned id;bool success;int state;void BSSoundHandle_Play(bool);};
 struct Audio {Handle FUN_00bcfbb0(const char*,unsigned);};
-struct Manager {void FUN_006d45c0();};
+struct Manager {void BGSSaveLoadManager_QueueAutosave();};
 extern Player* DAT_0107a104;extern Audio* DAT_011790c8;extern Manager* DAT_010799fc;extern bool DAT_01075a64;
-void FUN_004b8970();
+void TESObjectDOOR_PlayerPullFollower();
 // pdb: TESObjectDOOR::DoorTeleportPlayerArrivalCallback | TESObjectDOOR.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiArrivalData
 void FUN_004b8da0(Reference* reference){
  if(reference){
-  FUN_004b8970();
+  TESObjectDOOR_PlayerPullFollower();
   Cell* cell=DAT_0107a104->cell;
   if(cell && (cell->flags&1))cell->FUN_004d3740();
   Base* base=reference->base;
-  if(base->effect && reference->TESObjectREFR_GetTeleport()->FUN_004237e0() && reference->TESObjectREFR_GetTeleport()->FUN_004237e0()->Get3D())
-   {Handle sound=DAT_011790c8->FUN_00bcfbb0(base->effect->name,0x121);sound.FUN_00bd00c0(false);}
+  if(base->effect && reference->TESObjectREFR_GetTeleport()->DoorTeleportData_GetLinkedDoor() && reference->TESObjectREFR_GetTeleport()->DoorTeleportData_GetLinkedDoor()->Get3D())
+   {Handle sound=DAT_011790c8->FUN_00bcfbb0(base->effect->name,0x121);sound.BSSoundHandle_Play(false);}
  }
  Cell* cell=DAT_0107a104->cell;
  if(cell && !(cell->flags&1))cell->FUN_004d8840();
- if(DAT_01075a64 && cell) DAT_010799fc->FUN_006d45c0();
+ if(DAT_01075a64 && cell) DAT_010799fc->BGSSaveLoadManager_QueueAutosave();
 }
 }
 
@@ -46493,7 +46538,7 @@ void FUN_004b8da0(Reference* reference){
 extern char DAT_00f47aa8,DAT_00f47ac4,DAT_00f4d7c8;
 namespace f3m_004a6d90 {
 namespace match669 {
-void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,const void*,const void*,int);
 struct Target {};
 struct Base {
  unsigned u00;
@@ -46770,15 +46815,15 @@ struct Actor {
  unsigned flags;
  unsigned char Disabled(){return (unsigned char)(flags>>9)&1;}
 };
-struct Owner {bool FUN_004b2430(void*,void*,int,int,int);bool FUN_004a6d90(void*,void*,int,int,int);};
+struct Owner {bool TESBoundObject_Activate(void*,void*,int,int,int);bool BGSProjectile_Activate(void*,void*,int,int,int);};
 // pdb: BGSProjectile::Activate | BGSProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjecttoGet, aiCount
-bool Owner::FUN_004a6d90(void* first,void* second,int third,int fourth,int fifth){
- Target* target=(Target*)FUN_00c0050a(second,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
- Actor* actor=(Actor*)FUN_00c0050a(first,0,&DAT_00f47aa8,&DAT_00f4d7c8,0);
+bool Owner::BGSProjectile_Activate(void* first,void* second,int third,int fourth,int fifth){
+ Target* target=(Target*)__RTDynamicCast_2(second,0,&DAT_00f47aa8,&DAT_00f47ac4,0);
+ Actor* actor=(Actor*)__RTDynamicCast_2(first,0,&DAT_00f47aa8,&DAT_00f4d7c8,0);
  if(target && actor){
   if(actor->base->First() && !actor->Disabled() && actor->Apply(target,0))return true;
-  if(actor->base->Second())return FUN_004b2430(first,second,third,fourth,fifth);
+  if(actor->base->Second())return TESBoundObject_Activate(first,second,third,fourth,fifth);
  }
  return false;
 }
@@ -46810,6 +46855,7 @@ FUN_004b90c0::FUN_004b90c0():u88((FUN_004b2d90::table=&DAT_00dca1fc,Name::table=
 }   // namespace f3m_004b90c0
 
 // @f3 0x004a5320
+// name: medium confidence, the symbol link and a separate reading agree
 namespace F4a5320 {
 struct BSString4a5320 {
     const char* data;
@@ -46841,12 +46887,12 @@ struct Holder {
     Listener listener;
 };
 struct BaseD {
-    virtual void FUN_004a5320(int a, int b);
+    virtual void BGSExplosion_QueueFiles(int a, int b);
     int d04; int d08; int d0c; int d10; int d14; int d18; int d1c; int d20; int d24; int d28;
     Holder* holder;
 };
 struct Full : BaseA, Texture, BaseC, BaseD {
-    void FUN_004a5320(int a, int b);
+    void BGSExplosion_QueueFiles(int a, int b);
 };
 struct Manager {
     void ModelLoader_QueueModel(Texture* texture, int a, int b, int c, int d, int e, int f);
@@ -46857,7 +46903,7 @@ extern Global* DAT_010716a0;
 int __cdecl FUN_00434130(void* owner);
 // pdb: BGSExplosion::QueueFiles | BGSExplosion.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSExplosion::QueueModelsImpl)
 // pdb params: aePriority, apParent
-void Full::FUN_004a5320(int a, int b)
+void Full::BGSExplosion_QueueFiles(int a, int b)
 {
     if (path.Length())
         DAT_0106ca70->ModelLoader_QueueModel(this, a, b, FUN_00434130(this), 1, 0, 0);
@@ -46876,7 +46922,7 @@ extern char DAT_00f46078;
 extern char DAT_00f49650;
 class FormArg;
 class Obj;
-Obj* __cdecl FUN_00c0050a(FormArg* form, int a, char* b, char* c, int d);
+Obj* __cdecl __RTDynamicCast_2(FormArg* form, int a, char* b, char* c, int d);
 struct DoorList {
     int m_pFirst;
     DoorList* m_pNext;
@@ -46895,15 +46941,15 @@ public:
     int unk78, unk7C, unk80;
     unsigned char unk84;
     DoorList list88;
-    bool FUN_00454550(Obj* other);
-    bool FUN_004b81d0(FormArg* form);
+    bool TESForm_CompareAllComponents(Obj* other);
+    bool TESObjectDOOR_Compare(FormArg* form);
 };
 // pdb: TESObjectDOOR::Compare | TESObjectDOOR.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCompare
-bool Obj::FUN_004b81d0(FormArg* form) {
-    Obj* other = FUN_00c0050a(form, 0, &DAT_00f46078, &DAT_00f49650, 0);
+bool Obj::TESObjectDOOR_Compare(FormArg* form) {
+    Obj* other = __RTDynamicCast_2(form, 0, &DAT_00f46078, &DAT_00f49650, 0);
     if (!other) return true;
-    if (FUN_00454550(other)) return true;
+    if (TESForm_CompareAllComponents(other)) return true;
     if (unk78 != other->unk78) return true;
     if (unk7C != other->unk7C) return true;
     if (unk80 != other->unk80) return true;
@@ -47078,10 +47124,10 @@ int unk244;
 int unk248;
 int unk24c;
 int unk250;
-unsigned short version;unsigned short unk256;int unk258;unsigned size;int TESFile_GetTESChunk();bool TESFile_NextChunk();void FUN_00447d60(void*,unsigned);void FUN_00448800(unsigned*);};
+unsigned short version;unsigned short unk256;int unk258;unsigned size;int TESFile_GetTESChunk();bool TESFile_NextChunk();void TESFile_GetChunkData_2(void*,unsigned);void TESFile_GetChunkData_3(unsigned*);};
 struct Form;
-struct Name {int a,b,c;};struct Model {int a,b,c,d,e,f,g,h;void FUN_00459340(void*,unsigned,unsigned short);};struct ScriptPart {int a;unsigned script;int c;void FUN_0045a740(Form*);};struct Destruct {int a,b;};
-void FUN_00456560(Name*,File*);void FUN_00458210(Model*,File*);void FUN_0044c110(Destruct*,File*);
+struct Name {int a,b,c;};struct Model {int a,b,c,d,e,f,g,h;void TESModelTextureSwap_UnpackTextureSwapChunkData(void*,unsigned,unsigned short);};struct ScriptPart {int a;unsigned script;int c;void TESScriptableForm_InitItem(Form*);};struct Destruct {int a,b;};
+void TESFullName_LoadFullNameChunk(Name*,File*);void TESModel_LoadModelChunk(Model*,File*);void BGSDestructibleObjectForm_LoadChunk(Destruct*,File*);
 struct Form {
 virtual void v0();
 virtual void v1();
@@ -47173,22 +47219,22 @@ int unk20;
 int unk24;
 int unk28;
 int unk2c;
-void FUN_00454410(File*);void TESForm_SetInitialized(bool);};
+void TESForm_LoadForm_2(File*);void TESForm_SetInitialized(bool);};
 struct Linked {virtual void l0();int unk4;int unk8;};
 struct Owner : Linked, Form {
 Name name;Model model;ScriptPart script;Destruct destruct;
 bool TESFlora_Load(File*);};
 // pdb: TESFlora::Load | TESFlora.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(objopen_prop), high
-bool Owner::TESFlora_Load(File* file){int chunk;FUN_00454410(file);TESForm_SetInitialized(false);while((chunk=file->TESFile_GetTESChunk())!=0){switch(chunk){
-case 0x44494445:{char* id=(char*)_alloca(file->size);file->FUN_00447d60(id,0x200);Editor(id);break;}
-case 0x43504650:{int value;file->FUN_00447d60(&value,4);Linked::unk8=value;break;}
+bool Owner::TESFlora_Load(File* file){int chunk;TESForm_LoadForm_2(file);TESForm_SetInitialized(false);while((chunk=file->TESFile_GetTESChunk())!=0){switch(chunk){
+case 0x44494445:{char* id=(char*)_alloca(file->size);file->TESFile_GetChunkData_2(id,0x200);Editor(id);break;}
+case 0x43504650:{int value;file->TESFile_GetChunkData_2(&value,4);Linked::unk8=value;break;}
 case 0x444e424f:Bounds(file);break;
-case 0x47494650:{unsigned id=0;file->FUN_00448800(&id);Linked::unk4=id;break;}
-case 0x4c4c5546:FUN_00456560(this?&name:0,file);break;
-case 0x4c444f4d:case 0x44444f4d:case 0x54444f4d:case 0x44534f4d:FUN_00458210(this?&model:0,file);break;
-case 0x53444f4d:{unsigned size=file->size;void* data=_alloca(size);file->FUN_00447d60(data,size);model.FUN_00459340(data,size,file->version);break;}
-case 0x49524353:{unsigned id=0;file->FUN_00448800(&id);script.script=id;script.FUN_0045a740(this);break;}
-case 0x54534544:case 0x44545344:FUN_0044c110(this?&destruct:0,file);break;}
+case 0x47494650:{unsigned id=0;file->TESFile_GetChunkData_3(&id);Linked::unk4=id;break;}
+case 0x4c4c5546:TESFullName_LoadFullNameChunk(this?&name:0,file);break;
+case 0x4c444f4d:case 0x44444f4d:case 0x54444f4d:case 0x44534f4d:TESModel_LoadModelChunk(this?&model:0,file);break;
+case 0x53444f4d:{unsigned size=file->size;void* data=_alloca(size);file->TESFile_GetChunkData_2(data,size);model.TESModelTextureSwap_UnpackTextureSwapChunkData(data,size,file->version);break;}
+case 0x49524353:{unsigned id=0;file->TESFile_GetChunkData_3(&id);script.script=id;script.TESScriptableForm_InitItem(this);break;}
+case 0x54534544:case 0x44545344:BGSDestructibleObjectForm_LoadChunk(this?&destruct:0,file);break;}
 if(!file->TESFile_NextChunk())break;}return true;}
 }
 }
@@ -47205,7 +47251,7 @@ struct TlsContext_4bb9a0 {
     ~TlsContext_4bb9a0() { DAT_0117c298 = previous; }
 };
 
-struct Heap_4bb9a0 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
+struct Heap_4bb9a0 { void* MemoryManager_Allocate(unsigned int bytes); void MemoryManager_Deallocate(void* p); };
 extern Heap_4bb9a0 DAT_01090a78;
 
 struct Base_4bb9a0 {
@@ -47224,8 +47270,8 @@ class Owner_4bb9a0;
 struct FUN_004ba570 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18;
     FUN_004ba570(Owner_4bb9a0* owner, int a5, int a6, void* a7, unsigned int a4, void* a1, void* a3);
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Request_4bb9a0 {
@@ -47237,15 +47283,15 @@ struct Request_4bb9a0 {
 };
 
 struct Manager_4bb9a0 {
-    void FUN_0042a100(const char* path, FUN_004ba570* loader);
+    void ModelLoader_QueueTreeBillboard(const char* path, FUN_004ba570* loader);
 };
 extern Manager_4bb9a0* DAT_0106ca70;
 extern bool DAT_01073c88;
 
 bool __cdecl FUN_00ad4190(int id);
-void __cdecl FUN_00bc8820(const char* src, char* dst, unsigned int size);
-void __cdecl FUN_00829350(const char* path, Ref_4bb9a0* out);
-void __cdecl FUN_00ad5540(int a5, int a6, void* a7, Request_4bb9a0* request, void* a1, void* a3, unsigned int a4);
+void __cdecl StandardizeTexturePath(const char* src, char* dst, unsigned int size);
+void __cdecl BSTexturePalette_GetTexture(const char* path, Ref_4bb9a0* out);
+void __cdecl DistantLODShaderProperty_AddDistantLOD(int a5, int a6, void* a7, Request_4bb9a0* request, void* a1, void* a3, unsigned int a4);
 
 class Owner_4bb9a0 {
 public:
@@ -47256,14 +47302,14 @@ public:
     int GetID() { return unk0C; }
 
     bool FUN_004ba520();
-    void FUN_004ba470(char* name);
-    Base_4bb9a0* FUN_004bb660(int flag);
-    void FUN_004bb9a0(void* a1, void* a2, void* a3, unsigned int a4, int a5, int a6, void* a7, void* a8);
+    void TESObjectTREE_GetBillboardTextureFilename(char* name);
+    Base_4bb9a0* TESObjectTREE_BuildDistant3D(int flag);
+    void TESObjectTREE_CreateDistant3D(void* a1, void* a2, void* a3, unsigned int a4, int a5, int a6, void* a7, void* a8);
 };
 
 // pdb: TESObjectTREE::CreateDistant3D | TESObjectTREE.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLocArray, apRotArray, apColorArray, aiArraySize, aiCellChunk, aiCellKey, apInstancedNode, apFullNode
-void Owner_4bb9a0::FUN_004bb9a0(void* a1, void* a2, void* a3, unsigned int a4, int a5, int a6, void* a7, void* a8)
+void Owner_4bb9a0::TESObjectTREE_CreateDistant3D(void* a1, void* a2, void* a3, unsigned int a4, int a5, int a6, void* a7, void* a8)
 {
     TlsContext_4bb9a0 context(0x23);
     if (!a7 || !a1 || !a3 || !a4)
@@ -47276,16 +47322,16 @@ void Owner_4bb9a0::FUN_004bb9a0(void* a1, void* a2, void* a3, unsigned int a4, i
     if (!FUN_00ad4190(GetID())) {
         char name[260];
         char path[260];
-        FUN_004ba470(name);
-        FUN_00bc8820(name, path, 260);
+        TESObjectTREE_GetBillboardTextureFilename(name);
+        StandardizeTexturePath(name, path, 260);
         Ref_4bb9a0 existing;
-        FUN_00829350(path, &existing);
+        BSTexturePalette_GetTexture(path, &existing);
         if (!existing.object) {
             FUN_004ba570* loader = new FUN_004ba570(this, a5, a6, a7, a4, a1, a3);
-            DAT_0106ca70->FUN_0042a100(path, loader);
+            DAT_0106ca70->ModelLoader_QueueTreeBillboard(path, loader);
             return;
         } else {
-            result = FUN_004bb660(1);
+            result = TESObjectTREE_BuildDistant3D(1);
         }
         if (!result)
             return;
@@ -47294,7 +47340,7 @@ void Owner_4bb9a0::FUN_004bb9a0(void* a1, void* a2, void* a3, unsigned int a4, i
     request.unk08 = GetID();
     request.unk04 = result;
     request.unk00 = 0;
-    FUN_00ad5540(a5, a6, a7, &request, a1, a3, a4);
+    DistantLODShaderProperty_AddDistantLOD(a5, a6, a7, &request, a1, a3, a4);
     delete request.unk04;
 }
 
@@ -47309,7 +47355,7 @@ P12 FUN_004229a0(const P12& p)const{return P12(x-p.x,y-p.y,z-p.z);}
 float FUN_00432bd0(){return (float)sqrt(x*x+y*y+z*z);}
 P12* Set(float a,float b,float c){x=a;y=b;z=c;return this;}P12& Add(const P12& p){x=p.x+x;y=p.y+y;z=p.z+z;return *this;}
 P12& FUN_006b1f50(float f){x*=f;y*=f;z*=f;return *this;}};
-struct Mat36 {float entries[3][3];void Column(int i,P12& p)const{p.x=entries[0][i];p.y=entries[1][i];p.z=entries[2][i];}P12 FUN_004752c0(const P12& p)const{return P12(entries[0][0]*p.x+entries[0][1]*p.y+entries[0][2]*p.z,entries[1][0]*p.x+entries[1][1]*p.y+entries[1][2]*p.z,entries[2][0]*p.x+entries[2][1]*p.y+entries[2][2]*p.z);}};
+struct Mat36 {float entries[3][3];void Column(int i,P12& p)const{p.x=entries[0][i];p.y=entries[1][i];p.z=entries[2][i];}P12 NiMatrix3_OperatorMultiply_2(const P12& p)const{return P12(entries[0][0]*p.x+entries[0][1]*p.y+entries[0][2]*p.z,entries[1][0]*p.x+entries[1][1]*p.y+entries[1][2]*p.z,entries[2][0]*p.x+entries[2][1]*p.y+entries[2][2]*p.z);}};
 struct NodeObj {unsigned unk000;
 unsigned unk004;
 unsigned unk008;
@@ -47515,9 +47561,9 @@ unsigned unk02c;
 unsigned unk030;
 unsigned unk034;
 unsigned unk038;
-void* parentCell;void* ParentCell(){return parentCell;} void* FUN_00764ea0();void* FUN_0076ff90();};
+void* parentCell;void* ParentCell(){return parentCell;} void* MobileObject_GetCharController();void* PlayerCharacter_GetCurrent3D();};
 extern Param* DAT_0107a104;extern bool DAT_0107a0f2;
-struct Setting{float* FUN_00401eb0();};extern Setting DAT_00f604e8,DAT_00f604d0,DAT_00f604b8,DAT_00f604dc,DAT_00f604ac,DAT_00f604c4;
+struct Setting{float* Setting_GetFloat();};extern Setting DAT_00f604e8,DAT_00f604d0,DAT_00f604b8,DAT_00f604dc,DAT_00f604ac,DAT_00f604c4;
 extern const char DAT_00dcb24c[];extern float DAT_00dcb248;extern P12 DAT_00f72598;
 void* __cdecl FUN_0089eb90(unsigned);
 
@@ -47566,7 +47612,7 @@ struct Node {
     P12 translation;
     float scale;
 
-    Node* FUN_008257a0(FUN_00471430& clone);
+    Node* NiObject_Clone_2(FUN_00471430& clone);
     void FUN_008268a0();
     void FUN_008264c0(UpdateOptions* options);
 };
@@ -47718,7 +47764,7 @@ struct OwnerReference {
 };
 
 struct Loader {
-    Node* FUN_00429eb0(const char* path, bool option0, bool option1, bool option2, bool option3, bool option4);
+    Node* ModelLoader_LoadFile(const char* path, bool option0, bool option1, bool option2, bool option3, bool option4);
 };
 struct SharedModel {
     void FUN_00436aa0(Node* node, NodePtr* destination);
@@ -47729,11 +47775,11 @@ extern float DAT_0106caf8;
 
 struct FUN_005aff50;
 struct Registry {
-    void FUN_00793f90(FUN_005aff50* owner);
+    void ProcessLists_AddTempEffect(FUN_005aff50* owner);
 };
 extern Registry DAT_0107c0a0;
-void __cdecl FUN_00adb760(Node* node, unsigned int option);
-void __cdecl FUN_00570a30(Node* node, const P12* value, bool apply);
+void __cdecl BSShaderManager_SetObjectTypeRecurse(Node* node, unsigned int option);
+void __cdecl TESHavokUtilities_AddVelocity_2(Node* node, const P12* value, bool apply);
 void __cdecl FUN_00570a80(Node* node, const P12* value, bool apply);
 void __cdecl FUN_005af990(FUN_005aff50* owner);
 void __cdecl FUN_005af6d0();
@@ -47764,12 +47810,12 @@ struct FUN_005aff50 : FUN_005af350 {
     bool unk21;
     static void* operator new(unsigned n){return FUN_0089eb90(n);}static void operator delete(void*,unsigned);
     FUN_005aff50(void* cell,float lifetime,int name,Param* setup,P12* translation,Mat36* rotation,P12* linearVelocity,P12* angularVelocity,float scale,int shared,int flag);
-    void FUN_005af870(void* setup);
+    void BSTempEffectDebris_InitHavok(void* setup);
     void FUN_005afa40(void* setup,const P12* translation,const Mat36* rotation,const P12* updateA,const P12* updateB,float scale,bool shared);
 };
 void FUN_005aff50::FUN_005afa40(void* setup,const P12* translation,const Mat36* rotation,const P12* updateA,const P12* updateB,float scale,bool shared)
 {
-    Node* source = DAT_0106ca70->FUN_00429eb0(path, false, true, false, false, false);
+    Node* source = DAT_0106ca70->ModelLoader_LoadFile(path, false, true, false, false, false);
     if (shared) {
         if (DAT_0107a0d8)
             DAT_0107a0d8->FUN_00436aa0(source, &model);
@@ -47777,7 +47823,7 @@ void FUN_005aff50::FUN_005afa40(void* setup,const P12* translation,const Mat36* 
             model.Reset();
     } else {
         UnitCloneContext clone;
-        model.Assign(source->FUN_008257a0(clone));
+        model.Assign(source->NiObject_Clone_2(clone));
     }
 
     if (!model.object || !reference)
@@ -47793,8 +47839,8 @@ void FUN_005aff50::FUN_005afa40(void* setup,const P12* translation,const Mat36* 
     model.object->translation = *translation;
     model.object->rotation = *rotation;
     model.object->scale = scale;
-    FUN_00adb760(model.object, 5);
-    FUN_005af870(setup);
+    BSShaderManager_SetObjectTypeRecurse(model.object, 5);
+    BSTempEffectDebris_InitHavok(setup);
     model.object->FUN_008268a0();
 
     UpdateOptions options;
@@ -47806,9 +47852,9 @@ void FUN_005aff50::FUN_005afa40(void* setup,const P12* translation,const Mat36* 
     options.updateEffects = false;
     model.object->FUN_008264c0(&options);
 
-    FUN_00570a30(model.object, updateA, true);
+    TESHavokUtilities_AddVelocity_2(model.object, updateA, true);
     FUN_00570a80(model.object, updateB, true);
-    DAT_0107c0a0.FUN_00793f90(this);
+    DAT_0107c0a0.ProcessLists_AddTempEffect(this);
     if (notify) {
         FUN_005af990(this);
         FUN_005af6d0();
@@ -47823,8 +47869,8 @@ FUN_005aff50::FUN_005aff50(void* cell,float lifetime,int name,Param* setup,P12* 
     unk21 = false;
     FUN_005afa40(setup, translation, rotation, linearVelocity, angularVelocity, scale, shared != 0);
 }
-NodeObj* __cdecl FUN_00aab350(void*,const char*,bool);
-bool __cdecl FUN_004768c0(P12,NodeObj*,float);
+NodeObj* __cdecl BSUtilities_GetObjectByName(void*,const char*,bool);
+bool __cdecl PointInFrustum(P12,NodeObj*,float);
 float __cdecl FUN_0044a330(float,float);
 P12* __cdecl FUN_00432ce0(P12* out,const P12* in){out->x=in->x*6.999040126800537;out->y=in->y*6.999040126800537;out->z=in->z*6.999040126800537;return out;}
 
@@ -47927,19 +47973,19 @@ unsigned unk17c;
 unsigned unk180;
 unsigned unk184;
 unsigned unk188;
-Model model;unsigned ModelLength(){return model.length==0xffff?strlen(model.path):model.length;}Model* GetModel(){return &model;}void FUN_004bcd80(Param*);};
+Model model;unsigned ModelLength(){return model.length==0xffff?strlen(model.path):model.length;}Model* GetModel(){return &model;}void TESObjectWEAP_ExpelShellCasing(Param*);};
 // pdb: TESObjectWEAP::ExpelShellCasing | TESObjectWEAP.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apSource
-void ThisObj::FUN_004bcd80(Param* param) {
+void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* param) {
     if(param!=0 && param->Unk_40() && ModelLength()>0 && !DAT_0107a0f2) {
         NodeObj* node;
-        void* root=(param==DAT_0107a104)?DAT_0107a104->FUN_0076ff90():param->Unk_74();
-        node=FUN_00aab350(root,DAT_00dcb24c,true);
+        void* root=(param==DAT_0107a104)?DAT_0107a104->PlayerCharacter_GetCurrent3D():param->Unk_74();
+        node=BSUtilities_GetObjectByName(root,DAT_00dcb24c,true);
         if(node!=0) {
             bool visible=true;
-            if(!FUN_004768c0(node->Position(),Camera(),DAT_00dcb248)) visible=false;
+            if(!PointInFrustum(node->Position(),Camera(),DAT_00dcb248)) visible=false;
             P12 distance=node->Position().FUN_004229a0(Camera()->Position());
-            float* maxDistance=DAT_00f604e8.FUN_00401eb0();
+            float* maxDistance=DAT_00f604e8.Setting_GetFloat();
             if(distance.FUN_00432bd0()>*maxDistance) visible=false;
             if(visible) {
                 P12 rotatedOffset;
@@ -47949,14 +47995,14 @@ void ThisObj::FUN_004bcd80(Param* param) {
                 node->Rotation().Column(2,velocity);
                 Mat36 rotation=node->Rotation();
                 {
-                    float lowerJitter=-*DAT_00f604d0.FUN_00401eb0();
-                    float upperJitter=*DAT_00f604d0.FUN_00401eb0();
+                    float lowerJitter=-*DAT_00f604d0.Setting_GetFloat();
+                    float upperJitter=*DAT_00f604d0.Setting_GetFloat();
                     P12 jitter;
                     velocity.Add(*jitter.Set(FUN_0044a330(lowerJitter,upperJitter),FUN_0044a330(lowerJitter,upperJitter),FUN_0044a330(lowerJitter,upperJitter)));
-                    velocity.FUN_006b1f50(*DAT_00f604b8.FUN_00401eb0());
-                    if(param->FUN_00764ea0()) {
+                    velocity.FUN_006b1f50(*DAT_00f604b8.Setting_GetFloat());
+                    if(param->MobileObject_GetCharController()) {
                         P12 actorVelocity;
-                        FUN_00432ce0(&actorVelocity,(const P12*)((char*)param->FUN_00764ea0()+0x390));
+                        FUN_00432ce0(&actorVelocity,(const P12*)((char*)param->MobileObject_GetCharController()+0x390));
                         velocity.Add(actorVelocity);
                     }
                 }
@@ -47965,14 +48011,14 @@ void ThisObj::FUN_004bcd80(Param* param) {
                     P12 force=DAT_00f72598;
                     P12 angle;
                     float upperDirection;
-                    lowerDirection=-*DAT_00f604dc.FUN_00401eb0();
-                    upperDirection=*DAT_00f604dc.FUN_00401eb0();
+                    lowerDirection=-*DAT_00f604dc.Setting_GetFloat();
+                    upperDirection=*DAT_00f604dc.Setting_GetFloat();
                     force.FUN_006b1f50(1.0f+FUN_0044a330(lowerDirection,upperDirection));
                     ::NiPoint3_UnitizeVector((PointBBC*)&force);
-                    angle.Set(*DAT_00f604ac.FUN_00401eb0()*force.x,0.0f,*DAT_00f604ac.FUN_00401eb0()*force.z);
-                    rotatedOffset=node->Rotation().FUN_004752c0(angle);
+                    angle.Set(*DAT_00f604ac.Setting_GetFloat()*force.x,0.0f,*DAT_00f604ac.Setting_GetFloat()*force.z);
+                    rotatedOffset=node->Rotation().NiMatrix3_OperatorMultiply_2(angle);
                 }
-                new FUN_005aff50(param->ParentCell(),*DAT_00f604c4.FUN_00401eb0(),modelValue,param,&position,&rotation,&velocity,&rotatedOffset,1.0f,0,1);
+                new FUN_005aff50(param->ParentCell(),*DAT_00f604c4.Setting_GetFloat(),modelValue,param,&position,&rotation,&velocity,&rotatedOffset,1.0f,0,1);
             }
         }
     }
@@ -47982,7 +48028,7 @@ void ThisObj::FUN_004bcd80(Param* param) {
 // @f3 0x004b8e70
 struct FUN_00aa5140 {
     FUN_00aa5140();
-    int FUN_00aa5230(int max);
+    int BSRandom_UnsignedInt(int max);
     static FUN_00aa5140& Get() {
         static FUN_00aa5140 generator;
         return generator;
@@ -48027,13 +48073,13 @@ struct MapBase {
 
 struct FUN_004b8b30 : MapBase {
     FUN_004b8b30(unsigned int hashSize);
-    void FUN_004b8480();
-    ~FUN_004b8b30() { FUN_004b8480(); }
+    void NiTPointerMap_Destructor_7();
+    ~FUN_004b8b30() { NiTPointerMap_Destructor_7(); }
 };
 
 struct Player {
     unsigned char FUN_00772c40(void* owner);
-    void FUN_00772c70(void* owner, int index);
+    void PlayerCharacter_SetLastSpaceForDoor(void* owner, int index);
 };
 extern Player* DAT_0107a104;
 
@@ -48101,11 +48147,11 @@ Ref* Owner::FUN_004b8e70(Ref* reference, Ref* activator)
                 if (result)
                     break;
                 ++attempts;
-                index = (unsigned int)FUN_00aa5140::Get().FUN_00aa5230(-1) % count;
+                index = (unsigned int)FUN_00aa5140::Get().BSRandom_UnsignedInt(-1) % count;
                 bool seen = false;
                 while (visited.Lookup(index, seen) && seen)
                 {
-                    index = (unsigned int)FUN_00aa5140::Get().FUN_00aa5230(-1) % count;
+                    index = (unsigned int)FUN_00aa5140::Get().BSRandom_UnsignedInt(-1) % count;
                 }
                 void* value = 0;
                 List* node = &list;
@@ -48137,7 +48183,7 @@ Ref* Owner::FUN_004b8e70(Ref* reference, Ref* activator)
                 visited.FUN_00493c20(at, true);
             }
             if (index != -1)
-                DAT_0107a104->FUN_00772c70(this, index);
+                DAT_0107a104->PlayerCharacter_SetLastSpaceForDoor(this, index);
         }
     }
     return result;
@@ -48150,8 +48196,8 @@ namespace f3m_004b7ce0 {
 
 struct Heap7e02b0
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap7e02b0 DAT_01090a78;
 
@@ -48173,13 +48219,13 @@ struct Rec7e02b0
     int ic;
     int i10;
     Rec7e02b0() { b0 = 0; i4 = 0; b8 = 0; i10 = 0; ic = 0; }
-    static void* operator new(unsigned int size) throw() { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Sub7e02b0
 {
-    void* FUN_00423840();
+    void* DoorTeleportData_GetTeleportCell();
 };
 
 struct Src7e02b0
@@ -48218,7 +48264,7 @@ FUN_004a9de0::FUN_004a9de0(TESObjectREFR* door)
 
     Sub7e02b0* s = src->TESObjectREFR_GetTeleport();
     if (s)
-        m_pDestinationCell = reinterpret_cast<TESObjectCELL*>(s->FUN_00423840());
+        m_pDestinationCell = reinterpret_cast<TESObjectCELL*>(s->DoorTeleportData_GetTeleportCell());
     else
         m_pDestinationCell = 0;
 
@@ -48277,11 +48323,11 @@ struct BGSEncounterZone {
     char flags;
 
     bool IsMatchPCBelowMinLevel() const { return flags & 2; }
-    unsigned short FUN_004bfb20();
+    unsigned short BGSEncounterZone_GetCalcedZoneLevel();
 };
 
 // pdb: BGSEncounterZone::GetCalcedZoneLevel | BGSEncounterZone.obj | fnv360_0822_retail, call_seq, medium
-unsigned short BGSEncounterZone::FUN_004bfb20() {
+unsigned short BGSEncounterZone::BGSEncounterZone_GetCalcedZoneLevel() {
     unsigned short level = DAT_0107a104->Actor_GetLevel();
     if (level < minLevel) {
         if (!IsMatchPCBelowMinLevel())
@@ -48373,8 +48419,8 @@ struct EntryHandle {
     ~EntryHandle() { if (entry) InterlockedDecrement(&entry->unk04); }
 };
 struct Loader {
-    void FUN_00427200(const char* path, EntryHandle* out);
-    Model* FUN_00429eb0(const char* path, int kind, int flag, int a, int b, int c);
+    void ModelLoader_FindModel(const char* path, EntryHandle* out);
+    Model* ModelLoader_LoadFile(const char* path, int kind, int flag, int a, int b, int c);
 };
 extern Loader* DAT_0106ca70;
 extern int DAT_010707e4;
@@ -48483,43 +48529,43 @@ struct Ref {
         return base ? base->IsEligible() : false;
     }
     const char* FUN_004f5730();
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 struct Owner;
 const char* __cdecl FUN_004522f0(Owner*, Ref*);
-const char* __cdecl FUN_00457c30(Owner*);
+const char* __cdecl TESModel_GetModel(Owner*);
 int __cdecl FUN_00434130(Owner*);
 struct Owner {
-    void FUN_004b26a0(Ref* ref, char* out);
-    Model* FUN_004b29c0(Ref* ref);
+    void TESObject_GetScaledModelFileName(Ref* ref, char* out);
+    Model* TESObject_LoadGraphics(Ref* ref);
 };
 }
 
 namespace f3m_004b29c0 {
 // pdb: TESObject::LoadGraphics | TESObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRef
-Model* Owner::FUN_004b29c0(Ref* ref)
+Model* Owner::TESObject_LoadGraphics(Ref* ref)
 {
     const char* model = ref ? ref->FUN_004f5730() : 0;
     if (!model) {
         model = FUN_004522f0(this, ref);
         if (!model)
-            model = FUN_00457c30(this);
+            model = TESModel_GetModel(this);
     }
     Model* result = 0;
     if (ref && ref->IsBaseEligible() && ref->GetBase()->unk04 != 0x1e) {
         EntryHandle handle;
-        DAT_0106ca70->FUN_00427200(model, &handle);
+        DAT_0106ca70->ModelLoader_FindModel(model, &handle);
         if (handle.entry)
             InterlockedIncrement(&handle.entry->unk08);
         result = new Model;
     } else {
         int kind = FUN_00434130(this);
-        if (ref && ref->FUN_004e6d80() != 1.0f) {
+        if (ref && ref->TESObjectREFR_GetScale() != 1.0f) {
             char path[260];
-            FUN_004b26a0(ref, path);
+            TESObject_GetScaledModelFileName(ref, path);
             EntryHandle handle;
-            DAT_0106ca70->FUN_00427200(path, &handle);
+            DAT_0106ca70->ModelLoader_FindModel(path, &handle);
             if (handle.entry) {
                 InterlockedIncrement(&handle.entry->unk08);
                 result = handle.entry->model0C;
@@ -48527,7 +48573,7 @@ Model* Owner::FUN_004b29c0(Ref* ref)
             }
         }
         if (!result)
-            result = DAT_0106ca70->FUN_00429eb0(model, kind, 1, 0, 0, 0);
+            result = DAT_0106ca70->ModelLoader_LoadFile(model, kind, 1, 0, 0, 0);
     }
     return result;
 }
@@ -48542,7 +48588,7 @@ public:
 
 class RegionList;
 
-void* __cdecl FUN_00c0050a(void* object, int value1, void* from, void* to, int value4);
+void* __cdecl __RTDynamicCast_2(void* object, int value1, void* from, void* to, int value4);
 extern char DAT_00f46078;
 extern char DAT_00f49498;
 
@@ -48606,7 +48652,7 @@ bool RegionList::FUN_004a21b0(TexItem* target, bool recurse, bool landOnly) {
                     TexItem* owner = node->GetItem();
                     TexForm* form = owner->form04;
                     if (owner->form04)
-                        follow = FUN_00c0050a(form, 0, &DAT_00f46078, &DAT_00f49498, 0) != 0;
+                        follow = __RTDynamicCast_2(form, 0, &DAT_00f46078, &DAT_00f49498, 0) != 0;
                 }
             }
             if (follow) {
@@ -48641,10 +48687,10 @@ struct NativeFlagOwner {
     unsigned int unknown_40;
     unsigned int unknown_44;
     unsigned char flag_48;
-    unsigned char FUN_004ae330();
+    unsigned char TESGrass_GetDensity();
 };
 // pdb: TESGrass::GetDensity | TESGrass.obj | fnv360_0822_retail, vtable, medium
-unsigned char NativeFlagOwner::FUN_004ae330() { return flag_48; }
+unsigned char NativeFlagOwner::TESGrass_GetDensity() { return flag_48; }
 }   // namespace f3m_004ae330
 
 // @f3 0x004bafb0
@@ -48678,7 +48724,7 @@ struct Stub004bafc0 {
     int unk64;
     int unk68;
     float unk6c;
-    void FUN_004bafc0(float v);
+    void TESObjectTREE_SetCurveScalar(float v);
     float FUN_004bafb0() const;
 };
 // pdb: TESObjectTREE::GetCurveScalar | TESObjectTREE.obj | fnv360_0822_retail, vtable, low
@@ -48694,7 +48740,7 @@ namespace f3m_004ae410 {
 struct Cls_004ae5a0 {
     char pad[0x60];
     float m_60;
-    bool FUN_004ae5a0(float val);
+    bool TESGrass_SetWavePeriod(float val);
     float FUN_004ae410();
 };
 // pdb: TESGrass::GetWavePeriod | TESGrass.obj | fnv360_0822_retail, vtable, low
@@ -48727,10 +48773,10 @@ struct NativeFlagOwner {
     unsigned int unknown_44;
     unsigned char flag_48;
     unsigned char flag_49;
-    unsigned char FUN_004ae340();
+    unsigned char TESGrass_GetMinSlopeDegrees();
 };
 // pdb: TESGrass::GetMinSlopeDegrees | TESGrass.obj | fnv360_0822_retail, vtable, medium
-unsigned char NativeFlagOwner::FUN_004ae340() { return flag_49; }
+unsigned char NativeFlagOwner::TESGrass_GetMinSlopeDegrees() { return flag_49; }
 }   // namespace f3m_004ae340
 
 // @f3 0x004bafd0
@@ -48738,7 +48784,7 @@ namespace f3m_004bafd0 {
 struct Cls_004bafe0 {
     char pad[0x70];
     float m_70;
-    void FUN_004bafe0(float val);
+    void TESObjectTREE_SetMinimumLeafAngle(float val);
     float FUN_004bafd0() const;
 };
 // pdb: TESObjectTREE::GetMinimumLeafAngle | TESObjectTREE.obj | fnv360_0822_retail, vtable, low
@@ -48750,7 +48796,7 @@ namespace f3m_004ae3e0 {
 struct Cls_004ae510 {
     char pad[0x54];
     float m_54;
-    bool FUN_004ae510(float val);
+    bool TESGrass_SetPositionRange(float val);
     float FUN_004ae3e0();
 };
 // pdb: TESGrass::GetPositionRange | TESGrass.obj | fnv360_0822_retail, vtable, low
@@ -48781,10 +48827,10 @@ struct NativeFlagOwner {
     unsigned char flag_48;
     unsigned char flag_49;
     unsigned char flag_4a;
-    unsigned char FUN_004ae350();
+    unsigned char TESGrass_GetMaxSlopeDegrees();
 };
 // pdb: TESGrass::GetMaxSlopeDegrees | TESGrass.obj | fnv360_0822_retail, vtable, medium
-unsigned char NativeFlagOwner::FUN_004ae350() { return flag_4a; }
+unsigned char NativeFlagOwner::TESGrass_GetMaxSlopeDegrees() { return flag_4a; }
 }   // namespace f3m_004ae350
 
 // @f3 0x004baff0
@@ -48792,7 +48838,7 @@ namespace f3m_004baff0 {
 struct Cls_004bb000 {
     char pad[0x74];
     float m_74;
-    void FUN_004bb000(float val);
+    void TESObjectTREE_SetMaximumLeafAngle(float val);
     float FUN_004baff0() const;
 };
 // pdb: TESObjectTREE::GetMaximumLeafAngle | TESObjectTREE.obj | fnv360_0822_retail, vtable, low
@@ -48804,7 +48850,7 @@ namespace f3m_004ae3f0 {
 struct Cls_004ae540 {
     char pad[0x58];
     float m_58;
-    bool FUN_004ae540(float val);
+    bool TESGrass_SetHeightRange(float val);
     float FUN_004ae3f0();
 };
 // pdb: TESGrass::GetHeightRange | TESGrass.obj | fnv360_0822_retail, vtable, low
@@ -48816,7 +48862,7 @@ namespace f3m_004bb010 {
 struct Cls_004bb020 {
     char pad[0x78];
     float m_78;
-    void FUN_004bb020(float val);
+    void TESObjectTREE_SetBranchDimming(float val);
     float FUN_004bb010() const;
 };
 // pdb: TESObjectTREE::GetBranchDimming | TESObjectTREE.obj | fnv360_0822_retail, vtable, low
@@ -48828,7 +48874,7 @@ namespace f3m_004ae400 {
 struct Cls_004ae570 {
     char pad[0x5C];
     float m_5c;
-    bool FUN_004ae570(float val);
+    bool TESGrass_SetColorRange(float val);
     float FUN_004ae400();
 };
 // pdb: TESGrass::GetColorRange | TESGrass.obj | fnv360_0822_retail, vtable, low
@@ -48872,7 +48918,7 @@ public:
     int unk74;
     int unk78;
     float value;
-    void FUN_004bb040(float replacement);
+    void TESObjectTREE_SetLeafDimming(float replacement);
     float FUN_004bb030() const;
 };
 // pdb: TESObjectTREE::GetLeafDimming | TESObjectTREE.obj | fnv360_0822_retail, vtable, low
@@ -48884,11 +48930,11 @@ namespace f3m_004ae3a0 {
 struct Cls_004ae3b0 {
     char pad[0x4c];
     short m_4c;
-    void FUN_004ae3b0(short val);
-    short FUN_004ae3a0();
+    void TESGrass_SetDistanceFromWaterLevel(short val);
+    short TESGrass_GetDistanceFromWaterLevel();
 };
 // pdb: TESGrass::GetDistanceFromWaterLevel | TESGrass.obj | fnv360_0822_retail, vtable, medium
-short Cls_004ae3b0::FUN_004ae3a0() { return m_4c; }
+short Cls_004ae3b0::TESGrass_GetDistanceFromWaterLevel() { return m_4c; }
 }   // namespace f3m_004ae3a0
 
 // @f3 0x004bf7d0
@@ -49068,7 +49114,7 @@ struct EncounterFile {
     bool swap;
     unsigned char TESFile_GetTESForm();
     unsigned int TESFile_GetTESChunk();
-    void FUN_00447d60(void*, unsigned int);
+    void TESFile_GetChunkData_2(void*, unsigned int);
     bool TESFile_NextChunk();
 };
 struct EncounterZoneData { unsigned int owner; unsigned int rank; };
@@ -49153,25 +49199,25 @@ struct EncounterZone {
     virtual void SetEditorID(const char* id);
     unsigned int unk04, unk08, unk0c, unk10, unk14;
     EncounterZoneData Data;
-    void FUN_00454410(EncounterFile* file);
+    void TESForm_LoadForm_2(EncounterFile* file);
     void TESForm_SetInitialized(bool init);
-    bool FUN_004bf7d0(EncounterFile* apFile);
+    bool BGSEncounterZone_Load(EncounterFile* apFile);
 };
 
 // pdb: BGSEncounterZone::Load | BGSEncounterZone.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool EncounterZone::FUN_004bf7d0(EncounterFile* apFile) {
+bool EncounterZone::BGSEncounterZone_Load(EncounterFile* apFile) {
     unsigned char formid = apFile->TESFile_GetTESForm();
     if (formid != 0x61)
         return false;
-    FUN_00454410(apFile);
+    TESForm_LoadForm_2(apFile);
     TESForm_SetInitialized(false);
     unsigned int chunkid;
     while ((chunkid = apFile->TESFile_GetTESChunk()) != 0) {
         switch (chunkid) {
         case 0x44494445: {
             char* pMessage = (char*)_alloca(apFile->chunkSize);
-            apFile->FUN_00447d60(pMessage, 0x200);
+            apFile->TESFile_GetChunkData_2(pMessage, 0x200);
             SetEditorID(pMessage);
             break;
         }
@@ -49179,7 +49225,7 @@ bool EncounterZone::FUN_004bf7d0(EncounterFile* apFile) {
             ReadBounds(apFile);
             break;
         case 0x41544144:
-            apFile->FUN_00447d60(&Data, 8);
+            apFile->TESFile_GetChunkData_2(&Data, 8);
             if (apFile->swap)
                 Data.owner = _byteswap_ulong(Data.owner);
             break;
@@ -49368,7 +49414,7 @@ struct LoadFile {
     bool swap;
     int TESFile_GetTESForm();
     unsigned int TESFile_GetTESChunk();
-    void FUN_00447d60(void*, unsigned int);
+    void TESFile_GetChunkData_2(void*, unsigned int);
     bool TESFile_NextChunk();
 };
 struct LightingData { void FUN_004bfe50(); unsigned int u00,u04,u08,u0c,u10,u14,u18,u1c,u20,u24,u28; };
@@ -49453,23 +49499,23 @@ struct LightingTemplate {
     virtual void SetEditorID(const char* id);
     unsigned int unk04, unk08, unk0c, unk10, unk14;
     LightingData Data;
-    void FUN_00454410(LoadFile* file);
+    void TESForm_LoadForm_2(LoadFile* file);
     void TESForm_LoadData(LoadFile* file, LightingData* data, unsigned int size);
-    bool FUN_004bff00(LoadFile* apFile);
+    bool BGSLightingTemplate_Load(LoadFile* apFile);
 };
 
 // pdb: BGSLightingTemplate::Load | BGSLightingTemplate.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool LightingTemplate::FUN_004bff00(LoadFile* apFile) {
+bool LightingTemplate::BGSLightingTemplate_Load(LoadFile* apFile) {
     if (apFile->TESFile_GetTESForm() != 0x65)
         return false;
-    FUN_00454410(apFile);
+    TESForm_LoadForm_2(apFile);
     int chunkid;
     while ((chunkid = apFile->TESFile_GetTESChunk()) != 0) {
         switch (chunkid) {
         case 0x44494445: {
             char* pMessage = (char*)_alloca(apFile->chunkSize);
-            apFile->FUN_00447d60(pMessage, 0x200);
+            apFile->TESFile_GetChunkData_2(pMessage, 0x200);
             SetEditorID(pMessage);
             break;
         }
@@ -49497,7 +49543,7 @@ extern "C" void* __cdecl _alloca(unsigned int);
 struct Rd;
 struct Full;
 struct Dest;
-struct Model { void Fn459340(void* buf, unsigned int size, unsigned short version); };
+struct Model { void TESModelTextureSwap_UnpackTextureSwapChunkData(void* buf, unsigned int size, unsigned short version); };
 
 struct Rd {
     char pad000[0x254];
@@ -49510,7 +49556,7 @@ struct Rd {
     void TESFile_GetTESForm();
     unsigned int NextChunk();
     void Read(void* buf, unsigned int n);
-    void FUN_00448800(void* p);
+    void TESFile_GetChunkData_3(void* p);
     bool Advance();
 };
 
@@ -49604,22 +49650,22 @@ struct Class {
     unsigned int unk50;
     unsigned int unk54;
 
-    void Fn454410(Rd* r);
-    void Fn454d10(Rd* r, void* p, int n);
-    bool FUN_004a57c0(Rd* r);
+    void TESForm_LoadForm_2(Rd* r);
+    void TESForm_LoadData_2(Rd* r, void* p, int n);
+    bool BGSMovableStatic_Load(Rd* r);
 };
 
 // pdb: BGSMovableStatic::Load | BGSMovableStatic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Class::FUN_004a57c0(Rd* r)
+bool Class::BGSMovableStatic_Load(Rd* r)
 {
     r->TESFile_GetTESForm();
-    Fn454410(r);
+    TESForm_LoadForm_2(r);
     int type;
     while ((type = r->NextChunk()) != 0) {
         switch (type) {
         case 0x41544144:
-            Fn454d10(r, &unk54, 1);
+            TESForm_LoadData_2(r, &unk54, 1);
             break;
         case 0x444e424f:
             OnObnd(r);
@@ -49638,7 +49684,7 @@ bool Class::FUN_004a57c0(Rd* r)
             break; }
         case 0x4d414e53: {
             unsigned int v = 0;
-            r->FUN_00448800(&v);
+            r->TESFile_GetChunkData_3(&v);
             unk50 = v;
             break; }
         case 0x4c4c5546: {
@@ -49649,7 +49695,7 @@ bool Class::FUN_004a57c0(Rd* r)
             unsigned int size = r->unk25c;
             void* buf = _alloca(size);
             r->Read(buf, size);
-            unk30.Fn459340(buf, size, r->version);
+            unk30.TESModelTextureSwap_UnpackTextureSwapChunkData(buf, size, r->version);
             break; }
         case 0x44545344:
         case 0x54534544: {
@@ -49836,7 +49882,7 @@ unsigned int unk290;
 unsigned int unk294;
 unsigned char unk298;bool swap;
  unsigned char TESFile_GetTESForm();unsigned int TESFile_GetTESChunk();
- void FUN_00447d60(void*,unsigned int);bool TESFile_NextChunk();void FUN_00448800(unsigned int*);
+ void TESFile_GetChunkData_2(void*,unsigned int);bool TESFile_NextChunk();void TESFile_GetChunkData_3(unsigned int*);
 };
 struct ModelPart {
  virtual void slot0();
@@ -49848,11 +49894,11 @@ struct ModelPart {
  virtual void SetPath(const char*);
 };
 struct TexturePart {void FUN_0044dad0(const char*);};
-void __cdecl FUN_00458210(void*,LoadFile*);
-void __cdecl FUN_00456560(void*,LoadFile*);
-void __cdecl FUN_00459450(void*,LoadFile*);
-void __cdecl FUN_004580b0(void*,LoadFile*);
-void __cdecl FUN_0044c110(void*,LoadFile*);
+void __cdecl TESModel_LoadModelChunk(void*,LoadFile*);
+void __cdecl TESFullName_LoadFullNameChunk(void*,LoadFile*);
+void __cdecl TESModelTextureSwap_LoadModelTextureSwapChunk(void*,LoadFile*);
+void __cdecl TESModel_LoadModelTextureChunk(void*,LoadFile*);
+void __cdecl BGSDestructibleObjectForm_LoadChunk(void*,LoadFile*);
 struct LegacyBiped {unsigned short flags;unsigned char properties,unused;};
 struct ArmorLoader {
 virtual void slot0();
@@ -50029,118 +50075,118 @@ virtual void SetEditorId(const char*);
  unsigned int unk170;
  unsigned int unk174;
  unsigned short rating,unk17a;
- void FUN_00454410(LoadFile*);void TESForm_SetInitialized(unsigned int);
- bool FUN_004b4780(LoadFile*);
+ void TESForm_LoadForm_2(LoadFile*);void TESForm_SetInitialized(unsigned int);
+ bool TESObjectARMA_Load(LoadFile*);
 };
 // pdb: TESObjectARMA::Load | TESObjectARMA.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool ArmorLoader::FUN_004b4780(LoadFile* file) {
+bool ArmorLoader::TESObjectARMA_Load(LoadFile* file) {
  if(file->TESFile_GetTESForm()!=0x60)return false;
- FUN_00454410(file);TESForm_SetInitialized(0);
+ TESForm_LoadForm_2(file);TESForm_SetInitialized(0);
  int tag=file->TESFile_GetTESChunk();
  while(tag) {
  switch(tag) {
  case 0x324f4349: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<BSStringT<char>*>(&unk10c)->Set(text,0);
  break;}
  case 0x32444f4d: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<ModelPart*>(&unk0bc)->SetPath(text);
  break;}
  case 0x3243494d: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<TexturePart*>(&unk124)->FUN_0044dad0(text);
  break;}
  case 0x33444f4d: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<ModelPart*>(&unk09c)->SetPath(text);
  break;}
  case 0x44444f4d: {
- FUN_00458210(&unk07c,file);
+ TESModel_LoadModelChunk(&unk07c,file);
  break;}
  case 0x34444f4d: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<ModelPart*>(&unk0dc)->SetPath(text);
  break;}
  case 0x44494445: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0x200);
+ file->TESFile_GetChunkData_2(text,0x200);
  SetEditorId(text);
  break;}
  default:break;
  case 0x44534f4d: {
- FUN_00458210(&unk09c,file);
+ TESModel_LoadModelChunk(&unk09c,file);
  break;}
  case 0x444e424f: {
  LoadPart(file);
  break;}
  case 0x4c444f4d: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<ModelPart*>(&unk07c)->SetPath(text);
  break;}
  case 0x4d414e44: {
- *reinterpret_cast<unsigned int*>(&rating)=0;file->FUN_00447d60(&rating,4);if(file->swap)rating=_byteswap_ushort(rating);
+ *reinterpret_cast<unsigned int*>(&rating)=0;file->TESFile_GetChunkData_2(&rating,4);if(file->swap)rating=_byteswap_ushort(rating);
  break;}
  case 0x4c4c5546: {
- FUN_00456560(this?&unk030:0,file);
+ TESFullName_LoadFullNameChunk(this?&unk030:0,file);
  break;}
  case 0x4e4f4349: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<BSStringT<char>*>(&unk100)->Set(text,0);
  break;}
  case 0x53324f4d: {
- FUN_00459450(&unk0bc,file);
+ TESModelTextureSwap_LoadModelTextureSwapChunk(&unk0bc,file);
  break;}
  case 0x50595445: {
- unsigned int equipment=0;file->FUN_00448800(&equipment);unk158=equipment;
+ unsigned int equipment=0;file->TESFile_GetChunkData_3(&equipment);unk158=equipment;
  break;}
  case 0x4f43494d: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<TexturePart*>(&unk114)->FUN_0044dad0(text);
  break;}
  case 0x53334f4d: {
- FUN_00459450(&unk09c,file);
+ TESModelTextureSwap_LoadModelTextureSwapChunk(&unk09c,file);
  break;}
  case 0x53444f4d: {
- FUN_00459450(&unk07c,file);
+ TESModelTextureSwap_LoadModelTextureSwapChunk(&unk07c,file);
  break;}
  case 0x53344f4d: {
- FUN_00459450(&unk0dc,file);
+ TESModelTextureSwap_LoadModelTextureSwapChunk(&unk0dc,file);
  break;}
  case 0x54324f4d: {
- FUN_004580b0(&unk0bc,file);
+ TESModel_LoadModelTextureChunk(&unk0bc,file);
  break;}
  case 0x54434d42: {
  char* text=(char*)_alloca(file->chunkSize);
- file->FUN_00447d60(text,0);
+ file->TESFile_GetChunkData_2(text,0);
  reinterpret_cast<ModelPart*>(&unk134)->SetPath(text);
  break;}
  case 0x54344f4d: {
- FUN_004580b0(&unk0dc,file);
+ TESModel_LoadModelTextureChunk(&unk0dc,file);
  break;}
  case 0x54334f4d: {
- FUN_004580b0(&unk09c,file);
+ TESModel_LoadModelTextureChunk(&unk09c,file);
  break;}
  case 0x54444d42: {
- if(file->version<11) {LegacyBiped old;file->FUN_00447d60(&old,4);if(file->swap)old.flags=_byteswap_ushort(old.flags);bipedFlags=old.properties;partMask=old.flags;}
- else {file->FUN_00447d60(&partMask,8);if(file->swap)partMask=_byteswap_ulong(partMask);}
+ if(file->version<11) {LegacyBiped old;file->TESFile_GetChunkData_2(&old,4);if(file->swap)old.flags=_byteswap_ushort(old.flags);bipedFlags=old.properties;partMask=old.flags;}
+ else {file->TESFile_GetChunkData_2(&partMask,8);if(file->swap)partMask=_byteswap_ulong(partMask);}
  bipedFlags&=~0x10;
  break;}
  case 0x44545344:
  case 0x54534544: {
- FUN_0044c110(this?&unk14c:0,file);
+ BGSDestructibleObjectForm_LoadChunk(this?&unk14c:0,file);
  break;}
  case 0x54444f4d: {
- FUN_004580b0(&unk07c,file);
+ TESModel_LoadModelTextureChunk(&unk07c,file);
  break;}
 
  }
@@ -50164,14 +50210,14 @@ struct Rd5b {
     unsigned char TESFile_GetTESForm();
     unsigned int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    void FUN_00447d60(void* buf, unsigned int n);
-    void FUN_00448800(unsigned int* out);
+    void TESFile_GetChunkData_2(void* buf, unsigned int n);
+    void TESFile_GetChunkData_3(unsigned int* out);
     void TESFile_GetChunkData(unsigned int* out);
 };
 struct Full5b { int unk00, unk04, unk08; };
-struct Model5b { int unk00[8]; void FUN_00459340(void* buf, unsigned int size, unsigned int version); };
+struct Model5b { int unk00[8]; void TESModelTextureSwap_UnpackTextureSwapChunkData(void* buf, unsigned int size, unsigned int version); };
 struct Icon5b { int unk00, unk04, unk08; };
-struct Script5b { int unk00, unk04, unk08; void FUN_0045a740(void* owner); };
+struct Script5b { int unk00, unk04, unk08; void TESScriptableForm_InitItem(void* owner); };
 struct Enchant5b { int unk00; unsigned int unk04; unsigned short unk08; unsigned short unk0A; int unk0C[5]; };
 struct Desc5b { int unk00, unk04; };
 struct Dest5b { int unk00, unk04; };
@@ -50256,31 +50302,31 @@ struct Base5b {
     virtual void v76();
     virtual void SetEditorID(const char* id);
     int unk04[11];
-    void FUN_00454410(Rd5b* r);
+    void TESForm_LoadForm_2(Rd5b* r);
     void TESForm_SetInitialized(int a);
     void TESForm_LoadData(Rd5b* r, void* out, int n);
 };
-void __cdecl FUN_00456560(Full5b* full, Rd5b* r);
-void __cdecl FUN_00458210(Model5b* model, Rd5b* r);
+void __cdecl TESFullName_LoadFullNameChunk(Full5b* full, Rd5b* r);
+void __cdecl TESModel_LoadModelChunk(Model5b* model, Rd5b* r);
 void __cdecl TESTexture_LoadTextureChunk(Icon5b* icon, Rd5b* r);
 void __cdecl FUN_00453570(Desc5b* desc, Rd5b* r);
-void __cdecl FUN_0044c110(Dest5b* dest, Rd5b* r);
+void __cdecl BGSDestructibleObjectForm_LoadChunk(Dest5b* dest, Rd5b* r);
 void __cdecl FUN_0044d910(Mico5b* mico, Rd5b* r);
 
 struct Book5b : Base5b, Full5b, Model5b, Icon5b, Script5b, Enchant5b, Desc5b, Dest5b, Mico5b {
     unsigned int unkB8;
     unsigned int unkBC;
     unsigned char unkC0[2];
-    bool FUN_004b5ae0(Rd5b* r);
+    bool TESObjectBOOK_Load(Rd5b* r);
 };
 
 // pdb: TESObjectBOOK::Load | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Book5b::FUN_004b5ae0(Rd5b* r)
+bool Book5b::TESObjectBOOK_Load(Rd5b* r)
 {
     if (r->TESFile_GetTESForm() != 0x19)
         return false;
-    FUN_00454410(r);
+    TESForm_LoadForm_2(r);
     TESForm_SetInitialized(0);
     int chunk = r->TESFile_GetTESChunk();
     while (chunk) {
@@ -50296,29 +50342,29 @@ bool Book5b::FUN_004b5ae0(Rd5b* r)
             break;
         case 0x44494445: {
             char* buf = (char*)_alloca(r->size);
-            r->FUN_00447d60(buf, 0x200);
+            r->TESFile_GetChunkData_2(buf, 0x200);
             SetEditorID(buf);
             break;
         }
         case 0x49524353: {
             unsigned int id = 0;
-            r->FUN_00448800(&id);
+            r->TESFile_GetChunkData_3(&id);
             Script5b::unk04 = id;
-            FUN_0045a740(this);
+            TESScriptableForm_InitItem(this);
             break;
         }
         case 0x4c4c5546:
-            FUN_00456560(this, r);
+            TESFullName_LoadFullNameChunk(this, r);
             break;
         case 0x4d414e59: {
             unsigned int id = 0;
-            r->FUN_00448800(&id);
+            r->TESFile_GetChunkData_3(&id);
             unkB8 = id;
             break;
         }
         case 0x4d414e5a: {
             unsigned int id = 0;
-            r->FUN_00448800(&id);
+            r->TESFile_GetChunkData_3(&id);
             unkBC = id;
             break;
         }
@@ -50328,7 +50374,7 @@ bool Book5b::FUN_004b5ae0(Rd5b* r)
         case 0x4d414e45:
         case 0x4d544945: {
             unsigned int id = 0;
-            r->FUN_00448800(&id);
+            r->TESFile_GetChunkData_3(&id);
             Enchant5b::unk04 = id;
             break;
         }
@@ -50339,13 +50385,13 @@ bool Book5b::FUN_004b5ae0(Rd5b* r)
         case 0x44444f4d:
         case 0x44534f4d:
         case 0x54444f4d:
-            FUN_00458210(this, r);
+            TESModel_LoadModelChunk(this, r);
             break;
         case 0x53444f4d: {
             unsigned int size = r->size;
             void* buf = _alloca(size);
-            r->FUN_00447d60(buf, size);
-            Model5b::FUN_00459340(buf, size, r->version);
+            r->TESFile_GetChunkData_2(buf, size);
+            Model5b::TESModelTextureSwap_UnpackTextureSwapChunkData(buf, size, r->version);
             break;
         }
         case 0x4d414e41:
@@ -50357,7 +50403,7 @@ bool Book5b::FUN_004b5ae0(Rd5b* r)
         }
         case 0x44545344:
         case 0x54534544:
-            FUN_0044c110(this, r);
+            BGSDestructibleObjectForm_LoadChunk(this, r);
             break;
         }
         if (!r->TESFile_NextChunk())
@@ -50370,6 +50416,7 @@ bool Book5b::FUN_004b5ae0(Rd5b* r)
 }   // namespace f3m_004b5ae0
 
 // @f3 0x004be1a0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace wpn4be {
 extern const double DAT_00dcb2d0;
@@ -50387,13 +50434,13 @@ struct W4Vec {
  W4Vec& operator*=(double f) { x = (float)(x * f); y = (float)(y * f); z = (float)(z * f); return *this; }
  float FUN_00432bd0() const;
 };
-struct W4Mat3 { float m00, m01, m02, m10, m11, m12, m20, m21, m22; void FUN_004bbca0(float); };
+struct W4Mat3 { float m00, m01, m02, m10, m11, m12, m20, m21, m22; void NiMatrix3_MakeXRotation(float); };
 struct W4Xform {
  W4Mat3 rot3;
  W4Vec posVec;
  float unk30;
- W4Vec FUN_004bbdf0(const W4Vec&) const;
- void FUN_008236d0(float*, float*, float*) const;
+ W4Vec NiTransform_OperatorMultiply(const W4Vec&) const;
+ void NiMatrix3_ToEulerAnglesZXY_2(float*, float*, float*) const;
 };
 struct W4Color { float r, g, b, a; W4Color(float r0, float g0, float b0, float a0) : r(r0), g(g0), b(b0), a(a0) {} };
 struct W4UpdData { float time; bool a, b, c, d, e; W4UpdData(float t) : time(t), a(false), b(false), c(false), d(false), e(false) {} };
@@ -50477,7 +50524,7 @@ struct W4Obj {
  W4Xform xform;
  int unk09c;
  W4Obj** unk0a0;
- void FUN_008245d0(W4Str*);
+ void NiObjectNET_SetName(W4Str*);
  void FUN_008268a0();
  void FUN_008264c0(W4UpdData*);
  W4Obj* FUN_00434470(int);
@@ -50499,7 +50546,7 @@ struct W4PtrI {
  ~W4PtrI() { if (pObj) pObj->DecRef(); }
  operator W4Obj*() const { return pObj; }
 };
-struct W4ItemList { int FUN_007270f0(); };
+struct W4ItemList { int BaseProcess_GetCurrentPackage(); };
 struct W4PackData {
  virtual void v000();
  virtual void v004();
@@ -50522,7 +50569,7 @@ struct W4Pkg {
 
 struct W4UseData { int unk00; int unk04; int unk08; bool aimFlag; unsigned char spec; bool Flag0c() const { return aimFlag; } unsigned char Flag0d() const { return spec; } };
 struct W4Pkg2 { W4UseData* FUN_005a50b0(); };
-struct W4Anim { void FUN_0045e4c0(int, bool); };
+struct W4Anim { void Animation_BlendOut(int, bool); };
 struct W4Combat { bool FUN_00798b10(W4Vec*, W4Vec*); };
 struct W4Cell { W4Obj* FUN_004bc8e0(); };
 struct W4ProjForm {
@@ -51754,12 +51801,12 @@ struct W4Ref {
  int unk8e4;
  W4Vec unk8e8;
  float FUN_00765430();
- W4Obj* FUN_0076ff90();
+ W4Obj* PlayerCharacter_GetCurrent3D();
  bool Actor_GetIronSights();
- int FUN_0076cd20(W4Sel);
+ int PlayerCharacter_GetBiped_2(W4Sel);
  float Actor_GetGunSkill(int);
  W4Pkg2* MobileObject_GetCurrentPackage();
- void FUN_004ed800();
+ void TESObjectREFR_RemoveWeapon();
 };
 
 struct W4Model { int FUN_0045a840(); };
@@ -51877,10 +51924,10 @@ struct W4Weap {
  int unk19c;
  int unk1a0;
  W4Model unk1a4;
- void FUN_004be1a0(W4Ref*);
- W4Obj* FUN_004bd280(W4Obj*);
+ void TESObjectWEAP_Fire(W4Ref*);
+ W4Obj* TESObjectWEAP_GetFireNode(W4Obj*);
  bool TESObjectWEAP_IsThrownWeapon();
- void FUN_004bcd80(W4Ref*);
+ void TESObjectWEAP_ExpelShellCasing(W4Ref*);
  char Kind() const { return kind; }
  float ConeMin() const { return unk104; }
  float ConeMul() const { return unk108; }
@@ -51941,18 +51988,18 @@ struct W4BoolSetting { bool* FUN_00405070(); };
 struct W4Pad { void FUN_00be9c50(float, float, int, int, int, int, int); };
 struct W4Main { W4Pad* FUN_006e4eb0(); };
 struct W4Cmd { int unk00; int unk04; unsigned char amm; unsigned char spec; char unk0a; char unk0b; W4Ref* tgtRef; };
-struct W4Vats { W4Cmd* FUN_007cf350(); void FUN_007cf040(W4ProjRef*); void VATS_SetLastProjectile(W4ProjRef*); };
+struct W4Vats { W4Cmd* FUN_007cf350(); void VATS_SetFirstProjectile(W4ProjRef*); void VATS_SetLastProjectile(W4ProjRef*); };
 struct W4Rng {
  unsigned int unk0;
  unsigned int unk4;
  unsigned int unk8[624];
  unsigned int unk9c8;
  W4Rng();
- unsigned int FUN_0086c4b0(int);
+ unsigned int BSRandom_UnsignedInt(int);
 };
 __forceinline float RandRange(float lo, float hi) {
  static W4Rng gen;
- unsigned int bits = gen.FUN_0086c4b0(-1);
+ unsigned int bits = gen.BSRandom_UnsignedInt(-1);
  return lo + (hi - lo) * (float)bits * 2.3283064365386963e-10;
 }
 template <class T> inline T MaxOf(T a, T b) { return a > b ? a : b; }
@@ -51979,19 +52026,19 @@ struct W4Setting { const void* vt; float val; const char* nm; const float& Value
 extern W4Setting DAT_00f5f594;
 
 W4Obj* __cdecl BSTestObjects_CreateCylinder(float, float, float, int, int, W4Color*);
-W4Obj* __cdecl FUN_00ab1490(W4Vec*, W4Vec*, float, float, float, float, W4Color*, int);
-void __cdecl FUN_0047acf0(W4Obj*);
-void __cdecl FUN_00ade300(W4Obj*, int, int);
+W4Obj* __cdecl BSTestObjects_CreateBox_2(W4Vec*, W4Vec*, float, float, float, float, W4Color*, int);
+void __cdecl AddNoLightingPropertyRecurse(W4Obj*);
+void __cdecl BSShaderManager_PrepareObject(W4Obj*, int, int);
 void __cdecl FUN_006c6250(W4Weap*, W4Ref*, W4Obj*, unsigned char);
 float __cdecl FUN_00475970(W4Vec*);
-float __cdecl FUN_00475210(float);
-W4Vec __cdecl FUN_007b9e10(W4Ref*, W4Ref*, int, W4ProjForm*, float, bool);
+float __cdecl NiASin_2(float);
+W4Vec __cdecl CombatUtilities_GetProjectedPointForTarget_3(W4Ref*, W4Ref*, int, W4ProjForm*, float, bool);
 W4Vec __cdecl CombatUtilities_GetTargetFiringLocation(W4Ref*, bool);
 void __cdecl FUN_00409af0(float, float*, float*);
-bool __cdecl FUN_00619160();
-bool __cdecl FUN_005a19b0(int);
-W4ProjRef* __cdecl FUN_007c9d80(W4ProjForm*, W4Ref*, W4Combat*, W4Weap*, W4Vec, float, float, W4Obj*, W4Ref*, bool, bool, float, float, int);
-float __cdecl FUN_00582640(W4Weap*);
+bool __cdecl Interface_IsInMenuMode();
+bool __cdecl ActionPoints_IsAttackAction(int);
+W4ProjRef* __cdecl Projectile_Launch(W4ProjForm*, W4Ref*, W4Combat*, W4Weap*, W4Vec, float, float, W4Obj*, W4Ref*, bool, bool, float, float, int);
+float __cdecl CombatFormulas_CalcDamageToWeapon(W4Weap*);
 
 // Builds on drafts by other contributors.
 // DEVICE, not known source: the projectile form is assigned inside the two arms of the bool argument of the create
@@ -52003,7 +52050,7 @@ float __cdecl FUN_00582640(W4Weap*);
 // (period 21) and whether cmd is declared before byPlayer. One declaration more or less ahead of it loses them.
 // pdb: TESObjectWEAP::Fire | TESObjectWEAP.obj | fnv360_0822_retail, call_seq, low, conflict (bridge: PlayerCharacter::UpdateMouseSpring)
 // pdb params: apSource
-void W4Weap::FUN_004be1a0(W4Ref* firer) {
+void W4Weap::TESObjectWEAP_Fire(W4Ref* firer) {
  if (!firer) return;
  float frac; W4Obj* kid; int kindNow; float kick;
  bool useAlt; bool firstOne; W4ProjRef* shot; unsigned char left;
@@ -52017,8 +52064,8 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
  float rz = mob ? mob->vHeading(0) : firer->unk028;
  W4Obj* emitter;
  if ((procPtr && Kind() == 10) || Kind() == 11 || Kind() == 12) {
-  if (byPlayer && procPtr && procPtr->vItems() && procPtr->vItems()->FUN_007270f0() > 1) {
-   W4Obj* altEmitter = procPtr->vEmitter(DAT_0107a104->FUN_0076cd20(W4Sel(DAT_0107a104->unk5a8)));
+  if (byPlayer && procPtr && procPtr->vItems() && procPtr->vItems()->BaseProcess_GetCurrentPackage() > 1) {
+   W4Obj* altEmitter = procPtr->vEmitter(DAT_0107a104->PlayerCharacter_GetBiped_2(W4Sel(DAT_0107a104->unk5a8)));
    if (altEmitter && altEmitter->vRoot() && altEmitter->vRoot()->FUN_00434470(0)) altEmitter->vRoot()->unk0a0[0]->flagBits |= 1;
   }
   emitter = procPtr->vEmitter(mob->vBipedIndex());
@@ -52030,14 +52077,14 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
   }
  } else {
   if (procPtr) emitter = firer->vEmitter();
-  else emitter = FUN_004bd280(byPlayer ? DAT_0107a104->FUN_0076ff90() : firer->vRoot3D());
+  else emitter = TESObjectWEAP_GetFireNode(byPlayer ? DAT_0107a104->PlayerCharacter_GetCurrent3D() : firer->vRoot3D());
   if (emitter) {
    origin = emitter->xform.posVec;
    if (DAT_0108d0a0 != 4 && mob == DAT_0107a104 && DAT_0107a104->Actor_GetIronSights() && unk1a4.FUN_0045a840()) {
     W4Obj* camNode = DAT_0107a224->unk0ac;
     if (camNode) {
      static W4Vec camOffset(0.0f, DAT_00dcb2c8, 0.0f);
-     origin = camNode->xform.FUN_004bbdf0(camOffset);
+     origin = camNode->xform.NiTransform_OperatorMultiply(camOffset);
     }
    }
    if (firer == DAT_0107a104 && !DAT_0107a104->unk5a9) {
@@ -52045,7 +52092,7 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
     rx = DAT_0107a104->FUN_00765430();
    } else {
     float ry;
-    emitter->xform.FUN_008236d0(&rz, &rx, &ry);
+    emitter->xform.NiMatrix3_ToEulerAnglesZXY_2(&rz, &rx, &ry);
    }
    if (DAT_01070a50) {
     W4Obj* rootNode = emitter->vRoot();
@@ -52056,12 +52103,12 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
       W4Color col(1.0f, 0.0f, 0.0f, 1.0f);
       dbgMarker = BSTestObjects_CreateCylinder(1.0f, 1.0f, 4096.0f, 10, 10, &col);
       W4Obj* n2 = dbgMarker;
-      n2->FUN_008245d0(DAT_0106e83c);
+      n2->NiObjectNET_SetName(DAT_0106e83c);
       W4Mat3 m3;
-      m3.FUN_004bbca0(1.5707964f);
+      m3.NiMatrix3_MakeXRotation(1.5707964f);
       n2->rot3 = m3;
-      FUN_0047acf0(n2);
-      FUN_00ade300(n2, 0, 0);
+      AddNoLightingPropertyRecurse(n2);
+      BSShaderManager_PrepareObject(n2, 0, 0);
       rootNode->vAttach(n2, true);
       n2->FUN_008268a0();
       W4UpdData upd(0.0f);
@@ -52081,21 +52128,21 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
   tgtRef = mob->vCombat();
   if (tgtRef) {
    if (!tgtRef->FUN_00798b10(&aimPt, &origin)) {
-    if (TESObjectWEAP_IsThrownWeapon()) mob->vAnimData()->FUN_0045e4c0(4, false);
+    if (TESObjectWEAP_IsThrownWeapon()) mob->vAnimData()->Animation_BlendOut(4, false);
     return;
    }
    W4Vec delta = aimPt - origin;
    rz = FUN_00475970(&delta);
-   rx = -FUN_00475210(delta.z / delta.FUN_00432bd0());
+   rx = -NiASin_2(delta.z / delta.FUN_00432bd0());
    if (*DAT_01070a58.FUN_00405070()) {
     W4Obj* cellRoot = mob->unk03c->FUN_004bc8e0();
     if (cellRoot) {
      W4Ptr dbgLine(cellRoot->vFindByName(DAT_0106e840));
      if (dbgLine) dbgLine->unk018->vDetach(dbgLine);
      W4Color col(0.0f, 1.0f, 0.0f, 1.0f);
-     dbgLine = FUN_00ab1490(&origin, &aimPt, 0.5f, 0.5f, 0.5f, 0.5f, &col, 0);
+     dbgLine = BSTestObjects_CreateBox_2(&origin, &aimPt, 0.5f, 0.5f, 0.5f, 0.5f, &col, 0);
      W4Obj* n3 = dbgLine;
-     n3->FUN_008245d0(DAT_0106e840);
+     n3->NiObjectNET_SetName(DAT_0106e840);
      cellRoot->vAttach(n3, true);
      n3->FUN_008268a0();
      W4UpdData upd(0.0f);
@@ -52110,7 +52157,7 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
     W4ProjForm* projForm = this->projForm;
     if (projForm) {
      double velocity = projForm->Velocity();
-     aimPt = FUN_007b9e10(mob, pkgRef, 0, projForm, (float)velocity, false);
+     aimPt = CombatUtilities_GetProjectedPointForTarget_3(mob, pkgRef, 0, projForm, (float)velocity, false);
     } else {
      aimPt = CombatUtilities_GetTargetFiringLocation(pkgRef, true);
     }
@@ -52122,7 +52169,7 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
      aimPt = origin + delta;
     }
     rz = FUN_00475970(&delta);
-    rx = -FUN_00475210(delta.z / delta.FUN_00432bd0());
+    rx = -NiASin_2(delta.z / delta.FUN_00432bd0());
    }
   }
   float wobble = mob->Actor_GetGunSkill(2);
@@ -52133,7 +52180,7 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
  }
 
  if ((firer == DAT_0107a104 && procPtr && procPtr->vItems()) || (amm && amm->unk04b == 0x55)) {
-  if (!FUN_00619160()) {
+  if (!Interface_IsInMenuMode()) {
    W4Pad* pad = DAT_0107a0d4->FUN_006e4eb0();
    if (RumbleTime() > 0.0f) pad->FUN_00be9c50(RumbleLo(), RumbleHi(), (int)(RumbleTime() * 1000.0), 0, 0, 0, 0);
    if (RumbleTime() > 0.0f) pad->FUN_00be9c50(0.5f, 1.0f, 330, 0, 0, 0, 0);
@@ -52153,7 +52200,7 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
   W4UseData* useData = pkg2->FUN_005a50b0();
   if (useData) { pkgFlag = useData->aimFlag; aimFlag = pkgFlag; flag0d = useData->spec; }
  } bool altAmmo = false;
- if (cmd && cmd->spec && FUN_005a19b0(cmd->unk00)) altAmmo = true;
+ if (cmd && cmd->spec && ActionPoints_IsAttackAction(cmd->unk00)) altAmmo = true;
  if (mob && procPtr) procPtr->vSetShotCount(total);
  W4Ref* aimRef = 0;
  if (cmd && mob && mob == DAT_0108d030) {
@@ -52183,17 +52230,17 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
     sz += dz;
    }
    W4ProjRef* made;
-   made = FUN_007c9d80(pf, firer, tgtRef, this, origin, sz, sx, nodeHold, aimRef, aimFlag, (flag0d || useAlt) ? (pf = firer == DAT_0107a104 ? ProjForm() : ProjForm(), true) : (pf = ProjForm(), false), dz, dx, 0);
+   made = Projectile_Launch(pf, firer, tgtRef, this, origin, sz, sx, nodeHold, aimRef, aimFlag, (flag0d || useAlt) ? (pf = firer == DAT_0107a104 ? ProjForm() : ProjForm(), true) : (pf = ProjForm(), false), dz, dx, 0);
    shot = made;
-   if (cmd && (cmd->amm || cmd->spec) && FUN_005a19b0(cmd->unk00) && !useAlt) {
-    if (!(flagBits & 2) || !DAT_0108d0b4) DAT_0108d098.FUN_007cf040(shot);
+   if (cmd && (cmd->amm || cmd->spec) && ActionPoints_IsAttackAction(cmd->unk00) && !useAlt) {
+    if (!(flagBits & 2) || !DAT_0108d0b4) DAT_0108d098.VATS_SetFirstProjectile(shot);
    }
    if (!firstOne) shot->unk138 = 0;
    else firstOne = false;
    --left;
   }
   if (!useAlt) ++spent;
-  if (cmd && (cmd->amm || cmd->spec) && FUN_005a19b0(cmd->unk00)) {
+  if (cmd && (cmd->amm || cmd->spec) && ActionPoints_IsAttackAction(cmd->unk00)) {
    if (useAlt && cmd->spec) --cmd->spec;
    else --cmd->amm;
    frac = DAT_00f5fdb4 / MaxOf(DAT_00f5fdb4, DAT_00f5fdc0);
@@ -52205,24 +52252,24 @@ void W4Weap::FUN_004be1a0(W4Ref* firer) {
  }
  if (mob) mob->vSpend(spent);
  if ((procPtr && Kind() == 10) || Kind() == 11 || Kind() == 12) {
-  if (procPtr->vItems() && procPtr->vItems()->FUN_007270f0() > 0) {
+  if (procPtr->vItems() && procPtr->vItems()->BaseProcess_GetCurrentPackage() > 0) {
    if (emitter) {
     kid = emitter->vRoot()->FUN_00434470(0);
     if (kid) kid->flagBits |= 1;
    }
   } else {
-   mob->FUN_004ed800();
+   mob->TESObjectREFR_RemoveWeapon();
   }
  }
  kindNow = Kind();
  switch (kindNow) {
  case 3: case 4: case 5: case 6: case 7: case 8: case 9:
   if (mob && mob->vAlive() && procPtr && procPtr->vExtra() && !(flagBits & 0x20)) {
-   kick = FUN_00582640(this);
+   kick = CombatFormulas_CalcDamageToWeapon(this);
    mob->vRecoil(mob->procPtr->vExtra(), kick, 0);
   }
   break;
  }
- if (flagBits & 2) FUN_004bcd80(firer);
+ if (flagBits & 2) TESObjectWEAP_ExpelShellCasing(firer);
 }
 }

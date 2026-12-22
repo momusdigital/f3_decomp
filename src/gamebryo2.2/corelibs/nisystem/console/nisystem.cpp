@@ -15,12 +15,12 @@ int NiStricmp(const char* a, const char* b)
     return _stricmp(a, b);
 }
 
-extern "C" void FUN_00ec7ec0(void);
+extern "C" void ActorMover_BackGroundBuildPath(void);
 
 // @fnv 0x00aa1370
 // pdb: ActorMover::SetGoal | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRequest
-void FUN_00aa1370()
+void ActorMover_SetGoal()
 {
-    FUN_00ec7ec0();
+    ActorMover_BackGroundBuildPath();
 }

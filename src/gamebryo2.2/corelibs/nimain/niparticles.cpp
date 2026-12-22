@@ -24,19 +24,19 @@ void NiParticles::CalculateConsistency(bool bTool)
 
 struct DtorObj
 {
-    void FUN_00a80580();
+    void NiGeometry_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct S00a9b1c0
 {
-    void* FUN_00a9b1c0(unsigned int);
+    void* NiParticleMeshes_VectorDeletingDestructor(unsigned int);
 };
-// Calls FUN_00a80580 on this, frees this with _delete when bit 0 of f is set, and returns this.
+// Calls NiGeometry_Destructor on this, frees this with _delete when bit 0 of f is set, and returns this.
 // @fnv 0x00a9b1c0
 // pdb: NiParticleMeshes::`vector deleting destructor' | NiParticleMeshes.obj | tesv_win, vtable_prefix, medium
-void* S00a9b1c0::FUN_00a9b1c0(unsigned int auiFlags)
+void* S00a9b1c0::NiParticleMeshes_VectorDeletingDestructor(unsigned int auiFlags)
 {
-    ((DtorObj*)this)->FUN_00a80580();
+    ((DtorObj*)this)->NiGeometry_Destructor();
     if (auiFlags & 1)
         _delete(this, 0xC4);
     return this;
@@ -52,7 +52,7 @@ struct NiRenderer
 };
 struct FUN_00a80610_This
 {
-    void FUN_00a80610(void*);
+    void NiGeometry_RenderImmediate(void*);
 };
 struct FUN_00a9b1f0_shell
 {
@@ -63,14 +63,14 @@ struct FUN_00a9b1f0_shell
 void FUN_00a9b1f0_shell::SetupRenderer(NiRenderer* apkRenderer)
 {
     NiRenderer* pkRenderer = apkRenderer;
-    ((FUN_00a80610_This*)this)->FUN_00a80610(pkRenderer);
+    ((FUN_00a80610_This*)this)->NiGeometry_RenderImmediate(pkRenderer);
     if ((pkRenderer->m_iRendererState == 1 || pkRenderer->m_iRendererState == 2) && pkRenderer->m_bRendererFlagA == 1)
     {
         ((void(__thiscall*)(NiRenderer*, void*))(*(void***)pkRenderer)[111])(pkRenderer, this);
     }
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_010a11d4;
 
 struct FUN_00a9b250_obj
@@ -83,7 +83,7 @@ struct FUN_00a9b250_obj
 
 struct FUN_00a9b250_cls
 {
-    void FUN_00a80400(FUN_00a9b250_obj* p, unsigned int arg);
+    void NiTriShape_CopyMembers(FUN_00a9b250_obj* p, unsigned int arg);
     FUN_00a9b250_obj* CreateAndInitObject(unsigned int arg);
 };
 
@@ -92,7 +92,7 @@ struct FUN_00a9b250_cls
 // pdb params: kCloning
 FUN_00a9b250_obj* FUN_00a9b250_cls::CreateAndInitObject(unsigned int arg)
 {
-    FUN_00a9b250_obj* p = (FUN_00a9b250_obj*)FUN_00aa13e0(0xc4);
+    FUN_00a9b250_obj* p = (FUN_00a9b250_obj*)NiMemObject_OperatorNew(0xc4);
     if (p != 0)
     {
         p->FUN_00a80540();
@@ -102,7 +102,7 @@ FUN_00a9b250_obj* FUN_00a9b250_cls::CreateAndInitObject(unsigned int arg)
     {
         p = 0;
     }
-    FUN_00a80400(p, arg);
+    NiTriShape_CopyMembers(p, arg);
     return p;
 }
 
@@ -123,7 +123,7 @@ struct ObjHdr
 
 struct HolderB8
 {
-    void FUN_00a96910(unsigned int);
+    void NiParticlesData_SortParticles(unsigned int);
 };
 
 struct ArgRec
@@ -196,7 +196,7 @@ void FUN_00a9b2a0_cls::ProcessArgIfFlagged(ArgRec* pArg)
     ObjHdr* pObjHdr = m_9C;
     if (pObjHdr != 0 && (pObjHdr->m_18b & 1) != 0 && (pObjHdr->m_18w & 0x1E0) != 0)
     {
-        m_B8->FUN_00a96910(pArg->m_0C);
+        m_B8->NiParticlesData_SortParticles(pArg->m_0C);
     }
     FUN_00a7fd90(pArg);
 }

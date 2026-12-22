@@ -20,7 +20,7 @@ void TESImageSpaceModifier::ResetFormData()
             pEffectEntryTable[i][j] = new TimedFloatKey[2];
             for (kKey = 0; kKey < 2; ++kKey)
             {
-                pEffectEntryTable[i][j][kKey].FUN_0052ce20(DAT_0118aba0[kKey]);
+                pEffectEntryTable[i][j][kKey].Script_DebugCombatPlanFunction(DAT_0118aba0[kKey]);
                 pEffectEntryTable[i][j][kKey].FUN_004f5d90(DAT_0118aba8[j]);
             }
             m_akFloatInterpolators[i][j].SetAnimationKeys(
@@ -30,7 +30,7 @@ void TESImageSpaceModifier::ResetFormData()
     pFirstEffectRecordArray = new AlphaColor[2];
     for (i = 0; i < 2; ++i)
     {
-        pFirstEffectRecordArray[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pFirstEffectRecordArray[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pFirstEffectRecordArray[i].FUN_0052cfc0(RgbaColor(1.0f, 1.0f, 1.0f, 0.0f));
     }
     m_kColorInterpolatorOne.SetAnimationKeys(pFirstEffectRecordArray, Data.m_uiEffectEntryCountFirst,
@@ -39,7 +39,7 @@ void TESImageSpaceModifier::ResetFormData()
     pSecondEffectRecordArray = new AlphaColor[2];
     for (i = 0; i < 2; ++i)
     {
-        pSecondEffectRecordArray[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pSecondEffectRecordArray[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pSecondEffectRecordArray[i].FUN_0052cfc0(RgbaColor(1.0f, 1.0f, 1.0f, 0.0f));
     }
     m_kColorInterpolatorTwo.SetAnimationKeys(pSecondEffectRecordArray, Data.m_uiEffectEntryCountTwelfth,
@@ -48,7 +48,7 @@ void TESImageSpaceModifier::ResetFormData()
     pSecondEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pSecondEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pSecondEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pSecondEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorOne.SetAnimationKeys(pSecondEffectEntries, Data.m_uiEffectEntryCountSecond,
@@ -57,7 +57,7 @@ void TESImageSpaceModifier::ResetFormData()
     pThirdEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pThirdEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pThirdEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pThirdEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorTwo.SetAnimationKeys(pThirdEffectEntries, Data.m_uiEffectEntryCountThird, AnimationKey::LINKEY);
@@ -65,7 +65,7 @@ void TESImageSpaceModifier::ResetFormData()
     pTenthEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pTenthEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pTenthEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pTenthEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorNine.SetAnimationKeys(pTenthEffectEntries, Data.m_uiEffectEntryCountFourth,
@@ -74,7 +74,7 @@ void TESImageSpaceModifier::ResetFormData()
     pEleventhEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pEleventhEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pEleventhEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pEleventhEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorTen.SetAnimationKeys(pEleventhEffectEntries, Data.m_uiEffectEntryCountFifth,
@@ -83,7 +83,7 @@ void TESImageSpaceModifier::ResetFormData()
     pTwelfthEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pTwelfthEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pTwelfthEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pTwelfthEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorEleven.SetAnimationKeys(pTwelfthEffectEntries, Data.m_uiEffectEntryCountSixth,
@@ -92,7 +92,7 @@ void TESImageSpaceModifier::ResetFormData()
     pFourthEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pFourthEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pFourthEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pFourthEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorThree.SetAnimationKeys(pFourthEffectEntries, Data.m_uiEffectEntryCountTenth,
@@ -101,7 +101,7 @@ void TESImageSpaceModifier::ResetFormData()
     pFifthEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pFifthEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pFifthEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pFifthEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorFour.SetAnimationKeys(pFifthEffectEntries, Data.m_uiEffectEntryCountEleventh,
@@ -110,7 +110,7 @@ void TESImageSpaceModifier::ResetFormData()
     pSeventhEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pSeventhEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pSeventhEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pSeventhEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorFive.SetAnimationKeys(pSeventhEffectEntries, Data.m_uiEffectEntryCountSeventh,
@@ -119,7 +119,7 @@ void TESImageSpaceModifier::ResetFormData()
     pEighthEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pEighthEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pEighthEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pEighthEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorSix.SetAnimationKeys(pEighthEffectEntries, Data.m_uiEffectEntryCountEighth,
@@ -128,7 +128,7 @@ void TESImageSpaceModifier::ResetFormData()
     pNinthEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pNinthEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pNinthEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pNinthEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorSeven.SetAnimationKeys(pNinthEffectEntries, Data.m_uiEffectEntryCountNinth,
@@ -137,7 +137,7 @@ void TESImageSpaceModifier::ResetFormData()
     pSixthEffectEntries = new TimedFloatKey[2];
     for (i = 0; i < 2; ++i)
     {
-        pSixthEffectEntries[i].FUN_0052ce20(DAT_0118aba0[i]);
+        pSixthEffectEntries[i].Script_DebugCombatPlanFunction(DAT_0118aba0[i]);
         pSixthEffectEntries[i].FUN_004f5d90(0.0f);
     }
     m_kFloatInterpolatorEight.SetAnimationKeys(pSixthEffectEntries, Data.m_uiEffectEntryCountThirteenth,
@@ -206,7 +206,7 @@ FNV_STATIC_ASSERT(offsetof(ISMStandIn, pIntroSound) == 0xa8);
 FNV_STATIC_ASSERT(offsetof(ISMStandIn, pOutroSound) == 0xac);
 
 extern char DAT_00f49948, DAT_00f460fc, DAT_00f46078;
-void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
+void* __cdecl __RTDynamicCast_2(void*, int, const void*, const void*, int);
 
 // pdb: BGSConstructibleObject::InitItem | BGSConstructibleObject.obj | fnv360_0822_retail, vtable, medium
 void TESImageSpaceModifier::InitItem()
@@ -219,7 +219,7 @@ void TESImageSpaceModifier::InitItem()
     if (formID)
     {
         RemapFormIDForFile(formID, GetFile(-1));
-        pThis->pIntroSound = static_cast<TESSound*>(FUN_00c0050a(TESForm::GetFormByID(formID), 0, &DAT_00f46078, &DAT_00f49948, 0));
+        pThis->pIntroSound = static_cast<TESSound*>(__RTDynamicCast_2(TESForm::GetFormByID(formID), 0, &DAT_00f46078, &DAT_00f49948, 0));
         if (!pThis->pIntroSound)
             Warning("MASTERFILE: Could not find item list (%08X) on constructible object '%s' (%08X).", formID,
                     GetFormEditorID(), GetFormID());
@@ -228,7 +228,7 @@ void TESImageSpaceModifier::InitItem()
     if (formID)
     {
         RemapFormIDForFile(formID, GetFile(-1));
-        pThis->pOutroSound = static_cast<TESSound*>(FUN_00c0050a(TESForm::GetFormByID(formID), 0, &DAT_00f46078, &DAT_00f460fc, 0));
+        pThis->pOutroSound = static_cast<TESSound*>(__RTDynamicCast_2(TESForm::GetFormByID(formID), 0, &DAT_00f46078, &DAT_00f460fc, 0));
         if (!pThis->pOutroSound)
             Warning("MASTERFILE: Could not find created item (%08X) on constructible object '%s' (%08X).", formID,
                     GetFormEditorID(), GetFormID());
@@ -363,7 +363,7 @@ typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 
 struct Obj52 : NiMemObject
 {
-    void FUN_00a3cc80();
+    void NiFloatData_Destructor();
     void* FUN_0052cf90(unsigned int);
     static void operator delete(void*, unsigned int);
 };
@@ -371,7 +371,7 @@ struct Obj52 : NiMemObject
 namespace fnv_0052d130 {
 struct Obj52 : NiMemObject
 {
-    void FUN_00a3cc80();
+    void NiFloatData_Destructor();
     void* FUN_0052d130(unsigned int);
     static void operator delete(void*, unsigned int);
 };

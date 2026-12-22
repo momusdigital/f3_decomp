@@ -93,9 +93,10 @@ int __thiscall FUN_00d263a0_cls::GetNextKey(unsigned int key)
 }
 
 // @fnv 0x00d26440
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpTriSampledHeightFieldCollection::getCollisionFilterInfo | hkpTriSampledHeightFieldCollection.obj | fnv360_1110_retail, objrun_open, low, conflict (skyrim: hkpTriSampledHeightFieldBvTreeShape::getContainer)
 // pdb params: key
-int __stdcall FUN_00d26440(int arg0)
+int __stdcall hkpTriSampledHeightFieldCollection_getCollisionFilterInfo(int arg0)
 {
     return 0;
 }
@@ -109,11 +110,12 @@ struct FUN_00d26450_Obj
     int unk10;
     int unk14;
     void* unk18;
-    void* FUN_00d26450();
+    void* hkpTriSampledHeightFieldCollection_getHeightFieldShape();
 };
 // @fnv 0x00d26450
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpTriSampledHeightFieldCollection::getHeightFieldShape | hkpTriSampledHeightFieldCollection.obj | fnv360_1110_retail, objrun_prop, low
-void* FUN_00d26450_Obj::FUN_00d26450()
+void* FUN_00d26450_Obj::hkpTriSampledHeightFieldCollection_getHeightFieldShape()
 {
     return unk18;
 }

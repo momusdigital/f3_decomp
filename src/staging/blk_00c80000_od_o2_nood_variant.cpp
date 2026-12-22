@@ -417,7 +417,7 @@ struct KeyData : BaseCall
     NiPoint3* keys;
     unsigned int unk40, unk44;
     unsigned int count;
-    void FUN_00c9bbb0(StrArr* strings);
+    void bhkBlendController_GetViewerStrings(StrArr* strings);
 };
 int _sprintf_s(char*, unsigned int, const char*, ...);
 int _strcpy_s(char*, unsigned int, const char*);
@@ -431,15 +431,15 @@ extern MemoryManager g_memoryManager;
 // @f3 0x009152c0
 extern "C" char* __cdecl FUN_00847b50(const char*);
 extern "C" char* __cdecl FUN_00847d80(const char*, unsigned);
-struct ExactBaseCall : BaseCall { void FUN_00838420(StrArr*); };
+struct ExactBaseCall : BaseCall { void NiTimeController_GetViewerStrings(StrArr*); };
 extern char* DAT_010f32f8;
 extern char FUN_00e363f8[];
 extern char FUN_00e363e0[];
 // pdb: bhkBlendController::GetViewerStrings | bhkBlendController.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
-void KeyData::FUN_00c9bbb0(StrArr* strings)
+void KeyData::bhkBlendController_GetViewerStrings(StrArr* strings)
 {
-    ((ExactBaseCall*)this)->FUN_00838420(strings);
+    ((ExactBaseCall*)this)->NiTimeController_GetViewerStrings(strings);
     char* first = FUN_00847b50(DAT_010f32f8);
     strings->Add(first);
     unsigned n = count;
@@ -1151,7 +1151,7 @@ struct PhysicsObject
 
     int FUN_00517630();
 
-    void FUN_00c8ef80(void*);
+    void bhkRigidBody_AddActCon(void*);
 
     __declspec(noalias) Filter FUN_0043b4f0();
 
@@ -1265,7 +1265,7 @@ struct SceneNode
 
     NiTransformLocal transform;
 
-    Controller* FUN_00a5c570(TypeInfo*);
+    Controller* NiObjectNET_GetController(TypeInfo*);
 };
 
 struct World
@@ -1418,9 +1418,9 @@ struct hkLimitedHingeConstraintCinfo : hkConstraintCinfo
 
 typedef hkLimitedHingeConstraintCinfo ConstraintInfo;
 
-void* FUN_00aa13e0(unsigned int);
+void* NiMemObject_OperatorNew(unsigned int);
 
-void FUN_00aa1450(void*);
+void BSMultiBoundAABB_GetNiBound(void*);
 
 struct FUN_00c88380
 {
@@ -1432,12 +1432,12 @@ struct FUN_00c88380
 
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
 
     static void operator delete(void* p)
     {
-        FUN_00aa1450(p);
+        BSMultiBoundAABB_GetNiBound(p);
     }
 
     FUN_00c88380(ConstraintInfo*);
@@ -1445,7 +1445,7 @@ struct FUN_00c88380
 
 CollisionWrapper* FUN_00c802d0(SceneNode*);
 
-__declspec(noalias) unsigned char FUN_00c8cce0(int*);
+__declspec(noalias) unsigned char Init_Renderer_fIniBlurRadiusHDR(int*);
 
 static __forceinline void Normalize3(__m128& v)
 {
@@ -1485,9 +1485,10 @@ static __forceinline PhysicsObject* AsType(PhysicsObject* object, TypeInfo* targ
 
 __forceinline unsigned char DynamicValue(const int& m)
 {
-    return FUN_00c8cce0(const_cast<int*>(&m));
+    return Init_Renderer_fIniBlurRadiusHDR(const_cast<int*>(&m));
 }
 // @f3 0x008fa8d0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 struct __declspec(align(16)) hkVector4f
 {
@@ -1532,7 +1533,7 @@ struct __declspec(align(16)) hkTransformf
         rotation2 = c;
         translation = d;
     }
-    void FUN_00924ea0();
+    void hkRotation_renormalize();
 };
 struct BodyObject;
 struct BodyWorld;
@@ -1557,7 +1558,7 @@ struct BodyLink
 {
     BodyObject* object;
     BodyLink* next;
-    void FUN_008fa360();
+    void BSSimpleList_RemoveHead_2();
 };
 struct BodyObject
 {
@@ -1622,14 +1623,14 @@ struct BodyObject
     BodyObject** alternate;
     int unk10;
     BodyLink objects;
-    int FUN_008fc0f0();
+    int bhkConstraint_GethkWorld();
     int FUN_008f81f0();
     int FUN_004b80e0();
-    void FUN_00900ad0(void*);
+    void bhkRigidBody_AddActCon(void*);
     FilterInfo FUN_00424270();
     void FUN_0056c440(unsigned int);
     bool FUN_00726810();
-    void FUN_008ff290(BodyWorld*);
+    void bhkRigidBody_AddActConToWorld(BodyWorld*);
 };
 struct NodeHost
 {
@@ -1664,7 +1665,7 @@ struct HingeData
     void SetStrength(float value) { strength = value; }
     int unkc0;
     float tau, damping;
-    void FUN_0092b430(hkTransformf*, hkTransformf*, hkVector4f*, hkVector4f*);
+    void hkpLimitedHingeConstraintData_setInBodySpace_2(hkTransformf*, hkTransformf*, hkVector4f*, hkVector4f*);
 };
 class SerializableCinfo
 {
@@ -1682,9 +1683,9 @@ struct ConstraintCinfo : SerializableCinfo
     {}
     virtual __forceinline ~ConstraintCinfo()
     {
-        FUN_008fbbb0(0);
+        hkConstraintCinfo_SetData(0);
     }
-    void FUN_008fbbb0(int);
+    void hkConstraintCinfo_SetData(int);
 };
 struct LimitedHingeCinfo : ConstraintCinfo
 {
@@ -1692,8 +1693,8 @@ struct LimitedHingeCinfo : ConstraintCinfo
     {}
     virtual __forceinline ~LimitedHingeCinfo()
     {}
-    void FUN_0091c870();
-    void FUN_007c45e0(BodyObject*, BodyObject*);
+    void hkLimitedHingeConstraintCinfo_CreateData();
+    void hkConstraintCinfo_SetEntities(BodyObject*, BodyObject*);
 };
 void* FUN_0089eb90(unsigned int);
 void FUN_0089ec00(void*);
@@ -1714,13 +1715,13 @@ struct FUN_008fa290
     FUN_008fa290(LimitedHingeCinfo*);
 };
 extern TypeInfo DAT_010f31fc, DAT_010f31b0, DAT_010f2ee0;
-void FUN_008fa550(SceneNode*, SceneNode*);
+void WeaponObject_UpdateRigidBodyTransforms(SceneNode*, SceneNode*);
 BodyWrapper* FUN_008f1d20(SceneNode*);
 unsigned char FUN_0056fab0(int);
-hkTransformf* FUN_004e5e40(hkTransformf*, NiTransformLocal*);
+hkTransformf* NI2HK_3(hkTransformf*, NiTransformLocal*);
 BodyWorld* FUN_005685e0(BodyWorld*);
-NodeHost* FUN_00424d50(TypeInfo*, BodyWrapper*);
-void FUN_008fa770(SceneNode*, BodyWorld*);
+NodeHost* BSFaceGenMorphData_DynamicCast(TypeInfo*, BodyWrapper*);
+void WeaponObject_UpdateChain(SceneNode*, BodyWorld*);
 static __forceinline BodyObject* IsKindOf(BodyObject* object, TypeInfo* target)
 {
     TypeInfo* type = object->GetType();
@@ -1734,11 +1735,11 @@ static __forceinline BodyObject* IsKindOf(BodyObject* object, TypeInfo* target)
 }
 // pdb: WeaponObject::Constrain | WeaponObject.obj | fnv360_0721_beta, call_gap, low
 // pdb params: abEnable, aOwnerFilter, apFrom, apTo, abDefaultKeyframed
-void __cdecl FUN_00c88a40(bool create, Filter filter, SceneNode* first, SceneNode* second, bool force)
+void __cdecl WeaponObject_Constrain(bool create, Filter filter, SceneNode* first, SceneNode* second, bool force)
 {
     if (!first || !second)
         return;
-    FUN_008fa550(first, second);
+    WeaponObject_UpdateRigidBodyTransforms(first, second);
     BodyWrapper* resolvedFirst = FUN_008f1d20(first);
     BodyWrapper* resolvedSecond = FUN_008f1d20(second);
     if (!resolvedFirst || !resolvedSecond)
@@ -1762,17 +1763,17 @@ void __cdecl FUN_00c88a40(bool create, Filter filter, SceneNode* first, SceneNod
                 listEntry = listEntry->next;
                 continue;
             }
-            if (listObject->FUN_008fc0f0())
+            if (listObject->bhkConstraint_GethkWorld())
                 listObject->Detach();
         }
         else if (IsKindOf(listObject, &DAT_010f31b0) && listObject->FUN_008f81f0())
             listObject->Detach();
-        listEntry->FUN_008fa360();
+        listEntry->BSSimpleList_RemoveHead_2();
     }
     if (!create)
         return;
     LimitedHingeCinfo info;
-    info.FUN_0091c870();
+    info.hkLimitedHingeConstraintCinfo_CreateData();
     if (force)
         sourceBody->SetMotion(6);
     else if (FUN_0056fab0(sourceBody->FUN_004b80e0()) != FUN_0056fab0(targetBody->FUN_004b80e0()))
@@ -1785,13 +1786,13 @@ void __cdecl FUN_00c88a40(bool create, Filter filter, SceneNode* first, SceneNod
             motionType = FUN_0056fab0(targetBody->FUN_004b80e0()) ? 1 : 6;
         sourceBody->SetMotion(motionType);
     }
-    info.FUN_007c45e0(sourceBody, targetBody);
+    info.hkConstraintCinfo_SetEntities(sourceBody, targetBody);
     hkTransformf sourceTransform = (sourceBody ? sourceBody->underlying : 0)->transform;
     hkTransformf targetTransform = (targetBody ? targetBody->underlying : 0)->transform;
     hkTransformf convertedTransform;
-    FUN_004e5e40(&convertedTransform, &first->transform);
-    sourceTransform.FUN_00924ea0();
-    targetTransform.FUN_00924ea0();
+    NI2HK_3(&convertedTransform, &first->transform);
+    sourceTransform.hkRotation_renormalize();
+    targetTransform.hkRotation_renormalize();
     info.data->tau = -0.1f;
     info.data->damping = 0.1f;
     info.data->SetStrength(1.0f);
@@ -1804,9 +1805,9 @@ void __cdecl FUN_00c88a40(bool create, Filter filter, SceneNode* first, SceneNod
     axis.x = direction.x;
     axis.z = direction.z;
     axis.Normalize3();
-    info.data->FUN_0092b430(&sourceTransform, &targetTransform, &sourceTransform.translation, &axis);
+    info.data->hkpLimitedHingeConstraintData_setInBodySpace_2(&sourceTransform, &targetTransform, &sourceTransform.translation, &axis);
     FUN_008fa290* constraint = new FUN_008fa290(&info);
-    sourceBody->FUN_00900ad0(constraint);
+    sourceBody->bhkRigidBody_AddActCon(constraint);
     unsigned int bits;
     unsigned int sourceBits;
     { const FilterInfo sourceFilter = sourceBody->FUN_00424270(); sourceBits = sourceFilter.value; }
@@ -1820,7 +1821,7 @@ void __cdecl FUN_00c88a40(bool create, Filter filter, SceneNode* first, SceneNod
     BodyWorld* world = FUN_005685e0(targetBody->GetWorld());
     if (!world)
     {
-        NodeHost* fallbackNode = FUN_00424d50(&DAT_010f2ee0, resolvedSecond);
+        NodeHost* fallbackNode = BSFaceGenMorphData_DynamicCast(&DAT_010f2ee0, resolvedSecond);
         if (fallbackNode)
             world = fallbackNode->world;
     }
@@ -1829,10 +1830,10 @@ void __cdecl FUN_00c88a40(bool create, Filter filter, SceneNode* first, SceneNod
         if (!sourceBody->GetWorld())
             world->FUN_004e5ea0(sourceBody);
         else
-            sourceBody->FUN_008ff290(world);
+            sourceBody->bhkRigidBody_AddActConToWorld(world);
     }
     if (skipped)
-        FUN_008fa770(first, world);
+        WeaponObject_UpdateChain(first, world);
 }
 
 
@@ -2078,7 +2079,7 @@ union KeyVectorStorage
     hkVector4 vector;
 };
 // @f3 0x009158c0
-// Proposed name (inferred, medium confidence): bhkBlendController::DoKnockDown
+// name: inferred, medium confidence: bhkBlendController::DoKnockDown
 struct KnockDownNode;
 union KeyVectorStorage;
 struct NiInterpControllerTriple;
@@ -2163,7 +2164,7 @@ struct NativeBodyState
     unsigned int field08;
     unsigned int field0c;
     NativePhysicsBody physics;
-    void FUN_00571d10(float, const hkVector4&);
+    void hkpRigidBody_applyForce(float, const hkVector4&);
 };
 struct NativeRigidBody : public NativeVirtual
 {
@@ -2180,14 +2181,14 @@ struct NativeCollision : public NativeVirtual
     NativeRigidBody* rigidBody;
     unsigned int field14;
     float beginValue, endValue;
-    void FUN_008f3760();
+    void bhkBlendCollisionObject_SynchronizeMotionType();
 };
 struct NativeKeys
 {
     void* vtable;
     NiInterpControllerTriple* data;
     unsigned int capacity, size, effectiveSize, growBy;
-    void FUN_009147c0(unsigned int count);
+    void NiTLargeArray_SetSize_5(unsigned int count);
 };
 class NativeTime : public NativeVirtual
 {
@@ -2205,8 +2206,8 @@ class NativeTime : public NativeVirtual
     NativeKeys keys;
     float field50, field54;
     unsigned int mode;
-    void FUN_00914c00();
-    void FUN_00915470(const NiInterpControllerTriple& key);
+    void bhkBlendController_ClearKeys();
+    void bhkBlendController_AddKey(const NiInterpControllerTriple& key);
 };
 class NativeAV : public NativeVirtual
 {
@@ -2237,14 +2238,14 @@ inline unsigned int NativeRigidBody::GetFilterNative()
 }
 
 NativeCollision* __cdecl FUN_007235f0(NativeAV* object);
-NativeCollision* __cdecl FUN_00424fe0(NativeAV* object);
+NativeCollision* __cdecl bhkCollisionObject_GetbhkCollisionObject(NativeAV* object);
 hkVector4& __cdecl FUN_00468f10(hkVector4& result, const NiPoint3& point);
 void __cdecl bhkForceController_TestForce2(NativeAV* object, const hkVector4& velocity, float scale);
 extern float DAT_00f7abf8[32];
 extern float DAT_00db7260, DAT_00f7a970, DAT_00f7a974, DAT_00f79460;
 extern unsigned int DAT_010f33dc;
 
-void __cdecl FUN_00c9b670(NiAVObject* argument, const NiPoint3& velocity, unsigned int context, float time, bool disable)
+void __cdecl bhkBlendController_DoKnockDown(NiAVObject* argument, const NiPoint3& velocity, unsigned int context, float time, bool disable)
 {
     NiPoint3 sharedPoint;
     struct PlainKeyPair { PlainKey k0, k1; };
@@ -2255,7 +2256,7 @@ void __cdecl FUN_00c9b670(NiAVObject* argument, const NiPoint3& velocity, unsign
         NativeCollision* collision = FUN_007235f0((NativeAV*)argument);
         if (collision)
         {
-            collision->FUN_008f3760();
+            collision->bhkBlendCollisionObject_SynchronizeMotionType();
             unsigned int filter = 0;
             if (collision->rigidBody)
                 filter = collision->rigidBody->GetFilterNative();
@@ -2267,7 +2268,7 @@ void __cdecl FUN_00c9b670(NiAVObject* argument, const NiPoint3& velocity, unsign
                 {
                     float begin = collision->beginValue;
                     float end = collision->endValue;
-                    controller->FUN_00914c00();
+                    controller->bhkBlendController_ClearKeys();
                     unsigned int count = 2;
                     controller->mode = count;
                     if (controller->keys.effectiveSize == 0)
@@ -2279,9 +2280,9 @@ void __cdecl FUN_00c9b670(NiAVObject* argument, const NiPoint3& velocity, unsign
                         values[1].value = 0.0f;
                         values[1].tangent = 0.0f;
                         values[1].time = speed;
-                        controller->keys.FUN_009147c0(2);
+                        controller->keys.NiTLargeArray_SetSize_5(2);
                         NiInterpControllerTriple* key = values;
-                        do { controller->FUN_00915470(*key); ++key; } while (--count != 0);
+                        do { controller->bhkBlendController_AddKey(*key); ++key; } while (--count != 0);
                         unsigned short flags = controller->flags;
                         controller->startTime = time;
                         controller->stopTime = speed;
@@ -2303,7 +2304,7 @@ void __cdecl FUN_00c9b670(NiAVObject* argument, const NiPoint3& velocity, unsign
         }
         else
         {
-            NativeCollision* fallback = FUN_00424fe0((NativeAV*)argument);
+            NativeCollision* fallback = bhkCollisionObject_GetbhkCollisionObject((NativeAV*)argument);
             if (fallback && fallback->rigidBody)
             {
                 NativeRigidBody* body = fallback->rigidBody;
@@ -2315,7 +2316,7 @@ void __cdecl FUN_00c9b670(NiAVObject* argument, const NiPoint3& velocity, unsign
                     if (!disable)
                     {
                         new (&sharedPoint) NiPoint3(static_cast<const PointMul&>(velocity).FUN_00432b40(DAT_00f7a970));
-                        body->body->FUN_00571d10(DAT_00f79460, FUN_00468f10(reinterpret_cast<hkVector4&>(work.vector), sharedPoint));
+                        body->body->hkpRigidBody_applyForce(DAT_00f79460, FUN_00468f10(reinterpret_cast<hkVector4&>(work.vector), sharedPoint));
                     }
                 }
             }
@@ -2323,7 +2324,7 @@ void __cdecl FUN_00c9b670(NiAVObject* argument, const NiPoint3& velocity, unsign
         KnockDownNode* node = ((NativeAV*)argument)->GetNode();
         if (node)
             for (unsigned int i = 0; i < node->childCount; ++i)
-                FUN_00c9b670(node->children[i], velocity, context, time, disable);
+                bhkBlendController_DoKnockDown(node->children[i], velocity, context, time, disable);
     }
 }
 

@@ -56,14 +56,14 @@ void BSShaderProperty::ShaderPassList::Add(NiGeometry* geometry, unsigned short 
 
 struct FUN_00ba8ab0_shell : public BSShaderProperty
 {
-    void FUN_00ba8ab0(float);
+    void BSShaderProperty_SetAlpha(float);
 };
 
 // Resets the int at offset 0x38 when the stored float at 0x28 crosses the 1.0 threshold, then stores afAlpha at 0x28.
 // @fnv 0x00ba8ab0
 // pdb: BSShaderProperty::SetAlpha | BSShaderProperty.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: afAlpha
-void FUN_00ba8ab0_shell::FUN_00ba8ab0(float afAlpha)
+void FUN_00ba8ab0_shell::BSShaderProperty_SetAlpha(float afAlpha)
 {
     if ((*(float*)((char*)this + 0x28) >= 1.0f && afAlpha < 1.0f) ||
         (*(float*)((char*)this + 0x28) < 1.0f && afAlpha >= 1.0f))
@@ -171,7 +171,7 @@ const char* __cdecl NiLight_GetRTTI()
 struct BSSP_stub4;
 struct NiObject_stub
 {
-    void FUN_00a81430(BSSP_stub4*, int);
+    void NiShadeProperty_CopyMembers(BSSP_stub4*, int);
 };
 struct BSSP_stub4 : NiObject_stub
 {
@@ -187,9 +187,9 @@ struct BSSP_stub4 : NiObject_stub
 // @fnv 0x00ba8b10
 // pdb: BSShaderProperty::CopyMembers | BSShaderProperty.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pDest, arCloneData
-void __fastcall FUN_00ba8b10(BSSP_stub4* self, int, BSSP_stub4* dst, int arg)
+void __fastcall BSShaderProperty_CopyMembers(BSSP_stub4* self, int, BSSP_stub4* dst, int arg)
 {
-    self->FUN_00a81430(dst, arg);
+    self->NiShadeProperty_CopyMembers(dst, arg);
     dst->m_f0 = self->m_f0;
     dst->m_f1 = self->m_f1;
     dst->m_fAlpha = self->m_fAlpha;
@@ -203,7 +203,7 @@ extern bool DAT_0120045c;
 // @fnv 0x00ba8b60
 // pdb: Script::SetProcessScripts | TESScript.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abProcessScripts
-void __cdecl FUN_00ba8b60(bool v)
+void __cdecl Script_SetProcessScripts(bool v)
 {
     DAT_0120045c = v;
 }
@@ -218,7 +218,7 @@ void __cdecl ToggleGlobalFlag()
 
 struct NiObjectNET_stub
 {
-    void FUN_00a5c6a0(int);
+    void NiObjectNET_PostLinkObject(int);
 };
 struct BSSP_stub : NiObjectNET_stub
 {
@@ -230,9 +230,9 @@ struct BSSP_stub : NiObjectNET_stub
 // @fnv 0x00ba8be0
 // pdb: BSShaderProperty::PostLinkObject | BSShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kStream
-void __fastcall FUN_00ba8be0(BSSP_stub* self, int, int arg)
+void __fastcall BSShaderProperty_PostLinkObject(BSSP_stub* self, int, int arg)
 {
-    self->FUN_00a5c6a0(arg);
+    self->NiObjectNET_PostLinkObject(arg);
     if ((self->m_flags & 0x4000000) > 0)
         self->m_depth = 1.0f;
 }
@@ -263,11 +263,11 @@ struct FUN_00ba8c30_shell2
 {
     int a[3];
     void* m_p;
-    void FUN_00ba8c30();
+    void BSShaderProperty_RenderPass_FreeLightArray();
 };
 // @fnv 0x00ba8c30
 // pdb: BSShaderProperty::RenderPass::FreeLightArray | BSShaderProperty.obj | fnv360_0822_retail, call_gap, medium
-void __fastcall FUN_00ba8c30(FUN_00ba8c30_shell2* self, int)
+void __fastcall BSShaderProperty_RenderPass_FreeLightArray(FUN_00ba8c30_shell2* self, int)
 {
     if (self->m_p)
     {
@@ -459,7 +459,7 @@ FUN_00ba8b80::FUN_00ba8b80(unsigned int maxSize, unsigned short growBy)
 // @fnv 0x00ba8d30
 // pdb: NiTArray<TESObjectREFR *,NiTNewInterface<TESObjectREFR *> >::SetSize | GarbageCollector.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiMaxSize
-void NiTArray<BSShaderProperty::ShaderPassEntry*, NiTNewInterface<BSShaderProperty::ShaderPassEntry*> >::FUN_00ba8d30(
+void NiTArray<BSShaderProperty::ShaderPassEntry*, NiTNewInterface<BSShaderProperty::ShaderPassEntry*> >::NiTArray_SetSize_3(
     unsigned int newSize)
 {
     if (newSize != m_usMaxSize)
@@ -543,20 +543,20 @@ struct SettingArray
     unsigned short count;
     unsigned short activeCount;
     unsigned short growBy;
-    void __thiscall FUN_0096ad30(unsigned int newSize);
-    void __thiscall FUN_0096ae90(unsigned int index, int* value);
+    void __thiscall NiTArray_SetSize(unsigned int newSize);
+    void __thiscall NiTArray_SetAt_4(unsigned int index, int* value);
     void AddTextValue(int* value)
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
-        FUN_0096ae90(index, value);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, value);
     }
     __forceinline void AddNumericValue(int value)
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
+            NiTArray_SetSize(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -578,7 +578,7 @@ struct SettingArray
     {
         unsigned int index = count;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
+            NiTArray_SetSize(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -633,7 +633,7 @@ struct ShaderPropertyRecord
 // @f3 0x00b2b9f0
 struct BaseWriter
 {
-    void FUN_008608e0(SettingArray*);
+    void NiShadeProperty_GetViewerStrings(SettingArray*);
 };
 extern const char UNK_00e9f440[];
 extern const char UNK_00e9f438[];
@@ -702,17 +702,17 @@ extern const char UNK_00e9f054[];
 extern const char UNK_00e9f04c[];
 extern const char* DAT_011761e4;
 extern int __cdecl FUN_00847b50(const char*);
-extern int __cdecl FUN_00847b90(const char*, int);
+extern int __cdecl NiGetViewerString_3(const char*, int);
 extern int __cdecl FUN_00847dd0(const char*, float);
-extern int __cdecl FUN_00847d30(const char*, int);
+extern int __cdecl NiGetViewerString_8(const char*, int);
 extern unsigned int __cdecl FUN_00847d80(const char*, unsigned int);
 extern int __cdecl FUN_00847e70(const char*, const char*);
-extern const char* __cdecl FUN_00ad5de0(unsigned int);
+extern const char* __cdecl BSShaderManager_GetPassName(unsigned int);
 // pdb: BSShaderProperty::GetViewerStrings | BSShaderProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
 void ShaderPropertyRecord::WriteToSettingArray(SettingArray* output)
 {
-    ((BaseWriter*)this)->FUN_008608e0(output);
+    ((BaseWriter*)this)->NiShadeProperty_GetViewerStrings(output);
     union
     {
         int token;
@@ -733,7 +733,7 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* output)
     {
         if ((flags[i >> 5] & (1u << (i & 31))) > 0 && flagNames[i] != 0)
         {
-            formatted.token = FUN_00847b90(flagNames[i], 1);
+            formatted.token = NiGetViewerString_3(flagNames[i], 1);
             output->AddTextValue(&formatted.token);
         }
     }
@@ -758,9 +758,9 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* output)
         formatted.token = FUN_00847dd0(UNK_00e9f0b4, formatted.scalar);
         output->AddTextValue(&formatted.token);
     }
-    int numericToken = FUN_00847d30(UNK_00e9f0a4, shaderType);
+    int numericToken = NiGetViewerString_8(UNK_00e9f0a4, shaderType);
     output->AddNumericValue(numericToken);
-    numericToken = FUN_00847d30(UNK_00e9f08c, material);
+    numericToken = NiGetViewerString_8(UNK_00e9f08c, material);
     output->AddNumericValue(numericToken);
     if (!flagsList)
     {
@@ -780,11 +780,11 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* output)
             const unsigned int code = type;
             if (entry->secondary)
             {
-                output->AddFinal(FUN_00847e70(UNK_00e9f054, FUN_00ad5de0((unsigned int)entry->type)));
+                output->AddFinal(FUN_00847e70(UNK_00e9f054, BSShaderManager_GetPassName((unsigned int)entry->type)));
             }
             else
             {
-                output->AddFinal(FUN_00847e70(UNK_00e9f04c, FUN_00ad5de0((unsigned int)entry->type)));
+                output->AddFinal(FUN_00847e70(UNK_00e9f04c, BSShaderManager_GetPassName((unsigned int)entry->type)));
             }
         }
     }
@@ -814,7 +814,7 @@ FUN_00ba8e20::~FUN_00ba8e20()
 namespace fnv_00bb73f0 {
 struct FUN_00ba8ab0_shell : public BSShaderProperty
 {
-    void FUN_00ba8ab0(float);
+    void BSShaderProperty_SetAlpha(float);
 };
 
 struct FUN_00ba9820_shell : public BSShaderProperty
@@ -852,7 +852,7 @@ struct FUN_00bb73f0_shell
     int unk50;
     BSShaderProperty::ShaderPassList* m_pRenderPassArray54;
 
-    BSShaderProperty::ShaderPassList* FUN_00bb73f0(int geometry, unsigned int arg2, int arg3, unsigned int arg4,
+    BSShaderProperty::ShaderPassList* BSDistantTreeShaderProperty_GetRenderPasses(int geometry, unsigned int arg2, int arg3, unsigned int arg4,
                                                    int arg5, int arg6);
 };
 
@@ -860,7 +860,7 @@ struct FUN_00bb73f0_shell
 // @fnv 0x00bb73f0
 // pdb: BSDistantTreeShaderProperty::GetRenderPasses | BSDistantTreeShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apGeom, aiEnabledPasses, asCount, auiRenderMode, apAccumulator, abUpdateList
-BSShaderProperty::ShaderPassList* FUN_00bb73f0_shell::FUN_00bb73f0(int geometry, unsigned int arg2, int aiUnused,
+BSShaderProperty::ShaderPassList* FUN_00bb73f0_shell::BSDistantTreeShaderProperty_GetRenderPasses(int geometry, unsigned int arg2, int aiUnused,
                                                                    unsigned int arg4, int aiUnused2, int aiUnused3)
 {
     int* shaderSlot = (int*)((char*)geometry + 0x9c);
@@ -876,7 +876,7 @@ BSShaderProperty::ShaderPassList* FUN_00bb73f0_shell::FUN_00bb73f0(int geometry,
             alpha = *(float*)((char*)shader + 0x3c) * m_fAlpha;
         else
             alpha = m_fAlpha;
-        ((FUN_00ba8ab0_shell*)this)->FUN_00ba8ab0(alpha);
+        ((FUN_00ba8ab0_shell*)this)->BSShaderProperty_SetAlpha(alpha);
     }
 
     if (arg4 == 0xf)

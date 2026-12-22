@@ -1942,7 +1942,7 @@ struct SaveLoadStub
 };
 struct DataHandlerStub
 {
-    bool FUN_004226e0();
+    bool ExtraDismemberedLimbs_ScalarDeletingDestructor();
 };
 struct SaveLoadGameStub
 {
@@ -1958,7 +1958,7 @@ struct ActorStub
     void FUN_008b3d30();
     void SetActiveState(int, int, int);
     bool FUN_00894d60();
-    bool FUN_00894cc0(bool);
+    bool Actor_SetBlock(bool);
 };
 struct CombatGroupStub
 {
@@ -2066,7 +2066,7 @@ FUN_0097d770::~FUN_0097d770()
     {
         unk80 = 0;
     }
-    if (!g_dataHandler->FUN_004226e0())
+    if (!g_dataHandler->ExtraDismemberedLimbs_ScalarDeletingDestructor())
     {
         FUN_00980830(0);
         FUN_009801b0(0);
@@ -2084,7 +2084,7 @@ FUN_0097d770::~FUN_0097d770()
     FUN_004534f0(1);
     if (!g_TESSaveLoadGame->FUN_0047c850() && GetFieldBC() && GetFieldBC()->FUN_00894d60())
     {
-        GetFieldBC()->FUN_00894cc0(false);
+        GetFieldBC()->Actor_SetBlock(false);
     }
     if (--g_iCombatControllerCount < 0)
     {
@@ -3766,7 +3766,7 @@ struct Context
 };
 struct Allocator
 {
-    void* FUN_00aa54a0(unsigned, unsigned);
+    void* ScrapHeap_Allocate(unsigned, unsigned);
 };
 struct Input
 {

@@ -56,14 +56,14 @@ NiInterpolator* NiSingleInterpController::GetInterpolator(unsigned short usIndex
 
 struct FUN_00a2f8e0_shell : public NiInterpController
 {
-    void* FUN_00a2f8e0();
+    void* BSTempNode_GetRTTI();
 };
 
 extern const char* const g_011f36bc_arg1;
 
 // @fnv 0x00a2f8e0
 // pdb: BSTempNode::GetRTTI | TES.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00a2f8e0_shell::FUN_00a2f8e0()
+void* FUN_00a2f8e0_shell::BSTempNode_GetRTTI()
 {
     return (void*)&g_011f36bc_arg1;
 }
@@ -248,7 +248,7 @@ bool NiSingleInterpController::RegisterStreamables(NiStream& kStream)
 
 struct S00c27120
 {
-    void FUN_00c27120(class NiStream&);
+    void NiPSysResetOnLoopCtlr_SaveBinary(class NiStream&);
 };
 struct FUN_00a39010_shell : NiSingleInterpController
 {
@@ -545,14 +545,14 @@ void NiTimeControllerA38::NiSingleInterpController_ResetTimeExtrema()
         m_spInterpolator->GetBeginEndKeyTimes(&m_fLoKeyTime, &m_fHiKeyTime);
 }
 
-extern void FUN_00c9a6b0();
+extern void TESForm_GetSaveSize();
 
 // @fnv 0x00a35850
 // pdb: TESChallenge::GetSaveSize | TESChallenge.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void FUN_00a35850()
+void TESChallenge_GetSaveSize()
 {
-    FUN_00c9a6b0();
+    TESForm_GetSaveSize();
 }
 
 struct A30440Stream;
@@ -572,14 +572,14 @@ void FUN_00a35870::DoSave(A30440Stream& arStream)
     SaveBinary(arStream);
 }
 
-unsigned short __cdecl FUN_00c283f0(void*, void*);
+unsigned short __cdecl TESBoundObject_Activate(void*, void*);
 
 // @fnv 0x00a35880
 // pdb: TESObjectBOOK::Activate | TESObjectBOOK.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apItemActivated, apActionRef, abIdFlag, apObjectToGet, aiCount
-unsigned short __cdecl FUN_00a35880(void* param1, void* param2)
+unsigned short __cdecl TESObjectBOOK_Activate(void* param1, void* param2)
 {
-    return FUN_00c283f0(param1, param2);
+    return TESBoundObject_Activate(param1, param2);
 }
 
 class BSMultiTargetTreadTransfControllerStandIn
@@ -660,7 +660,7 @@ void __cdecl FUN_00a2f8b0(int arg);
 // @fnv 0x00a35860
 // pdb: TESReputation::SaveGame | TESReputation.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiFlags
-void __cdecl FUN_00a35860(int arg)
+void __cdecl TESReputation_SaveGame(int arg)
 {
     FUN_00a2f8b0(arg);
 }

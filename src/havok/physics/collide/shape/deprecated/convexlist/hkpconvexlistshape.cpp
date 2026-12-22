@@ -71,9 +71,10 @@ int __fastcall SumVirtualResults(void* self) {
 
 
 // @fnv 0x00d5e2f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexListShape::getChildShape | hkpConvexListShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: key, buffer
-int __fastcall FUN_00d5e2f0(char* self, int edx, int key, int pad)
+int __fastcall hkpConvexListShape_getChildShape(char* self, int edx, int key, int pad)
 {
     return ((int*)((int*)self)[0xc])[key];
 }
@@ -88,12 +89,13 @@ struct FUN_00d5e0f0_cls
     int unk0c;
     int unk10;
 
-    char* FUN_00d5e0f0();
+    char* hkpConvexPieceShape_getContainer();
 };
 
 // @fnv 0x00d5e0f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexPieceShape::getContainer | hkpConvexPieceShape.obj | fnv360_0822_retail, objrun_open, low
-char* FUN_00d5e0f0_cls::FUN_00d5e0f0()
+char* FUN_00d5e0f0_cls::hkpConvexPieceShape_getContainer()
 {
     return this != 0 ? (char*)this + 0x14 : 0;
 }
@@ -106,9 +108,10 @@ int __cdecl hkpPhysicsSystemWithContacts_clone()
 }
 
 // @fnv 0x00d5e0e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexListShape::getCollisionFilterInfo | hkpConvexListShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: key
-int __stdcall FUN_00d5e0e0(int)
+int __stdcall hkpConvexListShape_getCollisionFilterInfo(int)
 {
     return 0;
 }
@@ -186,11 +189,11 @@ struct FUN_00d5e2d0_cls
     int unk2C;
     int unk30;
     int unk34;
-    int FUN_00d5e2d0();
+    int ActorMover_GetPreferredMoveMode();
 };
 // @fnv 0x00d5e2d0
 // pdb: ActorMover::GetPreferredMoveMode | ActorMover.obj | fnv360_0822_retail, vtable, medium
-int FUN_00d5e2d0_cls::FUN_00d5e2d0()
+int FUN_00d5e2d0_cls::ActorMover_GetPreferredMoveMode()
 {
     return unk34;
 }
@@ -517,7 +520,7 @@ class hkpShapeD5E3 : public hkReferencedObjectD5E3
 class hkpConvexListShapeD5E3 : public hkpShapeD5E3
 {
   public:
-    void FUN_00d5e3c0(const hkTransformD5E3& kLocalToWorld, float fTolerance, hkAabbD5E3& kOut) const;
+    void InitHkClass_hkConstraintInfo_5(const hkTransformD5E3& kLocalToWorld, float fTolerance, hkAabbD5E3& kOut) const;
 
     float m_fSphereRadius;
     float m_fMaximumRadius;
@@ -844,7 +847,7 @@ struct hkpShapeContainerV
 
 struct FUN_00d5e600_Class : hkpConvexShape, hkpShapeContainerV
 {
-    void FUN_00d5e600(const ShapeRayCastQuery& input, const hkpCdBody& cdBody, hkpRayHitCollector& collector) const;
+    void hkpConvexListShape_castRayWithCollectorImpl(const ShapeRayCastQuery& input, const hkpCdBody& cdBody, hkpRayHitCollector& collector) const;
 };
 
 // Iterates child shape keys, builds a child hkpCdBody for each, and calls castRayWithCollector on every child shape.
@@ -859,7 +862,7 @@ struct hkpShapeRayF3
 };
 // pdb: hkpConvexListShape::castRayWithCollectorImpl | hkpConvexListShape.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: input, cdBody, collector
-void FUN_00d5e600_Class::FUN_00d5e600(const ShapeRayCastQuery& input, const hkpCdBody& cdBody,
+void FUN_00d5e600_Class::hkpConvexListShape_castRayWithCollectorImpl(const ShapeRayCastQuery& input, const hkpCdBody& cdBody,
                                       hkpRayHitCollector& collector) const
 {
     {
@@ -960,12 +963,12 @@ struct hkVector4q
 
 struct ConvexListShapeQ : hkpConvexListShape
 {
-    void FUN_00d5e300(const hkVector4q& direction, hkVector4q& supportingVertex) const;
+    void hkpConvexListShape_getSupportingVertexImpl(const hkVector4q& direction, hkVector4q& supportingVertex) const;
 };
 
 // Finds the child convex shape with the maximum dot product against direction, sets supportingVertex, and encodes the child index into the vertex's w component.
 // @f3 0x009ede70
-// Proposed name (inferred, medium confidence): hkpConvexListShape::getSupportingVertexImpl
+// name: inferred, medium confidence: hkpConvexListShape::getSupportingVertexImpl
 __declspec(align(16)) struct ScalarVector
 {
     float x, y, z;
@@ -1002,7 +1005,7 @@ struct SupportShapeB
 
 extern "C" float FUN_00de731c;
 
-void ConvexListShapeQ::FUN_00d5e300(const hkVector4q& direction, hkVector4q& supportingVertex) const
+void ConvexListShapeQ::hkpConvexListShape_getSupportingVertexImpl(const hkVector4q& direction, hkVector4q& supportingVertex) const
 {
     float maxDot = FUN_00de731c;
     int subShape = 0;

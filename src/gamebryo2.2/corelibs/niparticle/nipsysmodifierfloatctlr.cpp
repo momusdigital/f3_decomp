@@ -205,10 +205,10 @@ void Ctlr_c32ee0::UpdateController(float& fTime)
     }
 }
 
-void __cdecl FUN_00a57780();
+void __cdecl bhkWorld_QuitSystem();
 // @fnv 0x00a44cd0
 // pdb: KillHavokSystem | HavokStream.obj | fnv360_0822_retail, call_gap, low
 void __cdecl FUN_00a44cd0()
 {
-    FUN_00a57780();
+    bhkWorld_QuitSystem();
 }

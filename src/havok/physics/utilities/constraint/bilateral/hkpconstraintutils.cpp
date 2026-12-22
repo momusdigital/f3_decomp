@@ -211,7 +211,7 @@ struct Bool {
 
 struct FUN_009dc8c0 : Clone {
     FUN_009dc8c0() throw();
-    void FUN_009dc7f0(Bool flag);
+    void hkpRagdollLimitsData_setConeLimitStabilization(Bool flag);
     Block parametersA;
     Block flaggedParameters;
     Block parametersB;
@@ -259,7 +259,7 @@ Instance* __cdecl hkpConstraintUtils_convertToLimits(Instance* source)
         result->parametersB = large->parametersB;
         memcpy(&result->flaggedParameters, &large->flaggedParameters, sizeof(Block));
         Bool flag(large->flaggedParameters.flag != 0);
-        result->FUN_009dc7f0(flag);
+        result->hkpRagdollLimitsData_setConeLimitStabilization(flag);
         break;
     }
     case 2: {

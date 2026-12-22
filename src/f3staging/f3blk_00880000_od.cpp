@@ -713,7 +713,7 @@ int unk0BC;
 int unk0C0;
  float dimmer;NiPoint3 ambient;
 };
-struct LightObject { static Light* __cdecl FUN_00424d50(void* type,void* object); };
+struct LightObject { static Light* __cdecl BSFaceGenMorphData_DynamicCast(void* type,void* object); };
 struct ConstantMapView {
 int unk000;
 int unk004;
@@ -731,12 +731,12 @@ int unk030;
 int unk034;
 int unk038;
  Renderer* renderer;
- unsigned int FUN_00894b50(unsigned int,Mapping*,NiAVObjectCall*,void*,Properties*,Effects*,void*,unsigned int);
+ unsigned int NiD3DShaderConstantMap_SetupDefinedConstantValue(unsigned int,Mapping*,NiAVObjectCall*,void*,Properties*,Effects*,void*,unsigned int);
 };
 extern "C" void _ReadWriteBarrier();
 // pdb: NiD3DShaderConstantMap::SetupDefinedConstantValue | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: uiOperatorNum, pkEntry, pkGeometry, pkSkin, pkState, pkEffects, kWorld, kWorldBound
-unsigned int ConstantMapView::FUN_00894b50(unsigned int slot, Mapping* apMapping, NiAVObjectCall* geometry, void* skin,
+unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(unsigned int slot, Mapping* apMapping, NiAVObjectCall* geometry, void* skin,
                                            Properties* state, Effects* effects, void*, unsigned int)
 {
     MatrixWorkspace work;
@@ -1274,7 +1274,7 @@ unsigned int ConstantMapView::FUN_00894b50(unsigned int slot, Mapping* apMapping
             {
                 void* payload = iter->value;
                 EffectLink* next = iter->next;
-                Light* light = LightObject::FUN_00424d50(&DAT_01090974, payload);
+                Light* light = LightObject::BSFaceGenMorphData_DynamicCast(&DAT_01090974, payload);
                 if (light && light->enabled)
                 {
                     iter = next;

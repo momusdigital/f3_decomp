@@ -24,8 +24,8 @@ inline AudioMgr* audio()
     return (AudioMgr*)FUN_00c85750();
 }
 
-extern "C" void __cdecl FUN_00c908c0(hkMemoryAllocator* alloc, void* arr, int capacity, int elemSize);
-extern "C" void __cdecl FUN_00cb1260(void* dst, const void* src, int n);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator* alloc, void* arr, int capacity, int elemSize);
+extern "C" void __cdecl hkString_memCpy(void* dst, const void* src, int n);
 
 struct hkArrayChar
 {
@@ -43,7 +43,7 @@ struct hkArrayChar
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(&alloc, this, n < cap ? cap : n, 1);
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, n < cap ? cap : n, 1);
         }
         m_iElementCount = n;
     }
@@ -90,12 +90,12 @@ struct Obj
 
 // Copies n bytes from src into m14, then if swap is set byte-swaps the a and b fields of each record in the buffer.
 // @f3 0x00a64a20
-extern "C" void __cdecl FUN_00901e90(void*,int,int);
+extern "C" void __cdecl hkArrayUtil__reserve(void*,int,int);
 struct NativeArray1355 {
  char* m_data; int m_iElementCount; int m_iCapacityState;
  int getCapacity() const {return m_iCapacityState&0x3fffffff;}
  void setData(const void* src,int n) {
-  if(getCapacity()<n){int cap=2*getCapacity();FUN_00901e90(this,n<cap?cap:n,1);}
+  if(getCapacity()<n){int cap=2*getCapacity();hkArrayUtil__reserve(this,n<cap?cap:n,1);}
   m_iElementCount=n;
  }
 };
@@ -109,13 +109,13 @@ struct NativeObj1355
 
 };
 
-extern "C" void __cdecl FUN_00901e90(void* arr, int cap, int elem);
+extern "C" void __cdecl hkArrayUtil__reserve(void* arr, int cap, int elem);
 
 void Obj::SetData(const void* src, int n, hkBool swap)
 {
     NativeObj1355* self=(NativeObj1355*)this;
     self->m14.setData(src,n);
-    FUN_00cb1260(self->m14.m_data,src,n);
+    hkString_memCpy(self->m14.m_data,src,n);
     NativeArray1355* arr=&self->m14;
     if (swap)
     {
@@ -151,8 +151,8 @@ extern AllocatorHolder* __cdecl FUN_00c85750();
 void __cdecl ResizeAudioStream(void* heap, void* arr, int elemSize);
 
 // @f3 0x00a64bf0
-void __cdecl FUN_00901f10(hkArrayChar* a, int n);
-namespace S_00a64bf0_ns { void __cdecl FUN_00901e90(hkArrayChar* a, int capacity, int elementSize); }
+void __cdecl hkArrayUtil__reserveMore(hkArrayChar* a, int n);
+namespace S_00a64bf0_ns { void __cdecl hkArrayUtil__reserve(hkArrayChar* a, int capacity, int elementSize); }
 
 static inline void S_00a64bf0_SetSize(hkArrayChar* a, int n)
 {
@@ -160,7 +160,7 @@ static inline void S_00a64bf0_SetSize(hkArrayChar* a, int n)
     if (cap < n)
     {
         int grown = cap * 2;
-        S_00a64bf0_ns::FUN_00901e90(a, n < grown ? grown : n, 1);
+        S_00a64bf0_ns::hkArrayUtil__reserve(a, n < grown ? grown : n, 1);
     }
     a->m_iElementCount = n;
 }
@@ -177,7 +177,7 @@ static int* FUN_00ddf370(hkArrayChar* a, int n)
     else
     {
         if (a->m_iElementCount == a->getCapacity())
-            FUN_00901f10(a, 1);
+            hkArrayUtil__reserveMore(a, 1);
         slot = (int*)(a->m_data + a->m_iElementCount);
         a->m_iElementCount = a->m_iElementCount + 1;
         S_00a64bf0_SetSize(a, 0);
@@ -233,7 +233,7 @@ struct MonitorString
     unsigned int tagged;
     void FUN_00cb0b80(const char* s);
     void FUN_00cb0bd0(const MonitorString& s);
-    void FUN_00cb0c00();
+    void ShadowLightShader_RecreateRendererData();
 };
 struct MonitorStrings
 {
@@ -275,7 +275,7 @@ static MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, Moni
             if (&strings->data[strings->size])
                 strings->data[strings->size].FUN_00cb0bd0(text);
             ++strings->size;
-            text.FUN_00cb0c00();
+            text.ShadowLightShader_RecreateRendererData();
             name = (const char*)(strings->data[strings->size - 1].tagged & ~1u);
         }
         NodeAllocator* allocator = (NodeAllocator*)audio()->unk10;
@@ -318,18 +318,18 @@ struct Router {
     unsigned unk50, unk54, unk58, unk5c, unk60, unk64;
     void* nodeFree;
     unsigned nodeCount;
-    void* FUN_008f6800(int kind, int pool);
+    void* hkThreadMemory_onRowEmpty(int kind, int pool);
 };
 struct NodeSlot {
     MonitorNode* FUN_00a8d060(MonitorNode*, const char*, int);
 };
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
-unsigned __cdecl FUN_009233f0(const char*);
+unsigned __cdecl hkString_strLen_2(const char*);
 void* __cdecl FUN_009234e0(void*, const void*, unsigned);
 int __cdecl hkString_strCmp(const char*, const char*);
-void __cdecl FUN_00901e90(String*, int, int);
-void __cdecl FUN_00901f10(Strings*, int);
+void __cdecl hkArrayUtil__reserve(String*, int, int);
+void __cdecl hkArrayUtil__reserveMore(Strings*, int);
 }
 
 static __declspec(noinline) MonitorNode* FUN_00a64f60(
@@ -359,25 +359,25 @@ static __declspec(noinline) MonitorNode* FUN_00a64f60(
                 --router->stringCount;
                 router->stringFree = *reinterpret_cast<void**>(text);
             } else {
-                text = static_cast<String*>(router->FUN_008f6800(2, 0x16));
+                text = static_cast<String*>(router->hkThreadMemory_onRowEmpty(2, 0x16));
             }
             if (text) {
                 text->data = 0;
                 text->size = 0;
                 text->capacity = 0x80000000;
-                int length = FUN_009233f0(name) + 1;
+                int length = hkString_strLen_2(name) + 1;
                 int capacity = text->capacity & 0x3fffffff;
                 if (capacity < length) {
                     int grown = capacity * 2;
                     if (grown < length)
                         grown = length;
-                    FUN_00901e90(text, grown, 1);
+                    hkArrayUtil__reserve(text, grown, 1);
                 }
                 text->size = length;
                 FUN_009234e0(text->data, name, length);
             }
             if (strings->size == (strings->capacity & 0x3fffffff))
-                FUN_00901f10(strings, 4);
+                hkArrayUtil__reserveMore(strings, 4);
             strings->data[strings->size++] = text;
             name = strings->data[strings->size - 1]->data;
         }
@@ -387,7 +387,7 @@ static __declspec(noinline) MonitorNode* FUN_00a64f60(
             --router->nodeCount;
             router->nodeFree = *reinterpret_cast<void**>(storage);
         } else {
-            storage = static_cast<NodeSlot*>(router->FUN_008f6800(6, 0x1b));
+            storage = static_cast<NodeSlot*>(router->hkThreadMemory_onRowEmpty(6, 0x1b));
         }
         result = storage ? storage->FUN_00a8d060(parent, name, 1) : 0;
     }
@@ -524,7 +524,7 @@ struct SpawnedHandle
         if (getCap() < n)
         {
             int cap = 2 * getCap();
-            FUN_00c908c0((hkMemoryAllocator*)&alloc, this, n < cap ? cap : n, 1);
+            InitSetting_iMaxArrowsInQuiver((hkMemoryAllocator*)&alloc, this, n < cap ? cap : n, 1);
         }
         m_uiFilterValue = n;
     }
@@ -541,11 +541,11 @@ struct StrPacker
 
 // Packs a string into m14 with a 0x50 header, length, and padding when capacity allows.
 // @f3 0x00a64e80
-void __cdecl FUN_00901f10(hkArrayChar* a, int n);
+void __cdecl hkArrayUtil__reserveMore(hkArrayChar* a, int n);
 static __declspec(noinline) int* FUN_00a64bf0(hkArrayChar* a, int n)
 {
     if (a->m_iElementCount == a->getCapacity())
-        FUN_00901f10(a, 1);
+        hkArrayUtil__reserveMore(a, 1);
     char* p = a->m_data + a->m_iElementCount;
     a->m_iElementCount += n;
     return (int*)p;
@@ -570,7 +570,7 @@ void StrPacker::FUN_00ddf5a0(const char* str)
         *(unsigned short*)(out + 4) = 0;
         if (count > 0)
         {
-            FUN_00cb1260(out + 6, str, count);
+            hkString_memCpy(out + 6, str, count);
             if (pad != 0)
                 out[count + 6] = 0;
         }
@@ -633,22 +633,23 @@ struct FUN_00ddeff0
 
 struct FUN_00ddf640_Cls : Obj
 {
-    unsigned char* __thiscall FUN_00ddf640();
+    unsigned char* __thiscall hkStreamStatisticsCollector_popDir();
 };
 // @f3 0x00a64f20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Native1471 {
-void __cdecl FUN_00901f10(hkArrayChar*,int);
-void __cdecl FUN_00901e90(hkArrayChar*,int,int);
+void __cdecl hkArrayUtil__reserveMore(hkArrayChar*,int);
+void __cdecl hkArrayUtil__reserve(hkArrayChar*,int,int);
 inline void SetSize(hkArrayChar* a,int n){
  int cap=a->getCapacity();
- if(cap<n){int grown=cap*2;FUN_00901e90(a,n<grown?grown:n,1);}
+ if(cap<n){int grown=cap*2;hkArrayUtil__reserve(a,n<grown?grown:n,1);}
  a->m_iElementCount=n;
 }
 static int* FUN_00a64bf0(hkArrayChar*a,int n){
  int* slot;
  if(a->m_iElementCount>0)slot=(int*)(a->m_data+a->m_iElementCount);
  else {
- if(a->m_iElementCount==a->getCapacity())Native1471::FUN_00901f10(a,1);
+ if(a->m_iElementCount==a->getCapacity())Native1471::hkArrayUtil__reserveMore(a,1);
  slot=(int*)(a->m_data+a->m_iElementCount);
  a->m_iElementCount=a->m_iElementCount+1;
  SetSize(a,0);
@@ -659,7 +660,7 @@ static int* FUN_00a64bf0(hkArrayChar*a,int n){
 struct Owner{int unk00,unk04;hkArrayChar array;};
 }
 // pdb: hkStreamStatisticsCollector::popDir | hkStreamStatisticsCollector.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-unsigned char* FUN_00ddf640_Cls::FUN_00ddf640(){
+unsigned char* FUN_00ddf640_Cls::hkStreamStatisticsCollector_popDir(){
  Native1471::Owner* self=reinterpret_cast<Native1471::Owner*>(this);
  unsigned char*out=(unsigned char*)self->array.getCapacity();
  if((int)out>self->array.m_iElementCount+0x46){
@@ -775,7 +776,7 @@ void MonitorStream::FUN_00ddf4d0(int unused, const char* name, int size, int id,
     *(unsigned short*)(p + 4) = r;
     if (len > 0)
     {
-        FUN_00cb1260(p + 6, name, len);
+        hkString_memCpy(p + 6, name, len);
         if (odd)
             p[len + 6] = 0;
     }
@@ -809,7 +810,7 @@ void Pkt::FUN_00ddf420(const char* str, const void* a2, int a3)
     rec->b = (unsigned short)v;
     if (len > 0)
     {
-        FUN_00cb1260(out + 6, str, len);
+        hkString_memCpy(out + 6, str, len);
         if (pad != 0)
             out[len + 6] = 0;
     }

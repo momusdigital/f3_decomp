@@ -104,8 +104,8 @@ int unk54;
 int unk58;
 int unk5c;
 };
-extern "C" void __cdecl FUN_00a00ec0(Node*,NativeBuffer2876*,int,int*);
-extern "C" void __cdecl FUN_009fccc0(Node*,unsigned short,NativeBuffer2876*,int*);
+extern "C" void __cdecl hkSimpleContactConstraintDataBuildJacobian_2(Node*,NativeBuffer2876*,int,int*);
+extern "C" void __cdecl hkSolverBuildJacobianFromAtoms_2(Node*,unsigned short,NativeBuffer2876*,int*);
 static void __cdecl FUN_00d6c5a0(Node* self, int* counter, Buffer* source)
 {
     NativeBuffer2876 buffer;
@@ -129,11 +129,11 @@ static void __cdecl FUN_00d6c5a0(Node* self, int* counter, Buffer* source)
     if (node->unk00 == 0x16)
     {
         flag.byte = 1;
-        FUN_00a00ec0(node, &buffer, flag.value, counter);
+        hkSimpleContactConstraintDataBuildJacobian_2(node, &buffer, flag.value, counter);
     }
     else
     {
-        FUN_009fccc0(node, (unsigned short)value, &buffer, counter);
+        hkSolverBuildJacobianFromAtoms_2(node, (unsigned short)value, &buffer, counter);
     }
 }
 

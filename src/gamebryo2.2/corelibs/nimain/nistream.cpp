@@ -170,7 +170,7 @@ bool NiStream::Load(char* buffer, int size)
 bool NiStream::Save(char*& buffer, int& size)
 {
     NiStreamMemoryBuffer stream;
-    stream.FUN_00aa2ff0();
+    stream.NiMemStream_Constructor_2();
     typedef bool(__thiscall * SaveFunction)(NiStream*, NiBinaryStream*);
     bool result = ((SaveFunction*)m_ppVirtualMethodTable)[4](this, &stream);
     size = stream.m_uiLogicalSize;
@@ -199,7 +199,7 @@ void NiStream::ChangeObject(NiObject* object)
     if (object)
         object->IncRefCount();
     ((NiStreamTopObjects&)m_kObjects)
-        .FUN_00cc1a10(m_uiLoad, reinterpret_cast<const NiPointer<NiObject>&>(pointer));
+        .NiTLargeArray_SetAt_3(m_uiLoad, reinterpret_cast<const NiPointer<NiObject>&>(pointer));
     if (object)
         object->DecRefCount();
 }
@@ -228,8 +228,8 @@ void NiStream::InsertObject(NiObject* object)
     NiStreamTopObjects& objects = (NiStreamTopObjects&)m_kTopObjects;
     unsigned int index = objects.m_uiSize;
     if (index >= objects.m_uiMaxSize)
-        objects.FUN_00a64fe0(index + objects.m_uiGrowBy);
-    objects.FUN_00cc1a10(index, reinterpret_cast<const NiPointer<NiObject>&>(pointer));
+        objects.NiTLargeArray_SetSize_3(index + objects.m_uiGrowBy);
+    objects.NiTLargeArray_SetAt_3(index, reinterpret_cast<const NiPointer<NiObject>&>(pointer));
     if (object)
         object->DecRefCount();
 }
@@ -454,7 +454,7 @@ inline hkMemorySystemC68& GetMemorySystemC68()
 
 // Initializes the Havok physics system, sets up memory router and stack, registers Havok object loaders, and creates the world listener and singleton.
 // @f3 0x008d5000
-int __cdecl FUN_0082b9e0(const char*,NiObject* (__cdecl*)());
+int __cdecl NiStream_RegisterLoader(const char*,NiObject* (__cdecl*)());
 typedef void* (__cdecl *AlignedAllocFn)(unsigned int, int);
 typedef void (__cdecl *AlignedFreeFn)(void*);
 extern AlignedAllocFn DAT_00f7b4cc;
@@ -592,7 +592,7 @@ struct FUN_008f6a50 {
     static void operator delete(void* p) { DAT_00f7b4d0(p); }
 };
 extern "C" void __cdecl FUN_006d4010(const char*,void*);
-extern "C" void __cdecl FUN_0092eaa0(FUN_008d3500*,FUN_008f6a50*,void (__cdecl*)(const char*,void*),void*);
+extern "C" void __cdecl hkBaseSystem_init(FUN_008d3500*,FUN_008f6a50*,void (__cdecl*)(const char*,void*),void*);
 struct ThreadMemoryOld {
     virtual void Slot0();
     virtual void Slot4();
@@ -600,7 +600,7 @@ struct ThreadMemoryOld {
     void* FUN_008f6d30(unsigned int,int);
     void FUN_008f6de0(void*);
 };
-extern "C" void __cdecl FUN_008f4500();
+extern "C" void __cdecl bhkCollisionFilter_InitFlags();
 extern unsigned int DAT_00e321cc, DAT_00e321c0, DAT_00e321ac, DAT_00e321a0, DAT_00e32194;
 struct FUN_00943410 {
     unsigned int* vtable;
@@ -636,9 +636,9 @@ extern "C" NiObject* __cdecl FUN_00914160();
 extern const char DAT_00e32644[];
 extern "C" NiObject* __cdecl FUN_009523a0();
 extern const char DAT_00e32630[];
-extern "C" NiObject* __cdecl FUN_009520e0();
+extern "C" NiObject* __cdecl bhkConvexSweepShape_CreateObject();
 extern const char DAT_00e3261c[];
-extern "C" NiObject* __cdecl FUN_00951750();
+extern "C" NiObject* __cdecl bhkConvexTransformShape_CreateObject();
 extern const char DAT_00e32604[];
 extern "C" NiObject* __cdecl FUN_009509f0();
 extern const char DAT_00e325ec[];
@@ -648,7 +648,7 @@ extern "C" NiObject* __cdecl FUN_0094ee20();
 extern const char DAT_00e325bc[];
 extern "C" NiObject* __cdecl FUN_0094f1b0();
 extern const char DAT_00e325a4[];
-extern "C" NiObject* __cdecl FUN_00929f30();
+extern "C" NiObject* __cdecl bhkMultiSphereShape_CreateObject();
 extern const char DAT_00e32590[];
 extern "C" NiObject* __cdecl FUN_00912430();
 extern const char DAT_00e32580[];
@@ -658,13 +658,13 @@ extern "C" NiObject* __cdecl FUN_00911230();
 extern const char DAT_00e32550[];
 extern "C" NiObject* __cdecl FUN_0090f0a0();
 extern const char DAT_00e32538[];
-extern "C" NiObject* __cdecl FUN_0094e680();
+extern "C" NiObject* __cdecl bhkPlaneShape_CopyCinfo();
 extern const char DAT_00e32528[];
 extern "C" NiObject* __cdecl FUN_0090ea60();
 extern const char DAT_00e32518[];
 extern "C" NiObject* __cdecl FUN_0094dfa0();
 extern const char DAT_00e32504[];
-extern "C" NiObject* __cdecl FUN_0094d550();
+extern "C" NiObject* __cdecl bhkMoppBvTreeShape_CreateObject();
 extern const char DAT_00e324f0[];
 extern "C" NiObject* __cdecl FUN_008fdb40();
 extern const char DAT_00e324dc[];
@@ -674,13 +674,13 @@ extern "C" NiObject* __cdecl FUN_008fcaf0();
 extern const char DAT_00e324bc[];
 extern "C" NiObject* __cdecl FUN_0094cea0();
 extern const char DAT_00e324a0[];
-extern "C" NiObject* __cdecl FUN_0094c670();
+extern "C" NiObject* __cdecl bhkBallSocketConstraintChain_CreateObject();
 extern const char DAT_00e32480[];
-extern "C" NiObject* __cdecl FUN_00930eb0();
+extern "C" NiObject* __cdecl bhkHingeConstraint_CreateObject();
 extern const char DAT_00e3246c[];
 extern "C" NiObject* __cdecl FUN_0094be90();
 extern const char DAT_00e32450[];
-extern "C" NiObject* __cdecl FUN_0094b8c0();
+extern "C" NiObject* __cdecl bhkFixedConstraint_CreateObject();
 extern const char DAT_00e3243c[];
 extern "C" NiObject* __cdecl FUN_0091c190();
 extern const char DAT_00e32420[];
@@ -688,7 +688,7 @@ extern "C" NiObject* __cdecl FUN_0094b000();
 extern const char DAT_00e32408[];
 extern "C" NiObject* __cdecl FUN_00949aa0();
 extern const char DAT_00e323f0[];
-extern "C" NiObject* __cdecl FUN_00949280();
+extern "C" NiObject* __cdecl bhkRagdollLimitsConstraint_CreateObject();
 extern const char DAT_00e323d4[];
 extern "C" NiObject* __cdecl FUN_00948c60();
 extern const char DAT_00e323b8[];
@@ -702,35 +702,35 @@ extern "C" NiObject* __cdecl FUN_00947410();
 extern const char DAT_00e3235c[];
 extern "C" NiObject* __cdecl FUN_00946d30();
 extern const char DAT_00e32348[];
-extern "C" NiObject* __cdecl FUN_0092f610();
+extern "C" NiObject* __cdecl bhkLiquidAction_CreateObject();
 extern const char DAT_00e32338[];
-extern "C" NiObject* __cdecl FUN_008f8dd0();
+extern "C" NiObject* __cdecl bhkMouseSpringAction_CreateObject();
 extern const char DAT_00e32320[];
-extern "C" NiObject* __cdecl FUN_00946650();
+extern "C" NiObject* __cdecl bhkMotorAction_CopyCinfo();
 extern const char DAT_00e32310[];
 extern "C" NiObject* __cdecl FUN_0092c0c0();
 extern const char DAT_00e322f4[];
 extern "C" NiObject* __cdecl FUN_00945f10();
 extern const char DAT_00e322e4[];
-extern "C" NiObject* __cdecl FUN_0090dfd0();
+extern "C" NiObject* __cdecl bhkAabbPhantom_CreateObject();
 extern const char DAT_00e322d4[];
-extern "C" NiObject* __cdecl FUN_008d1f60();
+extern "C" NiObject* __cdecl bhkCollisionObject_CreateObject();
 extern const char DAT_00e31988[];
-extern "C" NiObject* __cdecl FUN_008f9520();
+extern "C" NiObject* __cdecl bhkPCollisionObject_CreateObject();
 extern const char DAT_00e322c0[];
 extern "C" NiObject* __cdecl FUN_00929d60();
 extern const char DAT_00e322a8[];
-extern "C" NiObject* __cdecl FUN_008f33c0();
+extern "C" NiObject* __cdecl bhkBlendCollisionObject_CreateObject();
 extern const char DAT_00e32290[];
 extern "C" NiObject* __cdecl FUN_00914d40();
 extern const char DAT_00e3227c[];
-extern "C" NiObject* __cdecl FUN_00900790();
+extern "C" NiObject* __cdecl bhkRigidBody_CreateObject();
 extern const char DAT_00e3226c[];
-extern "C" NiObject* __cdecl FUN_009261e0();
+extern "C" NiObject* __cdecl bhkRigidBodyT_CreateObject();
 extern const char DAT_00e3225c[];
 extern "C" NiObject* __cdecl FUN_0090e500();
 extern const char DAT_00e32244[];
-extern "C" NiObject* __cdecl FUN_009458c0();
+extern "C" NiObject* __cdecl bhkCachingShapePhantom_CreateObject();
 extern const char DAT_00e3222c[];
 extern "C" NiObject* __cdecl FUN_00945530();
 extern const char DAT_00e3221c[];
@@ -756,7 +756,7 @@ void bhkWorld_InitSystem() {
         DAT_00f7b4d0=FUN_008d36a0;
         FUN_008d3500* allocator=new FUN_008d3500;
         FUN_008f6a50* secondary=new FUN_008f6a50(allocator,16);
-        FUN_0092eaa0(allocator,secondary,FUN_006d4010,0);
+        hkBaseSystem_init(allocator,secondary,FUN_006d4010,0);
         if (--allocator->references==0) allocator->Destroy(1);
         secondary->FUN_008f67e0();
         char* stack=DAT_01092a60;
@@ -768,62 +768,62 @@ void bhkWorld_InitSystem() {
             size-=adjustment;
         }
         static_cast<ThreadMemoryOld*>(DAT_00d9b080(DAT_010f3170))->SetStack(stack,size);
-        FUN_008f4500();
+        bhkCollisionFilter_InitFlags();
         DAT_010f2a68=new PhysicsListenerOld;
-        FUN_0082b9e0(DAT_00e32644,FUN_00914160);
-        FUN_0082b9e0(DAT_00e32630,FUN_009523a0);
-        FUN_0082b9e0(DAT_00e3261c,FUN_009520e0);
-        FUN_0082b9e0(DAT_00e32604,FUN_00951750);
-        FUN_0082b9e0(DAT_00e325ec,FUN_009509f0);
-        FUN_0082b9e0(DAT_00e325d8,FUN_00950290);
-        FUN_0082b9e0(DAT_00e325bc,FUN_0094ee20);
-        FUN_0082b9e0(DAT_00e325a4,FUN_0094f1b0);
-        FUN_0082b9e0(DAT_00e32590,FUN_00929f30);
-        FUN_0082b9e0(DAT_00e32580,FUN_00912430);
-        FUN_0082b9e0(DAT_00e3256c,FUN_00912430);
-        FUN_0082b9e0(DAT_00e32550,FUN_00911230);
-        FUN_0082b9e0(DAT_00e32538,FUN_0090f0a0);
-        FUN_0082b9e0(DAT_00e32528,FUN_0094e680);
-        FUN_0082b9e0(DAT_00e32518,FUN_0090ea60);
-        FUN_0082b9e0(DAT_00e32504,FUN_0094dfa0);
-        FUN_0082b9e0(DAT_00e324f0,FUN_0094d550);
-        FUN_0082b9e0(DAT_00e324dc,FUN_008fdb40);
-        FUN_0082b9e0(DAT_00e324cc,FUN_0091d0c0);
-        FUN_0082b9e0(DAT_00e324bc,FUN_008fcaf0);
-        FUN_0082b9e0(DAT_00e324a0,FUN_0094cea0);
-        FUN_0082b9e0(DAT_00e32480,FUN_0094c670);
-        FUN_0082b9e0(DAT_00e3246c,FUN_00930eb0);
-        FUN_0082b9e0(DAT_00e32450,FUN_0094be90);
-        FUN_0082b9e0(DAT_00e3243c,FUN_0094b8c0);
-        FUN_0082b9e0(DAT_00e32420,FUN_0091c190);
-        FUN_0082b9e0(DAT_00e32408,FUN_0094b000);
-        FUN_0082b9e0(DAT_00e323f0,FUN_00949aa0);
-        FUN_0082b9e0(DAT_00e323d4,FUN_00949280);
-        FUN_0082b9e0(DAT_00e323b8,FUN_00948c60);
-        FUN_0082b9e0(DAT_00e323a4,FUN_00948240);
-        FUN_0082b9e0(DAT_00e3238c,FUN_00947a60);
-        FUN_0082b9e0(DAT_00e32374,FUN_0091b910);
-        FUN_0082b9e0(DAT_00e3235c,FUN_00947410);
-        FUN_0082b9e0(DAT_00e32348,FUN_00946d30);
-        FUN_0082b9e0(DAT_00e32338,FUN_0092f610);
-        FUN_0082b9e0(DAT_00e32320,FUN_008f8dd0);
-        FUN_0082b9e0(DAT_00e32310,FUN_00946650);
-        FUN_0082b9e0(DAT_00e322f4,FUN_0092c0c0);
-        FUN_0082b9e0(DAT_00e322e4,FUN_00945f10);
-        FUN_0082b9e0(DAT_00e322d4,FUN_0090dfd0);
-        FUN_0082b9e0(DAT_00e31988,FUN_008d1f60);
-        FUN_0082b9e0(DAT_00e322c0,FUN_008f9520);
-        FUN_0082b9e0(DAT_00e322a8,FUN_00929d60);
-        FUN_0082b9e0(DAT_00e32290,FUN_008f33c0);
-        FUN_0082b9e0(DAT_00e3227c,FUN_00914d40);
-        FUN_0082b9e0(DAT_00e3226c,FUN_00900790);
-        FUN_0082b9e0(DAT_00e3225c,FUN_009261e0);
-        FUN_0082b9e0(DAT_00e32244,FUN_0090e500);
-        FUN_0082b9e0(DAT_00e3222c,FUN_009458c0);
-        FUN_0082b9e0(DAT_00e3221c,FUN_00945530);
-        FUN_0082b9e0(DAT_00e32208,FUN_0092db30);
-        FUN_0082b9e0(DAT_00e321f0,FUN_0092d520);
-        FUN_0082b9e0(DAT_00e321e0,FUN_00944990);
+        NiStream_RegisterLoader(DAT_00e32644,FUN_00914160);
+        NiStream_RegisterLoader(DAT_00e32630,FUN_009523a0);
+        NiStream_RegisterLoader(DAT_00e3261c,bhkConvexSweepShape_CreateObject);
+        NiStream_RegisterLoader(DAT_00e32604,bhkConvexTransformShape_CreateObject);
+        NiStream_RegisterLoader(DAT_00e325ec,FUN_009509f0);
+        NiStream_RegisterLoader(DAT_00e325d8,FUN_00950290);
+        NiStream_RegisterLoader(DAT_00e325bc,FUN_0094ee20);
+        NiStream_RegisterLoader(DAT_00e325a4,FUN_0094f1b0);
+        NiStream_RegisterLoader(DAT_00e32590,bhkMultiSphereShape_CreateObject);
+        NiStream_RegisterLoader(DAT_00e32580,FUN_00912430);
+        NiStream_RegisterLoader(DAT_00e3256c,FUN_00912430);
+        NiStream_RegisterLoader(DAT_00e32550,FUN_00911230);
+        NiStream_RegisterLoader(DAT_00e32538,FUN_0090f0a0);
+        NiStream_RegisterLoader(DAT_00e32528,bhkPlaneShape_CopyCinfo);
+        NiStream_RegisterLoader(DAT_00e32518,FUN_0090ea60);
+        NiStream_RegisterLoader(DAT_00e32504,FUN_0094dfa0);
+        NiStream_RegisterLoader(DAT_00e324f0,bhkMoppBvTreeShape_CreateObject);
+        NiStream_RegisterLoader(DAT_00e324dc,FUN_008fdb40);
+        NiStream_RegisterLoader(DAT_00e324cc,FUN_0091d0c0);
+        NiStream_RegisterLoader(DAT_00e324bc,FUN_008fcaf0);
+        NiStream_RegisterLoader(DAT_00e324a0,FUN_0094cea0);
+        NiStream_RegisterLoader(DAT_00e32480,bhkBallSocketConstraintChain_CreateObject);
+        NiStream_RegisterLoader(DAT_00e3246c,bhkHingeConstraint_CreateObject);
+        NiStream_RegisterLoader(DAT_00e32450,FUN_0094be90);
+        NiStream_RegisterLoader(DAT_00e3243c,bhkFixedConstraint_CreateObject);
+        NiStream_RegisterLoader(DAT_00e32420,FUN_0091c190);
+        NiStream_RegisterLoader(DAT_00e32408,FUN_0094b000);
+        NiStream_RegisterLoader(DAT_00e323f0,FUN_00949aa0);
+        NiStream_RegisterLoader(DAT_00e323d4,bhkRagdollLimitsConstraint_CreateObject);
+        NiStream_RegisterLoader(DAT_00e323b8,FUN_00948c60);
+        NiStream_RegisterLoader(DAT_00e323a4,FUN_00948240);
+        NiStream_RegisterLoader(DAT_00e3238c,FUN_00947a60);
+        NiStream_RegisterLoader(DAT_00e32374,FUN_0091b910);
+        NiStream_RegisterLoader(DAT_00e3235c,FUN_00947410);
+        NiStream_RegisterLoader(DAT_00e32348,FUN_00946d30);
+        NiStream_RegisterLoader(DAT_00e32338,bhkLiquidAction_CreateObject);
+        NiStream_RegisterLoader(DAT_00e32320,bhkMouseSpringAction_CreateObject);
+        NiStream_RegisterLoader(DAT_00e32310,bhkMotorAction_CopyCinfo);
+        NiStream_RegisterLoader(DAT_00e322f4,FUN_0092c0c0);
+        NiStream_RegisterLoader(DAT_00e322e4,FUN_00945f10);
+        NiStream_RegisterLoader(DAT_00e322d4,bhkAabbPhantom_CreateObject);
+        NiStream_RegisterLoader(DAT_00e31988,bhkCollisionObject_CreateObject);
+        NiStream_RegisterLoader(DAT_00e322c0,bhkPCollisionObject_CreateObject);
+        NiStream_RegisterLoader(DAT_00e322a8,FUN_00929d60);
+        NiStream_RegisterLoader(DAT_00e32290,bhkBlendCollisionObject_CreateObject);
+        NiStream_RegisterLoader(DAT_00e3227c,FUN_00914d40);
+        NiStream_RegisterLoader(DAT_00e3226c,bhkRigidBody_CreateObject);
+        NiStream_RegisterLoader(DAT_00e3225c,bhkRigidBodyT_CreateObject);
+        NiStream_RegisterLoader(DAT_00e32244,FUN_0090e500);
+        NiStream_RegisterLoader(DAT_00e3222c,bhkCachingShapePhantom_CreateObject);
+        NiStream_RegisterLoader(DAT_00e3221c,FUN_00945530);
+        NiStream_RegisterLoader(DAT_00e32208,FUN_0092db30);
+        NiStream_RegisterLoader(DAT_00e321f0,FUN_0092d520);
+        NiStream_RegisterLoader(DAT_00e321e0,FUN_00944990);
     }
 }
 
@@ -1034,7 +1034,7 @@ struct S_00a48070_Obj
     char m_acLastErrorMessage[0x104];  // src: FNV360_PDB +0x3BC (old: m_acSecondPathBuffer)
     char m_acLastPath[0x104];
     void FUN_00a66150();
-    void FUN_00a65300();
+    void NiStream_Destructor();
     bool OpenFile(const char* p);
 };
 
@@ -1067,7 +1067,7 @@ void CreateOrReleaseRef(const char* apPath, int p2, S_00a48070_Ref** ppRef, void
     {
         GetGPUProgram(&obj, p2, ppRef, p4);
     }
-    obj.FUN_00a65300();
+    obj.NiStream_Destructor();
 }
 
 struct BSFadeNode
@@ -1103,14 +1103,14 @@ void* FUN_00a48110()
     return 0;
 }
 
-void __cdecl FUN_00a61c50(NiObject* pkObject, void* pvArg);
+void __cdecl BSTexturePalette_SetTexture(NiObject* pkObject, void* pvArg);
 
 // @fnv 0x00a633b0
 // pdb: NiStream::SetTexture | NiStream.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkTexture
-void __stdcall FUN_00a633b0(const NiObject* pkObject)
+void __stdcall NiStream_SetTexture(const NiObject* pkObject)
 {
-    FUN_00a61c50((NiObject*)pkObject, 0);
+    BSTexturePalette_SetTexture((NiObject*)pkObject, 0);
 }
 
 namespace fnv_00a633f0 {
@@ -1233,7 +1233,7 @@ extern void* DAT_011f4784;
 // @fnv 0x00a63520
 // pdb: Interface::AddToEnterStack | Interface.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiID, abForceRemoval
-void __cdecl FUN_00a63520(const char* apKey)
+void __cdecl Interface_AddToEnterStack(const char* apKey)
 {
     NiTMapBase* map = reinterpret_cast<NiTMapBase*>(DAT_011f4784);
     map->RemoveAt(apKey);
@@ -1298,7 +1298,7 @@ extern long __cdecl FUN_00eca6d3(const char* text);
 // @fnv 0x00a63630
 // pdb: NiStream::GetVersionFromString | NiStream.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pcVersionString
-unsigned int __cdecl FUN_00a63630(const char* text)
+unsigned int __cdecl NiStream_GetVersionFromString(const char* text)
 {
     char buffer[16];
     char* context;
@@ -1361,7 +1361,7 @@ template <class T> class NiTLargeArrayA637
 {
   public:
     virtual ~NiTLargeArrayA637();
-    void FUN_00a63730(unsigned int uiIndex, const T& element) throw();
+    void NiTLargeArray_SetAt_2(unsigned int uiIndex, const T& element) throw();
 
     T* m_pBase;
     unsigned int m_uiMaxSize;
@@ -1374,7 +1374,7 @@ template <class T> class NiTLargeArrayA637
 // @fnv 0x00a63730
 // pdb: NiTLargeArray<NiFixedString,NiTNewInterface<NiFixedString> >::SetAt | NiStream.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiIndex, element
-template <class T> void NiTLargeArrayA637<T>::FUN_00a63730(unsigned int uiIndex, const T& element) throw()
+template <class T> void NiTLargeArrayA637<T>::NiTLargeArray_SetAt_2(unsigned int uiIndex, const T& element) throw()
 {
     if (uiIndex >= m_uiSize)
     {
@@ -1440,6 +1440,7 @@ struct FUN_00a63910 : S_00a63910_Map
 
 // Frees the m_key strings of all hash table items when m_bCopy is set, then defers to the base class destructor.
 // @fnv 0x00a63910
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,NiD3DPixelShader *>,NiD3DPixelShader *>::~NiTStringTemplateMap<NiTPointerMap<char const *,NiD3DPixelShader *>,NiD3DPixelShader *> | NiD3DShaderProgramFactory.obj | fnv360_0721_beta, objrun_open, low
 FUN_00a63910::~FUN_00a63910() throw()
 {
@@ -3169,7 +3170,7 @@ struct LinkArray
     unsigned int capacity;
     unsigned int size;
     unsigned int count;
-    void FUN_00864280(unsigned int);
+    void NiTLargeArray_SetSize(unsigned int);
     void SetAt(unsigned int index, const unsigned int& value)
     {
         if (index >= size)
@@ -3342,7 +3343,7 @@ struct LinkLoader
 // pdb: NiStream::LoadObjectSizeTable | NiStream.obj | fnv360_0822_retail, vtable, high (was: ReadLinks)
 bool LinkLoader::NiStream_LoadObjectSizeTable()
 {
-    links.FUN_00864280(linkCount);
+    links.NiTLargeArray_SetSize(linkCount);
     for (unsigned int index = 0; index < linkCount; ++index)
     {
         unsigned int value = 0;
@@ -4300,14 +4301,14 @@ struct S_00a64fe0_LargeArray
     unsigned int m_uiSize;
     unsigned int m_uiGrowBy;
 
-    void FUN_00a64fe0(unsigned int uiMaxSize);
+    void NiTLargeArray_SetSize_3(unsigned int uiMaxSize);
 };
 
 // Resizes the large array to uiMaxSize, copying existing elements, zeroing new slots, and freeing the old buffer.
 // @fnv 0x00a64fe0
 // pdb: NiTLargeArray<NiPointer<NiObject>,NiTNewInterface<NiPointer<NiObject> > >::SetSize | BSStream.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiMaxSize
-void S_00a64fe0_LargeArray::FUN_00a64fe0(unsigned int uiMaxSize)
+void S_00a64fe0_LargeArray::NiTLargeArray_SetSize_3(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_uiMaxSize)
     {
@@ -4397,7 +4398,7 @@ struct FUN_00a65300_holder
 // Calls Del(1) on three members, clears top-level objects and the map, and passes stored pointers to cleanup routines.
 // @fnv 0x00a65300
 // pdb: NiStream::~NiStream | NiStream.obj | fnv360_0822_retail, caller, high
-void __fastcall FUN_00a65300(FUN_00a65300_holder* s)
+void __fastcall NiStream_Destructor(FUN_00a65300_holder* s)
 {
     s->vt = &DAT_0109bdcc;
     if (s->istr)
@@ -4459,7 +4460,7 @@ struct NiBinaryStreamStandIn
     unsigned int ReadLine(char* pcBuffer, unsigned int uiMaxBytes);
 };
 
-bool __cdecl FUN_00aa1d40();
+bool __cdecl NiBinaryStream_GetEndianMatchHint();
 extern unsigned int g_uiNifMinVersion_011a9b08;
 extern unsigned int g_uiNifMaxVersion_011a9b0c;
 extern unsigned int g_uiNifMinUserVersion_011f478c;
@@ -4467,13 +4468,13 @@ extern unsigned int g_uiNifMaxUserVersion_011a9b10;
 
 struct NiTopObjects
 {
-    void FUN_00a64fe0(unsigned int uiSize);
+    void NiTLargeArray_SetSize_3(unsigned int uiSize);
 };
 
 struct NiStreamImpl;
-void __cdecl FUN_00a643b0(NiStreamImpl& kStream, unsigned char& ucValue);
-void __cdecl FUN_00a26df0(NiStreamImpl& kStream, unsigned int& uiValue);
-void __cdecl FUN_00a471d0(NiStreamImpl& kStream, char* pcString, unsigned int uiLength);
+void __cdecl NiStreamLoadBinary_3(NiStreamImpl& kStream, unsigned char& ucValue);
+void __cdecl NiStreamLoadBinary_2(NiStreamImpl& kStream, unsigned int& uiValue);
+void __cdecl NiStreamLoadBinary_4(NiStreamImpl& kStream, char* pcString, unsigned int uiLength);
 
 struct NiStreamImpl
 {
@@ -4528,8 +4529,8 @@ bool NiStreamImpl::NiStream_LoadHeader()
     }
     m_ucEndian = 1;
     if (m_uiNifFileVersion >= 0x14000003)
-        FUN_00a643b0(*this, m_ucEndian);
-    if (m_ucEndian != 1 && FUN_00aa1d40())
+        NiStreamLoadBinary_3(*this, m_ucEndian);
+    if (m_ucEndian != 1 && NiBinaryStream_GetEndianMatchHint())
     {
         m_uiLastError = 6;
         FUN_00404d80(m_acLastErrorMessage, 0x104, "Endian mismatch.");
@@ -4537,7 +4538,7 @@ bool NiStreamImpl::NiStream_LoadHeader()
     }
     if (m_uiNifFileVersion >= 0xa000108)
     {
-        FUN_00a26df0(*this, m_uiNifFileUserDefinedVersion);
+        NiStreamLoadBinary_2(*this, m_uiNifFileUserDefinedVersion);
         if (m_uiNifFileVersion == 0xa000165)
             m_uiNifFileUserDefinedVersion = 1;
     }
@@ -4554,24 +4555,24 @@ bool NiStreamImpl::NiStream_LoadHeader()
         return false;
     }
     unsigned int uiObjects;
-    FUN_00a26df0(*this, uiObjects);
-    m_kTopObjects.FUN_00a64fe0(uiObjects);
+    NiStreamLoadBinary_2(*this, uiObjects);
+    m_kTopObjects.NiTLargeArray_SetSize_3(uiObjects);
     m_uiBSVersion = 0;
     if (m_uiNifFileVersion > 0xa000100 && (m_uiNifFileVersion <= 0xa000108 || m_uiNifFileUserDefinedVersion))
     {
         if (m_uiNifFileVersion > 0xa000101)
         {
-            FUN_00a26df0(*this, m_uiBSVersion);
+            NiStreamLoadBinary_2(*this, m_uiBSVersion);
             if (m_uiNifFileVersion == 0xa000102)
                 m_uiNifFileVersion = 0xa000101;
         }
         unsigned char ucLength;
-        FUN_00a643b0(*this, ucLength);
-        FUN_00a471d0(*this, m_acCreator, ucLength);
-        FUN_00a643b0(*this, ucLength);
-        FUN_00a471d0(*this, m_acExportInfo1, ucLength);
-        FUN_00a643b0(*this, ucLength);
-        FUN_00a471d0(*this, m_acExportInfo2, ucLength);
+        NiStreamLoadBinary_3(*this, ucLength);
+        NiStreamLoadBinary_4(*this, m_acCreator, ucLength);
+        NiStreamLoadBinary_3(*this, ucLength);
+        NiStreamLoadBinary_4(*this, m_acExportInfo1, ucLength);
+        NiStreamLoadBinary_3(*this, ucLength);
+        NiStreamLoadBinary_4(*this, m_acExportInfo2, ucLength);
         if (m_uiBSVersion < 0x15)
         {
             m_uiLastError = 3;
@@ -4631,8 +4632,8 @@ struct ObjectReferenceArray
     void* vtable;
     ObjectReference* data;
     unsigned int maximum, size, effective, growBy;
-    void FUN_00a64fe0(unsigned int);
-    void FUN_00cc1a10(unsigned int, const ObjectReference&);
+    void NiTLargeArray_SetSize_3(unsigned int);
+    void NiTLargeArray_SetAt_3(unsigned int, const ObjectReference&);
 };
 class ObjectLoadStream
 {
@@ -4780,13 +4781,13 @@ void ObjectLoadStream::NiStream_LoadTopLevelObjects()
 {
     unsigned int count;
     LoadValue(input, count);
-    topObjects.FUN_00a64fe0(count);
+    topObjects.NiTLargeArray_SetSize_3(count);
     for (unsigned int i = 0; i < count; ++i)
     {
         unsigned int id;
         LoadValue(input, id);
         ReadObject* object = GetLoadedObject(id);
-        topObjects.FUN_00cc1a10(i, ObjectReference(object));
+        topObjects.NiTLargeArray_SetAt_3(i, ObjectReference(object));
         if (object)
             object->RemoveReference();
     }
@@ -4868,8 +4869,8 @@ struct NiObjectArrayRt
     {
         return m_uiSize;
     }
-    // Proposed name (inferred, medium confidence): NiTLargeArray<NiPointer<NiObject>>::SetAt
-    __declspec(nothrow) void FUN_00cc1a10(unsigned int uiIndex,
+    // name: inferred, medium confidence: NiTLargeArray<NiPointer<NiObject>>::SetAt
+    __declspec(nothrow) void NiTLargeArray_SetAt_3(unsigned int uiIndex,
                                                                const NiPointerRt<NiObjectRt>& spRetainedObject)
     {
         m_pBase[uiIndex] = spRetainedObject;
@@ -4975,12 +4976,12 @@ bool NiStreamRt::LoadRTTIAndObjects()
                 FUN_00aa10f0(ppkCreate);
                 return false;
             }
-            m_kObjects.FUN_00cc1a10(j, 0);
+            m_kObjects.NiTLargeArray_SetAt_3(j, 0);
         }
         else
         {
             NiPointerRt<NiObjectRt> spRetainedObject = ppkCreate[usIndex]();
-            m_kObjects.FUN_00cc1a10(j, spRetainedObject);
+            m_kObjects.NiTLargeArray_SetAt_3(j, spRetainedObject);
         }
     }
     FUN_00aa10f0(ppkCreate);
@@ -5059,8 +5060,8 @@ class NiFixedString
 class FixedStringTable
 {
   public:
-    void FUN_00a65140(unsigned int uiSize) throw();
-    __declspec(noinline) void FUN_00a63730(unsigned int uiIndex, const NiFixedString& kString) throw()
+    void NiTLargeArray_SetSize_2(unsigned int uiSize) throw();
+    __declspec(noinline) void NiTLargeArray_SetAt_2(unsigned int uiIndex, const NiFixedString& kString) throw()
     {
         const char* h = kString.m_kHandle;
         if (h != DAT_0109b220)
@@ -5224,14 +5225,14 @@ class StreamEx
     NiBinaryStream* m_spIStream;
 };
 
-// Reads a count and string lengths from m_spIStream, allocates a buffer, loads each string into m_kFixedStringTable via FUN_00a63730, and frees the buffer.
+// Reads a count and string lengths from m_spIStream, allocates a buffer, loads each string into m_kFixedStringTable via NiTLargeArray_SetAt_2, and frees the buffer.
 // @fnv 0x00a65b00
 // pdb: NiStream::LoadFixedStringTable | NiStream.obj | fnv360_0822_retail, call_gap, medium
 bool StreamEx::LoadFixedStrings()
 {
     unsigned int ItemUpdateArray;
     NiStreamLoad(*m_spIStream, ItemUpdateArray);
-    m_kFixedStringTable.FUN_00a65140(ItemUpdateArray);
+    m_kFixedStringTable.NiTLargeArray_SetSize_2(ItemUpdateArray);
 
     unsigned int uiMaxLen;
     NiStreamLoad(*m_spIStream, uiMaxLen);
@@ -5248,7 +5249,7 @@ bool StreamEx::LoadFixedStrings()
             kString.m_kHandle = DAT_0109b220;
         else
             kString.m_kHandle = FUN_00a5b690(pcBuffer);
-        m_kFixedStringTable.FUN_00a63730(ui, kString);
+        m_kFixedStringTable.NiTLargeArray_SetAt_2(ui, kString);
     }
 
     FUN_00aa10f0(pcBuffer);
@@ -5380,7 +5381,7 @@ struct NiStreamLs
     unsigned int m_uiPostLink;  // src: FNV360_PDB +0x29C (old: BackgroundLoadThreadInfo)
     NiSemaphoreLs* m_pkSemaphore;
 
-    void FUN_00a644f0();
+    void NiStream_RemoveAllObjects();
     bool LoadRTTIAndObjects();
     bool LoadFixedStrings();
     void LoadGroups();
@@ -5399,7 +5400,7 @@ bool NiStreamLs::NiStream_LoadStream()
     m_uiPostLink = 0;
     m_uiLink = 0;
     m_uiLoad = 0;
-    FUN_00a644f0();
+    NiStream_RemoveAllObjects();
     bool bRTTI = m_uiNifFileVersion >= 0x05000001;
     if (bRTTI && !LoadRTTIAndObjects())
         return false;
@@ -5557,15 +5558,15 @@ struct S_00a65f80_Array
     unsigned int m_uiSize;
     unsigned int m_uiESize;
     unsigned int m_uiGrowBy;
-    void FUN_00a65140(unsigned int uiMaxSize);
-    void FUN_00a63730(unsigned int uiIndex, const S_00a65f80_FixedString& element);
-    unsigned int FUN_00a65f80(const S_00a65f80_FixedString& element);
+    void NiTLargeArray_SetSize_2(unsigned int uiMaxSize);
+    void NiTLargeArray_SetAt_2(unsigned int uiIndex, const S_00a65f80_FixedString& element);
+    unsigned int NiTLargeArray_AddFirstEmpty_2(const S_00a65f80_FixedString& element);
 };
 
 // @fnv 0x00a65f80
 // pdb: NiTLargeArray<NiFixedString,NiTNewInterface<NiFixedString> >::AddFirstEmpty | NiStream.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: element
-unsigned int S_00a65f80_Array::FUN_00a65f80(const S_00a65f80_FixedString& element)
+unsigned int S_00a65f80_Array::NiTLargeArray_AddFirstEmpty_2(const S_00a65f80_FixedString& element)
 {
     if (element == S_00a65f80_FixedString())
         return 0xffffffff;
@@ -5580,8 +5581,8 @@ unsigned int S_00a65f80_Array::FUN_00a65f80(const S_00a65f80_FixedString& elemen
     }
     unsigned int uiIndex = m_uiSize;
     if (uiIndex >= m_uiMaxSize)
-        FUN_00a65140(uiIndex + m_uiGrowBy);
-    FUN_00a63730(uiIndex, element);
+        NiTLargeArray_SetSize_2(uiIndex + m_uiGrowBy);
+    NiTLargeArray_SetAt_2(uiIndex, element);
     return uiIndex;
 }
 }  // namespace fnv_00a65f80
@@ -5598,7 +5599,7 @@ struct FUN_00a66030_obj
 // Calls the object's cleanup method and, when the low bit of flags is set, deallocates the object through g_memoryManager, then returns the object pointer.
 // @fnv 0x00a66030
 // pdb: NiTStringTemplateMap<NiTMap<char const *,Setting *>,Setting *>::`scalar deleting destructor' | EffectItem.obj | fnv360_0822_retail, vtable, high
-FUN_00a66030_obj* __fastcall FUN_00a66030(FUN_00a66030_obj* apThis, int, unsigned int flags)
+FUN_00a66030_obj* __fastcall NiTStringTemplateMap_ScalarDeletingDestructor(FUN_00a66030_obj* apThis, int, unsigned int flags)
 {
     apThis->DestroyMap();
     if (flags & 1)
@@ -5613,8 +5614,8 @@ struct FUN_00a66050_obj
 };
 // Calls FUN_00a63910 and deallocates self through g_memoryManager when flags bit 0 is set.
 // @fnv 0x00a66050
-// Proposed name (inferred, medium confidence): SettingCollectionMap::ScalarDeletingDestructor
-FUN_00a66050_obj* __fastcall FUN_00a66050(FUN_00a66050_obj* apObject, int, unsigned int flags)
+// name: inferred, medium confidence: SettingCollectionMap::ScalarDeletingDestructor
+FUN_00a66050_obj* __fastcall SettingCollectionMap_ScalarDeletingDestructor(FUN_00a66050_obj* apObject, int, unsigned int flags)
 {
     apObject->FUN_00a63910();
     if (flags & 1)
@@ -5634,12 +5635,12 @@ struct Holder66070
 {
     void* vf;
     void* mem;
-    void* FUN_00a66070(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_5(unsigned int);
 };
 // Saves mem, sets vf to DAT_0109bd4c, calls FUN_00a644a0 with the saved pointer, and conditionally calls _DeallocateAlias on this.
 // @fnv 0x00a66070
 // pdb: NiTArray<BGSCameraPath *,NiTMallocInterface<BGSCameraPath *> >::`scalar deleting destructor' | BGSCameraPathManager.obj | fnv360_0822_retail, vtable, medium
-void* Holder66070::FUN_00a66070(unsigned int flags)
+void* Holder66070::NiTArray_ScalarDeletingDestructor_5(unsigned int flags)
 {
     void* tmp = mem;
     vf = (void*)&DAT_0109bd4c;
@@ -5990,12 +5991,12 @@ struct FUN_00b57ea0_cls
 
 struct FUN_00a64fe0_cls
 {
-    void FUN_00a64fe0(unsigned int count);
+    void NiTLargeArray_SetSize_3(unsigned int count);
 };
 
 struct FUN_00cc1a10_cls
 {
-    void FUN_00cc1a10(unsigned int index, RefCountedObj** item);
+    void NiTLargeArray_SetAt_3(unsigned int index, RefCountedObj** item);
 };
 
 struct ObjArray
@@ -6190,9 +6191,9 @@ bool StreamMatch::AddObject(RefCountedObj* object)
     ObjArray* arr = &objects;
     if (index >= arr->m_08)
     {
-        ((FUN_00a64fe0_cls*)arr)->FUN_00a64fe0(arr->m_14 + index);
+        ((FUN_00a64fe0_cls*)arr)->NiTLargeArray_SetSize_3(arr->m_14 + index);
     }
-    ((FUN_00cc1a10_cls*)arr)->FUN_00cc1a10(index, &object);
+    ((FUN_00cc1a10_cls*)arr)->NiTLargeArray_SetAt_3(index, &object);
     if (obj != 0)
     {
         long rc = InterlockedDecrement(&obj->m_iObjectReferenceCount);
@@ -6217,7 +6218,7 @@ struct S_00a66480_Array
     char** data;
     unsigned int capacity;
     unsigned int size;
-    int FUN_00a65f80(const S_00a66480_Str& str);
+    int NiTLargeArray_AddFirstEmpty_2(const S_00a66480_Str& str);
 };
 
 struct S_00a66480
@@ -6386,7 +6387,7 @@ struct S_00a66480
 bool S_00a66480::NiStream_RegisterFixedString(const S_00a66480_Str& str)
 {
     if (Find(str) == -1)
-        names.FUN_00a65f80(str);
+        names.NiTLargeArray_AddFirstEmpty_2(str);
     return true;
 }
 
@@ -6422,14 +6423,14 @@ struct NiPointer
 struct NiStreamTopObjects
 {
     unsigned int unk00, unk04, capacity, size, unk10, growBy;
-    void FUN_00a64fe0(unsigned int);
-    void FUN_00cc1a10(unsigned int, const NiPointer&);
+    void NiTLargeArray_SetSize_3(unsigned int);
+    void NiTLargeArray_SetAt_3(unsigned int, const NiPointer&);
     void Add(const NiPointer& object)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_00a64fe0(index + growBy);
-        FUN_00cc1a10(index, object);
+            NiTLargeArray_SetSize_3(index + growBy);
+        NiTLargeArray_SetAt_3(index, object);
     }
 };
 class NiShader;
@@ -7324,20 +7325,20 @@ struct FUN_00c89860_cls
 // @f3 0x008fbe70
 struct StreamF3
 {
-    void FUN_0082a2b0();
-    Thing* FUN_0082a280();
+    void NiStream_GetNumberOfLinkIDs_2();
+    Thing* NiStream_GetObjectFromLinkID();
 };
 struct FUN_00c89860_clsF3
 {
-    void FUN_008f7ec0(Stream* apStream);
+    void bhkSerializable_LinkObject(Stream* apStream);
 };
 // pdb: bhkConstraint::RegisterStreamables | bhkConstraint.obj | fnv360_0822_debug, objrun, low, conflict (bridge: bhkConstraint::LinkObject)
 // pdb params: arStream
 void FUN_00c89860_cls::FUN_00c89860(Stream* apStream)
 {
-    ((StreamF3*)apStream)->FUN_0082a2b0();
-    Thing* pFirst = ((StreamF3*)apStream)->FUN_0082a280();
-    Thing* pSecond = ((StreamF3*)apStream)->FUN_0082a280();
+    ((StreamF3*)apStream)->NiStream_GetNumberOfLinkIDs_2();
+    Thing* pFirst = ((StreamF3*)apStream)->NiStream_GetObjectFromLinkID();
+    Thing* pSecond = ((StreamF3*)apStream)->NiStream_GetObjectFromLinkID();
 
     int iOut;
     Derived* pObject = static_cast<Derived*>(Resolve(&iOut));
@@ -7348,7 +7349,7 @@ void FUN_00c89860_cls::FUN_00c89860(Stream* apStream)
         pObject->m_iSecond = (pSecond != 0) ? pSecond->m_iValue : 0;
     }
 
-    ((FUN_00c89860_clsF3*)this)->FUN_008f7ec0(apStream);
+    ((FUN_00c89860_clsF3*)this)->bhkSerializable_LinkObject(apStream);
 }
 
 
@@ -7406,7 +7407,7 @@ struct S_00ca76b0_Arr
     int unk10;
     unsigned int m_uiGrow;
     void Resize(unsigned int n);
-    void FUN_00ca49a0(unsigned int idx, const S_00ca76b0_Elem& v)
+    void NiTLargeArray_SetAt_4(unsigned int idx, const S_00ca76b0_Elem& v)
     {
         if (idx >= m_uiSize)
             m_uiSize = idx + 1;
@@ -7417,7 +7418,7 @@ struct S_00ca76b0_Arr
         unsigned int n = m_uiSize;
         if (n >= m_uiMax)
             Resize(m_uiGrow + n);
-        FUN_00ca49a0(n, v);
+        NiTLargeArray_SetAt_4(n, v);
     }
 };
 
@@ -7484,15 +7485,16 @@ struct S_00ca76b0_Cls
     virtual void vfn_ac();
     virtual void vfn_b0();
     virtual S_00ca76b0_Holder* vfn_b4(char* flag);
-    void FUN_00c84cc0(S_00ca76b0_Stream* s);
-    void FUN_00ca76b0(S_00ca76b0_Stream* s);
+    void bhkShape_LinkObject(S_00ca76b0_Stream* s);
+    void bhkNiTriStripsShape_LinkObject(S_00ca76b0_Stream* s);
 };
 
-// Reads a count and objects from s, conditionally prepares the holder array, fills entries, and calls FUN_00c84cc0.
+// Reads a count and objects from s, conditionally prepares the holder array, fills entries, and calls bhkShape_LinkObject.
 // @f3 0x00912f50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkNiTriStripsShape::LinkObject | bhkNiTriStripsShape.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: bhkRigidBody::LinkObject)
 // pdb params: arStream
-void S_00ca76b0_Cls::FUN_00ca76b0(S_00ca76b0_Stream* apStream)
+void S_00ca76b0_Cls::bhkNiTriStripsShape_LinkObject(S_00ca76b0_Stream* apStream)
 {
     char flag;
     S_00ca76b0_Holder* h = vfn_b4(&flag);
@@ -7525,7 +7527,7 @@ void S_00ca76b0_Cls::FUN_00ca76b0(S_00ca76b0_Stream* apStream)
             }
         }
     }
-    FUN_00c84cc0(apStream);
+    bhkShape_LinkObject(apStream);
 }
 
 
@@ -7817,7 +7819,7 @@ FUN_00c68150::~FUN_00c68150()
 // Stores object at index, extends m_uiSize to index + 1 when needed, and adjusts m_uiESize based on the slot and object.
 // @fnv 0x00cc1a10
 // pdb: NiRefObject::IncRefCount | ExtraDataCell.obj | fnv360_0822_debug, call_seq, low, conflict (skyrim: NiTLargeArray<class NiPointer<class NiObject>,class NiTNewInterface<class NiPointer<class NiObject> > >::SetAt)
-void NiStreamTopObjects::FUN_00cc1a10(unsigned int index, const NiPointer<NiObject>& object)
+void NiStreamTopObjects::NiTLargeArray_SetAt_3(unsigned int index, const NiPointer<NiObject>& object)
 {
     if (index >= m_uiSize)
     {

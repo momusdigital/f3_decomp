@@ -1102,7 +1102,7 @@ class GapSolver
     void FUN_00daa7e0(const GapShape*, const GapShape*, const GapTransform&);
     int FUN_00da8500(const GapVector&, GapVector*, SupportTypes);
     NextCase FUN_00da9340(GapVector*, GapVector*, GapValue<int>&, GapValue<int>&, GapBool, SupportTypes);
-    GapStatus FUN_00daad40(const GapShape*, const GapShape*, const GapTransform&, GapVector&);
+    GapStatus hkpGsk_getClosestFeature_2(const GapShape*, const GapShape*, const GapTransform&, GapVector&);
 };
 
 extern "C" __m128 _mm_sub_ps(__m128 a, __m128 b);
@@ -1255,7 +1255,7 @@ class S00daac40_FUN_00daac40_cls
 // @f3 0x00a32c80
 struct F3MirrorTarget
 {
-    void FUN_00a30fb0(bool* hit, int p2, int zero, S00daac40_Mat3* m, int p3, S00daac40_RayParams* p);
+    void hkpGsk_linearCast(bool* hit, int p2, int zero, S00daac40_Mat3* m, int p3, S00daac40_RayParams* p);
 };
 struct F3MirrorCast
 {
@@ -1287,7 +1287,7 @@ bool* S00daac40_FUN_00daac40_cls::hkpGsk_castRay(S00daac40_RayArgument<bool*> ou
     m.r1.y = 1.0f;
     m.r2.z = 1.0f;
 
-    ((F3MirrorTarget*)this)->FUN_00a30fb0(&hit, p2, 0, &m, p3, &rayParams);
+    ((F3MirrorTarget*)this)->hkpGsk_linearCast(&hit, p2, 0, &m, p3, &rayParams);
 
     HK_TIMER_END();
 

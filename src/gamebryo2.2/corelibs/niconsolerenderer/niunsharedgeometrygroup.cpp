@@ -3,7 +3,7 @@
 // Placeholder declarations
 extern int DAT_010f1008;
 extern int DAT_0126fa34;
-void __cdecl FUN_00e98710();
+void __cdecl NiGeometryGroup_Destructor();
 void __cdecl _delete(void*, unsigned int);
 
 struct NiUnsharedGeometryGroup
@@ -13,7 +13,7 @@ struct NiUnsharedGeometryGroup
     void* __thiscall Destroy(unsigned int flags);
 };
 
-// Restores the vtable, clears the global pointer if it refers to this object, calls FUN_00e98710, and optionally deletes the object.
+// Restores the vtable, clears the global pointer if it refers to this object, calls NiGeometryGroup_Destructor, and optionally deletes the object.
 // @fnv 0x00e94d30
 // pdb: NiUnsharedGeometryGroup::`vector deleting destructor' | NiUnsharedGeometryGroup.obj | tesv_win, objrun_prop, low
 void* __thiscall NiUnsharedGeometryGroup::Destroy(unsigned int flags)
@@ -22,7 +22,7 @@ void* __thiscall NiUnsharedGeometryGroup::Destroy(unsigned int flags)
     *(void**)pThis = &DAT_010f1008;
     if (pThis == *(void**)&DAT_0126fa34)
         *(void**)&DAT_0126fa34 = 0;
-    FUN_00e98710();
+    NiGeometryGroup_Destructor();
     if (flags & 1)
         _delete(pThis, 0xc);
     return pThis;
@@ -59,8 +59,8 @@ struct FakeVB
 };
 // Releases the vertex buffer chip for the given stream index, clears its slot and deletes the chip.
 // @fnv 0x00e94ee0
-// Proposed name (inferred, medium confidence): NiUnsharedGeometryGroup::ReleaseChip
-void __stdcall FUN_00e94ee0(NiGeometryBufferData* pkBuffData, unsigned int uiStreamIndex)
+// name: inferred, medium confidence: NiUnsharedGeometryGroup::ReleaseChip
+void __stdcall NiUnsharedGeometryGroup_ReleaseChip(NiGeometryBufferData* pkBuffData, unsigned int uiStreamIndex)
 {
     NiVBChip* pkChip;
     if (uiStreamIndex < *(unsigned int*)((char*)pkBuffData + 0x20))
@@ -85,7 +85,7 @@ struct NiGeometryGroup
 };
 struct NiDynamicGeometryGroup : NiGeometryGroup
 {
-    void FUN_00e950f0(NiGeometryData* pkData);
+    void NiDynamicGeometryGroup_RemoveObject(NiGeometryData* pkData);
 };
 struct Deleter
 {
@@ -93,9 +93,10 @@ struct Deleter
 };
 // Removes pkData's buffer data from the group, clears its buffer array, deletes it, and nulls the pointer.
 // @fnv 0x00e950f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDynamicGeometryGroup::RemoveObject | NiDynamicGeometryGroup.obj | fnv360_0822_retail, objrun_open, low, conflict (bridge: NiVBDynamicSet::SetD3DDevice)
 // pdb params: pkData
-void NiDynamicGeometryGroup::FUN_00e950f0(NiGeometryData* pkData)
+void NiDynamicGeometryGroup::NiDynamicGeometryGroup_RemoveObject(NiGeometryData* pkData)
 {
     NiGeometryBufferData* pkBuffData = *(NiGeometryBufferData**)((char*)pkData + 0x34);
     if (pkBuffData)
@@ -132,13 +133,14 @@ struct NiGeometryBufferData
 };
 struct NiDynamicGeometryGroup : NiGeometryGroup
 {
-    void FUN_00e95140(NiGeometryData* pkData);
+    void NiDynamicGeometryGroup_RemoveObject_2(NiGeometryData* pkData);
 };
 // Removes the geometry buffer data stored at offset 0x28 of pkData, clears its chip array, deletes it and nulls the pointer.
 // @fnv 0x00e95140
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDynamicGeometryGroup::RemoveObject | NiDynamicGeometryGroup.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkPartition
-void NiDynamicGeometryGroup::FUN_00e95140(NiGeometryData* pkData)
+void NiDynamicGeometryGroup::NiDynamicGeometryGroup_RemoveObject_2(NiGeometryData* pkData)
 {
     NiGeometryBufferData* pkBuffData = *(NiGeometryBufferData**)((char*)pkData + 0x28);
     if (pkBuffData)
@@ -159,7 +161,7 @@ struct NiGeometryGroup
 };
 struct NiDynamicGeometryGroup : NiGeometryGroup
 {
-    void FUN_00e95190(NiGeometryData* pkData);
+    void NiDynamicGeometryGroup_RemoveObject_3(NiGeometryData* pkData);
 };
 void* _fnv_zlib_memset(void*, int, unsigned int);
 struct DeleteHelper
@@ -167,9 +169,10 @@ struct DeleteHelper
     virtual ~DeleteHelper();
 };
 // @fnv 0x00e95190
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDynamicGeometryGroup::RemoveObject | NiDynamicGeometryGroup.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkScreenTexture
-void NiDynamicGeometryGroup::FUN_00e95190(NiGeometryData* pkData)
+void NiDynamicGeometryGroup::NiDynamicGeometryGroup_RemoveObject_3(NiGeometryData* pkData)
 {
     NiGeometryBufferData* pkBuffData = *(NiGeometryBufferData**)((char*)pkData + 0x1c);
     if (pkBuffData)
@@ -186,7 +189,7 @@ void NiDynamicGeometryGroup::FUN_00e95190(NiGeometryData* pkData)
 
 extern int DAT_010f1008;
 extern int DAT_0126fa34;
-void __cdecl FUN_00e98710();
+void __cdecl NiGeometryGroup_Destructor();
 void __cdecl _delete(void*, unsigned int);
 struct Direct3DDeviceInterface;
 struct NiGeometryBufferData;
@@ -197,7 +200,7 @@ struct NiSkinInstance;
 struct NiVBChip;
 extern P03MM g_memoryManager;
 extern int DAT_01400000;
-void __stdcall FUN_00e94ee0(NiGeometryBufferData* pkBuffData, unsigned int uiStream);
+void __stdcall NiUnsharedGeometryGroup_ReleaseChip(NiGeometryBufferData* pkBuffData, unsigned int uiStream);
 void* _fnv_zlib_memset(void*, int, unsigned int);
 struct BufEntry
 {
@@ -439,13 +442,13 @@ class NiUnsharedGeometryGroupE94
     void* m_ppVirtualMethodTable;
     int unk04;
     IDirect3DDevice9_E94* m_pDirect3DDevice;
-    NiVBChipE94* FUN_00e94e30(NiBuffDataE94* pkBuffData, unsigned int uiStream);
+    NiVBChipE94* NiUnsharedGeometryGroup_CreateChip(NiBuffDataE94* pkBuffData, unsigned int uiStream);
 };
 
 // Creates a D3D vertex buffer sized for the stream and returns a new NiVBChipE94 wrapping it with the given size and owning stream.
 // @f3 0x0089a4e0
-// Proposed name (inferred, medium confidence): NiUnsharedGeometryGroup::CreateChip
-NiVBChipE94* NiUnsharedGeometryGroupE94::FUN_00e94e30(NiBuffDataE94* pkBuffData, unsigned int uiStream)
+// name: inferred, medium confidence: NiUnsharedGeometryGroup::CreateChip
+NiVBChipE94* NiUnsharedGeometryGroupE94::NiUnsharedGeometryGroup_CreateChip(NiBuffDataE94* pkBuffData, unsigned int uiStream)
 {
     unsigned int uiVertexCount = pkBuffData->m_uiVertexCount;
     unsigned int uiVBSize = pkBuffData->GetVertexStride(uiStream) * uiVertexCount;

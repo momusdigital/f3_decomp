@@ -27,11 +27,11 @@ void __cdecl FUN_00d86d00(void);
 extern const float DAT_00db9180;
 extern const char DAT_00db9168;
 extern S_00430ff0 DAT_0106cc70;
-void __cdecl FUN_00d86d10(void);
+void __cdecl Destroy_fMaxPickTimeDebug(void);
 extern const float DAT_00db91a0;
 extern const char DAT_00db9184;
 extern S_00430ff0 DAT_0106cc64;
-void __cdecl FUN_00d86d20(void);
+void __cdecl Destroy_fMaxPickTimeDebugVATS(void);
 extern const float DAT_00db91dc;
 extern const char DAT_00db91c4;
 extern S_00430ff0 DAT_0106cbf4;
@@ -77,66 +77,66 @@ void __cdecl FUN_00d877d0(void);
 extern const float DAT_00dbf840;
 extern const char DAT_00dbf828;
 extern S_00430ff0 DAT_0106e240;
-void __cdecl FUN_00d87b70(void);
+void __cdecl Destroy_fMsRefCountBudgetCap(void);
 extern const float DAT_00dbf860;
 extern const char DAT_00dbf844;
 extern S_00430ff0 DAT_0106e0f4;
-void __cdecl FUN_00d87b80(void);
+void __cdecl Destroy_fMsActorRefCountBudgetCap(void);
 extern const char DAT_00dbf864;
 extern S_00430ff0 DAT_0106e1a8;
-void __cdecl FUN_00d87b90(void);
+void __cdecl Destroy_fMsActiveRefCountBudgetCap(void);
 extern const char DAT_00dbf884;
 extern S_00430ff0 DAT_0106e034;
-void __cdecl FUN_00d87ba0(void);
+void __cdecl Destroy_fMsAnimatedObjectsCountBudgetCap(void);
 extern const float DAT_00db7df0;
 extern const char DAT_00dbf8a8;
 extern S_00430ff0 DAT_0106e0cc;
-void __cdecl FUN_00d87bb0(void);
+void __cdecl Destroy_fMsParticlesCountBudgetCap(void);
 extern const float DAT_00db75c8;
 extern const char DAT_00dbf8c8;
 extern S_00430ff0 DAT_0106e078;
-void __cdecl FUN_00d87bc0(void);
+void __cdecl Destroy_fMsEmittersCountBudgetCap(void);
 extern const char DAT_00dbf8e4;
 extern S_00430ff0 DAT_0106e2b0;
-void __cdecl FUN_00d87bd0(void);
+void __cdecl Destroy_fMsGeometryCountBudgetCap(void);
 extern const float DAT_00dbf91c;
 extern const char DAT_00dbf900;
 extern S_00430ff0 DAT_0106e160;
-void __cdecl FUN_00d87be0(void);
+void __cdecl Destroy_fMsTriangleCountBudgetCap(void);
 extern const float DAT_00dbe8fc;
 extern const char DAT_00dbf920;
 extern S_00430ff0 DAT_0106e2dc;
-void __cdecl FUN_00d87bf0(void);
+void __cdecl Destroy_fMsWaterCountBudgetCap(void);
 extern const char DAT_00dbf93c;
 extern S_00430ff0 DAT_0106e0c0;
-void __cdecl FUN_00d87c00(void);
+void __cdecl Destroy_fMsLightExcessGeometryBudgetCap(void);
 extern const char DAT_00dbf960;
 extern S_00430ff0 DAT_0106e098;
-void __cdecl FUN_00d87c10(void);
+void __cdecl Destroy_fMsLightCountBudgetCap(void);
 extern const char DAT_00dbf97c;
 extern S_00430ff0 DAT_0106e28c;
-void __cdecl FUN_00d87c20(void);
+void __cdecl Destroy_fMsDecalCountBudgetCap(void);
 extern const char DAT_00dbf998;
 extern S_00430ff0 DAT_0106e1f8;
-void __cdecl FUN_00d87c30(void);
+void __cdecl Destroy_fMsHavokTriCountBudgetCap(void);
 extern const float DAT_00dbf9d4;
 extern const char DAT_00dbf9b4;
 extern S_00430ff0 DAT_0106e204;
-void __cdecl FUN_00d87c40(void);
+void __cdecl Destroy_fMaxMsUsagePerFrame(void);
 extern const float DAT_00dc0ae4;
 extern const char DAT_00dc0ad8;
 extern S_00430ff0 DAT_0106e8b4;
-void __cdecl FUN_00d87d30(void);
+void __cdecl Destroy_springDamp(void);
 extern const char DAT_00dc0ae8;
 extern S_00430ff0 DAT_0106e8d8;
-void __cdecl FUN_00d87d40(void);
+void __cdecl Destroy_springElast(void);
 extern const char DAT_00dc0af4;
 extern S_00430ff0 DAT_0106e8c0;
-void __cdecl FUN_00d87d50(void);
+void __cdecl Destroy_objectDamp(void);
 extern const float DAT_00db4cd4;
 extern const char DAT_00dc0b00;
 extern S_00430ff0 DAT_0106e908;
-void __cdecl FUN_00d87d60(void);
+void __cdecl Destroy_relForce(void);
 extern const float DAT_00dbcbd0;
 extern const char DAT_00dc0d0c;
 extern S_00430ff0 DAT_0106ead0;
@@ -163,13 +163,13 @@ void __cdecl FUN_00d87fd0(void);
 extern const float DAT_00dc1c7c;
 extern const char DAT_00dc1c60;
 extern S_00430ff0 DAT_0106fc28;
-void __cdecl FUN_00d88000(void);
+void __cdecl Destroy_BSRenderer_fIniGetHitShader_HitTexOffset(void);
 extern const char DAT_00dc1c80;
 extern S_00430ff0 DAT_0106f874;
-void __cdecl FUN_00d88010(void);
+void __cdecl Destroy_BSRenderer_fIniGetHitShader_BlockedTexOffset(void);
 extern const char DAT_00dc1ca0;
 extern S_00430ff0 DAT_0106f85c;
-void __cdecl FUN_00d88020(void);
+void __cdecl Destroy_BSRenderer_fIniGetHitShader_BlurAmount(void);
 extern const float DAT_00dbe7bc;
 extern const char DAT_00dc1e04;
 extern S_00430ff0 DAT_0106f9e4;
@@ -248,11 +248,11 @@ void __cdecl FUN_00d88280(void);
 extern const float DAT_00dc0bc8;
 extern const char DAT_00dc21ec;
 extern S_00430ff0 DAT_0106f7b8;
-void __cdecl FUN_00d88290(void);
+void __cdecl Destroy_BSRenderer_fShadowLODMinStartFade(void);
 extern const float DAT_00dc222c;
 extern const char DAT_00dc220c;
 extern S_00430ff0 DAT_0106f6dc;
-void __cdecl FUN_00d882a0(void);
+void __cdecl Destroy_BSRenderer_fShadowLODMaxStartFade(void);
 extern const char DAT_00dc2230;
 extern S_00430ff0 DAT_0106f9b4;
 void __cdecl FUN_00d882b0(void);
@@ -298,17 +298,17 @@ extern S_0043b950 DAT_0106f948;
 void __cdecl FUN_00d88620(void);
 extern const char DAT_00dc2384;
 extern S_00430ff0 DAT_0106faa4;
-void __cdecl FUN_00d88340(void);
+void __cdecl Destroy_BSRenderer_fSkinnedDecalLODStart(void);
 extern const char DAT_00dc23a0;
 extern S_00430ff0 DAT_0106f820;
-void __cdecl FUN_00d88350(void);
+void __cdecl Destroy_BSRenderer_fSkinnedDecalLODStartFade(void);
 extern const char DAT_00dc23bc;
 extern S_00430ff0 DAT_0106f868;
-void __cdecl FUN_00d88360(void);
+void __cdecl Destroy_BSRenderer_fSkinnedDecalLODEnd(void);
 extern const float DAT_00dbe7b8;
 extern const char DAT_00dc2424;
 extern S_00430ff0 DAT_0106fafc;
-void __cdecl FUN_00d883a0(void);
+void __cdecl Destroy_BSRenderer_fLandLOFadeSeconds(void);
 extern const float DAT_00dc26d4;
 extern const char DAT_00dc26b8;
 extern S_00430ff0 DAT_0106fb14;
@@ -324,27 +324,27 @@ void __cdecl FUN_00d884d0(void);
 extern const float DAT_00db97e0;
 extern const char DAT_00dc2f90;
 extern S_00430ff0 DAT_0106fdfc;
-void __cdecl FUN_00d88b80(void);
+void __cdecl Destroy_TESWaterSystem_fSurfaceTileSize(void);
 extern const float DAT_00dc2fc4;
 extern const char DAT_00dc2fa8;
 extern S_00430ff0 DAT_0106ffa8;
-void __cdecl FUN_00d88b90(void);
+void __cdecl Destroy_TESWaterSystem_fTileTextureDivisor(void);
 extern const char DAT_00dc3178;
 extern S_00430ff0 DAT_0106fe3c;
 void __cdecl FUN_00d88c90(void);
 extern const float DAT_00dc31b4;
 extern const char DAT_00dc3194;
 extern S_00430ff0 DAT_0106ff80;
-void __cdecl FUN_00d88ca0(void);
+void __cdecl Destroy_TESWaterSystem_fWadingWaterTextureRes(void);
 extern const char DAT_00dc31b8;
 extern S_00430ff0 DAT_0106fd68;
-void __cdecl FUN_00d88cb0(void);
+void __cdecl Destroy_TESWaterSystem_fWaterGroupHeightRange(void);
 extern const char DAT_00dc3220;
 extern S_00430ff0 DAT_0106fda4;
-void __cdecl FUN_00d88ce0(void);
+void __cdecl Destroy_TESWaterSystem_fExteriorWaterReflectionThreshold(void);
 extern const char DAT_00dc3248;
 extern S_00430ff0 DAT_0106ff1c;
-void __cdecl FUN_00d88cf0(void);
+void __cdecl Destroy_TESWaterSystem_fInteriorWaterReflectionThreshold(void);
 extern const char DAT_00dc330c;
 extern S_00430ff0 DAT_0106ff4c;
 void __cdecl FUN_00d88d60(void);
@@ -360,7 +360,7 @@ extern S_00430ff0 DAT_0106fe88;
 void __cdecl FUN_00d88d90(void);
 extern const char DAT_00dc33b4;
 extern S_00430ff0 DAT_0106fef0;
-void __cdecl FUN_00d88db0(void);
+void __cdecl Destroy_fRefractionWaterPlaneBias(void);
 extern const float DAT_00dc75fc;
 extern const char DAT_00dc75e4;
 extern S_00430ff0 DAT_01070594;
@@ -495,7 +495,7 @@ extern S_00430ff0 DAT_0107465c;
 void __cdecl FUN_00d952e0(void);
 extern const char DAT_00e01dcc;
 extern S_00430ff0 DAT_010746b4;
-void __cdecl FUN_00d95310(void);
+void __cdecl Destroy_fObstacleUpdateDeltaWhenUnknown(void);
 extern const char DAT_00e02168;
 extern S_00430ff0 DAT_0107491c;
 void __cdecl FUN_00d953c0(void);
@@ -1023,7 +1023,7 @@ extern S_00430ff0 DAT_0107a45c;
 void __cdecl FUN_00d971f0(void);
 extern const char DAT_00e11f20;
 extern S_00430ff0 DAT_0107a150;
-void __cdecl FUN_00d973a0(void);
+void __cdecl Destroy_fScopeScissorAmount(void);
 extern const char DAT_00e12048;
 extern S_00430ff0 DAT_0107a2f8;
 void __cdecl FUN_00d973e0(void);
@@ -1034,10 +1034,10 @@ void __cdecl FUN_00d973f0(void);
 extern const float DAT_00dc2f0c;
 extern const char DAT_00e1346c;
 extern S_00430ff0 DAT_0107ad44;
-void __cdecl FUN_00d97600(void);
+void __cdecl Destroy_fHitVectorDelay(void);
 extern const char DAT_00e134bc;
 extern S_00430ff0 DAT_0107ad2c;
-void __cdecl FUN_00d97630(void);
+void __cdecl Destroy_fJumpAnimDelay(void);
 extern const char DAT_00e13604;
 extern S_00430ff0 DAT_0107adf0;
 void __cdecl FUN_00d976e0(void);
@@ -1050,7 +1050,7 @@ extern S_00430ff0 DAT_0107ad6c;
 void __cdecl FUN_00d97700(void);
 extern const char DAT_00e13688;
 extern S_00430ff0 DAT_0107acf8;
-void __cdecl FUN_00d97710(void);
+void __cdecl Destroy_fHardLandingDamageThreshold(void);
 extern const float DAT_00e00d5c;
 extern const char DAT_00e15b70;
 extern S_00430ff0 DAT_0107b598;
@@ -1140,7 +1140,7 @@ extern S_00430ff0 DAT_0107bbdc;
 void __cdecl FUN_00d97bd0(void);
 extern const char DAT_00e18e1c;
 extern S_00430ff0 DAT_0107bbf4;
-void __cdecl FUN_00d97c00(void);
+void __cdecl Destroy_fIronSightsZoomDefault(void);
 extern const char DAT_00e18e3c;
 extern S_00430ff0 DAT_0107bcf4;
 void __cdecl FUN_00d97c10(void);
@@ -1171,16 +1171,16 @@ extern S_00430ff0 DAT_0108ca2c;
 void __cdecl FUN_00d97e90(void);
 extern const char DAT_00e1b100;
 extern S_00430ff0 DAT_0108cc28;
-void __cdecl FUN_00d97ed0(void);
+void __cdecl Destroy_fLowPerfCombatantVoiceDistance(void);
 extern const char DAT_00e1b144;
 extern S_00430ff0 DAT_0108cc08;
-void __cdecl FUN_00d97ef0(void);
+void __cdecl Destroy_fDebugCombatTextSize(void);
 extern const char DAT_00e1b184;
 extern S_00430ff0 DAT_0108cbc4;
-void __cdecl FUN_00d97f10(void);
+void __cdecl Destroy_fDebugCombatProjectileLOSTime(void);
 extern const char DAT_00e1cccc;
 extern S_00430ff0 DAT_0108cf6c;
-void __cdecl FUN_00d97f70(void);
+void __cdecl Destroy_fProjectileDebugDuration(void);
 extern const char DAT_00e1cef4;
 extern S_00430ff0 DAT_0108d06c;
 void __cdecl FUN_00d97fd0(void);
@@ -1241,7 +1241,7 @@ void __cdecl FUN_00d98190(void);
 extern const float DAT_00e32848;
 extern const char DAT_00e32830;
 extern S_00430ff0 DAT_010f2bc0;
-void __cdecl FUN_00d98950(void);
+void __cdecl Destroy_bhkWorld_fTimePerSubStep(void);
 extern const float DAT_00e32888;
 extern const char DAT_00e32878;
 extern S_00430ff0 DAT_010f2be4;
@@ -1281,15 +1281,15 @@ extern S_00430ff0 DAT_010f2d44;
 void __cdecl FUN_00d98b10(void);
 extern const char DAT_00e32ec8;
 extern S_00430ff0 DAT_010f2d5c;
-void __cdecl FUN_00d98b30(void);
+void __cdecl Destroy_bhkRagdollController_fMaxTrackingDist(void);
 extern const float DAT_00db99e8;
 extern const char DAT_00e32ee0;
 extern S_00430ff0 DAT_010f2d68;
-void __cdecl FUN_00d98b40(void);
+void __cdecl Destroy_bhkRagdollController_fMinTrackingDist(void);
 extern const float DAT_00e32f0c;
 extern const char DAT_00e32ef8;
 extern S_00430ff0 DAT_010f2d74;
-void __cdecl FUN_00d98b50(void);
+void __cdecl Destroy_bhkRagdollController_fAngleMax(void);
 extern const char DAT_00e32f28;
 extern S_00430ff0 DAT_010f2d8c;
 void __cdecl FUN_00d98b70(void);
@@ -1308,38 +1308,38 @@ void __cdecl FUN_00d98bb0(void);
 extern const float DAT_00e32ffc;
 extern const char DAT_00e32fdc;
 extern S_00430ff0 DAT_010f2de0;
-void __cdecl FUN_00d98be0(void);
+void __cdecl Destroy_bhkRagdollController_fOriginalGroundHeightMS(void);
 extern const char DAT_00e33000;
 extern S_00430ff0 DAT_010f2dec;
-void __cdecl FUN_00d98bf0(void);
+void __cdecl Destroy_bhkRagdollController_fAnkleOffset(void);
 extern const char DAT_00e33014;
 extern S_00430ff0 DAT_010f2df8;
-void __cdecl FUN_00d98c00(void);
+void __cdecl Destroy_bhkRagdollController_fPelvisUpDownBias(void);
 extern const char DAT_00e33030;
 extern S_00430ff0 DAT_010f2e04;
-void __cdecl FUN_00d98c10(void);
+void __cdecl Destroy_bhkRagdollController_fPelvisOffsetDamping(void);
 extern const char DAT_00e3304c;
 extern S_00430ff0 DAT_010f2e10;
-void __cdecl FUN_00d98c20(void);
+void __cdecl Destroy_bhkRagdollController_fVertErrorGain(void);
 extern const char DAT_00e33084;
 extern S_00430ff0 DAT_010f2e28;
-void __cdecl FUN_00d98c40(void);
+void __cdecl Destroy_bhkRagdollController_fControllerTetherLen(void);
 extern const char DAT_00e330a0;
 extern S_00430ff0 DAT_010f2e34;
-void __cdecl FUN_00d98c50(void);
+void __cdecl Destroy_bhkRagdollController_fMaxStepVertError(void);
 extern const char DAT_00e330bc;
 extern S_00430ff0 DAT_010f2e40;
-void __cdecl FUN_00d98c60(void);
+void __cdecl Destroy_bhkRagdollController_fMaxFootCastMilliSec(void);
 extern const char DAT_00e330d8;
 extern S_00430ff0 DAT_010f2e4c;
-void __cdecl FUN_00d98c70(void);
+void __cdecl Destroy_bhkRagdollController_fDriveGain(void);
 extern const char DAT_00e33110;
 extern S_00430ff0 DAT_010f2e64;
-void __cdecl FUN_00d98c90(void);
+void __cdecl Destroy_bhkRagdollController_fRagdollFeedback(void);
 extern const float DAT_00e33844;
 extern const char DAT_00e33820;
 extern S_00430ff0 DAT_010f2e94;
-void __cdecl FUN_00d98ce0(void);
+void __cdecl Destroy_bhkCharacterController_fCharControllerWarpDistSqr(void);
 extern const char DAT_00e365f8;
 extern S_00430ff0 DAT_010f3300;
 void __cdecl FUN_00d98d50(void);
@@ -1426,1085 +1426,1131 @@ extern S_00430ff0 DAT_01179610;
 void __cdecl FUN_00d9a3f0(void);
 
 // pdb: `dynamic initializer for 'fLODBoundRadiusMult'' | ModelLoader.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85a20()
+void Init_fLODBoundRadiusMult()
 {
     DAT_0106cad4.FUN_00430ff0(&DAT_00db8854, DAT_00db886c);
     atexit(FUN_00d86c00);
 }
 
 // pdb: `dynamic initializer for 'fLODFadeOutPercent'' | ModelLoader.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85a50()
+void Init_fLODFadeOutPercent()
 {
     DAT_0106caac.FUN_00430ff0(&DAT_00db8870, DAT_00db8888);
     atexit(FUN_00d86c10);
 }
 
 // pdb: `dynamic initializer for 'fHavokMoveLimitMass'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85da0()
+void Init_fHavokMoveLimitMass()
 {
     DAT_0106cc18.FUN_00430ff0(&DAT_00db90f8, DAT_00db9110);
     atexit(FUN_00d86cd0);
 }
 
 // pdb: `dynamic initializer for 'fMaxPickTime'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85df0()
+void Init_fMaxPickTime()
 {
     DAT_0106cce8.FUN_00430ff0(&DAT_00db9134, DAT_00db9148);
     atexit(FUN_00d86cf0);
 }
 
 // pdb: `dynamic initializer for 'fMaxPickTimeVATS'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85e20()
+void Init_fMaxPickTimeVATS()
 {
     DAT_0106cd1c.FUN_00430ff0(&DAT_00db914c, DAT_00db9164);
     atexit(FUN_00d86d00);
 }
 
 // pdb: `dynamic initializer for 'fMaxPickTimeDebug'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85e50()
+void Init_fMaxPickTimeDebug()
 {
     DAT_0106cc70.FUN_00430ff0(&DAT_00db9168, DAT_00db9180);
-    atexit(FUN_00d86d10);
+    atexit(Destroy_fMaxPickTimeDebug);
 }
 
 // pdb: `dynamic initializer for 'fMaxPickTimeDebugVATS'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85e80()
+void Init_fMaxPickTimeDebugVATS()
 {
     DAT_0106cc64.FUN_00430ff0(&DAT_00db9184, DAT_00db91a0);
-    atexit(FUN_00d86d20);
+    atexit(Destroy_fMaxPickTimeDebugVATS);
 }
 
 // pdb: `dynamic initializer for 'fChaseDeltaMult'' | TES.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c85ed0()
+void Init_fChaseDeltaMult()
 {
     DAT_0106cbf4.FUN_00430ff0(&DAT_00db91c4, DAT_00db91dc);
     atexit(FUN_00d86d40);
 }
 
 // pdb: `dynamic initializer for 'fDistanceMultiplier'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85fc0()
+void Init_fDistanceMultiplier()
 {
     DAT_0106cc28.FUN_00430ff0(&DAT_00db9208, DAT_00db9220);
     atexit(FUN_00d86d50);
 }
 
 // pdb: `dynamic initializer for 'fFadeOutThreshold'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c85ff0()
+void Init_fFadeOutThreshold()
 {
     DAT_0106ccac.FUN_00430ff0(&DAT_00db9224, DAT_00db8b4c);
     atexit(FUN_00d86d60);
 }
 
 // pdb: `dynamic initializer for 'fFadeInThreshold'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c86020()
+void Init_fFadeInThreshold()
 {
     DAT_0106cbd0.FUN_00430ff0(&DAT_00db923c, DAT_00db9254);
     atexit(FUN_00d86d70);
 }
 
 // pdb: `dynamic initializer for 'fFadeInTime'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c86050()
+void Init_fFadeInTime()
 {
     DAT_0106cc8c.FUN_00430ff0(&DAT_00db9258, DAT_00db9220);
     atexit(FUN_00d86d80);
 }
 
 // pdb: `dynamic initializer for 'fFadeOutTime'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c86080()
+void Init_fFadeOutTime()
 {
     DAT_0106cb48.FUN_00430ff0(&DAT_00db9268, DAT_00db9220);
     atexit(FUN_00d86d90);
 }
 
 // pdb: `dynamic initializer for 'fLODFadeOutMultActors'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c86370()
+void Init_fLODFadeOutMultActors()
 {
     DAT_0106cd48.FUN_0043b950(&DAT_00db94f4, DAT_00db9510);
     atexit(FUN_00d86ea0);
 }
 
 // pdb: `dynamic initializer for 'fLODFadeOutMultItems'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c863a0()
+void Init_fLODFadeOutMultItems()
 {
     DAT_0106cbdc.FUN_0043b950(&DAT_00db9514, DAT_00db886c);
     atexit(FUN_00d86eb0);
 }
 
 // pdb: `dynamic initializer for 'fLODFadeOutMultObjects'' | TES.obj | fnv360_0822_debug, ustr, high
-void FUN_00c863d0()
+void Init_fLODFadeOutMultObjects()
 {
     DAT_0106cc34.FUN_0043b950(&DAT_00db9530, DAT_00db954c);
     atexit(FUN_00d86ec0);
 }
 
 // pdb: `dynamic initializer for 'fAnimationDefaultBlend'' | Animation.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8a640()
+void Init_fAnimationDefaultBlend()
 {
     DAT_0106de3c.FUN_00430ff0(&DAT_00dbe600, DAT_00dbe620);
     atexit(FUN_00d87750);
 }
 
 // pdb: `dynamic initializer for 'BGSDecalManager::fDecalLifetime'' | BGSDecalManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8a900()
+void Init_BGSDecalManager_fDecalLifetime()
 {
     DAT_0106df58.FUN_00430ff0(&DAT_00dbeb88, DAT_00db8ea4);
     atexit(FUN_00d877d0);
 }
 
 // pdb: `dynamic initializer for 'fMsRefCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b300()
+void Init_fMsRefCountBudgetCap()
 {
     DAT_0106e240.FUN_00430ff0(&DAT_00dbf828, DAT_00dbf840);
-    atexit(FUN_00d87b70);
+    atexit(Destroy_fMsRefCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsActorRefCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b330()
+void Init_fMsActorRefCountBudgetCap()
 {
     DAT_0106e0f4.FUN_00430ff0(&DAT_00dbf844, DAT_00dbf860);
-    atexit(FUN_00d87b80);
+    atexit(Destroy_fMsActorRefCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsActiveRefCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b360()
+void Init_fMsActiveRefCountBudgetCap()
 {
     DAT_0106e1a8.FUN_00430ff0(&DAT_00dbf864, DAT_00db91dc);
-    atexit(FUN_00d87b90);
+    atexit(Destroy_fMsActiveRefCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsAnimatedObjectsCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b390()
+void Init_fMsAnimatedObjectsCountBudgetCap()
 {
     DAT_0106e034.FUN_00430ff0(&DAT_00dbf884, DAT_00db91dc);
-    atexit(FUN_00d87ba0);
+    atexit(Destroy_fMsAnimatedObjectsCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsParticlesCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b3c0()
+void Init_fMsParticlesCountBudgetCap()
 {
     DAT_0106e0cc.FUN_00430ff0(&DAT_00dbf8a8, DAT_00db7df0);
-    atexit(FUN_00d87bb0);
+    atexit(Destroy_fMsParticlesCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsEmittersCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b3f0()
+void Init_fMsEmittersCountBudgetCap()
 {
     DAT_0106e078.FUN_00430ff0(&DAT_00dbf8c8, DAT_00db75c8);
-    atexit(FUN_00d87bc0);
+    atexit(Destroy_fMsEmittersCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsGeometryCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b420()
+void Init_fMsGeometryCountBudgetCap()
 {
     DAT_0106e2b0.FUN_00430ff0(&DAT_00dbf8e4, DAT_00db75c8);
-    atexit(FUN_00d87bd0);
+    atexit(Destroy_fMsGeometryCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsTriangleCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b450()
+void Init_fMsTriangleCountBudgetCap()
 {
     DAT_0106e160.FUN_00430ff0(&DAT_00dbf900, DAT_00dbf91c);
-    atexit(FUN_00d87be0);
+    atexit(Destroy_fMsTriangleCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsWaterCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b480()
+void Init_fMsWaterCountBudgetCap()
 {
     DAT_0106e2dc.FUN_00430ff0(&DAT_00dbf920, DAT_00dbe8fc);
-    atexit(FUN_00d87bf0);
+    atexit(Destroy_fMsWaterCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsLightExcessGeometryBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b4b0()
+void Init_fMsLightExcessGeometryBudgetCap()
 {
     DAT_0106e0c0.FUN_00430ff0(&DAT_00dbf93c, DAT_00db75c8);
-    atexit(FUN_00d87c00);
+    atexit(Destroy_fMsLightExcessGeometryBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsLightCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b4e0()
+void Init_fMsLightCountBudgetCap()
 {
     DAT_0106e098.FUN_00430ff0(&DAT_00dbf960, DAT_00db75c8);
-    atexit(FUN_00d87c10);
+    atexit(Destroy_fMsLightCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsDecalCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b510()
+void Init_fMsDecalCountBudgetCap()
 {
     DAT_0106e28c.FUN_00430ff0(&DAT_00dbf97c, DAT_00db7df0);
-    atexit(FUN_00d87c20);
+    atexit(Destroy_fMsDecalCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMsHavokTriCountBudgetCap'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b540()
+void Init_fMsHavokTriCountBudgetCap()
 {
     DAT_0106e1f8.FUN_00430ff0(&DAT_00dbf998, DAT_00db7df0);
-    atexit(FUN_00d87c30);
+    atexit(Destroy_fMsHavokTriCountBudgetCap);
 }
 
 // pdb: `dynamic initializer for 'fMaxMsUsagePerFrame'' | BGSSceneInfo.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8b570()
+void Init_fMaxMsUsagePerFrame()
 {
     DAT_0106e204.FUN_00430ff0(&DAT_00dbf9b4, DAT_00dbf9d4);
-    atexit(FUN_00d87c40);
+    atexit(Destroy_fMaxMsUsagePerFrame);
 }
 
 // pdb: `dynamic initializer for 'springDamp'' | GlobalFunc.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8bb90()
+// name: invented
+void InitSetting_fSD_HAVOK()
 {
     DAT_0106e8b4.FUN_00430ff0(&DAT_00dc0ad8, DAT_00dc0ae4);
-    atexit(FUN_00d87d30);
+    atexit(Destroy_springDamp);
 }
 
 // pdb: `dynamic initializer for 'springElast'' | GlobalFunc.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8bbc0()
+// name: invented
+void InitSetting_fSE_HAVOK()
 {
     DAT_0106e8d8.FUN_00430ff0(&DAT_00dc0ae8, DAT_00db8b4c);
-    atexit(FUN_00d87d40);
+    atexit(Destroy_springElast);
 }
 
 // pdb: `dynamic initializer for 'objectDamp'' | GlobalFunc.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8bbf0()
+// name: invented
+void InitSetting_fOD_HAVOK()
 {
     DAT_0106e8c0.FUN_00430ff0(&DAT_00dc0af4, DAT_00db8888);
-    atexit(FUN_00d87d50);
+    atexit(Destroy_objectDamp);
 }
 
 // pdb: `dynamic initializer for 'relForce'' | GlobalFunc.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8bc20()
+// name: invented
+void InitSetting_fRF_HAVOK()
 {
     DAT_0106e908.FUN_00430ff0(&DAT_00dc0b00, DAT_00db4cd4);
-    atexit(FUN_00d87d60);
+    atexit(Destroy_relForce);
 }
 
 // pdb: `dynamic initializer for 'fDialogueHeadPitchExaggeration'' | LipSynchAnim.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'fDialogueHeadPitchExaggeration'')
-void FUN_00c8c080()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fDialogueHeadPitchExaggeration()
 {
     DAT_0106ead0.FUN_00430ff0(&DAT_00dc0d0c, DAT_00dbcbd0);
     atexit(FUN_00d87dc0);
 }
 
 // pdb: `dynamic initializer for 'fDialogueHeadRollExaggeration'' | LipSynchAnim.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'fDialogueHeadRollExaggeration'')
-void FUN_00c8c0b0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fDialogueHeadRollExaggeration()
 {
     DAT_0106eadc.FUN_00430ff0(&DAT_00dc0d34, DAT_00dbcbd0);
     atexit(FUN_00d87dd0);
 }
 
 // pdb: `dynamic initializer for 'fDialogueHeadYawExaggeration'' | LipSynchAnim.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'fDialogueHeadYawExaggeration'')
-void FUN_00c8c0e0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fDialogueHeadYawExaggeration()
 {
     DAT_0106eac4.FUN_00430ff0(&DAT_00dc0d58, DAT_00dbcbd0);
     atexit(FUN_00d87de0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniBlurRadius'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8c970()
+void Init_Renderer_fIniBlurRadius()
 {
     DAT_0106fb38.FUN_00430ff0(&DAT_00dc1b80, DAT_00db9164);
     atexit(FUN_00d87f80);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniAlphaAddInterior'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8c9c0()
+void Init_Renderer_fIniAlphaAddInterior()
 {
     DAT_0106fa18.FUN_00430ff0(&DAT_00dc1bb0, DAT_00dbe1e0);
     atexit(FUN_00d87fa0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniAlphaAddExterior'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8c9f0()
+void Init_Renderer_fIniAlphaAddExterior()
 {
     DAT_0106f718.FUN_00430ff0(&DAT_00dc1bd0, DAT_00dbe620);
     atexit(FUN_00d87fb0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniSkyBrightness'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8ca50()
+void Init_Renderer_fIniSkyBrightness()
 {
     DAT_0106fc58.FUN_00430ff0(&DAT_00dc1c0c, DAT_00dbe1e0);
     atexit(FUN_00d87fd0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniGetHitShader_HitTexOffset'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fIniGetHitShader_HitTexOffset'')
-void FUN_00c8cae0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fIniGetHitShader_HitTexOffset()
 {
     DAT_0106fc28.FUN_00430ff0(&DAT_00dc1c60, DAT_00dc1c7c);
-    atexit(FUN_00d88000);
+    atexit(Destroy_BSRenderer_fIniGetHitShader_HitTexOffset);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniGetHitShader_BlockedTexOffset'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fIniGetHitShader_BlockedTexOffset'')
-void FUN_00c8cb10()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fIniGetHitShader_BlockedTexOffset()
 {
     DAT_0106f874.FUN_00430ff0(&DAT_00dc1c80, DAT_00db7df0);
-    atexit(FUN_00d88010);
+    atexit(Destroy_BSRenderer_fIniGetHitShader_BlockedTexOffset);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniGetHitShader_BlurAmount'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fIniGetHitShader_BlurAmount'')
-void FUN_00c8cb40()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fIniGetHitShader_BlurAmount()
 {
     DAT_0106f85c.FUN_00430ff0(&DAT_00dc1ca0, DAT_00dbe1e0);
-    atexit(FUN_00d88020);
+    atexit(Destroy_BSRenderer_fIniGetHitShader_BlurAmount);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniBlurRadiusHDR'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cce0()
+void Init_Renderer_fIniBlurRadiusHDR()
 {
     DAT_0106f9e4.FUN_00430ff0(&DAT_00dc1e04, DAT_00dbe7bc);
     atexit(FUN_00d880d0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fBrightClamp'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cd10()
+void Init_Renderer_fBrightClamp()
 {
     DAT_0106f724.FUN_00430ff0(&DAT_00dc1e20, DAT_00dc1e3c);
     atexit(FUN_00d880e0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fBrightScale'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cd40()
+void Init_Renderer_fBrightScale()
 {
     DAT_0106f754.FUN_00430ff0(&DAT_00dc1e40, DAT_00dc1e5c);
     atexit(FUN_00d880f0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniSkyBrightnessHDR'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cda0()
+void Init_Renderer_fIniSkyBrightnessHDR()
 {
     DAT_0106fad8.FUN_00430ff0(&DAT_00dc1e80, DAT_00dbe1e0);
     atexit(FUN_00d88110);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSunlightDimmerHDR'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8ce30()
+void Init_Renderer_fSunlightDimmerHDR()
 {
     DAT_0106f9a8.FUN_00430ff0(&DAT_00dc1ee0, DAT_00dc1f00);
     atexit(FUN_00d88140);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fEyeAdaptSpeed'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8ce60()
+void Init_Renderer_fEyeAdaptSpeed()
 {
     DAT_0106f784.FUN_00430ff0(&DAT_00dc1f04, DAT_00db9254);
     atexit(FUN_00d88150);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fTreeDimmer'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cec0()
+void Init_Renderer_fTreeDimmer()
 {
     DAT_0106fa90.FUN_00430ff0(&DAT_00dc1f44, DAT_00db9220);
     atexit(FUN_00d88170);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fGrassDimmer'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cef0()
+void Init_Renderer_fGrassDimmer()
 {
     DAT_0106fa30.FUN_00430ff0(&DAT_00dc1f60, DAT_00dc1f00);
     atexit(FUN_00d88180);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fTargetLUM'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cf50()
+void Init_Renderer_fTargetLUM()
 {
     DAT_0106f70c.FUN_00430ff0(&DAT_00dc1f9c, DAT_00db9220);
     atexit(FUN_00d881a0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fIniBlurRadiusHDRInterior'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cfa0()
+void Init_Renderer_fIniBlurRadiusHDRInterior()
 {
     DAT_0106fc00.FUN_00430ff0(&DAT_00dc1fe0, DAT_00db9a04);
     atexit(FUN_00d881c0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fBrightClampInterior'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8cfd0()
+void Init_Renderer_fBrightClampInterior()
 {
     DAT_0106fbbc.FUN_00430ff0(&DAT_00dc2004, DAT_00dc2028);
     atexit(FUN_00d881d0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fBrightScaleInterior'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8d000()
+void Init_Renderer_fBrightScaleInterior()
 {
     DAT_0106f9cc.FUN_00430ff0(&DAT_00dc202c, DAT_00dc2050);
     atexit(FUN_00d881e0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fEyeAdaptSpeedInterior'' | Renderer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8d030()
+void Init_Renderer_fEyeAdaptSpeedInterior()
 {
     DAT_0106f730.FUN_00430ff0(&DAT_00dc2054, DAT_00dbe1e0);
     atexit(FUN_00d881f0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fLightLODDefaultStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fLightLODDefaultStartFade'')
-void FUN_00c8d0f0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fLightLODDefaultStartFade()
 {
     DAT_0106f96c.FUN_00430ff0(&DAT_00dc20f0, DAT_00db4cd4);
     atexit(FUN_00d88230);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fLightLODStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fLightLODStartFade'')
-void FUN_00c8d120()
+// name: invented
+void InitSetting_fLightLODStartFade_Display()
 {
     DAT_0106fc4c.FUN_0043b950(&DAT_00dc2114, DAT_0106f970);
     atexit(FUN_00d885e0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fLightLODRange'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fLightLODRange'')
-void FUN_00c8d150()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fLightLODRange()
 {
     DAT_0106fbcc.FUN_00430ff0(&DAT_00dc2130, DAT_00dc2148);
     atexit(FUN_00d88240);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fLightLODMinStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fLightLODMinStartFade'')
-void FUN_00c8d180()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fLightLODMinStartFade()
 {
     DAT_0106f7d0.FUN_00430ff0(&DAT_00dc214c, DAT_00dc216c);
     atexit(FUN_00d88250);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fLightLODMaxStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fLightLODMaxStartFade'')
-void FUN_00c8d1b0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fLightLODMaxStartFade()
 {
     DAT_0106fa0c.FUN_00430ff0(&DAT_00dc2170, DAT_00dc2190);
     atexit(FUN_00d88260);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fShadowLODDefaultStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fShadowLODDefaultStartFade'')
-void FUN_00c8d1e0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fShadowLODDefaultStartFade()
 {
     DAT_0106f79c.FUN_00430ff0(&DAT_00dc2194, DAT_00dc216c);
     atexit(FUN_00d88270);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fShadowLODStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fShadowLODStartFade'')
-void FUN_00c8d210()
+// name: invented
+void InitSetting_fShadowLODStartFade_Display()
 {
     DAT_0106fa84.FUN_0043b950(&DAT_00dc21b8, DAT_0106f7a0);
     atexit(FUN_00d885f0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fShadowLODRange'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fShadowLODRange'')
-void FUN_00c8d240()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fShadowLODRange()
 {
     DAT_0106f924.FUN_00430ff0(&DAT_00dc21d4, DAT_00dc216c);
     atexit(FUN_00d88280);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fShadowLODMinStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fShadowLODMinStartFade'')
-void FUN_00c8d270()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fShadowLODMinStartFade()
 {
     DAT_0106f7b8.FUN_00430ff0(&DAT_00dc21ec, DAT_00dc0bc8);
-    atexit(FUN_00d88290);
+    atexit(Destroy_BSRenderer_fShadowLODMinStartFade);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fShadowLODMaxStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fShadowLODMaxStartFade'')
-void FUN_00c8d2a0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fShadowLODMaxStartFade()
 {
     DAT_0106f6dc.FUN_00430ff0(&DAT_00dc220c, DAT_00dc222c);
-    atexit(FUN_00d882a0);
+    atexit(Destroy_BSRenderer_fShadowLODMaxStartFade);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSpecularLODDefaultStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fSpecularLODDefaultStartFade'')
-void FUN_00c8d2d0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fSpecularLODDefaultStartFade()
 {
     DAT_0106f9b4.FUN_00430ff0(&DAT_00dc2230, DAT_00dc2148);
     atexit(FUN_00d882b0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSpecularLODStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fSpecularLODStartFade'')
-void FUN_00c8d300()
+// name: invented
+void InitSetting_fSpecularLODStartFade_Display()
 {
     DAT_0106fab4.FUN_0043b950(&DAT_00dc2258, DAT_0106f9b8);
     atexit(FUN_00d88600);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSpecularLODRange'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fSpecularLODRange'')
-void FUN_00c8d330()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fSpecularLODRange()
 {
     DAT_0106fb50.FUN_00430ff0(&DAT_00dc2278, DAT_00dc222c);
     atexit(FUN_00d882c0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSpecularLODMinStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fSpecularLODMinStartFade'')
-void FUN_00c8d360()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fSpecularLODMinStartFade()
 {
     DAT_0106f960.FUN_00430ff0(&DAT_00dc2294, DAT_00dc216c);
     atexit(FUN_00d882d0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSpecularLODMaxStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fSpecularLODMaxStartFade'')
-void FUN_00c8d390()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fSpecularLODMaxStartFade()
 {
     DAT_0106f6f4.FUN_00430ff0(&DAT_00dc22b8, DAT_00db8d10);
     atexit(FUN_00d882e0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fEnvMapLODStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fEnvMapLODStartFade'')
-void FUN_00c8d3c0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fEnvMapLODStartFade()
 {
     DAT_0106f898.FUN_00430ff0(&DAT_00dc22dc, DAT_00dc22f0);
     atexit(FUN_00d882f0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fEnvMapLODEnd'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fEnvMapLODEnd'')
-void FUN_00c8d3f0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fEnvMapLODEnd()
 {
     DAT_0106f90c.FUN_00430ff0(&DAT_00dc22f4, DAT_00dc2308);
     atexit(FUN_00d88300);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fEyeEnvMapLODStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fEyeEnvMapLODStartFade'')
-void FUN_00c8d420()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fEyeEnvMapLODStartFade()
 {
     DAT_0106f688.FUN_00430ff0(&DAT_00dc230c, DAT_00dc2324);
     atexit(FUN_00d88310);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fEyeEnvMapLODEnd'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fEyeEnvMapLODEnd'')
-void FUN_00c8d450()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fEyeEnvMapLODEnd()
 {
     DAT_0106f814.FUN_00430ff0(&DAT_00dc2328, DAT_00dc2340);
     atexit(FUN_00d88320);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fDecalLODStart'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fDecalLODStart'')
-void FUN_00c8d480()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fDecalLODStart()
 {
     DAT_0106fcb4.FUN_00430ff0(&DAT_00dc2344, DAT_00dc2358);
     atexit(FUN_00d88330);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fDecalLODStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fDecalLODStartFade'')
-void FUN_00c8d4b0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fDecalLODStartFade()
 {
     DAT_0106f7f0.FUN_0043b950(&DAT_00dc235c, DAT_00db4cd4);
     atexit(FUN_00d88610);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fDecalLODEnd'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fDecalLODEnd'')
-void FUN_00c8d4e0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fDecalLODEnd()
 {
     DAT_0106f948.FUN_0043b950(&DAT_00dc2370, DAT_00dc22f0);
     atexit(FUN_00d88620);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSkinnedDecalLODStart'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fSkinnedDecalLODStart'')
-void FUN_00c8d510()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fSkinnedDecalLODStart()
 {
     DAT_0106faa4.FUN_00430ff0(&DAT_00dc2384, DAT_00dc222c);
-    atexit(FUN_00d88340);
+    atexit(Destroy_BSRenderer_fSkinnedDecalLODStart);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSkinnedDecalLODStartFade'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fSkinnedDecalLODStartFade'')
-void FUN_00c8d540()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fSkinnedDecalLODStartFade()
 {
     DAT_0106f820.FUN_00430ff0(&DAT_00dc23a0, DAT_00dc2148);
-    atexit(FUN_00d88350);
+    atexit(Destroy_BSRenderer_fSkinnedDecalLODStartFade);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fSkinnedDecalLODEnd'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fSkinnedDecalLODEnd'')
-void FUN_00c8d570()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fSkinnedDecalLODEnd()
 {
     DAT_0106f868.FUN_00430ff0(&DAT_00dc23bc, DAT_00dc2358);
-    atexit(FUN_00d88360);
+    atexit(Destroy_BSRenderer_fSkinnedDecalLODEnd);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fLandLOFadeSeconds'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fLandLOFadeSeconds'')
-void FUN_00c8d610()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fLandLOFadeSeconds()
 {
     DAT_0106fafc.FUN_00430ff0(&DAT_00dc2424, DAT_00dbe7b8);
-    atexit(FUN_00d883a0);
+    atexit(Destroy_BSRenderer_fLandLOFadeSeconds);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fInterfaceTintR'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fInterfaceTintR'')
-void FUN_00c8d920()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fInterfaceTintR()
 {
     DAT_0106fb14.FUN_00430ff0(&DAT_00dc26b8, DAT_00dc26d4);
     atexit(FUN_00d884b0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fInterfaceTintG'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fInterfaceTintG'')
-void FUN_00c8d950()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fInterfaceTintG()
 {
     DAT_0106fcd8.FUN_00430ff0(&DAT_00dc26d8, DAT_00dc26f4);
     atexit(FUN_00d884c0);
 }
 
 // pdb: `dynamic initializer for 'Renderer::fInterfaceTintB'' | Renderer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'BSRenderer::fInterfaceTintB'')
-void FUN_00c8d980()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_Renderer_fInterfaceTintB()
 {
     DAT_0106f8f4.FUN_00430ff0(&DAT_00dc26f8, DAT_00dc2714);
     atexit(FUN_00d884d0);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fSurfaceTileSize'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8eb00()
+void Init_TESWaterSystem_fSurfaceTileSize()
 {
     DAT_0106fdfc.FUN_00430ff0(&DAT_00dc2f90, DAT_00db97e0);
-    atexit(FUN_00d88b80);
+    atexit(Destroy_TESWaterSystem_fSurfaceTileSize);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fTileTextureDivisor'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8eb30()
+void Init_TESWaterSystem_fTileTextureDivisor()
 {
     DAT_0106ffa8.FUN_00430ff0(&DAT_00dc2fa8, DAT_00dc2fc4);
-    atexit(FUN_00d88b90);
+    atexit(Destroy_TESWaterSystem_fTileTextureDivisor);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fWadingWaterQuadSize'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ed40()
+void Init_TESWaterSystem_fWadingWaterQuadSize()
 {
     DAT_0106fe3c.FUN_00430ff0(&DAT_00dc3178, DAT_00db97e0);
     atexit(FUN_00d88c90);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fWadingWaterTextureRes'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ed70()
+void Init_TESWaterSystem_fWadingWaterTextureRes()
 {
     DAT_0106ff80.FUN_00430ff0(&DAT_00dc3194, DAT_00dc31b4);
-    atexit(FUN_00d88ca0);
+    atexit(Destroy_TESWaterSystem_fWadingWaterTextureRes);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fWaterGroupHeightRange'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8eda0()
+void Init_TESWaterSystem_fWaterGroupHeightRange()
 {
     DAT_0106fd68.FUN_00430ff0(&DAT_00dc31b8, DAT_00db8ea4);
-    atexit(FUN_00d88cb0);
+    atexit(Destroy_TESWaterSystem_fWaterGroupHeightRange);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fExteriorWaterReflectionThreshold'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ee10()
+void Init_TESWaterSystem_fExteriorWaterReflectionThreshold()
 {
     DAT_0106fda4.FUN_00430ff0(&DAT_00dc3220, DAT_00dc222c);
-    atexit(FUN_00d88ce0);
+    atexit(Destroy_TESWaterSystem_fExteriorWaterReflectionThreshold);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fInteriorWaterReflectionThreshold'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8ee40()
+void Init_TESWaterSystem_fInteriorWaterReflectionThreshold()
 {
     DAT_0106ff1c.FUN_00430ff0(&DAT_00dc3248, DAT_00db8ea4);
-    atexit(FUN_00d88cf0);
+    atexit(Destroy_TESWaterSystem_fInteriorWaterReflectionThreshold);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fNearWaterUnderFreq'' | TESWater.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8ef40()
+void Init_TESWaterSystem_fNearWaterUnderFreq()
 {
     DAT_0106ff4c.FUN_00430ff0(&DAT_00dc330c, DAT_00db8b4c);
     atexit(FUN_00d88d60);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fNearWaterUnderVolMult'' | TESWater.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8ef70()
+void Init_TESWaterSystem_fNearWaterUnderVolMult()
 {
     DAT_0106ffb4.FUN_00430ff0(&DAT_00dc332c, DAT_00db8888);
     atexit(FUN_00d88d70);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fNearWaterIndoorTol'' | TESWater.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8efa0()
+void Init_TESWaterSystem_fNearWaterIndoorTol()
 {
     DAT_0106febc.FUN_00430ff0(&DAT_00dc3350, DAT_00dc31b4);
     atexit(FUN_00d88d80);
 }
 
 // pdb: `dynamic initializer for 'TESWaterSystem::fNearWaterOutdoorTol'' | TESWater.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c8efd0()
+void Init_TESWaterSystem_fNearWaterOutdoorTol()
 {
     DAT_0106fe88.FUN_00430ff0(&DAT_00dc3370, DAT_00dbf408);
     atexit(FUN_00d88d90);
 }
 
 // pdb: `dynamic initializer for 'fRefractionWaterPlaneBias'' | TESWater.obj | fnv360_0822_debug, ustr, high
-void FUN_00c8f0f0()
+void Init_fRefractionWaterPlaneBias()
 {
     DAT_0106fef0.FUN_00430ff0(&DAT_00dc33b4, DAT_00db886c);
-    atexit(FUN_00d88db0);
+    atexit(Destroy_fRefractionWaterPlaneBias);
 }
 
 // pdb: `dynamic initializer for 'TESGrass::fWaveOffsetRange'' | TESGrass.obj | fnv360_0822_debug, ustr, high
-void FUN_00c94b90()
+// name: invented
+void InitSetting_fWaveOffsetRange_Grass()
 {
     DAT_01070594.FUN_00430ff0(&DAT_00dc75e4, DAT_00dc75fc);
     atexit(FUN_00d89950);
 }
 
 // pdb: `dynamic initializer for 'fFlickerMovement'' | TESLight.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c95450()
+void Init_fFlickerMovement()
 {
     DAT_01070714.FUN_00430ff0(&DAT_00dc8344, DAT_00dc8368);
     atexit(FUN_00d899c0);
 }
 
 // pdb: `dynamic initializer for 'ATTENUATION_SETTINGS::fLinearValue'' | TESLight.obj | fnv360_0822_debug, ustr, high
-void FUN_00c954c0()
+void Init_ATTENUATION_SETTINGS_fLinearValue()
 {
     DAT_010707c4.FUN_00430ff0(&DAT_00dc83b0, DAT_00db886c);
     atexit(FUN_00d899f0);
 }
 
 // pdb: `dynamic initializer for 'ATTENUATION_SETTINGS::fQuadraticValue'' | TESLight.obj | fnv360_0822_debug, ustr, high
-void FUN_00c954f0()
+void Init_ATTENUATION_SETTINGS_fQuadraticValue()
 {
     DAT_0107077c.FUN_00430ff0(&DAT_00dc83d0, DAT_00dbe7b4);
     atexit(FUN_00d89a00);
 }
 
 // pdb: `dynamic initializer for 'fLandTextureTilingMult'' | TESLand.obj | fnv360_0822_debug, ustr, high
-void FUN_00c96f00()
+void Init_fLandTextureTilingMult()
 {
     DAT_0107140c.FUN_00430ff0(&DAT_00dccbfc, DAT_00dbcbd0);
     atexit(FUN_00d89b90);
 }
 
 // pdb: `dynamic initializer for 'fTexturePctThreshold'' | TESLand.obj | fnv360_0822_debug, ustr, high
-void FUN_00c96fb0()
+void Init_fTexturePctThreshold()
 {
     DAT_01071418.FUN_00430ff0(&DAT_00dccc98, DAT_00db8b4c);
     atexit(FUN_00d89be0);
 }
 
 // pdb: `dynamic initializer for 'fGrassMinStartFadeDistance'' | TESTerrainLODManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97a90()
+void Init_fGrassMinStartFadeDistance()
 {
     DAT_010717d0.FUN_00430ff0(&DAT_00dcf5ac, DAT_00dcf5d0);
     atexit(FUN_00d89e20);
 }
 
 // pdb: `dynamic initializer for 'fGrassMaxStartFadeDistance'' | TESTerrainLODManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97ac0()
+void Init_fGrassMaxStartFadeDistance()
 {
     DAT_010717f8.FUN_00430ff0(&DAT_00dcf5d4, DAT_00dcf5f8);
     atexit(FUN_00d89e30);
 }
 
 // pdb: `dynamic initializer for 'fGrassDefaultStartFadeDistance'' | TESTerrainLODManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97af0()
+void Init_fGrassDefaultStartFadeDistance()
 {
     DAT_010717ec.FUN_00430ff0(&DAT_00dcf5fc, DAT_00dcf624);
     atexit(FUN_00d89e40);
 }
 
 // pdb: `dynamic initializer for 'fGrassFadeRange'' | TESTerrainLODManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97b20()
+void Init_fGrassFadeRange()
 {
     DAT_010717c0.FUN_00430ff0(&DAT_00dcf628, DAT_00db4cd4);
     atexit(FUN_00d89e50);
 }
 
 // pdb: `dynamic initializer for 'fGrassStartFadeDistance'' | TESTerrainLODManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97b50()
+// name: invented
+void InitSetting_fGrassStartFadeDistance_Grass()
 {
     DAT_0107177c.FUN_0043b950(&DAT_00dcf640, DAT_010717f0);
     atexit(FUN_00d89e60);
 }
 
 // pdb: `dynamic initializer for 'fGrassWindMagnitudeMin'' | TESTerrainLODManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97ba0()
+void Init_fGrassWindMagnitudeMin()
 {
     DAT_010717b4.FUN_00430ff0(&DAT_00dcf674, DAT_00db954c);
     atexit(FUN_00d89e80);
 }
 
 // pdb: `dynamic initializer for 'fGrassWindMagnitudeMax'' | TESTerrainLODManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00c97bd0()
+void Init_fGrassWindMagnitudeMax()
 {
     DAT_0107182c.FUN_00430ff0(&DAT_00dcf694, DAT_00dcf6b4);
     atexit(FUN_00d89e90);
 }
 
 // pdb: `dynamic initializer for 'fQuestScriptDelayTime'' | TESScript.obj | fnv360_0822_debug, ustr, high
-void FUN_00c98b60()
+void Init_fQuestScriptDelayTime()
 {
     DAT_01071b84.FUN_00430ff0(&DAT_00dd4074, DAT_00db954c);
     atexit(FUN_00d89fc0);
 }
 
 // pdb: `dynamic initializer for 'fCameraCasterFadeSittingRadius'' | CameraCaster.obj | fnv360_0822_debug, ustr, high
-void FUN_00c9c250()
+void Init_fCameraCasterFadeSittingRadius()
 {
     DAT_01072748.FUN_00430ff0(&DAT_00de6e84, DAT_00dc2324);
     atexit(FUN_00d8a2f0);
 }
 
 // pdb: `dynamic initializer for 'fLandFriction'' | CellMopp.obj | fnv360_0822_debug, ustr, high
-void FUN_00c9c2d0()
+void Init_fLandFriction()
 {
     DAT_0107278c.FUN_00430ff0(&DAT_00de70a4, DAT_00db9510);
     atexit(FUN_00d8a330);
 }
 
 // pdb: `dynamic initializer for 'fMinSoundVel'' | FOCollisionListener.obj | fnv360_0822_debug, ustr, high
-void FUN_00c9c500()
+void Init_fMinSoundVel()
 {
     DAT_010727f4.FUN_00430ff0(&DAT_00de7114, DAT_00db8ea4);
     atexit(FUN_00d8a340);
 }
 
 // pdb: `dynamic initializer for 'BlendHit::fKnockDownTime'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9d2e0()
+void Init_BlendHit_fKnockDownTime()
 {
     DAT_01072c04.FUN_00575370(&DAT_00de7740, DAT_00dbea4c);
     atexit(FUN_00d8a400);
 }
 
 // pdb: `dynamic initializer for 'BlendHit::fMinVelGain'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9d310()
+void Init_BlendHit_fMinVelGain()
 {
     DAT_01072b4c.FUN_00575370(&DAT_00de7754, DAT_00dc0a84);
     atexit(FUN_00d8a410);
 }
 
 // pdb: `dynamic initializer for 'BlendHit::fMinHeirGain'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9d340()
+void Init_BlendHit_fMinHeirGain()
 {
     DAT_01072db8.FUN_00575370(&DAT_00de7764, DAT_00db8b4c);
     atexit(FUN_00d8a420);
 }
 
 // pdb: `dynamic initializer for 'BlendDefault::fHighTrans'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9d9f0()
+void Init_BlendDefault_fHighTrans()
 {
     DAT_01072d70.FUN_00575370(&DAT_00de7af0, DAT_00de7b04);
     atexit(FUN_00d8a750);
 }
 
 // pdb: `dynamic initializer for 'BlendDefault::fHighRot'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9da20()
+void Init_BlendDefault_fHighRot()
 {
     DAT_01072d04.FUN_00575370(&DAT_00de7b08, DAT_00dc1c7c);
     atexit(FUN_00d8a760);
 }
 
 // pdb: `dynamic initializer for 'BlendDefault::fLowTrans'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9da50()
+void Init_BlendDefault_fLowTrans()
 {
     DAT_01072dc4.FUN_00575370(&DAT_00de7b1c, DAT_00db9254);
     atexit(FUN_00d8a770);
 }
 
 // pdb: `dynamic initializer for 'BlendDefault::fLowRot'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9da80()
+void Init_BlendDefault_fLowRot()
 {
     DAT_01072b98.FUN_00575370(&DAT_00de7b30, DAT_00dbe620);
     atexit(FUN_00d8a780);
 }
 
 // pdb: `dynamic initializer for 'BlendDefault::fPassOutTime'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9dab0()
+void Init_BlendDefault_fPassOutTime()
 {
     DAT_01072d64.FUN_00575370(&DAT_00de7b40, DAT_00db9220);
     atexit(FUN_00d8a790);
 }
 
 // pdb: `dynamic initializer for 'BlendDefault::fPassOutForce'' | XBlendSettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00c9dae0()
+void Init_BlendDefault_fPassOutForce()
 {
     DAT_01072de8.FUN_00575370(&DAT_00de7b58, DAT_00de7b70);
     atexit(FUN_00d8a7a0);
 }
 
 // pdb: `dynamic initializer for 'Sun::fSunBaseSize'' | Sun.obj | fnv360_0822_debug, ustr, high
-void FUN_00c9f520()
+void Init_Sun_fSunBaseSize()
 {
     DAT_0107312c.FUN_00430ff0(&DAT_00de80e0, DAT_00dc0a88);
     atexit(FUN_00d8a960);
 }
 
 // pdb: `dynamic initializer for 'Sun::fSunGlareSize'' | Sun.obj | fnv360_0822_debug, ustr, high
-void FUN_00c9f550()
+void Init_Sun_fSunGlareSize()
 {
     DAT_01073108.FUN_00430ff0(&DAT_00de80f8, DAT_00dca964);
     atexit(FUN_00d8a970);
 }
 
 // pdb: `dynamic initializer for 'fMenuBackgroundOpacity'' | MenuGamesettings.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ccab50()
+void Init_fMenuBackgroundOpacity()
 {
     DAT_01073290.FUN_00430ff0(&DAT_00df40bc, DAT_00de20b0);
     atexit(FUN_00d90ad0);
 }
 
 // pdb: `dynamic initializer for 'BSFaceGenManager::fLodDistance'' | BSFaceGenManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00cdf3e0()
+void Init_BSFaceGenManager_fLodDistance()
 {
     DAT_01073b34.FUN_00430ff0(&DAT_00dfc010, DAT_00dc2148);
     atexit(FUN_00d948d0);
 }
 
 // pdb: `dynamic initializer for 'BSFaceGenManager::fTalkingDistance'' | BSFaceGenManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00cdf410()
+void Init_BSFaceGenManager_fTalkingDistance()
 {
     DAT_01073b40.FUN_00430ff0(&DAT_00dfc024, DAT_00db4cd0);
     atexit(FUN_00d948e0);
 }
 
 // pdb: `dynamic initializer for 'BSTreeManager::fTreeForceLLA'' | BSTreeManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cdff00()
+void Init_BSTreeManager_fTreeForceLLA()
 {
     DAT_01073cec.FUN_00430ff0(&DAT_00dfcb60, DAT_00db38b8);
     atexit(FUN_00d949c0);
 }
 
 // pdb: `dynamic initializer for 'BSTreeManager::fTreeForceCS'' | BSTreeManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cdff30()
+void Init_BSTreeManager_fTreeForceCS()
 {
     DAT_01073ca8.FUN_00430ff0(&DAT_00dfcb78, DAT_00db38b8);
     atexit(FUN_00d949d0);
 }
 
 // pdb: `dynamic initializer for 'BSTreeManager::fTreeForceBranchDimming'' | BSTreeManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cdff60()
+void Init_BSTreeManager_fTreeForceBranchDimming()
 {
     DAT_01073d0c.FUN_00430ff0(&DAT_00dfcb90, DAT_00db38b8);
     atexit(FUN_00d949e0);
 }
 
 // pdb: `dynamic initializer for 'BSTreeManager::fTreeForceLeafDimming'' | BSTreeManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cdff90()
+void Init_BSTreeManager_fTreeForceLeafDimming()
 {
     DAT_01073cb8.FUN_00430ff0(&DAT_00dfcbb4, DAT_00db38b8);
     atexit(FUN_00d949f0);
 }
 
 // pdb: `dynamic initializer for 'BSTreeManager::fTreeForceMinBudAngle'' | BSTreeManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cdffc0()
+void Init_BSTreeManager_fTreeForceMinBudAngle()
 {
     DAT_01073c44.FUN_00430ff0(&DAT_00dfcbd4, DAT_00db38b8);
     atexit(FUN_00d94a00);
 }
 
 // pdb: `dynamic initializer for 'BSTreeManager::fTreeForceMaxBudAngle'' | BSTreeManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cdfff0()
+void Init_BSTreeManager_fTreeForceMaxBudAngle()
 {
     DAT_01073c2c.FUN_00430ff0(&DAT_00dfcbf4, DAT_00db38b8);
     atexit(FUN_00d94a10);
 }
 
 // pdb: `dynamic initializer for 'fPOVSmootherAvoidNodeCost'' | PathSmootherPOV.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce49b0()
+void Init_fPOVSmootherAvoidNodeCost()
 {
     DAT_0107465c.FUN_00430ff0(&DAT_00e01388, DAT_00db9a04);
     atexit(FUN_00d952e0);
 }
 
 // pdb: `dynamic initializer for 'fObstacleUpdateDeltaWhenUnknown'' | NavMeshObstacleManager.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce4c20()
+void Init_fObstacleUpdateDeltaWhenUnknown()
 {
     DAT_010746b4.FUN_00430ff0(&DAT_00e01dcc, DAT_00db954c);
-    atexit(FUN_00d95310);
+    atexit(Destroy_fObstacleUpdateDeltaWhenUnknown);
 }
 
 // pdb: `dynamic initializer for 'fFindClosestEdgesRadius'' | Pathfind.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce4fc0()
+void Init_fFindClosestEdgesRadius()
 {
     DAT_0107491c.FUN_00430ff0(&DAT_00e02168, DAT_00dc31b4);
     atexit(FUN_00d953c0);
 }
 
 // pdb: `dynamic initializer for 'fSplitDistanceMult'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce5f80()
+void Init_fSplitDistanceMult()
 {
     DAT_010758a0.FUN_0043b950(&DAT_00e0307c, DAT_00e010d8);
     atexit(FUN_00d95610);
 }
 
 // pdb: `dynamic initializer for 'fMorphStartDistanceMult'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce5fb0()
+void Init_fMorphStartDistanceMult()
 {
     DAT_01075908.FUN_00430ff0(&DAT_00e030a0, DAT_00db9254);
     atexit(FUN_00d95620);
 }
 
 // pdb: `dynamic initializer for 'fMorphEndDistanceMult'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce5fe0()
+void Init_fMorphEndDistanceMult()
 {
     DAT_01075894.FUN_00430ff0(&DAT_00e030c8, DAT_00dc3594);
     atexit(FUN_00d95630);
 }
 
 // pdb: `dynamic initializer for 'fBlockLoadDistance'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'fBlockLevel0Distance'')
-void FUN_00ce6010()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fBlockLoadDistance()
 {
     DAT_0107592c.FUN_0043b950(&DAT_00e030f0, DAT_00e03114);
     atexit(FUN_00d95640);
 }
 
 // pdb: `dynamic initializer for 'fDefaultBlockLoadDistanceLow'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6040()
+void Init_fDefaultBlockLoadDistanceLow()
 {
     DAT_010758c8.FUN_00430ff0(&DAT_00e03118, DAT_00e03144);
     atexit(FUN_00d95650);
 }
 
 // pdb: `dynamic initializer for 'fLowBlockLoadDistanceLow'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6070()
+void Init_fLowBlockLoadDistanceLow()
 {
     DAT_01075888.FUN_00430ff0(&DAT_00e03148, DAT_00e03170);
     atexit(FUN_00d95660);
 }
 
 // pdb: `dynamic initializer for 'fHighBlockLoadDistanceLow'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce60a0()
+void Init_fHighBlockLoadDistanceLow()
 {
     DAT_010758ac.FUN_00430ff0(&DAT_00e03174, DAT_00e031a0);
     atexit(FUN_00d95670);
 }
 
 // pdb: `dynamic initializer for 'fBlockLoadDistanceLow'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'fBlockLevel1Distance'')
-void FUN_00ce60d0()
+// name: invented
+void InitSetting_fBlockLoadDistanceLow_TerrainManager()
 {
     DAT_010758e0.FUN_0043b950(&DAT_00e031a4, DAT_010758cc);
     atexit(FUN_00d95680);
 }
 
 // pdb: `dynamic initializer for 'fDefaultTreeLoadDistance'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6100()
+void Init_fDefaultTreeLoadDistance()
 {
     DAT_01075920.FUN_00430ff0(&DAT_00e031cc, DAT_00e03170);
     atexit(FUN_00d95690);
 }
 
 // pdb: `dynamic initializer for 'fLowTreeLoadDistance'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6130()
+void Init_fLowTreeLoadDistance()
 {
     DAT_010758ec.FUN_00430ff0(&DAT_00e031f4, DAT_00dc27f8);
     atexit(FUN_00d956a0);
 }
 
 // pdb: `dynamic initializer for 'fHighTreeLoadDistance'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6160()
+void Init_fHighTreeLoadDistance()
 {
     DAT_010758d4.FUN_00430ff0(&DAT_00e03218, DAT_00e03240);
     atexit(FUN_00d956b0);
 }
 
 // pdb: `dynamic initializer for 'fTreeLoadDistance'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce6190()
+// name: invented
+void InitSetting_fTreeLoadDistance_TerrainManager()
 {
     DAT_01075938.FUN_0043b950(&DAT_00e03244, DAT_01075924);
     atexit(FUN_00d956c0);
 }
 
 // pdb: `dynamic initializer for 'fDetailTextureScale'' | BGSTerrainNode.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce61c0()
+void Init_fDetailTextureScale()
 {
     DAT_010758b8.FUN_00430ff0(&DAT_00e03268, DAT_00db886c);
     atexit(FUN_00d956d0);
 }
 
 // pdb: `dynamic initializer for 'fMenuPackerBufferSize'' | BGSMenuPacker.obj | fnv360_0822_debug, ustr, low, conflict (bridge: `dynamic initializer for 'NiTCBPosKeyregisterloaderreturn'')
-void FUN_00ce62d0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fMenuPackerBufferSize()
 {
     DAT_01075964.FUN_00430ff0(&DAT_00e033e0, DAT_00db8d0c);
     atexit(FUN_00d95700);
 }
 
 // pdb: `dynamic initializer for 'fMenuPackerOverflowZone'' | BGSMenuPacker.obj | fnv360_0822_debug, ustr, low, conflict (bridge: `dynamic initializer for 'NiTCBRotKeyregisterloaderreturn'')
-void FUN_00ce6300()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fMenuPackerOverflowZone()
 {
     DAT_01075954.FUN_00430ff0(&DAT_00e03404, DAT_00dbe7b8);
     atexit(FUN_00d95710);
@@ -2532,63 +2578,63 @@ void FUN_00ce6a30()
 }
 
 // pdb: `dynamic initializer for 'fActivatePickSphereRadius'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6a60()
+void Init_fActivatePickSphereRadius()
 {
     DAT_01075bf8.FUN_00430ff0(&DAT_00e03c70, DAT_00dbe7b4);
     atexit(FUN_00d95850);
 }
 
 // pdb: `dynamic initializer for 'fKeyRepeatTime'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6ab0()
+void Init_fKeyRepeatTime()
 {
     DAT_01075bc8.FUN_00430ff0(&DAT_00e03cbc, DAT_00dc2148);
     atexit(FUN_00d95870);
 }
 
 // pdb: `dynamic initializer for 'fKeyRepeatInterval'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6ae0()
+void Init_fKeyRepeatInterval()
 {
     DAT_01075c04.FUN_00430ff0(&DAT_00e03cd8, DAT_00dcf7dc);
     atexit(FUN_00d95880);
 }
 
 // pdb: `dynamic initializer for 'fMenuPlayerLightAmbientRed'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6b30()
+void Init_fMenuPlayerLightAmbientRed()
 {
     DAT_01075c5c.FUN_00430ff0(&DAT_00e03d10, DAT_00dbea4c);
     atexit(FUN_00d958a0);
 }
 
 // pdb: `dynamic initializer for 'fMenuPlayerLightAmbientGreen'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6b60()
+void Init_fMenuPlayerLightAmbientGreen()
 {
     DAT_01075bec.FUN_00430ff0(&DAT_00e03d38, DAT_00dbea4c);
     atexit(FUN_00d958b0);
 }
 
 // pdb: `dynamic initializer for 'fMenuPlayerLightAmbientBlue'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6b90()
+void Init_fMenuPlayerLightAmbientBlue()
 {
     DAT_01075ba4.FUN_00430ff0(&DAT_00e03d60, DAT_00dbea4c);
     atexit(FUN_00d958c0);
 }
 
 // pdb: `dynamic initializer for 'fMenuPlayerLightDiffuseRed'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6bc0()
+void Init_fMenuPlayerLightDiffuseRed()
 {
     DAT_01075c9c.FUN_00430ff0(&DAT_00e03d88, DAT_00de20b0);
     atexit(FUN_00d958d0);
 }
 
 // pdb: `dynamic initializer for 'fMenuPlayerLightDiffuseGreen'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6bf0()
+void Init_fMenuPlayerLightDiffuseGreen()
 {
     DAT_01075c2c.FUN_00430ff0(&DAT_00e03db0, DAT_00de20b0);
     atexit(FUN_00d958e0);
 }
 
 // pdb: `dynamic initializer for 'fMenuPlayerLightDiffuseBlue'' | InterfaceManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce6c20()
+void Init_fMenuPlayerLightDiffuseBlue()
 {
     DAT_01075b5c.FUN_00430ff0(&DAT_00e03dd8, DAT_00de20b0);
     atexit(FUN_00d958f0);
@@ -2602,35 +2648,35 @@ void FUN_00ce6cd0()
 }
 
 // pdb: `dynamic initializer for 'fCreditsScrollSpeed'' | CreditsMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce7a30()
+void Init_fCreditsScrollSpeed()
 {
     DAT_0107611c.FUN_00430ff0(&DAT_00e04fa8, DAT_00dcd2ac);
     atexit(FUN_00d95a00);
 }
 
 // pdb: `dynamic initializer for 'fHackingMinSkillEasy'' | HackingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce7df0()
+void Init_fHackingMinSkillEasy()
 {
     DAT_0107626c.FUN_00430ff0(&DAT_00e05448, DAT_00de20ac);
     atexit(FUN_00d95a30);
 }
 
 // pdb: `dynamic initializer for 'fHackingMinSkillAverage'' | HackingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce7e20()
+void Init_fHackingMinSkillAverage()
 {
     DAT_01076280.FUN_00430ff0(&DAT_00e05468, DAT_00dcf7dc);
     atexit(FUN_00d95a40);
 }
 
 // pdb: `dynamic initializer for 'fHackingMinSkillHard'' | HackingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce7e50()
+void Init_fHackingMinSkillHard()
 {
     DAT_010761f0.FUN_00430ff0(&DAT_00e05488, DAT_00dcd610);
     atexit(FUN_00d95a50);
 }
 
 // pdb: `dynamic initializer for 'fHackingMinSkillVeryHard'' | HackingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce7e80()
+void Init_fHackingMinSkillVeryHard()
 {
     DAT_01076250.FUN_00430ff0(&DAT_00e054a8, DAT_00dc0bc8);
     atexit(FUN_00d95a60);
@@ -2644,1036 +2690,1044 @@ void FUN_00ce8070()
 }
 
 // pdb: `dynamic initializer for 'HUDMainMenu::fHUDShakeMult'' | HUDMainMenu.obj | fnv360_0822_debug, ustr, low
-void FUN_00ce80a0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_HUDMainMenu_fHUDShakeMult()
 {
     DAT_01076330.FUN_00430ff0(&DAT_00e05eac, DAT_00db8ea4);
     atexit(FUN_00d95b10);
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::fLoadingTextUpdateInterval'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce8820()
+void Init_LoadingMenu_fLoadingTextUpdateInterval()
 {
     DAT_01076a04.FUN_00430ff0(&DAT_00e064c0, DAT_00db8ea4);
     atexit(FUN_00d95be0);
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::fLoadingBkgdUpdateInterval'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce8850()
+void Init_LoadingMenu_fLoadingBkgdUpdateInterval()
 {
     DAT_01076a7c.FUN_00430ff0(&DAT_00e064e4, DAT_00db8ea4);
     atexit(FUN_00d95bf0);
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::fMainMenuBkgdUpdateInterval'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce8880()
+void Init_LoadingMenu_fMainMenuBkgdUpdateInterval()
 {
     DAT_01076a6c.FUN_00430ff0(&DAT_00e06508, DAT_00db8ea4);
     atexit(FUN_00d95c00);
 }
 
 // pdb: `dynamic initializer for 'LoadingMenu::fLoadingInitUpdateInterval'' | LoadingMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce88b0()
+void Init_LoadingMenu_fLoadingInitUpdateInterval()
 {
     DAT_01076a40.FUN_00430ff0(&DAT_00e0652c, DAT_00db954c);
     atexit(FUN_00d95c10);
 }
 
 // pdb: `dynamic initializer for 'RaceSexMenu::fStartingZoom'' | RaceSexMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce92a0()
+void Init_RaceSexMenu_fStartingZoom()
 {
     DAT_01076e60.FUN_00430ff0(&DAT_00e07488, DAT_00db9254);
     atexit(FUN_00d95df0);
 }
 
 // pdb: `dynamic initializer for 'fRSMFaceSliderDefaultMin'' | RaceSexMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce92d0()
+void Init_fRSMFaceSliderDefaultMin()
 {
     DAT_01076e40.FUN_00430ff0(&DAT_00e074a4, DAT_00e074c8);
     atexit(FUN_00d95e00);
 }
 
 // pdb: `dynamic initializer for 'fRSMFaceSliderDefaultMax'' | RaceSexMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce9300()
+void Init_fRSMFaceSliderDefaultMax()
 {
     DAT_01076e70.FUN_00430ff0(&DAT_00e074cc, DAT_00db954c);
     atexit(FUN_00d95e10);
 }
 
 // pdb: `dynamic initializer for 'fGammaMin'' | StartMenu.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce9bd0()
+void Init_fGammaMin()
 {
     DAT_01077130.FUN_00430ff0(&DAT_00e08328, DAT_00e0833c);
     atexit(FUN_00d95f70);
 }
 
 // pdb: `dynamic initializer for 'fGammaMax'' | StartMenu.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce9c00()
+void Init_fGammaMax()
 {
     DAT_01077108.FUN_00430ff0(&DAT_00e08340, DAT_00db91a0);
     atexit(FUN_00d95f80);
 }
 
 // pdb: `dynamic initializer for 'fObjectLODMax'' | StartMenu.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce9c60()
+void Init_fObjectLODMax()
 {
     DAT_01077120.FUN_00430ff0(&DAT_00e08368, DAT_00dbe7b8);
     atexit(FUN_00d95fa0);
 }
 
 // pdb: `dynamic initializer for 'fObjectLODDefault'' | StartMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce9c90()
+void Init_fObjectLODDefault()
 {
     DAT_01077114.FUN_00430ff0(&DAT_00e0837c, DAT_00db954c);
     atexit(FUN_00d95fb0);
 }
 
 // pdb: `dynamic initializer for 'fItemLODMax'' | StartMenu.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce9cf0()
+void Init_fItemLODMax()
 {
     DAT_010771a0.FUN_00430ff0(&DAT_00e083a4, DAT_00dbe7b8);
     atexit(FUN_00d95fd0);
 }
 
 // pdb: `dynamic initializer for 'fItemLODDefault'' | StartMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ce9d20()
+void Init_fItemLODDefault()
 {
     DAT_0107714c.FUN_00430ff0(&DAT_00e083b4, DAT_00dbcbd0);
     atexit(FUN_00d95fe0);
 }
 
 // pdb: `dynamic initializer for 'fActorLODMin'' | StartMenu.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce9d50()
+void Init_fActorLODMin()
 {
     DAT_010770e4.FUN_00430ff0(&DAT_00e083c8, DAT_00dbcbd0);
     atexit(FUN_00d95ff0);
 }
 
 // pdb: `dynamic initializer for 'fActorLODMax'' | StartMenu.obj | fnv360_0822_debug, ustr, high
-void FUN_00ce9d80()
+void Init_fActorLODMax()
 {
     DAT_010770c8.FUN_00430ff0(&DAT_00e083dc, DAT_00dbe7b8);
     atexit(FUN_00d96000);
 }
 
 // pdb: `dynamic initializer for 'fActorLODDefault'' | StartMenu.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'fMouseHeadingSensitivityMin'')
-void FUN_00ce9db0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fActorLODDefault()
 {
     DAT_010771b4.FUN_00430ff0(&DAT_00e083f0, DAT_00e08408);
     atexit(FUN_00d96010);
 }
 
 // pdb: `dynamic initializer for 'fSurgerySkinScale'' | SurgeryMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea1f0()
+void Init_fSurgerySkinScale()
 {
     DAT_010773c0.FUN_00430ff0(&DAT_00e08918, DAT_00db91dc);
     atexit(FUN_00d96130);
 }
 
 // pdb: `dynamic initializer for 'fSurgerySkinZoom'' | SurgeryMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea220()
+void Init_fSurgerySkinZoom()
 {
     DAT_010773ac.FUN_00430ff0(&DAT_00e08934, DAT_00e08950);
     atexit(FUN_00d96140);
 }
 
 // pdb: `dynamic initializer for 'fSurgerySkinHPos'' | SurgeryMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea250()
+void Init_fSurgerySkinHPos()
 {
     DAT_01077350.FUN_00430ff0(&DAT_00e08954, DAT_00e08970);
     atexit(FUN_00d96150);
 }
 
 // pdb: `dynamic initializer for 'fSurgeryPlayerZoom'' | SurgeryMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea2b0()
+void Init_fSurgeryPlayerZoom()
 {
     DAT_0107730c.FUN_00430ff0(&DAT_00e08990, DAT_00db99c8);
     atexit(FUN_00d96170);
 }
 
 // pdb: `dynamic initializer for 'fSurgeryPlayerDefaultHPos'' | SurgeryMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea2e0()
+void Init_fSurgeryPlayerDefaultHPos()
 {
     DAT_0107736c.FUN_00430ff0(&DAT_00e089b0, DAT_00e089d4);
     atexit(FUN_00d96180);
 }
 
 // pdb: `dynamic initializer for 'fSurgeryPlayerDefaultVPos'' | SurgeryMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea310()
+void Init_fSurgeryPlayerDefaultVPos()
 {
     DAT_01077338.FUN_00430ff0(&DAT_00e089d8, DAT_00e089fc);
     atexit(FUN_00d96190);
 }
 
 // pdb: `dynamic initializer for 'fSurgeryPlayerDefaultScale'' | SurgeryMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea340()
+void Init_fSurgeryPlayerDefaultScale()
 {
     DAT_01077344.FUN_00430ff0(&DAT_00e08a00, DAT_00e08a28);
     atexit(FUN_00d961a0);
 }
 
 // pdb: `dynamic initializer for 'fHUDShudderDefaultFrequencyX'' | FOHUDEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea710()
+void Init_fHUDShudderDefaultFrequencyX()
 {
     DAT_01077570.FUN_00430ff0(&DAT_00e08c4c, DAT_00db91dc);
     atexit(FUN_00d96250);
 }
 
 // pdb: `dynamic initializer for 'fHUDShudderDefaultFrequencyY'' | FOHUDEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea740()
+void Init_fHUDShudderDefaultFrequencyY()
 {
     DAT_01077524.FUN_00430ff0(&DAT_00e08c78, DAT_00db9164);
     atexit(FUN_00d96260);
 }
 
 // pdb: `dynamic initializer for 'fHUDShudderDefaultDuration'' | FOHUDEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea770()
+void Init_fHUDShudderDefaultDuration()
 {
     DAT_0107758c.FUN_00430ff0(&DAT_00e08ca4, DAT_00dc2148);
     atexit(FUN_00d96270);
 }
 
 // pdb: `dynamic initializer for 'fHUDShudderDefaultIntensity'' | FOHUDEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea7a0()
+void Init_fHUDShudderDefaultIntensity()
 {
     DAT_01077598.FUN_00430ff0(&DAT_00e08ccc, DAT_00dbe8fc);
     atexit(FUN_00d96280);
 }
 
 // pdb: `dynamic initializer for 'fBlurRadiusHUD'' | FOHUDEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea800()
+void Init_fBlurRadiusHUD()
 {
     DAT_0107754c.FUN_00430ff0(&DAT_00e08d18, DAT_00dbcbd0);
     atexit(FUN_00d962a0);
 }
 
 // pdb: `dynamic initializer for 'fBlurIntensityHUD'' | FOHUDEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea830()
+void Init_fBlurIntensityHUD()
 {
     DAT_01077580.FUN_00430ff0(&DAT_00e08d34, DAT_00dc1e5c);
     atexit(FUN_00d962b0);
 }
 
 // pdb: `dynamic initializer for 'fBlurRadiusMenus'' | FOHUDEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea890()
+void Init_fBlurRadiusMenus()
 {
     DAT_0107753c.FUN_00430ff0(&DAT_00e08d78, DAT_00dbcbd0);
     atexit(FUN_00d962d0);
 }
 
 // pdb: `dynamic initializer for 'fBlurIntensityMenus'' | FOHUDEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cea8c0()
+void Init_fBlurIntensityMenus()
 {
     DAT_01077564.FUN_00430ff0(&DAT_00e08d98, DAT_00dc1e5c);
     atexit(FUN_00d962e0);
 }
 
 // pdb: `dynamic initializer for 'fScanlineScalePipboy'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaae0()
+void Init_fScanlineScalePipboy()
 {
     DAT_010775b8.FUN_00430ff0(&DAT_00e08f1c, DAT_00dc0bc8);
     atexit(FUN_00d96310);
 }
 
 // pdb: `dynamic initializer for 'fBlurRadiusPipboy'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceab40()
+void Init_fBlurRadiusPipboy()
 {
     DAT_0107765c.FUN_00430ff0(&DAT_00e08f58, DAT_00dbcbd0);
     atexit(FUN_00d96330);
 }
 
 // pdb: `dynamic initializer for 'fTabKnobMoveRate'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceab70()
+void Init_fTabKnobMoveRate()
 {
     DAT_010775cc.FUN_00430ff0(&DAT_00e08f74, DAT_00e08f8c);
     atexit(FUN_00d96340);
 }
 
 // pdb: `dynamic initializer for 'fTabKnobMinPosition'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaba0()
+void Init_fTabKnobMinPosition()
 {
     DAT_01077670.FUN_00430ff0(&DAT_00e08f90, DAT_00dc27fc);
     atexit(FUN_00d96350);
 }
 
 // pdb: `dynamic initializer for 'fTabKnobMaxPosition'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceabd0()
+void Init_fTabKnobMaxPosition()
 {
     DAT_01077680.FUN_00430ff0(&DAT_00e08fac, DAT_00dc1e5c);
     atexit(FUN_00d96360);
 }
 
 // pdb: `dynamic initializer for 'fScrollKnobIncrement'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceac00()
+void Init_fScrollKnobIncrement()
 {
     DAT_01077628.FUN_00430ff0(&DAT_00e08fc8, DAT_00e08fe4);
     atexit(FUN_00d96370);
 }
 
 // pdb: `dynamic initializer for 'fScrollKnobRate'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceac30()
+void Init_fScrollKnobRate()
 {
     DAT_0107768c.FUN_00430ff0(&DAT_00e08fe8, DAT_00e09000);
     atexit(FUN_00d96380);
 }
 
 // pdb: `dynamic initializer for 'fLightEffectFadeDuration'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceac60()
+void Init_fLightEffectFadeDuration()
 {
     DAT_010775fc.FUN_00430ff0(&DAT_00e09004, DAT_00dc2358);
     atexit(FUN_00d96390);
 }
 
 // pdb: `dynamic initializer for 'fLightEffectLightFadeDuration'' | FOPipboyManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceac90()
+void Init_fLightEffectLightFadeDuration()
 {
     DAT_01077640.FUN_00430ff0(&DAT_00e09024, DAT_00dc2148);
     atexit(FUN_00d963a0);
 }
 
 // pdb: `dynamic initializer for 'fDefaultBurstDuration'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceae70()
+void Init_fDefaultBurstDuration()
 {
     DAT_010777a8.FUN_00430ff0(&DAT_00e09188, DAT_00dc216c);
     atexit(FUN_00d963b0);
 }
 
 // pdb: `dynamic initializer for 'fDefaultBurstIntensity'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaea0()
+void Init_fDefaultBurstIntensity()
 {
     DAT_01077768.FUN_00430ff0(&DAT_00e091ac, DAT_00db886c);
     atexit(FUN_00d963c0);
 }
 
 // pdb: `dynamic initializer for 'fMiniBurstDuration'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaed0()
+void Init_fMiniBurstDuration()
 {
     DAT_01077780.FUN_00430ff0(&DAT_00e091d0, DAT_00e00d1c);
     atexit(FUN_00d963d0);
 }
 
 // pdb: `dynamic initializer for 'fMiniBurstIntensity'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaf00()
+void Init_fMiniBurstIntensity()
 {
     DAT_010776b0.FUN_00430ff0(&DAT_00e091f0, DAT_00dbcbd0);
     atexit(FUN_00d963e0);
 }
 
 // pdb: `dynamic initializer for 'fDefaultVertHoldDuration'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaf30()
+void Init_fDefaultVertHoldDuration()
 {
     DAT_0107780c.FUN_00430ff0(&DAT_00e09210, DAT_00dc2148);
     atexit(FUN_00d963f0);
 }
 
 // pdb: `dynamic initializer for 'fDefaultVertHoldSpeed'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaf60()
+void Init_fDefaultVertHoldSpeed()
 {
     DAT_01077728.FUN_00430ff0(&DAT_00e09238, DAT_00e0925c);
     atexit(FUN_00d96400);
 }
 
 // pdb: `dynamic initializer for 'fDefaultShudderDuration'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaf90()
+void Init_fDefaultShudderDuration()
 {
     DAT_01077740.FUN_00430ff0(&DAT_00e09260, DAT_00dc0a88);
     atexit(FUN_00d96410);
 }
 
 // pdb: `dynamic initializer for 'fDefaultShudderIntensity'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceafc0()
+void Init_fDefaultShudderIntensity()
 {
     DAT_010776ec.FUN_00430ff0(&DAT_00e09284, DAT_00db91dc);
     atexit(FUN_00d96420);
 }
 
 // pdb: `dynamic initializer for 'fDefaultShudderFrequency'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceaff0()
+void Init_fDefaultShudderFrequency()
 {
     DAT_010776e0.FUN_00430ff0(&DAT_00e092ac, DAT_00db91dc);
     atexit(FUN_00d96430);
 }
 
 // pdb: `dynamic initializer for 'fPulseBrightenIntensity'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb020()
+void Init_fPulseBrightenIntensity()
 {
     DAT_010776d4.FUN_00430ff0(&DAT_00e092d4, DAT_00dbe8fc);
     atexit(FUN_00d96440);
 }
 
 // pdb: `dynamic initializer for 'fPulseRadiusIntensity'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb050()
+void Init_fPulseRadiusIntensity()
 {
     DAT_01077750.FUN_00430ff0(&DAT_00e092f8, DAT_00dcc204);
     atexit(FUN_00d96450);
 }
 
 // pdb: `dynamic initializer for 'fPulseRate'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb080()
+void Init_fPulseRate()
 {
     DAT_01077734.FUN_00430ff0(&DAT_00e0931c, DAT_00e09334);
     atexit(FUN_00d96460);
 }
 
 // pdb: `dynamic initializer for 'fVertHoldChance'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb0b0()
+void Init_fVertHoldChance()
 {
     DAT_010777d8.FUN_00430ff0(&DAT_00e09338, DAT_00db91dc);
     atexit(FUN_00d96470);
 }
 
 // pdb: `dynamic initializer for 'fShudderChance'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb0e0()
+void Init_fShudderChance()
 {
     DAT_01077800.FUN_00430ff0(&DAT_00e09354, DAT_00dbe620);
     atexit(FUN_00d96480);
 }
 
 // pdb: `dynamic initializer for 'fScreenLightBurstModifier'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb110()
+void Init_fScreenLightBurstModifier()
 {
     DAT_0107775c.FUN_00430ff0(&DAT_00e09370, DAT_00dbea4c);
     atexit(FUN_00d96490);
 }
 
 // pdb: `dynamic initializer for 'fScreenLightVertHoldRate'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb170()
+void Init_fScreenLightVertHoldRate()
 {
     DAT_01077714.FUN_00430ff0(&DAT_00e093c0, DAT_00db91dc);
     atexit(FUN_00d964b0);
 }
 
 // pdb: `dynamic initializer for 'fScreenLightBaseIntensity'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb1a0()
+void Init_fScreenLightBaseIntensity()
 {
     DAT_010776c4.FUN_00430ff0(&DAT_00e093e8, DAT_00db8b4c);
     atexit(FUN_00d964c0);
 }
 
 // pdb: `dynamic initializer for 'fScreenLightRadius'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb1d0()
+void Init_fScreenLightRadius()
 {
     DAT_01077834.FUN_00430ff0(&DAT_00e09410, DAT_00dbeb38);
     atexit(FUN_00d964d0);
 }
 
 // pdb: `dynamic initializer for 'fDefaultBlurRadius'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb200()
+void Init_fDefaultBlurRadius()
 {
     DAT_01077774.FUN_00430ff0(&DAT_00e09430, DAT_00db8b4c);
     atexit(FUN_00d964e0);
 }
 
 // pdb: `dynamic initializer for 'fDefaultBlurIntensity'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb230()
+void Init_fDefaultBlurIntensity()
 {
     DAT_01077798.FUN_00430ff0(&DAT_00e09450, DAT_00dbe620);
     atexit(FUN_00d964f0);
 }
 
 // pdb: `dynamic initializer for 'fDefaultScanlineScale'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb260()
+void Init_fDefaultScanlineScale()
 {
     DAT_010777b4.FUN_00430ff0(&DAT_00e09474, DAT_00dc0bc8);
     atexit(FUN_00d96500);
 }
 
 // pdb: `dynamic initializer for 'fDefaultDistortVerticalScale'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb290()
+void Init_fDefaultDistortVerticalScale()
 {
     DAT_01077840.FUN_00430ff0(&DAT_00e0949c, DAT_00db954c);
     atexit(FUN_00d96510);
 }
 
 // pdb: `dynamic initializer for 'fDefaultDistortDuration'' | FORenderedMenu.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb2f0()
+void Init_fDefaultDistortDuration()
 {
     DAT_010777f0.FUN_00430ff0(&DAT_00e094e4, DAT_00dc2148);
     atexit(FUN_00d96530);
 }
 
 // pdb: `dynamic initializer for 'fRaceSexMenuDistortDuration'' | FORenderedMenuRaceSex.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb510()
+void Init_fRaceSexMenuDistortDuration()
 {
     DAT_010778c0.FUN_00430ff0(&DAT_00e095f4, DAT_00dcf7dc);
     atexit(FUN_00d96560);
 }
 
 // pdb: `dynamic initializer for 'fRaceSexMenuVPos'' | FORenderedMenuRaceSex.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb570()
+void Init_fRaceSexMenuVPos()
 {
     DAT_010778a4.FUN_00430ff0(&DAT_00e09644, DAT_00e09668);
     atexit(FUN_00d96580);
 }
 
 // pdb: `dynamic initializer for 'fRaceSexMenuZoom'' | FORenderedMenuRaceSex.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb5a0()
+void Init_fRaceSexMenuZoom()
 {
     DAT_01077888.FUN_00430ff0(&DAT_00e0966c, DAT_00e09690);
     atexit(FUN_00d96590);
 }
 
 // pdb: `dynamic initializer for 'fRaceSexMenuScale'' | FORenderedMenuRaceSex.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb5d0()
+void Init_fRaceSexMenuScale()
 {
     DAT_01077860.FUN_00430ff0(&DAT_00e09694, DAT_00dbe1e0);
     atexit(FUN_00d965a0);
 }
 
 // pdb: `dynamic initializer for 'fRenderedTerminalScanlineScale'' | FORenderedTerminal.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb650()
+void Init_fRenderedTerminalScanlineScale()
 {
     DAT_01077978.FUN_00430ff0(&DAT_00e09724, DAT_00e05b54);
     atexit(FUN_00d965e0);
 }
 
 // pdb: `dynamic initializer for 'fRenderedTerminalZoom'' | FORenderedTerminal.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb680()
+void Init_fRenderedTerminalZoom()
 {
     DAT_01077960.FUN_00430ff0(&DAT_00e09754, DAT_00db8d0c);
     atexit(FUN_00d965f0);
 }
 
 // pdb: `dynamic initializer for 'fRenderedTerminalVPos'' | FORenderedTerminal.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb6e0()
+void Init_fRenderedTerminalVPos()
 {
     DAT_0107791c.FUN_00430ff0(&DAT_00e097a4, DAT_00e09668);
     atexit(FUN_00d96610);
 }
 
 // pdb: `dynamic initializer for 'fRenderedTerminalFOV'' | FORenderedTerminal.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb710()
+void Init_fRenderedTerminalFOV()
 {
     DAT_010778f4.FUN_00430ff0(&DAT_00e097cc, DAT_00e00f1c);
     atexit(FUN_00d96620);
 }
 
 // pdb: `dynamic initializer for 'fTermScreenLightBaseIntensity'' | FORenderedTerminal.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb760()
+void Init_fTermScreenLightBaseIntensity()
 {
     DAT_01077954.FUN_00430ff0(&DAT_00e0981c, DAT_00db8b4c);
     atexit(FUN_00d96640);
 }
 
 // pdb: `dynamic initializer for 'fTermScreenLightRadius'' | FORenderedTerminal.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceb790()
+void Init_fTermScreenLightRadius()
 {
     DAT_01077948.FUN_00430ff0(&DAT_00e09848, DAT_00dbeb38);
     atexit(FUN_00d96650);
 }
 
 // pdb: `dynamic initializer for 'fVATSScanlineFrequency'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceba10()
+void Init_fVATSScanlineFrequency()
 {
     DAT_01077a6c.FUN_00430ff0(&DAT_00e09970, DAT_00dcf6b4);
     atexit(FUN_00d96690);
 }
 
 // pdb: `dynamic initializer for 'fVATSBlurRadius'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceba40()
+void Init_fVATSBlurRadius()
 {
     DAT_01077a14.FUN_00430ff0(&DAT_00e09988, DAT_00dbe7bc);
     atexit(FUN_00d966a0);
 }
 
 // pdb: `dynamic initializer for 'fVATSBlurIntensity'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00ceba70()
+void Init_fVATSBlurIntensity()
 {
     DAT_01077a08.FUN_00430ff0(&DAT_00e0999c, DAT_00dbe1e0);
     atexit(FUN_00d966b0);
 }
 
 // pdb: `dynamic initializer for 'fVATSDistortVerticalScale'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebaa0()
+void Init_fVATSDistortVerticalScale()
 {
     DAT_010779e0.FUN_00430ff0(&DAT_00e099b0, DAT_00db954c);
     atexit(FUN_00d966c0);
 }
 
 // pdb: `dynamic initializer for 'fVATSDistortDuration'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebb00()
+void Init_fVATSDistortDuration()
 {
     DAT_010779b8.FUN_00430ff0(&DAT_00e099ec, DAT_00dc2148);
     atexit(FUN_00d966e0);
 }
 
 // pdb: `dynamic initializer for 'fVATSScanDuration'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebb50()
+void Init_fVATSScanDuration()
 {
     DAT_01077a24.FUN_00430ff0(&DAT_00e09a20, DAT_00dc0a88);
     atexit(FUN_00d96700);
 }
 
 // pdb: `dynamic initializer for 'fVATSScanVerticalScale'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebb80()
+void Init_fVATSScanVerticalScale()
 {
     DAT_01077aa4.FUN_00430ff0(&DAT_00e09a38, DAT_00dbcbd0);
     atexit(FUN_00d96710);
 }
 
 // pdb: `dynamic initializer for 'fVATSScanScanlineFrequency'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebbb0()
+void Init_fVATSScanScanlineFrequency()
 {
     DAT_01077994.FUN_00430ff0(&DAT_00e09a54, DAT_00e00d1c);
     atexit(FUN_00d96720);
 }
 
 // pdb: `dynamic initializer for 'fVATSBurstDuration'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebbe0()
+void Init_fVATSBurstDuration()
 {
     DAT_010779d4.FUN_00430ff0(&DAT_00e09a74, DAT_00dc216c);
     atexit(FUN_00d96730);
 }
 
 // pdb: `dynamic initializer for 'fVATSBurstIntensity'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebc10()
+void Init_fVATSBurstIntensity()
 {
     DAT_01077a44.FUN_00430ff0(&DAT_00e09a88, DAT_00db954c);
     atexit(FUN_00d96740);
 }
 
 // pdb: `dynamic initializer for 'fVATSPulseIntensity'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebc40()
+void Init_fVATSPulseIntensity()
 {
     DAT_01077ab4.FUN_00430ff0(&DAT_00e09aa0, DAT_00db8b4c);
     atexit(FUN_00d96750);
 }
 
 // pdb: `dynamic initializer for 'fVATSPulseRadius'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebc70()
+void Init_fVATSPulseRadius()
 {
     DAT_010779c4.FUN_00430ff0(&DAT_00e09ab8, DAT_00db91dc);
     atexit(FUN_00d96760);
 }
 
 // pdb: `dynamic initializer for 'fVATSPulseRate'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebca0()
+void Init_fVATSPulseRate()
 {
     DAT_01077ac8.FUN_00430ff0(&DAT_00e09acc, DAT_00e09adc);
     atexit(FUN_00d96770);
 }
 
 // pdb: `dynamic initializer for 'fVATSTargetPulseRate'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebcd0()
+void Init_fVATSTargetPulseRate()
 {
     DAT_01077a80.FUN_00430ff0(&DAT_00e09ae0, DAT_00dc1c7c);
     atexit(FUN_00d96780);
 }
 
 // pdb: `dynamic initializer for 'fVATSColorR'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebd00()
+void Init_fVATSColorR()
 {
     DAT_010779ec.FUN_00430ff0(&DAT_00e09afc, DAT_00e09b10);
     atexit(FUN_00d96790);
 }
 
 // pdb: `dynamic initializer for 'fVATSColorG'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebd30()
+void Init_fVATSColorG()
 {
     DAT_01077a5c.FUN_00430ff0(&DAT_00e09b14, DAT_00e09b28);
     atexit(FUN_00d967a0);
 }
 
 // pdb: `dynamic initializer for 'fVATSColorB'' | FOVATSEffectManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cebd60()
+void Init_fVATSColorB()
 {
     DAT_010779f8.FUN_00430ff0(&DAT_00e09b2c, DAT_00e09b40);
     atexit(FUN_00d967b0);
 }
 
 // pdb: `dynamic initializer for 'FalloutAudio::fMainMenuMusicVolume'' | FalloutAudio.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1710()
+void Init_FalloutAudio_fMainMenuMusicVolume()
 {
     DAT_010790d4.FUN_00430ff0(&DAT_00e0c668, DAT_00db91a0);
     atexit(FUN_00d96810);
 }
 
 // pdb: `dynamic initializer for 'FalloutAudio::fASFadeInTime'' | FalloutAudio.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'fASFadeInTime'')
-void FUN_00cf1740()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_FalloutAudio_fASFadeInTime()
 {
     DAT_010790b8.FUN_00430ff0(&DAT_00e0c684, DAT_00db886c);
     atexit(FUN_00d96820);
 }
 
 // pdb: `dynamic initializer for 'FalloutAudio::fASFadeOutTime'' | FalloutAudio.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'fASFadeOutTime'')
-void FUN_00cf1770()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_FalloutAudio_fASFadeOutTime()
 {
     DAT_01079090.FUN_00430ff0(&DAT_00e0c698, DAT_00db954c);
     atexit(FUN_00d96830);
 }
 
 // pdb: `dynamic initializer for 'FalloutAudio::fRegionLoopFadeInTime'' | FalloutAudio.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `anonymous namespace'::`dynamic initializer for 'fRegionLoopFadeInTime'')
-void FUN_00cf17a0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_FalloutAudio_fRegionLoopFadeInTime()
 {
     DAT_010790a0.FUN_00430ff0(&DAT_00e0c6b0, DAT_00db91a0);
     atexit(FUN_00d96840);
 }
 
 // pdb: `dynamic initializer for 'fRadioStaticAtOuterRadiusPct'' | FalloutRadio.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1c60()
+void Init_fRadioStaticAtOuterRadiusPct()
 {
     DAT_01079310.FUN_00430ff0(&DAT_00e0ca34, DAT_00dbe8fc);
     atexit(FUN_00d96910);
 }
 
 // pdb: `dynamic initializer for 'fRadioDialogMute'' | FalloutRadio.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1c90()
+void Init_fRadioDialogMute()
 {
     DAT_01079330.FUN_00430ff0(&DAT_00e0ca58, DAT_00dbe1e0);
     atexit(FUN_00d96920);
 }
 
 // pdb: `dynamic initializer for 'fCreatureRadioMin'' | FalloutRadio.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1cc0()
+void Init_fCreatureRadioMin()
 {
     DAT_0107933c.FUN_00430ff0(&DAT_00e0ca70, DAT_00dc216c);
     atexit(FUN_00d96930);
 }
 
 // pdb: `dynamic initializer for 'fCreatureRadioMax'' | FalloutRadio.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1cf0()
+void Init_fCreatureRadioMax()
 {
     DAT_010793a4.FUN_00430ff0(&DAT_00e0ca88, DAT_00db4cd0);
     atexit(FUN_00d96940);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fWoodMediumMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1f60()
+void Init_ImpactMixer_fWoodMediumMass()
 {
     DAT_010795e0.FUN_00430ff0(&DAT_00e0d10c, DAT_00db9a04);
     atexit(FUN_00d96980);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fWoodLargeMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1f90()
+void Init_ImpactMixer_fWoodLargeMass()
 {
     DAT_01079670.FUN_00430ff0(&DAT_00e0d128, DAT_00dbe7b8);
     atexit(FUN_00d96990);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fStoneMediumMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1fc0()
+void Init_ImpactMixer_fStoneMediumMass()
 {
     DAT_01079660.FUN_00430ff0(&DAT_00e0d140, DAT_00db954c);
     atexit(FUN_00d969a0);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fStoneLargeMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf1ff0()
+void Init_ImpactMixer_fStoneLargeMass()
 {
     DAT_01079648.FUN_00430ff0(&DAT_00e0d15c, DAT_00db99c8);
     atexit(FUN_00d969b0);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fEarthMediumMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2020()
+void Init_ImpactMixer_fEarthMediumMass()
 {
     DAT_010795c8.FUN_00430ff0(&DAT_00e0d178, DAT_00db954c);
     atexit(FUN_00d969c0);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fEarthLargeMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2050()
+void Init_ImpactMixer_fEarthLargeMass()
 {
     DAT_01079654.FUN_00430ff0(&DAT_00e0d194, DAT_00db99c8);
     atexit(FUN_00d969d0);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fSkinMediumMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2080()
+void Init_ImpactMixer_fSkinMediumMass()
 {
     DAT_01079638.FUN_00430ff0(&DAT_00e0d1b0, DAT_00db954c);
     atexit(FUN_00d969e0);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fSkinLargeMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf20b0()
+void Init_ImpactMixer_fSkinLargeMass()
 {
     DAT_010795d4.FUN_00430ff0(&DAT_00e0d1cc, DAT_00db99c8);
     atexit(FUN_00d969f0);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fChainMediumMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf20e0()
+void Init_ImpactMixer_fChainMediumMass()
 {
     DAT_010796b4.FUN_00430ff0(&DAT_00e0d1e4, DAT_00db954c);
     atexit(FUN_00d96a00);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fChainLargeMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2110()
+void Init_ImpactMixer_fChainLargeMass()
 {
     DAT_010796d0.FUN_00430ff0(&DAT_00e0d200, DAT_00db99c8);
     atexit(FUN_00d96a10);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fMetalMediumMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2140()
+void Init_ImpactMixer_fMetalMediumMass()
 {
     DAT_010795a4.FUN_00430ff0(&DAT_00e0d21c, DAT_00dc8368);
     atexit(FUN_00d96a20);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fMetalLargeMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2170()
+void Init_ImpactMixer_fMetalLargeMass()
 {
     DAT_01079580.FUN_00430ff0(&DAT_00e0d238, DAT_00de20ac);
     atexit(FUN_00d96a30);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fGlassMediumMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf21a0()
+void Init_ImpactMixer_fGlassMediumMass()
 {
     DAT_0107968c.FUN_00430ff0(&DAT_00e0d254, DAT_00dc8368);
     atexit(FUN_00d96a40);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fGlassLargeMass'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf21d0()
+void Init_ImpactMixer_fGlassLargeMass()
 {
     DAT_010795ec.FUN_00430ff0(&DAT_00e0d270, DAT_00de20ac);
     atexit(FUN_00d96a50);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fMedWpnWeight'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2200()
+void Init_ImpactMixer_fMedWpnWeight()
 {
     DAT_01079680.FUN_00430ff0(&DAT_00e0d28c, DAT_00dc8368);
     atexit(FUN_00d96a60);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fLargeWpnWeight'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2230()
+void Init_ImpactMixer_fLargeWpnWeight()
 {
     DAT_0107969c.FUN_00430ff0(&DAT_00e0d2ac, DAT_00de20ac);
     atexit(FUN_00d96a70);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fMedWpnSpeed'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2260()
+void Init_ImpactMixer_fMedWpnSpeed()
 {
     DAT_01079570.FUN_00430ff0(&DAT_00e0d2c8, DAT_00e06900);
     atexit(FUN_00d96a80);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fLargeWpnSpeed'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2290()
+void Init_ImpactMixer_fLargeWpnSpeed()
 {
     DAT_01079618.FUN_00430ff0(&DAT_00e0d2e4, DAT_00dc0a84);
     atexit(FUN_00d96a90);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fCollisionSoundHeavyThreshold'' | ImpactMixer.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'fCollisionSoundHeavyThreshold'')
-void FUN_00cf22c0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_ImpactMixer_fCollisionSoundHeavyThreshold()
 {
     DAT_01079598.FUN_00430ff0(&DAT_00e0d300, DAT_00dc0bc8);
     atexit(FUN_00d96aa0);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fPlayerFootVolume'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf22f0()
+void Init_ImpactMixer_fPlayerFootVolume()
 {
     DAT_01079624.FUN_00430ff0(&DAT_00e0d324, DAT_00db8888);
     atexit(FUN_00d96ab0);
 }
 
 // pdb: `dynamic initializer for 'ImpactMixer::fMaxFootstepDistance'' | ImpactMixer.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf2320()
+void Init_ImpactMixer_fMaxFootstepDistance()
 {
     DAT_010795b0.FUN_00430ff0(&DAT_00e0d33c, DAT_00e0d358);
     atexit(FUN_00d96ac0);
 }
 
 // pdb: `dynamic initializer for 'fLocalTreeMipMapLODBiasINI'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4a50()
+void Init_fLocalTreeMipMapLODBiasINI()
 {
     DAT_0107a2ac.FUN_00430ff0(&DAT_00e11a8c, DAT_00e11ab0);
     atexit(FUN_00d971c0);
 }
 
 // pdb: `dynamic initializer for 'fLODTreeMipMapLODBiasINI'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4a80()
+void Init_fLODTreeMipMapLODBiasINI()
 {
     DAT_0107a218.FUN_00430ff0(&DAT_00e11ab4, DAT_00e11ad4);
     atexit(FUN_00d971d0);
 }
 
 // pdb: `dynamic initializer for 'fLODLandDropAmount'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4ab0()
+void Init_fLODLandDropAmount()
 {
     DAT_0107a440.FUN_00430ff0(&DAT_00e11ad8, DAT_00e11af0);
     atexit(FUN_00d971e0);
 }
 
 // pdb: `dynamic initializer for 'fMenuBGBlurRadius'' | Main.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf4ae0()
+void Init_fMenuBGBlurRadius()
 {
     DAT_0107a45c.FUN_00430ff0(&DAT_00e11af4, DAT_00db75c8);
     atexit(FUN_00d971f0);
 }
 
 // pdb: `dynamic initializer for 'fScopeScissorAmount'' | Main.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf4ef0()
+void Init_fScopeScissorAmount()
 {
     DAT_0107a150.FUN_00430ff0(&DAT_00e11f20, DAT_00db8b4c);
-    atexit(FUN_00d973a0);
+    atexit(Destroy_fScopeScissorAmount);
 }
 
 // pdb: `dynamic initializer for 'fINIUpgradeTexturesDistance'' | Main.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf5310()
+void Init_fINIUpgradeTexturesDistance()
 {
     DAT_0107a2f8.FUN_00430ff0(&DAT_00e12048, DAT_00dc22f0);
     atexit(FUN_00d973e0);
 }
 
 // pdb: `dynamic initializer for 'fINIDegradeTexturesDistance'' | Main.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf5340()
+void Init_fINIDegradeTexturesDistance()
 {
     DAT_0107a248.FUN_00430ff0(&DAT_00e1206c, DAT_00e12090);
     atexit(FUN_00d973f0);
 }
 
 // pdb: `dynamic initializer for 'fHitVectorDelay'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf5fc0()
+void Init_fHitVectorDelay()
 {
     DAT_0107ad44.FUN_00430ff0(&DAT_00e1346c, DAT_00dc2f0c);
-    atexit(FUN_00d97600);
+    atexit(Destroy_fHitVectorDelay);
 }
 
 // pdb: `dynamic initializer for 'fJumpAnimDelay'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf6040()
+void Init_fJumpAnimDelay()
 {
     DAT_0107ad2c.FUN_00430ff0(&DAT_00e134bc, DAT_00e010d8);
-    atexit(FUN_00d97630);
+    atexit(Destroy_fJumpAnimDelay);
 }
 
 // pdb: `dynamic initializer for 'fUpdateDelaySecondsMax'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf61c0()
+void Init_fUpdateDelaySecondsMax()
 {
     DAT_0107adf0.FUN_00430ff0(&DAT_00e13604, DAT_00dc1e5c);
     atexit(FUN_00d976e0);
 }
 
 // pdb: `dynamic initializer for 'fUpdateDelayNewTargetSecondsMin'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf61f0()
+void Init_fUpdateDelayNewTargetSecondsMin()
 {
     DAT_0107ad0c.FUN_00430ff0(&DAT_00e13628, DAT_00e070e0);
     atexit(FUN_00d976f0);
 }
 
 // pdb: `dynamic initializer for 'fUpdateDelayNewTargetSecondsMax'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf6220()
+void Init_fUpdateDelayNewTargetSecondsMax()
 {
     DAT_0107ad6c.FUN_00430ff0(&DAT_00e13658, DAT_00db8ea4);
     atexit(FUN_00d97700);
 }
 
 // pdb: `dynamic initializer for 'fHardLandingDamageThreshold'' | Actor.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf6250()
+void Init_fHardLandingDamageThreshold()
 {
     DAT_0107acf8.FUN_00430ff0(&DAT_00e13688, DAT_00dc2148);
-    atexit(FUN_00d97710);
+    atexit(Destroy_fHardLandingDamageThreshold);
 }
 
 // pdb: `dynamic initializer for 'fHealthBarWidth'' | HighProcess.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf7dd0()
+void Init_fHealthBarWidth()
 {
     DAT_0107b598.FUN_00430ff0(&DAT_00e15b70, DAT_00e00d5c);
     atexit(FUN_00d97840);
 }
 
 // pdb: `dynamic initializer for 'fHealthBarHeight'' | HighProcess.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf7e00()
+void Init_fHealthBarHeight()
 {
     DAT_0107b584.FUN_00430ff0(&DAT_00e15b8c, DAT_00dbe7bc);
     atexit(FUN_00d97850);
 }
 
 // pdb: `dynamic initializer for 'fHealthBarEmittanceTime'' | HighProcess.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf7e90()
+void Init_fHealthBarEmittanceTime()
 {
     DAT_0107b62c.FUN_00430ff0(&DAT_00e15be4, DAT_00dc1e5c);
     atexit(FUN_00d97880);
 }
 
 // pdb: `dynamic initializer for 'fHealthBarEmittanceFadeTime'' | HighProcess.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf7ec0()
+void Init_fHealthBarEmittanceFadeTime()
 {
     DAT_0107b578.FUN_00430ff0(&DAT_00e15c08, DAT_00dbe1e0);
     atexit(FUN_00d97890);
 }
 
 // pdb: `dynamic initializer for 'fINIDetectDoorsForPathingTime'' | HighProcess.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf7ef0()
+void Init_fINIDetectDoorsForPathingTime()
 {
     DAT_0107b608.FUN_00430ff0(&DAT_00e15c30, DAT_00dbe1e0);
     atexit(FUN_00d978a0);
 }
 
 // pdb: `dynamic initializer for 'fAimUpDegrees'' | MiddleHighProcess.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf84a0()
+void Init_fAimUpDegrees()
 {
     DAT_0107b788.FUN_00430ff0(&DAT_00e170c0, DAT_00dc418c);
     atexit(FUN_00d978e0);
 }
 
 // pdb: `dynamic initializer for 'fAimDownDegrees'' | MiddleHighProcess.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf84d0()
+void Init_fAimDownDegrees()
 {
     DAT_0107b794.FUN_00430ff0(&DAT_00e170d8, DAT_00dc418c);
     atexit(FUN_00d978f0);
 }
 
 // pdb: `dynamic initializer for 'fAimChaseLookingMult'' | MiddleHighProcess.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf8500()
+void Init_fAimChaseLookingMult()
 {
     DAT_0107b770.FUN_00430ff0(&DAT_00e170f0, DAT_00db886c);
     atexit(FUN_00d97900);
 }
 
 // pdb: `dynamic initializer for 'fCameraCasterSize'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf8c00()
+void Init_fCameraCasterSize()
 {
     DAT_0107bbb8.FUN_00430ff0(&DAT_00e18a74, DAT_00db8ea4);
     atexit(FUN_00d97a10);
 }
 
 // pdb: `dynamic initializer for 'fAnalogMaxRunZonePercent'' | XControls.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'fVATSFocus_G'')
-void FUN_00cf8cb0()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fAnalogMaxRunZonePercent()
 {
     DAT_0107bafc.FUN_00430ff0(&DAT_00e18ae0, DAT_00dc0a84);
     atexit(FUN_00d97a50);
 }
 
 // pdb: `dynamic initializer for 'fAnalogRunZonePercent'' | XControls.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf8ce0()
+void Init_fAnalogRunZonePercent()
 {
     DAT_0107bce8.FUN_00430ff0(&DAT_00e18b04, DAT_00de20b0);
     atexit(FUN_00d97a60);
 }
 
 // pdb: `dynamic initializer for 'fMinAnalogWalkSpeed'' | XControls.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf8d10()
+void Init_fMinAnalogWalkSpeed()
 {
     DAT_0107bb30.FUN_00430ff0(&DAT_00e18b24, DAT_00dbe8fc);
     atexit(FUN_00d97a70);
 }
 
 // pdb: `dynamic initializer for 'fMaxAnalogWalkSpeed'' | XControls.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf8d40()
+void Init_fMaxAnalogWalkSpeed()
 {
     DAT_0107bdd8.FUN_00430ff0(&DAT_00e18b44, DAT_00e18b64);
     atexit(FUN_00d97a80);
 }
 
 // pdb: `dynamic initializer for 'fMinAnalogRunSpeed'' | XControls.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'fMagnetismStrafeMaxDistance'')
-void FUN_00cf8d70()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fMinAnalogRunSpeed()
 {
     DAT_0107bc3c.FUN_00430ff0(&DAT_00e18b68, DAT_00db9254);
     atexit(FUN_00d97a90);
 }
 
 // pdb: `dynamic initializer for 'fMouseSensitivity'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf8e50()
+void Init_fMouseSensitivity()
 {
     DAT_0107bcdc.FUN_004913e0(&DAT_00e18c20, DAT_00e18c3c);
     atexit(FUN_00d97af0);
@@ -3705,70 +3759,71 @@ void FUN_00cf8f70()
 }
 
 // pdb: `dynamic initializer for 'fDlgFocus'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf8fc0()
+void Init_fDlgFocus()
 {
     DAT_0107bde4.FUN_00430ff0(&DAT_00e18d18, DAT_00e18d2c);
     atexit(FUN_00d97b70);
 }
 
 // pdb: `dynamic initializer for 'fDlgLookDegStart'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf8ff0()
+void Init_fDlgLookDegStart()
 {
     DAT_0107bbd0.FUN_00430ff0(&DAT_00e18d30, DAT_00e18d4c);
     atexit(FUN_00d97b80);
 }
 
 // pdb: `dynamic initializer for 'fDlgLookDegStop'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf9020()
+void Init_fDlgLookDegStop()
 {
     DAT_0107bb84.FUN_00430ff0(&DAT_00e18d50, DAT_00dbe620);
     atexit(FUN_00d97b90);
 }
 
 // pdb: `dynamic initializer for 'fDlgHeadingDegStart'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'fPlayerHealthSaveOnPauseLimit'')
-void FUN_00cf9050()
+// name: medium confidence, the symbol link and a separate reading agree
+void Init_fDlgHeadingDegStart()
 {
     DAT_0107bd88.FUN_00430ff0(&DAT_00e18d6c, DAT_00e18d4c);
     atexit(FUN_00d97ba0);
 }
 
 // pdb: `dynamic initializer for 'fDlgHeadingDegStop'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf9080()
+void Init_fDlgHeadingDegStop()
 {
     DAT_0107bb48.FUN_00430ff0(&DAT_00e18d8c, DAT_00dbe620);
     atexit(FUN_00d97bb0);
 }
 
 // pdb: `dynamic initializer for 'fDlgLookAdj'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf90b0()
+void Init_fDlgLookAdj()
 {
     DAT_0107bb54.FUN_00430ff0(&DAT_00e18dac, DAT_00e074c8);
     atexit(FUN_00d97bc0);
 }
 
 // pdb: `dynamic initializer for 'fDlgLookMult'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf90e0()
+void Init_fDlgLookMult()
 {
     DAT_0107bbdc.FUN_00430ff0(&DAT_00e18dc4, DAT_00dbcbd0);
     atexit(FUN_00d97bd0);
 }
 
 // pdb: `dynamic initializer for 'fIronSightsZoomDefault'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, high
-void FUN_00cf9150()
+void Init_fIronSightsZoomDefault()
 {
     DAT_0107bbf4.FUN_00430ff0(&DAT_00e18e1c, DAT_00dcf7dc);
-    atexit(FUN_00d97c00);
+    atexit(Destroy_fIronSightsZoomDefault);
 }
 
 // pdb: `dynamic initializer for 'fZoom3rdPersonSnapDist'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf9180()
+void Init_fZoom3rdPersonSnapDist()
 {
     DAT_0107bcf4.FUN_00430ff0(&DAT_00e18e3c, DAT_00dcf7dc);
     atexit(FUN_00d97c10);
 }
 
 // pdb: `dynamic initializer for 'fForwardBias'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf9210()
+void Init_fForwardBias()
 {
     DAT_0107bdf4.FUN_00430ff0(&DAT_00e18eac, DAT_00e18ec4);
     atexit(FUN_00d97c50);
@@ -3796,581 +3851,633 @@ void FUN_00cf92a0()
 }
 
 // pdb: `dynamic initializer for 'fPlayerCharacterTurnMult'' | PlayerCharacter.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cf9330()
+void Init_fPlayerCharacterTurnMult()
 {
     DAT_0107bbe8.FUN_00430ff0(&DAT_00e18f84, DAT_00dcc204);
     atexit(FUN_00d97cc0);
 }
 
 // pdb: `dynamic initializer for 'fHiPerfPCTargetLOSTimer'' | CombatState.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfad60()
+void Init_fHiPerfPCTargetLOSTimer()
 {
     DAT_0108ca40.FUN_00430ff0(&DAT_00e1af40, DAT_00dbea4c);
     atexit(FUN_00d97e70);
 }
 
 // pdb: `dynamic initializer for 'fLowPerfPCTargetLOSTimer'' | CombatState.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfad90()
+void Init_fLowPerfPCTargetLOSTimer()
 {
     DAT_0108ca8c.FUN_00430ff0(&DAT_00e1af60, DAT_00dbe1e0);
     atexit(FUN_00d97e80);
 }
 
 // pdb: `dynamic initializer for 'fHiPerfNPCTargetLOSTimer'' | CombatState.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfadc0()
+void Init_fHiPerfNPCTargetLOSTimer()
 {
     DAT_0108ca2c.FUN_00430ff0(&DAT_00e1af80, DAT_00dbe1e0);
     atexit(FUN_00d97e90);
 }
 
 // pdb: `dynamic initializer for 'fLowPerfCombatantVoiceDistance'' | CombatUtilities.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfb370()
+void Init_fLowPerfCombatantVoiceDistance()
 {
     DAT_0108cc28.FUN_00430ff0(&DAT_00e1b100, DAT_00db4cd4);
-    atexit(FUN_00d97ed0);
+    atexit(Destroy_fLowPerfCombatantVoiceDistance);
 }
 
 // pdb: `dynamic initializer for 'fDebugCombatTextSize'' | CombatUtilities.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfb3c0()
+void Init_fDebugCombatTextSize()
 {
     DAT_0108cc08.FUN_00430ff0(&DAT_00e1b144, DAT_00dbe1e0);
-    atexit(FUN_00d97ef0);
+    atexit(Destroy_fDebugCombatTextSize);
 }
 
 // pdb: `dynamic initializer for 'fDebugCombatProjectileLOSTime'' | CombatUtilities.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfb410()
+void Init_fDebugCombatProjectileLOSTime()
 {
     DAT_0108cbc4.FUN_00430ff0(&DAT_00e1b184, DAT_00db954c);
-    atexit(FUN_00d97f10);
+    atexit(Destroy_fDebugCombatProjectileLOSTime);
 }
 
 // pdb: `dynamic initializer for 'fProjectileDebugDuration'' | Projectile.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfc360()
+void Init_fProjectileDebugDuration()
 {
     DAT_0108cf6c.FUN_00430ff0(&DAT_00e1cccc, DAT_00db954c);
-    atexit(FUN_00d97f70);
+    atexit(Destroy_fProjectileDebugDuration);
 }
 
 // pdb: `dynamic initializer for 'VATS::fVATSLightDistance'' | VATS.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfc7c0()
+void Init_VATS_fVATSLightDistance()
 {
     DAT_0108d06c.FUN_00430ff0(&DAT_00e1cef4, DAT_00dc0bc8);
     atexit(FUN_00d97fd0);
 }
 
 // pdb: `dynamic initializer for 'VATS::fVATSLightElevation'' | VATS.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfc7f0()
+void Init_VATS_fVATSLightElevation()
 {
     DAT_0108d050.FUN_00430ff0(&DAT_00e1cf0c, DAT_00dc0bc8);
     atexit(FUN_00d97fe0);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceDefaultWaitTime'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe4b0()
+void Init_fINIAvoidanceDefaultWaitTime()
 {
     DAT_0108d7e4.FUN_00430ff0(&DAT_00e1eb60, DAT_00db954c);
     atexit(FUN_00d98080);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceMinWaitTime'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe4e0()
+void Init_fINIAvoidanceMinWaitTime()
 {
     DAT_0108d7b0.FUN_00430ff0(&DAT_00e1eb88, DAT_00dbea4c);
     atexit(FUN_00d98090);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceIgnoreTime'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe510()
+void Init_fINIAvoidanceIgnoreTime()
 {
     DAT_0108d7bc.FUN_00430ff0(&DAT_00e1ebac, DAT_00db954c);
     atexit(FUN_00d980a0);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceIgnoreMinTime'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe540()
+void Init_fINIAvoidanceIgnoreMinTime()
 {
     DAT_0108d834.FUN_00430ff0(&DAT_00e1ebd0, DAT_00db9510);
     atexit(FUN_00d980b0);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceTimeCheck'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe570()
+void Init_fINIAvoidanceTimeCheck()
 {
     DAT_0108d808.FUN_00430ff0(&DAT_00e1ebf4, DAT_00e010d8);
     atexit(FUN_00d980c0);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceDetectionTime'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe5a0()
+void Init_fINIAvoidanceDetectionTime()
 {
     DAT_0108d7a0.FUN_00430ff0(&DAT_00e1ec14, DAT_00dbe1e0);
     atexit(FUN_00d980d0);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceConeAngle'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe5d0()
+void Init_fINIAvoidanceConeAngle()
 {
     DAT_0108d818.FUN_00430ff0(&DAT_00e1ec38, DAT_00dc2324);
     atexit(FUN_00d980e0);
 }
 
 // pdb: `dynamic initializer for 'fINIWiderAvoidanceConeAngle'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe600()
+void Init_fINIWiderAvoidanceConeAngle()
 {
     DAT_0108d77c.FUN_00430ff0(&DAT_00e1ec58, DAT_00e05de4);
     atexit(FUN_00d980f0);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceAvoidNodeCost'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe690()
+void Init_fINIAvoidanceAvoidNodeCost()
 {
     DAT_0108d7cc.FUN_00430ff0(&DAT_00e1ecc8, DAT_00dbcbd0);
     atexit(FUN_00d98120);
 }
 
 // pdb: `dynamic initializer for 'fINIAvoidanceAvoidAllRadius'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe6c0()
+void Init_fINIAvoidanceAvoidAllRadius()
 {
     DAT_0108d7fc.FUN_00430ff0(&DAT_00e1ece0, DAT_00dc0bc8);
     atexit(FUN_00d98130);
 }
 
 // pdb: `dynamic initializer for 'fINITurnSpeedScale'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfe6f0()
+void Init_fINITurnSpeedScale()
 {
     DAT_0108d760.FUN_00430ff0(&DAT_00e1ed08, DAT_00dc1e5c);
     atexit(FUN_00d98140);
 }
 
 // pdb: `dynamic initializer for 'fINICombatTurnSpeedScale'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, high
-void FUN_00cfe720()
+void Init_fINICombatTurnSpeedScale()
 {
     DAT_0108d74c.FUN_00430ff0(&DAT_00e1ed28, DAT_00db9510);
     atexit(FUN_00d98150);
 }
 
 // pdb: `dynamic initializer for 'fINICreatureTurnSpeedScale'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe750()
+void Init_fINICreatureTurnSpeedScale()
 {
     DAT_0108d86c.FUN_00430ff0(&DAT_00e1ed4c, DAT_00e1ed70);
     atexit(FUN_00d98160);
 }
 
 // pdb: `dynamic initializer for 'fINICreatureCombatTurnSpeedScale'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe780()
+void Init_fINICreatureCombatTurnSpeedScale()
 {
     DAT_0108d794.FUN_00430ff0(&DAT_00e1ed74, DAT_00e1ed70);
     atexit(FUN_00d98170);
 }
 
 // pdb: `dynamic initializer for 'fLODActorAvoidanceDistance'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe7b0()
+void Init_fLODActorAvoidanceDistance()
 {
     DAT_0108d840.FUN_00430ff0(&DAT_00e1eda0, DAT_00dc2148);
     atexit(FUN_00d98180);
 }
 
 // pdb: `dynamic initializer for 'fRotationSpeedIncrease'' | DetailedActorPathHandler.obj | fnv360_0822_debug, ustr, medium
-void FUN_00cfe7e0()
+void Init_fRotationSpeedIncrease()
 {
     DAT_0108d73c.FUN_00430ff0(&DAT_00e1edc4, DAT_00e1ede8);
     atexit(FUN_00d98190);
 }
 
 // pdb: `dynamic initializer for 'bhkWorld::fTimePerSubStep'' | bhkWorld.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02000()
+// name: invented
+void InitSetting_fTimePerSubStep_HAVOK()
 {
     DAT_010f2bc0.FUN_00430ff0(&DAT_00e32830, DAT_00e32848);
-    atexit(FUN_00d98950);
+    atexit(Destroy_bhkWorld_fTimePerSubStep);
 }
 
 // pdb: `dynamic initializer for 'bhkWorld::fMaxStepTime'' | bhkWorld.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02070()
+// name: invented
+void InitSetting_fMaxTime_HAVOK()
 {
     DAT_010f2be4.FUN_00430ff0(&DAT_00e32878, DAT_00e32888);
     atexit(FUN_00d98980);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fCameraDist'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d021d0()
+// name: invented
+void InitSetting_fCameraDist_RagdollAnim()
 {
     DAT_010f2cc0.FUN_00430ff0(&DAT_00e32d24, DAT_00db4cd4);
     atexit(FUN_00d98a60);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fHierarchyGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02200()
+// name: invented
+void InitSetting_fHierarchyGain_RagdollAnim()
 {
     DAT_010f2ccc.FUN_00430ff0(&DAT_00e32d3c, DAT_00de21c0);
     atexit(FUN_00d98a70);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fVelocityGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02290()
+// name: invented
+void InitSetting_fVelocityGain_RagdollAnim()
 {
     DAT_010f2cf0.FUN_00430ff0(&DAT_00e32d98, DAT_00db91a0);
     atexit(FUN_00d98aa0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fPositionGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d022c0()
+// name: invented
+void InitSetting_fPositionGain_RagdollAnim()
 {
     DAT_010f2cfc.FUN_00430ff0(&DAT_00e32db4, DAT_00db91dc);
     atexit(FUN_00d98ab0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fPositionMaxLinearVelocity'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d022f0()
+// name: invented
+void InitSetting_fPositionMaxLinearVelocity_RagdollAnim()
 {
     DAT_010f2d08.FUN_00430ff0(&DAT_00e32dd0, DAT_00de21bc);
     atexit(FUN_00d98ac0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fPositionMaxAngularVelocity'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02320()
+// name: invented
+void InitSetting_fPositionMaxAngularVelocity_RagdollAnim()
 {
     DAT_010f2d14.FUN_00430ff0(&DAT_00e32df8, DAT_00de21b8);
     atexit(FUN_00d98ad0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fSnapGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02350()
+// name: invented
+void InitSetting_fSnapGain_RagdollAnim()
 {
     DAT_010f2d20.FUN_00430ff0(&DAT_00e32e20, DAT_00dbe8fc);
     atexit(FUN_00d98ae0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fSnapMaxLinearVelocity'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02380()
+// name: invented
+void InitSetting_fSnapMaxLinearVelocity_RagdollAnim()
 {
     DAT_010f2d2c.FUN_00430ff0(&DAT_00e32e38, DAT_00db886c);
     atexit(FUN_00d98af0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fSnapMaxAngularVelocity'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d023b0()
+// name: invented
+void InitSetting_fSnapMaxAngularVelocity_RagdollAnim()
 {
     DAT_010f2d38.FUN_00430ff0(&DAT_00e32e5c, DAT_00db8b4c);
     atexit(FUN_00d98b00);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fSnapMaxLinearDistance'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d023e0()
+// name: invented
+void InitSetting_fSnapMaxLinearDistance_RagdollAnim()
 {
     DAT_010f2d44.FUN_00430ff0(&DAT_00e32e80, DAT_00db8b4c);
     atexit(FUN_00d98b10);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fMaxTrackingDist'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02440()
+// name: invented
+void InitSetting_fMaxTrackingDist_LookIK()
 {
     DAT_010f2d5c.FUN_00430ff0(&DAT_00e32ec8, DAT_00dc22f0);
-    atexit(FUN_00d98b30);
+    atexit(Destroy_bhkRagdollController_fMaxTrackingDist);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fMinTrackingDist'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02470()
+// name: invented
+void InitSetting_fMinTrackingDist_LookIK()
 {
     DAT_010f2d68.FUN_00430ff0(&DAT_00e32ee0, DAT_00db99e8);
-    atexit(FUN_00d98b40);
+    atexit(Destroy_bhkRagdollController_fMinTrackingDist);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fAngleMax'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d024a0()
+// name: invented
+void InitSetting_fAngleMax_LookIK()
 {
     DAT_010f2d74.FUN_00430ff0(&DAT_00e32ef8, DAT_00e32f0c);
-    atexit(FUN_00d98b50);
+    atexit(Destroy_bhkRagdollController_fAngleMax);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fEaseAngleShutOff'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02500()
+// name: invented
+void InitSetting_fEaseAngleShutOff_LookIK()
 {
     DAT_010f2d8c.FUN_00430ff0(&DAT_00e32f28, DAT_00dbe1e0);
     atexit(FUN_00d98b70);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fOnOffGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02530()
+// name: invented
+void InitSetting_fOnOffGain_FootIK()
 {
     DAT_010f2d98.FUN_00430ff0(&DAT_00e32f44, DAT_00db75c8);
     atexit(FUN_00d98b80);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fGroundAscendingGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02560()
+// name: invented
+void InitSetting_fGroundAscendingGain_FootIK()
 {
     DAT_010f2da4.FUN_00430ff0(&DAT_00e32f58, DAT_00dc1e3c);
     atexit(FUN_00d98b90);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fGroundDescendingGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02590()
+// name: invented
+void InitSetting_fGroundDescendingGain_FootIK()
 {
     DAT_010f2db0.FUN_00430ff0(&DAT_00e32f74, DAT_00db8b4c);
     atexit(FUN_00d98ba0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fFootRaisedGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d025c0()
+// name: invented
+void InitSetting_fFootRaisedGain_FootIK()
 {
     DAT_010f2dbc.FUN_00430ff0(&DAT_00e32f94, DAT_00dbe620);
     atexit(FUN_00d98bb0);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fOriginalGroundHeightMS'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02640()
+// name: invented
+void InitSetting_fOriginalGroundHeightMS_FootIK()
 {
     DAT_010f2de0.FUN_00430ff0(&DAT_00e32fdc, DAT_00e32ffc);
-    atexit(FUN_00d98be0);
+    atexit(Destroy_bhkRagdollController_fOriginalGroundHeightMS);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fAnkleOffset'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02670()
+// name: invented
+void InitSetting_fAnkleOffset_FootIK()
 {
     DAT_010f2dec.FUN_00430ff0(&DAT_00e33000, DAT_00dbe620);
-    atexit(FUN_00d98bf0);
+    atexit(Destroy_bhkRagdollController_fAnkleOffset);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fPelvisUpDownBias'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d026a0()
+// name: invented
+void InitSetting_fPelvisUpDownBias_FootIK()
 {
     DAT_010f2df8.FUN_00430ff0(&DAT_00e33014, DAT_00e010d8);
-    atexit(FUN_00d98c00);
+    atexit(Destroy_bhkRagdollController_fPelvisUpDownBias);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fPelvisOffsetDamping'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d026d0()
+// name: invented
+void InitSetting_fPelvisOffsetDamping_FootIK()
 {
     DAT_010f2e04.FUN_00430ff0(&DAT_00e33030, DAT_00dbe620);
-    atexit(FUN_00d98c10);
+    atexit(Destroy_bhkRagdollController_fPelvisOffsetDamping);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fVertErrorGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02700()
+// name: invented
+void InitSetting_fVertErrorGain_FootIK()
 {
     DAT_010f2e10.FUN_00430ff0(&DAT_00e3304c, DAT_00dbe1e0);
-    atexit(FUN_00d98c20);
+    atexit(Destroy_bhkRagdollController_fVertErrorGain);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fControllerTetherLen'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02750()
+// name: invented
+void InitSetting_fControllerTetherLen_FootIK()
 {
     DAT_010f2e28.FUN_00430ff0(&DAT_00e33084, DAT_00e070e0);
-    atexit(FUN_00d98c40);
+    atexit(Destroy_bhkRagdollController_fControllerTetherLen);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fMaxStepVertError'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02780()
+// name: invented
+void InitSetting_fMaxStepVertError_FootIK()
 {
     DAT_010f2e34.FUN_00430ff0(&DAT_00e330a0, DAT_00e32f0c);
-    atexit(FUN_00d98c50);
+    atexit(Destroy_bhkRagdollController_fMaxStepVertError);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fMaxFootCastMilliSec'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d027b0()
+// name: invented
+void InitSetting_fMaxFootCastMilliSec_FootIK()
 {
     DAT_010f2e40.FUN_00430ff0(&DAT_00e330bc, DAT_00db91a0);
-    atexit(FUN_00d98c60);
+    atexit(Destroy_bhkRagdollController_fMaxFootCastMilliSec);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fDriveGain'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d027e0()
+// name: invented
+void InitSetting_fDriveGain_GrabIK()
 {
     DAT_010f2e4c.FUN_00430ff0(&DAT_00e330d8, DAT_00dbea4c);
-    atexit(FUN_00d98c70);
+    atexit(Destroy_bhkRagdollController_fDriveGain);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollController::fRagdollFeedback'' | bhkRagdollController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02830()
+// name: invented
+void InitSetting_fRagdollFeedback_FootIK()
 {
     DAT_010f2e64.FUN_00430ff0(&DAT_00e33110, DAT_00db8888);
-    atexit(FUN_00d98c90);
+    atexit(Destroy_bhkRagdollController_fRagdollFeedback);
 }
 
 // pdb: `dynamic initializer for 'bhkCharacterController::fCharControllerWarpDistSqr'' | bhkCharacterController.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02900()
+// name: invented
+void InitSetting_fCharControllerWarpDistSqr_HAVOK()
 {
     DAT_010f2e94.FUN_00430ff0(&DAT_00e33820, DAT_00e33844);
-    atexit(FUN_00d98ce0);
+    atexit(Destroy_bhkCharacterController_fCharControllerWarpDistSqr);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollPenetrationUtil::fDesiredVel'' | bhkRagdollPenetrationUtil.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02dc0()
+// name: invented
+void InitSetting_fDesiredVel_RagdollAnim()
 {
     DAT_010f3300.FUN_00430ff0(&DAT_00e365f8, DAT_00dbe7b8);
     atexit(FUN_00d98d50);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollPenetrationUtil::fImpulseLimit'' | bhkRagdollPenetrationUtil.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02df0()
+// name: invented
+void InitSetting_fImpulseLimit_RagdollAnim()
 {
     DAT_010f330c.FUN_00430ff0(&DAT_00e36610, DAT_00dc22f0);
     atexit(FUN_00d98d60);
 }
 
 // pdb: `dynamic initializer for 'bhkRagdollPenetrationUtil::fDetectionUpdateTimeSec'' | bhkRagdollPenetrationUtil.obj | fnv360_0822_debug, ustr, high
-void FUN_00d02e20()
+// name: invented
+void InitSetting_fDetectionUpdateTimeSec_RagdollAnim()
 {
     DAT_010f3318.FUN_00430ff0(&DAT_00e3662c, DAT_00db954c);
     atexit(FUN_00d98d70);
 }
 
 // pdb: `dynamic initializer for 'BSSceneGraph::fNoLODFarDistanceMin'' | BSSceneGraph.obj | fnv360_0822_debug, ustr, high
-void FUN_00d82d60()
+// name: invented
+void InitSetting_fNoLODFarDistanceMin_Display()
 {
     DAT_0116d9c0.FUN_00430ff0(&DAT_00e8ab44, DAT_00e8ab64);
     atexit(FUN_00d990d0);
 }
 
 // pdb: `dynamic initializer for 'BSSceneGraph::fNoLODFarDistanceMax'' | BSSceneGraph.obj | fnv360_0822_debug, ustr, high
-void FUN_00d82d90()
+// name: invented
+void InitSetting_fNoLODFarDistanceMax_Display()
 {
     DAT_0116d9cc.FUN_00430ff0(&DAT_00e8ab68, DAT_00e8ab88);
     atexit(FUN_00d990e0);
 }
 
 // pdb: `dynamic initializer for 'BSSceneGraph::fNearDistance'' | BSSceneGraph.obj | fnv360_0822_debug, ustr, high
-void FUN_00d82df0()
+// name: invented
+void InitSetting_fNearDistance_Display()
 {
     DAT_0116d9e4.FUN_00430ff0(&DAT_00e8abac, DAT_00db954c);
     atexit(FUN_00d99100);
 }
 
 // pdb: `dynamic initializer for 'BSSceneGraph::fDefaultFOV'' | BSSceneGraph.obj | fnv360_0822_debug, ustr, high
-void FUN_00d82e20()
+// name: invented
+void InitSetting_fDefaultFOV_Display()
 {
     DAT_0116d9f0.FUN_00430ff0(&DAT_00e8abc4, DAT_00dcd610);
     atexit(FUN_00d99110);
 }
 
 // pdb: `dynamic initializer for 'BSSceneGraph::fDefaultWorldFOV'' | BSSceneGraph.obj | fnv360_0822_debug, ustr, high
-void FUN_00d82e50()
+// name: invented
+void InitSetting_fDefaultWorldFOV_Display()
 {
     DAT_0116d9fc.FUN_00430ff0(&DAT_00e8abd8, DAT_00dcd610);
     atexit(FUN_00d99120);
 }
 
 // pdb: `dynamic initializer for 'BSSceneGraph::fDefault1stPersonFOV'' | BSSceneGraph.obj | fnv360_0822_debug, ustr, high
-void FUN_00d82e80()
+// name: invented
+void InitSetting_fDefault1stPersonFOV_Display()
 {
     DAT_0116da08.FUN_00430ff0(&DAT_00e8abf4, DAT_00dcd610);
     atexit(FUN_00d99130);
 }
 
 // pdb: `dynamic initializer for 'BSSceneGraph::fPipboy1stPersonFOV'' | BSSceneGraph.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d82eb0()
+// name: invented
+void InitSetting_fPipboy1stPersonFOV_Display()
 {
     DAT_0116da14.FUN_00430ff0(&DAT_00e8ac14, DAT_00e8ac30);
     atexit(FUN_00d99140);
 }
 
 // pdb: `dynamic initializer for 'BSFadeNode::fLODMultTrees'' | BSFadeNode.obj | fnv360_0822_debug, ustr, high
-void FUN_00d83a40()
+// name: invented
+void InitSetting_fLODMultTrees_LOD()
 {
     DAT_0116ef04.FUN_00430ff0(&DAT_00e8fdf8, DAT_00db9220);
     atexit(FUN_00d99290);
 }
 
 // pdb: `dynamic initializer for 'fRenderDepthMaxDepth'' | ImageSpaceEffectDepthOfField.obj | fnv360_0822_debug, ustr, high
-void FUN_00d85340()
+// name: invented
+void InitSetting_fRenderDepthMaxDepth_Imagespace()
 {
     DAT_01178184.FUN_00430ff0(&DAT_00ea33d4, DAT_00dc27f8);
     atexit(FUN_00d99e70);
 }
 
 // pdb: `dynamic initializer for 'BSAudio::fDialogMinDistance'' | BSAudio.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d85640()
+// name: invented
+void InitSetting_fDialogMinDistance_Audio()
 {
     DAT_011790d8.FUN_00430ff0(&DAT_00ea8510, DAT_00e0cf98);
     atexit(FUN_00d9a1b0);
 }
 
 // pdb: `dynamic initializer for 'BSAudio::fDialogMaxDistance'' | BSAudio.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d85670()
+// name: invented
+void InitSetting_fDialogMaxDistance_Audio()
 {
     DAT_011790e4.FUN_00430ff0(&DAT_00ea852c, DAT_00e03144);
     atexit(FUN_00d9a1c0);
 }
 
 // pdb: `dynamic initializer for 'fFootVolumeDefault'' | BSAudioManager.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'uiInitialCacheSize'')
-void FUN_00d856f0()
+// name: invented
+void InitSetting_fDefaultFootVolume_Audio()
 {
     DAT_01179114.FUN_004913e0(&DAT_00ea8750, DAT_00dbe1e0);
     atexit(FUN_00d9a2b0);
 }
 
 // pdb: `dynamic initializer for 'fVoiceVolumeDefault'' | BSAudioManager.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'uiMaxAudioCacheSize'')
-void FUN_00d85720()
+// name: invented
+void InitSetting_fDefaultVoiceVolume_Audio()
 {
     DAT_01179120.FUN_004913e0(&DAT_00ea876c, DAT_00e010d8);
     atexit(FUN_00d9a2c0);
 }
 
 // pdb: `dynamic initializer for 'fMusicVolumeDefault'' | BSAudioManager.obj | fnv360_0822_debug, ustr, low, conflict (skyrim: `dynamic initializer for 'uStreamingThreshold'')
-void FUN_00d85780()
+// name: invented
+void InitSetting_fDefaultMusicVolume_Audio()
 {
     DAT_01179138.FUN_004913e0(&DAT_00ea87a4, DAT_00dc2f0c);
     atexit(FUN_00d9a2e0);
 }
 
 // pdb: `dynamic initializer for 'fRadioVolumeDefault'' | BSAudioManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d857b0()
+// name: invented
+void InitSetting_fDefaultRadioVolume_Audio()
 {
     DAT_01179144.FUN_004913e0(&DAT_00ea87c0, DAT_00dbe1e0);
     atexit(FUN_00d9a2f0);
 }
 
 // pdb: `dynamic initializer for 'fDialogueFadeDecibels'' | BSAudioManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d85830()
+// name: invented
+void InitSetting_fDialogueFadeDecibels_Audio()
 {
     DAT_01179168.FUN_00430ff0(&DAT_00ea8814, DAT_00e070e0);
     atexit(FUN_00d9a210);
 }
 
 // pdb: `dynamic initializer for 'fDialogueFadeSecondsIn'' | BSAudioManager.obj | fnv360_0822_debug, ustr, medium
-void FUN_00d85860()
+// name: invented
+void InitSetting_fDialogueFadeSecondsIn_Audio()
 {
     DAT_01179174.FUN_00430ff0(&DAT_00ea8830, DAT_00dbcbd0);
     atexit(FUN_00d9a220);
 }
 
-// Start-up code: registers the setting "fFilterDistortionGain:Audio".
-void FUN_00d859e0()
+// name: invented. Start-up code: registers the setting "fFilterDistortionGain:Audio".
+void InitSetting_fFilterDistortionGain_Audio()
 {
     DAT_011793fc.FUN_00430ff0(&DAT_00ea8fec, DAT_00ea9008);
     atexit(FUN_00d9a340);
 }
 
-// Start-up code: registers the setting "fFilterPEQGain:Audio".
-void FUN_00d85a10()
+// name: invented. Start-up code: registers the setting "fFilterPEQGain:Audio".
+void InitSetting_fFilterPEQGain_Audio()
 {
     DAT_01179408.FUN_00430ff0(&DAT_00ea900c, DAT_00dcb2c8);
     atexit(FUN_00d9a350);
 }
 
-// Start-up code: registers the setting "fForegroundMouseMult:Controls".
-void FUN_00d85d10()
+// name: invented. Start-up code: registers the setting "fForegroundMouseMult:Controls".
+void InitSetting_fForegroundMouseMult_Controls()
 {
     DAT_011795ec.FUN_00430ff0(&DAT_00ea94e8, DAT_00dbe7bc);
     atexit(FUN_00d9a3c0);
 }
 
-// Start-up code: registers the setting "fForegroundMouseBase:Controls".
-void FUN_00d85d40()
+// name: invented. Start-up code: registers the setting "fForegroundMouseBase:Controls".
+void InitSetting_fForegroundMouseBase_Controls()
 {
     DAT_011795f8.FUN_00430ff0(&DAT_00ea9508, DAT_00dbe620);
     atexit(FUN_00d9a3d0);
 }
 
 // pdb: `dynamic initializer for 'Tile::xTraitExtraData'' | Tile.obj | fnv360_0822_debug, objrun_open, low
-void FUN_00d85d70()
+// name: invented
+void InitSetting_fForegroundMouseAccelTop_Controls()
 {
     DAT_01179604.FUN_00430ff0(&DAT_00ea9528, DAT_00dcf7dc);
     atexit(FUN_00d9a3e0);
 }
 
-// Start-up code: registers the setting "fForegroundMouseAccelBase:Controls".
-void FUN_00d85da0()
+// name: invented. Start-up code: registers the setting "fForegroundMouseAccelBase:Controls".
+void InitSetting_fForegroundMouseAccelBase_Controls()
 {
     DAT_01179610.FUN_00430ff0(&DAT_00ea954c, DAT_00dbe620);
     atexit(FUN_00d9a3f0);

@@ -36,7 +36,7 @@ struct MemberView {
     const void* member;
 
     MemberView(const Variant& object, const char* memberName);
-    SimpleArray& FUN_0093d760(int index) const;
+    SimpleArray& hkClassMemberAccessor_asSimpleArray(int index) const;
     ClassView FUN_0093d810() const;
 };
 
@@ -48,8 +48,8 @@ void __cdecl FUN_00934d80(Variant&, Variant&, Tracker&);
 static void FUN_00934e80(const MemberView& oldMember, const MemberView& newMember,
                          Tracker& tracker, ConvertElement convert)
 {
-    MemberView::SimpleArray& oldArray = oldMember.FUN_0093d760(0);
-    MemberView::SimpleArray& newArray = newMember.FUN_0093d760(0);
+    MemberView::SimpleArray& oldArray = oldMember.hkClassMemberAccessor_asSimpleArray(0);
+    MemberView::SimpleArray& newArray = newMember.hkClassMemberAccessor_asSimpleArray(0);
 
     Variant oldElement = { 0, &oldMember.FUN_0093d810().getClass() };
     Variant newElement = { 0, &newMember.FUN_0093d810().getClass() };

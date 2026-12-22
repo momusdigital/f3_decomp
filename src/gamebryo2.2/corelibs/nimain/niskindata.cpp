@@ -59,12 +59,12 @@ struct GO
 struct FakeSkin : NiObject
 {
     GO m_sp;
-    void FUN_00a84ce0(NiStream&);
+    void NiSkinData_LinkObject(NiStream&);
 };
 // @fnv 0x00a84ce0
 // pdb: NiSkinData::LinkObject | NiSkinData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-void FakeSkin::FUN_00a84ce0(NiStream& kStream)
+void FakeSkin::NiSkinData_LinkObject(NiStream& kStream)
 {
     NiObject::LinkObject(kStream);
     if (kStream.m_uiNifVersion >= 0x4000001 && kStream.m_uiNifVersion < 0xa010065)
@@ -81,8 +81,8 @@ struct BSFadeNode : _Call_a5d3a0
 };
 extern int DAT_0109e574;
 // @fnv 0x00a84d30
-// Proposed name (inferred, medium confidence): NiSkinData::CreateObject
-void* __cdecl FUN_00a84d30()
+// name: inferred, medium confidence: NiSkinData::CreateObject
+void* __cdecl NiSkinData_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x48);
     if (p)
@@ -182,7 +182,7 @@ bool FUN_00a84d70_cls::Equals(FUN_00a84d70_cls* other)
 struct S_00a84e70_Pool
 {
     void* FUN_00aa3e40(unsigned int size);
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern S_00a84e70_Pool DAT_011f6238;
 
@@ -227,7 +227,7 @@ void S_00a84e70_Array::Reserve(unsigned int newCapacity)
     {
         newData = 0;
     }
-    DAT_011f6238.FUN_00aa4060(m_data);
+    DAT_011f6238.MemoryManager_Deallocate(m_data);
     m_data = newData;
     m_pRayCursor = newCapacity;
 }
@@ -486,7 +486,7 @@ struct Point3
 };
 struct PoolBounds
 {
-    void FUN_00aa4060(void* p) throw();
+    void MemoryManager_Deallocate(void* p) throw();
 };
 struct PointList
 {
@@ -497,7 +497,7 @@ struct PointList
     {}
     ~PointList() throw()
     {
-        reinterpret_cast<PoolBounds*>(&DAT_011f6238)->FUN_00aa4060(m_data);
+        reinterpret_cast<PoolBounds*>(&DAT_011f6238)->MemoryManager_Deallocate(m_data);
     }
     __declspec(noalias) void Reserve(unsigned int capacity) throw();
     void Append(const Point3& p) throw()
@@ -555,10 +555,10 @@ struct a84ef0_Counted
 
 struct a84ef0_Mgr
 {
-    void FUN_00aa4060(unsigned int value);
+    void MemoryManager_Deallocate(unsigned int value);
 };
 
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00a84ef0_cls
 {
@@ -582,16 +582,16 @@ struct FUN_00a84ef0_cls
 
     void BaseCleanupA();
     void BaseCleanupB();
-    FUN_00a84ef0_cls* FUN_00a84ef0(unsigned char acFlags);
+    FUN_00a84ef0_cls* NiSkinData_ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // @fnv 0x00a84ef0
 // pdb: NiSkinData::`scalar deleting destructor' | NiSkinData.obj | fnv360_0822_retail, objrun, high
-FUN_00a84ef0_cls* FUN_00a84ef0_cls::FUN_00a84ef0(unsigned char acFlags)
+FUN_00a84ef0_cls* FUN_00a84ef0_cls::NiSkinData_ScalarDeletingDestructor(unsigned char acFlags)
 {
     m_vptr = (int)&DAT_0109e574;
     BaseCleanupA();
-    ((a84ef0_Mgr*)&DAT_011f6238)->FUN_00aa4060(m_uValue);
+    ((a84ef0_Mgr*)&DAT_011f6238)->MemoryManager_Deallocate(m_uValue);
     a84ef0_Counted* pCounted = m_pCounted;
     if (pCounted != 0)
     {
@@ -603,7 +603,7 @@ FUN_00a84ef0_cls* FUN_00a84ef0_cls::FUN_00a84ef0(unsigned char acFlags)
     BaseCleanupB();
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x48);
+        NiMemObject_OperatorDelete(this, 0x48);
     }
     return this;
 }
@@ -614,7 +614,7 @@ extern "C" const char DAT_0109e60c[];
 extern "C" const char DAT_0109e600[];
 }
 extern "C" int __cdecl sprintf(char*, const char*, ...);
-extern int __cdecl FUN_00aa1360(const char*, const char*);
+extern int __cdecl NiStricmp_2(const char*, const char*);
 extern void(__cdecl* DAT_011ac2ac)(const char*, const char*, int);
 struct SkinLoadStream : SkinStream
 {
@@ -720,11 +720,11 @@ struct SkinLoadBase
 };
 struct SkinLoadTransform
 {
-    void FUN_00a86c80(SkinLoadStream&);
+    void NiTransform_LoadBinary(SkinLoadStream&);
 };
 struct SkinLoadSphere
 {
-    void FUN_00a69ac0(SkinLoadStream&);
+    void NiSphere_LoadBinary(SkinLoadStream&);
 };
 struct SkinLoadBinaryStream
 {
@@ -777,7 +777,7 @@ struct SkinLoadData : SkinObjectBase
 void SkinLoadData::NiSkinData_LoadBinary(SkinLoadStream& stream)
 {
     ((SkinLoadBase*)this)->ReadGroup(stream);
-    ((SkinLoadTransform*)&rootParentToSkin)->FUN_00a86c80(stream);
+    ((SkinLoadTransform*)&rootParentToSkin)->NiTransform_LoadBinary(stream);
     SkinLoadBinary(stream, boneCount);
     bones = new ResetFields[boneCount];
     if ((unsigned int)stream.unk0d8 >= 0x04000001 && (unsigned int)stream.unk0d8 < 0x0a010065)
@@ -789,7 +789,7 @@ void SkinLoadData::NiSkinData_LoadBinary(SkinLoadStream& stream)
         hasWeights = true;
     char message[0x200];
     if ((unsigned int)stream.unk0dc < 11 && stream.unk3b8 == 0 && boneCount != 0 &&
-        FUN_00aa1360((const char*)&stream.unk0e0, "Meshes\\Creatures\\Rat\\mange.NIF"))
+        NiStricmp_2((const char*)&stream.unk0e0, "Meshes\\Creatures\\Rat\\mange.NIF"))
     {
         ((SkinLoadError*)&stream)->SetError(3);
         if (*(const char*)&stream.unk008)
@@ -802,8 +802,8 @@ void SkinLoadData::NiSkinData_LoadBinary(SkinLoadStream& stream)
     for (unsigned int i = 0; i < boneCount; ++i)
     {
         ResetFields& bone = bones[i];
-        ((SkinLoadTransform*)&bone.transform)->FUN_00a86c80(stream);
-        ((SkinLoadSphere*)&bone.bound)->FUN_00a69ac0(stream);
+        ((SkinLoadTransform*)&bone.transform)->NiTransform_LoadBinary(stream);
+        ((SkinLoadSphere*)&bone.bound)->NiSphere_LoadBinary(stream);
         SkinLoadBinary(stream, bone.vertices);
         if (hasWeights)
         {

@@ -1885,19 +1885,19 @@ struct Ref {
     int unk5C;
     Link* unk60;
     Ref* FUN_004e7800();
-    Pt* FUN_004e7940();
+    Pt* TESObjectREFR_GetPackageStartLocationCoord();
 };
 extern Ref* DAT_0107a104;
 struct Base {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20;
     unsigned char unk24;
-    Ref* FUN_004d62c0();
+    Ref* TESObjectCELL_GetFirstRefr();
     int TESObjectCELL_GetDataX();
     int TESObjectCELL_GetDataY();
 };
 struct Proc {
-    unsigned FUN_005acce0();
-    Base* FUN_005acda0();
+    unsigned PackageLocation_GetLocType();
+    Base* PackageLocation_GetLocCell();
     Ref* FUN_005acd80();
 };
 struct Owner {
@@ -1942,18 +1942,18 @@ Pt Owner::TESPackage_GetSecondLocationCoord(Ref* ref)
 {
     Proc* current = FUN_005a4020();
     Pt result = DAT_0108ec68;
-    if (!current || current->FUN_005acce0() == 2) {
-        if (ref) result = *ref->FUN_004e7940();
+    if (!current || current->PackageLocation_GetLocType() == 2) {
+        if (ref) result = *ref->TESObjectREFR_GetPackageStartLocationCoord();
     } else {
-        switch (current->FUN_005acce0()) {
+        switch (current->PackageLocation_GetLocType()) {
         case 1: {
-            Base* b = current->FUN_005acda0();
+            Base* b = current->PackageLocation_GetLocCell();
             if (b) {
-                Ref* r = b->FUN_004d62c0();
+                Ref* r = b->TESObjectCELL_GetFirstRefr();
                 if (r) result = *r->GetPos();
                 else if (!(b->unk24 & 1)) {
-                    result.x = (float)(current->FUN_005acda0()->TESObjectCELL_GetDataX() << 12);
-                    result.y = (float)(current->FUN_005acda0()->TESObjectCELL_GetDataY() << 12);
+                    result.x = (float)(current->PackageLocation_GetLocCell()->TESObjectCELL_GetDataX() << 12);
+                    result.y = (float)(current->PackageLocation_GetLocCell()->TESObjectCELL_GetDataY() << 12);
                     result.z = 0.0f;
                 }
             }

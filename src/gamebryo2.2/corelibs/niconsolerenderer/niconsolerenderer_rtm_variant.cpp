@@ -108,7 +108,7 @@ extern const char DAT_010eec38[];
 extern "C" void* g_011f4430;
 void* __cdecl BSPlayerDistanceCheckController_GetRTTI();
 extern "C" int g_011f443c;
-int __cdecl FUN_00a5f4f0();
+int __cdecl bhkLiquidAction_GetRTTI();
 int __cdecl FUN_00a5f500();
 int __cdecl hkpGenericConstraintData_getType();
 struct NiDX9Renderer {
@@ -166,7 +166,7 @@ struct NiWorldToSkin {
 void __cdecl BuildWorldToSkinTransform(NiWorldToSkin* out, const NiTransform* kWorldToRootParent, const NiPoint3* apTranslation, float fScale);
 extern int DAT_0126efc0;
 bool __stdcall FUN_00e6c760(int value);
-void __cdecl FUN_00aa1110(void*);
+void __cdecl _NiAlignedFree(void*);
 void __stdcall FUN_00e6d740(void* apObject);
 extern RecursiveSpinLock g_011c5f80;
 extern unsigned int DAT_011c5f84;
@@ -214,7 +214,7 @@ struct FUN_00e758f0_shell : GraphicsRenderer {
     void PackColorToUInt(float* floats);
 };
 extern int DAT_0126f580[];
-void __cdecl FUN_00e7cc50(int* pObject, int iIndex);
+void __cdecl NiDX92DBufferData_ClearRenderTarget(int* pObject, int iIndex);
 extern "C" void __cdecl ReleaseShaderNodes(void*);
 struct FUN_00e69650_shell {
     bool __thiscall FUN_00e69650(int);
@@ -389,11 +389,11 @@ struct S_00e6e8f0 {
     void* f00;
     int f04;
     void* f08;
-    S_00e6e8f0* __thiscall FUN_00e6e8f0(unsigned int);
+    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor_10(unsigned int);
 };
 extern int DAT_010edaf4;
 extern MemoryManager g_memoryManager;
-struct S00e72e20 { void *vf; void *ptr; void *__thiscall FUN_00e72e20(unsigned int); };
+struct S00e72e20 { void *vf; void *ptr; void *__thiscall NiTArray_ScalarDeletingDestructor_21(unsigned int); };
 struct BSBatchRenderer__GeometryGroup;
 struct BSBatchRenderer__AlphaList {
     BSBatchRenderer__GeometryGroup* __thiscall Remove(BSBatchRenderer__GeometryGroup*&);
@@ -405,7 +405,7 @@ struct NiConsoleRenderer_shellEx : GraphicsRenderer {
     void __thiscall FUN_00e75310(NiD3DShaderInterface* shader);
 };
 void _delete(void*, unsigned int);
-struct S { void __thiscall FUN_00e75a70(); void* __thiscall FUN_00e762f0(unsigned int); };
+struct S { void __thiscall NiDX9Renderer_Destructor(); void* __thiscall NiDX9Renderer_ScalarDeletingDestructor(unsigned int); };
 struct FUN_00e76320
 {
     unsigned int f0;
@@ -432,8 +432,8 @@ struct NiDX9ShaderDeclaration
 struct P03MM { void* Allocate(unsigned int size); };
 extern void* DAT_0126f550;
 extern const void* DAT_010ee898;
-void __cdecl FUN_00e7a760();
-void __cdecl FUN_00e7a860();
+void __cdecl NiD3DShaderDeclaration_InitializePackingFunctions();
+void __cdecl NiD3DShaderDeclaration__SDMInit();
 extern int DAT_0126f0ec;
 struct FUN_00e69920_shell {
     void ClearList();
@@ -638,7 +638,7 @@ struct FUN_00e76c30_Info {
     unsigned int pad28;
     unsigned char* pucDest;        // +0x2c
 };
-unsigned int FUN_00e76c30(FUN_00e76c30_Info* pkInfo);
+unsigned int NiD3DShaderDeclaration_Pack_FloatToShort(FUN_00e76c30_Info* pkInfo);
 void* _fnv_zlib_memset(void*, int, unsigned int);
 struct FUN_00e79f40_Stream {
     unsigned int pad0;
@@ -1894,7 +1894,7 @@ extern "C" void* g_0126f0e8;
 extern "C" void* (__stdcall* g_0126f0dc)(unsigned int);
 extern "C" unsigned int DAT_0126f0f8;
 bool __cdecl InitD3D9CreateFunctions();
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 void* __cdecl FUN_00e69a60();
 struct RendererListNode
 {
@@ -2982,7 +2982,7 @@ struct SourceManager {
 };
 extern const char DAT_010ed96c[];
 char* __cdecl GetHRESULTText(unsigned int status);
-void __cdecl FUN_00a29680(const char* format, const char* message);
+void __cdecl TESFullName_ClearDataComponent(const char* format, const char* message);
 struct Renderer {
     void* __thiscall LockRenderSource(SourceManager* manager, int* pitch);
 };
@@ -3022,7 +3022,7 @@ public:
     bool __thiscall FUN_00e6de70(FUN_00e6de70_A* a1);
 };
 const char* __cdecl GetHResultName(int code);
-void __cdecl FUN_00a29680(const char* fmt, const char* text);
+void __cdecl TESFullName_ClearDataComponent(const char* fmt, const char* text);
 struct RendererResourceMap : NiDX9Renderer {
     unsigned int unk8A4;
     unsigned int unk8A8;
@@ -3820,7 +3820,7 @@ struct RenderResource : RefObject {
     unsigned int dataOffset;
     unsigned int unk54, unk58;
     unsigned char** dataBase;
-    RenderResource* FUN_00a7c190(int a, int b, ResourceDescriptor* d, int c, int e);
+    RenderResource* NiPixelData_Constructor_2(int a, int b, ResourceDescriptor* d, int c, int e);
 };
 struct ResourceParameters {
     unsigned int count;
@@ -3829,9 +3829,9 @@ struct ResourceParameters {
 };
 extern const char DAT_010edbb8[];
 extern const char* DAT_0109b220;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 const char* __cdecl FUN_00a5b690(const char* name);
-RefObject* __cdecl FUN_00a5ff10(RenderResource* resource, const char* name, ResourceParameters* parameters);
+RefObject* __cdecl NiSourceTexture_Create_3(RenderResource* resource, const char* name, ResourceParameters* parameters);
 struct RendererBridge {
     RendererStateSlot* State(unsigned int idx) {
         return reinterpret_cast<RendererStateSlot*>(reinterpret_cast<char*>(this) + 0x700 + 0x58 * idx);
@@ -8138,7 +8138,7 @@ struct FUN_00e77950_Info {
     unsigned int pad28;
     unsigned char* pucDest;
 };
-unsigned int FUN_00e77950(FUN_00e77950_Info* pkInfo);
+unsigned int NiD3DShaderDeclaration_Pack_FloatToUnsignedByte(FUN_00e77950_Info* pkInfo);
 void* _fnv_zlib_memset(void* dst, int val, unsigned int size);
 struct FUN_00e77eb0_Info {
     int eType;
@@ -8156,7 +8156,7 @@ struct FUN_00e77eb0_Info {
     unsigned int pad28;
     unsigned char* pucDest;
 };
-unsigned int FUN_00e77eb0(FUN_00e77eb0_Info* pkInfo);
+unsigned int NiD3DShaderDeclaration_Pack_ShortToUnsignedByte(FUN_00e77eb0_Info* pkInfo);
 int __cdecl CopyStreamElements(FUN_00e79f40_Stream* pkInfo);
 struct Stream_e78910 {
     unsigned int unk00;
@@ -8185,7 +8185,7 @@ static inline unsigned int PackColor_e78910(const short* v, unsigned short comps
 }
 int NiD3DShaderDeclaration_Pack_ShortToUByteColor(Stream_e78910* aStream);
 extern const char DAT_010ee7cc[];
-void __cdecl FUN_00aa1490(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDeleteArray(void* apMemory, unsigned int auiSize);
 struct FUN_00e78be0_cls {
     void* m_vptr00;
     unsigned int unk04;
@@ -8752,7 +8752,7 @@ struct Device_e6e
 };
 struct Mgr_e6e
 {
-    unsigned int FUN_00e7b0f0(int iA, int iFormat, int iB, int iC);
+    unsigned int NiDX9DeviceDesc_GetNearestDepthStencilFormat(int iA, int iFormat, int iB, int iC);
 };
 struct Map_e6e
 {
@@ -10790,7 +10790,7 @@ struct ResolveRenderer {
  unsigned int unk8f8;
  unsigned int unk8fc;
  BoundCache cache;
- bool FUN_00e74dc0();
+ bool NiDX9Renderer_Do_EndUsingRenderTargetGroup();
 };
 unsigned int ConvertVertexComponents(FUN_00e76c30_Info* info);
 extern "C" void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
@@ -12360,7 +12360,7 @@ struct FUN_00e759c0_cls {
     unsigned char unk5e1;
     unsigned char unk5e2;
     unsigned char unk5e3;
-    void FUN_00e759c0(float* out);
+    void NiDX9Renderer_GetBackgroundColor(float* out);
 };
 unsigned int __cdecl NiD3DShaderDeclaration_Pack_ShortToFloat(NormalizedStream* pStream);
 struct E6F310Rect {
@@ -12487,7 +12487,7 @@ struct E6F310Device {
     virtual long __stdcall SetViewport(const void*);
 };
 struct E6F310Renderer {
-    void FUN_00e6f310(NiRectF* pkRect, unsigned int uiFlags);
+    void NiDX9Renderer_Do_ClearBuffer(NiRectF* pkRect, unsigned int uiFlags);
     int unk000;
     int unk004;
     int unk008;
@@ -13817,7 +13817,7 @@ VB108* vb; IB108* ib;
 bool PrepareGeometryPacket(Packet108*,NiAVObject*,Geo108*,NiAVObject*,bool);
 };
 __declspec(noreturn) void __cdecl AddGeometryToBatch();
-void __cdecl FUN_00e752a0();
+void __cdecl bhkSPCollisionObject_RegisterStreamables();
 extern "C" void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
 struct StridedDataTransfer {
     int unk00;
@@ -13850,7 +13850,7 @@ struct DevX { DevVT* vt; };
 struct BufDataX { char pad[0xc]; PixFmtX* m_pkRenderPixelFormat; int m_10; SurfX* m_pkSurface; };
 struct BufX { char pad[0x10]; BufDataX* m_pRendererData; };
 struct RectUX { unsigned int m_fMinimumU, m_fMaximumU, m_fMinimumV, m_fMaximumV; };
-void FUN_00a29680(const char* fmt, ...);
+void TESFullName_ClearDataComponent(const char* fmt, ...);
 const char* GetHResultName(long hr);
 class RendX {
 public:
@@ -13858,7 +13858,7 @@ public:
     DevX* m_pDirect3DDevice;
     char pad2[0x6fc - 0x28c];
     bool m_bDeviceLost;
-    bool FUN_00e6f6e0(const BufX* pkSrc, BufX* pkDest, const RectUX* pkSrcRect, unsigned int uiDestX, unsigned int uiDestY);
+    bool NiDX9Renderer_FastCopy(const BufX* pkSrc, BufX* pkDest, const RectUX* pkSrcRect, unsigned int uiDestX, unsigned int uiDestY);
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct S00e711e0_Sub {
@@ -15557,7 +15557,7 @@ public:
     unsigned int unknown4_field;
     MapEntry** entries;
     unsigned int count;
-    void FUN_00e72cf0(unsigned int key, ReferencePtr value);
+    void NiTMapBase_SetAt_10(unsigned int key, ReferencePtr value);
 };
 struct S00e76450_Entry { int unk00; int unk04; int b; int c; int f; int d; int e; };
 struct S00e76450_Row { int unk00; int unk04; S00e76450_Entry* entries; int unk0c; };
@@ -15621,7 +15621,7 @@ public:
     int unk000[0x134 / 4];
     PointerListE7B<DepthStencilE7B*> m_kBuffers;
 
-    void* FUN_00e7b0f0(unsigned int uiKey, unsigned int uiFormat, unsigned int uiDepthBits,
+    void* NiDX9DeviceDesc_GetNearestDepthStencilFormat(unsigned int uiKey, unsigned int uiFormat, unsigned int uiDepthBits,
         unsigned int uiStencilBits);
 };
 struct FUN_00e69610_Packet {
@@ -16221,7 +16221,7 @@ struct FUN_00e69610_Obj {
     FUN_00e69610_Packet* m_pAssociatedPacket;
     void FUN_00e69610();
 };
-unsigned int FUN_00e69e50(int format);
+unsigned int NiDX9Renderer_GetPresentInterval(int format);
 struct StripRecord {
     int unk00, unk04, unk08, unk0c;
     int count;
@@ -16255,7 +16255,7 @@ struct SrcObj {
 
     StripRecord* GetStrip(int i) { return &strips[i]; }
 
-    unsigned short FUN_00c25db0(unsigned short row);
+    unsigned short BSStripPSysData_GetPointCount(unsigned short row);
     unsigned short FUN_00c25dd0();
     float BSStripPSysData_GetTexCoordDelta(unsigned short row);
     const PointE69* GetElementField(unsigned short row, unsigned short col);
@@ -16915,7 +16915,7 @@ struct XRenderer {
     int unk938;
     int unk93c;
     XD3DMatrix m_kFirstShadowMatrix;
-    void FUN_00e6fbb0(const XTransform& kXform, bool bPush);
+    void NiDX9Renderer_SetModelTransform(const XTransform& kXform, bool bPush);
 };
 struct Rgb {unsigned int r,g,b;};
 struct Geometry;
@@ -18574,8 +18574,8 @@ struct Dev74 { virtual void v0(); virtual void v1(); virtual void v2(); virtual 
 struct Sub74 { void FUN_00e8b560(); };
 class Rend74 { public:
     char pad0[0x288]; Dev74* m_pDirect3DDevice; char pad1[0x8c8-0x28c]; Sub74* m_8c8; char pad2[0x900-0x8cc]; List74 m_kList;
-    bool HandleDeviceLost(); void FUN_00e74120();
-    bool FUN_00e74f40();
+    bool HandleDeviceLost(); void NiXenonRenderer_PerformPrecache();
+    bool NiDX9Renderer_Do_BeginFrame();
 };
 struct S00e75340_Group {
     virtual void v00();
@@ -18630,7 +18630,7 @@ struct S00e75340_Group {
     virtual void v49();
     virtual void v50();
     virtual void PrepareForRemoval();
-    void FUN_00e818d0(int);
+    void NiD3DShaderInterface_SetD3DRenderer(int);
 };
 struct S00e75340_Alpha {
     void FUN_00e7db70(S00e75340_Group** pp);
@@ -18689,7 +18689,7 @@ struct E7Registry { void* vtable; E7Bucket** buckets; };
 struct E7Descriptor { unsigned int unk00, unk04; int semantic; unsigned int format; };
 struct E7Skin { unsigned int unk00, unk04; void* weights; void* indices; void* packed; unsigned int unk14, unk18, unk1c, unk20; unsigned short components; };
 struct BSFaceGenModel {
-    bool FUN_00a72720(int, void*, void*, void*, void*, void*, void*);
+    bool NiAdditionalGeometryData_GetDataStream(int, void*, void*, void*, void*, void*, void*);
 };
 struct NiPoint2;
 struct NiGeometryData {
@@ -19390,7 +19390,7 @@ public:
     unsigned int m_auiShaderVer7;
     unsigned int m_auiShaderVer8;
     unsigned int m_auiShaderVer9;
-    bool FUN_00e6c240(void* pkDevice);
+    bool NiDX9Renderer_InitializeDeviceCaps(void* pkDevice);
     __forceinline void InitSamplerGlobals()
     {
     bool bAniso = (m_kDeviceCapabilities.TextureFilterCaps & 0x400) != 0;
@@ -20075,7 +20075,7 @@ struct CameraRenderer18 {
     float proj[4][4];
     D3DMATRIX_Custom viewProj;
     float inverse[4][4];
-    void FUN_00e6c780(const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*, const FrustumView*, const NiRect_Custom*);
+    void NiDX9Renderer_Do_SetCameraData(const NiPoint3*, const NiPoint3*, const NiPoint3*, const NiPoint3*, const FrustumView*, const NiRect_Custom*);
 };
 struct NiComponentSpec {
     int m_eComponent;
@@ -20592,7 +20592,7 @@ struct Map610 {
     bool __thiscall FUN_00a53c30(unsigned int uiKey, unsigned int* puiOut);
     void __thiscall InsertOrUpdate(unsigned int uiKey, void* pkObj);
 };
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct ThisObj {
     unsigned int unk000;
 unsigned int unk004;
@@ -21073,7 +21073,7 @@ struct InitState {
  virtual void SetDepth(void*);
 };
 struct InitSmartState { InitState* pointer; __forceinline InitSmartState(InitState* p) { FUN_00b6aed0(p); } InitSmartState(const InitSmartState&); void FUN_00b6aed0(InitState*); };
-struct InitStateMap { void FUN_00e72cf0(unsigned, InitSmartState); };
+struct InitStateMap { void NiTMapBase_SetAt_10(unsigned, InitSmartState); };
 struct InitDevice { void* table; };
 struct InitBuffer { unsigned field0, valid; static InitBuffer* Valid(InitBuffer* b) { return b->valid ? b : 0; } static InitBuffer* Valid2(InitBuffer* b) { if(b->valid) return b; return 0; } };
 struct InitAdapter {
@@ -21442,11 +21442,11 @@ extern float DAT_0126efd4;
 extern unsigned char DAT_0126efd1;
 bool __cdecl SetModeFlags(unsigned,unsigned*,unsigned*);
 unsigned __cdecl MapCodeToIndex(unsigned);
-InitCaps* __cdecl FUN_00e7d6b0(InitDevice*,InitPresent*,void**);
-void __cdecl FUN_00e7d850(InitDevice*,void**);
+InitCaps* __cdecl NiDX9ImplicitBufferData_Create(InitDevice*,InitPresent*,void**);
+void __cdecl NiDX9ImplicitDepthStencilBufferData_Create(InitDevice*,void**);
 InitState* __cdecl NiRenderTargetGroup_Create(unsigned,InitRenderer*);
 InitVertexManager* __cdecl CreateRenderer(InitRenderer*,void*,unsigned);
-void __cdecl FUN_00e81940(InitRenderer*);
+void __cdecl NiD3DShaderInterface_InitializeShaderSystem(InitRenderer*);
 InitManager* __cdecl FUN_00e88eb0(InitDevice*,InitTextureManager*);
 extern const char DAT_010ee20c[];
 extern const char DAT_010ee1c8[];
@@ -22256,8 +22256,8 @@ struct InitRenderer {
  unsigned fieldac8;
  unsigned fieldacc;
  bool tall;
- bool FUN_00e6bf50(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,InitPresent*);
- bool FUN_00e6c240(InitPresent*);
+ bool NiDX9Renderer_InitializePresentParams(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,InitPresent*);
+ bool NiDX9Renderer_InitializeDeviceCaps(InitPresent*);
  bool InitializeRendererResources();
  void AssignRefObject(InitObject*);
  bool FUN_00e72e60(unsigned width,unsigned height,unsigned options,unsigned deviceWindow,unsigned focusWindow,unsigned adapterIndex,unsigned deviceChoice,unsigned p8,unsigned p9,unsigned p10,unsigned p11,unsigned p12,unsigned p13,unsigned p14);
@@ -22314,7 +22314,7 @@ struct StreamE788 {
     int unk28;
     char* m_pcDst;
 };
-int __cdecl FUN_00e78880(StreamE788* pkStream);
+int __cdecl NiD3DShaderDeclaration_Pack_LongToUByteColor(StreamE788* pkStream);
 struct CopyFill { int value; };
 void* __cdecl FUN_00ec61c0(void* destination, int value, unsigned int count);
 void* __cdecl FUN_00ec44d0(void* destination, const void* source, unsigned int count);
@@ -22732,7 +22732,7 @@ struct StripRendererData {
     unsigned int unk50;
 };
 struct StripGeometryData {
-    unsigned short FUN_00c25db0(unsigned int);
+    unsigned short BSStripPSysData_GetPointCount(unsigned int);
     unsigned short FUN_00c25dd0();
     unsigned int unk000;
     unsigned int unk004;
@@ -24113,7 +24113,7 @@ struct LineRenderer {
     LineRenderState* m_pCurrentRenderState;
     LineVBManager* m_pShaderStreamInfo;
     LineIBManager* m_pRenderTargetGroup;
-    void FUN_00e70be0(LineGeometry* pkLines);
+    void NiXenonRenderer_Do_RenderLines(LineGeometry* pkLines);
 };
 typedef enum Se745__D3DPRIMITIVETYPE {
     D3DPT_POINTLIST = 1,
@@ -25143,7 +25143,7 @@ struct ScrDX9Renderer {
     int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C;
     int unk880;
     ScrTargetGroup* m_pDefaultRenderTargetGroup;
-    NiPixelData* FUN_00e6f4e0(const ScrRect* pkScreenRect, ScrTargetGroup* pkTarget);
+    NiPixelData* NiDX9Renderer_TakeScreenShot(const ScrRect* pkScreenRect, ScrTargetGroup* pkTarget);
 };
 enum ScrAllocationTag { ScrAllocatePixels };
 __forceinline void* operator new(unsigned int size, ScrAllocationTag) { return NiPixelData::operator new(size); }
@@ -25215,7 +25215,7 @@ struct ScaleSink {
 };
 void* __cdecl NiAlignedAlloc(unsigned int count, unsigned int align);
 void __cdecl BuildWorldToSkinTransform(NiWorldToSkin*, const NiTransform*, const NiPoint3*, float);
-void __cdecl FUN_00b71a40(NiWorldToSkin* out, const Xf* xf, const NiPoint3* pt, float scale);
+void __cdecl NiD3DUtility_GetD3DFromNi(NiWorldToSkin* out, const Xf* xf, const NiPoint3* pt, float scale);
 extern double DAT_0106d508;
 extern float DAT_0106b9e0;
 struct BoneHost : NiDX9Renderer {
@@ -25246,8 +25246,8 @@ struct PresentationParameters {
 struct PresentationCaps { unsigned unk00, unk04, unk08, unk0c, unk10, unk14, intervals; };
 struct PresentationFormats {
     unsigned __thiscall FindFormatValue(bool windowed, unsigned previousRefreshRate);
-    unsigned __thiscall FUN_00e7b0f0(unsigned format, unsigned backFormat, unsigned previousRefreshRate, unsigned stencil);
-    unsigned __thiscall FUN_00e7b190(unsigned format, unsigned width, unsigned height, unsigned* rate);
+    unsigned __thiscall NiDX9DeviceDesc_GetNearestDepthStencilFormat(unsigned format, unsigned backFormat, unsigned previousRefreshRate, unsigned stencil);
+    unsigned __thiscall NiDX9AdapterDesc_ValidateFullscreenMode(unsigned format, unsigned width, unsigned height, unsigned* rate);
 };
 struct PresentationDevice {
     virtual void __stdcall method00();
@@ -25264,8 +25264,8 @@ struct PresentationDevice {
     virtual long __stdcall CheckMultisample(unsigned, unsigned, unsigned, int, unsigned, unsigned*);
 };
 unsigned __cdecl MapIndexToValue(unsigned);
-unsigned __cdecl FUN_00b6c200(unsigned);
-unsigned __cdecl FUN_00e69e50(unsigned);
+unsigned __cdecl NiDX9Renderer_GetMultiSampleType(unsigned);
+unsigned __cdecl NiDX9Renderer_GetPresentInterval(unsigned);
 unsigned __cdecl MapCodeToIndex(unsigned);
 extern const char DAT_010ed800[];
 extern const char DAT_010ed7b8[];
@@ -25652,13 +25652,13 @@ struct PresentationRenderer {
     unsigned unk5d4;
     PresentationFormats* displayFormats;
     PresentationFormats* formats;
-    bool FUN_00e6bf50(void* window, unsigned width, unsigned height, unsigned flags, unsigned backCount,
+    bool NiDX9Renderer_InitializePresentParams(void* window, unsigned width, unsigned height, unsigned flags, unsigned backCount,
                       unsigned format, unsigned depthFormat, unsigned count, unsigned swap,
                       unsigned refresh, unsigned interval, PresentationParameters* out);
 };
 // @fnv 0x00e6bf50
 // pdb: NiDX9Renderer::InitializePresentParams | NiDX9Renderer.obj | tesv_win, ustr, medium
-bool PresentationRenderer::FUN_00e6bf50(void* window, unsigned width, unsigned height, unsigned flags, unsigned backCount,
+bool PresentationRenderer::NiDX9Renderer_InitializePresentParams(void* window, unsigned width, unsigned height, unsigned flags, unsigned backCount,
     unsigned format, unsigned depthFormat, unsigned count, unsigned swap,
     unsigned refresh, unsigned interval, PresentationParameters* out)
 {
@@ -25673,17 +25673,17 @@ bool PresentationRenderer::FUN_00e6bf50(void* window, unsigned width, unsigned h
         format = formats->FindFormatValue(windowed, bitsPerPixel);
         if (format == 0) {
             fnv_CopyFilePath(DAT_011f4648, 256, DAT_010ed800, 255);
-            FUN_00a29680(DAT_010ed7b8);
+            TESFullName_ClearDataComponent(DAT_010ed7b8);
             return false;
         }
     }
     unsigned d3dFormat;
     d3dFormat = MapIndexToValue(format);
     if (!depthFormat) {
-        depthFormat = formats->FUN_00e7b0f0(GetValueForIndex(format), d3dFormat, bitsPerPixel, flags & 8);
+        depthFormat = formats->NiDX9DeviceDesc_GetNearestDepthStencilFormat(GetValueForIndex(format), d3dFormat, bitsPerPixel, flags & 8);
         if (!depthFormat) {
             fnv_CopyFilePath(DAT_011f4648, 256, DAT_010ed778, 255);
-            FUN_00a29680(DAT_010ed730);
+            TESFullName_ClearDataComponent(DAT_010ed730);
             return false;
         }
     }
@@ -25691,7 +25691,7 @@ bool PresentationRenderer::FUN_00e6bf50(void* window, unsigned width, unsigned h
     out->width = width;
     out->height = height;
     out->format = d3dFormat;
-    unsigned samples = FUN_00b6c200(backCount);
+    unsigned samples = NiDX9Renderer_GetMultiSampleType(backCount);
     out->multisampleType = samples;
     if (samples == 1) out->multisampleQuality = backCount & 0x7fffffff;
     else out->multisampleQuality = 0;
@@ -25713,11 +25713,11 @@ bool PresentationRenderer::FUN_00e6bf50(void* window, unsigned width, unsigned h
     out->flags = backCount == 1 ? 1UL : 0UL;
     out->window = window;
     out->refreshRate = PresentRefresh(refresh);
-    out->interval = FUN_00e69e50(interval);
+    out->interval = NiDX9Renderer_GetPresentInterval(interval);
     PresentationDevice* device;
     device = (PresentationDevice*)DAT_0126f0d8;
     if (device->CheckMultisample(unk5c4, unk5c8, d3dFormat, windowed, samples, &quality) < 0) {
-        FUN_00a29680(DAT_010ed6d8);
+        TESFullName_ClearDataComponent(DAT_010ed6d8);
         out->multisampleType = 0;
     } else if (quality <= out->multisampleQuality) {
         out->multisampleQuality = quality - 1;
@@ -25728,12 +25728,12 @@ bool PresentationRenderer::FUN_00e6bf50(void* window, unsigned width, unsigned h
     previousRefreshRate = out->refreshRate;
     if (out->windowed) out->refreshRate = 0;
     else {
-        if (!displayFormats->FUN_00e7b190(GetValueForIndex(MapCodeToIndex(out->format)), out->width, out->height, &out->refreshRate)) {
+        if (!displayFormats->NiDX9AdapterDesc_ValidateFullscreenMode(GetValueForIndex(MapCodeToIndex(out->format)), out->width, out->height, &out->refreshRate)) {
             FUN_00e69ad0(DAT_010ed69c);
-            FUN_00a29680(DAT_010ed650);
+            TESFullName_ClearDataComponent(DAT_010ed650);
             return false;
         }
-        if (previousRefreshRate != out->refreshRate) FUN_00a29680(DAT_010ed5f0);
+        if (previousRefreshRate != out->refreshRate) TESFullName_ClearDataComponent(DAT_010ed5f0);
     }
     if (out->windowed) {
         if (out->interval != 0 && out->interval != 0x80000000 && out->interval != 1)
@@ -26679,12 +26679,12 @@ struct ResetRenderer {
  int unkae4;
  void** callbackData;
  bool Rebuild();
- bool FUN_00e736b0();
+ bool NiDX9Renderer_Recreate();
 };
 // @f3 0x00878700
 // @fnv 0x00e736b0
 // pdb: NiDX9Renderer::Recreate | NiDX9Renderer.obj | tesv_win, ustr, medium
-bool ResetRenderer::FUN_00e736b0()
+bool ResetRenderer::NiDX9Renderer_Recreate()
 {
  struct ResetCachedEntry : ResetObject {
   void DecRefCount() { if (!InterlockedDecrement((long*)&refs)) Destroy(); }
@@ -26707,7 +26707,7 @@ bool ResetRenderer::FUN_00e736b0()
   virtual void v0() {} virtual unsigned Hash(ResetGeometry*) { return 0; }
   unsigned size; ResetNode** buckets; unsigned count;
   void* First() { for(unsigned i=0;i<size;++i) if(buckets[i]) return buckets[i]; return 0; }
-  void FUN_0089a5d0(void*& pos,ResetGeometry*& key,ResetObject*& value) {
+  void NiTMapBase_GetNext_7(void*& pos,ResetGeometry*& key,ResetObject*& value) {
    ResetNode* node=(ResetNode*)pos; key=node->key; value=node->value;
    if(node->next) {pos=node->next;return;}
    unsigned index=Hash(node->key);
@@ -26733,7 +26733,7 @@ bool ResetRenderer::FUN_00e736b0()
  manager3->FUN_00e8be20();
  manager2->FUN_00e8f6d0();
  manager1->FUN_00e8cd60();
- FUN_00e7cc50((int*)device,1); FUN_00e7cc50((int*)device,2); FUN_00e7cc50((int*)device,3);
+ NiDX92DBufferData_ClearRenderTarget((int*)device,1); NiDX92DBufferData_ClearRenderTarget((int*)device,2); NiDX92DBufferData_ClearRenderTarget((int*)device,3);
  ResetGeometryMapView& geometryView=(ResetGeometryMapView&)geometry;
  void* pos=geometryView.First();
  if(pos) do {
@@ -26746,13 +26746,13 @@ bool ResetRenderer::FUN_00e736b0()
  } while(pos);
  ResetMapView& map1View=(ResetMapView&)map1;
  pos=map1View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map1View.FUN_0089a5d0(pos,key,value);ReleaseGeometry(key);((NiVBSet*)&map1)->Create((unsigned)key,0);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map1View.NiTMapBase_GetNext_7(pos,key,value);ReleaseGeometry(key);((NiVBSet*)&map1)->Create((unsigned)key,0);} while(pos);
  ResetMapView& map2View=(ResetMapView&)map2;
  pos=map2View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map2View.FUN_0089a5d0(pos,key,value);ReleaseGeometry(key);((NiVBSet*)&map2)->Create((unsigned)key,0);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map2View.NiTMapBase_GetNext_7(pos,key,value);ReleaseGeometry(key);((NiVBSet*)&map2)->Create((unsigned)key,0);} while(pos);
  ResetMapView& map3View=(ResetMapView&)map3;
  pos=map3View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map3View.FUN_0089a5d0(pos,key,value);key->unk24=0;if(value)value->Delete(1);((NiVBSet*)&map3)->Create((unsigned)key,0);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map3View.NiTMapBase_GetNext_7(pos,key,value);key->unk24=0;if(value)value->Delete(1);((NiVBSet*)&map3)->Create((unsigned)key,0);} while(pos);
  ResetGlobalLost();
  ResetResourceNode* node=resources;
  while(node) ResetResourceList::Next(node)->LostResource();
@@ -26776,11 +26776,11 @@ bool ResetRenderer::FUN_00e736b0()
  } while(pos);
  if(!Rebuild()) {ResetLog(DAT_010ee298);return false;}
  pos=map1View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map1View.FUN_0089a5d0(pos,key,value);RestoreGeometry(key,key->unk3c);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map1View.NiTMapBase_GetNext_7(pos,key,value);RestoreGeometry(key,key->unk3c);} while(pos);
  pos=map2View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map2View.FUN_0089a5d0(pos,key,value);RestoreOther(key);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map2View.NiTMapBase_GetNext_7(pos,key,value);RestoreOther(key);} while(pos);
  pos=map3View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map3View.FUN_0089a5d0(pos,key,value);RestoreThird(key);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map3View.NiTMapBase_GetNext_7(pos,key,value);RestoreThird(key);} while(pos);
  ResetGlobalRestore(device);
  node=resources;
  while(node)ResetResourceList::Next(node)->RestoreResource();
@@ -26827,7 +26827,7 @@ struct Geometry767 {
     StreamData767* streams;
 };
 struct Skin767 { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18; unsigned short count,unk1e; void* data20; void* data24; StreamData767* streams; };
-struct SkinProcessor767 { void FUN_00a855f0(void*,void*,unsigned,char*,char*,char*,char*,unsigned); };
+struct SkinProcessor767 { void NiSkinInstance_Deform(void*,void*,unsigned,char*,char*,char*,char*,unsigned); };
 struct BufferManager767 {
     bool FUN_00e8bfa0(StreamData767*,unsigned);
     char* FUN_00e8bff0(VertexCOM767*,unsigned,unsigned,unsigned);
@@ -26850,12 +26850,13 @@ struct Shader767 {
     virtual bool GetDeclaration(void**,unsigned*);
     unsigned unk04; Renderer_e6da60* renderer; BufferManager767* manager;
     unsigned unk10,unk14,unk18,m_uiValueAtOffset1C,streamCount; ShaderStreamInfo* streams;
-    Buffer767* FUN_00e76770(Geometry767*,SkinProcessor767*,Skin767*,unsigned,Buffer767*,unsigned,Inputs767_6);
+    Buffer767* NiDX9ShaderDeclaration_PackUntransformedVB(Geometry767*,SkinProcessor767*,Skin767*,unsigned,Buffer767*,unsigned,Inputs767_6);
     void ConvertGeometryData(unsigned short,Geometry767*,SkinProcessor767*,Skin767*,ShaderStreamMapping*,unsigned,char*,Extra767);
 };
 // @fnv 0x00e76770
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDX9ShaderDeclaration::PackUntransformedVB | NiDX9ShaderDeclaration.obj | tesv_win, caller_sim, low
-Buffer767* Shader767::FUN_00e76770(Geometry767* geometry, SkinProcessor767* skinInstance, Skin767* skin, unsigned mask, Buffer767* oldBuffer, unsigned stream, Inputs767_6 inputs6)
+Buffer767* Shader767::NiDX9ShaderDeclaration_PackUntransformedVB(Geometry767* geometry, SkinProcessor767* skinInstance, Skin767* skin, unsigned mask, Buffer767* oldBuffer, unsigned stream, Inputs767_6 inputs6)
 {
     unsigned short vertexCount = skin ? skin->count : geometry->VertexCount();
     if (!vertexCount)
@@ -26950,7 +26951,7 @@ Buffer767* Shader767::FUN_00e76770(Geometry767* geometry, SkinProcessor767* skin
         }
     }
     if (skinned)
-        skinInstance->FUN_00a855f0(geometry->unk20, geometry->unk24, geometry->count, position, weight, normal, blend, entries->m_uiStride);
+        skinInstance->NiSkinInstance_Deform(geometry->unk20, geometry->unk24, geometry->count, position, weight, normal, blend, entries->m_uiStride);
     if(unlock) { VertexCOM767* value = buffer->buffer; if(!manager->CopyAndRelease(value)) return 0; }
     return buffer;
 }

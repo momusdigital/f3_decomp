@@ -2,7 +2,7 @@
 
 struct NiD3DShaderProgram
 {
-    void FUN_00e89840();
+    void NiD3DShaderProgram_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
 };
 
@@ -98,7 +98,7 @@ struct FUN_00e69970_class
     void __thiscall ClearShader(void* a);
 };
 
-// Sets the vtable, removes this device from the map, calls ClearShader when offset 0x34 is nonzero using the pointer at 0x24, then calls FUN_00e89840.
+// Sets the vtable, removes this device from the map, calls ClearShader when offset 0x34 is nonzero using the pointer at 0x24, then calls NiD3DShaderProgram_Destructor.
 // @fnv 0x00e89b70
 __declspec(noinline) void S::FUN_00e89b70()
 {
@@ -109,5 +109,5 @@ __declspec(noinline) void S::FUN_00e89b70()
     {
         ((FUN_00e69970_class*)*(void**)(self + 0x24))->ClearShader(this);
     }
-    ((NiD3DShaderProgram*)this)->FUN_00e89840();
+    ((NiD3DShaderProgram*)this)->NiD3DShaderProgram_Destructor();
 }

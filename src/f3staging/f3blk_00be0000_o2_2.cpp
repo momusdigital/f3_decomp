@@ -8,7 +8,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00be5db0
-// Proposed name (inferred, medium confidence): std::basic_filebuf<char,std::char_traits<char> >::uflow
+// name: inferred, medium confidence: std::basic_filebuf<char,std::char_traits<char> >::uflow
 #include <stdio.h>
 #include <string.h>
 #include <string>
@@ -18,8 +18,8 @@ namespace f3m_00be5db0 {
 
 // The game heap's free never throws; with that known, ~basic_string is nothrow and its scope-exit EH state stores go.
 struct XMLHeap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory) throw();
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory) throw();
 };
 
 // VC8 std::basic_filebuf<char>::uflow, written on a stand-in of the filebuf layout.
@@ -36,10 +36,10 @@ public:
     bool _Closef;                   // 0x48
     FILE* _Myfile;                  // 0x4c
 
-    int FUN_00be5db0();
+    int std_basic_filebuf_uflow();
 };
 
-int FileBuf5db0::FUN_00be5db0()
+int FileBuf5db0::std_basic_filebuf_uflow()
 {
     if (gptr() != 0
         && gptr() < egptr())
@@ -105,6 +105,7 @@ int FileBuf5db0::FUN_00be5db0()
 }   // namespace f3m_00be5db0
 
 // @f3 0x00be5840
+// name: medium confidence, the symbol link and a separate reading agree
 #include <string.h>
 namespace f3m_00be5840 {
 namespace Task2415 {
@@ -114,7 +115,7 @@ struct CharTraitsQ
     {
         return _Left == _Right;
     }
-    static int FUN_004b20a0(const char* _First1, const char* _First2, unsigned int _Count)
+    static int std_char_traits_compare(const char* _First1, const char* _First2, unsigned int _Count)
     {
         return memcmp(_First1, _First2, _Count);
     }
@@ -142,13 +143,13 @@ struct StringQ
         return (_BUF_SIZE <= _Myres ? _Bx._Ptr : _Bx._Buf);
     }
 
-    unsigned int FUN_00be5840(const char* _Ptr, unsigned int _Off, unsigned int _Count) const;
+    unsigned int std_basic_string_rfind(const char* _Ptr, unsigned int _Off, unsigned int _Count) const;
 };
 
 // @fnv 0x00a0c300
 // pdb: std::basic_string<char,std::char_traits<char>,std::allocator<char> >::rfind | Tile.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: _Ptr, _Off, _Count
-unsigned int StringQ::FUN_00be5840(const char* _Ptr, unsigned int _Off, unsigned int _Count) const
+unsigned int StringQ::std_basic_string_rfind(const char* _Ptr, unsigned int _Off, unsigned int _Count) const
 {
     if (_Count == 0)
         return (_Off < _Mysize ? _Off : _Mysize);
@@ -156,7 +157,7 @@ unsigned int StringQ::FUN_00be5840(const char* _Ptr, unsigned int _Off, unsigned
     {
         const char* _Uptr = FUN_004249b0() + (_Off < _Mysize - _Count ? _Off : _Mysize - _Count);
         for (;; --_Uptr)
-            if (CharTraitsQ::eq(*_Uptr, *_Ptr) && CharTraitsQ::FUN_004b20a0(_Uptr, _Ptr, _Count) == 0)
+            if (CharTraitsQ::eq(*_Uptr, *_Ptr) && CharTraitsQ::std_char_traits_compare(_Uptr, _Ptr, _Count) == 0)
                 return (_Uptr - FUN_004249b0());
             else if (_Uptr == FUN_004249b0())
                 break;
@@ -205,7 +206,7 @@ namespace f3m_00bfe9f0 {
 namespace f3m_00bfe9f0 {
 
 struct Memory {
-    void FUN_0086ba60(void*);
+    void MemoryManager_Deallocate(void*);
 };
 extern Memory DAT_01090a78;
 
@@ -216,7 +217,7 @@ struct Text {
 
     ~Text() {
         if (text)
-            DAT_01090a78.FUN_0086ba60(text);
+            DAT_01090a78.MemoryManager_Deallocate(text);
         text = 0;
         capacity = 0;
         length = 0;
@@ -238,6 +239,7 @@ FUN_00bfe9f0::~FUN_00bfe9f0()
 }   // namespace f3m_00bfe9f0
 
 // @f3 0x00bee440
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00bee440 {
 
 
@@ -250,7 +252,7 @@ struct Pending {
     void FUN_0049fac0(AnimNode*);
     void FUN_006c8220();
 };
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Property {
     int unk00,unk04;
@@ -261,7 +263,7 @@ struct Property {
     __forceinline void Set(float f) {
         bool changed = unk08 != f || unk0c != 0;
         unk08 = f;
-        if(unk0c) { DAT_01090a78.FUN_0086ba60(unk0c); unk0c=0; }
+        if(unk0c) { DAT_01090a78.MemoryManager_Deallocate(unk0c); unk0c=0; }
         Tile_Value_ClearActions();
         Tile_Value_CalculateValue(changed);
     }
@@ -270,11 +272,11 @@ struct Widget {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual unsigned v3();
     int unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;
     void* unk2c;
-    Property* FUN_00bee080(unsigned);
-    Property* FUN_00bece90(unsigned);
+    Property* Tile_GetOrCreateValue(unsigned);
+    Property* Tile_GetValue(unsigned);
     void FUN_00bee190(unsigned,float,bool);
     void FUN_00bead50(void*,float);
-    __forceinline float GetFloat(unsigned id){Property* p=FUN_00bece90(id);return p?p->unk08:0.0f;}
+    __forceinline float GetFloat(unsigned id){Property* p=Tile_GetValue(id);return p?p->unk08:0.0f;}
 };
 struct Animation {
     float unk00,unk04;
@@ -287,7 +289,7 @@ struct Animation {
 struct AnimNode {
     Animation* unk00;
     AnimNode* unk04;
-    void FUN_00421610(AnimNode**);
+    void BSSimpleList_Remove(AnimNode**);
 };
 extern AnimNode DAT_011796a8;
 struct Names { bool FUN_00bea7b0(const char*,unsigned*); };
@@ -301,7 +303,7 @@ __forceinline float Pulse(float start,float end,float low,float high,float progr
  return start+(end-start)*((progress-low)/(double(high)-low));
 }
 // pdb: Tile::UpdateFadeControls | Tile.obj | fnv360_0822_retail, uconst, low
-void FUN_00bee440() {
+void Tile_UpdateFadeControls() {
     if (!DAT_011796a8.unk04 && !DAT_011796a8.unk00) return;
     Pending pending;
     for (AnimNode* node=&DAT_011796a8; node; node=node->unk04) {
@@ -322,7 +324,7 @@ void FUN_00bee440() {
                 node->unk00->unk14->FUN_00bead50(object,alpha);
             }
             float value=start+(end-start)*progress;
-            Property* prop=node->unk00->unk14->FUN_00bee080(id);
+            Property* prop=node->unk00->unk14->Tile_GetOrCreateValue(id);
             if(prop) prop->Set(value);
             if(progress>=1.0f) pending.FUN_0049fac0(node);
             break;
@@ -357,7 +359,7 @@ void FUN_00bee440() {
             } else {
                 float wave=1.0f-(float)fabs((float)(progress*2.0f-1.0f));
                 float value=start+(end-start)*wave;
-                Property* target=node->unk00->unk14->FUN_00bee080(id);
+                Property* target=node->unk00->unk14->Tile_GetOrCreateValue(id);
                 if(target) target->Set(value);
             }
             break;
@@ -368,7 +370,7 @@ void FUN_00bee440() {
             progress=(ticks-anim->unk08)/anim->unk0c;
             if(progress<0.16666f) {
                 float value=Pulse(start,end,0.0f,0.16666f,progress);
-                Property* prop=anim->unk14->FUN_00bee080(id);
+                Property* prop=anim->unk14->Tile_GetOrCreateValue(id);
                 if(prop) prop->Set(value);
             } else if(progress<double(0.83334f)) {
                 anim->unk14->FUN_00bee190(id,end,true);
@@ -386,8 +388,8 @@ void FUN_00bee440() {
         AnimNode* item=p->unk00;
         if(!item) break;
         AnimNode* copy=item;
-        DAT_011796a8.FUN_00421610(&copy);
-        DAT_01090a78.FUN_0086ba60(item);
+        DAT_011796a8.BSSimpleList_Remove(&copy);
+        DAT_01090a78.MemoryManager_Deallocate(item);
     }
     pending.FUN_006c8220();
 }

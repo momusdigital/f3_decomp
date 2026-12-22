@@ -38,7 +38,7 @@ struct Vec4
     }
     void setRotatedInverseDir(const void* rot, const void* v);
     void FUN_00c7f750(const void* m, const Vec4& v);    // FUN_00c7f750
-    void FUN_00c7f700(const void* rot, const Vec4& v);  // FUN_00c7f700
+    void hkVector4_setRotatedDir_2(const void* rot, const Vec4& v);  // hkVector4_setRotatedDir_2
 };
 
 struct __declspec(align(16)) Mat3
@@ -156,16 +156,16 @@ struct RigidBody
 
 struct MotorAction : hkpMotorAction
 {
-    void FUN_00d4d860(const TimeInterval& stepInfo);
+    void hkpMotorAction_applyAction(const TimeInterval& stepInfo);
 };
 
 // @f3 0x009da470
-// Proposed name (inferred, medium confidence): hkpMotorAction::applyAction
+// name: inferred, medium confidence: hkpMotorAction::applyAction
 struct Matrix496;
 struct __declspec(align(16)) Vector496 {
     float x,y,z,w;
     void FUN_00477880(const void*,const void*);
-    void FUN_008d2a80(const Matrix496*,const Vector496&);
+    void hkVector4_setMul3(const Matrix496*,const Vector496&);
     void hkVector4_setRotatedDir(const void*,const Vector496&);
     __forceinline float Dot(const Vector496& a) const {return x*a.x+y*a.y+z*a.z;}
     __forceinline void Scale(float scale,const Vector496& a) {x=scale*a.x;y=scale*a.y;z=scale*a.z;w=scale*a.w;}
@@ -215,7 +215,7 @@ struct Layout496 {
     unsigned int unk0,unk4,unk8,unkc,unk10,unk14;
     Body496* body;unsigned int unk1c;Vector496 axis;float rate,gain;bool enabled;
 };
-void MotorAction::FUN_00d4d860(const TimeInterval& interval) {
+void MotorAction::hkpMotorAction_applyAction(const TimeInterval& interval) {
     Layout496* action=reinterpret_cast<Layout496*>(this);
     if(!action->enabled) return;
     Body496* body=action->body;
@@ -227,7 +227,7 @@ void MotorAction::FUN_00d4d860(const TimeInterval& interval) {
     angular.Scale(delta*action->gain,action->axis);
     Matrix496 inertia;
     body->motion.Inertia(&inertia);
-    angular.FUN_008d2a80(&inertia,angular);
+    angular.hkVector4_setMul3(&inertia,angular);
     angular.hkVector4_setRotatedDir(&body->motion.rotation,angular);
     body->Step(interval.m_fTimeStep,angular);
 }

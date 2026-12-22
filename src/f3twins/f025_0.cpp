@@ -39,7 +39,7 @@ int FUN_00494140()
 }
 
 // pdb: TESLevCharacter::GetMaxLevelDifference | TESLevCharacter.obj | fnv360_0822_retail, vtable, medium
-int FUN_004af1b0()
+int TESLevCharacter_GetMaxLevelDifference()
 {
     return DAT_00f4e534;
 }
@@ -52,7 +52,7 @@ int NiImageConverter_GetImageConverter()
 
 // pdb: D3DDevice_ReleaseThreadOwnership | device.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pDevice
-int FUN_0086a880()
+int D3DDevice_ReleaseThreadOwnership()
 {
     return DAT_01090a4c;
 }
@@ -70,97 +70,101 @@ int FUN_00932740()
 }
 
 // pdb: hkServerProcessHandler::getProcessTag | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: hkRemoteObjectProcess::getProcessTag)
-int FUN_009ef240()
+// name: medium confidence, the symbol link and a separate reading agree
+int hkServerProcessHandler_getProcessTag()
 {
     return DAT_011697d8;
 }
 
 // pdb: hkpVehicleViewer::getProcessTag | hkpVehicleViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_009f0610()
+int hkpVehicleViewer_getProcessTag()
 {
     return DAT_011697e8;
 }
 
 // pdb: hkpSimulationIslandViewer::getProcessTag | hkpSimulationIslandViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_009f2260()
+int hkpSimulationIslandViewer_getProcessTag()
 {
     return DAT_011697f8;
 }
 
 // pdb: hkpToiContactPointViewer::getProcessTag | hkpToiContactPointViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_009f4b60()
+int hkpToiContactPointViewer_getProcessTag()
 {
     return DAT_0116981c;
 }
 
 // pdb: hkpInactiveContactPointViewer::getProcessTag | hkpInactiveContactPointViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_009f51c0()
+int hkpInactiveContactPointViewer_getProcessTag()
 {
     return DAT_01169820;
 }
 
 // pdb: hkpActiveContactPointViewer::getProcessTag | hkpActiveContactPointViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_009f5280()
+int hkpActiveContactPointViewer_getProcessTag()
 {
     return DAT_01169824;
 }
 
 // pdb: hkpConvexRadiusViewer::getProcessTag | hkpConvexRadiusViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_009f5ab0()
+int hkpConvexRadiusViewer_getProcessTag()
 {
     return DAT_01169828;
 }
 
 // pdb: hkpConstraintViewer::getProcessTag | hkpConstraintViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_009f6340()
+int hkpConstraintViewer_getProcessTag()
 {
     return DAT_01169834;
 }
 
 // pdb: hkpRigidBodyCentreOfMassViewer::getProcessTag | hkpRigidBodyCentreOfMassViewer.obj | fnv360_0822_retail, vtable, medium
-int FUN_009f6a80()
+int hkpRigidBodyCentreOfMassViewer_getProcessTag()
 {
     return DAT_01169838;
 }
 
 // pdb: hkpMidphaseViewer::getProcessTag | hkpMidphaseViewer.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: hkpWorld::staticClass)
-int FUN_009f74b0()
+// name: medium confidence, the symbol link and a separate reading agree
+int hkpMidphaseViewer_getProcessTag()
 {
     return DAT_0116983c;
 }
 
 // pdb: hkpBroadphaseViewer::getProcessTag | hkpBroadphaseViewer.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: hkpWorldCinfo::staticClass)
-int FUN_009f7aa0()
+// name: medium confidence, the symbol link and a separate reading agree
+int hkpBroadphaseViewer_getProcessTag()
 {
     return DAT_01169840;
 }
 
 // pdb: hkInspectProcess::getProcessTag | hkInspectProcess.obj | fnv360_0822_retail, vtable, medium
-int FUN_00a63be0()
+int hkInspectProcess_getProcessTag()
 {
     return DAT_0116c494;
 }
 
 // pdb: hkStatisticsProcess::getProcessTag | hkStatisticsProcess.obj | fnv360_0822_retail, vtable, medium
-int FUN_00a644c0()
+int hkStatisticsProcess_getProcessTag()
 {
     return DAT_0116c498;
 }
 
 // pdb: hkDebugDisplayProcess::getProcessTag | hkDebugDisplayProcess.obj | fnv360_0822_retail, vtable, medium
-int FUN_00a647e0()
+int hkDebugDisplayProcess_getProcessTag()
 {
     return DAT_0116c49c;
 }
 
 // pdb: BSShaderManager::GetCurrentAccumulator | BSShaderManager.obj | fnv360_0822_retail, call_gap_sim, medium
-int FUN_00ad5a60()
+int BSShaderManager_GetCurrentAccumulator()
 {
     return DAT_0116f3e0;
 }
 
 // pdb: std::locale::_Getgloballocale | locale0.obj | fnv360_0721_beta, objrun, low
-int FUN_00bff1d7()
+// name: medium confidence, the symbol link and a separate reading agree
+int std_locale__Getgloballocale()
 {
     return DAT_011798b0;
 }

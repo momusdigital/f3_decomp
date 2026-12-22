@@ -43,12 +43,12 @@ struct FUN_00d08ff0_t {
     int b;
     int c;
     int d;
-    void FUN_00d08ac0(int);
+    void InitHkClass_hkpRigidBodyDisplayBinding(int);
     void FUN_00d08b90(int);
 };
-void FUN_00d08ac0(FUN_00d08ff0_t* self, int arg);
+void InitHkClass_hkpRigidBodyDisplayBinding(FUN_00d08ff0_t* self, int arg);
 void FUN_00d08b90(FUN_00d08ff0_t* self, int arg);
-// Clears self->b, then calls FUN_00d08ac0 and FUN_00d08b90 with self and arg.
+// Clears self->b, then calls InitHkClass_hkpRigidBodyDisplayBinding and FUN_00d08b90 with self and arg.
 // @f3 0x006f76d0
 struct Sub6f76d0 {
     int FUN_005a29a0(int);
@@ -885,19 +885,19 @@ namespace fnv_00d0a1d0 {
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (4).
 struct PrimaryBase
 {
-    virtual void FUN_00d0a1d0();
+    virtual void InitHkClass_hkbJigglerModifier_2();
 };
 
 struct SecondaryBase
 {
-    virtual void FUN_00d0a1d0();
+    virtual void InitHkClass_hkbJigglerModifier_2();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d0a1d0
-    virtual void FUN_00d0a1d0();
+    virtual void InitHkClass_hkbJigglerModifier_2();
 };
 
 Derived::Derived()
@@ -1035,7 +1035,7 @@ struct __declspec(align(16)) S00d094a0_Desc {
 struct S00d094a0_Tree {
     void* m_00; int m_04; int m_08; int m_0c; int m_10; int m_14; int m_18; void* m_1c;
     int total() const { return m_14 + m_18; }
-    void FUN_00d978d0(S00d094a0_Desc*);
+    void Destroy_MiddleHighTempRefListChairBed(S00d094a0_Desc*);
     S00d094a0_Tree* Init(S00d094a0_Desc*);
 };
 struct S00d094a0_Shape {

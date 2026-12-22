@@ -34,7 +34,7 @@ bool __stdcall FUN_00ba8670(void* apValue)
 
 struct A5A040Cls
 {
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
 };
 
 struct BA86C0Owner
@@ -84,24 +84,25 @@ struct BA86C0Owner
     int unkA8;
     int* unkAC;
 
-    int FUN_00ba86c0(A5A040Cls* pArg, int arg2, int arg3);
+    int SkyShaderProperty_SetupGeometry(A5A040Cls* pArg, int arg2, int arg3);
 };
 
-// Calls FUN_00a5a040 when pArg+0x9c is null and clears unk58 when *unkAC is zero, then returns 0.
+// Calls NiAVObject_UpdateProperties when pArg+0x9c is null and clears unk58 when *unkAC is zero, then returns 0.
 // @fnv 0x00ba86c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: SkyShaderProperty::SetupGeometry | SkyShaderProperty.obj | fnv360_0822_retail, caller_sim, low, conflict (bridge: SpeedTreeBillboardShaderProperty::ClarifyShader)
 // pdb params: apGeometry
-int BA86C0Owner::FUN_00ba86c0(A5A040Cls* pArg, int arg2, int arg3)
+int BA86C0Owner::SkyShaderProperty_SetupGeometry(A5A040Cls* pArg, int arg2, int arg3)
 {
     if ((char*)pArg + 0x9c == 0)
-        pArg->FUN_00a5a040();
+        pArg->NiAVObject_UpdateProperties();
     if (*unkAC == 0)
         unk58 = 0;
     return 0;
 }
 
 extern int DAT_010b8330;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 void __cdecl operator delete(void*, unsigned int);
 
 struct SpawnedBase
@@ -178,7 +179,7 @@ struct SpawnedObject : SpawnedBase
     int unk100;
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     SpawnedObject()
     {
@@ -189,11 +190,11 @@ struct SpawnedObject : SpawnedBase
 
 struct SpawnerHost
 {
-    void FUN_00b665d0(SpawnedObject* obj, int flags);
+    void BSShaderPPLightingProperty_CopyMembers(SpawnedObject* obj, int flags);
     int* CreateSpawnedObject(int a1);
 };
 
-// Allocates a SpawnedObject, passes it with a1 to FUN_00b665d0, and returns the object as an int pointer.
+// Allocates a SpawnedObject, passes it with a1 to BSShaderPPLightingProperty_CopyMembers, and returns the object as an int pointer.
 // @f3 0x00b2abf0
 namespace task1436 {
 void* __cdecl FUN_0089eb90(unsigned);
@@ -278,11 +279,11 @@ struct SpawnedObject : FUN_00aea2f0
         unk1C = 0xa;
     }
 };
-struct Host { void FUN_00ae99b0(SpawnedObject*, int); };
+struct Host { void BSShaderPPLightingProperty_CopyMembers(SpawnedObject*, int); };
 }
 // pdb: SpeedTreeBillboardShaderProperty::CreateClone | SpeedTreeBillboardShaderProperty.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: kCloning
-int* SpawnerHost::CreateSpawnedObject(int flags) { task1436::SpawnedObject* p=new task1436::SpawnedObject(); ((task1436::Host*)this)->FUN_00ae99b0(p,flags); return (int*)p; }
+int* SpawnerHost::CreateSpawnedObject(int flags) { task1436::SpawnedObject* p=new task1436::SpawnedObject(); ((task1436::Host*)this)->BSShaderPPLightingProperty_CopyMembers(p,flags); return (int*)p; }
 
 
 extern int DAT_0120043c;

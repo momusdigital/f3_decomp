@@ -27,8 +27,8 @@ struct FUN_00ddac60_Obj
     int unk08;
     float unk0C;
 };
-void __stdcall FUN_00dd8fe0(FUN_00ddac60_Obj* obj, int a, int b);
-void __stdcall FUN_00ddac60(FUN_00ddac60_Obj* obj);
+void __stdcall hkIArchive_readArrayGeneric(FUN_00ddac60_Obj* obj, int a, int b);
+void __stdcall hkDisplaySerializeIStream_readQuadVector4(FUN_00ddac60_Obj* obj);
 struct ArrayRecord
 {
     void* data;
@@ -44,13 +44,13 @@ struct BSAudio
 {
 };
 BSAudio* __cdecl FUN_00c85750();
-extern "C" void __cdecl FUN_00c908c0(void*, void*, int, int);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 struct FUN_00ddacd0_shell
 {
-    void __thiscall FUN_00dd8fe0(void* output, int elementSize, int count);
-    void __thiscall FUN_00ddac60(void* output);
+    void __thiscall hkIArchive_readArrayGeneric(void* output, int elementSize, int count);
+    void __thiscall hkDisplaySerializeIStream_readQuadVector4(void* output);
     void __thiscall hkDisplaySerializeIStream_readTriangle(void* output);
-    void __thiscall FUN_00ddacd0(ArrayPair* arrays);
+    void __thiscall hkDisplaySerializeIStream_readGeometry(ArrayPair* arrays);
 };
 struct AudioAllocator
 {
@@ -283,43 +283,43 @@ struct hkDisplayCylinderQ : hkDisplayGeometryQ
 struct hkDisplaySerializeIStreamQ
 {
     int unk00;
-    void FUN_00dd8fe0(void* buf, int elemSize, int numElems);
-    void FUN_00ddac60(hkVector4Q& v);
-    void FUN_00ddac80(hkTransformQ& t);
-    void FUN_00ddacd0(hkGeometryQ* geom);
+    void hkIArchive_readArrayGeneric(void* buf, int elemSize, int numElems);
+    void hkDisplaySerializeIStream_readQuadVector4(hkVector4Q& v);
+    void readTransform(hkTransformQ& t);
+    void hkDisplaySerializeIStream_readGeometry(hkGeometryQ* geom);
 
     __forceinline hkInt8 readInt8()
     {
         hkInt8 c;
-        FUN_00dd8fe0(&c, 1, 1);
+        hkIArchive_readArrayGeneric(&c, 1, 1);
         return c;
     }
     __forceinline int readInt32()
     {
         int i;
-        FUN_00dd8fe0(&i, 4, 1);
+        hkIArchive_readArrayGeneric(&i, 4, 1);
         return i;
     }
     __forceinline hkReal readFloat32()
     {
         hkReal f;
-        FUN_00dd8fe0(&f, 4, 1);
+        hkIArchive_readArrayGeneric(&f, 4, 1);
         return f;
     }
     __forceinline void ReadVector4(hkVector4Q& v)
     {
-        FUN_00ddac60(v);
+        hkDisplaySerializeIStream_readQuadVector4(v);
     }
     __forceinline void ReadTransform(hkTransformQ& t)
     {
-        FUN_00ddac80(t);
+        readTransform(t);
     }
     __forceinline void ReadGeometry(hkGeometryQ* g)
     {
-        FUN_00ddacd0(g);
+        hkDisplaySerializeIStream_readGeometry(g);
     }
 
-    void FUN_00ddada0(hkDisplayGeometryQ*& geometry);
+    void hkDisplaySerializeIStream_readDisplayGeometry(hkDisplayGeometryQ*& geometry);
 };
 
 // @f3 0x00a62ad0
@@ -342,19 +342,19 @@ struct ThreadAllocatorS
     int unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30;
     int batchSize;
     SmallPool pools[17];
-    void* FUN_008f6800(int index, int category);
+    void* hkThreadMemory_onRowEmpty(int index, int category);
     void* FUN_008f6d30(int size, int category);
     __forceinline void* small()
     {
         PoolNode* result=pools[3].head;
         if(result) { --pools[3].count; pools[3].head=result->next; return result; }
-        return FUN_008f6800(3,0x27);
+        return hkThreadMemory_onRowEmpty(3,0x27);
     }
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 __forceinline ThreadAllocatorS* threadAllocator() { return (ThreadAllocatorS*)TlsGetValue(DAT_010f3170); }
-struct GeometryS { GeometryS* FUN_00951230(); };
+struct GeometryS { GeometryS* hkGeometry_Constructor(); };
 struct DisplayS
 {
     void* vtbl;
@@ -362,11 +362,11 @@ struct DisplayS
     short referenceCount;
     int type, unk0c;
     TransformS transform;
-    DisplayS* FUN_00a67b10(GeometryS*);
+    DisplayS* hkDisplayConvex_Constructor(GeometryS*);
     DisplayS* FUN_00a8ad20(const VecS&,int,int);
     DisplayS* FUN_009a30a0(const VecS&,const VecS&,float,int,int);
     DisplayS* FUN_009e6e10(const VecS&,const VecS&,float,int,int);
-    DisplayS* FUN_00a67d60(const VecS&);
+    DisplayS* hkDisplayBox_Constructor(const VecS&);
     DisplayS* FUN_00a66fa0(const VecS&,const VecS&);
     DisplayS* FUN_00a6baa0(float,float,int,const VecS&,const VecS&);
     DisplayS* FUN_00a6ac90(const VecS&,const VecS&,const VecS&,float,float,float,int);
@@ -382,8 +382,8 @@ struct StreamS
 {
     void FUN_00a60ca0(void*,int,int);
     void FUN_00a62980(VecS&);
-    void FUN_00a629a0(TransformS&);
-    void FUN_00a62a00(GeometryS*);
+    void hkDisplaySerializeIStream_readTransform(TransformS&);
+    void hkDisplaySerializeIStream_readGeometry(GeometryS*);
     signed char read8() { signed char c; FUN_00a60ca0(&c,1,1); return c; }
     int read32() { int i; FUN_00a60ca0(&i,4,1); return i; }
     float readFloat() { float f; FUN_00a60ca0(&f,4,1); return f; }
@@ -391,7 +391,7 @@ struct StreamS
 };
 // pdb: hkDisplaySerializeIStream::readDisplayGeometry | hkDisplaySerializeIStream.obj | fnv360_0822_retail, objrun, medium
 // pdb params: dg
-void hkDisplaySerializeIStreamQ::FUN_00ddada0(hkDisplayGeometryQ*& geometry)
+void hkDisplaySerializeIStreamQ::hkDisplaySerializeIStream_readDisplayGeometry(hkDisplayGeometryQ*& geometry)
 {
     StreamS* self=(StreamS*)this;
     DisplayS*& out=(DisplayS*&)geometry;
@@ -400,16 +400,16 @@ void hkDisplaySerializeIStreamQ::FUN_00ddada0(hkDisplayGeometryQ*& geometry)
     switch(type)
     {
     case 6: {
-        self->FUN_00a629a0(transform);
+        self->hkDisplaySerializeIStream_readTransform(transform);
         GeometryS* geom=(GeometryS*)threadAllocator()->small();
-        geom=geom ? geom->FUN_00951230() : 0;
-        self->FUN_00a62a00(geom);
-        out=DisplayS::allocate(0x60)->FUN_00a67b10(geom);
+        geom=geom ? geom->hkGeometry_Constructor() : 0;
+        self->hkDisplaySerializeIStream_readGeometry(geom);
+        out=DisplayS::allocate(0x60)->hkDisplayConvex_Constructor(geom);
         out->transform.FUN_008fda60(transform);
         break;
     }
     case 1: {
-        self->FUN_00a629a0(transform);
+        self->hkDisplaySerializeIStream_readTransform(transform);
         float radius=self->readFloat();
         VecS position; self->FUN_00a62980(position);
         VecS sphere;
@@ -420,7 +420,7 @@ void hkDisplaySerializeIStreamQ::FUN_00ddada0(hkDisplayGeometryQ*& geometry)
         break;
     }
     case 8: {
-        self->FUN_00a629a0(transform);
+        self->hkDisplaySerializeIStream_readTransform(transform);
         float radius=self->readFloat();
         VecS top; self->FUN_00a62980(top);
         VecS bottom; self->FUN_00a62980(bottom);
@@ -430,7 +430,7 @@ void hkDisplaySerializeIStreamQ::FUN_00ddada0(hkDisplayGeometryQ*& geometry)
         break;
     }
     case 9: {
-        self->FUN_00a629a0(transform);
+        self->hkDisplaySerializeIStream_readTransform(transform);
         float radius=self->readFloat();
         VecS top; self->FUN_00a62980(top);
         VecS bottom; self->FUN_00a62980(bottom);
@@ -440,9 +440,9 @@ void hkDisplaySerializeIStreamQ::FUN_00ddada0(hkDisplayGeometryQ*& geometry)
         break;
     }
     case 2: {
-        self->FUN_00a629a0(transform);
+        self->hkDisplaySerializeIStream_readTransform(transform);
         VecS halfExtents; self->FUN_00a62980(halfExtents);
-        out=DisplayS::allocate(0x70)->FUN_00a67d60(halfExtents);
+        out=DisplayS::allocate(0x70)->hkDisplayBox_Constructor(halfExtents);
         out->transform.FUN_008fda60(transform);
         break;
     }

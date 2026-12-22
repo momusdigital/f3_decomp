@@ -8,7 +8,7 @@ struct NiFloatExtraData
 };
 
 extern void* DAT_010a0ec4;
-extern void __cdecl FUN_00a7b300();
+extern void __cdecl NiExtraData_Destructor();
 extern void __cdecl operator delete(void*, unsigned int);
 
 // @fnv 0x00a9a4b0
@@ -16,7 +16,7 @@ extern void __cdecl operator delete(void*, unsigned int);
 void* NiFloatExtraData::Destroy(unsigned int flags)
 {
     this->m_ppVirtualMethodTable = &DAT_010a0ec4;
-    FUN_00a7b300();
+    NiExtraData_Destructor();
     if (flags & 1)
         operator delete(this, 0x10);
     return this;
@@ -52,7 +52,7 @@ struct BSFadeNode
 struct NiExtraData
 {
     void FUN_00a7b2e0();
-    void FUN_00a7b330(void*, void*);
+    void NiExtraData_CopyMembers(void*, void*);
     void* NiFloatExtraData_CreateClone(void*);
 };
 // @fnv 0x00a9a430
@@ -73,7 +73,7 @@ void* NiExtraData::NiFloatExtraData_CreateClone(void* kCloning)
     {
         pkObject = 0;
     }
-    this->FUN_00a7b330(pkObject, kCloning);
+    this->NiExtraData_CopyMembers(pkObject, kCloning);
     *(float*)((char*)pkObject + 0xc) = *(float*)((char*)this + 0xc);
     return pkObject;
 }
@@ -127,13 +127,13 @@ struct NiExtraData
 struct Cls_00a9a4e0 : NiExtraData
 {
     float m_fValue;
-    void FUN_00a9a4e0(NiStream&);
+    void NiSphere_SaveBinary(NiStream&);
 };
 // Calls NiExtraData::SaveBinary then writes the 4-byte m_fValue to the stream and advances its position.
 // @fnv 0x00a9a4e0
 // pdb: NiSphere::SaveBinary | NiSphere.obj | fnv360_0822_retail, call_seq, high
 // pdb params: kStream
-void Cls_00a9a4e0::FUN_00a9a4e0(NiStream& stream)
+void Cls_00a9a4e0::NiSphere_SaveBinary(NiStream& stream)
 {
     NiExtraData::SaveBinary(stream);
     NiBinaryStream* __restrict output = stream.m_pBackingStream;

@@ -14,12 +14,13 @@ void NiBSplineCompFloatInterpolator::LoadBinary(NiStream& stream)
 struct FUN_00a52d20_shell
 {
     int* m_p;
-    int __thiscall FUN_00a52d20(int* b, int* c, char* d);
+    int __thiscall NiBoolInterpolator_GetKeys(int* b, int* c, char* d);
 };
 
 // @fnv 0x00a52d20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBoolInterpolator::GetKeys | NiBoolTimelineInterpolator.obj | tesv_win, hash, low
-int __thiscall FUN_00a52d20_shell::FUN_00a52d20(int* b, int* c, char* d)
+int __thiscall FUN_00a52d20_shell::NiBoolInterpolator_GetKeys(int* b, int* c, char* d)
 {
     int* p = *(int**)((char*)this + 0x10);
     if (p)
@@ -37,20 +38,20 @@ int __thiscall FUN_00a52d20_shell::FUN_00a52d20(int* b, int* c, char* d)
 
 struct FUN_00a57f20_shell
 {
-    void __thiscall FUN_00a57f20(int a, int b);
+    void __thiscall NiBSplineInterpolator_Constructor(int a, int b);
 };
 extern int DAT_010997f4;
 struct FUN_00a509f0_shell
 {
-    FUN_00a509f0_shell* __thiscall FUN_00a509f0(int a, int b, int c);
+    FUN_00a509f0_shell* __thiscall NiBSplineFloatInterpolator_Constructor(int a, int b, int c);
 };
-// Calls FUN_00a57f20 with a and c, sets the vtable pointer to DAT_010997f4, stores b at offset 0x20, and returns this.
+// Calls NiBSplineInterpolator_Constructor with a and c, sets the vtable pointer to DAT_010997f4, stores b at offset 0x20, and returns this.
 // @fnv 0x00a509f0
 // pdb: NiBSplineFloatInterpolator::NiBSplineFloatInterpolator | NiBSplineFloatInterpolator.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: pkData, kFloatCPHandle, pkBasisData
-FUN_00a509f0_shell* __thiscall FUN_00a509f0_shell::FUN_00a509f0(int aiArg1, int b, int aiArg2)
+FUN_00a509f0_shell* __thiscall FUN_00a509f0_shell::NiBSplineFloatInterpolator_Constructor(int aiArg1, int b, int aiArg2)
 {
-    ((FUN_00a57f20_shell*)this)->FUN_00a57f20(aiArg1, aiArg2);
+    ((FUN_00a57f20_shell*)this)->NiBSplineInterpolator_Constructor(aiArg1, aiArg2);
     *(int*)this = (int)&DAT_010997f4;
     *(int*)((char*)this + 0x20) = b;
     return this;
@@ -114,7 +115,7 @@ void __thiscall FUN_00a516a0_shell::WriteToStream(void* kStream)
 
 struct NiBSplineEvalTarget2
 {
-    void FUN_00a526b0(float t, float* out, int one, unsigned int m18, unsigned int handle, float a, float b);
+    void NiBSplineData_GetCompactedValueDegree3(float t, float* out, int one, unsigned int m18, unsigned int handle, float a, float b);
 };
 
 struct FUN_00a51530_cls
@@ -148,14 +149,14 @@ bool FUN_00a51530_cls::EvaluateAtTime(float afTime, unsigned int unused, float* 
     if (handle != 0xffff)
     {
         t = (afTime - m0c) / (m10 - m0c);
-        m14->FUN_00a526b0(t, &m1c, 1, m18, handle, m24, m28);
+        m14->NiBSplineData_GetCompactedValueDegree3(t, &m1c, 1, m18, handle, m24, m28);
     }
     *pfOut = m1c;
     m08 = afTime;
     return true;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 inline void* operator new(unsigned int, void* q)
 {
     return q;
@@ -192,14 +193,14 @@ struct FObj : FBase
 
 struct FUN_00a50aa0_shell
 {
-    void __thiscall FUN_00a50aa0(FObj* p, int arg);
+    void __thiscall NiBSplineFloatInterpolator_CopyMembers(FObj* p, int arg);
 };
 
 // @fnv 0x00a515c0
 // pdb: NiBSplineCompFloatInterpolator::CreateClone | NiBSplineCompFloatInterpolator.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(caller_sim), high
 FObj* __thiscall FObj::NiBSplineCompFloatInterpolator_CreateClone(int arg)
 {
-    FObj* p = (FObj*)FUN_00aa13e0(0x2c);
+    FObj* p = (FObj*)NiMemObject_OperatorNew(0x2c);
     if (p)
     {
         new (p) FObj();
@@ -209,7 +210,7 @@ FObj* __thiscall FObj::NiBSplineCompFloatInterpolator_CreateClone(int arg)
         p = 0;
     }
 
-    reinterpret_cast<FUN_00a50aa0_shell*>(this)->FUN_00a50aa0(p, arg);
+    reinterpret_cast<FUN_00a50aa0_shell*>(this)->NiBSplineFloatInterpolator_CopyMembers(p, arg);
 
     p->m_afOffsetAndHalfRange[0] = m_afOffsetAndHalfRange[0];
     p->m_afOffsetAndHalfRange[1] = m_afOffsetAndHalfRange[1];

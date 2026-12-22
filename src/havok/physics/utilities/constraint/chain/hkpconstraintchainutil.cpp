@@ -33,7 +33,7 @@ __declspec(align(16)) struct XfOut_cls
 
 struct FUN_00c7f690_cls
 {
-    void FUN_00c7f690(const __m128* m, const __m128* v);
+    void hkVector4_setTransformedInversePos(const __m128* m, const __m128* v);
 };
 
 struct XfSub_cls
@@ -74,7 +74,7 @@ static char* XfSelectRec(char* rec)
 // @f3 0x00a90f60
 struct FUN_008d2970_cls
 {
-    void FUN_008d2970(const __m128* m, const __m128* v);
+    void hkVector4_setTransformedInversePos(const __m128* m, const __m128* v);
 };
 // pdb: hkpConstraintChainUtil::addConstraintToBallSocketChain | hkpConstraintChainUtil.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 void hkpConstraintChainUtil_addConstraintToBallSocketChain(XfScene_cls* a1, XfScene_cls* a2, const __m128* a3)
@@ -85,8 +85,8 @@ void hkpConstraintChainUtil_addConstraintToBallSocketChain(XfScene_cls* a1, XfSc
     char* p1 = XfSelectRec(arr[count - 1] + 0x10);
     char* p2 = XfSelectRec((char*)a2 + 0x10);
     XfOut_cls outs[2];
-    ((FUN_008d2970_cls*)&outs[0])->FUN_008d2970((const __m128*)(p1 + 0xe0), a3);
-    ((FUN_008d2970_cls*)&outs[1])->FUN_008d2970((const __m128*)(p2 + 0xe0), a3);
+    ((FUN_008d2970_cls*)&outs[0])->hkVector4_setTransformedInversePos((const __m128*)(p1 + 0xe0), a3);
+    ((FUN_008d2970_cls*)&outs[1])->hkVector4_setTransformedInversePos((const __m128*)(p2 + 0xe0), a3);
     sub->Push(&outs[0], &outs[1]);
     a1->hkpConstraintChainInstance_addEntity(a2);
 }
@@ -99,7 +99,7 @@ struct __declspec(align(16)) FUN_00c7f690_cls
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_00c7f690(const __m128* m, const __m128* v);
+    void hkVector4_setTransformedInversePos(const __m128* m, const __m128* v);
 };
 
 struct __declspec(align(16)) RelativeOrientationData
@@ -120,7 +120,7 @@ struct __declspec(align(16)) RelativeOrientationData
 
 }  // namespace fnv_00e5b440
 
-// FUN_00e5b8f0: __cdecl, 317 bytes
+// hkpConstraintChainUtil_addConstraintToChain: __cdecl, 317 bytes
 // Two 16-byte keys are filled by FUN_00e5ad40; the sorted-list tail is compared against
 // the owner's keys; the matching branch hands a 32-byte pair to a sub-object or holder.
 
@@ -205,7 +205,7 @@ struct S_00a91590_Entity
 
 struct S_00a91590_Obj : S_00a91590_Entity
 {
-    void FUN_009316e0();
+    void hkSweptTransformUtil_setTimeInformation();
 };
 
 struct S_00a91590_ObjArray
@@ -258,7 +258,7 @@ struct S_00a91590_List
     unsigned int unk24;
     unsigned int unk28;
     S_00a91590_ObjArray m_2c;
-    void FUN_00a50b70(S_00a91590_Obj* obj);
+    void hkpConstraintChainInstance_addEntity_2(S_00a91590_Obj* obj);
     void FUN_00a923a0(S_00a91590_Obj* obj);
 };
 
@@ -284,7 +284,7 @@ int hkpConstraintUtils_getConstraintPivots(S_00a91590_Key* a, S_00a91590_Vec* lo
 
 // pdb: hkpConstraintChainUtil::addConstraintToChain | hkpConstraintChainUtil.obj | fnv360_0721_beta, objrun, medium
 // pdb params: newChildInstance, chainInstance, chainData
-int FUN_00e5b8f0(KeyOwnerA* a1, ListB* a2, OwnerC* a3, ...)
+int hkpConstraintChainUtil_addConstraintToChain(KeyOwnerA* a1, ListB* a2, OwnerC* a3, ...)
 {
     S_00a91590_Vec lo;
     S_00a91590_Vec hi;
@@ -299,19 +299,19 @@ int FUN_00e5b8f0(KeyOwnerA* a1, ListB* a2, OwnerC* a3, ...)
     }
     if (list.m_size == 0)
     {
-        k2->FUN_00a50b70(k1->m_14);
+        k2->hkpConstraintChainInstance_addEntity_2(k1->m_14);
     }
     S_00a91590_Entity* last = list.m_data[list.m_size - 1];
     if (last == k1->m_14)
     {
         k3->hkpBallSocketChainData_addConstraintInfoInBodySpace(&lo, &hi);
-        k2->FUN_00a50b70(k1->m_18);
+        k2->hkpConstraintChainInstance_addEntity_2(k1->m_18);
         return 0;
     }
     if (last == k1->m_18)
     {
         k3->hkpBallSocketChainData_addConstraintInfoInBodySpace(&hi, &lo);
-        k2->FUN_00a50b70(k1->m_14);
+        k2->hkpConstraintChainInstance_addEntity_2(k1->m_14);
         return 0;
     }
     if (list.m_data[0] == k1->m_14)
@@ -322,7 +322,7 @@ int FUN_00e5b8f0(KeyOwnerA* a1, ListB* a2, OwnerC* a3, ...)
         k3->m_18.FUN_00a923c0(0, &p);
         S_00a91590_Obj* obj = k1->m_18;
         list.FUN_009b2b40(0, obj);
-        obj->FUN_009316e0();
+        obj->hkSweptTransformUtil_setTimeInformation();
         return 0;
     }
     if (list.m_data[0] == k1->m_18)
@@ -360,7 +360,7 @@ struct S_00e5c370_Elem
         reinterpret_cast<__m128&>(b) = reinterpret_cast<const __m128&>(o.b);
     }
 };
-void __cdecl FUN_00c908c0(S_00e5c370_Alloc& alloc, void* arr, int numElem, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00e5c370_Alloc& alloc, void* arr, int numElem, int sizeElem);
 void __cdecl FUN_00d2cc70(void* dst, const void* src, int nbytes);
 
 template <typename T> struct S_00e5c370_ArrayBase
@@ -379,7 +379,7 @@ template <typename T> struct S_00e5c370_ArrayBase
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(a, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(T));
         }
     }
     // Removes numdel elements at index, inserts numtoinsert elements from p, and shifts the remaining elements to keep the array contiguous.

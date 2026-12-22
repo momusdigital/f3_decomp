@@ -48,7 +48,7 @@ struct Object858
 
 struct Payload858
 {
-    void FUN_00d85ba0(const Payload858* pkSrc);
+    void hkpRagdollConstraintData_Atoms_OperatorAssign(const Payload858* pkSrc);
     void AssignFrom(const Payload858* pkSrc);
     void CopyStateFrom(const Payload858* pkSrc);
 };
@@ -106,7 +106,7 @@ struct RawF3
 {
     Type7Object858* FUN_0095a6f0();
     Type6Object858* FUN_009dd270();
-    Type2Object858* FUN_0092b710();
+    Type2Object858* hkpLimitedHingeConstraintData_Constructor();
 };
 struct MemF3
 {
@@ -151,7 +151,7 @@ Object858* __cdecl FUN_00d858f0(Object858* pkSource)
         return pkResult;
     }
     case 2: {
-        Type2Object858* pkResult = AllocF3(0xe0)->FUN_0092b710();
+        Type2Object858* pkResult = AllocF3(0xe0)->hkpLimitedHingeConstraintData_Constructor();
         ((PayloadF3*)&pkResult->kPayload)->FUN_00a09230(&((Type2Object858*)pkSource)->kPayload);
         pkResult->iValue = pkSource->iValue;
         Clonable858*& rpkChild = pkResult->pkChild;

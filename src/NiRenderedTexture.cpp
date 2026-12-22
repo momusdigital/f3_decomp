@@ -107,26 +107,27 @@ void* __fastcall DestroyRenderedTexture(NiRenderedTexture* self, int, unsigned c
 
 struct FUN_00a7fbd0_shell : public NiRenderedTexture
 {
-    void* FUN_00a7fbd0();
+    void* NiDefaultAVObjectPalette_GetRTTI();
 };
 
 extern char const* const g_012708e4_arg1[];
 
 // @fnv 0x00a7fbd0
 // pdb: NiDefaultAVObjectPalette::GetRTTI | NiControllerManager.obj | fnv360_0822_retail, udata, medium
-void* FUN_00a7fbd0_shell::FUN_00a7fbd0()
+void* FUN_00a7fbd0_shell::NiDefaultAVObjectPalette_GetRTTI()
 {
     return reinterpret_cast<void*>(const_cast<char const**>(g_012708e4_arg1));
 }
 
 struct FUN_00a7fbe0_shell : public NiRenderedTexture
 {
-    unsigned int FUN_00a7fbe0();
+    unsigned int NiRenderedTexture_GetWidth();
 };
 
 // @fnv 0x00a7fbe0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRenderedTexture::GetWidth | NiRenderedTexture.obj | tesv_win, objrun_open, low
-unsigned int FUN_00a7fbe0_shell::FUN_00a7fbe0()
+unsigned int FUN_00a7fbe0_shell::NiRenderedTexture_GetWidth()
 {
     void* p = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x30);
     if (p)
@@ -136,12 +137,13 @@ unsigned int FUN_00a7fbe0_shell::FUN_00a7fbe0()
 
 struct FUN_00a7fbf0_shell : public NiRenderedTexture
 {
-    unsigned int FUN_00a7fbf0();
+    unsigned int NiRenderedTexture_GetHeight();
 };
 
 // @fnv 0x00a7fbf0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiRenderedTexture::GetHeight | NiRenderedTexture.obj | tesv_win, objrun_open, low
-unsigned int FUN_00a7fbf0_shell::FUN_00a7fbf0()
+unsigned int FUN_00a7fbf0_shell::NiRenderedTexture_GetHeight()
 {
     NiRenderedTexture* this_ = static_cast<NiRenderedTexture*>(this);
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this_) + 0x30);
@@ -165,11 +167,11 @@ struct FnvCpu_FUN_00be0b90_CpuObject
     unsigned int unk28;
     unsigned int unk2c;
     int value;
-    int FUN_00be0b90();
+    int BGSLightingTemplate_GetDataDirectionalZ();
 };
 // @fnv 0x00be0b90
 // pdb: BGSLightingTemplate::GetDataDirectionalZ | BGSLightingTemplate.obj | fnv360_0822_retail, call_seq, medium
-int FnvCpu_FUN_00be0b90_CpuObject::FUN_00be0b90()
+int FnvCpu_FUN_00be0b90_CpuObject::BGSLightingTemplate_GetDataDirectionalZ()
 {
     return value;
 }

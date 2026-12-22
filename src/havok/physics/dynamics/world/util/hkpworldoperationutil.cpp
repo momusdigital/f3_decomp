@@ -46,13 +46,13 @@ void ClearSlotReference(DirtyListWorldCB3F* world, DirtyListIslandCB3F* island)
     }
 }
 
-void FUN_00d27ac0(int first, int second);
-void FUN_00d00960(int first, int second);
+void hkpWorldConstraintUtil_addConstraint(int first, int second);
+void hkpWorldCallbackUtil_fireConstraintAdded(int first, int second);
 // @fnv 0x00cb3c80
 void FUN_00cb3c80(int first, int second)
 {
-    FUN_00d27ac0(first, second);
-    FUN_00d00960(first, second);
+    hkpWorldConstraintUtil_addConstraint(first, second);
+    hkpWorldCallbackUtil_fireConstraintAdded(first, second);
 }
 
 struct FUN_00cb3ca0_object
@@ -106,18 +106,18 @@ struct FUN_00cb3ca0_object
     void __thiscall FUN_00c91140();
 };
 
-void __cdecl FUN_00d27ac0(FUN_00cb3ca0_object* object, int* value);
-void __cdecl FUN_00d00960(FUN_00cb3ca0_object* object, int* value);
+void __cdecl hkpWorldConstraintUtil_addConstraint(FUN_00cb3ca0_object* object, int* value);
+void __cdecl hkpWorldCallbackUtil_fireConstraintAdded(FUN_00cb3ca0_object* object, int* value);
 
 // @f3 0x00926420
 // pdb: hkpWorldOperationUtil::addConstraintImmediately | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_seq), high
 int* __cdecl hkpWorldOperationUtil_addConstraintImmediately(FUN_00cb3ca0_object* object, int* value, int shouldNotify)
 {
     ++object->unk84;
-    FUN_00d27ac0(object, value);
+    hkpWorldConstraintUtil_addConstraint(object, value);
     if (shouldNotify != 0)
     {
-        FUN_00d00960(object, value);
+        hkpWorldCallbackUtil_fireConstraintAdded(object, value);
     }
     --object->unk84;
     if (object->unk84 == 0 && *reinterpret_cast<unsigned char*>(&object->unk8c) == 0 && object->unk80 != 0)
@@ -459,7 +459,7 @@ __declspec(nothrow) void __cdecl hkpWorldOperationUtil_removeIsland(Obj* o, Agen
 struct AgentF3
 {
     virtual void v0(int);
-    __declspec(nothrow) void FUN_0098adc0(Obj* o);
+    __declspec(nothrow) void hkpSimulationIsland_internalRemoveEntity(Obj* o);
 };
 struct EntityF3
 {
@@ -561,16 +561,16 @@ struct WorldF3
     int unkB4;
     bool m_bFlag;
 };
-__declspec(nothrow) void __cdecl FUN_00926920(Obj* o, Agent* a);
+__declspec(nothrow) void __cdecl hkpWorldOperationUtil_removeIsland_2(Obj* o, Agent* a);
 // pdb: hkpWorldOperationUtil::removeEntitySI | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_gap_sim + bridge(call_gap_sim|call_seq) + skyrim(call_gap), high
 void __cdecl hkpWorldOperationUtil_removeEntitySI(Obj* ctx, Obj* o)
 {
     Agent* a = ((EntityF3*)o)->m_owner;
     ((EntityF3*)o)->m_8 = 0;
-    ((AgentF3*)a)->FUN_0098adc0(o);
+    ((AgentF3*)a)->hkpSimulationIsland_internalRemoveEntity(o);
     if (a->m_20 != 0xffff && a->m_4c == 0 && ((WorldF3*)ctx)->m_bFlag)
     {
-        FUN_00926920(ctx, a);
+        hkpWorldOperationUtil_removeIsland_2(ctx, a);
         a->v0(1);
     }
 }
@@ -816,7 +816,7 @@ typedef S_00dd7d00_Bool(__cdecl* S_00dd7d00_Less)(S_00dd7d00_Item* a, S_00dd7d00
 // @fnv 0x00dd7d00
 // pdb: hkAlgorithm::quickSortRecursive<hkpSimulationIsland *,hkBool (__cdecl*)(hkpSimulationIsland const *,hkpSimulationIsland const *)> | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: pArr, d, h, cmpLess
-void FUN_00dd7d00(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess)
+void hkAlgorithm_quickSortRecursive_4(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess)
 {
     int i, j;
     __declspec(align(16)) S_00dd7d00_Item* pPivot;
@@ -843,7 +843,7 @@ begin:
         }
     } while (j <= i);
     if (aiLow < i)
-        FUN_00dd7d00(apItems, aiLow, i, apfnLess);
+        hkAlgorithm_quickSortRecursive_4(apItems, aiLow, i, apfnLess);
     if (j < aiHigh)
     {
         aiLow = j;
@@ -1468,7 +1468,7 @@ struct ObjA
     int unk8C;
     int unk90;
     int m_94;
-    void FUN_00c91160(void* p);
+    void hkpWorld_queueOperation(void* p);
 };
 struct ObjB
 {
@@ -1533,7 +1533,7 @@ struct FUN_00cb5570_arg
     ObjB* other;
 };
 
-void __cdecl FUN_00cb4c60(ObjA* a1, int a2, int a3);
+void __cdecl hkpWorldOperationUtil_internalMergeTwoIslands(ObjA* a1, int a2, int a3);
 
 // @f3 0x00928630
 // pdb: hkpWorldOperationUtil::mergeIslands | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_seq + bridge(caller|call_dedup) + skyrim(call_gap), high
@@ -1547,10 +1547,10 @@ void __cdecl hkpWorldOperationUtil_mergeIslands(ObjA* apObjA, ObjB* apOwner, Obj
         arg.tag = 0xc;
         arg.owner = apOwner;
         arg.other = apOther;
-        apObjA->FUN_00c91160(&arg);
+        apObjA->hkpWorld_queueOperation(&arg);
         return;
     }
-    FUN_00cb4c60(apObjA, iOwnerValue, iOtherValue);
+    hkpWorldOperationUtil_internalMergeTwoIslands(apObjA, iOwnerValue, iOtherValue);
 }
 
 
@@ -2398,7 +2398,7 @@ inline AudioMgr* audio()
     return (AudioMgr*)FUN_00c85750();
 }
 
-__declspec(nothrow) void __cdecl FUN_00c908c0(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
+__declspec(nothrow) void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator& alloc, void* arr, int numElem, int sizeElem);
 
 template <class T> struct hkLocalArr
 {
@@ -2437,7 +2437,7 @@ struct hkArr
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(alloc, this, n < cap ? cap : n, sizeof(int));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n < cap ? cap : n, sizeof(int));
         }
         m_iElementCount = n;
     }
@@ -3189,14 +3189,14 @@ struct F3_Allocator {
  char* cursor;char* unk24;char* limitBlock;char* limit;
  __forceinline void* Alloc(int n) throw() {int size=(n+16)&~15;char* p=cursor;if(p+size<=limit){cursor=p+size;return p;}return Allocate(size);}
  __forceinline void Release(void* p) throw() {cursor=(char*)p;if(p==limitBlock)Free(p);}
- void FUN_008f6d90(void*,int,int) throw();
+ void hkThreadMemory_deallocateChunk(void*,int,int) throw();
 };
 __forceinline F3_Allocator* GetAllocator() throw() {return (F3_Allocator*)TlsGetValue(DAT_010f3170);}
 template<class T> struct F3_Array {
  T* m_data;int m_iElementCount;int m_iCapacityState;
  __forceinline F3_Array() throw():m_data(0),m_iElementCount(0),m_iCapacityState(0x80000000){}
  __forceinline int Capacity() const throw() {return m_iCapacityState&0x3fffffff;}
- __forceinline ~F3_Array() throw() {if((m_iCapacityState&0x80000000)==0){int cap=Capacity();F3_Allocator* a=GetAllocator();a->FUN_008f6d90(m_data,cap*sizeof(T),0x17);}}
+ __forceinline ~F3_Array() throw() {if((m_iCapacityState&0x80000000)==0){int cap=Capacity();F3_Allocator* a=GetAllocator();a->hkThreadMemory_deallocateChunk(m_data,cap*sizeof(T),0x17);}}
 };
 template<class T> struct F3_LocalArray:F3_Array<T> {
  T* m_pStackAllocation;
@@ -3207,9 +3207,9 @@ struct F3_Source {
  virtual void v00() throw();virtual void v04() throw();virtual void v08() throw();virtual void v0c() throw();virtual void v10() throw();virtual void v14() throw();virtual void v18() throw();virtual void v1c() throw();virtual void v20() throw();virtual void v24() throw();virtual void v28() throw();
  virtual void v2c(F3_Nav**,F3_Aabb*,int,F3_Array<F3_Pair>*,F3_Array<F3_Pair>*) throw();
 };
-struct F3_Sink {void FUN_00984cc0(F3_Pair*,int) throw();void FUN_00984c50(F3_Pair*,int,void*) throw();};
-void __cdecl FUN_00984d00(F3_Array<F3_Pair>*,F3_Array<F3_Pair>*) throw();
-void __cdecl FUN_0099a2d0(void*,F3_Param**,int) throw();
+struct F3_Sink {void hkpTypedBroadPhaseDispatcher_removePairs(F3_Pair*,int) throw();void FUN_00984c50(F3_Pair*,int,void*) throw();};
+void __cdecl hkpTypedBroadPhaseDispatcher_removeDuplicates(F3_Array<F3_Pair>*,F3_Array<F3_Pair>*) throw();
+void __cdecl hkpEntityAabbUtil_entityBatchRecalcAabb(void*,F3_Param**,int) throw();
 struct F3_Owner {
 int unk000;
 int unk004;
@@ -3402,7 +3402,7 @@ int unk2ec;
 int unk2f0;
 int unk2f4;
 int capacity;
-void FUN_00902570(F3_Deferred*) throw();void FUN_00902550() throw();
+void hkpWorld_queueOperation(F3_Deferred*) throw();void FUN_00902550() throw();
 };
 // pdb: hkpWorldOperationUtil::updateEntityBP | hkpWorldOperationUtil.obj | fnv360_0822_retail, objrun, medium
 // pdb params: world, entity
@@ -3414,7 +3414,7 @@ void __cdecl Cb5750_Owner::AddCollisionShape(Cb5750_Param* param) throw()
         F3_Deferred deferred;
         deferred.tag = 3;
         deferred.arg = (F3_Param*)param;
-        self->FUN_00902570(&deferred);
+        self->hkpWorld_queueOperation(&deferred);
         return;
     }
 
@@ -3427,7 +3427,7 @@ void __cdecl Cb5750_Owner::AddCollisionShape(Cb5750_Param* param) throw()
         F3_LocalArray<F3_Pair> arr1(self->capacity);
         F3_LocalArray<F3_Pair> arr2(self->capacity);
         if (inner->m_nav.m_bv.m_kMinimumCorner[0] > inner->m_nav.m_bv.m_kMaximumCorner[0])
-            FUN_0099a2d0(self->world, (F3_Param**)&param, 1);
+            hkpEntityAabbUtil_entityBatchRecalcAabb(self->world, (F3_Param**)&param, 1);
 
         __declspec(align(16)) F3_Aabb aabb;
         unsigned int uiExpansionShift = inner->m_nav.m_bv.m_ucExpansionShift;
@@ -3448,8 +3448,8 @@ void __cdecl Cb5750_Owner::AddCollisionShape(Cb5750_Param* param) throw()
         self->source->v2c(&key, &aabb, 1, &arr1, &arr2);
         if (arr1.m_iElementCount + arr2.m_iElementCount > 0)
         {
-            FUN_00984d00(&arr1, &arr2);
-            self->sink->FUN_00984cc0(arr2.m_data, arr2.m_iElementCount);
+            hkpTypedBroadPhaseDispatcher_removeDuplicates(&arr1, &arr2);
+            self->sink->hkpTypedBroadPhaseDispatcher_removePairs(arr2.m_data, arr2.m_iElementCount);
             F3_Sub8* sub = self->sub;
             void* extra = sub ? &sub->unk08 : 0;
             self->sink->FUN_00984c50(arr1.m_data, arr1.m_iElementCount, extra);
@@ -3786,7 +3786,7 @@ struct hkBool
     hkBool(const hkBool& other) : value(other.value)
     {}
 };
-void __cdecl FUN_00c908c0(void*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
 template <class T> struct hkArrayNative
 {
@@ -3805,7 +3805,7 @@ template <class T> struct hkArrayNative
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&a, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a, this, newSize, sizeof(T));
         }
     }
     void AddBack(const T& t)
@@ -3933,7 +3933,7 @@ struct hkpSimulationIsland
     hkArrayNative<hkpEntity*> entities;
     int unk54;
     int unk58;
-    void FUN_00d07120();
+    void Init_hkpAngConstraintAtomClass();
     void MergeFrom(hkpSimulationIsland*);
 };
 struct hkpWorld
@@ -3980,7 +3980,7 @@ struct hkpWorld
 };
 void __cdecl hkpWorldOperationUtil_internalActivateIsland(hkpWorld*, hkpSimulationIsland*, hkBool);
 void __cdecl FUN_00cff290(void*, void*);
-void __cdecl FUN_00c908c0(void*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
 void __cdecl ClearSlotReference(hkpWorld*, hkpSimulationIsland*);
 static inline int GrowCap(int cap, int need)
@@ -3992,7 +3992,7 @@ static inline int GrowCap(int cap, int need)
 }
 // Merges island Q into P, reassigns entity and action owners, updates world lists, and deletes Q.
 // @fnv 0x00cb4c60
-void __cdecl FUN_00cb4c60(hkpWorld* apWorld, hkpSimulationIsland* apTarget, hkpSimulationIsland* apSource)
+void __cdecl hkpWorldOperationUtil_internalMergeTwoIslands(hkpWorld* apWorld, hkpSimulationIsland* apTarget, hkpSimulationIsland* apSource)
 {
     hkpWorld* o = apWorld;
     if (apTarget->entities.count > apSource->entities.count)
@@ -4031,9 +4031,9 @@ void __cdecl FUN_00cb4c60(hkpWorld* apWorld, hkpSimulationIsland* apTarget, hkpS
         }
     }
     apTarget->flags25 |= (apSource->flags25 & 0xc);
-    apTarget->FUN_00d07120();
-    apSource->FUN_00d07120();
-    o->fixedIsland->FUN_00d07120();
+    apTarget->Init_hkpAngConstraintAtomClass();
+    apSource->Init_hkpAngConstraintAtomClass();
+    o->fixedIsland->Init_hkpAngConstraintAtomClass();
     FUN_00cff290(&apTarget->unk58, &apSource->unk58);
     int iTargetCount = apTarget->entities.count;
     unsigned short idx = (unsigned short)iTargetCount;
@@ -5036,7 +5036,7 @@ static inline bool S00cb5100_lt(unsigned char a, unsigned char b)
     return a < b;
 }
 
-// Moves b from w's data34 list to arr28, resets its entries, then merges it with another body via FUN_00cb4c60 if merge allows, else may swap it to the front.
+// Moves b from w's data34 list to arr28, resets its entries, then merges it with another body via hkpWorldOperationUtil_internalMergeTwoIslands if merge allows, else may swap it to the front.
 // @f3 0x00926c70
 // The fixed boundary symbol uses stand-ins shared with a different, longer routine.
 // Keep those declarations intact and name the native layouts used by this implementation.
@@ -5303,7 +5303,7 @@ inline void IslandEntity926c70::setFilter(int a0, int a1, int a2)
 }
 
 
-void __cdecl FUN_00901f10(S00cb5100_Arr* apArray, int aiElemSize);
+void __cdecl hkArrayUtil__reserveMore(S00cb5100_Arr* apArray, int aiElemSize);
 
 
 // pdb: hkpWorldOperationUtil::internalActivateIsland | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_gap), high
@@ -5316,7 +5316,7 @@ void hkpWorldOperationUtil_internalActivateIsland(S00cb5100_World* originalWorld
 
     S00cb5100_Arr* arr = &apWorld->arr28;
     if (arr->m_iElementCount == (arr->m_cap & 0x3fffffff))
-        FUN_00901f10(arr, 4);
+        hkArrayUtil__reserveMore(arr, 4);
     arr->m_data[arr->m_iElementCount] = apBody;
     arr->m_iElementCount++;
 
@@ -6028,7 +6028,7 @@ struct ModeBool
         return test();
     }
 };
-void FUN_00cb4640(Inner* s, int a5, int a7);
+void hkpWorldOperationUtil_addEntitySI(Inner* s, int a5, int a7);
 void FUN_00cff290(void* m, void* w);
 void hkpWorldOperationUtil_mergeIslands(Inner* in, MotionObj* a0, MotionObj* e);
 void UpdateRotationInterpolation(float f, void* p);
@@ -6320,7 +6320,7 @@ struct MotionBase : RefHeader31
     void FUN_00c905b0();
     void FUN_00d1dff0();
     void hkpMotion_setWorldSelectFlagsNeg(int a, int b, int c);
-    void FUN_00c86610(MotionBase* p);
+    void Init_bLoadTheMap(MotionBase* p);
     float hkpMotion_getMass();
     __forceinline static void* operator new(unsigned int nbytes)
     {
@@ -7048,7 +7048,7 @@ struct S55Array
     }
 };
 
-void __cdecl FUN_00c908c0(S_00c6aca0_Heap& a, void* array, int reqCapacity, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00c6aca0_Heap& a, void* array, int reqCapacity, int sizeElem);
 
 template <typename T>
 
@@ -7065,7 +7065,7 @@ __forceinline void S55Array<T>::GrowArrayCapacity(S_00c6aca0_Heap& a, int n)
 
         int newSize = (n < cap2) ? cap2 : n;
 
-        FUN_00c908c0(a, this, newSize, sizeof(T));
+        InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(T));
     }
 }
 
@@ -7234,10 +7234,10 @@ extern "C" void __cdecl hkpWorldOperationUtil_mergeIslands(S55Owner* owner, ObjB
 // @f3 0x00927c80
 namespace f3m_00927c80 {
 void __cdecl FUN_00990430(void** items, int low, int high, int (*less)(void*, void*));
-int FUN_00926640(void*, void*);
-void __cdecl FUN_00926c70(S55Owner* owner, S55Item* item);
-void __cdecl FUN_00926df0(S55Owner* owner, S55Item* item);
-void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
+int worldOperationUtil_less_hkSimulationIslandPtr_2(void*, void*);
+void __cdecl hkpWorldOperationUtil_internalActivateIsland_2(S55Owner* owner, S55Item* item);
+void __cdecl hkpWorldOperationUtil_internalDeactivateIsland(S55Owner* owner, S55Item* item);
+void __cdecl hkArrayUtil__reserve(void* array, int capacity, int elementSize);
 
 __forceinline void RemoveNulls(S55Array<S55Item*>& a)
 {
@@ -7266,7 +7266,7 @@ __forceinline void RemoveNulls(S55Array<S55Item*>& a)
         if (cap < w)
         {
             int cap2 = cap * 2;
-            FUN_00901e90(&a, w < cap2 ? cap2 : w, 4);
+            hkArrayUtil__reserve(&a, w < cap2 ? cap2 : w, 4);
         }
         a.m_iElementCount = w;
     }
@@ -7278,7 +7278,7 @@ using namespace f3m_00927c80;
 void __cdecl hkpWorldOperationUtil_cleanupDirtyIslands(S55Owner* owner)
 {
     if (owner->m_40.m_iElementCount > 1)
-        FUN_00990430((void**)owner->m_40.m_data, 0, owner->m_40.m_iElementCount - 1, FUN_00926640);
+        FUN_00990430((void**)owner->m_40.m_data, 0, owner->m_40.m_iElementCount - 1, worldOperationUtil_less_hkSimulationIslandPtr_2);
 
     while (owner->m_40.m_iElementCount != 0)
     {
@@ -7296,8 +7296,8 @@ void __cdecl hkpWorldOperationUtil_cleanupDirtyIslands(S55Owner* owner)
             unsigned char ns = (f >> 2) & 3;
             if (ns != (f & 3))
             {
-                if (ns != 0) FUN_00926c70(owner, it);
-                else FUN_00926df0(owner, it);
+                if (ns != 0) hkpWorldOperationUtil_internalActivateIsland_2(owner, it);
+                else hkpWorldOperationUtil_internalDeactivateIsland(owner, it);
             }
         }
     }
@@ -7344,8 +7344,8 @@ struct TaskNode
     int unk44;
     int unk48;
     int unk4c;
-    void FUN_00d07420(TaskCtx* arg);
-    TaskNode* FUN_00d07830(TaskCtx* arg);
+    void hkpSimulationIsland_internalAddEntity(TaskCtx* arg);
+    TaskNode* hkpSimulationIsland_Constructor(TaskCtx* arg);
 };
 struct TaskList
 {
@@ -7424,9 +7424,9 @@ struct TaskCtx
     unsigned char typeE8;
 };
 
-// Sets b's parent to a, then calls FUN_00d07420 with b on a node of a: node20 if b's type is 5, else one found or allocated in list28/list34 or list28's first.
+// Sets b's parent to a, then calls hkpSimulationIsland_internalAddEntity with b on a node of a: node20 if b's type is 5, else one found or allocated in list28/list34 or list28's first.
 // @f3 0x009266b0
-// Proposed name (inferred, medium confidence): hkpWorldOperationUtil::addEntitySI
+// name: inferred, medium confidence: hkpWorldOperationUtil::addEntitySI
 void __cdecl GrowTaskNodeList(void* list, int elemSize);
 
 struct TaskThreadMemory
@@ -7434,12 +7434,12 @@ struct TaskThreadMemory
     TaskNode* alloc(int size, int memoryClass);
 };
 
-void __cdecl FUN_00cb4640(TaskCtx* apParent, TaskCtx* apChild, int mode)
+void __cdecl hkpWorldOperationUtil_addEntitySI(TaskCtx* apParent, TaskCtx* apChild, int mode)
 {
     apChild->parent08 = apParent;
     if ((unsigned char)apChild->unkD8 == 7)
     {
-        apParent->node20->FUN_00d07420(apChild);
+        apParent->node20->hkpSimulationIsland_internalAddEntity(apChild);
         return;
     }
     TaskNode* node;
@@ -7463,7 +7463,7 @@ void __cdecl FUN_00cb4640(TaskCtx* apParent, TaskCtx* apChild, int mode)
                 {
                     TaskNode* last = list->data[count - 1];
                     last->flags25 = (last->flags25 & ~8) | 4;
-                    last->FUN_00d07420(apChild);
+                    last->hkpSimulationIsland_internalAddEntity(apChild);
                     return;
                 }
             }
@@ -7471,7 +7471,7 @@ void __cdecl FUN_00cb4640(TaskCtx* apParent, TaskCtx* apChild, int mode)
         TaskThreadMemory* mem = (TaskThreadMemory*)::TlsGetValue(::DAT_010f3170);
         TaskNode* raw = mem->alloc(0x6c, 0x32);
         raw->size04 = 0x6c;
-        node = raw->FUN_00d07830(apParent);
+        node = raw->hkpSimulationIsland_Constructor(apParent);
         node->high26 = mode == 1;
         node->low26 = mode == 1;
         node->index20 = list->countLow;
@@ -7485,7 +7485,7 @@ void __cdecl FUN_00cb4640(TaskCtx* apParent, TaskCtx* apChild, int mode)
     {
         node = apParent->list28.data[0];
     }
-    node->FUN_00d07420(apChild);
+    node->hkpSimulationIsland_internalAddEntity(apChild);
     node->id24 = (unsigned char)apChild->unkc0;
 }
 

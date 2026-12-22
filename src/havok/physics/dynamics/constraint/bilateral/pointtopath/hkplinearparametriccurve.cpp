@@ -5,19 +5,20 @@
 
 struct FUN_00e47c20_s : public hkpLinearParametricCurve
 {
-    double FUN_00e47c20() const;
+    double hkpLinearParametricCurve_getEnd() const;
 };
 
 // @fnv 0x00e47c20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpLinearParametricCurve::getEnd | hkpLinearParametricCurve.obj | fnv360_0822_retail, objrun_open, low
-double FUN_00e47c20_s::FUN_00e47c20() const
+double FUN_00e47c20_s::hkpLinearParametricCurve_getEnd() const
 {
     return static_cast<double>(m_kPoints.m_iElementCount - 1);
 }
 
 struct Vec : public hkVector4
 {
-    void FUN_00c7f640(void const*, hkVector4 const&);
+    void hkVector4_setTransformedPos_2(void const*, hkVector4 const&);
 };
 
 struct FUN_00e47e50_class
@@ -26,27 +27,27 @@ struct FUN_00e47e50_class
     Vec* m_pPoints;
     int m_iPointCount;
 
-    void FUN_00e47e50(void const*, void*, void*);
+    void BGSTextureSet_QueueTextureSet(void const*, void*, void*);
 };
 
-// Applies FUN_00c7f640 to each of the m_iPointCount points in m_pPoints, passing data and the point itself.
+// Applies hkVector4_setTransformedPos_2 to each of the m_iPointCount points in m_pPoints, passing data and the point itself.
 // @f3 0x0050c990
 struct SingletonTarget
 {
-    void FUN_0042c7f0(void* elem, void const* data, void* a2);
+    void ModelLoader_QueueTexture_2(void* elem, void const* data, void* a2);
 };
 extern SingletonTarget* g_011f42c0;
 
 // pdb: BGSTextureSet::QueueTextureSet | BGSTextureSet.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aePriority, apParent, abNoSpecular
-void FUN_00e47e50_class::FUN_00e47e50(void const* data, void* a2, void* a3)
+void FUN_00e47e50_class::BGSTextureSet_QueueTextureSet(void const* data, void* a2, void* a3)
 {
     void** slot = reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x88);
     int count = 6;
     do
     {
         if (*slot != 0)
-            g_011f42c0->FUN_0042c7f0(*slot, data, a2);
+            g_011f42c0->ModelLoader_QueueTexture_2(*slot, data, a2);
         ++slot;
     } while (--count != 0);
 }
@@ -93,12 +94,12 @@ class CurveSmoothingGetter : public hkpParametricCurve
 {
   public:
     float m_fSmoothingValue;
-    float FUN_00e47420() const;
+    float BSFaceGenKeyframe_GetTime() const;
 };
 
 // @fnv 0x00e47420
 // pdb: BSFaceGenKeyframe::GetTime | BSFaceGenKeyframe.obj | fnv360_0822_retail, vtable, medium
-float CurveSmoothingGetter::FUN_00e47420() const
+float CurveSmoothingGetter::BSFaceGenKeyframe_GetTime() const
 {
     return m_fSmoothingValue;
 }
@@ -520,14 +521,14 @@ namespace f3m_009d4870 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct HeightInfo;
 struct HeightBool { char value; HeightBool(bool b):value(b){} };
-struct HeightHeap { void FUN_008f6d90(void*,unsigned,int);void* FUN_008f6d30(unsigned,int); };
+struct HeightHeap { void hkThreadMemory_deallocateChunk(void*,unsigned,int);void* FUN_008f6d30(unsigned,int); };
 struct FloatArray {
  float* data;int count;int capacity;
  FloatArray():data(0),count(0),capacity(0x80000000){}
  __forceinline void CopyFrom(const FloatArray& src) {
   int cap=capacity&0x3fffffff;
   if(cap<src.count) {
-   if((capacity & 0x80000000u)==0) { HeightHeap* heap=(HeightHeap*)TlsGetValue(DAT_010f3170);heap->FUN_008f6d90(data,cap*4,0x17); }
+   if((capacity & 0x80000000u)==0) { HeightHeap* heap=(HeightHeap*)TlsGetValue(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(data,cap*4,0x17); }
    HeightHeap* heap=(HeightHeap*)TlsGetValue(DAT_010f3170);
    data=(float*)heap->FUN_008f6d30(src.count*4,0x17);
    capacity=(capacity&0x40000000)|src.count;

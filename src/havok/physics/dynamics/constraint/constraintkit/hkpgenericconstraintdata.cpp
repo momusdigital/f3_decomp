@@ -5,12 +5,12 @@
 
 struct FUN_00d503a0_class : public hkpGenericConstraintData
 {
-    void FUN_00d503a0(int, int* out);
+    void hkpGenericConstraintData_getRuntimeInfo(int, int* out);
 };
 
 // @fnv 0x00d503a0
-// Proposed name (inferred, medium confidence): hkpGenericConstraintData::getRuntimeInfo
-void FUN_00d503a0_class::FUN_00d503a0(int, int* paiOut)
+// name: inferred, medium confidence: hkpGenericConstraintData::getRuntimeInfo
+void FUN_00d503a0_class::hkpGenericConstraintData_getRuntimeInfo(int, int* paiOut)
 {
     int v = m_kConstraintDataScheme.m_info.m_iSolverResultCount;
     paiOut[1] = v;
@@ -19,12 +19,12 @@ void FUN_00d503a0_class::FUN_00d503a0(int, int* paiOut)
 
 struct FUN_00d50520_s : public hkpGenericConstraintData
 {
-    void FUN_00d50520(int* o);
+    void hkpGenericConstraintData_getConstraintInfo(int* o);
 };
 // @fnv 0x00d50520
 // pdb: hkpGenericConstraintData::getConstraintInfo | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: info
-void FUN_00d50520_s::FUN_00d50520(int* aiOut)
+void FUN_00d50520_s::hkpGenericConstraintData_getConstraintInfo(int* aiOut)
 {
     aiOut[4] = (int)&m_kBridgeAtoms;
     aiOut[0] = 0;
@@ -60,7 +60,7 @@ void __stdcall hkStdioStreamWriter_markSupported(unsigned char* out)
 
 // @fnv 0x00d50510
 // pdb: CombatProcedureSearch::GetType | CombatProcedureSearch.obj | fnv360_0822_retail, vtable, medium
-int FUN_00d50510()
+int CombatProcedureSearch_GetType()
 {
     return 10;
 }
@@ -68,12 +68,12 @@ int FUN_00d50510()
 class CFoo : public hkpGenericConstraintData
 {
   public:
-    void* FUN_00d504f0();
+    void* hkpGenericConstraintData_getScheme();
 };
 
 // @fnv 0x00d504f0
 // pdb: hkpGenericConstraintData::getScheme | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun, medium
-void* CFoo::FUN_00d504f0()
+void* CFoo::hkpGenericConstraintData_getScheme()
 {
     return (void*)&m_kConstraintDataScheme;
 }
@@ -186,7 +186,7 @@ void __cdecl FUN_00dcf280(FUN_00d503c0_m* m, void* obj, void* out);
 // @f3 0x009ddb70
 // pdb: hkpGenericConstraintData::constrainAllLinearW | hkpGenericConstraintData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: currentCommand, currentData, scheme, vars, in, out
-void __stdcall FUN_00d503c0(int a, int b, int c, FUN_00d503c0_src* src, void* obj, void* out)
+void __stdcall hkpGenericConstraintData_constrainAllLinearW(int a, int b, int c, FUN_00d503c0_src* src, void* obj, void* out)
 {
     FUN_00d503c0_m m;
     m.r0.x = src->r0.x;
@@ -235,7 +235,7 @@ struct BridgeAtom
     void* constraintData;
     BridgeAtom() : type(1)
     {}
-    void FUN_00d21ce0(FUN_00d50c90* parent);
+    void hkpBridgeConstraintAtom_init_2(FUN_00d50c90* parent);
 };
 template <class T> struct ConstraintArray
 {
@@ -271,7 +271,7 @@ struct FUN_00d50c90 : ReferenceFields
 FUN_00d50c90::FUN_00d50c90()
 {
     *(int*)&scheme.info.m_iSchemaByteSize += 16;
-    atom.FUN_00d21ce0(this);
+    atom.hkpBridgeConstraintAtom_init_2(this);
 }
 
 struct S00d50e10_Rows
@@ -348,15 +348,16 @@ struct SolverStateD510
     int m_numJacobians;
 };
 
-void __cdecl FUN_00dcfec0(const hkVector4D510* pkLinA, const hkVector4D510* pkAngA, const hkVector4D510* pkLinB,
+void __cdecl hkInternalConstraintUtils_calcRelativeAngle(const hkVector4D510* pkLinA, const hkVector4D510* pkAngA, const hkVector4D510* pkLinB,
                           const hkVector4D510* pkAngB, hkVector4D510* pkJac, float* pfOut);
-void __cdecl FUN_00d6cb30(const SolverInfoD510* pkInfo, void* pvA, void* pvB);
+void __cdecl hk1dAngularLimitBuildJacobian_2(const SolverInfoD510* pkInfo, void* pvA, void* pvB);
 
-// Reads two indices from ppSchema, computes a Jacobian via FUN_00dcfec0, stores it with two floats from ppData, and calls FUN_00d6cb30.
+// Reads two indices from ppSchema, computes a Jacobian via hkInternalConstraintUtils_calcRelativeAngle, stores it with two floats from ppData, and calls hk1dAngularLimitBuildJacobian_2.
 // @fnv 0x00d51060
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpGenericConstraintData::setTwistLimitW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: currentCommand, currentData, scheme, vars, in, out
-void __stdcall FUN_00d51060(const char** ppSchema, const float** ppData, void* pvUnused, SolverStateD510* pkState,
+void __stdcall hkpGenericConstraintData_setTwistLimitW(const char** ppSchema, const float** ppData, void* pvUnused, SolverStateD510* pkState,
                             void* pvA, void* pvB)
 {
     SolverInfoD510 kInfo;
@@ -366,13 +367,13 @@ void __stdcall FUN_00d51060(const char** ppSchema, const float** ppData, void* p
     int iIndexB = *(const int*)*ppSchema;
     kInfo.m_vScale = 0.5f;
     const hkVector4D510* pkVecs = (const hkVector4D510*)pkState;
-    FUN_00dcfec0(&pkVecs[iIndexA + 5], &pkVecs[iIndexA + 8], &pkVecs[iIndexB + 5], &pkVecs[iIndexB + 8],
+    hkInternalConstraintUtils_calcRelativeAngle(&pkVecs[iIndexA + 5], &pkVecs[iIndexA + 8], &pkVecs[iIndexB + 5], &pkVecs[iIndexB + 8],
                  &kInfo.m_jacobian, &kInfo.m_out);
     const float* pVector4 = *ppData;
     kInfo.m_f0 = pVector4[0];
     *ppData = pVector4 + 4;
     kInfo.m_f1 = pVector4[1];
-    FUN_00d6cb30(&kInfo, pvA, pvB);
+    hk1dAngularLimitBuildJacobian_2(&kInfo, pvA, pvB);
     pkState->m_numJacobians++;
 }
 
@@ -436,7 +437,7 @@ extern "C" void __cdecl DAT_00dcefb0(d51390_item* item, d51390_ctx* ctx, void* a
 // @f3 0x009def70
 // pdb: hkpGenericConstraintData::setAngularFrictionW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: currentCommand, currentData, scheme, vars, in, out
-void __stdcall FUN_00d51390(int** stream, float** cursor, int a3, d51390_pool* pool, d51390_ctx* ctx, void* a6)
+void __stdcall hkpGenericConstraintData_setAngularFrictionW(int** stream, float** cursor, int a3, d51390_pool* pool, d51390_ctx* ctx, void* a6)
 {
     int destBase = ctx->unk4C;
     (*stream) += 1;
@@ -550,7 +551,7 @@ struct hkAngInfo
     float m_fTau;
 };
 
-extern "C" void FUN_00d6cb30(hkAngInfo* info, int p1, int p2);
+extern "C" void hk1dAngularLimitBuildJacobian_2(hkAngInfo* info, int p1, int p2);
 
 // @f3 0x009de6a0
 struct Vector457 {
@@ -562,7 +563,7 @@ struct Vector457 {
 struct __declspec(align(16)) Input457 {
     Vector457 first, second, selected;
 };
-void __cdecl FUN_00a4ebf0(Input457*, int*, int);
+void __cdecl hk1dLinearBilateralConstraintBuildJacobian(Input457*, int*, int);
 // pdb: hkpGenericConstraintData::constrainAllLinearW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: hkpGenericConstraintData::constrainLinearW)
 // pdb params: currentCommand, currentData, scheme, vars, in, out
 void __stdcall FUN_00d51100(int** commands, int* unusedData, void* unusedScheme, int* state, int* configuration, int index)
@@ -574,7 +575,7 @@ void __stdcall FUN_00d51100(int** commands, int* unusedData, void* unusedScheme,
     input.selected = vectors[selected + 2];
     input.first = vectors[0];
     input.second = vectors[1];
-    FUN_00a4ebf0(&input, configuration, index);
+    hk1dLinearBilateralConstraintBuildJacobian(&input, configuration, index);
     ++state[0xb8 / 4];
 }
 
@@ -669,12 +670,12 @@ struct SixIntegerData
     int unk14;
 };
 
-void __cdecl FUN_00dcfff0(const hkpConstraintMotor* motor, const SolverElementTemp* input, SixIntegerData* output);
+void __cdecl hkCalcMotorData(const hkpConstraintMotor* motor, const SolverElementTemp* input, SixIntegerData* output);
 
 // Advances the command and data pointers, computes a dot product for a motor constraint, and updates the solver state if a motor is present.
 // @f3 0x009dee30
 inline void Subtract1747(hkVector4& out,const hkVector4& a,const hkVector4& b){out.x=a.x-b.x;out.y=a.y-b.y;out.z=a.z-b.z;}
-void __cdecl FUN_00a507b0(const hkVector4*,const hkVector4*,SixteenWordFloatRecord*,void*,SolverElementTemp*);
+void __cdecl hk1dLinearVelocityMotorBeginJacobian(const hkVector4*,const hkVector4*,SixteenWordFloatRecord*,void*,SolverElementTemp*);
 void __cdecl FUN_00a50540(const hkpConstraintMotor*,const SolverElementTemp*,SixIntegerData*);
 void __cdecl FUN_00a50a80(SixIntegerData*,SixteenWordFloatRecord*,void*,void**);
 // @fnv 0x00d51270
@@ -704,7 +705,7 @@ void __stdcall hkpGenericConstraintData_setLinearMotorW(const int** commands, co
         __declspec(align(16)) SolverElementTemp input;
         SixIntegerData output;
 
-        FUN_00a507b0(&axis, &runtime->m_kShapeVectorData[1], apStepInfo, currentSchema, &input);
+        hk1dLinearVelocityMotorBeginJacobian(&axis, &runtime->m_kShapeVectorData[1], apStepInfo, currentSchema, &input);
 
         input.m_lastImpulse = p[runtime->m_solverResultIndex];
         input.m_rhs = 0.0f;
@@ -817,7 +818,7 @@ struct __declspec(align(16)) MotorStuff
 
 extern int DAT_011b5a90[];
 
-void __cdecl FUN_00dcfff0(Motor* motor, MotorStuff* input, float* output);
+void __cdecl hkCalcMotorData(Motor* motor, MotorStuff* input, float* output);
 
 static __forceinline __m128 dot3(__m128 p, __m128 q)
 {
@@ -826,7 +827,7 @@ static __forceinline __m128 dot3(__m128 p, __m128 q)
     return _mm_add_ss(_mm_shuffle_ps(m, m, 0xAA), s);
 }
 
-// Computes and unwraps an angle from runtime vectors, stores it back, and if a motor exists calls FUN_00dcfff0 and FUN_00d6ce70; then increments m_iFirstInteger.
+// Computes and unwraps an angle from runtime vectors, stores it back, and if a motor exists calls hkCalcMotorData and FUN_00d6ce70; then increments m_iFirstInteger.
 // @f3 0x009df0b0
 struct F3MotorResults9df0b0 { float a; float b; };
 struct F3QueryIn9df0b0
@@ -863,7 +864,7 @@ extern int DAT_01062d94[];
 extern double FUN_00dc0770;
 extern double FUN_00dc0778;
 extern double FUN_00dc0760;
-float __cdecl FUN_00954db0(float y, float x);
+float __cdecl hkMath_atan2fApproximation(float y, float x);
 static inline void QSetVec(Vec* v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 struct QMotorPacket
 {
@@ -879,9 +880,9 @@ struct QMotorPacket
     float out4;
     float results;
 };
-void __cdecl FUN_009f9580(Vec* ptr, QueryIn* in, void* schema, QMotorPacket* packet);
+void __cdecl hk1dAngularVelocityMotorBeginJacobian(Vec* ptr, QueryIn* in, void* schema, QMotorPacket* packet);
 void __cdecl FUN_00a50540(Motor* motor, QMotorPacket* input, float* output);
-void __cdecl FUN_009f97a0(float* output, QueryIn* in, void* schema, void** out);
+void __cdecl hk1dAngularVelocityMotorCommitJacobian(float* output, QueryIn* in, void* schema, void** out);
 
 // pdb: hkpGenericConstraintData::setAngularMotorW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun_prop + bridge(caller_sim|call_gap) + skyrim(caller_sim), high
 void __stdcall hkpGenericConstraintData_setAngularMotorW(int** cmdPtr, Vec** dataPtr, Scheme* scheme, Runtime* runtime, QueryIn* apQuery, void** out)
@@ -905,7 +906,7 @@ void __stdcall hkpGenericConstraintData_setAngularMotorW(int** cmdPtr, Vec** dat
     const Vec& c = runtime->v[DAT_01062d90[ptr] + 8];
     float d2;
     d2 = c.y * effMass.y + static_cast<const volatile float&>(c.x) * effMass.x + c.z * effMass.z;
-    float angle = FUN_00954db0(-b, -d2) + FUN_00dc0770;
+    float angle = hkMath_atan2fApproximation(-b, -d2) + FUN_00dc0770;
     if (angle - prev < FUN_00dc0778)
         turns = turns + 1.0;
     else if (angle - prev > FUN_00dc0770)
@@ -917,14 +918,14 @@ void __stdcall hkpGenericConstraintData_setAngularMotorW(int** cmdPtr, Vec** dat
         QMotorPacket packet;
         packet.previous.a = 0.0f;
         packet.previous.b = 0.0f;
-        FUN_009f9580(axisVec, apQuery, schema, &packet);
+        hk1dAngularVelocityMotorBeginJacobian(axisVec, apQuery, schema, &packet);
         packet.query = apQuery;
         packet.previous = out5[runtime->m_iFirstInteger];
         packet.zero = 0.0f;
         float out1 = turns * FUN_00dc0760 + angle;
         packet.negTarget = -out1;
         FUN_00a50540(motor, &packet, &packet.out0);
-        FUN_009f97a0(&packet.out0, apQuery, schema, out);
+        hk1dAngularVelocityMotorCommitJacobian(&packet.out0, apQuery, schema, out);
     }
     ++runtime->m_iFirstInteger;
 }
@@ -940,7 +941,7 @@ struct VecD506
     {
         v = a.v;
     }
-    void FUN_00c7f640(const void*, const VecD506*);
+    void hkVector4_setTransformedPos_2(const void*, const VecD506*);
 };
 struct FUN_00cdf250_class
 {
@@ -951,7 +952,7 @@ struct FUN_00cdf250_class
         c1 = m.c1;
         c2 = m.c2;
     }
-    void FUN_00cd55b0(int*, int);
+    void hkMatrix3_setMul(int*, int);
 };
 struct __declspec(align(16)) InputD506
 {
@@ -987,23 +988,23 @@ struct ModifierD506
 {
     ModifierVTableD506* vtable;
 };
-extern "C" void FUN_00c7f640();
+extern "C" void hkVector4_setTransformedPos_2();
 typedef void(__thiscall* PivotD506)(VecD506*, const void*, const VecD506*);
 struct InterpreterD506
 {
     void FUN_00d50640(hkpGenericConstraintDataScheme*, const InputD506*, void*);
     void FUN_00d50d00(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
-    void FUN_00d503c0(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
+    void hkpGenericConstraintData_constrainAllLinearW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void FUN_00d50d60(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
-    void FUN_00d50e10(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
+    void InitHkClass_hkConvexPieceMeshShape_10(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void FUN_00d51100(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void FUN_00d51170(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void FUN_00d50ec0(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
-    void FUN_00d51060(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
+    void hkpGenericConstraintData_setTwistLimitW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void hkpGenericConstraintData_setAngularMotorW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void hkpGenericConstraintData_setLinearMotorW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
-    void FUN_00d51390(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
-    void FUN_00d505c0(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
+    void hkpGenericConstraintData_setAngularFrictionW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
+    void InitHkClass_hkxTextureInplace_15(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
 };
 typedef void(__thiscall* HandlerD506)(InterpreterD506*, int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*,
                                       InputD506*, void*);

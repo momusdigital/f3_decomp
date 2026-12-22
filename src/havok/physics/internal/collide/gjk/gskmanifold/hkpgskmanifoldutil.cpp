@@ -127,12 +127,12 @@ bool hkGskManifold_doesPointExistAndResort(S_00dad4d0_Set* set, S_00dad4d0_Key* 
     return false;
 }
 
-void __fastcall FUN_00dae220(int unused, S_00dad640_Set* set);
+void __fastcall hkGskManifold_garbageCollect(int unused, S_00dad640_Set* set);
 
 // @fnv 0x00dae340
 // pdb: hkGskManifold_removePoint | hkpGskManifoldUtil.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: manifold, index
-void __cdecl FUN_00dae340(S_00dad640_Set* set, unsigned int index)
+void __cdecl hkGskManifold_removePoint(S_00dad640_Set* set, unsigned int index)
 {
     unsigned int n = set->count;
     unsigned int last = n - 1;
@@ -147,7 +147,7 @@ void __cdecl FUN_00dae340(S_00dad640_Set* set, unsigned int index)
         *puiDst = *(unsigned int*)((char*)puiSrc + ((char*)puiDst - (char*)puiBaseDst));
         ++puiDst;
     }
-    FUN_00dae220(iShift, set);
+    hkGskManifold_garbageCollect(iShift, set);
 }
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128

@@ -191,7 +191,7 @@ struct A7Penetration
         simplexSize = size;
     }
 
-    int FUN_00a7e7f0(A7GskOut& result, A7Status& status);
+    int hkpConvexPenetrationUtil_builtTetrahedron(A7GskOut& result, A7Status& status);
     void FUN_00a7e0c0(const A7Vector& normal, A7Vertex& v);
     int FUN_00a7e290(A7WingedEdge& hull, A7Triangle* triangle, A7Vertex* v, A7Status& status);
     void FUN_00a7e460(A7WingedEdge& hull, A7Triangle* triangle, A7GskOut& result);
@@ -228,7 +228,7 @@ int __cdecl hkCalcMultiPenetrationDepth(const A7Transform& transformA, const A7S
             work.pointOut = pointsOut[i];
             work.util.init(shapeA, shapeBs[i], aTb, 0.0001f, work.pointsAinA, work.pointsBinB, work.simplex, 0);
             A7GskOut gjkOut;
-            if (work.util.FUN_00a7e7f0(gjkOut, gjkStatii[0]) == 1)
+            if (work.util.hkpConvexPenetrationUtil_builtTetrahedron(gjkOut, gjkStatii[0]) == 1)
             {
                 --count;
                 continue;

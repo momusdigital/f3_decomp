@@ -94,7 +94,7 @@ void FUN_00c8d9d0()
 }
 
 // pdb: `dynamic initializer for 'TESWorldSpace::PersistentDataCritSection'' | TESWorldSpace.obj | fnv360_0822_debug, objrun, medium
-void FUN_00c97f20()
+void Init_TESWorldSpace_PersistentDataCritSection()
 {
     IMP_00d9b094(&DAT_010718f8);
     FUN_00c00d1f(FUN_00d89eb0);
@@ -210,7 +210,7 @@ void FUN_00cffd50()
 }
 
 // pdb: `dynamic initializer for 'NiTexture::ms_kTextureListCriticalSection'' | NiTexture.obj | fnv360_0822_retail, objrun, high
-void FUN_00cffe40()
+void Init_NiTexture_ms_kTextureListCriticalSection()
 {
     IMP_00d9b094(&DAT_0108ee80);
     FUN_00c00d1f(FUN_00d982b0);
@@ -243,7 +243,7 @@ void FUN_00d00cf0()
 }
 
 // pdb: `dynamic initializer for 'NiDX9AdditionalDepthStencilBufferData::ms_kAddDSListCriticalSection'' | NiDX92DBufferData.obj | tesv_win, objrun, medium
-void FUN_00d00f50()
+void Init_NiDX9AdditionalDepthStencilBufferData_ms_kAddDSListCriticalSection()
 {
     IMP_00d9b094(&DAT_01091880);
     FUN_00c00d1f(FUN_00d98700);

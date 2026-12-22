@@ -27,7 +27,7 @@ struct Allocator {
  int unk18;
  int unk1c;
  char* cursor; int unk24; void* end; char* limit;
- void* FUN_008f6d30(int,int); void FUN_008f6d90(void*,unsigned int,int);
+ void* FUN_008f6d30(int,int); void hkThreadMemory_deallocateChunk(void*,unsigned int,int);
 };
 inline Allocator* allocator() { return (Allocator*)TlsGetValue(DAT_010f3170); }
 struct Vec4 {float x,y,z,w; Vec4& operator=(const Vec4& b) {x=b.x;y=b.y;z=b.z;w=b.w;return *this;} };
@@ -42,7 +42,7 @@ struct ScratchTransforms {
 struct IntBuffer {
  int* data; int count; int capacity;
  IntBuffer(int n) { data=(int*)allocator()->FUN_008f6d30(n*4,23); count=n; capacity=n; }
- ~IntBuffer() { if((capacity&0x80000000)==0) { unsigned n=(unsigned)capacity&0x3fffffff; Allocator* a=allocator(); a->FUN_008f6d90(data,n*4,23); } }
+ ~IntBuffer() { if((capacity&0x80000000)==0) { unsigned n=(unsigned)capacity&0x3fffffff; Allocator* a=allocator(); a->hkThreadMemory_deallocateChunk(data,n*4,23); } }
  int* begin(){return data;}
 };
 struct SkeletonData {
@@ -157,19 +157,19 @@ struct Body {
 };
 struct Skeleton {
  int unk00; int unk04; Body** bodies; int unk0c; int unk10; int unk14; int unk18; int unk1c; int* indices; int unk24; int unk28; SkeletonData* data;
- void FUN_00961300(Transform48*,void*);
+ void hkaRagdollInstance_setPoseModelSpace(Transform48*,void*);
  Body* getBody(int index) {int k=indices[index]; return k<0 ? 0:bodies[k];}
  int getNumBones() {return data->count;}
 };
-struct Lookup {void** FUN_00956280();};
-struct Processor {void FUN_0095b310(); void FUN_0095b610(float,Transform48*,void*,int*);};
+struct Lookup {void** hkaPose_getSyncedPoseModelSpace();};
+struct Processor {void hkaRagdollRigidBodyController_reinitialize(); void hkaRagdollRigidBodyController_driveToPose(float,Transform48*,void*,int*);};
 struct BlendData {int unk00; int unk04; int unk08; int unk0c; void* data;};
-extern "C" void __cdecl FUN_008dcae0(Skeleton*);
-extern "C" void __cdecl FUN_008dca30(Skeleton*);
-extern "C" void __cdecl FUN_008dcb80(Skeleton*,Transform48*);
-extern "C" void __cdecl FUN_009584b0(int,void*,void*,Transform48*);
+extern "C" void __cdecl bhkRagdollController_bhkRagdollPoweredConstraintController_stopMotors(Skeleton*);
+extern "C" void __cdecl bhkRagdollController_bhkRagdollPoweredConstraintController_startMotors(Skeleton*);
+extern "C" void __cdecl bhkRagdollController_bhkRagdollPoweredConstraintController_driveToPose(Skeleton*,Transform48*);
+extern "C" void __cdecl hkaSkeletonUtils_transformLocalPoseToModelPose(int,void*,void*,Transform48*);
 extern "C" void __cdecl hkaSkeletonMapper_mapPose(void*,void*,void*,Transform48*,int);
-extern "C" void __cdecl FUN_009588d0(int,void*,Transform48*,Transform48*);
+extern "C" void __cdecl hkaSkeletonUtils_transformModelPoseToLocalPose_2(int,void*,Transform48*,Transform48*);
 struct Controller {
  int unk00;
  bool needsInit; unsigned char unk05; short unk06;
@@ -343,7 +343,7 @@ struct Controller {
  BlendData* blend;
  void bhkRagdollController_UpdateRagdollRigidBodies(const Transform48* input);
 };
-inline void ApplyPose(Skeleton* const volatile& current, Transform48* pose, void* settings) { current->FUN_00961300(pose,settings); }
+inline void ApplyPose(Skeleton* const volatile& current, Transform48* pose, void* settings) { current->hkaRagdollInstance_setPoseModelSpace(pose,settings); }
 // pdb: bhkRagdollController::UpdateRagdollRigidBodies | bhkRagdollController.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 void Controller::bhkRagdollController_UpdateRagdollRigidBodies(const Transform48* input) {
  SkeletonData* data=skeleton->data;
@@ -354,23 +354,23 @@ void Controller::bhkRagdollController_UpdateRagdollRigidBodies(const Transform48
  Transform48* pose=poseStorage.begin();
  int oldMode=mode;
  if(forceMode) mode=1;
- if(needsInit) { FUN_008dcae0(skeleton); needsInit=false; }
+ if(needsInit) { bhkRagdollController_bhkRagdollPoweredConstraintController_stopMotors(skeleton); needsInit=false; }
  if(!input) {
-  FUN_009584b0(count,data->parents,data->poses,pose);
-  void* poseTrack=*lookup->FUN_00956280();
+  hkaSkeletonUtils_transformLocalPoseToModelPose(count,data->parents,data->poses,pose);
+  void* poseTrack=*lookup->hkaPose_getSyncedPoseModelSpace();
   BlendData* currentBlend=blend;
   hkaSkeletonMapper_mapPose(currentBlend->data,poseTrack,data->poses,pose,2);
-  if(mode!=1) FUN_009588d0(count,data->parents,pose,output);
+  if(mode!=1) hkaSkeletonUtils_transformModelPoseToLocalPose_2(count,data->parents,pose,output);
  } else {
   for(int i=0;i<count;++i) outputStorage[i]=input[i];
  }
  switch(mode) {
- case 3: FUN_008dca30(skeleton); FUN_008dcb80(skeleton,output); mode=0; break;
+ case 3: bhkRagdollController_bhkRagdollPoweredConstraintController_startMotors(skeleton); bhkRagdollController_bhkRagdollPoweredConstraintController_driveToPose(skeleton,output); mode=0; break;
  case 2:
-  if(active) { processor->FUN_0095b310(); active=false; }
+  if(active) { processor->hkaRagdollRigidBodyController_reinitialize(); active=false; }
   if(DAT_00f79460>0.0f) {
    IntBuffer results(count);
-   processor->FUN_0095b610(DAT_00f79460,output,&unk10,results.begin());
+   processor->hkaRagdollRigidBodyController_driveToPose(DAT_00f79460,output,&unk10,results.begin());
    bool fast=false;
    for(int index=0;index<skeleton->getNumBones();++index) {
     if(fast) break;
@@ -384,7 +384,7 @@ void Controller::bhkRagdollController_UpdateRagdollRigidBodies(const Transform48
      }
     }
    }
-   if(fast) { skeleton->FUN_00961300(pose,&unk10); active=true; }
+   if(fast) { skeleton->hkaRagdollInstance_setPoseModelSpace(pose,&unk10); active=true; }
   }
   break;
  case 1: ApplyPose(skeleton,pose,&unk10); break;
@@ -394,6 +394,7 @@ void Controller::bhkRagdollController_UpdateRagdollRigidBodies(const Transform48
 }   // namespace f3m_008e6210
 
 // @f3 0x008fe050
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_008fe050 {
 
 
@@ -578,12 +579,12 @@ public:
     unsigned int unk0C;
     unsigned int flags10;
 
-    void FUN_008fe050(SourceObject* source);
+    void bhkTransformShape_Init(SourceObject* source);
 };
 
 // pdb: bhkTransformShape::Init | bhkTransformShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arInfo
-void TargetHolder::FUN_008fe050(SourceObject* source)
+void TargetHolder::bhkTransformShape_Init(SourceObject* source)
 {
     if (source != 0)
     {
@@ -618,7 +619,7 @@ struct __declspec(align(16)) VecLocal {float x,y,z,w;VecLocal& operator=(const V
 struct QuatLocal : VecLocal
 {
     void FUN_00924360(const struct RotLocal&);
-    void FUN_009243a0(const QuatLocal&, const QuatLocal&, float);
+    void hkQuaternion_setSlerp(const QuatLocal&, const QuatLocal&, float);
     void FUN_004e5c20();
 };
 struct RotLocal
@@ -704,9 +705,9 @@ struct BodyLocal
         virtual void GetPosition(VecLocal&);
     virtual void GetRotation(QuatLocal&);
 
-    void FUN_004e6280(const VecLocal&);
+    void bhkRigidBody_SetLinearVelocity(const VecLocal&);
     void FUN_004e62c0(const VecLocal&);
-    void FUN_008ff5a0(const VecLocal&, const QuatLocal&, float, float);
+    void bhkRigidBody_ApplyKeyframe(const VecLocal&, const QuatLocal&, float, float);
 };
 struct TargetLocal
 {
@@ -734,8 +735,8 @@ extern float DAT_00f79460;
 extern const double DAT_00dbe7c0;
 extern VecLocal DAT_01092a50;
 
-void FUN_004e5db0(RotLocal*, const MatrixLocal*);
-extern "C" void __cdecl FUN_0056ad20(SceneTransLocal*, TransLocal*);
+void NI2HK_2(RotLocal*, const MatrixLocal*);
+extern "C" void __cdecl HK2NI_3(SceneTransLocal*, TransLocal*);
 void FUN_00458620(NiPoint3*, VecLocal*);
 struct BlendLocal
 {
@@ -796,10 +797,10 @@ struct BlendLocal
     unsigned int motion;
     TargetLocal* target;
     unsigned int unk28;
-    void FUN_008d2350(unsigned int, BodyLocal*, bool);
-    void FUN_008d20a0();
+    void bhkCollisionObject_SetMotionType(unsigned int, BodyLocal*, bool);
+    void bhkCollisionObject_hktoNiTransform();
     void FUN_008f37b0();
-    void FUN_008f3ae0();
+    void bhkBlendCollisionObject_hktoNiTransform();
 };
 extern "C" unsigned long __readfsdword(unsigned long);
 struct TlsModeLocal
@@ -857,7 +858,7 @@ inline TlsModeLocal& GetBlendMode()
     return ((TlsLocal*)&g_tls)->mode;
 }
 // pdb: bhkBlendCollisionObject::hktoNiTransform | bhkBlendCollisionObject.obj | fnv360_0822_retail, objrun, medium
-void BlendLocal::FUN_008f3ae0()
+void BlendLocal::bhkBlendCollisionObject_hktoNiTransform()
 {
     SceneLocal* node = scene;
     BodyLocal* rigid = body;
@@ -895,11 +896,11 @@ void BlendLocal::FUN_008f3ae0()
             Reset();
         else if (rigid)
         {
-            rigid->FUN_004e6280(DAT_01092a50);
+            rigid->bhkRigidBody_SetLinearVelocity(DAT_01092a50);
             rigid->FUN_004e62c0(DAT_01092a50);
         }
         DAT_010f2c40.FUN_00409a80(0);
-        FUN_008d2350(desiredMotion, rigid, false);
+        bhkCollisionObject_SetMotionType(desiredMotion, rigid, false);
         DAT_010f2c40.Unlock();
         motion = desiredMotion;
         changed = true;
@@ -916,7 +917,7 @@ void BlendLocal::FUN_008f3ae0()
         position.z = worldPosition.z * DAT_00dbe7c0;
 
         RotLocal converted;
-        FUN_004e5db0(&converted, &world.rotation);
+        NI2HK_2(&converted, &world.rotation);
         QuatLocal desiredRotation;
         desiredRotation.FUN_00924360(converted);
         VecLocal currentPosition;
@@ -934,22 +935,22 @@ void BlendLocal::FUN_008f3ae0()
         blendedPosition.z = (float)(currentZProduct + blend*(*(const volatile float*)&position.z));
         blendedPosition.w=inverseBlend*currentPosition.w+blend*position.w;
         QuatLocal blendedRotation;
-        blendedRotation.FUN_009243a0(currentRotation, desiredRotation, heirGain);
+        blendedRotation.hkQuaternion_setSlerp(currentRotation, desiredRotation, heirGain);
         blendedRotation.FUN_004e5c20();
         TransLocal output;
         output.position = forced ? blendedPosition : position;
         output.rotation.hkRotation_set(blendedRotation);
-        FUN_0056ad20(&world, &output);
+        HK2NI_3(&world, &output);
 
         if (tls->value == 0)
             Publish(&world);
         float inverseTimestep = timestep != 0.0f ? 1.0f / timestep : 1.0f;
         float gain = forced ? 1.0f : velGain;
-        rigid->FUN_008ff5a0(blendedPosition, blendedRotation, inverseTimestep, gain);
+        rigid->bhkRigidBody_ApplyKeyframe(blendedPosition, blendedRotation, inverseTimestep, gain);
         break;
     }
     case 1:
-        FUN_008d20a0();
+        bhkCollisionObject_hktoNiTransform();
         break;
     case 2:
         Reset();
@@ -973,7 +974,7 @@ extern const double DAT_00dcd110;
 namespace R8e3570 {
 
 extern char* DAT_00e207a8;
-char* __cdecl FUN_008242a0(const char* apString);
+char* __cdecl NiGlobalStringTable_AddString(const char* apString);
 
 struct NiFixedString
 {
@@ -983,7 +984,7 @@ struct NiFixedString
         if (!apString)
             m_kHandle = DAT_00e207a8;
         else
-            m_kHandle = FUN_008242a0(apString);
+            m_kHandle = NiGlobalStringTable_AddString(apString);
     }
     ~NiFixedString()
     {
@@ -1178,9 +1179,9 @@ struct CollisionObject
     CollisionBody* m_pkBody;
 };
 
-CollisionObject* __cdecl FUN_00424fe0(NiAVObject* apNode);
-ExtraProperty* __cdecl FUN_00424d50(int* apType, FxObject* apObject);
-NiAVObject* __cdecl FUN_00aab440(void* apScene, const NiFixedString& arName, bool abRecurse);
+CollisionObject* __cdecl bhkCollisionObject_GetbhkCollisionObject(NiAVObject* apNode);
+ExtraProperty* __cdecl BSFaceGenMorphData_DynamicCast(int* apType, FxObject* apObject);
+NiAVObject* __cdecl BSUtilities_GetObjectByName_2(void* apScene, const NiFixedString& arName, bool abRecurse);
 
 extern int DAT_010f3344;
 extern int DAT_010f3338;
@@ -1188,19 +1189,19 @@ extern int DAT_011691fc;
 
 __forceinline FxObject** Properties(NiAVObject* apNode)
 {
-    CollisionObject* pkObject = FUN_00424fe0(apNode);
+    CollisionObject* pkObject = bhkCollisionObject_GetbhkCollisionObject(apNode);
     return (pkObject && pkObject->m_pkBody) ? &pkObject->m_pkBody->m_pkProperties : 0;
 }
 
 __forceinline VfxSource* FindSource(FxObject** ppkProperties)
 {
     FxObject* pkInitial = *ppkProperties;
-    ExtraProperty* pkProp = FUN_00424d50(&DAT_010f3344, pkInitial);
+    ExtraProperty* pkProp = BSFaceGenMorphData_DynamicCast(&DAT_010f3344, pkInitial);
     VfxSource* pkSource = pkProp ? ((SourceLink*)pkProp->FUN_00541dd0())->GetSource() : 0;
     if (!pkProp)
     {
         FxObject* pkFallback = *ppkProperties;
-        ExtraProperty* pkShader = FUN_00424d50(&DAT_010f3338, pkFallback);
+        ExtraProperty* pkShader = BSFaceGenMorphData_DynamicCast(&DAT_010f3338, pkFallback);
         if (pkShader)
         {
             ShaderLink* pkLink = (ShaderLink*)pkShader->FUN_00541dd0();
@@ -1218,7 +1219,7 @@ __forceinline VfxSource* FindSource(FxObject** ppkProperties)
 
 struct Setting
 {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_010f2dec;
 extern Setting DAT_010f2e34;
@@ -1258,20 +1259,20 @@ struct Controller
     unsigned int unk40, unk44, unk48, unk4c, unk50, unk54;
     void* m_pkScene;
     SceneObject* FUN_008dfa70(NiAVObject* apNode);
-    bool FUN_008e3570(EffectOutput* pkOutput, EffectRequest* pkRequest);
+    bool bhkRagdollController_ExtractBipedSetupData(EffectOutput* pkOutput, EffectRequest* pkRequest);
 };
 
 }  // namespace R8e3570
 
 // pdb: bhkRagdollController::ExtractBipedSetupData | bhkRagdollController.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: arSetupData, arboneNameA
-bool R8e3570::Controller::FUN_008e3570(EffectOutput* pkOutput, EffectRequest* pkRequest)
+bool R8e3570::Controller::bhkRagdollController_ExtractBipedSetupData(EffectOutput* pkOutput, EffectRequest* pkRequest)
 {
     SceneObject* pkMidObj;
     float fAngleY;
     float fAngleX;
     EffectName* pkName = pkRequest->m_pkName;
-    NiAVObject* pkRoot = FUN_00aab440(m_pkScene, NiFixedString(pkName->m_pcText), true);
+    NiAVObject* pkRoot = BSUtilities_GetObjectByName_2(m_pkScene, NiFixedString(pkName->m_pcText), true);
     NiAVObject* pkMid = FirstChildA(pkRoot);
     NiAVObject* pkEnd = FirstChildB(pkMid);
     if (!pkRoot || !pkMid || !pkEnd)
@@ -1306,7 +1307,7 @@ bool R8e3570::Controller::FUN_008e3570(EffectOutput* pkOutput, EffectRequest* pk
     if (!pkFinal)
     {
         FxObject* pkSpecialObject = *ppkEndProps;
-        ExtraProperty* pkProp = FUN_00424d50(&DAT_011691fc, pkSpecialObject);
+        ExtraProperty* pkProp = BSFaceGenMorphData_DynamicCast(&DAT_011691fc, pkSpecialObject);
         pkSpecial = pkProp ? ((SourceLink*)pkProp->FUN_00541dd0())->GetSource() : 0;
         if (!pkSpecial)
             return false;
@@ -1319,14 +1320,14 @@ bool R8e3570::Controller::FUN_008e3570(EffectOutput* pkOutput, EffectRequest* pk
     Vec4 kDisplacement;
     kDisplacement = DifferenceOf(pkEndObj);
     fAngleDifference = kFinal.x;
-    fAngleDifference += *DAT_010f2dec.FUN_00401eb0();
+    fAngleDifference += *DAT_010f2dec.Setting_GetFloat();
 
     pkOutput->m_kLightVector = kDirection;
     pkOutput->m_kLightVector.normalize3();
     if (kDisplacement.length3() < 0.5f)
         kDisplacement.setZero4();
     pkOutput->m_kDisplacement = kDisplacement;
-    pkOutput->m_fAngleZ = -*DAT_010f2e34.FUN_00401eb0();
+    pkOutput->m_fAngleZ = -*DAT_010f2e34.Setting_GetFloat();
     pkOutput->m_fOriginZ =
         (pkMidObj->origin.x - pkMidObj->end.x) + 2.0 * pkEndObj->origin.x + fAngleDifference;
     pkOutput->m_fOriginX = pkEndObj->origin.x;
@@ -1339,6 +1340,7 @@ bool R8e3570::Controller::FUN_008e3570(EffectOutput* pkOutput, EffectRequest* pk
 }   // namespace f3m_008e3570
 
 // @f3 0x008ffac0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_008ffac0 {
 // 0x008ffac0 (1944 bytes), __thiscall, 2 stack arguments. Offline MATCH under /MT,/O2,/GS,/EHsc,/Gy (pack lists /Od: flag proof).
 // Lineage: best_agent.cpp (this account, 4 off) plus one statement and one helper; that chain is a rewrite of stored draft
@@ -1779,12 +1781,12 @@ int unk04;Data* data;
 Data* GetData(){return this?data:0;}
 const V& Linear(){return data?data->linear:DAT_01092a50;}
 const V& Angular(){return data?data->angular:DAT_01092a50;}
-void FUN_004e6280(const V*);void FUN_004e62c0(const V*);void FUN_004e60b0(const P*);float FUN_004e6160();
-void FUN_008ffac0(const P*,const Q*);
+void bhkRigidBody_SetLinearVelocity(const V*);void FUN_004e62c0(const V*);void bhkRigidBody_SetPosition(const P*);float bhkRigidBody_GethkMaxLinearVelocity();
+void bhkRigidBody_ApplyHardKeyframe(const P*,const Q*);
 };
 // pdb: bhkRigidBody::ApplyHardKeyframe | bhkRigidBody.obj | fnv360_0822_retail, call_gap, low
 // pdb params: arPos, arRot, apSetPosLock
-void Entity::FUN_008ffac0(const P* pos,const Q* quat){
+void Entity::bhkRigidBody_ApplyHardKeyframe(const P* pos,const Q* quat){
 Body* body=GetData()->body;
 if(!body || !body->userData)return;
 QT xf;V old[2];Q4 oldq;V teleportPosition;Q4 delta;
@@ -1792,7 +1794,7 @@ xf.p(0)=(float)(pos->x*DAT_00dbe7c0);xf.p(1)=(float)(pos->y*DAT_00dbe7c0);xf.p(2
 Position(&old[0]);Rotation(&oldq.m_vec);
 V difference;difference.SetSub3(xf.p,old[0]);
 if(!(difference.lengthSquared3()>0.001f*0.001f) && !(hkMath::fabs(xf.q.m_vec.dot4(oldq.m_vec)-1.0f)>1e-6f)){
-if(!Linear().equals4(DAT_01092a50))FUN_004e6280(&DAT_01092a50);
+if(!Linear().equals4(DAT_01092a50))bhkRigidBody_SetLinearVelocity(&DAT_01092a50);
 if(!Angular().equals4(DAT_01092a50))FUN_004e62c0(&DAT_01092a50);
 return;
 }
@@ -1802,13 +1804,13 @@ inv=1.0f/inv;
 {V newCenter;newCenter.setRotatedDir(xf.q,*LocalCenter(&old[1]));newCenter.add4(xf.p);
 V velocity;velocity.setSub4(newCenter,*WorldCenter(&old[1]));velocity.setMul4(inv,velocity);
 {V zero;Q4 qq;
-float len2=velocity.lengthSquared3();float max=FUN_004e6160();
+float len2=velocity.lengthSquared3();float max=bhkRigidBody_GethkMaxLinearVelocity();
 if(len2>max*max)
 {teleportPosition.x=(float)(pos->x*DAT_00dbe7c0);teleportPosition.y=(float)(pos->y*DAT_00dbe7c0);teleportPosition.z=(float)(pos->z*DAT_00dbe7c0);
 qq.m_vec.set(quat->x,quat->y,quat->z,quat->w);
 DAT_010f2c40.FUN_00409a80(0);Teleport(&teleportPosition,&qq.m_vec);DAT_010f2c40.Release();return;}
 float len=velocity.length3();
-if(len>DAT_00e01160){zero.set(0,0,0,0);FUN_004e60b0(pos);FUN_004e6280(&zero);}else FUN_004e6280(&velocity);
+if(len>DAT_00e01160){zero.set(0,0,0,0);bhkRigidBody_SetPosition(pos);bhkRigidBody_SetLinearVelocity(&zero);}else bhkRigidBody_SetLinearVelocity(&velocity);
 }}{
 delta.setMulInverse(xf.q,oldq);delta.normalize();float angle=delta.getAngle();
 if(angle<1e-3f){difference.setZero4();}

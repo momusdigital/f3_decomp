@@ -70,13 +70,13 @@ template <> class NiTArray<BSShaderProperty::ShaderPassEntry*, NiTNewInterface<B
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_00ba8d30(unsigned int);
+    void NiTArray_SetSize_3(unsigned int);
     void SetAt(unsigned int, BSShaderProperty::ShaderPassEntry*&);
     unsigned int Add(BSShaderProperty::ShaderPassEntry* item)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_00ba8d30(index + m_usGrowBy);
+            NiTArray_SetSize_3(index + m_usGrowBy);
         SetAt(index, item);
         return index;
     }

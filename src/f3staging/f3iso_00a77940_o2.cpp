@@ -17,11 +17,11 @@ extern unsigned long DAT_010f3170;
 namespace na77840 {
 struct ThreadMemory {
     void* FUN_008f6d30(int nbytes, int cls) throw();
-    void FUN_008f6d90(void* p, int nbytes, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls) throw();
 };
 inline ThreadMemory* GetThreadMemory() { return (ThreadMemory*)TlsGetValue(DAT_010f3170); }
 }
-struct InterfaceHeap { void FUN_0086ba60(void*); };
+struct InterfaceHeap { void MemoryManager_Deallocate(void*); };
 extern InterfaceHeap DAT_01090a78;
 struct FilterRefE4
 {
@@ -34,14 +34,14 @@ struct FilterRefE4
 };
 struct CollectionFilterE4
 {
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
     virtual ~CollectionFilterE4() throw()
     {}
     virtual hkBoolRet TestCollection(void* a, void* b) = 0;
 };
 struct RayCollectionFilterE4 {
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
     virtual hkBoolRet IsRayCollectionEnabled(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6) = 0;
     virtual hkBoolRet FilterRayCollection1(void* a0, void* a1, void* a2, void* a3, void* a4) = 0;
@@ -49,14 +49,14 @@ struct RayCollectionFilterE4 {
     virtual ~RayCollectionFilterE4() throw() {}
 };
 struct RayCollidableFilterE4 {
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
     virtual hkBoolRet FilterRayCollidable(void* a0, void* a1, void* a2, void* a3) = 0;
     virtual ~RayCollidableFilterE4() throw() {}
 };
 struct BorderFilterE4
 {
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
     virtual ~BorderFilterE4() throw()
     {}
@@ -68,7 +68,7 @@ struct CollisionFilterE4 : FilterRefE4, CollectionFilterE4, RayCollectionFilterE
     CollisionFilterE4() throw();
     
     static void operator delete(void* p) {
-        na77840::GetThreadMemory()->FUN_008f6d90(p, static_cast<CollisionFilterE4*>(p)->sizeFlags, 0x27);
+        na77840::GetThreadMemory()->hkThreadMemory_deallocateChunk(p, static_cast<CollisionFilterE4*>(p)->sizeFlags, 0x27);
     }
     int unk18, unk1c;
     unsigned int type;
@@ -90,7 +90,7 @@ struct FilterArrayE4
         if ((capacityAndFlags & 0x80000000) == 0)
         {
             int capacity = capacityAndFlags & 0x3fffffff;
-            na77840::GetThreadMemory()->FUN_008f6d90(data, capacity * 4, 0x17);
+            na77840::GetThreadMemory()->hkThreadMemory_deallocateChunk(data, capacity * 4, 0x17);
         }
     }
 };
@@ -106,7 +106,7 @@ struct FUN_00a77940 : CollisionFilterE4
     FUN_00a77940() throw();
     FilterArrayE4 filters;
     static __forceinline void operator delete(void* memory) {
-        na77840::GetThreadMemory()->FUN_008f6d90(memory, static_cast<FUN_00a77940*>(memory)->sizeFlags, 0x27);
+        na77840::GetThreadMemory()->hkThreadMemory_deallocateChunk(memory, static_cast<FUN_00a77940*>(memory)->sizeFlags, 0x27);
     }
     virtual ~FUN_00a77940() throw();
 };

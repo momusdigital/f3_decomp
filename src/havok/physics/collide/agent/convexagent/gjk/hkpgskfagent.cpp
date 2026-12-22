@@ -1,10 +1,10 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp)
 
-void __cdecl FUN_00dacc00();
+void __cdecl hkpGskfAgent_createGskfAgent_2();
 void __cdecl hkpGskBaseAgent_staticGetPenetrations();
-void __cdecl FUN_00dac450();
-void __cdecl FUN_00daf8e0();
+void __cdecl hkpGskBaseAgent_staticGetClosestPoints();
+void __cdecl hkpIterativeLinearCastAgent_staticLinearCast();
 
 struct FUN_00dacc70_vt
 {
@@ -22,10 +22,10 @@ struct FUN_00dacc70_vt
 // pdb params: af
 void __cdecl InitVtable(FUN_00dacc70_vt* p)
 {
-    p->m_pVirtualFunction0 = (void (*)())FUN_00dacc00;
+    p->m_pVirtualFunction0 = (void (*)())hkpGskfAgent_createGskfAgent_2;
     p->m_pVirtualFunction1 = (void (*)())hkpGskBaseAgent_staticGetPenetrations;
-    p->m_pVirtualFunction2 = (void (*)())FUN_00dac450;
-    p->m_pVirtualFunction3 = (void (*)())FUN_00daf8e0;
+    p->m_pVirtualFunction2 = (void (*)())hkpGskBaseAgent_staticGetClosestPoints;
+    p->m_pVirtualFunction3 = (void (*)())hkpIterativeLinearCastAgent_staticLinearCast;
     p->b0 = 0;
     p->b1 = 0;
 }
@@ -57,17 +57,17 @@ void FUN_00dacaf0::cleanup(void* arg)
     vt->dtor(this, 1);
 }
 
-void __cdecl FUN_00dae340(void*, int);
+void __cdecl hkGskManifold_removePoint(void*, int);
 
 struct hkpGskfAgent
 {
-    void FUN_00dacb20(unsigned short id);
+    void hkpGskfAgent_removePoint(unsigned short id);
 };
 
-// Scans up to count entries at this+0x36 for a matching id and, if found, calls FUN_00dae340 with this+0x30 and the entry index.
+// Scans up to count entries at this+0x36 for a matching id and, if found, calls hkGskManifold_removePoint with this+0x30 and the entry index.
 // @fnv 0x00dacb20
-// Proposed name (inferred, medium confidence): hkpGskfAgent::removePoint
-void hkpGskfAgent::FUN_00dacb20(unsigned short id)
+// name: inferred, medium confidence: hkpGskfAgent::removePoint
+void hkpGskfAgent::hkpGskfAgent_removePoint(unsigned short id)
 {
     int count = *(unsigned char*)((char*)this + 0x32);
     int i = 0;
@@ -78,7 +78,7 @@ void hkpGskfAgent::FUN_00dacb20(unsigned short id)
         {
             if (*(unsigned short*)p == id)
             {
-                FUN_00dae340((char*)this + 0x30, i);
+                hkGskManifold_removePoint((char*)this + 0x30, i);
                 return;
             }
             ++i;
@@ -321,7 +321,7 @@ struct GskInitDACC : FUN_00dacbd0
 
 // If c is nonzero, allocates 0x80 bytes and calls FUN_00dacbd0; otherwise allocates 0x30 bytes and calls FUN_00dabf10; returns the constructed object.
 // @fnv 0x00dacc00
-FUN_00dabf10* __cdecl FUN_00dacc00(int a, int b, int unused, int c)
+FUN_00dabf10* __cdecl hkpGskfAgent_createGskfAgent_2(int a, int b, int unused, int c)
 {
     if (c)
         return static_cast<GskInitDACC*>(allocateAgentDACC(0x80))->FUN_00dacbd0(a, b, c);

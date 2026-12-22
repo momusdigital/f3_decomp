@@ -45,21 +45,21 @@ NiBound* __thiscall FUN_00a86d30_shell::FUN_00a86d30()
 }
 
 extern "C" void __cdecl _delete(void*, unsigned int);
-void __fastcall FUN_00a89760(void*);
+void __fastcall NiTriBasedGeom_Destructor(void*);
 extern void* DAT_0109e704;
 
 struct FUN_00a86da0_shell : BSResizableTriShape
 {
-    void* FUN_00a86da0(unsigned int flags);
+    void* BSResizableTriShape_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Sets the vtable pointer, calls FUN_00a89760 on this, and if flags bit 0 is set deletes this with size 0xd8, returning this.
+// Sets the vtable pointer, calls NiTriBasedGeom_Destructor on this, and if flags bit 0 is set deletes this with size 0xd8, returning this.
 // @fnv 0x00a86da0
 // pdb: BSResizableTriShape::`scalar deleting destructor' | BSResizableTriShape.obj | fnv360_0721_beta, objrun, medium
-void* FUN_00a86da0_shell::FUN_00a86da0(unsigned int flags)
+void* FUN_00a86da0_shell::BSResizableTriShape_ScalarDeletingDestructor(unsigned int flags)
 {
     ((void**)(this))[0] = &DAT_0109e704;
-    FUN_00a89760(this);
+    NiTriBasedGeom_Destructor(this);
     if (flags & 1)
         _delete(this, 0xd8);
     return this;
@@ -68,7 +68,7 @@ void* FUN_00a86da0_shell::FUN_00a86da0(unsigned int flags)
 struct NiRenderer;
 struct FUN_00a74600_shell
 {
-    void __thiscall FUN_00a74600(NiRenderer* apRenderer);
+    void __thiscall NiTriShape_OnlyRenderImmediate(NiRenderer* apRenderer);
 };
 
 struct FUN_00a86e40_shell
@@ -76,7 +76,7 @@ struct FUN_00a86e40_shell
     void __thiscall FUN_00a86e40(NiRenderer* apRenderer);
 };
 
-// Copies four dwords from offsets 0xc8-0xd4 into the NiBound at this+0x20, then calls FUN_00a74600 with the renderer.
+// Copies four dwords from offsets 0xc8-0xd4 into the NiBound at this+0x20, then calls NiTriShape_OnlyRenderImmediate with the renderer.
 // @fnv 0x00a86e40
 // pdb: BSResizableTriShape::UpdateWorldBound | BSResizableTriShape.obj | fnv360_0721_beta, objrun, low, conflict (bridge: BSResizableTriShape::OnlyRenderImmediate)
 void __thiscall FUN_00a86e40_shell::FUN_00a86e40(NiRenderer* apRenderer)
@@ -87,7 +87,7 @@ void __thiscall FUN_00a86e40_shell::FUN_00a86e40(NiRenderer* apRenderer)
     pkDest->m_uiY = *(unsigned int*)(this + 0xcc);
     pkDest->m_uiZ = *(unsigned int*)(this + 0xd0);
     pkDest->m_w = fW;
-    ((FUN_00a74600_shell*)this)->FUN_00a74600(apRenderer);
+    ((FUN_00a74600_shell*)this)->NiTriShape_OnlyRenderImmediate(apRenderer);
 }
 
 struct FUN_00a74480_holder
@@ -118,16 +118,17 @@ struct BSFadeNode
 };
 struct FUN_00a744c0_holder
 {
-    void __thiscall FUN_00a744c0(BSResizableTriShape* pkClone, CloningProcess& kCloning);
+    void __thiscall NiTriShape_CopyMembers(BSResizableTriShape* pkClone, CloningProcess& kCloning);
 };
 struct FUN_00a86e80_shell : BSResizableTriShape
 {
-    NiObject* __thiscall FUN_00a86e80(CloningProcess& kCloning);
+    NiObject* __thiscall BSResizableTriShape_CreateClone(CloningProcess& kCloning);
 };
 // @fnv 0x00a86e80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSResizableTriShape::CreateClone | BSResizableTriShape.obj | fnv360_0721_beta, objrun, low, conflict (bridge: NiScreenGeometry::CreateClone)
 // pdb params: kCloning
-NiObject* __thiscall FUN_00a86e80_shell::FUN_00a86e80(CloningProcess& kCloning)
+NiObject* __thiscall FUN_00a86e80_shell::BSResizableTriShape_CreateClone(CloningProcess& kCloning)
 {
     BSResizableTriShape* pkObject;
     pkObject = (BSResizableTriShape*)BSFadeNode::operator new(0xD8);
@@ -140,7 +141,7 @@ NiObject* __thiscall FUN_00a86e80_shell::FUN_00a86e80(CloningProcess& kCloning)
     {
         pkObject = 0;
     }
-    ((FUN_00a744c0_holder*)this)->FUN_00a744c0(pkObject, kCloning);
+    ((FUN_00a744c0_holder*)this)->NiTriShape_CopyMembers(pkObject, kCloning);
     pkObject->uiNumPrimitives = uiNumPrimitives;
     return (NiObject*)pkObject;
 }
@@ -163,12 +164,13 @@ struct FUN_00a71d10_shell
 };
 struct FUN_00a86ed0_shell : BSResizableTriShape
 {
-    void __thiscall FUN_00a86ed0(NiStream&);
+    void __thiscall BSResizableTriShape_SaveBinary(NiStream&);
 };
 // @fnv 0x00a86ed0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSResizableTriShape::SaveBinary | BSResizableTriShape.obj | fnv360_0721_beta, objrun, low, conflict (skyrim: BSLODTriShape::SaveBinary)
 // pdb params: kStream
-void __thiscall FUN_00a86ed0_shell::FUN_00a86ed0(NiStream& stream)
+void __thiscall FUN_00a86ed0_shell::BSResizableTriShape_SaveBinary(NiStream& stream)
 {
     ((FUN_00a71d10_shell*)this)->FUN_00a71d10(stream);
     NiBinaryStream* __restrict input = stream.m_pBackingStream;
@@ -294,11 +296,11 @@ struct StrArr
 
 struct Caller74690
 {
-    void __thiscall FUN_00a74690(StrArr* strings);
+    void __thiscall NiTriShape_GetViewerStrings(StrArr* strings);
 };
 
 char* __cdecl _FUN_00a7d330(char* value);
-char* __cdecl FUN_00a7d510(char const* text, char const* value);
+char* __cdecl NiGetViewerString_9(char const* text, char const* value);
 
 extern char str_0109e800[];
 
@@ -317,7 +319,7 @@ void FUN_00a86f50_shell::FUN_00a86f50(StrArr* strings)
     unsigned int index;
     unsigned int count;
 
-    FUN_00a74690(strings);
+    NiTriShape_GetViewerStrings(strings);
 
     value = _FUN_00a7d330(*reinterpret_cast<char**>(&g_011f5b34));
     index = strings->_0a;
@@ -328,7 +330,7 @@ void FUN_00a86f50_shell::FUN_00a86f50(StrArr* strings)
 
     strings->SetAt(index, value);
 
-    value = FUN_00a7d510(str_0109e800, _c4);
+    value = NiGetViewerString_9(str_0109e800, _c4);
     index = strings->_0a;
     count = strings->_08;
 
@@ -391,15 +393,16 @@ struct FUN_00a86e00_cls
     unsigned int m_ic0;
     unsigned int m_ic4;
     NiBound m_bound;
-    void FUN_00a745c0();
-    void FUN_00a86e00();
+    void NiTriShape_RenderImmediate();
+    void BSResizableTriShape_RenderImmediate();
 };
 
-// Copies m_bound into the object pointed to by m_pBound, then calls FUN_00a745c0.
+// Copies m_bound into the object pointed to by m_pBound, then calls NiTriShape_RenderImmediate.
 // @fnv 0x00a86e00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSResizableTriShape::RenderImmediate | BSResizableTriShape.obj | fnv360_0721_beta, objrun, low
 // pdb params: apRenderer
-void FUN_00a86e00_cls::FUN_00a86e00()
+void FUN_00a86e00_cls::BSResizableTriShape_RenderImmediate()
 {
     NiBound* pBound = m_pBound;
     float w = m_bound.m_w;
@@ -407,28 +410,28 @@ void FUN_00a86e00_cls::FUN_00a86e00()
     pBound->m_uiY = m_bound.m_uiY;
     pBound->m_uiZ = m_bound.m_uiZ;
     pBound->m_w = w;
-    FUN_00a745c0();
+    NiTriShape_RenderImmediate();
 }
 
-void __cdecl FUN_00a98eb0();
+void __cdecl NiCullingProcess_Destructor();
 // @fnv 0x00a86d40
 // Only jumps to 0x008337f0.
 void __cdecl FUN_00a86d40()
 {
-    FUN_00a98eb0();
+    NiCullingProcess_Destructor();
 }
 
-void __cdecl FUN_00a74510();
+void __cdecl Actor_SaveGame();
 
 // @fnv 0x00a877f0
 void __cdecl FUN_00a877f0()
 {
-    FUN_00a74510();
+    Actor_SaveGame();
 }
 
 struct FUN_00a87190_shell : BSResizableTriShape
 {
-    void __thiscall FUN_00a74500(unsigned int value);
+    void __thiscall MobileObject_Jump(unsigned int value);
     void __thiscall FUN_00a87190(unsigned int value);
 };
 
@@ -436,7 +439,7 @@ struct FUN_00a87190_shell : BSResizableTriShape
 // Only jumps to MobileObject::Jump (0x007668b0).
 void __thiscall FUN_00a87190_shell::FUN_00a87190(unsigned int value)
 {
-    FUN_00a74500(value);
+    MobileObject_Jump(value);
 }
 
 struct S_00a86d50_Bound

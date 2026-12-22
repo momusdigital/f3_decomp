@@ -107,13 +107,13 @@ struct FUN_00dd0420_Class
     int m_14;
     int m_18;
     int m_1c;
-    FUN_00dd0420_Class* __thiscall FUN_00dd0420(int arg);
+    FUN_00dd0420_Class* __thiscall hkpGenericConstraintDataScheme_Constructor(int arg);
 };
 // If arg is nonzero, zeroes m_00/m_08/m_0c, sets m_04 to 0x10, calls hkpConstraintConstructionKit_computeConstraintInfo on m_1c and this, then sets m_00 to m_04; returns this.
 // @fnv 0x00dd0420
 // pdb: hkpGenericConstraintDataScheme::hkpGenericConstraintDataScheme | hkpGenericConstraintScheme.obj | fnv360_0822_retail, call_seq, high
 // pdb params: f
-FUN_00dd0420_Class* __thiscall FUN_00dd0420_Class::FUN_00dd0420(int aiFlag)
+FUN_00dd0420_Class* __thiscall FUN_00dd0420_Class::hkpGenericConstraintDataScheme_Constructor(int aiFlag)
 {
     if (aiFlag)
     {
@@ -143,12 +143,13 @@ struct FUN_00ddfb70_cls
 {
     int m_00;
     int m_04;
-    FUN_00ddfb70_cls* FUN_00ddfb70();
+    FUN_00ddfb70_cls* hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_Constructor();
 };
 
 // @fnv 0x00ddfb70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpShapeDisplayBuilder::hkpShapeDisplayBuilderEnvironment::hkpShapeDisplayBuilderEnvironment | hkpShapeDisplayBuilder.obj | fnv360_0822_retail, call_dedup, low
-FUN_00ddfb70_cls* FUN_00ddfb70_cls::FUN_00ddfb70()
+FUN_00ddfb70_cls* FUN_00ddfb70_cls::hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_Constructor()
 {
     m_00 = 8;
     m_04 = 8;
@@ -164,13 +165,13 @@ struct FUN_00dc9e70_Class
     int m_10;
     int m_14;
     int m_18;
-    FUN_00dc9e70_Class* FUN_00dc9e70();
+    FUN_00dc9e70_Class* hkpRemoveTerminalsMoppModifier_Destructor();
 };
 
 // Initializes the object's fields to zero/defaults, sets up the embedded CountArray at m_0c, and returns this.
 // @f3 0x00a767b0
 extern "C" void _ReadWriteBarrier();
-struct Heap543 {void* FUN_008f6d90(void*,unsigned int,int);};
+struct Heap543 {void* hkThreadMemory_deallocateChunk(void*,unsigned int,int);};
 namespace Globals543 {extern int DAT_00e84ed4,DAT_00e84ec4,DAT_00e84eb4,DAT_00dcc494;extern unsigned long DAT_010f3170;extern Heap543* (__stdcall* const DAT_00d9b080)(unsigned long);}
 struct Capacity543 {unsigned int count:30;unsigned int flags:2;};
 struct View543 {
@@ -179,11 +180,11 @@ struct View543 {
         if((capacity & 0x80000000u)!=0)return reinterpret_cast<void*>(capacity);
         unsigned int allocation=reinterpret_cast<const Capacity543*>(&capacity)->count;
         Heap543* heap=Globals543::DAT_00d9b080(Globals543::DAT_010f3170);
-        return heap->FUN_008f6d90(data,allocation*4,23);
+        return heap->hkThreadMemory_deallocateChunk(data,allocation*4,23);
     }
 };
 // pdb: hkpRemoveTerminalsMoppModifier::~hkpRemoveTerminalsMoppModifier | hkpRemoveTerminalsMoppModifier.obj | fnv360_0822_retail, call_seq, medium, conflict (bridge: hkpRemoveTerminalsMoppModifier2::hkpRemoveTerminalsMoppModifier2)
-FUN_00dc9e70_Class* FUN_00dc9e70_Class::FUN_00dc9e70(){
+FUN_00dc9e70_Class* FUN_00dc9e70_Class::hkpRemoveTerminalsMoppModifier_Destructor(){
     View543* self=reinterpret_cast<View543*>(this);
     self->primary=&Globals543::DAT_00e84ed4;self->secondary=&Globals543::DAT_00e84ec4;
     _ReadWriteBarrier();
@@ -206,12 +207,12 @@ struct FUN_00dcc5a0_class
     int m_00;
     int m_04;
     FUN_00dcc5a0_vt* m_08;
-    FUN_00dcc5a0_class* FUN_00dcc5a0(int arg);
+    FUN_00dcc5a0_class* hkIstream_OperatorShiftRight_2(int arg);
 };
 // @fnv 0x00dcc5a0
 // pdb: hkIstream::operator>> | hkIStream.obj | fnv360_0822_retail, objrun, medium
 // pdb params: c
-FUN_00dcc5a0_class* FUN_00dcc5a0_class::FUN_00dcc5a0(int arg)
+FUN_00dcc5a0_class* FUN_00dcc5a0_class::hkIstream_OperatorShiftRight_2(int arg)
 {
     m_08->v4(arg, 1);
     return this;
@@ -291,9 +292,10 @@ struct FUN_00ddfb80_s
 
 // Initialises the object: sets field at offset 6 to 1, assigns the vtable, copies two pointers from src, and zeroes the field at offset 16.
 // @fnv 0x00ddfb80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpShapeDisplayBuilder::hkpShapeDisplayBuilder | hkpShapeDisplayBuilder.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: env
-FUN_00ddfb80_s* __fastcall FUN_00ddfb80(FUN_00ddfb80_s* self, int, const void* src)
+FUN_00ddfb80_s* __fastcall hkpShapeDisplayBuilder_Constructor(FUN_00ddfb80_s* self, int, const void* src)
 {
     *(unsigned short*)((char*)self + 6) = 1;
     self->m_vt = &DAT_010d8094;
@@ -303,11 +305,12 @@ FUN_00ddfb80_s* __fastcall FUN_00ddfb80(FUN_00ddfb80_s* self, int, const void* s
     return self;
 }
 
-// FUN_00dc1660: __stdcall identity on its single stack parameter.
+// hkpConstraintData_getSolverResults: __stdcall identity on its single stack parameter.
 // @fnv 0x00dc1660
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConstraintData::getSolverResults | hkpConstraintData.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: runtime
-int __stdcall FUN_00dc1660(int a1)
+int __stdcall hkpConstraintData_getSolverResults(int a1)
 {
     return a1;
 }
@@ -317,12 +320,12 @@ extern int DAT_011b7b88;
 struct FUN_00dc1670_cls
 {
     int m_00;
-    FUN_00dc1670_cls* FUN_00dc1670();
+    FUN_00dc1670_cls* hkStructureLayout_Constructor();
 };
 
 // @fnv 0x00dc1670
 // pdb: hkStructureLayout::hkStructureLayout | hkStructureLayout.obj | fnv360_0822_retail, call_seq, high
-FUN_00dc1670_cls* FUN_00dc1670_cls::FUN_00dc1670()
+FUN_00dc1670_cls* FUN_00dc1670_cls::hkStructureLayout_Constructor()
 {
     this->m_00 = DAT_011b7b88;
     return this;
@@ -344,7 +347,7 @@ struct AllocatorState
     }
 };
 extern "C" AllocatorState* __cdecl FUN_00c85750();
-extern "C" void __cdecl FUN_00c908c0(void*, ArrayBlock*, int, int);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(void*, ArrayBlock*, int, int);
 
 namespace fnv_00dc9e20 {
 struct AllocatorIface
@@ -366,7 +369,7 @@ struct AllocHolder
 };
 
 AllocHolder* FUN_00c85750();
-void FUN_00c908c0(AllocatorIface* alloc, void* arr, unsigned int newCap, int elemSize);
+void InitSetting_iMaxArrowsInQuiver(AllocatorIface* alloc, void* arr, unsigned int newCap, int elemSize);
 
 }  // namespace fnv_00dc9e20
 
@@ -384,13 +387,14 @@ struct FUN_00dcc180_Class
     int unk04;
     FUN_00dcc180_Interface* unk08;
 
-    unsigned char* __thiscall FUN_00dcc180(unsigned char* value);
+    unsigned char* __thiscall hkIstream_isOk(unsigned char* value);
 };
 
 // If unk08 is set, forwards value to its virtual method; otherwise writes 0 to *value and returns value.
 // @fnv 0x00dcc180
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkIstream::isOk | hkIStream.obj | tesv_win, hash, low
-unsigned char* __thiscall FUN_00dcc180_Class::FUN_00dcc180(unsigned char* pucValue)
+unsigned char* __thiscall FUN_00dcc180_Class::hkIstream_isOk(unsigned char* pucValue)
 {
     if (unk08)
         unk08->FUN_00dcc180_03(pucValue);
@@ -414,13 +418,13 @@ struct FUN_00dcc660_cls
     int unk00;
     int unk04;
     Target* m_pFlagTarget;
-    void FUN_00dcc660(int a);
+    void hkIstream_read(int a);
 };
 
 // @fnv 0x00dcc660
 // pdb: hkIstream::read | hkIStream.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: buf, nbytes
-void FUN_00dcc660_cls::FUN_00dcc660(int a)
+void FUN_00dcc660_cls::hkIstream_read(int a)
 {
     m_pFlagTarget->Forward(a);
 }
@@ -565,8 +569,9 @@ struct S_00dcc9c0_StringBuf
 extern int g_unk01269bb4;
 
 // @fnv 0x00dccb00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpTransformShape | hkpCollideReflections.obj | tesv_win, objrun_open, low
-int* __cdecl FUN_00dccb00()
+int* __cdecl getVtablehkpTransformShape()
 {
     return &g_unk01269bb4;
 }
@@ -613,8 +618,9 @@ void __cdecl FUN_00dced30(FUN_00dced30_cls* pObject)
 extern int DAT_01269c44;
 
 // @fnv 0x00dced40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpRemoveTerminalsMoppModifier | hkpRemoveTerminalsMoppModifierClass.obj | fnv360_0822_retail, objrun_open, low
-int __cdecl FUN_00dced40()
+int __cdecl getVtablehkpRemoveTerminalsMoppModifier()
 {
     return reinterpret_cast<int>(&DAT_01269c44);
 }
@@ -631,14 +637,14 @@ struct FUN_00dd50f0_cls
     int m_0c;
     int m_10;
     unsigned char m_14;
-    FUN_00dd50f0_cls* FUN_00dd50f0(int mode);
+    FUN_00dd50f0_cls* hkpMoppSplitter_hkpMoppSplitParams_Constructor(int mode);
 };
 
 // Initialises the object's fields to defaults, then overrides m_00 and m_08 depending on mode (0 or 1), and returns this.
 // @fnv 0x00dd50f0
 // pdb: hkpMoppSplitter::hkpMoppSplitParams::hkpMoppSplitParams | hkpMoppSplitter.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: meshType
-FUN_00dd50f0_cls* FUN_00dd50f0_cls::FUN_00dd50f0(int mode)
+FUN_00dd50f0_cls* FUN_00dd50f0_cls::hkpMoppSplitter_hkpMoppSplitParams_Constructor(int mode)
 {
     m_00 = DAT_0101e2bc;
     m_10 = 5;
@@ -921,14 +927,14 @@ struct FUN_00dd9160_Class
     unsigned short unk06;  // +0x06: state, set to 1
     unsigned int unk08;    // +0x08: result of the virtual call
     unsigned char unk0c;   // +0x0c: flag copied from the second parameter
-    FUN_00dd9160_Class* FUN_00dd9160(unsigned int arg, unsigned char flag);
+    FUN_00dd9160_Class* hkIArchive_Constructor(unsigned int arg, unsigned char flag);
 };
 
 // Sets unk06 to 1, unk00 to &UNK_010d7c80, stores flag in unk0c and the result of DAT_01268364->vfn3(arg) in unk08, then returns this.
 // @fnv 0x00dd9160
 // pdb: hkIArchive::hkIArchive | hkIArchive.obj | fnv360_0822_retail, objrun, medium
 // pdb params: filename, bs
-FUN_00dd9160_Class* FUN_00dd9160_Class::FUN_00dd9160(unsigned int arg, unsigned char flag)
+FUN_00dd9160_Class* FUN_00dd9160_Class::hkIArchive_Constructor(unsigned int arg, unsigned char flag)
 {
     unk06 = 1;
     unk00 = &UNK_010d7c80;
@@ -1087,6 +1093,7 @@ struct FUN_00dda690 : Base_00d60b40
 };
 
 // @fnv 0x00dda690
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkDisplaySerializeOStream::hkDisplaySerializeOStream | hkDisplaySerializeOStream.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: buf
 FUN_00dda690::FUN_00dda690(int a)
@@ -1570,12 +1577,12 @@ struct MemChunkDD8
     }
 };
 
-extern "C" int FUN_00d86940();
+extern "C" int hkClassMember_getCstyleArraySize();
 
 // @fnv 0x00dc1be0
 int FUN_00dc1be0()
 {
-    int r = FUN_00d86940();
+    int r = hkClassMember_getCstyleArraySize();
     if (r != 0)
         return r;
     return 1;
@@ -1711,9 +1718,10 @@ __forceinline float Clamp(const float& value, const float& hi, const float& lo)
 
 // Switches on a->m08: modes 1 to 3 fill six floats in out from a and b; mode 4 calls the function pointer stored in a.
 // @fnv 0x00dcfff0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkCalcMotorData | hkpMotorBuildJacobian.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: someMotor, input, output
-void __cdecl FUN_00dcfff0(ObjA* a, ObjB* b, float* out)
+void __cdecl hkCalcMotorData(ObjA* a, ObjB* b, float* out)
 {
     float s0, s4, s8, sC, s10, t18;
     switch ((int)a->m08 - 1)
@@ -1927,6 +1935,7 @@ class FUN_00dd92f0_cls
 
 // Locks m_pCrit, calls the function pointer in the Record at m_pRecords[index] with arg, unlocks, and returns the result.
 // @f3 0x00a61000
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_00dd92f0_lockobj
 {
     int unk00;
@@ -2290,6 +2299,7 @@ int g_S00dd0ff0_size;
 
 // Writes a type 0x1d header and n triples of floats into the buffer at *pp, copies n+1 pointers, and advances *pp by the block size.
 // @f3 0x00a520c0
+// name: medium confidence, the symbol link and a separate reading agree
 // Builds the solver schema of a stiff-spring constraint chain: header, body offsets, and the factored
 // tridiagonal matrix (one lower/diagonal/upper triple per constraint) from the already built Jacobians.
 namespace chn520c0 {
@@ -2479,7 +2489,7 @@ static __forceinline void factorTridiagonal(int numConstraints, float cfm, Jacob
 // read through the classes above. The record's cursor is read through the parameter each time, as the image does.
 // pdb: hkStiffSpringChainBuildJacobian | hkpChainBuildJacobian.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: numConstraints, tau, damping, cfm, accumulators, accumBase, jacobiansEnd, in, out
-void FUN_00dd1180(int n, float a, float b, float c, char** src, int stride, int u1, int u2, char** pp)
+void hkStiffSpringChainBuildJacobian(int n, float a, float b, float c, char** src, int stride, int u1, int u2, char** pp)
 {
     chn520c0::AccumulatorOffset* accumulators = (chn520c0::AccumulatorOffset*)src;
     chn520c0::Schema* schema = ((chn520c0::QueryOut*)pp)->m_jacobianSchemas;
@@ -2531,7 +2541,7 @@ void call_interleave(V B, V A, V C, V O, Wrap E, V D, V M1, V M2)
 // @f3twin 0x00a82b70 of 0x00a4aea0
 int F3_FUN_00a82b70()
 {
-    int r = FUN_00d86940();
+    int r = hkClassMember_getCstyleArraySize();
     if (r != 0)
         return r;
     return 1;

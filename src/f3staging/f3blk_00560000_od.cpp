@@ -12,8 +12,8 @@ struct File10 {
     unsigned char TESFile_GetTESForm();
     int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    void FUN_00447d60(void* buf, unsigned int size);
-    void FUN_00448800(void* out);
+    void TESFile_GetChunkData_2(void* buf, unsigned int size);
+    void TESFile_GetChunkData_3(void* out);
 };
 struct InfoArray10 {
     void* data;
@@ -23,7 +23,7 @@ struct InfoArray10 {
     unsigned int unk10;
     unsigned int growBy;
     unsigned int GetFlags() { return size; }
-    void FUN_006dc4b0(unsigned int newSize);
+    void NiTLargeArray_SetSize(unsigned int newSize);
     void SetGrowBy(unsigned int g) { growBy = g; }
 };
 struct QuestInfo10 {
@@ -32,7 +32,7 @@ struct QuestInfo10 {
     InfoArray10* GetInfoArray() { return &infos; }
 };
 struct FullName10 { void* vtbl; int unk04, unk08; };
-void __cdecl FUN_00456560(FullName10* name, File10* file);
+void __cdecl TESFullName_LoadFullNameChunk(FullName10* name, File10* file);
 void __cdecl TESForm_AddCompileIndex(unsigned int* id, void* file);
 struct TopicDefault10 {
     void* pTopic;
@@ -134,21 +134,21 @@ struct TESTopic10 : FormBase10, FullName10 {
     int unk2c, unk30;
     int topicFlags;
     unsigned int GetFormID() { return formID; }
-    void FUN_00454410(File10* file);
+    void TESForm_LoadForm_2(File10* file);
     void* TESForm_GetFile(int index);
     QuestInfo10* FUN_00565120(unsigned int quest, bool create);
     void TESForm_SetInitialized(bool state);
-    bool FUN_00565710(File10* pFile);
+    bool TESTopic_Load(File10* pFile);
 };
 
 // pdb: TESTopic::Load | TESTopic.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pFile
-bool TESTopic10::FUN_00565710(File10* pFile)
+bool TESTopic10::TESTopic_Load(File10* pFile)
 {
     if (pFile->TESFile_GetTESForm() != 0x45)
         return false;
 
-    FUN_00454410(pFile);
+    TESForm_LoadForm_2(pFile);
 
     int chunkid;
     while ((chunkid = pFile->TESFile_GetTESChunk()) != 0)
@@ -157,7 +157,7 @@ bool TESTopic10::FUN_00565710(File10* pFile)
         {
         case 0x44494445: {
             char* pEditorID = (char*)_alloca(pFile->chunkSize);
-            pFile->FUN_00447d60(pEditorID, 0x200);
+            pFile->TESFile_GetChunkData_2(pEditorID, 0x200);
             SetEditorID(pEditorID);
             break;
         }
@@ -165,29 +165,29 @@ bool TESTopic10::FUN_00565710(File10* pFile)
             LoadBounds(pFile);
             break;
         case 0x4c4c5546:
-            FUN_00456560(static_cast<FullName10*>(this), pFile);
+            TESFullName_LoadFullNameChunk(static_cast<FullName10*>(this), pFile);
             break;
         case 0x49545351: {
             unsigned int uiChunkType = 0;
-            pFile->FUN_00448800(&uiChunkType);
+            pFile->TESFile_GetChunkData_3(&uiChunkType);
             TESForm_AddCompileIndex(&uiChunkType, TESForm_GetFile(-1));
             QuestInfo10* pQuestInfo = FUN_00565120(uiChunkType, false);
             if (pQuestInfo)
             {
                 unsigned int uiOldSize = pQuestInfo->GetInfoArray()->GetFlags();
-                pQuestInfo->GetInfoArray()->FUN_006dc4b0(uiOldSize + 100);
+                pQuestInfo->GetInfoArray()->NiTLargeArray_SetSize(uiOldSize + 100);
                 pQuestInfo->GetInfoArray()->SetGrowBy(10);
             }
             break;
         }
         case 0x4d414e50:
-            pFile->FUN_00448800(&topicParamB);
+            pFile->TESFile_GetChunkData_3(&topicParamB);
             break;
         case 0x41544144:
-            pFile->FUN_00447d60(&type, 2);
+            pFile->TESFile_GetChunkData_2(&type, 2);
             break;
         case 0x58444958:
-            pFile->FUN_00448800(&topicFlags);
+            pFile->TESFile_GetChunkData_3(&topicFlags);
             break;
         }
         if (!pFile->TESFile_NextChunk())
@@ -223,29 +223,29 @@ bool TESTopic10::FUN_00565710(File10* pFile)
 namespace n560060 {
 struct Form { int vtbl; int unk04; int unk08; unsigned int refID; };
 struct Node { Form* item; Node* next; };
-struct Model { int unk00, unk04, unk08, unk0c, unk10, unk14; void FUN_00457d90(unsigned int t1, unsigned int t2); void TESModel_SaveFlags(unsigned int t); };
-struct Icon { int unk00, unk04, unk08; void FUN_0045b8e0(unsigned int t); };
-struct Desc { int unk00, unk04, unk08; void FUN_00456390(); };
+struct Model { int unk00, unk04, unk08, unk0c, unk10, unk14; void TESModel_Save(unsigned int t1, unsigned int t2); void TESModel_SaveFlags(unsigned int t); };
+struct Icon { int unk00, unk04, unk08; void TESTexture_Save(unsigned int t); };
+struct Desc { int unk00, unk04, unk08; void TESFullName_Save(); };
 struct Name { int unk00, unk04; void TESDescription_Save(); };
 struct Sizes { int unk00, unk04, unk08, unk0c, unk10; void TESSpellList_Save(); };
-struct Flags40 { int unk00, unk04, unk08, unk0c; void FUN_00459a10(); };
+struct Flags40 { int unk00, unk04, unk08, unk0c; void TESReactionForm_Save(); };
 struct RaceData { unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20; void FUN_0055f040(); };
 struct Skills { int unk00, unk04, unk08; void TESAttributes_Save(char* out); };
 struct FaceCoeffs { std::vector<float> coeffs; unsigned int count; unsigned int stride; };
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 extern bool DAT_0106dd0e;
 struct FormID {
     unsigned int id;
-    static void* operator new[](size_t size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
-void __cdecl FUN_00454890(unsigned int tag, unsigned int value);
-void __cdecl FUN_004554f0(unsigned int tag);
-void __cdecl FUN_00455b30(unsigned int tag, const void* data, unsigned int count);
+void __cdecl TESForm_AddChunk(unsigned int tag, unsigned int value);
+void __cdecl TESForm_AddChunk_2(unsigned int tag);
+void __cdecl TESForm_AddChunkArray_2(unsigned int tag, const void* data, unsigned int count);
 void __cdecl FUN_00455560(unsigned int tag, const void* data, unsigned int size);
-void __cdecl FUN_00455710(unsigned int tag, float value);
-void __cdecl FUN_00455780(unsigned int tag, unsigned short value);
+void __cdecl TESForm_AddChunk_3(unsigned int tag, float value);
+void __cdecl TESForm_AddChunk_4(unsigned int tag, unsigned short value);
 
 inline unsigned int ToID(Form* f) { return f ? f->refID : 0; }
 
@@ -280,77 +280,77 @@ struct TESRace {
     Form* form4c0;
     Form* form4c4;
     Form* form4c8;
-    void FUN_004547d0();
-    void FUN_00454860();
-    void FUN_00454ab0(void* data, unsigned int size);
-    void FUN_00560060();
+    void TESForm_StartForm();
+    void TESForm_CloseForm();
+    void TESForm___SaveData(void* data, unsigned int size);
+    void Save();
 };
 
 // pdb: TESRace::Save | TESRace.obj | fnv360_0822_retail, vtable, medium
-void TESRace::FUN_00560060()
+void TESRace::Save()
 {
-    FUN_004547d0();
-    desc18.FUN_00456390();
+    TESForm_StartForm();
+    desc18.TESFullName_Save();
     name24.TESDescription_Save();
     sizes2c.TESSpellList_Save();
-    flags40.FUN_00459a10();
+    flags40.TESReactionForm_Save();
     if (DAT_0106dd0e)
         data50.FUN_0055f040();
-    FUN_00454ab0(&data50, sizeof(data50));
+    TESForm___SaveData(&data50, sizeof(data50));
     if (DAT_0106dd0e)
         data50.FUN_0055f040();
     if (form4c4)
-        FUN_00454890('MANO', form4c4->refID);
+        TESForm_AddChunk('MANO', form4c4->refID);
     if (form4c8)
-        FUN_00454890('MANY', form4c8->refID);
-    FUN_004554f0('2MAN');
+        TESForm_AddChunk('MANY', form4c8->refID);
+    TESForm_AddChunk_2('2MAN');
     if (form4bc || form4c0) {
         unsigned int ids[2];
         ids[0] = ToID(form4bc);
         ids[1] = ToID(form4c0);
-        FUN_00455b30('KCTV', ids, 2);
+        TESForm_AddChunkArray_2('KCTV', ids, 2);
     }
     if (form94 || form98) {
         unsigned int ids[2];
         ids[0] = ToID(form94);
         ids[1] = ToID(form98);
-        FUN_00455b30('MAND', ids, 2);
+        TESForm_AddChunkArray_2('MAND', ids, 2);
     }
     FUN_00455560('MANC', &unk9c, 2);
-    FUN_00455710('MANP', unka0);
-    FUN_00455710('MANU', unka4);
+    TESForm_AddChunk_3('MANP', unka0);
+    TESForm_AddChunk_3('MANU', unka4);
     char* attr = (char*)_alloca(14);
     skills74.TESAttributes_Save(attr);
     skills80.TESAttributes_Save(attr + 7);
     FUN_00455560('RTTA', attr, 2);
-    FUN_004554f0('0MAN');
+    TESForm_AddChunk_2('0MAN');
     for (unsigned int sex = 0; sex < 2; sex++) {
         if (sex == 0)
-            FUN_004554f0('MANM');
+            TESForm_AddChunk_2('MANM');
         else if (sex == 1)
-            FUN_004554f0('MANF');
+            TESForm_AddChunk_2('MANF');
         for (unsigned int i = 0; i < 8; i++) {
-            FUN_00454890('XDNI', i);
-            models[sex][i].FUN_00457d90('LDOM', 'TDOM');
+            TESForm_AddChunk('XDNI', i);
+            models[sex][i].TESModel_Save('LDOM', 'TDOM');
             models[sex][i].TESModel_SaveFlags('DDOM');
-            icons[sex][i].FUN_0045b8e0('NOCI');
+            icons[sex][i].TESTexture_Save('NOCI');
         }
     }
-    FUN_004554f0('1MAN');
+    TESForm_AddChunk_2('1MAN');
     for (unsigned int sex = 0; sex < 2; sex++) {
         if (sex == 0)
-            FUN_004554f0('MANM');
+            TESForm_AddChunk_2('MANM');
         else if (sex == 1)
-            FUN_004554f0('MANF');
+            TESForm_AddChunk_2('MANF');
         unsigned int i;
         for (i = 0; i < 3; i++) {
-            FUN_00454890('XDNI', i);
-            bodyIcons[sex][i].FUN_0045b8e0('NOCI');
-            bodyModels[sex][i].FUN_00457d90('LDOM', 'TDOM');
+            TESForm_AddChunk('XDNI', i);
+            bodyIcons[sex][i].TESTexture_Save('NOCI');
+            bodyModels[sex][i].TESModel_Save('LDOM', 'TDOM');
             bodyModels[sex][i].TESModel_SaveFlags('DDOM');
         }
-        FUN_00454890('XDNI', i);
-        bodyModel[sex].FUN_00457d90('LDOM', 'TDOM');
+        TESForm_AddChunk('XDNI', i);
+        bodyModel[sex].TESModel_Save('LDOM', 'TDOM');
     }
     {
         Node* list = &list8c;
@@ -362,7 +362,7 @@ void TESRace::FUN_00560060()
         unsigned int k = 0;
         for (; list && list->item; list = list->next)
             arr[k++].id = list->item->refID;
-        FUN_00455b30('MANH', arr, count);
+        TESForm_AddChunkArray_2('MANH', arr, count);
         delete[] arr;
     }
     {
@@ -375,21 +375,21 @@ void TESRace::FUN_00560060()
         unsigned int k = 0;
         for (; list && list->item; list = list->next)
             arr[k++].id = list->item->refID;
-        FUN_00455b30('MANE', arr, count);
+        TESForm_AddChunkArray_2('MANE', arr, count);
         delete[] arr;
     }
     for (unsigned int sex = 0; sex < 2; sex++) {
         if (sex == 0)
-            FUN_004554f0('MANM');
+            TESForm_AddChunk_2('MANM');
         else if (sex == 1)
-            FUN_004554f0('MANF');
+            TESForm_AddChunk_2('MANF');
         unsigned int count = 0;
         if (sex == 0)
             count = fg0[0].count;
         else if (sex == 1)
             count = fg1[0].count;
         if (count) {
-            float* buf = (float*)DAT_01090a78.FUN_0086b930(count * 4);
+            float* buf = (float*)DAT_01090a78.MemoryManager_Allocate(count * 4);
             memset(buf, 0, count * 4);
             for (unsigned int i = 0; i < count; i++) {
                 if (sex == 0)
@@ -397,15 +397,15 @@ void TESRace::FUN_00560060()
                 else if (sex == 1)
                     buf[i] = (&fg1[0].coeffs[0])[fg1[0].stride * i];
             }
-            FUN_00455b30('SGGF', buf, count);
-            DAT_01090a78.FUN_0086ba60(buf);
+            TESForm_AddChunkArray_2('SGGF', buf, count);
+            DAT_01090a78.MemoryManager_Deallocate(buf);
         }
         if (sex == 0)
             count = fg0[1].count;
         else if (sex == 1)
             count = fg1[1].count;
         if (count) {
-            float* buf = (float*)DAT_01090a78.FUN_0086b930(count * 4);
+            float* buf = (float*)DAT_01090a78.MemoryManager_Allocate(count * 4);
             memset(buf, 0, count * 4);
             for (unsigned int i = 0; i < count; i++) {
                 if (sex == 0)
@@ -413,15 +413,15 @@ void TESRace::FUN_00560060()
                 else if (sex == 1)
                     buf[i] = (&fg1[1].coeffs[0])[fg1[1].stride * i];
             }
-            FUN_00455b30('AGGF', buf, count);
-            DAT_01090a78.FUN_0086ba60(buf);
+            TESForm_AddChunkArray_2('AGGF', buf, count);
+            DAT_01090a78.MemoryManager_Deallocate(buf);
         }
         if (sex == 0)
             count = fg0[2].count;
         else if (sex == 1)
             count = fg1[2].count;
         if (count) {
-            float* buf = (float*)DAT_01090a78.FUN_0086b930(count * 4);
+            float* buf = (float*)DAT_01090a78.MemoryManager_Allocate(count * 4);
             memset(buf, 0, count * 4);
             for (unsigned int i = 0; i < count; i++) {
                 if (sex == 0)
@@ -429,12 +429,12 @@ void TESRace::FUN_00560060()
                 else if (sex == 1)
                     buf[i] = (&fg1[2].coeffs[0])[fg1[2].stride * i];
             }
-            FUN_00455b30('STGF', buf, count);
-            DAT_01090a78.FUN_0086ba60(buf);
+            TESForm_AddChunkArray_2('STGF', buf, count);
+            DAT_01090a78.MemoryManager_Deallocate(buf);
         }
-        FUN_00455780('MANS', unk4b8);
+        TESForm_AddChunk_4('MANS', unk4b8);
     }
-    FUN_00454860();
+    TESForm_CloseForm();
 }
 }
 
@@ -620,8 +620,8 @@ struct File {
     int TESFile_GetTESForm();
     int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    void FUN_00447d60(void* pBuf, unsigned int uiSize);
-    void FUN_00448800(void* pOut);
+    void TESFile_GetChunkData_2(void* pBuf, unsigned int uiSize);
+    void TESFile_GetChunkData_3(void* pOut);
     void TESFile_GetChunkData(void* pOut);
     unsigned int GetSize() { return subrecordSize25c; }
     bool IsSwapped() { return swapped299 != 0; }
@@ -630,27 +630,27 @@ struct File {
 inline void Swap(unsigned int& v) { v = _byteswap_ulong(v); }
 inline void Swap(float& v) { unsigned int bits; memcpy(&bits, &v, sizeof bits); bits = _byteswap_ulong(bits); memcpy(&v, &bits, sizeof bits); }
 
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 struct FormID {
     unsigned int id;
-    static __forceinline void* operator new[](size_t size) { return DAT_01090a78.FUN_0086b930(size); }
-    static __forceinline void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static __forceinline void* operator new[](size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static __forceinline void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Relation {
     unsigned int form;
     unsigned int mod;
     unsigned int reaction;
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 
 struct BSString {
     char* pString;
     unsigned short usLen;
     unsigned short usMax;
-    bool FUN_004019c0(const char* pText, unsigned short usLength);
+    bool BSStringT_Set(const char* pText, unsigned short usLength);
 };
 
 struct Model {
@@ -676,7 +676,7 @@ struct FaceCoeffs {
     std::vector<float> coeffs;
     unsigned int count;
     unsigned int stride;
-    void FUN_0055a0a0(unsigned int n, float v);
+    void FR2MatrixVTC_resize(unsigned int n, float v);
 };
 
 struct FormBase {
@@ -710,12 +710,12 @@ struct FormBase {
 };
 struct FullName { void* vtbl; int unk04; int unk08; };
 struct Description { void* vtbl; int unk04; };
-struct SpellList { void* vtbl; int unk04; int unk08; int unk0c; int unk10; void FUN_0045ae90(unsigned int id); };
+struct SpellList { void* vtbl; int unk04; int unk08; int unk0c; int unk10; void TESSpellList_AddSpell_3(unsigned int id); };
 struct RelationNode {
     Relation* item;
     RelationNode* next;
     RelationNode(Relation* const& value) : item(value), next(0) {}
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 struct RelationList {
     RelationNode head;
@@ -741,7 +741,7 @@ struct RaceData {
 };
 struct Node { void* item; Node* next; };
 
-void __cdecl FUN_00456560(FullName* pName, File* pFile);
+void __cdecl TESFullName_LoadFullNameChunk(FullName* pName, File* pFile);
 void __cdecl FUN_00453570(Description* pDesc, File* pFile);
 void __cdecl TESForm_AddCompileIndex(unsigned int* pID, File* pFile);
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int id);
@@ -749,7 +749,7 @@ void __cdecl FUN_00887da0(const char* pFormat, ...);
 bool __cdecl FUN_0045b840(int chunk);
 bool __cdecl FUN_00457b40(int chunk);
 void __cdecl TESTexture_LoadTextureChunk(Icon* pIcon, File* pFile);
-void __cdecl FUN_00458210(Model* pModel, File* pFile);
+void __cdecl TESModel_LoadModelChunk(Model* pModel, File* pFile);
 
 extern unsigned int DAT_01071fe4;
 extern unsigned int DAT_01071fe8;
@@ -786,16 +786,16 @@ struct Race : FormBase, FullName, Description, SpellList, Reaction {
     unsigned int younger4c8;
 
     unsigned int GetFormID() const { return formID; }
-    void FUN_00454410(File* pFile);
+    void TESForm_LoadForm_2(File* pFile);
     void TESForm_LoadData(File* pFile, void* pData, unsigned int uiSize);
     void FUN_0055ff20(TESHair* pHair);
     void FUN_0055ff70(TESEyes* pEyes);
-    bool FUN_00561fb0(File* pFile);
+    bool TESRace_Load(File* pFile);
 };
 
 // pdb: TESRace::Load | TESRace.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Race::FUN_00561fb0(File* pFile)
+bool Race::TESRace_Load(File* pFile)
 {
     int iSex = 0;
     int iIndex = 0;
@@ -807,14 +807,14 @@ bool Race::FUN_00561fb0(File* pFile)
     if (pFile->TESFile_GetTESForm() != 0xc)
         return false;
 
-    FUN_00454410(pFile);
+    TESForm_LoadForm_2(pFile);
 
     int iChunk;
     while ((iChunk = pFile->TESFile_GetTESChunk()) != 0) {
         switch (iChunk) {
         case 'DIDE': {
             char* pID = (char*)_alloca(pFile->GetSize());
-            pFile->FUN_00447d60(pID, 0x200);
+            pFile->TESFile_GetChunkData_2(pID, 0x200);
             SetEditorID(pID);
             break;
         }
@@ -822,21 +822,21 @@ bool Race::FUN_00561fb0(File* pFile)
             LoadBounds(pFile);
             break;
         case 'LLUF':
-            FUN_00456560(static_cast<FullName*>(this), pFile);
+            TESFullName_LoadFullNameChunk(static_cast<FullName*>(this), pFile);
             break;
         case 'CSED':
             FUN_00453570(static_cast<Description*>(this), pFile);
             break;
         case 'OLPS': {
             unsigned int id = 0;
-            pFile->FUN_00448800(&id);
-            FUN_0045ae90(id);
+            pFile->TESFile_GetChunkData_3(&id);
+            TESSpellList_AddSpell_3(id);
             break;
         }
         case 'MANX': {
             Relation* pRel = new Relation;
             Relation* pItem = pRel;
-            pFile->FUN_00447d60(pRel, sizeof(Relation));
+            pFile->TESFile_GetChunkData_2(pRel, sizeof(Relation));
             if (pFile->IsSwapped()) {
                 Swap(pRel->form);
                 Swap(pRel->mod);
@@ -850,25 +850,25 @@ bool Race::FUN_00561fb0(File* pFile)
             break;
         case 'MANO': {
             unsigned int id = 0;
-            pFile->FUN_00448800(&id);
+            pFile->TESFile_GetChunkData_3(&id);
             older4c4 = id;
             break;
         }
         case 'MANY': {
             unsigned int id = 0;
-            pFile->FUN_00448800(&id);
+            pFile->TESFile_GetChunkData_3(&id);
             younger4c8 = id;
             break;
         }
         case 'MANP':
-            pFile->FUN_00448800(&faceGenMainClamp);
+            pFile->TESFile_GetChunkData_3(&faceGenMainClamp);
             break;
         case 'MANU':
-            pFile->FUN_00448800(&faceGenFaceClamp);
+            pFile->TESFile_GetChunkData_3(&faceGenFaceClamp);
             break;
         case 'RTTA': {
             char* pAttr = (char*)_alloca(14);
-            pFile->FUN_00447d60(pAttr, 14);
+            pFile->TESFile_GetChunkData_2(pAttr, 14);
             skills74.FUN_004516b0(pAttr);
             skills80.FUN_004516b0(pAttr + 7);
             break;
@@ -879,7 +879,7 @@ bool Race::FUN_00561fb0(File* pFile)
                 voice4c0 = DAT_01071fe8;
             } else if (pFile->GetSize() == 8) {
                 unsigned int ids[2];
-                pFile->FUN_00447d60(ids, 8);
+                pFile->TESFile_GetChunkData_2(ids, 8);
                 if (pFile->IsSwapped()) {
                     for (int i = 0; i < 2; i++)
                         Swap(ids[i]);
@@ -893,7 +893,7 @@ bool Race::FUN_00561fb0(File* pFile)
             break;
         case 'MAND': {
             unsigned int ids[2];
-            pFile->FUN_00447d60(ids, 8);
+            pFile->TESFile_GetChunkData_2(ids, 8);
             if (pFile->IsSwapped()) {
                 for (int i = 0; i < 2; i++)
                     Swap(ids[i]);
@@ -904,11 +904,11 @@ bool Race::FUN_00561fb0(File* pFile)
         }
         case 'MANC':
             if (pFile->GetSize() == 1) {
-                pFile->FUN_00447d60(&hairColor9c, 2);
-                pFile->FUN_00447d60(&hairColor9d, 2);
+                pFile->TESFile_GetChunkData_2(&hairColor9c, 2);
+                pFile->TESFile_GetChunkData_2(&hairColor9d, 2);
             } else if (pFile->GetSize() == 2) {
                 unsigned short usColor;
-                pFile->FUN_00447d60(&usColor, 2);
+                pFile->TESFile_GetChunkData_2(&usColor, 2);
                 hairColor9c = (unsigned char)usColor;
                 hairColor9d = (unsigned char)(usColor >> 8);
             }
@@ -940,7 +940,7 @@ bool Race::FUN_00561fb0(File* pFile)
             if (!uiCount)
                 break;
             FormID* pIDs = new FormID[uiCount];
-            pFile->FUN_00447d60(pIDs, uiSize);
+            pFile->TESFile_GetChunkData_2(pIDs, uiSize);
             for (unsigned int i = 0; i < uiCount; i++) {
                 if (pFile->IsSwapped())
                     Swap(pIDs[i].id);
@@ -962,7 +962,7 @@ bool Race::FUN_00561fb0(File* pFile)
             if (!uiCount)
                 break;
             FormID* pIDs = new FormID[uiCount];
-            pFile->FUN_00447d60(pIDs, uiSize);
+            pFile->TESFile_GetChunkData_2(pIDs, uiSize);
             for (unsigned int i = 0; i < uiCount; i++) {
                 if (pFile->IsSwapped())
                     Swap(pIDs[i].id);
@@ -997,15 +997,15 @@ bool Race::FUN_00561fb0(File* pFile)
                 FaceCoeffs& kMale = faceGen458[iType][iSym];
                 kMale.count = uiCount;
                 kMale.stride = 1;
-                kMale.FUN_0055a0a0(uiCount, 0.0f);
+                kMale.FR2MatrixVTC_resize(uiCount, 0.0f);
             }
             FaceCoeffs& kFemale = faceGen3f8[iType][iSym];
             kFemale.count = uiCount;
             kFemale.stride = 1;
-            kFemale.FUN_0055a0a0(uiCount, 0.0f);
+            kFemale.FR2MatrixVTC_resize(uiCount, 0.0f);
             float* pData = (float*)_alloca(uiSize);
             memset(pData, 0, uiSize);
-            pFile->FUN_00447d60(pData, uiSize);
+            pFile->TESFile_GetChunkData_2(pData, uiSize);
             for (unsigned int i = 0; i < uiCount; i++) {
                 if (pFile->IsSwapped())
                     Swap(pData[i]);
@@ -1016,14 +1016,14 @@ bool Race::FUN_00561fb0(File* pFile)
             break;
         }
         case 'XDNI':
-            pFile->FUN_00448800(&iIndex);
+            pFile->TESFile_GetChunkData_3(&iIndex);
             if (bFace) {
                 int iSub = (bNew && iIndex > 1) ? 1 : 0;
                 if (iIndex < 8 && iIndex - iSub != 1) {
                     models[iSex][iIndex - iSub].Clear();
                     models[iSex][iIndex - iSub].SetModel(DAT_00f5cc60[iSex][iIndex - iSub]);
                     icons[iSex][iIndex - iSub].Clear();
-                    icons[iSex][iIndex - iSub].path.FUN_004019c0(DAT_00f5cca0[iSex][iIndex - iSub], 0);
+                    icons[iSex][iIndex - iSub].path.BSStringT_Set(DAT_00f5cca0[iSex][iIndex - iSub], 0);
                 }
             } else {
                 if (iIndex < 3) {
@@ -1044,17 +1044,17 @@ bool Race::FUN_00561fb0(File* pFile)
                     if (FUN_0045b840(iChunk))
                         TESTexture_LoadTextureChunk(&icons[iSex][iIndex - iSub], pFile);
                     else if (FUN_00457b40(iChunk))
-                        FUN_00458210(&models[iSex][iIndex - iSub], pFile);
+                        TESModel_LoadModelChunk(&models[iSex][iIndex - iSub], pFile);
                 }
             } else {
                 if (iIndex < 3) {
                     if (FUN_0045b840(iChunk))
                         TESTexture_LoadTextureChunk(&bodyIcons[iSex][iIndex], pFile);
                     else if (FUN_00457b40(iChunk))
-                        FUN_00458210(&bodyModels[iSex][iIndex], pFile);
+                        TESModel_LoadModelChunk(&bodyModels[iSex][iIndex], pFile);
                 }
                 if (iIndex == 3)
-                    FUN_00458210(&bodyModel[iSex], pFile);
+                    TESModel_LoadModelChunk(&bodyModel[iSex], pFile);
             }
             break;
         }

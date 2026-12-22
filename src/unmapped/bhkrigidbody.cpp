@@ -9,14 +9,15 @@ struct NiStream
 struct bhkRigidBody
 {
     void FUN_00c859e0(NiStream*);
-    void FUN_00c8ef80(NiObject*);
-    void FUN_00c8f3c0(NiStream*);
+    void bhkRigidBody_AddActCon(NiObject*);
+    void bhkRigidBody_LinkObject(NiStream*);
 };
-// Calls FUN_00c859e0, reads a count from the stream, then reads that many NiObjects and passes each non-null one to FUN_00c8ef80.
+// Calls FUN_00c859e0, reads a count from the stream, then reads that many NiObjects and passes each non-null one to bhkRigidBody_AddActCon.
 // @fnv 0x00c8f3c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkRigidBody::LinkObject | bhkRigidBody.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: arStream
-void bhkRigidBody::FUN_00c8f3c0(NiStream* stream)
+void bhkRigidBody::bhkRigidBody_LinkObject(NiStream* stream)
 {
     FUN_00c859e0(stream);
     unsigned int count = stream->GetLinkID();
@@ -24,11 +25,11 @@ void bhkRigidBody::FUN_00c8f3c0(NiStream* stream)
     {
         NiObject* obj = stream->GetLoadedObject();
         if (obj)
-            FUN_00c8ef80(obj);
+            bhkRigidBody_AddActCon(obj);
     }
 }
 
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
 struct NiTPrimitiveArray_unsigned_int_
 {
     unsigned int AddFirstEmpty(unsigned int const&);
@@ -62,33 +63,33 @@ void __cdecl AddMotionTypeName(StrArr* arr, int type)
     switch (type)
     {
     case 1:
-        s = FUN_00a7d5e0("MOTION", "DYNAMIC");
+        s = NiGetViewerString_12("MOTION", "DYNAMIC");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 2:
     case 3:
-        s = FUN_00a7d5e0("MOTION", "SPHERE");
+        s = NiGetViewerString_12("MOTION", "SPHERE");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 4:
     case 5:
-        s = FUN_00a7d5e0("MOTION", "BOX");
+        s = NiGetViewerString_12("MOTION", "BOX");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 6:
-        s = FUN_00a7d5e0("MOTION", "KEYFRAMED");
+        s = NiGetViewerString_12("MOTION", "KEYFRAMED");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 7:
-        s = FUN_00a7d5e0("MOTION", "FIXED");
+        s = NiGetViewerString_12("MOTION", "FIXED");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 8:
-        s = FUN_00a7d5e0("MOTION", "THIN BOX");
+        s = NiGetViewerString_12("MOTION", "THIN BOX");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     default:
-        s = FUN_00a7d5e0("MOTION", "INVALID");
+        s = NiGetViewerString_12("MOTION", "INVALID");
         arr->Add(s);
         break;
     }
@@ -98,16 +99,17 @@ void __cdecl AddMotionTypeName(StrArr* arr, int type)
 struct FUN_00c8eb00_s
 {
     void __thiscall ProcessListNodes();
-    void __thiscall FUN_00c9d590();
-    void __thiscall FUN_00c8eb00();
+    void __thiscall bhkEntity_Remove();
+    void __thiscall bhkRigidBody_Remove();
 };
 // @fnv 0x00c8eb00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkRigidBody::Remove | bhkRigidBody.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void __thiscall FUN_00c8eb00_s::FUN_00c8eb00()
+void __thiscall FUN_00c8eb00_s::bhkRigidBody_Remove()
 {
     *(unsigned int*)(this + 0x10) &= 0xffffff77;
     ProcessListNodes();
-    FUN_00c9d590();
+    bhkEntity_Remove();
 }
 
 struct LinkedRecord
@@ -407,7 +409,7 @@ struct BodyUpdate
     {
         return (flags >> 6) & 1;
     }
-    bool FUN_00c85810(void*);
+    bool bhkAction_Add(void*);
     void FUN_00a29680();
     void UpdateMatchingNodes(void*);
     void* FUN_00c87a40();
@@ -439,8 +441,8 @@ struct Slot7NativeQuery
 };
 struct Slot7BodyMethods
 {
-    bool FUN_008f9b20(void* update);
-    void FUN_008ff290(void* update);
+    bool bhkWorldObject_Add(void* update);
+    void bhkRigidBody_AddActConToWorld(void* update);
     void* FUN_008f81f0();
 };
 struct Slot7Motion
@@ -539,11 +541,11 @@ bool BodyUpdate::UpdateBody(void* update)
     bool bUnitScale = data && data->factor18 == 1.0f && data->factor1c == 1.0f;
     if ((!bUnitScale || data->count > 0 || FUN_00f79455) && !IsDisabled())
     {
-        bool result = reinterpret_cast<Slot7BodyMethods*>(this)->FUN_008f9b20(update);
+        bool result = reinterpret_cast<Slot7BodyMethods*>(this)->bhkWorldObject_Add(update);
         if (result || (reinterpret_cast<Slot7BodyPredicates*>(this)->InWorld() && reinterpret_cast<Slot7BodyPredicates*>(this)->IsMoving()))
         {
             if ((!bUnitScale || data->count > 0) && !IsDisabled())
-                reinterpret_cast<Slot7BodyMethods*>(this)->FUN_008ff290(update);
+                reinterpret_cast<Slot7BodyMethods*>(this)->bhkRigidBody_AddActConToWorld(update);
         }
         if (data)
             data->lastUpdate = update;
@@ -808,13 +810,13 @@ class C8EC60World
     {
         return &m_kIterator;
     }
-    void FUN_00c8ec60();
+    void bhkRigidBody_RemoveActionConstraints();
 };
 
 // Iterates the world's objects and calls ResetWorldObject on constraints and ref objects that hold a non-null constraint or referenced data.
 // @fnv 0x00c8ec60
 // pdb: bhkRigidBody::RemoveActionConstraints | bhkRigidBody.obj | fnv360_0822_retail, call_gap, medium
-void C8EC60World::FUN_00c8ec60()
+void C8EC60World::bhkRigidBody_RemoveActionConstraints()
 {
     C8EC60Iterator* pkIter = GetIterator();
     while (pkIter && pkIter->m_pkCurrent)
@@ -838,7 +840,7 @@ extern int DAT_0126810c;
 extern int DAT_012681fc;
 extern int DAT_012681bc;
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct OwnerBase
 {
@@ -850,7 +852,7 @@ struct OwnerBase
 
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -900,7 +902,7 @@ struct SpawnedObject : public ChainB_cls
 // Allocates and constructs a new SpawnedObject, incrementing the three global counters in its constructors, and returns it.
 // @fnv 0x00c8ed70
 // pdb: bhkRigidBody::CreateObject | bhkRigidBody.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-SpawnedObject* __cdecl FUN_00c8ed70()
+SpawnedObject* __cdecl bhkRigidBody_CreateObject()
 {
     return new SpawnedObject();
 }
@@ -908,8 +910,8 @@ SpawnedObject* __cdecl FUN_00c8ed70()
 struct NiNode;
 struct HavokShape
 {
-    void FUN_00c8f080();
-    void FUN_00c8eb20(void* context);
+    void bhkRigidBody_Fix();
+    void bhkRigidBody_UnFix(void* context);
 };
 struct HavokLookup
 {
@@ -978,17 +980,17 @@ extern char DAT_012043f8;
 // pdb: bhkRigidBody::SetFixed | bhkRigidBody.obj | fnv360_0721_retail, call_seq, high (was: ApplyHavokOperation)
 void __cdecl bhkRigidBody_SetFixed(HavokObject* object, int operation, void* context)
 {
-    HavokLookup* __cdecl FUN_00424fe0(HavokObject* object);
+    HavokLookup* __cdecl bhkCollisionObject_GetbhkCollisionObject(HavokObject* object);
     if (object != 0)
     {
         object->FUN_00a68bf0();
-        HavokLookup* link = FUN_00424fe0(object);
+        HavokLookup* link = bhkCollisionObject_GetbhkCollisionObject(object);
         if (link != 0 && link->shape != 0)
         {
             if ((char)operation)
-                link->shape->FUN_00c8f080();
+                link->shape->bhkRigidBody_Fix();
             else
-                link->shape->FUN_00c8eb20(context);
+                link->shape->bhkRigidBody_UnFix(context);
         }
         NiNode* node = object->GetCellChildAt();
         if (node)
@@ -1348,7 +1350,7 @@ struct RigidBodyS
 // Copies body members into dest, scales the body stub when c->scale != 1, sets unk28 from unk08->unk210, and clones list nodes into dest.
 // @f3 0x00900e00
 struct NativeRigidCloneAttachment {
-    void FUN_00900ad0(NiObject* child);
+    void bhkRigidBody_AddActCon(NiObject* child);
 };
 
 // pdb: bhkRigidBody::CopyMembers | bhkRigidBody.obj | fnv360_0721_beta, caller_sim, low
@@ -1383,7 +1385,7 @@ void RigidBodyS::CopyBodyToClone(RigidBodyS* dest, CloningProcess* context)
 
     for (; link && link->data; link = link->next) {
         NiObject* child = link->data->CreateCloneStub(context);
-        reinterpret_cast<NativeRigidCloneAttachment*>(dest)->FUN_00900ad0(child);
+        reinterpret_cast<NativeRigidCloneAttachment*>(dest)->bhkRigidBody_AddActCon(child);
     }
 }
 
@@ -1488,7 +1490,7 @@ struct Shell_c8da40 : public FUN_00c9d4c0_holder
     int uNewnk;
     GlobalObject_004ee810 uTmpnk;
 
-    void FUN_00c8da40();
+    void LowProcess_Destructor();
 };
 
 // Switches to memory context 0x10, calls FUN_004ee920 on uTmpnk, then calls FUN_00c9d4c0.
@@ -1499,25 +1501,25 @@ public:
     unsigned int unk4,unk8,unkc,unk10,unk14,unk18,unk1c,unk20;
     unsigned int unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40;
     unsigned int unk44,unk48,unk4c,unk50,unk54,unk58;
-    void FUN_00727210();
-    virtual ~Base470() { FUN_00727210(); }
+    void BaseProcess_Destructor();
+    virtual ~Base470() { BaseProcess_Destructor(); }
 };
 struct Small470 { unsigned int unk00,unk04; void FUN_006c8220(); ~Small470(){FUN_006c8220();} };
 struct First470 { unsigned int unk00,unk04,unk08,unk0c; void FUN_006c8220(); ~First470(){FUN_006c8220();} };
 struct Fourth470 { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14; void FUN_006c8220(); ~Fourth470(){FUN_006c8220();} };
 struct Last470 { unsigned int unk00; void FUN_0076b220(); ~Last470(){FUN_0076b220();} };
-struct Body470 { void FUN_00723670(); };
+struct Body470 { void ActorPackage_Clear_2(); };
 struct View470:Base470 {
     First470 first; Small470 second,third; Fourth470 fourth; Last470 last;
-    void FUN_00750010();
+    void LowProcess_ClearData();
     __forceinline virtual ~View470() {
 
-        reinterpret_cast<Body470*>(&unk4)->FUN_00723670();
-        FUN_00750010();
+        reinterpret_cast<Body470*>(&unk4)->ActorPackage_Clear_2();
+        LowProcess_ClearData();
     }
 };
 // pdb: LowProcess::~LowProcess | LowProcess.obj | fnv360_0822_retail, call_seq, medium
-void Shell_c8da40::FUN_00c8da40() { reinterpret_cast<View470*>(this)->View470::~View470(); }
+void Shell_c8da40::LowProcess_Destructor() { reinterpret_cast<View470*>(this)->View470::~View470(); }
 
 
 struct C8DAC0RTTI
@@ -1733,13 +1735,13 @@ class SceneC8E
     int unk10;
     ObjectListC8E m_kThirdFollowingStreamField;
 
-    void FUN_00c8ef80(NiObjectC8E* pkObject);
+    void bhkRigidBody_AddActCon(NiObjectC8E* pkObject);
 };
 // Adds pkObject to the object list if it is a geometry or node, using an allocation tag scope of 0x10.
 // @f3 0x00900ad0
 // pdb: bhkRigidBody::AddActCon | bhkRigidBody.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apActCon
-void SceneC8E::FUN_00c8ef80(NiObjectC8E* pkObject)
+void SceneC8E::bhkRigidBody_AddActCon(NiObjectC8E* pkObject)
 {
     if (pkObject && (reinterpret_cast<C8EC60Object*>(pkObject)->IsKindOfType(C8EC60Constraint::ms_kRTTI) || reinterpret_cast<C8EC60Object*>(pkObject)->IsKindOfType(C8EC60RefObject::ms_kRTTI)))
     {
@@ -1814,25 +1816,25 @@ void FUN_00c88990_cls::PopAndRelease()
     }
 }
 
-// Recursively visits child nodes, calling FUN_00c8ec60 on the linked shape found via FUN_00653290 on each object's property when present.
+// Recursively visits child nodes, calling bhkRigidBody_RemoveActionConstraints on the linked shape found via FUN_00653290 on each object's property when present.
 // @f3 0x00900500
-HavokLookup* __cdecl FUN_00424fe0(HavokObject* object);
+HavokLookup* __cdecl bhkCollisionObject_GetbhkCollisionObject(HavokObject* object);
 // pdb: bhkRigidBody::RemoveAllActionConstraints | bhkRigidBody.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apObject
-void __cdecl FUN_00c8ecf0(HavokObject* object)
+void __cdecl bhkRigidBody_RemoveAllActionConstraints(HavokObject* object)
 {
     if (!object)
         return;
 
-    HavokLookup* link = FUN_00424fe0(object);
+    HavokLookup* link = bhkCollisionObject_GetbhkCollisionObject(object);
     if (link && link->shape)
-        reinterpret_cast<C8EC60World*>(link->shape)->FUN_00c8ec60();
+        reinterpret_cast<C8EC60World*>(link->shape)->bhkRigidBody_RemoveActionConstraints();
 
     NiNode* node = object->GetCellChildAt();
     if (node)
     {
         for (unsigned int i = 0; i < node->childCount; ++i)
-            FUN_00c8ecf0(node->children[i]);
+            bhkRigidBody_RemoveAllActionConstraints(node->children[i]);
     }
 }
 
@@ -2259,7 +2261,7 @@ struct BodyBuild
     BodyNative* native;
     void FUN_00a29680();
     void GetAabb(Bounds* bounds);
-    float FUN_00577b50();
+    float bhkRigidBody_GethkMaxLinearVelocity();
     BodyMotion* GetMotion()
     {
         BodyNative* p = native;
@@ -2534,7 +2536,7 @@ struct BodyBuild
     BodyNative* native;
     void FUN_00a29680();
     void GetAabb(Bounds* bounds);
-    float FUN_00577b50(); float FUN_008fec50();
+    float bhkRigidBody_GethkMaxLinearVelocity(); float FUN_008fec50();
     BodyMotion* GetMotion()
     {
         BodyNative* p = native;
@@ -2606,7 +2608,7 @@ struct Matrix
 };
 struct Receiver
 {
-    void FUN_00c7f640(Matrix*, const __m128*);
+    void hkVector4_setTransformedPos_2(Matrix*, const __m128*);
 };
 struct BodySlot
 {
@@ -2816,7 +2818,7 @@ class WorldObject_c8ea
 {
   public:
     virtual void v00();
-    void FUN_00c9d4f0(char* pkStream);
+    void bhkEntity_LoadBinary(char* pkStream);
     float FUN_0062ab20();
 };
 
@@ -2877,17 +2879,17 @@ class Entity_c8ea : public WorldObject_c8ea
     int unk04, unk08, unk0c;
     int m_iSlotCount;
 
-    void FUN_00c8ea30(char* pkStream);
+    void bhkRigidBody_LoadBinary(char* pkStream);
 };
 
-// Calls FUN_00c9d4f0, swaps the rigid body's endianness unless a stream byte is 1, clamps a float to 1000, may set a type byte, and reads m_iSlotCount.
+// Calls bhkEntity_LoadBinary, swaps the rigid body's endianness unless a stream byte is 1, clamps a float to 1000, may set a type byte, and reads m_iSlotCount.
 // @f3 0x00900840
 // pdb: bhkRigidBody::LoadBinary | bhkRigidBody.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
-void Entity_c8ea::FUN_00c8ea30(char* pkStream)
+void Entity_c8ea::bhkRigidBody_LoadBinary(char* pkStream)
 {
     char* s = pkStream;
-    FUN_00c9d4f0(s);
+    bhkEntity_LoadBinary(s);
     char* pkBody = GetRigidBody((int*)&pkStream);
     if (pkBody)
     {
@@ -3219,7 +3221,7 @@ struct RefObject_eb20
     {
         return (m_uiValue1 >> 2) & 1;
     }
-    void FUN_00c8eb20(bool bSetWorld);
+    void bhkRigidBody_UnFix(bool bSetWorld);
 };
 
 extern "C" __declspec(thread) int tls_iMemContext_eb20;
@@ -3241,7 +3243,7 @@ extern char DAT_0126818c;
 
 // If in a world, registers linked constraints and pops them, sets the world on the others when bSetWorld is true, then clears the in-world bit.
 // @fnv 0x00c8eb20
-void RefObject_eb20::FUN_00c8eb20(bool bSetWorld)
+void RefObject_eb20::bhkRigidBody_UnFix(bool bSetWorld)
 {
     MemContextGuard_eb20 kGuard(0x10);
     if (IsInWorld())
@@ -3796,17 +3798,17 @@ struct Target
         ParentData* s = parent ? parent->GetSub() : 0;
         return s ? s->unk1c : 0;
     }
-    void FUN_00c8f080();
+    void bhkRigidBody_Fix();
 };
 // Replaces each matching object in the list with the result of FUN_00cc81c0, attached to the owner, then sets flag value 4.
 // @f3 0x00900bb0
 extern RTTI DAT_010f31fc;
 extern float DAT_00db8b4c;
-extern Obj* __cdecl FUN_0094bba0(Obj* obj, float amount);
+extern Obj* __cdecl bhkFixedConstraint_FixConstraint(Obj* obj, float amount);
 struct ProxyRefC8 { IntegerTriple* FUN_008f81f0(); };
-struct TargetStub { void FUN_00900ad0(Obj* child); };
+struct TargetStub { void bhkRigidBody_AddActCon(Obj* child); };
 // pdb: bhkRigidBody::Fix | bhkRigidBody.obj | fnv360_0822_retail, call_seq, medium
-void Target::FUN_00c8f080()
+void Target::bhkRigidBody_Fix()
 {
     if (getFlag() & 1)
         return;
@@ -3835,10 +3837,10 @@ void Target::FUN_00c8f080()
                 if (subkind == 17 || (subkind - 21u) <= 1u)
                     amount = DAT_00db8b4c;
             }
-            Obj* child = FUN_0094bba0(selected, amount);
+            Obj* child = bhkFixedConstraint_FixConstraint(selected, amount);
             if (child)
             {
-                ((TargetStub*)this)->FUN_00900ad0(child);
+                ((TargetStub*)this)->bhkRigidBody_AddActCon(child);
                 selected->detach();
                 child->attach(owner);
             }

@@ -35,7 +35,7 @@ class ExtraDataList : public BaseExtraList
     void SetContainerChanges(InventoryChanges*);
     bool HasExtraDataType0x2F();
     void RemoveExtraDataType0x15();
-    SeenData* FUN_00421910();
+    SeenData* ExtraLight_Destructor();
     LockExtraData* GetLock();
     TESForm* GetOwnerForm();
     bool IsEmpty();

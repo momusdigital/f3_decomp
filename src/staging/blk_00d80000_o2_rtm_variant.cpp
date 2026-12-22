@@ -18,7 +18,7 @@ struct AllocHolder {
     AllocIface* m_pAllocator;
 };
 AllocHolder* __cdecl FUN_00c85750() throw();
-void __cdecl FUN_00cb1260(void* dst, const void* src, unsigned int size);
+void __cdecl hkString_memCpy(void* dst, const void* src, unsigned int size);
 extern int DAT_010cc4f4;
 // Havok object clone: allocate a default instance and copy the payload (everything after the header).
 struct D85660Allocator {
@@ -176,7 +176,7 @@ struct StringBuf {
     int unk84;
     int unk88;
 
-    void FUN_00d61a50(const char* s);
+    void InitHkClass_hkListShape_14(const char* s);
     void FUN_00d61fc0(int from, int len);
     int FUN_00d616e0(const char* other);
     void FUN_00cbbd40();
@@ -275,7 +275,7 @@ struct D85Ctn {
     void** entries;
     unsigned short count;
 };
-static D85Ctn* FUN_00d85d40(D85Ctn* c) {
+static D85Ctn* InitSetting_fForegroundMouseBase_Controls(D85Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -444,7 +444,7 @@ struct D90Ctn {
     void** entries;
     unsigned short count;
 };
-static D90Ctn* FUN_00d85d40(D90Ctn* c) {
+static D90Ctn* InitSetting_fForegroundMouseBase_Controls(D90Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -498,7 +498,7 @@ struct hkpConstraintInstance {
     char pad[0x20];
     ResizableArray<hkpConstraintListener*> m_kListeners;
 };
-static void FUN_00d85d40(ResizableArray<hkpConstraintListener*>& cleanupArray)
+static void InitSetting_fForegroundMouseBase_Controls(ResizableArray<hkpConstraintListener*>& cleanupArray)
 {
     for (int i = cleanupArray.GetLogicalSize() - 1; i >= 0; i--) {
         if (cleanupArray[i] == 0) {
@@ -506,7 +506,7 @@ static void FUN_00d85d40(ResizableArray<hkpConstraintListener*>& cleanupArray)
         }
     }
 }
-void __cdecl FUN_00c908c0(AllocIface& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(AllocIface& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 template <class T>
 class hkArrayD868 {
 public:
@@ -521,7 +521,7 @@ public:
         if (iCap < n) {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
     __forceinline void SetSizeAndGrow(int n, const T& fill)
@@ -872,7 +872,7 @@ struct ListenerArray {
     void** m_ppItems;
     unsigned short m_wCount;
 };
-static void FUN_00d85d40(ListenerArray* pArr);
+static void InitSetting_fForegroundMouseBase_Controls(ListenerArray* pArr);
 #include <stdarg.h>
 namespace sd85040 {
 
@@ -1317,12 +1317,12 @@ union F128U
 static const F128U V4C = { { 196608.0f, 196608.0f, 196608.0f, 196608.0f } };
 
 struct TypeNameD86 {
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
 };
 extern "C" char str_010d3b50[], str_010d3a88[], str_010d3b48[], str_010d3b40[], str_010d3b34[], str_010d3b28[], str_010d3b18[], str_010d3b10[], str_010d3b00[], str_010d3af0[], str_010d3ae0[], str_010d3ad0[], str_010d3abc[], str_010d3a74[];
 struct TextD86 : StringBuf {
     void InitBuffer() throw();
-    void FUN_00d61c10(const char*) throw();
+    void InitHkClass_hkPlaneShape_14(const char*) throw();
 };
 extern "C" void __cdecl FUN_00d61d00(TextD86*, const char*, ...);
 static unsigned char FUN_00d868b0(int t) {
@@ -1338,13 +1338,13 @@ struct MemberD86 {
     __declspec(noinline) int FUN_00d86b30() { return subType; }
 };
 // @f3 0x0093dc30
-extern "C" unsigned int __cdecl FUN_009233f0(const char*);
+extern "C" unsigned int __cdecl hkString_strLen_2(const char*);
 extern "C" char str_00e797fc[],str_00e797f4[],str_00e797ec[],str_00e797e4[],str_00e797d8[],str_00e797cc[],str_00e797bc[],str_00e797b4[],str_00e797a4[],str_00e79744[],str_00e79794[],str_00e79784[],str_00e79770[];
 extern unsigned int DAT_010f3170;
 extern "C" char str_00e79808[],str_00e79754[];
 struct Alloc93 {
  char* FUN_008f6d30(int,int);
- void FUN_008f6d90(void*,int,int);
+ void hkThreadMemory_deallocateChunk(void*,int,int);
 };
 struct Text93 {
  char* m_kStringBuffer;
@@ -1356,61 +1356,61 @@ struct Text93 {
   m_fRestLength=1; m_iCapacityState=1; *m_kStringBuffer=0;
  }
  __forceinline void SetLength(int n);
- __forceinline void FUN_00d61c10(const char* s) throw();
+ __forceinline void InitHkClass_hkPlaneShape_14(const char* s) throw();
 };
-extern "C" void __cdecl FUN_00901e90(Text93*,int,int);
+extern "C" void __cdecl hkArrayUtil__reserve(Text93*,int,int);
 __forceinline void Text93::SetLength(int n) {
  int cap=m_iCapacityState & 0x3fffffff;
- if(cap<n) FUN_00901e90(this,n<2*cap?2*cap:n,1);
+ if(cap<n) hkArrayUtil__reserve(this,n<2*cap?2*cap:n,1);
  m_fRestLength=n;
 }
-__forceinline void Text93::FUN_00d61c10(const char* s) throw() {
+__forceinline void Text93::InitHkClass_hkPlaneShape_14(const char* s) throw() {
  if (s && *s) {
-  const int n=FUN_009233f0(s);
+  const int n=hkString_strLen_2(s);
   SetLength(n+1);
-  FUN_00cb1260(m_kStringBuffer,s,n+1);
+  hkString_memCpy(m_kStringBuffer,s,n+1);
  } else {
   int cap=m_iCapacityState & 0x3fffffff;
-  if(cap<1) FUN_00901e90(this,2*cap>1?2*cap:1,1);
+  if(cap<1) hkArrayUtil__reserve(this,2*cap>1?2*cap:1,1);
   m_fRestLength=1; *m_kStringBuffer=0;
  }
 }
 
 
-extern "C" void __cdecl FUN_009236d0(Text93*,const char*,...);
+extern "C" void __cdecl hkStringBuf_printf(Text93*,const char*,...);
 extern "C" void __cdecl FUN_009233d0(char*,const char*,int);
 static __declspec(noinline) void FormatPrimitive93(int t, Text93* text, int extent) {
- if (!extent) text->FUN_00d61c10(DAT_011b6ab4[t].name);
- else FUN_009236d0(text,str_010d3a74,DAT_011b6ab4[t].name,extent);
+ if (!extent) text->InitHkClass_hkPlaneShape_14(DAT_011b6ab4[t].name);
+ else hkStringBuf_printf(text,str_010d3a74,DAT_011b6ab4[t].name,extent);
 }
 // pdb: hkClassMember::getTypeName | hkClassMember.obj | fnv360_0822_retail, ustr, high
 // pdb params: buf, bufLen
-extern "C" int __fastcall FUN_00d86ec0(MemberD86* self, void*, char* output, int capacity) {
+extern "C" int __fastcall hkClassMember_getTypeName(MemberD86* self, void*, char* output, int capacity) {
     TypeNameD86* cls = self->classType;
     int t = self->type;
-    const char* className = cls ? cls->FUN_00d46d40() : str_00e79808;
+    const char* className = cls ? cls->hkClass_getName() : str_00e79808;
     const char* enumName = self->enumType ? *self->enumType : str_00e79808;
     Text93 text;
     text.InitBuffer();
     if (!(t < 20 || t == 27 || t == 29)) {
     if (t == 20) {
-        if (self->classType) FUN_009236d0(&text, str_00e797fc, self->classType->FUN_00d46d40());
-        else if (self->subType == 2) text.FUN_00d61c10(str_00e797f4);
-        else text.FUN_00d61c10("void*");
+        if (self->classType) hkStringBuf_printf(&text, str_00e797fc, self->classType->hkClass_getName());
+        else if (self->subType == 2) text.InitHkClass_hkPlaneShape_14(str_00e797f4);
+        else text.InitHkClass_hkPlaneShape_14("void*");
     } else if (t == 22 || t == 26) {
         int st = self->FUN_00d86b30();
         const char* container = t == 22 ? str_00e797b4 : str_00e797a4;
-        if (st < 20 || st == 29) FUN_009236d0(&text, str_00e79744, container, DAT_011b6ab4[st].name);
+        if (st < 20 || st == 29) hkStringBuf_printf(&text, str_00e79744, container, DAT_011b6ab4[st].name);
         else if (st == 20) {
-            if (self->classType) FUN_009236d0(&text, str_00e79794, container, className);
-            else FUN_009236d0(&text, str_00e79784, container);
-        } else if (st == 25) FUN_009236d0(&text, str_00e79770, container, className);
-        else if (st == 28) FUN_009236d0(&text, str_00e79754, container);
-    } else if (t == 24) FUN_009236d0(&text, str_00e797e4, enumName);
-    else if (t == 31) FUN_009236d0(&text, str_00e797d8, enumName);
+            if (self->classType) hkStringBuf_printf(&text, str_00e79794, container, className);
+            else hkStringBuf_printf(&text, str_00e79784, container);
+        } else if (st == 25) hkStringBuf_printf(&text, str_00e79770, container, className);
+        else if (st == 28) hkStringBuf_printf(&text, str_00e79754, container);
+    } else if (t == 24) hkStringBuf_printf(&text, str_00e797e4, enumName);
+    else if (t == 31) hkStringBuf_printf(&text, str_00e797d8, enumName);
     else if (t == 25) {
-        if (!self->extent) FUN_009236d0(&text, str_00e797cc, className);
-        else FUN_009236d0(&text, str_00e797bc, className, self->extent);
+        if (!self->extent) hkStringBuf_printf(&text, str_00e797cc, className);
+        else hkStringBuf_printf(&text, str_00e797bc, className, self->extent);
     }
     } else {
     FormatPrimitive93(t, &text, self->extent);
@@ -1420,7 +1420,7 @@ extern "C" int __fastcall FUN_00d86ec0(MemberD86* self, void*, char* output, int
     if ((text.m_iCapacityState & 0x80000000) == 0) {
         int bytes=text.m_iCapacityState & 0x3fffffff;
         Alloc93* alloc=(Alloc93*)TlsGetValue(DAT_010f3170);
-        alloc->FUN_008f6d90(text.m_kStringBuffer,bytes,23);
+        alloc->hkThreadMemory_deallocateChunk(text.m_kStringBuffer,bytes,23);
     }
     return result;
 }volatile int type93,extent93;

@@ -39,7 +39,7 @@ void __cdecl FUN_0089e890(void*);
 extern void* DAT_00f75264;
 extern void* DAT_00f75260;
 extern char DAT_00e26d58;
-void __cdecl FUN_008875d0(void*);
+void __cdecl NiTNewInterface_Deallocate_2(void*);
 extern void* DAT_01068918;
 extern void* DAT_01068914;
 extern char DAT_00ea3374;
@@ -56,7 +56,7 @@ void FUN_00d98680()
 {
     void* p = DAT_00f75264;
     DAT_00f75260 = &DAT_00e26d58;
-    FUN_008875d0(p);
+    NiTNewInterface_Deallocate_2(p);
 }
 
 void FUN_00d99aa0()
@@ -87,9 +87,9 @@ C_00860540::~C_00860540() { FUN_0082e4f0(this); }
 extern char DAT_00dbde08;
 extern char DAT_00e10b04;
 
-struct C_0045adb0 { void* vp; int a, b, c, d; void* FUN_0045adb0(); };
+struct C_0045adb0 { void* vp; int a, b, c, d; void* TESSpellList_Constructor(); };
 // pdb: TESSpellList::TESSpellList | TESSpellList.obj | fnv360_0822_retail, call_seq, medium
-void* C_0045adb0::FUN_0045adb0()
+void* C_0045adb0::TESSpellList_Constructor()
 {
     vp = (void*)&DAT_00dbde08;
     a = 0;

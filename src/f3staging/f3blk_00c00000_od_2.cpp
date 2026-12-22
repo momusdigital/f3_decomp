@@ -3,7 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00c0e1a2
-// Proposed name (inferred, low confidence): floor
+// name: inferred, medium confidence (two separate readings agree): floor
 extern "C" unsigned int DAT_0106b8a8;
 namespace f3m_00c0e1a2 {
 namespace f3m_00c0e1a2 {
@@ -12,7 +12,7 @@ extern "C" int __cdecl FUN_00c0ecee(double x);
 extern "C" double __cdecl FUN_00c1c7e1(double x);
 extern "C" double __cdecl FUN_00c0f3c7(unsigned int op, double arg, unsigned int savedcw);
 extern "C" double __cdecl FUN_00c0f41a(int flags, int opcode, double arg, double res, unsigned int savedcw);
-extern "C" double __cdecl FUN_00c0e1a2(double x)
+extern "C" double __cdecl crt_floor(double x)
 {
     unsigned int savedcw;
     double result;
@@ -44,7 +44,7 @@ extern "C" double __cdecl FUN_00c0e1a2(double x)
 }   // namespace f3m_00c0e1a2
 
 // @f3 0x00c1302b
-// Proposed name (inferred, low confidence): ceil
+// name: inferred, medium confidence (two separate readings agree): ceil
 extern "C" unsigned int DAT_0106bc28;
 namespace f3m_00c1302b {
 namespace f3m_00c1302b {
@@ -53,7 +53,7 @@ extern "C" int __cdecl FUN_00c0ecee(double x);
 extern "C" double __cdecl FUN_00c1c7e1(double x);
 extern "C" double __cdecl FUN_00c0f3c7(unsigned int op, double arg, unsigned int savedcw);
 extern "C" double __cdecl FUN_00c0f41a(int flags, int opcode, double arg, double res, unsigned int savedcw);
-extern "C" double __cdecl FUN_00c1302b(double x)
+extern "C" double __cdecl crt_ceil(double x)
 {
     unsigned int savedcw;
     double result;
@@ -85,6 +85,7 @@ extern "C" double __cdecl FUN_00c1302b(double x)
 }   // namespace f3m_00c1302b
 
 // @f3 0x00c0def2
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern int DAT_0117a214;
 extern void* DAT_0117a764;
@@ -131,7 +132,7 @@ enum ErrorTag {
 };
 
 // pdb: __libm_error_support | _libm_error_.obj | tesv_win, call_dedup, low
-void __cdecl FUN_00c0def2(void* arg1, void* arg2, void* retval, ErrorTag input_tag)
+void __cdecl __libm_error_support(void* arg1, void* arg2, void* retval, ErrorTag input_tag)
 {
     _exception exc;
     const unsigned char double_zero[8] = {0, 0, 0, 0, 0, 0, 0, 0};

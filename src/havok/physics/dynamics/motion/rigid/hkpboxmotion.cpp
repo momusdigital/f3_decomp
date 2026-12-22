@@ -11,13 +11,13 @@ struct FUN_00d1e670_StandIn
     virtual void f3() = 0;
     virtual void f4(float) = 0;
 
-    void FUN_00d1e670(float);
+    void hkpBoxMotion_setMass(float);
 };
 
 // @fnv 0x00d1e670
 // pdb: hkpBoxMotion::setMass | hkpBoxMotion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: mass
-void FUN_00d1e670_StandIn::FUN_00d1e670(float value)
+void FUN_00d1e670_StandIn::hkpBoxMotion_setMass(float value)
 {
     f4(1.0f / value);
 }
@@ -349,7 +349,7 @@ struct V4
 struct Mat3
 {
     V4 c0, c1, c2;
-    void FUN_00cd5880(const void* rot);
+    void hkMatrix3_changeBasis(const void* rot);
     float& operator()(int r, int c)
     {
         return (&c0)[c].q.m128_f32[r];
@@ -403,7 +403,7 @@ struct BoxMotion
     int unkB8;
     int unkBC;
     V4 m_kInertiaAndMassInv;
-    void FUN_00d1e8c0(Mat3& out);
+    void Init_hkpRayShapeCollectionFilterClass_5(Mat3& out);
     void GetInverseScaleMatrix(Mat3& out)
     {
         V4 inv;

@@ -13,7 +13,7 @@ int FUN_00aa2d10(int aiValue1, int aiValue2)
     return r;
 }
 
-extern "C" int __cdecl FUN_00aa1370(const char* a, const char* b, unsigned int n);
+extern "C" int __cdecl NiStrnicmp(const char* a, const char* b, unsigned int n);
 extern "C" char* __cdecl FUN_00ec7690(const char* s, int c);
 extern "C" int __cdecl FUN_00eca7f4(int c);
 
@@ -26,11 +26,11 @@ extern char DAT_01013444[];
 // pdb params: pcAbsolutePath
 char* __cdecl SkipPathPrefix(char* szPath)
 {
-    if (FUN_00aa1370(szPath, str_010a2564, 2) == 0)
+    if (NiStrnicmp(szPath, str_010a2564, 2) == 0)
     {
         return FUN_00ec7690(szPath + 2, 0x5c) + 1;
     }
-    if (FUN_00aa1370(szPath, DAT_01013444, 1) == 0)
+    if (NiStrnicmp(szPath, DAT_01013444, 1) == 0)
     {
         goto skip;
     }

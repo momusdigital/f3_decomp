@@ -5,16 +5,16 @@
 
 
 
-struct Ob_00b60430 { char pad[0x10]; int f10; void FUN_00b2c0b0(int, int, int, int, int, int, int, int); };
+struct Ob_00b60430 { char pad[0x10]; int f10; void BSShaderProperty_RenderPassArray_Add(int, int, int, int, int, int, int, int); };
 struct C_00b60430 { char pad[0x48]; Ob_00b60430* o; void FUN_00b60430(int, bool, bool); };
 // pdb: BSShaderPPLightingProperty::AddConstAlphaPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail, objrun_prop, low, conflict (bridge: BSShaderPPLightingProperty::AddLocalMapPass_2x)
 // pdb params: apGeom, abSkinned, abAlphaTest
 void C_00b60430::FUN_00b60430(int a, bool b, bool c)
 {
     if (o->f10 == 0) {
-        if (c) o->FUN_00b2c0b0(a, 0x1ee, 1, 0, 0, 0, 0, 0);
-        else if (!b) o->FUN_00b2c0b0(a, 0x1ec, 1, 0, 0, 0, 0, 0);
-        else o->FUN_00b2c0b0(a, 0x1ed, 1, 0, 0, 0, 0, 0);
+        if (c) o->BSShaderProperty_RenderPassArray_Add(a, 0x1ee, 1, 0, 0, 0, 0, 0);
+        else if (!b) o->BSShaderProperty_RenderPassArray_Add(a, 0x1ec, 1, 0, 0, 0, 0, 0);
+        else o->BSShaderProperty_RenderPassArray_Add(a, 0x1ed, 1, 0, 0, 0, 0, 0);
     }
 }
 
@@ -22,7 +22,7 @@ void C_00b60430::FUN_00b60430(int a, bool b, bool c)
 
 
 
-struct Ob_00b618e0 { void FUN_00b2c0b0(int, int, int, int, int, int, int, int); };
+struct Ob_00b618e0 { void BSShaderProperty_RenderPassArray_Add(int, int, int, int, int, int, int, int); };
 struct P_00b618e0 { char pad[0x1a0]; int f1a0; };
 struct C_00b618e0 { char pad[0x40]; Ob_00b618e0* o; void BSShaderPPLightingProperty_AddDepthMapPass_2x(int, bool, bool, P_00b618e0*); };
 // pdb: BSShaderPPLightingProperty::AddDepthMapPass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, objrun + bridge(hash|call_gap), high
@@ -30,11 +30,11 @@ void C_00b618e0::BSShaderPPLightingProperty_AddDepthMapPass_2x(int a, bool b, bo
 {
     int v = p->f1a0;
     if (!b) {
-        if (!c) o->FUN_00b2c0b0(a, 0x10, 1, 1, v, 0, 0, 0);
-        else o->FUN_00b2c0b0(a, 0x11, 1, 1, v, 0, 0, 0);
+        if (!c) o->BSShaderProperty_RenderPassArray_Add(a, 0x10, 1, 1, v, 0, 0, 0);
+        else o->BSShaderProperty_RenderPassArray_Add(a, 0x11, 1, 1, v, 0, 0, 0);
     } else {
-        if (!c) o->FUN_00b2c0b0(a, 0x12, 1, 1, v, 0, 0, 0);
-        else o->FUN_00b2c0b0(a, 0x13, 1, 1, v, 0, 0, 0);
+        if (!c) o->BSShaderProperty_RenderPassArray_Add(a, 0x12, 1, 1, v, 0, 0, 0);
+        else o->BSShaderProperty_RenderPassArray_Add(a, 0x13, 1, 1, v, 0, 0, 0);
     }
 }
 
@@ -42,22 +42,22 @@ void C_00b618e0::BSShaderPPLightingProperty_AddDepthMapPass_2x(int a, bool b, bo
 
 
 
-struct M_00b84f10 { void FUN_00b22530(); };
-struct Lst_00b84f10 { void FUN_005b3880(int, void*); };
+struct M_00b84f10 { void ImageSpaceTexture_ReturnRenderedTexture(); };
+struct Lst_00b84f10 { void NiTArray_SetAt_4(int, void*); };
 struct Q_00b84f10 { char pad[8]; M_00b84f10* f8; M_00b84f10* fc; int f10; int f14; };
-struct C_00b84f10 { char pad[0x28]; Lst_00b84f10 l; Q_00b84f10* q; char pad2[0x4c]; M_00b84f10 m7c; void FUN_00b84f10(); };
+struct C_00b84f10 { char pad[0x28]; Lst_00b84f10 l; Q_00b84f10* q; char pad2[0x4c]; M_00b84f10 m7c; void ImageSpaceEffectDepthOfField_ReturnTextures(); };
 // pdb: ImageSpaceEffectDepthOfField::ReturnTextures | ImageSpaceEffectDepthOfField.obj | fnv360_0822_retail, objrun_prop, medium
-void C_00b84f10::FUN_00b84f10()
+void C_00b84f10::ImageSpaceEffectDepthOfField_ReturnTextures()
 {
     int t;
-    q->f8->FUN_00b22530();
-    t = 0; l.FUN_005b3880(2, &t);
-    q->fc->FUN_00b22530();
-    t = 0; l.FUN_005b3880(3, &t);
-    t = 0; l.FUN_005b3880(4, &t);
+    q->f8->ImageSpaceTexture_ReturnRenderedTexture();
+    t = 0; l.NiTArray_SetAt_4(2, &t);
+    q->fc->ImageSpaceTexture_ReturnRenderedTexture();
+    t = 0; l.NiTArray_SetAt_4(3, &t);
+    t = 0; l.NiTArray_SetAt_4(4, &t);
     if (q->f14 != 0) {
-        m7c.FUN_00b22530();
-        t = 0; l.FUN_005b3880(5, &t);
+        m7c.ImageSpaceTexture_ReturnRenderedTexture();
+        t = 0; l.NiTArray_SetAt_4(5, &t);
     }
 }
 
@@ -75,9 +75,9 @@ W_00b850f0::~W_00b850f0() {}
 
 
 struct B_00b855f0 { virtual void vf(); char pad[0x64]; B_00b855f0(); ~B_00b855f0(); };
-struct S28_00b855f0 { void FUN_00555790(int); };
-struct S58_00b855f0 { void FUN_00b84fc0(int); };
-struct T_00b123e0 { void FUN_00b123e0(); };
+struct S28_00b855f0 { void NiTArray_SetSize(int); };
+struct S58_00b855f0 { void NiTArray_SetSize_9(int); };
+struct T_00b123e0 { void ImageSpaceEffectDepthOfField_DoStandard(); };
 struct X_00b855f0 { int e; int f; X_00b855f0() : e(0), f(0) {} ~X_00b855f0(); };
 struct E_00b855f0 { char d[16]; E_00b855f0(); ~E_00b855f0(); };
 struct D_00b855f0 : B_00b855f0
@@ -97,24 +97,24 @@ struct D_00b855f0 : B_00b855f0
 // pdb: ImageSpaceEffectDepthOfField::ImageSpaceEffectDepthOfField | ImageSpaceEffectDepthOfField.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 D_00b855f0::D_00b855f0() : a(false), b(false), c(false), d(0)
 {
-    ((S28_00b855f0*)((char*)this + 0x28))->FUN_00555790(6);
+    ((S28_00b855f0*)((char*)this + 0x28))->NiTArray_SetSize(6);
     f68[0] = 0.0f;
     f68[1] = 0.0f;
     f68[2] = 0.0f;
     f74 = 0;
-    ((S58_00b855f0*)((char*)this + 0x58))->FUN_00b84fc0(4);
-    ((T_00b123e0*)this)->FUN_00b123e0();
+    ((S58_00b855f0*)((char*)this + 0x58))->NiTArray_SetSize_9(4);
+    ((T_00b123e0*)this)->ImageSpaceEffectDepthOfField_DoStandard();
 }
 
 // ---- family f534
 
 struct V2 { float x, y; V2(float a, float b) { x = a; y = b; } };
-struct O_00d00660 { V2 a; int g; V2 b; V2 c; void FUN_00854f20(); };
+struct O_00d00660 { V2 a; int g; V2 b; V2 c; void NiTextureTransform_UpdateMatrix(); };
 extern const float DAT_00dbe1e0;
 extern O_00d00660 DAT_00f747f8;
 
 // pdb: `dynamic initializer for 'NiTextureTransform::IDENTITY'' | NiTextureTransform.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00d00660()
+void Init_NiTextureTransform_IDENTITY()
 {
     V2 c(DAT_00dbe1e0, DAT_00dbe1e0);
     V2 b(1.0f, 1.0f);
@@ -122,7 +122,7 @@ void FUN_00d00660()
     DAT_00f747f8.a = a;
     DAT_00f747f8.b = b;
     DAT_00f747f8.c = c;
-    DAT_00f747f8.FUN_00854f20();
+    DAT_00f747f8.NiTextureTransform_UpdateMatrix();
 }
 
 // ---- family f562

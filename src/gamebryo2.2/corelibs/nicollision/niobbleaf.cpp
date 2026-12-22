@@ -25,8 +25,8 @@ int __cdecl FUN_00eb7dc0(void* a, void* b, S_00eb8250_Tri* tri, S_00eb8250_Pt* n
 
 // Computes the triangle's normal and plane offset, then tests it against all three edge pairs via FUN_00eb7dc0, OR-ing the results.
 // @fnv 0x00eb8250
-// Proposed name (inferred, low confidence): IntersectTriangleEdges
-int __cdecl FUN_00eb8250(S_00eb8250_Edges* e, S_00eb8250_Tri* tri, int p3, float p4, int p5, int p6)
+// name: inferred, medium confidence (two separate readings agree): IntersectTriangleEdges
+int __cdecl IntersectTriangleEdges(S_00eb8250_Edges* e, S_00eb8250_Tri* tri, int p3, float p4, int p5, int p6)
 {
     S_00eb8250_Pt u, v, n;
     u.x = tri->m_kPointB->x - tri->m_kPointA->x;
@@ -189,7 +189,7 @@ struct S_00eb8680_Sub
     int unk70;
     int unk74;
     int unk78;
-    int FUN_00eba680(S_00eb8680_Sub* other);
+    int NiOBBox_TestIntersection(S_00eb8680_Sub* other);
     void UpdateWorldBounds(void* p);
 };
 
@@ -206,14 +206,15 @@ struct S_00eb8680_Obj
     {
         return vfn2(p, a2, a3, a4, n, k1, k2);
     }
-    bool FUN_00eb8680(S_00eb8680_Obj* other, unsigned char* a2, unsigned char* a3, void* a4, unsigned count, int k1,
+    bool NiOBBLeaf_TestCollision(S_00eb8680_Obj* other, unsigned char* a2, unsigned char* a3, void* a4, unsigned count, int k1,
                       int k2);
 };
 
 // @fnv 0x00eb8680
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiOBBLeaf::TestCollision | NiOBBLeaf.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pTestNode, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1
-bool S_00eb8680_Obj::FUN_00eb8680(S_00eb8680_Obj* other, unsigned char* pDataA, unsigned char* pDataB, void* a4,
+bool S_00eb8680_Obj::NiOBBLeaf_TestCollision(S_00eb8680_Obj* other, unsigned char* pDataA, unsigned char* pDataB, void* a4,
                                   unsigned count, int k1, int k2)
 {
     if (k1 != unk88)
@@ -226,7 +227,7 @@ bool S_00eb8680_Obj::FUN_00eb8680(S_00eb8680_Obj* other, unsigned char* pDataA, 
         other->sub.UpdateWorldBounds(pDataB + 0x68);
         other->unk88 = k2;
     }
-    if (!sub.FUN_00eba680(&other->sub))
+    if (!sub.NiOBBox_TestIntersection(&other->sub))
         return false;
     if (other->vfn1() || count == 0 || (!other->unk80 && !other->unk84))
         return true;
@@ -302,7 +303,7 @@ struct S_00eb8790_Volume
     int unk74;
     int unk78;
     void UpdateWorldBounds(const S_00eb8790_Transform& transform);
-    int FUN_00eba680(const S_00eb8790_Volume& other);
+    int NiOBBox_TestIntersection(const S_00eb8790_Volume& other);
 };
 
 struct S_00eb8790_Node
@@ -310,7 +311,7 @@ struct S_00eb8790_Node
     virtual void v0();
     virtual bool isLeaf();
     virtual void v2();
-    virtual int FUN_00eb8790(S_00eb8790_Node* other, int a1, int a2, S_00eb8790_Body* bodyA, S_00eb8790_Body* bodyB,
+    virtual int NiOBBLeaf_FindCollisions(S_00eb8790_Node* other, int a1, int a2, S_00eb8790_Body* bodyA, S_00eb8790_Body* bodyB,
                              int a5, int depth, int stampA, int stampB, int a9);
 
     int FUN_00eb85d0(S_00eb8790_Node* other, int a1, int a2, S_00eb8790_Body* bodyA, S_00eb8790_Body* bodyB, int a9);
@@ -323,9 +324,10 @@ struct S_00eb8790_Node
 };
 
 // @fnv 0x00eb8790
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiOBBLeaf::FindCollisions | NiOBBLeaf.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pTestNode, pkRoot0, pkRoot1, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth, uiChangeStamp0, uiChangeStamp1, bCollision
-int S_00eb8790_Node::FUN_00eb8790(S_00eb8790_Node* other, int a1, int a2, S_00eb8790_Body* bodyA,
+int S_00eb8790_Node::NiOBBLeaf_FindCollisions(S_00eb8790_Node* other, int a1, int a2, S_00eb8790_Body* bodyA,
                                   S_00eb8790_Body* bodyB, int a5, int depth, int stampA, int stampB, int a9)
 {
     if (stampA != m_stamp)
@@ -338,17 +340,17 @@ int S_00eb8790_Node::FUN_00eb8790(S_00eb8790_Node* other, int a1, int a2, S_00eb
         other->m_iBufferSize.UpdateWorldBounds(bodyB->m_kMotionTransform);
         other->m_stamp = stampB;
     }
-    if (!m_iBufferSize.FUN_00eba680(other->m_iBufferSize))
+    if (!m_iBufferSize.NiOBBox_TestIntersection(other->m_iBufferSize))
         return 0;
     if (!other->isLeaf())
     {
         if (depth && (other->m_childA || other->m_childB))
         {
-            int result = FUN_00eb8790(other->m_childA, a1, a2, bodyA, bodyB, a5, depth - 1, stampA, stampB, a9);
+            int result = NiOBBLeaf_FindCollisions(other->m_childA, a1, a2, bodyA, bodyB, a5, depth - 1, stampA, stampB, a9);
             if (result >= 1)
                 return result;
             S_00eb8790_Node* pChildB = other->m_childB;
-            result = FUN_00eb8790(pChildB, a1, a2, bodyA, bodyB, a5, depth - 1, stampA, stampB, a9);
+            result = NiOBBLeaf_FindCollisions(pChildB, a1, a2, bodyA, bodyB, a5, depth - 1, stampA, stampB, a9);
             if (result >= 1)
                 return result;
             return 0;
@@ -398,7 +400,7 @@ void ComputeBarycentric(const Vec3f* apVertex0, const Vec3f* apVertex1, const Ve
 
 // @fnv 0x00ee8990
 // pdb: NiObject::StreamCanSkip | NiObject.obj | fnv360_0721_beta, vtable, medium
-bool FUN_00ee8990()
+bool NiObject_StreamCanSkip()
 {
     return false;
 }
@@ -548,14 +550,15 @@ struct Obj5
 
 struct FUN_00eb8930_cls : Owner
 {
-    int FUN_00eb8930(Vec3* a1, Vec3* a2, Rec* a3, unsigned char* out, Obj5* a5, int a6);
+    int NiOBBLeaf_FindIntersections(Vec3* a1, Vec3* a2, Rec* a3, unsigned char* out, Obj5* a5, int a6);
 };
 
 // Calls an intersection helper and, on success, stores its returned point and parameter in a node, with an optional triangle normal.
 // @fnv 0x00eb8930
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiOBBLeaf::FindIntersections | NiOBBLeaf.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: origin, dir, pick, bIntersects, pObj, uiChangeStamp
-int FUN_00eb8930_cls::FUN_00eb8930(Vec3* a1, Vec3* a2, Rec* apRec, unsigned char* pOutHit, Obj5* apObj5, int a6)
+int FUN_00eb8930_cls::NiOBBLeaf_FindIntersections(Vec3* a1, Vec3* a2, Rec* apRec, unsigned char* pOutHit, Obj5* apObj5, int a6)
 {
     if (a6 != m_88)
     {
@@ -1170,7 +1173,7 @@ struct Point3
     }
 };
 
-extern "C" __declspec(noalias) int __cdecl FUN_00eb8250(S_00eb8250_Edges*, S_00eb8250_Tri*, const Point3&, float,
+extern "C" __declspec(noalias) int __cdecl IntersectTriangleEdges(S_00eb8250_Edges*, S_00eb8250_Tri*, const Point3&, float,
                                                         float*, Point3*);
 struct PhysObjInfo
 {
@@ -1221,11 +1224,11 @@ int ComputeContactTime(PhysObj_eb83b0* apObjA, PhysObj_eb83b0* apObjB, float* pf
     Point3 vContactA, vContactB;
     Point3 relativeVelocity;
     relativeVelocity = pInfoA->velocity - *velocityB;
-    int hitA = FUN_00eb8250((S_00eb8250_Edges*)&apObjA->m_8c, (S_00eb8250_Tri*)&apObjB->m_8c, relativeVelocity,
+    int hitA = IntersectTriangleEdges((S_00eb8250_Edges*)&apObjA->m_8c, (S_00eb8250_Tri*)&apObjB->m_8c, relativeVelocity,
                             duration, &timeA, &vContactA);
     float timeB = 3.402823466e+38F;
     relativeVelocity = *velocityB - pInfoA->velocity;
-    int hitB = FUN_00eb8250((S_00eb8250_Edges*)&apObjB->m_8c, (S_00eb8250_Tri*)&apObjA->m_8c, relativeVelocity,
+    int hitB = IntersectTriangleEdges((S_00eb8250_Edges*)&apObjB->m_8c, (S_00eb8250_Tri*)&apObjA->m_8c, relativeVelocity,
                             duration, &timeB, &vContactB);
     if (hitA)
     {

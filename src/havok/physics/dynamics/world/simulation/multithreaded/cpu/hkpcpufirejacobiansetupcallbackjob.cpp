@@ -318,9 +318,9 @@ struct S_00d94c40_JobQueue
     void ProcessCallback(S_00d94c40_Job* finishedJob, S_00d94c40_Job& jobOut, int waitStatus);
 };
 
-void __cdecl FUN_00d92900(S_00d94c40_Data* data, S_00d94c40_Input* input, S_00d94c40_Node* node, int mode);
+void __cdecl DestroySetting_sRSMFacialHair(S_00d94c40_Data* data, S_00d94c40_Input* input, S_00d94c40_Node* node, int mode);
 
-// For each callback, fills input from its constraint and runs FUN_00d92900 and/or update per its flags, frees the array, then calls jobQueue->ProcessCallback.
+// For each callback, fills input from its constraint and runs DestroySetting_sRSMFacialHair and/or update per its flags, frees the array, then calls jobQueue->ProcessCallback.
 // @f3 0x00a23c30
 struct JobAt8_v1 {
     int _a;

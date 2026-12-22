@@ -7,7 +7,7 @@
 // @fnv 0x00d4e580
 // pdb: hkpWheelConstraintData::getRuntimeInfo | hkpWheelConstraintData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: wantRuntime, infoOut
-void __stdcall FUN_00d4e580(char a1, int* a2)
+void __stdcall hkpWheelConstraintData_getRuntimeInfo(char a1, int* a2)
 {
     if (a1)
     {
@@ -21,7 +21,7 @@ void __stdcall FUN_00d4e580(char a1, int* a2)
     }
 }
 
-void* __cdecl FUN_00d21a60(void* a, int b, int c);
+void* __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int c);
 struct FUN_00d4e560 : public hkpWheelConstraintData
 {
     void* __thiscall PopulateInfo(int ai);
@@ -31,12 +31,13 @@ struct FUN_00d4e560 : public hkpWheelConstraintData
 // pdb params: infoOut
 void* __thiscall FUN_00d4e560::PopulateInfo(int aiIndex)
 {
-    return FUN_00d21a60(&m_kBridgeAtoms, 0x124, aiIndex);
+    return hkpConstraintData_getConstraintInfoUtil(&m_kBridgeAtoms, 0x124, aiIndex);
 }
 
 // @fnv 0x00d4e5b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpWheelConstraintData::getType | hkpWheelConstraintData.obj | tesv_win, objrun_sim, low
-int __cdecl FUN_00d4e5b0()
+int __cdecl hkpWheelConstraintData_getType()
 {
     return 9;
 }

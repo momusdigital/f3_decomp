@@ -4,18 +4,18 @@
 // src/staging/blk_00d20000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 void __cdecl FUN_00d365d0();
-extern "C" void __cdecl FUN_00d36b70();
+extern "C" void __cdecl hkpListAgent_createListBAgent();
 extern "C" void __cdecl QueryClosestPoints();
 extern "C" void __cdecl hkpShapeCollectionAgent_staticGetClosestPoints();
 void __cdecl hkpListAgent_initAgentFunc(void* apObject);
 void CreateRetObj();
-void FUN_00d3d3e0();
+void hkpSphereTriangleAgent_staticGetPenetrations();
 void FUN_00d3d8c0();
-void FUN_00daf8e0();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 void __cdecl CreateTargetAgent(void);
 void __cdecl QueryD3DCollector(void);
-void __cdecl FUN_00d3e110(void);
-void __cdecl FUN_00d3ac80(void);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_8(void);
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6(void);
 struct CollisionAgentFunctionTable {
     void* a;
     void* b;
@@ -27,11 +27,11 @@ struct CollisionAgentFunctionTable {
 struct Agent {
     void FUN_00cfbbe0(CollisionAgentFunctionTable*, int, int);
 };
-void __cdecl FUN_00d2e970();
-void __cdecl FUN_00d2e9b0();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints();
 void __cdecl FUN_00d2daf0();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations();
-void __cdecl FUN_00d31110();
+void __cdecl hkpBvTreeAgent_staticGetClosestPoints();
 void __cdecl FUN_00d2f0d0();
 void __cdecl CreateAgentForBodyPair();
 struct D28030FixedArray {
@@ -111,11 +111,11 @@ struct IntArrayStub
     }
 };
 typedef void (__cdecl *D2F2C0Func)();
-void __cdecl FUN_00d2e970();
-void __cdecl FUN_00d2e9b0();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints();
 void __cdecl FUN_00d2daf0();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations();
-void __cdecl FUN_00d31110();
+void __cdecl hkpBvTreeAgent_staticGetClosestPoints();
 void __cdecl FUN_00d2f0d0();
 void __cdecl CreateAgentForBodyPair();
 extern float DAT_0104da48;
@@ -154,13 +154,13 @@ public:
 extern int DAT_010ce81c;
 typedef void (*CallbackD3D)();
 void CreateRetObj();
-void FUN_00d3d3e0();
+void hkpSphereTriangleAgent_staticGetPenetrations();
 void FUN_00d3d8c0();
-void FUN_00daf8e0();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 void CreateTargetAgent();
 void QueryD3DCollector();
-void FUN_00d3e110();
-void FUN_00d3ac80();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_8();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 struct AgentFuncsD3D {
     AgentFuncsD3D() : m_bA(false), m_bB(false) {}
 
@@ -174,9 +174,9 @@ struct AgentFuncsD3D {
 static void InitFuncsB(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateRetObj;
-    pkFuncs->m_pfnB = FUN_00d3d3e0;
+    pkFuncs->m_pfnB = hkpSphereTriangleAgent_staticGetPenetrations;
     pkFuncs->m_pfnC = FUN_00d3d8c0;
-    pkFuncs->m_pfnD = FUN_00daf8e0;
+    pkFuncs->m_pfnD = hkpIterativeLinearCastAgent_staticLinearCast;
     pkFuncs->m_bA = false;
     pkFuncs->m_bB = false;
 }
@@ -184,8 +184,8 @@ static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateTargetAgent;
     pkFuncs->m_pfnB = QueryD3DCollector;
-    pkFuncs->m_pfnC = FUN_00d3e110;
-    pkFuncs->m_pfnD = FUN_00d3ac80;
+    pkFuncs->m_pfnC = hkpSymmetricAgentLinearCast_staticGetClosestPoints_8;
+    pkFuncs->m_pfnD = hkpSymmetricAgentLinearCast_staticLinearCast_6;
     pkFuncs->m_bA = true;
     pkFuncs->m_bB = false;
 }
@@ -209,13 +209,13 @@ extern float DAT_0104da48;
 extern unsigned char DAT_010ce7fc;
 typedef void (*CallbackD3D)();
 void CreateRetObj();
-void FUN_00d3d3e0();
+void hkpSphereTriangleAgent_staticGetPenetrations();
 void FUN_00d3d8c0();
-void FUN_00daf8e0();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 void CreateTargetAgent();
 void QueryD3DCollector();
-void FUN_00d3e110();
-void FUN_00d3ac80();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_8();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 struct D390Callback {
     virtual void method00();
     virtual void method04();
@@ -275,7 +275,7 @@ public:
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    void FUN_00d24660() throw();
+    void BGSPickupPutdownSounds_Destructor() throw();
 
     static void operator delete(void* p) throw()
     {
@@ -725,7 +725,7 @@ struct D36B70_Heap
     virtual void v0();
     virtual void* AllocateMemoryBlock(int numBytes);
 };
-struct FUN_00d36b20
+struct hkpListAgent_Constructor
 {
     void* unk00;
     unsigned short m_usMemSizeAndFlags;
@@ -739,13 +739,13 @@ struct FUN_00d36b20
     static __forceinline void* operator new(unsigned int size) throw()
     {
         AllocationManager* manager = FUN_00c85750();
-        FUN_00d36b20* object = static_cast<FUN_00d36b20*>(static_cast<D36B70_Heap*>(manager->allocator)->AllocateMemoryBlock(size));
+        hkpListAgent_Constructor* object = static_cast<hkpListAgent_Constructor*>(static_cast<D36B70_Heap*>(manager->allocator)->AllocateMemoryBlock(size));
         object->m_usMemSizeAndFlags = (unsigned short)size;
         return object;
     }
-    FUN_00d36b20(int param1, int param2, int* param3, int param4) throw();
+    hkpListAgent_Constructor(int param1, int param2, int* param3, int param4) throw();
 };
-FUN_00d36b20* FUN_00d36b70(int param1, int param2, int* param3, int param4);
+hkpListAgent_Constructor* hkpListAgent_createListBAgent(int param1, int param2, int* param3, int param4);
 #include <xmmintrin.h>
 class hkpCdBody;
 class CollisionAgentContext;
@@ -756,7 +756,7 @@ struct hkpCdBodyPairCollector {
 };
 template<class Agent> class hkpSymmetricAgent : public Agent {
 public:
-    void FUN_00d36d20(const hkpCdBody&, const hkpCdBody&,
+    void hkpSymmetricAgentLinearCast_getPenetrations_5(const hkpCdBody&, const hkpCdBody&,
                      const CollisionAgentContext&, hkpCdBodyPairCollector&);
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1315,7 +1315,7 @@ struct S00d386c0_CdPointCollector
 // follow the SDK's inline code for the x87 build. The function's own body and the body of its inline
 // closest-point helper are written from the game's code; local names and the order of the statements follow the
 // debug records of the SDK's library object.
-// The unit declares this function as FUN_00d386c0 with its own stand-in parameter types; the definition keeps
+// The unit declares this function as hkpSphereTriangleAgent_staticGetClosestPoints with its own stand-in parameter types; the definition keeps
 // that declaration and sees the parameters as the Havok types through inline casts at each use.
 // The timer reads the clock with the project's accepted two-instruction block (kit/compiler_tips.md, "Timer slot
 // still off"), as the SDK's own inline timer code does; it is the only difference from the plain counter-read
@@ -1587,7 +1587,7 @@ enum ClosestPointTriangleStatus
 };
 
 // setupClosestPointTriangleCache
-void __cdecl FUN_0096fbc0(const hkVector4* tri, ClosestPointTriangleCache& cache);
+void __cdecl hkpCollideTriangleUtil_setupClosestPointTriangleCache(const hkVector4* tri, ClosestPointTriangleCache& cache);
 
 // closestPointTriangle
 ClosestPointTriangleStatus __cdecl hkpCollideTriangleUtil_closestPointTriangle(const hkVector4& position, const hkVector4* tri,
@@ -1661,7 +1661,7 @@ __forceinline hkpSphereTriangleAgent::ClosestPointResult hkpSphereTriangleAgent:
 // hkpSphereTriangleAgent::staticGetClosestPoints, under the name and parameter types the unit declares for it
 // pdb: hkpSphereTriangleAgent::staticGetClosestPoints | hkpSphereTriangleAgent.obj | fnv360_1110_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d386c0(const S00d386c0_CdBody& bodyA, const S00d386c0_CdBody& bodyB, const S00d386c0_CollisionInput& input, S00d386c0_CdPointCollector& collector)
+void __cdecl hkpSphereTriangleAgent_staticGetClosestPoints(const S00d386c0_CdBody& bodyA, const S00d386c0_CdBody& bodyB, const S00d386c0_CollisionInput& input, S00d386c0_CdPointCollector& collector)
 {
     namespace hk = f3m_009c7730;
 
@@ -1680,7 +1680,7 @@ void __cdecl FUN_00d386c0(const S00d386c0_CdBody& bodyA, const S00d386c0_CdBody&
     hk::hkpCollideTriangleUtil::ClosestPointTriangleCache cache;
     {
         const hk::hkpTriangleShape* triB = static_cast<const hk::hkpTriangleShape*>(hk::asCdBody(bodyB).getShape());
-        hk::hkpCollideTriangleUtil::FUN_0096fbc0(triB->getVertices(), cache);
+        hk::hkpCollideTriangleUtil::hkpCollideTriangleUtil_setupClosestPointTriangleCache(triB->getVertices(), cache);
     }
 
     hk::hkpCdPoint event(hk::asCdBody(bodyA), hk::asCdBody(bodyB));

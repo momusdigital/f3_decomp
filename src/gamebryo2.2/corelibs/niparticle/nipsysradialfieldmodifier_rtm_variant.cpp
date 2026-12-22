@@ -24,7 +24,7 @@ struct NiPSysFieldModifier
 struct NiPSysRadialFieldModifier : NiPSysFieldModifier
 {
     float _30;
-    void FUN_00c27770(NiStream&);
+    void NiPSysRadialFieldModifier_SaveBinary(NiStream&);
 };
 struct NiPSysPositionModifier
 {
@@ -43,7 +43,7 @@ struct FUN_00c31ff0 : NiPSysPositionModifier
     FUN_00c31ff0();
 };
 extern "C" char __stdcall FUN_00c32060(void*);
-unsigned char __stdcall FUN_00c285a0(void* p);
+unsigned char __stdcall BSMultiBoundAABB_RegisterStreamables(void* p);
 struct S_00c28a90_Arr
 {
     int unk00;
@@ -52,8 +52,8 @@ struct S_00c28a90_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 struct S_00c28a90_Base
 {
@@ -69,11 +69,11 @@ struct S_00c28a90_Base
     int unk24;
     int unk28;
     int unk2c;
-    void FUN_00c322b0(S_00c28a90_Arr* a);
+    void NiPSysFieldModifier_GetViewerStrings(S_00c28a90_Arr* a);
 };
 extern const char* DAT_012026b0;
-char* __cdecl FUN_00a7d330(const char* s);
-char* __cdecl FUN_00a7d550(const char* name, float value);
+char* __cdecl NiGetViewerString_2(const char* s);
+char* __cdecl NiGetViewerString_10(const char* name, float value);
 struct S_00c28a90 : S_00c28a90_Base
 {
     float m30;
@@ -83,8 +83,8 @@ __forceinline void S_00c28a90_Add(S_00c28a90_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
-    a->FUN_0096ae90(i, s);
+        a->NiTArray_SetSize(i + a->growBy);
+    a->NiTArray_SetAt_4(i, s);
 }
 struct NiPoint3
 {
@@ -211,7 +211,7 @@ struct FieldMod
 };
 
 extern int DAT_010be99c;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct RadialFieldObject_00c285d0 : FUN_00c31ff0
 {
@@ -230,7 +230,7 @@ struct RadialFieldObject_00c285d0 : FUN_00c31ff0
 struct FUN_00c285d0_cls
 {
     int unk0;
-    void FUN_00c32020(void* obj, unsigned int a1);
+    void NiPSysFieldModifier_CopyMembers(void* obj, unsigned int a1);
     void* NiPSysRadialFieldModifier_CreateClone(unsigned int a1);
 };
 
@@ -238,7 +238,7 @@ struct FUN_00c285d0_cls
 // pdb: NiPSysRadialFieldModifier::CreateClone | NiPSysRadialFieldModifier.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc + skyrim(caller_sim), high
 void* FUN_00c285d0_cls::NiPSysRadialFieldModifier_CreateClone(unsigned int a1)
 {
-    RadialFieldObject_00c285d0* p = new (FUN_00aa13e0(0x34)) RadialFieldObject_00c285d0;
-    FUN_00c32020(p, a1);
+    RadialFieldObject_00c285d0* p = new (NiMemObject_OperatorNew(0x34)) RadialFieldObject_00c285d0;
+    NiPSysFieldModifier_CopyMembers(p, a1);
     return p;
 }

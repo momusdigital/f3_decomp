@@ -12,14 +12,14 @@ struct Stream;
 struct Node;
 struct Options;
 
-void __cdecl FUN_00943960(Stream&, const char* format, ...);
+void __cdecl hkOstream_printf(Stream&, const char* format, ...);
 int __cdecl hkString_strCmp(const char* lhs, const char* rhs);
 void __cdecl FUN_00923500(void* dst, int value, int count);
-void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
-void __cdecl FUN_00a8d350(Node* sum, Node* frame);
-void __cdecl FUN_00a8c550(Stream&, Node*, int depth, float factor);
-void __cdecl FUN_00a8d310(Node*, Node*, int destTimer, int sourceTimer, float smoothing);
-void __cdecl FUN_00a8ccf0(Node*, int numThreads, int numSpus, Stream&, Options&);
+void __cdecl hkArrayUtil__reserve(void* array, int capacity, int elementSize);
+void __cdecl hkMakeSumRecursive(Node* sum, Node* frame);
+void __cdecl hkWriteRec(Stream&, Node*, int depth, float factor);
+void __cdecl hkMonitorStreamAnalyzer_mergeTreesForCombinedThreadSummary(Node*, Node*, int destTimer, int sourceTimer, float smoothing);
+void __cdecl hkMonitorStreamAnalyzer_showCombinedThreadSummaryForSingleFrame(Node*, int numThreads, int numSpus, Stream&, Options&);
 
 struct FreeList {
     struct Entry { Entry* next; };
@@ -56,17 +56,17 @@ struct ThreadMemory {
     static ThreadMemory* get() {
         return static_cast<ThreadMemory*>(TlsGetValue(DAT_010f3170));
     }
-    void* FUN_008f6800(int row, int memoryClass);
-    void FUN_008f6890(int row, void* p, int memoryClass);
-    void FUN_008f6d90(void* p, int bytes, int memoryClass);
+    void* hkThreadMemory_onRowEmpty(int row, int memoryClass);
+    void hkThreadMemory_onRowFull(int row, void* p, int memoryClass);
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int memoryClass);
 
     void* allocateNode() {
         if (void* p = rows[6].take()) return p;
-        return FUN_008f6800(6, 0x1b);
+        return hkThreadMemory_onRowEmpty(6, 0x1b);
     }
     void releaseNode(void* p) {
         if (rows[6].count >= maxFreeCount)
-            FUN_008f6890(6, p, 0x1b);
+            hkThreadMemory_onRowFull(6, p, 0x1b);
         else
             rows[6].put(p);
     }
@@ -84,7 +84,7 @@ struct NodeArray {
         const int capacity = getCapacity();
         if (capacity < n) {
             int doubled = 2 * capacity;
-            FUN_00901e90(this, n < doubled ? doubled : n, sizeof(Node*));
+            hkArrayUtil__reserve(this, n < doubled ? doubled : n, sizeof(Node*));
         }
     }
     void setSize(int n) {
@@ -94,7 +94,7 @@ struct NodeArray {
     void releaseMemory() {
         if (!(capacityAndFlags & 0x80000000)) {
             int capacity = getCapacity();
-            ThreadMemory::get()->FUN_008f6d90(data, capacity * sizeof(Node*), 0x17);
+            ThreadMemory::get()->hkThreadMemory_deallocateChunk(data, capacity * sizeof(Node*), 0x17);
         }
     }
 };
@@ -110,7 +110,7 @@ struct Node {
     enum Type { Timer, Directory, Single } type;
 
     Node* FUN_00a8d060(Node* parent, const char* name, Type type);
-    void FUN_00a8d0f0();
+    void hkMonitorStreamAnalyzer_Node_Destructor();
 };
 
 struct Options {
@@ -128,7 +128,7 @@ struct HkBool {
     HkBool(bool b) : value(b) {}
 };
 
-static Node* FUN_00a8c7a0(Node* root, const char* name, HkBool useFirstChild) {
+static Node* hkFindChildByName(Node* root, const char* name, HkBool useFirstChild) {
     for (int i = 0; i < root->children.getSize(); ++i) {
         if (!hkString_strCmp(name, root->children[i]->name))
             return root->children[i];
@@ -138,7 +138,7 @@ static Node* FUN_00a8c7a0(Node* root, const char* name, HkBool useFirstChild) {
     return 0;
 }
 
-static Node* FUN_00a8c800(Node* root, const char* name, const Node* previous) {
+static Node* hkFindNextChildByName(Node* root, const char* name, const Node* previous) {
     int i = 0;
     for (; i < root->children.getSize(); ++i) {
         if (root->children[i] == previous) break;
@@ -152,9 +152,9 @@ static Node* FUN_00a8c800(Node* root, const char* name, const Node* previous) {
 
 // pdb: hkMonitorStreamAnalyzer::writeStatisticsDetails | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, ustr, medium
 // pdb params: outstream, nodes, numThreads, numSpus, reportLevel, nodeIdForFrameOverview, showMultithreadedSummary
-void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, int aiSpuCount, int flags, const char* key, bool combineThreads)
+void __cdecl hkMonitorStreamAnalyzer_writeStatisticsDetails(Stream& stream, NodeArray* pArray, int aiThreadCount, int aiSpuCount, int flags, const char* key, bool combineThreads)
 {
-    FUN_00943960(stream, "Havok version: %s\n", "Havok-5.5.0-r1");
+    hkOstream_printf(stream, "Havok version: %s\n", "Havok-5.5.0-r1");
     if (pArray->size == 1)
     {
         float total = 0.0f;
@@ -169,40 +169,40 @@ void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, 
             {
                 do
                 {
-                    FUN_00a8d350(&sum, children->data[i]);
+                    hkMakeSumRecursive(&sum, children->data[i]);
                     i++;
                 } while (i < children->size);
             }
 
-            Node* node = FUN_00a8c7a0(&sum, key, true);
+            Node* node = hkFindChildByName(&sum, key, true);
             if (node)
             {
                 do
                 {
                     total += node->value[0] * time;
-                    node = FUN_00a8c800(&sum, key, node);
+                    node = hkFindNextChildByName(&sum, key, node);
                 } while (node);
             }
             if (total <= 0.0f)
                 total = 1000.0f;
             if (flags & 1)
             {
-                FUN_00943960(stream, "\n\n");
-                FUN_00943960(stream, "*********************************\n");
-                FUN_00943960(stream, "********** Total Times    *******\n");
-                FUN_00943960(stream, "*********************************\n");
-                FUN_00943960(stream, "Timers are added together\n");
-                FUN_00a8c550(stream, &sum, 0, time);
+                hkOstream_printf(stream, "\n\n");
+                hkOstream_printf(stream, "*********************************\n");
+                hkOstream_printf(stream, "********** Total Times    *******\n");
+                hkOstream_printf(stream, "*********************************\n");
+                hkOstream_printf(stream, "Timers are added together\n");
+                hkWriteRec(stream, &sum, 0, time);
             }
-            sum.FUN_00a8d0f0();
+            sum.hkMonitorStreamAnalyzer_Node_Destructor();
         }
         if (flags & 2)
         {
-            FUN_00943960(stream, "\n\n");
-            FUN_00943960(stream, "*********************************\n");
-            FUN_00943960(stream, "********** Per Frame Time *******\n");
-            FUN_00943960(stream, "*********************************\n");
-            FUN_00943960(stream, "Ascii Art all frames overview\n");
+            hkOstream_printf(stream, "\n\n");
+            hkOstream_printf(stream, "*********************************\n");
+            hkOstream_printf(stream, "********** Per Frame Time *******\n");
+            hkOstream_printf(stream, "*********************************\n");
+            hkOstream_printf(stream, "Ascii Art all frames overview\n");
             char bar[50];
 
             FUN_00923500(bar, 0x20, 0x28);
@@ -215,14 +215,14 @@ void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, 
                     continue;
                 float time = 0.0f;
                 const char* name = "Unknown";
-                Node* t = FUN_00a8c7a0(pThread, key, true);
+                Node* t = hkFindChildByName(pThread, key, true);
                 if (t)
                 {
                     do
                     {
                         time += t->value[0];
                         name = t->name;
-                        t = FUN_00a8c800(pThread, key, t);
+                        t = hkFindNextChildByName(pThread, key, t);
                     } while (t);
                 }
                 float pct = time * 20.0 / total;
@@ -242,8 +242,8 @@ void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, 
                 for (; marker < column; ++marker) *p++ = ' ';
                 for (; column < 40; column += 4) *p++ = '\t';
                 *p = 0;
-                FUN_00943960(stream, bar);
-                FUN_00943960(stream, "%i %-12s %f\n", row, name, (double)time);
+                hkOstream_printf(stream, bar);
+                hkOstream_printf(stream, "%i %-12s %f\n", row, name, (double)time);
             }
         }
     }
@@ -257,10 +257,10 @@ void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, 
             {
                 do
                 {
-                    FUN_00943960(stream, "\n");
-                    FUN_00943960(stream, "****************************************\n");
-                    FUN_00943960(stream, "****** Summary Frame:%i ******\n", iFrame);
-                    FUN_00943960(stream, "****************************************\n");
+                    hkOstream_printf(stream, "\n");
+                    hkOstream_printf(stream, "****************************************\n");
+                    hkOstream_printf(stream, "****** Summary Frame:%i ******\n", iFrame);
+                    hkOstream_printf(stream, "****************************************\n");
                     NodeArray arr;
                     arr.data = 0;
                     arr.size = 0;
@@ -277,7 +277,7 @@ void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, 
                         arr.data[k] = obj;
                         Node* pThread = pArray->data[k];
                         if (pThread->children.size > iFrame)
-                            FUN_00a8d350(arr.data[k], pThread->children.data[iFrame]);
+                            hkMakeSumRecursive(arr.data[k], pThread->children.data[iFrame]);
                     }
                     int m = 1;
                     Options cfg;
@@ -287,14 +287,14 @@ void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, 
                     cfg.displayPartialTree = 0;
                     
                     for (; m < arr.size; m++)
-                        FUN_00a8d310(arr.data[0], arr.data[m], m, 0, 0.0f);
-                    FUN_00a8ccf0(arr.data[0], aiThreadCount, aiSpuCount, stream, cfg);
+                        hkMonitorStreamAnalyzer_mergeTreesForCombinedThreadSummary(arr.data[0], arr.data[m], m, 0, 0.0f);
+                    hkMonitorStreamAnalyzer_showCombinedThreadSummaryForSingleFrame(arr.data[0], aiThreadCount, aiSpuCount, stream, cfg);
                     for (int k = 0; k < pArray->size; k++)
                     {
                         Node* obj = arr.data[k];
                         if (obj)
                         {
-                            obj->FUN_00a8d0f0();
+                            obj->hkMonitorStreamAnalyzer_Node_Destructor();
                             ThreadMemory::get()->releaseNode(obj);
                         }
                     }
@@ -321,16 +321,16 @@ void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, 
                             {
                                 Node sum2;
                                 sum2.FUN_00a8d060(0, "Sum", Node::Directory);
-                                FUN_00a8d350(&sum2, pThread->children.data[frameIndex]);
-                                FUN_00943960(stream, "\n");
-                                FUN_00943960(stream, "****************************************\n");
-                                FUN_00943960(stream, "****** Summary Frame:%i Thread:%i ******\n", frameIndex, threadIndex);
-                                FUN_00943960(stream, "****************************************\n");
+                                hkMakeSumRecursive(&sum2, pThread->children.data[frameIndex]);
+                                hkOstream_printf(stream, "\n");
+                                hkOstream_printf(stream, "****************************************\n");
+                                hkOstream_printf(stream, "****** Summary Frame:%i Thread:%i ******\n", frameIndex, threadIndex);
+                                hkOstream_printf(stream, "****************************************\n");
                                 Node* pTimer = pThread->children.data[frameIndex];
-                                FUN_00943960(stream, "%s\n", pTimer->name);
+                                hkOstream_printf(stream, "%s\n", pTimer->name);
                                 float one = 1.0f;
-                                FUN_00a8c550(stream, &sum2, 0, one);
-                                sum2.FUN_00a8d0f0();
+                                hkWriteRec(stream, &sum2, 0, one);
+                                sum2.hkMonitorStreamAnalyzer_Node_Destructor();
                             }
                             threadIndex++;
                         } while (threadIndex < pArray->size);
@@ -356,17 +356,17 @@ void __cdecl FUN_00a8e7b0(Stream& stream, NodeArray* pArray, int aiThreadCount, 
                         Node* pThread = pArray->data[threadIndex];
                         if (detailIndex < pThread->children.size)
                         {
-                            FUN_00943960(stream, "\n\n");
-                            FUN_00943960(stream, "***************************************\n");
+                            hkOstream_printf(stream, "\n\n");
+                            hkOstream_printf(stream, "***************************************\n");
                             if (threadIndex < aiThreadCount)
-                                FUN_00943960(stream, "***** Details Frame-%i Thread:%i ******\n", detailIndex, threadIndex);
+                                hkOstream_printf(stream, "***** Details Frame-%i Thread:%i ******\n", detailIndex, threadIndex);
                             else
-                                FUN_00943960(stream, "***** Details Frame-%i Spu:%i ******\n", detailIndex,
+                                hkOstream_printf(stream, "***** Details Frame-%i Spu:%i ******\n", detailIndex,
                                              threadIndex - aiThreadCount);
-                            FUN_00943960(stream, "***************************************\n");
-                            FUN_00943960(stream, "%s\n", pThread->children.data[detailIndex]->name);
+                            hkOstream_printf(stream, "***************************************\n");
+                            hkOstream_printf(stream, "%s\n", pThread->children.data[detailIndex]->name);
                             float one = 1.0f;
-                            FUN_00a8c550(stream, pThread->children.data[detailIndex], 0, one);
+                            hkWriteRec(stream, pThread->children.data[detailIndex], 0, one);
                         }
                         threadIndex++;
                     } while (threadIndex < pArray->size);

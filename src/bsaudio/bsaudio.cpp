@@ -17,7 +17,7 @@ struct Stand {
     int unk00, unk04, unk08, unk0c;
     __int64 value;
     int context;
-    void FUN_0042fb60();
+    void QueuedCharacter_QueueModels();
 };
 extern __declspec(thread) int DAT_0117c298;
 extern Receiver* DAT_0107a104;
@@ -32,15 +32,15 @@ __forceinline ContextGuard::~ContextGuard()
 }
 }
 
-__if_not_exists(AudioUpdateStand) { struct AudioUpdateStand { void FUN_00ad7740(); }; }
+__if_not_exists(AudioUpdateStand) { struct AudioUpdateStand { void QueuedPlayer_QueueModels(); }; }
 
 // pdb: QueuedPlayer::QueueModels | ModelLoader.obj | fnv360_0822_retail, vtable, medium
-void AudioUpdateStand::FUN_00ad7740()
+void AudioUpdateStand::QueuedPlayer_QueueModels()
 {
     f3m_0042fda0::Stand* self = reinterpret_cast<f3m_0042fda0::Stand*>(this);
     f3m_0042fda0::ContextGuard guard(self->context);
     f3m_0042fda0::DAT_0107a104->FUN_00778640(static_cast<unsigned char>(self->value >> 16), self);
-    self->FUN_0042fb60();
+    self->QueuedCharacter_QueueModels();
 }
 
 // The project file declares AudioUpdateStand after this function; rename that later declaration so it cannot redefine the class above.
@@ -70,7 +70,7 @@ struct MemCtxGuard_00ad7740
 };
 struct AudioUpdateStand
 {
-    void FUN_00ad7740();
+    void QueuedPlayer_QueueModels();
 };
 
 namespace fnv_00ad7fa0 {
@@ -413,7 +413,7 @@ struct BSAudioSoundHandle
 };
 struct FUN_00ae5870_t
 {
-    BSAudioSoundHandle FUN_00ae5870(unsigned int, unsigned int);
+    BSAudioSoundHandle ShadowSceneNode_PreOnVisible(unsigned int, unsigned int);
 };
 extern __declspec(thread) int BSAudioThreadContext;
 __forceinline int BSAudioGetMemContext()
@@ -479,7 +479,7 @@ struct BSSoundHandleEx
 
 struct FUN_00ae5870_t
 {
-    BSSoundHandleEx FUN_00ae5870(unsigned int, unsigned int);
+    BSSoundHandleEx ShadowSceneNode_PreOnVisible(unsigned int, unsigned int);
 };
 
 }  // namespace fnv_00ad7620

@@ -47,11 +47,12 @@ struct FUN_004d7440_Class
     char _0[8];
     void* p8;
     void* pC;
-    void __thiscall FUN_004d7440();
+    void __thiscall ExteriorCellLoaderTask_Run();
 };
 // @f3 0x004c1150
+// name: medium confidence, the symbol link and a separate reading agree
 struct ReleaseTarget {
-    void FUN_004d81b0(int mode);
+    void TESObjectCELL_QueueReferences(int mode);
 };
 struct LinkedNode {
     unsigned int unk00, unk04, unk08;
@@ -61,11 +62,11 @@ struct LinkReceiver {
     void FUN_004c0fe0(LinkedNode* node);
 };
 // pdb: ExteriorCellLoaderTask::Run | ExteriorCellLoader.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: ExteriorCellLoader::~ExteriorCellLoader)
-void FUN_004d7440_Class::FUN_004d7440() {
+void FUN_004d7440_Class::ExteriorCellLoaderTask_Run() {
     ((LinkReceiver*)*(void**)((char*)this + 0x18))
         ->FUN_004c0fe0((LinkedNode*)*(void**)((char*)this + 0x1c));
     ((LinkedNode*)*(void**)((char*)this + 0x1c))
-        ->target->FUN_004d81b0(1);
+        ->target->TESObjectCELL_QueueReferences(1);
 }
 
 
@@ -246,7 +247,7 @@ class NiAVObject : public NiObject
 {
   public:
     void FUN_00450f90(bool bCulled);
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
     void Update(NiUpdateData& kUpdateData);
     NiFixedString& GetName();
 };
@@ -297,10 +298,10 @@ struct Node7
     virtual void v24(void*);
     void* FUN_006fa820();
 };
-struct FUN_004d9100
+struct NiTMapBase_ScalarDeletingDestructor_22
 {
-    FUN_004d9100(int, int);
-    virtual ~FUN_004d9100();
+    NiTMapBase_ScalarDeletingDestructor_22(int, int);
+    virtual ~NiTMapBase_ScalarDeletingDestructor_22();
     char pad[12];
     unsigned GetShortAtOffsetA();
     char** FUN_00877a30(unsigned);
@@ -312,13 +313,13 @@ const char* __fastcall FUN_00559450(void*);
 void __cdecl TESFurniture_GetMarkerEnabled(char*, const char*, unsigned);
 
 namespace fnv_004d80b0 {
-struct FUN_004d9100
+struct NiTMapBase_ScalarDeletingDestructor_22
 {
-    virtual ~FUN_004d9100();
+    virtual ~NiTMapBase_ScalarDeletingDestructor_22();
     unsigned int length;
     unsigned int capacity;
     void* elements;
-    FUN_004d9100(unsigned int initialCapacity, unsigned int growthCapacity);
+    NiTMapBase_ScalarDeletingDestructor_22(unsigned int initialCapacity, unsigned int growthCapacity);
     unsigned int GetShortAtOffsetA();
     void** FUN_00877a30(unsigned int index);
     void FUN_005e03d0();
@@ -340,10 +341,10 @@ namespace fnv_004d8a40 {
 
 const char* PrepareScriptMessage(const char* pcText, bool bFlag);
 
-struct FUN_004d9100
+struct NiTMapBase_ScalarDeletingDestructor_22
 {
-    FUN_004d9100(int aiInitialSize, int iGrowBy);
-    virtual ~FUN_004d9100();
+    NiTMapBase_ScalarDeletingDestructor_22(int aiInitialSize, int iGrowBy);
+    virtual ~NiTMapBase_ScalarDeletingDestructor_22();
     unsigned int GetShortAtOffsetA();
     const char** FUN_00877a30(unsigned int uiIndex);
     void FUN_005e03d0();
@@ -485,7 +486,7 @@ extern int(__stdcall* DAT_00fdf2a4)(unsigned int, int, int);
 class NiAVObject;
 struct FUN_004dc540_shell
 {
-    void FUN_004dc540(NiAVObject*);
+    void BSSimpleList_RemoveAll(NiAVObject*);
 };
 
 class BSAudio

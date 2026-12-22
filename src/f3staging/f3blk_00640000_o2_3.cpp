@@ -8,7 +8,7 @@ namespace f3m_006453a0 {
 struct Tile6453A0 {void FUN_00bee190(unsigned,float,int);};
 // pdb: HUDMainMenu::SetBrightness | HUDMainMenu.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apTile, aeBrightness
-void FUN_006453a0(Tile6453A0* tile,unsigned mode){switch(mode){case 2:tile->FUN_00bee190(0xff5,255.0f,1);break;case 1:case 3:tile->FUN_00bee190(0xff5,175.0f,1);break;case 4:tile->FUN_00bee190(0xff5,44.0f,1);case 5:tile->FUN_00bee190(0xff5,100.0f,1);break;default:tile->FUN_00bee190(0xff5,255.0f,1);}}
+void HUDMainMenu_SetBrightness(Tile6453A0* tile,unsigned mode){switch(mode){case 2:tile->FUN_00bee190(0xff5,255.0f,1);break;case 1:case 3:tile->FUN_00bee190(0xff5,175.0f,1);break;case 4:tile->FUN_00bee190(0xff5,44.0f,1);case 5:tile->FUN_00bee190(0xff5,100.0f,1);break;default:tile->FUN_00bee190(0xff5,255.0f,1);}}
 }   // namespace f3m_006453a0
 
 // @f3 0x00657580
@@ -20,8 +20,8 @@ struct Tile {
     int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24;
     Tile* unk28;
-    double FUN_00becf40(void* trait);
-    bool FUN_00becf80(int trait);
+    double Tile_GetFloat(void* trait);
+    bool Tile_IsTrue(int trait);
     bool FUN_00bee190(void* trait, float value, int update);
 };
 
@@ -29,16 +29,16 @@ struct SubList60 {
     int unk60; int unk64; int unk68; int unk6C;
     int unk70; int unk74; int unk78; int unk7C;
     int unk80; int unk84; int unk88; int unk8C;
-    void* FUN_00636fb0(Tile* tile);
-    void FUN_00655800(void (__cdecl *callback)(Tile*, int), int first, int last);
+    void* ListBox_GetDataFor(Tile* tile);
+    void ListBox_Traverse(void (__cdecl *callback)(Tile*, int), int first, int last);
 };
 
 struct SubList90 {
-    bool FUN_00655250(Tile* tile);
-    void FUN_006569d0(int flag);
+    bool ListBox_IsSelected_2(Tile* tile);
+    void ListBox_DeselectAll(int flag);
     void FUN_00655950(Tile* tile, int mode);
-    int FUN_006557c0();
-    void FUN_00655800(void (__cdecl *callback)(Tile*), int first, int last);
+    int LevelUpMenu_CountSelectedPerks();
+    void ListBox_Traverse(void (__cdecl *callback)(Tile*), int first, int last);
 };
 
 struct Obj51d {
@@ -135,8 +135,8 @@ extern void* DAT_01076904;
 extern void* DAT_010768e8;
 extern void* DAT_01076900;
 
-extern void __cdecl FUN_0061a730(int a);
-extern void __cdecl FUN_00657540(Tile* tile);
+extern void __cdecl Interface_PlayMenuSound(int a);
+extern void __cdecl LevelUpMenu_ResetPerksFunc(Tile* tile);
 extern void __cdecl LevelUpMenu_ResetSkillsFunc(Tile* tile, int val);
 
 class Manager {
@@ -156,34 +156,34 @@ public:
     SubList90 sub90;
 
     void FUN_00656ed0(Tile* tile);
-    bool FUN_00654d30();
-    void FUN_006551a0(Tile* tile);
-    void FUN_00656640(int idx);
+    bool LevelUpMenu_UpdatePointCounter();
+    void LevelUpMenu_SetDisplayString(Tile* tile);
+    void LevelUpMenu_SetCurrentPage(int idx);
 
-    bool FUN_00657580(int action, Tile* tile);
+    bool LevelUpMenu_DoClick(int action, Tile* tile);
 };
 
 // pdb: LevelUpMenu::DoClick | LevelUpMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiID, apTarget
-bool Manager::FUN_00657580(int action, Tile* tile) {
+bool Manager::LevelUpMenu_DoClick(int action, Tile* tile) {
     switch (action) {
     case 11: {
-        if (sub90.FUN_00655250(tile)) {
+        if (sub90.ListBox_IsSelected_2(tile)) {
             sub90.FUN_00655950(tile, 2);
             FUN_00656ed0(tile);
-        } else if (tile->FUN_00becf40(DAT_01076904) == DAT_00dbeb78) {
-            sub90.FUN_006569d0(1);
+        } else if (tile->Tile_GetFloat(DAT_01076904) == DAT_00dbeb78) {
+            sub90.ListBox_DeselectAll(1);
             sub90.FUN_00655950(tile, 0);
             FUN_00656ed0(tile);
         }
-        unk50[unk28] = sub90.FUN_006557c0();
+        unk50[unk28] = sub90.LevelUpMenu_CountSelectedPerks();
         unk04->FUN_00bee190(DAT_010768e8, (float)unk50[unk28], 1);
-        return FUN_00654d30();
+        return LevelUpMenu_UpdatePointCounter();
     }
     case 12:
     case 13: {
-        if (tile->FUN_00becf80(0xfa3)) {
-            void* item = sub60.FUN_00636fb0(tile->unk28);
+        if (tile->Tile_IsTrue(0xfa3)) {
+            void* item = sub60.ListBox_GetDataFor(tile->unk28);
             action = (action != 12) ? 1 : -1;
             unk50[unk28] += action;
             unk04->FUN_00bee190(DAT_010768e8, (float)unk50[unk28], 1);
@@ -192,11 +192,11 @@ bool Manager::FUN_00657580(int action, Tile* tile) {
             }
             float delta = (float)action;
             Tile* subTile = tile->unk28;
-            subTile->FUN_00bee190(DAT_01076900, (float)(subTile->FUN_00becf40(DAT_01076900) + delta), 1);
+            subTile->FUN_00bee190(DAT_01076900, (float)(subTile->Tile_GetFloat(DAT_01076900) + delta), 1);
             bool flag = false;
             DAT_0107a104->Set(item, (float)(DAT_0107a104->Get(item, flag) + delta));
-            FUN_006551a0(tile->unk28);
-            return FUN_00654d30();
+            LevelUpMenu_SetDisplayString(tile->unk28);
+            return LevelUpMenu_UpdatePointCounter();
         }
         break;
     }
@@ -205,30 +205,30 @@ bool Manager::FUN_00657580(int action, Tile* tile) {
     default:
         break;
     case 7: {
-        FUN_00656640(unk28 + 1);
+        LevelUpMenu_SetCurrentPage(unk28 + 1);
         return unk48->FUN_00bee190((void*)0xfc3, 0.0f, 1);
     }
     case 8: {
-        FUN_00656640(unk28 - 1);
+        LevelUpMenu_SetCurrentPage(unk28 - 1);
         return unk4C->FUN_00bee190((void*)0xfc3, 0.0f, 1);
     }
     case 6: {
         if (unk50[unk28] > 0) {
-            FUN_0061a730(1);
+            Interface_PlayMenuSound(1);
         }
         unk50[unk28] = 0;
         unk04->FUN_00bee190(DAT_010768e8, (float)unk50[unk28], 1);
         switch (unk28) {
         case 0:
-            sub60.FUN_00655800(LevelUpMenu_ResetSkillsFunc, 0, 0x7fffffff);
+            sub60.ListBox_Traverse(LevelUpMenu_ResetSkillsFunc, 0, 0x7fffffff);
             break;
         case 1:
-            sub90.FUN_00655800(FUN_00657540, 0, 0x7fffffff);
-            return FUN_00654d30();
+            sub90.ListBox_Traverse(LevelUpMenu_ResetPerksFunc, 0, 0x7fffffff);
+            return LevelUpMenu_UpdatePointCounter();
         default:
             break;
         }
-        return FUN_00654d30();
+        return LevelUpMenu_UpdatePointCounter();
     }
     }
 }

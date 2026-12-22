@@ -70,7 +70,7 @@ struct AllocHolder {
 };
 
 AllocHolder* __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(Allocator* allocator, void** data, unsigned int capacity, unsigned int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(Allocator* allocator, void** data, unsigned int capacity, unsigned int elemSize);
 
 struct S_d9bf30_Rec {
     int unk0; int unk4; int unk8; int unkc;
@@ -96,7 +96,7 @@ struct S_d9bf30_Words {
             if ((int)newSize >= (int)nc) {
                 nc = newSize;
             }
-            FUN_00c908c0(alloc, (void**)&m_data, nc, 2);
+            InitSetting_iMaxArrowsInQuiver(alloc, (void**)&m_data, nc, 2);
         }
 
         for (int i = (int)newSize - 1; i >= oldCount; --i) {
@@ -304,7 +304,7 @@ struct S_00d9d650_Router
 };
 
 namespace fnvc_adapt { S_00d9d650_Router& __cdecl FUN_00c85750(); }
-void __cdecl FUN_00c908c0(S_00d9d650_Heap& alloc, void* array, int reqCapacity, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00d9d650_Heap& alloc, void* array, int reqCapacity, int sizeElem);
 
 template <typename T>
 struct S_00d9d650_Array
@@ -336,7 +336,7 @@ struct S_00d9d650_Array
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(T));
         }
     }
     __forceinline void _setSize(S_00d9d650_Heap& alloc, int n)
@@ -412,7 +412,7 @@ template <class T> struct hkArray_d9c4 {
         int cap = m_iCapacityState & 0x3fffffff;
         if (cap < n) {
             int cap2 = 2 * cap;
-            FUN_00c908c0(heap, this, n < cap2 ? cap2 : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(heap, this, n < cap2 ? cap2 : n, sizeof(T));
         }
     }
     static void construct(T* p, int n)

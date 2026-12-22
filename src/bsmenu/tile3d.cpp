@@ -954,10 +954,10 @@ struct Geometry : PropHelper
     void FUN_00439410(TileShaderProperty*);
 };
 
-void* __cdecl FUN_00b55560(unsigned int);
+void* __cdecl BSShaderManager_GetShader(unsigned int);
 inline void* AllocateShader()
 {
-    void* result = FUN_00b55560(32);
+    void* result = BSShaderManager_GetShader(32);
     return result;
 }
 
@@ -1118,7 +1118,7 @@ class NiNode : public NiAVObject
     int unk94;
     int unk98;
     NiTArray<NiPtr<NiAVObject> > m_children;
-    void FUN_00a5a040();
+    void NiAVObject_UpdateProperties();
 };
 
 template <class T> class NiPtr
@@ -1193,7 +1193,7 @@ class Tile3DX
     const char* GetString(int id);
     bool hkBufferedStreamWriter_isOk(int id);
     void Set(int id, float value, bool b);
-    void FUN_00a07530(int a);
+    void cleanupLoadedObjecthkpMultiRayShape(int a);
     bool AttachController(NiAVObject* obj);
     void RemovePropertyRecursive(NiAVObject* obj);
     void ConvertShadersToTileShader(NiAVObject* obj);

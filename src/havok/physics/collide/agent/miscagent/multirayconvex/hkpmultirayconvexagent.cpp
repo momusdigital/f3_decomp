@@ -1,7 +1,7 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp)
 
-void FUN_00d374f0(int a, int b, int c, int d);
+void hkpMultiRayConvexAgent_staticGetPenetrations(int a, int b, int c, int d);
 
 struct FUN_00d37690_Class
 {
@@ -14,12 +14,12 @@ struct FUN_00d37690_Class
 // pdb: hkpMultiRayConvexAgent::getPenetrations | hkpMultiRayConvexAgent.obj | fnv360_0822_retail, vtable, high (was: ForwardToFunction)
 void __thiscall FUN_00d37690_Class::hkpMultiRayConvexAgent_getPenetrations(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
-    FUN_00d374f0(aiArg1, aiArg2, aiArg3, aiArg4);
+    hkpMultiRayConvexAgent_staticGetPenetrations(aiArg1, aiArg2, aiArg3, aiArg4);
 }
 
-void FUN_00d37860(int a, int b, int c, int d);
-void FUN_00d378a0(int a, int b, int c, int d);
-void FUN_00d37280(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(int a, int b, int c, int d);
+void hkpMultiRayConvexAgent_staticGetClosestPoints(int a, int b, int c, int d);
 
 struct Handler
 {
@@ -74,16 +74,16 @@ struct S_00d37860_Collector : S_00d37860_Base
     virtual void f1();
 };
 
-void FUN_00d374f0(void* b, void* a, void* c, S_00d37860_Collector* collector);
+void hkpMultiRayConvexAgent_staticGetPenetrations(void* b, void* a, void* c, S_00d37860_Collector* collector);
 
-// Builds a collector from filter and runs FUN_00d374f0 with b, a, c and the collector.
+// Builds a collector from filter and runs hkpMultiRayConvexAgent_staticGetPenetrations with b, a, c and the collector.
 // @fnv 0x00d37860
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::staticGetPenetrations | hkpMultiRayConvexAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d37860(void* a, void* b, void* c, int filter)
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5(void* a, void* b, void* c, int filter)
 {
     S_00d37860_Collector collector(filter);
-    FUN_00d374f0(b, a, c, &collector);
+    hkpMultiRayConvexAgent_staticGetPenetrations(b, a, c, &collector);
 }
 
 struct Payload
@@ -94,18 +94,18 @@ struct Payload
 };
 extern float DAT_0104da48;
 extern const char DAT_010ce7fc[];
-void FUN_00d37280(int, int, int, Payload*);
-// Builds a Payload from DAT_010ce7fc, DAT_0104da48 and d, then passes it with b, a and c to FUN_00d37280.
+void hkpMultiRayConvexAgent_staticGetClosestPoints(int, int, int, Payload*);
+// Builds a Payload from DAT_010ce7fc, DAT_0104da48 and d, then passes it with b, a and c to hkpMultiRayConvexAgent_staticGetClosestPoints.
 // @fnv 0x00d378a0
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::staticGetClosestPoints | hkpMultiRayConvexAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d378a0(int aiArg1, int aiArg2, int aiArg3, int aiId)
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(int aiArg1, int aiArg2, int aiArg3, int aiId)
 {
     Payload p;
     p.name = DAT_010ce7fc;
     p.value = DAT_0104da48;
     p.id = aiId;
-    FUN_00d37280(aiArg2, aiArg1, aiArg3, &p);
+    hkpMultiRayConvexAgent_staticGetClosestPoints(aiArg2, aiArg1, aiArg3, &p);
 }
 
 struct D376B0Allocator;
@@ -125,7 +125,7 @@ struct D376B0MemoryRouter
 };
 
 extern "C" D376B0MemoryRouter& __cdecl FUN_00c85750();
-void __cdecl FUN_00c908c0(D376B0Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(D376B0Allocator* alloc, void* array, int numElements, int sizeElem);
 
 class D376B0ReferencedObject
 {
@@ -162,7 +162,7 @@ struct D376B0IndexArray
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(unsigned short));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(unsigned short));
         }
         m_iElementCount = n;
     }
@@ -203,7 +203,7 @@ class FUN_00d376b0 : public D376B0Filter
 
 // Constructs a filter from a shape reference, sizing an index array to the shape's child count and filling it with 0xffff.
 // @f3 0x009bffd0
-void __cdecl FUN_00901e90(void* apArray, int aiCapacity, int aiElementSize);
+void __cdecl hkArrayUtil__reserve(void* apArray, int aiCapacity, int aiElementSize);
 // pdb: hkpMultiRayConvexAgent::hkpMultiRayConvexAgent | hkpMultiRayConvexAgent.obj | fnv360_0822_retail, uvref, high
 // pdb params: bodyA, bodyB, input, mgr
 FUN_00d376b0::FUN_00d376b0(const D376B0ShapeRef& shape, void* pUnused, void* unused1, void* userData)
@@ -217,7 +217,7 @@ FUN_00d376b0::FUN_00d376b0(const D376B0ShapeRef& shape, void* pUnused, void* unu
         {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00901e90(&arr, newSize, sizeof(unsigned short));
+            hkArrayUtil__reserve(&arr, newSize, sizeof(unsigned short));
         }
         arr.m_iElementCount = n;
         for (int i = 0; i < n; i++)

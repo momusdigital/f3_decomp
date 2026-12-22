@@ -6,8 +6,8 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00be0550
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
-struct AudioHeap { void FUN_0086ba60(void*); };
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
+struct AudioHeap { void MemoryManager_Deallocate(void*); };
 extern AudioHeap DAT_01090a78;
 namespace f3m_00be1400 {
 namespace f3m_00be1400_ns {
@@ -37,7 +37,7 @@ struct Vec {
     unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
     Iter begin() { return (Iter(first, this)); }
     Iter end() { return (Iter(last, this)); }
-    void FUN_00be0550(Iter where, unsigned int count, const Elem& val);
+    void std_vector__Insert_n_21(Iter where, unsigned int count, const Elem& val);
 };
 }}
 #include <vector>
@@ -57,7 +57,7 @@ struct Storage : std::vector<Elem>
 };
 }
 
-void f3m_00be1400::f3m_00be1400_ns::Vec::FUN_00be0550(
+void f3m_00be1400::f3m_00be1400_ns::Vec::std_vector__Insert_n_21(
     Iter where, unsigned count, const Elem& value)
 {
     AudioVectorInsert695::Storage* v = reinterpret_cast<AudioVectorInsert695::Storage*>(this);
@@ -79,13 +79,13 @@ void f3m_00be1400::f3m_00be1400_ns::Vec::FUN_00be0550(
             v->_Umove(where.ptr, v->_Mylast, current);
         } catch (...) {
             v->_Destroy(storage, current);
-            DAT_01090a78.FUN_0086ba60(storage);
+            DAT_01090a78.MemoryManager_Deallocate(storage);
             throw;
         }
         count += v->size();
         if (v->_Myfirst != 0) {
             v->_Destroy(v->_Myfirst, v->_Mylast);
-            DAT_01090a78.FUN_0086ba60(v->_Myfirst);
+            DAT_01090a78.MemoryManager_Deallocate(v->_Myfirst);
         }
         v->_Myend = storage + capacity;
         v->_Mylast = storage + count;

@@ -38,7 +38,7 @@ struct ArchiveObject {
 
     bool FUN_00bc95f0(const PathKey*, int*, int);
 
-    bool FUN_00bc97a0(int, PathKey*, int*, int, int);
+    bool Archive_FindFileInDirectory(int, PathKey*, int*, int, int);
 
     RefCountedArchive* RefCount() {
 
@@ -64,7 +64,7 @@ extern long (__stdcall *DAT_00d9b064)(long*);
 
 void* __cdecl ArchiveManager_TrimFileName(void*);
 
-void __cdecl FUN_00bccca0(void*, PathKey*, PathKey*);
+void __cdecl BSHash_MakeDirAndFile(void*, PathKey*, PathKey*);
 
 struct ScopedArchive {
 
@@ -102,7 +102,7 @@ struct ScopedArchive {
 
 // pdb: ArchiveManager::InvalidateFile | Archive.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apFileName
-bool __cdecl FUN_00bcb0e0(void* request)
+bool __cdecl ArchiveManager_InvalidateFile(void* request)
 
 {
 
@@ -116,7 +116,7 @@ bool __cdecl FUN_00bcb0e0(void* request)
 
         void* path = ArchiveManager_TrimFileName(request);
 
-        FUN_00bccca0(path, &groupKey, &entryKey);
+        BSHash_MakeDirAndFile(path, &groupKey, &entryKey);
 
         ArchiveLink* link = DAT_011786f0;
 
@@ -136,7 +136,7 @@ bool __cdecl FUN_00bcb0e0(void* request)
 
                     int entryIndex;
 
-                    if (archive->FUN_00bc97a0(group, &entryKey, &entryIndex, 0, 0)) {
+                    if (archive->Archive_FindFileInDirectory(group, &entryKey, &entryIndex, 0, 0)) {
 
                         ArchiveGroup* const& groups = archive->Groups();
 
@@ -178,16 +178,16 @@ struct FUN_00bc7610_Owner
     float* m_08;
     float* m_0c;
     unsigned char m_10;
-    float FUN_00bc7180();
-    void FUN_00bc7380(int flag);
-    float FUN_00bc7610();
+    float Random_Next_2();
+    void PosGen_Build(int flag);
+    float SymGen_Next();
 };
 
 // pdb: SymGen::Next | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-float FUN_00bc7610_Owner::FUN_00bc7610()
+float FUN_00bc7610_Owner::SymGen_Next()
 {
     if (m_10 != 0)
-        FUN_00bc7380(1);
+        PosGen_Build(1);
     int idx;
     float scale;
     float x;
@@ -196,7 +196,7 @@ float FUN_00bc7610_Owner::FUN_00bc7610()
     do
     {
         scale = 1.0f;
-        x = FUN_00bc7180();
+        x = Random_Next_2();
         if (x > 0.5f)
         {
             scale = -1.0f;
@@ -204,8 +204,8 @@ float FUN_00bc7610_Owner::FUN_00bc7610()
         }
         idx = (int)(x * m_04);
         float a = m_08[idx];
-        tmp = a + (m_08[idx + 1] - a) * FUN_00bc7180();
-        v = FUN_00bc7180() * m_0c[idx];
+        tmp = a + (m_08[idx + 1] - a) * Random_Next_2();
+        v = Random_Next_2() * m_0c[idx];
     } while (v >= m_0c[idx + 1] && v >= Slot3(tmp));
     return tmp * scale;
 }
@@ -396,7 +396,7 @@ struct FUN_00bd0770 {
  float minDistance,maxDistance; Point3 position; unsigned flags; float gain,frequency; unsigned unk230,unk234,unk238;
  FUN_00bd0770();
  ~FUN_00bd0770() { name=0;filename=0;minDistance=maxDistance=gain=frequency=0;flags=unk230=unk234=unk238=0; }
- FUN_00bd0770& FUN_00bd0830(const FUN_00bd0770&);
+ FUN_00bd0770& BSSoundInfo_OperatorAssign(const FUN_00bd0770&);
 };
 extern const Point3 DAT_0108ec68;
 FUN_00bd0770::FUN_00bd0770() {
@@ -405,7 +405,7 @@ FUN_00bd0770::FUN_00bd0770() {
  position=DAT_0108ec68;
  flags=0;gain=frequency=0.0f;unk230=unk234=unk238=0;
 }
-FUN_00bd0770& FUN_00bd0770::FUN_00bd0830(const FUN_00bd0770& b) {
+FUN_00bd0770& FUN_00bd0770::BSSoundInfo_OperatorAssign(const FUN_00bd0770& b) {
  nameBuffer[0]=0;filenameBuffer[0]=0;
  if(b.name){char* d=name;const char* s=b.name;while((*d++=*s++)!=0){}}
  if(b.filename){char* d=filename;const char* s=b.filename;while((*d++=*s++)!=0){}}
@@ -417,8 +417,8 @@ struct FUN_00bd0910 {
  FUN_00bd0910() { id=0;volume=0;flags=0;category=0;active=false; }
  FUN_00bd0910(unsigned i,unsigned f,float p,unsigned c,bool a) {id=i;volume=1;pitch=p;flags=f;category=c;active=a;}
  FUN_00bd0910(const FUN_00bd0910&);
- void SetDebug(FUN_00bd0770 value) {debug.FUN_00bd0830(value);}
- FUN_00bd0910& operator=(const FUN_00bd0910& b) { id=b.id;volume=b.volume;pitch=b.pitch;flags=b.flags;category=b.category;active=b.active;debug.FUN_00bd0830(b.debug);return *this; }
+ void SetDebug(FUN_00bd0770 value) {debug.BSSoundInfo_OperatorAssign(value);}
+ FUN_00bd0910& operator=(const FUN_00bd0910& b) { id=b.id;volume=b.volume;pitch=b.pitch;flags=b.flags;category=b.category;active=b.active;debug.BSSoundInfo_OperatorAssign(b.debug);return *this; }
 };
 struct Sound {
  virtual void v00(); virtual bool IsActive(); virtual void v08(); virtual void v0c(); virtual float Pitch();
@@ -460,7 +460,7 @@ struct Sound {
  unsigned unk148;
  unsigned unk14c;
  float unk150;
- bool FUN_00bd7880(); bool FUN_00bd7890();
+ bool BSGameSound_Is3DSound(); bool BSGameSound_Is2DRadiusSound();
  double Saturate150() const { float value=unk150>3.4028234663852886e37?-1.0f:unk150; return value; }
  double Saturate140() const { float value=unk140>3.4028234663852886e37?-1.0f:unk140; return value; }
  double Saturate13c() const { float value=unk13c>3.4028234663852886e37?-1.0f:unk13c; return value; }
@@ -468,7 +468,7 @@ struct Sound {
 struct Entry {Entry* next;unsigned key;FUN_00bd0910* value;};
 struct Map { virtual void v00(); virtual unsigned Hash(unsigned); virtual bool Equals(unsigned,unsigned); unsigned unk04;Entry** buckets;unsigned unk0c;
  bool FUN_00bea7b0(unsigned key,FUN_00bd0910** out){unsigned h=Hash(key);for(Entry* e=buckets[h];e;e=e->next)if(Equals(key,e->key)){*out=e->value;return true;}return false;}
- void FUN_00880f70(unsigned,FUN_00bd0910*); };
+ void NiTMapBase_SetAt_11(unsigned,FUN_00bd0910*); };
 struct Audio {
  unsigned unk000;
  unsigned unk004;
@@ -517,14 +517,14 @@ struct Audio {
  unsigned unk0bc;
  unsigned unk0c0;
  unsigned lock;
- void FUN_00880f70(unsigned,FUN_00bd0910*);
- void FUN_00bd1850(unsigned,Sound*);
+ void NiTMapBase_SetAt_11(unsigned,FUN_00bd0910*);
+ void BSAudioManager_SetVoiceState(unsigned,Sound*);
 };
-struct Heap { void* FUN_0086b930(unsigned); };
+struct Heap { void* MemoryManager_Allocate(unsigned); };
 extern Heap DAT_01090a78;
 // pdb: BSAudioManager::SetVoiceState | BSAudioManager.obj | fnv360_0822_retail, ustr, medium
 // pdb params: aiID, apSound
-void Audio::FUN_00bd1850(unsigned key,Sound* sound) {
+void Audio::BSAudioManager_SetVoiceState(unsigned key,Sound* sound) {
  MemoryScope context(11);
  FUN_00bd0910 info;
  FUN_00bd0770 debug;
@@ -540,7 +540,7 @@ void Audio::FUN_00bd1850(unsigned key,Sound* sound) {
    if(debug.filename!=debug.filenameBuffer)debug.filename=debug.filenameBuffer;
    const char* filename=sound->filename;
    if(filename) strcpy_s(debug.filename,260,filename); else strcpy_s(debug.filename,260,"NotTESSound");
-   if(sound->FUN_00bd7880()||sound->FUN_00bd7890()) {
+   if(sound->BSGameSound_Is3DSound()||sound->BSGameSound_Is2DRadiusSound()) {
     debug.position.z=sound->Saturate150();
     debug.position.x=sound->Position(&point)->x;debug.position.y=sound->Position(&point)->y;debug.minDistance=sound->Saturate140();debug.maxDistance=sound->Saturate13c();
    } else { debug.position.z=0; debug.position.x=0; debug.position.y=0; debug.minDistance=0; debug.maxDistance=0; }
@@ -553,10 +553,10 @@ void Audio::FUN_00bd1850(unsigned key,Sound* sound) {
   if(debugging) { result->SetDebug(debug); }
   result->id=info.id;result->volume=info.volume;result->pitch=info.pitch;result->flags=info.flags;result->category=info.category;result->active=info.active;
  } else {
-  void* memory=DAT_01090a78.FUN_0086b930(sizeof(FUN_00bd0910));
+  void* memory=DAT_01090a78.MemoryManager_Allocate(sizeof(FUN_00bd0910));
   result=memory?new(memory) FUN_00bd0910(info):0;
   if(debugging) { result->SetDebug(debug); }
-  map.FUN_00880f70(key,result);
+  map.NiTMapBase_SetAt_11(key,result);
  }
  LeaveCriticalSection(&lock);
 }

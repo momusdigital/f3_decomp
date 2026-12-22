@@ -3,9 +3,9 @@
 // ---- family f453
 
 struct Item_00b5b380 { virtual ~Item_00b5b380(); };
-struct Lst_00b5b380 { int q; void FUN_005b3880(int, void*); };
-struct Mem_00b5b380 { int a; int FUN_00b22310(); void* FUN_00b22300(); void FUN_00b22440(); ~Mem_00b5b380(); };
-struct Gl_00b5b380 { void FUN_00af0de0(void*); };
+struct Lst_00b5b380 { int q; void NiTArray_SetAt_4(int, void*); };
+struct Mem_00b5b380 { int a; int ImageSpaceTexture_GetTexture(); void* ImageSpaceTexture_GetRenderedTexture(); void ImageSpaceTexture_ClearTexture(); ~Mem_00b5b380(); };
+struct Gl_00b5b380 { void BSTextureManager_ReturnRenderedTexture(void*); };
 extern Gl_00b5b380* DAT_0116ef98;
 struct Base_00b5b380 { virtual ~Base_00b5b380(); char pad[0x14]; Lst_00b5b380 l; Item_00b5b380** pp; char pad3[0x38]; };
 struct Der_00b5b380 : Base_00b5b380 { Mem_00b5b380 m; virtual ~Der_00b5b380(); };
@@ -16,12 +16,12 @@ Der_00b5b380::~Der_00b5b380()
     if (*pp) {
         delete *pp;
         Item_00b5b380* tmp = 0;
-        l.FUN_005b3880(0, &tmp);
+        l.NiTArray_SetAt_4(0, &tmp);
     }
-    if (m.FUN_00b22310()) {
+    if (m.ImageSpaceTexture_GetTexture()) {
         Gl_00b5b380* g = DAT_0116ef98;
-        g->FUN_00af0de0(m.FUN_00b22300());
-        m.FUN_00b22440();
+        g->BSTextureManager_ReturnRenderedTexture(m.ImageSpaceTexture_GetRenderedTexture());
+        m.ImageSpaceTexture_ClearTexture();
     }
 }
 
@@ -29,18 +29,18 @@ Der_00b5b380::~Der_00b5b380()
 
 
 
-struct Ob_00b5c250 { void FUN_00b2c0b0(int, int, int, int, int, int, int, int); };
+struct Ob_00b5c250 { void BSShaderProperty_RenderPassArray_Add(int, int, int, int, int, int, int, int); };
 struct C_00b5c250 { char pad[0x4c]; Ob_00b5c250* o; int FUN_00b5c250(int, int, bool, bool); };
 int C_00b5c250::FUN_00b5c250(int a, int b, bool c, bool d)
 {
     if (c && o)
-        o->FUN_00b2c0b0(a, 0x14 + (d != 0), 0, 0, 0, 0, 0, 0);
+        o->BSShaderProperty_RenderPassArray_Add(a, 0x14 + (d != 0), 0, 0, 0, 0, 0, 0);
     return 0;
 }
 
 // ---- family f457
 
-struct T_00b2c0b0 { int __thiscall FUN_00b2c0b0(int, int, int, int, int, int, int, int); };
+struct T_00b2c0b0 { int __thiscall BSShaderProperty_RenderPassArray_Add(int, int, int, int, int, int, int, int); };
 
 struct S_00b5c280 { char pad[0x44]; T_00b2c0b0* o; int __thiscall FUN_00b5c280(int, bool, bool); };
 // pdb: BSShaderPPLightingProperty::AddConstAlphaPass_1x | BSShaderPPLightingProperty_Passes_1x.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
@@ -48,6 +48,6 @@ struct S_00b5c280 { char pad[0x44]; T_00b2c0b0* o; int __thiscall FUN_00b5c280(i
 int S_00b5c280::FUN_00b5c280(int a, bool b, bool c)
 {
     if (b)
-        return o->FUN_00b2c0b0(a, 8, 1, 0, 0, 0, 0, 0);
-    return o->FUN_00b2c0b0(a, 6 + (c != 0), 1, 0, 0, 0, 0, 0);
+        return o->BSShaderProperty_RenderPassArray_Add(a, 8, 1, 0, 0, 0, 0, 0);
+    return o->BSShaderProperty_RenderPassArray_Add(a, 6 + (c != 0), 1, 0, 0, 0, 0, 0);
 }

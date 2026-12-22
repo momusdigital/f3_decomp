@@ -26,12 +26,12 @@ struct S694a0
     H74e10 _2c;
     char _pad[95];
     int _8c;
-    void __thiscall FUN_00a694a0(void*);
+    void __thiscall NiCullingProcess_SetFrustum(void*);
 };
 // If _0c is set, copies seven ints from src into _10, calls NiFrustumPlanes_Set on _10 and _0c+0x68, then sets _8c to 63.
 // @fnv 0x00a694a0
-// Proposed name (inferred, medium confidence): NiCullingProcess::SetFrustum
-void __thiscall S694a0::FUN_00a694a0(void* pSource)
+// name: inferred, medium confidence: NiCullingProcess::SetFrustum
+void __thiscall S694a0::NiCullingProcess_SetFrustum(void* pSource)
 {
     if (_0c)
     {
@@ -125,14 +125,14 @@ struct Bound8338
 {
     float m_kCenter[3];
     float m_fRadius;
-    int FUN_004754d0(const NiPlane_004b6100& plane) const;
+    int NiBound_WhichSide(const NiPlane_004b6100& plane) const;
 };
 struct Obj8338
 {
     void* vtbl;
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     Bound8338* m_pBound;
-    const Bound8338& FUN_00424110() const;
+    const Bound8338& NiAVObject_GetWorldBound() const;
     bool HasBoundB() const { return m_pBound && m_pBound->m_fRadius != 0.0f; }
     int HasBoundI() const { if (m_pBound && m_pBound->m_fRadius != 0.0f) return 1; return 0; }
     bool HasBoundB2() const { if (m_pBound && m_pBound->m_fRadius != 0.0f) return true; return false; }
@@ -164,7 +164,7 @@ void WorkerS694a0::NiCullingProcess_DoCulling(NiAVObject* object)
         {
             if (((Proc8338*)this)->m_kPlanes.IsPlaneActive(i))
             {
-                int side = ((Obj8338*)object)->FUN_00424110().FUN_004754d0(((Proc8338*)this)->m_kPlanes.GetPlane(i));
+                int side = ((Obj8338*)object)->NiAVObject_GetWorldBound().NiBound_WhichSide(((Proc8338*)this)->m_kPlanes.GetPlane(i));
                 if (side == 2) break;
                 if (side == 1) ((Proc8338*)this)->m_kPlanes.DisablePlane(i);
             }
@@ -303,7 +303,7 @@ void Sub694a0::ProcessWorkerWithHandler(void* worker, Handler* handler, void* te
     if (worker != 0 && handler != 0)
     {
         _0c = (char*)worker;
-        FUN_00a694a0((char*)worker + 0xdc);
+        NiCullingProcess_SetFrustum((char*)worker + 0xdc);
         void* previous = 0;
         if (temporary)
         {

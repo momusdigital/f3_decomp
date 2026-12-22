@@ -7,20 +7,20 @@ struct GlobalObjectO2_00a7b610
 
 struct NiSpotLight;
 
-extern "C" void __cdecl _FUN_00a72010();
+extern "C" void __cdecl BSFaceGenNiNode_Destructor();
 extern "C" void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 struct NiSpotLightShell
 {
-    NiSpotLightShell* __thiscall FUN_00a94d60(unsigned int flags);
+    NiSpotLightShell* __thiscall NiSpotLight_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls _FUN_00a72010, then if flags has bit 1 set calls __Dummy_00b6fef0 on this with size 0x114, and returns this.
+// Calls BSFaceGenNiNode_Destructor, then if flags has bit 1 set calls __Dummy_00b6fef0 on this with size 0x114, and returns this.
 // @fnv 0x00a94d60
 // pdb: NiSpotLight::`scalar deleting destructor' | NiSpotLight.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-NiSpotLightShell* __thiscall NiSpotLightShell::FUN_00a94d60(unsigned int flags)
+NiSpotLightShell* __thiscall NiSpotLightShell::NiSpotLight_ScalarDeletingDestructor(unsigned int flags)
 {
-    _FUN_00a72010();
+    BSFaceGenNiNode_Destructor();
     if (flags & 1)
         __Dummy_00b6fef0(this, 0x114);
     return this;
@@ -33,8 +33,9 @@ struct BSFadeNode
 };
 
 // @fnv 0x00a94e20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSpotLight::CreateObject | NiSpotLight.obj | fnv360_0822_retail, caller_sim, low, conflict (bridge: NiSpotLight::UpdateWorldData)
-void* __cdecl FUN_00a94e20()
+void* __cdecl NiSpotLight_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x114);
     if (p)
@@ -112,16 +113,16 @@ struct StrArr
 
 struct NiPoint3
 {
-    char* __thiscall FUN_00a59af0(char const* name);
+    char* __thiscall NiPoint3_GetViewerString(char const* name);
 };
 
 struct NiPointLightViewerStrings
 {
-    void __thiscall FUN_00a7d960(StrArr* strings);
+    void __thiscall NiPointLight_GetViewerStrings(StrArr* strings);
 };
 
 char* __cdecl _FUN_00a7d330(void* object);
-char* __cdecl FUN_00a7d550(char const* name, float value);
+char* __cdecl NiGetViewerString_10(char const* name, float value);
 
 struct FUN_00a94f70_shell : NiSpotLightShell
 {
@@ -139,7 +140,7 @@ void FUN_00a94f70_shell::AppendViewerStrings(StrArr* strings)
     char* value;
     unsigned int index;
 
-    reinterpret_cast<NiPointLightViewerStrings*>(this)->FUN_00a7d960(strings);
+    reinterpret_cast<NiPointLightViewerStrings*>(this)->NiPointLight_GetViewerStrings(strings);
 
     value = _FUN_00a7d330(*reinterpret_cast<void**>(&g_011f4884));
 
@@ -148,28 +149,28 @@ void FUN_00a94f70_shell::AppendViewerStrings(StrArr* strings)
         strings->SetSize(index + strings->m_uiIncrement);
     strings->SetAt(index, value);
 
-    value = reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0xfc)->FUN_00a59af0("m_kWorldDir");
+    value = reinterpret_cast<NiPoint3*>(reinterpret_cast<char*>(this) + 0xfc)->NiPoint3_GetViewerString("m_kWorldDir");
 
     index = strings->m_uiSize;
     if (index >= strings->m_uiCapacity)
         strings->SetSize(index + strings->m_uiIncrement);
     strings->SetAt(index, value);
 
-    value = FUN_00a7d550("m_fOuterSpotAngle", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x108));
+    value = NiGetViewerString_10("m_fOuterSpotAngle", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x108));
 
     index = strings->m_uiSize;
     if (index >= strings->m_uiCapacity)
         strings->SetSize(index + strings->m_uiIncrement);
     strings->SetAt(index, value);
 
-    value = FUN_00a7d550("m_fInnerSpotAngle", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10c));
+    value = NiGetViewerString_10("m_fInnerSpotAngle", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10c));
 
     index = strings->m_uiSize;
     if (index >= strings->m_uiCapacity)
         strings->SetSize(index + strings->m_uiIncrement);
     strings->SetAt(index, value);
 
-    value = FUN_00a7d550("m_fSpotExponent", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x110));
+    value = NiGetViewerString_10("m_fSpotExponent", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x110));
 
     index = strings->m_uiSize;
     if (index >= strings->m_uiCapacity)
@@ -688,14 +689,14 @@ BA94DD0FadeNode* BA94DD0FadeNode::Clone(BA94DD0CloningProcess& kCloning)
 
 class NiStream;
 
-extern "C" void __cdecl FUN_00a9b360(void* thisPtr, NiStream& stream);
+extern "C" void __cdecl ModifierList_DeleteAllModifiers(void* thisPtr, NiStream& stream);
 
 // @fnv 0x00a94c60
 // pdb: ModifierList::Revert | ModifierList.obj | fnv360_0721_beta, caller_sim, low
 // pdb params: apLoadGameBuffer
 void __cdecl FUN_00a94c60(void* thisPtr, NiStream& stream)
 {
-    FUN_00a9b360(thisPtr, stream);
+    ModifierList_DeleteAllModifiers(thisPtr, stream);
 }
 
 extern "C" void __cdecl _FUN_00a75c10();

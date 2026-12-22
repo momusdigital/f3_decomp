@@ -147,11 +147,11 @@ struct MyHost
     int __0c;
     int __10;
     ShadowObj* __14;
-    void FUN_00a95590();
+    void NiScreenTexture_Destructor();
 };
 // @fnv 0x00a95590
 // pdb: NiScreenTexture::~NiScreenTexture | NiScreenTexture.obj | fnv360_0822_retail, objrun, medium
-void MyHost::FUN_00a95590()
+void MyHost::NiScreenTexture_Destructor()
 {
     __vf = (void*)&DAT_010a048c;
     NiRenderer* r = NiRenderer::ms_pRenderer;
@@ -170,16 +170,16 @@ void MyHost::FUN_00a95590()
 namespace fnv_00a95740 {
 struct NiScreenTexture
 {
-    void __thiscall FUN_00a95590();
-    void* __thiscall FUN_00a95740(unsigned int);
+    void __thiscall NiScreenTexture_Destructor();
+    void* __thiscall ScalarDeletingDestructor(unsigned int);
 };
 void __cdecl _delete(void*, unsigned int);
-// Calls FUN_00a95590, then if flags has bit 1 set frees this with size 0x20, and returns this.
+// Calls NiScreenTexture_Destructor, then if flags has bit 1 set frees this with size 0x20, and returns this.
 // @fnv 0x00a95740
 // pdb: NiScreenTexture::`scalar deleting destructor' | NiScreenTexture.obj | fnv360_0822_retail, objrun, medium
-void* __thiscall NiScreenTexture::FUN_00a95740(unsigned int flags)
+void* __thiscall NiScreenTexture::ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00a95590();
+    NiScreenTexture_Destructor();
     if (flags & 1)
         _delete(this, 0x20);
     return this;
@@ -359,13 +359,14 @@ struct ScreenTex_shell
     unsigned int m_uiElementCount;
     unsigned int m_uiAllocatedCapacity;
     NiObject* m_pTexturingProperty;
-    void FUN_00a95a90(NiStream& kStream);
+    void NiScreenTexture_SaveBinary(NiStream& kStream);
 };
 // Links the object to the stream, writes the rect count, then serializes each rect's shorts and color, and saves the link ID.
 // @fnv 0x00a95a90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenTexture::SaveBinary | NiScreenTexture.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void ScreenTex_shell::FUN_00a95a90(NiStream& kStream)
+void ScreenTex_shell::NiScreenTexture_SaveBinary(NiStream& kStream)
 {
     ((RendererDataBase_s*)this)->LinkObject(kStream);
     unsigned int uiNumRects = m_uiAllocatedCapacity;
@@ -488,7 +489,7 @@ void ScreenCopy::CopyTo(ScreenCopy* dest, void* cloning)
 }
 
 extern int DAT_010a048c;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct SpawnedObject
 {
@@ -507,9 +508,9 @@ struct SpawnedObject
 
 // @f3 0x00860d40
 // pdb: NiScreenTexture::CreateObject | NiScreenTexture.obj | fnv360_0822_retail, objrun, medium
-SpawnedObject* __cdecl FUN_00a958b0()
+SpawnedObject* __cdecl NiScreenTexture_CreateObject()
 {
-    SpawnedObject* p = (SpawnedObject*)FUN_00aa13e0(0x20);
+    SpawnedObject* p = (SpawnedObject*)NiMemObject_OperatorNew(0x20);
     if (p != 0)
     {
         p->FUN_00a5d3a0();
@@ -773,7 +774,7 @@ template <class T> inline void ReadBinaryValue(ReadNiStream& kStream, T& value)
 struct ReadNiColorA
 {
     float r, g, b, a;
-    void FUN_00a69800(ReadNiStream& stream);
+    void NiColorA_LoadBinary(ReadNiStream& stream);
 };
 struct ReadScreenRect
 {
@@ -820,7 +821,7 @@ void FUN_00a958f0_Class::ReadScreenRects(ReadNiStream& stream)
         ReadBinaryValue(stream, rect.pixHeight);
         ReadBinaryValue(stream, rect.texTop);
         ReadBinaryValue(stream, rect.texLeft);
-        rect.color.FUN_00a69800(stream);
+        rect.color.NiColorA_LoadBinary(stream);
         if (arr.used == arr.capacity)
         {
             unsigned int newSize = arr.capacity > 0 ? arr.capacity * 2 : 1;
@@ -835,7 +836,7 @@ void FUN_00a958f0_Class::ReadScreenRects(ReadNiStream& stream)
 struct S_00a95660_Color
 {
     float r, g, b, a;
-    bool FUN_004a4c90(const S_00a95660_Color* other);
+    bool NiColorA_OperatorNotEquals(const S_00a95660_Color* other);
 };
 struct S_00a95660_Prop
 {
@@ -899,7 +900,7 @@ bool S_00a95660_Foo::Equals(S_00a95660_Foo* apOther)
         if (refSelf.a != refOther.a && refSelf.b != refOther.b && refSelf.c != refOther.c && refSelf.d != refOther.d &&
             refSelf.e != refOther.e && refSelf.f != refOther.f)
         {
-            if (refSelf.col.FUN_004a4c90(&refOther.col))
+            if (refSelf.col.NiColorA_OperatorNotEquals(&refOther.col))
                 return false;
         }
     }
@@ -908,7 +909,7 @@ bool S_00a95660_Foo::Equals(S_00a95660_Foo* apOther)
     return pSelfProp->Tail(pOtherProp);
 }
 
-bool S_00a95660_Color::FUN_004a4c90(const S_00a95660_Color* o)
+bool S_00a95660_Color::NiColorA_OperatorNotEquals(const S_00a95660_Color* o)
 {
     return !(r == o->r && g == o->g && b == o->b && a == o->a);
 }
@@ -939,7 +940,7 @@ struct ScreenTextureClone : ScreenTextureBase
 {
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     ScreenTextureClone() throw()
     {
@@ -952,14 +953,15 @@ struct ScreenTextureClone : ScreenTextureBase
 
 struct ScreenHost : ScreenCopy
 {
-    ScreenTextureClone* FUN_00a95c10(void* cloning);
+    ScreenTextureClone* NiScreenTexture_CreateClone(void* cloning);
 };
 
 // Allocates a ScreenTextureClone, copies the source ScreenCopy into it via CopyTo, and returns the new object.
 // @fnv 0x00a95c10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiScreenTexture::CreateClone | NiScreenTexture.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: kCloning
-ScreenTextureClone* ScreenHost::FUN_00a95c10(void* apSource)
+ScreenTextureClone* ScreenHost::NiScreenTexture_CreateClone(void* apSource)
 {
     ScreenTextureClone* object = new ScreenTextureClone;
     CopyTo(reinterpret_cast<ScreenCopy*>(object), apSource);

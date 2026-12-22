@@ -21,12 +21,12 @@ void __thiscall FUN_00c91120::ExecutePendingOperations()
 
 struct FUN_00c91250_Class {
     void* m_p;
-    void FUN_00c91250();
+    void Actor_QueueReload();
 };
 
 // @f3 0x006f7750
 // pdb: Actor::QueueReload | Actor.obj | fnv360_0822_retail, call_gap, medium
-void FUN_00c91250_Class::FUN_00c91250() {
+void FUN_00c91250_Class::Actor_QueueReload() {
     if (*(void**)((char*)this + 0x60))
         ((void (__thiscall*)(void*, int))(*(void***)*(void**)((char*)this + 0x60))[387])(*(void**)((char*)this + 0x60), 2);
 }
@@ -235,7 +235,7 @@ struct Data_00caa840 {
 struct FUN_00caa840_shell {
     void* m_iWordAt00;
     Data_00caa840* m_data;
-    void FUN_00c8a280(Ctx_00caa840* ctx);
+    void hkConstraintCinfo_SaveBinary(Ctx_00caa840* ctx);
     void SaveShape(int n, Ctx_00caa840* ctx);
     void WriteToStream(Ctx_00caa840* ctx);
 };
@@ -245,7 +245,7 @@ struct FUN_00caa840_shell {
 // pdb params: arStream
 void FUN_00caa840_shell::WriteToStream(Ctx_00caa840* ctx)
 {
-    FUN_00c8a280(ctx);
+    hkConstraintCinfo_SaveBinary(ctx);
     Data_00caa840* d = m_data;
     SerializeValue(*ctx, d->m_20);
     SerializeValue(*ctx, d->m_60);
@@ -259,6 +259,7 @@ void FUN_00caa840_shell::WriteToStream(Ctx_00caa840* ctx)
 
 // Calls the virtual at offset 0x18 with "hkpContactMgrFactory", then the virtual at offset 0x1c on self.
 // @f3 0x004241c0
+// name: medium confidence, the symbol link and a separate reading agree
 extern long (__stdcall* const DAT_00d9b068)(volatile long* value);
 struct Data788 {
     int unk00; int unk04; int unk08; int unk0c;
@@ -275,7 +276,7 @@ struct Owner788 {
 };
 // pdb: QueuedFile::NotifyChildFinished | ModelLoader.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: TrespassPackage::ModNumberActors)
 // pdb params: apChild
-void __fastcall FUN_00c90e40(void* self, void*, int)
+void __fastcall QueuedFile_NotifyChildFinished(void* self, void*, int)
 {
     Owner788* owner = static_cast<Owner788*>(self);
     DAT_00d9b068(&owner->data->references);
@@ -284,13 +285,13 @@ void __fastcall FUN_00c90e40(void* self, void*, int)
 
 
 struct FUN_00cf86e0_class {
-    void FUN_00cf86e0(float);
+    void hkpSimulation_setFrameTimeMarker(float);
 };
 // @fnv 0x00c91040
 // pdb: hkpWorld::setFrameTimeMarker | hkpWorld.obj | tesv_win, objrun_prop, low
 void __fastcall FUN_00c91040(void* p, int edx, float afValue)
 {
-    ((FUN_00cf86e0_class*)*((char**)p + 2))->FUN_00cf86e0(afValue);
+    ((FUN_00cf86e0_class*)*((char**)p + 2))->hkpSimulation_setFrameTimeMarker(afValue);
 }
 
 struct RefObj { void FUN_00c90510(); };
@@ -357,7 +358,7 @@ struct hkpAction;
 
 struct hkpPhysicsSystem
 {
-    void __thiscall FUN_00d06590(hkpAction* action);
+    void __thiscall addAction(hkpAction* action);
 };
 
 struct FUN_00c928c0_ActionList
@@ -382,10 +383,11 @@ struct FUN_00c928c0_Context
     unsigned int m_ownerCount2;
 };
 
-// Iterates both owner arrays in context and calls physicsSystem->FUN_00d06590 on every action in each owner's action list.
+// Iterates both owner arrays in context and calls physicsSystem->addAction on every action in each owner's action list.
 // @fnv 0x00c928c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: enumerateAllActionsInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: enumerateAllConstraintsInWorld)
-void FUN_00c928c0(
+void enumerateAllActionsInWorld(
     FUN_00c928c0_Context* context,
     hkpPhysicsSystem* physicsSystem)
 {
@@ -399,7 +401,7 @@ void FUN_00c928c0(
 
         while (action < actions->m_uiItemCount)
         {
-            physicsSystem->FUN_00d06590(actions->m_ppActions[action]);
+            physicsSystem->addAction(actions->m_ppActions[action]);
             ++action;
         }
 
@@ -417,7 +419,7 @@ void FUN_00c928c0(
 
         while (action < actions->m_uiItemCount)
         {
-            physicsSystem->FUN_00d06590(actions->m_ppActions[action]);
+            physicsSystem->addAction(actions->m_ppActions[action]);
             ++action;
         }
 
@@ -525,12 +527,12 @@ struct FUN_00c984a0_Class {
     int unk0C;
     unsigned int unk10;
     unsigned int unk14;
-    void FUN_00c984a0(int a1, int a2, int a3);
+    void hkDebugDisplay_setGeometryColor(int a1, int a2, int a3);
 };
 
 // Locks the critical section, calls virtual method slot 3 on each of unk0C objects in the unk08 array with a1, a2, a3, then unlocks.
 // @f3 0x00909210
-// Proposed name (inferred, medium confidence): hkDebugDisplay::setGeometryColor
+// name: inferred, medium confidence: hkDebugDisplay::setGeometryColor
 struct FUN_00908a00_Class
 {
     unsigned int unk00;
@@ -543,7 +545,7 @@ struct FUN_00908a00_Class
     int unk1c;
     void FUN_00908a00();
 };
-void FUN_00c984a0_Class::FUN_00c984a0(int aiArg1, int aiArg2, int aiArg3)
+void FUN_00c984a0_Class::hkDebugDisplay_setGeometryColor(int aiArg1, int aiArg2, int aiArg3)
 {
     FUN_00908a00_Class* lock = (FUN_00908a00_Class*)unk14;
     lock->FUN_00908a00();
@@ -574,11 +576,11 @@ extern "C" __declspec(dllimport) void __stdcall FUN_00fdf100(void*);
 
 struct FUN_00c90f30_Class {
     int unk00;
-    void* __thiscall FUN_00c90f30();
+    void* __thiscall hkpMultithreadConfig_Constructor();
 };
 // @fnv 0x00c90f30
 // pdb: hkpMultithreadConfig::hkpMultithreadConfig | hkpWorld.obj | fnv360_0822_retail, call_gap_sim, high
-void* FUN_00c90f30_Class::FUN_00c90f30() { unk00 = 70; return this; }
+void* FUN_00c90f30_Class::hkpMultithreadConfig_Constructor() { unk00 = 70; return this; }
 
 struct CpuScalar {
     unsigned int unk00;
@@ -592,11 +594,11 @@ struct CpuObject {
     unsigned int unk00;
     unsigned int unk04;
     CpuScalar* value;
-    float FUN_00c91020();
+    float hkpWorld_getCurrentTime();
 };
 // @fnv 0x00c91020
 // pdb: hkpWorld::getCurrentTime | hkpWorld.obj | fnv360_0822_debug, call_seq, medium, conflict (bridge: hkpWorld::getCurrentPsiTime)
-float CpuObject::FUN_00c91020()
+float CpuObject::hkpWorld_getCurrentTime()
 {
     return value->value;
 }
@@ -871,11 +873,11 @@ struct PendingOperations {
 };
 
 struct WorldWithPending : hkpWorld {
-    void __thiscall FUN_00c91160();
+    void __thiscall hkpWorld_queueOperation();
 };
 
 // @fnv 0x00c91160
-void __thiscall WorldWithPending::FUN_00c91160()
+void __thiscall WorldWithPending::hkpWorld_queueOperation()
 {
     ((PendingOperations*)m_pendingOperations)->FUN_00cf7690();
 }
@@ -884,12 +886,12 @@ struct FUN_00c98250_Class {
     void* m_iWordAt00;
     void* m_iWordAt04;
     void* m_8;
-    void* __thiscall FUN_00c98250(int, int, int);
+    void* __thiscall BSContentPackage_DisplayName(int, int, int);
 };
 
 // @fnv 0x00c98250
 // pdb: BSContentPackage::DisplayName | BSContentPackage_Xenon.obj | fnv360_0822_retail, vtable, high
-void* __thiscall FUN_00c98250_Class::FUN_00c98250(int, int, int)
+void* __thiscall FUN_00c98250_Class::BSContentPackage_DisplayName(int, int, int)
 {
     return &m_8;
 }
@@ -897,16 +899,16 @@ void* __thiscall FUN_00c98250_Class::FUN_00c98250(int, int, int)
 // @fnv 0x00c982a0
 // pdb: hkpNullCollisionFilter::isCollisionEnabled | hkpWorld.obj | fnv360_0721_beta, vtable, high
 // pdb params: input, a, b, bContainer, bKey
-void __stdcall FUN_00c982a0(char* pFlag, int a2, int a3, int a4, int a5, int a6)
+void __stdcall hkpNullCollisionFilter_isCollisionEnabled_2(char* pFlag, int a2, int a3, int a4, int a5, int a6)
 {
     *pFlag = 1;
 }
 
-// FUN_00c982b0: stdcall with 8 stack parameters; writes 1 through the first parameter pointer.
+// hkpNullCollisionFilter_isCollisionEnabled_3: stdcall with 8 stack parameters; writes 1 through the first parameter pointer.
 // @fnv 0x00c982b0
 // pdb: hkpNullCollisionFilter::isCollisionEnabled | hkpWorld.obj | fnv360_0721_beta, vtable, high
 // pdb params: input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB
-void __stdcall FUN_00c982b0(unsigned char* flag, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+void __stdcall hkpNullCollisionFilter_isCollisionEnabled_3(unsigned char* flag, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
     *flag = 1;
 }
@@ -1058,7 +1060,7 @@ struct WorldQ
 };
 
 // @f3 0x00902740
-struct Sh00902570F3 { void FUN_00902570(QueuedOp* op); };
+struct Sh00902570F3 { void hkpWorld_queueOperation(QueuedOp* op); };
 // pdb: hkpWorld::reintegrateAndRecollideEntities | hkpWorld.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: entityBatch, numEntities, mode
 void WorldQ::DispatchOp(int aiArg0, int aiArg1, int aiArg2)
@@ -1070,7 +1072,7 @@ void WorldQ::DispatchOp(int aiArg0, int aiArg1, int aiArg2)
         op.m_p = aiArg0;
         op.m_kPointA = (short)aiArg1;
         op.m_kPointB = (unsigned char)aiArg2;
-        ((Sh00902570F3*)this)->FUN_00902570(&op);
+        ((Sh00902570F3*)this)->hkpWorld_queueOperation(&op);
         return;
     }
     Sim* sim = m_simulation;
@@ -1392,7 +1394,7 @@ public:
 
     void FUN_00c91120() throw();
     void FUN_00c91140() throw();
-    void FUN_00c91160(const hkWorldOperationBaseC914& kOperation) throw();
+    void hkpWorld_queueOperation(const hkWorldOperationBaseC914& kOperation) throw();
 
     hkpEntityC914* hkpWorld_addEntity(hkpEntityC914* pkEntity, int iInitialActivationState) throw();
 };
@@ -1409,7 +1411,7 @@ struct EntityShorts9027a0 {
 };
 
 struct EntityOps9027a0 {
-    void FUN_009316e0() throw();
+    void hkSweptTransformUtil_setTimeInformation() throw();
 };
 
 struct WorldView9027a0 {
@@ -1445,13 +1447,13 @@ struct WorldView9027a0 {
     char f2c4;
     unsigned char m_2c5, m_2c6, m_2c7;
 
-    void FUN_00902570(const hkWorldOperationBaseC914& kOp) throw();
+    void hkpWorld_queueOperation(const hkWorldOperationBaseC914& kOp) throw();
     void FUN_00902550() throw();
 };
 
-void __cdecl FUN_009266b0(hkpWorldC914* pkWorld, hkpEntityC914* pkEntity, int iInitialActivationState) throw();
+void __cdecl hkpWorldOperationUtil_addEntitySI(hkpWorldC914* pkWorld, hkpEntityC914* pkEntity, int iInitialActivationState) throw();
 void __cdecl hkpWorldOperationUtil_addEntityBP(hkpWorldC914* pkWorld, hkpEntityC914* pkEntity) throw();
-void __cdecl FUN_00987d30(hkpEntityC914* pkEntity) throw();
+void __cdecl hkpWorldCallbackUtil_fireEntityAdded_2(hkpEntityC914* pkEntity) throw();
 
 // pdb: hkpWorld::addEntity | hkpWorld.obj | fnv360_0822_retail, call_seq + bridge(call_gap_sim|call_seq) + skyrim(call_gap_sim), high
 hkpEntityC914* hkpWorldC914::hkpWorld_addEntity(hkpEntityC914* pkEntity, int iInitialActivationState) throw()
@@ -1461,7 +1463,7 @@ hkpEntityC914* hkpWorldC914::hkpWorld_addEntity(hkpEntityC914* pkEntity, int iIn
         hkWorldOperationAddEntityC914 kOp;
         kOp.m_pEntity = pkEntity;
         kOp.m_iActivationState = iInitialActivationState;
-        pkWorld->FUN_00902570(kOp);
+        pkWorld->hkpWorld_queueOperation(kOp);
         return 0;
     }
 
@@ -1475,8 +1477,8 @@ hkpEntityC914* hkpWorldC914::hkpWorld_addEntity(hkpEntityC914* pkEntity, int iIn
     entShorts->fieldDc = 0;
     pkWorld->m_criticalOperationsAllowed = false;
     pkEntity->m_c0 = ++pkWorld->m_uiLastEntityUid;
-    reinterpret_cast<EntityOps9027a0*>(pkEntity)->FUN_009316e0();
-    FUN_009266b0(this, pkEntity, iInitialActivationState);
+    reinterpret_cast<EntityOps9027a0*>(pkEntity)->hkSweptTransformUtil_setTimeInformation();
+    hkpWorldOperationUtil_addEntitySI(this, pkEntity, iInitialActivationState);
     reinterpret_cast<hkpCollidableQualityC914*>(&pkEntity->m_d0)->hkpMotion_setWorldSelectFlagsNeg(
         pkWorld->m_2c5,
         pkWorld->m_2c6,
@@ -1487,7 +1489,7 @@ hkpEntityC914* hkpWorldC914::hkpWorld_addEntity(hkpEntityC914* pkEntity, int iIn
     pkWorld->m_criticalOperationsAllowed = true;
     hkpWorldOperationUtil_addEntityBP(this, pkEntity);
     NotifyEntityAdded(this, pkEntity);
-    FUN_00987d30(pkEntity);
+    hkpWorldCallbackUtil_fireEntityAdded_2(pkEntity);
     pkWorld->m_criticalOperationsLockCount--;
     if (pkWorld->m_criticalOperationsLockCount == 0 && !pkWorld->m_blockExecutingPendingOperations) {
         if (pkWorld->m_pendingOperationsCount)
@@ -1655,12 +1657,12 @@ struct hkWorldC927 {
 
 class hkSetC927 {
 public:
-    void FUN_00d06540(void* object);
+    void hkpPhysicsSystem_addConstraint_2(void* object);
 };
 
 // @f3 0x009033f0
 // pdb: enumerateAllConstraintsInIsland | hkpWorld.obj | fnv360_0822_retail, call_seq, medium, conflict (bridge: hkpPhysicsSystem::addPhantom)
-void __cdecl FUN_00c927f0(hkWorldC927* world, hkSetC927* set)
+void __cdecl enumerateAllConstraintsInIsland(hkWorldC927* world, hkSetC927* set)
 {
     for (int i = 0; i < world->m_iActorEntryCount; i++) {
         hkRecordListC927* list = (hkRecordListC927*)((char*)world->m_kActorEntries[i] + 0x98);
@@ -1670,7 +1672,7 @@ void __cdecl FUN_00c927f0(hkWorldC927* world, hkSetC927* set)
             while (shape->m_type >= 0x17)
                 shape = shape->m_pChildAtom;
             if (shape->m_type != 0x16)
-                set->FUN_00d06540(rec.m_object);
+                set->hkpPhysicsSystem_addConstraint_2(rec.m_object);
         }
     }
 }
@@ -1797,19 +1799,19 @@ struct hkpPhantom : hkReferencedObject {
 };
 
 struct FUN_00c936a0_World : hkpWorld {
-    void FUN_00c91160(PendingOperation* op);
+    void hkpWorld_queueOperation(PendingOperation* op);
     void FUN_00c91120();
     void FUN_00c91140();
 
-    hkpPhantom* FUN_00c936a0(hkpPhantom* phantom);
+    hkpPhantom* hkpWorld_addPhantom(hkpPhantom* phantom);
 };
 
 // @f3 0x00903980
-// Proposed name (inferred, medium confidence): hkpWorld::addPhantom
+// name: inferred, medium confidence: hkpWorld::addPhantom
 // stand-in layout of the world as this function sees it
 struct W29Array { hkpPhantom** data; int count; unsigned int capState; };
-struct W29Ref { void FUN_009316e0(); };
-struct W29Phantom { void FUN_00989860(); };
+struct W29Ref { void hkSweptTransformUtil_setTimeInformation(); };
+struct W29Phantom { void hkpPhantom_firePhantomAdded(); };
 struct W29World {
     int unk00;
     int unk04;
@@ -1870,21 +1872,21 @@ struct W29World {
     int unkDC;
     int unkE0;
     W29Array m_phantoms;
-    void FUN_00902570(PendingOperation* op);
+    void hkpWorld_queueOperation(PendingOperation* op);
     void FUN_00902550();
 };
-void FUN_00901f10(void* arr, int elemSize);
+void hkArrayUtil__reserveMore(void* arr, int elemSize);
 void hkpWorldOperationUtil_addPhantomBP(void* world, hkpPhantom* phantom);
 void hkpWorldCallbackUtil_firePhantomAdded(void* world, hkpPhantom* phantom);
 
-hkpPhantom* FUN_00c936a0_World::FUN_00c936a0(hkpPhantom* phantom)
+hkpPhantom* FUN_00c936a0_World::hkpWorld_addPhantom(hkpPhantom* phantom)
 {
     W29World* self = (W29World*)this;
     if (self->m_criticalOperationsLockCount + self->m_criticalOperationsLockCountForPhantoms) {
         PendingOperation op;
         op.m_type = 0xD;
         op.m_pPhantom = phantom;
-        self->FUN_00902570(&op);
+        self->hkpWorld_queueOperation(&op);
         return 0;
     }
 
@@ -1895,18 +1897,18 @@ hkpPhantom* FUN_00c936a0_World::FUN_00c936a0(hkpPhantom* phantom)
     }
 
     phantom->m_pOwningWorld = (hkpWorld*)this;
-    ((W29Ref*)phantom)->FUN_009316e0();
+    ((W29Ref*)phantom)->hkSweptTransformUtil_setTimeInformation();
 
     W29Array* arr = &self->m_phantoms;
     if (arr->count == (int)(arr->capState & 0x3FFFFFFF)) {
-        FUN_00901f10(arr, 4);
+        hkArrayUtil__reserveMore(arr, 4);
     }
     arr->data[arr->count] = phantom;
     arr->count++;
 
     hkpWorldOperationUtil_addPhantomBP(this, phantom);
     hkpWorldCallbackUtil_firePhantomAdded(this, phantom);
-    ((W29Phantom*)phantom)->FUN_00989860();
+    ((W29Phantom*)phantom)->hkpPhantom_firePhantomAdded();
 
     if (--self->m_criticalOperationsLockCount == 0 && !self->m_blockExecutingPendingOperations && self->m_pendingOperationsCount) {
         self->FUN_00902550();
@@ -2820,21 +2822,21 @@ inline int findNull(const hkArray<void*>& values) {
     return -1;
 }
 struct SystemWorld : hkpWorld {
-    void FUN_00c94bd0(void**, int, int);
+    void hkpWorld_addEntityBatch_2(void**, int, int);
     void hkpWorld_addEntity(void*, int);
     void hkpWorld_addPhantomBatch(void**, int);
-    void FUN_00c936a0(void*);
-    void FUN_00c97370(void*);
-    void FUN_00c97d30(SystemObject*);
-    void FUN_00c97f80(PhysicsSystem* system);
+    void hkpWorld_addPhantom(void*);
+    void hkpWorld_addAction(void*);
+    void hkpWorld_addConstraint(SystemObject*);
+    void hkpWorld_addPhysicsSystem(PhysicsSystem* system);
 };
 // Updates the physics system's entities, phantoms, actions and constraints, using bulk calls when no null entries are present and per-entry calls otherwise.
 // @fnv 0x00c97f80
-// Proposed name (inferred, medium confidence): hkpWorld::addPhysicsSystem
-void SystemWorld::FUN_00c97f80(PhysicsSystem* system) {
+// name: inferred, medium confidence: hkpWorld::addPhysicsSystem
+void SystemWorld::hkpWorld_addPhysicsSystem(PhysicsSystem* system) {
     if (system->entities.m_iElementCount > 0) {
         if (findNull(system->entities) == -1) {
-            FUN_00c94bd0(system->entities.m_data, system->entities.m_iElementCount, system->isActive() ? 1 : 0);
+            hkpWorld_addEntityBatch_2(system->entities.m_data, system->entities.m_iElementCount, system->isActive() ? 1 : 0);
         } else {
             for (int i = 0; i < system->entities.m_iElementCount; ++i) {
                 if (system->entities.m_data[i])
@@ -2848,18 +2850,18 @@ void SystemWorld::FUN_00c97f80(PhysicsSystem* system) {
         } else {
             for (int i = 0; i < system->phantoms.m_iElementCount; ++i) {
                 if (system->phantoms.m_data[i])
-                    FUN_00c936a0(system->phantoms.m_data[i]);
+                    hkpWorld_addPhantom(system->phantoms.m_data[i]);
             }
         }
     }
     for (int i = 0; i < system->actions.m_iElementCount; ++i) {
         if (system->actions.m_data[i])
-            FUN_00c97370(system->actions.m_data[i]);
+            hkpWorld_addAction(system->actions.m_data[i]);
     }
     for (int i = 0; i < system->constraints.m_iElementCount; ++i) {
         if (system->constraints.m_data[i] &&
             (system->constraints.m_data[i]->owner || system->constraints.m_data[i]->attachment))
-            FUN_00c97d30(system->constraints.m_data[i]);
+            hkpWorld_addConstraint(system->constraints.m_data[i]);
     }
 }
 
@@ -2912,23 +2914,23 @@ public:
 
 class hkpWorldC980 {
 public:
-    hkBoolRetC980 FUN_00c97e80(hkpConstraintInstanceC980* pkConstraint) throw();
+    hkBoolRetC980 hkpWorld_removeConstraint_2(hkpConstraintInstanceC980* pkConstraint) throw();
     void hkpWorld_removeAction(hkpActionC980* pkAction) throw();
     void hkpWorld_removeEntityBatch(hkpEntityC980* const* ppkEntityBatch, int iNumEntities) throw();
     hkBoolRetC980 ProcessTarget(hkpEntityC980* pkEntity) throw();
-    void FUN_00c95800(hkpPhantomC980* const* ppkPhantomBatch, int iNumPhantoms) throw();
+    void hkpWorld_removePhantomBatch(hkpPhantomC980* const* ppkPhantomBatch, int iNumPhantoms) throw();
     void FUN_00c92c70(hkpPhantomC980* pkPhantom) throw();
 
-    void FUN_00c980d0(const hkpPhysicsSystemC980* pkSys) throw();
+    void hkpWorld_removePhysicsSystem(const hkpPhysicsSystemC980* pkSys) throw();
 };
 
 // @fnv 0x00c980d0
-// Proposed name (inferred, medium confidence): hkpWorld::removePhysicsSystem
-void hkpWorldC980::FUN_00c980d0(const hkpPhysicsSystemC980* pkSys) throw()
+// name: inferred, medium confidence: hkpWorld::removePhysicsSystem
+void hkpWorldC980::hkpWorld_removePhysicsSystem(const hkpPhysicsSystemC980* pkSys) throw()
 {
     for (int c = 0; c < pkSys->getConstraints().GetLogicalSize(); ++c) {
         if (pkSys->getConstraints()[c])
-            FUN_00c97e80(pkSys->getConstraints()[c]);
+            hkpWorld_removeConstraint_2(pkSys->getConstraints()[c]);
     }
     for (int a = 0; a < pkSys->getActions().GetLogicalSize(); ++a) {
         if (pkSys->getActions()[a])
@@ -2943,7 +2945,7 @@ void hkpWorldC980::FUN_00c980d0(const hkpPhysicsSystemC980* pkSys) throw()
         }
     }
     if (pkSys->getPhantomArray().indexOf(0) == -1) {
-        FUN_00c95800(pkSys->getPhantomArray().begin(), pkSys->getPhantomArray().GetLogicalSize());
+        hkpWorld_removePhantomBatch(pkSys->getPhantomArray().begin(), pkSys->getPhantomArray().GetLogicalSize());
     } else {
         for (int p = 0; p < pkSys->getPhantomArray().GetLogicalSize(); ++p) {
             if (pkSys->getPhantomArray()[p])
@@ -3126,11 +3128,11 @@ public:
     int unk10;
     hkCriticalSectionC985* m_lock;
 
-    void FUN_00c98590(void* a, void* b, void* c, float x, float y, float z, void* d);
+    void hkDebugDisplay_updateCamera(void* a, void* b, void* c, float x, float y, float z, void* d);
 };
 
 // @f3 0x00909330
-// Proposed name (inferred, medium confidence): hkDebugDisplay::updateCamera
+// name: inferred, medium confidence: hkDebugDisplay::updateCamera
 struct MyLock {
     char pad[0x18];
     int unk18;
@@ -3144,7 +3146,7 @@ struct MyLock {
     }
 };
 
-void hkDispatcherC985::FUN_00c98590(void* apArg1, void* apArg2, void* apArg3, float x, float y, float z, void* apArg4)
+void hkDispatcherC985::hkDebugDisplay_updateCamera(void* apArg1, void* apArg2, void* apArg3, float x, float y, float z, void* apArg4)
 {
     ((MyLock*)m_lock)->enter();
     for (int i = 0; i < m_numListeners; i++)
@@ -3175,11 +3177,11 @@ public:
     int unk10;
     void* m_pWorldLock;
 
-    void FUN_00c98670(int a, int b, int c, int d);
+    void hkDebugDisplay_displayLine(int a, int b, int c, int d);
 };
 
 // @f3 0x00909410
-// Proposed name (inferred, medium confidence): hkDebugDisplay::displayLine
+// name: inferred, medium confidence: hkDebugDisplay::displayLine
 // hkCriticalSection: m_section (a CRITICAL_SECTION) and two words the Fallout 3 build resets on leave.
 struct ListenerLockStand
 {
@@ -3188,7 +3190,7 @@ struct ListenerLockStand
     int unk1C;
     void __thiscall FUN_00908a00();
 };
-void hkpListenerListC986::FUN_00c98670(int aiArg0, int aiArg1, int aiArg2, int aiArg3)
+void hkpListenerListC986::hkDebugDisplay_displayLine(int aiArg0, int aiArg1, int aiArg2, int aiArg3)
 {
     ListenerLockStand* lock = (ListenerLockStand*)m_pWorldLock;
     lock->FUN_00908a00();
@@ -3265,7 +3267,7 @@ public:
     int m_criticalOperationsLockCount;
 
     bool areCriticalOperationsLocked() const { return m_criticalOperationsLockCount != 0; }
-    void FUN_00c91160(const hkWorldOperationBaseCA8A& kOperation) throw();
+    void hkpWorld_queueOperation(const hkWorldOperationBaseCA8A& kOperation) throw();
 };
 
 class hkpMotionCA8A {
@@ -3368,7 +3370,7 @@ void hkpEntityCA8A::FUN_00ca8a80(const hkVector3CA8A& v)
         op.m_x = v.x;
         op.m_y = v.y;
         op.m_z = v.z;
-        ((W29World*)world)->FUN_00902570((PendingOperation*)&op);
+        ((W29World*)world)->hkpWorld_queueOperation((PendingOperation*)&op);
         return;
     }
 
@@ -3423,10 +3425,11 @@ struct FUN_00ca94c0_Class {
     int unk88;
     FUN_00ca94c0_Elem** m_pElements;
     int m_uiItemCount;
-    int FUN_00ca94c0(unsigned int arg);
+    int hkpPhantom_fireCollidableAdded(unsigned int arg);
 };
 // Iterates the element array backwards, calling Visit on each non-null element with a context holding self and arg, and returns the accumulated result.
 // @f3 0x0091a520
+// name: medium confidence, the symbol link and a separate reading agree
 namespace Native1483 {struct Owner {
  int unk00;
  int unk04;
@@ -3464,7 +3467,7 @@ namespace Native1483 {struct Owner {
 };}
 // pdb: hkpPhantom::fireCollidableAdded | bhkAvoidBox.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: collidable
-int FUN_00ca94c0_Class::FUN_00ca94c0(unsigned int arg){
+int FUN_00ca94c0_Class::hkpPhantom_fireCollidableAdded(unsigned int arg){
  Native1483::Owner*self=reinterpret_cast<Native1483::Owner*>(this);
  FUN_00ca94c0_Ctx ctx;ctx.self=this;ctx.arg=arg;ctx.result=0;
  int i=self->count-1;
@@ -3572,17 +3575,17 @@ struct FUN_00d53200_class {
 
 // Reads the object's data blocks and floats from the stream, byte-swaps them when needed, and loads a referenced object for stream versions above 0x1d.
 // @f3 0x0091c8f0
-struct Base1255 {void FUN_008fc580(NiStream&);hkReferencedObject* FUN_008fc6d0(NiStream&);};
+struct Base1255 {void hkConstraintCinfo_LoadBinary(NiStream&);hkReferencedObject* hkConstraintCinfo_LoadMotor(NiStream&);};
 struct Data1255 {void FUN_0092b2e0(hkReferencedObject*);};
-void __cdecl FUN_008fe580(void*);
-inline void SwapBlock1255(Blk40& b){unsigned long* u=(unsigned long*)&b;SwapDword(u[12]);SwapDword(u[13]);SwapDword(u[14]);SwapDword(u[15]);FUN_008fe580(&b);}
+void __cdecl bhkStream_Endian_2(void*);
+inline void SwapBlock1255(Blk40& b){unsigned long* u=(unsigned long*)&b;SwapDword(u[12]);SwapDword(u[13]);SwapDword(u[14]);SwapDword(u[15]);bhkStream_Endian_2(&b);}
 inline void Release1255(hkReferencedObject* p){if(p->m_usMemSizeAndFlags){if(--p->m_sReferenceCount==0) delete p;}}
 // @fnv 0x00caa6a0
 // pdb: hkLimitedHingeConstraintCinfo::LoadBinary | bhkLimitedHingeConstraint.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arStream
 void FUN_00d53200_class::ReadFromStream(NiStream& stream)
 {
-    reinterpret_cast<Base1255*>(this)->FUN_008fc580(stream);
+    reinterpret_cast<Base1255*>(this)->hkConstraintCinfo_LoadBinary(stream);
 
     Data_caa6a0* const data = m_data;
 
@@ -3599,7 +3602,7 @@ void FUN_00d53200_class::ReadFromStream(NiStream& stream)
     }
 
     if (stream.m_uiFormatVersion > 0x1d) {
-        hkReferencedObject* obj = reinterpret_cast<Base1255*>(this)->FUN_008fc6d0(stream);
+        hkReferencedObject* obj = reinterpret_cast<Base1255*>(this)->hkConstraintCinfo_LoadMotor(stream);
         reinterpret_cast<Data1255*>(data)->FUN_0092b2e0(obj);
         if (obj) {
             ReadBinaryValue(stream, data->m_a2);
@@ -3798,12 +3801,12 @@ struct MemoryScope {
 struct Strings {
  void* unk00; char** unk04;
  unsigned short unk08,unk0A,unk0C,unk0E;
- void FUN_0096ad30(unsigned);
- void FUN_0096ae90(unsigned,char*&);
+ void NiTArray_SetSize(unsigned);
+ void NiTArray_SetAt_4(unsigned,char*&);
  void Append(char* text) {
   unsigned n=unk0A;
-  if(n>=unk08) FUN_0096ad30(n+unk0E);
-  FUN_0096ae90(n,text);
+  if(n>=unk08) NiTArray_SetSize(n+unk0E);
+  NiTArray_SetAt_4(n,text);
  }
 };
 struct Constraint {
@@ -3851,18 +3854,18 @@ struct Owner {
 };
 // @f3 0x0091cbc0
 namespace Task2015 {
-struct NativeOwner {void FUN_008fc920(Strings*);};
+struct NativeOwner {void hkConstraintCinfo_GetViewerStrings(Strings*);};
 struct Point {float x,y,z;char* FUN_00823dc0(const char*);};
 inline Point& Copy(Point& p,const hkVector4& v){p.x=v.x;p.y=v.y;p.z=v.z;return p;}
 char* __cdecl FUN_00847dd0(const char*,float);char* __cdecl FUN_00847e70(const char*,const char*);
-struct NativeStrings {void* table;char** data;unsigned short capacity,size,count,grow;void FUN_00555790(unsigned);void FUN_005b3880(unsigned,char*&);void Append(char* text){unsigned n=size;if(n>=capacity)FUN_00555790(n+grow);FUN_005b3880(n,text);}};
+struct NativeStrings {void* table;char** data;unsigned short capacity,size,count,grow;void NiTArray_SetSize(unsigned);void NiTArray_SetAt_4(unsigned,char*&);void Append(char* text){unsigned n=size;if(n>=capacity)NiTArray_SetSize(n+grow);NiTArray_SetAt_4(n,text);}};
 }
 // @fnv 0x00caa960
 // pdb: hkLimitedHingeConstraintCinfo::GetViewerStrings | bhkLimitedHingeConstraint.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
 void Owner::AppendConstraintToStrings(Strings* strings) {
 
- ((Task2015::NativeOwner*)this)->FUN_008fc920(strings);
+ ((Task2015::NativeOwner*)this)->hkConstraintCinfo_GetViewerStrings(strings);
  Task2015::NativeStrings* list=(Task2015::NativeStrings*)strings;
  Constraint* constraint=unk04;
  if(constraint) {
@@ -4233,7 +4236,7 @@ struct WorldC68BF0 {
     void ReleaseBodies();
     void ClearReferences();
     void FlushEntries();
-    bool FUN_00c68bf0(EntityC68BF0* pkEntity);
+    bool bhkWorld_Remove(EntityC68BF0* pkEntity);
     int unk04;
     int unk08;
     int unk0C;
@@ -4258,6 +4261,7 @@ struct WorldC68BF0 {
 
 // While batching, queues pkEntity in the pending-adds array (flushing at 3000); otherwise calls ProcessTarget on the Havok world; true if skipped or added.
 // @f3 0x008d5fe0
+// name: medium confidence, the symbol link and a separate reading agree
 struct WorldFO3
 {
     virtual void v00();
@@ -4325,12 +4329,12 @@ struct WorldFO3
 
 struct EntFO3
 {
-    void FUN_009316e0();
+    void hkSweptTransformUtil_setTimeInformation();
 };
 
 // pdb: bhkWorld::Remove | bhkWorld.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: bhkWorld::SetMotionOnObjectIfNotFixed)
 // pdb params: apEntity
-bool WorldC68BF0::FUN_00c68bf0(EntityC68BF0* pkEntity)
+bool WorldC68BF0::bhkWorld_Remove(EntityC68BF0* pkEntity)
 {
     WorldFO3* self = (WorldFO3*)this;
     bool bResult = false;
@@ -4350,7 +4354,7 @@ bool WorldC68BF0::FUN_00c68bf0(EntityC68BF0* pkEntity)
                 ClearReferences();
                 FlushEntries();
             }
-            ((EntFO3*)pkEntity)->FUN_009316e0();
+            ((EntFO3*)pkEntity)->hkSweptTransformUtil_setTimeInformation();
             self->m_ppkPendingAdds[self->m_uiNumPendingAdds] = pkEntity;
             self->m_uiNumPendingAdds++;
             bResult = true;
@@ -4411,7 +4415,7 @@ struct FUN_00c91620_Class {
     unsigned char m_9d;
     void* m_a0;
     int m_a4;
-    void FUN_00c91160(FUN_00c91620_Args* args);
+    void hkpWorld_queueOperation(FUN_00c91620_Args* args);
     void FUN_00c91120();
     void FUN_00c91140();
     unsigned char* ProcessTarget(unsigned char* result, FUN_00c91620_Target* target);
@@ -4421,7 +4425,7 @@ void __cdecl FUN_00d005a0(FUN_00c91620_Class* self, FUN_00c91620_Target* target)
 void __cdecl FUN_00cffab0(FUN_00c91620_Target* target);
 void __cdecl hkpWorldOperationUtil_removeEntitySI(FUN_00c91620_Class* self, FUN_00c91620_Target* target);
 
-// If m_94 is nonzero, calls FUN_00c91160 with type 2 and writes 0 to *result; otherwise runs the helper calls on target and writes 1 to *result.
+// If m_94 is nonzero, calls hkpWorld_queueOperation with type 2 and writes 0 to *result; otherwise runs the helper calls on target and writes 1 to *result.
 // @f3 0x009037f0
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -4469,18 +4473,18 @@ struct FO3Cls {
     unsigned char m_8c;
     unsigned char m_8d;
 
-    void FUN_00902570(FO3Args* args);
+    void hkpWorld_queueOperation(FO3Args* args);
     void FUN_00902550();
 };
 
 struct FUN_008f6d90_Pool {
-    void FUN_008f6d90(void* p, unsigned int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int size, int tag);
 };
 
 void __cdecl hkpWorldOperationUtil_removeEntityBP(FO3Cls* self, FO3Target* target);
 void __cdecl hkpWorldCallbackUtil_fireEntityRemoved(FO3Cls* self, FO3Target* target);
-void __cdecl FUN_00987de0(FO3Target* target);
-void __cdecl FUN_00927460(FO3Cls* self, FO3Target* target);
+void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(FO3Target* target);
+void __cdecl hkpWorldOperationUtil_removeEntitySI_2(FO3Cls* self, FO3Target* target);
 
 // pdb: hkpWorld::removeEntity | hkpWorld.obj | fnv360_0822_retail, call_seq, high
 // pdb params: entity
@@ -4494,7 +4498,7 @@ unsigned char* FUN_00c91620_Class::ProcessTarget(
         FO3Args args;
         args.type = 2;
         args.target = target;
-        self->FUN_00902570(&args);
+        self->hkpWorld_queueOperation(&args);
         *result = 0;
         return result;
     }
@@ -4502,15 +4506,15 @@ unsigned char* FUN_00c91620_Class::ProcessTarget(
     self->m_84 = 1;
     hkpWorldOperationUtil_removeEntityBP(self, target);
     hkpWorldCallbackUtil_fireEntityRemoved(self, target);
-    FUN_00987de0(target);
+    hkpEntityCallbackUtil_fireEntityRemoved(target);
     self->m_8d = 0;
-    FUN_00927460(self, target);
+    hkpWorldOperationUtil_removeEntitySI_2(self, target);
 
     if (target->m_54 != 0) {
         void* p = target->m_54;
         unsigned int n = target->m_50;
         FUN_008f6d90_Pool* pool = (FUN_008f6d90_Pool*)TlsGetValue(DAT_010f3170);
-        pool->FUN_008f6d90(p, n << 5, 2);
+        pool->hkThreadMemory_deallocateChunk(p, n << 5, 2);
         target->m_54 = 0;
         target->m_50 = 0;
     }
@@ -4552,7 +4556,7 @@ public:
     int unk000[71];
     hkArrayXc91700<void*> m_entries;
 
-    void FUN_00c91700(void* entry);
+    void hkpWorld_removeActionListener(void* entry);
 };
 
 // Sets the array slot containing the given entry to null by looking up its index in m_entries.
@@ -4625,7 +4629,7 @@ struct World {
 }
 // pdb: hkpWorld::removeActionListener | hkpWorld.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: worldListener
-void hkWorldXc91700::FUN_00c91700(void* entry){
+void hkWorldXc91700::hkpWorld_removeActionListener(void* entry){
  Native1477::World*self=reinterpret_cast<Native1477::World*>(this);
  self->data[self->indexOf(entry)]=0;
 }
@@ -4799,7 +4803,7 @@ struct ThreadStorage {
 };
 
 void* FUN_00c85750();
-int __fastcall FUN_00d04380(void*);
+int __fastcall hkSemaphore_acquire(void*);
 
 struct JobHeader {
     unsigned char m_eJobType;
@@ -4927,7 +4931,7 @@ struct ThreadStorage {
 };
 
 void* FUN_00c85750();
-int __fastcall FUN_00d04380(void*);
+int __fastcall hkSemaphore_acquire(void*);
 
 struct CollisionInput {
     int unk00;
@@ -5129,7 +5133,7 @@ struct ThreadStorage {
 };
 
 void* FUN_00c85750();
-int __fastcall FUN_00d04380(void*);
+int __fastcall hkSemaphore_acquire(void*);
 
 struct JobHeader {
     unsigned char m_eJobType;
@@ -5232,12 +5236,13 @@ struct hkpWorldHelper : hkpWorld {
 
 }  // namespace fnv_00c92540
 
-extern "C" void __cdecl FUN_00c927f0(void* object, void* value);
+extern "C" void __cdecl enumerateAllConstraintsInIsland(void* object, void* value);
 
 struct zzVal_c92860 { void* v; };
 
-// Calls FUN_00c927f0 on each owner in m_owners1 and m_owners2 with the given value.
+// Calls enumerateAllConstraintsInIsland on each owner in m_owners1 and m_owners2 with the given value.
 // @fnv 0x00c92860
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: enumerateAllConstraintsInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: enumerateAllPhantomsInWorld)
 static void InvokeOnAllOwners(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
 {
@@ -5245,14 +5250,14 @@ static void InvokeOnAllOwners(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
     FUN_00c928c0_ActionOwner** p = ctx->m_owners1;
     while (p != ctx->m_owners1 + ctx->m_ownerCount1)
     {
-        FUN_00c927f0(*p, v);
+        enumerateAllConstraintsInIsland(*p, v);
         ++p;
     }
 
     p = ctx->m_owners2;
     while (p != ctx->m_owners2 + ctx->m_ownerCount2)
     {
-        FUN_00c927f0(*p, v);
+        enumerateAllConstraintsInIsland(*p, v);
         ++p;
     }
 }
@@ -5323,7 +5328,7 @@ void __cdecl hkpWorldOperationUtil_mergeIslands(ListenerC92B* pkThis, WorldC92B*
 
 // Appends the action to the entity's m_actions; moves it to the fixed island if its island's storage index is 0xffff, else calls hkpWorldOperationUtil_mergeIslands if islands differ.
 // @f3 0x009038e0
-void __cdecl FUN_0098a9f0(void* array, int elementSize);
+void __cdecl hkSmallArrayUtil__reserveMore_2(void* array, int elementSize);
 
 // pdb: hkpWorld::attachActionToEntity | hkpWorld.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 void ListenerC92B::hkpWorld_attachActionToEntity(EntityC92B* pkEntity, WorldC92B* pkWorld)
@@ -5331,7 +5336,7 @@ void ListenerC92B::hkpWorld_attachActionToEntity(EntityC92B* pkEntity, WorldC92B
     hkSmallArrayC92B<EntityC92B*>* pkEntries = &pkWorld->m_actions;
     unsigned short usCapacity = (unsigned short)(pkEntries->m_iCapacityState & 0x3fff);
     if (pkEntries->m_iElementCount == usCapacity)
-        FUN_0098a9f0(pkEntries, sizeof(EntityC92B*));
+        hkSmallArrayUtil__reserveMore_2(pkEntries, sizeof(EntityC92B*));
     pkEntries->m_data[pkEntries->m_iElementCount++] = pkEntity;
 
     IslandC92B* pkIsland = pkEntity->m_pSimulationIsland;
@@ -5379,7 +5384,7 @@ class ActionC92C : public FUN_00c905b0_s {
 public:
     void* m_pOwningWorld;
 
-    void FUN_00d07b50();
+    void hkpPhantom_firePhantomRemoved();
 };
 
 template <class T>
@@ -5449,7 +5454,7 @@ public:
     }
     void FUN_00c91120();
     void FUN_00c91140();
-    void FUN_00c91160(const RemoveActionOpC92C& kOp);
+    void hkpWorld_queueOperation(const RemoveActionOpC92C& kOp);
     void FUN_00c92c70(ActionC92C* pkAction);
 };
 
@@ -5471,15 +5476,15 @@ struct ActionVt92C {
     virtual void v30();
 };
 struct ActionOps92C {
-    void FUN_00989820();
+    void hkpPhantom_firePhantomRemoved();
     void FUN_009316f0();
 };
 struct WorldView92C;
 struct WorldOps92C {
-    void FUN_00902570(const RemoveActionOpC92C& kOp);
+    void hkpWorld_queueOperation(const RemoveActionOpC92C& kOp);
     void FUN_00902550();
 };
-extern "C" void __cdecl FUN_008888f0(WorldView92C* pkWorld, ActionC92C* pkAction);
+extern "C" void __cdecl hkpWorldCallbackUtil_firePhantomRemoved_2(WorldView92C* pkWorld, ActionC92C* pkAction);
 extern "C" void __cdecl hkpWorldOperationUtil_removePhantomBP(WorldView92C* pkWorld, ActionC92C* pkAction);
 template <class T>
 struct hkArray92C {
@@ -5518,12 +5523,12 @@ void WorldC92C::FUN_00c92c70(ActionC92C* pkAction)
         RemoveActionOpC92C kOp;
         kOp.m_type = 0xe;
         kOp.m_pAction = pkAction;
-        ((WorldOps92C*)this)->FUN_00902570(kOp);
+        ((WorldOps92C*)this)->hkpWorld_queueOperation(kOp);
         return;
     }
     pkWorld->m_criticalOperationsLockCount++;
-    FUN_008888f0(pkWorld, pkAction);
-    ((ActionOps92C*)pkAction)->FUN_00989820();
+    hkpWorldCallbackUtil_firePhantomRemoved_2(pkWorld, pkAction);
+    ((ActionOps92C*)pkAction)->hkpPhantom_firePhantomRemoved();
     hkpWorldOperationUtil_removePhantomBP(pkWorld, pkAction);
     int iIndex = pkWorld->m_ppActions.indexOf(pkAction);
     pkWorld->m_ppActions.m_iElementCount--;
@@ -6019,7 +6024,7 @@ public:
 class FUN_00c93e50 : public hkReferencedObjectC93 {
 public:
     virtual ~FUN_00c93e50() throw();
-    void FUN_00c93580() throw();
+    void InitSetting_fFurnitureMarker35DeltaX() throw();
     hkBoolC93 IsEntityAdded(void* pkEntity) throw();
 
     hkReferencedObjectC93* m_simulation;
@@ -6107,7 +6112,7 @@ public:
 void __cdecl ClearSlotReference(FUN_00c93e50* pkWorld, WorldDeletableC93* pkIsland) throw();
 void __cdecl FUN_00d00e80(FUN_00c93e50* pkWorld) throw();
 
-// Releases owned resources, removes references to simulation components, and calls FUN_00c93580 and FUN_00d00e80 during cleanup.
+// Releases owned resources, removes references to simulation components, and calls InitSetting_fFurnitureMarker35DeltaX and FUN_00d00e80 during cleanup.
 // @fnv 0x00c93e50
 FUN_00c93e50::~FUN_00c93e50() throw()
 {
@@ -6131,7 +6136,7 @@ FUN_00c93e50::~FUN_00c93e50() throw()
 
     m_memoryWatchDog = 0;
 
-    FUN_00c93580();
+    InitSetting_fFurnitureMarker35DeltaX();
 
     IsEntityAdded(m_fixedRigidBody);
     m_fixedRigidBody = 0;
@@ -6438,7 +6443,7 @@ public:
     void AddWorldOperation(const hkWorldOperationC97::TypeTag& kOperation) throw();
     void ExecutePendingOperations() throw();
     void ExecutePendingOperationQueues() throw();
-    hkpActionC97* FUN_00c97370(hkpActionC97* pkAction) throw();
+    hkpActionC97* hkpWorld_addAction(hkpActionC97* pkAction) throw();
 
     unsigned int unk00;
     unsigned int unk04;
@@ -6525,7 +6530,7 @@ struct LocalEntity {
 
 // pdb: hkpWorld::addAction | hkpWorld.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: action
-hkpActionC97* hkpWorldC97::FUN_00c97370(hkpActionC97* pkAction) throw()
+hkpActionC97* hkpWorldC97::hkpWorld_addAction(hkpActionC97* pkAction) throw()
 {
     if (this->unk84 != 0) {
         hkWorldOperationC97::AddActionCommand kOp;
@@ -6624,11 +6629,11 @@ public:
 
 class FUN_00c97e30_C {
 public:
-    void FUN_00c97d30(FUN_00cf3ea0* p);
+    void hkpWorld_addConstraint(FUN_00cf3ea0* p);
     FUN_00cf3ea0* Create(void* a1, void* a2, InfoC97E* a3);
 };
 
-// Allocates a FUN_00cf3ea0 built from the arguments, copies a3->m_08 into its m_2c, passes it to FUN_00c97d30, and returns it.
+// Allocates a FUN_00cf3ea0 built from the arguments, copies a3->m_08 into its m_2c, passes it to hkpWorld_addConstraint, and returns it.
 // @f3 0x009083a0
 namespace f3m_009083a0 {
 struct hkThreadMemoryAlloc {
@@ -6645,7 +6650,7 @@ FUN_00cf3ea0* FUN_00c97e30_C::Create(void* a1, void* a2, InfoC97E* a3)
     b->m_usMemSizeAndFlags = 0x2c;
     FUN_00cf3ea0* p = ::new (b) FUN_00cf3ea0(a1, a2, a3, true);
     p->unk08[7] = a3->m_08;
-    FUN_00c97d30(p);
+    hkpWorld_addConstraint(p);
     return p;
 }
 
@@ -6671,7 +6676,7 @@ struct C97E80Owner {
     hkpWorld* m_pOwningWorld;
 };
 struct C97E80PendingShell {
-    void __thiscall FUN_00c91160(C97E80PendingOperation* operation);
+    void __thiscall hkpWorld_queueOperation(C97E80PendingOperation* operation);
 };
 struct C97E80RemoveShell {
     void __thiscall FUN_00c97510(void* owner);
@@ -6689,7 +6694,7 @@ struct C97E80CleanupShell {
 void __cdecl hkpWorldOperationUtil_removeConstraintImmediately(hkpWorld* world, C97E80Action* action, int flags);
 struct C97E80Return { bool m_iResultCode; };
 struct C97E80World : hkpWorld {
-    C97E80Return __thiscall FUN_00c97e80(C97E80Action* action);
+    C97E80Return __thiscall hkpWorld_removeConstraint_2(C97E80Action* action);
 };
 
 // Returns the larger of fA and fB.
@@ -6730,30 +6735,30 @@ struct __declspec(align(16)) EC98BE0Vector {
     float y;
     float z;
     float w;
-    void __thiscall FUN_00c7f7a0(int a, int b);
+    void __thiscall hkVector4_setTransformedPos_3(int a, int b);
 };
 struct EC98BE0Owner {
-    void __thiscall FUN_00c98b60(EC98BE0Vector* position, float scalar, int a, int b, int c);
+    void __thiscall Init_fQuestScriptDelayTime(EC98BE0Vector* position, float scalar, int a, int b, int c);
     void __thiscall FUN_00c98be0(int x, int y, float scalar, int a, int b);
 };
-// Constructs a position vector from x and y, then calls FUN_00c98b60 with that position, scalar, and the remaining arguments.
+// Constructs a position vector from x and y, then calls Init_fQuestScriptDelayTime with that position, scalar, and the remaining arguments.
 // @f3 0x00909a60
 namespace task1611 {
 struct Helper1611 {
- void FUN_009099a0(EC98BE0Vector*,float,int,int);
+ void hkDebugDisplay_displayStar(EC98BE0Vector*,float,int,int);
 };
 }
 // pdb: hkDebugDisplay::displayStarModelSpace | hkDebugDisplay.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: worldFromModel, position, scale, color, id, tag
 void EC98BE0Owner::FUN_00c98be0(int x,int y,float scalar,int a,int b) {
  EC98BE0Vector position;
- position.FUN_00c7f7a0(x,y);
- reinterpret_cast<task1611::Helper1611*>(this)->FUN_009099a0(&position,scalar,a,b);
+ position.hkVector4_setTransformedPos_3(x,y);
+ reinterpret_cast<task1611::Helper1611*>(this)->hkDebugDisplay_displayStar(&position,scalar,a,b);
 }
 
 
 struct __declspec(align(16)) FUN_00c7f640_Class {
-    void FUN_00c7f640(const void* m, const void* p);
+    void hkVector4_setTransformedPos_2(const void* m, const void* p);
 };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -7134,10 +7139,11 @@ struct PhantomWorld : hkpWorld {
     BorderSet* FUN_00c91110();
 };
 struct PhantomSink {
-    void FUN_00d064f0(hkpPhantom* p);
+    void Init_hkpExtendedMeshShapeShapesSubpartClass(hkpPhantom* p);
 };
-// Iterates the world's phantoms and sends each to out->FUN_00d064f0, skipping the six border phantoms when a BorderSet is present.
+// Iterates the world's phantoms and sends each to out->Init_hkpExtendedMeshShapeShapesSubpartClass, skipping the six border phantoms when a BorderSet is present.
 // @f3 0x00903550
+// name: medium confidence, the symbol link and a separate reading agree
 namespace phantom1437 {
 struct Border {int a,b,c,d,e;hkpPhantom* p18;hkpPhantom* p1c;hkpPhantom* p20;hkpPhantom* p24;hkpPhantom* p28;hkpPhantom* p2c;};
 struct World {
@@ -7198,32 +7204,32 @@ unsigned unkd4;
 unsigned unkd8;
 unsigned unkdc;
 unsigned unke0;
-struct Array {hkpPhantom** m_data;int m_iElementCount;int capacity;} m_phantoms; Border* FUN_00902500();};
-struct Sink {void FUN_00989fb0(hkpPhantom*);};
+struct Array {hkpPhantom** m_data;int m_iElementCount;int capacity;} m_phantoms; Border* hkpWorld_getBroadPhaseBorder();};
+struct Sink {void hkpPhysicsSystem_addPhantom(hkpPhantom*);};
 }
 // @fnv 0x00c92950
 // pdb: enumerateAllPhantomsInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: enumerateAllActiveEntitiesInWorld)
-static void FUN_00c92950(PhantomWorld* worldInput, PhantomSink* sinkInput)
+static void enumerateAllPhantomsInWorld(PhantomWorld* worldInput, PhantomSink* sinkInput)
 {
     phantom1437::World* world=(phantom1437::World*)worldInput; phantom1437::Sink* apSink=(phantom1437::Sink*)sinkInput;
-    phantom1437::Border* border = world->FUN_00902500();
+    phantom1437::Border* border = world->hkpWorld_getBroadPhaseBorder();
     if (border) {
         for (int i = 0; i < world->m_phantoms.m_iElementCount; ++i) {
             hkpPhantom* p = world->m_phantoms.m_data[i];
             if (p != border->p18 && p != border->p1c &&
                 p != border->p20 && p != border->p24 &&
                 p != border->p28 && p != border->p2c)
-                apSink->FUN_00989fb0(p);
+                apSink->hkpPhysicsSystem_addPhantom(p);
         }
     } else {
         for (int i = 0; i < world->m_phantoms.m_iElementCount; ++i)
-            apSink->FUN_00989fb0(world->m_phantoms.m_data[i]);
+            apSink->hkpPhysicsSystem_addPhantom(world->m_phantoms.m_data[i]);
     }
 }
 
 PhantomWorld* volatile g_world;
 PhantomSink* volatile g_out;
-void invokePhantomCopy() { FUN_00c92950(g_world, g_out); }
+void invokePhantomCopy() { enumerateAllPhantomsInWorld(g_world, g_out); }
 
 struct MonitorStream {
     char* start;
@@ -7860,9 +7866,9 @@ static void __cdecl hkWorld_updateFilterOnSinglePhantom(PhantomInterface* phanto
         }
     }
 }
-void FUN_00cc1160(Agent*);
+void hkpWorldAgentUtil_removeAgentAndItsToiEvents(Agent*);
 void FUN_00cfeba0(Agent*, void*, EntityState*);
-void FUN_00cf7130(PairArray*, PairArray*);
+void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArray*, PairArray*);
 struct FilterCommand {
     unsigned char type;
     CollisionEntity* entity;
@@ -7871,7 +7877,7 @@ struct FilterCommand {
 };
 struct CallRet : hkpWorld {
     void hkpWorld_updateCollisionFilterOnEntity(CollisionEntity*, int, int);
-    void FUN_00c91160(FilterCommand*);
+    void hkpWorld_queueOperation(FilterCommand*);
     void FUN_00c91120();
     void FUN_00c91140();
 };
@@ -7974,11 +7980,11 @@ struct PhantomView {
 };
 
 struct DispatcherView {
-    void FUN_00cf7080(OverlapPair*, int, CollisionFilterInterface*);
+    void hkpTypedBroadPhaseDispatcher_addPairs(OverlapPair*, int, CollisionFilterInterface*);
 };
 
 struct RouterView {
-    void FUN_008f6d90(void* p, int bytes, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag) throw();
 };
 
 // The pack's hkpWorld puts these 4..0x10 higher (it carries members F3 does not have).
@@ -8000,7 +8006,7 @@ struct WorldView {
     int lock;
     int unk88;
     unsigned char block;
-    void FUN_00c91160(FilterCommand*);
+    void hkpWorld_queueOperation(FilterCommand*);
     void FUN_00c91120();
 };
 
@@ -8032,7 +8038,7 @@ __forceinline void releasePairArray(PairArray& pairs) {
     if ((pairs.capacityAndFlags & 0x80000000) == 0) {
         int count = pairs.capacityAndFlags & 0x3fffffff;
         RouterView* router = routerView();
-        router->FUN_008f6d90(pairs.data, count * (int)sizeof(OverlapPair), 0x17);
+        router->hkThreadMemory_deallocateChunk(pairs.data, count * (int)sizeof(OverlapPair), 0x17);
     }
 }
 
@@ -8074,7 +8080,7 @@ void CallRet::hkpWorld_updateCollisionFilterOnEntity(CollisionEntity* entity, in
         command.entity = entity;
         command.updateCollection = (unsigned char)updateCollection;
         command.updateShape = (unsigned char)updateShape;
-        w.FUN_00c91160(&command);
+        w.hkpWorld_queueOperation(&command);
         return;
     }
     mark(DAT_00e34f34, DAT_00e34f2c);
@@ -8107,7 +8113,7 @@ void CallRet::hkpWorld_updateCollisionFilterOnEntity(CollisionEntity* entity, in
             pair.first = &e.agents.m_data[j].agent->first->handle;
             pair.second = &e.agents.m_data[j].agent->second->handle;
         }
-        FUN_00cf7130(&existing, &pairs);
+        hkpTypedBroadPhaseDispatcher_removeDuplicates(&existing, &pairs);
         releasePairArray(existing);
     }
     mark(DAT_00e34f14);
@@ -8128,7 +8134,7 @@ void CallRet::hkpWorld_updateCollisionFilterOnEntity(CollisionEntity* entity, in
         }
         goto NextAgent;
     ResetAgent:
-        FUN_00cc1160(entry.agent);
+        hkpWorldAgentUtil_removeAgentAndItsToiEvents(entry.agent);
         --k;
         e.state->flags = (e.state->flags & ~2) | 1;
     NextAgent:;
@@ -8136,7 +8142,7 @@ void CallRet::hkpWorld_updateCollisionFilterOnEntity(CollisionEntity* entity, in
     if (pairs.size > 0) {
         mark(DAT_00e34f08);
         CollisionFilter* filter = w.filter;
-        w.disp->FUN_00cf7080(pairs.data, pairs.size, filter ? &filter->filter : 0);
+        w.disp->hkpTypedBroadPhaseDispatcher_addPairs(pairs.data, pairs.size, filter ? &filter->filter : 0);
     }
     if (--w.lock == 0 && !w.block && w.pending)
         w.FUN_00c91120();
@@ -8170,7 +8176,7 @@ struct __declspec(align(16)) hkVector4C997 {
         getQuad() = _mm_setr_ps(a, b, c, d);
     }
     void setSub4(const hkVector4C997& a, const hkVector4C997& b) { getQuad() = _mm_sub_ps(*(__m128*)&a.x, *(__m128*)&b.x); }
-    void FUN_00c7f7a0(const hkTransformC997& kTransform, const hkVector4C997& kVector) throw();
+    void hkVector4_setTransformedPos_3(const hkTransformC997& kTransform, const hkVector4C997& kVector) throw();
 };
 
 #include <stdarg.h>
@@ -8403,7 +8409,7 @@ struct FUN_00d065e0 {
         memory->memorySize = (unsigned short)size;
         return memory;
     }
-    void FUN_00d064f0(void* phantom);
+    void Init_hkpExtendedMeshShapeShapesSubpartClass(void* phantom);
 };
 struct MatchStatus {
     unsigned char value;
@@ -8491,7 +8497,7 @@ struct MatchWorld {
 struct FUN_00d065e0;
 MatchStatus __cdecl AddBodiesToSystem(MatchWorld*, FUN_00d065e0*);
 MatchStatus __cdecl CollectShapes(MatchWorld*, FUN_00d065e0*);
-static void FUN_00c92950(MatchWorld* world, FUN_00d065e0* system)
+static void enumerateAllPhantomsInWorld(MatchWorld* world, FUN_00d065e0* system)
 {
     MatchPhantoms* excluded = world->FUN_00c91110();
     if (excluded) {
@@ -8499,14 +8505,14 @@ static void FUN_00c92950(MatchWorld* world, FUN_00d065e0* system)
             void* p = world->phantoms[i];
             if (p != excluded->p18 && p != excluded->p1C && p != excluded->p20 &&
                 p != excluded->p24 && p != excluded->p28 && p != excluded->p2C)
-                system->FUN_00d064f0(p);
+                system->Init_hkpExtendedMeshShapeShapesSubpartClass(p);
         }
     } else {
         for (int i=0; i<world->phantomCount; ++i)
-            system->FUN_00d064f0(world->phantoms[i]);
+            system->Init_hkpExtendedMeshShapeShapesSubpartClass(world->phantoms[i]);
     }
 }
-// Creates one or two FUN_00d065e0 objects, adds them to the systems array, then calls CollectShapes, FUN_00c92950, InvokeOnAllOwners and FUN_00c928c0 on the last.
+// Creates one or two FUN_00d065e0 objects, adds them to the systems array, then calls CollectShapes, enumerateAllPhantomsInWorld, InvokeOnAllOwners and enumerateAllActionsInWorld on the last.
 // @f3 0x00904470
 namespace N904470 {
 struct ThreadMemory {
@@ -8534,13 +8540,13 @@ struct Border {
 };
 
 struct Sink {
-    void FUN_00989fb0(void* phantom);
+    void hkpPhysicsSystem_addPhantom(void* phantom);
 };
 
 __forceinline void PushBack(hkArrayXc937a0<FUN_00d065e0*>* a, FUN_00d065e0* e)
 {
     if (a->m_iElementCount == a->getCapacity())
-        FUN_00901f10(a, sizeof(FUN_00d065e0*));
+        hkArrayUtil__reserveMore(a, sizeof(FUN_00d065e0*));
     a->m_data[a->m_iElementCount] = e;
     a->m_iElementCount++;
 }
@@ -8558,31 +8564,31 @@ struct PhantomWorldE4 {
     unsigned int unkE0;
     void** m_phantoms;
     int m_phantomCount;
-    N904470::Border* FUN_00902500();
+    N904470::Border* hkpWorld_getBroadPhaseBorder();
 };
 
 static void CopyPhantoms904470(PhantomWorldE4* world, N904470::Sink* system)
 {
-    N904470::Border* excluded = world->FUN_00902500();
+    N904470::Border* excluded = world->hkpWorld_getBroadPhaseBorder();
     if (excluded) {
         for (int i = 0; i < world->m_phantomCount; ++i) {
             void* p = world->m_phantoms[i];
             if (p != excluded->p14 && p != excluded->p18 && p != excluded->p1C &&
                 p != excluded->p20 && p != excluded->p24 && p != excluded->p28)
-                system->FUN_00989fb0(p);
+                system->hkpPhysicsSystem_addPhantom(p);
         }
     } else {
         for (int i = 0; i < world->m_phantomCount; ++i)
-            system->FUN_00989fb0(world->m_phantoms[i]);
+            system->hkpPhysicsSystem_addPhantom(world->m_phantoms[i]);
     }
 }
 
 static void InvokeOwners904470(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
 {
     for (FUN_00c928c0_ActionOwner** p = ctx->m_owners1; p != ctx->m_owners1 + ctx->m_ownerCount1; ++p)
-        FUN_00c927f0(*p, value.v);
+        enumerateAllConstraintsInIsland(*p, value.v);
     for (FUN_00c928c0_ActionOwner** p = ctx->m_owners2; p != ctx->m_owners2 + ctx->m_ownerCount2; ++p)
-        FUN_00c927f0(*p, value.v);
+        enumerateAllConstraintsInIsland(*p, value.v);
 }
 
 // pdb: hkpWorld::getWorldAsSystems | hkpWorld.obj | fnv360_0822_retail, call_dedup, low
@@ -8605,7 +8611,7 @@ void MatchWorld::AddPhysicsSystem(hkArrayXc937a0<FUN_00d065e0*>* systems)
     CopyPhantoms904470((PhantomWorldE4*)this, (N904470::Sink*)system);
     zzVal_c92860 a = { system };
     InvokeOwners904470((FUN_00c928c0_Context*)this, a);
-    FUN_00c928c0((FUN_00c928c0_Context*)this, (hkpPhysicsSystem*)system);
+    enumerateAllActionsInWorld((FUN_00c928c0_Context*)this, (hkpPhysicsSystem*)system);
 }
 
 
@@ -8734,7 +8740,7 @@ static void hkWorld_updateFilterOnSinglePhantom(PhantomC944* phantom,CollidableC
 }
 
 struct PhantomArgC944 { PhantomC944* p; PhantomArgC944(PhantomC944* q) : p(q) {} };
-struct WorldC944 : hkpWorld { void hkpWorld_updateCollisionFilterOnPhantom(PhantomC944*, int); void FUN_00c91160(PendingOp*); void FUN_00c91120(); void FUN_00c91140(); };
+struct WorldC944 : hkpWorld { void hkpWorld_updateCollisionFilterOnPhantom(PhantomC944*, int); void hkpWorld_queueOperation(PendingOp*); void FUN_00c91120(); void FUN_00c91140(); };
 
 // Queries broad phase for overlaps with a phantom, applies collision filters, and optionally processes contact points.
 // @f3 0x00906090
@@ -8751,7 +8757,7 @@ struct hkThreadMemoryF90 {
     unsigned int unk24;
     char* m_start;
     char* m_end;
-    void FUN_008f6d90(void* p, unsigned int nbytes, int cls);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int nbytes, int cls);
     static hkThreadMemoryF90& getInstance() { return *(hkThreadMemoryF90*)TlsGetValue(DAT_010f3170); }
     __forceinline void* allocateStack(int nbytesin) {
         int nbytes = (nbytesin + 16) & ~15;
@@ -8785,7 +8791,7 @@ struct LocalPairArrayF90 {
         if ((m_capacityAndFlags & 0x80000000) == 0)
         {
             int n = m_capacityAndFlags & 0x3fffffff;
-            hkThreadMemoryF90::getInstance().FUN_008f6d90(m_data, n << 3, 0x17);
+            hkThreadMemoryF90::getInstance().hkThreadMemory_deallocateChunk(m_data, n << 3, 0x17);
         }
     }
 };
@@ -8853,7 +8859,7 @@ void WorldC944::hkpWorld_updateCollisionFilterOnPhantom(PhantomC944* apPhantom, 
         op.m_type = 0x13;
         op.m_p = apPhantom;
         op.m_flag = (unsigned char)abProcessContacts;
-        ((Sh00902570F3*)this)->FUN_00902570((QueuedOp*)&op);
+        ((Sh00902570F3*)this)->hkpWorld_queueOperation((QueuedOp*)&op);
         return;
     }
     w->m_criticalOperationsLockCount = 1;
@@ -8886,7 +8892,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 
 inline void* getMemoryRouter() throw() { return &hkRouterXc937a0::FUN_00c85750(); }
-extern "C" void __cdecl FUN_00c908c0(void* inst, void* arr, int num, int elemSize) throw();
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(void* inst, void* arr, int num, int elemSize) throw();
 extern "C" void __cdecl FUN_00d005a0(hkpWorld* world, void* entity) throw();
 extern "C" void __cdecl FUN_00cffab0(void* entity) throw();
 extern "C" void __cdecl hkpWorldOperationUtil_removeEntitySI(hkpWorld* world, void* entity) throw();
@@ -8968,7 +8974,7 @@ struct MyArray {
 
     inline void reserve(void* tm, int num) throw() {
         if ((base.m_iCapacityState & 0x3fffffff) < num) {
-            FUN_00c908c0(((LocalMemoryRouter*)tm)->temporary, &base, num, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(((LocalMemoryRouter*)tm)->temporary, &base, num, sizeof(T));
         }
     }
 
@@ -9027,7 +9033,7 @@ struct Q6DRouter {
     int r24;
     char* boundary;
     char* limit;
-    void FUN_008f6d90(void* p, int bytes, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag) throw();
 };
 __forceinline Q6DRouter* Q6DMem() { return (Q6DRouter*)TlsGetValue(DAT_010f3170); }
 
@@ -9056,11 +9062,11 @@ template <class T> struct Q6DLocalArray {
         if (p == r->boundary) r->releaseStack(p);
         if (!(capFlags & 0x80000000)) {
             int cap = capFlags & 0x3fffffff;
-            Q6DMem()->FUN_008f6d90(data, cap * (int)sizeof(T), 0x17);
+            Q6DMem()->hkThreadMemory_deallocateChunk(data, cap * (int)sizeof(T), 0x17);
         }
     }
 };
-__forceinline void FreeAgents(void* const& p, int count) throw() { Q6DMem()->FUN_008f6d90(p,count*32,2); }
+__forceinline void FreeAgents(void* const& p, int count) throw() { Q6DMem()->hkThreadMemory_deallocateChunk(p,count*32,2); }
 struct Q6DPair { void* a; void* b; };
 struct Q6DBool { char v; Q6DBool(char c) : v(c) {} Q6DBool(const Q6DBool& o) : v(o.v) {} };
 struct Q6DEntity {
@@ -9096,7 +9102,7 @@ struct Q6DBroadPhase {
     virtual void s10() throw(); virtual void s14() throw(); virtual void s18() throw(); virtual void s1c() throw();
     virtual void removeObjectBatch(Q6DLocalArray<int*>* handles, Q6DLocalArray<Q6DPair>* pairs) throw();
 };
-struct Q6DDispatcher { void FUN_00984cc0(Q6DPair* pairs, int n) throw(); };
+struct Q6DDispatcher { void hkpTypedBroadPhaseDispatcher_removePairs(Q6DPair* pairs, int n) throw(); };
 struct Q6DOp { unsigned char type; unsigned char pad1, pad2_, pad3; void* const* entities; short count; short pad4; };
 struct Q6DWorld {
     unsigned unk00;
@@ -9291,12 +9297,12 @@ struct Q6DWorld {
     unsigned unk2f0;
     unsigned unk2f4;
     int querySize;
-    void FUN_00902570(Q6DOp* op) throw();
+    void hkpWorld_queueOperation(Q6DOp* op) throw();
     void FUN_00902550() throw();
 };
 void __cdecl hkpWorldCallbackUtil_fireEntityRemoved(Q6DWorld* w, Q6DEntity* e) throw();
-void __cdecl FUN_00987de0(Q6DEntity* e) throw();
-void __cdecl FUN_00927460(Q6DWorld* w, Q6DEntity* e) throw();
+void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(Q6DEntity* e) throw();
+void __cdecl hkpWorldOperationUtil_removeEntitySI_2(Q6DWorld* w, Q6DEntity* e) throw();
 }
 
 // pdb: hkpWorld::removeEntityBatch | hkpWorld.obj | fnv360_0822_retail, ustr, high
@@ -9316,7 +9322,7 @@ void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, in
         u.op.type = 7;
         u.op.entities = entityBatch;
         u.op.count = (short)numEntities;
-        w->FUN_00902570(&u.op);
+        w->hkpWorld_queueOperation(&u.op);
         return;
     }
     w->lock++;
@@ -9337,15 +9343,15 @@ void HostWorld_00c951b0::hkpWorld_removeEntityBatch(void* const* entityBatch, in
         pairs.init(w->querySize);
         w->broadPhase->removeObjectBatch(&handles, &pairs);
         HK_TIMER_SPLIT_LIST("DelAgents");
-        w->dispatcher->FUN_00984cc0(pairs.data, pairs.size);
+        w->dispatcher->hkpTypedBroadPhaseDispatcher_removePairs(pairs.data, pairs.size);
         pairs.release();
         handles.release();
     }
     HK_TIMER_SPLIT_LIST("RemoveCb");
     for (void* const* it = entityBatch; it != end; it++) {
         hkpWorldCallbackUtil_fireEntityRemoved(w, (Q6DEntity*)*it);
-        FUN_00987de0((Q6DEntity*)*it);
-        FUN_00927460(w, (Q6DEntity*)*it);
+        hkpEntityCallbackUtil_fireEntityRemoved((Q6DEntity*)*it);
+        hkpWorldOperationUtil_removeEntitySI_2(w, (Q6DEntity*)*it);
         Q6DEntity* e = (Q6DEntity*)*it;
         void* agents = e->agents;
         if (agents) {
@@ -9434,10 +9440,10 @@ struct Mgr {
   void* m_8c; unsigned int m_90; unsigned int m_94; unsigned int m_98; char m_9c;
   char unk9d, unk9e, unk9f; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0; int unke4; int unke8; int unkec; int unkf0; int unkf4; int unkf8; int unkfc; int unk100; int unk104; int unk108;
   unsigned int m_10c;
-  void FUN_00c91160(Op* o);
+  void hkpWorld_queueOperation(Op* o);
   void FUN_00c91120();
-  void FUN_00c97370(Info* i);
-  void* FUN_00c97d30(Item* it);
+  void hkpWorld_addAction(Info* i);
+  void* hkpWorld_addConstraint(Item* it);
 };
 // If m_94 is nonzero, queues an op of type 8 for it and returns 0; otherwise sets it up, calls hkpWorldOperationUtil_addConstraintImmediately and returns its result.
 // @f3 0x009082b0
@@ -9467,7 +9473,7 @@ struct ItemFix
     int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30;
     int unk34;
     Info* m_38;
-    void FUN_0097a220();
+    void hkpConstraintInstance_pointNullsToFixedRigidBody();
 };
 struct MgrFix
 {
@@ -9507,22 +9513,22 @@ struct MgrFix
     unsigned int m_84;
     unsigned int m_88;
     unsigned char m_8c;
-    void FUN_00902570(Op* o);
+    void hkpWorld_queueOperation(Op* o);
     void FUN_00902550();
-    void FUN_00907120(Info* info);
+    void hkpWorld_addAction(Info* info);
 };
-void* __cdecl FUN_00926420(MgrFix* mgr, ItemFix* it, unsigned int flag);
+void* __cdecl hkpWorldOperationUtil_addConstraintImmediately(MgrFix* mgr, ItemFix* it, unsigned int flag);
 
 // pdb: hkpWorld::addConstraint | hkpWorld.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: constraint
-void* Mgr::FUN_00c97d30(Item* item)
+void* Mgr::hkpWorld_addConstraint(Item* item)
 {
     ItemFix* it = (ItemFix*)item;
     MgrFix* self = (MgrFix*)this;
     unsigned int v94 = self->m_84;
     if (v94) {
         Op o; o.type = 8; o.p = (int)it;
-        self->FUN_00902570(&o);
+        self->hkpWorld_queueOperation(&o);
         return 0;
     }
     if (it->m_0c->T20() == 12) {
@@ -9535,11 +9541,11 @@ void* Mgr::FUN_00c97d30(Item* item)
         }
     }
     self->m_8c = 1;
-    it->FUN_0097a220();
-    void* res = FUN_00926420(self, it, 1);
+    it->hkpConstraintInstance_pointNullsToFixedRigidBody();
+    void* res = hkpWorldOperationUtil_addConstraintImmediately(self, it, 1);
     if (it->T18() == 1) {
         if (it->m_38->cnt == 0)
-            self->FUN_00907120(it->m_38);
+            self->hkpWorld_addAction(it->m_38);
         it->m_0c->T40();
     }
     self->m_8c = 0;
@@ -9551,7 +9557,7 @@ void* Mgr::FUN_00c97d30(Item* item)
 // Calls AddBodiesToSystem, stores the result of CollectShapes into system->active, and returns that value.
 // @fnv 0x00c927c0
 // pdb: enumerateAllEntitiesInWorld | hkpWorld.obj | fnv360_0822_retail, objrun, medium
-static unsigned char FUN_00c927c0(MatchWorld* world, FUN_00d065e0* system)
+static unsigned char enumerateAllEntitiesInWorld(MatchWorld* world, FUN_00d065e0* system)
 {
     AddBodiesToSystem(world, system);
     unsigned char active = CollectShapes(world, system).value;
@@ -9562,7 +9568,7 @@ static unsigned char FUN_00c927c0(MatchWorld* world, FUN_00d065e0* system)
 MatchWorld* volatile g_matchWorld;
 FUN_00d065e0* volatile g_matchSystem;
 unsigned char g_matchResult;
-void CallMatchSystem() { g_matchResult = FUN_00c927c0(g_matchWorld, g_matchSystem); }
+void CallMatchSystem() { g_matchResult = enumerateAllEntitiesInWorld(g_matchWorld, g_matchSystem); }
 
 namespace fnv_00c982c0 {
 #include <windows.h>
@@ -9579,9 +9585,10 @@ void __stdcall FUN_00c982c0(unsigned char* out, int a1, int a2, int a3, int a4)
 
 
 // @fnv 0x00c982d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpNullCollisionFilter::isCollisionEnabled | hkpWorld.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: a, b
-void __stdcall FUN_00c982d0(unsigned char* out, int a2, int a3)
+void __stdcall hkpNullCollisionFilter_isCollisionEnabled(unsigned char* out, int a2, int a3)
 {
     *out = 1;
 }
@@ -9896,10 +9903,10 @@ struct S96_FilterCheck {virtual void slot0(); virtual S96_BoolResult Check(S96_C
 struct S96_Filter {int unk00,unk04; S96_FilterCheck unk08;};
 struct S96_Operation {unsigned char unk00,unk01,unk02,unk03;};
 void __cdecl FUN_00cfeba0(S96_Constraint*,void*,S96_Island*);
-void __cdecl FUN_00cc1160(S96_Constraint*);
+void __cdecl hkpWorldAgentUtil_removeAgentAndItsToiEvents(S96_Constraint*);
 struct S96_RemovalList {S96_Constraint** data; int size; int capacity; S96_Constraint* local[32]; void clear(){size=0;} int GetLogicalSize() const {return size;} S96_Constraint*& back(){return data[size-1];} void popBack(){--size;}};
 struct S96_WorldShell : hkpWorld {
- void FUN_00c91160(const S96_Operation&); void hkpWorld_updateCollisionFilterOnEntity(void*,int,int); void hkpWorld_updateCollisionFilterOnPhantom(void*,int); void FUN_00c91120(); void FUN_00c91140();
+ void hkpWorld_queueOperation(const S96_Operation&); void hkpWorld_updateCollisionFilterOnEntity(void*,int,int); void hkpWorld_updateCollisionFilterOnPhantom(void*,int); void FUN_00c91120(); void FUN_00c91140();
  static __forceinline void S96_TimerBegin(const char* name) {
   S96_Timer* timer=(S96_Timer*)TlsGetValue(DAT_0126835c);
   if(timer->unk04<timer->unk0C) {
@@ -10004,12 +10011,12 @@ unsigned int unkd8;
 unsigned int unkdc;
 unsigned int unke0;
 S96_EntityArray m_phantoms;
-void FUN_00902570(const S96_Operation&); void FUN_009062d0(void*,int,int); void FUN_00906090(void*,int); void FUN_00902550();
+void hkpWorld_queueOperation(const S96_Operation&); void hkpWorld_updateCollisionFilterOnEntity_2(void*,int,int); void hkpWorld_updateCollisionFilterOnPhantom_2(void*,int); void FUN_00902550();
 };
-struct NativeAlloc1960 { void FUN_008f6d90(void*,int,int); };
+struct NativeAlloc1960 { void hkThreadMemory_deallocateChunk(void*,int,int); };
 typedef void* (__stdcall* TlsFn1960)(unsigned long);
 extern TlsFn1960 const DAT_00d9b080;
-void __cdecl FUN_00901f10(S96_RemovalList*,int); void __cdecl FUN_00998570(S96_Constraint*,void*,S96_Island*); void __cdecl FUN_009447d0(S96_Constraint*);
+void __cdecl hkArrayUtil__reserveMore(S96_RemovalList*,int); void __cdecl FUN_00998570(S96_Constraint*,void*,S96_Island*); void __cdecl FUN_009447d0(S96_Constraint*);
 struct NativeCollidable1960 { int unk00,unk04,unk08,unk0c,unk10,unk14; unsigned short unk18,kind1a; };
 static __forceinline bool Enabled1960(NativeWorld1960* self,S96_Constraint* c) {
  return ((S96_Filter*)self->m_collisionFilter)->unk08.Check(c->unk10,c->unk14).value && ((char*)self->m_collisionDispatcher)[0x1bb0+((NativeCollidable1960*)c->unk10)->kind1a*10+((NativeCollidable1960*)c->unk14)->kind1a];
@@ -10017,7 +10024,7 @@ static __forceinline bool Enabled1960(NativeWorld1960* self,S96_Constraint* c) {
 template <typename T>
 static __forceinline void Deallocate1960(T* const& data, int count, int memoryClass) {
  NativeAlloc1960* allocator=(NativeAlloc1960*)DAT_00d9b080(DAT_010f3170);
- allocator->FUN_008f6d90(data,count * sizeof(T),memoryClass);
+ allocator->hkThreadMemory_deallocateChunk(data,count * sizeof(T),memoryClass);
 }
 static __forceinline void Begin1960() {
  S96_Timer* timer=(S96_Timer*)DAT_00d9b080(DAT_0116913c);
@@ -10043,7 +10050,7 @@ void S96_WorldShell::hkpWorld_updateCollisionFilterOnWorld(int mode,int update) 
   op.unk00=20;
   op.unk01=(unsigned char)mode;
   op.unk02=(unsigned char)update;
-  self->FUN_00902570(op);
+  self->hkpWorld_queueOperation(op);
   return;
  }
  self->m_blockExecutingPendingOperations=true;
@@ -10051,11 +10058,11 @@ void S96_WorldShell::hkpWorld_updateCollisionFilterOnWorld(int mode,int update) 
  if(mode==0) {
   for(int i=0;i<self->m_activeSimulationIslands.size;++i) {
    S96_EntityArray& entities=((S96_Island*)self->m_activeSimulationIslands.data[i])->unk48;
-   for(int j=0;j<entities.size;++j) self->FUN_009062d0(entities.data[j],0,update);
+   for(int j=0;j<entities.size;++j) self->hkpWorld_updateCollisionFilterOnEntity_2(entities.data[j],0,update);
   }
   for(int i=0;i<self->m_inactiveSimulationIslands.size;++i) {
    S96_EntityArray& entities=((S96_Island*)self->m_inactiveSimulationIslands.data[i])->unk48;
-   for(int j=0;j<entities.size;++j) self->FUN_009062d0(entities.data[j],0,update);
+   for(int j=0;j<entities.size;++j) self->hkpWorld_updateCollisionFilterOnEntity_2(entities.data[j],0,update);
   }
   } else {
   ++self->m_criticalOperationsLockCount;
@@ -10074,7 +10081,7 @@ void S96_WorldShell::hkpWorld_updateCollisionFilterOnWorld(int mode,int update) 
      S96_Constraint* end=(j==island->unk60)?(S96_Constraint*)((char*)current+island->unk58):(S96_Constraint*)((char*)current+512);
      for(;current<end;current=(S96_Constraint*)((char*)current+current->unk03)) {
       if(!Enabled1960(self,current)) {
-       if(removed.size==(removed.capacity&0x3fffffff)) FUN_00901f10(&removed,4);
+       if(removed.size==(removed.capacity&0x3fffffff)) hkArrayUtil__reserveMore(&removed,4);
        removed.data[removed.size++]=current;
        island->unk25=(island->unk25&~2)|1;
       } else if(update==1) FUN_00998570(current,(void*)self->m_collisionInput,island);
@@ -10093,7 +10100,7 @@ void S96_WorldShell::hkpWorld_updateCollisionFilterOnWorld(int mode,int update) 
   --self->m_criticalOperationsLockCount;
  }
  if(mode==0) {
-  for(int i=0;i<self->m_phantoms.size;++i) self->FUN_00906090(self->m_phantoms.data[i],update);
+  for(int i=0;i<self->m_phantoms.size;++i) self->hkpWorld_updateCollisionFilterOnPhantom_2(self->m_phantoms.data[i],update);
  }
  self->m_blockExecutingPendingOperations=false;
  if(!self->m_criticalOperationsLockCount && self->m_pendingOperationsCount) self->FUN_00902550();
@@ -10462,7 +10469,7 @@ typedef TTB<false>TTIC; template<typename T>TB::CompileTimeFalseType operator==(
 ; template<typename T>struct TIPT<T*>:public TTIP{ } ;
 template<typename T,unsigned int N>struct TIPT<T[N]>:public TIPT<T>{ } ; class TAU{
 public:template<typename T>static __forceinline void construct(T*t,int n,TTIP)throw(); template<typename T>static __forceinline void construct(T*t,int n,TTIC)throw(); template<typename T>static __forceinline void constructWithCopy(T*t,int n,const T&tcopy,TTIP)throw(); template<typename T>static __forceinline void constructWithCopy(T*t,int n,const T&tcopy,TTIC)throw();
-template<typename T>static __forceinline void destruct(T*t,int n,TTIP)throw(); template<typename T>static __forceinline void destruct(T*t,int n,TTIC)throw(); static void __cdecl FUN_00c908c0(TMA&a,void*,int reqElem,int sizeElem)throw(); static void __cdecl ResizeAudioStream(TMA&a,void*array,int sizeElem)throw();
+template<typename T>static __forceinline void destruct(T*t,int n,TTIP)throw(); template<typename T>static __forceinline void destruct(T*t,int n,TTIC)throw(); static void __cdecl InitSetting_iMaxArrowsInQuiver(TMA&a,void*,int reqElem,int sizeElem)throw(); static void __cdecl ResizeAudioStream(TMA&a,void*array,int sizeElem)throw();
 } ; template<typename T>__forceinline void TAU::construct(T*t,int n,TTIP)throw(){ }
 template<typename T>__forceinline void TAU::construct(T*t,int n,TTIC)throw(){ for(int i=0;i<n;++i){ ::new(reinterpret_cast<TPNA*>(t+i))T; }
 } template<typename T>__forceinline void TAU::constructWithCopy(T*t,int n,const T&tcopy,TTIP)throw(){ for(int i=0;i<n;++i){ t[i]=tcopy;
@@ -10476,7 +10483,7 @@ struct TCHA{ TMA&get(const void*)throw(){ return TMR::FUN_00c85750().heap(); }
 template<typename T>class TAB{ friend class TAU; friend class TAS2; public:typedef TAB<T>ThisType;
 __forceinline TAB()throw(); __forceinline TAB(T*buffer,int size,int capacity)throw(); protected:public:__forceinline~TAB()throw(); __forceinline T&operator[](int i)throw();
 __forceinline const T&operator[](int i)const throw(); __forceinline int GetLogicalSize()const throw(); __forceinline int getCapacity()const throw(); __forceinline void clear()throw();
-__forceinline void _clearAndDeallocate(TMA&alloc)throw(); __forceinline void _pushBack(TMA&alloc,const T&e)throw(); __forceinline void pushBackUnchecked(const T&e)throw(); __forceinline void FUN_00c908c0(TMA&alloc,int n)throw();
+__forceinline void _clearAndDeallocate(TMA&alloc)throw(); __forceinline void _pushBack(TMA&alloc,const T&e)throw(); __forceinline void pushBackUnchecked(const T&e)throw(); __forceinline void InitSetting_iMaxArrowsInQuiver(TMA&alloc,int n)throw();
 __forceinline void _reserveExactly(TMA&alloc,int n)throw(); __forceinline T*expandByUnchecked(int n)throw(); typedef T*iterator; typedef const T*const_iterator;
 __forceinline iterator begin()throw(); __forceinline const_iterator begin()const throw(); protected:public:enum{ CAPACITY_MASK=int(0x3FFFFFFF),FLAG_MASK=int(0xC0000000),DONT_DEALLOCATE_FLAG=int(0x80000000),FORCE_SIGNED=-1}
 ; protected:friend class TSC3; T*vd1; int vs4;
@@ -10485,7 +10492,7 @@ public:typedef Allocator AllocatorType; friend class TAU; typedef TA2<T,TCTA>Tem
 typedef TA2<T,TCHA>Heap; __forceinline TA2()throw():TAB<T>(){ } __forceinline~TA2()throw();
 explicit __forceinline TA2(int size)throw(); __forceinline TA2(int size,const T&fill)throw(); protected:__forceinline TA2(const TA2&a)throw(); public:__forceinline void ClearAndRelease()throw(){
 TAB<T>::_clearAndDeallocate(AllocatorType().get(this)); } __forceinline void AddBack(const T&e)throw(){ TAB<T>::_pushBack(AllocatorType().get(this),e);
-} __forceinline void reserve(int size)throw(){ TAB<T>::FUN_00c908c0(AllocatorType().get(this),size); }
+} __forceinline void reserve(int size)throw(){ TAB<T>::InitSetting_iMaxArrowsInQuiver(AllocatorType().get(this),size); }
 __forceinline void reserveExactly(int size)throw(){ TAB<T>::_reserveExactly(AllocatorType().get(this),size); } }
 ; template<typename T,unsigned N,typename Allocator=TCHA>class TIA:public TA2<T,Allocator>{ public:typedef TIA<T,N,Allocator>mytype; __forceinline TB wasReallocated()const throw();
 public:T vs8[N]; public:} ; template<typename T,unsigned N>class TIAA16;
@@ -10493,9 +10500,9 @@ template<typename T>__forceinline T&TAB<T>::operator[](int i)throw(){ ; return v
 template<typename T>__forceinline const T&TAB<T>::operator[](int i)const throw(){ ; return vd1[i]; }
 template<typename T>__forceinline int TAB<T>::GetLogicalSize()const throw(){ return vs4; } template<typename T>__forceinline int TAB<T>::getCapacity()const throw(){
 return(vcAF&static_cast<int>(CAPACITY_MASK)); } template<typename T>__forceinline void TAB<T>::_reserveExactly(TMA&alloc,int n)throw(){ if(getCapacity()<n){
-TAU::FUN_00c908c0(alloc,this,n,sizeof(T)); } } template<typename T>__forceinline void TAB<T>::FUN_00c908c0(TMA&alloc,int n)throw(){
+TAU::InitSetting_iMaxArrowsInQuiver(alloc,this,n,sizeof(T)); } } template<typename T>__forceinline void TAB<T>::InitSetting_iMaxArrowsInQuiver(TMA&alloc,int n)throw(){
 const int capacity=getCapacity(); if(capacity<n){ int cap2=2*capacity; int newSize=(n<cap2)?cap2:n;
-TAU::FUN_00c908c0(alloc,this,newSize,sizeof(T)); } } template<typename T>__forceinline void TAB<T>::clear()throw(){
+TAU::InitSetting_iMaxArrowsInQuiver(alloc,this,newSize,sizeof(T)); } } template<typename T>__forceinline void TAB<T>::clear()throw(){
 TAU::destruct(vd1,vs4,typename TIPT<T>::type()); vs4=0; } template<typename T>__forceinline TAB<T>::TAB()throw():vd1(0),vs4(0),vcAF(DONT_DEALLOCATE_FLAG){
 } template<typename T>__forceinline TAB<T>::~TAB()throw(){ ; ;
 } template<typename T>__forceinline void TAB<T>::_clearAndDeallocate(TMA&alloc)throw(){ clear(); if((vcAF&DONT_DEALLOCATE_FLAG)==0){
@@ -10508,8 +10515,8 @@ int oldsize=vs4; vs4=oldsize+n; TAU::construct(vd1+oldsize,vs4-oldsize,typename 
 } template<typename T>typename TAB<T>::iterator TAB<T>::begin()throw(){ return vd1; }
 template<typename T>typename TAB<T>::const_iterator TAB<T>::begin()const throw(){ return vd1; } template<typename T,typename Allocator>__forceinline TA2<T,Allocator>::~TA2()throw(){
 ClearAndRelease(); } template<typename T,unsigned N,typename Allocator>TB TIA<T,N,Allocator>::wasReallocated()const throw(){ return this->vd1!=vs8;
-} namespace TSAU{ void __cdecl FUN_00c908c0(void*,int numElem,int sizeElem)throw(); void __cdecl ResizeAudioStream(void*array,int sizeElem)throw();
-} template<typename T>class TSA1{ friend void __cdecl TSAU::FUN_00c908c0(void*,int numElem,int sizeElem)throw(); friend void __cdecl TSAU::ResizeAudioStream(void*array,int sizeElem)throw();
+} namespace TSAU{ void __cdecl InitSetting_iMaxArrowsInQuiver(void*,int numElem,int sizeElem)throw(); void __cdecl ResizeAudioStream(void*array,int sizeElem)throw();
+} template<typename T>class TSA1{ friend void __cdecl TSAU::InitSetting_iMaxArrowsInQuiver(void*,int numElem,int sizeElem)throw(); friend void __cdecl TSAU::ResizeAudioStream(void*array,int sizeElem)throw();
 public:__forceinline int GetLogicalSize()const throw(); __forceinline int getCapacity()const throw(); __forceinline void AddBack(const T&e)throw(); typedef T*iterator;
 typedef const T*const_iterator; __forceinline iterator begin()throw(); __forceinline const_iterator begin()const throw(); __forceinline void reserve(int n)throw();
 void ClearAndRelease()throw(); public:enum{ CAPACITY_MASK=TU16(0x3fff),FLAG_MASK=TU16(0xC000),DONT_DEALLOCATE_FLAG=TU16(0x8000),LOCKED_FLAG=TU16(0x4000),FORCE_SIGNED=-1} ;
@@ -10523,7 +10530,7 @@ template<typename T>__forceinline void TSA1<T>::AddBack(const T&t)throw(){ if(vs
 vd1[vs4++]=t; } template<typename T>typename TSA1<T>::iterator TSA1<T>::begin()throw(){ return vd1;
 } template<typename T>typename TSA1<T>::const_iterator TSA1<T>::begin()const throw(){ return vd1; }
 template<typename T>__forceinline void TSA1<T>::reserve(int n)throw(){ const int capacity=getCapacity(); if(capacity<n){ int cap2=2*capacity;
-int newSize=(n<cap2)?cap2:n; TSAU::FUN_00c908c0(this,newSize,sizeof(T)); } }
+int newSize=(n<cap2)?cap2:n; TSAU::InitSetting_iMaxArrowsInQuiver(this,newSize,sizeof(T)); } }
 template<typename KEY>struct TMO; template<>struct TMO<int>; template<typename KEY,typename VAL=KEY,typename OPS=TMO<KEY> >class TMB; template<typename KEY,typename VAL=KEY,typename OPS=TMO<KEY>,typename Allocator=TCHA>class TM;
 template<int N>struct TPMS; template<>struct TPMS<8>; template<typename K,typename V,typename Allocator=TCHA>class TPM; class TVCR;
 class TRV; typedef float TR; typedef __m128 TQR; class TV4;
@@ -10784,13 +10791,13 @@ KUFOEFC,KUFOEDEECO} ; enum TEA{ KEADNA,KEADA}
 ; enum TUCFM{ KUCFISC,KUCFPSC} ;
 struct TWDSI{ TSI1 vsI4; TSI vsI2; }
 ; struct TMC2; enum TSR2{ KSRS,KSRMFBI,KSRMFDC,KSRMFDTS,}
-; class TW:public TRO{ public:void FUN_00c94bd0(TE*const*entityBatch,int numEntities,TEA initialActivationState=KEADA)throw(); enum ReintegrationRecollideMode{
+; class TW:public TRO{ public:void hkpWorld_addEntityBatch_2(TE*const*entityBatch,int numEntities,TEA initialActivationState=KEADA)throw(); enum ReintegrationRecollideMode{
 RR_MODE_REINTEGRATE=1,RR_MODE_RECOLLIDE_BROADPHASE=2,RR_MODE_RECOLLIDE_NARROWPHASE=4,RR_MODE_ALL=7} ; struct ReintegrationCollisionRequest{ int vmRBS;
 int vsRBS; FUN_00d07830*vlSI; } ;
 enum MtAccessChecking{ MT_ACCESS_CHECKING_ENABLED=0,MT_ACCESS_CHECKING_DISABLED} ; inline const EnumIntegerValue*getCollisionFilter()const throw();
 enum CachedAabbUpdate{ SHIFT_BROADPHASE_UPDATE_ENTITY_AABBS,SHIFT_BROADPHASE_IGNORE_ENTITY_AABBS} ; inline const TA2<FUN_00d07830*>&getActiveSimulationIslands()const throw();
 public:__forceinline void lockCriticalOperations()throw(); __forceinline void unlockCriticalOperations()throw(); __forceinline int areCriticalOperationsLocked()const throw(); __forceinline void unlockAndAttemptToExecutePendingOperations()throw();
-__forceinline void attemptToExecutePendingOperations(bool executeBodyOperations=true)throw(); void FUN_00c91160(const TWO1::TypeTag&operation)throw(); private:void FUN_00c91120()throw(); void FUN_00c91140()throw();
+__forceinline void attemptToExecutePendingOperations(bool executeBodyOperations=true)throw(); void hkpWorld_queueOperation(const TWO1::TypeTag&operation)throw(); private:void FUN_00c91120()throw(); void FUN_00c91140()throw();
 public:public:TS2*vs3; TV4 vg1; FUN_00d07830*vfI; TRB*vfRB;
 TA2<FUN_00d07830*>vaSI; TA2<FUN_00d07830*>viSI; TA2<FUN_00d07830*>vdSI; TWMM*vmM;
 TRP<TWMAWD>vmWD; TB vaOROOSM; TBP*vbP; class TTWM*vkTM;
@@ -10856,7 +10863,7 @@ public:__forceinline void*__cdecl operator new(TS4 nbytes){ ; TRO*b=static_cast<
 return p; } inline TB isFixed()const throw(); virtual void vs9()const throw();
 protected:friend class TW; friend class TWOU; friend class TWCU; friend class TS2;
 friend class TCS; friend class TAMU; FUN_00d07830(TW*world)throw(); ~FUN_00d07830()throw();
-void FUN_00d07420(TE*entity)throw(); virtual void vs55()throw(); virtual void vs56()throw(); virtual void vs57()throw();
+void hkpSimulationIsland_internalAddEntity(TE*entity)throw(); virtual void vs55()throw(); virtual void vs56()throw(); virtual void vs57()throw();
 protected:public:public:public:public:TW*vw; int vnC1; TOI vsI5; TOI vdLI;
 TU vsCFC; bool vsCR:2; bool vsE:2; bool vaLCN:2;
 bool vaIL:2; bool viIAIA:2; bool vaM:2; bool vtTIISM:2;
@@ -10953,16 +10960,16 @@ public:public:createBroadPhaseFunc voCBF; private:} ; }
 TBPH*vb; } ; class TNBPL:public TRO,public TBPL{
 public:virtual void vs59()throw(); virtual void vs60()throw(); } ;
 class TTBPHP; class TBPHP; class TBPL; class TTBPD{
-public:void FUN_00cf7080(TTBPHP*newPairs,int numNewPairs,const TCCF*filter)const throw(); protected:TBPL*vbPL[8][8]; TNBPL vnBPL; }
+public:void hkpTypedBroadPhaseDispatcher_addPairs(TTBPHP*newPairs,int numNewPairs,const TCCF*filter)const throw(); protected:TBPL*vbPL[8][8]; TNBPL vnBPL; }
 ; template<typename T>class TLA1:public TA2<T>{ public:__forceinline TLA1(int capacity)throw(){ this->vd1=TAS1<T>(capacity);
 this->vcAF=capacity|TA2<T>::DONT_DEALLOCATE_FLAG; vlM=this->vd1; } __forceinline TB wasReallocated()const throw(){
 return vlM!=this->vd1; } __forceinline~TLA1()throw(){ if(!wasReallocated()){
 TA2<T>::clear(); } TDS<T>(vlM); }
 T*vlM; } ; namespace TSTU{
 // @fnv 0x00c94bd0
-void __cdecl FUN_00cf1480(TT startTime,TR invDeltaTime,TMS1&motionState)throw(); extern const TQR g_vSimdVectorConstant; } void TW::FUN_00c94bd0(TE*const*entities,int count,TEA activation)throw(){
+void __cdecl FUN_00cf1480(TT startTime,TR invDeltaTime,TMS1&motionState)throw(); extern const TQR g_vSimdVectorConstant; } void TW::hkpWorld_addEntityBatch_2(TE*const*entities,int count,TEA activation)throw(){
 if(count==0)return; if(areCriticalOperationsLocked()){ TWO1::EntityBatchAddPayload op; op.ve1=const_cast<TE**>(entities);
-op.vnE=(TU16)count; op.va2=activation; FUN_00c91160(op); return;
+op.vnE=(TU16)count; op.va2=activation; hkpWorld_queueOperation(op); return;
 } { TMS&mStream=TMS::GetMonitorStream(); if(mStream.memoryAvailable()){
 TMS::TimedNameRecord*h=reinterpret_cast<TMS::TimedNameRecord*>(mStream.GetStreamEnd()); h->vcAM="L""t""AddEntities"; h->vnOFS="S""t""init"; h->setTime();
 mStream.setEnd((char*)(h+1)); } } ;
@@ -10975,8 +10982,8 @@ island->vsI5=(TOI)viSI.GetLogicalSize(); island->viIAIA=false; island->vaM=false
 } { TR radius=(TR)(0.5*vcI->getTolerance()); for(int i=0;i<count;++i){
 TE*entity=entities[i]; entity->vu=++vlEU; entity->FUN_00c90510(); if(!entity->getCollidable()->GetMotionState())entity->vc3.setMotionState(entity->GetMotionState());
 TMS1*ms=static_cast<TRB*>(entity)->getRigidMotion()->GetMotionState(); TSTU::FUN_00cf1480(0,0,*ms); entity->getMotion()->vdNIF[0]=0; entity->getMotion()->vdNIF[1]=0;
-entity->setWorld(this); const TU8*flags=vdSI1.vsI2.vdNIFSF; entity->getMotion()->SynchronizeDeactivationCountersWithWorld(flags[0],flags[1],vdSI1.vsI2.vdIC); if(entity->isFixed())vfI->FUN_00d07420(entity);
-else{ used=true; island->FUN_00d07420(entity); }
+entity->setWorld(this); const TU8*flags=vdSI1.vsI2.vdNIFSF; entity->getMotion()->SynchronizeDeactivationCountersWithWorld(flags[0],flags[1],vdSI1.vsI2.vdIC); if(entity->isFixed())vfI->hkpSimulationIsland_internalAddEntity(entity);
+else{ used=true; island->hkpSimulationIsland_internalAddEntity(entity); }
 TC2*c=entity->getCollidableRw(); const TS1*shape=c->getShape(); c->vbVD.invalidate(); if(shape){
 TA*aabb=bounds.expandByUnchecked(1); c->getShape()->getAabb(c->getTransform(),radius,*aabb); handles.pushBackUnchecked(c->getBroadPhaseHandle()); entity->UpdateBoundingVolume(this,shape);
 } } } if(vwSI){
@@ -10987,7 +10994,7 @@ h->vcAM="S""t""Broadphase"; h->setTime(); mStream.setEnd((char*)(h+1)); }
 } ; vbP->UpdatePairs(handles,bounds,pairs); {
 TMS&mStream=TMS::GetMonitorStream(); if(mStream.memoryAvailable()){ TMS::CommandTimingEntry*h=reinterpret_cast<TMS::CommandTimingEntry*>(mStream.GetStreamEnd()); h->vcAM="S""t""CreateAgents";
 h->setTime(); mStream.setEnd((char*)(h+1)); } }
-; vbPD->FUN_00cf7080(reinterpret_cast<TTBPHP*>(pairs.begin()),pairs.GetLogicalSize(),getCollisionFilter()); { TMS&mStream=TMS::GetMonitorStream();
+; vbPD->hkpTypedBroadPhaseDispatcher_addPairs(reinterpret_cast<TTBPHP*>(pairs.begin()),pairs.GetLogicalSize(),getCollisionFilter()); { TMS&mStream=TMS::GetMonitorStream();
 if(mStream.memoryAvailable()){ TMS::CommandTimingEntry*h=reinterpret_cast<TMS::CommandTimingEntry*>(mStream.GetStreamEnd()); h->vcAM="S""t""AddedCb"; h->setTime();
 mStream.setEnd((char*)(h+1)); } } ;
 for(int j=0;j<count;++j){ TE*entity=entities[j]; TWCU::NotifyEntityAdded(this,entity); TECU::FUN_00cffa00(entity);
@@ -11654,7 +11661,7 @@ extern "C" void _ReadWriteBarrier();
 extern int DAT_0108febc;
 extern int DAT_01268188;
 extern int DAT_01268318;
-void* FUN_00aa13e0(unsigned int size);
+void* NiMemObject_OperatorNew(unsigned int size);
 
 struct TlsBlk_caa4a0 {
     unsigned int m_0000;
@@ -11844,7 +11851,7 @@ public:
 class bhkRefObject {
 public:
     int Initialize();
-    static void* operator new(unsigned int size) { return FUN_00aa13e0(size); }
+    static void* operator new(unsigned int size) { return NiMemObject_OperatorNew(size); }
     const void* m_vtbl;
     unsigned int unk04;
     unsigned int unk08;
@@ -11920,12 +11927,13 @@ public:
     unsigned int unk04;
     caa4a0_TblHost* unk08;
     caa4a0_TblFirst* unk0c;
-    void FUN_00c89730(bhkRefObject* obj, unsigned int param);
-    bhkRefObject* FUN_00caa4a0(unsigned int param);
+    void bhkConstraint_CopyMembers(bhkRefObject* obj, unsigned int param);
+    bhkRefObject* bhkLimitedHingeConstraint_CreateClone(unsigned int param);
 };
 
-// Allocates a bhkRefObject, calls FUN_00c89730, and if a table entry is set, invokes slot04 on the object from slotb4.
+// Allocates a bhkRefObject, calls bhkConstraint_CopyMembers, and if a table entry is set, invokes slot04 on the object from slotb4.
 // @f3 0x0091c220
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_010f3194;
 extern void (__stdcall* DAT_00d9b09c)(void*);
 extern void (__stdcall* DAT_00d9b0a0)(void*);
@@ -11934,13 +11942,13 @@ extern int DAT_010f3340;
 extern int FUN_00e3443c;
 
 struct TgtFO3 {
-    void FUN_008fbc00(bhkRefObject* obj, unsigned int param);
+    void bhkConstraint_CopyMembers(bhkRefObject* obj, unsigned int param);
 };
 
 class bhkRefObjectFO3 {
 public:
     int Initialize();
-    static void* operator new(unsigned int size) { return FUN_00aa13e0(size); }
+    static void* operator new(unsigned int size) { return NiMemObject_OperatorNew(size); }
     const void* m_vtbl;
     unsigned int unk04;
     unsigned int unk08;
@@ -11959,11 +11967,11 @@ public:
 
 // pdb: bhkLimitedHingeConstraint::CreateClone | bhkLimitedHingeConstraint.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arCloneData
-bhkRefObject* caa4a0_Target::FUN_00caa4a0(unsigned int param)
+bhkRefObject* caa4a0_Target::bhkLimitedHingeConstraint_CreateClone(unsigned int param)
 {
     DAT_00d9b09c(&DAT_010f3194);
     bhkRefObjectFO3* obj = new bhkRefObjectFO3();
-    ((TgtFO3*)this)->FUN_008fbc00((bhkRefObject*)obj, param);
+    ((TgtFO3*)this)->bhkConstraint_CopyMembers((bhkRefObject*)obj, param);
     unsigned int* tbl = 0;
     if (this != 0 && this->unk08 != 0)
         tbl = this->unk08->m_0c;
@@ -12036,7 +12044,7 @@ struct FUN_00cac980_Holder {
 };
 
 struct FUN_00cac910_shell : FUN_00cac980_Holder {
-    const SavedPosition& __thiscall FUN_00cac910();
+    const SavedPosition& __thiscall hkpCharacterProxy_getPosition();
     void* unk00;
     void* unk04;
     void* unk08;
@@ -12068,7 +12076,7 @@ struct HostClass : NiObject {
         const SavedPosition* result = &zeroPosition;
         if (proxy) {
             this->NiObject::GetStreamableRTTI();
-            result = &proxy->FUN_00cac910();
+            result = &proxy->hkpCharacterProxy_getPosition();
             this->NiObject::GetStreamableRTTI();
         }
         return *result;
@@ -12178,15 +12186,15 @@ struct BroadPhaseDispatcher {
 };
 
 struct World_RemovePhantomBatch : hkpWorld {
-    void FUN_00c91160(RemovePhantomBatchOp* op) throw();
+    void hkpWorld_queueOperation(RemovePhantomBatchOp* op) throw();
     void FUN_00c91120() throw();
     void FUN_00c91140() throw();
-    void FUN_00c95800(hkpPhantom** phantomBatch, int numPhantoms);
+    void hkpWorld_removePhantomBatch(hkpPhantom** phantomBatch, int numPhantoms);
 };
 
 // Removes a batch of phantoms from the world, updating broad-phase and phantom lists, and defers if a critical lock is held.
 // @f3 0x009078c0
-// Proposed name (inferred, medium confidence): hkpWorld::removePhantomBatch
+// name: inferred, medium confidence: hkpWorld::removePhantomBatch
 namespace f3m_009078c0 {
 struct Q78Router {
     virtual void s00() throw(); virtual void s04() throw(); virtual void s08() throw();
@@ -12198,7 +12206,7 @@ struct Q78Router {
     int r24;
     char* boundary;
     char* limit;
-    void FUN_008f6d90(void* p, int bytes, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag) throw();
 };
 __forceinline Q78Router* Q78Mem() { return (Q78Router*)TlsGetValue(DAT_010f3170); }
 
@@ -12227,7 +12235,7 @@ template <class T> struct Q78LocalArray {
         if (p == r->boundary) r->releaseStack(p);
         if (!(capFlags & 0x80000000)) {
             int cap = capFlags & 0x3fffffff;
-            Q78Mem()->FUN_008f6d90(data, cap * (int)sizeof(T), 0x17);
+            Q78Mem()->hkThreadMemory_deallocateChunk(data, cap * (int)sizeof(T), 0x17);
         }
     }
 };
@@ -12256,7 +12264,7 @@ struct Q78Phantom {
     int r0c, r10, r14, r18, r1c, r20;
     int handle;
     void FUN_009316f0() throw();
-    void FUN_00989820() throw();
+    void hkpPhantom_firePhantomRemoved() throw();
 };
 
 struct Q78BroadPhase {
@@ -12264,7 +12272,7 @@ struct Q78BroadPhase {
     virtual void s10() throw(); virtual void s14() throw(); virtual void s18() throw(); virtual void s1c() throw();
     virtual void removeObjectBatch(Q78LocalArray<int*>* handles, Q78LocalArray<Q78Pair>* pairs) throw();
 };
-struct Q78Dispatcher { void FUN_00984cc0(Q78Pair* pairs, int n) throw(); };
+struct Q78Dispatcher { void hkpTypedBroadPhaseDispatcher_removePairs(Q78Pair* pairs, int n) throw(); };
 
 struct Q78Op { unsigned char type; unsigned char pad1, pad2_, pad3; void* phantoms; short count; short pad4; };
 
@@ -12281,13 +12289,13 @@ struct Q78World {
     Q78PtrArray phantoms;
     char pf0[0x208];
     int querySize;
-    void FUN_00902570(Q78Op* op) throw();
+    void hkpWorld_queueOperation(Q78Op* op) throw();
     void FUN_00902550() throw();
 };
 void __cdecl hkpWorldCallbackUtil_firePhantomRemoved(Q78World* w, Q78Phantom* p) throw();
 }
 
-void World_RemovePhantomBatch::FUN_00c95800(hkpPhantom** phantomBatch, int numPhantoms) throw()
+void World_RemovePhantomBatch::hkpWorld_removePhantomBatch(hkpPhantom** phantomBatch, int numPhantoms) throw()
 {
     using namespace f3m_009078c0;
     Q78World* w = reinterpret_cast<Q78World*>(this);
@@ -12296,7 +12304,7 @@ void World_RemovePhantomBatch::FUN_00c95800(hkpPhantom** phantomBatch, int numPh
         op.type = 0x10;
         op.phantoms = phantomBatch;
         op.count = (short)numPhantoms;
-        w->FUN_00902570(&op);
+        w->hkpWorld_queueOperation(&op);
         return;
     }
     w->lock++;
@@ -12307,12 +12315,12 @@ void World_RemovePhantomBatch::FUN_00c95800(hkpPhantom** phantomBatch, int numPh
         handles.data[handles.size] = &p->handle;
         handles.size++;
         hkpWorldCallbackUtil_firePhantomRemoved(w, p);
-        p->FUN_00989820();
+        p->hkpPhantom_firePhantomRemoved();
     }
     {
         Q78LocalArray<Q78Pair> pairs(w->querySize);
         w->broadPhase->removeObjectBatch(&handles, &pairs);
-        w->dispatcher->FUN_00984cc0(pairs.data, pairs.size);
+        w->dispatcher->hkpTypedBroadPhaseDispatcher_removePairs(pairs.data, pairs.size);
     }
     for (int i = 0; i < numPhantoms; i++) {
         Q78Phantom* p = (Q78Phantom*)phantomBatch[i];
@@ -12330,7 +12338,7 @@ void World_RemovePhantomBatch::FUN_00c95800(hkpPhantom** phantomBatch, int numPh
 
 struct __declspec(align(16)) Vec_00c98780 {
     __m128 q;
-    void FUN_00c7f7a0(const hkTransform& tr, const hkVector4& v);
+    void hkVector4_setTransformedPos_3(const hkTransform& tr, const hkVector4& v);
 };
 
 struct Cls_00c98780 {
@@ -12338,18 +12346,18 @@ struct Cls_00c98780 {
     void __thiscall FUN_00c98780(const hkTransform& tr, const hkVector4& a, const hkVector4& b, int x, int y);
 };
 
-// Builds two vectors from a and b with tr via FUN_00c7f7a0, then passes them with x, y and z to FUN_00c986c0.
+// Builds two vectors from a and b with tr via hkVector4_setTransformedPos_3, then passes them with x, y and z to FUN_00c986c0.
 // @f3 0x009094d0
 // Proposed name (inferred, low confidence): hkDebugDisplay::displayLineModelSpace
-struct __declspec(align(16)) Vec7 { __m128 q; void FUN_008d2b00(const hkTransform& tr, const hkVector4& v); };
+struct __declspec(align(16)) Vec7 { __m128 q; void hkVector4_setTransformedPos_3(const hkTransform& tr, const hkVector4& v); };
 struct Cls7 { void FUN_00909410(Vec7* a, Vec7* b, int x, int y); };
 
 void Cls_00c98780::FUN_00c98780(const hkTransform& tr, const hkVector4& a, const hkVector4& b, int x, int y)
 {
     Vec7 v10;
     Vec7 v20;
-    v10.FUN_008d2b00(tr, a);
-    v20.FUN_008d2b00(tr, b);
+    v10.hkVector4_setTransformedPos_3(tr, a);
+    v20.hkVector4_setTransformedPos_3(tr, b);
     ((Cls7*)this)->FUN_00909410(&v10, &v20, x, y);
 }
 
@@ -12550,7 +12558,7 @@ struct BroadPhase {
 };
 
 struct BroadPhaseDispatcher {
-    void __thiscall FUN_00cf7080(BroadPhaseCastCollector* pairs, int numPairs, void* filter) throw();
+    void __thiscall hkpTypedBroadPhaseDispatcher_addPairs(BroadPhaseCastCollector* pairs, int numPairs, void* filter) throw();
 };
 
 struct PendingOp {
@@ -12564,14 +12572,14 @@ struct PendingOp {
 };
 
 struct WorldHelper : public hkpWorld {
-    void __thiscall FUN_00c91160(void* op) throw();
+    void __thiscall hkpWorld_queueOperation(void* op) throw();
     void __thiscall FUN_00c91120() throw();
     void __thiscall FUN_00c91140() throw();
 
     void hkpWorld_addPhantomBatch(hkpPhantom* const* phantomBatch, int numPhantoms) throw();
 };
 
-// Adds a batch of phantoms to the world (queued as a pending op if locked), updates broad phase pairs, and passes them to FUN_00cf7080.
+// Adds a batch of phantoms to the world (queued as a pending op if locked), updates broad phase pairs, and passes them to hkpTypedBroadPhaseDispatcher_addPairs.
 // @f3 0x00907570
 namespace f3m_00907570 {
 struct Q75Router {
@@ -12584,7 +12592,7 @@ struct Q75Router {
     int r24;
     char* boundary;
     char* limit;
-    void FUN_008f6d90(void* p, int bytes, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag) throw();
 };
 __forceinline Q75Router* Q75Mem() { return (Q75Router*)TlsGetValue(DAT_010f3170); }
 
@@ -12613,7 +12621,7 @@ template <class T> struct Q75LocalArray {
         if (p == r->boundary) r->releaseStack(p);
         if (!(capFlags & 0x80000000)) {
             int cap = capFlags & 0x3fffffff;
-            Q75Mem()->FUN_008f6d90(data, cap * (int)sizeof(T), 0x17);
+            Q75Mem()->hkThreadMemory_deallocateChunk(data, cap * (int)sizeof(T), 0x17);
         }
     }
 };
@@ -12622,7 +12630,7 @@ struct Q75PtrArray {
     void** data; int size; int capFlags;
     void FUN_00901f10_dummy();
 };
-void __cdecl FUN_00901f10(void* arr, int elemSize) throw();
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize) throw();
 
 struct Q75Aabb { float v[8]; };
 struct Q75Pair { void* a; void* b; };
@@ -12637,8 +12645,8 @@ struct Q75Phantom {
     void* f18;
     int r1c, r20;
     int handle;
-    void FUN_009316e0() throw();
-    void FUN_00989860() throw();
+    void hkSweptTransformUtil_setTimeInformation() throw();
+    void hkpPhantom_firePhantomAdded() throw();
 };
 
 struct Q75BroadPhase {
@@ -12665,7 +12673,7 @@ struct Q75World {
     Q75PtrArray phantoms;
     char pf0[0x208];
     int querySize;
-    void FUN_00902570(Q75Op* op) throw();
+    void hkpWorld_queueOperation(Q75Op* op) throw();
     void FUN_00902550() throw();
 };
 void __cdecl hkpWorldCallbackUtil_firePhantomAdded(Q75World* w, Q75Phantom* p) throw();
@@ -12681,7 +12689,7 @@ void BatchAdd::WorldHelper::hkpWorld_addPhantomBatch(hkpPhantom* const* phantomB
         op.type = 0xf;
         op.phantoms = (void* const*)phantomBatch;
         op.count = (short)numPhantoms;
-        w->FUN_00902570(&op);
+        w->hkpWorld_queueOperation(&op);
         return;
     }
     w->lock++;
@@ -12698,14 +12706,14 @@ void BatchAdd::WorldHelper::hkpWorld_addPhantomBatch(hkpPhantom* const* phantomB
         p->world = w;
         handles.data[i] = &p->handle;
         p->calcAabb(&aabbs.data[i]);
-        p->FUN_009316e0();
+        p->hkSweptTransformUtil_setTimeInformation();
         Q75PtrArray& a = w->phantoms;
         if (a.size == (a.capFlags & 0x3fffffff))
-            f3m_00907570::FUN_00901f10(&a, 4);
+            f3m_00907570::hkArrayUtil__reserveMore(&a, 4);
         a.data[a.size] = p;
         a.size++;
         hkpWorldCallbackUtil_firePhantomAdded(w, p);
-        p->FUN_00989860();
+        p->hkpPhantom_firePhantomAdded();
     }
 
     Q75LocalArray<Q75Pair> pairs(w->querySize);
@@ -12849,8 +12857,8 @@ struct hkpWorldDecomp : ::hkpWorld {
 // Removes an hkpAction from its owning world, detaches it from its entities and island, then flushes pending operations if the critical lock count reaches zero.
 // @f3 0x009072a0
 namespace n9072a0 {
-struct Alloc { void FUN_008f6d90(void* p, int size, int tag) throw(); };
-void __cdecl FUN_00901f10(void* arr, int elemSize) throw();
+struct Alloc { void hkThreadMemory_deallocateChunk(void* p, int size, int tag) throw(); };
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize) throw();
 struct Action;
 struct Entity;
 template <class T> struct Array {
@@ -12859,7 +12867,7 @@ template <class T> struct Array {
     int capAndFlags;
     __forceinline void PushBack(const T& v) throw() {
         if (size == (capAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         data[size] = v;
         size++;
     }
@@ -12875,7 +12883,7 @@ template <class T, int N> struct InplaceArray : Array<T> {
         if ((this->capAndFlags & 0x80000000) == 0) {
             int cap = this->capAndFlags & 0x3fffffff;
             Alloc* al = (Alloc*)::TlsGetValue(DAT_010f3170);
-            al->FUN_008f6d90(this->data, cap * sizeof(T), 0x17);
+            al->hkThreadMemory_deallocateChunk(this->data, cap * sizeof(T), 0x17);
         }
     }
 };
@@ -12899,7 +12907,7 @@ struct Island {
     World* world;
     char p1c[0x22 - 0x1c];
     unsigned short dirtyIndex;
-    void FUN_0098ae20(Action* a) throw();
+    void hkpSimulationIsland_removeAction(Action* a) throw();
 };
 struct World {
     char p00[0x40];
@@ -12946,7 +12954,7 @@ void hkpWorldDecomp::FUN_00c97510(hkpAction* a)
             e->actions.RemoveAt(e->actions.IndexOf(action));
         }
         Island* island = action->island;
-        island->FUN_0098ae20(action);
+        island->hkpSimulationIsland_removeAction(action);
         action->world = 0;
         action->RemoveReference();
         World* w = island->world;

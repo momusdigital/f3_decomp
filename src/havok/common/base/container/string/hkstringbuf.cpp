@@ -5,7 +5,7 @@ struct BSAudio
 {
 };
 BSAudio* __cdecl FUN_00c85750();
-extern "C" void __cdecl FUN_00c908c0(void*, void*, int, int);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 
 class BufferOwner
 {
@@ -50,7 +50,7 @@ struct StringBuf : public BufferOwner
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, 1);
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, 1);
         }
     }
     void SetSize(int n)
@@ -63,13 +63,13 @@ struct StringBuf : public BufferOwner
         SetSize(n + 1);
         m_pData[n] = 0;
     }
-    void FUN_00d61d00(const char* fmt, ...);
+    void hkStringBuf_printf(const char* fmt, ...);
 };
 // Formats fmt into the buffer with va_list args, growing capacity until the write fits, then null-terminates.
 // @f3 0x009236d0
-// Proposed name (inferred, medium confidence): hkStringBuf::printf
+// name: inferred, medium confidence: hkStringBuf::printf
 #include <stdarg.h>
-void __cdecl FUN_00901e90(void* self, int size, int flag);
+void __cdecl hkArrayUtil__reserve(void* self, int size, int flag);
 void __cdecl hkArrayUtil__reduce(void* self, int a, int b, int size);
 int __cdecl FUN_00923270(char* buf, int size, const char* fmt, va_list args);
 struct StringBufOps : StringBuf
@@ -80,7 +80,7 @@ struct StringBufOps : StringBuf
         if (capacity < n)
         {
             int cap2 = 2 * capacity;
-            FUN_00901e90(this, (n < cap2) ? cap2 : n, 1);
+            hkArrayUtil__reserve(this, (n < cap2) ? cap2 : n, 1);
         }
     }
     void SetSize3(int n)
@@ -89,7 +89,7 @@ struct StringBufOps : StringBuf
         m_iReferenceCount = n;
     }
 };
-void StringBuf::FUN_00d61d00(const char* fmt, ...)
+void StringBuf::hkStringBuf_printf(const char* fmt, ...)
 {
     int n = GetCapacity();
     if (n < 0x3f && n < 0x100)
@@ -97,7 +97,7 @@ void StringBuf::FUN_00d61d00(const char* fmt, ...)
         n = 2 * n;
         if (n <= 0x100)
             n = 0x100;
-        FUN_00901e90(this, n, 1);
+        hkArrayUtil__reserve(this, n, 1);
     }
     va_list args;
     va_start(args, fmt);

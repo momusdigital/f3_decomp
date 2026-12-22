@@ -18,7 +18,7 @@ extern GlobalObjectO2_00a7b610 g_01202510;
 
 // @fnv 0x00c1fe10
 // pdb: NiPosData::GetRTTI | NiPathInterpolator.obj | fnv360_0822_retail, objrun_open, medium
-GlobalObjectO2_00a7b610* __cdecl FUN_00c1fe10()
+GlobalObjectO2_00a7b610* __cdecl NiPosData_GetRTTI()
 {
     return &g_01202510;
 }
@@ -49,19 +49,19 @@ BSFadeNode* __cdecl NiPSysSphereEmitter_CreateObject()
 
 struct Holder31750
 {
-    void FUN_00c31750();
+    void NiPathInterpolator_Destructor();
 };
 void __cdecl _delete(void*, unsigned int);
 struct Holder20020
 {
-    void* FUN_00c20020(unsigned int);
+    void* NiPathInterpolator_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00c31750 on this, then deletes this with size 0x5c when bit 0 of f is set, and returns this.
+// Calls NiPathInterpolator_Destructor on this, then deletes this with size 0x5c when bit 0 of f is set, and returns this.
 // @fnv 0x00c20020
 // pdb: NiPathInterpolator::`scalar deleting destructor' | NiPathInterpolator.obj | fnv360_0721_beta, objrun, medium
-void* Holder20020::FUN_00c20020(unsigned int auiFlags)
+void* Holder20020::NiPathInterpolator_ScalarDeletingDestructor(unsigned int auiFlags)
 {
-    ((Holder31750*)this)->FUN_00c31750();
+    ((Holder31750*)this)->NiPathInterpolator_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x5c);
     return this;
@@ -70,7 +70,7 @@ void* Holder20020::FUN_00c20020(unsigned int auiFlags)
 struct FUN_00c1ffa0_s
 {
     float m_f58;
-    void* FUN_00c31b10(BSFadeNode* pkObject, void* pkCloningProcess);
+    void* NiPSysVolumeEmitter_CopyMembers(BSFadeNode* pkObject, void* pkCloningProcess);
     BSFadeNode* CreateFadeNode(void* pkCloningProcess);
 };
 
@@ -90,7 +90,7 @@ BSFadeNode* FUN_00c1ffa0_s::CreateFadeNode(void* pkCloningProcess)
     {
         pkObject = 0;
     }
-    FUN_00c31b10(pkObject, pkCloningProcess);
+    NiPSysVolumeEmitter_CopyMembers(pkObject, pkCloningProcess);
     pkObject->m_f58 = ((float*)((char*)this + 0x58))[0];
     return pkObject;
 }
@@ -164,13 +164,13 @@ struct FUN_00c200c0_Arr
     unsigned short m_usSize;
     unsigned short unk0c;
     unsigned short m_usGrow;
-    void __thiscall FUN_0096ad30(unsigned int n);
-    void __thiscall FUN_0096ae90(unsigned int n, unsigned int* p);
+    void __thiscall NiTArray_SetSize(unsigned int n);
+    void __thiscall NiTArray_SetAt_4(unsigned int n, unsigned int* p);
 };
 
-extern "C" void __stdcall FUN_00c31db0(FUN_00c200c0_Arr* p);
-extern "C" unsigned int __cdecl FUN_00a7d330(unsigned int v);
-extern "C" unsigned int __cdecl FUN_00a7d550(const void* p, float f);
+extern "C" void __stdcall NiPSysVolumeEmitter_GetViewerStrings(FUN_00c200c0_Arr* p);
+extern "C" unsigned int __cdecl NiGetViewerString_2(unsigned int v);
+extern "C" unsigned int __cdecl NiGetViewerString_10(const void* p, float f);
 extern "C" unsigned int DAT_01202510;
 extern "C" int UNK_01015a9c;
 
@@ -187,21 +187,21 @@ struct Emitter00c200c0
 // pdb params: pkStrings
 void __thiscall Emitter00c200c0::AppendTwoValues(FUN_00c200c0_Arr* p)
 {
-    FUN_00c31db0(p);
-    unsigned int uiValue = FUN_00a7d330(DAT_01202510);
+    NiPSysVolumeEmitter_GetViewerStrings(p);
+    unsigned int uiValue = NiGetViewerString_2(DAT_01202510);
     unsigned int n = p->m_usSize;
     if (n >= p->m_usMax)
     {
-        p->FUN_0096ad30(p->m_usGrow + n);
+        p->NiTArray_SetSize(p->m_usGrow + n);
     }
-    p->FUN_0096ae90(n, &uiValue);
-    uiValue = FUN_00a7d550(&UNK_01015a9c, m_f58);
+    p->NiTArray_SetAt_4(n, &uiValue);
+    uiValue = NiGetViewerString_10(&UNK_01015a9c, m_f58);
     n = p->m_usSize;
     if (n >= p->m_usMax)
     {
-        p->FUN_0096ad30(p->m_usGrow + n);
+        p->NiTArray_SetSize(p->m_usGrow + n);
     }
-    p->FUN_0096ae90(n, &uiValue);
+    p->NiTArray_SetAt_4(n, &uiValue);
 }
 
 struct S_00c31af0_Base

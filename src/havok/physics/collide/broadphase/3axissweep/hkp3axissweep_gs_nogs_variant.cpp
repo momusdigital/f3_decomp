@@ -3,7 +3,7 @@
 
 // src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp)
 struct hkp3AxisSweep {
-    int FUN_00d11630();
+    int hkp3AxisSweep_getAabbCacheSize();
 };
 unsigned short MaxUnsignedShort(unsigned short a, unsigned short b);
 struct BSAudio { void* p; int a; int b; };
@@ -20,7 +20,7 @@ Entry* __stdcall LowerBoundEntry(Entry* first, Entry* last, unsigned short key);
 struct FUN_00d11960_cls {
     int* m_pEntryData;
     int m_iArrayLength;
-    void FUN_00d11960(int aiFirst, int aiSecond);
+    void hkp3AxisSweep_hkpBpAxis_remove(int aiFirst, int aiSecond);
 };
 struct D1A0E0Allocator;
 struct D1A0E0MemoryRouter {
@@ -33,7 +33,7 @@ struct D1A0E0MemoryRouter {
     D1A0E0Allocator& heap() { return *m_pStreamAllocator; }
 };
 extern "C" D1A0E0MemoryRouter& __cdecl D1A0E0GetMemoryRouter();
-void __cdecl FUN_00c908c0(D1A0E0Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(D1A0E0Allocator* alloc, void* array, int numElements, int sizeElem);
 extern char* g_D1A0E0Tables[2];
 struct D1A0E0Entry {
     unsigned short m_flags;
@@ -54,7 +54,7 @@ struct D1A0E0EntryArray {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(D1A0E0Entry));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(D1A0E0Entry));
         }
     }
 
@@ -70,7 +70,7 @@ struct S_00d1a180_Allocator {
     int unk0;
 };
 struct S_00d1a180_ArrayUtil {
-    static int __cdecl FUN_00c908c0(S_00d1a180_Allocator& alloc, void* arr, int numElem, int elemSize);
+    static int __cdecl InitSetting_iMaxArrowsInQuiver(S_00d1a180_Allocator& alloc, void* arr, int numElem, int elemSize);
 };
 extern int DAT_011b37b4[2];
 struct S_00d1a180_Router {
@@ -105,7 +105,7 @@ struct S_00d1a180_Axis {
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            S_00d1a180_ArrayUtil::FUN_00c908c0(a, this, newSize, sizeof(S_00d1a180_EndPoint));
+            S_00d1a180_ArrayUtil::InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(S_00d1a180_EndPoint));
         }
     }
 
@@ -166,16 +166,16 @@ struct FUN_00d11620_cls {
     int unk9C;
     int unkA0;
     int m_iA4;
-    int FUN_00d11620();
+    int hkp3AxisSweep_getNumObjects();
 };
-// Reconstructed source for FUN_00d119c0 (forwarding thunk, 24 bytes).
+// Reconstructed source for hkp3AxisSweep_getAabb (forwarding thunk, 24 bytes).
 // Target shape:
 //   mov edx, [esp+4]            ; handle (first stack arg)
 //   mov eax, [edx]              ; handle->unk00 (entry index)
 //   shl eax, 4                  ; * 16 (entry stride)
 //   add eax, [ecx+0xA0]         ; + &this->entries
 //   mov [esp+4], eax            ; forward as first stack arg
-//   jmp FUN_00d11650            ; __thiscall tail call, ecx = this preserved
+//   jmp hkp3AxisSweep_getAabbFromNode            ; __thiscall tail call, ecx = this preserved
 struct UnkHandle {
     int unk00; // entry index read at [handle]
 };
@@ -187,8 +187,8 @@ struct SweepEntry { // 16-byte entry, matches shl eax,4 stride
 };
 // Tail-call target observed forwarding (this, handle, entry) with edx = handle kept live:
 // __fastcall helper taking (self in ecx, handle in edx, entry on stack).
-void __fastcall FUN_00d11650(void* self, UnkHandle* handle, SweepEntry* entry);
-// Stand-in owner class for the __thiscall thunk; fnvcheck matches the name FUN_00d119c0.
+void __fastcall hkp3AxisSweep_getAabbFromNode(void* self, UnkHandle* handle, SweepEntry* entry);
+// Stand-in owner class for the __thiscall thunk; fnvcheck matches the name hkp3AxisSweep_getAabb.
 struct FUN_00d119c0_owner {
     int unk00;
     int unk04;
@@ -232,7 +232,7 @@ struct FUN_00d119c0_owner {
     int unk9C;
     SweepEntry* unkA0; // entry array base pointer at this+0xA0
 
-    void FUN_00d119c0(UnkHandle* handle);
+    void hkp3AxisSweep_getAabb(UnkHandle* handle);
 };
 struct HkHolder {
     int unk00;
@@ -283,7 +283,7 @@ struct FnvHolderTail {
     int unk0c;
     void* m_pAllocator;
 };
-void __fastcall FUN_00d11c60(void* base, FnvNode* p, unsigned short a1, FnvNode* q, FnvArr* a3);
+void __fastcall hkp3AxisSweep_beginOverlapCheckMarker(void* base, FnvNode* p, unsigned short a1, FnvNode* q, FnvArr* a3);
 struct FUN_00d11da0_cls;
 struct FUN_00d11da0_holder {
     int unk00;
@@ -296,7 +296,7 @@ struct FUN_00d11da0_entry {
     unsigned short key;
     unsigned short value;
 };
-void __cdecl FUN_00c908c0(void* allocator, FUN_00d11da0_cls* self, unsigned int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, FUN_00d11da0_cls* self, unsigned int newCap, int elemSize);
 struct FUN_00d11da0_cls {
     FUN_00d11da0_entry* m_data;
     int m_uiItemCount;
@@ -517,7 +517,7 @@ struct S_00d119e0 {
     void ReportStatistics(hkStatisticsCollector* collector, const void* cls);
 };
 BSAudio* __cdecl FUN_00c85750() throw();
-void __cdecl FUN_00c856c0(void*, void*) throw();
+void __cdecl InitSetting_fLeveledActorMultHard(void*, void*) throw();
 struct Allocator_00d182e0 {
     virtual void unk00() throw();
     virtual void unk04() throw();
@@ -867,7 +867,7 @@ struct FUN_00d10e10_cls {
 
     void FUN_00d10e10(__m128* out0, __m128* out1);
 };
-void __cdecl FUN_00d10e80();
+void __cdecl InitHkClass_hkbDelayedModifier_3();
 struct S00d11470_Entry {
     int unk00;
     int unk04;
@@ -918,9 +918,9 @@ struct S00d11470_Object {
     char* unkA0;
 };
 struct S00d11470_Owner {
-    bool __thiscall FUN_00d11470(int* first, int* second);
+    bool __thiscall InitHkClass_hkClassEnum_3(int* first, int* second);
 };
-void __cdecl FUN_00c908c0(void* alloc, void* self, int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* self, int newCap, int elemSize);
 struct FUN_00d11e80_cls {
     S_00d1a180_EndPoint* m_data;
     int m_iElementCount;
@@ -1096,7 +1096,7 @@ struct SweepClass {
     int unka8;
     SweepArray<SweepEndpoint> m_kAxisEndPoints[3];
 
-    void FUN_00d13950(const SweepArray<SweepNode*>& nodes, SweepArray<SweepEndpoint>* tempAxes);
+    void hkp3AxisSweep_calcAabbCacheInternal(const SweepArray<SweepNode*>& nodes, SweepArray<SweepEndpoint>* tempAxes);
 };
 struct hkMemoryAllocator {
     virtual void v0();
@@ -1405,7 +1405,7 @@ struct AxisSweep {
     int unkA8;
     SweepType* types;
     void FUN_00d112c0(int numRecords, unsigned short code, SweepRecord* rec, int index, void* buffer);
-    void FUN_00d14100(int* index, EventList* events);
+    void hkp3AxisSweep_reQuerySingleObject(int* index, EventList* events);
 };
 extern "C" void _ReadWriteBarrier();
 struct SweepNodeX {
@@ -1462,13 +1462,13 @@ struct SweepNodesX {
  void SetSizeAndGrow(int n) {
   D1A0E0Allocator& a=SweepRouterX::router()->getHeap();
   int cap=capacity&0x3fffffff;
-  if(cap<n) { int twice=cap*2; FUN_00c908c0(&a,this,n<twice?twice:n,16); }
+  if(cap<n) { int twice=cap*2; InitSetting_iMaxArrowsInQuiver(&a,this,n<twice?twice:n,16); }
   size=n;
  }
 };
 struct SweepAxisX {
  Endpoint* data; int size; int capacity;
- void FUN_00d11960(int a,int b);
+ void hkp3AxisSweep_hkpBpAxis_remove(int a,int b);
 };
 struct SweepOwnerX {
  int unk00;
@@ -1655,11 +1655,11 @@ struct SweepSpace {
     SweepAxis axes[3];
     unsigned int unkD0, unkD4, unkD8;
     float tolerance;
-    void FUN_00d16300(const SweepScan& scan, SweepRayCast* rays, int rayStride) const;
+    void hkp3AxisSweep_castRay(const SweepScan& scan, SweepRayCast* rays, int rayStride) const;
 };
 
 // @f3 0x009949b0
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::castRay
+// name: inferred, medium confidence: hkp3AxisSweep::castRay
 #include <string.h>
 struct __declspec(align(16)) ScalarRayVector {
     union { float v[4]; unsigned words[4]; };
@@ -1758,7 +1758,7 @@ struct __declspec(align(16)) ComponentBuffer {
     float* data() { return v; }
 };
 
-void SweepSpace::FUN_00d16300(const SweepScan& scan, SweepRayCast* rays, int rayStride) const
+void SweepSpace::hkp3AxisSweep_castRay(const SweepScan& scan, SweepRayCast* rays, int rayStride) const
 {
     SweepEndpointD16300* c[3];
     __declspec(align(16)) float distances[4];

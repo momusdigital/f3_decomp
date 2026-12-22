@@ -70,13 +70,13 @@ void FUN_00d60a80_class::FUN_00d60a80(const void* apData, unsigned int count)
 struct FUN_00d60aa0_class
 {
     void hkOArchive_writeArrayGeneric(const void* data, int count, int size);
-    void FUN_00d60aa0(const void* data, int count);
+    void hkOArchive_writeArray32u(const void* data, int count);
 };
 
 // @fnv 0x00d60aa0
 // pdb: hkOArchive::writeArray32u | hkOArchive.obj | fnv360_0822_retail, objrun, medium
 // pdb params: array, nelem
-void FUN_00d60aa0_class::FUN_00d60aa0(const void* data, int count)
+void FUN_00d60aa0_class::hkOArchive_writeArray32u(const void* data, int count)
 {
     hkOArchive_writeArrayGeneric(data, 4, count);
 }
@@ -322,7 +322,7 @@ void S_00d607c0::FUN_00d607c0(char v)
     unkC = v;
 }
 
-extern "C" void* __cdecl FUN_00cb1260(void* dest, const void* src, unsigned int count);
+extern "C" void* __cdecl hkString_memCpy(void* dest, const void* src, unsigned int count);
 
 struct ObjectWriter
 {
@@ -378,7 +378,7 @@ void Archive::hkOArchive_writeArrayGeneric(const void* data, int elementSize, in
             chunkSize = remBytes;
         }
 
-        FUN_00cb1260(aiBuffer, cur, chunkSize);
+        hkString_memCpy(aiBuffer, cur, chunkSize);
 
         switch (elementSize)
         {

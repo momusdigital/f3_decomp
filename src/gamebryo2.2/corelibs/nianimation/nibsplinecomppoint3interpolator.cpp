@@ -20,7 +20,7 @@ struct NiObject
 };
 struct BaseFor51230
 {
-    bool FUN_00a508d0(NiObject* pkObject);
+    bool NiBSplinePoint3Interpolator_IsEqual(NiObject* pkObject);
     char _pad[0x2c];
 };
 struct OwnerFor51230 : BaseFor51230
@@ -34,7 +34,7 @@ bool OwnerFor51230::NiBSplineCompPoint3Interpolator_IsEqual(NiObject* pkObject)
 {
     OwnerFor51230* pkDest;
     unsigned int iIndex;
-    if (!FUN_00a508d0(pkObject))
+    if (!NiBSplinePoint3Interpolator_IsEqual(pkObject))
         return false;
     pkDest = (OwnerFor51230*)pkObject;
     for (iIndex = 0; iIndex < 2; iIndex++)
@@ -55,7 +55,7 @@ struct StrArr
     void SetSize(unsigned int);
     void SetAt(unsigned int, char*&);
 };
-void __stdcall FUN_00a50960(StrArr*);
+void __stdcall NiInterpolator_GetViewerStrings(StrArr*);
 char* __cdecl _FUN_00a7d330(const char*);
 
 struct Vec3
@@ -68,7 +68,7 @@ struct Vec3
 };
 struct SplinePath
 {
-    void __thiscall FUN_00a526b0(float time, float* output, unsigned int count, unsigned int offset, unsigned int index,
+    void __thiscall NiBSplineData_GetCompactedValueDegree3(float time, float* output, unsigned int count, unsigned int offset, unsigned int index,
                                  float scale, float bias);
 };
 struct SplineEvaluationState
@@ -102,7 +102,7 @@ bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update(float time, u
     {
         float samples[4];
         float normalized = (time - startTime) / (endTime - startTime);
-        spline->FUN_00a526b0(normalized, samples, 3, componentOffset, controlPointIndex, scale, bias);
+        spline->NiBSplineData_GetCompactedValueDegree3(normalized, samples, 3, componentOffset, controlPointIndex, scale, bias);
         Vec3 updatedValue(samples[0], samples[1], samples[2]);
         lastValue = updatedValue;
     }
@@ -224,10 +224,10 @@ ObjA513* ObjA513::NiBSplineCompPoint3Interpolator_CreateClone(CloningProcessA513
 
 extern "C" void* g_011f4014;
 
-void __stdcall FUN_00a50960(StrArr*);
+void __stdcall NiInterpolator_GetViewerStrings(StrArr*);
 char* __cdecl _FUN_00a7d330(const char*);
 
-extern void* FUN_00aa13e0(unsigned int bytes) throw();
+extern void* NiMemObject_OperatorNew(unsigned int bytes) throw();
 
 struct Base506
 {
@@ -250,7 +250,7 @@ struct Comp4 : Base506
     Pair m_pair;
     static void* operator new(unsigned int bytes) throw()
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
     Comp4() throw() : Base506(0, 0xffff, 0)
     {}

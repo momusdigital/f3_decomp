@@ -17,7 +17,7 @@ extern int DAT_010a0134;
 
 // @fnv 0x00a94930
 // pdb: NiStringsExtraData::CreateObject | NiStringsExtraData.obj | fnv360_0822_retail, objrun, medium
-void* __cdecl FUN_00a94930()
+void* __cdecl NiStringsExtraData_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x14);
     if (p)
@@ -41,7 +41,7 @@ struct NiStringsExtraData
     unsigned int m_uiItemCount;
     void** m_ppData;
     void __thiscall FreeStrings();
-    void __thiscall FUN_00a7b300();
+    void __thiscall NiExtraData_Destructor();
 };
 // @fnv 0x00a94830
 // pdb: NiStringsExtraData::~NiStringsExtraData | NiStringsExtraData.obj | fnv360_0822_retail, objrun, medium
@@ -52,7 +52,7 @@ void __thiscall NiStringsExtraData::FreeStrings()
         NiFreeAlias(m_ppData[i]);
     NiFreeAlias(m_ppData);
     m_ppData = 0;
-    FUN_00a7b300();
+    NiExtraData_Destructor();
 }
 
 namespace fnv_00a94970 {
@@ -61,12 +61,12 @@ void __cdecl operator delete(void*, unsigned int);
 struct NiStringsExtraData : NiExtraData
 {
     ~NiStringsExtraData();
-    void* __thiscall FUN_00a94970(unsigned int flags);
+    void* __thiscall NiBinaryExtraData_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FreeStrings, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a94970
 // pdb: NiBinaryExtraData::`scalar deleting destructor' | TESLand.obj | fnv360_0822_debug, vtable, high
-void* __thiscall NiStringsExtraData::FUN_00a94970(unsigned int flags)
+void* __thiscall NiStringsExtraData::NiBinaryExtraData_ScalarDeletingDestructor(unsigned int flags)
 {
     FreeStrings();
     if (flags & 1)
@@ -88,7 +88,7 @@ struct FUN_00a94880_shell
 
 struct NiExtraDataFUN_00a7b330_shell
 {
-    void __thiscall FUN_00a7b330(void*, void*);
+    void __thiscall NiExtraData_CopyMembers(void*, void*);
 };
 
 void* __cdecl _NiMalloc(unsigned int);
@@ -104,7 +104,7 @@ void __thiscall FUN_00a94880_shell::NiStringsExtraData_CopyMembers(NiStringsExtr
     unsigned int i;
     unsigned int uiLen;
 
-    ((NiExtraDataFUN_00a7b330_shell*)this)->FUN_00a7b330(pDest, pCloning);
+    ((NiExtraDataFUN_00a7b330_shell*)this)->NiExtraData_CopyMembers(pDest, pCloning);
 
     if (m_ppcValue && m_uiSize > 0)
     {
@@ -174,7 +174,7 @@ static __forceinline void LoadU32(S_00a94a50_Stream* s, unsigned int* v, unsigne
 
 struct S_00a94a50 : NiStringsExtraData
 {
-    void FUN_00a7b4a0(S_00a94a50_Stream* s);
+    void NiExtraData_LoadBinary(S_00a94a50_Stream* s);
     void LoadStringArray(S_00a94a50_Stream* s);
 };
 
@@ -183,7 +183,7 @@ struct S_00a94a50 : NiStringsExtraData
 // pdb params: kStream
 void S_00a94a50::LoadStringArray(S_00a94a50_Stream* s)
 {
-    FUN_00a7b4a0(s);
+    NiExtraData_LoadBinary(s);
     LoadU32(s, &m_uiItemCount, 1);
     if (m_uiItemCount > 0)
     {
@@ -202,8 +202,8 @@ void S_00a94a50::LoadStringArray(S_00a94a50_Stream* s)
 
 extern "C" void* g_011f5ebc;
 
-char* __cdecl FUN_00a7d330(const char* pcText);
-char* __cdecl FUN_00a7d510(const char* pcPrefix, unsigned int uiValue);
+char* __cdecl NiGetViewerString_2(const char* pcText);
+char* __cdecl NiGetViewerString_9(const char* pcPrefix, unsigned int uiValue);
 char* __cdecl ViewerStringStr(const char* pcPrefix, const char* pcValue);
 
 struct ViewerStringArray
@@ -240,18 +240,19 @@ struct StringsExtraDataViewer : ExtraDataViewerBase
 {
     unsigned int m_uiSize;
     char** m_ppcValue;
-    void FUN_00a94ae0(ViewerStringArray* apViewerStrings);
+    void NiStringsExtraData_GetViewerStrings(ViewerStringArray* apViewerStrings);
 };
 
 // Appends the base viewer strings, the m_uiSize value and one formatted string per m_ppcValue entry to the viewer string array.
 // @f3 0x0085fd80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiStringsExtraData::GetViewerStrings | NiStringsExtraData.obj | fnv360_0822_retail, ustr_rel, low, conflict (skyrim: BGSAttachTechniquesUtil::ProcessAttachTechniques)
 // pdb params: pStrings
-void StringsExtraDataViewer::FUN_00a94ae0(ViewerStringArray* pViewerStrings)
+void StringsExtraDataViewer::NiStringsExtraData_GetViewerStrings(ViewerStringArray* pViewerStrings)
 {
     ExtraDataViewerBase::GetViewerStrings(pViewerStrings);
-    pViewerStrings->Add(FUN_00a7d330((const char*)g_011f5ebc));
-    pViewerStrings->Add(FUN_00a7d510("m_uiSize", m_uiSize));
+    pViewerStrings->Add(NiGetViewerString_2((const char*)g_011f5ebc));
+    pViewerStrings->Add(NiGetViewerString_9("m_uiSize", m_uiSize));
     for (unsigned int i = 0; i < m_uiSize; i++)
     {
         char* pcValue = ViewerStringStr("m_ppcValue[i]", m_ppcValue[i]);
@@ -279,7 +280,7 @@ void StringsExtraDataViewer::FUN_00a94ae0(ViewerStringArray* pViewerStrings)
 }
 
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_010a0134;
 
 struct CloneObject
@@ -292,7 +293,7 @@ struct CloneObject
 
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     void FUN_00a7b2e0() throw();
     CloneObject() throw()

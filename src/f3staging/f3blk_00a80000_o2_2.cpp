@@ -98,7 +98,7 @@ struct SSNode
     int unkd8, unkdc, unke0;
     bool dirty;
     void BSOcclusionPlane_GetVertices(NiPoint3* out);
-    bool FUN_00c33cf0(void*, int, NiPoint3);
+    bool BSOcclusionPlane_WithinFrustum(void*, int, NiPoint3);
     bool FUN_00c344c0(void*, const NiPoint3&);
     inline bool IsExactType()
     {
@@ -192,7 +192,7 @@ static __forceinline void MarkSharedEdge(hkBool& result, hkBool* seen)
     *seen = true;
 }
 
-hkBool FUN_00a8a550(const HullFace* p, const HullFace* q, hkBool* f0, hkBool* f1, hkBool* f2)
+hkBool hkGeomConvexHullTester_findSameEdges(const HullFace* p, const HullFace* q, hkBool* f0, hkBool* f1, hkBool* f2)
 {
     hkBool result = true;
     int pa = *p->m_a;
@@ -261,7 +261,7 @@ hkBool FUN_00a8a830(const void* a, const HullEdges* edges, const HullVertexArray
             result = result && (*faces->m_data[i].m_a != *faces->m_data[j].m_a || *faces->m_data[i].m_b != *faces->m_data[j].m_b ||
                                 *faces->m_data[i].m_c != *faces->m_data[j].m_c ||
                                 !AllNear4(faces->m_data[i].m_plane, faces->m_data[j].m_plane, eps));
-            result = result && FUN_00a8a550(&faces->m_data[i], &faces->m_data[j], &f0, &f1, &f2);
+            result = result && hkGeomConvexHullTester_findSameEdges(&faces->m_data[i], &faces->m_data[j], &f0, &f1, &f2);
         }
         result = result && f0 && f1 && f2;
     }
@@ -280,7 +280,7 @@ extern unsigned long DAT_010f3170;
 namespace f3m_00a808b0 {
 namespace f3m_00a808b0 {
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
-struct Heap { void FUN_008f6d90(void* p, unsigned int bytes, int tag) throw(); };
+struct Heap { void hkThreadMemory_deallocateChunk(void* p, unsigned int bytes, int tag) throw(); };
 
 struct Node { void* shape; };
 struct Child { Node* node; int key; };
@@ -293,7 +293,7 @@ struct ChildArray {
         if ((capAndFlags & 0x80000000) == 0) {
             int cap = capAndFlags & 0x3fffffff;
             Heap* h = (Heap*)DAT_00d9b080(DAT_010f3170);
-            h->FUN_008f6d90(data, cap * sizeof(Child), 0x17);
+            h->hkThreadMemory_deallocateChunk(data, cap * sizeof(Child), 0x17);
         }
     }
 };
@@ -357,11 +357,11 @@ struct Box {
         axis.z=basis[2][column];
 
     }
-    void FUN_00a9fa20(Plane*) const;
+    void BSMultiBoundOBB_GetPlanes(Plane*) const;
 };
 // pdb: BSMultiBoundOBB::GetPlanes | BSMultiBoundOBB.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apPlanes
-void Box::FUN_00a9fa20(Plane* planes) const {
+void Box::BSMultiBoundOBB_GetPlanes(Plane* planes) const {
     Point axis;
     Axis(0,axis);
     planes[0].Set(axis,center);
@@ -391,7 +391,7 @@ struct hkOstream {
     int a, b, c;
     void FUN_00923070(char* buf, int size);
     void FUN_00943a60();
-    hkOstream& FUN_00943710(const char* s) throw();
+    hkOstream& hkOstream_OperatorShiftLeft_3(const char* s) throw();
 };
 struct Vec4 { float x, y, z, w; };
 struct ConstraintData {
@@ -436,7 +436,7 @@ int __cdecl hkpConstraintUtils_getConstraintPivots(wa908d0::ConstraintInstance* 
     int buf[0x80];
     wa908d0::hkOstream os;
     os.FUN_00923070((char*)buf, 0x200);
-    os.FUN_00943710("Unsupported type of constraint in prepareSystemForRagdoll()");
+    os.hkOstream_OperatorShiftLeft_3("Unsupported type of constraint in prepareSystemForRagdoll()");
     wa908d0::DAT_010f3364->message(1, 0xabbabf3b, (char*)buf, ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 0xca);
     os.FUN_00943a60();
     return 1;
@@ -444,7 +444,7 @@ int __cdecl hkpConstraintUtils_getConstraintPivots(wa908d0::ConstraintInstance* 
 }   // namespace f3m_00a908d0
 
 // @f3 0x00a82c50
-// Proposed name (inferred, medium confidence): hkXmlObjectReader::ReadBase64
+// name: inferred, medium confidence: hkXmlObjectReader::ReadBase64
 extern const unsigned char DAT_00e88470[128];
 namespace f3m_00a82c50 {
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
@@ -473,7 +473,7 @@ public:
 };
 
 
-int FUN_00a82c50(hkStreamReader* sr, unsigned char* out, int outLen)
+int hkXmlObjectReader_ReadBase64(hkStreamReader* sr, unsigned char* out, int outLen)
 {
     int extraChars[3] = { 0, 2, 3 };
     int tailBytes[4] = { 0, 0, 1, 2 };
@@ -642,12 +642,12 @@ struct S00a8f6c0_Drawer
 {
     S00a8f6c0_Displayer* unk00;
 
-    void FUN_00a8f6c0(const S00a8f6c0_Vector4& center, const S00a8f6c0_Matrix3& rotation, float size, int color, int tag);
+    void hkpPrimitiveDrawer_displayOrientedPoint(const S00a8f6c0_Vector4& center, const S00a8f6c0_Matrix3& rotation, float size, int color, int tag);
 };
 
 // pdb: hkpPrimitiveDrawer::displayOrientedPoint | hkpPrimitiveDrawer.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: position, rot, size, color, id, tag
-void S00a8f6c0_Drawer::FUN_00a8f6c0(const S00a8f6c0_Vector4& center, const S00a8f6c0_Matrix3& rotation, float size, int color, int tag)
+void S00a8f6c0_Drawer::hkpPrimitiveDrawer_displayOrientedPoint(const S00a8f6c0_Vector4& center, const S00a8f6c0_Matrix3& rotation, float size, int color, int tag)
 {
     S00a8f6c0_Vector4 col0 = rotation.col0;
     S00a8f6c0_Vector4 col1 = rotation.col1;
@@ -828,11 +828,11 @@ struct Shape
     int unk14;
     Vector* vertices;
     int count;
-    void FUN_00a97990(const Transform&, float, Box&);
+    void hkpConvexPieceShape_getAabbImpl(const Transform&, float, Box&);
 };
 // pdb: hkpConvexPieceShape::getAabbImpl | hkpConvexPieceShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: localToWorld, tolerance, out
-void Shape::FUN_00a97990(const Transform& transform, float tolerance, Box& out)
+void Shape::hkpConvexPieceShape_getAabbImpl(const Transform& transform, float tolerance, Box& out)
 {
     out.min.SetAll(3.40282e38f);
     out.max.SetAll(-3.40282e38f);
@@ -933,7 +933,7 @@ struct hkQuaternion
     hkVector4 m_vec;
 
     __forceinline hkQuaternion() {}
-    void FUN_009240d0(const hkVector4& axis, hkReal angle);
+    void hkQuaternion_setAxisAngle(const hkVector4& axis, hkReal angle);
     __forceinline const hkVector4& getImag() const { return m_vec; }
     __forceinline hkReal getReal() const { return m_vec(3); }
 };
@@ -974,13 +974,13 @@ struct hkpPrimitiveDrawer
 {
     hkDebugDisplayHandler* m_displayHandler;
 
-    void FUN_00a8f9c0(const hkVector4& startPos, const hkVector4& arrowDirection, const hkVector4& perpDirection,
+    void hkpPrimitiveDrawer_displayArrow(const hkVector4& startPos, const hkVector4& arrowDirection, const hkVector4& perpDirection,
                       int color, hkReal scale, int tag);
 };
 
 // pdb: hkpPrimitiveDrawer::displayArrow | hkpPrimitiveDrawer.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: startPos, arrowDirection, perpDirection, color, scale, id, tag
-void hkpPrimitiveDrawer::FUN_00a8f9c0(const hkVector4& startPos, const hkVector4& arrowDirection,
+void hkpPrimitiveDrawer::hkpPrimitiveDrawer_displayArrow(const hkVector4& startPos, const hkVector4& arrowDirection,
                                       const hkVector4& perpDirection, int color, hkReal scale, int tag)
 {
     hkVector4 endPos = startPos;
@@ -988,9 +988,9 @@ void hkpPrimitiveDrawer::FUN_00a8f9c0(const hkVector4& startPos, const hkVector4
     m_displayHandler->displayLine(startPos, endPos, color, tag);
 
     hkQuaternion FortyFiveAboutPerpDirection;
-    FortyFiveAboutPerpDirection.FUN_009240d0(perpDirection, 3.14159265358979f / 4.0f);
+    FortyFiveAboutPerpDirection.hkQuaternion_setAxisAngle(perpDirection, 3.14159265358979f / 4.0f);
     hkQuaternion MinusNinetyAboutPerpDirection;
-    MinusNinetyAboutPerpDirection.FUN_009240d0(perpDirection, -1.0f * 3.14159265358979f / 2.0f);
+    MinusNinetyAboutPerpDirection.hkQuaternion_setAxisAngle(perpDirection, -1.0f * 3.14159265358979f / 2.0f);
 
     hkVector4 headDirection = arrowDirection;
     headDirection.setRotatedDir(FortyFiveAboutPerpDirection, headDirection);
@@ -1415,7 +1415,7 @@ struct __declspec(align(16)) Vec
 struct __declspec(align(16)) Matrix
 {
     Vec rows[3];
-    void FUN_00924c60(const Vec*, float);
+    void hkRotation_setAxisAngle(const Vec*, float);
 };
 struct Callback
 {
@@ -1432,23 +1432,23 @@ struct Callback
 struct Sweep
 {
     Callback* callback;
-    void FUN_00a8f470(const Vec*, Vec*, Vec*, float, float, float, int, void*, void*);
+    void hkpPrimitiveDrawer_drawSemiCircle(const Vec*, Vec*, Vec*, float, float, float, int, void*, void*);
 };
 // pdb: hkpPrimitiveDrawer::drawSemiCircle | hkpPrimitiveDrawer.obj | fnv360_0822_retail, objrun, medium
 // pdb params: center, normal, startPerp, thetaMin, thetaMax, radius, numSegments, color, id, tag
-void Sweep::FUN_00a8f470(const Vec* center, Vec* axis, Vec* direction, float start, float end,
+void Sweep::hkpPrimitiveDrawer_drawSemiCircle(const Vec* center, Vec* axis, Vec* direction, float start, float end,
                          float radius, int count, void* context, void* output)
 {
     float step = (end - start) / count;
     direction->Normalize3();
     axis->Normalize3();
     Matrix matrix;
-    matrix.FUN_00924c60(axis, start);
+    matrix.hkRotation_setAxisAngle(axis, start);
     Vec point;
     point.SetMul4(radius, *direction);
     point.hkVector4_setRotatedDir(&matrix, &point);
     point.SetAdd4(*center, point);
-    matrix.FUN_00924c60(axis, step);
+    matrix.hkRotation_setAxisAngle(axis, step);
     if (count > 0)
     {
         do
@@ -1466,6 +1466,7 @@ void Sweep::FUN_00a8f470(const Vec* center, Vec* axis, Vec* direction, float sta
 }   // namespace f3m_00a8f470
 
 // @f3 0x00a90290
+// name: inferred, medium confidence (two separate readings agree): hkpPrimitiveDrawer::displayCone
 namespace f3m_00a90290 {
 // 0x00a90290: hkpPrimitiveDrawer::displayCone(hkReal coneAngle, const hkVector4& startPos,
 // const hkVector4& coneAxis, const hkVector4& perpVector, int numSegments, int color, hkReal coneSize, int tag)
@@ -1561,10 +1562,10 @@ struct hkVector4
 class hkQuaternion
 {
 public:
-    __forceinline hkQuaternion(const hkVector4& axis, hkReal angle) { FUN_009240d0(axis, angle); }
+    __forceinline hkQuaternion(const hkVector4& axis, hkReal angle) { hkQuaternion_setAxisAngle(axis, angle); }
 
     // setAxisAngle
-    void FUN_009240d0(const hkVector4& axis, hkReal angle);
+    void hkQuaternion_setAxisAngle(const hkVector4& axis, hkReal angle);
 
     __forceinline const hkVector4& getImag() const { return m_vec; }
 
@@ -1670,14 +1671,14 @@ class hkpPrimitiveDrawer
 {
 public:
     // displayCone
-    void FUN_00a90290(hkReal coneAngle, const hkVector4& startPos, const hkVector4& coneAxis,
+    void hkpPrimitiveDrawer_displayCone(hkReal coneAngle, const hkVector4& startPos, const hkVector4& coneAxis,
                       const hkVector4& perpVector, int numSegments, int color, hkReal coneSize, int tag);
 
 protected:
     hkDebugDisplayHandler* m_displayHandler;
 };
 
-void hkpPrimitiveDrawer::FUN_00a90290(hkReal coneAngle, const hkVector4& startPos, const hkVector4& coneAxis,
+void hkpPrimitiveDrawer::hkpPrimitiveDrawer_displayCone(hkReal coneAngle, const hkVector4& startPos, const hkVector4& coneAxis,
                                       const hkVector4& perpVector, int numSegments, int color, hkReal coneSize,
                                       int tag)
 {
@@ -1862,7 +1863,7 @@ struct hkpMoppObbVirtualMachineQuery
 class hkpMoppObbVirtualMachine
 {
 public:
-    void FUN_00a9a9a0(const hkVector4& extent, const hkTransform& BvToWorld, const hkReal& radius, hkpMoppObbVirtualMachineQuery& query);
+    void hkpMoppEarlyExitObbVirtualMachine_generateQueryFromNode(const hkVector4& extent, const hkTransform& BvToWorld, const hkReal& radius, hkpMoppObbVirtualMachineQuery& query);
 
     int unk00[4];
     int m_xHi;
@@ -1883,7 +1884,7 @@ public:
 
 // pdb: hkpMoppEarlyExitObbVirtualMachine::generateQueryFromNode | hkpMoppEarlyExitObbVirtualMachine.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: extent, BvToWorld, radius, query
-void hkpMoppObbVirtualMachine::FUN_00a9a9a0(const hkVector4& extent, const hkTransform& BvToWorld, const hkReal& radius, hkpMoppObbVirtualMachineQuery& query)
+void hkpMoppObbVirtualMachine::hkpMoppEarlyExitObbVirtualMachine_generateQueryFromNode(const hkVector4& extent, const hkTransform& BvToWorld, const hkReal& radius, hkpMoppObbVirtualMachineQuery& query)
 {
     const hkTransform& transform = BvToWorld;
     // the half extents of the box along each world axis
@@ -1970,7 +1971,7 @@ namespace Query503
 {
 struct Heap
 {
-    void FUN_008f6d90(void*, unsigned int, int);
+    void hkThreadMemory_deallocateChunk(void*, unsigned int, int);
 };
 struct __declspec(align(16)) Vector
 {
@@ -1989,7 +1990,7 @@ template <class T> struct Array
         {
             int masked = capacityFlags & 0x3fffffff;
             Heap* heap = (Heap*)TlsGetValue(DAT_010f3170);
-            heap->FUN_008f6d90(data, masked * sizeof(T), 23);
+            heap->hkThreadMemory_deallocateChunk(data, masked * sizeof(T), 23);
         }
     }
 };
@@ -2000,11 +2001,11 @@ struct Config
     unsigned int state[4];
     float tolerance;
 };
-void __cdecl FUN_00901f10(Array<Vector>*, int);
-void __cdecl FUN_00a58ce0(void*, Vector*, Vector*);
-void __cdecl FUN_00a58f00(void*, Vector*, Vector*);
-void __cdecl FUN_00a5c3d0(bool*, const Config*, void*, void*, Vector*, bool*, Array<Vector>*, Array<Pair>*);
-bool* __cdecl FUN_00a8a740(bool*, Array<Vector>*, void*, void*, Array<Vector>*, Array<Pair>*, float);
+void __cdecl hkArrayUtil__reserveMore(Array<Vector>*, int);
+void __cdecl hkGeomConvexHullBuilder_convertToUnitCube(void*, Vector*, Vector*);
+void __cdecl hkGeomConvexHullBuilder_convertFromUnitCube(void*, Vector*, Vector*);
+void __cdecl hkGeomConvexHullBuilder_buildPlaneEquations(bool*, const Config*, void*, void*, Vector*, bool*, Array<Vector>*, Array<Pair>*);
+bool* __cdecl hkGeomConvexHullTester_isValidPlanarHull(bool*, Array<Vector>*, void*, void*, Array<Vector>*, Array<Pair>*, float);
 bool* __cdecl FUN_00a8a830(bool*, Array<Vector>*, void*, void*, Array<Vector>*, Array<Pair>*, float);
 
 // pdb: hkGeomConvexHullTester::isValidHull | hkGeomConvexHullTester.obj | tesv_win, call_gap_sim, low
@@ -2021,7 +2022,7 @@ bool* __cdecl FUN_00a8aae0(bool* output, const Config* config, const Vector* inp
     for (int i = 0; i < count; ++i)
     {
         if (points.count == (points.capacityFlags & 0x3fffffff))
-            FUN_00901f10(&points, sizeof(Vector));
+            hkArrayUtil__reserveMore(&points, sizeof(Vector));
         Vector& point = points.data[points.count++];
         point.x = input[i].x;
         point.y = input[i].y;
@@ -2030,19 +2031,19 @@ bool* __cdecl FUN_00a8aae0(bool* output, const Config* config, const Vector* inp
     }
     if (config->transform)
     {
-        FUN_00a58ce0(second, &stageA1, &stageA0);
-        FUN_00a58ce0(&points, &stageB1, &stageB0);
+        hkGeomConvexHullBuilder_convertToUnitCube(second, &stageA1, &stageA0);
+        hkGeomConvexHullBuilder_convertToUnitCube(&points, &stageB1, &stageB0);
     }
     *output = true;
-    FUN_00a5c3d0(&result, config, first, second, &scratch, &choose, &vectors, &pairs);
+    hkGeomConvexHullBuilder_buildPlaneEquations(&result, config, first, second, &scratch, &choose, &vectors, &pairs);
     if (choose)
-        *output = *FUN_00a8a740(&result, &points, first, second, &vectors, &pairs, tolerance);
+        *output = *hkGeomConvexHullTester_isValidPlanarHull(&result, &points, first, second, &vectors, &pairs, tolerance);
     else
         *output = *FUN_00a8a830(&result, &points, first, second, &vectors, &pairs, tolerance);
     if (config->transform)
     {
-        FUN_00a58f00(second, &stageA1, &stageA0);
-        FUN_00a58f00(&points, &stageB1, &stageB0);
+        hkGeomConvexHullBuilder_convertFromUnitCube(second, &stageA1, &stageA0);
+        hkGeomConvexHullBuilder_convertFromUnitCube(&points, &stageB1, &stageB0);
     }
     points.Release();
     vectors.Release();
@@ -2073,12 +2074,12 @@ struct Owner {
     void** m_2c;
     int m_30;
 
-    void FUN_00a50b70(char* a2);
+    void hkpConstraintChainInstance_addEntity_2(char* a2);
 };
 
 struct __declspec(align(16)) PointClass {
     float x, y, z, w;
-    void FUN_008d2970(const void* src, const void* a3);
+    void hkVector4_setTransformedInversePos(const void* src, const void* a3);
 };
 
 struct LocalPoints {
@@ -2118,15 +2119,15 @@ void hkpConstraintChainUtil_addConstraintToPoweredChain(Owner* a1, char* a2, con
         e2 = (*(unsigned char*)(p + 0x18) == 1) ? p + (signed char)p[0x10] : 0;
     }
     LocalPoints points;
-    points.first.FUN_008d2970((const void*)(e1 + 0xe0), a3);
-    points.second.FUN_008d2970((const void*)(e2 + 0xe0), a3);
+    points.first.hkVector4_setTransformedInversePos((const void*)(e1 + 0xe0), a3);
+    points.second.hkVector4_setTransformedInversePos((const void*)(e2 + 0xe0), a3);
     RelativeOrientationData relativeOrientation;
     relativeOrientation.FUN_008db610(e2 + 0x150, e1 + 0x150);
     relativeOrientation.argument4 = a4;
     relativeOrientation.argument5 = a5;
     relativeOrientation.argument6 = a6;
     pCallee->hkpPoweredChainData_addConstraintInfoInBodySpace(&points.first, &points.second, (void*)&relativeOrientation, a4, a5, a6);
-    a1->FUN_00a50b70(a2);
+    a1->hkpConstraintChainInstance_addEntity_2(a2);
 }
 }   // namespace f3m_00a91000
 
@@ -2433,7 +2434,7 @@ struct Triangle
 
 struct hkpWingedEdge
 {
-    void FUN_00a99ae0();
+    void hkpWingedEdge_resetTriangleAndVertexStates();
     Triangle* FUN_00a995d0(Triangle* triangleOnNearestPlane);
 };
 
@@ -2441,7 +2442,7 @@ struct hkpWingedEdge
 // pdb params: triangleOnNearestPlane
 Triangle* hkpWingedEdge::FUN_00a995d0(Triangle* triangleOnNearestPlane)
 {
-    FUN_00a99ae0();
+    hkpWingedEdge_resetTriangleAndVertexStates();
 
     Triangle* nearestTriangle = triangleOnNearestPlane;
     Edge* goodEdge = 0;

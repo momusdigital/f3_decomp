@@ -5,12 +5,12 @@
 
 struct FUN_00ba3770_struct
 {
-    int __thiscall FUN_00ba3770();
+    int __thiscall ImageSpaceTexture_GetRenderedTexture();
 };
 
 // @fnv 0x00ba3770
 // pdb: ImageSpaceTexture::GetRenderedTexture | ImageSpaceTexture.obj | fnv360_0822_retail, call_gap, medium
-int __thiscall FUN_00ba3770_struct::FUN_00ba3770()
+int __thiscall FUN_00ba3770_struct::ImageSpaceTexture_GetRenderedTexture()
 {
     if (reinterpret_cast<char*>(this)[1])
         return *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 4);
@@ -37,12 +37,12 @@ struct Holder00ba37f0
     bool b0;
     bool b1;
     Tex00ba37f0* pTileTexture;
-    void __thiscall FUN_00ba37f0(Tex00ba37f0* apTex);
+    void __thiscall ImageSpaceTexture_SetTexture_2(Tex00ba37f0* apTex);
 };
 // @fnv 0x00ba37f0
 // pdb: ImageSpaceTexture::SetTexture | ImageSpaceTexture.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTex
-void __thiscall Holder00ba37f0::FUN_00ba37f0(Tex00ba37f0* apTex)
+void __thiscall Holder00ba37f0::ImageSpaceTexture_SetTexture_2(Tex00ba37f0* apTex)
 {
     if (pTileTexture != apTex)
     {
@@ -60,7 +60,7 @@ struct BeamStage
     char _0[8];
     void* m_8;
     void ApplyPairToState(unsigned int);
-    void FUN_00e7def0(unsigned int);
+    void NiD3DTextureStage_SetFilterMode(unsigned int);
 };
 struct TextureReceiver
 {
@@ -82,7 +82,7 @@ void UnkBA38F0::FUN_00ba38f0(BeamStage* pkStage)
 {
     UnkBA38F0* pThis = this;
     pkStage->ApplyPairToState(pThis->m_C);
-    pkStage->FUN_00e7def0(pThis->m_8);
+    pkStage->NiD3DTextureStage_SetFilterMode(pThis->m_8);
     if (pThis->m_cByteAtOffset1)
     {
         pkStage->m_8 = ((TextureReceiver*)pThis->m_iWordAt04)->FUN_004bc320(0);
@@ -108,11 +108,11 @@ struct H_00ba39a0
     R_00ba39a0* p;
     int i1;
     int i2;
-    void FUN_00ba39a0();
+    void ImageSpaceTexture_ReturnRenderedTexture();
 };
 // @fnv 0x00ba39a0
 // pdb: ImageSpaceTexture::ReturnRenderedTexture | ImageSpaceTexture.obj | fnv360_0822_retail, call_seq, medium
-void H_00ba39a0::FUN_00ba39a0()
+void H_00ba39a0::ImageSpaceTexture_ReturnRenderedTexture()
 {
     if (!b2)
         return;
@@ -186,12 +186,12 @@ struct Holder
     RefObj* _4;
     int _8;
     int _c;
-    void __thiscall FUN_00ba38b0();
+    void __thiscall ImageSpaceTexture_ClearTexture();
 };
 
 // @fnv 0x00ba38b0
 // pdb: ImageSpaceTexture::ClearTexture | ImageSpaceTexture.obj | fnv360_0822_retail, call_seq, medium
-void __thiscall Holder::FUN_00ba38b0()
+void __thiscall Holder::ImageSpaceTexture_ClearTexture()
 {
     RefObj* tmp = _4;
     if (tmp)
@@ -221,13 +221,14 @@ struct H_00ba3840
     bool b2;
     char _pad;
     Tex00ba37f0* pTileTexture;
-    void FUN_00ba3840(int arg);
+    void ImageSpaceTexture_BorrowRenderedTexture(int arg);
 };
 
 // @fnv 0x00ba3840
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceTexture::BorrowRenderedTexture | ImageSpaceTexture.obj | fnv360_0822_retail, call_seq, low, conflict (bridge: ImageSpaceEffect::SetTexture)
 // pdb params: aeType
-void H_00ba3840::FUN_00ba3840(int arg)
+void H_00ba3840::ImageSpaceTexture_BorrowRenderedTexture(int arg)
 {
     Tex00ba37f0* pNew = ((TexMgr00ba3840*)DAT_011f91a8)->CreateRenderTargetTexture(DAT_011f9508, arg, 0, 0, 0);
     if (pTileTexture != pNew)
@@ -284,12 +285,12 @@ struct FUN_00ba3780_struct
     bool flag;
     unsigned char pad[2];
     TextureReceiver* ptr;
-    TextureReceiver* FUN_00ba3780();
+    TextureReceiver* ImageSpaceTexture_GetTexture();
 };
 
 // @fnv 0x00ba3780
 // pdb: ImageSpaceTexture::GetTexture | ImageSpaceTexture.obj | fnv360_0822_retail, call_seq, medium
-TextureReceiver* FUN_00ba3780_struct::FUN_00ba3780()
+TextureReceiver* FUN_00ba3780_struct::ImageSpaceTexture_GetTexture()
 {
     if (flag)
         return ptr->FUN_004bc320(0);
@@ -304,13 +305,13 @@ class BA3760Object
     int unk08;
     int m_iValue;
 
-    void FUN_00ba3760(int iValue);
+    void NonActorMagicCaster_SetCurrentSpell(int iValue);
 };
 
 // @fnv 0x00ba3760
 // pdb: NonActorMagicCaster::SetCurrentSpell | NonActorMagicCaster.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCurrentSpell
-void BA3760Object::FUN_00ba3760(int iValue)
+void BA3760Object::NonActorMagicCaster_SetCurrentSpell(int iValue)
 {
     m_iValue = iValue;
 }
@@ -339,13 +340,14 @@ struct FUN_00ba3940_cls
     unsigned char unk03;
     RefObj3940* m_04;
     unsigned int m_08;
-    FUN_00ba3940_cls* FUN_00ba3940(FUN_00ba3940_cls* src);
+    FUN_00ba3940_cls* ImageSpaceTexture_OperatorAssign(FUN_00ba3940_cls* src);
 };
 
 // @fnv 0x00ba3940
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceTexture::operator= | ImageSpaceTexture.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aTex
-FUN_00ba3940_cls* FUN_00ba3940_cls::FUN_00ba3940(FUN_00ba3940_cls* src)
+FUN_00ba3940_cls* FUN_00ba3940_cls::ImageSpaceTexture_OperatorAssign(FUN_00ba3940_cls* src)
 {
     *(unsigned char*)&m_01 = src->m_01;
     *(volatile unsigned char*)&m_02 = src->m_02;
@@ -400,7 +402,7 @@ struct ISTexture
 
 struct TexObj
 {
-    void FUN_00b8a790(int mode, float a, float b, float c, float d);
+    void ImageSpaceShaderParam_SetPixelConstant(int mode, float a, float b, float c, float d);
 };
 struct WorkObj
 {
@@ -486,10 +488,10 @@ struct HolderX
     HolderX() : b0(0), b1(0), b2(0), p(0), i1(0), i2(0)
     {}
     ~HolderX();
-    void FUN_00ba3840(int arg);
-    void FUN_00ba3940(HolderX* other);
-    void* FUN_00ba3780();
-    void FUN_00ba39a0();
+    void ImageSpaceTexture_BorrowRenderedTexture(int arg);
+    void ImageSpaceTexture_OperatorAssign(HolderX* other);
+    void* ImageSpaceTexture_GetTexture();
+    void ImageSpaceTexture_ReturnRenderedTexture();
 };
 extern int DAT_01200050;
 extern float DAT_0120004c;
@@ -544,7 +546,7 @@ struct Owner
     float m_b4;
     bool m_b8;
     void FUN_00ba26f0();
-    void FUN_00ba2760(int a1, int a2, int a3, int a4);
+    void ImageSpaceEffectWaterFFT_Render(int a1, int a2, int a3, int a4);
 };
 
 static __forceinline WorkObj* ToWork(WorkObj* p)
@@ -554,6 +556,7 @@ static __forceinline WorkObj* ToWork(WorkObj* p)
 }
 
 // @f3 0x00b0c180
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b0c180 { struct OwnerShim { void FUN_00b0c110(); }; }
 static __forceinline WorkObj* WorkRef(WorkObj* const& p)
 
@@ -572,7 +575,7 @@ static __forceinline WorkObj* WorkRef(WorkObj* const& p)
 
 // pdb: ImageSpaceEffectWaterFFT::Render | ImageSpaceEffectWaterFFT.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apGeometry, apRenderer, apParam, abEndFrame
-void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
+void Owner::ImageSpaceEffectWaterFFT_Render(int a1, int a2, int a3, int a4)
 
 
 
@@ -644,19 +647,19 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-    d.FUN_00ba3840(7);
+    d.ImageSpaceTexture_BorrowRenderedTexture(7);
 
 
 
 
 
-    a.FUN_00ba3840(7);
+    a.ImageSpaceTexture_BorrowRenderedTexture(7);
 
 
 
 
 
-    b.FUN_00ba3840(7);
+    b.ImageSpaceTexture_BorrowRenderedTexture(7);
 
 
 
@@ -680,7 +683,7 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-    tex->FUN_00b8a790(0, m_b0, 0.0f, 0.0f, 0.0f);
+    tex->ImageSpaceShaderParam_SetPixelConstant(0, m_b0, 0.0f, 0.0f, 0.0f);
 
 
 
@@ -746,19 +749,19 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-    c.FUN_00ba3940(&b);
+    c.ImageSpaceTexture_OperatorAssign(&b);
 
 
 
 
 
-    b.FUN_00ba3940(&a);
+    b.ImageSpaceTexture_OperatorAssign(&a);
 
 
 
 
 
-    a.FUN_00ba3940(&c);
+    a.ImageSpaceTexture_OperatorAssign(&c);
 
 
 
@@ -794,7 +797,7 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-        tex->FUN_00b8a790(1, m_b4, DAT_0101e570, 0.0f, 0.0f);
+        tex->ImageSpaceShaderParam_SetPixelConstant(1, m_b4, DAT_0101e570, 0.0f, 0.0f);
 
 
 
@@ -824,19 +827,19 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-        c.FUN_00ba3940(&b);
+        c.ImageSpaceTexture_OperatorAssign(&b);
 
 
 
 
 
-        b.FUN_00ba3940(&a);
+        b.ImageSpaceTexture_OperatorAssign(&a);
 
 
 
 
 
-        a.FUN_00ba3940(&c);
+        a.ImageSpaceTexture_OperatorAssign(&c);
 
 
 
@@ -884,19 +887,19 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-    c.FUN_00ba3940(&b);
+    c.ImageSpaceTexture_OperatorAssign(&b);
 
 
 
 
 
-    b.FUN_00ba3940(&a);
+    b.ImageSpaceTexture_OperatorAssign(&a);
 
 
 
 
 
-    a.FUN_00ba3940(&c);
+    a.ImageSpaceTexture_OperatorAssign(&c);
 
 
 
@@ -932,7 +935,7 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-        tex->FUN_00b8a790(1, m_b4, DAT_0101e570, 0.0f, 0.0f);
+        tex->ImageSpaceShaderParam_SetPixelConstant(1, m_b4, DAT_0101e570, 0.0f, 0.0f);
 
 
 
@@ -992,19 +995,19 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-            c.FUN_00ba3940(&b);
+            c.ImageSpaceTexture_OperatorAssign(&b);
 
 
 
 
 
-            b.FUN_00ba3940(&a);
+            b.ImageSpaceTexture_OperatorAssign(&a);
 
 
 
 
 
-            a.FUN_00ba3940(&c);
+            a.ImageSpaceTexture_OperatorAssign(&c);
 
 
 
@@ -1046,7 +1049,7 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-        tex->FUN_00b8a790(2, DAT_0120004c, DAT_0101e570, 0.0f, 0.0f);
+        tex->ImageSpaceShaderParam_SetPixelConstant(2, DAT_0120004c, DAT_0101e570, 0.0f, 0.0f);
 
 
 
@@ -1124,37 +1127,37 @@ void Owner::FUN_00ba2760(int a1, int a2, int a3, int a4)
 
 
 
-    if (d.FUN_00ba3780())
+    if (d.ImageSpaceTexture_GetTexture())
 
 
 
 
 
-        d.FUN_00ba39a0();
+        d.ImageSpaceTexture_ReturnRenderedTexture();
 
 
 
 
 
-    if (a.FUN_00ba3780())
+    if (a.ImageSpaceTexture_GetTexture())
 
 
 
 
 
-        a.FUN_00ba39a0();
+        a.ImageSpaceTexture_ReturnRenderedTexture();
 
 
 
 
 
-    if (b.FUN_00ba3780())
+    if (b.ImageSpaceTexture_GetTexture())
 
 
 
 
 
-        b.FUN_00ba39a0();
+        b.ImageSpaceTexture_ReturnRenderedTexture();
 
 
 
@@ -1175,7 +1178,7 @@ inline void* operator new(unsigned int bytes)
 
 struct RenderedGetterB63D
 {
-    int FUN_00ba3770();
+    int ImageSpaceTexture_GetRenderedTexture();
 };
 struct TextureNodeB63D
 {
@@ -1185,7 +1188,7 @@ struct TextureNodeB63D
 };
 struct ReturnManagerB63D
 {
-    void FUN_00b6da10(unsigned int);
+    void BSTextureManager_ReturnRenderedTexture(unsigned int);
 };
 struct TextureOwnerB63D
 {
@@ -1238,11 +1241,11 @@ void TextureOwnerB63D::FUN_00b63d10()
     TextureNodeB63D* current = node;
     if (!node->texture)
         return;
-    if (!reinterpret_cast<RenderedGetterB63D*>(current->texture)->FUN_00ba3770())
+    if (!reinterpret_cast<RenderedGetterB63D*>(current->texture)->ImageSpaceTexture_GetRenderedTexture())
         return;
     ReturnManagerB63D* manager = reinterpret_cast<ReturnManagerB63D*>(DAT_011f91a8);
     OwnerStandIn** slot = &node->texture;
-    int rendered = reinterpret_cast<RenderedGetterB63D*>(*slot)->FUN_00ba3770();
-    manager->FUN_00b6da10(rendered);
+    int rendered = reinterpret_cast<RenderedGetterB63D*>(*slot)->ImageSpaceTexture_GetRenderedTexture();
+    manager->BSTextureManager_ReturnRenderedTexture(rendered);
     node->texture->FUN_00ba37a0(0);
 }

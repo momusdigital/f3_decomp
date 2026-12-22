@@ -67,7 +67,7 @@ struct FUN_00dd0420_Class
     int m_14;
     int m_18;
     int m_1c;
-    FUN_00dd0420_Class* __thiscall FUN_00dd0420(int arg);
+    FUN_00dd0420_Class* __thiscall hkpGenericConstraintDataScheme_Constructor(int arg);
 };
 struct FUN_00dd4b70_class
 {
@@ -85,7 +85,7 @@ struct FUN_00ddfb70_cls
 {
     int m_00;
     int m_04;
-    FUN_00ddfb70_cls* FUN_00ddfb70();
+    FUN_00ddfb70_cls* hkpShapeDisplayBuilder_hkpShapeDisplayBuilderEnvironment_Constructor();
 };
 struct FUN_00dccb70_Class
 {
@@ -108,7 +108,7 @@ struct FUN_00dc9e70_Class
     int m_10;
     int m_14;
     int m_18;
-    FUN_00dc9e70_Class* FUN_00dc9e70();
+    FUN_00dc9e70_Class* hkpRemoveTerminalsMoppModifier_Destructor();
 };
 struct FUN_00dcc5a0_vt
 {
@@ -169,15 +169,15 @@ struct FUN_00ddfb80_s
     void* m_0c;
     void* m_10;
 };
-FUN_00ddfb80_s* __fastcall FUN_00ddfb80(FUN_00ddfb80_s* self, int, const void* src);
-int __stdcall FUN_00dc1660(int a1);
+FUN_00ddfb80_s* __fastcall hkpShapeDisplayBuilder_Constructor(FUN_00ddfb80_s* self, int, const void* src);
+int __stdcall hkpConstraintData_getSolverResults(int a1);
 extern int DAT_011b7b88;
 struct FUN_00dc1670_cls
 {
     int m_00;
-    FUN_00dc1670_cls* FUN_00dc1670();
+    FUN_00dc1670_cls* hkStructureLayout_Constructor();
 };
-void __stdcall FUN_00dd8fe0(float* out, int a, int b);
+void __stdcall hkIArchive_readArrayGeneric(float* out, int a, int b);
 float FUN_00dc5bb0();
 struct ArrayBlock
 {
@@ -195,7 +195,7 @@ struct AllocatorState
     }
 };
 extern "C" AllocatorState* __cdecl FUN_00c85750();
-extern "C" void __cdecl FUN_00c908c0(void*, ArrayBlock*, int, int);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(void*, ArrayBlock*, int, int);
 struct ArrayHost
 {
     int unk00, unk04, unk08;
@@ -215,7 +215,7 @@ struct FUN_00dcc180_Class
     int unk04;
     FUN_00dcc180_Interface* unk08;
 
-    unsigned char* __thiscall FUN_00dcc180(unsigned char* value);
+    unsigned char* __thiscall hkIstream_isOk(unsigned char* value);
 };
 struct Target
 {
@@ -230,7 +230,7 @@ struct FUN_00dcc660_cls
     int unk00;
     int unk04;
     Target* m_pFlagTarget;
-    void FUN_00dcc660(int a);
+    void hkIstream_read(int a);
 };
 struct FUN_00dcc670_Manager
 {
@@ -251,7 +251,7 @@ struct FUN_00dcc670_Class
 extern int DAT_010d7540;
 extern FUN_00dcc670_Manager* DAT_01268364;
 extern int g_unk01269bb4;
-int* __cdecl FUN_00dccb00();
+int* __cdecl getVtablehkpTransformShape();
 extern int DAT_01269be4;
 int* __cdecl FUN_00dccb30();
 struct FUN_00dced30_cls
@@ -260,7 +260,7 @@ struct FUN_00dced30_cls
 };
 void __cdecl FUN_00dced30(FUN_00dced30_cls* pObject);
 extern int DAT_01269c44;
-int __cdecl FUN_00dced40();
+int __cdecl getVtablehkpRemoveTerminalsMoppModifier();
 struct FUN_00d4dfc0_class
 {
     void __thiscall FUN_00d4dfc0(unsigned int value);
@@ -286,7 +286,7 @@ struct FUN_00dd50f0_cls
     int m_0c;
     int m_10;
     unsigned char m_14;
-    FUN_00dd50f0_cls* FUN_00dd50f0(int mode);
+    FUN_00dd50f0_cls* hkpMoppSplitter_hkpMoppSplitParams_Constructor(int mode);
 };
 // FUN_00dd5150: initialises six float members of the object: five of them to
 // 1.0 and the last one to the global float constant DAT_01016248; returns the
@@ -670,12 +670,13 @@ struct Reader285
 {
     int unk00, unk04;
     Stream285* stream;
-    Reader285* FUN_00dcc4a0(bool* value);
+    Reader285* hkIstream_OperatorShiftRight(bool* value);
 };
 // @fnv 0x00dcc4a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkIstream::operator>> | hkIStream.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: b
-Reader285* Reader285::FUN_00dcc4a0(bool* value)
+Reader285* Reader285::hkIstream_OperatorShiftRight(bool* value)
 {
     SkipWhitespace285(stream);
     char buffer[6];

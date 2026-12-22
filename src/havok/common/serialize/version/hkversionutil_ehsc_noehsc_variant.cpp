@@ -4,7 +4,7 @@
 // src/havok/common/serialize/version/hkversionutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionutil.cpp)
 struct Object
 {
-    void FUN_00e03160();
+    void TESAttackDamageForm_Destructor();
 };
 struct FUN_00d46d40_s
 {
@@ -72,9 +72,9 @@ class hkVisitorDC12
 
     hkVisitorDC12() throw()
     {
-        FUN_00dc1670();
+        hkStructureLayout_Constructor();
     }
-    void FUN_00dc1670() throw();
+    void hkStructureLayout_Constructor() throw();
     void hkStructureLayout_computeMemberOffsetsInplace(void* pvObject, hkPointerMapDC12& kDone, int iFlags) throw();
 };
 // @fnv 0x00dc1230
@@ -234,10 +234,10 @@ struct Relocations
     int globalCount;
     int globalCapacity;
     void* extra;
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
     ~Relocations()
     {
-        FUN_00e028e0();
+        hkRelocationInfo_Destructor();
     }
 };
 struct CopyWriter : Object
@@ -252,7 +252,7 @@ struct CopyWriter : Object
     int hkObjectCopier_copyObject(void*, int, int, int, Relocations*);
     ~CopyWriter()
     {
-        FUN_00e03160();
+        TESAttackDamageForm_Destructor();
     }
 };
 struct CopyListener
@@ -291,7 +291,7 @@ extern int DAT_01061524;
 struct F3Heap
 {
     char* FUN_008f6d30(int size, int kind);
-    void FUN_008f6d90(void* data, int size, int kind);
+    void hkThreadMemory_deallocateChunk(void* data, int size, int kind);
 };
 
 static inline F3Heap* GetHeap()
@@ -308,7 +308,7 @@ struct F3Buffer
     void releaseMemory()
     {
         if ((capacity & DONT_DEALLOCATE_FLAG) == 0)
-            GetHeap()->FUN_008f6d90(data, getCapacity(), 0x17);
+            GetHeap()->hkThreadMemory_deallocateChunk(data, getCapacity(), 0x17);
     }
     int getCapacity() const { return capacity & 0x3fffffff; }
     ~F3Buffer()
@@ -322,9 +322,9 @@ struct F3Stream
     void* vtable;
     int flags;
     void* writer;
-    F3Stream(F3Buffer* buffer) { FUN_00943b30(buffer); }
+    F3Stream(F3Buffer* buffer) { hkOstream_Constructor_3(buffer); }
     ~F3Stream() { FUN_00943a60(); }
-    void FUN_00943b30(F3Buffer* buffer);
+    void hkOstream_Constructor_3(F3Buffer* buffer);
     void FUN_00943a60();
 };
 
@@ -337,7 +337,7 @@ struct F3Map
     ~F3Map() { FUN_00922cf0(); }
     void FUN_00922cb0();
     void FUN_00922cf0();
-    void FUN_00922710(void* object, int offset);
+    void hkMapBase_insert(void* object, int offset);
 };
 
 struct F3Import
@@ -378,8 +378,8 @@ struct F3Fixups
         globalCapacity = (int)0x80000000u;
         extra = 0;
     }
-    ~F3Fixups() { FUN_009b2fd0(); }
-    void FUN_009b2fd0();
+    ~F3Fixups() { hkRelocationInfo_Destructor(); }
+    void hkRelocationInfo_Destructor();
 };
 
 struct F3Option
@@ -404,11 +404,11 @@ struct F3Writer
     int field0c;
     int position;
     int options;
-    F3Writer(F3Option* a, F3Option* b, F3Flag f) { FUN_009b3190(a, b, f); }
-    ~F3Writer() { FUN_009b31d0(); }
-    void FUN_009b3190(F3Option* a, F3Option* b, F3Flag f);
-    void FUN_009b31d0();
-    int FUN_009b4850(void* object, int objectType, void* writer, int type, F3Fixups* fixups);
+    F3Writer(F3Option* a, F3Option* b, F3Flag f) { hkObjectCopier_Constructor(a, b, f); }
+    ~F3Writer() { hkObjectCopier_Destructor(); }
+    void hkObjectCopier_Constructor(F3Option* a, F3Option* b, F3Flag f);
+    void hkObjectCopier_Destructor();
+    int hkObjectCopier_copyObject_2(void* object, int objectType, void* writer, int type, F3Fixups* fixups);
 };
 
 extern "C" void __cdecl FUN_009234e0(char* dst, const char* src, int size);
@@ -435,8 +435,8 @@ static char* FUN_00dc12c0(IndexArray* indices, ObjectInput objectInput, OffsetIn
         OffsetEntry* entry = &offsetInput.p->data[index];
         int type = entry->type;
         entry->offset = buffer.size;
-        map.FUN_00922710(object->object, buffer.size);
-        writer.FUN_009b4850(object->object, object->type, stream.writer, type, &fixups);
+        map.hkMapBase_insert(object->object, buffer.size);
+        writer.hkObjectCopier_copyObject_2(object->object, object->type, stream.writer, type, &fixups);
     }
     if (buffer.size)
     {

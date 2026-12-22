@@ -1,6 +1,6 @@
 #include "f3_common.h"
 // src/havok/physics/utilities/constraint/chain/hkppoweredchainmapper_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
-// with declarations corrected to what the original code does (hkpPoweredChainMapper.h: hkpPoweredChainMapper += void FUN_00e3a440(int linkIndex, int motorIndex, class hkpConstraintMotor* motor);; hkReferencedObject.h: hkReferencedObject += void RetainReference() const; void removeReference() const;). Move the function to its real unit once
+// with declarations corrected to what the original code does (hkpPoweredChainMapper.h: hkpPoweredChainMapper += void setMotors(int linkIndex, int motorIndex, class hkpConstraintMotor* motor);; hkReferencedObject.h: hkReferencedObject += void RetainReference() const; void removeReference() const;). Move the function to its real unit once
 // that unit declares it this way.
 
 // src/havok/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/chain/hkppoweredchainmapper.cpp)
@@ -38,7 +38,7 @@ class hkpPoweredChainMapperTarget
     int infoIndex;
 };
 // @f3 0x00a6f940
-// Proposed name (inferred, medium confidence): hkpPoweredChainMapper::setMotors
+// name: inferred, medium confidence: hkpPoweredChainMapper::setMotors
 void hkReferencedObject::removeReference() const
 {
     hkReferencedObject* self = const_cast<hkReferencedObject*>(this);
@@ -57,7 +57,7 @@ void hkReferencedObject::RetainReference() const
     }
 }
 
-void hkpPoweredChainMapper::FUN_00e3a440(int linkIndex, int motorIndex, hkpConstraintMotor* motor)
+void hkpPoweredChainMapper::setMotors(int linkIndex, int motorIndex, hkpConstraintMotor* motor)
 {
     const hkpPoweredChainMapperLinkInfo& link = m_ppLinks.m_data[linkIndex];
     for (int i = 0; i < link.targetCount; ++i) {

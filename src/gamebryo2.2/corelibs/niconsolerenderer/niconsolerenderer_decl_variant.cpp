@@ -1,5 +1,5 @@
 #include "f3_common.h"
-// with declarations corrected to what the original code does (unit: void __cdecl FUN_00e7a760(); -> bool __cdecl FUN_00e7a760();). Move the function to its real unit once
+// with declarations corrected to what the original code does (unit: void __cdecl NiD3DShaderDeclaration_InitializePackingFunctions(); -> bool __cdecl NiD3DShaderDeclaration_InitializePackingFunctions();). Move the function to its real unit once
 // that unit declares it this way.
 
 class NiRenderTargetGroup;
@@ -127,7 +127,7 @@ char* NiTPointerListBase<NiTPointerAllocator<unsigned int>,char*>::RemoveTail() 
 extern "C" void* g_011f4430;
 void* __cdecl BSPlayerDistanceCheckController_GetRTTI();
 extern "C" int g_011f443c;
-int __cdecl FUN_00a5f4f0();
+int __cdecl bhkLiquidAction_GetRTTI();
 int __cdecl FUN_00a5f500();
 int __cdecl hkpGenericConstraintData_getType();
 struct NiDX9Renderer {
@@ -185,7 +185,7 @@ struct NiWorldToSkin {
 void __cdecl BuildWorldToSkinTransform(NiWorldToSkin* out, const NiTransform* kWorldToRootParent, const NiPoint3* kIntersectionOffset, float fScale);
 extern int DAT_0126efc0;
 bool __stdcall FUN_00e6c760(int value);
-void __cdecl FUN_00aa1110(void*);
+void __cdecl _NiAlignedFree(void*);
 void __stdcall FUN_00e6d740(void* a1);
 extern RecursiveSpinLock g_011c5f80;
 extern unsigned int DAT_011c5f84;
@@ -233,7 +233,7 @@ struct FUN_00e758f0_shell : GraphicsRenderer {
     void PackColorToUInt(float* floats);
 };
 extern int DAT_0126f580[];
-void __cdecl FUN_00e7cc50(int* param1, int param2);
+void __cdecl NiDX92DBufferData_ClearRenderTarget(int* param1, int param2);
 extern "C" void __cdecl ReleaseShaderNodes(void*);
 struct FUN_00e69650_shell {
     bool __thiscall FUN_00e69650(int);
@@ -408,11 +408,11 @@ struct S_00e6e8f0 {
     void* f00;
     int f04;
     void* f08;
-    S_00e6e8f0* __thiscall FUN_00e6e8f0(unsigned int);
+    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor_10(unsigned int);
 };
 extern int DAT_010edaf4;
 extern MemoryManager g_memoryManager;
-struct S00e72e20 { void *vf; void *ptr; void *__thiscall FUN_00e72e20(unsigned int); };
+struct S00e72e20 { void *vf; void *ptr; void *__thiscall NiTArray_ScalarDeletingDestructor_21(unsigned int); };
 struct BSBatchRenderer__GeometryGroup;
 struct BSBatchRenderer__AlphaList {
     BSBatchRenderer__GeometryGroup* __thiscall Remove(BSBatchRenderer__GeometryGroup*&);
@@ -424,7 +424,7 @@ struct NiConsoleRenderer_shellEx : GraphicsRenderer {
     void __thiscall FUN_00e75310(NiD3DShaderInterface* shader);
 };
 void _delete(void*, unsigned int);
-struct S { void __thiscall FUN_00e75a70(); void* __thiscall FUN_00e762f0(unsigned int); };
+struct S { void __thiscall NiDX9Renderer_Destructor(); void* __thiscall NiDX9Renderer_ScalarDeletingDestructor(unsigned int); };
 struct FUN_00e76320
 {
     unsigned int f0;
@@ -451,8 +451,8 @@ struct NiDX9ShaderDeclaration
 struct P03MM { void* Allocate(unsigned int size); };
 extern void* DAT_0126f550;
 extern const void* DAT_010ee898;
-bool __cdecl FUN_00e7a760();
-void __cdecl FUN_00e7a860();
+bool __cdecl NiD3DShaderDeclaration_InitializePackingFunctions();
+void __cdecl NiD3DShaderDeclaration__SDMInit();
 extern int DAT_0126f0ec;
 struct FUN_00e69920_shell {
     void ClearList();
@@ -657,7 +657,7 @@ struct FUN_00e76c30_Info {
     unsigned int pad28;
     unsigned char* pucDest;        // +0x2c
 };
-unsigned int FUN_00e76c30(FUN_00e76c30_Info* pkInfo);
+unsigned int NiD3DShaderDeclaration_Pack_FloatToShort(FUN_00e76c30_Info* pkInfo);
 void* _fnv_zlib_memset(void*, int, unsigned int);
 struct FUN_00e79f40_Stream {
     unsigned int pad0;
@@ -1913,7 +1913,7 @@ extern "C" void* g_0126f0e8;
 extern "C" void* (__stdcall* g_0126f0dc)(unsigned int);
 extern "C" unsigned int DAT_0126f0f8;
 bool __cdecl InitD3D9CreateFunctions();
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 void* __cdecl FUN_00e69a60();
 struct RendererListNode
 {
@@ -3839,7 +3839,7 @@ struct RenderResource : RefObject {
     unsigned int dataOffset;
     unsigned int unk54, unk58;
     unsigned char** dataBase;
-    RenderResource* FUN_00a7c190(int a, int b, ResourceDescriptor* d, int c, int e);
+    RenderResource* NiPixelData_Constructor_2(int a, int b, ResourceDescriptor* d, int c, int e);
 };
 struct ResourceParameters {
     unsigned int count;
@@ -3848,9 +3848,9 @@ struct ResourceParameters {
 };
 extern const char DAT_010edbb8[];
 extern const char* DAT_0109b220;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 const char* __cdecl FUN_00a5b690(const char* name);
-RefObject* __cdecl FUN_00a5ff10(RenderResource* resource, const char* name, ResourceParameters* parameters);
+RefObject* __cdecl NiSourceTexture_Create_3(RenderResource* resource, const char* name, ResourceParameters* parameters);
 struct RendererBridge {
     RendererStateSlot* State(unsigned int idx) {
         return reinterpret_cast<RendererStateSlot*>(reinterpret_cast<char*>(this) + 0x700 + 0x58 * idx);
@@ -8157,7 +8157,7 @@ struct FUN_00e77950_Info {
     unsigned int pad28;
     unsigned char* pucDest;
 };
-unsigned int FUN_00e77950(FUN_00e77950_Info* pkInfo);
+unsigned int NiD3DShaderDeclaration_Pack_FloatToUnsignedByte(FUN_00e77950_Info* pkInfo);
 void* _fnv_zlib_memset(void* dst, int val, unsigned int size);
 struct FUN_00e77eb0_Info {
     int eType;
@@ -8175,7 +8175,7 @@ struct FUN_00e77eb0_Info {
     unsigned int pad28;
     unsigned char* pucDest;
 };
-unsigned int FUN_00e77eb0(FUN_00e77eb0_Info* pkInfo);
+unsigned int NiD3DShaderDeclaration_Pack_ShortToUnsignedByte(FUN_00e77eb0_Info* pkInfo);
 int __cdecl CopyStreamElements(FUN_00e79f40_Stream* pkInfo);
 struct Stream_e78910 {
     unsigned int unk00;
@@ -8204,7 +8204,7 @@ static inline unsigned int PackColor_e78910(const short* v, unsigned short comps
 }
 int NiD3DShaderDeclaration_Pack_ShortToUByteColor(Stream_e78910* s);
 extern const char DAT_010ee7cc[];
-void __cdecl FUN_00aa1490(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDeleteArray(void* apMemory, unsigned int auiSize);
 struct FUN_00e78be0_cls {
     void* m_vptr00;
     unsigned int unk04;
@@ -8771,7 +8771,7 @@ struct Device_e6e
 };
 struct Mgr_e6e
 {
-    unsigned int FUN_00e7b0f0(int iA, int iFormat, int iB, int iC);
+    unsigned int NiDX9DeviceDesc_GetNearestDepthStencilFormat(int iA, int iFormat, int iB, int iC);
 };
 struct Map_e6e
 {
@@ -10809,7 +10809,7 @@ struct ResolveRenderer {
  unsigned int unk8f8;
  unsigned int unk8fc;
  BoundCache cache;
- bool FUN_00e74dc0();
+ bool NiDX9Renderer_Do_EndUsingRenderTargetGroup();
 };
 unsigned int ConvertVertexComponents(FUN_00e76c30_Info* info);
 extern "C" void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
@@ -12379,7 +12379,7 @@ struct FUN_00e759c0_cls {
     unsigned char unk5e1;
     unsigned char unk5e2;
     unsigned char unk5e3;
-    void FUN_00e759c0(float* out);
+    void NiDX9Renderer_GetBackgroundColor(float* out);
 };
 unsigned int __cdecl NiD3DShaderDeclaration_Pack_ShortToFloat(NormalizedStream* s);
 struct E6F310Rect {
@@ -12506,7 +12506,7 @@ struct E6F310Device {
     virtual long __stdcall SetViewport(const void*);
 };
 struct E6F310Renderer {
-    void FUN_00e6f310(NiRectF* pkRect, unsigned int uiFlags);
+    void NiDX9Renderer_Do_ClearBuffer(NiRectF* pkRect, unsigned int uiFlags);
     int unk000;
     int unk004;
     int unk008;
@@ -13836,7 +13836,7 @@ VB108* vb; IB108* ib;
 bool PrepareGeometryPacket(Packet108*,NiAVObject*,Geo108*,NiAVObject*,bool);
 };
 __declspec(noreturn) void __cdecl AddGeometryToBatch();
-void __cdecl FUN_00e752a0();
+void __cdecl bhkSPCollisionObject_RegisterStreamables();
 extern "C" void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
 struct StridedDataTransfer {
     int unk00;
@@ -13877,7 +13877,7 @@ public:
     DevX* m_pDirect3DDevice;
     char pad2[0x6fc - 0x28c];
     bool m_bDeviceLost;
-    bool FUN_00e6f6e0(const BufX* pkSrc, BufX* pkDest, const RectUX* pkSrcRect, unsigned int uiDestX, unsigned int uiDestY);
+    bool NiDX9Renderer_FastCopy(const BufX* pkSrc, BufX* pkDest, const RectUX* pkSrcRect, unsigned int uiDestX, unsigned int uiDestY);
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct S00e711e0_Sub {
@@ -15576,7 +15576,7 @@ public:
     unsigned int unknown4_field;
     MapEntry** entries;
     unsigned int count;
-    void FUN_00e72cf0(unsigned int key, ReferencePtr value);
+    void NiTMapBase_SetAt_10(unsigned int key, ReferencePtr value);
 };
 struct S00e76450_Entry { int unk00; int unk04; int b; int c; int f; int d; int e; };
 struct S00e76450_Row { int unk00; int unk04; S00e76450_Entry* entries; int unk0c; };
@@ -15640,7 +15640,7 @@ public:
     int unk000[0x134 / 4];
     PointerListE7B<DepthStencilE7B*> m_kBuffers;
 
-    void* FUN_00e7b0f0(unsigned int uiKey, unsigned int uiFormat, unsigned int uiDepthBits,
+    void* NiDX9DeviceDesc_GetNearestDepthStencilFormat(unsigned int uiKey, unsigned int uiFormat, unsigned int uiDepthBits,
         unsigned int uiStencilBits);
 };
 
@@ -15654,8 +15654,8 @@ struct FnvSlotTable {
     unsigned short u0a;
     unsigned short unk0c;
     unsigned short base;
-    void FUN_00a90180(unsigned int value);
-    void FUN_00ba3aa0(unsigned int index, FnvSlotObj** out);
+    void NiTArray_SetSize(unsigned int value);
+    void NiTArray_SetAt_4(unsigned int index, FnvSlotObj** out);
 };
 
 struct FnvSlotObj {
@@ -15668,12 +15668,13 @@ struct FnvSlotRaw {
 };
 
 extern unsigned int DAT_0126f508[17];
-void* FUN_00aa13e0(unsigned int size);
+void* NiMemObject_OperatorNew(unsigned int size);
 void FUN_00e78560(unsigned int a, unsigned int b);
 
 // @fnv 0x00e7a760
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderDeclaration::InitializePackingFunctions | NiD3DShaderDeclaration.obj | tesv_win, objrun_open, low
-bool FUN_00e7a760() {
+bool NiD3DShaderDeclaration_InitializePackingFunctions() {
     if (reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->u0a == 0x12) {
         return true;
     }
@@ -15697,17 +15698,17 @@ bool FUN_00e7a760() {
 
     for (unsigned int i = 0; i < 0x12; ++i) {
         FnvSlotObj* local;
-        void* p = FUN_00aa13e0(0x14);
+        void* p = NiMemObject_OperatorNew(0x14);
         FnvSlotObj* __restrict obj = p ? reinterpret_cast<FnvSlotRaw*>(p)->FUN_00e7a640() : 0;
         local = obj;
         obj->idx = i;
-        obj->sub.FUN_00a90180(0x26);
+        obj->sub.NiTArray_SetSize(0x26);
         FnvSlotTable* t = reinterpret_cast<FnvSlotTable*>(DAT_0126f550);
         unsigned short cnt = reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->count;
         if (i >= cnt) {
-            reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->FUN_00a90180(reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->base + i);
+            reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->NiTArray_SetSize(reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->base + i);
         }
-        t->FUN_00ba3aa0(i, &local);
+        t->NiTArray_SetAt_4(i, &local);
     }
 
     for (unsigned int a = 0; a < 0x12; ++a) {

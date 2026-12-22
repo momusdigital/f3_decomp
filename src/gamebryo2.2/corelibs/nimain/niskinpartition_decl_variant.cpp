@@ -6,7 +6,7 @@
 #include "niskinpartition_decls.h"
 const void* g_011f5b1c;
 const void* __cdecl NiDirectionalLight_GetRTTI();
-void __stdcall FUN_00a82600(int a, int b, float c);
+void __stdcall NiTMapBase_SetValue_14(int a, int b, float c);
 struct Holder
 {
     unsigned short* m_pusData;
@@ -116,7 +116,7 @@ struct FUN_00a81ff0_elem
     int m_20;
     int m_24;
     int m_28;
-    bool FUN_00a81c90(const FUN_00a81ff0_elem* other);
+    bool NiSkinPartition_Partition_IsEqual(const FUN_00a81ff0_elem* other);
 };
 struct FUN_00a81ff0_cls
 {
@@ -149,7 +149,7 @@ struct S_00a82050_Class : S_00a82050_Base
     virtual void Unknown();
     virtual S_00a82050_Node* __thiscall GetNode();
 
-    void __thiscall FUN_00a82050(int, float);
+    void __thiscall NiTMapBase_SetAt_9(int, float);
 };
 S_00a82050_Base::~S_00a82050_Base()
 {}
@@ -278,7 +278,7 @@ struct WeightedMap
     virtual bool KeysEqual(void* left, void* right);
     unsigned int unk04;
     WeightedMapNode** buckets;
-    void FUN_00a82050(void* key, float weight);
+    void NiTMapBase_SetAt_9(void* key, float weight);
 };
 void __stdcall MergeGroupWeights(WeightedMap* map, const unsigned short* groupIndices, EntryGroup* __restrict groups);
 struct ItemSet
@@ -328,7 +328,7 @@ __forceinline bool EqualBuffers(const void* right, const void* left, unsigned in
 }
 struct PartitionCompare : NiSkinPartition::Partition
 {
-    bool FUN_00a81c90(const PartitionCompare* other);
+    bool NiSkinPartition_Partition_IsEqual(const PartitionCompare* other);
 };
 struct CA82250IndexArray
 {
@@ -641,7 +641,7 @@ class SkinPartitionOwner : public SkinObjectBase
     NiSkinPartition::Partition* m_pPartitions;
 
     virtual ~SkinPartitionOwner();
-    void FUN_00a846e0(SkinViewerStrings* pkStrings);
+    void NiSkinPartition_GetViewerStrings(SkinViewerStrings* pkStrings);
 };
 
 // Sorted skin-index sets; the limit is the first stack argument.

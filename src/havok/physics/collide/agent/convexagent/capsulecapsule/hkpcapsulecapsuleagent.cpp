@@ -46,8 +46,8 @@ void FUN_00d3b3d0_Class::hkpCapsuleCapsuleAgent_cleanup(int value)
 
 typedef void (__cdecl* HandlerFn)();
 
-void __cdecl FUN_00d3b420();
-void __cdecl FUN_00d3bd80();
+void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations_2();
+void __cdecl InitHkClass_hkSkeletonMapperData_6();
 
 struct HandlerSet {
     HandlerFn m_pfnFirst;
@@ -59,7 +59,7 @@ struct HandlerSet {
 };
 
 struct Registry {
-    void FUN_00cfbbe0(HandlerSet* apHandlers, int aiFirst, int aiSecond);
+    void hkpCollisionDispatcher_registerCollisionAgent(HandlerSet* apHandlers, int aiFirst, int aiSecond);
 };
 
 // Fills a HandlerSet with four handler functions and zeroed flags, then registers it with the registry using 5 and 5.
@@ -70,19 +70,19 @@ void RegisterHandlers(Registry* registry) {
     void hkpCapsuleCapsuleAgent_createCapsuleCapsuleAgent();
     void hkpCapsuleCapsuleAgent_staticGetPenetrations();
     void hkpCapsuleCapsuleAgent_staticGetClosestPoints();
-    void FUN_00a3ab70();
+    void hkpIterativeLinearCastAgent_staticLinearCast();
     HandlerSet handlers;
     handlers.m_cFlagA=0;
     handlers.m_cFlagB=0;
     handlers.m_pfnFirst=hkpCapsuleCapsuleAgent_createCapsuleCapsuleAgent;
     handlers.m_pfnSecond=hkpCapsuleCapsuleAgent_staticGetPenetrations;
     handlers.m_pfnThird=hkpCapsuleCapsuleAgent_staticGetClosestPoints;
-    handlers.m_pfnFourth=FUN_00a3ab70;
-    registry->FUN_00cfbbe0(&handlers,6,6);
+    handlers.m_pfnFourth=hkpIterativeLinearCastAgent_staticLinearCast;
+    registry->hkpCollisionDispatcher_registerCollisionAgent(&handlers,6,6);
 }
 
 
-void __cdecl FUN_00d3b420(const void* a, const void* b, const void* c, void* d);
+void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations_2(const void* a, const void* b, const void* c, void* d);
 
 struct D3B6D0Agent {
     virtual void hkpCapsuleCapsuleAgent_getPenetrations(const void* a, const void* b, const void* c, void* d);
@@ -94,7 +94,7 @@ struct D3B6D0Agent {
 // pdb: hkpCapsuleCapsuleAgent::getPenetrations | hkpCapsuleCapsuleAgent.obj | fnv360_0822_retail, vtable, high (was: ForwardToHandler)
 void D3B6D0Agent::hkpCapsuleCapsuleAgent_getPenetrations(const void* apArg1, const void* apArg2, const void* apArg3, void* apArg4)
 {
-    FUN_00d3b420(apArg1, apArg2, apArg3, apArg4);
+    hkpCapsuleCapsuleAgent_staticGetPenetrations_2(apArg1, apArg2, apArg3, apArg4);
 }
 
 struct __declspec(intrin_type) __declspec(align(16)) __m128 { float x, y, z, w; };
@@ -128,9 +128,9 @@ struct BlendParameter {
     float fraction;
 };
 
-void __cdecl FUN_00cd6260(const void* a, float fraction, const void* b, float weightA, float weightB, int flags);
+void __cdecl hkCollideCapsuleUtilClostestPointCapsVsCaps(const void* a, float fraction, const void* b, float weightA, float weightB, int flags);
 
-// Transforms each bone's two frameVectors by its matrix, then calls FUN_00cd6260 with the results, each bone's blend value and the parameter's fraction.
+// Transforms each bone's two frameVectors by its matrix, then calls hkCollideCapsuleUtilClostestPointCapsVsCaps with the results, each bone's blend value and the parameter's fraction.
 // @fnv 0x00d3b8e0
 TransformInput* volatile inputFirst;
 TransformInput* volatile inputSecond;
@@ -515,7 +515,7 @@ __forceinline void*__cdecl operator new(hk_size_t nbytes){;hkReferencedObject*b=
 class hkpCapsuleCapsuleAgent:public hkpIterativeLinearCastAgent
 {
 public:
-static void __cdecl FUN_00d3bd80(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,class hkpCdPointCollector&collector);
+static void __cdecl InitHkClass_hkSkeletonMapperData_6(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,class hkpCdPointCollector&collector);
 static void __cdecl RegisterCapsuleCapsuleAgent(hkpCollisionDispatcher*dispatcher);
 virtual inline void ProcessAgent(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const GskAgentInput&input,WorldOperationEntry&result);
 virtual void getClosestPoints(const hkpCdBody&bodyA,const hkpCdBody&bodyB,const CollisionAgentContext&input,hkpCdPointCollector&pointDetails);
@@ -704,7 +704,7 @@ static __forceinline void TimerMark(const char* name, volatile unsigned int& t)
 
 
 
-extern "C" hkResult __cdecl FUN_00cd6260(const CapsulePointVector* capsA, float capsARadius, const CapsulePointVector* capsB, float capsBRadius, float collisionTolerance, hkContactPoint& cpoint);
+extern "C" hkResult __cdecl hkCollideCapsuleUtilClostestPointCapsVsCaps(const CapsulePointVector* capsA, float capsARadius, const CapsulePointVector* capsB, float capsBRadius, float collisionTolerance, hkContactPoint& cpoint);
 
 // Transforms two capsule endpoint pairs into world space, queries their contact point, and adds it to the collector on success.
 // @f3 0x009c50d0
@@ -806,7 +806,7 @@ __forceinline hkResult GetCapsuleCapsulePoint(const hkpCdBody& firstBody, const 
     hkVector4 secondWorld[2];
     BuildCapsuleEndpoints(secondBody.getTransform(), second->GetIndexedVertices(), secondWorld);
     const float tolerance = reinterpret_cast<const CapsuleToleranceView&>(options).tolerance;
-    return FUN_00cd6260(reinterpret_cast<const CapsulePointVector*>(firstWorld), first->getRadius(),
+    return hkCollideCapsuleUtilClostestPointCapsVsCaps(reinterpret_cast<const CapsulePointVector*>(firstWorld), first->getRadius(),
                         reinterpret_cast<const CapsulePointVector*>(secondWorld), second->getRadius(),
                         tolerance, pointOut);
 }

@@ -47,18 +47,18 @@ bool NiBSplineInterpolator::RegisterStreamables(NiStream& kStream)
     return true;
 }
 
-void __fastcall FUN_00a57f80(void*);
+void __fastcall ImageSpaceModifierInstance_Destructor(void*);
 void __cdecl _delete(void*, unsigned int);
 struct FUN_00a581e0_shell
 {
-    void* FUN_00a581e0(unsigned int);
+    void* ImageSpaceModifierInstance_ScalarDeletingDestructor(unsigned int);
 };
-// Calls FUN_00a57f80 on this, deletes this with size 0x1c when bit 0 of a1 is set, and returns this.
+// Calls ImageSpaceModifierInstance_Destructor on this, deletes this with size 0x1c when bit 0 of a1 is set, and returns this.
 // @fnv 0x00a581e0
 // pdb: ImageSpaceModifierInstance::`scalar deleting destructor' | ImageSpaceModifierInstance.obj | fnv360_0822_retail, vtable, high
-void* FUN_00a581e0_shell::FUN_00a581e0(unsigned int auiFlags)
+void* FUN_00a581e0_shell::ImageSpaceModifierInstance_ScalarDeletingDestructor(unsigned int auiFlags)
 {
-    FUN_00a57f80(this);
+    ImageSpaceModifierInstance_Destructor(this);
     if (auiFlags & 1)
         _delete(this, 0x1c);
     return this;
@@ -71,11 +71,12 @@ struct FUN_00a57d60_holder
     char _pad[12];
     float _st;
     float _en;
-    void FUN_00a57d60(float&, float&);
+    void NiBSplineInterpolator_GetActiveTimeRange(float&, float&);
 };
 // @fnv 0x00a57d60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineInterpolator::GetActiveTimeRange | NiBSplineInterpolator.obj | tesv_win, hash, low
-void FUN_00a57d60_holder::FUN_00a57d60(float& fBegin, float& m_fEndValue)
+void FUN_00a57d60_holder::NiBSplineInterpolator_GetActiveTimeRange(float& fBegin, float& m_fEndValue)
 {
     if (fBegin == DAT_010231b0 && m_fEndValue == DAT_010241b0)
         m_fEndValue = fBegin = 0.0f;

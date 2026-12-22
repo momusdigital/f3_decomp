@@ -191,7 +191,7 @@ class FUN_00e87c30_cls
     virtual void v19();
     virtual void v1a(int a, unsigned int b, int c, int d);
 
-    void FUN_00e87c30(FUN_00e87c30_arg* a1);
+    void NiD3DRenderState_ApplyDitherProperty(FUN_00e87c30_arg* a1);
 };
 extern unsigned int DAT_011bf558;
 extern unsigned short DAT_0126f958[];
@@ -356,8 +356,8 @@ struct Target
         unsigned int mask = 1 << (index & 31);
         bits[word] &= ~mask;
     }
-    Item* FUN_00ee8ac0();
-    void FUN_00e8b630();
+    Item* NiTMapBase_GetFirstPos();
+    void NiDX9LightManager_Destructor();
 };
 extern int DAT_010efdd8;
 extern int DAT_010efdf8;
@@ -456,7 +456,7 @@ struct FUN_00e9e840_Class
     virtual bool m_virtual08(int value);
     virtual bool m_virtual09(int value);
 
-    bool __thiscall FUN_00e9e840(int value);
+    bool __thiscall NiCapsuleBV_OperatorNotEquals(int value);
 };
 inline int FUN_00e9e840_Class::m_virtual01(int value)
 {

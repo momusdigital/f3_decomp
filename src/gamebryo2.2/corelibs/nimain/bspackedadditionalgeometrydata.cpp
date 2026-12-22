@@ -12,7 +12,7 @@ struct FakeBase
 extern int DAT_0102e1dc;
 // @fnv 0x00a7f740
 // pdb: BSPackedAdditionalGeometryData::CreateObject | BSPackedAdditionalGeometryData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void* FUN_00a7f740()
+void* BSPackedAdditionalGeometryData_CreateObject()
 {
     void* p = BSFadeNode::operator new(52);
     if (p)
@@ -34,8 +34,8 @@ struct StringList
     unsigned short count;
     unsigned short unk0C;
     unsigned short growth;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, void*);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, void*);
 };
 struct Owner
 {
@@ -51,14 +51,14 @@ struct Owner
     int unk24;
     int unk28;
     const char* name;
-    void FUN_00a73e40(StringList*);
+    void NiBSplineInterpolator_GetViewerStrings(StringList*);
     void AppendNameStrings(StringList*);
 };
 extern "C" const char* g_011f4aac;
 extern const char str_0109deec[];
-extern char* __cdecl FUN_00a7d330(const char*);
-extern char* __cdecl FUN_00a7d510(const char*, const char*);
-// Calls FUN_00a73e40 on list, then appends the strings from FUN_00a7d330(g_011f4aac) and FUN_00a7d510(str_0109deec, name), growing the list as needed.
+extern char* __cdecl NiGetViewerString_2(const char*);
+extern char* __cdecl NiGetViewerString_9(const char*, const char*);
+// Calls NiBSplineInterpolator_GetViewerStrings on list, then appends the strings from NiGetViewerString_2(g_011f4aac) and NiGetViewerString_9(str_0109deec, name), growing the list as needed.
 // @fnv 0x00a7f780
 // pdb: NiBSplineColorInterpolator::GetViewerStrings | NiBSplineColorInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
@@ -66,17 +66,17 @@ void Owner::AppendNameStrings(StringList* list)
 {
     char* text;
     unsigned int index;
-    FUN_00a73e40(list);
-    text = FUN_00a7d330(g_011f4aac);
+    NiBSplineInterpolator_GetViewerStrings(list);
+    text = NiGetViewerString_2(g_011f4aac);
     index = list->count;
     if (index >= list->capacity)
-        list->FUN_0096ad30(list->growth + index);
-    list->FUN_0096ae90(index, &text);
-    text = FUN_00a7d510(str_0109deec, name);
+        list->NiTArray_SetSize(list->growth + index);
+    list->NiTArray_SetAt_4(index, &text);
+    text = NiGetViewerString_9(str_0109deec, name);
     index = list->count;
     if (index >= list->capacity)
-        list->FUN_0096ad30(list->growth + index);
-    list->FUN_0096ae90(index, &text);
+        list->NiTArray_SetSize(list->growth + index);
+    list->NiTArray_SetAt_4(index, &text);
 }
 
 struct S_00a7f680_Base

@@ -4,7 +4,7 @@
 #include "../../include/layout_support.h"
 
 extern int DAT_010cc164;
-void __cdecl FUN_00d86220();
+void __cdecl NiSingleInterpController_Constructor();
 
 struct FUN_00cf45d0_class
 {
@@ -13,10 +13,10 @@ struct FUN_00cf45d0_class
 };
 
 // @fnv 0x00cf45d0
-// Proposed name (inferred, medium confidence): NiTransformController::NiTransformController
+// name: inferred, medium confidence: NiTransformController::NiTransformController
 FUN_00cf45d0_class::FUN_00cf45d0_class()
 {
-    FUN_00d86220();
+    NiSingleInterpController_Constructor();
     vtable = (int)&DAT_010cc164;
 }
 
@@ -63,12 +63,13 @@ extern int DAT_0102e378;
 
 struct FUN_00cf86e0_class
 {
-    void FUN_00cf86e0(float f);
+    void hkpSimulation_setFrameTimeMarker(float f);
 };
 // @fnv 0x00cf86e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSimulation::setFrameTimeMarker | hkpSimulation.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: frameDeltaTime
-void FUN_00cf86e0_class::FUN_00cf86e0(float f)
+void FUN_00cf86e0_class::hkpSimulation_setFrameTimeMarker(float f)
 {
     *(float*)((char*)this + 0x20) = *(float*)((char*)this + 0x14) + f;
 }
@@ -82,10 +83,10 @@ extern int DAT_0102e388;
 extern int DAT_010cb864;
 extern int DAT_0102e388;
 
-// Sub-object at +0x10; FUN_00ce5370 is the game's constructor for it.
+// Sub-object at +0x10; hkpSerializedTrack1nInfo_Destructor is the game's constructor for it.
 struct FUN_00ce5370_cls
 {
-    void FUN_00ce5370();
+    void hkpSerializedTrack1nInfo_Destructor();
 };
 
 struct FnvSpawnedObject;
@@ -153,7 +154,7 @@ struct FUN_00ce5370_cls
     int m_iCountA;
     unsigned int m_uCapA;
 
-    void FUN_00ce5370();
+    void hkpSerializedTrack1nInfo_Destructor();
 };
 
 }  // namespace fnv_00ce5370
@@ -201,7 +202,7 @@ void* __cdecl FindKeyRecord(unsigned short aKey, FUN_00ce5480_cls* pKeyBox)
     return 0;
 }
 
-void __cdecl FUN_00d86160(void* stream, void* self);
+void __cdecl bhkLimitedForceConstraintMotor_SaveBinary(void* stream, void* self);
 
 struct DragBinaryStreamView
 {
@@ -232,16 +233,16 @@ struct FUN_00cf4490_cls
     unsigned int m_14;
     unsigned int m_18;
     unsigned char m_1c;
-    void FUN_00cf4490(void* stream);
+    void bhkVelocityConstraintMotor_SaveBinary(void* stream);
 };
 
-// Reads three fields (m_14, m_18, m_1c) from the stream after calling FUN_00d86160.
+// Reads three fields (m_14, m_18, m_1c) from the stream after calling bhkLimitedForceConstraintMotor_SaveBinary.
 // @fnv 0x00cf4490
 // pdb: bhkVelocityConstraintMotor::SaveBinary | bhkVelocityConstraintMotor.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: arStream
-void FUN_00cf4490_cls::FUN_00cf4490(void* stream)
+void FUN_00cf4490_cls::bhkVelocityConstraintMotor_SaveBinary(void* stream)
 {
-    FUN_00d86160(stream, this);
+    bhkLimitedForceConstraintMotor_SaveBinary(stream, this);
     DragStreamView* s = reinterpret_cast<DragStreamView*>(stream);
     s->m_pUnderlyingStream->Load(&m_14);
     s->m_pUnderlyingStream->Load(&m_18);
@@ -252,7 +253,7 @@ struct CpuOpaque;
 extern CpuOpaque DAT_01268740;
 // @fnv 0x00cf45f0
 // pdb: bhkConvexTransformShape::GetRTTI | bhkConvexTransformShape.obj | fnv360_0822_retail, udata, medium
-CpuOpaque* __cdecl FUN_00cf45f0()
+CpuOpaque* __cdecl bhkConvexTransformShape_GetRTTI()
 {
     return &DAT_01268740;
 }
@@ -268,15 +269,15 @@ struct SerializedObject
     int base00, base04, base08, base0C, base10, word14, word18;
     void __thiscall SerializeToStream(int source);
 };
-extern "C" void __cdecl FUN_00d86160(int, SerializedObject*);
-// Writes word14 and word18 to the stream at source+0x250, accumulating bytesWritten, after calling FUN_00d86160.
+extern "C" void __cdecl bhkLimitedForceConstraintMotor_SaveBinary(int, SerializedObject*);
+// Writes word14 and word18 to the stream at source+0x250, accumulating bytesWritten, after calling bhkLimitedForceConstraintMotor_SaveBinary.
 // @fnv 0x00cf4670
 // pdb: bhkSpringDamperConstraintMotor::SaveBinary | bhkSpringDamperConstraintMotor.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: arStream
 void SerializedObject::SerializeToStream(int source)
 {
     int saved = source;
-    FUN_00d86160(saved, this);
+    bhkLimitedForceConstraintMotor_SaveBinary(saved, this);
     PacketSerializer* __restrict stream = *reinterpret_cast<PacketSerializer**>(saved + 0x250);
     source = 4;
     stream->bytesWritten += stream->write(stream, &word14, 4, &source, 1);
@@ -596,7 +597,7 @@ unsigned __int64 FUN_00cf6f80_cls::FUN_00cf6f80()
     return *(unsigned __int64*)&m_ucLowNibble;
 }
 
-// FUN_00cf8710 : thiscall member returning a bool.
+// hkpSimulation_isSimulationAtPsi : thiscall member returning a bool.
 //
 // Original shape (24 bytes):
 //   fld  dword ptr [ecx+0x18]
@@ -622,12 +623,13 @@ struct FUN_00cf8710_cls
     float m_14;
     float m_18;
 
-    bool FUN_00cf8710();
+    bool hkpSimulation_isSimulationAtPsi();
 };
 
 // @fnv 0x00cf8710
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSimulation::isSimulationAtPsi | hkpSimulation.obj | fnv360_0822_retail, objrun_open, low
-bool FUN_00cf8710_cls::FUN_00cf8710()
+bool FUN_00cf8710_cls::hkpSimulation_isSimulationAtPsi()
 {
     return m_18 == m_14;
 }
@@ -672,13 +674,13 @@ struct F4A30AllocTagScope
     }
 };
 
-void __cdecl FUN_00ce51f0();
+void __cdecl bhkRefObject_SethkObject();
 // @fnv 0x00ce5300
 // pdb: bhkWorld::SethkObject | bhkWorld.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aphkObject
 void __cdecl FUN_00ce5300()
 {
-    FUN_00ce51f0();
+    bhkRefObject_SethkObject();
 }
 
 class FUN_00ce5360_This
@@ -951,12 +953,12 @@ extern int DAT_01268730;
 
 // @fnv 0x00cf41b0
 // pdb: bhkCylinderShape::GetRTTI | bhkCylinderShape.obj | fnv360_0822_retail, udata, medium
-int* FUN_00cf41b0()
+int* bhkCylinderShape_GetRTTI()
 {
     return &DAT_01268730;
 }
 
-extern "C" void __cdecl FUN_00d86100(void* view, void* object);
+extern "C" void __cdecl bhkLimitedForceConstraintMotor_LoadBinary(void* view, void* object);
 
 struct BinaryStream
 {
@@ -981,15 +983,15 @@ struct SerializedRecord
 {
     unsigned int unk00, unk04, unk08, unk0c, unk10;
     unsigned int m_14, m_18, m_1c, m_20;
-    void FUN_00cf41c0(StreamView* view);
+    void bhkPositionConstraintMotor_LoadBinary(StreamView* view);
 };
-// Calls FUN_00d86100 with the view and this record, then loads m_14, m_18, m_1c and m_20 from the view's stream.
+// Calls bhkLimitedForceConstraintMotor_LoadBinary with the view and this record, then loads m_14, m_18, m_1c and m_20 from the view's stream.
 // @fnv 0x00cf41c0
 // pdb: bhkPositionConstraintMotor::LoadBinary | bhkPositionConstraintMotor.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: arStream
-void SerializedRecord::FUN_00cf41c0(StreamView* view)
+void SerializedRecord::bhkPositionConstraintMotor_LoadBinary(StreamView* view)
 {
-    FUN_00d86100(view, this);
+    bhkLimitedForceConstraintMotor_LoadBinary(view, this);
     view->stream()->Load(&m_14);
     view->stream()->Load(&m_18);
     view->stream()->Load(&m_1c);
@@ -1036,7 +1038,7 @@ struct hkArchiveCF46
     NiBinaryStreamCF46* m_stream;
 };
 
-void __cdecl FUN_00d86100(hkArchiveCF46* ar, void* obj);
+void __cdecl bhkLimitedForceConstraintMotor_LoadBinary(hkArchiveCF46* ar, void* obj);
 
 class hkObjCF46
 {
@@ -1057,7 +1059,7 @@ class hkObjCF46
 // pdb params: arStream
 void hkObjCF46::SaveToArchive(hkArchiveCF46* ar)
 {
-    FUN_00d86100(ar, this);
+    bhkLimitedForceConstraintMotor_LoadBinary(ar, this);
     NiStreamSaveBinaryCF46(*ar->m_stream, m_kPointA);
     NiStreamSaveBinaryCF46(*ar->m_stream, m_kPointB);
 }
@@ -1226,7 +1228,7 @@ struct hkMultiThreadCheckCF6E
 
 struct CC9F10Shape
 {
-    void FUN_00c90510();
+    void NiCollisionObject_SetSceneGraphObject();
 };
 
 struct FUN_00cf7490_class
@@ -1239,15 +1241,15 @@ struct FUN_00cf7490_class
 // pdb params: apSceneObject
 void FUN_00cf7490_class::FUN_00cf7490()
 {
-    ((CC9F10Shape*)this)->FUN_00c90510();
+    ((CC9F10Shape*)this)->NiCollisionObject_SetSceneGraphObject();
 }
 
-void __cdecl FUN_00c905b0(void);
+void __cdecl hkOstream_Destructor(void);
 // @fnv 0x00cf74a0
 // Only jumps to hkOstream::~hkOstream (0x00943a60).
 void __cdecl FUN_00cf74a0(void)
 {
-    FUN_00c905b0();
+    hkOstream_Destructor();
 }
 
 struct hkOwnerCF74;
@@ -1298,14 +1300,14 @@ extern int DAT_0102e388;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void _ReadWriteBarrier(void);
 
-void __cdecl FUN_00ce2d10();
+void __cdecl bhkNiCollisionObject_SaveBinary();
 
 // @fnv 0x00ce2f30
 // pdb: bhkCollisionObject::SaveBinary | bhkCollisionObject.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: arStream
 void __cdecl FUN_00ce2f30()
 {
-    FUN_00ce2d10();
+    bhkNiCollisionObject_SaveBinary();
 }
 
 struct NiBinaryStreamCF42
@@ -1355,7 +1357,7 @@ struct NiStreamCF42
 };
 
 class SerializableCF42;
-void __cdecl FUN_00d86160(NiStreamCF42& kStream, SerializableCF42* pkObject);
+void __cdecl bhkLimitedForceConstraintMotor_SaveBinary(NiStreamCF42& kStream, SerializableCF42* pkObject);
 
 class SerializableCF42
 {
@@ -1366,16 +1368,16 @@ class SerializableCF42
     unsigned int m_uiValue1C;
     unsigned int m_uiValue20;
 
-    void FUN_00cf4260(NiStreamCF42& kStream);
+    void bhkPositionConstraintMotor_SaveBinary(NiStreamCF42& kStream);
 };
 
-// Calls FUN_00d86160 then reads four unsigned int fields from the stream's underlying binary stream.
+// Calls bhkLimitedForceConstraintMotor_SaveBinary then reads four unsigned int fields from the stream's underlying binary stream.
 // @fnv 0x00cf4260
 // pdb: bhkPositionConstraintMotor::SaveBinary | bhkPositionConstraintMotor.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: arStream
-void SerializableCF42::FUN_00cf4260(NiStreamCF42& kStream)
+void SerializableCF42::bhkPositionConstraintMotor_SaveBinary(NiStreamCF42& kStream)
 {
-    FUN_00d86160(kStream, this);
+    bhkLimitedForceConstraintMotor_SaveBinary(kStream, this);
     NiStreamLoadBinaryCF42(*kStream.GetIstr(), m_uiValue14);
     NiStreamLoadBinaryCF42(*kStream.GetIstr(), m_uiValue18);
     NiStreamLoadBinaryCF42(*kStream.GetIstr(), m_uiValue1C);
@@ -1434,7 +1436,7 @@ struct NiStreamCF44
 };
 
 class SerializableCF44;
-void __cdecl FUN_00d86100(NiStreamCF44& kStream, SerializableCF44* pkObject);
+void __cdecl bhkLimitedForceConstraintMotor_LoadBinary(NiStreamCF44& kStream, SerializableCF44* pkObject);
 
 class SerializableCF44
 {
@@ -1444,16 +1446,16 @@ class SerializableCF44
     unsigned int m_uiValue18;
     unsigned char m_ucValue1C;
 
-    void FUN_00cf4400(NiStreamCF44& kStream);
+    void bhkVelocityConstraintMotor_LoadBinary(NiStreamCF44& kStream);
 };
 
-// Calls FUN_00d86100, then reads m_uiValue14, m_uiValue18, and m_ucValue1C from the stream via NiStreamLoadBinaryCF44.
+// Calls bhkLimitedForceConstraintMotor_LoadBinary, then reads m_uiValue14, m_uiValue18, and m_ucValue1C from the stream via NiStreamLoadBinaryCF44.
 // @fnv 0x00cf4400
 // pdb: bhkVelocityConstraintMotor::LoadBinary | bhkVelocityConstraintMotor.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: arStream
-void SerializableCF44::FUN_00cf4400(NiStreamCF44& kStream)
+void SerializableCF44::bhkVelocityConstraintMotor_LoadBinary(NiStreamCF44& kStream)
 {
-    FUN_00d86100(kStream, this);
+    bhkLimitedForceConstraintMotor_LoadBinary(kStream, this);
     NiStreamLoadBinaryCF44(*kStream.GetIstr(), m_uiValue14);
     NiStreamLoadBinaryCF44(*kStream.GetIstr(), m_uiValue18);
     NiStreamLoadBinaryCF44(*kStream.GetIstr(), m_ucValue1C);
@@ -1652,7 +1654,7 @@ struct TargetType
 // @f3 0x00979830
 // pdb: bhkStream::SaveBinary | bhkStream.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arStream, apMoppCode
-unsigned int FUN_00cf0dc0(CF4BC0Stream& stream, TargetType* obj)
+unsigned int bhkStream_SaveBinary_2(CF4BC0Stream& stream, TargetType* obj)
 {
     unsigned int size = 0;
     if (obj)
@@ -1797,7 +1799,7 @@ struct SelfCFAD
     void* unk2C;
     void* unk30;
     void* context;
-    void FUN_00cfad60(TargetCFAD*, InputCFAD*, void*, ContextCFAD*, unsigned int, unsigned int);
+    void Init_fHiPerfPCTargetLOSTimer(TargetCFAD*, InputCFAD*, void*, ContextCFAD*, unsigned int, unsigned int);
 };
 
 struct Cfd50Range
@@ -1825,7 +1827,7 @@ void Cfd50Caller(void)
 
 struct CE1700World
 {
-    void FUN_00c97e80(char* result, void* object);
+    void hkpWorld_removeConstraint_2(char* result, void* object);
     void hkpWorld_removeEntityBatch(void* owner, int flags);
 };
 struct CE1700Node
@@ -1845,7 +1847,7 @@ struct CE1700Owner
     int count;
     int hkaRagdollInstance_removeFromWorld();
 };
-// Returns 1 if the owner's node has no world; otherwise calls world->FUN_00c97e80 per object, then world->hkpWorld_removeEntityBatch(owner, flags), and returns 0.
+// Returns 1 if the owner's node has no world; otherwise calls world->hkpWorld_removeConstraint_2 per object, then world->hkpWorld_removeEntityBatch(owner, flags), and returns 0.
 // @fnv 0x00ce1700
 // pdb: hkaRagdollInstance::removeFromWorld | hkaRagdollInstance.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 int CE1700Owner::hkaRagdollInstance_removeFromWorld()
@@ -1859,7 +1861,7 @@ int CE1700Owner::hkaRagdollInstance_removeFromWorld()
     for (int i = 0; i < count; ++i)
     {
         char result;
-        world->FUN_00c97e80(&result, objects[i]);
+        world->hkpWorld_removeConstraint_2(&result, objects[i]);
     }
     world->hkpWorld_removeEntityBatch(owner, flags);
     return 0;
@@ -2140,19 +2142,19 @@ namespace StatsControls {
 class Tile {
 public:
     void __thiscall Tile_AddFadeControl(unsigned int channel, float from, float to, float seconds, bool reverse);
-    void __thiscall FUN_00bed770(int trait);
+    void __thiscall Tile_RemoveFadeControl(int trait);
     void __thiscall FUN_00bee190(int trait, float value, bool notify);
 };
 
 // pdb: StatsMenu::FadeControlCallback | StatsMenu.obj | fnv360_0721_retail, caller_sim, medium
 // pdb params: apTile, aiOn
-bool __cdecl FUN_00684240(Tile* tile, unsigned int gamepad)
+bool __cdecl StatsMenu_FadeControlCallback(Tile* tile, unsigned int gamepad)
 {
     const int alpha = 0xFA9;
     if (gamepad) {
         tile->Tile_AddFadeControl(alpha, 255.0f, 0.0f, 1.0f, true);
     } else {
-        tile->FUN_00bed770(alpha);
+        tile->Tile_RemoveFadeControl(alpha);
         tile->FUN_00bee190(alpha, 255.0f, true);
     }
     return true;

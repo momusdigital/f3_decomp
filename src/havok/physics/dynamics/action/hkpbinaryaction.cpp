@@ -10,12 +10,12 @@ struct FUN_00c97510
 
 struct FUN_00cf4cc0_class
 {
-    void FUN_00cf4cc0(void* arg);
+    void hkpBinaryAction_entityRemovedCallback(void* arg);
 };
 
 // @fnv 0x00cf4cc0
-// Proposed name (inferred, medium confidence): hkpBinaryAction::entityRemovedCallback
-void FUN_00cf4cc0_class::FUN_00cf4cc0(void* arg)
+// name: inferred, medium confidence: hkpBinaryAction::entityRemovedCallback
+void FUN_00cf4cc0_class::hkpBinaryAction_entityRemovedCallback(void* arg)
 {
     void* p = *(void**)((char*)this + 8);
     if (p)

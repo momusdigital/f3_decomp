@@ -321,7 +321,7 @@ struct TableAllocator
 };
 extern int DAT_011f6238;
 extern int DAT_01200420;
-unsigned int __cdecl FUN_00ba52d0();
+unsigned int __cdecl ParticleShader_GetNumParticles();
 
 struct FloatQuad
 {
@@ -341,7 +341,7 @@ int __cdecl GetFloatQuadTable()
     if (*ppTable != 0)
         return (int)*ppTable;
 
-    unsigned int uiQuadCount = FUN_00ba52d0();
+    unsigned int uiQuadCount = ParticleShader_GetNumParticles();
     char* pBase = (char*)new FloatQuad[uiQuadCount * 4];
     unsigned int i = 0;
     *ppTable = pBase;
@@ -426,7 +426,7 @@ ShaderArrayHolder* ShaderArrayOwner::ParticleShaderProperty_GetRenderPasses(int 
 struct FUN_00aa5140
 {
     FUN_00aa5140();
-    int FUN_00aa5230(int);
+    int BSRandom_UnsignedInt(int);
     static FUN_00aa5140& Get()
     {
         static FUN_00aa5140 generator;
@@ -435,7 +435,7 @@ struct FUN_00aa5140
 };
 inline float RandomRange(const float& high, const float& low)
 {
-    unsigned int random = FUN_00aa5140::Get().FUN_00aa5230(-1);
+    unsigned int random = FUN_00aa5140::Get().BSRandom_UnsignedInt(-1);
     float result = low + (high - low) * random * 2.3283064365386963e-10;
     return result;
 }
@@ -449,7 +449,7 @@ struct ParticleInitializer : FUN_00ba7f70
 // pdb params: afTime
 void ParticleInitializer::InitParticles(float time)
 {
-    unsigned int count = FUN_00ba52d0();
+    unsigned int count = ParticleShader_GetNumParticles();
     float lifeVariation = m_fParticleParameter6 / m_fParticleParameter5;
     float speedVariation = m_fParticleParameter8 / m_fParticleParameter7;
     fScaleTime = time;
@@ -472,9 +472,9 @@ void ParticleInitializer::InitParticles(float time)
         reinterpret_cast<Particle*>(pParticles)[i].unk24 = rotationSpeed;
         reinterpret_cast<Particle*>(pParticles)[i].unk28 = RandomRange(1.0f + speedVariation, 1.0f - speedVariation);
         int boundX = (int)m_fParticleParameter12;
-        float textureX = (float)FUN_00aa5140::Get().FUN_00aa5230(boundX);
+        float textureX = (float)FUN_00aa5140::Get().BSRandom_UnsignedInt(boundX);
         int boundY = (int)m_fParticleParameter13;
-        float textureY = (float)FUN_00aa5140::Get().FUN_00aa5230(boundY);
+        float textureY = (float)FUN_00aa5140::Get().BSRandom_UnsignedInt(boundY);
         float v = textureY / m_fParticleParameter13;
         float u = textureX / m_fParticleParameter12;
         float texture = v * 100.0 + u;
@@ -696,7 +696,7 @@ struct PickShape
     int unk28;
     int unk2C;
     PickMesh* m_pMesh;
-    bool FUN_00a67360(int);
+    bool NiGeometryData_LockPackedVertexData(int);
     void NiGeometryData_GetVerticesIterator(void*);
     void NiGeometryData_GetNormalsIterator(void*);
     void NiGeometryData_UnlockPackedVertexData();
@@ -704,8 +704,8 @@ struct PickShape
 
 struct PickMover
 {
-    PickVector* FUN_004b4500(PickVector*, const PickVector*);
-    __declspec(noalias) PickVector* FUN_00524c40(PickVector*, const PickVector*);
+    PickVector* NiMatrix3_OperatorMultiply_2(PickVector*, const PickVector*);
+    __declspec(noalias) PickVector* NiTransform_OperatorMultiply(PickVector*, const PickVector*);
 };
 
 struct PickElem
@@ -811,7 +811,7 @@ void EmitterPick::PickParticle(int aiIndex)
             scratch.work.vector.y = 0.0f;
             scratch.work.vector.z = dz;
             PickVector* __restrict r = reinterpret_cast<PickMover*>(&e->unk68_mover)
-                                           ->FUN_004b4500(&scratch.other.point(), scratch.work.point().Normalized());
+                                           ->NiMatrix3_OperatorMultiply_2(&scratch.other.point(), scratch.work.point().Normalized());
             b = *r;
             goto L_0353;
         }
@@ -833,7 +833,7 @@ void EmitterPick::PickParticle(int aiIndex)
                 scratch.other.view.base = 0;
                 scratch.other.view.stride = 0;
                 scratch.other.view.flag = 0;
-                if (pShape->FUN_00a67360(1) != 0)
+                if (pShape->NiGeometryData_LockPackedVertexData(1) != 0)
                 {
                     pShape->NiGeometryData_GetVerticesIterator(&scratch.work.view);
                     pShape->NiGeometryData_GetNormalsIterator(&scratch.other.view);
@@ -858,11 +858,11 @@ void EmitterPick::PickParticle(int aiIndex)
             {
                 PickMover* pMover = reinterpret_cast<PickMover*>(&e->unk68_mover);
                 {
-                    PickVector* __restrict r = pMover->FUN_00524c40(&scratch.work.point(), &a);
+                    PickVector* __restrict r = pMover->NiTransform_OperatorMultiply(&scratch.work.point(), &a);
                     a = *r;
                 }
                 {
-                    PickVector* __restrict r = pMover->FUN_004b4500(&scratch.work.point(), &b);
+                    PickVector* __restrict r = pMover->NiMatrix3_OperatorMultiply_2(&scratch.work.point(), &b);
                     b = *r;
                 }
             }
@@ -931,18 +931,18 @@ struct ParticleUpdater : FUN_00ba7f70
     void PickParticle(int);
     void FUN_00ba7860(int);
     void FUN_00ba71d0(int);
-    void FUN_00ba7b60(float time, bool compensate, bool emit);
+    void ParticleShaderProperty_UpdateParticles(float time, bool compensate, bool emit);
 };
 // Ages and emits particles, optionally compensating for parent node movement.
 // @fnv 0x00ba7b60
 // pdb: ParticleShaderProperty::UpdateParticles | ParticleShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afTime, abNeedsOffset, abGenerateNew
-void ParticleUpdater::FUN_00ba7b60(float time, bool compensate, bool emit)
+void ParticleUpdater::ParticleShaderProperty_UpdateParticles(float time, bool compensate, bool emit)
 {
     float delta = time - fScaleTime;
     delta = (float)fabs(delta);
     float amount = delta;
-    int count = FUN_00ba52d0();
+    int count = ParticleShader_GetNumParticles();
     int maximum = (int)(count * m_fParticleParameter4);
     int limit = count;
     if (count >= maximum)
@@ -1046,7 +1046,7 @@ inline SpawnVector operator+(const SpawnVector& a, const SpawnVector& b)
 struct M_004b4500
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    SpawnVector __declspec(noalias) FUN_004b4500(const SpawnVector*);
+    SpawnVector __declspec(noalias) NiMatrix3_OperatorMultiply_2(const SpawnVector*);
 };
 struct EmitterNode
 {
@@ -1088,7 +1088,7 @@ void ParticleSpawner::FUN_00ba7860(unsigned int index)
             float z = RandomSigned();
             direction = SpawnVector(RandomLast(), 0.0f, z);
             direction.FUN_004a0c10();
-            direction = node->rotation.FUN_004b4500(&direction);
+            direction = node->rotation.NiMatrix3_OperatorMultiply_2(&direction);
         }
         else
         {
@@ -1129,8 +1129,8 @@ struct Point71 : NiPoint3
 };
 struct Transform71
 {
-    Point71* FUN_00524c40(Point71*, const Point71*);
-    Point71* FUN_004b4500(Point71*, const Point71*);
+    Point71* NiTransform_OperatorMultiply(Point71*, const Point71*);
+    Point71* NiMatrix3_OperatorMultiply_2(Point71*, const Point71*);
 };
 struct Object71
 {
@@ -1280,9 +1280,9 @@ void Target71::FUN_00ba71d0(unsigned int index)
             if (m_bParticleEnabled)
             {
                 Point71 result;
-                const Point71* __restrict p = object->transform.FUN_00524c40(&result, &position);
+                const Point71* __restrict p = object->transform.NiTransform_OperatorMultiply(&result, &position);
                 position = *p;
-                const Point71* __restrict q = object->transform.FUN_004b4500(&result, &direction);
+                const Point71* __restrict q = object->transform.NiMatrix3_OperatorMultiply_2(&result, &direction);
                 direction = *q;
             }
         }

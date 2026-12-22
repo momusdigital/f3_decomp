@@ -40,13 +40,13 @@ struct NiColorExtraData : NiExtraData
 {
     unsigned char _pad[8];
     RgbaColor m_kPrimaryColor;
-    void FUN_00a893d0(NiStream& kStream);
+    void NiColorExtraData_SaveBinary(NiStream& kStream);
 };
 
 // @fnv 0x00a893d0
 // pdb: NiColorExtraData::SaveBinary | NiColorExtraData.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-void NiColorExtraData::FUN_00a893d0(NiStream& kStream)
+void NiColorExtraData::NiColorExtraData_SaveBinary(NiStream& kStream)
 {
     NiExtraData::SaveBinary(kStream);
     m_kPrimaryColor.SaveBinary(kStream);
@@ -76,13 +76,13 @@ struct NiExtraData_LoadBinary_helper
 
 struct FUN_00a894f0_shell : NiColorExtraData
 {
-    void FUN_00a894f0(NiStream& kStream);
+    void NiColorExtraData_LoadBinary(NiStream& kStream);
 };
 
 // @fnv 0x00a894f0
 // pdb: NiColorExtraData::LoadBinary | NiColorExtraData.obj | fnv360_0721_beta, objrun, medium
 // pdb params: kStream
-void FUN_00a894f0_shell::FUN_00a894f0(NiStream& kStream)
+void FUN_00a894f0_shell::NiColorExtraData_LoadBinary(NiStream& kStream)
 {
     ((NiExtraData_LoadBinary_helper*)this)->LoadBinary(kStream);
     if (kStream.m_uiNifVersion < 0x0500000e)
@@ -167,7 +167,7 @@ struct S_00a89590_Member
     int unk00;
     int unk04;
     int unk08;
-    bool FUN_004a4c90(S_00a89590_Member* other);
+    bool NiColorA_OperatorNotEquals(S_00a89590_Member* other);
 };
 
 struct S_00a89590
@@ -176,16 +176,17 @@ struct S_00a89590
     int unk04;
     int unk08;
     S_00a89590_Member m_unk0c;
-    bool FUN_00a89590(S_00a89590* other);
+    bool NiColorExtraData_IsEqual(S_00a89590* other);
 };
 
 // @fnv 0x00a89590
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiColorExtraData::IsEqual | NiColorExtraData.obj | tesv_win, hash, low
-bool S_00a89590::FUN_00a89590(S_00a89590* other)
+bool S_00a89590::NiColorExtraData_IsEqual(S_00a89590* other)
 {
     if (!other)
         return false;
-    if (m_unk0c.FUN_004a4c90(&other->m_unk0c))
+    if (m_unk0c.NiColorA_OperatorNotEquals(&other->m_unk0c))
         return false;
     return true;
 }

@@ -227,8 +227,8 @@ struct S_00e40800_Router
 
 S_00e40800_Router* FUN_00c85750() throw();
 int hkString_strLen(const char* s) throw();
-char* FUN_00cb1090(char* dst, const char* src) throw();
-void FUN_00c908c0(S_00e40800_Allocator& alloc, void* array, int numElem, int sizeElem) throw();
+char* hkString_strCpy(char* dst, const char* src) throw();
+void InitSetting_iMaxArrowsInQuiver(S_00e40800_Allocator& alloc, void* array, int numElem, int sizeElem) throw();
 
 template <typename T> struct S_00e40800_Array
 {
@@ -265,7 +265,7 @@ template <typename T> struct S_00e40800_Array
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(T));
         }
     }
 
@@ -289,7 +289,7 @@ struct S_00e40800_String
     __forceinline void set(const char* s) throw()
     {
         m_kStringBuffer.SetSizeAndGrow(hkString_strLen(s) + 1);
-        FUN_00cb1090(m_kStringBuffer.m_data, s);
+        hkString_strCpy(m_kStringBuffer.m_data, s);
     }
 };
 

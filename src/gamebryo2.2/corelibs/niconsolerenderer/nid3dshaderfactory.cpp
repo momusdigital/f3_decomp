@@ -23,13 +23,13 @@ class NiD3DShaderProgramFactory
     const char* GetNextName(void*&);
 };
 
-NiD3DShaderProgramFactory* __cdecl FUN_00e92eb0();
+NiD3DShaderProgramFactory* __cdecl NiD3DShaderProgramFactory_GetInstance();
 
 // @fnv 0x00e91f40
 // Proposed name (inferred, low confidence): NiD3DShaderFactory::GetNextProgramDirectory
 char* FUN_00e91f40_shell::FUN_00e91f40(void** kIter)
 {
-    NiD3DShaderProgramFactory* pkSPFactory = FUN_00e92eb0();
+    NiD3DShaderProgramFactory* pkSPFactory = NiD3DShaderProgramFactory_GetInstance();
     if (!pkSPFactory)
         return 0;
     return (char*)pkSPFactory->GetNextName(*kIter);
@@ -38,19 +38,20 @@ char* FUN_00e91f40_shell::FUN_00e91f40(void** kIter)
 namespace fnv_00e91fa0 {
 struct FUN_00e91fa0_shell : public NiD3DShaderFactory
 {
-    void FUN_00e91fa0();
+    void NiD3DShaderFactory_RemoveAllProgramDirectories();
 };
 
-void* __cdecl FUN_00e92eb0();
-void __fastcall FUN_00e93cc0(void* pThis);
+void* __cdecl NiD3DShaderProgramFactory_GetInstance();
+void __fastcall NiD3DShaderProgramFactory_RemoveAllProgramDirectories(void* pThis);
 
 // @fnv 0x00e91fa0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderFactory::RemoveAllProgramDirectories | NiD3DShaderFactory.obj | fnv360_0822_retail, caller_sim, low
-void FUN_00e91fa0_shell::FUN_00e91fa0()
+void FUN_00e91fa0_shell::NiD3DShaderFactory_RemoveAllProgramDirectories()
 {
-    void* pkFactory = FUN_00e92eb0();
+    void* pkFactory = NiD3DShaderProgramFactory_GetInstance();
     if (pkFactory)
-        FUN_00e93cc0(pkFactory);
+        NiD3DShaderProgramFactory_RemoveAllProgramDirectories(pkFactory);
 }
 }  // namespace fnv_00e91fa0
 
@@ -96,8 +97,8 @@ unsigned int __stdcall FUN_00e91ee0(unsigned int uiVersion)
 }
 
 // @fnv 0x00e91ef0
-// Proposed name (inferred, medium confidence): NiD3DShaderFactory::CreateVertexShaderVersion
-unsigned int __stdcall FUN_00e91ef0(unsigned int a, unsigned int b)
+// name: inferred, medium confidence: NiD3DShaderFactory::CreateVertexShaderVersion
+unsigned int __stdcall NiD3DShaderFactory_CreateVertexShaderVersion(unsigned int a, unsigned int b)
 {
     return ((0xFFFFFE00 | a) << 8) | b;
 }
@@ -110,19 +111,19 @@ struct FUN_00e91f20_shell : public NiD3DShaderFactory
 
 struct NiD3DShaderProgramFactory
 {
-    char* FUN_00e92fe0(void**);
+    char* GetFirstProgramDirectory(void**);
 };
 
-extern NiD3DShaderProgramFactory* __cdecl FUN_00e92eb0(void);
+extern NiD3DShaderProgramFactory* __cdecl NiD3DShaderProgramFactory_GetInstance(void);
 
 // @fnv 0x00e91f20
 // Proposed name (inferred, low confidence): NiD3DShaderFactory::GetFirstProgramDirectory
 char* FUN_00e91f20_shell::FUN_00e91f20(void** kIter)
 {
-    NiD3DShaderProgramFactory* pkSPFactory = FUN_00e92eb0();
+    NiD3DShaderProgramFactory* pkSPFactory = NiD3DShaderProgramFactory_GetInstance();
     if (!pkSPFactory)
         return 0;
-    return pkSPFactory->FUN_00e92fe0(kIter);
+    return pkSPFactory->GetFirstProgramDirectory(kIter);
 }
 }  // namespace fnv_00e91f20
 
@@ -131,13 +132,13 @@ struct NiD3DShaderProgramFactory
 {
     void __thiscall AddDirectory(const char* pacDirectory);
 };
-NiD3DShaderProgramFactory* __cdecl FUN_00e92eb0(void);
+NiD3DShaderProgramFactory* __cdecl NiD3DShaderProgramFactory_GetInstance(void);
 
 // @fnv 0x00e91f60
 // Proposed name (inferred, low confidence): NiD3DShaderFactory::AddProgramDirectory
 void __stdcall FUN_00e91f60(const char* pacDirectory)
 {
-    NiD3DShaderProgramFactory* pkFactory = FUN_00e92eb0();
+    NiD3DShaderProgramFactory* pkFactory = NiD3DShaderProgramFactory_GetInstance();
     if (pkFactory)
         pkFactory->AddDirectory(pacDirectory);
 }
@@ -149,13 +150,13 @@ struct NiD3DShaderProgramFactory
     void __thiscall LoadProgramByName(const char*);
 };
 
-NiD3DShaderProgramFactory* __cdecl FUN_00e92eb0();
+NiD3DShaderProgramFactory* __cdecl NiD3DShaderProgramFactory_GetInstance();
 
 // @fnv 0x00e91f80
 // Proposed name (inferred, low confidence): NiD3DShaderFactory::RemoveProgramDirectory
 void __stdcall FUN_00e91f80(char* pacDirectory)
 {
-    NiD3DShaderProgramFactory* pkFactory = FUN_00e92eb0();
+    NiD3DShaderProgramFactory* pkFactory = NiD3DShaderProgramFactory_GetInstance();
     if (pkFactory)
         pkFactory->LoadProgramByName(pacDirectory);
 }
@@ -172,14 +173,14 @@ struct NiTMapBase
 struct NiD3DShaderFactory_shell
 {
     NiTMapBase* m_pShaderMapStorage;
-    void __thiscall FUN_00e923f0(const char* pcName, unsigned int uiImplementation);
+    void __thiscall NiD3DShaderFactory_RemoveShader(const char* pcName, unsigned int uiImplementation);
 };
 
 // Builds a name from pcName and uiImplementation and removes the matching entry from the map at offset 0x28 if present.
 // @fnv 0x00e923f0
 // pdb: NiD3DShaderFactory::RemoveShader | NiD3DShaderFactory.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pcName, uiImplementation
-void __thiscall NiD3DShaderFactory_shell::FUN_00e923f0(const char* pcName, unsigned int uiImplementation)
+void __thiscall NiD3DShaderFactory_shell::NiD3DShaderFactory_RemoveShader(const char* pcName, unsigned int uiImplementation)
 {
     char acFullName[260];
     if (*(NiTMapBase**)((char*)this + 0x28))
@@ -200,7 +201,7 @@ struct FUN_00e92460_cls
 };
 // @fnv 0x00e92460
 // pdb: NiD3DShaderFactory::RemoveAllShaders | NiD3DShaderFactory.obj | fnv360_0822_retail, objrun, medium
-void __fastcall FUN_00e92460(FUN_00e92460_cls* self, int)
+void __fastcall NiD3DShaderFactory_RemoveAllShaders(FUN_00e92460_cls* self, int)
 {
     if (self->map)
         self->map->RemoveAll();
@@ -220,7 +221,7 @@ struct Obj_00e92690
 };
 // @fnv 0x00e92690
 // pdb: ExtraFollowerSwimBreadcrumbs::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_retail, vtable, high
-Obj_00e92690* __fastcall FUN_00e92690(Obj_00e92690* self, int, unsigned int flags)
+Obj_00e92690* __fastcall ExtraFollowerSwimBreadcrumbs_ScalarDeletingDestructor(Obj_00e92690* self, int, unsigned int flags)
 {
     self->Destroy();
     if (flags & 1)
@@ -235,7 +236,7 @@ struct Obj_00e92cd0
 // Calls the object's cleanup method, frees it via g_memoryManager when flags has bit 0 set, and returns the object pointer.
 // @fnv 0x00e92cd0
 // pdb: NiTMap<WaterZone *,int>::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, medium
-Obj_00e92cd0* __fastcall FUN_00e92cd0(Obj_00e92cd0* self, int, unsigned int flags)
+Obj_00e92cd0* __fastcall NiTMap_ScalarDeletingDestructor_2(Obj_00e92cd0* self, int, unsigned int flags)
 {
     self->FUN_00e925a0();
     if (flags & 1)
@@ -264,6 +265,7 @@ struct FUN_00e92520_shell
 };
 
 // @fnv 0x00e92520
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,NiD3DShaderProgramCreator *>,NiD3DShaderProgramCreator *>::~NiTStringTemplateMap<NiTPointerMap<char const *,NiD3DShaderProgramCreator *>,NiD3DShaderProgramCreator *> | NiD3DShaderProgramFactory.obj | fnv360_0721_beta, objopen_prop, low
 void FUN_00e92520_shell::Destroy()
 {
@@ -318,12 +320,12 @@ struct FUN_00e926b0_shell : NiTMapBaseStub
     void* vftable;
     void* a;
     void* field;
-    void* FUN_00e926b0(bool flag);
+    void* NiTMapBase_ScalarDeletingDestructor_19(bool flag);
 };
 // Resets the vftable, removes all entries, frees the field pointer, and optionally deallocates this object.
 // @fnv 0x00e926b0
 // pdb: NiTMapBase<DFALL<NiTMapItem<TESObjectREFR *,NiNode *> >,TESObjectREFR *,NiNode *>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00e926b0_shell::FUN_00e926b0(bool abFree)
+void* FUN_00e926b0_shell::NiTMapBase_ScalarDeletingDestructor_19(bool abFree)
 {
     vftable = &DAT_010f0c20;
     RemoveAll();
@@ -372,7 +374,7 @@ void* __thiscall FUN_00e92e30_shell::DestroyShaderFactory(unsigned int flags)
 struct GraphicsRenderer;
 struct FUN_00e91e60_shell : public NiD3DShaderFactory
 {
-    void FUN_00e91e60(GraphicsRenderer*);
+    void NiD3DShaderFactory_SetRenderer(GraphicsRenderer*);
 };
 
 struct ShaderConstantInterface
@@ -406,9 +408,10 @@ struct FakeFactory374
     virtual ShaderConstantInterface* GetPixelShaderConstantInterface();
 };
 // @fnv 0x00e91e60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderFactory::SetRenderer | NiD3DShaderFactory.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkRenderer
-void FUN_00e91e60_shell::FUN_00e91e60(GraphicsRenderer* pkRenderer)
+void FUN_00e91e60_shell::NiD3DShaderFactory_SetRenderer(GraphicsRenderer* pkRenderer)
 {
     ShaderConstantInterface* pkLibrary;
     if (*(GraphicsRenderer**)((char*)this + 0x24) != pkRenderer)
@@ -516,6 +519,7 @@ struct Tbl00b57f20
 };
 typedef unsigned int(__thiscall* VF00b57f20)(void*, int);
 // @fnv 0x00b57f20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,CombatThreat *> >,unsigned int,CombatThreat *>::GetNext | CombatThreatMap.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: NiDX9Renderer::PurgeTexture)
 // pdb params: pos, key, val
 void Tbl00b57f20::AdvanceToNextEntry(Ent00b57f20** ppEntry, int* piFirst, int* piSecond)
@@ -791,7 +795,7 @@ struct ShaderLibrary
     virtual void vf51();
     virtual void ReleaseResources();
 
-    void FUN_00e818d0(void* renderer);
+    void NiD3DShaderInterface_SetD3DRenderer(void* renderer);
 };
 struct LibraryMap
 {
@@ -823,10 +827,11 @@ struct ShaderRenderer
 };
 struct ShaderFactoryShell : NiD3DShaderFactory
 {
-    void FUN_00e92470();
+    void NiD3DShaderFactory_RestoreAllShaderRendererData();
 };
 // Iterates the shader library map and, for each non-default shader, releases its resources and notifies the renderer.
 // @f3 0x0089b770
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0089b770 {
 struct Renderer89b770;
 struct Shader89b770 {
@@ -883,19 +888,19 @@ struct Shader89b770 {
     virtual void vC8();
     virtual void vCC();
     virtual void Reinitialize();
-    void FUN_0088bba0(Renderer89b770* renderer);
+    void NiD3DShaderInterface_SetD3DRenderer(Renderer89b770* renderer);
 };
 struct Renderer89b770 {
     void FUN_0087a160(Shader89b770* shader);
 };
 struct ShaderMap89b770 {
     void* FUN_004d4210();
-    void FUN_0089a5d0(void** position, const char** name, Shader89b770** shader);
+    void NiTMapBase_GetNext_7(void** position, const char** name, Shader89b770** shader);
 };
 }
 using namespace f3m_0089b770;
 // pdb: NiD3DShaderFactory::RestoreAllShaderRendererData | NiD3DShaderFactory.obj | fnv360_0822_retail, caller_sim, low
-void ShaderFactoryShell::FUN_00e92470()
+void ShaderFactoryShell::NiD3DShaderFactory_RestoreAllShaderRendererData()
 {
     if (!m_pOwnerShader)
         return;
@@ -906,11 +911,11 @@ void ShaderFactoryShell::FUN_00e92470()
     const char* name;
     if (position) {
         do {
-            ((ShaderMap89b770*)m_pShaderMapStorage)->FUN_0089a5d0(&position, &name, &shader);
+            ((ShaderMap89b770*)m_pShaderMapStorage)->NiTMapBase_GetNext_7(&position, &name, &shader);
             Shader89b770* current = *static_cast<Shader89b770* volatile*>(&shader);
             if (current) {
                 if (!current->IsInitialized()) {
-                    current->FUN_0088bba0((Renderer89b770*)m_pOwnerShader);
+                    current->NiD3DShaderInterface_SetD3DRenderer((Renderer89b770*)m_pOwnerShader);
                     current->Reinitialize();
                     ((Renderer89b770*)m_pOwnerShader)->FUN_0087a160(current);
                 }
@@ -1012,7 +1017,7 @@ void FUN_00e92910_cls::SetEntryNameAndObject(BE92910Entry* pkEntry, const char* 
 
 struct ShaderLibrary_92c40
 {
-    const char* FUN_00d47a30();
+    const char* BaseProcess_GetInstanceDataThatIsRunning();
 };
 struct ReferenceObject_92c40
 {
@@ -1024,16 +1029,16 @@ struct LibraryMap_92c40
 {
     void FUN_00e91fd0(const char*);
     void AdvanceIterator(void**, void**, ReferenceObject_92c40**);
-    void FUN_00b601a0();
+    void NiTMapBase_RemoveAll();
 };
 struct FUN_00e92c40_shell : NiD3DShaderFactory
 {
     ShaderLibrary_92c40* FUN_00e92b50();
-    void FUN_00e92c40();
+    void NiD3DShaderFactory_RemoveAllLibraries();
 };
 // @fnv 0x00e92c40
 // pdb: NiD3DShaderFactory::RemoveAllLibraries | NiD3DShaderFactory.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00e92c40_shell::FUN_00e92c40()
+void FUN_00e92c40_shell::NiD3DShaderFactory_RemoveAllLibraries()
 {
     if (!m_pShaderLibraryStorage)
         return;
@@ -1042,7 +1047,7 @@ void FUN_00e92c40_shell::FUN_00e92c40()
     {
         do
         {
-            ((LibraryMap_92c40*)m_pShaderLibraryStorage)->FUN_00e91fd0(current->FUN_00d47a30());
+            ((LibraryMap_92c40*)m_pShaderLibraryStorage)->FUN_00e91fd0(current->BaseProcess_GetInstanceDataThatIsRunning());
             if (!m_pShaderLibraryStorage || !m_pShaderLibraryIterator)
                 break;
             ReferenceObject_92c40* next = 0;
@@ -1054,20 +1059,20 @@ void FUN_00e92c40_shell::FUN_00e92c40()
             current = (ShaderLibrary_92c40*)savedNext;
         } while (current);
     }
-    ((LibraryMap_92c40*)m_pShaderLibraryStorage)->FUN_00b601a0();
+    ((LibraryMap_92c40*)m_pShaderLibraryStorage)->NiTMapBase_RemoveAll();
 }
 
 struct ShaderMap
 {
     virtual void Dispose(unsigned int flags);
-    void FUN_00b601a0();
+    void NiTMapBase_RemoveAll();
 };
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* criticalSection);
 
 struct ShaderFactoryShutdown : NiD3DShaderFactory
 {
-    void FUN_00e92c40();
+    void NiD3DShaderFactory_RemoveAllLibraries();
     void FUN_00aa05a0();
     void FUN_00e92dc0();
 };
@@ -1079,9 +1084,9 @@ void ShaderFactoryShutdown::FUN_00e92dc0()
     ShaderMap* shaderMap = static_cast<ShaderMap*>(m_pShaderMapStorage);
     m_ppVirtualMethodTable = &kVtbl_NiD3DShaderFactory;
     if (shaderMap)
-        shaderMap->FUN_00b601a0();
+        shaderMap->NiTMapBase_RemoveAll();
 
-    FUN_00e92c40();
+    NiD3DShaderFactory_RemoveAllLibraries();
 
     if (m_pShaderMapStorage)
         static_cast<ShaderMap*>(m_pShaderMapStorage)->Dispose(1);
@@ -1100,7 +1105,7 @@ struct FUN_00d47a30_class
 {
     void* m_ppVirtualMethodTable;
     long m_iObjectReferenceCount;
-    void* FUN_00d47a30();
+    void* BaseProcess_GetInstanceDataThatIsRunning();
 };
 struct ShaderObjRef_e92a40
 {
@@ -1118,7 +1123,7 @@ struct ShaderObjRef_e92a40
 };
 struct FUN_00e927f0_class
 {
-    void FUN_00e927f0(void* a, ShaderObjRef_e92a40 b);
+    void NiTStringTemplateMap_SetAt_3(void* a, ShaderObjRef_e92a40 b);
 };
 struct ShaderFactory_e92a40 : NiD3DShaderFactory
 {
@@ -1130,7 +1135,7 @@ void ShaderFactory_e92a40::FUN_00e92a40(FUN_00d47a30_class* p)
 {
     if (p)
     {
-        reinterpret_cast<FUN_00e927f0_class*>(m_pShaderLibraryStorage)->FUN_00e927f0(p->FUN_00d47a30(), p);
+        reinterpret_cast<FUN_00e927f0_class*>(m_pShaderLibraryStorage)->NiTStringTemplateMap_SetAt_3(p->BaseProcess_GetInstanceDataThatIsRunning(), p);
     }
 }
 
@@ -1181,6 +1186,7 @@ class FUN_00e925a0 : public PointerMap305
     virtual ~FUN_00e925a0();
 };
 // @fnv 0x00e925a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,NiShader *>,NiShader *>::~NiTStringTemplateMap<NiTPointerMap<char const *,NiShader *>,NiShader *> | NiD3DShaderFactory.obj | fnv360_0721_beta, objrun_open, low
 FUN_00e925a0::~FUN_00e925a0()
 {
@@ -1591,7 +1597,7 @@ void NiD3DShaderFactory::UpdateShaderMaterialCache(void* parameter)
     }
 }
 
-extern "C" void __cdecl FUN_00aa0020(int, int, const char*, ...);
+extern "C" void __cdecl NiShaderFactory_ReportError(int, int, const char*, ...);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" char UNK_010f0b84[];
@@ -1670,13 +1676,13 @@ class ShaderFactory
     int unk7C;
     int m_kShaderMap;
 
-    ShaderLibrary* FUN_00e920a0(const char* pcName, unsigned int uiImplementation, bool bReportFailure);
+    ShaderLibrary* NiD3DShaderFactory_RetrieveShader(const char* pcName, unsigned int uiImplementation, bool bReportFailure);
 };
 // Acquires a ShaderLibrary by name, creating and registering it via producer interfaces if not already present, and optionally logs a failure.
 // @fnv 0x00e920a0
 // pdb: NiD3DShaderFactory::RetrieveShader | NiD3DShaderFactory.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcName, uiImplementation, bReportNotFound
-ShaderLibrary* ShaderFactory::FUN_00e920a0(const char* pcName, unsigned int uiImplementation, bool bReportFailure)
+ShaderLibrary* ShaderFactory::NiD3DShaderFactory_RetrieveShader(const char* pcName, unsigned int uiImplementation, bool bReportFailure)
 {
     if (!m_pOwnerShader)
     {
@@ -1686,7 +1692,7 @@ ShaderLibrary* ShaderFactory::FUN_00e920a0(const char* pcName, unsigned int uiIm
     }
     if (!pcName || !*pcName)
     {
-        FUN_00aa0020(1, 0, UNK_010f0b20);
+        NiShaderFactory_ReportError(1, 0, UNK_010f0b20);
         return 0;
     }
     ShaderLibrary* pkShader = AcquireShader(pcName, uiImplementation);
@@ -1705,7 +1711,7 @@ ShaderLibrary* ShaderFactory::FUN_00e920a0(const char* pcName, unsigned int uiIm
                 {
                     RegisterShader(pkShader, uiImplementation);
                     m_pOwnerShader->FUN_00e752b0(pkShader);
-                    pkShader->FUN_00e818d0(m_pOwnerShader);
+                    pkShader->NiD3DShaderInterface_SetD3DRenderer(m_pOwnerShader);
                     break;
                 }
                 pkLibrary = GetPixelShaderConstantInterface();
@@ -1714,7 +1720,7 @@ ShaderLibrary* ShaderFactory::FUN_00e920a0(const char* pcName, unsigned int uiIm
         LeaveCriticalSection(pCriticalSection);
     }
     if (bReportFailure && !pkShader)
-        FUN_00aa0020(1, 0, UNK_010f0b54, pcName, uiImplementation);
+        NiShaderFactory_ReportError(1, 0, UNK_010f0b54, pcName, uiImplementation);
     return pkShader;
 }
 
@@ -1731,8 +1737,8 @@ struct FUN_00e92330_critsec
 
 struct FUN_00e92330_arg
 {
-    unsigned int* FUN_00a62660();
-    unsigned int FUN_00cc0760();
+    unsigned int* NiExtraData_GetName();
+    unsigned int NonActorMagicCaster_GetCurrentSpell();
 };
 
 struct FUN_00e92330_item
@@ -1778,14 +1784,14 @@ bool FUN_00e92330_cls::FUN_00e92330(unsigned int apItem)
     {
         return false;
     }
-    unsigned int key = *((FUN_00e92330_arg*)apItem)->FUN_00a62660();
+    unsigned int key = *((FUN_00e92330_arg*)apItem)->NiExtraData_GetName();
     void** pVTable = *(void***)this;
     void** pMatchSlot = pVTable + 3;
-    unsigned int ref = ((FUN_00e92330_arg*)apItem)->FUN_00cc0760();
+    unsigned int ref = ((FUN_00e92330_arg*)apItem)->NonActorMagicCaster_GetCurrentSpell();
     FUN_00e92330_item* r = ((FUN_00e92330_match)*pMatchSlot)(this, key, ref);
     if (!(r && (unsigned int)r == apItem))
     {
-        unsigned int key2 = *((FUN_00e92330_arg*)apItem)->FUN_00a62660();
+        unsigned int key2 = *((FUN_00e92330_arg*)apItem)->NiExtraData_GetName();
         r = ((FUN_00e92330_match)(*(void***)this)[3])(this, key2, 0xffffffff);
         if (!(r && (unsigned int)r == apItem))
         {

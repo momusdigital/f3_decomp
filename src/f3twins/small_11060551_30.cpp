@@ -44,7 +44,7 @@ void* FUN_00824560(void* a, void* b, unsigned int n)
 struct S_0082a710 { int x; int a; short b; };
 // pdb: NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,unsigned short> >,bhkRigidBody *,unsigned short>::SetValue | LoadedAreaBound.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkItem, key, val
-void __stdcall FUN_0082a710(S_0082a710* p, int a, short b)
+void __stdcall NiTMapBase_SetValue_13(S_0082a710* p, int a, short b)
 {
     p->a = a;
     p->b = b;
@@ -77,25 +77,26 @@ NiVertWeightsExtraData* NiVertWeightsExtraData_CreateObject()
 
 
 
-struct C_0085a2d0 { char FUN_0085a2d0(); };
+struct C_0085a2d0 { char NiShader_IsInitialized(); };
 // pdb: NiShader::IsInitialized | NiShader.obj | fnv360_0721_beta, objrun_open, low
-char C_0085a2d0::FUN_0085a2d0()
+// name: medium confidence, the symbol link and a separate reading agree
+char C_0085a2d0::NiShader_IsInitialized()
 {
     return *((char*)this + 16);
 }
 
 // ---- family f202
 
-void __fastcall FUN_008553d0(void*);
+void __fastcall NiTriBasedGeom_Destructor(void*);
 void FUN_0089ec10(void*, int);
 extern char DAT_00e251f4;
 
-struct C_0085c000 { void* FUN_0085c000(unsigned char); };
-// Proposed name (inferred, medium confidence): NiScreenGeometry::ScalarDeletingDestructor
-void* C_0085c000::FUN_0085c000(unsigned char f)
+struct C_0085c000 { void* NiScreenGeometry_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: NiScreenGeometry::ScalarDeletingDestructor
+void* C_0085c000::NiScreenGeometry_ScalarDeletingDestructor(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e251f4;
-    FUN_008553d0(this);
+    NiTriBasedGeom_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 196);
     return this;
 }
@@ -120,7 +121,7 @@ D_008604c0::D_008604c0() throw()
     f = 0;
 }
 // pdb: NiSortAdjustNode::CreateObject | NiSortAdjustNode.obj | fnv360_0822_retail, objrun_prop, medium
-void* FUN_008604c0()
+void* NiSortAdjustNode_CreateObject()
 {
     return new D_008604c0;
 }
@@ -131,9 +132,9 @@ void __fastcall FUN_00825830(void*);
 void FUN_0089ec10(void*, int);
 extern char DAT_00e26014;
 
-struct C_008623a0 { void* FUN_008623a0(unsigned char); };
-// Proposed name (inferred, medium confidence): RendererData@NiTexture::ScalarDeletingDestructor
-void* C_008623a0::FUN_008623a0(unsigned char f)
+struct C_008623a0 { void* NiTexture_RendererData_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: RendererData@NiTexture::ScalarDeletingDestructor
+void* C_008623a0::NiTexture_RendererData_ScalarDeletingDestructor(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e26014;
     FUN_00825830(this);

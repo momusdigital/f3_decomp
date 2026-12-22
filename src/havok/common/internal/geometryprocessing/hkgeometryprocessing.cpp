@@ -1,14 +1,14 @@
 #include "f3_common.h"
 // src/havok/common/internal/geometryprocessing/hkgeometryprocessing.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/hkgeometryprocessing.cpp)
 
-extern "C" void __cdecl FUN_00dedf10(void*, void*, void*, void*, int, int);
-// Forwards the four pointers to FUN_00dedf10 with two trailing int arguments set to 0.
+extern "C" void __cdecl ScriptCompiler_MessageBoxCompile_2(void*, void*, void*, void*, int, int);
+// Forwards the four pointers to ScriptCompiler_MessageBoxCompile_2 with two trailing int arguments set to 0.
 // @fnv 0x00dee5f0
 // pdb: ScriptCompiler::MessageCompile | TESScriptCompiler.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: hkGeometryProcessing::generateRandomDistribution)
 // pdb params: asParamCount, apParameters, apScriptLine, apCompileData
 void __cdecl FUN_00dee5f0(void* first, void* second, void* third, void* fourth)
 {
-    FUN_00dedf10(first, second, third, fourth, 0, 0);
+    ScriptCompiler_MessageBoxCompile_2(first, second, third, fourth, 0, 0);
 }
 
 union __declspec(intrin_type) __declspec(align(16)) __m128

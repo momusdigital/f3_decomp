@@ -5,7 +5,7 @@ extern char const* const g_0126fa40_arg1;
 
 // @fnv 0x00be0ae0
 // pdb: NiTransformController::GetRTTI | NiTransformController.obj | fnv360_0822_retail, objrun, medium
-char const* const* __cdecl FUN_00be0ae0()
+char const* const* __cdecl NiTransformController_GetRTTI()
 {
     return &g_0126fa40_arg1;
 }
@@ -37,19 +37,20 @@ struct C00be0ad0
 {
     char pad00[0x1c];
     int m1c;
-    int FUN_00be0ad0();
+    int PathingLocation_GetWorldspace();
 };
 
 // @fnv 0x00be0ad0
 // pdb: PathingLocation::GetWorldspace | PathingLocation.obj | fnv360_0822_retail, vtable, medium
-int C00be0ad0::FUN_00be0ad0()
+int C00be0ad0::PathingLocation_GetWorldspace()
 {
     return m1c;
 }
 
 // @fnv 0x00eea510
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpConvexTranslateShape::getContainer | hkpConvexTranslateShape.obj | fnv360_0822_retail, objrun_open, low
-void* __fastcall FUN_00eea510(void* thisptr)
+void* __fastcall hkpConvexTranslateShape_getContainer(void* thisptr)
 {
     return (char*)thisptr + 0x14;
 }

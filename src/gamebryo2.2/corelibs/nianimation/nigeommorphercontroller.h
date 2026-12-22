@@ -157,7 +157,7 @@ class RgbaColor
     float b;  // +0x8
     float a;  // +0xC
 
-    bool FUN_004a4cc0(const RgbaColor&) const;
+    bool NiColorA_OperatorEquals(const RgbaColor&) const;
 };
 #pragma pack(pop)
 FNV_STATIC_ASSERT(sizeof(RgbaColor) == 16);

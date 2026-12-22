@@ -267,11 +267,11 @@ struct Record {
     Point start, end;
     float radius, strength;
     int kind;
-    float FUN_005fbea0(Point* point) const;
+    float PathingAvoidNode_GetCostForPoint(Point* point) const;
 };
 // pdb: PathingAvoidNode::GetCostForPoint | PathingAvoidNode.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arPoint
-float Record::FUN_005fbea0(Point* point) const
+float Record::PathingAvoidNode_GetCostForPoint(Point* point) const
 {
     float radiusSquared = radius * radius;
     float distance = DAT_00e02188;

@@ -47,7 +47,7 @@ FUN_007dab20::~FUN_007dab20() {}
 
 // @f3 0x007cc260
 namespace f3m_007cc260 {
-// FUN_007cc260 -- reference member: broad-phase AABB query around the reference's position; marks script events
+// Projectile_TestProjectileInTriggerZone -- reference member: broad-phase AABB query around the reference's position; marks script events
 // on the first trigger phantom (layer 0x17 or 0x18) whose owner reference is found.
 
 
@@ -99,7 +99,7 @@ struct FormX
 
 struct ExtraListX
 {
-    WorldOwnerX* FUN_00410f00();
+    WorldOwnerX* ExtraDataList_GetbhkWorld();
 };
 
 struct HkWorldX
@@ -135,13 +135,13 @@ struct CellX
 
     WorldOwnerX* GetWorldOwner()
     {
-        return (flags24 & 1) ? extra28.FUN_00410f00() : DAT_01071564;
+        return (flags24 & 1) ? extra28.ExtraDataList_GetbhkWorld() : DAT_01071564;
     }
 };
 
 struct ThreadMemoryX
 {
-    void FUN_008f6d90(void* apData, int aiBytes, int aiClass);
+    void hkThreadMemory_deallocateChunk(void* apData, int aiBytes, int aiClass);
 };
 
 struct HandlePairX
@@ -170,7 +170,7 @@ struct HitArrayX
         {
             int capacity = capacityAndFlags & 0x3fffffff;
             ThreadMemoryX* pMemory = (ThreadMemoryX*)TlsGetValue(DAT_010f3170);
-            pMemory->FUN_008f6d90(data, capacity * sizeof(HandlePairX), 0x17);
+            pMemory->hkThreadMemory_deallocateChunk(data, capacity * sizeof(HandlePairX), 0x17);
         }
     }
 };
@@ -239,7 +239,7 @@ struct RefX
 };
 
 void* __cdecl FUN_004780d0(CollidableX* apCollidable);
-RefX* __cdecl FUN_004e7b90(void* apObject);
+RefX* __cdecl TESObjectREFR_FindReferenceFor3D(void* apObject);
 void __cdecl Script_SetActionFlag(void* apSource, int* apExtra, unsigned int auiEvent);
 
 struct RefBaseX
@@ -283,11 +283,11 @@ struct RefBaseX
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
     CellX* parentCell;
 
-    bool FUN_007cc260();
+    bool Projectile_TestProjectileInTriggerZone();
 };
 
 // pdb: Projectile::TestProjectileInTriggerZone | Projectile.obj | fnv360_0721_beta, udata, medium
-bool RefBaseX::FUN_007cc260()
+bool RefBaseX::Projectile_TestProjectileInTriggerZone()
 {
     bool bFound = false;
     FormX* pForm = baseForm;
@@ -337,7 +337,7 @@ bool RefBaseX::FUN_007cc260()
             {
                 char* pHandle = kHits.data[i].b;
                 CollidableX* pCollidable = (CollidableX*)(pHandle + pHandle[5]);
-                RefX* pRef = FUN_004e7b90(FUN_004780d0(pCollidable));
+                RefX* pRef = TESObjectREFR_FindReferenceFor3D(FUN_004780d0(pCollidable));
                 if (pCollidable->type == 2)
                 {
                     WorldObjectX* pPhantom = (WorldObjectX*)((char*)pCollidable + pCollidable->ownerOffset);
@@ -409,7 +409,7 @@ struct Transform8280 {
 struct ItemForm8280 { int unk00; unsigned char unk04; };
 struct Entry8280 {
     int unk00,unk04; ItemForm8280* unk08;
-    float FUN_0047cf30(int);
+    float ItemChange_GetItemHealth(int);
     float FUN_0047d300(void*,float,bool);
 };
 struct Process8280 {
@@ -491,20 +491,20 @@ struct Base8280 : Primary8280, Secondary8280 {
     int unk70,unk74,unk78,unk7c;
     Base8280();
     virtual ~Base8280();
-    void FUN_004eeae0(const Point8280&);
+    void TESObjectREFR_SetLocationOnReference(const Point8280&);
     void FUN_004e8750(float);
-    void FUN_004e8710(float);
+    void TESObjectREFR_SetAngleOnReferenceX(float);
     void FUN_004e8730(float);
     void TESObjectREFR_SetObjectReference(void*);
     void TESForm_SetInitialized(int);
 };
-struct Setting8280 { float* FUN_00401eb0(); };
+struct Setting8280 { float* Setting_GetFloat(); };
 extern Setting8280 DAT_00f607c4, DAT_00f607b8;
 namespace f3m_7c8280_globals { extern Source8280* DAT_0107a104; extern Point8280 DAT_0108ec68; }
 extern float DAT_00db9568;
 
 unsigned int FUN_00456720(ItemForm8280*);
-float FUN_0045c010(ItemForm8280*);
+float TESWeightForm_GetFormWeight(ItemForm8280*);
 float FUN_00401e20(float,float);
 struct FUN_007c8280 : Base8280 {
     List8280 unk80;
@@ -536,9 +536,9 @@ struct FUN_007c8280 : Base8280 {
 FUN_007c8280::FUN_007c8280(void* base,Source8280* source,Weapon8280* weapon,Point8280 point,float ax,float az)
 {
     unk60=0;
-    FUN_004eeae0(point);
+    TESObjectREFR_SetLocationOnReference(point);
     FUN_004e8750(ax);
-    FUN_004e8710(az);
+    TESObjectREFR_SetAngleOnReferenceX(az);
     FUN_004e8730(0.0f);
     unkf4=source;
     unkf8=0;
@@ -568,7 +568,7 @@ FUN_007c8280::FUN_007c8280(void* base,Source8280* source,Weapon8280* weapon,Poin
                 entry=process->get();
                 if(entry) {
                     ItemForm8280* form=entry->unk08;
-                    unkec=entry->FUN_0047cf30(0)/FUN_00456720(form);
+                    unkec=entry->ItemChange_GetItemHealth(0)/FUN_00456720(form);
                     unkd4=entry->FUN_0047d300(&actor->unk9c,1.0f,true);
                 }
             }
@@ -581,7 +581,7 @@ FUN_007c8280::FUN_007c8280(void* base,Source8280* source,Weapon8280* weapon,Poin
             unk13c=ammo;
             ItemForm8280* form=ammo->unk08;
             if(form) {
-                float spread=*DAT_00f607b8.FUN_00401eb0()*FUN_00401e20(*DAT_00f607c4.FUN_00401eb0(),FUN_0045c010(form));
+                float spread=*DAT_00f607b8.Setting_GetFloat()*FUN_00401e20(*DAT_00f607c4.Setting_GetFloat(),TESWeightForm_GetFormWeight(form));
                 unkd4+=FUN_00401e20(0.0f,spread);
             }
         }

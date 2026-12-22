@@ -41,7 +41,7 @@ struct ShapeList
     int unk04;
     int unk08;
     Shape* shapes[1];
-    void FUN_00d965b0();
+    void hkpAgentSectorHeader_deallocate();
 };
 
 struct Caller;
@@ -77,7 +77,7 @@ struct Caller
 struct Worker
 {
     void __thiscall EnterLock(Accum* a);
-    void __thiscall FUN_00c91210(Accum* a);
+    void __thiscall hkpWorld_unlockIslandForConstraintUpdate_2(Accum* a);
 };
 
 extern "C" int __cdecl FUN_00df25f0(Worker* a, char* b, int c);
@@ -92,7 +92,7 @@ struct TlsObject
 
 // Accumulates shape data into a shared Accum under a lock, logs timing events, and optionally calls a target class method.
 // @f3 0x00a22490
-int __stdcall FUN_00a21830(Worker*, Caller*, Caller*, Worker**, int);
+int __stdcall hkJobQueue_finishJobAndGetNextJob(Worker*, Caller*, Caller*, Worker**, int);
 // pdb: hkCpuPostCollideJob | hkpCpuPostCollideJob.obj | fnv360_0822_retail, ustr, high
 // pdb params: tl, jobQueue, nextJobOut
 int __cdecl AccumulateShapes(Worker** a1, TargetClass* apTarget, Caller* apCaller)
@@ -137,8 +137,8 @@ int __cdecl AccumulateShapes(Worker** a1, TargetClass* apTarget, Caller* apCalle
             FUN_00df25f0(*workers, shape->m_10.get(), shape->m_10.m_iElementCount);
         }
     }
-    ((ShapeList*)caller->unk10)->FUN_00d965b0();
-    (*workers)->FUN_00c91210(acc);
+    ((ShapeList*)caller->unk10)->hkpAgentSectorHeader_deallocate();
+    (*workers)->hkpWorld_unlockIslandForConstraintUpdate_2(acc);
     {
         TlsObject* tls3 = (TlsObject*)tlsGetValue();
         char* rec12 = tls3->records;
@@ -151,7 +151,7 @@ int __cdecl AccumulateShapes(Worker** a1, TargetClass* apTarget, Caller* apCalle
             tls3->records = rec12 + 12;
         }
     }
-    if (*(TargetClass* volatile*)&apTarget) return FUN_00a21830(a1[2], caller, caller, a1, 0);
+    if (*(TargetClass* volatile*)&apTarget) return hkJobQueue_finishJobAndGetNextJob(a1[2], caller, caller, a1, 0);
     return 3;
 }
 

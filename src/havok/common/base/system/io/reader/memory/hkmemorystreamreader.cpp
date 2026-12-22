@@ -163,11 +163,11 @@ struct FnvCpu_FUN_00e05a70_CpuObject
     unsigned int unk04;
     unsigned int unk08;
     int value;
-    int FUN_00e05a70();
+    int NonActorMagicCaster_GetCurrentSpell();
 };
 // @fnv 0x00e05a70
 // pdb: NonActorMagicCaster::GetCurrentSpell | NonActorMagicCaster.obj | fnv360_0822_retail, vtable, medium
-int FnvCpu_FUN_00e05a70_CpuObject::FUN_00e05a70()
+int FnvCpu_FUN_00e05a70_CpuObject::NonActorMagicCaster_GetCurrentSpell()
 {
     return value;
 }
@@ -186,7 +186,7 @@ struct FUN_00e05a80Class
 
     int __thiscall hkMemoryStreamReader_read(void* destination, int count);
 };
-extern "C" void __cdecl FUN_00cb1260(void* destination, const void* source, int count);
+extern "C" void __cdecl hkString_memCpy(void* destination, const void* source, int count);
 
 // @fnv 0x00e05a80
 // pdb: hkMemoryStreamReader::read | hkMemoryStreamReader.obj | fnv360_0822_retail, vtable, high
@@ -199,7 +199,7 @@ int __thiscall FUN_00e05a80Class::hkMemoryStreamReader_read(void* destination, i
     {
         int remaining = m_10 - m_0c;
         int copied = count < remaining ? count : remaining;
-        FUN_00cb1260(destination, m_08 + m_0c, copied);
+        hkString_memCpy(destination, m_08 + m_0c, copied);
         m_0c += copied;
         if (copied == 0 && count != 0)
             m_0c = m_10 + 1;
@@ -264,7 +264,7 @@ struct hkMemoryRouterE05B
 namespace hkRouterE05B {
 extern "C" hkMemoryRouterE05B& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00cb1260(void* pvDst, const void* pvSrc, int iNumBytes) throw();
+void __cdecl hkString_memCpy(void* pvDst, const void* pvSrc, int iNumBytes) throw();
 
 class hkRefObjE05B
 {
@@ -337,12 +337,12 @@ struct hkMemoryRouterE05B
 };
 
 extern "C" hkMemoryRouterE05B* __cdecl FUN_00c85750() throw();
-void __cdecl FUN_00c856c0(void* pAllocator, void* p) throw();
+void __cdecl InitSetting_fLeveledActorMultHard(void* pAllocator, void* p) throw();
 
 inline void hkDeallocateE05B(void* p)
 {
     hkMemoryRouterE05B* r = FUN_00c85750();
-    FUN_00c856c0(r->m_pStreamAllocator, p);
+    InitSetting_fLeveledActorMultHard(r->m_pStreamAllocator, p);
 }
 
 class hkBaseObjectE05B

@@ -220,11 +220,11 @@ unsigned char unk296;
 unsigned char unk297;
 unsigned char unk298;
 unsigned char unk299;
-unsigned char TESFile_GetTESForm(); int TESFile_GetTESChunk(); void FUN_00447d60(void*,unsigned); void FUN_00448800(unsigned*); bool TESFile_NextChunk(); };
-struct Data { void FUN_004fdf00(); };
+unsigned char TESFile_GetTESForm(); int TESFile_GetTESChunk(); void TESFile_GetChunkData_2(void*,unsigned); void TESFile_GetChunkData_3(unsigned*); bool TESFile_NextChunk(); };
+struct Data { void WaterShaderData_Endian(); };
 struct Aux { void TESAttackDamageForm_SetAttackDamage(int); };
-struct Str { void FUN_004019c0(const char*,unsigned); };
-void __cdecl FUN_00456560(void*,Input*);
+struct Str { void BSStringT_Set(const char*,unsigned); };
+void __cdecl TESFullName_LoadFullNameChunk(void*,Input*);
 void __cdecl TESTexture_LoadTextureChunk(void*,Input*);
 struct Obj {
 virtual void v000();
@@ -399,30 +399,30 @@ unsigned unk16c;
 unsigned unk170;
 unsigned unk174;
 unsigned unk178;
-void FUN_00454410(Input*); void TESForm_SetInitialized(int); unsigned FUN_00454fe0(); void TESForm_LoadData(Input*,void*,unsigned); bool FUN_004fed60(Input*); };
+void TESForm_LoadForm_2(Input*); void TESForm_SetInitialized(int); unsigned TESForm_GetDataSizeAdded(); void TESForm_LoadData(Input*,void*,unsigned); bool TESWaterForm_Load(Input*); };
 // pdb: TESWaterForm::Load | TESWaterForm.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Obj::FUN_004fed60(Input* file) {
+bool Obj::TESWaterForm_Load(Input* file) {
  if(file->TESFile_GetTESForm()!=0x4e) return false;
- FUN_00454410(file); TESForm_SetInitialized(0);
+ TESForm_LoadForm_2(file); TESForm_SetInitialized(0);
  int type=file->TESFile_GetTESChunk();
  while(type) {
  switch(type) {
  case 0x444e424f: readBound(file); break;
- case 0x44494445: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0x200); setID(text); break; }
+ case 0x44494445: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0x200); setID(text); break; }
  case 0x41544144:
- { unsigned delta=file->unk25c; delta-=FUN_00454fe0(); if(delta==0) { TESForm_LoadData(file,(void*)delta,delta); if(file->unk299!=(unsigned char)delta) ((Data*)&unk084)->FUN_004fdf00(); }
- else { TESForm_LoadData(file,&unk084,0xc4); if(file->unk299) ((Data*)&unk084)->FUN_004fdf00();
+ { unsigned delta=file->unk25c; delta-=TESForm_GetDataSizeAdded(); if(delta==0) { TESForm_LoadData(file,(void*)delta,delta); if(file->unk299!=(unsigned char)delta) ((Data*)&unk084)->WaterShaderData_Endian(); }
+ else { TESForm_LoadData(file,&unk084,0xc4); if(file->unk299) ((Data*)&unk084)->WaterShaderData_Endian();
  unk138=unk134=unk130=100.0f; unk13c=1.0f; unk140=0.5f; unk144=FUN_00dbea4c; ((Aux*)&unk024)->TESAttackDamageForm_SetAttackDamage(0); } } break;
- case 0x4c4c5546: FUN_00456560(this ? &unk018 : 0,file); break;
- case 0x4d414e44: file->FUN_00447d60(&unk084,0xc4); if(file->unk299) ((Data*)&unk084)->FUN_004fdf00(); break;
- case 0x4d414e41: file->FUN_00447d60(&unk070,1); break;
- case 0x4d414e46: file->FUN_00447d60((char*)&unk070+1,1); break;
+ case 0x4c4c5546: TESFullName_LoadFullNameChunk(this ? &unk018 : 0,file); break;
+ case 0x4d414e44: file->TESFile_GetChunkData_2(&unk084,0xc4); if(file->unk299) ((Data*)&unk084)->WaterShaderData_Endian(); break;
+ case 0x4d414e41: file->TESFile_GetChunkData_2(&unk070,1); break;
+ case 0x4d414e46: file->TESFile_GetChunkData_2((char*)&unk070+1,1); break;
  case 0x4d414e4e: TESTexture_LoadTextureChunk(&unk064,file); break;
- case 0x4d414e53: { unsigned id=0; file->FUN_00448800(&id); unk07c=id; break; }
- case 0x4d414e58: { unsigned id=0; file->FUN_00448800(&id); unk178=id; break; }
- case 0x4d414e4d: { char* text=(char*)_alloca(file->unk25c); file->FUN_00447d60(text,0); ((Str*)&unk074)->FUN_004019c0(text,0); break; }
- case 0x4d414e47: { file->FUN_00447d60(&unk148,12); if(file->unk299) { unsigned* p=&unk148; int n=3; do { *p=_byteswap_ulong(*p); ++p; } while(--n); } break; }
+ case 0x4d414e53: { unsigned id=0; file->TESFile_GetChunkData_3(&id); unk07c=id; break; }
+ case 0x4d414e58: { unsigned id=0; file->TESFile_GetChunkData_3(&id); unk178=id; break; }
+ case 0x4d414e4d: { char* text=(char*)_alloca(file->unk25c); file->TESFile_GetChunkData_2(text,0); ((Str*)&unk074)->BSStringT_Set(text,0); break; }
+ case 0x4d414e47: { file->TESFile_GetChunkData_2(&unk148,12); if(file->unk299) { unsigned* p=&unk148; int n=3; do { *p=_byteswap_ulong(*p); ++p; } while(--n); } break; }
  }
  if(!file->TESFile_NextChunk()) break;
  type=file->TESFile_GetTESChunk();
@@ -437,15 +437,15 @@ extern float FUN_00dcdb90;
 namespace f3m_004ec240 {
 extern "C" void* __cdecl _alloca(unsigned int);
 struct V { float x,y,z; };
-struct Entry { V pos; unsigned short angle; unsigned char kind,flags; void FUN_00ab00a0(float); };
+struct Entry { V pos; unsigned short angle; unsigned char kind,flags; void FurnitureMark_SetHeading(float); };
 struct Base { int unk00; unsigned char type; bool TESFurniture_GetMarkerEnabled(unsigned); };
 struct Data { int unk00,unk04,unk08,unk0c; Entry* entries; int unk14; unsigned short count; };
-struct Extra { void FUN_0041dc60(int); };
+struct Extra { void ExtraUsedMarkers_GetMarkerUsed(int); };
 struct List { Extra* BaseExtraList_GetExtraData(int); };
 struct Mat { float m[9]; };
 Data* __cdecl BSFurnitureMarker_Find(void*);
-bool __cdecl FUN_004add90(unsigned);
-bool __cdecl FUN_004add80(unsigned);
+bool __cdecl TESFurniture_IsSitMarker(unsigned);
+bool __cdecl TESFurniture_IsSleepMarker(unsigned);
 void __cdecl FUN_008225c0(Mat*,V*,unsigned,V*,V*);
 struct Obj {
 virtual void v0();
@@ -590,14 +590,14 @@ int unk34;
 int unk38;
 int unk3c;
 List extra;
-bool FUN_004e6e30(unsigned,bool);
+bool TESObjectREFR_GetMarkerUsed(unsigned,bool);
 Mat* FUN_004e7c10(Mat*);
-bool FUN_004ec240(V*,bool,bool,Entry*,int*,bool);
+bool TESObjectREFR_GetClosestFreeMarker(V*,bool,bool,Entry*,int*,bool);
 };
 
 // pdb: TESObjectREFR::GetClosestFreeMarker | TESObjectREFR.obj | fnv360_0822_debug, caller, medium
 // pdb params: aLocation, abSitOK, abSleepOK, aOutMarker, aiOutMarkerIndex, abIgnoreReservations
-bool Obj::FUN_004ec240(V* point,bool a,bool b,Entry* out,int* index,bool mode) {
+bool Obj::TESObjectREFR_GetClosestFreeMarker(V* point,bool a,bool b,Entry* out,int* index,bool mode) {
  bool result=false;
  if(base->type==0x27) {
   if(getData()) {
@@ -611,9 +611,9 @@ bool Obj::FUN_004ec240(V* point,bool a,bool b,Entry* out,int* index,bool mode) {
       unsigned* indices=(unsigned*)_alloca(n*sizeof(unsigned));
       unsigned used=0;
       for(unsigned i=0;i<n;++i) {
-       if(form->TESFurniture_GetMarkerEnabled(i) && !FUN_004e6e30(i,mode)) {
+       if(form->TESFurniture_GetMarkerEnabled(i) && !TESObjectREFR_GetMarkerUsed(i,mode)) {
         unsigned kind=data->entries[i].kind;
-        if((FUN_004add90(kind)&&a)||(FUN_004add80(kind)&&b)||(!FUN_004add90(kind)&&!FUN_004add80(kind))) {
+        if((TESFurniture_IsSitMarker(kind)&&a)||(TESFurniture_IsSleepMarker(kind)&&b)||(!TESFurniture_IsSitMarker(kind)&&!TESFurniture_IsSleepMarker(kind))) {
          positions[used]=data->entries[i].pos;
          indices[used++]=i;
         }
@@ -638,7 +638,7 @@ bool Obj::FUN_004ec240(V* point,bool a,bool b,Entry* out,int* index,bool mode) {
         out->pos=world[selected];
         float rotation=(float)(data->entries[*index].angle/1000.0);
         rotation+=angle;
-        out->FUN_00ab00a0(rotation);
+        out->FurnitureMark_SetHeading(rotation);
         result=true;
        }
       }
@@ -646,11 +646,11 @@ bool Obj::FUN_004ec240(V* point,bool a,bool b,Entry* out,int* index,bool mode) {
     }
    }
   } else {
-   out->pos=*getPos(); out->kind=0; out->FUN_00ab00a0(0); *index=-1; result=false;
+   out->pos=*getPos(); out->kind=0; out->FurnitureMark_SetHeading(0); *index=-1; result=false;
   }
  } else if(!mode) {
-  Extra* e=extra.BaseExtraList_GetExtraData(0x82); if(e) e->FUN_0041dc60(0);
-  out->pos=*getPos(); out->kind=0; out->FUN_00ab00a0(0); *index=-1; result=true;
+  Extra* e=extra.BaseExtraList_GetExtraData(0x82); if(e) e->ExtraUsedMarkers_GetMarkerUsed(0);
+  out->pos=*getPos(); out->kind=0; out->FurnitureMark_SetHeading(0); *index=-1; result=true;
  }
  return result;
 }
@@ -662,26 +662,26 @@ bool Obj::FUN_004ec240(V* point,bool a,bool b,Entry* out,int* index,bool mode) {
 
 struct f3_004ffdb0_Pair;
 struct f3_004ffdb0_PairList { void FUN_0061c430(f3_004ffdb0_Pair**); };
-struct f3_004ffdb0_Pool { f3_004ffdb0_Pair* FUN_0086b930(int); };
+struct f3_004ffdb0_Pool { f3_004ffdb0_Pair* MemoryManager_Allocate(int); };
 extern f3_004ffdb0_Pool DAT_01090a78;
 inline void f3_004ffdb0_Swap32(unsigned int* p) { *p = _byteswap_ulong(*p); }
 struct f3_004ffdb0_Pair {
     unsigned a, b;
     f3_004ffdb0_Pair() { memset(this, 0, sizeof(*this)); }
-    static void* operator new(size_t n) { return DAT_01090a78.FUN_0086b930((int)n); }
+    static void* operator new(size_t n) { return DAT_01090a78.MemoryManager_Allocate((int)n); }
     void Endian() { f3_004ffdb0_Swap32(&a); f3_004ffdb0_Swap32(&b); }
 };
-struct f3_004ffdb0_Sub98 { void FUN_00b10fe0(); };
-void FUN_00458210(void*,f3m_004fed60::Input*);
+struct f3_004ffdb0_Sub98 { void ImageSpaceParameterData_Endian(); };
+void TESModel_LoadModelChunk(void*,f3m_004fed60::Input*);
 void TESForm_AddCompileIndex(f3_004ffdb0_Pair*,f3m_004fed60::Input*);
-struct f3_004ffdb0_Rec : f3m_004fed60::Obj { unsigned char FUN_004ffdb0(f3m_004fed60::Input*); };
+struct f3_004ffdb0_Rec : f3m_004fed60::Obj { unsigned char TESWeather_Load(f3m_004fed60::Input*); };
 // pdb: TESWeather::Load | TESWeather.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)
+unsigned char f3_004ffdb0_Rec::TESWeather_Load(f3m_004fed60::Input* s)
 {
     if (s->TESFile_GetTESForm() != 0x35)
         return 0;
-    FUN_00454410(s);
+    TESForm_LoadForm_2(s);
     TESForm_SetInitialized(0);
     unsigned int tag;
     while ((tag = s->TESFile_GetTESChunk()) != 0) {
@@ -690,16 +690,16 @@ unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)
         case 0x41544144: {
             unsigned int n = s->unk25c;
             if (n == 0xf) {
-                s->FUN_00447d60(t + 0xb8, n);
+                s->TESFile_GetChunkData_2(t + 0xb8, n);
             } else if (n == 0xc) {
-                s->FUN_00447d60(t + 0xb8, n);
+                s->TESFile_GetChunkData_2(t + 0xb8, n);
                 memset(t + 0xc4, 0xff, 3);
             }
             break;
         }
         case 0x304d414e: {
             if (s->unk25c == 0xa0)
-                s->FUN_00447d60(t + 0xe0, 0xa0);
+                s->TESFile_GetChunkData_2(t + 0xe0, 0xa0);
             if (s->unk299) {
                 for (int i = 0; i < 10; i++)
                     for (int j = 0; j < 4; j++)
@@ -707,20 +707,20 @@ unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)
             }
             break;
         }
-        case 0x44414900: { unsigned int v = 0; s->FUN_00448800(&v); *(unsigned int*)(t + 0x1c) = v; break; }
-        case 0x44414902: { unsigned int v = 0; s->FUN_00448800(&v); *(unsigned int*)(t + 0x24) = v; break; }
-        case 0x44414903: { unsigned int v = 0; s->FUN_00448800(&v); *(unsigned int*)(t + 0x28) = v; break; }
-        case 0x44414904: { unsigned int v = 0; s->FUN_00448800(&v); *(unsigned int*)(t + 0x2c) = v; break; }
+        case 0x44414900: { unsigned int v = 0; s->TESFile_GetChunkData_3(&v); *(unsigned int*)(t + 0x1c) = v; break; }
+        case 0x44414902: { unsigned int v = 0; s->TESFile_GetChunkData_3(&v); *(unsigned int*)(t + 0x24) = v; break; }
+        case 0x44414903: { unsigned int v = 0; s->TESFile_GetChunkData_3(&v); *(unsigned int*)(t + 0x28) = v; break; }
+        case 0x44414904: { unsigned int v = 0; s->TESFile_GetChunkData_3(&v); *(unsigned int*)(t + 0x2c) = v; break; }
         case 0x44494445: {
             char* buf = (char*)_alloca(s->unk25c);
-            s->FUN_00447d60(buf, 0x200);
+            s->TESFile_GetChunkData_2(buf, 0x200);
             setID(buf);
             break;
         }
-        case 0x4c444f4d: FUN_00458210(t + 0xa0, s); break;
+        case 0x4c444f4d: TESModel_LoadModelChunk(t + 0xa0, s); break;
         case 0x444e424f: readBound(s); break;
         case 0x4d414e41: f3m_004fed60::TESTexture_LoadTextureChunk((void*)(t + 0x44), s); break;
-        case 0x44414901: case 0x4d414e4d: { unsigned int v = 0; s->FUN_00448800(&v); *(unsigned int*)(t + 0x20) = v; break; }
+        case 0x44414901: case 0x4d414e4d: { unsigned int v = 0; s->TESFile_GetChunkData_3(&v); *(unsigned int*)(t + 0x20) = v; break; }
         case 0x4d414e43: f3m_004fed60::TESTexture_LoadTextureChunk((void*)(t + 0x38), s); break;
         case 0x4d414e44: f3m_004fed60::TESTexture_LoadTextureChunk((void*)(t + 0x2c), s); break;
         case 0x4d414e42: f3m_004fed60::TESTexture_LoadTextureChunk((void*)(t + 0x50), s); break;
@@ -728,9 +728,9 @@ unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)
         case 0x4d414e47: f3m_004fed60::TESTexture_LoadTextureChunk((void*)(t + 0x68), s); break;
         case 0x4d414e4a: f3m_004fed60::TESTexture_LoadTextureChunk((void*)(t + 0x74), s); break;
         case 0x4d414e4b: f3m_004fed60::TESTexture_LoadTextureChunk((void*)(t + 0x80), s); break;
-        case 0x4d414e4f: s->FUN_00447d60(t + 0x5c, 4); break;
+        case 0x4d414e4f: s->TESFile_GetChunkData_2(t + 0x5c, 4); break;
         case 0x4d414e50: {
-            s->FUN_00447d60(t + 0x60, 0x40);
+            s->TESFile_GetChunkData_2(t + 0x60, 0x40);
             if (s->unk299) {
                 for (int i = 0; i < 4; i++)
                     for (int j = 0; j < 4; j++)
@@ -742,7 +742,7 @@ unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)
             int cnt = 6;
             if (s->unk25c != 0x18)
                 cnt = 4;
-            s->FUN_00447d60(t + 0xc8, 0x18);
+            s->TESFile_GetChunkData_2(t + 0xc8, 0x18);
             if (s->unk299) {
                 for (int i = 0; i < cnt; i++)
                     f3_004ffdb0_Swap32(&((unsigned int*)(t + 0xc8))[i]);
@@ -750,7 +750,7 @@ unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)
             break;
         }
         case 0x4d414e48: {
-            s->FUN_00447d60(t + 0x188, 0x38);
+            s->TESFile_GetChunkData_2(t + 0x188, 0x38);
             if (s->unk299) {
                 for (int i = 0; i < 14; i++)
                     f3_004ffdb0_Swap32(&((unsigned int*)(t + 0x188))[i]);
@@ -758,15 +758,15 @@ unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)
             break;
         }
         case 0x4d414e49: {
-            s->FUN_00447d60(t + 0x1c0, 0x130);
+            s->TESFile_GetChunkData_2(t + 0x1c0, 0x130);
             if (s->unk299) {
                 for (int i = 0; i < 2; i++)
-                    ((f3_004ffdb0_Sub98*)(t + 0x1c0 + i * 0x98))->FUN_00b10fe0();
+                    ((f3_004ffdb0_Sub98*)(t + 0x1c0 + i * 0x98))->ImageSpaceParameterData_Endian();
             }
             break;
         }
         case 0x4d414e4c: {
-            s->FUN_00447d60(t + 0x2f0, 4);
+            s->TESFile_GetChunkData_2(t + 0x2f0, 4);
             if (s->unk299)
                 f3_004ffdb0_Swap32((unsigned int*)(t + 0x2f0));
             break;
@@ -777,7 +777,7 @@ unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)
             // Fake match: a named copy in its own block. Its address goes to the list call, so the
             // copy is stored before the read call and shares the stack slot of the id temporaries.
             f3_004ffdb0_Pair* keep = e;
-            s->FUN_00447d60(e, 8);
+            s->TESFile_GetChunkData_2(e, 8);
             if (s->unk299) {
                 e->Endian();
             }

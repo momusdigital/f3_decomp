@@ -101,13 +101,13 @@ public:
 };
 
 // @f3 0x00584760
-void __cdecl FUN_005845b0(ObjE2F8* self, float time, int first, int second, int fourth, int fifth);
+void __cdecl GamePlayFormulas_GetActorWalkSpeed(ObjE2F8* self, float time, int first, int second, int fourth, int fifth);
 
 // pdb: GamePlayFormulas::GetActorSwimWalkSpeed | GamePlayFormulas.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: CombatFormulas::CalcHandToHandDamage)
 // pdb params: apActor, pWeap, pArmor, abNoWeapon, abIsNpc, abOverEncumbered
 void __cdecl FUN_00e2f8e0(ObjE2F8* self, float time, int second, int fourth, int fifth)
 {
-    FUN_005845b0(self, time, 0, second, fourth, fifth);
+    GamePlayFormulas_GetActorWalkSpeed(self, time, 0, second, fourth, fifth);
 }
 
 

@@ -3,7 +3,7 @@
 #include "nidevimageconverter_decls.h"
 
 // @f3 0x00844be0
-struct ImagePaletteSetter { void FUN_00841050(NiPalette*); };
+struct ImagePaletteSetter { void NiPointer_OperatorAssign_7(NiPalette*); };
 struct PaletteAssigner { void FUN_00855ff0(const NiPalette&); };
 void __cdecl FUN_008439e0(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*, const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*, const NiDevImageConverter::PixelFormatBitLayout&);
 void __cdecl FUN_00844500(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*, const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*, const NiDevImageConverter::PixelFormatBitLayout&);
@@ -55,7 +55,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
         if (src.m_spPalette)
         {
             if (!dst.m_spPalette)
-                ((ImagePaletteSetter*)&dst)->FUN_00841050(new NiPalette(*src.m_spPalette));
+                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(*src.m_spPalette));
             else
                 ((PaletteAssigner*)(NiPalette*)dst.m_spPalette)->FUN_00855ff0(*src.m_spPalette);
         }
@@ -95,7 +95,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
             if (!src.m_spPalette)
                 return false;
             if (!dst.m_spPalette)
-                ((ImagePaletteSetter*)&dst)->FUN_00841050(new NiPalette(*src.m_spPalette));
+                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(*src.m_spPalette));
             else
                 ((PaletteAssigner*)(NiPalette*)dst.m_spPalette)->FUN_00855ff0(*src.m_spPalette);
             NiPalette* palette = dst.m_spPalette;
@@ -129,7 +129,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
             if (!src.m_spPalette)
                 return false;
             unsigned paletteCount;
-            ((ImagePaletteSetter*)&dst)->FUN_00841050(new NiPalette(false, 16, src.GetPalette()->GetEntries(paletteCount)));
+            ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(false, 16, src.GetPalette()->GetEntries(paletteCount)));
             return true;
         }
     }
@@ -158,7 +158,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
             if (!src.m_spPalette)
                 return false;
             if (!dst.m_spPalette)
-                ((ImagePaletteSetter*)&dst)->FUN_00841050(new NiPalette(*src.m_spPalette));
+                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(*src.m_spPalette));
             else
                 ((PaletteAssigner*)(NiPalette*)dst.m_spPalette)->FUN_00855ff0(*src.m_spPalette);
             NiPalette* palette = dst.m_spPalette;
@@ -194,7 +194,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
             if (!src.m_spPalette)
                 return false;
             unsigned paletteCount;
-            ((ImagePaletteSetter*)&dst)->FUN_00841050(new NiPalette(false, 256, src.GetPalette()->GetEntries(paletteCount)));
+            ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(false, 256, src.GetPalette()->GetEntries(paletteCount)));
             return true;
         }
     }
@@ -580,13 +580,13 @@ void __cdecl FUN_00a79e20(unsigned int width, unsigned int height, unsigned int,
 
 struct FUN_00a77980_shell
 {
-    unsigned char FUN_00a77980(int value);
+    unsigned char NiPixelFormat_GetBits(int value);
 };
 
 // Scans four int entries at offset 0x14 for value and returns the byte at offset 0x1c + i*12 for the matching entry, else 0.
 // @fnv 0x00a77980
 // pdb: NiPixelFormat::GetBits | NiDevImageConverter.obj | tesv_win, call_seq, medium
-unsigned char FUN_00a77980_shell::FUN_00a77980(int value)
+unsigned char FUN_00a77980_shell::NiPixelFormat_GetBits(int value)
 {
     unsigned int i = 0;
     int* p = reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x14);
@@ -1316,7 +1316,7 @@ const NiPixelFormat* __stdcall NiDevImageConverter_FindClosestPixelFormatDX9(con
             if (static_cast<const PixelFormat_a786e0&>(dest).FUN_00a77940())
                 alpha = dest.m_eFormat == NiPixelFormat::FORMAT_PALALPHA;
             else
-                alpha = reinterpret_cast<FUN_00a77980_shell*>(const_cast<NiPixelFormat*>(&dest))->FUN_00a77980(3) > 0;
+                alpha = reinterpret_cast<FUN_00a77980_shell*>(const_cast<NiPixelFormat*>(&dest))->NiPixelFormat_GetBits(3) > 0;
             if (dest.IsField4InRange())
                 alpha = true;
             if (prefs.m_eAlphaFormat == 1)
@@ -1503,9 +1503,10 @@ struct Format_a79310
 
 // Expands 4-bit packed palette indices into 32-bit colors using the palette and format masks, writes them to pDst, and frees the temporary buffer.
 // @fnv 0x00a79310
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDevImageConverter::ConvertPALA4To32 | NiDevImageConverter.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: uiWidth, uiHeight, uiDestSize, pucDest, pkSrcPal, kDestBits, pucSrc, kSrcBits
-void __cdecl FUN_00a79310(unsigned int uiWidth, unsigned int uiHeight, unsigned int uiUnused, unsigned int* pDst,
+void __cdecl NiDevImageConverter_ConvertPALA4To32(unsigned int uiWidth, unsigned int uiHeight, unsigned int uiUnused, unsigned int* pDst,
                           Palette_a79310* pkPalette, Format_a79310* pkFormat, const unsigned char* pSrc)
 {
     PalEntry_a79310* pkEntries = pkPalette->m_pkEntryArray;
@@ -3808,7 +3809,7 @@ extern int DAT_00ff0000;
 // @f3 0x00844850
 // pdb: NiDevImageConverter::ConvertRGB24To24 | NiDevImageConverter.obj | fnv360_0822_retail, objrun, medium
 // pdb params: uiWidth, uiHeight, uiDestSize, pucDest, pkSrcPal, kDestBits, pucSrc, kSrcBits
-void __cdecl FUN_00a7a160(unsigned int uiWidth, unsigned int uiHeight, unsigned int, unsigned char* pDst,
+void __cdecl NiDevImageConverter_ConvertRGB24To24(unsigned int uiWidth, unsigned int uiHeight, unsigned int, unsigned char* pDst,
                           const NiPalette*, const NiDevImageConverter::PixelFormatBitLayout& kSrcBits,
                           const unsigned char* pSrc, const NiDevImageConverter::PixelFormatBitLayout&)
 {
@@ -3945,7 +3946,7 @@ NiPixelData* NiDevImageConverterEx::NiDevImageConverter_ConvertPixelData(const N
     NiPointer<NiPixelData> spMipmap;
     const NiPixelData* mipSource = 0;
     if (bWithMipmaps && pkSrc->m_uiMipmapLevels <= 1 && IsPowerOf2(pkSrc->GetWidth()) &&
-        FUN_00a77920(pkSrc->GetHeight()) &&
+        NiIsPowerOf2(pkSrc->GetHeight()) &&
         (kDstFmt.GetFormat() == NiPixelFormat::FORMAT_RGB || kDstFmt.GetFormat() == NiPixelFormat::FORMAT_RGBA ||
          kDstFmt.GetFormat() == NiPixelFormat::FORMAT_BUMP || kDstFmt.GetFormat() == NiPixelFormat::FORMAT_BUMPLUMA))
     {

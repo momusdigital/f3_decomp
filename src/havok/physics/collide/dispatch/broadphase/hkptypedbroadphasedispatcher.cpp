@@ -73,14 +73,14 @@ struct HandlerCF7080
 struct DispatcherCF7080
 {
     HandlerCF7080* m_handlers[8][8];
-    void FUN_00cf7080(PairCF7080* pairs, int numPairs, const FilterCF7080* filter);
+    void hkpTypedBroadPhaseDispatcher_addPairs(PairCF7080* pairs, int numPairs, const FilterCF7080* filter);
 };
 
 // Iterates over collision pairs, filters them with filter->IsCollisionEnabled, and forwards accepted pairs to the handler for each type combination.
 // @fnv 0x00cf7080
 // pdb: hkpTypedBroadPhaseDispatcher::addPairs | hkpTypedBroadPhaseDispatcher.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: newPairs, numNewPairs, filter
-void DispatcherCF7080::FUN_00cf7080(PairCF7080* pairs, int numPairs, const FilterCF7080* filter)
+void DispatcherCF7080::hkpTypedBroadPhaseDispatcher_addPairs(PairCF7080* pairs, int numPairs, const FilterCF7080* filter)
 {
     while (--numPairs >= 0)
     {
@@ -118,7 +118,7 @@ struct HashTableBase
     HashEntry* entries;
     int count;
     int capacity;
-    void FUN_00cb1b80(void* handle, int length);
+    void InitSetting_iMineDisarmExperience(void* handle, int length);
     int FUN_00cb1c60(unsigned int first, unsigned int second);
     void InsertKeyValue(void* allocator, unsigned int first, unsigned int second, __int64 value);
     void FUN_00cb1d20(int index);
@@ -158,7 +158,7 @@ struct GlobalPool
 };
 extern "C" void* __cdecl FUN_00c85750();
 unsigned int __cdecl FUN_00cb1810(int);
-void __cdecl FUN_00c908c0(void* allocator, EdgeArray* array, int length, int elementSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, EdgeArray* array, int length, int elementSize);
 
 template <typename T> static __forceinline void Swap(T& x, T& y)
 {
@@ -184,7 +184,7 @@ static void ShrinkEdges(EdgeArray* array, int size, void* allocator)
         int newCap = cap * 2;
         if (size >= newCap)
             newCap = size;
-        FUN_00c908c0(allocator, array, newCap, 8);
+        InitSetting_iMaxArrowsInQuiver(allocator, array, newCap, 8);
     }
     array->count = size;
 }
@@ -252,7 +252,7 @@ template <typename T> inline T min2(T x, T y)
 
 namespace hkArrayUtil {
 // grows the array to at least numElem elements
-void __cdecl FUN_00901e90(void* array, int numElem, int sizeElem);
+void __cdecl hkArrayUtil__reserve(void* array, int numElem, int sizeElem);
 }  // namespace hkArrayUtil
 
 template <typename T> struct hkArray
@@ -271,7 +271,7 @@ template <typename T> struct hkArray
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::FUN_00901e90(this, newSize, sizeof(T));
+            hkArrayUtil::hkArrayUtil__reserve(this, newSize, sizeof(T));
         }
     }
     void setSize(int n)
@@ -343,14 +343,14 @@ template <typename T> struct hkPointerMapBase
     typedef class Dummy* Iterator;
 
     // sets the map up in preallocated memory
-    hkPointerMapBase* FUN_009226b0(void* ptr, int sizeInBytes);
+    hkPointerMapBase* hkMapBase_Constructor(void* ptr, int sizeInBytes);
     // frees the storage unless it was preallocated
     void FUN_00922e40();
     // memory needed for numOfKeys keys
-    static int __cdecl FUN_009226f0(int numOfKeys);
-    Iterator FUN_009229f0(T key) const;  // findKey
-    void FUN_00922910(T key, T val);     // insert
-    void FUN_00922a80(Iterator it);      // remove
+    static int __cdecl hkMapBase_getSizeInBytesFor(int numOfKeys);
+    Iterator hkMapBase_findKey_2(T key) const;  // findKey
+    void hkMapBase_insert_2(T key, T val);     // insert
+    void hkMapBase_remove_2(Iterator it);      // remove
 
     T getValue(Iterator it) const { return m_elem[(int)it + m_hashMod + 1]; }
     void setValue(Iterator it, T val) { m_elem[(int)it + m_hashMod + 1] = val; }
@@ -392,7 +392,7 @@ inline hkUint64 orderedKey(const hkpBroadPhaseHandlePair& pair)
 
 // pdb: hkpTypedBroadPhaseDispatcher::removeDuplicates | hkpTypedBroadPhaseDispatcher.obj | fnv360_0822_retail, caller, medium
 // pdb params: newPairs, delPairs
-void __cdecl FUN_00cf7130(EdgeArray* apEdgesA, EdgeArray* apEdgesB)
+void __cdecl hkpTypedBroadPhaseDispatcher_removeDuplicates(EdgeArray* apEdgesA, EdgeArray* apEdgesB)
 {
     using namespace f3m_00984d00;
     // the unit's EdgeArray has the layout of hkArray<hkpBroadPhaseHandlePair>
@@ -427,16 +427,16 @@ void __cdecl FUN_00cf7130(EdgeArray* apEdgesA, EdgeArray* apEdgesB)
     }
     else
     {
-        int memSize = hkPointerMapBase<hkUint64>::FUN_009226f0(newPairs.getSize());
+        int memSize = hkPointerMapBase<hkUint64>::hkMapBase_getSizeInBytesFor(newPairs.getSize());
         char* buffer = (char*)hkThreadMemory::getInstance().allocateStack(memSize);
         hkPointerMapBase<hkUint64> map;
-        map.FUN_009226b0(buffer, memSize);
+        map.hkMapBase_Constructor(buffer, memSize);
 
         // count every new pair; a repeated one is taken out of newPairs right away
         for (int i = 0; i < newPairs.getSize(); i++)
         {
             hkUint64 key = orderedKey(newPairs[i]);
-            hkPointerMapBase<hkUint64>::Iterator it = map.FUN_009229f0(key);
+            hkPointerMapBase<hkUint64>::Iterator it = map.hkMapBase_findKey_2(key);
             if (map.isValid(it))
             {
                 map.setValue(it, map.getValue(it) + 1);
@@ -444,7 +444,7 @@ void __cdecl FUN_00cf7130(EdgeArray* apEdgesA, EdgeArray* apEdgesB)
             }
             else
             {
-                map.FUN_00922910(key, (i << 8) | 1);
+                map.hkMapBase_insert_2(key, (i << 8) | 1);
             }
         }
 
@@ -453,7 +453,7 @@ void __cdecl FUN_00cf7130(EdgeArray* apEdgesA, EdgeArray* apEdgesB)
         for (int j = 0; j < delPairs.getSize(); j++)
         {
             hkUint64 key = orderedKey(delPairs[j]);
-            hkPointerMapBase<hkUint64>::Iterator it = map.FUN_009229f0(key);
+            hkPointerMapBase<hkUint64>::Iterator it = map.hkMapBase_findKey_2(key);
             if (map.isValid(it))
             {
                 hkUint64 val = map.getValue(it);
@@ -463,7 +463,7 @@ void __cdecl FUN_00cf7130(EdgeArray* apEdgesA, EdgeArray* apEdgesB)
                 }
                 else
                 {
-                    map.FUN_00922a80(it);
+                    map.hkMapBase_remove_2(it);
                     newPairs[(hkUint32)val >> 8].m_a = 0;
                 }
             }

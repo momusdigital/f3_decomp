@@ -34,16 +34,16 @@ void FUN_009360c0(void* dst, Obj* src) {
 
 // @f3 0x00934030
 namespace f3m_00934030 {
-struct Node { int FUN_0093d900(); };
+struct Node { int hkClassMember_getSizeInBytes(); };
 struct __declspec(align(8)) Key {
     void *data;
     Node *node;
     void FUN_0093d600(void *, const char *);
     int *FUN_0093d6b0(int);
     char *FUN_0093d690(int);
-    char *FUN_0093d700(int);
+    char *hkClassMemberAccessor_asInt8(int);
     Node *FUN_0093d790();
-    void *FUN_0093d660();
+    void *hkClassMemberAccessor_getAddress();
 };
 void FUN_009234e0(void *, void *, int);
 // pdb: hkDataObjectNative::asInt | hkDataObjectNative.obj | tesv_win, caller_sim, low
@@ -60,15 +60,15 @@ void FUN_00934030(void *a, void *b)
     y.FUN_0093d600(first, "randomStartState");
     x.FUN_0093d600(other, "startStateMode");
     if (*y.FUN_0093d690(0))
-        *x.FUN_0093d700(0) = 3;
+        *x.hkClassMemberAccessor_asInt8(0) = 3;
     else {
         z.FUN_0093d600(first, "enterStartStateOnActivate");
         if (!*z.FUN_0093d690(0))
-            *x.FUN_0093d700(0) = 1;
+            *x.hkClassMemberAccessor_asInt8(0) = 1;
     }
     x.FUN_0093d600(first, "globalTransitions");
     z.FUN_0093d600(other, "globalTransitions");
-    FUN_009234e0(z.FUN_0093d660(), x.FUN_0093d660(), x.FUN_0093d790()->FUN_0093d900());
+    FUN_009234e0(z.hkClassMemberAccessor_getAddress(), x.hkClassMemberAccessor_getAddress(), x.FUN_0093d790()->hkClassMember_getSizeInBytes());
 }
 }   // namespace f3m_00934030
 
@@ -180,13 +180,13 @@ class Body : public BodyBase
 public:
     hkVector4 m_offset;
 
-    void FUN_008fe910(hkVector4& p);
-    hkVector4& FUN_00925970(hkVector4& p);
+    void bhkRigidBody_GetPosition(hkVector4& p);
+    hkVector4& bhkRigidBodyT_GetPosition(hkVector4& p);
 };
 
 // pdb: bhkRigidBodyT::GetPosition | bhkRigidBodyT.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arPos
-hkVector4& Body::FUN_00925970(hkVector4& p)
+hkVector4& Body::bhkRigidBodyT_GetPosition(hkVector4& p)
 {
     if (this && unk08)
     {
@@ -194,7 +194,7 @@ hkVector4& Body::FUN_00925970(hkVector4& p)
         getRotation(q);
         hkVector4 v;
         v.setRotatedDir(q, m_offset);
-        FUN_008fe910(p);
+        bhkRigidBody_GetPosition(p);
         p.sub4(v);
     }
     else

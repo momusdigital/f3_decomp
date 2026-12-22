@@ -24,7 +24,7 @@ void FUN_00714b50(int);
 void FUN_00714b80(int);
 void FUN_00714bf0(int);
 void FUN_00b985f0(int);
-void FUN_004eb510(int);
+void BSRenderState_RestoreUserClipPlaneEnables(int);
 void FUN_004ecb40(unsigned int);
 void FUN_004eced0(unsigned int);
 
@@ -749,7 +749,7 @@ void FUN_00b98610(int state, int value)
         FUN_00714b80(value);
         break;
     case 152:
-        FUN_004eb510(value);
+        BSRenderState_RestoreUserClipPlaneEnables(value);
         break;
     case 53:
         FUN_00714b20(value);

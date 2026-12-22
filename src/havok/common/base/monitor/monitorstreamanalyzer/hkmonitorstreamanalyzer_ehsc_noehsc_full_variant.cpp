@@ -160,7 +160,7 @@ inline AudioMgr* audio()
     return (AudioMgr*)FUN_00c85750();
 }
 
-extern "C" void __cdecl FUN_00c908c0(hkMemoryAllocator* alloc, void* arr, int capacity, int elemSize);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator* alloc, void* arr, int capacity, int elemSize);
 
 extern float DAT_011bdd84;
 
@@ -186,14 +186,14 @@ struct hkArrayChar
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(&alloc, this, n < cap ? cap : n, 1);
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, n < cap ? cap : n, 1);
         }
     }
 };
 
 }  // namespace fnv_00e0f800
 
-void __cdecl FUN_00cc0410(void* stream, const char* format, ...);
+void __cdecl hkOstream_printf(void* stream, const char* format, ...);
 
 extern "C" void __cdecl FUN_00cb1280(void* dst, int c, int n);
 
@@ -303,7 +303,7 @@ struct __declspec(align(64)) LineBuf_e0c8e0
 
 int __cdecl FUN_00cb0fa0(int a, int b);
 
-void __cdecl FUN_00c908c0(S_e0ce00_Alloc* alloc, void* array, int count, int size);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_e0ce00_Alloc* alloc, void* array, int count, int size);
 struct TempArray830
 {
     void** data;
@@ -321,7 +321,7 @@ struct TempArray830
             int newCap = cap * 2;
             if (count >= newCap)
                 newCap = count;
-            FUN_00c908c0(&heap, this, newCap, 4);
+            InitSetting_iMaxArrowsInQuiver(&heap, this, newCap, 4);
         }
     }
     void release()
@@ -332,36 +332,36 @@ struct TempArray830
             heap.v10(data, (capacity & 0x3fffffff) * 4);
     }
 };
-void __cdecl FUN_00c908c0(S_e0ce00_Alloc* alloc, void* array, int count, int size);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_e0ce00_Alloc* alloc, void* array, int count, int size);
 
-struct FUN_00e0d000;
+struct hkMonitorStreamAnalyzer_Node_Constructor;
 struct FUN_00e0d000Array
 {
-    FUN_00e0d000* data;
+    hkMonitorStreamAnalyzer_Node_Constructor* data;
     int size;
     int capacity;
     FUN_00e0d000Array() : data(0), size(0), capacity(0x80000000)
     {}
-    FUN_00e0d000& AllocatePair();
+    hkMonitorStreamAnalyzer_Node_Constructor& AllocatePair();
 };
-struct FUN_00e0d000
+struct hkMonitorStreamAnalyzer_Node_Constructor
 {
     float values[8];
     unsigned short counts[8];
-    FUN_00e0d000** children;
+    hkMonitorStreamAnalyzer_Node_Constructor** children;
     int childCount;
     int childCapacity;
     int unk3c;
     int unk40;
     int unk44;
-    FUN_00e0d000* linked;
+    hkMonitorStreamAnalyzer_Node_Constructor* linked;
     const char* name;
     int flags;
     int unk54;
-    FUN_00e0d000() : children(0), childCount(0), childCapacity(0x80000000)
+    hkMonitorStreamAnalyzer_Node_Constructor() : children(0), childCount(0), childCapacity(0x80000000)
     {}
-    FUN_00e0d000(int, const char*, int);
-    __forceinline void accumulate(const FUN_00e0d000& src)
+    hkMonitorStreamAnalyzer_Node_Constructor(int, const char*, int);
+    __forceinline void accumulate(const hkMonitorStreamAnalyzer_Node_Constructor& src)
     {
         for (int i = 0; i < 8; ++i)
         {
@@ -383,15 +383,15 @@ struct FUN_00e0d000Router : S_e0ce00_Router
         return *statsHeap;
     }
 };
-struct FUN_00e0d000Total : FUN_00e0d000
+struct FUN_00e0d000Total : hkMonitorStreamAnalyzer_Node_Constructor
 {
     FUN_00e0d000Array linkedFUN_00e0d000;
     FUN_00e0d000Array childFUN_00e0d000;
-    FUN_00e0d000Total() : FUN_00e0d000(0, 0, 0)
+    FUN_00e0d000Total() : hkMonitorStreamAnalyzer_Node_Constructor(0, 0, 0)
     {}
 };
 int __cdecl FUN_00cb0fa0(const char*, const char*);
-void __cdecl FUN_00c908c0(FUN_00e0d000Heap*, FUN_00e0d000Array*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(FUN_00e0d000Heap*, FUN_00e0d000Array*, int, int);
 
 struct hkBool
 {
@@ -494,8 +494,8 @@ struct DumpRouter
         return *allocator;
     }
 };
-void __cdecl FUN_00c908c0(S_e0ce00_Alloc*, void*, int, int);
-void __cdecl FUN_00cc0410(void*, const char*, ...);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_e0ce00_Alloc*, void*, int, int);
+void __cdecl hkOstream_printf(void*, const char*, ...);
 struct FUN_00e108b0
 {
     char* data;
@@ -509,7 +509,7 @@ struct FUN_00e108b0
             int c = (capacity & 0x3fffffff) * 2;
             if (c <= n)
                 c = n;
-            FUN_00c908c0(&a, this, c, 1);
+            InitSetting_iMaxArrowsInQuiver(&a, this, c, 1);
         }
     }
     void reserve(int n)
@@ -588,11 +588,11 @@ struct AggObj
     int unk4c;
     int unk50;
     int unk54;
-    AggObj* FUN_00e0d000(int a, const char* name, int b);
+    AggObj* hkMonitorStreamAnalyzer_Node_Constructor(int a, const char* name, int b);
     void ClearItems();
 };
 int __cdecl ext_init(int, const char*, int);
-AggObj* AggObj::FUN_00e0d000(int a, const char* name, int b)
+AggObj* AggObj::hkMonitorStreamAnalyzer_Node_Constructor(int a, const char* name, int b)
 {
     unk00 = ext_init(a, name, b);
     return this;
@@ -607,7 +607,7 @@ struct Alloc2
 };
 int __cdecl FUN_00cb0fa0(const char*, const char*);
 
-void __cdecl FUN_00c908c0(Alloc2* alloc, void* arr, int count, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(Alloc2* alloc, void* arr, int count, int elemSize);
 extern "C" void __cdecl FUN_00cb1280(void* dst, int c, int n);
 
 struct TypeMap
@@ -663,7 +663,7 @@ struct FUN_00e0cc90_cls
     int m_iArrayLength;       // +0x0c
     int unk10;
     int m_iFallback;  // +0x14
-    int FUN_00e0cc90(int arg);
+    int hkMonitorStreamColorTable_findColor(int arg);
 };
 
 struct S00e0d180_Node;
@@ -874,7 +874,7 @@ struct ReportRouter
         return *nodeHeap;
     }
 };
-void __cdecl FUN_00c908c0(ReportHeap*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(ReportHeap*, void*, int, int);
 struct ReportArray
 {
     ReportNode** data;
@@ -891,7 +891,7 @@ struct ReportArray
             int next = cap * 2;
             if (n >= next)
                 next = n;
-            FUN_00c908c0(&heap, this, next, 4);
+            InitSetting_iMaxArrowsInQuiver(&heap, this, next, 4);
         }
     }
     void release()
@@ -904,9 +904,9 @@ struct ReportArray
 };
 bool __cdecl FUN_00e10740(ReportNode*, ReportNode*);
 void __cdecl FUN_00e10760(ReportNode**, int, int, bool(__cdecl*)(ReportNode*, ReportNode*));
-void __cdecl FUN_00e0f880(FUN_00e0d000*, ReportMap*);
+void __cdecl FUN_00e0f880(hkMonitorStreamAnalyzer_Node_Constructor*, ReportMap*);
 // @fnv 0x00e0fc50
-volatile FUN_00e0d000* reportRoot;
+volatile hkMonitorStreamAnalyzer_Node_Constructor* reportRoot;
 void* volatile reportStream;
 float reportThreshold;
 
@@ -971,11 +971,11 @@ struct FUN_00e0d000_cls
     int m_i50;
     int m_i54;
 
-    FUN_00e0d000_cls* FUN_00e0d000(OwnerNode* apOwner, int aiA, int aiB);
+    FUN_00e0d000_cls* hkMonitorStreamAnalyzer_Node_Constructor(OwnerNode* apOwner, int aiA, int aiB);
 };
 
 // @fnv 0x00e0d000
-FUN_00e0d000_cls* FUN_00e0d000_cls::FUN_00e0d000(OwnerNode* apOwner, int aiA, int aiB)
+FUN_00e0d000_cls* FUN_00e0d000_cls::hkMonitorStreamAnalyzer_Node_Constructor(OwnerNode* apOwner, int aiA, int aiB)
 {
     m_i30 = 0;
     m_i34 = 0;
@@ -1036,7 +1036,7 @@ struct FUN_00e0d640_hold
     int u3;
     FUN_00e0d640_alloc* m_pAllocationContext;
 };
-void FUN_00cc0410(FUN_00e0d640_buf* b, const char* fmt, ...);
+void hkOstream_printf(FUN_00e0d640_buf* b, const char* fmt, ...);
 FUN_00e0d640_hold* FUN_00c85750();
 
 }  // namespace fnv_00e0d640
@@ -1152,7 +1152,7 @@ struct S00e0e4e0_Node
     S00e0e4e0_NodeArr m_children;
 };
 
-void __cdecl FUN_00c908c0(S_e0ce00_Alloc* alloc, void* arr, int n, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_e0ce00_Alloc* alloc, void* arr, int n, int elemSize);
 static __forceinline void S00e0e4e0_push(S00e0e4e0_PArr* out, void* v)
 {
     S_e0ce00_Alloc& a = FUN_00c85750()->heap();
@@ -1167,7 +1167,7 @@ int __cdecl FUN_00e0da00(int row, int col, const S00e0e4e0_NodeArr& nodes, int h
 
 __declspec(nothrow) S_e0ce00_Router* __cdecl FUN_00c85750();
 __declspec(nothrow) void __cdecl ResizeAudioStream(S_e0ce00_Alloc*, void*, int);
-__declspec(nothrow) void __cdecl FUN_00c908c0(S_e0ce00_Alloc*, void*, int, int);
+__declspec(nothrow) void __cdecl InitSetting_iMaxArrowsInQuiver(S_e0ce00_Alloc*, void*, int, int);
 __declspec(nothrow) int __cdecl FUN_00cb0fa0(const char*, const char*);
 struct StatsHeap
 {
@@ -1242,7 +1242,7 @@ struct RecordArray
             int newCap = cap * 2;
             if (count >= newCap)
                 newCap = count;
-            FUN_00c908c0(&heap, this, newCap, 12);
+            InitSetting_iMaxArrowsInQuiver(&heap, this, newCap, 12);
         }
         size = count;
     }
@@ -1275,7 +1275,7 @@ struct S00e0ee00_Children
             int grown = capacity * 2;
             if (n >= grown)
                 grown = n;
-            FUN_00c908c0(&alloc, this, grown, 4);
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, grown, 4);
         }
         m_iElementCount = n;
     }
@@ -1309,7 +1309,7 @@ struct S_00e0f710_Router
 };
 
 S_00e0f710_Router* __cdecl FUN_00c85750() throw();
-int __cdecl FUN_00c908c0(S_00e0f710_Heap& heap, void* arr, int newCap, int elemSize);
+int __cdecl InitSetting_iMaxArrowsInQuiver(S_00e0f710_Heap& heap, void* arr, int newCap, int elemSize);
 
 struct S_00e0f710_Elem
 {
@@ -1454,7 +1454,7 @@ template <class T> struct NodeTickArray : NodeTickArrayBase<T>
     {
         S_e0ce00_Alloc& alloc = FUN_00c85750()->heap();
         if (capacity() < count)
-            FUN_00c908c0(&alloc, this, count, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, count, sizeof(T));
     }
     __forceinline ~NodeTickArray()
     {
@@ -1599,7 +1599,7 @@ struct TempArray {
 };
 
 // pdb: getNodeSampledAtTick | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_seq, medium
-static int __cdecl FUN_00a8d480(
+static int __cdecl getNodeSampledAtTick(
     StreamInfo* info, int row, int col, const StreamNodeList& nodes, int height, float range, float value)
 {
     float step = range / height;
@@ -1644,7 +1644,7 @@ int __cdecl PickSampleAtScreenPos(
     ComputeStreamRanges(roots, layout, entries, &visibleRange, &startTimes);
     StreamNode*& selectedRoot = roots[stream];
     StreamInfo* selectedInfo = entries->m_data[stream].m_info;
-    return FUN_00a8d480(
+    return getNodeSampledAtTick(
         selectedInfo, page, x - legend,
         reinterpret_cast<StreamNodeList&>(selectedRoot->m_children),
         visibleWidth, visibleRange, startTimes[page]);

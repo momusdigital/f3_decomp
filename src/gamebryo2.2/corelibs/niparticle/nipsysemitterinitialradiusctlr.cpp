@@ -62,12 +62,13 @@ class NiPSysOwnerC2B
 {
   public:
     void CopyMemberData(NiPSysBaseC2B* pkDest, void* pvProcess);
-    NiPSysBaseC2B* FUN_00c2b780(void* pvProcess);
+    NiPSysBaseC2B* NiPSysEmitterInitialRadiusCtlr_CreateClone(void* pvProcess);
 };
 
 // @fnv 0x00c2b780
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysEmitterInitialRadiusCtlr::CreateClone | NiPSysEmitterInitialRadiusCtlr.obj | tesv_win, caller_sim, low
-NiPSysBaseC2B* NiPSysOwnerC2B::FUN_00c2b780(void* pvProcess)
+NiPSysBaseC2B* NiPSysOwnerC2B::NiPSysEmitterInitialRadiusCtlr_CreateClone(void* pvProcess)
 {
     NiPSysDerivedC2B* pkClone = new NiPSysDerivedC2B;
     CopyMemberData(pkClone, pvProcess);

@@ -403,7 +403,7 @@ BSShader* BSShaderNoLighting::CreateShader()
                                                         pDecl8, pDecl9, pDecl10, pDecl11);
     shader->Initialize();
     shader->InitializeShaderData();
-    shader->FUN_00bc77e0();
+    shader->BSShaderNoLighting_LoadStagesAndPasses();
     shader->vfn_11c();
     shader->UseShaderDeclaration(pDecl0);
     return shader;
@@ -467,7 +467,7 @@ void BSShaderNoLighting::PrepareShaderPass(const NiPropertyState* properties)
     if ((unsigned int)(pass - 82) <= 5)
         CopyEntriesToGlobalBuffer(geometry, geometry->GetWorldTransform());
     UpdateGlobalMatrix(properties);
-    FUN_00bc7100();
+    BSShaderNoLighting_SetupGeometryConstants_WaterFog();
     UpdateMaterialColor(property, material);
     if ((unsigned int)(pass - 86) <= 1)
     {
@@ -508,9 +508,9 @@ void BSShaderNoLighting::PrepareShaderPass(const NiPropertyState* properties)
                                                  geometry->GetWorldTransform(), *bound, 0, true);
     }
     if (!((property->ulFlags[1] & 1) > 0))
-        FUN_00b97e30(0, 0);
+        BSRenderState_SetZWriteEnable(0, 0);
     if (!((property->ulFlags[0] & 0x80000000) > 0))
-        FUN_00b97de0(0, 0);
+        BSRenderState_SetZEnable(0, 0);
     NiWireframeProperty* wire = (NiWireframeProperty*)properties->m_spProperties[4];
     if (wire && (wire->m_uiObjectFlags & 1))
         m_pRenderState->SetWireframeProperty(wire);
@@ -622,7 +622,7 @@ struct DummyRenderer
 // @fnv 0x00bc8f20
 // pdb: BSShaderNoLighting::SetupBoneMatrices | BSShaderNoLighting.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: apGeometry, apSkin, apPartition, apBuffData, apState, apEffects, aWorld, aWorldBound
-int __fastcall FUN_00bc8f20(char* this_ptr, int edx_unused, int aiUnused, char* arg2, char* arg3, int arg4, int arg5,
+int __fastcall BSShaderNoLighting_SetupBoneMatrices(char* this_ptr, int edx_unused, int aiUnused, char* arg2, char* arg3, int arg4, int arg5,
                             int arg6, int arg7, int arg8)
 {
     if (arg3)
@@ -709,7 +709,7 @@ void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 
 // @fnv 0x00bc9390
 // pdb: BSShaderNoLighting::`scalar deleting destructor' | BSShaderNoLighting.obj | fnv360_0822_retail, objrun, high
-FUN_00bc9390_obj* __fastcall FUN_00bc9390(FUN_00bc9390_obj* self, int unused, unsigned int flags)
+FUN_00bc9390_obj* __fastcall BSShaderNoLighting_ScalarDeletingDestructor(FUN_00bc9390_obj* self, int unused, unsigned int flags)
 {
     self->DestroyShaderNoLighting();
     if (flags & 1)
@@ -775,12 +775,12 @@ struct FUN_00bc7100_t
 {
     char pad[0x174];
     NLPass* pPass;
-    void FUN_00bc7100();
+    void BSShaderNoLighting_SetupGeometryConstants_WaterFog();
 };
 // If DAT_011f91e4 is in [0x2d8,0x2ef], enables pPass and writes DAT_011f9618 and the plane normal/distance into DAT_01202148 and DAT_01202158.
 // @fnv 0x00bc7100
 // pdb: BSShaderNoLighting::SetupGeometryConstants_WaterFog | BSShaderNoLighting.obj | fnv360_0822_retail, call_gap, medium
-void FUN_00bc7100_t::FUN_00bc7100()
+void FUN_00bc7100_t::BSShaderNoLighting_SetupGeometryConstants_WaterFog()
 {
     if (DAT_011f91e4 >= 0x2d8 && DAT_011f91e4 <= 0x2ef)
     {
@@ -827,9 +827,9 @@ struct FNVFlagOwner
     FNVFlagOther* m_pOther;
 };
 
-void __cdecl FUN_00b98480(unsigned int, unsigned int);
-void __cdecl FUN_00b97e30(unsigned int, unsigned int);
-void __cdecl FUN_00b97de0(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetWireframeEnable(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetZWriteEnable(unsigned int, unsigned int);
+void __cdecl BSRenderState_SetZEnable(unsigned int, unsigned int);
 void __cdecl UpdateRendererStateCount(unsigned int, unsigned int);
 
 // Checks flag bits on owner's target and other objects and calls the corresponding flag update functions when bits are set or clear.
@@ -841,15 +841,15 @@ void __stdcall UpdateFlagStates(FNVFlagOwner* owner)
     FNVFlagTarget* target = owner->m_pFlagTarget;
     if (target != 0 && (target->m_flags24 & 0x10000) > 0)
     {
-        FUN_00b98480(0, 0);
+        BSRenderState_SetWireframeEnable(0, 0);
     }
     if ((target->m_flags24 & 1) <= 0)
     {
-        FUN_00b97e30(1, 0);
+        BSRenderState_SetZWriteEnable(1, 0);
     }
     if ((target->m_flags20 & 0x80000000u) <= 0)
     {
-        FUN_00b97de0(1, 0);
+        BSRenderState_SetZEnable(1, 0);
     }
     FNVFlagOther* other = owner->m_pOther;
     if (other != 0 && (other->m_flags18 & 1) != 0)
@@ -874,9 +874,9 @@ void __cdecl AddToTwoCounters(int, int, int);
 struct ShaderDispatcher
 {
     void DispatchShaderProperty(ShaderPropertyFlags** property);
-    void FUN_00be1ff0(ShaderPropertyFlags** property);
+    void BSShader_SetupGeometryAlphaBlending(ShaderPropertyFlags** property);
 };
-// Checks the shader's flags18 bit 0 and DAT_011f91e4 mode; if unset and mode is 74-81, calls FUN_00b97fa0 and AddToTwoCounters, otherwise FUN_00be1ff0.
+// Checks the shader's flags18 bit 0 and DAT_011f91e4 mode; if unset and mode is 74-81, calls FUN_00b97fa0 and AddToTwoCounters, otherwise BSShader_SetupGeometryAlphaBlending.
 // @fnv 0x00bc8ed0
 // pdb: BSShaderNoLighting::SetupGeometryAlphaBlending | BSShaderNoLighting.obj | fnv360_1110_retail, objrun_prop, low
 // pdb params: apState
@@ -891,7 +891,7 @@ void ShaderDispatcher::DispatchShaderProperty(ShaderPropertyFlags** property)
     }
     else
     {
-        FUN_00be1ff0(property);
+        BSShader_SetupGeometryAlphaBlending(property);
     }
 }
 
@@ -1004,7 +1004,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
@@ -1021,14 +1021,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00e80190();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00e80190();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -1039,7 +1039,7 @@ struct ShaderPassPointer
         return object;
     }
 };
-void FUN_00e804d0(ShaderPassPointer*);
+void NiD3DPass_CreateNewPass(ShaderPassPointer*);
 struct LightingShader
 {
     unsigned int unk00;
@@ -1134,21 +1134,21 @@ struct LightingShader
     RefObject* shader164;
     RefObject* shader168;
     RefObject* shader16c;
-    bool FUN_00bc77e0();
+    bool BSShaderNoLighting_LoadStagesAndPasses();
 };
 // Creates each shader pass in the lighting shader, optionally adding a new stage and assigning vertex and pixel shaders.
 // @fnv 0x00bc77e0
 // pdb: BSShaderNoLighting::LoadStagesAndPasses | BSShaderNoLighting.obj | fnv360_0822_retail, call_seq, medium
-bool LightingShader::FUN_00bc77e0()
+bool LightingShader::BSShaderNoLighting_LoadStagesAndPasses()
 {
-    FUN_00e804d0(&pass6c);
+    NiD3DPass_CreateNewPass(&pass6c);
     ShaderStagePointer stage;
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     pass6c->FUN_00e802b0(pass6c->unk14, stage.object);
     pass6c->vertexShader = shadere4;
     pass6c->pixelShader = shader154;
-    FUN_00e804d0(&pass70);
+    NiD3DPass_CreateNewPass(&pass70);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     pass70->FUN_00e802b0(pass70->unk14, stage.object);
@@ -1157,140 +1157,140 @@ bool LightingShader::FUN_00bc77e0()
         RefObject* shader = shader15c;
         pass70->pixelShader = shader;
     }
-    FUN_00e804d0(&pass74);
+    NiD3DPass_CreateNewPass(&pass74);
     pass74->vertexShader = shadere8;
     pass74->pixelShader = shader158;
-    FUN_00e804d0(&pass78);
+    NiD3DPass_CreateNewPass(&pass78);
     pass78->vertexShader = shaderf0;
     pass78->pixelShader = shader164;
-    FUN_00e804d0(&pass7c);
+    NiD3DPass_CreateNewPass(&pass7c);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     pass7c->FUN_00e802b0(pass7c->unk14, stage.object);
     pass7c->vertexShader = shaderf4;
     pass7c->pixelShader = shader154;
-    FUN_00e804d0(&pass80);
+    NiD3DPass_CreateNewPass(&pass80);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     pass80->FUN_00e802b0(pass80->unk14, stage.object);
     pass80->vertexShader = shaderfc;
     pass80->pixelShader = shader15c;
-    FUN_00e804d0(&pass84);
+    NiD3DPass_CreateNewPass(&pass84);
     pass84->vertexShader = shaderf8;
     pass84->pixelShader = shader158;
-    FUN_00e804d0(&pass88);
+    NiD3DPass_CreateNewPass(&pass88);
     pass88->vertexShader = shader100;
     pass88->pixelShader = shader164;
-    FUN_00e804d0(&pass8c);
+    NiD3DPass_CreateNewPass(&pass8c);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     pass8c->FUN_00e802b0(pass8c->unk14, stage.object);
     pass8c->vertexShader = shader104;
     pass8c->pixelShader = shader154;
-    FUN_00e804d0(&pass90);
+    NiD3DPass_CreateNewPass(&pass90);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     pass90->FUN_00e802b0(pass90->unk14, stage.object);
     pass90->vertexShader = shader10c;
     pass90->pixelShader = shader15c;
-    FUN_00e804d0(&pass94);
+    NiD3DPass_CreateNewPass(&pass94);
     pass94->vertexShader = shader108;
     pass94->pixelShader = shader158;
-    FUN_00e804d0(&pass98);
+    NiD3DPass_CreateNewPass(&pass98);
     pass98->vertexShader = shader110;
     pass98->pixelShader = shader164;
-    FUN_00e804d0(&pass9c);
+    NiD3DPass_CreateNewPass(&pass9c);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     pass9c->FUN_00e802b0(pass9c->unk14, stage.object);
     pass9c->vertexShader = shader114;
     pass9c->pixelShader = shader154;
-    FUN_00e804d0(&passa0);
+    NiD3DPass_CreateNewPass(&passa0);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passa0->FUN_00e802b0(passa0->unk14, stage.object);
     passa0->vertexShader = shader11c;
     passa0->pixelShader = shader15c;
-    FUN_00e804d0(&passa4);
+    NiD3DPass_CreateNewPass(&passa4);
     passa4->vertexShader = shader118;
     passa4->pixelShader = shader158;
-    FUN_00e804d0(&passa8);
+    NiD3DPass_CreateNewPass(&passa8);
     passa8->vertexShader = shader120;
     passa8->pixelShader = shader164;
-    FUN_00e804d0(&passac);
+    NiD3DPass_CreateNewPass(&passac);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passac->FUN_00e802b0(passac->unk14, stage.object);
     passac->vertexShader = shader124;
     passac->pixelShader = shader15c;
-    FUN_00e804d0(&passb0);
+    NiD3DPass_CreateNewPass(&passb0);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passb0->FUN_00e802b0(passb0->unk14, stage.object);
     passb0->vertexShader = shader128;
     passb0->pixelShader = shader15c;
-    FUN_00e804d0(&passb4);
+    NiD3DPass_CreateNewPass(&passb4);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passb4->FUN_00e802b0(passb4->unk14, stage.object);
     passb4->vertexShader = shader124;
     passb4->pixelShader = shader160;
-    FUN_00e804d0(&passb8);
+    NiD3DPass_CreateNewPass(&passb8);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passb8->FUN_00e802b0(passb8->unk14, stage.object);
     passb8->vertexShader = shader128;
     passb8->pixelShader = shader160;
-    FUN_00e804d0(&passbc);
+    NiD3DPass_CreateNewPass(&passbc);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passbc->FUN_00e802b0(passbc->unk14, stage.object);
     passbc->vertexShader = shader12c;
     passbc->pixelShader = shader15c;
-    FUN_00e804d0(&passc0);
+    NiD3DPass_CreateNewPass(&passc0);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passc0->FUN_00e802b0(passc0->unk14, stage.object);
     passc0->vertexShader = shader130;
     passc0->pixelShader = shader15c;
-    FUN_00e804d0(&passc4);
+    NiD3DPass_CreateNewPass(&passc4);
     passc4->vertexShader = shader134;
     passc4->pixelShader = shader168;
     passc4->GetState()->SetNodeValue(168, 3, true);
-    FUN_00e804d0(&passc8);
+    NiD3DPass_CreateNewPass(&passc8);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passc8->FUN_00e802b0(passc8->unk14, stage.object);
     passc8->vertexShader = shader138;
     passc8->pixelShader = shader16c;
     passc8->GetState()->SetNodeValue(168, 3, true);
-    FUN_00e804d0(&passcc);
+    NiD3DPass_CreateNewPass(&passcc);
     passcc->vertexShader = shader13c;
     passcc->pixelShader = shader168;
     passcc->GetState()->SetNodeValue(168, 3, true);
-    FUN_00e804d0(&passd0);
+    NiD3DPass_CreateNewPass(&passd0);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passd0->FUN_00e802b0(passd0->unk14, stage.object);
     passd0->vertexShader = shader140;
     passd0->pixelShader = shader16c;
     passd0->GetState()->SetNodeValue(168, 3, true);
-    FUN_00e804d0(&passd4);
+    NiD3DPass_CreateNewPass(&passd4);
     passd4->vertexShader = shader144;
     passd4->pixelShader = shader168;
     passd4->GetState()->SetNodeValue(168, 3, true);
-    FUN_00e804d0(&passd8);
+    NiD3DPass_CreateNewPass(&passd8);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passd8->FUN_00e802b0(passd8->unk14, stage.object);
     passd8->vertexShader = shader148;
     passd8->pixelShader = shader16c;
     passd8->GetState()->SetNodeValue(168, 3, true);
-    FUN_00e804d0(&passdc);
+    NiD3DPass_CreateNewPass(&passdc);
     passdc->vertexShader = shader14c;
     passdc->pixelShader = shader168;
     passdc->GetState()->SetNodeValue(168, 3, true);
-    FUN_00e804d0(&passe0);
+    NiD3DPass_CreateNewPass(&passe0);
     AssignStageFromPool(&stage);
     ConfigureBeamStage(stage.object, 0, 3, 2, true);
     passe0->FUN_00e802b0(passe0->unk14, stage.object);
@@ -1302,7 +1302,7 @@ bool LightingShader::FUN_00bc77e0()
 
 struct NiD3DPassRelease
 {
-    void FUN_00e80190();
+    void NiD3DPass_ReturnPassToPool();
 };
 
 inline NiPointer<NiD3DPass>::~NiPointer()
@@ -1313,7 +1313,7 @@ inline NiPointer<NiD3DPass>::~NiPointer()
         unsigned int* referenceCount = (unsigned int*)((char*)pass + 0x64);
         if (--*referenceCount == 0)
         {
-            ((NiD3DPassRelease*)pass)->FUN_00e80190();
+            ((NiD3DPassRelease*)pass)->NiD3DPass_ReturnPassToPool();
         }
     }
 }
@@ -1343,7 +1343,7 @@ __forceinline BSShaderNoLighting::~BSShaderNoLighting()
             unsigned int* referenceCount = (unsigned int*)((char*)pass + 0x64);
             if (--*referenceCount == 0)
             {
-                ((NiD3DPassRelease*)pass)->FUN_00e80190();
+                ((NiD3DPassRelease*)pass)->NiD3DPass_ReturnPassToPool();
             }
             spRenderPass[i].m_pObject = 0;
         }
@@ -1612,7 +1612,7 @@ extern "C" unsigned int DAT_01202048;
 }
 
 extern unsigned char DAT_01011584[];
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 class ConstMap : public NiRefObject
 {
   public:
@@ -1621,7 +1621,7 @@ class ConstMap : public NiRefObject
                     int f);
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void*)
     {}
@@ -1668,12 +1668,12 @@ class NoLightingShaderBuild
     ConstMap* m34;
     char pad2[0x170 - 0x38];
     int m170, m174, m178, m17c, m180;
-    void FUN_00bc9cc0();
+    void BSShaderNoLighting_CreateConstantMaps();
 };
 // Lazily creates and populates the m30 and m34 ConstMap objects with shader constant values and stores their indices in m170-m180.
 // @fnv 0x00bc9cc0
 // pdb: BSShaderNoLighting::CreateConstantMaps | BSShaderNoLighting.obj | fnv360_0822_retail, ustr, medium
-void NoLightingShaderBuild::FUN_00bc9cc0()
+void NoLightingShaderBuild::BSShaderNoLighting_CreateConstantMaps()
 {
     if (!m30)
     {

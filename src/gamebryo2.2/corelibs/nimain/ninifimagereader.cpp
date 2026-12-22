@@ -107,6 +107,7 @@ class FUN_00a8ae50 : public A8AE50ImageReader
 
 // Constructs the object, initializing its critical section via the base A8AE50ImageReader constructor.
 // @fnv 0x00a8ae50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiNIFImageReader::NiNIFImageReader | NiNIFImageReader.obj | fnv360_0822_retail, objrun_prop, low
 FUN_00a8ae50::FUN_00a8ae50()
 {}
@@ -117,7 +118,7 @@ extern int DAT_0109f3d0[];
 
 struct A8NiStream
 {
-    void __thiscall FUN_00a65300();
+    void __thiscall NiStream_Destructor();
 };
 
 struct A8Class
@@ -183,16 +184,16 @@ struct A8Class
     int unkFC;
     A8NiStream unk100;
 
-    void __thiscall FUN_00a8ada0();
+    void __thiscall NiNIFImageReader_Destructor();
 };
 
-// Sets unk00 to DAT_0109f3e4, calls unk100.FUN_00a65300, sets unk00 to DAT_0109f3d0, and deletes the critical section at unk80.
+// Sets unk00 to DAT_0109f3e4, calls unk100.NiStream_Destructor, sets unk00 to DAT_0109f3d0, and deletes the critical section at unk80.
 // @fnv 0x00a8ada0
 // pdb: NiNIFImageReader::~NiNIFImageReader | NiNIFImageReader.obj | fnv360_0822_retail, call_gap, high
-void __thiscall A8Class::FUN_00a8ada0()
+void __thiscall A8Class::NiNIFImageReader_Destructor()
 {
     unk00 = DAT_0109f3e4;
-    unk100.FUN_00a65300();
+    unk100.NiStream_Destructor();
     unk00 = DAT_0109f3d0;
     DeleteCriticalSection(&unk80);
 }
@@ -225,7 +226,7 @@ class FUN_00a8add0_cls
     virtual void v1();
     virtual FUN_00a8add0_cls* v2(const char* pcFileExtension, int iFlag);
 
-    bool FUN_00a8add0(const char* pcFileExtension, unsigned int* pOut0, unsigned int* pOut1, FUN_00a8add0_blob* pBlob,
+    bool NiNIFImageReader_ReadHeader(const char* pcFileExtension, unsigned int* pOut0, unsigned int* pOut1, FUN_00a8add0_blob* pBlob,
                       bool* pFlag, unsigned int* pOut2);
 
     long m_04;
@@ -245,7 +246,7 @@ class FUN_00a8add0_cls
 // @fnv 0x00a8add0
 // pdb: NiNIFImageReader::ReadHeader | NiNIFImageReader.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kIst, uiWidth, uiHeight, kFormat, bMipmap, uiFaces
-bool FUN_00a8add0_cls::FUN_00a8add0(const char* pcFileExtension, unsigned int* pOut0, unsigned int* pOut1,
+bool FUN_00a8add0_cls::NiNIFImageReader_ReadHeader(const char* pcFileExtension, unsigned int* pOut0, unsigned int* pOut1,
                                     FUN_00a8add0_blob* pBlob, bool* pFlag, unsigned int* pOut2)
 {
     FUN_00a8add0_cls* obj = this->v2(pcFileExtension, 0);
@@ -345,13 +346,13 @@ struct FUN_00a8ae80_cls
     int unkFC;
     FUN_00a8ae80_member m_100;
 
-    FUN_00a8ae80_cls* FUN_00a8ae80(unsigned char acFlags);
+    FUN_00a8ae80_cls* NiNIFImageReader_ScalarDeletingDestructor(unsigned char acFlags);
 };
 
 // Calls Cleanup, updates m_vptr twice, deletes m_cs, and passes this to DAT_011f6238.Free when acFlags bit 0 is set.
 // @fnv 0x00a8ae80
 // pdb: NiNIFImageReader::`scalar deleting destructor' | NiNIFImageReader.obj | fnv360_0721_beta, objrun, medium, conflict (bridge: NiNIFImageReader::~NiNIFImageReader)
-FUN_00a8ae80_cls* FUN_00a8ae80_cls::FUN_00a8ae80(unsigned char acFlags)
+FUN_00a8ae80_cls* FUN_00a8ae80_cls::NiNIFImageReader_ScalarDeletingDestructor(unsigned char acFlags)
 {
     FUN_00a8ae80_member* pMember = &m_100;
     m_vptr = (int)&DAT_0109f3e4;

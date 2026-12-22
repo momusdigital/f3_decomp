@@ -20,7 +20,7 @@ void NiLight::LoadBinary(NiStream& stream)
 // pdb params: pkDest, kCloning
 void NiLight::CopyMemberData(NiLight* clone, CloningProcess& process)
 {
-    NiAVObject::FUN_00a5ac90(clone, process);
+    NiAVObject::NiAVObject_CopyMembers(clone, process);
     clone->m_uiEffectPushCount = m_uiEffectPushCount;
     clone->m_uiRevID = m_uiRevID;
     clone->m_bEffectEnabled = m_bEffectEnabled;
@@ -98,16 +98,16 @@ struct NiRenderer
 };
 struct Standin : public NiLight
 {
-    void* FUN_00a72040(unsigned int);
+    void* NiLight_ScalarDeletingDestructor(unsigned int);
 };
 
 struct FUN_00a72010_owner
 {
-    void FUN_00a72010();
+    void NiLight_Destructor();
 };
 // @fnv 0x00a72010
 // pdb: NiLight::~NiLight | NiLight.obj | fnv360_0721_beta, objrun, high
-void FUN_00a72010_owner::FUN_00a72010()
+void FUN_00a72010_owner::NiLight_Destructor()
 {
     typedef void(__thiscall * Fn_t)(NiRenderer*, void*);
     *(void**)this = (void*)&DAT_0109ce4c;
@@ -119,7 +119,7 @@ void FUN_00a72010_owner::FUN_00a72010()
 
 struct FUN_00a72160_shell : public NiLight
 {
-    bool FUN_00a72160(NiObject*);
+    bool NiLight_IsEqual(NiObject*);
 };
 struct Call_439090_tgt
 {
@@ -127,14 +127,14 @@ struct Call_439090_tgt
 };
 struct FUN_00a68d80_shell
 {
-    bool __thiscall FUN_00a68d80(NiObject*);
+    bool __thiscall NiDynamicEffect_IsEqual(NiObject*);
 };
 // @fnv 0x00a72160
 // pdb: NiLight::IsEqual | NiLight.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pObject
-bool FUN_00a72160_shell::FUN_00a72160(NiObject* pObject)
+bool FUN_00a72160_shell::NiLight_IsEqual(NiObject* pObject)
 {
-    if (((FUN_00a68d80_shell*)this)->FUN_00a68d80(pObject) &&
+    if (((FUN_00a68d80_shell*)this)->NiDynamicEffect_IsEqual(pObject) &&
         *(float*)((char*)this + 0xc4) == *(float*)((char*)pObject + 0xc4) &&
         !((Call_439090_tgt*)((char*)this + 0xc8))->Call_439090(*(const NiPoint3*)((char*)pObject + 0xc8)) &&
         !((Call_439090_tgt*)((char*)this + 0xd4))->Call_439090(*(const NiPoint3*)((char*)pObject + 0xd4)) &&
@@ -151,7 +151,7 @@ struct StrArr
 
 struct Zx3Effect
 {
-    void FUN_00a69140(StrArr*);
+    void NiDynamicEffect_GetViewerStrings(StrArr*);
 };
 
 struct FUN_00a696c0_shell
@@ -160,7 +160,7 @@ struct FUN_00a696c0_shell
 };
 
 char* __cdecl _FUN_00a7d330(const char*);
-char* __cdecl FUN_00a7d550(const char*, float);
+char* __cdecl NiGetViewerString_10(const char*, float);
 
 struct FUN_00a721e0_shell
 {
@@ -177,7 +177,7 @@ void FUN_00a721e0_shell::AppendEffectProperties(StrArr* pArray)
 {
     char* pString;
 
-    reinterpret_cast<Zx3Effect*>(this)->FUN_00a69140(pArray);
+    reinterpret_cast<Zx3Effect*>(this)->NiDynamicEffect_GetViewerStrings(pArray);
 
     pString = _FUN_00a7d330(g_011f3fbc_arg1);
     {
@@ -191,7 +191,7 @@ void FUN_00a721e0_shell::AppendEffectProperties(StrArr* pArray)
         pArray->SetAt(nIndex, pString);
     }
 
-    pString = FUN_00a7d550("m_fDimmer", *(float*)((unsigned char*)this + 0xc4));
+    pString = NiGetViewerString_10("m_fDimmer", *(float*)((unsigned char*)this + 0xc4));
     {
         unsigned int nIndex = *(unsigned short*)((unsigned char*)pArray + 0x0a);
         unsigned int nCapacity = *(unsigned short*)((unsigned char*)pArray + 0x08);
@@ -346,7 +346,7 @@ FUN_00a71f60_cls::FUN_00a71f60_cls()
 
 struct FUN_00a720f0_shell : public NiLight
 {
-    void FUN_00a720f0(NiStream& stream);
+    void NiLight_SaveBinary(NiStream& stream);
 };
 struct FUN_00a68f80_shell : public NiDynamicEffect
 {
@@ -367,8 +367,8 @@ struct NiBinaryStreamWriteShell : public NiBinaryStream
     }
 };
 // @fnv 0x00a720f0
-// Proposed name (inferred, medium confidence): NiLight::SaveBinary
-void FUN_00a720f0_shell::FUN_00a720f0(NiStream& stream)
+// name: inferred, medium confidence: NiLight::SaveBinary
+void FUN_00a720f0_shell::NiLight_SaveBinary(NiStream& stream)
 {
     reinterpret_cast<FUN_00a68f80_shell*>(this)->SaveToStream(stream);
     reinterpret_cast<NiBinaryStreamWriteShell*>(stream.m_pBackingStream)->BinaryWrite(&m_fDimmer, 4);
@@ -379,24 +379,24 @@ void FUN_00a720f0_shell::FUN_00a720f0(NiStream& stream)
 
 struct FUN_00a71f50_cls : public NiDynamicEffect
 {
-    void FUN_00a71f50(NiStream& stream);
+    void ValueModifierEffect_SaveGame(NiStream& stream);
 };
 
 // @fnv 0x00a71f50
 // pdb: ValueModifierEffect::SaveGame | AbsorbEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
-void FUN_00a71f50_cls::FUN_00a71f50(NiStream& stream)
+void FUN_00a71f50_cls::ValueModifierEffect_SaveGame(NiStream& stream)
 {
     NiDynamicEffect::LinkObject(stream);
 }
 
-void __cdecl FUN_00a6ff10();
+void __cdecl QueuedReference_Attach();
 
 // @fnv 0x00a90010
 // pdb: QueuedCharacter::Attach | ModelLoader.obj | fnv360_0822_retail, vtable, medium
-void __cdecl FUN_00a90010()
+void __cdecl QueuedCharacter_Attach()
 {
-    FUN_00a6ff10();
+    QueuedReference_Attach();
 }
 
 void __fastcall DestroyDynamicEffect(NiDynamicEffect*);
@@ -406,7 +406,7 @@ extern int DAT_0109ce4c;
 // Sets the vtable, calls UnkF8 on the renderer when present, destroys the dynamic effect, and optionally frees memory when flag bit 0 is set.
 // @fnv 0x00a72040
 // pdb: NiLight::`scalar deleting destructor' | NiLight.obj | fnv360_0721_beta, objrun, high
-void* Standin::FUN_00a72040(unsigned int auiFlags)
+void* Standin::NiLight_ScalarDeletingDestructor(unsigned int auiFlags)
 {
     *(void**)this = &DAT_0109ce4c;
     if (NiRenderer::ms_pRenderer)

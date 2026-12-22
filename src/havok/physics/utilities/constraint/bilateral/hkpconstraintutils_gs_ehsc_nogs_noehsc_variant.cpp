@@ -81,7 +81,7 @@ struct CloneDataA : CloneDataBase
 struct CloneDataB : CloneDataBase
 {
     Block5 unk80;
-    CloneDataB* FUN_00d52fc0();
+    CloneDataB* InitHkClass_hkVehicleDefaultAerodynamics_10();
 };
 struct SourceDataHeader
 {
@@ -216,7 +216,7 @@ struct FnvHolder2 : FnvHolder
 struct Conv
 {
     __m128 m;
-    void FUN_00c7f640(__m128* src, __m128* arg);
+    void hkVector4_setTransformedPos_2(__m128* src, __m128* arg);
 };
 
 // Constraint pivots followed by their transformed positions.
@@ -307,7 +307,7 @@ struct FnvHolder2_a90b30 : FnvHolder
 struct FUN_00c7f640_Class_a90b30
 {
     __m128 value;
-    void FUN_00c7f640(unsigned int transform, void* pivot);
+    void hkVector4_setTransformedPos_2(unsigned int transform, void* pivot);
 };
 
 struct PivotWork_a90b30
@@ -352,8 +352,8 @@ static __forceinline bool* FUN_00e5af80_impl_a90b30(bool* out, FnvHolder2_a90b30
 
         hkpRigidBody_a90b30* bodyB = holder->unk18;
         hkpRigidBody_a90b30* bodyA = holder->unk14;
-        pivots.worldB.FUN_00c7f640(reinterpret_cast<unsigned int>(&bodyB->transform), &pivots.localB);
-        pivots.worldA.FUN_00c7f640(reinterpret_cast<unsigned int>(&bodyA->transform), &pivots.localA);
+        pivots.worldB.hkVector4_setTransformedPos_2(reinterpret_cast<unsigned int>(&bodyB->transform), &pivots.localB);
+        pivots.worldA.hkVector4_setTransformedPos_2(reinterpret_cast<unsigned int>(&bodyA->transform), &pivots.localA);
 
         const float* worldB = pivots.worldB.value.m128_f32;
         const float* worldA = pivots.worldA.value.m128_f32;

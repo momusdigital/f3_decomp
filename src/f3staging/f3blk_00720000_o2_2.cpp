@@ -8,11 +8,11 @@
 namespace f3m_00723d70 {
 
 namespace object_factory_1592 {
-struct AllocationHeap { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* memory); };
+struct AllocationHeap { void* MemoryManager_Allocate(unsigned int bytes); void MemoryManager_Deallocate(void* memory); };
 extern AllocationHeap DAT_01090a78;
 struct HeapAllocated {
-    static void* operator new(size_t bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(size_t bytes) { return DAT_01090a78.MemoryManager_Allocate(bytes); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
 struct FUN_007eca70 : HeapAllocated {
     unsigned int unk00;

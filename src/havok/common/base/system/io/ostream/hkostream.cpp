@@ -39,7 +39,7 @@ FUN_00cc00e0::~FUN_00cc00e0()
 namespace f3m_007d7a60 {
 struct Listener_7d7a60
 {
-    void FUN_006f8ce0();
+    void Actor_StopMoving();
 };
 
 struct BroadPhase_7d7a60
@@ -52,17 +52,17 @@ struct World_7d7a60
 {
     int unk00;
     BroadPhase_7d7a60* m_broadPhase;
-    void FUN_007d7a60();
-    void FUN_007ab540();
-    void FUN_007ab580();
+    void CombatProcedureHideFromTarget_Shutdown();
+    void CombatProcedure_ClearMoveMode();
+    void CombatProcedure_ClearLookAtTarget();
 };
 
 // pdb: CombatProcedureHideFromTarget::Shutdown | CombatProcedureHideFromTarget.obj | fnv360_0822_retail, vtable, medium
-void World_7d7a60::FUN_007d7a60()
+void World_7d7a60::CombatProcedureHideFromTarget_Shutdown()
 {
-    m_broadPhase->m_listener->FUN_006f8ce0();
-    FUN_007ab540();
-    FUN_007ab580();
+    m_broadPhase->m_listener->Actor_StopMoving();
+    CombatProcedure_ClearMoveMode();
+    CombatProcedure_ClearLookAtTarget();
 }
 }   // namespace f3m_007d7a60
 
@@ -744,11 +744,11 @@ struct Owner {
  unsigned unk38;
  unsigned unk3c;
  void* result;
- bool FUN_0074a440(void*);
+ bool LowProcess_SetTargetForPackage(void*);
 };
 // pdb: LowProcess::SetTargetForPackage | LowProcess.obj | fnv360_1110_retail, objrun, medium
 // pdb params: apActor
-bool Owner::FUN_0074a440(void* input){
+bool Owner::LowProcess_SetTargetForPackage(void* input){
  unsigned mode=table->mode(this);
  Table* dispatch=table;
  void* value=dispatch->resolve(this,input,mode);
@@ -855,7 +855,7 @@ struct hkMemoryRouterCC06
 namespace hkRouterCC06 {
 extern "C" hkMemoryRouterCC06& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(hkMemoryAllocatorCC06& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorCC06& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 
 template <class T> class hkArrayCC06
 {
@@ -875,7 +875,7 @@ template <class T> class hkArrayCC06
         {
             int iCap2 = 2 * iCap;
             int iNewCap = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewCap, sizeof(T));
         }
     }
     __forceinline void reserve(int n)
@@ -1191,14 +1191,14 @@ struct bhkMoppBvTreeShape
     virtual void v2c();
     virtual MoppCodeHeader* slotB4(char* pAllocated);
 
-    void FUN_00c87710(NiStream& stream);
+    void bhkSerializable_LoadCInfo(NiStream& stream);
 
-    unsigned int FUN_00cc9f60(NiStream& stream);
+    unsigned int LoadCInfo(NiStream& stream);
 };
 
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 
-// Gets a size and buffer, reads binary data and warns for versions below 6, otherwise calls FUN_00c87710 and may byte-swap m_data.
+// Gets a size and buffer, reads binary data and warns for versions below 6, otherwise calls bhkSerializable_LoadCInfo and may byte-swap m_data.
 // @f3 0x0094d790
 extern "C" char DAT_00e346a4[];
 extern "C" char DAT_00e34698[];
@@ -1208,12 +1208,12 @@ extern "C" char DAT_00e7b230[];
 extern HavokError* DAT_010f3364;
 struct FUN_008f7f40_cls
 {
-    void __thiscall FUN_008f7f40(NiStream& stream);
+    void __thiscall bhkSerializable_LoadCInfo(NiStream& stream);
 };
 
 // pdb: bhkMoppBvTreeShape::LoadCInfo | bhkMoppBvTreeShape.obj | fnv360_0822_retail, ustr, medium
 // pdb params: arStream
-unsigned int bhkMoppBvTreeShape::FUN_00cc9f60(NiStream& stream)
+unsigned int bhkMoppBvTreeShape::LoadCInfo(NiStream& stream)
 {
     unsigned int size = slotA8();
     char allocated;
@@ -1238,7 +1238,7 @@ unsigned int bhkMoppBvTreeShape::FUN_00cc9f60(NiStream& stream)
     }
     else
     {
-        ((FUN_008f7f40_cls*)this)->FUN_008f7f40(stream);
+        ((FUN_008f7f40_cls*)this)->bhkSerializable_LoadCInfo(stream);
         if (stream.m_bLittleEndian != 1)
         {
             buffer->m_data = _byteswap_ulong(buffer->m_data);

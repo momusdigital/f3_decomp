@@ -76,12 +76,12 @@ struct C32060EmitterModifier : C32060Modifier
     bool m_bFlag;
     float m_fC;
 
-    bool FUN_00c32060(C32060Object* pkObject);
+    bool NiPSysFieldModifier_IsEqual(C32060Object* pkObject);
 };
 
 // @fnv 0x00c32060
-// Proposed name (inferred, medium confidence): NiPSysFieldModifier::IsEqual
-bool C32060EmitterModifier::FUN_00c32060(C32060Object* pkObject)
+// name: inferred, medium confidence: NiPSysFieldModifier::IsEqual
+bool C32060EmitterModifier::NiPSysFieldModifier_IsEqual(C32060Object* pkObject)
 {
     if (!C32060Modifier::IsEqual(pkObject))
         return false;
@@ -279,7 +279,7 @@ class FUN_00c32120_cls
     bool m_24;
     float m_28;
     float m_2c;
-    void FUN_00c318b0(StreamOwner* a1);
+    void NiPSysModifier_LoadBinary(StreamOwner* a1);
     void LoadFromStream(StreamOwner* a1);
 };
 
@@ -289,7 +289,7 @@ class FUN_00c32120_cls
 // pdb params: kStream
 void FUN_00c32120_cls::LoadFromStream(StreamOwner* apOwner)
 {
-    FUN_00c318b0(apOwner);
+    NiPSysModifier_LoadBinary(apOwner);
     apOwner->NiStream_ReadLinkID();
     StreamCtx* s = apOwner->m_24c;
     {
@@ -550,8 +550,8 @@ struct S_00c322b0_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 struct S_00c322b0_Named
 {
@@ -567,13 +567,13 @@ struct S_00c322b0_Base
     int unk0C;
     int unk10;
     int unk14;
-    void FUN_00c319e0(S_00c322b0_Arr* a);
+    void NiPSysModifier_GetViewerStrings(S_00c322b0_Arr* a);
 };
 extern const char* DAT_012027e0;
-char* __cdecl FUN_00a7d330(const char* s);
-char* __cdecl FUN_00a7d370(const char* fmt, ...);
-char* __cdecl FUN_00a7d550(const char* name, float value);
-char* __cdecl FUN_00a7d5e0(const char* name, const char* value);
+char* __cdecl NiGetViewerString_2(const char* s);
+char* __cdecl NiGetViewerString_3(const char* fmt, ...);
+char* __cdecl NiGetViewerString_10(const char* name, float value);
+char* __cdecl NiGetViewerString_12(const char* name, const char* value);
 struct S_00c322b0 : S_00c322b0_Base
 {
     S_00c322b0_Named* m18;
@@ -581,25 +581,25 @@ struct S_00c322b0 : S_00c322b0_Base
     float m20;
     unsigned char m24;
     float m28;
-    void FUN_00c322b0(S_00c322b0_Arr* a);
+    void NiPSysFieldModifier_GetViewerStrings(S_00c322b0_Arr* a);
 };
 __forceinline void S_00c322b0_Add(S_00c322b0_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
-    a->FUN_0096ae90(i, s);
+        a->NiTArray_SetSize(i + a->growBy);
+    a->NiTArray_SetAt_4(i, s);
 }
 // @fnv 0x00c322b0
 // pdb: NiPSysFieldModifier::GetViewerStrings | NiPSysFieldModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void S_00c322b0::FUN_00c322b0(S_00c322b0_Arr* a)
+void S_00c322b0::NiPSysFieldModifier_GetViewerStrings(S_00c322b0_Arr* a)
 {
-    FUN_00c319e0(a);
-    S_00c322b0_Add(a, FUN_00a7d330(DAT_012027e0));
-    S_00c322b0_Add(a, FUN_00a7d5e0("Field Object", m18 ? m18->name : "None"));
-    S_00c322b0_Add(a, FUN_00a7d550("Magnitude", m1c));
-    S_00c322b0_Add(a, FUN_00a7d550("Attenuation", m20));
-    S_00c322b0_Add(a, FUN_00a7d370("Use Max Distance", m24));
-    S_00c322b0_Add(a, FUN_00a7d550("Max Distance", m28));
+    NiPSysModifier_GetViewerStrings(a);
+    S_00c322b0_Add(a, NiGetViewerString_2(DAT_012027e0));
+    S_00c322b0_Add(a, NiGetViewerString_12("Field Object", m18 ? m18->name : "None"));
+    S_00c322b0_Add(a, NiGetViewerString_10("Magnitude", m1c));
+    S_00c322b0_Add(a, NiGetViewerString_10("Attenuation", m20));
+    S_00c322b0_Add(a, NiGetViewerString_3("Use Max Distance", m24));
+    S_00c322b0_Add(a, NiGetViewerString_10("Max Distance", m28));
 }

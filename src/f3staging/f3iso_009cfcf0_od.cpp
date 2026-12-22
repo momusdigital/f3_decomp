@@ -6,8 +6,9 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009cfcf0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
-// FUN_009cfcf0 = Havok 5.5.0 hkpCollectionCollectionAgent3::process (hkpInternal.lib, hkpCollectionCollectionAgent3.obj)
+// hkpCollectionCollectionAgent3_process = Havok 5.5.0 hkpCollectionCollectionAgent3::process (hkpInternal.lib, hkpCollectionCollectionAgent3.obj)
 // as the game links it. REWRITTEN from the SDK debug records (hybrid + release line records, locals, blocks; the .cpp is
 // not shipped) on the SDK headers: the SDK form (sdk_source.cpp) is a library MATCH (process 4850, inlined calcAabbs 2780,
 // static extract 3597); cut with tools\hktrim.py and wrapped (mkgame.py). Game build differences, see w4\note.txt: maxVal copy in
@@ -16,7 +17,7 @@
 // (work\9841b0 pack unit); name g_vZero from the New Vegas twin's getZero. All hkVector4 bodies are the SDK's.
 namespace f3m_009cfcf0 {
 class hkpCollidable;
-// void * hkpCollectionCollectionAgent3::FUN_009cfcf0(struct hkpAgent3ProcessInput const &,struct hkpAgentEntry *,void *,class hkVector4 *,struct hkpProcessCollisionOutput &)  (?process@hkpCollectionCollectionAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z; Havok 5.5.0 hkpInternal.lib / hkpCollectionCollectionAgent3.obj)
+// void * hkpCollectionCollectionAgent3::hkpCollectionCollectionAgent3_process(struct hkpAgent3ProcessInput const &,struct hkpAgentEntry *,void *,class hkVector4 *,struct hkpProcessCollisionOutput &)  (?process@hkpCollectionCollectionAgent3@@YAPAXABUhkpAgent3ProcessInput@@PAUhkpAgentEntry@@PAXPAVhkVector4@@AAUhkpProcessCollisionOutput@@@Z; Havok 5.5.0 hkpInternal.lib / hkpCollectionCollectionAgent3.obj)
 // reduced by hktrim.py from sdk_source.cpp; compile: cl -c -Ox -Ob1 -Oi -Ot -GF -MT -GS- -Z7 -TP -X
 typedef float  hkReal;
 typedef signed char		hkChar;
@@ -1286,7 +1287,7 @@ class hkpShapeCollection : public hkpShape, public hkpShapeContainer
 
 namespace hkpCollectionCollectionAgent3
 {
-	hkpAgentData*	__cdecl FUN_009cfcf0			( const hkpAgent3ProcessInput& input, hkpAgentEntry* entry, hkpAgentData* agentData, hkVector4* separatingNormal, hkpProcessCollisionOutput& result);
+	hkpAgentData*	__cdecl hkpCollectionCollectionAgent3_process			( const hkpAgent3ProcessInput& input, hkpAgentEntry* entry, hkpAgentData* agentData, hkVector4* separatingNormal, hkpProcessCollisionOutput& result);
 }
 
 struct hkpAgent1nSector
@@ -1592,7 +1593,7 @@ void hkMonitorStream::TimerCommand::setTime()
 		m_time0 = ticks;
 }
 
-static int __cdecl FUN_009ceea0( const hkpCdBody* cdBody, const hkpShapeContainer* collection, const hkpProcessCollisionInput& input, hk1AxisSweep::AabbInt* aabbs, int aabbsCapacity )
+static int __cdecl hkCollectionBvTreeAgent3_extractCachedAabbsOrRecalculate( const hkpCdBody* cdBody, const hkpShapeContainer* collection, const hkpProcessCollisionInput& input, hk1AxisSweep::AabbInt* aabbs, int aabbsCapacity )
 {
 	const int useContinuousPhysics = input.m_collisionQualityInfo->m_useContinuousPhysics;
 	int numChildAabbs = 0;
@@ -1682,7 +1683,7 @@ __forceinline void __cdecl hkCollectionBvTreeAgent3_calcAabbs( const hkpAgent3Pr
 
 // pdb: hkpCollectionCollectionAgent3::process | hkpCollectionCollectionAgent3.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: hkpCollectionCollectionAgent3::process_gatherShapeKeys)
 // pdb params: input, entry, agentData, separatingNormal, output
-hkpAgentData* __cdecl hkpCollectionCollectionAgent3::FUN_009cfcf0( const hkpAgent3ProcessInput& input, hkpAgentEntry* entry, hkpAgentData* agentData, hkVector4* separatingNormal, hkpProcessCollisionOutput& output )
+hkpAgentData* __cdecl hkpCollectionCollectionAgent3::hkpCollectionCollectionAgent3_process( const hkpAgent3ProcessInput& input, hkpAgentEntry* entry, hkpAgentData* agentData, hkVector4* separatingNormal, hkpProcessCollisionOutput& output )
 {
 	{ hkMonitorStream& mStream = hkMonitorStream::getInstance(); if ( mStream.memoryAvailable() ) { hkMonitorStream::TimerBeginListCommand* h = reinterpret_cast<hkMonitorStream::TimerBeginListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = "L" "t" "CollColl3"; h->m_nameOfFirstSplit = "S" "t" "Init"; h->setTime(); mStream.setEnd( (char*)(h+1) ); } };
 	hkpAgent1nTrack* agent1nTrack = reinterpret_cast<hkpAgent1nTrack*>(agentData);
@@ -1770,7 +1771,7 @@ hkpAgentData* __cdecl hkpCollectionCollectionAgent3::FUN_009cfcf0( const hkpAgen
 			{
 				numHitsFirst = shapeContainerA->getNumChildShapes();
 				aabbsFirst = hkAllocateStack<hk1AxisSweep::AabbInt>( numHitsFirst + 4 );
-				numHitsFirst = FUN_009ceea0( input.m_bodyA, shapeContainerA, *input.m_input, aabbsFirst, numHitsFirst );
+				numHitsFirst = hkCollectionBvTreeAgent3_extractCachedAabbsOrRecalculate( input.m_bodyA, shapeContainerA, *input.m_input, aabbsFirst, numHitsFirst );
 				firstCdBody = input.m_bodyA;
 				secondBody = input.m_bodyB;
 				secondContainer = shapeContainerB;
@@ -1779,7 +1780,7 @@ hkpAgentData* __cdecl hkpCollectionCollectionAgent3::FUN_009cfcf0( const hkpAgen
 			{
 				numHitsSecond = secondContainer->getNumChildShapes();
 				aabbsSecond = hkAllocateStack<hk1AxisSweep::AabbInt>( numHitsSecond + 4 );
-				numHitsSecond = FUN_009ceea0( secondBody, secondContainer, *input.m_input, aabbsSecond, numHitsSecond );
+				numHitsSecond = hkCollectionBvTreeAgent3_extractCachedAabbsOrRecalculate( secondBody, secondContainer, *input.m_input, aabbsSecond, numHitsSecond );
 			}
 			else
 			{

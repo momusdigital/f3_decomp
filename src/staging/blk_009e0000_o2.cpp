@@ -66,8 +66,8 @@ int __thiscall FUN_009f9d10_cls::CallAndReturnThis(int a)
 extern void** DAT_00fdf1c0;
 
 // @fnv 0x009fa040
-// Proposed name (inferred, medium confidence): CEnumPins::AddRef
-void __cdecl FUN_009fa040(int* a)
+// name: inferred, medium confidence: CEnumPins::AddRef
+void __cdecl CEnumPins_AddRef(int* a)
 {
     a = a + 5;
     ((void(__cdecl*)(void*))DAT_00fdf1c0)(a);
@@ -77,16 +77,16 @@ namespace fnv_009fa180 {
 extern "C" void* __cdecl DAT_00fdf1c0;
 
 // @fnv 0x009fa180
-// Proposed name (inferred, medium confidence): CEnumMediaTypes::AddRef
-void __stdcall FUN_009fa180(int a)
+// name: inferred, medium confidence: CEnumMediaTypes::AddRef
+void __stdcall CEnumMediaTypes_AddRef(int a)
 {
     ((void(__stdcall*)(int))DAT_00fdf1c0)(a + 0x10);
 }
 }  // namespace fnv_009fa180
 
 // @fnv 0x009fa480
-// Proposed name (inferred, medium confidence): CBasePin::QueryDirection
-int __stdcall FUN_009fa480(int aSource, int apOut)
+// name: inferred, medium confidence: CBasePin::QueryDirection
+int __stdcall CBasePin_QueryDirection(int aSource, int apOut)
 {
     if (!apOut)
         return 0x80004003;
@@ -99,11 +99,11 @@ extern void(__stdcall* DAT_00fdf100)(int*);
 
 struct FUN_009fa4e0_class
 {
-    int FUN_009fa4e0(int a, int b);
+    int CBasePin_SetSink(int a, int b);
 };
 // @fnv 0x009fa4e0
-// Proposed name (inferred, medium confidence): CBasePin::SetSink
-int FUN_009fa4e0_class::FUN_009fa4e0(int a, int aiValue)
+// name: inferred, medium confidence: CBasePin::SetSink
+int FUN_009fa4e0_class::CBasePin_SetSink(int a, int aiValue)
 {
     int* p = *(int**)((char*)a + 0x10);
     DAT_00fdf05c(p);
@@ -120,8 +120,8 @@ int __stdcall GetFieldAt0C(int a, int* piOut)
 }
 
 // @fnv 0x009fa840
-// Proposed name (inferred, medium confidence): CMediaSample::SetDiscontinuity
-int __stdcall FUN_009fa840(int* pFlags, int bSet)
+// name: inferred, medium confidence: CMediaSample::SetDiscontinuity
+int __stdcall CMediaSample_SetDiscontinuity(int* pFlags, int bSet)
 {
     if (bSet)
         pFlags[1] |= 4;
@@ -131,8 +131,8 @@ int __stdcall FUN_009fa840(int* pFlags, int bSet)
 }
 
 // @fnv 0x009fa8b0
-// Proposed name (inferred, medium confidence): CMediaSample::SetActualDataLength
-int __stdcall FUN_009fa8b0(void* obj, int value)
+// name: inferred, medium confidence: CMediaSample::SetActualDataLength
+int __stdcall CMediaSample_SetActualDataLength(void* obj, int value)
 {
     if (value > *(int*)((char*)obj + 0x14))
         return 0x8004020d;
@@ -258,15 +258,15 @@ struct FUN_009fe2a0_class
 };
 
 // @fnv 0x009fdbd0
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::EndFlush
-int __stdcall FUN_009fdbd0(int a)
+// name: inferred, medium confidence: CAsyncOutputPin::EndFlush
+int __stdcall CAsyncOutputPin_EndFlush(int a)
 {
     return ((FUN_009fe2a0_class*)(*(int*)(a + 0xa4)))->FUN_009fe2a0();
 }
 
 struct FUN_009fddd0_class
 {
-    void __thiscall FUN_009fd3c0();
+    void __thiscall CAsyncOutputPin_Destructor();
     FUN_009fddd0_class* __thiscall FUN_009fddd0(int);
 };
 
@@ -275,12 +275,12 @@ void __cdecl _Deallocate(void*);
 
 struct FUN_009fdeb0_class
 {
-    int __thiscall FUN_009fdeb0(int);
+    int __thiscall hkProcessContext_ScalarDeletingDestructor(int);
 };
 
 // @fnv 0x009fdeb0
 // pdb: hkProcessContext::`scalar deleting destructor' | hkpPhysicsContext.obj | fnv360_0822_retail, vtable, medium
-int __thiscall FUN_009fdeb0_class::FUN_009fdeb0(int flag)
+int __thiscall FUN_009fdeb0_class::hkProcessContext_ScalarDeletingDestructor(int flag)
 {
     FUN_009fdc10(this);
     if (flag & 1)
@@ -289,8 +289,8 @@ int __thiscall FUN_009fdeb0_class::FUN_009fdeb0(int flag)
 }
 
 // @fnv 0x009f9d60
-// Proposed name (inferred, medium confidence): CBaseFilter::GetClassID
-int __stdcall FUN_009f9d60(int apSource, int apDest)
+// name: inferred, medium confidence: CBaseFilter::GetClassID
+int __stdcall CBaseFilter_GetClassID(int apSource, int apDest)
 {
     if (!apDest)
         return 0x80004003;
@@ -302,8 +302,8 @@ int __stdcall FUN_009f9d60(int apSource, int apDest)
 }
 
 // @fnv 0x009fa060
-// Proposed name (inferred, medium confidence): CEnumPins::Release
-long __stdcall FUN_009fa060(long* pObject)
+// name: inferred, medium confidence: CEnumPins::Release
+long __stdcall CEnumPins_Release(long* pObject)
 {
     long r = InterlockedDecrement(pObject + 5);
     if (r == 0 && pObject)
@@ -312,8 +312,8 @@ long __stdcall FUN_009fa060(long* pObject)
 }
 
 // @fnv 0x009fa1a0
-// Proposed name (inferred, medium confidence): CEnumMediaTypes::Release
-int __stdcall FUN_009fa1a0(int* pObject)
+// name: inferred, medium confidence: CEnumMediaTypes::Release
+int __stdcall CEnumMediaTypes_Release(int* pObject)
 {
     int r = InterlockedDecrement((volatile long*)(pObject + 4));
     if (r == 0 && pObject)
@@ -327,8 +327,8 @@ extern int DAT_01093f14;
 int __stdcall FUN_009f9980(int, int);
 int __stdcall GetObjectPointer(int, int);
 // @fnv 0x009fa580
-// Proposed name (inferred, medium confidence): CMediaSample::QueryInterface
-int __stdcall FUN_009fa580(int a, int b, int c)
+// name: inferred, medium confidence: CMediaSample::QueryInterface
+int __stdcall CMediaSample_QueryInterface(int a, int b, int c)
 {
     if (FUN_009f9980(b, (int)&DAT_01093bdc) || FUN_009f9980(b, (int)&DAT_01093bcc) ||
         FUN_009f9980(b, (int)&DAT_01093f14))
@@ -339,8 +339,8 @@ int __stdcall FUN_009fa580(int a, int b, int c)
 int __stdcall FUN_009f9cd0(int a);
 
 // @fnv 0x009fa8d0
-// Proposed name (inferred, medium confidence): CMediaSample::GetMediaType
-int __stdcall FUN_009fa8d0(int p1, int* p2)
+// name: inferred, medium confidence: CMediaSample::GetMediaType
+int __stdcall CMediaSample_GetMediaType(int p1, int* p2)
 {
     if (!(*(unsigned char*)(p1 + 4) & 8))
     {
@@ -352,8 +352,8 @@ int __stdcall FUN_009fa8d0(int p1, int* p2)
 }
 
 // @fnv 0x009faca0
-// Proposed name (inferred, medium confidence): CMemAllocator::GetProperties
-int __stdcall FUN_009faca0(int pSource, int* pOutput)
+// name: inferred, medium confidence: CMemAllocator::GetProperties
+int __stdcall CMemAllocator_GetProperties(int pSource, int* pOutput)
 {
     if (!pOutput)
         return 0x80004003;
@@ -396,8 +396,8 @@ void __stdcall GetObjectPointer(int a, int b);
 extern int DAT_01093f14;
 
 // @fnv 0x009fcf10
-// Proposed name (inferred, medium confidence): CUnknown::NonDelegatingQueryInterface
-int __stdcall FUN_009fcf10(int aObject, int b, int* apOutInterface)
+// name: inferred, medium confidence: CUnknown::NonDelegatingQueryInterface
+int __stdcall CUnknown_NonDelegatingQueryInterface(int aObject, int b, int* apOutInterface)
 {
     if (!apOutInterface)
         return 0x80004003;
@@ -420,13 +420,13 @@ void __fastcall FUN_009fcfe0(void** p)
         DAT_00fdf07c(*p);
 }
 
-extern "C" void __cdecl FUN_00e7cd40();
+extern "C" void __cdecl hkpAabbPhantom_getMotionState();
 // @fnv 0x009fd480
 // Proposed name (inferred, low confidence): CAsyncOutputPin::BreakConnect
 void __fastcall FUN_009fd480(void* self)
 {
     *(int*)((char*)self + 0xa0) = 0;
-    FUN_00e7cd40();
+    hkpAabbPhantom_getMotionState();
 }
 
 extern int DAT_01093b4c;
@@ -451,11 +451,11 @@ extern int __stdcall FUN_009f9980(int a, int b);
 extern int DAT_01093f04;
 struct FUN_009fd530_class
 {
-    int __thiscall FUN_009fd530(int b);
+    int __thiscall CAsyncOutputPin_CheckMediaType(int b);
 };
 // @fnv 0x009fd530
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::CheckMediaType
-int __thiscall FUN_009fd530_class::FUN_009fd530(int b)
+// name: inferred, medium confidence: CAsyncOutputPin::CheckMediaType
+int __thiscall FUN_009fd530_class::CAsyncOutputPin_CheckMediaType(int b)
 {
     int* lock = *(int**)((char*)this + 0x20);
     DAT_00fdf05c(lock);
@@ -500,10 +500,10 @@ int __thiscall FUN_009fe0c0_class::FUN_009fe0c0()
 }
 }  // namespace fnv_009fe0c0
 
-int __stdcall FUN_009fcf10(int a, int b, int c);
+int __stdcall CUnknown_NonDelegatingQueryInterface(int a, int b, int c);
 extern int DAT_01093c3c;
 extern int DAT_01093b7c;
-// Checks b against two type descriptors and forwards a (offset by 0xc or 0x10) with c to the matching handler, otherwise calls FUN_009fcf10.
+// Checks b against two type descriptors and forwards a (offset by 0xc or 0x10) with c to the matching handler, otherwise calls CUnknown_NonDelegatingQueryInterface.
 // @fnv 0x009fa260
 // Proposed name (inferred, low confidence): CAsyncOutputPin::NonDelegatingQueryInterface
 int __stdcall FUN_009fa260(int a, int b, int c)
@@ -512,27 +512,27 @@ int __stdcall FUN_009fa260(int a, int b, int c)
         return GetObjectPointer(a ? a + 0xc : 0, c);
     if (FUN_009f9980(b, &DAT_01093b7c))
         return GetObjectPointer(a ? a + 0x10 : 0, c);
-    return FUN_009fcf10(a, b, c);
+    return CUnknown_NonDelegatingQueryInterface(a, b, c);
 }
 
 typedef int(__stdcall* FUN_009fa5d0_fp)(int);
 
 // @fnv 0x009fa5d0
-// Proposed name (inferred, medium confidence): CMediaSample::AddRef
-int __stdcall FUN_009fa5d0(int a)
+// name: inferred, medium confidence: CMediaSample::AddRef
+int __stdcall CMediaSample_AddRef(int a)
 {
     a += 0x44;
     return (*(FUN_009fa5d0_fp*)&DAT_00fdf1c0)(a);
 }
 
-int __stdcall FUN_009fcf10(int a, int b, int c);
+int __stdcall CUnknown_NonDelegatingQueryInterface(int a, int b, int c);
 extern int DAT_01093bec;
 extern int DAT_01093bfc;
 extern int DAT_01093f24;
 extern int DAT_01093b9c;
 // @fnv 0x009fb480
-// Proposed name (inferred, medium confidence): CBaseFilter::NonDelegatingQueryInterface
-int __stdcall FUN_009fb480(int a, int b, int c)
+// name: inferred, medium confidence: CBaseFilter::NonDelegatingQueryInterface
+int __stdcall CBaseFilter_NonDelegatingQueryInterface(int a, int b, int c)
 {
     if (FUN_009f9980(b, &DAT_01093bec))
         return GetObjectPointer(a ? a + 0xc : 0, c);
@@ -542,7 +542,7 @@ int __stdcall FUN_009fb480(int a, int b, int c)
         return GetObjectPointer(a ? a + 0xc : 0, c);
     if (FUN_009f9980(b, &DAT_01093b9c))
         return GetObjectPointer(a ? a + 0x10 : 0, c);
-    return FUN_009fcf10(a, b, c);
+    return CUnknown_NonDelegatingQueryInterface(a, b, c);
 }
 
 extern int DAT_01093d84;
@@ -627,7 +627,7 @@ int FUN_009f9a50_class::FUN_009f9a50()
     return 0;
 }
 
-void __stdcall FUN_009f9c20(SpectatorPackage*);
+void __stdcall FreeMediaType(SpectatorPackage*);
 extern void(__stdcall* DAT_00fdf45c)(SpectatorPackage*);
 
 // @fnv 0x009f9cb0
@@ -635,7 +635,7 @@ void __stdcall FUN_009f9cb0(SpectatorPackage* apPackage)
 {
     if (apPackage)
     {
-        FUN_009f9c20(apPackage);
+        FreeMediaType(apPackage);
         DAT_00fdf45c(apPackage);
     }
 }
@@ -695,7 +695,7 @@ struct FUN_009fa560_class
     void __thiscall FUN_009fa560();
 };
 // @fnv 0x009fa560
-// Proposed name (inferred, medium confidence): CMediaSample::~CMediaSample
+// name: inferred, medium confidence: CMediaSample::~CMediaSample
 void FUN_009fa560_class::FUN_009fa560()
 {
     *(int*)this = (int)&DAT_01093c9c;
@@ -706,8 +706,8 @@ void FUN_009fa560_class::FUN_009fa560()
 extern void*(__stdcall* DAT_00fdf1c4)(int*);
 
 // @fnv 0x009fa5f0
-// Proposed name (inferred, medium confidence): CMediaSample::Release
-int __stdcall FUN_009fa5f0(int* pObject)
+// name: inferred, medium confidence: CMediaSample::Release
+int __stdcall CMediaSample_Release(int* pObject)
 {
     int* p = (int*)((char*)pObject + 0x44);
     int result;
@@ -740,8 +740,8 @@ int __stdcall FUN_009fa5f0(int* pObject)
 }
 
 // @fnv 0x009fa800
-// Proposed name (inferred, medium confidence): CMediaSample::SetSyncPoint
-int __stdcall FUN_009fa800(int* pFlags, int bSet)
+// name: inferred, medium confidence: CMediaSample::SetSyncPoint
+int __stdcall CMediaSample_SetSyncPoint(int* pFlags, int bSet)
 {
     if (bSet)
         pFlags[1] |= 1;
@@ -751,8 +751,8 @@ int __stdcall FUN_009fa800(int* pFlags, int bSet)
 }
 
 // @fnv 0x009fa880
-// Proposed name (inferred, medium confidence): CMediaSample::SetPreroll
-int __stdcall FUN_009fa880(int* pFlags, int bSet)
+// name: inferred, medium confidence: CMediaSample::SetPreroll
+int __stdcall CMediaSample_SetPreroll(int* pFlags, int bSet)
 {
     if (bSet)
         *(unsigned int*)(pFlags + 1) |= 2;
@@ -812,14 +812,14 @@ extern int DAT_01093cf8;
 extern int DAT_01093d28;
 struct FUN_009fcc20_class
 {
-    int __thiscall FUN_009fcb90(int a, int b, int c, int d, int e);
+    int __thiscall CBaseAllocator_Constructor(int a, int b, int c, int d, int e);
     int __thiscall Initialize(int a, int b, int c);
 };
 // @fnv 0x009fcc20
 // Proposed name (inferred, medium confidence): CMemAllocator::CMemAllocator
 int __thiscall FUN_009fcc20_class::Initialize(int a, int b, int c)
 {
-    FUN_009fcb90(a, b, c, 1, 1);
+    CBaseAllocator_Constructor(a, b, c, 1, 1);
     *(int*)this = (int)&DAT_01093d28;
     *(int*)((char*)this + 0xc) = (int)&DAT_01093cf8;
     *(int*)((char*)this + 0x60) = 0;
@@ -910,13 +910,13 @@ void FUN_009fd450_class::FUN_009fd450()
 
 struct FUN_009fe690_class
 {
-    int __thiscall FUN_009fe690();
+    int __thiscall CAsyncIo_BeginFlush();
 };
 // @fnv 0x009fdbb0
 // Proposed name (inferred, low confidence): CAsyncOutputPin::BeginFlush
 int __stdcall FUN_009fdbb0(int a)
 {
-    return ((FUN_009fe690_class*)*(int**)(a + 0xa4))->FUN_009fe690();
+    return ((FUN_009fe690_class*)*(int**)(a + 0xa4))->CAsyncIo_BeginFlush();
 }
 
 struct FUN_009fdcb0_class
@@ -928,12 +928,12 @@ struct FUN_009fdcb0_class
     virtual void v10();
     virtual void v14();
     virtual int v18();
-    int* __thiscall FUN_009fdcb0(int a);
+    int* __thiscall CAsyncReader_GetPin(int a);
 };
 // Returns a pointer to the slot at offset 0xf8 when v18() is positive and a is zero, otherwise returns null.
 // @fnv 0x009fdcb0
-// Proposed name (inferred, medium confidence): CAsyncReader::GetPin
-int* FUN_009fdcb0_class::FUN_009fdcb0(int a)
+// name: inferred, medium confidence: CAsyncReader::GetPin
+int* FUN_009fdcb0_class::CAsyncReader_GetPin(int a)
 {
     if (v18() > 0 && a == 0 && (char*)this + 0xf0 != 0)
         return (int*)((char*)this + 0xf8);
@@ -974,8 +974,8 @@ struct FUN_009f9c20_cls
 };
 
 // @fnv 0x009f9c20
-// Proposed name (inferred, medium confidence): FreeMediaType
-void __stdcall FUN_009f9c20(FUN_009f9c20_cls* p)
+// name: inferred, medium confidence: FreeMediaType
+void __stdcall FreeMediaType(FUN_009f9c20_cls* p)
 {
     if (p->m_40 != 0)
     {
@@ -992,14 +992,14 @@ void __stdcall FUN_009f9c20(FUN_009f9c20_cls* p)
 }
 
 // FUN_009f9c60 - a __thiscall member that hands `this` to the __stdcall
-// free helper FUN_009f9c20 (which pops the argument itself), so the member
+// free helper FreeMediaType (which pops the argument itself), so the member
 // ends in a bare `ret`.
 //
 //   009f9c60  51              push ecx
 //   009f9c61  e8baffffff      call 0x009f9c20
 //   009f9c66  c3              ret
 
-void __stdcall FUN_009f9c20(SpectatorPackage* pkg);
+void __stdcall FreeMediaType(SpectatorPackage* pkg);
 
 struct SpectatorPackageImpl : SpectatorPackage
 {
@@ -1009,7 +1009,7 @@ struct SpectatorPackageImpl : SpectatorPackage
 // @fnv 0x009f9c60
 void SpectatorPackageImpl::FUN_009f9c60()
 {
-    FUN_009f9c20(this);
+    FreeMediaType(this);
 }
 
 struct SeekableStream
@@ -1031,12 +1031,12 @@ struct OffsetStream
     SeekableStream* underlying;
     unsigned int unk1C;
     __int64 baseOffset;
-    int FUN_009f9db0(__int64* position);
+    int CBaseFilter_StreamTime(__int64* position);
 };
 
 // @fnv 0x009f9db0
-// Proposed name (inferred, medium confidence): CBaseFilter::StreamTime
-int OffsetStream::FUN_009f9db0(__int64* position)
+// name: inferred, medium confidence: CBaseFilter::StreamTime
+int OffsetStream::CBaseFilter_StreamTime(__int64* position)
 {
     if (underlying == 0)
     {
@@ -1158,8 +1158,8 @@ class CallerHolder
 };
 
 // @fnv 0x009fa090
-// Proposed name (inferred, medium confidence): CEnumPins::Reset
-int __stdcall FUN_009fa090(CallerHolder* apHolder)
+// name: inferred, medium confidence: CEnumPins::Reset
+int __stdcall CEnumPins_Reset(CallerHolder* apHolder)
 {
     CallerHolder* esi = apHolder;
     esi->m_10 = esi->m_0c->v14();
@@ -1242,8 +1242,8 @@ void FUN_009fa100_cls::InitVTableAndInvokeCallback()
 extern int DAT_01093c1c;
 
 // @fnv 0x009fa120
-// Proposed name (inferred, medium confidence): CEnumMediaTypes::QueryInterface
-int __stdcall FUN_009fa120(int a, int b, int* apOut)
+// name: inferred, medium confidence: CEnumMediaTypes::QueryInterface
+int __stdcall CEnumMediaTypes_QueryInterface(int a, int b, int* apOut)
 {
     if (apOut == 0)
     {
@@ -1398,8 +1398,8 @@ class FUN_009fa4a0_cls
 
 // Returns E_POINTER for a null value, otherwise calls the virtual v08 on the object at p-0xc and maps a negative result to 1.
 // @fnv 0x009fa4a0
-// Proposed name (inferred, medium confidence): CBasePin::QueryAccept
-int __stdcall FUN_009fa4a0(FUN_009fa4a0_cls* apObject, void* value)
+// name: inferred, medium confidence: CBasePin::QueryAccept
+int __stdcall CBasePin_QueryAccept(FUN_009fa4a0_cls* apObject, void* value)
 {
     if (value == 0)
     {
@@ -1496,8 +1496,8 @@ copyOne:
 }
 
 // @fnv 0x009fa760
-// Proposed name (inferred, medium confidence): CMediaSample::GetMediaTime
-int __stdcall FUN_009fa760(void* pObject, int* pStart, int* pEnd)
+// name: inferred, medium confidence: CMediaSample::GetMediaTime
+int __stdcall CMediaSample_GetMediaTime(void* pObject, int* pStart, int* pEnd)
 {
     if (!(((unsigned char*)pObject)[4] & 0x20))
         return 0x80040251;
@@ -1552,7 +1552,7 @@ struct EntryObject
     int unk04;
     int unk08;
     void* volatile secondaryVtable;
-    void FUN_009faf50(void* subobject);
+    void CBaseAllocator_Decommit(void* subobject);
     void FUN_009fb170();
     void FUN_009fabb0();
     void FUN_009fb1c0();
@@ -1575,7 +1575,7 @@ struct CleanupGuard
 void EntryObject::FUN_009fb1c0()
 {
     CleanupGuard cleanup(this);
-    FUN_009faf50((void*)&secondaryVtable);
+    CBaseAllocator_Decommit((void*)&secondaryVtable);
     FUN_009fb170();
 }
 
@@ -1627,7 +1627,7 @@ struct FBC50Filter
 
 struct FBC50EnumPins
 {
-    virtual long __stdcall FUN_009fbc50(unsigned long cPins);
+    virtual long __stdcall CEnumPins_Skip(unsigned long cPins);
 
     unsigned int m_uiReferenceCount;
     unsigned int m_PinCount;
@@ -1637,8 +1637,8 @@ struct FBC50EnumPins
 
 // Checks the filter's pin version against the stored version, then advances the pin index by cPins if it fits within the pin count, returning an HRESULT.
 // @fnv 0x009fbc50
-// Proposed name (inferred, medium confidence): CEnumPins::Skip
-long __stdcall FBC50EnumPins::FUN_009fbc50(unsigned long cPins)
+// name: inferred, medium confidence: CEnumPins::Skip
+long __stdcall FBC50EnumPins::CEnumPins_Skip(unsigned long cPins)
 {
     if (m_pOwnerFilter->GetPinVersion() != m_iCurrentPinIndex)
         return 0x80040203;
@@ -2085,8 +2085,8 @@ struct Device
     Worker* m_a4;
 };
 // @fnv 0x009fdaf0
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::WaitForNext
-int __stdcall FUN_009fdaf0(Device* device, int resource, Interface** output, int flags)
+// name: inferred, medium confidence: CAsyncOutputPin::WaitForNext
+int __stdcall CAsyncOutputPin_WaitForNext(Device* device, int resource, Interface** output, int flags)
 {
     if (output == 0)
         return 0x80004003;
@@ -2105,8 +2105,8 @@ struct FUN_009fe100_class
 
 // Forwards the four integer arguments to the FUN_009fe100 method of the object stored at owner->m_a4.
 // @fnv 0x009fdb60
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::SyncRead
-void __stdcall FUN_009fdb60(FUN_009fdd70_class* owner, int aiArg1, int aiArg2, int aiArg3, int aiArg4)
+// name: inferred, medium confidence: CAsyncOutputPin::SyncRead
+void __stdcall CAsyncOutputPin_SyncRead(FUN_009fdd70_class* owner, int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     ((FUN_009fe100_class*)owner->m_a4)->FUN_009fe100(aiArg1, aiArg2, aiArg3, aiArg4);
 }
@@ -2163,8 +2163,8 @@ struct FUN_009fdb90_class
 };
 
 // @fnv 0x009fdb90
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::Length
-void __stdcall FUN_009fdb90(FUN_009fdb90_class* p, int aiArg1, int aiArg2)
+// name: inferred, medium confidence: CAsyncOutputPin::Length
+void __stdcall CAsyncOutputPin_Length(FUN_009fdb90_class* p, int aiArg1, int aiArg2)
 {
     p->m_a4->GetHelperValue(aiArg1, aiArg2);
 }
@@ -2341,7 +2341,7 @@ class FUN_009fdc10 : public FDC10BaseFilter, public FDC10InterfaceA, public FDC1
 
 // Destructor for the filter object; the body is empty, member destructors run automatically.
 // @fnv 0x009fdc10
-// Proposed name (inferred, medium confidence): CAsyncReader::~CAsyncReader
+// name: inferred, medium confidence: CAsyncReader::~CAsyncReader
 FUN_009fdc10::~FUN_009fdc10()
 {}
 
@@ -2537,14 +2537,14 @@ struct FUN_009fe3f0_class
     int m_68;
     int m_6c;
 
-    int __thiscall FUN_009fe3f0(int);
+    int __thiscall CAsyncIo_PutDoneItem(int);
 };
 
 extern void(__stdcall* DAT_00fdf0d0)(void*);
 
 // @fnv 0x009fe3f0
-// Proposed name (inferred, medium confidence): CAsyncIo::PutDoneItem
-int __thiscall FUN_009fe3f0_class::FUN_009fe3f0(int value)
+// name: inferred, medium confidence: CAsyncIo::PutDoneItem
+int __thiscall FUN_009fe3f0_class::CAsyncIo_PutDoneItem(int value)
 {
     if (m_50.AddNode(value))
     {
@@ -2770,11 +2770,11 @@ void __cdecl FUN_009fb230(void** p, int arg)
 struct FnvCpu_FUN_009fd0f0_CpuObject
 {
     int value;
-    int FUN_009fd0f0();
+    int DoorTeleportData_GetLinkedDoor();
 };
 // @fnv 0x009fd0f0
 // pdb: DoorTeleportData::GetLinkedDoor | TeleportData.obj | fnv360_0822_retail, call_seq, high
-int FnvCpu_FUN_009fd0f0_CpuObject::FUN_009fd0f0()
+int FnvCpu_FUN_009fd0f0_CpuObject::DoorTeleportData_GetLinkedDoor()
 {
     return value;
 }
@@ -2814,14 +2814,14 @@ struct MediaType
     unsigned int cbFormat;
     unsigned char* pbFormat;
 
-    int FUN_009f9a80(const MediaType* ppartial) const;
+    int CMediaType_MatchesPartial(const MediaType* ppartial) const;
 };
 
 // CMediaType::MatchesPartial(const CMediaType *ppartial) const
 // Returns 1 if the partial MediaType matches this one, treating a null GUID in the partial as a wildcard for that field.
 // @fnv 0x009f9a80
-// Proposed name (inferred, low confidence): CMediaType::MatchesPartial
-int MediaType::FUN_009f9a80(const MediaType* ppartial) const
+// name: inferred, medium confidence (two separate readings agree): CMediaType::MatchesPartial
+int MediaType::CMediaType_MatchesPartial(const MediaType* ppartial) const
 {
     const Vector4f& guidNull = *(const Vector4f*)&DAT_01093f04;
 
@@ -2856,7 +2856,7 @@ int MediaType::FUN_009f9a80(const MediaType* ppartial) const
 class S009f9d50_Value
 {
   public:
-    S009f9d50_Value& FUN_009f9c80(const S009f9d50_Value& kOther);  // operator=
+    S009f9d50_Value& BipedAnim_RemoveAllParts(const S009f9d50_Value& kOther);  // operator=
     S009f9d50_Value& FUN_009f9d50(const S009f9d50_Value& kOther);
 };
 
@@ -2864,7 +2864,7 @@ class S009f9d50_Value
 // pdb: BipedAnim::~BipedAnim | BipedAnim.obj | fnv360_0822_retail, call_seq, low
 S009f9d50_Value& S009f9d50_Value::FUN_009f9d50(const S009f9d50_Value& kOther)
 {
-    return FUN_009f9c80(kOther);
+    return BipedAnim_RemoveAllParts(kOther);
 }
 
 void __stdcall CopyN(unsigned short* dst, const char* src, unsigned int count);
@@ -2903,8 +2903,8 @@ struct FNVNameDest
 
 // Copies the name string and interface pointer from pSrc into pDst, adding a reference to the interface when present.
 // @fnv 0x009f9df0
-// Proposed name (inferred, medium confidence): CBaseFilter::QueryFilterInfo
-long __stdcall FUN_009f9df0(FNVNameSource* pSrc, FNVNameDest* pDst)
+// name: inferred, medium confidence: CBaseFilter::QueryFilterInfo
+long __stdcall CBaseFilter_QueryFilterInfo(FNVNameSource* pSrc, FNVNameDest* pDst)
 {
     if (pDst == 0)
     {
@@ -3029,7 +3029,7 @@ void __stdcall CopyN(void* dst, void* src, int size);
 
 // Returns an error if output is null; else sets output->unk00 (calling its vtable unk04), unk08 (via CopyN) and unk04 from the source fields.
 // @fnv 0x009fa400
-int __stdcall FUN_009fa400(S_009fa400_source* source, S_009fa400_output* output)
+int __stdcall CBasePin_QueryPinInfo(S_009fa400_source* source, S_009fa400_output* output)
 {
     if (output == 0)
         return 0x80004003;
@@ -3071,8 +3071,8 @@ struct S_009fa6f0_Foo
 
 // Stores *pTime, and *pDuration if given, in obj and sets or clears the matching flag bits in unk04; a null pTime only clears them.
 // @fnv 0x009fa6f0
-// Proposed name (inferred, medium confidence): CMediaSample::SetTime
-int __stdcall FUN_009fa6f0(S_009fa6f0_Foo* obj, __int64* pTime, __int64* pDuration)
+// name: inferred, medium confidence: CMediaSample::SetTime
+int __stdcall CMediaSample_SetTime(S_009fa6f0_Foo* obj, __int64* pTime, __int64* pDuration)
 {
     if (pTime == 0)
     {
@@ -3119,8 +3119,8 @@ struct SrcRec
 };
 // Stores src fields into m_30/m_34, computes m_38 as pValue minus src->m_00, sets flag 0x20, or clears flag 0x20 if src is null.
 // @fnv 0x009fa7a0
-// Proposed name (inferred, medium confidence): CMediaSample::SetMediaTime
-int __stdcall FUN_009fa7a0(FUN_009fa7a0_rec* self, SrcRec* src, int* pValue)
+// name: inferred, medium confidence: CMediaSample::SetMediaTime
+int __stdcall CMediaSample_SetMediaTime(FUN_009fa7a0_rec* self, SrcRec* src, int* pValue)
 {
     if (src == 0)
     {
@@ -3157,8 +3157,8 @@ struct S_009fa910_Foo
 int __stdcall FUN_009f9cb0(int a);
 
 // @fnv 0x009fa910
-// Proposed name (inferred, medium confidence): CMediaSample::SetMediaType
-int __stdcall FUN_009fa910(S_009fa910_Foo* obj, int value)
+// name: inferred, medium confidence: CMediaSample::SetMediaType
+int __stdcall CMediaSample_SetMediaType(S_009fa910_Foo* obj, int value)
 {
     if (obj->unk3c != 0)
     {
@@ -3293,13 +3293,13 @@ struct MediaSampleSI
     int unk38;
     MediaTypeSI* m_pMediaType;
     unsigned int m_dwStreamId;
-    long __stdcall FUN_009faa20(unsigned int cbProperties, const unsigned char* pbProperties);
+    long __stdcall CMediaSample_SetProperties(unsigned int cbProperties, const unsigned char* pbProperties);
 };
 
 // Validates and copies sample properties from pbProperties into this MediaSampleSI, updating flags, times, stream id, and media type.
 // @fnv 0x009faa20
-// Proposed name (inferred, medium confidence): CMediaSample::SetProperties
-long __stdcall MediaSampleSI::FUN_009faa20(unsigned int cbProperties, const unsigned char* pbProperties)
+// name: inferred, medium confidence: CMediaSample::SetProperties
+long __stdcall MediaSampleSI::CMediaSample_SetProperties(unsigned int cbProperties, const unsigned char* pbProperties)
 {
     MediaTypeSI* pMediaType = 0;
 
@@ -3405,8 +3405,8 @@ struct FUN_009fae30_Rec
 };
 // Under the critical section at r->m_cs, stores m_2c - m_30 + m_20 into *out and returns 0.
 // @fnv 0x009fae30
-// Proposed name (inferred, medium confidence): CBaseAllocator::GetFreeCount
-int __stdcall FUN_009fae30(FUN_009fae30_Rec* r, int* out)
+// name: inferred, medium confidence: CBaseAllocator::GetFreeCount
+int __stdcall CBaseAllocator_GetFreeCount(FUN_009fae30_Rec* r, int* out)
 {
     void* pLock = ((char*)r - 0xc) ? (void*)&r->m_cs : 0;
     EnterCriticalSection(pLock);
@@ -3713,8 +3713,8 @@ struct EnumPins9FB
 
 // Enumerates up to cPins pins from the owner filter, storing their IPin9FB pointers in ppPins and the fetched count in pcFetched.
 // @fnv 0x009fbb50
-// Proposed name (inferred, medium confidence): CEnumPins::Next
-int __stdcall FUN_009fbb50(EnumPins9FB* self, unsigned long cPins, IPin9FB** ppPins, unsigned long* pcFetched)
+// name: inferred, medium confidence: CEnumPins::Next
+int __stdcall CEnumPins_Next(EnumPins9FB* self, unsigned long cPins, IPin9FB** ppPins, unsigned long* pcFetched)
 {
     if (ppPins == 0)
     {
@@ -3862,7 +3862,7 @@ int __stdcall GetMediaTypes(MediaEnumerator* self, unsigned long count, EnumMedi
 
 struct MediaTypeTry
 {
-    int FUN_009f9a80(MediaTypeTry* partial);
+    int CMediaType_MatchesPartial(MediaTypeTry* partial);
 };
 struct EnumMediaTry
 {
@@ -3876,12 +3876,12 @@ struct EnumMediaTry
 void __stdcall FUN_009f9cb0(MediaTypeTry* media);
 struct PinTry
 {
-    long FUN_009fbf00(void* receiver, MediaTypeTry* media);
-    long FUN_009fbfc0(void* receiver, MediaTypeTry* partial, EnumMediaTry* enumerator);
+    long CBasePin_AttemptConnection(void* receiver, MediaTypeTry* media);
+    long CBasePin_TryMediaTypes(void* receiver, MediaTypeTry* partial, EnumMediaTry* enumerator);
 };
 // @fnv 0x009fbfc0
-// Proposed name (inferred, low confidence): CBasePin::TryMediaTypes
-long PinTry::FUN_009fbfc0(void* receiver, MediaTypeTry* partial, EnumMediaTry* enumerator)
+// name: inferred, medium confidence (two separate readings agree): CBasePin::TryMediaTypes
+long PinTry::CBasePin_TryMediaTypes(void* receiver, MediaTypeTry* partial, EnumMediaTry* enumerator)
 {
     long hr = enumerator->Reset();
     if (hr < 0)
@@ -3894,13 +3894,13 @@ long PinTry::FUN_009fbfc0(void* receiver, MediaTypeTry* partial, EnumMediaTry* e
         if (enumerator->Next(1, &media, &fetched) != 0)
             break;
         long hr;
-        if (partial && !media->FUN_009f9a80(partial))
+        if (partial && !media->CMediaType_MatchesPartial(partial))
         {
             hr = 0x80040207;
         }
         else
         {
-            hr = FUN_009fbf00(receiver, media);
+            hr = CBasePin_AttemptConnection(receiver, media);
             if (hr < 0 && failure >= 0 && hr != (long)0x80004005 && hr != (long)0x80070057 && hr != (long)0x8004022a)
                 failure = hr;
         }
@@ -3948,13 +3948,13 @@ class FUN_009fc0b0_cls
     int unk20;
     unsigned short unk24;
     unsigned char m_26;
-    int FUN_009fc0b0(void* arg1, void* arg2);
+    int CBasePin_AgreeMediaType(void* arg1, void* arg2);
 };
 
 // Returns Call9fbf00(arg1, arg2) if arg2's Call9f9a50() is 0; else tries twice (vtable slot 12 on arg1 or &m_0c, then Call9fbfc0), returning 0 or an HRESULT.
 // @fnv 0x009fc0b0
-// Proposed name (inferred, medium confidence): CBasePin::AgreeMediaType
-int FUN_009fc0b0_cls::FUN_009fc0b0(void* arg1, void* arg2)
+// name: inferred, medium confidence: CBasePin::AgreeMediaType
+int FUN_009fc0b0_cls::CBasePin_AgreeMediaType(void* arg1, void* arg2)
 {
     void* out = 0;
     int hr;
@@ -4068,7 +4068,7 @@ struct DsPinBase0
 struct DsIPin : DsUnknown
 {
     virtual long __stdcall Connect(DsUnknown* pReceivePin, const void* pmt) = 0;
-    virtual long __stdcall FUN_009fc190(DsUnknown* pConnector, const void* pmt) = 0;
+    virtual long __stdcall CBasePin_ReceiveConnection(DsUnknown* pConnector, const void* pmt) = 0;
 };
 
 struct DsIQualityControl
@@ -4102,13 +4102,13 @@ struct DsBasePin : DsPinBase0, DsIPin, DsIQualityControl
     unsigned long __stdcall AddRef();
     unsigned long __stdcall Release();
     long __stdcall Connect(DsUnknown* pReceivePin, const void* pmt);
-    long __stdcall FUN_009fc190(DsUnknown* pConnector, const void* pmt);
+    long __stdcall CBasePin_ReceiveConnection(DsUnknown* pConnector, const void* pmt);
 };
 
 // Connects this pin to pConnector with media type pmt, validating state, checking compatibility, and completing the connection.
 // @fnv 0x009fc190
-// Proposed name (inferred, medium confidence): CBasePin::ReceiveConnection
-long __stdcall DsBasePin::FUN_009fc190(DsUnknown* pConnector, const void* pmt)
+// name: inferred, medium confidence: CBasePin::ReceiveConnection
+long __stdcall DsBasePin::CBasePin_ReceiveConnection(DsUnknown* pConnector, const void* pmt)
 {
     if (pConnector == 0)
         return 0x80004003;
@@ -4195,8 +4195,8 @@ struct RecordView
 };
 
 // @fnv 0x009fc6d0
-// Proposed name (inferred, medium confidence): CEnumPins::Clone
-int __stdcall FUN_009fc6d0(ResultRec* record, FUN_009fc600** result)
+// name: inferred, medium confidence: CEnumPins::Clone
+int __stdcall CEnumPins_Clone(ResultRec* record, FUN_009fc600** result)
 {
     if (!result)
         return (int)0x80004003;
@@ -4309,13 +4309,13 @@ struct FUN_009fc780
     long m_lRefCount;
 
     FUN_009fc780(CBasePin_9fc7e0* pPin, FUN_009fc780* pEnumMediaTypes);
-    long __stdcall FUN_009fc7e0(FUN_009fc780** ppEnum);
+    long __stdcall CEnumMediaTypes_Clone(FUN_009fc780** ppEnum);
 };
 
 // Stores a new FUN_009fc780 built from m_pPin and this in *ppEnum if the pin's version equals m_iCurrentPinIndex; otherwise sets it null and returns an error.
 // @fnv 0x009fc7e0
-// Proposed name (inferred, medium confidence): CEnumMediaTypes::Clone
-long __stdcall FUN_009fc780::FUN_009fc7e0(FUN_009fc780** ppEnumMediaTypes)
+// name: inferred, medium confidence: CEnumMediaTypes::Clone
+long __stdcall FUN_009fc780::CEnumMediaTypes_Clone(FUN_009fc780** ppEnumMediaTypes)
 {
     if (ppEnumMediaTypes == 0)
         return 0x80004003;
@@ -4426,8 +4426,8 @@ class FUN_009fcab0_obj
 };
 
 // @fnv 0x009fcab0
-// Proposed name (inferred, medium confidence): CBasePin::EnumMediaTypes
-int __stdcall FUN_009fcab0(char* a, FUN_009fcab0_obj** out)
+// name: inferred, medium confidence: CBasePin::EnumMediaTypes
+int __stdcall CBasePin_EnumMediaTypes(char* a, FUN_009fcab0_obj** out)
 {
     if (out == 0)
     {
@@ -4504,7 +4504,7 @@ struct S9fcc60_Alloc : S9fcc60_Head, S9fcc60_CritSec
     int unk58;
     int unk5c;
     unsigned char* m_pBuffer;
-    int FUN_009fcc60();
+    int CMemAllocator_Alloc();
 };
 
 struct S9fcc60_Sample
@@ -4527,15 +4527,15 @@ struct S9fcc60_Base
     __declspec(nothrow) void FUN_009fb170();
 };
 
-__declspec(nothrow) void* __cdecl FUN_00401000(unsigned int size);
+__declspec(nothrow) void* __cdecl OperatorNew(unsigned int size);
 extern "C" __declspec(dllimport) __declspec(nothrow) void* __stdcall VirtualAlloc(void* address, unsigned int size,
                                                                                   unsigned int allocationType,
                                                                                   unsigned int protect);
 
 // Locks the allocator, computes aligned block size, allocates a buffer via VirtualAlloc, and builds the free list of sample blocks.
 // @fnv 0x009fcc60
-// Proposed name (inferred, medium confidence): CMemAllocator::Alloc
-int S9fcc60_Alloc::FUN_009fcc60()
+// name: inferred, medium confidence: CMemAllocator::Alloc
+int S9fcc60_Alloc::CMemAllocator_Alloc()
 {
     S9fcc60_AutoLock lck(this);
 
@@ -4573,7 +4573,7 @@ int S9fcc60_Alloc::FUN_009fcc60()
     for (; m_lAllocated < m_lCount; m_lAllocated++, pBlock += lAlignedSize)
     {
         int hr;
-        S9fcc60_Sample* mem = (S9fcc60_Sample*)FUN_00401000(0x48);
+        S9fcc60_Sample* mem = (S9fcc60_Sample*)OperatorNew(0x48);
         pSample = mem ? mem->FUN_009fcb50(0, this, &hr, pBlock + m_lPrefix, m_lSize) : 0;
         if (pSample == 0)
         {
@@ -4596,8 +4596,8 @@ struct RefCounted
 };
 
 // @fnv 0x009fcf60
-// Proposed name (inferred, medium confidence): CUnknown::NonDelegatingAddRef
-unsigned long __stdcall FUN_009fcf60(RefCounted* pkObject)
+// name: inferred, medium confidence: CUnknown::NonDelegatingAddRef
+unsigned long __stdcall CUnknown_NonDelegatingAddRef(RefCounted* pkObject)
 {
     InterlockedIncrement((long volatile*)&pkObject->m_uiRefCount);
     return pkObject->m_uiRefCount > 1 ? pkObject->m_uiRefCount : 1;
@@ -4615,8 +4615,8 @@ class FUN_009fcf80_cls
 };
 // Decrements m_lRefCount; deletes self when it reaches zero, otherwise returns the remaining reference count clamped to a minimum of 1.
 // @fnv 0x009fcf80
-// Proposed name (inferred, medium confidence): CUnknown::NonDelegatingRelease
-unsigned int __stdcall FUN_009fcf80(FUN_009fcf80_cls* self)
+// name: inferred, medium confidence: CUnknown::NonDelegatingRelease
+unsigned int __stdcall CUnknown_NonDelegatingRelease(FUN_009fcf80_cls* self)
 {
     if (InterlockedDecrement(&self->m_lRefCount) == 0)
     {
@@ -4894,8 +4894,8 @@ struct Obj9FD5A0 : Base9FD5A0, Iface9FD5A0
 
 // Allocates an Obj9FD5A0, queries it for the DAT_01093bbc interface into ppv, and returns the HRESULT.
 // @fnv 0x009fd5a0
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::InitAllocator
-long __stdcall FUN_009fd5a0(void** ppv)
+// name: inferred, medium confidence: CAsyncOutputPin::InitAllocator
+long __stdcall CAsyncOutputPin_InitAllocator(void** ppv)
 {
     if (ppv == 0)
         return 0x80004003;
@@ -5000,14 +5000,14 @@ struct AllocatorPin
     int unk9c;
     int unka0;
     AllocatorStream* pStream;
-    long __thiscall FUN_009fd5a0(IMemAllocator** appAllocator);
-    long __stdcall FUN_009fd6d0(IMemAllocator* apAllocator, ALLOCATOR_PROPERTIES* apRequest,
+    long __thiscall CAsyncOutputPin_InitAllocator(IMemAllocator** appAllocator);
+    long __stdcall CAsyncOutputPin_RequestAllocator(IMemAllocator* apAllocator, ALLOCATOR_PROPERTIES* apRequest,
                                 IMemAllocator** appAllocator);
 };
 // Sets allocator properties on apAllocator or a fallback allocator, ensuring stream alignment, and stores the chosen allocator in appAllocator.
 // @fnv 0x009fd6d0
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::RequestAllocator
-long __stdcall AllocatorPin::FUN_009fd6d0(IMemAllocator* apAllocator, ALLOCATOR_PROPERTIES* apRequest,
+// name: inferred, medium confidence: CAsyncOutputPin::RequestAllocator
+long __stdcall AllocatorPin::CAsyncOutputPin_RequestAllocator(IMemAllocator* apAllocator, ALLOCATOR_PROPERTIES* apRequest,
                                           IMemAllocator** appAllocator)
 {
     if (!apAllocator)
@@ -5026,7 +5026,7 @@ long __stdcall AllocatorPin::FUN_009fd6d0(IMemAllocator* apAllocator, ALLOCATOR_
         return 0;
     }
     IMemAllocator* fallback;
-    long hr = FUN_009fd5a0(&fallback);
+    long hr = CAsyncOutputPin_InitAllocator(&fallback);
     if (hr < 0)
         return hr;
     hr = fallback->SetProperties(apRequest, &kActual);
@@ -5112,8 +5112,8 @@ struct AsyncOutputPin
 
 // Clamps the sample time range to the stream length and issues an aligned async read into the sample buffer.
 // @fnv 0x009fd7f0
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::Request
-long __stdcall FUN_009fd7f0(AsyncOutputPin* apPin, AsyncSample* pSample, unsigned long dwUser)
+// name: inferred, medium confidence: CAsyncOutputPin::Request
+long __stdcall CAsyncOutputPin_Request(AsyncOutputPin* apPin, AsyncSample* pSample, unsigned long dwUser)
 {
     if (pSample == 0)
         return 0x80004003;
@@ -5219,13 +5219,13 @@ struct SampleFilterStub
     int unk9c;
     int unka0;
     SampleSourceStub* source;
-    long __stdcall FUN_009fd970(MediaSampleStub* pSample);
+    long __stdcall CAsyncOutputPin_SyncReadAligned(MediaSampleStub* pSample);
 };
 
 // Clamps the sample time range to the source's range and alignment, then fills the sample buffer via source->FillSample and sets its actual data length.
 // @fnv 0x009fd970
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::SyncReadAligned
-long __stdcall SampleFilterStub::FUN_009fd970(MediaSampleStub* pSample)
+// name: inferred, medium confidence: CAsyncOutputPin::SyncReadAligned
+long __stdcall SampleFilterStub::CAsyncOutputPin_SyncReadAligned(MediaSampleStub* pSample)
 {
     if (!pSample)
         return 0x80004003;
@@ -5313,13 +5313,13 @@ class FUN_009fdf20_cls
     void* m_1c;
     int m_20;
     int m_24;
-    int FUN_009fdf20();
+    int CAsyncRequest_Complete();
 };
 
 // Calls m_04 methods unk05, unk01 and unk02, updates m_14 from the returned out value, and returns the status in m_24 (1 if m_14 changed).
 // @fnv 0x009fdf20
-// Proposed name (inferred, medium confidence): CAsyncRequest::Complete
-int FUN_009fdf20_cls::FUN_009fdf20()
+// name: inferred, medium confidence: CAsyncRequest::Complete
+int FUN_009fdf20_cls::CAsyncRequest_Complete()
 {
     int out;
     m_04->unk05();
@@ -5361,7 +5361,7 @@ void __cdecl FUN_009fdfd0()
     FUN_009fd320();
 }
 
-int __stdcall FUN_009fdf20(void);
+int __stdcall CAsyncRequest_Complete(void);
 
 struct Ctx : FUN_009fded0_cls
 {
@@ -5374,7 +5374,7 @@ class Fdfe0Cls : public S_9fe1a0_Class
                                 unsigned int p5);
 };
 
-// Checks p0, p2, p3 against unk18 alignment, calls FUN_009fded0, stores ctx.m_14 to out, returns FUN_009fdf20 result.
+// Checks p0, p2, p3 against unk18 alignment, calls FUN_009fded0, stores ctx.m_14 to out, returns CAsyncRequest_Complete result.
 // @fnv 0x009fdfe0
 // Proposed name (inferred, low confidence): CAsyncIo::SyncReadAligned
 int __thiscall Fdfe0Cls::FUN_009fdfe0(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3,
@@ -5399,7 +5399,7 @@ int __thiscall Fdfe0Cls::FUN_009fdfe0(unsigned int p0, unsigned int p1, unsigned
                 {
                     return hr;
                 }
-                int r = FUN_009fdf20();
+                int r = CAsyncRequest_Complete();
                 *out = (unsigned int)ctx.m_14;
                 return r;
             }
@@ -5656,7 +5656,7 @@ class FUN_009fe870
 {
   public:
     ~FUN_009fe870();
-    void FUN_009fe690();
+    void CAsyncIo_BeginFlush();
     void FUN_009fe0c0();
 
     OwnedLock m_kLockA;              // +0x00
@@ -5671,12 +5671,12 @@ class FUN_009fe870
     class FUN_009fcfe0 m_kHandle7c;  // +0x7c
 };
 
-// Destructor that calls FUN_009fe690 and FUN_009fe0c0, then frees every item in m_kListB via FUN_00401030 and clears the list.
+// Destructor that calls CAsyncIo_BeginFlush and FUN_009fe0c0, then frees every item in m_kListB via FUN_00401030 and clears the list.
 // @fnv 0x009fe870
 // Proposed name (inferred, medium confidence): CAsyncIo::~CAsyncIo
 FUN_009fe870::~FUN_009fe870()
 {
-    FUN_009fe690();
+    CAsyncIo_BeginFlush();
     FUN_009fe0c0();
     void* pvPos = m_kListB.m_pvHead;
     while (pvPos)
@@ -5708,13 +5708,13 @@ struct Host_9fe960
     int unk[6];
     Stream_9fe960* m_p18;
     int Queue(Req_9fe960* pReq);
-    int FUN_009fe960(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    int CAsyncIo_Request(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 };
 
 // Allocates a request, initializes it with the given parameters, and queues it on the host, returning the HRESULT.
 // @fnv 0x009fe960
-// Proposed name (inferred, medium confidence): CAsyncIo::Request
-int Host_9fe960::FUN_009fe960(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+// name: inferred, medium confidence: CAsyncIo::Request
+int Host_9fe960::CAsyncIo_Request(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     if (a4)
     {
@@ -5826,8 +5826,8 @@ struct S_009fa520_obj
 
 // Stores five values into the tail fields of S_009fa520_obj and returns 0.
 // @fnv 0x009fa520
-// Proposed name (inferred, medium confidence): CBasePin::NewSegment
-int __stdcall FUN_009fa520(S_009fa520_obj* obj, int a, int b, int c, int d, double e)
+// name: inferred, medium confidence: CBasePin::NewSegment
+int __stdcall CBasePin_NewSegment(S_009fa520_obj* obj, int a, int b, int c, int d, double e)
 {
     obj->unk74 = a;
     obj->unk78 = b;
@@ -6407,8 +6407,8 @@ struct S_009fa820_Foo
 };
 
 // @fnv 0x009fa820
-// Proposed name (inferred, medium confidence): CMediaSample::IsDiscontinuity
-int __stdcall FUN_009fa820(S_009fa820_Foo* obj)
+// name: inferred, medium confidence: CMediaSample::IsDiscontinuity
+int __stdcall CMediaSample_IsDiscontinuity(S_009fa820_Foo* obj)
 {
     unsigned int u = (unsigned char)(~obj->unk04);
     unsigned int w = u >> 2;
@@ -6521,14 +6521,14 @@ class IMemAllocatorW
     virtual long __stdcall GetProperties(void* pProps) = 0;
     virtual long __stdcall Commit() = 0;
     virtual long __stdcall Decommit() = 0;
-    virtual long __stdcall FUN_009fad00(CMediaSampleW** ppBuffer, __int64* pStartTime, __int64* pEndTime,
+    virtual long __stdcall CBaseAllocator_GetBuffer(CMediaSampleW** ppBuffer, __int64* pStartTime, __int64* pEndTime,
                                         unsigned long dwFlags) = 0;
 };
 
 class CBaseAllocatorW : public CUnknownW, public IMemAllocatorW, public CCritSecW
 {
   public:
-    long __stdcall FUN_009fad00(CMediaSampleW** ppBuffer, __int64* pStartTime, __int64* pEndTime,
+    long __stdcall CBaseAllocator_GetBuffer(CMediaSampleW** ppBuffer, __int64* pStartTime, __int64* pEndTime,
                                 unsigned long dwFlags);
 
     void SetWaiting()
@@ -6550,8 +6550,8 @@ class CBaseAllocatorW : public CUnknownW, public IMemAllocatorW, public CCritSec
 
 // Pops a sample from m_lFree with refcount 1, waiting on m_hSem when empty unless dwFlags & 4 is set; fails if not committed.
 // @fnv 0x009fad00
-// Proposed name (inferred, medium confidence): CBaseAllocator::GetBuffer
-long __stdcall CBaseAllocatorW::FUN_009fad00(CMediaSampleW** ppBuffer, __int64* pStartTime, __int64* pEndTime,
+// name: inferred, medium confidence: CBaseAllocator::GetBuffer
+long __stdcall CBaseAllocatorW::CBaseAllocator_GetBuffer(CMediaSampleW** ppBuffer, __int64* pStartTime, __int64* pEndTime,
                                              unsigned long dwFlags)
 {
     CMediaSampleW* pSample;
@@ -6589,7 +6589,7 @@ struct SyncUnknown
 };
 struct SyncInterface
 {
-    virtual int __stdcall FUN_009fada0(SyncUnknown*) = 0;
+    virtual int __stdcall CBaseAllocator_SetNotify(SyncUnknown*) = 0;
 };
 struct SyncHead
 {
@@ -6612,12 +6612,12 @@ struct SyncOwner : SyncHead, SyncInterface, AllocCritSec
     int unk50;
     int unk54;
     SyncUnknown* clock;
-    virtual int __stdcall FUN_009fada0(SyncUnknown* clock);
+    virtual int __stdcall CBaseAllocator_SetNotify(SyncUnknown* clock);
 };
 // Locks the owner, AddRefs the new clock, Releases the old clock, stores the new clock pointer, and returns 0.
 // @fnv 0x009fada0
-// Proposed name (inferred, medium confidence): CBaseAllocator::SetNotify
-int __stdcall SyncOwner::FUN_009fada0(SyncUnknown* clock)
+// name: inferred, medium confidence: CBaseAllocator::SetNotify
+int __stdcall SyncOwner::CBaseAllocator_SetNotify(SyncUnknown* clock)
 {
     AllocLock guard(this);
     if (clock)
@@ -6940,7 +6940,7 @@ struct FltMediaFilter
     virtual long __stdcall GetClassID(void* pClsID) = 0;
     virtual long __stdcall Stop() = 0;
     virtual long __stdcall Pause() = 0;
-    virtual long __stdcall FUN_009fb860(__int64 tStart) = 0;
+    virtual long __stdcall CBaseFilter_Run(__int64 tStart) = 0;
 };
 
 struct FltMovieSetup
@@ -6971,12 +6971,12 @@ struct FltBaseFilter : FltUnknown, FltMediaFilter, FltMovieSetup
     long __stdcall GetClassID(void* pClsID);
     long __stdcall Stop();
     long __stdcall Pause();
-    long __stdcall FUN_009fb860(__int64 tStart);
+    long __stdcall CBaseFilter_Run(__int64 tStart);
 };
 
 // @fnv 0x009fb860
-// Proposed name (inferred, medium confidence): CBaseFilter::Run
-long __stdcall FltBaseFilter::FUN_009fb860(__int64 tStart)
+// name: inferred, medium confidence: CBaseFilter::Run
+long __stdcall FltBaseFilter::CBaseFilter_Run(__int64 tStart)
 {
     FltAutoLock cObjectLock(m_pLock);
 
@@ -7033,13 +7033,13 @@ class ConnectionPin
     int m_10;
     int m_14;
     void* m_18;
-    int FUN_009fbf00(void* a1, int a2);
+    int CBasePin_AttemptConnection(void* a1, int a2);
 };
 
 // Calls v10(a1) and v08(a2), stores a1 in m_18, calls methods on a1 plus v09 and v12; on failure calls v11, releases m_18 and returns the error.
 // @fnv 0x009fbf00
-// Proposed name (inferred, low confidence): CBasePin::AttemptConnection
-int ConnectionPin::FUN_009fbf00(void* a1, int a2)
+// name: inferred, medium confidence (two separate readings agree): CBasePin::AttemptConnection
+int ConnectionPin::CBasePin_AttemptConnection(void* a1, int a2)
 {
     int hr = v10(a1);
     if (hr < 0)
@@ -7174,17 +7174,17 @@ CNode* CBaseList_9fd::AddNode(void* pObject)
 struct S_009fd2d0_Pos;
 struct S_009fd2d0_List
 {
-    S_009fd2d0_Pos* FUN_009fd0f0();
+    S_009fd2d0_Pos* DoorTeleportData_GetLinkedDoor();
     void* PopAndGetValue(S_009fd2d0_Pos** pos);
     int AddNode(void* item);
-    int FUN_009fd2d0(S_009fd2d0_List* src);
+    int CBaseList_AddTail(S_009fd2d0_List* src);
 };
-// Walks src with FUN_009fd0f0 and PopAndGetValue, adding each item via AddNode; returns 0 as soon as an add fails, otherwise 1.
+// Walks src with DoorTeleportData_GetLinkedDoor and PopAndGetValue, adding each item via AddNode; returns 0 as soon as an add fails, otherwise 1.
 // @fnv 0x009fd2d0
-// Proposed name (inferred, medium confidence): CBaseList::AddTail
-int S_009fd2d0_List::FUN_009fd2d0(S_009fd2d0_List* src)
+// name: inferred, medium confidence: CBaseList::AddTail
+int S_009fd2d0_List::CBaseList_AddTail(S_009fd2d0_List* src)
 {
-    S_009fd2d0_Pos* pos = src->FUN_009fd0f0();
+    S_009fd2d0_Pos* pos = src->DoorTeleportData_GetLinkedDoor();
     while (pos)
     {
         void* item = src->PopAndGetValue(&pos);
@@ -7247,7 +7247,7 @@ int SyncReader::FUN_009fe100(__int64 position, unsigned int length, unsigned cha
         SyncRequest ctx;
         int hr = ctx.FUN_009fded0(this, m_18, position, length, 0, buffer, 0, 0);
         if (hr >= 0)
-            return FUN_009fdf20();
+            return CAsyncRequest_Complete();
         return hr;
     }
 }
@@ -7333,7 +7333,7 @@ int S_009fe370_Class::LockAndProcess()
 
 struct S_009fe420_Item
 {
-    void __thiscall FUN_009fdf20();
+    void __thiscall CAsyncRequest_Complete();
 };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -7400,12 +7400,12 @@ struct S_009fe420_Cls
     int unk74;
     void* unk78;
 
-    S_009fe420_Item* __thiscall FUN_009fe2f0();
-    void __thiscall FUN_009fe3f0(S_009fe420_Item* item);
+    S_009fe420_Item* __thiscall CAsyncIo_GetWorkItem();
+    void __thiscall CAsyncIo_PutDoneItem(S_009fe420_Item* item);
     void __thiscall ProcessItems();
 };
 
-// Repeatedly takes an item from FUN_009fe2f0, runs FUN_009fdf20 on it, calls FUN_009fe3f0, and sets event unk78 when unk70 reaches 0 and unk74 is set.
+// Repeatedly takes an item from CAsyncIo_GetWorkItem, runs CAsyncRequest_Complete on it, calls CAsyncIo_PutDoneItem, and sets event unk78 when unk70 reaches 0 and unk74 is set.
 // @fnv 0x009fe420
 // Proposed name (inferred, low confidence): CAsyncIo::ProcessRequests
 void __thiscall S_009fe420_Cls::ProcessItems()
@@ -7415,15 +7415,15 @@ void __thiscall S_009fe420_Cls::ProcessItems()
         S_009fe420_Item* item;
         {
             S_009fe420_Lock lock(&unk1C);
-            item = FUN_009fe2f0();
+            item = CAsyncIo_GetWorkItem();
             if (!item)
                 break;
             unk70 += 1;
         }
-        item->FUN_009fdf20();
+        item->CAsyncRequest_Complete();
         {
             S_009fe420_Lock lock(&unk1C);
-            FUN_009fe3f0(item);
+            CAsyncIo_PutDoneItem(item);
             if (--unk70 == 0 && unk74)
                 SetEvent(unk78);
         }
@@ -7541,10 +7541,10 @@ struct InterfaceOwner
     int interfaceEnabled5c;
 };
 
-// Tests b against DAT_01093bbc then DAT_01093bac with FUN_009f9980, then calls FUN_009fcf10 or GetObjectPointer depending on the results and interfaceEnabled5c.
+// Tests b against DAT_01093bbc then DAT_01093bac with FUN_009f9980, then calls CUnknown_NonDelegatingQueryInterface or GetObjectPointer depending on the results and interfaceEnabled5c.
 // @fnv 0x009fac30
-// Proposed name (inferred, medium confidence): CMemAllocator::QueryInterface
-void __stdcall FUN_009fac30(int a, int b, int c)
+// name: inferred, medium confidence: CMemAllocator::QueryInterface
+void __stdcall CMemAllocator_QueryInterface(int a, int b, int c)
 {
     int result = FUN_009f9980(b, &DAT_01093bbc);
     InterfaceOwner* obj = (InterfaceOwner*)a;
@@ -7555,7 +7555,7 @@ void __stdcall FUN_009fac30(int a, int b, int c)
 
         if (result == 0 || obj->interfaceEnabled5c == 0)
         {
-            FUN_009fcf10((int)obj, b, c);
+            CUnknown_NonDelegatingQueryInterface((int)obj, b, c);
             return;
         }
     }
@@ -7606,8 +7606,8 @@ class CriticalSectionGuard
 };
 // Acquires the packet's critical section, marks it active, and either clears a delayed flag or starts the parent and invokes the onStart callback.
 // @fnv 0x009fae90
-// Proposed name (inferred, medium confidence): CBaseAllocator::Commit
-int __stdcall FUN_009fae90(Packet* packet)
+// name: inferred, medium confidence: CBaseAllocator::Commit
+int __stdcall CBaseAllocator_Commit(Packet* packet)
 {
     CRITICAL_SECTION* section =
         reinterpret_cast<Parent*>(reinterpret_cast<char*>(packet) - 12) ? &packet->criticalSection : 0;
@@ -7720,13 +7720,13 @@ struct AsyncIo
 
     AsyncRequest* GetWorkItem();
     long PutDoneItem(AsyncRequest* pRequest);
-    long FUN_009fe690();
+    long CAsyncIo_BeginFlush();
 };
 
 // Drains all pending work items into done state, then waits on m_evAllDone until m_cItemsOut reaches zero before signalling m_evDone.
 // @fnv 0x009fe690
-// Proposed name (inferred, low confidence): CAsyncIo::BeginFlush
-long AsyncIo::FUN_009fe690()
+// name: inferred, medium confidence (two separate readings agree): CAsyncIo::BeginFlush
+long AsyncIo::CAsyncIo_BeginFlush()
 {
     {
         AsyncAutoLock lock(&m_csLists);
@@ -7839,8 +7839,8 @@ class S009faf50_CSGuard5
 };
 
 // @fnv 0x009faf50
-// Proposed name (inferred, medium confidence): CBaseAllocator::Decommit
-int __stdcall FUN_009faf50(S009faf50_FUN_009faf50_rec* self)
+// name: inferred, medium confidence: CBaseAllocator::Decommit
+int __stdcall CBaseAllocator_Decommit(S009faf50_FUN_009faf50_rec* self)
 {
     int ok = 0;
     {
@@ -7896,8 +7896,8 @@ struct S_009fba40_A
 
 // Calls virtual v20 on the object at self-0x10 and returns 1 if it gives 0; otherwise creates a COM object, passes it to WriteRecordSet, releases it, returns 0.
 // @fnv 0x009fba40
-// Proposed name (inferred, medium confidence): CBaseFilter::Register
-int __stdcall FUN_009fba40(void* self)
+// name: inferred, medium confidence: CBaseFilter::Register
+int __stdcall CBaseFilter_Register(void* self)
 {
     S_009fba40_A* a = (S_009fba40_A*)((char*)self - 0x10);
     int r = a->v20();
@@ -7916,8 +7916,8 @@ int __stdcall FUN_009fba40(void* self)
 }
 
 // @fnv 0x009fbe40
-// Proposed name (inferred, medium confidence): CEnumMediaTypes::Skip
-int __stdcall FUN_009fbe40(MediaEnumerator* self, int delta)
+// name: inferred, medium confidence: CEnumMediaTypes::Skip
+int __stdcall CEnumMediaTypes_Skip(MediaEnumerator* self, int delta)
 {
     if (delta == 0)
         return 0;
@@ -7966,13 +7966,13 @@ class S009fe2f0_FUN_009fe2f0_cls
     S009fe2f0_SubProbe38 m_38;
     void* m_68;
 
-    int FUN_009fe2f0();
+    int CAsyncIo_GetWorkItem();
 };
 
 // Locks m_1c, calls m_38.Probe(), resets m_68 event if m_38.m_08 is zero, and returns the probe result.
 // @fnv 0x009fe2f0
-// Proposed name (inferred, medium confidence): CAsyncIo::GetWorkItem
-int S009fe2f0_FUN_009fe2f0_cls::FUN_009fe2f0()
+// name: inferred, medium confidence: CAsyncIo::GetWorkItem
+int S009fe2f0_FUN_009fe2f0_cls::CAsyncIo_GetWorkItem()
 {
     S009fe2f0_BSAutoCSLock6153 lock(&m_1c);
     int hr = m_38.Probe();
@@ -7998,12 +7998,12 @@ struct AsyncRequestQueue
     CBaseList_9fd m_listDone;
     void* m_evWork;
 
-    long FUN_009fe7e0(void* request);
+    long CAsyncIo_PutWorkItem(void* request);
 };
 
 // @fnv 0x009fe7e0
-// Proposed name (inferred, medium confidence): CAsyncIo::PutWorkItem
-long AsyncRequestQueue::FUN_009fe7e0(void* request)
+// name: inferred, medium confidence: CAsyncIo::PutWorkItem
+long AsyncRequestQueue::CAsyncIo_PutWorkItem(void* request)
 {
     S_009fe420_Lock lock(&m_csLists);
     long result;
@@ -8101,8 +8101,8 @@ void EntryObject::FUN_009fb170()
 }
 
 // @fnv 0x009fb650
-// Proposed name (inferred, medium confidence): CBaseFilter::GetSyncSource
-int __stdcall FUN_009fb650(FltMediaFilter* self, void** pClock)
+// name: inferred, medium confidence: CBaseFilter::GetSyncSource
+int __stdcall CBaseFilter_GetSyncSource(FltMediaFilter* self, void** pClock)
 {
     if (pClock == 0)
     {
@@ -8124,8 +8124,8 @@ struct FUN_009fc600_30
     FUN_009fc600_30(SourceObj*, ResultRec*);
 };
 // @fnv 0x009fcdc0
-// Proposed name (inferred, medium confidence): CBaseFilter::EnumPins
-int __stdcall FUN_009fcdc0(int a, FUN_009fc600** out)
+// name: inferred, medium confidence: CBaseFilter::EnumPins
+int __stdcall CBaseFilter_EnumPins(int a, FUN_009fc600** out)
 {
     if (!out)
         return 0x80004003;
@@ -8142,13 +8142,13 @@ class AsyncIoWait : public S_009fe420_Cls
 {
   public:
     void* stopEvent;
-    int FUN_009fe500();
+    int CAsyncIo_ThreadProc();
 };
 
 // Waits on stopEvent and unk68 until stopEvent signals, calling ProcessItems on each wake-up, then returns 0.
 // @fnv 0x009fe500
-// Proposed name (inferred, medium confidence): CAsyncIo::ThreadProc
-int AsyncIoWait::FUN_009fe500()
+// name: inferred, medium confidence: CAsyncIo::ThreadProc
+int AsyncIoWait::CAsyncIo_ThreadProc()
 {
     void* handles[2];
     handles[0] = stopEvent;
@@ -8161,8 +8161,8 @@ int AsyncIoWait::FUN_009fe500()
 }
 
 // @fnv 0x009fbab0
-// Proposed name (inferred, medium confidence): CBaseFilter::Unregister
-int __stdcall FUN_009fbab0(void* self)
+// name: inferred, medium confidence: CBaseFilter::Unregister
+int __stdcall CBaseFilter_Unregister(void* self)
 {
     S_009fba40_A* a = (S_009fba40_A*)((char*)self - 0x10);
     int r = a->v20();
@@ -8202,8 +8202,8 @@ struct PinConnectionView_009fc390
 };
 
 // @fnv 0x009fc390
-// Proposed name (inferred, medium confidence): CBasePin::ConnectionMediaType
-int __stdcall FUN_009fc390(PinConnectionView_009fc390* owner, S_009f9bb0_Rec* target)
+// name: inferred, medium confidence: CBasePin::ConnectionMediaType
+int __stdcall CBasePin_ConnectionMediaType(PinConnectionView_009fc390* owner, S_009f9bb0_Rec* target)
 {
     if (!target)
         return 0x80004003;
@@ -8226,8 +8226,8 @@ struct S009fd3c0_FUN_009fa1f0_class
 
 // Stores four data pointers at offsets 0, 8, 0x14 and 0x18, then calls FUN_009fa1f0 on the subobject at offset 8.
 // @fnv 0x009fd3c0
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::~CAsyncOutputPin
-void FUN_009fddd0_class::FUN_009fd3c0()
+// name: inferred, medium confidence: CAsyncOutputPin::~CAsyncOutputPin
+void FUN_009fddd0_class::CAsyncOutputPin_Destructor()
 {
     char* base = reinterpret_cast<char*>(this);
 
@@ -8289,8 +8289,8 @@ struct Lk_Owner
 
 // Links b at the head of o's list under a critical section, increments count, and when flag48 is set and count equals p30 clears it and calls o's vtable slot 2.
 // @fnv 0x009fc480
-// Proposed name (inferred, medium confidence): CBaseAllocator::ReleaseBuffer
-int __stdcall FUN_009fc480(int apOwner, Lk_Item* apItem)
+// name: inferred, medium confidence: CBaseAllocator::ReleaseBuffer
+int __stdcall CBaseAllocator_ReleaseBuffer(int apOwner, Lk_Item* apItem)
 {
     if (!apItem)
         return 0x80004003;
@@ -8335,13 +8335,13 @@ struct AllocatorInitView
 
 struct AllocatorShell_9fcb90 : S9fcc60_Alloc
 {
-    int __thiscall FUN_009fcb90(int a, int b, int c, int d, int e);
+    int __thiscall CBaseAllocator_Constructor(int a, int b, int c, int d, int e);
 };
 
 // Initializes the allocator by calling FUN_009fcee0, zeroing fields, and optionally allocating a handle via DAT_00fdf0b4.
 // @fnv 0x009fcb90
-// Proposed name (inferred, medium confidence): CBaseAllocator::CBaseAllocator
-int __thiscall AllocatorShell_9fcb90::FUN_009fcb90(int a, int b, int apError, int d, int e)
+// name: inferred, medium confidence: CBaseAllocator::CBaseAllocator
+int __thiscall AllocatorShell_9fcb90::CBaseAllocator_Constructor(int a, int b, int apError, int d, int e)
 {
     S9fcc60_Alloc* fields = this;
 
@@ -8514,13 +8514,13 @@ struct AsyncReaderMediaStorage : DsBaseFilter
 
 struct AsyncPinMediaTypes : AsyncOutputPin
 {
-    int FUN_009fd4e0(int position, MediaType* output);
+    int CAsyncOutputPin_GetMediaType(int position, MediaType* output);
 };
 
 // For position 0, copies the stored media type into output and returns 0; otherwise returns an error or no-more-items code.
 // @fnv 0x009fd4e0
-// Proposed name (inferred, medium confidence): CAsyncOutputPin::GetMediaType
-int AsyncPinMediaTypes::FUN_009fd4e0(int position, MediaType* apMediaType)
+// name: inferred, medium confidence: CAsyncOutputPin::GetMediaType
+int AsyncPinMediaTypes::CAsyncOutputPin_GetMediaType(int position, MediaType* apMediaType)
 {
     if (position < 0)
         return 0x80070057;
@@ -8576,8 +8576,8 @@ static inline ::BasePinStub* PinOwnerFromInterface(::PinIface* pin)
 }
 
 // @fnv 0x009fc300
-// Proposed name (inferred, medium confidence): CBasePin::Disconnect
-int __stdcall FUN_009fc300(::PinIface* self)
+// name: inferred, medium confidence: CBasePin::Disconnect
+int __stdcall CBasePin_Disconnect(::PinIface* self)
 {
     ::PinCritSecLock lock(PinOwnerFromInterface(self)->m_pLock);
     if (!PinOwnerFromInterface(self)->IsStopped())

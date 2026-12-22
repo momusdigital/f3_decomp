@@ -56,7 +56,7 @@ void Owner::FUN_004fecc0(RefPtr<RefObject>& out)
 // @f3 0x004f18c0
 extern int DAT_00f4a768;
 namespace f3m_004f18c0 {
-// FUN_004f18c0: thiscall (Out* out, Req* req). Writes a 0x14-byte result, switch on req->kind.
+// TESObjectREFR_CreateGroupData: thiscall (Out* out, Req* req). Writes a 0x14-byte result, switch on req->kind.
 
 
 struct Out4f18 {
@@ -79,7 +79,7 @@ struct Target4f18 {
     int unk04;
     int unk08;
     int unk0c;
-    bool FUN_004e6b10();
+    bool TESObjectREFR_GetPersistFlagValue();
     int FUN_004d4c00();
 };
 
@@ -95,13 +95,13 @@ struct FUN_004f18c0_cls {
     int unk10;
     int unk14;
     Sub4f18 unk18;
-    bool FUN_004eb8f0();
-    void FUN_004f18c0(Out4f18* out, Req4f18* req);
+    bool TESObjectREFR_GetRefPersists();
+    void TESObjectREFR_CreateGroupData(Out4f18* out, Req4f18* req);
 };
 
 // pdb: TESObjectREFR::CreateGroupData | TESObjectREFR.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apOutGroupFORM, apParentGroup
-void FUN_004f18c0_cls::FUN_004f18c0(Out4f18* out, Req4f18* req)
+void FUN_004f18c0_cls::TESObjectREFR_CreateGroupData(Out4f18* out, Req4f18* req)
 {
     if (out == 0)
         return;
@@ -114,7 +114,7 @@ void FUN_004f18c0_cls::FUN_004f18c0(Out4f18* out, Req4f18* req)
     bool flag = false;
     switch (req->unk0c) {
     case 1:
-        if (t->FUN_004e6b10())
+        if (t->TESObjectREFR_GetPersistFlagValue())
             flag = true;
         // fall through
     case 3:
@@ -130,7 +130,7 @@ void FUN_004f18c0_cls::FUN_004f18c0(Out4f18* out, Req4f18* req)
     case 6:
         if (req->unk08 == ebp) {
             out->unk00 = DAT_00f4a768;
-            bool r = FUN_004eb8f0();
+            bool r = TESObjectREFR_GetRefPersists();
             out->unk08 = ebp;
             out->unk0c = r ? 8 : 9;
             out->unk04 = 0;
@@ -146,7 +146,7 @@ void FUN_004f18c0_cls::FUN_004f18c0(Out4f18* out, Req4f18* req)
 // @f3 0x004e7690
 namespace f3m_004e7690 {
 struct Owner1131;
-struct Holder1131 { Owner1131* FUN_004237e0(); };
+struct Holder1131 { Owner1131* DoorTeleportData_GetLinkedDoor(); };
 struct Extra1131 { int head00; void* BaseExtraList_GetExtraData(int kind); Holder1131* FUN_0040aac0(); };
 struct Owner1131 {
     int unk000;
@@ -174,8 +174,8 @@ void* Owner1131::FUN_004e7690() {
     void* result = extra->BaseExtraList_GetExtraData(0x2a);
     if (!result) {
         Holder1131* holder = extra->FUN_0040aac0();
-        if (holder && holder->FUN_004237e0()) {
-            Owner1131* parent = holder->FUN_004237e0();
+        if (holder && holder->DoorTeleportData_GetLinkedDoor()) {
+            Owner1131* parent = holder->DoorTeleportData_GetLinkedDoor();
             result = parent->FUN_004e7690();
         }
     }
@@ -227,14 +227,14 @@ extern int DAT_0107152c;
 extern RefPointer DAT_01071564;
 extern float DAT_00f4faa8;
 
-RefObject* __cdecl FUN_004e1e00(Vector3* position);
+RefObject* __cdecl TESObjectCELL_CreateWorld(Vector3* position);
 
 // pdb: TESObjectCELL::InitStatics | TESObjectCELL.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void __cdecl FUN_004e2320()
+void __cdecl TESObjectCELL_InitStatics()
 {
     Vector3 position = DAT_0108ec68;
     DAT_0107152c = 0;
-    DAT_01071564 = FUN_004e1e00(&position);
+    DAT_01071564 = TESObjectCELL_CreateWorld(&position);
     if (DAT_00f4faa8 > 2048.0f)
         DAT_00f4faa8 = 2048.0f;
 }
@@ -252,7 +252,7 @@ namespace f3m_004f85a0 {
 struct Vec3 { float x,y,z; };
 struct __declspec(align(16)) Vec4 { float x,y,z,w; Vec4& operator=(const Vec4& a) { x=a.x;y=a.y;z=a.z;w=a.w;return *this; } };
 struct Matrix3 { Vec3 a,b,c; };
-struct __declspec(align(16)) Quaternion { float w,x,y,z; void FUN_00837260(const void*); };
+struct __declspec(align(16)) Quaternion { float w,x,y,z; void NiQuaternion_FromRotation(const void*); };
 struct Update { float time; bool a,b,c,d,e; Update():time(0),a(false),b(false),c(false),d(false),e(false){} };
 struct Scene {
  int unk00;
@@ -282,11 +282,11 @@ struct Scene {
  int unk60;
  float scale;
  void FUN_008264c0(Update&);
- bool FUN_00824920(void*);
+ bool NiObjectNET_AddExtraData_2(void*);
 };
 struct Bounds { int a,b,c,d,e,f; Vec3 extent; };
 struct BoundsRef { Bounds* FUN_0040cdd0(); };
-struct WorldRef { void* FUN_00410f00(); };
+struct WorldRef { void* ExtraDataList_GetbhkWorld(); };
 struct Cell {
  int unk00;
  int unk04;
@@ -301,11 +301,11 @@ struct Cell {
 };
 struct Allocator;
 extern Allocator* (__stdcall* DAT_00d9b080)(DWORD);
-struct Allocator { void* FUN_008f6d30(unsigned,int); void FUN_008f6d90(void*,unsigned,int); };
+struct Allocator { void* FUN_008f6d30(unsigned,int); void hkThreadMemory_deallocateChunk(void*,unsigned,int); };
 struct HkBase {
  void* vtable; unsigned short size,refs; int unk08,kind;
  static void* operator new(unsigned n) { Allocator* a=(Allocator*)TlsGetValue(DAT_010f3170); HkBase* p=(HkBase*)a->FUN_008f6d30(n,39); p->size=(unsigned short)n; return p; }
- static void operator delete(void* p) { ((Allocator*)TlsGetValue(DAT_010f3170))->FUN_008f6d90(p,((HkBase*)p)->size,39); }
+ static void operator delete(void* p) { ((Allocator*)TlsGetValue(DAT_010f3170))->hkThreadMemory_deallocateChunk(p,((HkBase*)p)->size,39); }
 };
 struct FUN_00916750 : HkBase { float radius,unk14,unk18,unk1c; Vec4 extents; FUN_00916750(const Vec4&,float); };
 struct Aux : HkBase { Aux() { refs=1; unk08=0; kind=29; vtable=&DAT_00dce610; } static char DAT_00dce610; };
@@ -353,7 +353,7 @@ struct FUN_00900d70 {
  int unkcc;
  unsigned char motion,quality,flags,other; int unkd4,unkd8,unkdc;
  FUN_00900d70();
- ~FUN_00900d70() { if(!(capacity & 0x80000000)) { int n=capacity&0x3fffffff; Allocator* a=(Allocator*)TlsGetValue(DAT_010f3170); a->FUN_008f6d90(data,n*8,23); } }
+ ~FUN_00900d70() { if(!(capacity & 0x80000000)) { int n=capacity&0x3fffffff; Allocator* a=(Allocator*)TlsGetValue(DAT_010f3170); a->hkThreadMemory_deallocateChunk(data,n*8,23); } }
 };
 void* FUN_0089eb90(unsigned);
 struct NiAlloc { static void* operator new(unsigned n) { return FUN_0089eb90(n); } static void operator delete(void*); };
@@ -402,7 +402,7 @@ struct FUN_004f06c0 : NiAlloc {
  FUN_004f06c0(FUN_00900d70&); void FUN_008f9c30(Scene*,int);
 };
 struct FUN_008d9fd0 : NiAlloc { void* vtable; int a,b,c,d; FUN_008d9fd0(Scene*); };
-struct Collision : FUN_008d9fd0 { Collision(Scene* s):FUN_008d9fd0(s) { vtable=&DAT_00dce0cc; } static char DAT_00dce0cc; void FUN_008da000(FUN_004f06c0*); };
+struct Collision : FUN_008d9fd0 { Collision(Scene* s):FUN_008d9fd0(s) { vtable=&DAT_00dce0cc; } static char DAT_00dce0cc; void bhkNiCollisionObject_SetWorldObject(FUN_004f06c0*); };
 struct FUN_00aa5fa0 : NiAlloc { int a,b,c,flags; FUN_00aa5fa0(); };
 struct Target {
  virtual void v000();
@@ -548,13 +548,13 @@ struct Target {
  Cell* cell; BoundsRef bounds;
  void TESObjectREFR_SetScale(float);
  Matrix3 FUN_004e7c10();
- void FUN_004f85a0();
+ void TESObjectREFR_InitHavokForAcousticSpace();
 };
 // pdb: TESObjectREFR::InitHavokForAcousticSpace | TESObjectREFR.obj | fnv360_0822_retail, uvref, medium
-void Target::FUN_004f85a0() {
+void Target::TESObjectREFR_InitHavokForAcousticSpace() {
  Bounds* bound=bounds.FUN_0040cdd0();
  if(!cell) return;
- void* world=(cell->flags&1)?cell->world.FUN_00410f00():DAT_01071564;
+ void* world=(cell->flags&1)?cell->world.ExtraDataList_GetbhkWorld():DAT_01071564;
  if(!world) return;
  TESObjectREFR_SetScale(1.0f);
  Scene* node=GetScene();
@@ -575,7 +575,7 @@ void Target::FUN_004f85a0() {
  info.shape=shape;
  info.motion=7;
  Quaternion q;
- q.FUN_00837260((char*)GetScene()+0x34);
+ q.NiQuaternion_FromRotation((char*)GetScene()+0x34);
  Vec3* pos=GetPosition();
  Vec4 position;
  position.x=(float)(pos->x*DAT_00dbe7c0);
@@ -588,8 +588,8 @@ void Target::FUN_004f85a0() {
  Collision* coll=new Collision(GetScene());
  FUN_00aa5fa0* extra=new FUN_00aa5fa0;
  extra->flags|=2;
- GetScene()->FUN_00824920(extra);
- coll->FUN_008da000(body);
+ GetScene()->NiObjectNET_AddExtraData_2(extra);
+ coll->bhkNiCollisionObject_SetWorldObject(body);
  body->FUN_008f9c30(GetScene(),0);
  if(body) body->AddWorld(world);
 }

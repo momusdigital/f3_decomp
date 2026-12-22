@@ -639,7 +639,7 @@ class TESObjectWEAP : public TESBoundObject,
     void SetDistantAttackSound(TESSound*);
     void SetModAttackSound(TESSound*);
     TESSound* GetModDistantAttackSound();
-    void FUN_00521650(TESSound*);
+    void Script_CenterOnWorldFunction(TESSound*);
     void SetAttackFailSound(TESSound*);
     void SetMeleeBlockSound(TESSound*);
     void SetIdleSound(TESSound*);

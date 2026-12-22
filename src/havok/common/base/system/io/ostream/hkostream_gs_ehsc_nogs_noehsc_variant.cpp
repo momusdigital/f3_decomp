@@ -31,7 +31,7 @@ struct DDCC60WorldStandIn
     hkReferencedObjectStandIn* m_ref;
     void FUN_00cc0480(hkReferencedObjectStandIn* pNew);
 };
-struct FUN_00cc0680
+struct InitSetting_fMagicEnchantmentChargeBase
 {
     int tell();
 };
@@ -320,9 +320,10 @@ static __declspec(noinline) void FUN_00cc0080(hkWriter0080* out, const char* str
 }
 
 // @fnv 0x00cc0410
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkOstream::printf | hkOStream.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: fmt
-void __cdecl FUN_00cc0410(hkOstream* self, const char* fmt, ...)
+void __cdecl hkOstream_printf(hkOstream* self, const char* fmt, ...)
 {
     char buf[0x2728];
     va_list ap;

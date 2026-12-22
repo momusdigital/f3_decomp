@@ -17,6 +17,7 @@ void CpuObject::FUN_00e10a10(int value)
 struct F3Twin_00a8f460 : public CpuObject { void F3_FUN_00a8f460(int value) ; };
 // pdb: hkpPrimitiveDrawer::setDisplayHandler | hkpPrimitiveDrawer.obj | fnv360_0822_retail, call_gap, low
 // pdb params: displayHandler
+// name: medium confidence, the symbol link and a separate reading agree
 void F3Twin_00a8f460::F3_FUN_00a8f460(int value) 
 {
     this->value = value;

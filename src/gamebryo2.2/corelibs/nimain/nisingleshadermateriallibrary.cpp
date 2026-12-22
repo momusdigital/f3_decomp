@@ -12,7 +12,7 @@ extern NiMaterial* __cdecl FindOrCreateShaderEntry(NiMaterial*, int);
 // @fnv 0x00a8fd60
 // pdb: NiSingleShaderMaterialLibrary::GetMaterial | NiSingleShaderMaterialLibrary.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kName
-NiMaterial* __stdcall FUN_00a8fd60(const NiFixedString* kName)
+NiMaterial* __stdcall NiSingleShaderMaterialLibrary_GetMaterial(const NiFixedString* kName)
 {
     char* p = kName->m_kHandle;
     return FindOrCreateShaderEntry((NiMaterial*)p, 1);
@@ -22,7 +22,7 @@ extern NiMaterial* DAT_011f5e40;
 
 // @fnv 0x00a8fcc0
 // pdb: NiSingleShaderMaterialLibrary::_SDMShutdown | NiSingleShaderMaterialLibrary.obj | fnv360_0822_retail, call_seq, medium
-void __cdecl FUN_00a8fcc0()
+void __cdecl NiSingleShaderMaterialLibrary__SDMShutdown()
 {
     NiMaterial* material = DAT_011f5e40;
     if (material)
@@ -65,8 +65,8 @@ struct NiShaderFactory
 };
 // Walks the shader factory's library list, summing the material count reported by each library's descriptor, and returns the total.
 // @fnv 0x00a8fc70
-// Proposed name (inferred, medium confidence): NiSingleShaderMaterialLibrary::GetMaterialCount
-unsigned int FUN_00a8fc70()
+// name: inferred, medium confidence: NiSingleShaderMaterialLibrary::GetMaterialCount
+unsigned int NiSingleShaderMaterialLibrary_GetMaterialCount()
 {
     RefCountedNamedObject* pkLib;
     NiShaderFactory* pkFactory;
@@ -94,7 +94,7 @@ extern char* _EmptyFS;
 extern int DAT_0109f7b4;
 struct BaseStub
 {
-    void __thiscall FUN_00a8fe70(char**);
+    void __thiscall NiMaterialLibrary_Constructor(char**);
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct NiSingleShaderMaterialLibrary
@@ -103,15 +103,15 @@ struct NiSingleShaderMaterialLibrary
     char _pad[8];
     int _c;
     int _d;
-    NiSingleShaderMaterialLibrary* FUN_00a8fce0();
+    NiSingleShaderMaterialLibrary* NiSingleShaderMaterialLibrary_Constructor();
 };
 // Registers the class name string, releases it if not empty, zeroes _c and _d, sets the vtable, and returns this.
 // @fnv 0x00a8fce0
 // pdb: NiSingleShaderMaterialLibrary::NiSingleShaderMaterialLibrary | NiSingleShaderMaterialLibrary.obj | fnv360_0822_retail, ustr, medium
-NiSingleShaderMaterialLibrary* NiSingleShaderMaterialLibrary::FUN_00a8fce0()
+NiSingleShaderMaterialLibrary* NiSingleShaderMaterialLibrary::NiSingleShaderMaterialLibrary_Constructor()
 {
     char* tmp = NiGlobalStringTable::AddString("NiSingleShaderMaterialLibrary");
-    ((BaseStub*)this)->FUN_00a8fe70(&tmp);
+    ((BaseStub*)this)->NiMaterialLibrary_Constructor(&tmp);
     if (tmp != _EmptyFS)
         InterlockedDecrement((long volatile*)(tmp - 8));
     _c = 0;
@@ -122,7 +122,7 @@ NiSingleShaderMaterialLibrary* NiSingleShaderMaterialLibrary::FUN_00a8fce0()
 
 struct FUN_00a8fdb0_shell
 {
-    void FUN_00a8fdb0();
+    void NiTSet_Add();
 };
 extern int DAT_0109f7b4;
 void __cdecl _delete(void*, unsigned int);
@@ -135,7 +135,7 @@ struct FUN_00a8fd30_shell
     unsigned int m2;
     void* Destroy(unsigned int);
 };
-// Sets the vfptr to DAT_0109f7b4, clears m1 and m2, calls FUN_00a8fdb0, and deletes this with size 0x14 when flag bit 0 is set.
+// Sets the vfptr to DAT_0109f7b4, clears m1 and m2, calls NiTSet_Add, and deletes this with size 0x14 when flag bit 0 is set.
 // @fnv 0x00a8fd30
 // pdb: NiSingleShaderMaterialLibrary::`scalar deleting destructor' | NiSingleShaderMaterialLibrary.obj | fnv360_0822_retail, objrun, medium
 void* FUN_00a8fd30_shell::Destroy(unsigned int auiFlags)
@@ -143,7 +143,7 @@ void* FUN_00a8fd30_shell::Destroy(unsigned int auiFlags)
     vfptr = (void*)&DAT_0109f7b4;
     m1 = 0;
     m2 = 0;
-    ((FUN_00a8fdb0_shell*)this)->FUN_00a8fdb0();
+    ((FUN_00a8fdb0_shell*)this)->NiTSet_Add();
     if (auiFlags & 1)
         _delete(this, 0x14);
     return this;
@@ -230,7 +230,7 @@ const char* __stdcall GetShaderNameByIndex(unsigned int uiShaderIndex)
     return 0;
 }
 
-void* __cdecl FUN_00a9fff0();
+void* __cdecl D3DDevice_ReleaseThreadOwnership();
 
 struct FUN_00a8fb50_cls
 {
@@ -246,7 +246,7 @@ struct FUN_00a8fb50_cls
 // Proposed name (inferred, low confidence): NiSingleShaderMaterialLibrary::GetNextMaterialName
 void* FUN_00a8fb50_cls::FUN_00a8fb50()
 {
-    NiShaderFactory* factory = reinterpret_cast<NiShaderFactory*>(FUN_00a9fff0());
+    NiShaderFactory* factory = reinterpret_cast<NiShaderFactory*>(D3DDevice_ReleaseThreadOwnership());
     RefCountedNamedObject* lib = factory->v14();
     if (lib != m_pLibrary)
     {

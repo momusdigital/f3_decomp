@@ -74,18 +74,19 @@ struct Node
     int unk10;
     void resetX();
     void applyX(void* shape, Mat4* m, XfResult* r);
-    void FUN_00de0f90(void* shape, XfResult* result);
+    void hkpConvexRadiusBuilder_buildDisplayGeometries(void* shape, XfResult* result);
 };
 // @f3 0x00a6a690
+// name: medium confidence, the symbol link and a separate reading agree
 struct View438 {
     int unk00, unk04, unk08, count;
-    __declspec(noinline) void FUN_00a68e20();
-    void FUN_00a694a0(void* shape, const Mat4* matrix, XfResult* result);
+    __declspec(noinline) void hkpConvexRadiusBuilder_resetCurrentRawGeometry();
+    void hkpConvexRadiusBuilder_buildShapeDisplay(void* shape, const Mat4* matrix, XfResult* result);
 };
-__declspec(noinline) void View438::FUN_00a68e20() { count = 0; }
+__declspec(noinline) void View438::hkpConvexRadiusBuilder_resetCurrentRawGeometry() { count = 0; }
 // pdb: hkpConvexRadiusBuilder::buildDisplayGeometries | hkpConvexRadiusBuilder.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: shape, displayGeometries
-void Node::FUN_00de0f90(void* shape, XfResult* result) {
+void Node::hkpConvexRadiusBuilder_buildDisplayGeometries(void* shape, XfResult* result) {
     __declspec(align(16)) Mat4 matrix;
     matrix.m[0][0] = 0.0f;
     matrix.m[0][1] = 0.0f;
@@ -104,8 +105,8 @@ void Node::FUN_00de0f90(void* shape, XfResult* result) {
     matrix.m[2][2] = 1.0f;
     matrix.m[3][0] = matrix.m[3][1] = matrix.m[3][2] = matrix.m[3][3] = 0.0f;
     View438* self = reinterpret_cast<View438*>(this);
-    self->FUN_00a68e20();
+    self->hkpConvexRadiusBuilder_resetCurrentRawGeometry();
     result->m_04 = 0;
-    self->FUN_00a694a0(shape,&matrix,result);
+    self->hkpConvexRadiusBuilder_buildShapeDisplay(shape,&matrix,result);
 }
 

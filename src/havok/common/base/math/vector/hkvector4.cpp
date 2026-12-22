@@ -52,12 +52,12 @@ extern __m128 DAT_01267e30;
 struct FUN_00c7f700_cls
 {
     __m128 m_result;
-    void FUN_00c7f700(void* first, void* second);
+    void hkVector4_setRotatedDir_2(void* first, void* second);
 };
 
 struct VecSource
 {
-    __m128* FUN_00cac910();
+    __m128* hkpCharacterProxy_getPosition();
 };
 
 struct HolderNode
@@ -440,14 +440,14 @@ void FUN_00c6e300_cls::SubtractVectors(__m128* apResult)
     char* base = holder ? holder->m_p08 : 0;
 
     FUN_00c7f700_cls res;
-    res.FUN_00c7f700(base + 0xb0, (char*)this + 0x570);
+    res.hkVector4_setRotatedDir_2(base + 0xb0, (char*)this + 0x570);
 
     __m128* vec = &DAT_01267e30;
     VecSource* src = m_p08;
     if (src != 0)
     {
         FUN_00c89720();
-        vec = src->FUN_00cac910();
+        vec = src->hkpCharacterProxy_getPosition();
         FUN_00c89720();
     }
 
@@ -459,8 +459,8 @@ void FUN_00c6e300_cls::SubtractVectors(__m128* apResult)
 struct __declspec(align(16)) Vec4
 {
     float x, y, z, w;
-    void FUN_00c7f690(void* transform, const Vec4* value);
-    void FUN_00c7f700(void* transform, const Vec4* value);
+    void hkVector4_setTransformedInversePos(void* transform, const Vec4* value);
+    void hkVector4_setRotatedDir_2(void* transform, const Vec4* value);
 };
 
 typedef __m128 VecArr;
@@ -559,11 +559,12 @@ extern double DAT_010290b0;
 struct bhkCharacterController
 {
     void SubtractVectors(Vec4* result);
-    bool FUN_00c6fa20();
+    bool bhkCharacterController_CheckInsideOfObject();
 };
 
 // Casts rays between transformed points, adjusts both z coordinates by advance, and returns true when a cast fraction is below 1.
 // @f3 0x008ec1a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace native1955 {
 struct StateEntry {unsigned unknown;Geometry* geometry;};
 struct TransformView {Vec4 columns[4];};
@@ -572,7 +573,7 @@ struct NodeView {unsigned unk00,unk04;StateView* state;};
 struct ControllerView {unsigned unk000; unsigned unk004; unsigned unk008; unsigned unk00c; unsigned unk010; unsigned unk014; unsigned unk018; unsigned unk01c; unsigned unk020; unsigned unk024; unsigned unk028; unsigned unk02c; unsigned unk030; unsigned unk034; unsigned unk038; unsigned unk03c; unsigned unk040; unsigned unk044; unsigned unk048; unsigned unk04c; unsigned unk050; unsigned unk054; unsigned unk058; unsigned unk05c; unsigned unk060; unsigned unk064; unsigned unk068; unsigned unk06c; unsigned unk070; unsigned unk074; unsigned unk078; unsigned unk07c; unsigned unk080; unsigned unk084; unsigned unk088; unsigned unk08c; unsigned unk090; unsigned unk094; unsigned unk098; unsigned unk09c; unsigned unk0a0; unsigned unk0a4; unsigned unk0a8; unsigned unk0ac; unsigned unk0b0; unsigned unk0b4; unsigned unk0b8; unsigned unk0bc; unsigned unk0c0; unsigned unk0c4; unsigned unk0c8; unsigned unk0cc; unsigned unk0d0; unsigned unk0d4; unsigned unk0d8; unsigned unk0dc; unsigned unk0e0; unsigned unk0e4; unsigned unk0e8; unsigned unk0ec; unsigned unk0f0; unsigned unk0f4; unsigned unk0f8; unsigned unk0fc; unsigned unk100; unsigned unk104; unsigned unk108; unsigned unk10c; unsigned unk110; unsigned unk114; unsigned unk118; unsigned unk11c; unsigned unk120; unsigned unk124; unsigned unk128; unsigned unk12c; unsigned unk130; unsigned unk134; unsigned unk138; unsigned unk13c; unsigned unk140; unsigned unk144; unsigned unk148; unsigned unk14c; unsigned unk150; unsigned unk154; unsigned unk158; unsigned unk15c; unsigned unk160; unsigned unk164; unsigned unk168; unsigned unk16c; unsigned unk170; unsigned unk174; unsigned unk178; unsigned unk17c; unsigned unk180; unsigned unk184; unsigned unk188; unsigned unk18c; unsigned unk190; unsigned unk194; unsigned unk198; unsigned unk19c; unsigned unk1a0; unsigned unk1a4; unsigned unk1a8; unsigned unk1ac; unsigned unk1b0; unsigned unk1b4; unsigned unk1b8; unsigned unk1bc; unsigned unk1c0; unsigned unk1c4; unsigned unk1c8; unsigned unk1cc; unsigned unk1d0; unsigned unk1d4; unsigned unk1d8; unsigned unk1dc; unsigned unk1e0; unsigned unk1e4; unsigned unk1e8; unsigned unk1ec; unsigned unk1f0; unsigned unk1f4; unsigned unk1f8; unsigned unk1fc; unsigned unk200; unsigned unk204; unsigned unk208; unsigned unk20c; unsigned unk210; unsigned unk214; unsigned unk218; unsigned unk21c; unsigned unk220; unsigned unk224; unsigned unk228; unsigned unk22c; unsigned unk230; unsigned unk234; unsigned unk238; unsigned unk23c; unsigned unk240; unsigned unk244; unsigned unk248; unsigned unk24c; unsigned unk250; unsigned unk254; unsigned unk258; unsigned unk25c; unsigned unk260; unsigned unk264; unsigned unk268; unsigned unk26c; unsigned unk270; unsigned unk274; unsigned unk278; unsigned unk27c; unsigned unk280; unsigned unk284; unsigned unk288; unsigned unk28c; unsigned unk290; unsigned unk294; unsigned unk298; unsigned unk29c; unsigned unk2a0; unsigned unk2a4; unsigned unk2a8; unsigned unk2ac; unsigned unk2b0; unsigned unk2b4; unsigned unk2b8; unsigned unk2bc; unsigned unk2c0; unsigned unk2c4; unsigned unk2c8; unsigned unk2cc; unsigned unk2d0; unsigned unk2d4; unsigned unk2d8; unsigned unk2dc; unsigned unk2e0; unsigned unk2e4; unsigned unk2e8; unsigned unk2ec; unsigned unk2f0; unsigned unk2f4; unsigned unk2f8; unsigned unk2fc; unsigned unk300; unsigned unk304; unsigned unk308; unsigned unk30c; unsigned unk310; unsigned unk314; unsigned unk318; unsigned unk31c; unsigned unk320; unsigned unk324; unsigned unk328; unsigned unk32c; unsigned unk330; unsigned unk334; unsigned unk338; unsigned unk33c; unsigned unk340; unsigned unk344; unsigned unk348; unsigned unk34c; unsigned unk350; unsigned unk354; unsigned unk358; unsigned unk35c; unsigned unk360; unsigned unk364; unsigned unk368; unsigned unk36c; unsigned unk370; unsigned unk374; unsigned unk378; unsigned unk37c; unsigned unk380; unsigned unk384; unsigned unk388; unsigned unk38c; unsigned unk390; unsigned unk394; unsigned unk398; unsigned unk39c; unsigned unk3a0; unsigned unk3a4; unsigned unk3a8; unsigned unk3ac; unsigned unk3b0; unsigned unk3b4; unsigned unk3b8; unsigned unk3bc; unsigned unk3c0; unsigned unk3c4; unsigned unk3c8; unsigned unk3cc; unsigned unk3d0; unsigned unk3d4; unsigned unk3d8; unsigned unk3dc; unsigned unk3e0; unsigned unk3e4; unsigned unk3e8; unsigned unk3ec;float advance;unsigned unk3f4; unsigned unk3f8; unsigned unk3fc; unsigned unk400; unsigned unk404; unsigned unk408; unsigned unk40c; unsigned unk410; unsigned unk414; unsigned unk418; unsigned unk41c; unsigned unk420;NodeView* node;};
 }
 // pdb: bhkCharacterController::CheckInsideOfObject | bhkCharacterController.obj | fnv360_0822_retail, call_gap, low
-bool bhkCharacterController::FUN_00c6fa20()
+bool bhkCharacterController::bhkCharacterController_CheckInsideOfObject()
 {
     native1955::ControllerView* view = reinterpret_cast<native1955::ControllerView*>(this);
     native1955::NodeView* node = view->node;
@@ -582,7 +583,7 @@ bool bhkCharacterController::FUN_00c6fa20()
     Vec4 value;
     value.x = 0.0f; value.y = range; value.z = 0.0f; value.w = 0.0f;
     native1955::StateView* transformState = node ? node->state : 0;
-    value.FUN_00c7f700(&transformState->transform, &value);
+    value.hkVector4_setRotatedDir_2(&transformState->transform, &value);
     Vec4 vStart;
     this->SubtractVectors(&vStart);
     Vec4 vFinish;
@@ -622,8 +623,8 @@ bool bhkCharacterController::FUN_00c6fa20()
         Geometry* __restrict body = geom;
         CastInput input;
         HitResult result;
-        input.from.FUN_00c7f690(body->transform, &vStart);
-        input.to.FUN_00c7f690(geom->transform, (Vec4*)&vFinish);
+        input.from.hkVector4_setTransformedInversePos(body->transform, &vStart);
+        input.to.hkVector4_setTransformedInversePos(geom->transform, (Vec4*)&vFinish);
 
         bool hit = false;
         unsigned int j = 0;
@@ -643,8 +644,8 @@ bool bhkCharacterController::FUN_00c6fa20()
             }
         } while (++j < 3);
 
-        input.from.FUN_00c7f690(geom->transform, (Vec4*)&vFinish);
-        input.to.FUN_00c7f690(geom->transform, &vStart);
+        input.from.hkVector4_setTransformedInversePos(geom->transform, (Vec4*)&vFinish);
+        input.to.hkVector4_setTransformedInversePos(geom->transform, &vStart);
 
         if (!hit)
         {
@@ -680,7 +681,7 @@ struct __declspec(align(16)) FUN_00c7f640_cls
 {
     __m128 m_vResult;
 
-    void FUN_00c7f640(const SpawnedMatrix* apMatrix, const __m128* apVector);
+    void hkVector4_setTransformedPos_2(const SpawnedMatrix* apMatrix, const __m128* apVector);
 };
 
 struct S_00c7f690_V
@@ -693,12 +694,12 @@ struct S_00c7f690_M
 };
 struct FUN_00c7f690_cls
 {
-    void FUN_00c7f690(const S_00c7f690_M* m, const S_00c7f690_V* v);
+    void hkVector4_setTransformedInversePos(const S_00c7f690_M* m, const S_00c7f690_V* v);
 };
 
 // Subtracts m->c3 from v, multiplies the difference by components assembled from m->c0 through m->c2, and stores the result in this.
 // @fnv 0x00c7f690
-void FUN_00c7f690_cls::FUN_00c7f690(const S_00c7f690_M* apMatrix, const S_00c7f690_V* apVector)
+void FUN_00c7f690_cls::hkVector4_setTransformedInversePos(const S_00c7f690_M* apMatrix, const S_00c7f690_V* apVector)
 {
     S_00c7f690_V vDelta;
     vDelta.q = _mm_sub_ps(apVector->q, apMatrix->c3.q);
@@ -727,12 +728,12 @@ struct FUN_00c7f700_cls
 {
     __m128 m_result;
 
-    void FUN_00c7f700(MatrixRows3x4* matrix, __m128* vec);
+    void hkVector4_setRotatedDir_2(MatrixRows3x4* matrix, __m128* vec);
 };
 
 // Multiplies a 3D vector by the first three rows of a 3x4 matrix and stores the result in m_result.
 // @fnv 0x00c7f700
-void FUN_00c7f700_cls::FUN_00c7f700(MatrixRows3x4* matrix, __m128* apVector)
+void FUN_00c7f700_cls::hkVector4_setRotatedDir_2(MatrixRows3x4* matrix, __m128* apVector)
 {
     __m128 v = *apVector;
     __m128 vx = _mm_shuffle_ps(v, v, 0x00);
@@ -797,8 +798,8 @@ struct QueryVector
         q = ref;
         return *this;
     }
-    void FUN_00c7f640(void* a, const QueryVector* v);
-    void FUN_00c7f690(const Mat16* t, const QueryVector* v);
+    void hkVector4_setTransformedPos_2(void* a, const QueryVector* v);
+    void hkVector4_setTransformedInversePos(const Mat16* t, const QueryVector* v);
 };
 struct Mat16
 {

@@ -6,7 +6,7 @@
 struct Q
 {
     float w, x, y, z;
-    bool FUN_00a92660(const Q&) const;
+    bool NiColorA_OperatorEquals(const Q&) const;
 };
 struct T
 {
@@ -35,7 +35,7 @@ struct MemoryManager
 extern MemoryManager g_memoryManager;
 extern int DAT_01096784;
 void __fastcall DestroyInterpolatorArray(void*);
-void __fastcall FUN_00a39290(void* p, int unused);
+void __fastcall NiBlendAccumTransformInterpolator_Destructor(void* p, int unused);
 struct QT
 {
     float t[3];
@@ -93,7 +93,7 @@ struct NiMemObject
 typedef char _sizecheck_NiMemObject[sizeof(NiMemObject) == 1 ? 1 : -1];
 struct FUN_00a39780_shell : public NiBlendAccumTransformInterpolator
 {
-    bool FUN_00a39780(NiObject*);
+    bool NiBlendAccumTransformInterpolator_IsEqual(NiObject*);
 };
 struct STUB_6FD0
 {

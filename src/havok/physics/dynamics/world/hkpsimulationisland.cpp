@@ -779,7 +779,7 @@ struct hkBool
 
 struct hkThreadMemory
 {
-    void FUN_008f6d90(void* data, int byteSize, int memoryClass) throw();
+    void hkThreadMemory_deallocateChunk(void* data, int byteSize, int memoryClass) throw();
     static hkThreadMemory& getInstance()
     {
         return *static_cast<hkThreadMemory*>(TlsGetValue(DAT_010f3170));
@@ -803,7 +803,7 @@ template <class T> struct hkArray
     {
         if ((m_capacityAndFlags & 0x80000000) == 0)
         {
-            hkThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+            hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
         }
     }
 };

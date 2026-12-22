@@ -63,7 +63,7 @@ class NiAVObject
     virtual void vfn_d4();
     virtual void vfn_d8();
     char avPadding[0xb4];
-    void FUN_00a5ac90(NiAVObject*, CloningProcess&);
+    void NiAVObject_CopyMembers(NiAVObject*, CloningProcess&);
 };
 class NiGeometry : public NiAVObject
 {

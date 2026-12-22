@@ -91,7 +91,7 @@ class hkThreadMemory
 {
 public:
     static __forceinline hkThreadMemory& getInstance() { return *static_cast<hkThreadMemory*>(FUN_00d9b080(DAT_010f3170)); }
-    void FUN_008f6d90(void* p, int nbytes, HK_MEMORY_CLASS cl);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, HK_MEMORY_CLASS cl);
 };
 
 template <typename T>
@@ -112,7 +112,7 @@ public:
     {
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
         {
-            hkThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), HK_MEMORY_CLASS_ARRAY);
+            hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), HK_MEMORY_CLASS_ARRAY);
         }
     }
 

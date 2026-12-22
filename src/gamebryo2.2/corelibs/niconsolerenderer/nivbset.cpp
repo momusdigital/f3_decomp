@@ -19,7 +19,7 @@ struct NiVBSetBlockArray
 {
     unsigned int _00;
     NiVBBlock** m_pData;
-    void FUN_00a93c50(unsigned int);
+    void NiTArray_RemoveAt_2(unsigned int);
 };
 
 struct NiVBSet
@@ -31,13 +31,13 @@ struct NiVBSet
     NiVBSetBlockArray m_kBlockArray;
     void RemoveNode(NiVBBlock*);
     void NiVBSet_FreeBlock(NiVBBlock*);
-    void FUN_00e94490(unsigned int uiArrayIndex, unsigned int uiChipIndex);
+    void NiVBSet_FreeChip(unsigned int uiArrayIndex, unsigned int uiChipIndex);
 };
 
 // @fnv 0x00e94490
 // pdb: NiVBSet::FreeChip | NiVBSet.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: uiBlockIndex, uiChipIndex
-void NiVBSet::FUN_00e94490(unsigned int uiArrayIndex, unsigned int uiChipIndex)
+void NiVBSet::NiVBSet_FreeChip(unsigned int uiArrayIndex, unsigned int uiChipIndex)
 {
     unsigned int uiPreFreeSpace;
     NiVBBlock* pkVBBlock;
@@ -51,7 +51,7 @@ void NiVBSet::FUN_00e94490(unsigned int uiArrayIndex, unsigned int uiChipIndex)
     RemoveNode(pkVBBlock);
     if (pkVBBlock->m_uiValue28 == pkVBBlock->m_uiSize)
     {
-        m_kBlockArray.FUN_00a93c50(uiArrayIndex);
+        m_kBlockArray.NiTArray_RemoveAt_2(uiArrayIndex);
         NiVBSet_FreeBlock(pkVBBlock);
     }
     else
@@ -150,7 +150,7 @@ void FUN_00e94220_cls::InsertSortedNode(FUN_00e94220_node* node)
 
 extern unsigned int DAT_011c0cdc;
 extern int DAT_010f0f8c;
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 struct LinkedVBBlock
 {
     NiVBBlock block;
@@ -183,7 +183,7 @@ void __cdecl AllocateVBBlocks()
 {
     for (unsigned int i = 0; i < DAT_011c0cdc; ++i)
     {
-        LinkedVBBlock* pRawBlock = static_cast<LinkedVBBlock*>(FUN_00aa13e0(sizeof(LinkedVBBlock)));
+        LinkedVBBlock* pRawBlock = static_cast<LinkedVBBlock*>(NiMemObject_OperatorNew(sizeof(LinkedVBBlock)));
         LinkedVBBlock* p = pRawBlock ? pRawBlock->Initialize() : 0;
         LinkedVBBlock* previous = p->previous;
         LinkedVBBlock* next = p->next;
@@ -203,7 +203,7 @@ struct VBBlock
 {
     char _00[0x24];
     unsigned int m_uiValue24;
-    void* FUN_00e98660(unsigned int uiSize);
+    void* NiVBBlock_AllocateChip(unsigned int uiSize);
 };
 
 struct VBSet
@@ -213,13 +213,13 @@ struct VBSet
     VBBlock* RemoveFirstNodeAtLeast(unsigned int uiSize);
     VBBlock* NiVBSet_CreateBlock(unsigned int uiSize);
     void InsertSortedNode(VBBlock* pkBlock);
-    void* FUN_00e94650(unsigned int uiSize, bool bForceNew);
+    void* NiVBSet_AllocateChip(unsigned int uiSize, bool bForceNew);
 };
 
 // @fnv 0x00e94650
 // pdb: NiVBSet::AllocateChip | NiVBSet.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: uiSize, bForceNewBlock
-void* VBSet::FUN_00e94650(unsigned int uiSize, bool bForceNew)
+void* VBSet::NiVBSet_AllocateChip(unsigned int uiSize, bool bForceNew)
 {
     void* pvChip = 0;
     VBBlock* pkBlock = 0;
@@ -229,7 +229,7 @@ void* VBSet::FUN_00e94650(unsigned int uiSize, bool bForceNew)
         pkBlock = NiVBSet_CreateBlock(uiSize);
     if (pkBlock)
     {
-        pvChip = pkBlock->FUN_00e98660(uiSize);
+        pvChip = pkBlock->NiVBBlock_AllocateChip(uiSize);
         if (pkBlock->m_uiValue24 > m_uiThreshold)
             InsertSortedNode(pkBlock);
     }
@@ -241,7 +241,7 @@ struct VBArray
 {
     unsigned int m_uiCount;
     VBLayout** m_pData;
-    void FUN_00ba3aa0(unsigned int, VBLayout**);
+    void NiTArray_SetAt_4(unsigned int, VBLayout**);
 };
 struct VBLayout
 {
@@ -294,7 +294,7 @@ unsigned int __fastcall NiVBBlock_FreeChip(NiVBBlock* object, void*, unsigned in
         pLayout->m_uiValue24 = pLayout->m_uiSize - pLayout->m_uiValue20;
         pLayout->m_uiValue28 += result;
         VBLayout* removed = 0;
-        pLayout->m_kBlockArray.FUN_00ba3aa0(index, &removed);
+        pLayout->m_kBlockArray.NiTArray_SetAt_4(index, &removed);
         block->m_pkPrev = 0;
         block->m_pkNext = g_pkFreeList;
         if (g_pkFreeList)
@@ -371,7 +371,7 @@ struct VBBlk
 
 struct VBArr
 {
-    unsigned int FUN_00a64330(VBBlk** ppBlock);
+    unsigned int NiTArray_AddFirstEmpty(VBBlk** ppBlock);
 };
 
 struct VBDev;
@@ -435,7 +435,7 @@ VBBlk* VBSetX::NiVBSet_CreateBlock(unsigned int uiSize)
     VBBlk* pBlock = p;
     VBBlk* __restrict usageBlock = p;
     usageBlock->m_u18 = m_u14;
-    p->m_uiPosition = m_kArr.FUN_00a64330(&pBlock);
+    p->m_uiPosition = m_kArr.NiTArray_AddFirstEmpty(&pBlock);
     return p;
 }
 
@@ -484,13 +484,13 @@ struct VBSetCleanup
     unsigned int usage;
     unsigned int pool;
     CleanupBlockArray blocks;
-    void FUN_00e943c0();
+    void NiVBSet_Destructor();
 };
 
 // Releases each block's VB interface, links non-null blocks into a list, releases the buffer, and destroys the array.
 // @fnv 0x00e943c0
 // pdb: NiVBSet::~NiVBSet | NiVBSet.obj | fnv360_0822_retail, call_gap_sim, medium, conflict (bridge: NiVBSet::AllocateBlocks)
-void VBSetCleanup::FUN_00e943c0()
+void VBSetCleanup::NiVBSet_Destructor()
 {
     for (unsigned int i = 0; i < blocks.size; ++i)
     {

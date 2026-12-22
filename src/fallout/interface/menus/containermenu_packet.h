@@ -89,5 +89,5 @@ extern char* DAT_011a2224;
 extern const char ENGLISH[];
 extern "C" unsigned __cdecl strlen(const char*);
 extern "C" void* __cdecl fnv_zlib_memset(void*, int, unsigned);
-int FUN_00408b20(const char*, const char*);
+int SpellItem_InitializeData(const char*, const char*);
 #endif

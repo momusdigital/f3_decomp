@@ -165,7 +165,7 @@ extern const char* DAT_00f50acc[];
 void __cdecl FUN_00887da0(const char* format, ...);
 void __cdecl FUN_006195d0(const char* format, ...);
 ScriptFunctionInfo* __cdecl ScriptCompiler_GetFunctionDef(int opcode);
-bool __cdecl FUN_00517950(const ScriptParameter* params, const char* data, unsigned int* offset,
+bool __cdecl Script_ParseParameters(const ScriptParameter* params, const char* data, unsigned int* offset,
                           TESObjectREFR* reference, TESObjectREFR* container, Script* script, ScriptLocals* locals, ...);
 
 class ScriptRunner
@@ -216,7 +216,7 @@ bool ScriptRunner::EvaluateLine(Script* script, const SCRIPT_OUTPUT output, TESO
         if (skip)
         {
             if (blockParams && blockSize)
-                FUN_00517950(blockParams, data, &offset, reference, m_pReference, script, m_pScriptLocals);
+                Script_ParseParameters(blockParams, data, &offset, reference, m_pReference, script, m_pScriptLocals);
         }
         else
         {
@@ -477,7 +477,7 @@ bool ScriptRunner::EvaluateLine(Script* script, const SCRIPT_OUTPUT output, TESO
                 {
                     if (blockParams && blockSize)
                     {
-                        FUN_00517950(blockParams, data, &offset, reference, m_pReference, script, m_pScriptLocals);
+                        Script_ParseParameters(blockParams, data, &offset, reference, m_pReference, script, m_pScriptLocals);
                         switch (output)
                         {
                         case SCRIPT_OUTPUT_FUNCTION_MESSAGE: {

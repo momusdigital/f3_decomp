@@ -3,16 +3,16 @@
 
 // Copies 4 bytes from src into this object at offset 8 when src is non-null.
 // @f3 0x00bb0380
-// Proposed name (inferred, medium confidence): std::fill
+// name: inferred, medium confidence: std::fill
 namespace f3m_00bb0380 {
 struct Elem_00bb0380 {
     int unk00, unk04, unk08, unk0c;
-    void FUN_00bafc60(int value);
+    void std_vector_OperatorAssign_3(int value);
 };
 
-void __cdecl FUN_00bb0380(Elem_00bb0380* first, Elem_00bb0380* last, int value) {
+void __cdecl std_fill_2(Elem_00bb0380* first, Elem_00bb0380* last, int value) {
     for (; first != last; ++first)
-        first->FUN_00bafc60(value);
+        first->std_vector_OperatorAssign_3(value);
 }
 }   // namespace f3m_00bb0380
 
@@ -150,7 +150,7 @@ struct FUN_0048b720_Stub {
 };
 
 struct FUN_00408ec0_Obj {
-    void FUN_00408ec0(FUN_00485b60_Cls* apArg);
+    void ContainerItemExtra_InitItem(FUN_00485b60_Cls* apArg);
 };
 
 void TESForm_AddCompileIndex(unsigned int* apFormID, TESFile* apFile);
@@ -197,7 +197,7 @@ void FUN_0048b720_Cls::ResolveIngredient(FUN_00485b60_Cls* apArg)
         reinterpret_cast<FUN_0048b720_Stub*>(this);
 
     if (self->unk08 != 0) {
-        reinterpret_cast<FUN_00408ec0_Obj*>(self->unk08)->FUN_00408ec0(apArg);
+        reinterpret_cast<FUN_00408ec0_Obj*>(self->unk08)->ContainerItemExtra_InitItem(apArg);
     }
 }
 

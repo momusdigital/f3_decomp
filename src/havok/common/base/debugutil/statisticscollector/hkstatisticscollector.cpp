@@ -8,12 +8,12 @@ struct FUN_00d06f70_s
     int* p;
     int x;
     int y;
-    void FUN_00d06f70();
+    void hkpMoppShapeMediator_Destructor();
 };
 
 // @fnv 0x00d06f70
 // pdb: hkpMoppShapeMediator::~hkpMoppShapeMediator | hkpMoppShapeMediator.obj | fnv360_0822_retail, call_seq, high
-void FUN_00d06f70_s::FUN_00d06f70()
+void FUN_00d06f70_s::hkpMoppShapeMediator_Destructor()
 {
     y = 0;
     p = &DAT_0102e388;
@@ -57,7 +57,7 @@ extern unsigned int DAT_010f3170;
 struct TlsSlotAlloc
 {
     void* FUN_008f6d30(unsigned int size, int tag);
-    void FUN_008f6d90(void* ptr, unsigned int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* ptr, unsigned int size, int tag);
 };
 
 // pdb: hkSmallArrayUtil::_reserveMore | hkSmallArray.obj | fnv360_0822_retail, call_seq + bridge(call_gap_sim|call_seq) + skyrim(call_gap), high
@@ -77,7 +77,7 @@ void __cdecl hkSmallArrayUtil__reserveMore(GrowBuf* buf, unsigned int elemSize)
     {
         unsigned int oldCount = buf->m_uiObjectFlags & 0x3fffu;
         allocator = (TlsSlotAlloc*)TlsGetValue(DAT_010f3170);
-        allocator->FUN_008f6d90(buf->m_pData, oldCount * elemSize, 0x17);
+        allocator->hkThreadMemory_deallocateChunk(buf->m_pData, oldCount * elemSize, 0x17);
     }
 
     buf->m_pData = newData;

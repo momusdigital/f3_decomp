@@ -317,12 +317,13 @@ struct FUN_00e65080_cls
     unsigned char m_c0;
 
     void FUN_00e65040(FlagArg flag, void* item);
-    void FUN_00e65080(void* item, unsigned int unused);
+    void hkpMoppKDopGeometriesVirtualMachine_addHit(void* item, unsigned int unused);
 };
 
 // Adds item to m_34 if absent, calls FUN_00e65040 when m_b8 is clear or item matches m_bc, and sets m_c0 when m_b0 is true.
 // @f3 0x00a9b5f0
-void __cdecl FUN_00901f10(void* list, unsigned int stride);
+// name: medium confidence, the symbol link and a separate reading agree
+void __cdecl hkArrayUtil__reserveMore(void* list, unsigned int stride);
 
 struct ListW130
 {
@@ -333,7 +334,7 @@ struct ListW130
     void AddBack(void* const& value)
     {
         if (count == (int)(capacity & 0x3fffffff))
-            FUN_00901f10(this, 4);
+            hkArrayUtil__reserveMore(this, 4);
         data[count] = value;
         ++count;
     }
@@ -346,7 +347,7 @@ struct StandIn_00a9b5b0
 
 // pdb: hkpMoppKDopGeometriesVirtualMachine::addHit | hkpMoppKDopGeometriesVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: id, properties
-void FUN_00e65080_cls::FUN_00e65080(void* item, unsigned int unused)
+void FUN_00e65080_cls::hkpMoppKDopGeometriesVirtualMachine_addHit(void* item, unsigned int unused)
 {
     ListW130* list = reinterpret_cast<ListW130*>(&m_34);
     int count = list->count;
@@ -451,7 +452,7 @@ struct E65Solver
     int unkAC;
     E65Key m_key;
     hkBool m_flag;
-    void FUN_00e65140(E65Out* out, int v);
+    void hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(E65Out* out, int v);
     void FUN_00e65d90(E65Input* in, E65Key* key, int param);
 };
 // @f3 0x00a9c360
@@ -485,7 +486,7 @@ void E65Solver::FUN_00e65d90(E65Input* apInput, E65Key* key, int aiDataBlock)
     }
     int v = *(volatile int*)&apInput->unk20;
     out.unk14 = 0;
-    FUN_00e65140(&out, v);
+    hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(&out, v);
 }
 
 
@@ -534,7 +535,7 @@ struct MoppErrorStream
 
     void FUN_00cb1600(char*, int);
 
-    void FUN_00cc01c0(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
 
     void FUN_00cc00e0();
 };
@@ -558,15 +559,16 @@ struct hkpMoppFindAllVirtualMachine
 
     MoppResults* results;
 
-    void FUN_00e65ee0(const MoppState* state, const unsigned char* code);
+    void hkpMoppFindAllVirtualMachine_queryOnTree(const MoppState* state, const unsigned char* code);
 };
 
 // Interprets a MOPP bytecode stream, updating primitiveOffset and properties, and appends decoded primitive indices to results.
 // @f3 0x00a9c450
-void __cdecl FUN_00901f10(void*, unsigned int);
+// name: medium confidence, the symbol link and a separate reading agree
+void __cdecl hkArrayUtil__reserveMore(void*, unsigned int);
 // pdb: hkpMoppFindAllVirtualMachine::queryOnTree | hkpMoppFindAllVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: query, PC
-void hkpMoppFindAllVirtualMachine::FUN_00e65ee0(const MoppState* state, const unsigned char* code)
+void hkpMoppFindAllVirtualMachine::hkpMoppFindAllVirtualMachine_queryOnTree(const MoppState* state, const unsigned char* code)
 
 {
 
@@ -607,7 +609,7 @@ void hkpMoppFindAllVirtualMachine::FUN_00e65ee0(const MoppState* state, const un
 
             code += 4;
 
-            FUN_00e65ee0(state, code);
+            hkpMoppFindAllVirtualMachine_queryOnTree(state, code);
 
             code += secondOffset;
             continue;
@@ -623,7 +625,7 @@ void hkpMoppFindAllVirtualMachine::FUN_00e65ee0(const MoppState* state, const un
 
             code += 3;
 
-            FUN_00e65ee0(state, code);
+            hkpMoppFindAllVirtualMachine_queryOnTree(state, code);
 
             code += secondOffset;
             continue;
@@ -641,7 +643,7 @@ void hkpMoppFindAllVirtualMachine::FUN_00e65ee0(const MoppState* state, const un
 
             code += 7;
 
-            FUN_00e65ee0(state, code + firstOffset);
+            hkpMoppFindAllVirtualMachine_queryOnTree(state, code + firstOffset);
 
             code += secondOffset;
             continue;
@@ -797,7 +799,7 @@ void hkpMoppFindAllVirtualMachine::FUN_00e65ee0(const MoppState* state, const un
 
             errorStream.FUN_00cb1600(reinterpret_cast<char*>(errorBuffer), sizeof(errorBuffer));
 
-            errorStream.FUN_00cc01c0(
+            errorStream.hkOstream_OperatorShiftLeft_3(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
             reinterpret_cast<MoppError*>(DAT_01268360)
@@ -889,7 +891,7 @@ append:
 
     if (output->size == (output->capacityAndFlags & 0x3fffffff))
 
-        FUN_00901f10(output, sizeof(unsigned int));
+        hkArrayUtil__reserveMore(output, sizeof(unsigned int));
 
     unsigned int* dst = output->data + output->size;
     output->size++;
@@ -1018,15 +1020,16 @@ struct S_00e65140_VM
     char m_abort;     // c0
 
     void FUN_00e65040(FlagArg isLeaf, int key);
-    void FUN_00e65080(int key, const unsigned int* properties);
-    void FUN_00e65140(const S_00e65140_Query* query, const unsigned char* PC);
+    void hkpMoppKDopGeometriesVirtualMachine_addHit(int key, const unsigned int* properties);
+    void hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(const S_00e65140_Query* query, const unsigned char* PC);
 };
 
-// Executes a Mopp byte-code stream, updating the DOP bounds and recording primitive hits via FUN_00e65080.
+// Executes a Mopp byte-code stream, updating the DOP bounds and recording primitive hits via hkpMoppKDopGeometriesVirtualMachine_addHit.
 // @f3 0x00a9b6a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpMoppKDopGeometriesVirtualMachine::queryMoppKDopGeometriesRecurse | hkpMoppKDopGeometriesVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: query, PC
-void S_00e65140_VM::FUN_00e65140(const S_00e65140_Query* query, const unsigned char* PC)
+void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(const S_00e65140_Query* query, const unsigned char* PC)
 {
     S_00e65140_Query scaledQuery;
     int axis;
@@ -1309,11 +1312,11 @@ void S_00e65140_VM::FUN_00e65140(const S_00e65140_Query* query, const unsigned c
         doSplit: {
             float old = S00e65140_shiftDopHigh(m_kDop, (S00e65140_Dop::DOP_AXIS)axis, splitMax);
             PC += offset;
-            FUN_00e65140(query, PC);
+            hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(query, PC);
             S00e65140_shiftDopHigh(m_kDop, (S00e65140_Dop::DOP_AXIS)axis, old);
             old = S00e65140_shiftDopLow(m_kDop, (S00e65140_Dop::DOP_AXIS)axis, splitMin);
             PC -= offset - rightOffset;
-            FUN_00e65140(query, PC);
+            hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(query, PC);
             S00e65140_shiftDopLow(m_kDop, (S00e65140_Dop::DOP_AXIS)axis, old);
             return;
         }
@@ -1339,7 +1342,7 @@ void S_00e65140_VM::FUN_00e65140(const S_00e65140_Query* query, const unsigned c
             S00e65140_doubleCut(m_kDop, axis, splitMin, splitMax, oldLo, oldHi);
             PC += 3;
             m_depth++;
-            FUN_00e65140(query, PC);
+            hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(query, PC);
             m_depth--;
             if (added && m_b8 && !m_abort)
             {
@@ -1369,7 +1372,7 @@ void S_00e65140_VM::FUN_00e65140(const S_00e65140_Query* query, const unsigned c
             S00e65140_doubleCut(m_kDop, axis, splitMin, splitMax, oldLo, oldHi);
             PC += 7;
             m_depth++;
-            FUN_00e65140(query, PC);
+            hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesRecurse(query, PC);
             m_depth--;
             if (added && m_b8)
             {
@@ -1432,14 +1435,14 @@ void S_00e65140_VM::FUN_00e65140(const S_00e65140_Query* query, const unsigned c
             m_primitiveId = command - 0x30;
         AddHit:
             m_primitiveId += query->m_uiPropertyCount;
-            FUN_00e65080(m_primitiveId, query->m_kProperties);
+            hkpMoppKDopGeometriesVirtualMachine_addHit(m_primitiveId, query->m_kProperties);
             m_primitiveId = -1;
             return;
         default: {
             unsigned int assertBuf[128];
             MoppErrorStream ostr;
             ostr.FUN_00cb1600((char*)assertBuf, 0x200);
-            ostr.FUN_00cc01c0(
+            ostr.hkOstream_OperatorShiftLeft_3(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
             reinterpret_cast<MoppError*>(DAT_01268360)
                     ->message(3, 0x1298fedd, (const char*)assertBuf,

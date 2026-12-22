@@ -259,7 +259,7 @@ class ThreadMemory
 		virtual void onStackUnderflow( void* p );
 
 		void* FUN_008f6d30( int numBytes, int cls );
-		void FUN_008f6d90( void* p, int numBytes, int cls );
+		void hkThreadMemory_deallocateChunk( void* p, int numBytes, int cls );
 
 		static __forceinline ThreadMemory& getInstance() { return *static_cast<ThreadMemory*>( TlsGetValue( DAT_010f3170 ) ); }
 
@@ -308,7 +308,7 @@ __forceinline void __cdecl freeStack( T* p )
 	ThreadMemory::getInstance().deallocateStack( p );
 }
 
-void __cdecl FUN_00901e90( void* array, int numElem, int sizeElem );   // array reserve
+void __cdecl hkArrayUtil__reserve( void* array, int numElem, int sizeElem );   // array reserve
 
 template <typename T>
 class Array
@@ -327,7 +327,7 @@ class Array
 		{
 			if ( ( m_capacityAndFlags & DONT_DEALLOCATE_FLAG ) == 0 )
 			{
-				ThreadMemory::getInstance().FUN_008f6d90( m_data, getCapacity() * sizeof( T ), 0x17 );
+				ThreadMemory::getInstance().hkThreadMemory_deallocateChunk( m_data, getCapacity() * sizeof( T ), 0x17 );
 			}
 		}
 		__forceinline int getSize() const { return m_size; }
@@ -341,7 +341,7 @@ class Array
 			{
 				int cap2 = 2 * capacity;
 				int newSize = ( n < cap2 ) ? cap2 : n;
-				FUN_00901e90( this, newSize, sizeof( T ) );
+				hkArrayUtil__reserve( this, newSize, sizeof( T ) );
 			}
 		}
 		__forceinline void setSize( int n )
@@ -386,7 +386,7 @@ class Array
 			{
 				if ( ( m_capacityAndFlags & DONT_DEALLOCATE_FLAG ) == 0 )
 				{
-					ThreadMemory::getInstance().FUN_008f6d90( m_data, getCapacity() * sizeof( T ), 0x17 );
+					ThreadMemory::getInstance().hkThreadMemory_deallocateChunk( m_data, getCapacity() * sizeof( T ), 0x17 );
 				}
 				m_data = static_cast<T*>( ThreadMemory::getInstance().FUN_008f6d30( a.m_size * sizeof( T ), 0x17 ) );
 				m_capacityAndFlags = ( m_capacityAndFlags & LOCKED_FLAG ) | a.m_size;
@@ -435,7 +435,7 @@ class Less
 		__forceinline int operator()( const T& a, const T& b ) { return ( a < b ); }
 };
 
-void __cdecl FUN_009b5910( Key* pArr, int d, int h, Less<Key> cmpLess );   // quick sort, recursive part
+void __cdecl hkAlgorithm_quickSortRecursive_7( Key* pArr, int d, int h, Less<Key> cmpLess );   // quick sort, recursive part
 
 template <typename T, typename L>
 __forceinline void __cdecl quickSort( T* pArr, int nItems, L cmpLess )
@@ -444,7 +444,7 @@ __forceinline void __cdecl quickSort( T* pArr, int nItems, L cmpLess )
 	{
 		int low = 0;
 		int high = nItems - 1;
-		FUN_009b5910( pArr, low, high, cmpLess );
+		hkAlgorithm_quickSortRecursive_7( pArr, low, high, cmpLess );
 	}
 }
 
@@ -571,7 +571,7 @@ class Agent
 		ContactMgr* m_contactMgr;
 };
 
-Agent* __cdecl FUN_00990590();   // the shared do-nothing agent
+Agent* __cdecl hkpNullAgent_getNullAgent();   // the shared do-nothing agent
 
 class Dispatcher
 {
@@ -730,7 +730,7 @@ void __cdecl DispatchUtil<KEY, ENTRY, HELPER>::update( Array<ENTRY>& entries, Ar
 			}
 			else
 			{
-				newEntriesItr->m_collisionAgent = FUN_00990590();
+				newEntriesItr->m_collisionAgent = hkpNullAgent_getNullAgent();
 			}
 			newEntriesItr->setKey( *newKeysItr );
 			newEntriesItr++;
@@ -764,7 +764,7 @@ void __cdecl DispatchUtil<KEY, ENTRY, HELPER>::update( Array<ENTRY>& entries, Ar
 		}
 		else
 		{
-			newEntriesItr->m_collisionAgent = FUN_00990590();
+			newEntriesItr->m_collisionAgent = hkpNullAgent_getNullAgent();
 		}
 		newEntriesItr->setKey( *newKeysItr );
 		newEntriesItr++;
@@ -836,7 +836,7 @@ hitFound:
 			}
 			else
 			{
-				lastHit->m_collisionAgent = FUN_00990590();
+				lastHit->m_collisionAgent = hkpNullAgent_getNullAgent();
 			}
 			lastHit->m_key = *hitItr;
 			end = entries.end();
@@ -1053,7 +1053,7 @@ void BvTreeAgent::hkpBvTreeAgent_processCollision( const CdBody& bodyA, const Cd
 }   // namespace f3m_009b8ba0
 
 // @f3 0x009a2680
-// Proposed name (inferred, medium confidence): hkpCapsuleShape::getAabbImpl
+// name: inferred, medium confidence: hkpCapsuleShape::getAabbImpl
 namespace f3m_009a2680 {
 typedef float hkReal;
 namespace n9a2680 {
@@ -1152,11 +1152,11 @@ public:
     hkVector4 m_vertexA;
     hkVector4 m_vertexB;
     const hkVector4* getVertices() const { return &m_vertexA; }
-    void FUN_009a2680(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
+    void hkpCapsuleShape_getAabbImpl(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
 };
 }
 using namespace n9a2680;
-void hkpCapsuleShape::FUN_009a2680(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
+void hkpCapsuleShape::hkpCapsuleShape_getAabbImpl(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
 {
     hkVector4 tol4;
     tol4.setAll(tolerance + m_radius);
@@ -1170,8 +1170,9 @@ void hkpCapsuleShape::FUN_009a2680(const hkTransform& localToWorld, hkReal toler
 }   // namespace f3m_009a2680
 
 // @f3 0x009a4830
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_009a4830 {
-// FUN_009a4830: one-plane case of the character simplex solver (x87 build of the vector library).
+// hkSimplexSolverSolve1d: one-plane case of the character simplex solver (x87 build of the vector library).
 // Removes the plane component of the velocity relative to the surface, applies the extra up/down static
 // friction along the horizontal direction, then the dynamic friction blend, and writes surface velocity plus
 // the remaining relative velocity. FNV twin: FUN_00d234e0 (SSE there).
@@ -1289,7 +1290,7 @@ struct SimplexSolverInfo
 };
 
 // pdb: hkSimplexSolverSolve1d | hkpSimplexSolver.obj | tesv_win, call_dedup, low
-static void FUN_009a4830(const SimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci,
+static void hkSimplexSolverSolve1d(const SimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci,
                                               const hkVector4& velocityIn, hkVector4& velocityOut)
 {
     const hkReal staticFriction = sci.m_staticFriction;
@@ -1381,7 +1382,7 @@ hkVector4* volatile g_out;
 // Fake match: the target is an internal-linkage function with a private register convention; this caller keeps it alive.
 void FUN_009a4830_caller()
 {
-    FUN_009a4830(*g_info, *g_sci, *g_in, *g_out);
+    hkSimplexSolverSolve1d(*g_info, *g_sci, *g_in, *g_out);
 }
 }
 }   // namespace f3m_009a4830
@@ -1598,7 +1599,7 @@ struct Track
     int unk00;
 };
 
-void __cdecl FUN_00a2b910(Track& track, int unk, ProcessInput& in, const Container* container, const unsigned int* hitList, void* result);
+void __cdecl hkAgent1nMachine_Process_2(Track& track, int unk, ProcessInput& in, const Container* container, const unsigned int* hitList, void* result);
 
 struct ListAgent
 {
@@ -1636,14 +1637,14 @@ void ListAgent::hkpListAgent_processCollision(const CdBody& bodyA, const CdBody&
         }
     }
     hitList[d] = 0xffffffff;
-    FUN_00a2b910(agentTrack, 0, in, lShape->getContainer(), hitList.begin(), result);
+    hkAgent1nMachine_Process_2(agentTrack, 0, in, lShape->getContainer(), hitList.begin(), result);
 }
 
 }
 }   // namespace f3m_009bede0
 
 // @f3 0x009a3110
-// Proposed name (inferred, medium confidence): hkDisplayCapsule::buildGeometry
+// name: inferred, medium confidence: hkDisplayCapsule::buildGeometry
 #include <math.h>
 namespace f3m_009a3110 {
 // 0x009a3110: display capsule, build geometry (x87 build of the visualisation library).
@@ -1798,8 +1799,8 @@ class hkQuaternion
 {
     public:
         __forceinline hkQuaternion() {}
-        void FUN_009240d0(const hkVector4& axis, hkReal angle);
-        __forceinline void setAxisAngle(const hkVector4& axis, hkReal angle) { FUN_009240d0(axis, angle); }
+        void hkQuaternion_setAxisAngle(const hkVector4& axis, hkReal angle);
+        __forceinline void setAxisAngle(const hkVector4& axis, hkReal angle) { hkQuaternion_setAxisAngle(axis, angle); }
         __forceinline const hkVector4& getImag() const { return m_vec; }
         __forceinline hkReal getReal() const { return m_vec(3); }
 
@@ -1895,8 +1896,8 @@ class hkThreadMemory
         };
 
         void* FUN_008f6d30(int numBytes, int cls);
-        void FUN_008f6d90(void* p, int numBytes, int cls);
-        void* FUN_008f6800(int row, int cls);
+        void hkThreadMemory_deallocateChunk(void* p, int numBytes, int cls);
+        void* hkThreadMemory_onRowEmpty(int row, int cls);
 
         static __forceinline hkThreadMemory& getInstance()
         {
@@ -1909,7 +1910,7 @@ class hkThreadMemory
             {
                 return p;
             }
-            return FUN_008f6800(3, cls);
+            return hkThreadMemory_onRowEmpty(3, cls);
         }
 
         int m_unk04;
@@ -1928,8 +1929,8 @@ class hkThreadMemory
         FreeList m_free_list[4];   // 0x38
 };
 
-void __cdecl FUN_00901e90(void* array, int numElem, int sizeElem);   // array reserve
-void __cdecl FUN_00901f10(void* array, int sizeElem);                // array reserve more
+void __cdecl hkArrayUtil__reserve(void* array, int numElem, int sizeElem);   // array reserve
+void __cdecl hkArrayUtil__reserveMore(void* array, int sizeElem);                // array reserve more
 
 template <typename T>
 class hkArray
@@ -1947,7 +1948,7 @@ class hkArray
         {
             if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
             {
-                hkThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+                hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
             }
         }
         __forceinline int getSize() const { return m_size; }
@@ -1957,14 +1958,14 @@ class hkArray
         {
             if (getCapacity() < n)
             {
-                FUN_00901e90(this, n, sizeof(T));
+                hkArrayUtil__reserve(this, n, sizeof(T));
             }
         }
         __forceinline void pushBack(const T& e)
         {
             if (m_size == getCapacity())
             {
-                FUN_00901f10(this, sizeof(T));
+                hkArrayUtil__reserveMore(this, sizeof(T));
             }
             m_data[m_size++] = e;
         }
@@ -1989,7 +1990,7 @@ class hkArray
             {
                 if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
                 {
-                    hkThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+                    hkThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
                 }
                 m_data = static_cast<T*>(hkThreadMemory::getInstance().FUN_008f6d30(a.m_size * sizeof(T), 0x17));
                 m_capacityAndFlags = (m_capacityAndFlags & LOCKED_FLAG) | a.getSize();
@@ -2041,7 +2042,7 @@ class hkDisplayGeometry : public hkReferencedObject
 class hkDisplayCapsule : public hkDisplayGeometry
 {
     public:
-        void FUN_009a3110();
+        void buildGeometry();
 
         hkVector4 m_top;             // 0x60
         hkVector4 m_bottom;          // 0x70
@@ -2244,7 +2245,7 @@ static __forceinline void createCapsuleGeometry(hkGeometry*& geometryOut, const 
     geometryOut = geom;
 }
 
-void hkDisplayCapsule::FUN_009a3110()
+void hkDisplayCapsule::buildGeometry()
 {
     createCapsuleGeometry(m_geometry, m_transform, m_numSides, m_radius, m_numHeightSegments, m_bottom, m_top);
 }
@@ -5210,6 +5211,7 @@ void hkpBvTreeStreamAgent::hkpBvTreeStreamAgent_processCollision(const hkpCdBody
 }  // namespace f3m_009b5ea0
 
 // @f3 0x009a4d00
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_009a4d00 {
 namespace f3m_009a4d00 {
@@ -5491,7 +5493,7 @@ struct hkSimplexSolverInfo
 	const hkpSimplexSolverInput* m_input;
 	hkpSimplexSolverOutput* m_output;
 };
-static void FUN_009a4830( const hkSimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci, const hkVector4& velocityIn, hkVector4& velocityOut )
+static void hkSimplexSolverSolve1d( const hkSimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci, const hkVector4& velocityIn, hkVector4& velocityOut )
 {
 	const hkVector4& groundVelocity = sci.m_velocity;
 	const hkReal staticFriction = sci.m_staticFriction;
@@ -5562,7 +5564,7 @@ static void FUN_009a4830( const hkSimplexSolverInfo& info, const hkpSurfaceConst
 	velocityOut.setAdd4( relativeVelocity, groundVelocity );
 }
 // pdb: hkSimplexSolverSolve2d | hkpSimplexSolver.obj | tesv_win, call_dedup, low
-static void FUN_009a4d00( hkSimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci0, const hkpSurfaceConstraintInfo& sci1, const hkVector4& velocityIn, hkVector4& velocityOut )
+static void hkSimplexSolverSolve2d( hkSimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci0, const hkpSurfaceConstraintInfo& sci1, const hkVector4& velocityIn, hkVector4& velocityOut )
 {
 	hkVector4 axis; axis.setCross( sci0.m_plane, sci1.m_plane );
 	hkReal axisLen2 = axis.lengthSquared3();
@@ -5573,13 +5575,13 @@ hkSimplexSolverSolve2dSolveSequentually:
 		info.getOutput( &sci1 ).m_status = hkpSurfaceConstraintInteraction::HK_STATUS_2D_FAILURE;
 		if ( sci0.m_priority > sci1.m_priority )
 		{
-			FUN_009a4830( info, sci1, velocityIn, velocityOut );
-			FUN_009a4830( info, sci0, velocityOut, velocityOut );
+			hkSimplexSolverSolve1d( info, sci1, velocityIn, velocityOut );
+			hkSimplexSolverSolve1d( info, sci0, velocityOut, velocityOut );
 		}
 		else
 		{
-			FUN_009a4830( info, sci0, velocityIn, velocityOut );
-			FUN_009a4830( info, sci1, velocityOut, velocityOut );
+			hkSimplexSolverSolve1d( info, sci0, velocityIn, velocityOut );
+			hkSimplexSolverSolve1d( info, sci1, velocityOut, velocityOut );
 		}
 		return;
 	}
@@ -5642,14 +5644,14 @@ hkSimplexSolverSolve2dSolveSequentually:
 }
 void f3m_009a4d00_call( hkSimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci0, const hkpSurfaceConstraintInfo& sci1, const hkVector4& velocityIn, hkVector4& velocityOut )
 {
-	FUN_009a4d00( info, sci0, sci1, velocityIn, velocityOut );
+	hkSimplexSolverSolve2d( info, sci0, sci1, velocityIn, velocityOut );
 }
 
 }
 }   // namespace f3m_009a4d00
 
 // @f3 0x009a0160
-// Proposed name (inferred, medium confidence): hkpTriangleShape::weldContactPointImpl
+// name: inferred, medium confidence: hkpTriangleShape::weldContactPointImpl
 // 0x009a0160: Havok 5.5.0 hkpTriangleShape::weldContactPointImpl (hkpCollide.lib, hkpTriangleShape.obj).
 // Written from the SDK's hybrid records on the SDK's own FPU inline definitions; the unmodified source gives the
 // release library's 2141 bytes (hkcheck MATCH). The game's copy differs from that SDK build in one statement:
@@ -5759,7 +5761,7 @@ class hkVector4
 		void hkVector4_setRotatedDir(const hkRotation& a, const hkVector4& b);
 		void FUN_00477880(const hkRotation& a, const hkVector4& b);
 		void hkVector4_setTransformedPos(const hkTransform& a, const hkVector4& b);
-		void FUN_008d2970(const hkTransform& a, const hkVector4& b);
+		void hkVector4_setTransformedInversePos(const hkTransform& a, const hkVector4& b);
 		__forceinline void _setRotatedInverseDir(const hkRotation& a, const hkVector4& b);
 		__forceinline hkSimdReal dot3(const hkVector4& a) const;
 		__forceinline hkSimdReal lengthInverse3() const;
@@ -6203,7 +6205,7 @@ class hkpTriangleShape : public hkpConvexShape
 		__forceinline const hkVector4& getVertex(int i) const;
 		virtual void getSupportingVertexImpl(  hkVector4Parameter direction, hkpCdVertex& supportingVertexOut ) const;
 		virtual void convertVertexIdsToVerticesImpl(  const hkpVertexId* ids, int numIds, hkpCdVertex* verticesOut) const;
-		virtual int FUN_009a0160(  hkpVertexId* featurePoints, hkUint8& numFeaturePoints, hkVector4& contactPointWs, const hkTransform* thisObjTransform, const hkpConvexShape* collidingShape, const hkTransform* collidingTransform, hkVector4& separatingNormalInOut ) const;
+		virtual int hkpTriangleShape_weldContactPointImpl(  hkpVertexId* featurePoints, hkUint8& numFeaturePoints, hkVector4& contactPointWs, const hkTransform* thisObjTransform, const hkpConvexShape* collidingShape, const hkTransform* collidingTransform, hkVector4& separatingNormalInOut ) const;
 		virtual void getCentreImpl(  hkVector4& centreOut ) const;
 		virtual int getNumCollisionSpheresImpl(  ) const;
 		virtual const hkSphere* getCollisionSpheresImpl(  hkSphere* sphereBuffer ) const;
@@ -6238,7 +6240,7 @@ static inline void FUN_0099f710(const hkVector4& vertex0, const hkVector4& verte
 	normal.normalize3();
 }
 
-int hkpTriangleShape::FUN_009a0160( hkpVertexId* featurePoints, hkUint8& numFeaturePoints, hkVector4& contactPointWs, const hkTransform* thisObjTransform, const hkpConvexShape* collidingShape, const hkTransform* collidingTransform, hkVector4& separatingNormalInOut ) const
+int hkpTriangleShape::hkpTriangleShape_weldContactPointImpl( hkpVertexId* featurePoints, hkUint8& numFeaturePoints, hkVector4& contactPointWs, const hkTransform* thisObjTransform, const hkpConvexShape* collidingShape, const hkTransform* collidingTransform, hkVector4& separatingNormalInOut ) const
 {
 	const hkpTriangleShape* thisObj = this;
 	hkpWeldingUtility::WeldingType weldingType = thisObj->m_weldingType;
@@ -6290,7 +6292,7 @@ int hkpTriangleShape::FUN_009a0160( hkpVertexId* featurePoints, hkUint8& numFeat
 			{
 				{
 				triangleNormal.mul4( DAT_01060f0c[ weldingType ] );
-				hkVector4 contactPointLocal; contactPointLocal.FUN_008d2970( *thisObjTransform, contactPointWs );
+				hkVector4 contactPointLocal; contactPointLocal.hkVector4_setTransformedInversePos( *thisObjTransform, contactPointWs );
 				hkVector4 depthVec; depthVec.setSub4( contactPointLocal, thisObj->getVertex(0) );
 				hkReal depth = depthVec.dot3( triangleNormal );
 				penetrationDist = hkMath::FUN_0090d870( depth, penetrationDist );

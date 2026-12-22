@@ -88,19 +88,19 @@ bool NiBSplineCompTransformInterpolator::Update(float time, NiObjectNET* target,
     return true;
 }
 
-void __fastcall FUN_00a57f80(void* pThis);
+void __fastcall NiBSplineInterpolator_Destructor(void* pThis);
 
 struct NiMemObject_DeleteHelper : public NiMemObject
 {
     static void __cdecl operator delete(void* p, size_t s);
 };
 
-// Calls FUN_00a57f80 on pThis, then frees pThis with the delete helper when flags has bit 0 set, and returns pThis.
+// Calls NiBSplineInterpolator_Destructor on pThis, then frees pThis with the delete helper when flags has bit 0 set, and returns pThis.
 // @fnv 0x00a50e50
 // pdb: NiBSplineCompTransformInterpolator::`scalar deleting destructor' | NiBSplineCompTransformInterpolator.obj | fnv360_0822_retail, objrun, medium
-void* __fastcall FUN_00a50e50(void* pThis, int, unsigned int flags)
+void* __fastcall NiBSplineCompTransformInterpolator_ScalarDeletingDestructor(void* pThis, int, unsigned int flags)
 {
-    FUN_00a57f80(pThis);
+    NiBSplineInterpolator_Destructor(pThis);
     if (flags & 1)
     {
         NiMemObject_DeleteHelper::operator delete(pThis, 0x60);
@@ -112,7 +112,7 @@ extern int g_011f4004;
 
 struct FUN_00a501b0_caller
 {
-    bool FUN_00a501b0(NiObject*);
+    bool NiBSplineTransformInterpolator_IsEqual(NiObject*);
 };
 struct FUN_00a50e00_shell : NiBSplineCompTransformInterpolator
 {
@@ -124,7 +124,7 @@ bool FUN_00a50e00_shell::NiBSplineCompTransformInterpolator_IsEqual(NiObject* pk
 {
     NiBSplineCompTransformInterpolator* pkDest;
     unsigned int ui;
-    if (!((FUN_00a501b0_caller*)this)->FUN_00a501b0(pkObject))
+    if (!((FUN_00a501b0_caller*)this)->NiBSplineTransformInterpolator_IsEqual(pkObject))
         return false;
     pkDest = (NiBSplineCompTransformInterpolator*)pkObject;
     for (ui = 0; ui < 6; ui++)
@@ -181,7 +181,7 @@ extern int DAT_0109957c;
 
 struct BaseHolder
 {
-    void FUN_00a57f20(int, int);
+    void NiBSplineInterpolator_Constructor(int, int);
 };
 
 struct FUN_00a4fff0_t : BaseHolder
@@ -213,7 +213,7 @@ struct FUN_00a4fff0_t : BaseHolder
 // pdb params: pkData, kTransCPHandle, kRotCPHandle, kScaleCPHandle, pkBasisData
 FUN_00a4fff0_t::FUN_00a4fff0_t(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
-    FUN_00a57f20(aiArg1, aiArg5);
+    NiBSplineInterpolator_Constructor(aiArg1, aiArg5);
     m_vft = (int)&DAT_0109957c;
     m_f1c = DAT_011a8400;
     m_f20 = DAT_011a8404;
@@ -348,15 +348,16 @@ class A50E70Object : public A50E70Base
         pkDest->m_kRange.m_fMax1 = m_kRange.m_fMax1;
         pkDest->m_kRange.m_fMax2 = m_kRange.m_fMax2;
     }
-    A50E70Object* FUN_00a50e70(A50E70CloningProcess& kCloning);
+    A50E70Object* NiBSplineCompTransformInterpolator_CreateClone(A50E70CloningProcess& kCloning);
 
     A50E70Range m_kRange;
 };
 
 // @fnv 0x00a50e70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineCompTransformInterpolator::CreateClone | NiBSplineCompTransformInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-A50E70Object* A50E70Object::FUN_00a50e70(A50E70CloningProcess& kCloning)
+A50E70Object* A50E70Object::NiBSplineCompTransformInterpolator_CreateClone(A50E70CloningProcess& kCloning)
 {
     A50E70Object* pkDest = new A50E70Object;
     CopyMemberData(pkDest, kCloning);

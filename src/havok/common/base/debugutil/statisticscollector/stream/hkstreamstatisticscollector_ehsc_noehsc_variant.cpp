@@ -37,7 +37,7 @@ inline AudioMgr* audio()
 {
     return (AudioMgr*)FUN_00c85750();
 }
-extern "C" void __cdecl FUN_00c908c0(hkMemoryAllocator* alloc, void* arr, int capacity, int elemSize);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator* alloc, void* arr, int capacity, int elemSize);
 extern "C" void __cdecl FUN_00cb1260(void* dst, const void* src, int n);
 struct hkArrayChar
 {
@@ -55,7 +55,7 @@ struct hkArrayChar
         if (getCapacity() < n)
         {
             int cap = 2 * getCapacity();
-            FUN_00c908c0(&alloc, this, n < cap ? cap : n, 1);
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, n < cap ? cap : n, 1);
         }
         m_iElementCount = n;
     }
@@ -138,7 +138,7 @@ struct MonitorString
     unsigned int tagged;
     void FUN_00cb0b80(const char* s);
     void FUN_00cb0bd0(const MonitorString& s);
-    void FUN_00cb0c00();
+    void ShadowLightShader_RecreateRendererData();
 };
 struct MonitorStrings
 {
@@ -180,7 +180,7 @@ static MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, Moni
             if (&strings->data[strings->size])
                 strings->data[strings->size].FUN_00cb0bd0(text);
             ++strings->size;
-            text.FUN_00cb0c00();
+            text.ShadowLightShader_RecreateRendererData();
             name = (const char*)(strings->data[strings->size - 1].tagged & ~1u);
         }
         NodeAllocator* allocator = (NodeAllocator*)audio()->unk10;
@@ -251,7 +251,7 @@ class ObjDDF9
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
     int unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54;
 };
-void __stdcall FUN_00ddf740(hkArrayDDF9<ObjDDF9*>& kArray, int iParam) throw();
+void __stdcall hkStreamStatisticsCollector_makeTree(hkArrayDDF9<ObjDDF9*>& kArray, int iParam) throw();
 void __stdcall ClearAllItems(int iUnused0, int iUnused1);
 extern int DAT_010d8040;
 struct SubBase
@@ -297,7 +297,7 @@ struct SpawnedHandle
         if (getCap() < n)
         {
             int cap = 2 * getCap();
-            FUN_00c908c0((hkMemoryAllocator*)&alloc, this, n < cap ? cap : n, 1);
+            InitSetting_iMaxArrowsInQuiver((hkMemoryAllocator*)&alloc, this, n < cap ? cap : n, 1);
         }
         m_uiFilterValue = n;
     }
@@ -373,7 +373,7 @@ struct FUN_00ddeff0
 };
 struct FUN_00ddf640_Cls : Obj
 {
-    unsigned char* FUN_00ddf640();
+    unsigned char* hkStreamStatisticsCollector_popDir();
 };
 
 struct MonitorHeap
@@ -441,7 +441,7 @@ struct MonitorNodeArray
 
 struct MonitorTreeBuilder : Obj
 {
-    void FUN_00ddf740(MonitorNodeArray* roots, MonitorStrings* strings);
+    void hkStreamStatisticsCollector_makeTree(MonitorNodeArray* roots, MonitorStrings* strings);
 };
 
 // @f3 0x00a651b0
@@ -452,14 +452,14 @@ struct ThreadMem {
     char pad[0x34];
     int maxFree;
     Bucket buckets[25];
-    void* FUN_008f6800(int index, int tag);
-    void FUN_008f6890(int index, void* p, int tag);
-    void FUN_008f6d90(void* p, int nbytes, int tag);
+    void* hkThreadMemory_onRowEmpty(int index, int tag);
+    void hkThreadMemory_onRowFull(int index, void* p, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int tag);
 };
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 static __forceinline ThreadMem* Mem() { return (ThreadMem*)TlsGetValue(DAT_010f3170); }
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 
 struct FUN_00a8d060 {
     float value0, value1;
@@ -476,13 +476,13 @@ struct FUN_00a8d060 {
     static void* operator new(unsigned int size);
 };
 typedef FUN_00a8d060 Node;
-struct NodeOps { void FUN_00a8d0f0(); };
+struct NodeOps { void hkMonitorStreamAnalyzer_Node_Destructor(); };
 struct Builder {
     int unk00, unk04, unk08, unk0c;
     char* m_data;
     int m_size;
 };
-void __cdecl FUN_00a650f0(Node* node, MonitorStrings* strings);
+void __cdecl _sumNodes(Node* node, MonitorStrings* strings);
 
 struct NodeStack {
     Node** m_data;
@@ -493,14 +493,14 @@ struct NodeStack {
     {
         if (!(m_cap & 0x80000000)) {
             int n = m_cap & 0x3fffffff;
-            Mem()->FUN_008f6d90(m_data, n * sizeof(Node*), 0x17);
+            Mem()->hkThreadMemory_deallocateChunk(m_data, n * sizeof(Node*), 0x17);
         }
     }
     Node*& back() { return m_data[m_size - 1]; }
     void push(Node* const& e)
     {
         if (m_size == (m_cap & 0x3fffffff))
-            FUN_00901f10(this, 4);
+            hkArrayUtil__reserveMore(this, 4);
         m_data[m_size] = e;
         m_size++;
     }
@@ -515,7 +515,7 @@ static __forceinline void* NodeAlloc()
         mem->buckets[6].head = b->next;
         return b;
     }
-    return mem->FUN_008f6800(6, 0x1b);
+    return mem->hkThreadMemory_onRowEmpty(6, 0x1b);
 }
 inline void* FUN_00a8d060::operator new(unsigned int)
 {
@@ -526,7 +526,7 @@ static __forceinline void NodeFree(void* p)
     ThreadMem* mem = Mem();
     Bucket* bk = &mem->buckets[6];
     if (bk->count >= mem->maxFree)
-        mem->FUN_008f6890(6, p, 0x1b);
+        mem->hkThreadMemory_onRowFull(6, p, 0x1b);
     else {
         mem->buckets[6].count++;
         ((Block*)p)->next = mem->buckets[6].head;
@@ -545,9 +545,9 @@ struct StrArray {
     int m_cap;
 };
 extern "C" int __cdecl hkString_strCmp(const char* a, const char* b);
-extern "C" int __cdecl FUN_009233f0(const char* s);
+extern "C" int __cdecl hkString_strLen_2(const char* s);
 extern "C" void __cdecl FUN_009234e0(char* dst, const char* src, int n);
-extern "C" void __cdecl FUN_00901e90(void* arr, int capacity, int elemSize);
+extern "C" void __cdecl hkArrayUtil__reserve(void* arr, int capacity, int elemSize);
 static __forceinline void* StrAlloc()
 {
     ThreadMem* mem = Mem();
@@ -556,7 +556,7 @@ static __forceinline void* StrAlloc()
         mem->buckets[2].count += -1;
         mem->buckets[2].head = b->next;
     } else
-        b = (Block*)mem->FUN_008f6800(2, 0x16);
+        b = (Block*)mem->hkThreadMemory_onRowEmpty(2, 0x16);
     return b;
 }
 static Node* FUN_00a64f60(const char* name, Node* parent, int first, int second, StrArray* strings)
@@ -583,20 +583,20 @@ static Node* FUN_00a64f60(const char* name, Node* parent, int first, int second,
             s->m_data = 0;
             s->m_size = 0;
             s->m_cap = 0x80000000;
-            int n = FUN_009233f0(name) + 1;
+            int n = hkString_strLen_2(name) + 1;
             int cap = s->m_cap & 0x3fffffff;
             if (cap < n) {
                 cap *= 2;
                 if (n >= cap)
                     cap = n;
-                FUN_00901e90(s, cap, 1);
+                hkArrayUtil__reserve(s, cap, 1);
             }
             s->m_size = n;
             FUN_009234e0(s->m_data, name, n);
         } else
             s = 0;
         if (strings->m_size == (strings->m_cap & 0x3fffffff))
-            FUN_00901f10(strings, 4);
+            hkArrayUtil__reserveMore(strings, 4);
         strings->m_data[strings->m_size] = s;
         strings->m_size++;
         name = strings->m_data[strings->m_size - 1]->m_data;
@@ -613,7 +613,7 @@ found:
 
 // pdb: hkStreamStatisticsCollector::makeTree | hkStreamStatisticsCollector.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: m_nodesOut, stringTable
-void MonitorTreeBuilder::FUN_00ddf740(MonitorNodeArray* roots, MonitorStrings* strings)
+void MonitorTreeBuilder::hkStreamStatisticsCollector_makeTree(MonitorNodeArray* roots, MonitorStrings* strings)
 {
     using namespace na651b0;
     NodeStack stack;
@@ -623,7 +623,7 @@ void MonitorTreeBuilder::FUN_00ddf740(MonitorNodeArray* roots, MonitorStrings* s
         while (roots->m_iElementCount > 1) {
             Node* p = (Node*)roots->m_data[roots->m_iElementCount - 1];
             if (p) {
-                ((NodeOps*)p)->FUN_00a8d0f0();
+                ((NodeOps*)p)->hkMonitorStreamAnalyzer_Node_Destructor();
                 NodeFree(p);
             }
             roots->m_iElementCount--;
@@ -631,7 +631,7 @@ void MonitorTreeBuilder::FUN_00ddf740(MonitorNodeArray* roots, MonitorStrings* s
     } else {
         top = new Node(0, "/", 1);
         if (roots->m_iElementCount == (roots->m_iCapacityState & 0x3fffffff))
-            FUN_00901f10(roots, 4);
+            hkArrayUtil__reserveMore(roots, 4);
         roots->m_data[roots->m_iElementCount] = (MonitorNode*)top;
         roots->m_iElementCount++;
     }
@@ -659,6 +659,6 @@ void MonitorTreeBuilder::FUN_00ddf740(MonitorNodeArray* roots, MonitorStrings* s
         }
         off += step;
     }
-    FUN_00a650f0(top, strings);
+    _sumNodes(top, strings);
 }
 

@@ -205,8 +205,8 @@ void NiTexturingProperty::Map::LoadBinary(NiStream& stream)
     }
 }
 
-void __fastcall FUN_00a68e30(void* pThis);
-void __fastcall FUN_00a5a390(void* pThis);
+void __fastcall NiDynamicEffect_DetachAllUnaffectedNodes(void* pThis);
+void __fastcall NiAVObject_Destructor(void* pThis);
 
 class BSShaderLightingProperty
 {
@@ -220,10 +220,10 @@ class NiDynamicEffect
     virtual void vfn_0();
     __forceinline ~NiDynamicEffect()
     {
-        FUN_00a68e30(this);
+        NiDynamicEffect_DetachAllUnaffectedNodes(this);
         reinterpret_cast<BSShaderLightingProperty*>(reinterpret_cast<char*>(this) + 0xb8)->ClearLights();
         reinterpret_cast<BSShaderLightingProperty*>(reinterpret_cast<char*>(this) + 0xac)->ClearLights();
-        FUN_00a5a390(this);
+        NiAVObject_Destructor(this);
     }
 };
 
@@ -279,7 +279,7 @@ FUN_00a69e00::FUN_00a69e00(void* apTexture, unsigned short ausLowFlags, short as
 
 // @fnv 0x00a6a000
 // pdb: CombatProcedureAttackLow::GetType | CombatProcedureAttackLow.obj | fnv360_0822_retail, vtable, high
-int FUN_00a6a000()
+int CombatProcedureAttackLow_GetType()
 {
     return 3;
 }
@@ -409,13 +409,14 @@ struct S8
     int _p[4];
     int _v;
     bool IsEquivalent(S8*);
-    unsigned char FUN_00a69f50(S8*);
+    unsigned char NiTexturingProperty_ShaderMap_IsEqual(S8*);
 };
 // Returns 0 if IsEquivalent fails, otherwise returns whether _v equals o->_v.
 // @fnv 0x00a69f50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTexturingProperty::ShaderMap::IsEqual | NiTexturingProperty.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSLightingShader::MaterialSetupTextureFilterAniso)
 // pdb params: pkObject
-unsigned char S8::FUN_00a69f50(S8* pOther)
+unsigned char S8::NiTexturingProperty_ShaderMap_IsEqual(S8* pOther)
 {
     if (!IsEquivalent(pOther))
         return 0;
@@ -435,12 +436,12 @@ struct Holder
 {
     void* f0;
     void* f1;
-    void* FUN_00a6a080(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_7(unsigned int);
 };
 // Frees f1 via _NiFreeAlias, sets f0 to DAT_0109c39c, and deallocates this when a has bit 0 set; returns this.
 // @fnv 0x00a6a080
 // pdb: NiTArray<TESTexture *,NiTMallocInterface<TESTexture *> >::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-void* Holder::FUN_00a6a080(unsigned int auiFlags)
+void* Holder::NiTArray_ScalarDeletingDestructor_7(unsigned int auiFlags)
 {
     void* p = f1;
     f0 = (void*)&DAT_0109c39c;
@@ -554,7 +555,7 @@ bool S_A69F80::MatchesValue(S_A69F80* pkObject)
 namespace fnv_00a6bac0 {
 struct MapBase
 {
-    void FUN_00a6b830(class NiStream&);
+    void NiTexturingProperty_Map_SaveBinary(class NiStream&);
 };
 struct MyStream
 {
@@ -575,7 +576,7 @@ struct Holder
 // pdb params: kStream
 void Holder::WriteToStream(class NiStream& aStream)
 {
-    ((MapBase*)this)->FUN_00a6b830(aStream);
+    ((MapBase*)this)->NiTexturingProperty_Map_SaveBinary(aStream);
     MyStream* __restrict ostr = *(MyStream**)((char*)&aStream + 0x250);
     unsigned int size = 4;
     ostr->_pos += ostr->_write(ostr, &this->_v, 4, &size, 1);
@@ -587,13 +588,13 @@ struct S8
 {
     float m_kPointA[5];
     bool IsEquivalent(S8*);
-    bool FUN_00a69ed0(S8*);
+    bool NiTexturingProperty_BumpMap_OperatorEquals(S8*);
 };
 
 // @fnv 0x00a69ed0
 // pdb: NiTexturingProperty::BumpMap::operator== | NiTexturingProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: kObj
-bool S8::FUN_00a69ed0(S8* apOther)
+bool S8::NiTexturingProperty_BumpMap_OperatorEquals(S8* apOther)
 {
     if (IsEquivalent(apOther))
     {
@@ -706,7 +707,7 @@ class NiTexture
 
 struct FUN_00a6a560_cls : public NiTexturingProperty
 {
-    bool FUN_00a62130(unsigned int);
+    bool NiSequenceStreamHelper_RegisterStreamables(unsigned int);
     bool ApplyTextures(unsigned int uiArg);
 };
 
@@ -715,7 +716,7 @@ struct FUN_00a6a560_cls : public NiTexturingProperty
 // pdb params: kStream
 bool FUN_00a6a560_cls::ApplyTextures(unsigned int uiArg)
 {
-    if (!FUN_00a62130(uiArg))
+    if (!NiSequenceStreamHelper_RegisterStreamables(uiArg))
     {
         return false;
     }
@@ -819,7 +820,7 @@ struct FUN_00a6abb0 : PropertyBase
 // @f3 0x008342e0
 NiTexture* FUN_0082f6d0(void*,const char*,void*);
 struct CtorMapArray : TexMapArrayBase {
-    void FUN_005b3880(unsigned i, NiTexturingProperty::Map* const& value)
+    void NiTArray_SetAt_4(unsigned i, NiTexturingProperty::Map* const& value)
     {
         if (i >= m_usSize) {
             m_usSize = static_cast<unsigned short>(i + 1);
@@ -864,23 +865,23 @@ FUN_00a6abb0::FUN_00a6abb0(void* pkPrefs, NiFixedString& kName, void* pkOther) :
         pkTM = reinterpret_cast<NiTexturingProperty::Map*>(map);
     else
         pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(0, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(0, pkTM);
     pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(1, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(1, pkTM);
     pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(2, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(2, pkTM);
     pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(3, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(3, pkTM);
     pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(4, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(4, pkTM);
     pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(5, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(5, pkTM);
     pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(6, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(6, pkTM);
     pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(7, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(7, pkTM);
     pkTM = 0;
-    reinterpret_cast<CtorMapArray&>(m_kStringArray).FUN_005b3880(8, pkTM);
+    reinterpret_cast<CtorMapArray&>(m_kStringArray).NiTArray_SetAt_4(8, pkTM);
     pkTM = 0;
     m_uiObjectFlags &= 0xf00f;
     unsigned int size = m_kStringArray.m_usSize;
@@ -924,14 +925,15 @@ struct NiPropertySaveStub
 
 struct NiTexturingPropertySave : public NiTexturingProperty
 {
-    void FUN_00a6b250(NiStream& kStream);
+    void NiTexturingProperty_SaveBinary(NiStream& kStream);
 };
 
 // Saves the base map array and optional shader map array to the stream, writing a count and a presence flag plus data for each map.
 // @fnv 0x00a6b250
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTexturingProperty::SaveBinary | NiTexturingProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void NiTexturingPropertySave::FUN_00a6b250(NiStream& kStream)
+void NiTexturingPropertySave::NiTexturingProperty_SaveBinary(NiStream& kStream)
 {
     reinterpret_cast<NiPropertySaveStub*>(this)->SaveBinary(kStream);
 
@@ -1174,7 +1176,7 @@ class A6B830Child
 class A6B830Helper
 {
   public:
-    void FUN_00a6b830(A6B830Stream& kStream);
+    void NiTexturingProperty_Map_SaveBinary(A6B830Stream& kStream);
 
     int unk00;
     unsigned short m_usFlags;
@@ -1185,9 +1187,10 @@ class A6B830Helper
 
 // Writes the target link ID, flags, a child-present flag and, if present, the child's binary data to the stream.
 // @fnv 0x00a6b830
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTexturingProperty::Map::SaveBinary | NiTexturingProperty.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: BSLightingShader::GeometrySetupConstantTextureProj)
 // pdb params: kStream
-void A6B830Helper::FUN_00a6b830(A6B830Stream& kStream)
+void A6B830Helper::NiTexturingProperty_Map_SaveBinary(A6B830Stream& kStream)
 {
     kStream.SaveLinkID(m_pkTarget);
     A6B830SaveBinary(kStream, m_usFlags);
@@ -1201,14 +1204,15 @@ void A6B830Helper::FUN_00a6b830(A6B830Stream& kStream)
 class A6B8C0BumpMap : public NiTexturingProperty::BumpMap
 {
   public:
-    void FUN_00a6b8c0(NiStream& kStream);
+    void NiTexturingProperty_BumpMap_LoadBinary(NiStream& kStream);
 };
 
 // Loads the base map data from kStream, then reads six float values into the bump map's luma and matrix fields.
 // @fnv 0x00a6b8c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTexturingProperty::BumpMap::LoadBinary | NiTexturingProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void A6B8C0BumpMap::FUN_00a6b8c0(NiStream& kStream)
+void A6B8C0BumpMap::NiTexturingProperty_BumpMap_LoadBinary(NiStream& kStream)
 {
     Map::LoadBinary(kStream);
     ReadBinaryValue(kStream, m_fLumaScale);
@@ -1397,16 +1401,16 @@ struct S_00a6b9a0
     unsigned int unk1c;
     unsigned int unk20;
     unsigned int unk24;
-    void FUN_00a6b830(S_00a6b9a0_Stream*);
+    void NiTexturingProperty_Map_SaveBinary(S_00a6b9a0_Stream*);
     void ReadFromStream(S_00a6b9a0_Stream* s);
 };
-// Calls FUN_00a6b830, then reads six 4-byte values from the stream into unk10 through unk24.
+// Calls NiTexturingProperty_Map_SaveBinary, then reads six 4-byte values from the stream into unk10 through unk24.
 // @fnv 0x00a6b9a0
 // pdb: NiTexturingProperty::BumpMap::SaveBinary | NiTexturingProperty.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
 void S_00a6b9a0::ReadFromStream(S_00a6b9a0_Stream* pStream)
 {
-    FUN_00a6b830(pStream);
+    NiTexturingProperty_Map_SaveBinary(pStream);
     pStream->unk250->Read(&unk10, 4);
     pStream->unk250->Read(&unk14, 4);
     pStream->unk250->Read(&unk18, 4);
@@ -1540,7 +1544,7 @@ struct Sub2c
 
 struct Elem5
 {
-    bool FUN_00a69ed0(Elem5*);
+    bool NiTexturingProperty_BumpMap_OperatorEquals(Elem5*);
 };
 
 struct FUN_00a6a5f0_cls
@@ -1553,7 +1557,7 @@ struct FUN_00a6a5f0_cls
     unsigned short m_26;
     unsigned char unk28[4];
     Sub2c* m_2c;
-    bool FUN_00a62140(FUN_00a6a5f0_cls*);
+    bool NiSequenceStreamHelper_IsEqual(FUN_00a6a5f0_cls*);
     bool Equals(FUN_00a6a5f0_cls* other);
 };
 
@@ -1562,7 +1566,7 @@ struct FUN_00a6a5f0_cls
 // pdb params: pkObject
 bool FUN_00a6a5f0_cls::Equals(FUN_00a6a5f0_cls* other)
 {
-    if (!FUN_00a62140(other))
+    if (!NiSequenceStreamHelper_IsEqual(other))
         return false;
     if (m_18 != other->m_18)
         return false;
@@ -1580,7 +1584,7 @@ bool FUN_00a6a5f0_cls::Equals(FUN_00a6a5f0_cls* other)
                 goto fail;
             if (i == 5)
             {
-                if (!reinterpret_cast<Elem5*>(a)->FUN_00a69ed0(reinterpret_cast<Elem5*>(b)))
+                if (!reinterpret_cast<Elem5*>(a)->NiTexturingProperty_BumpMap_OperatorEquals(reinterpret_cast<Elem5*>(b)))
                     goto fail;
             }
             else if (i == 7)
@@ -1614,7 +1618,7 @@ bool FUN_00a6a5f0_cls::Equals(FUN_00a6a5f0_cls* other)
             {
                 if (y == 0)
                     return false;
-                if (!reinterpret_cast<S8*>(x)->FUN_00a69f50(reinterpret_cast<S8*>(y)))
+                if (!reinterpret_cast<S8*>(x)->NiTexturingProperty_ShaderMap_IsEqual(reinterpret_cast<S8*>(y)))
                     return false;
             }
             else if (y != 0)
@@ -1724,11 +1728,11 @@ extern GlobalObjectO2_00a7b610 g_011f49a4;
 int __cdecl NiSprintf(char*, unsigned int, const char*, ...);
 char* BuildTextureAddressModeString(const char*, int);
 char* BuildFilterModeString(const char*, int);
-char* FUN_00a7d330(char*);
-char* FUN_00a7d4d0(const char*, int);
-char* FUN_00a7d510(const char*, unsigned int);
-char* FUN_00a7d550(const char*, float);
-char* FUN_00a7d5a0(const char*, void*);
+char* NiGetViewerString_2(char*);
+char* NiGetViewerString_8(const char*, int);
+char* NiGetViewerString_9(const char*, unsigned int);
+char* NiGetViewerString_10(const char*, float);
+char* NiGetViewerString_11(const char*, void*);
 struct PropertyViewer : NiTexturingProperty
 {
     void AppendPropertyInfo(StrArr*);
@@ -1791,15 +1795,15 @@ extern const char str_00e21d68[];
 extern const char str_00e21d50[];
 extern const char str_00e21d44[];
 extern const char str_00e21d3c[];
-struct PropertyViewerBaseCall { void FUN_00825cd0(StrArr*); };
+struct PropertyViewerBaseCall { void NiProperty_GetViewerStrings(StrArr*); };
 extern char* DAT_0108f398;
 // pdb: NiTexturingProperty::GetViewerStrings | NiTexturingProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void PropertyViewer::AppendPropertyInfo(StrArr* strings)
 {
-    reinterpret_cast<PropertyViewerBaseCall*>(this)->FUN_00825cd0(strings);
+    reinterpret_cast<PropertyViewerBaseCall*>(this)->NiProperty_GetViewerStrings(strings);
     {
-        char* header = FUN_00a7d330(DAT_0108f398);
+        char* header = NiGetViewerString_2(DAT_0108f398);
         strings->Append(header);
     }
     unsigned int count = m_kStringArray.m_usSize;
@@ -1814,7 +1818,7 @@ void PropertyViewer::AppendPropertyInfo(StrArr* strings)
         char acDecalLabel[64];
         NiSprintf(acApplyMode, 64, str_00e21ee4);
         int mode = (m_uiObjectFlags >> 1) & 7;
-        text = FUN_00a7d4d0(acApplyMode, mode);
+        text = NiGetViewerString_8(acApplyMode, mode);
         strings->Append(text);
         for (unsigned int i = 0; i < count; ++i)
         {
@@ -1824,71 +1828,71 @@ void PropertyViewer::AppendPropertyInfo(StrArr* strings)
             switch (i)
             {
             case 0:
-                text = FUN_00a7d510(str_00e21ecc, i);
+                text = NiGetViewerString_9(str_00e21ecc, i);
                 strings->Add(text);
                 break;
             case 1:
-                text = FUN_00a7d510(str_00e21eb4, i);
+                text = NiGetViewerString_9(str_00e21eb4, i);
                 strings->Add(text);
                 break;
             case 2:
-                text = FUN_00a7d510(str_00e21e9c, i);
+                text = NiGetViewerString_9(str_00e21e9c, i);
                 strings->Add(text);
                 break;
             case 3:
-                text = FUN_00a7d510(str_00e21e84, i);
+                text = NiGetViewerString_9(str_00e21e84, i);
                 strings->Add(text);
                 break;
             case 4:
-                text = FUN_00a7d510(str_00e21e6c, i);
+                text = NiGetViewerString_9(str_00e21e6c, i);
                 strings->Add(text);
                 break;
             case 5: {
-                text = FUN_00a7d510(str_00e21e54, i);
+                text = NiGetViewerString_9(str_00e21e54, i);
                 strings->Add(text);
                 BumpMap* pBumpMap = static_cast<BumpMap*>(map);
                 scalar = pBumpMap->m_fLumaScale;
-                text = FUN_00a7d550(str_00e21e44, scalar);
+                text = NiGetViewerString_10(str_00e21e44, scalar);
                 strings->Add(text);
                 scalar = pBumpMap->m_fLumaOffset;
-                text = FUN_00a7d550(str_00e21e34, scalar);
+                text = NiGetViewerString_10(str_00e21e34, scalar);
                 strings->Add(text);
                 scalar = pBumpMap->m_fBumpMat00;
-                text = FUN_00a7d550(str_00e21e24, scalar);
+                text = NiGetViewerString_10(str_00e21e24, scalar);
                 strings->Add(text);
                 scalar = pBumpMap->m_fBumpMat01;
-                text = FUN_00a7d550(str_00e21e14, scalar);
+                text = NiGetViewerString_10(str_00e21e14, scalar);
                 strings->Add(text);
                 scalar = pBumpMap->m_fBumpMat10;
-                text = FUN_00a7d550(str_00e21e04, scalar);
+                text = NiGetViewerString_10(str_00e21e04, scalar);
                 strings->Add(text);
                 scalar = pBumpMap->m_fBumpMat11;
-                text = FUN_00a7d550(str_00e21df4, scalar);
+                text = NiGetViewerString_10(str_00e21df4, scalar);
                 strings->Add(text);
                 break;
             }
             case 6:
-                text = FUN_00a7d510(str_00e21ddc, i);
+                text = NiGetViewerString_9(str_00e21ddc, i);
                 strings->Add(text);
                 break;
             case 7: {
-                text = FUN_00a7d510(str_00e21dc0, i);
+                text = NiGetViewerString_9(str_00e21dc0, i);
                 strings->Add(text);
                 scalar = static_cast<ParallaxMap*>(map)->m_fParallaxOffset;
-                text = FUN_00a7d550(str_00e21dac, scalar);
+                text = NiGetViewerString_10(str_00e21dac, scalar);
                 strings->Add(text);
                 break;
             }
             default: {
                 NiSprintf(acDecalLabel, 64, str_00e21d90, i - 8);
-                text = FUN_00a7d510(acDecalLabel, i);
+                text = NiGetViewerString_9(acDecalLabel, i);
                 strings->Append(text);
                 break;
             }
             }
             NiSprintf(prefix, 64, str_00e21d80);
             void* tex = map->m_spTexture.m_pObject;
-            text = FUN_00a7d5a0(prefix, tex);
+            text = NiGetViewerString_11(prefix, tex);
             strings->Append(text);
             NiSprintf(prefix, 64, str_00e21d74);
             text = BuildTextureAddressModeString(prefix, static_cast<MapEx*>(map)->GetClampMode());
@@ -1898,7 +1902,7 @@ void PropertyViewer::AppendPropertyInfo(StrArr* strings)
             strings->Append(text);
             NiSprintf(prefix, 64, str_00e21d50);
             unsigned int uiTexCoordIndex = static_cast<MapEx*>(map)->GetTextureIndex();
-            text = FUN_00a7d510(prefix, uiTexCoordIndex);
+            text = NiGetViewerString_9(prefix, uiTexCoordIndex);
             strings->Append(text);
         }
     }
@@ -1910,12 +1914,12 @@ void PropertyViewer::AppendPropertyInfo(StrArr* strings)
             ShaderMap* map = m_pShaderMaps->m_pBase[j];
             if (!map)
                 continue;
-            strings->AppendInline(FUN_00a7d510(str_00e21d44, j));
+            strings->AppendInline(NiGetViewerString_9(str_00e21d44, j));
             unsigned int uiShaderID = map->m_uiID;
-            strings->AppendInline(FUN_00a7d510(str_00e21d3c, uiShaderID));
+            strings->AppendInline(NiGetViewerString_9(str_00e21d3c, uiShaderID));
             NiSprintf(prefix, 64, str_00e21d80);
             void* pShaderTexture = map->m_spTexture.m_pObject;
-            strings->AppendInline(FUN_00a7d5a0(prefix, pShaderTexture));
+            strings->AppendInline(NiGetViewerString_11(prefix, pShaderTexture));
             NiSprintf(prefix, 64, str_00e21d74);
             strings->AppendInline(
                 BuildTextureAddressModeString(prefix, static_cast<ShaderMapEx*>(map)->GetClampMode()));
@@ -1923,7 +1927,7 @@ void PropertyViewer::AppendPropertyInfo(StrArr* strings)
             strings->AppendInline(BuildFilterModeString(prefix, static_cast<ShaderMapEx*>(map)->GetFilterMode()));
             NiSprintf(prefix, 64, str_00e21d50);
             unsigned int uiShaderTexCoordIndex = static_cast<ShaderMapEx*>(map)->GetTextureIndex();
-            strings->AppendInline(FUN_00a7d510(prefix, uiShaderTexCoordIndex));
+            strings->AppendInline(NiGetViewerString_9(prefix, uiShaderTexCoordIndex));
         }
     }
 }
@@ -1968,7 +1972,7 @@ struct LinkArray
     virtual ~LinkArray();
     LinkMap** data;
     unsigned short capacity, size, used, grow;
-    void FUN_0096ae90(unsigned int i, LinkMap*& value)
+    void NiTArray_SetAt_4(unsigned int i, LinkMap*& value)
     {
         if (i >= size)
         {
@@ -1987,12 +1991,12 @@ struct LinkArray
     }
     void SetAt(unsigned int i, LinkMap*& value)
     {
-        FUN_0096ae90(i, value);
+        NiTArray_SetAt_4(i, value);
     }
-    void FUN_00a90180(unsigned int n);
+    void NiTArray_SetSize(unsigned int n);
     void SetSize(unsigned int n)
     {
-        FUN_00a90180(n);
+        NiTArray_SetSize(n);
     }
     void SetAtGrow(unsigned int i, LinkMap*& value)
     {
@@ -2017,7 +2021,7 @@ struct LinkProperty
     unsigned short flags;
     LinkArray maps;
     LinkArray* shaderMaps;
-    void FUN_00a47360(LinkStream&);
+    void NiSequenceStreamHelper_LinkObject(LinkStream&);
     void IncrementCount()
     {
         flags = (flags & 0xf00f) | (((((flags >> 4) & 255) + 1) << 4));
@@ -2030,7 +2034,7 @@ struct LinkProperty
 // pdb params: kStream
 void LinkProperty::LoadFromStream(LinkStream& stream)
 {
-    FUN_00a47360(stream);
+    NiSequenceStreamHelper_LinkObject(stream);
     unsigned int count = stream.NiStream_GetNumberOfLinkIDs();
     unsigned int i;
     flags &= 0xf00f;
@@ -2172,20 +2176,20 @@ struct S00a6a150_Arr
     unsigned short unk0a;
     unsigned short unk0c;
     unsigned short unk0e;
-    void FUN_0096ae90(unsigned int index, NiTexturingProperty::Map*& value);
-    void FUN_00a90180(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, NiTexturingProperty::Map*& value);
+    void NiTArray_SetSize(unsigned int size);
 };
 
 struct S00a6a150_Tex : public NiTexturingProperty
 {
     void FUN_00a69b40(NiTexturingProperty::Map* value);
-    void FUN_00a6a150(unsigned int index, NiTexturingProperty::Map* map);
+    void NiTexturingProperty_SetDecalMap(unsigned int index, NiTexturingProperty::Map* map);
 };
 
 // @fnv 0x00a6a150
 // pdb: NiTexturingProperty::SetDecalMap | NiTexturingProperty.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: uiIndex, pkMap
-void S00a6a150_Tex::FUN_00a6a150(unsigned int index, NiTexturingProperty::Map* map)
+void S00a6a150_Tex::NiTexturingProperty_SetDecalMap(unsigned int index, NiTexturingProperty::Map* map)
 {
     NiTexturingProperty::Map* newMap;
     unsigned int position = index + 8;
@@ -2213,7 +2217,7 @@ void S00a6a150_Tex::FUN_00a6a150(unsigned int index, NiTexturingProperty::Map* m
         }
 
         newMap = map;
-        reinterpret_cast<S00a6a150_Arr*>(&m_kStringArray)->FUN_0096ae90(position, map);
+        reinterpret_cast<S00a6a150_Arr*>(&m_kStringArray)->NiTArray_SetAt_4(position, map);
 
         if (oldMap != 0)
         {
@@ -2225,10 +2229,10 @@ void S00a6a150_Tex::FUN_00a6a150(unsigned int index, NiTexturingProperty::Map* m
         S00a6a150_Arr* maps = reinterpret_cast<S00a6a150_Arr*>(&m_kStringArray);
         if (position >= m_kStringArray.m_usMaxSize)
         {
-            maps->FUN_00a90180(position + maps->unk0e);
+            maps->NiTArray_SetSize(position + maps->unk0e);
         }
 
-        maps->FUN_0096ae90(position, map);
+        maps->NiTArray_SetAt_4(position, map);
         newMap = map;
 
         if (newMap != 0)
@@ -2347,7 +2351,7 @@ struct TexProp
     unsigned short m_uiObjectFlags;
     TexMapArray m_kStringArray;
     TexShaderMapArray* m_pShaderMaps;
-    void FUN_00a5d7a0(TexProp* pkDest, CloneProc& kCloning);
+    void NiProperty_CopyMembers(TexProp* pkDest, CloneProc& kCloning);
     void SetTextureMapAtIndex(unsigned int i, TexMap* pkMap)
     {
         m_kStringArray.SetAtGrow(i, pkMap);
@@ -2376,7 +2380,7 @@ struct TexProp
 // pdb params: pkDest, kCloning
 void TexProp::CloneTo(TexProp* pkDest, CloneProc& kCloning)
 {
-    FUN_00a5d7a0(pkDest, kCloning);
+    NiProperty_CopyMembers(pkDest, kCloning);
     pkDest->m_uiObjectFlags = m_uiObjectFlags;
     unsigned int uiSize = m_kStringArray.m_usSize;
     pkDest->m_kStringArray.SetSize(uiSize);
@@ -2430,28 +2434,29 @@ class NiTextureRef_a6a9f0
 
 struct DeallocHelper00aa4060
 {
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 
 NiTexturingProperty::Map::~Map()
 {
-    reinterpret_cast<DeallocHelper00aa4060*>(&g_memoryManager)->FUN_00aa4060(m_pTextureTransform);
+    reinterpret_cast<DeallocHelper00aa4060*>(&g_memoryManager)->MemoryManager_Deallocate(m_pTextureTransform);
     if (m_spTexture.m_pObject)
         reinterpret_cast<NiTextureRef_a6a9f0*>(m_spTexture.m_pObject)->DecRefCount();
 }
 
 struct MapScalarDtorCandidate : NiTexturingProperty::Map
 {
-    void* FUN_00a6a9f0(unsigned int flags);
+    void* NiTexturingProperty_BumpMap_ScalarDeletingDestructor(unsigned int flags);
 };
 
 // Calls the base Map destructor, then frees this object via g_memoryManager when flags has bit 0 set, and returns this.
 // @fnv 0x00a6a9f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTexturingProperty::BumpMap::`scalar deleting destructor' | NiTexturingProperty.obj | fnv360_0822_retail, objrun_open, low
-void* MapScalarDtorCandidate::FUN_00a6a9f0(unsigned int flags)
+void* MapScalarDtorCandidate::NiTexturingProperty_BumpMap_ScalarDeletingDestructor(unsigned int flags)
 {
     this->NiTexturingProperty::Map::~Map();
     if (flags & 1)
-        reinterpret_cast<DeallocHelper00aa4060*>(&g_memoryManager)->FUN_00aa4060(this);
+        reinterpret_cast<DeallocHelper00aa4060*>(&g_memoryManager)->MemoryManager_Deallocate(this);
     return this;
 }

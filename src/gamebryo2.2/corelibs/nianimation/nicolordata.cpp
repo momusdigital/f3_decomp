@@ -52,12 +52,12 @@ struct NiColorDataHack
     unsigned int m_uiNumKeys;
     void* m_pKeyArray;
     int m_eRequestType;
-    void FUN_00a3d0e0(float m_fStartTime, float m_fMaximumDistance);
+    void NiColorData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance);
 };
 // @fnv 0x00a3d0e0
 // pdb: NiColorData::GuaranteeKeysAtStartAndEnd | NiColorData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: fStartTime, fEndTime
-void NiColorDataHack::FUN_00a3d0e0(float afValue1, float afValue2)
+void NiColorDataHack::NiColorData_GuaranteeKeysAtStartAndEnd(float afValue1, float afValue2)
 {
     void* pkKeys = m_pKeyArray;
     UpdateSlotStates(3, m_eRequestType, &pkKeys, &m_uiNumKeys, afValue1, afValue2);
@@ -559,8 +559,8 @@ void FUN_00a3d410_cls::LoadFromStream(S_a3d410_Stream* pStream)
 
 extern void* DAT_011f3750;
 
-void* __cdecl FUN_00a7d330(void* p);
-void* __cdecl FUN_00a7d510(const char* s, void* p);
+void* __cdecl NiGetViewerString_2(void* p);
+void* __cdecl NiGetViewerString_9(const char* s, void* p);
 
 struct FUN_00a3d490_arr
 {
@@ -570,8 +570,8 @@ struct FUN_00a3d490_arr
     unsigned short m_usElementCount;  // +0xa
     unsigned short unk0c;             // +0xc
     unsigned short m_usGrow;          // +0xe
-    void FUN_0096ad30(unsigned int newCap);
-    void FUN_0096ae90(unsigned int index, void** item);
+    void NiTArray_SetSize(unsigned int newCap);
+    void NiTArray_SetAt_4(unsigned int index, void** item);
 };
 
 class FUN_00a3d490_cls
@@ -581,30 +581,30 @@ class FUN_00a3d490_cls
     unsigned int unk04;
     void* m_p08;  // +0x8
     void AppendCameraPathEntries(FUN_00a3d490_arr* a);
-    void FUN_00a3d490(FUN_00a3d490_arr* arr);
+    void NiColorData_GetViewerStrings(FUN_00a3d490_arr* arr);
 };
 
 // @fnv 0x00a3d490
 // pdb: NiColorData::GetViewerStrings | NiColorData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pStrings
-void FUN_00a3d490_cls::FUN_00a3d490(FUN_00a3d490_arr* arr)
+void FUN_00a3d490_cls::NiColorData_GetViewerStrings(FUN_00a3d490_arr* arr)
 {
     AppendCameraPathEntries(arr);
-    void* item = FUN_00a7d330(DAT_011f3750);
+    void* item = NiGetViewerString_2(DAT_011f3750);
     unsigned int index = arr->m_usElementCount;
     if (index >= arr->m_usCap)
     {
-        arr->FUN_0096ad30(index + arr->m_usGrow);
+        arr->NiTArray_SetSize(index + arr->m_usGrow);
     }
-    arr->FUN_0096ae90(index, &item);
+    arr->NiTArray_SetAt_4(index, &item);
 
-    item = FUN_00a7d510("m_uiNumKeys", m_p08);
+    item = NiGetViewerString_9("m_uiNumKeys", m_p08);
     index = arr->m_usElementCount;
     if (index >= arr->m_usCap)
     {
-        arr->FUN_0096ad30(index + arr->m_usGrow);
+        arr->NiTArray_SetSize(index + arr->m_usGrow);
     }
-    arr->FUN_0096ae90(index, &item);
+    arr->NiTArray_SetAt_4(index, &item);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);

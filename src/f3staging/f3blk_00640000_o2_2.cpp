@@ -24,20 +24,20 @@ struct InputState {
     int unk24;
     unsigned char enabled;
 };
-extern bool __cdecl FUN_0061c490(int);
+extern bool __cdecl Interface_IsTopMenuID(int);
 extern InputState* __cdecl Interface_GetPipboy();
-extern bool __cdecl FUN_00477b00();
-extern void __cdecl FUN_0061e7d0(int);
-extern void __cdecl FUN_0061b370(int,int,int);
+extern bool __cdecl Interface_Has360Controller();
+extern void __cdecl InterfaceManager_PlayMenuSound(int);
+extern void __cdecl Interface_SetInventoryMenuVisible(int,int,int);
 extern void __cdecl Interface_SetStatsMenuVisible(int,int);
 struct Controller { int FUN_00be7ee0(int,int); };
 struct InputManager { Controller* FUN_006e4eb0(); };
 extern InputManager* DAT_0107a0d4;
 struct MenuTile {
     void FUN_00bee190(int,float,bool);
-    void FUN_00bef830(int,float);
-    float FUN_00becf40(int);
-    bool FUN_00becf80(void*);
+    void Tile_Poke(int,float);
+    float Tile_GetFloat(int);
+    bool Tile_IsTrue(void*);
     MenuTile* Tile_GetChildByName(const char*);
 };
 struct MenuNode { MenuNode* next; MenuNode* previous; MenuTile* tile; };
@@ -49,7 +49,7 @@ struct MenuList { int count; MenuNode* first;
     }
 };
 extern int __cdecl FUN_00bea9e0(const char*);
-struct RepeatSetting { float* FUN_00401eb0(); };
+struct RepeatSetting { float* Setting_GetFloat(); };
 extern RepeatSetting DAT_01075c04;
 extern unsigned int DAT_01076c98, DAT_01090bb0;
 extern void* DAT_01076b98;
@@ -171,18 +171,18 @@ struct MapMenu {
     int unk1bc;
     int unk1c0;
     MenuTile* scroll;
-    void FUN_0065ebf0(bool,float);
-    void FUN_0065e6e0();
-    bool FUN_0065fab0(int event,void* extra);
+    void MapMenu_ZoomMap(bool,float);
+    void MapMenu_HighlightCenterMarker();
+    bool DoGamepad(int event,void* extra);
 };
 // pdb: MapMenu::DoGamepad | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiButton, afValue
-bool MapMenu::FUN_0065fab0(int event,void* extra) {
-    if (!FUN_0061c490(0x3ff) || !Interface_GetPipboy()->enabled) return false;
+bool MapMenu::DoGamepad(int event,void* extra) {
+    if (!Interface_IsTopMenuID(0x3ff) || !Interface_GetPipboy()->enabled) return false;
     bool handled=false;
     int axis;
-    if (FUN_0061c490(0x3ff)) {
-        if (FUN_00477b00()) {
+    if (Interface_IsTopMenuID(0x3ff)) {
+        if (Interface_Has360Controller()) {
             DAT_0107a0d4->FUN_006e4eb0();
             if (mode==28 || mode==29) {
                 axis=DAT_0107a0d4->FUN_006e4eb0()->FUN_00be7ee0(0,8);
@@ -190,7 +190,7 @@ bool MapMenu::FUN_0065fab0(int event,void* extra) {
                 if (!((float)fabs(value)<=DAT_00e06648) && axis!=0) {
                     float normal=(float)(value/32767.0);
                     float speed=(float)((float)fabs(normal)*DAT_00e068f8+1.0);
-                    FUN_0065ebf0(axis>0,speed);
+                    MapMenu_ZoomMap(axis>0,speed);
                     handled=true;
                 }
             }
@@ -204,16 +204,16 @@ bool MapMenu::FUN_0065fab0(int event,void* extra) {
                     if (!x && !axis) {
                         map->FUN_00bee190(0xfea,-1.0f,true);
                         map->FUN_00bee190(0xfeb,-1.0f,true);
-                        FUN_0065e6e0();
+                        MapMenu_HighlightCenterMarker();
                     } else {
                         map->FUN_00bee190(0xfea,1.0f,true);
                         map->FUN_00bee190(0xfeb,1.0f,true);
                         float dx=(float)(x*-20.0/32767.0);
-                        map->FUN_00bef830(0xfee,dx);
+                        map->Tile_Poke(0xfee,dx);
                         float dy=(float)(axis*20.0/32767.0);
-                        map->FUN_00bef830(0xfef,dy);
+                        map->Tile_Poke(0xfef,dy);
                         handled=true;
-                        FUN_0065e6e0();
+                        MapMenu_HighlightCenterMarker();
                     }
                 }
                 break;
@@ -221,19 +221,19 @@ bool MapMenu::FUN_0065fab0(int event,void* extra) {
                 MenuTile* target;
                 if (mode==30) target=scroll;
                 else target=root->Tile_GetChildByName(DAT_00e06894);
-                if (!target || target->FUN_00becf40(0xfa3)==0.0f || !axis) break;
+                if (!target || target->Tile_GetFloat(0xfa3)==0.0f || !axis) break;
                 int step=(axis<0)?1:-1;
                 if (!step) break;
                 unsigned int last=DAT_01076c98;
                 if (last) {
-                    float* delay=DAT_01075c04.FUN_00401eb0();
+                    float* delay=DAT_01075c04.Setting_GetFloat();
                     if (!((float)(DAT_01090bb0-last)>*delay)) break;
                 }
                 int trait=FUN_00bea9e0(DAT_00e04748);
-                int old=(int)target->FUN_00becf40(trait);
+                int old=(int)target->Tile_GetFloat(trait);
                 target->FUN_00bee190(trait,(float)(old+step),false);
-                if ((float)old!=target->FUN_00becf40(trait))
-                    target->FUN_00bef830(FUN_00bea9e0(DAT_00e0473c),1.0f);
+                if ((float)old!=target->Tile_GetFloat(trait))
+                    target->Tile_Poke(FUN_00bea9e0(DAT_00e0473c),1.0f);
                 DAT_01076c98=DAT_01090bb0;
                 handled=true;
                 break;
@@ -242,22 +242,22 @@ bool MapMenu::FUN_0065fab0(int event,void* extra) {
         }
         switch(event) {
         case 13:
-            FUN_0061e7d0(0x24);FUN_0061b370(1,0,1);handled=true;break;
+            InterfaceManager_PlayMenuSound(0x24);Interface_SetInventoryMenuVisible(1,0,1);handled=true;break;
         case 14:
-            FUN_0061e7d0(0x24);Interface_SetStatsMenuVisible(1,0);handled=true;break;
+            InterfaceManager_PlayMenuSound(0x24);Interface_SetStatsMenuVisible(1,0);handled=true;break;
         case 9:
             if (mode==29) {
                 MenuNode* pos=list->first;
                 while (pos) {
                     MenuTile* tile=MenuList::GetNext(pos);
-                    if (tile->FUN_00becf80(DAT_01076b98)) {
+                    if (tile->Tile_IsTrue(DAT_01076b98)) {
                         dispatch(22,tile);handled=true;break;
                     }
                 }
             }
             break;
         case 15: case 16:
-            if (mode==28 || mode==29) {FUN_0065ebf0(event==16,DAT_00db9220);handled=true;}
+            if (mode==28 || mode==29) {MapMenu_ZoomMap(event==16,DAT_00db9220);handled=true;}
             break;
         case 3: case 4:
             mode+=(event==4)?-1:1;
@@ -330,7 +330,7 @@ namespace f3m_00643540 {
 namespace m643540 {
 
 struct Props {
-    bool FUN_00becf80(int trait);
+    bool Tile_IsTrue(int trait);
     void FUN_00bee190(int trait, float value, int update);
     const char* Tile_GetString(int trait);
 };
@@ -343,14 +343,14 @@ struct Sound {
     unsigned int state;
     Sound& operator=(const Sound& other) { id = other.id; valid = other.valid; state = other.state; return *this; }
     void FUN_00bd00f0(int a, int b);
-    void FUN_00bd00c0(bool b);
+    void BSSoundHandle_Play(bool b);
 };
 
 struct AudioManager {
     Sound BSAudioManager_GetSoundHandleByName(const char* name, unsigned int flags);
 };
 
-AudioManager* __cdecl FUN_00bd6800();
+AudioManager* __cdecl BSAudioManager_QInstance();
 
 struct Entry {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
@@ -360,7 +360,7 @@ struct Entry {
     Props* pProps;
     Props* pArgPos;
     bool FUN_00759d80() { return flag29 != 0; }
-    void FUN_00617900();
+    void AnimatingText_Update();
 };
 
 // The time is read through a small inline wrapper around the GetTickCount import. Calling the import directly at the
@@ -376,16 +376,16 @@ struct Menu {
     Sound sounds[5];
     int unk168;
     void HackingMenu_UpdateScrollingCursor(Entry* entry);
-    void FUN_00642e60();
-    void FUN_00643540();
+    void HackingMenu_MakePasswordFile();
+    void HackingMenu_DoIntro();
 };
 
 // The original has no exception state around the static initializer below, so the compiler knew this rounding
 // helper cannot throw (its body is not part of this pack).
-float __cdecl FUN_0047ca30(float a, float b) throw();
+float __cdecl BSRoundToNearest(float a, float b) throw();
 
 // pdb: HackingMenu::DoIntro | HackingMenu.obj | fnv360_0822_retail, call_seq, medium
-void Menu::FUN_00643540()
+void Menu::HackingMenu_DoIntro()
 {
     int i;
     for (i = 0; i < 13; i++)
@@ -394,7 +394,7 @@ void Menu::FUN_00643540()
         {
             if (entries[i]->pArgPos)
             {
-                if (!entries[i]->pArgPos->FUN_00becf80(0xfa3))
+                if (!entries[i]->pArgPos->Tile_IsTrue(0xfa3))
                 {
                     entries[i]->pArgPos->FUN_00bee190(0xfa3, 1.0f, 1);
                     DAT_010762a4 = GetTimeMS() + 1000;
@@ -402,32 +402,32 @@ void Menu::FUN_00643540()
                 if (GetTimeMS() > DAT_010762a4)
                 {
                     unsigned int start = strlen(entries[i]->pProps->Tile_GetString(0xfc4));
-                    entries[i]->FUN_00617900();
+                    entries[i]->AnimatingText_Update();
                     unsigned int end = strlen(entries[i]->pProps->Tile_GetString(0xfc4));
                     for (unsigned int j = 0; j < end - start; j++)
                     {
-                        static int s_iTypeTime = (int)(DAT_00f63150 > 1 ? FUN_0047ca30((float)(1000.0 / (float)DAT_00f63150), 1.0f) : 1000.0f);
+                        static int s_iTypeTime = (int)(DAT_00f63150 > 1 ? BSRoundToNearest((float)(1000.0 / (float)DAT_00f63150), 1.0f) : 1000.0f);
                         unsigned int delay = s_iTypeTime * j / (end - start);
-                        FUN_00bd6800()->BSAudioManager_GetSoundHandleByName(DAT_00e04d1c, 0x121).FUN_00bd00f0(delay, 0);
+                        BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByName(DAT_00e04d1c, 0x121).FUN_00bd00f0(delay, 0);
                     }
                     if (entries[i]->flag29)
                     {
-                        sounds[4].FUN_00bd00c0(false);
+                        sounds[4].BSSoundHandle_Play(false);
                         DAT_010762a4 = GetTimeMS() + 500;
                     }
                 }
             }
             else if (GetTimeMS() > DAT_010762a4)
             {
-                entries[i]->FUN_00617900();
-                sounds[3].FUN_00bd00c0(false);
+                entries[i]->AnimatingText_Update();
+                sounds[3].BSSoundHandle_Play(false);
             }
             HackingMenu_UpdateScrollingCursor(entries[i]);
             break;
         }
     }
     if (i == 13 && GetTimeMS() > DAT_010762a4)
-        FUN_00642e60();
+        HackingMenu_MakePasswordFile();
 }
 
 }

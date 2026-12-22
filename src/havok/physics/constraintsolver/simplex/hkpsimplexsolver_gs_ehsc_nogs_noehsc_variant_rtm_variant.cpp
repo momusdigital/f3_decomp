@@ -140,13 +140,14 @@ struct SolverMotionState
 
 extern void SolverMotionReport();
 
-static void FUN_00d23f50(SolverMotionState& info)
+static void hkSimplexSolverExamineActivePlanes(SolverMotionState& info)
 {
     info.m_iActivePlaneCount--;
     SolverMotionReport();
 }
 
 // @f3 0x009a5ae0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <xmmintrin.h>
 namespace ScalarMotionDetail {
 
@@ -231,7 +232,7 @@ extern void ScalarMotionReport();
 __declspec(noinline) void __cdecl FUN_009a5680(ScalarMotionState& info) { info.m_iActivePlaneCount--; ScalarMotionReport(); }
 
 // pdb: hkSimplexSolverSolve | hkpSimplexSolver.obj | tesv_win, call_gap_sim, low
-extern "C" void __cdecl FUN_00d24360(const ScalarMotionInput& input, ScalarMotionOutput& output)
+extern "C" void __cdecl hkSimplexSolverSolve(const ScalarMotionInput& input, ScalarMotionOutput& output)
 {
     ScalarMotionState info;
     info.m_iActivePlaneCount = 0;

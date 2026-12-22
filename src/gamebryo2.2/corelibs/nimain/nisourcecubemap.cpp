@@ -34,16 +34,16 @@ struct NiObject;
 
 struct NiSourceCubeMapShell : NiSourceCubeMap
 {
-    bool __thiscall FUN_00a5fae0(NiObject*);
+    bool __thiscall NiSourceTexture_IsEqual(NiObject*);
     bool __thiscall NiSourceCubeMap_IsEqual(NiObject* pkObject);
 };
 
-// Calls FUN_00a5fae0 on pkObject, then compares four fields of this and pkObject and returns true only if all match.
+// Calls NiSourceTexture_IsEqual on pkObject, then compares four fields of this and pkObject and returns true only if all match.
 // @fnv 0x00a60880
 // pdb: NiSourceCubeMap::IsEqual | NiSourceCubeMap.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(objrun_open), high
 bool __thiscall NiSourceCubeMapShell::NiSourceCubeMap_IsEqual(NiObject* pkObject)
 {
-    if (FUN_00a5fae0(pkObject))
+    if (NiSourceTexture_IsEqual(pkObject))
     {
         NiSourceCubeMap* pkTexture = reinterpret_cast<NiSourceCubeMap*>(pkObject);
         if (reinterpret_cast<const unsigned int*>(this)[6] == reinterpret_cast<const unsigned int*>(pkTexture)[6] &&
@@ -323,15 +323,16 @@ class NiSourceCubeMap2 : public NiSourceTexture2
     int unk38;
     int unk3c;
 
-    void FUN_00a60ba0(NiStream& kStream);
+    void NiSourceCubeMap_LinkObject(NiStream& kStream);
     void LinkObjectOld(NiStream& kStream) throw();
     void SetFaces(NiObject* p0, NiObject* p1, NiObject* p2, NiObject* p3, NiObject* p4, NiObject* p5) throw();
 };
 
 // @fnv 0x00a60ba0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSourceCubeMap::LinkObject | NiSourceCubeMap.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void NiSourceCubeMap2::FUN_00a60ba0(NiStream& kStream)
+void NiSourceCubeMap2::NiSourceCubeMap_LinkObject(NiStream& kStream)
 {
     if (kStream.m_uiNifVersion < 0x0A030006)
     {
@@ -458,9 +459,9 @@ struct NiObject
 
 extern "C"
 {
-    void* __cdecl FUN_00aa13e0(unsigned int size);
+    void* __cdecl NiMemObject_OperatorNew(unsigned int size);
     void __cdecl FUN_00a57500(char** pp);
-    void __cdecl FUN_00a76960(char** pp, unsigned int* p);
+    void __cdecl NiImageConverter_ConvertFilenameToPlatformSpecific(char** pp, unsigned int* p);
 }
 
 inline void* operator new(unsigned int, void* p)
@@ -543,7 +544,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 // pdb params: kFilename, apkRenderer, kPrefs
 SpawnedCubeShell* __cdecl CreateSpawnedCubeShell(char** ppName, NiObject* pOwner, unsigned int* pVals)
 {
-    void* mem = FUN_00aa13e0(0x4c);
+    void* mem = NiMemObject_OperatorNew(0x4c);
     SpawnedCubeShell* pShell = mem != 0 ? new (mem) SpawnedCubeShell() : 0;
     pShell->m_18 = pVals[0];
     pShell->m_1c = pVals[1];
@@ -563,7 +564,7 @@ SpawnedCubeShell* __cdecl CreateSpawnedCubeShell(char** ppName, NiObject* pOwner
         *ppStoredName = s;
     }
     FUN_00a57500(ppStoredName);
-    FUN_00a76960(ppStoredName, &pShell->m_34);
+    NiImageConverter_ConvertFilenameToPlatformSpecific(ppStoredName, &pShell->m_34);
     if (pShell->m_48 != 0)
     {
         pShell->m_48 = 0;
@@ -583,9 +584,9 @@ SpawnedCubeShell* __cdecl CreateSpawnedCubeShell(char** ppName, NiObject* pOwner
 namespace fnv_00a61040 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* value);
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern "C" void __cdecl FUN_00a57500(char** ppName);
-extern "C" void __cdecl FUN_00a76960(char** ppName, void* pExtra);
+extern "C" void __cdecl NiImageConverter_ConvertFilenameToPlatformSpecific(char** ppName, void* pExtra);
 
 extern int DAT_0109b220;
 
@@ -659,7 +660,7 @@ struct SpawnedObject : FUN_00a5fc10_cls
 
     static void* __cdecl operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 
     SpawnedObject() throw() : FUN_00a5fc10_cls()
@@ -694,7 +695,7 @@ SpawnedObject* __cdecl NiSourceCubeMap_Create(char** ppName, int aValue, NiRende
     }
 
     FUN_00a57500(ppNameSlot);
-    FUN_00a76960(ppNameSlot, &p->m_34);
+    NiImageConverter_ConvertFilenameToPlatformSpecific(ppNameSlot, &p->m_34);
 
     if (p->m_48 != 0)
     {
@@ -1121,13 +1122,14 @@ struct CubeMapLoader : CubeTexBase
     bool m_bIsStatic;
 
     void CreateFaces(char* pc0, char* pc1, char* pc2, char* pc3, char* pc4, char* pc5, int iParam);
-    void FUN_00a612a0(NiStream& kStream);
+    void NiSourceCubeMap_LoadBinary(NiStream& kStream);
 };
 
 // @fnv 0x00a612a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSourceCubeMap::LoadBinary | NiSourceCubeMap.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void CubeMapLoader::FUN_00a612a0(NiStream& kStream)
+void CubeMapLoader::NiSourceCubeMap_LoadBinary(NiStream& kStream)
 {
     if (kStream.m_uiNifVersion < 0x0A030006)
     {
@@ -1167,14 +1169,14 @@ void CubeMapLoader::FUN_00a612a0(NiStream& kStream)
     }
 }
 
-void __cdecl FUN_00a60600();
+void __cdecl HUDMainMenu_SetGunScopeVisible();
 
 // @fnv 0x00a60870
 // pdb: Interface::SetGunScopeVisible | Interface.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abVisibleFlag
 void __cdecl FUN_00a60870()
 {
-    FUN_00a60600();
+    HUDMainMenu_SetGunScopeVisible();
 }
 
 struct NiGPUProgram;
@@ -1197,7 +1199,7 @@ struct ProgramFactory_a60
     virtual void v02();
     virtual NiGPUProgram* CreateProgram(char* pcName, int iFlags, void* pvDefines);
 };
-ProgramFactory_a60* __cdecl FUN_00a76640();
+ProgramFactory_a60* __cdecl NiImageConverter_GetImageConverter();
 
 struct ShaderPass_a60
 {
@@ -1228,7 +1230,7 @@ void ShaderPass_a60::NiSourceCubeMap_LoadPixelDataFromFile()
 {
     if (m_spShaderProgram == 0 && m_pcProgramName != DAT_0109b220)
     {
-        ProgramFactory_a60* pkFactory = FUN_00a76640();
+        ProgramFactory_a60* pkFactory = NiImageConverter_GetImageConverter();
         char* pcName = m_pcProgramName;
         m_spShaderProgram = pkFactory->CreateProgram(pcName, 0, m_pvDefines);
         m_pvDefines = 0;
@@ -1299,7 +1301,7 @@ void S00a60cc0_Target::LoadResources(char* apName0, char* apName1, char* apName2
     S00a60cc0_Ref* res[6];
     memset(res, 0, sizeof(res));
     char* names[6] = {apName0, apName1, apName2, apName3, apName4, apName5};
-    S00a60cc0_Mgr* mgr = (S00a60cc0_Mgr*)FUN_00a76640();
+    S00a60cc0_Mgr* mgr = (S00a60cc0_Mgr*)NiImageConverter_GetImageConverter();
     char buf[260];
     for (unsigned int idx = 0; idx < 6; idx++)
     {
@@ -1345,7 +1347,7 @@ void S00a60cc0_Target::LoadResources(char* apName0, char* apName1, char* apName2
 }
 
 extern "C" void* DAT_0109babc;
-extern "C" void __cdecl FUN_00aa1460(void*, unsigned int);
+extern "C" void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
 extern "C" void _ReadWriteBarrier();
 
 struct CubePixels
@@ -1364,14 +1366,14 @@ struct CubeCleanup
     CubePixels* pixels;
     unsigned int unk40, unk44, unk48;
 
-    void FUN_00a5fca0();
-    void* FUN_00a61250(unsigned int flags);
+    void NiSourceTexture_Destructor();
+    void* NiSourceCubeMap_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Releases pixels, calls FUN_00a5fca0, and calls FUN_00aa1460 with this and sizeof(CubeCleanup) when flags & 1.
+// Releases pixels, calls NiSourceTexture_Destructor, and calls NiMemObject_OperatorDelete with this and sizeof(CubeCleanup) when flags & 1.
 // @fnv 0x00a61250
 // pdb: NiSourceCubeMap::`scalar deleting destructor' | NiSourceCubeMap.obj | fnv360_0822_retail, objrun, high
-void* CubeCleanup::FUN_00a61250(unsigned int flags)
+void* CubeCleanup::NiSourceCubeMap_ScalarDeletingDestructor(unsigned int flags)
 {
     vtable = &DAT_0109babc;
     _ReadWriteBarrier();
@@ -1382,15 +1384,15 @@ void* CubeCleanup::FUN_00a61250(unsigned int flags)
             old->Destroy();
         pixels = 0;
     }
-    FUN_00a5fca0();
+    NiSourceTexture_Destructor();
     if (flags & 1)
-        FUN_00aa1460(this, sizeof(CubeCleanup));
+        NiMemObject_OperatorDelete(this, sizeof(CubeCleanup));
     return this;
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 void __cdecl FUN_00ec44d0(void*, const void*, unsigned int) throw();
 struct PixelFormat
 {
@@ -1490,7 +1492,7 @@ struct CubeHost
 // pdb params: pkPosXRaw, pkNegXRaw, pkPosYRaw, pkNegYRaw, pkPosZRaw, pkNegZRaw
 void CubeHost::FUN_00a60940(Pixels* a, Pixels* b, Pixels* c, Pixels* d, Pixels* e, Pixels* f)
 {
-    void* storage = FUN_00aa13e0(sizeof(Pixels));
+    void* storage = NiMemObject_OperatorNew(sizeof(Pixels));
     Pixels* created;
     if (storage)
     {

@@ -9,7 +9,7 @@ extern char DAT_00e3200c;
 void __cdecl FUN_00d988d0(void);
 
 // pdb: `dynamic initializer for 'sOnExit'' | bhkWorld.obj | fnv360_0822_debug, objrun, medium
-void FUN_00d01fd0()
+void Init_sOnExit()
 {
     DAT_010f2bbc.FUN_00bce3e0(1);
     *(void**)&DAT_010f2bbc = &DAT_00e3200c;

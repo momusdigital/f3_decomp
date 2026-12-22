@@ -134,7 +134,7 @@ class TextureMapTransform
     TextureMapTransform(const NiPoint2&, float, const NiPoint2&, const NiPoint2&, int) throw();
     void UpdateFromPair(const NiPoint2&);
     void SetValue(float);
-    void FUN_00a462b0(const NiPoint2&);
+    void NiTextureTransform_SetScale(const NiPoint2&);
 };
 extern const float DAT_01016248;
 class NiTexturingProperty__Map

@@ -7,12 +7,12 @@ class FnvShapeGetter : public hkpSphereRepShape
 {
   public:
     hkInt32 unk10;
-    hkInt32 FUN_00d2a5f0();
+    hkInt32 hkpCharacterContext_getState();
 };
 
 // @fnv 0x00d2a5f0
 // pdb: hkpCharacterContext::getState | hkpCharacterContext.obj | fnv360_0822_retail, call_seq, medium
-hkInt32 FnvShapeGetter::FUN_00d2a5f0()
+hkInt32 FnvShapeGetter::hkpCharacterContext_getState()
 {
     return unk10;
 }
@@ -76,7 +76,7 @@ struct FUN_00d2a920
 // Copies m_iSphereCount hkVector4 entries from m_kSpheres into dst using 128-bit moves and returns dst.
 // @f3 0x00935bd0
 struct FUN_00922cb0_Obj { void FUN_00922cb0(); };
-struct FUN_00922710_Obj { void FUN_00922710(unsigned int lo, unsigned int hi); };
+struct FUN_00922710_Obj { void hkMapBase_insert(unsigned int lo, unsigned int hi); };
 struct CopySpheresPair { unsigned int lo; unsigned int hi; };
 struct CopySpheresList { CopySpheresPair* items; int count; };
 
@@ -89,7 +89,7 @@ hkVector4* FUN_00d2a920::CopySpheres(hkVector4* dst)
     for (int i = 0; i < list->count; ++i)
     {
         CopySpheresPair* p = &list->items[i];
-        reinterpret_cast<FUN_00922710_Obj*>(this)->FUN_00922710(p->lo, p->hi);
+        reinterpret_cast<FUN_00922710_Obj*>(this)->hkMapBase_insert(p->lo, p->hi);
     }
     return reinterpret_cast<hkVector4*>(this);
 }
@@ -109,7 +109,7 @@ class S00d2ab90_Shape : public hkpSphereRepShape
     int unk18;
     int unk1C;
     hkVector4 m_kSpheres[8];
-    char* FUN_00d2ab90(char* ok, RayCtx* in, void* p3);
+    char* hkpMultiSphereShape_castRayImpl(char* ok, RayCtx* in, void* p3);
 };
 
 static void* s00d2ab90_addr[10];
@@ -144,7 +144,7 @@ static int FUN_00d2a610(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r,
 
 // Performs a raycast against m_kSpheres using in and p3, storing whether a hit was found in *ok and returning ok.
 // @f3 0x009ae000
-// Proposed name (inferred, medium confidence): hkpMultiSphereShape::castRayImpl
+// name: inferred, medium confidence: hkpMultiSphereShape::castRayImpl
 static __declspec(noinline) int My_Helper(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r, RayCtx* in, void* extra)
 {
     s00d2ab90_addr[4] = (void*)&spheres;
@@ -158,7 +158,7 @@ static __declspec(noinline) int My_Helper(hkVector4* spheres, RayCtx* keyB, RayC
     return (int)r;
 }
 
-char* S00d2ab90_Shape::FUN_00d2ab90(char* ok, RayCtx* in, void* p3)
+char* S00d2ab90_Shape::hkpMultiSphereShape_castRayImpl(char* ok, RayCtx* in, void* p3)
 {
     RayCtx keys[2];
     void* r = castRayInternal(&keys[0], in, m_kSpheres, m_disp, &keys[1]);
@@ -392,7 +392,7 @@ struct DummyMultiSphere : hkpMultiSphereShape
 // @f3 0x009ae050
 extern int g_extern();
 
-static __declspec(noinline) int FUN_009add70(const ShapeRayCastQuery* query, const hkVector4* spheres, int count, float* fractions, int* hitIndices)
+static __declspec(noinline) int castRayInternal_2(const ShapeRayCastQuery* query, const hkVector4* spheres, int count, float* fractions, int* hitIndices)
 {
     int* volatile p = hitIndices;
     g_extern();
@@ -445,7 +445,7 @@ void DummyMultiSphere::hkpMultiSphereShape_castRayWithCollectorImpl(const ShapeR
     float fractions[8];
     int hitIndices[8];
 
-    int hits = FUN_009add70(&query, m_kSpheres, m_iSphereCount, fractions, hitIndices);
+    int hits = castRayInternal_2(&query, m_kSpheres, m_iSphereCount, fractions, hitIndices);
     ShapeRayCastOutput output;
     if (hits == 0) return;
 

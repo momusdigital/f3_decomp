@@ -30,12 +30,13 @@ struct NiPSysFieldModifier
 struct NiPSysRadialFieldModifier : NiPSysFieldModifier
 {
     float _30;
-    void FUN_00c27770(NiStream&);
+    void NiPSysRadialFieldModifier_SaveBinary(NiStream&);
 };
 // @fnv 0x00c27770
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysRadialFieldModifier::SaveBinary | NiPSysRadialFieldModifier.obj | fnv360_0721_beta, objrun, low
 // pdb params: kStream
-void NiPSysRadialFieldModifier::FUN_00c27770(NiStream& kStream)
+void NiPSysRadialFieldModifier::NiPSysRadialFieldModifier_SaveBinary(NiStream& kStream)
 {
     NiPSysFieldModifier::SaveBinary(kStream);
     NiBinaryStream* __restrict output = kStream.m_pBackingStream;
@@ -100,14 +101,14 @@ FUN_00c31ff0::FUN_00c31ff0() : _m18(0), _m1c(0.0f), _m20(0.0f), _m24(0), _m28(0.
     *(int*)this = (int)&DAT_010c0b5c;
 }
 
-extern "C" char __stdcall FUN_00c32060(void*);
+extern "C" char __stdcall BSMultiBoundShape_RegisterStreamables(void*);
 
 // @fnv 0x00c285a0
 // pdb: BSMultiBoundAABB::RegisterStreamables | BSMultiBoundAABB.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-unsigned char __stdcall FUN_00c285a0(void* p)
+unsigned char __stdcall BSMultiBoundAABB_RegisterStreamables(void* p)
 {
-    return FUN_00c32060(p) != 0;
+    return BSMultiBoundShape_RegisterStreamables(p) != 0;
 }
 
 struct S_00c28a90_Arr
@@ -118,8 +119,8 @@ struct S_00c28a90_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 struct S_00c28a90_Base
 {
@@ -135,11 +136,11 @@ struct S_00c28a90_Base
     int unk24;
     int unk28;
     int unk2c;
-    void FUN_00c322b0(S_00c28a90_Arr* a);
+    void NiPSysFieldModifier_GetViewerStrings(S_00c28a90_Arr* a);
 };
 extern const char* DAT_012026b0;
-char* __cdecl FUN_00a7d330(const char* s);
-char* __cdecl FUN_00a7d550(const char* name, float value);
+char* __cdecl NiGetViewerString_2(const char* s);
+char* __cdecl NiGetViewerString_10(const char* name, float value);
 struct S_00c28a90 : S_00c28a90_Base
 {
     float m30;
@@ -149,17 +150,17 @@ __forceinline void S_00c28a90_Add(S_00c28a90_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->FUN_0096ad30(i + a->growBy);
-    a->FUN_0096ae90(i, s);
+        a->NiTArray_SetSize(i + a->growBy);
+    a->NiTArray_SetAt_4(i, s);
 }
 // @fnv 0x00c28a90
 // pdb: NiPSysRadialFieldModifier::GetViewerStrings | NiPSysRadialFieldModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void S_00c28a90::WriteToArray(S_00c28a90_Arr* pArray)
 {
-    FUN_00c322b0(pArray);
-    S_00c28a90_Add(pArray, FUN_00a7d330(DAT_012026b0));
-    S_00c28a90_Add(pArray, FUN_00a7d550("RadialType", m30));
+    NiPSysFieldModifier_GetViewerStrings(pArray);
+    S_00c28a90_Add(pArray, NiGetViewerString_2(DAT_012026b0));
+    S_00c28a90_Add(pArray, NiGetViewerString_10("RadialType", m30));
 }
 
 struct NiPoint3

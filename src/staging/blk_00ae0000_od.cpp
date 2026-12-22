@@ -283,13 +283,14 @@ struct S_00aff060_Class
     void* unk0c;
     void* unk10;
 
-    int __thiscall FUN_00aff060(void*);
+    int __thiscall ModelLoader_GetLoadedFileFromMap(void*);
 };
 
 extern int(__stdcall* DAT_00fdf138)(void*);
 
 // Returns 0 if DAT_00fdf138 returns nonzero for this->unk10, otherwise 4.
 // @f3 0x004248b0
+// name: medium confidence, the symbol link and a separate reading agree
 class S_00aff060_Target
 {
   public:
@@ -314,7 +315,7 @@ struct S_00aff060_Fields
 
 // pdb: ModelLoader::GetLoadedFileFromMap | ModelLoader.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apFileName
-int S_00aff060_Class::FUN_00aff060(void* a1)
+int S_00aff060_Class::ModelLoader_GetLoadedFileFromMap(void* a1)
 {
     S_00aff060_Fields* self = reinterpret_cast<S_00aff060_Fields*>(this);
     int result = 0;

@@ -11,7 +11,7 @@ namespace Light00893d10 {
 struct NiPoint3 {float x,y,z;};
 struct NiPoint3_ext : NiPoint3 {NiPoint3_ext& FUN_006b1f50(float);};
 struct ThreeByThreeMatrix { float m[3][3]; };
-struct NiTransform {ThreeByThreeMatrix m_kOrientation; NiPoint3 m_kTranslation; float m_fScale; void FUN_00477790(NiTransform&) const;};
+struct NiTransform {ThreeByThreeMatrix m_kOrientation; NiPoint3 m_kTranslation; float m_fScale; void NiTransform_Invert(NiTransform&) const;};
 struct LightPlane {NiPoint3 normal;float distance;};
 struct NiD3DMatrix4 {float m[4][4];};
 struct NiRTTI; struct NiBound {NiPoint3 m_kCenter;float radius;};
@@ -28,7 +28,7 @@ struct StandinLight {
 };
 extern NiPoint3 DAT_0108ec68;
 void* __cdecl FUN_00c00610(void*,int,unsigned);
-void __cdecl FUN_00870a80(float*,const ThreeByThreeMatrix&,const NiPoint3&,float);
+void __cdecl NiD3DUtility_GetD3DFromNi(float*,const ThreeByThreeMatrix&,const NiPoint3&,float);
 inline void CopyPointValue(NiPoint3& d,const NiPoint3& s){const volatile unsigned* a=(const unsigned*)&s;unsigned x=a[0],y=a[1],z=a[2];unsigned* b=(unsigned*)&d;b[0]=x;b[1]=y;b[2]=z;}
 inline void CopyPoint24(NiPoint3& d,const NiPoint3& s){
     const unsigned* source = reinterpret_cast<const unsigned*>(&s);
@@ -41,7 +41,7 @@ inline void CopyPoint24(NiPoint3& d,const NiPoint3& s){
     dest[1] = y;
 }
 
-static void FUN_00890940(void* output,const NiD3DMatrix4* src){float* dst=(float*)output;
+static void FillDataArray(void* output,const NiD3DMatrix4* src){float* dst=(float*)output;
 dst[0]=src->m[0][0];
 dst[1]=src->m[0][1];
 dst[2]=src->m[0][2];
@@ -70,15 +70,15 @@ public:
 class LightRotationOps : public ThreeByThreeMatrix
 {
 public:
-    LightRotationOps* FUN_0044af40(LightRotationOps*) const;
-    ThreeByThreeMatrix* FUN_00424020(ThreeByThreeMatrix*, const ThreeByThreeMatrix&) const;
-    NiPoint3* FUN_004752c0(NiPoint3*, const NiPoint3&) const;
+    LightRotationOps* BSMatrix_InvertTo(LightRotationOps*) const;
+    ThreeByThreeMatrix* NiMatrix3_OperatorMultiply(ThreeByThreeMatrix*, const ThreeByThreeMatrix&) const;
+    NiPoint3* NiMatrix3_OperatorMultiply_2(NiPoint3*, const NiPoint3&) const;
 };
 class LightTransformOps : public NiTransform
 {
 public:
-    NiPoint3* FUN_004bbdf0(NiPoint3*, const NiPoint3&) const;
-    NiTransform* FUN_0056fe20(NiTransform*, const NiTransform&) const;
+    NiPoint3* NiTransform_OperatorMultiply(NiPoint3*, const NiPoint3&) const;
+    NiTransform* NiPointer_OperatorAssign_3(NiTransform*, const NiTransform&) const;
 };
 extern "C" void __cdecl FUN_00873cd0(float*, const char*);
 extern "C" bool __cdecl FUN_00424d20(const NiRTTI*, void*);
@@ -110,7 +110,7 @@ struct LightScratch
 };
 // pdb: NiD3DShaderConstantMap::GetDynamicEffectData | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pvData, uiDataSize, eMapping, pkDynEffect, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass
-bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize, unsigned int uiMapping,
+bool __cdecl NiD3DShaderConstantMap_GetDynamicEffectData(void* apConstantData, unsigned int uiConstantDataSize, unsigned int uiMapping,
                                    void* pSource, NiGeometry* m_pShaderGeometry, const NiSkinInstance* pSkinInstance,
                                    const NiSkinPartition::Partition* pPartition, NiGeometryBufferData* pBuffData,
                                    const NiPropertyState* pState, const NiDynamicEffectState* apDynamicEffectState,
@@ -279,21 +279,21 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
         float* fData = (float*)apConstantData;
         if (apTargetLight)
         {
-            kWorld.FUN_00477790(work.lightWorld);
+            kWorld.NiTransform_Invert(work.lightWorld);
             if (apTargetLight->m_ucLightType == 3)
             {
                 point.x = (float)(apTargetLight->m_kWorldLocation.x * DAT_00e2b598);
                 point.y = (float)(apTargetLight->m_kWorldLocation.y * DAT_00e2b598);
                 point.z = (float)(apTargetLight->m_kWorldLocation.z * DAT_00e2b598);
                 {
-                    NiPoint3* __restrict r = ((LightTransformOps*)&work.lightWorld)->FUN_004bbdf0(&work.distantModelPosition, point);
+                    NiPoint3* __restrict r = ((LightTransformOps*)&work.lightWorld)->NiTransform_OperatorMultiply(&work.distantModelPosition, point);
                     point = *r;
                 }
             }
             else
             {
                 CopyPointValue(point,
-                               *((LightTransformOps*)&work.lightWorld)->FUN_004bbdf0(&work.modelPosition, apTargetLight->m_kWorldSpaceTransform.m_kTranslation));
+                               *((LightTransformOps*)&work.lightWorld)->NiTransform_OperatorMultiply(&work.modelPosition, apTargetLight->m_kWorldSpaceTransform.m_kTranslation));
             }
             fData[0] = point.x;
             fData[1] = point.y;
@@ -364,8 +364,8 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
                 point = apTargetLight->m_kSpotDirection;
             }
             CopyPointValue(point, *((LightRotationOps*)&kWorld.m_kOrientation)
-                                       ->FUN_0044af40(&work.inverseLightRotation)
-                                       ->FUN_004752c0(&work.modelLightDirection, point));
+                                       ->BSMatrix_InvertTo(&work.inverseLightRotation)
+                                       ->NiMatrix3_OperatorMultiply_2(&work.modelLightDirection, point));
             fData[0] = point.x;
             fData[1] = point.y;
             fData[2] = point.z;
@@ -388,22 +388,22 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
                 point.x = (float)(apTargetLight->m_kWorldLocation.x * DAT_00e2b598);
                 point.y = (float)(apTargetLight->m_kWorldLocation.y * DAT_00e2b598);
                 point.z = (float)(apTargetLight->m_kWorldLocation.z * DAT_00e2b598);
-                FUN_00870a80((float*)&work.identity, apTargetLight->m_kWorldSpaceTransform.m_kOrientation, point, apTargetLight->m_kWorldSpaceTransform.m_fScale);
+                NiD3DUtility_GetD3DFromNi((float*)&work.identity, apTargetLight->m_kWorldSpaceTransform.m_kOrientation, point, apTargetLight->m_kWorldSpaceTransform.m_fScale);
             }
             else
             {
                 FUN_00873cd0((float*)&work.identity, (const char*)&apTargetLight->m_kWorldSpaceTransform);
             }
-            FUN_00890940(apConstantData, &work.identity);
+            FillDataArray(apConstantData, &work.identity);
             return true;
         }
-        FUN_00890940(apConstantData, &work.identity);
+        FillDataArray(apConstantData, &work.identity);
         return false;
     }
     case 13: {
         if (apTargetLight)
         {
-            kWorld.FUN_00477790(work.inverse);
+            kWorld.NiTransform_Invert(work.inverse);
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
             if (apTargetLight->m_ucLightType == 3)
@@ -414,17 +414,17 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
                 point.z = (float)(DAT_00e2b598 * apTargetLight->m_kWorldLocation.z);
                 work.lightWorld.m_kTranslation = point;
                 FUN_00873cd0((float*)&work.matrix,
-                             (const char*)((LightTransformOps*)&work.inverse)->FUN_0056fe20(&work.modelLightWorld, work.lightWorld));
+                             (const char*)((LightTransformOps*)&work.inverse)->NiPointer_OperatorAssign_3(&work.modelLightWorld, work.lightWorld));
             }
             else
             {
                 FUN_00873cd0((float*)&work.matrix,
-                             (const char*)((LightTransformOps*)&work.inverse)->FUN_0056fe20((NiTransform*)&work.identity, apTargetLight->m_kWorldSpaceTransform));
+                             (const char*)((LightTransformOps*)&work.inverse)->NiPointer_OperatorAssign_3((NiTransform*)&work.identity, apTargetLight->m_kWorldSpaceTransform));
             }
-            FUN_00890940(apConstantData, &work.matrix);
+            FillDataArray(apConstantData, &work.matrix);
             return true;
         }
-        FUN_00890940(apConstantData, &work.identity);
+        FillDataArray(apConstantData, &work.identity);
         return false;
     }
     case 14: {
@@ -489,11 +489,11 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
         {
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
-            FUN_00870a80((float*)&work.matrix, apTargetLight->m_kLightRotate, DAT_0108ec68, 1.0f);
-            FUN_00890940(apConstantData, &work.matrix);
+            NiD3DUtility_GetD3DFromNi((float*)&work.matrix, apTargetLight->m_kLightRotate, DAT_0108ec68, 1.0f);
+            FillDataArray(apConstantData, &work.matrix);
             return true;
         }
-        FUN_00890940(apConstantData, &work.identity);
+        FillDataArray(apConstantData, &work.identity);
         return false;
     }
     case 17: {
@@ -501,15 +501,15 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
         {
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
-            FUN_00870a80((float*)&work.matrix,
+            NiD3DUtility_GetD3DFromNi((float*)&work.matrix,
                          *((LightRotationOps*)&kWorld.m_kOrientation)
-                              ->FUN_0044af40(&work.inverseEffectRotation)
-                              ->FUN_00424020(&work.modelEffectRotation, apTargetLight->m_kLightRotate),
+                              ->BSMatrix_InvertTo(&work.inverseEffectRotation)
+                              ->NiMatrix3_OperatorMultiply(&work.modelEffectRotation, apTargetLight->m_kLightRotate),
                          DAT_0108ec68, 1.0f);
-            FUN_00890940(apConstantData, &work.matrix);
+            FillDataArray(apConstantData, &work.matrix);
             return true;
         }
-        FUN_00890940(apConstantData, &work.identity);
+        FillDataArray(apConstantData, &work.identity);
         return false;
     }
     case 18: {
@@ -532,10 +532,10 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
         float* fData = (float*)apConstantData;
         if (apTargetLight)
         {
-            kWorld.FUN_00477790(work.inverse);
+            kWorld.NiTransform_Invert(work.inverse);
             point = apTargetLight->m_kWorldDirection;
             {
-                NiPoint3* __restrict r = ((LightTransformOps*)&work.inverse)->FUN_004bbdf0(&work.modelDirection, point);
+                NiPoint3* __restrict r = ((LightTransformOps*)&work.inverse)->NiTransform_OperatorMultiply(&work.modelDirection, point);
                 point = *r;
             }
             fData[0] = point.x;
@@ -580,14 +580,14 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
         {
             if (apTargetLight->m_bAtten)
             {
-                kWorld.FUN_00477790(work.inverse);
+                kWorld.NiTransform_Invert(work.inverse);
 
                 work.plane = *(LightPlane*)&apTargetLight->m_kPlaneNormal;
-                ((LightRotationOps*)&work.inverse.m_kOrientation)->FUN_004752c0(&point, work.plane.normal);
+                ((LightRotationOps*)&work.inverse.m_kOrientation)->NiMatrix3_OperatorMultiply_2(&point, work.plane.normal);
                 work.scaledAtten.x = work.plane.normal.x * work.plane.distance;
                 work.scaledAtten.y = work.plane.normal.y * work.plane.distance;
                 work.scaledAtten.z = work.plane.normal.z * work.plane.distance;
-                ((LightTransformOps*)&work.inverse)->FUN_004bbdf0(&work.plane.normal, work.scaledAtten);
+                ((LightTransformOps*)&work.inverse)->NiTransform_OperatorMultiply(&work.plane.normal, work.scaledAtten);
                 fData[0] = point.x;
                 fData[1] = point.y;
                 fData[2] = point.z;
@@ -643,11 +643,11 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
         {
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
-            FUN_00870a80((float*)&work.matrix, apTargetLight->m_kLightRotate, apTargetLight->m_kWorldDirection, 1.0f);
-            FUN_00890940(apConstantData, &work.matrix);
+            NiD3DUtility_GetD3DFromNi((float*)&work.matrix, apTargetLight->m_kLightRotate, apTargetLight->m_kWorldDirection, 1.0f);
+            FillDataArray(apConstantData, &work.matrix);
             return true;
         }
-        FUN_00890940(apConstantData, &work.identity);
+        FillDataArray(apConstantData, &work.identity);
         return false;
     }
     case 24: {
@@ -655,18 +655,18 @@ bool __cdecl FUN_00893d10(void* apConstantData, unsigned int uiConstantDataSize,
         {
             work.matrix.m[0][3] = work.matrix.m[1][3] = work.matrix.m[2][3] = 0.0f;
             work.matrix.m[3][3] = 1.0f;
-            kWorld.FUN_00477790(work.inverse);
+            kWorld.NiTransform_Invert(work.inverse);
             point = apTargetLight->m_kWorldDirection;
-            CopyPoint24(point, *((LightTransformOps*)&work.inverse)->FUN_004bbdf0(&work.modelWorldDirection, point));
-            FUN_00870a80((float*)&work.matrix,
+            CopyPoint24(point, *((LightTransformOps*)&work.inverse)->NiTransform_OperatorMultiply(&work.modelWorldDirection, point));
+            NiD3DUtility_GetD3DFromNi((float*)&work.matrix,
                          *((LightRotationOps*)&kWorld.m_kOrientation)
-                              ->FUN_0044af40(&work.inverseWorldRotation)
-                              ->FUN_00424020(&work.modelWorldRotation, apTargetLight->m_kLightRotate),
+                              ->BSMatrix_InvertTo(&work.inverseWorldRotation)
+                              ->NiMatrix3_OperatorMultiply(&work.modelWorldRotation, apTargetLight->m_kLightRotate),
                          point, 1.0f);
-            FUN_00890940(apConstantData, &work.matrix);
+            FillDataArray(apConstantData, &work.matrix);
             return true;
         }
-        FUN_00890940(apConstantData, &work.identity);
+        FillDataArray(apConstantData, &work.identity);
         return false;
     }
     default:

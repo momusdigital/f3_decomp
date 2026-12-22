@@ -23,8 +23,9 @@ struct BSFadeNode
 void* __fastcall FUN_00c2c030(void*);
 
 // @fnv 0x00c2c080
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysDragModifier::CreateObject | NiPSysDragModifier.obj | fnv360_0822_retail, objrun_prop, low
-void* __cdecl FUN_00c2c080()
+void* __cdecl NiPSysDragModifier_CreateObject()
 {
     void* p = BSFadeNode::operator new(0x34);
     if (p)
@@ -219,7 +220,7 @@ struct S_00c2c590_Vec
     int unk04;
     int unk08;
     int unk0C;
-    bool FUN_00439090(S_00c2c590_Vec* other);
+    bool NiPoint3_OperatorNotEquals(S_00c2c590_Vec* other);
 };
 struct S_00c2c590_Base
 {
@@ -229,7 +230,7 @@ struct S_00c2c590_Base
     int unk0C;
     int unk10;
     int unk14;
-    bool FUN_00c31830(S_00c2c590_Base* other);
+    bool NiPSysModifier_IsEqual(S_00c2c590_Base* other);
 };
 struct S_00c2c590 : S_00c2c590_Base
 {
@@ -240,15 +241,15 @@ struct S_00c2c590 : S_00c2c590_Base
     float unk28;
     float unk2C;
     float unk30;
-    bool FUN_00c2c590(S_00c2c590* other);
+    bool NiPSysDragModifier_IsEqual(S_00c2c590* other);
 };
 // Compares this object with other: base comparison, unk18 pointer presence and unk5C match, then unk1C vector and unk28/unk2C/unk30 floats.
 // @fnv 0x00c2c590
 // pdb: NiPSysDragModifier::IsEqual | NiPSysDragModifier.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkObject
-bool S_00c2c590::FUN_00c2c590(S_00c2c590* other)
+bool S_00c2c590::NiPSysDragModifier_IsEqual(S_00c2c590* other)
 {
-    if (FUN_00c31830(other))
+    if (NiPSysModifier_IsEqual(other))
     {
         if (unk18 && !other->unk18)
             return false;
@@ -256,7 +257,7 @@ bool S_00c2c590::FUN_00c2c590(S_00c2c590* other)
             return false;
         if (unk18 && other->unk18 && !unk18->unk5C(other->unk18))
             return false;
-        if (!((S_00c2c590_Vec*)&other->unk1C)->FUN_00439090((S_00c2c590_Vec*)&unk1C) && other->unk28 == unk28 &&
+        if (!((S_00c2c590_Vec*)&other->unk1C)->NiPoint3_OperatorNotEquals((S_00c2c590_Vec*)&unk1C) && other->unk28 == unk28 &&
             other->unk2C == unk2C && other->unk30 == unk30)
             return true;
     }
@@ -273,7 +274,7 @@ struct DragObject
 struct Point3Serializer
 {
     float x, y, z;
-    void* FUN_00a59af0(const void* typeName);
+    void* NiPoint3_GetViewerString(const void* typeName);
 };
 struct StreamArray
 {
@@ -283,14 +284,14 @@ struct StreamArray
     unsigned short size;
     unsigned short activeSize;
     unsigned short growBy;
-    void FUN_0096ad30(unsigned int newCapacity);
-    void FUN_0096ae90(unsigned int index, void* const* value);
+    void NiTArray_SetSize(unsigned int newCapacity);
+    void NiTArray_SetAt_4(unsigned int index, void* const* value);
     __forceinline void Append(void* value)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
-        FUN_0096ae90(index, &value);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, &value);
     }
 };
 struct NiPSysDragShell : NiPSysModifier
@@ -300,7 +301,7 @@ struct NiPSysDragShell : NiPSysModifier
     float percentage;
     float range;
     float falloff;
-    void FUN_00c2c620(NiStream& stream);
+    void NiPSysDragModifier_GetViewerStrings(NiStream& stream);
 };
 extern char DAT_0102909c;
 extern char DAT_010bff18;
@@ -308,23 +309,23 @@ extern char DAT_010bff0c;
 extern char DAT_010bff00;
 extern char DAT_01062600;
 extern char DAT_010bfef0;
-void* __cdecl FUN_00a7d330(void* object);
-void* __cdecl FUN_00a7d5e0(const void* typeName, const void* value);
-void* __cdecl FUN_00a7d550(const void* typeName, float value);
+void* __cdecl NiGetViewerString_2(void* object);
+void* __cdecl NiGetViewerString_12(const void* typeName, const void* value);
+void* __cdecl NiGetViewerString_10(const void* typeName, float value);
 // Saves the modifier via NiPSysModifier::SaveBinary, then appends the drag object name, drag axis, percentage, range and falloff to the stream array.
 // @f3 0x00accab0
 // pdb: NiPSysDragModifier::GetViewerStrings | NiPSysDragModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void NiPSysDragShell::FUN_00c2c620(NiStream& stream)
+void NiPSysDragShell::NiPSysDragModifier_GetViewerStrings(NiStream& stream)
 {
     NiPSysModifier::SaveBinary(stream);
 
-    ((StreamArray*)&stream)->Append(FUN_00a7d330(*(void**)&g_01202768));
+    ((StreamArray*)&stream)->Append(NiGetViewerString_2(*(void**)&g_01202768));
     ((StreamArray*)&stream)->Append(
-        FUN_00a7d5e0(&DAT_010bff18, dragObject ? dragObject->objectName : &DAT_0102909c));
-    ((StreamArray*)&stream)->Append(dragAxis.FUN_00a59af0(&DAT_010bff0c));
-    ((StreamArray*)&stream)->Append(FUN_00a7d550(&DAT_010bff00, percentage));
-    ((StreamArray*)&stream)->Append(FUN_00a7d550(&DAT_01062600, range));
-    ((StreamArray*)&stream)->Append(FUN_00a7d550(&DAT_010bfef0, falloff));
+        NiGetViewerString_12(&DAT_010bff18, dragObject ? dragObject->objectName : &DAT_0102909c));
+    ((StreamArray*)&stream)->Append(dragAxis.NiPoint3_GetViewerString(&DAT_010bff0c));
+    ((StreamArray*)&stream)->Append(NiGetViewerString_10(&DAT_010bff00, percentage));
+    ((StreamArray*)&stream)->Append(NiGetViewerString_10(&DAT_01062600, range));
+    ((StreamArray*)&stream)->Append(NiGetViewerString_10(&DAT_010bfef0, falloff));
 }
 

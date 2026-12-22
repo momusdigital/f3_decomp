@@ -6,14 +6,15 @@ struct NiObject
     virtual ~NiObject();
 };
 
-extern "C" char __stdcall FUN_00a7b3d0(NiObject*);
+extern "C" char __stdcall NiBoolInterpController_IsEqual(NiObject*);
 
 // @fnv 0x00a89b00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLightDimmerController::IsEqual | NiLightDimmerController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pkObject
-char __stdcall FUN_00a89b00(NiObject* pObject)
+char __stdcall NiLightDimmerController_IsEqual(NiObject* pObject)
 {
-    char b = FUN_00a7b3d0(pObject);
+    char b = NiBoolInterpController_IsEqual(pObject);
     return b != 0;
 }
 
@@ -69,7 +70,7 @@ struct A89C70StringArray
     }
 };
 
-extern "C" char* __cdecl FUN_00a7d330(const char* pcText);
+extern "C" char* __cdecl NiGetViewerString_2(const char* pcText);
 struct A89C70Base
 {
     void GetViewerStrings(A89C70StringArray* pkStrings);
@@ -79,17 +80,18 @@ struct A89C70Object : A89C70Base
 {
     static A89C70RTTI ms_kRTTI;
 
-    void FUN_00a89c70(A89C70StringArray* pkStrings);
+    void NiBSplineCompColorInterpolator_GetViewerStrings(A89C70StringArray* pkStrings);
 };
 
 // Calls the base GetViewerStrings, then adds the RTTI name string to the string array.
 // @fnv 0x00a89c70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineCompColorInterpolator::GetViewerStrings | NiBSplineCompColorInterpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
-void A89C70Object::FUN_00a89c70(A89C70StringArray* pkStrings)
+void A89C70Object::NiBSplineCompColorInterpolator_GetViewerStrings(A89C70StringArray* pkStrings)
 {
     A89C70Base::GetViewerStrings(pkStrings);
-    char* pcString = FUN_00a7d330(ms_kRTTI.GetName());
+    char* pcString = NiGetViewerString_2(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
 }
 
@@ -112,7 +114,7 @@ struct S_00a89be0_Stream
     S_00a89be0_Bin* m_pBin;
 };
 
-void __stdcall FUN_00a7b4a0(S_00a89be0_Stream*);
+void __stdcall NiExtraData_LoadBinary(S_00a89be0_Stream*);
 
 static __forceinline void BinRead(S_00a89be0_Bin* b, void* v, unsigned int bytes, unsigned int n)
 {
@@ -125,13 +127,14 @@ static __forceinline void LoadU32(S_00a89be0_Stream* s, unsigned int* v, unsigne
 }
 
 // @fnv 0x00a89be0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiVertWeightsExtraData::LoadBinary | NiVertWeightsExtraData.obj | fnv360_0822_retail, uconst, low
 // pdb params: kStream
-void __stdcall FUN_00a89be0(S_00a89be0_Stream* s)
+void __stdcall NiVertWeightsExtraData_LoadBinary(S_00a89be0_Stream* s)
 {
     if (s->m_uiFormatVersion < 0x5000010)
     {
-        FUN_00a7b4a0(s);
+        NiExtraData_LoadBinary(s);
         unsigned int count;
         LoadU32(s, &count, 1);
         for (unsigned int i = 0; i < count; i++)

@@ -103,15 +103,16 @@ struct NiShaderConstantMap
 {
     static bool __cdecl FindConstantMapping(char const*, unsigned int&, unsigned int&);
 };
-unsigned int __cdecl FUN_00a9bbf0(unsigned int, unsigned int);
+unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType(unsigned int, unsigned int);
 // @fnv 0x00a9c0a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiShaderConstantMap::LookUpPredefinedMappingType | NiShaderConstantMap.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: pszMapping
-unsigned int __cdecl FUN_00a9c0a0(const char* name)
+unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType_2(const char* name)
 {
     unsigned int a, b;
     if (NiShaderConstantMap::FindConstantMapping(name, a, b) && a)
-        return FUN_00a9bbf0(a, b);
+        return NiShaderConstantMap_LookUpPredefinedMappingType(a, b);
     return 0;
 }
 
@@ -176,8 +177,8 @@ unsigned int __stdcall UpdateEntryFromKey(FUN_00e82ac0_e* pEntry)
 void __fastcall FUN_00e81c00(void*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00e83630
-// Proposed name (inferred, medium confidence): NiShaderConstantMapEntry::ScalarDeletingDestructor
-void* __fastcall FUN_00e83630(void* self, int unused, unsigned int flags)
+// name: inferred, medium confidence: NiShaderConstantMapEntry::ScalarDeletingDestructor
+void* __fastcall NiShaderConstantMapEntry_ScalarDeletingDestructor(void* self, int unused, unsigned int flags)
 {
     FUN_00e81c00(self);
     if (flags & 1)
@@ -221,13 +222,14 @@ struct FUN_00e84b60_prog
 const void* __stdcall GetConstantData(void*);
 // Looks up data for entry via GetConstantData and, if found, calls prog->SetConstant with it, returning 0 on success, 1 if no data, or 0x50 on failure.
 // @f3 0x008939a0
-const void* __stdcall FUN_008928d0(void*);
+// name: medium confidence, the symbol link and a separate reading agree
+const void* __stdcall NiD3DShaderConstantMap_MapConstantValue(void*);
 
 // pdb: NiD3DShaderConstantMap::SetConstantConstant | NiD3DShaderConstantMap.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkShaderProgram, pkEntry, uiPass
-unsigned int __stdcall FUN_00e84b60(FUN_00e84b60_prog* prog, void* entry, unsigned int pass)
+unsigned int __stdcall NiD3DShaderConstantMap_SetConstantConstant(FUN_00e84b60_prog* prog, void* entry, unsigned int pass)
 {
-    const void* pvData = FUN_008928d0(entry);
+    const void* pvData = NiD3DShaderConstantMap_MapConstantValue(entry);
     if (!pvData)
         return 1;
     return prog->SetConstant(entry, pvData, 0) ? 0 : 0x50;
@@ -316,7 +318,7 @@ unsigned int __fastcall LookupAndReleaseEntry(RMap* self, int unused, const char
 // @fnv 0x00a9bbf0
 // pdb: NiShaderConstantMap::LookUpPredefinedMappingType | NiShaderConstantMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiMappingID, uiNumRegisters
-unsigned int __cdecl FUN_00a9bbf0(unsigned int aiCode, unsigned int b)
+unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType(unsigned int aiCode, unsigned int b)
 {
     switch (aiCode)
     {
@@ -473,7 +475,7 @@ struct ShaderMapArray
         vtable = &DAT_010f003c;
     }
     ~ShaderMapArray();
-    void FUN_00b799c0();
+    void NiTArray_RemoveAll();
 };
 
 extern unsigned int DAT_011f5f90[];
@@ -520,15 +522,15 @@ struct FUN_00e81d70_t
     virtual EntrySI* GetEntry(const char*);
     char _p[0x30];
     unsigned int m_uiErrorCode;
-    unsigned int FUN_00e81d70(const char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
+    unsigned int NiD3DShaderConstantMap_AddEntry(const char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                               unsigned int uiShaderRegister, unsigned int uiRegisterCount, const char* pszVariableName,
                               unsigned int uiConstantDataSize, unsigned int uiDataStride, const void* pvDataSource,
                               bool bCopyData);
 };
 
 // @fnv 0x00e81d70
-// Proposed name (inferred, medium confidence): NiD3DShaderConstantMap::AddEntry
-unsigned int FUN_00e81d70_t::FUN_00e81d70(const char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
+// name: inferred, medium confidence: NiD3DShaderConstantMap::AddEntry
+unsigned int FUN_00e81d70_t::NiD3DShaderConstantMap_AddEntry(const char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                           unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                           const char* pszVariableName, unsigned int uiConstantDataSize,
                                           unsigned int uiDataStride, const void* pvDataSource, bool bCopyData)
@@ -566,7 +568,7 @@ unsigned int FUN_00e81d70_t::FUN_00e81d70(const char* pszKey, unsigned int uiFla
 
 struct FUN_00e81f10_shell : public NiD3DShaderConstantMap
 {
-    unsigned int FUN_00e81f10(char*, unsigned int, unsigned int, char*, unsigned int, unsigned int, void*, bool);
+    unsigned int NiD3DShaderConstantMap_AddPredefinedEntry(char*, unsigned int, unsigned int, char*, unsigned int, unsigned int, void*, bool);
 };
 
 struct BSFadeNode
@@ -634,8 +636,8 @@ struct EntryLayout
 
 // Allocates and fills an entry, copies or references constant data, then passes it to a virtual call and conditionally another.
 // @fnv 0x00e81f10
-// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::AddPredefinedEntry
-unsigned int FUN_00e81f10_shell::FUN_00e81f10(char* pszKey, unsigned int uiExtra, unsigned int uiShaderRegister,
+// name: inferred, medium confidence (two separate readings agree): NiD3DShaderConstantMap::AddPredefinedEntry
+unsigned int FUN_00e81f10_shell::NiD3DShaderConstantMap_AddPredefinedEntry(char* pszKey, unsigned int uiExtra, unsigned int uiShaderRegister,
                                               char* pszVariableName, unsigned int uiConstantDataSize,
                                               unsigned int uiDataStride, void* pvDataSource, bool bCopyData)
 {
@@ -676,7 +678,7 @@ unsigned int FUN_00e81f10_shell::FUN_00e81f10(char* pszKey, unsigned int uiExtra
 
 struct FUN_00e82090_shell : public NiD3DShaderConstantMap
 {
-    unsigned int FUN_00e82090(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*, unsigned int,
+    unsigned int NiD3DShaderConstantMap_AddAttributeEntry(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*, unsigned int,
                               unsigned int, void*, bool);
 };
 
@@ -789,8 +791,8 @@ static __forceinline void AssignFixedStr(char*& dst, const char* s)
 
 // Creates and populates an entry, optionally sets its buffer, then passes it to ReadEntryData.
 // @fnv 0x00e82090
-// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::AddAttributeEntry
-unsigned int FUN_00e82090_shell::FUN_00e82090(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
+// name: inferred, medium confidence (two separate readings agree): NiD3DShaderConstantMap::AddAttributeEntry
+unsigned int FUN_00e82090_shell::NiD3DShaderConstantMap_AddAttributeEntry(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName, unsigned int uiConstantDataSize,
                                               unsigned int uiDataStride, void* pvDataSource, bool bCopyData)
@@ -814,7 +816,7 @@ unsigned int FUN_00e82090_shell::FUN_00e82090(char* pszKey, unsigned int uiFlags
 #include <string.h>
 struct FUN_00e821e0_shell : public NiD3DShaderConstantMap
 {
-    unsigned int FUN_00e821e0(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*, unsigned int,
+    unsigned int NiD3DShaderConstantMap_AddGlobalEntry(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*, unsigned int,
                               unsigned int, void*, bool);
 };
 
@@ -927,8 +929,8 @@ struct ScmMapS
 
 // Creates a ScmEntryS from the given key, flags, register and data, reads its entry data, and on success acquires a global constant entry.
 // @fnv 0x00e821e0
-// Proposed name (inferred, medium confidence): NiD3DShaderConstantMap::AddGlobalEntry
-unsigned int FUN_00e821e0_shell::FUN_00e821e0(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
+// name: inferred, medium confidence: NiD3DShaderConstantMap::AddGlobalEntry
+unsigned int FUN_00e821e0_shell::NiD3DShaderConstantMap_AddGlobalEntry(char* pszKey, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName, unsigned int uiConstantDataSize,
                                               unsigned int uiDataStride, void* pvDataSource, bool bCopyData)
@@ -958,13 +960,13 @@ unsigned int FUN_00e821e0_shell::FUN_00e821e0(char* pszKey, unsigned int uiFlags
 
 struct FUN_00e823d0_shell : public NiD3DShaderConstantMap
 {
-    unsigned int FUN_00e823d0(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*);
+    unsigned int NiD3DShaderConstantMap_AddOperatorEntry(char*, unsigned int, unsigned int, unsigned int, unsigned int, char*);
 };
 
 // Creates a ScmEntryS from the given parameters, passes it to ReadEntryData, and returns the resulting error code.
 // @fnv 0x00e823d0
-// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::AddOperatorEntry
-unsigned int FUN_00e823d0_shell::FUN_00e823d0(char* pszControlPoint, unsigned int uiFlags, unsigned int uiExtra,
+// name: inferred, medium confidence (two separate readings agree): NiD3DShaderConstantMap::AddOperatorEntry
+unsigned int FUN_00e823d0_shell::NiD3DShaderConstantMap_AddOperatorEntry(char* pszControlPoint, unsigned int uiFlags, unsigned int uiExtra,
                                               unsigned int uiShaderRegister, unsigned int uiRegisterCount,
                                               char* pszVariableName)
 {
@@ -1113,7 +1115,7 @@ struct FUN_00e82640_Entry
     int unk0C;
 };
 
-int __cdecl FUN_00aa1360(unsigned int name, int value);
+int __cdecl NiStricmp_2(unsigned int name, int value);
 
 class FUN_00e82640_Obj
 {
@@ -1134,7 +1136,7 @@ class FUN_00e82640_Obj
     FUN_00e82640_Entry* __thiscall FindEntry(unsigned int name);
 };
 
-// Searches two entry arrays by name using FUN_00aa1360 and returns the matching entry, or 0 if not found.
+// Searches two entry arrays by name using NiStricmp_2 and returns the matching entry, or 0 if not found.
 // @fnv 0x00e82640
 // pdb: NiD3DShaderConstantMap::GetEntry | NiD3DShaderConstantMap.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pszKey
@@ -1156,7 +1158,7 @@ FUN_00e82640_Entry* __thiscall FUN_00e82640_Obj::FindEntry(unsigned int name)
             if (entry != 0)
             {
                 value = entry->unk0C;
-                result = FUN_00aa1360(name, value);
+                result = NiStricmp_2(name, value);
                 if (result == 0)
                 {
                     goto found;
@@ -1176,7 +1178,7 @@ FUN_00e82640_Entry* __thiscall FUN_00e82640_Obj::FindEntry(unsigned int name)
             if (entry != 0)
             {
                 value = entry->unk0C;
-                result = FUN_00aa1360(name, value);
+                result = NiStricmp_2(name, value);
                 if (result == 0)
                 {
                     goto found;
@@ -1197,7 +1199,7 @@ struct FUN_00e82960_entry
     const char* key;
 };
 
-unsigned int __cdecl FUN_00aa1360(const char* name, const char* key);
+unsigned int __cdecl NiStricmp_2(const char* name, const char* key);
 
 class FUN_00e82960_cls
 {
@@ -1223,7 +1225,7 @@ unsigned int FUN_00e82960_cls::FindEntryIndex(const char* name)
         if (e != 0)
         {
             const char* key = e->key;
-            if (FUN_00aa1360(name, key) == 0)
+            if (NiStricmp_2(name, key) == 0)
             {
                 return i;
             }
@@ -1233,7 +1235,7 @@ unsigned int FUN_00e82960_cls::FindEntryIndex(const char* name)
 }
 
 namespace fnv_00e829b0 {
-unsigned int __cdecl FUN_00a9bbf0(unsigned int, unsigned int);
+unsigned int __cdecl NiShaderConstantMap_LookUpPredefinedMappingType(unsigned int, unsigned int);
 extern unsigned char DAT_011f5fb4[];
 bool __cdecl LookUpShaderConstantType(unsigned int key, unsigned int* type, unsigned int* count);
 extern const unsigned int g_ShaderMatrixDesc0[];
@@ -1269,7 +1271,7 @@ unsigned int __stdcall InitShaderConstantEntry(ShaderConstEntry* apEntry)
     unsigned int key = apEntry->key;
     if (!LookUpShaderConstantType(key, &type, &count))
         return 0x40;
-    apEntry->flags = (apEntry->flags & 0xffffff00) | DAT_011f5fb4[FUN_00a9bbf0(type, count)];
+    apEntry->flags = (apEntry->flags & 0xffffff00) | DAT_011f5fb4[NiShaderConstantMap_LookUpPredefinedMappingType(type, count)];
     if (type == 0)
         return 0x40;
     if (type < 0x45)
@@ -1337,7 +1339,7 @@ void __stdcall Transform(Vector*, Vector*, void*);
 // @fnv 0x00e82b40
 // pdb: NiD3DShaderConstantMap::PerformOperatorMultiply | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: pkShaderProgram, pkEntry, eType1, eType2, bInverse, bTranspose
-unsigned int __stdcall FUN_00e82b40(FUN_00e84b60_prog* prog, void* entry, unsigned int type, unsigned int mode,
+unsigned int __stdcall NiD3DShaderConstantMap_PerformOperatorMultiply(FUN_00e84b60_prog* prog, void* entry, unsigned int type, unsigned int mode,
                                     bool inverse, bool transpose)
 {
     switch (type)
@@ -1412,7 +1414,7 @@ unsigned int __stdcall FUN_00e82b40(FUN_00e84b60_prog* prog, void* entry, unsign
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 char* __cdecl FUN_00a5b690(const char*);
 void __cdecl FUN_00aa10f0(void*);
 void* __cdecl FUN_00aa1070(unsigned int);
@@ -1499,20 +1501,20 @@ struct ShaderConstantMap_83650
     char pad2d[3];
     void* last;
     unsigned int error;
-    unsigned int FUN_00e83650(const char* shader, unsigned int flags, unsigned int parameter,
+    unsigned int NiD3DShaderConstantMap_AddConstantEntry(const char* shader, unsigned int flags, unsigned int parameter,
                               unsigned int additionalValue, unsigned int registerType, const char* property,
                               unsigned int elementSize, int elementType, void* data, bool copied);
 };
 
 // Creates a shader constant entry, copies data if requested, passes it to vfn_80, and returns the error code.
 // @fnv 0x00e83650
-// Proposed name (inferred, low confidence): NiD3DShaderConstantMap::AddConstantEntry
-unsigned int ShaderConstantMap_83650::FUN_00e83650(const char* shader, unsigned int flags, unsigned int parameter,
+// name: inferred, medium confidence (two separate readings agree): NiD3DShaderConstantMap::AddConstantEntry
+unsigned int ShaderConstantMap_83650::NiD3DShaderConstantMap_AddConstantEntry(const char* shader, unsigned int flags, unsigned int parameter,
                                                    unsigned int additionalValue, unsigned int registerType,
                                                    const char* property, unsigned int elementSize, int elementType,
                                                    void* data, bool copied)
 {
-    void* memory = FUN_00aa13e0(sizeof(FUN_00e81ba0));
+    void* memory = NiMemObject_OperatorNew(sizeof(FUN_00e81ba0));
     FUN_00e81ba0* entry = memory ? new (memory) FUN_00e81ba0() : 0;
     char* name;
     if (!shader)
@@ -1968,15 +1970,16 @@ struct TexConstantMap
     int unk08;
     const void* LookupDefault(TexEntry* entry);
     const void* LookupTexture(TexEntry* entry, NiTexture* tex);
-    unsigned int FUN_00e84ba0(TexProgram* prog, TexEntry* entry, NiAVObject* geom, void* a3, void* a4, void* a5,
+    unsigned int NiD3DShaderConstantMap_SetAttributeConstant(TexProgram* prog, TexEntry* entry, NiAVObject* geom, void* a3, void* a4, void* a5,
                               void* a6, void* a7, void* a8, void* a9, unsigned int pass, bool global, TexCache* cache);
 };
 
 // Resolves a texture for a TexEntry via cache or geom, looks up its constant data, and calls prog->SetConstant with a size derived from entry->flags.
 // @fnv 0x00e84ba0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderConstantMap::SetAttributeConstant | NiD3DShaderConstantMap.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkShaderProgram, pkEntry, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass, bGlobal, pkExtraData
-unsigned int TexConstantMap::FUN_00e84ba0(TexProgram* prog, TexEntry* entry, NiAVObject* geom, void* apUnused3,
+unsigned int TexConstantMap::NiD3DShaderConstantMap_SetAttributeConstant(TexProgram* prog, TexEntry* entry, NiAVObject* geom, void* apUnused3,
                                           void* apUnused4, void* apUnused5, void* apUnused6, void* apUnused7,
                                           void* apUnused8, void* apUnused9, unsigned int pass, bool global,
                                           TexCache* cache)
@@ -2154,7 +2157,7 @@ class NiTransform
     float m_fScale;
 
     void FUN_004b4880(NiTransform& kDest) const;
-    NiPoint3* FUN_00524c40(NiPoint3*, const NiPoint3& pt) const;
+    NiPoint3* NiTransform_OperatorMultiply(NiPoint3*, const NiPoint3& pt) const;
     NiTransform* FUN_0062c250(NiTransform*, const NiTransform& xform) const;
 };
 
@@ -2185,9 +2188,10 @@ struct FUN_00e86a50_object
 
 // Copies the float data from object into the matching slot of g_0126f7c4 based on the type code and returns that code.
 // @fnv 0x00e86a50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderConstantMap::SetupConstantConstantValue | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: uiOperatorNum, pkEntry, uiPass
-unsigned int __stdcall FUN_00e86a50(unsigned int index, FUN_00e86a50_object* object, unsigned int unused)
+unsigned int __stdcall NiD3DShaderConstantMap_SetupConstantConstantValue(unsigned int index, FUN_00e86a50_object* object, unsigned int unused)
 {
     float* source = object->data;
     unsigned int type = DAT_011f5fc4[object->type & 0xff];
@@ -2555,7 +2559,7 @@ struct OpCEntry
 };
 
 extern unsigned int DAT_011f5fc4[];
-int __cdecl FUN_00aa0020(int, int, const char*, ...);
+int __cdecl NiShaderFactory_ReportError(int, int, const char*, ...);
 
 struct FUN_00e87220_shell
 {
@@ -2590,21 +2594,21 @@ struct FUN_00e87220_shell
     virtual void V28();
     virtual OpCEntry* GetOperationEntry(unsigned int uiIndex);
 
-    unsigned int FUN_00e82b40(void* pkShaderProgram, OpCEntry* pkEntry, unsigned int eType1, unsigned int eType2,
+    unsigned int NiD3DShaderConstantMap_PerformOperatorMultiply(void* pkShaderProgram, OpCEntry* pkEntry, unsigned int eType1, unsigned int eType2,
                               bool bTranspose, bool bInverse);
-    unsigned int FUN_00e82e70(void* pkShaderProgram, OpCEntry* pkEntry, unsigned int eType1, unsigned int eType2,
+    unsigned int NiD3DShaderConstantMap_PerformOperatorDivide(void* pkShaderProgram, OpCEntry* pkEntry, unsigned int eType1, unsigned int eType2,
                               bool bTranspose, bool bInverse);
     unsigned int SetConstantSum(void* pkShaderProgram, OpCEntry* pkEntry, unsigned int eType1, unsigned int eType2,
                                 bool bTranspose, bool bInverse);
-    unsigned int FUN_00e83320(void* pkShaderProgram, OpCEntry* pkEntry, unsigned int eType1, unsigned int eType2,
+    unsigned int NiD3DShaderConstantMap_PerformOperatorSubtract(void* pkShaderProgram, OpCEntry* pkEntry, unsigned int eType1, unsigned int eType2,
                               bool bTranspose, bool bInverse);
-    unsigned int FUN_00e85d10(bool bSecond, OpCEntry* pkEntry, void* pkGeometry, const void* pkSkin,
+    unsigned int NiD3DShaderConstantMap_SetupDefinedConstantValue(bool bSecond, OpCEntry* pkEntry, void* pkGeometry, const void* pkSkin,
                               const void* pkState, const void* pkEffects, const void* kWorld, const void* kWorldBound);
-    unsigned int FUN_00e86a50(bool bSecond, OpCEntry* pkEntry, unsigned int uiPass);
+    unsigned int NiD3DShaderConstantMap_SetupConstantConstantValue(bool bSecond, OpCEntry* pkEntry, unsigned int uiPass);
     unsigned int LoadConstant(bool bSecond, OpCEntry* pkEntry, void* pkGeometry, const void* pkSkin,
                               const void* pkState, const void* kWorld, const void* kWorldBound, unsigned int uiPass);
 
-    unsigned int FUN_00e87220(void* pkShaderProgram, OpCEntry* pkEntry, void* pkGeometry, const void* pkSkin,
+    unsigned int NiD3DShaderConstantMap_SetOperatorConstant(void* pkShaderProgram, OpCEntry* pkEntry, void* pkGeometry, const void* pkSkin,
                               const void* pkState, const void* pkEffects, const void* kWorld, const void* kWorldBound,
                               unsigned int uiPass);
 };
@@ -2613,7 +2617,7 @@ struct FUN_00e87220_shell
 // @fnv 0x00e87220
 // pdb: NiD3DShaderConstantMap::SetOperatorConstant | NiD3DShaderConstantMap.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkShaderProgram, pkEntry, pkGeometry, pkSkin, pkState, pkEffects, kWorld, kWorldBound, uiPass
-unsigned int FUN_00e87220_shell::FUN_00e87220(void* pkShaderProgram, OpCEntry* pkEntry, void* pkGeometry,
+unsigned int FUN_00e87220_shell::NiD3DShaderConstantMap_SetOperatorConstant(void* pkShaderProgram, OpCEntry* pkEntry, void* pkGeometry,
                                               const void* pkSkin, const void* pkState, const void* pkEffects,
                                               const void* kWorld, const void* kWorldBound, unsigned int uiPass)
 {
@@ -2628,7 +2632,7 @@ unsigned int FUN_00e87220_shell::FUN_00e87220(void* pkShaderProgram, OpCEntry* p
     OpCEntry* pkEntry2 = GetOperationEntry(uiOperand2Index);
     if (!pkEntry1 || !pkEntry2)
     {
-        FUN_00aa0020(1, 0, "Invalid entries in OperatorConstant\n");
+        NiShaderFactory_ReportError(1, 0, "Invalid entries in OperatorConstant\n");
         return 1;
     }
 
@@ -2637,15 +2641,15 @@ unsigned int FUN_00e87220_shell::FUN_00e87220(void* pkShaderProgram, OpCEntry* p
 
     if ((pkEntry1->m_uiValue1 & 0xf0000000) == 0x20000000)
     {
-        eType1 = FUN_00a9c0a0(pkEntry1->GetKey());
-        FUN_00e85d10(false, pkEntry1, pkGeometry, pkSkin, pkState, pkEffects, kWorld, kWorldBound);
+        eType1 = NiShaderConstantMap_LookUpPredefinedMappingType_2(pkEntry1->GetKey());
+        NiD3DShaderConstantMap_SetupDefinedConstantValue(false, pkEntry1, pkGeometry, pkSkin, pkState, pkEffects, kWorld, kWorldBound);
     }
     else
     {
         unsigned int uiOperand1Type = pkEntry1->m_uiValue1 & 0xf0000000;
         if (uiOperand1Type == 0x40000000)
         {
-            FUN_00e86a50(false, pkEntry1, uiPass);
+            NiD3DShaderConstantMap_SetupConstantConstantValue(false, pkEntry1, uiPass);
         }
         else if (uiOperand1Type == 0x30000000)
         {
@@ -2660,8 +2664,8 @@ unsigned int FUN_00e87220_shell::FUN_00e87220(void* pkShaderProgram, OpCEntry* p
     unsigned int uiOperand2Type = pkEntry2->m_uiValue1 & 0xf0000000;
     if (uiOperand2Type == 0x20000000)
     {
-        eType2 = FUN_00a9c0a0(pkEntry2->GetKey());
-        FUN_00e85d10(true, pkEntry2, pkGeometry, pkSkin, pkState, pkEffects, kWorld, kWorldBound);
+        eType2 = NiShaderConstantMap_LookUpPredefinedMappingType_2(pkEntry2->GetKey());
+        NiD3DShaderConstantMap_SetupDefinedConstantValue(true, pkEntry2, pkGeometry, pkSkin, pkState, pkEffects, kWorld, kWorldBound);
     }
     else if (uiOperand2Type == 0x30000000)
     {
@@ -2669,29 +2673,29 @@ unsigned int FUN_00e87220_shell::FUN_00e87220(void* pkShaderProgram, OpCEntry* p
     }
     else if (uiOperand2Type == 0x40000000)
     {
-        FUN_00e86a50(true, pkEntry2, uiPass);
+        NiD3DShaderConstantMap_SetupConstantConstantValue(true, pkEntry2, uiPass);
     }
     else if (uiOperand2Type == 0x10000000)
     {
-        FUN_00e86a50(true, pkEntry2, uiPass);
+        NiD3DShaderConstantMap_SetupConstantConstantValue(true, pkEntry2, uiPass);
     }
 
     if (!eType1 || !eType2)
     {
-        FUN_00aa0020(1, 0, "Invalid operands in OperatorConstant\n");
+        NiShaderFactory_ReportError(1, 0, "Invalid operands in OperatorConstant\n");
         return 1;
     }
 
     switch (uiOperator)
     {
     case 0x10000000:
-        return FUN_00e82b40(pkShaderProgram, pkEntry, eType1, eType2, bTranspose, bInverse);
+        return NiD3DShaderConstantMap_PerformOperatorMultiply(pkShaderProgram, pkEntry, eType1, eType2, bTranspose, bInverse);
     case 0x20000000:
-        return FUN_00e82e70(pkShaderProgram, pkEntry, eType1, eType2, bTranspose, bInverse);
+        return NiD3DShaderConstantMap_PerformOperatorDivide(pkShaderProgram, pkEntry, eType1, eType2, bTranspose, bInverse);
     case 0x30000000:
         return SetConstantSum(pkShaderProgram, pkEntry, eType1, eType2, bTranspose, bInverse);
     case 0x40000000:
-        return FUN_00e83320(pkShaderProgram, pkEntry, eType1, eType2, bTranspose, bInverse);
+        return NiD3DShaderConstantMap_PerformOperatorSubtract(pkShaderProgram, pkEntry, eType1, eType2, bTranspose, bInverse);
     }
     return 1;
 }
@@ -3541,11 +3545,12 @@ struct ConstantMap
     unsigned int u34;
     unsigned int u38;
     Renderer* renderer;
-    unsigned int FUN_00e83db0(Program*, Entry*, Geometry*, Skin*, Partition*, void*, Properties*, Effects*, const void*,
+    unsigned int NiD3DShaderConstantMap_SetDefinedConstant(Program*, Entry*, Geometry*, Skin*, Partition*, void*, Properties*, Effects*, const void*,
                               const void*, unsigned int);
 };
 // Writes a shader constant (matrix, vector, or scalar) to the program based on the entry type, applying optional inverse or transpose to renderer matrices.
 // @f3 0x00892bf0
+// name: medium confidence, the symbol link and a separate reading agree
 S83_Matrix* __stdcall FUN_00c20844(S83_Matrix*, float*, const S83_Matrix*);
 S83_Matrix* __stdcall FUN_00c2083e(S83_Matrix*, const S83_Matrix*);
 S83_Matrix* __stdcall FUN_00c2082c(S83_Matrix*, const S83_Matrix*, const S83_Matrix*);
@@ -3553,13 +3558,13 @@ S83_Matrix* __stdcall FUN_00c20886(S83_Matrix*, const S83_Matrix*, const S83_Mat
 extern NiPoint3 DAT_0108f450;
 extern const char* DAT_00f772f0;
 extern unsigned int DAT_01090974;
-extern "C" LightValue* __cdecl FUN_00424d50(const unsigned int*, Light*);
+extern "C" LightValue* __cdecl BSFaceGenMorphData_DynamicCast(const unsigned int*, Light*);
 struct ConstantGeometry {
     __declspec(nothrow) NiExtraData* FUN_00824a50(const S83_FixedStr&) throw();
 };
 // pdb: NiD3DShaderConstantMap::SetDefinedConstant | NiD3DShaderConstantMap.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pkShaderProgram, pkEntry, pkGeometry, pkSkin, pkPartition, pkBuffData, pkState, pkEffects, kWorld, kWorldBound, uiPass
-unsigned int ConstantMap::FUN_00e83db0(Program* prog, Entry* entry, Geometry* geom, Skin* skin, Partition* partition,
+unsigned int ConstantMap::NiD3DShaderConstantMap_SetDefinedConstant(Program* prog, Entry* entry, Geometry* geom, Skin* skin, Partition* partition,
                                        void* buffer, Properties* props, Effects* effects, const void* transform,
                                        const void* bound, unsigned int pass)
 {
@@ -4180,7 +4185,7 @@ unsigned int ConstantMap::FUN_00e83db0(Program* prog, Entry* entry, Geometry* ge
                     Light* light = link->light;
                     link = link->next;
                     {
-                        LightValue* lv = FUN_00424d50(&DAT_01090974, light);
+                        LightValue* lv = BSFaceGenMorphData_DynamicCast(&DAT_01090974, light);
                         if (lv)
                         {
                             float brightness = lv->brightness;
@@ -5088,12 +5093,12 @@ struct ConstantMapView
     unsigned int unk034;
     unsigned int unk038;
     Renderer* renderer;
-    unsigned int FUN_00e85d10(unsigned int, Mapping*, NiAVObjectCall*, void*, Properties*, Effects*, void*,
+    unsigned int NiD3DShaderConstantMap_SetupDefinedConstantValue(unsigned int, Mapping*, NiAVObjectCall*, void*, Properties*, Effects*, void*,
                               unsigned int);
 };
 // Selects work by entry->mapping, writes to a slot-indexed output region, and returns a status value.
 // @fnv 0x00e85d10
-unsigned int ConstantMapView::FUN_00e85d10(unsigned int slot, Mapping* apMapping, NiAVObjectCall* geometry, void* skin,
+unsigned int ConstantMapView::NiD3DShaderConstantMap_SetupDefinedConstantValue(unsigned int slot, Mapping* apMapping, NiAVObjectCall* geometry, void* skin,
                                            Properties* state, Effects* effects, void*, unsigned int)
 {
     MatrixWorkspace work;

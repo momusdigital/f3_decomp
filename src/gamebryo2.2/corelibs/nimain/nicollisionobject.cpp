@@ -8,12 +8,13 @@
 class NiStream;
 struct FUN_00a80fd0_shell : public NiObject
 {
-    void FUN_00a80fd0(NiStream& kStream);
+    void bhkExtraData_LoadBinary(NiStream& kStream);
 };
 // @fnv 0x00a80fd0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkExtraData::LoadBinary | bhkExtraData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void FUN_00a80fd0_shell::FUN_00a80fd0(NiStream& kStream)
+void FUN_00a80fd0_shell::bhkExtraData_LoadBinary(NiStream& kStream)
 {
     NiObject::LoadBinary(kStream);
     kStream.ReadLinkID();
@@ -119,7 +120,7 @@ class BA81100StringArray
 
 extern const char* g_pcA81100Name;
 
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 
 class BA81100Base
 {
@@ -157,17 +158,17 @@ class BA81100Base
 class BA81100Object : public BA81100Base
 {
   public:
-    void FUN_00a81100(BA81100StringArray* pkStrings);
+    void NiCollisionData_GetViewerStrings(BA81100StringArray* pkStrings);
 };
 
 // Appends the base viewer strings, the A81100 name string, and any extra viewer strings to pkStrings.
 // @fnv 0x00a81100
 // pdb: NiCollisionData::GetViewerStrings | NiCollisionData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkStrings
-void BA81100Object::FUN_00a81100(BA81100StringArray* pkStrings)
+void BA81100Object::NiCollisionData_GetViewerStrings(BA81100StringArray* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
-    pkStrings->Add(FUN_00a7d330(g_pcA81100Name));
+    pkStrings->Add(NiGetViewerString_2(g_pcA81100Name));
     AddExtraViewerStrings(pkStrings);
 }
 

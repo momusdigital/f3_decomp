@@ -4,7 +4,7 @@
 #include "niskinpartition_decls.h"
 const void* g_011f5b1c;
 const void* __cdecl NiDirectionalLight_GetRTTI();
-void __stdcall FUN_00a82600(int a, int b, float c);
+void __stdcall NiTMapBase_SetValue_14(int a, int b, float c);
 struct Holder
 {
     unsigned short* m_pusData;
@@ -114,7 +114,7 @@ struct FUN_00a81ff0_elem
     int m_20;
     int m_24;
     int m_28;
-    bool FUN_00a81c90(const FUN_00a81ff0_elem* other);
+    bool NiSkinPartition_Partition_IsEqual(const FUN_00a81ff0_elem* other);
 };
 struct FUN_00a81ff0_cls
 {
@@ -147,7 +147,7 @@ struct S_00a82050_Class : S_00a82050_Base
     virtual void Unknown();
     virtual S_00a82050_Node* __thiscall GetNode();
 
-    void __thiscall FUN_00a82050(int, float);
+    void __thiscall NiTMapBase_SetAt_9(int, float);
 };
 S_00a82050_Base::~S_00a82050_Base()
 {}
@@ -276,7 +276,7 @@ struct WeightedMap
     virtual bool KeysEqual(void* left, void* right);
     unsigned int unk04;
     WeightedMapNode** buckets;
-    void FUN_00a82050(void* key, float weight);
+    void NiTMapBase_SetAt_9(void* key, float weight);
 };
 void __stdcall MergeGroupWeights(WeightedMap* map, const unsigned short* groupIndices, EntryGroup* __restrict groups);
 struct ItemSet
@@ -326,7 +326,7 @@ __forceinline bool EqualBuffers(const void* right, const void* left, unsigned in
 }
 struct PartitionCompare : NiSkinPartition::Partition
 {
-    bool FUN_00a81c90(const PartitionCompare* other);
+    bool NiSkinPartition_Partition_IsEqual(const PartitionCompare* other);
 };
 struct CA82250IndexArray
 {
@@ -639,7 +639,7 @@ class SkinPartitionOwner : public SkinObjectBase
     NiSkinPartition::Partition* m_pPartitions;
 
     virtual ~SkinPartitionOwner();
-    void FUN_00a846e0(SkinViewerStrings* pkStrings);
+    void NiSkinPartition_GetViewerStrings(SkinViewerStrings* pkStrings);
 };
 struct NiBinaryStreamFake
 {
@@ -891,7 +891,7 @@ template <class T> inline void ReadBinaryValue(NiStream& kStream, T* ptVal, unsi
 }
 struct PartitionLoader : NiSkinPartition::Partition
 {
-    void FUN_00a82d90(NiStream& kStream);
+    void NiSkinPartition_Partition_LoadBinary(NiStream& kStream);
 };
 class NiBinaryStreamA83C
 {
@@ -948,7 +948,7 @@ class SaverA83C : public FUN_00a89af0_helper
     unsigned int m_uiCount;
     ElemA83C* m_pkElems;
 
-    void FUN_00a83ce0(NiStreamA83C& kStream);
+    void NiSkinPartition_SaveBinary(NiStreamA83C& kStream);
 };
 
 struct LBBinaryStream
@@ -1174,13 +1174,13 @@ struct LBSkinPartition : LBObject
     unsigned int m_uiPartitionCount;
     LBPartition* m_pPartitions;
 
-    void FUN_00a83c30(LBStream& arStream);
+    void NiSkinPartition_LoadBinary(LBStream& arStream);
 };
 
 // @fnv 0x00a83c30
 // pdb: NiSkinPartition::LoadBinary | NiSkinPartition.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-void LBSkinPartition::FUN_00a83c30(LBStream& arStream)
+void LBSkinPartition::NiSkinPartition_LoadBinary(LBStream& arStream)
 {
     LBObject::LoadBinary(arStream);
     LBStreamLoadBinary(arStream, m_uiPartitionCount);

@@ -137,13 +137,13 @@ struct FlipCopy : NiFlipController
             return arr[i];
         return 0;
     }
-    void __thiscall FUN_00a4f920(NiAlphaController*, CloningProcess&);
+    void __thiscall NiFlipController_CopyMembers(NiAlphaController*, CloningProcess&);
 };
 // Calls the base copy, copies the int at offset 0x4c to dst, then copies each source entry via GetSrc and FUN_00a4f8a0.
 // @fnv 0x00a4f920
 // pdb: NiFlipController::CopyMembers | NiFlipController.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkDest, kCloning
-void __thiscall FlipCopy::FUN_00a4f920(NiAlphaController* dst, CloningProcess& proc)
+void __thiscall FlipCopy::NiFlipController_CopyMembers(NiAlphaController* dst, CloningProcess& proc)
 {
     ((NiAlphaController*)this)->CopyMemberData(dst, proc);
     ((FlipCopy*)dst)->m_uiAffectedMap = m_uiAffectedMap;
@@ -162,9 +162,10 @@ struct FUN_00a40520 : BSFadeNode
     __declspec(nothrow) FUN_00a40520(bool, float, unsigned char);
 };
 // @fnv 0x00a4f2c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFlipController::CreateBlendInterpolator | NiFlipController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: usIndex, bManagerControlled, bAccumulateAnimations, fWeightThreshold, ucArraySize
-FUN_00a40520* __stdcall FUN_00a4f2c0(unsigned short usIndex, bool bManagerControlled, bool bAccumulateAnimations,
+FUN_00a40520* __stdcall NiFlipController_CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled, bool bAccumulateAnimations,
                                      float fWeightThreshold, unsigned char ucArraySize)
 {
     FUN_00a40520* pkInterp = new FUN_00a40520(bManagerControlled, fWeightThreshold, ucArraySize);
@@ -200,18 +201,19 @@ struct NiTexture
 };
 struct BaseA
 {
-    bool __thiscall FUN_00a57780(NiStream&);
+    bool __thiscall NiPSysModifierCtlr_RegisterStreamables(NiStream&);
 };
 struct ProxyFlip : NiFlipController
 {
-    bool __thiscall FUN_00a4f350(NiStream& kStream);
+    bool __thiscall NiFlipController_RegisterStreamables(NiStream& kStream);
 };
 // @fnv 0x00a4f350
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFlipController::RegisterStreamables | NiFlipController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-bool ProxyFlip::FUN_00a4f350(NiStream& kStream)
+bool ProxyFlip::NiFlipController_RegisterStreamables(NiStream& kStream)
 {
-    if (!((BaseA*)this)->FUN_00a57780(kStream))
+    if (!((BaseA*)this)->NiPSysModifierCtlr_RegisterStreamables(kStream))
         return false;
     unsigned int uiSize = m_kTextures.m_usSize;
     unsigned int uiIndex;
@@ -239,7 +241,7 @@ struct FUN_00a4fa20_shell : FlipCopy
     void* CreateFlipController(CloningProcess& kCloning);
 };
 
-// Allocates a NiFlipController, initialises it via FUN_00a4f820, copies from kCloning via FUN_00a4f920, and returns it as a NiObject.
+// Allocates a NiFlipController, initialises it via FUN_00a4f820, copies from kCloning via NiFlipController_CopyMembers, and returns it as a NiObject.
 // @fnv 0x00a4fa20
 // pdb: NiFlipController::CreateClone | NiFlipController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
@@ -250,7 +252,7 @@ void* FUN_00a4fa20_shell::CreateFlipController(CloningProcess& kCloning)
         pkObject = (NiFlipController*)pkObject->FUN_00a4f820();
     else
         pkObject = 0;
-    FUN_00a4f920((NiAlphaController*)pkObject, kCloning);
+    NiFlipController_CopyMembers((NiAlphaController*)pkObject, kCloning);
     return (NiObject*)pkObject;
 }
 
@@ -310,17 +312,18 @@ struct FUN_00a4f290_class
     int unk48;
     int unk4c;
 
-    bool __thiscall FUN_00a57c10(FUN_00a4f290_class*);
-    unsigned char __thiscall FUN_00a4f290(FUN_00a4f290_class*);
+    bool __thiscall NiBoolInterpController_IsEqual(FUN_00a4f290_class*);
+    unsigned char __thiscall NiFlipController_IsEqual(FUN_00a4f290_class*);
 };
 
-// Returns 0 if FUN_00a57c10 fails, otherwise returns whether unk4c equals param->unk4c.
+// Returns 0 if NiBoolInterpController_IsEqual fails, otherwise returns whether unk4c equals param->unk4c.
 // @fnv 0x00a4f290
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFlipController::IsEqual | NiFlipController.obj | fnv360_0822_retail, objopen_prop, low, conflict (bridge: NiLightDimmerController::IsEqual)
 // pdb params: pkObject
-unsigned char FUN_00a4f290_class::FUN_00a4f290(FUN_00a4f290_class* param)
+unsigned char FUN_00a4f290_class::NiFlipController_IsEqual(FUN_00a4f290_class* param)
 {
-    if (!FUN_00a57c10(param))
+    if (!NiBoolInterpController_IsEqual(param))
     {
         return 0;
     }
@@ -364,7 +367,7 @@ struct FNVStreamData
 };
 struct FNVBaseController
 {
-    void __thiscall FUN_00a57c00(FNVStream*);
+    void __thiscall NiBoolInterpController_SaveBinary(FNVStream*);
 };
 struct FNVFlipController : NiFlipController
 {
@@ -376,7 +379,7 @@ struct FNVFlipController : NiFlipController
 // pdb params: kStream
 void __thiscall FNVFlipController::SaveToStream(FNVStream* stream)
 {
-    ((FNVBaseController*)this)->FUN_00a57c00(stream);
+    ((FNVBaseController*)this)->NiBoolInterpController_SaveBinary(stream);
     FNVWriter* writer = ((FNVStreamData*)stream)->m_pkOstr;
     writer->SaveResult(&m_uiAffectedMap);
 
@@ -724,7 +727,7 @@ void NiFlipControllerF::UpdateFlipController(NiUpdateDataF& kUpdate)
 }
 
 void __cdecl NiFree(void* pkData) throw();
-void __cdecl FUN_004b0220(void* pkData) throw();
+void __cdecl NiTNewInterface_Deallocate(void* pkData) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* plCount);
 
 struct F570RefObject
@@ -753,7 +756,7 @@ struct F570Array
 {
     virtual ~F570Array() throw()
     {
-        FUN_004b0220(m_pBase);
+        NiTNewInterface_Deallocate(m_pBase);
     }
 
     void* m_pBase;
@@ -794,7 +797,7 @@ struct FUN_00a4f570 : F570Base
 
 // Frees m_pkBuf with NiFree and clears the pointer to null.
 // @fnv 0x00a4f570
-// Proposed name (inferred, medium confidence): NiFlipController::~NiFlipController
+// name: inferred, medium confidence: NiFlipController::~NiFlipController
 FUN_00a4f570::~FUN_00a4f570() throw()
 {
     NiFree(m_pkBuf);
@@ -864,7 +867,7 @@ struct NiFloatData : FUN_00a5d3a0
         m_10Type = 0;
         m_14TypeByte = 0;
     }
-    void __thiscall FUN_00a3cdc0(void* keys, unsigned int count, int type);
+    void __thiscall NiFloatData_ReplaceAnim(void* keys, unsigned int count, int type);
 };
 
 struct NiFloatInterpolator : FUN_00a5d3a0
@@ -985,7 +988,7 @@ void __thiscall CtrlA4F610::LoadFromStream(NiStream* stream)
             }
             keys[count].t = run;
             keys[count].v = (float)(count - 1);
-            data->FUN_00a3cdc0(keys, count + 1, 5);
+            data->NiFloatData_ReplaceAnim(keys, count + 1, 5);
             m_14 = fStart;
             m_18 = run;
         }
@@ -1089,8 +1092,8 @@ struct A4F990Stream
 
 struct A4F990Array
 {
-    void __thiscall FUN_0060bef0(unsigned int uiSize) throw();
-    void __thiscall FUN_0060c120(unsigned int uiIndex, F570RefObject* const& pkObj) throw();
+    void __thiscall NiTArray_SetSize_2(unsigned int uiSize) throw();
+    void __thiscall NiTArray_SetAt_2(unsigned int uiIndex, F570RefObject* const& pkObj) throw();
 };
 
 struct A4F990Base
@@ -1115,27 +1118,28 @@ struct A4F990Base
 
 struct A4F990Flip : A4F990Base
 {
-    void __thiscall FUN_00a4f990(A4F990Stream& kStream) throw();
+    void __thiscall NiFlipController_LinkObject(A4F990Stream& kStream) throw();
 };
 
 // Calls FUN_00a57630, then, when unk2C is nonnull, reads a count and stores that many F570RefObject pointers in m_kTextureSwapList.
 // @fnv 0x00a4f990
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFlipController::LinkObject | NiFlipController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void A4F990Flip::FUN_00a4f990(A4F990Stream& kStream) throw()
+void A4F990Flip::NiFlipController_LinkObject(A4F990Stream& kStream) throw()
 {
     FUN_00a57630(kStream);
     if (unk2C)
     {
         unsigned int uiSize = kStream.NiStream_GetNumberOfLinkIDs();
-        m_kTextureSwapList.FUN_0060bef0(uiSize);
+        m_kTextureSwapList.NiTArray_SetSize_2(uiSize);
         for (unsigned int i = 0; i < uiSize; i++)
         {
             F570RefObject* pkTex = kStream.FUN_00a63430();
             F570RefObject* spTex = pkTex;
             if (pkTex)
                 InterlockedIncrement(&pkTex->m_uiRefCount);
-            m_kTextureSwapList.FUN_0060c120(i, spTex);
+            m_kTextureSwapList.NiTArray_SetAt_2(i, spTex);
             if (pkTex)
             {
                 if (InterlockedDecrement(&pkTex->m_uiRefCount) == 0)

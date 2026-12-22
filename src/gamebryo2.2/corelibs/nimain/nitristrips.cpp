@@ -143,7 +143,7 @@ struct BSFadeNode
 
 // Allocates 0xc4 bytes, constructs a NiGeometry in place, sets its vtable to NiParticleMeshes::vftable, and returns the pointer or 0 on failure.
 // @fnv 0x00a9b150
-void* __cdecl FUN_00a9b150()
+void* __cdecl NiParticles_CreateObject()
 {
     void* pObject = BSFadeNode::operator new(0xc4);
     if (pObject)
@@ -165,19 +165,20 @@ struct NiRenderer
 };
 struct FUN_00a80610_shell
 {
-    void __thiscall FUN_00a80610(NiRenderer*);
+    void __thiscall NiGeometry_RenderImmediate(NiRenderer*);
 };
 struct FUN_00a71d70_shell
 {
-    void __thiscall FUN_00a71d70(NiRenderer*);
+    void __thiscall NiTriStrips_OnlyRenderImmediate(NiRenderer*);
 };
-// Calls FUN_00a80610, then if the renderer's field at 0x200 is 1 or 2 and the byte at 0x208 is 1, invokes virtual slot 110 with this.
+// Calls NiGeometry_RenderImmediate, then if the renderer's field at 0x200 is 1 or 2 and the byte at 0x208 is 1, invokes virtual slot 110 with this.
 // @fnv 0x00a71d70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriStrips::OnlyRenderImmediate | NiTriStrips.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: apkRenderer
-void __thiscall FUN_00a71d70_shell::FUN_00a71d70(NiRenderer* apkRenderer)
+void __thiscall FUN_00a71d70_shell::NiTriStrips_OnlyRenderImmediate(NiRenderer* apkRenderer)
 {
-    ((FUN_00a80610_shell*)this)->FUN_00a80610(apkRenderer);
+    ((FUN_00a80610_shell*)this)->NiGeometry_RenderImmediate(apkRenderer);
     int i = apkRenderer->m_eFrameState;
     if ((i == 1 || i == 2) && apkRenderer->m_bRenderTargetGroupActive == 1)
     {
@@ -231,25 +232,26 @@ struct NiDX9Renderer : NiRenderer
 };
 struct FUN_00a80610_shell
 {
-    void FUN_00a80610(NiRenderer*);
+    void NiGeometry_RenderImmediate(NiRenderer*);
 };
 struct FUN_00a71d30_shell
 {
-    void FUN_00a71d30(NiRenderer*);
+    void NiTriStrips_RenderImmediate(NiRenderer*);
 };
 // @fnv 0x00a71d30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriStrips::RenderImmediate | NiTriStrips.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: apkRenderer
-void FUN_00a71d30_shell::FUN_00a71d30(NiRenderer* apkRenderer)
+void FUN_00a71d30_shell::NiTriStrips_RenderImmediate(NiRenderer* apkRenderer)
 {
     NiDX9Renderer* pkRenderer = (NiDX9Renderer*)apkRenderer;
-    ((FUN_00a80610_shell*)this)->FUN_00a80610(apkRenderer);
+    ((FUN_00a80610_shell*)this)->NiGeometry_RenderImmediate(apkRenderer);
     if ((pkRenderer->m_iRendererState == 1 || pkRenderer->m_iRendererState == 2) && pkRenderer->m_bRendererFlagA == 1)
         ((void(__thiscall**)(NiRenderer*, void*)) * (void***)pkRenderer)[108](pkRenderer, this);
 }
 }  // namespace fnv_00a71d30
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern "C" void* DAT_0109cd44;
 struct NiTriStripsObject
 {
@@ -257,7 +259,7 @@ struct NiTriStripsObject
     void FUN_00a89740();
     static void* operator new(unsigned int size, unsigned int extraBytes)
     {
-        return FUN_00aa13e0(size + extraBytes);
+        return NiMemObject_OperatorNew(size + extraBytes);
     }
     NiTriStripsObject()
     {
@@ -280,19 +282,19 @@ NiTriStripsObject* FUN_00a71db0_class::CreateTriStripsObject(int value)
     return strips;
 }
 
-void __cdecl FUN_00a80400();
+void __cdecl TESContainer_FreeObjectList();
 
 // @fnv 0x00a9b140
 // pdb: TESContainer::ClearDataComponent | TESContainer.obj | fnv360_0822_retail, vtable, medium
 void __cdecl FUN_00a9b140()
 {
-    FUN_00a80400();
+    TESContainer_FreeObjectList();
 }
 
-void __cdecl FUN_00a9b180();
+void __cdecl TESActorBaseData_ClearFactionList();
 // @fnv 0x00a98ea0
 // pdb: TESActorBaseData::ClearDataComponent | TESActorBaseData.obj | fnv360_0822_retail, vtable, medium
-void __cdecl FUN_00a98ea0()
+void __cdecl TESActorBaseData_ClearDataComponent()
 {
-    FUN_00a9b180();
+    TESActorBaseData_ClearFactionList();
 }

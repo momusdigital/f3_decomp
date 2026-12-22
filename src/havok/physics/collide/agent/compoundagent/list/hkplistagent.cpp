@@ -10,13 +10,13 @@ struct hkAgent1nMachine
 struct hkpListAgent
 {
     char m0[0x10];
-    void __thiscall FUN_00d36850(void* arg);
+    void __thiscall hkpListAgent_invalidateTim(void* arg);
 };
 
 // @fnv 0x00d36850
 // pdb: hkpListAgent::invalidateTim | hkpListAgent.obj | fnv360_0721_beta, objrun, high
 // pdb params: input
-void __thiscall hkpListAgent::FUN_00d36850(void* arg)
+void __thiscall hkpListAgent::hkpListAgent_invalidateTim(void* arg)
 {
     hkAgent1nMachine_InvalidateTim((char*)this + 0x10, arg);
 }
@@ -24,8 +24,8 @@ void __thiscall hkpListAgent::FUN_00d36850(void* arg)
 extern "C" void __cdecl FUN_00d36990(int, int, int, int);
 
 // @fnv 0x00d36b00
-// Proposed name (inferred, medium confidence): hkpListAgent::getPenetrations
-void __stdcall FUN_00d36b00(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
+// name: inferred, medium confidence: hkpListAgent::getPenetrations
+void __stdcall hkpListAgent_getPenetrations(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     FUN_00d36990(aiArg1, aiArg2, aiArg3, aiArg4);
 }
@@ -37,12 +37,13 @@ struct Owner
     int unk08;
     int unk0C;
     int unk10;
-    void FUN_00d36870(float a1, float a2, int a3);
+    void hkpListAgent_warpTime(float a1, float a2, int a3);
 };
 // Forwards the three arguments to hkAgent1nMachine_WarpTime with the object's field at offset 0x10 as its first argument.
 // @fnv 0x00d36870
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpListAgent::warpTime | hkpListAgent.obj | tesv_win, hash, low
-void Owner::FUN_00d36870(float afValue1, float afValue2, int aiValue)
+void Owner::hkpListAgent_warpTime(float afValue1, float afValue2, int aiValue)
 {
     hkAgent1nMachine_WarpTime((char*)this + 0x10, afValue1, afValue2, aiValue);
 }
@@ -50,20 +51,20 @@ void Owner::FUN_00d36870(float afValue1, float afValue2, int aiValue)
 void __cdecl FUN_00d36920(void* a, void* b, void* c, void* d);
 
 // @fnv 0x00d36940
-// Proposed name (inferred, medium confidence): hkpListAgent::getClosestPoints
-void __stdcall FUN_00d36940(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+// name: inferred, medium confidence: hkpListAgent::getClosestPoints
+void __stdcall hkpListAgent_getClosestPoints(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     FUN_00d36920(apArg1, apArg2, apArg3, apArg4);
 }
 
-void __cdecl FUN_00d36930(int a1, int a2, int a3, int a4, int a5);
+void __cdecl hkpListAgent_staticLinearCast(int a1, int a2, int a3, int a4, int a5);
 
-// Forwards all five arguments to FUN_00d36930.
+// Forwards all five arguments to hkpListAgent_staticLinearCast.
 // @fnv 0x00d36960
 // pdb: hkpListAgent::linearCast | hkpListAgent.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc + skyrim(caller_sim), high
 void __stdcall hkpListAgent_linearCast(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
-    FUN_00d36930(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5);
+    hkpListAgent_staticLinearCast(aiArg1, aiArg2, aiArg3, aiArg4, aiArg5);
 }
 
 extern "C" void __cdecl hkAgent1nMachine_Destroy(void* a, int b, int c, int d);
@@ -75,14 +76,14 @@ struct FUN_00d36820_cls
     int unk08;
     int unk0C;
     int unk10;
-    void FUN_00d36820(int a1);
+    void hkpListAgent_cleanup(int a1);
 };
 
 // Calls hkAgent1nMachine_Destroy with &unk10, unk0C, unk08 and a1, then invokes v00(1).
 // @fnv 0x00d36820
 // pdb: hkpListAgent::cleanup | hkpListAgent.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: constraintOwner
-void FUN_00d36820_cls::FUN_00d36820(int aiValue)
+void FUN_00d36820_cls::hkpListAgent_cleanup(int aiValue)
 {
     hkAgent1nMachine_Destroy(&unk10, unk0C, unk08, aiValue);
     this->v00(1);
@@ -108,12 +109,12 @@ struct S_00d368a0
 };
 
 // @f3 0x009bed10
-extern "C" void __cdecl FUN_00a26d90(void* a, int b, S_00d368a0_Arg* c);
+extern "C" void __cdecl hkpAgentMachineUtil_calc1nStatistics(void* a, int b, S_00d368a0_Arg* c);
 
 // pdb: hkpListAgent::calcContentStatistics | hkpListAgent.obj | fnv360_0721_beta, objrun + bridge(caller_sim|vtable) + skyrim(objrun), high
 void S_00d368a0::hkpListAgent_calcContentStatistics(S_00d368a0_Arg* a)
 {
-    FUN_00a26d90(&m_agentTrack, a->unk04, a);
+    hkpAgentMachineUtil_calc1nStatistics(&m_agentTrack, a->unk04, a);
 }
 
 
@@ -151,7 +152,7 @@ struct FUN_00d368c0_cls
 };
 // Builds a CallArgs from the four arguments and m_08, calls v10 on a2, then passes it to hkAgent1nMachine_UpdateShapeCollectionFilter with this+0x10.
 // @f3 0x009bed30
-extern "C" void __cdecl FUN_00a2b420(void* target, void* args);
+extern "C" void __cdecl hkAgent1nMachine_UpdateShapeCollectionFilter_2(void* target, void* args);
 struct FUN_00d368c0_Virt
 {
     virtual int v00();
@@ -171,6 +172,6 @@ void FUN_00d368c0_cls::hkpListAgent_updateShapeCollectionFilter(void* a1, void* 
     args.unk14 = m_08;
     args.unk18 = (int)a4;
     args.unk0C = ((FUN_00d368c0_Virt*)*(void**)a2)->v14();
-    FUN_00a2b420(&m_agentTrack, &args);
+    hkAgent1nMachine_UpdateShapeCollectionFilter_2(&m_agentTrack, &args);
 }
 

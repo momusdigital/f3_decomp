@@ -40,7 +40,7 @@ struct S_00eaee50_Shape
     S_00eaee50_Line m_kLine;
 };
 
-float FUN_00eaf310(const S_00eaee50_Line& a, const S_00eaee50_Line& b, float* pS, float* pT);
+float NiSqrDistance_Compute(const S_00eaee50_Line& a, const S_00eaee50_Line& b, float* pS, float* pT);
 
 struct S_00eaee50
 {
@@ -64,18 +64,18 @@ struct S_00eaee50
     float m_fParamA;
     float m_fParamB;
 
-    float FUN_00eaee50(const S_00eaee50_Point3& kOffsetA, const S_00eaee50_Point3& kOffsetB, float fTime);
+    float NiCapsuleCapsuleIntersector_Evaluate(const S_00eaee50_Point3& kOffsetA, const S_00eaee50_Point3& kOffsetB, float fTime);
 };
 
 // @fnv 0x00eaee50
-// Proposed name (inferred, low confidence): NiCapsuleCapsuleIntersector::Evaluate
-float S_00eaee50::FUN_00eaee50(const S_00eaee50_Point3& kOffsetA, const S_00eaee50_Point3& kOffsetB, float fTime)
+// name: inferred, medium confidence (two separate readings agree): NiCapsuleCapsuleIntersector::Evaluate
+float S_00eaee50::NiCapsuleCapsuleIntersector_Evaluate(const S_00eaee50_Point3& kOffsetA, const S_00eaee50_Point3& kOffsetB, float fTime)
 {
     S_00eaee50_Line kA = m_pkShapeA->m_kLine;
     S_00eaee50_Line kB = m_pkShapeB->m_kLine;
     kA.m_kStartPoint += kOffsetA * fTime;
     kB.m_kStartPoint += kOffsetB * fTime;
-    return FUN_00eaf310(kA, kB, &m_fParamA, &m_fParamB) * m_fScale - 1.0;
+    return NiSqrDistance_Compute(kA, kB, &m_fParamA, &m_fParamB) * m_fScale - 1.0;
 }
 
 class NiPoint3 : public S_00eaee50_Point3

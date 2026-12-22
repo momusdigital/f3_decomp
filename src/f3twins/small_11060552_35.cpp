@@ -8,7 +8,8 @@ extern float DAT_010f2ed8;
 
 // pdb: bhkWindListener::SetWind | bhkWindListener.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: bhkUtilFunctions::SetCallbackIsStairs)
 // pdb params: afSpeed, afAngle
-void FUN_008f15a0(float x, float y)
+// name: medium confidence, the symbol link and a separate reading agree
+void bhkWindListener_SetWind(float x, float y)
 {
     DAT_010f2ed4 = DAT_00f79c90 * x;
     DAT_010f2ed8 = y;
@@ -18,9 +19,10 @@ void FUN_008f15a0(float x, float y)
 
 extern char DAT_00e3385c;
 
-struct C_008f1780 { void* vt; int f4; char b8; int fc; int f10; void* FUN_008f1780(); };
+struct C_008f1780 { void* vt; int f4; char b8; int fc; int f10; void* bhkWindListener_Constructor(); };
 // pdb: bhkWindListener::bhkWindListener | bhkWindListener.obj | fnv360_0822_retail, call_gap, low
-void* C_008f1780::FUN_008f1780()
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_008f1780::bhkWindListener_Constructor()
 {
     fc = 0;
     f10 = 0;
@@ -42,24 +44,24 @@ C_008f7c10::C_008f7c10() { f8 = 0; }
 // ---- family f288
 
 extern char DAT_00e1c2e4;
-struct T_008fbbb0 { void FUN_008fbbb0(int); };
+struct T_008fbbb0 { void hkConstraintCinfo_SetData(int); };
 
-struct C_008fa350 { void FUN_008fa350(); };
-// Proposed name (inferred, medium confidence): hkConstraintCinfo::~hkConstraintCinfo
-void C_008fa350::FUN_008fa350()
+struct C_008fa350 { void hkConstraintCinfo_Destructor(); };
+// name: inferred, medium confidence: hkConstraintCinfo::~hkConstraintCinfo
+void C_008fa350::hkConstraintCinfo_Destructor()
 {
     *(void**)this = (void*)&DAT_00e1c2e4;
-    ((T_008fbbb0*)this)->FUN_008fbbb0(0);
+    ((T_008fbbb0*)this)->hkConstraintCinfo_SetData(0);
 }
 
 // ---- family f289
 
-struct T_00981e50 { int __thiscall FUN_00981e50(float); };
+struct T_00981e50 { int __thiscall hkpMultiThreadedSimulation_stepBeginSt(float); };
 
 struct S_00902360 { char pad[8]; T_00981e50* o; int __thiscall FUN_00902360(float); };
 int S_00902360::FUN_00902360(float f)
 {
-    return o->FUN_00981e50(f);
+    return o->hkpMultiThreadedSimulation_stepBeginSt(f);
 }
 
 // ---- family f291
@@ -93,13 +95,13 @@ void* S_00929c70::FUN_00929c70(void)
 
 
 
-struct S_0092f460 { void FUN_008f8870(int, int); void FUN_0092f460_(int a, int b); };
+struct S_0092f460 { void bhkUnaryAction_CopyMembers(int, int); void FUN_0092f460_(int a, int b); };
 // Proposed name (inferred, low confidence): bhkLiquidAction::CopyMembers
 void S_0092f460::FUN_0092f460_(int a, int b)
 {
     char local;
     (*(void(__thiscall**)(S_0092f460*, char*))(*(int*)this + 0xb4))(this, &local);
-    FUN_008f8870(a, b);
+    bhkUnaryAction_CopyMembers(a, b);
 }
 
 // ---- family f296
@@ -108,20 +110,21 @@ void S_0092f460::FUN_0092f460_(int a, int b)
 
 namespace n_00945740 {
 struct NiObject;
-struct NiStream { NiObject* FUN_0082a280(); unsigned int FUN_0082a2b0(); };
-struct C { void FUN_00845ad0(NiStream*); void FUN_00945640(NiObject*); void FUN_00945740(NiStream*); };
+struct NiStream { NiObject* NiStream_GetObjectFromLinkID(); unsigned int NiStream_GetNumberOfLinkIDs_2(); };
+struct C { void NiExtraData_LinkObject(NiStream*); void bhkExtraData_PrependController(NiObject*); void bhkRagdollTemplate_LinkObject(NiStream*); };
 }
 // pdb: bhkRagdollTemplate::LinkObject | bhkRagdollTemplate.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void n_00945740::C::FUN_00945740(n_00945740::NiStream* s)
+// name: medium confidence, the symbol link and a separate reading agree
+void n_00945740::C::bhkRagdollTemplate_LinkObject(n_00945740::NiStream* s)
 {
-    FUN_00845ad0(s);
-    unsigned int count = s->FUN_0082a2b0();
+    NiExtraData_LinkObject(s);
+    unsigned int count = s->NiStream_GetNumberOfLinkIDs_2();
     for (unsigned int i = 0; i < count; ++i)
     {
-        n_00945740::NiObject* o = s->FUN_0082a280();
+        n_00945740::NiObject* o = s->NiStream_GetObjectFromLinkID();
         if (o)
-            FUN_00945640(o);
+            bhkExtraData_PrependController(o);
     }
 }
 
@@ -140,7 +143,7 @@ int FUN_009479b0()
 
 
 // pdb: CombatProcedureEvade::GetType | CombatProcedureEvade.obj | fnv360_0822_retail, vtable, high
-int FUN_0096ae50()
+int CombatProcedureEvade_GetType()
 {
     return 4;
 }
@@ -159,21 +162,22 @@ void C_009a1a00::hkpBridgeConstraintAtom_init(int a)
 
 // ---- family f304
 
-void __fastcall FUN_00922710(void*);
+void __fastcall hkMapBase_insert(void*);
 
 // Compiler-made: moves this by +8 and jumps to hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::insert (0x00922710).
 void __fastcall FUN_009b0420(char* p)
 {
-    FUN_00922710(p + 8);
+    hkMapBase_insert(p + 8);
 }
 
 // ---- family f305
 
 extern "C" __declspec(dllimport) int __stdcall IMP_00d9b0a4(int);
 
-struct S_009b4a30 { int v; int __thiscall FUN_009b4a30(void); };
+struct S_009b4a30 { int v; int __thiscall hkSemaphore_Destructor(void); };
 // pdb: hkSemaphore::~hkSemaphore | hkWin32Semaphore.obj | tesv_win, objrun_open, low
-int S_009b4a30::FUN_009b4a30(void)
+// name: medium confidence, the symbol link and a separate reading agree
+int S_009b4a30::hkSemaphore_Destructor(void)
 {
     return IMP_00d9b0a4(v);
 }
@@ -183,14 +187,14 @@ int S_009b4a30::FUN_009b4a30(void)
 extern char DAT_01061950;
 
 // pdb: hkpBvTreeAgent::getUseAabbCaching | hkpBvTreeAgent.obj | tesv_win, objrun, medium
-void FUN_009b7e40(char* p)
+void hkpBvTreeAgent_getUseAabbCaching(char* p)
 {
     *p = DAT_01061950;
 }
 
 // ---- family f309
 
-void __cdecl FUN_009bc950(void);
+void __cdecl hkConvexListAgent3_create(void);
 void __cdecl hkConvexListAgent3_process(void);
 void __cdecl hkConvexListAgent3_sepNormal(void);
 void __cdecl hkConvexListAgent3_cleanup(void);
@@ -198,16 +202,16 @@ void __cdecl hkConvexListAgent3_removePoint(void);
 void __cdecl hkConvexListAgent3_commitPotential(void);
 void __cdecl hkConvexListAgent3_createZombie(void);
 void __cdecl hkConvexListAgent3_updateFilter(void);
-void __cdecl FUN_009bc8c0(void);
-void __cdecl FUN_009bc900(void);
-void __cdecl FUN_009bc920(void);
+void __cdecl hkConvexListAgent3_calcStatistics(void);
+void __cdecl hkConvexListAgent3_invalidateTim(void);
+void __cdecl hkConvexListAgent3_warpTime(void);
 void __cdecl hkConvexListAgent3_destroy(void);
 
 // pdb: hkConvexListAgent3::initAgentFunc | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: f
-void FUN_009bcf00(void* p)
+void hkConvexListAgent3_initAgentFunc(void* p)
 {
-    *(void**)((char*)p + 0x0) = (void*)FUN_009bc950;
+    *(void**)((char*)p + 0x0) = (void*)hkConvexListAgent3_create;
     *(void**)((char*)p + 0x2c) = (void*)hkConvexListAgent3_process;
     *(void**)((char*)p + 0x28) = (void*)hkConvexListAgent3_sepNormal;
     *(void**)((char*)p + 0x8) = (void*)hkConvexListAgent3_cleanup;
@@ -215,9 +219,9 @@ void FUN_009bcf00(void* p)
     *(void**)((char*)p + 0x10) = (void*)hkConvexListAgent3_commitPotential;
     *(void**)((char*)p + 0x14) = (void*)hkConvexListAgent3_createZombie;
     *(void**)((char*)p + 0x18) = (void*)hkConvexListAgent3_updateFilter;
-    *(void**)((char*)p + 0x1c) = (void*)FUN_009bc8c0;
-    *(void**)((char*)p + 0x20) = (void*)FUN_009bc900;
-    *(void**)((char*)p + 0x24) = (void*)FUN_009bc920;
+    *(void**)((char*)p + 0x1c) = (void*)hkConvexListAgent3_calcStatistics;
+    *(void**)((char*)p + 0x20) = (void*)hkConvexListAgent3_invalidateTim;
+    *(void**)((char*)p + 0x24) = (void*)hkConvexListAgent3_warpTime;
     *(void**)((char*)p + 0x4) = (void*)hkConvexListAgent3_destroy;
     *((char*)p + 0x30) = 1;
 }
@@ -225,17 +229,17 @@ void FUN_009bcf00(void* p)
 // ---- family f311
 
 void FUN_009c2a70();
-void FUN_009c3cc0();
-void FUN_009c3590();
-void FUN_00a3ab70();
+void hkpCapsuleTriangleAgent_staticGetPenetrations();
+void hkpCapsuleTriangleAgent_staticGetClosestPoints();
+void hkpIterativeLinearCastAgent_staticLinearCast();
 
 // pdb: hkpCapsuleTriangleAgent::initAgentFunc | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, objrun + bridge(call_gap|objrun) + skyrim(call_seq), high
 void hkpCapsuleTriangleAgent_initAgentFunc(char* p)
 {
     *(void**)(p + 0) = FUN_009c2a70;
-    *(void**)(p + 4) = FUN_009c3cc0;
-    *(void**)(p + 8) = FUN_009c3590;
-    *(void**)(p + 12) = FUN_00a3ab70;
+    *(void**)(p + 4) = hkpCapsuleTriangleAgent_staticGetPenetrations;
+    *(void**)(p + 8) = hkpCapsuleTriangleAgent_staticGetClosestPoints;
+    *(void**)(p + 12) = hkpIterativeLinearCastAgent_staticLinearCast;
     *(char*)(p + 16) = 0;
     *(char*)(p + 17) = 0;
 }

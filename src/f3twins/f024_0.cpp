@@ -218,7 +218,7 @@ void FUN_00d99000()
 }
 
 // pdb: `dynamic atexit destructor for 'SIdvRandomImpl::m_cUniform'' | IdvRandom.obj | fnv360_0822_retail, udata, high
-void FUN_00d9a100()
+void Destroy_SIdvRandomImpl_m_cUniform()
 {
     DAT_01068f90 = &DAT_00ea8054;
 }

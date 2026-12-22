@@ -166,8 +166,9 @@ bhkSphereShape::bhkSphereShape(float radius, bool convert)
 }
 
 // @fnv 0x00a5c050
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiObjectNET::RemoveAllControllers | NiObjectNET.obj | fnv360_0822_retail, call_gap, low
-void NiObjectNET::FUN_00a5c050()
+void NiObjectNET::NiObjectNET_RemoveAllControllers()
 {
     if (m_pControllers)
     {
@@ -319,8 +320,8 @@ struct NiObjectBase
     bool RegisterStreamables(NiStream*);
 };
 // @fnv 0x00a5c180
-// Proposed name (inferred, medium confidence): NiObjectNET::RegisterStreamables
-bool __fastcall FUN_00a5c180(void* thisp, int, NiStream* kStream)
+// name: inferred, medium confidence: NiObjectNET::RegisterStreamables
+bool __fastcall NiObjectNET_RegisterStreamables(void* thisp, int, NiStream* kStream)
 {
     char* self = reinterpret_cast<char*>(thisp);
     VStream* stream = reinterpret_cast<VStream*>(kStream);
@@ -500,7 +501,7 @@ struct CloningProcess
 typedef char _sizecheck_NiCloningProcess[sizeof(CloningProcess) == 16 ? 1 : -1];
 struct FUN_00a5c290_shell : public NiObjectNET
 {
-    void FUN_00a5c290(NiObjectNET*, CloningProcess*);
+    void NiObjectNET_CopyMembers(NiObjectNET*, CloningProcess*);
 };
 
 extern "C" unsigned int __cdecl strlen(const char*);
@@ -576,8 +577,8 @@ struct VObj
 
 // Clones the object's name, extra data and time controller onto pkDest according to the cloning flags in kCloning.
 // @fnv 0x00a5c290
-// Proposed name (inferred, medium confidence): NiObjectNET::CopyMembers
-void FUN_00a5c290_shell::FUN_00a5c290(NiObjectNET* pkDest, CloningProcess* kCloning)
+// name: inferred, medium confidence: NiObjectNET::CopyMembers
+void FUN_00a5c290_shell::NiObjectNET_CopyMembers(NiObjectNET* pkDest, CloningProcess* kCloning)
 {
     char* pcSuffixedName;
     int iNameLen;
@@ -655,13 +656,13 @@ struct ControllerLinkProxy
 };
 struct ControllerOwner : NiObjectNET
 {
-    void FUN_00a5c480(NiTimeController* controller);
+    void NiObjectNET_RemoveController(NiTimeController* controller);
 };
 // Removes controller from the owner's controller list, unlinking it and releasing references, or does nothing if it is not present.
 // @fnv 0x00a5c480
 // pdb: NiObjectNET::RemoveController | NiObjectNET.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pkControl
-void ControllerOwner::FUN_00a5c480(NiTimeController* controller)
+void ControllerOwner::NiObjectNET_RemoveController(NiTimeController* controller)
 {
     if (!controller || !m_pControllers)
         return;
@@ -805,7 +806,7 @@ struct ShortArray
         m_pBase = 0;
         m_ppVirtualMethodTable = &DAT_0109b2d4;
     }
-    void FUN_00a5b790(unsigned int);
+    void NiTArray_SetSize_4(unsigned int);
     void SetEntry(unsigned int, const unsigned short&);
     unsigned short GetAt(unsigned int u) const
     {
@@ -815,12 +816,12 @@ struct ShortArray
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            FUN_00a5b790(index + m_usGrowBy);
+            NiTArray_SetSize_4(index + m_usGrowBy);
         SetEntry(index, x);
     }
 };
 
-void ShortArray::FUN_00a5b790(unsigned int uiMaxSize)
+void ShortArray::NiTArray_SetSize_4(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;
@@ -916,7 +917,7 @@ struct VExtra : NiExtraData
 };
 struct NetEqual : NiObjectNET
 {
-    bool FUN_00a5c820(NiObjectNET*);
+    bool NiObjectNET_IsEqual(NiObjectNET*);
     bool IsSameAs(NiObject*);
 };
 struct CountController : NiTimeController
@@ -926,8 +927,8 @@ struct CountController : NiTimeController
 
 // Compares two NiObjectNET objects by checking name handle, geometry controller extra data, and time controller lists for equality.
 // @fnv 0x00a5c820
-// Proposed name (inferred, medium confidence): NiObjectNET::IsEqual
-bool NetEqual::FUN_00a5c820(NiObjectNET* other)
+// name: inferred, medium confidence: NiObjectNET::IsEqual
+bool NetEqual::NiObjectNET_IsEqual(NiObjectNET* other)
 {
     if (!IsSameAs(other))
         return false;
@@ -1018,7 +1019,7 @@ struct LinkObjectA5 : LinkBaseA5
             DeleteExtraData(index);
         leaveLock(&g_NiObjectNETExtraDataLock);
     }
-    void FUN_00a5c6a0(NiStream& stream);
+    void NiObjectNET_PostLinkObject(NiStream& stream);
 };
 inline bool IsExactTypeA5(const void* type, const LinkExtraA5* object)
 {
@@ -1029,9 +1030,10 @@ inline bool IsExactTypeA5(const void* type, const LinkExtraA5* object)
 }
 // Links the object from the stream, transfers the old-version extra-data chain, and removes entries whose RTTI pointer equals g_ExtraTypeA5.
 // @fnv 0x00a5c6a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiObjectNET::PostLinkObject | NiObjectNET.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: NiObjectNET::RemoveExtraData)
 // pdb params: kStream
-void LinkObjectA5::FUN_00a5c6a0(NiStream& stream)
+void LinkObjectA5::NiObjectNET_PostLinkObject(NiStream& stream)
 {
     LinkBaseA5::LinkObject(stream);
     if (stream.m_uiNifVersion < 0x0500000b)
@@ -1068,13 +1070,13 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_0096ad30(unsigned int uiMaxSize);
-    void FUN_0096ae90(unsigned int uiIndex, char*& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char*& element);
     void SetAtGrow(unsigned int uiIndex, char*& element)
     {
         if (uiIndex >= m_usMaxSize)
-            FUN_0096ad30(uiIndex + m_usGrowBy);
-        FUN_0096ae90(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
     }
     void Add(char*& element)
     {
@@ -1082,8 +1084,8 @@ struct StrArray
     }
 };
 extern int DAT_011f4304;
-char* FUN_00a7d330(int);
-char* FUN_00a7d5e0(const char*, ...);
+char* NiGetViewerString_2(int);
+char* NiGetViewerString_12(const char*, ...);
 struct S
 {
     void* vtbl;
@@ -1094,18 +1096,18 @@ struct S
         return unk08;
     }
     void AppendCameraPathEntries(StrArray* arr);
-    void FUN_00a5ca80(StrArray* arr);
+    void NiObjectNET_GetViewerStrings(StrArray* arr);
 };
 // Appends camera path entries, a string from DAT_011f4304, and a formatted m_kName string to the given StrArray.
 // @fnv 0x00a5ca80
 // pdb: NiObjectNET::GetViewerStrings | NiObjectNET.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void S::FUN_00a5ca80(StrArray* apArray)
+void S::NiObjectNET_GetViewerStrings(StrArray* apArray)
 {
     AppendCameraPathEntries(apArray);
-    char* str = FUN_00a7d330(DAT_011f4304);
+    char* str = NiGetViewerString_2(DAT_011f4304);
     apArray->Add(str);
-    str = FUN_00a7d5e0("m_kName", GetUnk08());
+    str = NiGetViewerString_12("m_kName", GetUnk08());
     apArray->Add(str);
 }
 

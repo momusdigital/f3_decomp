@@ -61,9 +61,9 @@ struct Shared {
     void Release() { if (InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };
 struct Queue {
-    void FUN_0043cb10(Entry* entry);
+    void TESDataHandler_UnloadCell(Entry* entry);
 };
-struct Inner { void FUN_00615340(); };
+struct Inner { void BGSTerrainManager_UnloadAll(); };
 struct Owner { Inner* FUN_00501cc0(); };
 extern int DAT_0106ccd0;
 extern unsigned int DAT_0106cb70;
@@ -98,7 +98,7 @@ struct Pool {
     Entry* TakeA(int i) { Entry* e = unk38[i]; A(i) = 0; return e; }
     Entry* TakeB(unsigned int i) { Entry* e = unk3c[i]; B(i) = 0; return e; }
     Entry*& B(unsigned int i) { return unk3c[i]; }
-    void FUN_004336d0();
+    void TES_SortExteriorBuffer();
     bool FUN_00434d90();
 };
 // pdb: TES::ClearOldestBufferedCell | TES.obj | fnv360_0822_retail, call_gap, low
@@ -112,7 +112,7 @@ bool Pool::FUN_00434d90() {
                 break;
             }
         }
-        FUN_004336d0();
+        TES_SortExteriorBuffer();
         unsigned int n = unk08->size * unk08->size;
         for (unsigned int j = DAT_0106cb70 - 1; j >= n; j--) {
             if (unk3c[j]) {
@@ -159,8 +159,8 @@ bool Pool::FUN_00434d90() {
 check:
     if (!e) return false;
 use:
-    DAT_0106cdcc->FUN_0043cb10(e);
-    if (!unk3c[0] && unk88) unk88->FUN_00501cc0()->FUN_00615340();
+    DAT_0106cdcc->TESDataHandler_UnloadCell(e);
+    if (!unk3c[0] && unk88) unk88->FUN_00501cc0()->BGSTerrainManager_UnloadAll();
     return true;
 }
 }

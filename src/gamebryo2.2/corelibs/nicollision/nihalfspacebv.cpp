@@ -14,8 +14,8 @@ struct NiHalfSpaceBV : NiBoundingVolume
 extern "C" void __cdecl SetFromPlane(const NiBoundingVolume* kABV);
 
 // @fnv 0x00e9cc10
-// Proposed name (inferred, medium confidence): NiHalfSpaceBV::Copy
-void __cdecl FUN_00e9cc10(const NiBoundingVolume* kABV)
+// name: inferred, medium confidence: NiHalfSpaceBV::Copy
+void __cdecl NiHalfSpaceBV_Copy(const NiBoundingVolume* kABV)
 {
     SetFromPlane(kABV + 1);
 }
@@ -42,13 +42,14 @@ struct NiBoundingVolume_SaveHelper
 };
 struct FUN_00e9cb80_Holder
 {
-    void FUN_00e9cb80(NiStream&);
+    void NiHalfSpaceBV_SaveBinary(NiStream&);
 };
 // Saves the bounding volume, sphere and color sub-objects to the stream in sequence.
 // @fnv 0x00e9cb80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiHalfSpaceBV::SaveBinary | NiHalfSpaceBV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_00e9cb80_Holder::FUN_00e9cb80(NiStream& kStream)
+void FUN_00e9cb80_Holder::NiHalfSpaceBV_SaveBinary(NiStream& kStream)
 {
     ((NiBoundingVolume_SaveHelper*)this)->SaveBinary(kStream);
     ((NiSphere*)((char*)this + 4))->SaveBinary(kStream);
@@ -57,7 +58,7 @@ void FUN_00e9cb80_Holder::FUN_00e9cb80(NiStream& kStream)
 
 struct Q
 {
-    bool FUN_00a92660(const Q&) const;
+    bool NiColorA_OperatorEquals(const Q&) const;
 };
 struct BVProxy
 {
@@ -78,7 +79,7 @@ int Holder00e9cc20::MatchesBoundingVolume(const NiBoundingVolume& kABV) const
     if (reinterpret_cast<const BVProxy&>(kABV)._f3() == 5)
     {
         if (reinterpret_cast<const Q*>(reinterpret_cast<const char*>(&kABV) + 4)
-                ->FUN_00a92660(*reinterpret_cast<const Q*>(reinterpret_cast<const char*>(this) + 4)))
+                ->NiColorA_OperatorEquals(*reinterpret_cast<const Q*>(reinterpret_cast<const char*>(this) + 4)))
             return 1;
     }
     return 0;
@@ -162,14 +163,15 @@ struct NiHalfSpaceBV : NiObject
     NiPlane m_kHalfSpacePlane;
     char pad[15];
     NiPoint3 m_kCenter;
-    void FUN_00e9cb50(NiStream&);
+    void NiHalfSpaceBV_LoadBinary(NiStream&);
 };
 
 // Links the object to the stream, then loads the plane and center point from the stream.
 // @fnv 0x00e9cb50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiHalfSpaceBV::LoadBinary | NiHalfSpaceBV.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: kStream
-void NiHalfSpaceBV::FUN_00e9cb50(NiStream& stream)
+void NiHalfSpaceBV::NiHalfSpaceBV_LoadBinary(NiStream& stream)
 {
     NiObject::LinkObject(stream);
     m_kHalfSpacePlane.LoadBinary(stream);
@@ -185,7 +187,7 @@ struct PlaneInput
 struct NormalProxy
 {
     float x, y, z;
-    float FUN_00457910();
+    float NiPoint3_UnitizeGetLength_2();
 };
 struct HalfSpaceProxy : NiHalfSpaceBV
 {
@@ -199,7 +201,7 @@ void HalfSpaceProxy::SetFromPlane(const PlaneInput* apPlane)
 {
     NormalProxy normalized = *reinterpret_cast<const NormalProxy*>(&apPlane->normal);
     const double originalDistance = apPlane->distance;
-    float adjustedDistance = static_cast<float>(originalDistance / normalized.FUN_00457910());
+    float adjustedDistance = static_cast<float>(originalDistance / normalized.NiPoint3_UnitizeGetLength_2());
     normal = normalized;
     distance = adjustedDistance;
 }
@@ -257,8 +259,8 @@ static float Dot(const V3& l, const V3& r)
     return l.x * r.x + l.y * r.y + l.z * r.z;
 }
 // @fnv 0x00e9cf50
-// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceCapsuleTestIntersect
-bool __cdecl FUN_00e9cf50(float afScale, PA* apPlane, V3* apStart, PB* b, V3* apEnd)
+// name: inferred, medium confidence (two separate readings agree): NiHalfSpaceBV::HalfSpaceCapsuleTestIntersect
+bool __cdecl NiHalfSpaceBV_HalfSpaceCapsuleTestIntersect(float afScale, PA* apPlane, V3* apStart, PB* b, V3* apEnd)
 {
     float dist = Dot(b->u, apPlane->n);
     dist = dist - apPlane->d;
@@ -466,8 +468,8 @@ struct HalfSpaceBV
 };
 
 // @fnv 0x00e9d070
-// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceHalfSpaceTestIntersect
-bool __cdecl FUN_00e9d070(float fT, HalfSpaceBV* a, Pt3* p0, HalfSpaceBV* b, Pt3* p1)
+// name: inferred, medium confidence (two separate readings agree): NiHalfSpaceBV::HalfSpaceHalfSpaceTestIntersect
+bool __cdecl NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect(float fT, HalfSpaceBV* a, Pt3* p0, HalfSpaceBV* b, Pt3* p1)
 {
     const Pt3& na = a->m_kPlaneNormal;
     const Pt3& nb = b->m_kPlaneNormal;
@@ -529,8 +531,8 @@ class SweepPlane
 };
 
 // @fnv 0x00e9e2c0
-// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceTriFindIntersect
-bool __cdecl FUN_00e9e2c0(float fRadius, const SweepPlane& akPlane, const SweepPoint& kStart, const SweepPoint& kP0,
+// name: inferred, medium confidence (two separate readings agree): NiHalfSpaceBV::HalfSpaceTriFindIntersect
+bool __cdecl NiHalfSpaceBV_HalfSpaceTriFindIntersect(float fRadius, const SweepPlane& akPlane, const SweepPoint& kStart, const SweepPoint& kP0,
                           const SweepPoint& kP1, const SweepPoint& kP2, const SweepPoint& kEnd, float& fTime,
                           SweepPoint& kIntersect, bool bCalcNormals, SweepPoint& akNormal, SweepPoint& akPlaneNormal)
 {
@@ -1140,8 +1142,8 @@ class S9d540_BoxBV
 
 // Tests a moving box against a half-space plane and writes a contact time, point, and optional normals.
 // @fnv 0x00e9d540
-// Proposed name (inferred, low confidence): NiHalfSpaceBV::HalfSpaceBoxFindIntersect
-bool __cdecl FUN_00e9d540(float fTime, const S9d540_HalfSpaceBV& kBV0, const S9d540_Pt& kV0, const S9d540_BoxBV& kBV1,
+// name: inferred, medium confidence (two separate readings agree): NiHalfSpaceBV::HalfSpaceBoxFindIntersect
+bool __cdecl NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float fTime, const S9d540_HalfSpaceBV& kBV0, const S9d540_Pt& kV0, const S9d540_BoxBV& kBV1,
                           const S9d540_Pt& kV1, float& fIntrTime, S9d540_Pt& kIntrPt, bool bCalcNormals,
                           S9d540_Pt& akNormal0, S9d540_Pt& akNormal1)
 {

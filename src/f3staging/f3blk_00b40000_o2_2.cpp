@@ -115,7 +115,7 @@ void Switch576::FUN_00b576a0(unsigned int kind)
 }   // namespace f3m_00b576a0
 
 // @f3 0x00b47530
-// Proposed name (inferred, medium confidence): HairShaderProperty::GetRenderPasses
+// name: inferred, medium confidence: HairShaderProperty::GetRenderPasses
 namespace f3m_00b47530 {
 struct TlsBlock_t {
 
@@ -1277,13 +1277,13 @@ struct S3e40_Passes
 
     int count;
 
-    void FUN_00b2c0b0(S3e40_Geom*, unsigned short, bool, unsigned char, S3e40_Light*, S3e40_Light*, S3e40_Light*,
+    void BSShaderProperty_RenderPassArray_Add(S3e40_Geom*, unsigned short, bool, unsigned char, S3e40_Light*, S3e40_Light*, S3e40_Light*,
 
                       S3e40_Light*);
 
 };
 
-S3e40_View* __cdecl FUN_00ad5a50();
+S3e40_View* __cdecl BSShaderManager_GetAccumulator();
 
 float __cdecl FUN_00401e20(float, float);
 
@@ -1439,17 +1439,17 @@ struct S3e40_Shader
 
     unsigned short FUN_00af3490();
 
-    S3e40_Light* FUN_00af32e0(int*);
+    S3e40_Light* BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(int*);
 
     S3e40_Light* FUN_00af33d0(int*);
 
-    void FUN_00424200(unsigned int, bool);
+    void BSShaderProperty_SetFlag(unsigned int, bool);
 
     void BSShaderPPLightingProperty_AddDepthMapPass_2x(S3e40_Geom*, bool, bool, S3e40_Light*);
 
-    void FUN_00b5bf20(S3e40_Geom*, unsigned short*, bool, bool*, int);
+    void BSShaderPPLightingProperty_AddTextureEffectPass_1x(S3e40_Geom*, unsigned short*, bool, bool*, int);
 
-    S3e40_Light* FUN_00b47530(S3e40_Geom* geom, unsigned int subType, S3e40_Count counter, int passType,
+    S3e40_Light* HairShaderProperty_GetRenderPasses(S3e40_Geom* geom, unsigned int subType, S3e40_Count counter, int passType,
 
                               S3e40_Light* preferred, bool insert);
 
@@ -1465,7 +1465,7 @@ __forceinline bool S3e40_Less(const float& a, const double& b)
 
 // @fnv 0x00bc3e40
 
-S3e40_Light* S3e40_Shader::FUN_00b47530(S3e40_Geom* geom, unsigned int subType, S3e40_Count counter, int passType,
+S3e40_Light* S3e40_Shader::HairShaderProperty_GetRenderPasses(S3e40_Geom* geom, unsigned int subType, S3e40_Count counter, int passType,
 
                                         S3e40_Light* preferred, bool insert)
 
@@ -1539,7 +1539,7 @@ regular:
 
 
 
-        S3e40_Light* sceneLight = FUN_00ad5a50()->root->currentLight;
+        S3e40_Light* sceneLight = BSShaderManager_GetAccumulator()->root->currentLight;
 
         if (FUN_00af3490() == 0)
 
@@ -1549,7 +1549,7 @@ regular:
 
             {
 
-                passes->FUN_00b2c0b0(geom, 0xc1, true, 1, sceneLight, 0, 0, 0);
+                passes->BSShaderProperty_RenderPassArray_Add(geom, 0xc1, true, 1, sceneLight, 0, 0, 0);
 
                 SetFlag(0x80, false);
 
@@ -1577,7 +1577,7 @@ regular:
 
             passType = 0;
 
-            S3e40_Light* __restrict primary = FUN_00af32e0(&passType);
+            S3e40_Light* __restrict primary = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&passType);
 
             {
 
@@ -1727,7 +1727,7 @@ regular:
 
                                 SetFlag(0x100, true);
 
-                                FUN_00424200(0x29, primary != 0);
+                                BSShaderProperty_SetFlag(0x29, primary != 0);
 
                             }
 
@@ -1753,7 +1753,7 @@ regular:
 
                 if (insert == true)
 
-                    passes->FUN_00b2c0b0(geom, 0xc2, true, 3, work.first, secondLight, secondary, 0);
+                    passes->BSShaderProperty_RenderPassArray_Add(geom, 0xc2, true, 3, work.first, secondLight, secondary, 0);
 
                 else
 
@@ -1787,7 +1787,7 @@ regular:
 
         bool changed = true;
 
-        FUN_00b5bf20(geom, counter.ptr, insert, &changed, 0);
+        BSShaderPPLightingProperty_AddTextureEffectPass_1x(geom, counter.ptr, insert, &changed, 0);
 
     }
 

@@ -11,7 +11,7 @@ int __cdecl NiSprintf(char*, unsigned int, const char*, ...);
 // @fnv 0x00eacef0
 // pdb: NiCollisionData::GetViewerString | NiCollisionData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix, eMode
-char* __stdcall FUN_00eacef0(const char* pcPrefix, unsigned int eMode)
+char* __stdcall NiCollisionData_GetViewerString(const char* pcPrefix, unsigned int eMode)
 {
     char* pString;
     unsigned int uiBufferSize;
@@ -111,7 +111,7 @@ void NiCollisionData::SetBoundingVolume(NiBoundingVolume* pkBV)
 }
 }  // namespace fnv_00eace50
 
-extern void* __cdecl FUN_00e9cab0(void*);
+extern void* __cdecl NiBoundingVolume_CreateFromStream(void*);
 struct FUN_00eace50_shell
 {
     void __thiscall SetBoundingVolume(void*);
@@ -140,7 +140,7 @@ void __thiscall FUN_00eaceb0_shell::AssignFromSource(void* pSource)
     m_24 = *(void**)((char*)pSource + 4);
     if (*(int*)((char*)pSource + 8))
     {
-        void* bv = FUN_00e9cab0(*(void**)((char*)pSource + 12));
+        void* bv = NiBoundingVolume_CreateFromStream(*(void**)((char*)pSource + 12));
         ((FUN_00eace50_shell*)this)->SetBoundingVolume(bv);
     }
 }
@@ -190,10 +190,10 @@ struct NiCollisionData
     void* m_pCollisionObject;
     char _38[8];
     void* m_pWorldVertices;
-    void FUN_00aa1000(NiCollisionData*, CloningProcess&);
+    void NiInterpolator_CopyMembers(NiCollisionData*, CloningProcess&);
     void SetBoundingVolume(NiBoundingVolume*);
-    void FUN_00ead1e0();
-    void FUN_00ead250();
+    void NiCollisionData_CreateWorldVertices();
+    void NiCollisionData_UpdateWorldVertices();
     void CreateTriData(int);
     void CloneCollisionData(NiCollisionData*, CloningProcess&);
 };
@@ -202,7 +202,7 @@ struct NiCollisionData
 // pdb params: pkDest, kCloning
 void NiCollisionData::CloneCollisionData(NiCollisionData* pkDest, CloningProcess& kCloning)
 {
-    FUN_00aa1000(pkDest, kCloning);
+    NiInterpolator_CopyMembers(pkDest, kCloning);
     pkDest->m_ePropagationMode = m_ePropagationMode;
     pkDest->m_eCollisionMode = m_eCollisionMode;
     if (m_pkModelABV)
@@ -211,8 +211,8 @@ void NiCollisionData::CloneCollisionData(NiCollisionData* pkDest, CloningProcess
     {
         if (!pkDest->m_pWorldVertices)
         {
-            pkDest->FUN_00ead1e0();
-            pkDest->FUN_00ead250();
+            pkDest->NiCollisionData_CreateWorldVertices();
+            pkDest->NiCollisionData_UpdateWorldVertices();
         }
         pkDest->CreateTriData(1);
     }
@@ -247,11 +247,11 @@ struct NiCollisionObject
 struct NiCollisionData : NiCollisionObject
 {
     int m_eCollisionMode;
-    void FUN_00ead330(NiAVObject* pkSceneObject);
+    void SetSceneGraphObject(NiAVObject* pkSceneObject);
 };
 // @fnv 0x00ead330
-// Proposed name (inferred, medium confidence): NiCollisionData::SetSceneGraphObject
-void NiCollisionData::FUN_00ead330(NiAVObject* pkSceneObject)
+// name: inferred, medium confidence: NiCollisionData::SetSceneGraphObject
+void NiCollisionData::SetSceneGraphObject(NiAVObject* pkSceneObject)
 {
     SetSceneObject(pkSceneObject);
     int iMode = m_eCollisionMode;
@@ -301,12 +301,12 @@ struct NiCollisionData : NiCollisionObject
 {
     unsigned char _padC[0x1C];
     int m_eCollisionMode;
-    void FUN_00ead760(NiStream&);
+    void NiCollisionData_LinkObject(NiStream&);
 };
 // @fnv 0x00ead760
 // pdb: NiCollisionData::LinkObject | NiCollisionData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-void NiCollisionData::FUN_00ead760(NiStream& kStream)
+void NiCollisionData::NiCollisionData_LinkObject(NiStream& kStream)
 {
     NiCollisionObject::LinkObject(kStream);
     if (kStream.m_uiNifVersion < 0x0A000110)
@@ -380,12 +380,12 @@ struct NiCollisionData
     virtual void v23();
     virtual void v24();
     virtual void VirtAt64(StrArr*);
-    void FUN_00a81100(StrArr*);
+    void NiObject_GetViewerStrings(StrArr*);
     void FUN_00ead870(StrArr*);
 };
 }  // namespace fnv_00ead870
 
-// FUN_00eacd00 - forwards its single argument to the collection's stream
+// BSMultiBoundShape_RegisterStreamables - forwards its single argument to the collection's stream
 // writer and reports the writer's byte sized result as a bool.
 //
 // Original body (18 bytes):
@@ -404,7 +404,7 @@ extern "C" unsigned char __stdcall MyColl_WriteToStream(void* pStream);
 // @fnv 0x00eacd00
 // pdb: BSMultiBoundShape::RegisterStreamables | BSMultiBoundShape.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-bool __stdcall FUN_00eacd00(void* pStream)
+bool __stdcall BSMultiBoundShape_RegisterStreamables(void* pStream)
 {
     return MyColl_WriteToStream(pStream);
 }
@@ -476,12 +476,12 @@ extern unsigned char DAT_011f6238;
 
 struct FUN_00aa4060_shell
 {
-    void __thiscall FUN_00aa4060(unsigned int);
+    void __thiscall MemoryManager_Deallocate(unsigned int);
 };
 
 struct FUN_00a80fc0_shell
 {
-    void __thiscall FUN_00a80fc0();
+    void __thiscall NiCollisionObject_Destructor();
 };
 
 struct SpawnedObj
@@ -521,8 +521,8 @@ void FUN_00eacde0_cls::FUN_00eacde0()
 {
     unsigned int a = m_40;
     m_00 = &DAT_010f18bc;
-    ((FUN_00aa4060_shell*)&DAT_011f6238)->FUN_00aa4060(a);
-    ((FUN_00aa4060_shell*)&DAT_011f6238)->FUN_00aa4060(m_44);
+    ((FUN_00aa4060_shell*)&DAT_011f6238)->MemoryManager_Deallocate(a);
+    ((FUN_00aa4060_shell*)&DAT_011f6238)->MemoryManager_Deallocate(m_44);
     if (m_2c != 0)
     {
         m_2c->v08(1);
@@ -536,7 +536,7 @@ void FUN_00eacde0_cls::FUN_00eacde0()
         m_34->v00(1);
     }
     m_34 = 0;
-    ((FUN_00a80fc0_shell*)this)->FUN_00a80fc0();
+    ((FUN_00a80fc0_shell*)this)->NiCollisionObject_Destructor();
 }
 
 extern void(__cdecl* g_011aa050)(unsigned short, unsigned int, void*, void*);
@@ -719,13 +719,13 @@ struct S_00ead250
     void* unk44;
     unsigned char unk48;
 
-    void FUN_00ead250();
+    void NiCollisionData_UpdateWorldVertices();
 };
 
 // If unk08's m18() result is non-null and unk40 and unk48 are set, calls g_011aa050 with the second object's unk20 and m90() and clears unk48.
 // @fnv 0x00ead250
 // pdb: NiCollisionData::UpdateWorldVertices | NiCollisionData.obj | fnv360_0822_retail, call_seq, medium
-void S_00ead250::FUN_00ead250()
+void S_00ead250::NiCollisionData_UpdateWorldVertices()
 {
     S_00ead250_First* first = unk08;
 
@@ -1292,7 +1292,7 @@ struct Obj_ead
     virtual int v06();
 };
 
-Obj_ead* __cdecl FUN_00e9cab0(NiStreamImpl& stream);
+Obj_ead* __cdecl NiBoundingVolume_CreateFromStream(NiStreamImpl& stream);
 
 struct FUN_00ead670_cls
 {
@@ -1302,7 +1302,7 @@ struct FUN_00ead670_cls
     Obj_ead* m_pkObj;
     int m_i30;
 
-    void FUN_00a80fd0(NiStreamImpl& stream);
+    void BSMultiBound_LoadBinary(NiStreamImpl& stream);
     void LoadFromStream(NiStreamImpl& stream);
 };
 
@@ -1312,7 +1312,7 @@ struct FUN_00ead670_cls
 // pdb params: kStream
 void FUN_00ead670_cls::LoadFromStream(NiStreamImpl& stream)
 {
-    FUN_00a80fd0(stream);
+    BSMultiBound_LoadBinary(stream);
     if (stream.GetFileVersion() >= 0x0A000106)
     {
         m_i24 = LoadValue<int>(stream);
@@ -1326,7 +1326,7 @@ void FUN_00ead670_cls::LoadFromStream(NiStreamImpl& stream)
     ReadBinaryValue(stream, bHasObject);
     if (bHasObject)
     {
-        m_pkObj = FUN_00e9cab0(stream);
+        m_pkObj = NiBoundingVolume_CreateFromStream(stream);
         m_i30 = m_pkObj->v06();
     }
 }
@@ -1553,7 +1553,7 @@ class EAD7B0Base
 class EAD7B0Object : public EAD7B0Base
 {
   public:
-    void FUN_00ead7b0(EAD7B0Stream& kStream);
+    void NiCollisionData_SaveBinary(EAD7B0Stream& kStream);
 
     int m_iValue0;
     int m_iValue1;
@@ -1564,7 +1564,7 @@ class EAD7B0Object : public EAD7B0Base
 // @fnv 0x00ead7b0
 // pdb: NiCollisionData::SaveBinary | NiCollisionData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-void EAD7B0Object::FUN_00ead7b0(EAD7B0Stream& kStream)
+void EAD7B0Object::NiCollisionData_SaveBinary(EAD7B0Stream& kStream)
 {
     SaveBinaryBase(kStream);
     EAD7B0SaveBinary(kStream, m_iValue0);
@@ -1580,7 +1580,7 @@ void EAD7B0Object::FUN_00ead7b0(EAD7B0Stream& kStream)
     }
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct FUN_00eacd60_shell
 {
@@ -1590,16 +1590,17 @@ struct FUN_00eacd60_shell
 struct FUN_00eada20_cls
 {
     void __thiscall CloneCollisionData(void* a, void* b);
-    void* __thiscall FUN_00eada20(void* arg);
+    void* __thiscall NiCollisionData_CreateClone(void* arg);
 };
 
 // @fnv 0x00eada20
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCollisionData::CreateClone | NiCollisionData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kCloning
-void* __thiscall FUN_00eada20_cls::FUN_00eada20(void* arg)
+void* __thiscall FUN_00eada20_cls::NiCollisionData_CreateClone(void* arg)
 {
     void* result;
-    void* mem = FUN_00aa13e0(0x50);
+    void* mem = NiMemObject_OperatorNew(0x50);
     if (mem != 0)
     {
         result = ((FUN_00eacd60_shell*)mem)->FUN_00eacd60();
@@ -1621,7 +1622,7 @@ struct NiPoint3b
 
 struct M_004b4500
 {
-    NiPoint3b FUN_004b4500(const NiPoint3* pkPoint);
+    NiPoint3b NiMatrix3_OperatorMultiply_2(const NiPoint3* pkPoint);
 };
 
 struct NiTransform : M_004b4500
@@ -1747,11 +1748,11 @@ void NiCollDataStandIn::UpdateCollision(NiAVObjectStandIn* pkObject)
             if (pkData)
             {
                 m_kWorldVelocity =
-                    pkData->m_kWorldVelocity + pkParent->m_kWorldSpaceTransform.FUN_004b4500((const NiPoint3*)&m_kLocalVelocity);
+                    pkData->m_kWorldVelocity + pkParent->m_kWorldSpaceTransform.NiMatrix3_OperatorMultiply_2((const NiPoint3*)&m_kLocalVelocity);
             }
             else
             {
-                m_kWorldVelocity = pkParent->m_kWorldSpaceTransform.FUN_004b4500((const NiPoint3*)&m_kLocalVelocity);
+                m_kWorldVelocity = pkParent->m_kWorldSpaceTransform.NiMatrix3_OperatorMultiply_2((const NiPoint3*)&m_kLocalVelocity);
             }
         }
         else
@@ -1784,9 +1785,9 @@ struct StrArr
 struct NiPoint3Viewer
 {
     float x, y, z;
-    char* FUN_00a59af0(const char* pcPrefix);
+    char* NiPoint3_GetViewerString(const char* pcPrefix);
 };
-char* FUN_00a7d330(char* pcText);
+char* NiGetViewerString_2(char* pcText);
 struct NiCollisionModel
 {
     virtual void Unk_00();
@@ -1817,26 +1818,26 @@ struct FUN_00ead8d0_shell : FUN_00a81160_base
     unsigned int m_eCollisionMode;
     NiCollisionModel* m_pkModelABV;
     char* FormatName(const char* pcPrefix, unsigned int eMode);
-    char* FUN_00eacef0(const char* pcPrefix, unsigned int eMode);
-    void FUN_00ead8d0(StrArr* pkStrings);
+    char* NiCollisionData_GetViewerString(const char* pcPrefix, unsigned int eMode);
+    void NiCollisionData_AddViewerStrings(StrArr* pkStrings);
 };
 
 // Appends viewer strings for propagation/collision modes, the ABV model and local/world velocities to pkStrings.
 // @f3 0x00810610
 // pdb: NiCollisionData::AddViewerStrings | NiCollisionData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00ead8d0_shell::FUN_00ead8d0(StrArr* pkStrings)
+void FUN_00ead8d0_shell::NiCollisionData_AddViewerStrings(StrArr* pkStrings)
 {
     WriteToStream(pkStrings);
-    pkStrings->Add(FUN_00a7d330((char*)g_0126fab4));
+    pkStrings->Add(NiGetViewerString_2((char*)g_0126fab4));
     unsigned int propagationMode = m_ePropagationMode;
     pkStrings->Add(FormatName("m_ePropagationMode", propagationMode));
     unsigned int collisionMode = m_eCollisionMode;
-    pkStrings->Add(FUN_00eacef0("m_eCollisionMode", collisionMode));
+    pkStrings->Add(NiCollisionData_GetViewerString("m_eCollisionMode", collisionMode));
     if (m_pkModelABV)
         m_pkModelABV->GetViewerStrings("m_pkModelABV->Type", pkStrings);
-    pkStrings->Add(m_kLocalVelocity.FUN_00a59af0("m_kLocalVelocity"));
-    pkStrings->Add(m_kWorldVelocity.FUN_00a59af0("m_kWorldVelocity"));
+    pkStrings->Add(m_kLocalVelocity.NiPoint3_GetViewerString("m_kLocalVelocity"));
+    pkStrings->Add(m_kWorldVelocity.NiPoint3_GetViewerString("m_kWorldVelocity"));
 }
 
 
@@ -1997,11 +1998,11 @@ struct Target
     unsigned char m_49;
     unsigned short pointCount;
     unsigned short geomFlags;
-    void FUN_00ead1e0();
+    void NiCollisionData_CreateWorldVertices();
 };
 // @fnv 0x00ead1e0
 // pdb: NiCollisionData::CreateWorldVertices | NiCollisionData.obj | fnv360_0822_retail, call_seq, medium
-void Target::FUN_00ead1e0()
+void Target::NiCollisionData_CreateWorldVertices()
 {
     if (node)
     {

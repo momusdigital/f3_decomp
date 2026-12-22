@@ -231,13 +231,14 @@ struct ImageSpaceEffectFourTexturePass
     int unk54;
     int unk58;
     bool unk5C;
-    bool FUN_00ba4270(int a1);
+    bool ImageSpaceEffectBlur_UpdateParams(int a1);
 };
 
 // @fnv 0x00ba4270
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceEffectBlur::UpdateParams | ImageSpaceEffectBlur.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pParam
-bool ImageSpaceEffectFourTexturePass::FUN_00ba4270(int a1)
+bool ImageSpaceEffectFourTexturePass::ImageSpaceEffectBlur_UpdateParams(int a1)
 {
     float m_fGlyphWidthInPixels = (float)unk28.GetAt(2)->GetTexture()->GetRenderedWidth();
     float m_fGlyphExtent = (float)unk28.GetAt(1)->GetTexture()->GetRenderedHeight();

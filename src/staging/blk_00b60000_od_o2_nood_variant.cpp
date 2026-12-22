@@ -334,7 +334,7 @@ struct ClipManager
 {
     unsigned int unk000, unk004, unk008, unk00c, unk010, unk014;
     ClipRenderData* renderer;
-    void FUN_00b7be00(unsigned int state);
+    void ShadowLightShader_SetupGeometryConstants_SimpleShadowClipPlanes(unsigned int state);
 };
 extern ClipMatrix* __stdcall FUN_00ee6dda(ClipMatrix*, float*, const ClipMatrix*);
 extern ClipPlane16* __stdcall FUN_00ee6dce(ClipPlane16*, const ClipPlane16*);
@@ -342,13 +342,14 @@ extern ClipPlane16* __stdcall FUN_00ee6dc8(ClipPlane16*, const ClipPlane16*, con
 extern "C" void* __cdecl FUN_00ec44d0(void*, const void*, unsigned int);
 
 // @f3 0x00afe7a0
+// name: medium confidence, the symbol link and a separate reading agree
 extern ClipMatrix* __stdcall FUN_00c20844(ClipMatrix*, float*, const ClipMatrix*);
 extern ClipPlane16* __stdcall FUN_00c20838(ClipPlane16*, const ClipPlane16*);
 extern ClipPlane16* __stdcall FUN_00c20832(ClipPlane16*, const ClipPlane16*, const ClipMatrix*);
 extern ClipRenderer* DAT_0108f048;
 // pdb: ShadowLightShader::SetupGeometryConstants_SimpleShadowClipPlanes | ShadowLightShader.obj | fnv360_0822_retail, call_gap, low
 // pdb params: epass
-void ClipManager::FUN_00b7be00(unsigned int state)
+void ClipManager::ShadowLightShader_SetupGeometryConstants_SimpleShadowClipPlanes(unsigned int state)
 {
     if (state >= 0x231 && state <= 0x234)
     {
@@ -693,7 +694,7 @@ extern D3DXVECTOR4 DAT_011fd9b8;
 extern D3DXVECTOR4 DAT_011fd9c8;
 extern D3DXVECTOR4 DAT_011fd9d8;
 
-BSFogProperty* FUN_00b55520(int iType);
+BSFogProperty* BSShaderManager_GetFogProperty(int iType);
 
 class BSShaderPass
 {
@@ -713,10 +714,11 @@ class BSShaderPass
     NiD3DShaderConstantMap* m_pkPixelConstantMap;
     NiD3DShaderConstantMap* m_pkVertexConstantMap;
 
-    void FUN_00b7b450(unsigned int uiPass);
+    void ShadowLightShader_SetupPassConstants(unsigned int uiPass);
 };
 
 // @f3 0x00afddc0
+// name: medium confidence, the symbol link and a separate reading agree
 extern NiShaderConstantMapEntry* DAT_01174958[22];
 extern NiShaderConstantMapEntry* DAT_011749b0[22];
 extern NiShaderConstantMapEntry* DAT_01174978;
@@ -725,7 +727,7 @@ extern RendererData* DAT_01091980;
 extern D3DXVECTOR4 DAT_01170000, DAT_01170010, DAT_00f73210, DAT_01173738, DAT_01173748, DAT_01173758;
 // pdb: ShadowLightShader::SetupPassConstants | ShadowLightShader.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: auiCurrentPass
-void BSShaderPass::FUN_00b7b450(unsigned int uiPass)
+void BSShaderPass::ShadowLightShader_SetupPassConstants(unsigned int uiPass)
 {
     if (uiPass == 0x250 || uiPass == 0x251)
         return;
@@ -761,7 +763,7 @@ void BSShaderPass::FUN_00b7b450(unsigned int uiPass)
 
     if (DAT_01174978->m_bEnableState)
     {
-        BSFogProperty* pkFog = FUN_00b55520(DAT_011f91c4);
+        BSFogProperty* pkFog = BSShaderManager_GetFogProperty(DAT_011f91c4);
         if (pkFog)
         {
             float fNear = pkFog->m_fNearPlane;

@@ -3,57 +3,57 @@
 // ---- family f547
 // Compiler-made start-up code in this file: 7 functions that set static variables, 2 builders of static objects.
 
-int __cdecl FUN_00921850(int, int, int, int);
+int __cdecl hkColor_rgbFromChars(int, int, int, int);
 extern int DAT_01169800;
 
 // pdb: `dynamic initializer for 'HK_SHAPE_DISPLAY_VIEWER_DEFAULT_OBJECT_COLOR'' | hkpShapeDisplayViewer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void FUN_00d7e4a0()
+void Init_HK_SHAPE_DISPLAY_VIEWER_DEFAULT_OBJECT_COLOR()
 {
-    DAT_01169800 = FUN_00921850(240, 240, 240, 255);
+    DAT_01169800 = hkColor_rgbFromChars(240, 240, 240, 255);
 }
 
 // ---- family f548
 
-int FUN_00921850(int, int, int, int);
+int hkColor_rgbFromChars(int, int, int, int);
 extern int DAT_01169804;
 
 // pdb: `dynamic initializer for 'HK_SHAPE_DISPLAY_VIEWER_DEFAULT_FIXED_OBJECT_COLOR'' | hkpShapeDisplayViewer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-void FUN_00d7e4d0()
+void Init_HK_SHAPE_DISPLAY_VIEWER_DEFAULT_FIXED_OBJECT_COLOR()
 {
-    DAT_01169804 = FUN_00921850(0x78, 0x78, 0x78, 0xff);
+    DAT_01169804 = hkColor_rgbFromChars(0x78, 0x78, 0x78, 0xff);
 }
 
 // ---- family f549
 
-int __cdecl FUN_00921850(int, int, int, int);
+int __cdecl hkColor_rgbFromChars(int, int, int, int);
 extern int DAT_01169810;
 
 // pdb: `dynamic initializer for 'HK_DEFAULT_SWEPT_TRANSFORM_COLOR_T1'' | hkpSweptTransformDisplayViewer.obj | fnv360_0822_debug, objrun_open, low, conflict (bridge: `dynamic initializer for 'HK_DEFAULT_PHANTOM_COLOR'')
 void FUN_00d7e4f0()
 {
-    DAT_01169810 = FUN_00921850(240, 200, 0, 200);
+    DAT_01169810 = hkColor_rgbFromChars(240, 200, 0, 200);
 }
 
 // ---- family f550
 
-int __cdecl FUN_00921850(int, int, int, int);
+int __cdecl hkColor_rgbFromChars(int, int, int, int);
 extern int DAT_0116982c;
 
 // pdb: `dynamic initializer for 'HK_DEFAULT_OBJECT_COLOR'' | hkpConvexRadiusViewer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 void FUN_00d7e530()
 {
-    DAT_0116982c = FUN_00921850(140, 240, 140, 140);
+    DAT_0116982c = hkColor_rgbFromChars(140, 240, 140, 140);
 }
 
 // ---- family f551
 
-int __cdecl FUN_00921850(int, int, int, int);
+int __cdecl hkColor_rgbFromChars(int, int, int, int);
 extern int DAT_01169830;
 
 // pdb: `dynamic initializer for 'HK_DEFAULT_FIXED_OBJECT_COLOR'' | hkpConvexRadiusViewer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 void FUN_00d7e560()
 {
-    DAT_01169830 = FUN_00921850(70, 200, 70, 140);
+    DAT_01169830 = hkColor_rgbFromChars(70, 200, 70, 140);
 }
 
 // ---- family f552
@@ -66,7 +66,7 @@ void __cdecl FUN_00d99670();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
 
 // pdb: `dynamic initializer for 'BSShaderManager::pspShader'' | BSShaderManager.obj | fnv360_0822_retail, objrun, high
-void FUN_00d83c40()
+void Init_BSShaderManager_pspShader()
 {
     FUN_00c01f76(&ARG_0116f338, 4, 35, FUN_004280b0, FUN_00424aa0);
     FUN_00c00d1f(FUN_00d99670);

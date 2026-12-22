@@ -23,28 +23,28 @@ struct TransformMatrix
     float m00, m01, m02;
     float m10, m11, m12;
     float m20, m21, m22;
-    bool FUN_004d9ae0(const TransformMatrix& other) const;
+    bool NiMatrix3_OperatorEquals(const TransformMatrix& other) const;
 };
 struct TransformPoint
 {
     float x, y, z;
-    bool FUN_00439090(const TransformPoint& other) const;
+    bool NiPoint3_OperatorNotEquals(const TransformPoint& other) const;
 };
 struct Transform3D
 {
     TransformMatrix rotation;
     TransformPoint translation;
     float scale;
-    unsigned int FUN_00a86c30(const Transform3D& other) const;
+    unsigned int NiTransform_OperatorNotEquals(const Transform3D& other) const;
 };
 // @fnv 0x00a86c30
 // pdb: NiTransform::operator!= | NiTransform.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: xform
-unsigned int Transform3D::FUN_00a86c30(const Transform3D& other) const
+unsigned int Transform3D::NiTransform_OperatorNotEquals(const Transform3D& other) const
 {
-    if (rotation.FUN_004d9ae0(other.rotation))
+    if (rotation.NiMatrix3_OperatorEquals(other.rotation))
     {
-        if (!translation.FUN_00439090(other.translation))
+        if (!translation.NiPoint3_OperatorNotEquals(other.translation))
         {
             if (scale == other.scale)
                 return false;
@@ -60,7 +60,7 @@ struct TransformRotationSaver : ThreeByThreeMatrix
 
 struct TransformTranslationSaver : NiPoint3
 {
-    void FUN_00a69780(NiStream& stream);
+    void NiColor_SaveBinary(NiStream& stream);
 };
 
 struct TransformBinaryOutput : NiBinaryStream
@@ -88,6 +88,6 @@ struct TransformSaver : NiTransform
 void TransformSaver::NiTransform_SaveBinary(NiStream& stream)
 {
     static_cast<TransformRotationSaver&>(m_kOrientation).NiMatrix3_SaveBinary(&stream);
-    static_cast<TransformTranslationSaver&>(m_kTranslation).FUN_00a69780(stream);
+    static_cast<TransformTranslationSaver&>(m_kTranslation).NiColor_SaveBinary(stream);
     static_cast<TransformOutputStream&>(stream).output->SaveScale(&m_fScale);
 }

@@ -5,6 +5,7 @@
 
 // Walks a linked list from self while the node's first ushort is at least 0x17, OR-ing each node's FUN_00d22090(a, b) result and returning it.
 // @f3 0x009a1f20
+// name: medium confidence, the symbol link and a separate reading agree
 struct ConstraintNode {
     unsigned short type, unk02;
     unsigned int unk04, unk08, unk0c, unk10;
@@ -12,7 +13,7 @@ struct ConstraintNode {
     int FUN_009a1ee0(void* payload);
 };
 // pdb: hkpModifierConstraintAtom::addAllModifierDataToConstraintInfo | hkpConstraintAtom.obj | tesv_win, call_gap, low
-int __cdecl FUN_00d22120(void* first, void* payload, void*) {
+int __cdecl hkpModifierConstraintAtom_addAllModifierDataToConstraintInfo(void* first, void* payload, void*) {
     ConstraintNode* node = static_cast<ConstraintNode*>(first);
     int result = 0;
     while (node->type >= 23) {
@@ -70,7 +71,7 @@ struct ConstraintAtom
     ConstraintAtom* next;
     int FUN_00d22030(ConstraintInfo* info);
 };
-void __cdecl FUN_00d21a60(ConstraintAtom* atom, unsigned int count, ConstraintInfo* result);
+void __cdecl hkpConstraintData_getConstraintInfoUtil(ConstraintAtom* atom, unsigned int count, ConstraintInfo* result);
 
 // Walks the atom chain while type >= 23, then subtracts the partial solver temps, results and schema size from info unless the atom type is 22 or 1.
 // @fnv 0x00d22030
@@ -88,7 +89,7 @@ int ConstraintAtom::FUN_00d22030(ConstraintInfo* info)
     if (atom->type != 22 && atom->type != 1)
     {
         ConstraintInfo partialInfo;
-        FUN_00d21a60(atom, count, &partialInfo);
+        hkpConstraintData_getConstraintInfoUtil(atom, count, &partialInfo);
         info->numSolverElemTemps -= partialInfo.numSolverElemTemps;
         info->numSolverResults -= partialInfo.numSolverResults;
         info->sizeOfSchemas -= partialInfo.sizeOfSchemas;

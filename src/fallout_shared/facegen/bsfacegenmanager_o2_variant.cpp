@@ -42,7 +42,7 @@ struct BSFaceGenModel
     virtual void _v88();
     virtual bool HasMorphs();  // 0x8c
 
-    void FUN_00a72720(int a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);
+    void NiAdditionalGeometryData_GetDataStream(int a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);
 };
 
 struct BSFaceGenMorphData
@@ -80,7 +80,7 @@ void S00a67410::NiGeometryData_GetVerticesIterator(BSFaceGenMorphData* outData)
     if (model && model->HasMorphs())
     {
         vars[2] = 0;
-        model->FUN_00a72720(0, &vars[0], &vars[5], &vars[3], &vars[4], &vars[2], &vars[1]);
+        model->NiAdditionalGeometryData_GetDataStream(0, &vars[0], &vars[5], &vars[3], &vars[4], &vars[2], &vars[1]);
     }
 
     void* data;
@@ -129,7 +129,7 @@ struct FUN_00a68e30_shell
     PoolAllocatorBase<unsigned int>::LinkedListEntry* m_pkTail;
     unsigned int m_uiCount;
 
-    void FUN_00a68e30();
+    void NiDynamicEffect_DetachAllUnaffectedNodes();
 };
 
 // @f3 0x00833220
@@ -138,7 +138,7 @@ extern unsigned int DAT_0106e5a4;
 extern PoolAllocatorBase<unsigned int>::LinkedListEntry* DAT_0106e588;
 
 // pdb: NiDynamicEffect::DetachAllUnaffectedNodes | NiDynamicEffect.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00a68e30_shell::FUN_00a68e30()
+void FUN_00a68e30_shell::NiDynamicEffect_DetachAllUnaffectedNodes()
 {
     while (m_uiCount)
     {
@@ -202,13 +202,13 @@ class A72720StreamSet
     unsigned short unk24;
     unsigned short m_usBufferCount;
 
-    bool FUN_00a72720(unsigned int uiIndex, char** ppcData, void** ppvStream, unsigned short* pusVertexCount,
+    bool NiAdditionalGeometryData_GetDataStream(unsigned int uiIndex, char** ppcData, void** ppvStream, unsigned short* pusVertexCount,
                       int* piFormat, int* piStride, int* piUsage);
 };
 
 // @fnv 0x00a72720
 // pdb: NiAdditionalGeometryData::GetDataStream | NiAdditionalGeometryData.obj | tesv_win, call_seq, medium
-bool A72720StreamSet::FUN_00a72720(unsigned int uiIndex, char** ppcData, void** ppvStream,
+bool A72720StreamSet::NiAdditionalGeometryData_GetDataStream(unsigned int uiIndex, char** ppcData, void** ppvStream,
                                    unsigned short* pusVertexCount, int* piFormat, int* piStride, int* piUsage)
 {
     if (uiIndex >= m_uiRecordCount)

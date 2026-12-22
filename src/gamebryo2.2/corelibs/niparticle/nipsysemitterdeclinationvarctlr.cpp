@@ -61,7 +61,7 @@ struct StrArr
 
 extern int DAT_010bfb54;
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct SpawnedObject
 {
@@ -87,16 +87,17 @@ struct SpawnedObject
 
 struct FUN_00c2b8d0_cls
 {
-    void FUN_00c32de0(SpawnedObject* obj, void* arg);
+    void NiPSysModifierBoolCtlr_CopyMembers(SpawnedObject* obj, void* arg);
 
-    SpawnedObject* FUN_00c2b8d0(void* arg);
+    SpawnedObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(void* arg);
 };
 
 // @fnv 0x00c2b8d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysEmitterDeclinationVarCtlr::CreateClone | NiPSysEmitterDeclinationVarCtlr.obj | tesv_win, caller_sim, low
-SpawnedObject* FUN_00c2b8d0_cls::FUN_00c2b8d0(void* arg)
+SpawnedObject* FUN_00c2b8d0_cls::NiPSysEmitterDeclinationVarCtlr_CreateClone(void* arg)
 {
-    SpawnedObject* obj = (SpawnedObject*)FUN_00aa13e0(0x40);
+    SpawnedObject* obj = (SpawnedObject*)NiMemObject_OperatorNew(0x40);
     if (obj != 0)
     {
         obj->FUN_00c32d80();
@@ -106,6 +107,6 @@ SpawnedObject* FUN_00c2b8d0_cls::FUN_00c2b8d0(void* arg)
     {
         obj = 0;
     }
-    this->FUN_00c32de0(obj, arg);
+    this->NiPSysModifierBoolCtlr_CopyMembers(obj, arg);
     return obj;
 }

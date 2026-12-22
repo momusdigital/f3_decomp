@@ -256,13 +256,13 @@ int unk198;
 int state;
 unsigned int FUN_006f58b0();
 bool FUN_004997b0(){return (FUN_006f58b0()&0x400)!=0 && (FUN_006f58b0()&0x800)==0;}
-float FUN_006fb050(int);float FUN_006f5de0();float FUN_004e6d80();
+float Actor_GetSneakHeight(int);float Actor_GetHeight();float TESObjectREFR_GetScale();
 bool FUN_00579670(){return state==9;}
 };
 // @fnv 0x009a8460
 // pdb: CombatUtilities::GetTargetFiringZOffset | CombatUtilities.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTarget, aeTargetSegmentInView, abIgnoreCrouch
-float __cdecl FUN_007b7eb0(S_009a8460_Actor* actor, int type, bool flag)
+float __cdecl CombatUtilities_GetTargetFiringZOffset(S_009a8460_Actor* actor, int type, bool flag)
 {
     float f;
     S_009a8460_Actor* act;
@@ -272,7 +272,7 @@ float __cdecl FUN_007b7eb0(S_009a8460_Actor* actor, int type, bool flag)
     {
         act = actor;
         b = act->FUN_004997b0() && !flag;
-        f = b ? act->FUN_006fb050(0) : act->FUN_006f5de0();
+        f = b ? act->Actor_GetSneakHeight(0) : act->Actor_GetHeight();
 
         if (act->vfn_0230() || act->FUN_00579670() || act->vfn_022c(0))
         {
@@ -299,7 +299,7 @@ float __cdecl FUN_007b7eb0(S_009a8460_Actor* actor, int type, bool flag)
     {
         NiPoint3 p2;
         NiPoint3 p1;
-        return (actor->vfn_01dc(&p2)->z - actor->vfn_01d8(&p1)->z) * actor->FUN_004e6d80() * 0.5;
+        return (actor->vfn_01dc(&p2)->z - actor->vfn_01d8(&p1)->z) * actor->TESObjectREFR_GetScale() * 0.5;
     }
 
     return 0.0f;
@@ -430,13 +430,13 @@ struct FUN_007b76e0 : Closest
     float value74;
     FUN_007b76e0(int index, unsigned int* reference);
     virtual ~FUN_007b76e0();
-    void FUN_0056f720(int index, unsigned int* reference);
+    void SpecificItemCollector_Init(int index, unsigned int* reference);
 };
 // pdb: SpecificItemCollector::SpecificItemCollector | CombatUtilities.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aePick, arFilter
 FUN_007b76e0::FUN_007b76e0(int index, unsigned int* reference)
 {
-    FUN_0056f720(index, reference);
+    SpecificItemCollector_Init(index, reference);
 }
 }
 }   // namespace f3m_007b76e0

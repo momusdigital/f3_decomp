@@ -26,7 +26,7 @@ void* __cdecl NiMalloc(unsigned int size);
 // @fnv 0x00a7d4d0
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcPrefix, iValue
-char* __cdecl FUN_00a7d4d0(const char* name, int value)
+char* __cdecl NiGetViewerString_8(const char* name, int value)
 {
     size_t len = strlen(name);
     char* buf = static_cast<char*>(NiMalloc(len + 0xf));
@@ -42,7 +42,7 @@ void* _NiMalloc(unsigned int);
 // @fnv 0x00a7d5e0
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix, pcValue
-char* FUN_00a7d5e0(char const* name, char const* value)
+char* NiGetViewerString_12(char const* name, char const* value)
 {
     if (value)
     {
@@ -65,7 +65,7 @@ char* FUN_00a7d5e0(char const* name, char const* value)
 // @fnv 0x00a7d330
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcRttiName
-char* FUN_00a7d330(const char* pcText)
+char* NiGetViewerString_2(const char* pcText)
 {
     unsigned int size = strlen(pcText) + 9;
     char* buf = (char*)NiMalloc(size);
@@ -77,7 +77,7 @@ char* FUN_00a7d330(const char* pcText)
 // @fnv 0x00a7d370
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix, bValue
-char* FUN_00a7d370(const char* name, bool value)
+char* NiGetViewerString_3(const char* name, bool value)
 {
     int size = (int)strlen(name) + 9;
     char* buf = (char*)NiMalloc(size);
@@ -92,7 +92,7 @@ char* FUN_00a7d370(const char* name, bool value)
 // @fnv 0x00a7d410
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcPrefix, ucValue
-char* __cdecl FUN_00a7d410(const char* pcName, unsigned char value)
+char* __cdecl NiGetViewerString_5(const char* pcName, unsigned char value)
 {
     int len = strlen(pcName);
     char* buf = (char*)NiMalloc(len + 7);
@@ -106,7 +106,7 @@ int __cdecl _NiSprintf(char*, unsigned int, const char*, ...);
 // @fnv 0x00a7d450
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcPrefix, sValue
-char* __cdecl FUN_00a7d450(const char* pcName, short value)
+char* __cdecl NiGetViewerString_6(const char* pcName, short value)
 {
     unsigned int size = strlen(pcName) + 10;
     char* buf = (char*)_NiMalloc(size);
@@ -118,7 +118,7 @@ char* __cdecl FUN_00a7d450(const char* pcName, short value)
 // @fnv 0x00a7d490
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcPrefix, usValue
-char* __cdecl FUN_00a7d490(const char* name, unsigned short value)
+char* __cdecl NiGetViewerString_7(const char* name, unsigned short value)
 {
     int size = strlen(name) + 9;
     char* buf = (char*)NiMalloc(size);
@@ -132,7 +132,7 @@ int __cdecl _NiSprintf(char*, unsigned int, const char*, ...);
 // @fnv 0x00a7d510
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcPrefix, uiValue
-char* __cdecl FUN_00a7d510(const char* a, unsigned int uiValue)
+char* __cdecl NiGetViewerString_9(const char* a, unsigned int uiValue)
 {
     unsigned int len = strlen(a) + 14;
     char* buf = (char*)_NiMalloc(len);
@@ -144,7 +144,7 @@ char* __cdecl FUN_00a7d510(const char* a, unsigned int uiValue)
 // @fnv 0x00a7d550
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcPrefix, fValue
-char* __cdecl FUN_00a7d550(const char* str, float fValue)
+char* __cdecl NiGetViewerString_10(const char* str, float fValue)
 {
     unsigned int size = strlen(str) + 20;
     char* buf = (char*)NiMalloc(size);
@@ -158,7 +158,7 @@ int __cdecl _NiSprintf(char*, unsigned int, const char*, ...);
 // @fnv 0x00a7d5a0
 // pdb: NiGetViewerString | NiViewerStrings.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pcPrefix, pvValue
-char* __cdecl FUN_00a7d5a0(const char* name, void* value)
+char* __cdecl NiGetViewerString_11(const char* name, void* value)
 {
     unsigned int len = strlen(name) + 16;
     char* buf = (char*)_NiMalloc(len);

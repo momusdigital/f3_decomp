@@ -10,7 +10,7 @@ void* __cdecl FUN_00c2a080()
     return &g_012026e8;
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int uiSize);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int uiSize);
 extern "C" char DAT_010beebc;
 
 struct Item
@@ -21,16 +21,16 @@ struct Item
 
 struct Creator
 {
-    void FUN_00c32de0(Item* pkItem, int iArg);
+    void NiPSysModifierBoolCtlr_CopyMembers(Item* pkItem, int iArg);
     Item* CreateItem(int iArg);
 };
 
-// Allocates a 0x40-byte Item, initialises it, sets its vtable, passes it to FUN_00c32de0 with iArg, and returns it.
+// Allocates a 0x40-byte Item, initialises it, sets its vtable, passes it to NiPSysModifierBoolCtlr_CopyMembers with iArg, and returns it.
 // @fnv 0x00c2a0c0
 // pdb: NiPSysInitialRotAngleVarCtlr::CreateClone | NiPSysInitialRotAngleVarCtlr.obj | tesv_win, caller_sim, low
 Item* Creator::CreateItem(int iArg)
 {
-    Item* pkItem = (Item*)FUN_00aa13e0(0x40);
+    Item* pkItem = (Item*)NiMemObject_OperatorNew(0x40);
     if (pkItem)
     {
         pkItem->FUN_00c32d80();
@@ -40,7 +40,7 @@ Item* Creator::CreateItem(int iArg)
     {
         pkItem = 0;
     }
-    FUN_00c32de0(pkItem, iArg);
+    NiPSysModifierBoolCtlr_CopyMembers(pkItem, iArg);
     return pkItem;
 }
 
@@ -82,7 +82,7 @@ struct C2A110StringArray
     }
 };
 
-extern "C" char* __cdecl FUN_00a7d330(const char* pcText);
+extern "C" char* __cdecl NiGetViewerString_2(const char* pcText);
 
 struct C2A110Base
 {
@@ -116,6 +116,6 @@ struct C2A110Object : C2A110Base
 void C2A110Object::AppendRTTIName(C2A110StringArray* pkStrings)
 {
     C2A110Base::FUN_00c32f60(pkStrings);
-    char* pcString = FUN_00a7d330(ms_kRTTI.GetName());
+    char* pcString = NiGetViewerString_2(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
 }

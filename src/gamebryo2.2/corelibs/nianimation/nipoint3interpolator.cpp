@@ -98,7 +98,7 @@ struct NiMemObject_Delete : public NiMemObject
 
 // @fnv 0x00a49ae0
 // pdb: NiPoint3Interpolator::`scalar deleting destructor' | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun, high
-NiPoint3Interpolator* __fastcall FUN_00a49ae0(NiPoint3Interpolator* pThis, int, unsigned int uiFlags)
+NiPoint3Interpolator* __fastcall NiPoint3Interpolator_ScalarDeletingDestructor(NiPoint3Interpolator* pThis, int, unsigned int uiFlags)
 {
     NiPosData* pkData = pThis->m_spPoint3Data;
     if (pkData)
@@ -115,7 +115,7 @@ NiPoint3Interpolator* __fastcall FUN_00a49ae0(NiPoint3Interpolator* pThis, int, 
 // @fnv 0x00a49410
 // pdb: NiPoint3Interpolator::GetKeyCount | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-void* __fastcall FUN_00a49410(char* self, int, int)
+void* __fastcall NiPoint3Interpolator_GetKeyCount(char* self, int, int)
 {
     NiPosData* pkData = ((NiPoint3Interpolator*)self)->m_spPoint3Data;
     if (!pkData)
@@ -126,7 +126,7 @@ void* __fastcall FUN_00a49410(char* self, int, int)
 // @fnv 0x00a49420
 // pdb: NiPoint3Interpolator::GetKeyType | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-void* __fastcall FUN_00a49420(char* self, int, int)
+void* __fastcall NiPoint3Interpolator_GetKeyType(char* self, int, int)
 {
     NiPosData* pkData = ((NiPoint3Interpolator*)self)->m_spPoint3Data;
     if (!pkData)
@@ -137,7 +137,7 @@ void* __fastcall FUN_00a49420(char* self, int, int)
 // @fnv 0x00a49430
 // pdb: NiPoint3Interpolator::GetKeyArray | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-void* __fastcall FUN_00a49430(char* self, int, int)
+void* __fastcall NiPoint3Interpolator_GetKeyArray(char* self, int, int)
 {
     NiPosData* pkData = ((NiPoint3Interpolator*)self)->m_spPoint3Data;
     if (!pkData)
@@ -148,7 +148,7 @@ void* __fastcall FUN_00a49430(char* self, int, int)
 // @fnv 0x00a49440
 // pdb: NiPoint3Interpolator::GetKeyStride | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-unsigned char __fastcall FUN_00a49440(char* self, int, int)
+unsigned char __fastcall NiPoint3Interpolator_GetKeyStride(char* self, int, int)
 {
     NiPosData* pkData = ((NiPoint3Interpolator*)self)->m_spPoint3Data;
     if (!pkData)
@@ -171,7 +171,7 @@ struct FUN_00a49590_shell : public NiPoint3Interpolator
 
 struct HC1Base
 {
-    bool FUN_00aa0ad0(NiStream*);
+    bool bhkShape_RegisterStreamables(NiStream*);
 };
 struct HC1Data
 {
@@ -199,12 +199,12 @@ struct HC1Data
     virtual void RegisterStreamables(NiStream&);
 };
 
-// Calls FUN_00aa0ad0 on this as HC1Base; if it succeeds, registers the HC1Data at offset 0x18 with the stream and returns true.
+// Calls bhkShape_RegisterStreamables on this as HC1Base; if it succeeds, registers the HC1Data at offset 0x18 with the stream and returns true.
 // @fnv 0x00a49590
 // pdb: NiPoint3Interpolator::RegisterStreamables | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(objrun_open), high
 bool FUN_00a49590_shell::NiPoint3Interpolator_RegisterStreamables(NiStream* kStream)
 {
-    if (!reinterpret_cast<HC1Base*>(this)->FUN_00aa0ad0(kStream))
+    if (!reinterpret_cast<HC1Base*>(this)->bhkShape_RegisterStreamables(kStream))
         return false;
     HC1Data* d = reinterpret_cast<HC1Data*>(m_spPoint3Data);
     if (d)
@@ -222,12 +222,12 @@ struct NiTexture;
 struct NiThread;
 struct FUN_00a495c0_shell : public NiPoint3Interpolator
 {
-    void FUN_00a495c0(NiStream*);
+    void NiPoint3Interpolator_SaveBinary(NiStream*);
 };
 
 struct FUN_00a95ca0_helper
 {
-    void FUN_00a95ca0(NiStream*);
+    void TESCreature_Revert(NiStream*);
 };
 struct NiColorSaveHelper
 {
@@ -250,11 +250,12 @@ struct NiStreamLinkHelper
     virtual void SaveLinkID(void*);
 };
 // @fnv 0x00a495c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPoint3Interpolator::SaveBinary | NiPoint3Interpolator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_00a495c0_shell::FUN_00a495c0(NiStream* stream)
+void FUN_00a495c0_shell::NiPoint3Interpolator_SaveBinary(NiStream* stream)
 {
-    ((FUN_00a95ca0_helper*)this)->FUN_00a95ca0(stream);
+    ((FUN_00a95ca0_helper*)this)->TESCreature_Revert(stream);
     ((NiColorSaveHelper*)&m_kPoint3Value)->SaveBinary(*stream);
     ((NiStreamLinkHelper*)stream)->SaveLinkID(m_spPoint3Data);
 }
@@ -274,13 +275,14 @@ extern float DAT_011a942c;
 
 struct NiPoint3Interpolator_shell : public NiPoint3Interpolator
 {
-    bool __thiscall FUN_00a49460(unsigned short channel);
+    bool __thiscall NiPoint3Interpolator_GetChannelPosed(unsigned short channel);
 };
 
 // @fnv 0x00a49460
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPoint3Interpolator::GetChannelPosed | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: usChannel
-bool NiPoint3Interpolator_shell::FUN_00a49460(unsigned short channel)
+bool NiPoint3Interpolator_shell::NiPoint3Interpolator_GetChannelPosed(unsigned short channel)
 {
     if (m_spPoint3Data)
         return false;
@@ -292,21 +294,22 @@ bool NiPoint3Interpolator_shell::FUN_00a49460(unsigned short channel)
 
 struct FUN_00a48f70_shell
 {
-    void FUN_00a48f70(float m_fStartTime, float m_fMaximumDistance);
+    void NiPosData_GuaranteeKeysAtStartAndEnd(float m_fStartTime, float m_fMaximumDistance);
 };
 struct FUN_00a49500_shell : public NiPoint3Interpolator
 {
-    void FUN_00a49500(float m_fStartTime, float m_fMaximumDistance);
+    void NiPoint3Interpolator_GuaranteeTimeRange(float m_fStartTime, float m_fMaximumDistance);
 };
-// Retrieves the object stored at offset 0x18 and, if non-null, forwards the two float arguments to its FUN_00a48f70 method.
+// Retrieves the object stored at offset 0x18 and, if non-null, forwards the two float arguments to its NiPosData_GuaranteeKeysAtStartAndEnd method.
 // @fnv 0x00a49500
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPoint3Interpolator::GuaranteeTimeRange | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun, low
 // pdb params: fStartTime, fEndTime
-void FUN_00a49500_shell::FUN_00a49500(float afArg1, float afArg2)
+void FUN_00a49500_shell::NiPoint3Interpolator_GuaranteeTimeRange(float afArg1, float afArg2)
 {
     FUN_00a48f70_shell* p = (FUN_00a48f70_shell*)m_spPoint3Data;
     if (p)
-        p->FUN_00a48f70(afArg1, afArg2);
+        p->NiPosData_GuaranteeKeysAtStartAndEnd(afArg1, afArg2);
 }
 
 struct RefObj00
@@ -326,12 +329,12 @@ struct Holder00
     char _pad[12];
     Vec12 v;
     RefObj00* p;
-    void FUN_00a494b0(Vec12 x);
+    void NiPoint3Interpolator_SetPoseValue(Vec12 x);
 };
 // @fnv 0x00a494b0
 // pdb: NiPoint3Interpolator::SetPoseValue | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: kPoseValue
-void Holder00::FUN_00a494b0(Vec12 aVec)
+void Holder00::NiPoint3Interpolator_SetPoseValue(Vec12 aVec)
 {
     RefObj00* pRef = p;
     if (pRef)
@@ -395,9 +398,9 @@ FUN_00a495f0::FUN_00a495f0(A495F0PosData* pkPosData)
 
 struct NiPosDataRangeHelper : NiPosData
 {
-    void FUN_00a49140(float startTime, float endTime, NiPosData*& result);
+    void NiPosData_GetSequenceData(float startTime, float endTime, NiPosData*& result);
 };
-NiPoint3Interpolator* __stdcall FUN_00a57050(float startTime, float endTime);
+NiPoint3Interpolator* __stdcall NiInterpolator_GetSequenceInterpolator(float startTime, float endTime);
 
 inline void AssignPosData(NiPosData*& destination, NiPosData* nextData)
 {
@@ -422,11 +425,11 @@ struct NiPoint3InterpolatorRange : NiPoint3Interpolator
 // pdb: NiPoint3Interpolator::Collapse | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiPoint3Interpolator::GetSequenceInterpolator)
 NiPoint3Interpolator* NiPoint3InterpolatorRange::CreateRangeInterpolator(float startTime, float endTime)
 {
-    NiPoint3Interpolator* result = FUN_00a57050(startTime, endTime);
+    NiPoint3Interpolator* result = NiInterpolator_GetSequenceInterpolator(startTime, endTime);
     if (m_spPoint3Data)
     {
         NiPosData* extractedData = 0;
-        static_cast<NiPosDataRangeHelper*>(m_spPoint3Data)->FUN_00a49140(startTime, endTime, extractedData);
+        static_cast<NiPosDataRangeHelper*>(m_spPoint3Data)->NiPosData_GetSequenceData(startTime, endTime, extractedData);
         AssignPosData(result->m_spPoint3Data, extractedData);
         result->m_uiLastIdx = 0;
         if (extractedData)
@@ -514,7 +517,7 @@ class A49B30Point3Interpolator : public A49B30KeyBasedInterpolator
     virtual ~A49B30Point3Interpolator();
 
     void CopyMemberData(A49B30Point3Interpolator* pkDest, void* pvCloning);
-    A49B30Point3Interpolator* FUN_00a49b30(void* pvCloning);
+    A49B30Point3Interpolator* NiPoint3Interpolator_CreateClone(void* pvCloning);
 
     A49B30Point3 m_kPoint3Value;
     A49B30DataPtr m_spPoint3Data;
@@ -524,7 +527,7 @@ class A49B30Point3Interpolator : public A49B30KeyBasedInterpolator
 // @fnv 0x00a49b30
 // pdb: NiPoint3Interpolator::CreateClone | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun, medium, conflict (bridge: NiQuaternionInterpolator::CreateObject)
 // pdb params: kCloning
-A49B30Point3Interpolator* A49B30Point3Interpolator::FUN_00a49b30(void* pvCloning)
+A49B30Point3Interpolator* A49B30Point3Interpolator::NiPoint3Interpolator_CreateClone(void* pvCloning)
 {
     A49B30Point3Interpolator* pkClone = new A49B30Point3Interpolator;
     CopyMemberData(pkClone, pvCloning);
@@ -548,7 +551,7 @@ struct Sub0cHelper
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    unsigned int FUN_00a59af0(const char* name);
+    unsigned int NiPoint3_GetViewerString(const char* name);
 };
 
 class FUN_00a49bb0_cls
@@ -559,15 +562,15 @@ class FUN_00a49bb0_cls
     unsigned int unk08;
     Sub0cHelper m_sub0c;
     unsigned int m_val18;
-    void FUN_00a3cbf0(StrArrList* list);
+    void NiKeyBasedInterpolator_GetViewerStrings(StrArrList* list);
     void AppendPoint3Fields(StrArrList* list);
 };
 
 extern "C" unsigned int DAT_011f3f70;
-unsigned int __cdecl FUN_00a7d330(unsigned int v);
-unsigned int __cdecl FUN_00a7d5a0(const char* name, unsigned int v);
+unsigned int __cdecl NiGetViewerString_2(unsigned int v);
+unsigned int __cdecl NiGetViewerString_11(const char* name, unsigned int v);
 
-// Appends three values to list: a value derived from DAT_011f3f70, the result of FUN_00a59af0("m_kPoint3Value"), and FUN_00a7d5a0("m_spPoint3Data", m_val18).
+// Appends three values to list: a value derived from DAT_011f3f70, the result of NiPoint3_GetViewerString("m_kPoint3Value"), and NiGetViewerString_11("m_spPoint3Data", m_val18).
 // @fnv 0x00a49bb0
 // pdb: NiPoint3Interpolator::GetViewerStrings | NiPoint3Interpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
@@ -575,8 +578,8 @@ void FUN_00a49bb0_cls::AppendPoint3Fields(StrArrList* list)
 {
     unsigned int value;
 
-    FUN_00a3cbf0(list);
-    value = FUN_00a7d330(DAT_011f3f70);
+    NiKeyBasedInterpolator_GetViewerStrings(list);
+    value = NiGetViewerString_2(DAT_011f3f70);
     {
         unsigned int count = list->count;
         if (count >= list->cap)
@@ -586,7 +589,7 @@ void FUN_00a49bb0_cls::AppendPoint3Fields(StrArrList* list)
         list->SetAt(count, &value);
     }
 
-    value = m_sub0c.FUN_00a59af0("m_kPoint3Value");
+    value = m_sub0c.NiPoint3_GetViewerString("m_kPoint3Value");
     {
         unsigned int count = list->count;
         if (count >= list->cap)
@@ -597,7 +600,7 @@ void FUN_00a49bb0_cls::AppendPoint3Fields(StrArrList* list)
     }
 
     unsigned int v18 = m_val18;
-    value = FUN_00a7d5a0("m_spPoint3Data", v18);
+    value = NiGetViewerString_11("m_spPoint3Data", v18);
     {
         unsigned int count = list->count;
         if (count >= list->cap)
@@ -611,7 +614,7 @@ void FUN_00a49bb0_cls::AppendPoint3Fields(StrArrList* list)
 // @fnv 0x00d46c90
 // pdb: hkpWorldObject::setShape | hkpWorldObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: shape
-unsigned int __stdcall FUN_00d46c90(unsigned int a1)
+unsigned int __stdcall hkpWorldObject_setShape(unsigned int a1)
 {
     return 1;
 }
@@ -653,6 +656,7 @@ class FUN_00a49650_cls : public BA49650KeyBasedInterpolator
 };
 
 // @fnv 0x00a49650
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPoint3Interpolator::~NiPoint3Interpolator | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: NiPoint3Interpolator::NiPoint3Interpolator)
 FUN_00a49650_cls::FUN_00a49650_cls(BA49650Point3 kPoseValue) throw() : m_kPoseValue(kPoseValue), m_uiLastIdx(0)
 {}
@@ -663,7 +667,7 @@ struct PosValue496
     float y;
     float z;
 
-    bool FUN_00439090(const NiPoint3& kOther);
+    bool NiPoint3_OperatorNotEquals(const NiPoint3& kOther);
 };
 
 struct PosKeyValue496
@@ -730,7 +734,7 @@ void FUN_00a49690_shell::CollapseConstantPosData()
             bool bAllEqual = true;
             for (unsigned int i = 1; bAllEqual && i < uiNumKeys; i++)
             {
-                if (((PosKeyValue496*)((char*)pkKeys + ucSize * i))->m_kPos.FUN_00439090(kValue))
+                if (((PosKeyValue496*)((char*)pkKeys + ucSize * i))->m_kPos.NiPoint3_OperatorNotEquals(kValue))
                     bAllEqual = false;
             }
             if (!bAllEqual)
@@ -745,7 +749,7 @@ void FUN_00a49690_shell::CollapseConstantPosData()
 // Allocates and returns a new A49B30Point3Interpolator object.
 // @fnv 0x00a49a30
 // pdb: NiPoint3Interpolator::CreateObject | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun, medium
-A49B30Point3Interpolator* __cdecl FUN_00a49a30()
+A49B30Point3Interpolator* __cdecl NiPoint3Interpolator_CreateObject()
 {
     return new A49B30Point3Interpolator();
 }
@@ -785,16 +789,16 @@ struct Call_439090_tgt
 
 struct PosInterpEq : public NiPoint3Interpolator
 {
-    bool FUN_00c85800(NiPoint3Interpolator* other);
-    bool FUN_00a49a80(NiPoint3Interpolator* other);
+    bool bhkCharacterProxy_IsEqual(NiPoint3Interpolator* other);
+    bool NiPoint3Interpolator_IsEqual(NiPoint3Interpolator* other);
 };
 
 // @fnv 0x00a49a80
 // pdb: NiPoint3Interpolator::IsEqual | NiPoint3Interpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkObject
-bool PosInterpEq::FUN_00a49a80(NiPoint3Interpolator* other)
+bool PosInterpEq::NiPoint3Interpolator_IsEqual(NiPoint3Interpolator* other)
 {
-    if (!FUN_00c85800(other))
+    if (!bhkCharacterProxy_IsEqual(other))
         return false;
     if (reinterpret_cast<Call_439090_tgt*>(&m_kPoint3Value)->Call_439090(other->m_kPoint3Value))
         return false;

@@ -20,7 +20,7 @@ struct Flt
 struct NiStream;
 struct HC1Base
 {
-    bool FUN_00aa0ad0(NiStream*);
+    bool bhkShape_RegisterStreamables(NiStream*);
 };
 struct VirtCls
 {
@@ -61,12 +61,13 @@ struct S_00c8c390
 {
     char _0[8];
     Mid14* p8;
-    bool FUN_00c8c390(NiStream*);
+    bool bhkTransformShape_RegisterStreamables(NiStream*);
 };
 // @fnv 0x00c8c390
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkTransformShape::RegisterStreamables | bhkTransformShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: arStream
-bool S_00c8c390::FUN_00c8c390(NiStream* arStream)
+bool S_00c8c390::bhkTransformShape_RegisterStreamables(NiStream* arStream)
 {
     if (this)
     {
@@ -82,7 +83,7 @@ bool S_00c8c390::FUN_00c8c390(NiStream* arStream)
             }
         }
     }
-    return ((HC1Base*)this)->FUN_00aa0ad0(arStream);
+    return ((HC1Base*)this)->bhkShape_RegisterStreamables(arStream);
 }
 
 struct S_00c8c810_A
@@ -104,9 +105,9 @@ struct H_00c8c810
 {
     char _p[8];
     S_00c8c810_C* p;
-    void __thiscall FUN_00c84e50(bool);
-    void __thiscall FUN_00c8c770();
-    void __thiscall FUN_00c8c810(bool);
+    void __thiscall bhkShape_Link(bool);
+    void __thiscall InitSetting_bDoTexturePass_Display();
+    void __thiscall bhkTransformShape_Link(bool);
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 // @f3 0x008fdf30
@@ -115,7 +116,7 @@ extern "C" __declspec(dllimport) long __stdcall FUN_00d9b064(long*);
 typedef void (__thiscall* Release8f)(S_00c8c810_A*);
 // pdb: bhkTransformShape::Link | bhkTransformShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: abAttach
-void __thiscall H_00c8c810::FUN_00c8c810(bool b)
+void __thiscall H_00c8c810::bhkTransformShape_Link(bool b)
 {
     if (b)
     {
@@ -133,7 +134,7 @@ void __thiscall H_00c8c810::FUN_00c8c810(bool b)
                 (*reinterpret_cast<Release8f**>(object))[1](object);
         }
     }
-    FUN_00c84e50(b);
+    bhkShape_Link(b);
 }
 
 
@@ -158,7 +159,7 @@ struct Inner00cb7750
     int _00;
     int _04;
     int m_08;
-    void __thiscall FUN_00c9ec60(Buf00cb7750*);
+    void __thiscall bhkShapePhantom_GetTransform(Buf00cb7750*);
 };
 struct S00cb7750
 {
@@ -260,21 +261,21 @@ struct S00cb7750
     int _08;
     int _0C;
     Inner00cb7750* m_10;
-    void __thiscall FUN_00cb7750();
+    void __thiscall bhkSPCollisionObject_hktoNiTransform();
 };
 // @fnv 0x00cb7750
-// Proposed name (inferred, medium confidence): bhkSPCollisionObject::hktoNiTransform
-void __thiscall S00cb7750::FUN_00cb7750()
+// name: inferred, medium confidence: bhkSPCollisionObject::hktoNiTransform
+void __thiscall S00cb7750::bhkSPCollisionObject_hktoNiTransform()
 {
     if (m_10 && m_10->m_08)
     {
         Buf00cb7750 b;
-        m_10->FUN_00c9ec60(&b);
+        m_10->bhkShapePhantom_GetTransform(&b);
         f46(&b);
     }
 }
 
-void* __fastcall FUN_00c6b910(void*);
+void* __fastcall bhkNiCollisionObject_Constructor(void*);
 extern int DAT_01066b94;
 struct BSFadeNode
 {
@@ -283,7 +284,7 @@ struct BSFadeNode
     static void* __cdecl operator new(unsigned int);
     BSFadeNode()
     {
-        FUN_00c6b910(this);
+        bhkNiCollisionObject_Constructor(this);
         vf = (void*)&DAT_01066b94;
     }
 };
@@ -300,7 +301,7 @@ struct BSFadeNode
 {
     static void* __cdecl operator new(unsigned int);
 };
-void* __fastcall FUN_00c6b910(void*);
+void* __fastcall bhkNiCollisionObject_Constructor(void*);
 extern int DAT_01066acc;
 struct NewObjA : BSFadeNode
 {
@@ -311,7 +312,7 @@ struct NewObjA : BSFadeNode
     int e;
     NewObjA()
     {
-        FUN_00c6b910(this);
+        bhkNiCollisionObject_Constructor(this);
         *(void**)this = &DAT_01066acc;
     }
 };
@@ -349,16 +350,17 @@ struct NiCollisionObject
 };
 struct LegacyLinker : NiCollisionObject
 {
-    void FUN_00c6bb70(NiStream*);
-    void FUN_00c87f80(NiStream*);
+    void bhkNiCollisionObject_LinkObject(NiStream*);
+    void bhkPCollisionObject_LinkObject(NiStream*);
 };
 // @fnv 0x00c87f80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkPCollisionObject::LinkObject | bhkPCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void LegacyLinker::FUN_00c87f80(NiStream* stream)
+void LegacyLinker::bhkPCollisionObject_LinkObject(NiStream* stream)
 {
     if (stream->version >= 0x15)
-        FUN_00c6bb70(stream);
+        bhkNiCollisionObject_LinkObject(stream);
     else
         NiCollisionObject::LinkObject(*stream);
 }
@@ -430,14 +432,14 @@ struct C8C330Owner
     virtual void vfunc0B0();
     virtual C8C330Child* GetOrCreateChild(bool* pbCreated);
 
-    void FUN_00c84cc0(C8C330Node* pkNode);
-    void FUN_00c8c330(C8C330Node* pkNode);
+    void bhkShape_LinkObject(C8C330Node* pkNode);
+    void bhkTransformShape_LinkObject(C8C330Node* pkNode);
 };
 
 // @f3 0x008fde90
 // pdb: bhkTransformShape::LinkObject | bhkTransformShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
-void C8C330Owner::FUN_00c8c330(C8C330Node* pkNode)
+void C8C330Owner::bhkTransformShape_LinkObject(C8C330Node* pkNode)
 {
     bool bCreated;
     C8C330Child* pkChild = GetOrCreateChild(&bCreated);
@@ -446,7 +448,7 @@ void C8C330Owner::FUN_00c8c330(C8C330Node* pkNode)
         C8C330Source* pkSource = pkNode->FUN_00a63430();
         pkChild->m_uiFilterValue = pkSource ? pkSource->m_uiFilterValue : 0;
     }
-    FUN_00c84cc0(pkNode);
+    bhkShape_LinkObject(pkNode);
 }
 
 
@@ -484,14 +486,14 @@ struct StrArr
     void* unk00;
     char** data;
     unsigned short capacity, size, live, growBy;
-    void FUN_0096ad30(unsigned int);
-    void FUN_0096ae90(unsigned int, char* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char* const&);
     void append(char* const& text)
     {
         unsigned int index = size;
         if (index >= capacity)
-            FUN_0096ad30(index + growBy);
-        FUN_0096ae90(index, text);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, text);
     }
 };
 struct NativeTransform
@@ -499,7 +501,7 @@ struct NativeTransform
     float rotation[12];
     float translation[4];
 };
-char* __cdecl FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_2(void*);
 extern __declspec(thread) unsigned int currentTask;
 struct AutoMemContext
 {
@@ -616,7 +618,7 @@ struct CB7800StringArray
     }
 };
 
-extern "C" char* __cdecl FUN_00a7d330(const char* pcText);
+extern "C" char* __cdecl NiGetViewerString_2(const char* pcText);
 
 extern __declspec(thread) int g_CB7800AllocTag;
 
@@ -755,11 +757,11 @@ struct S_00cb79d0
     virtual void v047();
     virtual void v048();
     virtual void v049(S_00cb79d0_Base* obj, int arg);
-    S_00cb79d0_C* FUN_00cb79d0(int arg);
+    S_00cb79d0_C* bhkListShape_CreateClone(int arg);
 };
 
 // @f3 0x008fcba0
-// Proposed name (inferred, medium confidence): bhkListShape::CreateClone
+// name: inferred, medium confidence: bhkListShape::CreateClone
 extern "C" void (__stdcall* _fnv_EnterCriticalSection)(void*);
 extern "C" void (__stdcall* _fnv_LeaveCriticalSection)(void*);
 extern int DAT_010f3194;
@@ -836,7 +838,7 @@ struct S_00cb79d0_E : S_00cb79d0_D
     virtual void v00();
 };
 
-S_00cb79d0_C* S_00cb79d0::FUN_00cb79d0(int arg)
+S_00cb79d0_C* S_00cb79d0::bhkListShape_CreateClone(int arg)
 {
     _fnv_EnterCriticalSection(&DAT_010f3194);
     S_00cb79d0_E* p = new S_00cb79d0_E;
@@ -1106,7 +1108,7 @@ class BC882C0StringArray
     unsigned short m_usGrowBy;
 };
 
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 
 struct ScaleMatrix
 {
@@ -1180,7 +1182,7 @@ struct FUN_00caaea0_shell
     virtual void v44() = 0;
     virtual ScaleMatrix* getMatrix(bool* outFlag) = 0;
     void bhkShape_CopyMembers(void* context, SourceObject* source);
-    void FUN_00caaea0(void* context, SourceObject* source);
+    void bhkCapsuleShape_CopyMembers(void* context, SourceObject* source);
 };
 // @f3 0x0091d1c0
 struct CapsuleVector4 {float x,y,z,w; void Mul(float s){x*=s;y*=s;z*=s;w*=s;} };
@@ -1188,7 +1190,7 @@ struct CapsuleGeometry {float unknown00;float radius;float unknown08,unknown0c;C
 
 // pdb: bhkCapsuleShape::CopyMembers | bhkCapsuleShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apDest, arCloneData
-void FUN_00caaea0_shell::FUN_00caaea0(void* context, SourceObject* source)
+void FUN_00caaea0_shell::bhkCapsuleShape_CopyMembers(void* context, SourceObject* source)
 {
     bool flag;
 
@@ -1735,7 +1737,7 @@ struct Owner
     virtual void f33();
     virtual void f34();
     virtual void AddElement(FUN_00d22590* e);
-    void FUN_00cab0e0(int a, int b, float c);
+    void bhkCapsuleShape_Init(int a, int b, float c);
 };
 
 // @f3 0x0091d450
@@ -1744,21 +1746,21 @@ namespace Globals524 {extern unsigned long DAT_010f3170;extern Heap524* (__stdca
 void __cdecl FUN_00951b90(void*);
 struct Allocation524 {
     void* table;short size;short references;
-    FUN_00d22590* FUN_009a2610(int,int,float);
+    FUN_00d22590* hkpCapsuleShape_Constructor(int,int,float);
     static void operator delete(void* pointer){FUN_00951b90(pointer);}
 };
 struct Pending524 {Allocation524* pointer;__forceinline Pending524(Allocation524* value):pointer(value){}__forceinline ~Pending524(){if(pointer)delete pointer;}};
 struct Ref524 {virtual void Destroy(int);short size,references;};
 // pdb: bhkCapsuleShape::Init | bhkCapsuleShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arTop, arBottom, afRad
-void Owner::FUN_00cab0e0(int a,int b,float c) {
+void Owner::bhkCapsuleShape_Init(int a,int b,float c) {
     Heap524* heap=Globals524::DAT_00d9b080(Globals524::DAT_010f3170);
     Allocation524* allocation=static_cast<Allocation524*>(heap->FUN_008f6d30(64,39));
     allocation->size=64;
     FUN_00d22590* object;
     {
         Pending524 pending(allocation);
-        object=allocation->FUN_009a2610(a,b,c);
+        object=allocation->hkpCapsuleShape_Constructor(a,b,c);
         pending.pointer=0;
     }
     AddElement(object);
@@ -1960,7 +1962,7 @@ struct S_00cab8c0_Ctx
         DAT_tls.ctx = saved;
     }
 };
-char* FUN_00a7d330(int s);
+char* NiGetViewerString_2(int s);
 }  // namespace fnv_00cab8c0
 
 namespace fnv_00cb76a0 {
@@ -2170,7 +2172,7 @@ struct SpawnedFade
     static void* __cdecl operator new(unsigned int);
     SpawnedFade()
     {
-        FUN_00c6b910(this);
+        bhkNiCollisionObject_Constructor(this);
         vf = (void*)&DAT_01066acc;
     }
 };
@@ -2224,7 +2226,7 @@ struct FUN_00cb7790_class
     FUN_00cb7790_node* node;
     unsigned int unk0C;
     FUN_00cb7790_receiver* receiver;
-    void __thiscall FUN_00cb7790();
+    void __thiscall bhkSPCollisionObject_NitohkTransform();
 };
 
 // @f3 0x00929e00
@@ -2253,7 +2255,7 @@ struct StateStub
 extern StateStub DAT_010f2c40;
 
 // pdb: bhkSPCollisionObject::NitohkTransform | bhkSPCollisionObject.obj | fnv360_0822_retail, caller_sim, medium
-void FUN_00cb7790_class::FUN_00cb7790()
+void FUN_00cb7790_class::bhkSPCollisionObject_NitohkTransform()
 {
     ReceiverStub* pReceiver = (ReceiverStub*)receiver;
     FUN_00cb7790_node* pNode = node;
@@ -2275,7 +2277,7 @@ void FUN_00cb7790_class::FUN_00cb7790()
 }
 
 
-// FUN_00cb7920 - factory for a bhkMultiSphereShape.
+// bhkMultiSphereShape_CreateObject - factory for a bhkMultiSphereShape.
 //
 // The shape is allocated with the class' own operator new, the base
 // constructor is run on it and the vtable pointer of the object is moved
@@ -2327,7 +2329,7 @@ void* __cdecl opnew(unsigned int);
 
 // @fnv 0x00cb7920
 // pdb: bhkMultiSphereShape::CreateObject | bhkMultiSphereShape.obj | fnv360_0822_retail, objrun, medium
-Node* FUN_00cb7920()
+Node* bhkMultiSphereShape_CreateObject()
 {
     Node* p = (Node*)opnew(0x14);
     {
@@ -2397,8 +2399,8 @@ struct Shader
     virtual void f43();
     virtual void f44();
     virtual int* f45(struct Pass** pass);
-    void FUN_00c84d00(struct Pass* pass);
-    void FUN_00cb7b20(struct Pass* pass);
+    void bhkShape_LoadBinary(struct Pass* pass);
+    void bhkMultiSphereShape_LoadBinary(struct Pass* pass);
 };
 
 struct Pass
@@ -2408,14 +2410,15 @@ struct Pass
 };
 
 void FUN_00cf0930(int* a, int b, int* c);
-void FUN_00cf0f40(Pass* pass, int* b);
+void bhkStream_LoadBinary(Pass* pass, int* b);
 
 // @f3 0x0092a140
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkMultiSphereShape::LoadBinary | bhkMultiSphereShape.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: bhkListShape::RegisterStreamables)
 // pdb params: arStream
-void Shader::FUN_00cb7b20(Pass* pass)
+void Shader::bhkMultiSphereShape_LoadBinary(Pass* pass)
 {
-    FUN_00c84d00(pass);
+    bhkShape_LoadBinary(pass);
     Pass* slot;
     int* data = f45(&slot);
     if (!data)
@@ -2425,7 +2428,7 @@ void Shader::FUN_00cb7b20(Pass* pass)
         int result = f42();
         FUN_00cf0930(data, result, data + 1);
     }
-    FUN_00cf0f40(pass, data + 1);
+    bhkStream_LoadBinary(pass, data + 1);
 }
 
 
@@ -2965,7 +2968,7 @@ struct S_00cb8330_Router
 extern "C" S_00cb8330_Router* __cdecl FUN_00c85750();
 struct S_00cb8330_Pool
 {
-    void FUN_00aa4060(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern S_00cb8330_Pool DAT_011f6238;
 }  // namespace fnv_00cb8330
@@ -3203,7 +3206,7 @@ struct FUN_00cb8010_cls
     virtual OwnerB* v45(unsigned char* pFlag);
 
     void __thiscall bhkShape_SaveBinary(A1Owner* a1);
-    void __thiscall FUN_00cb8010(A1Owner* a1);
+    void __thiscall bhkMultiSphereShape_SaveBinary(A1Owner* a1);
 };
 
 // @f3 0x0092a3e0
@@ -3211,14 +3214,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 struct FUN_008f74e0_cls
 {
-    void FUN_008f74e0(A1Owner* a);
+    void bhkShape_SaveBinary_2(A1Owner* a);
 };
 struct FUN_008f6d90_cls
 {
-    void FUN_008f6d90(void* p, unsigned int size, unsigned int tag);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int tag);
 };
 void __cdecl FUN_009793e0(void* a, void* b, void* c);
-void __cdecl FUN_00979770(void* a, void* b);
+void __cdecl bhkStream_SaveBinary(void* a, void* b);
 
 struct TmpGuard2
 {
@@ -3238,14 +3241,14 @@ struct TmpGuard2
         {
             unsigned int cnt = m2 & 0x3fffffffu;
             FUN_008f6d90_cls* alloc = reinterpret_cast<FUN_008f6d90_cls*>(TlsGetValue(DAT_010f3170));
-            alloc->FUN_008f6d90((void*)m0, cnt * 16u, 0x17);
+            alloc->hkThreadMemory_deallocateChunk((void*)m0, cnt * 16u, 0x17);
         }
     }
 };
 
 // pdb: bhkMultiSphereShape::SaveBinary | bhkMultiSphereShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: arStream
-void __thiscall FUN_00cb8010_cls::FUN_00cb8010(A1Owner* a1)
+void __thiscall FUN_00cb8010_cls::bhkMultiSphereShape_SaveBinary(A1Owner* a1)
 {
     unsigned int flagSlot;
     OwnerB* p = this->v45((unsigned char*)&flagSlot);
@@ -3271,10 +3274,10 @@ void __thiscall FUN_00cb8010_cls::FUN_00cb8010(A1Owner* a1)
             FUN_009793e0(p, r, &p->m04);
         }
     }
-    reinterpret_cast<FUN_008f74e0_cls*>(this)->FUN_008f74e0(a1);
+    reinterpret_cast<FUN_008f74e0_cls*>(this)->bhkShape_SaveBinary_2(a1);
     if (p)
     {
-        FUN_00979770(a1, &tmp);
+        bhkStream_SaveBinary(a1, &tmp);
         this->v41(flagSlot);
         if (a1->m1E4 != 1)
         {
@@ -3365,7 +3368,7 @@ struct CObj
     int unk04;
     CLevel1* unk08;
 
-    bool __thiscall FUN_00c8c3d0(int value);
+    bool __thiscall bhkTransformShape_CanShare(int value);
 };
 
 inline bool Walk(CObj* o, int v, bool r)
@@ -3387,8 +3390,8 @@ inline bool Walk(CObj* o, int v, bool r)
     return r;
 }
 // @f3 0x008fdfb0
-// Proposed name (inferred, medium confidence): bhkTransformShape::CanShare
-bool __stdcall FUN_008f7650(void* value);
+// name: inferred, medium confidence: bhkTransformShape::CanShare
+bool __stdcall bhkShape_CanShare(void* value);
 
 struct FUN_00c8c3d0_Target
 {
@@ -3465,9 +3468,9 @@ __forceinline static bool FUN_00c8c3d0_walk(CObj* o, int v, bool r)
     return r;
 }
 
-bool __thiscall CObj::FUN_00c8c3d0(int value)
+bool __thiscall CObj::bhkTransformShape_CanShare(int value)
 {
-    bool r = FUN_008f7650((void*)value);
+    bool r = bhkShape_CanShare((void*)value);
     if (r)
         r = FUN_00c8c3d0_walk(this, value, r);
     return r;
@@ -3478,7 +3481,7 @@ extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 // @fnv 0x00c8c020
 // pdb: bhkStream::Endian | bhkTransformShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arTrans
-void __cdecl FUN_00c8c020(unsigned int* apData)
+void __cdecl bhkStream_Endian(unsigned int* apData)
 {
     *(volatile unsigned int*)&apData[0] = _byteswap_ulong(*(unsigned int*)&apData[0]);
     *(volatile unsigned int*)&apData[1] = _byteswap_ulong(*(volatile unsigned int*)&apData[1]);
@@ -3655,7 +3658,7 @@ struct FUN_00c8c1e0_rec
     FUN_00c8c1e0_sub sub;
 };
 
-extern "C" void __cdecl FUN_00c8c020(void* p);
+extern "C" void __cdecl bhkStream_Endian(void* p);
 
 struct FUN_00c8c1e0_cls
 {
@@ -3750,7 +3753,7 @@ struct FUN_00c8c1e0_cls
     virtual void v44()
     {}
     virtual FUN_00c8c1e0_rec* GetRec(FUN_00c8c1e0_arg*& a);
-    void FUN_00c84d00(FUN_00c8c1e0_arg* a);
+    void bhkShape_LoadBinary(FUN_00c8c1e0_arg* a);
     void FUN_00c8c1e0(FUN_00c8c1e0_arg* a1);
 };
 
@@ -3764,7 +3767,7 @@ struct C8C260Block
     unsigned int m_iSlotIds[4];
 };
 
-void __cdecl FUN_00c8c020(int* header);
+void __cdecl bhkStream_Endian(int* header);
 
 inline void C8C260Swap32(unsigned int* p)
 {
@@ -3920,7 +3923,7 @@ inline void C8C260Prepare(C8C260Block* block, C8C260Renderer* pkRenderer)
         C8C260Swap32((unsigned int*)(header + 13));
         C8C260Swap32((unsigned int*)(header + 14));
         C8C260Swap32((unsigned int*)(header + 15));
-        FUN_00c8c020(header);
+        bhkStream_Endian(header);
     }
 }
 
@@ -3994,7 +3997,7 @@ struct C8C260Shader
     C8C260Link* m_link;
 
     void bhkShape_SaveBinary(C8C260Renderer* pkRenderer);
-    void FUN_00c8c260(C8C260Renderer* pkRenderer);
+    void bhkTransformShape_SaveBinary(C8C260Renderer* pkRenderer);
 };
 
 inline void* C8C260GetTarget(C8C260Shader* p)
@@ -4003,13 +4006,14 @@ inline void* C8C260GetTarget(C8C260Shader* p)
 }
 
 // @f3 0x008fddc0
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_00c84d50_cls
 {
     void bhkShape_SaveBinary(void* p);
 };
 // pdb: bhkTransformShape::SaveBinary | bhkTransformShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void C8C260Shader::FUN_00c8c260(C8C260Renderer* pkRenderer)
+void C8C260Shader::bhkTransformShape_SaveBinary(C8C260Renderer* pkRenderer)
 {
     pkRenderer->SetTarget(C8C260GetTarget(this));
     bool bCreated;
@@ -4024,7 +4028,7 @@ void C8C260Shader::FUN_00c8c260(C8C260Renderer* pkRenderer)
             C8C260Swap32(header + 13);
             C8C260Swap32(header + 14);
             C8C260Swap32(header + 15);
-            FUN_00c8c020(header);
+            bhkStream_Endian(header);
         }
     }
     reinterpret_cast<FUN_00c84d50_cls*>(this)->bhkShape_SaveBinary(pkRenderer);
@@ -4038,7 +4042,7 @@ void C8C260Shader::FUN_00c8c260(C8C260Renderer* pkRenderer)
             C8C260Swap32(header + 13);
             C8C260Swap32(header + 14);
             C8C260Swap32(header + 15);
-            FUN_00c8c020(header);
+            bhkStream_Endian(header);
         }
     }
 }
@@ -4345,7 +4349,7 @@ struct TlsGuard_t
     }
 };
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern "C" void __cdecl FUN_00c876f0();
 extern "C" void __cdecl FUN_00c87700();
 extern "C" char DAT_01030bf4[];
@@ -4373,7 +4377,7 @@ struct SpawnedObject
     }
     void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -4489,26 +4493,27 @@ struct AutoMemContext
 
 struct CollisionStreamLoader : NiCollisionObject
 {
-    void __thiscall FUN_00c6c330(NiStream& stream);
-    void __thiscall FUN_00a80fd0(NiStream& stream);
+    void __thiscall bhkNiCollisionObject_LoadBinary(NiStream& stream);
+    void __thiscall BSMultiBound_LoadBinary(NiStream& stream);
 };
 
 struct LegacyCollisionLoader : CollisionStreamLoader
 {
-    void __thiscall FUN_00c87f60(NiStream& stream);
+    void __thiscall bhkPCollisionObject_LoadBinary(NiStream& stream);
 };
 
 // @fnv 0x00c87f60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkPCollisionObject::LoadBinary | bhkPCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void __thiscall LegacyCollisionLoader::FUN_00c87f60(NiStream& stream)
+void __thiscall LegacyCollisionLoader::bhkPCollisionObject_LoadBinary(NiStream& stream)
 {
     if (stream.version >= 0x15)
     {
-        FUN_00c6c330(stream);
+        bhkNiCollisionObject_LoadBinary(stream);
     }
     else
     {
-        FUN_00a80fd0(stream);
+        BSMultiBound_LoadBinary(stream);
     }
 }

@@ -208,8 +208,8 @@ static void FUN_00cff9b0(Array833& listeners)
 }
 // Invokes HandleContactPointEvent on each non-null contact point listener in world->contactPointListeners, then removes null entries via FUN_00cff9b0.
 // @f3 0x009884d0
-// Proposed name (inferred, medium confidence): hkpEntityCallbackUtil::fireContactPointCallbackInternal
-void __cdecl FUN_00cfff00(World833* world, ContactPointEvent* event)
+// name: inferred, medium confidence: hkpEntityCallbackUtil::fireContactPointCallbackInternal
+void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal_2(World833* world, ContactPointEvent* event)
 {
     ActionArrayF3& listeners = world->m_actionListeners;
     int i = listeners.size - 1;
@@ -407,8 +407,8 @@ struct Class_00cffab0
 
 // Calls vfn2 on the container's listeners, then vfn4 / vfn6 on the other listener arrays until each is empty, with UpdateNodeSlotIndices in between.
 // @f3 0x00987de0
-// Proposed name (inferred, medium confidence): hkpEntityCallbackUtil::fireEntityRemoved
-void __cdecl FUN_00cffab0(Class_00cffab0* obj)
+// name: inferred, medium confidence: hkpEntityCallbackUtil::fireEntityRemoved
+void __cdecl hkpEntityCallbackUtil_fireEntityRemoved(Class_00cffab0* obj)
 {
     Container_00cffab0* container = obj->m_container214;
     if (container)
@@ -777,7 +777,7 @@ struct CManager
 };
 // Sets ev->m_pOwnerObject to mgr, iterates mgr->m_kListeners in reverse calling m05 on each CListener with ev, then calls FUN_00cff9b0 on the listener array.
 // @fnv 0x00d001c0
-void FUN_00d001c0(CManager* mgr, CEvent* ev)
+void hkpEntityCallbackUtil_fireContactPointRemovedInternal_2(CManager* mgr, CEvent* ev)
 {
     CFF9B0SmallArray* list = &mgr->m_kListeners;
     ev->m_pOwnerObject = mgr;
@@ -856,9 +856,10 @@ struct ProfOwner_cffa00
 
 // Iterates pOwner->m_pItems in reverse, writing TtentAddCb/Et rdtsc ticks to the TLS ProfBuf and calling vtbl04 on each item.
 // @f3 0x00987d30
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpWorldCallbackUtil::fireEntityAdded | hkpWorldCallbackUtil.obj | fnv360_0721_beta, ustr_rel, low, conflict (skyrim: hkpEntityCallbackUtil::fireEntityAdded)
 // pdb params: world, entity
-void __cdecl FUN_00cffa00(ProfOwner_cffa00* pOwner)
+void __cdecl hkpWorldCallbackUtil_fireEntityAdded_2(ProfOwner_cffa00* pOwner)
 {
     ItemList_cffa00* pList = pOwner->m_extendedListeners;
     if (pList != 0)

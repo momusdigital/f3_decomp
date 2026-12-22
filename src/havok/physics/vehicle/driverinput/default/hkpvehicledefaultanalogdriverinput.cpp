@@ -21,9 +21,9 @@ struct PlaybackManager1188
     virtual void Slot6();
     virtual void* GetReader();
 
-    float FUN_007fb000(int, int, bool);
-    float FUN_007fb080(float, int, bool);
-    float FUN_007fb0d0(float, int, bool);
+    float MoviePlayer_CalculateScale(int, int, bool);
+    float MoviePlayer_CalculateXOffset(float, int, bool);
+    float MoviePlayer_CalculateYOffset(float, int, bool);
 };
 
 extern PlaybackManager1188* DAT_0108ebbc;
@@ -52,10 +52,10 @@ bool NiPlaybackFile::FUN_007fa880(const char* path, bool quiet, bool option, boo
         return false;
 
     reader = DAT_0108ebbc->GetReader();
-    float value = DAT_0108ebbc->FUN_007fb000(source->first, source->second, sample);
+    float value = DAT_0108ebbc->MoviePlayer_CalculateScale(source->first, source->second, sample);
     first = value;
-    second = DAT_0108ebbc->FUN_007fb080(value, source->first, sample);
-    third = DAT_0108ebbc->FUN_007fb0d0(first, source->second, sample);
+    second = DAT_0108ebbc->MoviePlayer_CalculateXOffset(value, source->first, sample);
+    third = DAT_0108ebbc->MoviePlayer_CalculateYOffset(first, source->second, sample);
     buffer = FUN_007fa220(reader, source->first, source->second, 4, 256, 22);
     if (!buffer)
     {

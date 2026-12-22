@@ -4,12 +4,12 @@
 // Compiler-made start-up code in this file: 4 registrations of such clean-ups, 2 functions that set static variables, 1 builder of static objects, 1 copy of a math constant.
 
 extern "C" char DAT_0117817c;
-extern "C" int FUN_00ada4a0();
+extern "C" int BSShaderManager_GetSceneDepthTexture();
 
 struct C_00b84f90 { int FUN_00b84f90(); };
 int C_00b84f90::FUN_00b84f90()
 {
-    if (*(float*)((char*)this + 0x70) > 0.0f && DAT_0117817c && FUN_00ada4a0())
+    if (*(float*)((char*)this + 0x70) > 0.0f && DAT_0117817c && BSShaderManager_GetSceneDepthTexture())
         return 1;
     return 0;
 }
@@ -17,20 +17,20 @@ int C_00b84f90::FUN_00b84f90()
 // ---- family f465
 
 void __fastcall FUN_00ad59e0(void*);
-struct T_005b3880 { void __thiscall FUN_005b3880(int, int*); };
+struct T_005b3880 { void __thiscall NiTArray_SetAt_4(int, int*); };
 
-struct S_00b87400 { char pad[0x28]; T_005b3880 t; void __thiscall FUN_00b87400(void); };
+struct S_00b87400 { char pad[0x28]; T_005b3880 t; void __thiscall ImageSpaceEffectMotionBlur_ReturnTextures(void); };
 // pdb: ImageSpaceEffectMotionBlur::ReturnTextures | ImageSpaceEffectMotionBlur.obj | fnv360_0822_retail, caller_sim, medium
-void S_00b87400::FUN_00b87400(void)
+void S_00b87400::ImageSpaceEffectMotionBlur_ReturnTextures(void)
 {
     FUN_00ad59e0(this);
     int v = 0;
-    t.FUN_005b3880(2, &v);
+    t.NiTArray_SetAt_4(2, &v);
 }
 
 // ---- family f466
 
-void __fastcall FUN_008553d0(void*);
+void __fastcall NiTriBasedGeom_Destructor(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00b8e840 { void* FUN_00b8e840(unsigned char); };
@@ -38,17 +38,17 @@ struct C_00b8e840 { void* FUN_00b8e840(unsigned char); };
 // pdb params: apBound
 void* C_00b8e840::FUN_00b8e840(unsigned char f)
 {
-    FUN_008553d0(this);
+    NiTriBasedGeom_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 216);
     return this;
 }
 
 // ---- family f467
 
-void __cdecl FUN_00bcd5c0();
-void __cdecl FUN_00bcd6e0();
-void __cdecl FUN_00bcd580();
-void __cdecl FUN_00bcd5a0();
+void __cdecl BSFile_RdSwap();
+void __cdecl BSFile_WrSwap();
+void __cdecl BSFile_RdNoSwap();
+void __cdecl BSFile_WrNoSwap();
 
 struct C_00bcdc30
 {
@@ -56,21 +56,22 @@ struct C_00bcdc30
     unsigned int bytesProcessed;
     void(__cdecl* rd)();
     void(__cdecl* wr)();
-    void FUN_00bcdc30(bool f);
+    void BSFile_SetEndianSwap(bool f);
 };
 // pdb: BSFile::SetEndianSwap | BSFile.obj | fnv360_1110_retail, caller, low
 // pdb params: bDoSwap
-void C_00bcdc30::FUN_00bcdc30(bool f)
+// name: medium confidence, the symbol link and a separate reading agree
+void C_00bcdc30::BSFile_SetEndianSwap(bool f)
 {
     if (f)
     {
-        rd = FUN_00bcd5c0;
-        wr = FUN_00bcd6e0;
+        rd = BSFile_RdSwap;
+        wr = BSFile_WrSwap;
     }
     else
     {
-        rd = FUN_00bcd580;
-        wr = FUN_00bcd5a0;
+        rd = BSFile_RdNoSwap;
+        wr = BSFile_WrNoSwap;
     }
 }
 
@@ -97,9 +98,10 @@ void __cdecl FUN_00c16549(int);
 void __fastcall FUN_00c21e30(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
-struct C_00c21fc0 { void* FUN_00c21fc0(unsigned char f); };
+struct C_00c21fc0 { void* NiRenderedTexture_ScalarDeletingDestructor(unsigned char f); };
 // pdb: NiRenderedTexture::`scalar deleting destructor' | NiRenderedTexture.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiRenderedCubeMap::`scalar deleting destructor')
-void* C_00c21fc0::FUN_00c21fc0(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00c21fc0::NiRenderedTexture_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00c21e30(this);
     if (f & 1) FUN_0089ec10(this, 100);
@@ -112,7 +114,7 @@ extern float DAT_00f5e024;
 extern float DAT_01072fcc;
 
 // pdb: `dynamic initializer for 'fFullDepthReciprocal'' | Sky.obj | fnv360_0822_retail, udata, high
-void FUN_00c9ebe0()
+void Init_fFullDepthReciprocal()
 {
     DAT_01072fcc = 1.0f / DAT_00f5e024;
 }
@@ -130,7 +132,7 @@ void FUN_00ce8180()
 
 // ---- family f531
 
-struct S_0080e600 { void FUN_0080e600(float, char*); };
+struct S_0080e600 { void NiSphereBV_Constructor(float, char*); };
 extern S_0080e600 DAT_0108ebf0;
 extern char ARG_0108ec68;
 void __cdecl FUN_00d98260();
@@ -138,7 +140,7 @@ int __cdecl FUN_00c00d1f(void (__cdecl*)());
 
 void FUN_00cffce0()
 {
-    DAT_0108ebf0.FUN_0080e600(1.0f, &ARG_0108ec68);
+    DAT_0108ebf0.NiSphereBV_Constructor(1.0f, &ARG_0108ec68);
     FUN_00c00d1f(FUN_00d98260);
 }
 
@@ -158,7 +160,7 @@ void __cdecl FUN_00d982c0();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
 
 // pdb: `dynamic initializer for 'NiTexture::RendererData::ms_aspReplacementData'' | NiTexture.obj | fnv360_0822_retail, objrun, high
-void FUN_00cffe60()
+void Init_NiTexture_RendererData_ms_aspReplacementData()
 {
     DAT_0108ee14 = 0;
     DAT_0108ee18 = 0;
@@ -190,7 +192,7 @@ extern int DAT_0108f3c8;
 void __cdecl FUN_00d98390(void);
 
 // pdb: `dynamic initializer for 'NiTexturingProperty::ms_akMapIDtoNames'' | NiTexturingProperty.obj | fnv360_0822_retail, objrun_open, medium
-void FUN_00d000b0()
+void Init_NiTexturingProperty_ms_akMapIDtoNames()
 {
     DAT_0108f3c8 = DAT_0108f3c4 = DAT_0108f3c0 = DAT_0108f3bc = DAT_0108f3b8 = DAT_0108f3b4 = DAT_0108f3b0 = DAT_0108f3ac = DAT_0108f3a8 = DAT_0108f3a4 = DAT_00e207a8;
     atexit(FUN_00d98390);
@@ -207,7 +209,7 @@ void __cdecl FUN_00d98520();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
 
 // pdb: `dynamic initializer for 'NiTextureEffect::ms_akTextureTypeStrings'' | NiTextureEffect.obj | fnv360_0822_retail, objrun_open, medium
-void FUN_00d00940()
+void Init_NiTextureEffect_ms_akTextureTypeStrings()
 {
     int v = DAT_00e207a8;
     DAT_01090894 = v;

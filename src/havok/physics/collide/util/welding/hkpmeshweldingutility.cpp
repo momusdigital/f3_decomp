@@ -30,7 +30,7 @@ S_00ddecf0_Router* FUN_00c85750();
 extern double DAT_010cd5a8;
 extern double DAT_0101ff40;
 
-float FUN_00ddd7e0(int a1, int* pOut, float* pF);
+float hkpMeshWeldingUtility_calcAngleFromVertices(int a1, int* pOut, float* pF);
 
 // @fnv 0x00dddc40
 // pdb: hkpMeshWeldingUtility::calcEdgeAngleBitcode | hkpMeshWeldingUtility.obj | tesv_win, call_gap, low
@@ -38,7 +38,7 @@ int GetIndexForValue(int aiArg)
 {
     int n;
     float tmp;
-    tmp = FUN_00ddd7e0(aiArg, &n, &tmp);
+    tmp = hkpMeshWeldingUtility_calcAngleFromVertices(aiArg, &n, &tmp);
     float r = tmp;
 
     for (n = 0; n < 31; n++)
@@ -287,7 +287,7 @@ bool* hkpMeshWeldingUtility_isTriangleWindingValid(bool* result, void* key, Ifac
 }
 
 
-void* FUN_00c908c0(void* alloc, void* arr, int numElems, int elemSize);
+void* InitSetting_iMaxArrowsInQuiver(void* alloc, void* arr, int numElems, int elemSize);
 
 inline void* operator new(unsigned int, void* p)
 {
@@ -314,7 +314,7 @@ struct S_00ddeab0
         {
             int cap2 = cap + cap;
             int newcap = (numElems < cap2) ? cap2 : numElems;
-            FUN_00c908c0(alloc, this, newcap, 12);
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newcap, 12);
         }
     }
 
@@ -769,7 +769,7 @@ void __cdecl FUN_00ddd620_triNormal(const hkVector4q& a, const hkVector4q& b, co
 
 // Computes the dihedral angle between two adjacent triangles via their normals and edge cross product, storing sin and cos outputs.
 // @fnv 0x00ddd7e0
-float FUN_00ddd7e0(const hkVector4q* apVertices, float* sinOut, float* cosOut)
+float hkpMeshWeldingUtility_calcAngleFromVertices(const hkVector4q* apVertices, float* sinOut, float* cosOut)
 {
     hkVector4q nA;
     hkVector4q nB;
@@ -818,7 +818,7 @@ struct Outer {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual Container* GetContainer();
 };
-char* __cdecl FUN_00a564b0(char* out, const Vec4* a, const Vec4* b, const Vec4* c, float tol);
+char* __cdecl hkpTriangleUtil_isDegenerate(char* out, const Vec4* a, const Vec4* b, const Vec4* c, float tol);
 char* __cdecl hkpMeshWeldingUtility_calcBitcodeForTriangleEdge(char* out, Outer* outer, Triangle* tri, void* key, int i, int* result, void* p3);
 // pdb: hkpMeshWeldingUtility::calcWeldingInfoForTriangle | hkpMeshWeldingUtility.obj | tesv_win, caller_sim, low
 short __cdecl FUN_00a560b0(void* key, Outer* outer, void* p3)
@@ -826,7 +826,7 @@ short __cdecl FUN_00a560b0(void* key, Outer* outer, void* p3)
     ShapeBuffer buffer;
     char tmp;
     Triangle* tri = outer->GetContainer()->GetChildShape(key, &buffer);
-    if (*FUN_00a564b0(&tmp, &tri->v0, &tri->v1, &tri->v2, DAT_01065384))
+    if (*hkpTriangleUtil_isDegenerate(&tmp, &tri->v0, &tri->v1, &tri->v2, DAT_01065384))
         return 0;
     int result = 0;
     for (int i = 0; i < 3; i++)

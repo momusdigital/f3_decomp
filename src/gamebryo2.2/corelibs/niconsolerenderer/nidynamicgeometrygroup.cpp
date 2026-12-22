@@ -26,9 +26,10 @@ struct NiGeometryBufferData
     NiVBChip** m_ppkVertexBuffers;
 };
 // @fnv 0x00e951e0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDynamicGeometryGroup::ReleaseChip | NiDynamicGeometryGroup.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkBuffData, uiStream
-void __stdcall FUN_00e951e0(NiGeometryBufferData* pkBuffData, unsigned int uiStream)
+void __stdcall NiDynamicGeometryGroup_ReleaseChip(NiGeometryBufferData* pkBuffData, unsigned int uiStream)
 {
     if (uiStream < pkBuffData->m_uiRegisterStreamCount)
     {
@@ -88,12 +89,12 @@ struct FUN_00e95780_shell
 {
     void* _0;
     void* _4;
-    void* __thiscall FUN_00e95780(unsigned int);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_26(unsigned int);
 };
 // Frees the stored pointer via _NiFreeAlias, sets the first field to &DAT_010f1034, and deallocates this when f has bit 0 set.
 // @fnv 0x00e95780
-// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
-void* __thiscall FUN_00e95780_shell::FUN_00e95780(unsigned int auiFlags)
+// name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
+void* __thiscall FUN_00e95780_shell::NiTArray_ScalarDeletingDestructor_26(unsigned int auiFlags)
 {
     void* tmp = _4;
     _0 = (void*)&DAT_010f1034;
@@ -103,19 +104,19 @@ void* __thiscall FUN_00e95780_shell::FUN_00e95780(unsigned int auiFlags)
     return this;
 }
 
-void __cdecl FUN_00e95880();
+void __cdecl NiCollisionData_Destructor();
 void __cdecl operator delete(void*, unsigned int);
 struct FUN_00e95b40_shell
 {
     virtual ~FUN_00e95b40_shell();
     void* __thiscall DestroyIfFlagged(unsigned int uiFlags);
 };
-// Calls FUN_00e95880, then deletes this with size 0x50 when bit 0 of uiFlags is set, and returns this.
+// Calls NiCollisionData_Destructor, then deletes this with size 0x50 when bit 0 of uiFlags is set, and returns this.
 // @fnv 0x00e95b40
 // pdb: NiCollisionData::`scalar deleting destructor' | NiCollisionData.obj | fnv360_0822_retail, caller_sim, low
 void* __thiscall FUN_00e95b40_shell::DestroyIfFlagged(unsigned int uiFlags)
 {
-    FUN_00e95880();
+    NiCollisionData_Destructor();
     if (uiFlags & 1)
         operator delete(this, 0x50);
     return this;
@@ -169,14 +170,14 @@ struct SomeClass
     unsigned short firstFree;
     unsigned short grow;
 
-    void* FUN_00a93c50(unsigned int uiIndex);
+    void* NiTArray_RemoveAt_2(unsigned int uiIndex);
 };
 
 // Clears the element at uiIndex, decrements firstFree if it was non-null, shrinks size when removing the last slot, and returns the removed pointer.
 // @fnv 0x00a93c50
 // pdb: NiTArray<BGSAddonNode *,NiTMallocInterface<BGSAddonNode *> >::RemoveAt | TESDataHandler.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiIndex
-void* SomeClass::FUN_00a93c50(unsigned int uiIndex)
+void* SomeClass::NiTArray_RemoveAt_2(unsigned int uiIndex)
 {
     if (uiIndex >= size)
         return 0;
@@ -194,12 +195,12 @@ void* SomeClass::FUN_00a93c50(unsigned int uiIndex)
 
 struct Base_00b601a0
 {
-    void __thiscall FUN_00b601a0();
+    void __thiscall NiTMapBase_RemoveAll();
 };
 
 struct Base_00aa4060
 {
-    void __thiscall FUN_00aa4060(void*);
+    void __thiscall MemoryManager_Deallocate(void*);
 };
 
 extern "C" void __cdecl FUN_00aa10f0(int);
@@ -213,21 +214,22 @@ struct S_00e95300
     void* m_unk04;
     void* m_unk08;
 
-    S_00e95300* __thiscall FUN_00e95300(int param);
+    S_00e95300* __thiscall NiTMapBase_ScalarDeletingDestructor_96(int param);
 };
 
 // @fnv 0x00e95300
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,NiPointer<NiShaderLibrary> >::`scalar deleting destructor' | NiD3DShaderFactory.obj | fnv360_0721_retail, objrun_open, low, conflict (skyrim: NiTPointerMap<char const *,class NiPointer<class NiSequence> >::`scalar deleting destructor')
-S_00e95300* __thiscall S_00e95300::FUN_00e95300(int aiFlags)
+S_00e95300* __thiscall S_00e95300::NiTMapBase_ScalarDeletingDestructor_96(int aiFlags)
 {
     m_vftable = &DAT_010f107c;
-    ((Base_00b601a0*)this)->FUN_00b601a0();
+    ((Base_00b601a0*)this)->NiTMapBase_RemoveAll();
     m_vftable = &DAT_010f103c;
-    ((Base_00b601a0*)this)->FUN_00b601a0();
+    ((Base_00b601a0*)this)->NiTMapBase_RemoveAll();
     FUN_00aa10f0((int)m_unk08);
     if (aiFlags & 1)
     {
-        ((Base_00aa4060*)&DAT_011f6238)->FUN_00aa4060(this);
+        ((Base_00aa4060*)&DAT_011f6238)->MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -409,7 +411,7 @@ struct Chip
     unsigned int stride;
 };
 MemoryAllocationProvider* __cdecl NiVBDynamicSet_Create(unsigned int, void*, unsigned int, unsigned int);
-Chip* __cdecl FUN_00537d60(unsigned int, void*, unsigned int, unsigned int, unsigned int);
+Chip* __cdecl NiVBChip_Create(unsigned int, void*, unsigned int, unsigned int, unsigned int);
 template <class T> struct Map
 {
     unsigned int vtable, size;
@@ -423,8 +425,8 @@ template <class T> struct Array
     unsigned int vtable;
     T** data;
     unsigned short capacity, size, firstFree, grow;
-    void FUN_00a90180(unsigned int);
-    void FUN_00ba3aa0(unsigned int, T* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, T* const&);
 };
 struct Data
 {
@@ -463,8 +465,8 @@ Chip* Group::GetOrCreateChip(Data* data, unsigned int stream)
     {
         if (streamSets.capacity < count)
         {
-            streamSets.FUN_00a90180(count);
-            streamChips.FUN_00a90180(count);
+            streamSets.NiTArray_SetSize(count);
+            streamChips.NiTArray_SetSize(count);
         }
         if (nextIndex >= streamSets.capacity)
             nextIndex = 0;
@@ -472,16 +474,16 @@ Chip* Group::GetOrCreateChip(Data* data, unsigned int stream)
         if (!set)
         {
             set = NiVBDynamicSet_Create(2048, device, 0, 0);
-            streamSets.FUN_00ba3aa0(nextIndex, set);
+            streamSets.NiTArray_SetAt_4(nextIndex, set);
         }
         ByteFlag flag(data->flag);
         void* buffer = set->NiVBDynamicSet_AllocateBufferSpace(stride, &size, &offset, true, flag);
         Chip* branchChip = streamChips.data[nextIndex];
         if (!branchChip)
         {
-            branchChip = FUN_00537d60(0, buffer, size, stride, 0);
+            branchChip = NiVBChip_Create(0, buffer, size, stride, 0);
             chip = branchChip;
-            streamChips.FUN_00ba3aa0(nextIndex, chip);
+            streamChips.NiTArray_SetAt_4(nextIndex, chip);
         }
         else
         {
@@ -510,7 +512,7 @@ Chip* Group::GetOrCreateChip(Data* data, unsigned int stream)
         Chip* result = chip;
         if (!result)
         {
-            result = FUN_00537d60(0, buffer, size, stride, 0);
+            result = NiVBChip_Create(0, buffer, size, stride, 0);
             chips.InsertOrUpdate(mapKey, result);
         }
         else
@@ -546,7 +548,7 @@ NiGeometryGroup* __cdecl GetNiGeometryGroup() throw()
     return DAT_0126fa38;
 }
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 struct VertexBufferRef
 {
@@ -568,7 +570,7 @@ struct BufferSetData
     {}
     static void* operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
     void SetBuffer(VertexBufferRef* value)
     {
@@ -823,13 +825,13 @@ template <class T> struct DynamicMapData
     MapEntryData<T>** table;
     unsigned int count;
     bool FUN_00e91fd0(const char*);
-    void FUN_00b601a0();
+    void NiTMapBase_RemoveAll();
     void Destroy(void* derivedVtable, void* baseVtable)
     {
         vtable = (MapVtableData<T>*)derivedVtable;
-        FUN_00b601a0();
+        NiTMapBase_RemoveAll();
         vtable = (MapVtableData<T>*)baseVtable;
-        FUN_00b601a0();
+        NiTMapBase_RemoveAll();
         _NiFree(table);
     }
     void* GetFirst() const
@@ -892,13 +894,13 @@ struct DynamicGroupData
     DynamicArrayData<DynamicSetData> streamSets;
     DynamicArrayData<DynamicChipData> streamChips;
     unsigned int nextIndex;
-    void FUN_00e98710();
-    void FUN_00e95880();
+    void NiGeometryGroup_Destructor();
+    void NiCollisionData_Destructor();
 };
 
-// Iterates the set and chip maps and stream arrays, destroys entries, updates vtables, clears a matching global pointer, and calls FUN_00e98710.
+// Iterates the set and chip maps and stream arrays, destroys entries, updates vtables, clears a matching global pointer, and calls NiGeometryGroup_Destructor.
 // @fnv 0x00e95880
-void DynamicGroupData::FUN_00e95880()
+void DynamicGroupData::NiCollisionData_Destructor()
 {
     vtable = &DAT_010f10c4;
     const char* key;
@@ -943,5 +945,5 @@ void DynamicGroupData::FUN_00e95880()
     _NiFree(streamSets.data);
     chips.Destroy(&DAT_010f109c, &DAT_010f105c);
     sets.Destroy(&DAT_010f107c, &DAT_010f103c);
-    FUN_00e98710();
+    NiGeometryGroup_Destructor();
 }

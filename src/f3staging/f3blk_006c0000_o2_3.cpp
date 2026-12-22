@@ -14,12 +14,12 @@ struct ExtraList006d32f0 {
     int unk08;
     int unk0C;
 
-    void* FUN_0040d2d0();
+    void* ExtraDataList_GetLevCreaOriginalBase();
 };
 
 class Allocator006d32f0 {
 public:
-    void* FUN_0086b930(unsigned int auiSize);
+    void* MemoryManager_Allocate(unsigned int auiSize);
 };
 extern Allocator006d32f0 g_allocator006d32f0;
 
@@ -184,7 +184,7 @@ public:
 
 inline void* FUN_007bc0b0::operator new(unsigned int auiSize)
 {
-    return g_allocator006d32f0.FUN_0086b930(auiSize);
+    return g_allocator006d32f0.MemoryManager_Allocate(auiSize);
 }
 
 struct CreatedRef006d32f0 {
@@ -203,9 +203,9 @@ struct CreatedRef006d32f0 {
 };
 
 FUN_007bc0b0* TESForm_GetFormByNumericID(unsigned int auiID);
-FUN_007bc0b0* FUN_00c0050a(void* ap0, int ai1, void* ap2, void* ap3, int ai4);
+FUN_007bc0b0* __RTDynamicCast_2(void* ap0, int ai1, void* ap2, void* ap3, int ai4);
 FUN_007bc0b0* TESObjectREFR_CreateReference(int aeType, int ai1);
-void FUN_006cd570(const char* apFormat, ...);
+void BGSSaveLoadGame_SaveGameWarning(const char* apFormat, ...);
 
 // pdb: BGSSaveLoadInitialData::CreateReference | BGSSaveLoadInitialData.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(call_gap), high
 FUN_007bc0b0* BGSSaveLoadInitialData_CreateReference(unsigned int auiRefID, CreatedRef006d32f0* apCreated, FUN_007bc0b0* apRef)
@@ -214,15 +214,15 @@ FUN_007bc0b0* BGSSaveLoadInitialData_CreateReference(unsigned int auiRefID, Crea
         apRef = TESForm_GetFormByNumericID(auiRefID);
     if (g_manager006d32f0->TESDataHandler_IsFormIDCreated(apCreated->unk04))
         apCreated->unk04 = 0;
-    FUN_007bc0b0* form = FUN_00c0050a(TESForm_GetFormByNumericID(apCreated->unk04), 0, &DAT_f46078, &DAT_f460fc, 0);
+    FUN_007bc0b0* form = __RTDynamicCast_2(TESForm_GetFormByNumericID(apCreated->unk04), 0, &DAT_f46078, &DAT_f460fc, 0);
     if (!form) {
-        FUN_006cd570("SAVELOAD: Bound object %08X no longer exists.  Reference %08X will not be created.",
+        BGSSaveLoadGame_SaveGameWarning("SAVELOAD: Bound object %08X no longer exists.  Reference %08X will not be created.",
                      apCreated->unk04, auiRefID);
         return 0;
     }
     if (apRef) {
         if (!(apRef->vfF0() && (apRef->unk1C == form ||
-                               (apRef->IsActor() && apRef->unk40.FUN_0040d2d0() == form)))) {
+                               (apRef->IsActor() && apRef->unk40.ExtraDataList_GetLevCreaOriginalBase() == form)))) {
             g_refManager006d32f0->BGSSaveLoadGame_ClearForm(apRef);
             apRef = 0;
         }
@@ -246,7 +246,7 @@ FUN_007bc0b0* BGSSaveLoadInitialData_CreateReference(unsigned int auiRefID, Crea
             newRef->vf128(auiRefID, 1);
             apRef = newRef;
         } else {
-            FUN_006cd570("SAVELOAD: Invalid created reference type %i for form %08X with bound object %08X in location %08X",
+            BGSSaveLoadGame_SaveGameWarning("SAVELOAD: Invalid created reference type %i for form %08X with bound object %08X in location %08X",
                          flags, auiRefID, apCreated->unk04, apCreated->unk00);
             goto done;
         }
@@ -267,7 +267,7 @@ struct TypeInfo6ce { const char* name; int unk04; int unk08; };
 extern TypeInfo6ce DAT_00f4a74c[];
 struct Data6ce { unsigned int TESDataHandler_GetNextID(int flag); };
 extern Data6ce* DAT_0106cdcc;
-void FUN_006cd570(const char* format, ...);
+void BGSSaveLoadGame_SaveGameWarning(const char* format, ...);
 struct Form6ce {
     virtual void vfn000();
     virtual void vfn004();
@@ -359,7 +359,7 @@ void __stdcall BGSSaveLoadGame_ClearForm(Form6ce* form) {
         form->SetRefID(DAT_0106cdcc->TESDataHandler_GetNextID(1));
         break;
     default:
-        FUN_006cd570("FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()", form->refID,
+        BGSSaveLoadGame_SaveGameWarning("FORMS: Form %08X with form type %i %s was re-numbered by BGSSaveLoadGame::ClearForm()", form->refID,
                      type, TypeName6ce(type));
         form->SetRefID(DAT_0106cdcc->TESDataHandler_GetNextID(1));
         break;

@@ -6,6 +6,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00994580
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned int DAT_010f3170;
 namespace f3m_00994580 {
 struct SweepNodeX {
@@ -23,7 +24,7 @@ struct SweepNodesX { SweepNodeX* data; int size; unsigned int capacity; };
 struct Endpoint { unsigned short value, handle; };
 struct SweepAxisX {
     Endpoint* data; int size; unsigned int capacity;
-    void FUN_00991230(int low, int high);
+    void hkp3AxisSweep_hkpBpAxis_remove(int low, int high);
 };
 struct SweepGroupX {
     unsigned short node, unk02;
@@ -51,8 +52,8 @@ struct SweepThreadMemory {
     char* end;
 };
 extern void* (__stdcall *DAT_00d9b080)(unsigned int);
-void __cdecl FUN_00901f10(SweepPairsX*, int);
-void __cdecl FUN_00901e90(SweepNodesX*, int, int);
+void __cdecl hkArrayUtil__reserveMore(SweepPairsX*, int);
+void __cdecl hkArrayUtil__reserve(SweepNodesX*, int, int);
 struct SweepOwnerX {
     int unk00;
     int unk04;
@@ -99,9 +100,9 @@ struct SweepOwnerX {
     int groupCount;
     unsigned short shiftBits, unkD6;
     SweepGroupX* groups;
-    void FUN_00991290(int count, int key, SweepNodeX* node, unsigned int index, unsigned int* bits);
-    void FUN_00990c60(SweepNodeX* base, int count, SweepNodeX* node);
-    void FUN_00994580(unsigned int* handle, SweepPairsX* pairs);
+    void hkp3AxisSweep_setBitsBasedOnXInterval(int count, int key, SweepNodeX* node, unsigned int index, unsigned int* bits);
+    void hkp3AxisSweep_updateNodesAfterDelete(SweepNodeX* base, int count, SweepNodeX* node);
+    void hkp3AxisSweep_removeObject(unsigned int* handle, SweepPairsX* pairs);
 };
 
 static __forceinline void RemoveOverlaps994580(SweepOwnerX& owner, SweepNodesX& nodeArray,
@@ -125,7 +126,7 @@ static __forceinline void RemoveOverlaps994580(SweepOwnerX& owner, SweepNodesX& 
                         unsigned int other = testNode->handle;
                         if (!(other & 1)) {
                             if (pairs->size == (int)(pairs->capacity & 0x3fffffff))
-                                FUN_00901f10(pairs, 8);
+                                hkArrayUtil__reserveMore(pairs, 8);
                             pairs->data[pairs->size] = SweepPairX(handle, other);
                             ++pairs->size;
                         } else {
@@ -147,7 +148,7 @@ static __forceinline void RemoveOverlaps994580(SweepOwnerX& owner, SweepNodesX& 
 }
 
 // pdb: hkp3AxisSweep::removeObject | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
-void SweepOwnerX::FUN_00994580(unsigned int* handle, SweepPairsX* pairs)
+void SweepOwnerX::hkp3AxisSweep_removeObject(unsigned int* handle, SweepPairsX* pairs)
 {
     unsigned long base = *handle;
     unsigned long count = nodes.size;
@@ -166,7 +167,7 @@ void SweepOwnerX::FUN_00994580(unsigned int* handle, SweepPairsX* pairs)
         index = (unsigned int*)memory->OnStackOverflow(bytes);
     }
 
-    FUN_00991290(count, axes[0].data[alloc->lowZ].value, alloc, base, index);
+    hkp3AxisSweep_setBitsBasedOnXInterval(count, axes[0].data[alloc->lowZ].value, alloc, base, index);
     RemoveOverlaps994580(*this, arr, handle, base, index, *alloc, pairs);
 
     SweepThreadMemory* endMemory = (SweepThreadMemory*)DAT_00d9b080(DAT_010f3170);
@@ -175,12 +176,12 @@ void SweepOwnerX::FUN_00994580(unsigned int* handle, SweepPairsX* pairs)
         endMemory->OnStackUnderflow(index);
 
     SweepNodeX* originalNodes = arr.data;
-    axes[0].FUN_00991230(alloc->lowZ, alloc->highZ);
-    axes[1].FUN_00991230(
+    axes[0].hkp3AxisSweep_hkpBpAxis_remove(alloc->lowZ, alloc->highZ);
+    axes[1].hkp3AxisSweep_hkpBpAxis_remove(
         (unsigned short)alloc->minimum, (unsigned short)alloc->maximum);
-    axes[2].FUN_00991230(
+    axes[2].hkp3AxisSweep_hkpBpAxis_remove(
         (unsigned short)(alloc->minimum >> 16), (unsigned short)(alloc->maximum >> 16));
-    FUN_00990c60(originalNodes, count, alloc);
+    hkp3AxisSweep_updateNodesAfterDelete(originalNodes, count, alloc);
 
     if (base < (unsigned int)(count - 1)) {
         *alloc = arr.data[count - 1];
@@ -218,7 +219,7 @@ void SweepOwnerX::FUN_00994580(unsigned int* handle, SweepPairsX* pairs)
     int capacity = arr.capacity & 0x3fffffff;
     if (capacity < newCount) {
         int doubled = capacity * 2;
-        FUN_00901e90(&arr, newCount < doubled ? doubled : newCount, 16);
+        hkArrayUtil__reserve(&arr, newCount < doubled ? doubled : newCount, 16);
     }
     arr.size = newCount;
 }

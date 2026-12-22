@@ -6,6 +6,6 @@ class SpectatorPackage
   public:
     int IsComplete(const SpectatorPackage& other);
 };
-void __stdcall FUN_009f9c20(SpectatorPackage*);
+void __stdcall FreeMediaType(SpectatorPackage*);
 int __stdcall FUN_009f9bb0(SpectatorPackage*, const SpectatorPackage*);
 #endif

@@ -50,7 +50,7 @@ extern unsigned int FUN_00f5a830[];
 
 // pdb: BGSEntryPointFunction::ExecuteFunction | BGSEntryPointFunction.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeFunction, apPerkOwner, aeFunctionType, acArgumentCount, apFunctionArgument, apData
-void __cdecl FUN_00cb13e0(int aiArg1, int aiArg2)
+void __cdecl BGSEntryPointFunction_ExecuteFunction(int aiArg1, int aiArg2)
 {
     int* args = &aiArg2;
     void (__cdecl* pfn)(int, int, int, int, int) = (void (__cdecl*)(int, int, int, int, int))FUN_00f5a830[aiArg1 * 3];
@@ -62,9 +62,10 @@ void __cdecl FUN_00cb13e0(int aiArg1, int aiArg2)
 
 
 // @fnv 0x00cb1090
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkString::strCpy | hkString.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: hkString::strDup)
 // pdb params: dst, src
-void __cdecl FUN_00cb1090(char* pcDest, const char* pcSrc)
+void __cdecl hkString_strCpy(char* pcDest, const char* pcSrc)
 {
     const char* s = pcSrc;
     char c;
@@ -80,24 +81,24 @@ void __cdecl FUN_00cb1090(char* pcDest, const char* pcSrc)
 
 // Compares two byte buffers over n bytes, four at a time, returning -1, 1 or 0 based on the first differing byte.
 // @f3 0x004b20a0
-// Proposed name (inferred, medium confidence): std::char_traits<char>::compare
+// name: inferred, medium confidence: std::char_traits<char>::compare
 #include <string.h>
-int __cdecl FUN_00cb1290(const unsigned char* left,const unsigned char* right,unsigned int count) {
+int __cdecl std_char_traits_compare(const unsigned char* left,const unsigned char* right,unsigned int count) {
     return memcmp(left,right,count);
 }
 
 
 const char* __cdecl BSTreadTransfInterpolator_IsEqual(const char* str, int c);
 
-const char* __cdecl FUN_00cb1130(const char* a, const char* b);
+const char* __cdecl BSBlendTreadTransfInterpolator_SaveBinary(const char* a, const char* b);
 int __cdecl hkString_strLen(const char* text);
 char* __cdecl BSBlendTreadTransfInterpolator_IsEqual(const char* s, int c);
 
 void __cdecl FUN_00ecddf1(int a, int b, int c, int d);
 
 // @fnv 0x00cb0f50
-// Proposed name (inferred, medium confidence): BSBlendTreadTransfInterpolator::LoadBinary
-void __cdecl FUN_00cb0f50(int a, int b, int c, int d)
+// name: inferred, medium confidence: BSBlendTreadTransfInterpolator::LoadBinary
+void __cdecl BSBlendTreadTransfInterpolator_LoadBinary(int a, int b, int c, int d)
 {
     FUN_00ecddf1(a, b, c, d);
 }
@@ -114,40 +115,40 @@ char* __cdecl BSBlendTreadTransfInterpolator_IsEqual(const char* s, int c)
 }  // namespace fnv_00cb1140
 
 namespace fnv_00cb1150 {
-extern "C" const char* __cdecl FUN_00ec6e30(const char* str, int c);
+extern "C" const char* __cdecl bhkCharacterProxy_IsEqual(const char* str, int c);
 
 // @fnv 0x00cb1150
 // pdb: BSTreadTransfInterpolator::IsEqual | BSTreadTransfInterpolator.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 const char* __cdecl BSTreadTransfInterpolator_IsEqual(const char* str, int c)
 {
-    return FUN_00ec6e30(str, c);
+    return bhkCharacterProxy_IsEqual(str, c);
 }
 }  // namespace fnv_00cb1150
 
 void* __cdecl _memmove(void* dst, const void* src, unsigned int count);
 
 // @fnv 0x00cb1260
-// Proposed name (inferred, medium confidence): BSRotAccumTransfInterpolator::LoadBinary
-void* __cdecl FUN_00cb1260(void* dst, const void* src, unsigned int count)
+// name: inferred, medium confidence: BSRotAccumTransfInterpolator::LoadBinary
+void* __cdecl BSRotAccumTransfInterpolator_LoadBinary(void* dst, const void* src, unsigned int count)
 {
     return _memmove(dst, src, count);
 }
 
-void* __cdecl FUN_00ec7230(char* a, const char* b, int c);
+void* __cdecl NiTransformInterpolator_RegisterStreamables(char* a, const char* b, int c);
 // @fnv 0x00cb1270
-// Proposed name (inferred, medium confidence): BSRotAccumTransfInterpolator::RegisterStreamables
-void* __cdecl FUN_00cb1270(char* a, const char* b, int c)
+// name: inferred, medium confidence: BSRotAccumTransfInterpolator::RegisterStreamables
+void* __cdecl BSRotAccumTransfInterpolator_RegisterStreamables(char* a, const char* b, int c)
 {
-    return FUN_00ec7230(a, b, c);
+    return NiTransformInterpolator_RegisterStreamables(a, b, c);
 }
 
-extern void __cdecl FUN_00ec61c0(void* dest, int value, unsigned int count);
+extern void __cdecl NiTransformInterpolator_SaveBinary(void* dest, int value, unsigned int count);
 
 // @fnv 0x00cb1280
-// Proposed name (inferred, medium confidence): BSRotAccumTransfInterpolator::SaveBinary
-void __cdecl FUN_00cb1280(void* dest, int value, unsigned int count)
+// name: inferred, medium confidence: BSRotAccumTransfInterpolator::SaveBinary
+void __cdecl BSRotAccumTransfInterpolator_SaveBinary(void* dest, int value, unsigned int count)
 {
-    FUN_00ec61c0(dest, value, count);
+    NiTransformInterpolator_SaveBinary(dest, value, count);
 }
 
 #include <stdarg.h>
@@ -180,7 +181,7 @@ namespace fnv_00cb1130 {
 // @fnv 0x00cb1130
 // pdb: BSBlendTreadTransfInterpolator::SaveBinary | BSBlendTreadTransfInterpolator.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: arStream
-const char* __cdecl FUN_00cb1130(const char* a, const char* b)
+const char* __cdecl BSBlendTreadTransfInterpolator_SaveBinary(const char* a, const char* b)
 {
     return strstr(a, b);
 }

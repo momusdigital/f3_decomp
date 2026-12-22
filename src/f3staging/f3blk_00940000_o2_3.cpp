@@ -2,7 +2,7 @@
 // in a translation unit with no 16-byte-aligned locals, which f3blk_00940000_o2.cpp and _od.cpp both have.
 
 // @f3 0x00943250
-// Proposed name (inferred, medium confidence): updateRootLevelContainerClassNames
+// name: inferred, medium confidence: updateRootLevelContainerClassNames
 namespace f3m_00943250 {
 namespace compat55 {
 
@@ -101,7 +101,7 @@ static void updateAllNamedVariantsClassName(MemberAccessor::SimpleArray& namedVa
 using compat55::ClassInfo;
 using compat55::MemberAccessor;
 
-void FUN_00943250(compat55::Array<compat55::Variant>& objectsInOut, const compat55::ClassRename* renames, compat55::UpdateTracker& tracker)
+void updateRootLevelContainerClassNames(compat55::Array<compat55::Variant>& objectsInOut, const compat55::ClassRename* renames, compat55::UpdateTracker& tracker)
 {
     if (renames->oldName == 0)
     {
@@ -147,7 +147,7 @@ struct Tracker
 };
 struct VariantArray { char* data; int size; };
 int __cdecl hkString_strCmp(const char* a, const char* b);
-char* __cdecl FUN_00923640(const char* name);
+char* __cdecl hkString_strDup(const char* name);
 
 static void FUN_00943180(Variant* variant, NameEntry* table, Tracker* tracker)
 {
@@ -164,7 +164,7 @@ static void FUN_00943180(Variant* variant, NameEntry* table, Tracker* tracker)
                 return;
             if (hkString_strCmp(currentName, oldName) == 0)
             {
-                char* renamed = FUN_00923640(e->newName);
+                char* renamed = hkString_strDup(e->newName);
                 tracker->vf0C(renamed);
                 *name = renamed;
                 return;
@@ -194,9 +194,9 @@ void caller_of_FUN_00943200() { FUN_00943200(g_array, g_tracker, g_klass, g_tabl
 }   // namespace f3m_00943200
 
 // @f3 0x00940060
-// Proposed name (inferred, medium confidence): hkVersionUtil::updateSingleVersion
+// name: inferred, medium confidence: hkVersionUtil::updateSingleVersion
 namespace f3m_00940060 {
-// FUN_00940060 = Havok 5.5.0 hkVersionUtil::updateSingleVersion (hkSerialize.lib, hkVersionUtil.obj;
+// hkVersionUtil_updateSingleVersion = Havok 5.5.0 hkVersionUtil::updateSingleVersion (hkSerialize.lib, hkVersionUtil.obj;
 // Source\Common\Serialize\Version\hkVersionUtil.cpp lines 740-894), with the file-static copyObjects it calls
 // (game 0x0093fdc0, 660 bytes). Declarations and inline bodies are Havok 5.5.0 SDK header text in reduced form.
 // The two function bodies were written from the SDK headers and the debug records of the hybrid library object.
@@ -822,7 +822,7 @@ namespace hkVersionUtil
 {
 	void __cdecl copyDefaults( void* obj, const hkClass& oldClass, const hkClass& newClass );
 	void __cdecl updateVariantClassPointers( void* obj, const hkClass& klass, hkClassNameRegistry& reg, int numObj=1 );
-	hkResult __cdecl FUN_00940060(
+	hkResult __cdecl hkVersionUtil_updateSingleVersion(
 		hkArray<hkVariant>& objectsInOut,
 		hkObjectUpdateTracker& tracker,
 		const hkVersionRegistry::UpdateDescription& updateDescription,
@@ -1052,7 +1052,7 @@ static void* copyObjects(
 	return 0;
 }
 
-hkResult __cdecl hkVersionUtil::FUN_00940060(
+hkResult __cdecl hkVersionUtil::hkVersionUtil_updateSingleVersion(
 	hkArray<hkVariant>& objectsInOut,
 	hkObjectUpdateTracker& tracker,
 	const hkVersionRegistry::UpdateDescription& updateDescription,

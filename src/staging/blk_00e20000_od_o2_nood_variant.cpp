@@ -197,7 +197,7 @@ template <class T> struct ScrapArr
 class JobTarget
 {
 public:
-    void FUN_00d04380();
+    void hkSemaphore_acquire();
 };
 
 struct __declspec(align(16)) AutoJob

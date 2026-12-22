@@ -46,7 +46,7 @@ struct BaseStandIn
 struct NiPSysModifier;
 struct PsStandIn
 {
-    NiPSysModifier* FUN_00c1b0f0(void*);
+    NiPSysModifier* NiParticleSystem_GetModifierByName(void*);
 };
 struct NiObjectNET : PsStandIn
 {
@@ -75,7 +75,7 @@ bool FUN_00c306f0_class::HasModifierAfter(NiObjectNET* target)
 {
     if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(target))
         return false;
-    NiPSysModifier* modifier = target->FUN_00c1b0f0((char*)this + 0x38);
+    NiPSysModifier* modifier = target->NiParticleSystem_GetModifierByName((char*)this + 0x38);
     if (!modifier)
         return false;
     NiPSysModifier* item = modifier->GetNextModifier();
@@ -118,7 +118,7 @@ void WorkerAirFriction::FUN_00c307e0(float value)
 
 extern "C" char g_010c06e4;
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 class SpawnedObject
 {
@@ -146,16 +146,16 @@ class SpawnedObject
 class FUN_00c30830_cls
 {
   public:
-    void FUN_00c32de0(SpawnedObject* obj, unsigned int arg);
+    void NiPSysModifierBoolCtlr_CopyMembers(SpawnedObject* obj, unsigned int arg);
     SpawnedObject* CreateSpawnedObject(unsigned int arg);
 };
 
-// Allocates a 0x40-byte SpawnedObject, initialises it, passes it to FUN_00c32de0 with arg, and returns it.
+// Allocates a 0x40-byte SpawnedObject, initialises it, passes it to NiPSysModifierBoolCtlr_CopyMembers with arg, and returns it.
 // @fnv 0x00c30830
 // pdb: NiPSysAirFieldAirFrictionCtlr::CreateClone | NiPSysAirFieldAirFrictionCtlr.obj | tesv_win, caller_sim, low
 SpawnedObject* FUN_00c30830_cls::CreateSpawnedObject(unsigned int arg)
 {
-    SpawnedObject* obj = (SpawnedObject*)FUN_00aa13e0(0x40);
+    SpawnedObject* obj = (SpawnedObject*)NiMemObject_OperatorNew(0x40);
     if (obj != 0)
     {
         obj->FUN_00c32d80();
@@ -165,7 +165,7 @@ SpawnedObject* FUN_00c30830_cls::CreateSpawnedObject(unsigned int arg)
     {
         obj = 0;
     }
-    this->FUN_00c32de0(obj, arg);
+    this->NiPSysModifierBoolCtlr_CopyMembers(obj, arg);
     return obj;
 }
 
@@ -192,21 +192,21 @@ void __cdecl FUN_00c29f80()
     FUN_00a44cd0();
 }
 
-void __cdecl FUN_00c32e10();
+void __cdecl NiPersistentSrcTextureRendererData_LinkObject();
 
 // @fnv 0x00c2b450
 // pdb: NiXenonPersistentSrcTextureRendererData::LinkObject | NiXenonPersistentSrcTextureRendererData.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: NiDX9PersistentSrcTextureRendererData::LinkObject)
 // pdb params: kStream
 void __cdecl FUN_00c2b450()
 {
-    FUN_00c32e10();
+    NiPersistentSrcTextureRendererData_LinkObject();
 }
 
-void __cdecl FUN_00a41220();
+void __cdecl NiPersistentSrcTextureRendererData_SaveBinary();
 // @fnv 0x00c2b8a0
 // pdb: NiXenonPersistentSrcTextureRendererData::SaveBinary | NiXenonPersistentSrcTextureRendererData.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiDX9PersistentSrcTextureRendererData::SaveBinary)
 // pdb params: kStream
 void __cdecl FUN_00c2b8a0()
 {
-    FUN_00a41220();
+    NiPersistentSrcTextureRendererData_SaveBinary();
 }

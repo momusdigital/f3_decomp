@@ -101,8 +101,8 @@ struct FUN_00c2bf00_shell
 
 void __stdcall AppendCameraPathEntries(StrArr*);
 void* __cdecl _FUN_00a7d330(void*);
-char* __cdecl FUN_00a7d510(char const*, unsigned int);
-char* __cdecl FUN_00a7d5e0(char const*, char const*);
+char* __cdecl NiGetViewerString_9(char const*, unsigned int);
+char* __cdecl NiGetViewerString_12(char const*, char const*);
 
 // @f3 0x00acc390
 // pdb: NiPSysEmitterCtlrData::GetViewerStrings | NiPSysEmitterCtlrData.obj | fnv360_0822_retail, ustr, medium
@@ -123,7 +123,7 @@ void FUN_00c2bf00_shell::AppendBirthRateKeys(StrArr* pkStrings)
     }
     pkStrings->SetAt(uiIndex, pcValue);
 
-    pcValue = FUN_00a7d510("Num Birth Rate Keys", m_uiValueAtOffset8);
+    pcValue = NiGetViewerString_9("Num Birth Rate Keys", m_uiValueAtOffset8);
     uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usCapacity)
     {
@@ -147,7 +147,7 @@ void FUN_00c2bf00_shell::AppendBirthRateKeys(StrArr* pkStrings)
         break;
     }
 
-    pcValue = FUN_00a7d5e0("Birth Rate Key Type", pcKeyTypeName);
+    pcValue = NiGetViewerString_12("Birth Rate Key Type", pcKeyTypeName);
     uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usCapacity)
     {
@@ -155,7 +155,7 @@ void FUN_00c2bf00_shell::AppendBirthRateKeys(StrArr* pkStrings)
     }
     pkStrings->SetAt(uiIndex, pcValue);
 
-    pcValue = FUN_00a7d510("Num Emitter Active Keys", m_uiNumFloatKeys);
+    pcValue = NiGetViewerString_9("Num Emitter Active Keys", m_uiNumFloatKeys);
     uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usCapacity)
     {

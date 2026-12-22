@@ -34,12 +34,13 @@ void Unknown::FUN_00a360d0()
 
 struct FakeTransformController : NiSingleInterpController
 {
-    void FUN_00a36190(NiStream&);
+    void NiTransformController_LoadBinary(NiStream&);
 };
 // @fnv 0x00a36190
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformController::LoadBinary | NiTransformController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FakeTransformController::FUN_00a36190(NiStream& kStream)
+void FakeTransformController::NiTransformController_LoadBinary(NiStream& kStream)
 {
     NiSingleInterpController::LoadBinary(kStream);
     if (*(unsigned int*)((char*)&kStream + 0xD8) < 0x0A010068)
@@ -50,22 +51,23 @@ extern int g_011f371c;
 
 // @fnv 0x00a36480
 // pdb: BSAnimGroupSequence::GetRTTI | Animation.obj | fnv360_0822_retail, vtable, medium
-int* __cdecl FUN_00a36480()
+int* __cdecl BSAnimGroupSequence_GetRTTI()
 {
     return &g_011f371c;
 }
 
-void __fastcall FUN_00a39290(void*);
+void __fastcall NiBlendAccumTransformInterpolator_Destructor(void*);
 void __cdecl _delete(void*, unsigned int);
 struct S_00a36490
 {
-    void* __thiscall FUN_00a36490(unsigned int);
+    void* __thiscall NiBlendAccumTransformInterpolator_ScalarDeletingDestructor(unsigned int);
 };
 // @fnv 0x00a36490
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBlendAccumTransformInterpolator::`scalar deleting destructor' | NiTransformController.obj | fnv360_0822_retail, objrun_prop, low
-void* __thiscall S_00a36490::FUN_00a36490(unsigned int flag)
+void* __thiscall S_00a36490::NiBlendAccumTransformInterpolator_ScalarDeletingDestructor(unsigned int flag)
 {
-    FUN_00a39290(this);
+    NiBlendAccumTransformInterpolator_Destructor(this);
     if (flag & 1)
         _delete(this, 0x58);
     return this;
@@ -75,7 +77,7 @@ extern "C" void* g_011f36ec;
 
 // @fnv 0x00a36580
 // pdb: NiStencilProperty::GetRTTI | BGSAutoWater.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00a36580()
+void* __cdecl NiStencilProperty_GetRTTI()
 {
     return &g_011f36ec;
 }
@@ -91,16 +93,17 @@ struct StrArr
     unsigned short m_usPad;
     unsigned short m_usGrowBy;
 };
-void __stdcall FUN_00a390a0(StrArr*);
-char* __cdecl FUN_00a7d330(const char*);
+void __stdcall NiLight_GetViewerStrings(StrArr*);
+char* __cdecl NiGetViewerString_2(const char*);
 extern const char* g_011f36ec;
 // @fnv 0x00a36840
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiDirectionalLight::GetViewerStrings | NiDirectionalLight.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pStrings
-void __stdcall FUN_00a36840(StrArr* pkStrings)
+void __stdcall NiDirectionalLight_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00a390a0(pkStrings);
-    char* pszString = FUN_00a7d330(g_011f36ec);
+    NiLight_GetViewerStrings(pkStrings);
+    char* pszString = NiGetViewerString_2(g_011f36ec);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrowBy);
@@ -198,11 +201,11 @@ struct NiTimeController_Call
 };
 struct S_00a36560
 {
-    void* FUN_00a36560();
+    void* TESBoundAnimObject_Constructor();
 };
 // @fnv 0x00a36560
 // pdb: TESBoundAnimObject::TESBoundAnimObject | TESObject.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
-void* S_00a36560::FUN_00a36560()
+void* S_00a36560::TESBoundAnimObject_Constructor()
 {
     ((NiTimeController_Call*)this)->SetControllerActive();
     *(void**)this = &DAT_0109687c;
@@ -257,9 +260,9 @@ extern "C" void _ReadWriteBarrier(void);
 
 struct Tgt
 {
-    void FUN_00a4e2e0(unsigned int a, unsigned int b, unsigned int c);
-    void FUN_00a4e3b0(unsigned int a, unsigned int b, unsigned int c);
-    void FUN_00a4e350(unsigned int a, unsigned int b, unsigned int c);
+    void NiTransformData_ReplaceRotAnim(unsigned int a, unsigned int b, unsigned int c);
+    void NiTransformData_ReplaceScaleAnim(unsigned int a, unsigned int b, unsigned int c);
+    void NiTransformData_ReplacePosAnim(unsigned int a, unsigned int b, unsigned int c);
 };
 
 struct V3
@@ -287,46 +290,46 @@ struct FUN_00a364b0_cls
     float unk28;
     Tgt* unk2c;
 
-    void FUN_00a364b0(V3 aT0, V4 aR0, float fScale);
+    void NiTransformInterpolator_SetPoseValue(V3 aT0, V4 aR0, float fScale);
 };
 
 // @fnv 0x00a364b0
 // pdb: NiTransformInterpolator::SetPoseValue | NiTransformController.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: kPoseValue
-void FUN_00a364b0_cls::FUN_00a364b0(V3 aT0, V4 aR0, float fScale)
+void FUN_00a364b0_cls::NiTransformInterpolator_SetPoseValue(V3 aT0, V4 aR0, float fScale)
 {
     if (aR0.f1 != DAT_010241b0)
     {
         m_r = aR0;
         _ReadWriteBarrier();
         if (unk2c)
-            unk2c->FUN_00a4e2e0(0, 0, 0);
+            unk2c->NiTransformData_ReplaceRotAnim(0, 0, 0);
     }
     if (fScale != DAT_010241b0)
     {
         unk28 = fScale;
         if (unk2c)
-            unk2c->FUN_00a4e3b0(0, 0, 0);
+            unk2c->NiTransformData_ReplaceScaleAnim(0, 0, 0);
     }
     if (aT0.f0 != DAT_010241b0)
     {
         m_t = aT0;
         _ReadWriteBarrier();
         if (unk2c)
-            unk2c->FUN_00a4e350(0, 0, 0);
+            unk2c->NiTransformData_ReplacePosAnim(0, 0, 0);
     }
 }
 
 // Apply the source object's local transform (as a quaternion transform) to the given node.
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int size);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 
 class NiTransformInitA
 {
   public:
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     void* InitA(int a, float b, int c);
 };
@@ -336,7 +339,7 @@ class NiTransformInitB
   public:
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     void* InitB(int a, float b, int c);
 };

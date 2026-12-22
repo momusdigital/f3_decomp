@@ -113,15 +113,15 @@ struct InitNode {
 };
 
 struct InitHeap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern InitHeap DAT_01090a78;
 
 struct InitProcess {
     InitProcess();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     int unk00;
     int unk04;
     int unk08;
@@ -925,7 +925,7 @@ struct InitActorList {
 };
 
 struct InitSetting {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -937,8 +937,8 @@ extern InitActorList DAT_0107c110;
 extern InitSetting DAT_00f5f54c;
 extern float DAT_0106caf8;
 
-bool FUN_0044b010(InitBaseForm* form);
-void FUN_00aeeec0(InitChild* child, float alpha);
+bool BGSDestructibleObjectForm_IsDestructible(InitBaseForm* form);
+void BSShaderUtil_RecursiveSetPropertyFadeAlpha(InitChild* child, float alpha);
 
 struct InitActor {
     virtual void va000();
@@ -1220,24 +1220,24 @@ struct InitActor {
     InitBaseForm* GetBaseForm() const { return baseForm; }
     void TESForm_SetDestructible(int value);
     void TESForm_SetInitialized(int value);
-    void FUN_007c8790();
+    void Projectile_Init3D();
     void Projectile_AttachLight();
     void Projectile_SpawnMuzzleFlash();
     bool FUN_007cd730();
-    void FUN_007cc260();
+    void Projectile_TestProjectileInTriggerZone();
     void FUN_007ca1c0();
     void FUN_007c8890();
     void FUN_00795740(InitNode* node);
-    void FUN_007cd9b0();
+    void Projectile_Initialize();
 };
 
 // pdb: Projectile::Initialize | Projectile.obj | fnv360_0822_retail, vtable, medium
-void InitActor::FUN_007cd9b0()
+void InitActor::Projectile_Initialize()
 {
     bool skip = DAT_01079858->GetFlag244(1) || GetFormFlag(21) || GetFlagC0(16);
     if (unkF0 == 0)
         unkF0 = GetBaseForm()->unkA0;
-    if (FUN_0044b010(GetBaseForm()))
+    if (BGSDestructibleObjectForm_IsDestructible(GetBaseForm()))
         TESForm_SetDestructible(1);
     TESForm_SetInitialized(1);
     unkC0 |= 0x10000;
@@ -1249,7 +1249,7 @@ void InitActor::FUN_007cd9b0()
         process = new InitProcess();
     if (!GetFlagC0(1) && process && process->unk28 <= 1) {
         if (!Get3D())
-            FUN_007c8790();
+            Projectile_Init3D();
         Va1C4();
         if (Get3D()) {
             if (Get3D()->GetGeom10()) {
@@ -1257,7 +1257,7 @@ void InitActor::FUN_007cd9b0()
                 geom->unk30 |= 0x4000;
                 geom->unkB4 = geom->unkB8 = 1.0f;
             } else {
-                FUN_00aeeec0(Get3D()->GetChildC(), 1.0f);
+                BSShaderUtil_RecursiveSetPropertyFadeAlpha(Get3D()->GetChildC(), 1.0f);
             }
         }
     }
@@ -1276,7 +1276,7 @@ void InitActor::FUN_007cd9b0()
     if (!skip && unkF4 && unkF4->IsVO100()) {
         InitOwner* owner = unkF4;
         if (owner->IsVO35C() && owner->Actor_GetIronSights() && unkF0 && (unkF0->unk100 & 4))
-            unkCC *= *DAT_00f5f54c.FUN_00401eb0();
+            unkCC *= *DAT_00f5f54c.Setting_GetFloat();
     }
     bool handled = false;
     if (!skip && GetFlagC0(8))
@@ -1284,7 +1284,7 @@ void InitActor::FUN_007cd9b0()
     if (!GetBaseForm()->GetFlag60(2) || GetBaseForm()->unk7C <= 0.0f)
         unkDC = GetBaseForm()->unk80;
     if (!handled && !skip) {
-        FUN_007cc260();
+        Projectile_TestProjectileInTriggerZone();
         if (unkF4 == DAT_0107a104)
             FUN_007ca1c0();
         FUN_007c8890();
@@ -1348,8 +1348,8 @@ public:
 TESForm* TESForm_GetFormByNumericID(unsigned int formID);
 
 struct LoadBuffer_1a20 {
-    void FUN_006e06d0(unsigned int* out);
-    unsigned int FUN_006e0670();
+    void BGSLoadGameBuffer_LoadFormID_2(unsigned int* out);
+    unsigned int BGSLoadGameBuffer_LoadFormID();
     void FUN_006e0750(void* out, int count);
 };
 
@@ -1361,17 +1361,17 @@ struct Record_1a20 {
     unsigned int value10;
     TESBoundObject* object;
     int value18;
-    void FUN_007ab5c0(LoadBuffer_1a20* buf);
-    void FUN_007d1a20(LoadBuffer_1a20* buf);
+    void CombatProcedure_LoadGame(LoadBuffer_1a20* buf);
+    void CombatProcedureActivateObject_LoadGame(LoadBuffer_1a20* buf);
 };
 
 // pdb: CombatProcedureActivateObject::LoadGame | CombatProcedureActivateObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Record_1a20::FUN_007d1a20(LoadBuffer_1a20* buf)
+void Record_1a20::CombatProcedureActivateObject_LoadGame(LoadBuffer_1a20* buf)
 {
-    FUN_007ab5c0(buf);
-    buf->FUN_006e06d0(&value10);
-    object = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(buf->FUN_006e0670()));
+    CombatProcedure_LoadGame(buf);
+    buf->BGSLoadGameBuffer_LoadFormID_2(&value10);
+    object = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(buf->BGSLoadGameBuffer_LoadFormID()));
     buf->FUN_006e0750(&value18, 1);
 }
 
@@ -1937,7 +1937,7 @@ struct Cls_007d4ba0 {
     char m_64;
 
     SubObj_007d4ba0* FUN_007ab510();
-    void FUN_007ab530(int a);
+    void CombatProcedure_SetMoveMode(int a);
     void CombatProcedureAttackMelee_HandleAdvance();
 
     void FUN_007d4ba0();
@@ -1954,7 +1954,7 @@ void Cls_007d4ba0::FUN_007d4ba0()
         }
     }
     m_10 = 4;
-    FUN_007ab530(3);
+    CombatProcedure_SetMoveMode(3);
     m_28 = DAT_0108cba0;
     m_2c = 3.0f;
     CombatProcedureAttackMelee_HandleAdvance();
@@ -2128,16 +2128,16 @@ struct Owner937 {
     int unkB8;
     int unkBC;
     unsigned int flagsC0;
-    void FUN_004e7f30(void* object, bool enabled);
-    void FUN_007c1d10();
+    void TESObjectREFR_SetLight(void* object, bool enabled);
+    void GrenadeProjectile_Process3D();
 };
 // pdb: GrenadeProjectile::Process3D | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
-void Owner937::FUN_007c1d10() {
+void Owner937::GrenadeProjectile_Process3D() {
     unsigned int flags = flagsC0;
     flags >>= 9;
     unsigned char bit = (unsigned char)flags;
     bit &= 1;
-    FUN_004e7f30(slot1D0(), !bit);
+    TESObjectREFR_SetLight(slot1D0(), !bit);
 }
 }   // namespace f3m_007c1d10
 
@@ -2150,14 +2150,14 @@ struct Stream {
 };
 
 struct Part {
-    void FUN_007b75a0(Stream* s);
+    void CombatTimer_SaveGame(Stream* s);
 };
 
 struct Inner { char unk00[0x9c]; struct Info* info; };
 struct Info { char unk00[0xe0]; int current; };
 
 struct Base {
-    void FUN_007ab5a0(Stream* s);
+    void CombatProcedure_SaveGame(Stream* s);
 };
 
 struct Obj : Base {
@@ -2175,16 +2175,16 @@ struct Obj : Base {
     char unk3c;
     char unk3d;
 
-    void FUN_007da260(Stream* s);
+    void CombatProcedureHideFromTarget_SaveGame(Stream* s);
 };
 
 // pdb: CombatProcedureHideFromTarget::SaveGame | CombatProcedureHideFromTarget.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Obj::FUN_007da260(Stream* s) {
-    FUN_007ab5a0(s);
+void Obj::CombatProcedureHideFromTarget_SaveGame(Stream* s) {
+    CombatProcedure_SaveGame(s);
     s->FUN_006e1830(&unk10, 4, 0);
     s->FUN_006e1830(&unk14, 4, 0);
-    part.FUN_007b75a0(s);
+    part.CombatTimer_SaveGame(s);
     s->FUN_006e1830(unk20, 0xc, 0);
     s->FUN_006e1830(unk2c, 0xc, 0);
     s->FUN_006e1830(&unk3c, 1, 0);
@@ -2227,30 +2227,30 @@ void ReferenceOwnerFO3::FUN_007c7270()
 }   // namespace f3m_007c7270
 
 // @f3 0x007ca820
-// Proposed name (inferred, medium confidence): Projectile::Update
+// name: inferred, medium confidence: Projectile::Update
 extern int DAT_0108d0a0;
 extern float DAT_01090bac;
 extern InitOwner* DAT_0108d014;
 struct InitTimeScale {
-    float FUN_007cf0c0();
-    float FUN_007cf120();
+    float VATS_GetPlayerUpdateMult();
+    float VATS_GetTargetUpdateMult();
 };
 extern InitTimeScale DAT_0108d098;
 struct InitHighManagerEx : InitHighManager {
     void FUN_00634f80(InitOwner* owner, InitActor* actor);
 };
 struct InitActorUpdate : InitActor {
-    void FUN_007ca820(int unused);
-    void FUN_007c91f0();
+    void Projectile_Update(int unused);
+    void Projectile_UpdateLight();
 };
-void InitActorUpdate::FUN_007ca820(int unused)
+void InitActorUpdate::Projectile_Update(int unused)
 {
     float delta = DAT_01090bac;
     if (DAT_0108d0a0 == 4 && !GetFlagC0(2)) {
         if (unkF4 == DAT_0107a104) {
-            delta *= DAT_0108d098.FUN_007cf0c0();
+            delta *= DAT_0108d098.VATS_GetPlayerUpdateMult();
         } else if (unkF4 == DAT_0108d014) {
-            delta *= DAT_0108d098.FUN_007cf120();
+            delta *= DAT_0108d098.VATS_GetTargetUpdateMult();
         }
     }
     if (GetFlagC0(5)) {
@@ -2260,14 +2260,14 @@ void InitActorUpdate::FUN_007ca820(int unused)
             *(float*)&unkD8 = 0.0f;
         }
         if (Get3D()) {
-            FUN_00aeeec0((InitChild*)Get3D(), *(float*)&unkD8);
+            BSShaderUtil_RecursiveSetPropertyFadeAlpha((InitChild*)Get3D(), *(float*)&unkD8);
         }
     }
     typedef void (__thiscall *UpdateFunction)(InitActor*,float);
     UpdateFunction fn = (UpdateFunction)(*(void***)this)[0x310 / 4];
     fn(this,delta);
     *(float*)&unkD0 += delta;
-    FUN_007c91f0();
+    Projectile_UpdateLight();
     if (!unk110) {
         InitOwner* allowed = 0;
         if (unkF4 && unkF4->IsVO100()) {
@@ -2359,12 +2359,12 @@ struct ResourcePointer {
             InterlockedIncrement(&value->refCount18);
     }
     ~ResourcePointer();
-    void FUN_00731a00(Resource* source);
+    void NiPointer_OperatorAssign_6(Resource* source);
 };
 struct Manager {
-    bool FUN_00607e70(SubjectPointer, ResourcePointer, bool);
+    bool PathManager_BuildPath(SubjectPointer, ResourcePointer, bool);
 };
-extern Manager* __cdecl FUN_0044f4b0();
+extern Manager* __cdecl PathManager_QInstance();
 class Owner {
 public:
     unsigned unk00, unk04, unk08, unk0c;
@@ -2379,11 +2379,11 @@ public:
     unsigned unk70;
     bool enabled74;
     void ActorMover_SetPathingFailed(bool);
-    void FUN_007df860(void*);
+    void ActorMover_FinishLoadGame(void*);
 };
 // pdb: ActorMover::FinishLoadGame | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_007df860(void*)
+void Owner::ActorMover_FinishLoadGame(void*)
 {
     if (!enabled74 || !subject1c)
         return;
@@ -2391,9 +2391,9 @@ void Owner::FUN_007df860(void*)
     if (subject1c->GetType() == 5 && !subject1c->stateB0)
         skip = true;
     if (!resource30.value)
-        resource30.FUN_00731a00(new Resource);
+        resource30.NiPointer_OperatorAssign_6(new Resource);
     if (!skip) {
-        if (FUN_0044f4b0()->FUN_00607e70(subject1c, resource30.value, true))
+        if (PathManager_QInstance()->PathManager_BuildPath(subject1c, resource30.value, true))
             return;
     }
     ActorMover_SetPathingFailed(true);
@@ -2415,7 +2415,7 @@ struct FUN_00a59660_cls {
     float m00, m01, m02;
     float m10, m11, m12;
     float m20, m21, m22;
-    void FUN_00a59660(float a, float b, float c);
+    void NiMatrix3_FromEulerAnglesZXY(float a, float b, float c);
 };
 
 struct RotationMatrix : FUN_00a59660_cls {
@@ -2584,7 +2584,7 @@ void ActorX::Projectile_Sync3DWithReference(bool arg1, bool arg2)
 
     if (arg1) {
         vec = unk20;
-        mat.FUN_00a59660(vec.z, vec.x, vec.y);
+        mat.NiMatrix3_FromEulerAnglesZXY(vec.z, vec.x, vec.y);
         node->rot = mat;
     }
 
@@ -2596,7 +2596,7 @@ void ActorX::Projectile_Sync3DWithReference(bool arg1, bool arg2)
         mat.NiMatrix3_ToEulerAnglesZXY(a, b, c);
         vec = unkFC;
         b = -f3_asin(vec.z);
-        mat.FUN_00a59660(a, b, c);
+        mat.NiMatrix3_FromEulerAnglesZXY(a, b, c);
         node->rot = mat;
     }
 }
@@ -3043,18 +3043,18 @@ struct QProj {
     int unk138;
     int unk13C;
     float unk140;
-    void FUN_007c1210(float dt);
+    void FlameProjectile_UpdateProjectile(float dt);
     void Projectile_SetProjectileOrientation(const Mat3& m);
-    void FUN_004eeae0(QVec3* p);
-    void FUN_007cb030(float f);
-    void FUN_007c8650();
+    void TESObjectREFR_SetLocationOnReference(QVec3* p);
+    void Projectile_CheckExplosion(float f);
+    void Projectile_Kill();
 };
-void __cdecl FUN_004ef0a0(int a);
-void __cdecl FUN_004ef150(int a);
+void __cdecl TESObjectREFR_AddMasterParticleAddonNodes(int a);
+void __cdecl TESObjectREFR_RemoveMasterParticleAddonNodes(int a);
 
 // pdb: FlameProjectile::UpdateProjectile | FlameProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDelta
-void QProj::FUN_007c1210(float dt)
+void QProj::FlameProjectile_UpdateProjectile(float dt)
 {
     if (((unsigned char)(flags08 >> 5)) & 1)
         return;
@@ -3064,24 +3064,24 @@ void QProj::FUN_007c1210(float dt)
         node->rot34 = unk8C_m * parent->rot68;
         Projectile_SetProjectileOrientation(unk8C_m * parent->rot68);
         node->pos58 = parent->pos8C;
-        FUN_004eeae0(&parent->pos8C);
+        TESObjectREFR_SetLocationOnReference(&parent->pos8C);
     }
     if (unk140 == 0) {
         v328();
-        FUN_007cb030(dt);
+        Projectile_CheckExplosion(dt);
     }
     if (unk140 == 0) {
-        FUN_004ef0a0(v1D0()->v00C());
+        TESObjectREFR_AddMasterParticleAddonNodes(v1D0()->v00C());
         v1D0()->SetBit(false);
     } else if (unk140 > 0.3f) {
         v1D0()->SetBit(true);
-        FUN_004ef150(v1D0()->v00C());
+        TESObjectREFR_RemoveMasterParticleAddonNodes(v1D0()->v00C());
     }
     dt += unk140;
     unk140 = dt;
     if (dt > 1.0f) {
         if ((!unk84 && !unk80) || unk88)
-            FUN_007c8650();
+            Projectile_Kill();
     }
 }
 }   // namespace f3m_007c1210
@@ -3102,7 +3102,7 @@ struct Node {
     Entry* item;
     Node* next;
     void FUN_006c8220();
-    __declspec(noinline) void FUN_00421610(Entry** item) { if (*item) next = 0; }
+    __declspec(noinline) void BSSimpleList_Remove(Entry** item) { if (*item) next = 0; }
     void FUN_007d0570(int id);
 };
 
@@ -3124,12 +3124,12 @@ void Node::FUN_007d0570(int id)
         Entry* key = entry;
         if (entry->unk0C == id) {
             if (entry->unk14) {
-                DAT_01090a78.FUN_0086ba60(entry->unk14);
+                DAT_01090a78.MemoryManager_Deallocate(entry->unk14);
                 entry->unk14 = 0;
             }
-            DAT_01090a78.FUN_0086ba60(entry);
+            DAT_01090a78.MemoryManager_Deallocate(entry);
             if (prev) {
-                prev->FUN_00421610(&key);
+                prev->BSSimpleList_Remove(&key);
                 cur = prev->next;
             } else {
                 Node* n = cur->next;
@@ -3138,7 +3138,7 @@ void Node::FUN_007d0570(int id)
                     cur->item = n->item;
                     n->next = 0;
                     n->FUN_006c8220();
-                    DAT_01090a78.FUN_0086ba60(n);
+                    DAT_01090a78.MemoryManager_Deallocate(n);
                 } else {
                     cur->item = 0;
                 }
@@ -3173,15 +3173,15 @@ struct QActor7c {
     int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC;
     unsigned int flagsC0;
     void SetFlag(unsigned int bit, bool on) { if (on) flagsC0 |= bit; else flagsC0 &= ~bit; }
-    void FUN_007c46f0();
-    void FUN_007cd9b0();
+    void MissileProjectile_Initialize();
+    void Projectile_Initialize();
 };
 __forceinline bool QPositive(float v) { return v > 0; }
 __forceinline bool QPositiveP(const float* p) { float v = *p; return v > 0; }
 struct QFl { float r; __forceinline QFl(float f) : r(f) {} };
 __forceinline bool QPosS(QFl s) { return s.r > 0; }
 // pdb: MissileProjectile::Initialize | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
-void QActor7c::FUN_007c46f0()
+void QActor7c::MissileProjectile_Initialize()
 {
     int mode = DAT_0108d0a0;
     bool chance = obj1C->FUN_004a6830();
@@ -3198,7 +3198,7 @@ void QActor7c::FUN_007c46f0()
     flagsC0 |= 0x100;
     SetFlag(0x8000, !c);
     SetFlag(0x2000, c);
-    FUN_007cd9b0();
+    Projectile_Initialize();
 }
 }   // namespace f3m_007c46f0
 
@@ -3209,11 +3209,11 @@ struct Stream {
     virtual unsigned char GetVersion();
     void FUN_006e0750(void* dst, int size);
 };
-struct Pair { int a, b; void FUN_007b7600(Stream* s); };
-struct Other { int a; void FUN_007b76a0(Stream* s); };
+struct Pair { int a, b; void CombatTimer_LoadGame(Stream* s); };
+struct Other { int a; void CombatTimeStamp_LoadGame(Stream* s); };
 struct Base {
     char pad[0x10];
-    void FUN_007ab5c0(Stream* s);
+    void CombatProcedure_LoadGame(Stream* s);
 };
 struct Obj : Base {
     int unk10, unk14, unk18, unk1c;
@@ -3222,25 +3222,25 @@ struct Obj : Base {
     int unk54;
     char pad58[8];
     Other o60;
-    void FUN_007d3040(Stream* s);
+    void CombatProcedureAttackMelee_LoadGame(Stream* s);
 };
 // pdb: CombatProcedureAttackMelee::LoadGame | CombatProcedureAttackMelee.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Obj::FUN_007d3040(Stream* s)
+void Obj::CombatProcedureAttackMelee_LoadGame(Stream* s)
 {
-    FUN_007ab5c0(s);
+    CombatProcedure_LoadGame(s);
     s->FUN_006e0750(&unk10, 4);
     s->FUN_006e0750(&unk14, 4);
     s->FUN_006e0750(&unk18, 4);
     s->FUN_006e0750(&unk1c, 4);
-    p20.FUN_007b7600(s);
-    p28.FUN_007b7600(s);
-    p30.FUN_007b7600(s);
-    p38.FUN_007b7600(s);
-    p40.FUN_007b7600(s);
-    p48.FUN_007b7600(s);
+    p20.CombatTimer_LoadGame(s);
+    p28.CombatTimer_LoadGame(s);
+    p30.CombatTimer_LoadGame(s);
+    p38.CombatTimer_LoadGame(s);
+    p40.CombatTimer_LoadGame(s);
+    p48.CombatTimer_LoadGame(s);
     if (s->GetVersion() >= 0x12)
-        o60.FUN_007b76a0(s);
+        o60.CombatTimeStamp_LoadGame(s);
     s->FUN_006e0750(&unk50, 1);
     s->FUN_006e0750(&unk54, 4);
 }
@@ -3279,11 +3279,11 @@ struct Target {
 struct Obj {
     char pad[0x24];
     Target* target;
-    void FUN_007dd9d0(int v);
+    void ActorMover_HandleDeletedReference(int v);
 };
 // pdb: ActorMover::HandleDeletedReference | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRef
-void Obj::FUN_007dd9d0(int v)
+void Obj::ActorMover_HandleDeletedReference(int v)
 {
     if (target)
         target->Set(v);
@@ -3292,6 +3292,7 @@ void Obj::FUN_007dd9d0(int v)
 }   // namespace f3m_007dd9d0
 
 // @f3 0x007c4280
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n7c4280 {
 struct Ref {
     virtual void v00();
@@ -3447,25 +3448,25 @@ struct Proc {
 };
 struct Player { char pad[0x60]; Proc* proc; };
 extern Player* DAT_0107a104;
-bool __cdecl FUN_005a19d0(int id);
+bool __cdecl ActionPoints_IsMeleeAttackAction(int id);
 struct Info { int id; bool flag; char pad[7]; Ref* ref; };
 struct Menu { char pad[0x54]; Info* info; };
-void __cdecl FUN_007c3f00(Menu* m, Player* p, Ref* r, int v, bool flag);
+void __cdecl HitData_InitializeHitData(Menu* m, Player* p, Ref* r, int v, bool flag);
 // pdb: HitData::InitializeHitData | HitData.obj | fnv360_0822_retail, call_seq, low
 // pdb params: apData, apVATSCommand
-void __cdecl FUN_007c4280(Menu* m, Info* info)
+void __cdecl HitData_InitializeHitData_3(Menu* m, Info* info)
 {
     if (m && info && info->ref) {
         m->info = info;
-        bool flag = FUN_005a19d0(info->id) && info->flag;
+        bool flag = ActionPoints_IsMeleeAttackAction(info->id) && info->flag;
         Ref* r = info->ref->IsActor() ? info->ref : 0;
-        FUN_007c3f00(m, DAT_0107a104, r, DAT_0107a104->proc->Get(), flag);
+        HitData_InitializeHitData(m, DAT_0107a104, r, DAT_0107a104->proc->Get(), flag);
     }
 }
 }
 
 // @f3 0x007c91f0
-// Proposed name (inferred, medium confidence): Projectile::UpdateLight
+// name: inferred, medium confidence: Projectile::UpdateLight
 extern double DAT_00db38a8;
 extern double DAT_00db38b0;
 namespace f3m_007c91f0 {
@@ -3485,9 +3486,9 @@ struct Obj {
     float alpha;
     char paddc[0x30];
     Target* target;
-    void FUN_007c91f0();
+    void Projectile_UpdateLight();
 };
-void Obj::FUN_007c91f0()
+void Obj::Projectile_UpdateLight()
 {
     Target* t = target;
     if (t && ((char)(flags >> 5) & 1)) {
@@ -3549,7 +3550,7 @@ FUN_007d1d70::FUN_007d1d70() : unk10(0), unk14(false), a(DAT_0108ec68), b(DAT_01
 namespace f3m_007cf1f0 {
 struct S86ba60
 {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 
 struct Cls_007cf1f0
@@ -3570,7 +3571,7 @@ void Cls_007cf1f0::FUN_007cf1f0()
     void* p = (void*)unk14;
     if (p != 0)
     {
-        ((S86ba60*)&DAT_01090a78)->FUN_0086ba60(p);
+        ((S86ba60*)&DAT_01090a78)->MemoryManager_Deallocate(p);
         unk14 = 0;
     }
 }
@@ -3590,11 +3591,11 @@ struct Obj7cf040 {
     Sub7cf040* sub;
     int unk14, unk18;
     Ref7cf040* ref;
-    void FUN_007cf040(Ref7cf040* r);
+    void VATS_SetFirstProjectile(Ref7cf040* r);
 };
 // pdb: VATS::SetFirstProjectile | VATS.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apProjectile
-void Obj7cf040::FUN_007cf040(Ref7cf040* r)
+void Obj7cf040::VATS_SetFirstProjectile(Ref7cf040* r)
 {
     if (sub) {
         if (sub->unk3c == 1)
@@ -3618,19 +3619,19 @@ class Cls_007d8880
 {
 public:
     Cls_007d8880* FUN_007ab510();
-    void FUN_007ab540();
-    void FUN_006f8ce0();
-    void FUN_007ab580();
-    void FUN_007d8880();
+    void CombatProcedure_ClearMoveMode();
+    void Actor_StopMoving();
+    void CombatProcedure_ClearLookAtTarget();
+    void CombatProcedureEngageTarget_Shutdown();
 };
 
 // pdb: CombatProcedureEngageTarget::Shutdown | CombatProcedureEngageTarget.obj | fnv360_0822_retail, vtable, medium
-void Cls_007d8880::FUN_007d8880()
+void Cls_007d8880::CombatProcedureEngageTarget_Shutdown()
 {
-    FUN_007ab540();
+    CombatProcedure_ClearMoveMode();
     Cls_007d8880* o = FUN_007ab510();
-    o->FUN_006f8ce0();
-    FUN_007ab580();
+    o->Actor_StopMoving();
+    CombatProcedure_ClearLookAtTarget();
 }
 }   // namespace f3m_007d8880
 
@@ -3640,10 +3641,10 @@ struct Data7c2750 { char pad00[0x60]; unsigned int flags; char pad64[0x18]; floa
 struct Obj7c2750 {
     char pad00[0x1c];
     Data7c2750* data;
-    int FUN_007c2750();
+    int GrenadeProjectile_IsMine();
 };
 // pdb: GrenadeProjectile::IsMine | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
-int Obj7c2750::FUN_007c2750()
+int Obj7c2750::GrenadeProjectile_IsMine()
 {
     Data7c2750* d = data;
     if (((char)(d->flags >> 2) & 1) && d->value > 0.0f)
@@ -3838,11 +3839,11 @@ namespace f3m_007ddb90 {
 struct Owner {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c;
-    void FUN_007ddb90(int* value);
+    void ActorMover_SetPathingDoorReference(int* value);
 };
 // pdb: ActorMover::SetPathingDoorReference | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDoor
-void Owner::FUN_007ddb90(int* value) {
+void Owner::ActorMover_SetPathingDoorReference(int* value) {
     int result;
     if (value)
         result = value[3];
@@ -3868,37 +3869,37 @@ struct BGSLoadFormBuffer : public BGSLoadGameBuffer
 
 struct CombatProcedure_Helper
 {
-    void FUN_007ab5c0(BGSLoadFormBuffer* buffer);
+    void CombatProcedure_LoadGame(BGSLoadFormBuffer* buffer);
 };
 
 struct TimeoutTimer
 {
-    void FUN_007b7600(BGSLoadFormBuffer* buffer);
+    void CombatTimer_LoadGame(BGSLoadFormBuffer* buffer);
 };
 
 struct CombatTargetTimestamp
 {
-    void FUN_007b76a0(BGSLoadGameBuffer* buffer);
+    void CombatTimeStamp_LoadGame(BGSLoadGameBuffer* buffer);
 };
 
 struct FUN_004c0f50_Class
 {
-    void FUN_004c0f50(void* buffer);
+    void BGSWorldLocation_LoadGame(void* buffer);
 };
 
 
 struct FUN_007d8a40_shell
 {
-    void FUN_007d8a40(BGSLoadFormBuffer* buffer);
+    void CombatProcedureEngageTarget_LoadGame(BGSLoadFormBuffer* buffer);
 };
 
 // Loads the combat procedure's fields from the buffer, reading a version-gated float and two sub-objects, with extra fields for versions 10 and 14.
 // @fnv 0x009d5990
 // pdb: CombatProcedureEngageTarget::LoadGame | CombatProcedureEngageTarget.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void FUN_007d8a40_shell::FUN_007d8a40(BGSLoadFormBuffer* buffer)
+void FUN_007d8a40_shell::CombatProcedureEngageTarget_LoadGame(BGSLoadFormBuffer* buffer)
 {
-    reinterpret_cast<CombatProcedure_Helper*>(this)->FUN_007ab5c0(buffer);
+    reinterpret_cast<CombatProcedure_Helper*>(this)->CombatProcedure_LoadGame(buffer);
 
     buffer->FUN_006e0750(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x10), 4);
     buffer->FUN_006e0750(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x14), 4);
@@ -3913,21 +3914,21 @@ void FUN_007d8a40_shell::FUN_007d8a40(BGSLoadFormBuffer* buffer)
         *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x1c) = DAT_00dc27f8;
     }
 
-    reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x20)->FUN_007b7600(buffer);
-    reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x28)->FUN_007b7600(buffer);
+    reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x20)->CombatTimer_LoadGame(buffer);
+    reinterpret_cast<TimeoutTimer*>(reinterpret_cast<char*>(this) + 0x28)->CombatTimer_LoadGame(buffer);
 
     buffer->FUN_006e0750(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x30), 1);
     buffer->FUN_006e0750(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x31), 1);
     buffer->FUN_006e0750(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x32), 1);
     buffer->FUN_006e0750(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x34), 12);
 
-    reinterpret_cast<FUN_004c0f50_Class*>(reinterpret_cast<char*>(this) + 0x40)->FUN_004c0f50(buffer);
-    reinterpret_cast<FUN_004c0f50_Class*>(reinterpret_cast<char*>(this) + 0x50)->FUN_004c0f50(buffer);
+    reinterpret_cast<FUN_004c0f50_Class*>(reinterpret_cast<char*>(this) + 0x40)->BGSWorldLocation_LoadGame(buffer);
+    reinterpret_cast<FUN_004c0f50_Class*>(reinterpret_cast<char*>(this) + 0x50)->BGSWorldLocation_LoadGame(buffer);
 
     if (buffer->GetVersion() >= 10)
     {
         buffer->FUN_006e0750(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x33), 1);
-        reinterpret_cast<CombatTargetTimestamp*>(reinterpret_cast<char*>(this) + 0x60)->FUN_007b76a0(buffer);
+        reinterpret_cast<CombatTargetTimestamp*>(reinterpret_cast<char*>(this) + 0x60)->CombatTimeStamp_LoadGame(buffer);
     }
 }
 }  // namespace task0718
@@ -3943,55 +3944,55 @@ struct BGSSaveFormBuffer
 
 struct CoordinateTriple
 {
-    void FUN_004c0f20(void*);
+    void BGSWorldLocation_SaveGame(void*);
 };
 
 struct CombatTargetTimestamp
 {
-    void FUN_007b7650(void*);
+    void CombatTimeStamp_SaveGame(void*);
 };
 
 struct CombatProcedureFUN_007ab5a0Helper
 {
-    void FUN_007ab5a0(BGSSaveFormBuffer*);
+    void CombatProcedure_SaveGame(BGSSaveFormBuffer*);
 };
 
 struct FUN_007b75a0_shell
 {
-    void FUN_007b75a0(BGSSaveFormBuffer*);
+    void CombatTimer_SaveGame(BGSSaveFormBuffer*);
 };
 
 struct FUN_007d8970_shell
 {
-    void FUN_007d8970(BGSSaveFormBuffer*);
+    void CombatProcedureEngageTarget_SaveGame(BGSSaveFormBuffer*);
 };
 
 // @fnv 0x009d5880
 // pdb: CombatProcedureEngageTarget::SaveGame | CombatProcedureEngageTarget.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void FUN_007d8970_shell::FUN_007d8970(BGSSaveFormBuffer* buffer)
+void FUN_007d8970_shell::CombatProcedureEngageTarget_SaveGame(BGSSaveFormBuffer* buffer)
 {
-    reinterpret_cast<CombatProcedureFUN_007ab5a0Helper*>(this)->FUN_007ab5a0(buffer);
+    reinterpret_cast<CombatProcedureFUN_007ab5a0Helper*>(this)->CombatProcedure_SaveGame(buffer);
 
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x10), 4, 0);
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x14), 4, 0);
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x18), 4, 0);
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x1C), 4, 0);
 
-    reinterpret_cast<FUN_007b75a0_shell*>(reinterpret_cast<char*>(this) + 0x20)->FUN_007b75a0(buffer);
-    reinterpret_cast<FUN_007b75a0_shell*>(reinterpret_cast<char*>(this) + 0x28)->FUN_007b75a0(buffer);
+    reinterpret_cast<FUN_007b75a0_shell*>(reinterpret_cast<char*>(this) + 0x20)->CombatTimer_SaveGame(buffer);
+    reinterpret_cast<FUN_007b75a0_shell*>(reinterpret_cast<char*>(this) + 0x28)->CombatTimer_SaveGame(buffer);
 
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x30), 1, 0);
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x31), 1, 0);
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x32), 1, 0);
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x34), 12, 0);
 
-    reinterpret_cast<CoordinateTriple*>(reinterpret_cast<char*>(this) + 0x40)->FUN_004c0f20(buffer);
-    reinterpret_cast<CoordinateTriple*>(reinterpret_cast<char*>(this) + 0x50)->FUN_004c0f20(buffer);
+    reinterpret_cast<CoordinateTriple*>(reinterpret_cast<char*>(this) + 0x40)->BGSWorldLocation_SaveGame(buffer);
+    reinterpret_cast<CoordinateTriple*>(reinterpret_cast<char*>(this) + 0x50)->BGSWorldLocation_SaveGame(buffer);
 
     buffer->FUN_006e1830(reinterpret_cast<void*>(reinterpret_cast<char*>(this) + 0x33), 1, 0);
 
-    reinterpret_cast<CombatTargetTimestamp*>(reinterpret_cast<char*>(this) + 0x60)->FUN_007b7650(buffer);
+    reinterpret_cast<CombatTargetTimestamp*>(reinterpret_cast<char*>(this) + 0x60)->CombatTimeStamp_SaveGame(buffer);
 }
 
 
@@ -4012,11 +4013,11 @@ struct Obj7d1f10 {
     bool flag14;
     char pad2[0x30 - 0x15];
     bool pending;
-    void FUN_007d1f10(Target7d1f10* t);
+    void CombatProcedureAttackGrenade_FiredProjectile(Target7d1f10* t);
 };
 // pdb: CombatProcedureAttackGrenade::FiredProjectile | CombatProcedureAttackGrenade.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apProjectile
-void Obj7d1f10::FUN_007d1f10(Target7d1f10* t)
+void Obj7d1f10::CombatProcedureAttackGrenade_FiredProjectile(Target7d1f10* t)
 {
     if (pending) t->value = DAT_00f5f4b4;
     pending = false;
@@ -4031,8 +4032,8 @@ void Obj7d1f10::FUN_007d1f10(Target7d1f10* t)
 namespace f3m_007d2f90 {
 namespace Task0736 {
 struct Buffer {void FUN_006e1830(void*,int,int);};
-struct Timer {int unk00,unk04;void FUN_007b75a0(Buffer*);};
-struct Timestamp {void FUN_007b7650(Buffer*);};
+struct Timer {int unk00,unk04;void CombatTimer_SaveGame(Buffer*);};
+struct Timestamp {void CombatTimeStamp_SaveGame(Buffer*);};
 struct Procedure {
  int unk00,unk04,unk08,unk0c;
  int value10,value14,value18,value1c;
@@ -4040,24 +4041,24 @@ struct Procedure {
  unsigned char flag50,unk51,unk52,unk53;
  int value54,unk58,unk5c;
  Timestamp timestamp60;
- void FUN_007ab5a0(Buffer*);
- void FUN_007d2f90(Buffer*);
+ void CombatProcedure_SaveGame(Buffer*);
+ void CombatProcedureAttackMelee_SaveGame(Buffer*);
 };
 // pdb: CombatProcedureAttackMelee::SaveGame | CombatProcedureAttackMelee.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Procedure::FUN_007d2f90(Buffer* buf) {
- FUN_007ab5a0(buf);
+void Procedure::CombatProcedureAttackMelee_SaveGame(Buffer* buf) {
+ CombatProcedure_SaveGame(buf);
  buf->FUN_006e1830(&value10,4,0);
  buf->FUN_006e1830(&value14,4,0);
  buf->FUN_006e1830(&value18,4,0);
  buf->FUN_006e1830(&value1c,4,0);
- timer20.FUN_007b75a0(buf);
- timer28.FUN_007b75a0(buf);
- timer30.FUN_007b75a0(buf);
- timer38.FUN_007b75a0(buf);
- timer40.FUN_007b75a0(buf);
- timer48.FUN_007b75a0(buf);
- timestamp60.FUN_007b7650(buf);
+ timer20.CombatTimer_SaveGame(buf);
+ timer28.CombatTimer_SaveGame(buf);
+ timer30.CombatTimer_SaveGame(buf);
+ timer38.CombatTimer_SaveGame(buf);
+ timer40.CombatTimer_SaveGame(buf);
+ timer48.CombatTimer_SaveGame(buf);
+ timestamp60.CombatTimeStamp_SaveGame(buf);
  buf->FUN_006e1830(&flag50,1,0);
  buf->FUN_006e1830(&value54,4,0);
 }
@@ -4363,11 +4364,11 @@ struct Ref {
     char pad[0x60 - 4];
     Process* process;
 };
-struct Mgr { void FUN_007b6ef0(void* o); };
+struct Mgr { void CombatThreatMap_AddThreat_2(void* o); };
 struct Globals { char pad[0x14]; Mgr* mgr; };
 extern Globals* DAT_0108c988;
 extern float DAT_00f607a4;
-int __cdecl FUN_00563cf0(int a, int b);
+int __cdecl TESTopic_GetTopic(int a, int b);
 }
 struct Obj7c7660 {
     char pad[0xc0];
@@ -4377,22 +4378,22 @@ struct Obj7c7660 {
     float timer;
     char pad3[0xf8 - 0xd4];
     n7c7660::Ref* ref;
-    void FUN_007c7660();
+    void Projectile_UpdateInInventory();
 };
 // pdb: Projectile::UpdateInInventory | Projectile.obj | fnv360_0822_retail, call_seq, medium
-void Obj7c7660::FUN_007c7660()
+void Obj7c7660::Projectile_UpdateInInventory()
 {
     if (!IsSet(10)) return;
     if (!(timer > n7c7660::DAT_00f607a4)) return;
     if (IsSet(11)) return;
     flags |= 0x800;
-    n7c7660::DAT_0108c988->mgr->FUN_007b6ef0(this);
+    n7c7660::DAT_0108c988->mgr->CombatThreatMap_AddThreat_2(this);
     if (ref && ref->IsActor()) {
         n7c7660::Ref* r = ref;
         n7c7660::Process* p = r->process;
         if (p) {
             p->Fn380(1);
-            int x = n7c7660::FUN_00563cf0(2, 5);
+            int x = n7c7660::TESTopic_GetTopic(2, 5);
             r->process->Fn2a0(r, x, 0, 0, 0, 0);
             r->process->Fn44(r, 0, 2, 1, 1, 1);
         }
@@ -4571,9 +4572,9 @@ void HitDataEx::FUN_007c28f0(const BooleanFloatQuery& src)
 
 // @f3 0x007ddb40
 namespace f3m_007ddb40 {
-struct O_7ddb40 { char pad[0x38]; int a38; char pad2[0x35]; char b71; void FUN_007ddb40(); };
+struct O_7ddb40 { char pad[0x38]; int a38; char pad2[0x35]; char b71; void ActorMover_ClearForcedMoveMode(); };
 // pdb: ActorMover::ClearForcedMoveMode | ActorMover.obj | fnv360_0822_retail, vtable, medium
-void O_7ddb40::FUN_007ddb40() { b71 = 0; a38 = 0; }
+void O_7ddb40::ActorMover_ClearForcedMoveMode() { b71 = 0; a38 = 0; }
 }   // namespace f3m_007ddb40
 
 // @f3 0x007d1fc0
@@ -4583,7 +4584,7 @@ struct Param007d1fc0 {
 };
 struct Field007d1fc0 {
     unsigned int unk00;
-    void FUN_007b7600(Param007d1fc0* param);
+    void CombatTimer_LoadGame(Param007d1fc0* param);
 };
 struct Owner007d1fc0 {
     unsigned int unk00;
@@ -4600,19 +4601,19 @@ struct Owner007d1fc0 {
     unsigned int unk2C;
     unsigned int unk30;
     Field007d1fc0 field34;
-    void FUN_007ab5c0(Param007d1fc0* param);
-    void FUN_007d1fc0(Param007d1fc0* param);
+    void CombatProcedure_LoadGame(Param007d1fc0* param);
+    void CombatProcedureAttackGrenade_LoadGame(Param007d1fc0* param);
 };
 // pdb: CombatProcedureAttackGrenade::LoadGame | CombatProcedureAttackGrenade.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner007d1fc0::FUN_007d1fc0(Param007d1fc0* param) {
-    FUN_007ab5c0(param);
+void Owner007d1fc0::CombatProcedureAttackGrenade_LoadGame(Param007d1fc0* param) {
+    CombatProcedure_LoadGame(param);
     param->FUN_006e0750(&unk10, 4);
     param->FUN_006e0750(&unk14, 1);
     param->FUN_006e0750(&unk18, 12);
     param->FUN_006e0750(&unk24, 12);
     param->FUN_006e0750(&unk30, 1);
-    field34.FUN_007b7600(param);
+    field34.CombatTimer_LoadGame(param);
 }
 }   // namespace f3m_007d1fc0
 
@@ -4649,24 +4650,24 @@ struct Record_d740 {
     int unk00, unk04, unk08, unk0C;
     TESObjectWEAP* weapon;
     char value14;
-    void FUN_007ab5c0(LoadBuffer_1a20* buf);
-    void FUN_007dd740(LoadBuffer_1a20* buf);
+    void CombatProcedure_LoadGame(LoadBuffer_1a20* buf);
+    void CombatProcedureSwitchWeapon_LoadGame(LoadBuffer_1a20* buf);
 };
 // pdb: CombatProcedureSwitchWeapon::LoadGame | CombatProcedureSwitchWeapon.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Record_d740::FUN_007dd740(LoadBuffer_1a20* buf)
+void Record_d740::CombatProcedureSwitchWeapon_LoadGame(LoadBuffer_1a20* buf)
 {
-    FUN_007ab5c0(buf);
-    weapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(buf->FUN_006e0670()));
+    CombatProcedure_LoadGame(buf);
+    weapon = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(buf->BGSLoadGameBuffer_LoadFormID()));
     buf->FUN_006e0750(&value14, 1);
 }
 }   // namespace f3m_007dd740
 
 // @f3 0x007ddac0
 namespace f3m_007ddac0 {
-struct O_7ddac0 { char pad[0x6c]; int v; bool FUN_007ddac0(); };
+struct O_7ddac0 { char pad[0x6c]; int v; bool ActorMover_IsRotating(); };
 // pdb: ActorMover::IsRotating | ActorMover.obj | fnv360_0721_retail, call_seq, medium
-bool O_7ddac0::FUN_007ddac0() { return v == 4; }
+bool O_7ddac0::ActorMover_IsRotating() { return v == 4; }
 }   // namespace f3m_007ddac0
 
 // @f3 0x007ddb80
@@ -4706,10 +4707,10 @@ void Obj7c3730::FUN_007c3730(int item, int size)
 
 // @f3 0x007ddb20
 namespace f3m_007ddb20 {
-struct O_7ddb20 { char pad[0x34]; unsigned int flags; void FUN_007ddb20(unsigned int mask); };
+struct O_7ddb20 { char pad[0x34]; unsigned int flags; void ActorMover_ClearMoveModePreference(unsigned int mask); };
 // pdb: ActorMover::ClearMoveModePreference | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: auiPreferredMoveMode
-void O_7ddb20::FUN_007ddb20(unsigned int mask) { flags &= ~mask; }
+void O_7ddb20::ActorMover_ClearMoveModePreference(unsigned int mask) { flags &= ~mask; }
 }   // namespace f3m_007ddb20
 
 // @f3 0x007c7360
@@ -4719,7 +4720,7 @@ struct Vector3 { float x,y,z; };
 struct BGSLoadFormBuffer
 {
     virtual unsigned char GetVersion();
-    bool FUN_006e06d0(void*);
+    bool BGSLoadGameBuffer_LoadFormID_2(void*);
     void FUN_006e0750(void*, unsigned int);
 };
 
@@ -4736,13 +4737,13 @@ struct FUN_007c7360_shell
     short m_2a;
     short m_2c;
 
-    void FUN_007c7360(BGSLoadFormBuffer* apLoadGameBuffer);
+    void Projectile_ImpactData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // @fnv 0x009bba90
 // pdb: Projectile::ImpactData::LoadGame | Projectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apLoadGameBuffer
-void FUN_007c7360_shell::FUN_007c7360(BGSLoadFormBuffer* apLoadGameBuffer)
+void FUN_007c7360_shell::Projectile_ImpactData_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     apLoadGameBuffer->FUN_006e0750(&m_04, 12);
     apLoadGameBuffer->FUN_006e0750(&m_10, 12);
@@ -4754,7 +4755,7 @@ void FUN_007c7360_shell::FUN_007c7360(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->FUN_006e0750(&m_2a, 2);
         apLoadGameBuffer->FUN_006e0750(&m_2c, 2);
     }
-    apLoadGameBuffer->FUN_006e06d0(this);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_2(this);
 }
 
 }
@@ -4780,15 +4781,15 @@ class FUN_009d1d30_cls
     int m_10;
     FUN_009d1d30_Vec3 m_14;
 
-    FUN_009d1d30_Vec3* FUN_007d65e0(FUN_009d1d30_Vec3* apOut, unsigned int auiArg);
-    bool FUN_007d6670(FUN_009d1d30_Vec3* apDst, unsigned int auiArg);
+    FUN_009d1d30_Vec3* CombatProcedureAttackRanged_CalculateTargetedPoint(FUN_009d1d30_Vec3* apOut, unsigned int auiArg);
+    bool CombatProcedureAttackRanged_GetTargetedPoint(FUN_009d1d30_Vec3* apDst, unsigned int auiArg);
 };
 
-// Writes m_14 to apDst when m_10 is 3, or recomputes m_14 via FUN_007d65e0 for m_10 1 or 2, returning false otherwise.
+// Writes m_14 to apDst when m_10 is 3, or recomputes m_14 via CombatProcedureAttackRanged_CalculateTargetedPoint for m_10 1 or 2, returning false otherwise.
 // @fnv 0x009d1d30
 // pdb: CombatProcedureAttackRanged::GetTargetedPoint | CombatProcedureAttackRanged.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: arTargetedPoint, arReleasePoint
-bool FUN_009d1d30_cls::FUN_007d6670(FUN_009d1d30_Vec3* apDst, unsigned int auiArg)
+bool FUN_009d1d30_cls::CombatProcedureAttackRanged_GetTargetedPoint(FUN_009d1d30_Vec3* apDst, unsigned int auiArg)
 {
     switch (m_10)
     {
@@ -4798,7 +4799,7 @@ bool FUN_009d1d30_cls::FUN_007d6670(FUN_009d1d30_Vec3* apDst, unsigned int auiAr
     case 1:
     case 2: {
         FUN_009d1d30_Vec3 vecTmp;
-        m_14 = *FUN_007d65e0(&vecTmp, auiArg);
+        m_14 = *CombatProcedureAttackRanged_CalculateTargetedPoint(&vecTmp, auiArg);
         *apDst = m_14;
         return true;
     }
@@ -4816,7 +4817,7 @@ namespace f3m_007d2b50 {
 extern void __cdecl FUN_007ab510();
 // pdb: CombatProcedureAttackMelee::WithinAttackRange | CombatProcedureAttackMelee.obj | fnv360_0822_retail, objrun, medium
 // pdb params: afDistance, afReach, aeAttackWithinReach
-unsigned char __stdcall FUN_007d2b50(float a, float b, float unused)
+unsigned char __stdcall CombatProcedureAttackMelee_WithinAttackRange(float a, float b, float unused)
 {
     unsigned char result = 0;
     FUN_007ab510();
@@ -5050,10 +5051,10 @@ struct Inner {
 struct Obj7dd9f0 {
     char pad[0x24];
     n7dd9f0::Inner* inner;
-    void* FUN_007dd9f0();
+    void* ActorMover_GetCurrentNodeIndex();
 };
 // pdb: ActorMover::GetCurrentNodeIndex | ActorMover.obj | fnv360_0822_retail, call_seq, medium
-void* Obj7dd9f0::FUN_007dd9f0()
+void* Obj7dd9f0::ActorMover_GetCurrentNodeIndex()
 {
     if (inner) return inner->Get();
     return 0;
@@ -5062,37 +5063,37 @@ void* Obj7dd9f0::FUN_007dd9f0()
 
 // @f3 0x007ddb30
 namespace f3m_007ddb30 {
-struct O_7ddb30 { char pad[0x38]; int a38; char pad2[0x35]; char b71; void FUN_007ddb30(int x); };
+struct O_7ddb30 { char pad[0x38]; int a38; char pad2[0x35]; char b71; void ActorMover_ForceMoveMode(int x); };
 // pdb: ActorMover::ForceMoveMode | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiMoveMode
-void O_7ddb30::FUN_007ddb30(int x) { b71 = 1; a38 = x; }
+void O_7ddb30::ActorMover_ForceMoveMode(int x) { b71 = 1; a38 = x; }
 }   // namespace f3m_007ddb30
 
 // @f3 0x007d6820
 namespace f3m_007d6820 {
 namespace task0849 {
 struct Buffer { void FUN_006e0750(void*, unsigned int); virtual unsigned char GetVersion(); };
-struct Timer { unsigned int start, duration; void FUN_007b7600(Buffer*); };
+struct Timer { unsigned int start, duration; void CombatTimer_LoadGame(Buffer*); };
 struct Vector { float x,y,z; };
 struct Procedure {
  unsigned int unk00,unk04,unk08,unk0c;
  int mode;
  Vector vector;
  Timer timer20,timer28,timer30,timer38,timer40;
- void FUN_007ab5c0(Buffer*);
- void FUN_007d6820(Buffer*);
+ void CombatProcedure_LoadGame(Buffer*);
+ void CombatProcedureAttackRanged_LoadGame(Buffer*);
 };
 // pdb: CombatProcedureAttackRanged::LoadGame | CombatProcedureAttackRanged.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apLoadGameBuffer
-void Procedure::FUN_007d6820(Buffer* b) {
- FUN_007ab5c0(b);
+void Procedure::CombatProcedureAttackRanged_LoadGame(Buffer* b) {
+ CombatProcedure_LoadGame(b);
  b->FUN_006e0750(&mode,4);
  b->FUN_006e0750(&vector,12);
- timer20.FUN_007b7600(b);
- timer30.FUN_007b7600(b);
- timer40.FUN_007b7600(b);
- timer28.FUN_007b7600(b);
- if(b->GetVersion()>=10) timer38.FUN_007b7600(b);
+ timer20.CombatTimer_LoadGame(b);
+ timer30.CombatTimer_LoadGame(b);
+ timer40.CombatTimer_LoadGame(b);
+ timer28.CombatTimer_LoadGame(b);
+ if(b->GetVersion()>=10) timer38.CombatTimer_LoadGame(b);
 }
 }
 }   // namespace f3m_007d6820
@@ -5132,11 +5133,11 @@ public:
     int unk6C;
     unsigned char unk70;
 
-    int __thiscall FUN_007ddad0();
+    int __thiscall ActorMover_GetMoveMode();
 };
 
 // pdb: ActorMover::GetMoveMode | ActorMover.obj | fnv360_0822_retail, vtable, medium
-int __thiscall InitBaseFormStandIn::FUN_007ddad0() {
+int __thiscall InitBaseFormStandIn::ActorMover_GetMoveMode() {
     if (unk70 != 0)
         return unk34 & 0xFF00;
     return unk3C;
@@ -5156,23 +5157,23 @@ class TESObjectWEAP : public TESForm {};
 namespace task0852 {
 struct LoadBuffer {
     void FUN_006e0750(void*,unsigned int);
-    unsigned int FUN_006e0670();
+    unsigned int BGSLoadGameBuffer_LoadFormID();
 };
 struct Procedure {
     int unk00,unk04,unk08,unk0c;
     int value10,value14,value18;
     TESObjectWEAP* weapon;
-    void FUN_007ab5c0(LoadBuffer*);
-    void FUN_007d26e0(LoadBuffer*);
+    void CombatProcedure_LoadGame(LoadBuffer*);
+    void CombatProcedureAttackLow_LoadGame(LoadBuffer*);
 };
 // pdb: CombatProcedureAttackLow::LoadGame | CombatProcedureAttackLow.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Procedure::FUN_007d26e0(LoadBuffer* buffer) {
-    FUN_007ab5c0(buffer);
+void Procedure::CombatProcedureAttackLow_LoadGame(LoadBuffer* buffer) {
+    CombatProcedure_LoadGame(buffer);
     buffer->FUN_006e0750(&value10,4);
     buffer->FUN_006e0750(&value14,4);
     buffer->FUN_006e0750(&value18,4);
-    weapon=dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(buffer->FUN_006e0670()));
+    weapon=dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(buffer->BGSLoadGameBuffer_LoadFormID()));
 }
 }
 }   // namespace f3m_007d26e0
@@ -5216,31 +5217,31 @@ struct F3Pilot_007d1f50_BGSSaveFormBuffer {
 };
 struct F3Pilot_007d1f50_CombatProcedureSaveGameShell {
 
-    void __thiscall FUN_007ab5a0(F3Pilot_007d1f50_BGSSaveFormBuffer* p);
+    void __thiscall CombatProcedure_SaveGame(F3Pilot_007d1f50_BGSSaveFormBuffer* p);
 
 };
 struct F3Pilot_007d1f50_FUN_009a5eb0_shell {
 
-    void __thiscall FUN_007b75a0(F3Pilot_007d1f50_BGSSaveFormBuffer* p);
+    void __thiscall CombatTimer_SaveGame(F3Pilot_007d1f50_BGSSaveFormBuffer* p);
 
 };
 struct F3Pilot_007d1f50_FUN_009cb9c0_shell {
 
-    void __thiscall FUN_007d1f50(F3Pilot_007d1f50_BGSSaveFormBuffer* p);
+    void __thiscall CombatProcedureAttackGrenade_SaveGame(F3Pilot_007d1f50_BGSSaveFormBuffer* p);
 
 };
 // @fnv 0x009cb9c0
 // pdb: CombatProcedureAttackGrenade::SaveGame | CombatProcedureAttackGrenade.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void __thiscall F3Pilot_007d1f50_FUN_009cb9c0_shell::FUN_007d1f50(F3Pilot_007d1f50_BGSSaveFormBuffer* pBuffer)
+void __thiscall F3Pilot_007d1f50_FUN_009cb9c0_shell::CombatProcedureAttackGrenade_SaveGame(F3Pilot_007d1f50_BGSSaveFormBuffer* pBuffer)
 {
-    ((F3Pilot_007d1f50_CombatProcedureSaveGameShell*)this)->FUN_007ab5a0(pBuffer);
+    ((F3Pilot_007d1f50_CombatProcedureSaveGameShell*)this)->CombatProcedure_SaveGame(pBuffer);
     pBuffer->FUN_006e1830((char*)this + 0x10, 4, 0);
     pBuffer->FUN_006e1830((char*)this + 0x14, 1, 0);
     pBuffer->FUN_006e1830((char*)this + 0x18, 0xc, 0);
     pBuffer->FUN_006e1830((char*)this + 0x24, 0xc, 0);
     pBuffer->FUN_006e1830((char*)this + 0x30, 1, 0);
-    ((F3Pilot_007d1f50_FUN_009a5eb0_shell*)((char*)this + 0x34))->FUN_007b75a0(pBuffer);
+    ((F3Pilot_007d1f50_FUN_009a5eb0_shell*)((char*)this + 0x34))->CombatTimer_SaveGame(pBuffer);
 }
 }   // namespace f3m_007d1f50
 
@@ -5250,32 +5251,32 @@ class Cls_007d9ed0
 {
 public:
     void* FUN_007ab510();
-    void FUN_006f8ce0();
-    void FUN_007ab540();
-    void FUN_007d9ed0();
+    void Actor_StopMoving();
+    void CombatProcedure_ClearMoveMode();
+    void CombatProcedureEvade_Shutdown();
 };
 
 // pdb: CombatProcedureEvade::Shutdown | CombatProcedureEvade.obj | fnv360_0822_retail, vtable, medium
-void Cls_007d9ed0::FUN_007d9ed0()
+void Cls_007d9ed0::CombatProcedureEvade_Shutdown()
 {
     Cls_007d9ed0* obj = (Cls_007d9ed0*)FUN_007ab510();
-    obj->FUN_006f8ce0();
-    FUN_007ab540();
+    obj->Actor_StopMoving();
+    CombatProcedure_ClearMoveMode();
 }
 }   // namespace f3m_007d9ed0
 
 // @f3 0x007d66f0
 extern char DAT_00e1d570;
 namespace f3m_007d66f0 {
-struct O_7d66f0 { int u0, u4, a8; void* ac_; void FUN_007d66f0(int x); };
+struct O_7d66f0 { int u0, u4, a8; void* ac_; void CombatProcedureAttackRanged_Disarmed(int x); };
 // pdb: CombatProcedureAttackRanged::Disarmed | CombatProcedureAttackRanged.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apOpponent
-void O_7d66f0::FUN_007d66f0(int x) { ac_ = &DAT_00e1d570; a8 = 1; }
+void O_7d66f0::CombatProcedureAttackRanged_Disarmed(int x) { ac_ = &DAT_00e1d570; a8 = 1; }
 }   // namespace f3m_007d66f0
 
 // @f3 0x007c1550
 namespace f3m_007c1550 {
-namespace Matrix326{struct Matrix326{float m00,m01,m02,m10,m11,m12,m20,m21,m22;bool NiMatrix3_Inverse(Matrix326&);Matrix326 FUN_00424020(const Matrix326&);void Zero(){m00=0;m10=0;m20=0;m01=0;m11=0;m21=0;m02=0;m12=0;m22=0;}};struct Update326{float time;bool f4,f5,f6,f7,f8;};struct Node326{
+namespace Matrix326{struct Matrix326{float m00,m01,m02,m10,m11,m12,m20,m21,m22;bool NiMatrix3_Inverse(Matrix326&);Matrix326 NiMatrix3_OperatorMultiply(const Matrix326&);void Zero(){m00=0;m10=0;m20=0;m01=0;m11=0;m21=0;m02=0;m12=0;m22=0;}};struct Update326{float time;bool f4,f5,f6,f7,f8;};struct Node326{
 virtual void n0();
 virtual void n1();
 virtual void n2();
@@ -5671,9 +5672,9 @@ unsigned int unk134;
 unsigned int unk138;
 unsigned int unk13c;
 unsigned int unk140;
-float value;void FUN_007c1550();};
+float value;void FlameProjectile_Process3D();};
 // pdb: FlameProjectile::Process3D | FlameProjectile.obj | fnv360_0822_retail, vtable, medium
-void Owner326::FUN_007c1550(){Node326*node=GetNode();if(node){Node326*other=source->GetNode();if(other){Update326 update;update.time=0.0f;update.f4=false;update.f5=false;update.f6=false;update.f7=false;update.f8=false;node->Update(&update);Matrix326 inverse;if(!other->matrix.NiMatrix3_Inverse(inverse))inverse.Zero();Node326*current=GetNode();matrix=current->matrix.FUN_00424020(inverse);}value=(float)(FlameProjectile_FindFlameConeAngle(node)*DAT_00e012a0);}}
+void Owner326::FlameProjectile_Process3D(){Node326*node=GetNode();if(node){Node326*other=source->GetNode();if(other){Update326 update;update.time=0.0f;update.f4=false;update.f5=false;update.f6=false;update.f7=false;update.f8=false;node->Update(&update);Matrix326 inverse;if(!other->matrix.NiMatrix3_Inverse(inverse))inverse.Zero();Node326*current=GetNode();matrix=current->matrix.NiMatrix3_OperatorMultiply(inverse);}value=(float)(FlameProjectile_FindFlameConeAngle(node)*DAT_00e012a0);}}
 }
 }   // namespace f3m_007c1550
 
@@ -6235,9 +6236,9 @@ unsigned int unk1c;
 unsigned int unk20;
 unsigned int unk24;
 unsigned int unk28;
-float value;void FUN_007ab580();void FUN_007d6890();};
+float value;void CombatProcedure_ClearLookAtTarget();void CombatProcedureAttackRanged_Shutdown();};
 // pdb: CombatProcedureAttackRanged::Shutdown | CombatProcedureAttackRanged.obj | fnv360_0822_retail, vtable_prefix, medium
-void Owner327::FUN_007d6890(){FUN_007ab510();FUN_007ab580();data->flagged=0;Link327*link=data->link;link->state->First(0);link->state->Second(0);value=0.0f;data->mode=0xff;}
+void Owner327::CombatProcedureAttackRanged_Shutdown(){FUN_007ab510();CombatProcedure_ClearLookAtTarget();data->flagged=0;Link327*link=data->link;link->state->First(0);link->state->Second(0);value=0.0f;data->mode=0xff;}
 }
 }   // namespace f3m_007d6890
 
@@ -6799,14 +6800,15 @@ unsigned int unk1c;
 unsigned int unk20;
 unsigned int unk24;
 unsigned int unk28;
-float value;void FUN_007ab580();void FUN_007d6560(int mode);};
+float value;void CombatProcedure_ClearLookAtTarget();void CombatProcedureAttackRanged_StartFiring(int mode);};
 // pdb: CombatProcedureAttackRanged::StartFiring | CombatProcedureAttackRanged.obj | fnv360_0822_retail, objrun, medium
 // pdb params: abAutomatic
-void Owner328::FUN_007d6560(int mode){Link328*link=data->link;link->state->First(mode);link->state->Second(1);value=0.0f;}
+void Owner328::CombatProcedureAttackRanged_StartFiring(int mode){Link328*link=data->link;link->state->First(mode);link->state->Second(1);value=0.0f;}
 }
 }   // namespace f3m_007d6560
 
 // @f3 0x007d3910
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007d3910 {
 namespace State340{struct Data340{void FUN_00c24b70();};struct Context340{bool FUN_006f8d80();};struct Owner340{unsigned int unk00;Data340*data;unsigned int unk08,unk0c;int state;
 unsigned int unk14;
@@ -6829,14 +6831,15 @@ unsigned int unk54;
 unsigned int unk58;
 unsigned int unk5c;
 unsigned int unk60;
-unsigned char flagged;bool FUN_007d2d40();Context340* FUN_007ab510();void FUN_007d3910(int);};
+unsigned char flagged;bool CombatProcedureAttackMelee_IsTargetMovingAway();Context340* FUN_007ab510();void CombatProcedureAttackMelee_SetManeuverState(int);};
 // pdb: CombatProcedureAttackMelee::SetManeuverState | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: Actor::CanSpeak)
 // pdb params: aeManeuverState
-void Owner340::FUN_007d3910(int mode){if(state!=mode){if(mode==0&&state==4&&FUN_007d2d40())return;if(mode==4||state==4)data->FUN_00c24b70();if(!FUN_007ab510()->FUN_006f8d80())flagged=1;}state=mode;}
+void Owner340::CombatProcedureAttackMelee_SetManeuverState(int mode){if(state!=mode){if(mode==0&&state==4&&CombatProcedureAttackMelee_IsTargetMovingAway())return;if(mode==4||state==4)data->FUN_00c24b70();if(!FUN_007ab510()->FUN_006f8d80())flagged=1;}state=mode;}
 }
 }   // namespace f3m_007d3910
 
 // @f3 0x007d2e90
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_007d2e90 {
 namespace Length343{struct Vector343{float x,y,z;};extern Vector343 DAT_0108ec68;struct Actor343{
@@ -7012,9 +7015,9 @@ virtual void v168();
 virtual void v169();
 virtual void v170();
 virtual void GetVector(Vector343*);
-unsigned int FUN_006f58b0();};struct Owner343{Actor343* CombatProcedure_GetTarget();float FUN_007d2e90();};
+unsigned int FUN_006f58b0();};struct Owner343{Actor343* CombatProcedure_GetTarget();float CombatProcedureAttackMelee_GetMovingTargetVelocity();};
 // pdb: CombatProcedureAttackMelee::GetMovingTargetVelocity | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap, low
-float Owner343::FUN_007d2e90(){if(CombatProcedure_GetTarget()&&(CombatProcedure_GetTarget()->FUN_006f58b0()&15)){Vector343 vector=DAT_0108ec68;CombatProcedure_GetTarget()->GetVector(&vector);float squared=vector.y*vector.y+vector.x*vector.x;return (float)sqrt(squared);}return 0.0f;}
+float Owner343::CombatProcedureAttackMelee_GetMovingTargetVelocity(){if(CombatProcedure_GetTarget()&&(CombatProcedure_GetTarget()->FUN_006f58b0()&15)){Vector343 vector=DAT_0108ec68;CombatProcedure_GetTarget()->GetVector(&vector);float squared=vector.y*vector.y+vector.x*vector.x;return (float)sqrt(squared);}return 0.0f;}
 }
 }   // namespace f3m_007d2e90
 
@@ -7371,7 +7374,7 @@ namespace n7c8790 {
 struct Vec3 { float x, y, z; };
 struct Mat3 {
     float m[9];
-    void FUN_00823930(float x, float y, float z);
+    void NiMatrix3_FromEulerAnglesZXY(float x, float y, float z);
 };
 struct Node {
     virtual void v0();
@@ -7384,9 +7387,9 @@ struct Node {
     float scale;
     void SetScale(float s) { scale = s; }
 };
-bool __cdecl FUN_004e8d80(int id);
-void __cdecl FUN_004ef0a0(int id);
-void __cdecl FUN_00837ec0(Node* n);
+bool __cdecl TESObjectREFR_HasAddonFlags(int id);
+void __cdecl TESObjectREFR_AddMasterParticleAddonNodes(int id);
+void __cdecl NiTimeController_StartAnimations_2(Node* n);
 }
 struct FUN_007c8790_t {
     virtual void a4();
@@ -7517,10 +7520,10 @@ struct FUN_007c8790_t {
     virtual n7c8790::Vec3* GetPos();
     char pad[0x20 - 4];
     n7c8790::Vec3 angles;
-    void FUN_007c8790();
+    void Projectile_Init3D();
 };
 // pdb: Projectile::Init3D | Projectile.obj | fnv360_0822_retail, call_seq, medium
-void FUN_007c8790_t::FUN_007c8790() {
+void FUN_007c8790_t::Projectile_Init3D() {
     SetFlag(0);
     n7c8790::Node* node = GetNode();
     if (!node) return;
@@ -7530,21 +7533,21 @@ void FUN_007c8790_t::FUN_007c8790() {
         n2->pos = *GetPos();
         n7c8790::Vec3 a = angles;
         n7c8790::Mat3 m;
-        m.FUN_00823930(a.z, a.x, a.y);
+        m.NiMatrix3_FromEulerAnglesZXY(a.z, a.x, a.y);
         n2->rot = m;
     }
-    if (node->GetId() && n7c8790::FUN_004e8d80(node->GetId()))
-        n7c8790::FUN_004ef0a0(node->GetId());
-    n7c8790::FUN_00837ec0(node);
+    if (node->GetId() && n7c8790::TESObjectREFR_HasAddonFlags(node->GetId()))
+        n7c8790::TESObjectREFR_AddMasterParticleAddonNodes(node->GetId());
+    n7c8790::NiTimeController_StartAnimations_2(node);
 }
 }   // namespace f3m_007c8790
 
 // @f3 0x007dc330
 namespace f3m_007dc330 {
-struct O_7dc330 { char pad[0x3c]; int v; void FUN_007dc330(int a, int b, int c, int d); };
+struct O_7dc330 { char pad[0x3c]; int v; void CombatProcedureSearch_ActivatedReference(int a, int b, int c, int d); };
 // pdb: CombatProcedureSearch::ActivatedReference | CombatProcedureSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRef, apObject, aiCount, abActivatedScriptOnly
-void O_7dc330::FUN_007dc330(int a, int b, int c, int d) { if (v == a) v = 0; }
+void O_7dc330::CombatProcedureSearch_ActivatedReference(int a, int b, int c, int d) { if (v == a) v = 0; }
 }   // namespace f3m_007dc330
 
 // @f3 0x007dda10
@@ -7594,8 +7597,8 @@ struct Stream {
     void FUN_006e1830(void* data, unsigned int size, int flags);
     void FUN_006e17e0(void* obj, int flags);
 };
-struct Ref { void* p; int unk; void FUN_007b75a0(Stream* s); };
-struct Sub { void FUN_004c0f20(Stream* s); };
+struct Ref { void* p; int unk; void CombatTimer_SaveGame(Stream* s); };
+struct Sub { void BGSWorldLocation_SaveGame(Stream* s); };
 }
 struct FUN_007dc350_t {
     char pad[0x10];
@@ -7606,18 +7609,18 @@ struct FUN_007dc350_t {
     n7dc350::Sub s2c;
     char pad2[0x3c - 0x2d];
     void* m3c;
-    void FUN_007ab5a0(n7dc350::Stream* s);
-    void FUN_007dc350(n7dc350::Stream* s);
+    void CombatProcedure_SaveGame(n7dc350::Stream* s);
+    void CombatProcedureSearch_SaveGame(n7dc350::Stream* s);
 };
 // pdb: CombatProcedureSearch::SaveGame | CombatProcedureSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void FUN_007dc350_t::FUN_007dc350(n7dc350::Stream* s) {
-    FUN_007ab5a0(s);
+void FUN_007dc350_t::CombatProcedureSearch_SaveGame(n7dc350::Stream* s) {
+    CombatProcedure_SaveGame(s);
     s->FUN_006e1830(&m10, 4, 0);
-    s2c.FUN_004c0f20(s);
-    r1c.FUN_007b75a0(s);
-    r14.FUN_007b75a0(s);
-    r24.FUN_007b75a0(s);
+    s2c.BGSWorldLocation_SaveGame(s);
+    r1c.CombatTimer_SaveGame(s);
+    r14.CombatTimer_SaveGame(s);
+    r24.CombatTimer_SaveGame(s);
     s->FUN_006e17e0(m3c, 0);
 }
 }   // namespace f3m_007dc350
@@ -7626,26 +7629,26 @@ void FUN_007dc350_t::FUN_007dc350(n7dc350::Stream* s) {
 namespace f3m_007d67c0 {
 namespace task0876 {
 struct Buffer {void FUN_006e1830(void*,int,int);};
-struct Timer {unsigned int unk00,unk04; void FUN_007b75a0(Buffer*);};
+struct Timer {unsigned int unk00,unk04; void CombatTimer_SaveGame(Buffer*);};
 struct Procedure {
  unsigned int unk00,unk04,unk08,unk0c;
  unsigned int value10;
  float x,y,z;
  Timer timer20,timer28,timer30,timer38,timer40;
- void FUN_007ab5a0(Buffer*);
- void FUN_007d67c0(Buffer*);
+ void CombatProcedure_SaveGame(Buffer*);
+ void CombatProcedureAttackRanged_SaveGame(Buffer*);
 };
 // pdb: CombatProcedureAttackRanged::SaveGame | CombatProcedureAttackRanged.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apSaveGameBuffer
-void Procedure::FUN_007d67c0(Buffer* buffer) {
- FUN_007ab5a0(buffer);
+void Procedure::CombatProcedureAttackRanged_SaveGame(Buffer* buffer) {
+ CombatProcedure_SaveGame(buffer);
  buffer->FUN_006e1830(&value10,4,0);
  buffer->FUN_006e1830(&x,12,0);
- timer20.FUN_007b75a0(buffer);
- timer30.FUN_007b75a0(buffer);
- timer40.FUN_007b75a0(buffer);
- timer28.FUN_007b75a0(buffer);
- timer38.FUN_007b75a0(buffer);
+ timer20.CombatTimer_SaveGame(buffer);
+ timer30.CombatTimer_SaveGame(buffer);
+ timer40.CombatTimer_SaveGame(buffer);
+ timer28.CombatTimer_SaveGame(buffer);
+ timer38.CombatTimer_SaveGame(buffer);
 }
 }
 }   // namespace f3m_007d67c0
@@ -7653,9 +7656,9 @@ void Procedure::FUN_007d67c0(Buffer* buffer) {
 // @f3 0x007dc3b0
 namespace f3m_007dc3b0 {
 namespace task0903 {
-struct Buffer { void FUN_006e0750(void*, unsigned int); bool FUN_006e06d0(void*); };
-struct Timer { float time; float duration; void FUN_007b7600(Buffer*); };
-struct Point { float x,y,z; void FUN_004c0f50(Buffer*); };
+struct Buffer { void FUN_006e0750(void*, unsigned int); bool BGSLoadGameBuffer_LoadFormID_2(void*); };
+struct Timer { float time; float duration; void CombatTimer_LoadGame(Buffer*); };
+struct Point { float x,y,z; void BGSWorldLocation_LoadGame(Buffer*); };
 struct Search {
  unsigned unk00,unk04,unk08,unk0c;
  unsigned field10;
@@ -7663,28 +7666,28 @@ struct Search {
  Point point2c;
  unsigned unk38;
  void* form3c;
- void FUN_007ab5c0(Buffer*);
- void FUN_007dc3b0(Buffer*);
+ void CombatProcedure_LoadGame(Buffer*);
+ void CombatProcedureSearch_LoadGame(Buffer*);
 };
 // pdb: CombatProcedureSearch::LoadGame | CombatProcedureSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Search::FUN_007dc3b0(Buffer* buffer) {
- FUN_007ab5c0(buffer);
+void Search::CombatProcedureSearch_LoadGame(Buffer* buffer) {
+ CombatProcedure_LoadGame(buffer);
  buffer->FUN_006e0750(&field10,4);
- point2c.FUN_004c0f50(buffer);
- timer1c.FUN_007b7600(buffer);
- timer14.FUN_007b7600(buffer);
- timer24.FUN_007b7600(buffer);
- buffer->FUN_006e06d0(&form3c);
+ point2c.BGSWorldLocation_LoadGame(buffer);
+ timer1c.CombatTimer_LoadGame(buffer);
+ timer14.CombatTimer_LoadGame(buffer);
+ timer24.CombatTimer_LoadGame(buffer);
+ buffer->BGSLoadGameBuffer_LoadFormID_2(&form3c);
 }
 }
 }   // namespace f3m_007dc3b0
 
 // @f3 0x007c1140
 namespace f3m_007c1140 {
-struct O_7c1140 { char pad[0xc0]; unsigned int flags; int FUN_007cd9b0(); int FUN_007c1140(); };
+struct O_7c1140 { char pad[0xc0]; unsigned int flags; int Projectile_Initialize(); int FlameProjectile_Initialize(); };
 // pdb: FlameProjectile::Initialize | FlameProjectile.obj | fnv360_0822_retail, vtable, medium
-int O_7c1140::FUN_007c1140() { flags = (flags & ~0x33u) | 0x188u; return FUN_007cd9b0(); }
+int O_7c1140::FlameProjectile_Initialize() { flags = (flags & ~0x33u) | 0x188u; return Projectile_Initialize(); }
 }   // namespace f3m_007c1140
 
 // @f3 0x007d2690
@@ -7695,13 +7698,13 @@ struct Attack {
  unsigned unk00,unk04,unk08,unk0c;
  int field10,field14,field18;
  void* weapon;
- void FUN_007ab5a0(Buffer*);
- void FUN_007d2690(Buffer*);
+ void CombatProcedure_SaveGame(Buffer*);
+ void CombatProcedureAttackLow_SaveGame(Buffer*);
 };
 // pdb: CombatProcedureAttackLow::SaveGame | CombatProcedureAttackLow.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Attack::FUN_007d2690(Buffer* b) {
- FUN_007ab5a0(b);
+void Attack::CombatProcedureAttackLow_SaveGame(Buffer* b) {
+ CombatProcedure_SaveGame(b);
  b->FUN_006e1830(&field10,4,0);
  b->FUN_006e1830(&field14,4,0);
  b->FUN_006e1830(&field18,4,0);
@@ -7715,19 +7718,19 @@ extern int DAT_00f47aa8,DAT_00f46078;
 namespace f3m_007d1a80 {
 namespace task0900 {
 void* __cdecl TESForm_GetFormByNumericID(void*);
-void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
+void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Reference { void FUN_004e6a90(int); };
 struct Procedure {
  int field00,field04,field08,field0c;
  Reference* reference;
  void FUN_0078c030(unsigned int);
- void FUN_007d1a80(unsigned int);
+ void CombatProcedureActivateObject_InitLoadGame(unsigned int);
 };
 // pdb: CombatProcedureActivateObject::InitLoadGame | CombatProcedureActivateObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Procedure::FUN_007d1a80(unsigned int arg) {
+void Procedure::CombatProcedureActivateObject_InitLoadGame(unsigned int arg) {
  FUN_0078c030(arg);
- reference=reference ? static_cast<Reference*>(FUN_00c0050a(TESForm_GetFormByNumericID(reference),0,&DAT_00f46078,&DAT_00f47aa8,0)) : 0;
+ reference=reference ? static_cast<Reference*>(__RTDynamicCast_2(TESForm_GetFormByNumericID(reference),0,&DAT_00f46078,&DAT_00f47aa8,0)) : 0;
  if(reference) reference->FUN_004e6a90(1);
 }
 }
@@ -7738,18 +7741,18 @@ extern int DAT_00f460fc,DAT_00f46078;
 namespace f3m_007dd870 {
 namespace Task0914 {
 void* TESForm_GetFormByNumericID(unsigned int);
-void* FUN_00c0050a(void*,int,void*,void*,int);
-struct Buffer {unsigned int FUN_006e0670();void FUN_006e0750(void*,unsigned int);};
+void* __RTDynamicCast_2(void*,int,void*,void*,int);
+struct Buffer {unsigned int BGSLoadGameBuffer_LoadFormID();void FUN_006e0750(void*,unsigned int);};
 struct Procedure {
  int unk00,unk04,unk08,unk0c;void* weapon;char state;
- void FUN_007ab5c0(Buffer*);
- void FUN_007dd870(Buffer*);
+ void CombatProcedure_LoadGame(Buffer*);
+ void CombatProcedureUseCombatItem_LoadGame(Buffer*);
 };
 // pdb: CombatProcedureUseCombatItem::LoadGame | CombatProcedureUseCombatItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Procedure::FUN_007dd870(Buffer* buffer) {
- FUN_007ab5c0(buffer);
- weapon=FUN_00c0050a(TESForm_GetFormByNumericID(buffer->FUN_006e0670()),0,&DAT_00f46078,&DAT_00f460fc,0);
+void Procedure::CombatProcedureUseCombatItem_LoadGame(Buffer* buffer) {
+ CombatProcedure_LoadGame(buffer);
+ weapon=__RTDynamicCast_2(TESForm_GetFormByNumericID(buffer->BGSLoadGameBuffer_LoadFormID()),0,&DAT_00f46078,&DAT_00f460fc,0);
  buffer->FUN_006e0750(&state,1);
 }
 }
@@ -7951,14 +7954,14 @@ DcVec* FUN_009dcc80_cls::FUN_007dda70(DcVec* out, float f)
 
 // @f3 0x007c4300
 namespace f3m_007c4300 {
-void __cdecl FUN_007c41c0(int, int, int, int, int);
-void __cdecl FUN_007c3f00(int, int, int, int, unsigned char);
+void __cdecl HitData_InitializeHitData_2(int, int, int, int, int);
+void __cdecl HitData_InitializeHitData(int, int, int, int, unsigned char);
 // pdb: HitData::InitializeHitData | HitData.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: apData, apAggressor, apTarget, apWeaponItem, abPowerAttack, apProjectile
 void __cdecl FUN_007c4300(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
-    if (a6) FUN_007c41c0(a1, a2, a3, a4, a6);
-    else FUN_007c3f00(a1, a2, a3, a4, a5);
+    if (a6) HitData_InitializeHitData_2(a1, a2, a3, a4, a6);
+    else HitData_InitializeHitData(a1, a2, a3, a4, a5);
 }
 }   // namespace f3m_007c4300
 
@@ -7967,7 +7970,7 @@ namespace f3m_007c7fd0 {
 namespace task0929 {
 struct ST_00a59400
 {
-    void FUN_008236d0(float*, float*, float*);
+    void NiMatrix3_ToEulerAnglesZXY_2(float*, float*, float*);
 };
 struct ST_00931e50
 {
@@ -8159,7 +8162,7 @@ void ST_00931e50::Projectile_SetProjectileOrientation(ST_00a59400* p)
     float c;
     float b;
     float a;
-    p->FUN_008236d0(&b, &a, &c);
+    p->NiMatrix3_ToEulerAnglesZXY_2(&b, &a, &c);
     vm(b);
     FUN_00765440(a);
 }
@@ -8176,11 +8179,11 @@ struct RefHolder945 {
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38;
     TESObjectREFR* reference;
     void FUN_0078c030(unsigned int);
-    void FUN_007dc400(unsigned int);
+    void CombatProcedureSearch_InitLoadGame(unsigned int);
 };
 // pdb: CombatProcedureSearch::InitLoadGame | CombatProcedureSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void RefHolder945::FUN_007dc400(unsigned int flags)
+void RefHolder945::CombatProcedureSearch_InitLoadGame(unsigned int flags)
 {
     FUN_0078c030(flags);
     reference = reference ? dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID((unsigned int)reference)) : 0;
@@ -8192,13 +8195,13 @@ namespace f3m_007c4590 {
 struct FUN_007c4590_T {
     int unk00[0x50];
     int unk140;
-    void FUN_007cba30(int a);
-    void FUN_007c4590(int a);
+    void Projectile_Revert(int a);
+    void MissileProjectile_Revert(int a);
 };
 // pdb: MissileProjectile::Revert | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void FUN_007c4590_T::FUN_007c4590(int a) {
-    FUN_007cba30(a);
+void FUN_007c4590_T::MissileProjectile_Revert(int a) {
+    Projectile_Revert(a);
     unk140 = 0;
 }
 }   // namespace f3m_007c4590
@@ -8234,14 +8237,14 @@ struct Stream {
 struct Part {
     int unk00;
     int unk04;
-    void FUN_007b75a0(Stream* s);
+    void CombatTimer_SaveGame(Stream* s);
 };
 
 struct Inner { char unk00[0x9c]; struct Info* info; };
 struct Info { char unk00[0xe0]; int current; };
 
 struct Base {
-    void FUN_007ab5a0(Stream* s);
+    void CombatProcedure_SaveGame(Stream* s);
 };
 
 struct Obj : Base {
@@ -8261,25 +8264,25 @@ struct Obj : Base {
     Part part5c;
     Part part64;
 
-    void FUN_007d7a80(Stream* s);
+    void CombatProcedureBeInCover_SaveGame(Stream* s);
 };
 
 // pdb: CombatProcedureBeInCover::SaveGame | CombatProcedureBeInCover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Obj::FUN_007d7a80(Stream* s) {
-    FUN_007ab5a0(s);
+void Obj::CombatProcedureBeInCover_SaveGame(Stream* s) {
+    CombatProcedure_SaveGame(s);
     bool same = (owner->info->current == unk14);
     s->FUN_006e1830(&unk10, 4, 0);
     s->FUN_006e1830(&same, 1, 0);
     s->FUN_006e1830(unk18, 0xc, 0);
     s->FUN_006e1830(unk24, 0xc, 0);
     s->FUN_006e1830(unk30, 0xc, 0);
-    part3c.FUN_007b75a0(s);
-    part44.FUN_007b75a0(s);
-    part4c.FUN_007b75a0(s);
-    part54.FUN_007b75a0(s);
-    part5c.FUN_007b75a0(s);
-    part64.FUN_007b75a0(s);
+    part3c.CombatTimer_SaveGame(s);
+    part44.CombatTimer_SaveGame(s);
+    part4c.CombatTimer_SaveGame(s);
+    part54.CombatTimer_SaveGame(s);
+    part5c.CombatTimer_SaveGame(s);
+    part64.CombatTimer_SaveGame(s);
 }
 
 }
@@ -8334,10 +8337,10 @@ struct Obj_7de210 {
     virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
     virtual char v24(int a, int b);
 };
-struct FUN_007de210_T { int unk00[8]; int unk20; Obj_7de210* unk24; char FUN_007de210(int a, int b); };
+struct FUN_007de210_T { int unk00[8]; int unk20; Obj_7de210* unk24; char ActorMover_GetNodeLocation(int a, int b); };
 // pdb: ActorMover::GetNodeLocation | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiIndex, arLocation
-char FUN_007de210_T::FUN_007de210(int a, int b) {
+char FUN_007de210_T::ActorMover_GetNodeLocation(int a, int b) {
     if (unk20 && unk24) return unk24->v24(a, b);
     return 0;
 }
@@ -8359,13 +8362,13 @@ struct Buffer { void FUN_006e1830(void*,int,int); };
 struct Object {
  unsigned unknown[0x140/4];
  unsigned field140,field144;
- void FUN_007c93e0(Buffer*);
- void FUN_007c1160(Buffer*);
+ void Projectile_SaveGame(Buffer*);
+ void FlameProjectile_SaveGame(Buffer*);
 };
 // pdb: FlameProjectile::SaveGame | FlameProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Object::FUN_007c1160(Buffer* b) {
- FUN_007c93e0(b);
+void Object::FlameProjectile_SaveGame(Buffer* b) {
+ Projectile_SaveGame(b);
  b->FUN_006e1830(&field140,4,0);
  b->FUN_006e1830(&field144,4,0);
 }
@@ -8407,13 +8410,13 @@ struct Procedure {
  void* reference;
  void* baseObject;
  char flag;
- void FUN_007ab5a0(SaveBuffer*);
- void FUN_007d19e0(SaveBuffer*);
+ void CombatProcedure_SaveGame(SaveBuffer*);
+ void CombatProcedureActivateObject_SaveGame(SaveBuffer*);
 };
 // pdb: CombatProcedureActivateObject::SaveGame | CombatProcedureActivateObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Procedure::FUN_007d19e0(SaveBuffer* buffer) {
- FUN_007ab5a0(buffer);
+void Procedure::CombatProcedureActivateObject_SaveGame(SaveBuffer* buffer) {
+ CombatProcedure_SaveGame(buffer);
  buffer->FUN_006e17e0(reference, 0);
  buffer->FUN_006e17e0(baseObject, 0);
  buffer->FUN_006e1830(&flag, 1, 0);
@@ -8425,10 +8428,10 @@ void Procedure::FUN_007d19e0(SaveBuffer* buffer) {
 namespace f3m_007d9ef0 {
 namespace task0994 {
 struct Buffer{void FUN_006e1830(void*,unsigned int,int);};
-struct Object{int unk00,unk04,unk08,unk0c,field10,field14;void FUN_007ab5a0(Buffer*);void FUN_007d9ef0(Buffer*);};
+struct Object{int unk00,unk04,unk08,unk0c,field10,field14;void CombatProcedure_SaveGame(Buffer*);void CombatProcedureEvade_SaveGame(Buffer*);};
 // pdb: CombatProcedureEvade::SaveGame | CombatProcedureEvade.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Object::FUN_007d9ef0(Buffer* b){FUN_007ab5a0(b);b->FUN_006e1830(&field10,4,0);b->FUN_006e1830(&field14,4,0);}
+void Object::CombatProcedureEvade_SaveGame(Buffer* b){CombatProcedure_SaveGame(b);b->FUN_006e1830(&field10,4,0);b->FUN_006e1830(&field14,4,0);}
 }
 }   // namespace f3m_007d9ef0
 
@@ -8571,16 +8574,16 @@ struct Ref {
     int unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unk94, unk98, unk9C, unkA0, unkA4, unkA8, unkAC, unkB0, unkB4, unkB8, unkBC, unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE0, unkE4, unkE8, unkEC, unkF0, unkF4, unkF8;
     Vec3 vecFC;
     float unk108;
-    void FUN_00767f10(float value, Vec3* pos, int flags);
-    void FUN_007c89a0(float value, Vec3 pos);
+    void MobileObject_Move(float value, Vec3* pos, int flags);
+    void Projectile_Move(float value, Vec3 pos);
 };
 
 // pdb: Projectile::Move | Projectile.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: CombatCoverEdge::Init)
 // pdb params: afDeltaTime, aDeltaMove
-void Ref::FUN_007c89a0(float value, Vec3 pos)
+void Ref::Projectile_Move(float value, Vec3 pos)
 {
     Vec3 oldPos = *GetAimPos();
-    FUN_00767f10(value, &pos, 0xf);
+    MobileObject_Move(value, &pos, 0xf);
     Vec3 newPos = *GetAimPos();
     pos.x = newPos.x - oldPos.x;
     pos.y = newPos.y - oldPos.y;
@@ -8605,8 +8608,8 @@ struct FUN_007c2990_Class
     float f14;
     float f18;
     int i1c;
-    void __thiscall FUN_007c2990(int a);
-    void __thiscall FUN_007c2fa0();
+    void __thiscall HitData_ReduceDamage(int a);
+    void __thiscall HitData_DetermineOutcome();
 };
 
 // @fnv 0x009b5720
@@ -8621,8 +8624,8 @@ void __cdecl FUN_007c3290(FUN_007c2990_Class* a, int b, int c, float afValue)
     a->vfn_08 = (void*)b;
     a->f14 = afValue;
     a->f18 = afValue;
-    a->FUN_007c2990(0);
-    a->FUN_007c2fa0();
+    a->HitData_ReduceDamage(0);
+    a->HitData_DetermineOutcome();
 }
 }
 }   // namespace f3m_007c3290
@@ -8840,15 +8843,15 @@ struct Projectile {
  virtual void v114();
  virtual void v115();
  virtual int Ready();
- void FUN_007c9720(LoadBuffer*);
- void FUN_007c63d0();
- void FUN_007c6920(LoadBuffer*);
+ void Projectile_FinishLoadGame(LoadBuffer*);
+ void MissileProjectile_Initialize3D();
+ void MissileProjectile_FinishLoadGame(LoadBuffer*);
 };
 // pdb: MissileProjectile::FinishLoadGame | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Projectile::FUN_007c6920(LoadBuffer* buffer) {
- FUN_007c9720(buffer);
- if (Ready()) FUN_007c63d0();
+void Projectile::MissileProjectile_FinishLoadGame(LoadBuffer* buffer) {
+ Projectile_FinishLoadGame(buffer);
+ if (Ready()) MissileProjectile_Initialize3D();
  else *(unsigned char*)((char*)this + 0x144) = 1;
 }
 }
@@ -8940,27 +8943,27 @@ struct Projectile {
  unsigned field138;
  unsigned field13c;
  unsigned value140,value144;
- void FUN_007cb6a0(Buffer*);
- void FUN_007c11a0(Buffer*);
+ void Projectile_LoadGame(Buffer*);
+ void FlameProjectile_LoadGame(Buffer*);
 };
 // pdb: FlameProjectile::LoadGame | FlameProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Projectile::FUN_007c11a0(Buffer* b) {FUN_007cb6a0(b); b->FUN_006e0750(&value140,4); b->FUN_006e0750(&value144,4);}
+void Projectile::FlameProjectile_LoadGame(Buffer* b) {Projectile_LoadGame(b); b->FUN_006e0750(&value140,4); b->FUN_006e0750(&value144,4);}
 }
 }   // namespace f3m_007c11a0
 
 // @f3 0x007c1d90
 namespace f3m_007c1d90 {
 class Cls_007c1d90 { public:
-void FUN_007c1d90(void* arg);
-void FUN_007cba30(void* arg);
+void GrenadeProjectile_Revert(void* arg);
+void Projectile_Revert(void* arg);
 };
 
 // pdb: GrenadeProjectile::Revert | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Cls_007c1d90::FUN_007c1d90(void* arg)
+void Cls_007c1d90::GrenadeProjectile_Revert(void* arg)
 {
-    FUN_007cba30(arg);
+    Projectile_Revert(arg);
     *(unsigned char*)((char*)this + 0x140) = 0;
 }
 }   // namespace f3m_007c1d90
@@ -8973,13 +8976,13 @@ struct Procedure {
  unsigned unknown[4];
  void* weapon;
  unsigned char flag;
- void FUN_007ab5a0(Buffer*);
- void FUN_007dd710(Buffer*);
+ void CombatProcedure_SaveGame(Buffer*);
+ void CombatProcedureUseCombatItem_SaveGame(Buffer*);
 };
 // pdb: CombatProcedureUseCombatItem::SaveGame | CombatProcedureUseCombatItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Procedure::FUN_007dd710(Buffer* b) {
- FUN_007ab5a0(b);
+void Procedure::CombatProcedureUseCombatItem_SaveGame(Buffer* b) {
+ CombatProcedure_SaveGame(b);
  b->FUN_006e17e0(weapon,0);
  b->FUN_006e1830(&flag,1,0);
 }
@@ -9067,10 +9070,10 @@ struct FUN_007c63d0_c {
     int type;
     void MissileProjectile_ProcessImpale();
     void MissileProjectile_ProcessStick();
-    void FUN_007c63d0();
+    void MissileProjectile_Initialize3D();
 };
 // pdb: MissileProjectile::Initialize3D | MissileProjectile.obj | fnv360_0822_retail, call_gap, medium
-void FUN_007c63d0_c::FUN_007c63d0()
+void FUN_007c63d0_c::MissileProjectile_Initialize3D()
 {
     int t = type;
     if (t == 4 || t == 3) {
@@ -9291,13 +9294,13 @@ struct Projectile {
  virtual void v193();
  virtual void v194();
  virtual void Finish();
- bool FUN_007c9290(int, bool);
- bool FUN_007c1d40(int, bool);
+ bool Projectile_TurnOff(int, bool);
+ bool GrenadeProjectile_TurnOff(int, bool);
 };
 // pdb: GrenadeProjectile::TurnOff | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apActionActor, abSilent
-bool Projectile::FUN_007c1d40(int value, bool flag) {
- bool result = FUN_007c9290(value, flag);
+bool Projectile::GrenadeProjectile_TurnOff(int value, bool flag) {
+ bool result = Projectile_TurnOff(value, flag);
  Finish();
  return result;
 }
@@ -9310,13 +9313,13 @@ namespace task1031 {
 struct Buffer { void FUN_006e0750(void*,unsigned); };
 struct Procedure {
  unsigned unknown[4],field10,field14;
- void FUN_007ab5c0(Buffer*);
- void FUN_007d9f30(Buffer*);
+ void CombatProcedure_LoadGame(Buffer*);
+ void CombatProcedureEvade_LoadGame(Buffer*);
 };
 // pdb: CombatProcedureEvade::LoadGame | CombatProcedureEvade.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Procedure::FUN_007d9f30(Buffer* b) {
- FUN_007ab5c0(b);
+void Procedure::CombatProcedureEvade_LoadGame(Buffer* b) {
+ CombatProcedure_LoadGame(b);
  b->FUN_006e0750(&field10,4);
  b->FUN_006e0750(&field14,4);
 }
@@ -9326,10 +9329,10 @@ void Procedure::FUN_007d9f30(Buffer* b) {
 // @f3 0x007d3c70
 namespace f3m_007d3c70 {
 namespace task1073 {
-struct Actor{void FUN_006f8cc0();void FUN_006f8ce0();};
-struct Object{Actor* FUN_007ab510();void FUN_007d2c70();void FUN_007d3c70();};
+struct Actor{void FUN_006f8cc0();void Actor_StopMoving();};
+struct Object{Actor* FUN_007ab510();void CombatProcedureAttackMelee_CheckMovementRestrictionsDistance();void CombatProcedureAttackMelee_StopMoving();};
 // pdb: CombatProcedureAttackMelee::StopMoving | CombatProcedureAttackMelee.obj | fnv360_0822_retail, objrun, medium
-void Object::FUN_007d3c70(){Actor* a=FUN_007ab510();a->FUN_006f8cc0();a->FUN_006f8ce0();FUN_007d2c70();}
+void Object::CombatProcedureAttackMelee_StopMoving(){Actor* a=FUN_007ab510();a->FUN_006f8cc0();a->Actor_StopMoving();CombatProcedureAttackMelee_CheckMovementRestrictionsDistance();}
 }
 }   // namespace f3m_007d3c70
 
@@ -9414,10 +9417,10 @@ struct Projectile {
  unsigned field124;
  unsigned field128;
  Sound sound;
- void FUN_007c7fa0();
+ void Projectile_StopCountdownSound();
 };
 // pdb: Projectile::StopCountdownSound | Projectile.obj | fnv360_0822_retail, objrun, medium
-void Projectile::FUN_007c7fa0() {if(sound.BSSoundHandle_IsValid()) {sound.BSSoundHandle_Stop(); if(sound.BSSoundHandle_IsValid()) sound.BSSoundHandle_Release();}}
+void Projectile::Projectile_StopCountdownSound() {if(sound.BSSoundHandle_IsValid()) {sound.BSSoundHandle_Stop(); if(sound.BSSoundHandle_IsValid()) sound.BSSoundHandle_Release();}}
 }
 }   // namespace f3m_007c7fa0
 
@@ -9541,11 +9544,11 @@ struct Mover {
  unsigned int unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68;
  int state;
  bool failed,hasData,complete,hasLookAt,active,stateFlag,paused,hasDelta;
- bool FUN_007ddaf0(Point&);
+ bool ActorMover_GetMoveDelta(Point&);
 };
 // pdb: ActorMover::GetMoveDelta | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aDelta
-bool Mover::FUN_007ddaf0(Point& delta) {
+bool Mover::ActorMover_GetMoveDelta(Point& delta) {
  bool valid=false;
  if (hasDelta) {
   hasDelta=false;
@@ -9561,15 +9564,15 @@ bool Mover::FUN_007ddaf0(Point& delta) {
 namespace f3m_007d0800 {
 namespace task1068 {
 struct Record {
- void FUN_007d0710(bool,bool);
- void FUN_007d0800(void*,void*);
+ void VATS_QuitVATSPlayback(bool,bool);
+ void VATS_QuitVATSPlayback_2(void*,void*);
 };
 // pdb: VATS::QuitVATSPlayback | VATS.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apObject, apExtra
-void Record::FUN_007d0800(void* first,void* second) {
+void Record::VATS_QuitVATSPlayback_2(void* first,void* second) {
  *(void**)((char*)this+0x40)=first;
  *(void**)((char*)this+0x44)=second;
- FUN_007d0710(true,true);
+ VATS_QuitVATSPlayback(true,true);
 }
 }
 }   // namespace f3m_007d0800
@@ -9581,9 +9584,9 @@ struct Stream {
     void FUN_006e1830(void* data, int size, int flags);
     void FUN_006e17e0(int value, int flags);
 };
-struct Part { int a, b; void FUN_007b75a0(Stream* s); };
-struct Str { char pad[0x10]; void FUN_004c0f20(Stream* s); };
-struct Base { void FUN_007ab5a0(Stream* s); };
+struct Part { int a, b; void CombatTimer_SaveGame(Stream* s); };
+struct Str { char pad[0x10]; void BGSWorldLocation_SaveGame(Stream* s); };
+struct Base { void CombatProcedure_SaveGame(Stream* s); };
 struct Obj : Base {
     int m00, m04, m08, m0c;
     int m10;
@@ -9601,25 +9604,25 @@ struct Obj : Base {
     Part m64;
     Part m6c;
     Part m74;
-    void FUN_007daf90(Stream* s);
+    void CombatProcedureMove_SaveGame(Stream* s);
 };
 }
 // pdb: CombatProcedureMove::SaveGame | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void n7daf90::Obj::FUN_007daf90(Stream* s)
+void n7daf90::Obj::CombatProcedureMove_SaveGame(Stream* s)
 {
-    FUN_007ab5a0(s);
+    CombatProcedure_SaveGame(s);
     s->FUN_006e1830(&m10, 4, 0);
-    m14.FUN_004c0f20(s);
-    m24.FUN_004c0f20(s);
+    m14.BGSWorldLocation_SaveGame(s);
+    m24.BGSWorldLocation_SaveGame(s);
     s->FUN_006e1830(&m34, 4, 0);
     s->FUN_006e17e0(m38, 0);
     s->FUN_006e1830(&m3c, 4, 0);
     s->FUN_006e1830(&m60, 4, 0);
-    m64.FUN_007b75a0(s);
-    m40.FUN_007b75a0(s);
-    m6c.FUN_007b75a0(s);
-    m74.FUN_007b75a0(s);
+    m64.CombatTimer_SaveGame(s);
+    m40.CombatTimer_SaveGame(s);
+    m6c.CombatTimer_SaveGame(s);
+    m74.CombatTimer_SaveGame(s);
     s->FUN_006e1830(m48, 0xc, 0);
     s->FUN_006e1830(&m54, 1, 0);
     m5c = m58 != 0;
@@ -9713,11 +9716,11 @@ struct Owner {
  unsigned field138;
  unsigned field13c;
  unsigned value140;
- void FUN_007c93e0(Buffer*); void FUN_007c4530(Buffer*);
+ void Projectile_SaveGame(Buffer*); void MissileProjectile_SaveGame(Buffer*);
 };
 // pdb: MissileProjectile::SaveGame | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void Owner::FUN_007c4530(Buffer* b) {FUN_007c93e0(b); b->FUN_006e1830(&value140,4,0);}
+void Owner::MissileProjectile_SaveGame(Buffer* b) {Projectile_SaveGame(b); b->FUN_006e1830(&value140,4,0);}
 }
 }   // namespace f3m_007c4530
 
@@ -9818,11 +9821,11 @@ struct Owner {
  unsigned field138;
  unsigned field13c;
  unsigned value140;
- void FUN_007cb6a0(Buffer*); void FUN_007c4560(Buffer*);
+ void Projectile_LoadGame(Buffer*); void MissileProjectile_LoadGame(Buffer*);
 };
 // pdb: MissileProjectile::LoadGame | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_007c4560(Buffer* b) {FUN_007cb6a0(b); b->FUN_006e0750(&value140,4);}
+void Owner::MissileProjectile_LoadGame(Buffer* b) {Projectile_LoadGame(b); b->FUN_006e0750(&value140,4);}
 }
 }   // namespace f3m_007c4560
 
@@ -9927,11 +9930,11 @@ struct Target7d1870 {
     int state;
     const char* message;
     void* target;
-    void FUN_007d1870(void* ref);
+    void CombatProcedureActivateObject_ClearReferencePointers(void* ref);
 };
 // pdb: CombatProcedureActivateObject::ClearReferencePointers | CombatProcedureActivateObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRef
-void Target7d1870::FUN_007d1870(void* ref)
+void Target7d1870::CombatProcedureActivateObject_ClearReferencePointers(void* ref)
 {
     if (target == ref) {
         target = 0;
@@ -9943,23 +9946,23 @@ void Target7d1870::FUN_007d1870(void* ref)
 
 // @f3 0x007d0630
 namespace n7d0630 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
-struct Res { void FUN_00460090(); };
+struct Res { void Animation_SpecialIdleFree(); };
 struct Mgr { Res* Actor_GetAnimation(int a, int b); };
 extern Mgr* DAT_0108d034;
 struct Item {
     char pad[0x14];
     void* buf;
-    ~Item() { if (buf) { DAT_01090a78.FUN_0086ba60(buf); buf = 0; } }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    ~Item() { if (buf) { DAT_01090a78.MemoryManager_Deallocate(buf); buf = 0; } }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Node {
     Item* item;
     Node* next;
     void FUN_006c8220();
     ~Node() { FUN_006c8220(); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 }
 struct List7d0630 {
@@ -9967,17 +9970,17 @@ struct List7d0630 {
     n7d0630::Node* next;
     int pad[7];
     int handle;
-    bool FUN_00645c20();
-    void FUN_007d0630();
+    bool BSSimpleList_IsEmpty();
+    void VATS_ClearCommandList();
 };
 // pdb: VATS::ClearCommandList | VATS.obj | fnv360_0721_beta, call_seq, medium
-void List7d0630::FUN_007d0630()
+void List7d0630::VATS_ClearCommandList()
 {
     if (handle) {
-        n7d0630::DAT_0108d034->Actor_GetAnimation(1, 0)->FUN_00460090();
+        n7d0630::DAT_0108d034->Actor_GetAnimation(1, 0)->Animation_SpecialIdleFree();
         handle = 0;
     }
-    while (!FUN_00645c20()) {
+    while (!BSSimpleList_IsEmpty()) {
         delete item;
         n7d0630::Node* n = next;
         if (n) {
@@ -9994,10 +9997,10 @@ void List7d0630::FUN_007d0630()
 // @f3 0x007da8e0
 extern char DAT_00e1d010;
 namespace f3m_007da8e0 {
-struct O_7da8e0 { char pad[8]; int a8; void* ac; char pad2[0x28]; int a38; void FUN_007da8e0(int x); };
+struct O_7da8e0 { char pad[8]; int a8; void* ac; char pad2[0x28]; int a38; void CombatProcedureMove_ClearReferencePointers(int x); };
 // pdb: CombatProcedureMove::ClearReferencePointers | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apRef
-void O_7da8e0::FUN_007da8e0(int x) { if (a38 == x) { a38 = 0; ac = &DAT_00e1d010; a8 = 1; } }
+void O_7da8e0::CombatProcedureMove_ClearReferencePointers(int x) { if (a38 == x) { a38 = 0; ac = &DAT_00e1d010; a8 = 1; } }
 }   // namespace f3m_007da8e0
 
 // @f3 0x007d9eb0
@@ -10205,11 +10208,11 @@ struct O_7c7600 {
     virtual void v(float f);
     char pad[0xbc]; unsigned int flags;
     bool Flag7() const { return (flags >> 7) & 1; }
-    void FUN_007c7600(float f);
+    void Projectile_ProcessMovement(float f);
 };
 // pdb: Projectile::ProcessMovement | Projectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afDelta
-void O_7c7600::FUN_007c7600(float f) { if (!Flag7()) v(f); }
+void O_7c7600::Projectile_ProcessMovement(float f) { if (!Flag7()) v(f); }
 }   // namespace f3m_007c7600
 
 // @f3 0x007dd790
@@ -10417,20 +10420,20 @@ struct O_7c7630 {
     virtual void v(float f);
     char pad[0xbc]; unsigned int flags;
     bool Flag7() const { return (flags >> 7) & 1; }
-    char FUN_007c7630(float f);
+    char Projectile_PostProcess(float f);
 };
 // pdb: Projectile::PostProcess | Projectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afDelta
-char O_7c7630::FUN_007c7630(float f) { if (Flag7()) v(f); return 0; }
+char O_7c7630::Projectile_PostProcess(float f) { if (Flag7()) v(f); return 0; }
 }   // namespace f3m_007c7630
 
 // @f3 0x007da910
 namespace f3m_007da910 {
 void __stdcall FUN_007ac760(int v);
 struct M_7da910 { char pad[0x9c]; struct R { char pad[0xe0]; int v; }* r; };
-struct O_7da910 { int u0; M_7da910* m; char pad[0x4c]; char b54; void FUN_007da910(); };
+struct O_7da910 { int u0; M_7da910* m; char pad[0x4c]; char b54; void CombatProcedureMove_StartedPlanning(); };
 // pdb: CombatProcedureMove::StartedPlanning | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
-void O_7da910::FUN_007da910() { if (b54) { FUN_007ac760(m->r->v); b54 = 0; } }
+void O_7da910::CombatProcedureMove_StartedPlanning() { if (b54) { FUN_007ac760(m->r->v); b54 = 0; } }
 }   // namespace f3m_007da910
 
 // @f3 0x007ddb50
@@ -10445,9 +10448,9 @@ char O_7ddb50::FUN_007ddb50(V3_7ddb50* out) { if (b73) { *out = v; return 1; } r
 // @f3 0x007de3b0
 namespace f3m_007de3b0 {
 struct In_7de3b0 { int u0, u4, u8, uc, a10, u14, a18, a1c, u20, u24, a28; };
-struct O_7de3b0 { char pad[0x20]; In_7de3b0* p; char FUN_007de3b0(); };
+struct O_7de3b0 { char pad[0x20]; In_7de3b0* p; char ActorMover_IsPathValid(); };
 // pdb: ActorMover::IsPathValid | ActorMover.obj | fnv360_0822_retail, call_seq, medium
-char O_7de3b0::FUN_007de3b0() {
+char O_7de3b0::ActorMover_IsPathValid() {
     In_7de3b0* q = p;
     if (q && q->a10 != 0 && (q->a18 == -1 || q->a1c == -1 || q->a28 != 0)) return 1;
     return 0;
@@ -10464,13 +10467,13 @@ char O_7ddc70::FUN_007ddc70() { if (a10 == 0) return 0; if (a18 == -1 || a1c == 
 namespace f3m_007c1e00 {
 namespace task7c1e00 {
 struct Data { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; unsigned flags; bool second(){return (flags>>1)&1;} bool third(){return (flags>>2)&1;} };
-struct Owner { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; Data* unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; unsigned flags; void FUN_007cd9b0(); void FUN_007c1e00(); bool tenth(){return (flags>>10)&1;} };
+struct Owner { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; Data* unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; unsigned flags; void Projectile_Initialize(); void GrenadeProjectile_Initialize(); bool tenth(){return (flags>>10)&1;} };
 // pdb: GrenadeProjectile::Initialize | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
-void Owner::FUN_007c1e00() {
+void Owner::GrenadeProjectile_Initialize() {
  flags |=4;
  if(tenth()) { flags &= ~0x100; flags |=2; } else flags |=0x100;
  if(unk1c->second() && !unk1c->third()) flags |=0x2000; else flags &=~0x2000;
- flags |=0x48000; FUN_007cd9b0();
+ flags |=0x48000; Projectile_Initialize();
 }
 }
 }   // namespace f3m_007c1e00
@@ -10479,26 +10482,26 @@ void Owner::FUN_007c1e00() {
 namespace f3m_007da940 {
 void __stdcall FUN_007ac700(int v);
 struct M_7da940 { char pad[0x9c]; struct { char pad[0xe0]; int v; }* r; };
-struct O_7da940 { int u0; M_7da940* m; char pad[8]; int a10; char pad2[0x40]; char b54; void FUN_007da940(); };
+struct O_7da940 { int u0; M_7da940* m; char pad[8]; int a10; char pad2[0x40]; char b54; void CombatProcedureMove_FinishedPlanning(); };
 // pdb: CombatProcedureMove::FinishedPlanning | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
-void O_7da940::FUN_007da940() { if (a10 == 2 || a10 == 3) { FUN_007ac700(m->r->v); b54 = 1; } }
+void O_7da940::CombatProcedureMove_FinishedPlanning() { if (a10 == 2 || a10 == 3) { FUN_007ac700(m->r->v); b54 = 1; } }
 }   // namespace f3m_007da940
 
 // @f3 0x007cf180
 namespace f3m_007cf180 {
 namespace task7cf180 {
-extern bool __cdecl FUN_005a19b0(int); extern bool __cdecl FUN_007ceff0(); extern void __cdecl FUN_007c4280(void*,void*);
-struct Manager { bool FUN_00705930(int,void*,int,int,int); }; extern Manager* DAT_0108d034;
-struct Child { void FUN_007c2870(); };
+extern bool __cdecl ActionPoints_IsAttackAction(int); extern bool __cdecl bhkWorld_QPickTimeOverMax(); extern void __cdecl HitData_InitializeHitData_3(void*,void*);
+struct Manager { bool Actor_LineOfSight(int,void*,int,int,int); }; extern Manager* DAT_0108d034;
+struct Child { void HitData_ClearData(); };
 struct Item { int unk00; char unk04; char unk05,unk06,unk07; int unk08; void* unk0c; int unk10; Child* unk14; };
 struct Owner { void FUN_007cf180(Item*); };
 // pdb: VATS::EvaluateCommand | VATS.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCommand
 void Owner::FUN_007cf180(Item* item) {
- if(item && FUN_005a19b0(item->unk00)) {
-  if(item->unk04) {void* p=item->unk0c; if(p && !FUN_007ceff0() && !DAT_0108d034->FUN_00705930(1,p,1,0,0)) item->unk04=0;}
-  if(item->unk14) item->unk14->FUN_007c2870();
-  FUN_007c4280(item->unk14,item);
+ if(item && ActionPoints_IsAttackAction(item->unk00)) {
+  if(item->unk04) {void* p=item->unk0c; if(p && !bhkWorld_QPickTimeOverMax() && !DAT_0108d034->Actor_LineOfSight(1,p,1,0,0)) item->unk04=0;}
+  if(item->unk14) item->unk14->HitData_ClearData();
+  HitData_InitializeHitData_3(item->unk14,item);
  }
 }
 }
@@ -10507,22 +10510,22 @@ void Owner::FUN_007cf180(Item* item) {
 // @f3 0x007d78b0
 namespace f3m_007d78b0 {
 namespace n7d78b0 {
-struct Rng { unsigned int FUN_0086c4b0(int max); };
+struct Rng { unsigned int BSRandom_UnsignedInt(int max); };
 Rng* __cdecl FUN_0044a2d0();
 }
 struct C7d78b0 {
     char p00[0x20];
     float lo;
     float hi;
-    float FUN_007d78b0();
+    float TESCombatStyle_GetRandomCoverWaitTimer();
 };
 // pdb: TESCombatStyle::GetRandomCoverWaitTimer | CombatProcedureBeInCover.obj | fnv360_0822_retail, call_seq, medium
-float C7d78b0::FUN_007d78b0()
+float C7d78b0::TESCombatStyle_GetRandomCoverWaitTimer()
 {
     float a = lo;
     float b = hi;
     n7d78b0::Rng* g = n7d78b0::FUN_0044a2d0();
-    unsigned int r = g->FUN_0086c4b0(-1);
+    unsigned int r = g->BSRandom_UnsignedInt(-1);
     return a + (b - a) * r * 2.3283064365386963e-10;
 }
 }   // namespace f3m_007d78b0
@@ -10556,10 +10559,10 @@ unsigned unk30;
 const char* name;
 const char* GetFullName(){return name ? name : str_00db3438;}
 };
-struct Owner {unsigned unk00,unk04,unk08,unk0c;int state;float value;unsigned unk18;Weapon* weapon;void FUN_007d2a50(Debug*,int,int);};
+struct Owner {unsigned unk00,unk04,unk08,unk0c;int state;float value;unsigned unk18;Weapon* weapon;void CombatProcedureAttackLow_DisplayDebugText(Debug*,int,int);};
 // pdb: CombatProcedureAttackLow::DisplayDebugText | CombatProcedureAttackLow.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void Owner::FUN_007d2a50(Debug* debug,int loc,int just){switch(state){case 0:debug->Display(loc,just,str_00e1d250);break;case 1:debug->Display(loc,just,str_00e1d190);debug->Display(loc,just,str_00e1d260,weapon?weapon->GetFullName():str_00dfda10,value);break;}}
+void Owner::CombatProcedureAttackLow_DisplayDebugText(Debug* debug,int loc,int just){switch(state){case 0:debug->Display(loc,just,str_00e1d250);break;case 1:debug->Display(loc,just,str_00e1d190);debug->Display(loc,just,str_00e1d260,weapon?weapon->GetFullName():str_00dfda10,value);break;}}
 }
 }   // namespace f3m_007d2a50
 
@@ -10567,7 +10570,7 @@ void Owner::FUN_007d2a50(Debug* debug,int loc,int just){switch(state){case 0:deb
 #include <stddef.h>
 namespace f3m_007cf210 {
 namespace task1225 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct FUN_007c3280 {FUN_007c3280();
 unsigned unk00;
 unsigned unk04;
@@ -10594,11 +10597,11 @@ unsigned unk54;
 unsigned unk58;
 unsigned unk5c;
 unsigned unk60;
-static void* operator new(size_t n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}
+static void* operator new(size_t n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
-struct Owner {int action;bool success,flag5,flag6,flag7;unsigned char code8,code9;void* target;int value;FUN_007c3280* object;float armor,health,overridePoints;void FUN_007cf210();};
+struct Owner {int action;bool success,flag5,flag6,flag7;unsigned char code8,code9;void* target;int value;FUN_007c3280* object;float armor,health,overridePoints;void VATS_COMMAND_Initialize();};
 // pdb: VATS_COMMAND::Initialize | VATS.obj | fnv360_0822_retail, call_gap, medium
-void Owner::FUN_007cf210(){action=0x10;success=false;flag5=false;flag6=false;flag7=false;code8=0;code9=0;target=0;value=0x49;object=new FUN_007c3280();armor=0.0F;overridePoints=0.0F;health=0.0F;}
+void Owner::VATS_COMMAND_Initialize(){action=0x10;success=false;flag5=false;flag6=false;flag7=false;code8=0;code9=0;target=0;value=0x49;object=new FUN_007c3280();armor=0.0F;overridePoints=0.0F;health=0.0F;}
 }
 }   // namespace f3m_007cf210
 
@@ -10628,11 +10631,11 @@ struct Owner {
     unsigned char unk00;
     int unk04, unk08, unk0C;
     Target* unk10;
-    void FUN_007c6d70();
+    void MuzzleFlash_UpdateLight();
 };
 
 // pdb: MuzzleFlash::UpdateLight | MuzzleFlash.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_007c6d70()
+void Owner::MuzzleFlash_UpdateLight()
 {
     if (unk10) {
         if (unk00) {
@@ -10649,7 +10652,7 @@ void Owner::FUN_007c6d70()
 // @f3 0x007d7970
 namespace f3m_007d7970 {
 struct FUN_00aa5140 {
-    int FUN_0086c4b0(int);
+    int BSRandom_UnsignedInt(int);
 };
 
 extern "C" FUN_00aa5140* __cdecl FUN_0044a2d0();
@@ -10669,16 +10672,16 @@ struct Cls_007d7970 {
     int unk2C;
     float unk30;
     float unk34;
-    float FUN_007d7970();
+    float TESCombatStyle_GetRandomCoverFireTimer();
 };
 
 // pdb: TESCombatStyle::GetRandomCoverFireTimer | CombatProcedureBeInCover.obj | fnv360_0822_retail, call_seq, medium
-float Cls_007d7970::FUN_007d7970()
+float Cls_007d7970::TESCombatStyle_GetRandomCoverFireTimer()
 {
     float a = unk30;
     float b = unk34;
     FUN_00aa5140* p = FUN_0044a2d0();
-    unsigned int n = (unsigned int)p->FUN_0086c4b0(-1);
+    unsigned int n = (unsigned int)p->BSRandom_UnsignedInt(-1);
     return a + (b - a) * n * 2.3283064365386963e-10;
 }
 }   // namespace f3m_007d7970
@@ -10778,18 +10781,18 @@ __forceinline void InitProcessAttach(InitProcessVt* self, InitProcess* const vol
 }
 
 struct InitHighManagerRx : InitHighManager {
-    void FUN_0078bd00(InitActor* actor, int unk28);
+    void ProcessLists_RemoveReference(InitActor* actor, int unk28);
 };
 
 struct InitActorCreate : InitActor {
-    bool FUN_007c7c30();
+    bool Projectile_MovetoHigh();
 };
 
 // pdb: Projectile::MovetoHigh | Projectile.obj | fnv360_0822_retail, vtable, medium
-bool InitActorCreate::FUN_007c7c30()
+bool InitActorCreate::Projectile_MovetoHigh()
 {
     if (process)
-        ((InitHighManagerRx*)&DAT_0107c0a0)->FUN_0078bd00(this, process->unk28);
+        ((InitHighManagerRx*)&DAT_0107c0a0)->ProcessLists_RemoveReference(this, process->unk28);
     InitProcessVt* np = (InitProcessVt*)new InitProcess;
     InitProcessAttach(np, process);
     if (process)
@@ -10855,7 +10858,7 @@ struct Owner_dde3 {
 };
 
 // pdb: ActorMover::ComputePathPassesThroughPlayersArea | ActorMover.obj | fnv360_0822_retail, call_seq, medium
-bool __fastcall FUN_007dde30(Owner_dde3* self)
+bool __fastcall ActorMover_ComputePathPassesThroughPlayersArea(Owner_dde3* self)
 {
     Sub_dde3* p = self->unk20;
     if (p && p->unk10)
@@ -10908,12 +10911,12 @@ struct Cls {
 
     Sub1* FUN_007ab510();
     void FUN_0078c030(NiStreamM& stream);
-    void FUN_007db060(NiStreamM& stream);
+    void CombatProcedureMove_InitLoadGame(NiStreamM& stream);
 };
 
 // pdb: CombatProcedureMove::InitLoadGame | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Cls::FUN_007db060(NiStreamM& stream)
+void Cls::CombatProcedureMove_InitLoadGame(NiStreamM& stream)
 {
     Sub1* s = FUN_007ab510();
     FUN_0078c030(stream);
@@ -11021,7 +11024,7 @@ FUN_007cf2a0::FUN_007cf2a0()
 
 // @f3 0x007c6980
 namespace f3m_007c6980 {
-// FUN_007c6980: guard, virtual probe, then update a per-object record through a
+// MuzzleFlash_SpawnMuzzleFlash: guard, virtual probe, then update a per-object record through a
 // giant-vtable processor object.
 
 struct NodeObj;
@@ -11496,7 +11499,7 @@ struct HighMgrEx : InitHighManager {
 
 // pdb: MuzzleFlash::SpawnMuzzleFlash | MuzzleFlash.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apParentRef, apProjectile
-void FUN_007c6980(OwnerEx* owner, InitActor* ref)
+void MuzzleFlash_SpawnMuzzleFlash(OwnerEx* owner, InitActor* ref)
 {
     if (!owner)
         return;
@@ -11562,24 +11565,24 @@ struct Owner4 {
  int unk94;
  int unk98;
  ModeE0* value9c; };
-struct Field18 { int unk00; int unk04; void FUN_007b7600(LoadBuffer_1a20*); };
+struct Field18 { int unk00; int unk04; void CombatTimer_LoadGame(LoadBuffer_1a20*); };
 struct ZFUN {
  int unk00; Owner4* owner04; int unk08; int unk0c;
  int value10; int value14; Field18 field18;
  int value20a; int value20b; int value20c;
  int value2ca; int value2cb; int value2cc;
  int value38; unsigned char value3c; unsigned char value3d;
- void FUN_007ab5c0(LoadBuffer_1a20*);
- void FUN_007da310(LoadBuffer_1a20* buf);
+ void CombatProcedure_LoadGame(LoadBuffer_1a20*);
+ void CombatProcedureHideFromTarget_LoadGame(LoadBuffer_1a20* buf);
 };
 // pdb: CombatProcedureHideFromTarget::LoadGame | CombatProcedureHideFromTarget.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void ZFUN::FUN_007da310(LoadBuffer_1a20* buf) {
+void ZFUN::CombatProcedureHideFromTarget_LoadGame(LoadBuffer_1a20* buf) {
  LoadBuffer_1a20* source = buf;
- FUN_007ab5c0(source);
+ CombatProcedure_LoadGame(source);
  source->FUN_006e0750(&value10, 4);
  source->FUN_006e0750(&value14, 4);
- field18.FUN_007b7600(source);
+ field18.CombatTimer_LoadGame(source);
  source->FUN_006e0750(&value20a, 12);
  source->FUN_006e0750(&value2ca, 12);
  source->FUN_006e0750(&value3c, 1);
@@ -11593,7 +11596,7 @@ void ZFUN::FUN_007da310(LoadBuffer_1a20* buf) {
 
 // @f3 0x007c35f0
 namespace n7c35f0 {
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* memory); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* memory); };
 extern Heap DAT_01090a78;
 extern void (__stdcall* const DAT_00e1c2c8)(void* p);
 struct FUN_007c35f0 {
@@ -11602,7 +11605,7 @@ struct FUN_007c35f0 {
     int unk0c;
     virtual ~FUN_007c35f0();
     // pdb: BSSimpleArray<BGSBodyPart *,1024>::`scalar deleting destructor' | HitData.obj | fnv360_0822_retail, vtable, medium
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 FUN_007c35f0::~FUN_007c35f0()
 {
@@ -11653,7 +11656,7 @@ struct Obj7c7160 {
     void* extra;
     int arg;
     Obj7c7160(n7c7160::Source* src, int a);
-    void FUN_007c6f40(int a);
+    void MuzzleFlash_Init(int a);
 };
 // pdb: MuzzleFlash::MuzzleFlash | MuzzleFlash.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apProjectile, apParentRef
@@ -11669,7 +11672,7 @@ Obj7c7160::Obj7c7160(n7c7160::Source* src, int a)
     b1 = false;
     b2 = false;
     f8 = info->value;
-    FUN_007c6f40(a);
+    MuzzleFlash_Init(a);
 }
 }   // namespace f3m_007c7160
 
@@ -11829,19 +11832,19 @@ struct BigObj_7d65e0 {
     Holder_7d65e0* m_f0;
 };
 
-NiPoint3* FUN_007b9e10(NiPoint3* out, SubObj_7b9e10* a, NiPoint3* pt, int arg, void* env, float f, int flag);
+NiPoint3* CombatUtilities_GetProjectedPointForTarget_3(NiPoint3* out, SubObj_7b9e10* a, NiPoint3* pt, int arg, void* env, float f, int flag);
 
 struct Cls_007d65e0 {
     char pad00[4];
     BigObj_7d65e0* m_04;
-    NiPoint3* FUN_007d65e0(NiPoint3* out, int arg);
+    NiPoint3* CombatProcedureAttackRanged_CalculateTargetedPoint(NiPoint3* out, int arg);
     SubObj_7b9e10* FUN_007ab510();
     NiPoint3* CombatProcedure_GetTarget();
 };
 
 // pdb: CombatProcedureAttackRanged::CalculateTargetedPoint | CombatProcedureAttackRanged.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apReleasePoint
-NiPoint3* Cls_007d65e0::FUN_007d65e0(NiPoint3* __restrict out, int arg)
+NiPoint3* Cls_007d65e0::CombatProcedureAttackRanged_CalculateTargetedPoint(NiPoint3* __restrict out, int arg)
 {
     NiPoint3* p = CombatProcedure_GetTarget();
     if (!p) {
@@ -11850,7 +11853,7 @@ NiPoint3* Cls_007d65e0::FUN_007d65e0(NiPoint3* __restrict out, int arg)
     }
     void* env = m_04->m_f0->m_118;
     NiPoint3 pos;
-    FUN_007b9e10(&pos, FUN_007ab510(), p, arg, env, 0.0f, 0);
+    CombatUtilities_GetProjectedPointForTarget_3(&pos, FUN_007ab510(), p, arg, env, 0.0f, 0);
     *out = pos;
     return out;
 }
@@ -11861,7 +11864,7 @@ extern char DAT_010f2a63; extern char DAT_010f2a88;
 extern float DAT_00f79470; extern float DAT_00f79474; extern float DAT_010f2a84;
 namespace f3m_007ceff0 {
 // pdb: bhkWorld::QPickTimeOverMax | VATS.obj | fnv360_0822_retail, call_seq, medium
-int __cdecl FUN_007ceff0() {
+int __cdecl bhkWorld_QPickTimeOverMax() {
     if (DAT_010f2a63) return 0;
     float t;
     if (DAT_010f2a88) t = DAT_00f79474; else t = DAT_00f79470;
@@ -11875,15 +11878,15 @@ extern float DAT_0108cba0;
 namespace f3m_007d84f0 {
 namespace f3m_007d84f0 {
 struct Timer_007d84f0 {
-    float FUN_007d78b0();
-    float FUN_007d7970();
+    float TESCombatStyle_GetRandomCoverWaitTimer();
+    float TESCombatStyle_GetRandomCoverFireTimer();
 };
 struct Ref_007d84f0 {
     char pad0[0xf4];
     Timer_007d84f0* timer;
 };
 struct Sub_007d84f0 {
-    void FUN_006f8ce0();
+    void Actor_StopMoving();
 };
 struct Cls_007d84f0 {
     char pad0[4];
@@ -11898,28 +11901,28 @@ struct Cls_007d84f0 {
     float m_50;
 
     Sub_007d84f0* FUN_007ab510();
-    void FUN_007ab580();
-    void FUN_007d84f0(int a);
+    void CombatProcedure_ClearLookAtTarget();
+    void CombatProcedureBeInCover_FiredProjectile(int a);
 };
 }
 using namespace f3m_007d84f0;
 
 // pdb: CombatProcedureBeInCover::FiredProjectile | CombatProcedureBeInCover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apProjectile
-void Cls_007d84f0::FUN_007d84f0(int a)
+void Cls_007d84f0::CombatProcedureBeInCover_FiredProjectile(int a)
 {
     switch (m_10) {
     case 1: {
-        float t = m_04->timer->FUN_007d78b0();
+        float t = m_04->timer->TESCombatStyle_GetRandomCoverWaitTimer();
         m_3c = DAT_0108cba0;
         m_40 = t;
         break;
     }
     case 2: {
-        FUN_007ab510()->FUN_006f8ce0();
-        FUN_007ab580();
+        FUN_007ab510()->Actor_StopMoving();
+        CombatProcedure_ClearLookAtTarget();
         m_10 = 4;
-        float t = m_04->timer->FUN_007d7970();
+        float t = m_04->timer->TESCombatStyle_GetRandomCoverFireTimer();
         m_4c = DAT_0108cba0;
         m_50 = t;
         break;
@@ -11929,6 +11932,7 @@ void Cls_007d84f0::FUN_007d84f0(int a)
 }   // namespace f3m_007d84f0
 
 // @f3 0x007c4350
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007c4350 {
 extern int DAT_0108ec68,DAT_0108ec6c,DAT_0108ec70;
 struct ObjectB7c4350 { int unk00; char flag; };
@@ -11958,25 +11962,26 @@ int f54;
 int f58;
 float f5c;
 int f60;
-void FUN_007c2870(); };
-void StateB7c4350::FUN_007c2870(){ f00=f04=f08=0; f0c=0x49; f10=-1; f14=f18=f1c=f20=f24=f28=f2c=0.0f; f30=0; f34=0.0f; f38=DAT_0108ec68; f3c=DAT_0108ec6c; f40=DAT_0108ec70; f44=DAT_0108ec68; f48=DAT_0108ec6c; f4c=DAT_0108ec70; f50=f54=f58=f60=0; f5c=0.0f; }
-void __cdecl FUN_007c4280(StateB7c4350*,ObjectB7c4350*);
+void HitData_ClearData(); };
+void StateB7c4350::HitData_ClearData(){ f00=f04=f08=0; f0c=0x49; f10=-1; f14=f18=f1c=f20=f24=f28=f2c=0.0f; f30=0; f34=0.0f; f38=DAT_0108ec68; f3c=DAT_0108ec6c; f40=DAT_0108ec70; f44=DAT_0108ec68; f48=DAT_0108ec6c; f4c=DAT_0108ec70; f50=f54=f58=f60=0; f5c=0.0f; }
+void __cdecl HitData_InitializeHitData_3(StateB7c4350*,ObjectB7c4350*);
 // pdb: HitData::PredictVATSCommandHealthDamage | HitData.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: hkPrismaticConstraintCinfo::SetInBodySpace)
 // pdb params: apVATSCommand
-float __cdecl FUN_007c4350(ObjectB7c4350* o){if(!o)return 0.0f; StateB7c4350 s; s.FUN_007c2870(); char saved=o->flag; s.f58|=0x1800; o->flag=1; FUN_007c4280(&s,o); float r=s.f14; o->flag=saved; return r; }
+float __cdecl HitData_PredictVATSCommandHealthDamage(ObjectB7c4350* o){if(!o)return 0.0f; StateB7c4350 s; s.HitData_ClearData(); char saved=o->flag; s.f58|=0x1800; o->flag=1; HitData_InitializeHitData_3(&s,o); float r=s.f14; o->flag=saved; return r; }
 }   // namespace f3m_007c4350
 
 // @f3 0x007cf120
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_00f5fda8,DAT_00f75450,DAT_00f7544c;
 namespace f3m_007cf120 {
 namespace w7cf120 {
-struct Source { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; float scale; bool FUN_005084e0(); };
-struct Owner { int unk00,unk04,type,unk0c; Source* source; float FUN_007cf120(); };
+struct Source { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; float scale; bool BGSCameraShot_IsInitialized(); };
+struct Owner { int unk00,unk04,type,unk0c; Source* source; float VATS_GetTargetUpdateMult(); };
 // pdb: VATS::GetTargetUpdateMult | VATS.obj | fnv360_0822_retail, call_gap, low
-float Owner::FUN_007cf120() {
+float Owner::VATS_GetTargetUpdateMult() {
  float scale=1.0f;
  if(type==4) {
-  if(source && !source->FUN_005084e0()) scale=1.0f;
+  if(source && !source->BGSCameraShot_IsInitialized()) scale=1.0f;
   else if(source && source->scale>0.0f) scale=source->scale;
   else scale=DAT_00f5fda8;
  }
@@ -11989,9 +11994,9 @@ float Owner::FUN_007cf120() {
 // @f3 0x007c7480
 namespace f3m_007c7480 {
 struct Data7c74 { char TESDataHandler_IsFormIDCreated(void*); }; extern Data7c74* DAT_0106cdcc;
-struct Owner7c74 { int unk00; int unk04; int unk08; void* value; char FUN_007c7480(); };
+struct Owner7c74 { int unk00; int unk04; int unk08; void* value; char Projectile_IsTransient(); };
 // pdb: Projectile::IsTransient | Projectile.obj | fnv360_0822_retail, vtable, medium
-char Owner7c74::FUN_007c7480() { void* argument=value; return DAT_0106cdcc->TESDataHandler_IsFormIDCreated(argument)!=0; }
+char Owner7c74::Projectile_IsTransient() { void* argument=value; return DAT_0106cdcc->TESDataHandler_IsFormIDCreated(argument)!=0; }
 }   // namespace f3m_007c7480
 
 // @f3 0x007c73e0
@@ -12116,13 +12121,13 @@ virtual void slot1c8();
 virtual void slot1cc();
 virtual void* Get();
 int unk04,unk08;const char* name;};
-struct Found {void FUN_009316e0();};
-short __cdecl FUN_00478a70(void*); Found* __cdecl FUN_00478b70(void*,int);
-void __cdecl FUN_006cd570(const char*,...);extern char DAT_00e1c880[];
+struct Found {void hkSweptTransformUtil_setTimeInformation();};
+short __cdecl GetHavokWorldObjectCountInSceneGraph(void*); Found* __cdecl FUN_00478b70(void*,int);
+void __cdecl BGSSaveLoadGame_SaveGameWarning(const char*,...);extern char DAT_00e1c880[];
 struct Owner {Object* object;int unk04,unk08,unk0c,unk10,unk14,unk18;Found* found;int unk20,unk24;short unk28,type,id;void FUN_007c73e0(int);};
 // pdb: Projectile::FinishLoadGame | Projectile.obj | fnv360_0822_retail, ustr, low
 // pdb params: apLoadGameBuffer
-void Owner::FUN_007c73e0(int unused){if(type && id!=-1 && object){short actual=FUN_00478a70(object->Get());if(type!=actual){const char* name=object->name; FUN_006cd570(DAT_00e1c880,object->Describe(),name,(int)type,(int)actual);return;}if(id!=-1){found=FUN_00478b70(object->Get(),id);if(found)found->FUN_009316e0();}}}
+void Owner::FUN_007c73e0(int unused){if(type && id!=-1 && object){short actual=GetHavokWorldObjectCountInSceneGraph(object->Get());if(type!=actual){const char* name=object->name; BGSSaveLoadGame_SaveGameWarning(DAT_00e1c880,object->Describe(),name,(int)type,(int)actual);return;}if(id!=-1){found=FUN_00478b70(object->Get(),id);if(found)found->hkSweptTransformUtil_setTimeInformation();}}}
 }
 }   // namespace f3m_007c73e0
 
@@ -12131,18 +12136,18 @@ void Owner::FUN_007c73e0(int unused){if(type && id!=-1 && object){short actual=F
 namespace helper7c {
 extern int DAT_0108ec68,DAT_0108ec6c,DAT_0108ec70;
 struct Owner {int unk00,unk04,unk08,unk0C,unk10;float unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;int unk30;float unk34;int unk38,unk3C,unk40,unk44,unk48,unk4C,unk50,unk54,unk58;float unk5C;int unk60;
- void FUN_007c2870();Owner* FUN_007c3280();};
-void Owner::FUN_007c2870(){unk14=0;unk00=0;unk18=0;unk04=0;unk1C=0;unk08=0;unk20=0;unk0C=0x49;unk24=0;unk10=-1;unk28=0;unk2C=0;unk38=DAT_0108ec68;unk3C=DAT_0108ec6c;unk40=DAT_0108ec70;unk44=DAT_0108ec68;unk48=DAT_0108ec6c;unk4C=DAT_0108ec70;unk34=0;unk5C=0;unk30=0;unk50=0;unk54=0;unk58=0;unk60=0;}
-Owner* Owner::FUN_007c3280(){FUN_007c2870();return this;}
+ void HitData_ClearData();Owner* FUN_007c3280();};
+void Owner::HitData_ClearData(){unk14=0;unk00=0;unk18=0;unk04=0;unk1C=0;unk08=0;unk20=0;unk0C=0x49;unk24=0;unk10=-1;unk28=0;unk2C=0;unk38=DAT_0108ec68;unk3C=DAT_0108ec6c;unk40=DAT_0108ec70;unk44=DAT_0108ec68;unk48=DAT_0108ec6c;unk4C=DAT_0108ec70;unk34=0;unk5C=0;unk30=0;unk50=0;unk54=0;unk58=0;unk60=0;}
+Owner* Owner::FUN_007c3280(){HitData_ClearData();return this;}
 }
 
 // @f3 0x007cf0c0
 extern float DAT_00f5fd9c;extern float DAT_00f75450;extern float DAT_00f7544c;
 namespace f3m_007cf0c0 {
-struct Targetf0 {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; float scale; bool FUN_005084e0();};
-struct Scalef0 {int unk00;int unk04;int type;int unk0c;Targetf0* target;float FUN_007cf0c0();};
+struct Targetf0 {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; float scale; bool BGSCameraShot_IsInitialized();};
+struct Scalef0 {int unk00;int unk04;int type;int unk0c;Targetf0* target;float VATS_GetPlayerUpdateMult();};
 // pdb: VATS::GetPlayerUpdateMult | VATS.obj | fnv360_0822_retail, call_seq, medium
-float Scalef0::FUN_007cf0c0(){float result=1.0f;if(type==4){if(target && !target->FUN_005084e0())result=1.0f;else if(target && target->scale>0.0f)result=target->scale;else result=DAT_00f5fd9c;}
+float Scalef0::VATS_GetPlayerUpdateMult(){float result=1.0f;if(type==4){if(target && !target->BGSCameraShot_IsInitialized())result=1.0f;else if(target && target->scale>0.0f)result=target->scale;else result=DAT_00f5fd9c;}
 return DAT_00f75450 / DAT_00f7544c * result;
 }
 }   // namespace f3m_007cf0c0
@@ -12219,20 +12224,20 @@ void Owner::FUN_007dc450(const Pointer& ptr) {
 // @f3 0x007d3430
 extern float DAT_0108cba0;
 namespace f3m_007d3430 {
-struct State3430 {int unk00;int unk04;int unk08;int unk0c;int unk10;int state;int next;int unk1c;float start;float duration;void FUN_007d3430();};
+struct State3430 {int unk00;int unk04;int unk08;int unk0c;int unk10;int state;int next;int unk1c;float start;float duration;void CombatProcedureAttackMelee_HandleHold();};
 // pdb: CombatProcedureAttackMelee::HandleHold | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_seq, medium
-void State3430::FUN_007d3430(){if(state==2 && DAT_0108cba0-start>duration){next=2;state=3;}}
+void State3430::CombatProcedureAttackMelee_HandleHold(){if(state==2 && DAT_0108cba0-start>duration){next=2;state=3;}}
 }   // namespace f3m_007d3430
 
 // @f3 0x007c2620
 namespace f3m_007c2620 {
 namespace workerA7c26 {
 struct Vec3 {float x,y,z;};
-struct Container {void* FUN_008f9c90(int);};
-struct Geometry {void* FUN_0091ddd0();};
+struct Container {void* bhkWorldObject_GetAVObject(int);};
+struct Geometry {void* hkpCharacterProxy_getShapePhantom_2();};
 struct Obj {};
 extern "C" float FUN_005838d0(void*);
-extern "C" void* FUN_004e7b90(void*);
+extern "C" void* TESObjectREFR_FindReferenceFor3D(void*);
 struct Owner {
  void** vtable;
  int unk04;
@@ -12296,14 +12301,14 @@ struct Owner {
  int unkec;
  int unkf0;
  void* actor;
- void FUN_007c2620(Obj*,Vec3,Vec3);
+ void GrenadeProjectile_ReportCollision_2(Obj*,Vec3,Vec3);
 };
 // pdb: GrenadeProjectile::ReportCollision | GrenadeProjectile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apTargetController, aContactPoint, aContactNormal
-void Owner::FUN_007c2620(Obj*obj,Vec3 first,Vec3 second) {
+void Owner::GrenadeProjectile_ReportCollision_2(Obj*obj,Vec3 first,Vec3 second) {
  if(!obj) return;
  Container* container=*(Container**)((char*)obj+0x424);
- if(!container || !container->FUN_008f9c90(0)) return;
+ if(!container || !container->bhkWorldObject_GetAVObject(0)) return;
  typedef bool (__thiscall* Test)(void*);
  if(actor && ((Test)(*(void***)actor)[0x100/4])(actor) && *(float*)((char*)settings+0x7c)==0.0f) {
   void* sub=actor ? (char*)actor+0x9c : 0;
@@ -12311,10 +12316,10 @@ void Owner::FUN_007c2620(Obj*obj,Vec3 first,Vec3 second) {
   if(bound>value) bound=value;
  }
  container=*(Container**)((char*)obj+0x424);
- void* item=container ? container->FUN_008f9c90(0):0;
- void* form=FUN_004e7b90(item);
+ void* item=container ? container->bhkWorldObject_GetAVObject(0):0;
+ void* form=TESObjectREFR_FindReferenceFor3D(item);
  Geometry* geometry=*(Geometry**)((char*)obj+8);
- void* data=geometry ? geometry->FUN_0091ddd0():0;
+ void* data=geometry ? geometry->hkpCharacterProxy_getShapePhantom_2():0;
  typedef void (__thiscall* Apply)(Owner*,void*,Vec3*,Vec3*,void*,int,int);
  ((Apply)vtable[0x32c/4])(this,form,&first,&second,(char*)data+0x10,-1,0x20);
 }
@@ -12333,7 +12338,7 @@ struct TypeInfo_d7b0 {
     int unk08;
 };
 struct Equip_d7b0 {
-    bool FUN_0045e180();
+    bool Animation_SpecialIdleDonePlaying();
     bool FUN_0045e1c0(int arg);
 };
 struct Actor_d7b0;
@@ -12468,12 +12473,12 @@ public:
     virtual Equip_d7b0* GetEquip();
     char pad04[0x5c];
     Process_d7b0* process;
-    void FUN_007213f0(Form_d7b0* item, int a, int b);
+    void Actor_DrinkPotion(Form_d7b0* item, int a, int b);
 };
 struct Controller_d7b0 {
     char pad[0x6f];
     bool unk6F;
-    void FUN_007ace20(Form_d7b0* item);
+    void CombatState_UsedCombatItem(Form_d7b0* item);
 };
 struct Combat_d7b0 {
     char pad[0x9c];
@@ -12488,21 +12493,21 @@ struct Proc_d7b0 {
     Form_d7b0* item;
     bool started;
     Actor_d7b0* FUN_007ab510();
-    void FUN_007dd7b0();
+    void CombatProcedureUseCombatItem_Update();
 };
 }
 extern f3m_007dd7b0::TypeInfo_d7b0 FUN_00f4a74c[];
 using namespace f3m_007dd7b0;
 
 // pdb: CombatProcedureUseCombatItem::Update | CombatProcedureUseCombatItem.obj | fnv360_0822_retail, vtable, medium
-void Proc_d7b0::FUN_007dd7b0()
+void Proc_d7b0::CombatProcedureUseCombatItem_Update()
 {
     Actor_d7b0* actor = FUN_007ab510();
     Controller_d7b0* controller = combat->controller;
     if (actor->process->unk28 == 0) {
         Equip_d7b0* equip = actor->GetEquip();
         if (equip) {
-            if (!equip->FUN_0045e180())
+            if (!equip->Animation_SpecialIdleDonePlaying())
                 return;
             if (equip->FUN_0045e1c0(0))
                 return;
@@ -12513,11 +12518,11 @@ void Proc_d7b0::FUN_007dd7b0()
             return;
         }
     }
-    controller->FUN_007ace20(item);
+    controller->CombatState_UsedCombatItem(item);
     int type = item->typeID;
     switch (type) {
     case 0x2f:
-        actor->FUN_007213f0(item, 0, 1);
+        actor->Actor_DrinkPotion(item, 0, 1);
         controller->unk6F = true;
         break;
     default:
@@ -12541,6 +12546,7 @@ FUN_007c3640::FUN_007c3640(){unk20=0;}
 }   // namespace f3m_007c3640
 
 // @f3 0x007c9cd0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007c9cd0 {
 struct RTTI_9cd0 {
     const char* name;
@@ -12575,7 +12581,7 @@ inline bool IsKindOf_9cd0(const RTTI_9cd0* target, const Object_9cd0* obj)
     return false;
 }
 struct Cls_9cd0 {
-    bool FUN_007c9cd0(Object_9cd0* obj, Point3_9cd0* out);
+    bool Projectile_FindBlastNodes(Object_9cd0* obj, Point3_9cd0* out);
 };
 }
 extern const f3m_007c9cd0::RTTI_9cd0 DAT_0116d760;
@@ -12583,7 +12589,7 @@ using namespace f3m_007c9cd0;
 
 // pdb: Projectile::FindBlastNodes | Projectile.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRoot, aBlastPosition
-bool Cls_9cd0::FUN_007c9cd0(Object_9cd0* obj, Point3_9cd0* out)
+bool Cls_9cd0::Projectile_FindBlastNodes(Object_9cd0* obj, Point3_9cd0* out)
 {
     if (!obj)
         return false;
@@ -12596,7 +12602,7 @@ bool Cls_9cd0::FUN_007c9cd0(Object_9cd0* obj, Point3_9cd0* out)
     if (node) {
         for (unsigned int i = 0; !found && i < node->childCount; i++) {
             Object_9cd0* child = node->children[i];
-            found |= FUN_007c9cd0(child, out);
+            found |= Projectile_FindBlastNodes(child, out);
         }
     }
     return found;
@@ -12688,10 +12694,10 @@ struct Owner {
  unsigned int unk138;
  unsigned int unk13c;
  unsigned int state;
- int FUN_007c45b0();
+ int MissileProjectile_IsPermanent();
 };
 // pdb: MissileProjectile::IsPermanent | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
-int Owner::FUN_007c45b0(){if(state!=4 && DAT_0106cdcc->TESDataHandler_IsFormIDCreated(key))return 0;return 1;}
+int Owner::MissileProjectile_IsPermanent(){if(state!=4 && DAT_0106cdcc->TESDataHandler_IsFormIDCreated(key))return 0;return 1;}
 }
 
 }   // namespace f3m_007c45b0
@@ -12706,6 +12712,7 @@ bool Owner::FUN_007d2b80(float first,float second,unsigned int unused){bool resu
 }
 
 // @f3 0x007d88a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007d88a0 {
 namespace f3m_007d88a0 {
 struct Point3_88a0 {
@@ -12854,13 +12861,13 @@ struct Combat_88a0 {
 struct Proc_88a0 {
     void* vtable;
     Combat_88a0* combat;
-    bool FUN_007d88a0();
+    bool CombatProcedureEngageTarget_CanAttackerSneak();
 };
 }
 using namespace f3m_007d88a0;
 
 // pdb: CombatProcedureEngageTarget::CanAttackerSneak | CombatProcedureEngageTarget.obj | fnv360_0822_retail, call_gap, low
-bool Proc_88a0::FUN_007d88a0()
+bool Proc_88a0::CombatProcedureEngageTarget_CanAttackerSneak()
 {
     Combat_88a0* c = combat;
     if (!c->active)
@@ -12880,14 +12887,14 @@ namespace task1405 {
 struct BGSSaveFormBuffer {
  void FUN_006e17e0(void*,int);
  void FUN_006e1830(void*,unsigned,int);
- void FUN_006e18b0(void*,unsigned,int);
+ void BGSSaveGameBuffer_SaveData(void*,unsigned,int);
  unsigned BGSSaveGameBuffer_StartVariableSizedValue();
- void FUN_006e16e0(int,unsigned);
+ void BGSSaveGameBuffer_SaveVariableSizedValue_2(int,unsigned);
 };
 struct ActorCauseHelper { unsigned unk00,unk04,unk08,unk0c,unk10; unsigned ref; unsigned GetRef() {return ref;} };
 struct NiPointerCauseHelper { ActorCauseHelper* ptr; ActorCauseHelper* Get() {return ptr;} };
-struct Unk144Helper { void FUN_0047def0(BGSSaveFormBuffer*); };
-struct ItemChangeHelper { void FUN_007c7290(BGSSaveFormBuffer*); };
+struct Unk144Helper { void ItemChange_SaveGame_2(BGSSaveFormBuffer*); };
+struct ItemChangeHelper { void Projectile_ImpactData_SaveGame(BGSSaveFormBuffer*); };
 struct ListNodeHelper { ItemChangeHelper* item; ListNodeHelper* next; ListNodeHelper* GetNode() {return this;} ListNodeHelper* Next() {return next;} };
 struct Point {float x,y,z;};
 struct Transform {float matrix[9]; Point translation; float scale;};
@@ -12957,15 +12964,15 @@ struct ProjectileHelper {
  unsigned unk134;
  unsigned unk138;
  Unk144Helper* word144;
- void FUN_00765960(BGSSaveFormBuffer*);
- void FUN_007c93e0(BGSSaveFormBuffer*);
+ void MobileObject_SaveGame_2(BGSSaveFormBuffer*);
+ void Projectile_SaveGame(BGSSaveFormBuffer*);
 };
 // @fnv 0x009c4ff0
 // pdb: Projectile::SaveGame | Projectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void ProjectileHelper::FUN_007c93e0(BGSSaveFormBuffer* buf)
+void ProjectileHelper::Projectile_SaveGame(BGSSaveFormBuffer* buf)
 {
-    this->FUN_00765960(buf);
+    this->MobileObject_SaveGame_2(buf);
     buf->FUN_006e1830(&this->wordC8, 4, 0);
     buf->FUN_006e1830(&this->floatCC, 4, 0);
     buf->FUN_006e1830(&this->floatD4, 4, 0);
@@ -12982,7 +12989,7 @@ void ProjectileHelper::FUN_007c93e0(BGSSaveFormBuffer* buf)
     buf->FUN_006e1830(&this->float110, 4, 0);
     buf->FUN_006e1830(&this->byte118, 1, 0);
     buf->FUN_006e1830(&this->float124, 4, 0);
-    buf->FUN_006e18b0(&this->transform, 0x24, 0);
+    buf->BGSSaveGameBuffer_SaveData(&this->transform, 0x24, 0);
     buf->FUN_006e1830(&this->transform.translation, 0xc, 0);
     buf->FUN_006e1830(&this->transform.scale, 4, 0);
     buf->FUN_006e1830(&this->floatEC, 4, 0);
@@ -12998,7 +13005,7 @@ void ProjectileHelper::FUN_007c93e0(BGSSaveFormBuffer* buf)
     buf->FUN_006e1830(&hasUnkA, 1, 0);
     if (hasUnkA)
     {
-        ((Unk144Helper*)this->word144)->FUN_0047def0(buf);
+        ((Unk144Helper*)this->word144)->ItemChange_SaveGame_2(buf);
     }
 
     unsigned int count2 = 0;
@@ -13009,12 +13016,12 @@ void ProjectileHelper::FUN_007c93e0(BGSSaveFormBuffer* buf)
         ItemChangeHelper* item = curr->GetNode()->item;
         if (item)
         {
-            item->FUN_007c7290(buf);
+            item->Projectile_ImpactData_SaveGame(buf);
             count2++;
         }
         curr = curr->Next();
     }
-    buf->FUN_006e16e0(count2, pos5);
+    buf->BGSSaveGameBuffer_SaveVariableSizedValue_2(count2, pos5);
     buf->FUN_006e1830(&this->byte90, 1, 0);
 }
 
@@ -13042,7 +13049,7 @@ struct Obj007d41b0
     float unk1C;
     float unk20;
 
-    int FUN_007d3ca0(void* a, unsigned int b);
+    int CombatMovementRestrictions_CheckMovementRestrictions(void* a, unsigned int b);
     void FUN_007d41b0(Arg007d41b0* arg);
 };
 
@@ -13053,7 +13060,7 @@ void Obj007d41b0::FUN_007d41b0(Arg007d41b0* arg)
     if (DAT_0108cba0 - unk1C > unk20 || unk04 > 0)
     {
         void* v = arg->unkBC;
-        unk04 += FUN_007d3ca0(v, unk04);
+        unk04 += CombatMovementRestrictions_CheckMovementRestrictions(v, unk04);
     }
 
     if (unk04 >= 4)
@@ -13471,8 +13478,8 @@ struct Sub28 {
     int unk58;
     int unk5C;
     Sub60Iface* unk60;
-    void FUN_007041b0(int arg);
-    void FUN_00706310();
+    void Actor_MoveToSafePoint(int arg);
+    void Actor_GetOutofFurnitureQuick();
 };
 
 struct Globals7 {
@@ -13659,21 +13666,21 @@ struct This7 {
     int unk70;
     unsigned char unk74;
     unsigned char unk75;
-    bool FUN_007dde60();
-    void FUN_007def00();
+    bool ActorMover_IsPathingComplete();
+    void ActorMover_OnMoveToHigh();
 };
 
 // pdb: ActorMover::OnMoveToHigh | ActorMover.obj | fnv360_0822_retail, call_gap, medium
-void This7::FUN_007def00()
+void This7::ActorMover_OnMoveToHigh()
 {
     if (unk28->unk60->S4B8() == 4 || unk28->unk60->S4B8() == 9)
         return;
     if (unk28->unk60->S4B8() != 0)
-        return unk28->FUN_00706310();
+        return unk28->Actor_GetOutofFurnitureQuick();
     Sub24* p = unk24;
-    if (!p || FUN_007dde60()) {
+    if (!p || ActorMover_IsPathingComplete()) {
         if (!(bool)((DAT_01079858glob->unk244 >> 1) & 1))
-            unk28->FUN_007041b0(0);
+            unk28->Actor_MoveToSafePoint(0);
         return;
     }
     if (unk75 && p->T034()) {
@@ -13719,7 +13726,7 @@ bool Owner::FUN_007dddf0(){if(interface && state && state->enabled && (state->fi
 // @f3 0x007d7910
 namespace f3m_007d7910 {
 struct FUN_00aa5140 {
-    int FUN_00aa5230(int arg);
+    int BSRandom_UnsignedInt(int arg);
 };
 
 FUN_00aa5140* FUN_0044a2d0();
@@ -13738,7 +13745,7 @@ float RangeHolder::FUN_007d7910()
     float lo = unk28;
     float hi = unk2C;
     FUN_00aa5140* p = FUN_0044a2d0();
-    unsigned int frac = (unsigned int)p->FUN_00aa5230(-1);
+    unsigned int frac = (unsigned int)p->BSRandom_UnsignedInt(-1);
     return lo + (hi - lo) * frac * (1.0 / 4294967296.0);
 }
 }   // namespace f3m_007d7910
@@ -13760,7 +13767,7 @@ public:
 class BB5F0C0Visitor
 {
 public:
-    NiRefObject* FUN_00b5c940(BB5F0C0Object* apObject, bool abFlag);
+    NiRefObject* ShadowSceneNode_AddLight(BB5F0C0Object* apObject, bool abFlag);
     virtual void vf000();
     virtual void vf004();
     virtual void vf008();
@@ -13838,18 +13845,18 @@ public:
     unsigned unk2C;
     unsigned unk30;
     NiPointer<NiRefObject> spRef;
-    void FUN_007cf550(BB5F0C0Object* apObject, bool abFlag);
+    void VATS_SetVATSLight(BB5F0C0Object* apObject, bool abFlag);
 };
 
 // pdb: VATS::SetVATSLight | VATS.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apLight, abRemoveOld
-void c_007cf550::FUN_007cf550(BB5F0C0Object* apObject, bool abFlag)
+void c_007cf550::VATS_SetVATSLight(BB5F0C0Object* apObject, bool abFlag)
 {
     if (abFlag && spRef.m_pObject)
         spRef = 0;
 
     if (apObject) {
-        NiRefObject* pNew = ((BB5F0C0Visitor*)DAT_011f91c8)->FUN_00b5c940(apObject, true);
+        NiRefObject* pNew = ((BB5F0C0Visitor*)DAT_011f91c8)->ShadowSceneNode_AddLight(apObject, true);
         spRef = pNew;
         ((BB5F0C0Visitor*)DAT_011f91c8)->vf0dc(apObject, true);
     }
@@ -13875,12 +13882,12 @@ struct Owner7da7c0 {
     int unk14;
     float f18;
     float f1c;
-    void FUN_007da7c0(MsgTarget_7da7c0* obj, void* a, void* b);
+    void CombatProcedureHideFromTarget_DisplayDebugText(MsgTarget_7da7c0* obj, void* a, void* b);
 };
 
 // pdb: CombatProcedureHideFromTarget::DisplayDebugText | CombatProcedureHideFromTarget.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void Owner7da7c0::FUN_007da7c0(MsgTarget_7da7c0* obj, void* a, void* b)
+void Owner7da7c0::CombatProcedureHideFromTarget_DisplayDebugText(MsgTarget_7da7c0* obj, void* a, void* b)
 {
     switch (mode) {
     case 2: {
@@ -14050,7 +14057,7 @@ unsigned int unkd0;
 unsigned int unkd4;
 unsigned int unkd8;
 unsigned int unkdc;
-void*value;void FUN_007ac760(void*);};struct Related{void FUN_006f8ce0();};struct Parent{
+void*value;void FUN_007ac760(void*);};struct Related{void Actor_StopMoving();};struct Parent{
 unsigned int unk00;
 unsigned int unk04;
 unsigned int unk08;
@@ -14116,14 +14123,15 @@ unsigned int unk44;
 unsigned int unk48;
 unsigned int unk4c;
 unsigned int unk50;
-unsigned char flag;void FUN_007ab580();void FUN_007ab540();void FUN_007da850();};
+unsigned char flag;void CombatProcedure_ClearLookAtTarget();void CombatProcedure_ClearMoveMode();void CombatProcedureMove_Shutdown();};
 // pdb: CombatProcedureMove::Shutdown | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
-void Owner::FUN_007da850(){Related*related=parent->related;if(state==1||state==2){if(mode!=2)related->FUN_006f8ce0();}else if(state==3)FUN_007ab580();FUN_007ab540();if(flag){Context*context=parent->context;context->FUN_007ac760(context->value);}}
+void Owner::CombatProcedureMove_Shutdown(){Related*related=parent->related;if(state==1||state==2){if(mode!=2)related->Actor_StopMoving();}else if(state==3)CombatProcedure_ClearLookAtTarget();CombatProcedure_ClearMoveMode();if(flag){Context*context=parent->context;context->FUN_007ac760(context->value);}}
 }
 
 }   // namespace f3m_007da850
 
 // @f3 0x007c7870
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007c7870 {
 namespace Dispatch398{struct Owner;struct Actor{
 virtual void v000();
@@ -14405,13 +14413,13 @@ unsigned int unkec;
 unsigned int unkf0;
 // pdb: Projectile::CombatHit | Projectile.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apCollidee, abPowerAttack
-Actor*actor;unsigned char State(){return (unsigned char)(flags>>19);}void FUN_007c7870(void*,void*);};void Owner::FUN_007c7870(void*a,void*b){if(actor&&actor->Ready()){Actor*target=actor;if(target->Active()||!(State()&1)||target->Actor_IsInCombatWithActor(a))target->FUN_0071e150(a,b,this);}}}
+Actor*actor;unsigned char State(){return (unsigned char)(flags>>19);}void Projectile_CombatHit(void*,void*);};void Owner::Projectile_CombatHit(void*a,void*b){if(actor&&actor->Ready()){Actor*target=actor;if(target->Active()||!(State()&1)||target->Actor_IsInCombatWithActor(a))target->FUN_0071e150(a,b,this);}}}
 
 }   // namespace f3m_007c7870
 
 // @f3 0x007c1640
 namespace f3m_007c1640 {
-namespace Clear404{struct Heap{void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct FUN_007c7270{~FUN_007c7270();static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}};struct FUN_006c8220{FUN_007c7270*item;FUN_006c8220*next;~FUN_006c8220();static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}bool Empty(){return !next&&!item;}};struct Owner{
+namespace Clear404{struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct FUN_007c7270{~FUN_007c7270();static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}};struct FUN_006c8220{FUN_007c7270*item;FUN_006c8220*next;~FUN_006c8220();static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}bool Empty(){return !next&&!item;}};struct Owner{
 unsigned int unk000;
 unsigned int unk004;
 unsigned int unk008;
@@ -14652,7 +14660,7 @@ struct OwnerActorX {
     bool FUN_006f7770();
 };
 
-void FUN_007c6980(InitOwner* owner, InitActor* self);
+void MuzzleFlash_SpawnMuzzleFlash(InitOwner* owner, InitActor* self);
 
 // pdb: Projectile::SpawnMuzzleFlash | Projectile.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap_sim), high
 void InitActor::Projectile_SpawnMuzzleFlash()
@@ -14678,7 +14686,7 @@ void InitActor::Projectile_SpawnMuzzleFlash()
         return;
     if (actor && actor->FUN_006f7770())
         return;
-    FUN_007c6980(owner, this);
+    MuzzleFlash_SpawnMuzzleFlash(owner, this);
 }
 
 // @f3 0x007c8a50
@@ -14725,6 +14733,7 @@ field40=source.field40;
 }   // namespace f3m_007c8a50
 
 // @f3 0x007cbc10
+// name: medium confidence, the symbol link and a separate reading agree
 extern double DAT_00db88e8;
 namespace f3m_007cbc10 {
 namespace f3m_007cbc10 {
@@ -14736,35 +14745,35 @@ struct Vec3 { float x; float y; float z; };
 struct ColA {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20;
     unsigned char flags24;
-    float FUN_004d5350();
+    float TESObjectCELL_GetWaterHeight();
 };
 
 struct ColB {
     int unk00; int unk04; float unk08;
-    void FUN_00437150(Vec3* out);
+    void bhkPickData_GetTo(Vec3* out);
 };
 
 struct Owner {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38;
     ColA* unk3C;
-    bool FUN_007cbc10(ColB* ref, float* out);
+    bool Projectile_PickAutoWater(ColB* ref, float* out);
 };
 
 // pdb: Projectile::PickAutoWater | Projectile.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apPickData, afWaterHitRatio
-bool Owner::FUN_007cbc10(ColB* ref, float* out)
+bool Owner::Projectile_PickAutoWater(ColB* ref, float* out)
 {
     ColA* a = unk3C;
     if (!a)
         return false;
     if (!(a->flags24 & 2))
         return false;
-    float v1 = a->FUN_004d5350();
+    float v1 = a->TESObjectCELL_GetWaterHeight();
     Vec3 start;
     start.z = ref->unk08 * DAT_00db88e8;
     Vec3 pos;
-    ref->FUN_00437150(&pos);
+    ref->bhkPickData_GetTo(&pos);
     if (start.z > v1 && pos.z <= v1) {
         float n = v1 - start.z;
         float q = pos.z - start.z;
@@ -14780,31 +14789,33 @@ bool Owner::FUN_007cbc10(ColB* ref, float* out)
 namespace f3m_007c1db0 {
 namespace predicate_query {
 struct Registry {bool TESDataHandler_IsFormIDCreated(void*);};extern Registry* DAT_0106cdcc;
-struct Owner {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void f17();virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void f29();virtual void f30();virtual void f31();virtual void f32();virtual void f33();virtual void f34();virtual void f35();virtual void f36();virtual void f37();virtual void f38();virtual void f39();virtual void f40();virtual void f41();virtual void f42();virtual void f43();virtual void f44();virtual void f45();virtual void f46();virtual void f47();virtual void f48();virtual void f49();virtual void f50();virtual void f51();virtual void f52();virtual void f53();virtual void f54();virtual void f55();virtual void f56();virtual void f57();virtual void f58();virtual void f59();virtual void f60();virtual void f61();virtual void f62();virtual void f63();virtual void f64();virtual void f65();virtual void f66();virtual void f67();virtual void f68();virtual void f69();virtual void f70();virtual void f71();virtual void f72();virtual void f73();virtual void f74();virtual void f75();virtual void f76();virtual void f77();virtual void f78();virtual void f79();virtual void f80();virtual void f81();virtual void f82();virtual void f83();virtual void f84();virtual void f85();virtual void f86();virtual void f87();virtual void f88();virtual void f89();virtual void f90();virtual void f91();virtual void f92();virtual void f93();virtual void f94();virtual void f95();virtual void f96();virtual void f97();virtual void f98();virtual void f99();virtual void f100();virtual void f101();virtual void f102();virtual void f103();virtual void f104();virtual void f105();virtual void f106();virtual void f107();virtual void f108();virtual void f109();virtual void f110();virtual void f111();virtual void f112();virtual void f113();virtual void f114();virtual void f115();virtual void f116();virtual void f117();virtual void f118();virtual void f119();virtual void f120();virtual void f121();virtual void f122();virtual void f123();virtual void f124();virtual void f125();virtual void f126();virtual void f127();virtual void f128();virtual void f129();virtual void f130();virtual void f131();virtual void f132();virtual void f133();virtual void f134();virtual void f135();virtual void f136();virtual void f137();virtual void f138();virtual void f139();virtual void f140();virtual void f141();virtual void f142();virtual void f143();virtual void f144();virtual void f145();virtual void f146();virtual void f147();virtual void f148();virtual void f149();virtual void f150();virtual void f151();virtual void f152();virtual void f153();virtual void f154();virtual void f155();virtual void f156();virtual void f157();virtual void f158();virtual void f159();virtual void f160();virtual void f161();virtual void f162();virtual void f163();virtual void f164();virtual void f165();virtual void f166();virtual void f167();virtual void f168();virtual void f169();virtual void f170();virtual void f171();virtual void f172();virtual void f173();virtual void f174();virtual void f175();virtual void f176();virtual void f177();virtual void f178();virtual void f179();virtual void f180();virtual void f181();virtual void f182();virtual void f183();virtual void f184();virtual void f185();virtual void f186();virtual void f187();virtual void f188();virtual void f189();virtual void f190();virtual void f191();virtual void f192();virtual void f193();virtual void f194();virtual void f195();virtual void f196();virtual void f197();virtual bool Query();unsigned int unk04,unk08;void* key;int FUN_007c1db0();};
+struct Owner {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void f17();virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void f29();virtual void f30();virtual void f31();virtual void f32();virtual void f33();virtual void f34();virtual void f35();virtual void f36();virtual void f37();virtual void f38();virtual void f39();virtual void f40();virtual void f41();virtual void f42();virtual void f43();virtual void f44();virtual void f45();virtual void f46();virtual void f47();virtual void f48();virtual void f49();virtual void f50();virtual void f51();virtual void f52();virtual void f53();virtual void f54();virtual void f55();virtual void f56();virtual void f57();virtual void f58();virtual void f59();virtual void f60();virtual void f61();virtual void f62();virtual void f63();virtual void f64();virtual void f65();virtual void f66();virtual void f67();virtual void f68();virtual void f69();virtual void f70();virtual void f71();virtual void f72();virtual void f73();virtual void f74();virtual void f75();virtual void f76();virtual void f77();virtual void f78();virtual void f79();virtual void f80();virtual void f81();virtual void f82();virtual void f83();virtual void f84();virtual void f85();virtual void f86();virtual void f87();virtual void f88();virtual void f89();virtual void f90();virtual void f91();virtual void f92();virtual void f93();virtual void f94();virtual void f95();virtual void f96();virtual void f97();virtual void f98();virtual void f99();virtual void f100();virtual void f101();virtual void f102();virtual void f103();virtual void f104();virtual void f105();virtual void f106();virtual void f107();virtual void f108();virtual void f109();virtual void f110();virtual void f111();virtual void f112();virtual void f113();virtual void f114();virtual void f115();virtual void f116();virtual void f117();virtual void f118();virtual void f119();virtual void f120();virtual void f121();virtual void f122();virtual void f123();virtual void f124();virtual void f125();virtual void f126();virtual void f127();virtual void f128();virtual void f129();virtual void f130();virtual void f131();virtual void f132();virtual void f133();virtual void f134();virtual void f135();virtual void f136();virtual void f137();virtual void f138();virtual void f139();virtual void f140();virtual void f141();virtual void f142();virtual void f143();virtual void f144();virtual void f145();virtual void f146();virtual void f147();virtual void f148();virtual void f149();virtual void f150();virtual void f151();virtual void f152();virtual void f153();virtual void f154();virtual void f155();virtual void f156();virtual void f157();virtual void f158();virtual void f159();virtual void f160();virtual void f161();virtual void f162();virtual void f163();virtual void f164();virtual void f165();virtual void f166();virtual void f167();virtual void f168();virtual void f169();virtual void f170();virtual void f171();virtual void f172();virtual void f173();virtual void f174();virtual void f175();virtual void f176();virtual void f177();virtual void f178();virtual void f179();virtual void f180();virtual void f181();virtual void f182();virtual void f183();virtual void f184();virtual void f185();virtual void f186();virtual void f187();virtual void f188();virtual void f189();virtual void f190();virtual void f191();virtual void f192();virtual void f193();virtual void f194();virtual void f195();virtual void f196();virtual void f197();virtual bool Query();unsigned int unk04,unk08;void* key;int GrenadeProjectile_IsPermanent();};
 // pdb: GrenadeProjectile::IsPermanent | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
-int Owner::FUN_007c1db0(){Owner* context=this;if(!context->Query()){context=(Owner*)context->key;if(DAT_0106cdcc->TESDataHandler_IsFormIDCreated(context))return 0;}return 1;}
+int Owner::GrenadeProjectile_IsPermanent(){Owner* context=this;if(!context->Query()){context=(Owner*)context->key;if(DAT_0106cdcc->TESDataHandler_IsFormIDCreated(context))return 0;}return 1;}
 }
 }   // namespace f3m_007c1db0
 
 // @f3 0x007d31c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007d31c0 {
-struct Manager {bool FUN_0070e560(int);};
-struct Owner {unsigned int unk00,unk04,unk08,unk0C,unk10;void* current;void* previous;int selected;Manager* FUN_007ab510();void FUN_007d31c0(int,int);};
+struct Manager {bool Actor_QueueAttack(int);};
+struct Owner {unsigned int unk00,unk04,unk08,unk0C,unk10;void* current;void* previous;int selected;Manager* FUN_007ab510();void CombatProcedureAttackMelee_StartAttack(int,int);};
 // pdb: CombatProcedureAttackMelee::StartAttack | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aeAttack, abSwitchAttack
-void Owner::FUN_007d31c0(int index,int unused){if(index!=255&&current){Manager* manager=FUN_007ab510();if(manager->FUN_0070e560(index)){previous=current;current=0;selected=index;}}}
+void Owner::CombatProcedureAttackMelee_StartAttack(int index,int unused){if(index!=255&&current){Manager* manager=FUN_007ab510();if(manager->Actor_QueueAttack(index)){previous=current;current=0;selected=index;}}}
 }   // namespace f3m_007d31c0
 
 // @f3 0x007c9720
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007c9720 {
 namespace versioned_list_load {
 struct Buffer {virtual unsigned char Version();};
 struct Entry {void FUN_007c73e0(Buffer*);};
 struct Node {Entry* data;Node* next;__forceinline void LoadEntries(Buffer* buffer){Node* current=this;while(current){if(current->data)current->data->FUN_007c73e0(buffer);current=current->next;}}};
-struct Owner {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6C;unsigned int unk70;unsigned int unk74;unsigned int unk78;unsigned int unk7C;Node head;void FUN_00769bf0(Buffer*);void FUN_007c9720(Buffer*);};
+struct Owner {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6C;unsigned int unk70;unsigned int unk74;unsigned int unk78;unsigned int unk7C;Node head;void MobileObject_FinishLoadGame(Buffer*);void Projectile_FinishLoadGame(Buffer*);};
 // pdb: Projectile::FinishLoadGame | Projectile.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: apLoadGameBuffer
-void Owner::FUN_007c9720(Buffer* buffer){FUN_00769bf0(buffer);if(buffer->Version()>=14)head.LoadEntries(buffer);}
+void Owner::Projectile_FinishLoadGame(Buffer* buffer){MobileObject_FinishLoadGame(buffer);if(buffer->Version()>=14)head.LoadEntries(buffer);}
 }
 }   // namespace f3m_007c9720
 
@@ -14823,14 +14834,14 @@ namespace f3m_007d7b30 {
 namespace task7d7b30 {
 struct Stream { void FUN_006e0750(void*, int); };
 struct Triple { int x,y,z; };
-struct Member { int unk00,unk04; void FUN_007b7600(Stream*); };
+struct Member { int unk00,unk04; void CombatTimer_LoadGame(Stream*); };
 struct Options { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; void* unkdc; void* unke0; };
 struct Parent { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; Options* unk9c; };
-struct Owner { int unk00; Parent* unk04; int unk08; int unk0c; int unk10; void* unk14; Triple unk18,unk24,unk30; Member unk3c,unk44,unk4c,unk54,unk5c,unk64; void FUN_007ab5c0(Stream*); void FUN_007d7b30(Stream*); };
+struct Owner { int unk00; Parent* unk04; int unk08; int unk0c; int unk10; void* unk14; Triple unk18,unk24,unk30; Member unk3c,unk44,unk4c,unk54,unk5c,unk64; void CombatProcedure_LoadGame(Stream*); void CombatProcedureBeInCover_LoadGame(Stream*); };
 // pdb: CombatProcedureBeInCover::LoadGame | CombatProcedureBeInCover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_007d7b30(Stream* stream) {
- FUN_007ab5c0(stream);
+void Owner::CombatProcedureBeInCover_LoadGame(Stream* stream) {
+ CombatProcedure_LoadGame(stream);
  bool value=false;
  stream->FUN_006e0750(&unk10,4);
  stream->FUN_006e0750(&value,1);
@@ -14839,7 +14850,7 @@ void Owner::FUN_007d7b30(Stream* stream) {
  stream->FUN_006e0750(&unk18,12);
  stream->FUN_006e0750(&unk24,12);
  stream->FUN_006e0750(&unk30,12);
- unk3c.FUN_007b7600(stream); unk44.FUN_007b7600(stream); unk4c.FUN_007b7600(stream); unk54.FUN_007b7600(stream); unk5c.FUN_007b7600(stream); unk64.FUN_007b7600(stream);
+ unk3c.CombatTimer_LoadGame(stream); unk44.CombatTimer_LoadGame(stream); unk4c.CombatTimer_LoadGame(stream); unk54.CombatTimer_LoadGame(stream); unk5c.CombatTimer_LoadGame(stream); unk64.CombatTimer_LoadGame(stream);
 }
 }
 }   // namespace f3m_007d7b30
@@ -14872,6 +14883,7 @@ FUN_007d1800::FUN_007d1800(Ref* r,void* b){ref=r;bound=b;value=0;if(ref)ref->FUN
 }   // namespace f3m_007d1800
 
 // @f3 0x007cb510
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007cb510 {
 struct QRefCnt7cb {
     virtual void vr00();
@@ -14974,19 +14986,19 @@ struct QRef_7cb {
     QNode7cb* unk138;
     int unk13C;
     bool GetFlagC0(unsigned int bit) const { return (unkC0 >> bit) & 1; }
-    void FUN_007c8650();
-    void FUN_007cb510(int arg);
+    void Projectile_Kill();
+    void Projectile_CheckRefDeleted(int arg);
 };
 
 // pdb: Projectile::CheckRefDeleted | Projectile.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apDeletedRef
-void QRef_7cb::FUN_007cb510(int arg)
+void QRef_7cb::Projectile_CheckRefDeleted(int arg)
 {
     if (unkF8 == arg) {
         bool bFlag = GetFlagC0(10);
         unkF8 = 0;
         if (bFlag)
-            FUN_007c8650();
+            Projectile_Kill();
     }
     QLink7cb* cur = &unk80List;
     if (cur->next04 || cur->item00) {
@@ -14998,12 +15010,12 @@ void QRef_7cb::FUN_007cb510(int arg)
             cur = next;
             if (item->key00 != arg)
                 continue;
-            FUN_007c8650();
+            Projectile_Kill();
             break;
         }
     }
     if (unkF4 == arg)
-        FUN_007c8650();
+        Projectile_Kill();
     QNode7cb* node = unk138;
     if (node && node->key00 == arg) {
         QRefCnt7cb* ref = node->ref04;
@@ -15011,13 +15023,14 @@ void QRef_7cb::FUN_007cb510(int arg)
             if (InterlockedDecrement(&ref->refCount) == 0)
                 ref->DeleteThis();
         }
-        DAT_01090a78.FUN_0086ba60(node);
+        DAT_01090a78.MemoryManager_Deallocate(node);
         unk138 = 0;
     }
 }
 }   // namespace f3m_007cb510
 
 // @f3 0x007c7f40
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007c7f40 {
 
 namespace f3m_007c7f40 {
@@ -15061,11 +15074,11 @@ struct QProj {
     int unk120; int unk124; int unk128;
     QUpd unk12C;
     QUpd* MobileObject_PlaySound(QUpd* out, int a, int b, int c, int d);
-    void FUN_007c7f40();
+    void Projectile_StartCountdownSound();
 };
 
 // pdb: Projectile::StartCountdownSound | Projectile.obj | fnv360_0822_retail, call_gap_sim, low
-void QProj::FUN_007c7f40()
+void QProj::Projectile_StartCountdownSound()
 {
     QUpd* dst = &unk12C;
     if (!dst->BSSoundHandle_IsValid()) {
@@ -15174,7 +15187,7 @@ public:
 };
 
 struct Inserter {
-    void FUN_0047df50(void* p);
+    void ItemChange_InitLoadGame_2(void* p);
 };
 
 struct Cell7c9630 {
@@ -15192,19 +15205,19 @@ struct Cell7c9630 {
     int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118;
     int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138;
     Inserter* unk13C;
-    void FUN_00769a50(void* p);
-    void FUN_007c9630(ArgObj* arg);
+    void MobileObject_InitLoadGame_2(void* p);
+    void Projectile_InitLoadGame(ArgObj* arg);
 };
 
 // pdb: Projectile::InitLoadGame | Projectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Cell7c9630::FUN_007c9630(ArgObj* arg)
+void Cell7c9630::Projectile_InitLoadGame(ArgObj* arg)
 {
-    FUN_00769a50(arg);
+    MobileObject_InitLoadGame_2(arg);
     unkF4 = unkF4 ? dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID((unsigned int)unkF4)) : 0;
     unkF8 = unkF8 ? dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID((unsigned int)unkF8)) : 0;
     if (unk13C)
-        unk13C->FUN_0047df50(arg);
+        unk13C->ItemChange_InitLoadGame_2(arg);
     if (arg->vf00() >= 0xe) {
         for (RefNode* n = &refList; n != 0; n = n->next) {
             TESObjectREFR** slot = n->slot;
@@ -15230,13 +15243,13 @@ struct C7dde60 {
     int unk6C;
     char pad2[0x74 - 0x70];
     bool unk74;
-    bool FUN_007dde60();
+    bool ActorMover_IsPathingComplete();
 };
 struct Sub7dde60 {
     bool FUN_007ddc70();
 };
 // pdb: ActorMover::IsPathingComplete | ActorMover.obj | fnv360_0822_retail, call_seq, medium
-bool C7dde60::FUN_007dde60()
+bool C7dde60::ActorMover_IsPathingComplete()
 {
     if (unk74)
         return false;
@@ -15342,12 +15355,12 @@ struct FUN_007d2bb0_Obj {
     int unk00;
     Holder7d2bb0* m_04;
     void FUN_007ab510();
-    bool FUN_007d2bb0(int which);
+    bool CombatProcedureAttackMelee_CanDoPowerAttack(int which);
 };
 
 // pdb: CombatProcedureAttackMelee::CanDoPowerAttack | CombatProcedureAttackMelee.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aePowerAttack
-bool FUN_007d2bb0_Obj::FUN_007d2bb0(int which) {
+bool FUN_007d2bb0_Obj::CombatProcedureAttackMelee_CanDoPowerAttack(int which) {
     FUN_007ab510();
     Ctx7d2bb0* ctx = m_04->m_f4;
     bool result = false;
@@ -15391,11 +15404,11 @@ namespace Move1757 {
 struct Ref {virtual void slot0();virtual void DeleteThis();long count;};
 struct Ptr {Ref* p;Ptr(Ref* v):p(v){if(p)InterlockedIncrement(&p->count);}Ptr(const Ptr& v):p(v.p){if(p)InterlockedIncrement(&p->count);}~Ptr(){if(p && !InterlockedDecrement(&p->count))p->DeleteThis();}};
 struct Owner;struct Actor{int FUN_007650b0();};
-struct Heap{void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;
+struct Heap{void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;
 struct FUN_007e5400 {
 unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0C;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1C;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2C;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3C;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4C;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5C;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6C;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7C;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8C;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9C;unsigned unkA0;unsigned unkA4;unsigned unkA8;unsigned unkAC;unsigned unkB0;unsigned unkB4;unsigned unkB8;unsigned unkBC;unsigned unkC0;unsigned unkC4;unsigned unkC8;unsigned unkCC;unsigned unkD0;unsigned unkD4;unsigned unkD8;unsigned unkDC;unsigned unkE0;
 FUN_007e5400(Actor*,Owner*,Ptr,int);
-static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
+static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
 };
 struct Point {float x,y,z;};
 struct Owner {unsigned unk00;Point position;unsigned unk10,unk14,unk18,unk1C,unk20;FUN_007e5400* object;Actor* actor;
@@ -15433,7 +15446,7 @@ struct ActionHandle9290 {
     bool BSSoundHandle_Stop();
     bool BSSoundHandle_Release();
     void FUN_005b37f0(const float*);
-    void FUN_00bd00c0(int);
+    void BSSoundHandle_Play(int);
 };
 struct ActionManager9290 { ActionHandle9290 FUN_00bcfc40(const char*,int,Info9290*); };
 extern ActionManager9290* DAT_011790c8;
@@ -15720,15 +15733,15 @@ struct InitActor {
     InitBaseForm* GetBaseForm() const { return baseForm; }
     void TESForm_SetDestructible(int value);
     void TESForm_SetInitialized(int value);
-    void FUN_007c8790();
+    void Projectile_Init3D();
     void Projectile_AttachLight();
     void Projectile_SpawnMuzzleFlash();
     bool FUN_007cd730();
-    void FUN_007cc260();
+    void Projectile_TestProjectileInTriggerZone();
     void FUN_007ca1c0();
     void FUN_007c8890();
     void FUN_00795740(InitNode* node);
-    void FUN_007cd9b0();    int unk118;
+    void Projectile_Initialize();    int unk118;
     int unk11C;
     int unk120;
     int unk124;
@@ -15736,12 +15749,12 @@ struct InitActor {
     ActionHandle9290 action;
     Tagged9290* TESObjectREFR_GetOwner();
     bool FUN_007c78e0(int, InitOwner*, Tagged9290*);
-    bool FUN_007c9290(int, bool);
+    bool Projectile_TurnOff(int, bool);
 };
 
 // pdb: Projectile::TurnOff | Projectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apActionActor, abSilent
-bool InitActor::FUN_007c9290(int reason, bool skip)
+bool InitActor::Projectile_TurnOff(int reason, bool skip)
 {
     bool result = false;
     if (baseForm->GetFlag60(5) && !GetFlagC0(9)) {
@@ -15756,7 +15769,7 @@ bool InitActor::FUN_007c9290(int reason, bool skip)
             if (!text) text = DAT_00db3438;
             ActionHandle9290 handle = DAT_011790c8->FUN_00bcfc40(text,0x4102,info);
             handle.FUN_005b37f0(va1f4());
-            handle.FUN_00bd00c0(0);
+            handle.BSSoundHandle_Play(0);
         }
     }
     unkC0 |= 0x200;
@@ -15791,7 +15804,7 @@ struct SavedRequest {
 virtual void v00();virtual void v04();virtual void v08();virtual void v0c();
 virtual unsigned char GetType();virtual void v14();virtual void Save(BGSSaveFormBuffer*);
 };
-struct SavedSolution {void FUN_00606700(BGSSaveFormBuffer*);};
+struct SavedSolution {void PathingSolution_SaveGame(BGSSaveFormBuffer*);};
 template<class T> struct SavePointer {T* object; T* FUN_00559450() const{return object;} };
 struct SavedLocation {virtual void Save(BGSSaveFormBuffer*);};
 struct SavedHandler {
@@ -15866,13 +15879,13 @@ struct FUN_007de880_shell
     unsigned int timeStamp;
     unsigned int field80;
     unsigned int field84;
-    void FUN_007de880(BGSSaveFormBuffer* buffer);
+    void ActorMover_SaveGame(BGSSaveFormBuffer* buffer);
 };
 // Writes movement, pathing, state and timing fields to the save buffer, then saves the location, reference, request, path and handler.
 // @fnv 0x009df100
 // pdb: ActorMover::SaveGame | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-void FUN_007de880_shell::FUN_007de880(BGSSaveFormBuffer* buffer)
+void FUN_007de880_shell::ActorMover_SaveGame(BGSSaveFormBuffer* buffer)
 {
     buffer->FUN_006e1830(&movement40, 2, 0);
     buffer->FUN_006e1830(&movement42, 2, 0);
@@ -15911,7 +15924,7 @@ void FUN_007de880_shell::FUN_007de880(BGSSaveFormBuffer* buffer)
         request.FUN_00559450()->Save(buffer);
     }
     if (path.FUN_00559450())
-        path.FUN_00559450()->FUN_00606700(buffer);
+        path.FUN_00559450()->PathingSolution_SaveGame(buffer);
     if (handler)
         handler->Save(buffer);
 }
@@ -15920,6 +15933,7 @@ void FUN_007de880_shell::FUN_007de880(BGSSaveFormBuffer* buffer)
 }   // namespace f3m_007de880
 
 // @f3 0x007df780
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007df780 {
 namespace f3m_007df780 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
@@ -15993,14 +16007,14 @@ struct Cls_f780 {
     bool unk70;
     char pad71[3];
     bool unk74;
-    void FUN_007df780(bool stop);
+    void ActorMover_FinishMoving(bool stop);
 };
 }
 using namespace f3m_007df780;
 
 // pdb: ActorMover::FinishMoving | ActorMover.obj | fnv360_0721_beta, call_seq, low
 // pdb params: abClearHandler
-void Cls_f780::FUN_007df780(bool stop)
+void Cls_f780::ActorMover_FinishMoving(bool stop)
 {
     if (mode < 7 || mode > 8)
         mode = 6;
@@ -16057,7 +16071,7 @@ struct Vec3 {
     Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
     void Unitize();
 };
-float __cdecl FUN_00477b20(const Vec3* v);
+float __cdecl GetZAngleFromVector(const Vec3* v);
 struct Base { char pad[0x60]; unsigned int flags; float f64; bool Bit17() { return (flags >> 17) & 1; } };
 struct Actor {
     virtual void v0();
@@ -16264,7 +16278,7 @@ void Actor::FUN_007c9b90(Vec3 t)
         if (scale == 0.0f)
             pitch = -atanf(d.z / (1.0f - d.z * d.z));
     }
-    yaw = FUN_00477b20(&d);
+    yaw = GetZAngleFromVector(&d);
     if (scale == 0.0f || fabs(yaw - V2BC(0)) <= 2.5f)
         V2C4(yaw);
     FUN_00765440(pitch);
@@ -16275,7 +16289,7 @@ void Actor::FUN_007c9b90(Vec3 t)
 // @f3 0x007cba30
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace n7cba30 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct NiPoint3 { float x, y, z; };
 extern NiPoint3 DAT_0108ec68;
@@ -16290,7 +16304,7 @@ struct Item {
     char pad[0x1c];
     Sub1c* m1c;
     ~Item() { if (m1c) m1c->FUN_009316f0(); m1c = 0; }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Node { Item* item; Node* next; void FUN_006c8220(); };
 struct List {
@@ -16306,7 +16320,7 @@ struct List {
             item = n->item;
             n->next = 0;
             n->FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(n);
+            DAT_01090a78.MemoryManager_Deallocate(n);
         }
         else
             item = 0;
@@ -16535,14 +16549,14 @@ struct Proc {
     char pad120[0x18];
     int m138;
     Obj13c* m13c;
-    void FUN_00766b90(Arg* a);
-    void FUN_007cba30(Arg* a);
+    void MobileObject_Revert_2(Arg* a);
+    void Projectile_Revert(Arg* a);
 };
 // pdb: Projectile::Revert | Projectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Proc::FUN_007cba30(Arg* a)
+void Proc::Projectile_Revert(Arg* a)
 {
-    FUN_00766b90(a);
+    MobileObject_Revert_2(a);
     while (!m80.IsEmpty())
     {
         delete m80.item;
@@ -16579,7 +16593,7 @@ void Proc::FUN_007cba30(Arg* a)
     if (q)
     {
         q->FUN_0047fd30();
-        DAT_01090a78.FUN_0086ba60(q);
+        DAT_01090a78.MemoryManager_Deallocate(q);
     }
     m13c = 0;
     if (Bit(a->m28, 2))
@@ -16591,10 +16605,10 @@ void Proc::FUN_007cba30(Arg* a)
 namespace n7ca1c0 {
 extern float flt_00dcda0c;
 struct NiPoint3 { float x, y, z; };
-struct NiMatrix3 { float m[3][3]; void FUN_00823930(float a, float b, float c); };
+struct NiMatrix3 { float m[3][3]; void NiMatrix3_FromEulerAnglesZXY(float a, float b, float c); };
 struct Node { char pad[0x34]; NiMatrix3 m34; NiPoint3 m58; };
 struct Obj138 { char pad[0x14]; Obj138* FUN_007c9ab0(); };
-struct Pool { void* FUN_0086b930(unsigned int n); };
+struct Pool { void* MemoryManager_Allocate(unsigned int n); };
 extern Pool DAT_01090a78;
 struct Setting { char pad[4]; char m4; };
 struct SetMgr { Setting* FUN_007cf350(); };
@@ -16602,7 +16616,7 @@ extern SetMgr DAT_0108d098;
 extern int DAT_0108d0a0;
 struct Self;
 struct Mgr {
-    void FUN_00773570(Self* s, Node* n, float* a, NiPoint3* b, float* c, float f1, float f2);
+    void PlayerCharacter_ApplyAutoAimActor(Self* s, Node* n, float* a, NiPoint3* b, float* c, float f1, float f2);
     virtual void m0();
     virtual void m1();
     virtual void m2();
@@ -16887,18 +16901,18 @@ void Self::FUN_007ca1c0()
     if ((Flag(18) || !Flag(2)) && DAT_0108d0a0 == 4
         && DAT_0108d098.FUN_007cf350() && DAT_0108d098.FUN_007cf350()->m4)
     {
-        Obj138* o = (Obj138*)DAT_01090a78.FUN_0086b930(0x14);
+        Obj138* o = (Obj138*)DAT_01090a78.MemoryManager_Allocate(0x14);
         m138 = o ? o->FUN_007c9ab0() : 0;
     }
     if (!m114)
-        DAT_0107a104->FUN_00773570(this, n, &m20.z, &m20, &m2c, flt_00dcda0c, flt_00dcda0c);
+        DAT_0107a104->PlayerCharacter_ApplyAutoAimActor(this, n, &m20.z, &m20, &m2c, flt_00dcda0c, flt_00dcda0c);
     n = V1d0();
     if (n)
     {
         n->m58 = *V1f4();
         NiPoint3 r = m20;
         NiMatrix3 m;
-        m.FUN_00823930(r.z, r.x, r.y);
+        m.NiMatrix3_FromEulerAnglesZXY(r.z, r.x, r.y);
         n->m34 = m;
     }
 }
@@ -17019,7 +17033,7 @@ struct ActorStub
 
     void* FUN_004e8880();
     void* FUN_008d6f30() { return f3c; }
-    void FUN_006f8ba0(Request*, Vec*, void*, void*, float, int);
+    void Actor_BuildRequest(Request*, Vec*, void*, void*, float, int);
     bool FUN_00702d60(Request*);
     bool FUN_006f8d60();
     bool FUN_006f8c60();
@@ -17061,8 +17075,8 @@ struct StateStub
     int fc0, fc4, fc8, fcc;
     bool m_turn;
 
-    bool FUN_007ac790(Hiding*);
-    void FUN_007b0d80(int);
+    bool CombatState_IsCoverLocationValid(Hiding*);
+    void CombatState_ClearCoverLocation(int);
     Cover* cover() { return m_cover; }
     bool ready() { return m_ready; }
     void turn(bool b) { m_turn = b; }
@@ -17085,10 +17099,10 @@ struct OwnerStub
 
 struct SettingStub
 {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 
-float FUN_007b7eb0(void*, int, int);
+float CombatUtilities_GetTargetFiringZOffset(void*, int, int);
 void CombatUtilities_CalculateCoverPositions(OwnerStub*, Hiding*, Vec*, Vec*);
 Vec CombatUtilities_GetTargetFiringLocation(ActorStub*, int);
 
@@ -17112,7 +17126,7 @@ struct HideProcedure
     Hiding* hiding;
     bool keep;
     bool reset;
-    void FUN_007ab530(int);
+    void CombatProcedure_SetMoveMode(int);
     void FUN_007ab550(const Vec&, unsigned char);
     void Fail(const char* s)
     {
@@ -17120,11 +17134,11 @@ struct HideProcedure
         status = 1;
     }
     void SetState() { status = 2; }
-    void FUN_007da3d0();
+    void CombatProcedureHideFromTarget_Update();
 };
 
 // pdb: CombatProcedureHideFromTarget::Update | CombatProcedureHideFromTarget.obj | fnv360_0822_retail, vtable, medium
-void HideProcedure::FUN_007da3d0()
+void HideProcedure::CombatProcedureHideFromTarget_Update()
 {
     ActorStub* actor2 = owner->GetFieldBC();
     ActorStub* enemy2 = owner->target();
@@ -17132,12 +17146,12 @@ void HideProcedure::FUN_007da3d0()
     switch (state)
     {
     case 0: {
-        bool found7 = target7->FUN_007ac790(hiding);
+        bool found7 = target7->CombatState_IsCoverLocationValid(hiding);
         if (found7)
         {
             hiding->active = true;
             CombatUtilities_CalculateCoverPositions(owner, hiding, &destination, &rotation);
-            rotation.z += FUN_007b7eb0(enemy2 ? enemy2 : actor2, 2, 0);
+            rotation.z += CombatUtilities_GetTargetFiringZOffset(enemy2 ? enemy2 : actor2, 2, 0);
         }
         else
         {
@@ -17150,9 +17164,9 @@ void HideProcedure::FUN_007da3d0()
         Vec delta7(p7.x - d7.x, p7.y - d7.y, p7.z - d7.z);
         if (found7 && delta7.FUN_004a7290() > 625.0f)
         {
-            FUN_007ab530(3);
+            CombatProcedure_SetMoveMode(3);
             Request request2;
-            actor2->FUN_006f8ba0(&request2, &destination, actor2->FUN_008d6f30(), actor2->FUN_004e8880(), 0.0f, 0);
+            actor2->Actor_BuildRequest(&request2, &destination, actor2->FUN_008d6f30(), actor2->FUN_004e8880(), 0.0f, 0);
             request2.SetInitialPathHeading(actor2->speed(0));
             if (!actor2->FUN_00702d60(&request2))
             {
@@ -17166,13 +17180,13 @@ void HideProcedure::FUN_007da3d0()
             clock.FUN_008d7f40(duration);
             if (enemy2)
                 FUN_007ab550(rotation, 3);
-            FUN_007ab530(2);
+            CombatProcedure_SetMoveMode(2);
             state = 2;
         }
         break;
     }
     case 1:
-        FUN_007ab530(3);
+        CombatProcedure_SetMoveMode(3);
         if (actor2->FUN_006f8d60())
         {
             Fail(actor2->FUN_006f8c60() ? "Pathing failed while moving to hiding location"
@@ -17183,7 +17197,7 @@ void HideProcedure::FUN_007da3d0()
         {
             clock.FUN_008d7f40(duration);
             FUN_007ab550(rotation, 3);
-            FUN_007ab530(2);
+            CombatProcedure_SetMoveMode(2);
             state = 2;
         }
         break;
@@ -17191,7 +17205,7 @@ void HideProcedure::FUN_007da3d0()
         if (clock.expired())
         {
             if (reset)
-                target7->FUN_007b0d80(0);
+                target7->CombatState_ClearCoverLocation(0);
             SetState();
             return;
         }
@@ -17212,7 +17226,7 @@ void HideProcedure::FUN_007da3d0()
                 {
                     if (!keep)
                     {
-                        owner->FUN_00586150()->FUN_007b0d80(1);
+                        owner->FUN_00586150()->CombatState_ClearCoverLocation(1);
                         target7->turn(false);
                         SetState();
                         return;
@@ -17222,9 +17236,9 @@ void HideProcedure::FUN_007da3d0()
                         WorldPos actorPosition = actor2->TESObjectREFR_GetWorldLocation();
                         WorldPos targetPosition = enemy2->TESObjectREFR_GetWorldLocation();
                         if (actorPosition.BGSWorldLocation_GetDistanceSquared(targetPosition) <
-                            *DAT_00f5f78c.FUN_00401eb0() * *DAT_00f5f78c.FUN_00401eb0())
+                            *DAT_00f5f78c.Setting_GetFloat() * *DAT_00f5f78c.Setting_GetFloat())
                         {
-                            owner->FUN_00586150()->FUN_007b0d80(1);
+                            owner->FUN_00586150()->CombatState_ClearCoverLocation(1);
                             target7->turn(false);
                             SetState();
                             return;
@@ -17233,7 +17247,7 @@ void HideProcedure::FUN_007da3d0()
                 }
                 if (target7->timer().elapsed() > time7)
                 {
-                    owner->FUN_00586150()->FUN_007b0d80(1);
+                    owner->FUN_00586150()->CombatState_ClearCoverLocation(1);
                     target7->turn(false);
                     SetState();
                 }
@@ -17250,7 +17264,7 @@ struct Pt3
 {
     float x, y, z;
     Pt3 FUN_004229a0(const Pt3& other) const;
-    bool FUN_00914770(const Pt3* other);
+    bool NiPoint3_OperatorNotEquals(const Pt3* other);
     float GetSquaredXYLength() const { return y * y + x * x; }
 };
 extern Pt3 DAT_0108ec68;
@@ -17685,9 +17699,9 @@ struct Actor
     virtual Pt3* GetPos();
     char pad04[0x5c];
     MidProc* m_60;
-    bool FUN_006fcad0();
-    int FUN_006f7370();
-    bool FUN_0070e560(int a);
+    bool Actor_IsAttacking();
+    int Actor_GetAnimAction();
+    bool Actor_QueueAttack(int a);
 };
 
 struct Obj9c
@@ -17713,12 +17727,12 @@ struct Combatant
 
 struct Manager
 {
-    void FUN_0079d080(Combatant* a, int b, int c, int d);
+    void CombatDialogueManager_StartDialogue_2(Combatant* a, int b, int c, int d);
 };
 extern Manager* DAT_0108c7a8;
 
-void __cdecl FUN_007b9530(Combatant* a, WeaponObj* b, float* x, float* y, float* z);
-bool __cdecl FUN_007baf20(Actor* a, Actor* b, Weapon* c, void* d, unsigned char* e, Pt3* f, float g);
+void __cdecl CombatUtilities_ComputeOptimalWeaponRanges(Combatant* a, WeaponObj* b, float* x, float* y, float* z);
+bool __cdecl CombatUtilities_CheckProjectileArc_2(Actor* a, Actor* b, Weapon* c, void* d, unsigned char* e, Pt3* f, float g);
 bool __cdecl CombatUtilities_IsDangerousExplosion(void* a);
 
 struct Tail
@@ -17743,15 +17757,15 @@ struct Package
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
     void Fail(const char* msg) { m_0c = msg; m_08 = 1; }
-    void FUN_007ab580();
+    void CombatProcedure_ClearLookAtTarget();
     void FUN_007ab550(Pt3* p, int a);
-    Pt3* FUN_007d1e40(Pt3* out);
+    Pt3* CombatProcedureAttackGrenade_CalculateTargetedPoint(Pt3* out);
     bool FUN_007d2020(void* s, Pt3* p, float f);
-    void FUN_007d2380();
+    void CombatProcedureAttackGrenade_Update();
 };
 
 // pdb: CombatProcedureAttackGrenade::Update | CombatProcedureAttackGrenade.obj | fnv360_0822_retail, vtable, medium
-void Package::FUN_007d2380()
+void Package::CombatProcedureAttackGrenade_Update()
 {
     Actor* actor = FUN_007ab510();
     Actor* target = CombatProcedure_GetTarget();
@@ -17763,11 +17777,11 @@ void Package::FUN_007d2380()
         Fail("Missing either weapon, animation, or weapon projectile");
         return;
     }
-    if (actor->FUN_006fcad0())
+    if (actor->Actor_IsAttacking())
     {
         m_10 = 1;
     }
-    else if (actor->FUN_006f7370() == -1)
+    else if (actor->Actor_GetAnimAction() == -1)
     {
         m_10 = 0;
     }
@@ -17779,21 +17793,21 @@ void Package::FUN_007d2380()
     {
         if (m_10)
         {
-            FUN_007ab580();
+            CombatProcedure_ClearLookAtTarget();
             m_10 = 0;
         }
         return;
     }
-    DAT_0108c7a8->FUN_0079d080(m_04, 2, 0, 0);
+    DAT_0108c7a8->CombatDialogueManager_StartDialogue_2(m_04, 2, 0, 0);
     {
         Pt3 tmp;
-        m_24 = *FUN_007d1e40(&tmp);
+        m_24 = *CombatProcedureAttackGrenade_CalculateTargetedPoint(&tmp);
     }
     float x, y, z;
     x = 0.0f;
     y = 0.0f;
     z = 0.0f;
-    FUN_007b9530(m_04, s, &x, &y, &z);
+    CombatUtilities_ComputeOptimalWeaponRanges(m_04, s, &x, &y, &z);
     float len;
     {
         Pt3 delta = m_24.FUN_004229a0(*actor->GetPos());
@@ -17801,15 +17815,15 @@ void Package::FUN_007d2380()
     }
     if (len > z * z)
     {
-        FUN_007ab580();
+        CombatProcedure_ClearLookAtTarget();
         m_10 = 0;
         return;
     }
-    if (m_24.FUN_00914770(&DAT_0108ec68))
+    if (m_24.NiPoint3_OperatorNotEquals(&DAT_0108ec68))
     {
         FUN_007ab550(&m_24, 4);
     }
-    if (1 == m_10 && (actor->FUN_006f7370() != 4 || anim->m_6c > 2))
+    if (1 == m_10 && (actor->Actor_GetAnimAction() != 4 || anim->m_6c > 2))
     {
         return;
     }
@@ -17832,7 +17846,7 @@ void Package::FUN_007d2380()
     Weapon* weapon = s->GetWeapon();
     if (!m_14)
     {
-        if (!FUN_007baf20(actor, target, weapon, 0, &m_30, &m_24, -1.0f))
+        if (!CombatUtilities_CheckProjectileArc_2(actor, target, weapon, 0, &m_30, &m_24, -1.0f))
         {
             return;
         }
@@ -17843,11 +17857,11 @@ void Package::FUN_007d2380()
         m_34.Reset();
     }
     actor->m_60->SetFlag(1);
-    actor->FUN_0070e560(0x6d);
+    actor->Actor_QueueAttack(0x6d);
     m_10 = 1;
     if (proj && CombatUtilities_IsDangerousExplosion(proj))
     {
-        DAT_0108c7a8->FUN_0079d080(m_04, 2, 4, 1);
+        DAT_0108c7a8->CombatDialogueManager_StartDialogue_2(m_04, 2, 4, 1);
     }
 }
 
@@ -17950,13 +17964,13 @@ struct Ref : NiRefObject {
     char pad8[0x10];
     Owner18* m18;
 };
-struct Mgr1 { void FUN_00429640(const char* s, int a, int b); };
+struct Mgr1 { void ModelLoader_ReleaseModel(const char* s, int a, int b); };
 extern Mgr1* DAT_0106ca70;
 struct Mgr2 { void FUN_006f23b0(Ref* r); };
 extern Mgr2* DAT_0107a79c;
-struct Mgr3 { void FUN_00ae5ed0(NiRefObject* o); };
+struct Mgr3 { void ShadowSceneNode_RemoveLight(NiRefObject* o); };
 extern Mgr3* DAT_0116efb8;
-bool __cdecl FUN_00724400();
+bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 struct Self {
     int m0, m4, m8;
     NiPointer<Ref> m0c;
@@ -17971,11 +17985,11 @@ Self::~Self()
     if (s->Length())
     {
         const char* n = s->V14();
-        DAT_0106ca70->FUN_00429640(n, 1, 1);
+        DAT_0106ca70->ModelLoader_ReleaseModel(n, 1, 1);
     }
     if (m0c && m0c->m18)
     {
-        if (!FUN_00724400())
+        if (!AILinearTaskThreadManager_ShouldQueue3DTask())
             m0c->m18->Ve8(m0c);
         else
             DAT_0107a79c->FUN_006f23b0(m0c);
@@ -17983,7 +17997,7 @@ Self::~Self()
     m0c.Clear();
     if (m10)
     {
-        DAT_0116efb8->FUN_00ae5ed0(m10);
+        DAT_0116efb8->ShadowSceneNode_RemoveLight(m10);
         m10.Clear();
     }
 }
@@ -18203,15 +18217,15 @@ struct Actor
     virtual void v123();
     virtual void v124();
     virtual const Point& GetPosition();
-    void FUN_006f8ce0();
-    float FUN_006fb050(bool);
-    float FUN_006f5de0();
+    void Actor_StopMoving();
+    float Actor_GetSneakHeight(bool);
+    float Actor_GetHeight();
     void* FUN_004e8880();
-    void FUN_006f8ba0(Request&, const Point&, void*, void*, float, int);
+    void Actor_BuildRequest(Request&, const Point&, void*, void*, float, int);
     bool FUN_00702d60(Request*);
     bool FUN_006f7770();
-    float FUN_006f7790();
-    void FUN_006f7750();
+    float Actor_GetCurrentAmmoClipPercent();
+    void QueueReload();
     bool FUN_006f8d60();
     bool FUN_006f8c60();
     bool FUN_006f8d70();
@@ -18242,9 +18256,9 @@ struct CoverLocation
 
 struct CombatState
 {
-    bool FUN_007ac790(CoverLocation*);
-    bool FUN_007aced0(const CoverDir&, const Point&, Actor*, int);
-    void FUN_007b0d80(int);
+    bool CombatState_IsCoverLocationValid(CoverLocation*);
+    bool CombatState_CheckCoverSafe(const CoverDir&, const Point&, Actor*, int);
+    void CombatState_ClearCoverLocation(int);
     Stamp GetStamp() { return stamp; }
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
     int unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60, unk64;
@@ -18262,9 +18276,9 @@ struct Group
 
 struct Style
 {
-    float FUN_007d78b0();
+    float TESCombatStyle_GetRandomCoverWaitTimer();
     float FUN_007d7910();
-    float FUN_007d7970();
+    float TESCombatStyle_GetRandomCoverFireTimer();
 };
 
 struct Manager
@@ -18284,7 +18298,7 @@ struct Manager
 
 struct Setting
 {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 
 void __cdecl CombatUtilities_CalculateCoverPositions(Manager*, CoverLocation*, Point&, Point&);
@@ -18312,17 +18326,17 @@ struct CoverProcedure
 
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    void FUN_007ab530(int);
+    void CombatProcedure_SetMoveMode(int);
     void FUN_007ab550(const Point&, int);
-    void FUN_007ab580();
+    void CombatProcedure_ClearLookAtTarget();
     void Fail(const char* m) { message = m; failed = 1; }
-    void FUN_007d7bf0();
+    void CombatProcedureBeInCover_Update();
 };
 
 // pdb: CombatProcedureBeInCover::Update | CombatProcedureBeInCover.obj | fnv360_0822_retail, vtable, medium
-void CoverProcedure::FUN_007d7bf0()
+void CoverProcedure::CombatProcedureBeInCover_Update()
 {
-    if (!manager->GetCombat()->FUN_007ac790(location))
+    if (!manager->GetCombat()->CombatState_IsCoverLocationValid(location))
     {
         Fail("Cover Location no longer exists");
         return;
@@ -18345,11 +18359,11 @@ void CoverProcedure::FUN_007d7bf0()
         {
             if (combat->isGroup)
             {
-                bool reachable = combat->FUN_007aced0(location->direction, coverPosition, target, 1);
+                bool reachable = combat->CombatState_CheckCoverSafe(location->direction, coverPosition, target, 1);
                 if (!reachable && state != 7)
                 {
-                    actor->FUN_006f8ce0();
-                    FUN_007ab580();
+                    actor->Actor_StopMoving();
+                    CombatProcedure_ClearLookAtTarget();
                     state = 7;
                     holding.Start(2.0f);
                     changed = true;
@@ -18370,10 +18384,10 @@ void CoverProcedure::FUN_007d7bf0()
         location->occupied = false;
         CombatUtilities_CalculateCoverPositions(manager, location, coverPosition, firePosition);
         lookPosition = firePosition;
-        float height = manager->active ? actor->FUN_006fb050(false) : actor->FUN_006f5de0();
+        float height = manager->active ? actor->Actor_GetSneakHeight(false) : actor->Actor_GetHeight();
         lookPosition.z = height * 0.75 + lookPosition.z;
         Request request;
-        actor->FUN_006f8ba0(request, coverPosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
+        actor->Actor_BuildRequest(request, coverPosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
         if (!actor->FUN_00702d60(&request))
         {
             Fail("Cannot setup path to Cover position");
@@ -18382,30 +18396,30 @@ void CoverProcedure::FUN_007d7bf0()
         state = 6;
         if (location->FUN_007d79d0())
             FUN_007ab550(lookPosition, 3);
-        FUN_007ab530(3);
+        CombatProcedure_SetMoveMode(3);
         break;
     }
     case 1: {
         if (!actor->FUN_006f7770())
         {
-            if (combat->GetStamp().GetElapsedTime() > 0.5 && actor->FUN_006f7790() < *DAT_00f5f4d4.FUN_00401eb0())
+            if (combat->GetStamp().GetElapsedTime() > 0.5 && actor->Actor_GetCurrentAmmoClipPercent() < *DAT_00f5f4d4.Setting_GetFloat())
             {
-                actor->FUN_006f7750();
+                actor->QueueReload();
             }
             else if (wait.FUN_0073bc30())
             {
                 Request request;
-                actor->FUN_006f8ba0(request, firePosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
+                actor->Actor_BuildRequest(request, firePosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
                 if (!actor->FUN_00702d60(&request))
                 {
                     Fail("Cannot setup path to Fire position");
                     return;
                 }
                 if (location->FUN_007d79d0())
-                    FUN_007ab580();
+                    CombatProcedure_ClearLookAtTarget();
                 FUN_007ab550(target->GetAim(), 1);
                 state = 2;
-                FUN_007ab530(canFire && active ? 2 : 1);
+                CombatProcedure_SetMoveMode(canFire && active ? 2 : 1);
             }
         }
         break;
@@ -18419,7 +18433,7 @@ void CoverProcedure::FUN_007d7bf0()
         if (actor->FUN_006f8d70())
         {
             state = 3;
-            FUN_007ab580();
+            CombatProcedure_ClearLookAtTarget();
             outWait.Start(manager->style->FUN_007d7910());
         }
         break;
@@ -18429,18 +18443,18 @@ void CoverProcedure::FUN_007d7bf0()
         if (stamp.Get() > wait.GetStart())
         {
             state = 4;
-            firing.Start(manager->style->FUN_007d7970());
+            firing.Start(manager->style->TESCombatStyle_GetRandomCoverFireTimer());
             blocked.Reset();
         }
         else if (outWait.FUN_0073bc30())
         {
-            combat->FUN_007b0d80(0);
+            combat->CombatState_ClearCoverLocation(0);
             Fail("Waited out of cover without firing");
             return;
         }
         else if (outWait.GetElapsedTime() > 2.0 && !combat->isGroup && group->FUN_007a2b40(target))
         {
-            combat->FUN_007b0d80(0);
+            combat->CombatState_ClearCoverLocation(0);
             Fail("Waited out of cover and group member has LOS on target");
             return;
         }
@@ -18450,7 +18464,7 @@ void CoverProcedure::FUN_007d7bf0()
                 blocked.Start(2.0f);
             else if (blocked.FUN_0073bc30())
             {
-                combat->FUN_007b0d80(1);
+                combat->CombatState_ClearCoverLocation(1);
                 Fail("Waited out of cover but was blocked");
                 return;
             }
@@ -18458,17 +18472,17 @@ void CoverProcedure::FUN_007d7bf0()
         break;
     }
     case 4: {
-        float attackTime = actor->FUN_006f7790();
-        if (attackTime < *DAT_00f5f4e0.FUN_00401eb0() || actor->FUN_006f7770() || firing.FUN_0073bc30())
+        float attackTime = actor->Actor_GetCurrentAmmoClipPercent();
+        if (attackTime < *DAT_00f5f4e0.Setting_GetFloat() || actor->FUN_006f7770() || firing.FUN_0073bc30())
         {
             Request request;
-            actor->FUN_006f8ba0(request, coverPosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
+            actor->Actor_BuildRequest(request, coverPosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
             if (!actor->FUN_00702d60(&request))
             {
                 Fail("Cannot setup path to move back to Cover position");
                 return;
             }
-            FUN_007ab530(canFire && active ? 2 : 1);
+            CombatProcedure_SetMoveMode(canFire && active ? 2 : 1);
             state = 5;
         }
         break;
@@ -18482,9 +18496,9 @@ void CoverProcedure::FUN_007d7bf0()
         if (actor->FUN_006f8d70())
         {
             state = 1;
-            FUN_007ab580();
-            FUN_007ab530(2);
-            wait.Start(manager->style->FUN_007d78b0());
+            CombatProcedure_ClearLookAtTarget();
+            CombatProcedure_SetMoveMode(2);
+            wait.Start(manager->style->TESCombatStyle_GetRandomCoverWaitTimer());
         }
         else
         {
@@ -18494,7 +18508,7 @@ void CoverProcedure::FUN_007d7bf0()
                 state = 6;
                 if (location->FUN_007d79d0())
                     FUN_007ab550(lookPosition, 3);
-                FUN_007ab530(1);
+                CombatProcedure_SetMoveMode(1);
             }
         }
         break;
@@ -18509,8 +18523,8 @@ void CoverProcedure::FUN_007d7bf0()
         if (actor->FUN_006f8d70())
         {
             state = 1;
-            FUN_007ab530(2);
-            wait.Start(manager->style->FUN_007d78b0());
+            CombatProcedure_SetMoveMode(2);
+            wait.Start(manager->style->TESCombatStyle_GetRandomCoverWaitTimer());
         }
         break;
     }
@@ -18518,18 +18532,18 @@ void CoverProcedure::FUN_007d7bf0()
         if (evaluated && !changed)
         {
             Request request;
-            actor->FUN_006f8ba0(request, coverPosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
+            actor->Actor_BuildRequest(request, coverPosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
             if (!actor->FUN_00702d60(&request))
             {
                 Fail("Cannot setup path to move back to Cover position");
                 return;
             }
-            FUN_007ab530(canFire && active ? 2 : 1);
+            CombatProcedure_SetMoveMode(canFire && active ? 2 : 1);
             state = 5;
         }
         else if (holding.FUN_0073bc30())
         {
-            combat->FUN_007b0d80(0);
+            combat->CombatState_ClearCoverLocation(0);
             Fail("Target has LOS on Cover position");
             return;
         }
@@ -18540,7 +18554,7 @@ void CoverProcedure::FUN_007d7bf0()
             Point delta(actorPos.x - targetPos.x, actorPos.y - targetPos.y, actorPos.z - targetPos.z);
             if (delta.FUN_0046c090() < 262144.0)
             {
-                combat->FUN_007b0d80(0);
+                combat->CombatState_ClearCoverLocation(0);
                 Fail("Target has LOS on Cover position");
             }
         }
@@ -18735,16 +18749,16 @@ struct Actor {
     virtual void V2ac(NiPoint3* p);
     unsigned int FUN_006f58b0();
 };
-float __cdecl FUN_007b8c50(Actor* a, Actor* b, int c);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor* a, Actor* b, int c);
 struct Self {
     char pad0[0x5c];
     float m5c;
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    bool FUN_007d2d40();
+    bool CombatProcedureAttackMelee_IsTargetMovingAway();
 };
 // pdb: CombatProcedureAttackMelee::IsTargetMovingAway | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_seq, medium
-bool Self::FUN_007d2d40()
+bool Self::CombatProcedureAttackMelee_IsTargetMovingAway()
 {
     NiPoint3 off = DAT_0108ec68;
     if (CombatProcedure_GetTarget() && (CombatProcedure_GetTarget()->FUN_006f58b0() & 0xf)) {
@@ -18752,7 +18766,7 @@ bool Self::FUN_007d2d40()
         off.z = 0.0f;
         NiPoint3 p = *CombatProcedure_GetTarget()->V1f4() + off;
         if (m5c < 0.0f)
-            m5c = FUN_007b8c50(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
+            m5c = CombatUtilities_GetDistanceBetweenFacingActors(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
         float r = m5c;
         NiPoint3 d = *FUN_007ab510()->V1f4() - p;
         float lenSq = d.SqrLength();
@@ -18764,7 +18778,7 @@ bool Self::FUN_007d2d40()
 
 // @f3 0x007c74a0
 namespace n7c74a0 {
-struct Mem { void* FUN_0086b930(unsigned int n); void FUN_0086ba60(void* p); };
+struct Mem { void* MemoryManager_Allocate(unsigned int n); void MemoryManager_Deallocate(void* p); };
 extern Mem DAT_01090a78;
 struct NiPoint3 { float x, y, z; };
 extern NiPoint3 DAT_0108ec68;
@@ -18840,8 +18854,8 @@ struct Ref {
 struct Ctrl {
     Ctrl(Ref* r);
     char pad[0x1c];
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Proc {
     Proc(Form* f, Ref* r, int c, NiPoint3 pt, float a, float b);
@@ -19047,12 +19061,12 @@ struct Proc {
     char pade0[0x18];
     int mf8;
     char padfc[0x144 - 0xfc];
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 // pdb: Projectile::SpawnProjectileInInventory | Projectile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apProjectileBase, apShooter, apTarget, apFromWeapon
-Proc* __cdecl FUN_007c74a0(Form* f, Ref* r, int c, int d)
+Proc* __cdecl Projectile_SpawnProjectileInInventory(Form* f, Ref* r, int c, int d)
 {
     Proc* res = 0;
     if (f && (f->m60 & 0xf0000) == 0x20000) {
@@ -19483,8 +19497,8 @@ struct IPRef {
     bool IsStoppedRef() { return (flags & 0x820) != 0; }
     bool IsFlag23() { return (flags >> 23) & 1; }
     unsigned int GetFlags() { return flags; }
-    void FUN_0071c930(struct IPLoadedProjectile* obj);
-    void FUN_007793c0(int id, float value, int arg);
+    void Actor_HitMe_2(struct IPLoadedProjectile* obj);
+    void PlayerCharacter_AddPlayerAction(int id, float value, int arg);
 };
 
 struct IPItemForm {
@@ -19583,8 +19597,8 @@ struct IPHitList {
 
 struct IPLoadedProjectile {
     IPLoadedProjectile();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     int unk00;
     int unk04;
     int unk08;
@@ -19760,7 +19774,7 @@ extern IPRef* DAT_0108d030;
 extern int DAT_0108d0a0;
 }
 namespace N7ce6e0 { void __cdecl FalloutAudio_MysteriousStrangerKillsTarget(); }
-void __cdecl FUN_007c41c0(IPLoadedProjectile* obj, int a, IPRef* target, int b, struct IPProjectile* proj);
+void __cdecl HitData_InitializeHitData_2(IPLoadedProjectile* obj, int a, IPRef* target, int b, struct IPProjectile* proj);
 
 struct IPProjectile {
     virtual void vp000();
@@ -19922,15 +19936,15 @@ struct IPProjectile {
     IPRef* GetShooter() { return shooter; }
     IPProjForm* GetF0() { return unkF0; }
     bool IsStopped() { return (flags & 0x820) != 0; }
-    void FUN_007c7870(IPRef* target, int arg);
+    void Projectile_CombatHit(IPRef* target, int arg);
     void FUN_007cce80(IPRef* target, IPVec3* pos, IPVec3* normal, IPItemSub* sub, int arg);
-    void FUN_007c8be0(IPVec3 pos, IPVec3 origin, IPItemSub* sub);
-    bool FUN_007ce6e0();
+    void Projectile_ApplyImpactForce(IPVec3 pos, IPVec3 origin, IPItemSub* sub);
+    bool Projectile_ProcessImpacts();
 };
 
 
 // pdb: Projectile::ProcessImpacts | Projectile.obj | fnv360_0822_retail, vtable, medium
-bool IPProjectile::FUN_007ce6e0()
+bool IPProjectile::Projectile_ProcessImpacts()
 {
     bool processed = false;
     bool inverse = false;
@@ -19949,7 +19963,7 @@ bool IPProjectile::FUN_007ce6e0()
                 if (GetShooter() && GetShooter()->IsActor() && aTarget->IsActor() && !GetShooter()->IsStoppedRef())
                 {
                     inverse = !aTarget->CheckFlag(0);
-                    FUN_007c7870(aTarget, 0);
+                    Projectile_CombatHit(aTarget, 0);
                 }
                 else
                 {
@@ -19965,16 +19979,16 @@ bool IPProjectile::FUN_007ce6e0()
                     {
                         IPRef* actor = aTarget;
                         IPContactHelper helper(new IPLoadedProjectile());
-                        FUN_007c41c0(helper.Get(), 0, actor, 0, this);
+                        HitData_InitializeHitData_2(helper.Get(), 0, actor, 0, this);
                         inverse = !actor->CheckFlag(0);
-                        actor->FUN_0071c930(helper.Get());
+                        actor->Actor_HitMe_2(helper.Get());
                     }
                     else
                     {
                         hit->reference->ApplyTime(delay, 0);
                     }
                     if (aTarget->IsFlag23() && GetShooter() == N7ce6e0::DAT_0107a104)
-                        N7ce6e0::DAT_0107a104->FUN_007793c0(10, N7ce6e0::DAT_00dc8368, 0);
+                        N7ce6e0::DAT_0107a104->PlayerCharacter_AddPlayerAction(10, N7ce6e0::DAT_00dc8368, 0);
                 }
                 if (oldState != aTarget->GetStateKey())
                     aChanged = true;
@@ -19990,7 +20004,7 @@ bool IPProjectile::FUN_007ce6e0()
                             N7ce6e0::FalloutAudio_MysteriousStrangerKillsTarget();
                         IPItemSub* sub = hit->item ? hit->item->GetSub() : 0;
                         FUN_007cce80(aTarget, &hit->position, &hit->normal, sub, hit->unk20);
-                        FUN_007c8be0(hit->position, posFC, sub);
+                        Projectile_ApplyImpactForce(hit->position, posFC, sub);
                     }
                 }
             }
@@ -20009,7 +20023,7 @@ struct NiPoint3 { float x, y, z; };
 struct Snd {
     int a, b, c;
     void FUN_005b37f0(NiPoint3* p);
-    void FUN_00bd00c0(int);
+    void BSSoundHandle_Play(int);
 };
 struct Mgr { void FUN_00bcfc40(Snd* out, const char* name, int flags, void* src); };
 extern Mgr* DAT_011790c8;
@@ -20020,7 +20034,7 @@ struct Checker { bool TESDataHandler_IsFormIDCreated(int); };
 extern Checker* DAT_0106cdcc;
 extern unsigned int DAT_00f79e58;
 int __cdecl FUN_00541960(int);
-void __cdecl FUN_008d7c10(void*, unsigned int, int, int);
+void __cdecl bhkWorld_SetGroup(void*, unsigned int, int, int);
 inline int Arg(const volatile int& x) { return x; }
 inline bool Bit(unsigned int f, int n) { return (f >> n) & 1; }
 extern float flt_00f60564;
@@ -20165,15 +20179,15 @@ struct Obj {
     Obj* ff8;
     char padfc[0x44];
     bool f140;
-    void FUN_007c8650();
-    void FUN_007c7660();
-    void FUN_004eeae0(NiPoint3*);
-    void FUN_007cb030(float);
-    void FUN_007c1e80(float dt);
+    void Projectile_Kill();
+    void Projectile_UpdateInInventory();
+    void TESObjectREFR_SetLocationOnReference(NiPoint3*);
+    void Projectile_CheckExplosion(float);
+    void GrenadeProjectile_UpdateProjectile(float dt);
 };
 // pdb: GrenadeProjectile::UpdateProjectile | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDelta
-void Obj::FUN_007c1e80(float dt)
+void Obj::GrenadeProjectile_UpdateProjectile(float dt)
 {
     if (Bit(f8, 5))
         return;
@@ -20182,7 +20196,7 @@ void Obj::FUN_007c1e80(float dt)
         DAT_00f79e58 = (DAT_00f79e58 + 1) & 0xffff;
         if (!DAT_00f79e58)
             DAT_00f79e58 = 10;
-        FUN_008d7c10(V1D0(), DAT_00f79e58, 1, 0);
+        bhkWorld_SetGroup(V1D0(), DAT_00f79e58, 1, 0);
         f140 = true;
         if (f1c && f1c->f88)
         {
@@ -20194,20 +20208,20 @@ void Obj::FUN_007c1e80(float dt)
                 Snd s;
                 DAT_011790c8->FUN_00bcfc40(&s, name, 0x102, d);
                 s.FUN_005b37f0(V1F4());
-                s.FUN_00bd00c0(0);
+                s.BSSoundHandle_Play(0);
             }
         }
     }
     Ref* r = f1c;
     float lim = Bit(r->f60, 2) && r->f7c > 0.0f ? flt_00f60564 : flt_00f60558;
     if (lim != 0.0f && fd0 > lim && DAT_0106cdcc->TESDataHandler_IsFormIDCreated(Arg(fc)))
-        FUN_007c8650();
+        Projectile_Kill();
     if (Bit(fc0, 10) && ff8)
     {
-        FUN_007c7660();
-        FUN_004eeae0(ff8->V1F4());
+        Projectile_UpdateInInventory();
+        TESObjectREFR_SetLocationOnReference(ff8->V1F4());
     }
-    FUN_007cb030(dt);
+    Projectile_CheckExplosion(dt);
 }
 }
 
@@ -20218,7 +20232,7 @@ struct Buffer
 {
     virtual unsigned char Version();
     void FUN_006e0750(void* dst, unsigned int size);
-    bool FUN_006e06d0(void* out);
+    bool BGSLoadGameBuffer_LoadFormID_2(void* out);
 };
 struct RefObject
 {
@@ -20237,7 +20251,7 @@ struct Request : RefObject
     virtual void v18();
     virtual void Load(Buffer*);
 };
-Request* __cdecl FUN_00601220(unsigned int kind);
+Request* __cdecl PathingRequest_CreatePathingRequest(unsigned int kind);
 extern void* __cdecl FUN_0089eb90(unsigned int bytes);
 struct ObjectResolver
 {
@@ -20254,7 +20268,7 @@ struct ObjectResolver
     unsigned char flags26;
     unsigned char unk27;
     int unk28;
-    void* FUN_005fcbf0();
+    void* PathingLocation_GetBestNavMeshInfo();
 };
 struct Node
 {
@@ -20283,7 +20297,7 @@ struct FUN_006062f0 : RefObject
     int unk38;
     int unk3C;
     int unk40;
-    void FUN_00606470(Buffer*);
+    void PathingSolution_LoadGame(Buffer*);
     unsigned int GetCount() { return count; }
     Node* GetAt(unsigned int index) { return &nodes[index]; }
 };
@@ -20372,7 +20386,7 @@ struct Actor
     unsigned int refID;
     unsigned int GetFormID() { return refID; }
 };
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 void __cdecl FUN_00887da0(const char* format, ...);
 struct Handler
@@ -20409,8 +20423,8 @@ struct Handler
     virtual void v74();
     virtual void v78();
     virtual void Load(Buffer*);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Mover;
 struct FUN_007e9180 : Handler
@@ -20529,11 +20543,11 @@ struct Mover
     unsigned int timeStamp;
     unsigned int field80;
     unsigned int field84;
-    void FUN_007dea70(Buffer* buffer);
+    void ActorMover_LoadGame(Buffer* buffer);
 };
 // pdb: ActorMover::LoadGame | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Mover::FUN_007dea70(Buffer* buffer)
+void Mover::ActorMover_LoadGame(Buffer* buffer)
 {
     buffer->FUN_006e0750(&movement40, 2);
     buffer->FUN_006e0750(&movement42, 2);
@@ -20562,23 +20576,23 @@ void Mover::FUN_007dea70(Buffer* buffer)
     }
     if (buffer->Version() >= 7)
         location.Load(buffer);
-    buffer->FUN_006e06d0(&reference);
+    buffer->BGSLoadGameBuffer_LoadFormID_2(&reference);
     unsigned char uiStaleFlags = 0;
     buffer->FUN_006e0750(&uiStaleFlags, 1);
     if (uiStaleFlags & 1)
     {
         unsigned char uiRequestKind = 0;
         buffer->FUN_006e0750(&uiRequestKind, 1);
-        request = FUN_00601220(uiRequestKind);
+        request = PathingRequest_CreatePathingRequest(uiRequestKind);
         request->Load(buffer);
     }
     if (uiStaleFlags & 2)
     {
         path = new Solution;
-        path->FUN_00606470(buffer);
+        path->PathingSolution_LoadGame(buffer);
         for (unsigned int index = 0; index < path->GetCount(); ++index)
         {
-            if (path->GetAt(index)->Valid() && !path->GetAt(index)->Data()->FUN_005fcbf0())
+            if (path->GetAt(index)->Valid() && !path->GetAt(index)->Data()->PathingLocation_GetBestNavMeshInfo())
             {
                 FUN_00887da0("PATHFINDING: Actor %s (0x%08x) is using a stale path (the navmesh changed), forcing a failure",
                              actor->GetName(), actor->GetFormID());
@@ -20963,15 +20977,15 @@ struct Actor
 
 struct Controller
 {
-    void FUN_007b0fa0(int);
+    void CombatState_BoostConfidence(int);
     void FUN_007ac7c0();
-    void FUN_007ace80(const WorldLocation* location, int type);
+    void CombatState_ReachedDestination(const WorldLocation* location, int type);
 };
 
 struct Movement
 {
-    int FUN_007a5910(Actor* actor, NiPoint3* position, float radius, int nodes, int flags);
-    int FUN_007a4730(Actor* actor, int flags);
+    int CombatGroup_CreateMovementAvoidNodeArray(Actor* actor, NiPoint3* position, float radius, int nodes, int flags);
+    int CombatGroup_CreateFleeAvoidNodeArray(Actor* actor, int flags);
 };
 
 struct CombatContext
@@ -21023,12 +21037,12 @@ struct CombatContext
 
 struct CombatManager
 {
-    void FUN_0079d080(CombatContext* context, int a, int b, int c);
+    void CombatDialogueManager_StartDialogue_2(CombatContext* context, int a, int b, int c);
 };
 
 struct AvoidSearch
 {
-    int FUN_007b7300(NiPoint3* position, Actor* actor, float radius);
+    int CombatThreatMap_CreateAvoidNodeArray(NiPoint3* position, Actor* actor, float radius);
 };
 
 struct ProcessGlobals
@@ -21058,14 +21072,14 @@ struct CombatProcedureEvade
     int location;
 
     Actor* FUN_007ab510();
-    void FUN_007ab530(int);
+    void CombatProcedure_SetMoveMode(int);
     void SetFailed(const char* text) { statusText = text; status = 1; }
     void SetDone() { status = 2; }
-    void FUN_007d9f60();
+    void CombatProcedureEvade_Update();
 };
 
 // pdb: CombatProcedureEvade::Update | CombatProcedureEvade.obj | fnv360_0822_retail, vtable, medium
-void CombatProcedureEvade::FUN_007d9f60()
+void CombatProcedureEvade::CombatProcedureEvade_Update()
 {
     Actor* actor = FUN_007ab510();
     Controller* pController = context->GetController();
@@ -21083,22 +21097,22 @@ void CombatProcedureEvade::FUN_007d9f60()
         switch (location)
         {
         case 14: {
-            DAT_0108c7a8->FUN_0079d080(context, 2, 5, 1);
+            DAT_0108c7a8->CombatDialogueManager_StartDialogue_2(context, 2, 5, 1);
             fleeRequest.SetUnkB0(128.0f);
             NiPoint3 targetPosition;
             if (!actor->FUN_006f8b80(&targetPosition))
                 fleeRequest.SetNoDestination();
             else
                 fleeRequest.SetDestination(PathingLocation(targetPosition, (TESObjectREFR*)actor));
-            destination = DAT_0108c988->GetAvoidSearch()->FUN_007b7300(&actorPosition, actor, -1.0f);
-            destination = context->GetMovement()->FUN_007a5910(actor, &actorPosition, 384.0f, destination, 0);
+            destination = DAT_0108c988->GetAvoidSearch()->CombatThreatMap_CreateAvoidNodeArray(&actorPosition, actor, -1.0f);
+            destination = context->GetMovement()->CombatGroup_CreateMovementAvoidNodeArray(actor, &actorPosition, 384.0f, destination, 0);
             break;
         }
         case 10:
         case 12:
             fleeRequest.SetUnkB0(DAT_00f5f7e4);
             fleeRequest.SetNoDestination();
-            destination = context->GetMovement()->FUN_007a4730(actor, 0);
+            destination = context->GetMovement()->CombatGroup_CreateFleeAvoidNodeArray(actor, 0);
             break;
         }
         fleeRequest.FUN_005f1490(destination);
@@ -21109,7 +21123,7 @@ void CombatProcedureEvade::FUN_007d9f60()
             break;
         }
         state = 1;
-        FUN_007ab530(3);
+        CombatProcedure_SetMoveMode(3);
         break;
     }
     case 1:
@@ -21120,7 +21134,7 @@ void CombatProcedureEvade::FUN_007d9f60()
                 switch (location)
                 {
                 case 12:
-                    pController->FUN_007b0fa0(0);
+                    pController->CombatState_BoostConfidence(0);
                     break;
                 }
             }
@@ -21129,7 +21143,7 @@ void CombatProcedureEvade::FUN_007d9f60()
         }
         else if (actor->FUN_006f8d70())
         {
-            pController->FUN_007ace80(&actor->TESObjectREFR_GetWorldLocation(), location);
+            pController->CombatState_ReachedDestination(&actor->TESObjectREFR_GetWorldLocation(), location);
             SetDone();
         }
         break;
@@ -21171,7 +21185,7 @@ struct PLoc
     PLoc& operator=(const PLoc& other);
     void* GetCell() const;
     Vec3 GetPos() { return pos; }
-    void FUN_005fda30(int a);
+    void PathingLocation_ResolveNavMeshInfo(int a);
     bool IsValid();
 };
 
@@ -21405,10 +21419,10 @@ struct ActorV
     int m_14;
     int m_18;
     ProjBase* m_1c;
-    bool FUN_006f9b30(void* player);
-    void FUN_006f67a0();
+    bool Actor_IsFollowing_2(void* player);
+    void Actor_InitiateMovementBlockedPackage();
     int FUN_007650b0();
-    float FUN_006f9ef0();
+    float Actor_GetWidth();
     ProjBase* GetProj() { return m_1c; }
 };
 
@@ -21456,7 +21470,7 @@ void Tgt13::FUN_007de400()
     iAB = false;
     if (spReq.Get() == 0)
         return;
-    if (actor->FUN_006f9b30(DAT_0107a104))
+    if (actor->Actor_IsFollowing_2(DAT_0107a104))
     {
         if (handler != 0)
         {
@@ -21466,7 +21480,7 @@ void Tgt13::FUN_007de400()
                 {
                     if (!((PathSol*)pCurrentPathingSolution.Get())->IsDone())
                     {
-                        actor->FUN_006f67a0();
+                        actor->Actor_InitiateMovementBlockedPackage();
                         return;
                     }
                 }
@@ -21491,7 +21505,7 @@ void Tgt13::FUN_007de400()
                 iAB = true;
         }
         PLoc aLoc4(actor);
-        aLoc4.FUN_005fda30(0);
+        aLoc4.PathingLocation_ResolveNavMeshInfo(0);
         if (!aLoc4.IsValid())
             iAB = true;
     }
@@ -21501,7 +21515,7 @@ void Tgt13::FUN_007de400()
         solution4.AssignPathingLocation(((Req*)spReq.Get())->GetEnd());
         solution4.SetEnd(actor);
         solution4.SetRadius(10.0f);
-        solution4.SetSpeed((float)(actor->FUN_006f9ef0() * (double)0.6f));
+        solution4.SetSpeed((float)(actor->Actor_GetWidth() * (double)0.6f));
         solution4.SetActor(actor);
         solution4.SetByteAtOffset9B(1);
         solution4.SetFlagA3(true);
@@ -21517,7 +21531,7 @@ void Tgt13::FUN_007de400()
                 {
                     float iB2;
                     iB2 = 128.0f;
-                    if (actor->FUN_006f9ef0() * (double)0.5f > 100.0)
+                    if (actor->Actor_GetWidth() * (double)0.5f > 100.0)
                         iB2 = DAT_01032adc;
                     float i4;
                     i4 = bB4.GetTotalPathLength();
@@ -21553,8 +21567,8 @@ void Tgt13::FUN_007de400()
 // @f3 0x007d08a0
 namespace n7d08a0 {
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 struct Player;
@@ -21582,17 +21596,17 @@ struct Cmd {
     int value;
     void* object;
     float armor, health, overridePoints;
-    void FUN_007cf210();
-    Cmd() { FUN_007cf210(); }
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    void VATS_COMMAND_Initialize();
+    Cmd() { VATS_COMMAND_Initialize(); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 __forceinline Cmd* Pass(Cmd* c) { return c; }
 struct Point2 { float x, y; Point2(float ax, float ay) : x(ax), y(ay) {} };
 struct Effect { char pad[0x18]; unsigned int flags; };
 void ImageSpaceModifierInstance_Stop(Effect* effect);
-Effect* FUN_004c2ac0(float a, float b, float c, float d, float e, const Point2& size, float f);
-void FUN_0064de10(int mode);
+Effect* ImageSpaceModifierInstanceRB_Constructor(float a, float b, float c, float d, float e, const Point2& size, float f);
+void HUDMainMenu_SetMenuMode(int mode);
 struct FUN_007d08a0_Obj {
     Cmd* item;
     void* next;
@@ -21603,7 +21617,7 @@ struct FUN_007d08a0_Obj {
     char pad30[0x3c - 0x30];
     int unk3c, unk40, unk44;
     __forceinline bool IsEmpty() { return !next && !item; }
-    void FUN_007d0630();
+    void VATS_ClearCommandList();
     void FUN_0061c430(Cmd* const& cmd);
     void FUN_007d08a0();
     static __forceinline Cmd* NewCmd() { Cmd* cmd = new Cmd; cmd->action = 15; cmd->success = true; cmd->target = DAT_0107a104; return cmd; }
@@ -21612,7 +21626,7 @@ struct FUN_007d08a0_Obj {
 void FUN_007d08a0_Obj::FUN_007d08a0() {
     if (state) {
         if ((DAT_0108d028 == 0.0f || !IsEmpty()) && (IsEmpty() || item->action != 15)) {
-            FUN_007d0630();
+            VATS_ClearCommandList();
             DAT_0108d028 = DAT_00f5fe04.value;
             DAT_01090ba0.BSTimer_SetGlobalTimeMultiplier(1.0f, 0);
         }
@@ -21640,22 +21654,23 @@ void FUN_007d08a0_Obj::FUN_007d08a0() {
             ImageSpaceModifierInstance_Stop(effectB);
             effectB = 0;
         }
-        effectB = FUN_004c2ac0(0.0f, DAT_00f5fe1c.value, DAT_00f5fe28.value, DAT_00f5fe34.value, DAT_00f5fe40.value, Point2(0.5f, 0.5f), 0.0f);
+        effectB = ImageSpaceModifierInstanceRB_Constructor(0.0f, DAT_00f5fe1c.value, DAT_00f5fe28.value, DAT_00f5fe34.value, DAT_00f5fe40.value, Point2(0.5f, 0.5f), 0.0f);
         if (effectB)
             effectB->flags |= 1;
         DAT_0116f214 = false;
         state = 4;
     }
-    FUN_0064de10(4);
+    HUDMainMenu_SetMenuMode(4);
 }
 }
 
 // @f3 0x007c9d80
+// name: medium confidence, the symbol link and a separate reading agree
 namespace P7c9d80 {
 
 extern const char DAT_00db3438[];
 
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 struct NiPoint3 { float x, y, z; };
@@ -21814,7 +21829,7 @@ struct SoundHandle {
     SoundHandle& operator=(const SoundHandle& o) { id = o.id; flag04 = o.flag04; state = o.state; return *this; }
     void FUN_005b37f0(const float* pos);
     void FUN_00bd0470(void* node);
-    void FUN_00bd00c0(int play);
+    void BSSoundHandle_Play(int play);
 };
 
 struct SoundManager { SoundHandle FUN_00bcfc40(const char* name, int flags, SoundForm* form); };
@@ -22529,9 +22544,9 @@ struct Projectile : Ref {
     void SetDelay(float d) { delay = d; }
     void FUN_007c1640();
     void FUN_007c8050(void* object);
-    void FUN_004ebde0(void* effect);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    void TESObjectREFR_SetOwner(void* effect);
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct FUN_007c44c0 : Projectile {
@@ -22558,13 +22573,13 @@ struct FUN_005a1e00 {
     int unk14;
     int unk18;
     FUN_005a1e00(Ref* owner);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
-struct ParentRef { void FUN_00798630(Projectile* projectile); };
+struct ParentRef { void CombatController_FiredProjectile(Projectile* projectile); };
 
-struct ProjectileManager { void FUN_007b6ef0(Projectile* projectile); };
+struct ProjectileManager { void CombatThreatMap_AddThreat_2(Projectile* projectile); };
 struct ProcessLists {
     int unk00;
     int unk04;
@@ -22582,7 +22597,7 @@ float __cdecl FUN_0090d870(float a, float b);
 
 // pdb: Projectile::Launch | Projectile.obj | fnv360_0822_retail, uconst, low
 // pdb params: apProjectileBase, apShooter, apShooterCombatController, apFromWeapon, aOrigin, afZAngle, afXAngle, apPickCache, apHomingTarget, abAlwaysHit, abDoNoDamage, afSpreadHeading, afSpreadLooking, apParentCell
-Projectile* __cdecl FUN_007c9d80(BGSProjectile* ammo, Ref* owner, ParentRef* parent, TESObjectWEAP* weapon,
+Projectile* __cdecl Projectile_Launch(BGSProjectile* ammo, Ref* owner, ParentRef* parent, TESObjectWEAP* weapon,
                                  NiPoint3 position, float yaw, float pitch, void* source, int word100,
                                  bool flag1000, bool flag20000, float range, float speed, void* extra)
 {
@@ -22632,13 +22647,13 @@ Projectile* __cdecl FUN_007c9d80(BGSProjectile* ammo, Ref* owner, ParentRef* par
         {
             void* effect = FUN_00508e40(6);
             if (effect)
-                projectile->FUN_004ebde0(effect);
+                projectile->TESObjectREFR_SetOwner(effect);
             if (weapon->IsThrown())
                 projectile->SetDelay(
                     FUN_0090d870(1.0f, DAT_00f605d0 + DAT_00f605dc * DAT_0107a104->throwDelayScale));
         }
         if (parent)
-            parent->FUN_00798630(projectile);
+            parent->CombatController_FiredProjectile(projectile);
         if (word100)
             projectile->word100 = word100;
         if (flag1000)
@@ -22655,11 +22670,11 @@ Projectile* __cdecl FUN_007c9d80(BGSProjectile* ammo, Ref* owner, ParentRef* par
                 DAT_011790c8->FUN_00bcfc40(ammo->GetSound()->GetName(), 0x40000012, ammo->GetSound());
             projectile->sound.FUN_005b37f0(owner->GetSoundPosition());
             projectile->sound.FUN_00bd0470(projectile->GetNiNode());
-            projectile->sound.FUN_00bd00c0(1);
+            projectile->sound.BSSoundHandle_Play(1);
         }
     }
     if (projectile)
-        DAT_0108c988->projectiles->FUN_007b6ef0(projectile);
+        DAT_0108c988->projectiles->CombatThreatMap_AddThreat_2(projectile);
     return projectile;
 }
 
@@ -22674,7 +22689,7 @@ struct Ptr {
     Ptr(const Ptr& v) : p(v.p) { if (p) InterlockedIncrement(&p->count); }
     ~Ptr() { if (p && !InterlockedDecrement(&p->count)) p->DeleteThis(); }
 };
-struct Heap { void* FUN_0086b930(unsigned int bytes); };
+struct Heap { void* MemoryManager_Allocate(unsigned int bytes); };
 extern Heap DAT_01090a78;
 struct Owner;
 struct Package { char pad[0x26]; unsigned char type; };
@@ -22705,9 +22720,9 @@ struct Actor {
     virtual void v2c0(); virtual void v2c4(float f);
     int unk04[(0x3c - 4) / 4];
     Package* package;
-    bool FUN_006fae90();
+    bool Actor_CanMove();
 };
-struct Player { bool FUN_0076c8e0(); };
+struct Player { bool PlayerCharacter_IsSleepingorResting(); };
 extern Player* DAT_0107a104;
 struct FUN_007e5400 {
     virtual ~FUN_007e5400();
@@ -22718,7 +22733,7 @@ struct FUN_007e5400 {
     virtual bool IsValid();
     unsigned int unk04[(0xe4 - 4) / 4];
     FUN_007e5400(Actor*, Owner*, Ptr, int);
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
 };
 struct Owner {
     int unk00[0x24 / 4];
@@ -22739,10 +22754,10 @@ bool Owner::FUN_007df5a0(float f, int n)
     if (actor->GetCurrent() && actor->GetCurrent()->FUN_0045c3f0())
         unk78 = true;
     bool result;
-    bool ok = actor->FUN_006fae90() && !actor->v214();
+    bool ok = actor->Actor_CanMove() && !actor->v214();
     if (ok) {
         Package* p = actor->package;
-        bool special = p && p->type == 6 && !DAT_0107a104->FUN_0076c8e0();
+        bool special = p && p->type == 6 && !DAT_0107a104->PlayerCharacter_IsSleepingorResting();
         if (!special) {
             state = 6;
             actor->v2c4(f);
@@ -22809,11 +22824,11 @@ struct Model;
 struct ModelVT { void* unk[0x98 / 4]; void* (__thiscall* GetOwner)(Model*); };
 struct Model { ModelVT* vt; Flags FUN_00424270(); };
 struct Entry { char pad[0x10]; Model* model; };
-Entry* __cdecl FUN_00477d90(void*);
+Entry* __cdecl FindFirstCollisionObject(void*);
 struct Ref;
 struct RefVT { void* unk[0x1d0 / 4]; void* (__thiscall* GetKey)(Ref*); };
 struct Ref { RefVT* vt; };
-struct Player : Ref { void* FUN_0076ff40(int); };
+struct Player : Ref { void* PlayerCharacter_Get3D_2(int); };
 extern Player* DAT_0107a104;
 struct Target { char pad[0x60]; unsigned int flags;
     unsigned int GetMode() { return flags & 0xf0000; }
@@ -22828,15 +22843,15 @@ __forceinline unsigned int GetType(Shape* shape) {
 }
 __forceinline bool HasOwner(Ref* ref) {
     void* key = ref ? ref->vt->GetKey(ref) : 0;
-    if (ref == DAT_0107a104) key = DAT_0107a104->FUN_0076ff40(0);
-    Entry* entry = FUN_00477d90(key);
+    if (ref == DAT_0107a104) key = DAT_0107a104->PlayerCharacter_Get3D_2(0);
+    Entry* entry = FindFirstCollisionObject(key);
     if (!entry) return false;
     Model* model = entry->model;
     return model && !((unsigned char)(model->FUN_00424270().value >> 14) & 1) && model->vt->GetOwner(model);
 }
 // pdb: Projectile::IsValidImpact | Projectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCollidee, apTargetCollidable, apProjectile, apProjectileBase
-bool __cdecl FUN_007c8ac0(Ref* ref, Effect* effect, int unused, Target* target)
+bool __cdecl Projectile_IsValidImpact(Ref* ref, Effect* effect, int unused, Target* target)
 {
     Base* base = effect ? effect->GetBase2() : 0;
     if (base) {
@@ -22997,11 +23012,11 @@ struct Proc;
 struct Actor;
 struct ProcVt { virtual void Destroy(int del); };
 struct Proc { void* vt; char pad[0x24]; int unk28; };
-struct Detector { bool FUN_004298f0(Actor* actor); };
+struct Detector { bool ModelLoader_IsReferenceQueued(Actor* actor); };
 struct Combat { bool TES_IsCellLoaded(void* key, int mode); };
 struct Registry { bool TESDataHandler_IsFormIDCreated(void* key); };
 struct GlobalState { void BGSSaveLoadGame_UnloadForm(Actor* actor, int a); };
-struct HighMgr { void FUN_0078bd00(Actor* actor, int unk28); };
+struct HighMgr { void ProcessLists_RemoveReference(Actor* actor, int unk28); };
 extern Detector* DAT_0106ca70;
 extern Combat* DAT_0107a0d8;
 extern Registry* DAT_0106cdcc;
@@ -23025,17 +23040,17 @@ struct Actor {
     void* unk3c;
     char pad40[0x20];
     Proc* process;
-    bool FUN_007c7af0();
+    bool Projectile_ChangeProcessLevel();
 };
 
 // pdb: Projectile::ChangeProcessLevel | Projectile.obj | fnv360_0822_retail, vtable, medium
-bool Actor::FUN_007c7af0()
+bool Actor::Projectile_ChangeProcessLevel()
 {
     int prev = process ? process->unk28 : 3;
     int state = 3;
     bool b = ((VBool)vt[0x324 / 4])(this);
     void* key = unk3c;
-    if (((VInt)vt[0x1d0 / 4])(this) || DAT_0106ca70->FUN_004298f0(this)) {
+    if (((VInt)vt[0x1d0 / 4])(this) || DAT_0106ca70->ModelLoader_IsReferenceQueued(this)) {
         if (DAT_0107a0d8->TES_IsCellLoaded(key, 1))
             state = 0;
         else if (b && DAT_0107a0d8->TES_IsCellLoaded(key, 0))
@@ -23058,7 +23073,7 @@ bool Actor::FUN_007c7af0()
         ((VVoidI)vt[0xc4 / 4])(this, 1);
         return false;
     }
-    DAT_0107c0a0.FUN_0078bd00(this, process->unk28);
+    DAT_0107c0a0.ProcessLists_RemoveReference(this, process->unk28);
     if (process)
         ((ProcVt*)process)->Destroy(1);
     process = 0;
@@ -23114,14 +23129,14 @@ namespace f3m_007de300 {
         unsigned int unk1C;
         State_007de300* state;
 
-        bool FUN_007de300(Vec3_007de300* out);
+        bool ActorMover_GetCurrentGoal(Vec3_007de300* out);
     };
 }
 using namespace f3m_007de300;
 
 // pdb: ActorMover::GetCurrentGoal | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRetLocation
-bool Owner_007de300::FUN_007de300(Vec3_007de300* out) {
+bool Owner_007de300::ActorMover_GetCurrentGoal(Vec3_007de300* out) {
     State_007de300* s = state;
     if (s != 0 && s->count != 0) {
         if (s->first == -1 || s->second == -1 || s->flag != 0) {
@@ -23143,7 +23158,7 @@ bool Owner_007de300::FUN_007de300(Vec3_007de300* out) {
 namespace f3m_007d2d10 {
 extern "C" {
 unsigned int __cdecl CombatProcedure_GetTarget();
-float __cdecl FUN_007b8c50(unsigned int a, unsigned int b, unsigned int c);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(unsigned int a, unsigned int b, unsigned int c);
 }
 
 struct StandIn_FUN_007d2d10_Obj {
@@ -23179,7 +23194,7 @@ struct StandIn_FUN_007d2d10_Obj {
 // pdb: CombatProcedureAttackMelee::GetFacingTargetDistance | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap, low
 float StandIn_FUN_007d2d10_Obj::FUN_007d2d10() {
     if (unk5C < 0.0f) {
-        unk5C = FUN_007b8c50(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
+        unk5C = CombatUtilities_GetDistanceBetweenFacingActors(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
     }
     return unk5C;
 }
@@ -23190,15 +23205,15 @@ namespace f3m_007cf370 {
 struct C7cf370 {
     void* m_00;
     C7cf370* m_04;
-    void* FUN_007cf370();
+    void* VATS_GetLastAction();
 };
 // pdb: VATS::GetLastAction | VATS.obj | fnv360_0822_retail, call_gap, medium
-void* C7cf370::FUN_007cf370()
+void* C7cf370::VATS_GetLastAction()
 {
     if (!this) return 0;
     if (!m_04 && !m_00) return 0;
     if (!m_04) return m_00;
-    return m_04->FUN_007cf370();
+    return m_04->VATS_GetLastAction();
 }
 }   // namespace f3m_007cf370
 
@@ -23221,7 +23236,7 @@ struct Task
     int m_state;
     char pad14[0x64 - 0x14];
     bool m_failed;
-    bool FUN_007d2d40();
+    bool CombatProcedureAttackMelee_IsTargetMovingAway();
     Ctx* FUN_007ab510();
     void FUN_007d46e0();
 };
@@ -23230,7 +23245,7 @@ void Task::FUN_007d46e0()
 {
     if (m_state != 0)
     {
-        if (m_state == 4 && FUN_007d2d40())
+        if (m_state == 4 && CombatProcedureAttackMelee_IsTargetMovingAway())
             return;
         if (m_state == 4)
             m_data->FUN_00c24b70();
@@ -23785,7 +23800,7 @@ struct Actor
 };
 struct Ctx
 {
-    bool FUN_00799540();
+    bool CombatController_IsTargetUndetectable();
 };
 struct Task
 {
@@ -23795,8 +23810,8 @@ struct Task
     int m_state;
     Actor* CombatProcedure_GetTarget();
     void FUN_007d53c0();
-    void FUN_007d45b0();
-    void FUN_007d3430();
+    void CombatProcedureAttackMelee_HandleBlock();
+    void CombatProcedureAttackMelee_HandleHold();
     void CombatProcedureAttackMelee_MeleeDecision();
     void FUN_007d5470();
 };
@@ -23810,16 +23825,16 @@ void Task::FUN_007d5470()
         FUN_007d53c0();
         break;
     case 1:
-        FUN_007d45b0();
+        CombatProcedureAttackMelee_HandleBlock();
         break;
     case 2:
-        FUN_007d3430();
+        CombatProcedureAttackMelee_HandleHold();
         break;
     case 3:
     {
         Proc* p;
         Inv* inv = (actor && (p = actor->m_60) != 0) ? p->v608() : 0;
-        if (!m_ctx->FUN_00799540() && !inv)
+        if (!m_ctx->CombatController_IsTargetUndetectable() && !inv)
         {
             if (!actor || !actor->v22c(inv))
                 CombatProcedureAttackMelee_MeleeDecision();
@@ -23832,6 +23847,7 @@ void Task::FUN_007d5470()
 }   // namespace f3m_007d5470
 
 // @f3 0x007d2c70
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_0107a0f2;
 extern float DAT_00f60a44;
 namespace f3m_007d2c70 {
@@ -23979,10 +23995,10 @@ struct Task
     char pad65[0x74 - 0x65];
     Pt m_pos;
     Ctx* FUN_007ab510();
-    void FUN_007d2c70();
+    void CombatProcedureAttackMelee_CheckMovementRestrictionsDistance();
 };
 // pdb: CombatProcedureAttackMelee::CheckMovementRestrictionsDistance | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap, low
-void Task::FUN_007d2c70()
+void Task::CombatProcedureAttackMelee_CheckMovementRestrictionsDistance()
 {
     if (DAT_0107a0f2)
         return;
@@ -24001,7 +24017,7 @@ void Task::FUN_007d2c70()
 namespace q7d2020 {
 struct Globals
 {
-    bool FUN_007a83a0(int a, int b, int c, float d);
+    bool CombatManager_CheckExplosionAttack(int a, int b, int c, float d);
 };
 extern Globals* DAT_0108c988;
 extern float DAT_0108cba0;
@@ -24050,7 +24066,7 @@ bool Task::FUN_007d2020(int a, int b, float c)
     Actor* actor = m_actor;
     int bc = actor->m_bc;
     Proc* proc = actor->m_9c;
-    if (!DAT_0108c988->FUN_007a83a0(bc, a, b, c))
+    if (!DAT_0108c988->CombatManager_CheckExplosionAttack(bc, a, b, c))
     {
         if (m_timer.limit == 0.0f)
             m_timer.Start(DAT_00f5f3dc);
@@ -24150,16 +24166,16 @@ struct Procedure {
     float destinationRange;
     Actor* FUN_007ab510();
     Destination* CombatProcedure_GetTarget();
-    bool FUN_007d2d40();
+    bool CombatProcedureAttackMelee_IsTargetMovingAway();
     void FUN_007d4ba0();
-    void FUN_007d5d50();
-    void FUN_007d4730();
+    void CombatProcedureAttackMelee_StartClose();
+    void CombatProcedureAttackMelee_ManeuverDecision();
     void FUN_007d3200();
     void FUN_007d61b0();
 };
 
-float __cdecl FUN_007b8c50(Actor*, Destination*, int);
-float __cdecl FUN_007b7810(Actor*, PathContext*);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor*, Destination*, int);
+float __cdecl CombatUtilities_GetWeaponReach(Actor*, PathContext*);
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor*, Destination*, int);
 extern const double DAT_00db38b0;
 extern float DAT_00f601e0;
@@ -24173,14 +24189,14 @@ void Procedure::FUN_007d61b0()
     Actor* source = FUN_007ab510();
     Destination* destination = CombatProcedure_GetTarget();
     if (destinationRange < 0.0f)
-        destinationRange = FUN_007b8c50(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
+        destinationRange = CombatUtilities_GetDistanceBetweenFacingActors(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
     const float remaining = destinationRange;
 
     Actor* current = FUN_007ab510();
     if (currentRange < 0.0f) {
         Actor* owner = actor;
         PathContext* context = owner->pathContext;
-        currentRange = FUN_007b7810(current, context);
+        currentRange = CombatUtilities_GetWeaponReach(current, context);
     }
     const float range = currentRange;
 
@@ -24197,34 +24213,35 @@ void Procedure::FUN_007d61b0()
 
     FUN_007ab510();
     if (remaining >= reachedRange) {
-        if (remaining - range > DAT_00f601e0 || FUN_007d2d40())
+        if (remaining - range > DAT_00f601e0 || CombatProcedureAttackMelee_IsTargetMovingAway())
             return FUN_007d4ba0();
-        return FUN_007d5d50();
+        return CombatProcedureAttackMelee_StartClose();
     }
-    return FUN_007d4730();
+    return CombatProcedureAttackMelee_ManeuverDecision();
 }
 }
 
 // @f3 0x007d2b10
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007d2b10 {
 struct Inner { char pad[0xf0]; int f0; };
-float __cdecl FUN_007b7810(int a, int b);
+float __cdecl CombatUtilities_GetWeaponReach(int a, int b);
 struct C7d2b10 {
     int m00;
     Inner* m04;
     char pad08[0x50];
     float m58;
     int FUN_007ab510();
-    float FUN_007d2b10();
+    float CombatProcedureAttackMelee_GetCurrentAttackReach();
 };
 // pdb: CombatProcedureAttackMelee::GetCurrentAttackReach | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap, low
-float C7d2b10::FUN_007d2b10()
+float C7d2b10::CombatProcedureAttackMelee_GetCurrentAttackReach()
 {
     int v = FUN_007ab510();
     if (m58 < 0.0f) {
         Inner* const p = m04;
         const int f = p->f0;
-        m58 = FUN_007b7810(v, f);
+        m58 = CombatUtilities_GetWeaponReach(v, f);
     }
     return m58;
 }
@@ -24303,8 +24320,8 @@ struct Node
     char pad7c[0x84 - 0x7c];
     float m_84;
 };
-void __cdecl FUN_008d7880(Node* n, int a, int b, int c);
-void __cdecl FUN_00570a30(Node* n, NiPoint3* p, int flag);
+void __cdecl bhkWorld_Enable(Node* n, int a, int b, int c);
+void __cdecl TESHavokUtilities_AddVelocity_2(Node* n, NiPoint3* p, int flag);
 struct Mgr
 {
     bool TESDataHandler_IsFormIDCreated(int id);
@@ -24449,9 +24466,9 @@ void Ref::FUN_007c8890()
     Node* n = v1d0();
     if (!n)
         return;
-    FUN_008d7880(n, 0, 1, 1);
+    bhkWorld_Enable(n, 0, 1, 1);
     n->vb8(NiUpdateData());
-    FUN_008d7880(n, 1, 1, 1);
+    bhkWorld_Enable(n, 1, 1, 1);
     NiPoint3 p;
     p.x = n->m_6c;
     p.y = n->m_78;
@@ -24460,7 +24477,7 @@ void Ref::FUN_007c8890()
     p.x *= s;
     p.y = *(volatile float*)&p.y * s;
     p.z *= s;
-    FUN_00570a30(n, &p, 1);
+    TESHavokUtilities_AddVelocity_2(n, &p, 1);
     v048(4);
 }
 }
@@ -24615,11 +24632,11 @@ extern Obj* DAT_0108d014;
 struct Thing { char pad[0xc]; Obj* obj; };
 struct Cam {
     Thing* thing;
-    Vec3 FUN_007cf9b0(float scale);
+    Vec3 VATS_GetTargetPercentagePos(float scale);
 };
 // pdb: VATS::GetTargetPercentagePos | VATS.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afPercentage
-Vec3 Cam::FUN_007cf9b0(float scale)
+Vec3 Cam::VATS_GetTargetPercentagePos(float scale)
 {
     Rec* rec;
     if (DAT_0108d034 == tdata7cf9b0.obj)
@@ -24662,7 +24679,7 @@ class NiFixedString
     ~NiFixedString();
 };
 
-void* FUN_00aa13e0(unsigned int n);
+void* NiMemObject_OperatorNew(unsigned int n);
 
 // Constraint wrapper allocated with the game heap (FNV PathRef).
 struct FUN_00c7f9e0
@@ -24674,7 +24691,7 @@ struct FUN_00c7f9e0
     FUN_00c7f9e0(void* info);
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
 };
 
@@ -24732,7 +24749,7 @@ struct V
         return V(x + b.x, y + b.y, z + b.z);
     }
     V FUN_00432b40(float s) const;
-    V FUN_004c8dc0(float s) const;
+    V NiPoint3_OperatorDivide(float s) const;
     void FUN_00468d00();
 };
 
@@ -24797,8 +24814,8 @@ struct V9
         return this;
     }
     void NiMatrix3_MakeZRotation(float f);
-    void FUN_004bbca0(float f);
-    V9 FUN_00424020(const V9& b) const;
+    void NiMatrix3_MakeXRotation(float f);
+    V9 NiMatrix3_OperatorMultiply(const V9& b) const;
     bool NiMatrix3_Inverse(V9& out) const;
     V operator*(const V& p) const
     {
@@ -24828,13 +24845,13 @@ struct Xform
     void FUN_00476a80()
     {
     }
-    void FUN_006f4280(Xform& out) const;
-    Xform FUN_0056fe20(const Xform& b) const;
-    V FUN_004bbdf0(const V& p) const;
+    void NiTransform_InvertNonUniform(Xform& out) const;
+    Xform NiPointer_OperatorAssign_3(const Xform& b) const;
+    V NiTransform_OperatorMultiply(const V& p) const;
 };
 
 // NiMatrix3::operator* (header inline compiled out of line).
-V9 V9::FUN_00424020(const V9& b) const
+V9 V9::NiMatrix3_OperatorMultiply(const V9& b) const
 {
     V9 r;
     r.m00 = m00 * b.m00 + m01 * b.m10 + m02 * b.m20;
@@ -24850,17 +24867,17 @@ V9 V9::FUN_00424020(const V9& b) const
 }
 
 // NiTransform::operator* (header inline compiled out of line).
-Xform Xform::FUN_0056fe20(const Xform& b) const
+Xform Xform::NiPointer_OperatorAssign_3(const Xform& b) const
 {
     Xform r;
     r.scale = scale * b.scale;
-    r.rot = rot.FUN_00424020(b.rot);
+    r.rot = rot.NiMatrix3_OperatorMultiply(b.rot);
     r.pos = pos + scale * (rot * b.pos);
     return r;
 }
 
 // NiTransform::Invert.
-void Xform::FUN_006f4280(Xform& out) const
+void Xform::NiTransform_InvertNonUniform(Xform& out) const
 {
     rot.NiMatrix3_Inverse(out.rot);
     out.scale = 1.0f / scale;
@@ -24868,7 +24885,7 @@ void Xform::FUN_006f4280(Xform& out) const
 }
 
 // NiTransform::operator*(const NiPoint3&).
-V Xform::FUN_004bbdf0(const V& p) const
+V Xform::NiTransform_OperatorMultiply(const V& p) const
 {
     return pos + scale * (rot * p);
 }
@@ -24926,14 +24943,14 @@ struct Ctrl
     float unk18;
     Ctrl(float f)
     {
-        FUN_00471550(f);
+        BSCloningProcess_Constructor(f);
     }
     ~Ctrl()
     {
-        FUN_00470870();
+        NiCloningProcess_Destructor();
     }
-    void FUN_00471550(float f);
-    void FUN_00470870();
+    void BSCloningProcess_Constructor(float f);
+    void NiCloningProcess_Destructor();
     void SetScale(float f)
     {
         unk18 = f;
@@ -25056,10 +25073,10 @@ struct __declspec(align(16)) Res
     }
     ~Res()
     {
-        FUN_0046a920();
+        hkpAllRayHitCollector_Destructor();
     }
     void FUN_0046a820();
-    void FUN_0046a920();
+    void hkpAllRayHitCollector_Destructor();
     List* FUN_00460140()
     {
         return &unk10;
@@ -25118,7 +25135,7 @@ struct __declspec(align(16)) Big
     }
     void FUN_00468f40();
     void FUN_00469050(const V& v);
-    void FUN_0068daa0(const V& v);
+    void bhkPickData_SetFrom(const V& v);
     void FUN_004a3fb0(Res* r)
     {
         unkA8 = r;
@@ -25186,7 +25203,7 @@ struct __declspec(align(16)) Name
     {
         return this;
     }
-    void FUN_00924ea0();
+    void hkRotation_renormalize();
 };
 
 struct HkBody
@@ -25259,7 +25276,7 @@ extern int DAT_00e1c7f0;
 
 struct PathChild
 {
-    void FUN_00930640(Name* a, Name* b, V5* c, V5* d);
+    void hkpHingeConstraintData_setInWorldSpace(Name* a, Name* b, V5* c, V5* d);
 };
 
 struct PathBase
@@ -25279,9 +25296,9 @@ struct PathBase
     ~PathBase()
     {
         vtbl = &DAT_00e1c2e4;
-        FUN_008fbbb0(0);
+        hkConstraintCinfo_SetData(0);
     }
-    void FUN_008fbbb0(int a);
+    void hkConstraintCinfo_SetData(int a);
 };
 
 struct Path : PathBase
@@ -25293,12 +25310,12 @@ struct Path : PathBase
     ~Path()
     {
     }
-    void FUN_00931360();
-    void FUN_007c45e0(struct Body* a, struct Body* b);
+    void hkHingeConstraintCinfo_CreateData();
+    void hkConstraintCinfo_SetEntities(struct Body* a, struct Body* b);
     void FUN_009ba3d0(Name* a, Name* b, V5* c, V5* d)
     {
         if (unk04)
-            unk04->FUN_00930640(a, b, c, d);
+            unk04->hkpHingeConstraintData_setInWorldSpace(a, b, c, d);
     }
 };
 
@@ -25333,7 +25350,7 @@ struct Handle
     {
         val = (val & 0xffff0000) | a;
     }
-    void FUN_0059ce80(int a)
+    void BSTreeModel_CreateLeafGeometry(int a)
     {
         val = (val & 0xffff) | (a << 16);
     }
@@ -25595,10 +25612,10 @@ struct Node : Obj
     {
         unk34 = *m;
     }
-    Node* FUN_008257a0(Ctrl& c);
+    Node* NiObject_Clone_2(Ctrl& c);
     void FUN_008264c0(UpdData& u);
     int FUN_00434470(int a);
-    void FUN_008245d0(int name);
+    void NiObjectNET_SetName(int name);
 };
 
 struct Body
@@ -25610,8 +25627,8 @@ struct Body
     {
         return this ? unk08 : 0;
     }
-    void FUN_00900ad0(FUN_00c7f9e0* p);
-    void FUN_008ff290(World* w);
+    void bhkRigidBody_AddActCon(FUN_00c7f9e0* p);
+    void bhkRigidBody_AddActConToWorld(World* w);
 };
 
 struct Coll
@@ -25661,7 +25678,7 @@ struct Ref : Obj
     ExtraList unk40;
     bool FUN_004e8270(int a);
     void FUN_006f8ed0(int a);
-    HandleSrc FUN_00766b00();
+    HandleSrc MobileObject_GetCollisionFilter();
     ExtraList* FUN_005d43c0()
     {
         return &unk40;
@@ -25670,7 +25687,7 @@ struct Ref : Obj
 
 struct Ctl
 {
-    HandleSrc FUN_0061f4f0();
+    HandleSrc bhkCharacterController_GetCollisionFilter();
     void bhkCharacterController_SetPosition(V5* v);
 };
 
@@ -25910,20 +25927,20 @@ inline int FUN_009b7cb0()
 bool FUN_0045cd20(Node* a);
 void BipedAnim_AttachToSkeleton(Node* a, Node* b, Node* c, int d);
 void bhkWorld_UpdatePosition(Node* a, int b, int c);
-void FUN_008d7b90(Node* a, int b, int c, int d, int e);
-void FUN_008d7c10(Node* a, int b, int c, int d);
-void FUN_008d78f0(Node* a, int b, int c, int d);
-bool FUN_007c9760(Big* a, Node* b, int c, int d);
+void bhkWorld_SetMotion_2(Node* a, int b, int c, int d, int e);
+void bhkWorld_SetGroup(Node* a, int b, int c, int d);
+void bhkWorld_EnableCollision(Node* a, int b, int c, int d);
+bool Projectile_PickSceneGraph(Big* a, Node* b, int c, int d);
 Node* FUN_004780d0(int a);
-Coll* FUN_00477d90(Node* a);
+Coll* FindFirstCollisionObject(Node* a);
 Coll2* FUN_004756f0(int a);
-Obj* FUN_004e7b90(Node* a);
+Obj* TESObjectREFR_FindReferenceFor3D(Node* a);
 int FUN_0051de60();
-void FUN_00570a30(Node* a, V* b, int c);
+void TESHavokUtilities_AddVelocity_2(Node* a, V* b, int c);
 
 inline Coll* FUN_004b5260(Node* a)
 {
-    return FUN_00477d90(a);
+    return FindFirstCollisionObject(a);
 }
 
 inline HitBody* FUN_004b5a80(Coll2* c)
@@ -26043,12 +26060,12 @@ struct Proj : Obj
         else
             unkC0 &= ~flag;
     }
-    void FUN_004eeae0(const V& p);
+    void TESObjectREFR_SetLocationOnReference(const V& p);
     void Projectile_Sync3DWithReference(int a, int b);
-    void FUN_007c8650();
+    void Projectile_Kill();
     void MissileProjectile_ProcessStick();
     float FUN_00765430();
-    Ctl* FUN_00764ea0();
+    Ctl* MobileObject_GetCharController();
     float FUN_0076b480();
     V FUN_007c2840();
     void MissileProjectile_ProcessImpale();
@@ -26096,7 +26113,7 @@ void Proj::MissileProjectile_ProcessImpale()
                     {
                         Ctrl ctrl(1.0f);
                         ctrl.SetScale(1.0f);
-                        Node* p84 = p60->FUN_008257a0(ctrl);
+                        Node* p84 = p60->NiObject_Clone_2(ctrl);
                         p34->FUN_006f8ed0(owner->unk24);
                         p60 = p84;
                         p60->FUN_00450f90(0);
@@ -26123,24 +26140,24 @@ void Proj::MissileProjectile_ProcessImpale()
                         {
                             Xform xd4 = *p88->FUN_0043b4a0(0)->FUN_00461130();
                             if (!noMove)
-                                FUN_004eeae0(owner->unk04);
+                                TESObjectREFR_SetLocationOnReference(owner->unk04);
                             Projectile_Sync3DWithReference(0, 0);
                             UpdData ve0;
                             ve0.FUN_0043d410(0.0f, 0, 0);
                             p28->vfb8(&ve0);
                             Xform x148;
                             x148.FUN_00476a80();
-                            p28->GetWorldTransform().FUN_006f4280(x148);
-                            xd4 = x148.FUN_0056fe20(xd4);
+                            p28->GetWorldTransform().NiTransform_InvertNonUniform(x148);
+                            xd4 = x148.NiPointer_OperatorAssign_3(xd4);
                             xd4.pos.y -= s_offset;
                             p88->FUN_0043b4a0(0)->FUN_00440460(&xd4.pos);
                             p88->FUN_0043b4a0(0)->FUN_0043fa80(&xd4.rot);
                             p88->FUN_0043b4a0(0)->SetScale(xd4.scale);
                         }
                         p28->vfdc(p60, 1);
-                        p60->FUN_008245d0(FUN_009b7cb0());
+                        p60->NiObjectNET_SetName(FUN_009b7cb0());
                         bhkWorld_UpdatePosition(p60, 1, 1);
-                        FUN_008d7b90(p60, 6, 1, 1, 1);
+                        bhkWorld_SetMotion_2(p60, 6, 1, 1, 1);
                         UpdData v188;
                         v188.FUN_0043d410(0.0f, 0, 0);
                         p28->FUN_008264c0(v188);
@@ -26160,15 +26177,15 @@ void Proj::MissileProjectile_ProcessImpale()
                                 m28c.NiMatrix3_MakeZRotation(vf2bc(0));
                                 V9 m2b0;
                                 m2b0.FUN_006815c0();
-                                m2b0.FUN_004bbca0(FUN_00765430());
-                                m28c = m28c.FUN_00424020(m2b0);
+                                m2b0.NiMatrix3_MakeXRotation(FUN_00765430());
+                                m28c = m28c.NiMatrix3_OperatorMultiply(m2b0);
                                 m28c.FUN_00439f50(1, &v268);
                                 v268.FUN_00468d00();
                                 big.FUN_00469050(v25c - v268 * 512.0);
-                                big.FUN_0068daa0(v268 * DAT_00dcca58);
+                                big.bhkPickData_SetFrom(v268 * DAT_00dcca58);
                                 Res res;
                                 big.FUN_004a3fb0(&res);
-                                bool ok = FUN_007c9760(&big, p60, 0, 1);
+                                bool ok = Projectile_PickSceneGraph(&big, p60, 0, 1);
                                 if (ok && big.FUN_008cdd90()->FUN_00460140()->FUN_00726070() > 0)
                                     p190 = FUN_004780d0(big.FUN_008cdd90()->FUN_00460140()->GetEntryAt(0)->unk50);
                             }
@@ -26181,12 +26198,12 @@ void Proj::MissileProjectile_ProcessImpale()
                                 if (p63c && p63c != p630)
                                 {
                                     Path path;
-                                    path.FUN_00931360();
-                                    path.FUN_007c45e0(p63c, p630);
+                                    path.hkHingeConstraintCinfo_CreateData();
+                                    path.hkConstraintCinfo_SetEntities(p63c, p630);
                                     Name n690(p63c->FUN_004ae750()->FUN_004b4f00());
                                     Name n6d0(p630->FUN_004ae750()->FUN_004b4f00());
-                                    n690.FUN_006815c0()->FUN_00924ea0();
-                                    n6d0.FUN_006815c0()->FUN_00924ea0();
+                                    n690.FUN_006815c0()->hkRotation_renormalize();
+                                    n6d0.FUN_006815c0()->hkRotation_renormalize();
                                     V v6dc;
                                     v6dc.FUN_006815c0();
                                     vf1d0()->FUN_00461130()->rot.FUN_00439f50(1, &v6dc);
@@ -26198,13 +26215,13 @@ void Proj::MissileProjectile_ProcessImpale()
                                     v760.FUN_006815c0();
                                     {
                                         Xform x724 = *vf1d0()->FUN_00461130();
-                                        V v748 = x724.FUN_004bbdf0(-DAT_00f725a4 * s_offset);
+                                        V v748 = x724.NiTransform_OperatorMultiply(-DAT_00f725a4 * s_offset);
                                         FUN_00468f10(&v760, v748);
                                     }
                                     path.FUN_009ba3d0(&n690, &n6d0, &v760, &v6f0);
                                     FUN_00c7f9e0* ref = new FUN_00c7f9e0(&path);
-                                    p63c->FUN_00900ad0(ref);
-                                    p63c->FUN_008ff290(GetParentCell()->FUN_004371b0());
+                                    p63c->bhkRigidBody_AddActCon(ref);
+                                    p63c->bhkRigidBody_AddActConToWorld(GetParentCell()->FUN_004371b0());
                                     World* p774 = GetParentCell()->FUN_004371b0();
                                     {
                                     Big big2;
@@ -26218,30 +26235,30 @@ void Proj::MissileProjectile_ProcessImpale()
                                     m86c.NiMatrix3_MakeZRotation(vf2bc(0));
                                     V9 m890;
                                     m890.FUN_006815c0();
-                                    m890.FUN_004bbca0(FUN_00765430());
-                                    m86c = m86c.FUN_00424020(m890);
+                                    m890.NiMatrix3_MakeXRotation(FUN_00765430());
+                                    m86c = m86c.NiMatrix3_OperatorMultiply(m890);
                                     m86c.FUN_00439f50(1, &v848);
                                     v848.FUN_00468d00();
                                     Handle h;
                                     h.FUN_008c71b0(0);
-                                    if (FUN_00764ea0())
+                                    if (MobileObject_GetCharController())
                                     {
-                                        h.val = FUN_00764ea0()->FUN_0061f4f0().val;
+                                        h.val = MobileObject_GetCharController()->bhkCharacterController_GetCollisionFilter().val;
                                     }
                                     else
                                     {
                                         h.FUN_004a39f0(6);
                                         Ref* p8c0;
                                         if (FUN_00874480() && (p8c0 = FUN_00874480(), p8c0->IsActor()))
-                                            h.FUN_0059ce80(FUN_00874480()->FUN_00766b00().FUN_004a3a20());
+                                            h.BSTreeModel_CreateLeafGeometry(FUN_00874480()->MobileObject_GetCollisionFilter().FUN_004a3a20());
                                         else
-                                            h.FUN_0059ce80(FUN_0051de60());
+                                            h.BSTreeModel_CreateLeafGeometry(FUN_0051de60());
                                     }
                                     {
                                         V v8e0 = v848 * (float)(GetFirstLightParameter() - FUN_00508070());
                                         big2.FUN_004a3f70(h.val);
                                         big2.FUN_00469050(v83c);
-                                        big2.FUN_0068daa0(v8e0);
+                                        big2.bhkPickData_SetFrom(v8e0);
                                     }
                                     Res res2;
                                     big2.FUN_004a3fb0(&res2);
@@ -26253,7 +26270,7 @@ void Proj::MissileProjectile_ProcessImpale()
                                         rec.FUN_005bec70(big2.FUN_008cdd90()->FUN_00460140()->GetEntryAt(k));
                                         Node* pc94 = FUN_004780d0(rec.unk50);
                                         HitBody* pc98 = FUN_004b5a80(FUN_004756f0(rec.unk50));
-                                        Obj* pc9c = FUN_004e7b90(pc94);
+                                        Obj* pc9c = TESObjectREFR_FindReferenceFor3D(pc94);
                                         int type = pc98 ? pc98->FUN_00424270().FUN_0043b4d0() : 0;
                                         if (pc98 &&
                                             (type == 1 || type == 2 || type == 9 || type == 0x11 || type == 0xd ||
@@ -26277,17 +26294,17 @@ void Proj::MissileProjectile_ProcessImpale()
                             if (FUN_008d8b80())
                                 FUN_008126e0(0);
                             bhkWorld_UpdatePosition(p60, 1, 1);
-                            FUN_008d7b90(p60, 6, 1, 1, 1);
-                            if (FUN_00764ea0())
+                            bhkWorld_SetMotion_2(p60, 6, 1, 1, 1);
+                            if (MobileObject_GetCharController())
                             {
-                                FUN_008d7c10(p60, FUN_00764ea0()->FUN_0061f4f0().FUN_004a3a20(), 1, 1);
+                                bhkWorld_SetGroup(p60, MobileObject_GetCharController()->bhkCharacterController_GetCollisionFilter().FUN_004a3a20(), 1, 1);
                                 if (!noMove)
                                 {
-                                    FUN_004eeae0(owner->unk04);
+                                    TESObjectREFR_SetLocationOnReference(owner->unk04);
                                     V5 vcc0;
                                     vcc0.FUN_006815c0();
                                     FUN_00468f10(&vcc0, owner->unk04);
-                                    FUN_00764ea0()->bhkCharacterController_SetPosition(&vcc0);
+                                    MobileObject_GetCharController()->bhkCharacterController_SetPosition(&vcc0);
                                 }
                                 Projectile_Sync3DWithReference(0, 0);
                             }
@@ -26297,16 +26314,16 @@ void Proj::MissileProjectile_ProcessImpale()
                         else
                         {
                             if (!noMove)
-                                FUN_004eeae0(owner->unk04);
+                                TESObjectREFR_SetLocationOnReference(owner->unk04);
                             Projectile_Sync3DWithReference(0, 0);
                             FUN_005de0a0(4, true);
                             vf2a4();
                             bhkWorld_UpdatePosition(p60, 1, 1);
-                            FUN_008d7c10(p28, p34->FUN_00766b00().FUN_004a3a20(), 1, 1);
-                            FUN_008d7b90(p28, 1, 1, 1, 1);
-                            FUN_008d78f0(p28, 1, 1, 0);
-                            V vcd0 = FUN_007c2840().FUN_00432b40(FUN_0076b480()).FUN_004c8dc0(2.0f);
-                            FUN_00570a30(p28, &vcd0, 1);
+                            bhkWorld_SetGroup(p28, p34->MobileObject_GetCollisionFilter().FUN_004a3a20(), 1, 1);
+                            bhkWorld_SetMotion_2(p28, 1, 1, 1, 1);
+                            bhkWorld_EnableCollision(p28, 1, 1, 0);
+                            V vcd0 = FUN_007c2840().FUN_00432b40(FUN_0076b480()).NiPoint3_OperatorDivide(2.0f);
+                            TESHavokUtilities_AddVelocity_2(p28, &vcd0, 1);
                             if (DAT_0108d098.FUN_007af430() == this)
                                 DAT_0108d098.VATS_SetLastProjectile(0);
                         }
@@ -26314,7 +26331,7 @@ void Proj::MissileProjectile_ProcessImpale()
                     return;
                 }
             }
-            FUN_007c8650();
+            Projectile_Kill();
             return;
         }
     }
@@ -26337,7 +26354,7 @@ namespace q7d6710 {
 struct Ctx
 {
 };
-bool __cdecl FUN_007ba460(Ctx* c, NiPoint3* p, float a, float b);
+bool __cdecl CombatUtilities_IsTargetWithinFiringArc(Ctx* c, NiPoint3* p, float a, float b);
 struct Camera
 {
     char pad[0x158];
@@ -26367,7 +26384,7 @@ bool Task::FUN_007d6710()
     float fov = m_owner->m_cam->m_fov;
     float f = fov > DAT_01015a38 ? fov : 15.0f;
     float r = f * 0.01745329238474369;
-    return FUN_007ba460(ctx, &m_pos, r, r);
+    return CombatUtilities_IsTargetWithinFiringArc(ctx, &m_pos, r, r);
 }
 }
 
@@ -26381,7 +26398,7 @@ extern float DAT_00f5fe08;
 namespace q7d0710 {
 struct Heap
 {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 struct Sound
@@ -26389,7 +26406,7 @@ struct Sound
     void BSTimer_SetGlobalTimeMultiplier(float a, int b);
 };
 extern Sound DAT_01090ba0;
-void __cdecl FUN_007d0630();
+void __cdecl VATS_ClearCommandList();
 struct Item
 {
     int m_type;
@@ -26410,11 +26427,11 @@ struct List : public FUN_00cbc810_cls
     Node* m_next;
     int m_8;
     bool IsEmpty() const { return !m_next && !m_item; }
-    void FUN_007d0710(bool a, bool b);
+    void VATS_QuitVATSPlayback(bool a, bool b);
 };
 // pdb: VATS::QuitVATSPlayback | VATS.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abForceQuit, abFinishCommandPlayback
-void List::FUN_007d0710(bool a, bool b)
+void List::VATS_QuitVATSPlayback(bool a, bool b)
 {
     if (!m_8)
         return;
@@ -26443,17 +26460,17 @@ void List::FUN_007d0710(bool a, bool b)
             {
                 if (it->m_extra)
                 {
-                    DAT_01090a78.FUN_0086ba60(it->m_extra);
+                    DAT_01090a78.MemoryManager_Deallocate(it->m_extra);
                     it->m_extra = 0;
                 }
-                DAT_01090a78.FUN_0086ba60(it);
+                DAT_01090a78.MemoryManager_Deallocate(it);
             }
             RemoveKey(&key);
         }
     }
     else
     {
-        FUN_007d0630();
+        VATS_ClearCommandList();
         DAT_0108d028 = DAT_00f5fe08;
         DAT_01090ba0.BSTimer_SetGlobalTimeMultiplier(1.0f, 0);
     }
@@ -26606,11 +26623,11 @@ struct Actor
     virtual void v224();
     virtual void v228();
     virtual bool v22c(int a);
-    int FUN_0070b480(int item, int flag);
+    int Actor_GetFactionRank(int item, int flag);
 };
 struct Faction
 {
-    int FUN_0070b780(Actor* a, char* out);
+    int Actor_GetFactionFightReaction(Actor* a, char* out);
 };
 struct Mover
 {
@@ -26628,11 +26645,11 @@ bool Mover::FUN_007c78e0(Actor* a, Faction* f, int item)
     {
         if (!a->v22c(0))
         {
-            if (!item || a->FUN_0070b480(item, 1) == -1)
+            if (!item || a->Actor_GetFactionRank(item, 1) == -1)
             {
                 if (f)
                 {
-                    int r = f->FUN_0070b780(a, &out);
+                    int r = f->Actor_GetFactionFightReaction(a, &out);
                     if (r == 0 || r == 1)
                         result = true;
                 }
@@ -26825,8 +26842,8 @@ struct Task
     int unk1c;
     int m_20;
     bool IsEmpty() const { return !m_next && !m_item; }
-    void FUN_007d02e0(Item* it);
-    bool FUN_007cf4a0();
+    void VATS_UpdateCurrentCameraAction(Item* it);
+    bool VATS_UseNextCamera();
     void VATS_SetLastProjectile(int p);
 };
 // pdb: VATS::SetLastProjectile | VATS.obj | fnv360_0822_retail, call_seq + bridge(call_gap|caller), high
@@ -26835,7 +26852,7 @@ void Task::VATS_SetLastProjectile(int p)
     m_20 = p;
     if (!m_10)
         return;
-    FUN_007d02e0(!IsEmpty() ? m_item : 0);
+    VATS_UpdateCurrentCameraAction(!IsEmpty() ? m_item : 0);
     if (m_18 == 0.0f)
     {
         bool more = true;
@@ -26843,7 +26860,7 @@ void Task::VATS_SetLastProjectile(int p)
         {
             if (DAT_0108d000 <= m_10->m_38)
                 break;
-            more = FUN_007cf4a0();
+            more = VATS_UseNextCamera();
         }
     }
 }
@@ -26866,8 +26883,8 @@ struct PartRef
     int pad[2];
     Part* m_part;
 };
-PartRef* __cdecl FUN_00477d90(int id);
-inline Part* GetPart(int id) { PartRef* pr = FUN_00477d90(id); return pr ? pr->m_part : 0; }
+PartRef* __cdecl FindFirstCollisionObject(int id);
+inline Part* GetPart(int id) { PartRef* pr = FindFirstCollisionObject(id); return pr ? pr->m_part : 0; }
 struct Form
 {
     virtual void v000();
@@ -26950,8 +26967,8 @@ struct Form
     int pad04[2];
     unsigned int m_formID;
     int TESForm_GetFormEditorIDLength();
-    const char* FUN_004e9a10();
-    const char* GetName() { return TESForm_GetFormEditorIDLength() ? v130() : FUN_004e9a10(); }
+    const char* TESObjectREFR_GetFullName();
+    const char* GetName() { return TESForm_GetFormEditorIDLength() ? v130() : TESObjectREFR_GetFullName(); }
 };
 struct Target
 {
@@ -27027,16 +27044,16 @@ struct Ref
     char pad88[0x138 - 0x88];
     Target* m_138;
     void TESObjectREFR_Disable();
-    void FUN_007c8650();
+    void Projectile_Kill();
 };
 // pdb: Projectile::Kill | Projectile.obj | fnv360_0822_retail, call_seq, medium
-void Ref::FUN_007c8650()
+void Ref::Projectile_Kill()
 {
     if (DAT_0108cf28 && !m_84 && !m_80 && m_138)
     {
         Part* part = GetPart(m_138->m_partID);
         Form* form = m_138->m_form;
-        const char* name = form->TESForm_GetFormEditorIDLength() ? form->v130() : form->FUN_004e9a10();
+        const char* name = form->TESForm_GetFormEditorIDLength() ? form->v130() : form->TESObjectREFR_GetFullName();
         FUN_00c24b70(str_00e1bb54, name, form->m_formID);
         FUN_00c24b70(str_00e1cc04, part ? part->m_name : "");
     }
@@ -27064,7 +27081,7 @@ struct Setting {
     void* vtable;
     float value;
     const char* name;
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_00f5feac;
 extern Setting DAT_00f5feb8;
@@ -27093,7 +27110,7 @@ struct Ref {
 };
 
 extern "C" float FUN_005838d0(void*);
-extern "C" void* FUN_004e7b90(void*);
+extern "C" void* TESObjectREFR_FindReferenceFor3D(void*);
 extern "C" WorldObjectInfo* FUN_004779d0(void*);
 
 struct ContactPoint {
@@ -27236,7 +27253,7 @@ struct Owner {
     int unk130;
     int unk134;
     TargetHolder* targetHolder;
-    void FUN_007c22a0(ContactEvent* contact);
+    void GrenadeProjectile_ReportCollision(ContactEvent* contact);
 };
 
 typedef bool (__thiscall* TestFunc)(void*);
@@ -27267,7 +27284,7 @@ static inline hkpCdBody* GetRoot(hkpCdBody* body)
 
 // pdb: GrenadeProjectile::ReportCollision | GrenadeProjectile.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arEvent
-void Owner::FUN_007c22a0(ContactEvent* contact)
+void Owner::GrenadeProjectile_ReportCollision(ContactEvent* contact)
 {
     if (actor && ((TestFunc)actor->vtable[0x100 / 4])(actor) && settings->unk7c == 0.0f) {
         void* sub = actor ? (char*)actor + 0x9c : 0;
@@ -27278,10 +27295,10 @@ void Owner::FUN_007c22a0(ContactEvent* contact)
 
     void* ownerA = GetOwner(contact->bodyA);
     void* objectA = GetWorldObject(ownerA);
-    Ref* refA = objectA ? (Ref*)FUN_004e7b90(objectA) : 0;
+    Ref* refA = objectA ? (Ref*)TESObjectREFR_FindReferenceFor3D(objectA) : 0;
     void* ownerB = GetOwner(contact->bodyB);
     void* objectB = GetWorldObject(ownerB);
-    Ref* refB = objectB ? (Ref*)FUN_004e7b90(objectB) : 0;
+    Ref* refB = objectB ? (Ref*)TESObjectREFR_FindReferenceFor3D(objectB) : 0;
 
     NiPoint3 position = DAT_0108ec68;
     NiPoint3 normal = DAT_0108ec68;
@@ -27340,7 +27357,7 @@ void Owner::FUN_007c22a0(ContactEvent* contact)
         float distanceSq = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         if (!(distanceSq <= range * range))
             return;
-        newBound = *DAT_00f5feac.FUN_00401eb0();
+        newBound = *DAT_00f5feac.Setting_GetFloat();
     }
     if (newBound >= 0.0f)
         bound = newBound;
@@ -27366,7 +27383,7 @@ struct Info
     Mover* m_e4;
     char pade8[0xf0 - 0xe8];
     Mover* m_f0;
-    void FUN_0045d370(NiPoint3* out, Actor* a, int b, int c);
+    void Animation_GetDelta(NiPoint3* out, Actor* a, int b, int c);
     bool FUN_0045c3f0();
 };
 struct Actor
@@ -27511,8 +27528,8 @@ struct Actor
     bool Flag4() const { return (m_flags >> 4) & 1; }
     bool FUN_006f7f80(int a);
     float Actor_GetCurrentSpeed();
-    int FUN_006f7370();
-    bool FUN_006faf70();
+    int Actor_GetAnimAction();
+    bool Actor_CanRun();
 };
 struct Input
 {
@@ -27567,9 +27584,9 @@ void Ctrl::FUN_007ddee0()
         if (info)
         {
             if (m_actor->Flag4())
-                info->FUN_0045d370(&vel, m_actor, 1, 0);
+                info->Animation_GetDelta(&vel, m_actor, 1, 0);
             else
-                info->FUN_0045d370(&vel, m_actor, 0, 1);
+                info->Animation_GetDelta(&vel, m_actor, 0, 1);
             moved = true;
         }
         else
@@ -27592,7 +27609,7 @@ void Ctrl::FUN_007ddee0()
             flags &= ~0xf;
             vel = DAT_0108ec68;
             moved = true;
-            switch (m_actor->FUN_006f7370())
+            switch (m_actor->Actor_GetAnimAction())
             {
             case 12:
             case 13:
@@ -27610,7 +27627,7 @@ void Ctrl::FUN_007ddee0()
         }
     }
 done:
-    if ((flags & 0x200) && !m_actor->FUN_006faf70())
+    if ((flags & 0x200) && !m_actor->Actor_CanRun())
         flags = (flags & ~0x200) | 0x100;
     if ((flags & 0x400) && !m_actor->v218())
         flags &= ~0x400;
@@ -27621,7 +27638,7 @@ done:
             || (i->m_e0 && i->m_e0->m_44 != 1)
             || (i->m_e4 && i->m_e4->m_44 != 1)
             || (i->m_f0 && i->m_f0->m_44 != 1)
-            || m_actor->FUN_006f7370() != -1)
+            || m_actor->Actor_GetAnimAction() != -1)
             flags ^= (m_flags ^ flags) & 0x400;
     }
     m_vel = vel;
@@ -27639,7 +27656,7 @@ extern char unk_00f46078;
 extern char unk_00f46134;
 extern char str_00db3438[];
 namespace f3m_007dd8c0 {
-void* __cdecl FUN_00c0050a(void* p, long delta, void* src, void* dst, int isRef);
+void* __cdecl __RTDynamicCast_2(void* p, long delta, void* src, void* dst, int isRef);
 namespace q7dd8c0 {
 struct Writer
 {
@@ -27747,11 +27764,11 @@ struct Task
     void* unk0C;
     Form* m_form;
     bool m_animating;
-    void FUN_007dd8c0(Writer* w, int a, int b);
+    void CombatProcedureUseCombatItem_DisplayDebugText(Writer* w, int a, int b);
 };
 // pdb: CombatProcedureUseCombatItem::DisplayDebugText | CombatProcedureUseCombatItem.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void Task::FUN_007dd8c0(Writer* w, int a, int b)
+void Task::CombatProcedureUseCombatItem_DisplayDebugText(Writer* w, int a, int b)
 {
     if (m_animating)
         w->Print(a, b, str_00dc10d8);
@@ -27772,7 +27789,7 @@ void Task::FUN_007dd8c0(Writer* w, int a, int b)
     }
     {
         Form* g = m_form;
-        FullName* fn = (FullName*)FUN_00c0050a(g, 0, &unk_00f46078, &unk_00f46134, 0);
+        FullName* fn = (FullName*)__RTDynamicCast_2(g, 0, &unk_00f46078, &unk_00f46134, 0);
         if (!fn || !(name = fn->m_name))
             name = str_00db3438;
     }
@@ -27783,6 +27800,7 @@ print:
 }   // namespace f3m_007dd8c0
 
 // @f3 0x007c33c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007c33c0 {
 struct XV3 { float x, y, z; };
 inline XV3 Sub2(const XV3& a, const XV3& b) { XV3 r; r.x = a.x - b.x; r.y = a.y - b.y; r.z = 0; return r; }
@@ -27915,7 +27933,7 @@ struct XObj {
     virtual void v123();
     virtual void v124();
     virtual XV3* GetPos();
-    int FUN_00702db0(XV3 b, XV3 a);
+    int Actor_GetClosestBone(XV3 b, XV3 a);
     int FUN_006f8e30(int a);
 };
 struct XSrc { int unk00; XV3 a; XV3 b; };
@@ -27923,12 +27941,12 @@ struct XRec {
     int unk00; XObj* obj; int unk08; int unk0c; int res; float f14; float f18;
     int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34;
     XV3 p; XV3 q;
-    void FUN_007c2990(int a);
-    void FUN_007c2fa0();
+    void HitData_ReduceDamage(int a);
+    void HitData_DetermineOutcome();
 };
 // pdb: HitData::InitializeImpactData | HitData.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apData, apSourceRef, apTarget, afDamage, apImpactData
-void FUN_007c33c0(XRec* r, int unused, XObj* o, float f, XSrc* s)
+void HitData_InitializeImpactData(XRec* r, int unused, XObj* o, float f, XSrc* s)
 {
     if (r) {
         r->unk00 = 0;
@@ -27945,9 +27963,9 @@ void FUN_007c33c0(XRec* r, int unused, XObj* o, float f, XSrc* s)
         val.z = s->a.z;
         r->p = val;
         r->q = s->b;
-        r->res = o->FUN_006f8e30(o->FUN_00702db0((Sub3(s->a, s->b)), (s->a)));
-        r->FUN_007c2990(1);
-        r->FUN_007c2fa0();
+        r->res = o->FUN_006f8e30(o->Actor_GetClosestBone((Sub3(s->a, s->b)), (s->a)));
+        r->HitData_ReduceDamage(1);
+        r->HitData_DetermineOutcome();
     }
 }
 }   // namespace f3m_007c33c0
@@ -28025,8 +28043,8 @@ struct MvReference
     int unk08;
     unsigned int m_uiFormID;
 
-    MvReference* FUN_004e8810();
-    const char* FUN_004e9a10();
+    MvReference* TESObjectREFR_GetSpace();
+    const char* TESObjectREFR_GetFullName();
     int GetEditorIDLength()
     {
         if (DAT_0106cf3c)
@@ -28127,12 +28145,12 @@ struct MvProcedure
     MvTimer m_kCoverTimer;
     MvTimer m_kDestTimer;
 
-    void FUN_007dace0(MvDisplay* display, int x, int y);
+    void CombatProcedureMove_DisplayDebugText(MvDisplay* display, int x, int y);
 };
 
 // pdb: CombatProcedureMove::DisplayDebugText | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void MvProcedure::FUN_007dace0(MvDisplay* display, int x, int y)
+void MvProcedure::CombatProcedureMove_DisplayDebugText(MvDisplay* display, int x, int y)
 {
     switch (m_eState)
     {
@@ -28154,7 +28172,7 @@ void MvProcedure::FUN_007dace0(MvDisplay* display, int x, int y)
     }
     MvPoint position = m_kDest.GetPos();
     MvReference* cell = m_kDest.GetCell();
-    if (cell && cell != m_pkController->GetFieldBC()->FUN_004e8810())
+    if (cell && cell != m_pkController->GetFieldBC()->TESObjectREFR_GetSpace())
         display->Print(x, y, "Destination: %s (%.02f,%.02f,%.02f)", cell->GetDebugName(), position.x, position.y,
                        position.z);
     else
@@ -28163,7 +28181,7 @@ void MvProcedure::FUN_007dace0(MvDisplay* display, int x, int y)
     {
         MvPoint targetPosition = m_pkTarget->GetDebugPosition();
         display->Print(x, y, "Target: '%s' (%08X) - Position: (%.02f,%.02f,%.02f)",
-                       m_pkTarget->GetEditorIDLength() ? m_pkTarget->GetDebugName() : m_pkTarget->FUN_004e9a10(),
+                       m_pkTarget->GetEditorIDLength() ? m_pkTarget->GetDebugName() : m_pkTarget->TESObjectREFR_GetFullName(),
                        m_pkTarget->m_uiFormID, targetPosition.x, targetPosition.y, targetPosition.z);
     }
     if (m_kDestTimer.IsSet())
@@ -28255,12 +28273,12 @@ public:
     float fAttackPickFailedTimestamp;                 // +0x60
     CombatMovementRestrictions MovementRestrictions;  // +0x64
     Actor* GetAttacker();                             // FUN_007ab510
-    void FUN_007d3970(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation, DEBUGTEXT_JUSTIFY aeJustify);
+    void DisplayDebugText(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation, DEBUGTEXT_JUSTIFY aeJustify);
 };
 
 // pdb: CombatProcedureAttackMelee::DisplayDebugText | CombatProcedureAttackMelee.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void CombatProcedureAttackMelee::FUN_007d3970(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation,
+void CombatProcedureAttackMelee::DisplayDebugText(IDebugText* apDebugText, DEBUGTEXT_LOCATION aeLocation,
                                               DEBUGTEXT_JUSTIFY aeJustify)
 {
     Actor* pattacker = GetAttacker();
@@ -28488,7 +28506,7 @@ struct Form
     virtual NiPoint3* v1f4();
     int pad04[2];
     unsigned int m_formID;
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
 };
 struct Task
 {
@@ -28496,11 +28514,11 @@ struct Task
     Form* m_target;
     int unk14;
     signed char m_animState;
-    void FUN_007d18a0(Writer* w, int a, int b);
+    void CombatProcedureActivateObject_DisplayDebugText(Writer* w, int a, int b);
 };
 // pdb: CombatProcedureActivateObject::DisplayDebugText | CombatProcedureActivateObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void Task::FUN_007d18a0(Writer* w, int a, int b)
+void Task::CombatProcedureActivateObject_DisplayDebugText(Writer* w, int a, int b)
 {
     switch (m_animState)
     {
@@ -28523,10 +28541,10 @@ void Task::FUN_007d18a0(Writer* w, int a, int b)
             if (Len(s))
                 name = m_target->v130();
             else
-                name = m_target->FUN_004e9a10();
+                name = m_target->TESObjectREFR_GetFullName();
         }
         else
-            name = (*(Form* volatile*)&m_target)->FUN_004e9a10();
+            name = (*(Form* volatile*)&m_target)->TESObjectREFR_GetFullName();
         w->Print(a, b, str_00e1d038, name, m_target->m_formID, pos.x, pos.y, pos.z);
     }
 }
@@ -28576,12 +28594,12 @@ struct S7d8570_CoverState {
     float fBlockedStart;
     float fBlockedTime;
 
-    void FUN_007d8570(S7d8570_Output* apOut, int aiLine, int aiColor);
+    void CombatProcedureBeInCover_DisplayDebugText(S7d8570_Output* apOut, int aiLine, int aiColor);
 };
 
 // pdb: CombatProcedureBeInCover::DisplayDebugText | CombatProcedureBeInCover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void S7d8570_CoverState::FUN_007d8570(S7d8570_Output* apOut, int aiLine, int aiColor)
+void S7d8570_CoverState::CombatProcedureBeInCover_DisplayDebugText(S7d8570_Output* apOut, int aiLine, int aiColor)
 {
     switch (iState) {
     case 0:
@@ -28626,7 +28644,7 @@ void S7d8570_CoverState::FUN_007d8570(S7d8570_Output* apOut, int aiLine, int aiC
 namespace f3m_007dc2c0 {
 extern void* __cdecl FUN_007ab510();
 namespace f3m_007dc2c0 {
-struct Ret7dc2c0 { void FUN_006f8ce0(); void Actor_FadeIn(); };
+struct Ret7dc2c0 { void Actor_StopMoving(); void Actor_FadeIn(); };
 struct Slot7dc2c0 {
     unsigned int unk00; unsigned int unk04; unsigned int unk08; unsigned int unk0C; unsigned int unk10; unsigned int unk14; unsigned int unk18; unsigned int unk1C; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2C; unsigned int unk30; unsigned int unk34; unsigned int unk38; unsigned int unk3C; unsigned int unk40; unsigned int unk44; unsigned int unk48; unsigned int unk4C; unsigned int unk50; unsigned int unk54; unsigned int unk58; unsigned int unk5C; unsigned int unk60; unsigned int unk64; unsigned int unk68; unsigned int unk6C; unsigned int unk70; unsigned int unk74; unsigned int unk78; unsigned int unk7C; unsigned int unk80; unsigned int unk84; unsigned int unk88; unsigned int unk8C; unsigned int unk90; unsigned int unk94; unsigned int unk98; unsigned int unk9C; unsigned int unkA0; unsigned int unkA4; unsigned int unkA8; unsigned int unkAC; unsigned int unkB0; unsigned int unkB4; unsigned int unkB8; unsigned int unkBC; unsigned int unkC0; unsigned int unkC4; unsigned int unkC8; unsigned int unkCC; unsigned int unkD0; unsigned int unkD4; unsigned int unkD8; unsigned int unkDC; unsigned int unkE0; unsigned int unkE4; unsigned int unkE8; Ret7dc2c0* unkEC;
     void CombatGroup_UnreserveSearchDoor(void* arg);
@@ -28638,18 +28656,18 @@ struct Owner7dc2c0 {
     unsigned int unk00; Mgr7dc2c0* unk04;
     unsigned int unk08; unsigned int unk0C; int unk10;
     unsigned int unk14; unsigned int unk18; unsigned int unk1C; unsigned int unk20; unsigned int unk24; unsigned int unk28; unsigned int unk2C; unsigned int unk30; unsigned int unk34; unsigned int unk38; void* unk3C;
-    void FUN_007ab540();
-    void FUN_007dc2c0();
+    void CombatProcedure_ClearMoveMode();
+    void CombatProcedureSearch_Shutdown();
 };
 // pdb: CombatProcedureSearch::Shutdown | CombatProcedureSearch.obj | fnv360_0822_retail, vtable, medium
-void Owner7dc2c0::FUN_007dc2c0()
+void Owner7dc2c0::CombatProcedureSearch_Shutdown()
 {
     Ret7dc2c0* r = (Ret7dc2c0*)FUN_007ab510();
     Slot7dc2c0* slot = unk04->unk80;
     if (slot && slot->unkEC == r)
         slot->unkEC = 0;
-    r->FUN_006f8ce0();
-    FUN_007ab540();
+    r->Actor_StopMoving();
+    CombatProcedure_ClearMoveMode();
     if (unk10 == 5 || unk10 == 4)
         r->Actor_FadeIn();
     if (unk10 == 2 && slot && unk3C)
@@ -28659,16 +28677,16 @@ void Owner7dc2c0::FUN_007dc2c0()
 }   // namespace f3m_007dc2c0
 
 // @f3 0x007c45e0
-// Proposed name (inferred, medium confidence): hkConstraintCinfo::SetEntities
+// name: inferred, medium confidence: hkConstraintCinfo::SetEntities
 namespace f3m_007c45e0 {
 struct Base7c45e0 { char unk00[8]; int m_field8; };
 struct Class7c45e0 {
     char unk00[0xc];
     int m_field0c;
     int m_field10;
-    void FUN_007c45e0(Base7c45e0* a, Base7c45e0* b);
+    void hkConstraintCinfo_SetEntities(Base7c45e0* a, Base7c45e0* b);
 };
-void Class7c45e0::FUN_007c45e0(Base7c45e0* a, Base7c45e0* b)
+void Class7c45e0::hkConstraintCinfo_SetEntities(Base7c45e0* a, Base7c45e0* b)
 {
     m_field0c = a ? a->m_field8 : 0;
     m_field10 = b ? b->m_field8 : 0;
@@ -28694,13 +28712,13 @@ struct Owner7d06c0 {
     void* unk28;
     void* unk2c;
 
-    void FUN_007d0630();
+    void VATS_ClearCommandList();
     void FUN_007d06c0();
 };
 
 // pdb: VATS::ClearData | VATS.obj | fnv360_0822_retail, call_gap_sim, low
 void Owner7d06c0::FUN_007d06c0() {
-    FUN_007d0630();
+    VATS_ClearCommandList();
     if (unk10) {
         unk10->BGSCameraShot_FreeCamera();
     }
@@ -28723,8 +28741,8 @@ void Owner7d06c0::FUN_007d06c0() {
 // @f3 0x007c7290
 namespace f3m_007c7290 {
 namespace f3m_7c7290 {
-unsigned short __cdecl FUN_00478a70(void* p);
-unsigned short __cdecl FUN_00478ae0(void* p, void* m1c);
+unsigned short __cdecl GetHavokWorldObjectCountInSceneGraph(void* p);
+unsigned short __cdecl GetHavokWorldObjectIndexInSceneGraph(void* p, void* m1c);
 
 class Target00 {
 public:
@@ -28781,12 +28799,12 @@ struct Owner7c7290 {
     unsigned short m_2a;
     unsigned short m_2c;
 
-    void FUN_007c7290(Stream* s);
+    void Projectile_ImpactData_SaveGame(Stream* s);
 };
 
 // pdb: Projectile::ImpactData::SaveGame | Projectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSaveGameBuffer
-void Owner7c7290::FUN_007c7290(Stream* s)
+void Owner7c7290::Projectile_ImpactData_SaveGame(Stream* s)
 {
     s->FUN_006e1830(&m_04, 12, 0);
     s->FUN_006e1830(&m_10, 12, 0);
@@ -28796,8 +28814,8 @@ void Owner7c7290::FUN_007c7290(Stream* s)
     m_2a = 0;
     m_2c = 0;
     if (m_00 && m_1c) {
-        m_2a = FUN_00478a70(m_00->v1d0());
-        m_2c = FUN_00478ae0(m_00->v1d0(), m_1c);
+        m_2a = GetHavokWorldObjectCountInSceneGraph(m_00->v1d0());
+        m_2c = GetHavokWorldObjectIndexInSceneGraph(m_00->v1d0(), m_1c);
     }
     s->FUN_006e1830(&m_2a, 2, 0);
     s->FUN_006e1830(&m_2c, 2, 0);
@@ -28811,7 +28829,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 namespace f3m_7cb5d0 {
 struct Pool {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Pool DAT_01090a78;
 
@@ -28827,7 +28845,7 @@ struct Item {
             m1c->FUN_009316f0();
         m1c = 0;
     }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Node {
@@ -28847,7 +28865,7 @@ struct List {
             item = n->item;
             n->next = 0;
             n->FUN_006c8220();
-            DAT_01090a78.FUN_0086ba60(n);
+            DAT_01090a78.MemoryManager_Deallocate(n);
         } else {
             item = 0;
         }
@@ -28877,7 +28895,7 @@ struct Obj138 {
             m04->Release();
         }
     }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Proc {
@@ -28895,11 +28913,11 @@ struct Proc {
     Obj118* m118;
     int m11c, m120, m124, m128, m12c, m130, m134;
     Obj138* m138;
-    void FUN_007cb5d0();
+    void Projectile_CleanUpPointersOnDisable();
 };
 
 // pdb: Projectile::CleanUpPointersOnDisable | Projectile.obj | fnv360_0822_retail, vtable, medium
-void Proc::FUN_007cb5d0()
+void Proc::Projectile_CleanUpPointersOnDisable()
 {
     while (!m80.IsEmpty()) {
         delete m80.item;
@@ -28936,8 +28954,8 @@ struct Ptr {
 struct Owner;
 struct Actor;
 struct Heap {
-    void* FUN_0086b930(unsigned);
-    void FUN_0086ba60(void*);
+    void* MemoryManager_Allocate(unsigned);
+    void MemoryManager_Deallocate(void*);
 };
 extern Heap DAT_01090a78;
 
@@ -28952,8 +28970,8 @@ struct FUN_007e5400 {
     B16 padD0;
     unsigned unkE0;
     FUN_007e5400(Actor*, Owner*, Ptr, int);
-    static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct Owner {
@@ -28965,12 +28983,12 @@ struct Owner {
     unsigned unk2C;
     unsigned unk30;
     unsigned unk34;
-    void FUN_007de110(unsigned flags);
+    void ActorMover_SetMoveModePreference(unsigned flags);
 };
 
 // pdb: ActorMover::SetMoveModePreference | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: auiPreferredMoveMode
-void Owner::FUN_007de110(unsigned flags)
+void Owner::ActorMover_SetMoveModePreference(unsigned flags)
 {
     if (flags & 0xff00) {
         if (!object)
@@ -28989,18 +29007,18 @@ namespace f3m_007da970 {
 namespace NS7da970 {
 struct Stream {
     virtual unsigned char GetVersion();
-    void FUN_006e06d0(unsigned int* dst);
+    void BGSLoadGameBuffer_LoadFormID_2(unsigned int* dst);
     void FUN_006e0750(void* dst, int size);
 };
 
 struct Sub10 {
     int a, b, c, d;
-    void FUN_004c0f50(Stream* s);
+    void BGSWorldLocation_LoadGame(Stream* s);
 };
 
 struct Pair {
     int a, b;
-    void FUN_007b7600(Stream* s);
+    void CombatTimer_LoadGame(Stream* s);
 };
 
 struct Vec3 {
@@ -29009,7 +29027,7 @@ struct Vec3 {
 
 struct Base {
     int unk00, unk04, unk08, unk0c;
-    void FUN_007ab5c0(Stream* s);
+    void CombatProcedure_LoadGame(Stream* s);
 };
 
 struct Obj : Base {
@@ -29028,26 +29046,26 @@ struct Obj : Base {
     Pair p64;
     Pair p6c;
     Pair p74;
-    void FUN_007da970(Stream* s);
+    void CombatProcedureMove_LoadGame(Stream* s);
 };
 
 // pdb: CombatProcedureMove::LoadGame | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Obj::FUN_007da970(Stream* s)
+void Obj::CombatProcedureMove_LoadGame(Stream* s)
 {
-    FUN_007ab5c0(s);
+    CombatProcedure_LoadGame(s);
     s->FUN_006e0750(&unk10, 4);
-    s14.FUN_004c0f50(s);
-    s24.FUN_004c0f50(s);
+    s14.BGSWorldLocation_LoadGame(s);
+    s24.BGSWorldLocation_LoadGame(s);
     s->FUN_006e0750(&unk34, 4);
-    s->FUN_006e06d0(&unk38);
+    s->BGSLoadGameBuffer_LoadFormID_2(&unk38);
     s->FUN_006e0750(&unk3c, 4);
     s->FUN_006e0750(&unk60, 4);
-    p64.FUN_007b7600(s);
-    p40.FUN_007b7600(s);
-    p6c.FUN_007b7600(s);
+    p64.CombatTimer_LoadGame(s);
+    p40.CombatTimer_LoadGame(s);
+    p6c.CombatTimer_LoadGame(s);
     if (s->GetVersion() >= 8)
-        p74.FUN_007b7600(s);
+        p74.CombatTimer_LoadGame(s);
     s->FUN_006e0750(&v48, 0xc);
     s->FUN_006e0750(&unk54, 1);
     if (s->GetVersion() >= 0xc)
@@ -29062,7 +29080,7 @@ namespace f3m_007c32d0 {
 namespace ns_7c32d0 {
 struct Leaf
 {
-    float FUN_0047cf30(int a);
+    float ItemChange_GetItemHealth(int a);
 };
 struct Inner
 {
@@ -29241,7 +29259,7 @@ struct Process
     int unk58;
     int unk5c;
     Inner* unk60;
-    int FUN_006f6c90();
+    int Actor_GetCurrentWeapon();
 };
 struct Actor
 {
@@ -29453,14 +29471,14 @@ struct State
     int unk2c;
     int unk30;
     float unk34;
-    void FUN_007c2990(int a);
-    void FUN_007c2d10();
-    void FUN_007c2fa0();
+    void HitData_ReduceDamage(int a);
+    void HitData_CheckCriticalStrike();
+    void HitData_DetermineOutcome();
 };
-void __cdecl FUN_00543420(int a, int b, int c, int d, float* e);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int a, int b, int c, int d, float* e);
 // pdb: HitData::InitializeExplosionData | HitData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apData, apAggressor, apTarget, apSourceRef, afDamage
-void __cdecl FUN_007c32d0(State* s, int a, int b, Actor* actor, float f)
+void __cdecl HitData_InitializeExplosionData(State* s, int a, int b, Actor* actor, float f)
 {
     if (s)
     {
@@ -29474,13 +29492,13 @@ void __cdecl FUN_007c32d0(State* s, int a, int b, Actor* actor, float f)
             if (q && q->v100())
             {
                 Process* p = actor->unkc0;
-                if (p->FUN_006f6c90() == s->unk30)
+                if (p->Actor_GetCurrentWeapon() == s->unk30)
                 {
                     Inner* inner = p->unk60;
                     Leaf* leaf;
                     float m;
                     if (inner && (leaf = inner->v148()))
-                        m = leaf->FUN_0047cf30(1);
+                        m = leaf->ItemChange_GetItemHealth(1);
                     else
                         m = 1.0f;
                     s->unk34 = m;
@@ -29490,11 +29508,11 @@ void __cdecl FUN_007c32d0(State* s, int a, int b, Actor* actor, float f)
         s->unk08 = actor;
         s->unk14 = f;
         if (s->unk30)
-            FUN_00543420(0, a, s->unk30, b, &s->unk14);
+            BGSEntryPoint_HandleEntryPoint(0, a, s->unk30, b, &s->unk14);
         s->unk18 = s->unk14;
-        s->FUN_007c2990(1);
-        s->FUN_007c2d10();
-        s->FUN_007c2fa0();
+        s->HitData_ReduceDamage(1);
+        s->HitData_CheckCriticalStrike();
+        s->HitData_DetermineOutcome();
     }
 }
 }
@@ -29581,9 +29599,9 @@ namespace Small544 {
 struct Ref {virtual void Slot0();virtual void Destroy();long count;};
 struct Object {unsigned unk00,unk04,unk08,unk0c;Ref ref;};
 struct Pointer {Object* value;Pointer():value(0){}~Pointer(){if(value){Ref* ref=&value->ref;if(::InterlockedDecrement(&ref->count)==0)ref->Destroy();}}};
-struct Owner {void FUN_007dab90(Pointer*);bool FUN_007db110(Pointer*);bool FUN_007db5c0();};
+struct Owner {void CombatProcedureMove_CreateAvoidNodeArray(Pointer*);bool CombatProcedureMove_CreatePath(Pointer*);bool FUN_007db5c0();};
 // pdb: CombatProcedureMove::CreatePath | CombatProcedureMove.obj | fnv360_0822_retail, call_gap_sim, low
-bool Owner::FUN_007db5c0(){Pointer p;FUN_007dab90(&p);return FUN_007db110(&p);}
+bool Owner::FUN_007db5c0(){Pointer p;CombatProcedureMove_CreateAvoidNodeArray(&p);return CombatProcedureMove_CreatePath(&p);}
 }
 }   // namespace f3m_007db5c0
 
@@ -29591,12 +29609,12 @@ bool Owner::FUN_007db5c0(){Pointer p;FUN_007dab90(&p);return FUN_007db110(&p);}
 namespace f3m_007c9ae0 {
 namespace Small560 {
 struct V {float x,y,z;};extern V DAT_0108ec68,DAT_0108edc8;
-struct Xform {V FUN_004bbdf0(const V&) const;};struct Target {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64; Xform transform;};
+struct Xform {V NiTransform_OperatorMultiply(const V&) const;};struct Target {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64; Xform transform;};
 struct Record {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;V* position;};
 struct Object {void** table;Record* GetRecord(){return ((Record* (__thiscall*)(Object*))table[0x1d0/4])(this);}V* GetPosition(){return ((V* (__thiscall*)(Object*))table[0x1f4/4])(this);}};
 struct Owner {Object* object;Target* target;V offset;V FUN_007c9ae0();};
 // pdb: ProjectileTarget::GetWorldLocation | Projectile.obj | fnv360_0822_retail, call_gap, low
-V Owner::FUN_007c9ae0(){V result=DAT_0108ec68;if(target)result=target->transform.FUN_004bbdf0(offset);else if(object){if(object->GetRecord()){Record* record=object->GetRecord();result=*(record->position?record->position:&DAT_0108edc8);}else result=*object->GetPosition();}return result;}
+V Owner::FUN_007c9ae0(){V result=DAT_0108ec68;if(target)result=target->transform.NiTransform_OperatorMultiply(offset);else if(object){if(object->GetRecord()){Record* record=object->GetRecord();result=*(record->position?record->position:&DAT_0108edc8);}else result=*object->GetPosition();}return result;}
 }
 
 }   // namespace f3m_007c9ae0
@@ -29649,7 +29667,7 @@ FUN_007c44c0::FUN_007c44c0(void* a,void* b,void* c,Point point,float yaw,float p
 // @f3 0x007ddbc0
 namespace c7ddbc0 {
 struct Vec3 { float x, y, z; };
-struct Cell { int FUN_005048f0(Vec3* p); };
+struct Cell { int TESWorldSpace_GetCellFromWorldCoord(Vec3* p); };
 struct Actor {
     virtual void Slot000();
     virtual void Slot004();
@@ -29824,16 +29842,16 @@ struct Actor {
     virtual void Slot2A8(Vec3* p);
     int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38;
     int unk3c;
-    void FUN_004eeae0(Vec3* p);
+    void TESObjectREFR_SetLocationOnReference(Vec3* p);
     Cell* FUN_004e8880();
     int MobileObject_GetDesiredProcessLevel();
 };
 struct Mgr { void FUN_006f3370(Actor* actor, Vec3* p); void FUN_006f2bb0(Actor* actor); };
 extern Mgr* DAT_0107a79c;
-struct Player { bool FUN_0076c8e0(); };
+struct Player { bool PlayerCharacter_IsSleepingorResting(); };
 extern Player* DAT_0107a104;
-bool __cdecl FUN_00724400();
-void __cdecl FUN_004ee3e0(Actor* actor, int flags, Cell* cell);
+bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
+void __cdecl TESObjectREFR_MoveRefToNewSpace(Actor* actor, int flags, Cell* cell);
 struct Tgt13 {
     int m_00; int m_04; int m_08; int m_0c; int m_10; int m_14; int m_18; int spReq; int pCurrentPathingSolution; int handler;
     Actor* actor;
@@ -29843,19 +29861,19 @@ struct Tgt13 {
 // pdb params: aNewLoc
 bool Tgt13::FUN_007ddbc0(Vec3* p)
 {
-    if (FUN_00724400()) {
+    if (AILinearTaskThreadManager_ShouldQueue3DTask()) {
         DAT_0107a79c->FUN_006f3370(actor, p);
         DAT_0107a79c->FUN_006f2bb0(actor);
     } else {
         actor->Slot2A8(p);
     }
-    actor->FUN_004eeae0(p);
+    actor->TESObjectREFR_SetLocationOnReference(p);
     Cell* cell = actor->FUN_004e8880();
     if (cell) {
         int current = actor->unk3c;
-        if (current != cell->FUN_005048f0(p))
-            FUN_004ee3e0(actor, 0, cell);
-        if (actor->MobileObject_GetDesiredProcessLevel() || DAT_0107a104->FUN_0076c8e0()) return true;
+        if (current != cell->TESWorldSpace_GetCellFromWorldCoord(p))
+            TESObjectREFR_MoveRefToNewSpace(actor, 0, cell);
+        if (actor->MobileObject_GetDesiredProcessLevel() || DAT_0107a104->PlayerCharacter_IsSleepingorResting()) return true;
         return false;
     }
     return true;
@@ -30059,7 +30077,7 @@ struct Actor {
     virtual void Slot1F0();
     virtual int Slot1F4();
 };
-float __cdecl FUN_007b7810(Context* context, int value);
+float __cdecl CombatUtilities_GetWeaponReach(Context* context, int value);
 void __cdecl CombatUtilities_ComputeFaceTargetLocation(NiPoint3* out, Context* context, Actor* actor, int value, float distance);
 struct Owner {
     unsigned int unk00;
@@ -30074,8 +30092,8 @@ struct Owner {
     unsigned char flagged;
     Context* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    void FUN_007ab530(int a);
-    void FUN_007d5860(NiPoint3* pos);
+    void CombatProcedure_SetMoveMode(int a);
+    void CombatProcedureAttackMelee_MoveToFaceTargetLocation(NiPoint3* pos);
     void CombatProcedureAttackMelee_HandleClose();
     void SetState(int mode) {
         if (state != mode) {
@@ -30084,25 +30102,25 @@ struct Owner {
         }
         state = mode;
     }
-    void FUN_007d5d50();
+    void CombatProcedureAttackMelee_StartClose();
 };
 // pdb: CombatProcedureAttackMelee::StartClose | CombatProcedureAttackMelee.obj | fnv360_0721_beta, caller, medium
-void Owner::FUN_007d5d50()
+void Owner::CombatProcedureAttackMelee_StartClose()
 {
     SetState(3);
     Context* context = FUN_007ab510();
     Actor* actor = CombatProcedure_GetTarget();
-    FUN_007ab530(1);
+    CombatProcedure_SetMoveMode(1);
     Context* current = FUN_007ab510();
     if (unk58 < 0.0f)
     {
         int value = data->unkf0;
-        unk58 = FUN_007b7810(current, value);
+        unk58 = CombatUtilities_GetWeaponReach(current, value);
     }
     float distance = unk58;
     NiPoint3 pos;
     CombatUtilities_ComputeFaceTargetLocation(&pos, context, actor, actor->Slot1F4(), distance);
-    FUN_007d5860(&pos);
+    CombatProcedureAttackMelee_MoveToFaceTargetLocation(&pos);
     CombatProcedureAttackMelee_HandleClose();
 }
 }
@@ -30132,11 +30150,11 @@ struct Obj7d22b0 {
     float f24, f28, f2c;
     bool b30;
     float f34, f38;
-    void FUN_007d22b0(Logger7d22b0* log, int a, int b);
+    void CombatProcedureAttackGrenade_DisplayDebugText(Logger7d22b0* log, int a, int b);
 };
 // pdb: CombatProcedureAttackGrenade::DisplayDebugText | CombatProcedureAttackGrenade.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void Obj7d22b0::FUN_007d22b0(Logger7d22b0* log, int a, int b)
+void Obj7d22b0::CombatProcedureAttackGrenade_DisplayDebugText(Logger7d22b0* log, int a, int b)
 {
     switch (type10) {
     case 0:
@@ -30160,7 +30178,7 @@ void Obj7d22b0::FUN_007d22b0(Logger7d22b0* log, int a, int b)
 // @f3 0x007c7dc0
 namespace task1612 {
 struct Owner;
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086b9f0(void*);};
+struct Heap {void* MemoryManager_Allocate(unsigned);void FUN_0086b9f0(void*);};
 extern Heap DAT_01090a78;
 struct Process {virtual ~Process(); virtual void CopyFrom(Process*);
  int unk04;
@@ -30215,10 +30233,10 @@ struct FUN_00763790:Process {
  int unk0c0;
  int unk0c4;
  FUN_00763790();
- static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
+ static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}
  static void operator delete(void* p){DAT_01090a78.FUN_0086b9f0(p);}
 };
-struct Manager {void FUN_0078bd00(Owner*,int);void FUN_0078bce0(Owner*,int,int,int,int);};
+struct Manager {void ProcessLists_RemoveReference(Owner*,int);void FUN_0078bce0(Owner*,int,int,int,int);};
 extern Manager DAT_0107c0a0;
 struct Owner {
  int unk00;
@@ -30246,7 +30264,7 @@ struct Owner {
  int unk58;
  int unk5c;
  Process* process;
- bool FUN_007c7dc0();
+ bool Projectile_MovetoMiddleLow();
 };
 __forceinline void AttachProcess(Process* self, Process* const volatile& prev)
 {
@@ -30254,8 +30272,8 @@ __forceinline void AttachProcess(Process* self, Process* const volatile& prev)
     ((void (__thiscall *)(void*, Process*))vt[1])(self, *(Process* const volatile*)&prev);
 }
 // pdb: Projectile::MovetoMiddleLow | Projectile.obj | fnv360_0822_retail, vtable, medium
-bool Owner::FUN_007c7dc0(){
- if(process) DAT_0107c0a0.FUN_0078bd00(this,process->level);
+bool Owner::Projectile_MovetoMiddleLow(){
+ if(process) DAT_0107c0a0.ProcessLists_RemoveReference(this,process->level);
  Process* replacement=new FUN_00763790;
  AttachProcess(replacement, process);
  delete process;
@@ -30359,7 +30377,7 @@ struct Node {
 };
 
 struct Owner;
-bool __cdecl FUN_007c8ac0(Ref*, void*, Owner*, void*);
+bool __cdecl Projectile_IsValidImpact(Ref*, void*, Owner*, void*);
 
 struct Owner {
   unsigned unk00;
@@ -30400,18 +30418,18 @@ struct Owner {
     return target;
   }
 
-  bool FUN_007ca9f0(Ref*, void*, void*, void*, void*, void*);
-  bool FUN_007c13d0(Ref*, void*, void*, void*, void*, void*);
+  bool Projectile_AddImpact(Ref*, void*, void*, void*, void*, void*);
+  bool FlameProjectile_AddImpact(Ref*, void*, void*, void*, void*, void*);
 };
 
 // pdb: FlameProjectile::AddImpact | FlameProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
-bool Owner::FUN_007c13d0(Ref* ref, void* b, void* c, void* effect, void* e, void* f) {
-  if (!FUN_007c8ac0(ref, effect, this, GetTarget())) {
+bool Owner::FlameProjectile_AddImpact(Ref* ref, void* b, void* c, void* effect, void* e, void* f) {
+  if (!Projectile_IsValidImpact(ref, effect, this, GetTarget())) {
     return false;
   }
   if (!entries.Contains(ref)) {
-    if (!FUN_007ca9f0(ref, b, c, effect, e, f)) {
+    if (!Projectile_AddImpact(ref, b, c, effect, e, f)) {
       return false;
     }
   } else if (ref && ref->IsActor()) {
@@ -30424,6 +30442,7 @@ bool Owner::FUN_007c13d0(Ref* ref, void* b, void* c, void* effect, void* e, void
 }   // namespace f3m_007c13d0
 
 // @f3 0x007c41c0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007c41c0 {
 namespace f3m_7c41c0 {
 struct Item {
@@ -30431,7 +30450,7 @@ struct Item {
     int m_20, m_24, m_28, m_2c, m_30, m_34;
     float m_38;
 };
-struct Actor { float FUN_0047cf30(bool flag); };
+struct Actor { float ItemChange_GetItemHealth(bool flag); };
 struct Proj {
     int m_00, m_04, m_08, m_0c, m_10, m_14, m_18, m_1c;
     int m_20, m_24, m_28, m_2c, m_30, m_34, m_38, m_3c;
@@ -30444,22 +30463,22 @@ struct Proj {
     int m_d8, m_dc, m_e0, m_e4, m_e8, m_ec;
     void* m_f0;
 };
-void __cdecl FUN_00543420(int zero, Item* w, void* f0, Actor* a3, float* outVal);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int zero, Item* w, void* f0, Actor* a3, float* outVal);
 struct Data7c41c0 {
     Item* m_00; Actor* m_04; Proj* m_08; int m_0c; int m_10;
     float m_14; float m_18;
     int m_1c, m_20, m_24, m_28, m_2c;
     void* m_30; float m_34;
-    void FUN_007c2d10(); void FUN_007c2990(bool flag); void FUN_007c3770(Proj* p); void FUN_007c2fa0();
+    void HitData_CheckCriticalStrike(); void HitData_ReduceDamage(bool flag); void FUN_007c3770(Proj* p); void HitData_DetermineOutcome();
 };
 // pdb: HitData::InitializeHitData | HitData.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apData, apAggressor, apTarget, apWeaponItem, apProjectile
-void __cdecl FUN_007c41c0(Data7c41c0* data, Item* item, Actor* a3, Actor* actor, Proj* proj) {
+void __cdecl HitData_InitializeHitData_2(Data7c41c0* data, Item* item, Actor* a3, Actor* actor, Proj* proj) {
     if (data) {
         data->m_00 = item;
         data->m_04 = a3;
         data->m_30 = proj ? proj->m_f0 : 0;
-        float mult = actor ? actor->FUN_0047cf30(true) : 1.0f;
+        float mult = actor ? actor->ItemChange_GetItemHealth(true) : 1.0f;
         data->m_08 = proj;
         data->m_34 = mult;
         float val = proj->m_d4;
@@ -30467,12 +30486,12 @@ void __cdecl FUN_007c41c0(Data7c41c0* data, Item* item, Actor* a3, Actor* actor,
         if (item) {
             data->m_14 = val * item->m_38;
         }
-        void* f0 = *(void* volatile*)&data->m_30; FUN_00543420(0, item, f0, a3, &data->m_14);
+        void* f0 = *(void* volatile*)&data->m_30; BGSEntryPoint_HandleEntryPoint(0, item, f0, a3, &data->m_14);
         data->m_18 = data->m_14;
-        data->FUN_007c2d10();
-        data->FUN_007c2990(true);
+        data->HitData_CheckCriticalStrike();
+        data->HitData_ReduceDamage(true);
         data->FUN_007c3770(proj);
-        data->FUN_007c2fa0();
+        data->HitData_DetermineOutcome();
     }
 }
 }
@@ -30482,7 +30501,7 @@ void __cdecl FUN_007c41c0(Data7c41c0* data, Item* item, Actor* a3, Actor* actor,
 namespace f3m_007c2710 {
 namespace f3m_007c2710 {
 struct Node7c2710;
-void FUN_008d7b90(Node7c2710* a, int b, int c, int d, int e);
+void bhkWorld_SetMotion_2(Node7c2710* a, int b, int c, int d, int e);
 struct Data7c2710 {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
     int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
@@ -30611,14 +30630,14 @@ struct Class7c2710 {
     virtual Node7c2710* vf1d0();
     int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18;
     Data7c2710* unk1C;
-    void FUN_007c2710();
+    void GrenadeProjectile_ReportHavokDeactivation();
 };
 // pdb: GrenadeProjectile::ReportHavokDeactivation | GrenadeProjectile.obj | fnv360_0822_retail, vtable, medium
-void Class7c2710::FUN_007c2710()
+void Class7c2710::GrenadeProjectile_ReportHavokDeactivation()
 {
     Data7c2710* d = unk1C;
     if (flagSet7c2710(d->unk60, 2) && d->unk7C > 0.0f)
-        FUN_008d7b90(vf1d0(), 7, 1, 0, 1);
+        bhkWorld_SetMotion_2(vf1d0(), 7, 1, 0, 1);
 }
 }
 }   // namespace f3m_007c2710
@@ -30629,10 +30648,10 @@ namespace fnvx_007c3540 {
 
 struct Random
 {
-    unsigned int FUN_0086c4b0(unsigned int bound);
+    unsigned int BSRandom_UnsignedInt(unsigned int bound);
 };
 Random* __cdecl FUN_0044a2d0();
-inline unsigned int __cdecl GetRandomBelow(unsigned int bound) { return FUN_0044a2d0()->FUN_0086c4b0(bound); }
+inline unsigned int __cdecl GetRandomBelow(unsigned int bound) { return FUN_0044a2d0()->BSRandom_UnsignedInt(bound); }
 
 template <class T> struct SimpleArray
 {
@@ -30679,20 +30698,20 @@ namespace f3m_007c4ea0 {
 template<class T> __forceinline T cvr(const volatile T& v){return v;}
 struct Body {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,flags;};
 struct ProjItem;
-bool __cdecl FUN_007c8ac0(void*,Body*,ProjItem*,int);
+bool __cdecl Projectile_IsValidImpact(void*,Body*,ProjItem*,int);
 struct ProjItem : f3_7c5260::Proj {
- bool FUN_007ca9f0(void*,void*,void*,Body*,unsigned,unsigned);
+ bool Projectile_AddImpact(void*,void*,void*,Body*,unsigned,unsigned);
  void MissileProjectile_DetermineImpactResult();
- bool FUN_007c4ea0(void*,void*,void*,Body*,unsigned,unsigned);
+ bool MissileProjectile_AddImpact(void*,void*,void*,Body*,unsigned,unsigned);
 };
 // pdb: MissileProjectile::AddImpact | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
-bool ProjItem::FUN_007c4ea0(void* first,void* second,void* third,Body* body,unsigned fifth,unsigned sixth){
+bool ProjItem::MissileProjectile_AddImpact(void* first,void* second,void* third,Body* body,unsigned fifth,unsigned sixth){
  bool eligible=kImpacts.IsEmpty() || kImpacts.GetItem()->unk28;
  unsigned layer=body?body->flags&0x7f:0;
- if(eligible && FUN_007c8ac0(first,body,this,cvr(unk1C))){
+ if(eligible && Projectile_IsValidImpact(first,body,this,cvr(unk1C))){
   if(uiImpactResult==3 && layer!=1 && layer!=2 && layer!=9 && layer!=17 && layer!=13 && layer!=20)return false;
-  if(FUN_007ca9f0(first,second,third,body,fifth,sixth)){
+  if(Projectile_AddImpact(first,second,third,body,fifth,sixth)){
    MissileProjectile_DetermineImpactResult();return true;
   }
  }
@@ -30720,7 +30739,7 @@ struct VatsMgr {
     int f00, f04, f08, f0c, f10, f14, f18;
     Proj7c6800* proj1C;
     Proj7c6800* proj20;
-    void FUN_007cf040(int arg);
+    void VATS_SetFirstProjectile(int arg);
     void VATS_SetLastProjectile(int arg);
 };
 
@@ -30750,16 +30769,16 @@ struct Proj7c6800 {
     unsigned int impactResult140;
 
     float FUN_0076b480();
-    bool FUN_007ce6e0();
-    void FUN_007c8650();
+    bool Projectile_ProcessImpacts();
+    void Projectile_Kill();
     void MissileProjectile_ProcessBounce();
     void MissileProjectile_ProcessImpale();
     void MissileProjectile_ProcessStick();
-    bool FUN_007c6800();
+    bool MissileProjectile_ProcessImpacts();
 };
 
 // pdb: MissileProjectile::ProcessImpacts | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
-bool Proj7c6800::FUN_007c6800()
+bool Proj7c6800::MissileProjectile_ProcessImpacts()
 {
     bool res = false;
     if (!impacted88 && !impacts80.IsEmpty()) {
@@ -30769,15 +30788,15 @@ bool Proj7c6800::FUN_007c6800()
             if (!(valD8 <= 0.0f) && !(dist108 > (float)(range - (float)fabs(step))))
                 goto done;
         }
-        res = FUN_007ce6e0();
+        res = Projectile_ProcessImpacts();
         if (res) {
             if (DAT_0108d098.proj1C == this)
-                DAT_0108d098.FUN_007cf040(0);
+                DAT_0108d098.VATS_SetFirstProjectile(0);
             if (DAT_0108d098.proj20 == this)
                 DAT_0108d098.VATS_SetLastProjectile(0);
             switch (impactResult140) {
             case 1:
-                FUN_007c8650();
+                Projectile_Kill();
                 break;
             case 2:
                 MissileProjectile_ProcessBounce();
@@ -31023,12 +31042,12 @@ public:
     unsigned field80;
     unsigned field84;
 
-    void FUN_007df970(int);
+    void ActorMover_Revert(int);
 };
 
 // pdb: ActorMover::Revert | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Owner::FUN_007df970(int)
+void Owner::ActorMover_Revert(int)
 {
     if (enabled74)
         resource30.Set(new Resource);
@@ -31215,7 +31234,7 @@ Proc7c80a0::Proc7c80a0(int)
 namespace S007c6f40_ns {
 
 struct Node7c6f40 {
-    Node7c6f40* FUN_00825a70();
+    Node7c6f40* NiObject_Clone();
     void FUN_008268a0();
     void FUN_008264c0(struct UpdData7c6f40& u);
 };
@@ -31269,40 +31288,40 @@ struct Form7c6f40 {
 };
 
 struct Mgr7c6f40 {
-    Node7c6f40* FUN_00429eb0(const char* s, int a2, int a3, int a4, int a5, int a6);
+    Node7c6f40* ModelLoader_LoadFile(const char* s, int a2, int a3, int a4, int a5, int a6);
 };
 
 extern Mgr7c6f40* DAT_0106ca70;
 extern float DAT_0106caf8;
 
-void __cdecl FUN_00570580(Node7c6f40* n);
-void __cdecl FUN_00837ec0(Node7c6f40* n);
+void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(Node7c6f40* n);
+void __cdecl NiTimeController_StartAnimations_2(Node7c6f40* n);
 
 struct Self7c6f40 {
     int m0, m4, m8;
     PtrNode7c6f40 m0c;
     PtrObj7c6f40 m10;
     Form7c6f40* m14;
-    void FUN_007c6a50(void* arg);
-    void FUN_007c6f40(void* arg);
+    void MuzzleFlash_Position3D(void* arg);
+    void MuzzleFlash_Init(void* arg);
 };
 
 // pdb: MuzzleFlash::Init | MuzzleFlash.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apParentRef
-void Self7c6f40::FUN_007c6f40(void* arg)
+void Self7c6f40::MuzzleFlash_Init(void* arg)
 {
     Str7c6f40* s = (m14 && m14->Flag(3)) ? &m14->ma4 : 0;
     if (s && s->Length()) {
-        Node7c6f40* loaded = DAT_0106ca70->FUN_00429eb0(s->V14(), 0, 1, 0, 0, 0);
+        Node7c6f40* loaded = DAT_0106ca70->ModelLoader_LoadFile(s->V14(), 0, 1, 0, 0, 0);
         if (loaded)
-            m0c.FUN_008e9650(loaded->FUN_00825a70());
+            m0c.FUN_008e9650(loaded->NiObject_Clone());
     }
     if (m0c) {
-        FUN_00570580(m0c);
-        FUN_007c6a50(arg);
+        TESHavokUtilities_RemoveHavokFromSceneGraph(m0c);
+        MuzzleFlash_Position3D(arg);
         if (m0c && m14->m74)
             m10.FUN_008e9650(m14->m74->TESObjectLIGH_GenDynamic(0, m0c, 1));
-        FUN_00837ec0(m0c);
+        NiTimeController_StartAnimations_2(m0c);
         m0c->FUN_008268a0();
         UpdData7c6f40 data;
         data.fTime = (float)(DAT_0106caf8 - 0.032999999821186066);
@@ -31407,7 +31426,7 @@ struct Info
 };
 struct Target
 {
-    float FUN_0047cf30(int a);
+    float ItemChange_GetItemHealth(int a);
 };
 struct Process
 {
@@ -31644,12 +31663,12 @@ struct Ctx
     int unk5C;
     Process* m_60;
     bool FUN_006fcb00();
-    void FUN_00707830(int a);
+    void Actor_SetBlock(int a);
 };
 struct Actor
 {
-    int FUN_006f7370();
-    bool IsState8() { return FUN_006f7370() == 8; }
+    int Actor_GetAnimAction();
+    bool IsState8() { return Actor_GetAnimAction() == 8; }
 };
 struct Task
 {
@@ -31662,10 +31681,10 @@ struct Task
     Actor* CombatProcedure_GetTarget();
     void FUN_007d5470();
     void FUN_007d3200();
-    void FUN_007d45b0();
+    void CombatProcedureAttackMelee_HandleBlock();
 };
 // pdb: CombatProcedureAttackMelee::HandleBlock | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_seq, medium
-void Task::FUN_007d45b0()
+void Task::CombatProcedureAttackMelee_HandleBlock()
 {
     if (m_state != 1)
         return;
@@ -31682,21 +31701,21 @@ void Task::FUN_007d45b0()
     bool busy = false;
     if (FUN_007ab510()->v1e4() && FUN_007ab510()->v1e4()->m_e8 && FUN_007ab510()->v1e4()->m_e8->m_44 != 1)
         busy = true;
-    if ((target->FUN_0047cf30(0) <= 0.0f) && !busy)
+    if ((target->ItemChange_GetItemHealth(0) <= 0.0f) && !busy)
     {
-        ctx->FUN_00707830(0);
+        ctx->Actor_SetBlock(0);
         m_prevState = m_state;
         m_state = 3;
         return;
     }
     bool isState8;
     if (actor)
-        isState8 = actor->FUN_006f7370() == 8;
+        isState8 = actor->Actor_GetAnimAction() == 8;
     if (actor && isState8)
     {
         if (busy)
             return;
-        ctx->FUN_00707830(0);
+        ctx->Actor_SetBlock(0);
         m_prevState = m_state;
         m_state = 3;
         FUN_007d5470();
@@ -31768,11 +31787,11 @@ struct Track {
 struct Owner {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     Track* track;
-    bool FUN_007de360(Target* out);
+    bool ActorMover_GetCurrentGoal_2(Target* out);
 };
 // pdb: ActorMover::GetCurrentGoal | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRetLocation
-bool Owner::FUN_007de360(Target* out)
+bool Owner::ActorMover_GetCurrentGoal_2(Target* out)
 {
     Track* t = track;
     if (!t || t->entries.IsEmpty())
@@ -31791,8 +31810,8 @@ bool Owner::FUN_007de360(Target* out)
 // @f3 0x007c7d00
 namespace n7c7d00 {
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 struct BaseProcess {
@@ -31811,8 +31830,8 @@ struct BaseProcess {
 };
 struct FUN_0075d070 : BaseProcess {
     FUN_0075d070();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
     int unk02c;
     int unk030;
     int unk034;
@@ -31960,7 +31979,7 @@ __forceinline void AttachPrevious(BaseProcess* created, BaseProcess* const volat
 }
 struct Actor;
 struct ProcessManager {
-    void FUN_0078bd00(Actor* actor, int level);
+    void ProcessLists_RemoveReference(Actor* actor, int level);
     void FUN_0078bce0(Actor* actor, int a1, int a2, int a3, int a4);
 };
 extern ProcessManager DAT_0107c0a0;
@@ -31990,13 +32009,13 @@ struct Actor {
     int unk058;
     int unk05c;
     BaseProcess* process;
-    bool FUN_007c7d00();
+    bool Projectile_MovetoMiddleHigh();
 };
 // pdb: Projectile::MovetoMiddleHigh | Projectile.obj | fnv360_0822_retail, vtable, medium
-bool Actor::FUN_007c7d00()
+bool Actor::Projectile_MovetoMiddleHigh()
 {
     if (process)
-        DAT_0107c0a0.FUN_0078bd00(this, process->unk028);
+        DAT_0107c0a0.ProcessLists_RemoveReference(this, process->unk028);
     BaseProcess* created = new FUN_0075d070;
     AttachPrevious(created, process);
     delete process;
@@ -32009,8 +32028,8 @@ bool Actor::FUN_007c7d00()
 // @f3 0x007c7e80
 namespace n7c7e80 {
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 struct BaseProcess {
@@ -32029,8 +32048,8 @@ struct BaseProcess {
 };
 struct FUN_0074e430 : BaseProcess {
     FUN_0074e430();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
     int unk02c;
     int unk030;
     int unk034;
@@ -32074,7 +32093,7 @@ __forceinline void AttachPrevious(BaseProcess* created, BaseProcess* const volat
 }
 struct Actor;
 struct ProcessManager {
-    void FUN_0078bd00(Actor* actor, int level);
+    void ProcessLists_RemoveReference(Actor* actor, int level);
     void FUN_0078bce0(Actor* actor, int a1, int a2, int a3, int a4);
 };
 extern ProcessManager DAT_0107c0a0;
@@ -32104,13 +32123,13 @@ struct Actor {
     int unk058;
     int unk05c;
     BaseProcess* process;
-    bool FUN_007c7e80();
+    bool Projectile_MovetoLow();
 };
 // pdb: Projectile::MovetoLow | Projectile.obj | fnv360_0822_retail, vtable, medium
-bool Actor::FUN_007c7e80()
+bool Actor::Projectile_MovetoLow()
 {
     if (process)
-        DAT_0107c0a0.FUN_0078bd00(this, process->unk028);
+        DAT_0107c0a0.ProcessLists_RemoveReference(this, process->unk028);
     BaseProcess* created = new FUN_0074e430;
     AttachPrevious(created, process);
     delete process;
@@ -32758,7 +32777,7 @@ struct Settings
 extern Settings* DAT_0107a104;
 struct Source
 {
-    NiPoint3 FUN_00508410();
+    NiPoint3 BGSCameraShot_GetTargetPos();
 };
 struct Owner
 {
@@ -32767,14 +32786,14 @@ struct Owner
     int unk08;
     int unk0c;
     Source* unk10;
-    NiPoint3 FUN_007cf390();
+    NiPoint3 VATS_GetTargetPos();
 };
 // pdb: VATS::GetTargetPos | VATS.obj | fnv360_0822_retail, call_gap, medium
-NiPoint3 Owner::FUN_007cf390()
+NiPoint3 Owner::VATS_GetTargetPos()
 {
     NiPoint3 result = DAT_0108ec68;
     if (unk10)
-        result = unk10->FUN_00508410();
+        result = unk10->BGSCameraShot_GetTargetPos();
     if (result == DAT_0108ec68)
     {
         float height = DAT_0107a104->unk5f4;
@@ -32879,7 +32898,7 @@ struct Request {
     unsigned char unk9c;
     bool unk9d;
     bool unk9e;
-    void FUN_00600aa0(Actor* actor);
+    void PathingRequest_SetOrigin(Actor* actor);
     void SetTarget(TargetRef* t) { target = t; }
     void SetRadius(float r) { radius = r; }
     void SetEnd(const PathLoc& l) { destination.FUN_005fc480(l); }
@@ -32962,7 +32981,7 @@ struct Actor : ActorBase {
 void __cdecl FUN_007ddc90(n7ddc90::Actor* actor, n7ddc90::Request* request, int x, int y, int z, float radius, n7ddc90::TargetRef* target)
 {
     n7ddc90::PathLoc loc(x, y, z);
-    request->FUN_00600aa0(actor);
+    request->PathingRequest_SetOrigin(actor);
     request->SetEnd(loc);
     if (radius <= 0.0f) request->SetRadius(25.0f); else request->SetRadius(radius);
     request->SetTarget(target);
@@ -33068,6 +33087,7 @@ void Mover::MissileProjectile_DetermineImpactResult()
 }   // namespace f3m_007c4a10
 
 // @f3 0x007d4220
+// name: medium confidence, the symbol link and a separate reading agree
 namespace n7d4220 {
 struct Weapon
 {
@@ -33104,7 +33124,7 @@ struct AnimData
     unsigned int m_68;
     int m_6c;
     char FUN_0045d9e0();
-    char FUN_0045da70(int, int, int);
+    char Animation_FindNextNoteKey(int, int, int);
     int GetState() { return m_6c; }
 };
 struct Actor
@@ -33331,7 +33351,7 @@ struct Actor
     unsigned int m_13c;
     bool m_140;
     bool m_141;
-    float FUN_006f6590();
+    float Actor_GetFatiguePercentage();
     bool GetFlag141() { return m_141; }
 };
 struct Controller
@@ -33403,15 +33423,15 @@ struct Controller
 };
 struct Rng
 {
-    unsigned int FUN_0086c4b0(int);
+    unsigned int BSRandom_UnsignedInt(int);
 };
 Rng* __cdecl FUN_0044a2d0();
 inline unsigned int Random()
 {
     Rng* prng = FUN_0044a2d0();
-    return prng->FUN_0086c4b0(-1);
+    return prng->BSRandom_UnsignedInt(-1);
 }
-bool __cdecl FUN_00582040(unsigned int, float, bool, bool, int);
+bool __cdecl CombatFormulas_ChoosePowerAttack(unsigned int, float, bool, bool, int);
 extern float DAT_00f60210;
 extern int DAT_00f781d0;
 extern const double DAT_00db38b0;
@@ -33424,7 +33444,7 @@ struct Procedure
     int m_10;
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    int FUN_007d3460(float, float, bool, bool, int);
+    int CombatProcedureAttackMelee_SelectPowerAttack(float, float, bool, bool, int);
     bool IsWithin(float afValue, float afLimit, int aiUnused)
     {
         bool bresult = false;
@@ -33433,14 +33453,14 @@ struct Procedure
             bresult = true;
         return bresult;
     }
-    int FUN_007d4220(bool abMidAttack, float afDistance, float afReach, bool abTargetAttacking, bool abTargetPostAttack,
+    int CombatProcedureAttackMelee_SelectAttack(bool abMidAttack, float afDistance, float afReach, bool abTargetAttacking, bool abTargetPostAttack,
                      bool abTargetRecoiling, bool* abDoPowerAttack, bool* abSwitchAttack);
 };
 }
 
 // pdb: CombatProcedureAttackMelee::SelectAttack | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abMidAttack, afDistance, afReach, abTargetAttacking, abTargetPostAttack, abTargetRecoiling, abDoPowerAttack, abSwitchAttack
-int n7d4220::Procedure::FUN_007d4220(bool abMidAttack, float afDistance, float afReach, bool abTargetAttacking,
+int n7d4220::Procedure::CombatProcedureAttackMelee_SelectAttack(bool abMidAttack, float afDistance, float afReach, bool abTargetAttacking,
                                      bool abTargetPostAttack, bool abTargetRecoiling, bool* abDoPowerAttack,
                                      bool* abSwitchAttack)
 {
@@ -33460,7 +33480,7 @@ int n7d4220::Procedure::FUN_007d4220(bool abMidAttack, float afDistance, float a
     if (pattacker->V218() && pattacker->GetFlag141())
         *abDoPowerAttack = false;
     else
-        *abDoPowerAttack = FUN_00582040(m_04->GetStyle(), pattacker->FUN_006f6590(), abTargetRecoiling, ptarget->V230(), 0);
+        *abDoPowerAttack = CombatFormulas_ChoosePowerAttack(m_04->GetStyle(), pattacker->Actor_GetFatiguePercentage(), abTargetRecoiling, ptarget->V230(), 0);
     if (m_10 == 4)
     {
         afReach += DAT_00f60210;
@@ -33471,13 +33491,13 @@ int n7d4220::Procedure::FUN_007d4220(bool abMidAttack, float afDistance, float a
     if (!abMidAttack)
     {
         if (*abDoPowerAttack)
-            iAttack = FUN_007d3460(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
+            iAttack = CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
         if (iAttack == 0xff && bwithinNormalReach)
         {
             iAttack = pweapon ? pweapon->FUN_004bc700() : 0xff;
             if (iAttack == 0xff)
             {
-                if (pattacker->V1e4()->FUN_0045da70(1, DAT_00f781d0, 0) == 'l')
+                if (pattacker->V1e4()->Animation_FindNextNoteKey(1, DAT_00f781d0, 0) == 'l')
                     iAttack = 0x1a;
                 else
                     iAttack = 0x20;
@@ -33487,7 +33507,7 @@ int n7d4220::Procedure::FUN_007d4220(bool abMidAttack, float afDistance, float a
     else if (pattacker->V1e4()->GetState() == 3)
     {
         if (*abDoPowerAttack)
-            iAttack = FUN_007d3460(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
+            iAttack = CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
         if (iAttack == 0xff && bwithinNormalReach)
         {
             switch (FUN_007ab510()->V1e4()->FUN_0045d9e0())
@@ -34041,8 +34061,8 @@ struct Actor
     unsigned int m_13c;
     bool m_140;
     bool m_141;
-    int FUN_006f7370();
-    bool FUN_006fcad0();
+    int Actor_GetAnimAction();
+    bool Actor_IsAttacking();
     bool FUN_006fcb00();
     Process* GetProcess() { return m_60; }
     bool GetFlag141() { return m_141; }
@@ -34180,7 +34200,7 @@ struct Controller
 };
 struct Setting
 {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 extern float DAT_0108cba0;
 extern Setting DAT_00f6080c;
@@ -34191,13 +34211,13 @@ struct Timer
     void Set(float afTime) { m_fTime = afTime; }
     float GetElapsed() { return GetTime() - m_fTime; }
 };
-bool __cdecl FUN_0054bf50(unsigned short);
+bool __cdecl TESAnimGroup_IsPowerAttackAction(unsigned short);
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor*, Actor*, int);
 unsigned int __cdecl FUN_00456900();
 float __cdecl FUN_00581f40(Style*, int, int, bool, bool, bool, bool, bool);
-float __cdecl FUN_00581ea0(Style*, int, int, bool, bool);
+float __cdecl CombatFormulas_ChooseBlock(Style*, int, int, bool, bool);
 float __cdecl FUN_00401e20(float, float);
-bool __cdecl FUN_007b9aa0(Actor*, Actor*, void*, void*, int, int);
+bool __cdecl CombatUtilities_CalculateLOS(Actor*, Actor*, void*, void*, int, int);
 struct Procedure
 {
     unsigned int m_00;
@@ -34228,17 +34248,17 @@ struct Procedure
     int GetState() { return m_14; }
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    int FUN_007d3460(float, float, bool, bool, int);
-    bool FUN_007d2bb0(int);
-    void FUN_007d31c0(int, int);
-    void FUN_007d3910(int);
-    void FUN_007d4c00(float afDistance, float afReach);
+    int CombatProcedureAttackMelee_SelectPowerAttack(float, float, bool, bool, int);
+    bool CombatProcedureAttackMelee_CanDoPowerAttack(int);
+    void CombatProcedureAttackMelee_StartAttack(int, int);
+    void CombatProcedureAttackMelee_SetManeuverState(int);
+    void CombatProcedureAttackMelee_CheckForwardPowerAttack(float afDistance, float afReach);
 };
 }
 
 // pdb: CombatProcedureAttackMelee::CheckForwardPowerAttack | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: afDistance, afReach
-void n7d4c00::Procedure::FUN_007d4c00(float afDistance, float afReach)
+void n7d4c00::Procedure::CombatProcedureAttackMelee_CheckForwardPowerAttack(float afDistance, float afReach)
 {
     Actor* pattacker;
     bool btargetRecoiling;
@@ -34267,7 +34287,7 @@ void n7d4c00::Procedure::FUN_007d4c00(float afDistance, float afReach)
         return;
     if (!pattacker->GetProcess()->V3f4())
         return;
-    bInAttackAnim = (pattacker->V1e4() != 0) ? FUN_0054bf50(pattacker->V1e4()->GetGroup()) : false;
+    bInAttackAnim = (pattacker->V1e4() != 0) ? TESAnimGroup_IsPowerAttackAction(pattacker->V1e4()->GetGroup()) : false;
     if (bInAttackAnim)
         return;
     if (pattacker->V218() && pattacker->GetFlag141())
@@ -34276,15 +34296,15 @@ void n7d4c00::Procedure::FUN_007d4c00(float afDistance, float afReach)
         return;
     if (!CombatUtilities_IsTargetWithinStrikeAngle(pattacker, ptarget, 0))
         return;
-    iAnimAction = ptarget->FUN_006f7370();
-    btargetAttacking = ptarget->FUN_006fcad0();
+    iAnimAction = ptarget->Actor_GetAnimAction();
+    btargetAttacking = ptarget->Actor_IsAttacking();
     btargetMidAttack = (iAnimAction == 4);
     btargetPostAttack = (iAnimAction == 8 || iAnimAction == 10);
     btargetRecoiling = ptarget->FUN_006fcb00();
-    iAttack = FUN_007d3460(afDistance, afReach, btargetAttacking, btargetMidAttack, 1);
+    iAttack = CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, btargetAttacking, btargetMidAttack, 1);
     if (iAttack != 0xff)
     {
-        if (FUN_007d2bb0(iAttack))
+        if (CombatProcedureAttackMelee_CanDoPowerAttack(iAttack))
         {
             iRand = FUN_00456900() % 100;
             if (iRand < m_04->GetStyle()->GetChance())
@@ -34292,14 +34312,14 @@ void n7d4c00::Procedure::FUN_007d4c00(float afDistance, float afReach)
                 fChance = FUN_00581f40(m_04->GetStyle(), m_04->FUN_00798840(), pattacker->m_9c.FUN_005a29a0(11),
                                        btargetAttacking, !m_04->GetWeapon(), btargetPostAttack, ptarget->V230(),
                                        btargetRecoiling);
-                fPercent = FUN_00581ea0(m_04->GetStyle(), 50, 50, false, btargetAttacking);
-                fMax = FUN_00401e20(100.0 - (fChance + fPercent), *DAT_00f6080c.FUN_00401eb0());
+                fPercent = CombatFormulas_ChooseBlock(m_04->GetStyle(), 50, 50, false, btargetAttacking);
+                fMax = FUN_00401e20(100.0 - (fChance + fPercent), *DAT_00f6080c.Setting_GetFloat());
                 if (fChance > fPercent && fChance > fMax)
                 {
-                    if (FUN_007b9aa0(pattacker, ptarget, pattacker->V1f4(), ptarget->V1f4(), 0, 30))
+                    if (CombatUtilities_CalculateLOS(pattacker, ptarget, pattacker->V1f4(), ptarget->V1f4(), 0, 30))
                     {
-                        FUN_007d31c0(iAttack, 0);
-                        FUN_007d3910(0);
+                        CombatProcedureAttackMelee_StartAttack(iAttack, 0);
+                        CombatProcedureAttackMelee_SetManeuverState(0);
                     }
                     else
                     {
@@ -34321,8 +34341,8 @@ public:
 namespace n7cb6a0 {
 struct Heap
 {
-    void* FUN_0086b930(unsigned int);
-    void FUN_0086ba60(void*);
+    void* MemoryManager_Allocate(unsigned int);
+    void MemoryManager_Deallocate(void*);
 };
 extern Heap DAT_01090a78;
 struct Point3
@@ -34345,8 +34365,8 @@ struct Transform
 struct LoadBuffer
 {
     virtual unsigned char GetVersion();
-    unsigned int FUN_006e0670();
-    void FUN_006e06d0(void*);
+    unsigned int BGSLoadGameBuffer_LoadFormID();
+    void BGSLoadGameBuffer_LoadFormID_2(void*);
     void FUN_006e0750(void*, unsigned int);
     void BGSLoadGameBuffer_LoadData(void*, unsigned int);
     unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();
@@ -34363,7 +34383,7 @@ struct ActorCause
     void IncRef() { InterlockedIncrement(&m_18); }
     void FUN_005a22f0();
 };
-ActorCause* __cdecl FUN_005a1c20(unsigned int);
+ActorCause* __cdecl ActorCause_GetActorCauseByID(unsigned int);
 struct ActorCausePtr
 {
     ActorCause* m_pObject;
@@ -34390,8 +34410,8 @@ struct ExtraList
     void ItemChange_LoadGame(LoadBuffer*);
     void FUN_0047ce10();
     unsigned int GetCount() { return m_08; }
-    static void* operator new(size_t auiSize) { return DAT_01090a78.FUN_0086b930(auiSize); }
-    static void operator delete(void* apMem) { DAT_01090a78.FUN_0086ba60(apMem); }
+    static void* operator new(size_t auiSize) { return DAT_01090a78.MemoryManager_Allocate(auiSize); }
+    static void operator delete(void* apMem) { DAT_01090a78.MemoryManager_Deallocate(apMem); }
 };
 struct Impact
 {
@@ -34416,17 +34436,17 @@ struct Impact
         m_2a = 0;
         m_2c = 0;
     }
-    void FUN_007c7360(LoadBuffer*);
-    static void* operator new(size_t auiSize) { return DAT_01090a78.FUN_0086b930(auiSize); }
-    static void operator delete(void* apMem) { DAT_01090a78.FUN_0086ba60(apMem); }
+    void Projectile_ImpactData_LoadGame(LoadBuffer*);
+    static void* operator new(size_t auiSize) { return DAT_01090a78.MemoryManager_Allocate(auiSize); }
+    static void operator delete(void* apMem) { DAT_01090a78.MemoryManager_Deallocate(apMem); }
 };
 struct ImpactList
 {
     Impact* m_item;
     ImpactList* m_pkNext;
     ImpactList(Impact*& arItem) : m_item(arItem), m_pkNext(0) {}
-    static void* operator new(size_t auiSize) { return DAT_01090a78.FUN_0086b930(auiSize); }
-    static void operator delete(void* apMem) { DAT_01090a78.FUN_0086ba60(apMem); }
+    static void* operator new(size_t auiSize) { return DAT_01090a78.MemoryManager_Allocate(auiSize); }
+    static void operator delete(void* apMem) { DAT_01090a78.MemoryManager_Deallocate(apMem); }
     void FUN_0061c430(Impact*& arItem);
 };
 // The list's add-to-tail member (a template instance the original could see), ported in full so the compiler
@@ -34626,16 +34646,16 @@ struct Projectile
     unsigned int m_134;
     unsigned int m_138;
     ExtraList* m_13c;
-    void FUN_00765a80(LoadBuffer*);
-    void FUN_007cb6a0(LoadBuffer* apBuffer);
+    void MobileObject_LoadGame_2(LoadBuffer*);
+    void Projectile_LoadGame(LoadBuffer* apBuffer);
 };
 }
 
 // pdb: Projectile::LoadGame | Projectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void n7cb6a0::Projectile::FUN_007cb6a0(LoadBuffer* apBuffer)
+void n7cb6a0::Projectile::Projectile_LoadGame(LoadBuffer* apBuffer)
 {
-    FUN_00765a80(apBuffer);
+    MobileObject_LoadGame_2(apBuffer);
     apBuffer->FUN_006e0750(&m_c0, 4);
     apBuffer->FUN_006e0750(&m_c4, 4);
     apBuffer->FUN_006e0750(&m_cc, 4);
@@ -34645,9 +34665,9 @@ void n7cb6a0::Projectile::FUN_007cb6a0(LoadBuffer* apBuffer)
     apBuffer->FUN_006e0750(&m_d8, 4);
     apBuffer->FUN_006e0750(&m_dc, 4);
     apBuffer->FUN_006e0750(&m_e0, 4);
-    m_f0 = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apBuffer->FUN_006e0670()));
-    apBuffer->FUN_006e06d0(&m_f4);
-    apBuffer->FUN_006e06d0(&m_f8);
+    m_f0 = dynamic_cast<TESObjectWEAP*>(TESForm_GetFormByNumericID(apBuffer->BGSLoadGameBuffer_LoadFormID()));
+    apBuffer->BGSLoadGameBuffer_LoadFormID_2(&m_f4);
+    apBuffer->BGSLoadGameBuffer_LoadFormID_2(&m_f8);
     apBuffer->FUN_006e0750(&m_fc, 12);
     apBuffer->FUN_006e0750(&m_108, 4);
     apBuffer->FUN_006e0750(&m_110, 1);
@@ -34667,7 +34687,7 @@ void n7cb6a0::Projectile::FUN_007cb6a0(LoadBuffer* apBuffer)
         apBuffer->FUN_006e0750(&m_ec, 4);
     unsigned int uiCauseID = 0xffffffff;
     apBuffer->FUN_006e0750(&uiCauseID, 4);
-    m_118 = FUN_005a1c20(uiCauseID);
+    m_118 = ActorCause_GetActorCauseByID(uiCauseID);
     if (apBuffer->GetVersion() >= 3)
     {
         bool bHasExtra = false;
@@ -34690,7 +34710,7 @@ void n7cb6a0::Projectile::FUN_007cb6a0(LoadBuffer* apBuffer)
         for (unsigned int uiIndex = 0; uiIndex < uiCount; ++uiIndex)
         {
             Impact* pImpact = new Impact;
-            pImpact->FUN_007c7360(apBuffer);
+            pImpact->Projectile_ImpactData_LoadGame(apBuffer);
             if (!V1d0())
                 pImpact->m_28 = 0;
             m_80.FUN_0061c430(pImpact);
@@ -34701,6 +34721,7 @@ void n7cb6a0::Projectile::FUN_007cb6a0(LoadBuffer* apBuffer)
 }
 
 // @f3 0x007c2780
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007c2780 {
 
 struct NiPoint3
@@ -34835,8 +34856,8 @@ struct TESObjectREFR
     virtual NiNode* Get3D();
 };
 
-void __cdecl FUN_00570a30(NiNode* node, const NiPoint3& point, int flag);
-bool __cdecl FUN_007c8ac0(TESObjectREFR* target, int a4, TESObjectREFR* shooter, ProcessData* process);
+void __cdecl TESHavokUtilities_AddVelocity_2(NiNode* node, const NiPoint3& point, int flag);
+bool __cdecl Projectile_IsValidImpact(TESObjectREFR* target, int a4, TESObjectREFR* shooter, ProcessData* process);
 
 struct Projectile : TESObjectREFR
 {
@@ -34852,25 +34873,25 @@ struct Projectile : TESObjectREFR
     bool IsReady() { return m_iPending == 0 && m_iState == 0; }
     ProcessData* GetProcessData() { return m_pProcessData; }
     float GetReloadTime() { return m_fReloadTime; }
-    void FUN_007c2030();
-    bool FUN_007ca9f0(TESObjectREFR* target, int a2, int a3, int a4, int a5, int a6);
-    bool FUN_007c2780(TESObjectREFR* target, int a2, int a3, int a4, int a5, int a6);
+    void GrenadeProjectile_ProcessBounce();
+    bool Projectile_AddImpact(TESObjectREFR* target, int a2, int a3, int a4, int a5, int a6);
+    bool ContinuousBeamProjectile_AddImpact(TESObjectREFR* target, int a2, int a3, int a4, int a5, int a6);
 };
 
 // pdb: ContinuousBeamProjectile::AddImpact | ContinuousBeamProjectile.obj | fnv360_0822_retail, caller_sim, low, conflict (bridge: GrenadeProjectile::AddImpact)
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
-bool Projectile::FUN_007c2780(TESObjectREFR* target, int a2, int a3, int a4, int a5, int a6)
+bool Projectile::ContinuousBeamProjectile_AddImpact(TESObjectREFR* target, int a2, int a3, int a4, int a5, int a6)
 {
-    if (IsReady() && FUN_007c8ac0(target, a4, this, GetProcessData()) &&
-        FUN_007ca9f0(target, a2, a3, a4, a5, a6))
+    if (IsReady() && Projectile_IsValidImpact(target, a4, this, GetProcessData()) &&
+        Projectile_AddImpact(target, a2, a3, a4, a5, a6))
     {
         if (target && target->IsActor())
         {
-            FUN_00570a30(Get3D(), DAT_0108ec68, 1);
+            TESHavokUtilities_AddVelocity_2(Get3D(), DAT_0108ec68, 1);
         }
         else if (GetReloadTime() == 0.0)
         {
-            FUN_007c2030();
+            GrenadeProjectile_ProcessBounce();
             m_bFiring = true;
         }
         return true;
@@ -35263,12 +35284,12 @@ struct ActorMover
     PathHandler* m_pPathHandler;
     Actor* m_pActor;
 
-    void FUN_007dee10(BGSLoadFormBuffer* apLoadGameBuffer);
+    void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // pdb: ActorMover::InitLoadGame | ActorMover.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void ActorMover::FUN_007dee10(BGSLoadFormBuffer* apLoadGameBuffer)
+void ActorMover::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (m_pPathHandler)
         m_pPathHandler->LoadGame(apLoadGameBuffer);
@@ -35294,7 +35315,7 @@ void ActorMover::FUN_007dee10(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f3 0x007cfb80
 namespace n7d08a0 {
 // pdb: VATS_COMMAND::VATS_COMMAND | VATS.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-Cmd* __fastcall FUN_007cfb80(Cmd* _this, void*) { _this->FUN_007cf210(); return _this; }
+Cmd* __fastcall FUN_007cfb80(Cmd* _this, void*) { _this->VATS_COMMAND_Initialize(); return _this; }
 }
 
 // @f3 0x007d0060
@@ -35316,13 +35337,13 @@ struct Entry {
 struct Node {
     Entry* item;
     Node* next;
-    __declspec(noinline) void FUN_00421610(Entry** item) { if (*item) next = 0; }
-    void FUN_007d0060(int* outValue, char* outFlag);
+    __declspec(noinline) void BSSimpleList_Remove(Entry** item) { if (*item) next = 0; }
+    void VATS_RemoveLastAction(int* outValue, char* outFlag);
 };
 
 // pdb: VATS::RemoveLastAction | VATS.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: aeAction, abIronSights
-void Node::FUN_007d0060(int* outValue, char* outFlag)
+void Node::VATS_RemoveLastAction(int* outValue, char* outFlag)
 {
     for (Node* cur = this; cur; cur = cur->next) {
         if (!cur->next && !cur->item)
@@ -35333,11 +35354,11 @@ void Node::FUN_007d0060(int* outValue, char* outFlag)
             *outValue = entry->unk00;
             *outFlag = entry->unk05;
             if (entry->unk14) {
-                DAT_01090a78.FUN_0086ba60(entry->unk14);
+                DAT_01090a78.MemoryManager_Deallocate(entry->unk14);
                 entry->unk14 = 0;
             }
-            DAT_01090a78.FUN_0086ba60(entry);
-            FUN_00421610(&key);
+            DAT_01090a78.MemoryManager_Deallocate(entry);
+            BSSimpleList_Remove(&key);
             return;
         }
     }
@@ -35520,8 +35541,8 @@ struct Owner
     int unkEC;
     Proc* m_proc;
 };
-NiPoint3 __cdecl FUN_007b9e10(Ctx* c, Actor* a, int z, Anim* anim, float s, bool f);
-NiPoint3 __cdecl FUN_007b9f90(Ctx* c, NiPoint3* p, int z, Anim* anim, float s, bool f);
+NiPoint3 __cdecl CombatUtilities_GetProjectedPointForTarget_3(Ctx* c, Actor* a, int z, Anim* anim, float s, bool f);
+NiPoint3 __cdecl CombatUtilities_GetProjectedPointForTarget_4(Ctx* c, NiPoint3* p, int z, Anim* anim, float s, bool f);
 struct Task
 {
     int unk00;
@@ -35540,10 +35561,10 @@ struct Task
     bool m_30;
     Ctx* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    NiPoint3 FUN_007d1e40();
+    NiPoint3 CombatProcedureAttackGrenade_CalculateTargetedPoint();
 };
 // pdb: CombatProcedureAttackGrenade::CalculateTargetedPoint | CombatProcedureAttackGrenade.obj | fnv360_0822_retail, call_seq, medium
-NiPoint3 Task::FUN_007d1e40()
+NiPoint3 Task::CombatProcedureAttackGrenade_CalculateTargetedPoint()
 {
     if (!m_14 && !CombatProcedure_GetTarget())
         return DAT_0108ec68;
@@ -35552,21 +35573,22 @@ NiPoint3 Task::FUN_007d1e40()
     float s = anim->m_speed * scale;
     NiPoint3 r;
     if (!m_14)
-        r = FUN_007b9e10(FUN_007ab510(), CombatProcedure_GetTarget(), 0, anim, s, m_30);
+        r = CombatUtilities_GetProjectedPointForTarget_3(FUN_007ab510(), CombatProcedure_GetTarget(), 0, anim, s, m_30);
     else
-        r = FUN_007b9f90(FUN_007ab510(), &m_18, 0, anim, s, m_30);
+        r = CombatUtilities_GetProjectedPointForTarget_4(FUN_007ab510(), &m_18, 0, anim, s, m_30);
     return r;
 }
 }
 
 // @f3 0x007d5780
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_0108cba0;
 extern double FUN_00db38b0;
 namespace f3m_007d5780 {
 
 namespace a404_7d5780 {
 struct Obj6fc {
-    bool FUN_006fcad0();
+    bool Actor_IsAttacking();
 };
 
 struct Clock {
@@ -35600,10 +35622,10 @@ struct Cls7d5780 {
 
     Obj6fc* CombatProcedure_GetTarget();
     float FUN_007d2d10();
-    float FUN_007d2b10();
+    float CombatProcedureAttackMelee_GetCurrentAttackReach();
     void FUN_007ab510();
     void FUN_007d46e0();
-    void FUN_007d4730();
+    void CombatProcedureAttackMelee_ManeuverDecision();
     void FUN_007d5470();
     bool Ready(float first, float second)
     {
@@ -35613,11 +35635,11 @@ struct Cls7d5780 {
             result = true;
         return result;
     }
-    void FUN_007d5780();
+    void CombatProcedureAttackMelee_HandleIdle();
 };
 
 // pdb: CombatProcedureAttackMelee::HandleIdle | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_gap_sim, low
-void Cls7d5780::FUN_007d5780()
+void Cls7d5780::CombatProcedureAttackMelee_HandleIdle()
 {
     if (unk10 != 1)
         return;
@@ -35633,14 +35655,14 @@ void Cls7d5780::FUN_007d5780()
     float elapsed = clock.GetElapsedTime();
     if (elapsed > 0.5f)
     {
-        if (Ready(FUN_007d2d10(), FUN_007d2b10()))
+        if (Ready(FUN_007d2d10(), CombatProcedureAttackMelee_GetCurrentAttackReach()))
         {
             FUN_007d46e0();
             return;
         }
     }
 
-    if ((obj != 0 && obj->FUN_006fcad0()) || unk50 != 0)
+    if ((obj != 0 && obj->Actor_IsAttacking()) || unk50 != 0)
     {
         if (unk14 == 2)
         {
@@ -35648,7 +35670,7 @@ void Cls7d5780::FUN_007d5780()
             unk14 = 3;
             FUN_007d5470();
         }
-        FUN_007d4730();
+        CombatProcedureAttackMelee_ManeuverDecision();
     }
 }
 }
@@ -35681,7 +35703,7 @@ struct Xform
     M3 rot;
     V pos;
     float scale;
-    Xform FUN_0056fe20(const Xform& b) const;
+    Xform NiPointer_OperatorAssign_3(const Xform& b) const;
 };
 
 struct Color
@@ -35733,11 +35755,11 @@ struct Owner
 
 struct TES
 {
-    void FUN_00433df0(int a, float b);
+    void TES_AddTempDebugObject(int a, float b);
 };
 
 Body* FUN_004780d0(int* p);
-int FUN_0047a4e0(V* a, Color* b, V* c, Color* d, int e);
+int MakeLine(V* a, Color* b, V* c, Color* d, int e);
 
 extern bool DAT_0108cf54;
 extern const float FUN_00f7092c;
@@ -35893,26 +35915,26 @@ struct Proj
     int unk140;
     bool unk144;
 
-    void FUN_007c63d0();
+    void MissileProjectile_Initialize3D();
     const Xform& GetLocal() const { return unk8C; }
-    void FUN_007c8650();
+    void Projectile_Kill();
     void Projectile_Sync3DWithReference(bool a, bool b);
     void Projectile_SetProjectileOrientation(const M3& m);
-    void FUN_004eeae0(const V& p);
+    void TESObjectREFR_SetLocationOnReference(const V& p);
     void FUN_007c9b90(V p);
     void FUN_007ca970(float dt);
-    void FUN_007cb030(float dt);
-    void FUN_007c6430(float dt);
+    void Projectile_CheckExplosion(float dt);
+    void MissileProjectile_UpdateProjectile(float dt);
 };
 
 // pdb: MissileProjectile::UpdateProjectile | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: afDelta
-void Proj::FUN_007c6430(float dt)
+void Proj::MissileProjectile_UpdateProjectile(float dt)
 {
     if (unk144 && Get3D())
-        FUN_007c63d0();
+        MissileProjectile_Initialize3D();
     if (unk108 > unkCC && ((!unk84 && !unk80) || unk88))
-        FUN_007c8650();
+        Projectile_Kill();
     if ((unsigned char)(unk08 >> 5) & 1)
         return;
     if ((unsigned char)(unk08 >> 11) & 1)
@@ -35922,11 +35944,11 @@ void Proj::FUN_007c6430(float dt)
         Body* body = imp->unk1C ? FUN_004780d0(&imp->unk1C->unk10) : 0;
         Node* node = Get3D();
         if (body && node) {
-            Xform x = body->xform68.FUN_0056fe20(unk8C);
+            Xform x = body->xform68.NiPointer_OperatorAssign_3(unk8C);
             node->rot34 = x.rot;
             Projectile_SetProjectileOrientation(x.rot);
             node->pos58 = x.pos;
-            FUN_004eeae0(x.pos);
+            TESObjectREFR_SetLocationOnReference(x.pos);
         }
         Projectile_Sync3DWithReference(true, false);
     } else if (!unk88 || ((unsigned char)unkC0 & 1) || unk140 == 3) {
@@ -35951,27 +35973,27 @@ void Proj::FUN_007c6430(float dt)
                 c.g = 1.0f;
                 c.b = 0.0f;
                 c.a = 1.0f;
-                int r = FUN_0047a4e0(&oldPos, &c, &newPos, &c, 1);
-                DAT_0107a0d8->FUN_00433df0(r, DAT_0108cf70);
+                int r = MakeLine(&oldPos, &c, &newPos, &c, 1);
+                DAT_0107a0d8->TES_AddTempDebugObject(r, DAT_0108cf70);
             } else {
                 FUN_007ca970(dt);
             }
         }
         if ((unk84 || unk80) && !unk80->unk28) {
             if (!(unkC0 & 1) || unk108 > unkCC)
-                FUN_004eeae0(unk80->pos04);
+                TESObjectREFR_SetLocationOnReference(unk80->pos04);
         }
         Projectile_Sync3DWithReference(far, !stopped);
         if (Get3D())
             Get3D()->FUN_008330a0();
     }
-    FUN_007cb030(dt);
+    Projectile_CheckExplosion(dt);
     if (unkD0 > FUN_00f6057c && unk140 != 4)
-        FUN_007c8650();
+        Projectile_Kill();
     if (unk108 > unkCC && ((!unk84 && !unk80) || unk88)) {
         if (Get3D())
             Get3D()->SetFlag(1);
-        FUN_007c8650();
+        Projectile_Kill();
     }
 }
 
@@ -35982,7 +36004,7 @@ extern char DAT_0108d01b;
 namespace a404_7cf4a0 {
 struct Player
 {
-    void FUN_00775430(int a);
+    void PlayerCharacter_SetFirstPerson(int a);
 };
 extern Player* DAT_0107a104;
 struct Pkg
@@ -36011,7 +36033,7 @@ struct Pkg
     int unk54;
     float m_58;
     bool Flag3() const { return (m_flags >> 3) & 1; }
-    bool FUN_005084e0();
+    bool BGSCameraShot_IsInitialized();
     void BGSCameraShot_FreeCamera();
 };
 struct Node
@@ -36028,10 +36050,10 @@ struct Task
     Pkg* m_cur;
     int unk14;
     float m_18;
-    bool FUN_007cf4a0();
+    bool VATS_UseNextCamera();
 };
 // pdb: VATS::UseNextCamera | VATS.obj | fnv360_0822_retail, call_seq, medium
-bool Task::FUN_007cf4a0()
+bool Task::VATS_UseNextCamera()
 {
     bool result = false;
     Node* n = m_list;
@@ -36052,13 +36074,13 @@ bool Task::FUN_007cf4a0()
             if (m_cur && m_cur->m_58 > m_18)
                 m_18 = m_cur->m_58;
             if (m_cur && m_cur->Flag3())
-                DAT_0107a104->FUN_00775430(1);
+                DAT_0107a104->PlayerCharacter_SetFirstPerson(1);
             else
                 DAT_0108d01b = 1;
             result = true;
         }
     }
-    if (!result && m_cur && !m_cur->FUN_005084e0()) {
+    if (!result && m_cur && !m_cur->BGSCameraShot_IsInitialized()) {
         m_cur->BGSCameraShot_FreeCamera();
         m_cur = 0;
     }
@@ -36146,8 +36168,8 @@ namespace a408_7d2750 {
 
 struct Heap
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 
@@ -36171,7 +36193,7 @@ struct AmmoForm
 
 struct Weapon : WeaponBase, AmmoForm
 {
-    int FUN_004bcca0();
+    int TESObjectWEAP_GetCombatWeaponType();
 };
 
 __forceinline Form* AsAmmo(Form* f)
@@ -36198,7 +36220,7 @@ struct Owner
 struct Entry
 {
     void FUN_0047fd30();
-    float FUN_0047cf30(int a);
+    float ItemChange_GetItemHealth(int a);
 };
 
 struct Base9C
@@ -36306,24 +36328,24 @@ struct Actor
     virtual void RemoveItem(Form* form, int a, int count, int b, int c, int d, int e, int f, int g, int h);
     char pad04[0x98];
     Base9C base9C;
-    int FUN_004e8810();
+    int TESObjectREFR_GetSpace();
     Entry* FUN_004e8ab0(Weapon* w, int a);
-    bool FUN_006f7820(Weapon* w);
-    int FUN_004e8650(Form* f);
+    bool ShouldUseAmmo(Weapon* w);
+    int Actor_GetItemCountinContainer(Form* f);
 };
 
 struct Target
 {
-    int FUN_004e8810();
-    bool FUN_006f7060(int a);
-    void FUN_0071c930(struct Shot* s);
+    int TESObjectREFR_GetSpace();
+    bool Actor_IsFleeing(int a);
+    void Actor_HitMe_2(struct Shot* s);
 };
 
 struct Shot
 {
     Shot();
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     char pad00[0x60];
     long refCount;
 };
@@ -36360,23 +36382,23 @@ struct Proc
 
     Actor* FUN_007ab510();
     Target* CombatProcedure_GetTarget();
-    void FUN_007d2750();
+    void CombatProcedureAttackLow_Update();
 };
 
 // pdb: CombatProcedureAttackLow::Update | CombatProcedureAttackLow.obj | fnv360_0822_retail, vtable, medium
-void Proc::FUN_007d2750()
+void Proc::CombatProcedureAttackLow_Update()
 {
     Actor* actor = FUN_007ab510();
     Target* target = CombatProcedure_GetTarget();
     Data* data = unk04->unk9C;
-    if (!target || target->FUN_004e8810() != actor->FUN_004e8810()) {
+    if (!target || target->TESObjectREFR_GetSpace() != actor->TESObjectREFR_GetSpace()) {
         unk0C = "Target is in different space";
         unk08 = 1;
         return;
     }
     if (unk10 == 0) {
         unk1C = data->FUN_007abac0();
-        float f = data->unk38[unk1C ? unk1C->FUN_004bcca0() : 5];
+        float f = data->unk38[unk1C ? unk1C->TESObjectWEAP_GetCombatWeaponType() : 5];
         unk14 = f;
         if (unk1C) {
             Entry* entry = actor->FUN_004e8ab0(unk1C, 0);
@@ -36384,27 +36406,27 @@ void Proc::FUN_007d2750()
                 data->unk6F = true;
                 return;
             }
-            unk18 = entry->FUN_0047cf30(1);
+            unk18 = entry->ItemChange_GetItemHealth(1);
             entry->FUN_0047fd30();
-            DAT_01090a78.FUN_0086ba60(entry);
+            DAT_01090a78.MemoryManager_Deallocate(entry);
         }
         unk10 = 1;
     }
-    int idx = unk1C ? unk1C->FUN_004bcca0() : 5;
+    int idx = unk1C ? unk1C->TESObjectWEAP_GetCombatWeaponType() : 5;
     if (unk1C && unk1C != data->unk0C[idx]) {
         data->unk6F = true;
         unk10 = 0;
         return;
     }
-    float chance = target->FUN_006f7060(0) ? FUN_00f5fb50 : FUN_00f5fb44;
+    float chance = target->Actor_IsFleeing(0) ? FUN_00f5fb50 : FUN_00f5fb44;
     if (FUN_0044a330(0.0f, 1.0f) < chance) {
         ShotPtr shot(new Shot());
         FUN_007c3290(shot.p, actor, target, unk14);
-        target->FUN_0071c930(shot.p);
+        target->Actor_HitMe_2(shot.p);
     }
-    if (unk1C && unk1C->GetAmmo() && actor->FUN_006f7820(unk1C)) {
+    if (unk1C && unk1C->GetAmmo() && actor->ShouldUseAmmo(unk1C)) {
         Form* ammo = unk1C->GetAmmo();
-        int count = actor->FUN_004e8650(ammo);
+        int count = actor->Actor_GetItemCountinContainer(ammo);
         int n = (int)CombatFormulas_GetWeaponRateOfFire(actor ? &actor->base9C : 0, unk1C, unk18);
         if (n <= 1)
             n = 1;
@@ -36644,6 +36666,7 @@ FUN_007c4610::~FUN_007c4610()
 }
 
 // @f3 0x007d8b20
+// name: medium confidence, the symbol link and a separate reading agree
 namespace a408_7d8b20 {
 
 struct Vec
@@ -36727,15 +36750,15 @@ struct Actor
     void* f3c;
     void* GetCell() { return f3c; }
     void* FUN_004e8880();
-    void FUN_006f8ba0(Request* r, Vec* p, void* cell, void* b, float radius, int c);
+    void Actor_BuildRequest(Request* r, Vec* p, void* cell, void* b, float radius, int c);
     bool FUN_00702d60(Request* r);
     WorldPos TESObjectREFR_GetWorldLocation();
 };
 
 struct Data
 {
-    bool FUN_007ac3a0(float a, float b, float c, float d, Spot* s, int e);
-    bool FUN_007ae4a0(Spot* s, int a, int b);
+    bool CombatState_FindOptimalLocation(float a, float b, float c, float d, Spot* s, int e);
+    bool CombatState_CheckMovement(Spot* s, int a, int b);
 };
 
 struct Owner
@@ -36764,13 +36787,13 @@ struct Proc
     float Elapsed() { return DAT_0108cba0 - unk60; }
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    void FUN_007ab530(int a);
-    bool FUN_007d8b20(bool arg);
+    void CombatProcedure_SetMoveMode(int a);
+    bool CombatProcedureEngageTarget_CreateOptimalLocationPath(bool arg);
 };
 
 // pdb: CombatProcedureEngageTarget::CreateOptimalLocationPath | CombatProcedureEngageTarget.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: abOutsideAbsoluteRange
-bool Proc::FUN_007d8b20(bool arg)
+bool Proc::CombatProcedureEngageTarget_CreateOptimalLocationPath(bool arg)
 {
 if (Elapsed() < 5.0f)
         return false;
@@ -36779,7 +36802,7 @@ if (Elapsed() < 5.0f)
         Actor* actor = FUN_007ab510();
         Actor* target = CombatProcedure_GetTarget();
         AttackRequest request;
-        actor->FUN_006f8ba0(&request, target->GetPos(), actor->GetCell(), actor->FUN_004e8880(), 16.0f, 0);
+        actor->Actor_BuildRequest(&request, target->GetPos(), actor->GetCell(), actor->FUN_004e8880(), 16.0f, 0);
         request.unkB0 = unk14;
         request.unkB4 = unk18;
         request.unkB8 = unk14 * 0.5;
@@ -36787,7 +36810,7 @@ if (Elapsed() < 5.0f)
         if (!actor->FUN_00702d60(&request))
             return false;
         unk50 = target->TESObjectREFR_GetWorldLocation();
-        FUN_007ab530(arg ? 3 : 1);
+        CombatProcedure_SetMoveMode(arg ? 3 : 1);
         unk33 = false;
         return true;
     }
@@ -36796,30 +36819,31 @@ if (Elapsed() < 5.0f)
     Actor* target = CombatProcedure_GetTarget();
     Spot spot;
     Data* data = unk04->unk9C;
-    if (!data->FUN_007ac3a0(unk14, unk18, unk14 * 0.5, unk1C, &spot, 1))
+    if (!data->CombatState_FindOptimalLocation(unk14, unk18, unk14 * 0.5, unk1C, &spot, 1))
         return false;
-    if (!data->FUN_007ae4a0(&spot, 1, 0))
+    if (!data->CombatState_CheckMovement(&spot, 1, 0))
         return false;
     Request request;
-    actor->FUN_006f8ba0(&request, &spot.where.pos, actor->GetCell(), actor->FUN_004e8880(), 16.0f, 0);
+    actor->Actor_BuildRequest(&request, &spot.where.pos, actor->GetCell(), actor->FUN_004e8880(), 16.0f, 0);
     if (!actor->FUN_00702d60(&request))
         return false;
     unk40 = spot.where;
     unk50 = target->TESObjectREFR_GetWorldLocation();
-    FUN_007ab530(arg ? 3 : 1);
+    CombatProcedure_SetMoveMode(arg ? 3 : 1);
     return true;
 }
 
 }
 
 // @f3 0x007c7060
+// name: medium confidence, the symbol link and a separate reading agree
 extern float DAT_00f7544c;
 extern int DAT_0108d0a0;
 namespace f3m_007c7060 {
 namespace a404_7c7060 {
 
-void __cdecl FUN_004ef0a0(int id);
-void __cdecl FUN_004ef150(int id);
+void __cdecl TESObjectREFR_AddMasterParticleAddonNodes(int id);
+void __cdecl TESObjectREFR_RemoveMasterParticleAddonNodes(int id);
 
 struct Node {
     virtual void v00();
@@ -36889,32 +36913,32 @@ struct Self {
     Node* node;
     int unk10;
     Form* form;
-    void FUN_007c6a50(void* arg);
-    void FUN_007c6d70();
-    void FUN_007c7060(float dt, void* arg);
+    void MuzzleFlash_Position3D(void* arg);
+    void MuzzleFlash_UpdateLight();
+    void MuzzleFlash_Update(float dt, void* arg);
 };
 
 // pdb: MuzzleFlash::Update | MuzzleFlash.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afDelta, apParentRef
-void Self::FUN_007c7060(float dt, void* arg)
+void Self::MuzzleFlash_Update(float dt, void* arg)
 {
     if (!node)
         return;
-    FUN_007c6a50(arg);
+    MuzzleFlash_Position3D(arg);
     if (!hidden)
         node->flags |= 1;
     else
         node->flags &= ~1;
     if (hidden && !registered) {
-        FUN_004ef0a0(node->v0C());
+        TESObjectREFR_AddMasterParticleAddonNodes(node->v0C());
         registered = true;
     }
     if (!hidden && registered) {
-        FUN_004ef150(node->v0C());
+        TESObjectREFR_RemoveMasterParticleAddonNodes(node->v0C());
         registered = false;
     }
     if (dirty)
-        FUN_007c6d70();
+        MuzzleFlash_UpdateLight();
     if (DAT_0108d0a0 == 4 && DAT_00f7544c > 0.0f)
         dt = dt / DAT_00f7544c;
     timer -= dt;
@@ -36983,12 +37007,12 @@ struct Info
 
 struct World
 {
-    int FUN_005d9b20();
+    int NavMeshInfoMap_FindNavMeshInfoForCellKey();
 };
 
 struct TES
 {
-    World* FUN_00433ff0(void* space, int cell);
+    World* TES_GetNavMeshInfoMap(void* space, int cell);
     float TES_GetWaterHeight(const Vec* p, Ref* r);
     float Dist(Vec p, Ref* r) { return TES_GetWaterHeight(&p, r); }
 };
@@ -37035,7 +37059,7 @@ struct Actor
     Cell* f3c;
     int FUN_007650b0();
     void* FUN_004e8880();
-    void FUN_0070a070(Vec* p, float a, int b, int c, int d, int e);
+    void Actor_MoveActorAndFollowers_2(Vec* p, float a, int b, int c, int d, int e);
     bool FUN_006f7f80(int a);
 };
 
@@ -37073,12 +37097,12 @@ void Proc::ActorMover_SetPathingFailed(bool arg)
             int x = (int)unk28->GetPos()->x >> 12;
             int y = (int)unk28->GetPos()->y >> 12;
             if (x == 0 && y == 0) {
-                if (!DAT_0107a0d8->FUN_00433ff0(unk28->FUN_004e8880(), FUN_00501240(x, y))->FUN_005d9b20()) {
+                if (!DAT_0107a0d8->TES_GetNavMeshInfoMap(unk28->FUN_004e8880(), FUN_00501240(x, y))->NavMeshInfoMap_FindNavMeshInfoForCellKey()) {
                     Info* info = unk1C;
                     int c = info->b.unk1C;
                     int b = info->b.unk18;
                     Vec p = info->b.pos;
-                    unk28->FUN_0070a070(&p, 0.0f, b, c, 0, 1);
+                    unk28->Actor_MoveActorAndFollowers_2(&p, 0.0f, b, c, 0, 1);
                 }
             }
         }
@@ -37126,6 +37150,7 @@ void Proc::ActorMover_SetPathingFailed(bool arg)
 }
 
 // @f3 0x007c8e70
+// name: medium confidence, the symbol link and a separate reading agree
 namespace a414_7c8e70 {
 
 struct V
@@ -37313,20 +37338,20 @@ struct Actor
     Actor* mf4;
     bool GetFlagC0(unsigned int bit) const { return (mc0 >> bit) & 1; }
     Tagged* TESObjectREFR_GetOwner();
-    bool FUN_006f49f0();
-    bool FUN_006f7ba0();
+    bool Actor_DoesFly();
+    bool Actor_GetGhost();
     bool FUN_007c78e0(Actor* a, Actor* allowed, Tagged* tagged);
-    bool FUN_007c8e70();
+    bool Projectile_CheckExplosionProximity();
 };
 
-struct Rng { unsigned int FUN_0086c4b0(int max); };
+struct Rng { unsigned int BSRandom_UnsignedInt(int max); };
 Rng* __cdecl FUN_0044a2d0();
-void __cdecl FUN_00543420(int kind, Actor* a, Base* b, float* out);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int kind, Actor* a, Base* b, float* out);
 
 inline unsigned int Random()
 {
     Rng* prng = FUN_0044a2d0();
-    return prng->FUN_0086c4b0(-1);
+    return prng->BSRandom_UnsignedInt(-1);
 }
 
 extern Actor** DAT_0107c0a8;
@@ -37336,7 +37361,7 @@ extern float DAT_00f60750;
 extern float DAT_00f607d4;
 
 // pdb: Projectile::CheckExplosionProximity | Projectile.obj | fnv360_0822_retail, call_gap, low
-bool Actor::FUN_007c8e70()
+bool Actor::Projectile_CheckExplosionProximity()
 {
     float range = m1c->m7c;
     if (m3c && !(m3c->m24 & 1))
@@ -37355,7 +37380,7 @@ bool Actor::FUN_007c8e70()
     Actor* act = 0;
     for (unsigned int i = 0; i < DAT_0107c0c4; ++i) {
         act = DAT_0107c0a8[i];
-        if (act && act->V100() && !act->FUN_006f49f0() && !act->V1a0(0) && !act->FUN_006f7ba0()) {
+        if (act && act->V100() && !act->Actor_DoesFly() && !act->V1a0(0) && !act->Actor_GetGhost()) {
             float dist = (*act->V1f4() - *V1f4()).SqrLength();
             if (dist < rangeSq && FUN_007c78e0(act, allowed, tagged)) {
                 found = true;
@@ -37368,7 +37393,7 @@ bool Actor::FUN_007c8e70()
         float dist = (*act->V1f4() - *V1f4()).SqrLength();
         if (dist < rangeSq && FUN_007c78e0(DAT_0107a104, allowed, tagged)) {
             float chance = 100.0f;
-            FUN_00543420(4, DAT_0107a104, m1c, &chance);
+            BGSEntryPoint_HandleEntryPoint(4, DAT_0107a104, m1c, &chance);
             if (Random() % 100 < (unsigned int)chance)
                 found = true;
             else
@@ -37390,7 +37415,7 @@ bool Actor::FUN_007c8e70()
 
 // @f3 0x007c2fa0
 namespace n7c2fa0 {
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 struct Weapon { char pad[0xf4]; unsigned char skill; };
 struct Part { char pad[0x60]; unsigned char flags; char pad61[2]; signed char av; char pad64; unsigned char threshold; };
 struct Body {
@@ -37491,10 +37516,10 @@ struct Body {
     virtual void v94();
     virtual void v95();
     virtual Body* GetBody();
-    Part* FUN_00542a00(int index);
+    Part* BGSBodyPartData_GetBodyPart(int index);
 };
 struct Limb { char pad[0x100]; unsigned char flags; };
-struct Model { char pad[8]; Limb* m8; float FUN_0047cf30(int a); Limb* GetLimb() { return m8; } };
+struct Model { char pad[8]; Limb* m8; float ItemChange_GetItemHealth(int a); Limb* GetLimb() { return m8; } };
 struct Proc {
     virtual void v0();
     virtual void v1();
@@ -37759,14 +37784,14 @@ struct HitData {
     Info* info;
     unsigned int flags;
     float mult;
-    void FUN_007c2fa0();
+    void HitData_DetermineOutcome();
     static __forceinline void Scale(float& f, float s) { f *= s; }
     static __forceinline void ScaleR(float& f, const float& s) { f = s * f; }
 };
 }
 using namespace n7c2fa0;
 // pdb: HitData::DetermineOutcome | HitData.obj | fnv360_0721_beta, call_seq, medium
-void HitData::FUN_007c2fa0()
+void HitData::HitData_DetermineOutcome()
 {
     if (!target || !target->IsActor())
         return;
@@ -37775,7 +37800,7 @@ void HitData::FUN_007c2fa0()
     if (mult > 0.0f) {
         if (mult >= 1.0f && ((unsigned char)(flags >> 10) & 1)) {
             Setting* s = (weapon && weapon->skill > 2) ? &DAT_00f60ce0 : &DAT_00f60cec;
-            mult = *s->FUN_00401eb0() * mult;
+            mult = *s->Setting_GetFloat() * mult;
         }
         { float m = mult; damage = m * damage; }
         bool npc = source && !source->IsPlayer() && type == 0x2d;
@@ -37793,7 +37818,7 @@ void HitData::FUN_007c2fa0()
         Model* model = target->m60->GetModel();
         Limb* l = model ? model->GetLimb() : 0;
         if (l) {
-            float v = model->FUN_0047cf30(0);
+            float v = model->ItemChange_GetItemHealth(0);
             if (v - m20 <= 0.0) {
                 if (target->IsPlayer() || (l->flags & 0x20))
                     flags |= 0x200;
@@ -37804,7 +37829,7 @@ void HitData::FUN_007c2fa0()
     } else if (limb != -1) {
         Body* body = target->m1c->GetBody();
         if (body) {
-            Part* part = body->FUN_00542a00(limb);
+            Part* part = body->BGSBodyPartData_GetBodyPart(limb);
             if (part && (part->flags & 8)) {
                 threshold = part->threshold;
                 crippleFlag = (part->flags >> 6) & 1;
@@ -37995,16 +38020,16 @@ struct Camera {
     int unk2C;
     int unk30;
     NiPointer<SceneRef> spRef;
-    void FUN_007cf550(NewObj* obj, bool flag);
-    void FUN_007cf5f0(void* obj);
+    void VATS_SetVATSLight(NewObj* obj, bool flag);
+    void VATS_UpdateVATSLight(void* obj);
 };
 extern Camera DAT_0108d098;
 extern void* DAT_0108d014;
 
 struct Player {
     void Actor_SetIronSights(int a, int b, int c);
-    void FUN_00707830(int a);
-    void FUN_0070da60(int a, int b, int c, int d, int e, int f);
+    void Actor_SetBlock(int a);
+    void Actor_UnEquipObject(int a, int b, int c, int d, int e, int f);
 };
 extern Player* DAT_0107a104;
 extern Player* DAT_0108d034;
@@ -38013,13 +38038,13 @@ struct Menu { void FUN_00be8b50(); };
 struct MenuMgr { Menu* FUN_006e4eb0(int id); };
 extern MenuMgr* DAT_0107a0d4;
 
-struct Ui { void FUN_0069e370(); };
+struct Ui { void FOVATSEffectManager_DisableScan(); };
 Ui* __cdecl FUN_00619e50();
 
 struct Effect { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; unsigned int flags; };
 struct Pt2 { float x, y; };
 void __cdecl ImageSpaceModifierInstance_Stop(Effect* e);
-Effect* __cdecl FUN_004c2ac0(float a, float b, float c, float d, float e, Pt2* p, float f);
+Effect* __cdecl ImageSpaceModifierInstanceRB_Constructor(float a, float b, float c, float d, float e, Pt2* p, float f);
 extern float DAT_00f5fe20;
 extern float DAT_00f5fe2c;
 extern float DAT_00f5fe38;
@@ -38091,10 +38116,10 @@ struct SceneMgr {
     virtual void v0e0();
     virtual void v0e4();
     virtual void ve8(int body);
-    void FUN_00ae5ed0(int body);
+    void ShadowSceneNode_RemoveLight(int body);
 };
 extern SceneMgr* DAT_0116efb8;
-void __cdecl FUN_0064de10(int a);
+void __cdecl HUDMainMenu_SetMenuMode(int a);
 
 extern int DAT_0108d000;
 extern int DAT_0108d008;
@@ -38128,12 +38153,12 @@ struct Mgr {
     int unk3C;
     int unk40;
     int unk44;
-    void FUN_007cfb90(int newState);
+    void VATS_SetMode(int newState);
 };
 
 // pdb: VATS::SetMode | VATS.obj | fnv360_0822_retail, caller, medium
 // pdb params: aeMode, bForce
-void Mgr::FUN_007cfb90(int newState)
+void Mgr::VATS_SetMode(int newState)
 {
     if (newState != state) {
         DAT_0108d034 = DAT_0107a104;
@@ -38142,14 +38167,14 @@ void Mgr::FUN_007cfb90(int newState)
             unk40 = 0;
             unk44 = 0;
             if (!DAT_0108d098.spRef)
-                DAT_0108d098.FUN_007cf550(new NewObj, true);
+                DAT_0108d098.VATS_SetVATSLight(new NewObj, true);
             break;
         case 2:
             unk40 = 0;
             unk44 = 0;
-            FUN_00619e50()->FUN_0069e370();
+            FUN_00619e50()->FOVATSEffectManager_DisableScan();
             if (!DAT_0108d098.spRef)
-                DAT_0108d098.FUN_007cf550(new NewObj, true);
+                DAT_0108d098.VATS_SetVATSLight(new NewObj, true);
             break;
         case 4: {
             unk40 = 0;
@@ -38171,7 +38196,7 @@ void Mgr::FUN_007cfb90(int newState)
             Pt2 scale;
             scale.x = 0.5f;
             scale.y = 0.5f;
-            effect2C = FUN_004c2ac0(0.0f, DAT_00f5fe20, DAT_00f5fe2c, DAT_00f5fe38, DAT_00f5fe44, &scale, 0.0f);
+            effect2C = ImageSpaceModifierInstanceRB_Constructor(0.0f, DAT_00f5fe20, DAT_00f5fe2c, DAT_00f5fe38, DAT_00f5fe44, &scale, 0.0f);
             if (effect2C)
                 effect2C->flags |= 1;
             break;
@@ -38206,10 +38231,10 @@ void Mgr::FUN_007cfb90(int newState)
             }
             unk38 = true;
             DAT_0107a104->Actor_SetIronSights(0, 0, 0);
-            DAT_0107a104->FUN_00707830(0);
+            DAT_0107a104->Actor_SetBlock(0);
             DAT_0107a0d4->FUN_006e4eb0(6)->FUN_00be8b50();
             if (unk40) {
-                DAT_0107a104->FUN_0070da60(unk40, 1, unk44, 0, 1, 1);
+                DAT_0107a104->Actor_UnEquipObject(unk40, 1, unk44, 0, 1, 1);
                 unk40 = 0;
                 unk44 = 0;
             }
@@ -38218,14 +38243,14 @@ void Mgr::FUN_007cfb90(int newState)
         DAT_0116f214 = newState == 2;
         state = newState;
         if (newState == 0) {
-            FUN_0064de10(1);
+            HUDMainMenu_SetMenuMode(1);
             DAT_0108d018 = true;
         }
     }
     switch (newState) {
     case 0:
         if (DAT_0108d098.spRef) {
-            DAT_0116efb8->FUN_00ae5ed0(DAT_0108d098.spRef->body);
+            DAT_0116efb8->ShadowSceneNode_RemoveLight(DAT_0108d098.spRef->body);
             DAT_0116efb8->ve8(DAT_0108d098.spRef->body);
             DAT_0108d098.spRef = 0;
         }
@@ -38233,7 +38258,7 @@ void Mgr::FUN_007cfb90(int newState)
     case 2:
     case 3:
         if (DAT_0108d014)
-            DAT_0108d098.FUN_007cf5f0(DAT_0108d014);
+            DAT_0108d098.VATS_UpdateVATSLight(DAT_0108d014);
         break;
     }
 }
@@ -38316,7 +38341,7 @@ struct Path {
     ~Path() { vtbl = DAT_00dc4dc0; }
     bool PathingLocation_IsValidLocation(float f);
     void* PathingLocation_GetCell();
-    void* FUN_004c0120();
+    void* PathingLocation_GetWorldspace();
 };
 
 struct Entry {
@@ -38489,14 +38514,14 @@ struct Actor {
     int unk38;
     void* cell;
     float FUN_006f9ec0();
-    void SendFrom(Actor* actor, Request* r, float dist) { void* c = cell; actor->FUN_006f8ba0(r, GetPos(), c, FUN_004e8880(), dist, 0); }
+    void SendFrom(Actor* actor, Request* r, float dist) { void* c = cell; actor->Actor_BuildRequest(r, GetPos(), c, FUN_004e8880(), dist, 0); }
     void* FUN_004e8880();
-    void FUN_006f8ba0(Request* request, Vec3* dest, void* cell, void* b, float dist, Route* route);
+    void Actor_BuildRequest(Request* request, Vec3* dest, void* cell, void* b, float dist, Route* route);
     bool FUN_00702d60(Request* request);
 };
-bool __cdecl FUN_007b9aa0(Actor* actor, Actor* target, Vec3* pos, Vec3* targetPos, int a, int b);
+bool __cdecl CombatUtilities_CalculateLOS(Actor* actor, Actor* target, Vec3* pos, Vec3* targetPos, int a, int b);
 float __cdecl CombatUtilities_ComputeFaceTargetDistance(Actor* actor, Actor* target, float dist);
-float __cdecl FUN_007b7810(Actor* actor, int value);
+float __cdecl CombatUtilities_GetWeaponReach(Actor* actor, int value);
 
 struct Flags {
     int unk00;
@@ -38617,18 +38642,18 @@ struct Owner {
     float unk58;
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    void FUN_007d5860(Vec3* pos);
+    void CombatProcedureAttackMelee_MoveToFaceTargetLocation(Vec3* pos);
 };
 
 // pdb: CombatProcedureAttackMelee::MoveToFaceTargetLocation | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arFaceTargetLocation
-void Owner::FUN_007d5860(Vec3* pos)
+void Owner::CombatProcedureAttackMelee_MoveToFaceTargetLocation(Vec3* pos)
 {
     Actor* actor = FUN_007ab510();
     Actor* target = CombatProcedure_GetTarget();
     Request request;
     Path path(pos, actor);
-    if (path.PathingLocation_IsValidLocation(actor->FUN_006f9ec0()) && FUN_007b9aa0(actor, target, pos, target->GetPos(), 0, 30)) {
+    if (path.PathingLocation_IsValidLocation(actor->FUN_006f9ec0()) && CombatUtilities_CalculateLOS(actor, target, pos, target->GetPos(), 0, 30)) {
         NiPointer<Route> route = new Route;
         Entry e;
         e.pos = *target->GetPos();
@@ -38637,7 +38662,7 @@ void Owner::FUN_007d5860(Vec3* pos)
         e.c = 0;
         route->entries[route->FUN_007433b0()] = e;
         Vec3 dest = path.pos;
-        actor->FUN_006f8ba0(&request, &dest, path.PathingLocation_GetCell(), path.FUN_004c0120(), 5.0f, route);
+        actor->Actor_BuildRequest(&request, &dest, path.PathingLocation_GetCell(), path.PathingLocation_GetWorldspace(), 5.0f, route);
     } else {
         float dist = 10.0f;
         Flags* fl = data->flags;
@@ -38645,7 +38670,7 @@ void Owner::FUN_007d5860(Vec3* pos)
             Actor* cur = FUN_007ab510();
             if (unk58 < 0.0f) {
                 int value = data->unkf0;
-                unk58 = FUN_007b7810(cur, value);
+                unk58 = CombatUtilities_GetWeaponReach(cur, value);
             }
             float range = unk58;
             dist = CombatUtilities_ComputeFaceTargetDistance(actor, target, range);
@@ -38803,7 +38828,7 @@ struct Actor
     virtual void v1e0();
     virtual Proc1e4* V1e4();
     bool FUN_006fcb00();
-    void FUN_00707830(int a);
+    void Actor_SetBlock(int a);
 };
 
 struct Destination
@@ -39076,12 +39101,12 @@ struct Destination
     int mfc;
     int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198;
     int m19c;
-    bool FUN_006fcad0();
-    int FUN_006f7370();
+    bool Actor_IsAttacking();
+    int Actor_GetAnimAction();
 };
 
-float __cdecl FUN_007b8c50(Actor* a, Destination* b, int c);
-float __cdecl FUN_007b7810(Actor* a, PathContext* b);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor* a, Destination* b, int c);
+float __cdecl CombatUtilities_GetWeaponReach(Actor* a, PathContext* b);
 unsigned int __cdecl FUN_00456900();
 
 struct Procedure
@@ -39102,7 +39127,7 @@ struct Procedure
     __forceinline void Finish(Actor* a)
     {
         if (a->FUN_006fcb00())
-            a->FUN_00707830(0);
+            a->Actor_SetBlock(0);
         actor->FUN_00799590(0);
         if (pendingState == 1) {
             unk18 = 1;
@@ -39125,18 +39150,18 @@ void Procedure::FUN_007d3200()
         Finish(a);
         return;
     }
-    bool b13 = target->FUN_006fcad0();
-    bool b12 = target->FUN_006f7370() == 4;
+    bool b13 = target->Actor_IsAttacking();
+    bool b12 = target->Actor_GetAnimAction() == 4;
     bool busy = false;
     if (target->V41c())
         busy = target->V41c()->FUN_007995a0();
     if (destinationRange < 0.0f)
-        destinationRange = FUN_007b8c50(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
+        destinationRange = CombatUtilities_GetDistanceBetweenFacingActors(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
     float remaining = destinationRange;
     Actor* cur = FUN_007ab510();
     if (currentRange < 0.0f) {
         PathContext* context = actor->mf0;
-        currentRange = FUN_007b7810(cur, context);
+        currentRange = CombatUtilities_GetWeaponReach(cur, context);
     }
     float range = currentRange;
     bool moving = target->V234() || target->V230() || target->mfc == 3 || target->m19c == 9 || target->mfc == 5;
@@ -39153,7 +39178,7 @@ void Procedure::FUN_007d3200()
 // @f3 0x007c2990
 namespace a413_7c2990 {
 
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f5fe4c;
 extern float DAT_00f61e90;
 extern int DAT_0108d0a0;
@@ -39440,8 +39465,8 @@ struct Actor {
     int unk98;
     AVOwner avOwner;
     bool FUN_006fcb00();
-    bool FUN_006f6c70();
-    float FUN_006f6590();
+    bool Actor_IsWeaponDrawn();
+    float Actor_GetFatiguePercentage();
 };
 extern Actor* DAT_0107a104;
 
@@ -39570,12 +39595,12 @@ struct Data {
     int unk54;
     unsigned int flags;
     void FUN_0068d640(int a, bool b);
-    void FUN_007c2990(bool flag);
+    void HitData_ReduceDamage(bool flag);
 };
 
 // pdb: HitData::ReduceDamage | HitData.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: abIgnoreBlocking
-void Data::FUN_007c2990(bool flag)
+void Data::HitData_ReduceDamage(bool flag)
 {
     if (!target || !target->v100())
         return;
@@ -39610,12 +39635,12 @@ void Data::FUN_007c2990(bool flag)
         if (ok && CombatUtilities_IsTargetWithinStrikeAngle(target, proj ? proj : item, 0)) {
             flags |= 1;
             bool c = false;
-            if (target->process->v148() && target->FUN_006f6c70())
+            if (target->process->v148() && target->Actor_IsWeaponDrawn())
                 c = true;
             if (flag && ((ammo && ammo->unkF4 > 2) || proj))
                 m24 = 0.0f;
             else
-                m24 = FUN_00582750(0x32, target->avOwner.FUN_005a29a0(0xb), target->FUN_006f6590(), c, flag);
+                m24 = FUN_00582750(0x32, target->avOwner.FUN_005a29a0(0xb), target->Actor_GetFatiguePercentage(), c, flag);
             if (m24 > 0.0f)
                 m14 = (1.0f - m24) * m14;
             FUN_0068d640(2, c);
@@ -39635,15 +39660,15 @@ void Data::FUN_007c2990(bool flag)
         m1c = r * m1c;
     }
     if (target == DAT_0107a104 && DAT_0108d0a0) {
-        m14 *= *DAT_00f5fe4c.FUN_00401eb0();
-        float* s = DAT_00f5fe4c.FUN_00401eb0();
+        m14 *= *DAT_00f5fe4c.Setting_GetFloat();
+        float* s = DAT_00f5fe4c.Setting_GetFloat();
         m18 = *s * m18;
-        s = DAT_00f5fe4c.FUN_00401eb0();
+        s = DAT_00f5fe4c.Setting_GetFloat();
         m1c = *s * m1c;
-        s = DAT_00f5fe4c.FUN_00401eb0();
+        s = DAT_00f5fe4c.Setting_GetFloat();
         m20 = *s * m20;
-        m28 *= *DAT_00f5fe4c.FUN_00401eb0();
-        s = DAT_00f5fe4c.FUN_00401eb0();
+        m28 *= *DAT_00f5fe4c.Setting_GetFloat();
+        s = DAT_00f5fe4c.Setting_GetFloat();
         m2c = *s * m2c;
     }
 }
@@ -39678,8 +39703,8 @@ struct Actor {
     int m_aiPad00[2];
     bool FUN_006f8d80();
     int FUN_006f58b0();
-    int FUN_006f7370();
-    const char* FUN_004e9a10();
+    int Actor_GetAnimAction();
+    const char* TESObjectREFR_GetFullName();
     void FUN_006f8cb0(int flags);
 };
 
@@ -39688,7 +39713,7 @@ struct xCtx {
 };
 
 struct xCombatMgr {
-    void FUN_0079d080(xCtx* ctx, int a, int b, int c);
+    void CombatDialogueManager_StartDialogue_2(xCtx* ctx, int a, int b, int c);
 };
 
 struct xMelee {
@@ -39708,13 +39733,13 @@ struct xMelee {
     void FUN_007d4ba0();
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    void FUN_007d2c70();
+    void CombatProcedureAttackMelee_CheckMovementRestrictionsDistance();
     void FUN_007d5470();
-    void FUN_007d3c70();
+    void CombatProcedureAttackMelee_StopMoving();
     float FUN_007d2d10();
-    float FUN_007d2b10();
+    float CombatProcedureAttackMelee_GetCurrentAttackReach();
     bool FUN_007d2b80(float a, float b, int c);
-    void FUN_007d5510();
+    void CombatProcedureAttackMelee_HandleDodge();
 };
 
 extern xStatic DAT_00f601dc;
@@ -39727,7 +39752,7 @@ unsigned FUN_00456900();
 void FUN_006195d0(const char* fmt, const char* name);
 
 // pdb: CombatProcedureAttackMelee::HandleDodge | CombatProcedureAttackMelee.obj | fnv360_0822_retail, ustr, medium
-void xMelee::FUN_007d5510()
+void xMelee::CombatProcedureAttackMelee_HandleDodge()
 {
     if (m_iState != 2)
         return;
@@ -39747,8 +39772,8 @@ void xMelee::FUN_007d5510()
         FUN_007d46e0();
         return;
     }
-    FUN_007d2c70();
-    int qsSDDgz = qpqRa ? qpqRa->FUN_006f7370() : -1;
+    CombatProcedureAttackMelee_CheckMovementRestrictionsDistance();
+    int qsSDDgz = qpqRa ? qpqRa->Actor_GetAnimAction() : -1;
     if (qsSDDgz == 2 && m_iStage == 2)
     {
         m_i18 = 2;
@@ -39757,14 +39782,14 @@ void xMelee::FUN_007d5510()
     }
     if (m_kOpts.Allows((unsigned short)qSVM))
     {
-        FUN_007d3c70();
+        CombatProcedureAttackMelee_StopMoving();
         if (DAT_0108c66c)
-            FUN_006195d0("%.20s has run out of room to dodge.", qfTOqo->FUN_004e9a10());
+            FUN_006195d0("%.20s has run out of room to dodge.", qfTOqo->TESObjectREFR_GetFullName());
         FUN_007d46e0();
         return;
     }
     float qrEZrs = FUN_007d2d10();
-    float qdqWL = FUN_007d2b10();
+    float qdqWL = CombatProcedureAttackMelee_GetCurrentAttackReach();
     if ((qSVM & 4) || (qSVM & 8))
     {
         if (qrEZrs > qdqWL)
@@ -39773,7 +39798,7 @@ void xMelee::FUN_007d5510()
             {
                 if (m_kDuration.CheckTimer())
                 {
-                    FUN_007d3c70();
+                    CombatProcedureAttackMelee_StopMoving();
                     FUN_007d4ba0();
                     return;
                 }
@@ -39788,7 +39813,7 @@ void xMelee::FUN_007d5510()
     {
         if (qrEZrs <= *DAT_00f601dc.Float() && m_kDuration.CheckTimer())
         {
-            FUN_007d3c70();
+            CombatProcedureAttackMelee_StopMoving();
             FUN_007d46e0();
             return;
         }
@@ -39801,7 +39826,7 @@ void xMelee::FUN_007d5510()
     }
     else if (qSVM & 0x200)
         qfTOqo->FUN_006f8cb0((qSVM | 0x100) & ~0x200);
-    DAT_0108c7a8->FUN_0079d080(m_pCtx, 2, 0, 0);
+    DAT_0108c7a8->CombatDialogueManager_StartDialogue_2(m_pCtx, 2, 0, 0);
 }
 
 }  // namespace f3m_007d5510
@@ -39820,7 +39845,7 @@ struct Ctx
 {
     bool FUN_006f8d60();
     bool FUN_006f8c60();
-    float FUN_004e6d80();
+    float TESObjectREFR_GetScale();
 };
 struct Res
 {
@@ -39836,7 +39861,7 @@ struct Proc9c
 {
     int unk00;
     unsigned int m_flags;
-    void FUN_007ae580(Pt* p);
+    void CombatState_AddUnreachableLocation(Pt* p);
 };
 struct Owner
 {
@@ -39849,8 +39874,8 @@ struct Sub64
 {
     void FUN_007d41b0(Owner* o);
 };
-float __cdecl FUN_007b8c50(Ctx* c, Actor* a, int b);
-float __cdecl FUN_007b7810(Ctx* c, void* p);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Ctx* c, Actor* a, int b);
+float __cdecl CombatUtilities_GetWeaponReach(Ctx* c, void* p);
 Res __cdecl CombatUtilities_GetTargetFiringLocation(Actor* a, int b);
 struct Task
 {
@@ -39872,16 +39897,16 @@ struct Task
     Actor* CombatProcedure_GetTarget();
     void FUN_007d5470();
     void FUN_007d61b0();
-    void FUN_007d5780();
-    void FUN_007d5510();
+    void CombatProcedureAttackMelee_HandleIdle();
+    void CombatProcedureAttackMelee_HandleDodge();
     void CombatProcedureAttackMelee_HandleClose();
     void CombatProcedureAttackMelee_HandleAdvance();
-    void FUN_007ab580();
+    void CombatProcedure_ClearLookAtTarget();
     void FUN_007ab550(const Res& r, int a);
     float GetRange()
     {
         if (m_5c < 0.0f)
-            m_5c = FUN_007b8c50(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
+            m_5c = CombatUtilities_GetDistanceBetweenFacingActors(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
         return m_5c;
     }
     float GetDist()
@@ -39890,14 +39915,14 @@ struct Task
         if (m_58 < 0.0f)
         {
             void* f = m_owner->m_f0;
-            m_58 = FUN_007b7810(c, f);
+            m_58 = CombatUtilities_GetWeaponReach(c, f);
         }
         return m_58;
     }
-    void FUN_007d6300();
+    void CombatProcedureAttackMelee_Update();
 };
 // pdb: CombatProcedureAttackMelee::Update | CombatProcedureAttackMelee.obj | fnv360_0822_retail, vtable, medium
-void Task::FUN_007d6300()
+void Task::CombatProcedureAttackMelee_Update()
 {
     Ctx* ctx = FUN_007ab510();
     Actor* actor = CombatProcedure_GetTarget();
@@ -39918,7 +39943,7 @@ void Task::FUN_007d6300()
                 m_owner->m_9c->m_flags |= 2;
                 Proc9c* p = m_owner->m_9c;
                 Pt tmp;
-                p->FUN_007ae580(actor->TESObjectREFR_GetWorldLocation(&tmp));
+                p->CombatState_AddUnreachableLocation(actor->TESObjectREFR_GetWorldLocation(&tmp));
                 m_c = str_00e1d4f8;
                 m_8 = 1;
             }
@@ -39931,21 +39956,21 @@ void Task::FUN_007d6300()
     switch (m_state)
     {
     case 0: FUN_007d61b0(); break;
-    case 2: FUN_007d5510(); break;
-    case 1: FUN_007d5780(); break;
+    case 2: CombatProcedureAttackMelee_HandleDodge(); break;
+    case 1: CombatProcedureAttackMelee_HandleIdle(); break;
     case 3: CombatProcedureAttackMelee_HandleClose(); break;
     case 4: CombatProcedureAttackMelee_HandleAdvance(); break;
     }
     bool done = false;
     if (m_14 == 3 && m_state != 3)
-        done = !(GetRange() - GetDist() < ctx->FUN_004e6d80() * DAT_00f601ec * DAT_00e1a690);
+        done = !(GetRange() - GetDist() < ctx->TESObjectREFR_GetScale() * DAT_00f601ec * DAT_00e1a690);
     if (!done)
     {
         Res r = CombatUtilities_GetTargetFiringLocation(actor, 2);
         FUN_007ab550(r, 4);
     }
     else
-        FUN_007ab580();
+        CombatProcedure_ClearLookAtTarget();
 }
 }
 }   // namespace f3m_007d6300
@@ -39962,7 +39987,7 @@ struct NiPoint3
 
 struct NiNode
 {
-    void FUN_0045ce90();
+    void Animation_UpdateSceneGraphNoController();
 };
 
 struct TESObjectWEAP
@@ -40156,8 +40181,8 @@ public:
 class Actor : public TESObjectREFR
 {
 public:
-    void FUN_004eeae0(NiPoint3* pos);
-    TESObjectWEAP* FUN_006f6c90();
+    void TESObjectREFR_SetLocationOnReference(NiPoint3* pos);
+    TESObjectWEAP* Actor_GetCurrentWeapon();
     float FUN_00721aa0();
     void Actor_SetAlphaMult(float value);
     void Actor_UpdateAlpha();
@@ -40243,7 +40268,7 @@ public:
     virtual void v128();
     virtual void v12c();
     virtual const char* GetEditorID();
-    int FUN_00552a10();
+    int TESIdleForm_GetIdleAnimGroupSection();
 };
 
 struct IdleManager
@@ -40256,8 +40281,8 @@ struct Setting
     void* vtable;
     float value;
     const char* name;
-    float* FUN_00401eb0();
-    float Float() { return *FUN_00401eb0(); }
+    float* Setting_GetFloat();
+    float Float() { return *Setting_GetFloat(); }
 };
 
 struct VATSCommand
@@ -40282,8 +40307,8 @@ extern float DAT_00f5fe74;
 extern float DAT_00f5fed4;
 extern Setting DAT_00f5fedc;
 
-void __cdecl FUN_006bd8d0();
-float __cdecl FUN_007b7810(Actor* actor, TESObjectWEAP* weapon);
+void __cdecl FalloutAudio_MysteriousStrangerAppears();
+float __cdecl CombatUtilities_GetWeaponReach(Actor* actor, TESObjectWEAP* weapon);
 bool __cdecl FUN_005fb660(Actor* actor, TESObjectREFR* target, float distance, NiPoint3* destination);
 void __cdecl FUN_00887da0(const char* format, ...);
 
@@ -40308,14 +40333,14 @@ public:
             c = m_current;
         return c && c->type <= 2;
     }
-    void FUN_007d00e0(VATSCommand* cmd);
+    void VATS_UpdateMeleeAttack(VATSCommand* cmd);
 };
 
 }
 
 // pdb: VATS::UpdateMeleeAttack | VATS.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apCommand
-void f3m_007d00e0::VATS::FUN_007d00e0(VATSCommand* cmd)
+void f3m_007d00e0::VATS::VATS_UpdateMeleeAttack(VATSCommand* cmd)
 {
     if (cmd->isMelee)
     {
@@ -40331,19 +40356,19 @@ void f3m_007d00e0::VATS::FUN_007d00e0(VATSCommand* cmd)
                     {
                         DAT_0108d030->Actor_SetAlphaMult(1.0f);
                         DAT_0108d030->Actor_UpdateAlpha();
-                        FUN_006bd8d0();
+                        FalloutAudio_MysteriousStrangerAppears();
                     }
                 }
                 else
                 {
-                    distance = FUN_007b7810(DAT_0108d034, DAT_0108d034->FUN_006f6c90());
-                    if (!DAT_0108d034->FUN_006f6c90())
+                    distance = CombatUtilities_GetWeaponReach(DAT_0108d034, DAT_0108d034->Actor_GetCurrentWeapon());
+                    if (!DAT_0108d034->Actor_GetCurrentWeapon())
                         distance *= DAT_00f5fed4;
-                    else if (DAT_0108d034->FUN_006f6c90()->weaponType <= 2)
+                    else if (DAT_0108d034->Actor_GetCurrentWeapon()->weaponType <= 2)
                         distance *= DAT_00f5fedc.Float();
                 }
                 if (DAT_0108d034 == DAT_0108d030)
-                    DAT_0108d034->FUN_004eeae0(DAT_0107a104->GetPos());
+                    DAT_0108d034->TESObjectREFR_SetLocationOnReference(DAT_0107a104->GetPos());
                 NiPoint3 destination;
                 if (FUN_005fb660(DAT_0108d034, cmd->target, distance, &destination))
                 {
@@ -40355,11 +40380,11 @@ void f3m_007d00e0::VATS::FUN_007d00e0(VATSCommand* cmd)
                     DAT_0108d034->SetDestination(cmd->target->GetPos());
                     DAT_0108d034->SetTarget(cmd->target);
                 }
-                DAT_0108d034->Get3D()->FUN_0045ce90();
+                DAT_0108d034->Get3D()->Animation_UpdateSceneGraphNoController();
             }
         }
         m_idle = DAT_010721b8->TESIdleManager_GetIdleToPlay(DAT_0108d034, cmd->target);
-        if (m_idle && m_idle->FUN_00552a10() != 4)
+        if (m_idle && m_idle->TESIdleForm_GetIdleAnimGroupSection() != 4)
         {
             FUN_00887da0("COMBAT: Bad VATS Melee Attack '%s' in the idle manager. Attacks should be tagged for 'Weapon' anim group section.", m_idle->GetEditorID());
             m_idle = 0;
@@ -40533,8 +40558,8 @@ public:
     virtual ::NiPoint3* GetPos();
 };
 
-unsigned char __cdecl FUN_007bac40(void* actor, Target* target, Item* item, ::NiPoint3 input, ::NiPoint3 origin, ::NiPoint3 offset, unsigned char* category, ::NiPoint3* destination, float scale);
-unsigned char __cdecl FUN_007baf20(void* actor, Target* target, Item* item, ::NiPoint3* input, unsigned char* category, ::NiPoint3* destination, float scale);
+unsigned char __cdecl CombatUtilities_CheckProjectileArc(void* actor, Target* target, Item* item, ::NiPoint3 input, ::NiPoint3 origin, ::NiPoint3 offset, unsigned char* category, ::NiPoint3* destination, float scale);
+unsigned char __cdecl CombatUtilities_CheckProjectileArc_2(void* actor, Target* target, Item* item, ::NiPoint3* input, unsigned char* category, ::NiPoint3* destination, float scale);
 float __cdecl FUN_007b8fc0(Item* item, ::NiPoint3 from, ::NiPoint3 to, unsigned char category, float extra);
 
 class CombatProcedureAttackGrenade
@@ -40554,14 +40579,14 @@ public:
     Target* CombatProcedure_GetTarget();
     bool FUN_007d2020(void* form, ::NiPoint3* position, float distance);
     void Reset() { m_state = 2; }
-    bool FUN_007d20c0(::NiPoint3* output, ::NiPoint3* input);
+    bool CombatProcedureAttackGrenade_GetTargetedPoint(::NiPoint3* output, ::NiPoint3* input);
 };
 
 }
 
 // pdb: CombatProcedureAttackGrenade::GetTargetedPoint | CombatProcedureAttackGrenade.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arTargetedPoint, arReleasePoint
-bool f3m_007d20c0::CombatProcedureAttackGrenade::FUN_007d20c0(::NiPoint3* output, ::NiPoint3* input)
+bool f3m_007d20c0::CombatProcedureAttackGrenade::CombatProcedureAttackGrenade_GetTargetedPoint(::NiPoint3* output, ::NiPoint3* input)
 {
     void* actor = FUN_007ab510();
     Target* target = CombatProcedure_GetTarget();
@@ -40571,7 +40596,7 @@ bool f3m_007d20c0::CombatProcedureAttackGrenade::FUN_007d20c0(::NiPoint3* output
     bool result = false;
     if (m_active)
     {
-        if (FUN_007bac40(actor, target, item, *input, m_origin, ::DAT_0108ec68, &m_category, &m_destination, -1.0f))
+        if (CombatUtilities_CheckProjectileArc(actor, target, item, *input, m_origin, ::DAT_0108ec68, &m_category, &m_destination, -1.0f))
         {
             *output = m_destination;
             result = true;
@@ -40579,7 +40604,7 @@ bool f3m_007d20c0::CombatProcedureAttackGrenade::FUN_007d20c0(::NiPoint3* output
     }
     else
     {
-        if (FUN_007baf20(FUN_007ab510(), CombatProcedure_GetTarget(), manager->Select(actor), input, &m_category, &m_destination, -1.0f))
+        if (CombatUtilities_CheckProjectileArc_2(FUN_007ab510(), CombatProcedure_GetTarget(), manager->Select(actor), input, &m_category, &m_destination, -1.0f))
         {
             *output = m_destination;
             result = true;
@@ -40609,6 +40634,7 @@ bool f3m_007d20c0::CombatProcedureAttackGrenade::FUN_007d20c0(::NiPoint3* output
 }   // namespace f3m_007d20c0
 
 // @f3 0x007dd5d0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_007dd5d0 {
 namespace f3m_007dd5d0 {
 
@@ -40624,7 +40650,7 @@ struct InventoryEntry
 {
     unsigned char unk00[8];
     TESObjectWEAP* m_form;
-    int FUN_007270f0();
+    int BaseProcess_GetCurrentPackage();
 };
 
 class Process
@@ -40913,9 +40939,9 @@ struct Actor
 {
     unsigned char unk00[0x60];
     Process* m_process;
-    int FUN_006f7370();
+    int Actor_GetAnimAction();
     void Actor_SetWantWeaponDrawn(bool draw);
-    int FUN_004e8650(TESObjectWEAP* weapon);
+    int Actor_GetItemCountinContainer(TESObjectWEAP* weapon);
     void Actor_QueueEquipObject(TESObjectWEAP* weapon, int count, void* extra, bool a4, bool a5, bool a6);
     void Actor_QueueUnEquipObject(TESObjectWEAP* weapon, int extra, bool a3, bool a4, bool a5, bool a6);
 };
@@ -40923,7 +40949,7 @@ struct Actor
 struct CombatController
 {
     bool FUN_007995e0();
-    void FUN_0079aad0();
+    void CombatController_DeterminePowerAttackDeltas();
 };
 
 class CombatProcedureSwitchWeapon
@@ -40938,13 +40964,13 @@ public:
 
     Actor* FUN_007ab510();
     void SetDone() { m_state = 2; }
-    void FUN_007dd5d0();
+    void CombatProcedureSwitchWeapon_Update();
 };
 
 }
 
 // pdb: CombatProcedureSwitchWeapon::Update | CombatProcedureSwitchWeapon.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BGSSceneActionPackage::CalculateCurrentScenePackageFunctor::operator())
-void f3m_007dd5d0::CombatProcedureSwitchWeapon::FUN_007dd5d0()
+void f3m_007dd5d0::CombatProcedureSwitchWeapon::CombatProcedureSwitchWeapon_Update()
 {
     if (m_controller->FUN_007995e0())
     {
@@ -40952,7 +40978,7 @@ void f3m_007dd5d0::CombatProcedureSwitchWeapon::FUN_007dd5d0()
         return;
     }
     Actor* actor = FUN_007ab510();
-    if (actor->FUN_006f7370() != -1)
+    if (actor->Actor_GetAnimAction() != -1)
         return;
     InventoryEntry* entry = actor->m_process->GetWeaponEntry();
     TESObjectWEAP* weapon = entry ? entry->m_form : 0;
@@ -40968,12 +40994,12 @@ void f3m_007dd5d0::CombatProcedureSwitchWeapon::FUN_007dd5d0()
         {
             int count = 1;
             if (current->TESObjectWEAP_IsThrownWeapon())
-                count = actor->FUN_004e8650(current);
+                count = actor->Actor_GetItemCountinContainer(current);
             actor->Actor_QueueEquipObject(m_weapon, count, 0, true, false, true);
         }
         else
         {
-            actor->Actor_QueueUnEquipObject(weapon, entry->FUN_007270f0(), false, false, false, true);
+            actor->Actor_QueueUnEquipObject(weapon, entry->BaseProcess_GetCurrentPackage(), false, false, false, true);
         }
         m_weaponState = true;
     }
@@ -40982,7 +41008,7 @@ void f3m_007dd5d0::CombatProcedureSwitchWeapon::FUN_007dd5d0()
         if (!actor->m_process->IsWeaponOut())
             actor->Actor_SetWantWeaponDrawn(true);
         if (!weapon || weapon->IsMelee())
-            m_controller->FUN_0079aad0();
+            m_controller->CombatController_DeterminePowerAttackDeltas();
         SetDone();
     }
 }
@@ -41248,15 +41274,15 @@ public:
     float m_valueA;
     bool IsFlagSet(unsigned int bit) const { return (m_flags >> bit) & 1; }
     float FUN_0076b480();
-    void FUN_007c89a0(float scale, NiPoint3 position);
+    void Projectile_Move(float scale, NiPoint3 position);
     void Projectile_Sync3DWithReference(bool a1, bool a2);
-    void FUN_007c4820();
+    void MissileProjectile_Process3D();
 };
 
 }
 
 // pdb: MissileProjectile::Process3D | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
-void f3m_007c4820::Projectile::FUN_007c4820()
+void f3m_007c4820::Projectile::MissileProjectile_Process3D()
 {
     NiAVObject* object = Get3D();
     if (object && object->IsKindOf(&DAT_0108f200))
@@ -41278,7 +41304,7 @@ void f3m_007c4820::Projectile::FUN_007c4820()
             NiPoint3 diff = node->m_worldTranslate - bound.m_center;
             float length = diff.Length() + bound.m_radius;
             float scale = length / FUN_0076b480();
-            FUN_007c89a0(scale, NiPoint3(0.0f, length, 0.0f));
+            Projectile_Move(scale, NiPoint3(0.0f, length, 0.0f));
             Projectile_Sync3DWithReference(false, true);
             NiUpdateData data(0.0f);
             node->UpdateWorldData(data);
@@ -41372,15 +41398,15 @@ struct Idle {
     unsigned unk0c8;
     unsigned unk0cc;
     float timer;
-    bool FUN_0045e180();
+    bool Animation_SpecialIdleDonePlaying();
     bool FUN_0045e1c0(int form);
-    bool FUN_0045e240();
+    bool Animation_SpecialIdleWorking();
     FileEntry* FUN_00731a50();
     Sequence* FUN_00756610();
 };
 
 struct Sequence {
-    float FUN_0049cac0(float v);
+    float BSAnimGroupSequence_GetScaledTime(float v);
 };
 
 struct Process {
@@ -41496,7 +41522,7 @@ struct Tile {
 struct Ref {
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     unsigned refID;
-    int FUN_004e8650(int v);
+    int Actor_GetItemCountinContainer(int v);
     void TESObjectREFR_Activate(Actor* actor, int a2, void* a3, int a4);
 };
 
@@ -41739,13 +41765,13 @@ struct CombatProc {
     unsigned baseObject;
     signed char status;
     Actor* FUN_007ab510();
-    void FUN_007d1ae0();
+    void CombatProcedureActivateObject_Update();
 };
 
 __forceinline bool F4(Ref* r, unsigned id, Actor* a, Process* self) { return self->HighProcess_FindSpecialIdletoPlay(a, id, r); }
 
 // pdb: CombatProcedureActivateObject::Update | CombatProcedureActivateObject.obj | fnv360_0822_retail, vtable, medium
-void CombatProc::FUN_007d1ae0()
+void CombatProc::CombatProcedureActivateObject_Update()
 {
     if (ref == 0)
     {
@@ -41759,7 +41785,7 @@ void CombatProc::FUN_007d1ae0()
     {
         if (status == 0)
         {
-            if (!idle->FUN_0045e180())
+            if (!idle->Animation_SpecialIdleDonePlaying())
                 return;
             if (idle->FUN_0045e1c0(0))
                 return;
@@ -41772,7 +41798,7 @@ void CombatProc::FUN_007d1ae0()
         }
         else if (status == 1 || status == 3)
         {
-            if (!idle->FUN_0045e180() || idle->FUN_0045e240())
+            if (!idle->Animation_SpecialIdleDonePlaying() || idle->Animation_SpecialIdleWorking())
             {
                 if (status == 1)
                 {
@@ -41790,7 +41816,7 @@ void CombatProc::FUN_007d1ae0()
                             if (hy)
                             {
                                 float t = idle->timer;
-                                if (hy->FUN_0049cac0(t) > val)
+                                if (hy->BSAnimGroupSequence_GetScaledTime(t) > val)
                                     status = 2;
                             }
                             else
@@ -41823,7 +41849,7 @@ void CombatProc::FUN_007d1ae0()
             tile->FUN_007acdf0(ref);
             for (unsigned j = 0; j < cnt; j++)
             {
-                int c = ref->FUN_004e8650(arr[j]);
+                int c = ref->Actor_GetItemCountinContainer(arr[j]);
                 if (c)
                 {
                     if (c < 0)
@@ -42124,7 +42150,7 @@ struct h_Process {
 };
 
 struct h_Anim {
-    char FUN_0045da70(int a, const char* b, int c);
+    char Animation_FindNextNoteKey(int a, const char* b, int c);
 };
 
 struct h_Context {
@@ -42266,12 +42292,12 @@ struct h_Context {
     char pad04[0x60 - 4];
     h_Process* m_60;
 
-    bool FUN_006f8d90();
-    bool FUN_006f8dc0();
+    bool Actor_IsWaitingOnPath();
+    bool Actor_IsStoppingMovement();
     bool FUN_006f8b80(h_NiPoint3* out);
     bool FUN_006f8d70();
     bool FUN_006fcb00();
-    void FUN_00707830(int zero);
+    void Actor_SetBlock(int zero);
 };
 
 struct h_Actor {
@@ -42404,7 +42430,7 @@ struct h_Actor {
 };
 
 struct h_Setting {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 
 extern const double DAT_00db38b0;
@@ -42412,9 +42438,9 @@ extern const double DAT_00dba730;
 extern h_Setting DAT_00f601dc;
 extern h_Setting DAT_00f60260;
 unsigned int __cdecl FUN_00456900();
-float __cdecl FUN_007b8c50(h_Context* c, h_Actor* a, int b);
-float __cdecl FUN_007b7810(h_Context* c, void* p);
-float __cdecl FUN_007b7760(h_Context* c, h_Actor* a);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(h_Context* c, h_Actor* a, int b);
+float __cdecl CombatUtilities_GetWeaponReach(h_Context* c, void* p);
+float __cdecl CombatUtilities_GetAttackerTargetExtentSum(h_Context* c, h_Actor* a);
 bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(h_Context* c, h_Actor* a, int b);
 void __cdecl CombatUtilities_ComputeFaceTargetLocation(h_NiPoint3* out, h_Context* c, h_Actor* a, h_NiPoint3* pos, float dist);
 
@@ -42430,24 +42456,24 @@ struct h_Task {
 
     h_Context* FUN_007ab510();
     h_Actor* CombatProcedure_GetTarget();
-    bool FUN_007d2d40();
-    bool FUN_007d2b50(float delta, float limit, int unused);
-    void FUN_007d5860(h_NiPoint3* pos);
+    bool CombatProcedureAttackMelee_IsTargetMovingAway();
+    bool CombatProcedureAttackMelee_WithinAttackRange(float delta, float limit, int unused);
+    void CombatProcedureAttackMelee_MoveToFaceTargetLocation(h_NiPoint3* pos);
     void FUN_007d46e0();
-    void FUN_007d5d50();
-    void FUN_007d31c0(int attack, int unused);
-    void FUN_007d4c00(float reach, float dist);
+    void CombatProcedureAttackMelee_StartClose();
+    void CombatProcedureAttackMelee_StartAttack(int attack, int unused);
+    void CombatProcedureAttackMelee_CheckForwardPowerAttack(float reach, float dist);
 
     float GetRange() {
         if (m_5c < 0.0f)
-            m_5c = FUN_007b8c50(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
+            m_5c = CombatUtilities_GetDistanceBetweenFacingActors(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
         return m_5c;
     }
     float GetDist() {
         h_Context* c = FUN_007ab510();
         if (m_58 < 0.0f) {
             void* f0 = m_owner->m_f0;
-            m_58 = FUN_007b7810(c, f0);
+            m_58 = CombatUtilities_GetWeaponReach(c, f0);
         }
         return m_58;
     }
@@ -42467,7 +42493,7 @@ void h_Task::CombatProcedureAttackMelee_HandleAdvance()
     h_Actor* target = CombatProcedure_GetTarget();
     float reach = GetRange();
     float dist = GetDist();
-    bool mid4 = FUN_007d2d40();
+    bool mid4 = CombatProcedureAttackMelee_IsTargetMovingAway();
     h_Process* process = ctx->m_60;
 
     FUN_007ab510();
@@ -42477,24 +42503,24 @@ void h_Task::CombatProcedureAttackMelee_HandleAdvance()
         h_NiPoint3 point2;
         CombatUtilities_ComputeFaceTargetLocation(&point2, ctx, target, target->Slot1F4(), GetDist());
         bool ready3 = false;
-        if (ctx->FUN_006f8d90())
+        if (ctx->Actor_IsWaitingOnPath())
             ready3 = true;
-        else if (!ctx->FUN_006f8dc0())
+        else if (!ctx->Actor_IsStoppingMovement())
         {
             h_NiPoint3 kPos;
             if (ctx->FUN_006f8b80(&kPos))
             {
-                float radius = FUN_007b7760(ctx, target);
+                float radius = CombatUtilities_GetAttackerTargetExtentSum(ctx, target);
                 h_NiPoint3* targetPos = target->Slot1F4();
                 h_NiPoint3 diff;
                 diff.x = kPos.x - targetPos->x;
                 diff.y = kPos.y - targetPos->y;
                 diff.z = kPos.z - targetPos->z;
-                ready3 = FUN_007d2b50(diff.FUN_005a3b00() - radius, dist, 0);
+                ready3 = CombatProcedureAttackMelee_WithinAttackRange(diff.FUN_005a3b00() - radius, dist, 0);
             }
         }
         if (!ready3)
-            FUN_007d5860(&point2);
+            CombatProcedureAttackMelee_MoveToFaceTargetLocation(&point2);
     }
 
     if (ctx->FUN_006f8d70())
@@ -42505,31 +42531,31 @@ void h_Task::CombatProcedureAttackMelee_HandleAdvance()
     }
     if (ctx->FUN_006fcb00())
     {
-        ctx->FUN_00707830(0);
+        ctx->Actor_SetBlock(0);
         return;
     }
     FUN_007ab510();
     if (reach <= threshold && m_owner->FUN_00798580())
     {
-        if (mid4 && reach < *DAT_00f601dc.FUN_00401eb0() * 2.0f)
-            FUN_007d5d50();
+        if (mid4 && reach < *DAT_00f601dc.Setting_GetFloat() * 2.0f)
+            CombatProcedureAttackMelee_StartClose();
         else
             FUN_007d46e0();
         return;
     }
     if (m_14 &&
-        FUN_007d2b50(reach, dist * 2.0f, 0) &&
+        CombatProcedureAttackMelee_WithinAttackRange(reach, dist * 2.0f, 0) &&
         m_owner->FUN_00798580() &&
         ctx->Slot218() &&
         process && process->Slot3F4())
     {
         if (CombatUtilities_IsTargetWithinStrikeAngle(ctx, target, 0))
         {
-            if (FUN_00456900() % 100 < (int)(*DAT_00f60260.FUN_00401eb0() * 100.0))
+            if (FUN_00456900() % 100 < (int)(*DAT_00f60260.Setting_GetFloat() * 100.0))
             {
                 void** vtable = *(void***)ctx;
-                int attackVal = (ctx->Slot1E4()->FUN_0045da70(1, DAT_00f781d0, 0) == 0x6c) ? 0x1a : 0x20;
-                FUN_007d31c0(attackVal, 0);
+                int attackVal = (ctx->Slot1E4()->Animation_FindNextNoteKey(1, DAT_00f781d0, 0) == 0x6c) ? 0x1a : 0x20;
+                CombatProcedureAttackMelee_StartAttack(attackVal, 0);
                 return;
             }
         }
@@ -42537,13 +42563,14 @@ void h_Task::CombatProcedureAttackMelee_HandleAdvance()
     }
     else if (m_14)
     {
-        FUN_007d4c00(reach, dist);
+        CombatProcedureAttackMelee_CheckForwardPowerAttack(reach, dist);
     }
 }
 
 }
 
 // @f3 0x007c8be0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern const double DAT_00dbe7c0;
 namespace f3m_007c8be0 {
@@ -42622,18 +42649,18 @@ struct Ref
 
 struct Holder { char pad[0x94]; float m_value; };
 
-float __cdecl FUN_0056fc20(float value, Node* node, int flag);
+float __cdecl TESHavokUtilities_ScaleGameplayImpulseForce(float value, Node* node, int flag);
 
 struct Owner
 {
     char pad[0x1c];
     Holder* m_holder;
-    void FUN_007c8be0(float px, float py, float pz, float dx, float dy, float dz, Ref* ref);
+    void Projectile_ApplyImpactForce(float px, float py, float pz, float dx, float dy, float dz, Ref* ref);
 };
 
 // pdb: Projectile::ApplyImpactForce | Projectile.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aContactPoint, aDirection, apTargetCollidable
-void Owner::FUN_007c8be0(float px, float py, float pz, float dx, float dy, float dz, Ref* ref)
+void Owner::Projectile_ApplyImpactForce(float px, float py, float pz, float dx, float dy, float dz, Ref* ref)
 {
     if (!ref || ref->m_kind != 1)
         return;
@@ -42649,7 +42676,7 @@ void Owner::FUN_007c8be0(float px, float py, float pz, float dx, float dy, float
     if (t >= 6)
         return;
     float r = m_holder->m_value;
-    r = FUN_0056fc20(r, node, 1);
+    r = TESHavokUtilities_ScaleGameplayImpulseForce(r, node, 1);
     if (r == 0.0f)
         return;
     Vec4 imp;
@@ -42993,48 +43020,48 @@ int u134;
 int u138;
 int u13c;
 char f140; bool flag141;
-int FUN_006f7370(); float FUN_006f6590(); float Actor_GetWalkSpeed(); int Actor_GetAnimGroup(int,int,int,int); float FUN_006fccd0(int); void FUN_006f8cb0(int); void FUN_006f8cc0(); void FUN_006f8ce0(); bool FUN_006f8d80(); const char* FUN_004e9a10(); };
-struct Random { unsigned FUN_0086c4b0(int); }; struct Setting { float* FUN_00401eb0(); };
+int Actor_GetAnimAction(); float Actor_GetFatiguePercentage(); float Actor_GetWalkSpeed(); int Actor_GetAnimGroup(int,int,int,int); float Actor_GetAnimGroupDuration(int); void FUN_006f8cb0(int); void FUN_006f8cc0(); void Actor_StopMoving(); bool FUN_006f8d80(); const char* TESObjectREFR_GetFullName(); };
+struct Random { unsigned BSRandom_UnsignedInt(int); }; struct Setting { float* Setting_GetFloat(); };
 extern Actor* DAT_0107a104; extern double DAT_00de8060,DAT_00dc2d10,DAT_00dba730,DAT_00db38b0; extern float DAT_0108cba0; extern bool DAT_0108c66c; extern Setting DAT_00f5f324;
 extern const char DAT_00e1d344[],DAT_00e1d33c[],DAT_00e1d4c8[],DAT_00e1d4c0[],DAT_00e1d484[];
-bool __cdecl FUN_007b8840(Actor*); float __cdecl FUN_00582150(Style*,int,float,bool); Random* __cdecl FUN_0044a2d0(); float __cdecl FUN_007b8c50(Actor*,Actor*,int); float __cdecl FUN_007b7810(Actor*,void*); unsigned short __cdecl FUN_005821e0(Style*,bool,bool,float,float,bool,bool,unsigned short); float __cdecl FUN_005829d0(float,float); int __cdecl TESAnimGroup_GetType(int); float __cdecl FUN_00401e20(float,float); void __cdecl FUN_006195d0(const char*,...);
+bool __cdecl CombatUtilities_IsActorUsingRanged(Actor*); float __cdecl CombatFormulas_ChooseDodge(Style*,int,float,bool); Random* __cdecl FUN_0044a2d0(); float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor*,Actor*,int); float __cdecl CombatUtilities_GetWeaponReach(Actor*,void*); unsigned short __cdecl CombatFormulas_SelectDodgeDirection(Style*,bool,bool,float,float,bool,bool,unsigned short); float __cdecl FUN_005829d0(float,float); int __cdecl TESAnimGroup_GetType(int); float __cdecl FUN_00401e20(float,float); void __cdecl FUN_006195d0(const char*,...);
 struct Timer {float start,duration; __forceinline void Set(float value){start=DAT_0108cba0;duration=value;} };
 struct Options { unsigned short value; __forceinline unsigned short Get(){return value;} };
-struct Procedure { void* u00; Context* context; int u08,u0c,state,previous,u18,u1c; float u20,u24; Timer reactionTimer,durationTimer; int u38,u3c,u40,u44,u48,u4c; bool flag50; char b51,b52,b53; int u54; float reach,range; int u60; bool flag64; char b65,b66,b67; int u68; Options options; Actor* FUN_007ab510(); Actor* CombatProcedure_GetTarget(); __forceinline float GetReach(){Actor* a=FUN_007ab510();if(reach<0.0f)reach=FUN_007b7810(a,context->GetWeapon());return reach;} void FUN_007d2c70(); __forceinline void SetMode(int mode){ if(state!=mode){if(state==4)context->FUN_00c24b70();if(!FUN_007ab510()->FUN_006f8d80())flag64=true;}state=mode;} void FUN_007d4730(); };
+struct Procedure { void* u00; Context* context; int u08,u0c,state,previous,u18,u1c; float u20,u24; Timer reactionTimer,durationTimer; int u38,u3c,u40,u44,u48,u4c; bool flag50; char b51,b52,b53; int u54; float reach,range; int u60; bool flag64; char b65,b66,b67; int u68; Options options; Actor* FUN_007ab510(); Actor* CombatProcedure_GetTarget(); __forceinline float GetReach(){Actor* a=FUN_007ab510();if(reach<0.0f)reach=CombatUtilities_GetWeaponReach(a,context->GetWeapon());return reach;} void CombatProcedureAttackMelee_CheckMovementRestrictionsDistance(); __forceinline void SetMode(int mode){ if(state!=mode){if(state==4)context->FUN_00c24b70();if(!FUN_007ab510()->FUN_006f8d80())flag64=true;}state=mode;} void CombatProcedureAttackMelee_ManeuverDecision(); };
 // pdb: CombatProcedureAttackMelee::ManeuverDecision | CombatProcedureAttackMelee.obj | fnv360_0822_retail, ustr, medium
-void Procedure::FUN_007d4730() {
+void Procedure::CombatProcedureAttackMelee_ManeuverDecision() {
  Actor* actor=FUN_007ab510(); Actor* target=CombatProcedure_GetTarget(); if(!target)return;
- bool target2=target->FUN_006f7370()==2;
- bool condition=FUN_007b8840(target);
+ bool target2=target->Actor_GetAnimAction()==2;
+ bool condition=CombatUtilities_IsActorUsingRanged(target);
  Style* style=context->style;
- float chance=FUN_00582150(style,(int)actor->Actor_GetWalkSpeed(),actor->FUN_006f6590(),target2);
+ float chance=CombatFormulas_ChooseDodge(style,(int)actor->Actor_GetWalkSpeed(),actor->Actor_GetFatiguePercentage(),target2);
  if(chance<0.0f)chance=0.0f;
  if(flag50)chance+=DAT_00de8060;
  if(previous==2)chance+=DAT_00dc2d10;
  if(target!=DAT_0107a104 && !target->flagf8)chance-=DAT_00dba730;
  if(actor->flag141)chance=0.0f;
  Random* random=FUN_0044a2d0();
- float roll=(float)(random->FUN_0086c4b0(-1)%100u);
+ float roll=(float)(random->BSRandom_UnsignedInt(-1)%100u);
  if(roll<=chance) {
- bool actor2=actor->FUN_006f7370()==2;
- if(range<0.0f)range=FUN_007b8c50(FUN_007ab510(),CombatProcedure_GetTarget(),0);
+ bool actor2=actor->Actor_GetAnimAction()==2;
+ if(range<0.0f)range=CombatUtilities_GetDistanceBetweenFacingActors(FUN_007ab510(),CombatProcedure_GetTarget(),0);
  float distance=range; float r=GetReach();
- unsigned short code=FUN_005821e0(context->GetStyle(),actor2,target2,distance,r,flag50,condition,options.Get());
+ unsigned short code=CombatFormulas_SelectDodgeDirection(context->GetStyle(),actor2,target2,distance,r,flag50,condition,options.Get());
  if(code) {
  if(FUN_007ab510()->GetAnim()) {
  int action=3;float duration;
  switch(code&15){case 2:action=4;duration=FUN_005829d0(context->GetStyle()->Get6c(),context->GetStyle()->Get70());break;case 4:action=5;duration=FUN_005829d0(context->GetStyle()->Get5c(),context->GetStyle()->Get60());break;case 8:action=6;duration=FUN_005829d0(context->GetStyle()->Get5c(),context->GetStyle()->Get60());break;default:duration=FUN_005829d0(context->GetStyle()->Get64(),context->GetStyle()->Get68());break;}
  if(TESAnimGroup_GetType(FUN_007ab510()->Actor_GetAnimGroup(action,0,0,0))==action){
-  float time=actor->FUN_006fccd0(action);duration=FUN_00401e20(time,duration);
-  actor->FUN_006f8cb0(target2 && *DAT_00f5f324.FUN_00401eb0()<DAT_00db38b0 ? code|0x200 : code|0x100);reactionTimer.Set(duration);durationTimer.Set(time);
+  float time=actor->Actor_GetAnimGroupDuration(action);duration=FUN_00401e20(time,duration);
+  actor->FUN_006f8cb0(target2 && *DAT_00f5f324.Setting_GetFloat()<DAT_00db38b0 ? code|0x200 : code|0x100);reactionTimer.Set(duration);durationTimer.Set(time);
   SetMode(2);
- }else if(DAT_0108c66c){const char* name=(code&4)?DAT_00e1d344:(code&8)?DAT_00e1d33c:(code&1)?DAT_00e1d4c8:DAT_00e1d4c0;FUN_006195d0(DAT_00e1d484,actor->FUN_004e9a10(),name);}
+ }else if(DAT_0108c66c){const char* name=(code&4)?DAT_00e1d344:(code&8)?DAT_00e1d33c:(code&1)?DAT_00e1d4c8:DAT_00e1d4c0;FUN_006195d0(DAT_00e1d484,actor->TESObjectREFR_GetFullName(),name);}
  }
  }
  }else if(state!=1) {
   float duration=FUN_005829d0(context->GetStyle()->Get74(),context->GetStyle()->Get78());
   reactionTimer.Set(duration);
-  Actor* a=FUN_007ab510();a->FUN_006f8cc0();a->FUN_006f8ce0();FUN_007d2c70();
+  Actor* a=FUN_007ab510();a->FUN_006f8cc0();a->Actor_StopMoving();CombatProcedureAttackMelee_CheckMovementRestrictionsDistance();
   SetMode(1);return;
  
  }
@@ -43101,7 +43128,7 @@ struct Xform_7c4fb0
     V9 rot;
     V pos;
     float scale;
-    void FUN_00477790(Xform& out) const;
+    void NiTransform_Invert(Xform& out) const;
 };
 
 struct Proj_7c4fb0
@@ -43139,7 +43166,7 @@ void Proj::MissileProjectile_ProcessStick()
         {
             FUN_005de0a0(4, true);
             vf2a4();
-            Coll_7c4fb0* wrapper = (Coll_7c4fb0*)FUN_00477d90(root);
+            Coll_7c4fb0* wrapper = (Coll_7c4fb0*)FindFirstCollisionObject(root);
             if (wrapper && wrapper->unk10)
             {
                 HitBody_7c4fb0* ownBody = wrapper->unk10;
@@ -43149,17 +43176,17 @@ void Proj::MissileProjectile_ProcessStick()
                 ownBody->FUN_0056c440(nextFilter);
             }
             if (!noMove)
-                FUN_004eeae0(((V_7c4fb0*)&impact->unk04)->FUN_00422970(FUN_007c2840().FUN_00432b40(offset)));
+                TESObjectREFR_SetLocationOnReference(((V_7c4fb0*)&impact->unk04)->FUN_00422970(FUN_007c2840().FUN_00432b40(offset)));
             Projectile_Sync3DWithReference(0, 0);
             bhkWorld_UpdatePosition(root, 1, 1);
             UpdData update;
             update.FUN_0043d410(0.0f, 0, 0);
             root->FUN_008264c0(update);
             if (body->FUN_004b80e0() == 7)
-                FUN_008d7b90(root, 7, 1, 0, 1);
+                bhkWorld_SetMotion_2(root, 7, 1, 0, 1);
             else
             {
-                FUN_008d7b90(root, 6, 1, 0, 1);
+                bhkWorld_SetMotion_2(root, 6, 1, 0, 1);
                 if (!Flag7_7c4fb0(unkC0))
                 {
                     FUN_005de0a0(0x80, true);
@@ -43170,13 +43197,13 @@ void Proj::MissileProjectile_ProcessStick()
                 if (!noMove && other)
                 {
                     Xform inverse;
-                    ((Xform_7c4fb0*)other->FUN_00461130())->FUN_00477790(inverse);
-                    *(Xform*)&unk8C = inverse.FUN_0056fe20(*root->FUN_00461130());
+                    ((Xform_7c4fb0*)other->FUN_00461130())->NiTransform_Invert(inverse);
+                    *(Xform*)&unk8C = inverse.NiPointer_OperatorAssign_3(*root->FUN_00461130());
                 }
             }
             Node* child = root ? root->vf9c(*(const NiFixedString*)DAT_0106e898) : 0;
             if (child)
-                FUN_008d7b90(child, 1, 1, 1, 1);
+                bhkWorld_SetMotion_2(child, 1, 1, 1, 1);
         }
         else
             ((Proj_7c4fb0*)this)->MissileProjectile_ProcessBounce();
@@ -43186,6 +43213,7 @@ void Proj::MissileProjectile_ProcessStick()
 }
 
 // @f3 0x007c2d10
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern const double DAT_00dc2d10;
 namespace f3m_007c2d10 {
@@ -43407,7 +43435,7 @@ virtual void v350();
 virtual void v354();
 virtual void v358();
 virtual bool v35c();
-bool FUN_0045c200(); bool Actor_IsInCombatWithActor(Actor*); bool FUN_00705930(int,Actor*,int,int,int); int FUN_007086f0(int,Actor*,bool*,bool,int,bool,int);
+bool FUN_0045c200(); bool Actor_IsInCombatWithActor(Actor*); bool Actor_LineOfSight(int,Actor*,int,int,int); int Actor_GetDetectionLevelAgainstActor(int,Actor*,bool*,bool,int,bool,int);
 };
 struct Sub { virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc(); virtual bool v10(); };
 struct Weapon {
@@ -43507,22 +43535,22 @@ unsigned int unk170;
 unsigned int unk174;
 unsigned int unk178;
 unsigned short unk17c; unsigned short unk17e; unsigned int unk180; bool unk184; unsigned char unk185; unsigned short unk186; void* unk188; };
-struct Setting { float* FUN_00401eb0(); }; extern Setting DAT_00f60cd4; extern float DAT_00f5fec8; extern float DAT_00f60d2c; extern Weapon* DAT_01071694;
+struct Setting { float* Setting_GetFloat(); }; extern Setting DAT_00f60cd4; extern float DAT_00f5fec8; extern float DAT_00f60d2c; extern Weapon* DAT_01071694;
 struct Random {
-    unsigned int FUN_0086c4b0(int);
+    unsigned int BSRandom_UnsignedInt(int);
     // Fake match: the inline wrapper preserves bound-argument scheduling after the singleton lookup.
-    __forceinline unsigned int Next() { return FUN_0086c4b0(-1); }
+    __forceinline unsigned int Next() { return BSRandom_UnsignedInt(-1); }
 };
 Random* __cdecl FUN_0044a2d0();
-float __cdecl FUN_00582f00(void*,Weapon*,int); void __cdecl FUN_00543420(int,Actor*,Weapon*,Actor*,float*);
+float __cdecl CombatFormulas_CalcCriticalChance(void*,Weapon*,int); void __cdecl BGSEntryPoint_HandleEntryPoint(int,Actor*,Weapon*,Actor*,float*);
 struct State { Actor* unk00; Actor* unk04; void* unk08; int unk0c; int unk10; float unk14; float unk18; float unk1c; float unk20; float unk24; float unk28; float unk2c; Weapon* unk30; float unk34; float unk38; float unk3c; float unk40; float unk44; float unk48; float unk4c; void* unk50; void* unk54; unsigned int unk58;
 float GetCondition() { return unk34; }
  bool Blocked() { return (unk58 >> 11) & 1; }
 void SetFlag(unsigned int mask,bool enabled) { if (enabled) unk58 |= mask; else unk58 &= ~mask; }
-void FUN_007c2d10();
+void HitData_CheckCriticalStrike();
 };
 // pdb: HitData::CheckCriticalStrike | HitData.obj | fnv360_0822_retail, call_gap, low
-void State::FUN_007c2d10() {
+void State::HitData_CheckCriticalStrike() {
     if (unk04 && ((Sub*)((char*)unk04 + 0x8c))->v10()) return;
     if (Blocked()) return;
     float bonus = 0.0f;
@@ -43536,16 +43564,16 @@ void State::FUN_007c2d10() {
         condition = (int)scaled;
         if (condition > 1) --condition;
     }
-    float chance = FUN_00582f00(unk00 ? (char*)unk00 + 0x9c : 0, unk30 ? unk30 : DAT_01071694, condition);
-    FUN_00543420(1, unk00, unk30 ? unk30 : DAT_01071694, unk04, &chance);
-    FUN_00543420(0x24, unk04, unk30 ? unk30 : DAT_01071694, unk00, &chance);
+    float chance = CombatFormulas_CalcCriticalChance(unk00 ? (char*)unk00 + 0x9c : 0, unk30 ? unk30 : DAT_01071694, condition);
+    BGSEntryPoint_HandleEntryPoint(1, unk00, unk30 ? unk30 : DAT_01071694, unk04, &chance);
+    BGSEntryPoint_HandleEntryPoint(0x24, unk04, unk30 ? unk30 : DAT_01071694, unk00, &chance);
     if (unk54) chance += DAT_00f5fec8;
     chance *= DAT_00dc2d10;
     if (unk00 && unk00->v35c() && unk04 && unk04->v100() && !unk04->v22c(false) && unk00->FUN_0045c200() && !unk04->Actor_IsInCombatWithActor(unk00)) {
-        bool detected = unk04->FUN_00705930(0, unk00, 1, 0, 0);
-        int detection = unk04->FUN_007086f0(0, unk00, &detected, false, 0, false, 0);
+        bool detected = unk04->Actor_LineOfSight(0, unk00, 1, 0, 0);
+        int detection = unk04->Actor_GetDetectionLevelAgainstActor(0, unk00, &detected, false, 0, false, 0);
         if (detection <= 0) {
-            float* factor = DAT_00f60cd4.FUN_00401eb0();
+            float* factor = DAT_00f60cd4.Setting_GetFloat();
             chance = chance * *factor;
             SetFlag(0x400,true);
         }
@@ -43556,7 +43584,7 @@ void State::FUN_007c2d10() {
         Weapon* weapon = unk30 ? unk30 : DAT_01071694;
         if (weapon) {
             bonus = unk30 ? (double)unk30->unk17c : unk14 * DAT_00f60d2c;
-            FUN_00543420(2,unk00,weapon,unk04,&bonus);
+            BGSEntryPoint_HandleEntryPoint(2,unk00,weapon,unk04,&bonus);
             if (bonus > 0.0) unk14 += bonus;
             SetFlag(8,weapon->unk184);
             unk50 = weapon->unk188;
@@ -43779,7 +43807,7 @@ struct Actor
     virtual NiPoint3* GetPos();
     int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     void* m_pkProcess;
-    float FUN_006f5de0();
+    float Actor_GetHeight();
 };
 
 extern Actor* DAT_0108d034;
@@ -43827,12 +43855,12 @@ struct VATS
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30;
     ShadowSceneLight* m_spVATSLight;
-    void FUN_007cf5f0(Actor* apActor);
+    void VATS_UpdateVATSLight(Actor* apActor);
 };
 
 // pdb: VATS::UpdateVATSLight | VATS.obj | fnv360_0822_retail, caller, medium
 // pdb params: apVictim
-void VATS::FUN_007cf5f0(Actor* apActor)
+void VATS::VATS_UpdateVATSLight(Actor* apActor)
 {
     if (apActor->v100())
     {
@@ -43862,7 +43890,7 @@ void VATS::FUN_007cf5f0(Actor* apActor)
                     float fA = 0.0f;
                     float fB = 0.0f;
 
-                    NiPoint3 kSpawn = *pOwner->GetPos() + NiPoint3(0.0f, 0.0f, pOwner->FUN_006f5de0());
+                    NiPoint3 kSpawn = *pOwner->GetPos() + NiPoint3(0.0f, 0.0f, pOwner->Actor_GetHeight());
 
                     float fScale = GetShadowSceneNode(0)->FUN_00ae1eb0(kSpawn, &iOutVal, &fA, &fB, *DAT_0108d034->GetPos(),
                                                                m_spVATSLight->GetLight()) * 100.0;
@@ -43891,12 +43919,12 @@ extern float DAT_00f601e0;
 extern bool DAT_0108c66c;
 extern unsigned DAT_00f70b54[5];
 namespace f3m_007d3460 {
-struct AttackContext {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;unsigned flags;int unk0AC;float scale;unsigned char FUN_004ab370(unsigned);};
-struct AttackState {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;AttackContext* context;unsigned char unk0F8;bool ready;short unk0FA;float directionWeight[5];float directionTime[5];bool special;bool FUN_00799ef0();void FUN_0079aad0();};
+struct AttackContext {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;unsigned flags;int unk0AC;float scale;unsigned char TESCombatStyle_GetPowerAttackChance(unsigned);};
+struct AttackState {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;AttackContext* context;unsigned char unk0F8;bool ready;short unk0FA;float directionWeight[5];float directionTime[5];bool special;bool FUN_00799ef0();void CombatController_DeterminePowerAttackDeltas();};
 struct AttackData {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;float rate;};
 struct AttackValues {virtual void v000();virtual void v004();virtual void v008();virtual float Get(unsigned);};
-struct AttackActor {virtual void v000();virtual void v004();virtual void v008();virtual void v00C();virtual void v010();virtual void v014();virtual void v018();virtual void v01C();virtual void v020();virtual void v024();virtual void v028();virtual void v02C();virtual void v030();virtual void v034();virtual void v038();virtual void v03C();virtual void v040();virtual void v044();virtual void v048();virtual void v04C();virtual void v050();virtual void v054();virtual void v058();virtual void v05C();virtual void v060();virtual void v064();virtual void v068();virtual void v06C();virtual void v070();virtual void v074();virtual void v078();virtual void v07C();virtual void v080();virtual void v084();virtual void v088();virtual void v08C();virtual void v090();virtual void v094();virtual void v098();virtual void v09C();virtual void v0A0();virtual void v0A4();virtual void v0A8();virtual void v0AC();virtual void v0B0();virtual void v0B4();virtual void v0B8();virtual void v0BC();virtual void v0C0();virtual void v0C4();virtual void v0C8();virtual void v0CC();virtual void v0D0();virtual void v0D4();virtual void v0D8();virtual void v0DC();virtual void v0E0();virtual void v0E4();virtual void v0E8();virtual void v0EC();virtual void v0F0();virtual void v0F4();virtual void v0F8();virtual void v0FC();virtual void v100();virtual void v104();virtual void v108();virtual void v10C();virtual void v110();virtual void v114();virtual void v118();virtual void v11C();virtual void v120();virtual void v124();virtual void v128();virtual void v12C();virtual void v130();virtual void v134();virtual void v138();virtual void v13C();virtual void v140();virtual void v144();virtual void v148();virtual void v14C();virtual void v150();virtual void v154();virtual void v158();virtual void v15C();virtual void v160();virtual void v164();virtual void v168();virtual void v16C();virtual void v170();virtual void v174();virtual void v178();virtual void v17C();virtual void v180();virtual void v184();virtual void v188();virtual void v18C();virtual void v190();virtual void v194();virtual void v198();virtual void v19C();virtual void v1A0();virtual void v1A4();virtual void v1A8();virtual void v1AC();virtual void v1B0();virtual void v1B4();virtual void v1B8();virtual void v1BC();virtual void v1C0();virtual void v1C4();virtual void v1C8();virtual void v1CC();virtual void v1D0();virtual void v1D4();virtual void v1D8();virtual void v1DC();virtual void v1E0();virtual AttackData* GetData();int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;AttackValues values;unsigned short FUN_006f58b0();const char* FUN_004e9a10();};
-struct Random {Random();unsigned FUN_0086c4b0(unsigned);unsigned state;};
+struct AttackActor {virtual void v000();virtual void v004();virtual void v008();virtual void v00C();virtual void v010();virtual void v014();virtual void v018();virtual void v01C();virtual void v020();virtual void v024();virtual void v028();virtual void v02C();virtual void v030();virtual void v034();virtual void v038();virtual void v03C();virtual void v040();virtual void v044();virtual void v048();virtual void v04C();virtual void v050();virtual void v054();virtual void v058();virtual void v05C();virtual void v060();virtual void v064();virtual void v068();virtual void v06C();virtual void v070();virtual void v074();virtual void v078();virtual void v07C();virtual void v080();virtual void v084();virtual void v088();virtual void v08C();virtual void v090();virtual void v094();virtual void v098();virtual void v09C();virtual void v0A0();virtual void v0A4();virtual void v0A8();virtual void v0AC();virtual void v0B0();virtual void v0B4();virtual void v0B8();virtual void v0BC();virtual void v0C0();virtual void v0C4();virtual void v0C8();virtual void v0CC();virtual void v0D0();virtual void v0D4();virtual void v0D8();virtual void v0DC();virtual void v0E0();virtual void v0E4();virtual void v0E8();virtual void v0EC();virtual void v0F0();virtual void v0F4();virtual void v0F8();virtual void v0FC();virtual void v100();virtual void v104();virtual void v108();virtual void v10C();virtual void v110();virtual void v114();virtual void v118();virtual void v11C();virtual void v120();virtual void v124();virtual void v128();virtual void v12C();virtual void v130();virtual void v134();virtual void v138();virtual void v13C();virtual void v140();virtual void v144();virtual void v148();virtual void v14C();virtual void v150();virtual void v154();virtual void v158();virtual void v15C();virtual void v160();virtual void v164();virtual void v168();virtual void v16C();virtual void v170();virtual void v174();virtual void v178();virtual void v17C();virtual void v180();virtual void v184();virtual void v188();virtual void v18C();virtual void v190();virtual void v194();virtual void v198();virtual void v19C();virtual void v1A0();virtual void v1A4();virtual void v1A8();virtual void v1AC();virtual void v1B0();virtual void v1B4();virtual void v1B8();virtual void v1BC();virtual void v1C0();virtual void v1C4();virtual void v1C8();virtual void v1CC();virtual void v1D0();virtual void v1D4();virtual void v1D8();virtual void v1DC();virtual void v1E0();virtual AttackData* GetData();int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;AttackValues values;unsigned short FUN_006f58b0();const char* TESObjectREFR_GetFullName();};
+struct Random {Random();unsigned BSRandom_UnsignedInt(unsigned);unsigned state;};
 extern Random* __cdecl FUN_0044a2d0();
 extern void __cdecl FUN_006195d0(const char*,const char*,const char*);
 inline float MaxRef(const float& a,const float& b){return a>b?a:b;}
@@ -43904,10 +43932,10 @@ inline float GetScale(AttackContext* p){return p->scale;}
 inline bool ReadSpecial(AttackState* p){return p->special;}
 inline float ReadWeight(AttackState* p,int i){return p->directionWeight[i];}
 inline float ReadTime(AttackState* p,int i){return p->directionTime[i];}
-struct AttackSelector {int unk00;AttackState* state;AttackActor* FUN_007ab510();float FUN_007d2e90();unsigned FUN_007d3460(float,float,int,int,int);};
+struct AttackSelector {int unk00;AttackState* state;AttackActor* FUN_007ab510();float CombatProcedureAttackMelee_GetMovingTargetVelocity();unsigned CombatProcedureAttackMelee_SelectPowerAttack(float,float,int,int,int);};
 // pdb: CombatProcedureAttackMelee::SelectPowerAttack | CombatProcedureAttackMelee.obj | fnv360_0822_retail, ustr, medium
 // pdb params: afDistance, afReach, abTargetAttacking, abtargetPostAttack, abForwardOnly
-unsigned AttackSelector::FUN_007d3460(float input,float limit,int arg3,int arg4,int arg5) {
+unsigned AttackSelector::CombatProcedureAttackMelee_SelectPowerAttack(float input,float limit,int arg3,int arg4,int arg5) {
  unsigned selected=255;
  int count=0;
  bool weights[5];memset(weights,0,sizeof(weights));
@@ -43915,13 +43943,13 @@ unsigned AttackSelector::FUN_007d3460(float input,float limit,int arg3,int arg4,
  AttackActor* actor=FUN_007ab510();
  AttackContext* context=state->context;
  if(state->FUN_00799ef0())return 255;
- if(!state->ready)state->FUN_0079aad0();
+ if(!state->ready)state->CombatController_DeterminePowerAttackDeltas();
  bool special=ReadSpecial(state) && (FUN_007ab510(), !(input<=limit+0.0));
  float scale=special?GetScale(context):1.0f;
  float baseScale;
  float actorRate=actor->GetData()->rate;
  if(actorRate<=0.0f)actorRate=1.0f;
- float speedFactor=FUN_007d2e90();
+ float speedFactor=CombatProcedureAttackMelee_GetMovingTargetVelocity();
  baseScale=scale*limit;
  bool skillMode=actor->values.Get(29)>0.0f && actor->values.Get(30)>0.0f;
  for(int i=0;i<5;i++) {
@@ -43931,7 +43959,7 @@ unsigned AttackSelector::FUN_007d3460(float input,float limit,int arg3,int arg4,
   float time=ReadTime(state,i);
   if(time<0.0f)continue;
   unsigned direction=i+92;
-  if((context->flags&1) && !context->FUN_004ab370(direction))continue;
+  if((context->flags&1) && !context->TESCombatStyle_GetPowerAttackChance(direction))continue;
   float candidate=input+time*speedFactor/actorRate;
    if(!(candidate<=threshold && (weight<=baseScale || threshold*(double)0.66f<candidate)))continue;
   {
@@ -43944,7 +43972,7 @@ unsigned AttackSelector::FUN_007d3460(float input,float limit,int arg3,int arg4,
  if(count==1)selected=choices[0];
  else if(count>1 && special && !(context->flags&1)) {
   Random* generator=FUN_0044a2d0();
-  selected=choices[generator->FUN_0086c4b0(count)];
+  selected=choices[generator->BSRandom_UnsignedInt(count)];
  }
  if(selected==255) {
   if(!(context->flags&1)) {
@@ -43961,12 +43989,12 @@ unsigned AttackSelector::FUN_007d3460(float input,float limit,int arg3,int arg4,
   }
   if(selected==255) {
    unsigned char chances[5];
-   for(unsigned i=0;i<5;i++)chances[i]=context->FUN_004ab370(i+92);
+   for(unsigned i=0;i<5;i++)chances[i]=context->TESCombatStyle_GetPowerAttackChance(i+92);
    unsigned total=0;
    for(unsigned i=0;i<count;i++)total+=chances[choices[i]-92];
    if(total>0) {
     static Random random;
-    unsigned choice=random.FUN_0086c4b0(total);
+    unsigned choice=random.BSRandom_UnsignedInt(total);
     unsigned sum=0;
     for(unsigned i=0;i<count;i++){sum+=chances[choices[i]-92];if(choice<=sum){selected=choices[i];break;}}
    }
@@ -43980,7 +44008,7 @@ unsigned AttackSelector::FUN_007d3460(float input,float limit,int arg3,int arg4,
   else if(selected==95)label="LEFT";
   else if(selected==96)label="RIGHT";
   else label="NO";
-  FUN_006195d0("%.20s selects %s power attack!",actor->FUN_004e9a10(),label);
+  FUN_006195d0("%.20s selects %s power attack!",actor->TESObjectREFR_GetFullName(),label);
  }
  return selected;
 }
@@ -43995,12 +44023,12 @@ struct e1fba3d_NiPoint3 {
     float FUN_005a3b00();
 };
 struct e1fba3d_Setting {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 struct e1fba3d_Ctx {
     unsigned short FUN_006f58b0();
     bool FUN_006f8d80();
-    bool FUN_006f8d90();
+    bool Actor_IsWaitingOnPath();
     bool FUN_006f8b80(e1fba3d_NiPoint3* out);
 };
 struct e1fba3d_Owner {
@@ -44138,9 +44166,9 @@ struct e1fba3d_Actor {
 };
 struct e1fba3d_Task;
 
-float __cdecl FUN_007b8c50(e1fba3d_Ctx* c, e1fba3d_Actor* a, int b);
-float __cdecl FUN_007b7810(e1fba3d_Ctx* c, void* p);
-float __cdecl FUN_007b7760(e1fba3d_Ctx* c, e1fba3d_Actor* a);
+float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(e1fba3d_Ctx* c, e1fba3d_Actor* a, int b);
+float __cdecl CombatUtilities_GetWeaponReach(e1fba3d_Ctx* c, void* p);
+float __cdecl CombatUtilities_GetAttackerTargetExtentSum(e1fba3d_Ctx* c, e1fba3d_Actor* a);
 void __cdecl CombatUtilities_ComputeFaceTargetLocation(e1fba3d_NiPoint3* out, e1fba3d_Ctx* c, e1fba3d_Actor* a, e1fba3d_NiPoint3* pos, float dist);
 
 struct e1fba3d_Task {
@@ -44161,18 +44189,18 @@ struct e1fba3d_Task {
     void FUN_007d5470();
     void FUN_007d4ba0();
     void FUN_007d46e0();
-    void FUN_007d5860(e1fba3d_NiPoint3* pos);
-    bool FUN_007d2b50(float delta, float limit, int unused);
+    void CombatProcedureAttackMelee_MoveToFaceTargetLocation(e1fba3d_NiPoint3* pos);
+    bool CombatProcedureAttackMelee_WithinAttackRange(float delta, float limit, int unused);
     float GetRange() {
         if (m_5c < 0.0f)
-            m_5c = FUN_007b8c50(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
+            m_5c = CombatUtilities_GetDistanceBetweenFacingActors(FUN_007ab510(), CombatProcedure_GetTarget(), 0);
         return m_5c;
     }
     float GetDist() {
         e1fba3d_Ctx* c = FUN_007ab510();
         if (m_58 < 0.0f) {
             void* f = m_owner->m_f0;
-            m_58 = FUN_007b7810(c, f);
+            m_58 = CombatUtilities_GetWeaponReach(c, f);
         }
         return m_58;
     }
@@ -44210,27 +44238,27 @@ void e1fba3d_Task::CombatProcedureAttackMelee_HandleClose()
     double threshold = dist + DAT_00db38b0;
     if (reach >= threshold && m_owner->FUN_00798580())
     {
-        if (ctx->FUN_006f8d90())
+        if (ctx->Actor_IsWaitingOnPath())
             return;
         e1fba3d_NiPoint3 kPos;
         if (ctx->FUN_006f8b80(&kPos))
         {
-            float radius = FUN_007b7760(ctx, target);
+            float radius = CombatUtilities_GetAttackerTargetExtentSum(ctx, target);
             e1fba3d_NiPoint3* targetPos = target->Slot1F4();
             e1fba3d_NiPoint3 diff;
             diff.x = kPos.x - targetPos->x;
             diff.y = kPos.y - targetPos->y;
             diff.z = kPos.z - targetPos->z;
-            if (FUN_007d2b50(diff.FUN_005a3b00() - radius, dist, 0))
+            if (CombatProcedureAttackMelee_WithinAttackRange(diff.FUN_005a3b00() - radius, dist, 0))
                 return;
         }
-        FUN_007d5860(&point2);
+        CombatProcedureAttackMelee_MoveToFaceTargetLocation(&point2);
         return;
     }
     FUN_007ab510();
     if (reach <= threshold)
     {
-        if ((flags & 2) && reach < *DAT_00f601dc.FUN_00401eb0())
+        if ((flags & 2) && reach < *DAT_00f601dc.Setting_GetFloat())
             FUN_007d5470();
         else
             FUN_007d46e0();
@@ -44641,25 +44669,25 @@ int unkec;
 int unkf0;
 unsigned char weaponClass,unkf5;unsigned short unkf6;
 int unkf8,unkfc;unsigned char flags;
-int FUN_0073b220();
+int MiddleHighProcess_GetLastBoundWeapon();
 __forceinline bool IsSpecial() const {return weaponClass<=2;}
 __forceinline bool Automatic() const {return (flags&2)!=0;}
 __forceinline bool IsMelee() const {return (flags&0x20)!=0;}
 };
 struct H3380Ref {
 int unk00,unk04;H3380Weapon* base;
-float FUN_0047cf30(bool);
+float ItemChange_GetItemHealth(bool);
 float FUN_0047d300(H3380Values*,float,bool);
 };
 struct H3380Extra {int unk00;bool active;unsigned char unk05,unk06,unk07;unsigned char count;};
-struct H3380Setting {float* FUN_00401eb0();};
+struct H3380Setting {float* Setting_GetFloat();};
 extern H3380Setting DAT_00f5fee8;
 extern H3380Weapon* DAT_01071694;
 int __cdecl TESAnimGroup_GetType(unsigned short);
 float __cdecl FUN_00581e50(int,int);
 void __cdecl FUN_00584330(H3380Values*,bool,float*,float*);
-float __cdecl FUN_00582640(H3380Weapon*);
-void __cdecl FUN_00543420(int,H3380Actor*,H3380Weapon*,H3380Actor*,float*);
+float __cdecl CombatFormulas_CalcDamageToWeapon(H3380Weapon*);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int,H3380Actor*,H3380Weapon*,H3380Actor*,float*);
 struct H3380HitData {
 H3380Actor* actor;H3380Actor* target;void* source;int kind;unsigned int unk10;
 float damage,armorDamage,secondary,unk20,unk24,unk28,special;
@@ -44667,17 +44695,17 @@ H3380Weapon* weapon;float condition;
 float offsetAx,offsetAy,offsetAz,offsetBx,offsetBy,offsetBz;
 void* unk50;H3380Extra* extra;unsigned int flags;
 __forceinline bool CountMult()const {return ((flags>>12)&1)!=0;}
-void FUN_007c2d10();void FUN_007c2990(bool);void FUN_007c3770(void*);void FUN_007c2fa0();void FUN_007c3260(float);
+void HitData_CheckCriticalStrike();void HitData_ReduceDamage(bool);void FUN_007c3770(void*);void HitData_DetermineOutcome();void FUN_007c3260(float);
 };
 // pdb: HitData::InitializeHitData | HitData.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apData, apAggressor, apTarget, apWeaponItem, abPowerAttack
-void __cdecl FUN_007c3f00(H3380HitData* data,H3380Actor* actor,H3380Actor* target,H3380Ref* ref,unsigned char apply)
+void __cdecl HitData_InitializeHitData(H3380HitData* data,H3380Actor* actor,H3380Actor* target,H3380Ref* ref,unsigned char apply)
 {
     if(!data) return;
     data->actor=actor;
     data->target=target;
     data->weapon=ref && ref->base->formType==40 ? ref->base : 0;
-    data->condition=ref ? ref->FUN_0047cf30(true) : 1.0f;
+    data->condition=ref ? ref->ItemChange_GetItemHealth(true) : 1.0f;
     bool scale=data->extra ? data->extra->active : true;
     if(data->extra && !data->extra->active && (!data->weapon || data->weapon->IsSpecial())) scale=true;
     H3380Anim* animation=actor->Anim();
@@ -44686,14 +44714,14 @@ void __cdecl FUN_007c3f00(H3380HitData* data,H3380Actor* actor,H3380Actor* targe
     if(scale) {
         if(data->weapon) {
             float mult=1.0f;
-            data->kind=data->weapon->FUN_0073b220();
+            data->kind=data->weapon->MiddleHighProcess_GetLastBoundWeapon();
             if(!actor->Creature() && !actor->FUN_0045c200())
                 mult=apply ? FUN_00581e50(actor->values.FUN_005a29a0(data->kind),kind) : 1.0f;
             data->damage=ref->FUN_0047d300(&actor->values,mult,false);
             if(data->extra && data->extra->count>1 && data->CountMult())
                 data->damage*=data->extra->count;
             if(data->extra && data->weapon->IsSpecial() && data->weapon->Automatic())
-                { double automaticMultiplier=*DAT_00f5fee8.FUN_00401eb0(); data->damage*=automaticMultiplier; }
+                { double automaticMultiplier=*DAT_00f5fee8.Setting_GetFloat(); data->damage*=automaticMultiplier; }
         } else if(actor->Creature()) data->damage=(float)actor->CreatureDamage();
         else {
             FUN_00584330(&actor->values,target?target->TargetFlag():false,&data->damage,&data->secondary);
@@ -44703,13 +44731,13 @@ void __cdecl FUN_007c3f00(H3380HitData* data,H3380Actor* actor,H3380Actor* targe
         }
         data->damage*=actor->scale;
         if(actor->SpecialActor() && data->weapon && !data->weapon->IsMelee())
-            data->special=FUN_00582640(data->weapon);
-        FUN_00543420(0,actor,data->weapon?data->weapon:DAT_01071694,target,&data->damage);
-        data->FUN_007c2d10();
-        data->FUN_007c2990(false);
+            data->special=CombatFormulas_CalcDamageToWeapon(data->weapon);
+        BGSEntryPoint_HandleEntryPoint(0,actor,data->weapon?data->weapon:DAT_01071694,target,&data->damage);
+        data->HitData_CheckCriticalStrike();
+        data->HitData_ReduceDamage(false);
     }
     data->FUN_007c3770(0);
-    if(scale) data->FUN_007c2fa0();
+    if(scale) data->HitData_DetermineOutcome();
 }
 
 }
@@ -45451,7 +45479,7 @@ struct Actor {
     int unk58;
     int unk5c;
     Process* process;
-    void FUN_0071ac50(Actor*,float);
+    void Actor_Kill(Actor*,float);
     Process* GetProcess() const { return process; }
 };
 struct Explosion {
@@ -45531,7 +45559,7 @@ struct Hit {int unk00; Point position; Point normal;};
 struct List {
     Hit* head; void* next;
     bool Empty() const {return !next && !head;}
-    bool FUN_00645c20();
+    bool BSSimpleList_IsEmpty();
 };
 struct Result {
     int unk00;
@@ -45591,16 +45619,16 @@ struct Result {
     unsigned int owner;
     void FUN_007c7240(Point);
 };
-struct Setting { float* FUN_00401eb0(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f607dc, DAT_00f607e8, DAT_00f607f4;
 extern int DAT_00f707e0, DAT_0108d0a0;
 extern Matrix DAT_00f72574;
 extern Actor* DAT_0107a104;
 extern const char DAT_00dce40c[];
-Scene* FUN_00aab350(Scene*, const char*, bool);
+Scene* BSUtilities_GetObjectByName(Scene*, const char*, bool);
 float RandomFloatTwoPi();
-Matrix FUN_00aab6b0(Point);
-Result* FUN_007bc5b0(Explosion*,Actor*,int,void*,Point,Matrix);
+Matrix BSUtilities_GetRotationZToVectorTranspose(Point);
+Result* Explosion_SpawnExplosion(Explosion*,Actor*,int,void*,Point,Matrix);
 void FUN_0048c3a0(int,int);
 struct Proj : Actor {
     int unk64;
@@ -45643,24 +45671,24 @@ struct Proj : Actor {
     Actor* victim;
     Base* GetBase() const {return (Base*)unk1c;}
     bool Flag(unsigned bit) const {return (flags >> bit)&1;}
-    bool FUN_007c8e70();
-    void FUN_007c7fa0();
-    void FUN_004e7f30(Scene*,bool);
-    void FUN_007c7f40();
-    void FUN_007c9cd0(Scene*,Point*);
-    void FUN_007c8650();
-    void FUN_007cb030(float elapsed);
+    bool Projectile_CheckExplosionProximity();
+    void Projectile_StopCountdownSound();
+    void TESObjectREFR_SetLight(Scene*,bool);
+    void Projectile_StartCountdownSound();
+    void Projectile_FindBlastNodes(Scene*,Point*);
+    void Projectile_Kill();
+    void Projectile_CheckExplosion(float elapsed);
 };
 // pdb: Projectile::CheckExplosion | Projectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afDelta
-void Proj::FUN_007cb030(float elapsed)
+void Proj::Projectile_CheckExplosion(float elapsed)
 {
     if (GetBase()->Flag(1) && GetBase()->GetExplosion() && !Flag(9))
     {
         bool detonate2 = false;
         if (GetBase()->Flag(2))
         {
-            if (timer != 3.4028234663852886e38 || GetBase()->proximity == 0.0 || FUN_007c8e70())
+            if (timer != 3.4028234663852886e38 || GetBase()->proximity == 0.0 || Projectile_CheckExplosionProximity())
             {
                 timer -= elapsed;
                 if (timer <= 0.0)
@@ -45671,22 +45699,22 @@ void Proj::FUN_007cb030(float elapsed)
                     if (interval <= 0.0)
                     {
                         Scene* scene = GetScene();
-                        Scene* marker = FUN_00aab350(scene, DAT_00dce40c, true);
+                        Scene* marker = BSUtilities_GetObjectByName(scene, DAT_00dce40c, true);
                         if (marker)
-                            FUN_004e7f30(GetScene(), marker->Active());
-                        if (timer > *DAT_00f607dc.FUN_00401eb0())
-                            interval = *DAT_00f607e8.FUN_00401eb0();
+                            TESObjectREFR_SetLight(GetScene(), marker->Active());
+                        if (timer > *DAT_00f607dc.Setting_GetFloat())
+                            interval = *DAT_00f607e8.Setting_GetFloat();
                         else
                             interval =
-                                *DAT_00f607f4.FUN_00401eb0() +
-                                (timer / *DAT_00f607dc.FUN_00401eb0()) *
-                                    (*DAT_00f607e8.FUN_00401eb0() - *DAT_00f607f4.FUN_00401eb0());
-                        FUN_007c7f40();
+                                *DAT_00f607f4.Setting_GetFloat() +
+                                (timer / *DAT_00f607dc.Setting_GetFloat()) *
+                                    (*DAT_00f607e8.Setting_GetFloat() - *DAT_00f607f4.Setting_GetFloat());
+                        Projectile_StartCountdownSound();
                     }
                 }
             }
             else
-                FUN_007c7fa0();
+                Projectile_StopCountdownSound();
         }
         else if (!impacts.Empty())
             detonate2 = true;
@@ -45701,20 +45729,20 @@ void Proj::FUN_007cb030(float elapsed)
                 // Fake match: Narrow this temporary's lifetime to reproduce matrix storage reuse.
                 { Matrix temp;
                 temp.NiMatrix3_MakeZRotation(angle); }
-                rotationX = FUN_00aab6b0(impact8->normal);
+                rotationX = BSUtilities_GetRotationZToVectorTranspose(impact8->normal);
                 position8 = impact8->position;
             }
             else
             {
                 position8 = *GetPosition();
                 rotationX = GetScene() ? GetScene()->rotation : DAT_00f72574;
-                FUN_007c9cd0(GetScene(), &position8);
+                Projectile_FindBlastNodes(GetScene(), &position8);
             }
             void* cell6 = (void*)unk3c;
             Result* result3 =
-                FUN_007bc5b0(GetBase()->GetExplosion(), !Flag(10) ? shooter : 0, 0, cell6,
+                Explosion_SpawnExplosion(GetBase()->GetExplosion(), !Flag(10) ? shooter : 0, 0, cell6,
                                     position8, rotationX);
-            if (result3 && !impacts.FUN_00645c20() && GetBase()->GetType() == 0x10000)
+            if (result3 && !impacts.BSSimpleList_IsEmpty() && GetBase()->GetType() == 0x10000)
                 result3->FUN_007c7240((impacts.head)->normal);
             if (result3 && owner)
                 result3->owner = owner;
@@ -45722,7 +45750,7 @@ void Proj::FUN_007cb030(float elapsed)
             {
                 if (DAT_0108d0a0 == 4)
                     Release();
-                FUN_007c8650();
+                Projectile_Kill();
             }
             if (GetBase()->GetExplosion()->value78 > 0.0 && Flag(10) && victim &&
                 victim->IsActor())
@@ -45735,7 +45763,7 @@ void Proj::FUN_007cb030(float elapsed)
                     if (victim->GetProcess())
                         victim->GetProcess()->Hit(DAT_0107a104, 10000.0f);
                 }
-                victim->FUN_0071ac50(killer3, 0.0f);
+                victim->Actor_Kill(killer3, 0.0f);
                 DAT_0107a104->GetProcess()->Event(DAT_0107a104, *victim->GetPosition(),
                                                     GetBase()->GetExplosion()->FUN_004a52b0(), 2, victim);
             }
@@ -45764,7 +45792,7 @@ struct WorldObject
     int unk04;
     void* flags08;
     __forceinline void* GetReferenceFlags() { return flags08; }
-    void FUN_009316e0();
+    void hkSweptTransformUtil_setTimeInformation();
 };
 struct Collision
 {
@@ -46049,18 +46077,18 @@ struct Obj
     virtual void v250();
     virtual void v251();
     virtual void Mark(bool);
-    BodyPart* FUN_00702db0(Vec, Vec);
+    BodyPart* Actor_GetClosestBone(Vec, Vec);
     int FUN_006f8e30(BodyPart*);
     void FUN_004e6a90(bool);
     int TESForm_GetFormEditorIDLength();
-    const char* FUN_004e9a10();
+    const char* TESObjectREFR_GetFullName();
     int GetNextListItem();
     int unk04, unk08;
     unsigned formID0c;
 };
 struct Shape
 {
-    int FUN_008f76a0(int);
+    int bhkShape_GetSubshapeMaterial(int);
 };
 struct BufferRoot
 {
@@ -46110,7 +46138,7 @@ struct Hit
 };
 struct HitHeap
 {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern HitHeap DAT_01090a78;
 extern Vec DAT_0108ec68;
@@ -46141,7 +46169,7 @@ __forceinline HitAllocation::HitAllocation()
 }
 __forceinline void* HitAllocation::operator new(unsigned int size)
 {
-    return DAT_01090a78.FUN_0086b930(size);
+    return DAT_01090a78.MemoryManager_Allocate(size);
 }
 struct DebugSetting
 {
@@ -46160,26 +46188,26 @@ struct TESProxy
     struct ImpactManager* impact64;
     int FUN_00435d00(Vec const&);
     Impact* FUN_0070ec90(Vec, float);
-    void FUN_00433df0(Node*, float);
+    void TES_AddTempDebugObject(Node*, float);
 };
 extern TESProxy* DAT_0107a0d8;
 struct ImpactManager
 {
-    void FUN_0049ba60(Vec, float);
+    void TESWaterSystem_AddRipple(Vec, float);
 };
 struct Queue
 {
-    void FUN_006f3500(float, Vec const*);
+    void TaskQueueInterface_QueueAddRipple(float, Vec const*);
 };
 extern Queue* DAT_0107a79c;
-bool __cdecl FUN_00724400();
+bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
 void __cdecl FUN_00c24b70(const char*, ...);
 struct RefPair
 {
     Obj* ref;
     Wrapper node;
 };
-Ref* __cdecl FUN_00477d90(void*);
+Ref* __cdecl FindFirstCollisionObject(void*);
 Body* __cdecl FUN_004780d0(Buffer*);
 extern unsigned char DAT_0108cf28, DAT_0108cf54;
 extern float DAT_0108cf70;
@@ -46202,7 +46230,7 @@ __declspec(noinline) void HitList::FUN_0049fac0(Hit*& value)
     {
         if (head)
         {
-            HitList* entry = (HitList*)DAT_01090a78.FUN_0086b930(sizeof(HitList));
+            HitList* entry = (HitList*)DAT_01090a78.MemoryManager_Allocate(sizeof(HitList));
             if (entry)
             {
                 entry->head = head;
@@ -46220,7 +46248,7 @@ struct ImageSpaceEffectParam
     float r, g, b, a;
 };
 Node* __cdecl FUN_00479c00(float, ImageSpaceEffectParam const&, bool);
-Node* __cdecl FUN_0047a4e0(Vec const&, ImageSpaceEffectParam const&, Vec const&, ImageSpaceEffectParam const&, bool);
+Node* __cdecl MakeLine(Vec const&, ImageSpaceEffectParam const&, Vec const&, ImageSpaceEffectParam const&, bool);
 struct ProjectileHit
 {
     virtual void v0();
@@ -46490,12 +46518,12 @@ struct ProjectileHit
     Creature* FUN_00476c90();
     Obj* FUN_00874480();
     void FUN_009ab9a0(Obj*);
-    bool FUN_007ca9f0(Obj*, Vec const&, Vec const&, Buffer*, int, int);
+    bool Projectile_AddImpact(Obj*, Vec const&, Vec const&, Buffer*, int, int);
 };
 // @fnv 0x009bf5a0
 // pdb: Projectile::AddImpact | Projectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCollidee, aContactPoint, aContactNormal, apTargetCollidable, aiKey, aeForceMaterial
-bool ProjectileHit::FUN_007ca9f0(Obj* object, Vec const& point, Vec const& normal, Buffer* buffer, int index,
+bool ProjectileHit::Projectile_AddImpact(Obj* object, Vec const& point, Vec const& normal, Buffer* buffer, int index,
                                int material)
 {
     Hit* hit = (Hit*)new HitAllocation;
@@ -46512,7 +46540,7 @@ bool ProjectileHit::FUN_007ca9f0(Obj* object, Vec const& point, Vec const& norma
         {
             hit->material = 6;
             Obj* actor = target;
-            BodyPart* body = actor->FUN_00702db0(hit->point - position, hit->point);
+            BodyPart* body = actor->Actor_GetClosestBone(hit->point - position, hit->point);
             if (body)
             {
                 hit->part = actor->FUN_006f8e30(body);
@@ -46520,7 +46548,7 @@ bool ProjectileHit::FUN_007ca9f0(Obj* object, Vec const& point, Vec const& norma
                 hit->collision = collision->FUN_006fa820() ? collision->FUN_006fa820()->GetReferenceFlags() : 0;
             }
             if (hit->collision)
-                ((WorldObject*)hit->collision)->FUN_009316e0();
+                ((WorldObject*)hit->collision)->hkSweptTransformUtil_setTimeInformation();
         }
     }
     else
@@ -46532,7 +46560,7 @@ bool ProjectileHit::FUN_007ca9f0(Obj* object, Vec const& point, Vec const& norma
         hit->collision = hitBuffer ? (void*)((char*)hitBuffer + hitBuffer->collisionOffset10) : 0;
         if (hit->collision)
         {
-            ((WorldObject*)hit->collision)->FUN_009316e0();
+            ((WorldObject*)hit->collision)->hkSweptTransformUtil_setTimeInformation();
             if (object && object->IsActor() && hitBuffer->kind18 == 1 &&
                 ((hitBuffer->flags1c & 0x7f) == 8 || (hitBuffer->flags1c & 0x7f) == 0x1d))
             {
@@ -46551,7 +46579,7 @@ bool ProjectileHit::FUN_007ca9f0(Obj* object, Vec const& point, Vec const& norma
             {
                 Shape* shape = hitBuffer->root00 ? hitBuffer->root00->shape08 : 0;
                 if (shape)
-                    hitMaterial = shape->FUN_008f76a0(index);
+                    hitMaterial = shape->bhkShape_GetSubshapeMaterial(index);
             }
             if ((hitBuffer->flags1c & 0x7f) == 11)
                 hitMaterial = 8;
@@ -46559,26 +46587,26 @@ bool ProjectileHit::FUN_007ca9f0(Obj* object, Vec const& point, Vec const& norma
         hit->material = hitMaterial;
         if (hitMaterial == 8)
         {
-            if (!FUN_00724400())
-                DAT_0107a0d8->impact64->FUN_0049ba60(point, 0.01f);
+            if (!AILinearTaskThreadManager_ShouldQueue3DTask())
+                DAT_0107a0d8->impact64->TESWaterSystem_AddRipple(point, 0.01f);
             else
-                DAT_0107a79c->FUN_006f3500(0.01f, &point);
+                DAT_0107a79c->TaskQueueInterface_QueueAddRipple(0.01f, &point);
         }
     }
     bool valid = true;
     if (DAT_0108cf28 && vatsResult138)
     {
         Body* expectedObject = FUN_004780d0(buffer);
-        Ref* ref = FUN_00477d90(vatsResult138->node.FUN_00559450());
+        Ref* ref = FindFirstCollisionObject(vatsResult138->node.FUN_00559450());
         Node* expected = ref ? ref->FUN_0044ddc0() : 0;
         Obj* actual = vatsResult138->ref;
         valid = object == actual && (void*)expectedObject == (void*)expected;
         FUN_00c24b70("Targetted VATS Projectile Result: %s", valid ? "SUCCESS" : "FAILURE");
-        FUN_00c24b70("Target Ref ID:\t%s %08X", actual->TESForm_GetFormEditorIDLength() ? actual->GetName() : actual->FUN_004e9a10(),
+        FUN_00c24b70("Target Ref ID:\t%s %08X", actual->TESForm_GetFormEditorIDLength() ? actual->GetName() : actual->TESObjectREFR_GetFullName(),
                      actual->formID0c);
         FUN_00c24b70("Target Part:\t%s", expected ? expected->name08 : "");
         FUN_00c24b70("Hit Ref ID:\t\t%s %08X",
-                     object ? (object->TESForm_GetFormEditorIDLength() ? object->GetName() : object->FUN_004e9a10()) : "Land",
+                     object ? (object->TESForm_GetFormEditorIDLength() ? object->GetName() : object->TESObjectREFR_GetFullName()) : "Land",
                      object ? object->formID0c : 0);
         FUN_00c24b70("Hit Part:\t\t%s\n", expectedObject ? ((Node*)expectedObject)->name08 : "");
     }
@@ -46592,9 +46620,9 @@ bool ProjectileHit::FUN_007ca9f0(Obj* object, Vec const& point, Vec const& norma
         Node* node = FUN_00479c00(5.0f, color, true);
         node->FUN_008268a0();
         node->position58 = hit->point;
-        DAT_0107a0d8->FUN_00433df0(node, DAT_0108cf70);
-        node = FUN_0047a4e0(hit->point, color, hit->point + hit->normal * 24.0f, color, true);
-        DAT_0107a0d8->FUN_00433df0(node, DAT_0108cf70);
+        DAT_0107a0d8->TES_AddTempDebugObject(node, DAT_0108cf70);
+        node = MakeLine(hit->point, color, hit->point + hit->normal * 24.0f, color, true);
+        DAT_0107a0d8->TES_AddTempDebugObject(node, DAT_0108cf70);
     }
     if (hit->ref)
         hit->ref->FUN_004e6a90(true);
@@ -46632,7 +46660,7 @@ struct clm_Point : NiPoint3 {
 };
 
 struct clm_Setting {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 
 extern clm_Setting DAT_00f5f534,DAT_00f5f528;
@@ -46645,7 +46673,7 @@ struct FUN_005b8420 {
 };
 
 struct clm_AvoidArray {
-    void FUN_00745c60(const FUN_005b8420& node);
+    void BSSimpleArray_Add_6(const FUN_005b8420& node);
 };
 
 struct FUN_00600eb0 {
@@ -46668,9 +46696,9 @@ struct FUN_006027a0 {
     int mode;
     int pad5_00,pad5_04,pad5_08,pad5_0c,pad5_10,pad5_14,pad5_18,pad5_1c,pad5_20,pad5_24,pad5_28,pad5_2c,pad5_30,pad5_34,pad5_38;
     int extra104,extra108;
-    void FUN_00602c50();
+    void PathingRequestCoveredMove_Destructor();
     FUN_006027a0();
-    ~FUN_006027a0() { FUN_00602c50(); }
+    ~FUN_006027a0() { PathingRequestCoveredMove_Destructor(); }
 };
 
 struct clm_Actor {
@@ -46801,7 +46829,7 @@ struct clm_Actor {
     virtual void slot124();
     virtual NiPoint3* GetPos();
 
-    void* FUN_004e8810();
+    void* TESObjectREFR_GetSpace();
     float FUN_006f9ec0();
     int FUN_007650b0();
     void FUN_006f8bf0(void* req, const NiPoint3* pos, void* arg30, float rate, void* avoidList);
@@ -46825,8 +46853,8 @@ struct clm_CombatState {
     unsigned int unk88;
     int pad8c_00,pad8c_04,pad8c_08,pad8c_0c,pad8c_10,pad8c_14,pad8c_18,pad8c_1c,pad8c_20,pad8c_24,pad8c_28,pad8c_2c;
     clm_CombatStateItem* item;
-    float FUN_007ac8e0();
-    void FUN_007b2790(FUN_006027a0* req);
+    float CombatState_GetLocationTargetDistance();
+    void CombatState_BuildCoveredMoveRequest(FUN_006027a0* req);
 };
 
 struct clm_CombatController {
@@ -46836,7 +46864,7 @@ struct clm_CombatController {
 
 bool __stdcall FUN_007995c0(int action);
 void __cdecl CombatUtilities_ComputeFaceTargetLocation(NiPoint3* out, clm_Actor* actor, clm_Actor* target, const NiPoint3* startPos, float dist);
-bool __cdecl FUN_007b9aa0(clm_Actor* actor, clm_Actor* target, const NiPoint3* pos, const NiPoint3* startPos, int a, int b);
+bool __cdecl CombatUtilities_CalculateLOS(clm_Actor* actor, clm_Actor* target, const NiPoint3* pos, const NiPoint3* startPos, int a, int b);
 
 struct FUN_005fd4b0 {
     void* vtable;
@@ -46856,7 +46884,7 @@ struct clm_FullPointer : Pointer {
     // Fake match: getter forces evaluation before constructing the argument.
     Object* Get() { return value; }
 
-    void FUN_005f1300(FUN_006019c0* h);
+    void NiPointer_OperatorAssign_4(FUN_006019c0* h);
 };
 
 struct clm_FullOwner {
@@ -46879,12 +46907,12 @@ struct clm_FullOwner {
 
     clm_Actor* FUN_007ab510();
     clm_Actor* CombatProcedure_GetTarget();
-    void FUN_007ab530(int mode);
+    void CombatProcedure_SetMoveMode(int mode);
 };
 
 // pdb: CombatProcedureMove::CreatePath | CombatProcedureMove.obj | fnv360_0822_retail, ustr, medium
 // pdb params: arspAvoidNodeArray
-bool Owner::FUN_007db110(Pointer* output) {
+bool Owner::CombatProcedureMove_CreatePath(Pointer* output) {
     clm_FullOwner* const self = (clm_FullOwner*)this;
     clm_Actor* const a = self->FUN_007ab510();
     self->CombatProcedure_GetTarget();
@@ -46915,9 +46943,9 @@ bool Owner::FUN_007db110(Pointer* output) {
     clm_CombatStateItem* const i = k->item;
     if (i && (unsigned char)i->type == 1 && !(((unsigned char)(k->flags >> 8)) & 1) && self->m_mode != 8) {
         void* space = i->space;
-        if (space == a->FUN_004e8810()) {
+        if (space == a->TESObjectREFR_GetSpace()) {
             h = *(clm_Point*)&i->pos;
-            g = k->FUN_007ac8e0();
+            g = k->CombatState_GetLocationTargetDistance();
             pos.Set(h - *(clm_Point*)a->GetPos());
             if (pos.FUN_0046c090() > (double)g * (double)g)
                 g = 0.0f;
@@ -46931,12 +46959,12 @@ bool Owner::FUN_007db110(Pointer* output) {
     if (self->m_mode == 1 && self->m_moveState == 1 && self->m_target38) {
         CombatUtilities_ComputeFaceTargetLocation(&pos, a, self->m_target38, &self->m_startPos, -1.0f);
         FUN_005fd4b0 location(&pos, a);
-        if (location.PathingLocation_IsValidLocation(a->FUN_006f9ec0()) && FUN_007b9aa0(a, self->m_target38, &pos, &self->m_startPos, 0, -1)) {
+        if (location.PathingLocation_IsValidLocation(a->FUN_006f9ec0()) && CombatUtilities_CalculateLOS(a, self->m_target38, &pos, &self->m_startPos, 0, -1)) {
             self->m_currentPos = pos;
             if (!output->value) {
-                ((clm_FullPointer*)output)->FUN_005f1300(new FUN_006019c0());
+                ((clm_FullPointer*)output)->NiPointer_OperatorAssign_4(new FUN_006019c0());
             }
-            ((clm_AvoidArray*)((clm_FullPointer*)output)->Get())->FUN_00745c60(FUN_005b8420(self->m_target38->GetPos(), *(&DAT_00f5f528)->FUN_00401eb0(), *(&DAT_00f5f534)->FUN_00401eb0()));
+            ((clm_AvoidArray*)((clm_FullPointer*)output)->Get())->BSSimpleArray_Add_6(FUN_005b8420(self->m_target38->GetPos(), *(&DAT_00f5f528)->Setting_GetFloat(), *(&DAT_00f5f534)->Setting_GetFloat()));
         }
     }
 
@@ -46945,7 +46973,7 @@ bool Owner::FUN_007db110(Pointer* output) {
     FUN_00600eb0* e;
 
     if (DAT_00f70d00 && (DAT_00f7065a[self->m_mode].unk00 & 0xff) && ((unsigned char)(k->unk88 >> 1) & 1) && !a->FUN_007650b0()) {
-        k->FUN_007b2790(&f);
+        k->CombatState_BuildCoveredMoveRequest(&f);
         f.mode = self->m_mode;
         e = (FUN_00600eb0*)&f;
     } else e = &j;
@@ -46985,7 +47013,7 @@ bool Owner::FUN_007db110(Pointer* output) {
         }
     }
 
-    self->FUN_007ab530(b);
+    self->CombatProcedure_SetMoveMode(b);
     return true;
 }
 
@@ -47003,9 +47031,9 @@ struct Vec { float x,y,z; };
 struct Area { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20; unsigned int unk24; };
 struct Loc {
  int unk00; Vec pos; int unk10,unk14,unk18,unk1C,unk20; unsigned short unk24; unsigned char flags26; unsigned char unk27;
- Area* PathingLocation_GetCell(); void* FUN_004c0120(); void FUN_005fc770();
+ Area* PathingLocation_GetCell(); void* PathingLocation_GetWorldspace(); void PathingLocation_ClearTriangleData();
  Vec GetPosition() const { return pos; }
- __forceinline bool Same(Loc& other) { Area* a=PathingLocation_GetCell(); bool exterior=!(a && (a->unk24 & 1)); return exterior ? FUN_004c0120()==other.FUN_004c0120() : a==other.PathingLocation_GetCell(); }
+ __forceinline bool Same(Loc& other) { Area* a=PathingLocation_GetCell(); bool exterior=!(a && (a->unk24 & 1)); return exterior ? PathingLocation_GetWorldspace()==other.PathingLocation_GetWorldspace() : a==other.PathingLocation_GetCell(); }
 };
 struct Request : Alloc {
  virtual void v00(); virtual void v04(); virtual void v08(); virtual void Prepare(); virtual unsigned int Kind();
@@ -47068,11 +47096,11 @@ struct AuxPtr {
   return *this;
  }
 };
-struct EnqueueManager { bool FUN_00607e70(Ptr<Request,4>,AuxPtr,bool); };
-EnqueueManager* FUN_0044f4b0();
-struct Player7d { bool FUN_0076c8e0(); };
+struct EnqueueManager { bool PathManager_BuildPath(Ptr<Request,4>,AuxPtr,bool); };
+EnqueueManager* PathManager_QInstance();
+struct Player7d { bool PlayerCharacter_IsSleepingorResting(); };
 extern Player7d* DAT_0107a104;
-void FUN_007e7090(Actor7d*,Request*,Manager*);
+void DetailedActorPathHandler_UpdateAvoidNodesForPath(Actor7d*,Request*,Manager*);
 struct PathController {
  int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;
  RequestRef request; int unk20; Manager* manager; Actor7d* actor; int unk2C; AuxPtr aux;
@@ -47080,13 +47108,13 @@ struct PathController {
  bool noAttach; unsigned char unk71; unsigned short unk72;
  bool success; unsigned char unk75; unsigned short unk76;
  int unk78,unk7C,unk80,unk84;
- void FUN_007df4d0(int); void FUN_007df780(int); bool FUN_007df5a0(float,int); void ActorMover_ClearCurrentData(); void ActorMover_SetPathingFailed(int);
- bool FUN_007dfb70(Request*);
+ void FUN_007df4d0(int); void ActorMover_FinishMoving(int); bool FUN_007df5a0(float,int); void ActorMover_ClearCurrentData(); void ActorMover_SetPathingFailed(int);
+ bool ActorMover_BackGroundBuildPath(Request*);
  FUN_007434e0* Aux() const { return aux; }
 };
 // pdb: ActorMover::BackGroundBuildPath | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRequest
-bool PathController::FUN_007dfb70(Request* r) {
+bool PathController::ActorMover_BackGroundBuildPath(Request* r) {
  bool result=false;
  bool b;
  r->Prepare();
@@ -47114,7 +47142,7 @@ bool PathController::FUN_007dfb70(Request* r) {
          float distanceCopy=distance;
          float limit=r->vertical;
          if(distanceCopy <= limit) {
-            FUN_007df780(1);
+            ActorMover_FinishMoving(1);
             bool value=true;
             // Fake match: above is known false here; keeping it in the comparison preserves the original byte-register lifetime.
             if(r->speedChanged != above) { value=FUN_007df5a0(r->Speed(),1); }
@@ -47132,18 +47160,18 @@ bool PathController::FUN_007dfb70(Request* r) {
  case 7: request.FUN_008e9650(new FUN_00603560(r)); break;
  case 8: request.FUN_008e9650(new FUN_00602bb0(r)); break;
  }
- ((Request*)request)->Start().FUN_005fc770();
- ((Request*)request)->End()->FUN_005fc770();
+ ((Request*)request)->Start().PathingLocation_ClearTriangleData();
+ ((Request*)request)->End()->PathingLocation_ClearTriangleData();
  ((Request*)request)->SetCount(unk84+3);
  if(!noAttach && manager) manager->Attach((Request*)request);
- if(manager && manager->Query()) FUN_007e7090(actor,(Request*)request,manager);
- else if(actor->info && actor->info->kind==6) FUN_007e7090(actor,(Request*)request,0);
+ if(manager && manager->Query()) DetailedActorPathHandler_UpdateAvoidNodesForPath(actor,(Request*)request,manager);
+ else if(actor->info && actor->info->kind==6) DetailedActorPathHandler_UpdateAvoidNodesForPath(actor,(Request*)request,0);
  {
- b=DAT_0107a104->FUN_0076c8e0();
+ b=DAT_0107a104->PlayerCharacter_IsSleepingorResting();
  if(aux == 0) {
    aux=new FUN_007434e0();
  }
- if(!FUN_0044f4b0()->FUN_00607e70(request,aux,!b)) {
+ if(!PathManager_QInstance()->PathManager_BuildPath(request,aux,!b)) {
     ActorMover_ClearCurrentData(); unk6C=7; ActorMover_SetPathingFailed(1);
  } else { success=true; result=true; }
  }
@@ -47153,7 +47181,7 @@ bool PathController::FUN_007dfb70(Request* r) {
 
 // @f3 0x007cff00
 namespace n7cff00 {
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 struct Actor {
     virtual void v0();
@@ -47171,8 +47199,8 @@ struct Item {
     RefT* fc;
     int f10;
     void* f14;
-    ~Item() { if (f14) { DAT_01090a78.FUN_0086ba60(f14); f14 = 0; } }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    ~Item() { if (f14) { DAT_01090a78.MemoryManager_Deallocate(f14); f14 = 0; } }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct RefT {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
@@ -47218,9 +47246,9 @@ struct Node {
     Node* next;
     void FUN_006c8220();
     ~Node() { FUN_006c8220(); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
-struct Res { void FUN_00460090(); };
+struct Res { void Animation_SpecialIdleFree(); };
 struct Mgr { Res* Actor_GetAnimation(int a, int b); };
 extern Mgr* DAT_0108d034;
 extern Mgr* DAT_0108d030;
@@ -47231,7 +47259,7 @@ struct Queue {
     Node* rest;
     char pad8[0x1c];
     int f24;
-    bool FUN_00645c20();
+    bool BSSimpleList_IsEmpty();
     bool Empty() { return !rest && !cur; }
     __forceinline void RemoveHead(Item* it)
     {
@@ -47259,10 +47287,10 @@ void Queue::FUN_007cff00()
         return;
     RemoveHead(first);
     if (f24) {
-        DAT_0108d034->Actor_GetAnimation(1, 0)->FUN_00460090();
+        DAT_0108d034->Actor_GetAnimation(1, 0)->Animation_SpecialIdleFree();
         f24 = 0;
     }
-    while (!FUN_00645c20()) {
+    while (!BSSimpleList_IsEmpty()) {
         Item* it = cur;
         if (!it)
             return;
@@ -47289,7 +47317,7 @@ struct NiPoint3
     NiPoint3 operator*(float f) const { NiPoint3 r; r.x = x * f; r.y = y * f; r.z = z * f; return r; }
     float operator*(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
     NiPoint3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-    static void FUN_00525340(NiPoint3& v);
+    static void NiPoint3_UnitizeVector_2(NiPoint3& v);
 };
 extern NiPoint3 DAT_0108ec68;
 struct NiBound { NiPoint3 center; float radius; };
@@ -47327,7 +47355,7 @@ struct NiNode
     void FUN_008264c0(NiUpdateData& d);
 };
 void __cdecl bhkWorld_UpdatePosition(NiNode* n, int a, int b);
-void __cdecl FUN_00570a30(NiNode* n, const NiPoint3& p, int flag);
+void __cdecl TESHavokUtilities_AddVelocity_2(NiNode* n, const NiPoint3& p, int flag);
 struct Mgr { bool FUN_008257f0(); };
 extern Mgr* DAT_01079ca4;
 struct Obj
@@ -47381,11 +47409,11 @@ struct Projectile
     Obj* m_pObj;
     unsigned int m_iPending;
     bool IsReady() { return m_iPending == 0 && m_pObj == 0; }
-    bool FUN_007c2030();
+    bool GrenadeProjectile_ProcessBounce();
 };
 
 // pdb: GrenadeProjectile::ProcessBounce | GrenadeProjectile.obj | fnv360_0822_retail, objrun, medium
-bool Projectile::FUN_007c2030()
+bool Projectile::GrenadeProjectile_ProcessBounce()
 {
     if (!IsReady())
     {
@@ -47406,13 +47434,13 @@ bool Projectile::FUN_007c2030()
                 up.z = node->m_kWorldRot[7];
                 dir = DAT_0108ec68;
                 up *= -1.0;
-                NiPoint3::FUN_00525340(up);
-                NiPoint3::FUN_00525340(obj->dir);
+                NiPoint3::NiPoint3_UnitizeVector_2(up);
+                NiPoint3::NiPoint3_UnitizeVector_2(obj->dir);
                 float dot = obj->dir * up;
                 dir = up + (obj->dir * dot - up) * 2.0;
             }
             dir *= m_pProcessData->GetF68();
-            FUN_00570a30(node, dir, 1);
+            TESHavokUtilities_AddVelocity_2(node, dir, 1);
         }
     }
     return true;
@@ -47621,7 +47649,7 @@ extern Mgr* DAT_0108d034;
 extern int DAT_0108d000;
 extern int DAT_00f5fdcc;
 extern Setting DAT_00f5fdc8;
-bool __cdecl FUN_0054b820(unsigned short id);
+bool __cdecl TESAnimGroup_IsAimAction(unsigned short id);
 bool __cdecl FUN_0054bf00(unsigned short id);
 
 struct Task
@@ -47634,13 +47662,13 @@ struct Task
     float m_18;
     Actor* m_1c;
     Actor* m_20;
-    void FUN_007d02e0(Item* it);
-    bool FUN_007cf4a0();
+    void VATS_UpdateCurrentCameraAction(Item* it);
+    bool VATS_UseNextCamera();
 };
 
 // pdb: VATS::UpdateCurrentCameraAction | VATS.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCommand
-void Task::FUN_007d02e0(Item* it)
+void Task::VATS_UpdateCurrentCameraAction(Item* it)
 {
     Item* cur = it;
     if (!it)
@@ -47651,14 +47679,14 @@ void Task::FUN_007d02e0(Item* it)
             return;
         FormF0* f = res->mf0;
         if (f) {
-            if ((FUN_0054b820(f->Id()) && !it->m8)
+            if ((TESAnimGroup_IsAimAction(f->Id()) && !it->m8)
                 || (FUN_0054bf00(f->Info()->m10) && res->m6c >= 1)
                 || (it->mc && it->mc->V22c(0)))
                 DAT_0108d000 = 2;
         } else
             DAT_0108d000 = 2;
         if (DAT_0108d000 == 2 && m_18 == 0.0f) {
-            while (DAT_0108d000 > m_10->m38 && FUN_007cf4a0())
+            while (DAT_0108d000 > m_10->m38 && VATS_UseNextCamera())
                 ;
         }
         return;
@@ -47718,7 +47746,7 @@ extern void* DAT_00e02090[];
 
 struct Setting
 {
-    float* FUN_00401eb0();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_00f5f930, DAT_00f5f564, DAT_00f5f558, DAT_00f5f570, DAT_00f5f918, DAT_00f5f924;
 
@@ -47779,7 +47807,7 @@ struct MoveLoc
     int cell;
     MoveVec* Point() { return &point; }
     float BGSWorldLocation_GetDistanceSquared(const MoveLoc& other);
-    bool FUN_00914770(const MoveLoc& other) const;
+    bool NiPoint3_OperatorNotEquals(const MoveLoc& other) const;
     void Set(const MoveVec& p, int c)
     {
         point = p;
@@ -47850,14 +47878,14 @@ virtual void v78(); virtual void v79(); virtual void v7a(); virtual void v7b(); 
     bool Disabled() { return (flags >> 11) & 1; }
     bool Deleted() { return (flags >> 5) & 1; }
     void* FUN_007650b0();               // process status
-    bool FUN_006f8d90();                // busy
+    bool Actor_IsWaitingOnPath();                // busy
     bool FUN_006f8d60();                // path failed
     bool FUN_006f8c60();                // path building failed
-    int FUN_004e8810();                 // cell
+    int TESObjectREFR_GetSpace();                 // cell
     MoveLoc TESObjectREFR_GetWorldLocation();             // location
     int FUN_006f8c70();                 // path index
     bool FUN_006f8c80(int index, MoveVec* point);
-    void FUN_006f8ce0();                // stop
+    void Actor_StopMoving();                // stop
     bool FUN_006f8d70();                // has stopped
 };
 
@@ -48127,19 +48155,19 @@ struct MoveManager
 
     bool Allowed(unsigned int bit) { return (flags88 >> bit) & 1; }
     MoveStamp Stamp() { return stamp; }
-    void FUN_007b3110(MoveVec* point);
+    void CombatState_SetSecondaryCoverLocation(MoveVec* point);
     bool FUN_007ac730(MovePath* path);
-    void FUN_007ae540(int handle);
-    void FUN_007b0e00(int arg);
-    void FUN_007b0d80(int arg);
-    void FUN_007ae580(const MoveLoc& loc);
+    void CombatState_AddUnreachableCoverLocation(int handle);
+    void CombatState_ClearSecondaryCoverLocation(int arg);
+    void CombatState_ClearCoverLocation(int arg);
+    void CombatState_AddUnreachableLocation(const MoveLoc& loc);
     void FUN_007ac7c0();
     bool FUN_00798410();
-    bool FUN_007aced0(PathLoc* loc, MoveVec* point, MoveRef* target, int arg);
+    bool CombatState_CheckCoverSafe(PathLoc* loc, MoveVec* point, MoveRef* target, int arg);
     void FUN_007ac760(MovePath* path);
-    bool FUN_007b4c50(MoveQuery* query, MoveVec* point, unsigned int mode, float radius, void* avoid);
+    bool CombatState_FindCoveredMoveLocation(MoveQuery* query, MoveVec* point, unsigned int mode, float radius, void* avoid);
     void FUN_007ac700(MovePath* path);
-    void FUN_007ace80(const MoveLoc& loc, unsigned int mode);
+    void CombatState_ReachedDestination(const MoveLoc& loc, unsigned int mode);
 };
 
 struct MoveOwner
@@ -48187,9 +48215,9 @@ struct MoveOwner
 };
 
 void CombatUtilities_CalculateCoverPositions(MoveOwner* owner, MovePath* path, MoveVec* pos, MoveVec* position);
-float FUN_007b7eb0(MoveRef* actor, int a, int b);
+float CombatUtilities_GetTargetFiringZOffset(MoveRef* actor, int a, int b);
 bool FUN_005bcbd0(const MoveVec& a, const MoveVec& b, const MoveVec& c, const MoveVec& d);
-bool FUN_005f2730(MoveProbe* probe, MoveVec* point, int a, int b);
+bool Pathing_CheckLineOfSight_3(MoveProbe* probe, MoveVec* point, int a, int b);
 
 inline float GetTime() { return DAT_0108cba0; }
 
@@ -48218,11 +48246,11 @@ struct MoveProcedure
     MoveRef* FUN_007ab510();
     MoveRef* CombatProcedure_GetTarget();
     bool FUN_007db5c0();
-    void FUN_007dab90(MoveRequest* avoid);
+    void CombatProcedureMove_CreateAvoidNodeArray(MoveRequest* avoid);
     float FUN_007da8b0();
     void FUN_007ab550(const MoveVec& point, unsigned char flags);
-    void FUN_007ab530(int value);
-    void FUN_007ab580();
+    void CombatProcedure_SetMoveMode(int value);
+    void CombatProcedure_ClearLookAtTarget();
     void Fail(const char* text)
     {
         reason = text;
@@ -48230,7 +48258,7 @@ struct MoveProcedure
     }
     void Succeed() { status = 2; }
 
-    void FUN_007db650();
+    void CombatProcedureMove_Update();
 };
 
 float MoveProcedure::FUN_007da8b0()
@@ -48248,7 +48276,7 @@ float MoveProcedure::FUN_007da8b0()
 }
 
 // pdb: CombatProcedureMove::Update | CombatProcedureMove.obj | fnv360_0822_retail, vtable, medium
-void MoveProcedure::FUN_007db650()
+void MoveProcedure::CombatProcedureMove_Update()
 {
     MoveRef* actor = FUN_007ab510();
     void* actorStatus = actor->FUN_007650b0();
@@ -48264,11 +48292,11 @@ void MoveProcedure::FUN_007db650()
         if (!FUN_007db5c0())
             return;
         if (mode == 15)
-            probe.Set(*DAT_00f5f930.FUN_00401eb0());
+            probe.Set(*DAT_00f5f930.Setting_GetFloat());
         break;
     case 1:
     case 2:
-        if (pending && !actor->FUN_006f8d90())
+        if (pending && !actor->Actor_IsWaitingOnPath())
         {
             MoveNode* node = pending;
             if (node->Type() == 8)
@@ -48277,11 +48305,11 @@ void MoveProcedure::FUN_007db650()
                 {
                     manager->handles.FUN_007aeba0(node->Handle());
                     MoveVec* point = node->point;
-                    manager->FUN_007b3110(point);
+                    manager->CombatState_SetSecondaryCoverLocation(point);
                     node->point = 0;
                     if (point)
                     {
-                        current.Set(node->locPoint, actor->FUN_004e8810());
+                        current.Set(node->locPoint, actor->TESObjectREFR_GetSpace());
                         if (manager->FUN_007ac730(manager->path))
                         {
                             state = 2;
@@ -48289,7 +48317,7 @@ void MoveProcedure::FUN_007db650()
                             MoveVec pos;
                             MovePath* newPath = manager->path;
                             CombatUtilities_CalculateCoverPositions(owner, newPath, &pos, &position);
-                            position.z += FUN_007b7eb0(actor, 2, 0);
+                            position.z += CombatUtilities_GetTargetFiringZOffset(actor, 2, 0);
                             check.Set(0.5f);
                         }
                         else
@@ -48316,8 +48344,8 @@ void MoveProcedure::FUN_007db650()
                     MovePath* path = manager->path;
                     if (path)
                     {
-                        manager->FUN_007ae540(path->handle);
-                        manager->FUN_007b0e00(0);
+                        manager->CombatState_AddUnreachableCoverLocation(path->handle);
+                        manager->CombatState_ClearSecondaryCoverLocation(0);
                     }
                 }
                 else
@@ -48337,17 +48365,17 @@ void MoveProcedure::FUN_007db650()
                     MovePath* path = manager->otherPath;
                     if (path && path->mode == mode)
                     {
-                        manager->FUN_007ae540(path->handle);
-                        manager->FUN_007b0d80(0);
+                        manager->CombatState_AddUnreachableCoverLocation(path->handle);
+                        manager->CombatState_ClearCoverLocation(0);
                     }
                 }
-                manager->FUN_007ae580(current);
+                manager->CombatState_AddUnreachableLocation(current);
                 manager->FUN_007ac7c0();
                 switch (mode)
                 {
                 case 1:
-                    if (state != 2 && current.FUN_00914770(destination))
-                        manager->FUN_007ae580(destination);
+                    if (state != 2 && current.NiPoint3_OperatorNotEquals(destination))
+                        manager->CombatState_AddUnreachableLocation(destination);
                     break;
                 }
             }
@@ -48368,10 +48396,10 @@ void MoveProcedure::FUN_007db650()
             MoveLoc location = target->TESObjectREFR_GetWorldLocation();
             float distance;
             if (!actorStatus && !targetStatus)
-                distance = state == 2 ? *DAT_00f5f564.FUN_00401eb0() * *DAT_00f5f564.FUN_00401eb0()
-                                      : *DAT_00f5f558.FUN_00401eb0() * *DAT_00f5f558.FUN_00401eb0();
+                distance = state == 2 ? *DAT_00f5f564.Setting_GetFloat() * *DAT_00f5f564.Setting_GetFloat()
+                                      : *DAT_00f5f558.Setting_GetFloat() * *DAT_00f5f558.Setting_GetFloat();
             else
-                distance = *DAT_00f5f570.FUN_00401eb0() * *DAT_00f5f570.FUN_00401eb0();
+                distance = *DAT_00f5f570.Setting_GetFloat() * *DAT_00f5f570.Setting_GetFloat();
             if (location.BGSWorldLocation_GetDistanceSquared(destination) > distance)
             {
                 destination = location;
@@ -48394,7 +48422,7 @@ void MoveProcedure::FUN_007db650()
                         MoveVec pathPoint = path->location.Position();
                         if (!FUN_005bcbd0(pathPoint, *other->Position(), path->start, path->end))
                             changed = true;
-                        else if (!manager->FUN_007aced0(&path->location, current.Point(), other, 0))
+                        else if (!manager->CombatState_CheckCoverSafe(&path->location, current.Point(), other, 0))
                             changed = true;
                     }
                 }
@@ -48406,7 +48434,7 @@ void MoveProcedure::FUN_007db650()
             if (state == 2)
             {
                 manager->FUN_007ac760(manager->path);
-                manager->FUN_007b0e00(0);
+                manager->CombatState_ClearSecondaryCoverLocation(0);
                 active = false;
             }
             current = destination;
@@ -48414,7 +48442,7 @@ void MoveProcedure::FUN_007db650()
             FUN_007db5c0();
             break;
         }
-        if (!DAT_00f70d00 && state == 1 && !actor->FUN_006f8d90() && !actorStatus && DAT_00f70658[mode].enabled &&
+        if (!DAT_00f70d00 && state == 1 && !actor->Actor_IsWaitingOnPath() && !actorStatus && DAT_00f70658[mode].enabled &&
             manager->Allowed(1))
         {
             float radius = DAT_00dc2e08;
@@ -48445,19 +48473,19 @@ void MoveProcedure::FUN_007db650()
                     length = length + segment;
                     previous = point;
                     if (!initialized)
-                        FUN_007dab90(&avoid);
+                        CombatProcedureMove_CreateAvoidNodeArray(&avoid);
                     initialized = true;
                     MoveQuery query;
-                    if (manager->FUN_007b4c50(&query, &point, mode, radius, avoid.Get()))
+                    if (manager->CombatState_FindCoveredMoveLocation(&query, &point, mode, radius, avoid.Get()))
                     {
                         active = true;
                         manager->FUN_007ac700(manager->path);
                         MoveVec pos;
                         MovePath* newPath = manager->path;
                         CombatUtilities_CalculateCoverPositions(owner, newPath, &pos, &position);
-                        position.z += FUN_007b7eb0(actor, 2, 0);
+                        position.z += CombatUtilities_GetTargetFiringZOffset(actor, 2, 0);
                         state = 2;
-                        current.Set(pos, actor->FUN_004e8810());
+                        current.Set(pos, actor->TESObjectREFR_GetSpace());
                         if (!FUN_007db5c0())
                             return;
                         check.Set(0.5f);
@@ -48470,16 +48498,16 @@ void MoveProcedure::FUN_007db650()
         if (mode == 15 && probe.FUN_0073bc30())
         {
             MoveLoc loc = actor->TESObjectREFR_GetWorldLocation();
-            if (loc.BGSWorldLocation_GetDistanceSquared(destination) < *DAT_00f5f918.FUN_00401eb0() * *DAT_00f5f918.FUN_00401eb0())
+            if (loc.BGSWorldLocation_GetDistanceSquared(destination) < *DAT_00f5f918.Setting_GetFloat() * *DAT_00f5f918.Setting_GetFloat())
             {
                 MoveProbe request(destination);
-                if (FUN_005f2730(&request, loc.Point(), 0, 0))
+                if (Pathing_CheckLineOfSight_3(&request, loc.Point(), 0, 0))
                     stop = true;
             }
-            probe.Set(*DAT_00f5f924.FUN_00401eb0());
+            probe.Set(*DAT_00f5f924.Setting_GetFloat());
         }
         if (stop)
-            actor->FUN_006f8ce0();
+            actor->Actor_StopMoving();
         if (stop || actor->FUN_006f8d70())
         {
             if (state == 2)
@@ -48488,11 +48516,11 @@ void MoveProcedure::FUN_007db650()
                 timer.Set(FUN_007da8b0());
                 check.Set(0.25f);
                 FUN_007ab550(position, 3);
-                FUN_007ab530(2);
+                CombatProcedure_SetMoveMode(2);
             }
             else
             {
-                manager->FUN_007ace80(destination, mode);
+                manager->CombatState_ReachedDestination(destination, mode);
                 Succeed();
             }
             return;
@@ -48516,7 +48544,7 @@ void MoveProcedure::FUN_007db650()
             }
             if (!finished && manager->FUN_00798410() && check.FUN_0073bc30())
             {
-                if (!manager->FUN_007aced0(&path->location, current.Point(), other, 1))
+                if (!manager->CombatState_CheckCoverSafe(&path->location, current.Point(), other, 1))
                     finished = true;
                 check.Set(0.25f);
             }
@@ -48526,8 +48554,8 @@ void MoveProcedure::FUN_007db650()
             state = 0;
             manager->FUN_007ac760(manager->path);
             active = false;
-            manager->FUN_007b0e00(0);
-            FUN_007ab580();
+            manager->CombatState_ClearSecondaryCoverLocation(0);
+            CombatProcedure_ClearLookAtTarget();
         }
     }
     break;
@@ -48559,12 +48587,12 @@ struct Pointer {
         }
         return *this;
     }
-    void FUN_005f1300(Object* object);
+    void NiPointer_OperatorAssign_4(Object* object);
     Object* Get() const { return value; }
 };
 struct Movement {
     Object* FUN_007a4620(Actor* actor, NiPoint3* position, float radius, Object* current);
-    Object* FUN_007a5910(Actor* actor, NiPoint3* position, float radius, Object* current, Actor* target);
+    Object* CombatGroup_CreateMovementAvoidNodeArray(Actor* actor, NiPoint3* position, float radius, Object* current, Actor* target);
 };
 struct Timer { float time; };
 struct Controller { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; Timer timer; };
@@ -48572,7 +48600,7 @@ struct CombatContext { int unk00; int unk04; int unk08; int unk0c; int unk10; in
     Controller* GetController() { return controller; }
     Movement* GetMovement() { return movement; }
 };
-struct AvoidSearch { Object* FUN_007b7300(const NiPoint3* position, Actor* actor, float radius); };
+struct AvoidSearch { Object* CombatThreatMap_CreateAvoidNodeArray(const NiPoint3* position, Actor* actor, float radius); };
 struct ProcessGlobals { int unk00; int unk04; int unk08; int unk0c; int unk10; AvoidSearch* avoidSearch;
     AvoidSearch* GetAvoidSearch() { return avoidSearch; } };
 extern ProcessGlobals* DAT_0108c988;
@@ -48588,15 +48616,15 @@ struct CombatProcedure {
     int mode;
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    void FUN_007dab90(Pointer* out);
+    void CombatProcedureMove_CreateAvoidNodeArray(Pointer* out);
 };
 // pdb: CombatProcedureMove::CreateAvoidNodeArray | CombatProcedureMove.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arspAvoidNodeArray
-void CombatProcedure::FUN_007dab90(Pointer* out)
+void CombatProcedure::CombatProcedureMove_CreateAvoidNodeArray(Pointer* out)
 {
     Actor* actor = FUN_007ab510();
     Controller* pController = context->GetController();
-    *out = DAT_0108c988->GetAvoidSearch()->FUN_007b7300(actor->GetPosition(), actor, -1.0f);
+    *out = DAT_0108c988->GetAvoidSearch()->CombatThreatMap_CreateAvoidNodeArray(actor->GetPosition(), actor, -1.0f);
     Timer now = { DAT_0108cba0 };
     pController->timer = now;
     Actor* target = 0;
@@ -48606,11 +48634,11 @@ void CombatProcedure::FUN_007dab90(Pointer* out)
         target = CombatProcedure_GetTarget();
         break;
     case 4:
-        out->FUN_005f1300(context->GetMovement()->FUN_007a4620(actor, &position, 0.0f, out->Get()));
+        out->NiPointer_OperatorAssign_4(context->GetMovement()->FUN_007a4620(actor, &position, 0.0f, out->Get()));
         break;
     }
     if (DAT_00f70658[mode].useTarget)
-        *out = context->GetMovement()->FUN_007a5910(actor, &position, 0.0f, out->Get(), target);
+        *out = context->GetMovement()->CombatGroup_CreateMovementAvoidNodeArray(actor, &position, 0.0f, out->Get(), target);
 }
 }
 
@@ -48754,12 +48782,12 @@ struct ControllerShape
 
 struct ControllerBody
 {
-    ControllerShape* FUN_0091ddd0();
+    ControllerShape* hkpCharacterProxy_getShapePhantom_2();
 };
 
 struct ControllerNode
 {
-    NiAVObject* FUN_008f9c90(int iArg);
+    NiAVObject* bhkWorldObject_GetAVObject(int iArg);
     void FUN_008f9c30(NiAVObject* pNode, int iArg);
 };
 
@@ -48783,15 +48811,15 @@ struct bhkCharacterController
 
     bhkWorld* GetWorld()
     {
-        ControllerShape* pShape = pBody ? pBody->FUN_0091ddd0() : 0;
+        ControllerShape* pShape = pBody ? pBody->hkpCharacterProxy_getShapePhantom_2() : 0;
         return GetHavokWorld(pShape->pHolder);
     }
     void GetWorldR(bhkWorld*& rOut) { rOut = GetWorld(); }
     void GetWorldP(bhkWorld** pOut) { *pOut = GetWorld(); }
     void SetState(int iNewState) { iState = iNewState; }
     void SetHeight(float fNewHeight) { fHeight = fNewHeight * DAT_00dbe7c0; }
-    void FUN_004e6580(const NiPoint3* pPos);
-    NiAVObject* GetNode() { return pNodeA ? pNodeA->FUN_008f9c90(0) : 0; }
+    void bhkCharacterController_SetPosition_2(const NiPoint3* pPos);
+    NiAVObject* GetNode() { return pNodeA ? pNodeA->bhkWorldObject_GetAVObject(0) : 0; }
     void SetNode(NiAVObject* pNode)
     {
         if (pNodeA)
@@ -48803,7 +48831,7 @@ struct bhkCharacterController
 
 struct WorldSource
 {
-    bhkWorld* FUN_00410f00();
+    bhkWorld* ExtraDataList_GetbhkWorld();
 };
 
 struct TESObjectCELL
@@ -48813,8 +48841,8 @@ struct TESObjectCELL
     unsigned char unk025;
     unsigned short unk026;
     WorldSource kWorldSource;
-    float FUN_004d5350();
-    bhkWorld* GetWorld() { return ucCellFlags & 1 ? kWorldSource.FUN_00410f00() : DAT_01071564; }
+    float TESObjectCELL_GetWaterHeight();
+    bhkWorld* GetWorld() { return ucCellFlags & 1 ? kWorldSource.ExtraDataList_GetbhkWorld() : DAT_01071564; }
 };
 
 struct TESObjectREFR;
@@ -48825,7 +48853,7 @@ struct Loaded
 };
 
 
-bhkCollisionObject* __cdecl FUN_00477d90(NiAVObject* pNode);
+bhkCollisionObject* __cdecl FindFirstCollisionObject(NiAVObject* pNode);
 void __cdecl FUN_008d7720(NiAVObject* pNode, bool bArg1, bool bArg2);
 void __cdecl bhkWorld_UpdatePosition(NiAVObject* pNode, bool bArg1, bool bArg2);
 
@@ -48972,15 +49000,15 @@ struct TESObjectREFR
         }
         return pNode;
     }
-    bhkCharacterController* FUN_00764ea0();
-    void FUN_007cbcb0(int iUnused);
+    bhkCharacterController* MobileObject_GetCharController();
+    void Projectile_MoveHavok(int iUnused);
 };
 
 // pdb: Projectile::MoveHavok | Projectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abForceRec
-void TESObjectREFR::FUN_007cbcb0(int iUnused)
+void TESObjectREFR::Projectile_MoveHavok(int iUnused)
 {
-    bhkCharacterController* pController = FUN_00764ea0();
+    bhkCharacterController* pController = MobileObject_GetCharController();
     if (pController || HasFlag(2))
     {
         NiAVObject* p3D = Get3DSimple();
@@ -48994,9 +49022,9 @@ void TESObjectREFR::FUN_007cbcb0(int iUnused)
             if (pOldWorld != pNewWorld)
             {
                 pController->SetState(0);
-                float fHeight = pCell ? pCell->FUN_004d5350() : 0.0f;
+                float fHeight = pCell ? pCell->TESObjectCELL_GetWaterHeight() : 0.0f;
                 pController->SetHeight(fHeight);
-                pController->FUN_004e6580(GetPos());
+                pController->bhkCharacterController_SetPosition_2(GetPos());
             }
             NiAVObject* pNode = pController->GetNode();
             if (pNode != p3D)
@@ -49004,7 +49032,7 @@ void TESObjectREFR::FUN_007cbcb0(int iUnused)
         }
         else
         {
-            bhkCollisionObject* pCollision = FUN_00477d90(Get3D());
+            bhkCollisionObject* pCollision = FindFirstCollisionObject(Get3D());
             if (pCollision && pCollision->GetWorldObject())
             {
                 bhkWorld* pWorld = GetHavokWorld(pCollision->GetWorldObject()->GetWorldHolder());
@@ -49057,7 +49085,7 @@ struct Proj {
     int unkA0, unkA4, unkA8, unkAC, unkB0, unkB4, unkB8, unkBC, unkC0;
     float unkC4;
     float unkC8;
-    void FUN_007c89a0(float f, Vec3 v);
+    void Projectile_Move(float f, Vec3 v);
     void FUN_007ca970(float f);
 };
 
@@ -49073,7 +49101,7 @@ void Proj::FUN_007ca970(float f)
     pForm.x = 0.0f;
     pForm.y = ptr * f;
     pForm.z = 0.0f;
-    FUN_007c89a0(f, pForm);
+    Projectile_Move(f, pForm);
 }
 
 }
@@ -49550,16 +49578,16 @@ public:
 
 struct Resource { void FUN_0047fd30(); };
 struct Wrapper { int unk00; RefObject* object; };
-struct Heap { void FUN_0086ba60(void*); };
+struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
-struct CameraManager { void FUN_007cf040(int); void VATS_SetLastProjectile(int); };
+struct CameraManager { void VATS_SetFirstProjectile(int); void VATS_SetLastProjectile(int); };
 extern CameraManager DAT_0108d098;
 class Projectile;
 extern Projectile* DAT_0108d0b4;
 extern Projectile* DAT_0108d0b8;
-struct Registry { void FUN_00421610(Projectile**); };
+struct Registry { void BSSimpleList_Remove(Projectile**); };
 extern Registry DAT_0107c110;
-struct Visitor { void FUN_00ae5ed0(RefObject*); };
+struct Visitor { void ShadowSceneNode_RemoveLight(RefObject*); };
 extern Visitor* DAT_0116efb8;
 struct ShutdownState {
     int unk000;
@@ -49931,8 +49959,8 @@ extern ShutdownState* DAT_0106cdcc;
 struct Service { void FUN_007b6530(Projectile*); };
 struct ServiceManager { int unk00, unk04, unk08, unk0C, unk10; Service* service; };
 extern ServiceManager* DAT_0108c988;
-bool FUN_004e8d80(void*);
-void FUN_004ef150(void*);
+bool TESObjectREFR_HasAddonFlags(void*);
+void TESObjectREFR_RemoveMasterParticleAddonNodes(void*);
 class Projectile : public MobileObject {
 public:
     virtual ~Projectile();
@@ -49984,9 +50012,9 @@ public:
     bool Flag7() const { return (flags >> 7) & 1; }
     bool Flag10() const { return (flags >> 10) & 1; }
     Actor* GetActor() { return static_cast<Actor*>(actor); }
-    Proc* FUN_00424eb0();
-    void FUN_004fc020(int, int);
-    void FUN_007665f0(int);
+    Proc* TESObjectREFR_Get3D();
+    void TESObjectREFR_Set3D(int, int);
+    void MobileObject_CleanUpOtherMobileObjects(int);
 };
 
 FNV_STATIC_ASSERT(sizeof(TESForm) == 0x18);
@@ -50013,13 +50041,13 @@ Projectile::~Projectile()
     Resource* currentResource = resource;
     if (currentResource) {
         currentResource->FUN_0047fd30();
-        DAT_01090a78.FUN_0086ba60(currentResource);
+        DAT_01090a78.MemoryManager_Deallocate(currentResource);
     }
     resource = 0;
-    if (GetCurrentProc() && GetCurrentProc()->GetData() && FUN_004e8d80(GetCurrentProc()->GetData())) {
-        FUN_004ef150(FUN_00424eb0()->GetData());
+    if (GetCurrentProc() && GetCurrentProc()->GetData() && TESObjectREFR_HasAddonFlags(GetCurrentProc()->GetData())) {
+        TESObjectREFR_RemoveMasterParticleAddonNodes(TESObjectREFR_Get3D()->GetData());
     }
-    FUN_004fc020(0, 1);
+    TESObjectREFR_Set3D(0, 1);
     if (sound12C.BSSoundHandle_IsValid()) {
         sound12C.BSSoundHandle_Stop();
         if (sound12C.BSSoundHandle_IsValid()) sound12C.BSSoundHandle_Release();
@@ -50028,11 +50056,11 @@ Projectile::~Projectile()
         sound120.BSSoundHandle_Stop();
         sound120.BSSoundHandle_Release();
     }
-    if (DAT_0108d0b4 == this) DAT_0108d098.FUN_007cf040(0);
+    if (DAT_0108d0b4 == this) DAT_0108d098.VATS_SetFirstProjectile(0);
     if (DAT_0108d0b8 == this) DAT_0108d098.VATS_SetLastProjectile(0);
     if (Flag7()) {
         Projectile* self = this;
-        DAT_0107c110.FUN_00421610(&self);
+        DAT_0107c110.BSSimpleList_Remove(&self);
     }
     if (Flag10() && actor) {
         if (actor->IsActor()) {
@@ -50044,7 +50072,7 @@ Projectile::~Projectile()
         commandActor->Command(commandBase, 0, 1, 0, 0, 0, 0, 0, 1, 0);
     }
     if (handle10C.value) {
-        DAT_0116efb8->FUN_00ae5ed0(handle10C.value);
+        DAT_0116efb8->ShadowSceneNode_RemoveLight(handle10C.value);
         handle10C.Reset();
     }
     ListHead& head = list;
@@ -50053,7 +50081,7 @@ Projectile::~Projectile()
         if (entry) {
             if (entry->resource) entry->resource->FUN_009316f0();
             entry->resource = 0;
-            DAT_01090a78.FUN_0086ba60(entry);
+            DAT_01090a78.MemoryManager_Deallocate(entry);
         }
         ListHead* next = head.next;
         if (next) {
@@ -50061,18 +50089,18 @@ Projectile::~Projectile()
             head.item = next->item;
             next->next = 0;
             next->~ListHead();
-            DAT_01090a78.FUN_0086ba60(next);
+            DAT_01090a78.MemoryManager_Deallocate(next);
         } else head.item = 0;
     }
     if (!DAT_0106cdcc->shuttingDown) {
-        FUN_007665f0(0);
+        MobileObject_CleanUpOtherMobileObjects(0);
         DAT_0108c988->service->FUN_007b6530(this);
     }
     Wrapper* old = wrapper;
     if (old) {
         RefObject* object = old->object;
         if (object && InterlockedDecrement(&object->refs) == 0) object->Destroy();
-        DAT_01090a78.FUN_0086ba60(old);
+        DAT_01090a78.MemoryManager_Deallocate(old);
         wrapper = 0;
     }
     handle114.Reset();
@@ -50569,8 +50597,8 @@ struct S7d3ca0_Actor {
     int unk5C;
     S7d3ca0_Process* unk60;
     bool FUN_006f8d80();
-    float FUN_006f9ef0();
-    float FUN_006f9f20();
+    float Actor_GetWidth();
+    float Actor_GetLength();
     unsigned int FUN_006f58b0();
 };
 struct S7d3ca0_Avoid {
@@ -50589,12 +50617,12 @@ struct S7d3ca0_Avoid {
     S7d3ca0_NiPoint3 kLastPos;
 
     bool FUN_007d2f20(S7d3ca0_Actor* pActor, S7d3ca0_NiPoint3* pPos);
-    int FUN_007d3ca0(S7d3ca0_Actor* pActor, unsigned int uiStep);
+    int CombatMovementRestrictions_CheckMovementRestrictions(S7d3ca0_Actor* pActor, unsigned int uiStep);
 };
 
 // pdb: CombatMovementRestrictions::CheckMovementRestrictions | CombatProcedureAttackMelee.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apAttacker, aiWhichDirection
-int S7d3ca0_Avoid::FUN_007d3ca0(S7d3ca0_Actor* pActor, unsigned int uiStep)
+int S7d3ca0_Avoid::CombatMovementRestrictions_CheckMovementRestrictions(S7d3ca0_Actor* pActor, unsigned int uiStep)
 {
     if (!bInitialized) {
         bLeftOpen = pActor->unk60->QueryFlag(5);
@@ -50613,10 +50641,10 @@ int S7d3ca0_Avoid::FUN_007d3ca0(S7d3ca0_Actor* pActor, unsigned int uiStep)
     kLastPos = *pActor->GetPos();
     S7d3ca0_NiMatrix3 kRot;
     kRot.MakeZRotation(pActor->GetHeading(0));
-    float fSpeed = pActor->FUN_006f9ef0();
+    float fSpeed = pActor->Actor_GetWidth();
     if (fSpeed == 0.0f)
         fSpeed = 32.0f;
-    float fWidth = pActor->FUN_006f9f20();
+    float fWidth = pActor->Actor_GetLength();
     if (fWidth == 0.0f)
         fWidth = fSpeed;
     float fRatio = fSpeed / fWidth;
@@ -50708,7 +50736,7 @@ class NiMatrix3 {
 public:
     float m_pEntry[3][3];
     NiMatrix3 NiMatrix3_Inverse() const;                    /* Transpose */
-    NiPoint3 FUN_004752c0(const NiPoint3& pt) const;  /* operator*(const NiPoint3&) */
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3& pt) const;  /* operator*(const NiPoint3&) */
 };
 
 struct NiUpdateData {
@@ -50816,12 +50844,12 @@ extern NiPoint3 DAT_0108ec68;                          /* NiPoint3::ZERO */
 extern unsigned int DAT_00f79e58;
 struct Game { bool FUN_008257f0(); };
 extern Game* DAT_01079ca4;
-bhkNiCollisionObject* FUN_00477d90(NiNode* pkNode);   /* FindFirstCollisionObject */
+bhkNiCollisionObject* FindFirstCollisionObject(NiNode* pkNode);   /* FindFirstCollisionObject */
 void NiPoint3_UnitizeVector(NiPoint3& kPt);                      /* NiPoint3::UnitizeVector */
-void FUN_008d7b90(NiNode* pkNode, int a2, int a3, int a4, int a5);   /* bhkWorld::SetMotion */
-void FUN_008d7c10(NiNode* pkNode, unsigned int uiGroup, int a3, int a4);   /* bhkWorld::SetGroup */
-void FUN_008d78f0(NiNode* pkNode, int a2, int a3, int a4);           /* bhkWorld::EnableCollision */
-void FUN_00570a30(NiNode* pkNode, const NiPoint3& kVel, int iFlag);  /* AddVelocity */
+void bhkWorld_SetMotion_2(NiNode* pkNode, int a2, int a3, int a4, int a5);   /* bhkWorld::SetMotion */
+void bhkWorld_SetGroup(NiNode* pkNode, unsigned int uiGroup, int a3, int a4);   /* bhkWorld::SetGroup */
+void bhkWorld_EnableCollision(NiNode* pkNode, int a2, int a3, int a4);           /* bhkWorld::EnableCollision */
+void TESHavokUtilities_AddVelocity_2(NiNode* pkNode, const NiPoint3& kVel, int iFlag);  /* AddVelocity */
 void FUN_00570a80(NiNode* pkNode, const NiPoint3& kVel, int iFlag);  /* AddAngularVelocity */
 float FUN_00571be0(float f);                           /* sign */
 
@@ -50846,7 +50874,7 @@ bool Proj::MissileProjectile_ProcessBounce()
         CollisionData* psCollisionData = *kImpacts.GetHead();
         SetImpactFlag(4, true);
         Va2A4();
-        bhkNiCollisionObject* pcoll = FUN_00477d90(p3d);
+        bhkNiCollisionObject* pcoll = FindFirstCollisionObject(p3d);
         if (pcoll)
             pcoll->SetNotify(true);
         if (!DAT_01079ca4->FUN_008257f0() && !IsImpactResponseSuppressed())
@@ -50855,9 +50883,9 @@ bool Proj::MissileProjectile_ProcessBounce()
             NiUpdateData UpdateData;
             p3d->FUN_008264c0(UpdateData);
         }
-        FUN_008d7b90(p3d, 1, 1, 0, 1);
-        FUN_008d7c10(p3d, GetNewSystemGroup(), 1, 0);
-        FUN_008d78f0(p3d, 1, 1, 0);
+        bhkWorld_SetMotion_2(p3d, 1, 1, 0, 1);
+        bhkWorld_SetGroup(p3d, GetNewSystemGroup(), 1, 0);
+        bhkWorld_EnableCollision(p3d, 1, 1, 0);
         if (!DAT_01079ca4->FUN_008257f0())
         {
             NiPoint3 reflectedVelocity = DAT_0108ec68;
@@ -50871,11 +50899,11 @@ bool Proj::MissileProjectile_ProcessBounce()
             reflectedVelocity = vton + accum;
             }
             reflectedVelocity *= *DAT_00f60590.GetFloat() * GetProjectileBase()->GetFloatAtOffset68();
-            FUN_00570a30(p3d, reflectedVelocity, 1);
+            TESHavokUtilities_AddVelocity_2(p3d, reflectedVelocity, 1);
             NiPoint3 angularVelocity = DAT_0108ec68;
             {
             NiMatrix3 invrot = Get3D()->GetWorldRotate().NiMatrix3_Inverse();
-            NiPoint3 angle = invrot.FUN_004752c0(psCollisionData->normal);
+            NiPoint3 angle = invrot.NiMatrix3_OperatorMultiply_2(psCollisionData->normal);
             float fAbsY = NiAbs(angle.y);
             float fAbsZ = NiAbs(angle.z);
             if (fAbsY > fAbsZ)
@@ -50884,7 +50912,7 @@ bool Proj::MissileProjectile_ProcessBounce()
             NiPoint3_UnitizeVector(angle);
             NiPoint3 spin2;
             spin2.Set(-angle.z, 0.0f, -angle.x);
-            angularVelocity = p3d->GetWorldRotate().FUN_004752c0(spin2);
+            angularVelocity = p3d->GetWorldRotate().NiMatrix3_OperatorMultiply_2(spin2);
             }
             angularVelocity *= *DAT_00f60590.GetFloat();
             FUN_00570a80(p3d, angularVelocity, 1);
@@ -51051,7 +51079,7 @@ struct Ctx
     virtual void v1dc();
     virtual void v1e0();
     virtual Info* v1e4();
-    bool FUN_0070e560(int category);
+    bool Actor_QueueAttack(int category);
 };
 struct Item
 {
@@ -51159,7 +51187,7 @@ void Task::FUN_007d53c0()
         }
         Item* item = m_owner->m_f0;
         if (item && FUN_0054bf30(item->FUN_004bc700()))
-            ctx->FUN_0070e560(item->FUN_004bc700());
+            ctx->Actor_QueueAttack(item->FUN_004bc700());
     }
     else
         SetState(3);
@@ -51525,8 +51553,8 @@ unsigned int m_field018;
 unsigned int flags; };
 struct ImpHit { unsigned int m_field00,m_field04; ImpSurface* pSurfaceInfo; int iMaterialIndex; };
 struct ImpResults { void* vtable; unsigned char flag; unsigned char m_ucStateA, m_ucStateB, m_ucStateC; ImpHit* data; int count; unsigned int capacity; ImpHit local[16]; __forceinline ImpHit* Get(int index) {return data+index;} __forceinline ImpResults() { vtable=&DAT_00de7524; data=local; capacity=0x80000010; count=0; flag=0; } void FUN_005715d0(); __forceinline ~ImpResults(){FUN_005715d0();} };
-struct ImpDecal { void FUN_00569c20(int); void FUN_00569e40(void*); void FUN_00569c60(ImpPoint*,ImpResults*); };
-struct CellNode { void* FUN_00410f00(); }; extern void* DAT_01071564;
+struct ImpDecal { void FUN_00569c20(int); void DecalCaster_Add(void*); void DecalCaster_GetPenetrations(ImpPoint*,ImpResults*); };
+struct CellNode { void* ExtraDataList_GetbhkWorld(); }; extern void* DAT_01071564;
 struct ImpCell {
 unsigned int m_field000;
 unsigned int m_field004;
@@ -51537,7 +51565,7 @@ unsigned int m_field014;
 unsigned int m_field018;
 unsigned int m_field01C;
 unsigned int m_field020;
-unsigned char flags; unsigned char m_ucCellStateA, m_ucCellStateB, m_ucCellStateC; CellNode node; __forceinline void* Node() {return flags&1 ? node.FUN_00410f00() : DAT_01071564;} };
+unsigned char flags; unsigned char m_ucCellStateA, m_ucCellStateB, m_ucCellStateC; CellNode node; __forceinline void* Node() {return flags&1 ? node.ExtraDataList_GetbhkWorld() : DAT_01071564;} };
 struct ImpAttach {
 unsigned int m_field000;
 unsigned int m_field004;
@@ -51567,8 +51595,8 @@ float m_fSpecularStrength;
 unsigned int m_field05C;
 ImpColor kColor;
 unsigned int m_field06C;
-unsigned char m_ucClipIdentifier,m_ucByte71,m_ucByte72,ucFlagA,ucFlagB,ucFlagC,ucFlagD,m_ucByte77,m_ucByte78,ucSkinned,m_ucByte7A,m_ucByte7B; void FUN_00468dd0(); __forceinline ImpDecalParams(){FUN_00468dd0();} };
-struct ImpDecalManager { void FUN_0046b800(ImpDecalParams*,int,int); }; struct ImpDecalSystem { ImpDecalManager* FUN_00434880(ImpPoint); }; extern void* DAT_0107a0d8;
+unsigned char m_ucClipIdentifier,m_ucByte71,m_ucByte72,ucFlagA,ucFlagB,ucFlagC,ucFlagD,m_ucByte77,m_ucByte78,ucSkinned,m_ucByte7A,m_ucByte7B; void BGSDecalManager_GetInstance(); __forceinline ImpDecalParams(){BGSDecalManager_GetInstance();} };
+struct ImpDecalManager { void TESObjectCELL_AddDecal(ImpDecalParams*,int,int); }; struct ImpDecalSystem { ImpDecalManager* FUN_00434880(ImpPoint); }; extern void* DAT_0107a0d8;
 struct ImpShooter; struct ImpShooterProcess {
 virtual void v000();
 virtual void v004();
@@ -51661,20 +51689,20 @@ unsigned int m_field054;
 unsigned int m_field058;
 unsigned int m_field05C;
 ImpShooterProcess* process; }; struct ImpOwnerRef { ImpShooter* ptr; };
-struct ImpSound { int a,b,c; void FUN_00bd0290(float,float,float); void FUN_00bd00c0(int); }; struct ImpAudio { ImpSound FUN_00bcfc40(void*,int,ImpSoundDesc*); }; extern void* DAT_011790c8;
-bool __cdecl FUN_004768c0(ImpPoint,ImpCamera*,float);
+struct ImpSound { int a,b,c; void FUN_00bd0290(float,float,float); void BSSoundHandle_Play(int); }; struct ImpAudio { ImpSound FUN_00bcfc40(void*,int,ImpSoundDesc*); }; extern void* DAT_011790c8;
+bool __cdecl PointInFrustum(ImpPoint,ImpCamera*,float);
 void __cdecl Script_SetActionFlag(void*,ImpExtraList*,int);
 float __cdecl FUN_0044a330(float,float);
-ImpDecal* __cdecl FUN_0056a180(float,int);
-void __cdecl FUN_008f4400(int,int,int);
+ImpDecal* __cdecl DecalCaster_GetInstance(float,int);
+void __cdecl bhkCollisionFilter_SetLayerCollision(int,int,int);
 float __cdecl RandomFloatTwoPi();
 void* __cdecl FUN_004756f0(ImpSurface*);
 ImpAttachHandle __cdecl FUN_00477960(void*,void*);
-ImpAttach* __cdecl FUN_008f1bf0(ImpSurface*);
-void* __cdecl FUN_004e7b90(ImpAttach*);
-bool __cdecl FUN_00469000(void*,int);
-ImpPoint __cdecl FUN_00468cd0(float,const ImpPoint&);
-void __cdecl FUN_005b4d20(ImpCell*,float,const char*,ImpPoint,ImpPoint,float,int,int);
+ImpAttach* __cdecl bhkUtilFunctions_GetNiAVObject(ImpSurface*);
+void* __cdecl TESObjectREFR_FindReferenceFor3D(ImpAttach*);
+bool __cdecl BGSDecalManager_IsValidDecalImpact(void*,int);
+ImpPoint __cdecl OperatorMultiply(float,const ImpPoint&);
+void __cdecl BSTempEffectParticle_Spawn(ImpCell*,float,const char*,ImpPoint,ImpPoint,float,int,int);
 struct ImpProjectile {
 virtual void v000();
 virtual void v004();
@@ -51858,7 +51886,7 @@ void ImpPoint::FUN_00468d00() {
 float ImpPoint::FUN_00475250(const ImpPoint& pt) {
     return x * pt.x + y * pt.y + z * pt.z;
 }
-ImpPoint __cdecl FUN_00468cd0(float fScalar, const ImpPoint& pt) {
+ImpPoint __cdecl OperatorMultiply(float fScalar, const ImpPoint& pt) {
     return ImpPoint(fScalar * pt.x, fScalar * pt.y, fScalar * pt.z);
 }
 
@@ -51869,7 +51897,7 @@ void ImpProjectile::FUN_007cce80(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint*
     bool bSplatterTmp = true;
     ImpPoint kDelta = apPos->Sub(static_cast<Env*>(DAT_0107a224)->camera->pos);
     if (DAT_0107a0f2 || (float)sqrt(kDelta.y*kDelta.y + kDelta.x*kDelta.x + kDelta.z*kDelta.z) > DAT_00f60504 ||
-        !FUN_004768c0(*apPos, static_cast<Env*>(DAT_0107a224)->camera, DAT_00dbeb38))
+        !PointInFrustum(*apPos, static_cast<Env*>(DAT_0107a224)->camera, DAT_00dbeb38))
         bSplatterTmp = false;
     if (!apTarget || !apTarget->IsActor())
     {
@@ -51891,17 +51919,17 @@ void ImpProjectile::FUN_007cce80(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint*
                 ImpPoint kPosOut = *apPos;
                 if (m_fLifetime == 0.0)
                     m_fLifetime = FUN_0044a330(pImpactTmp->MinSize(), pImpactTmp->MaxSize());
-                ImpDecal* pNewDecal = FUN_0056a180(m_fLifetime, 1);
+                ImpDecal* pNewDecal = DecalCaster_GetInstance(m_fLifetime, 1);
                 pNewDecal->FUN_00569c20(0);
-                FUN_008f4400(0x27,8, 0);
-                FUN_008f4400(0x27,0x1d, 0);
+                bhkCollisionFilter_SetLayerCollision(0x27,8, 0);
+                bhkCollisionFilter_SetLayerCollision(0x27,0x1d, 0);
                 ImpCell* pCellPtr = cell;
                 void* pCellNode = pCellPtr ? pCellPtr->Node() : 0;
                 if (pCellNode)
                 {
-                    pNewDecal->FUN_00569e40(pCellNode);
+                    pNewDecal->DecalCaster_Add(pCellNode);
                     ImpResults kResultsVal;
-                    pNewDecal->FUN_00569c60(apPos, &kResultsVal);
+                    pNewDecal->DecalCaster_GetPenetrations(apPos, &kResultsVal);
                     int iTheCount = kResultsVal.count;
                     float fPathHeading = RandomFloatTwoPi();
                     unsigned char m_ucClipIdentifier = (int)TargetFloor(FUN_0044a330(0.0f, 4.0f));
@@ -51947,11 +51975,11 @@ void ImpProjectile::FUN_007cce80(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint*
                                 }
                                 else
                                 {
-                                    pAttach = FUN_008f1bf0(pSurfaceInfo);
+                                    pAttach = bhkUtilFunctions_GetNiAVObject(pSurfaceInfo);
                                 }
-                                void* pGeometryRef = FUN_004e7b90(pAttach);
+                                void* pGeometryRef = TESObjectREFR_FindReferenceFor3D(pAttach);
                                 if (!bHasAnimation &&
-                                    (!pGeometryRef || !FUN_00469000(pGeometryRef, 1)))
+                                    (!pGeometryRef || !BGSDecalManager_IsValidDecalImpact(pGeometryRef, 1)))
                                     continue;
                                 ImpDecalManager* pManager = static_cast<ImpDecalSystem*>(DAT_0107a0d8)->FUN_00434880(*apPos);
                                 ImpDecalParams kParamsCur;
@@ -51978,7 +52006,7 @@ void ImpProjectile::FUN_007cce80(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint*
                                     (unsigned char)((pImpactTmp->GetColor() >> 16) & 0xff) / 255.0);
                                 if (iSurfaceMaterialCur == 3)
                                     kParamsCur.ucSkinned = 1;
-                                pManager->FUN_0046b800(&kParamsCur, 1, 0);
+                                pManager->TESObjectCELL_AddDecal(&kParamsCur, 1, 0);
                             }
                         }
                     }
@@ -52011,14 +52039,14 @@ void ImpProjectile::FUN_007cce80(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint*
                         ImpPoint kSurface = *apNormal;
                         kSurface.FUN_00468d00();
                         kWorldPosition =
-                            FUN_00468cd0(2.0 * kSurface.FUN_00475250(kWorldPosition), kSurface).Sub(kWorldPosition);
+                            OperatorMultiply(2.0 * kSurface.FUN_00475250(kWorldPosition), kSurface).Sub(kWorldPosition);
                         break;
                     }
                     default:
                         kWorldPosition = *apNormal;
                         kWorldPosition.FUN_00468d00();
                     }
-                    FUN_005b4d20(cell, pImpactTmp->size, pTexture, kWorldPosition, *apPos, 1.0f, 7,
+                    BSTempEffectParticle_Spawn(cell, pImpactTmp->size, pTexture, kWorldPosition, *apPos, 1.0f, 7,
                                  0);
                 }
             }
@@ -52035,14 +52063,14 @@ void ImpProjectile::FUN_007cce80(ImpTarget* apTarget, ImpPoint* apPos, ImpPoint*
             {
                 ImpSound kSound = static_cast<ImpAudio*>(DAT_011790c8)->FUN_00bcfc40(SoundAssetTmp->Path(), 0x4102, SoundAssetTmp);
                 kSound.FUN_00bd0290(apPos->x, apPos->y, apPos->z);
-                kSound.FUN_00bd00c0(0);
+                kSound.BSSoundHandle_Play(0);
             }
             ImpSoundDesc* pSound2New = pImpactTmp->sound2;
             if (pSound2New)
             {
                 ImpSound kSound2 = static_cast<ImpAudio*>(DAT_011790c8)->FUN_00bcfc40(pSound2New->Path(), 0x4102, pSound2New);
                 kSound2.FUN_00bd0290(apPos->x, apPos->y, apPos->z);
-                kSound2.FUN_00bd00c0(0);
+                kSound2.BSSoundHandle_Play(0);
             }
         }
     }
@@ -52065,8 +52093,8 @@ struct V
 struct V9
 {
     float m[9];
-    V9 FUN_0044af40() const;
-    V FUN_004752c0(const V& p) const;
+    V9 BSMatrix_InvertTo() const;
+    V NiMatrix3_OperatorMultiply_2(const V& p) const;
 };
 
 struct UpdData;
@@ -52078,7 +52106,7 @@ struct Xform
     V pos;
     float scale;
     Xform() {}
-    Xform FUN_0056fe20(const Xform& b) const;
+    Xform NiPointer_OperatorAssign_3(const Xform& b) const;
 };
 
 struct Node
@@ -52159,11 +52187,11 @@ struct UpdData
 
 // The three bodies below are NOT matched code. They are stand-ins written for
 // this function only: with them visible, the compiler sees that xf's address is
-// not captured by these callees, which is what lets FUN_007c6a50 match. They were
+// not captured by these callees, which is what lets MuzzleFlash_Position3D match. They were
 // not compared against the original and must not be taken as the definitions of
-// FUN_004752c0, FUN_006b1f50 or FUN_0056fe20. The FUN_0056fe20 body is my own
+// NiMatrix3_OperatorMultiply_2, FUN_006b1f50 or NiPointer_OperatorAssign_3. The NiPointer_OperatorAssign_3 body is my own
 // loop form; the pack's neighbour has the project's version of that function.
-__declspec(noinline) V V9::FUN_004752c0(const V& p) const
+__declspec(noinline) V V9::NiMatrix3_OperatorMultiply_2(const V& p) const
 {
     return V(m[0] * p.x + m[1] * p.y + m[2] * p.z,
              m[3] * p.x + m[4] * p.y + m[5] * p.z,
@@ -52177,14 +52205,14 @@ __declspec(noinline) void V::FUN_006b1f50(float s)
     z *= s;
 }
 
-__declspec(noinline) Xform Xform::FUN_0056fe20(const Xform& b) const
+__declspec(noinline) Xform Xform::NiPointer_OperatorAssign_3(const Xform& b) const
 {
     Xform r;
     r.scale = scale * b.scale;
     for (int i = 0; i < 3; i++)
         for (int j = 0; j < 3; j++)
             r.rot.m[i * 3 + j] = rot.m[i * 3] * b.rot.m[j] + rot.m[i * 3 + 1] * b.rot.m[3 + j] + rot.m[i * 3 + 2] * b.rot.m[6 + j];
-    V t = rot.FUN_004752c0(b.pos);
+    V t = rot.NiMatrix3_OperatorMultiply_2(b.pos);
     r.pos.x = pos.x + scale * t.x;
     r.pos.y = pos.y + scale * t.y;
     r.pos.z = pos.z + scale * t.z;
@@ -52356,18 +52384,18 @@ struct Player : Ref
     int unk580; int unk584; int unk588; int unk58c; int unk590; int unk594; int unk598; int unk59c; int unk5a0; int unk5a4;
     char unk5a8;
     bool m5a9;
-    Node* FUN_0076ff40(int a);
-    Info* FUN_0076cce0(int a);
+    Node* PlayerCharacter_Get3D_2(int a);
+    Info* PlayerCharacter_GetAnimation_2(int a);
 };
 
 struct Mgr2 { void FUN_006f2300(Node* a, Node* b, int c, int d); };
-struct Lookup { Node* FUN_004bd280(void* key); };
+struct Lookup { Node* TESObjectWEAP_GetFireNode(void* key); };
 
 extern Player* DAT_0107a104;
 extern Mgr2* DAT_0107a79c;
 extern bool DAT_00f70a0c;
-bool __cdecl FUN_00724400();
-void __cdecl FUN_00aeeec0(void* child, float alpha);
+bool __cdecl AILinearTaskThreadManager_ShouldQueue3DTask();
+void __cdecl BSShaderUtil_RecursiveSetPropertyFadeAlpha(void* child, float alpha);
 
 struct Self
 {
@@ -52375,12 +52403,12 @@ struct Self
     Node* m0c;
     int m10, m14;
     Lookup* m18;
-    void FUN_007c6a50(Ref* ref);
+    void MuzzleFlash_Position3D(Ref* ref);
 };
 
 // pdb: MuzzleFlash::Position3D | MuzzleFlash.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apParentRef
-void Self::FUN_007c6a50(Ref* ref)
+void Self::MuzzleFlash_Position3D(Ref* ref)
 {
     FNV_STATIC_ASSERT(offsetof(Player, m5a9) == 0x5a9);
     FNV_STATIC_ASSERT(offsetof(Info, md0) == 0xd0);
@@ -52392,7 +52420,7 @@ void Self::FUN_007c6a50(Ref* ref)
     if (ref->V100())
         p = ref->V20c();
     else if (Lookup* l = m18)
-        p = l->FUN_004bd280(ref->V1d0());
+        p = l->TESObjectWEAP_GetFireNode(ref->V1d0());
     else
         p = 0;
     float time = 0.0f;
@@ -52402,35 +52430,35 @@ void Self::FUN_007c6a50(Ref* ref)
     Xform xf;
     Node* node;
     if (ref == DAT_0107a104 && !DAT_0107a104->m5a9) {
-        node = DAT_0107a104->FUN_0076ff40(1);
+        node = DAT_0107a104->PlayerCharacter_Get3D_2(1);
         if (node) {
-            xf.rot = node->world.rot.FUN_0044af40();
+            xf.rot = node->world.rot.BSMatrix_InvertTo();
             xf.scale = 1.0f / node->world.scale;
             xf.pos = -node->world.pos;
-            xf.pos = xf.rot.FUN_004752c0(xf.pos);
+            xf.pos = xf.rot.NiMatrix3_OperatorMultiply_2(xf.pos);
             xf.pos.FUN_006b1f50(xf.scale);
         }
-        xf = xf.FUN_0056fe20(p->world);
+        xf = xf.NiPointer_OperatorAssign_3(p->world);
         update = true;
-        float fov = DAT_0107a104->FUN_0076cce0(1) ? DAT_0107a104->FUN_0076cce0(1)->md0 : 0.0f;
+        float fov = DAT_0107a104->PlayerCharacter_GetAnimation_2(1) ? DAT_0107a104->PlayerCharacter_GetAnimation_2(1)->md0 : 0.0f;
         time = fov;
     } else {
         xf = p->world;
         node = ref->m3c->FUN_004d9410();
     }
     if (node && node != m0c->m18) {
-        if (!FUN_00724400())
+        if (!AILinearTaskThreadManager_ShouldQueue3DTask())
             node->Vdc(m0c, true);
         else
             DAT_0107a79c->FUN_006f2300(m0c, node, 1, 0);
-        FUN_00aeeec0(m0c->Vc(), 1.0f);
+        BSShaderUtil_RecursiveSetPropertyFadeAlpha(m0c->Vc(), 1.0f);
     }
     float s = (float)fabs((double)xf.scale);
     m0c->local.pos = xf.pos;
     m0c->local.rot = xf.rot;
     m0c->local.scale = s;
     if (update) {
-        if (!FUN_00724400()) {
+        if (!AILinearTaskThreadManager_ShouldQueue3DTask()) {
             UpdData d;
             d.fTime = time;
             d.bUpdateControllers = false;
@@ -52484,7 +52512,7 @@ struct AnimData
         return aiSequenceState[i];
     }
     bool FUN_0045d680(int aeGroup);
-    char FUN_0045da70(int aiArg, int aiKey, int aiArg2);
+    char Animation_FindNextNoteKey(int aiArg, int aiKey, int aiArg2);
     char FUN_0045d9e0();
 };
 
@@ -52934,17 +52962,17 @@ struct Actor : ActorHead, ActorValueOwner
     {
         return bSwimming;
     }
-    float FUN_006f6590();
+    float Actor_GetFatiguePercentage();
     bool IsSleeping() const
     {
         return eSitSleepState == 9;
     }
-    int FUN_006f7370();
-    bool FUN_006fcad0();
+    int Actor_GetAnimAction();
+    bool Actor_IsAttacking();
     bool FUN_006fcb00();
-    TESObjectWEAP* FUN_006f6c90();
-    bool FUN_006f6c70();
-    void FUN_00707830(bool abBlock);
+    TESObjectWEAP* Actor_GetCurrentWeapon();
+    bool Actor_IsWeaponDrawn();
+    void Actor_SetBlock(bool abBlock);
 };
 
 struct TESCombatStyle
@@ -53020,19 +53048,19 @@ struct CombatTimer
 
 struct CombatDialogueManager
 {
-    void FUN_0079d080(CombatController* apController, int aeTopic, int aiArg, int aiArg2);
+    void CombatDialogueManager_StartDialogue_2(CombatController* apController, int aeTopic, int aiArg, int aiArg2);
 };
 
 struct BSRandom
 {
-    unsigned int FUN_0086c4b0(int aiMax);
+    unsigned int BSRandom_UnsignedInt(int aiMax);
 };
 
 BSRandom* __cdecl FUN_0044a2d0();
 inline unsigned int Random()
 {
     BSRandom* prng = FUN_0044a2d0();
-    return prng->FUN_0086c4b0(-1);
+    return prng->BSRandom_UnsignedInt(-1);
 }
 
 extern Actor* DAT_0107a104;
@@ -53040,12 +53068,12 @@ extern CombatDialogueManager* DAT_0108c7a8;
 extern float DAT_00f60810;
 extern float DAT_00f60210;
 extern int DAT_00f781d0;
-bool __cdecl FUN_00582040(TESCombatStyle* apCombatStyle, float afFatigue, bool abTargetPostAttack, bool abTargetKnocked, int aiArg);
+bool __cdecl CombatFormulas_ChoosePowerAttack(TESCombatStyle* apCombatStyle, float afFatigue, bool abTargetPostAttack, bool abTargetKnocked, int aiArg);
 extern const double DAT_00db38b0;
 bool __cdecl FUN_0054bf00(unsigned short asGroup);
 float __cdecl FUN_00581f40(TESCombatStyle* apCombatStyle, int aiSkill, int aiLuck, bool abTargetAttacking,
                            bool abNoWeapon, bool abTargetPostAttack, bool abTargetKnocked, bool abTargetBlocking);
-float __cdecl FUN_00581ea0(TESCombatStyle* apCombatStyle, int aiSkill, int aiLuck, bool abHasShield,
+float __cdecl CombatFormulas_ChooseBlock(TESCombatStyle* apCombatStyle, int aiSkill, int aiLuck, bool abHasShield,
                            bool abTargetAttacking);
 float __cdecl FUN_00401e20(float afA, float afB);
 float __cdecl FUN_005829d0(float afMin, float afMax);
@@ -53065,11 +53093,11 @@ struct CombatProcedureAttackMelee
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
     float FUN_007d2d10();
-    float FUN_007d2b10();
-    int FUN_007d4220(bool abFollowThrough, float afDistance, float afReach, bool abTargetAttacking,
+    float CombatProcedureAttackMelee_GetCurrentAttackReach();
+    int CombatProcedureAttackMelee_SelectAttack(bool abFollowThrough, float afDistance, float afReach, bool abTargetAttacking,
                      bool abTargetPostAttack, bool abTargetRecoiling, bool* abDoPowerAttack, bool* abSwitchAttack);
-    void FUN_007d31c0(int aeAttack, bool abSwitchAttack);
-    int FUN_007d3460(float afDistance, float afReach, bool abTargetAttacking, bool abTargetPostAttack, int aiArg);
+    void CombatProcedureAttackMelee_StartAttack(int aeAttack, bool abSwitchAttack);
+    int CombatProcedureAttackMelee_SelectPowerAttack(float afDistance, float afReach, bool abTargetAttacking, bool abTargetPostAttack, int aiArg);
 
     int GetState() const
     {
@@ -53091,7 +53119,7 @@ struct CombatProcedureAttackMelee
     void CombatProcedureAttackMelee_MeleeDecision();
 };
 
-int CombatProcedureAttackMelee::FUN_007d4220(bool abMidAttack, float afDistance, float afReach, bool abTargetAttacking,
+int CombatProcedureAttackMelee::CombatProcedureAttackMelee_SelectAttack(bool abMidAttack, float afDistance, float afReach, bool abTargetAttacking,
                                              bool abTargetPostAttack, bool abTargetRecoiling, bool* abDoPowerAttack,
                                              bool* abSwitchAttack)
 {
@@ -53105,7 +53133,7 @@ int CombatProcedureAttackMelee::FUN_007d4220(bool abMidAttack, float afDistance,
     if (pattacker->V218() && pattacker->IsSwimming())
         *abDoPowerAttack = false;
     else
-        *abDoPowerAttack = FUN_00582040(pController->GetCurrentCombatStyle(), pattacker->FUN_006f6590(),
+        *abDoPowerAttack = CombatFormulas_ChoosePowerAttack(pController->GetCurrentCombatStyle(), pattacker->Actor_GetFatiguePercentage(),
                                         abTargetRecoiling, ptarget->GetHasKnockedState(), 0);
     if (eManeuver == 4)
     {
@@ -53117,13 +53145,13 @@ int CombatProcedureAttackMelee::FUN_007d4220(bool abMidAttack, float afDistance,
     if (!abMidAttack)
     {
         if (*abDoPowerAttack)
-            eattack = FUN_007d3460(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
+            eattack = CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
         if (eattack == 0xff && bwithinNormalReach)
         {
             eattack = pweapon ? pweapon->FUN_004bc700() : 0xff;
             if (eattack == 0xff)
             {
-                if (pattacker->GetAnimData()->FUN_0045da70(1, DAT_00f781d0, 0) == 'l')
+                if (pattacker->GetAnimData()->Animation_FindNextNoteKey(1, DAT_00f781d0, 0) == 'l')
                     eattack = 0x1a;
                 else
                     eattack = 0x20;
@@ -53133,7 +53161,7 @@ int CombatProcedureAttackMelee::FUN_007d4220(bool abMidAttack, float afDistance,
     else if (pattacker->GetAnimData()->GetSequenceState(4) == 3)
     {
         if (*abDoPowerAttack)
-            eattack = FUN_007d3460(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
+            eattack = CombatProcedureAttackMelee_SelectPowerAttack(afDistance, afReach, abTargetAttacking, abTargetPostAttack, 0);
         if (eattack == 0xff && bwithinNormalReach)
         {
             switch (FUN_007ab510()->GetAnimData()->FUN_0045d9e0())
@@ -53183,14 +53211,14 @@ void CombatProcedureAttackMelee::CombatProcedureAttackMelee_MeleeDecision()
         return;
     eAttack = 0xff;
     float fdistance = FUN_007d2d10();
-    float freach = FUN_007d2b10();
+    float freach = CombatProcedureAttackMelee_GetCurrentAttackReach();
     AnimData* panim = pattacker->GetAnimData();
-    int eanimAction = pattacker->FUN_006f7370();
-    int etargetAnimAction = ptarget->FUN_006f7370();
+    int eanimAction = pattacker->Actor_GetAnimAction();
+    int etargetAnimAction = ptarget->Actor_GetAnimAction();
     bool bfollowThrough = FUN_0054bf00(panim->GetGroup(4));
     bool brecoiling = panim->GetSequenceState(4) == 3;
     bool bpostAttack = eanimAction == 8 || eanimAction == 10;
-    bool btargetAttacking = ptarget->FUN_006fcad0();
+    bool btargetAttacking = ptarget->Actor_IsAttacking();
     bool btargetMidAttack = etargetAnimAction == 4;
     bool btargetPostAttack = etargetAnimAction == 8 || etargetAnimAction == 10;
     bool btargetInCombat = ptarget->IsInCombat();
@@ -53205,11 +53233,11 @@ void CombatProcedureAttackMelee::CombatProcedureAttackMelee_MeleeDecision()
             fattackScore += 100.0;
         if (pController->GetLastAttackTime().GetElapsedTime() > 5.0f)
             fattackScore += 100.0;
-        float fblockScore = FUN_00581ea0(pController->GetCurrentCombatStyle(), 50, 50, false, btargetAttacking);
+        float fblockScore = CombatFormulas_ChooseBlock(pController->GetCurrentCombatStyle(), 50, 50, false, btargetAttacking);
         bool btargetDown = ptarget->GetIsParalyzed() || ptarget->GetHasKnockedState() || ptarget->IsUnconscious() ||
                            ptarget->IsSleeping() || ptarget->IsRestrained();
-        TESObjectWEAP* ptargetWeap = ptarget->FUN_006f6c90();
-        if (btargetDown || !ptarget->FUN_006f6c70() || (ptargetWeap != 0 && ptargetWeap->IsRangedWeapon()))
+        TESObjectWEAP* ptargetWeap = ptarget->Actor_GetCurrentWeapon();
+        if (btargetDown || !ptarget->Actor_IsWeaponDrawn() || (ptargetWeap != 0 && ptargetWeap->IsRangedWeapon()))
             fblockScore = 0.0f;
         bool bcanAttack = (bfollowThrough && fattackScore > 0.0f) ? true : FUN_007ab510()->GetCurrentProcess()->IsReadyForAnim();
         if (!bcanAttack || !pController->FUN_00798580())
@@ -53233,13 +53261,13 @@ void CombatProcedureAttackMelee::CombatProcedureAttackMelee_MeleeDecision()
         {
             if (pController->FUN_007995a0())
             {
-                pattacker->FUN_00707830(false);
+                pattacker->Actor_SetBlock(false);
                 if (GetState() == 1)
                     SetCombatState(3);
             }
             bool bdoPowerAttack = false;
             bool bswitchAttack = false;
-            int eattack = FUN_007d4220(bfollowThrough, fdistance, freach, btargetAttacking, btargetMidAttack,
+            int eattack = CombatProcedureAttackMelee_SelectAttack(bfollowThrough, fdistance, freach, btargetAttacking, btargetMidAttack,
                                        btargetPostAttack, &bdoPowerAttack, &bswitchAttack);
             if (eattack != 0xff)
             {
@@ -53247,19 +53275,19 @@ void CombatProcedureAttackMelee::CombatProcedureAttackMelee_MeleeDecision()
                 {
                     if (bdoPowerAttack)
                     {
-                        DAT_0108c7a8->FUN_0079d080(pController, 2, 1, 0);
+                        DAT_0108c7a8->CombatDialogueManager_StartDialogue_2(pController, 2, 1, 0);
                     }
                     else
                     {
-                        DAT_0108c7a8->FUN_0079d080(pController, 2, 0, 0);
+                        DAT_0108c7a8->CombatDialogueManager_StartDialogue_2(pController, 2, 0, 0);
                     }
-                    FUN_007d31c0(eattack, bswitchAttack);
+                    CombatProcedureAttackMelee_StartAttack(eattack, bswitchAttack);
                 }
             }
         }
         else if (fblockScore > 0.0f && (fattackScore + fblockScore) > fdieRoll)
         {
-            pattacker->FUN_00707830(true);
+            pattacker->Actor_SetBlock(true);
             SetCombatState(1);
         }
         else
@@ -53787,12 +53815,12 @@ struct VatsCam {
     int id70;
     int GetFirstModifier() const { return m_field34; }
     int GetImageModifier() const { return id70; }
-    bool FUN_005084e0();
+    bool BGSCameraShot_IsInitialized();
     void BGSCameraShot_FreeCamera();
     void BGSCameraShot_Update(float t);
     void FUN_005080b0(void* p);
     void FUN_005081d0(void* p);
-    void FUN_00507cd0(void* a, int b);
+    void BGSCameraShot_InitCamera(void* a, int b);
 };
 
 struct VatsExtra {
@@ -53842,13 +53870,13 @@ struct VatsActor : VirtualTarget {
     char b110, b111, b112, b113, b114, b115, b116, b117, b118;
     char flag119;
     int FUN_00887da0();
-    int FUN_006f7370();
+    int Actor_GetAnimAction();
     HighProc* Actor_GetAnimation();
     bool Actor_GetWantWeaponDrawn();
     void Actor_SetWantWeaponDrawn(bool v);
-    void* FUN_006f6c90();
-    void FUN_006f6120(int code, float value);
-    void FUN_00775430(int v);
+    void* Actor_GetCurrentWeapon();
+    void Actor_RestoreActorValue(int code, float value);
+    void PlayerCharacter_SetFirstPerson(int v);
     void FUN_0076dcb0(int a, bool b);
 };
 
@@ -53870,11 +53898,11 @@ struct HighProc {
     struct IdleRef { LinkObj* ptr; LinkObj* Get() const { return ptr; } };
     IdleRef link118;
     void FUN_00434470(int z);
-    void FUN_00460ed0(TagObj* tag, int n);
+    void Animation_SpecialIdleQueue(TagObj* tag, int n);
 };
 
 struct TagObj {
-    int FUN_00552a10();
+    int TESIdleForm_GetIdleAnimGroupSection();
 };
 
 struct LinkObj {
@@ -53906,8 +53934,8 @@ struct BodyPart {
 };
 struct AnimNode {
     BodyPart** FUN_005429f0();
-    BodyPart* FUN_00542a20(int index);
-    BodyPart* FUN_00542a00(int limb);
+    BodyPart* BGSBodyPartData_GetBodyPart_2(int index);
+    BodyPart* BGSBodyPartData_GetBodyPart(int limb);
 };
 
 struct RbOut {
@@ -53984,29 +54012,29 @@ struct VatsMgr {
 
     VatsShot* GetItem() const { return shot; }
     __forceinline bool IsEmpty() const { return !link && !shot; }
-    bool FUN_007cf4a0();
+    bool VATS_UseNextCamera();
     void FUN_007cf180(VatsShot* s);
     void VATS_SetLastProjectile(int z);
-    void FUN_007d00e0(VatsShot* s);
-    void FUN_007d02e0(VatsShot* s);
+    void VATS_UpdateMeleeAttack(VatsShot* s);
+    void VATS_UpdateCurrentCameraAction(VatsShot* s);
     bool FUN_007cf990(VatsShot* s);
     void FUN_007cff00();
-    void FUN_007cfb90(int z);
-    void FUN_007d0630();
+    void VATS_SetMode(int z);
+    void VATS_ClearCommandList();
     void VATS_Update();
 };
 
 
-struct VatsTimingLocal { void FUN_007cf5f0(InitOwner*); };
+struct VatsTimingLocal { void VATS_UpdateVATSLight(InitOwner*); };
 
 
-bool __cdecl FUN_005a19b0(unsigned kind);
+bool __cdecl ActionPoints_IsAttackAction(unsigned kind);
 bool __cdecl FUN_005a19f0(unsigned kind);
 bool __cdecl FUN_0054bf30(unsigned short w);
 void* __cdecl FUN_00470720(void* a, const char* b);
 ImageMod* __cdecl ImageSpaceModifierInstanceForm_Trigger(int a, float b, int c);
 
-void __cdecl FUN_00543420(int code, void* a, void* b, void* c, float* out);
+void __cdecl BGSEntryPoint_HandleEntryPoint(int code, void* a, void* b, void* c, float* out);
 
 __forceinline VatsActor* Player() {
     return (VatsActor*)DAT_0107a104;
@@ -54035,13 +54063,13 @@ void VatsMgr::VATS_Update() {
         bool final = false;
         DAT_0108d014 = (InitOwner*)y->form;
 
-        if (this->cam && this->cam->FUN_005084e0() && this->timer18 > 0.0f) {
+        if (this->cam && this->cam->BGSCameraShot_IsInitialized() && this->timer18 > 0.0f) {
             this->timer18 -= DAT_01090bac / DAT_00f7544c;
             if (this->timer18 < 0.0f) {
                 this->timer18 = 0.0f;
                 bool more = true;
                 while (more && DAT_0108d000 > this->cam->index38)
-                    more = static_cast<a404_7cf4a0::Task*>(static_cast<void*>(this))->FUN_007cf4a0();
+                    more = static_cast<a404_7cf4a0::Task*>(static_cast<void*>(this))->VATS_UseNextCamera();
             }
         } else {
             if (this->cam && y != (VatsShot*)DAT_0108d144) {
@@ -54093,7 +54121,7 @@ void VatsMgr::VATS_Update() {
             }
             if (this->slot) {
                 if (final) {
-                    if (!static_cast<a404_7cf4a0::Task*>(static_cast<void*>(this))->FUN_007cf4a0()) {
+                    if (!static_cast<a404_7cf4a0::Task*>(static_cast<void*>(this))->VATS_UseNextCamera()) {
                         if (DAT_0108d034 == DAT_0108d030 && y->byte06)
                             y->byte08 = 0;
                         else
@@ -54104,13 +54132,13 @@ void VatsMgr::VATS_Update() {
                     if (this->cam && this->cam->GetDuration() > this->timer18)
                         this->timer18 = this->cam->GetDuration();
                     if (this->cam && this->cam->IsPlayerShot())
-                        Player()->FUN_00775430(1);
+                        Player()->PlayerCharacter_SetFirstPerson(1);
                     else
                         DAT_0108d01b = 1;
                 }
             }
             if (built)
-                this->FUN_007d00e0(y);
+                this->VATS_UpdateMeleeAttack(y);
             DAT_0108d144 = y;
             if (1 < DAT_0108d140)
                 DAT_0108d140 = 0;
@@ -54120,29 +54148,29 @@ void VatsMgr::VATS_Update() {
         if (this->tag24) {
             if (!b || b->tag2C != this->tag24 || (b->count08 >= 2 && !b->live18)) {
                 int hit;
-                hit = this->tag24->FUN_00552a10();
-                ((VatsActor*)DAT_0108d034)->Actor_GetAnimation()->FUN_00460ed0(this->tag24, hit);
+                hit = this->tag24->TESIdleForm_GetIdleAnimGroupSection();
+                ((VatsActor*)DAT_0108d034)->Actor_GetAnimation()->Animation_SpecialIdleQueue(this->tag24, hit);
             }
         }
 
         if (this->cam) {
-            if (!this->cam->FUN_005084e0()) {
-                this->FUN_007d02e0(y);
+            if (!this->cam->BGSCameraShot_IsInitialized()) {
+                this->VATS_UpdateCurrentCameraAction(y);
                 if (this->cam && (DAT_0108d000 >= this->cam->index38 || this->cam->index38 == 3)) {
                     float a;
                     a = this->cam->time54;
                     this->timer14 = a;
                     if (a <= 0.001f) {
-                        this->timer14 = *DAT_00f5fdd4.FUN_00401eb0();
+                        this->timer14 = *DAT_00f5fdd4.Setting_GetFloat();
                         DAT_0108d020 = 0.0f;
                     }
-                    if (*DAT_00f5fde0.FUN_00401eb0() > this->timer18)
-                        this->timer18 = *DAT_00f5fde0.FUN_00401eb0();
+                    if (*DAT_00f5fde0.Setting_GetFloat() > this->timer18)
+                        this->timer18 = *DAT_00f5fde0.Setting_GetFloat();
 
                     if (y->form && this->cam->kind3C)
-                        this->cam->FUN_00507cd0(y->form, DAT_0108d010);
+                        this->cam->BGSCameraShot_InitCamera(y->form, DAT_0108d010);
                     else
-                        this->cam->FUN_00507cd0(DAT_0108d034, DAT_0108d010);
+                        this->cam->BGSCameraShot_InitCamera(DAT_0108d034, DAT_0108d010);
 
                     HighProc* selectedTarget = ((VatsActor*)DAT_0108d034)->Actor_GetAnimation();
                     int fromPair = ((LimbNode*)selectedTarget->node0C)->FUN_00434470(0);
@@ -54164,7 +54192,7 @@ void VatsMgr::VATS_Update() {
                             BodyPart* hp2;
                             fromProc->FUN_005429f0();
                             if (y->extra14->id10 != -1) {
-                                hp2 = fromProc->FUN_00542a20(y->m_field10);
+                                hp2 = fromProc->BGSBodyPartData_GetBodyPart_2(y->m_field10);
                                 if (hp2) {
                                     if (form->FUN_004e8270(y->extra14->id10)) {
                                         void* rootNode = (void*)((VirtualTarget*)form->actor60)->slot6c8(y->extra14->id10);
@@ -54180,7 +54208,7 @@ void VatsMgr::VATS_Update() {
                             }
                         fallback:
                             BodyPart* shown;
-                            shown = fromProc->FUN_00542a00(0);
+                            shown = fromProc->BGSBodyPartData_GetBodyPart(0);
                             if (shown)
                                 limb = FUN_00470720(who, shown->GetTargetName());
                         }
@@ -54246,15 +54274,15 @@ void VatsMgr::VATS_Update() {
                     int id = c->GetImageModifier();
                     if (this->image28) {
                         int mod = c->GetFirstModifier();
-                        this->image28->ImageSpaceModifierInstanceForm_StartTransition(mod, *DAT_00f5fdf8.FUN_00401eb0(), 1.0f, id);
+                        this->image28->ImageSpaceModifierInstanceForm_StartTransition(mod, *DAT_00f5fdf8.Setting_GetFloat(), 1.0f, id);
                     } else {
                         ImageMod* got = ImageSpaceModifierInstanceForm_Trigger(c->GetFirstModifier(), 1.0f, id);
                         this->image28 = got;
                         if (got)
                             got->flags18 |= 1;
                     }
-                    if (this->cam && !this->cam->FUN_005084e0())
-                        static_cast<a404_7cf4a0::Task*>(static_cast<void*>(this))->FUN_007cf4a0();
+                    if (this->cam && !this->cam->BGSCameraShot_IsInitialized())
+                        static_cast<a404_7cf4a0::Task*>(static_cast<void*>(this))->VATS_UseNextCamera();
                 }
             }
 
@@ -54266,15 +54294,15 @@ void VatsMgr::VATS_Update() {
             if (DAT_0108d020 > ((SettingView*)&DAT_00f5fdd4)->value && this->mode) {
                 if ((DAT_0108d028 == 0.0f || !IsEmpty())
                     && (IsEmpty() || GetItem()->kind != 0xf)) {
-                    this->FUN_007d0630();
+                    this->VATS_ClearCommandList();
                     DAT_0108d028 = DAT_00f5fe08;
                     ((CamFx*)&DAT_01090ba0)->BSTimer_SetGlobalTimeMultiplier(1.0f, 0);
                 }
             }
 
-            if (this->cam && this->cam->FUN_005084e0()) {
+            if (this->cam && this->cam->BGSCameraShot_IsInitialized()) {
                 if (DAT_0108d01b) {
-                    Player()->FUN_00775430(0);
+                    Player()->PlayerCharacter_SetFirstPerson(0);
                     DAT_0108d01b = 0;
                 }
                 this->cam->BGSCameraShot_Update(DAT_0108d01c);
@@ -54285,16 +54313,16 @@ void VatsMgr::VATS_Update() {
                 float x = DAT_01071978;
                 if (x > 0.5f)
                     x = 1.0f - x;
-                this->rb2C->value0C = *DAT_00f5fe10.FUN_00401eb0() * x;
+                this->rb2C->value0C = *DAT_00f5fe10.Setting_GetFloat() * x;
             } else {
                 ((CamFx*)&DAT_01090ba0)->BSTimer_SetGlobalTimeMultiplier(1.0f, 0);
             }
         }
 
         float recoil = 0.0f;
-        if (FUN_005a19b0(y->kind)) {
+        if (ActionPoints_IsAttackAction(y->kind)) {
             if (!this->FUN_007cf990(y) && !FUN_005a19f0(y->kind) && y->kind != 6
-                && Player()->FUN_006f7370() != 9) {
+                && Player()->Actor_GetAnimAction() != 9) {
                 queue->FUN_00be9590(6);
                 DAT_0108d02c = 1;
             } else {
@@ -54304,8 +54332,8 @@ void VatsMgr::VATS_Update() {
                 bool removeCommand = false;
                 if (!this->cam || this->timer18 == 0.0f) {
                     if (this->FUN_007cf990(y)) {
-                        this->FUN_007d02e0(y);
-                        if (((VatsActor*)DAT_0108d034)->FUN_006f7370() == -1 || FUN_0054bf30(((VatsActor*)DAT_0108d034)->Actor_GetAnimation()->GetGroup(4)))
+                        this->VATS_UpdateCurrentCameraAction(y);
+                        if (((VatsActor*)DAT_0108d034)->Actor_GetAnimAction() == -1 || FUN_0054bf30(((VatsActor*)DAT_0108d034)->Actor_GetAnimation()->GetGroup(4)))
                             removeCommand = true;
                     } else if (!this->ref20) {
                         removeCommand = true;
@@ -54317,20 +54345,20 @@ void VatsMgr::VATS_Update() {
                 }
             }
         } else if (DAT_0108d01a) {
-            if (((VatsActor*)DAT_0108d034)->FUN_006f7370() == -1) {
+            if (((VatsActor*)DAT_0108d034)->Actor_GetAnimAction() == -1) {
                 recoil = y->time20;
                     this->FUN_007cff00();
             }
         } else {
             switch (y->kind) {
             case 13:
-                if (((VatsActor*)DAT_0108d034)->FUN_006f7370() == -1) {
+                if (((VatsActor*)DAT_0108d034)->Actor_GetAnimAction() == -1) {
                     ((VatsActor*)DAT_0108d034)->Actor_SetWantWeaponDrawn(!((VatsActor*)DAT_0108d034)->Actor_GetWantWeaponDrawn());
                     DAT_0108d01a = 1;
                 }
                 break;
             case 9:
-                if (((VatsActor*)DAT_0108d034)->FUN_006f7370() == -1) {
+                if (((VatsActor*)DAT_0108d034)->Actor_GetAnimAction() == -1) {
                     ReturnedNode* fromForm = (ReturnedNode*)((VirtualTarget*)proc)->slot148();
                     if (fromForm) {
                         fromForm = (ReturnedNode*)((VirtualTarget*)proc)->slot148();
@@ -54342,7 +54370,7 @@ void VatsMgr::VATS_Update() {
                 break;
             case 10:
             case 11:
-                if (((VatsActor*)DAT_0108d034)->FUN_006f7370() == -1) {
+                if (((VatsActor*)DAT_0108d034)->Actor_GetAnimAction() == -1) {
                     if (!((VirtualTarget*)DAT_0108d034)->slot234() &&
                         !((VirtualTarget*)DAT_0108d034)->slot22c(0) &&
                         !((VirtualTarget*)DAT_0108d034)->slot230() &&
@@ -54371,38 +54399,38 @@ void VatsMgr::VATS_Update() {
             if (DAT_0108d028 <= 0.0f) {
                 ((CamFx*)&DAT_01090ba0)->BSTimer_SetGlobalTimeMultiplier(1.0f, 0);
 
-                if (DAT_0108d034 == DAT_0108d030 || ((VatsActor*)DAT_0108d034)->FUN_006f7370() == -1 || ((VatsActor*)DAT_0108d034)->FUN_006f7370() == 7 || ((VatsActor*)DAT_0108d034)->FUN_006f7370() == 9) {
-                    this->FUN_007cfb90(0);
+                if (DAT_0108d034 == DAT_0108d030 || ((VatsActor*)DAT_0108d034)->Actor_GetAnimAction() == -1 || ((VatsActor*)DAT_0108d034)->Actor_GetAnimAction() == 7 || ((VatsActor*)DAT_0108d034)->Actor_GetAnimAction() == 9) {
+                    this->VATS_SetMode(0);
                     if (this->counter3C > 0) {
                         float node = 0.0f;
-                        void* rec = Player()->FUN_006f6c90();
+                        void* rec = Player()->Actor_GetCurrentWeapon();
                         if (rec == 0)
                             rec = ::DAT_01071694;
-                        FUN_00543420(0x23, Player(), rec, Player(), &node);
+                        BGSEntryPoint_HandleEntryPoint(0x23, Player(), rec, Player(), &node);
                         if (node > 0.0f)
-                            Player()->FUN_006f6120(0xc, node);
+                            Player()->Actor_RestoreActorValue(0xc, node);
                         this->counter3C = 0;
                     }
                     DAT_0108d028 = 0.0f;
                 }
             } else {
                 DAT_0108d01c += ((CamFx*)&DAT_01090ba0)->GetDelta() / DAT_00f7544c;
-                if (this->cam && this->cam->FUN_005084e0())
+                if (this->cam && this->cam->BGSCameraShot_IsInitialized())
                     this->cam->BGSCameraShot_Update(DAT_0108d01c);
                 if (DAT_01071970)
                     ((CamFx*)&DAT_01090ba0)->BSTimer_SetGlobalTimeMultiplier(0.0001f, 0);
-                else if (this->cam && this->cam->FUN_005084e0())
+                else if (this->cam && this->cam->BGSCameraShot_IsInitialized())
                     ((CamFx*)&DAT_01090ba0)->BSTimer_SetGlobalTimeMultiplier(this->cam->speed50, 0);
                 else
                     ((CamFx*)&DAT_01090ba0)->BSTimer_SetGlobalTimeMultiplier(1.0f, 0);
-                if (DAT_0108d02c && Player()->FUN_006f7370() != 9) {
+                if (DAT_0108d02c && Player()->Actor_GetAnimAction() != 9) {
                     ((VatsRoot*)DAT_0107a0d4)->FUN_006e4eb0()->FUN_00be9590(6);
                 }
             }
         }
     }
     if (DAT_0108d014 && this->mode)
-        ((VatsTimingLocal*)&::DAT_0108d098)->FUN_007cf5f0(DAT_0108d014);
+        ((VatsTimingLocal*)&::DAT_0108d098)->VATS_UpdateVATSLight(DAT_0108d014);
 }
 
 }
@@ -54429,7 +54457,7 @@ struct WorldLocation
     Point& GetPosition() { return position; }
     Space* GetSpace() const { return space; }
     float BGSWorldLocation_GetDistanceSquared(const WorldLocation&);
-    void FUN_004c0d50(Cell**, World**);
+    void BGSWorldLocation_GetCellOrWorld(Cell**, World**);
 };
 
 struct Timestamp
@@ -54649,14 +54677,14 @@ struct Actor
     World* FUN_004e8880();
     WorldLocation TESObjectREFR_GetWorldLocation();
     void FUN_006f8bf0(PathingRequest*, const Point&, Space*, float, int);
-    void FUN_006f8ba0(PathingRequest*, const Point&, Cell*, World*, float, int);
+    void Actor_BuildRequest(PathingRequest*, const Point&, Cell*, World*, float, int);
     bool FUN_00702d60(PathingRequest*);
     bool FUN_0045c200();
     bool FUN_006f8d60();
     bool FUN_006f8c60();
-    void FUN_006f8ce0();
+    void Actor_StopMoving();
     bool FUN_006f8d70();
-    bool FUN_006f8d90();
+    bool Actor_IsWaitingOnPath();
     bool FUN_006f8b80(Point*);
     void FUN_006f8cf0();
 };
@@ -54689,10 +54717,10 @@ struct CombatState
     bool HasLOS() const { return hasLOS; }
     void OnPathFailed() { lastDodgeDirection = -1; }
     bool FUN_007abe40(Point*);
-    bool FUN_007ae4a0(const WorldLocation&, int, int);
-    bool FUN_007b28c0(DodgeLocation*, int, int, float, float);
-    bool FUN_007b0d40(const Point&, Space*, int, int);
-    void FUN_007ae580(const WorldLocation&);
+    bool CombatState_CheckMovement(const WorldLocation&, int, int);
+    bool FindBestDodgeLocation(DodgeLocation*, int, int, float, float);
+    bool CombatState_CheckMovement_2(const Point&, Space*, int, int);
+    void CombatState_AddUnreachableLocation(const WorldLocation&);
 };
 
 struct Controller
@@ -54742,22 +54770,22 @@ struct EngageProc
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
     void FUN_007ab550(const Point*, bool);
-    void FUN_007ab530(int);
-    void FUN_007ab540();
-    bool FUN_007d8b20(bool);
-    bool FUN_007d88a0();
+    void CombatProcedure_SetMoveMode(int);
+    void CombatProcedure_ClearMoveMode();
+    bool CombatProcedureEngageTarget_CreateOptimalLocationPath(bool);
+    bool CombatProcedureEngageTarget_CanAttackerSneak();
     void Fail(const char* message) { failure = message; status = 1; }
-    void FUN_007d91b0();
+    void CombatProcedureEngageTarget_Update();
 };
 
 float __cdecl FUN_0044a330(float, float);
 bool __cdecl FUN_00491770(float);
-void __cdecl FUN_007b9530(Controller*, Weapon*, float*, float*, float*);
-bool __cdecl FUN_005f1540(World*, Cell*, const Point&, Point*);
-bool __cdecl FUN_007b9aa0(Actor*, Actor*, const Point&, const Point&, int, int);
+void __cdecl CombatUtilities_ComputeOptimalWeaponRanges(Controller*, Weapon*, float*, float*, float*);
+bool __cdecl Pathing_FindClosestPointOnNavmesh(World*, Cell*, const Point&, Point*);
+bool __cdecl CombatUtilities_CalculateLOS(Actor*, Actor*, const Point&, const Point&, int, int);
 
 // pdb: CombatProcedureEngageTarget::Update | CombatProcedureEngageTarget.obj | fnv360_0822_retail, vtable, medium
-void EngageProc::FUN_007d91b0()
+void EngageProc::CombatProcedureEngageTarget_Update()
 {
     Actor* attacker = FUN_007ab510();
     Actor* target = CombatProcedure_GetTarget();
@@ -54778,7 +54806,7 @@ void EngageProc::FUN_007d91b0()
     }
     float oldMin = minRange;
     float oldMax = maxRange;
-    FUN_007b9530(controller, controller->GetWeapon(), &minRange, &maxRange, &absoluteRange);
+    CombatUtilities_ComputeOptimalWeaponRanges(controller, controller->GetWeapon(), &minRange, &maxRange, &absoluteRange);
     bool changed = false;
     if (oldMin != minRange || oldMax != maxRange)
     {
@@ -54800,7 +54828,7 @@ void EngageProc::FUN_007d91b0()
     case 1:
     case 2: {
         if (combat->GetLastSeen().Elapsed() > 0.5 && distSq < 262144.0 &&
-            combat->FUN_007ae4a0(targetLoc, 1, 0))
+            combat->CombatState_CheckMovement(targetLoc, 1, 0))
         {
             PathingRequest req;
             attacker->FUN_006f8bf0(
@@ -54808,7 +54836,7 @@ void EngageProc::FUN_007d91b0()
             if (attacker->FUN_00702d60(&req))
             {
                 destination = targetLoc;
-                FUN_007ab530(1);
+                CombatProcedure_SetMoveMode(1);
                 state = 5;
                 return;
             }
@@ -54837,12 +54865,12 @@ void EngageProc::FUN_007d91b0()
                 hadLOS = combat->HasLOS();
                 dodgeTimer.Reset();
                 PathingRequest req2;
-                attacker->FUN_006f8ba0(&req2, dodgeStart,
+                attacker->Actor_BuildRequest(&req2, dodgeStart,
                                        attacker->GetCell(), attacker->FUN_004e8880(),
                                        0.0f, 0);
                 if (attacker->FUN_00702d60(&req2))
                 {
-                    FUN_007ab530(1);
+                    CombatProcedure_SetMoveMode(1);
                     state = 7;
                     return;
                 }
@@ -54857,7 +54885,7 @@ void EngageProc::FUN_007d91b0()
             }
             if (holdTimer.FUN_0073bc30() || holdTimer.start.Elapsed() > threshold)
             {
-                if (FUN_007d8b20(outsideAbsolute))
+                if (CombatProcedureEngageTarget_CreateOptimalLocationPath(outsideAbsolute))
                 {
                     if (tooFar)
                     {
@@ -54873,10 +54901,10 @@ void EngageProc::FUN_007d91b0()
                 {
                     DodgeLocation search;
                     float dodgeDist = FUN_0044a330(128.0f, 256.0f);
-                    if (combat->FUN_007b28c0(&search, tooFar ? 4 : 8, 0, dodgeDist, 24.0f))
+                    if (combat->FindBestDodgeLocation(&search, tooFar ? 4 : 8, 0, dodgeDist, 24.0f))
                     {
                         PathingRequest req34;
-                        attacker->FUN_006f8ba0(
+                        attacker->Actor_BuildRequest(
                             &req34, search.GetPoint(),
                             attacker->GetCell(), attacker->FUN_004e8880(), 16.0f, 0);
                         Point dir = req34.GetOrigin().GetLocation();
@@ -54886,14 +54914,14 @@ void EngageProc::FUN_007d91b0()
                             Fail("Cannot setup path to dodge location");
                             return;
                         }
-                        FUN_007ab530(1);
+                        CombatProcedure_SetMoveMode(1);
                         state = 6;
                         return;
                     }
                 }
                 else
                 {
-                    if (combat->FUN_007ae4a0(targetLoc, 1, 0))
+                    if (combat->CombatState_CheckMovement(targetLoc, 1, 0))
                     {
                         PathingRequest req4;
                         attacker->FUN_006f8bf0(
@@ -54904,7 +54932,7 @@ void EngageProc::FUN_007d91b0()
                             return;
                         }
                         destination = targetLoc;
-                        FUN_007ab530(3);
+                        CombatProcedure_SetMoveMode(3);
                         state = 8;
                         return;
                     }
@@ -54912,14 +54940,14 @@ void EngageProc::FUN_007d91b0()
                     {
                         Cell* targetCell = 0;
                         World* targetWorld = 0;
-                        targetLoc.FUN_004c0d50(&targetCell, &targetWorld);
+                        targetLoc.BGSWorldLocation_GetCellOrWorld(&targetCell, &targetWorld);
                         Point navPoint;
-                        if (FUN_005f1540(targetWorld, targetCell, targetLoc.GetPosition(), &navPoint))
+                        if (Pathing_FindClosestPointOnNavmesh(targetWorld, targetCell, targetLoc.GetPosition(), &navPoint))
                         {
-                            if (combat->FUN_007b0d40(navPoint, targetLoc.GetSpace(), 1, 0))
+                            if (combat->CombatState_CheckMovement_2(navPoint, targetLoc.GetSpace(), 1, 0))
                             {
                                 PathingRequest req5;
-                                attacker->FUN_006f8ba0(
+                                attacker->Actor_BuildRequest(
                                     &req5, *reinterpret_cast<const Point*>(&navPoint),
                                     targetCell, targetWorld, 128.0f, 0);
                                 if (!attacker->FUN_00702d60(&req5))
@@ -54929,7 +54957,7 @@ void EngageProc::FUN_007d91b0()
                                 }
                                 destination.position = navPoint;
                                 destination.space = targetLoc.GetSpace();
-                                FUN_007ab530(3);
+                                CombatProcedure_SetMoveMode(3);
                                 state = 8;
                                 return;
                             }
@@ -54960,10 +54988,10 @@ void EngageProc::FUN_007d91b0()
                 }
                 dodgeTimer.Reset();
                 DodgeLocation search2;
-                if (combat->FUN_007b28c0(&search2, 3, 0, dist, 24.0f))
+                if (combat->FindBestDodgeLocation(&search2, 3, 0, dist, 24.0f))
                 {
                     PathingRequest req62;
-                    attacker->FUN_006f8ba0(
+                    attacker->Actor_BuildRequest(
                         &req62, search2.GetPoint(),
                         attacker->GetCell(), attacker->FUN_004e8880(), 16.0f, 0);
                     Point dir2 = req62.GetOrigin().GetLocation();
@@ -54975,12 +55003,12 @@ void EngageProc::FUN_007d91b0()
                     }
                     checkLOS = true;
                     dodgeStart = attacker->GetPos();
-                    FUN_007ab530(1);
+                    CombatProcedure_SetMoveMode(1);
                     state = 7;
                     return;
                 }
             }
-            if (FUN_007d88a0())
+            if (CombatProcedureEngageTarget_CanAttackerSneak())
             {
                 bool moving = attacker->FUN_0045c200();
                 if (moving)
@@ -54991,13 +55019,13 @@ void EngageProc::FUN_007d91b0()
                     }
                     else
                     {
-                        FUN_007ab540();
+                        CombatProcedure_ClearMoveMode();
                         state = 1;
                     }
                 }
                 else
                 {
-                    FUN_007ab530(2);
+                    CombatProcedure_SetMoveMode(2);
                     state = 2;
                 }
             }
@@ -55033,16 +55061,16 @@ void EngageProc::FUN_007d91b0()
             }
             else if (dodgeTimer.FUN_0073bc30())
             {
-                attacker->FUN_006f8ce0();
+                attacker->Actor_StopMoving();
                 hadLOS = false;
                 dodgeTimer.Reset();
             }
         }
         if (attacker->FUN_006f8d70())
         {
-            if (FUN_007d88a0() && FUN_00491770(0.5f))
+            if (CombatProcedureEngageTarget_CanAttackerSneak() && FUN_00491770(0.5f))
             {
-                FUN_007ab530(2);
+                CombatProcedure_SetMoveMode(2);
                 state = 2;
             }
             else
@@ -55070,7 +55098,7 @@ void EngageProc::FUN_007d91b0()
                 }
                 else
                 {
-                    combat->FUN_007ae580(destination);
+                    combat->CombatState_AddUnreachableLocation(destination);
                     if (state == 8)
                     {
                         done = true;
@@ -55127,17 +55155,17 @@ void EngageProc::FUN_007d91b0()
         }
         if (state == 3 || state == 4)
         {
-            if (!done && fallbackState == 0 && !attacker->FUN_006f8d90())
+            if (!done && fallbackState == 0 && !attacker->Actor_IsWaitingOnPath())
             {
                 fallbackState = 1;
                 Point fallbackPos;
                 if (attacker->FUN_006f8b80(&fallbackPos))
                 {
-                    if (!combat->FUN_007b0d40(fallbackPos, attackerLoc.GetSpace(), 0, 0))
+                    if (!combat->CombatState_CheckMovement_2(fallbackPos, attackerLoc.GetSpace(), 0, 0))
                     {
                         fallbackState = -1;
                     }
-                    else if (!FUN_007b9aa0(attacker, target, fallbackPos, target->GetPos(), 0, -1))
+                    else if (!CombatUtilities_CalculateLOS(attacker, target, fallbackPos, target->GetPos(), 0, -1))
                     {
                         fallbackState = -2;
                     }
@@ -55152,7 +55180,7 @@ void EngageProc::FUN_007d91b0()
             if (!done)
             {
                 float moved = targetLoc.BGSWorldLocation_GetDistanceSquared(lastTarget);
-                if ((changed || moved > 65536.0) && FUN_007d8b20(outsideAbsolute))
+                if ((changed || moved > 65536.0) && CombatProcedureEngageTarget_CreateOptimalLocationPath(outsideAbsolute))
                 {
                     return;
                 }
@@ -55166,14 +55194,14 @@ void EngageProc::FUN_007d91b0()
             }
             else
             {
-                attacker->FUN_006f8ce0();
+                attacker->Actor_StopMoving();
             }
         }
         if (attacker->FUN_006f8d70() || done)
         {
-            if (FUN_007d88a0() && FUN_00491770(0.5f))
+            if (CombatProcedureEngageTarget_CanAttackerSneak() && FUN_00491770(0.5f))
             {
-                FUN_007ab530(2);
+                CombatProcedure_SetMoveMode(2);
                 state = 2;
             }
             else
@@ -55288,11 +55316,11 @@ struct CombatProcedureAttackRanged
 
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    void FUN_007d74e0(DebugText*, int, int);
+    void CombatProcedureAttackRanged_DisplayDebugText(DebugText*, int, int);
 };
 
 void __cdecl CombatUtilities_GetAngleToProjectedPoint(NiPoint3*, Actor*, NiPoint3);
-float __cdecl FUN_00475910(float);
+float __cdecl ClampAngle_2(float);
 float __cdecl GetAngleDelta(float, float, float*);
 
 inline bool Different(const NiPoint3& a, const NiPoint3& b)
@@ -55302,7 +55330,7 @@ inline bool Different(const NiPoint3& a, const NiPoint3& b)
 
 // pdb: CombatProcedureAttackRanged::DisplayDebugText | CombatProcedureAttackRanged.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void CombatProcedureAttackRanged::FUN_007d74e0(DebugText* display, int location, int justify)
+void CombatProcedureAttackRanged::CombatProcedureAttackRanged_DisplayDebugText(DebugText* display, int location, int justify)
 {
     Actor* attacker = FUN_007ab510();
     switch (state)
@@ -55343,7 +55371,7 @@ void CombatProcedureAttackRanged::FUN_007d74e0(DebugText* display, int location,
         NiPoint3 rot;
         CombatUtilities_GetAngleToProjectedPoint(&rot, attacker, targetedPoint);
         float heading = attacker->MobileObject_GetActualHeading();
-        rot.z = FUN_00475910(rot.z);
+        rot.z = ClampAngle_2(rot.z);
         float direction = 0.0f;
         float delta = (float)fabs(GetAngleDelta(heading, rot.z, &direction));
         float firingArc = weapon->GetFiringArc();
@@ -55378,7 +55406,7 @@ struct WorldLocation
 {
     Point position;
     Space* space;
-    float FUN_004c0e20(const WorldLocation&) const;
+    float BGSWorldLocation_GetDistance(const WorldLocation&) const;
 };
 
 struct Actor
@@ -55431,12 +55459,12 @@ struct CombatProcedureEngageTarget
     Timestamp lastFailed;
 
     Actor* CombatProcedure_GetTarget();
-    void FUN_007d8e30(Output* apDebugText, int aeLocation, int aeJustify);
+    void CombatProcedureEngageTarget_DisplayDebugText(Output* apDebugText, int aeLocation, int aeJustify);
 };
 
 // pdb: CombatProcedureEngageTarget::DisplayDebugText | CombatProcedureEngageTarget.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void CombatProcedureEngageTarget::FUN_007d8e30(Output* apDebugText, int aeLocation, int aeJustify)
+void CombatProcedureEngageTarget::CombatProcedureEngageTarget_DisplayDebugText(Output* apDebugText, int aeLocation, int aeJustify)
 {
     Actor* target = CombatProcedure_GetTarget();
     switch (state)
@@ -55458,7 +55486,7 @@ void CombatProcedureEngageTarget::FUN_007d8e30(Output* apDebugText, int aeLocati
         if (target)
         {
             WorldLocation location = target->TESObjectREFR_GetWorldLocation();
-            apDebugText->Print(aeLocation, aeJustify, "Target movement distance: %.2f/%.2f", location.FUN_004c0e20(lastTarget), 256.0);
+            apDebugText->Print(aeLocation, aeJustify, "Target movement distance: %.2f/%.2f", location.BGSWorldLocation_GetDistance(lastTarget), 256.0);
         }
         break;
     case 4:
@@ -55467,7 +55495,7 @@ void CombatProcedureEngageTarget::FUN_007d8e30(Output* apDebugText, int aeLocati
         if (target)
         {
             WorldLocation location = target->TESObjectREFR_GetWorldLocation();
-            apDebugText->Print(aeLocation, aeJustify, "Target movement distance: %.2f/%.2f", location.FUN_004c0e20(lastTarget), 256.0);
+            apDebugText->Print(aeLocation, aeJustify, "Target movement distance: %.2f/%.2f", location.BGSWorldLocation_GetDistance(lastTarget), 256.0);
         }
         break;
     case 5:
@@ -55554,7 +55582,7 @@ struct Reference {
     virtual void slot1d0(); virtual void slot1d4(); virtual void slot1d8(); virtual void slot1dc();
     virtual void slot1e0(); virtual void slot1e4(); virtual void slot1e8(); virtual void slot1ec();
     virtual void slot1f0(); virtual const NiPoint3& GetPos() const;
-    void* FUN_004e8810();
+    void* TESObjectREFR_GetSpace();
 };
 
 struct WorldLocation {
@@ -55635,12 +55663,12 @@ struct CombatProcedureSearch {
     Reference* searchDoor;
 
     Reference* FUN_007ab510();
-    void FUN_007dc4d0(Output* out, int location, int justify);
+    void CombatProcedureSearch_DisplayDebugText(Output* out, int location, int justify);
 };
 
 // pdb: CombatProcedureSearch::DisplayDebugText | CombatProcedureSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apDebugText, aeLocation, aeJustify
-void CombatProcedureSearch::FUN_007dc4d0(Output* out, int location, int justify)
+void CombatProcedureSearch::CombatProcedureSearch_DisplayDebugText(Output* out, int location, int justify)
 {
     Reference* attacker = FUN_007ab510();
     CombatGroup* group = controller->Group();
@@ -55679,7 +55707,7 @@ void CombatProcedureSearch::FUN_007dc4d0(Output* out, int location, int justify)
         out->Print(location, justify, "SEARCH_STATE_LOOKING_AROUND_NEW_SPACE");
         out->Print(location, justify, "Looking Timer: %.02f/%.02f", looking.Elapsed(), looking.Duration());
         if (group->AreaUpdate().StartTime() < looking.StartTime() &&
-            group->FUN_007dc240().GetSpace() != attacker->FUN_004e8810())
+            group->FUN_007dc240().GetSpace() != attacker->TESObjectREFR_GetSpace())
             out->Print(location, justify, "Search Area Update Timer: %.02f/%.02f",
                        group->AreaUpdate().Elapsed(), group->AreaUpdate().Duration());
         break;
@@ -55755,9 +55783,9 @@ struct PathingLocation {
     PathingLocation(const WorldLocation&);       // 005fd6d0
     ~PathingLocation() { vtable = DAT_00dc4dc0; }
     void FUN_005fc480(const PathingLocation&);
-    void FUN_005fda30(int);
+    void PathingLocation_ResolveNavMeshInfo(int);
     bool FUN_005fc750();
-    bool FUN_005fc8b0(MeshPtr*);
+    bool PathingLocation_GetNavMesh(MeshPtr*);
     Vec Position() const { return point; }
 };
 struct Graph {
@@ -55787,7 +55815,7 @@ struct LocationArray {
     unsigned int capacity, size;
     LocationArray() : vtable(DAT_00dbe764), data(0), capacity(0), size(0) {}
     ~LocationArray();      // 004652c0
-    void FUN_005bb9a0(LocationArray*);
+    void BSSimpleArray_CopyTo(LocationArray*);
 };
 
 struct RequestData {
@@ -55805,7 +55833,7 @@ struct RequestData {
     void SetUseSoft(bool v) { useSoft = v; }
     void SetDestination(const PathingLocation& loc) { destination.FUN_005fc480(loc); }
     void SetNoDestination() { destination.flags |= 2; }
-    void FUN_00600aa0(Actor*);
+    void PathingRequest_SetOrigin(Actor*);
 };
 struct Request : RequestData {
     Request();           // 00600eb0
@@ -55829,7 +55857,7 @@ struct LOSRequest : RequestData {
         }
     }
     void FUN_00603080(Vec center, float distance);
-    void SetIgnoreLocations(LocationArray& other) { other.FUN_005bb9a0(&ignore); }
+    void SetIgnoreLocations(LocationArray& other) { other.BSSimpleArray_CopyTo(&ignore); }
 };
 
 struct BaseData {
@@ -55848,7 +55876,7 @@ struct TeleportData {
 };
 struct Door {
     WorldLocation TESObjectREFR_GetWorldLocation();
-    void* FUN_004e8810();
+    void* TESObjectREFR_GetSpace();
     const Vec& FUN_004e7580();
     const Vec& TESObjectREFR_GetLinkedDoorTeleportRotation();
     TeleportData* TESObjectREFR_GetTeleport();
@@ -55894,13 +55922,13 @@ struct Actor {
     void FUN_006f8bf0(RequestData*, const Vec&, void*, float, int);
     bool FUN_00702d60(Request*);
     bool FUN_006f9650(LOSRequest*);
-    void* FUN_004e8810();
+    void* TESObjectREFR_GetSpace();
     WorldLocation TESObjectREFR_GetWorldLocation();
     bool FUN_006f8d60();
     bool FUN_006f8c60();
     PathingLocation* FUN_006f8c90();
     bool FUN_006f8d70();
-    void FUN_006f8ce0();
+    void Actor_StopMoving();
     void FUN_006f9cf0();
     void Actor_FadeIn();
     float FUN_006f9d10();
@@ -55922,9 +55950,9 @@ struct CombatState {
     unsigned int field90, field94, field98, field9c, fielda0, fielda4;
     unsigned int fielda8, fieldac, fieldb0, fieldb4, fieldb8;
     LocationTarget* locationTarget;
-    bool FUN_007ae4a0(const WorldLocation&, int, int);
-    float FUN_007ac8e0();
-    void FUN_007ae580(const WorldLocation&);
+    bool CombatState_CheckMovement(const WorldLocation&, int, int);
+    float CombatState_GetLocationTargetDistance();
+    void CombatState_AddUnreachableLocation(const WorldLocation&);
 };
 struct Timer {
     float start, duration;
@@ -55952,14 +55980,14 @@ struct CombatGroup {
     unsigned int field120, field124, field128, field12c, field130;
     bool wantUpdate;
     bool IsSearching() const { return searching > 0; }
-    InvestigationPoint* FUN_0079e700(Actor*, int, int);
-    Door* FUN_0079e880(Actor*, float, int);
-    void FUN_0079ea70(Door*);
+    InvestigationPoint* CombatGroup_FindSearchLocation(Actor*, int, int);
+    Door* CombatGroup_FindSearchDoor(Actor*, float, int);
+    void CombatGroup_ReserveSearchDoor(Door*);
     WorldLocation FUN_007dc240();
     bool FUN_007a4aa0(Actor*, LocationArray*);
-    void FUN_007a0540(const WorldLocation&);
-    void FUN_0079ea30(Door*);
-    void FUN_0079e9f0(Door*);
+    void CombatGroup_InvestigatedSearchLocation(const WorldLocation&);
+    void CombatGroup_FailedToInvestigateSearchDoor(Door*);
+    void CombatGroup_InvestigatedSearchDoor(Door*);
 };
 struct Controller {
     unsigned int field00, field04, field08, field0c, field10, field14;
@@ -55980,8 +56008,8 @@ struct Controller {
     unsigned int field130, field134, field138, field13c, field140;
     int secondaryItem;
 };
-float FUN_00475910(float);
-bool FUN_005f2730(PathingLocation*, const Vec&, int, int);
+float ClampAngle_2(float);
+bool Pathing_CheckLineOfSight_3(PathingLocation*, const Vec&, int, int);
 
 struct CombatProcedureSearch {
     void** vtable;
@@ -55994,13 +56022,13 @@ struct CombatProcedureSearch {
     Door* searchDoor;
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
-    void FUN_007ab530(int);
+    void CombatProcedure_SetMoveMode(int);
     void Fail(const char* message) { reason = message; status = 1; }
-    void FUN_007dc8b0();
+    void CombatProcedureSearch_Update();
 };
 
 // pdb: CombatProcedureSearch::Update | CombatProcedureSearch.obj | fnv360_0822_retail, vtable, medium
-void CombatProcedureSearch::FUN_007dc8b0()
+void CombatProcedureSearch::CombatProcedureSearch_Update()
 {
     Actor* actor = FUN_007ab510();
     CombatProcedure_GetTarget();
@@ -56021,7 +56049,7 @@ void CombatProcedureSearch::FUN_007dc8b0()
         searchDoor = 0;
         if (group->IsSearching())
         {
-            InvestigationPoint* point = group->FUN_0079e700(actor, 0, 0);
+            InvestigationPoint* point = group->CombatGroup_FindSearchLocation(actor, 0, 0);
             if (point && point->FUN_0079df70() > 30.0)
             {
                 Request req;
@@ -56033,19 +56061,19 @@ void CombatProcedureSearch::FUN_007dc8b0()
                     break;
                 }
                 state = 1;
-                checkDestination.Start(*DAT_00f5f930.FUN_00401eb0());
+                checkDestination.Start(*DAT_00f5f930.Setting_GetFloat());
                 investigate = *point;
             }
             else
             {
-                Door* door = group->FUN_0079e880(
-                    actor, processLevel == 0 ? *DAT_00f5f93c.FUN_00401eb0() : *DAT_00f5f954.FUN_00401eb0(), 1);
+                Door* door = group->CombatGroup_FindSearchDoor(
+                    actor, processLevel == 0 ? *DAT_00f5f93c.Setting_GetFloat() : *DAT_00f5f954.Setting_GetFloat(), 1);
                 if (door)
                 {
                     Request req;
-                    actor->FUN_006f8bf0(&req, door->FUN_004e7580(), door->FUN_004e8810(), 0.0f, 0);
+                    actor->FUN_006f8bf0(&req, door->FUN_004e7580(), door->TESObjectREFR_GetSpace(), 0.0f, 0);
                     Vec rot = door->TESObjectREFR_GetLinkedDoorTeleportRotation();
-                    req.SetTargetAngle(FUN_00475910(rot.z - 3.1415927410125732));
+                    req.SetTargetAngle(ClampAngle_2(rot.z - 3.1415927410125732));
                     if (!actor->FUN_00702d60(&req))
                     {
                         Fail("Cannot setup path to search door");
@@ -56053,18 +56081,18 @@ void CombatProcedureSearch::FUN_007dc8b0()
                     }
                     state = 2;
                     searchDoor = door;
-                    group->FUN_0079ea70(door);
+                    group->CombatGroup_ReserveSearchDoor(door);
                 }
                 else
                 {
                     WorldLocation center = group->FUN_007dc240();
-                    if (graph == 0 || center.Space() != actor->FUN_004e8810())
+                    if (graph == 0 || center.Space() != actor->TESObjectREFR_GetSpace())
                     {
                         WorldLocation world = actor->TESObjectREFR_GetWorldLocation();
                         if (world.BGSWorldLocation_GetDistanceSquared(center) > 16384.0f)
                         {
                             Request req;
-                            if (combatState->FUN_007ae4a0(center, 1, 0))
+                            if (combatState->CombatState_CheckMovement(center, 1, 0))
                             {
                                 actor->FUN_006f8bf0(&req, center.Position(), center.Space(), 128.0f, 0);
                                 if (!actor->FUN_00702d60(&req))
@@ -56090,7 +56118,7 @@ void CombatProcedureSearch::FUN_007dc8b0()
                             break;
                         }
                         LOSRequest losReq;
-                        losReq.FUN_00600aa0(actor);
+                        losReq.PathingRequest_SetOrigin(actor);
                         if (actor->IsCreature())
                         {
                             losReq.cantOpenDoors = actor->base->data.CantOpenDoors();
@@ -56102,9 +56130,9 @@ void CombatProcedureSearch::FUN_007dc8b0()
                                                locationTarget->kind == 3))
                         {
                             losReq.FUN_00603080(locationTarget->location.Position(),
-                                                combatState->FUN_007ac8e0());
+                                                combatState->CombatState_GetLocationTargetDistance());
                         }
-                        if (point && point->Space() == actor->FUN_004e8810())
+                        if (point && point->Space() == actor->TESObjectREFR_GetSpace())
                         {
                             losReq.SetDestination(PathingLocation(point->Position(), actor));
                         }
@@ -56121,13 +56149,13 @@ void CombatProcedureSearch::FUN_007dc8b0()
                             break;
                         }
                         group->searchingMember = actor;
-                        checkDestination.Start(*DAT_00f5f90c.FUN_00401eb0());
+                        checkDestination.Start(*DAT_00f5f90c.Setting_GetFloat());
                         state = 3;
-                        checkSearchDoor.Start(*DAT_00f5f960.FUN_00401eb0());
+                        checkSearchDoor.Start(*DAT_00f5f960.Setting_GetFloat());
                     }
                 }
             }
-            FUN_007ab530(1);
+            CombatProcedure_SetMoveMode(1);
         }
         break;
 
@@ -56137,7 +56165,7 @@ void CombatProcedureSearch::FUN_007dc8b0()
         {
             if (!actor->FUN_006f8c60())
             {
-                combatState->FUN_007ae580(investigate);
+                combatState->CombatState_AddUnreachableLocation(investigate);
             }
             Fail(actor->FUN_006f8c60() ? "Pathing failed while moving to destination"
                                        : "Path Building failed to destination");
@@ -56149,23 +56177,23 @@ void CombatProcedureSearch::FUN_007dc8b0()
             {
                 WorldLocation world = actor->TESObjectREFR_GetWorldLocation();
                 if (world.BGSWorldLocation_GetDistanceSquared(investigate) <
-                    *DAT_00f5f918.FUN_00401eb0() * *DAT_00f5f918.FUN_00401eb0())
+                    *DAT_00f5f918.Setting_GetFloat() * *DAT_00f5f918.Setting_GetFloat())
                 {
                     PathingLocation investigationPath(investigate);
-                    if (FUN_005f2730(&investigationPath, world.Position(), 0, 0))
+                    if (Pathing_CheckLineOfSight_3(&investigationPath, world.Position(), 0, 0))
                     {
                         forceComplete = true;
                     }
                 }
-                checkDestination.Start(*DAT_00f5f924.FUN_00401eb0());
+                checkDestination.Start(*DAT_00f5f924.Setting_GetFloat());
             }
             if (forceComplete || actor->FUN_006f8d70())
             {
                 if (forceComplete)
                 {
-                    actor->FUN_006f8ce0();
+                    actor->Actor_StopMoving();
                 }
-                group->FUN_007a0540(investigate);
+                group->CombatGroup_InvestigatedSearchLocation(investigate);
                 state = 6;
                 looking.Start(1.0f);
             }
@@ -56177,8 +56205,8 @@ void CombatProcedureSearch::FUN_007dc8b0()
         {
             if (!actor->FUN_006f8c60() && searchDoor)
             {
-                combatState->FUN_007ae580(searchDoor->TESObjectREFR_GetWorldLocation());
-                group->FUN_0079ea30(searchDoor);
+                combatState->CombatState_AddUnreachableLocation(searchDoor->TESObjectREFR_GetWorldLocation());
+                group->CombatGroup_FailedToInvestigateSearchDoor(searchDoor);
             }
             Fail(actor->FUN_006f8c60() ? "Pathing failed while moving to search door"
                                        : "Path Building failed to search door");
@@ -56188,7 +56216,7 @@ void CombatProcedureSearch::FUN_007dc8b0()
         {
             if (searchDoor)
             {
-                group->FUN_0079e9f0(searchDoor);
+                group->CombatGroup_InvestigatedSearchDoor(searchDoor);
                 if (!processLevel)
                 {
                     actor->FUN_006f9cf0();
@@ -56230,7 +56258,7 @@ void CombatProcedureSearch::FUN_007dc8b0()
                 PathingLocation* failedDestination = actor->FUN_006f8c90();
                 if (failedDestination && graph)
                 {
-                    failedDestination->FUN_005fda30(0);
+                    failedDestination->PathingLocation_ResolveNavMeshInfo(0);
                     graph->FUN_005ff0c0(failedDestination, 1);
                     group->wantUpdate = true;
                 }
@@ -56241,17 +56269,17 @@ void CombatProcedureSearch::FUN_007dc8b0()
         }
         if (checkSearchDoor.FUN_0073bc30() && !processLevel)
         {
-            checkSearchDoor.Start(*DAT_00f5f960.FUN_00401eb0());
-            Door* door = group->FUN_0079e880(actor, *DAT_00f5f948.FUN_00401eb0(), 1);
+            checkSearchDoor.Start(*DAT_00f5f960.Setting_GetFloat());
+            Door* door = group->CombatGroup_FindSearchDoor(actor, *DAT_00f5f948.Setting_GetFloat(), 1);
             if (door)
             {
                 Request req;
-                actor->FUN_006f8bf0(&req, door->FUN_004e7580(), door->FUN_004e8810(), 0.0f, 0);
+                actor->FUN_006f8bf0(&req, door->FUN_004e7580(), door->TESObjectREFR_GetSpace(), 0.0f, 0);
                 if (actor->FUN_00702d60(&req))
                 {
                     state = 2;
                     searchDoor = door;
-                    group->FUN_0079ea70(door);
+                    group->CombatGroup_ReserveSearchDoor(door);
                     break;
                 }
             }
@@ -56265,32 +56293,32 @@ void CombatProcedureSearch::FUN_007dc8b0()
                 {
                     Vec vDiff = actor->GetPos() - destination.Position();
                     float dist = vDiff.FUN_0046c090();
-                    if (dist < *DAT_00f5f8e8.FUN_00401eb0() * *DAT_00f5f8e8.FUN_00401eb0())
+                    if (dist < *DAT_00f5f8e8.Setting_GetFloat() * *DAT_00f5f8e8.Setting_GetFloat())
                     {
-                        destination.FUN_005fda30(0);
+                        destination.PathingLocation_ResolveNavMeshInfo(0);
                         if (destination.FUN_005fc750() && graph->FUN_005fe7b0(&destination))
                         {
                             forceComplete = true;
                             MeshPtr navMesh;
-                            if (destination.FUN_005fc8b0(&navMesh))
+                            if (destination.PathingLocation_GetNavMesh(&navMesh))
                             {
                                 unsigned char neighbors = navMesh->FUN_005f1460(destination.triangle);
-                                if ((neighbors == 1 && dist > *DAT_00f5f900.FUN_00401eb0() *
-                                                   *DAT_00f5f900.FUN_00401eb0()) ||
-                                    (neighbors == 2 && dist > *DAT_00f5f8f4.FUN_00401eb0() *
-                                                   *DAT_00f5f8f4.FUN_00401eb0()))
+                                if ((neighbors == 1 && dist > *DAT_00f5f900.Setting_GetFloat() *
+                                                   *DAT_00f5f900.Setting_GetFloat()) ||
+                                    (neighbors == 2 && dist > *DAT_00f5f8f4.Setting_GetFloat() *
+                                                   *DAT_00f5f8f4.Setting_GetFloat()))
                                 {
                                     forceComplete = false;
                                 }
                             }
                             if (forceComplete)
                             {
-                                actor->FUN_006f8ce0();
+                                actor->Actor_StopMoving();
                             }
                         }
                     }
                 }
-                checkDestination.Start(*DAT_00f5f90c.FUN_00401eb0());
+                checkDestination.Start(*DAT_00f5f90c.Setting_GetFloat());
             }
             if (forceComplete || actor->FUN_006f8d70())
             {
@@ -56307,7 +56335,7 @@ void CombatProcedureSearch::FUN_007dc8b0()
             if (searchDoor)
             {
                 Vec rot = searchDoor->TESObjectREFR_GetLinkedDoorTeleportRotation();
-                actor->FUN_004e8750(FUN_00475910(rot.z));
+                actor->FUN_004e8750(ClampAngle_2(rot.z));
             }
             state = 5;
         }
@@ -56334,7 +56362,7 @@ void CombatProcedureSearch::FUN_007dc8b0()
     case 7:
         if (group->lastSearchAreaUpdate.start < looking.start)
         {
-            if (group->FUN_007dc240().Space() != actor->FUN_004e8810())
+            if (group->FUN_007dc240().Space() != actor->TESObjectREFR_GetSpace())
             {
                 break;
             }
@@ -56373,7 +56401,7 @@ struct Point : ::NiPoint3 {
     }
     float SquaredLength() const { return x*x + y*y + z*z; }
     float FUN_00432bd0() const;
-    bool FUN_00914770(const ::NiPoint3&) const;
+    bool NiPoint3_OperatorNotEquals(const ::NiPoint3&) const;
     bool FUN_00914730(const ::NiPoint3&) const;
 };
 
@@ -56384,8 +56412,8 @@ struct Timer {
     void Start(float seconds) { start = DAT_0108cba0; duration = seconds; }
     void Reset() { duration = 0.0f; }
 };
-struct Explosion { float FUN_0044afd0(); };
-struct Group { float FUN_0054bb40(int); };
+struct Explosion { float BGSExplosion_GetRadiusBSUnits(); };
+struct Group { float TESAnimGroup_GetTime(int); };
 struct Sequence {
     Group* GetGroup() const { return group; }
     unsigned int unk000, unk004, unk008, unk00c, unk010, unk014;
@@ -56418,7 +56446,7 @@ struct SequenceMap {
     unsigned int bucketCount;
     Entry** buckets;
 
-    bool FUN_0045c6e0(unsigned short key, SequenceBase*& result) const {
+    bool NiTMapBase_GetAt(unsigned short key, SequenceBase*& result) const {
         unsigned int index = Hash(key);
         Entry* entry = buckets[index];
         while (entry) {
@@ -56870,9 +56898,9 @@ struct Actor {
     unsigned int unk04c, unk050, unk054, unk058, unk05c;
     Process* process;
     Process* GetProcess() const { return process; }
-    bool FUN_006fcad0();
+    bool Actor_IsAttacking();
     bool FUN_006f8d80();
-    bool FUN_0070e560(unsigned int);
+    bool Actor_QueueAttack(unsigned int);
 };
 
 struct Projectile {
@@ -57000,10 +57028,10 @@ struct Controller {
     bool FUN_00799ef0();
 };
 
-struct Manager { void FUN_0079d080(Controller*, int, int, int); };
-struct World { bool FUN_007a83a0(Actor*, Explosion*, Point*, float); };
-bool FUN_007ba460(Actor*, const Point*, float, float);
-void FUN_007b9530(Controller*, Weapon*, float*, float*, float*);
+struct Manager { void CombatDialogueManager_StartDialogue_2(Controller*, int, int, int); };
+struct World { bool CombatManager_CheckExplosionAttack(Actor*, Explosion*, Point*, float); };
+bool CombatUtilities_IsTargetWithinFiringArc(Actor*, const Point*, float, float);
+void CombatUtilities_ComputeOptimalWeaponRanges(Controller*, Weapon*, float*, float*, float*);
 int TESAnimGroup_GetType(unsigned short);
 bool FUN_0054bf30(unsigned short);
 void FUN_007b7d60(Point*, Actor*);
@@ -57023,18 +57051,18 @@ struct CombatProcedureAttackRanged {
     Actor* FUN_007ab510();
     Actor* CombatProcedure_GetTarget();
     void Fail(const char* reason) { failureReason = reason; status = 1; }
-    Point* FUN_007d65e0(Point*, int);
+    Point* CombatProcedureAttackRanged_CalculateTargetedPoint(Point*, int);
     void FUN_007d65a0();
-    void FUN_007d6560(bool);
+    void CombatProcedureAttackRanged_StartFiring(bool);
     void FUN_007ab550(const Point&, unsigned char);
-    void FUN_007ab580();
+    void CombatProcedure_ClearLookAtTarget();
     bool FUN_007d6710();
-    void FUN_007d68f0();
+    void CombatProcedureAttackRanged_Update();
 };
 
-void FUN_007b9e10(Point*, Actor*, Actor*, int, Projectile*, float, int);
+void CombatUtilities_GetProjectedPointForTarget_3(Point*, Actor*, Actor*, int, Projectile*, float, int);
 
-Point* CombatProcedureAttackRanged::FUN_007d65e0(Point* __restrict out, int part)
+Point* CombatProcedureAttackRanged::CombatProcedureAttackRanged_CalculateTargetedPoint(Point* __restrict out, int part)
 {
     Actor* target = CombatProcedure_GetTarget();
     if (!target) {
@@ -57043,13 +57071,13 @@ Point* CombatProcedureAttackRanged::FUN_007d65e0(Point* __restrict out, int part
     }
     Projectile* projectile = controller->GetWeapon()->GetProjectile();
     Point pos;
-    FUN_007b9e10(&pos, FUN_007ab510(), target, part, projectile, 0.0f, 0);
+    CombatUtilities_GetProjectedPointForTarget_3(&pos, FUN_007ab510(), target, part, projectile, 0.0f, 0);
     *out = pos;
     return out;
 }
 
 // pdb: CombatProcedureAttackRanged::Update | CombatProcedureAttackRanged.obj | fnv360_0822_retail, vtable_prefix, medium
-void CombatProcedureAttackRanged::FUN_007d68f0()
+void CombatProcedureAttackRanged::CombatProcedureAttackRanged_Update()
 {
     Actor* actor = FUN_007ab510();
     Actor* target = CombatProcedure_GetTarget();
@@ -57065,7 +57093,7 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
     }
     float targetingFOV = controller->GetStyle()->GetFOV();
     if (targetingFOV > 0.0 && target &&
-        !FUN_007ba460(actor, target->GetPosition(), float(targetingFOV * 0.01745329238474369), 6.2831854820251465f))
+        !CombatUtilities_IsTargetWithinFiringArc(actor, target->GetPosition(), float(targetingFOV * 0.01745329238474369), 6.2831854820251465f))
     {
         Fail("Target outside targeting FOV");
         return;
@@ -57074,8 +57102,8 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
     bool automatic = weapon->IsAutomatic();
     bool burstWeapon = automatic || weapon->IsBurst();
     Point destination;
-    FUN_007d65e0(&destination, 0);
-    bool ready = actor->GetProcess()->IsReady() || actor->FUN_006fcad0();
+    CombatProcedureAttackRanged_CalculateTargetedPoint(&destination, 0);
+    bool ready = actor->GetProcess()->IsReady() || actor->Actor_IsAttacking();
     if (controller->FUN_00799ef0())
         ready = false;
     if (eState != 0 && !ready)
@@ -57088,7 +57116,7 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
         float minRange = 0.0f;
         float idealRange = 0.0f;
         float maxRange = 0.0f;
-        FUN_007b9530(controller, weapon, &minRange, &idealRange, &maxRange);
+        CombatUtilities_ComputeOptimalWeaponRanges(controller, weapon, &minRange, &idealRange, &maxRange);
         Point targetPosition = destination;
         if (target)
             targetPosition.z = target->GetPosition()->z;
@@ -57108,16 +57136,16 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
             {
                 if (!FiringTimer.FUN_00798330() && combatState->AimDirection().Heading() != -3.4028234663852886e38)
                 {
-                    float duration = *DAT_00f5f5ac.FUN_00401eb0();
+                    float duration = *DAT_00f5f5ac.Setting_GetFloat();
                     unsigned short group = animation->GetGroup(4);
                     if (TESAnimGroup_GetType(group) == 80 || TESAnimGroup_GetType(group) == 86)
                     {
                         SequenceBase* sequence;
-                        if (animation->GetMap()->FUN_0045c6e0(group, sequence))
+                        if (animation->GetMap()->NiTMapBase_GetAt(group, sequence))
                         {
                             Group* animGroup = sequence->GetControllerSequence(-1)->GetGroup();
-                            float start = animGroup->FUN_0054bb40(0);
-                            float end = animGroup->FUN_0054bb40(1);
+                            float start = animGroup->TESAnimGroup_GetTime(0);
+                            float end = animGroup->TESAnimGroup_GetTime(1);
                             duration += end - start;
                         }
                     }
@@ -57126,7 +57154,7 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
                 if (FiringTimer.FUN_00798330() && FiringTimer.FUN_0073bc30())
                 {
                     FUN_007d65a0();
-                    CooldownTimer.Start(*DAT_00f5f5b8.FUN_00401eb0());
+                    CooldownTimer.Start(*DAT_00f5f5b8.Setting_GetFloat());
                     eState = 2;
                 }
             }
@@ -57135,13 +57163,13 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
             if (CooldownTimer.FUN_0073bc30())
             {
                 combatState->RefreshState();
-                FUN_007d6560(automatic);
+                CombatProcedureAttackRanged_StartFiring(automatic);
                 eState = 1;
             }
             break;
         default:
             SuppressiveFireTimer.Reset();
-            FUN_007d6560(automatic);
+            CombatProcedureAttackRanged_StartFiring(automatic);
             eState = 1;
             break;
         }
@@ -57151,14 +57179,14 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
         switch (eState)
         {
         case 1:
-            FUN_007d6560(automatic);
+            CombatProcedureAttackRanged_StartFiring(automatic);
             eState = 3;
             SuppressiveFireTimer.Start(2.0f);
             break;
         case 2:
             if (CooldownTimer.FUN_0073bc30())
             {
-                FUN_007d6560(automatic);
+                CombatProcedureAttackRanged_StartFiring(automatic);
                 eState = 3;
                 SuppressiveFireTimer.Start(2.0f);
             }
@@ -57173,14 +57201,14 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
         case 0:
             if (ready && !SuppressiveFireTimer.FUN_0073bc30())
             {
-                FUN_007d6560(automatic);
+                CombatProcedureAttackRanged_StartFiring(automatic);
                 eState = 3;
             }
             break;
         }
     }
     if (target && combatState->FUN_00798410())
-        DAT_0108c7a8->FUN_0079d080(controller, 2, 0, 0);
+        DAT_0108c7a8->CombatDialogueManager_StartDialogue_2(controller, 2, 0, 0);
     bool outsideRange = false;
     if (target)
     {
@@ -57193,8 +57221,8 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
     {
         float angle = float(weapon->GetArc() * 0.01745329238474369);
         if (!actor->FUN_006f8d80())
-            angle *= *DAT_00f5f768.FUN_00401eb0();
-        if (TargetedPoint.FUN_00914770(::DAT_0108ec68) && FUN_007ba460(actor, &TargetedPoint, angle, 3.4028234663852886e38f))
+            angle *= *DAT_00f5f768.Setting_GetFloat();
+        if (TargetedPoint.NiPoint3_OperatorNotEquals(::DAT_0108ec68) && CombatUtilities_IsTargetWithinFiringArc(actor, &TargetedPoint, angle, 3.4028234663852886e38f))
             controller->SetAim(4);
         else
             controller->SetAim(0);
@@ -57203,18 +57231,18 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
     {
         if (target && !combatState->InCover() && (combatState->Active() || (combatState->FUN_007ab970() && combatState->FUN_00798410())))
         {
-            if (TargetedPoint.FUN_00914770(::DAT_0108ec68) || combatState->FUN_007abe40(&TargetedPoint))
+            if (TargetedPoint.NiPoint3_OperatorNotEquals(::DAT_0108ec68) || combatState->FUN_007abe40(&TargetedPoint))
                 FUN_007ab550(TargetedPoint, 2);
             else
-                FUN_007ab580();
+                CombatProcedure_ClearLookAtTarget();
         }
         else
-            FUN_007ab580();
+            CombatProcedure_ClearLookAtTarget();
         return;
     }
     if (TargetedPoint.FUN_00914730(::DAT_0108ec68))
         TargetedPoint = destination;
-    if (TargetedPoint.FUN_00914770(::DAT_0108ec68))
+    if (TargetedPoint.NiPoint3_OperatorNotEquals(::DAT_0108ec68))
         FUN_007ab550(TargetedPoint, 4);
     if (eState == 2)
         return;
@@ -57278,7 +57306,7 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
                 if (explosive)
                 {
                     Point hitDelta = hitPoint - destination;
-                    float radius = explosive->FUN_0044afd0();
+                    float radius = explosive->BGSExplosion_GetRadiusBSUnits();
                     if (hitDelta.FUN_00432bd0() <= radius)
                         canFirePastHit = true;
                 }
@@ -57317,11 +57345,11 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
         if (hit)
             impact = hitPoint;
         float travel = FUN_007b8fc0(projectile, firingLocation, impact, 0, 0.0f);
-        if (!DAT_0108c988->FUN_007a83a0(actor, explosion, &impact, travel))
+        if (!DAT_0108c988->CombatManager_CheckExplosionAttack(actor, explosion, &impact, travel))
         {
             fire = false;
             if (!ExplosiveProjectileBlockedTimer.FUN_00798330())
-                ExplosiveProjectileBlockedTimer.Start(*DAT_00f5f3d8.FUN_00401eb0());
+                ExplosiveProjectileBlockedTimer.Start(*DAT_00f5f3d8.Setting_GetFloat());
             else if (ExplosiveProjectileBlockedTimer.FUN_0073bc30())
                 controller->GetState()->SetExplosion(explosion);
         }
@@ -57364,7 +57392,7 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
             break;
         }
         actor->GetProcess()->SetAttackFlag(shotsToFire);
-        bool attacked = actor->FUN_0070e560(attack);
+        bool attacked = actor->Actor_QueueAttack(attack);
         if (attacked && !automatic)
         {
             float minDelay = weapon->GetMinDelay() * controller->GetStyle()->GetMinMult();
@@ -57372,7 +57400,7 @@ void CombatProcedureAttackRanged::FUN_007d68f0()
             FireDelayTimer.Start(FUN_0044a330(minDelay, maxDelay));
         }
         if (explosion && CombatUtilities_IsDangerousExplosion(explosion))
-            DAT_0108c7a8->FUN_0079d080(controller, 2, 4, 1);
+            DAT_0108c7a8->CombatDialogueManager_StartDialogue_2(controller, 2, 4, 1);
     }
 }
 }

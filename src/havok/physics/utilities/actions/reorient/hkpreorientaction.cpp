@@ -149,7 +149,7 @@ struct FNVAction
     unsigned int userData;
     const char* name;
     void* entity;
-    void FUN_00d2b260(void* entity, unsigned int option);
+    void hkpUnaryAction_Constructor(void* entity, unsigned int option);
 };
 extern int DAT_010e6834;
 struct FUN_00e444f0 : FNVAction
@@ -161,12 +161,12 @@ struct FUN_00e444f0 : FNVAction
     float damping;
     FUN_00e444f0(void* entity, const __m128* rotation, const __m128* up, float strengthValue, float dampingValue);
 };
-// Initializes the action by calling FUN_00d2b260, setting the vtable, and copying rotation, up, strength, and damping values from the arguments.
+// Initializes the action by calling hkpUnaryAction_Constructor, setting the vtable, and copying rotation, up, strength, and damping values from the arguments.
 // @fnv 0x00e444f0
 FUN_00e444f0::FUN_00e444f0(void* apEntity, const __m128* apRotation, const __m128* apUp, float afStrength,
                            float afDamping)
 {
-    FUN_00d2b260(apEntity, 0);
+    hkpUnaryAction_Constructor(apEntity, 0);
     vtable = &DAT_010e6834;
     rotationAxis = *apRotation;
     upAxis = *apUp;

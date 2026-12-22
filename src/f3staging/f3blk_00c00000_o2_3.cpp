@@ -11,7 +11,7 @@ extern "C" LockEntry DAT_0106bcc0[36];
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" void __cdecl FUN_00c064b8(void* p);
 // pdb: _mtdeletelocks | mlock.obj | tesv_win, call_seq, medium
-extern "C" void __cdecl FUN_00c164f4(void)
+extern "C" void __cdecl _mtdeletelocks(void)
 {
     int locknum;
     for (locknum = 0; locknum < 36; locknum++) {
@@ -63,7 +63,7 @@ extern "C" void* __cdecl FUN_00c0012e(EHRegistrationNode* pRN, FuncInfo* pFuncIn
 extern "C" void __cdecl FUN_00c09b74(EHRegistrationNode* pRN, void* pDC, FuncInfo* pFuncInfo, int targetState);
 extern "C" void __cdecl FUN_00c000e2(FRAMEINFO* pFrameInfo);
 extern "C" int __cdecl FUN_00c000c1(void* pExceptionObject);
-extern "C" void __cdecl FUN_00c09c9a(EHExceptionRecord* pExcept, unsigned char fThrowNotAllowed);
+extern "C" void __cdecl __DestructExceptionObject(EHExceptionRecord* pExcept, unsigned char fThrowNotAllowed);
 extern "C" void* __cdecl _exception_info(void);
 extern "C" int __cdecl _abnormal_termination(void);
 static int FUN_00c09c55(EXCEPTION_POINTERS_* pExPtrs)
@@ -119,7 +119,7 @@ static void* FUN_00c09dd5(EHExceptionRecord* pExcept, EHRegistrationNode* pRN, v
             && !ExceptionObjectDestroyed && continuationAddress != 0
             && FUN_00c000c1(pExcept->pExceptionObject))
         {
-            FUN_00c09c9a(pExcept, (unsigned char)_abnormal_termination());
+            __DestructExceptionObject(pExcept, (unsigned char)_abnormal_termination());
         }
     }
     return continuationAddress;
@@ -203,6 +203,7 @@ extern "C" void __cdecl FUN_00c0c532(void)
 }   // namespace f3m_00c0c532
 
 // @f3 0x00c173ab
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" void* DAT_0117a4a4;
 namespace f3m_00c173ab {
 extern "C" unsigned long __cdecl _exception_code(void);
@@ -218,7 +219,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* h, const c
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 // pdb: __crtInitCritSecAndSpinCount | mlock.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: GLock::GLock)
 // pdb params: lpCriticalSection, dwSpinCount
-extern "C" int __cdecl FUN_00c173ab(void* lpCriticalSection, unsigned long dwSpinCount)
+extern "C" int __cdecl __crtInitCritSecAndSpinCount(void* lpCriticalSection, unsigned long dwSpinCount)
 {
     int ret;
     int osplatform = 0;
@@ -323,6 +324,7 @@ extern "C" void __cdecl FUN_00c09b74(EHRegistrationNode_* pRN, DispatcherContext
 }   // namespace f3m_00c09b74
 
 // @f3 0x00c1270e
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00c1270e {
 namespace f3m_00c1270e {
 struct CritSect { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; unsigned long spinCount; };
@@ -356,10 +358,10 @@ extern "C" __declspec(dllimport) void __stdcall GetStartupInfoW(StartupInfoW* in
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileType(void* h);
 extern "C" __declspec(dllimport) void* __stdcall GetStdHandle(unsigned long n);
 extern "C" __declspec(dllimport) unsigned int __stdcall SetHandleCount(unsigned int n);
-extern "C" int __cdecl FUN_00c173ab(CritSect* cs, unsigned long spin);
+extern "C" int __cdecl __crtInitCritSecAndSpinCount(CritSect* cs, unsigned long spin);
 extern "C" void* __cdecl FUN_00c0ab7f(unsigned int num, unsigned int size);
 // pdb: _ioinit | ioinit.obj | tesv_win, uimport, low
-extern "C" int __cdecl FUN_00c1270e(void)
+extern "C" int __cdecl _ioinit(void)
 {
     StartupInfoW StartupInfo;
     int cfi_len;
@@ -428,7 +430,7 @@ extern "C" int __cdecl FUN_00c1270e(void)
                 pio = DAT_0117a660[fh >> 5] + (fh & 31);
                 pio->osfhnd = *posfhnd;
                 pio->osfile = *posfile;
-                if (!FUN_00c173ab(&pio->lock, 4000))
+                if (!__crtInitCritSecAndSpinCount(&pio->lock, 4000))
                     return -1;
                 pio->lockinitflag++;
             }
@@ -448,7 +450,7 @@ extern "C" int __cdecl FUN_00c1270e(void)
                     pio->osfile |= 0x40;
                 else if ((htype & 0xFF) == 3)
                     pio->osfile |= 0x08;
-                if (!FUN_00c173ab(&pio->lock, 4000))
+                if (!__crtInitCritSecAndSpinCount(&pio->lock, 4000))
                     return -1;
                 pio->lockinitflag++;
             }
@@ -507,7 +509,7 @@ extern "C" int __cdecl FUN_00c17470(int descriptor, const void* buffer, unsigned
 extern "C" void __cdecl FUN_00c1d511(int descriptor);
 }
 
-extern "C" int __cdecl FUN_00c1d471(int descriptor);
+extern "C" int __cdecl crt_lock_fhandle(int descriptor);
 
 // pdb: _write | write.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: fh, buf, cnt
@@ -535,7 +537,7 @@ extern "C" int __cdecl FUN_00c17a36(int fd, const void* buffer, unsigned count)
     }
 
     int result;
-    FUN_00c1d471(fd);
+    crt_lock_fhandle(fd);
     __try {
         if (DAT_0117a660[fd >> 5][fd & 31].osFlags & FileOpen) {
             result = FUN_00c17470(fd, buffer, count);
@@ -559,16 +561,16 @@ struct LockEntry { void* lock; int kind; };
 struct CritSect { void* debugInfo; long lockCount; long recursionCount; void* owningThread; void* lockSemaphore; unsigned long spinCount; };
 extern "C" LockEntry DAT_0106bcc0[36];
 extern "C" CritSect DAT_0117a330[];
-extern "C" int __cdecl FUN_00c173ab(void* cs, unsigned long spin);
+extern "C" int __cdecl __crtInitCritSecAndSpinCount(void* cs, unsigned long spin);
 // pdb: _mtinitlocks | mlock.obj | fnv360_0822_retail, caller_sim, high
-extern "C" int __cdecl FUN_00c164ab(void)
+extern "C" int __cdecl _mtinitlocks(void)
 {
     int locknum;
     int idxPrealloc = 0;
     for (locknum = 0; locknum < 36; locknum++) {
         if (DAT_0106bcc0[locknum].kind == 1) {
             DAT_0106bcc0[locknum].lock = &DAT_0117a330[idxPrealloc++];
-            if (!FUN_00c173ab(DAT_0106bcc0[locknum].lock, 4000)) {
+            if (!__crtInitCritSecAndSpinCount(DAT_0106bcc0[locknum].lock, 4000)) {
                 DAT_0106bcc0[locknum].lock = 0;
                 return 0;
             }
@@ -596,7 +598,7 @@ struct EHExceptionRecord {
 extern "C" void __stdcall FUN_00bffdf5(void* pthis, void* pmfn);
 extern "C" __declspec(noreturn) void __cdecl FUN_00c0c4e6(void);
 // pdb: __DestructExceptionObject | frame.obj | tesv_win, call_seq, medium
-extern "C" void __cdecl FUN_00c09c9a(EHExceptionRecord* pExcept, unsigned char fThrowNotAllowed)
+extern "C" void __cdecl __DestructExceptionObject(EHExceptionRecord* pExcept, unsigned char fThrowNotAllowed)
 {
     if (pExcept != 0 && pExcept->ExceptionCode == 0xe06d7363 && pExcept->pThrowInfo != 0 && pExcept->pThrowInfo->pmfnUnwind != 0) {
         __try {
@@ -626,7 +628,7 @@ struct EHExceptionRecord {
     void* pExceptionObject;
     void* pThrowInfo;
 };
-extern "C" int __cdecl FUN_00c09f71(EHExceptionRecord* pExcept, void* pRN, HandlerType* pCatch, CatchableType* pConv);
+extern "C" int __cdecl __BuildCatchObjectHelper(EHExceptionRecord* pExcept, void* pRN, HandlerType* pCatch, CatchableType* pConv);
 extern "C" void* __cdecl FUN_00c09cee(void* pThis, const PMD& pmd);
 void __stdcall FUN_00bffdf5(void* pthis, void* pmfn, void* pthat);
 void __stdcall FUN_00bffdf5(void* pthis, void* pmfn, void* pthat, int val2);
@@ -640,7 +642,7 @@ extern "C" void __cdecl FUN_00c0a0f0(EHExceptionRecord* pExcept, void* pRN, Hand
     else
         pCatchBuffer = (void**)((char*)pRN + 0xc + pCatch->dispCatchObj);
     __try {
-        switch (FUN_00c09f71(pExcept, pRN, pCatch, pConv)) {
+        switch (__BuildCatchObjectHelper(pExcept, pRN, pCatch, pConv)) {
         case 1:
             FUN_00bffdf5((char*)pCatchBuffer, pConv->copyFunction, FUN_00c09cee(pExcept->pExceptionObject, pConv->thisDisplacement));
             break;
@@ -755,7 +757,7 @@ extern "C" int* __cdecl FUN_00c02a76(void);
 extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int);
 // pdb: _msize | msize.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pblock
-extern "C" unsigned int __cdecl FUN_00c067da(void* pblock)
+extern "C" unsigned int __cdecl crt_msize(void* pblock)
 {
     unsigned int retval;
     {
@@ -898,6 +900,7 @@ extern "C" void __cdecl FUN_00c0c0f3(Tiddata* ptd, void* ptloci)
 }   // namespace f3m_00c0c0f3
 
 // @f3 0x00c07983
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" int DAT_0117b780;
 extern "C" void** DAT_0117a770;
 namespace f3m_00c07983 {
@@ -909,7 +912,7 @@ extern "C" void __cdecl FUN_00c07bcc(int i, void* s);
 extern "C" void __cdecl FUN_00c07c30(int i, void* s);
 extern "C" int __cdecl FUN_00c07941(void* s);
 // pdb: flsall | fflush.obj | fnv360_0822_retail, call_gap_sim, low
-extern "C" int __cdecl FUN_00c07983(int flushflag)
+extern "C" int __cdecl flsall(int flushflag)
 {
     int i;
     int count = 0;
@@ -967,11 +970,11 @@ extern "C" unsigned long* __cdecl FUN_00c02a89(void);
 extern "C" int* __cdecl FUN_00c02a76(void);
 extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int);
 extern "C" long __cdecl FUN_00c181d0(int fh, long pos, int mthd);
-extern "C" int __cdecl FUN_00c1d471(int fh);
+extern "C" int __cdecl crt_lock_fhandle(int fh);
 extern "C" void __cdecl FUN_00c1d511(int fh);
 // pdb: _lseek | lseek.obj | fnv360_0822_retail, call_seq, high
 // pdb params: fh, pos, mthd
-extern "C" long __cdecl FUN_00c18242(int fh, long pos, int mthd)
+extern "C" long __cdecl crt_lseek(int fh, long pos, int mthd)
 {
     long r;
     if (fh == -2) {
@@ -997,7 +1000,7 @@ extern "C" long __cdecl FUN_00c18242(int fh, long pos, int mthd)
             return -1;
         }
     }
-    FUN_00c1d471(fh);
+    crt_lock_fhandle(fh);
     __try {
         if (DAT_0117a660[fh >> 5][fh & 31].osfile & 1)
             r = FUN_00c181d0(fh, pos, mthd);
@@ -1036,11 +1039,11 @@ extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar
 extern "C" long __cdecl FUN_00c1d400(int fh);
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* h);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);
-extern "C" int __cdecl FUN_00c1d471(int fh);
+extern "C" int __cdecl crt_lock_fhandle(int fh);
 extern "C" void __cdecl FUN_00c1d511(int fh);
 // pdb: _commit | commit.obj | fnv360_0822_retail, call_seq, high
 // pdb params: filedes
-extern "C" int __cdecl FUN_00c18480(int filedes)
+extern "C" int __cdecl crt_commit(int filedes)
 {
     int retval;
     if (filedes == -2) {
@@ -1063,7 +1066,7 @@ extern "C" int __cdecl FUN_00c18480(int filedes)
             return -1;
         }
     }
-    FUN_00c1d471(filedes);
+    crt_lock_fhandle(filedes);
     __try {
         if (DAT_0117a660[filedes >> 5][filedes & 31].osfile & 1) {
             if (!FlushFileBuffers((void*)FUN_00c1d400(filedes))) {
@@ -1107,11 +1110,11 @@ extern "C" unsigned long* __cdecl FUN_00c02a89(void);
 extern "C" int* __cdecl FUN_00c02a76(void);
 extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int);
 extern "C" int __cdecl FUN_00c17b12(int fh, void* buf, unsigned cnt);
-extern "C" int __cdecl FUN_00c1d471(int fh);
+extern "C" int __cdecl crt_lock_fhandle(int fh);
 extern "C" void __cdecl FUN_00c1d511(int fh);
 // pdb: _read | read.obj | fnv360_0822_retail, call_seq, high
 // pdb params: fh, buf, cnt
-extern "C" int __cdecl FUN_00c180d3(int fh, void* buf, unsigned cnt)
+extern "C" int __cdecl crt_read(int fh, void* buf, unsigned cnt)
 {
     int r;
     if (fh == -2) {
@@ -1146,7 +1149,7 @@ extern "C" int __cdecl FUN_00c180d3(int fh, void* buf, unsigned cnt)
             return -1;
         }
     }
-    FUN_00c1d471(fh);
+    crt_lock_fhandle(fh);
     __try {
         if (DAT_0117a660[fh >> 5][fh & 31].osfile & 1)
             r = FUN_00c17b12(fh, buf, cnt);
@@ -1181,7 +1184,7 @@ extern "C" int* __cdecl FUN_00c02a76(void);
 extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int);
 // pdb: _calloc_impl | calloc_impl.obj | fnv360_0822_retail, caller, medium
 // pdb params: num, size, errno_tmp
-extern "C" void* __cdecl FUN_00c1831e(unsigned int num, unsigned int size, int* errno_tmp)
+extern "C" void* __cdecl _calloc_impl(unsigned int num, unsigned int size, int* errno_tmp)
 {
     unsigned int size_orig;
     void* pvReturn;
@@ -1245,14 +1248,14 @@ struct FILEX { FILE_ f; CritSect lock; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CritSect* cs);
 extern "C" void __cdecl FUN_00c16621(int locknum);
 extern "C" void __cdecl FUN_00c16549(int locknum);
-extern "C" int __cdecl FUN_00c1655e(int locknum);
+extern "C" int __cdecl _mtinitlocknum(int locknum);
 extern "C" void __cdecl FUN_00c07bcc(int i, void* s);
 extern "C" void __cdecl FUN_00c07c30(int i, void* s);
 extern "C" void* __cdecl FUN_00c0ab3f(unsigned int size);
-extern "C" int __cdecl FUN_00c173ab(void* cs, unsigned long spin);
+extern "C" int __cdecl __crtInitCritSecAndSpinCount(void* cs, unsigned long spin);
 extern "C" void __cdecl FUN_00c064b8(void* p);
 // pdb: _getstream | stream.obj | fnv360_0822_retail, call_gap_sim, high
-extern "C" FILE_* __cdecl FUN_00c12da8(void)
+extern "C" FILE_* __cdecl _getstream(void)
 {
     FILE_* retval = 0;
     int i;
@@ -1262,7 +1265,7 @@ extern "C" FILE_* __cdecl FUN_00c12da8(void)
             if (DAT_0117a770[i] != 0) {
                 if (!(((FILE_*)DAT_0117a770[i])->_flag & 0x83) && !(((FILE_*)DAT_0117a770[i])->_flag & 0x8000)) {
                     if (i > 2 && i < 20)
-                        if (!FUN_00c1655e(16 + i))
+                        if (!_mtinitlocknum(16 + i))
                             break;
                     FUN_00c07bcc(i, DAT_0117a770[i]);
                     if (((FILE_*)DAT_0117a770[i])->_flag & 0x83) {
@@ -1275,7 +1278,7 @@ extern "C" FILE_* __cdecl FUN_00c12da8(void)
             }
             else {
                 if ((DAT_0117a770[i] = FUN_00c0ab3f(sizeof(FILEX))) != 0) {
-                    if (!FUN_00c173ab(&(((FILEX*)DAT_0117a770[i])->lock), 4000)) {
+                    if (!__crtInitCritSecAndSpinCount(&(((FILEX*)DAT_0117a770[i])->lock), 4000)) {
                         FUN_00c064b8(DAT_0117a770[i]);
                         DAT_0117a770[i] = 0;
                         break;
@@ -1302,6 +1305,7 @@ extern "C" FILE_* __cdecl FUN_00c12da8(void)
 }   // namespace f3m_00c12da8
 
 // @f3 0x00c03bca
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00c03bca {
 
 namespace f3m_00c03bca {
@@ -1328,7 +1332,7 @@ extern "C" int __cdecl FUN_00c12649(FILE_* stream);
 extern "C" void __cdecl FUN_00c126df(int flag, FILE_* stream);
 extern "C" int __cdecl FUN_00c0d55e(FILE_* stream, const char* format, void* plocinfo, va_list ap);
 // pdb: fprintf | fprintf.obj | tesv_win, caller_sim, low
-extern "C" int __cdecl FUN_00c03bca(FILE_* str, const char* format, ...)
+extern "C" int __cdecl crt_fprintf(FILE_* str, const char* format, ...)
 {
     va_list arglist;
     FILE_* stream;
@@ -1397,15 +1401,15 @@ struct EHExceptionRecord {
     void* pThrowInfo;
 };
 typedef int (__stdcall* FARPROC_)();
-int __cdecl FUN_00c1b6ed(const void* data, unsigned int size);
-int __cdecl FUN_00c1b6ed(FARPROC_ code);
+int __cdecl _ValidateRead(const void* data, unsigned int size);
+int __cdecl _ValidateRead(FARPROC_ code);
 extern "C" void* __cdecl FUN_00c09cee(void* pThis, const PMD& pmd);
 extern "C" void* __cdecl FUN_00c01530(void* dst, const void* src, unsigned int count);
 extern "C" void __cdecl FUN_00c0c532(void);
 extern "C" __declspec(noreturn) void __cdecl FUN_00c0c4e6(void);
 // pdb: __BuildCatchObjectHelper | frame.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pExcept, pRN, pCatch, pConv
-extern "C" int __cdecl FUN_00c09f71(EHExceptionRecord* pExcept, void* pRN, HandlerType* pCatch, CatchableType* pConv)
+extern "C" int __cdecl __BuildCatchObjectHelper(EHExceptionRecord* pExcept, void* pRN, HandlerType* pCatch, CatchableType* pConv)
 {
     int retval = 0;
     if ((!pCatch->pType || !pCatch->pType->name[0]) ||
@@ -1419,14 +1423,14 @@ extern "C" int __cdecl FUN_00c09f71(EHExceptionRecord* pExcept, void* pRN, Handl
         pCatchBuffer = (void**)((char*)pRN + 0xc + pCatch->dispCatchObj);
     __try {
         if (pCatch->adjectives & 8) {
-            if (FUN_00c1b6ed(pExcept->pExceptionObject, 1) && FUN_00c1b6ed(pCatchBuffer, 1)) {
+            if (_ValidateRead(pExcept->pExceptionObject, 1) && _ValidateRead(pCatchBuffer, 1)) {
                 *pCatchBuffer = pExcept->pExceptionObject;
                 *pCatchBuffer = FUN_00c09cee(*pCatchBuffer, pConv->thisDisplacement);
             } else {
                 FUN_00c0c532();
             }
         } else if (pConv->properties & 1) {
-            if (FUN_00c1b6ed(pExcept->pExceptionObject, 1) && FUN_00c1b6ed(pCatchBuffer, 1)) {
+            if (_ValidateRead(pExcept->pExceptionObject, 1) && _ValidateRead(pCatchBuffer, 1)) {
                 FUN_00c01530(pCatchBuffer, pExcept->pExceptionObject, pConv->sizeOrOffset);
                 if (pConv->sizeOrOffset == sizeof(void*) && *pCatchBuffer != 0) {
                     *pCatchBuffer = FUN_00c09cee(*pCatchBuffer, pConv->thisDisplacement);
@@ -1436,13 +1440,13 @@ extern "C" int __cdecl FUN_00c09f71(EHExceptionRecord* pExcept, void* pRN, Handl
             }
         } else {
             if (pConv->copyFunction == 0) {
-                if (FUN_00c1b6ed(pExcept->pExceptionObject, 1) && FUN_00c1b6ed(pCatchBuffer, 1)) {
+                if (_ValidateRead(pExcept->pExceptionObject, 1) && _ValidateRead(pCatchBuffer, 1)) {
                     FUN_00c01530(pCatchBuffer, FUN_00c09cee(pExcept->pExceptionObject, pConv->thisDisplacement), pConv->sizeOrOffset);
                 } else {
                     FUN_00c0c532();
                 }
             } else {
-                if (FUN_00c1b6ed(pExcept->pExceptionObject, 1) && FUN_00c1b6ed(pCatchBuffer, 1) && FUN_00c1b6ed((FARPROC_)pConv->copyFunction)) {
+                if (_ValidateRead(pExcept->pExceptionObject, 1) && _ValidateRead(pCatchBuffer, 1) && _ValidateRead((FARPROC_)pConv->copyFunction)) {
                     retval = (pConv->properties & 4) ? 2 : 1;
                 } else {
                     FUN_00c0c532();
@@ -1483,7 +1487,7 @@ extern "C" int __cdecl FUN_00c1294e(FILE_* stream);
 extern "C" int __cdecl FUN_00c15880(FILE_* stream);
 // pdb: fgets | fgets.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: string, count, str
-extern "C" char* __cdecl FUN_00c05a70(char* string, int count, FILE_* str)
+extern "C" char* __cdecl crt_fgets(char* string, int count, FILE_* str)
 {
     FILE_* stream;
     char* pointer = string;
@@ -1573,21 +1577,21 @@ extern "C" ioinfo* DAT_0117a660[64];
 extern "C" int DAT_0117a644;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CritSect* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CritSect* cs);
-extern "C" int __cdecl FUN_00c1655e(int locknum);
+extern "C" int __cdecl _mtinitlocknum(int locknum);
 extern "C" void __cdecl FUN_00c16621(int locknum);
 extern "C" void __cdecl FUN_00c16549(int locknum);
-extern "C" int __cdecl FUN_00c173ab(void* cs, unsigned long spin);
+extern "C" int __cdecl __crtInitCritSecAndSpinCount(void* cs, unsigned long spin);
 extern "C" void* __cdecl FUN_00c0ab7f(unsigned int num, unsigned int size);
-extern "C" int __cdecl FUN_00c1d471(int fh);
+extern "C" int __cdecl crt_lock_fhandle(int fh);
 // pdb: _alloc_osfhnd | osfinfo.obj | fnv360_0822_retail, caller_sim, high
-extern "C" int __cdecl FUN_00c1d533(void)
+extern "C" int __cdecl _alloc_osfhnd(void)
 {
     int fh = -1;
     int i;
     ioinfo* pio;
     int failed = 0;
 
-    if (!FUN_00c1655e(11))
+    if (!_mtinitlocknum(11))
         return -1;
 
     FUN_00c16621(11);
@@ -1600,7 +1604,7 @@ extern "C" int __cdecl FUN_00c1d533(void)
                             FUN_00c16621(10);
                             __try {
                                 if (pio->lockinitflag == 0) {
-                                    if (!FUN_00c173ab(&(pio->lock), 4000)) {
+                                    if (!__crtInitCritSecAndSpinCount(&(pio->lock), 4000)) {
                                         failed = 1;
                                     } else {
                                         pio->lockinitflag++;
@@ -1641,7 +1645,7 @@ extern "C" int __cdecl FUN_00c1d533(void)
                     }
                     fh = i * 32;
                     DAT_0117a660[fh >> 5][fh & 31].osfile = 1;
-                    if (!FUN_00c1d471(fh)) {
+                    if (!crt_lock_fhandle(fh)) {
                         fh = -1;
                     }
                 }
@@ -1701,11 +1705,11 @@ extern "C" __declspec(dllimport) int __stdcall HeapFree(void* hHeap, unsigned lo
 extern "C" __declspec(dllimport) int __stdcall GetVersionExA(OSVERSIONINFOA_* vi);
 extern "C" __declspec(dllimport) char* __stdcall GetCommandLineA(void);
 extern "C" void __cdecl FUN_00c05d8a(int rterrnum);
-extern "C" int __cdecl FUN_00c05dae(void);
+extern "C" int __cdecl check_managed_app(void);
 extern "C" int __cdecl FUN_00c160ab(int mtflag);
 extern "C" int __cdecl FUN_00c0c362(void);
 extern "C" void __cdecl FUN_00c16008(void);
-extern "C" int __cdecl FUN_00c1270e(void);
+extern "C" int __cdecl _ioinit(void);
 extern "C" void __cdecl FUN_00c0687d(int rterrnum);
 extern "C" char* __cdecl FUN_00c15ed3(void);
 extern "C" int __cdecl FUN_00c15e1a(void);
@@ -1719,7 +1723,7 @@ extern "C" __declspec(noreturn) void __cdecl FUN_00c06b1e(int code);
 extern "C" void __cdecl FUN_00c06b3e(void);
 extern "C" int __cdecl FUN_00c159ec(unsigned long xcptnum, EXCEPTION_POINTERS_* pxcptinfoptrs);
 // pdb: __tmainCRTStartup | wincrt0.obj | tesv_win, udata, high
-extern "C" int __cdecl FUN_00c05def(void)
+extern "C" int __cdecl __tmainCRTStartup(void)
 {
     int initret;
     int mainret = 0;
@@ -1760,7 +1764,7 @@ extern "C" int __cdecl FUN_00c05def(void)
     DAT_01179b28 = winminor;
     DAT_01179b1c = osver;
 
-    managedapp = FUN_00c05dae();
+    managedapp = check_managed_app();
 
     if (!FUN_00c160ab(1))
         FUN_00c05d8a(28);
@@ -1770,7 +1774,7 @@ extern "C" int __cdecl FUN_00c05def(void)
     FUN_00c16008();
 
     __try {
-        if (FUN_00c1270e() < 0)
+        if (_ioinit() < 0)
             FUN_00c0687d(27);
         DAT_0117b798 = GetCommandLineA();
         DAT_01179b08 = FUN_00c15ed3();
@@ -1820,7 +1824,7 @@ extern "C" int DAT_0106bca8;
 extern "C" int DAT_0106bcac;
 extern "C" Tiddata* __cdecl FUN_00c0c1b2(void);
 extern "C" void* __cdecl FUN_00c0c00d(void* p);
-extern "C" void* __cdecl FUN_00c0c004(void);
+extern "C" void* __cdecl _encoded_null(void);
 extern "C" void __cdecl FUN_00c16621(int locknum);
 extern "C" void __cdecl FUN_00c16549(int locknum);
 extern "C" __declspec(noreturn) void __cdecl FUN_00c06b1e(int code);
@@ -1840,7 +1844,7 @@ static __declspec(noinline) XCPT_ACTION* __cdecl FUN_00c17196(int signum, XCPT_A
 
 // pdb: raise | winsig.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: signum
-extern "C" int __cdecl FUN_00c171d7(int signum)
+extern "C" int __cdecl crt_raise(int signum)
 {
     _PHNDLR sigact;
     _PHNDLR* psigact;
@@ -1902,7 +1906,7 @@ extern "C" int __cdecl FUN_00c171d7(int signum)
                 (ptd->_pxcptacttab + indx)->XcptAction = (_PHNDLR)0;
             }
         else
-            *psigact = (_PHNDLR)FUN_00c0c004();
+            *psigact = (_PHNDLR)_encoded_null();
     }
     __finally {
         if (siglock)
@@ -1925,6 +1929,7 @@ extern "C" int __cdecl FUN_00c171d7(int signum)
 }   // namespace f3m_00c171d7
 
 // @f3 0x00c0d14c
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00c0d14c {
 namespace f3m_00c0d14c {
 struct MbcInfo {
@@ -1998,7 +2003,7 @@ static int __cdecl FUN_00c0cef9(int codepage)
 }
 
 // pdb: _setmbcp | mbctype.obj | tesv_win, hash, low
-extern "C" int __cdecl FUN_00c0d14c(int codepage)
+extern "C" int __cdecl crt_setmbcp(int codepage)
 {
     int retcode = -1;
     MbcInfo* ptmbci;
@@ -2074,13 +2079,13 @@ extern "C" ioinfo* DAT_0117a660[];
 extern "C" int* __cdecl FUN_00c02a76(void);
 extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int);
 extern "C" void __cdecl FUN_00c1d511(int fh);
-extern "C" int __cdecl FUN_00c1d533(void);
+extern "C" int __cdecl _alloc_osfhnd(void);
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char*, unsigned long, unsigned long, void*, unsigned long, unsigned long, void*);
 
 static int __cdecl FUN_00c1d6d2(int* punlock_flag, int* pfh, const char* path, int oflag, int shflag, int pmode, int bSecure)
 {
     *pfh = -1;
-    *pfh = FUN_00c1d533();
+    *pfh = _alloc_osfhnd();
     if (*pfh == -1) {
         *FUN_00c02a76() = 24;
         return 24;
@@ -2096,7 +2101,7 @@ static int __cdecl FUN_00c1d6d2(int* punlock_flag, int* pfh, const char* path, i
 
 // pdb: _sopen_helper | open.obj | fnv360_0822_retail, call_seq, high
 // pdb params: path, oflag, shflag, pmode, pfh, bSecure
-extern "C" int __cdecl FUN_00c1de2b(const char* path, int oflag, int shflag, int pmode, int* pfh, int bSecure)
+extern "C" int __cdecl _sopen_helper(const char* path, int oflag, int shflag, int pmode, int* pfh, int bSecure)
 {
     int retval;
     int unlock_flag = 0;
@@ -2167,7 +2172,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTimeZoneInformation(
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int cp, unsigned long flags, const wchar_t* wide, int cchWide, char* mb, int cbMb, const char* defChar, int* usedDef);
 extern "C" void __cdecl FUN_00c16621(int locknum);
 extern "C" void __cdecl FUN_00c16549(int locknum);
-extern "C" char** __cdecl FUN_00c1d2fc(void);
+extern "C" char** __cdecl crt_tzname(void);
 extern "C" int __cdecl FUN_00c1d2b6(long* p);
 extern "C" int __cdecl FUN_00c1d24e(int* p);
 extern "C" int __cdecl FUN_00c1d282(long* p);
@@ -2181,16 +2186,16 @@ extern "C" void* __cdecl FUN_00c0ab3f(unsigned int size);
 extern "C" int __cdecl FUN_00c007fc(char* dst, unsigned int size, const char* src);
 extern "C" int __cdecl FUN_00c0388a(char* dst, unsigned int size, const char* src, unsigned int count);
 extern "C" long __cdecl FUN_00c047cd(const char* s);
-extern "C" long* __cdecl FUN_00c1d2f6(void);
-extern "C" int* __cdecl FUN_00c1d2ea(void);
-extern "C" long* __cdecl FUN_00c1d2f0(void);
+extern "C" long* __cdecl crt_timezone(void);
+extern "C" int* __cdecl crt_daylight(void);
+extern "C" long* __cdecl crt_dstbias(void);
 
-static __forceinline void SetTimezone(long v) { *FUN_00c1d2f6() = v; }
-static __forceinline void SetDaylight(int v) { *FUN_00c1d2ea() = v; }
-static __forceinline void SetDstbias(long v) { *FUN_00c1d2f0() = v; }
+static __forceinline void SetTimezone(long v) { *crt_timezone() = v; }
+static __forceinline void SetDaylight(int v) { *crt_daylight() = v; }
+static __forceinline void SetDstbias(long v) { *crt_dstbias() = v; }
 
 // pdb: _tzset_nolock | tzset.obj | tesv_win, call_seq, medium
-extern "C" void __cdecl FUN_00c1cad2(void)
+extern "C" void __cdecl _tzset_nolock(void)
 {
     char* TZ;
     int defused;
@@ -2204,7 +2209,7 @@ extern "C" void __cdecl FUN_00c1cad2(void)
 
     FUN_00c16621(7);
     __try {
-        tzname = FUN_00c1d2fc();
+        tzname = crt_tzname();
         { int _Expr_val = (int)(FUN_00c1d2b6(&timezone)); if ((_Expr_val) != 0) { FUN_00c01d6b(0, 0, 0, 0, 0); } }
         { int _Expr_val = (int)(FUN_00c1d24e(&daylight)); if ((_Expr_val) != 0) { FUN_00c01d6b(0, 0, 0, 0, 0); } }
         { int _Expr_val = (int)(FUN_00c1d282(&dstbias)); if ((_Expr_val) != 0) { FUN_00c01d6b(0, 0, 0, 0, 0); } }
@@ -2378,6 +2383,7 @@ extern "C" void __stdcall FUN_00c0c241(void* data)
 }   // namespace f3m_00c0c241
 
 // @f3 0x00c09937
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00c09937 {
 namespace f3m_00c09937 {
 struct LocInfo {
@@ -2401,7 +2407,7 @@ extern "C" LocInfo DAT_0106b7b8;
 extern "C" int* __cdecl FUN_00c02a76(void);
 extern "C" void __cdecl FUN_00c01e67(const wchar_t*, const wchar_t*, const wchar_t*, unsigned int, unsigned int);
 extern "C" Tiddata* __cdecl FUN_00c0c229(void);
-extern "C" void __cdecl FUN_00c08dfd(void);
+extern "C" void __cdecl __updatetlocinfo(void);
 extern "C" void* __cdecl FUN_00c0ab7f(unsigned int count, unsigned int size);
 extern "C" void __cdecl FUN_00c16621(int locknum);
 extern "C" void __cdecl FUN_00c16549(int locknum);
@@ -2465,7 +2471,7 @@ static __declspec(noinline) char* __cdecl FUN_00c09769(LocInfo* ploci, int _cate
 }
 
 // pdb: setlocale | setlocal.obj | tesv_win, hash, low
-extern "C" char* __cdecl FUN_00c09937(int _category, const char* _locale)
+extern "C" char* __cdecl crt_setlocale(int _category, const char* _locale)
 {
     char* retval = 0;
     Tiddata* ptd;
@@ -2481,7 +2487,7 @@ extern "C" char* __cdecl FUN_00c09937(int _category, const char* _locale)
     }
 
     ptd = FUN_00c0c229();
-    FUN_00c08dfd();
+    __updatetlocinfo();
     ptd->_ownlocale |= 0x10;
 
     __try {
@@ -2552,7 +2558,7 @@ extern "C" int* __cdecl FUN_00c02a76(void);
 extern "C" int __cdecl FUN_00c02a3b(unsigned long oserr);
 // pdb: realloc | realloc.obj | fnv360_0721_beta, call_gap, medium
 // pdb params: pBlock, newsize
-extern "C" void* __cdecl FUN_00c06546(void* pBlock, unsigned int newsize)
+extern "C" void* __cdecl crt_realloc(void* pBlock, unsigned int newsize)
 {
     void* pvReturn;
 
@@ -2684,10 +2690,10 @@ extern "C" ioinfo* DAT_0117a660[];
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" void __cdecl FUN_00c16621(int locknum);
 extern "C" void __cdecl FUN_00c16549(int locknum);
-extern "C" int __cdecl FUN_00c173ab(void* lpCriticalSection, unsigned long dwSpinCount);
+extern "C" int __cdecl __crtInitCritSecAndSpinCount(void* lpCriticalSection, unsigned long dwSpinCount);
 // pdb: __lock_fhandle | osfinfo.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: fh
-extern "C" int __cdecl FUN_00c1d471(int fh)
+extern "C" int __cdecl crt_lock_fhandle(int fh)
 {
     ioinfo* pio = &DAT_0117a660[fh >> 5][fh & 31];
     int retval = 1;
@@ -2696,7 +2702,7 @@ extern "C" int __cdecl FUN_00c1d471(int fh)
         FUN_00c16621(10);
         __try {
             if (pio->lockinitflag == 0) {
-                if (!FUN_00c173ab(&(pio->lock), 4000)) {
+                if (!__crtInitCritSecAndSpinCount(&(pio->lock), 4000)) {
                     retval = 0;
                 }
                 pio->lockinitflag++;

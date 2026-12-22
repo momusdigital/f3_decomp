@@ -81,7 +81,7 @@ typedef P03MM MemoryManager;
 extern MemoryManager g_memoryManager;
 struct S
 {
-    S* FUN_00e9ee60(void*);
+    S* NiUnionBV_Constructor_2(void*);
 };
 S* __fastcall FUN_00e9efb0(void* self);
 // FUN_00e9ecc0 - 6-byte leaf stub of the retail binary.
@@ -117,8 +117,8 @@ struct CloneArrayQ
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void FUN_00a90180(unsigned int);
-    void FUN_00ba3aa0(unsigned int, NiCloneableQ* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, NiCloneableQ* const&);
 };
 
 struct SViewQ
@@ -128,9 +128,10 @@ struct SViewQ
 };
 
 // @fnv 0x00e9ee60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUnionBV::NiUnionBV | NiUnionBV.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: kABV
-S* S::FUN_00e9ee60(void* pkOtherRaw)
+S* S::NiUnionBV_Constructor_2(void* pkOtherRaw)
 {
     SViewQ* pkOther = (SViewQ*)pkOtherRaw;
     SViewQ* pkSelf = (SViewQ*)this;
@@ -142,14 +143,14 @@ S* S::FUN_00e9ee60(void* pkOtherRaw)
     pkArray->m_usESize = 0;
     pkArray->m_pBase = 0;
     pkArray->vtbl = DAT_010f17ac;
-    pkArray->FUN_00a90180(pkOther->m_kArray.m_usSize);
+    pkArray->NiTArray_SetSize(pkOther->m_kArray.m_usSize);
     for (unsigned int i = 0; i < pkOther->m_kArray.m_usSize; i++)
     {
         NiCloneableQ* p = pkOther->m_kArray.m_pBase[i];
         if (p)
         {
             NiCloneableQ* q = p->Clone();
-            pkArray->FUN_00ba3aa0(i, q);
+            pkArray->NiTArray_SetAt_4(i, q);
         }
     }
     return this;

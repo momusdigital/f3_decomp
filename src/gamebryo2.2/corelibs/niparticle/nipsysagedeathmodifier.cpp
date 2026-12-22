@@ -118,13 +118,13 @@ struct NiTStringPointerMap_00e93020
 struct NiPSysAgeDeathModifier : NiPSysModifier
 {
     NiPSysSpawnModifier* m_pSpawnModifier;
-    void __thiscall FUN_00c2f1a0(CloningProcess&);
+    void __thiscall NiPSysAgeDeathModifier_ProcessClone(CloningProcess&);
 };
 // Calls the base ProcessClone, looks up the clone in the cloning map, and remaps the spawn modifier pointer to its cloned counterpart.
 // @fnv 0x00c2f1a0
 // pdb: NiPSysAgeDeathModifier::ProcessClone | NiPSysAgeDeathModifier.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kCloning
-void __thiscall NiPSysAgeDeathModifier::FUN_00c2f1a0(CloningProcess& kCloning)
+void __thiscall NiPSysAgeDeathModifier::NiPSysAgeDeathModifier_ProcessClone(CloningProcess& kCloning)
 {
     bool bFound;
     NiObject* pkClone;
@@ -163,11 +163,11 @@ struct StrArr
 };
 struct Base00c319e0
 {
-    void FUN_00c319e0(StrArr*);
+    void NiPSysModifier_GetViewerStrings(StrArr*);
 };
-char* __cdecl FUN_00a7d330(char*);
-char* __cdecl FUN_00a7d370(char const*, bool);
-char* __cdecl FUN_00a7d5e0(char const*, char const*);
+char* __cdecl NiGetViewerString_2(char*);
+char* __cdecl NiGetViewerString_3(char const*, bool);
+char* __cdecl NiGetViewerString_12(char const*, char const*);
 extern char const* const g_011d1f8c_arg1;
 struct SpawnModifier_00c2f2c0
 {
@@ -179,27 +179,27 @@ struct FUN_00c2f2c0_shell : Base00c319e0
     char _pad[0x18];
     bool m_bHasString;
     char* m_pSpawnModifier;
-    void FUN_00c2f2c0(StrArr* pkStrings);
+    void NiPSysAgeDeathModifier_GetViewerStrings(StrArr* pkStrings);
 };
 // @f3 0x00acf720
 // pdb: NiPSysAgeDeathModifier::GetViewerStrings | NiPSysAgeDeathModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
-void FUN_00c2f2c0_shell::FUN_00c2f2c0(StrArr* pkStrings)
+void FUN_00c2f2c0_shell::NiPSysAgeDeathModifier_GetViewerStrings(StrArr* pkStrings)
 {
-    FUN_00c319e0(pkStrings);
-    char* pcString = FUN_00a7d330(*(char**)&g_01202798);
+    NiPSysModifier_GetViewerStrings(pkStrings);
+    char* pcString = NiGetViewerString_2(*(char**)&g_01202798);
     unsigned int uiIndex = ((unsigned short*)pkStrings)[5];
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);
     pkStrings->SetAt(uiIndex, pcString);
-    pcString = FUN_00a7d370("Spawn on Death", m_bHasString);
+    pcString = NiGetViewerString_3("Spawn on Death", m_bHasString);
     uiIndex = ((unsigned short*)pkStrings)[5];
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);
     pkStrings->SetAt(uiIndex, pcString);
     char const* pcModifierName =
         m_pSpawnModifier ? ((SpawnModifier_00c2f2c0*)m_pSpawnModifier)->m_kName : (char const*)&g_011d1f8c_arg1;
-    pcString = FUN_00a7d5e0("Spawn Modifier", pcModifierName);
+    pcString = NiGetViewerString_12("Spawn Modifier", pcModifierName);
     uiIndex = ((unsigned short*)pkStrings)[5];
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);
@@ -305,16 +305,17 @@ class BC2EF80Modifier : public BC2EF80Object
 class BC2EF80Emitter : public BC2EF80Modifier
 {
   public:
-    bool FUN_00c2ef80(BC2EF80Object* pkObject);
+    bool NiPSysAgeDeathModifier_IsEqual(BC2EF80Object* pkObject);
 
     bool m_bFlag;
     BC2EF80Object* m_pUserData;
 };
 
 // @fnv 0x00c2ef80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysAgeDeathModifier::IsEqual | NiPSysAgeDeathModifier.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkObject
-bool BC2EF80Emitter::FUN_00c2ef80(BC2EF80Object* pkObject)
+bool BC2EF80Emitter::NiPSysAgeDeathModifier_IsEqual(BC2EF80Object* pkObject)
 {
     if (!ModifierIsEqual(pkObject))
         return false;
@@ -627,12 +628,13 @@ void __thiscall NiPSysSpawnModifier::FUN_00c2f3f0(float fValue)
     target->unk64 = fClamped;
 }
 
-void __cdecl FUN_00c31670();
+void __cdecl NiKeyBasedInterpolator_LoadBinary();
 
 // @fnv 0x00c28b60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiAlphaAccumulator::LoadBinary | NiAlphaAccumulator.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void __cdecl FUN_00c28b60()
+void __cdecl NiAlphaAccumulator_LoadBinary()
 {
-    FUN_00c31670();
+    NiKeyBasedInterpolator_LoadBinary();
 }

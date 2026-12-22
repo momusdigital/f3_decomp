@@ -95,7 +95,7 @@ struct PipboyManager6b
     int unk00;
     int unk04;
     NiPointer<NiRefObject> m_pReferencedObject;
-    void FUN_004dc540(NiRefObject* pkNode);
+    void BSSimpleList_RemoveAll(NiRefObject* pkNode);
 };
 extern PipboyManager6b* DAT_011f4748;
 void __cdecl FUN_00b54ac0(NiRefObject* pkNode);
@@ -197,15 +197,16 @@ struct PointerList6b
 };
 // Sets the sorting camera from the first list item, then registers later items when the manager and camera are non-null.
 // @fnv 0x00b6bfc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSShaderUtil::AccumulateSceneList | BSShaderUtil.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCamera, aSceneList, aCuller
-void __cdecl FUN_00b6bfc0(void* pkCamera, PointerList6b& kList, Accumulator6b* pkAccumulator)
+void __cdecl BSShaderUtil_AccumulateSceneList(void* pkCamera, PointerList6b& kList, Accumulator6b* pkAccumulator)
 {
     if (!DAT_011f4748 || !pkCamera)
         return;
 
     NiPointer<NiRefObject> spRetainedObject = DAT_011f4748->m_pReferencedObject;
-    DAT_011f4748->FUN_004dc540(pkAccumulator->m_spNode);
+    DAT_011f4748->BSSimpleList_RemoveAll(pkAccumulator->m_spNode);
     FUN_00b54ac0(pkAccumulator->m_spNode);
 
     ListIter6b kPos = kList.GetHeadPos();
@@ -421,7 +422,7 @@ extern TextureFormatPrefs DAT_011a9598;
 int FUN_00e7bd20(const NiPixelFormat*);
 HRESULT __stdcall FUN_00ee6de6(IDirect3DSurface9*, const PALETTEENTRY*, const RECT*, IDirect3DSurface9*,
                                const PALETTEENTRY*, const RECT*, DWORD, D3DCOLOR);
-NiTexture* FUN_00a5ff10(NiPixelData*, void*, TextureFormatPrefs*);
+NiTexture* NiSourceTexture_Create_3(NiPixelData*, void*, TextureFormatPrefs*);
 
 // Converts a NiTexture to a supported D3D format by copying each mip level and swapping RGB bytes when needed, then builds a new NiTexture from the result.
 // @fnv 0x00b6bbd0
@@ -497,7 +498,7 @@ NiTexture* FUN_00b6bbd0(NiTexture* texture, const NiPixelFormat* pixelFormat)
     unsigned char oldFlag = DAT_011f4448;
     DAT_011f4448 = 0;
     void* pvGlobalData = *(void**)DAT_011fa050;
-    NiTexture* pResultTexture = FUN_00a5ff10(pixels, pvGlobalData, &DAT_011a9598);
+    NiTexture* pResultTexture = NiSourceTexture_Create_3(pixels, pvGlobalData, &DAT_011a9598);
     DAT_011a9595 = levels > 1;
     DAT_011f4448 = oldFlag;
     return pResultTexture;

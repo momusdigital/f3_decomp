@@ -176,7 +176,7 @@ struct EndianFile
     unsigned char unk298;
     bool swapWords;
 };
-class RecordManager { public: void* FUN_00433ff0(EndianFile* file, const void* data); };
+class RecordManager { public: void* TES_GetNavMeshInfoMap(EndianFile* file, const void* data); };
 extern RecordManager* DAT_0107a0d8;
 struct RecordReference { void* value; void FUN_005c41f0(void* object); };
 class ReadRecord
@@ -193,7 +193,7 @@ void ReadRecord::FUN_005c3590(EndianFile* file, const unsigned int* data)
     identifier = *data;
     if (file->swapWords)
         identifier = _byteswap_ulong(identifier);
-    reference.FUN_005c41f0(DAT_0107a0d8->FUN_00433ff0(file, data + 1));
+    reference.FUN_005c41f0(DAT_0107a0d8->TES_GetNavMeshInfoMap(file, data + 1));
 }
 
 // @f3 0x005d9f10
@@ -232,12 +232,12 @@ public:
     unsigned int unk24;
     unsigned int unk28;
     LookupMap groups;
-    LookupItem* FUN_005d9b20(unsigned int key);
-    LookupItem* FUN_005d9f10(LookupItem* item);
+    LookupItem* NavMeshInfoMap_FindNavMeshInfoForCellKey(unsigned int key);
+    LookupItem* NavMeshInfoMap_FindNavMeshInfoForCell(LookupItem* item);
 };
 // pdb: NavMeshInfoMap::FindNavMeshInfoForCell | NavMeshInfoMap.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apCell
-LookupItem* LookupOwner::FUN_005d9f10(LookupItem* item) {
+LookupItem* LookupOwner::NavMeshInfoMap_FindNavMeshInfoForCell(LookupItem* item) {
     LookupItem* original = *reinterpret_cast<LookupItem* volatile*>(&item);
     if (!original)
         return 0;
@@ -247,20 +247,21 @@ LookupItem* LookupOwner::FUN_005d9f10(LookupItem* item) {
         return reinterpret_cast<LookupMap*>(item)->FUN_00bea7b0(
             reinterpret_cast<unsigned int>(original), reinterpret_cast<void*&>(item)) ? item : 0;
     }
-    return FUN_005d9b20(original->FUN_004d3780(
+    return NavMeshInfoMap_FindNavMeshInfoForCellKey(original->FUN_004d3780(
         FUN_00501240(original->TESObjectCELL_GetDataX(), original->TESObjectCELL_GetDataY())));
 }
 
 // @f3 0x005d5130
+// name: inferred, medium confidence (two separate readings agree): PathSmootherPOVSearch::AddAvoidNodePOVs
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct Vec { float x,y,z; };
 extern Vec DAT_011f426c;
-struct Heap { void* FUN_0086b930(unsigned); };
+struct Heap { void* MemoryManager_Allocate(unsigned); };
 extern Heap DAT_011f6238;
 struct Event {
  int kind; Vec pos; float time; int unk14,unk18,unk1c; Vec a,b; float scale; int unk3c; int id; unsigned index; int unk48;
- static void* operator new(unsigned n) { return DAT_011f6238.FUN_0086b930(n); }
+ static void* operator new(unsigned n) { return DAT_011f6238.MemoryManager_Allocate(n); }
  Event():kind(-1),pos(DAT_011f426c),time(0),scale(1) {}
 };
 struct Entry { Vec pos; int unk0c,unk10,unk14; float time; int unk1c; int kind; };
@@ -282,9 +283,9 @@ struct Owner {
  unsigned unk0000; unsigned unk0004; unsigned unk0008; unsigned unk000c; unsigned unk0010; unsigned unk0014; unsigned unk0018; unsigned unk001c; unsigned unk0020; unsigned unk0024; unsigned unk0028; unsigned unk002c; unsigned unk0030; unsigned unk0034; unsigned unk0038; unsigned unk003c; unsigned unk0040; unsigned unk0044; unsigned unk0048; unsigned unk004c; unsigned unk0050; unsigned unk0054; unsigned unk0058; unsigned unk005c; unsigned unk0060; unsigned unk0064; unsigned unk0068; unsigned unk006c; unsigned unk0070; unsigned unk0074; unsigned unk0078; unsigned unk007c; unsigned unk0080; unsigned unk0084; unsigned unk0088; unsigned unk008c; unsigned unk0090; unsigned unk0094; unsigned unk0098; unsigned unk009c; unsigned unk00a0; unsigned unk00a4; unsigned unk00a8; unsigned unk00ac; unsigned unk00b0; unsigned unk00b4; unsigned unk00b8; unsigned unk00bc; unsigned unk00c0; unsigned unk00c4; unsigned unk00c8; unsigned unk00cc; unsigned unk00d0; unsigned unk00d4; unsigned unk00d8; unsigned unk00dc; unsigned unk00e0; unsigned unk00e4; unsigned unk00e8; unsigned unk00ec; unsigned unk00f0; unsigned unk00f4; unsigned unk00f8; unsigned unk00fc; unsigned unk0100; unsigned unk0104; unsigned unk0108; unsigned unk010c; unsigned unk0110; unsigned unk0114; unsigned unk0118; unsigned unk011c; unsigned unk0120; unsigned unk0124; unsigned unk0128; unsigned unk012c; unsigned unk0130; unsigned unk0134; unsigned unk0138; unsigned unk013c; unsigned unk0140; unsigned unk0144; unsigned unk0148; unsigned unk014c; unsigned unk0150; unsigned unk0154; unsigned unk0158; unsigned unk015c; unsigned unk0160; unsigned unk0164; unsigned unk0168; unsigned unk016c; unsigned unk0170; unsigned unk0174; unsigned unk0178; unsigned unk017c; unsigned unk0180; unsigned unk0184; unsigned unk0188; unsigned unk018c; unsigned unk0190; unsigned unk0194; unsigned unk0198; unsigned unk019c; unsigned unk01a0; unsigned unk01a4; unsigned unk01a8; unsigned unk01ac; unsigned unk01b0; unsigned unk01b4; unsigned unk01b8; unsigned unk01bc; unsigned unk01c0; unsigned unk01c4; unsigned unk01c8; unsigned unk01cc; unsigned unk01d0; unsigned unk01d4; unsigned unk01d8; unsigned unk01dc; unsigned unk01e0; unsigned unk01e4; unsigned unk01e8; unsigned unk01ec; unsigned unk01f0; unsigned unk01f4; unsigned unk01f8; unsigned unk01fc; unsigned unk0200; unsigned unk0204; unsigned unk0208; unsigned unk020c; unsigned unk0210; unsigned unk0214; unsigned unk0218; unsigned unk021c; unsigned unk0220; unsigned unk0224; unsigned unk0228; unsigned unk022c; unsigned unk0230; unsigned unk0234; unsigned unk0238; unsigned unk023c; unsigned unk0240; unsigned unk0244; unsigned unk0248; unsigned unk024c; unsigned unk0250; unsigned unk0254; unsigned unk0258; unsigned unk025c; unsigned unk0260; unsigned unk0264; unsigned unk0268; unsigned unk026c; unsigned unk0270; unsigned unk0274; unsigned unk0278; unsigned unk027c; unsigned unk0280; unsigned unk0284; unsigned unk0288; unsigned unk028c; unsigned unk0290; unsigned unk0294; unsigned unk0298; unsigned unk029c; unsigned unk02a0; unsigned unk02a4; unsigned unk02a8; unsigned unk02ac; unsigned unk02b0; unsigned unk02b4; unsigned unk02b8; unsigned unk02bc; unsigned unk02c0; unsigned unk02c4; unsigned unk02c8; unsigned unk02cc; unsigned unk02d0; unsigned unk02d4; unsigned unk02d8; unsigned unk02dc; unsigned unk02e0; unsigned unk02e4; unsigned unk02e8; unsigned unk02ec; unsigned unk02f0; unsigned unk02f4; unsigned unk02f8; unsigned unk02fc; unsigned unk0300; unsigned unk0304; unsigned unk0308; unsigned unk030c; unsigned unk0310; unsigned unk0314; unsigned unk0318; unsigned unk031c; unsigned unk0320; unsigned unk0324; unsigned unk0328; unsigned unk032c; unsigned unk0330; unsigned unk0334; unsigned unk0338; unsigned unk033c; unsigned unk0340; unsigned unk0344; unsigned unk0348; unsigned unk034c; unsigned unk0350; unsigned unk0354; unsigned unk0358; unsigned unk035c; unsigned unk0360; unsigned unk0364; unsigned unk0368; unsigned unk036c; unsigned unk0370; unsigned unk0374; unsigned unk0378; unsigned unk037c; unsigned unk0380; unsigned unk0384; unsigned unk0388; unsigned unk038c; unsigned unk0390; unsigned unk0394; unsigned unk0398; unsigned unk039c; unsigned unk03a0; unsigned unk03a4; unsigned unk03a8; unsigned unk03ac; unsigned unk03b0; unsigned unk03b4; unsigned unk03b8; unsigned unk03bc; unsigned unk03c0; unsigned unk03c4; unsigned unk03c8; unsigned unk03cc; unsigned unk03d0; unsigned unk03d4; unsigned unk03d8; unsigned unk03dc; unsigned unk03e0; unsigned unk03e4; unsigned unk03e8; unsigned unk03ec; unsigned unk03f0; unsigned unk03f4; unsigned unk03f8; unsigned unk03fc; unsigned unk0400; unsigned unk0404; unsigned unk0408; unsigned unk040c; unsigned unk0410; unsigned unk0414; unsigned unk0418; unsigned unk041c; unsigned unk0420; unsigned unk0424; unsigned unk0428; unsigned unk042c; unsigned unk0430; unsigned unk0434; unsigned unk0438; unsigned unk043c; unsigned unk0440; unsigned unk0444; unsigned unk0448; unsigned unk044c; unsigned unk0450; unsigned unk0454; unsigned unk0458; unsigned unk045c; unsigned unk0460; unsigned unk0464; unsigned unk0468; unsigned unk046c; unsigned unk0470; unsigned unk0474; unsigned unk0478; unsigned unk047c; unsigned unk0480; unsigned unk0484; unsigned unk0488; unsigned unk048c; unsigned unk0490; unsigned unk0494; unsigned unk0498; unsigned unk049c; unsigned unk04a0; unsigned unk04a4; unsigned unk04a8; unsigned unk04ac; unsigned unk04b0; unsigned unk04b4; unsigned unk04b8; unsigned unk04bc; unsigned unk04c0; unsigned unk04c4; unsigned unk04c8; unsigned unk04cc; unsigned unk04d0; unsigned unk04d4; unsigned unk04d8; unsigned unk04dc; unsigned unk04e0; unsigned unk04e4; unsigned unk04e8; unsigned unk04ec; unsigned unk04f0; unsigned unk04f4; unsigned unk04f8; unsigned unk04fc; unsigned unk0500; unsigned unk0504; unsigned unk0508; unsigned unk050c; unsigned unk0510; unsigned unk0514; unsigned unk0518; unsigned unk051c; unsigned unk0520; unsigned unk0524; unsigned unk0528; unsigned unk052c; unsigned unk0530; unsigned unk0534; unsigned unk0538; unsigned unk053c; unsigned unk0540; unsigned unk0544; unsigned unk0548; unsigned unk054c; unsigned unk0550; unsigned unk0554; unsigned unk0558; unsigned unk055c; unsigned unk0560; unsigned unk0564; unsigned unk0568; unsigned unk056c; unsigned unk0570; unsigned unk0574; unsigned unk0578; unsigned unk057c; unsigned unk0580; unsigned unk0584; unsigned unk0588; unsigned unk058c; unsigned unk0590; unsigned unk0594; unsigned unk0598; unsigned unk059c; unsigned unk05a0; unsigned unk05a4; unsigned unk05a8; unsigned unk05ac; unsigned unk05b0; unsigned unk05b4; unsigned unk05b8; unsigned unk05bc; unsigned unk05c0; unsigned unk05c4; unsigned unk05c8; unsigned unk05cc; unsigned unk05d0; unsigned unk05d4; unsigned unk05d8; unsigned unk05dc; unsigned unk05e0; unsigned unk05e4; unsigned unk05e8; unsigned unk05ec; unsigned unk05f0; unsigned unk05f4; unsigned unk05f8; unsigned unk05fc; unsigned unk0600; unsigned unk0604; unsigned unk0608; unsigned unk060c; unsigned unk0610; unsigned unk0614; unsigned unk0618; unsigned unk061c; unsigned unk0620; unsigned unk0624; unsigned unk0628; unsigned unk062c; unsigned unk0630; unsigned unk0634; unsigned unk0638; unsigned unk063c; unsigned unk0640; unsigned unk0644; unsigned unk0648; unsigned unk064c; unsigned unk0650; unsigned unk0654; unsigned unk0658; unsigned unk065c; unsigned unk0660; unsigned unk0664; unsigned unk0668; unsigned unk066c; unsigned unk0670; unsigned unk0674; unsigned unk0678; unsigned unk067c; unsigned unk0680; unsigned unk0684; unsigned unk0688; unsigned unk068c; unsigned unk0690; unsigned unk0694; unsigned unk0698; unsigned unk069c; unsigned unk06a0; unsigned unk06a4; unsigned unk06a8; unsigned unk06ac; unsigned unk06b0; unsigned unk06b4; unsigned unk06b8; unsigned unk06bc; unsigned unk06c0; unsigned unk06c4; unsigned unk06c8; unsigned unk06cc; unsigned unk06d0; unsigned unk06d4; unsigned unk06d8; unsigned unk06dc; unsigned unk06e0; unsigned unk06e4; unsigned unk06e8; unsigned unk06ec; unsigned unk06f0; unsigned unk06f4; unsigned unk06f8; unsigned unk06fc; unsigned unk0700; unsigned unk0704; unsigned unk0708; unsigned unk070c; unsigned unk0710; unsigned unk0714; unsigned unk0718; unsigned unk071c; unsigned unk0720; unsigned unk0724; unsigned unk0728; unsigned unk072c; unsigned unk0730; unsigned unk0734; unsigned unk0738; unsigned unk073c; unsigned unk0740; unsigned unk0744; unsigned unk0748; unsigned unk074c; unsigned unk0750; unsigned unk0754; unsigned unk0758; unsigned unk075c; unsigned unk0760; unsigned unk0764; unsigned unk0768; unsigned unk076c; unsigned unk0770; unsigned unk0774; unsigned unk0778; unsigned unk077c; unsigned unk0780; unsigned unk0784; unsigned unk0788; unsigned unk078c; unsigned unk0790; unsigned unk0794; unsigned unk0798; unsigned unk079c; unsigned unk07a0; unsigned unk07a4; unsigned unk07a8; unsigned unk07ac; unsigned unk07b0; unsigned unk07b4; unsigned unk07b8; unsigned unk07bc; unsigned unk07c0; unsigned unk07c4; unsigned unk07c8; unsigned unk07cc; unsigned unk07d0; unsigned unk07d4; unsigned unk07d8; unsigned unk07dc; unsigned unk07e0; unsigned unk07e4; unsigned unk07e8; unsigned unk07ec; unsigned unk07f0; unsigned unk07f4; unsigned unk07f8; unsigned unk07fc; unsigned unk0800; unsigned unk0804; unsigned unk0808; unsigned unk080c; unsigned unk0810; unsigned unk0814; unsigned unk0818; unsigned unk081c; unsigned unk0820; unsigned unk0824; unsigned unk0828; unsigned unk082c; unsigned unk0830; unsigned unk0834; unsigned unk0838; unsigned unk083c; unsigned unk0840; unsigned unk0844; unsigned unk0848; unsigned unk084c; unsigned unk0850; unsigned unk0854; unsigned unk0858; unsigned unk085c; unsigned unk0860; unsigned unk0864; unsigned unk0868; unsigned unk086c; unsigned unk0870; unsigned unk0874; unsigned unk0878; unsigned unk087c; unsigned unk0880; unsigned unk0884; unsigned unk0888; unsigned unk088c; unsigned unk0890; unsigned unk0894; unsigned unk0898; unsigned unk089c; unsigned unk08a0; unsigned unk08a4; unsigned unk08a8; unsigned unk08ac; unsigned unk08b0; unsigned unk08b4; unsigned unk08b8; unsigned unk08bc; unsigned unk08c0; unsigned unk08c4; unsigned unk08c8; unsigned unk08cc; unsigned unk08d0; unsigned unk08d4; unsigned unk08d8; unsigned unk08dc; unsigned unk08e0; unsigned unk08e4; unsigned unk08e8; unsigned unk08ec; unsigned unk08f0; unsigned unk08f4; unsigned unk08f8; unsigned unk08fc; unsigned unk0900; unsigned unk0904; unsigned unk0908; unsigned unk090c; unsigned unk0910; unsigned unk0914; unsigned unk0918; unsigned unk091c; unsigned unk0920; unsigned unk0924; unsigned unk0928; unsigned unk092c; unsigned unk0930; unsigned unk0934; unsigned unk0938; unsigned unk093c; unsigned unk0940; unsigned unk0944; unsigned unk0948; unsigned unk094c; unsigned unk0950; unsigned unk0954; unsigned unk0958; unsigned unk095c; unsigned unk0960; unsigned unk0964; unsigned unk0968; unsigned unk096c; unsigned unk0970; unsigned unk0974; unsigned unk0978; unsigned unk097c; unsigned unk0980; unsigned unk0984; unsigned unk0988; unsigned unk098c; unsigned unk0990; unsigned unk0994; unsigned unk0998; unsigned unk099c; unsigned unk09a0; unsigned unk09a4; unsigned unk09a8; unsigned unk09ac; unsigned unk09b0; unsigned unk09b4; unsigned unk09b8; unsigned unk09bc; unsigned unk09c0; unsigned unk09c4; unsigned unk09c8; unsigned unk09cc; unsigned unk09d0; unsigned unk09d4; unsigned unk09d8; unsigned unk09dc; unsigned unk09e0; unsigned unk09e4; unsigned unk09e8; unsigned unk09ec; unsigned unk09f0; unsigned unk09f4; unsigned unk09f8; unsigned unk09fc; unsigned unk0a00; unsigned unk0a04; unsigned unk0a08; unsigned unk0a0c; unsigned unk0a10; unsigned unk0a14; unsigned unk0a18; unsigned unk0a1c; unsigned unk0a20; unsigned unk0a24; unsigned unk0a28; unsigned unk0a2c; unsigned unk0a30; unsigned unk0a34; unsigned unk0a38; unsigned unk0a3c; unsigned unk0a40; unsigned unk0a44; unsigned unk0a48; unsigned unk0a4c; unsigned unk0a50; unsigned unk0a54; unsigned unk0a58; unsigned unk0a5c; unsigned unk0a60; unsigned unk0a64; unsigned unk0a68; unsigned unk0a6c; unsigned unk0a70; unsigned unk0a74; unsigned unk0a78; unsigned unk0a7c; unsigned unk0a80; unsigned unk0a84; unsigned unk0a88; unsigned unk0a8c; unsigned unk0a90; unsigned unk0a94; unsigned unk0a98; unsigned unk0a9c; unsigned unk0aa0; unsigned unk0aa4; unsigned unk0aa8; unsigned unk0aac; unsigned unk0ab0; unsigned unk0ab4; unsigned unk0ab8; unsigned unk0abc; unsigned unk0ac0; unsigned unk0ac4; unsigned unk0ac8; unsigned unk0acc; unsigned unk0ad0; unsigned unk0ad4; unsigned unk0ad8; unsigned unk0adc; unsigned unk0ae0; unsigned unk0ae4; unsigned unk0ae8; unsigned unk0aec; unsigned unk0af0; unsigned unk0af4; unsigned unk0af8; unsigned unk0afc; unsigned unk0b00; unsigned unk0b04; unsigned unk0b08; unsigned unk0b0c; unsigned unk0b10; unsigned unk0b14; unsigned unk0b18; unsigned unk0b1c; unsigned unk0b20; unsigned unk0b24; unsigned unk0b28; unsigned unk0b2c; unsigned unk0b30; unsigned unk0b34; unsigned unk0b38; unsigned unk0b3c; unsigned unk0b40; unsigned unk0b44; unsigned unk0b48; unsigned unk0b4c; unsigned unk0b50; unsigned unk0b54; unsigned unk0b58; unsigned unk0b5c; unsigned unk0b60; unsigned unk0b64; unsigned unk0b68; unsigned unk0b6c; unsigned unk0b70; unsigned unk0b74; unsigned unk0b78; unsigned unk0b7c; unsigned unk0b80; unsigned unk0b84; unsigned unk0b88; unsigned unk0b8c; unsigned unk0b90; unsigned unk0b94; unsigned unk0b98; unsigned unk0b9c; unsigned unk0ba0; unsigned unk0ba4; unsigned unk0ba8; unsigned unk0bac; unsigned unk0bb0; unsigned unk0bb4; unsigned unk0bb8; unsigned unk0bbc; unsigned unk0bc0; unsigned unk0bc4; unsigned unk0bc8; unsigned unk0bcc; unsigned unk0bd0; unsigned unk0bd4; unsigned unk0bd8; unsigned unk0bdc; unsigned unk0be0; unsigned unk0be4; unsigned unk0be8; unsigned unk0bec; unsigned unk0bf0; unsigned unk0bf4; unsigned unk0bf8; unsigned unk0bfc; unsigned unk0c00; unsigned unk0c04; unsigned unk0c08; unsigned unk0c0c; unsigned unk0c10; unsigned unk0c14; unsigned unk0c18; unsigned unk0c1c; unsigned unk0c20; unsigned unk0c24; unsigned unk0c28; unsigned unk0c2c; unsigned unk0c30; unsigned unk0c34; unsigned unk0c38; unsigned unk0c3c; unsigned unk0c40; unsigned unk0c44; unsigned unk0c48; unsigned unk0c4c; unsigned unk0c50; unsigned unk0c54; unsigned unk0c58; unsigned unk0c5c; unsigned unk0c60; unsigned unk0c64; unsigned unk0c68; unsigned unk0c6c; unsigned unk0c70; unsigned unk0c74; unsigned unk0c78; unsigned unk0c7c; unsigned unk0c80; unsigned unk0c84; unsigned unk0c88; unsigned unk0c8c; unsigned unk0c90; unsigned unk0c94; unsigned unk0c98; unsigned unk0c9c; unsigned unk0ca0; unsigned unk0ca4; unsigned unk0ca8; unsigned unk0cac; unsigned unk0cb0; unsigned unk0cb4; unsigned unk0cb8; unsigned unk0cbc; unsigned unk0cc0; unsigned unk0cc4; unsigned unk0cc8; unsigned unk0ccc; unsigned unk0cd0; unsigned unk0cd4; unsigned unk0cd8; unsigned unk0cdc; unsigned unk0ce0; unsigned unk0ce4; unsigned unk0ce8; unsigned unk0cec; unsigned unk0cf0; unsigned unk0cf4; unsigned unk0cf8; unsigned unk0cfc; unsigned unk0d00; unsigned unk0d04; unsigned unk0d08; unsigned unk0d0c; unsigned unk0d10; unsigned unk0d14; unsigned unk0d18; unsigned unk0d1c; unsigned unk0d20; unsigned unk0d24; unsigned unk0d28; unsigned unk0d2c; unsigned unk0d30; unsigned unk0d34; unsigned unk0d38; unsigned unk0d3c; unsigned unk0d40; unsigned unk0d44; unsigned unk0d48; unsigned unk0d4c; unsigned unk0d50; unsigned unk0d54; unsigned unk0d58; unsigned unk0d5c; unsigned unk0d60; unsigned unk0d64; unsigned unk0d68; unsigned unk0d6c; unsigned unk0d70; unsigned unk0d74; unsigned unk0d78; unsigned unk0d7c; unsigned unk0d80; unsigned unk0d84; unsigned unk0d88; unsigned unk0d8c; unsigned unk0d90; unsigned unk0d94; unsigned unk0d98; unsigned unk0d9c; unsigned unk0da0; unsigned unk0da4; unsigned unk0da8; unsigned unk0dac; unsigned unk0db0; unsigned unk0db4; unsigned unk0db8; unsigned unk0dbc; unsigned unk0dc0; unsigned unk0dc4; unsigned unk0dc8; unsigned unk0dcc; unsigned unk0dd0; unsigned unk0dd4; unsigned unk0dd8; unsigned unk0ddc; unsigned unk0de0; unsigned unk0de4; unsigned unk0de8; unsigned unk0dec; unsigned unk0df0; unsigned unk0df4; unsigned unk0df8; unsigned unk0dfc; unsigned unk0e00; unsigned unk0e04; unsigned unk0e08; unsigned unk0e0c; unsigned unk0e10; unsigned unk0e14; unsigned unk0e18; unsigned unk0e1c; unsigned unk0e20; unsigned unk0e24; unsigned unk0e28; unsigned unk0e2c; unsigned unk0e30; unsigned unk0e34; unsigned unk0e38; unsigned unk0e3c; unsigned unk0e40; unsigned unk0e44; unsigned unk0e48; unsigned unk0e4c; unsigned unk0e50; unsigned unk0e54; unsigned unk0e58; unsigned unk0e5c; unsigned unk0e60; unsigned unk0e64; unsigned unk0e68; unsigned unk0e6c; unsigned unk0e70; unsigned unk0e74; unsigned unk0e78; unsigned unk0e7c; unsigned unk0e80; unsigned unk0e84; unsigned unk0e88; unsigned unk0e8c; unsigned unk0e90; unsigned unk0e94; unsigned unk0e98; unsigned unk0e9c; unsigned unk0ea0; unsigned unk0ea4; unsigned unk0ea8; unsigned unk0eac; unsigned unk0eb0; unsigned unk0eb4; unsigned unk0eb8; unsigned unk0ebc; unsigned unk0ec0; unsigned unk0ec4; unsigned unk0ec8; unsigned unk0ecc; unsigned unk0ed0; unsigned unk0ed4; unsigned unk0ed8; unsigned unk0edc; unsigned unk0ee0; unsigned unk0ee4; unsigned unk0ee8; unsigned unk0eec; unsigned unk0ef0; unsigned unk0ef4; unsigned unk0ef8; unsigned unk0efc; unsigned unk0f00; unsigned unk0f04; unsigned unk0f08; unsigned unk0f0c; unsigned unk0f10; unsigned unk0f14; unsigned unk0f18; unsigned unk0f1c; unsigned unk0f20; unsigned unk0f24; unsigned unk0f28; unsigned unk0f2c; unsigned unk0f30; unsigned unk0f34; unsigned unk0f38; unsigned unk0f3c; unsigned unk0f40; unsigned unk0f44; unsigned unk0f48; unsigned unk0f4c; unsigned unk0f50; unsigned unk0f54; unsigned unk0f58; unsigned unk0f5c; unsigned unk0f60; unsigned unk0f64; unsigned unk0f68; unsigned unk0f6c; unsigned unk0f70; unsigned unk0f74; unsigned unk0f78; unsigned unk0f7c; unsigned unk0f80; unsigned unk0f84; unsigned unk0f88; unsigned unk0f8c; unsigned unk0f90; unsigned unk0f94; unsigned unk0f98; unsigned unk0f9c; unsigned unk0fa0; unsigned unk0fa4; unsigned unk0fa8; unsigned unk0fac; unsigned unk0fb0; unsigned unk0fb4; unsigned unk0fb8; unsigned unk0fbc; unsigned unk0fc0; unsigned unk0fc4; unsigned unk0fc8; unsigned unk0fcc; unsigned unk0fd0; unsigned unk0fd4; unsigned unk0fd8; unsigned unk0fdc; unsigned unk0fe0; unsigned unk0fe4; unsigned unk0fe8; unsigned unk0fec; unsigned unk0ff0; unsigned unk0ff4; unsigned unk0ff8; unsigned unk0ffc; unsigned unk1000; unsigned unk1004; unsigned unk1008; unsigned unk100c; unsigned unk1010; unsigned unk1014; unsigned unk1018; unsigned unk101c; unsigned unk1020; unsigned unk1024; unsigned unk1028; unsigned unk102c; unsigned unk1030; unsigned unk1034; unsigned unk1038; unsigned unk103c; unsigned unk1040; unsigned unk1044; unsigned unk1048; unsigned unk104c; unsigned unk1050; unsigned unk1054; unsigned unk1058; unsigned unk105c; unsigned unk1060; unsigned unk1064; unsigned unk1068; unsigned unk106c; unsigned unk1070; unsigned unk1074; unsigned unk1078; unsigned unk107c; unsigned unk1080; unsigned unk1084; unsigned unk1088; unsigned unk108c; unsigned unk1090; unsigned unk1094; unsigned unk1098; unsigned unk109c; unsigned unk10a0; unsigned unk10a4; unsigned unk10a8; unsigned unk10ac; unsigned unk10b0; unsigned unk10b4; unsigned unk10b8; unsigned unk10bc; unsigned unk10c0; unsigned unk10c4; unsigned unk10c8; unsigned unk10cc; unsigned unk10d0; unsigned unk10d4; unsigned unk10d8; unsigned unk10dc; unsigned unk10e0; unsigned unk10e4; unsigned unk10e8; unsigned unk10ec; unsigned unk10f0; unsigned unk10f4; unsigned unk10f8; unsigned unk10fc; unsigned unk1100; unsigned unk1104; unsigned unk1108; unsigned unk110c; unsigned unk1110; unsigned unk1114; unsigned unk1118; unsigned unk111c; unsigned unk1120; unsigned unk1124; unsigned unk1128; unsigned unk112c; unsigned unk1130; unsigned unk1134; unsigned unk1138; unsigned unk113c; unsigned unk1140; unsigned unk1144; unsigned unk1148; unsigned unk114c; unsigned unk1150; unsigned unk1154; unsigned unk1158; unsigned unk115c; unsigned unk1160; unsigned unk1164; unsigned unk1168; unsigned unk116c; unsigned unk1170; unsigned unk1174; unsigned unk1178; unsigned unk117c; unsigned unk1180; unsigned unk1184; unsigned unk1188; unsigned unk118c; unsigned unk1190; unsigned unk1194; unsigned unk1198; unsigned unk119c; unsigned unk11a0; unsigned unk11a4; unsigned unk11a8; unsigned unk11ac; unsigned unk11b0; unsigned unk11b4; unsigned unk11b8; unsigned unk11bc; unsigned unk11c0; unsigned unk11c4; unsigned unk11c8; unsigned unk11cc; unsigned unk11d0; unsigned unk11d4; unsigned unk11d8; unsigned unk11dc; unsigned unk11e0; unsigned unk11e4; unsigned unk11e8; unsigned unk11ec; unsigned unk11f0; unsigned unk11f4; unsigned unk11f8; unsigned unk11fc; unsigned unk1200; unsigned unk1204; unsigned unk1208; unsigned unk120c; unsigned unk1210; unsigned unk1214; unsigned unk1218; unsigned unk121c; unsigned unk1220; unsigned unk1224; unsigned unk1228; unsigned unk122c; unsigned unk1230; unsigned unk1234; unsigned unk1238; unsigned unk123c; unsigned unk1240; unsigned unk1244; unsigned unk1248; unsigned unk124c; unsigned unk1250; unsigned unk1254; unsigned unk1258; unsigned unk125c; unsigned unk1260; unsigned unk1264; unsigned unk1268; unsigned unk126c; unsigned unk1270; unsigned unk1274; unsigned unk1278; unsigned unk127c; unsigned unk1280; unsigned unk1284; unsigned unk1288; unsigned unk128c; unsigned unk1290; unsigned unk1294; unsigned unk1298; unsigned unk129c; unsigned unk12a0; unsigned unk12a4; unsigned unk12a8; unsigned unk12ac; unsigned unk12b0; unsigned unk12b4; unsigned unk12b8; unsigned unk12bc; unsigned unk12c0; unsigned unk12c4; unsigned unk12c8; unsigned unk12cc; unsigned unk12d0; unsigned unk12d4; unsigned unk12d8; unsigned unk12dc; unsigned unk12e0; unsigned unk12e4; unsigned unk12e8; unsigned unk12ec; unsigned unk12f0; unsigned unk12f4; unsigned unk12f8; unsigned unk12fc; unsigned unk1300; unsigned unk1304; unsigned unk1308; unsigned unk130c; unsigned unk1310; unsigned unk1314; unsigned unk1318; unsigned unk131c; unsigned unk1320; unsigned unk1324; unsigned unk1328; unsigned unk132c; unsigned unk1330; unsigned unk1334; unsigned unk1338; unsigned unk133c; unsigned unk1340; unsigned unk1344; unsigned unk1348; unsigned unk134c; unsigned unk1350; unsigned unk1354; unsigned unk1358; unsigned unk135c; unsigned unk1360; unsigned unk1364; unsigned unk1368; unsigned unk136c; unsigned unk1370; unsigned unk1374; unsigned unk1378; unsigned unk137c; unsigned unk1380; unsigned unk1384; unsigned unk1388; unsigned unk138c; unsigned unk1390; unsigned unk1394; unsigned unk1398; unsigned unk139c; unsigned unk13a0; unsigned unk13a4; unsigned unk13a8; unsigned unk13ac; unsigned unk13b0; unsigned unk13b4; unsigned unk13b8; unsigned unk13bc; unsigned unk13c0; unsigned unk13c4; unsigned unk13c8; unsigned unk13cc; unsigned unk13d0; unsigned unk13d4; unsigned unk13d8; unsigned unk13dc; unsigned unk13e0; unsigned unk13e4; unsigned unk13e8; unsigned unk13ec; unsigned unk13f0; unsigned unk13f4; unsigned unk13f8; unsigned unk13fc; unsigned unk1400; unsigned unk1404; unsigned unk1408; unsigned unk140c; unsigned unk1410; unsigned unk1414; unsigned unk1418; unsigned unk141c; unsigned unk1420; unsigned unk1424; unsigned unk1428; unsigned unk142c; unsigned unk1430; unsigned unk1434; unsigned unk1438; unsigned unk143c; unsigned unk1440; unsigned unk1444; unsigned unk1448; unsigned unk144c; unsigned unk1450; unsigned unk1454; unsigned unk1458; unsigned unk145c; unsigned unk1460; unsigned unk1464; unsigned unk1468; unsigned unk146c; unsigned unk1470; unsigned unk1474; unsigned unk1478; unsigned unk147c; unsigned unk1480; unsigned unk1484; unsigned unk1488; unsigned unk148c; unsigned unk1490; unsigned unk1494; unsigned unk1498; unsigned unk149c; unsigned unk14a0; unsigned unk14a4; unsigned unk14a8; unsigned unk14ac; unsigned unk14b0; unsigned unk14b4; unsigned unk14b8; unsigned unk14bc; unsigned unk14c0; unsigned unk14c4; unsigned unk14c8; unsigned unk14cc; unsigned unk14d0; unsigned unk14d4; unsigned unk14d8; unsigned unk14dc; unsigned unk14e0; unsigned unk14e4; unsigned unk14e8; unsigned unk14ec; unsigned unk14f0; unsigned unk14f4; unsigned unk14f8; unsigned unk14fc; unsigned unk1500; unsigned unk1504; unsigned unk1508; unsigned unk150c; unsigned unk1510; unsigned unk1514; unsigned unk1518; unsigned unk151c; unsigned unk1520; unsigned unk1524; unsigned unk1528; unsigned unk152c; unsigned unk1530; unsigned unk1534; unsigned unk1538; unsigned unk153c; unsigned unk1540; unsigned unk1544; unsigned unk1548; unsigned unk154c; unsigned unk1550; unsigned unk1554; unsigned unk1558; unsigned unk155c; unsigned unk1560; unsigned unk1564; unsigned unk1568; unsigned unk156c; unsigned unk1570; unsigned unk1574; unsigned unk1578; unsigned unk157c; unsigned unk1580; unsigned unk1584; unsigned unk1588; unsigned unk158c; unsigned unk1590; unsigned unk1594; unsigned unk1598; unsigned unk159c; unsigned unk15a0; unsigned unk15a4; unsigned unk15a8; unsigned unk15ac; unsigned unk15b0; unsigned unk15b4; unsigned unk15b8; unsigned unk15bc; unsigned unk15c0; unsigned unk15c4; unsigned unk15c8; unsigned unk15cc; unsigned unk15d0; unsigned unk15d4; unsigned unk15d8; unsigned unk15dc; unsigned unk15e0; unsigned unk15e4; unsigned unk15e8; unsigned unk15ec; unsigned unk15f0; unsigned unk15f4; unsigned unk15f8; unsigned unk15fc; unsigned unk1600; unsigned unk1604; unsigned unk1608; unsigned unk160c; unsigned unk1610; unsigned unk1614; unsigned unk1618; unsigned unk161c; unsigned unk1620; unsigned unk1624; unsigned unk1628; unsigned unk162c; unsigned unk1630; unsigned unk1634; unsigned unk1638; unsigned unk163c; unsigned unk1640; unsigned unk1644; unsigned unk1648; unsigned unk164c; unsigned unk1650; unsigned unk1654; unsigned unk1658; unsigned unk165c; unsigned unk1660; unsigned unk1664; unsigned unk1668; unsigned unk166c; unsigned unk1670; unsigned unk1674; unsigned unk1678; unsigned unk167c; unsigned unk1680; unsigned unk1684; unsigned unk1688; unsigned unk168c; unsigned unk1690; unsigned unk1694; unsigned unk1698; unsigned unk169c; unsigned unk16a0; unsigned unk16a4; unsigned unk16a8; unsigned unk16ac; unsigned unk16b0; unsigned unk16b4; unsigned unk16b8; unsigned unk16bc; unsigned unk16c0; unsigned unk16c4; unsigned unk16c8; unsigned unk16cc; unsigned unk16d0; unsigned unk16d4; unsigned unk16d8; unsigned unk16dc; unsigned unk16e0; unsigned unk16e4; unsigned unk16e8; unsigned unk16ec; unsigned unk16f0; unsigned unk16f4; unsigned unk16f8; unsigned unk16fc; unsigned unk1700; unsigned unk1704; unsigned unk1708; unsigned unk170c; unsigned unk1710; unsigned unk1714; unsigned unk1718; unsigned unk171c; unsigned unk1720; unsigned unk1724; unsigned unk1728; unsigned unk172c; unsigned unk1730; unsigned unk1734; unsigned unk1738; unsigned unk173c; unsigned unk1740; unsigned unk1744; unsigned unk1748; unsigned unk174c; unsigned unk1750; unsigned unk1754; unsigned unk1758; unsigned unk175c; unsigned unk1760; unsigned unk1764; unsigned unk1768; unsigned unk176c; unsigned unk1770; unsigned unk1774; unsigned unk1778; unsigned unk177c; unsigned unk1780; unsigned unk1784; unsigned unk1788; unsigned unk178c; unsigned unk1790; unsigned unk1794; unsigned unk1798; unsigned unk179c; unsigned unk17a0; unsigned unk17a4; unsigned unk17a8; unsigned unk17ac; unsigned unk17b0; unsigned unk17b4; unsigned unk17b8; unsigned unk17bc; unsigned unk17c0; unsigned unk17c4; unsigned unk17c8; unsigned unk17cc; unsigned unk17d0; unsigned unk17d4; unsigned unk17d8; unsigned unk17dc; unsigned unk17e0; unsigned unk17e4; unsigned unk17e8; unsigned unk17ec; unsigned unk17f0; unsigned unk17f4; unsigned unk17f8; unsigned unk17fc; unsigned unk1800; unsigned unk1804; unsigned unk1808; unsigned unk180c; unsigned unk1810; unsigned unk1814; unsigned unk1818; unsigned unk181c; unsigned unk1820; unsigned unk1824; unsigned unk1828; unsigned unk182c; unsigned unk1830; unsigned unk1834; unsigned unk1838; unsigned unk183c; unsigned unk1840; unsigned unk1844; unsigned unk1848; unsigned unk184c; unsigned unk1850; unsigned unk1854; unsigned unk1858; unsigned unk185c; unsigned unk1860; unsigned unk1864; unsigned unk1868; unsigned unk186c; unsigned unk1870; unsigned unk1874; unsigned unk1878; unsigned unk187c; unsigned unk1880; unsigned unk1884; unsigned unk1888; unsigned unk188c; unsigned unk1890; unsigned unk1894; unsigned unk1898; unsigned unk189c; unsigned unk18a0; unsigned unk18a4; unsigned unk18a8; unsigned unk18ac; unsigned unk18b0; unsigned unk18b4; unsigned unk18b8; unsigned unk18bc; unsigned unk18c0; unsigned unk18c4; unsigned unk18c8; unsigned unk18cc; unsigned unk18d0; unsigned unk18d4; unsigned unk18d8; unsigned unk18dc; unsigned unk18e0; unsigned unk18e4; unsigned unk18e8; unsigned unk18ec; unsigned unk18f0; unsigned unk18f4; unsigned unk18f8; unsigned unk18fc; unsigned unk1900; unsigned unk1904; unsigned unk1908; unsigned unk190c; unsigned unk1910; unsigned unk1914; unsigned unk1918; unsigned unk191c; unsigned unk1920; unsigned unk1924; unsigned unk1928; unsigned unk192c; unsigned unk1930; unsigned unk1934; unsigned unk1938; unsigned unk193c; unsigned unk1940; unsigned unk1944; unsigned unk1948; unsigned unk194c; unsigned unk1950; unsigned unk1954; unsigned unk1958; unsigned unk195c; unsigned unk1960; unsigned unk1964; unsigned unk1968; unsigned unk196c; unsigned unk1970; unsigned unk1974; unsigned unk1978; unsigned unk197c; unsigned unk1980; unsigned unk1984; unsigned unk1988; unsigned unk198c; unsigned unk1990; unsigned unk1994; unsigned unk1998; unsigned unk199c; unsigned unk19a0; unsigned unk19a4; unsigned unk19a8; unsigned unk19ac; unsigned unk19b0; unsigned unk19b4; unsigned unk19b8; unsigned unk19bc; unsigned unk19c0; unsigned unk19c4; unsigned unk19c8; unsigned unk19cc; unsigned unk19d0; unsigned unk19d4; unsigned unk19d8; unsigned unk19dc; unsigned unk19e0; unsigned unk19e4; unsigned unk19e8; unsigned unk19ec; unsigned unk19f0; unsigned unk19f4; unsigned unk19f8; unsigned unk19fc; unsigned unk1a00; unsigned unk1a04; unsigned unk1a08; unsigned unk1a0c; unsigned unk1a10; unsigned unk1a14; unsigned unk1a18; unsigned unk1a1c; unsigned unk1a20; unsigned unk1a24; unsigned unk1a28; unsigned unk1a2c; unsigned unk1a30; unsigned unk1a34; unsigned unk1a38; unsigned unk1a3c; unsigned unk1a40; unsigned unk1a44; unsigned unk1a48; unsigned unk1a4c; unsigned unk1a50; unsigned unk1a54; unsigned unk1a58; unsigned unk1a5c; unsigned unk1a60; unsigned unk1a64; unsigned unk1a68; unsigned unk1a6c; unsigned unk1a70; unsigned unk1a74; unsigned unk1a78; unsigned unk1a7c; unsigned unk1a80; unsigned unk1a84; unsigned unk1a88; unsigned unk1a8c; unsigned unk1a90; unsigned unk1a94; unsigned unk1a98; unsigned unk1a9c; unsigned unk1aa0; unsigned unk1aa4; unsigned unk1aa8; unsigned unk1aac; unsigned unk1ab0; unsigned unk1ab4; unsigned unk1ab8; unsigned unk1abc; unsigned unk1ac0; unsigned unk1ac4; unsigned unk1ac8; unsigned unk1acc; unsigned unk1ad0; unsigned unk1ad4; unsigned unk1ad8; unsigned unk1adc; unsigned unk1ae0; unsigned unk1ae4; unsigned unk1ae8; unsigned unk1aec; unsigned unk1af0; unsigned unk1af4; unsigned unk1af8; unsigned unk1afc; unsigned unk1b00; unsigned unk1b04; unsigned unk1b08; unsigned unk1b0c; unsigned unk1b10; unsigned unk1b14; unsigned unk1b18; unsigned unk1b1c; unsigned unk1b20; unsigned unk1b24; unsigned unk1b28; unsigned unk1b2c; unsigned unk1b30; unsigned unk1b34; unsigned unk1b38; unsigned unk1b3c; unsigned unk1b40; unsigned unk1b44; unsigned unk1b48; unsigned unk1b4c; unsigned unk1b50; unsigned unk1b54; unsigned unk1b58; unsigned unk1b5c; unsigned unk1b60; unsigned unk1b64; unsigned unk1b68; unsigned unk1b6c; unsigned unk1b70; unsigned unk1b74; unsigned unk1b78; unsigned unk1b7c; unsigned unk1b80; unsigned unk1b84; unsigned unk1b88; unsigned unk1b8c; unsigned unk1b90; unsigned unk1b94; unsigned unk1b98; unsigned unk1b9c; unsigned unk1ba0; unsigned unk1ba4; unsigned unk1ba8; unsigned unk1bac; unsigned unk1bb0; unsigned unk1bb4; unsigned unk1bb8; unsigned unk1bbc; unsigned unk1bc0; unsigned unk1bc4; unsigned unk1bc8; unsigned unk1bcc; unsigned unk1bd0; unsigned unk1bd4; unsigned unk1bd8; unsigned unk1bdc; unsigned unk1be0; unsigned unk1be4; unsigned unk1be8; unsigned unk1bec; unsigned unk1bf0; unsigned unk1bf4; unsigned unk1bf8; unsigned unk1bfc; unsigned unk1c00; unsigned unk1c04; unsigned unk1c08; unsigned unk1c0c; unsigned unk1c10; unsigned unk1c14; unsigned unk1c18; unsigned unk1c1c; unsigned unk1c20; unsigned unk1c24; unsigned unk1c28; unsigned unk1c2c; unsigned unk1c30; unsigned unk1c34; unsigned unk1c38; unsigned unk1c3c; unsigned unk1c40; unsigned unk1c44; unsigned unk1c48; unsigned unk1c4c; unsigned unk1c50; unsigned unk1c54; unsigned unk1c58; unsigned unk1c5c; unsigned unk1c60; unsigned unk1c64; unsigned unk1c68; unsigned unk1c6c; unsigned unk1c70; unsigned unk1c74; unsigned unk1c78; unsigned unk1c7c; unsigned unk1c80; unsigned unk1c84; unsigned unk1c88; unsigned unk1c8c; unsigned unk1c90; unsigned unk1c94; unsigned unk1c98; unsigned unk1c9c; unsigned unk1ca0; unsigned unk1ca4; unsigned unk1ca8; unsigned unk1cac; unsigned unk1cb0; unsigned unk1cb4; unsigned unk1cb8; unsigned unk1cbc; unsigned unk1cc0; unsigned unk1cc4; unsigned unk1cc8; unsigned unk1ccc; unsigned unk1cd0; unsigned unk1cd4; unsigned unk1cd8; unsigned unk1cdc; unsigned unk1ce0; unsigned unk1ce4; unsigned unk1ce8; unsigned unk1cec; unsigned unk1cf0; unsigned unk1cf4; unsigned unk1cf8; unsigned unk1cfc; unsigned unk1d00; unsigned unk1d04; unsigned unk1d08; unsigned unk1d0c; unsigned unk1d10; unsigned unk1d14; unsigned unk1d18; unsigned unk1d1c; unsigned unk1d20; unsigned unk1d24; unsigned unk1d28; unsigned unk1d2c; unsigned unk1d30; unsigned unk1d34; unsigned unk1d38; unsigned unk1d3c; unsigned unk1d40; unsigned unk1d44; unsigned unk1d48; unsigned unk1d4c; unsigned unk1d50; unsigned unk1d54; unsigned unk1d58; unsigned unk1d5c; unsigned unk1d60; unsigned unk1d64; unsigned unk1d68; unsigned unk1d6c; unsigned unk1d70; unsigned unk1d74; unsigned unk1d78; unsigned unk1d7c; unsigned unk1d80; unsigned unk1d84; unsigned unk1d88; unsigned unk1d8c; unsigned unk1d90; unsigned unk1d94; unsigned unk1d98; unsigned unk1d9c; unsigned unk1da0; unsigned unk1da4; unsigned unk1da8; unsigned unk1dac; unsigned unk1db0; unsigned unk1db4; unsigned unk1db8; unsigned unk1dbc; unsigned unk1dc0; unsigned unk1dc4; unsigned unk1dc8; unsigned unk1dcc; unsigned unk1dd0; unsigned unk1dd4; unsigned unk1dd8; unsigned unk1ddc; unsigned unk1de0; unsigned unk1de4; unsigned unk1de8; unsigned unk1dec; unsigned unk1df0; unsigned unk1df4; unsigned unk1df8; unsigned unk1dfc; unsigned unk1e00; unsigned unk1e04; unsigned unk1e08; unsigned unk1e0c; unsigned unk1e10; unsigned unk1e14; unsigned unk1e18; unsigned unk1e1c; unsigned unk1e20; unsigned unk1e24; unsigned unk1e28; unsigned unk1e2c; unsigned unk1e30; unsigned unk1e34; unsigned unk1e38; unsigned unk1e3c; unsigned unk1e40; unsigned unk1e44; unsigned unk1e48; unsigned unk1e4c; unsigned unk1e50; unsigned unk1e54; unsigned unk1e58; unsigned unk1e5c; unsigned unk1e60; unsigned unk1e64; unsigned unk1e68; unsigned unk1e6c; unsigned unk1e70; unsigned unk1e74; unsigned unk1e78; unsigned unk1e7c; unsigned unk1e80; unsigned unk1e84; unsigned unk1e88; unsigned unk1e8c; unsigned unk1e90; unsigned unk1e94; unsigned unk1e98; unsigned unk1e9c; unsigned unk1ea0; unsigned unk1ea4; unsigned unk1ea8; unsigned unk1eac; unsigned unk1eb0; unsigned unk1eb4; unsigned unk1eb8; unsigned unk1ebc; unsigned unk1ec0; unsigned unk1ec4; unsigned unk1ec8; unsigned unk1ecc; unsigned unk1ed0; unsigned unk1ed4; unsigned unk1ed8; unsigned unk1edc; unsigned unk1ee0; unsigned unk1ee4; unsigned unk1ee8; unsigned unk1eec; unsigned unk1ef0; unsigned unk1ef4; unsigned unk1ef8; unsigned unk1efc; unsigned unk1f00; unsigned unk1f04; unsigned unk1f08; unsigned unk1f0c; unsigned unk1f10; unsigned unk1f14; unsigned unk1f18; unsigned unk1f1c; unsigned unk1f20; unsigned unk1f24; unsigned unk1f28; unsigned unk1f2c; unsigned unk1f30; unsigned unk1f34; unsigned unk1f38; unsigned unk1f3c; unsigned unk1f40; unsigned unk1f44; unsigned unk1f48; unsigned unk1f4c; unsigned unk1f50; unsigned unk1f54; unsigned unk1f58; unsigned unk1f5c; unsigned unk1f60; unsigned unk1f64; unsigned unk1f68; unsigned unk1f6c; unsigned unk1f70; unsigned unk1f74; unsigned unk1f78; unsigned unk1f7c; unsigned unk1f80; unsigned unk1f84; unsigned unk1f88; unsigned unk1f8c; unsigned unk1f90; unsigned unk1f94; unsigned unk1f98; unsigned unk1f9c; unsigned unk1fa0; unsigned unk1fa4; unsigned unk1fa8; unsigned unk1fac; unsigned unk1fb0; unsigned unk1fb4; unsigned unk1fb8; unsigned unk1fbc; unsigned unk1fc0; unsigned unk1fc4; unsigned unk1fc8; unsigned unk1fcc; unsigned unk1fd0; unsigned unk1fd4; unsigned unk1fd8; unsigned unk1fdc; unsigned unk1fe0; unsigned unk1fe4; unsigned unk1fe8; unsigned unk1fec; unsigned unk1ff0; unsigned unk1ff4; unsigned unk1ff8; unsigned unk1ffc; unsigned unk2000; unsigned unk2004; unsigned unk2008; unsigned unk200c; unsigned unk2010; unsigned unk2014; unsigned unk2018; unsigned unk201c; unsigned unk2020; unsigned unk2024; unsigned unk2028; unsigned unk202c; unsigned unk2030; unsigned unk2034; unsigned unk2038; unsigned unk203c; unsigned unk2040; unsigned unk2044; unsigned unk2048; unsigned unk204c; unsigned unk2050; unsigned unk2054;
  Settings* settings; unsigned unk205c; unsigned unk2060; unsigned unk2064; unsigned unk2068; unsigned unk206c; unsigned unk2070; unsigned unk2074; unsigned unk2078; unsigned unk207c; unsigned unk2080; unsigned unk2084; unsigned unk2088; unsigned unk208c; unsigned unk2090; unsigned unk2094; unsigned unk2098; unsigned unk209c; unsigned unk20a0;
  Array second,first;
- void FUN_005d5130();
+ void PathSmootherPOVSearch_AddAvoidNodePOVs();
 };
-void Owner::FUN_005d5130() {
+void Owner::PathSmootherPOVSearch_AddAvoidNodePOVs() {
  Guard guard(settings->input);
  Input* input=guard.p;
  if(input) for(unsigned i=0;i<input->size;++i) {
@@ -357,13 +358,13 @@ struct Item384 {
     void FUN_0044f280(int val);
 };
 
-void __cdecl FUN_006e35e0(Item384** slot);
+void __cdecl GarbageCollector_Add_4(Item384** slot);
 
 struct Owner384 {
     int unk00;
     Item384** items;
 
-    void FUN_0041a520(int index, int count);
+    void BSSimpleArray_Remove(int index, int count);
     void FUN_005c26a0(int index);
 };
 
@@ -373,8 +374,8 @@ void Owner384::FUN_005c26a0(int index)
 {
     Item384** slot = &items[index];
     (*slot)->FUN_0044f280(0);
-    FUN_006e35e0(&items[index]);
-    FUN_0041a520(index, 1);
+    GarbageCollector_Add_4(&items[index]);
+    BSSimpleArray_Remove(index, 1);
 }
 }   // namespace f3m_005c26a0
 
@@ -383,13 +384,13 @@ extern float DAT_00db9568;
 
 struct Pool5C
 {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Pool5C DAT_01090a78;
 
-inline void* operator new[](unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-inline void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+inline void* operator new[](unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+inline void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
 struct CopyItem5C
 {
@@ -398,7 +399,7 @@ struct CopyItem5C
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_005bbb60(CopyItem5C* destination);
+    void BSSimpleArray_CopyTo_4(CopyItem5C* destination);
 };
 
 struct CopyTail5C
@@ -418,12 +419,12 @@ struct CopyRecord5C
     float f08;
     CopyTail5C tail;
     CopyItem5C* items;
-    void FUN_005c3ca0(CopyRecord5C* destination);
+    void NavMeshGrid_CopyTo(CopyRecord5C* destination);
 };
 
 // pdb: NavMeshGrid::CopyTo | NavMeshGrid.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apGrid
-void CopyRecord5C::FUN_005c3ca0(CopyRecord5C* destination)
+void CopyRecord5C::NavMeshGrid_CopyTo(CopyRecord5C* destination)
 {
     if (destination->items)
     {
@@ -439,14 +440,14 @@ void CopyRecord5C::FUN_005c3ca0(CopyRecord5C* destination)
     unsigned int count = destination->n * destination->n;
     destination->items = new CopyItem5C[count];
     for (unsigned int i = 0; i < count; i++)
-        items[i].FUN_005bbb60(&destination->items[i]);
+        items[i].BSSimpleArray_CopyTo_4(&destination->items[i]);
 }
 
 // @f3 0x005c13b0
 namespace f3m_005c13b0 {
 struct Entry { int unk00; int unk04; int unk08; int unk0C; };
 struct Foo { int unk00; };
-struct Ref { Foo* p; Ref(); ~Ref(); void FUN_008e9600(Foo* f); };
+struct Ref { Foo* p; Ref(); ~Ref(); void NiPointer_OperatorAssign_9(Foo* f); };
 struct Self;
 struct Ctx {
     int unk00;
@@ -468,9 +469,9 @@ struct Ctx {
     int unk40;
     int unk44;
     Ctx(); ~Ctx();
-    void FUN_005e12c0(Self* s, Entry* e, void* a);
-    void FUN_005e0720(Self* s, Entry* e);
-    void FUN_005e2a10(Self* s, Ref* r, void* a);
+    void NavMeshObstacleCutter_UndoNavMeshFromObstacleUndoData(Self* s, Entry* e, void* a);
+    void NavMeshObstacleCutter_ResetNavMeshFromObstacleUndoData(Self* s, Entry* e);
+    void NavMeshObstacleCutter_SplitNavMeshFromObstacle(Self* s, Ref* r, void* a);
 };
 int __stdcall FUN_005be380(Entry* e);
 struct Self {
@@ -531,22 +532,22 @@ struct Self {
     unsigned unkD8;
     Entry* At(unsigned i) { return unkD4[i]; }
     void FUN_005c1080(unsigned i);
-    bool FUN_005c13b0(unsigned idx, void* arg);
+    bool NavMesh_RemoveObstacle(unsigned idx, void* arg);
 };
 // pdb: NavMesh::RemoveObstacle | NavMesh_Util.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiUndoDataIndex, aPortalSwaps
-bool Self::FUN_005c13b0(unsigned idx, void* arg)
+bool Self::NavMesh_RemoveObstacle(unsigned idx, void* arg)
 {
     Entry* e = unkD4[idx];
     unsigned cnt = unkD8;
     if (idx == cnt - 1) {
         Ctx c;
-        if (e->unk08 == 1) c.FUN_005e12c0(this, e, arg);
-        c.FUN_005e0720(this, e);
+        if (e->unk08 == 1) c.NavMeshObstacleCutter_UndoNavMeshFromObstacleUndoData(this, e, arg);
+        c.NavMeshObstacleCutter_ResetNavMeshFromObstacleUndoData(this, e);
         FUN_005c1080(idx);
     } else if (!FUN_005be380(e)) {
         Ctx c;
-        if (e->unk08 == 1) c.FUN_005e12c0(this, e, arg);
+        if (e->unk08 == 1) c.NavMeshObstacleCutter_UndoNavMeshFromObstacleUndoData(this, e, arg);
     } else {
         Ref arr[100];
         unsigned n = 0;
@@ -557,24 +558,24 @@ bool Self::FUN_005c13b0(unsigned idx, void* arg)
         while (i != stop) {
             Entry* x = At(i);
             if (x->unk08 == 1) {
-                c.FUN_005e12c0(this, x, arg);
+                c.NavMeshObstacleCutter_UndoNavMeshFromObstacleUndoData(this, x, arg);
                 if (i > idx) {
-                    arr[n].FUN_008e9600((Foo*)((char*)At(i) + 0xc));
+                    arr[n].NiPointer_OperatorAssign_9((Foo*)((char*)At(i) + 0xc));
                     n++;
                 }
             }
             Entry* y = At(i);
-            c.FUN_005e0720(this, y);
+            c.NavMeshObstacleCutter_ResetNavMeshFromObstacleUndoData(this, y);
             FUN_005c1080(i);
             i--;
         }
         while (i != (unsigned)-1 && At(i)->unk08 == 3) {
-            c.FUN_005e0720(this, At(i));
+            c.NavMeshObstacleCutter_ResetNavMeshFromObstacleUndoData(this, At(i));
             FUN_005c1080(i);
             i--;
         }
         for (unsigned k = 0; k < n; k++)
-            c.FUN_005e2a10(this, &arr[k], arg);
+            c.NavMeshObstacleCutter_SplitNavMeshFromObstacle(this, &arr[k], arg);
     }
     return true;
 }
@@ -610,7 +611,7 @@ struct Point {
 class FUN_0086c440 {
 public:
     FUN_0086c440();
-    unsigned int FUN_0086c4b0(unsigned int maximum);
+    unsigned int BSRandom_UnsignedInt(unsigned int maximum);
 
 private:
     unsigned int ready;
@@ -629,7 +630,7 @@ __forceinline FUN_0086c440& FallbackGenerator()
 
 inline float UnitRandom(FUN_0086c440& generator)
 {
-    return static_cast<float>(static_cast<float>(generator.FUN_0086c4b0(0xffffffffu)) * (1.0 / 4294967296.0));
+    return static_cast<float>(static_cast<float>(generator.BSRandom_UnsignedInt(0xffffffffu)) * (1.0 / 4294967296.0));
 }
 
 // pdb: NavMeshMath::RandomPointOnTriangle | NavMeshMath.obj | fnv360_0822_retail, call_gap, low
@@ -677,20 +678,20 @@ struct FUN_005d2e20_Obj {
     unsigned int unk00;
     FUN_005d2e20_Impl unk04;
 
-    unsigned int* __thiscall FUN_005d2e20(unsigned char flag);
+    unsigned int* __thiscall AStarSearch_ScalarDeletingDestructor_2(unsigned char flag);
 };
 
 struct FUN_005d2e20_Dat {
-    void __thiscall FUN_0086ba60(void* value);
+    void __thiscall MemoryManager_Deallocate(void* value);
 };
 
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-unsigned int* __thiscall FUN_005d2e20_Obj::FUN_005d2e20(unsigned char flag)
+unsigned int* __thiscall FUN_005d2e20_Obj::AStarSearch_ScalarDeletingDestructor_2(unsigned char flag)
 {
     unk00 = 0x00e012ac;
     unk04.FUN_0086caa0();
     if (flag & 1)
-        reinterpret_cast<FUN_005d2e20_Dat*>(&DAT_01090a78)->FUN_0086ba60(this);
+        reinterpret_cast<FUN_005d2e20_Dat*>(&DAT_01090a78)->MemoryManager_Deallocate(this);
     return reinterpret_cast<unsigned int*>(this);
 }
 }   // namespace f3m_005d2e20
@@ -768,12 +769,12 @@ struct FUN_005c32b0_cls {
     Arr6 arr18;
     Arr12 arr28;
     void Base();
-    void FUN_005c32b0(const unsigned int* src, EndianFile* file, int unused);
+    void NavMeshBounds_SetFromBoundsChunk(const unsigned int* src, EndianFile* file, int unused);
 };
 
 // pdb: NavMeshBounds::SetFromBoundsChunk | NavMeshBounds.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apChunkBuffer, apFile, aiFileVersionNumber
-void FUN_005c32b0_cls::FUN_005c32b0(const unsigned int* src, EndianFile* file, int unused)
+void FUN_005c32b0_cls::NavMeshBounds_SetFromBoundsChunk(const unsigned int* src, EndianFile* file, int unused)
 {
     Base();
     v0 = *(const V3*)src;
@@ -831,23 +832,23 @@ struct FUN_005d0e70_Obj {
     void FUN_005d0e70();
 };
 
-void __cdecl FUN_005cc4f0();
+void __cdecl NavMeshSearch_Destructor();
 
 // pdb: NavMeshSearchSLPoint::~NavMeshSearchSLPoint | NavMeshSearchSLPoint.obj | fnv360_0822_retail, caller_sim, low
 void FUN_005d0e70_Obj::FUN_005d0e70()
 {
     reinterpret_cast<unsigned int*>(this)[0] = 0xe01268;
     reinterpret_cast<unsigned int*>(this)[0x829] = 0xdc4dc0;
-    FUN_005cc4f0();
+    NavMeshSearch_Destructor();
 }
 }   // namespace f3m_005d0e70
 
 // @f3 0x005c1270
 namespace f3m_005c1270 {
 // pdb: NiTMap<Actor *,__int64>::NewItem | CombatManager.obj | fnv360_0822_retail, vtable, medium
-void* FUN_005c1270()
+void* NiTMap_NewItem_6()
 {
-    return DAT_01090a78.FUN_0086b930(0x10);
+    return DAT_01090a78.MemoryManager_Allocate(0x10);
 }
 }   // namespace f3m_005c1270
 
@@ -857,11 +858,11 @@ struct Callee_00a57a70 { void FUN_00a57a70(); };
 
 struct Class_005ce510 {
     int unk0;
-    void FUN_005ce510();
+    void NavMeshSearchFlee_Destructor();
 };
 
 // pdb: NavMeshSearchFlee::~NavMeshSearchFlee | NavMeshSearchFlee.obj | fnv360_0721_beta, objrun, medium
-void Class_005ce510::FUN_005ce510() {
+void Class_005ce510::NavMeshSearchFlee_Destructor() {
     unk0 = 0x00e01080;
     ((Callee_00a57a70*)((char*)this + 4))->FUN_00a57a70();
 }
@@ -966,7 +967,7 @@ struct Link5c4490 {
  Link5c4490** prev; Link5c4490* next;
 };
 // pdb: AStarNodeHeap<NavMeshPOVSearchNode,NavMeshPOVSearchLink,512>::hkpMoppDefaultSplitter_createTerminal | NavMeshPOVSearch.obj | fnv360_0721_beta, caller, medium
-void __stdcall FUN_005c4490(Link5c4490* node) {
+void __stdcall AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(Link5c4490* node) {
  if(node->prev) *node->prev=node->next;
  if(node->next) node->next->prev=node->prev;
  node->prev=0;
@@ -976,7 +977,7 @@ void __stdcall FUN_005c4490(Link5c4490* node) {
 }   // namespace f3m_005c4490
 
 // @f3 0x005dc150
-// Proposed name (inferred, medium confidence): AStarSearch<NavMeshInfo const *,TESObjectREFR *>::GetPathToNode
+// name: inferred, medium confidence: AStarSearch<NavMeshInfo const *,TESObjectREFR *>::GetPathToNode
 namespace f3m_005dc150 {
 struct Node5DC150
 {
@@ -993,10 +994,10 @@ struct Arr5DC150
     int* data;
     int count;
     int cap;
-    void FUN_00415de0(unsigned int n, bool b);
+    void BSSimpleArray_SetSize(unsigned int n, bool b);
 };
 
-bool __stdcall FUN_005dc150(Node5DC150* head, Arr5DC150* a, Arr5DC150* b)
+bool __stdcall AStarSearch_GetPathToNode_2(Node5DC150* head, Arr5DC150* a, Arr5DC150* b)
 {
     if (!head)
         return false;
@@ -1004,8 +1005,8 @@ bool __stdcall FUN_005dc150(Node5DC150* head, Arr5DC150* a, Arr5DC150* b)
     count = 0;
     for (Node5DC150* p = head; p; p = p->unk10)
         count += 1;
-    a->FUN_00415de0(count, 1);
-    b->FUN_00415de0(count - 1, 1);
+    a->BSSimpleArray_SetSize(count, 1);
+    b->BSSimpleArray_SetSize(count - 1, 1);
     Node5DC150* p;
     int j;
     p = head;
@@ -1023,9 +1024,9 @@ bool __stdcall FUN_005dc150(Node5DC150* head, Arr5DC150* a, Arr5DC150* b)
 }   // namespace f3m_005dc150
 
 // @f3 0x005cc010
-// FUN_005cc010: DAT_01074570 = new <0x214-byte object>();  ctor FUN_005c9200
+// NavMeshRender_InitSDM: DAT_01074570 = new <0x214-byte object>();  ctor FUN_005c9200
 
-inline void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+inline void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 
 struct FUN_005c9200
 {
@@ -1036,7 +1037,7 @@ struct FUN_005c9200
 extern FUN_005c9200* DAT_01074570;
 
 // pdb: NavMeshRender::InitSDM | NavMeshRender.obj | fnv360_0822_retail, call_gap, medium
-void FUN_005cc010()
+void NavMeshRender_InitSDM()
 {
     DAT_01074570 = new FUN_005c9200;
 }
@@ -1103,7 +1104,7 @@ struct Ev
     int id;
     unsigned int index;
     short unk48;
-    static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
+    static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
     Ev() : kind(-1), pos(DAT_011f426c), time(0), scale(1) {}
 };
 
@@ -1411,8 +1412,9 @@ unsigned S5c2d40::FUN_005c2d40() {
 }   // namespace f3m_005c2d40
 
 // @f3 0x005d0170
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005d0170 {
-// NavMeshSearchMaxCost::FUN_005d0170  (ctor-shaped init: base init call, float=0, vtable, flag=0)
+// NavMeshSearchMaxCost::NavMeshSearchMaxCost_Constructor  (ctor-shaped init: base init call, float=0, vtable, flag=0)
 
 const void* DAT_00e011cc[];
 
@@ -1633,11 +1635,11 @@ public:
     unsigned char m_bFlag;               // 0x20a8
 
     void BaseInit();                     // FUN_005cc480 (extern)
-    NavMeshSearchMaxCost* FUN_005d0170();
+    NavMeshSearchMaxCost* NavMeshSearchMaxCost_Constructor();
 };
 
 // pdb: NavMeshSearchMaxCost::NavMeshSearchMaxCost | NavMeshSearchMaxCost.obj | fnv360_0822_retail, call_gap, low
-NavMeshSearchMaxCost* NavMeshSearchMaxCost::FUN_005d0170()
+NavMeshSearchMaxCost* NavMeshSearchMaxCost::NavMeshSearchMaxCost_Constructor()
 {
     BaseInit();
     m_fMaxCost = 0.0f;
@@ -1699,7 +1701,7 @@ unsigned char Foo_005c41d0::FUN_005c41d0() {
 namespace f3m_005c4630 {
 // pdb: NavMeshPOVSearch::IsGoalNode | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode
-int __stdcall FUN_005c4630(void* a)
+int __stdcall NavMeshPOVSearch_IsGoalNode(void* a)
 {
     return *(int*)*(void**)((char*)a + 8) == 4;
 }
@@ -1709,7 +1711,7 @@ int __stdcall FUN_005c4630(void* a)
 namespace f3m_005d20c0 {
 // pdb: PathSmootherPOVSearch::IsGoalNode | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode
-int __stdcall FUN_005d20c0(void* arg)
+int __stdcall PathSmootherPOVSearch_IsGoalNode(void* arg)
 {
     return *(int*)*(void**)((char*)arg + 8) == 3;
 }
@@ -1823,11 +1825,11 @@ struct Cls_005d03f0 {
     void* unk04;
     int unk08;
     int unk0c;
-    void* FUN_005d03f0(int flags);
+    void* BSSimpleArray_ScalarDeletingDestructor_39(int flags);
 };
 
 // pdb: BSSimpleArray<NavMeshSearchNode,1024>::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | fnv360_0822_retail, vtable, medium
-void* Cls_005d03f0::FUN_005d03f0(int flags)
+void* Cls_005d03f0::BSSimpleArray_ScalarDeletingDestructor_39(int flags)
 {
     unk00 = 0xe011dc;
     void* p = unk04;
@@ -1840,7 +1842,7 @@ void* Cls_005d03f0::FUN_005d03f0(int flags)
     }
     if (flags & 1)
     {
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -1852,14 +1854,14 @@ struct StandIn_5d01b0 {
     char pad[0x20a8];
     unsigned char flag;
     bool NavMeshSearchMaxCost_IsGoalNode(int a);
-    bool FUN_005cc250(int a);
+    bool NavMeshSearch_IsGoalNode(int a);
 };
 
 // pdb: NavMeshSearchMaxCost::IsGoalNode | NavMeshSearchMaxCost.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 bool StandIn_5d01b0::NavMeshSearchMaxCost_IsGoalNode(int a) {
     if (flag == 0)
         return false;
-    return this->FUN_005cc250(a);
+    return this->NavMeshSearch_IsGoalNode(a);
 }
 }   // namespace f3m_005d01b0
 
@@ -1871,7 +1873,7 @@ extern Allocator _g_memoryManager;
 
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::_Allocate | NavMeshBounds.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall FUN_005c2f20(unsigned int count)
+void* __stdcall BSSimpleArray__Allocate_6(unsigned int count)
 {
     return _g_memoryManager.Allocate(count * 6);
 }
@@ -1912,7 +1914,7 @@ void* FUN_005df800_owner::FUN_005df800(int a2, int a3, int a4)
 }   // namespace f3m_005df800
 
 // @f3 0x005c45e0
-// Proposed name (inferred, medium confidence): AStarOpenList::PopBest
+// name: inferred, medium confidence: AStarOpenList::PopBest
 namespace f3m_005c45e0 {
 struct CodexBucketNode {
     int unk00;
@@ -1943,9 +1945,9 @@ struct CodexBucketNode {
 struct CodexBucketSet {
     int unk00;
     CodexBucketNode* buckets[20];
-    CodexBucketNode* FUN_005c45e0();
+    CodexBucketNode* AStarOpenList_PopBest();
 };
-CodexBucketNode* CodexBucketSet::FUN_005c45e0() {
+CodexBucketNode* CodexBucketSet::AStarOpenList_PopBest() {
     CodexBucketNode* result = 0;
     unsigned index = 0;
     CodexBucketNode** bucket = buckets;
@@ -1970,7 +1972,7 @@ CodexBucketNode* CodexBucketSet::FUN_005c45e0() {
 }   // namespace f3m_005c45e0
 
 // @f3 0x005cc6a0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005cc6a0 {
 extern void (__stdcall *DAT_00e01098)(void*);
 
@@ -1979,10 +1981,10 @@ struct FUN_005cc6a0_cls {
     void* unk04;
     int unk08;
     int unk0c;
-    void FUN_005cc6a0();
+    void BSSimpleArray_Destructor_34();
 };
 
-void FUN_005cc6a0_cls::FUN_005cc6a0() {
+void FUN_005cc6a0_cls::BSSimpleArray_Destructor_34() {
     void* p = this->unk04;
     this->unk00 = (void*)0xe01090;
     if (p) {
@@ -1997,15 +1999,15 @@ void FUN_005cc6a0_cls::FUN_005cc6a0() {
 // @f3 0x005c4ea0
 namespace match5c4ea0 {
 extern void* DAT_00e00e58;
-struct Heap5c4ea0 {void FUN_0086ba60(void*);};
+struct Heap5c4ea0 {void MemoryManager_Deallocate(void*);};
 extern Heap5c4ea0 DAT_01090a78;
 struct Part5c4ea0 {void FUN_0086caa0();};
-struct Object5c4ea0 {void* vtable; Part5c4ea0 part; Object5c4ea0* FUN_005c4ea0(unsigned);};
+struct Object5c4ea0 {void* vtable; Part5c4ea0 part; Object5c4ea0* AStarSearch_ScalarDeletingDestructor(unsigned);};
 // pdb: AStarSearch<NavMeshPOVSearchNode,NavMeshPOVSearchLink>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-Object5c4ea0* Object5c4ea0::FUN_005c4ea0(unsigned flags) {
+Object5c4ea0* Object5c4ea0::AStarSearch_ScalarDeletingDestructor(unsigned flags) {
  vtable=&DAT_00e00e58;
  part.FUN_0086caa0();
- if(flags&1) DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 }
@@ -2086,10 +2088,11 @@ result->distance=delta.Length()*0.75;
 }   // namespace f3m_005c4650
 
 // @f3 0x005dcac0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005dcac0 {
 // pdb: NavMeshMath::Get2DBaryCentricCoord | NavMeshMath.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSNavmeshMath::Get2DBaryCentricCoord)
 // pdb params: aV0, aV1, aV2, aLoc, aCoord
-bool __cdecl FUN_005dcac0(const float* apVertexA, const float* apVertexB, const float* apVertexC,
+bool __cdecl NavMeshMath_Get2DBaryCentricCoord(const float* apVertexA, const float* apVertexB, const float* apVertexC,
                                            const float* position, float* weights)
 {
     float inverse;
@@ -2113,12 +2116,12 @@ bool __cdecl FUN_005dcac0(const float* apVertexA, const float* apVertexB, const 
 }   // namespace f3m_005dcac0
 
 // @f3 0x005dfe40
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00e01a9c;
 namespace f3m_005dfe40 {
 extern void (__stdcall *DAT_00e01aa4)(void*);
-struct Buffer5d { int* unk00; void* unk04; int unk08; int unk0C; void FUN_005dfe40(); };
-void Buffer5d::FUN_005dfe40(){unk00=&DAT_00e01a9c; if(unk04){DAT_00e01aa4(unk04); unk04=0; unk0C=0; unk08=0;}}
+struct Buffer5d { int* unk00; void* unk04; int unk08; int unk0C; void BSSimpleArray_Destructor_42(); };
+void Buffer5d::BSSimpleArray_Destructor_42(){unk00=&DAT_00e01a9c; if(unk04){DAT_00e01aa4(unk04); unk04=0; unk0C=0; unk08=0;}}
 
 }   // namespace f3m_005dfe40
 
@@ -2150,10 +2153,10 @@ struct CodexArrayCleanup {
     ~CodexArrayCleanup() { object->~CodexArrayBase(); }
 };
 struct CodexArrayDerived : CodexArrayBase {
-    void FUN_005c5bd0();
+    void BSScrapArray_Destructor_2();
 };
 // pdb: BSScrapArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024>::~BSScrapArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024> | NavMeshPOVSearch.obj | fnv360_0822_debug, call_seq, medium
-void CodexArrayDerived::FUN_005c5bd0() {
+void CodexArrayDerived::BSScrapArray_Destructor_2() {
     CodexArrayCleanup cleanup(this);
     if (data) {
         DAT_00e00f04(data);
@@ -2165,20 +2168,21 @@ void CodexArrayDerived::FUN_005c5bd0() {
 }   // namespace f3m_005c5bd0
 
 // @f3 0x005dba40
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005dba40 {
 struct Arg5dba {int unk00; int unk04; int unk08;}; struct Compare5dba {
 // pdb: NavMeshInfoSearch::IsGoalNode | NavMeshInfoSearch.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: BSOcclusionShape::ResetCullResult)
 // pdb params: apNode
-int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; int unkDAC; int unkDB0; int unkDB4; int unkDB8; int unkDBC; int unkDC0; int unkDC4; int unkDC8; int unkDCC; int unkDD0; int unkDD4; int unkDD8; int unkDDC; int unkDE0; int unkDE4; int unkDE8; int unkDEC; int unkDF0; int unkDF4; int unkDF8; int unkDFC; int unkE00; int unkE04; int unkE08; int unkE0C; int unkE10; int unkE14; int unkE18; int unkE1C; int unkE20; int unkE24; int unkE28; int unkE2C; int unkE30; int unkE34; int unkE38; int unkE3C; int unkE40; int unkE44; int unkE48; int unkE4C; int unkE50; int unkE54; int unkE58; int unkE5C; int unkE60; int unkE64; int unkE68; int unkE6C; int unkE70; int unkE74; int unkE78; int unkE7C; int unkE80; int unkE84; int unkE88; int unkE8C; int unkE90; int unkE94; int unkE98; int unkE9C; int unkEA0; int unkEA4; int unkEA8; int unkEAC; int unkEB0; int unkEB4; int unkEB8; int unkEBC; int unkEC0; int unkEC4; int unkEC8; int unkECC; int unkED0; int unkED4; int unkED8; int unkEDC; int unkEE0; int unkEE4; int unkEE8; int unkEEC; int unkEF0; int unkEF4; int unkEF8; int unkEFC; int unkF00; int unkF04; int unkF08; int unkF0C; int unkF10; int unkF14; int unkF18; int unkF1C; int unkF20; int unkF24; int unkF28; int unkF2C; int unkF30; int unkF34; int unkF38; int unkF3C; int unkF40; int unkF44; int unkF48; int unkF4C; int unkF50; int unkF54; int unkF58; int unkF5C; int unkF60; int unkF64; int unkF68; int unkF6C; int unkF70; int unkF74; int unkF78; int unkF7C; int unkF80; int unkF84; int unkF88; int unkF8C; int unkF90; int unkF94; int unkF98; int unkF9C; int unkFA0; int unkFA4; int unkFA8; int unkFAC; int unkFB0; int unkFB4; int unkFB8; int unkFBC; int unkFC0; int unkFC4; int unkFC8; int unkFCC; int unkFD0; int unkFD4; int unkFD8; int unkFDC; int unkFE0; int unkFE4; int unkFE8; int unkFEC; int unkFF0; int unkFF4; int unkFF8; int unkFFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int FUN_005dba40(Arg5dba*); }; int Compare5dba::FUN_005dba40(Arg5dba* a){return a->unk08==unk2074;}
+int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; int unkDAC; int unkDB0; int unkDB4; int unkDB8; int unkDBC; int unkDC0; int unkDC4; int unkDC8; int unkDCC; int unkDD0; int unkDD4; int unkDD8; int unkDDC; int unkDE0; int unkDE4; int unkDE8; int unkDEC; int unkDF0; int unkDF4; int unkDF8; int unkDFC; int unkE00; int unkE04; int unkE08; int unkE0C; int unkE10; int unkE14; int unkE18; int unkE1C; int unkE20; int unkE24; int unkE28; int unkE2C; int unkE30; int unkE34; int unkE38; int unkE3C; int unkE40; int unkE44; int unkE48; int unkE4C; int unkE50; int unkE54; int unkE58; int unkE5C; int unkE60; int unkE64; int unkE68; int unkE6C; int unkE70; int unkE74; int unkE78; int unkE7C; int unkE80; int unkE84; int unkE88; int unkE8C; int unkE90; int unkE94; int unkE98; int unkE9C; int unkEA0; int unkEA4; int unkEA8; int unkEAC; int unkEB0; int unkEB4; int unkEB8; int unkEBC; int unkEC0; int unkEC4; int unkEC8; int unkECC; int unkED0; int unkED4; int unkED8; int unkEDC; int unkEE0; int unkEE4; int unkEE8; int unkEEC; int unkEF0; int unkEF4; int unkEF8; int unkEFC; int unkF00; int unkF04; int unkF08; int unkF0C; int unkF10; int unkF14; int unkF18; int unkF1C; int unkF20; int unkF24; int unkF28; int unkF2C; int unkF30; int unkF34; int unkF38; int unkF3C; int unkF40; int unkF44; int unkF48; int unkF4C; int unkF50; int unkF54; int unkF58; int unkF5C; int unkF60; int unkF64; int unkF68; int unkF6C; int unkF70; int unkF74; int unkF78; int unkF7C; int unkF80; int unkF84; int unkF88; int unkF8C; int unkF90; int unkF94; int unkF98; int unkF9C; int unkFA0; int unkFA4; int unkFA8; int unkFAC; int unkFB0; int unkFB4; int unkFB8; int unkFBC; int unkFC0; int unkFC4; int unkFC8; int unkFCC; int unkFD0; int unkFD4; int unkFD8; int unkFDC; int unkFE0; int unkFE4; int unkFE8; int unkFEC; int unkFF0; int unkFF4; int unkFF8; int unkFFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int NavMeshInfoSearch_IsGoalNode(Arg5dba*); }; int Compare5dba::NavMeshInfoSearch_IsGoalNode(Arg5dba* a){return a->unk08==unk2074;}
 }   // namespace f3m_005dba40
 
 // @f3 0x005d39d0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e012d0[];
 namespace f3m_005d39d0 {
 extern void (__stdcall *DAT_00e012d8)(void*);
-struct SimplePOVArray5D { void** vtable; void* buffer; unsigned size; unsigned capacity; void FUN_005d39d0(); };
-void SimplePOVArray5D::FUN_005d39d0() {
+struct SimplePOVArray5D { void** vtable; void* buffer; unsigned size; unsigned capacity; void BSSimpleArray_Destructor_36(); };
+void SimplePOVArray5D::BSSimpleArray_Destructor_36() {
  vtable=DAT_00e012d0;
  if(buffer) { DAT_00e012d8(buffer); buffer=0; capacity=0; size=0; }
 }
@@ -2198,11 +2202,11 @@ struct CodexStorageD03 {
     unsigned unk08;
     int unk0C;
     CodexAllocatorD03* unk10;
-    void* FUN_005d0310(void*,unsigned);
+    void* BSScrapArray__Reallocate(void*,unsigned);
 };
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::_Reallocate | NavMeshSearchMaxCost.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* CodexStorageD03::FUN_005d0310(void* oldData,unsigned capacity) {
+void* CodexStorageD03::BSScrapArray__Reallocate(void* oldData,unsigned capacity) {
     void* data=unk10->ScrapHeap_Allocate(capacity*20,DAT_00e27ed4);
     memmove(data,oldData,unk08*20);
     unk10->ScrapHeap_Deallocate(oldData);
@@ -2230,6 +2234,7 @@ int __cdecl FUN_005df2a0(const Record5DF* a,const Record5DF* b) {
 }   // namespace f3m_005df2a0
 
 // @f3 0x005df1f0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005df1f0 {
 struct AnimSequenceBase;
 struct MapEntry49c250
@@ -2252,12 +2257,12 @@ struct FUN_005df1f0_shell
     MapEntry49c250** m_ppkHashTable;
     unsigned int m_uiCount;
 
-    bool FUN_005df1f0(unsigned short key);
+    bool NiTMapBase_RemoveAt(unsigned short key);
 };
 // Adapted from the FNV map-removal reference.
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned short,NiPointer<ObstacleData> > >,unsigned short,NiPointer<ObstacleData> >::RemoveAt | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
 // pdb params: key
-bool FUN_005df1f0_shell::FUN_005df1f0(unsigned short key)
+bool FUN_005df1f0_shell::NiTMapBase_RemoveAt(unsigned short key)
 {
     unsigned int hashIndex = KeyToHashIndex(key);
     MapEntry49c250* item = m_ppkHashTable[hashIndex];
@@ -2295,20 +2300,21 @@ bool FUN_005df1f0_shell::FUN_005df1f0(unsigned short key)
 }   // namespace f3m_005df1f0
 
 // @f3 0x005c6180
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005c6180 {
 struct Point5c6180 { int x,y,z; };
 struct Edge5c6180 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; void FUN_005c4570(Edge5c6180*); };
 struct Node5c6180 { int unk00; int unk04; Point5c6180 position; Edge5c6180 edge; Node5c6180* next; };
-struct Points5c6180 { int unk00; Point5c6180* data; void FUN_005bb760(unsigned,bool); __forceinline Point5c6180* At(int i) { return &data[i]; } };
-struct Edges5c6180 { int unk00; Edge5c6180* data; void FUN_005d3e70(unsigned,bool); __forceinline Edge5c6180* At(int i) { return &data[i]; } };
-struct Owner5c6180 { bool FUN_005c6180(Node5c6180*,Points5c6180*,Edges5c6180*); };
+struct Points5c6180 { int unk00; Point5c6180* data; void BSSimpleArray_SetSize_6(unsigned,bool); __forceinline Point5c6180* At(int i) { return &data[i]; } };
+struct Edges5c6180 { int unk00; Edge5c6180* data; void BSSimpleArray_SetSize_13(unsigned,bool); __forceinline Edge5c6180* At(int i) { return &data[i]; } };
+struct Owner5c6180 { bool AStarSearch_GetPathToNode(Node5c6180*,Points5c6180*,Edges5c6180*); };
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::GetPathToNode | PathSmootherPOV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apFinalNode, apReturnArray, apReturnLinkArray
-bool Owner5c6180::FUN_005c6180(Node5c6180* node,Points5c6180* points,Edges5c6180* edges) {
+bool Owner5c6180::AStarSearch_GetPathToNode(Node5c6180* node,Points5c6180* points,Edges5c6180* edges) {
  if(!node) return false;
  int count=0; Node5c6180* p=node;
  do { ++count; p=p->next; } while(p);
- points->FUN_005bb760(count,true); edges->FUN_005d3e70(count-1,true);
+ points->BSSimpleArray_SetSize_6(count,true); edges->BSSimpleArray_SetSize_13(count-1,true);
  int i=count-1; do { *points->At(i)=node->position; if(i>0) edges->At(i-1)->FUN_005c4570(&node->edge); node=node->next; --i; } while(node);
  return true;
 }
@@ -2319,39 +2325,39 @@ bool Owner5c6180::FUN_005c6180(Node5c6180* node,Points5c6180* points,Edges5c6180
 // @f3 0x005c58c0
 namespace Allocation1490
 {
-    struct Heap { void* FUN_0086b930(unsigned int); };
+    struct Heap { void* MemoryManager_Allocate(unsigned int); };
     extern Heap DAT_01090a78;
 }
-struct Allocator1490 { void* FUN_005c58c0(unsigned int); };
+struct Allocator1490 { void* BSSimpleArray__Allocate_7(unsigned int); };
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::_Allocate | SandBoxPackage.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Allocator1490::FUN_005c58c0(unsigned int count)
+void* Allocator1490::BSSimpleArray__Allocate_7(unsigned int count)
 {
-    return Allocation1490::DAT_01090a78.FUN_0086b930(count*16);
+    return Allocation1490::DAT_01090a78.MemoryManager_Allocate(count*16);
 }
 
 // @f3 0x005d2e00
 namespace Allocation1491
 {
-    struct Heap { void* FUN_0086b930(unsigned int); };
+    struct Heap { void* MemoryManager_Allocate(unsigned int); };
     extern Heap DAT_01090a78;
 }
-struct Allocator1491 { void* FUN_005d2e00(unsigned int); };
+struct Allocator1491 { void* BSSimpleArray__Allocate_9(unsigned int); };
 // pdb: BSSimpleArray<BGSDistantTreeBlock::InstanceData,1024>::_Allocate | BGSDistantTreeBlock.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Allocator1491::FUN_005d2e00(unsigned int count)
+void* Allocator1491::BSSimpleArray__Allocate_9(unsigned int count)
 {
-    return Allocation1491::DAT_01090a78.FUN_0086b930(count*32);
+    return Allocation1491::DAT_01090a78.MemoryManager_Allocate(count*32);
 }
 
 // @f3 0x005d9b20
 namespace f3m_005d9b20 {
 struct Map5d9b {bool FUN_00bea7b0(unsigned,void**);};
 struct Key5d9b {int unk00,unk04,unk08;unsigned unk0C;};
-struct Owner5d9b {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; Map5d9b unk2C;void* FUN_005d9b20(Key5d9b*,unsigned);};
+struct Owner5d9b {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; Map5d9b unk2C;void* NavMeshInfoMap_FindNavMeshInfoForCellKey(Key5d9b*,unsigned);};
 // pdb: NavMeshInfoMap::FindNavMeshInfoForCellKey | NavMeshInfoMap.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apWorldSpace, aiCellKey
-void* Owner5d9b::FUN_005d9b20(Key5d9b* item,unsigned key){unsigned id=item->unk0C; void* map=item; if(!unk2C.FUN_00bea7b0(id,(void**)&item))return 0;map=item;bool found=((Map5d9b*)map)->FUN_00bea7b0(key,(void**)&item);return found?item:0;}
+void* Owner5d9b::NavMeshInfoMap_FindNavMeshInfoForCellKey(Key5d9b* item,unsigned key){unsigned id=item->unk0C; void* map=item; if(!unk2C.FUN_00bea7b0(id,(void**)&item))return 0;map=item;bool found=((Map5d9b*)map)->FUN_00bea7b0(key,(void**)&item);return found?item:0;}
 }   // namespace f3m_005d9b20
 
 // @f3 0x005dbd60
@@ -2371,11 +2377,11 @@ struct Array5D
     unsigned int size;
     unsigned int capacity;
 
-    void* FUN_005dbd60(int flag);
+    void* BSSimpleArray_ScalarDeletingDestructor_47(int flag);
 };
 
 // pdb: BSSimpleArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024>::`scalar deleting destructor' | NavMeshInfoSearch.obj | fnv360_0822_retail, vtable, medium
-void* Array5D::FUN_005dbd60(int flag)
+void* Array5D::BSSimpleArray_ScalarDeletingDestructor_47(int flag)
 {
     vtable = &DAT_00e01a0c;
     if (items)
@@ -2386,7 +2392,7 @@ void* Array5D::FUN_005dbd60(int flag)
         size = 0;
     }
     if (flag & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
@@ -2415,24 +2421,25 @@ CodexFloatCopy* CodexFloatCopy::FUN_005c4340(const CodexFloatCopy* source) {
 namespace f3m_005d0e90 {
 struct Block0E90 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; float scale; int unk38; int unk3C; void FUN_005fc480(Block0E90*); };
 struct Input0E90 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; Block0E90 block; float start; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; float durationA; float durationB; };
-struct Owner0E90 { int unk0000; int unk0004; int unk0008; int unk000C; int unk0010; int unk0014; int unk0018; int unk001C; int unk0020; int unk0024; int unk0028; int unk002C; int unk0030; int unk0034; int unk0038; int unk003C; int unk0040; int unk0044; int unk0048; int unk004C; int unk0050; int unk0054; int unk0058; int unk005C; int unk0060; int unk0064; int unk0068; int unk006C; int unk0070; int unk0074; int unk0078; int unk007C; int unk0080; int unk0084; int unk0088; int unk008C; int unk0090; int unk0094; int unk0098; int unk009C; int unk00A0; int unk00A4; int unk00A8; int unk00AC; int unk00B0; int unk00B4; int unk00B8; int unk00BC; int unk00C0; int unk00C4; int unk00C8; int unk00CC; int unk00D0; int unk00D4; int unk00D8; int unk00DC; int unk00E0; int unk00E4; int unk00E8; int unk00EC; int unk00F0; int unk00F4; int unk00F8; int unk00FC; int unk0100; int unk0104; int unk0108; int unk010C; int unk0110; int unk0114; int unk0118; int unk011C; int unk0120; int unk0124; int unk0128; int unk012C; int unk0130; int unk0134; int unk0138; int unk013C; int unk0140; int unk0144; int unk0148; int unk014C; int unk0150; int unk0154; int unk0158; int unk015C; int unk0160; int unk0164; int unk0168; int unk016C; int unk0170; int unk0174; int unk0178; int unk017C; int unk0180; int unk0184; int unk0188; int unk018C; int unk0190; int unk0194; int unk0198; int unk019C; int unk01A0; int unk01A4; int unk01A8; int unk01AC; int unk01B0; int unk01B4; int unk01B8; int unk01BC; int unk01C0; int unk01C4; int unk01C8; int unk01CC; int unk01D0; int unk01D4; int unk01D8; int unk01DC; int unk01E0; int unk01E4; int unk01E8; int unk01EC; int unk01F0; int unk01F4; int unk01F8; int unk01FC; int unk0200; int unk0204; int unk0208; int unk020C; int unk0210; int unk0214; int unk0218; int unk021C; int unk0220; int unk0224; int unk0228; int unk022C; int unk0230; int unk0234; int unk0238; int unk023C; int unk0240; int unk0244; int unk0248; int unk024C; int unk0250; int unk0254; int unk0258; int unk025C; int unk0260; int unk0264; int unk0268; int unk026C; int unk0270; int unk0274; int unk0278; int unk027C; int unk0280; int unk0284; int unk0288; int unk028C; int unk0290; int unk0294; int unk0298; int unk029C; int unk02A0; int unk02A4; int unk02A8; int unk02AC; int unk02B0; int unk02B4; int unk02B8; int unk02BC; int unk02C0; int unk02C4; int unk02C8; int unk02CC; int unk02D0; int unk02D4; int unk02D8; int unk02DC; int unk02E0; int unk02E4; int unk02E8; int unk02EC; int unk02F0; int unk02F4; int unk02F8; int unk02FC; int unk0300; int unk0304; int unk0308; int unk030C; int unk0310; int unk0314; int unk0318; int unk031C; int unk0320; int unk0324; int unk0328; int unk032C; int unk0330; int unk0334; int unk0338; int unk033C; int unk0340; int unk0344; int unk0348; int unk034C; int unk0350; int unk0354; int unk0358; int unk035C; int unk0360; int unk0364; int unk0368; int unk036C; int unk0370; int unk0374; int unk0378; int unk037C; int unk0380; int unk0384; int unk0388; int unk038C; int unk0390; int unk0394; int unk0398; int unk039C; int unk03A0; int unk03A4; int unk03A8; int unk03AC; int unk03B0; int unk03B4; int unk03B8; int unk03BC; int unk03C0; int unk03C4; int unk03C8; int unk03CC; int unk03D0; int unk03D4; int unk03D8; int unk03DC; int unk03E0; int unk03E4; int unk03E8; int unk03EC; int unk03F0; int unk03F4; int unk03F8; int unk03FC; int unk0400; int unk0404; int unk0408; int unk040C; int unk0410; int unk0414; int unk0418; int unk041C; int unk0420; int unk0424; int unk0428; int unk042C; int unk0430; int unk0434; int unk0438; int unk043C; int unk0440; int unk0444; int unk0448; int unk044C; int unk0450; int unk0454; int unk0458; int unk045C; int unk0460; int unk0464; int unk0468; int unk046C; int unk0470; int unk0474; int unk0478; int unk047C; int unk0480; int unk0484; int unk0488; int unk048C; int unk0490; int unk0494; int unk0498; int unk049C; int unk04A0; int unk04A4; int unk04A8; int unk04AC; int unk04B0; int unk04B4; int unk04B8; int unk04BC; int unk04C0; int unk04C4; int unk04C8; int unk04CC; int unk04D0; int unk04D4; int unk04D8; int unk04DC; int unk04E0; int unk04E4; int unk04E8; int unk04EC; int unk04F0; int unk04F4; int unk04F8; int unk04FC; int unk0500; int unk0504; int unk0508; int unk050C; int unk0510; int unk0514; int unk0518; int unk051C; int unk0520; int unk0524; int unk0528; int unk052C; int unk0530; int unk0534; int unk0538; int unk053C; int unk0540; int unk0544; int unk0548; int unk054C; int unk0550; int unk0554; int unk0558; int unk055C; int unk0560; int unk0564; int unk0568; int unk056C; int unk0570; int unk0574; int unk0578; int unk057C; int unk0580; int unk0584; int unk0588; int unk058C; int unk0590; int unk0594; int unk0598; int unk059C; int unk05A0; int unk05A4; int unk05A8; int unk05AC; int unk05B0; int unk05B4; int unk05B8; int unk05BC; int unk05C0; int unk05C4; int unk05C8; int unk05CC; int unk05D0; int unk05D4; int unk05D8; int unk05DC; int unk05E0; int unk05E4; int unk05E8; int unk05EC; int unk05F0; int unk05F4; int unk05F8; int unk05FC; int unk0600; int unk0604; int unk0608; int unk060C; int unk0610; int unk0614; int unk0618; int unk061C; int unk0620; int unk0624; int unk0628; int unk062C; int unk0630; int unk0634; int unk0638; int unk063C; int unk0640; int unk0644; int unk0648; int unk064C; int unk0650; int unk0654; int unk0658; int unk065C; int unk0660; int unk0664; int unk0668; int unk066C; int unk0670; int unk0674; int unk0678; int unk067C; int unk0680; int unk0684; int unk0688; int unk068C; int unk0690; int unk0694; int unk0698; int unk069C; int unk06A0; int unk06A4; int unk06A8; int unk06AC; int unk06B0; int unk06B4; int unk06B8; int unk06BC; int unk06C0; int unk06C4; int unk06C8; int unk06CC; int unk06D0; int unk06D4; int unk06D8; int unk06DC; int unk06E0; int unk06E4; int unk06E8; int unk06EC; int unk06F0; int unk06F4; int unk06F8; int unk06FC; int unk0700; int unk0704; int unk0708; int unk070C; int unk0710; int unk0714; int unk0718; int unk071C; int unk0720; int unk0724; int unk0728; int unk072C; int unk0730; int unk0734; int unk0738; int unk073C; int unk0740; int unk0744; int unk0748; int unk074C; int unk0750; int unk0754; int unk0758; int unk075C; int unk0760; int unk0764; int unk0768; int unk076C; int unk0770; int unk0774; int unk0778; int unk077C; int unk0780; int unk0784; int unk0788; int unk078C; int unk0790; int unk0794; int unk0798; int unk079C; int unk07A0; int unk07A4; int unk07A8; int unk07AC; int unk07B0; int unk07B4; int unk07B8; int unk07BC; int unk07C0; int unk07C4; int unk07C8; int unk07CC; int unk07D0; int unk07D4; int unk07D8; int unk07DC; int unk07E0; int unk07E4; int unk07E8; int unk07EC; int unk07F0; int unk07F4; int unk07F8; int unk07FC; int unk0800; int unk0804; int unk0808; int unk080C; int unk0810; int unk0814; int unk0818; int unk081C; int unk0820; int unk0824; int unk0828; int unk082C; int unk0830; int unk0834; int unk0838; int unk083C; int unk0840; int unk0844; int unk0848; int unk084C; int unk0850; int unk0854; int unk0858; int unk085C; int unk0860; int unk0864; int unk0868; int unk086C; int unk0870; int unk0874; int unk0878; int unk087C; int unk0880; int unk0884; int unk0888; int unk088C; int unk0890; int unk0894; int unk0898; int unk089C; int unk08A0; int unk08A4; int unk08A8; int unk08AC; int unk08B0; int unk08B4; int unk08B8; int unk08BC; int unk08C0; int unk08C4; int unk08C8; int unk08CC; int unk08D0; int unk08D4; int unk08D8; int unk08DC; int unk08E0; int unk08E4; int unk08E8; int unk08EC; int unk08F0; int unk08F4; int unk08F8; int unk08FC; int unk0900; int unk0904; int unk0908; int unk090C; int unk0910; int unk0914; int unk0918; int unk091C; int unk0920; int unk0924; int unk0928; int unk092C; int unk0930; int unk0934; int unk0938; int unk093C; int unk0940; int unk0944; int unk0948; int unk094C; int unk0950; int unk0954; int unk0958; int unk095C; int unk0960; int unk0964; int unk0968; int unk096C; int unk0970; int unk0974; int unk0978; int unk097C; int unk0980; int unk0984; int unk0988; int unk098C; int unk0990; int unk0994; int unk0998; int unk099C; int unk09A0; int unk09A4; int unk09A8; int unk09AC; int unk09B0; int unk09B4; int unk09B8; int unk09BC; int unk09C0; int unk09C4; int unk09C8; int unk09CC; int unk09D0; int unk09D4; int unk09D8; int unk09DC; int unk09E0; int unk09E4; int unk09E8; int unk09EC; int unk09F0; int unk09F4; int unk09F8; int unk09FC; int unk0A00; int unk0A04; int unk0A08; int unk0A0C; int unk0A10; int unk0A14; int unk0A18; int unk0A1C; int unk0A20; int unk0A24; int unk0A28; int unk0A2C; int unk0A30; int unk0A34; int unk0A38; int unk0A3C; int unk0A40; int unk0A44; int unk0A48; int unk0A4C; int unk0A50; int unk0A54; int unk0A58; int unk0A5C; int unk0A60; int unk0A64; int unk0A68; int unk0A6C; int unk0A70; int unk0A74; int unk0A78; int unk0A7C; int unk0A80; int unk0A84; int unk0A88; int unk0A8C; int unk0A90; int unk0A94; int unk0A98; int unk0A9C; int unk0AA0; int unk0AA4; int unk0AA8; int unk0AAC; int unk0AB0; int unk0AB4; int unk0AB8; int unk0ABC; int unk0AC0; int unk0AC4; int unk0AC8; int unk0ACC; int unk0AD0; int unk0AD4; int unk0AD8; int unk0ADC; int unk0AE0; int unk0AE4; int unk0AE8; int unk0AEC; int unk0AF0; int unk0AF4; int unk0AF8; int unk0AFC; int unk0B00; int unk0B04; int unk0B08; int unk0B0C; int unk0B10; int unk0B14; int unk0B18; int unk0B1C; int unk0B20; int unk0B24; int unk0B28; int unk0B2C; int unk0B30; int unk0B34; int unk0B38; int unk0B3C; int unk0B40; int unk0B44; int unk0B48; int unk0B4C; int unk0B50; int unk0B54; int unk0B58; int unk0B5C; int unk0B60; int unk0B64; int unk0B68; int unk0B6C; int unk0B70; int unk0B74; int unk0B78; int unk0B7C; int unk0B80; int unk0B84; int unk0B88; int unk0B8C; int unk0B90; int unk0B94; int unk0B98; int unk0B9C; int unk0BA0; int unk0BA4; int unk0BA8; int unk0BAC; int unk0BB0; int unk0BB4; int unk0BB8; int unk0BBC; int unk0BC0; int unk0BC4; int unk0BC8; int unk0BCC; int unk0BD0; int unk0BD4; int unk0BD8; int unk0BDC; int unk0BE0; int unk0BE4; int unk0BE8; int unk0BEC; int unk0BF0; int unk0BF4; int unk0BF8; int unk0BFC; int unk0C00; int unk0C04; int unk0C08; int unk0C0C; int unk0C10; int unk0C14; int unk0C18; int unk0C1C; int unk0C20; int unk0C24; int unk0C28; int unk0C2C; int unk0C30; int unk0C34; int unk0C38; int unk0C3C; int unk0C40; int unk0C44; int unk0C48; int unk0C4C; int unk0C50; int unk0C54; int unk0C58; int unk0C5C; int unk0C60; int unk0C64; int unk0C68; int unk0C6C; int unk0C70; int unk0C74; int unk0C78; int unk0C7C; int unk0C80; int unk0C84; int unk0C88; int unk0C8C; int unk0C90; int unk0C94; int unk0C98; int unk0C9C; int unk0CA0; int unk0CA4; int unk0CA8; int unk0CAC; int unk0CB0; int unk0CB4; int unk0CB8; int unk0CBC; int unk0CC0; int unk0CC4; int unk0CC8; int unk0CCC; int unk0CD0; int unk0CD4; int unk0CD8; int unk0CDC; int unk0CE0; int unk0CE4; int unk0CE8; int unk0CEC; int unk0CF0; int unk0CF4; int unk0CF8; int unk0CFC; int unk0D00; int unk0D04; int unk0D08; int unk0D0C; int unk0D10; int unk0D14; int unk0D18; int unk0D1C; int unk0D20; int unk0D24; int unk0D28; int unk0D2C; int unk0D30; int unk0D34; int unk0D38; int unk0D3C; int unk0D40; int unk0D44; int unk0D48; int unk0D4C; int unk0D50; int unk0D54; int unk0D58; int unk0D5C; int unk0D60; int unk0D64; int unk0D68; int unk0D6C; int unk0D70; int unk0D74; int unk0D78; int unk0D7C; int unk0D80; int unk0D84; int unk0D88; int unk0D8C; int unk0D90; int unk0D94; int unk0D98; int unk0D9C; int unk0DA0; int unk0DA4; int unk0DA8; int unk0DAC; int unk0DB0; int unk0DB4; int unk0DB8; int unk0DBC; int unk0DC0; int unk0DC4; int unk0DC8; int unk0DCC; int unk0DD0; int unk0DD4; int unk0DD8; int unk0DDC; int unk0DE0; int unk0DE4; int unk0DE8; int unk0DEC; int unk0DF0; int unk0DF4; int unk0DF8; int unk0DFC; int unk0E00; int unk0E04; int unk0E08; int unk0E0C; int unk0E10; int unk0E14; int unk0E18; int unk0E1C; int unk0E20; int unk0E24; int unk0E28; int unk0E2C; int unk0E30; int unk0E34; int unk0E38; int unk0E3C; int unk0E40; int unk0E44; int unk0E48; int unk0E4C; int unk0E50; int unk0E54; int unk0E58; int unk0E5C; int unk0E60; int unk0E64; int unk0E68; int unk0E6C; int unk0E70; int unk0E74; int unk0E78; int unk0E7C; int unk0E80; int unk0E84; int unk0E88; int unk0E8C; int unk0E90; int unk0E94; int unk0E98; int unk0E9C; int unk0EA0; int unk0EA4; int unk0EA8; int unk0EAC; int unk0EB0; int unk0EB4; int unk0EB8; int unk0EBC; int unk0EC0; int unk0EC4; int unk0EC8; int unk0ECC; int unk0ED0; int unk0ED4; int unk0ED8; int unk0EDC; int unk0EE0; int unk0EE4; int unk0EE8; int unk0EEC; int unk0EF0; int unk0EF4; int unk0EF8; int unk0EFC; int unk0F00; int unk0F04; int unk0F08; int unk0F0C; int unk0F10; int unk0F14; int unk0F18; int unk0F1C; int unk0F20; int unk0F24; int unk0F28; int unk0F2C; int unk0F30; int unk0F34; int unk0F38; int unk0F3C; int unk0F40; int unk0F44; int unk0F48; int unk0F4C; int unk0F50; int unk0F54; int unk0F58; int unk0F5C; int unk0F60; int unk0F64; int unk0F68; int unk0F6C; int unk0F70; int unk0F74; int unk0F78; int unk0F7C; int unk0F80; int unk0F84; int unk0F88; int unk0F8C; int unk0F90; int unk0F94; int unk0F98; int unk0F9C; int unk0FA0; int unk0FA4; int unk0FA8; int unk0FAC; int unk0FB0; int unk0FB4; int unk0FB8; int unk0FBC; int unk0FC0; int unk0FC4; int unk0FC8; int unk0FCC; int unk0FD0; int unk0FD4; int unk0FD8; int unk0FDC; int unk0FE0; int unk0FE4; int unk0FE8; int unk0FEC; int unk0FF0; int unk0FF4; int unk0FF8; int unk0FFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int unk2078; int unk207C; int unk2080; int unk2084; int unk2088; int unk208C; int unk2090; int unk2094; int unk2098; int unk209C; int unk20A0; Block0E90 block; int unk20E4; int unk20E8; int unk20EC; float timeA; float timeB; float start; float scale; void FUN_005cd600(Input0E90*,int,int,int,int,int); void FUN_005d0e90(Input0E90*,int,int,int,int); };
+struct Owner0E90 { int unk0000; int unk0004; int unk0008; int unk000C; int unk0010; int unk0014; int unk0018; int unk001C; int unk0020; int unk0024; int unk0028; int unk002C; int unk0030; int unk0034; int unk0038; int unk003C; int unk0040; int unk0044; int unk0048; int unk004C; int unk0050; int unk0054; int unk0058; int unk005C; int unk0060; int unk0064; int unk0068; int unk006C; int unk0070; int unk0074; int unk0078; int unk007C; int unk0080; int unk0084; int unk0088; int unk008C; int unk0090; int unk0094; int unk0098; int unk009C; int unk00A0; int unk00A4; int unk00A8; int unk00AC; int unk00B0; int unk00B4; int unk00B8; int unk00BC; int unk00C0; int unk00C4; int unk00C8; int unk00CC; int unk00D0; int unk00D4; int unk00D8; int unk00DC; int unk00E0; int unk00E4; int unk00E8; int unk00EC; int unk00F0; int unk00F4; int unk00F8; int unk00FC; int unk0100; int unk0104; int unk0108; int unk010C; int unk0110; int unk0114; int unk0118; int unk011C; int unk0120; int unk0124; int unk0128; int unk012C; int unk0130; int unk0134; int unk0138; int unk013C; int unk0140; int unk0144; int unk0148; int unk014C; int unk0150; int unk0154; int unk0158; int unk015C; int unk0160; int unk0164; int unk0168; int unk016C; int unk0170; int unk0174; int unk0178; int unk017C; int unk0180; int unk0184; int unk0188; int unk018C; int unk0190; int unk0194; int unk0198; int unk019C; int unk01A0; int unk01A4; int unk01A8; int unk01AC; int unk01B0; int unk01B4; int unk01B8; int unk01BC; int unk01C0; int unk01C4; int unk01C8; int unk01CC; int unk01D0; int unk01D4; int unk01D8; int unk01DC; int unk01E0; int unk01E4; int unk01E8; int unk01EC; int unk01F0; int unk01F4; int unk01F8; int unk01FC; int unk0200; int unk0204; int unk0208; int unk020C; int unk0210; int unk0214; int unk0218; int unk021C; int unk0220; int unk0224; int unk0228; int unk022C; int unk0230; int unk0234; int unk0238; int unk023C; int unk0240; int unk0244; int unk0248; int unk024C; int unk0250; int unk0254; int unk0258; int unk025C; int unk0260; int unk0264; int unk0268; int unk026C; int unk0270; int unk0274; int unk0278; int unk027C; int unk0280; int unk0284; int unk0288; int unk028C; int unk0290; int unk0294; int unk0298; int unk029C; int unk02A0; int unk02A4; int unk02A8; int unk02AC; int unk02B0; int unk02B4; int unk02B8; int unk02BC; int unk02C0; int unk02C4; int unk02C8; int unk02CC; int unk02D0; int unk02D4; int unk02D8; int unk02DC; int unk02E0; int unk02E4; int unk02E8; int unk02EC; int unk02F0; int unk02F4; int unk02F8; int unk02FC; int unk0300; int unk0304; int unk0308; int unk030C; int unk0310; int unk0314; int unk0318; int unk031C; int unk0320; int unk0324; int unk0328; int unk032C; int unk0330; int unk0334; int unk0338; int unk033C; int unk0340; int unk0344; int unk0348; int unk034C; int unk0350; int unk0354; int unk0358; int unk035C; int unk0360; int unk0364; int unk0368; int unk036C; int unk0370; int unk0374; int unk0378; int unk037C; int unk0380; int unk0384; int unk0388; int unk038C; int unk0390; int unk0394; int unk0398; int unk039C; int unk03A0; int unk03A4; int unk03A8; int unk03AC; int unk03B0; int unk03B4; int unk03B8; int unk03BC; int unk03C0; int unk03C4; int unk03C8; int unk03CC; int unk03D0; int unk03D4; int unk03D8; int unk03DC; int unk03E0; int unk03E4; int unk03E8; int unk03EC; int unk03F0; int unk03F4; int unk03F8; int unk03FC; int unk0400; int unk0404; int unk0408; int unk040C; int unk0410; int unk0414; int unk0418; int unk041C; int unk0420; int unk0424; int unk0428; int unk042C; int unk0430; int unk0434; int unk0438; int unk043C; int unk0440; int unk0444; int unk0448; int unk044C; int unk0450; int unk0454; int unk0458; int unk045C; int unk0460; int unk0464; int unk0468; int unk046C; int unk0470; int unk0474; int unk0478; int unk047C; int unk0480; int unk0484; int unk0488; int unk048C; int unk0490; int unk0494; int unk0498; int unk049C; int unk04A0; int unk04A4; int unk04A8; int unk04AC; int unk04B0; int unk04B4; int unk04B8; int unk04BC; int unk04C0; int unk04C4; int unk04C8; int unk04CC; int unk04D0; int unk04D4; int unk04D8; int unk04DC; int unk04E0; int unk04E4; int unk04E8; int unk04EC; int unk04F0; int unk04F4; int unk04F8; int unk04FC; int unk0500; int unk0504; int unk0508; int unk050C; int unk0510; int unk0514; int unk0518; int unk051C; int unk0520; int unk0524; int unk0528; int unk052C; int unk0530; int unk0534; int unk0538; int unk053C; int unk0540; int unk0544; int unk0548; int unk054C; int unk0550; int unk0554; int unk0558; int unk055C; int unk0560; int unk0564; int unk0568; int unk056C; int unk0570; int unk0574; int unk0578; int unk057C; int unk0580; int unk0584; int unk0588; int unk058C; int unk0590; int unk0594; int unk0598; int unk059C; int unk05A0; int unk05A4; int unk05A8; int unk05AC; int unk05B0; int unk05B4; int unk05B8; int unk05BC; int unk05C0; int unk05C4; int unk05C8; int unk05CC; int unk05D0; int unk05D4; int unk05D8; int unk05DC; int unk05E0; int unk05E4; int unk05E8; int unk05EC; int unk05F0; int unk05F4; int unk05F8; int unk05FC; int unk0600; int unk0604; int unk0608; int unk060C; int unk0610; int unk0614; int unk0618; int unk061C; int unk0620; int unk0624; int unk0628; int unk062C; int unk0630; int unk0634; int unk0638; int unk063C; int unk0640; int unk0644; int unk0648; int unk064C; int unk0650; int unk0654; int unk0658; int unk065C; int unk0660; int unk0664; int unk0668; int unk066C; int unk0670; int unk0674; int unk0678; int unk067C; int unk0680; int unk0684; int unk0688; int unk068C; int unk0690; int unk0694; int unk0698; int unk069C; int unk06A0; int unk06A4; int unk06A8; int unk06AC; int unk06B0; int unk06B4; int unk06B8; int unk06BC; int unk06C0; int unk06C4; int unk06C8; int unk06CC; int unk06D0; int unk06D4; int unk06D8; int unk06DC; int unk06E0; int unk06E4; int unk06E8; int unk06EC; int unk06F0; int unk06F4; int unk06F8; int unk06FC; int unk0700; int unk0704; int unk0708; int unk070C; int unk0710; int unk0714; int unk0718; int unk071C; int unk0720; int unk0724; int unk0728; int unk072C; int unk0730; int unk0734; int unk0738; int unk073C; int unk0740; int unk0744; int unk0748; int unk074C; int unk0750; int unk0754; int unk0758; int unk075C; int unk0760; int unk0764; int unk0768; int unk076C; int unk0770; int unk0774; int unk0778; int unk077C; int unk0780; int unk0784; int unk0788; int unk078C; int unk0790; int unk0794; int unk0798; int unk079C; int unk07A0; int unk07A4; int unk07A8; int unk07AC; int unk07B0; int unk07B4; int unk07B8; int unk07BC; int unk07C0; int unk07C4; int unk07C8; int unk07CC; int unk07D0; int unk07D4; int unk07D8; int unk07DC; int unk07E0; int unk07E4; int unk07E8; int unk07EC; int unk07F0; int unk07F4; int unk07F8; int unk07FC; int unk0800; int unk0804; int unk0808; int unk080C; int unk0810; int unk0814; int unk0818; int unk081C; int unk0820; int unk0824; int unk0828; int unk082C; int unk0830; int unk0834; int unk0838; int unk083C; int unk0840; int unk0844; int unk0848; int unk084C; int unk0850; int unk0854; int unk0858; int unk085C; int unk0860; int unk0864; int unk0868; int unk086C; int unk0870; int unk0874; int unk0878; int unk087C; int unk0880; int unk0884; int unk0888; int unk088C; int unk0890; int unk0894; int unk0898; int unk089C; int unk08A0; int unk08A4; int unk08A8; int unk08AC; int unk08B0; int unk08B4; int unk08B8; int unk08BC; int unk08C0; int unk08C4; int unk08C8; int unk08CC; int unk08D0; int unk08D4; int unk08D8; int unk08DC; int unk08E0; int unk08E4; int unk08E8; int unk08EC; int unk08F0; int unk08F4; int unk08F8; int unk08FC; int unk0900; int unk0904; int unk0908; int unk090C; int unk0910; int unk0914; int unk0918; int unk091C; int unk0920; int unk0924; int unk0928; int unk092C; int unk0930; int unk0934; int unk0938; int unk093C; int unk0940; int unk0944; int unk0948; int unk094C; int unk0950; int unk0954; int unk0958; int unk095C; int unk0960; int unk0964; int unk0968; int unk096C; int unk0970; int unk0974; int unk0978; int unk097C; int unk0980; int unk0984; int unk0988; int unk098C; int unk0990; int unk0994; int unk0998; int unk099C; int unk09A0; int unk09A4; int unk09A8; int unk09AC; int unk09B0; int unk09B4; int unk09B8; int unk09BC; int unk09C0; int unk09C4; int unk09C8; int unk09CC; int unk09D0; int unk09D4; int unk09D8; int unk09DC; int unk09E0; int unk09E4; int unk09E8; int unk09EC; int unk09F0; int unk09F4; int unk09F8; int unk09FC; int unk0A00; int unk0A04; int unk0A08; int unk0A0C; int unk0A10; int unk0A14; int unk0A18; int unk0A1C; int unk0A20; int unk0A24; int unk0A28; int unk0A2C; int unk0A30; int unk0A34; int unk0A38; int unk0A3C; int unk0A40; int unk0A44; int unk0A48; int unk0A4C; int unk0A50; int unk0A54; int unk0A58; int unk0A5C; int unk0A60; int unk0A64; int unk0A68; int unk0A6C; int unk0A70; int unk0A74; int unk0A78; int unk0A7C; int unk0A80; int unk0A84; int unk0A88; int unk0A8C; int unk0A90; int unk0A94; int unk0A98; int unk0A9C; int unk0AA0; int unk0AA4; int unk0AA8; int unk0AAC; int unk0AB0; int unk0AB4; int unk0AB8; int unk0ABC; int unk0AC0; int unk0AC4; int unk0AC8; int unk0ACC; int unk0AD0; int unk0AD4; int unk0AD8; int unk0ADC; int unk0AE0; int unk0AE4; int unk0AE8; int unk0AEC; int unk0AF0; int unk0AF4; int unk0AF8; int unk0AFC; int unk0B00; int unk0B04; int unk0B08; int unk0B0C; int unk0B10; int unk0B14; int unk0B18; int unk0B1C; int unk0B20; int unk0B24; int unk0B28; int unk0B2C; int unk0B30; int unk0B34; int unk0B38; int unk0B3C; int unk0B40; int unk0B44; int unk0B48; int unk0B4C; int unk0B50; int unk0B54; int unk0B58; int unk0B5C; int unk0B60; int unk0B64; int unk0B68; int unk0B6C; int unk0B70; int unk0B74; int unk0B78; int unk0B7C; int unk0B80; int unk0B84; int unk0B88; int unk0B8C; int unk0B90; int unk0B94; int unk0B98; int unk0B9C; int unk0BA0; int unk0BA4; int unk0BA8; int unk0BAC; int unk0BB0; int unk0BB4; int unk0BB8; int unk0BBC; int unk0BC0; int unk0BC4; int unk0BC8; int unk0BCC; int unk0BD0; int unk0BD4; int unk0BD8; int unk0BDC; int unk0BE0; int unk0BE4; int unk0BE8; int unk0BEC; int unk0BF0; int unk0BF4; int unk0BF8; int unk0BFC; int unk0C00; int unk0C04; int unk0C08; int unk0C0C; int unk0C10; int unk0C14; int unk0C18; int unk0C1C; int unk0C20; int unk0C24; int unk0C28; int unk0C2C; int unk0C30; int unk0C34; int unk0C38; int unk0C3C; int unk0C40; int unk0C44; int unk0C48; int unk0C4C; int unk0C50; int unk0C54; int unk0C58; int unk0C5C; int unk0C60; int unk0C64; int unk0C68; int unk0C6C; int unk0C70; int unk0C74; int unk0C78; int unk0C7C; int unk0C80; int unk0C84; int unk0C88; int unk0C8C; int unk0C90; int unk0C94; int unk0C98; int unk0C9C; int unk0CA0; int unk0CA4; int unk0CA8; int unk0CAC; int unk0CB0; int unk0CB4; int unk0CB8; int unk0CBC; int unk0CC0; int unk0CC4; int unk0CC8; int unk0CCC; int unk0CD0; int unk0CD4; int unk0CD8; int unk0CDC; int unk0CE0; int unk0CE4; int unk0CE8; int unk0CEC; int unk0CF0; int unk0CF4; int unk0CF8; int unk0CFC; int unk0D00; int unk0D04; int unk0D08; int unk0D0C; int unk0D10; int unk0D14; int unk0D18; int unk0D1C; int unk0D20; int unk0D24; int unk0D28; int unk0D2C; int unk0D30; int unk0D34; int unk0D38; int unk0D3C; int unk0D40; int unk0D44; int unk0D48; int unk0D4C; int unk0D50; int unk0D54; int unk0D58; int unk0D5C; int unk0D60; int unk0D64; int unk0D68; int unk0D6C; int unk0D70; int unk0D74; int unk0D78; int unk0D7C; int unk0D80; int unk0D84; int unk0D88; int unk0D8C; int unk0D90; int unk0D94; int unk0D98; int unk0D9C; int unk0DA0; int unk0DA4; int unk0DA8; int unk0DAC; int unk0DB0; int unk0DB4; int unk0DB8; int unk0DBC; int unk0DC0; int unk0DC4; int unk0DC8; int unk0DCC; int unk0DD0; int unk0DD4; int unk0DD8; int unk0DDC; int unk0DE0; int unk0DE4; int unk0DE8; int unk0DEC; int unk0DF0; int unk0DF4; int unk0DF8; int unk0DFC; int unk0E00; int unk0E04; int unk0E08; int unk0E0C; int unk0E10; int unk0E14; int unk0E18; int unk0E1C; int unk0E20; int unk0E24; int unk0E28; int unk0E2C; int unk0E30; int unk0E34; int unk0E38; int unk0E3C; int unk0E40; int unk0E44; int unk0E48; int unk0E4C; int unk0E50; int unk0E54; int unk0E58; int unk0E5C; int unk0E60; int unk0E64; int unk0E68; int unk0E6C; int unk0E70; int unk0E74; int unk0E78; int unk0E7C; int unk0E80; int unk0E84; int unk0E88; int unk0E8C; int unk0E90; int unk0E94; int unk0E98; int unk0E9C; int unk0EA0; int unk0EA4; int unk0EA8; int unk0EAC; int unk0EB0; int unk0EB4; int unk0EB8; int unk0EBC; int unk0EC0; int unk0EC4; int unk0EC8; int unk0ECC; int unk0ED0; int unk0ED4; int unk0ED8; int unk0EDC; int unk0EE0; int unk0EE4; int unk0EE8; int unk0EEC; int unk0EF0; int unk0EF4; int unk0EF8; int unk0EFC; int unk0F00; int unk0F04; int unk0F08; int unk0F0C; int unk0F10; int unk0F14; int unk0F18; int unk0F1C; int unk0F20; int unk0F24; int unk0F28; int unk0F2C; int unk0F30; int unk0F34; int unk0F38; int unk0F3C; int unk0F40; int unk0F44; int unk0F48; int unk0F4C; int unk0F50; int unk0F54; int unk0F58; int unk0F5C; int unk0F60; int unk0F64; int unk0F68; int unk0F6C; int unk0F70; int unk0F74; int unk0F78; int unk0F7C; int unk0F80; int unk0F84; int unk0F88; int unk0F8C; int unk0F90; int unk0F94; int unk0F98; int unk0F9C; int unk0FA0; int unk0FA4; int unk0FA8; int unk0FAC; int unk0FB0; int unk0FB4; int unk0FB8; int unk0FBC; int unk0FC0; int unk0FC4; int unk0FC8; int unk0FCC; int unk0FD0; int unk0FD4; int unk0FD8; int unk0FDC; int unk0FE0; int unk0FE4; int unk0FE8; int unk0FEC; int unk0FF0; int unk0FF4; int unk0FF8; int unk0FFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int unk2078; int unk207C; int unk2080; int unk2084; int unk2088; int unk208C; int unk2090; int unk2094; int unk2098; int unk209C; int unk20A0; Block0E90 block; int unk20E4; int unk20E8; int unk20EC; float timeA; float timeB; float start; float scale; void NavMeshSearch_BuildNodePath(Input0E90*,int,int,int,int,int); void FUN_005d0e90(Input0E90*,int,int,int,int); };
 // pdb: NavMeshSearchSLPoint::BuildPathToSafeStraightLine | NavMeshSearchSLPoint.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apRequest, aStartNode, aGoalNode, apNodes, apLinks
-void Owner0E90::FUN_005d0e90(Input0E90* input,int a,int b,int c,int d) { block.FUN_005fc480(&input->block); start=input->start; timeB=input->durationB+input->start; timeA=input->durationA+input->start; scale=input->block.scale; FUN_005cd600(input,a,b,c,d,0); }
+void Owner0E90::FUN_005d0e90(Input0E90* input,int a,int b,int c,int d) { block.FUN_005fc480(&input->block); start=input->start; timeB=input->durationB+input->start; timeA=input->durationA+input->start; scale=input->block.scale; NavMeshSearch_BuildNodePath(input,a,b,c,d,0); }
 }   // namespace f3m_005d0e90
 
 // @f3 0x005cebd0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00e01180;
 namespace f3m_005cebd0 {
-struct Owner5ceb {int* unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; int unkDAC; int unkDB0; int unkDB4; int unkDB8; int unkDBC; int unkDC0; int unkDC4; int unkDC8; int unkDCC; int unkDD0; int unkDD4; int unkDD8; int unkDDC; int unkDE0; int unkDE4; int unkDE8; int unkDEC; int unkDF0; int unkDF4; int unkDF8; int unkDFC; int unkE00; int unkE04; int unkE08; int unkE0C; int unkE10; int unkE14; int unkE18; int unkE1C; int unkE20; int unkE24; int unkE28; int unkE2C; int unkE30; int unkE34; int unkE38; int unkE3C; int unkE40; int unkE44; int unkE48; int unkE4C; int unkE50; int unkE54; int unkE58; int unkE5C; int unkE60; int unkE64; int unkE68; int unkE6C; int unkE70; int unkE74; int unkE78; int unkE7C; int unkE80; int unkE84; int unkE88; int unkE8C; int unkE90; int unkE94; int unkE98; int unkE9C; int unkEA0; int unkEA4; int unkEA8; int unkEAC; int unkEB0; int unkEB4; int unkEB8; int unkEBC; int unkEC0; int unkEC4; int unkEC8; int unkECC; int unkED0; int unkED4; int unkED8; int unkEDC; int unkEE0; int unkEE4; int unkEE8; int unkEEC; int unkEF0; int unkEF4; int unkEF8; int unkEFC; int unkF00; int unkF04; int unkF08; int unkF0C; int unkF10; int unkF14; int unkF18; int unkF1C; int unkF20; int unkF24; int unkF28; int unkF2C; int unkF30; int unkF34; int unkF38; int unkF3C; int unkF40; int unkF44; int unkF48; int unkF4C; int unkF50; int unkF54; int unkF58; int unkF5C; int unkF60; int unkF64; int unkF68; int unkF6C; int unkF70; int unkF74; int unkF78; int unkF7C; int unkF80; int unkF84; int unkF88; int unkF8C; int unkF90; int unkF94; int unkF98; int unkF9C; int unkFA0; int unkFA4; int unkFA8; int unkFAC; int unkFB0; int unkFB4; int unkFB8; int unkFBC; int unkFC0; int unkFC4; int unkFC8; int unkFCC; int unkFD0; int unkFD4; int unkFD8; int unkFDC; int unkFE0; int unkFE4; int unkFE8; int unkFEC; int unkFF0; int unkFF4; int unkFF8; int unkFFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int unk2078; int unk207C; int unk2080; int unk2084; int unk2088; int unk208C; int unk2090; int unk2094; int unk2098; int unk209C; int unk20A0; int unk20A4; void FUN_005cc480();Owner5ceb* FUN_005cebd0();};
+struct Owner5ceb {int* unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; int unkDAC; int unkDB0; int unkDB4; int unkDB8; int unkDBC; int unkDC0; int unkDC4; int unkDC8; int unkDCC; int unkDD0; int unkDD4; int unkDD8; int unkDDC; int unkDE0; int unkDE4; int unkDE8; int unkDEC; int unkDF0; int unkDF4; int unkDF8; int unkDFC; int unkE00; int unkE04; int unkE08; int unkE0C; int unkE10; int unkE14; int unkE18; int unkE1C; int unkE20; int unkE24; int unkE28; int unkE2C; int unkE30; int unkE34; int unkE38; int unkE3C; int unkE40; int unkE44; int unkE48; int unkE4C; int unkE50; int unkE54; int unkE58; int unkE5C; int unkE60; int unkE64; int unkE68; int unkE6C; int unkE70; int unkE74; int unkE78; int unkE7C; int unkE80; int unkE84; int unkE88; int unkE8C; int unkE90; int unkE94; int unkE98; int unkE9C; int unkEA0; int unkEA4; int unkEA8; int unkEAC; int unkEB0; int unkEB4; int unkEB8; int unkEBC; int unkEC0; int unkEC4; int unkEC8; int unkECC; int unkED0; int unkED4; int unkED8; int unkEDC; int unkEE0; int unkEE4; int unkEE8; int unkEEC; int unkEF0; int unkEF4; int unkEF8; int unkEFC; int unkF00; int unkF04; int unkF08; int unkF0C; int unkF10; int unkF14; int unkF18; int unkF1C; int unkF20; int unkF24; int unkF28; int unkF2C; int unkF30; int unkF34; int unkF38; int unkF3C; int unkF40; int unkF44; int unkF48; int unkF4C; int unkF50; int unkF54; int unkF58; int unkF5C; int unkF60; int unkF64; int unkF68; int unkF6C; int unkF70; int unkF74; int unkF78; int unkF7C; int unkF80; int unkF84; int unkF88; int unkF8C; int unkF90; int unkF94; int unkF98; int unkF9C; int unkFA0; int unkFA4; int unkFA8; int unkFAC; int unkFB0; int unkFB4; int unkFB8; int unkFBC; int unkFC0; int unkFC4; int unkFC8; int unkFCC; int unkFD0; int unkFD4; int unkFD8; int unkFDC; int unkFE0; int unkFE4; int unkFE8; int unkFEC; int unkFF0; int unkFF4; int unkFF8; int unkFFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int unk2078; int unk207C; int unk2080; int unk2084; int unk2088; int unk208C; int unk2090; int unk2094; int unk2098; int unk209C; int unk20A0; int unk20A4; void FUN_005cc480();Owner5ceb* NavMeshSearchHide_Constructor();};
 // pdb: NavMeshSearchHide::NavMeshSearchHide | NavMeshSearchHide.obj | fnv360_0822_retail, caller_sim, low
-Owner5ceb* Owner5ceb::FUN_005cebd0(){FUN_005cc480();unk00=&DAT_00e01180;unk20A4=0;return this;}
+Owner5ceb* Owner5ceb::NavMeshSearchHide_Constructor(){FUN_005cc480();unk00=&DAT_00e01180;unk20A4=0;return this;}
 }   // namespace f3m_005cebd0
 
 // @f3 0x005c8720
 namespace f3m_005c8720 {
 struct Options5C87 { float value; bool b4; bool b5; bool b6; bool b7; bool b8; Options5C87() { value=0; b4=false; b5=false; b6=false; b7=false; b8=false; } };
-struct Member9C5C87 { void FUN_00aaab30(); };
+struct Member9C5C87 { void NiTArray_RemoveAll_2(); };
 struct Manager5C87 { int unk00;
  int unk04;
  int unk08;
@@ -2603,7 +2610,7 @@ struct Manager5C87 { int unk00;
  int unk1FC;
  // pdb: NavMeshRender::SetDraw | NavMeshRender.obj | fnv360_0822_retail, call_gap, low
  // pdb params: abDraw
- Member2005C87 member; bool enabled; void FUN_005c8720(bool); }; void Owner5C87::FUN_005c8720(bool state) { if(state) { DAT_01074598->FUN_008268a0(); Options5C87 options; DAT_01074598->FUN_008264c0(&options); } else { DAT_01074598->member.FUN_00aaab30(); DAT_01074598->FUN_008268a0(); Options5C87 options; DAT_01074598->FUN_008264c0(&options); member.FUN_006bd950(); } enabled=state; }
+ Member2005C87 member; bool enabled; void FUN_005c8720(bool); }; void Owner5C87::FUN_005c8720(bool state) { if(state) { DAT_01074598->FUN_008268a0(); Options5C87 options; DAT_01074598->FUN_008264c0(&options); } else { DAT_01074598->member.NiTArray_RemoveAll_2(); DAT_01074598->FUN_008268a0(); Options5C87 options; DAT_01074598->FUN_008264c0(&options); member.FUN_006bd950(); } enabled=state; }
 
 }   // namespace f3m_005c8720
 
@@ -2611,26 +2618,26 @@ struct Manager5C87 { int unk00;
 extern int DAT_00e012e4;
 namespace f3m_005d3b60 {
 extern void (__stdcall *DAT_00e012ec)(void*);
-struct Heap5d3b60 { void FUN_0086ba60(void*); };
+struct Heap5d3b60 { void MemoryManager_Deallocate(void*); };
 struct Cleanup5d3b60 {
  void* unk00; void* unk04; int unk08; int unk0C;
- Cleanup5d3b60* FUN_005d3b60(unsigned);
+ Cleanup5d3b60* BSSimpleArray_ScalarDeletingDestructor_43(unsigned);
 };
 // pdb: BSSimpleArray<PathSmootherPOVLink,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-Cleanup5d3b60* Cleanup5d3b60::FUN_005d3b60(unsigned flags) {
+Cleanup5d3b60* Cleanup5d3b60::BSSimpleArray_ScalarDeletingDestructor_43(unsigned flags) {
  unk00=&DAT_00e012e4;
  if(unk04) { DAT_00e012ec(unk04); unk04=0; unk0C=0; unk08=0; }
- if(flags&1) ((Heap5d3b60*)&DAT_01090a78)->FUN_0086ba60(this);
+ if(flags&1) ((Heap5d3b60*)&DAT_01090a78)->MemoryManager_Deallocate(this);
  return this;
 }
 }   // namespace f3m_005d3b60
 
 // @f3 0x005c56a0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005c56a0 {
 extern int DAT_00e00e44;extern void (__stdcall *DAT_00e00e4c)(void*);
-struct Buffer5c56 {int* unk00;void* unk04;int unk08,unk0C;void FUN_005c56a0();};
-void Buffer5c56::FUN_005c56a0(){unk00=&DAT_00e00e44;if(unk04){DAT_00e00e4c(unk04);unk04=0;unk0C=0;unk08=0;}}
+struct Buffer5c56 {int* unk00;void* unk04;int unk08,unk0C;void BSSimpleArray_Destructor_27();};
+void Buffer5c56::BSSimpleArray_Destructor_27(){unk00=&DAT_00e00e44;if(unk04){DAT_00e00e4c(unk04);unk04=0;unk0C=0;unk08=0;}}
 }   // namespace f3m_005c56a0
 
 // @f3 0x005cc0b0
@@ -2642,7 +2649,7 @@ struct Node5cc0b0 {
 };
 
 // pdb: AStarNodeHeap<NavMeshSearchNode,NavMeshSearchLink,512>::hkpMoppDefaultSplitter_createTerminal | NavMeshSearch.obj | fnv360_0822_retail, caller, medium
-void __stdcall FUN_005cc0b0(Node5cc0b0* node) {
+void __stdcall AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(Node5cc0b0* node) {
     if (node->pprev) *node->pprev = node->next;
     if (node->next) node->next->pprev = node->pprev;
     node->pprev = 0;
@@ -2672,13 +2679,14 @@ void Owner5d0d90::FUN_005d0d90() {
 extern int DAT_00e01080;
 namespace f3m_005ce520 {
 struct Member5ce520 { void FUN_0086caa0(); };
-struct Heap5ce520 { void FUN_0086ba60(void*); };
-struct Owner5ce520 { void* unk00; Member5ce520 member; Owner5ce520* FUN_005ce520(unsigned); };
+struct Heap5ce520 { void MemoryManager_Deallocate(void*); };
+struct Owner5ce520 { void* unk00; Member5ce520 member; Owner5ce520* NavMeshSearchFlee_ScalarDeletingDestructor(unsigned); };
 // pdb: NavMeshSearchFlee::`scalar deleting destructor' | NavMeshSearchFlee.obj | fnv360_0822_retail, vtable, medium
-Owner5ce520* Owner5ce520::FUN_005ce520(unsigned flags) { unk00=&DAT_00e01080; member.FUN_0086caa0(); if(flags&1) ((Heap5ce520*)&DAT_01090a78)->FUN_0086ba60(this); return this; }
+Owner5ce520* Owner5ce520::NavMeshSearchFlee_ScalarDeletingDestructor(unsigned flags) { unk00=&DAT_00e01080; member.FUN_0086caa0(); if(flags&1) ((Heap5ce520*)&DAT_01090a78)->MemoryManager_Deallocate(this); return this; }
 }   // namespace f3m_005ce520
 
 // @f3 0x005c5730
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005c5730 {
 namespace f3_005c5730 {
 struct Arr16
@@ -2702,7 +2710,7 @@ struct BSSimpleArrayActor
 struct S5460 : public BSSimpleArrayActor
 {
     void FUN_005b8620(unsigned int, unsigned int);
-    void FUN_005c5730(unsigned int, bool);
+    void BSSimpleArray_SetSize_10(unsigned int, bool);
 };
 
 struct FUN_005c44c0_shell
@@ -2713,7 +2721,7 @@ struct FUN_005c44c0_shell
 // @fnv 0x006949d0
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::SetSize | NavMeshPOVSearch.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aiNewSize, abFreeMemory
-void S5460::FUN_005c5730(unsigned int uiNewSize, bool bShrinkCapacity)
+void S5460::BSSimpleArray_SetSize_10(unsigned int uiNewSize, bool bShrinkCapacity)
 {
     if (uiNewSize == 0)
     {
@@ -2765,7 +2773,7 @@ namespace f3m_005d3bb0 {
 extern void* (__stdcall *DAT_00e01300)(unsigned int);
 
 struct Pool5C {
-    void FUN_0086ba60(void* obj);
+    void MemoryManager_Deallocate(void* obj);
 };
 
 struct FUN_005d3bb0_Obj {
@@ -2776,11 +2784,11 @@ struct FUN_005d3bb0_Obj {
 };
 
 struct FUN_005d3bb0_Class {
-    unsigned int* FUN_005d3bb0(unsigned char flag);
+    unsigned int* BSSimpleArray_ScalarDeletingDestructor_44(unsigned char flag);
 };
 
 // pdb: BSSimpleArray<PathSmootherPOVSearch::PathEdgeVert,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-unsigned int* __thiscall FUN_005d3bb0_Class::FUN_005d3bb0(unsigned char flag) {
+unsigned int* __thiscall FUN_005d3bb0_Class::BSSimpleArray_ScalarDeletingDestructor_44(unsigned char flag) {
     FUN_005d3bb0_Obj* self = reinterpret_cast<FUN_005d3bb0_Obj*>(this);
     self->unk00 = 0xe012f8;
     if (self->unk04) {
@@ -2791,7 +2799,7 @@ unsigned int* __thiscall FUN_005d3bb0_Class::FUN_005d3bb0(unsigned char flag) {
     }
     if (flag & 1) {
 
-        reinterpret_cast<Pool5C*>(&DAT_01090a78)->FUN_0086ba60(self);
+        reinterpret_cast<Pool5C*>(&DAT_01090a78)->MemoryManager_Deallocate(self);
     }
     return reinterpret_cast<unsigned int*>(self);
 }
@@ -2802,10 +2810,10 @@ namespace f3m_005c4fa0 {
 namespace Realloc4FA0 {
 struct Array;
 struct Table { void* unk00; void* (__thiscall *Allocate)(Array*,unsigned); void (__thiscall *Free)(Array*,void*); void* (__thiscall *Reallocate)(Array*,void*,unsigned); };
-struct Array { Table* table; void* data; unsigned size; unsigned capacity; void FUN_005c44f0(void*,void*,unsigned); void FUN_005c4fa0(unsigned,unsigned); };
+struct Array { Table* table; void* data; unsigned size; unsigned capacity; void BSSimpleArray__MoveItems_5(void*,void*,unsigned); void FUN_005c4fa0(unsigned,unsigned); };
 // pdb: BSSimpleArray<PathingNode,1024>::_ReallocateBuffer | NavMeshPOVSearch.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aiNewSize, aiCopyCount
-void Array::FUN_005c4fa0(unsigned newCapacity,unsigned copyCount) { if(data) { if(copyCount==capacity) { data=table->Reallocate(this,data,newCapacity); return; } void* buffer=table->Allocate(this,newCapacity); FUN_005c44f0(buffer,data,copyCount); table->Free(this,data); data=buffer; } else { void* buffer=table->Allocate(this,newCapacity); capacity=newCapacity; data=buffer; } }
+void Array::FUN_005c4fa0(unsigned newCapacity,unsigned copyCount) { if(data) { if(copyCount==capacity) { data=table->Reallocate(this,data,newCapacity); return; } void* buffer=table->Allocate(this,newCapacity); BSSimpleArray__MoveItems_5(buffer,data,copyCount); table->Free(this,data); data=buffer; } else { void* buffer=table->Allocate(this,newCapacity); capacity=newCapacity; data=buffer; } }
 }
 }   // namespace f3m_005c4fa0
 
@@ -2831,11 +2839,11 @@ bool Point5c42b0::FUN_005c42b0(Point5c42b0* other) {
 // @f3 0x005c3620
 extern float DAT_00db9568;
 namespace f3m_005c3620 {
-namespace heap5c3620 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+namespace heap5c3620 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 class Element5c3620 {
 public:
  virtual ~Element5c3620();
- static void operator delete[](void* p) {heap5c3620::DAT_01090a78.FUN_0086ba60(p);}
+ static void operator delete[](void* p) {heap5c3620::DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Owner5c3620 {
  int unk00;int unk04;int unk08;float unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;Element5c3620* elements;
@@ -2851,13 +2859,13 @@ void Owner5c3620::FUN_005c3620() {
 }   // namespace f3m_005c3620
 
 // @f3 0x005d3a00
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace match5d3a00 {
 struct Owner5d3a00;
 extern void* DAT_00e012e4;
 extern void (__thiscall *DAT_00e012ec)(Owner5d3a00*,void*);
-struct Owner5d3a00 {void* vtable;void* data;unsigned count,capacity;void FUN_005d3a00();};
-void Owner5d3a00::FUN_005d3a00() {
+struct Owner5d3a00 {void* vtable;void* data;unsigned count,capacity;void BSSimpleArray_Destructor_37();};
+void Owner5d3a00::BSSimpleArray_Destructor_37() {
  vtable=&DAT_00e012e4;
  if(data) {DAT_00e012ec(this,data);data=0;capacity=0;count=0;}
 }
@@ -2886,11 +2894,12 @@ void Owner5c4ed0::FUN_005c4ed0(bool release) {
 }   // namespace f3m_005c4ed0
 
 // @f3 0x005df790
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005df790 {
-struct Count5df7 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; unsigned unk28;};struct Owner5df7 {int unk00,unk04;Count5df7* unk08;bool FUN_005df790(void*);};extern const float DAT_00dbeb38,DAT_00dc216c;extern bool __cdecl FUN_005e4620(void*,int*,float,float);
+struct Count5df7 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; unsigned unk28;};struct Owner5df7 {int unk00,unk04;Count5df7* unk08;bool NavMeshObstacleCutter_IsPointInObstacleArea(void*);};extern const float DAT_00dbeb38,DAT_00dc216c;extern bool __cdecl FUN_005e4620(void*,int*,float,float);
 // pdb: NavMeshObstacleCutter::IsPointInObstacleArea | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aPoint
-bool Owner5df7::FUN_005df790(void* input){for(unsigned i=0;i<unk08->unk28;++i)if(FUN_005e4620(input,&unk04,DAT_00dc216c,DAT_00dbeb38))return true;return false;}
+bool Owner5df7::NavMeshObstacleCutter_IsPointInObstacleArea(void* input){for(unsigned i=0;i<unk08->unk28;++i)if(FUN_005e4620(input,&unk04,DAT_00dc216c,DAT_00dbeb38))return true;return false;}
 }   // namespace f3m_005df790
 
 // @f3 0x005dd180
@@ -2967,14 +2976,15 @@ namespace f3m_005ccbc0 {
 struct RecordCBC0 { int a,b,c,d,e; };
 struct EdgeCBC0 { int a,b,c; };
 struct NodeCBC0 { int unk00; int unk04; RecordCBC0 record; EdgeCBC0 edge; NodeCBC0* next; };
-struct RecordsCBC0 { void* table; RecordCBC0* data; void FUN_005cc870(unsigned,bool); };
-struct EdgesCBC0 { void* table; EdgeCBC0* data; void FUN_005bb760(unsigned,bool); };
+struct RecordsCBC0 { void* table; RecordCBC0* data; void BSSimpleArray_SetSize_12(unsigned,bool); };
+struct EdgesCBC0 { void* table; EdgeCBC0* data; void BSSimpleArray_SetSize_6(unsigned,bool); };
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::Search | NavMeshSearch.obj | fnv360_0721_beta, call_gap, low
 // pdb params: apReturnArray, apReturnLinkArray, abReturnBestPathIfFailed
-bool __stdcall FUN_005ccbc0(NodeCBC0* node,RecordsCBC0* records,EdgesCBC0* edges) { if(!node) return false; void* first=node; unsigned count=0; for(NodeCBC0* p=node;p;p=p->next) ++count; records->FUN_005cc870(count,true); edges->FUN_005bb760(count-1,true); int index=count-1; for(NodeCBC0* current=(NodeCBC0*)first;current;current=current->next,--index) { records->data[index]=current->record; if(index>0) edges->data[index-1]=current->edge; } return true; }
+bool __stdcall FUN_005ccbc0(NodeCBC0* node,RecordsCBC0* records,EdgesCBC0* edges) { if(!node) return false; void* first=node; unsigned count=0; for(NodeCBC0* p=node;p;p=p->next) ++count; records->BSSimpleArray_SetSize_12(count,true); edges->BSSimpleArray_SetSize_6(count-1,true); int index=count-1; for(NodeCBC0* current=(NodeCBC0*)first;current;current=current->next,--index) { records->data[index]=current->record; if(index>0) edges->data[index-1]=current->edge; } return true; }
 }   // namespace f3m_005ccbc0
 
 // @f3 0x005d96e0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005d96e0 {
 class TESForm {
 public:
@@ -2990,11 +3000,11 @@ public:
     unsigned int cellID;
     char pad08[0x14];
     TESForm* cell;
-    TESObjectCELL* FUN_005d96e0();
+    TESObjectCELL* NavMeshInfo_GetInteriorCell();
 };
 
 // pdb: NavMeshInfo::GetInteriorCell | NavMeshInfoMap.obj | fnv360_0822_retail, call_gap, low
-TESObjectCELL* FUN_005d96e0_owner::FUN_005d96e0() {
+TESObjectCELL* FUN_005d96e0_owner::NavMeshInfo_GetInteriorCell() {
     TESForm* form = cell;
     if (!form) form = TESForm_GetFormByNumericID(cellID);
     return dynamic_cast<TESObjectCELL*>(form);
@@ -3007,7 +3017,7 @@ struct Record44F0 { int unk00; int unk04; int unk08; int unk0C; int unk10; int u
 extern void* __cdecl FUN_00c01530(void*,const void*,unsigned);
 // pdb: BSSimpleArray<PathingNode,1024>::_MoveItems | NavMeshPOVSearch.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void __stdcall FUN_005c44f0(Record44F0* target,const Record44F0* source,unsigned count) { if(count>0) { if(target<source) { for(unsigned i=0;i<count;++i) FUN_00c01530(target+i,source+i,sizeof(Record44F0)); } else if(target>source) { for(int i=count-1;i>=0;--i) FUN_00c01530(target+i,source+i,sizeof(Record44F0)); } } }
+void __stdcall BSSimpleArray__MoveItems_5(Record44F0* target,const Record44F0* source,unsigned count) { if(count>0) { if(target<source) { for(unsigned i=0;i<count;++i) FUN_00c01530(target+i,source+i,sizeof(Record44F0)); } else if(target>source) { for(int i=count-1;i>=0;--i) FUN_00c01530(target+i,source+i,sizeof(Record44F0)); } } }
 }   // namespace f3m_005c44f0
 
 // @f3 0x005cc130
@@ -3041,9 +3051,9 @@ unsigned int C_5cc130::FUN_005cc130(Point2* p)
 
 // @f3 0x005ce4f0
 namespace f3m_005ce4f0 {
-extern int DAT_00e01154;struct Owner5ce4 {int* unk00;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; int unkDAC; int unkDB0; int unkDB4; int unkDB8; int unkDBC; int unkDC0; int unkDC4; int unkDC8; int unkDCC; int unkDD0; int unkDD4; int unkDD8; int unkDDC; int unkDE0; int unkDE4; int unkDE8; int unkDEC; int unkDF0; int unkDF4; int unkDF8; int unkDFC; int unkE00; int unkE04; int unkE08; int unkE0C; int unkE10; int unkE14; int unkE18; int unkE1C; int unkE20; int unkE24; int unkE28; int unkE2C; int unkE30; int unkE34; int unkE38; int unkE3C; int unkE40; int unkE44; int unkE48; int unkE4C; int unkE50; int unkE54; int unkE58; int unkE5C; int unkE60; int unkE64; int unkE68; int unkE6C; int unkE70; int unkE74; int unkE78; int unkE7C; int unkE80; int unkE84; int unkE88; int unkE8C; int unkE90; int unkE94; int unkE98; int unkE9C; int unkEA0; int unkEA4; int unkEA8; int unkEAC; int unkEB0; int unkEB4; int unkEB8; int unkEBC; int unkEC0; int unkEC4; int unkEC8; int unkECC; int unkED0; int unkED4; int unkED8; int unkEDC; int unkEE0; int unkEE4; int unkEE8; int unkEEC; int unkEF0; int unkEF4; int unkEF8; int unkEFC; int unkF00; int unkF04; int unkF08; int unkF0C; int unkF10; int unkF14; int unkF18; int unkF1C; int unkF20; int unkF24; int unkF28; int unkF2C; int unkF30; int unkF34; int unkF38; int unkF3C; int unkF40; int unkF44; int unkF48; int unkF4C; int unkF50; int unkF54; int unkF58; int unkF5C; int unkF60; int unkF64; int unkF68; int unkF6C; int unkF70; int unkF74; int unkF78; int unkF7C; int unkF80; int unkF84; int unkF88; int unkF8C; int unkF90; int unkF94; int unkF98; int unkF9C; int unkFA0; int unkFA4; int unkFA8; int unkFAC; int unkFB0; int unkFB4; int unkFB8; int unkFBC; int unkFC0; int unkFC4; int unkFC8; int unkFCC; int unkFD0; int unkFD4; int unkFD8; int unkFDC; int unkFE0; int unkFE4; int unkFE8; int unkFEC; int unkFF0; int unkFF4; int unkFF8; int unkFFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int unk2078; int unk207C; unsigned char unk2080;void FUN_005cc350();Owner5ce4* FUN_005ce4f0();};
+extern int DAT_00e01154;struct Owner5ce4 {int* unk00;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; int unkDAC; int unkDB0; int unkDB4; int unkDB8; int unkDBC; int unkDC0; int unkDC4; int unkDC8; int unkDCC; int unkDD0; int unkDD4; int unkDD8; int unkDDC; int unkDE0; int unkDE4; int unkDE8; int unkDEC; int unkDF0; int unkDF4; int unkDF8; int unkDFC; int unkE00; int unkE04; int unkE08; int unkE0C; int unkE10; int unkE14; int unkE18; int unkE1C; int unkE20; int unkE24; int unkE28; int unkE2C; int unkE30; int unkE34; int unkE38; int unkE3C; int unkE40; int unkE44; int unkE48; int unkE4C; int unkE50; int unkE54; int unkE58; int unkE5C; int unkE60; int unkE64; int unkE68; int unkE6C; int unkE70; int unkE74; int unkE78; int unkE7C; int unkE80; int unkE84; int unkE88; int unkE8C; int unkE90; int unkE94; int unkE98; int unkE9C; int unkEA0; int unkEA4; int unkEA8; int unkEAC; int unkEB0; int unkEB4; int unkEB8; int unkEBC; int unkEC0; int unkEC4; int unkEC8; int unkECC; int unkED0; int unkED4; int unkED8; int unkEDC; int unkEE0; int unkEE4; int unkEE8; int unkEEC; int unkEF0; int unkEF4; int unkEF8; int unkEFC; int unkF00; int unkF04; int unkF08; int unkF0C; int unkF10; int unkF14; int unkF18; int unkF1C; int unkF20; int unkF24; int unkF28; int unkF2C; int unkF30; int unkF34; int unkF38; int unkF3C; int unkF40; int unkF44; int unkF48; int unkF4C; int unkF50; int unkF54; int unkF58; int unkF5C; int unkF60; int unkF64; int unkF68; int unkF6C; int unkF70; int unkF74; int unkF78; int unkF7C; int unkF80; int unkF84; int unkF88; int unkF8C; int unkF90; int unkF94; int unkF98; int unkF9C; int unkFA0; int unkFA4; int unkFA8; int unkFAC; int unkFB0; int unkFB4; int unkFB8; int unkFBC; int unkFC0; int unkFC4; int unkFC8; int unkFCC; int unkFD0; int unkFD4; int unkFD8; int unkFDC; int unkFE0; int unkFE4; int unkFE8; int unkFEC; int unkFF0; int unkFF4; int unkFF8; int unkFFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; int unk1FF4; int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; int unk2050; int unk2054; int unk2058; int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int unk2078; int unk207C; unsigned char unk2080;void FUN_005cc350();Owner5ce4* NavMeshSearchFlee_Constructor();};
 // pdb: NavMeshSearchFlee::NavMeshSearchFlee | NavMeshSearchFlee.obj | fnv360_0822_retail, uvref, medium
-Owner5ce4* Owner5ce4::FUN_005ce4f0(){FUN_005cc350();unk2058=0;unk2080=0;unk00=&DAT_00e01154;return this;}
+Owner5ce4* Owner5ce4::NavMeshSearchFlee_Constructor(){FUN_005cc350();unk2058=0;unk2080=0;unk00=&DAT_00e01154;return this;}
 }   // namespace f3m_005ce4f0
 
 // @f3 0x005d4bb0
@@ -3069,29 +3079,29 @@ void Owner5D::FUN_005d4bb0() {
 }   // namespace f3m_005d4bb0
 
 // @f3 0x005dbd30
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005dbd30 {
-extern int DAT_00e01a0c;extern void (__stdcall *DAT_00e01a14)(void*);struct Buffer5dbd {int* unk00;void* unk04;int unk08,unk0C;void FUN_005dbd30();};
-void Buffer5dbd::FUN_005dbd30(){unk00=&DAT_00e01a0c;if(unk04){DAT_00e01a14(unk04);unk04=0;unk0C=0;unk08=0;}}
+extern int DAT_00e01a0c;extern void (__stdcall *DAT_00e01a14)(void*);struct Buffer5dbd {int* unk00;void* unk04;int unk08,unk0C;void BSSimpleArray_Destructor_41();};
+void Buffer5dbd::BSSimpleArray_Destructor_41(){unk00=&DAT_00e01a0c;if(unk04){DAT_00e01a14(unk04);unk04=0;unk0C=0;unk08=0;}}
 }   // namespace f3m_005dbd30
 
 // @f3 0x005d8770
-// Proposed name (inferred, medium confidence): NavMeshInfo::FillInfoChunk
+// name: inferred, medium confidence: NavMeshInfo::FillInfoChunk
 #include <intrin.h>
 extern bool DAT_0106dd0e;
 namespace f3m_005d8770 {
 struct Link5d8770 { int unk00; int unk04; int unk08; unsigned id; };
-struct Extra5d8770 { void FUN_005c2d60(char*); unsigned FUN_005c2d40(); };
+struct Extra5d8770 { void NavMeshBounds_FillBoundsChunk(char*); unsigned FUN_005c2d40(); };
 __forceinline char* Put5d8770(char* out,unsigned value) { if(DAT_0106dd0e) value=_byteswap_ulong(value); *(unsigned*)out=value; return out+4; }
-struct Owner5d8770 { unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0C; unsigned unk10; unsigned unk14; unsigned unk18; Link5d8770* unk1C; float unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; Link5d8770* unk54; Extra5d8770* unk58; void FUN_005d8770(char*); };
-void Owner5d8770::FUN_005d8770(char* out) {
+struct Owner5d8770 { unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0C; unsigned unk10; unsigned unk14; unsigned unk18; Link5d8770* unk1C; float unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; Link5d8770* unk54; Extra5d8770* unk58; void NavMeshInfo_FillInfoChunk(char*); };
+void Owner5d8770::NavMeshInfo_FillInfoChunk(char* out) {
  out=Put5d8770(out,unk08);
  if(unk54) { unsigned id=unk54->id; if(id!=unk00) unk00=id; }
  out=Put5d8770(out,unk00); unk04=unk1C->id; out=Put5d8770(out,unk04); out=Put5d8770(out,unk0C);
  unsigned a=unk10,b=unk14,c=unk18;
  if(DAT_0106dd0e) { a=_byteswap_ulong(a); b=_byteswap_ulong(b); c=_byteswap_ulong(c); }
  ((unsigned*)out)[0]=a; ((unsigned*)out)[1]=b; ((unsigned*)out)[2]=c; out+=12;
- if(unk58) { unk58->FUN_005c2d60(out); out+=unk58->FUN_005c2d40(); }
+ if(unk58) { unk58->NavMeshBounds_FillBoundsChunk(out); out+=unk58->FUN_005c2d40(); }
  union { float f; unsigned u; } bits; bits.f=unk20; Put5d8770(out,bits.u);
 }
 }   // namespace f3m_005d8770
@@ -3191,14 +3201,14 @@ unsigned int Owner5c1190::FUN_005c1190(unsigned short index,Output5c1190* out) {
 
 // @f3 0x005c3540
 namespace f3m_005c3540 {
-struct PartC5c3540 { int unk00; int unk04; int unk08; int unk0C; void FUN_005c30a0(PartC5c3540*); };
-struct PartB5c3540 { void FUN_005bb9a0(PartB5c3540*); };
+struct PartC5c3540 { int unk00; int unk04; int unk08; int unk0C; void BSSimpleArray_CopyTo_7(PartC5c3540*); };
+struct PartB5c3540 { void BSSimpleArray_CopyTo(PartB5c3540*); };
 struct Owner5c3540 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; PartC5c3540 partC; PartB5c3540 partB; void FUN_005c3540(Owner5c3540*); };
 // pdb: NavMeshBounds::CopyTo | NavMeshBounds.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apDestBounds
 void Owner5c3540::FUN_005c3540(Owner5c3540* dest) {
  dest->unk00=unk00; dest->unk04=unk04; dest->unk08=unk08; dest->unk0C=unk0C; dest->unk10=unk10; dest->unk14=unk14;
- partB.FUN_005bb9a0(&dest->partB); partC.FUN_005c30a0(&dest->partC);
+ partB.BSSimpleArray_CopyTo(&dest->partB); partC.BSSimpleArray_CopyTo_7(&dest->partC);
 }
 }   // namespace f3m_005c3540
 
@@ -3206,10 +3216,10 @@ void Owner5c3540::FUN_005c3540(Owner5c3540* dest) {
 namespace f3m_005c5a00 {
 namespace match5c5a00 {
 struct Owner5c5a00;extern void* DAT_00e00ed4;extern void (__thiscall *DAT_00e00edc)(Owner5c5a00*,void*);
-struct Heap5c5a00 {void FUN_0086ba60(void*);};extern Heap5c5a00 DAT_01090a78;
-struct Owner5c5a00 {void* vtable;void* data;unsigned count,capacity;Owner5c5a00* FUN_005c5a00(unsigned);};
+struct Heap5c5a00 {void MemoryManager_Deallocate(void*);};extern Heap5c5a00 DAT_01090a78;
+struct Owner5c5a00 {void* vtable;void* data;unsigned count,capacity;Owner5c5a00* BSSimpleArray_ScalarDeletingDestructor_31(unsigned);};
 // pdb: BSSimpleArray<NavMeshPOVSearchLink,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-Owner5c5a00* Owner5c5a00::FUN_005c5a00(unsigned flags) {vtable=&DAT_00e00ed4;if(data){DAT_00e00edc(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}
+Owner5c5a00* Owner5c5a00::BSSimpleArray_ScalarDeletingDestructor_31(unsigned flags) {vtable=&DAT_00e00ed4;if(data){DAT_00e00edc(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_005c5a00
 
@@ -3225,38 +3235,38 @@ struct Vector5C6F { float x,y,z; }; struct Item5C6F { int unk00; float score; Ve
 // Proposed name (inferred, medium confidence): BSSimpleArray<>::BSSimpleArray
 extern void* DAT_00e01334[];
 namespace f3m_005d3d70 {
-struct Heap5D3D { void* FUN_0086bcb0(); };
+struct Heap5D3D { void* MemoryManager_GetThreadScrapHeap(); };
 
 struct Base5D3D { void** table; void* data; unsigned size; unsigned capacity; Base5D3D(){data=0;size=0;capacity=0;} ~Base5D3D(); };
 struct FUN_005d3d70 : Base5D3D { void* allocator; FUN_005d3d70(); };
-FUN_005d3d70::FUN_005d3d70(){table=DAT_00e01334;allocator=reinterpret_cast<Heap5D3D*>(&DAT_01090a78)->FUN_0086bcb0();data=0;size=0;capacity=0;}
+FUN_005d3d70::FUN_005d3d70(){table=DAT_00e01334;allocator=reinterpret_cast<Heap5D3D*>(&DAT_01090a78)->MemoryManager_GetThreadScrapHeap();data=0;size=0;capacity=0;}
 
 }   // namespace f3m_005d3d70
 
 // @f3 0x005c19f0
 namespace f3m_005c19f0 {
 struct FUN_005c19f0_cls {
-    int FUN_005be340(int key);
-    bool FUN_005c13b0(int index, int value);
+    int NavMesh_GetUndoDataForObstacle(int key);
+    bool NavMesh_RemoveObstacle(int index, int value);
     bool FUN_005c19f0(int key, int value);
 };
 
 // pdb: NavMesh::RemoveObstacle | NavMesh_Util.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObstacle, aPortalSwaps
 bool FUN_005c19f0_cls::FUN_005c19f0(int key, int value) {
-    int index = FUN_005be340(key);
+    int index = NavMesh_GetUndoDataForObstacle(key);
     if (index == -1) {
         return false;
     }
-    return FUN_005c13b0(index, value);
+    return NavMesh_RemoveObstacle(index, value);
 }
 }   // namespace f3m_005c19f0
 
 // @f3 0x005c5b10
 namespace f3m_005c5b10 {
-extern int DAT_00e00e7c;extern void (__stdcall *DAT_00e00e84)(void*);namespace Heap5c5b {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}struct Buffer5c5b {int* unk00;void* unk04;int unk08,unk0C;Buffer5c5b* FUN_005c5b10(unsigned);};
+extern int DAT_00e00e7c;extern void (__stdcall *DAT_00e00e84)(void*);namespace Heap5c5b {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}struct Buffer5c5b {int* unk00;void* unk04;int unk08,unk0C;Buffer5c5b* BSSimpleArray_ScalarDeletingDestructor_35(unsigned);};
 // pdb: BSSimpleArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-Buffer5c5b* Buffer5c5b::FUN_005c5b10(unsigned flags){unk00=&DAT_00e00e7c;if(unk04){DAT_00e00e84(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)Heap5c5b::DAT_01090a78.FUN_0086ba60(this);return this;}
+Buffer5c5b* Buffer5c5b::BSSimpleArray_ScalarDeletingDestructor_35(unsigned flags){unk00=&DAT_00e00e7c;if(unk04){DAT_00e00e84(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)Heap5c5b::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }   // namespace f3m_005c5b10
 
 // @f3 0x005d3c00
@@ -3268,10 +3278,10 @@ struct CodexDeleteArrayD {
     void* data;
     unsigned size;
     unsigned capacity;
-    CodexDeleteArrayD* FUN_005d3c00(unsigned);
+    CodexDeleteArrayD* BSSimpleArray_ScalarDeletingDestructor_45(unsigned);
 };
 // pdb: BSSimpleArray<NavMesh *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-CodexDeleteArrayD* CodexDeleteArrayD::FUN_005d3c00(unsigned flags) {
+CodexDeleteArrayD* CodexDeleteArrayD::BSSimpleArray_ScalarDeletingDestructor_45(unsigned flags) {
     vtable = DAT_00e0130c;
     if (data) {
         DAT_00e01314(data);
@@ -3279,12 +3289,13 @@ CodexDeleteArrayD* CodexDeleteArrayD::FUN_005d3c00(unsigned flags) {
         capacity = 0;
         size = 0;
     }
-    if (flags & 1) DAT_01090a78.FUN_0086ba60(this);
+    if (flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_005d3c00
 
 // @f3 0x005dbb10
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_00e019fc;
 extern Pool5C DAT_01090a78;
 namespace f3m_005dbb10 {
@@ -3293,19 +3304,19 @@ struct S4 { void FUN_0086caa0(); };
 struct AStarSearch {
     void* vptr;
     int unk04;
-    AStarSearch* FUN_005dbb10(int flags);
+    AStarSearch* ScalarDeletingDestructor(int flags);
 };
 
 
 // pdb: AStarSearch<NavMeshInfo const *,TESObjectREFR *>::`scalar deleting destructor' | NavMeshInfoSearch.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: TES::RangedNodeVisibilityChangedCB)
-AStarSearch* AStarSearch::FUN_005dbb10(int flags)
+AStarSearch* AStarSearch::ScalarDeletingDestructor(int flags)
 {
     S4* p = (S4*)((char*)this + 4);
     vptr = &DAT_00e019fc;
     p->FUN_0086caa0();
     if (flags & 1)
     {
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     }
     return this;
 }
@@ -3316,7 +3327,7 @@ namespace match5d0f00 {
 
 extern void* DAT_00e01268;extern void* DAT_00dc4dc0;
 
-struct Heap5d0f00 {void FUN_0086ba60(void*);};extern Heap5d0f00 DAT_01090a78;
+struct Heap5d0f00 {void MemoryManager_Deallocate(void*);};extern Heap5d0f00 DAT_01090a78;
 
 struct Owner5d0f00 {void* vtable;
  int unk0004;  int unk0008;  int unk000C;  int unk0010;
@@ -3841,12 +3852,12 @@ struct Owner5d0f00 {void* vtable;
  int unk2074;  int unk2078;  int unk207C;  int unk2080;
  int unk2084;  int unk2088;  int unk208C;  int unk2090;
  int unk2094;  int unk2098;  int unk209C;  int unk20A0;
- void* secondaryVtable;void FUN_005cc4f0();Owner5d0f00* FUN_005d0f00(unsigned);
+ void* secondaryVtable;void NavMeshSearch_Destructor();Owner5d0f00* NavMeshSearchSLPoint_ScalarDeletingDestructor(unsigned);
 
 };
 
 // pdb: NavMeshSearchSLPoint::`scalar deleting destructor' | NavMeshSearchSLPoint.obj | fnv360_0822_retail, vtable, high
-Owner5d0f00* Owner5d0f00::FUN_005d0f00(unsigned flags) {vtable=&DAT_00e01268;secondaryVtable=&DAT_00dc4dc0;FUN_005cc4f0();if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}
+Owner5d0f00* Owner5d0f00::NavMeshSearchSLPoint_ScalarDeletingDestructor(unsigned flags) {vtable=&DAT_00e01268;secondaryVtable=&DAT_00dc4dc0;NavMeshSearch_Destructor();if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 
 }
 
@@ -3948,8 +3959,8 @@ Owner5c4e20* Owner5c4e20::FUN_005c4e20() { table=&DAT_00e00e58; member.FUN_0086c
 }   // namespace f3m_005c4e20
 
 // @f3 0x005c39f0
-// Proposed name (inferred, medium confidence): BSSimpleArray<unsigned short,1024>::VectorDeletingDestructor
-namespace heap5c39f0 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
+// name: inferred, medium confidence: BSSimpleArray<unsigned short,1024>::VectorDeletingDestructor
+namespace heap5c39f0 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}
 template<> class BSSimpleArray<unsigned short,1024>;
 typedef BSSimpleArray<unsigned short,1024> Array5c39f0;
 extern void (__thiscall* DAT_00dffe58)(Array5c39f0*,void*);
@@ -3958,34 +3969,34 @@ template<> class BSSimpleArray<unsigned short,1024> {
 public:
  virtual __forceinline ~BSSimpleArray() {if(buffer) {DAT_00dffe58(this,buffer);buffer=0;capacity=0;size=0;}}
  unsigned short* buffer;unsigned int size;unsigned int capacity;
- void FUN_005b9440();
- void* FUN_005c39f0(unsigned int);
+ void BSSimpleArray_Destructor_14();
+ void* VectorDeletingDestructor(unsigned int);
 };
-void* Array5c39f0::FUN_005c39f0(unsigned int flags) {
+void* Array5c39f0::VectorDeletingDestructor(unsigned int flags) {
  if(flags&2) {
  unsigned int* cookie=reinterpret_cast<unsigned int*>(this)-1;
- FUN_00c00799(this,sizeof(Array5c39f0),*cookie,&Array5c39f0::FUN_005b9440);
- if(flags&1) heap5c39f0::DAT_01090a78.FUN_0086ba60(cookie);
+ FUN_00c00799(this,sizeof(Array5c39f0),*cookie,&Array5c39f0::BSSimpleArray_Destructor_14);
+ if(flags&1) heap5c39f0::DAT_01090a78.MemoryManager_Deallocate(cookie);
  return cookie;
  }
  this->BSSimpleArray::~BSSimpleArray();
- if(flags&1) heap5c39f0::DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1) heap5c39f0::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 
 // @f3 0x005dbef0
 namespace f3m_005dbef0 {
-struct Node5dbe {int unk00;float unk04;unsigned unk08;};struct List5dbe {void FUN_007aa190(Node5dbe*);};struct Owner5dbe {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; int unkDAC; int unkDB0; int unkDB4; int unkDB8; int unkDBC; int unkDC0; int unkDC4; int unkDC8; int unkDCC; int unkDD0; int unkDD4; int unkDD8; int unkDDC; int unkDE0; int unkDE4; int unkDE8; int unkDEC; int unkDF0; int unkDF4; int unkDF8; int unkDFC; int unkE00; int unkE04; int unkE08; int unkE0C; int unkE10; int unkE14; int unkE18; int unkE1C; int unkE20; int unkE24; int unkE28; int unkE2C; int unkE30; int unkE34; int unkE38; int unkE3C; int unkE40; int unkE44; int unkE48; int unkE4C; int unkE50; int unkE54; int unkE58; int unkE5C; int unkE60; int unkE64; int unkE68; int unkE6C; int unkE70; int unkE74; int unkE78; int unkE7C; int unkE80; int unkE84; int unkE88; int unkE8C; int unkE90; int unkE94; int unkE98; int unkE9C; int unkEA0; int unkEA4; int unkEA8; int unkEAC; int unkEB0; int unkEB4; int unkEB8; int unkEBC; int unkEC0; int unkEC4; int unkEC8; int unkECC; int unkED0; int unkED4; int unkED8; int unkEDC; int unkEE0; int unkEE4; int unkEE8; int unkEEC; int unkEF0; int unkEF4; int unkEF8; int unkEFC; int unkF00; int unkF04; int unkF08; int unkF0C; int unkF10; int unkF14; int unkF18; int unkF1C; int unkF20; int unkF24; int unkF28; int unkF2C; int unkF30; int unkF34; int unkF38; int unkF3C; int unkF40; int unkF44; int unkF48; int unkF4C; int unkF50; int unkF54; int unkF58; int unkF5C; int unkF60; int unkF64; int unkF68; int unkF6C; int unkF70; int unkF74; int unkF78; int unkF7C; int unkF80; int unkF84; int unkF88; int unkF8C; int unkF90; int unkF94; int unkF98; int unkF9C; int unkFA0; int unkFA4; int unkFA8; int unkFAC; int unkFB0; int unkFB4; int unkFB8; int unkFBC; int unkFC0; int unkFC4; int unkFC8; int unkFCC; int unkFD0; int unkFD4; int unkFD8; int unkFDC; int unkFE0; int unkFE4; int unkFE8; int unkFEC; int unkFF0; int unkFF4; int unkFF8; int unkFFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; List5dbe unk1FF4;int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; Node5dbe* unk2050;int FUN_005dbc20(Node5dbe*,float,Node5dbe**);Node5dbe* FUN_005dbef0(Node5dbe*,unsigned*,float);};
+struct Node5dbe {int unk00;float unk04;unsigned unk08;};struct List5dbe {void FUN_007aa190(Node5dbe*);};struct Owner5dbe {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; int unk530; int unk534; int unk538; int unk53C; int unk540; int unk544; int unk548; int unk54C; int unk550; int unk554; int unk558; int unk55C; int unk560; int unk564; int unk568; int unk56C; int unk570; int unk574; int unk578; int unk57C; int unk580; int unk584; int unk588; int unk58C; int unk590; int unk594; int unk598; int unk59C; int unk5A0; int unk5A4; int unk5A8; int unk5AC; int unk5B0; int unk5B4; int unk5B8; int unk5BC; int unk5C0; int unk5C4; int unk5C8; int unk5CC; int unk5D0; int unk5D4; int unk5D8; int unk5DC; int unk5E0; int unk5E4; int unk5E8; int unk5EC; int unk5F0; int unk5F4; int unk5F8; int unk5FC; int unk600; int unk604; int unk608; int unk60C; int unk610; int unk614; int unk618; int unk61C; int unk620; int unk624; int unk628; int unk62C; int unk630; int unk634; int unk638; int unk63C; int unk640; int unk644; int unk648; int unk64C; int unk650; int unk654; int unk658; int unk65C; int unk660; int unk664; int unk668; int unk66C; int unk670; int unk674; int unk678; int unk67C; int unk680; int unk684; int unk688; int unk68C; int unk690; int unk694; int unk698; int unk69C; int unk6A0; int unk6A4; int unk6A8; int unk6AC; int unk6B0; int unk6B4; int unk6B8; int unk6BC; int unk6C0; int unk6C4; int unk6C8; int unk6CC; int unk6D0; int unk6D4; int unk6D8; int unk6DC; int unk6E0; int unk6E4; int unk6E8; int unk6EC; int unk6F0; int unk6F4; int unk6F8; int unk6FC; int unk700; int unk704; int unk708; int unk70C; int unk710; int unk714; int unk718; int unk71C; int unk720; int unk724; int unk728; int unk72C; int unk730; int unk734; int unk738; int unk73C; int unk740; int unk744; int unk748; int unk74C; int unk750; int unk754; int unk758; int unk75C; int unk760; int unk764; int unk768; int unk76C; int unk770; int unk774; int unk778; int unk77C; int unk780; int unk784; int unk788; int unk78C; int unk790; int unk794; int unk798; int unk79C; int unk7A0; int unk7A4; int unk7A8; int unk7AC; int unk7B0; int unk7B4; int unk7B8; int unk7BC; int unk7C0; int unk7C4; int unk7C8; int unk7CC; int unk7D0; int unk7D4; int unk7D8; int unk7DC; int unk7E0; int unk7E4; int unk7E8; int unk7EC; int unk7F0; int unk7F4; int unk7F8; int unk7FC; int unk800; int unk804; int unk808; int unk80C; int unk810; int unk814; int unk818; int unk81C; int unk820; int unk824; int unk828; int unk82C; int unk830; int unk834; int unk838; int unk83C; int unk840; int unk844; int unk848; int unk84C; int unk850; int unk854; int unk858; int unk85C; int unk860; int unk864; int unk868; int unk86C; int unk870; int unk874; int unk878; int unk87C; int unk880; int unk884; int unk888; int unk88C; int unk890; int unk894; int unk898; int unk89C; int unk8A0; int unk8A4; int unk8A8; int unk8AC; int unk8B0; int unk8B4; int unk8B8; int unk8BC; int unk8C0; int unk8C4; int unk8C8; int unk8CC; int unk8D0; int unk8D4; int unk8D8; int unk8DC; int unk8E0; int unk8E4; int unk8E8; int unk8EC; int unk8F0; int unk8F4; int unk8F8; int unk8FC; int unk900; int unk904; int unk908; int unk90C; int unk910; int unk914; int unk918; int unk91C; int unk920; int unk924; int unk928; int unk92C; int unk930; int unk934; int unk938; int unk93C; int unk940; int unk944; int unk948; int unk94C; int unk950; int unk954; int unk958; int unk95C; int unk960; int unk964; int unk968; int unk96C; int unk970; int unk974; int unk978; int unk97C; int unk980; int unk984; int unk988; int unk98C; int unk990; int unk994; int unk998; int unk99C; int unk9A0; int unk9A4; int unk9A8; int unk9AC; int unk9B0; int unk9B4; int unk9B8; int unk9BC; int unk9C0; int unk9C4; int unk9C8; int unk9CC; int unk9D0; int unk9D4; int unk9D8; int unk9DC; int unk9E0; int unk9E4; int unk9E8; int unk9EC; int unk9F0; int unk9F4; int unk9F8; int unk9FC; int unkA00; int unkA04; int unkA08; int unkA0C; int unkA10; int unkA14; int unkA18; int unkA1C; int unkA20; int unkA24; int unkA28; int unkA2C; int unkA30; int unkA34; int unkA38; int unkA3C; int unkA40; int unkA44; int unkA48; int unkA4C; int unkA50; int unkA54; int unkA58; int unkA5C; int unkA60; int unkA64; int unkA68; int unkA6C; int unkA70; int unkA74; int unkA78; int unkA7C; int unkA80; int unkA84; int unkA88; int unkA8C; int unkA90; int unkA94; int unkA98; int unkA9C; int unkAA0; int unkAA4; int unkAA8; int unkAAC; int unkAB0; int unkAB4; int unkAB8; int unkABC; int unkAC0; int unkAC4; int unkAC8; int unkACC; int unkAD0; int unkAD4; int unkAD8; int unkADC; int unkAE0; int unkAE4; int unkAE8; int unkAEC; int unkAF0; int unkAF4; int unkAF8; int unkAFC; int unkB00; int unkB04; int unkB08; int unkB0C; int unkB10; int unkB14; int unkB18; int unkB1C; int unkB20; int unkB24; int unkB28; int unkB2C; int unkB30; int unkB34; int unkB38; int unkB3C; int unkB40; int unkB44; int unkB48; int unkB4C; int unkB50; int unkB54; int unkB58; int unkB5C; int unkB60; int unkB64; int unkB68; int unkB6C; int unkB70; int unkB74; int unkB78; int unkB7C; int unkB80; int unkB84; int unkB88; int unkB8C; int unkB90; int unkB94; int unkB98; int unkB9C; int unkBA0; int unkBA4; int unkBA8; int unkBAC; int unkBB0; int unkBB4; int unkBB8; int unkBBC; int unkBC0; int unkBC4; int unkBC8; int unkBCC; int unkBD0; int unkBD4; int unkBD8; int unkBDC; int unkBE0; int unkBE4; int unkBE8; int unkBEC; int unkBF0; int unkBF4; int unkBF8; int unkBFC; int unkC00; int unkC04; int unkC08; int unkC0C; int unkC10; int unkC14; int unkC18; int unkC1C; int unkC20; int unkC24; int unkC28; int unkC2C; int unkC30; int unkC34; int unkC38; int unkC3C; int unkC40; int unkC44; int unkC48; int unkC4C; int unkC50; int unkC54; int unkC58; int unkC5C; int unkC60; int unkC64; int unkC68; int unkC6C; int unkC70; int unkC74; int unkC78; int unkC7C; int unkC80; int unkC84; int unkC88; int unkC8C; int unkC90; int unkC94; int unkC98; int unkC9C; int unkCA0; int unkCA4; int unkCA8; int unkCAC; int unkCB0; int unkCB4; int unkCB8; int unkCBC; int unkCC0; int unkCC4; int unkCC8; int unkCCC; int unkCD0; int unkCD4; int unkCD8; int unkCDC; int unkCE0; int unkCE4; int unkCE8; int unkCEC; int unkCF0; int unkCF4; int unkCF8; int unkCFC; int unkD00; int unkD04; int unkD08; int unkD0C; int unkD10; int unkD14; int unkD18; int unkD1C; int unkD20; int unkD24; int unkD28; int unkD2C; int unkD30; int unkD34; int unkD38; int unkD3C; int unkD40; int unkD44; int unkD48; int unkD4C; int unkD50; int unkD54; int unkD58; int unkD5C; int unkD60; int unkD64; int unkD68; int unkD6C; int unkD70; int unkD74; int unkD78; int unkD7C; int unkD80; int unkD84; int unkD88; int unkD8C; int unkD90; int unkD94; int unkD98; int unkD9C; int unkDA0; int unkDA4; int unkDA8; int unkDAC; int unkDB0; int unkDB4; int unkDB8; int unkDBC; int unkDC0; int unkDC4; int unkDC8; int unkDCC; int unkDD0; int unkDD4; int unkDD8; int unkDDC; int unkDE0; int unkDE4; int unkDE8; int unkDEC; int unkDF0; int unkDF4; int unkDF8; int unkDFC; int unkE00; int unkE04; int unkE08; int unkE0C; int unkE10; int unkE14; int unkE18; int unkE1C; int unkE20; int unkE24; int unkE28; int unkE2C; int unkE30; int unkE34; int unkE38; int unkE3C; int unkE40; int unkE44; int unkE48; int unkE4C; int unkE50; int unkE54; int unkE58; int unkE5C; int unkE60; int unkE64; int unkE68; int unkE6C; int unkE70; int unkE74; int unkE78; int unkE7C; int unkE80; int unkE84; int unkE88; int unkE8C; int unkE90; int unkE94; int unkE98; int unkE9C; int unkEA0; int unkEA4; int unkEA8; int unkEAC; int unkEB0; int unkEB4; int unkEB8; int unkEBC; int unkEC0; int unkEC4; int unkEC8; int unkECC; int unkED0; int unkED4; int unkED8; int unkEDC; int unkEE0; int unkEE4; int unkEE8; int unkEEC; int unkEF0; int unkEF4; int unkEF8; int unkEFC; int unkF00; int unkF04; int unkF08; int unkF0C; int unkF10; int unkF14; int unkF18; int unkF1C; int unkF20; int unkF24; int unkF28; int unkF2C; int unkF30; int unkF34; int unkF38; int unkF3C; int unkF40; int unkF44; int unkF48; int unkF4C; int unkF50; int unkF54; int unkF58; int unkF5C; int unkF60; int unkF64; int unkF68; int unkF6C; int unkF70; int unkF74; int unkF78; int unkF7C; int unkF80; int unkF84; int unkF88; int unkF8C; int unkF90; int unkF94; int unkF98; int unkF9C; int unkFA0; int unkFA4; int unkFA8; int unkFAC; int unkFB0; int unkFB4; int unkFB8; int unkFBC; int unkFC0; int unkFC4; int unkFC8; int unkFCC; int unkFD0; int unkFD4; int unkFD8; int unkFDC; int unkFE0; int unkFE4; int unkFE8; int unkFEC; int unkFF0; int unkFF4; int unkFF8; int unkFFC; int unk1000; int unk1004; int unk1008; int unk100C; int unk1010; int unk1014; int unk1018; int unk101C; int unk1020; int unk1024; int unk1028; int unk102C; int unk1030; int unk1034; int unk1038; int unk103C; int unk1040; int unk1044; int unk1048; int unk104C; int unk1050; int unk1054; int unk1058; int unk105C; int unk1060; int unk1064; int unk1068; int unk106C; int unk1070; int unk1074; int unk1078; int unk107C; int unk1080; int unk1084; int unk1088; int unk108C; int unk1090; int unk1094; int unk1098; int unk109C; int unk10A0; int unk10A4; int unk10A8; int unk10AC; int unk10B0; int unk10B4; int unk10B8; int unk10BC; int unk10C0; int unk10C4; int unk10C8; int unk10CC; int unk10D0; int unk10D4; int unk10D8; int unk10DC; int unk10E0; int unk10E4; int unk10E8; int unk10EC; int unk10F0; int unk10F4; int unk10F8; int unk10FC; int unk1100; int unk1104; int unk1108; int unk110C; int unk1110; int unk1114; int unk1118; int unk111C; int unk1120; int unk1124; int unk1128; int unk112C; int unk1130; int unk1134; int unk1138; int unk113C; int unk1140; int unk1144; int unk1148; int unk114C; int unk1150; int unk1154; int unk1158; int unk115C; int unk1160; int unk1164; int unk1168; int unk116C; int unk1170; int unk1174; int unk1178; int unk117C; int unk1180; int unk1184; int unk1188; int unk118C; int unk1190; int unk1194; int unk1198; int unk119C; int unk11A0; int unk11A4; int unk11A8; int unk11AC; int unk11B0; int unk11B4; int unk11B8; int unk11BC; int unk11C0; int unk11C4; int unk11C8; int unk11CC; int unk11D0; int unk11D4; int unk11D8; int unk11DC; int unk11E0; int unk11E4; int unk11E8; int unk11EC; int unk11F0; int unk11F4; int unk11F8; int unk11FC; int unk1200; int unk1204; int unk1208; int unk120C; int unk1210; int unk1214; int unk1218; int unk121C; int unk1220; int unk1224; int unk1228; int unk122C; int unk1230; int unk1234; int unk1238; int unk123C; int unk1240; int unk1244; int unk1248; int unk124C; int unk1250; int unk1254; int unk1258; int unk125C; int unk1260; int unk1264; int unk1268; int unk126C; int unk1270; int unk1274; int unk1278; int unk127C; int unk1280; int unk1284; int unk1288; int unk128C; int unk1290; int unk1294; int unk1298; int unk129C; int unk12A0; int unk12A4; int unk12A8; int unk12AC; int unk12B0; int unk12B4; int unk12B8; int unk12BC; int unk12C0; int unk12C4; int unk12C8; int unk12CC; int unk12D0; int unk12D4; int unk12D8; int unk12DC; int unk12E0; int unk12E4; int unk12E8; int unk12EC; int unk12F0; int unk12F4; int unk12F8; int unk12FC; int unk1300; int unk1304; int unk1308; int unk130C; int unk1310; int unk1314; int unk1318; int unk131C; int unk1320; int unk1324; int unk1328; int unk132C; int unk1330; int unk1334; int unk1338; int unk133C; int unk1340; int unk1344; int unk1348; int unk134C; int unk1350; int unk1354; int unk1358; int unk135C; int unk1360; int unk1364; int unk1368; int unk136C; int unk1370; int unk1374; int unk1378; int unk137C; int unk1380; int unk1384; int unk1388; int unk138C; int unk1390; int unk1394; int unk1398; int unk139C; int unk13A0; int unk13A4; int unk13A8; int unk13AC; int unk13B0; int unk13B4; int unk13B8; int unk13BC; int unk13C0; int unk13C4; int unk13C8; int unk13CC; int unk13D0; int unk13D4; int unk13D8; int unk13DC; int unk13E0; int unk13E4; int unk13E8; int unk13EC; int unk13F0; int unk13F4; int unk13F8; int unk13FC; int unk1400; int unk1404; int unk1408; int unk140C; int unk1410; int unk1414; int unk1418; int unk141C; int unk1420; int unk1424; int unk1428; int unk142C; int unk1430; int unk1434; int unk1438; int unk143C; int unk1440; int unk1444; int unk1448; int unk144C; int unk1450; int unk1454; int unk1458; int unk145C; int unk1460; int unk1464; int unk1468; int unk146C; int unk1470; int unk1474; int unk1478; int unk147C; int unk1480; int unk1484; int unk1488; int unk148C; int unk1490; int unk1494; int unk1498; int unk149C; int unk14A0; int unk14A4; int unk14A8; int unk14AC; int unk14B0; int unk14B4; int unk14B8; int unk14BC; int unk14C0; int unk14C4; int unk14C8; int unk14CC; int unk14D0; int unk14D4; int unk14D8; int unk14DC; int unk14E0; int unk14E4; int unk14E8; int unk14EC; int unk14F0; int unk14F4; int unk14F8; int unk14FC; int unk1500; int unk1504; int unk1508; int unk150C; int unk1510; int unk1514; int unk1518; int unk151C; int unk1520; int unk1524; int unk1528; int unk152C; int unk1530; int unk1534; int unk1538; int unk153C; int unk1540; int unk1544; int unk1548; int unk154C; int unk1550; int unk1554; int unk1558; int unk155C; int unk1560; int unk1564; int unk1568; int unk156C; int unk1570; int unk1574; int unk1578; int unk157C; int unk1580; int unk1584; int unk1588; int unk158C; int unk1590; int unk1594; int unk1598; int unk159C; int unk15A0; int unk15A4; int unk15A8; int unk15AC; int unk15B0; int unk15B4; int unk15B8; int unk15BC; int unk15C0; int unk15C4; int unk15C8; int unk15CC; int unk15D0; int unk15D4; int unk15D8; int unk15DC; int unk15E0; int unk15E4; int unk15E8; int unk15EC; int unk15F0; int unk15F4; int unk15F8; int unk15FC; int unk1600; int unk1604; int unk1608; int unk160C; int unk1610; int unk1614; int unk1618; int unk161C; int unk1620; int unk1624; int unk1628; int unk162C; int unk1630; int unk1634; int unk1638; int unk163C; int unk1640; int unk1644; int unk1648; int unk164C; int unk1650; int unk1654; int unk1658; int unk165C; int unk1660; int unk1664; int unk1668; int unk166C; int unk1670; int unk1674; int unk1678; int unk167C; int unk1680; int unk1684; int unk1688; int unk168C; int unk1690; int unk1694; int unk1698; int unk169C; int unk16A0; int unk16A4; int unk16A8; int unk16AC; int unk16B0; int unk16B4; int unk16B8; int unk16BC; int unk16C0; int unk16C4; int unk16C8; int unk16CC; int unk16D0; int unk16D4; int unk16D8; int unk16DC; int unk16E0; int unk16E4; int unk16E8; int unk16EC; int unk16F0; int unk16F4; int unk16F8; int unk16FC; int unk1700; int unk1704; int unk1708; int unk170C; int unk1710; int unk1714; int unk1718; int unk171C; int unk1720; int unk1724; int unk1728; int unk172C; int unk1730; int unk1734; int unk1738; int unk173C; int unk1740; int unk1744; int unk1748; int unk174C; int unk1750; int unk1754; int unk1758; int unk175C; int unk1760; int unk1764; int unk1768; int unk176C; int unk1770; int unk1774; int unk1778; int unk177C; int unk1780; int unk1784; int unk1788; int unk178C; int unk1790; int unk1794; int unk1798; int unk179C; int unk17A0; int unk17A4; int unk17A8; int unk17AC; int unk17B0; int unk17B4; int unk17B8; int unk17BC; int unk17C0; int unk17C4; int unk17C8; int unk17CC; int unk17D0; int unk17D4; int unk17D8; int unk17DC; int unk17E0; int unk17E4; int unk17E8; int unk17EC; int unk17F0; int unk17F4; int unk17F8; int unk17FC; int unk1800; int unk1804; int unk1808; int unk180C; int unk1810; int unk1814; int unk1818; int unk181C; int unk1820; int unk1824; int unk1828; int unk182C; int unk1830; int unk1834; int unk1838; int unk183C; int unk1840; int unk1844; int unk1848; int unk184C; int unk1850; int unk1854; int unk1858; int unk185C; int unk1860; int unk1864; int unk1868; int unk186C; int unk1870; int unk1874; int unk1878; int unk187C; int unk1880; int unk1884; int unk1888; int unk188C; int unk1890; int unk1894; int unk1898; int unk189C; int unk18A0; int unk18A4; int unk18A8; int unk18AC; int unk18B0; int unk18B4; int unk18B8; int unk18BC; int unk18C0; int unk18C4; int unk18C8; int unk18CC; int unk18D0; int unk18D4; int unk18D8; int unk18DC; int unk18E0; int unk18E4; int unk18E8; int unk18EC; int unk18F0; int unk18F4; int unk18F8; int unk18FC; int unk1900; int unk1904; int unk1908; int unk190C; int unk1910; int unk1914; int unk1918; int unk191C; int unk1920; int unk1924; int unk1928; int unk192C; int unk1930; int unk1934; int unk1938; int unk193C; int unk1940; int unk1944; int unk1948; int unk194C; int unk1950; int unk1954; int unk1958; int unk195C; int unk1960; int unk1964; int unk1968; int unk196C; int unk1970; int unk1974; int unk1978; int unk197C; int unk1980; int unk1984; int unk1988; int unk198C; int unk1990; int unk1994; int unk1998; int unk199C; int unk19A0; int unk19A4; int unk19A8; int unk19AC; int unk19B0; int unk19B4; int unk19B8; int unk19BC; int unk19C0; int unk19C4; int unk19C8; int unk19CC; int unk19D0; int unk19D4; int unk19D8; int unk19DC; int unk19E0; int unk19E4; int unk19E8; int unk19EC; int unk19F0; int unk19F4; int unk19F8; int unk19FC; int unk1A00; int unk1A04; int unk1A08; int unk1A0C; int unk1A10; int unk1A14; int unk1A18; int unk1A1C; int unk1A20; int unk1A24; int unk1A28; int unk1A2C; int unk1A30; int unk1A34; int unk1A38; int unk1A3C; int unk1A40; int unk1A44; int unk1A48; int unk1A4C; int unk1A50; int unk1A54; int unk1A58; int unk1A5C; int unk1A60; int unk1A64; int unk1A68; int unk1A6C; int unk1A70; int unk1A74; int unk1A78; int unk1A7C; int unk1A80; int unk1A84; int unk1A88; int unk1A8C; int unk1A90; int unk1A94; int unk1A98; int unk1A9C; int unk1AA0; int unk1AA4; int unk1AA8; int unk1AAC; int unk1AB0; int unk1AB4; int unk1AB8; int unk1ABC; int unk1AC0; int unk1AC4; int unk1AC8; int unk1ACC; int unk1AD0; int unk1AD4; int unk1AD8; int unk1ADC; int unk1AE0; int unk1AE4; int unk1AE8; int unk1AEC; int unk1AF0; int unk1AF4; int unk1AF8; int unk1AFC; int unk1B00; int unk1B04; int unk1B08; int unk1B0C; int unk1B10; int unk1B14; int unk1B18; int unk1B1C; int unk1B20; int unk1B24; int unk1B28; int unk1B2C; int unk1B30; int unk1B34; int unk1B38; int unk1B3C; int unk1B40; int unk1B44; int unk1B48; int unk1B4C; int unk1B50; int unk1B54; int unk1B58; int unk1B5C; int unk1B60; int unk1B64; int unk1B68; int unk1B6C; int unk1B70; int unk1B74; int unk1B78; int unk1B7C; int unk1B80; int unk1B84; int unk1B88; int unk1B8C; int unk1B90; int unk1B94; int unk1B98; int unk1B9C; int unk1BA0; int unk1BA4; int unk1BA8; int unk1BAC; int unk1BB0; int unk1BB4; int unk1BB8; int unk1BBC; int unk1BC0; int unk1BC4; int unk1BC8; int unk1BCC; int unk1BD0; int unk1BD4; int unk1BD8; int unk1BDC; int unk1BE0; int unk1BE4; int unk1BE8; int unk1BEC; int unk1BF0; int unk1BF4; int unk1BF8; int unk1BFC; int unk1C00; int unk1C04; int unk1C08; int unk1C0C; int unk1C10; int unk1C14; int unk1C18; int unk1C1C; int unk1C20; int unk1C24; int unk1C28; int unk1C2C; int unk1C30; int unk1C34; int unk1C38; int unk1C3C; int unk1C40; int unk1C44; int unk1C48; int unk1C4C; int unk1C50; int unk1C54; int unk1C58; int unk1C5C; int unk1C60; int unk1C64; int unk1C68; int unk1C6C; int unk1C70; int unk1C74; int unk1C78; int unk1C7C; int unk1C80; int unk1C84; int unk1C88; int unk1C8C; int unk1C90; int unk1C94; int unk1C98; int unk1C9C; int unk1CA0; int unk1CA4; int unk1CA8; int unk1CAC; int unk1CB0; int unk1CB4; int unk1CB8; int unk1CBC; int unk1CC0; int unk1CC4; int unk1CC8; int unk1CCC; int unk1CD0; int unk1CD4; int unk1CD8; int unk1CDC; int unk1CE0; int unk1CE4; int unk1CE8; int unk1CEC; int unk1CF0; int unk1CF4; int unk1CF8; int unk1CFC; int unk1D00; int unk1D04; int unk1D08; int unk1D0C; int unk1D10; int unk1D14; int unk1D18; int unk1D1C; int unk1D20; int unk1D24; int unk1D28; int unk1D2C; int unk1D30; int unk1D34; int unk1D38; int unk1D3C; int unk1D40; int unk1D44; int unk1D48; int unk1D4C; int unk1D50; int unk1D54; int unk1D58; int unk1D5C; int unk1D60; int unk1D64; int unk1D68; int unk1D6C; int unk1D70; int unk1D74; int unk1D78; int unk1D7C; int unk1D80; int unk1D84; int unk1D88; int unk1D8C; int unk1D90; int unk1D94; int unk1D98; int unk1D9C; int unk1DA0; int unk1DA4; int unk1DA8; int unk1DAC; int unk1DB0; int unk1DB4; int unk1DB8; int unk1DBC; int unk1DC0; int unk1DC4; int unk1DC8; int unk1DCC; int unk1DD0; int unk1DD4; int unk1DD8; int unk1DDC; int unk1DE0; int unk1DE4; int unk1DE8; int unk1DEC; int unk1DF0; int unk1DF4; int unk1DF8; int unk1DFC; int unk1E00; int unk1E04; int unk1E08; int unk1E0C; int unk1E10; int unk1E14; int unk1E18; int unk1E1C; int unk1E20; int unk1E24; int unk1E28; int unk1E2C; int unk1E30; int unk1E34; int unk1E38; int unk1E3C; int unk1E40; int unk1E44; int unk1E48; int unk1E4C; int unk1E50; int unk1E54; int unk1E58; int unk1E5C; int unk1E60; int unk1E64; int unk1E68; int unk1E6C; int unk1E70; int unk1E74; int unk1E78; int unk1E7C; int unk1E80; int unk1E84; int unk1E88; int unk1E8C; int unk1E90; int unk1E94; int unk1E98; int unk1E9C; int unk1EA0; int unk1EA4; int unk1EA8; int unk1EAC; int unk1EB0; int unk1EB4; int unk1EB8; int unk1EBC; int unk1EC0; int unk1EC4; int unk1EC8; int unk1ECC; int unk1ED0; int unk1ED4; int unk1ED8; int unk1EDC; int unk1EE0; int unk1EE4; int unk1EE8; int unk1EEC; int unk1EF0; int unk1EF4; int unk1EF8; int unk1EFC; int unk1F00; int unk1F04; int unk1F08; int unk1F0C; int unk1F10; int unk1F14; int unk1F18; int unk1F1C; int unk1F20; int unk1F24; int unk1F28; int unk1F2C; int unk1F30; int unk1F34; int unk1F38; int unk1F3C; int unk1F40; int unk1F44; int unk1F48; int unk1F4C; int unk1F50; int unk1F54; int unk1F58; int unk1F5C; int unk1F60; int unk1F64; int unk1F68; int unk1F6C; int unk1F70; int unk1F74; int unk1F78; int unk1F7C; int unk1F80; int unk1F84; int unk1F88; int unk1F8C; int unk1F90; int unk1F94; int unk1F98; int unk1F9C; int unk1FA0; int unk1FA4; int unk1FA8; int unk1FAC; int unk1FB0; int unk1FB4; int unk1FB8; int unk1FBC; int unk1FC0; int unk1FC4; int unk1FC8; int unk1FCC; int unk1FD0; int unk1FD4; int unk1FD8; int unk1FDC; int unk1FE0; int unk1FE4; int unk1FE8; int unk1FEC; int unk1FF0; List5dbe unk1FF4;int unk1FF8; int unk1FFC; int unk2000; int unk2004; int unk2008; int unk200C; int unk2010; int unk2014; int unk2018; int unk201C; int unk2020; int unk2024; int unk2028; int unk202C; int unk2030; int unk2034; int unk2038; int unk203C; int unk2040; int unk2044; int unk2048; int unk204C; Node5dbe* unk2050;int AStarSearch_GetOrCreateAStarNode_2(Node5dbe*,float,Node5dbe**);Node5dbe* FUN_005dbef0(Node5dbe*,unsigned*,float);};
 // pdb: AStarSearch<CombatPlanNode *,CombatPlanLink *>::AddStartNode | CombatPlanner.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aiKey, aNodeData, afHeuristic
-Node5dbe* Owner5dbe::FUN_005dbef0(Node5dbe* node,unsigned* value,float weight){switch(FUN_005dbc20(node,0.0f,&node)){case 0:{unsigned data=*value;Node5dbe* selected=node;selected->unk04=weight;selected->unk08=data;unk1FF4.FUN_007aa190(selected);unk2050=selected;return selected;}case 1:return node;case 2:return 0;}return 0;}
+Node5dbe* Owner5dbe::FUN_005dbef0(Node5dbe* node,unsigned* value,float weight){switch(AStarSearch_GetOrCreateAStarNode_2(node,0.0f,&node)){case 0:{unsigned data=*value;Node5dbe* selected=node;selected->unk04=weight;selected->unk08=data;unk1FF4.FUN_007aa190(selected);unk2050=selected;return selected;}case 1:return node;case 2:return 0;}return 0;}
 }   // namespace f3m_005dbef0
 
 // @f3 0x005cc4f0
 namespace match5cc4f0 {
 extern void* DAT_00e010a4;extern void* DAT_00e01080;
 struct Lock5cc4f0 {int unk00;void FUN_0086caa0();};
-struct Map5cc4f0 {int unk00;void FUN_004a9e80();};
+struct Map5cc4f0 {int unk00;void DoorLock_Destructor();};
 struct Base5cc4f0 {void* vtable;Lock5cc4f0 lock;
  int unk0008;  int unk000C;  int unk0010;  int unk0014;
  int unk0018;  int unk001C;  int unk0020;  int unk0024;
@@ -4510,15 +4521,15 @@ struct Base5cc4f0 {void* vtable;Lock5cc4f0 lock;
  int unk2088;
  ~Base5cc4f0(){vtable=&DAT_00e01080;lock.FUN_0086caa0();}
 };
-struct Owner5cc4f0:Base5cc4f0 {Map5cc4f0 map;void FUN_005cc4f0();};
+struct Owner5cc4f0:Base5cc4f0 {Map5cc4f0 map;void NavMeshSearch_Destructor();};
 struct Cleanup5cc4f0 {Base5cc4f0* object;Cleanup5cc4f0(Base5cc4f0* p):object(p){object->vtable=&DAT_00e010a4;}~Cleanup5cc4f0(){object->~Base5cc4f0();}};
 // pdb: NavMeshSearch::~NavMeshSearch | NavMeshSearch.obj | fnv360_0822_retail, call_seq, medium
-void Owner5cc4f0::FUN_005cc4f0() {Cleanup5cc4f0 cleanup(this);map.FUN_004a9e80();}
+void Owner5cc4f0::NavMeshSearch_Destructor() {Cleanup5cc4f0 cleanup(this);map.DoorLock_Destructor();}
 }
 
 // @f3 0x005df910
 namespace H5df910 {
-struct Heap { void* FUN_0086bae0(void* memory, unsigned int size); };
+struct Heap { void* MemoryManager_Reallocate(void* memory, unsigned int size); };
 extern Heap DAT_01090a78;
 }
 
@@ -4527,13 +4538,13 @@ struct Element5df910 {
 };
 
 struct FUN_005df910_cls {
-    void* FUN_005df910(void* data, unsigned int count);
+    void* BSSimpleArray__Reallocate_8(void* data, unsigned int count);
 };
 
 // pdb: BSSimpleArray<CombatSearchLocation,1024>::_Reallocate | CombatGroup.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* FUN_005df910_cls::FUN_005df910(void* data, unsigned int count) {
-    return H5df910::DAT_01090a78.FUN_0086bae0(data, count * sizeof(Element5df910));
+void* FUN_005df910_cls::BSSimpleArray__Reallocate_8(void* data, unsigned int count) {
+    return H5df910::DAT_01090a78.MemoryManager_Reallocate(data, count * sizeof(Element5df910));
 }
 
 // @f3 0x005d0e10
@@ -4659,17 +4670,17 @@ struct CopyItem5C
     int unk04;
     int unk08;
     int unk0c;
-    void FUN_005bbb60(CopyItem5C* destination);
-    void FUN_005cc4f0();
-    CopyItem5C* FUN_005cec00(unsigned int flags);
+    void BSSimpleArray_CopyTo_4(CopyItem5C* destination);
+    void NavMeshSearch_Destructor();
+    CopyItem5C* NavMeshSearchHide_ScalarDeletingDestructor(unsigned int flags);
 };
-CopyItem5C::~CopyItem5C() { FUN_005cc4f0(); }
+CopyItem5C::~CopyItem5C() { NavMeshSearch_Destructor(); }
 // pdb: NavMeshSearchHide::`scalar deleting destructor' | NavMeshSearchHide.obj | fnv360_0822_retail, vtable, high
-CopyItem5C* CopyItem5C::FUN_005cec00(unsigned int flags)
+CopyItem5C* CopyItem5C::NavMeshSearchHide_ScalarDeletingDestructor(unsigned int flags)
 {
     this->CopyItem5C::~CopyItem5C();
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }   // namespace f3m_005cec00
@@ -4980,9 +4991,9 @@ struct AStarSearch {
  void** vtable; unsigned unk0004; unsigned unk0008; unsigned unk000C; unsigned unk0010; unsigned unk0014; unsigned unk0018; unsigned unk001C; unsigned unk0020; unsigned unk0024; unsigned unk0028; unsigned unk002C; unsigned unk0030; unsigned unk0034; unsigned unk0038; unsigned unk003C; unsigned unk0040; unsigned unk0044; unsigned unk0048; unsigned unk004C; unsigned unk0050; unsigned unk0054; unsigned unk0058; unsigned unk005C; unsigned unk0060; unsigned unk0064; unsigned unk0068; unsigned unk006C; unsigned unk0070; unsigned unk0074; unsigned unk0078; unsigned unk007C; unsigned unk0080; unsigned unk0084; unsigned unk0088; unsigned unk008C; unsigned unk0090; unsigned unk0094; unsigned unk0098; unsigned unk009C; unsigned unk00A0; unsigned unk00A4; unsigned unk00A8; unsigned unk00AC; unsigned unk00B0; unsigned unk00B4; unsigned unk00B8; unsigned unk00BC; unsigned unk00C0; unsigned unk00C4; unsigned unk00C8; unsigned unk00CC; unsigned unk00D0; unsigned unk00D4; unsigned unk00D8; unsigned unk00DC; unsigned unk00E0; unsigned unk00E4; unsigned unk00E8; unsigned unk00EC; unsigned unk00F0; unsigned unk00F4; unsigned unk00F8; unsigned unk00FC; unsigned unk0100; unsigned unk0104; unsigned unk0108; unsigned unk010C; unsigned unk0110; unsigned unk0114; unsigned unk0118; unsigned unk011C; unsigned unk0120; unsigned unk0124; unsigned unk0128; unsigned unk012C; unsigned unk0130; unsigned unk0134; unsigned unk0138; unsigned unk013C; unsigned unk0140; unsigned unk0144; unsigned unk0148; unsigned unk014C; unsigned unk0150; unsigned unk0154; unsigned unk0158; unsigned unk015C; unsigned unk0160; unsigned unk0164; unsigned unk0168; unsigned unk016C; unsigned unk0170; unsigned unk0174; unsigned unk0178; unsigned unk017C; unsigned unk0180; unsigned unk0184; unsigned unk0188; unsigned unk018C; unsigned unk0190; unsigned unk0194; unsigned unk0198; unsigned unk019C; unsigned unk01A0; unsigned unk01A4; unsigned unk01A8; unsigned unk01AC; unsigned unk01B0; unsigned unk01B4; unsigned unk01B8; unsigned unk01BC; unsigned unk01C0; unsigned unk01C4; unsigned unk01C8; unsigned unk01CC; unsigned unk01D0; unsigned unk01D4; unsigned unk01D8; unsigned unk01DC; unsigned unk01E0; unsigned unk01E4; unsigned unk01E8; unsigned unk01EC; unsigned unk01F0; unsigned unk01F4; unsigned unk01F8; unsigned unk01FC; unsigned unk0200; unsigned unk0204; unsigned unk0208; unsigned unk020C; unsigned unk0210; unsigned unk0214; unsigned unk0218; unsigned unk021C; unsigned unk0220; unsigned unk0224; unsigned unk0228; unsigned unk022C; unsigned unk0230; unsigned unk0234; unsigned unk0238; unsigned unk023C; unsigned unk0240; unsigned unk0244; unsigned unk0248; unsigned unk024C; unsigned unk0250; unsigned unk0254; unsigned unk0258; unsigned unk025C; unsigned unk0260; unsigned unk0264; unsigned unk0268; unsigned unk026C; unsigned unk0270; unsigned unk0274; unsigned unk0278; unsigned unk027C; unsigned unk0280; unsigned unk0284; unsigned unk0288; unsigned unk028C; unsigned unk0290; unsigned unk0294; unsigned unk0298; unsigned unk029C; unsigned unk02A0; unsigned unk02A4; unsigned unk02A8; unsigned unk02AC; unsigned unk02B0; unsigned unk02B4; unsigned unk02B8; unsigned unk02BC; unsigned unk02C0; unsigned unk02C4; unsigned unk02C8; unsigned unk02CC; unsigned unk02D0; unsigned unk02D4; unsigned unk02D8; unsigned unk02DC; unsigned unk02E0; unsigned unk02E4; unsigned unk02E8; unsigned unk02EC; unsigned unk02F0; unsigned unk02F4; unsigned unk02F8; unsigned unk02FC; unsigned unk0300; unsigned unk0304; unsigned unk0308; unsigned unk030C; unsigned unk0310; unsigned unk0314; unsigned unk0318; unsigned unk031C; unsigned unk0320; unsigned unk0324; unsigned unk0328; unsigned unk032C; unsigned unk0330; unsigned unk0334; unsigned unk0338; unsigned unk033C; unsigned unk0340; unsigned unk0344; unsigned unk0348; unsigned unk034C; unsigned unk0350; unsigned unk0354; unsigned unk0358; unsigned unk035C; unsigned unk0360; unsigned unk0364; unsigned unk0368; unsigned unk036C; unsigned unk0370; unsigned unk0374; unsigned unk0378; unsigned unk037C; unsigned unk0380; unsigned unk0384; unsigned unk0388; unsigned unk038C; unsigned unk0390; unsigned unk0394; unsigned unk0398; unsigned unk039C; unsigned unk03A0; unsigned unk03A4; unsigned unk03A8; unsigned unk03AC; unsigned unk03B0; unsigned unk03B4; unsigned unk03B8; unsigned unk03BC; unsigned unk03C0; unsigned unk03C4; unsigned unk03C8; unsigned unk03CC; unsigned unk03D0; unsigned unk03D4; unsigned unk03D8; unsigned unk03DC; unsigned unk03E0; unsigned unk03E4; unsigned unk03E8; unsigned unk03EC; unsigned unk03F0; unsigned unk03F4; unsigned unk03F8; unsigned unk03FC; unsigned unk0400; unsigned unk0404; unsigned unk0408; unsigned unk040C; unsigned unk0410; unsigned unk0414; unsigned unk0418; unsigned unk041C; unsigned unk0420; unsigned unk0424; unsigned unk0428; unsigned unk042C; unsigned unk0430; unsigned unk0434; unsigned unk0438; unsigned unk043C; unsigned unk0440; unsigned unk0444; unsigned unk0448; unsigned unk044C; unsigned unk0450; unsigned unk0454; unsigned unk0458; unsigned unk045C; unsigned unk0460; unsigned unk0464; unsigned unk0468; unsigned unk046C; unsigned unk0470; unsigned unk0474; unsigned unk0478; unsigned unk047C; unsigned unk0480; unsigned unk0484; unsigned unk0488; unsigned unk048C; unsigned unk0490; unsigned unk0494; unsigned unk0498; unsigned unk049C; unsigned unk04A0; unsigned unk04A4; unsigned unk04A8; unsigned unk04AC; unsigned unk04B0; unsigned unk04B4; unsigned unk04B8; unsigned unk04BC; unsigned unk04C0; unsigned unk04C4; unsigned unk04C8; unsigned unk04CC; unsigned unk04D0; unsigned unk04D4; unsigned unk04D8; unsigned unk04DC; unsigned unk04E0; unsigned unk04E4; unsigned unk04E8; unsigned unk04EC; unsigned unk04F0; unsigned unk04F4; unsigned unk04F8; unsigned unk04FC; unsigned unk0500; unsigned unk0504; unsigned unk0508; unsigned unk050C; unsigned unk0510; unsigned unk0514; unsigned unk0518; unsigned unk051C; unsigned unk0520; unsigned unk0524; unsigned unk0528; unsigned unk052C; unsigned unk0530; unsigned unk0534; unsigned unk0538; unsigned unk053C; unsigned unk0540; unsigned unk0544; unsigned unk0548; unsigned unk054C; unsigned unk0550; unsigned unk0554; unsigned unk0558; unsigned unk055C; unsigned unk0560; unsigned unk0564; unsigned unk0568; unsigned unk056C; unsigned unk0570; unsigned unk0574; unsigned unk0578; unsigned unk057C; unsigned unk0580; unsigned unk0584; unsigned unk0588; unsigned unk058C; unsigned unk0590; unsigned unk0594; unsigned unk0598; unsigned unk059C; unsigned unk05A0; unsigned unk05A4; unsigned unk05A8; unsigned unk05AC; unsigned unk05B0; unsigned unk05B4; unsigned unk05B8; unsigned unk05BC; unsigned unk05C0; unsigned unk05C4; unsigned unk05C8; unsigned unk05CC; unsigned unk05D0; unsigned unk05D4; unsigned unk05D8; unsigned unk05DC; unsigned unk05E0; unsigned unk05E4; unsigned unk05E8; unsigned unk05EC; unsigned unk05F0; unsigned unk05F4; unsigned unk05F8; unsigned unk05FC; unsigned unk0600; unsigned unk0604; unsigned unk0608; unsigned unk060C; unsigned unk0610; unsigned unk0614; unsigned unk0618; unsigned unk061C; unsigned unk0620; unsigned unk0624; unsigned unk0628; unsigned unk062C; unsigned unk0630; unsigned unk0634; unsigned unk0638; unsigned unk063C; unsigned unk0640; unsigned unk0644; unsigned unk0648; unsigned unk064C; unsigned unk0650; unsigned unk0654; unsigned unk0658; unsigned unk065C; unsigned unk0660; unsigned unk0664; unsigned unk0668; unsigned unk066C; unsigned unk0670; unsigned unk0674; unsigned unk0678; unsigned unk067C; unsigned unk0680; unsigned unk0684; unsigned unk0688; unsigned unk068C; unsigned unk0690; unsigned unk0694; unsigned unk0698; unsigned unk069C; unsigned unk06A0; unsigned unk06A4; unsigned unk06A8; unsigned unk06AC; unsigned unk06B0; unsigned unk06B4; unsigned unk06B8; unsigned unk06BC; unsigned unk06C0; unsigned unk06C4; unsigned unk06C8; unsigned unk06CC; unsigned unk06D0; unsigned unk06D4; unsigned unk06D8; unsigned unk06DC; unsigned unk06E0; unsigned unk06E4; unsigned unk06E8; unsigned unk06EC; unsigned unk06F0; unsigned unk06F4; unsigned unk06F8; unsigned unk06FC; unsigned unk0700; unsigned unk0704; unsigned unk0708; unsigned unk070C; unsigned unk0710; unsigned unk0714; unsigned unk0718; unsigned unk071C; unsigned unk0720; unsigned unk0724; unsigned unk0728; unsigned unk072C; unsigned unk0730; unsigned unk0734; unsigned unk0738; unsigned unk073C; unsigned unk0740; unsigned unk0744; unsigned unk0748; unsigned unk074C; unsigned unk0750; unsigned unk0754; unsigned unk0758; unsigned unk075C; unsigned unk0760; unsigned unk0764; unsigned unk0768; unsigned unk076C; unsigned unk0770; unsigned unk0774; unsigned unk0778; unsigned unk077C; unsigned unk0780; unsigned unk0784; unsigned unk0788; unsigned unk078C; unsigned unk0790; unsigned unk0794; unsigned unk0798; unsigned unk079C; unsigned unk07A0; unsigned unk07A4; unsigned unk07A8; unsigned unk07AC; unsigned unk07B0; unsigned unk07B4; unsigned unk07B8; unsigned unk07BC; unsigned unk07C0; unsigned unk07C4; unsigned unk07C8; unsigned unk07CC; unsigned unk07D0; unsigned unk07D4; unsigned unk07D8; unsigned unk07DC; unsigned unk07E0; unsigned unk07E4; unsigned unk07E8; unsigned unk07EC; unsigned unk07F0; unsigned unk07F4; unsigned unk07F8; unsigned unk07FC; unsigned unk0800; unsigned unk0804; unsigned unk0808; unsigned unk080C; unsigned unk0810; unsigned unk0814; unsigned unk0818; unsigned unk081C; unsigned unk0820; unsigned unk0824; unsigned unk0828; unsigned unk082C; unsigned unk0830; unsigned unk0834; unsigned unk0838; unsigned unk083C; unsigned unk0840; unsigned unk0844; unsigned unk0848; unsigned unk084C; unsigned unk0850; unsigned unk0854; unsigned unk0858; unsigned unk085C; unsigned unk0860; unsigned unk0864; unsigned unk0868; unsigned unk086C; unsigned unk0870; unsigned unk0874; unsigned unk0878; unsigned unk087C; unsigned unk0880; unsigned unk0884; unsigned unk0888; unsigned unk088C; unsigned unk0890; unsigned unk0894; unsigned unk0898; unsigned unk089C; unsigned unk08A0; unsigned unk08A4; unsigned unk08A8; unsigned unk08AC; unsigned unk08B0; unsigned unk08B4; unsigned unk08B8; unsigned unk08BC; unsigned unk08C0; unsigned unk08C4; unsigned unk08C8; unsigned unk08CC; unsigned unk08D0; unsigned unk08D4; unsigned unk08D8; unsigned unk08DC; unsigned unk08E0; unsigned unk08E4; unsigned unk08E8; unsigned unk08EC; unsigned unk08F0; unsigned unk08F4; unsigned unk08F8; unsigned unk08FC; unsigned unk0900; unsigned unk0904; unsigned unk0908; unsigned unk090C; unsigned unk0910; unsigned unk0914; unsigned unk0918; unsigned unk091C; unsigned unk0920; unsigned unk0924; unsigned unk0928; unsigned unk092C; unsigned unk0930; unsigned unk0934; unsigned unk0938; unsigned unk093C; unsigned unk0940; unsigned unk0944; unsigned unk0948; unsigned unk094C; unsigned unk0950; unsigned unk0954; unsigned unk0958; unsigned unk095C; unsigned unk0960; unsigned unk0964; unsigned unk0968; unsigned unk096C; unsigned unk0970; unsigned unk0974; unsigned unk0978; unsigned unk097C; unsigned unk0980; unsigned unk0984; unsigned unk0988; unsigned unk098C; unsigned unk0990; unsigned unk0994; unsigned unk0998; unsigned unk099C; unsigned unk09A0; unsigned unk09A4; unsigned unk09A8; unsigned unk09AC; unsigned unk09B0; unsigned unk09B4; unsigned unk09B8; unsigned unk09BC; unsigned unk09C0; unsigned unk09C4; unsigned unk09C8; unsigned unk09CC; unsigned unk09D0; unsigned unk09D4; unsigned unk09D8; unsigned unk09DC; unsigned unk09E0; unsigned unk09E4; unsigned unk09E8; unsigned unk09EC; unsigned unk09F0; unsigned unk09F4; unsigned unk09F8; unsigned unk09FC; unsigned unk0A00; unsigned unk0A04; unsigned unk0A08; unsigned unk0A0C; unsigned unk0A10; unsigned unk0A14; unsigned unk0A18; unsigned unk0A1C; unsigned unk0A20; unsigned unk0A24; unsigned unk0A28; unsigned unk0A2C; unsigned unk0A30; unsigned unk0A34; unsigned unk0A38; unsigned unk0A3C; unsigned unk0A40; unsigned unk0A44; unsigned unk0A48; unsigned unk0A4C; unsigned unk0A50; unsigned unk0A54; unsigned unk0A58; unsigned unk0A5C; unsigned unk0A60; unsigned unk0A64; unsigned unk0A68; unsigned unk0A6C; unsigned unk0A70; unsigned unk0A74; unsigned unk0A78; unsigned unk0A7C; unsigned unk0A80; unsigned unk0A84; unsigned unk0A88; unsigned unk0A8C; unsigned unk0A90; unsigned unk0A94; unsigned unk0A98; unsigned unk0A9C; unsigned unk0AA0; unsigned unk0AA4; unsigned unk0AA8; unsigned unk0AAC; unsigned unk0AB0; unsigned unk0AB4; unsigned unk0AB8; unsigned unk0ABC; unsigned unk0AC0; unsigned unk0AC4; unsigned unk0AC8; unsigned unk0ACC; unsigned unk0AD0; unsigned unk0AD4; unsigned unk0AD8; unsigned unk0ADC; unsigned unk0AE0; unsigned unk0AE4; unsigned unk0AE8; unsigned unk0AEC; unsigned unk0AF0; unsigned unk0AF4; unsigned unk0AF8; unsigned unk0AFC; unsigned unk0B00; unsigned unk0B04; unsigned unk0B08; unsigned unk0B0C; unsigned unk0B10; unsigned unk0B14; unsigned unk0B18; unsigned unk0B1C; unsigned unk0B20; unsigned unk0B24; unsigned unk0B28; unsigned unk0B2C; unsigned unk0B30; unsigned unk0B34; unsigned unk0B38; unsigned unk0B3C; unsigned unk0B40; unsigned unk0B44; unsigned unk0B48; unsigned unk0B4C; unsigned unk0B50; unsigned unk0B54; unsigned unk0B58; unsigned unk0B5C; unsigned unk0B60; unsigned unk0B64; unsigned unk0B68; unsigned unk0B6C; unsigned unk0B70; unsigned unk0B74; unsigned unk0B78; unsigned unk0B7C; unsigned unk0B80; unsigned unk0B84; unsigned unk0B88; unsigned unk0B8C; unsigned unk0B90; unsigned unk0B94; unsigned unk0B98; unsigned unk0B9C; unsigned unk0BA0; unsigned unk0BA4; unsigned unk0BA8; unsigned unk0BAC; unsigned unk0BB0; unsigned unk0BB4; unsigned unk0BB8; unsigned unk0BBC; unsigned unk0BC0; unsigned unk0BC4; unsigned unk0BC8; unsigned unk0BCC; unsigned unk0BD0; unsigned unk0BD4; unsigned unk0BD8; unsigned unk0BDC; unsigned unk0BE0; unsigned unk0BE4; unsigned unk0BE8; unsigned unk0BEC; unsigned unk0BF0; unsigned unk0BF4; unsigned unk0BF8; unsigned unk0BFC; unsigned unk0C00; unsigned unk0C04; unsigned unk0C08; unsigned unk0C0C; unsigned unk0C10; unsigned unk0C14; unsigned unk0C18; unsigned unk0C1C; unsigned unk0C20; unsigned unk0C24; unsigned unk0C28; unsigned unk0C2C; unsigned unk0C30; unsigned unk0C34; unsigned unk0C38; unsigned unk0C3C; unsigned unk0C40; unsigned unk0C44; unsigned unk0C48; unsigned unk0C4C; unsigned unk0C50; unsigned unk0C54; unsigned unk0C58; unsigned unk0C5C; unsigned unk0C60; unsigned unk0C64; unsigned unk0C68; unsigned unk0C6C; unsigned unk0C70; unsigned unk0C74; unsigned unk0C78; unsigned unk0C7C; unsigned unk0C80; unsigned unk0C84; unsigned unk0C88; unsigned unk0C8C; unsigned unk0C90; unsigned unk0C94; unsigned unk0C98; unsigned unk0C9C; unsigned unk0CA0; unsigned unk0CA4; unsigned unk0CA8; unsigned unk0CAC; unsigned unk0CB0; unsigned unk0CB4; unsigned unk0CB8; unsigned unk0CBC; unsigned unk0CC0; unsigned unk0CC4; unsigned unk0CC8; unsigned unk0CCC; unsigned unk0CD0; unsigned unk0CD4; unsigned unk0CD8; unsigned unk0CDC; unsigned unk0CE0; unsigned unk0CE4; unsigned unk0CE8; unsigned unk0CEC; unsigned unk0CF0; unsigned unk0CF4; unsigned unk0CF8; unsigned unk0CFC; unsigned unk0D00; unsigned unk0D04; unsigned unk0D08; unsigned unk0D0C; unsigned unk0D10; unsigned unk0D14; unsigned unk0D18; unsigned unk0D1C; unsigned unk0D20; unsigned unk0D24; unsigned unk0D28; unsigned unk0D2C; unsigned unk0D30; unsigned unk0D34; unsigned unk0D38; unsigned unk0D3C; unsigned unk0D40; unsigned unk0D44; unsigned unk0D48; unsigned unk0D4C; unsigned unk0D50; unsigned unk0D54; unsigned unk0D58; unsigned unk0D5C; unsigned unk0D60; unsigned unk0D64; unsigned unk0D68; unsigned unk0D6C; unsigned unk0D70; unsigned unk0D74; unsigned unk0D78; unsigned unk0D7C; unsigned unk0D80; unsigned unk0D84; unsigned unk0D88; unsigned unk0D8C; unsigned unk0D90; unsigned unk0D94; unsigned unk0D98; unsigned unk0D9C; unsigned unk0DA0; unsigned unk0DA4; unsigned unk0DA8; unsigned unk0DAC; unsigned unk0DB0; unsigned unk0DB4; unsigned unk0DB8; unsigned unk0DBC; unsigned unk0DC0; unsigned unk0DC4; unsigned unk0DC8; unsigned unk0DCC; unsigned unk0DD0; unsigned unk0DD4; unsigned unk0DD8; unsigned unk0DDC; unsigned unk0DE0; unsigned unk0DE4; unsigned unk0DE8; unsigned unk0DEC; unsigned unk0DF0; unsigned unk0DF4; unsigned unk0DF8; unsigned unk0DFC; unsigned unk0E00; unsigned unk0E04; unsigned unk0E08; unsigned unk0E0C; unsigned unk0E10; unsigned unk0E14; unsigned unk0E18; unsigned unk0E1C; unsigned unk0E20; unsigned unk0E24; unsigned unk0E28; unsigned unk0E2C; unsigned unk0E30; unsigned unk0E34; unsigned unk0E38; unsigned unk0E3C; unsigned unk0E40; unsigned unk0E44; unsigned unk0E48; unsigned unk0E4C; unsigned unk0E50; unsigned unk0E54; unsigned unk0E58; unsigned unk0E5C; unsigned unk0E60; unsigned unk0E64; unsigned unk0E68; unsigned unk0E6C; unsigned unk0E70; unsigned unk0E74; unsigned unk0E78; unsigned unk0E7C; unsigned unk0E80; unsigned unk0E84; unsigned unk0E88; unsigned unk0E8C; unsigned unk0E90; unsigned unk0E94; unsigned unk0E98; unsigned unk0E9C; unsigned unk0EA0; unsigned unk0EA4; unsigned unk0EA8; unsigned unk0EAC; unsigned unk0EB0; unsigned unk0EB4; unsigned unk0EB8; unsigned unk0EBC; unsigned unk0EC0; unsigned unk0EC4; unsigned unk0EC8; unsigned unk0ECC; unsigned unk0ED0; unsigned unk0ED4; unsigned unk0ED8; unsigned unk0EDC; unsigned unk0EE0; unsigned unk0EE4; unsigned unk0EE8; unsigned unk0EEC; unsigned unk0EF0; unsigned unk0EF4; unsigned unk0EF8; unsigned unk0EFC; unsigned unk0F00; unsigned unk0F04; unsigned unk0F08; unsigned unk0F0C; unsigned unk0F10; unsigned unk0F14; unsigned unk0F18; unsigned unk0F1C; unsigned unk0F20; unsigned unk0F24; unsigned unk0F28; unsigned unk0F2C; unsigned unk0F30; unsigned unk0F34; unsigned unk0F38; unsigned unk0F3C; unsigned unk0F40; unsigned unk0F44; unsigned unk0F48; unsigned unk0F4C; unsigned unk0F50; unsigned unk0F54; unsigned unk0F58; unsigned unk0F5C; unsigned unk0F60; unsigned unk0F64; unsigned unk0F68; unsigned unk0F6C; unsigned unk0F70; unsigned unk0F74; unsigned unk0F78; unsigned unk0F7C; unsigned unk0F80; unsigned unk0F84; unsigned unk0F88; unsigned unk0F8C; unsigned unk0F90; unsigned unk0F94; unsigned unk0F98; unsigned unk0F9C; unsigned unk0FA0; unsigned unk0FA4; unsigned unk0FA8; unsigned unk0FAC; unsigned unk0FB0; unsigned unk0FB4; unsigned unk0FB8; unsigned unk0FBC; unsigned unk0FC0; unsigned unk0FC4; unsigned unk0FC8; unsigned unk0FCC; unsigned unk0FD0; unsigned unk0FD4; unsigned unk0FD8; unsigned unk0FDC; unsigned unk0FE0; unsigned unk0FE4; unsigned unk0FE8; unsigned unk0FEC; unsigned unk0FF0; unsigned unk0FF4; unsigned unk0FF8; unsigned unk0FFC; unsigned unk1000; unsigned unk1004; unsigned unk1008; unsigned unk100C; unsigned unk1010; unsigned unk1014; unsigned unk1018; unsigned unk101C; unsigned unk1020; unsigned unk1024; unsigned unk1028; unsigned unk102C; unsigned unk1030; unsigned unk1034; unsigned unk1038; unsigned unk103C; unsigned unk1040; unsigned unk1044; unsigned unk1048; unsigned unk104C; unsigned unk1050; unsigned unk1054; unsigned unk1058; unsigned unk105C; unsigned unk1060; unsigned unk1064; unsigned unk1068; unsigned unk106C; unsigned unk1070; unsigned unk1074; unsigned unk1078; unsigned unk107C; unsigned unk1080; unsigned unk1084; unsigned unk1088; unsigned unk108C; unsigned unk1090; unsigned unk1094; unsigned unk1098; unsigned unk109C; unsigned unk10A0; unsigned unk10A4; unsigned unk10A8; unsigned unk10AC; unsigned unk10B0; unsigned unk10B4; unsigned unk10B8; unsigned unk10BC; unsigned unk10C0; unsigned unk10C4; unsigned unk10C8; unsigned unk10CC; unsigned unk10D0; unsigned unk10D4; unsigned unk10D8; unsigned unk10DC; unsigned unk10E0; unsigned unk10E4; unsigned unk10E8; unsigned unk10EC; unsigned unk10F0; unsigned unk10F4; unsigned unk10F8; unsigned unk10FC; unsigned unk1100; unsigned unk1104; unsigned unk1108; unsigned unk110C; unsigned unk1110; unsigned unk1114; unsigned unk1118; unsigned unk111C; unsigned unk1120; unsigned unk1124; unsigned unk1128; unsigned unk112C; unsigned unk1130; unsigned unk1134; unsigned unk1138; unsigned unk113C; unsigned unk1140; unsigned unk1144; unsigned unk1148; unsigned unk114C; unsigned unk1150; unsigned unk1154; unsigned unk1158; unsigned unk115C; unsigned unk1160; unsigned unk1164; unsigned unk1168; unsigned unk116C; unsigned unk1170; unsigned unk1174; unsigned unk1178; unsigned unk117C; unsigned unk1180; unsigned unk1184; unsigned unk1188; unsigned unk118C; unsigned unk1190; unsigned unk1194; unsigned unk1198; unsigned unk119C; unsigned unk11A0; unsigned unk11A4; unsigned unk11A8; unsigned unk11AC; unsigned unk11B0; unsigned unk11B4; unsigned unk11B8; unsigned unk11BC; unsigned unk11C0; unsigned unk11C4; unsigned unk11C8; unsigned unk11CC; unsigned unk11D0; unsigned unk11D4; unsigned unk11D8; unsigned unk11DC; unsigned unk11E0; unsigned unk11E4; unsigned unk11E8; unsigned unk11EC; unsigned unk11F0; unsigned unk11F4; unsigned unk11F8; unsigned unk11FC; unsigned unk1200; unsigned unk1204; unsigned unk1208; unsigned unk120C; unsigned unk1210; unsigned unk1214; unsigned unk1218; unsigned unk121C; unsigned unk1220; unsigned unk1224; unsigned unk1228; unsigned unk122C; unsigned unk1230; unsigned unk1234; unsigned unk1238; unsigned unk123C; unsigned unk1240; unsigned unk1244; unsigned unk1248; unsigned unk124C; unsigned unk1250; unsigned unk1254; unsigned unk1258; unsigned unk125C; unsigned unk1260; unsigned unk1264; unsigned unk1268; unsigned unk126C; unsigned unk1270; unsigned unk1274; unsigned unk1278; unsigned unk127C; unsigned unk1280; unsigned unk1284; unsigned unk1288; unsigned unk128C; unsigned unk1290; unsigned unk1294; unsigned unk1298; unsigned unk129C; unsigned unk12A0; unsigned unk12A4; unsigned unk12A8; unsigned unk12AC; unsigned unk12B0; unsigned unk12B4; unsigned unk12B8; unsigned unk12BC; unsigned unk12C0; unsigned unk12C4; unsigned unk12C8; unsigned unk12CC; unsigned unk12D0; unsigned unk12D4; unsigned unk12D8; unsigned unk12DC; unsigned unk12E0; unsigned unk12E4; unsigned unk12E8; unsigned unk12EC; unsigned unk12F0; unsigned unk12F4; unsigned unk12F8; unsigned unk12FC; unsigned unk1300; unsigned unk1304; unsigned unk1308; unsigned unk130C; unsigned unk1310; unsigned unk1314; unsigned unk1318; unsigned unk131C; unsigned unk1320; unsigned unk1324; unsigned unk1328; unsigned unk132C; unsigned unk1330; unsigned unk1334; unsigned unk1338; unsigned unk133C; unsigned unk1340; unsigned unk1344; unsigned unk1348; unsigned unk134C; unsigned unk1350; unsigned unk1354; unsigned unk1358; unsigned unk135C; unsigned unk1360; unsigned unk1364; unsigned unk1368; unsigned unk136C; unsigned unk1370; unsigned unk1374; unsigned unk1378; unsigned unk137C; unsigned unk1380; unsigned unk1384; unsigned unk1388; unsigned unk138C; unsigned unk1390; unsigned unk1394; unsigned unk1398; unsigned unk139C; unsigned unk13A0; unsigned unk13A4; unsigned unk13A8; unsigned unk13AC; unsigned unk13B0; unsigned unk13B4; unsigned unk13B8; unsigned unk13BC; unsigned unk13C0; unsigned unk13C4; unsigned unk13C8; unsigned unk13CC; unsigned unk13D0; unsigned unk13D4; unsigned unk13D8; unsigned unk13DC; unsigned unk13E0; unsigned unk13E4; unsigned unk13E8; unsigned unk13EC; unsigned unk13F0; unsigned unk13F4; unsigned unk13F8; unsigned unk13FC; unsigned unk1400; unsigned unk1404; unsigned unk1408; unsigned unk140C; unsigned unk1410; unsigned unk1414; unsigned unk1418; unsigned unk141C; unsigned unk1420; unsigned unk1424; unsigned unk1428; unsigned unk142C; unsigned unk1430; unsigned unk1434; unsigned unk1438; unsigned unk143C; unsigned unk1440; unsigned unk1444; unsigned unk1448; unsigned unk144C; unsigned unk1450; unsigned unk1454; unsigned unk1458; unsigned unk145C; unsigned unk1460; unsigned unk1464; unsigned unk1468; unsigned unk146C; unsigned unk1470; unsigned unk1474; unsigned unk1478; unsigned unk147C; unsigned unk1480; unsigned unk1484; unsigned unk1488; unsigned unk148C; unsigned unk1490; unsigned unk1494; unsigned unk1498; unsigned unk149C; unsigned unk14A0; unsigned unk14A4; unsigned unk14A8; unsigned unk14AC; unsigned unk14B0; unsigned unk14B4; unsigned unk14B8; unsigned unk14BC; unsigned unk14C0; unsigned unk14C4; unsigned unk14C8; unsigned unk14CC; unsigned unk14D0; unsigned unk14D4; unsigned unk14D8; unsigned unk14DC; unsigned unk14E0; unsigned unk14E4; unsigned unk14E8; unsigned unk14EC; unsigned unk14F0; unsigned unk14F4; unsigned unk14F8; unsigned unk14FC; unsigned unk1500; unsigned unk1504; unsigned unk1508; unsigned unk150C; unsigned unk1510; unsigned unk1514; unsigned unk1518; unsigned unk151C; unsigned unk1520; unsigned unk1524; unsigned unk1528; unsigned unk152C; unsigned unk1530; unsigned unk1534; unsigned unk1538; unsigned unk153C; unsigned unk1540; unsigned unk1544; unsigned unk1548; unsigned unk154C; unsigned unk1550; unsigned unk1554; unsigned unk1558; unsigned unk155C; unsigned unk1560; unsigned unk1564; unsigned unk1568; unsigned unk156C; unsigned unk1570; unsigned unk1574; unsigned unk1578; unsigned unk157C; unsigned unk1580; unsigned unk1584; unsigned unk1588; unsigned unk158C; unsigned unk1590; unsigned unk1594; unsigned unk1598; unsigned unk159C; unsigned unk15A0; unsigned unk15A4; unsigned unk15A8; unsigned unk15AC; unsigned unk15B0; unsigned unk15B4; unsigned unk15B8; unsigned unk15BC; unsigned unk15C0; unsigned unk15C4; unsigned unk15C8; unsigned unk15CC; unsigned unk15D0; unsigned unk15D4; unsigned unk15D8; unsigned unk15DC; unsigned unk15E0; unsigned unk15E4; unsigned unk15E8; unsigned unk15EC; unsigned unk15F0; unsigned unk15F4; unsigned unk15F8; unsigned unk15FC; unsigned unk1600; unsigned unk1604; unsigned unk1608; unsigned unk160C; unsigned unk1610; unsigned unk1614; unsigned unk1618; unsigned unk161C; unsigned unk1620; unsigned unk1624; unsigned unk1628; unsigned unk162C; unsigned unk1630; unsigned unk1634; unsigned unk1638; unsigned unk163C; unsigned unk1640; unsigned unk1644; unsigned unk1648; unsigned unk164C; unsigned unk1650; unsigned unk1654; unsigned unk1658; unsigned unk165C; unsigned unk1660; unsigned unk1664; unsigned unk1668; unsigned unk166C; unsigned unk1670; unsigned unk1674; unsigned unk1678; unsigned unk167C; unsigned unk1680; unsigned unk1684; unsigned unk1688; unsigned unk168C; unsigned unk1690; unsigned unk1694; unsigned unk1698; unsigned unk169C; unsigned unk16A0; unsigned unk16A4; unsigned unk16A8; unsigned unk16AC; unsigned unk16B0; unsigned unk16B4; unsigned unk16B8; unsigned unk16BC; unsigned unk16C0; unsigned unk16C4; unsigned unk16C8; unsigned unk16CC; unsigned unk16D0; unsigned unk16D4; unsigned unk16D8; unsigned unk16DC; unsigned unk16E0; unsigned unk16E4; unsigned unk16E8; unsigned unk16EC; unsigned unk16F0; unsigned unk16F4; unsigned unk16F8; unsigned unk16FC; unsigned unk1700; unsigned unk1704; unsigned unk1708; unsigned unk170C; unsigned unk1710; unsigned unk1714; unsigned unk1718; unsigned unk171C; unsigned unk1720; unsigned unk1724; unsigned unk1728; unsigned unk172C; unsigned unk1730; unsigned unk1734; unsigned unk1738; unsigned unk173C; unsigned unk1740; unsigned unk1744; unsigned unk1748; unsigned unk174C; unsigned unk1750; unsigned unk1754; unsigned unk1758; unsigned unk175C; unsigned unk1760; unsigned unk1764; unsigned unk1768; unsigned unk176C; unsigned unk1770; unsigned unk1774; unsigned unk1778; unsigned unk177C; unsigned unk1780; unsigned unk1784; unsigned unk1788; unsigned unk178C; unsigned unk1790; unsigned unk1794; unsigned unk1798; unsigned unk179C; unsigned unk17A0; unsigned unk17A4; unsigned unk17A8; unsigned unk17AC; unsigned unk17B0; unsigned unk17B4; unsigned unk17B8; unsigned unk17BC; unsigned unk17C0; unsigned unk17C4; unsigned unk17C8; unsigned unk17CC; unsigned unk17D0; unsigned unk17D4; unsigned unk17D8; unsigned unk17DC; unsigned unk17E0; unsigned unk17E4; unsigned unk17E8; unsigned unk17EC; unsigned unk17F0; unsigned unk17F4; unsigned unk17F8; unsigned unk17FC; unsigned unk1800; unsigned unk1804; unsigned unk1808; unsigned unk180C; unsigned unk1810; unsigned unk1814; unsigned unk1818; unsigned unk181C; unsigned unk1820; unsigned unk1824; unsigned unk1828; unsigned unk182C; unsigned unk1830; unsigned unk1834; unsigned unk1838; unsigned unk183C; unsigned unk1840; unsigned unk1844; unsigned unk1848; unsigned unk184C; unsigned unk1850; unsigned unk1854; unsigned unk1858; unsigned unk185C; unsigned unk1860; unsigned unk1864; unsigned unk1868; unsigned unk186C; unsigned unk1870; unsigned unk1874; unsigned unk1878; unsigned unk187C; unsigned unk1880; unsigned unk1884; unsigned unk1888; unsigned unk188C; unsigned unk1890; unsigned unk1894; unsigned unk1898; unsigned unk189C; unsigned unk18A0; unsigned unk18A4; unsigned unk18A8; unsigned unk18AC; unsigned unk18B0; unsigned unk18B4; unsigned unk18B8; unsigned unk18BC; unsigned unk18C0; unsigned unk18C4; unsigned unk18C8; unsigned unk18CC; unsigned unk18D0; unsigned unk18D4; unsigned unk18D8; unsigned unk18DC; unsigned unk18E0; unsigned unk18E4; unsigned unk18E8; unsigned unk18EC; unsigned unk18F0; unsigned unk18F4; unsigned unk18F8; unsigned unk18FC; unsigned unk1900; unsigned unk1904; unsigned unk1908; unsigned unk190C; unsigned unk1910; unsigned unk1914; unsigned unk1918; unsigned unk191C; unsigned unk1920; unsigned unk1924; unsigned unk1928; unsigned unk192C; unsigned unk1930; unsigned unk1934; unsigned unk1938; unsigned unk193C; unsigned unk1940; unsigned unk1944; unsigned unk1948; unsigned unk194C; unsigned unk1950; unsigned unk1954; unsigned unk1958; unsigned unk195C; unsigned unk1960; unsigned unk1964; unsigned unk1968; unsigned unk196C; unsigned unk1970; unsigned unk1974; unsigned unk1978; unsigned unk197C; unsigned unk1980; unsigned unk1984; unsigned unk1988; unsigned unk198C; unsigned unk1990; unsigned unk1994; unsigned unk1998; unsigned unk199C; unsigned unk19A0; unsigned unk19A4; unsigned unk19A8; unsigned unk19AC; unsigned unk19B0; unsigned unk19B4; unsigned unk19B8; unsigned unk19BC; unsigned unk19C0; unsigned unk19C4; unsigned unk19C8; unsigned unk19CC; unsigned unk19D0; unsigned unk19D4; unsigned unk19D8; unsigned unk19DC; unsigned unk19E0; unsigned unk19E4; unsigned unk19E8; unsigned unk19EC; unsigned unk19F0; unsigned unk19F4; unsigned unk19F8; unsigned unk19FC; unsigned unk1A00; unsigned unk1A04; unsigned unk1A08; unsigned unk1A0C; unsigned unk1A10; unsigned unk1A14; unsigned unk1A18; unsigned unk1A1C; unsigned unk1A20; unsigned unk1A24; unsigned unk1A28; unsigned unk1A2C; unsigned unk1A30; unsigned unk1A34; unsigned unk1A38; unsigned unk1A3C; unsigned unk1A40; unsigned unk1A44; unsigned unk1A48; unsigned unk1A4C; unsigned unk1A50; unsigned unk1A54; unsigned unk1A58; unsigned unk1A5C; unsigned unk1A60; unsigned unk1A64; unsigned unk1A68; unsigned unk1A6C; unsigned unk1A70; unsigned unk1A74; unsigned unk1A78; unsigned unk1A7C; unsigned unk1A80; unsigned unk1A84; unsigned unk1A88; unsigned unk1A8C; unsigned unk1A90; unsigned unk1A94; unsigned unk1A98; unsigned unk1A9C; unsigned unk1AA0; unsigned unk1AA4; unsigned unk1AA8; unsigned unk1AAC; unsigned unk1AB0; unsigned unk1AB4; unsigned unk1AB8; unsigned unk1ABC; unsigned unk1AC0; unsigned unk1AC4; unsigned unk1AC8; unsigned unk1ACC; unsigned unk1AD0; unsigned unk1AD4; unsigned unk1AD8; unsigned unk1ADC; unsigned unk1AE0; unsigned unk1AE4; unsigned unk1AE8; unsigned unk1AEC; unsigned unk1AF0; unsigned unk1AF4; unsigned unk1AF8; unsigned unk1AFC; unsigned unk1B00; unsigned unk1B04; unsigned unk1B08; unsigned unk1B0C; unsigned unk1B10; unsigned unk1B14; unsigned unk1B18; unsigned unk1B1C; unsigned unk1B20; unsigned unk1B24; unsigned unk1B28; unsigned unk1B2C; unsigned unk1B30; unsigned unk1B34; unsigned unk1B38; unsigned unk1B3C; unsigned unk1B40; unsigned unk1B44; unsigned unk1B48; unsigned unk1B4C; unsigned unk1B50; unsigned unk1B54; unsigned unk1B58; unsigned unk1B5C; unsigned unk1B60; unsigned unk1B64; unsigned unk1B68; unsigned unk1B6C; unsigned unk1B70; unsigned unk1B74; unsigned unk1B78; unsigned unk1B7C; unsigned unk1B80; unsigned unk1B84; unsigned unk1B88; unsigned unk1B8C; unsigned unk1B90; unsigned unk1B94; unsigned unk1B98; unsigned unk1B9C; unsigned unk1BA0; unsigned unk1BA4; unsigned unk1BA8; unsigned unk1BAC; unsigned unk1BB0; unsigned unk1BB4; unsigned unk1BB8; unsigned unk1BBC; unsigned unk1BC0; unsigned unk1BC4; unsigned unk1BC8; unsigned unk1BCC; unsigned unk1BD0; unsigned unk1BD4; unsigned unk1BD8; unsigned unk1BDC; unsigned unk1BE0; unsigned unk1BE4; unsigned unk1BE8; unsigned unk1BEC; unsigned unk1BF0; unsigned unk1BF4; unsigned unk1BF8; unsigned unk1BFC; unsigned unk1C00; unsigned unk1C04; unsigned unk1C08; unsigned unk1C0C; unsigned unk1C10; unsigned unk1C14; unsigned unk1C18; unsigned unk1C1C; unsigned unk1C20; unsigned unk1C24; unsigned unk1C28; unsigned unk1C2C; unsigned unk1C30; unsigned unk1C34; unsigned unk1C38; unsigned unk1C3C; unsigned unk1C40; unsigned unk1C44; unsigned unk1C48; unsigned unk1C4C; unsigned unk1C50; unsigned unk1C54; unsigned unk1C58; unsigned unk1C5C; unsigned unk1C60; unsigned unk1C64; unsigned unk1C68; unsigned unk1C6C; unsigned unk1C70; unsigned unk1C74; unsigned unk1C78; unsigned unk1C7C; unsigned unk1C80; unsigned unk1C84; unsigned unk1C88; unsigned unk1C8C; unsigned unk1C90; unsigned unk1C94; unsigned unk1C98; unsigned unk1C9C; unsigned unk1CA0; unsigned unk1CA4; unsigned unk1CA8; unsigned unk1CAC; unsigned unk1CB0; unsigned unk1CB4; unsigned unk1CB8; unsigned unk1CBC; unsigned unk1CC0; unsigned unk1CC4; unsigned unk1CC8; unsigned unk1CCC; unsigned unk1CD0; unsigned unk1CD4; unsigned unk1CD8; unsigned unk1CDC; unsigned unk1CE0; unsigned unk1CE4; unsigned unk1CE8; unsigned unk1CEC; unsigned unk1CF0; unsigned unk1CF4; unsigned unk1CF8; unsigned unk1CFC; unsigned unk1D00; unsigned unk1D04; unsigned unk1D08; unsigned unk1D0C; unsigned unk1D10; unsigned unk1D14; unsigned unk1D18; unsigned unk1D1C; unsigned unk1D20; unsigned unk1D24; unsigned unk1D28; unsigned unk1D2C; unsigned unk1D30; unsigned unk1D34; unsigned unk1D38; unsigned unk1D3C; unsigned unk1D40; unsigned unk1D44; unsigned unk1D48; unsigned unk1D4C; unsigned unk1D50; unsigned unk1D54; unsigned unk1D58; unsigned unk1D5C; unsigned unk1D60; unsigned unk1D64; unsigned unk1D68; unsigned unk1D6C; unsigned unk1D70; unsigned unk1D74; unsigned unk1D78; unsigned unk1D7C; unsigned unk1D80; unsigned unk1D84; unsigned unk1D88; unsigned unk1D8C; unsigned unk1D90; unsigned unk1D94; unsigned unk1D98; unsigned unk1D9C; unsigned unk1DA0; unsigned unk1DA4; unsigned unk1DA8; unsigned unk1DAC; unsigned unk1DB0; unsigned unk1DB4; unsigned unk1DB8; unsigned unk1DBC; unsigned unk1DC0; unsigned unk1DC4; unsigned unk1DC8; unsigned unk1DCC; unsigned unk1DD0; unsigned unk1DD4; unsigned unk1DD8; unsigned unk1DDC; unsigned unk1DE0; unsigned unk1DE4; unsigned unk1DE8; unsigned unk1DEC; unsigned unk1DF0; unsigned unk1DF4; unsigned unk1DF8; unsigned unk1DFC; unsigned unk1E00; unsigned unk1E04; unsigned unk1E08; unsigned unk1E0C; unsigned unk1E10; unsigned unk1E14; unsigned unk1E18; unsigned unk1E1C; unsigned unk1E20; unsigned unk1E24; unsigned unk1E28; unsigned unk1E2C; unsigned unk1E30; unsigned unk1E34; unsigned unk1E38; unsigned unk1E3C; unsigned unk1E40; unsigned unk1E44; unsigned unk1E48; unsigned unk1E4C; unsigned unk1E50; unsigned unk1E54; unsigned unk1E58; unsigned unk1E5C; unsigned unk1E60; unsigned unk1E64; unsigned unk1E68; unsigned unk1E6C; unsigned unk1E70; unsigned unk1E74; unsigned unk1E78; unsigned unk1E7C; unsigned unk1E80; unsigned unk1E84; unsigned unk1E88; unsigned unk1E8C; unsigned unk1E90; unsigned unk1E94; unsigned unk1E98; unsigned unk1E9C; unsigned unk1EA0; unsigned unk1EA4; unsigned unk1EA8; unsigned unk1EAC; unsigned unk1EB0; unsigned unk1EB4; unsigned unk1EB8; unsigned unk1EBC; unsigned unk1EC0; unsigned unk1EC4; unsigned unk1EC8; unsigned unk1ECC; unsigned unk1ED0; unsigned unk1ED4; unsigned unk1ED8; unsigned unk1EDC; unsigned unk1EE0; unsigned unk1EE4; unsigned unk1EE8; unsigned unk1EEC; unsigned unk1EF0; unsigned unk1EF4; unsigned unk1EF8; unsigned unk1EFC; unsigned unk1F00; unsigned unk1F04; unsigned unk1F08; unsigned unk1F0C; unsigned unk1F10; unsigned unk1F14; unsigned unk1F18; unsigned unk1F1C; unsigned unk1F20; unsigned unk1F24; unsigned unk1F28; unsigned unk1F2C; unsigned unk1F30; unsigned unk1F34; unsigned unk1F38; unsigned unk1F3C; unsigned unk1F40; unsigned unk1F44; unsigned unk1F48; unsigned unk1F4C; unsigned unk1F50; unsigned unk1F54; unsigned unk1F58; unsigned unk1F5C; unsigned unk1F60; unsigned unk1F64; unsigned unk1F68; unsigned unk1F6C; unsigned unk1F70; unsigned unk1F74; unsigned unk1F78; unsigned unk1F7C; unsigned unk1F80; unsigned unk1F84; unsigned unk1F88; unsigned unk1F8C; unsigned unk1F90; unsigned unk1F94; unsigned unk1F98; unsigned unk1F9C; unsigned unk1FA0; unsigned unk1FA4; unsigned unk1FA8; unsigned unk1FAC; unsigned unk1FB0; unsigned unk1FB4; unsigned unk1FB8; unsigned unk1FBC; unsigned unk1FC0; unsigned unk1FC4; unsigned unk1FC8; unsigned unk1FCC; unsigned unk1FD0; unsigned unk1FD4; unsigned unk1FD8; unsigned unk1FDC; unsigned unk1FE0; unsigned unk1FE4; unsigned unk1FE8; unsigned unk1FEC; unsigned unk1FF0; unsigned unk1FF4; unsigned unk1FF8; unsigned unk1FFC; unsigned unk2000; unsigned unk2004; unsigned unk2008; unsigned unk200C; unsigned unk2010; unsigned unk2014; unsigned unk2018; unsigned unk201C; unsigned unk2020; unsigned unk2024; unsigned unk2028; unsigned unk202C; unsigned unk2030; unsigned unk2034; unsigned unk2038; unsigned unk203C; unsigned unk2040; unsigned unk2044; unsigned unk2048; unsigned unk204C; unsigned unk2050; unsigned unk2054;
  AStarSearch* FUN_005cc350();
 };
-struct NavMeshSearchClosePoint : AStarSearch { unsigned unk2058; NavMeshSearchClosePoint* FUN_005cdc40(); };
+struct NavMeshSearchClosePoint : AStarSearch { unsigned unk2058; NavMeshSearchClosePoint* Constructor(); };
 // pdb: NavMeshSearchClosePoint::NavMeshSearchClosePoint | NavMeshSearchClosePoint.obj | fnv360_0822_retail, uvref, medium
-NavMeshSearchClosePoint* NavMeshSearchClosePoint::FUN_005cdc40() { FUN_005cc350();vtable=DAT_00e0111c;unk2058=0;return this; }
+NavMeshSearchClosePoint* NavMeshSearchClosePoint::Constructor() { FUN_005cc350();vtable=DAT_00e0111c;unk2058=0;return this; }
 }   // namespace f3m_005cdc40
 
 // @f3 0x005c3820
@@ -5001,11 +5012,11 @@ struct NodeAllocator { void* ScrapHeap_Allocate(unsigned,unsigned); };
 struct NodeOwner {
  unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0C;
  NodeAllocator* allocator;
- void* FUN_005d02f0(unsigned count);
+ void* BSScrapArray__Allocate(unsigned count);
 };
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::_Allocate | NavMeshSearchMaxCost.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* NodeOwner::FUN_005d02f0(unsigned count) {
+void* NodeOwner::BSScrapArray__Allocate(unsigned count) {
  return allocator->ScrapHeap_Allocate(count*20,DAT_00e27ed4);
 }
 }   // namespace f3m_005d02f0
@@ -5075,6 +5086,7 @@ void O5cf590::NavMeshSearchLOS_SetNodeData(D5cf590* dest, M5cf590* mesh, unsigne
 }   // namespace f3m_005cf590
 
 // @f3 0x005c2740
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005c2740 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -5092,15 +5104,15 @@ int unk18;
 Ref reference;void IncRefCount(){reference.Inc();}void DecRefCount(){reference.Dec();}
 };
 struct Entry {void FUN_0044f280(int);};
-void FUN_006e35e0(Entry**);
-struct Owner {int unk00;Entry** entries;int FUN_005c25e0(NiPointer<Thing>);void FUN_0041a520(unsigned,unsigned);void FUN_005c2740(NiPointer<Thing>);};
+void GarbageCollector_Add_4(Entry**);
+struct Owner {int unk00;Entry** entries;int NavMeshArray_GetNavMeshIndex(NiPointer<Thing>);void BSSimpleArray_Remove(unsigned,unsigned);void NavMeshArray_RemoveNavMesh(NiPointer<Thing>);};
 // pdb: NavMeshArray::RemoveNavMesh | NavMeshArray.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apNavMesh
-void Owner::FUN_005c2740(NiPointer<Thing> value){
- int index=FUN_005c25e0(value);
+void Owner::NavMeshArray_RemoveNavMesh(NiPointer<Thing> value){
+ int index=NavMeshArray_GetNavMeshIndex(value);
  if(index!=-1){unsigned offset=index*sizeof(Entry*);
  Entry* entry=*reinterpret_cast<Entry**>(reinterpret_cast<char*>(entries)+offset);
- entry->FUN_0044f280(0);FUN_006e35e0(reinterpret_cast<Entry**>(reinterpret_cast<char*>(entries)+offset));FUN_0041a520(index,1);}
+ entry->FUN_0044f280(0);GarbageCollector_Add_4(reinterpret_cast<Entry**>(reinterpret_cast<char*>(entries)+offset));BSSimpleArray_Remove(index,1);}
 }
 }
 }   // namespace f3m_005c2740
@@ -5135,11 +5147,11 @@ unsigned int FUN_005d3d10_Array::FUN_005d3d10() {
 }   // namespace f3m_005d3d10
 
 // @f3 0x005d3a90
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005d3a90 {
 struct Array5D3A;extern void* DAT_00e01320[];extern void (__thiscall *DAT_00e01328)(Array5D3A*,void*);
-struct Array5D3A {void** table;void* data;unsigned size;unsigned capacity;void FUN_005d3a90();};
-void Array5D3A::FUN_005d3a90(){table=DAT_00e01320;if(data){DAT_00e01328(this,data);data=0;capacity=0;size=0;}}
+struct Array5D3A {void** table;void* data;unsigned size;unsigned capacity;void BSSimpleArray_Destructor_40();};
+void Array5D3A::BSSimpleArray_Destructor_40(){table=DAT_00e01320;if(data){DAT_00e01328(this,data);data=0;capacity=0;size=0;}}
 }   // namespace f3m_005d3a90
 
 // @f3 0x005d3ca0
@@ -5212,15 +5224,16 @@ Vector5C37 Owner5C37::FUN_005c3790(unsigned x,unsigned y){Vector5C37 result;resu
 // @f3 0x005cc720
 namespace f3m_005cc720 {
 namespace MatchCC7 {
-struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Table {void* unk00;void* unk04;void (__stdcall* free)(void*);};extern Table DAT_00e01090;
-struct Owner {Table* table;void* data;unsigned count;unsigned capacity;Owner* FUN_005cc720(unsigned);};
+struct Owner {Table* table;void* data;unsigned count;unsigned capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_38(unsigned);};
 // pdb: BSSimpleArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::`scalar deleting destructor' | NavMeshSearch.obj | fnv360_0822_retail, vtable, medium
-Owner* Owner::FUN_005cc720(unsigned flags){table=&DAT_00e01090;if(data){DAT_00e01090.free(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}
+Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_38(unsigned flags){table=&DAT_00e01090;if(data){DAT_00e01090.free(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_005cc720
 
 // @f3 0x005c8f20
+// name: medium confidence, the symbol link and a separate reading agree
 struct Object34 { virtual void a(); virtual void Destroy(); long references; };
 struct Ref34 {
     Object34* value;
@@ -5448,11 +5461,11 @@ struct Owner34 {
     unsigned int unk1f8;
     unsigned int unk1fc;
     Manager34 manager;
-    void FUN_005c8f20(void*);
+    void NavMeshRender_RemoveDrawOnlyNavMeshes(void*);
 };
 // pdb: NavMeshRender::RemoveDrawOnlyNavMeshes | NavMeshRender.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCell
-void Owner34::FUN_005c8f20(void* argument) {
+void Owner34::NavMeshRender_RemoveDrawOnlyNavMeshes(void* argument) {
     Ref34 object;
     if(manager.FUN_005c8b00(argument,&object.value)) {
         DAT_01074598->SetObject(object.value);
@@ -5475,10 +5488,10 @@ struct Owner61 {
     OwnerVtable61* vtable;
     Entry61* data;
     unsigned int count,capacity;
-    void FUN_005c56d0();
+    void BSSimpleArray_Destructor_28();
 };
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::~BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024> | NavMeshPOVSearch.obj | fnv360_0822_retail, call_seq, medium
-void Owner61::FUN_005c56d0() {
+void Owner61::BSSimpleArray_Destructor_28() {
     vtable=&DAT_00e00eac;
     Entry61* current=data;
     if(current) {
@@ -5504,11 +5517,11 @@ struct Array71 {
     int unk00;
     Item71** data;
     unsigned int count;
-    unsigned int FUN_005c25e0(Smart71 item);
+    unsigned int NavMeshArray_GetNavMeshIndex(Smart71 item);
 };
 // pdb: NavMeshArray::GetNavMeshIndex | NavMeshArray.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNavMesh
-unsigned int Array71::FUN_005c25e0(Smart71 item) {
+unsigned int Array71::NavMeshArray_GetNavMeshIndex(Smart71 item) {
     for(unsigned int index=0;index<count;++index)if(data[index]==item.value)return index;
     return -1;
 }
@@ -5530,30 +5543,30 @@ Owner104* Owner104::FUN_005c3600(){distance=FLT_MAX;unk00=0;unk24=0;return this;
 // @f3 0x005d01d0
 namespace Cleanup110{
 extern int DAT_00e011cc;
-struct Heap110{void FUN_0086ba60(void*);};
+struct Heap110{void MemoryManager_Deallocate(void*);};
 extern Heap110 DAT_01090a78;
 struct Owner110{
  void* vtable;
- void FUN_005cc4f0();
- void* FUN_005d01d0(unsigned int);
+ void NavMeshSearch_Destructor();
+ void* NavMeshSearchMaxCost_ScalarDeletingDestructor(unsigned int);
 };
 // pdb: NavMeshSearchMaxCost::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | fnv360_0822_retail, vtable, high
-void* Owner110::FUN_005d01d0(unsigned int flags){vtable=&DAT_00e011cc;FUN_005cc4f0();if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}
+void* Owner110::NavMeshSearchMaxCost_ScalarDeletingDestructor(unsigned int flags){vtable=&DAT_00e011cc;NavMeshSearch_Destructor();if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 
 // @f3 0x005c4280
-// Proposed name (inferred, medium confidence): FastNavMeshEdgeLocation::operator=
+// name: inferred, medium confidence: FastNavMeshEdgeLocation::operator=
 namespace f3m_005c4280 {
 struct Vec136{unsigned int x,y,z;};
 struct Owner136{
  unsigned int first;unsigned short second,unk06;unsigned int third;Vec136 vector;
- Owner136& FUN_005c4280(const Owner136&);
+ Owner136& FastNavMeshEdgeLocation_OperatorAssign(const Owner136&);
 };
-Owner136& Owner136::FUN_005c4280(const Owner136& other){first=other.first;second=other.second;third=other.third;vector=other.vector;return *this;}
+Owner136& Owner136::FastNavMeshEdgeLocation_OperatorAssign(const Owner136& other){first=other.first;second=other.second;third=other.third;vector=other.vector;return *this;}
 }   // namespace f3m_005c4280
 
 // @f3 0x005d3a30
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00e012f8;
 namespace f3m_005d3a30 {
 extern void (__stdcall *DAT_00e01300)(void*);
@@ -5562,9 +5575,9 @@ struct Buffer137 {
  void* data;
  unsigned int capacity;
  unsigned int length;
- void FUN_005d3a30();
+ void BSSimpleArray_Destructor_38();
 };
-void Buffer137::FUN_005d3a30(){
+void Buffer137::BSSimpleArray_Destructor_38(){
  vtable=&DAT_00e012f8;
  if(data){DAT_00e01300(data);data=0;length=0;capacity=0;}
 }
@@ -5577,7 +5590,7 @@ namespace f3m_005c2f60 {
 struct Owner143{
  virtual void slot00();virtual void* Allocate(unsigned int);virtual void Free(void*);virtual void* Reallocate(void*,unsigned int);
  void* data;unsigned int capacity,count;
- void FUN_005c2800(void*,void*,unsigned int);
+ void BSSimpleArray__MoveItems_4(void*,void*,unsigned int);
  void FUN_005c2f60(unsigned int size,unsigned int length);
 };
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::SetSize | NavMeshBounds.obj | fnv360_0822_retail, call_dedup, low
@@ -5585,7 +5598,7 @@ struct Owner143{
 void Owner143::FUN_005c2f60(unsigned int size,unsigned int length){
  if(data){
   if(length==count)data=Reallocate(data,size);
-  else{void* replacement=Allocate(size);FUN_005c2800(replacement,data,length);Free(data);data=replacement;}
+  else{void* replacement=Allocate(size);BSSimpleArray__MoveItems_4(replacement,data,length);Free(data);data=replacement;}
  }else{void* replacement=Allocate(size);count=size;data=replacement;}
 }
 }   // namespace f3m_005c2f60
@@ -5602,11 +5615,11 @@ unsigned int unk0000; unsigned int unk0004; unsigned int unk0008; unsigned int u
 Settings145* settings; unsigned int unk205c,unk2060,unk2064,unk2068,unk206c,id;
 unsigned short index,unk2076;
 Vec145 position;
-bool FUN_005cc250(const Input145*);
+bool NavMeshSearch_IsGoalNode(const Input145*);
 };
 // pdb: NavMeshSearch::IsGoalNode | NavMeshSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode
-bool Owner145::FUN_005cc250(const Input145* input){
+bool Owner145::NavMeshSearch_IsGoalNode(const Input145* input){
  if(settings&&settings->time>100.0){
   Vec145 origin;origin.x=input->position.x;origin.y=input->position.y;origin.z=input->position.z;
   Vec145 current;current.x=position.x;current.y=position.y;current.z=position.z;
@@ -5623,17 +5636,17 @@ bool Owner145::FUN_005cc250(const Input145* input){
 extern int DAT_00e00ddc;
 namespace f3m_005c3150 {
 extern void (__stdcall *DAT_00e00de4)(void*);
-struct Pool168{void FUN_0086ba60(void*);};
+struct Pool168{void MemoryManager_Deallocate(void*);};
 namespace Heap168{extern Pool168 DAT_01090a78;}
 struct Owner168{
  void* vtable;void* data;unsigned int capacity,length;
- void* FUN_005c3150(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor_28(unsigned int flags);
 };
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::`scalar deleting destructor' | NavMeshBounds.obj | fnv360_0822_retail, vtable, medium
-void* Owner168::FUN_005c3150(unsigned int flags){
+void* Owner168::BSSimpleArray_ScalarDeletingDestructor_28(unsigned int flags){
  vtable=&DAT_00e00ddc;
  if(data){DAT_00e00de4(data);data=0;length=0;capacity=0;}
- if(flags&1)Heap168::DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1)Heap168::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -5643,17 +5656,17 @@ void* Owner168::FUN_005c3150(unsigned int flags){
 extern int DAT_00e00ff4;
 namespace f3m_005c9160 {
 extern void (__stdcall *DAT_00e00ffc)(void*);
-struct Pool170{void FUN_0086ba60(void*);};
+struct Pool170{void MemoryManager_Deallocate(void*);};
 namespace Heap170{extern Pool170 DAT_01090a78;}
 struct Owner170{
  void* vtable;void* data;unsigned int capacity,length;
- void* FUN_005c9160(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor_36(unsigned int flags);
 };
 // pdb: BSSimpleArray<NiColorA,1024>::`scalar deleting destructor' | NavMeshRender.obj | fnv360_0822_retail, vtable, medium
-void* Owner170::FUN_005c9160(unsigned int flags){
+void* Owner170::BSSimpleArray_ScalarDeletingDestructor_36(unsigned int flags){
  vtable=&DAT_00e00ff4;
  if(data){DAT_00e00ffc(data);data=0;length=0;capacity=0;}
- if(flags&1)Heap170::DAT_01090a78.FUN_0086ba60(this);
+ if(flags&1)Heap170::DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -5671,10 +5684,10 @@ struct Owner176 {
     OwnerVtable176* vtable;
     Entry176* data;
     unsigned int count,capacity;
-    void FUN_005c5860();
+    void BSSimpleArray_Destructor_30();
 };
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::~BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024> | NavMeshPOVSearch.obj | fnv360_0822_retail, call_seq, medium
-void Owner176::FUN_005c5860() {
+void Owner176::BSSimpleArray_Destructor_30() {
     vtable=&DAT_00e00ee8;
     Entry176* current=data;
     if(current) {
@@ -5719,20 +5732,20 @@ namespace match5d0360 {
 struct Base5d0360;extern void* DAT_00e01218;extern void* DAT_00e011f0;
 extern void (__thiscall *DAT_00e01220)(Base5d0360*,void*);extern void (__thiscall *DAT_00e011f8)(Base5d0360*,void*);
 struct Base5d0360 {void* vtable;void* data;unsigned count,capacity;~Base5d0360(){vtable=&DAT_00e011f0;if(data){DAT_00e011f8(this,data);data=0;capacity=0;count=0;}}};
-struct Owner5d0360:Base5d0360 {void FUN_005d0360();};
+struct Owner5d0360:Base5d0360 {void BSScrapArray_Destructor_5();};
 struct Cleanup5d0360 {Base5d0360* object;Cleanup5d0360(Base5d0360* p):object(p){object->vtable=&DAT_00e01218;}~Cleanup5d0360(){object->~Base5d0360();}};
 // pdb: BSScrapArray<NavMeshSearchLink,1024>::~BSScrapArray<NavMeshSearchLink,1024> | NavMeshSearchMaxCost.obj | fnv360_0822_debug, call_seq, medium
-void Owner5d0360::FUN_005d0360() {Cleanup5d0360 cleanup(this);if(data){DAT_00e01220(this,data);data=0;capacity=0;count=0;}}
+void Owner5d0360::BSScrapArray_Destructor_5() {Cleanup5d0360 cleanup(this);if(data){DAT_00e01220(this,data);data=0;capacity=0;count=0;}}
 }
 }   // namespace f3m_005d0360
 
 // @f3 0x005dba10
 namespace f3m_005dba10 {
-struct Input5dba {unsigned key;};struct Map5dba{void FUN_00880f70(unsigned,Input5dba*);};
-struct Owner5dba{void**table;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;Map5dba map;void FUN_005db4a0(Input5dba*);void FUN_005dba10(Input5dba*);};
+struct Input5dba {unsigned key;};struct Map5dba{void NiTMapBase_SetAt_11(unsigned,Input5dba*);};
+struct Owner5dba{void**table;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;Map5dba map;void NavMeshInfoMap_AddInfoToCellKeyMap(Input5dba*);void FUN_005dba10(Input5dba*);};
 // pdb: NavMeshInfoMap::AddNavMeshInfo | NavMeshInfoMap.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apNavMeshInfo
-void Owner5dba::FUN_005dba10(Input5dba*input){map.FUN_00880f70(input->key,input);FUN_005db4a0(input);((void(__thiscall*)(Owner5dba*,int))table[50])(this,1);}
+void Owner5dba::FUN_005dba10(Input5dba*input){map.NiTMapBase_SetAt_11(input->key,input);NavMeshInfoMap_AddInfoToCellKeyMap(input);((void(__thiscall*)(Owner5dba*,int))table[50])(this,1);}
 }   // namespace f3m_005dba10
 
 // @f3 0x005cc410
@@ -5761,12 +5774,12 @@ struct SpatialHash
     float extent;            // 0x00
     HashNode* buckets[20];   // 0x04
     unsigned int FUN_005cc130(HashNode* node);
-    void FUN_005cc410(HashNode* node);
+    void AStarQueue_AddNode(HashNode* node);
 };
 
 // pdb: AStarQueue<NavMeshSearchNode,NavMeshSearchLink>::AddNode | NavMeshSearch.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNode
-void SpatialHash::FUN_005cc410(HashNode* node)
+void SpatialHash::AStarQueue_AddNode(HashNode* node)
 {
     HashNode** slot = &buckets[FUN_005cc130(node)];
     if (*slot)
@@ -5903,10 +5916,10 @@ void Array5df9::FUN_005df930(unsigned nextCapacity,unsigned copyCount){if(data){
 namespace f3m_005da2c0 {
 namespace MatchDA2 {
 struct Map {bool FUN_00bea7b0(unsigned,unsigned&);void FUN_00899cf0(unsigned);};
-struct Owner;struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void* unk20;void* unk24;void* unk28;void* unk2c;void* unk30;void* unk34;void* unk38;void* unk3c;void* unk40;void* unk44;void* unk48;void* unk4c;void* unk50;void* unk54;void* unk58;void* unk5c;void* unk60;void* unk64;void* unk68;void* unk6c;void* unk70;void* unk74;void* unk78;void* unk7c;void* unk80;void* unk84;void* unk88;void* unk8c;void* unk90;void* unk94;void* unk98;void* unk9c;void* unka0;void* unka4;void* unka8;void* unkac;void* unkb0;void* unkb4;void* unkb8;void* unkbc;void* unkc0;void* unkc4;void (__thiscall* Update)(Owner*,bool);};struct Owner {Table* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;Map map;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int enabled;void FUN_005d9f90(unsigned);void FUN_005da2c0(unsigned);};
+struct Owner;struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void* unk20;void* unk24;void* unk28;void* unk2c;void* unk30;void* unk34;void* unk38;void* unk3c;void* unk40;void* unk44;void* unk48;void* unk4c;void* unk50;void* unk54;void* unk58;void* unk5c;void* unk60;void* unk64;void* unk68;void* unk6c;void* unk70;void* unk74;void* unk78;void* unk7c;void* unk80;void* unk84;void* unk88;void* unk8c;void* unk90;void* unk94;void* unk98;void* unk9c;void* unka0;void* unka4;void* unka8;void* unkac;void* unkb0;void* unkb4;void* unkb8;void* unkbc;void* unkc0;void* unkc4;void (__thiscall* Update)(Owner*,bool);};struct Owner {Table* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;Map map;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int enabled;void NavMeshInfoMap_RemoveInfoFromCellKeyMap(unsigned);void NavMeshInfoMap_RemoveNavMeshInfo(unsigned);};
 // pdb: NavMeshInfoMap::RemoveNavMeshInfo | NavMeshInfoMap.obj | fnv360_0721_beta, objrun, medium
 // pdb params: auiNavMeshID
-void Owner::FUN_005da2c0(unsigned key){unsigned original=key;unsigned found;if(map.FUN_00bea7b0(original,found)){map.FUN_00899cf0(original);if(enabled)FUN_005d9f90(found);table->Update(this,true);}}
+void Owner::NavMeshInfoMap_RemoveNavMeshInfo(unsigned key){unsigned original=key;unsigned found;if(map.FUN_00bea7b0(original,found)){map.FUN_00899cf0(original);if(enabled)NavMeshInfoMap_RemoveInfoFromCellKeyMap(found);table->Update(this,true);}}
 }
 }   // namespace f3m_005da2c0
 
@@ -5950,9 +5963,9 @@ FUN_005cc670::~FUN_005cc670() {
 // @f3 0x005c26e0
 // Proposed name (inferred, low confidence): NavMeshArray::ReleaseMeshArray
 namespace f3m_005c26e0 {
-void __cdecl FUN_006e35e0(void*);
+void __cdecl GarbageCollector_Add_4(void*);
 struct Owner5c26e0 {void** table;unsigned* data;unsigned count;unsigned capacity;void FUN_00415f50(void*,unsigned);void FUN_005c26e0();};
-void Owner5c26e0::FUN_005c26e0(){for(unsigned i=0;i<count;++i)FUN_006e35e0(&data[i]);if(data){FUN_00415f50(data,count);((void(__thiscall*)(Owner5c26e0*,void*))table[2])(this,data);data=0;capacity=0;count=0;}}
+void Owner5c26e0::FUN_005c26e0(){for(unsigned i=0;i<count;++i)GarbageCollector_Add_4(&data[i]);if(data){FUN_00415f50(data,count);((void(__thiscall*)(Owner5c26e0*,void*))table[2])(this,data);data=0;capacity=0;count=0;}}
 }   // namespace f3m_005c26e0
 
 // @f3 0x005cc3c0
@@ -5993,13 +6006,13 @@ void Manager5cc3c0::FUN_005cc3c0() {
 // @f3 0x005cc6d0
 namespace f3m_005cc6d0 {
 // pdb: BSSimpleArray<NavMeshStaticAvoidNode *,1024>::`scalar deleting destructor' | NavMeshSearch.obj | fnv360_0822_retail, vtable, medium
-namespace N5CC6 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern int DAT_00e010b4;extern void (__stdcall *DAT_00e010bc)(void*);struct Object {void* vtable;void* data;unsigned size;unsigned capacity;void* FUN_005cc6d0(unsigned);};void* Object::FUN_005cc6d0(unsigned mode){vtable=&DAT_00e010b4;if(data){DAT_00e010bc(data);data=0;capacity=0;size=0;}if(mode&1)DAT_01090a78.FUN_0086ba60(this);return this;}}
+namespace N5CC6 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern int DAT_00e010b4;extern void (__stdcall *DAT_00e010bc)(void*);struct Object {void* vtable;void* data;unsigned size;unsigned capacity;void* BSSimpleArray_ScalarDeletingDestructor_37(unsigned);};void* Object::BSSimpleArray_ScalarDeletingDestructor_37(unsigned mode){vtable=&DAT_00e010b4;if(data){DAT_00e010bc(data);data=0;capacity=0;size=0;}if(mode&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}}
 
 }   // namespace f3m_005cc6d0
 
 // @f3 0x005c25b0
 namespace f3m_005c25b0 {
-struct Value5c25{unsigned short first,second;};struct Map5c25{void**table;unsigned hashSize;void**buckets;unsigned count;bool FUN_005bcdd0(unsigned short,Value5c25&);};
+struct Value5c25{unsigned short first,second;};struct Map5c25{void**table;unsigned hashSize;void**buckets;unsigned count;bool NiTMapBase_GetAt_3(unsigned short,Value5c25&);};
 struct Owner5c25{
 int unk00;
 int unk04;
@@ -6035,25 +6048,26 @@ int unk78;
 int unk7C;
 int unk80;
 int unk84;
-Map5c25 map;void NavMesh_CreatePOVs();bool FUN_005c25b0(unsigned short,Value5c25&);};
+Map5c25 map;void NavMesh_CreatePOVs();bool NavMesh_GetPOVForVertex(unsigned short,Value5c25&);};
 // pdb: NavMesh::GetPOVForVertex | NavMesh_Util.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: ausVertex, aRetData
-bool Owner5c25::FUN_005c25b0(unsigned short key,Value5c25&out){if(!map.count)NavMesh_CreatePOVs();return map.FUN_005bcdd0(key,out);}
+bool Owner5c25::NavMesh_GetPOVForVertex(unsigned short key,Value5c25&out){if(!map.count)NavMesh_CreatePOVs();return map.NiTMapBase_GetAt_3(key,out);}
 }   // namespace f3m_005c25b0
 
 // @f3 0x005d9910
 namespace f3m_005d9910 {
 namespace Match5d99 {
 struct Value5d99 {void FUN_0078c030(int);};struct Node5d99;
-struct Container5d99 {int unk00;unsigned unk04;Node5d99** unk08;Node5d99* Begin(){for(unsigned i=0;i<unk04;++i)if(unk08[i])return unk08[i];return 0;}void FUN_0089a5d0(Node5d99**,unsigned*,Value5d99**);};
-struct Owner5d99 {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;Container5d99 unk1C;void FUN_00455c50(bool);void FUN_005d9910(bool);};
+struct Container5d99 {int unk00;unsigned unk04;Node5d99** unk08;Node5d99* Begin(){for(unsigned i=0;i<unk04;++i)if(unk08[i])return unk08[i];return 0;}void NiTMapBase_GetNext_7(Node5d99**,unsigned*,Value5d99**);};
+struct Owner5d99 {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;Container5d99 unk1C;void TESForm_SetAltered(bool);void NavMeshInfoMap_SetAltered(bool);};
 // pdb: NavMeshInfoMap::SetAltered | NavMeshInfoMap.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abVal
-void Owner5d99::FUN_005d9910(bool enabled){FUN_00455c50(enabled);if(!enabled){Node5d99* cursor=unk1C.Begin();while(cursor){unsigned key;Value5d99* value;unk1C.FUN_0089a5d0(&cursor,&key,&value);value->FUN_0078c030(0);}}}
+void Owner5d99::NavMeshInfoMap_SetAltered(bool enabled){TESForm_SetAltered(enabled);if(!enabled){Node5d99* cursor=unk1C.Begin();while(cursor){unsigned key;Value5d99* value;unk1C.NiTMapBase_GetNext_7(&cursor,&key,&value);value->FUN_0078c030(0);}}}
 }
 }   // namespace f3m_005d9910
 
 // @f3 0x005c9070
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005c9070 {
 struct ResizeElement {unsigned unk00,unk04,unk08,unk0C;};
 struct ResizeArray;
@@ -6061,11 +6075,11 @@ struct ResizeOperations {void* unk00;ResizeElement* (__thiscall* allocate)(Resiz
 struct ResizeArray {
  ResizeOperations* operations;ResizeElement* data;unsigned size,capacity;
  void FUN_005b8620(unsigned,unsigned);void FUN_005c86f0(ResizeElement*,unsigned);
- void FUN_005c9070(unsigned,bool);
+ void BSSimpleArray_SetSize_11(unsigned,bool);
 };
 // pdb: BSSimpleArray<NiColorA,1024>::SetSize | NavMeshRender.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aiNewSize, abFreeMemory
-void ResizeArray::FUN_005c9070(unsigned requested,bool release) {
+void ResizeArray::BSSimpleArray_SetSize_11(unsigned requested,bool release) {
  if(requested==0) {
   if(data) {
    if(release) {operations->release(this,data);data=0;capacity=0;}
@@ -6090,7 +6104,7 @@ void ResizeArray::FUN_005c9070(unsigned requested,bool release) {
 }   // namespace f3m_005c9070
 
 // @f3 0x005dfea0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e01ac4[];
 namespace f3m_005dfea0 {
 extern void (__stdcall* DAT_00e01acc)(void*);
@@ -6099,9 +6113,9 @@ struct ReleasableArray {
  void* data;
  unsigned size;
  unsigned capacity;
- void FUN_005dfea0();
+ void BSSimpleArray_Destructor_43();
 };
-void ReleasableArray::FUN_005dfea0() {
+void ReleasableArray::BSSimpleArray_Destructor_43() {
  void* storage=data;
  table=DAT_00e01ac4;
  if(storage) {DAT_00e01acc(storage);data=0;capacity=0;size=0;}
@@ -6110,12 +6124,12 @@ void ReleasableArray::FUN_005dfea0() {
 }   // namespace f3m_005dfea0
 
 // @f3 0x005d3a60
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 class NavMesh;
 template<>class BSSimpleArray<NavMesh*,1024>;typedef BSSimpleArray<NavMesh*,1024> Array5d3a;
 extern void(__thiscall*DAT_00e01314)(Array5d3a*,void*);
-template<>class BSSimpleArray<NavMesh*,1024>{public:virtual __forceinline ~BSSimpleArray(){if(buffer){DAT_00e01314(this,buffer);buffer=0;capacity=0;size=0;}}NavMesh**buffer;unsigned size;unsigned capacity;void FUN_005d3a60();};
-void Array5d3a::FUN_005d3a60(){this->BSSimpleArray::~BSSimpleArray();}
+template<>class BSSimpleArray<NavMesh*,1024>{public:virtual __forceinline ~BSSimpleArray(){if(buffer){DAT_00e01314(this,buffer);buffer=0;capacity=0;size=0;}}NavMesh**buffer;unsigned size;unsigned capacity;void Destructor();};
+void Array5d3a::Destructor(){this->BSSimpleArray::~BSSimpleArray();}
 
 // @f3 0x005d0d40
 // Proposed name (inferred, low confidence): BSSimpleArray<PathingLocation,1024>::Clear
@@ -6188,17 +6202,17 @@ void Owner5dff70::FUN_005dff70() {Cleanup5dff70 cleanup(this);if(data){DAT_00e01
 }   // namespace f3m_005dff70
 
 // @f3 0x005c58e0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005c58e0 {
-namespace N5C58{extern int DAT_00e00e68;extern void (__stdcall *DAT_00e00e70)(void*);struct Owner{void* vtable;void* data;unsigned size,capacity;void FUN_005c58e0();};void Owner::FUN_005c58e0(){vtable=&DAT_00e00e68;if(data){DAT_00e00e70(data);data=0;capacity=0;size=0;}}}
+namespace N5C58{extern int DAT_00e00e68;extern void (__stdcall *DAT_00e00e70)(void*);struct Owner{void* vtable;void* data;unsigned size,capacity;void BSSimpleArray_Destructor_31();};void Owner::BSSimpleArray_Destructor_31(){vtable=&DAT_00e00e68;if(data){DAT_00e00e70(data);data=0;capacity=0;size=0;}}}
 }   // namespace f3m_005c58e0
 
 // @f3 0x005c2800
-// Proposed name (inferred, medium confidence): BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::_MoveItems
+// name: inferred, medium confidence: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::_MoveItems
 namespace f3m_005c2800 {
 namespace Match5c28 {
 struct Element5c28 {short unk00,unk02,unk04;};extern void* __cdecl FUN_00c01530(void*,const void*,unsigned);
-void __stdcall FUN_005c2800(Element5c28* destination,const Element5c28* source,unsigned count){if(count>0){if(destination<source){for(unsigned i=0;i<count;++i)FUN_00c01530(destination+i,source+i,sizeof(Element5c28));}else if(destination>source){for(int i=count-1;i>=0;--i)FUN_00c01530(destination+i,source+i,sizeof(Element5c28));}}}
+void __stdcall BSSimpleArray__MoveItems_4(Element5c28* destination,const Element5c28* source,unsigned count){if(count>0){if(destination<source){for(unsigned i=0;i<count;++i)FUN_00c01530(destination+i,source+i,sizeof(Element5c28));}else if(destination>source){for(int i=count-1;i>=0;--i)FUN_00c01530(destination+i,source+i,sizeof(Element5c28));}}}
 }
 }   // namespace f3m_005c2800
 
@@ -6206,22 +6220,22 @@ void __stdcall FUN_005c2800(Element5c28* destination,const Element5c28* source,u
 namespace f3m_005c59b0 {
 struct Owner5c59b0;extern void* DAT_00e00ec0;extern void(__thiscall *DAT_00e00ec8)(Owner5c59b0*,void*);
 
-struct Owner5c59b0 {void** table;void* data;unsigned count;unsigned capacity;void* FUN_005c59b0(unsigned);};
+struct Owner5c59b0 {void** table;void* data;unsigned count;unsigned capacity;void* BSSimpleArray_ScalarDeletingDestructor_30(unsigned);};
 // pdb: BSSimpleArray<NavMeshPOVSearchNode,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-void* Owner5c59b0::FUN_005c59b0(unsigned flags){table=&DAT_00e00ec0;if(data){DAT_00e00ec8(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.FUN_0086ba60(this);return this;}
+void* Owner5c59b0::BSSimpleArray_ScalarDeletingDestructor_30(unsigned flags){table=&DAT_00e00ec0;if(data){DAT_00e00ec8(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }   // namespace f3m_005c59b0
 
 // @f3 0x005d3ac0
 extern void* DAT_00e012bc[];
 namespace f3m_005d3ac0 {
 extern void (__stdcall* DAT_00e012c4)(void*);
-struct ArrayFreeHeap {void FUN_0086ba60(void*);};
-struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* FUN_005d3ac0(unsigned);};
+struct ArrayFreeHeap {void MemoryManager_Deallocate(void*);};
+struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* BSSimpleArray_ScalarDeletingDestructor_41(unsigned);};
 // pdb: BSSimpleArray<PathSmootherPOV *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-DeletingArray* DeletingArray::FUN_005d3ac0(unsigned flags) {
+DeletingArray* DeletingArray::BSSimpleArray_ScalarDeletingDestructor_41(unsigned flags) {
  void* storage=data;table=DAT_00e012bc;
  if(storage) {DAT_00e012c4(storage);data=0;capacity=0;size=0;}
- if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->FUN_0086ba60(this);
+ if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -6307,6 +6321,7 @@ void SlotOwner::FUN_005d1eb0(unsigned short slot, unsigned short value, bool fla
 }   // namespace f3m_005d1eb0
 
 // @f3 0x005d9710
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00f46078;
 extern int DAT_00f47a58;
 extern int DAT_00f47a3c;
@@ -6315,11 +6330,11 @@ namespace f3m_005d9710 {
 struct Found005d9710;
 
 extern "C" void* __cdecl TESForm_GetFormByNumericID(void* key);
-extern "C" void* __cdecl FUN_00c0050a(void* a, int b, void* c, void* d, int e);
+extern "C" void* __cdecl __RTDynamicCast_2(void* a, int b, void* c, void* d, int e);
 
 struct Found005d9710
 {
-    void FUN_00501d90(int arg);
+    void TESWorldSpace_GetCellFromKey(int arg);
 };
 
 struct Self005d9710
@@ -6333,25 +6348,25 @@ struct Self005d9710
     int unk18;
     void* unk1c;
 
-    void FUN_005d9710();
+    void NavMeshInfo_GetCell();
 };
 
 // pdb: NavMeshInfo::GetCell | NavMeshInfoMap.obj | fnv360_0822_retail, call_gap, low
-void Self005d9710::FUN_005d9710()
+void Self005d9710::NavMeshInfo_GetCell()
 {
     void* p = unk1c;
     if (!p)
         p = TESForm_GetFormByNumericID((void*)unk04);
-    Found005d9710* found = (Found005d9710*)FUN_00c0050a(p, 0, &DAT_00f46078, &DAT_00f47a58, 0);
+    Found005d9710* found = (Found005d9710*)__RTDynamicCast_2(p, 0, &DAT_00f46078, &DAT_00f47a58, 0);
     if (found)
     {
-        found->FUN_00501d90(unk0c);
+        found->TESWorldSpace_GetCellFromKey(unk0c);
         return;
     }
     void* q = unk1c;
     if (!q)
         q = TESForm_GetFormByNumericID((void*)unk04);
-    FUN_00c0050a(q, 0, &DAT_00f46078, &DAT_00f47a3c, 0);
+    __RTDynamicCast_2(q, 0, &DAT_00f46078, &DAT_00f47a3c, 0);
 }
 }   // namespace f3m_005d9710
 
@@ -6551,7 +6566,7 @@ struct Self {
 }
 
 // pdb: AStarNodeHeap<CombatPlanNode *,CombatPlanLink *,512>::hkpMoppDefaultSplitter_createTerminal | CombatPlanner.obj | fnv360_0822_retail, caller, medium
-void __stdcall FUN_005dba60(f3m_005dba60::Self* self)
+void __stdcall AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_3(f3m_005dba60::Self* self)
 {
     if (self->unk14)
         self->unk14->unk00 = self->unk18;
@@ -6574,7 +6589,7 @@ struct FUN_005c5ac0_Obj
     void* unk04;
     void* unk08;
     void* unk0C;
-    FUN_005c5ac0_Obj* FUN_005c5ac0(unsigned int flags);
+    FUN_005c5ac0_Obj* BSSimpleArray_ScalarDeletingDestructor_34(unsigned int flags);
 };
 
 struct FUN_005c5ac0_Vtbl_T
@@ -6588,7 +6603,7 @@ struct FUN_005c5ac0_Vtbl_T
 extern FUN_005c5ac0_Vtbl_T vtbl_005c5ac0;
 
 // pdb: BSSimpleArray<RemoveIndex,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-FUN_005c5ac0_Obj* FUN_005c5ac0_Obj::FUN_005c5ac0(unsigned int flags)
+FUN_005c5ac0_Obj* FUN_005c5ac0_Obj::BSSimpleArray_ScalarDeletingDestructor_34(unsigned int flags)
 {
     void* buffer = unk04;
     vtable = &vtbl_005c5ac0;
@@ -6600,7 +6615,7 @@ FUN_005c5ac0_Obj* FUN_005c5ac0_Obj::FUN_005c5ac0(unsigned int flags)
         unk08 = 0;
     }
     if (flags & 1)
-        DAT_01090a78.FUN_0086ba60(this);
+        DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
@@ -6639,12 +6654,12 @@ struct Owner
     Hull* hull;
     unsigned int unk04;
     TriList* list;
-    bool FUN_005df730(Vec* point);
+    bool NavMeshObstacleCutter_IsPointInOverlappedArea(Vec* point);
 };
 
 // pdb: NavMeshObstacleCutter::IsPointInOverlappedArea | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aPoint
-bool Owner::FUN_005df730(Vec* point)
+bool Owner::NavMeshObstacleCutter_IsPointInOverlappedArea(Vec* point)
 {
     unsigned int i = 0;
     if (i < list->count)
@@ -6697,12 +6712,12 @@ void ArrayInitializer::FUN_005c86f0(ZeroVector4* first,unsigned count) {
 }   // namespace f3m_005c86f0
 
 // @f3 0x005c57d0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005c57d0 {
 namespace Match5c57 {
 extern const char DAT_00e00ec0[];extern void (__stdcall *DAT_00e00ec8)(void*);
-struct Owner5c57 {const void* unk00;void* unk04;int unk08,unk0C;void FUN_005c57d0();};
-void Owner5c57::FUN_005c57d0(){unk00=DAT_00e00ec0;if(unk04){DAT_00e00ec8(unk04);unk04=0;unk0C=0;unk08=0;}}
+struct Owner5c57 {const void* unk00;void* unk04;int unk08,unk0C;void BSSimpleArray_Destructor_29();};
+void Owner5c57::BSSimpleArray_Destructor_29(){unk00=DAT_00e00ec0;if(unk04){DAT_00e00ec8(unk04);unk04=0;unk0C=0;unk08=0;}}
 }
 }   // namespace f3m_005c57d0
 
@@ -6761,14 +6776,15 @@ template<class T,unsigned int G> class BSScrapArray;
 template<> class BSScrapArray<Segment5cc7e0,1024>:public Base5cc7e0 {
 public:
  virtual __forceinline ~BSScrapArray() {if(pBuffer) {DAT_00e010d0(pBuffer);pBuffer=0;capacity=0;size=0;}}
- void FUN_005cc7e0();
+ void BSScrapArray_Destructor_3();
 };
 // pdb: BSScrapArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::~BSScrapArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024> | NavMeshSearch.obj | fnv360_0822_debug, call_seq, medium
-void BSScrapArray<Segment5cc7e0,1024>::FUN_005cc7e0() {
+void BSScrapArray<Segment5cc7e0,1024>::BSScrapArray_Destructor_3() {
  this->BSScrapArray::~BSScrapArray();
 }
 
 // @f3 0x005df430
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005df430 {
 struct Node16
 {
@@ -6844,11 +6860,11 @@ struct Self
     int unk3c;
     int unk40;
     unsigned short level;
-    void FUN_005df430();
+    void NavMeshObstacleCutter_SetObstacleCount();
 };
 
 // pdb: NavMeshObstacleCutter::SetObstacleCount | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
-void Self::FUN_005df430()
+void Self::NavMeshObstacleCutter_SetObstacleCount()
 {
     for (unsigned int i = range->start; i < range->start + range->count; ++i)
     {
@@ -6873,22 +6889,22 @@ void Self::FUN_005df430()
 extern void* DAT_00e01320[];
 namespace f3m_005d3c50 {
 extern void (__stdcall *DAT_00e01328)(void*);
-struct BufferD3 { void** unk00; void* unk04; unsigned unk08; unsigned unk0c; BufferD3* FUN_005d3c50(unsigned flags); };
+struct BufferD3 { void** unk00; void* unk04; unsigned unk08; unsigned unk0c; BufferD3* BSSimpleArray_ScalarDeletingDestructor_46(unsigned flags); };
 // pdb: BSSimpleArray<AStarNode<PathSmootherPOVNode,PathSmootherPOVLink> *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-BufferD3* BufferD3::FUN_005d3c50(unsigned flags) { unk00 = DAT_00e01320; if (unk04) { DAT_00e01328(unk04); unk04=0; unk0c=0; unk08=0; } if(flags&1) DAT_01090a78.FUN_0086ba60(this); return this; }
+BufferD3* BufferD3::BSSimpleArray_ScalarDeletingDestructor_46(unsigned flags) { unk00 = DAT_00e01320; if (unk04) { DAT_00e01328(unk04); unk04=0; unk0c=0; unk08=0; } if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; }
 }   // namespace f3m_005d3c50
 
 // @f3 0x005c5a70
 extern void* DAT_00e00e90[];
 namespace f3m_005c5a70 {
 extern void (__stdcall* DAT_00e00e98)(void*);
-struct ArrayFreeHeap {void FUN_0086ba60(void*);};
-struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* FUN_005c5a70(unsigned);};
+struct ArrayFreeHeap {void MemoryManager_Deallocate(void*);};
+struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* BSSimpleArray_ScalarDeletingDestructor_33(unsigned);};
 // pdb: BSSimpleArray<FastNavMeshVertHandle,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-DeletingArray* DeletingArray::FUN_005c5a70(unsigned flags) {
+DeletingArray* DeletingArray::BSSimpleArray_ScalarDeletingDestructor_33(unsigned flags) {
  void* storage=data;table=DAT_00e00e90;
  if(storage) {DAT_00e00e98(storage);data=0;capacity=0;size=0;}
- if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->FUN_0086ba60(this);
+ if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->MemoryManager_Deallocate(this);
  return this;
 }
 
@@ -6989,10 +7005,10 @@ void LinkTable::FUN_005df4f0()
 
 // @f3 0x005d9780
 namespace f3m_005d9780 {
-bool __stdcall FUN_00453fe0(void*);
+bool __stdcall TESForm_SavesBefore(void*);
 // pdb: NavMeshInfoMap::SavesBefore | NavMeshInfoMap.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apForm
-bool __stdcall FUN_005d9780(void* p) { if (*((unsigned char*)p+4)==0x43) return true; return FUN_00453fe0(p); }
+bool __stdcall NavMeshInfoMap_SavesBefore(void* p) { if (*((unsigned char*)p+4)==0x43) return true; return TESForm_SavesBefore(p); }
 }   // namespace f3m_005d9780
 
 // @f3 0x005d9e90
@@ -7108,7 +7124,7 @@ namespace f3m_005ddda0 {
 struct IntersectPoint { float x,y,z; };
 // pdb: NavMeshMath::LineSegmentToLine2DIntersection | NavMeshMath.obj | fnv360_0721_beta, objrun, medium
 // pdb params: arSegment1, arSegment2, arLine1, arLine2, apReturnIntersection
-bool __cdecl FUN_005ddda0(const IntersectPoint* a,const IntersectPoint* b,const IntersectPoint* c,const IntersectPoint* d,IntersectPoint* out)
+bool __cdecl NavMeshMath_LineSegmentToLine2DIntersection(const IntersectPoint* a,const IntersectPoint* b,const IntersectPoint* c,const IntersectPoint* d,IntersectPoint* out)
 {
     IntersectPoint cross = { d->x-c->x, d->y-c->y, 0.0f };
     IntersectPoint ray = { b->x-a->x, b->y-a->y, b->z-a->z };
@@ -7224,7 +7240,7 @@ FUN_005d3de0::~FUN_005d3de0()
 // @f3 0x005cc770
 // Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace n5cc770 {
-struct Heap { void* FUN_0086bcb0(); };
+struct Heap { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 struct ArrayBase {
     ArrayBase() : data(0), size(0), capacity(0) {}
@@ -7243,7 +7259,7 @@ struct FUN_005cc770 : n5cc770::ArrayBase {
 
 FUN_005cc770::FUN_005cc770()
 {
-    pool = n5cc770::DAT_01090a78.FUN_0086bcb0();
+    pool = n5cc770::DAT_01090a78.MemoryManager_GetThreadScrapHeap();
     data = 0;
     size = 0;
     capacity = 0;
@@ -7261,14 +7277,14 @@ struct Element64 {
 struct This36 {
     int unk00;
     Element64* unk04;
-    int FUN_0046eeb0();   // declared, not defined: forces a real thiscall
+    int BSSimpleArray_AddUninitialized();   // declared, not defined: forces a real thiscall
     int FUN_005d4830(int arg);
 };
 
 // pdb: BSSimpleArray<TESObjectREFR *,1024>::GetAt | BGSTerrainManager.obj | fnv360_0822_debug, objopen_prop, low
 // pdb params: aiIndex
 int This36::FUN_005d4830(int arg) {
-    int v = FUN_0046eeb0();
+    int v = BSSimpleArray_AddUninitialized();
     unk04[v].FUN_005c4570(arg);
     return v;
 }
@@ -7278,10 +7294,10 @@ int This36::FUN_005d4830(int arg) {
 // Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace f3m_005c5b60 {
 namespace f3m_005c5b60 {
-struct Heap5C5B { void* FUN_0086bcb0(); };
+struct Heap5C5B { void* MemoryManager_GetThreadScrapHeap(); };
 struct Base5C5B { void** table; void* data; unsigned size; unsigned capacity; Base5C5B(){data=0;size=0;capacity=0;} ~Base5C5B(); };
 struct FUN_005c5b60 : Base5C5B { void* allocator; FUN_005c5b60(); };
-FUN_005c5b60::FUN_005c5b60(){table=DAT_00e00efc;allocator=reinterpret_cast<Heap5C5B*>(&DAT_01090a78)->FUN_0086bcb0();data=0;size=0;capacity=0;}
+FUN_005c5b60::FUN_005c5b60(){table=DAT_00e00efc;allocator=reinterpret_cast<Heap5C5B*>(&DAT_01090a78)->MemoryManager_GetThreadScrapHeap();data=0;size=0;capacity=0;}
 }
 }   // namespace f3m_005c5b60
 
@@ -7301,12 +7317,12 @@ struct QGrid3660 {
     float maxY;
     int unk20;
     QCell3660* cells;
-    void FUN_005c3660(const float* point, QCell3660** out);
+    void NavMeshGrid_GetTriangleData(const float* point, QCell3660** out);
 };
 
 // pdb: NavMeshGrid::GetTriangleData | NavMeshGrid.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aLoc, apArray
-void QGrid3660::FUN_005c3660(const float* point, QCell3660** out) {
+void QGrid3660::NavMeshGrid_GetTriangleData(const float* point, QCell3660** out) {
     if (!(point[0] < minX || point[0] > maxX || point[1] < minY || point[1] > maxY)) {
         float dx = point[0] - minX;
         float qx = dx / cellW;
@@ -7329,7 +7345,7 @@ void QGrid3660::FUN_005c3660(const float* point, QCell3660** out) {
 // @f3 0x005c4190
 namespace f3m_005c4190 {
 namespace f3m_005c4190 {
-struct QForm5c41 { void* FUN_005b84c0(); };
+struct QForm5c41 { void* NavMesh_GetNavMeshInfo(); };
 struct QVec5c41 { float x; float y; float z; };
 struct QRec5c41 {
     void* form;
@@ -7341,7 +7357,7 @@ struct QRec5c41 {
 // pdb: NavMeshEdgeLocation::NavMeshEdgeLocation | NavMeshHandles.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aFastEdgeLocation
 QRec5c41* QRec5c41::FUN_005c4190(const QRec5c41& other) {
-    form = ((QForm5c41*)other.form)->FUN_005b84c0();
+    form = ((QForm5c41*)other.form)->NavMesh_GetNavMeshInfo();
     unk04 = other.unk04;
     unk08 = other.unk08;
     pos = other.pos;
@@ -7351,6 +7367,7 @@ QRec5c41* QRec5c41::FUN_005c4190(const QRec5c41& other) {
 }   // namespace f3m_005c4190
 
 // @f3 0x005c03c0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <float.h>
 namespace f3m_005c03c0 {
 namespace q5c03c0 {
@@ -7360,7 +7377,7 @@ struct QTri { unsigned short v[3]; unsigned short unk06; int unk08; int unk0c; }
 struct QGrid {
     unsigned int stride;
     int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20;
-    void FUN_005b86c0(void* position, unsigned int* row, unsigned int* column);
+    void NavMeshGrid_GetGridRowAndColumn(void* position, unsigned int* row, unsigned int* column);
 };
 struct QCell {
     virtual void v00();
@@ -7370,12 +7387,12 @@ struct QCell {
     unsigned short* data;
     unsigned int count;
     unsigned int capacity;
-    void FUN_005c44f0(void* dst, void* src, unsigned int n);
+    void BSSimpleArray__MoveItems_5(void* dst, void* src, unsigned int n);
     void Grow(unsigned int n, unsigned int copy) {
         if (data) {
             if (copy == capacity) { data = Reallocate(data, n); return; }
             unsigned short* b = Allocate(n);
-            FUN_005c44f0(b, data, copy);
+            BSSimpleArray__MoveItems_5(b, data, copy);
             Free(data);
             data = b;
         } else {
@@ -7445,7 +7462,7 @@ struct QNav {
     QGrid grid;
     QCell* unkcc;
     QTri* GetTri(unsigned short i) { return &unk3c[i]; }
-    bool FUN_005c03c0(unsigned short first, unsigned short last);
+    bool NavMesh_AddTrianglesToGrid(unsigned short first, unsigned short last);
 };
 static inline void Expand(QPt& mn, QPt& mx, const QPt& p) {
     if (p.x < mn.x) mn.x = p.x;
@@ -7455,7 +7472,7 @@ static inline void Expand(QPt& mn, QPt& mx, const QPt& p) {
 }
 // pdb: NavMesh::AddTrianglesToGrid | NavMesh_Util.obj | fnv360_0822_retail, call_gap, low
 // pdb params: ausFirstTriangleIndex, ausLastTriangleIndex
-bool QNav::FUN_005c03c0(unsigned short first, unsigned short last)
+bool QNav::NavMesh_AddTrianglesToGrid(unsigned short first, unsigned short last)
 {
     unsigned int i = first;
     if (i <= last) {
@@ -7476,8 +7493,8 @@ bool QNav::FUN_005c03c0(unsigned short first, unsigned short last)
         unsigned int col0 = 0;
         unsigned int row1 = 0;
         unsigned int col1 = 0;
-        grid.FUN_005b86c0(&mn, (unsigned int*)&row0, (unsigned int*)&col0);
-        grid.FUN_005b86c0(&mx, (unsigned int*)&row1, (unsigned int*)&col1);
+        grid.NavMeshGrid_GetGridRowAndColumn(&mn, (unsigned int*)&row0, (unsigned int*)&col0);
+        grid.NavMeshGrid_GetGridRowAndColumn(&mx, (unsigned int*)&row1, (unsigned int*)&col1);
         for (unsigned int r = row0; r <= row1; r++) {
             for (unsigned int c = *(volatile unsigned int*)&col0; c <= col1; c++) {
                 QCell* cell = &unkcc[grid.stride * r + c];
@@ -7711,7 +7728,7 @@ struct IntersectPoint { float x, y, z; };
 
 // pdb: NavMeshMath::Find2DIntersectionStable | NavMeshMath.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aSegment1Start, aSegment1End, aSegment2Start, aSegment2End, apReturnIntersection
-bool __cdecl FUN_005dd6d0(const IntersectPoint* a, const IntersectPoint* b, const IntersectPoint* c, const IntersectPoint* d, IntersectPoint* out)
+bool __cdecl NavMeshMath_Find2DIntersectionStable(const IntersectPoint* a, const IntersectPoint* b, const IntersectPoint* c, const IntersectPoint* d, IntersectPoint* out)
 {
     float t1 = (a->x - d->x) * (b->y - d->y) - (a->y - d->y) * (b->x - d->x);
     float t2 = (c->x - a->x) * (d->y - a->y) - (c->y - a->y) * (d->x - a->x);
@@ -7794,7 +7811,7 @@ bool __cdecl FUN_005de000(const Point& origin, const Point& second, const Point&
 
 // @f3 0x005d9080
 namespace task1129 {
-struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct FUN_005c31a0 {
 unsigned field00;
@@ -7815,8 +7832,8 @@ unsigned field34;
  void FUN_005c3220();
  ~FUN_005c31a0() {FUN_005c3220();}
  void FUN_005c3540(FUN_005c31a0*);
- static void* operator new(unsigned n) throw() {return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p) {DAT_01090a78.FUN_0086ba60(p);}
+ static void* operator new(unsigned n) throw() {return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct Array {unsigned field0,field4,field8,fieldc; void FUN_00602700(Array*);};
 struct Vec3 {float x,y,z;};
@@ -7828,11 +7845,11 @@ unsigned unk20;
 Array connected,preferred,doors;
 void* location;
 FUN_005c31a0* bounds;
-void FUN_005d9080(Owner*);
+void NavMeshInfo_CopyTo(Owner*);
 };
 // pdb: NavMeshInfo::CopyTo | NavMeshInfo.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apDestInfo
-void Owner::FUN_005d9080(Owner* other) {
+void Owner::NavMeshInfo_CopyTo(Owner* other) {
 other->navID=navID;
 other->parentID=parentID;
 other->flags=flags;
@@ -7873,6 +7890,7 @@ FUN_005dbbb0::~FUN_005dbbb0() {}
 }   // namespace f3m_005dbbb0
 
 // @f3 0x005c16b0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005c16b0 {
 namespace task1224 {
 struct Object {virtual void v0();virtual void Delete();long refs;
@@ -7892,10 +7910,10 @@ struct Container {int unk00;Ref* data;
  int FUN_006b5880(const Ref* value);
 };
 int Container::FUN_006b5880(const Ref* value){int i=FUN_005e5350();new(&data[i])Ref;data[i]=*value;return i;}
-struct Owner {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; Container container;int FUN_005c16b0(Object*);};
+struct Owner {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; int unkc4; int unkc8; int unkcc; Container container;int NavMesh_AddObstacleUndoData(Object*);};
 // pdb: NavMesh::AddObstacleUndoData | NavMesh_Util.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apUndoData
-int Owner::FUN_005c16b0(Object* value){return container.FUN_006b5880(&Ref(value));}
+int Owner::NavMesh_AddObstacleUndoData(Object* value){return container.FUN_006b5880(&Ref(value));}
 }
 }   // namespace f3m_005c16b0
 
@@ -7950,20 +7968,20 @@ F3Derived5DA0B0::F3Derived5DA0B0(unsigned int n)
 // @f3 0x005c2f40
 namespace f3m_005c2f40 {
 struct MM {
-    void* FUN_00aa4150(void* memory, unsigned int bytes);
+    void* MemoryManager_Reallocate(void* memory, unsigned int bytes);
 };
 extern MM _g_memoryManager;
 
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::_Reallocate | NavMeshBounds.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __stdcall FUN_005c2f40(void* memory, unsigned int count)
+void* __stdcall BSSimpleArray__Reallocate_7(void* memory, unsigned int count)
 {
-    return _g_memoryManager.FUN_00aa4150(memory, count * 6);
+    return _g_memoryManager.MemoryManager_Reallocate(memory, count * 6);
 }
 }   // namespace f3m_005c2f40
 
 // @f3 0x005d1c70
-// Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
+// name: inferred, medium confidence: BSScrapArray::BSScrapArray
 namespace f3m_005d1c70 {
 // 0x005d1c70 - three-argument constructor of a polymorphic array class.
 // Layout: vptr, m_pBase (+4), m_uiSize (+8), m_uiMaxSize (+0xc) come from the base
@@ -7974,7 +7992,7 @@ namespace f3m_005d1c70 {
 
 struct PoolDefaultAllocator
 {
-    void* FUN_0086bcb0();
+    void* MemoryManager_GetThreadScrapHeap();
 };
 
 class BaseArray
@@ -8005,7 +8023,7 @@ public:
 };
 
 LargeArray::LargeArray(unsigned int maxSize, unsigned int size, void* allocator)
-    : m_pAllocator(allocator ? allocator : ((PoolDefaultAllocator&)DAT_01090a78).FUN_0086bcb0())
+    : m_pAllocator(allocator ? allocator : ((PoolDefaultAllocator&)DAT_01090a78).MemoryManager_GetThreadScrapHeap())
 {
     m_pBase = 0;
     m_uiSize = 0;
@@ -8031,7 +8049,7 @@ extern void* DAT_00e01a0c[];
 extern void (__stdcall* DAT_00e01a38)(void*);
 struct SmallArray;
 extern void (__thiscall* DAT_00e01a14)(SmallArray*,void*);
-struct SmallArray { void** table; void* data; unsigned size; unsigned capacity; void FUN_005dbe20(); };
+struct SmallArray { void** table; void* data; unsigned size; unsigned capacity; void BSScrapArray_Destructor_7(); };
 struct ArrayBaseCleanup {
  SmallArray* owner;
  ArrayBaseCleanup(SmallArray* p):owner(p) { p->table=DAT_00e01a30; }
@@ -8042,7 +8060,7 @@ struct ArrayBaseCleanup {
  }
 };
 // pdb: BSScrapArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024>::~BSScrapArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024> | NavMeshInfoSearch.obj | fnv360_0822_debug, call_seq, medium
-void SmallArray::FUN_005dbe20() {
+void SmallArray::BSScrapArray_Destructor_7() {
  ArrayBaseCleanup cleanup(this);
  if(data) {DAT_00e01a38(data);data=0;capacity=0;size=0;}
 }
@@ -8054,9 +8072,9 @@ void SmallArray::FUN_005dbe20() {
 namespace f3m_005d3b10 {
 extern int DAT_00e012d0;
 extern void (__stdcall *DAT_00e012d8)(void*);
-struct Owner5d3b10 { void* table; void* buffer; unsigned count,capacity; Owner5d3b10* FUN_005d3b10(unsigned); };
+struct Owner5d3b10 { void* table; void* buffer; unsigned count,capacity; Owner5d3b10* BSSimpleArray_ScalarDeletingDestructor_42(unsigned); };
 // pdb: BSSimpleArray<PathSmootherPOVNode,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-Owner5d3b10* Owner5d3b10::FUN_005d3b10(unsigned flags) { table=&DAT_00e012d0; if(buffer) { DAT_00e012d8(buffer); buffer=0; capacity=0; count=0; } if(flags&1) DAT_01090a78.FUN_0086ba60(this); return this; }
+Owner5d3b10* Owner5d3b10::BSSimpleArray_ScalarDeletingDestructor_42(unsigned flags) { table=&DAT_00e012d0; if(buffer) { DAT_00e012d8(buffer); buffer=0; capacity=0; count=0; } if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; }
 }   // namespace f3m_005d3b10
 
 // @f3 0x005cf880
@@ -8660,7 +8678,7 @@ struct FUN_005d0440
     virtual void GetSize();
     virtual void Deallocate(void* p);
     // pdb: BSSimpleArray<NavMeshSearchLink,1024>::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | fnv360_0822_retail, vtable, medium
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     void* unk04;
     unsigned int unk08;
     unsigned int unk0c;
@@ -8694,7 +8712,7 @@ struct FUN_005c91b0
     unsigned int unk0c;
 };
 
-inline void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+inline void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 
 FUN_005c91b0::~FUN_005c91b0()
 {
@@ -8712,20 +8730,20 @@ namespace f3m_005cc090 {
 struct TrackedObject5C
 {
     ~TrackedObject5C();
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 extern TrackedObject5C* DAT_01074570;
 
 // pdb: NavMeshRender::KillSDM | NavMeshRender.obj | fnv360_0822_retail, udata, medium
-void FUN_005cc090()
+void NavMeshRender_KillSDM()
 {
     delete DAT_01074570;
 }
 }   // namespace f3m_005cc090
 
 // @f3 0x005d39a0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005d39a0 {
 
 // Small 16-byte array-like element: manual vtable pointer at 0, data at 4,
@@ -8738,7 +8756,7 @@ struct Arr
     unsigned int size; // 0x08
     unsigned int cap;  // 0x0c
 
-    void FUN_005d39a0();
+    void BSSimpleArray_Destructor_35();
 };
 
 // The class' static table (stored into the object) and the free/release
@@ -8746,7 +8764,7 @@ struct Arr
 extern const void* DAT_00e012bc[];
 extern void(__thiscall* DAT_00e012c4)(Arr* self, void* p);
 
-void Arr::FUN_005d39a0()
+void Arr::BSSimpleArray_Destructor_35()
 {
     vtbl = DAT_00e012bc;
     if (data) {
@@ -8798,7 +8816,7 @@ FUN_005c5940::~FUN_005c5940()
 
 // @f3 0x005d04d0
 namespace f3m_005d04d0 {
-struct Heap04D0 { void* FUN_0086bcb0(); };
+struct Heap04D0 { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap04D0 DAT_01090a78;
 struct Simple04D0 {
     void* data; unsigned size; unsigned capacity;
@@ -8813,7 +8831,7 @@ struct Scrap04D0 : Simple04D0 {
 // pdb: BSScrapArray<NavMeshSearchNode,1024>::BSScrapArray<NavMeshSearchNode,1024> | NavMeshSearchMaxCost.obj | fnv360_0822_retail, call_gap, low
 Scrap04D0::Scrap04D0()
 {
-    allocator = DAT_01090a78.FUN_0086bcb0();
+    allocator = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
     data = 0; size = 0; capacity = 0;
 }
 }
@@ -8967,6 +8985,7 @@ void Owner::FUN_005c8890(bool enabled) {
 }
 
 // @f3 0x005df580
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005df580 {
 namespace f3m_005df580 {
 
@@ -9016,12 +9035,12 @@ struct Self {
     VertexRef** items;
     unsigned int count;
 
-    bool FUN_005df580(VertexRef* v0, VertexRef* v1, VertexRef* v2);
+    bool NavMeshObstacleCutter_CheckTriangleAgainstObstacle(VertexRef* v0, VertexRef* v1, VertexRef* v2);
 };
 
 // pdb: NavMeshObstacleCutter::CheckTriangleAgainstObstacle | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apVert1, apVert2, apVert3
-bool Self::FUN_005df580(VertexRef* v0, VertexRef* v1, VertexRef* v2)
+bool Self::NavMeshObstacleCutter_CheckTriangleAgainstObstacle(VertexRef* v0, VertexRef* v1, VertexRef* v2)
 {
     Vec3 p0 = mesh->vertices[v0->idx];
     Vec3 p1 = mesh->vertices[v1->idx];
@@ -9047,7 +9066,7 @@ bool Self::FUN_005df580(VertexRef* v0, VertexRef* v1, VertexRef* v2)
 }   // namespace f3m_005df580
 
 // @f3 0x005ded10
-// Proposed name (inferred, medium confidence): NavMeshMath::CheckArcAgainstCircle
+// name: inferred, medium confidence: NavMeshMath::CheckArcAgainstCircle
 #include <math.h>
 namespace f3m_005ded10 {
 
@@ -9055,9 +9074,9 @@ struct V3 { float x, y, z; };
 inline V3 operator-(const V3& l, const V3& r) { V3 v; v.x = l.x - r.x; v.y = l.y - r.y; v.z = l.z - r.z; return v; }
 struct Sph { V3 pos; float r; };
 struct Pt2 { float x, y; };
-struct Arc { bool FUN_005c4370(Pt2* pt); };
+struct Arc { bool CircularArc_ContainsAngle(Pt2* pt); };
 
-bool FUN_005ded10(Sph* a, Arc* c, Sph* b) {
+bool NavMeshMath_CheckArcAgainstCircle(Sph* a, Arc* c, Sph* b) {
     if (a->r == 0.0f) return true;
     if (b->r == 0.0f) return true;
     V3 d = b->pos - a->pos;
@@ -9083,18 +9102,19 @@ bool FUN_005ded10(Sph* a, Arc* c, Sph* b) {
     p1.y = (d.y*X - d.x*h) * ia * irs;
     p2.x = (d.x*X - d.y*h) * ia * irs;
     p2.y = (d.y*X + d.x*h) * ia * irs;
-    if (c->FUN_005c4370(&p1)) return false;
-    bool hit = c->FUN_005c4370(&p2) == false;
+    if (c->CircularArc_ContainsAngle(&p1)) return false;
+    bool hit = c->CircularArc_ContainsAngle(&p2) == false;
     return hit;
 }
 }   // namespace f3m_005ded10
 
 // @f3 0x005d3e70
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005d3e70 {
-struct Array5d3e70 { virtual void v00(); virtual void* Allocate(unsigned); virtual void Free(void*); void* buffer; unsigned count,capacity; void FUN_0046e640(unsigned,unsigned); __forceinline void SetCount(unsigned value) { count=value; } void FUN_005d3e70(unsigned,bool); };
+struct Array5d3e70 { virtual void v00(); virtual void* Allocate(unsigned); virtual void Free(void*); void* buffer; unsigned count,capacity; void FUN_0046e640(unsigned,unsigned); __forceinline void SetCount(unsigned value) { count=value; } void BSSimpleArray_SetSize_13(unsigned,bool); };
 // pdb: BSSimpleArray<PathSmootherPOVLink,1024>::SetSize | PathSmootherPOV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiNewSize, abFreeMemory
-void Array5d3e70::FUN_005d3e70(unsigned size,bool exact) {
+void Array5d3e70::BSSimpleArray_SetSize_13(unsigned size,bool exact) {
  if(!size) { if(buffer) { if(exact) { Free(buffer); buffer=0; capacity=0; } count=0; } return; }
  if(size>capacity) {
   if(!capacity) { buffer=Allocate(size); capacity=size; }
@@ -9107,12 +9127,12 @@ void Array5d3e70::FUN_005d3e70(unsigned size,bool exact) {
 }   // namespace f3m_005d3e70
 
 // @f3 0x005cc870
-// Proposed name (inferred, medium confidence): BSSimpleArray::SetSize
+// name: inferred, medium confidence: BSSimpleArray::SetSize
 namespace f3m_005cc870 {
 namespace MatchCC8 {
 struct Owner;struct Table {void* unk00;void* (__thiscall* Allocate)(Owner*,unsigned);void (__thiscall* Free)(Owner*,void*);};
-struct Owner {Table* table;void* data;unsigned count;unsigned capacity;void FUN_007ad4b0(unsigned,unsigned);void* Allocate(unsigned n){return table->Allocate(this,n);} void FUN_005cc870(unsigned,bool);};
-void Owner::FUN_005cc870(unsigned size,bool release){if(!size){if(data){if(release){table->Free(this,data);data=0;capacity=0;}count=0;}return;}if(size>capacity){if(!capacity){data=Allocate(size);capacity=size;}else {FUN_007ad4b0(size,count);capacity=size;}count=size;}else if(size<count){count=size;if(release && size<=capacity/4){FUN_007ad4b0(size,size);capacity=size;}}else count=size;}
+struct Owner {Table* table;void* data;unsigned count;unsigned capacity;void FUN_007ad4b0(unsigned,unsigned);void* Allocate(unsigned n){return table->Allocate(this,n);} void BSSimpleArray_SetSize_12(unsigned,bool);};
+void Owner::BSSimpleArray_SetSize_12(unsigned size,bool release){if(!size){if(data){if(release){table->Free(this,data);data=0;capacity=0;}count=0;}return;}if(size>capacity){if(!capacity){data=Allocate(size);capacity=size;}else {FUN_007ad4b0(size,count);capacity=size;}count=size;}else if(size<count){count=size;if(release && size<=capacity/4){FUN_007ad4b0(size,size);capacity=size;}}else count=size;}
 }
 }   // namespace f3m_005cc870
 
@@ -9127,7 +9147,7 @@ struct Vec3x {
 };
 // pdb: NavMeshMath::LineToLineSegment2DIntersection | NavMeshMath.obj | fnv360_0721_beta, objrun, medium
 // pdb params: arLine1, arLine2, arSegment1, arSegment2, apReturnIntersection
-bool FUN_005ddc30(const Vec3x* a, const Vec3x* b, const Vec3x* c, const Vec3x* d, Vec3x* out)
+bool NavMeshMath_LineToLineSegment2DIntersection(const Vec3x* a, const Vec3x* b, const Vec3x* c, const Vec3x* d, Vec3x* out)
 {
     Vec3x u = *b - *a;
     Vec3x v = *d - *c;
@@ -9147,7 +9167,7 @@ bool FUN_005ddc30(const Vec3x* a, const Vec3x* b, const Vec3x* c, const Vec3x* d
 // @f3 0x005dbdb0
 // Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace task1582 {
-struct Heap { void* FUN_0086bcb0(); };
+struct Heap { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap DAT_01090a78;
 struct ArrayBase {
  virtual ~ArrayBase();
@@ -9159,7 +9179,7 @@ struct FUN_005dbdb0: ArrayBase {
  void* allocator;
  FUN_005dbdb0();
 };
-FUN_005dbdb0::FUN_005dbdb0():allocator(DAT_01090a78.FUN_0086bcb0()) {
+FUN_005dbdb0::FUN_005dbdb0():allocator(DAT_01090a78.MemoryManager_GetThreadScrapHeap()) {
  buffer=0;size=0;capacity=0;
 }
 }
@@ -9167,7 +9187,7 @@ FUN_005dbdb0::FUN_005dbdb0():allocator(DAT_01090a78.FUN_0086bcb0()) {
 // @f3 0x005d0540
 // Proposed name (inferred, medium confidence): BSScrapArray::BSScrapArray
 namespace Native1581 {
-struct Heap {void* FUN_0086bcb0();};
+struct Heap {void* MemoryManager_GetThreadScrapHeap();};
 extern Heap DAT_01090a78;
 extern int DAT_00e01218;
 struct FUN_005d0230 {
@@ -9182,7 +9202,7 @@ struct FUN_005d0540: FUN_005d0230 {
 };
 FUN_005d0540::FUN_005d0540():FUN_005d0230(){
  *(void**)this=&DAT_00e01218;
- allocator=DAT_01090a78.FUN_0086bcb0();
+ allocator=DAT_01090a78.MemoryManager_GetThreadScrapHeap();
  data=0;count=0;capacity=0;
 }
 }
@@ -9193,8 +9213,8 @@ namespace f3m_005cc9d0 {
 namespace slot25cc9d0 {
 extern void (__stdcall* const DAT_00d9b074)(unsigned);
 struct Node {float x,score;int unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;Node* parent;Node** prev;Node* next;};
-struct Array {void* table;Node** data;unsigned count,capacity;void* pool;Array(){FUN_005cc770();}~Array(){FUN_005cc7e0();}void FUN_005cc770();void FUN_005cc7e0();void Clear(){if(data)count=0;}};
-struct Hash {float extent;Node* buckets[20];Node* FUN_005cc0e0();void FUN_005cc410(Node*);Node* Pop(){Node* result=0;unsigned i=0;Node** slot=buckets;for(;i<20;++i,++slot){if(*slot!=result){result=*slot;if(result->next){result->next->prev=slot;*slot=(*slot)->next;}else *slot=0;result->prev=0;result->next=0;break;}}return result;}};
+struct Array {void* table;Node** data;unsigned count,capacity;void* pool;Array(){FUN_005cc770();}~Array(){BSScrapArray_Destructor_3();}void FUN_005cc770();void BSScrapArray_Destructor_3();void Clear(){if(data)count=0;}};
+struct Hash {float extent;Node* buckets[20];Node* FUN_005cc0e0();void AStarQueue_AddNode(Node*);Node* Pop(){Node* result=0;unsigned i=0;Node** slot=buckets;for(;i<20;++i,++slot){if(*slot!=result){result=*slot;if(result->next){result->next->prev=slot;*slot=(*slot)->next;}else *slot=0;result->prev=0;result->next=0;break;}}return result;}};
 struct Owner;
 struct Table {void* slot00;void(__thiscall* neighbors)(Owner*,Node*,Array*);bool(__thiscall* goal)(Owner*,Node*);};
 struct Owner {Table* table;
@@ -9738,7 +9758,7 @@ Node* Owner::FUN_005cc9d0()
                 if (current->parent == node)
                     return 0;
                 node->parent = current;
-                hash.FUN_005cc410(node);
+                hash.AStarQueue_AddNode(node);
                 float candidate = node->score;
                 float previous = best->score;
                 if (candidate < previous)
@@ -9919,7 +9939,7 @@ struct EventMap {
         }
         return 0;
     }
-    __declspec(noalias) void FUN_0089a5d0(MapItem*& pos, unsigned int& key, Event*& value);
+    __declspec(noalias) void NiTMapBase_GetNext_7(MapItem*& pos, unsigned int& key, Event*& value);
 };
 class Manager {
 public:
@@ -9937,7 +9957,7 @@ void N5db3b0::Manager::FUN_005db3b0(EventArray* out) {
     Event* value;
     MapItem* pos = events.GetFirstPos();
     while (pos) {
-        events.FUN_0089a5d0(pos, key, value);
+        events.NiTMapBase_GetNext_7(pos, key, value);
         out->Append(value);
     }
 }
@@ -10596,7 +10616,7 @@ struct SearchBase {Cache cache;
     virtual ~SearchBase(){}
 };
 struct SearchState {unsigned int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C;
-    void __thiscall FUN_005c56d0();~SearchState(){FUN_005c56d0();}
+    void __thiscall BSSimpleArray_Destructor_28();~SearchState(){BSSimpleArray_Destructor_28();}
 };
 struct Location {void* vtable;unsigned int unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24;
     ~Location(){vtable=DAT_00dc4dc0;}
@@ -10803,12 +10823,12 @@ struct O5cc190
     unsigned __int64 unk2000, unk2008, unk2010, unk2018, unk2020, unk2028, unk2030, unk2038;
     unsigned __int64 unk2040, unk2048, unk2050, unk2058, unk2060, unk2068, unk2070;
     V5cc190 here;
-    void FUN_005cc190(D5cc190* dest, M5cc190* mesh, unsigned int index);
+    void NavMeshSearch_SetNodeData(D5cc190* dest, M5cc190* mesh, unsigned int index);
 };
 
 // pdb: NavMeshSearch::SetNodeData | NavMeshSearch.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apNode, apNavMesh, aiTriangle
-void O5cc190::FUN_005cc190(D5cc190* dest, M5cc190* mesh, unsigned int index)
+void O5cc190::NavMeshSearch_SetNodeData(D5cc190* dest, M5cc190* mesh, unsigned int index)
 {
     D5cc190* target=*(D5cc190* volatile*)&dest;
     V5cc190 c;
@@ -10843,7 +10863,7 @@ struct NiPoint3 {
 struct Mesh { char pad[0x2c]; NiPoint3* verts; };
 struct Tri {
     Mesh* mesh;
-    void FUN_005df730(const NiPoint3& p);
+    void NavMeshObstacleCutter_IsPointInOverlappedArea(const NiPoint3& p);
     void FUN_005dfb10(const unsigned short& i0, const unsigned short& i1, const unsigned short& i2);
 };
 // pdb: NavMeshObstacleCutter::CheckTriangleAgainstOverlapped | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
@@ -10854,12 +10874,13 @@ void Tri::FUN_005dfb10(const unsigned short& i0, const unsigned short& i1, const
     NiPoint3 b = mesh->verts[i1];
     NiPoint3 c = mesh->verts[i2];
     NiPoint3 center = (a + b + c) * (1.0f / 3.0f);
-    FUN_005df730(center);
+    NavMeshObstacleCutter_IsPointInOverlappedArea(center);
 }
 }
 }   // namespace f3m_005dfb10
 
 // @f3 0x005d8b90
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005d8b90 {
 namespace Fix8b90 {
 class TESForm;
@@ -10875,10 +10896,10 @@ struct FixupOwner {
     unsigned int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     unsigned int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40;
     FixupArray forms;
-    void FUN_005d8b90();
+    void NavMeshInfo_InitDoorPointers();
 };
 // pdb: NavMeshInfo::InitDoorPointers | NavMeshInfo.obj | fnv360_0822_retail, call_gap, low
-void FixupOwner::FUN_005d8b90()
+void FixupOwner::NavMeshInfo_InitDoorPointers()
 {
     unsigned int count = forms.count;
     for (unsigned int i = 0; i < count; i++) {
@@ -10896,11 +10917,12 @@ void FixupOwner::FUN_005d8b90()
 }   // namespace f3m_005d8b90
 
 // @f3 0x005dd580
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005dd580 {
 typedef f3m_005dd6d0::f3m_005dd6d0::IntersectPoint Point;
 // pdb: NavMeshMath::Find2DIntersection | NavMeshMath.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aSegment1Start, aSegment1End, aSegment2Start, aSegment2End, apReturnIntersection
-bool __cdecl FUN_005dd580(const Point* a, const Point* b, const Point* c, const Point* d, Point* out)
+bool __cdecl NavMeshMath_Find2DIntersection_2(const Point* a, const Point* b, const Point* c, const Point* d, Point* out)
 {
     float t1 = (a->x-d->x)*(b->y-d->y) - (a->y-d->y)*(b->x-d->x);
     float t4 = (a->x-c->x)*(b->y-c->y) - (a->y-c->y)*(b->x-c->x);
@@ -10921,11 +10943,12 @@ bool __cdecl FUN_005dd580(const Point* a, const Point* b, const Point* c, const 
 }   // namespace f3m_005dd580
 
 // @f3 0x005d8d70
+// name: medium confidence, the symbol link and a separate reading agree
 #include <stdlib.h>
 namespace f3m_005d8d70 {
 struct RefMap_5d8d70 { bool FUN_00bea7b0(unsigned int id, void** out); };
 struct Registry_5d8d70 { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; RefMap_5d8d70 map; };
-class RecordManager_5d8d70 { public: void* FUN_00433ff0(EndianFile*,const void*); Registry_5d8d70* FUN_00433ff0(); };
+class RecordManager_5d8d70 { public: void* TES_GetNavMeshInfoMap(EndianFile*,const void*); Registry_5d8d70* TES_GetNavMeshInfoMap(); };
 void __cdecl TESForm_AddCompileIndex(unsigned int*, EndianFile*);
 struct Array_5d8d70 {
  virtual void dummy();
@@ -10942,17 +10965,17 @@ struct Array_5d8d70 {
 struct Object_5d8d70 {
  unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
  Array_5d8d70 first,second,third;
- void FUN_005d8d70(unsigned int* p,EndianFile* file,int version);
+ void NavMeshInfo_SetFromPortalChunk(unsigned int* p,EndianFile* file,int version);
 };
 // pdb: NavMeshInfo::SetFromPortalChunk | NavMeshInfo.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apChunkBuffer, apFile, aiFileVersionNumber
-void Object_5d8d70::FUN_005d8d70(unsigned int* p,EndianFile* file,int version) {
+void Object_5d8d70::NavMeshInfo_SetFromPortalChunk(unsigned int* p,EndianFile* file,int version) {
  unsigned int n=*p; if(file->swapWords)n=_byteswap_ulong(n);
  first.resize(n); ++p;
  for(unsigned int i=0;i<n;++i,++p) {
  unsigned int id=*p; if(file->swapWords)id=_byteswap_ulong(id);
  TESForm_AddCompileIndex(&id,file);
- unsigned int key=id; if(key) { Registry_5d8d70* r=reinterpret_cast<RecordManager_5d8d70*>(DAT_0107a0d8)->FUN_00433ff0(); void* value; bool found=r->map.FUN_00bea7b0(key,&value); first.data[i]=found?value:0; } else first.data[i]=0;
+ unsigned int key=id; if(key) { Registry_5d8d70* r=reinterpret_cast<RecordManager_5d8d70*>(DAT_0107a0d8)->TES_GetNavMeshInfoMap(); void* value; bool found=r->map.FUN_00bea7b0(key,&value); first.data[i]=found?value:0; } else first.data[i]=0;
  }
  if(version>=11) {
  n=*p; if(file->swapWords)n=_byteswap_ulong(n);
@@ -10960,7 +10983,7 @@ void Object_5d8d70::FUN_005d8d70(unsigned int* p,EndianFile* file,int version) {
  for(unsigned int i=0;i<n;++i,++p) {
  unsigned int id=*p; if(file->swapWords)id=_byteswap_ulong(id);
  TESForm_AddCompileIndex(&id,file);
- unsigned int key=id; if(key) { Registry_5d8d70* r=reinterpret_cast<RecordManager_5d8d70*>(DAT_0107a0d8)->FUN_00433ff0(); void* value; bool found=r->map.FUN_00bea7b0(key,&value); second.data[i]=found?value:0; } else second.data[i]=0;
+ unsigned int key=id; if(key) { Registry_5d8d70* r=reinterpret_cast<RecordManager_5d8d70*>(DAT_0107a0d8)->TES_GetNavMeshInfoMap(); void* value; bool found=r->map.FUN_00bea7b0(key,&value); second.data[i]=found?value:0; } else second.data[i]=0;
  }
  }
  n=*p;if(file->swapWords)n=_byteswap_ulong(n);
@@ -10976,7 +10999,7 @@ void Object_5d8d70::FUN_005d8d70(unsigned int* p,EndianFile* file,int version) {
 // Proposed name (inferred, low confidence): NavMeshSearchSLPoint::FindStraightLinePath
 namespace f3m_005d1d10 {
 struct MemoryManager1d10 {
-    void* FUN_0086bcb0();
+    void* MemoryManager_GetThreadScrapHeap();
 };
 extern MemoryManager1d10 DAT_01090a78;
 
@@ -11008,7 +11031,7 @@ template <class T>
 class ScrapArray1d10 : public SimpleArray1d10<T> {
 public:
     __forceinline ScrapArray1d10(unsigned int a_iReserve) {
-        pScrapHeap = DAT_01090a78.FUN_0086bcb0();
+        pScrapHeap = DAT_01090a78.MemoryManager_GetThreadScrapHeap();
         this->Initialize(a_iReserve);
     }
     ~ScrapArray1d10();
@@ -11059,7 +11082,7 @@ public:
     float fHeight;
     float fRadius;
 
-    bool FUN_005cd600(Request1d10* a_pRequest, int a_iFirst, int a_iSecond, ScrapArray1d10<PathPoint1d10>& a_rPoints,
+    bool NavMeshSearch_BuildNodePath(Request1d10* a_pRequest, int a_iFirst, int a_iSecond, ScrapArray1d10<PathPoint1d10>& a_rPoints,
                       ScrapArray1d10<PathEdge1d10>& a_rEdges, int a_iFlags);
     bool FUN_005d1d10(Request1d10* a_pRequest, int a_iFirst, int a_iSecond);
 };
@@ -11073,12 +11096,13 @@ bool FUN_005d1d10_Owner::FUN_005d1d10(Request1d10* a_pRequest, int a_iFirst, int
 
     ScrapArray1d10<PathPoint1d10> kPoints(0x20);
     ScrapArray1d10<PathEdge1d10> kEdges(0x20);
-    return FUN_005cd600(a_pRequest, a_iFirst, a_iSecond, kPoints, kEdges, 0);
+    return NavMeshSearch_BuildNodePath(a_pRequest, a_iFirst, a_iSecond, kPoints, kEdges, 0);
 }
 
 }
 
 // @f3 0x005c2870
+// name: medium confidence, the symbol link and a separate reading agree
 extern const double DAT_00de7c28;
 namespace f3m_005c2870 {
 namespace Bounds515
@@ -11095,11 +11119,11 @@ struct Bounds
     unsigned int pad24, pad28;
     const Point* vertices;
     const void* mesh;
-    bool FUN_005c2870(const Point*) const;
+    bool NavMeshBounds_IsPointInBounds(const Point*) const;
 };
 // pdb: NavMeshBounds::IsPointInBounds | NavMeshBounds.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aPoint
-bool Bounds::FUN_005c2870(const Point* point) const
+bool Bounds::NavMeshBounds_IsPointInBounds(const Point* point) const
 {
     if (point->x >= lower.x && point->x <= upper.x &&
         point->y >= lower.y && point->y <= upper.y &&
@@ -11764,12 +11788,12 @@ struct Hit
     unsigned int unk2040, unk2044, unk2048, unk204C, unk2050, unk2054, unk2058, unk205C;
     unsigned int unk2060, unk2064, unk2068, unk206C;
     float unk2070, unk2074, unk2078, unk207C;
-    void FUN_005ce140(Result* result, Mesh* mesh, unsigned short triangle);
+    void NavMeshSearchFlee_SetNodeData(Result* result, Mesh* mesh, unsigned short triangle);
 };
 
 // pdb: NavMeshSearchFlee::SetNodeData | NavMeshSearchFlee.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apNode, apNavMesh, aiTriangle
-void Hit::FUN_005ce140(Result* result, Mesh* mesh, unsigned short triangle)
+void Hit::NavMeshSearchFlee_SetNodeData(Result* result, Mesh* mesh, unsigned short triangle)
 {
     result->unk08 = mesh;
     result->unk0c = triangle;
@@ -11864,7 +11888,7 @@ inline float FUN_004019b0(float x) {return (float)sqrt(x);}
 // @fnv 0x006bb570
 // pdb: NavMeshMath::ComputeTangentPoints | NavMeshMath.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aCircle1, aCircle2, aDirection, aResults
-int FUN_005dea40(const Sphere& aSphereA, const Sphere& aSphereB, ANGLE_DIRECTION direction,
+int NavMeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSphereB, ANGLE_DIRECTION direction,
                                          SphereTangents& aTangents)
 {
     int sumSquared = 0;
@@ -11977,7 +12001,7 @@ struct Held5d89e0 {
     }
 };
 
-__declspec(noinline) void __cdecl FUN_005b87d0(Held5d89e0* dest, Form5d89e0* src) {
+__declspec(noinline) void __cdecl NavMeshPtr_MakeNavMeshPtr(Held5d89e0* dest, Form5d89e0* src) {
     Form5d89e0* old = dest->obj;
     dest->obj = src;
     if (old)
@@ -12033,7 +12057,7 @@ struct Owner5d89e0 {
     Form5d89e0** unk48;
     unsigned unk4C;
 
-    void FUN_005d89e0(unsigned* out);
+    void NavMeshInfo_FillPortalChunk(unsigned* out);
 };
 
 FNV_STATIC_ASSERT(offsetof(Owner5d89e0, unk28) == 0x28);
@@ -12048,7 +12072,7 @@ FNV_STATIC_ASSERT(offsetof(Form5d89e0, ref) == 0x1c);
 
 // pdb: NavMeshInfo::FillPortalChunk | NavMeshInfo.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apChunkBuffer
-void Owner5d89e0::FUN_005d89e0(unsigned* out) {
+void Owner5d89e0::NavMeshInfo_FillPortalChunk(unsigned* out) {
     unsigned raw = unk2C;
     if (DAT_0106dd0e)
         raw = _byteswap_ulong(raw);
@@ -12058,7 +12082,7 @@ void Owner5d89e0::FUN_005d89e0(unsigned* out) {
     for (unsigned i = 0; i < count; ++i) {
         Entry5d89e0* entry = unk28[i];
         Held5d89e0 held;
-        FUN_005b87d0(&held, entry->unk54);
+        NavMeshPtr_MakeNavMeshPtr(&held, entry->unk54);
         if (entry->unk54) {
             unsigned id = held.obj->formID;
             if (DAT_0106dd0e)
@@ -12077,7 +12101,7 @@ void Owner5d89e0::FUN_005d89e0(unsigned* out) {
     for (unsigned i = 0; i < count; ++i) {
         Entry5d89e0* entry = unk38[i];
         Held5d89e0 held;
-        FUN_005b87d0(&held, entry->unk54);
+        NavMeshPtr_MakeNavMeshPtr(&held, entry->unk54);
         if (entry->unk54) {
             unsigned id = held.obj->formID;
             if (DAT_0106dd0e)
@@ -12109,6 +12133,7 @@ void Owner5d89e0::FUN_005d89e0(unsigned* out) {
 }   // namespace f3m_005d89e0
 
 // @f3 0x005dd320
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_005dd320 {
 namespace n5dd320 {
@@ -12122,7 +12147,7 @@ struct Vec2 {
 };
 // pdb: NavMeshMath::Find2DIntersection | NavMeshMath.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSNavmeshMath::Find2DIntersection)
 // pdb params: aSegment1Start, aSegment1End, aSegment2Start, aSegment2End, apReturnIntersection
-bool __cdecl FUN_005dd320(const Vec2* p1, const Vec2* p2, const Vec2* q1, const Vec2* q2, Vec2* out)
+bool __cdecl NavMeshMath_Find2DIntersection(const Vec2* p1, const Vec2* p2, const Vec2* q1, const Vec2* q2, Vec2* out)
 {
     float d1 = (p1->x - q2->x) * (p2->y - q2->y) - (p1->y - q2->y) * (p2->x - q2->x);
     float d2 = (p2->y - q1->y) * (p1->x - q1->x) - (p1->y - q1->y) * (p2->x - q1->x);
@@ -12146,6 +12171,7 @@ bool __cdecl FUN_005dd320(const Vec2* p1, const Vec2* p2, const Vec2* q1, const 
 }   // namespace f3m_005dd320
 
 // @f3 0x005d8c80
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_0106ab70;
 extern void* DAT_00dd8fd0;
 extern void* DAT_00e00d68;
@@ -12191,15 +12217,16 @@ Obj_005d8c80::~Obj_005d8c80()
     Location* current = location;
     if (current) current->FUN_005b84d0(0);
     C58* shape = bounds;
-    if (shape) { shape->FUN_005c3220(); DAT_01090a78.FUN_0086ba60(shape); }
+    if (shape) { shape->FUN_005c3220(); DAT_01090a78.MemoryManager_Deallocate(shape); }
 }
 
 }   // namespace f3m_005d8c80
 
 // @f3 0x005cbe40
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005cbe40 {
 struct Options { float value; bool b4; bool b5; bool b6; bool b7; bool b8; Options() { value=0; b4=false; b5=false; b6=false; b7=false; b8=false; } };
-struct Member9C { void FUN_00aaab30(); };
+struct Member9C { void NiTArray_RemoveAll_2(); };
 struct Manager {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
  int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
@@ -12222,13 +12249,13 @@ extern int DAT_0106e9cc;
 struct Owner {
  int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC;
  Member200 member; bool enabled;
- void FUN_005c9bf0(Form* form, bool flag);
- void FUN_005cbe40();
+ void NavMeshRender_AddDrawOnlyNavMeshes(Form* form, bool flag);
+ void NavMeshRender_UpdateRenderOnlyNavMeshes();
 };
 extern Owner* DAT_01074570;
 // pdb: NavMeshRender::UpdateRenderOnlyNavMeshes | NavMeshRender.obj | fnv360_0822_retail, call_dedup, low
-void Owner::FUN_005cbe40() {
- DAT_01074598->member.FUN_00aaab30();
+void Owner::NavMeshRender_UpdateRenderOnlyNavMeshes() {
+ DAT_01074598->member.NiTArray_RemoveAll_2();
  DAT_01074598->FUN_008268a0();
  { Options options; DAT_01074598->FUN_008264c0(&options); }
  member.FUN_006bd950();
@@ -12240,10 +12267,10 @@ void Owner::FUN_005cbe40() {
    for (int x = cell->TESObjectCELL_GetDataX() - half; x <= cell->TESObjectCELL_GetDataX() + half; x++)
     for (int y = cell->TESObjectCELL_GetDataY() - half; y <= cell->TESObjectCELL_GetDataY() + half; y++) {
      Form* form = cell->FUN_004d3780(x, y)->TESWorldSpace_GetCellFromCellCoord();
-     FUN_005c9bf0(form, false);
+     NavMeshRender_AddDrawOnlyNavMeshes(form, false);
     }
   } else {
-   DAT_01074570->FUN_005c9bf0((Form*)cell, false);
+   DAT_01074570->NavMeshRender_AddDrawOnlyNavMeshes((Form*)cell, false);
   }
  }
  DAT_01074598->FUN_008268a0();
@@ -12355,7 +12382,7 @@ FUN_005df350::FUN_005df350(int a, int b, int c) {
 }   // namespace f3m_005df350
 
 // @f3 0x005de1b0
-// Proposed name (inferred, medium confidence): Geometry::IsPointWithinRadiusOfSegment
+// name: inferred, medium confidence: Geometry::IsPointWithinRadiusOfSegment
 namespace f3m_005de1b0 {
 namespace n5de1b0 {
 class NiPoint3 {
@@ -12367,7 +12394,7 @@ public:
     float SqrLength() const { return x * x + y * y + z * z; }
     float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
 };
-int __cdecl FUN_005de1b0(const NiPoint3& p, float r, const NiPoint3& a, const NiPoint3& b)
+int __cdecl Geometry_IsPointWithinRadiusOfSegment(const NiPoint3& p, float r, const NiPoint3& a, const NiPoint3& b)
 {
     NiPoint3 ab = b - a;
     NiPoint3 ap = p - a;
@@ -12405,7 +12432,7 @@ struct OutputVt5c1190 {void* unk00;unsigned short* (__thiscall* allocate)(Output
 struct Output5c1190 {
  OutputVt5c1190* vtable;unsigned short* buffer;unsigned int size;unsigned int capacity;
  void FUN_00548790(unsigned int,unsigned int);
- unsigned int FUN_005b9790();
+ unsigned int BSSimpleArray_AddUninitialized_2();
  void Clear() {if(buffer) size=0;}
  __forceinline void Add(unsigned short value) {
  if(size==capacity) {
@@ -12417,7 +12444,7 @@ struct Output5c1190 {
  }
 };
 struct Value5c25{unsigned short first,second;};
-struct Map5c25{void**table;unsigned hashSize;void**buckets;unsigned count;bool FUN_005bcdd0(unsigned short,Value5c25&);};
+struct Map5c25{void**table;unsigned hashSize;void**buckets;unsigned count;bool NiTMapBase_GetAt_3(unsigned short,Value5c25&);};
 struct Face5c1190 {unsigned short indices[3];unsigned short unk06;int unk08;int unk0C;};
 
 struct Owner5c2490 {
@@ -12460,12 +12487,12 @@ struct Owner5c2490 {
  unsigned short* unk9C;
  unsigned int unkA0;
  void NavMesh_CreatePOVs();
- unsigned int FUN_005c2490(unsigned short index, Output5c1190* out);
+ unsigned int NavMesh_GetPOVsForTriangle(unsigned short index, Output5c1190* out);
 };
 
 // pdb: NavMesh::GetPOVsForTriangle | NavMesh_Util.obj | fnv360_0822_retail, objrun, medium
 // pdb params: ausTriangle, aRetPOVs
-unsigned int Owner5c2490::FUN_005c2490(unsigned short index, Output5c1190* out) {
+unsigned int Owner5c2490::NavMesh_GetPOVsForTriangle(unsigned short index, Output5c1190* out) {
  if (!map.count) NavMesh_CreatePOVs();
  if (out->buffer) out->size = 0;
  unsigned int found = 0;
@@ -12473,7 +12500,7 @@ unsigned int Owner5c2490::FUN_005c2490(unsigned short index, Output5c1190* out) 
  for (int i = 0; i < 3; ++i) {
   unsigned short value = face->indices[i];
   Value5c25 val;
-  if (map.FUN_005bcdd0(value, val)) {
+  if (map.NiTMapBase_GetAt_3(value, val)) {
    out->Add(value);
    ++found;
   }
@@ -12481,7 +12508,7 @@ unsigned int Owner5c2490::FUN_005c2490(unsigned short index, Output5c1190* out) 
  if (index >= unkA0) return found;
 unsigned short* p = &unk9C[index];
  if (*p != 0xFFFF) {
-  unsigned int pos = out->FUN_005b9790();
+  unsigned int pos = out->BSSimpleArray_AddUninitialized_2();
   unsigned short* buf = out->buffer;
   buf[pos] = *p;
   return found + 1;
@@ -12498,7 +12525,7 @@ unsigned short* p = &unk9C[index];
 }   // namespace f3m_005c2490
 
 // @f3 0x005d5490
-// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::AddNavMeshPOVs
+// name: inferred, medium confidence: PathSmootherPOVSearch::AddNavMeshPOVs
 namespace N5d5490 {
 
 class NiPoint3
@@ -12510,7 +12537,7 @@ extern NiPoint3 DAT_0108ec68;  // NiPoint3::ZERO
 
 struct MemoryManager
 {
-    void* FUN_0086b930(unsigned int size);  // RawAllocate
+    void* MemoryManager_Allocate(unsigned int size);  // RawAllocate
 };
 extern MemoryManager DAT_01090a78;
 
@@ -12658,7 +12685,7 @@ class PathSmootherPOVPoint
 {
   public:
     PathSmootherPOVPoint() : eType(-1), Center(DAT_0108ec68), fRadius(0.0f), m_fWeight(1.0f) {}
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     int eType;
     NiPoint3 Center;
     float fRadius;
@@ -12714,10 +12741,10 @@ class PathSmootherPOVSearch : public AStarSearch
     BSSimpleArray<PathSmootherPOVPoint*> m_kPrimaryPathPoints, m_kSecondaryPathPoints, m_kRequestPathPoints,
         m_kPathPoints;
 
-    void FUN_005d5490();
+    void PathSmootherPOVSearch_AddNavMeshPOVs();
 };
 
-void PathSmootherPOVSearch::FUN_005d5490()
+void PathSmootherPOVSearch::PathSmootherPOVSearch_AddNavMeshPOVs()
 {
     BSSimpleArray<NavMesh*> uniqueMeshes;
     for (unsigned int i = 0; i < Triangles->GetSize(); ++i)
@@ -12819,7 +12846,7 @@ struct Point {
 
 // pdb: NavMeshMath::DistanceFromLine | NavMeshMath.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aPoint, aLineStart, aLineEnd
-float __cdecl FUN_005dcb80(const Point& apPoint, const Point& apOrigin, const Point& apSecond)
+float __cdecl NavMeshMath_DistanceFromLine(const Point& apPoint, const Point& apOrigin, const Point& apSecond)
 {
     const Point direction = apSecond - apOrigin;
     const Point offset = apPoint - apOrigin;
@@ -13148,7 +13175,7 @@ struct LOSSearch
     int unk207c;
     Pt3 destination;
 
-    __declspec(noalias) int FUN_005cc560(unsigned int key, float cost, SearchNode** out);
+    __declspec(noalias) int AStarSearch_GetOrCreateAStarNode(unsigned int key, float cost, SearchNode** out);
     void InitNavMeshPoint(SearchNode* node, NavMesh* mesh, unsigned short tri);
     static unsigned int MakeKey(NavMesh* mesh, unsigned short tri) { return (mesh->GetID() << 16) | tri; }
     bool NavMeshSearchLOS_GetNodeConnections(SearchNode* origin, NodeArray* output);
@@ -13244,7 +13271,7 @@ bool LOSSearch::NavMeshSearchLOS_GetNodeConnections(SearchNode* origin, NodeArra
             cost = (origin->cost + cost) * (1.0 + extraCost);
             cost *= edgeModifier;
             SearchNode* nextNode;
-            switch (FUN_005cc560(MakeKey(connectedMesh, connectedTri), cost, &nextNode))
+            switch (AStarSearch_GetOrCreateAStarNode(MakeKey(connectedMesh, connectedTri), cost, &nextNode))
             {
             case 0:
                 InitNavMeshPoint(nextNode, connectedMesh, connectedTri);
@@ -13282,7 +13309,7 @@ extern const NiPoint3 NiPoint3_ZERO;
 
 struct MemoryManager
 {
-    void* FUN_0086b930(unsigned int size);
+    void* MemoryManager_Allocate(unsigned int size);
 };
 extern MemoryManager g_memoryManager;
 
@@ -13291,7 +13318,7 @@ class NavMeshInfo;
 class NavMesh
 {
   public:
-    const NavMeshInfo* FUN_005b84c0();
+    const NavMeshInfo* NavMesh_GetNavMeshInfo();
 };
 
 struct NavMeshEdgeData
@@ -13325,13 +13352,13 @@ class PathingLocation
     virtual ~PathingLocation() {}
 };
 
-bool FUN_005f9620(const PathingLocation& loc, float radius, NavMeshEdgePoint& edge);
+bool Pathing_FindClosestOpenEdge(const PathingLocation& loc, float radius, NavMeshEdgePoint& edge);
 
 class PathSmootherPOVPoint
 {
   public:
     PathSmootherPOVPoint() : eType(-1), Center(NiPoint3_ZERO), fRadius(0), m_fWeight(1) {}
-    static void* operator new(unsigned int size) { return g_memoryManager.FUN_0086b930(size); }
+    static void* operator new(unsigned int size) { return g_memoryManager.MemoryManager_Allocate(size); }
     int eType;
     NiPoint3 Center;
     float fRadius;
@@ -13394,9 +13421,9 @@ class PathSmootherPOVSearch : public AStarSearch
 void PathSmootherPOVSearch::FUN_005d5810()
 {
     NavMeshEdgePoint startEdge;
-    PathingLocation StartLoc(m_kPathStartPosition, Triangles->GetFirstElement().m_pLocationNavMesh->FUN_005b84c0(),
+    PathingLocation StartLoc(m_kPathStartPosition, Triangles->GetFirstElement().m_pLocationNavMesh->NavMesh_GetNavMeshInfo(),
                              Triangles->GetFirstElement().m_usTriangleIdentifier);
-    if (FUN_005f9620(StartLoc, pRequest->GetFloatAtOffset68(), startEdge))
+    if (Pathing_FindClosestOpenEdge(StartLoc, pRequest->GetFloatAtOffset68(), startEdge))
     {
         NiPoint3 Diff = m_kPathStartPosition - startEdge.Location;
         NiPoint3 Perp = DAT_011a9484.CrossProduct(Diff);
@@ -13422,9 +13449,9 @@ void PathSmootherPOVSearch::FUN_005d5810()
         m_kRequestPathPoints.Add(pPOV2);
     }
     NavMeshEdgePoint GoalEdgeLoc;
-    PathingLocation GoalPathLocation(m_kGoalPosition, Triangles->GetLastElement().m_pLocationNavMesh->FUN_005b84c0(),
+    PathingLocation GoalPathLocation(m_kGoalPosition, Triangles->GetLastElement().m_pLocationNavMesh->NavMesh_GetNavMeshInfo(),
                                      Triangles->GetLastElement().m_usTriangleIdentifier);
-    if (FUN_005f9620(GoalPathLocation, pRequest->GetFloatAtOffset68(), GoalEdgeLoc))
+    if (Pathing_FindClosestOpenEdge(GoalPathLocation, pRequest->GetFloatAtOffset68(), GoalEdgeLoc))
     {
         NiPoint3 Perp = DAT_011a9484.CrossProduct(m_kGoalPosition - GoalEdgeLoc.Location);
         PathSmootherPOVPoint* pLeftPOV = new PathSmootherPOVPoint;
@@ -13534,7 +13561,7 @@ bool Picker5cf640::NavMeshSearchLOS_IsGoalNode(n5cf640::Pick* pick)
 }   // namespace f3m_005cf640
 
 // @f3 0x005d4880
-// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::RunAStar
+// name: inferred, medium confidence: PathSmootherPOVSearch::RunAStar
 namespace f3m_005d4880 {
 namespace n5d4880 {
 extern void (__stdcall* const DAT_00d9b074)(unsigned);
@@ -13561,7 +13588,7 @@ struct NodeList {
 struct OpenSet {
     int unk00;
     PathNode* buckets[20];
-    PathNode* FUN_005c45e0();
+    PathNode* AStarOpenList_PopBest();
     void FUN_005d3ca0(PathNode* node);
     __forceinline PathNode* Pop()
     {
@@ -13598,14 +13625,14 @@ public:
     PathNode* current;
     unsigned unk2050;
     bool yield;
-    PathNode* FUN_005d4880();
+    PathNode* PathSmootherPOVSearch_RunAStar();
 };
 }
 using namespace n5d4880;
-PathNode* Search::FUN_005d4880()
+PathNode* Search::PathSmootherPOVSearch_RunAStar()
 {
     NodeList neighbors;
-    current = open.FUN_005c45e0();
+    current = open.AStarOpenList_PopBest();
     if (!current)
         return 0;
     best = current;
@@ -13669,7 +13696,7 @@ int unk2c;
 int unk30;
 int unk34;
 int unk38;
-void FUN_00600920(void*,void*); EntryC5c(void* a,void* b) { FUN_00600920(a,b); } };
+void PathingNode_Constructor_2(void*,void*); EntryC5c(void* a,void* b) { PathingNode_Constructor_2(a,b); } };
 struct ArrayC5c { virtual void v0(); EntryC5c* data; unsigned count;unsigned capacity;unsigned FUN_005c5800(); __forceinline unsigned Append(void* a,void* b) { unsigned i=FUN_005c5800(); new (&data[i]) EntryC5c(a,b); return i; }};
 struct OwnerC5c {
 int unk00;
@@ -13688,7 +13715,7 @@ unsigned OwnerC5c::FUN_005c5cf0(void* a,void* b) { const unsigned i = entries.FU
 }   // namespace f3m_005c5cf0
 
 // @f3 0x005ce9e0
-// Proposed name (inferred, medium confidence): NavMeshSearchFlee::BuildNodePath
+// name: inferred, medium confidence: NavMeshSearchFlee::BuildNodePath
 namespace n5ce9e0 {
 
 struct Pt3
@@ -13732,7 +13759,7 @@ struct Path
 
 struct Locator
 {
-    float FUN_005fc160(Pt3* pos, Pt3* out);
+    float PathingAvoidNodeArray_ComputeCenter(Pt3* pos, Pt3* out);
 };
 
 struct Mover
@@ -13770,13 +13797,13 @@ struct Planner
     char pad2081[3];
     Pt3 dest;
 
-    int FUN_005cc950(int id, Key* key, float f);
-    void FUN_005ce140(int node, Ref* ref, unsigned short index);
-    bool FUN_005cd590(Path* path, int arg, ByteArg b);
-    bool FUN_005ce9e0(Mover* m, Key* k, Path* path, int arg);
+    int AStarSearch_AddStartNode(int id, Key* key, float f);
+    void NavMeshSearchFlee_SetNodeData(int node, Ref* ref, unsigned short index);
+    bool AStarSearch_Search(Path* path, int arg, ByteArg b);
+    bool NavMeshSearchFlee_BuildNodePath(Mover* m, Key* k, Path* path, int arg);
 };
 
-bool Planner::FUN_005ce9e0(Mover* m, Key* k, Path* path, int arg)
+bool Planner::NavMeshSearchFlee_BuildNodePath(Mover* m, Key* k, Path* path, int arg)
 {
     mover = m;
     key = *k;
@@ -13785,9 +13812,9 @@ bool Planner::FUN_005ce9e0(Mover* m, Key* k, Path* path, int arg)
     target = g_zero;
     radius = m->radius;
     if (m->locator)
-        m->locator->FUN_005fc160(&pos, &target);
-    int node = FUN_005cc950(k->Hash(), k, 0.0f);
-    FUN_005ce140(node, k->ref, k->index);
+        m->locator->PathingAvoidNodeArray_ComputeCenter(&pos, &target);
+    int node = AStarSearch_AddStartNode(k->Hash(), k, 0.0f);
+    NavMeshSearchFlee_SetNodeData(node, k->ref, k->index);
     if ((unsigned)(m->flags5a & 2) <= 0)
     {
         hasDest = true;
@@ -13795,7 +13822,7 @@ bool Planner::FUN_005ce9e0(Mover* m, Key* k, Path* path, int arg)
     }
     ByteArg flag;
     flag.v = mover->m9b;
-    bool r = FUN_005cd590(path, arg, flag);
+    bool r = AStarSearch_Search(path, arg, flag);
     if (!r && path->count)
     {
         PathNode& n = path->nodes[path->count - 1];
@@ -13887,10 +13914,11 @@ Entry* Search::FUN_005d4b00(const SearchKey* a, const SearchLink* b)
 }   // namespace f3m_005d4b00
 
 // @f3 0x005d1f20
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern float DAT_00f67f08;
 namespace f3m_005d1f20 {
-// Candidate for FUN_005d1f20 (0x005d1f20, 322 bytes) - unit_80b4b0034fa5.cpp
+// Candidate for NavMeshTriangle_GetCoverLevel (0x005d1f20, 322 bytes) - unit_80b4b0034fa5.cpp
 // __cdecl unsigned int(float scale, bool a, bool b): p = g_0.0625 * scale;
 // b: f=floor(p); if (p-f < 0.25f) return (unsigned)f; else (unsigned)ceil(p);
 // a: (unsigned)floor(p); else (unsigned)ceil(p); common tail clamps to 15.
@@ -13901,7 +13929,7 @@ namespace f3m_005d1f20 {
 
 // pdb: NavMeshTriangle::GetCoverLevel | NavMeshTriangle.obj | fnv360_0822_retail, call_gap, low
 // pdb params: afHeight, abRoundDown, abRoundClosest
-unsigned int __cdecl FUN_005d1f20(float scale, bool a, bool b)
+unsigned int __cdecl NavMeshTriangle_GetCoverLevel(float scale, bool a, bool b)
 {
     unsigned int result;
     float p = DAT_00f67f08 * scale;
@@ -13924,6 +13952,7 @@ unsigned int __cdecl FUN_005d1f20(float scale, bool a, bool b)
 }   // namespace f3m_005d1f20
 
 // @f3 0x005dfc00
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005dfc00 {
 namespace Match5dfc00 {
 struct Vec2 { float x,y; Vec2(float a,float b):x(a),y(b){} };
@@ -13943,12 +13972,12 @@ struct Owner {
     Mesh* mesh;
     unsigned unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30;
     Edge** edges; unsigned count;
-    bool FUN_005df730(const Vec3&);
-    bool FUN_005dfc00(Vertex*,Vertex*);
+    bool NavMeshObstacleCutter_IsPointInOverlappedArea(const Vec3&);
+    bool NavMeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(Vertex*,Vertex*);
 };
 // pdb: NavMeshObstacleCutter::CheckPotentialEdgeAgainstRunningEdgeList | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apVert1, apVert2
-bool Owner::FUN_005dfc00(Vertex* a,Vertex* b) {
+bool Owner::NavMeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(Vertex* a,Vertex* b) {
     if(a->flag2 && b->flag2) return false;
     if(!a->flag2 && a->flag6) return false;
     if(!b->flag2 && b->flag6) return false;
@@ -13957,7 +13986,7 @@ bool Owner::FUN_005dfc00(Vertex* a,Vertex* b) {
     Vec2 first=pa->XY();
     Vec2 second=pb->XY();
     if(a->flag2!=b->flag2) {
-        if(!FUN_005df730((*pa+*pb)*0.5)) return false;
+        if(!NavMeshObstacleCutter_IsPointInOverlappedArea((*pa+*pb)*0.5)) return false;
     }
     for(unsigned i=count-1;i!=unsigned(-1);--i) {
         Edge* edge=edges[i];
@@ -13977,7 +14006,7 @@ bool Owner::FUN_005dfc00(Vertex* a,Vertex* b) {
 }   // namespace f3m_005dfc00
 
 // @f3 0x005c5f90
-// Proposed name (inferred, medium confidence): AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::ComputePath
+// name: inferred, medium confidence: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::ComputePath
 namespace f3m_005c5f90 {
 namespace NativePathSearch5c5f90 {
 namespace PathSearch {
@@ -14001,15 +14030,15 @@ struct NodeList {
     unsigned capacity;
     void* allocator;
     void FUN_005c5b60();
-    void FUN_005c5bd0();
+    void BSScrapArray_Destructor_2();
     __forceinline NodeList() { FUN_005c5b60(); }
-    __forceinline ~NodeList() { FUN_005c5bd0(); }
+    __forceinline ~NodeList() { BSScrapArray_Destructor_2(); }
     __forceinline void Clear() { if (data) size = 0; }
 };
 struct OpenSet {
     int unk00;
     PathNode* buckets[20];
-    PathNode* FUN_005c45e0();
+    PathNode* AStarOpenList_PopBest();
     void FUN_005d3ca0(PathNode* node);
     __forceinline PathNode* Pop()
     {
@@ -14050,14 +14079,14 @@ public:
     __forceinline SearchState& State() {
         return *reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x1ff4);
     }
-    PathNode* FUN_005c5f90();
+    PathNode* AStarSearch_ComputePath();
 };
 }
 using namespace PathSearch;
-PathNode* Search::FUN_005c5f90()
+PathNode* Search::AStarSearch_ComputePath()
 {
     NodeList neighbors;
-    State().current = State().open.FUN_005c45e0();
+    State().current = State().open.AStarOpenList_PopBest();
     if (!State().current)
         return 0;
     State().best = State().current;
@@ -14104,6 +14133,7 @@ PathNode* Search::FUN_005c5f90()
 }   // namespace f3m_005c5f90
 
 // @f3 0x005dbf60
+// name: inferred, medium confidence (two separate readings agree): AStarSearch<NavMeshInfoSearchNode,NavMeshInfoSearchLink>::Search
 namespace f3m_005dbf60 {
 namespace NativePathSearch5c5f90 {
 namespace PathSearch {
@@ -14123,9 +14153,9 @@ struct NodeList {
     unsigned capacity;
     void* allocator;
     void FUN_005dbdb0();
-    void FUN_005dbe20();
+    void BSScrapArray_Destructor_7();
     __forceinline NodeList() { FUN_005dbdb0(); }
-    __forceinline ~NodeList() { FUN_005dbe20(); }
+    __forceinline ~NodeList() { BSScrapArray_Destructor_7(); }
     __forceinline void Clear() { if (data) size = 0; }
 };
 struct OpenSet {
@@ -14172,11 +14202,11 @@ public:
     __forceinline SearchState& State() {
         return *reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x1ff4);
     }
-    PathNode* FUN_005dbf60();
+    PathNode* AStarSearch_Search_2();
 };
 }
 using namespace PathSearch;
-PathNode* Search::FUN_005dbf60()
+PathNode* Search::AStarSearch_Search_2()
 {
     NodeList neighbors;
     State().current = State().open.FUN_007a9d50();
@@ -14256,10 +14286,10 @@ struct Owner : Base {
     ArrC unk20DC;
     ArrD unk20EC, unk20FC;
     virtual __forceinline ~Owner() { }
-    void FUN_005d4080();
+    void PathSmootherPOVSearch_Destructor();
 };
 // pdb: PathSmootherPOVSearch::~PathSmootherPOVSearch | PathSmootherPOV.obj | fnv360_0822_retail, call_seq, medium
-void Owner::FUN_005d4080()
+void Owner::PathSmootherPOVSearch_Destructor()
 {
     this->Owner::~Owner();
 }
@@ -14280,7 +14310,7 @@ struct V3d {
 }
 // pdb: NavMeshMath::SegmentPlaneIntersection | NavMeshMath.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aLineStart, aLineEnd, aPlaneV0, aPlaneNormal, apRet
-int FUN_005dccb0(f3m_005dccb0::V3d* p1, f3m_005dccb0::V3d* p2, f3m_005dccb0::V3d* p3, f3m_005dccb0::V3d* n,
+int NavMeshMath_SegmentPlaneIntersection(f3m_005dccb0::V3d* p1, f3m_005dccb0::V3d* p2, f3m_005dccb0::V3d* p3, f3m_005dccb0::V3d* n,
                  f3m_005dccb0::V3d* out)
 {
     using namespace f3m_005dccb0;
@@ -14307,7 +14337,7 @@ int FUN_005dccb0(f3m_005dccb0::V3d* p1, f3m_005dccb0::V3d* p2, f3m_005dccb0::V3d
 }   // namespace f3m_005dccb0
 
 // @f3 0x005d73e0
-// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::AddIntersectingPOVsAsBadNodes
+// name: inferred, medium confidence: PathSmootherPOVSearch::AddIntersectingPOVsAsBadNodes
 namespace f3m_005d73e0 {
 namespace NarrowPortal5d73 {
     struct SearchNode;
@@ -14345,7 +14375,7 @@ namespace NarrowPortal5d73 {
         }
         float SquaredLength() const { return x*x + y*y + z*z; }
     };
-    struct Mesh { void FUN_005b8960(unsigned short, int, Point*, Point*); };
+    struct Mesh { void NavMesh_GetEdgeVertices_2(unsigned short, int, Point*, Point*); };
     struct Edge {
         Mesh* mesh;
         unsigned short triangle;
@@ -14372,10 +14402,10 @@ namespace NarrowPortal5d73 {
         Edges* GetEdges() const {
             return *static_cast<Edges* const volatile*>(&edges);
         }
-        bool FUN_005d73e0(Edges*);
+        bool PathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(Edges*);
     };
 
-    bool PathSmoother::FUN_005d73e0(Edges* output)
+    bool PathSmoother::PathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(Edges* output)
     {
         if (!output)
             return false;
@@ -14383,7 +14413,7 @@ namespace NarrowPortal5d73 {
         for (unsigned i = 0; i < GetEdges()->size; ++i) {
             const Edge& edge = GetEdges()->data[i];
             Point first, second;
-            edge.mesh->FUN_005b8960(edge.triangle, edge.edge, &first, &second);
+            edge.mesh->NavMesh_GetEdgeVertices_2(edge.triangle, edge.edge, &first, &second);
             const Point delta = first - second;
             float distanceSquared = delta.SquaredLength();
             if (distanceSquared < request->radius * request->radius * 4.0) {
@@ -14401,7 +14431,7 @@ namespace f3m_005d9990 {
 namespace n5d9990 {
 struct Obj { virtual ~Obj(); };
 struct OuterVal {
-    void FUN_005d8c80();
+    void NavMeshInfo_Destructor();
 };
 struct Item {
     Item* next;
@@ -14438,7 +14468,7 @@ template <class V> struct Map {
         for (unsigned int i = 0; i < hashSize; ++i) if (table[i]) return table[i];
         return 0;
     }
-    __declspec(noalias) void FUN_0089a5d0(void** pos, void** key, V** value);
+    __declspec(noalias) void NiTMapBase_GetNext_7(void** pos, void** key, V** value);
     void FUN_006bd950();
 };
 struct Owner {
@@ -14467,10 +14497,10 @@ void Owner::FUN_005d9990()
     while (pos) {
         void* key;
         OuterVal* value;
-        map1.FUN_0089a5d0(&pos, &key, &value);
+        map1.NiTMapBase_GetNext_7(&pos, &key, &value);
         if (value) {
-            value->FUN_005d8c80();
-            DAT_01090a78.FUN_0086ba60(value);
+            value->NavMeshInfo_Destructor();
+            DAT_01090a78.MemoryManager_Deallocate(value);
         }
     }
     map1.FUN_006bd950();
@@ -14478,7 +14508,7 @@ void Owner::FUN_005d9990()
     while (pos) {
         void* key;
         InnerMap* value;
-        map2.FUN_0089a5d0(&pos, &key, &value);
+        map2.NiTMapBase_GetNext_7(&pos, &key, &value);
         Item* it = value->GetFirstPos();
         while (it) {
             void* k;
@@ -14500,9 +14530,9 @@ extern double DAT_00dc0ac8;
 namespace f3m_005dc8d0 {
 
 extern int (__cdecl*DAT_00d9b070)(void);
-extern "C" void* __cdecl FUN_00bce1f0(void);
+extern "C" void* __cdecl BSTaskletManager_QInstance(void);
 extern "C" void* __cdecl TESForm_GetFormByNumericID(void* key);
-extern "C" void* __cdecl FUN_00c0050a(void* a, int b, void* c, void* d, int e);
+extern "C" void* __cdecl __RTDynamicCast_2(void* a, int b, void* c, void* d, int e);
 
 struct ItemA
 {
@@ -14572,8 +14602,8 @@ public:
     bool flag2080;
 
     Node5dbe* FUN_005dbef0(ItemB* node, unsigned* value, float weight);
-    int FUN_005dbf60();
-    bool FUN_005dc150(int head, void* a, void* b);
+    int AStarSearch_Search_2();
+    bool AStarSearch_GetPathToNode_2(int head, void* a, void* b);
     bool FUN_005dc8d0(void* p0, ItemA* p1, ItemB* p2, ItemA* p3, ItemB* p4,
         void* p6, void* p7, void* p8);
 };
@@ -14595,12 +14625,12 @@ bool OwnerC8D0::FUN_005dc8d0(void* p0, ItemA* p1, ItemB* p2, ItemA* p3, ItemB* p
     this->unk207C = p8;
     this->flag2080 = false;
 
-    if (FUN_00c0050a(p2->unk1C ? (void*)p2->unk1C : TESForm_GetFormByNumericID((void*)p2->unk04),
+    if (__RTDynamicCast_2(p2->unk1C ? (void*)p2->unk1C : TESForm_GetFormByNumericID((void*)p2->unk04),
         0, &DAT_00f46078, &DAT_00f47a58, 0))
     {
-        unsigned a = (unsigned)FUN_00c0050a(p2->unk1C ? (void*)p2->unk1C : TESForm_GetFormByNumericID((void*)p2->unk04),
+        unsigned a = (unsigned)__RTDynamicCast_2(p2->unk1C ? (void*)p2->unk1C : TESForm_GetFormByNumericID((void*)p2->unk04),
             0, &DAT_00f46078, &DAT_00f47a58, 0);
-        unsigned b = (unsigned)FUN_00c0050a(p4->unk1C ? (void*)p4->unk1C : TESForm_GetFormByNumericID((void*)p4->unk04),
+        unsigned b = (unsigned)__RTDynamicCast_2(p4->unk1C ? (void*)p4->unk1C : TESForm_GetFormByNumericID((void*)p4->unk04),
             0, &DAT_00f46078, &DAT_00f47a58, 0);
         if (a == b)
             this->flag2080 = true;
@@ -14623,11 +14653,11 @@ bool OwnerC8D0::FUN_005dc8d0(void* p0, ItemA* p1, ItemB* p2, ItemA* p3, ItemB* p
     unsigned val;
     this->FUN_005dbef0(p2, &val, r);
 
-    VObj* obj = (VObj*)FUN_00bce1f0();
+    VObj* obj = (VObj*)BSTaskletManager_QInstance();
     int varg = DAT_00d9b070();
     this->byte2054 = obj->v03(varg);
 
-    int x = this->FUN_005dbf60();
+    int x = this->AStarSearch_Search_2();
     bool ok;
     if (x)
         ok = true;
@@ -14637,12 +14667,13 @@ bool OwnerC8D0::FUN_005dc8d0(void* p0, ItemA* p1, ItemB* p2, ItemA* p3, ItemB* p
         ok = false;
     }
     if (x)
-        this->FUN_005dc150(x, p6, p7);
+        this->AStarSearch_GetPathToNode_2(x, p6, p7);
     return ok ? true : false;
 }
 }   // namespace f3m_005dc8d0
 
 // @f3 0x005dd850
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005dd850 {
 namespace f3m_005dd850 {
 struct NiPoint2 {
@@ -14657,7 +14688,7 @@ struct NiPoint2 {
 
 // pdb: NavMeshMath::ClosestPointOnSegmentToLine | NavMeshMath.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aSegmentStart, aSegmentEnd, aLineStart, aLineEnd
-NiPoint2 __cdecl FUN_005dd850(const NiPoint2& a, const NiPoint2& b, const NiPoint2& c, const NiPoint2& p)
+NiPoint2 __cdecl NavMeshMath_ClosestPointOnSegmentToLine(const NiPoint2& a, const NiPoint2& b, const NiPoint2& c, const NiPoint2& p)
 {
     float t1 = (p.y - b.y) * (c.x - b.x) - (p.x - b.x) * (c.y - b.y);
     float t2 = (p.y - a.y) * (c.x - a.x) - (c.y - a.y) * (p.x - a.x);
@@ -14687,13 +14718,14 @@ NiPoint2 __cdecl FUN_005dd850(const NiPoint2& a, const NiPoint2& b, const NiPoin
 }   // namespace f3m_005dd850
 
 // @f3 0x005c3860
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 namespace f3m_005c3860 {
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct Point { float x, y, z; };
-inline void* operator new[](unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-inline void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+inline void* operator new[](unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+inline void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 class Element {
 public:
  Element();
@@ -14707,11 +14739,11 @@ struct Owner {
  Point start;
  Point end;
  Element* elements;
- void FUN_005c3860(const Point& a, const Point& b, unsigned int distance);
+ void NavMeshGrid_SetBoundingExtents(const Point& a, const Point& b, unsigned int distance);
 };
 // pdb: NavMeshGrid::SetBoundingExtents | NavMeshGrid.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aMin, aMax, aiNumTriangles
-void Owner::FUN_005c3860(const Point& a, const Point& b, unsigned int distance) {
+void Owner::NavMeshGrid_SetBoundingExtents(const Point& a, const Point& b, unsigned int distance) {
  start = a;
  end = b;
  float dx = end.x - start.x;
@@ -14741,7 +14773,7 @@ extern float DAT_00f67ae0;
 namespace f3m_005cdc60 {
 namespace NativeNavClose5cdc {
 struct Random {
-    unsigned FUN_0086c4b0(unsigned);
+    unsigned BSRandom_UnsignedInt(unsigned);
 };
 Random* __cdecl FUN_0044a2d0();
 union TriangleFlags {
@@ -14789,7 +14821,7 @@ struct NavMesh {
     unsigned short GetEdgeIndex(unsigned short t, int e) const { return triangles[t].edgeDataIndex[e]; }
     EdgeData* GetTriEdge(unsigned short t, int e) { if (GetEdgeIndex(t,e) == 0xffff) return 0; return GetEdgeData(GetEdgeIndex(t,e)); }
     bool NavMesh_GetMatchingEdge(unsigned short, int, NavMesh**, unsigned short*, int*);
-    unsigned* FUN_005be410(unsigned short);
+    unsigned* NavMesh_GetClosedDoorInfoForTriangle(unsigned short);
 };
 struct TriangleRef {
     NavMesh* mesh;
@@ -14818,10 +14850,10 @@ Door* __cdecl TESForm_GetFormByNumericID(unsigned);
 struct DoorCheck {
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14;
     void FUN_004a9de0(Door*);
-    void FUN_004a9e80();
+    void DoorLock_Destructor();
     DoorCheck(Door* door) { FUN_004a9de0(door); }
-    ~DoorCheck() { FUN_004a9e80(); }
-    bool FUN_004aa280(const void*, Door*, bool*);
+    ~DoorCheck() { DoorLock_Destructor(); }
+    bool DoorLock_CanActorUnlockDoorLock(const void*, Door*, bool*);
 };
 struct SearchConfig {
     unsigned unk000;
@@ -14871,7 +14903,7 @@ struct Output {
 struct Search : f3m_005cdc40::AStarSearch {
     SearchConfig* config;
     enum NodeStatus { Created, Existing };
-    NodeStatus FUN_005cc560(unsigned key, float cost, Node** result);
+    NodeStatus AStarSearch_GetOrCreateAStarNode(unsigned key, float cost, Node** result);
     void NavMeshSearchClosePoint_SetNodeData(Node*, NavMesh*, unsigned short);
     bool NavMeshSearchClosePoint_GetNodeConnections(Node* source, Output* output);
 };
@@ -14879,7 +14911,7 @@ struct Search : f3m_005cdc40::AStarSearch {
 bool Search::NavMeshSearchClosePoint_GetNodeConnections(Node* source, Output* output)
 {
     Random* random = FUN_0044a2d0();
-    int direction = random->FUN_0086c4b0(~0u) % 6u;
+    int direction = random->BSRandom_UnsignedInt(~0u) % 6u;
     int remaining = 3;
     int start = direction / 2;
     int step = (direction & 1) + 1;
@@ -14901,13 +14933,13 @@ bool Search::NavMeshSearchClosePoint_GetNodeConnections(Node* source, Output* ou
             if (adjacent->triangles[triangle].IsFlag(12)) {
                 if (config->rejectDoors)
                     continue;
-                unsigned formID = *adjacent->FUN_005be410(triangle);
+                unsigned formID = *adjacent->NavMesh_GetClosedDoorInfoForTriangle(triangle);
                 Door* door = TESForm_GetFormByNumericID(formID);
                 if (door) {
                     DoorCheck check(door);
                     bool detail;
                     const void* actor = &config->actorReference;
-                    if (!check.FUN_004aa280(actor, door, &detail))
+                    if (!check.DoorLock_CanActorUnlockDoorLock(actor, door, &detail))
                         continue;
                     if (door->record->FUN_004b7c30())
                         multiplier = DAT_00dc0bc8;
@@ -14922,7 +14954,7 @@ bool Search::NavMeshSearchClosePoint_GetNodeConnections(Node* source, Output* ou
                 cost = multiplier;
             unsigned key = (adjacent->meshIndex << 16) | triangle;
             Node* node;
-            NodeStatus status = FUN_005cc560(key, cost, &node);
+            NodeStatus status = AStarSearch_GetOrCreateAStarNode(key, cost, &node);
             Node* destination = node;
             switch (status) {
             case Created:
@@ -15159,7 +15191,7 @@ struct RefQ310 {
 };
 
 struct ChildQ310 {
-    bool FUN_00446f00();
+    bool TESFile_GetMaster();
 };
 
 struct ItemQ310 {
@@ -15174,14 +15206,14 @@ struct SmartQ310 {
     ~SmartQ310() { if (value) { RefQ310* ref = &value->reference; if (!InterlockedDecrement(&ref->refs)) ref->Destroy(); } }
 };
 
-__declspec(noalias) void __cdecl FUN_005b87d0(SmartQ310* out, void* src);
+__declspec(noalias) void __cdecl NavMeshPtr_MakeNavMeshPtr(SmartQ310* out, void* src);
 
 struct EntryQ310 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
     int unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
     int unk40, unk44, unk48, unk4C, unk50;
     void* unk54;
-    void FUN_005d8c80();
+    void NavMeshInfo_Destructor();
 };
 
 struct MapQ310 {
@@ -15205,7 +15237,7 @@ struct OwnerQ310 {
     TableQ310* table;
     int unk04, unk08, unk0C, unk10, unk14, unk18;
     MapQ310 map;
-    void FUN_005d9f90(EntryQ310* entry);
+    void NavMeshInfoMap_RemoveInfoFromCellKeyMap(EntryQ310* entry);
     void NavMeshInfoMap_DeleteNavMeshInfo(unsigned int key);
 };
 
@@ -15216,17 +15248,17 @@ void OwnerQ310::NavMeshInfoMap_DeleteNavMeshInfo(unsigned int key)
     if (!map.FUN_00bea7b0(key, found))
         return;
     EntryQ310* entry = reinterpret_cast<EntryQ310*>(found);
-    FUN_005d9f90(entry);
+    NavMeshInfoMap_RemoveInfoFromCellKeyMap(entry);
     bool update = false;
     SmartQ310 item;
-    FUN_005b87d0(&item, entry->unk54);
+    NavMeshPtr_MakeNavMeshPtr(&item, entry->unk54);
     if (entry->unk54) {
         ChildQ310* child = item.value->TESForm_GetFile(0);
-        if (child && child->FUN_00446f00())
+        if (child && child->TESFile_GetMaster())
             update = true;
     }
-    entry->FUN_005d8c80();
-    DAT_01090a78.FUN_0086ba60(entry);
+    entry->NavMeshInfo_Destructor();
+    DAT_01090a78.MemoryManager_Deallocate(entry);
     map.FUN_00899cf0(key);
     if (update)
         table->Update(this, true);
@@ -15235,8 +15267,8 @@ void OwnerQ310::NavMeshInfoMap_DeleteNavMeshInfo(unsigned int key)
 
 // @f3 0x005d97a0
 namespace slot25d97a0 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern bool DAT_0106dd0e;
-void __cdecl FUN_00455710(unsigned,int);void __cdecl TESForm___AddChunkData(unsigned,const void*,unsigned);
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern bool DAT_0106dd0e;
+void __cdecl TESForm_AddChunk_3(unsigned,int);void __cdecl TESForm___AddChunkData(unsigned,const void*,unsigned);
 struct Data{unsigned FUN_005c2d40();};
 struct Record {
  unsigned id;
@@ -15263,32 +15295,32 @@ struct Record {
  unsigned unk54;
  Data* data;
  __declspec(noinline) unsigned FUN_005d8750(){unsigned result=28;if(data)result=data->FUN_005c2d40()+28;return result+4;}
- void FUN_005d8770(void*);
+ void NavMeshInfo_FillInfoChunk(void*);
  __declspec(noinline) unsigned FUN_005d89c0(){return (unk4c+unk3c+unk2c)*4+12;}
- void FUN_005d89e0(void*);
+ void NavMeshInfo_FillPortalChunk(void*);
 };
 struct Item;
-struct Map {void* table;unsigned count;Item** buckets;unsigned size;void FUN_0089a5d0(Item**,unsigned*,Record**);Record* Next(Item*& p){unsigned k;Record* r;FUN_0089a5d0(&p,&k,&r);return r;}Item* First(){unsigned index=0;unsigned limit=count;if(index<limit){Item** base=buckets;Item** slot=base;do{if(*slot)return base[index];++index;++slot;}while(index<limit);}return 0;}};
-struct Owner {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18;Map map;void FUN_004547d0();void FUN_00454860();void FUN_005d97a0();};
+struct Map {void* table;unsigned count;Item** buckets;unsigned size;void NiTMapBase_GetNext_7(Item**,unsigned*,Record**);Record* Next(Item*& p){unsigned k;Record* r;NiTMapBase_GetNext_7(&p,&k,&r);return r;}Item* First(){unsigned index=0;unsigned limit=count;if(index<limit){Item** base=buckets;Item** slot=base;do{if(*slot)return base[index];++index;++slot;}while(index<limit);}return 0;}};
+struct Owner {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18;Map map;void TESForm_StartForm();void TESForm_CloseForm();void NavMeshInfoMap_Save();};
 struct Header {
  unsigned tag,size,flags,form,stamp;unsigned short version,unknown;
- __declspec(noinline) void FUN_00446e50(){tag=_byteswap_ulong(tag);size=_byteswap_ulong(size);flags=_byteswap_ulong(flags);form=_byteswap_ulong(form);stamp=_byteswap_ulong(stamp);version=_byteswap_ushort(version);unknown=_byteswap_ushort(unknown);}
+ __declspec(noinline) void FORM_Endian(){tag=_byteswap_ulong(tag);size=_byteswap_ulong(size);flags=_byteswap_ulong(flags);form=_byteswap_ulong(form);stamp=_byteswap_ulong(stamp);version=_byteswap_ushort(version);unknown=_byteswap_ushort(unknown);}
 };
 extern Header* DAT_0106dd20;extern unsigned DAT_0106dd24;
 // pdb: NavMeshInfoMap::Save | NavMeshInfoMap.obj | fnv360_0822_retail, vtable, medium
-void Owner::FUN_005d97a0()
+void Owner::NavMeshInfoMap_Save()
 {
- FUN_004547d0();
- FUN_00455710('REVN',11);
+ TESForm_StartForm();
+ TESForm_AddChunk_3('REVN',11);
  {
  Item* position=map.First();
  while(position){
   Record* item=map.Next(position);
   unsigned size=item->FUN_005d8750();
-  void* buffer=DAT_01090a78.FUN_0086b930(size);
-  item->FUN_005d8770(buffer);
+  void* buffer=DAT_01090a78.MemoryManager_Allocate(size);
+  item->NavMeshInfo_FillInfoChunk(buffer);
   TESForm___AddChunkData('IMVN',buffer,size);
-  DAT_01090a78.FUN_0086ba60(buffer);
+  DAT_01090a78.MemoryManager_Deallocate(buffer);
  }
  }
  {
@@ -15296,16 +15328,16 @@ void Owner::FUN_005d97a0()
  while(position){
   Record* item=map.Next(position);
   unsigned size=item->FUN_005d89c0()+4;
-  unsigned* buffer=(unsigned*)DAT_01090a78.FUN_0086b930(size);
+  unsigned* buffer=(unsigned*)DAT_01090a78.MemoryManager_Allocate(size);
   unsigned id=item->id;
   if(DAT_0106dd0e)id=_byteswap_ulong(id);
   *buffer=id;
-  item->FUN_005d89e0(buffer+1);
+  item->NavMeshInfo_FillPortalChunk(buffer+1);
   TESForm___AddChunkData('ICVN',buffer,size);
-  DAT_01090a78.FUN_0086ba60(buffer);
+  DAT_01090a78.MemoryManager_Deallocate(buffer);
  }
  }
- FUN_00454860();
+ TESForm_CloseForm();
 }
 }
 
@@ -15320,7 +15352,7 @@ struct Form {
     unsigned flags;
     int unk0c; int unk10; int unk14; int unk18;
     Ref ref;
-    void FUN_005be260();
+    void NavMesh_UpdateNavMeshInfo();
 };
 struct Node;
 struct Entry;
@@ -15337,7 +15369,7 @@ struct Held {
     }
 };
 extern long (__stdcall *DAT_00d9b064)(long*);
-__declspec(noinline) void __cdecl FUN_005b87d0(Held* dest, Form* src) {
+__declspec(noinline) void __cdecl NavMeshPtr_MakeNavMeshPtr(Held* dest, Form* src) {
     Form* old = dest->obj;
     dest->obj = src;
     if (old) DAT_00d9b064(&old->ref.refs);
@@ -15348,11 +15380,11 @@ struct Node;
 struct Map {
     int unk00; unsigned size; Node** table;
     Node* Begin() { for (unsigned i = 0; i < size; ++i) if (table[i]) return table[i]; return 0; }
-    __declspec(noalias) void FUN_0089a5d0(Node*& pos, unsigned& key, Entry*& value);
-    __forceinline void AdvanceTyped(Node*& pos, Entry*& value) { unsigned key; FUN_0089a5d0(pos,key,value); }
+    __declspec(noalias) void NiTMapBase_GetNext_7(Node*& pos, unsigned& key, Entry*& value);
+    __forceinline void AdvanceTyped(Node*& pos, Entry*& value) { unsigned key; NiTMapBase_GetNext_7(pos,key,value); }
 };
 __forceinline Held::Held(Map& map, Node*& pos, Entry*& value) {
-    map.FUN_0089a5d0(pos, key, value);
+    map.NiTMapBase_GetNext_7(pos, key, value);
     obj = 0;
 }
 struct Typed { int unk00; char type; };
@@ -15414,11 +15446,11 @@ struct Owner {
     unsigned flags;
     int unk0c; int unk10; int unk14; int unk18;
     Map map;
-    void FUN_005da8c0();
-    bool FUN_005db860();
+    void NavMeshInfoMap_CheckMap();
+    bool NavMeshInfoMap_ProcessBeforeSave();
 };
 // pdb: NavMeshInfoMap::ProcessBeforeSave | NavMeshInfoMap.obj | fnv360_0822_retail, vtable, medium
-bool Owner::FUN_005db860()
+bool Owner::NavMeshInfoMap_ProcessBeforeSave()
 {
     if ((unsigned char)(flags >> 1) & 1) {
         List* list = DAT_0106dd18;
@@ -15429,7 +15461,7 @@ bool Owner::FUN_005db860()
             Node* pos = map.Begin();
             while (pos) {
                 unsigned key; Entry* value;
-                map.FUN_0089a5d0(pos, key, value);
+                map.NiTMapBase_GetNext_7(pos, key, value);
             }
             vfc8(0);
         } else {
@@ -15437,14 +15469,14 @@ bool Owner::FUN_005db860()
             while (pos) {
                 Entry* value;
                 Held held(map, pos, value);
-                FUN_005b87d0(&held, value->unk54);
+                NavMeshPtr_MakeNavMeshPtr(&held, value->unk54);
                 if (value->unk54) {
                     unsigned f = held.obj->flags;
                     if (((unsigned char)(f >> 1) & 1) && !((unsigned char)(f >> 5) & 1))
-                        held.obj->FUN_005be260();
+                        held.obj->NavMesh_UpdateNavMeshInfo();
                 }
             }
-            FUN_005da8c0();
+            NavMeshInfoMap_CheckMap();
         }
     }
     return true;
@@ -15463,7 +15495,7 @@ struct TanPt {
 };
 // pdb: NavMeshMath::ComputeTangentPointsToCircleFromPoint | NavMeshMath.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aCircleCenter, afCircleRadius, aPoint, aRetPoint1, aRetPoint2
-bool __cdecl FUN_005ddee0(const TanPt* a, float r, const TanPt* b, TanPt* o1, TanPt* o2)
+bool __cdecl NavMeshMath_ComputeTangentPointsToCircleFromPoint(const TanPt* a, float r, const TanPt* b, TanPt* o1, TanPt* o2)
 {
     TanPt idx;
     idx = *b - *a;
@@ -15496,7 +15528,7 @@ struct Vec2 { float x,y; float sq() const { return x*x+y*y; } };
 struct RLock { virtual void v0(); virtual void cleanup(); long refs; };
 struct RObj { int unk0000; int unk0004; int unk0008; int unk000c; int unk0010; int unk0014; int unk0018; RLock lock; };
 struct RPtr { RObj* p; RPtr():p(0){} ~RPtr(){ if(p) { RLock* q=&p->lock; if(!InterlockedDecrement(&q->refs)) q->cleanup(); } } };
-struct Finder { bool FUN_005fc8f0(RPtr* out, short* id); };
+struct Finder { bool PathingLocation_GetNavMeshAndTriangle(RPtr* out, short* id); };
 struct Probe { float FUN_005fc120(const Vec* p);
  __forceinline int IsBelow(const Vec* p) { float h = FUN_005fc120(p); if (h <= 0.0f) return 1; if (h > 0.0f) return 0; return 0; } };
 struct Target { int unk00; int unk04; RObj* obj; short id; short unk0e; Vec pos; };
@@ -15513,7 +15545,7 @@ bool q5ce230::Self::NavMeshSearchFlee_IsGoalNode(Target* t)
     if (active) {
         RPtr ptr;
         short id;
-        if (fd->FUN_005fc8f0(&ptr, &id) && t->obj == ptr.p && t->id == id)
+        if (fd->PathingLocation_GetNavMeshAndTriangle(&ptr, &id) && t->obj == ptr.p && t->id == id)
             return true;
     }
     if (t == last)
@@ -15536,7 +15568,7 @@ bool q5ce230::Self::NavMeshSearchFlee_IsGoalNode(Target* t)
 }   // namespace f3m_005ce230
 
 // @f3 0x005d3410
-// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes
+// name: inferred, medium confidence: PathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes
 #include <math.h>
 extern float DAT_01074660;
 extern double DAT_01020758;
@@ -15567,8 +15599,8 @@ struct S5d3410_Segment {
 struct S5d3410_Hit { int type; NiPoint3 p0; float t0; NiPoint3 p1; float t1; };
 struct S5d3410_Settings { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; char unk98; char unk99; char unk9A; bool unk9B; };
 
-bool __cdecl FUN_005de1b0(const NiPoint3& center, float radius, const NiPoint3& a, const NiPoint3& b);
-void __cdecl FUN_005de360(const S5d3410_Sphere& sphere, const S5d3410_Segment& seg, S5d3410_Hit& hit);
+bool __cdecl Geometry_IsPointWithinRadiusOfSegment(const NiPoint3& center, float radius, const NiPoint3& a, const NiPoint3& b);
+void __cdecl Geometry_IntersectSphereSegment(const S5d3410_Sphere& sphere, const S5d3410_Segment& seg, S5d3410_Hit& hit);
 float __cdecl FUN_005dce20(const NiPoint3& center, const NiPoint3& a, const NiPoint3& b, bool flag);
 
 struct S5d3410_Search : f3m_005cdc40::AStarSearch {
@@ -15576,10 +15608,10 @@ struct S5d3410_Search : f3m_005cdc40::AStarSearch {
     int unk205C; int unk2060; int unk2064; int unk2068; int unk206C; int unk2070; int unk2074; int unk2078; int unk207C; int unk2080; int unk2084; int unk2088; int unk208C; int unk2090; int unk2094; int unk2098; int unk209C; int unk20A0; int unk20A4;
     S5d3410_Obstacle** unk20A8;
     unsigned unk20AC;
-    bool FUN_005d3410(const int* mode, S5d3410_Obstacle* ignore, const NiPoint3& start, const NiPoint3& end, float* cost);
+    bool PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(const int* mode, S5d3410_Obstacle* ignore, const NiPoint3& start, const NiPoint3& end, float* cost);
 };
 
-bool S5d3410_Search::FUN_005d3410(const int* mode, S5d3410_Obstacle* ignore, const NiPoint3& start, const NiPoint3& end, float* cost)
+bool S5d3410_Search::PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(const int* mode, S5d3410_Obstacle* ignore, const NiPoint3& start, const NiPoint3& end, float* cost)
 {
     *cost = (end - start).Length();
     NiPoint3 d = end - start;
@@ -15588,11 +15620,11 @@ bool S5d3410_Search::FUN_005d3410(const int* mode, S5d3410_Obstacle* ignore, con
         return true;
     for (unsigned i = 0; i < unk20AC; i++) {
         S5d3410_Obstacle* obj = unk20A8[i];
-        if (FUN_005de1b0(obj->center, obj->radius, start, end)) {
+        if (Geometry_IsPointWithinRadiusOfSegment(obj->center, obj->radius, start, end)) {
             S5d3410_Sphere sphere(obj->center, obj->radius);
             S5d3410_Segment seg(start, end);
             S5d3410_Hit hit;
-            FUN_005de360(sphere, seg, hit);
+            Geometry_IntersectSphereSegment(sphere, seg, hit);
             NiPoint3 p, q;
             switch (hit.type) {
             case 0:
@@ -15635,6 +15667,7 @@ bool S5d3410_Search::FUN_005d3410(const int* mode, S5d3410_Obstacle* ignore, con
 }   // namespace f3m_005d3410
 
 // @f3 0x005d9b60
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005d9b60 {
 namespace f3m_005d9b60 {
 struct Elem5d9b { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; };
@@ -15675,7 +15708,7 @@ struct Outer5d9b {
     virtual unsigned KeyToHashIndex(unsigned key) const;
     unsigned unk04; Node5d9b** unk08;
     Node5d9b* Begin() { for (unsigned i = 0; i < unk04; ++i) if (unk08[i]) return unk08[i]; return 0; }
-    void FUN_0089a5d0(Node5d9b** pos, unsigned* key, Inner5d9b** val)
+    void NiTMapBase_GetNext_7(Node5d9b** pos, unsigned* key, Inner5d9b** val)
     {
         Node5d9b* item = *pos;
         *key = item->key;
@@ -15701,10 +15734,10 @@ struct Outer5d9b {
 struct Owner5d9b {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28;
     Outer5d9b unk2C;
-    bool FUN_005d9b60();
+    bool NavMeshInfoMap_CheckAllNavmeshBoundingBoxes();
 };
 // pdb: NavMeshInfoMap::CheckAllNavmeshBoundingBoxes | NavMeshInfoMap.obj | fnv360_0721_beta, call_gap_sim, low
-bool Owner5d9b::FUN_005d9b60()
+bool Owner5d9b::NavMeshInfoMap_CheckAllNavmeshBoundingBoxes()
 {
     bool result = true;
     Node5d9b* cursor = unk2C.Begin();
@@ -15712,7 +15745,7 @@ bool Owner5d9b::FUN_005d9b60()
     {
         unsigned key;
         Inner5d9b* value;
-        unk2C.FUN_0089a5d0(&cursor, &key, &value);
+        unk2C.NiTMapBase_GetNext_7(&cursor, &key, &value);
         Item5d9b* item = value->Begin();
         while (item)
         {
@@ -16047,7 +16080,7 @@ class ExtraDataList
 class TeleportData
 {
   public:
-    TESObjectREFR* FUN_004237e0();
+    TESObjectREFR* DoorTeleportData_GetLinkedDoor();
     const NiPoint3& FUN_00bd8090();
 };
 
@@ -16109,7 +16142,7 @@ class NavMeshInfoMap
 class TES
 {
   public:
-    NavMeshInfoMap* FUN_00433ff0();
+    NavMeshInfoMap* TES_GetNavMeshInfoMap();
 };
 extern TES* DAT_0107a0d8;
 extern float DAT_00e01a40;
@@ -16126,7 +16159,7 @@ class DoorAccessData
     int m_iLockLevel;
     void* m_pLockLevelGlobal;
     void FUN_004a9ea0(TESObjectREFR* door);
-    bool FUN_004aa280(const PathingActorData* actor, TESObjectREFR* door, bool& locked);
+    bool DoorLock_CanActorUnlockDoorLock(const PathingActorData* actor, TESObjectREFR* door, bool& locked);
 };
 
 struct AStarNode
@@ -16189,7 +16222,7 @@ struct AStarOpenList
 {
     float m_fValue;
     AStarNode* m_ppNodes[20];
-    void FUN_005dba60(AStarNode* node);
+    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_3(AStarNode* node);
 };
 
 enum
@@ -16218,7 +16251,7 @@ class AStarSearch
 {
   public:
     virtual ~AStarSearch();
-    int FUN_005dbc20(unsigned int key, float cost, AStarNode*& node);
+    int AStarSearch_GetOrCreateAStarNode_2(unsigned int key, float cost, AStarNode*& node);
     ScrapHeapBuffer m_kNodeAllocator;
     AStarNode* m_ppHashNodes[2039];
     unsigned int iCount;
@@ -16233,7 +16266,7 @@ class NavMeshInfoSearch : public AStarSearch
 {
   public:
     virtual ~NavMeshInfoSearch();
-    bool FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnections);
+    bool NavMeshInfoSearch_GetNodeConnections(const AStarNode* pNode, NodeArray* pConnections);
     NiPoint3 m_kPathStartPosition;
     const NavMeshInfo* m_pStartNavMeshInfo;
     NiPoint3 m_kGoalPosition;
@@ -16244,7 +16277,7 @@ class NavMeshInfoSearch : public AStarSearch
     DoorAccessData m_kDoorAccessData;
 };
 
-int AStarSearch::FUN_005dbc20(unsigned int key, float cost, AStarNode*& node)
+int AStarSearch::AStarSearch_GetOrCreateAStarNode_2(unsigned int key, float cost, AStarNode*& node)
 {
     AStarNode** ppBucket = &m_ppHashNodes[key % 2039];
     for (AStarNode* pHashNode = *ppBucket; pHashNode; pHashNode = pHashNode->m_pNextHashNode)
@@ -16254,7 +16287,7 @@ int AStarSearch::FUN_005dbc20(unsigned int key, float cost, AStarNode*& node)
             if (cost < pHashNode->m_fPathingCostCur)
             {
                 node = pHashNode;
-                AStarBucketQueue.FUN_005dba60(pHashNode);
+                AStarBucketQueue.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_3(pHashNode);
                 node->m_fPathingCostCur = cost;
                 return ASTARNODE_UPDATED;
             }
@@ -16282,7 +16315,7 @@ int AStarSearch::FUN_005dbc20(unsigned int key, float cost, AStarNode*& node)
 
 // pdb: NavMeshInfoSearch::GetNodeConnections | NavMeshInfoSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode, apRetNodes
-bool NavMeshInfoSearch::FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnections)
+bool NavMeshInfoSearch::NavMeshInfoSearch_GetNodeConnections(const AStarNode* pNode, NodeArray* pConnections)
 {
     float fInitialCost = pNode->m_fPathingCostCur;
     const NavMeshInfo* m_pNavigationMesh = pNode->ObjectResolver;
@@ -16299,7 +16332,7 @@ bool NavMeshInfoSearch::FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnect
         NiPoint3 Goal = pNextMesh == m_pGoalNavMeshInfo ? m_kGoalPosition : pNextMesh->m_kNavMeshPosition;
         float fConnectionCost = (Goal - Start).Length() * fCostMultiplier * 3.0 + fInitialCost;
         AStarNode* pOutNode;
-        int eResult = FUN_005dbc20((unsigned int)pNextMesh, fConnectionCost, pOutNode);
+        int eResult = AStarSearch_GetOrCreateAStarNode_2((unsigned int)pNextMesh, fConnectionCost, pOutNode);
         AStarNode* pNewAStarNode = pOutNode;
         switch (eResult)
         {
@@ -16326,7 +16359,7 @@ bool NavMeshInfoSearch::FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnect
         NiPoint3 Goal = pNextMesh == m_pGoalNavMeshInfo ? m_kGoalPosition : pNextMesh->m_kNavMeshPosition;
         float fConnectionCost = (Goal - Start).Length() * fCostMultiplier + fInitialCost;
         AStarNode* pOutNode;
-        int eResult = FUN_005dbc20((unsigned int)pNextMesh, fConnectionCost, pOutNode);
+        int eResult = AStarSearch_GetOrCreateAStarNode_2((unsigned int)pNextMesh, fConnectionCost, pOutNode);
         AStarNode* pNewAStarNode = pOutNode;
         switch (eResult)
         {
@@ -16355,7 +16388,7 @@ bool NavMeshInfoSearch::FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnect
             m_kDoorAccessData.FUN_004a9ea0(pPathNodeDoor);
             bool bDoorLocked;
             bool bCanUnlockLockedDoor =
-                m_kDoorAccessData.FUN_004aa280(m_pPathingActorData, pPathNodeDoor, bDoorLocked);
+                m_kDoorAccessData.DoorLock_CanActorUnlockDoorLock(m_pPathingActorData, pPathNodeDoor, bDoorLocked);
             float fDoorCost = 0.0f;
             if (!bCanUnlockLockedDoor || bDoorLocked)
             {
@@ -16377,14 +16410,14 @@ bool NavMeshInfoSearch::FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnect
             if (!pPathNodeDoor->TESObjectREFR_GetTeleport())
                 continue;
             TeleportData* pTeleport = pPathNodeDoor->TESObjectREFR_GetTeleport();
-            TESObjectREFR* m_pLinkedDoorReference = pTeleport->FUN_004237e0();
+            TESObjectREFR* m_pLinkedDoorReference = pTeleport->DoorTeleportData_GetLinkedDoor();
             if (!m_pLinkedDoorReference)
                 continue;
             NavMeshPortalData* pExtraNavMeshPortal = m_pLinkedDoorReference->GetExtraData()->GetExtraNavMeshPortal();
             if (pExtraNavMeshPortal)
             {
                 const NavMeshInfo* pNextMesh =
-                    DAT_0107a0d8->FUN_00433ff0()->GetNavMeshInfo(pExtraNavMeshPortal->m_uiNavMeshID);
+                    DAT_0107a0d8->TES_GetNavMeshInfoMap()->GetNavMeshInfo(pExtraNavMeshPortal->m_uiNavMeshID);
                 if (pNextMesh && !pNextMesh->IsDisabled())
                 {
                     NiPoint3 Start = m_pNavigationMesh == m_pStartNavMeshInfo ? m_kPathStartPosition
@@ -16398,7 +16431,7 @@ bool NavMeshInfoSearch::FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnect
                     fConnectionCost += fInitialCost;
                     fConnectionCost += fDoorCost;
                     AStarNode* pOutNode;
-                    int eResult = FUN_005dbc20((unsigned int)pNextMesh, fConnectionCost, pOutNode);
+                    int eResult = AStarSearch_GetOrCreateAStarNode_2((unsigned int)pNextMesh, fConnectionCost, pOutNode);
                     AStarNode* pNewAStarNode = pOutNode;
                     switch (eResult)
                     {
@@ -16423,6 +16456,7 @@ bool NavMeshInfoSearch::FUN_005dc1c0(const AStarNode* pNode, NodeArray* pConnect
 }
 
 // @f3 0x005c0690
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 
 // Based on the historical draft by another contributor (2026-11-05),
@@ -16435,20 +16469,20 @@ extern const float DAT_00dfcd00;
 
 __forceinline float RandomRange(float minimum, float maximum)
 {
-    unsigned int sample = f3m_005def10::TriangleSampling::FallbackGenerator().FUN_0086c4b0(0xffffffffu);
+    unsigned int sample = f3m_005def10::TriangleSampling::FallbackGenerator().BSRandom_UnsignedInt(0xffffffffu);
     return static_cast<float>(minimum + (maximum - minimum) * static_cast<float>(sample) * DAT_00dbb288);
 }
 
 class Query {
 public:
-    bool FUN_005c0690(const Point* origin, float radius, Point* output);
-    unsigned short FUN_005beb00(const Point* point, int flags);
+    bool NavMesh_FindRandomPointWithinRadius(const Point* origin, float radius, Point* output);
+    unsigned short NavMesh_FindTriangleForLocation(const Point* point, int flags);
     Point FUN_005bf020(const Point& point, float factor);
 };
 
 // pdb: NavMesh::FindRandomPointWithinRadius | NavMesh_Util.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aStartLocation, aRadius, apRet1
-bool Query::FUN_005c0690(const Point* origin, float radius, Point* output)
+bool Query::NavMesh_FindRandomPointWithinRadius(const Point* origin, float radius, Point* output)
 {
     bool found = false;
     Point offset = DAT_0108ec68;
@@ -16464,7 +16498,7 @@ bool Query::FUN_005c0690(const Point* origin, float radius, Point* output)
         candidate.x = origin->x + offset.x;
         candidate.y = origin->y + offset.y;
         candidate.z = origin->z + offset.z;
-        found = FUN_005beb00(&candidate, 0) != 0xffff;
+        found = NavMesh_FindTriangleForLocation(&candidate, 0) != 0xffff;
     }
     if (!found)
         return false;
@@ -16607,12 +16641,12 @@ struct NavMesh {
                 return &closedDoors.entries[i];
         return 0;
     }
-    void FUN_005c08a0(const ObstacleRef&, const Vec3&, TriangleIndices*);
-    bool FUN_005c1740(unsigned door, Obstacle* obstacle);
+    void GetOverlappedTriangleList(const ObstacleRef&, const Vec3&, TriangleIndices*);
+    bool NavMesh_AddClosedDoor(unsigned door, Obstacle* obstacle);
 };
 // pdb: NavMesh::AddClosedDoor | NavMesh_Util.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aiDoorID, apData
-bool NavMesh::FUN_005c1740(unsigned door, Obstacle* obstacle)
+bool NavMesh::NavMesh_AddClosedDoor(unsigned door, Obstacle* obstacle)
 {
     Vec3 extent = obstacle->boundsMax - obstacle->boundsMin;
     Vec3 offset = DAT_0108ec68;
@@ -16638,7 +16672,7 @@ bool NavMesh::FUN_005c1740(unsigned door, Obstacle* obstacle)
     TriangleIndices collected;
     {
         ObstacleRef retained(obstacle);
-        FUN_005c08a0(retained, offset, &collected);
+        GetOverlappedTriangleList(retained, offset, &collected);
     }
     for (unsigned i = 0; i < collected.count; ++i) {
         const DoorInfo* existing = FindClosedDoor(collected.items[i].value);
@@ -16654,6 +16688,7 @@ bool NavMesh::FUN_005c1740(unsigned door, Obstacle* obstacle)
 }
 
 // @f3 0x005cdf00
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -16697,7 +16732,7 @@ struct Location {
 };
 
 struct Projection {
-    float FUN_005fc160(const Point& position, Point& output);
+    float PathingAvoidNodeArray_ComputeCenter(const Point& position, Point& output);
 };
 struct Config {
     int unk00, unk04, unk08, unk0C;
@@ -16712,7 +16747,7 @@ struct Config {
     float maximum;
 };
 struct Random {
-    unsigned int FUN_0086c4b0(unsigned int limit);
+    unsigned int BSRandom_UnsignedInt(unsigned int limit);
 };
 Random* __cdecl FUN_0044a2d0();
 extern Point DAT_0108ec68;
@@ -16733,7 +16768,7 @@ public:
     virtual void Slot08();
     virtual bool CheckThread(unsigned long threadId);
 };
-RuntimeManager* __cdecl FUN_00bce1f0();
+RuntimeManager* __cdecl BSTaskletManager_QInstance();
 
 class Search {
     int unk0000, unk0004, unk0008, unk000C, unk0010, unk0014, unk0018, unk001C;
@@ -17005,7 +17040,7 @@ class Search {
     Point projected;
     float projectedRange;
 
-    void FUN_005cc950(unsigned int key, const Location* location, float distance);
+    void AStarSearch_AddStartNode(unsigned int key, const Location* location, float distance);
     Result* FUN_005cc9d0();
     bool FUN_005ccbc0(Result* result, Output* first, Output* second);
     Result* PickResult()
@@ -17014,19 +17049,19 @@ class Search {
         return result ? result : fallback;
     }
 public:
-    bool FUN_005cdf00(Config* config, const Location* location, Output* first, Output* second);
+    bool NavMeshSearchClosePoint_BuildNodePath(Config* config, const Location* location, Output* first, Output* second);
 };
 
 // pdb: NavMeshSearchClosePoint::BuildNodePath | NavMeshSearchClosePoint.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRequest, aStartNode, apReturnNodeArray, apReturnLinkArray
-bool Search::FUN_005cdf00(Config* config, const Location* location, Output* first, Output* second)
+bool Search::NavMeshSearchClosePoint_BuildNodePath(Config* config, const Location* location, Output* first, Output* second)
 {
     mode = config;
     input = *location;
     const float maximum = config->maximum;
     const float minimum = config->minimum;
     Random* generator = FUN_0044a2d0();
-    randomRadius = static_cast<float>((maximum - minimum) * static_cast<float>(generator->FUN_0086c4b0(~0u)) * DAT_00dbb288 + minimum);
+    randomRadius = static_cast<float>((maximum - minimum) * static_cast<float>(generator->BSRandom_UnsignedInt(~0u)) * DAT_00dbb288 + minimum);
 
     Point position;
     position = config->position;
@@ -17034,7 +17069,7 @@ bool Search::FUN_005cdf00(Config* config, const Location* location, Output* firs
     projectedRange = 0.0f;
     Projection* projection = mode->projection;
     if (projection)
-        projectedRange = projection->FUN_005fc160(position, projected);
+        projectedRange = projection->PathingAvoidNodeArray_ComputeCenter(position, projected);
 
     Mesh* mesh = location->mesh;
     Location sampled;
@@ -17059,9 +17094,9 @@ bool Search::FUN_005cdf00(Config* config, const Location* location, Output* firs
     else if (remaining < 0.0f)
         remaining = 0.0f;
     const unsigned int key = (mesh->identifier << 16) | index.value;
-    FUN_005cc950(key, &sampled, remaining);
+    AStarSearch_AddStartNode(key, &sampled, remaining);
 
-    RuntimeManager* manager = FUN_00bce1f0();
+    RuntimeManager* manager = BSTaskletManager_QInstance();
     const unsigned long thread = GetCurrentThreadId();
     runtimeFlag = manager->CheckThread(thread);
     Result* result = PickResult();
@@ -17078,18 +17113,18 @@ bool Search::FUN_005cdf00(Config* config, const Location* location, Output* firs
 #include <string.h>
 namespace f3m_005c2d60 {
 extern bool DAT_0106dd0e;
-struct Pool { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Pool { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Pool DAT_01090a78;
 void* __cdecl FUN_00bffa60(void* dst, const void* src, unsigned int n);
 struct P3 {
     unsigned int x, y, z;
-    static void* operator new[](unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Tri {
     unsigned short v[3];
-    static void* operator new[](unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
-    static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new[](unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+    static void operator delete[](void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 inline void Swap32(unsigned int& v) { v = _byteswap_ulong(v); }
 inline void Put(char*& out, const void* src, unsigned int n) { memcpy(out, src, n); out += n; }
@@ -17108,11 +17143,11 @@ struct Shape {
     int unk28;
     P3* verts;
     unsigned int numVerts;
-    void FUN_005c2d60(char* out);
+    void NavMeshBounds_FillBoundsChunk(char* out);
 };
 // pdb: NavMeshBounds::FillBoundsChunk | NavMeshBounds.obj | fnv360_1110_retail, objrun, medium
 // pdb params: apChunkBuffer
-void Shape::FUN_005c2d60(char* out)
+void Shape::NavMeshBounds_FillBoundsChunk(char* out)
 {
     unsigned int x = a.x, y = a.y, z = a.z;
     if (DAT_0106dd0e) { x = _byteswap_ulong(x); y = _byteswap_ulong(y); z = _byteswap_ulong(z); }
@@ -17195,7 +17230,7 @@ struct Chain5d { int unk00; Entry5d* entries; unsigned int count; unsigned int G
     const NiPoint3& GetPoint(unsigned int index) const { return entries[index].mesh->vertices[entries[index].vertex]; }
     const NiPoint3& Previous(unsigned int index) const { return (entries+index)[-1].mesh->vertices[(entries+index)[-1].vertex]; }
     const NiPoint3& Next(unsigned int index) const { return (entries+index)[1].mesh->vertices[(entries+index)[1].vertex]; } };
-struct Heap5d { void* FUN_0086b930(unsigned int size); };
+struct Heap5d { void* MemoryManager_Allocate(unsigned int size); };
 extern const NiPoint3 DAT_0108ec68;
 extern const float DAT_00eaad58;
 extern const double DAT_00dd8ac8, DAT_00e01358, DAT_00dc8080;
@@ -17213,7 +17248,7 @@ struct Node5d {
     unsigned short vertex;
     unsigned short unk4A;
     Node5d():kind(-1),position(DAT_0108ec68),radius(0.0f),scale(1.0f) {}
-    static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(size_t size) { return DAT_01090a78.MemoryManager_Allocate(size); }
 };
 struct NodeArray5d { int unk00; Node5d** data; int count; int unk0C; unsigned int FUN_005e5350();
     void Add(Node5d* node) { unsigned int slot=FUN_005e5350(); data[slot]=node; } };
@@ -17627,14 +17662,15 @@ void Builder5d::FUN_005d4d10(Chain5d* chain,unsigned int index,bool reverse)
 namespace f3m_005df140 {
 namespace Copy5df140 {
 struct Vec2 {float x,y;Vec2(const Vec2& v):x(v.x),y(v.y){}};
-void FUN_005dcac0(Vec2*,Vec2*,Vec2*,Vec2*,void*);
+void NavMeshMath_Get2DBaryCentricCoord(Vec2*,Vec2*,Vec2*,Vec2*,void*);
 // pdb: NavMeshMath::Get2DBaryCentricCoord | NavMeshMath.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: BSNavmeshMath::Get2DBaryCentricCoord)
 // pdb params: aV0, aV1, aV2, aLoc, aCoord
-void FUN_005df140(const Vec2* a,const Vec2* b,const Vec2* c,const Vec2* d,void* output){Vec2 vd(*d),vc(*c),vb(*b),va(*a);FUN_005dcac0(&va,&vb,&vc,&vd,output);}
+void FUN_005df140(const Vec2* a,const Vec2* b,const Vec2* c,const Vec2* d,void* output){Vec2 vd(*d),vc(*c),vb(*b),va(*a);NavMeshMath_Get2DBaryCentricCoord(&va,&vb,&vc,&vd,output);}
 }
 }   // namespace f3m_005df140
 
 // @f3 0x005c4d50
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005c4d50 {
 extern long (__stdcall* const FUN_00d9b068)(volatile long*);
 extern long (__stdcall* const FUN_00d9b064)(volatile long*);
@@ -17695,12 +17731,12 @@ struct Mgr5c4d50 {
 };
 
 extern Mgr5c4d50* DAT_01074554;
-Obj5c4d50* __cdecl FUN_0047a4e0(int a1, int a3_1, int a2, int a3_2, int flag);
+Obj5c4d50* __cdecl MakeLine(int a1, int a3_1, int a2, int a3_2, int flag);
 
 // pdb: NavMeshPOVSearch::DrawLine | NavMeshPOVSearch.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aStart, aGoal, aColor
-void __cdecl FUN_005c4d50(int a1, int a2, int a3) {
-    RefPtr5c4d50 ptr(FUN_0047a4e0(a1, a3, a2, a3, 1));
+void __cdecl NavMeshPOVSearch_DrawLine(int a1, int a2, int a3) {
+    RefPtr5c4d50 ptr(MakeLine(a1, a3, a2, a3, 1));
     Options5c4d50 options;
     ptr.p->FUN_008268a0();
     ptr.p->FUN_008264c0(&options);
@@ -17731,15 +17767,16 @@ void __stdcall FUN_005df2d0(c5df2d0::Record* target, const c5df2d0::Record* sour
 }   // namespace f3m_005df2d0
 
 // @f3 0x005cc950
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005cc950 {
 namespace Insert5cc950 {
 struct Data {unsigned a,b,c,d,e;};struct Node {int unk00;float value;Data position;};
-struct Container {void FUN_005cc410(Node*);};
+struct Container {void AStarQueue_AddNode(Node*);};
 struct Object {int unk0000;int unk0004;int unk0008;int unk000c;int unk0010;int unk0014;int unk0018;int unk001c;int unk0020;int unk0024;int unk0028;int unk002c;int unk0030;int unk0034;int unk0038;int unk003c;int unk0040;int unk0044;int unk0048;int unk004c;int unk0050;int unk0054;int unk0058;int unk005c;int unk0060;int unk0064;int unk0068;int unk006c;int unk0070;int unk0074;int unk0078;int unk007c;int unk0080;int unk0084;int unk0088;int unk008c;int unk0090;int unk0094;int unk0098;int unk009c;int unk00a0;int unk00a4;int unk00a8;int unk00ac;int unk00b0;int unk00b4;int unk00b8;int unk00bc;int unk00c0;int unk00c4;int unk00c8;int unk00cc;int unk00d0;int unk00d4;int unk00d8;int unk00dc;int unk00e0;int unk00e4;int unk00e8;int unk00ec;int unk00f0;int unk00f4;int unk00f8;int unk00fc;int unk0100;int unk0104;int unk0108;int unk010c;int unk0110;int unk0114;int unk0118;int unk011c;int unk0120;int unk0124;int unk0128;int unk012c;int unk0130;int unk0134;int unk0138;int unk013c;int unk0140;int unk0144;int unk0148;int unk014c;int unk0150;int unk0154;int unk0158;int unk015c;int unk0160;int unk0164;int unk0168;int unk016c;int unk0170;int unk0174;int unk0178;int unk017c;int unk0180;int unk0184;int unk0188;int unk018c;int unk0190;int unk0194;int unk0198;int unk019c;int unk01a0;int unk01a4;int unk01a8;int unk01ac;int unk01b0;int unk01b4;int unk01b8;int unk01bc;int unk01c0;int unk01c4;int unk01c8;int unk01cc;int unk01d0;int unk01d4;int unk01d8;int unk01dc;int unk01e0;int unk01e4;int unk01e8;int unk01ec;int unk01f0;int unk01f4;int unk01f8;int unk01fc;int unk0200;int unk0204;int unk0208;int unk020c;int unk0210;int unk0214;int unk0218;int unk021c;int unk0220;int unk0224;int unk0228;int unk022c;int unk0230;int unk0234;int unk0238;int unk023c;int unk0240;int unk0244;int unk0248;int unk024c;int unk0250;int unk0254;int unk0258;int unk025c;int unk0260;int unk0264;int unk0268;int unk026c;int unk0270;int unk0274;int unk0278;int unk027c;int unk0280;int unk0284;int unk0288;int unk028c;int unk0290;int unk0294;int unk0298;int unk029c;int unk02a0;int unk02a4;int unk02a8;int unk02ac;int unk02b0;int unk02b4;int unk02b8;int unk02bc;int unk02c0;int unk02c4;int unk02c8;int unk02cc;int unk02d0;int unk02d4;int unk02d8;int unk02dc;int unk02e0;int unk02e4;int unk02e8;int unk02ec;int unk02f0;int unk02f4;int unk02f8;int unk02fc;int unk0300;int unk0304;int unk0308;int unk030c;int unk0310;int unk0314;int unk0318;int unk031c;int unk0320;int unk0324;int unk0328;int unk032c;int unk0330;int unk0334;int unk0338;int unk033c;int unk0340;int unk0344;int unk0348;int unk034c;int unk0350;int unk0354;int unk0358;int unk035c;int unk0360;int unk0364;int unk0368;int unk036c;int unk0370;int unk0374;int unk0378;int unk037c;int unk0380;int unk0384;int unk0388;int unk038c;int unk0390;int unk0394;int unk0398;int unk039c;int unk03a0;int unk03a4;int unk03a8;int unk03ac;int unk03b0;int unk03b4;int unk03b8;int unk03bc;int unk03c0;int unk03c4;int unk03c8;int unk03cc;int unk03d0;int unk03d4;int unk03d8;int unk03dc;int unk03e0;int unk03e4;int unk03e8;int unk03ec;int unk03f0;int unk03f4;int unk03f8;int unk03fc;int unk0400;int unk0404;int unk0408;int unk040c;int unk0410;int unk0414;int unk0418;int unk041c;int unk0420;int unk0424;int unk0428;int unk042c;int unk0430;int unk0434;int unk0438;int unk043c;int unk0440;int unk0444;int unk0448;int unk044c;int unk0450;int unk0454;int unk0458;int unk045c;int unk0460;int unk0464;int unk0468;int unk046c;int unk0470;int unk0474;int unk0478;int unk047c;int unk0480;int unk0484;int unk0488;int unk048c;int unk0490;int unk0494;int unk0498;int unk049c;int unk04a0;int unk04a4;int unk04a8;int unk04ac;int unk04b0;int unk04b4;int unk04b8;int unk04bc;int unk04c0;int unk04c4;int unk04c8;int unk04cc;int unk04d0;int unk04d4;int unk04d8;int unk04dc;int unk04e0;int unk04e4;int unk04e8;int unk04ec;int unk04f0;int unk04f4;int unk04f8;int unk04fc;int unk0500;int unk0504;int unk0508;int unk050c;int unk0510;int unk0514;int unk0518;int unk051c;int unk0520;int unk0524;int unk0528;int unk052c;int unk0530;int unk0534;int unk0538;int unk053c;int unk0540;int unk0544;int unk0548;int unk054c;int unk0550;int unk0554;int unk0558;int unk055c;int unk0560;int unk0564;int unk0568;int unk056c;int unk0570;int unk0574;int unk0578;int unk057c;int unk0580;int unk0584;int unk0588;int unk058c;int unk0590;int unk0594;int unk0598;int unk059c;int unk05a0;int unk05a4;int unk05a8;int unk05ac;int unk05b0;int unk05b4;int unk05b8;int unk05bc;int unk05c0;int unk05c4;int unk05c8;int unk05cc;int unk05d0;int unk05d4;int unk05d8;int unk05dc;int unk05e0;int unk05e4;int unk05e8;int unk05ec;int unk05f0;int unk05f4;int unk05f8;int unk05fc;int unk0600;int unk0604;int unk0608;int unk060c;int unk0610;int unk0614;int unk0618;int unk061c;int unk0620;int unk0624;int unk0628;int unk062c;int unk0630;int unk0634;int unk0638;int unk063c;int unk0640;int unk0644;int unk0648;int unk064c;int unk0650;int unk0654;int unk0658;int unk065c;int unk0660;int unk0664;int unk0668;int unk066c;int unk0670;int unk0674;int unk0678;int unk067c;int unk0680;int unk0684;int unk0688;int unk068c;int unk0690;int unk0694;int unk0698;int unk069c;int unk06a0;int unk06a4;int unk06a8;int unk06ac;int unk06b0;int unk06b4;int unk06b8;int unk06bc;int unk06c0;int unk06c4;int unk06c8;int unk06cc;int unk06d0;int unk06d4;int unk06d8;int unk06dc;int unk06e0;int unk06e4;int unk06e8;int unk06ec;int unk06f0;int unk06f4;int unk06f8;int unk06fc;int unk0700;int unk0704;int unk0708;int unk070c;int unk0710;int unk0714;int unk0718;int unk071c;int unk0720;int unk0724;int unk0728;int unk072c;int unk0730;int unk0734;int unk0738;int unk073c;int unk0740;int unk0744;int unk0748;int unk074c;int unk0750;int unk0754;int unk0758;int unk075c;int unk0760;int unk0764;int unk0768;int unk076c;int unk0770;int unk0774;int unk0778;int unk077c;int unk0780;int unk0784;int unk0788;int unk078c;int unk0790;int unk0794;int unk0798;int unk079c;int unk07a0;int unk07a4;int unk07a8;int unk07ac;int unk07b0;int unk07b4;int unk07b8;int unk07bc;int unk07c0;int unk07c4;int unk07c8;int unk07cc;int unk07d0;int unk07d4;int unk07d8;int unk07dc;int unk07e0;int unk07e4;int unk07e8;int unk07ec;int unk07f0;int unk07f4;int unk07f8;int unk07fc;int unk0800;int unk0804;int unk0808;int unk080c;int unk0810;int unk0814;int unk0818;int unk081c;int unk0820;int unk0824;int unk0828;int unk082c;int unk0830;int unk0834;int unk0838;int unk083c;int unk0840;int unk0844;int unk0848;int unk084c;int unk0850;int unk0854;int unk0858;int unk085c;int unk0860;int unk0864;int unk0868;int unk086c;int unk0870;int unk0874;int unk0878;int unk087c;int unk0880;int unk0884;int unk0888;int unk088c;int unk0890;int unk0894;int unk0898;int unk089c;int unk08a0;int unk08a4;int unk08a8;int unk08ac;int unk08b0;int unk08b4;int unk08b8;int unk08bc;int unk08c0;int unk08c4;int unk08c8;int unk08cc;int unk08d0;int unk08d4;int unk08d8;int unk08dc;int unk08e0;int unk08e4;int unk08e8;int unk08ec;int unk08f0;int unk08f4;int unk08f8;int unk08fc;int unk0900;int unk0904;int unk0908;int unk090c;int unk0910;int unk0914;int unk0918;int unk091c;int unk0920;int unk0924;int unk0928;int unk092c;int unk0930;int unk0934;int unk0938;int unk093c;int unk0940;int unk0944;int unk0948;int unk094c;int unk0950;int unk0954;int unk0958;int unk095c;int unk0960;int unk0964;int unk0968;int unk096c;int unk0970;int unk0974;int unk0978;int unk097c;int unk0980;int unk0984;int unk0988;int unk098c;int unk0990;int unk0994;int unk0998;int unk099c;int unk09a0;int unk09a4;int unk09a8;int unk09ac;int unk09b0;int unk09b4;int unk09b8;int unk09bc;int unk09c0;int unk09c4;int unk09c8;int unk09cc;int unk09d0;int unk09d4;int unk09d8;int unk09dc;int unk09e0;int unk09e4;int unk09e8;int unk09ec;int unk09f0;int unk09f4;int unk09f8;int unk09fc;int unk0a00;int unk0a04;int unk0a08;int unk0a0c;int unk0a10;int unk0a14;int unk0a18;int unk0a1c;int unk0a20;int unk0a24;int unk0a28;int unk0a2c;int unk0a30;int unk0a34;int unk0a38;int unk0a3c;int unk0a40;int unk0a44;int unk0a48;int unk0a4c;int unk0a50;int unk0a54;int unk0a58;int unk0a5c;int unk0a60;int unk0a64;int unk0a68;int unk0a6c;int unk0a70;int unk0a74;int unk0a78;int unk0a7c;int unk0a80;int unk0a84;int unk0a88;int unk0a8c;int unk0a90;int unk0a94;int unk0a98;int unk0a9c;int unk0aa0;int unk0aa4;int unk0aa8;int unk0aac;int unk0ab0;int unk0ab4;int unk0ab8;int unk0abc;int unk0ac0;int unk0ac4;int unk0ac8;int unk0acc;int unk0ad0;int unk0ad4;int unk0ad8;int unk0adc;int unk0ae0;int unk0ae4;int unk0ae8;int unk0aec;int unk0af0;int unk0af4;int unk0af8;int unk0afc;int unk0b00;int unk0b04;int unk0b08;int unk0b0c;int unk0b10;int unk0b14;int unk0b18;int unk0b1c;int unk0b20;int unk0b24;int unk0b28;int unk0b2c;int unk0b30;int unk0b34;int unk0b38;int unk0b3c;int unk0b40;int unk0b44;int unk0b48;int unk0b4c;int unk0b50;int unk0b54;int unk0b58;int unk0b5c;int unk0b60;int unk0b64;int unk0b68;int unk0b6c;int unk0b70;int unk0b74;int unk0b78;int unk0b7c;int unk0b80;int unk0b84;int unk0b88;int unk0b8c;int unk0b90;int unk0b94;int unk0b98;int unk0b9c;int unk0ba0;int unk0ba4;int unk0ba8;int unk0bac;int unk0bb0;int unk0bb4;int unk0bb8;int unk0bbc;int unk0bc0;int unk0bc4;int unk0bc8;int unk0bcc;int unk0bd0;int unk0bd4;int unk0bd8;int unk0bdc;int unk0be0;int unk0be4;int unk0be8;int unk0bec;int unk0bf0;int unk0bf4;int unk0bf8;int unk0bfc;int unk0c00;int unk0c04;int unk0c08;int unk0c0c;int unk0c10;int unk0c14;int unk0c18;int unk0c1c;int unk0c20;int unk0c24;int unk0c28;int unk0c2c;int unk0c30;int unk0c34;int unk0c38;int unk0c3c;int unk0c40;int unk0c44;int unk0c48;int unk0c4c;int unk0c50;int unk0c54;int unk0c58;int unk0c5c;int unk0c60;int unk0c64;int unk0c68;int unk0c6c;int unk0c70;int unk0c74;int unk0c78;int unk0c7c;int unk0c80;int unk0c84;int unk0c88;int unk0c8c;int unk0c90;int unk0c94;int unk0c98;int unk0c9c;int unk0ca0;int unk0ca4;int unk0ca8;int unk0cac;int unk0cb0;int unk0cb4;int unk0cb8;int unk0cbc;int unk0cc0;int unk0cc4;int unk0cc8;int unk0ccc;int unk0cd0;int unk0cd4;int unk0cd8;int unk0cdc;int unk0ce0;int unk0ce4;int unk0ce8;int unk0cec;int unk0cf0;int unk0cf4;int unk0cf8;int unk0cfc;int unk0d00;int unk0d04;int unk0d08;int unk0d0c;int unk0d10;int unk0d14;int unk0d18;int unk0d1c;int unk0d20;int unk0d24;int unk0d28;int unk0d2c;int unk0d30;int unk0d34;int unk0d38;int unk0d3c;int unk0d40;int unk0d44;int unk0d48;int unk0d4c;int unk0d50;int unk0d54;int unk0d58;int unk0d5c;int unk0d60;int unk0d64;int unk0d68;int unk0d6c;int unk0d70;int unk0d74;int unk0d78;int unk0d7c;int unk0d80;int unk0d84;int unk0d88;int unk0d8c;int unk0d90;int unk0d94;int unk0d98;int unk0d9c;int unk0da0;int unk0da4;int unk0da8;int unk0dac;int unk0db0;int unk0db4;int unk0db8;int unk0dbc;int unk0dc0;int unk0dc4;int unk0dc8;int unk0dcc;int unk0dd0;int unk0dd4;int unk0dd8;int unk0ddc;int unk0de0;int unk0de4;int unk0de8;int unk0dec;int unk0df0;int unk0df4;int unk0df8;int unk0dfc;int unk0e00;int unk0e04;int unk0e08;int unk0e0c;int unk0e10;int unk0e14;int unk0e18;int unk0e1c;int unk0e20;int unk0e24;int unk0e28;int unk0e2c;int unk0e30;int unk0e34;int unk0e38;int unk0e3c;int unk0e40;int unk0e44;int unk0e48;int unk0e4c;int unk0e50;int unk0e54;int unk0e58;int unk0e5c;int unk0e60;int unk0e64;int unk0e68;int unk0e6c;int unk0e70;int unk0e74;int unk0e78;int unk0e7c;int unk0e80;int unk0e84;int unk0e88;int unk0e8c;int unk0e90;int unk0e94;int unk0e98;int unk0e9c;int unk0ea0;int unk0ea4;int unk0ea8;int unk0eac;int unk0eb0;int unk0eb4;int unk0eb8;int unk0ebc;int unk0ec0;int unk0ec4;int unk0ec8;int unk0ecc;int unk0ed0;int unk0ed4;int unk0ed8;int unk0edc;int unk0ee0;int unk0ee4;int unk0ee8;int unk0eec;int unk0ef0;int unk0ef4;int unk0ef8;int unk0efc;int unk0f00;int unk0f04;int unk0f08;int unk0f0c;int unk0f10;int unk0f14;int unk0f18;int unk0f1c;int unk0f20;int unk0f24;int unk0f28;int unk0f2c;int unk0f30;int unk0f34;int unk0f38;int unk0f3c;int unk0f40;int unk0f44;int unk0f48;int unk0f4c;int unk0f50;int unk0f54;int unk0f58;int unk0f5c;int unk0f60;int unk0f64;int unk0f68;int unk0f6c;int unk0f70;int unk0f74;int unk0f78;int unk0f7c;int unk0f80;int unk0f84;int unk0f88;int unk0f8c;int unk0f90;int unk0f94;int unk0f98;int unk0f9c;int unk0fa0;int unk0fa4;int unk0fa8;int unk0fac;int unk0fb0;int unk0fb4;int unk0fb8;int unk0fbc;int unk0fc0;int unk0fc4;int unk0fc8;int unk0fcc;int unk0fd0;int unk0fd4;int unk0fd8;int unk0fdc;int unk0fe0;int unk0fe4;int unk0fe8;int unk0fec;int unk0ff0;int unk0ff4;int unk0ff8;int unk0ffc;int unk1000;int unk1004;int unk1008;int unk100c;int unk1010;int unk1014;int unk1018;int unk101c;int unk1020;int unk1024;int unk1028;int unk102c;int unk1030;int unk1034;int unk1038;int unk103c;int unk1040;int unk1044;int unk1048;int unk104c;int unk1050;int unk1054;int unk1058;int unk105c;int unk1060;int unk1064;int unk1068;int unk106c;int unk1070;int unk1074;int unk1078;int unk107c;int unk1080;int unk1084;int unk1088;int unk108c;int unk1090;int unk1094;int unk1098;int unk109c;int unk10a0;int unk10a4;int unk10a8;int unk10ac;int unk10b0;int unk10b4;int unk10b8;int unk10bc;int unk10c0;int unk10c4;int unk10c8;int unk10cc;int unk10d0;int unk10d4;int unk10d8;int unk10dc;int unk10e0;int unk10e4;int unk10e8;int unk10ec;int unk10f0;int unk10f4;int unk10f8;int unk10fc;int unk1100;int unk1104;int unk1108;int unk110c;int unk1110;int unk1114;int unk1118;int unk111c;int unk1120;int unk1124;int unk1128;int unk112c;int unk1130;int unk1134;int unk1138;int unk113c;int unk1140;int unk1144;int unk1148;int unk114c;int unk1150;int unk1154;int unk1158;int unk115c;int unk1160;int unk1164;int unk1168;int unk116c;int unk1170;int unk1174;int unk1178;int unk117c;int unk1180;int unk1184;int unk1188;int unk118c;int unk1190;int unk1194;int unk1198;int unk119c;int unk11a0;int unk11a4;int unk11a8;int unk11ac;int unk11b0;int unk11b4;int unk11b8;int unk11bc;int unk11c0;int unk11c4;int unk11c8;int unk11cc;int unk11d0;int unk11d4;int unk11d8;int unk11dc;int unk11e0;int unk11e4;int unk11e8;int unk11ec;int unk11f0;int unk11f4;int unk11f8;int unk11fc;int unk1200;int unk1204;int unk1208;int unk120c;int unk1210;int unk1214;int unk1218;int unk121c;int unk1220;int unk1224;int unk1228;int unk122c;int unk1230;int unk1234;int unk1238;int unk123c;int unk1240;int unk1244;int unk1248;int unk124c;int unk1250;int unk1254;int unk1258;int unk125c;int unk1260;int unk1264;int unk1268;int unk126c;int unk1270;int unk1274;int unk1278;int unk127c;int unk1280;int unk1284;int unk1288;int unk128c;int unk1290;int unk1294;int unk1298;int unk129c;int unk12a0;int unk12a4;int unk12a8;int unk12ac;int unk12b0;int unk12b4;int unk12b8;int unk12bc;int unk12c0;int unk12c4;int unk12c8;int unk12cc;int unk12d0;int unk12d4;int unk12d8;int unk12dc;int unk12e0;int unk12e4;int unk12e8;int unk12ec;int unk12f0;int unk12f4;int unk12f8;int unk12fc;int unk1300;int unk1304;int unk1308;int unk130c;int unk1310;int unk1314;int unk1318;int unk131c;int unk1320;int unk1324;int unk1328;int unk132c;int unk1330;int unk1334;int unk1338;int unk133c;int unk1340;int unk1344;int unk1348;int unk134c;int unk1350;int unk1354;int unk1358;int unk135c;int unk1360;int unk1364;int unk1368;int unk136c;int unk1370;int unk1374;int unk1378;int unk137c;int unk1380;int unk1384;int unk1388;int unk138c;int unk1390;int unk1394;int unk1398;int unk139c;int unk13a0;int unk13a4;int unk13a8;int unk13ac;int unk13b0;int unk13b4;int unk13b8;int unk13bc;int unk13c0;int unk13c4;int unk13c8;int unk13cc;int unk13d0;int unk13d4;int unk13d8;int unk13dc;int unk13e0;int unk13e4;int unk13e8;int unk13ec;int unk13f0;int unk13f4;int unk13f8;int unk13fc;int unk1400;int unk1404;int unk1408;int unk140c;int unk1410;int unk1414;int unk1418;int unk141c;int unk1420;int unk1424;int unk1428;int unk142c;int unk1430;int unk1434;int unk1438;int unk143c;int unk1440;int unk1444;int unk1448;int unk144c;int unk1450;int unk1454;int unk1458;int unk145c;int unk1460;int unk1464;int unk1468;int unk146c;int unk1470;int unk1474;int unk1478;int unk147c;int unk1480;int unk1484;int unk1488;int unk148c;int unk1490;int unk1494;int unk1498;int unk149c;int unk14a0;int unk14a4;int unk14a8;int unk14ac;int unk14b0;int unk14b4;int unk14b8;int unk14bc;int unk14c0;int unk14c4;int unk14c8;int unk14cc;int unk14d0;int unk14d4;int unk14d8;int unk14dc;int unk14e0;int unk14e4;int unk14e8;int unk14ec;int unk14f0;int unk14f4;int unk14f8;int unk14fc;int unk1500;int unk1504;int unk1508;int unk150c;int unk1510;int unk1514;int unk1518;int unk151c;int unk1520;int unk1524;int unk1528;int unk152c;int unk1530;int unk1534;int unk1538;int unk153c;int unk1540;int unk1544;int unk1548;int unk154c;int unk1550;int unk1554;int unk1558;int unk155c;int unk1560;int unk1564;int unk1568;int unk156c;int unk1570;int unk1574;int unk1578;int unk157c;int unk1580;int unk1584;int unk1588;int unk158c;int unk1590;int unk1594;int unk1598;int unk159c;int unk15a0;int unk15a4;int unk15a8;int unk15ac;int unk15b0;int unk15b4;int unk15b8;int unk15bc;int unk15c0;int unk15c4;int unk15c8;int unk15cc;int unk15d0;int unk15d4;int unk15d8;int unk15dc;int unk15e0;int unk15e4;int unk15e8;int unk15ec;int unk15f0;int unk15f4;int unk15f8;int unk15fc;int unk1600;int unk1604;int unk1608;int unk160c;int unk1610;int unk1614;int unk1618;int unk161c;int unk1620;int unk1624;int unk1628;int unk162c;int unk1630;int unk1634;int unk1638;int unk163c;int unk1640;int unk1644;int unk1648;int unk164c;int unk1650;int unk1654;int unk1658;int unk165c;int unk1660;int unk1664;int unk1668;int unk166c;int unk1670;int unk1674;int unk1678;int unk167c;int unk1680;int unk1684;int unk1688;int unk168c;int unk1690;int unk1694;int unk1698;int unk169c;int unk16a0;int unk16a4;int unk16a8;int unk16ac;int unk16b0;int unk16b4;int unk16b8;int unk16bc;int unk16c0;int unk16c4;int unk16c8;int unk16cc;int unk16d0;int unk16d4;int unk16d8;int unk16dc;int unk16e0;int unk16e4;int unk16e8;int unk16ec;int unk16f0;int unk16f4;int unk16f8;int unk16fc;int unk1700;int unk1704;int unk1708;int unk170c;int unk1710;int unk1714;int unk1718;int unk171c;int unk1720;int unk1724;int unk1728;int unk172c;int unk1730;int unk1734;int unk1738;int unk173c;int unk1740;int unk1744;int unk1748;int unk174c;int unk1750;int unk1754;int unk1758;int unk175c;int unk1760;int unk1764;int unk1768;int unk176c;int unk1770;int unk1774;int unk1778;int unk177c;int unk1780;int unk1784;int unk1788;int unk178c;int unk1790;int unk1794;int unk1798;int unk179c;int unk17a0;int unk17a4;int unk17a8;int unk17ac;int unk17b0;int unk17b4;int unk17b8;int unk17bc;int unk17c0;int unk17c4;int unk17c8;int unk17cc;int unk17d0;int unk17d4;int unk17d8;int unk17dc;int unk17e0;int unk17e4;int unk17e8;int unk17ec;int unk17f0;int unk17f4;int unk17f8;int unk17fc;int unk1800;int unk1804;int unk1808;int unk180c;int unk1810;int unk1814;int unk1818;int unk181c;int unk1820;int unk1824;int unk1828;int unk182c;int unk1830;int unk1834;int unk1838;int unk183c;int unk1840;int unk1844;int unk1848;int unk184c;int unk1850;int unk1854;int unk1858;int unk185c;int unk1860;int unk1864;int unk1868;int unk186c;int unk1870;int unk1874;int unk1878;int unk187c;int unk1880;int unk1884;int unk1888;int unk188c;int unk1890;int unk1894;int unk1898;int unk189c;int unk18a0;int unk18a4;int unk18a8;int unk18ac;int unk18b0;int unk18b4;int unk18b8;int unk18bc;int unk18c0;int unk18c4;int unk18c8;int unk18cc;int unk18d0;int unk18d4;int unk18d8;int unk18dc;int unk18e0;int unk18e4;int unk18e8;int unk18ec;int unk18f0;int unk18f4;int unk18f8;int unk18fc;int unk1900;int unk1904;int unk1908;int unk190c;int unk1910;int unk1914;int unk1918;int unk191c;int unk1920;int unk1924;int unk1928;int unk192c;int unk1930;int unk1934;int unk1938;int unk193c;int unk1940;int unk1944;int unk1948;int unk194c;int unk1950;int unk1954;int unk1958;int unk195c;int unk1960;int unk1964;int unk1968;int unk196c;int unk1970;int unk1974;int unk1978;int unk197c;int unk1980;int unk1984;int unk1988;int unk198c;int unk1990;int unk1994;int unk1998;int unk199c;int unk19a0;int unk19a4;int unk19a8;int unk19ac;int unk19b0;int unk19b4;int unk19b8;int unk19bc;int unk19c0;int unk19c4;int unk19c8;int unk19cc;int unk19d0;int unk19d4;int unk19d8;int unk19dc;int unk19e0;int unk19e4;int unk19e8;int unk19ec;int unk19f0;int unk19f4;int unk19f8;int unk19fc;int unk1a00;int unk1a04;int unk1a08;int unk1a0c;int unk1a10;int unk1a14;int unk1a18;int unk1a1c;int unk1a20;int unk1a24;int unk1a28;int unk1a2c;int unk1a30;int unk1a34;int unk1a38;int unk1a3c;int unk1a40;int unk1a44;int unk1a48;int unk1a4c;int unk1a50;int unk1a54;int unk1a58;int unk1a5c;int unk1a60;int unk1a64;int unk1a68;int unk1a6c;int unk1a70;int unk1a74;int unk1a78;int unk1a7c;int unk1a80;int unk1a84;int unk1a88;int unk1a8c;int unk1a90;int unk1a94;int unk1a98;int unk1a9c;int unk1aa0;int unk1aa4;int unk1aa8;int unk1aac;int unk1ab0;int unk1ab4;int unk1ab8;int unk1abc;int unk1ac0;int unk1ac4;int unk1ac8;int unk1acc;int unk1ad0;int unk1ad4;int unk1ad8;int unk1adc;int unk1ae0;int unk1ae4;int unk1ae8;int unk1aec;int unk1af0;int unk1af4;int unk1af8;int unk1afc;int unk1b00;int unk1b04;int unk1b08;int unk1b0c;int unk1b10;int unk1b14;int unk1b18;int unk1b1c;int unk1b20;int unk1b24;int unk1b28;int unk1b2c;int unk1b30;int unk1b34;int unk1b38;int unk1b3c;int unk1b40;int unk1b44;int unk1b48;int unk1b4c;int unk1b50;int unk1b54;int unk1b58;int unk1b5c;int unk1b60;int unk1b64;int unk1b68;int unk1b6c;int unk1b70;int unk1b74;int unk1b78;int unk1b7c;int unk1b80;int unk1b84;int unk1b88;int unk1b8c;int unk1b90;int unk1b94;int unk1b98;int unk1b9c;int unk1ba0;int unk1ba4;int unk1ba8;int unk1bac;int unk1bb0;int unk1bb4;int unk1bb8;int unk1bbc;int unk1bc0;int unk1bc4;int unk1bc8;int unk1bcc;int unk1bd0;int unk1bd4;int unk1bd8;int unk1bdc;int unk1be0;int unk1be4;int unk1be8;int unk1bec;int unk1bf0;int unk1bf4;int unk1bf8;int unk1bfc;int unk1c00;int unk1c04;int unk1c08;int unk1c0c;int unk1c10;int unk1c14;int unk1c18;int unk1c1c;int unk1c20;int unk1c24;int unk1c28;int unk1c2c;int unk1c30;int unk1c34;int unk1c38;int unk1c3c;int unk1c40;int unk1c44;int unk1c48;int unk1c4c;int unk1c50;int unk1c54;int unk1c58;int unk1c5c;int unk1c60;int unk1c64;int unk1c68;int unk1c6c;int unk1c70;int unk1c74;int unk1c78;int unk1c7c;int unk1c80;int unk1c84;int unk1c88;int unk1c8c;int unk1c90;int unk1c94;int unk1c98;int unk1c9c;int unk1ca0;int unk1ca4;int unk1ca8;int unk1cac;int unk1cb0;int unk1cb4;int unk1cb8;int unk1cbc;int unk1cc0;int unk1cc4;int unk1cc8;int unk1ccc;int unk1cd0;int unk1cd4;int unk1cd8;int unk1cdc;int unk1ce0;int unk1ce4;int unk1ce8;int unk1cec;int unk1cf0;int unk1cf4;int unk1cf8;int unk1cfc;int unk1d00;int unk1d04;int unk1d08;int unk1d0c;int unk1d10;int unk1d14;int unk1d18;int unk1d1c;int unk1d20;int unk1d24;int unk1d28;int unk1d2c;int unk1d30;int unk1d34;int unk1d38;int unk1d3c;int unk1d40;int unk1d44;int unk1d48;int unk1d4c;int unk1d50;int unk1d54;int unk1d58;int unk1d5c;int unk1d60;int unk1d64;int unk1d68;int unk1d6c;int unk1d70;int unk1d74;int unk1d78;int unk1d7c;int unk1d80;int unk1d84;int unk1d88;int unk1d8c;int unk1d90;int unk1d94;int unk1d98;int unk1d9c;int unk1da0;int unk1da4;int unk1da8;int unk1dac;int unk1db0;int unk1db4;int unk1db8;int unk1dbc;int unk1dc0;int unk1dc4;int unk1dc8;int unk1dcc;int unk1dd0;int unk1dd4;int unk1dd8;int unk1ddc;int unk1de0;int unk1de4;int unk1de8;int unk1dec;int unk1df0;int unk1df4;int unk1df8;int unk1dfc;int unk1e00;int unk1e04;int unk1e08;int unk1e0c;int unk1e10;int unk1e14;int unk1e18;int unk1e1c;int unk1e20;int unk1e24;int unk1e28;int unk1e2c;int unk1e30;int unk1e34;int unk1e38;int unk1e3c;int unk1e40;int unk1e44;int unk1e48;int unk1e4c;int unk1e50;int unk1e54;int unk1e58;int unk1e5c;int unk1e60;int unk1e64;int unk1e68;int unk1e6c;int unk1e70;int unk1e74;int unk1e78;int unk1e7c;int unk1e80;int unk1e84;int unk1e88;int unk1e8c;int unk1e90;int unk1e94;int unk1e98;int unk1e9c;int unk1ea0;int unk1ea4;int unk1ea8;int unk1eac;int unk1eb0;int unk1eb4;int unk1eb8;int unk1ebc;int unk1ec0;int unk1ec4;int unk1ec8;int unk1ecc;int unk1ed0;int unk1ed4;int unk1ed8;int unk1edc;int unk1ee0;int unk1ee4;int unk1ee8;int unk1eec;int unk1ef0;int unk1ef4;int unk1ef8;int unk1efc;int unk1f00;int unk1f04;int unk1f08;int unk1f0c;int unk1f10;int unk1f14;int unk1f18;int unk1f1c;int unk1f20;int unk1f24;int unk1f28;int unk1f2c;int unk1f30;int unk1f34;int unk1f38;int unk1f3c;int unk1f40;int unk1f44;int unk1f48;int unk1f4c;int unk1f50;int unk1f54;int unk1f58;int unk1f5c;int unk1f60;int unk1f64;int unk1f68;int unk1f6c;int unk1f70;int unk1f74;int unk1f78;int unk1f7c;int unk1f80;int unk1f84;int unk1f88;int unk1f8c;int unk1f90;int unk1f94;int unk1f98;int unk1f9c;int unk1fa0;int unk1fa4;int unk1fa8;int unk1fac;int unk1fb0;int unk1fb4;int unk1fb8;int unk1fbc;int unk1fc0;int unk1fc4;int unk1fc8;int unk1fcc;int unk1fd0;int unk1fd4;int unk1fd8;int unk1fdc;int unk1fe0;int unk1fe4;int unk1fe8;int unk1fec;int unk1ff0;
-Container container;int unk1ff8,unk1ffc,unk2000,unk2004,unk2008,unk200c,unk2010,unk2014,unk2018,unk201c,unk2020,unk2024,unk2028,unk202c,unk2030,unk2034,unk2038,unk203c,unk2040,unk2044,unk2048,unk204c;Node* latest;int FUN_005cc560(Node*,float,Node**);Node* FUN_005cc950(Node*,const Data*,float);};
+Container container;int unk1ff8,unk1ffc,unk2000,unk2004,unk2008,unk200c,unk2010,unk2014,unk2018,unk201c,unk2020,unk2024,unk2028,unk202c,unk2030,unk2034,unk2038,unk203c,unk2040,unk2044,unk2048,unk204c;Node* latest;int AStarSearch_GetOrCreateAStarNode(Node*,float,Node**);Node* AStarSearch_AddStartNode(Node*,const Data*,float);};
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::AddStartNode | NavMeshSearch.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiKey, aNodeData, afHeuristic
-Node* Object::FUN_005cc950(Node* node,const Data* position,float value){switch(FUN_005cc560(node,0,&node)){case 0:{Node* created=node;created->value=value;created->position=*position;container.FUN_005cc410(created);latest=created;return created;}case 1:return node;case 2:return 0;default:return 0;}}
+Node* Object::AStarSearch_AddStartNode(Node* node,const Data* position,float value){switch(AStarSearch_GetOrCreateAStarNode(node,0,&node)){case 0:{Node* created=node;created->value=value;created->position=*position;container.AStarQueue_AddNode(created);latest=created;return created;}case 1:return node;case 2:return 0;default:return 0;}}
 }
 
 
@@ -17776,10 +17813,10 @@ struct Record {unsigned short index;unsigned char kind,a,b,valid,unk06,unk07;};
 struct Vector {float x,y,z;};
 struct Table {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;Vector* points;};
 struct Pool {void* ScrapHeap_Allocate(unsigned,unsigned);};
-struct Owner {Table* table;unsigned unk04,unk08;Pool pool;bool FUN_005df730(Vector*);Record* FUN_005dfdc0(unsigned short,unsigned char,unsigned char,unsigned char);};
+struct Owner {Table* table;unsigned unk04,unk08;Pool pool;bool NavMeshObstacleCutter_IsPointInOverlappedArea(Vector*);Record* FUN_005dfdc0(unsigned short,unsigned char,unsigned char,unsigned char);};
 // pdb: NavMeshObstacleCutter::CreateEdge | NavMeshObstacleCutter.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apVert1, apVert2, aeEdgeType
-Record* Owner::FUN_005dfdc0(unsigned short index,unsigned char kind,unsigned char a,unsigned char b){Record* p=(Record*)pool.ScrapHeap_Allocate(sizeof(Record),DAT_00e27ed4);if(p){p->index=index;p->kind=kind;p->a=a;p->b=b;p->valid=0;p->unk06=0;}bool valid;if(!p->a&&!p->b)valid=FUN_005df730(&table->points[p->index]);else valid=true;p->valid=valid;return p;}
+Record* Owner::FUN_005dfdc0(unsigned short index,unsigned char kind,unsigned char a,unsigned char b){Record* p=(Record*)pool.ScrapHeap_Allocate(sizeof(Record),DAT_00e27ed4);if(p){p->index=index;p->kind=kind;p->a=a;p->b=b;p->valid=0;p->unk06=0;}bool valid;if(!p->a&&!p->b)valid=NavMeshObstacleCutter_IsPointInOverlappedArea(&table->points[p->index]);else valid=true;p->valid=valid;return p;}
 }
 
 }   // namespace f3m_005dfdc0
@@ -17787,8 +17824,8 @@ Record* Owner::FUN_005dfdc0(unsigned short index,unsigned char kind,unsigned cha
 // @f3 0x005c5010
 namespace c5c5010 {
 struct Heap {
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* p);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* p);
 };
 extern Heap DAT_01090a78;
 
@@ -17802,8 +17839,8 @@ struct Children {
     int unk0C;
     void Grow(unsigned);
     Children(unsigned capacity=0) : unk04(0), unk08(0), unk0C(0) {if(capacity)Grow(capacity);}
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 
 struct FUN_005c5010 {
@@ -17844,7 +17881,7 @@ void Object::FUN_005d20e0(Record& out,Item* item,int value){out.item=item;out.va
 // @f3 0x005d1bd0
 // Proposed name (inferred, medium confidence): BSScrapArray<NavMeshSearchNode,1024>::BSScrapArray<NavMeshSearchNode,1024>
 namespace f3m_005d1bd0 {
-struct Heap1bd0 { void* FUN_0086bcb0(); };
+struct Heap1bd0 { void* MemoryManager_GetThreadScrapHeap(); };
 extern Heap1bd0 DAT_01090a78;
 extern void* DAT_00e01204[];
 
@@ -17869,7 +17906,7 @@ struct FUN_005d1bd0 {
 FUN_005d1bd0::FUN_005d1bd0(unsigned int maxSize, unsigned int size, void* allocator)
 {
     vtable = DAT_00e01204;
-    m_pAllocator = allocator ? allocator : DAT_01090a78.FUN_0086bcb0();
+    m_pAllocator = allocator ? allocator : DAT_01090a78.MemoryManager_GetThreadScrapHeap();
     m_kArray.m_pBase = 0;
     m_kArray.m_uiSize = 0;
     m_kArray.m_uiMaxSize = 0;
@@ -17887,12 +17924,12 @@ FUN_005d1bd0::FUN_005d1bd0(unsigned int maxSize, unsigned int size, void* alloca
 }
 
 // @f3 0x005cd590
-// Proposed name (inferred, medium confidence): AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::Search
+// name: inferred, medium confidence: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::Search
 namespace f3m_005cd590 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 namespace n5cd590 {
 struct Mgr { virtual void v0(); virtual void v1(); virtual void v2(); virtual char v3(unsigned long threadId); };
-Mgr* FUN_00bce1f0();
+Mgr* BSTaskletManager_QInstance();
 struct Owner {
     unsigned unk0000; unsigned unk0004; unsigned unk0008; unsigned unk000c; unsigned unk0010; unsigned unk0014; unsigned unk0018; unsigned unk001c; unsigned unk0020; unsigned unk0024; unsigned unk0028; unsigned unk002c; unsigned unk0030; unsigned unk0034; unsigned unk0038; unsigned unk003c; unsigned unk0040; unsigned unk0044; unsigned unk0048; unsigned unk004c; unsigned unk0050; unsigned unk0054; unsigned unk0058; unsigned unk005c; unsigned unk0060; unsigned unk0064; unsigned unk0068; unsigned unk006c; unsigned unk0070; unsigned unk0074; unsigned unk0078; unsigned unk007c; unsigned unk0080; unsigned unk0084; unsigned unk0088; unsigned unk008c; unsigned unk0090; unsigned unk0094; unsigned unk0098; unsigned unk009c; unsigned unk00a0; unsigned unk00a4; unsigned unk00a8; unsigned unk00ac; unsigned unk00b0; unsigned unk00b4; unsigned unk00b8; unsigned unk00bc; unsigned unk00c0; unsigned unk00c4; unsigned unk00c8; unsigned unk00cc; unsigned unk00d0; unsigned unk00d4; unsigned unk00d8; unsigned unk00dc; unsigned unk00e0; unsigned unk00e4; unsigned unk00e8; unsigned unk00ec; unsigned unk00f0; unsigned unk00f4; unsigned unk00f8; unsigned unk00fc; unsigned unk0100; unsigned unk0104; unsigned unk0108; unsigned unk010c; unsigned unk0110; unsigned unk0114; unsigned unk0118; unsigned unk011c; unsigned unk0120; unsigned unk0124; unsigned unk0128; unsigned unk012c; unsigned unk0130; unsigned unk0134; unsigned unk0138; unsigned unk013c; unsigned unk0140; unsigned unk0144; unsigned unk0148; unsigned unk014c; unsigned unk0150; unsigned unk0154; unsigned unk0158; unsigned unk015c; unsigned unk0160; unsigned unk0164; unsigned unk0168; unsigned unk016c; unsigned unk0170; unsigned unk0174; unsigned unk0178; unsigned unk017c; unsigned unk0180; unsigned unk0184; unsigned unk0188; unsigned unk018c; unsigned unk0190; unsigned unk0194; unsigned unk0198; unsigned unk019c; unsigned unk01a0; unsigned unk01a4; unsigned unk01a8; unsigned unk01ac; unsigned unk01b0; unsigned unk01b4; unsigned unk01b8; unsigned unk01bc; unsigned unk01c0; unsigned unk01c4; unsigned unk01c8; unsigned unk01cc; unsigned unk01d0; unsigned unk01d4; unsigned unk01d8; unsigned unk01dc; unsigned unk01e0; unsigned unk01e4; unsigned unk01e8; unsigned unk01ec; unsigned unk01f0; unsigned unk01f4; unsigned unk01f8; unsigned unk01fc; unsigned unk0200; unsigned unk0204; unsigned unk0208; unsigned unk020c; unsigned unk0210; unsigned unk0214; unsigned unk0218; unsigned unk021c; unsigned unk0220; unsigned unk0224; unsigned unk0228; unsigned unk022c; unsigned unk0230; unsigned unk0234; unsigned unk0238; unsigned unk023c; unsigned unk0240; unsigned unk0244; unsigned unk0248; unsigned unk024c; unsigned unk0250; unsigned unk0254; unsigned unk0258; unsigned unk025c; unsigned unk0260; unsigned unk0264; unsigned unk0268; unsigned unk026c; unsigned unk0270; unsigned unk0274; unsigned unk0278; unsigned unk027c; unsigned unk0280; unsigned unk0284; unsigned unk0288; unsigned unk028c; unsigned unk0290; unsigned unk0294; unsigned unk0298; unsigned unk029c; unsigned unk02a0; unsigned unk02a4; unsigned unk02a8; unsigned unk02ac; unsigned unk02b0; unsigned unk02b4; unsigned unk02b8; unsigned unk02bc; unsigned unk02c0; unsigned unk02c4; unsigned unk02c8; unsigned unk02cc; unsigned unk02d0; unsigned unk02d4; unsigned unk02d8; unsigned unk02dc; unsigned unk02e0; unsigned unk02e4; unsigned unk02e8; unsigned unk02ec; unsigned unk02f0; unsigned unk02f4; unsigned unk02f8; unsigned unk02fc; unsigned unk0300; unsigned unk0304; unsigned unk0308; unsigned unk030c; unsigned unk0310; unsigned unk0314; unsigned unk0318; unsigned unk031c; unsigned unk0320; unsigned unk0324; unsigned unk0328; unsigned unk032c; unsigned unk0330; unsigned unk0334; unsigned unk0338; unsigned unk033c; unsigned unk0340; unsigned unk0344; unsigned unk0348; unsigned unk034c; unsigned unk0350; unsigned unk0354; unsigned unk0358; unsigned unk035c; unsigned unk0360; unsigned unk0364; unsigned unk0368; unsigned unk036c; unsigned unk0370; unsigned unk0374; unsigned unk0378; unsigned unk037c; unsigned unk0380; unsigned unk0384; unsigned unk0388; unsigned unk038c; unsigned unk0390; unsigned unk0394; unsigned unk0398; unsigned unk039c; unsigned unk03a0; unsigned unk03a4; unsigned unk03a8; unsigned unk03ac; unsigned unk03b0; unsigned unk03b4; unsigned unk03b8; unsigned unk03bc; unsigned unk03c0; unsigned unk03c4; unsigned unk03c8; unsigned unk03cc; unsigned unk03d0; unsigned unk03d4; unsigned unk03d8; unsigned unk03dc; unsigned unk03e0; unsigned unk03e4; unsigned unk03e8; unsigned unk03ec; unsigned unk03f0; unsigned unk03f4; unsigned unk03f8; unsigned unk03fc; unsigned unk0400; unsigned unk0404; unsigned unk0408; unsigned unk040c; unsigned unk0410; unsigned unk0414; unsigned unk0418; unsigned unk041c; unsigned unk0420; unsigned unk0424; unsigned unk0428; unsigned unk042c; unsigned unk0430; unsigned unk0434; unsigned unk0438; unsigned unk043c; unsigned unk0440; unsigned unk0444; unsigned unk0448; unsigned unk044c; unsigned unk0450; unsigned unk0454; unsigned unk0458; unsigned unk045c; unsigned unk0460; unsigned unk0464; unsigned unk0468; unsigned unk046c; unsigned unk0470; unsigned unk0474; unsigned unk0478; unsigned unk047c; unsigned unk0480; unsigned unk0484; unsigned unk0488; unsigned unk048c; unsigned unk0490; unsigned unk0494; unsigned unk0498; unsigned unk049c; unsigned unk04a0; unsigned unk04a4; unsigned unk04a8; unsigned unk04ac; unsigned unk04b0; unsigned unk04b4; unsigned unk04b8; unsigned unk04bc; unsigned unk04c0; unsigned unk04c4; unsigned unk04c8; unsigned unk04cc; unsigned unk04d0; unsigned unk04d4; unsigned unk04d8; unsigned unk04dc; unsigned unk04e0; unsigned unk04e4; unsigned unk04e8; unsigned unk04ec; unsigned unk04f0; unsigned unk04f4; unsigned unk04f8; unsigned unk04fc; unsigned unk0500; unsigned unk0504; unsigned unk0508; unsigned unk050c; unsigned unk0510; unsigned unk0514; unsigned unk0518; unsigned unk051c; unsigned unk0520; unsigned unk0524; unsigned unk0528; unsigned unk052c; unsigned unk0530; unsigned unk0534; unsigned unk0538; unsigned unk053c; unsigned unk0540; unsigned unk0544; unsigned unk0548; unsigned unk054c; unsigned unk0550; unsigned unk0554; unsigned unk0558; unsigned unk055c; unsigned unk0560; unsigned unk0564; unsigned unk0568; unsigned unk056c; unsigned unk0570; unsigned unk0574; unsigned unk0578; unsigned unk057c; unsigned unk0580; unsigned unk0584; unsigned unk0588; unsigned unk058c; unsigned unk0590; unsigned unk0594; unsigned unk0598; unsigned unk059c; unsigned unk05a0; unsigned unk05a4; unsigned unk05a8; unsigned unk05ac; unsigned unk05b0; unsigned unk05b4; unsigned unk05b8; unsigned unk05bc; unsigned unk05c0; unsigned unk05c4; unsigned unk05c8; unsigned unk05cc; unsigned unk05d0; unsigned unk05d4; unsigned unk05d8; unsigned unk05dc; unsigned unk05e0; unsigned unk05e4; unsigned unk05e8; unsigned unk05ec; unsigned unk05f0; unsigned unk05f4; unsigned unk05f8; unsigned unk05fc; unsigned unk0600; unsigned unk0604; unsigned unk0608; unsigned unk060c; unsigned unk0610; unsigned unk0614; unsigned unk0618; unsigned unk061c; unsigned unk0620; unsigned unk0624; unsigned unk0628; unsigned unk062c; unsigned unk0630; unsigned unk0634; unsigned unk0638; unsigned unk063c; unsigned unk0640; unsigned unk0644; unsigned unk0648; unsigned unk064c; unsigned unk0650; unsigned unk0654; unsigned unk0658; unsigned unk065c; unsigned unk0660; unsigned unk0664; unsigned unk0668; unsigned unk066c; unsigned unk0670; unsigned unk0674; unsigned unk0678; unsigned unk067c; unsigned unk0680; unsigned unk0684; unsigned unk0688; unsigned unk068c; unsigned unk0690; unsigned unk0694; unsigned unk0698; unsigned unk069c; unsigned unk06a0; unsigned unk06a4; unsigned unk06a8; unsigned unk06ac; unsigned unk06b0; unsigned unk06b4; unsigned unk06b8; unsigned unk06bc; unsigned unk06c0; unsigned unk06c4; unsigned unk06c8; unsigned unk06cc; unsigned unk06d0; unsigned unk06d4; unsigned unk06d8; unsigned unk06dc; unsigned unk06e0; unsigned unk06e4; unsigned unk06e8; unsigned unk06ec; unsigned unk06f0; unsigned unk06f4; unsigned unk06f8; unsigned unk06fc; unsigned unk0700; unsigned unk0704; unsigned unk0708; unsigned unk070c; unsigned unk0710; unsigned unk0714; unsigned unk0718; unsigned unk071c; unsigned unk0720; unsigned unk0724; unsigned unk0728; unsigned unk072c; unsigned unk0730; unsigned unk0734; unsigned unk0738; unsigned unk073c; unsigned unk0740; unsigned unk0744; unsigned unk0748; unsigned unk074c; unsigned unk0750; unsigned unk0754; unsigned unk0758; unsigned unk075c; unsigned unk0760; unsigned unk0764; unsigned unk0768; unsigned unk076c; unsigned unk0770; unsigned unk0774; unsigned unk0778; unsigned unk077c; unsigned unk0780; unsigned unk0784; unsigned unk0788; unsigned unk078c; unsigned unk0790; unsigned unk0794; unsigned unk0798; unsigned unk079c; unsigned unk07a0; unsigned unk07a4; unsigned unk07a8; unsigned unk07ac; unsigned unk07b0; unsigned unk07b4; unsigned unk07b8; unsigned unk07bc; unsigned unk07c0; unsigned unk07c4; unsigned unk07c8; unsigned unk07cc; unsigned unk07d0; unsigned unk07d4; unsigned unk07d8; unsigned unk07dc; unsigned unk07e0; unsigned unk07e4; unsigned unk07e8; unsigned unk07ec; unsigned unk07f0; unsigned unk07f4; unsigned unk07f8; unsigned unk07fc; unsigned unk0800; unsigned unk0804; unsigned unk0808; unsigned unk080c; unsigned unk0810; unsigned unk0814; unsigned unk0818; unsigned unk081c; unsigned unk0820; unsigned unk0824; unsigned unk0828; unsigned unk082c; unsigned unk0830; unsigned unk0834; unsigned unk0838; unsigned unk083c; unsigned unk0840; unsigned unk0844; unsigned unk0848; unsigned unk084c; unsigned unk0850; unsigned unk0854; unsigned unk0858; unsigned unk085c; unsigned unk0860; unsigned unk0864; unsigned unk0868; unsigned unk086c; unsigned unk0870; unsigned unk0874; unsigned unk0878; unsigned unk087c; unsigned unk0880; unsigned unk0884; unsigned unk0888; unsigned unk088c; unsigned unk0890; unsigned unk0894; unsigned unk0898; unsigned unk089c; unsigned unk08a0; unsigned unk08a4; unsigned unk08a8; unsigned unk08ac; unsigned unk08b0; unsigned unk08b4; unsigned unk08b8; unsigned unk08bc; unsigned unk08c0; unsigned unk08c4; unsigned unk08c8; unsigned unk08cc; unsigned unk08d0; unsigned unk08d4; unsigned unk08d8; unsigned unk08dc; unsigned unk08e0; unsigned unk08e4; unsigned unk08e8; unsigned unk08ec; unsigned unk08f0; unsigned unk08f4; unsigned unk08f8; unsigned unk08fc; unsigned unk0900; unsigned unk0904; unsigned unk0908; unsigned unk090c; unsigned unk0910; unsigned unk0914; unsigned unk0918; unsigned unk091c; unsigned unk0920; unsigned unk0924; unsigned unk0928; unsigned unk092c; unsigned unk0930; unsigned unk0934; unsigned unk0938; unsigned unk093c; unsigned unk0940; unsigned unk0944; unsigned unk0948; unsigned unk094c; unsigned unk0950; unsigned unk0954; unsigned unk0958; unsigned unk095c; unsigned unk0960; unsigned unk0964; unsigned unk0968; unsigned unk096c; unsigned unk0970; unsigned unk0974; unsigned unk0978; unsigned unk097c; unsigned unk0980; unsigned unk0984; unsigned unk0988; unsigned unk098c; unsigned unk0990; unsigned unk0994; unsigned unk0998; unsigned unk099c; unsigned unk09a0; unsigned unk09a4; unsigned unk09a8; unsigned unk09ac; unsigned unk09b0; unsigned unk09b4; unsigned unk09b8; unsigned unk09bc; unsigned unk09c0; unsigned unk09c4; unsigned unk09c8; unsigned unk09cc; unsigned unk09d0; unsigned unk09d4; unsigned unk09d8; unsigned unk09dc; unsigned unk09e0; unsigned unk09e4; unsigned unk09e8; unsigned unk09ec; unsigned unk09f0; unsigned unk09f4; unsigned unk09f8; unsigned unk09fc; unsigned unk0a00; unsigned unk0a04; unsigned unk0a08; unsigned unk0a0c; unsigned unk0a10; unsigned unk0a14; unsigned unk0a18; unsigned unk0a1c; unsigned unk0a20; unsigned unk0a24; unsigned unk0a28; unsigned unk0a2c; unsigned unk0a30; unsigned unk0a34; unsigned unk0a38; unsigned unk0a3c; unsigned unk0a40; unsigned unk0a44; unsigned unk0a48; unsigned unk0a4c; unsigned unk0a50; unsigned unk0a54; unsigned unk0a58; unsigned unk0a5c; unsigned unk0a60; unsigned unk0a64; unsigned unk0a68; unsigned unk0a6c; unsigned unk0a70; unsigned unk0a74; unsigned unk0a78; unsigned unk0a7c; unsigned unk0a80; unsigned unk0a84; unsigned unk0a88; unsigned unk0a8c; unsigned unk0a90; unsigned unk0a94; unsigned unk0a98; unsigned unk0a9c; unsigned unk0aa0; unsigned unk0aa4; unsigned unk0aa8; unsigned unk0aac; unsigned unk0ab0; unsigned unk0ab4; unsigned unk0ab8; unsigned unk0abc; unsigned unk0ac0; unsigned unk0ac4; unsigned unk0ac8; unsigned unk0acc; unsigned unk0ad0; unsigned unk0ad4; unsigned unk0ad8; unsigned unk0adc; unsigned unk0ae0; unsigned unk0ae4; unsigned unk0ae8; unsigned unk0aec; unsigned unk0af0; unsigned unk0af4; unsigned unk0af8; unsigned unk0afc; unsigned unk0b00; unsigned unk0b04; unsigned unk0b08; unsigned unk0b0c; unsigned unk0b10; unsigned unk0b14; unsigned unk0b18; unsigned unk0b1c; unsigned unk0b20; unsigned unk0b24; unsigned unk0b28; unsigned unk0b2c; unsigned unk0b30; unsigned unk0b34; unsigned unk0b38; unsigned unk0b3c; unsigned unk0b40; unsigned unk0b44; unsigned unk0b48; unsigned unk0b4c; unsigned unk0b50; unsigned unk0b54; unsigned unk0b58; unsigned unk0b5c; unsigned unk0b60; unsigned unk0b64; unsigned unk0b68; unsigned unk0b6c; unsigned unk0b70; unsigned unk0b74; unsigned unk0b78; unsigned unk0b7c; unsigned unk0b80; unsigned unk0b84; unsigned unk0b88; unsigned unk0b8c; unsigned unk0b90; unsigned unk0b94; unsigned unk0b98; unsigned unk0b9c; unsigned unk0ba0; unsigned unk0ba4; unsigned unk0ba8; unsigned unk0bac; unsigned unk0bb0; unsigned unk0bb4; unsigned unk0bb8; unsigned unk0bbc; unsigned unk0bc0; unsigned unk0bc4; unsigned unk0bc8; unsigned unk0bcc; unsigned unk0bd0; unsigned unk0bd4; unsigned unk0bd8; unsigned unk0bdc; unsigned unk0be0; unsigned unk0be4; unsigned unk0be8; unsigned unk0bec; unsigned unk0bf0; unsigned unk0bf4; unsigned unk0bf8; unsigned unk0bfc; unsigned unk0c00; unsigned unk0c04; unsigned unk0c08; unsigned unk0c0c; unsigned unk0c10; unsigned unk0c14; unsigned unk0c18; unsigned unk0c1c; unsigned unk0c20; unsigned unk0c24; unsigned unk0c28; unsigned unk0c2c; unsigned unk0c30; unsigned unk0c34; unsigned unk0c38; unsigned unk0c3c; unsigned unk0c40; unsigned unk0c44; unsigned unk0c48; unsigned unk0c4c; unsigned unk0c50; unsigned unk0c54; unsigned unk0c58; unsigned unk0c5c; unsigned unk0c60; unsigned unk0c64; unsigned unk0c68; unsigned unk0c6c; unsigned unk0c70; unsigned unk0c74; unsigned unk0c78; unsigned unk0c7c; unsigned unk0c80; unsigned unk0c84; unsigned unk0c88; unsigned unk0c8c; unsigned unk0c90; unsigned unk0c94; unsigned unk0c98; unsigned unk0c9c; unsigned unk0ca0; unsigned unk0ca4; unsigned unk0ca8; unsigned unk0cac; unsigned unk0cb0; unsigned unk0cb4; unsigned unk0cb8; unsigned unk0cbc; unsigned unk0cc0; unsigned unk0cc4; unsigned unk0cc8; unsigned unk0ccc; unsigned unk0cd0; unsigned unk0cd4; unsigned unk0cd8; unsigned unk0cdc; unsigned unk0ce0; unsigned unk0ce4; unsigned unk0ce8; unsigned unk0cec; unsigned unk0cf0; unsigned unk0cf4; unsigned unk0cf8; unsigned unk0cfc; unsigned unk0d00; unsigned unk0d04; unsigned unk0d08; unsigned unk0d0c; unsigned unk0d10; unsigned unk0d14; unsigned unk0d18; unsigned unk0d1c; unsigned unk0d20; unsigned unk0d24; unsigned unk0d28; unsigned unk0d2c; unsigned unk0d30; unsigned unk0d34; unsigned unk0d38; unsigned unk0d3c; unsigned unk0d40; unsigned unk0d44; unsigned unk0d48; unsigned unk0d4c; unsigned unk0d50; unsigned unk0d54; unsigned unk0d58; unsigned unk0d5c; unsigned unk0d60; unsigned unk0d64; unsigned unk0d68; unsigned unk0d6c; unsigned unk0d70; unsigned unk0d74; unsigned unk0d78; unsigned unk0d7c; unsigned unk0d80; unsigned unk0d84; unsigned unk0d88; unsigned unk0d8c; unsigned unk0d90; unsigned unk0d94; unsigned unk0d98; unsigned unk0d9c; unsigned unk0da0; unsigned unk0da4; unsigned unk0da8; unsigned unk0dac; unsigned unk0db0; unsigned unk0db4; unsigned unk0db8; unsigned unk0dbc; unsigned unk0dc0; unsigned unk0dc4; unsigned unk0dc8; unsigned unk0dcc; unsigned unk0dd0; unsigned unk0dd4; unsigned unk0dd8; unsigned unk0ddc; unsigned unk0de0; unsigned unk0de4; unsigned unk0de8; unsigned unk0dec; unsigned unk0df0; unsigned unk0df4; unsigned unk0df8; unsigned unk0dfc; unsigned unk0e00; unsigned unk0e04; unsigned unk0e08; unsigned unk0e0c; unsigned unk0e10; unsigned unk0e14; unsigned unk0e18; unsigned unk0e1c; unsigned unk0e20; unsigned unk0e24; unsigned unk0e28; unsigned unk0e2c; unsigned unk0e30; unsigned unk0e34; unsigned unk0e38; unsigned unk0e3c; unsigned unk0e40; unsigned unk0e44; unsigned unk0e48; unsigned unk0e4c; unsigned unk0e50; unsigned unk0e54; unsigned unk0e58; unsigned unk0e5c; unsigned unk0e60; unsigned unk0e64; unsigned unk0e68; unsigned unk0e6c; unsigned unk0e70; unsigned unk0e74; unsigned unk0e78; unsigned unk0e7c; unsigned unk0e80; unsigned unk0e84; unsigned unk0e88; unsigned unk0e8c; unsigned unk0e90; unsigned unk0e94; unsigned unk0e98; unsigned unk0e9c; unsigned unk0ea0; unsigned unk0ea4; unsigned unk0ea8; unsigned unk0eac; unsigned unk0eb0; unsigned unk0eb4; unsigned unk0eb8; unsigned unk0ebc; unsigned unk0ec0; unsigned unk0ec4; unsigned unk0ec8; unsigned unk0ecc; unsigned unk0ed0; unsigned unk0ed4; unsigned unk0ed8; unsigned unk0edc; unsigned unk0ee0; unsigned unk0ee4; unsigned unk0ee8; unsigned unk0eec; unsigned unk0ef0; unsigned unk0ef4; unsigned unk0ef8; unsigned unk0efc; unsigned unk0f00; unsigned unk0f04; unsigned unk0f08; unsigned unk0f0c; unsigned unk0f10; unsigned unk0f14; unsigned unk0f18; unsigned unk0f1c; unsigned unk0f20; unsigned unk0f24; unsigned unk0f28; unsigned unk0f2c; unsigned unk0f30; unsigned unk0f34; unsigned unk0f38; unsigned unk0f3c; unsigned unk0f40; unsigned unk0f44; unsigned unk0f48; unsigned unk0f4c; unsigned unk0f50; unsigned unk0f54; unsigned unk0f58; unsigned unk0f5c; unsigned unk0f60; unsigned unk0f64; unsigned unk0f68; unsigned unk0f6c; unsigned unk0f70; unsigned unk0f74; unsigned unk0f78; unsigned unk0f7c; unsigned unk0f80; unsigned unk0f84; unsigned unk0f88; unsigned unk0f8c; unsigned unk0f90; unsigned unk0f94; unsigned unk0f98; unsigned unk0f9c; unsigned unk0fa0; unsigned unk0fa4; unsigned unk0fa8; unsigned unk0fac; unsigned unk0fb0; unsigned unk0fb4; unsigned unk0fb8; unsigned unk0fbc; unsigned unk0fc0; unsigned unk0fc4; unsigned unk0fc8; unsigned unk0fcc; unsigned unk0fd0; unsigned unk0fd4; unsigned unk0fd8; unsigned unk0fdc; unsigned unk0fe0; unsigned unk0fe4; unsigned unk0fe8; unsigned unk0fec; unsigned unk0ff0; unsigned unk0ff4; unsigned unk0ff8; unsigned unk0ffc; unsigned unk1000; unsigned unk1004; unsigned unk1008; unsigned unk100c; unsigned unk1010; unsigned unk1014; unsigned unk1018; unsigned unk101c; unsigned unk1020; unsigned unk1024; unsigned unk1028; unsigned unk102c; unsigned unk1030; unsigned unk1034; unsigned unk1038; unsigned unk103c; unsigned unk1040; unsigned unk1044; unsigned unk1048; unsigned unk104c; unsigned unk1050; unsigned unk1054; unsigned unk1058; unsigned unk105c; unsigned unk1060; unsigned unk1064; unsigned unk1068; unsigned unk106c; unsigned unk1070; unsigned unk1074; unsigned unk1078; unsigned unk107c; unsigned unk1080; unsigned unk1084; unsigned unk1088; unsigned unk108c; unsigned unk1090; unsigned unk1094; unsigned unk1098; unsigned unk109c; unsigned unk10a0; unsigned unk10a4; unsigned unk10a8; unsigned unk10ac; unsigned unk10b0; unsigned unk10b4; unsigned unk10b8; unsigned unk10bc; unsigned unk10c0; unsigned unk10c4; unsigned unk10c8; unsigned unk10cc; unsigned unk10d0; unsigned unk10d4; unsigned unk10d8; unsigned unk10dc; unsigned unk10e0; unsigned unk10e4; unsigned unk10e8; unsigned unk10ec; unsigned unk10f0; unsigned unk10f4; unsigned unk10f8; unsigned unk10fc; unsigned unk1100; unsigned unk1104; unsigned unk1108; unsigned unk110c; unsigned unk1110; unsigned unk1114; unsigned unk1118; unsigned unk111c; unsigned unk1120; unsigned unk1124; unsigned unk1128; unsigned unk112c; unsigned unk1130; unsigned unk1134; unsigned unk1138; unsigned unk113c; unsigned unk1140; unsigned unk1144; unsigned unk1148; unsigned unk114c; unsigned unk1150; unsigned unk1154; unsigned unk1158; unsigned unk115c; unsigned unk1160; unsigned unk1164; unsigned unk1168; unsigned unk116c; unsigned unk1170; unsigned unk1174; unsigned unk1178; unsigned unk117c; unsigned unk1180; unsigned unk1184; unsigned unk1188; unsigned unk118c; unsigned unk1190; unsigned unk1194; unsigned unk1198; unsigned unk119c; unsigned unk11a0; unsigned unk11a4; unsigned unk11a8; unsigned unk11ac; unsigned unk11b0; unsigned unk11b4; unsigned unk11b8; unsigned unk11bc; unsigned unk11c0; unsigned unk11c4; unsigned unk11c8; unsigned unk11cc; unsigned unk11d0; unsigned unk11d4; unsigned unk11d8; unsigned unk11dc; unsigned unk11e0; unsigned unk11e4; unsigned unk11e8; unsigned unk11ec; unsigned unk11f0; unsigned unk11f4; unsigned unk11f8; unsigned unk11fc; unsigned unk1200; unsigned unk1204; unsigned unk1208; unsigned unk120c; unsigned unk1210; unsigned unk1214; unsigned unk1218; unsigned unk121c; unsigned unk1220; unsigned unk1224; unsigned unk1228; unsigned unk122c; unsigned unk1230; unsigned unk1234; unsigned unk1238; unsigned unk123c; unsigned unk1240; unsigned unk1244; unsigned unk1248; unsigned unk124c; unsigned unk1250; unsigned unk1254; unsigned unk1258; unsigned unk125c; unsigned unk1260; unsigned unk1264; unsigned unk1268; unsigned unk126c; unsigned unk1270; unsigned unk1274; unsigned unk1278; unsigned unk127c; unsigned unk1280; unsigned unk1284; unsigned unk1288; unsigned unk128c; unsigned unk1290; unsigned unk1294; unsigned unk1298; unsigned unk129c; unsigned unk12a0; unsigned unk12a4; unsigned unk12a8; unsigned unk12ac; unsigned unk12b0; unsigned unk12b4; unsigned unk12b8; unsigned unk12bc; unsigned unk12c0; unsigned unk12c4; unsigned unk12c8; unsigned unk12cc; unsigned unk12d0; unsigned unk12d4; unsigned unk12d8; unsigned unk12dc; unsigned unk12e0; unsigned unk12e4; unsigned unk12e8; unsigned unk12ec; unsigned unk12f0; unsigned unk12f4; unsigned unk12f8; unsigned unk12fc; unsigned unk1300; unsigned unk1304; unsigned unk1308; unsigned unk130c; unsigned unk1310; unsigned unk1314; unsigned unk1318; unsigned unk131c; unsigned unk1320; unsigned unk1324; unsigned unk1328; unsigned unk132c; unsigned unk1330; unsigned unk1334; unsigned unk1338; unsigned unk133c; unsigned unk1340; unsigned unk1344; unsigned unk1348; unsigned unk134c; unsigned unk1350; unsigned unk1354; unsigned unk1358; unsigned unk135c; unsigned unk1360; unsigned unk1364; unsigned unk1368; unsigned unk136c; unsigned unk1370; unsigned unk1374; unsigned unk1378; unsigned unk137c; unsigned unk1380; unsigned unk1384; unsigned unk1388; unsigned unk138c; unsigned unk1390; unsigned unk1394; unsigned unk1398; unsigned unk139c; unsigned unk13a0; unsigned unk13a4; unsigned unk13a8; unsigned unk13ac; unsigned unk13b0; unsigned unk13b4; unsigned unk13b8; unsigned unk13bc; unsigned unk13c0; unsigned unk13c4; unsigned unk13c8; unsigned unk13cc; unsigned unk13d0; unsigned unk13d4; unsigned unk13d8; unsigned unk13dc; unsigned unk13e0; unsigned unk13e4; unsigned unk13e8; unsigned unk13ec; unsigned unk13f0; unsigned unk13f4; unsigned unk13f8; unsigned unk13fc; unsigned unk1400; unsigned unk1404; unsigned unk1408; unsigned unk140c; unsigned unk1410; unsigned unk1414; unsigned unk1418; unsigned unk141c; unsigned unk1420; unsigned unk1424; unsigned unk1428; unsigned unk142c; unsigned unk1430; unsigned unk1434; unsigned unk1438; unsigned unk143c; unsigned unk1440; unsigned unk1444; unsigned unk1448; unsigned unk144c; unsigned unk1450; unsigned unk1454; unsigned unk1458; unsigned unk145c; unsigned unk1460; unsigned unk1464; unsigned unk1468; unsigned unk146c; unsigned unk1470; unsigned unk1474; unsigned unk1478; unsigned unk147c; unsigned unk1480; unsigned unk1484; unsigned unk1488; unsigned unk148c; unsigned unk1490; unsigned unk1494; unsigned unk1498; unsigned unk149c; unsigned unk14a0; unsigned unk14a4; unsigned unk14a8; unsigned unk14ac; unsigned unk14b0; unsigned unk14b4; unsigned unk14b8; unsigned unk14bc; unsigned unk14c0; unsigned unk14c4; unsigned unk14c8; unsigned unk14cc; unsigned unk14d0; unsigned unk14d4; unsigned unk14d8; unsigned unk14dc; unsigned unk14e0; unsigned unk14e4; unsigned unk14e8; unsigned unk14ec; unsigned unk14f0; unsigned unk14f4; unsigned unk14f8; unsigned unk14fc; unsigned unk1500; unsigned unk1504; unsigned unk1508; unsigned unk150c; unsigned unk1510; unsigned unk1514; unsigned unk1518; unsigned unk151c; unsigned unk1520; unsigned unk1524; unsigned unk1528; unsigned unk152c; unsigned unk1530; unsigned unk1534; unsigned unk1538; unsigned unk153c; unsigned unk1540; unsigned unk1544; unsigned unk1548; unsigned unk154c; unsigned unk1550; unsigned unk1554; unsigned unk1558; unsigned unk155c; unsigned unk1560; unsigned unk1564; unsigned unk1568; unsigned unk156c; unsigned unk1570; unsigned unk1574; unsigned unk1578; unsigned unk157c; unsigned unk1580; unsigned unk1584; unsigned unk1588; unsigned unk158c; unsigned unk1590; unsigned unk1594; unsigned unk1598; unsigned unk159c; unsigned unk15a0; unsigned unk15a4; unsigned unk15a8; unsigned unk15ac; unsigned unk15b0; unsigned unk15b4; unsigned unk15b8; unsigned unk15bc; unsigned unk15c0; unsigned unk15c4; unsigned unk15c8; unsigned unk15cc; unsigned unk15d0; unsigned unk15d4; unsigned unk15d8; unsigned unk15dc; unsigned unk15e0; unsigned unk15e4; unsigned unk15e8; unsigned unk15ec; unsigned unk15f0; unsigned unk15f4; unsigned unk15f8; unsigned unk15fc; unsigned unk1600; unsigned unk1604; unsigned unk1608; unsigned unk160c; unsigned unk1610; unsigned unk1614; unsigned unk1618; unsigned unk161c; unsigned unk1620; unsigned unk1624; unsigned unk1628; unsigned unk162c; unsigned unk1630; unsigned unk1634; unsigned unk1638; unsigned unk163c; unsigned unk1640; unsigned unk1644; unsigned unk1648; unsigned unk164c; unsigned unk1650; unsigned unk1654; unsigned unk1658; unsigned unk165c; unsigned unk1660; unsigned unk1664; unsigned unk1668; unsigned unk166c; unsigned unk1670; unsigned unk1674; unsigned unk1678; unsigned unk167c; unsigned unk1680; unsigned unk1684; unsigned unk1688; unsigned unk168c; unsigned unk1690; unsigned unk1694; unsigned unk1698; unsigned unk169c; unsigned unk16a0; unsigned unk16a4; unsigned unk16a8; unsigned unk16ac; unsigned unk16b0; unsigned unk16b4; unsigned unk16b8; unsigned unk16bc; unsigned unk16c0; unsigned unk16c4; unsigned unk16c8; unsigned unk16cc; unsigned unk16d0; unsigned unk16d4; unsigned unk16d8; unsigned unk16dc; unsigned unk16e0; unsigned unk16e4; unsigned unk16e8; unsigned unk16ec; unsigned unk16f0; unsigned unk16f4; unsigned unk16f8; unsigned unk16fc; unsigned unk1700; unsigned unk1704; unsigned unk1708; unsigned unk170c; unsigned unk1710; unsigned unk1714; unsigned unk1718; unsigned unk171c; unsigned unk1720; unsigned unk1724; unsigned unk1728; unsigned unk172c; unsigned unk1730; unsigned unk1734; unsigned unk1738; unsigned unk173c; unsigned unk1740; unsigned unk1744; unsigned unk1748; unsigned unk174c; unsigned unk1750; unsigned unk1754; unsigned unk1758; unsigned unk175c; unsigned unk1760; unsigned unk1764; unsigned unk1768; unsigned unk176c; unsigned unk1770; unsigned unk1774; unsigned unk1778; unsigned unk177c; unsigned unk1780; unsigned unk1784; unsigned unk1788; unsigned unk178c; unsigned unk1790; unsigned unk1794; unsigned unk1798; unsigned unk179c; unsigned unk17a0; unsigned unk17a4; unsigned unk17a8; unsigned unk17ac; unsigned unk17b0; unsigned unk17b4; unsigned unk17b8; unsigned unk17bc; unsigned unk17c0; unsigned unk17c4; unsigned unk17c8; unsigned unk17cc; unsigned unk17d0; unsigned unk17d4; unsigned unk17d8; unsigned unk17dc; unsigned unk17e0; unsigned unk17e4; unsigned unk17e8; unsigned unk17ec; unsigned unk17f0; unsigned unk17f4; unsigned unk17f8; unsigned unk17fc; unsigned unk1800; unsigned unk1804; unsigned unk1808; unsigned unk180c; unsigned unk1810; unsigned unk1814; unsigned unk1818; unsigned unk181c; unsigned unk1820; unsigned unk1824; unsigned unk1828; unsigned unk182c; unsigned unk1830; unsigned unk1834; unsigned unk1838; unsigned unk183c; unsigned unk1840; unsigned unk1844; unsigned unk1848; unsigned unk184c; unsigned unk1850; unsigned unk1854; unsigned unk1858; unsigned unk185c; unsigned unk1860; unsigned unk1864; unsigned unk1868; unsigned unk186c; unsigned unk1870; unsigned unk1874; unsigned unk1878; unsigned unk187c; unsigned unk1880; unsigned unk1884; unsigned unk1888; unsigned unk188c; unsigned unk1890; unsigned unk1894; unsigned unk1898; unsigned unk189c; unsigned unk18a0; unsigned unk18a4; unsigned unk18a8; unsigned unk18ac; unsigned unk18b0; unsigned unk18b4; unsigned unk18b8; unsigned unk18bc; unsigned unk18c0; unsigned unk18c4; unsigned unk18c8; unsigned unk18cc; unsigned unk18d0; unsigned unk18d4; unsigned unk18d8; unsigned unk18dc; unsigned unk18e0; unsigned unk18e4; unsigned unk18e8; unsigned unk18ec; unsigned unk18f0; unsigned unk18f4; unsigned unk18f8; unsigned unk18fc; unsigned unk1900; unsigned unk1904; unsigned unk1908; unsigned unk190c; unsigned unk1910; unsigned unk1914; unsigned unk1918; unsigned unk191c; unsigned unk1920; unsigned unk1924; unsigned unk1928; unsigned unk192c; unsigned unk1930; unsigned unk1934; unsigned unk1938; unsigned unk193c; unsigned unk1940; unsigned unk1944; unsigned unk1948; unsigned unk194c; unsigned unk1950; unsigned unk1954; unsigned unk1958; unsigned unk195c; unsigned unk1960; unsigned unk1964; unsigned unk1968; unsigned unk196c; unsigned unk1970; unsigned unk1974; unsigned unk1978; unsigned unk197c; unsigned unk1980; unsigned unk1984; unsigned unk1988; unsigned unk198c; unsigned unk1990; unsigned unk1994; unsigned unk1998; unsigned unk199c; unsigned unk19a0; unsigned unk19a4; unsigned unk19a8; unsigned unk19ac; unsigned unk19b0; unsigned unk19b4; unsigned unk19b8; unsigned unk19bc; unsigned unk19c0; unsigned unk19c4; unsigned unk19c8; unsigned unk19cc; unsigned unk19d0; unsigned unk19d4; unsigned unk19d8; unsigned unk19dc; unsigned unk19e0; unsigned unk19e4; unsigned unk19e8; unsigned unk19ec; unsigned unk19f0; unsigned unk19f4; unsigned unk19f8; unsigned unk19fc; unsigned unk1a00; unsigned unk1a04; unsigned unk1a08; unsigned unk1a0c; unsigned unk1a10; unsigned unk1a14; unsigned unk1a18; unsigned unk1a1c; unsigned unk1a20; unsigned unk1a24; unsigned unk1a28; unsigned unk1a2c; unsigned unk1a30; unsigned unk1a34; unsigned unk1a38; unsigned unk1a3c; unsigned unk1a40; unsigned unk1a44; unsigned unk1a48; unsigned unk1a4c; unsigned unk1a50; unsigned unk1a54; unsigned unk1a58; unsigned unk1a5c; unsigned unk1a60; unsigned unk1a64; unsigned unk1a68; unsigned unk1a6c; unsigned unk1a70; unsigned unk1a74; unsigned unk1a78; unsigned unk1a7c; unsigned unk1a80; unsigned unk1a84; unsigned unk1a88; unsigned unk1a8c; unsigned unk1a90; unsigned unk1a94; unsigned unk1a98; unsigned unk1a9c; unsigned unk1aa0; unsigned unk1aa4; unsigned unk1aa8; unsigned unk1aac; unsigned unk1ab0; unsigned unk1ab4; unsigned unk1ab8; unsigned unk1abc; unsigned unk1ac0; unsigned unk1ac4; unsigned unk1ac8; unsigned unk1acc; unsigned unk1ad0; unsigned unk1ad4; unsigned unk1ad8; unsigned unk1adc; unsigned unk1ae0; unsigned unk1ae4; unsigned unk1ae8; unsigned unk1aec; unsigned unk1af0; unsigned unk1af4; unsigned unk1af8; unsigned unk1afc; unsigned unk1b00; unsigned unk1b04; unsigned unk1b08; unsigned unk1b0c; unsigned unk1b10; unsigned unk1b14; unsigned unk1b18; unsigned unk1b1c; unsigned unk1b20; unsigned unk1b24; unsigned unk1b28; unsigned unk1b2c; unsigned unk1b30; unsigned unk1b34; unsigned unk1b38; unsigned unk1b3c; unsigned unk1b40; unsigned unk1b44; unsigned unk1b48; unsigned unk1b4c; unsigned unk1b50; unsigned unk1b54; unsigned unk1b58; unsigned unk1b5c; unsigned unk1b60; unsigned unk1b64; unsigned unk1b68; unsigned unk1b6c; unsigned unk1b70; unsigned unk1b74; unsigned unk1b78; unsigned unk1b7c; unsigned unk1b80; unsigned unk1b84; unsigned unk1b88; unsigned unk1b8c; unsigned unk1b90; unsigned unk1b94; unsigned unk1b98; unsigned unk1b9c; unsigned unk1ba0; unsigned unk1ba4; unsigned unk1ba8; unsigned unk1bac; unsigned unk1bb0; unsigned unk1bb4; unsigned unk1bb8; unsigned unk1bbc; unsigned unk1bc0; unsigned unk1bc4; unsigned unk1bc8; unsigned unk1bcc; unsigned unk1bd0; unsigned unk1bd4; unsigned unk1bd8; unsigned unk1bdc; unsigned unk1be0; unsigned unk1be4; unsigned unk1be8; unsigned unk1bec; unsigned unk1bf0; unsigned unk1bf4; unsigned unk1bf8; unsigned unk1bfc; unsigned unk1c00; unsigned unk1c04; unsigned unk1c08; unsigned unk1c0c; unsigned unk1c10; unsigned unk1c14; unsigned unk1c18; unsigned unk1c1c; unsigned unk1c20; unsigned unk1c24; unsigned unk1c28; unsigned unk1c2c; unsigned unk1c30; unsigned unk1c34; unsigned unk1c38; unsigned unk1c3c; unsigned unk1c40; unsigned unk1c44; unsigned unk1c48; unsigned unk1c4c; unsigned unk1c50; unsigned unk1c54; unsigned unk1c58; unsigned unk1c5c; unsigned unk1c60; unsigned unk1c64; unsigned unk1c68; unsigned unk1c6c; unsigned unk1c70; unsigned unk1c74; unsigned unk1c78; unsigned unk1c7c; unsigned unk1c80; unsigned unk1c84; unsigned unk1c88; unsigned unk1c8c; unsigned unk1c90; unsigned unk1c94; unsigned unk1c98; unsigned unk1c9c; unsigned unk1ca0; unsigned unk1ca4; unsigned unk1ca8; unsigned unk1cac; unsigned unk1cb0; unsigned unk1cb4; unsigned unk1cb8; unsigned unk1cbc; unsigned unk1cc0; unsigned unk1cc4; unsigned unk1cc8; unsigned unk1ccc; unsigned unk1cd0; unsigned unk1cd4; unsigned unk1cd8; unsigned unk1cdc; unsigned unk1ce0; unsigned unk1ce4; unsigned unk1ce8; unsigned unk1cec; unsigned unk1cf0; unsigned unk1cf4; unsigned unk1cf8; unsigned unk1cfc; unsigned unk1d00; unsigned unk1d04; unsigned unk1d08; unsigned unk1d0c; unsigned unk1d10; unsigned unk1d14; unsigned unk1d18; unsigned unk1d1c; unsigned unk1d20; unsigned unk1d24; unsigned unk1d28; unsigned unk1d2c; unsigned unk1d30; unsigned unk1d34; unsigned unk1d38; unsigned unk1d3c; unsigned unk1d40; unsigned unk1d44; unsigned unk1d48; unsigned unk1d4c; unsigned unk1d50; unsigned unk1d54; unsigned unk1d58; unsigned unk1d5c; unsigned unk1d60; unsigned unk1d64; unsigned unk1d68; unsigned unk1d6c; unsigned unk1d70; unsigned unk1d74; unsigned unk1d78; unsigned unk1d7c; unsigned unk1d80; unsigned unk1d84; unsigned unk1d88; unsigned unk1d8c; unsigned unk1d90; unsigned unk1d94; unsigned unk1d98; unsigned unk1d9c; unsigned unk1da0; unsigned unk1da4; unsigned unk1da8; unsigned unk1dac; unsigned unk1db0; unsigned unk1db4; unsigned unk1db8; unsigned unk1dbc; unsigned unk1dc0; unsigned unk1dc4; unsigned unk1dc8; unsigned unk1dcc; unsigned unk1dd0; unsigned unk1dd4; unsigned unk1dd8; unsigned unk1ddc; unsigned unk1de0; unsigned unk1de4; unsigned unk1de8; unsigned unk1dec; unsigned unk1df0; unsigned unk1df4; unsigned unk1df8; unsigned unk1dfc; unsigned unk1e00; unsigned unk1e04; unsigned unk1e08; unsigned unk1e0c; unsigned unk1e10; unsigned unk1e14; unsigned unk1e18; unsigned unk1e1c; unsigned unk1e20; unsigned unk1e24; unsigned unk1e28; unsigned unk1e2c; unsigned unk1e30; unsigned unk1e34; unsigned unk1e38; unsigned unk1e3c; unsigned unk1e40; unsigned unk1e44; unsigned unk1e48; unsigned unk1e4c; unsigned unk1e50; unsigned unk1e54; unsigned unk1e58; unsigned unk1e5c; unsigned unk1e60; unsigned unk1e64; unsigned unk1e68; unsigned unk1e6c; unsigned unk1e70; unsigned unk1e74; unsigned unk1e78; unsigned unk1e7c; unsigned unk1e80; unsigned unk1e84; unsigned unk1e88; unsigned unk1e8c; unsigned unk1e90; unsigned unk1e94; unsigned unk1e98; unsigned unk1e9c; unsigned unk1ea0; unsigned unk1ea4; unsigned unk1ea8; unsigned unk1eac; unsigned unk1eb0; unsigned unk1eb4; unsigned unk1eb8; unsigned unk1ebc; unsigned unk1ec0; unsigned unk1ec4; unsigned unk1ec8; unsigned unk1ecc; unsigned unk1ed0; unsigned unk1ed4; unsigned unk1ed8; unsigned unk1edc; unsigned unk1ee0; unsigned unk1ee4; unsigned unk1ee8; unsigned unk1eec; unsigned unk1ef0; unsigned unk1ef4; unsigned unk1ef8; unsigned unk1efc; unsigned unk1f00; unsigned unk1f04; unsigned unk1f08; unsigned unk1f0c; unsigned unk1f10; unsigned unk1f14; unsigned unk1f18; unsigned unk1f1c; unsigned unk1f20; unsigned unk1f24; unsigned unk1f28; unsigned unk1f2c; unsigned unk1f30; unsigned unk1f34; unsigned unk1f38; unsigned unk1f3c; unsigned unk1f40; unsigned unk1f44; unsigned unk1f48; unsigned unk1f4c; unsigned unk1f50; unsigned unk1f54; unsigned unk1f58; unsigned unk1f5c; unsigned unk1f60; unsigned unk1f64; unsigned unk1f68; unsigned unk1f6c; unsigned unk1f70; unsigned unk1f74; unsigned unk1f78; unsigned unk1f7c; unsigned unk1f80; unsigned unk1f84; unsigned unk1f88; unsigned unk1f8c; unsigned unk1f90; unsigned unk1f94; unsigned unk1f98; unsigned unk1f9c; unsigned unk1fa0; unsigned unk1fa4; unsigned unk1fa8; unsigned unk1fac; unsigned unk1fb0; unsigned unk1fb4; unsigned unk1fb8; unsigned unk1fbc; unsigned unk1fc0; unsigned unk1fc4; unsigned unk1fc8; unsigned unk1fcc; unsigned unk1fd0; unsigned unk1fd4; unsigned unk1fd8; unsigned unk1fdc; unsigned unk1fe0; unsigned unk1fe4; unsigned unk1fe8; unsigned unk1fec; unsigned unk1ff0; unsigned unk1ff4; unsigned unk1ff8; unsigned unk1ffc; unsigned unk2000; unsigned unk2004; unsigned unk2008; unsigned unk200c; unsigned unk2010; unsigned unk2014; unsigned unk2018; unsigned unk201c; unsigned unk2020; unsigned unk2024; unsigned unk2028; unsigned unk202c; unsigned unk2030; unsigned unk2034; unsigned unk2038; unsigned unk203c; unsigned unk2040; unsigned unk2044; void* defItem; unsigned unk204c; unsigned unk2050; char inThread;
     void* FUN_005cc9d0();
@@ -17911,10 +17948,10 @@ struct Owner {
         }
         return false;
     }
-    bool FUN_005cd590(int a, int b, bool useDefault);
+    bool AStarSearch_Search(int a, int b, bool useDefault);
 };
-bool Owner::FUN_005cd590(int a, int b, bool useDefault) {
-    Mgr* mgr = FUN_00bce1f0();
+bool Owner::AStarSearch_Search(int a, int b, bool useDefault) {
+    Mgr* mgr = BSTaskletManager_QInstance();
     unsigned long threadId = GetCurrentThreadId();
     inThread = mgr->v3(threadId);
     void* item;
@@ -17938,8 +17975,8 @@ namespace NavMeshGridF3
 class Heap
 {
 public:
-    void* FUN_0086b930(unsigned int size);
-    void FUN_0086ba60(void* memory);
+    void* MemoryManager_Allocate(unsigned int size);
+    void MemoryManager_Deallocate(void* memory);
 };
 extern Heap DAT_01090a78;
 
@@ -18036,7 +18073,7 @@ struct NavMeshGrid
     GridHeader header;
     IndexArray* cells;
 
-    bool FUN_005c3a70(unsigned char* source, unsigned int version, InputFile* file);
+    bool NavMeshGrid_Load(unsigned char* source, unsigned int version, InputFile* file);
 };
 
 __forceinline void SwapLong(unsigned int& v){v=_byteswap_ulong(v);}
@@ -18052,7 +18089,7 @@ __forceinline void SwapRange(unsigned short* p,unsigned short count) {
 
 // pdb: NavMeshGrid::Load | NavMeshGrid.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apBuffer, aiBufferSize, apFile
-bool NavMeshGrid::FUN_005c3a70(unsigned char* source, unsigned int, InputFile* file)
+bool NavMeshGrid::NavMeshGrid_Load(unsigned char* source, unsigned int, InputFile* file)
 {
     memmove(&header, source, sizeof(header));
     if (file->IsSwapped())
@@ -18115,7 +18152,7 @@ struct NodeAllocator5C5E {
 };
 
 struct List5C5E {
-    void FUN_005c4490(Item5C5E* node);
+    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(Item5C5E* node);
 };
 
 
@@ -18185,7 +18222,7 @@ int Owner5C5E::FUN_005c5e80(const void* id, float score, Item5C5E** outItem) {
         if (node->id == id) {
             if (node->score > score) {
                 *outItem = node;
-                list.FUN_005c4490(node);
+                list.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(node);
                 (*outItem)->score = score;
                 return 1;
             }
@@ -18196,7 +18233,7 @@ int Owner5C5E::FUN_005c5e80(const void* id, float score, Item5C5E** outItem) {
             if (node->id == id) {
                 if (node->score > score) {
                     *outItem = node;
-                    list.FUN_005c4490(node);
+                    list.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(node);
                     (*outItem)->score = score;
                     return 1;
                 }
@@ -18253,18 +18290,18 @@ inline unsigned short PackE(EdgeRecord r) { return (unsigned short)((r.triangle&
 struct EdgeEndpoints { const Point3* first; const Point3* second; };
 void* __cdecl FUN_0089e810(unsigned int);
 void __cdecl FUN_0089e890(void*);
-struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
+struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 struct EdgeArray {
- virtual ~EdgeArray() { if(data) FUN_005bb6e0(data); data=0; capacity=0; count=0; }
- virtual EdgeRecord* FUN_0067f3a0(unsigned int);
- virtual void FUN_005bb6e0(void*);
+ virtual ~EdgeArray() { if(data) BSSimpleArray__Deallocate(data); data=0; capacity=0; count=0; }
+ virtual EdgeRecord* BSSimpleArray__Allocate_16(unsigned int);
+ virtual void BSSimpleArray__Deallocate(void*);
  EdgeRecord* data; unsigned int count,capacity;
- EdgeArray(unsigned int initial=0):data(0),count(0),capacity(initial) { if(initial) data=FUN_0067f3a0(initial); }
+ EdgeArray(unsigned int initial=0):data(0),count(0),capacity(initial) { if(initial) data=BSSimpleArray__Allocate_16(initial); }
  void FUN_0079ecc0(unsigned int,unsigned int);
  __forceinline void Append(GridMesh* mesh,unsigned short triangle,int edge) {
   if(count==capacity) {
-   if(!capacity) { data=FUN_0067f3a0(4); capacity=4; }
+   if(!capacity) { data=BSSimpleArray__Allocate_16(4); capacity=4; }
    else { unsigned int next=capacity>1024 ? capacity+1024 : capacity*2;
     FUN_0079ecc0(next,count); capacity=next; }
   }
@@ -18278,19 +18315,19 @@ struct EdgeArray {
 struct IncidentEntry {
  GridMesh* mesh; unsigned short vertex;
  EdgeArray boundaryEdges,flaggedEdges;
- static void* operator new(unsigned int n) { return DAT_01090a78.FUN_0086b930(n); }
- static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+ static void* operator new(unsigned int n) { return DAT_01090a78.MemoryManager_Allocate(n); }
+ static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
  void FUN_005c1100();
 };
 struct IncidentNode { IncidentNode* next; VertexKey key; IncidentEntry* value; };
 struct IncidentMapBase {
  virtual ~IncidentMapBase() { FUN_006bd950(); FUN_0089e890(buckets); }
  virtual unsigned int FUN_005bd020(VertexKey) const;
- virtual bool FUN_005bd040(VertexKey,VertexKey) const;
- virtual void FUN_005bd070(IncidentNode*,VertexKey,IncidentEntry*);
+ virtual bool NiTMapBase_IsKeysEqual_2(VertexKey,VertexKey) const;
+ virtual void NiTMapBase_SetValue_7(IncidentNode*,VertexKey,IncidentEntry*);
  virtual void FUN_0078c030(IncidentNode*);
- virtual IncidentNode* FUN_005c1270()=0;
- virtual void FUN_005be7d0(IncidentNode*)=0;
+ virtual IncidentNode* NiTMap_NewItem_6()=0;
+ virtual void NiTMap_DeleteItem_4(IncidentNode*)=0;
  unsigned int bucketCount; IncidentNode** buckets; unsigned int count;
  IncidentMapBase(unsigned int size):bucketCount(size),count(0) {
   buckets=(IncidentNode**)FUN_0089e810(size*sizeof(IncidentNode*));
@@ -18302,11 +18339,11 @@ struct IncidentMapBase {
 struct IncidentMap : IncidentMapBase {
  IncidentMap(unsigned int size):IncidentMapBase(size){}
  virtual ~IncidentMap() { FUN_006bd950(); }
- virtual IncidentNode* FUN_005c1270();
- virtual void FUN_005be7d0(IncidentNode*);
+ virtual IncidentNode* NiTMap_NewItem_6();
+ virtual void NiTMap_DeleteItem_4(IncidentNode*);
  typedef IncidentNode* Position;
  bool FUN_005bcf10(VertexKey,IncidentEntry**);
- void FUN_005bce60(VertexKey,IncidentEntry*);
+ void NiTMapBase_SetAt_5(VertexKey,IncidentEntry*);
  void FUN_005bcf90(Position*,VertexKey*,IncidentEntry**);
  Position GetFirstPosition() const {
   for(unsigned int i=0;i<bucketCount;++i) if(buckets[i]) return buckets[i];
@@ -18324,7 +18361,7 @@ struct EdgePair { unsigned short first,second; EdgePair(){} EdgePair(unsigned sh
 __declspec(noinline) bool IncidentMap::FUN_005bcf10(VertexKey key,IncidentEntry** output) {
  unsigned int bucket=FUN_005bd020(key);
  for(IncidentNode* item=buckets[bucket];item;item=item->next) {
-  if(FUN_005bd040(key,item->key)) { *output=item->value; return true; }
+  if(NiTMapBase_IsKeysEqual_2(key,item->key)) { *output=item->value; return true; }
  }
  return false;
 }
@@ -18376,8 +18413,8 @@ public:
  unsigned int unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64,unk68,unk6c,unk70,unk74,unk78,unk7c,unk80,unk84;
  BoundaryMap boundaryMap;
  UShortArray closestBoundaryVertices;
- EdgeEndpoints FUN_005b8900(unsigned short,int);
- Point3 FUN_005bd6c0(unsigned short);
+ EdgeEndpoints NavMesh_GetEdgeVertices(unsigned short,int);
+ Point3 NavMesh_GetCircumCenter(unsigned short);
  void NavMesh_CreatePOVs();
 };
 // pdb: NavMesh::CreatePOVs | NavMesh_Util.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
@@ -18396,7 +18433,7 @@ void GridMesh::NavMesh_CreatePOVs() {
     if(!incidents.FUN_005bcf10(VertexKey(this,vertex),&a)) {
      IncidentEntry* fresh=new IncidentEntry;
      fresh->mesh=this; fresh->vertex=vertex; a=fresh;
-     incidents.FUN_005bce60(VertexKey(this,vertex),a);
+     incidents.NiTMapBase_SetAt_5(VertexKey(this,vertex),a);
     }
     a->boundaryEdges.Append(this,(unsigned short)triangleIndex,edge);
     vertex=triangle.vertex[(edge+1)%3];
@@ -18404,7 +18441,7 @@ void GridMesh::NavMesh_CreatePOVs() {
     if(!incidents.FUN_005bcf10(VertexKey(this,vertex),&b)) {
      IncidentEntry* fresh=new IncidentEntry;
      fresh->mesh=this; fresh->vertex=vertex; b=fresh;
-     incidents.FUN_005bce60(VertexKey(this,vertex),b);
+     incidents.NiTMapBase_SetAt_5(VertexKey(this,vertex),b);
     }
     b->boundaryEdges.Append(this,(unsigned short)triangleIndex,edge);
    } else if(triangle.flags&(1u<<edge)) {
@@ -18413,7 +18450,7 @@ void GridMesh::NavMesh_CreatePOVs() {
     if(!incidents.FUN_005bcf10(VertexKey(this,vertex),&a)) {
      IncidentEntry* fresh=new IncidentEntry;
      fresh->mesh=this; fresh->vertex=vertex; a=fresh;
-     incidents.FUN_005bce60(VertexKey(this,vertex),a);
+     incidents.NiTMapBase_SetAt_5(VertexKey(this,vertex),a);
     }
     a->flaggedEdges.Append(this,(unsigned short)triangleIndex,edge);
     vertex=triangle.vertex[(edge+1)%3];
@@ -18421,7 +18458,7 @@ void GridMesh::NavMesh_CreatePOVs() {
     if(!incidents.FUN_005bcf10(VertexKey(this,vertex),&b)) {
      IncidentEntry* fresh=new IncidentEntry;
      fresh->mesh=this; fresh->vertex=vertex; b=fresh;
-     incidents.FUN_005bce60(VertexKey(this,vertex),b);
+     incidents.NiTMapBase_SetAt_5(VertexKey(this,vertex),b);
     }
     b->flaggedEdges.Append(this,(unsigned short)triangleIndex,edge);
    }
@@ -18444,8 +18481,8 @@ void GridMesh::NavMesh_CreatePOVs() {
    first=entry->boundaryEdges.data[0];
    second=entry->flaggedEdges.data[0];
   } else continue;
-  EdgeEndpoints a=FUN_005b8900(first.triangle,first.edge);
-  EdgeEndpoints b=FUN_005b8900(second.triangle,second.edge);
+  EdgeEndpoints a=NavMesh_GetEdgeVertices(first.triangle,first.edge);
+  EdgeEndpoints b=NavMesh_GetEdgeVertices(second.triangle,second.edge);
   const Point3 *center,*outerA,*outerB;
   EdgeRecord selectedFirst,selectedSecond;
   if(a.first==b.second) {
@@ -18484,10 +18521,10 @@ void GridMesh::NavMesh_CreatePOVs() {
   VertexKey key; IncidentEntry* entry;
   incidents.FUN_005bcf90(&position,&key,&entry);
   IncidentEntry* doomed=entry;
-  if(doomed) {doomed->FUN_005c1100(); DAT_01090a78.FUN_0086ba60(doomed);}
+  if(doomed) {doomed->FUN_005c1100(); DAT_01090a78.MemoryManager_Deallocate(doomed);}
  }
  for(unsigned int triangleIndex=0;triangleIndex<triangleTotal;++triangleIndex) {
-  Point3 center=FUN_005bd6c0((unsigned short)triangleIndex);
+  Point3 center=NavMesh_GetCircumCenter((unsigned short)triangleIndex);
   Point3 first=vertices[triangles[(unsigned short)triangleIndex].GetVertex(0)];
   float dy=0.0f; float dx=first.x-center.x; dy=first.y-center.y;
   double radiusD=sqrt(dx*dx+dy*dy);
@@ -18772,7 +18809,7 @@ void PathSmootherPOVSearch::FUN_005d7510()
 }   // namespace f3m_005d7510
 
 // @f3 0x005c5410
-// Proposed name (inferred, medium confidence): NavMeshPOVSearch::DrawArc
+// name: inferred, medium confidence: NavMeshPOVSearch::DrawArc
 #include <math.h>
 namespace f3m_005c5410 {
 
@@ -18866,10 +18903,10 @@ struct Arc
 
 }  // namespace arc5410
 
-void __cdecl FUN_005c4d50(const arc5410::Point3& from, const arc5410::Point3& to, const arc5410::Colour& colour);
+void __cdecl NavMeshPOVSearch_DrawLine(const arc5410::Point3& from, const arc5410::Point3& to, const arc5410::Colour& colour);
 
 // Draws an arc around centre from startAngle towards goalAngle as line segments of 15 degrees, at most 24 of them.
-void __cdecl FUN_005c5410(const arc5410::Point3& centre, float radius, const arc5410::Angle& startAngle,
+void __cdecl NavMeshPOVSearch_DrawArc(const arc5410::Point3& centre, float radius, const arc5410::Angle& startAngle,
                           const arc5410::Angle& goalAngle, int direction, const arc5410::Colour& colour)
 {
     using namespace arc5410;
@@ -18884,7 +18921,7 @@ void __cdecl FUN_005c5410(const arc5410::Point3& centre, float radius, const arc
     unsigned int count = 0;
     while (arc.Contains(next) && count < 24)
     {
-        FUN_005c4d50(from, to, colour);
+        NavMeshPOVSearch_DrawLine(from, to, colour);
         from = to;
         current = next;
         next = current + step;
@@ -18893,7 +18930,7 @@ void __cdecl FUN_005c5410(const arc5410::Point3& centre, float radius, const arc
     }
     if (count == 24)
         return;
-    FUN_005c4d50(from, to, colour);
+    NavMeshPOVSearch_DrawLine(from, to, colour);
 }
 }   // namespace f3m_005c5410
 
@@ -18901,7 +18938,7 @@ void __cdecl FUN_005c5410(const arc5410::Point3& centre, float radius, const arc
 #include <math.h>
 namespace f3m_005db660 {
 
-struct Heap5db660 { void FUN_0086ba60(void*); };
+struct Heap5db660 { void MemoryManager_Deallocate(void*); };
 extern Heap5db660 DAT_01090a78;
 extern unsigned DAT_00e00d68;
 extern void (__thiscall *DAT_00e00d70)(void*, void*);
@@ -18922,8 +18959,8 @@ struct Value5db660 {
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34;
     int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c;
     int unk50; int unk54; int unk58; int unk5c;
-    void FUN_005d8b90();
-    void FUN_005d8c80();
+    void NavMeshInfo_InitDoorPointers();
+    void NavMeshInfo_Destructor();
 };
 
 struct Map5db660 {
@@ -18942,7 +18979,7 @@ struct Map5db660 {
             if (unk08[i]) return unk08[i];
         return 0;
     }
-    __declspec(noalias) void FUN_0089a5d0(Node5db660** pos, unsigned* key, Value5db660** val);
+    __declspec(noalias) void NiTMapBase_GetNext_7(Node5db660** pos, unsigned* key, Value5db660** val);
     void FUN_00899cf0(unsigned key);
 };
 
@@ -18977,22 +19014,22 @@ struct Owner5db660 {
     Map5db660 map;
     int unk2c; int unk30; int unk34; int unk38;
     unsigned char unk3c;
-    void FUN_005db4a0(Value5db660* v);
-    bool FUN_005d9b60();
-    void FUN_005db660();
+    void NavMeshInfoMap_AddInfoToCellKeyMap(Value5db660* v);
+    bool NavMeshInfoMap_CheckAllNavmeshBoundingBoxes();
+    void NavMeshInfoMap_InitItem();
 };
 
 void __cdecl FUN_00887da0(const char* fmt, ...);
 TESForm5db660* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
 // pdb: NavMeshInfoMap::InitItem | NavMeshInfoMap.obj | fnv360_0822_retail, vtable, medium
-void Owner5db660::FUN_005db660()
+void Owner5db660::NavMeshInfoMap_InitItem()
 {
     Vec5db660 vec;
     Node5db660* pos = map.Begin();
     unsigned key;
     Value5db660* value;
     while (pos) {
-        map.FUN_0089a5d0(&pos, &key, &value);
+        map.NiTMapBase_GetNext_7(&pos, &key, &value);
         bool missing = false;
         TESForm5db660* form = TESForm_GetFormByNumericID(value->unk04);
         if (!form) {
@@ -19007,9 +19044,9 @@ void Owner5db660::FUN_005db660()
             vec.push(value);
         } else {
             value->unk1c = form;
-            FUN_005db4a0(value);
+            NavMeshInfoMap_AddInfoToCellKeyMap(value);
         }
-        value->FUN_005d8b90();
+        value->NavMeshInfo_InitDoorPointers();
     }
     for (unsigned i = 0; i < vec.count; ++i) {
         Value5db660* p = vec.data[i];
@@ -19017,16 +19054,17 @@ void Owner5db660::FUN_005db660()
         map.FUN_00899cf0(k);
         Value5db660* v = vec.data[i];
         if (v) {
-            v->FUN_005d8c80();
-            DAT_01090a78.FUN_0086ba60(v);
+            v->NavMeshInfo_Destructor();
+            DAT_01090a78.MemoryManager_Deallocate(v);
         }
     }
     unk3c = 1;
-    FUN_005d9b60();
+    NavMeshInfoMap_CheckAllNavmeshBoundingBoxes();
 }
 }
 
 // @f3 0x005cebf0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int FUN_00e01180;
 namespace f3m_005cebf0 {
 namespace Dtor_005cebf0
@@ -19034,20 +19072,21 @@ namespace Dtor_005cebf0
 
 struct Owner
 {
-    void FUN_005cc4f0();
-    void FUN_005cebf0();
+    void NavMeshSearch_Destructor();
+    void NavMeshSearchHide_Destructor();
 };
 
 // pdb: NavMeshSearchHide::~NavMeshSearchHide | NavMeshSearchHide.obj | fnv360_0822_retail, caller_sim, low
-void Owner::FUN_005cebf0()
+void Owner::NavMeshSearchHide_Destructor()
 {
     *(int*)this = (int)&FUN_00e01180;
-    FUN_005cc4f0();
+    NavMeshSearch_Destructor();
 }
 }
 }   // namespace f3m_005cebf0
 
 // @f3 0x005d01a0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int FUN_00e011cc;
 namespace f3m_005d01a0 {
 namespace Dtor_005d01a0
@@ -19055,51 +19094,51 @@ namespace Dtor_005d01a0
 
 struct Owner
 {
-    void FUN_005cc4f0();
-    void FUN_005d01a0();
+    void NavMeshSearch_Destructor();
+    void NavMeshSearchMaxCost_Destructor();
 };
 
 // pdb: NavMeshSearchMaxCost::~NavMeshSearchMaxCost | NavMeshSearchMaxCost.obj | fnv360_0822_retail, call_gap, low
-void Owner::FUN_005d01a0()
+void Owner::NavMeshSearchMaxCost_Destructor()
 {
     *(int*)this = (int)&FUN_00e011cc;
-    FUN_005cc4f0();
+    NavMeshSearch_Destructor();
 }
 }
 }   // namespace f3m_005d01a0
 
 // @f3 0x005d7000
-// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::CheckForLastNode
+// name: inferred, medium confidence: PathSmootherPOVSearch::CheckForLastNode
 namespace f3m_005d7000 {
 namespace work_005d7000 {
 struct P { float x,y,z; void FUN_00468d00(); __forceinline void Scale(float f) { x*=f; y*=f; z*=f; } };
 struct V2 { float x,y; V2(){} V2(float a,float b):x(a),y(b){} V2(const V2& v):x(v.x),y(v.y){} __forceinline V2 operator*(const float& f)const { V2 result(*this); result.x*=f; result.y*=f; return result; } };
 struct Circle { P p; float r; Circle(const P& q,float v):p(q),r(v){} };
-struct Node { int unk00; P p; float r; int FUN_005b8480(); };
-struct Location { Node* node; unsigned short index; int flags; P p; Location(){} Location(const Location& v); void FUN_005c4280(const Location*); };
+struct Node { int unk00; P p; float r; int NavMesh_GetParentCell(); };
+struct Location { Node* node; unsigned short index; int flags; P p; Location(){} Location(const Location& v); void FastNavMeshEdgeLocation_OperatorAssign(const Location*); };
 struct Query { V2 a,b; int side; Query(const V2& a_,const V2& b_,int s):a(a_),b(b_),side(s){} Query(const Query& q):a(q.a),b(q.b),side(q.side){} };
 struct Tangents { int count,side; float x,y,u,v; int moreSide; float moreX,moreY,moreU,moreV; };
 struct Segment { V2 first,second; Location a,b; __forceinline Segment(const V2& v,const V2& w,const Location& a_,const Location& b_):a(a_),b(b_) {first.x=v.x; first.y=v.y; second.x=w.x; second.y=w.y;} };
-Location::Location(const Location& v) { FUN_005c4280(&v); }
+Location::Location(const Location& v) { FastNavMeshEdgeLocation_OperatorAssign(&v); }
 struct Entry { Node* node; int index; float val; };
 struct Entries { int unk00; Entry* data; int size; int cap; int GetSize()const{return size;} Entry& GetAt(int i) {return data[i];} void FUN_005d4800(const Entry*); };
 struct Segments { int unk00; Segment* data; int size; int cap; int GetSize()const{return size;} Segment& GetAt(int i) {return data[i];} Segment* GetData() {return data;} void FUN_005d4830(const Segment*); };
 struct Params {
 int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; float radius; };
-extern int __cdecl FUN_005dea40(const Circle*,const Circle*,int,Tangents*);
+extern int __cdecl NavMeshMath_ComputeTangentPoints(const Circle*,const Circle*,int,Tangents*);
 struct HeightManager { float TES_GetWaterHeight(P*,int); }; 
 struct Walker {
 int unk0000; int unk0004; int unk0008; int unk000c; int unk0010; int unk0014; int unk0018; int unk001c; int unk0020; int unk0024; int unk0028; int unk002c; int unk0030; int unk0034; int unk0038; int unk003c; int unk0040; int unk0044; int unk0048; int unk004c; int unk0050; int unk0054; int unk0058; int unk005c; int unk0060; int unk0064; int unk0068; int unk006c; int unk0070; int unk0074; int unk0078; int unk007c; int unk0080; int unk0084; int unk0088; int unk008c; int unk0090; int unk0094; int unk0098; int unk009c; int unk00a0; int unk00a4; int unk00a8; int unk00ac; int unk00b0; int unk00b4; int unk00b8; int unk00bc; int unk00c0; int unk00c4; int unk00c8; int unk00cc; int unk00d0; int unk00d4; int unk00d8; int unk00dc; int unk00e0; int unk00e4; int unk00e8; int unk00ec; int unk00f0; int unk00f4; int unk00f8; int unk00fc; int unk0100; int unk0104; int unk0108; int unk010c; int unk0110; int unk0114; int unk0118; int unk011c; int unk0120; int unk0124; int unk0128; int unk012c; int unk0130; int unk0134; int unk0138; int unk013c; int unk0140; int unk0144; int unk0148; int unk014c; int unk0150; int unk0154; int unk0158; int unk015c; int unk0160; int unk0164; int unk0168; int unk016c; int unk0170; int unk0174; int unk0178; int unk017c; int unk0180; int unk0184; int unk0188; int unk018c; int unk0190; int unk0194; int unk0198; int unk019c; int unk01a0; int unk01a4; int unk01a8; int unk01ac; int unk01b0; int unk01b4; int unk01b8; int unk01bc; int unk01c0; int unk01c4; int unk01c8; int unk01cc; int unk01d0; int unk01d4; int unk01d8; int unk01dc; int unk01e0; int unk01e4; int unk01e8; int unk01ec; int unk01f0; int unk01f4; int unk01f8; int unk01fc; int unk0200; int unk0204; int unk0208; int unk020c; int unk0210; int unk0214; int unk0218; int unk021c; int unk0220; int unk0224; int unk0228; int unk022c; int unk0230; int unk0234; int unk0238; int unk023c; int unk0240; int unk0244; int unk0248; int unk024c; int unk0250; int unk0254; int unk0258; int unk025c; int unk0260; int unk0264; int unk0268; int unk026c; int unk0270; int unk0274; int unk0278; int unk027c; int unk0280; int unk0284; int unk0288; int unk028c; int unk0290; int unk0294; int unk0298; int unk029c; int unk02a0; int unk02a4; int unk02a8; int unk02ac; int unk02b0; int unk02b4; int unk02b8; int unk02bc; int unk02c0; int unk02c4; int unk02c8; int unk02cc; int unk02d0; int unk02d4; int unk02d8; int unk02dc; int unk02e0; int unk02e4; int unk02e8; int unk02ec; int unk02f0; int unk02f4; int unk02f8; int unk02fc; int unk0300; int unk0304; int unk0308; int unk030c; int unk0310; int unk0314; int unk0318; int unk031c; int unk0320; int unk0324; int unk0328; int unk032c; int unk0330; int unk0334; int unk0338; int unk033c; int unk0340; int unk0344; int unk0348; int unk034c; int unk0350; int unk0354; int unk0358; int unk035c; int unk0360; int unk0364; int unk0368; int unk036c; int unk0370; int unk0374; int unk0378; int unk037c; int unk0380; int unk0384; int unk0388; int unk038c; int unk0390; int unk0394; int unk0398; int unk039c; int unk03a0; int unk03a4; int unk03a8; int unk03ac; int unk03b0; int unk03b4; int unk03b8; int unk03bc; int unk03c0; int unk03c4; int unk03c8; int unk03cc; int unk03d0; int unk03d4; int unk03d8; int unk03dc; int unk03e0; int unk03e4; int unk03e8; int unk03ec; int unk03f0; int unk03f4; int unk03f8; int unk03fc; int unk0400; int unk0404; int unk0408; int unk040c; int unk0410; int unk0414; int unk0418; int unk041c; int unk0420; int unk0424; int unk0428; int unk042c; int unk0430; int unk0434; int unk0438; int unk043c; int unk0440; int unk0444; int unk0448; int unk044c; int unk0450; int unk0454; int unk0458; int unk045c; int unk0460; int unk0464; int unk0468; int unk046c; int unk0470; int unk0474; int unk0478; int unk047c; int unk0480; int unk0484; int unk0488; int unk048c; int unk0490; int unk0494; int unk0498; int unk049c; int unk04a0; int unk04a4; int unk04a8; int unk04ac; int unk04b0; int unk04b4; int unk04b8; int unk04bc; int unk04c0; int unk04c4; int unk04c8; int unk04cc; int unk04d0; int unk04d4; int unk04d8; int unk04dc; int unk04e0; int unk04e4; int unk04e8; int unk04ec; int unk04f0; int unk04f4; int unk04f8; int unk04fc; int unk0500; int unk0504; int unk0508; int unk050c; int unk0510; int unk0514; int unk0518; int unk051c; int unk0520; int unk0524; int unk0528; int unk052c; int unk0530; int unk0534; int unk0538; int unk053c; int unk0540; int unk0544; int unk0548; int unk054c; int unk0550; int unk0554; int unk0558; int unk055c; int unk0560; int unk0564; int unk0568; int unk056c; int unk0570; int unk0574; int unk0578; int unk057c; int unk0580; int unk0584; int unk0588; int unk058c; int unk0590; int unk0594; int unk0598; int unk059c; int unk05a0; int unk05a4; int unk05a8; int unk05ac; int unk05b0; int unk05b4; int unk05b8; int unk05bc; int unk05c0; int unk05c4; int unk05c8; int unk05cc; int unk05d0; int unk05d4; int unk05d8; int unk05dc; int unk05e0; int unk05e4; int unk05e8; int unk05ec; int unk05f0; int unk05f4; int unk05f8; int unk05fc; int unk0600; int unk0604; int unk0608; int unk060c; int unk0610; int unk0614; int unk0618; int unk061c; int unk0620; int unk0624; int unk0628; int unk062c; int unk0630; int unk0634; int unk0638; int unk063c; int unk0640; int unk0644; int unk0648; int unk064c; int unk0650; int unk0654; int unk0658; int unk065c; int unk0660; int unk0664; int unk0668; int unk066c; int unk0670; int unk0674; int unk0678; int unk067c; int unk0680; int unk0684; int unk0688; int unk068c; int unk0690; int unk0694; int unk0698; int unk069c; int unk06a0; int unk06a4; int unk06a8; int unk06ac; int unk06b0; int unk06b4; int unk06b8; int unk06bc; int unk06c0; int unk06c4; int unk06c8; int unk06cc; int unk06d0; int unk06d4; int unk06d8; int unk06dc; int unk06e0; int unk06e4; int unk06e8; int unk06ec; int unk06f0; int unk06f4; int unk06f8; int unk06fc; int unk0700; int unk0704; int unk0708; int unk070c; int unk0710; int unk0714; int unk0718; int unk071c; int unk0720; int unk0724; int unk0728; int unk072c; int unk0730; int unk0734; int unk0738; int unk073c; int unk0740; int unk0744; int unk0748; int unk074c; int unk0750; int unk0754; int unk0758; int unk075c; int unk0760; int unk0764; int unk0768; int unk076c; int unk0770; int unk0774; int unk0778; int unk077c; int unk0780; int unk0784; int unk0788; int unk078c; int unk0790; int unk0794; int unk0798; int unk079c; int unk07a0; int unk07a4; int unk07a8; int unk07ac; int unk07b0; int unk07b4; int unk07b8; int unk07bc; int unk07c0; int unk07c4; int unk07c8; int unk07cc; int unk07d0; int unk07d4; int unk07d8; int unk07dc; int unk07e0; int unk07e4; int unk07e8; int unk07ec; int unk07f0; int unk07f4; int unk07f8; int unk07fc; int unk0800; int unk0804; int unk0808; int unk080c; int unk0810; int unk0814; int unk0818; int unk081c; int unk0820; int unk0824; int unk0828; int unk082c; int unk0830; int unk0834; int unk0838; int unk083c; int unk0840; int unk0844; int unk0848; int unk084c; int unk0850; int unk0854; int unk0858; int unk085c; int unk0860; int unk0864; int unk0868; int unk086c; int unk0870; int unk0874; int unk0878; int unk087c; int unk0880; int unk0884; int unk0888; int unk088c; int unk0890; int unk0894; int unk0898; int unk089c; int unk08a0; int unk08a4; int unk08a8; int unk08ac; int unk08b0; int unk08b4; int unk08b8; int unk08bc; int unk08c0; int unk08c4; int unk08c8; int unk08cc; int unk08d0; int unk08d4; int unk08d8; int unk08dc; int unk08e0; int unk08e4; int unk08e8; int unk08ec; int unk08f0; int unk08f4; int unk08f8; int unk08fc; int unk0900; int unk0904; int unk0908; int unk090c; int unk0910; int unk0914; int unk0918; int unk091c; int unk0920; int unk0924; int unk0928; int unk092c; int unk0930; int unk0934; int unk0938; int unk093c; int unk0940; int unk0944; int unk0948; int unk094c; int unk0950; int unk0954; int unk0958; int unk095c; int unk0960; int unk0964; int unk0968; int unk096c; int unk0970; int unk0974; int unk0978; int unk097c; int unk0980; int unk0984; int unk0988; int unk098c; int unk0990; int unk0994; int unk0998; int unk099c; int unk09a0; int unk09a4; int unk09a8; int unk09ac; int unk09b0; int unk09b4; int unk09b8; int unk09bc; int unk09c0; int unk09c4; int unk09c8; int unk09cc; int unk09d0; int unk09d4; int unk09d8; int unk09dc; int unk09e0; int unk09e4; int unk09e8; int unk09ec; int unk09f0; int unk09f4; int unk09f8; int unk09fc; int unk0a00; int unk0a04; int unk0a08; int unk0a0c; int unk0a10; int unk0a14; int unk0a18; int unk0a1c; int unk0a20; int unk0a24; int unk0a28; int unk0a2c; int unk0a30; int unk0a34; int unk0a38; int unk0a3c; int unk0a40; int unk0a44; int unk0a48; int unk0a4c; int unk0a50; int unk0a54; int unk0a58; int unk0a5c; int unk0a60; int unk0a64; int unk0a68; int unk0a6c; int unk0a70; int unk0a74; int unk0a78; int unk0a7c; int unk0a80; int unk0a84; int unk0a88; int unk0a8c; int unk0a90; int unk0a94; int unk0a98; int unk0a9c; int unk0aa0; int unk0aa4; int unk0aa8; int unk0aac; int unk0ab0; int unk0ab4; int unk0ab8; int unk0abc; int unk0ac0; int unk0ac4; int unk0ac8; int unk0acc; int unk0ad0; int unk0ad4; int unk0ad8; int unk0adc; int unk0ae0; int unk0ae4; int unk0ae8; int unk0aec; int unk0af0; int unk0af4; int unk0af8; int unk0afc; int unk0b00; int unk0b04; int unk0b08; int unk0b0c; int unk0b10; int unk0b14; int unk0b18; int unk0b1c; int unk0b20; int unk0b24; int unk0b28; int unk0b2c; int unk0b30; int unk0b34; int unk0b38; int unk0b3c; int unk0b40; int unk0b44; int unk0b48; int unk0b4c; int unk0b50; int unk0b54; int unk0b58; int unk0b5c; int unk0b60; int unk0b64; int unk0b68; int unk0b6c; int unk0b70; int unk0b74; int unk0b78; int unk0b7c; int unk0b80; int unk0b84; int unk0b88; int unk0b8c; int unk0b90; int unk0b94; int unk0b98; int unk0b9c; int unk0ba0; int unk0ba4; int unk0ba8; int unk0bac; int unk0bb0; int unk0bb4; int unk0bb8; int unk0bbc; int unk0bc0; int unk0bc4; int unk0bc8; int unk0bcc; int unk0bd0; int unk0bd4; int unk0bd8; int unk0bdc; int unk0be0; int unk0be4; int unk0be8; int unk0bec; int unk0bf0; int unk0bf4; int unk0bf8; int unk0bfc; int unk0c00; int unk0c04; int unk0c08; int unk0c0c; int unk0c10; int unk0c14; int unk0c18; int unk0c1c; int unk0c20; int unk0c24; int unk0c28; int unk0c2c; int unk0c30; int unk0c34; int unk0c38; int unk0c3c; int unk0c40; int unk0c44; int unk0c48; int unk0c4c; int unk0c50; int unk0c54; int unk0c58; int unk0c5c; int unk0c60; int unk0c64; int unk0c68; int unk0c6c; int unk0c70; int unk0c74; int unk0c78; int unk0c7c; int unk0c80; int unk0c84; int unk0c88; int unk0c8c; int unk0c90; int unk0c94; int unk0c98; int unk0c9c; int unk0ca0; int unk0ca4; int unk0ca8; int unk0cac; int unk0cb0; int unk0cb4; int unk0cb8; int unk0cbc; int unk0cc0; int unk0cc4; int unk0cc8; int unk0ccc; int unk0cd0; int unk0cd4; int unk0cd8; int unk0cdc; int unk0ce0; int unk0ce4; int unk0ce8; int unk0cec; int unk0cf0; int unk0cf4; int unk0cf8; int unk0cfc; int unk0d00; int unk0d04; int unk0d08; int unk0d0c; int unk0d10; int unk0d14; int unk0d18; int unk0d1c; int unk0d20; int unk0d24; int unk0d28; int unk0d2c; int unk0d30; int unk0d34; int unk0d38; int unk0d3c; int unk0d40; int unk0d44; int unk0d48; int unk0d4c; int unk0d50; int unk0d54; int unk0d58; int unk0d5c; int unk0d60; int unk0d64; int unk0d68; int unk0d6c; int unk0d70; int unk0d74; int unk0d78; int unk0d7c; int unk0d80; int unk0d84; int unk0d88; int unk0d8c; int unk0d90; int unk0d94; int unk0d98; int unk0d9c; int unk0da0; int unk0da4; int unk0da8; int unk0dac; int unk0db0; int unk0db4; int unk0db8; int unk0dbc; int unk0dc0; int unk0dc4; int unk0dc8; int unk0dcc; int unk0dd0; int unk0dd4; int unk0dd8; int unk0ddc; int unk0de0; int unk0de4; int unk0de8; int unk0dec; int unk0df0; int unk0df4; int unk0df8; int unk0dfc; int unk0e00; int unk0e04; int unk0e08; int unk0e0c; int unk0e10; int unk0e14; int unk0e18; int unk0e1c; int unk0e20; int unk0e24; int unk0e28; int unk0e2c; int unk0e30; int unk0e34; int unk0e38; int unk0e3c; int unk0e40; int unk0e44; int unk0e48; int unk0e4c; int unk0e50; int unk0e54; int unk0e58; int unk0e5c; int unk0e60; int unk0e64; int unk0e68; int unk0e6c; int unk0e70; int unk0e74; int unk0e78; int unk0e7c; int unk0e80; int unk0e84; int unk0e88; int unk0e8c; int unk0e90; int unk0e94; int unk0e98; int unk0e9c; int unk0ea0; int unk0ea4; int unk0ea8; int unk0eac; int unk0eb0; int unk0eb4; int unk0eb8; int unk0ebc; int unk0ec0; int unk0ec4; int unk0ec8; int unk0ecc; int unk0ed0; int unk0ed4; int unk0ed8; int unk0edc; int unk0ee0; int unk0ee4; int unk0ee8; int unk0eec; int unk0ef0; int unk0ef4; int unk0ef8; int unk0efc; int unk0f00; int unk0f04; int unk0f08; int unk0f0c; int unk0f10; int unk0f14; int unk0f18; int unk0f1c; int unk0f20; int unk0f24; int unk0f28; int unk0f2c; int unk0f30; int unk0f34; int unk0f38; int unk0f3c; int unk0f40; int unk0f44; int unk0f48; int unk0f4c; int unk0f50; int unk0f54; int unk0f58; int unk0f5c; int unk0f60; int unk0f64; int unk0f68; int unk0f6c; int unk0f70; int unk0f74; int unk0f78; int unk0f7c; int unk0f80; int unk0f84; int unk0f88; int unk0f8c; int unk0f90; int unk0f94; int unk0f98; int unk0f9c; int unk0fa0; int unk0fa4; int unk0fa8; int unk0fac; int unk0fb0; int unk0fb4; int unk0fb8; int unk0fbc; int unk0fc0; int unk0fc4; int unk0fc8; int unk0fcc; int unk0fd0; int unk0fd4; int unk0fd8; int unk0fdc; int unk0fe0; int unk0fe4; int unk0fe8; int unk0fec; int unk0ff0; int unk0ff4; int unk0ff8; int unk0ffc; int unk1000; int unk1004; int unk1008; int unk100c; int unk1010; int unk1014; int unk1018; int unk101c; int unk1020; int unk1024; int unk1028; int unk102c; int unk1030; int unk1034; int unk1038; int unk103c; int unk1040; int unk1044; int unk1048; int unk104c; int unk1050; int unk1054; int unk1058; int unk105c; int unk1060; int unk1064; int unk1068; int unk106c; int unk1070; int unk1074; int unk1078; int unk107c; int unk1080; int unk1084; int unk1088; int unk108c; int unk1090; int unk1094; int unk1098; int unk109c; int unk10a0; int unk10a4; int unk10a8; int unk10ac; int unk10b0; int unk10b4; int unk10b8; int unk10bc; int unk10c0; int unk10c4; int unk10c8; int unk10cc; int unk10d0; int unk10d4; int unk10d8; int unk10dc; int unk10e0; int unk10e4; int unk10e8; int unk10ec; int unk10f0; int unk10f4; int unk10f8; int unk10fc; int unk1100; int unk1104; int unk1108; int unk110c; int unk1110; int unk1114; int unk1118; int unk111c; int unk1120; int unk1124; int unk1128; int unk112c; int unk1130; int unk1134; int unk1138; int unk113c; int unk1140; int unk1144; int unk1148; int unk114c; int unk1150; int unk1154; int unk1158; int unk115c; int unk1160; int unk1164; int unk1168; int unk116c; int unk1170; int unk1174; int unk1178; int unk117c; int unk1180; int unk1184; int unk1188; int unk118c; int unk1190; int unk1194; int unk1198; int unk119c; int unk11a0; int unk11a4; int unk11a8; int unk11ac; int unk11b0; int unk11b4; int unk11b8; int unk11bc; int unk11c0; int unk11c4; int unk11c8; int unk11cc; int unk11d0; int unk11d4; int unk11d8; int unk11dc; int unk11e0; int unk11e4; int unk11e8; int unk11ec; int unk11f0; int unk11f4; int unk11f8; int unk11fc; int unk1200; int unk1204; int unk1208; int unk120c; int unk1210; int unk1214; int unk1218; int unk121c; int unk1220; int unk1224; int unk1228; int unk122c; int unk1230; int unk1234; int unk1238; int unk123c; int unk1240; int unk1244; int unk1248; int unk124c; int unk1250; int unk1254; int unk1258; int unk125c; int unk1260; int unk1264; int unk1268; int unk126c; int unk1270; int unk1274; int unk1278; int unk127c; int unk1280; int unk1284; int unk1288; int unk128c; int unk1290; int unk1294; int unk1298; int unk129c; int unk12a0; int unk12a4; int unk12a8; int unk12ac; int unk12b0; int unk12b4; int unk12b8; int unk12bc; int unk12c0; int unk12c4; int unk12c8; int unk12cc; int unk12d0; int unk12d4; int unk12d8; int unk12dc; int unk12e0; int unk12e4; int unk12e8; int unk12ec; int unk12f0; int unk12f4; int unk12f8; int unk12fc; int unk1300; int unk1304; int unk1308; int unk130c; int unk1310; int unk1314; int unk1318; int unk131c; int unk1320; int unk1324; int unk1328; int unk132c; int unk1330; int unk1334; int unk1338; int unk133c; int unk1340; int unk1344; int unk1348; int unk134c; int unk1350; int unk1354; int unk1358; int unk135c; int unk1360; int unk1364; int unk1368; int unk136c; int unk1370; int unk1374; int unk1378; int unk137c; int unk1380; int unk1384; int unk1388; int unk138c; int unk1390; int unk1394; int unk1398; int unk139c; int unk13a0; int unk13a4; int unk13a8; int unk13ac; int unk13b0; int unk13b4; int unk13b8; int unk13bc; int unk13c0; int unk13c4; int unk13c8; int unk13cc; int unk13d0; int unk13d4; int unk13d8; int unk13dc; int unk13e0; int unk13e4; int unk13e8; int unk13ec; int unk13f0; int unk13f4; int unk13f8; int unk13fc; int unk1400; int unk1404; int unk1408; int unk140c; int unk1410; int unk1414; int unk1418; int unk141c; int unk1420; int unk1424; int unk1428; int unk142c; int unk1430; int unk1434; int unk1438; int unk143c; int unk1440; int unk1444; int unk1448; int unk144c; int unk1450; int unk1454; int unk1458; int unk145c; int unk1460; int unk1464; int unk1468; int unk146c; int unk1470; int unk1474; int unk1478; int unk147c; int unk1480; int unk1484; int unk1488; int unk148c; int unk1490; int unk1494; int unk1498; int unk149c; int unk14a0; int unk14a4; int unk14a8; int unk14ac; int unk14b0; int unk14b4; int unk14b8; int unk14bc; int unk14c0; int unk14c4; int unk14c8; int unk14cc; int unk14d0; int unk14d4; int unk14d8; int unk14dc; int unk14e0; int unk14e4; int unk14e8; int unk14ec; int unk14f0; int unk14f4; int unk14f8; int unk14fc; int unk1500; int unk1504; int unk1508; int unk150c; int unk1510; int unk1514; int unk1518; int unk151c; int unk1520; int unk1524; int unk1528; int unk152c; int unk1530; int unk1534; int unk1538; int unk153c; int unk1540; int unk1544; int unk1548; int unk154c; int unk1550; int unk1554; int unk1558; int unk155c; int unk1560; int unk1564; int unk1568; int unk156c; int unk1570; int unk1574; int unk1578; int unk157c; int unk1580; int unk1584; int unk1588; int unk158c; int unk1590; int unk1594; int unk1598; int unk159c; int unk15a0; int unk15a4; int unk15a8; int unk15ac; int unk15b0; int unk15b4; int unk15b8; int unk15bc; int unk15c0; int unk15c4; int unk15c8; int unk15cc; int unk15d0; int unk15d4; int unk15d8; int unk15dc; int unk15e0; int unk15e4; int unk15e8; int unk15ec; int unk15f0; int unk15f4; int unk15f8; int unk15fc; int unk1600; int unk1604; int unk1608; int unk160c; int unk1610; int unk1614; int unk1618; int unk161c; int unk1620; int unk1624; int unk1628; int unk162c; int unk1630; int unk1634; int unk1638; int unk163c; int unk1640; int unk1644; int unk1648; int unk164c; int unk1650; int unk1654; int unk1658; int unk165c; int unk1660; int unk1664; int unk1668; int unk166c; int unk1670; int unk1674; int unk1678; int unk167c; int unk1680; int unk1684; int unk1688; int unk168c; int unk1690; int unk1694; int unk1698; int unk169c; int unk16a0; int unk16a4; int unk16a8; int unk16ac; int unk16b0; int unk16b4; int unk16b8; int unk16bc; int unk16c0; int unk16c4; int unk16c8; int unk16cc; int unk16d0; int unk16d4; int unk16d8; int unk16dc; int unk16e0; int unk16e4; int unk16e8; int unk16ec; int unk16f0; int unk16f4; int unk16f8; int unk16fc; int unk1700; int unk1704; int unk1708; int unk170c; int unk1710; int unk1714; int unk1718; int unk171c; int unk1720; int unk1724; int unk1728; int unk172c; int unk1730; int unk1734; int unk1738; int unk173c; int unk1740; int unk1744; int unk1748; int unk174c; int unk1750; int unk1754; int unk1758; int unk175c; int unk1760; int unk1764; int unk1768; int unk176c; int unk1770; int unk1774; int unk1778; int unk177c; int unk1780; int unk1784; int unk1788; int unk178c; int unk1790; int unk1794; int unk1798; int unk179c; int unk17a0; int unk17a4; int unk17a8; int unk17ac; int unk17b0; int unk17b4; int unk17b8; int unk17bc; int unk17c0; int unk17c4; int unk17c8; int unk17cc; int unk17d0; int unk17d4; int unk17d8; int unk17dc; int unk17e0; int unk17e4; int unk17e8; int unk17ec; int unk17f0; int unk17f4; int unk17f8; int unk17fc; int unk1800; int unk1804; int unk1808; int unk180c; int unk1810; int unk1814; int unk1818; int unk181c; int unk1820; int unk1824; int unk1828; int unk182c; int unk1830; int unk1834; int unk1838; int unk183c; int unk1840; int unk1844; int unk1848; int unk184c; int unk1850; int unk1854; int unk1858; int unk185c; int unk1860; int unk1864; int unk1868; int unk186c; int unk1870; int unk1874; int unk1878; int unk187c; int unk1880; int unk1884; int unk1888; int unk188c; int unk1890; int unk1894; int unk1898; int unk189c; int unk18a0; int unk18a4; int unk18a8; int unk18ac; int unk18b0; int unk18b4; int unk18b8; int unk18bc; int unk18c0; int unk18c4; int unk18c8; int unk18cc; int unk18d0; int unk18d4; int unk18d8; int unk18dc; int unk18e0; int unk18e4; int unk18e8; int unk18ec; int unk18f0; int unk18f4; int unk18f8; int unk18fc; int unk1900; int unk1904; int unk1908; int unk190c; int unk1910; int unk1914; int unk1918; int unk191c; int unk1920; int unk1924; int unk1928; int unk192c; int unk1930; int unk1934; int unk1938; int unk193c; int unk1940; int unk1944; int unk1948; int unk194c; int unk1950; int unk1954; int unk1958; int unk195c; int unk1960; int unk1964; int unk1968; int unk196c; int unk1970; int unk1974; int unk1978; int unk197c; int unk1980; int unk1984; int unk1988; int unk198c; int unk1990; int unk1994; int unk1998; int unk199c; int unk19a0; int unk19a4; int unk19a8; int unk19ac; int unk19b0; int unk19b4; int unk19b8; int unk19bc; int unk19c0; int unk19c4; int unk19c8; int unk19cc; int unk19d0; int unk19d4; int unk19d8; int unk19dc; int unk19e0; int unk19e4; int unk19e8; int unk19ec; int unk19f0; int unk19f4; int unk19f8; int unk19fc; int unk1a00; int unk1a04; int unk1a08; int unk1a0c; int unk1a10; int unk1a14; int unk1a18; int unk1a1c; int unk1a20; int unk1a24; int unk1a28; int unk1a2c; int unk1a30; int unk1a34; int unk1a38; int unk1a3c; int unk1a40; int unk1a44; int unk1a48; int unk1a4c; int unk1a50; int unk1a54; int unk1a58; int unk1a5c; int unk1a60; int unk1a64; int unk1a68; int unk1a6c; int unk1a70; int unk1a74; int unk1a78; int unk1a7c; int unk1a80; int unk1a84; int unk1a88; int unk1a8c; int unk1a90; int unk1a94; int unk1a98; int unk1a9c; int unk1aa0; int unk1aa4; int unk1aa8; int unk1aac; int unk1ab0; int unk1ab4; int unk1ab8; int unk1abc; int unk1ac0; int unk1ac4; int unk1ac8; int unk1acc; int unk1ad0; int unk1ad4; int unk1ad8; int unk1adc; int unk1ae0; int unk1ae4; int unk1ae8; int unk1aec; int unk1af0; int unk1af4; int unk1af8; int unk1afc; int unk1b00; int unk1b04; int unk1b08; int unk1b0c; int unk1b10; int unk1b14; int unk1b18; int unk1b1c; int unk1b20; int unk1b24; int unk1b28; int unk1b2c; int unk1b30; int unk1b34; int unk1b38; int unk1b3c; int unk1b40; int unk1b44; int unk1b48; int unk1b4c; int unk1b50; int unk1b54; int unk1b58; int unk1b5c; int unk1b60; int unk1b64; int unk1b68; int unk1b6c; int unk1b70; int unk1b74; int unk1b78; int unk1b7c; int unk1b80; int unk1b84; int unk1b88; int unk1b8c; int unk1b90; int unk1b94; int unk1b98; int unk1b9c; int unk1ba0; int unk1ba4; int unk1ba8; int unk1bac; int unk1bb0; int unk1bb4; int unk1bb8; int unk1bbc; int unk1bc0; int unk1bc4; int unk1bc8; int unk1bcc; int unk1bd0; int unk1bd4; int unk1bd8; int unk1bdc; int unk1be0; int unk1be4; int unk1be8; int unk1bec; int unk1bf0; int unk1bf4; int unk1bf8; int unk1bfc; int unk1c00; int unk1c04; int unk1c08; int unk1c0c; int unk1c10; int unk1c14; int unk1c18; int unk1c1c; int unk1c20; int unk1c24; int unk1c28; int unk1c2c; int unk1c30; int unk1c34; int unk1c38; int unk1c3c; int unk1c40; int unk1c44; int unk1c48; int unk1c4c; int unk1c50; int unk1c54; int unk1c58; int unk1c5c; int unk1c60; int unk1c64; int unk1c68; int unk1c6c; int unk1c70; int unk1c74; int unk1c78; int unk1c7c; int unk1c80; int unk1c84; int unk1c88; int unk1c8c; int unk1c90; int unk1c94; int unk1c98; int unk1c9c; int unk1ca0; int unk1ca4; int unk1ca8; int unk1cac; int unk1cb0; int unk1cb4; int unk1cb8; int unk1cbc; int unk1cc0; int unk1cc4; int unk1cc8; int unk1ccc; int unk1cd0; int unk1cd4; int unk1cd8; int unk1cdc; int unk1ce0; int unk1ce4; int unk1ce8; int unk1cec; int unk1cf0; int unk1cf4; int unk1cf8; int unk1cfc; int unk1d00; int unk1d04; int unk1d08; int unk1d0c; int unk1d10; int unk1d14; int unk1d18; int unk1d1c; int unk1d20; int unk1d24; int unk1d28; int unk1d2c; int unk1d30; int unk1d34; int unk1d38; int unk1d3c; int unk1d40; int unk1d44; int unk1d48; int unk1d4c; int unk1d50; int unk1d54; int unk1d58; int unk1d5c; int unk1d60; int unk1d64; int unk1d68; int unk1d6c; int unk1d70; int unk1d74; int unk1d78; int unk1d7c; int unk1d80; int unk1d84; int unk1d88; int unk1d8c; int unk1d90; int unk1d94; int unk1d98; int unk1d9c; int unk1da0; int unk1da4; int unk1da8; int unk1dac; int unk1db0; int unk1db4; int unk1db8; int unk1dbc; int unk1dc0; int unk1dc4; int unk1dc8; int unk1dcc; int unk1dd0; int unk1dd4; int unk1dd8; int unk1ddc; int unk1de0; int unk1de4; int unk1de8; int unk1dec; int unk1df0; int unk1df4; int unk1df8; int unk1dfc; int unk1e00; int unk1e04; int unk1e08; int unk1e0c; int unk1e10; int unk1e14; int unk1e18; int unk1e1c; int unk1e20; int unk1e24; int unk1e28; int unk1e2c; int unk1e30; int unk1e34; int unk1e38; int unk1e3c; int unk1e40; int unk1e44; int unk1e48; int unk1e4c; int unk1e50; int unk1e54; int unk1e58; int unk1e5c; int unk1e60; int unk1e64; int unk1e68; int unk1e6c; int unk1e70; int unk1e74; int unk1e78; int unk1e7c; int unk1e80; int unk1e84; int unk1e88; int unk1e8c; int unk1e90; int unk1e94; int unk1e98; int unk1e9c; int unk1ea0; int unk1ea4; int unk1ea8; int unk1eac; int unk1eb0; int unk1eb4; int unk1eb8; int unk1ebc; int unk1ec0; int unk1ec4; int unk1ec8; int unk1ecc; int unk1ed0; int unk1ed4; int unk1ed8; int unk1edc; int unk1ee0; int unk1ee4; int unk1ee8; int unk1eec; int unk1ef0; int unk1ef4; int unk1ef8; int unk1efc; int unk1f00; int unk1f04; int unk1f08; int unk1f0c; int unk1f10; int unk1f14; int unk1f18; int unk1f1c; int unk1f20; int unk1f24; int unk1f28; int unk1f2c; int unk1f30; int unk1f34; int unk1f38; int unk1f3c; int unk1f40; int unk1f44; int unk1f48; int unk1f4c; int unk1f50; int unk1f54; int unk1f58; int unk1f5c; int unk1f60; int unk1f64; int unk1f68; int unk1f6c; int unk1f70; int unk1f74; int unk1f78; int unk1f7c; int unk1f80; int unk1f84; int unk1f88; int unk1f8c; int unk1f90; int unk1f94; int unk1f98; int unk1f9c; int unk1fa0; int unk1fa4; int unk1fa8; int unk1fac; int unk1fb0; int unk1fb4; int unk1fb8; int unk1fbc; int unk1fc0; int unk1fc4; int unk1fc8; int unk1fcc; int unk1fd0; int unk1fd4; int unk1fd8; int unk1fdc; int unk1fe0; int unk1fe4; int unk1fe8; int unk1fec; int unk1ff0; int unk1ff4; int unk1ff8; int unk1ffc; int unk2000; int unk2004; int unk2008; int unk200c; int unk2010; int unk2014; int unk2018; int unk201c; int unk2020; int unk2024; int unk2028; int unk202c; int unk2030; int unk2034; int unk2038; int unk203c; int unk2040; int unk2044; int unk2048; int unk204c; int unk2050; int unk2054; Params* params;
 int unk205c; int unk2060; int unk2064; int unk2068; int unk206c; int unk2070; int unk2074; bool adjustHeight;
 int unk207c; int unk2080; int unk2084; int unk2088; int unk208c; int unk2090; int unk2094; int unk2098; int unk209c; int unk20a0; int unk20a4; int unk20a8; int unk20ac; int unk20b0; int unk20b4; int unk20b8; int unk20bc; int unk20c0; int unk20c4; Node* current; Entries entries; Segments segments;
-bool FUN_005d2e50(Location*,Circle*,Query,Location*);
-bool FUN_005d31c0(Location*,Circle*,Query);
-bool FUN_005d25a0(Location*,P*,Location*,int,bool,float*);
-bool FUN_005d2160(Location*,P*,Location*,float*);
-bool FUN_005d3410(Node*,Node*,P*,P*,float*);
-bool FUN_005d7000();
+bool PathSmootherPOVSearch_CheckArcAgainstNavMesh(Location*,Circle*,Query,Location*);
+bool PathSmootherPOVSearch_DoubleCheckArcAgainstNavMesh(Location*,Circle*,Query);
+bool PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh(Location*,P*,Location*,int,bool,float*);
+bool PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(Location*,P*,Location*,float*);
+bool PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(Node*,Node*,P*,P*,float*);
+bool PathSmootherPOVSearch_CheckForLastNode();
 };
-bool Walker::FUN_005d7000() {
+bool Walker::PathSmootherPOVSearch_CheckForLastNode() {
  if (!segments.size) return false;
  Entries* path=&entries; Segments* seg=&segments;
  Entry& last=path->GetAt(path->GetSize()-1);
@@ -19107,12 +19146,12 @@ bool Walker::FUN_005d7000() {
  Circle a(last.node->p,last.node->r);
  Circle b(current->p,current->r);
  Tangents tangents;
- if (!FUN_005dea40(&a,&b,last.index,&tangents)) return false;
+ if (!NavMeshMath_ComputeTangentPoints(&a,&b,last.index,&tangents)) return false;
  { float scalar;
  Location start;
  { Query query(prev.second,*(V2*)&tangents.x,last.index);
- if (!FUN_005d2e50(&prev.b,&a,query,&start)) return false;
- if (!FUN_005d31c0(&prev.b,&a,query)) return false; }
+ if (!PathSmootherPOVSearch_CheckArcAgainstNavMesh(&prev.b,&a,query,&start)) return false;
+ if (!PathSmootherPOVSearch_DoubleCheckArcAgainstNavMesh(&prev.b,&a,query)) return false; }
  Location hit;
  P dest;
  start.flags=-1;
@@ -19120,18 +19159,18 @@ bool Walker::FUN_005d7000() {
  dest.x=b.p.x+offset.x; dest.y=offset.y+b.p.y; dest.z=b.p.z+0.0; }
  
  if (params->radius>=100.0) {
-   if (FUN_005d25a0(&start,&dest,&hit,0,true,&scalar)) {
+   if (PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh(&start,&dest,&hit,0,true,&scalar)) {
      scalar=0.0f;
-     if (!FUN_005d3410(last.node,current,&start.p,&dest,&scalar)) return false;
+     if (!PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(last.node,current,&start.p,&dest,&scalar)) return false;
    }
  } else {
-   if (FUN_005d2160(&start,&dest,&hit,&scalar)) {
+   if (PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(&start,&dest,&hit,&scalar)) {
      scalar=0.0f;
-     if (!FUN_005d3410(last.node,current,&start.p,&dest,&scalar)) return false;
+     if (!PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(last.node,current,&start.p,&dest,&scalar)) return false;
    }
  }
  if (adjustHeight) {
-   scalar=((HeightManager*)DAT_0107a0d8)->TES_GetWaterHeight(&hit.p,hit.node->FUN_005b8480());
+   scalar=((HeightManager*)DAT_0107a0d8)->TES_GetWaterHeight(&hit.p,hit.node->NavMesh_GetParentCell());
    if (scalar>=hit.p.z) hit.p.z=scalar;
  }
  { P delta; delta.x=dest.x-start.p.x; delta.y=dest.y-start.p.y; delta.z=dest.z-start.p.z;
@@ -19165,7 +19204,7 @@ struct Entry {
     static void* operator new(unsigned int size, Pool& pool) throw() { return pool.ScrapHeap_Allocate(size, DAT_00e27ed4); }
     static void operator delete(void* p, Pool& pool) {}
 };
-struct Lru { void FUN_005cc0b0(Entry* e); };
+struct Lru { void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(Entry* e); };
 struct Cache {
     int unk00;
     Pool pool;
@@ -19176,17 +19215,17 @@ struct Cache {
     __forceinline int Hit(Entry* e, float value, Entry** out) {
             if (e->value > value) {
             *out = e;
-            lru.FUN_005cc0b0(e);
+            lru.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(e);
             (*out)->value = value;
             return 1;
             }
             return 2;
     }
-    int FUN_005cc560(unsigned int key, float value, Entry** out);
+    int AStarSearch_GetOrCreateAStarNode(unsigned int key, float value, Entry** out);
 };
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::GetOrCreateAStarNode | NavMeshSearch.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiKey, afCost, aRetNode
-int Cache::FUN_005cc560(unsigned int key, float value, Entry** out)
+int Cache::AStarSearch_GetOrCreateAStarNode(unsigned int key, float value, Entry** out)
 {
     Entry** bucket = &buckets[key % 2039];
     Entry* e = *bucket;
@@ -19209,6 +19248,7 @@ int Cache::FUN_005cc560(unsigned int key, float value, Entry** out)
 }
 
 // @f3 0x005cf370
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 
 namespace S005cf370_ns {
@@ -19246,7 +19286,7 @@ struct Key
 
 struct Locator
 {
-    float FUN_005fc160(Pt3* pos, Pt3* out);
+    float PathingAvoidNodeArray_ComputeCenter(Pt3* pos, Pt3* out);
 };
 
 struct Mover
@@ -19280,7 +19320,7 @@ struct Rec
 namespace S005cf370_ns {
 extern const Pt3 DAT_0108ec68;
 extern unsigned int (__stdcall* DAT_00d9b070)();
-Thing* FUN_00bce1f0();
+Thing* BSTaskletManager_QInstance();
 
 struct Planner
 {
@@ -19297,8 +19337,8 @@ struct Planner
     float radius;
     Pt3 dest;
 
-    bool FUN_005cf370(Mover* m, Key* k, Rec* a3, unsigned int a4);
-    int FUN_005cc950(int id, Key* key, float f);
+    bool NavMeshSearchHide_BuildNodePath(Mover* m, Key* k, Rec* a3, unsigned int a4);
+    int AStarSearch_AddStartNode(int id, Key* key, float f);
     int FUN_005cc9d0();
     __forceinline int Target() { int t = FUN_005cc9d0(); return t ? t : m2048; }
     void InitTarget(const Pt3& value,const float& r) { target=value; radius=r; }
@@ -19307,7 +19347,7 @@ struct Planner
 
 // pdb: NavMeshSearchHide::BuildNodePath | NavMeshSearchHide.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apRequest, aStartNode, apReturnNodeArray, apReturnLinkArray
-bool Planner::FUN_005cf370(Mover* m, Key* k, Rec* a3, unsigned int a4)
+bool Planner::NavMeshSearchHide_BuildNodePath(Mover* m, Key* k, Rec* a3, unsigned int a4)
 {
     mover = m;
     mover2 = m;
@@ -19317,7 +19357,7 @@ bool Planner::FUN_005cf370(Mover* m, Key* k, Rec* a3, unsigned int a4)
     Pt3* t = &target;
     InitTarget(DAT_0108ec68,0.0f);
     if (m->locator)
-        radius = m->locator->FUN_005fc160(&pos, t);
+        radius = m->locator->PathingAvoidNodeArray_ComputeCenter(&pos, t);
 
     Ref* ref = k->ref;
     Index idx; idx.v = k->index.v;
@@ -19339,10 +19379,10 @@ bool Planner::FUN_005cf370(Mover* m, Key* k, Rec* a3, unsigned int a4)
         d = r2;
     else if (d < 0.0f)
         d = 0.0f;
-    FUN_005cc950((ref->id << 16) | idx.v, &sk, d);
+    AStarSearch_AddStartNode((ref->id << 16) | idx.v, &sk, d);
 
     dest = mover2->mb4;
-    Thing* th = FUN_00bce1f0();
+    Thing* th = BSTaskletManager_QInstance();
     unsigned int arg = DAT_00d9b070();
     b2054 = th->v3(arg);
 
@@ -19374,15 +19414,15 @@ struct Finder {
     Item* Primary(unsigned i) {return primary[i];}
     Item* Secondary(unsigned i) {return secondary[i];}
     Item* Extra(unsigned i) {return extra[i];}
-    bool FUN_005d66a0(Node* node, Item* item, void* arg);
-    bool FUN_005d79d0(Node* node, void* arg);
+    bool PathSmootherPOVSearch_CheckAndAddNodeConnection(Node* node, Item* item, void* arg);
+    bool PathSmootherPOVSearch_GetNodeConnections(Node* node, void* arg);
 };
 
 // pdb: PathSmootherPOVSearch::GetNodeConnections | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode, apRetNodes
-bool Finder::FUN_005d79d0(Node* node, void* arg)
+bool Finder::PathSmootherPOVSearch_GetNodeConnections(Node* node, void* arg)
 {
-    FUN_005d66a0(node, self20c8, arg);
+    PathSmootherPOVSearch_CheckAndAddNodeConnection(node, self20c8, arg);
     Info* info = node->info;
     int type = info->type;
     unsigned int count;
@@ -19391,7 +19431,7 @@ bool Finder::FUN_005d79d0(Node* node, void* arg)
         count = primaryCount;
         misses = 0;
         for (unsigned int i = info->index3c + 1; i < count; ++i) {
-            if (!FUN_005d66a0(node, Primary(i), arg)) {
+            if (!PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Primary(i), arg)) {
                 if (++misses == 4)
                     break;
             }
@@ -19399,7 +19439,7 @@ bool Finder::FUN_005d79d0(Node* node, void* arg)
         count = secondaryCount;
         misses = 0;
         for (unsigned int i = node->info->index40; i < count; ++i) {
-            if (!FUN_005d66a0(node, Secondary(i), arg)) {
+            if (!PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Secondary(i), arg)) {
                 if (++misses == 4)
                     break;
             }
@@ -19409,7 +19449,7 @@ bool Finder::FUN_005d79d0(Node* node, void* arg)
         count = secondaryCount;
         misses = 0;
         for (unsigned int i = info->index3c + 1; i < count; ++i) {
-            if (!FUN_005d66a0(node, Secondary(i), arg)) {
+            if (!PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Secondary(i), arg)) {
                 if (++misses == 4)
                     break;
             }
@@ -19417,7 +19457,7 @@ bool Finder::FUN_005d79d0(Node* node, void* arg)
         count = primaryCount;
         misses = 0;
         for (unsigned int i = node->info->index40; i < count; ++i) {
-            if (!FUN_005d66a0(node, Primary(i), arg)) {
+            if (!PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Primary(i), arg)) {
                 if (++misses == 4)
                     break;
             }
@@ -19427,7 +19467,7 @@ bool Finder::FUN_005d79d0(Node* node, void* arg)
         count = secondaryCount;
         misses = 0;
         for (unsigned int i = 0; i < count; ++i) {
-            if (!FUN_005d66a0(node, Secondary(i), arg)) {
+            if (!PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Secondary(i), arg)) {
                 if (++misses == 4)
                     break;
             }
@@ -19435,7 +19475,7 @@ bool Finder::FUN_005d79d0(Node* node, void* arg)
         count = primaryCount;
         misses = 0;
         for (unsigned int i = 0; i < count; ++i) {
-            if (!FUN_005d66a0(node, Primary(i), arg)) {
+            if (!PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Primary(i), arg)) {
                 if (++misses == 4)
                     break;
             }
@@ -19443,14 +19483,14 @@ bool Finder::FUN_005d79d0(Node* node, void* arg)
     } else {
         count = secondaryCount;
         for (unsigned int i = 0; i < count; ++i)
-            FUN_005d66a0(node, Secondary(i), arg);
+            PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Secondary(i), arg);
         count = primaryCount;
         for (unsigned int i = 0; i < count; ++i)
-            FUN_005d66a0(node, Primary(i), arg);
+            PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Primary(i), arg);
     }
     count = extraCount;
     for (unsigned int i = 0; i < count; ++i)
-            FUN_005d66a0(node, Extra(i), arg);
+            PathSmootherPOVSearch_CheckAndAddNodeConnection(node, Extra(i), arg);
     return true;
 }
 }
@@ -19468,7 +19508,7 @@ extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
 
 struct FileResolver861 {
     FileResolver861* FUN_00446ec0(unsigned);
-    unsigned char FUN_00447100();
+    unsigned char TESFile_GetCompileIndex();
 };
 
 // pdb: TESForm::AddCompileIndex | TESForm.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_seq) + skyrim(call_gap), high
@@ -19477,14 +19517,14 @@ __declspec(noinline) void __cdecl TESForm_AddCompileIndex(unsigned* key, EndianF
     if (id && id <= 0x7ff) return;
     if (file) {
         FileResolver861* mapped = ((FileResolver861*)file)->FUN_00446ec0((id >> 24) + 1);
-        unsigned char index = mapped ? mapped->FUN_00447100() : ((FileResolver861*)file)->FUN_00447100();
+        unsigned char index = mapped ? mapped->TESFile_GetCompileIndex() : ((FileResolver861*)file)->TESFile_GetCompileIndex();
         *key = (*key & 0xffffff) | ((unsigned)index << 24);
     }
 }
 
 struct HandleMap { bool FUN_00bea7b0(unsigned key, unsigned* value); };
 struct HandleGroup { unsigned unk00, unk04, unk08, unk0C, unk10, unk14, unk18; HandleMap map; };
-struct HandleManager { HandleGroup* FUN_00433ff0(); };
+struct HandleManager { HandleGroup* TES_GetNavMeshInfoMap(); };
 struct SerializedHandle { unsigned id; unsigned short subindex; };
 
 __forceinline void Swap32(EndianFile* f, unsigned* p) { if (f->swapWords) *p = _byteswap_ulong(*p); }
@@ -19508,7 +19548,7 @@ void ResolvedHandle::FUN_005c41f0(void* unused, EndianFile* file, SerializedHand
     TESForm_AddCompileIndex(&key, f);
     unsigned resolvedKey = *(volatile unsigned*)&key;
     if (resolvedKey) {
-        HandleGroup* group = ((HandleManager*)DAT_0107a0d8)->FUN_00433ff0();
+        HandleGroup* group = ((HandleManager*)DAT_0107a0d8)->TES_GetNavMeshInfoMap();
         id = group->map.FUN_00bea7b0(resolvedKey, &value) ? value : 0;
     } else
         id = 0;
@@ -19558,7 +19598,7 @@ extern const float DAT_00dc0bc8;
 
 struct Heap
 {
-    void* FUN_0086b930(unsigned size);
+    void* MemoryManager_Allocate(unsigned size);
 };
 extern Heap DAT_01090a78;
 
@@ -19577,7 +19617,7 @@ struct Event
     unsigned short referenceIndex;
     unsigned short flags4A;
 
-    static void* operator new(unsigned size) { return DAT_01090a78.FUN_0086b930(size); }
+    static void* operator new(unsigned size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     __forceinline Event()
         : kind(-1), position(DAT_0108ec68), radius(0.0f), scale(1.0f) {}
 };
@@ -19647,8 +19687,8 @@ struct Owner
     void FUN_005d4bb0();
     void FUN_005d7510();
     void FUN_005d4c60();
-    void FUN_005d5130();
-    void FUN_005d5490();
+    void PathSmootherPOVSearch_AddAvoidNodePOVs();
+    void PathSmootherPOVSearch_AddNavMeshPOVs();
     void FUN_005d5810();
     void FUN_005d7c70();
 
@@ -19668,8 +19708,8 @@ void Owner::FUN_005d7c70()
     FUN_005d4bb0();
     FUN_005d7510();
     FUN_005d4c60();
-    FUN_005d5130();
-    FUN_005d5490();
+    PathSmootherPOVSearch_AddAvoidNodePOVs();
+    PathSmootherPOVSearch_AddNavMeshPOVs();
     FUN_005d5810();
 
     if (settings2058->debugA2) {
@@ -19798,8 +19838,8 @@ struct Cell {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20;
     short unk24;
     unsigned char flags;
-    bool FUN_005fda30(bool force);
-    bool FUN_005fc8f0(MeshHandle& mesh, unsigned short& index);
+    bool PathingLocation_ResolveNavMeshInfo(bool force);
+    bool PathingLocation_GetNavMeshAndTriangle(MeshHandle& mesh, unsigned short& index);
 };
 
 struct Output {
@@ -19817,7 +19857,7 @@ public:
     virtual void Slot08();
     virtual bool CheckThread(unsigned long threadId);
 };
-RuntimeManager* __cdecl FUN_00bce1f0();
+RuntimeManager* __cdecl BSTaskletManager_QInstance();
 
 class Search {
     int unk0000; int unk0004; int unk0008; int unk000c; int unk0010; int unk0014; int unk0018; int unk001c;
@@ -20094,11 +20134,11 @@ class Search {
 
     __forceinline void SetSample(const Mesh* selected, unsigned short sampleIndex, Point& sample);
     void FUN_005cc3c0();
-    void FUN_005cc950(unsigned int key, const Location* location, float distance);
+    void AStarSearch_AddStartNode(unsigned int key, const Location* location, float distance);
     Result* FUN_005cc9d0();
     bool FUN_005ccbc0(Result* result, Output* first, Output* second);
 public:
-    bool FUN_005d0840(unsigned int mode, const Location* location, Cell* cell, Output* first, Output* second);
+    bool NavMeshSearchMaxCost_BuildNodePath(unsigned int mode, const Location* location, Cell* cell, Output* first, Output* second);
 };
 
 __forceinline void Search::SetSample(const Mesh* selected, unsigned short sampleIndex, Point& sample)
@@ -20114,7 +20154,7 @@ __forceinline void Search::SetSample(const Mesh* selected, unsigned short sample
 
 // pdb: NavMeshSearchMaxCost::BuildNodePath | NavMeshSearchMaxCost.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRequest, aStartNode, aOptimalLocation, apReturnNodeArray, apReturnLinkArray
-bool Search::FUN_005d0840(unsigned int inputMode, const Location* location, Cell* cell,
+bool Search::NavMeshSearchMaxCost_BuildNodePath(unsigned int inputMode, const Location* location, Cell* cell,
                         Output* first, Output* second)
 {
     input = *location;
@@ -20131,10 +20171,10 @@ bool Search::FUN_005d0840(unsigned int inputMode, const Location* location, Cell
         Point displacement;
     } scratch;
 
-    if ((cell->flags & 2u) <= 0u && cell->FUN_005fda30(false)) {
+    if ((cell->flags & 2u) <= 0u && cell->PathingLocation_ResolveNavMeshInfo(false)) {
         MeshHandle handle;
         unsigned short sampleIndex;
-        if (cell->FUN_005fc8f0(handle, sampleIndex))
+        if (cell->PathingLocation_GetNavMeshAndTriangle(handle, sampleIndex))
             SetSample(handle.mesh, sampleIndex, scratch.displacement);
     }
 
@@ -20146,9 +20186,9 @@ bool Search::FUN_005d0840(unsigned int inputMode, const Location* location, Cell
                           difference.z * difference.z;
     const float distance = static_cast<float>(sqrt(squared));
     const unsigned int key = (location->mesh->identifier << 16) | location->index;
-    FUN_005cc950(key, location, distance);
+    AStarSearch_AddStartNode(key, location, distance);
 
-    RuntimeManager* manager = FUN_00bce1f0();
+    RuntimeManager* manager = BSTaskletManager_QInstance();
     const unsigned long thread = GetCurrentThreadId();
     runtimeFlag = manager->CheckThread(thread);
     bool result;
@@ -20206,7 +20246,7 @@ struct CopyArray6 {
     }
     T& GetAt(int aiValue) { return pBuffer[aiValue]; }
     void SetSize(unsigned int size, bool shrink);
-    void FUN_005c30a0(CopyArray6* apTarget);
+    void BSSimpleArray_CopyTo_7(CopyArray6* apTarget);
 };
 
 __forceinline void CopyArray6::SetSize(unsigned int size, bool shrink)
@@ -20249,7 +20289,7 @@ __forceinline void CopyArray6::SetSize(unsigned int size, bool shrink)
 
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::CopyTo<1024> | NavMeshBounds.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aDestArray
-void CopyArray6::FUN_005c30a0(CopyArray6* apTarget)
+void CopyArray6::BSSimpleArray_CopyTo_7(CopyArray6* apTarget)
 {
     apTarget->SetSize(iSize, true);
     for (unsigned int i = 0; i < iSize; i++)
@@ -20408,20 +20448,20 @@ struct Owner516 {
 
     int unkd8;
 
-    void FUN_005c13b0(int, Pair516*);
+    void NavMesh_RemoveObstacle(int, Pair516*);
 
-    void FUN_005c1610();
+    void NavMesh_ClearAllObstacles();
 
 };
 
 
 
 // pdb: NavMesh::ClearAllObstacles | NavMesh_Util.obj | fnv360_0721_beta, objrun, medium
-void Owner516::FUN_005c1610() {
+void Owner516::NavMesh_ClearAllObstacles() {
     Pair516 pair;
     int count = unkd8;
     for (int i = count - 1; i != -1; i--) {
-        FUN_005c13b0(i, &pair);
+        NavMesh_RemoveObstacle(i, &pair);
     }
 }
 }   // namespace f3m_005c1610
@@ -20438,7 +20478,7 @@ struct QPoint {
     float Length2D() const { return sqrt(y * y + x * x); }
 };
 struct QPos { int unk00; QPoint point; };
-struct QSub08 { void* FUN_005b84c0(); };
+struct QSub08 { void* NavMesh_GetNavMeshInfo(); };
 struct QParam { int unk00; int unk04; QSub08* unk08; int unk0C; float x; float y; float z; };
 struct QProbe { float FUN_005fc120(const QPoint* pos); __forceinline int IsBelow(const QPoint* p) { float h=(float)FUN_005fc120(p); if(h<=0.0f)return 1; if(h>0.0f)return 0; return 0; } };
 struct QSettings {
@@ -20459,8 +20499,8 @@ class FUN_005fc4d0;
 bool __cdecl FUN_005f7ce0(FUN_005fc4d0* obj, float radius);
 class FUN_005fc4d0 {
 public:
-    virtual void FUN_005fc810(void* stream);
-    virtual void FUN_005fc950(void* stream);
+    virtual void PathingLocation_SaveGame(void* stream);
+    virtual void PathingLocation_LoadGame(void* stream);
     int unk04; int unk08; int unk0C; int unk10; 
     int unk14; int unk18; int unk1C; int unk20; 
     int unk24;
@@ -20992,19 +21032,19 @@ public:
     int unk205C; int unk2060; int unk2064; int unk2068; 
     int unk206C;
     float unk2070;
-    bool FUN_005cdad0(QParam* p);
+    bool NavMeshSearchClosePoint_IsGoalNode(QParam* p);
 };
 
 // pdb: NavMeshSearchClosePoint::IsGoalNode | NavMeshSearchClosePoint.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode
-bool QOwner::FUN_005cdad0(QParam* p)
+bool QOwner::NavMeshSearchClosePoint_IsGoalNode(QParam* p)
 {
     QPoint pos(p->x, p->y, p->z);
     QPos* sp = &unk2058->pos0C;
     QPoint other = sp->point;
     float dist = (other - pos).Length2D();
     if (!(dist < unk2070)) {
-        FUN_005fc4d0 obj(pos, p->unk08->FUN_005b84c0());
+        FUN_005fc4d0 obj(pos, p->unk08->NavMesh_GetNavMeshInfo());
         if (obj.Check(unk2058->unk68)) {
             QProbe* probe = unk2058->unk94;
             if (probe) {
@@ -21026,7 +21066,7 @@ struct S5dda30_Vec3 { float x, y, z; };
 
 // pdb: NavMeshMath::ClosestPointOnSegmentToLine | NavMeshMath.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aSegmentStart, aSegmentEnd, aLineStart, aLineEnd
-S5dda30_Vec3 __cdecl FUN_005dda30(const S5dda30_Vec3* a, const S5dda30_Vec3* b, const S5dda30_Vec3* c, const S5dda30_Vec3* d)
+S5dda30_Vec3 __cdecl NavMeshMath_ClosestPointOnSegmentToLine_2(const S5dda30_Vec3* a, const S5dda30_Vec3* b, const S5dda30_Vec3* c, const S5dda30_Vec3* d)
 {
     if (a->x == b->x && a->y == b->y && a->z == b->z) {
         return *a;
@@ -21052,7 +21092,7 @@ S5dda30_Vec3 __cdecl FUN_005dda30(const S5dda30_Vec3* a, const S5dda30_Vec3* b, 
 }   // namespace f3m_005dda30
 
 // @f3 0x005d4250
-// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::AddPointsAlongSegment
+// name: inferred, medium confidence: PathSmootherPOVSearch::AddPointsAlongSegment
 namespace sol4250 {
 struct TriangleIndex { unsigned short value; operator unsigned short() const { return value; } };
 struct Point {
@@ -21071,14 +21111,14 @@ struct Mesh;
 struct TriangleRef {Mesh* mesh; TriangleIndex index; int edge;};
 struct Mesh {
  int FUN_005be0c0(TriangleIndex,int,const Point*,const Point*);
- bool FUN_005b8b80(const TriangleRef*,TriangleRef*);
- void FUN_005b8900(Point const**,unsigned short,int);
- Point* FUN_005bd630(Point*,unsigned short);
- void FUN_005b8960(unsigned short,int,Point*,Point*);
- void* FUN_005b84c0();
+ bool NavMesh_GetMatchingEdge_2(const TriangleRef*,TriangleRef*);
+ void NavMesh_GetEdgeVertices(Point const**,unsigned short,int);
+ Point* NavMesh_GetNormal(Point*,unsigned short);
+ void NavMesh_GetEdgeVertices_2(unsigned short,int,Point*,Point*);
+ void* NavMesh_GetNavMeshInfo();
 };
-Point* __cdecl FUN_005dda30(Point*,const Point*,const Point*,const Point*,const Point*);
-bool __cdecl FUN_005dd580(const Point*,const Point*,const Point*,const Point*,Point*);
+Point* __cdecl NavMeshMath_ClosestPointOnSegmentToLine_2(Point*,const Point*,const Point*,const Point*,const Point*);
+bool __cdecl NavMeshMath_Find2DIntersection_2(const Point*,const Point*,const Point*,const Point*,Point*);
 struct Location {void* PathingLocation_GetCell();};
 struct BackRecord {
  int unk00; Location unk04; Point unk08; int unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38;
@@ -21105,12 +21145,12 @@ struct Route {
 };
 struct HeightQuery {float TES_GetWaterHeight(const Point*,void*);};
 struct Walker {
- void FUN_005d4250(Mesh*,unsigned short,const Point*,const Point*);
+ void PathSmootherPOVSearch_AddPointsAlongSegment(Mesh*,unsigned short,const Point*,const Point*);
  Route* route(){return *(Route**)((char*)this+0x205c);}
  float scale(){return *(float*)(*(char**)((char*)this+0x2058)+0x68);}
  bool useHeight(){return *(bool*)((char*)this+0x2078);}
 };
-void Walker::FUN_005d4250(Mesh* mesh,unsigned short index,const Point* from,const Point* to) {
+void Walker::PathSmootherPOVSearch_AddPointsAlongSegment(Mesh* mesh,unsigned short index,const Point* from,const Point* to) {
  Point projected;
  Point start=*from;
  Point end=*to;
@@ -21125,29 +21165,29 @@ void Walker::FUN_005d4250(Mesh* mesh,unsigned short index,const Point* from,cons
   if(state.edge==-1) break;
   TriangleRef here; here.mesh=state.mesh; here.index.value=state.index.value; here.edge=state.edge;
   TriangleRef next;
-  if(!state.mesh->FUN_005b8b80(&here,&next)) break;
+  if(!state.mesh->NavMesh_GetMatchingEdge_2(&here,&next)) break;
   if(state.mesh!=next.mesh) {
    const Point* endpoints[2];
-   next.mesh->FUN_005b8900(endpoints,next.index,next.edge);
+   next.mesh->NavMesh_GetEdgeVertices(endpoints,next.index,next.edge);
    Point midpoint=(*endpoints[0]+*endpoints[1])*0.5f;
-   current=*FUN_005dda30(&projected,endpoints[0],endpoints[1],&start,&end);
+   current=*NavMeshMath_ClosestPointOnSegmentToLine_2(&projected,endpoints[0],endpoints[1],&start,&end);
    current+=(midpoint-current)*0.01f;
   }
   Point normalA,normalB;
-  here.mesh->FUN_005bd630(&normalA,here.index);
-  next.mesh->FUN_005bd630(&normalB,next.index);
+  here.mesh->NavMesh_GetNormal(&normalA,here.index);
+  next.mesh->NavMesh_GetNormal(&normalB,next.index);
   float dot=normalA.dot(normalB);
   if(dot<0.9f) {
    Point edgeA,edgeB,hit;
-   here.mesh->FUN_005b8960(here.index,here.edge,&edgeA,&edgeB);
-   if(FUN_005dd580(&edgeA,&edgeB,&start,&end,&hit)) {
+   here.mesh->NavMesh_GetEdgeVertices_2(here.index,here.edge,&edgeA,&edgeB);
+   if(NavMeshMath_Find2DIntersection_2(&edgeA,&edgeB,&start,&end,&hit)) {
     if((hit-start).square()>DAT_00dbf408 && (hit-end).square()>DAT_00dbf408) {
      if(route()->back() && (hit-route()->back()->position()).square()>DAT_00dbf408) {
       if(useHeight()) {
        float height=((HeightQuery*)::DAT_0107a0d8)->TES_GetWaterHeight(&hit,route()->back()->unk04.PathingLocation_GetCell());
        if(height>=hit.z) hit.z=height;
       }
-      FUN_005fc5a0 point(&hit,here.mesh->FUN_005b84c0(),here.index);
+      FUN_005fc5a0 point(&hit,here.mesh->NavMesh_GetNavMeshInfo(),here.index);
       Point scaled=direction*scale();
       route()->FUN_005c5cf0(&point,&scaled);
      }
@@ -21160,6 +21200,7 @@ void Walker::FUN_005d4250(Mesh* mesh,unsigned short index,const Point* from,cons
 }
 
 // @f3 0x005d8840
+// name: medium confidence, the symbol link and a separate reading agree
 #include <intrin.h>
 struct EndianFile;
 void TESForm_AddCompileIndex(unsigned* id, EndianFile* file);
@@ -21169,7 +21210,7 @@ inline void SwV(unsigned* v) { *v = _byteswap_ulong(*(volatile unsigned*)v); }
 inline void Swap32n(char* pc, unsigned n = 1) { unsigned* p = (unsigned*)pc; for (unsigned i = 0; i < n; i++) p[i] = _byteswap_ulong(p[i]); }
 __forceinline void Rd(unsigned* d, const char*& s, EndianFile* f) { *d = *(const unsigned*)s; if (f->swapWords) Swap32n((char*)d); s += 4; }
 struct Bounds5d8840 {
-    void FUN_005c32b0(const char* src, EndianFile* file, int version);
+    void NavMeshBounds_SetFromBoundsChunk(const char* src, EndianFile* file, int version);
     unsigned FUN_005c2d40();
 };
 struct Owner5d8840 {
@@ -21180,11 +21221,11 @@ struct Owner5d8840 {
     unsigned arrays[12];
     void* location;
     Bounds5d8840* bounds;
-    void FUN_005d8840(const char* src, EndianFile* file, int version);
+    void NavMeshInfo_SetFromInfoChunk(const char* src, EndianFile* file, int version);
 };
 // pdb: NavMeshInfo::SetFromInfoChunk | NavMeshInfo.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apChunkBuffer, apFile, aiFileVersionNumber
-void Owner5d8840::FUN_005d8840(const char* src, EndianFile* file, int version)
+void Owner5d8840::NavMeshInfo_SetFromInfoChunk(const char* src, EndianFile* file, int version)
 {
     flags = *(const unsigned*)src;
     bool sw = file->swapWords; if (sw) Sw(&flags);
@@ -21203,7 +21244,7 @@ void Owner5d8840::FUN_005d8840(const char* src, EndianFile* file, int version)
     src += 12;
     if (flags & 0x20) {
         if (!bounds) bounds = (Bounds5d8840*)new task1129::FUN_005c31a0;
-        bounds->FUN_005c32b0(src, file, version);
+        bounds->NavMeshBounds_SetFromBoundsChunk(src, file, version);
         src += bounds->FUN_005c2d40();
     }
     if (version >= 10) {
@@ -21214,6 +21255,7 @@ void Owner5d8840::FUN_005d8840(const char* src, EndianFile* file, int version)
 }
 
 // @f3 0x005d9f90
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00f46078;
 extern int DAT_00f47a3c;
 namespace f3m_005d9f90 {
@@ -21224,7 +21266,7 @@ namespace f3m_005d9f90 {
 
 
 extern "C" void* __cdecl TESForm_GetFormByNumericID(unsigned int id);
-extern "C" void* __cdecl FUN_00c0050a(void* a, int b, void* c, void* d, int e);
+extern "C" void* __cdecl __RTDynamicCast_2(void* a, int b, void* c, void* d, int e);
 extern "C" bool __cdecl FUN_00b5a980(void* elem, void* ctx);
 
 typedef bool (__cdecl* Cmp5d9f90)(void* elem, void* ctx);
@@ -21267,12 +21309,12 @@ public:
     int unk24;
     int unk28;
     Map5d9f90 map;
-    void FUN_005d9f90(Entry5d9f90* entry);
+    void NavMeshInfoMap_RemoveInfoFromCellKeyMap(Entry5d9f90* entry);
 };
 
 // pdb: NavMeshInfoMap::RemoveInfoFromCellKeyMap | NavMeshInfoMap.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apNavMeshInfo
-void Owner5d9f90::FUN_005d9f90(Entry5d9f90* entry)
+void Owner5d9f90::NavMeshInfoMap_RemoveInfoFromCellKeyMap(Entry5d9f90* entry)
 {
     unsigned obj;
 
@@ -21283,7 +21325,7 @@ void Owner5d9f90::FUN_005d9f90(Entry5d9f90* entry)
     else
         p = TESForm_GetFormByNumericID(e->unk04);
 
-    Map5d9f90* cast = (Map5d9f90*)FUN_00c0050a(p, 0, &DAT_00f46078, &DAT_00f47a3c, 0);
+    Map5d9f90* cast = (Map5d9f90*)__RTDynamicCast_2(p, 0, &DAT_00f46078, &DAT_00f47a3c, 0);
     if (cast)
         obj = (unsigned)cast;
     else
@@ -21293,7 +21335,7 @@ void Owner5d9f90::FUN_005d9f90(Entry5d9f90* entry)
     if (!q)
         q = TESForm_GetFormByNumericID(entry->unk04);
     unsigned key;
-    if (FUN_00c0050a(q, 0, &DAT_00f46078, &DAT_00f47a3c, 0))
+    if (__RTDynamicCast_2(q, 0, &DAT_00f46078, &DAT_00f47a3c, 0))
         key = 0;
     else
         key = entry->unk04;
@@ -21399,7 +21441,7 @@ struct Held {
     }
     operator bool() const { return obj != 0; }
 };
-__declspec(noinline) void __cdecl FUN_005b87d0(Held* dest, Form* src) {
+__declspec(noinline) void __cdecl NavMeshPtr_MakeNavMeshPtr(Held* dest, Form* src) {
     Form* old = dest->obj;
     dest->obj = src;
     if (old)
@@ -21418,7 +21460,7 @@ struct Entry {
     bool GetForm(Held& h) {
         if (IsDisabled())
             return false;
-        FUN_005b87d0(&h, unk54);
+        NavMeshPtr_MakeNavMeshPtr(&h, unk54);
         return h;
     }
 };
@@ -21433,10 +21475,10 @@ struct HeldArray {
     Held* data;
     unsigned count;
     unsigned capacity;
-    void FUN_00413620(unsigned a, unsigned b);
+    void BSSimpleArray__InitialSetup(unsigned a, unsigned b);
     void FUN_00415f50(Held* items, unsigned n);
     Held& GetAt(unsigned i) { return data[i]; }
-    HeldArray(unsigned a, unsigned b) { table = &FUN_00db5c04; FUN_00413620(a, b); }
+    HeldArray(unsigned a, unsigned b) { table = &FUN_00db5c04; BSSimpleArray__InitialSetup(a, b); }
     ~HeldArray() {
         table = &FUN_00db5c04;
         if (data) {
@@ -21462,7 +21504,7 @@ public:
     virtual void Slot08();
     virtual bool CheckThread(unsigned long threadId);
 };
-RuntimeManager* __cdecl FUN_00bce1f0();
+RuntimeManager* __cdecl BSTaskletManager_QInstance();
 
 class Search {
     int unk0000; int unk0004; int unk0008; int unk000C; int unk0010; int unk0014; int unk0018; int unk001C;
@@ -21735,11 +21777,11 @@ class Search {
     EntryList* entries;
 
     void FUN_005cc3c0();
-    void FUN_005cc950(unsigned int key, const Location* location, float distance);
+    void AStarSearch_AddStartNode(unsigned int key, const Location* location, float distance);
     Result* FUN_005cc9d0();
     bool FUN_005ccbc0(Result* result, Output* first, Output* second);
 public:
-    bool FUN_005cd600(Request* req, const Location* from, const Location* to, Output* first, Output* second,
+    bool NavMeshSearch_BuildNodePath(Request* req, const Location* from, const Location* to, Output* first, Output* second,
                       EntryList* list);
 };
 
@@ -21748,7 +21790,7 @@ __forceinline float GetDistance(const Location* a, const Location* b) { return D
 
 // pdb: NavMeshSearch::BuildNodePath | NavMeshSearch.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apRequest, aStartNode, aGoalNode, apReturnNodeArray, apReturnLinkArray, apHighLevelSolution
-bool Search::FUN_005cd600(Request* req, const Location* from, const Location* to, Output* first, Output* second,
+bool Search::NavMeshSearch_BuildNodePath(Request* req, const Location* from, const Location* to, Output* first, Output* second,
                           EntryList* list)
 {
     request = req;
@@ -21772,7 +21814,7 @@ bool Search::FUN_005cd600(Request* req, const Location* from, const Location* to
     unk1FF4 = radius;
     float dist = GetDistance(s, &goal);
     unsigned id = mesh->identifier;
-    FUN_005cc950((id << 16) | start.index, s, dist);
+    AStarSearch_AddStartNode((id << 16) | start.index, s, dist);
     entries = list;
     if (list) {
         HeldArray held(list->count, list->count);
@@ -21782,7 +21824,7 @@ bool Search::FUN_005cd600(Request* req, const Location* from, const Location* to
                 held.GetAt(i) = h;
         }
     }
-    RuntimeManager* manager = FUN_00bce1f0();
+    RuntimeManager* manager = BSTaskletManager_QInstance();
     const unsigned long thread = DAT_00d9b070();
     runtimeFlag = manager->CheckThread(thread);
     char result;
@@ -21854,11 +21896,11 @@ struct Owner5DFA {
     Destination5DFA* destination;
     int unk04;
     Source5DFA* source;
-    void FUN_005dfa80();
+    void NavMeshObstacleCutter_RemovePOVs();
 };
 
 // pdb: NavMeshObstacleCutter::RemovePOVs | NavMeshObstacleCutter.obj | fnv360_0721_beta, objrun, medium
-void Owner5DFA::FUN_005dfa80()
+void Owner5DFA::NavMeshObstacleCutter_RemovePOVs()
 {
     for (unsigned i = 0; i < source->size; ++i) {
         const unsigned short& value = source->data[i];
@@ -21872,7 +21914,7 @@ void Owner5DFA::FUN_005dfa80()
 }   // namespace f3m_005dfa80
 
 // @f3 0x005c4370
-// Proposed name (inferred, medium confidence): CircularArc::ContainsAngle
+// name: inferred, medium confidence: CircularArc::ContainsAngle
 namespace f3m_005c4370 {
 // A direction kept as cosine and sine. FUN_005c42b0 orders two of them by quadrant, then by sine.
 struct Angle5c4370 {
@@ -21888,11 +21930,11 @@ struct Arc5c4370 {
     Angle5c4370 start;
     Angle5c4370 end;
     int dir;
-    bool FUN_005c4370(const Angle5c4370* angle);
+    bool CircularArc_ContainsAngle(const Angle5c4370* angle);
 };
 
 // Contains: measures the arc's far end and the given angle from the arc's near end and compares them.
-bool Arc5c4370::FUN_005c4370(const Angle5c4370* angle)
+bool Arc5c4370::CircularArc_ContainsAngle(const Angle5c4370* angle)
 {
     // The sense is read through a reference. That is a guess at the source, kept because it reproduces
     // the code: written as "dir" twice the multiplies load their operands in another order, and with a
@@ -21921,7 +21963,7 @@ struct Arc {
     Pt2 p0;
     Pt2 p1;
     int flag;
-    bool FUN_005c4370(Pt2* pt);
+    bool CircularArc_ContainsAngle(Pt2* pt);
 };
 
 struct QueryObject;
@@ -22126,7 +22168,7 @@ struct Owner {
     unsigned unk2070;
 };
 
-extern bool __cdecl FUN_005ded10(Sph* a, Arc* c, Sph* b);
+extern bool __cdecl NavMeshMath_CheckArcAgainstCircle(Sph* a, Arc* c, Sph* b);
 
 struct QueryOwner : Owner {
     float FUN_005c46e0(QueryObject* source, Arc arc, QueryObject* ignored);
@@ -22167,7 +22209,7 @@ float QueryOwner::FUN_005c46e0(QueryObject* source, Arc arc, QueryObject* ignore
             delta.z = sp.pos.z - end.z;
             float distance = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
             if (distance < r * r) continue;
-            if (FUN_005ded10(&ss, &arc, &sp)) continue;
+            if (NavMeshMath_CheckArcAgainstCircle(&ss, &arc, &sp)) continue;
             if (p->kind == 5) return 2.0f;
             return 100.0f;
         }
@@ -22178,6 +22220,7 @@ float QueryOwner::FUN_005c46e0(QueryObject* source, Arc arc, QueryObject* ignore
 }   // namespace f3m_005c46e0
 
 // @f3 0x005db4a0
+// name: medium confidence, the symbol link and a separate reading agree
 // The classes of the dynamic_cast are global and carry the game's names: their type descriptors are compared.
 // TESObjectCELL is the pack's own declaration; TESForm is only forward-declared there.
 class TESForm {
@@ -22187,7 +22230,7 @@ public:
 };
 namespace n5db4a0 {
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
-struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
+struct Heap { void* MemoryManager_Allocate(unsigned int size); void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 extern void* DAT_00e00d68;
 
@@ -22226,8 +22269,8 @@ struct InfoArray {
         capacity = 0;
         if (size) Grow(size);
     }
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     unsigned int FUN_005e5350();
     int Find(Info* info)
     {
@@ -22256,7 +22299,7 @@ template <class K, class V> struct PtrMap {
     MapItem<K, V>** table;
     unsigned int count;
     bool FUN_00bea7b0(K key, V& val);
-    void FUN_00880f70(K key, V val);
+    void NiTMapBase_SetAt_11(K key, V val);
 };
 // The lookup is a template member, so the original compiler saw its body too. With it visible the compiler knows
 // the address of the result variable is not kept, and the result then lives in a register with one stack home
@@ -22278,8 +22321,8 @@ bool PtrMap<K, V>::FUN_00bea7b0(K key, V& val)
 
 struct CellMap : PtrMap<void*, InfoArray*> {
     CellMap(unsigned int hashSize);
-    static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
+    static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct Owner {
     int unk00;
@@ -22294,13 +22337,13 @@ struct Owner {
     int unk24;
     int unk28;
     PtrMap<unsigned int, CellMap*> map;
-    void FUN_005db4a0(Info* info);
+    void NavMeshInfoMap_AddInfoToCellKeyMap(Info* info);
 };
 }
 
 // pdb: NavMeshInfoMap::AddInfoToCellKeyMap | NavMeshInfoMap.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apNavMeshInfo
-void n5db4a0::Owner::FUN_005db4a0(Info* info)
+void n5db4a0::Owner::NavMeshInfoMap_AddInfoToCellKeyMap(Info* info)
 {
     TESObjectCELL* cell = info->GetCell();
     void* key = cell ? cell : info->unk0c;
@@ -22316,12 +22359,12 @@ void n5db4a0::Owner::FUN_005db4a0(Info* info)
                 hashSize = 1009;
         }
         cells = new CellMap(hashSize);
-        map.FUN_00880f70(id, cells);
+        map.NiTMapBase_SetAt_11(id, cells);
     }
     InfoArray* array;
     if (!cells->FUN_00bea7b0(key, array)) {
         array = new InfoArray;
-        cells->FUN_00880f70(key, array);
+        cells->NiTMapBase_SetAt_11(key, array);
     }
     if (array->Find(info) == -1)
         array->Add(info);
@@ -22372,6 +22415,7 @@ float FUN_005dce20(const NiPoint3& point, const NiPoint3& start, const NiPoint3&
 }   // namespace f3m_005dce20
 
 // @f3 0x005d81b0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
@@ -22406,16 +22450,16 @@ struct NavMesh {
     int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38;
     NavTriangle* triangles;
-    void* FUN_005b8480();
-    void FUN_005bdc10(unsigned short triangle, Point* point, float range, float height, float* outZ);
-    unsigned* FUN_005be410(unsigned short triangle);
+    void* NavMesh_GetParentCell();
+    void NavMesh_ComputeTriangleZForLocation(unsigned short triangle, Point* point, float range, float height, float* outZ);
+    unsigned* NavMesh_GetClosedDoorInfoForTriangle(unsigned short triangle);
 };
 
 struct TriangleRef {
     NavMesh* mesh;
     unsigned short triangle;
     float centerX, centerY, centerZ;
-    void* Cell() { return mesh->FUN_005b8480(); }
+    void* Cell() { return mesh->NavMesh_GetParentCell(); }
     bool IsBlocked() { return mesh->triangles[triangle].IsBlocked(); }
 };
 
@@ -22548,7 +22592,7 @@ extern World* DAT_0107a0d8;
 extern const float DAT_00de7c24;
 extern const float DAT_00dfcd00;
 
-struct Heap { void FUN_0086ba60(void* p); };
+struct Heap { void MemoryManager_Deallocate(void* p); };
 extern Heap DAT_01090a78;
 
 struct ThreadObject {
@@ -22557,7 +22601,7 @@ struct ThreadObject {
     virtual void v02();
     virtual bool v03(unsigned long threadId);
 };
-extern "C" void* __cdecl FUN_00bce1f0(void);
+extern "C" void* __cdecl BSTaskletManager_QInstance(void);
 
 struct SearchNode;
 
@@ -22595,18 +22639,18 @@ struct PathSmoother {
 
     void FUN_005d7c70();
     void* FUN_005c6fb0(void* item, const SearchKey* key, float cost);
-    SearchNode* FUN_005d4880();
-    bool FUN_005c6180(SearchNode* node, PathArray* points, PathArray* other);
-    void FUN_005d7000();
-    bool FUN_005d73e0(EdgeArray* output);
+    SearchNode* PathSmootherPOVSearch_RunAStar();
+    bool AStarSearch_GetPathToNode(SearchNode* node, PathArray* points, PathArray* other);
+    void PathSmootherPOVSearch_CheckForLastNode();
+    bool PathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(EdgeArray* output);
     void FUN_005d5ef0(bool failed);
-    bool FUN_005d81b0(Request* request, TriangleArray* triangles, EdgeArray* edges, const Point* start,
+    bool PathSmootherPOVSearch_SmoothPath(Request* request, TriangleArray* triangles, EdgeArray* edges, const Point* start,
                       const Point* goal, Solution* solution, EdgeArray* output, int arg8);
 };
 
 // pdb: PathSmootherPOVSearch::SmoothPath | PathSmootherPOV.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apRequest, aTriSolution, aLinks, aStartLocation, aGoalLocation, apSolution, apBadNodeArray, apDetailedPathInfos
-bool PathSmoother::FUN_005d81b0(Request* request, TriangleArray* triangles, EdgeArray* edges, const Point* start,
+bool PathSmoother::PathSmootherPOVSearch_SmoothPath(Request* request, TriangleArray* triangles, EdgeArray* edges, const Point* start,
                                 const Point* goal, Solution* solution, EdgeArray* output, int arg8)
 {
     this->request = request;
@@ -22621,25 +22665,25 @@ bool PathSmoother::FUN_005d81b0(Request* request, TriangleArray* triangles, Edge
     bool startOk;
     if (triangles->data[0].Cell()) {
         c.z = triangles->data[0].centerZ;
-        startOk = c.z < DAT_0107a0d8->TES_GetWaterHeight(start, triangles->data[0].mesh->FUN_005b8480()) + 50.0;
+        startOk = c.z < DAT_0107a0d8->TES_GetWaterHeight(start, triangles->data[0].mesh->NavMesh_GetParentCell()) + 50.0;
     } else {
         startOk = true;
     }
     if (!startOk) {
         float height = startPos.z;
-        triangles->data[0].mesh->FUN_005bdc10(triangles->data[0].triangle, &startPos, DAT_00de7c24, DAT_00dfcd00, &height);
+        triangles->data[0].mesh->NavMesh_ComputeTriangleZForLocation(triangles->data[0].triangle, &startPos, DAT_00de7c24, DAT_00dfcd00, &height);
         startPos.z = height;
     }
 
     bool goalOk = false;
     if (!((unsigned)(request->flags5a & 2) > 0) && triangles->data[triangles->size - 1].Cell()) {
         c.z = triangles->data[triangles->size - 1].centerZ;
-        if (c.z < DAT_0107a0d8->TES_GetWaterHeight(goal, triangles->data[triangles->size - 1].mesh->FUN_005b8480()) + 50.0)
+        if (c.z < DAT_0107a0d8->TES_GetWaterHeight(goal, triangles->data[triangles->size - 1].mesh->NavMesh_GetParentCell()) + 50.0)
             goalOk = true;
     }
     if (!goalOk) {
         float height = goalPos.z;
-        triangles->data[triangles->size - 1].mesh->FUN_005bdc10(triangles->data[triangles->size - 1].triangle,
+        triangles->data[triangles->size - 1].mesh->NavMesh_ComputeTriangleZForLocation(triangles->data[triangles->size - 1].triangle,
                                                                  &goalPos, DAT_00de7c24, DAT_00dfcd00, &height);
         goalPos.z = height;
     }
@@ -22670,12 +22714,12 @@ bool PathSmoother::FUN_005d81b0(Request* request, TriangleArray* triangles, Edge
     path20cc.RemoveAll();
     path20dc.RemoveAll();
 
-    ThreadObject* object = static_cast<ThreadObject*>(FUN_00bce1f0());
+    ThreadObject* object = static_cast<ThreadObject*>(BSTaskletManager_QInstance());
     unsigned long threadId = GetCurrentThreadId();
     useBest = object->v03(threadId);
 
     bool found;
-    SearchNode* node = FUN_005d4880();
+    SearchNode* node = PathSmootherPOVSearch_RunAStar();
     if (node) {
         found = true;
     } else {
@@ -22683,16 +22727,16 @@ bool PathSmoother::FUN_005d81b0(Request* request, TriangleArray* triangles, Edge
         node = first;
     }
     if (node)
-        FUN_005c6180(node, &path20cc, &path20dc);
+        AStarSearch_GetPathToNode(node, &path20cc, &path20dc);
 
     // Written as a jump past the failure handling, not as a nested if: the nested form compiles to
     // the same instructions here but keeps the triangles parameter in ebx from the function entry
     // on. A guess at the source shape; only the register assignment tells the two apart.
     if (found)
         goto finish;
-    FUN_005d7000();
+    PathSmootherPOVSearch_CheckForLastNode();
     if (output) {
-        FUN_005d73e0(output);
+        PathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(output);
         if (path20cc.Last()->type == 0 || path20cc.Last()->type == 1)
             output->Add(path20cc.Last()->edge);
     }
@@ -22701,13 +22745,13 @@ finish:
 
     for (unsigned i = 0; i < triangles->size; ++i) {
         if (triangles->data[i].IsBlocked()) {
-            unsigned* value = triangles->data[i].mesh->FUN_005be410(triangles->data[i].triangle);
+            unsigned* value = triangles->data[i].mesh->NavMesh_GetClosedDoorInfoForTriangle(triangles->data[i].triangle);
             this->solution->points.Add(reinterpret_cast<void*>(*value));
         }
     }
 
     for (unsigned i = 0; i < array20b4.size; ++i)
-        DAT_01090a78.FUN_0086ba60(array20b4.data[i]);
+        DAT_01090a78.MemoryManager_Deallocate(array20b4.data[i]);
 
     return found;
 }
@@ -22715,7 +22759,7 @@ finish:
 }
 
 // @f3 0x005c50a0
-// Proposed name (inferred, medium confidence): NavMeshPOVSearch::CheckArcAgainstNavMesh2
+// name: inferred, medium confidence: NavMeshPOVSearch::CheckArcAgainstNavMesh2
 #include <math.h>
 extern const float DAT_00e00ea0,DAT_00e00ea4;
 namespace f3m_005c50a0 {
@@ -22847,11 +22891,11 @@ static Point3 ScaleAxisValues(float radius, float cosine, float sine)
 struct Search
 {
     bool FUN_005c4a10(const EdgeLocation& from, const Point3& target, EdgeLocation& hit);
-    bool FUN_005c50a0(const EdgeLocation& entry, const Ball& ball, Arc arc, EdgeLocation& result);
+    bool NavMeshPOVSearch_CheckArcAgainstNavMesh2(const EdgeLocation& entry, const Ball& ball, Arc arc, EdgeLocation& result);
 };
 
 // Walks around the ball along the arc in steps of 15 degrees, testing each chord against the mesh.
-bool Search::FUN_005c50a0(const EdgeLocation& entry, const Ball& ball, Arc arc, EdgeLocation& result)
+bool Search::NavMeshPOVSearch_CheckArcAgainstNavMesh2(const EdgeLocation& entry, const Ball& ball, Arc arc, EdgeLocation& result)
 {
     Angle step;
     step.Set(arc.dir == 0 ? DAT_00e00ea4 : DAT_00e00ea0);
@@ -22899,6 +22943,7 @@ bool Search::FUN_005c50a0(const EdgeLocation& entry, const Ball& ball, Arc arc, 
 }   // namespace f3m_005c50a0
 
 // @f3 0x005d2e50
+// name: medium confidence, the symbol link and a separate reading agree
 #include <math.h>
 extern const float DAT_00e00ea0;
 extern const float DAT_00e00ea4;
@@ -22954,8 +22999,8 @@ struct Loc
 
 struct Pather
 {
-    bool FUN_005d2160(Loc& loc, const Vec3& pos, Loc& result, float& dist);
-    bool FUN_005d2e50(const Loc* start, const Sphere* sph, Vec2 from, Vec2 to, int reverse, Loc* out);
+    bool PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(Loc& loc, const Vec3& pos, Loc& result, float& dist);
+    bool PathSmootherPOVSearch_CheckArcAgainstNavMesh(const Loc* start, const Sphere* sph, Vec2 from, Vec2 to, int reverse, Loc* out);
 };
 
 inline Vec2 Rotate(const Vec2& v, const Vec2& rot)
@@ -22979,7 +23024,7 @@ inline Vec3 Scale(const Vec2& v, float f)
 // point on the rim, and finishes with the point along 'to'.  The last query result is always copied to 'out'.
 // pdb: PathSmootherPOVSearch::CheckArcAgainstNavMesh | PathSmootherPOV.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aEntryLocation, aSphere, aArc, apReturnLocation
-bool Pather::FUN_005d2e50(const Loc* start, const Sphere* sph, Vec2 from, Vec2 to, int reverse, Loc* out)
+bool Pather::PathSmootherPOVSearch_CheckArcAgainstNavMesh(const Loc* start, const Sphere* sph, Vec2 from, Vec2 to, int reverse, Loc* out)
 {
     float angle = reverse == 0 ? DAT_00e00ea4 : DAT_00e00ea0;
     Vec2 rot(cosf(angle), sinf(angle));
@@ -23005,7 +23050,7 @@ bool Pather::FUN_005d2e50(const Loc* start, const Sphere* sph, Vec2 from, Vec2 t
         if (!Relative(*origin, dir).FUN_005c42b0(Relative(*origin, *limit)) || i >= 24)
             break;
         loc.unk08 = -1;
-        if (!FUN_005d2160(loc, pos, result, dist)) {
+        if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(loc, pos, result, dist)) {
             *out = result;
             return false;
         }
@@ -23022,7 +23067,7 @@ bool Pather::FUN_005d2e50(const Loc* start, const Sphere* sph, Vec2 from, Vec2 t
     loc.unk08 = -1;
     Vec2 t(to.x, to.y);
     Vec3 off3 = Scale(t, sph->radius);
-    if (!FUN_005d2160(loc, Vec3(sph->center.x + off3.x, sph->center.y + off3.y, sph->center.z + 0.0), result, dist)) {
+    if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(loc, Vec3(sph->center.x + off3.x, sph->center.y + off3.y, sph->center.z + 0.0), result, dist)) {
         *out = result;
         return false;
     }
@@ -23043,11 +23088,11 @@ struct AirPoint3 {
  AirPoint3 operator+(const AirPoint3& b) const {AirPoint3 r=*this; r.x+=b.x;r.y+=b.y;r.z+=b.z;return r;}
  AirPoint3 operator*(float b) const {AirPoint3 r=*this; r.x*=b;r.y*=b;r.z*=b;return r;}
  float dot(const AirPoint3& b) const {float r=y*b.y+x*b.x+z*b.z;return r;}   // named result: see the note at NavMeshSearchSLPoint_IsGoalNode
- float FUN_00457910();   // NiPoint3_UnitizeGetLength: Unitize (normalise in place, return the length)
+ float NiPoint3_UnitizeGetLength_2();   // NiPoint3_UnitizeGetLength: Unitize (normalise in place, return the length)
 };
-// The callee body is visible: with it the compiler sees that temp.FUN_00457910() does not let
+// The callee body is visible: with it the compiler sees that temp.NiPoint3_UnitizeGetLength_2() does not let
 // temp escape, which puts temp in the stack slot of d and start in its own slot, as in the original.
-float AirPoint3::FUN_00457910() {
+float AirPoint3::NiPoint3_UnitizeGetLength_2() {
  float len=length();
  if(len>1e-06f){float recip=1.0f/len;x*=recip;y*=recip;z*=recip;}
  else{x=0.0f;y=0.0f;z=0.0f;len=0.0f;}
@@ -23073,8 +23118,8 @@ struct QueryMesh {
  AirPoint3& GetVertexR(unsigned short i){return vertices[i];}
  const AirPoint3* GetVertexP(unsigned short i){return &vertices[i];}
  unsigned short GetIdx(unsigned short t){return triangles[t].a;}
- void FUN_005bd850(unsigned short triangle,AirPoint3* out);
- void FUN_005b89e0(unsigned short triangle,AirPoint3** a,AirPoint3** b,AirPoint3** c);
+ void NavMesh_GetCircumCenter2D(unsigned short triangle,AirPoint3* out);
+ void NavMesh_GetTriangleVertices(unsigned short triangle,AirPoint3** a,AirPoint3** b,AirPoint3** c);
 };
 struct QueryInput {unsigned int unk00,unk04;QueryMesh* mesh;unsigned short triangle;unsigned short unk0e;AirPoint3 point;};
 struct QueryVolume {
@@ -23082,7 +23127,7 @@ struct QueryVolume {
  unsigned int unk20b4,unk20b8,unk20bc,unk20c0,unk20c4,unk20c8;
  AirPoint3 hit, axis, origin;
  float innerRadius,outerRadius,unk20f8,spacing;
- bool FUN_005d0f30(AirPoint3* point,AirPoint3* center,QueryMesh* mesh,AirPoint3* hit);
+ bool NavMeshSearchSLPoint_CheckPointOnGoalCircle(AirPoint3* point,AirPoint3* center,QueryMesh* mesh,AirPoint3* hit);
  bool NavMeshSearchSLPoint_IsGoalNode(QueryInput* input);
 };
 // Guess at the source: the named results (found, wide, the point reference, r in dot, v in GetVertexV) emit no
@@ -23096,7 +23141,7 @@ bool QueryVolume::NavMeshSearchSLPoint_IsGoalNode(QueryInput* input) {
  AirPoint3 c; c=center;
  AirPoint3 d;d=c;
  AirPoint3 tc;
- mesh->FUN_005bd850(tri,&tc);
+ mesh->NavMesh_GetCircumCenter2D(tri,&tc);
  d.x-=tc.x;d.y-=tc.y;
  float planar=d.y*d.y+d.x*d.x;
  d=mesh->GetVertexV((unsigned short)mesh->triangles[(unsigned short)tri].a);
@@ -23107,11 +23152,11 @@ bool QueryVolume::NavMeshSearchSLPoint_IsGoalNode(QueryInput* input) {
  float innerBound=innerRadius-radius;
  if(innerBound>0.0f && innerBound*innerBound>planar)return false;
  {const AirPoint3& point=input->point; AirPoint3 p(point.x,point.y,point.z);
- bool found=FUN_005d0f30(&p,&c,mesh,&out); if(found){hit=out;return true;}}
+ bool found=NavMeshSearchSLPoint_CheckPointOnGoalCircle(&p,&c,mesh,&out); if(found){hit=out;return true;}}
  bool wide=radius>spacing; if(!wide)return false;
  {
  AirPoint3* vertices[3];
- mesh->FUN_005b89e0(tri,&vertices[0],&vertices[1],&vertices[2]);
+ mesh->NavMesh_GetTriangleVertices(tri,&vertices[0],&vertices[1],&vertices[2]);
  d=*vertices[0];d.x-=c.x;d.y-=c.y;d.z-=c.z;
  float low,high;
  low=high=d.dot(axis);
@@ -23126,7 +23171,7 @@ bool QueryVolume::NavMeshSearchSLPoint_IsGoalNode(QueryInput* input) {
  AirPoint3 end;
  EndPoint(end,origin,axis,high);
  AirPoint3 temp=end-start;
- float length=temp.FUN_00457910();
+ float length=temp.NiPoint3_UnitizeGetLength_2();
  float count=(float)ceil((float)(length/spacing));
  int n=(int)count;
  float step=length/count;
@@ -23135,7 +23180,7 @@ bool QueryVolume::NavMeshSearchSLPoint_IsGoalNode(QueryInput* input) {
   AirPoint3 scaled;ScalePoint(scaled,temp,t);
   AirPoint3 sample=scaled;
   sample.x+=start.x;sample.y+=start.y;sample.z+=start.z;
-  if(FUN_005d0f30(&sample,&c,mesh,&out)){hit=out;return true;}
+  if(NavMeshSearchSLPoint_CheckPointOnGoalCircle(&sample,&c,mesh,&out)){hit=out;return true;}
   t=t+step;
  }
  }
@@ -23149,7 +23194,7 @@ return false;
 #include <intrin.h>
 #include <malloc.h>
 namespace Z5da410 {
-struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
+struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 extern unsigned DAT_01179af4;
 struct ThreadData {
  unsigned unk000;
@@ -23327,7 +23372,7 @@ struct Context {
  ~Context(){TLSData.tag=oldTag;}
 };
 
-struct File:EndianFile {unsigned char TESFile_GetTESForm();int TESFile_GetTESChunk();void FUN_00447d60(void*,unsigned);bool TESFile_NextChunk();};
+struct File:EndianFile {unsigned char TESFile_GetTESForm();int TESFile_GetTESChunk();void TESFile_GetChunkData_2(void*,unsigned);bool TESFile_NextChunk();};
 struct Array {void* table;void* data;unsigned count,capacity;void*& GetAt(unsigned i) const {return ((void**)data)[i];} void SetAt(unsigned i,void* const& p){((void**)data)[i]=p;} void FUN_00602700(Array*);};
 extern char DAT_00e00d68[],DAT_00dd8fd0[];
 extern void (__thiscall *DAT_00e00d70)(Array*,void*);
@@ -23346,7 +23391,7 @@ struct Bounds {
  void IncRefCount(){InterlockedIncrement(&ref.refs);}
  void DecRefCount(){ref.DecRefCount();}
 };
-void __cdecl FUN_005b87d0(NiPointer<Bounds>*,Bounds*);
+void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<Bounds>*,Bounds*);
 struct FUN_005d8be0;
 struct Link {unsigned unk00,unk04,unk08;FUN_005d8be0* parent;FUN_005d8be0* GetParent()const{return parent;}};
 struct FUN_005d8be0 {
@@ -23354,27 +23399,27 @@ struct FUN_005d8be0 {
  Array connected,preferred,doors;
  Bounds* location;void* bounds;Bounds* GetLocation()const{return location;}
  FUN_005d8be0();
- void FUN_005d8c80();
- ~FUN_005d8be0(){FUN_005d8c80();}
- static void* operator new(unsigned n) throw(){return DAT_01090a78.FUN_0086b930(n);}
- static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
- void FUN_005d8840(void*,File*,int);
- void FUN_005d8d70(void*,File*,int);
- void FUN_005d9080(FUN_005d8be0*);
+ void NavMeshInfo_Destructor();
+ ~FUN_005d8be0(){NavMeshInfo_Destructor();}
+ static void* operator new(unsigned n) throw(){return DAT_01090a78.MemoryManager_Allocate(n);}
+ static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
+ void NavMeshInfo_SetFromInfoChunk(void*,File*,int);
+ void NavMeshInfo_SetFromPortalChunk(void*,File*,int);
+ void NavMeshInfo_CopyTo(FUN_005d8be0*);
  void FUN_005d89b0(Bounds*);
 };
 struct Node {Node* next;unsigned key;FUN_005d8be0* value;};
 struct Map {
  virtual void v00(); virtual unsigned Hash(unsigned); virtual bool IsKeysEqual(unsigned,unsigned); unsigned count;Node** data;unsigned unk0c;
  Node* Begin(){for(unsigned i=0;i<count;++i)if(data[i])return data[i];return 0;}
- void FUN_0089a5d0(Node**,unsigned*,FUN_005d8be0**);
+ void NiTMapBase_GetNext_7(Node**,unsigned*,FUN_005d8be0**);
  // NiTMapBase::GetAt: a template defined in a header, so its body is visible to the caller (the out-value does not escape)
  bool FUN_00bea7b0(unsigned key,FUN_005d8be0*& value){unsigned index=Hash(key);Node* item=data[index];while(item){if(IsKeysEqual(key,item->key)){value=item->value;return true;}item=item->next;}return false;}
- void FUN_00880f70(unsigned,FUN_005d8be0*);
+ void NiTMapBase_SetAt_11(unsigned,FUN_005d8be0*);
  // inline lookup returning the found info or 0 (like NavMeshInfoMap::GetNavMeshInfo); the returned pointer takes no scratch-register turn
  FUN_005d8be0* Lookup(unsigned id){FUN_005d8be0* v;if(FUN_00bea7b0(id,v))return v;return 0;}
 };
-void Map::FUN_0089a5d0(Node** cursor,unsigned* key,FUN_005d8be0** value) {
+void Map::NiTMapBase_GetNext_7(Node** cursor,unsigned* key,FUN_005d8be0** value) {
  Node* entry=*cursor; *key=entry->key; *value=entry->value;
  if(entry->next) {*cursor=entry->next; return;}
  unsigned bucket=Hash(entry->key)+1;
@@ -23463,18 +23508,18 @@ struct Owner {
  virtual void SetEditorID(const char*);
  unsigned unk04,unk08,unk0c,unk10,unk14;bool oldVersion;unsigned char unk19,unk1a,unk1b;
  Map map;unsigned unk2c,unk30,unk34,unk38;bool dirty;
- void FUN_00454410(File*);
- bool FUN_005da410(File*);
+ void TESForm_LoadForm_2(File*);
+ bool NavMeshInfoMap_Load(File*);
 };
 // pdb: NavMeshInfoMap::Load | NavMeshInfoMap.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Owner::FUN_005da410(File* file){
+bool Owner::NavMeshInfoMap_Load(File* file){
  Context context(0x2e);
  if(dirty){
   Node* cursor=map.Begin();
   while(cursor){
    unsigned key;FUN_005d8be0* info;
-   map.FUN_0089a5d0(&cursor,&key,&info);
+   map.NiTMapBase_GetNext_7(&cursor,&key,&info);
    FUN_005d8be0* record=info;
    for(unsigned i=0;i<record->doors.count;++i){
     record->doors.SetAt(i,((Link*)record->doors.GetAt(i))->parent);
@@ -23483,9 +23528,9 @@ bool Owner::FUN_005da410(File* file){
   dirty=false;
  }
  int capacity=0x9b0;
- void* buffer=DAT_01090a78.FUN_0086b930(capacity);
+ void* buffer=DAT_01090a78.MemoryManager_Allocate(capacity);
  if(file->TESFile_GetTESForm()!=0x38)return false;
- FUN_00454410(file);
+ TESForm_LoadForm_2(file);
  int version=1;
  FUN_005d8be0* connection;
  do{
@@ -23493,34 +23538,34 @@ bool Owner::FUN_005da410(File* file){
   case 0x444e424f:ReadBounds(file);break;
   case 0x44494445:{
    char* id=(char*)_alloca(file->unk25C);
-   file->FUN_00447d60(id,0x200);SetEditorID(id);break;
+   file->TESFile_GetChunkData_2(id,0x200);SetEditorID(id);break;
   }
   case 0x4943564e:{
    int bytes=file->unk25C;
-   if(bytes>capacity){DAT_01090a78.FUN_0086ba60(buffer);capacity=bytes;buffer=DAT_01090a78.FUN_0086b930(bytes);}
-   file->FUN_00447d60(buffer,bytes);
+   if(bytes>capacity){DAT_01090a78.MemoryManager_Deallocate(buffer);capacity=bytes;buffer=DAT_01090a78.MemoryManager_Allocate(bytes);}
+   file->TESFile_GetChunkData_2(buffer,bytes);
    unsigned id=*(unsigned*)buffer;
    if(file->swapWords)id=_byteswap_ulong(id);
    TESForm_AddCompileIndex(&id,file);
    if(!map.FUN_00bea7b0(id,connection))return false;
-   if(version>=5)connection->FUN_005d8d70((unsigned*)buffer+1,file,version);
+   if(version>=5)connection->NavMeshInfo_SetFromPortalChunk((unsigned*)buffer+1,file,version);
    break;
   }
   case 0x5245564e:
-   file->FUN_00447d60(&version,0);
+   file->TESFile_GetChunkData_2(&version,0);
    if(file->swapWords)version=_byteswap_ulong(version);
    if(version<5)oldVersion=true;
    break;
   case 0x494d564e:{
    int bytes=file->unk25C;
-   if(bytes>capacity){DAT_01090a78.FUN_0086ba60(buffer);capacity=bytes;buffer=DAT_01090a78.FUN_0086b930(bytes);}
-   file->FUN_00447d60(buffer,bytes);
+   if(bytes>capacity){DAT_01090a78.MemoryManager_Deallocate(buffer);capacity=bytes;buffer=DAT_01090a78.MemoryManager_Allocate(bytes);}
+   file->TESFile_GetChunkData_2(buffer,bytes);
    FUN_005d8be0* info=new FUN_005d8be0;
-   info->FUN_005d8840(buffer,file,version);
+   info->NavMeshInfo_SetFromInfoChunk(buffer,file,version);
    FUN_005d8be0* target=map.Lookup(info->id);
    if(target){
      NiPointer<Bounds> preserved;
-     FUN_005b87d0(&preserved,target->location);
+     NavMeshPtr_MakeNavMeshPtr(&preserved,target->location);
      bool hadLocation=target->location!=0;
      TempArray connected,preferred;DoorArray doors;
      Array* connectedMember=&target->connected;
@@ -23529,18 +23574,18 @@ bool Owner::FUN_005da410(File* file){
      preferredMember->FUN_00602700(&preferred);
      Array* doorsMember=&target->doors;
      doorsMember->FUN_00602700(&doors);
-     info->FUN_005d9080(target);
+     info->NavMeshInfo_CopyTo(target);
      if(hadLocation)target->FUN_005d89b0(preserved);
      connected.FUN_00602700(connectedMember);
      preferred.FUN_00602700(preferredMember);
      doors.FUN_00602700(doorsMember);
      delete info;
-   }else map.FUN_00880f70(info->id,info);
+   }else map.NiTMapBase_SetAt_11(info->id,info);
    break;
   }
   }
  }while(file->TESFile_NextChunk());
- DAT_01090a78.FUN_0086ba60(buffer);
+ DAT_01090a78.MemoryManager_Deallocate(buffer);
  return true;
 }
 }
@@ -23550,7 +23595,7 @@ bool Owner::FUN_005da410(File* file){
 #include <new>
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 void* __cdecl FUN_0089eb90(unsigned int);
-void __cdecl FUN_0089ecc0(void*);
+void __cdecl NiSystemDesc_ShutdownSystemDesc(void*);
 struct PointZ { float x,y,z; PointZ() {} PointZ(float a, float b, float c) : x(a), y(b), z(c) {} PointZ operator-(const PointZ& b) const { return PointZ(x - b.x, y - b.y, z - b.z); }  };
 
 struct UpdateZ { float time; bool a,b,c,d,e; UpdateZ():time(0),a(false),b(false),c(false),d(false),e(false){} };
@@ -23615,9 +23660,9 @@ virtual void slotd8();
 long refs; unsigned int unk0008; unsigned int unk000c; unsigned int unk0010; unsigned int unk0014; unsigned int unk0018; unsigned int unk001c; unsigned int unk0020; unsigned int unk0024; unsigned int unk0028; unsigned int unk002c; unsigned int unk0030; unsigned int unk0034; unsigned int unk0038; unsigned int unk003c; unsigned int unk0040; unsigned int unk0044; unsigned int unk0048; unsigned int unk004c; unsigned int unk0050; unsigned int unk0054; PointZ position;   unsigned int unk0064; unsigned int unk0068; unsigned int unk006c; unsigned int unk0070; unsigned int unk0074; unsigned int unk0078; unsigned int unk007c; unsigned int unk0080; unsigned int unk0084; unsigned int unk0088; unsigned int unk008c; unsigned int unk0090; unsigned int unk0094; unsigned int unk0098; unsigned int unk009c; unsigned int unk00a0; unsigned int unk00a4; unsigned int unk00a8;
  NiNode(unsigned short); void DecRef(){ if(InterlockedDecrement(&refs)==0) destroy(); } void IncRef(){ InterlockedIncrement(&refs); }
  static void* operator new(unsigned int n) { return FUN_0089eb90(n); }
- static void operator delete(void* p) { FUN_0089ecc0(p); }
+ static void operator delete(void* p) { NiSystemDesc_ShutdownSystemDesc(p); }
  void FUN_00606df0(); void FUN_008268a0(); void FUN_008264c0(UpdateZ*);
- void FUN_004236f0(void*);
+ void NiAVObject_AttachProperty(void*);
 };
 struct RefZ { NiNode* p; RefZ(NiNode* v):p(v) { if(p)InterlockedIncrement(&p->refs); } ~RefZ() { if(p && !InterlockedDecrement(&p->refs))p->destroy(); }
  void assign(NiNode* v) { if(p!=v) {if(p) p->DecRef();p=v;if(p)p->IncRef();} }
@@ -23627,27 +23672,27 @@ unsigned int unk0004; unsigned int unk0008; unsigned int unk000c; unsigned int u
  NiProperty();
 };
 struct NiAlphaProperty : NiProperty { unsigned short flags; unsigned char threshold;
- NiAlphaProperty():flags(0xec),threshold(0){} static void* operator new(unsigned n){return FUN_0089eb90(n);} static void operator delete(void* p){FUN_0089ecc0(p);}
+ NiAlphaProperty():flags(0xec),threshold(0){} static void* operator new(unsigned n){return FUN_0089eb90(n);} static void operator delete(void* p){NiSystemDesc_ShutdownSystemDesc(p);}
 };
-struct HeapZ { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
+struct HeapZ { void* MemoryManager_Allocate(unsigned); void MemoryManager_Deallocate(void*); };
 struct EndpointZ { unsigned type; PointZ pos; float radius;
 unsigned int unk0014; unsigned int unk0018; unsigned int unk001c; unsigned int unk0020; unsigned int unk0024; unsigned int unk0028; unsigned int unk002c;
  struct ReleaseZ* object; unsigned short id; unsigned short unk36;
- EndpointZ(); static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);} static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}
+ EndpointZ(); static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);} static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}
 };
 struct ReleaseZ { virtual ~ReleaseZ(); };
 struct GroupZ { unsigned unk00; EndpointZ** data; unsigned count,capacity; unsigned FUN_005e5350(); EndpointZ*& GetAt(unsigned k){ return data[k]; } EndpointZ* const& GetC(unsigned k) const { return data[k]; } };
-struct CellZ { unsigned unk0000; unsigned unk0004; unsigned unk0008; unsigned unk000c; unsigned unk0010; unsigned unk0014; unsigned unk0018; unsigned unk001c; unsigned unk0020; unsigned unk0024; unsigned unk0028; unsigned unk002c; unsigned unk0030; unsigned unk0034; unsigned unk0038; unsigned unk003c; unsigned unk0040; unsigned unk0044; unsigned unk0048; unsigned unk004c; unsigned unk0050; unsigned unk0054; unsigned unk0058; unsigned unk005c; unsigned unk0060; unsigned unk0064; unsigned unk0068; unsigned unk006c; unsigned unk0070; unsigned unk0074; unsigned unk0078; unsigned unk007c; unsigned unk0080; unsigned unk0084; unsigned unk0088; unsigned unk008c; unsigned unk0090; unsigned unk0094; unsigned unk0098; unsigned unk009c; unsigned unk00a0; unsigned unk00a4; unsigned unk00a8; unsigned unk00ac; unsigned unk00b0; unsigned unk00b4; unsigned unk00b8; unsigned unk00bc; unsigned unk00c0; unsigned unk00c4; unsigned unk00c8; unsigned unk00cc; unsigned unk00d0; unsigned unk00d4; unsigned unk00d8; unsigned unk00dc; unsigned unk00e0; unsigned unk00e4; unsigned unk00e8; unsigned unk00ec; unsigned unk00f0; unsigned unk00f4; unsigned unk00f8; unsigned unk00fc; unsigned unk0100; void* value104; __declspec(noinline) void* FUN_005b84c0() { return value104; } };
+struct CellZ { unsigned unk0000; unsigned unk0004; unsigned unk0008; unsigned unk000c; unsigned unk0010; unsigned unk0014; unsigned unk0018; unsigned unk001c; unsigned unk0020; unsigned unk0024; unsigned unk0028; unsigned unk002c; unsigned unk0030; unsigned unk0034; unsigned unk0038; unsigned unk003c; unsigned unk0040; unsigned unk0044; unsigned unk0048; unsigned unk004c; unsigned unk0050; unsigned unk0054; unsigned unk0058; unsigned unk005c; unsigned unk0060; unsigned unk0064; unsigned unk0068; unsigned unk006c; unsigned unk0070; unsigned unk0074; unsigned unk0078; unsigned unk007c; unsigned unk0080; unsigned unk0084; unsigned unk0088; unsigned unk008c; unsigned unk0090; unsigned unk0094; unsigned unk0098; unsigned unk009c; unsigned unk00a0; unsigned unk00a4; unsigned unk00a8; unsigned unk00ac; unsigned unk00b0; unsigned unk00b4; unsigned unk00b8; unsigned unk00bc; unsigned unk00c0; unsigned unk00c4; unsigned unk00c8; unsigned unk00cc; unsigned unk00d0; unsigned unk00d4; unsigned unk00d8; unsigned unk00dc; unsigned unk00e0; unsigned unk00e4; unsigned unk00e8; unsigned unk00ec; unsigned unk00f0; unsigned unk00f4; unsigned unk00f8; unsigned unk00fc; unsigned unk0100; void* value104; __declspec(noinline) void* NavMesh_GetNavMeshInfo() { return value104; } };
 struct FUN_005fc4d0 { unsigned unk00; PointZ pos; 
 unsigned int unk0010; unsigned int unk0014; unsigned int unk0018; unsigned int unk001c; unsigned int unk0020; unsigned int unk0024;
- void FUN_005fc480(FUN_005fc4d0*); void FUN_005fda30(int); bool FUN_005fc750();
+ void FUN_005fc480(FUN_005fc4d0*); void PathingLocation_ResolveNavMeshInfo(int); bool FUN_005fc750();
  FUN_005fc4d0(PointZ*,void*); ~FUN_005fc4d0(){ unk00=0; }
 };
 struct TransitionZ {
 unsigned int unk0000; unsigned int unk0004; unsigned int unk0008; unsigned int unk000c; struct CellZ* cell1; unsigned int unk0014; unsigned int unk0018; PointZ position1;   CellZ* cell2; unsigned int unk002c; unsigned int unk0030; PointZ position2;  
 };
 
-struct OutZ { OutZ(FUN_005fc4d0* p, void* c) { FUN_00600920(p,c); } void FUN_00600920(FUN_005fc4d0*,void*); unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; };
+struct OutZ { OutZ(FUN_005fc4d0* p, void* c) { PathingNode_Constructor_2(p,c); } void PathingNode_Constructor_2(FUN_005fc4d0*,void*); unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; };
 struct ArrayZ { virtual void slot0(); virtual OutZ* allocate(unsigned); OutZ* data; unsigned count,capacity;
  void FUN_005c4fa0(unsigned,unsigned);
  OutZ& GetAt(const unsigned& k){ return data[k]; } unsigned append() { if(count==capacity) { if(!capacity) {data=allocate(4);capacity=4;} else {unsigned n=capacity>0x400?capacity+0x400:capacity*2;FUN_005c4fa0(n,count);capacity=n;} } ++count;return count-1; }
@@ -23665,11 +23710,11 @@ extern float DAT_00e00f1c;
 extern double DAT_00dbe5e0;
 namespace Sol61Local { extern PointZ DAT_0108ec68; }
 struct SceneZ { bool FUN_00606df0(RefZ*,bool); };
-SceneZ* __cdecl FUN_0044f4b0();
+SceneZ* __cdecl PathManager_QInstance();
 NiNode* __cdecl BSTestObjects_CreateSphere(float,int,int,ColorZ*);
-void __cdecl FUN_0047acf0(NiNode*);
-void __cdecl FUN_00ade300(NiNode*,int,int);
-ThreadZ* __cdecl FUN_00bce1f0();
+void __cdecl AddNoLightingPropertyRecurse(NiNode*);
+void __cdecl BSShaderManager_PrepareObject(NiNode*,int,int);
+ThreadZ* __cdecl BSTaskletManager_QInstance();
 struct PathZ {
 unsigned int unk0000; unsigned int unk0004; unsigned int unk0008; unsigned int unk000c; unsigned int unk0010; unsigned int unk0014; unsigned int unk0018; unsigned int unk001c; unsigned int unk0020; unsigned int unk0024; unsigned int unk0028; unsigned int unk002c; unsigned int unk0030; unsigned int unk0034; unsigned int unk0038; unsigned int unk003c; unsigned int unk0040; unsigned int unk0044; unsigned int unk0048; unsigned int unk004c; unsigned int unk0050; unsigned int unk0054; unsigned int unk0058; unsigned int unk005c; unsigned int unk0060; unsigned int unk0064; unsigned int unk0068; unsigned int unk006c; unsigned int unk0070; unsigned int unk0074; unsigned int unk0078; unsigned int unk007c; unsigned int unk0080; unsigned int unk0084; unsigned int unk0088; unsigned int unk008c; unsigned int unk0090; unsigned int unk0094; unsigned int unk0098; unsigned int unk009c; unsigned int unk00a0; unsigned int unk00a4; unsigned int unk00a8; unsigned int unk00ac; unsigned int unk00b0; unsigned int unk00b4; unsigned int unk00b8; unsigned int unk00bc; unsigned int unk00c0; unsigned int unk00c4; unsigned int unk00c8; unsigned int unk00cc; unsigned int unk00d0; unsigned int unk00d4; unsigned int unk00d8; unsigned int unk00dc; unsigned int unk00e0; unsigned int unk00e4; unsigned int unk00e8; unsigned int unk00ec; unsigned int unk00f0; unsigned int unk00f4; unsigned int unk00f8; unsigned int unk00fc; unsigned int unk0100; unsigned int unk0104; unsigned int unk0108; unsigned int unk010c; unsigned int unk0110; unsigned int unk0114; unsigned int unk0118; unsigned int unk011c; unsigned int unk0120; unsigned int unk0124; unsigned int unk0128; unsigned int unk012c; unsigned int unk0130; unsigned int unk0134; unsigned int unk0138; unsigned int unk013c; unsigned int unk0140; unsigned int unk0144; unsigned int unk0148; unsigned int unk014c; unsigned int unk0150; unsigned int unk0154; unsigned int unk0158; unsigned int unk015c; unsigned int unk0160; unsigned int unk0164; unsigned int unk0168; unsigned int unk016c; unsigned int unk0170; unsigned int unk0174; unsigned int unk0178; unsigned int unk017c; unsigned int unk0180; unsigned int unk0184; unsigned int unk0188; unsigned int unk018c; unsigned int unk0190; unsigned int unk0194; unsigned int unk0198; unsigned int unk019c; unsigned int unk01a0; unsigned int unk01a4; unsigned int unk01a8; unsigned int unk01ac; unsigned int unk01b0; unsigned int unk01b4; unsigned int unk01b8; unsigned int unk01bc; unsigned int unk01c0; unsigned int unk01c4; unsigned int unk01c8; unsigned int unk01cc; unsigned int unk01d0; unsigned int unk01d4; unsigned int unk01d8; unsigned int unk01dc; unsigned int unk01e0; unsigned int unk01e4; unsigned int unk01e8; unsigned int unk01ec; unsigned int unk01f0; unsigned int unk01f4; unsigned int unk01f8; unsigned int unk01fc; unsigned int unk0200; unsigned int unk0204; unsigned int unk0208; unsigned int unk020c; unsigned int unk0210; unsigned int unk0214; unsigned int unk0218; unsigned int unk021c; unsigned int unk0220; unsigned int unk0224; unsigned int unk0228; unsigned int unk022c; unsigned int unk0230; unsigned int unk0234; unsigned int unk0238; unsigned int unk023c; unsigned int unk0240; unsigned int unk0244; unsigned int unk0248; unsigned int unk024c; unsigned int unk0250; unsigned int unk0254; unsigned int unk0258; unsigned int unk025c; unsigned int unk0260; unsigned int unk0264; unsigned int unk0268; unsigned int unk026c; unsigned int unk0270; unsigned int unk0274; unsigned int unk0278; unsigned int unk027c; unsigned int unk0280; unsigned int unk0284; unsigned int unk0288; unsigned int unk028c; unsigned int unk0290; unsigned int unk0294; unsigned int unk0298; unsigned int unk029c; unsigned int unk02a0; unsigned int unk02a4; unsigned int unk02a8; unsigned int unk02ac; unsigned int unk02b0; unsigned int unk02b4; unsigned int unk02b8; unsigned int unk02bc; unsigned int unk02c0; unsigned int unk02c4; unsigned int unk02c8; unsigned int unk02cc; unsigned int unk02d0; unsigned int unk02d4; unsigned int unk02d8; unsigned int unk02dc; unsigned int unk02e0; unsigned int unk02e4; unsigned int unk02e8; unsigned int unk02ec; unsigned int unk02f0; unsigned int unk02f4; unsigned int unk02f8; unsigned int unk02fc; unsigned int unk0300; unsigned int unk0304; unsigned int unk0308; unsigned int unk030c; unsigned int unk0310; unsigned int unk0314; unsigned int unk0318; unsigned int unk031c; unsigned int unk0320; unsigned int unk0324; unsigned int unk0328; unsigned int unk032c; unsigned int unk0330; unsigned int unk0334; unsigned int unk0338; unsigned int unk033c; unsigned int unk0340; unsigned int unk0344; unsigned int unk0348; unsigned int unk034c; unsigned int unk0350; unsigned int unk0354; unsigned int unk0358; unsigned int unk035c; unsigned int unk0360; unsigned int unk0364; unsigned int unk0368; unsigned int unk036c; unsigned int unk0370; unsigned int unk0374; unsigned int unk0378; unsigned int unk037c; unsigned int unk0380; unsigned int unk0384; unsigned int unk0388; unsigned int unk038c; unsigned int unk0390; unsigned int unk0394; unsigned int unk0398; unsigned int unk039c; unsigned int unk03a0; unsigned int unk03a4; unsigned int unk03a8; unsigned int unk03ac; unsigned int unk03b0; unsigned int unk03b4; unsigned int unk03b8; unsigned int unk03bc; unsigned int unk03c0; unsigned int unk03c4; unsigned int unk03c8; unsigned int unk03cc; unsigned int unk03d0; unsigned int unk03d4; unsigned int unk03d8; unsigned int unk03dc; unsigned int unk03e0; unsigned int unk03e4; unsigned int unk03e8; unsigned int unk03ec; unsigned int unk03f0; unsigned int unk03f4; unsigned int unk03f8; unsigned int unk03fc; unsigned int unk0400; unsigned int unk0404; unsigned int unk0408; unsigned int unk040c; unsigned int unk0410; unsigned int unk0414; unsigned int unk0418; unsigned int unk041c; unsigned int unk0420; unsigned int unk0424; unsigned int unk0428; unsigned int unk042c; unsigned int unk0430; unsigned int unk0434; unsigned int unk0438; unsigned int unk043c; unsigned int unk0440; unsigned int unk0444; unsigned int unk0448; unsigned int unk044c; unsigned int unk0450; unsigned int unk0454; unsigned int unk0458; unsigned int unk045c; unsigned int unk0460; unsigned int unk0464; unsigned int unk0468; unsigned int unk046c; unsigned int unk0470; unsigned int unk0474; unsigned int unk0478; unsigned int unk047c; unsigned int unk0480; unsigned int unk0484; unsigned int unk0488; unsigned int unk048c; unsigned int unk0490; unsigned int unk0494; unsigned int unk0498; unsigned int unk049c; unsigned int unk04a0; unsigned int unk04a4; unsigned int unk04a8; unsigned int unk04ac; unsigned int unk04b0; unsigned int unk04b4; unsigned int unk04b8; unsigned int unk04bc; unsigned int unk04c0; unsigned int unk04c4; unsigned int unk04c8; unsigned int unk04cc; unsigned int unk04d0; unsigned int unk04d4; unsigned int unk04d8; unsigned int unk04dc; unsigned int unk04e0; unsigned int unk04e4; unsigned int unk04e8; unsigned int unk04ec; unsigned int unk04f0; unsigned int unk04f4; unsigned int unk04f8; unsigned int unk04fc; unsigned int unk0500; unsigned int unk0504; unsigned int unk0508; unsigned int unk050c; unsigned int unk0510; unsigned int unk0514; unsigned int unk0518; unsigned int unk051c; unsigned int unk0520; unsigned int unk0524; unsigned int unk0528; unsigned int unk052c; unsigned int unk0530; unsigned int unk0534; unsigned int unk0538; unsigned int unk053c; unsigned int unk0540; unsigned int unk0544; unsigned int unk0548; unsigned int unk054c; unsigned int unk0550; unsigned int unk0554; unsigned int unk0558; unsigned int unk055c; unsigned int unk0560; unsigned int unk0564; unsigned int unk0568; unsigned int unk056c; unsigned int unk0570; unsigned int unk0574; unsigned int unk0578; unsigned int unk057c; unsigned int unk0580; unsigned int unk0584; unsigned int unk0588; unsigned int unk058c; unsigned int unk0590; unsigned int unk0594; unsigned int unk0598; unsigned int unk059c; unsigned int unk05a0; unsigned int unk05a4; unsigned int unk05a8; unsigned int unk05ac; unsigned int unk05b0; unsigned int unk05b4; unsigned int unk05b8; unsigned int unk05bc; unsigned int unk05c0; unsigned int unk05c4; unsigned int unk05c8; unsigned int unk05cc; unsigned int unk05d0; unsigned int unk05d4; unsigned int unk05d8; unsigned int unk05dc; unsigned int unk05e0; unsigned int unk05e4; unsigned int unk05e8; unsigned int unk05ec; unsigned int unk05f0; unsigned int unk05f4; unsigned int unk05f8; unsigned int unk05fc; unsigned int unk0600; unsigned int unk0604; unsigned int unk0608; unsigned int unk060c; unsigned int unk0610; unsigned int unk0614; unsigned int unk0618; unsigned int unk061c; unsigned int unk0620; unsigned int unk0624; unsigned int unk0628; unsigned int unk062c; unsigned int unk0630; unsigned int unk0634; unsigned int unk0638; unsigned int unk063c; unsigned int unk0640; unsigned int unk0644; unsigned int unk0648; unsigned int unk064c; unsigned int unk0650; unsigned int unk0654; unsigned int unk0658; unsigned int unk065c; unsigned int unk0660; unsigned int unk0664; unsigned int unk0668; unsigned int unk066c; unsigned int unk0670; unsigned int unk0674; unsigned int unk0678; unsigned int unk067c; unsigned int unk0680; unsigned int unk0684; unsigned int unk0688; unsigned int unk068c; unsigned int unk0690; unsigned int unk0694; unsigned int unk0698; unsigned int unk069c; unsigned int unk06a0; unsigned int unk06a4; unsigned int unk06a8; unsigned int unk06ac; unsigned int unk06b0; unsigned int unk06b4; unsigned int unk06b8; unsigned int unk06bc; unsigned int unk06c0; unsigned int unk06c4; unsigned int unk06c8; unsigned int unk06cc; unsigned int unk06d0; unsigned int unk06d4; unsigned int unk06d8; unsigned int unk06dc; unsigned int unk06e0; unsigned int unk06e4; unsigned int unk06e8; unsigned int unk06ec; unsigned int unk06f0; unsigned int unk06f4; unsigned int unk06f8; unsigned int unk06fc; unsigned int unk0700; unsigned int unk0704; unsigned int unk0708; unsigned int unk070c; unsigned int unk0710; unsigned int unk0714; unsigned int unk0718; unsigned int unk071c; unsigned int unk0720; unsigned int unk0724; unsigned int unk0728; unsigned int unk072c; unsigned int unk0730; unsigned int unk0734; unsigned int unk0738; unsigned int unk073c; unsigned int unk0740; unsigned int unk0744; unsigned int unk0748; unsigned int unk074c; unsigned int unk0750; unsigned int unk0754; unsigned int unk0758; unsigned int unk075c; unsigned int unk0760; unsigned int unk0764; unsigned int unk0768; unsigned int unk076c; unsigned int unk0770; unsigned int unk0774; unsigned int unk0778; unsigned int unk077c; unsigned int unk0780; unsigned int unk0784; unsigned int unk0788; unsigned int unk078c; unsigned int unk0790; unsigned int unk0794; unsigned int unk0798; unsigned int unk079c; unsigned int unk07a0; unsigned int unk07a4; unsigned int unk07a8; unsigned int unk07ac; unsigned int unk07b0; unsigned int unk07b4; unsigned int unk07b8; unsigned int unk07bc; unsigned int unk07c0; unsigned int unk07c4; unsigned int unk07c8; unsigned int unk07cc; unsigned int unk07d0; unsigned int unk07d4; unsigned int unk07d8; unsigned int unk07dc; unsigned int unk07e0; unsigned int unk07e4; unsigned int unk07e8; unsigned int unk07ec; unsigned int unk07f0; unsigned int unk07f4; unsigned int unk07f8; unsigned int unk07fc; unsigned int unk0800; unsigned int unk0804; unsigned int unk0808; unsigned int unk080c; unsigned int unk0810; unsigned int unk0814; unsigned int unk0818; unsigned int unk081c; unsigned int unk0820; unsigned int unk0824; unsigned int unk0828; unsigned int unk082c; unsigned int unk0830; unsigned int unk0834; unsigned int unk0838; unsigned int unk083c; unsigned int unk0840; unsigned int unk0844; unsigned int unk0848; unsigned int unk084c; unsigned int unk0850; unsigned int unk0854; unsigned int unk0858; unsigned int unk085c; unsigned int unk0860; unsigned int unk0864; unsigned int unk0868; unsigned int unk086c; unsigned int unk0870; unsigned int unk0874; unsigned int unk0878; unsigned int unk087c; unsigned int unk0880; unsigned int unk0884; unsigned int unk0888; unsigned int unk088c; unsigned int unk0890; unsigned int unk0894; unsigned int unk0898; unsigned int unk089c; unsigned int unk08a0; unsigned int unk08a4; unsigned int unk08a8; unsigned int unk08ac; unsigned int unk08b0; unsigned int unk08b4; unsigned int unk08b8; unsigned int unk08bc; unsigned int unk08c0; unsigned int unk08c4; unsigned int unk08c8; unsigned int unk08cc; unsigned int unk08d0; unsigned int unk08d4; unsigned int unk08d8; unsigned int unk08dc; unsigned int unk08e0; unsigned int unk08e4; unsigned int unk08e8; unsigned int unk08ec; unsigned int unk08f0; unsigned int unk08f4; unsigned int unk08f8; unsigned int unk08fc; unsigned int unk0900; unsigned int unk0904; unsigned int unk0908; unsigned int unk090c; unsigned int unk0910; unsigned int unk0914; unsigned int unk0918; unsigned int unk091c; unsigned int unk0920; unsigned int unk0924; unsigned int unk0928; unsigned int unk092c; unsigned int unk0930; unsigned int unk0934; unsigned int unk0938; unsigned int unk093c; unsigned int unk0940; unsigned int unk0944; unsigned int unk0948; unsigned int unk094c; unsigned int unk0950; unsigned int unk0954; unsigned int unk0958; unsigned int unk095c; unsigned int unk0960; unsigned int unk0964; unsigned int unk0968; unsigned int unk096c; unsigned int unk0970; unsigned int unk0974; unsigned int unk0978; unsigned int unk097c; unsigned int unk0980; unsigned int unk0984; unsigned int unk0988; unsigned int unk098c; unsigned int unk0990; unsigned int unk0994; unsigned int unk0998; unsigned int unk099c; unsigned int unk09a0; unsigned int unk09a4; unsigned int unk09a8; unsigned int unk09ac; unsigned int unk09b0; unsigned int unk09b4; unsigned int unk09b8; unsigned int unk09bc; unsigned int unk09c0; unsigned int unk09c4; unsigned int unk09c8; unsigned int unk09cc; unsigned int unk09d0; unsigned int unk09d4; unsigned int unk09d8; unsigned int unk09dc; unsigned int unk09e0; unsigned int unk09e4; unsigned int unk09e8; unsigned int unk09ec; unsigned int unk09f0; unsigned int unk09f4; unsigned int unk09f8; unsigned int unk09fc; unsigned int unk0a00; unsigned int unk0a04; unsigned int unk0a08; unsigned int unk0a0c; unsigned int unk0a10; unsigned int unk0a14; unsigned int unk0a18; unsigned int unk0a1c; unsigned int unk0a20; unsigned int unk0a24; unsigned int unk0a28; unsigned int unk0a2c; unsigned int unk0a30; unsigned int unk0a34; unsigned int unk0a38; unsigned int unk0a3c; unsigned int unk0a40; unsigned int unk0a44; unsigned int unk0a48; unsigned int unk0a4c; unsigned int unk0a50; unsigned int unk0a54; unsigned int unk0a58; unsigned int unk0a5c; unsigned int unk0a60; unsigned int unk0a64; unsigned int unk0a68; unsigned int unk0a6c; unsigned int unk0a70; unsigned int unk0a74; unsigned int unk0a78; unsigned int unk0a7c; unsigned int unk0a80; unsigned int unk0a84; unsigned int unk0a88; unsigned int unk0a8c; unsigned int unk0a90; unsigned int unk0a94; unsigned int unk0a98; unsigned int unk0a9c; unsigned int unk0aa0; unsigned int unk0aa4; unsigned int unk0aa8; unsigned int unk0aac; unsigned int unk0ab0; unsigned int unk0ab4; unsigned int unk0ab8; unsigned int unk0abc; unsigned int unk0ac0; unsigned int unk0ac4; unsigned int unk0ac8; unsigned int unk0acc; unsigned int unk0ad0; unsigned int unk0ad4; unsigned int unk0ad8; unsigned int unk0adc; unsigned int unk0ae0; unsigned int unk0ae4; unsigned int unk0ae8; unsigned int unk0aec; unsigned int unk0af0; unsigned int unk0af4; unsigned int unk0af8; unsigned int unk0afc; unsigned int unk0b00; unsigned int unk0b04; unsigned int unk0b08; unsigned int unk0b0c; unsigned int unk0b10; unsigned int unk0b14; unsigned int unk0b18; unsigned int unk0b1c; unsigned int unk0b20; unsigned int unk0b24; unsigned int unk0b28; unsigned int unk0b2c; unsigned int unk0b30; unsigned int unk0b34; unsigned int unk0b38; unsigned int unk0b3c; unsigned int unk0b40; unsigned int unk0b44; unsigned int unk0b48; unsigned int unk0b4c; unsigned int unk0b50; unsigned int unk0b54; unsigned int unk0b58; unsigned int unk0b5c; unsigned int unk0b60; unsigned int unk0b64; unsigned int unk0b68; unsigned int unk0b6c; unsigned int unk0b70; unsigned int unk0b74; unsigned int unk0b78; unsigned int unk0b7c; unsigned int unk0b80; unsigned int unk0b84; unsigned int unk0b88; unsigned int unk0b8c; unsigned int unk0b90; unsigned int unk0b94; unsigned int unk0b98; unsigned int unk0b9c; unsigned int unk0ba0; unsigned int unk0ba4; unsigned int unk0ba8; unsigned int unk0bac; unsigned int unk0bb0; unsigned int unk0bb4; unsigned int unk0bb8; unsigned int unk0bbc; unsigned int unk0bc0; unsigned int unk0bc4; unsigned int unk0bc8; unsigned int unk0bcc; unsigned int unk0bd0; unsigned int unk0bd4; unsigned int unk0bd8; unsigned int unk0bdc; unsigned int unk0be0; unsigned int unk0be4; unsigned int unk0be8; unsigned int unk0bec; unsigned int unk0bf0; unsigned int unk0bf4; unsigned int unk0bf8; unsigned int unk0bfc; unsigned int unk0c00; unsigned int unk0c04; unsigned int unk0c08; unsigned int unk0c0c; unsigned int unk0c10; unsigned int unk0c14; unsigned int unk0c18; unsigned int unk0c1c; unsigned int unk0c20; unsigned int unk0c24; unsigned int unk0c28; unsigned int unk0c2c; unsigned int unk0c30; unsigned int unk0c34; unsigned int unk0c38; unsigned int unk0c3c; unsigned int unk0c40; unsigned int unk0c44; unsigned int unk0c48; unsigned int unk0c4c; unsigned int unk0c50; unsigned int unk0c54; unsigned int unk0c58; unsigned int unk0c5c; unsigned int unk0c60; unsigned int unk0c64; unsigned int unk0c68; unsigned int unk0c6c; unsigned int unk0c70; unsigned int unk0c74; unsigned int unk0c78; unsigned int unk0c7c; unsigned int unk0c80; unsigned int unk0c84; unsigned int unk0c88; unsigned int unk0c8c; unsigned int unk0c90; unsigned int unk0c94; unsigned int unk0c98; unsigned int unk0c9c; unsigned int unk0ca0; unsigned int unk0ca4; unsigned int unk0ca8; unsigned int unk0cac; unsigned int unk0cb0; unsigned int unk0cb4; unsigned int unk0cb8; unsigned int unk0cbc; unsigned int unk0cc0; unsigned int unk0cc4; unsigned int unk0cc8; unsigned int unk0ccc; unsigned int unk0cd0; unsigned int unk0cd4; unsigned int unk0cd8; unsigned int unk0cdc; unsigned int unk0ce0; unsigned int unk0ce4; unsigned int unk0ce8; unsigned int unk0cec; unsigned int unk0cf0; unsigned int unk0cf4; unsigned int unk0cf8; unsigned int unk0cfc; unsigned int unk0d00; unsigned int unk0d04; unsigned int unk0d08; unsigned int unk0d0c; unsigned int unk0d10; unsigned int unk0d14; unsigned int unk0d18; unsigned int unk0d1c; unsigned int unk0d20; unsigned int unk0d24; unsigned int unk0d28; unsigned int unk0d2c; unsigned int unk0d30; unsigned int unk0d34; unsigned int unk0d38; unsigned int unk0d3c; unsigned int unk0d40; unsigned int unk0d44; unsigned int unk0d48; unsigned int unk0d4c; unsigned int unk0d50; unsigned int unk0d54; unsigned int unk0d58; unsigned int unk0d5c; unsigned int unk0d60; unsigned int unk0d64; unsigned int unk0d68; unsigned int unk0d6c; unsigned int unk0d70; unsigned int unk0d74; unsigned int unk0d78; unsigned int unk0d7c; unsigned int unk0d80; unsigned int unk0d84; unsigned int unk0d88; unsigned int unk0d8c; unsigned int unk0d90; unsigned int unk0d94; unsigned int unk0d98; unsigned int unk0d9c; unsigned int unk0da0; unsigned int unk0da4; unsigned int unk0da8; unsigned int unk0dac; unsigned int unk0db0; unsigned int unk0db4; unsigned int unk0db8; unsigned int unk0dbc; unsigned int unk0dc0; unsigned int unk0dc4; unsigned int unk0dc8; unsigned int unk0dcc; unsigned int unk0dd0; unsigned int unk0dd4; unsigned int unk0dd8; unsigned int unk0ddc; unsigned int unk0de0; unsigned int unk0de4; unsigned int unk0de8; unsigned int unk0dec; unsigned int unk0df0; unsigned int unk0df4; unsigned int unk0df8; unsigned int unk0dfc; unsigned int unk0e00; unsigned int unk0e04; unsigned int unk0e08; unsigned int unk0e0c; unsigned int unk0e10; unsigned int unk0e14; unsigned int unk0e18; unsigned int unk0e1c; unsigned int unk0e20; unsigned int unk0e24; unsigned int unk0e28; unsigned int unk0e2c; unsigned int unk0e30; unsigned int unk0e34; unsigned int unk0e38; unsigned int unk0e3c; unsigned int unk0e40; unsigned int unk0e44; unsigned int unk0e48; unsigned int unk0e4c; unsigned int unk0e50; unsigned int unk0e54; unsigned int unk0e58; unsigned int unk0e5c; unsigned int unk0e60; unsigned int unk0e64; unsigned int unk0e68; unsigned int unk0e6c; unsigned int unk0e70; unsigned int unk0e74; unsigned int unk0e78; unsigned int unk0e7c; unsigned int unk0e80; unsigned int unk0e84; unsigned int unk0e88; unsigned int unk0e8c; unsigned int unk0e90; unsigned int unk0e94; unsigned int unk0e98; unsigned int unk0e9c; unsigned int unk0ea0; unsigned int unk0ea4; unsigned int unk0ea8; unsigned int unk0eac; unsigned int unk0eb0; unsigned int unk0eb4; unsigned int unk0eb8; unsigned int unk0ebc; unsigned int unk0ec0; unsigned int unk0ec4; unsigned int unk0ec8; unsigned int unk0ecc; unsigned int unk0ed0; unsigned int unk0ed4; unsigned int unk0ed8; unsigned int unk0edc; unsigned int unk0ee0; unsigned int unk0ee4; unsigned int unk0ee8; unsigned int unk0eec; unsigned int unk0ef0; unsigned int unk0ef4; unsigned int unk0ef8; unsigned int unk0efc; unsigned int unk0f00; unsigned int unk0f04; unsigned int unk0f08; unsigned int unk0f0c; unsigned int unk0f10; unsigned int unk0f14; unsigned int unk0f18; unsigned int unk0f1c; unsigned int unk0f20; unsigned int unk0f24; unsigned int unk0f28; unsigned int unk0f2c; unsigned int unk0f30; unsigned int unk0f34; unsigned int unk0f38; unsigned int unk0f3c; unsigned int unk0f40; unsigned int unk0f44; unsigned int unk0f48; unsigned int unk0f4c; unsigned int unk0f50; unsigned int unk0f54; unsigned int unk0f58; unsigned int unk0f5c; unsigned int unk0f60; unsigned int unk0f64; unsigned int unk0f68; unsigned int unk0f6c; unsigned int unk0f70; unsigned int unk0f74; unsigned int unk0f78; unsigned int unk0f7c; unsigned int unk0f80; unsigned int unk0f84; unsigned int unk0f88; unsigned int unk0f8c; unsigned int unk0f90; unsigned int unk0f94; unsigned int unk0f98; unsigned int unk0f9c; unsigned int unk0fa0; unsigned int unk0fa4; unsigned int unk0fa8; unsigned int unk0fac; unsigned int unk0fb0; unsigned int unk0fb4; unsigned int unk0fb8; unsigned int unk0fbc; unsigned int unk0fc0; unsigned int unk0fc4; unsigned int unk0fc8; unsigned int unk0fcc; unsigned int unk0fd0; unsigned int unk0fd4; unsigned int unk0fd8; unsigned int unk0fdc; unsigned int unk0fe0; unsigned int unk0fe4; unsigned int unk0fe8; unsigned int unk0fec; unsigned int unk0ff0; unsigned int unk0ff4; unsigned int unk0ff8; unsigned int unk0ffc; unsigned int unk1000; unsigned int unk1004; unsigned int unk1008; unsigned int unk100c; unsigned int unk1010; unsigned int unk1014; unsigned int unk1018; unsigned int unk101c; unsigned int unk1020; unsigned int unk1024; unsigned int unk1028; unsigned int unk102c; unsigned int unk1030; unsigned int unk1034; unsigned int unk1038; unsigned int unk103c; unsigned int unk1040; unsigned int unk1044; unsigned int unk1048; unsigned int unk104c; unsigned int unk1050; unsigned int unk1054; unsigned int unk1058; unsigned int unk105c; unsigned int unk1060; unsigned int unk1064; unsigned int unk1068; unsigned int unk106c; unsigned int unk1070; unsigned int unk1074; unsigned int unk1078; unsigned int unk107c; unsigned int unk1080; unsigned int unk1084; unsigned int unk1088; unsigned int unk108c; unsigned int unk1090; unsigned int unk1094; unsigned int unk1098; unsigned int unk109c; unsigned int unk10a0; unsigned int unk10a4; unsigned int unk10a8; unsigned int unk10ac; unsigned int unk10b0; unsigned int unk10b4; unsigned int unk10b8; unsigned int unk10bc; unsigned int unk10c0; unsigned int unk10c4; unsigned int unk10c8; unsigned int unk10cc; unsigned int unk10d0; unsigned int unk10d4; unsigned int unk10d8; unsigned int unk10dc; unsigned int unk10e0; unsigned int unk10e4; unsigned int unk10e8; unsigned int unk10ec; unsigned int unk10f0; unsigned int unk10f4; unsigned int unk10f8; unsigned int unk10fc; unsigned int unk1100; unsigned int unk1104; unsigned int unk1108; unsigned int unk110c; unsigned int unk1110; unsigned int unk1114; unsigned int unk1118; unsigned int unk111c; unsigned int unk1120; unsigned int unk1124; unsigned int unk1128; unsigned int unk112c; unsigned int unk1130; unsigned int unk1134; unsigned int unk1138; unsigned int unk113c; unsigned int unk1140; unsigned int unk1144; unsigned int unk1148; unsigned int unk114c; unsigned int unk1150; unsigned int unk1154; unsigned int unk1158; unsigned int unk115c; unsigned int unk1160; unsigned int unk1164; unsigned int unk1168; unsigned int unk116c; unsigned int unk1170; unsigned int unk1174; unsigned int unk1178; unsigned int unk117c; unsigned int unk1180; unsigned int unk1184; unsigned int unk1188; unsigned int unk118c; unsigned int unk1190; unsigned int unk1194; unsigned int unk1198; unsigned int unk119c; unsigned int unk11a0; unsigned int unk11a4; unsigned int unk11a8; unsigned int unk11ac; unsigned int unk11b0; unsigned int unk11b4; unsigned int unk11b8; unsigned int unk11bc; unsigned int unk11c0; unsigned int unk11c4; unsigned int unk11c8; unsigned int unk11cc; unsigned int unk11d0; unsigned int unk11d4; unsigned int unk11d8; unsigned int unk11dc; unsigned int unk11e0; unsigned int unk11e4; unsigned int unk11e8; unsigned int unk11ec; unsigned int unk11f0; unsigned int unk11f4; unsigned int unk11f8; unsigned int unk11fc; unsigned int unk1200; unsigned int unk1204; unsigned int unk1208; unsigned int unk120c; unsigned int unk1210; unsigned int unk1214; unsigned int unk1218; unsigned int unk121c; unsigned int unk1220; unsigned int unk1224; unsigned int unk1228; unsigned int unk122c; unsigned int unk1230; unsigned int unk1234; unsigned int unk1238; unsigned int unk123c; unsigned int unk1240; unsigned int unk1244; unsigned int unk1248; unsigned int unk124c; unsigned int unk1250; unsigned int unk1254; unsigned int unk1258; unsigned int unk125c; unsigned int unk1260; unsigned int unk1264; unsigned int unk1268; unsigned int unk126c; unsigned int unk1270; unsigned int unk1274; unsigned int unk1278; unsigned int unk127c; unsigned int unk1280; unsigned int unk1284; unsigned int unk1288; unsigned int unk128c; unsigned int unk1290; unsigned int unk1294; unsigned int unk1298; unsigned int unk129c; unsigned int unk12a0; unsigned int unk12a4; unsigned int unk12a8; unsigned int unk12ac; unsigned int unk12b0; unsigned int unk12b4; unsigned int unk12b8; unsigned int unk12bc; unsigned int unk12c0; unsigned int unk12c4; unsigned int unk12c8; unsigned int unk12cc; unsigned int unk12d0; unsigned int unk12d4; unsigned int unk12d8; unsigned int unk12dc; unsigned int unk12e0; unsigned int unk12e4; unsigned int unk12e8; unsigned int unk12ec; unsigned int unk12f0; unsigned int unk12f4; unsigned int unk12f8; unsigned int unk12fc; unsigned int unk1300; unsigned int unk1304; unsigned int unk1308; unsigned int unk130c; unsigned int unk1310; unsigned int unk1314; unsigned int unk1318; unsigned int unk131c; unsigned int unk1320; unsigned int unk1324; unsigned int unk1328; unsigned int unk132c; unsigned int unk1330; unsigned int unk1334; unsigned int unk1338; unsigned int unk133c; unsigned int unk1340; unsigned int unk1344; unsigned int unk1348; unsigned int unk134c; unsigned int unk1350; unsigned int unk1354; unsigned int unk1358; unsigned int unk135c; unsigned int unk1360; unsigned int unk1364; unsigned int unk1368; unsigned int unk136c; unsigned int unk1370; unsigned int unk1374; unsigned int unk1378; unsigned int unk137c; unsigned int unk1380; unsigned int unk1384; unsigned int unk1388; unsigned int unk138c; unsigned int unk1390; unsigned int unk1394; unsigned int unk1398; unsigned int unk139c; unsigned int unk13a0; unsigned int unk13a4; unsigned int unk13a8; unsigned int unk13ac; unsigned int unk13b0; unsigned int unk13b4; unsigned int unk13b8; unsigned int unk13bc; unsigned int unk13c0; unsigned int unk13c4; unsigned int unk13c8; unsigned int unk13cc; unsigned int unk13d0; unsigned int unk13d4; unsigned int unk13d8; unsigned int unk13dc; unsigned int unk13e0; unsigned int unk13e4; unsigned int unk13e8; unsigned int unk13ec; unsigned int unk13f0; unsigned int unk13f4; unsigned int unk13f8; unsigned int unk13fc; unsigned int unk1400; unsigned int unk1404; unsigned int unk1408; unsigned int unk140c; unsigned int unk1410; unsigned int unk1414; unsigned int unk1418; unsigned int unk141c; unsigned int unk1420; unsigned int unk1424; unsigned int unk1428; unsigned int unk142c; unsigned int unk1430; unsigned int unk1434; unsigned int unk1438; unsigned int unk143c; unsigned int unk1440; unsigned int unk1444; unsigned int unk1448; unsigned int unk144c; unsigned int unk1450; unsigned int unk1454; unsigned int unk1458; unsigned int unk145c; unsigned int unk1460; unsigned int unk1464; unsigned int unk1468; unsigned int unk146c; unsigned int unk1470; unsigned int unk1474; unsigned int unk1478; unsigned int unk147c; unsigned int unk1480; unsigned int unk1484; unsigned int unk1488; unsigned int unk148c; unsigned int unk1490; unsigned int unk1494; unsigned int unk1498; unsigned int unk149c; unsigned int unk14a0; unsigned int unk14a4; unsigned int unk14a8; unsigned int unk14ac; unsigned int unk14b0; unsigned int unk14b4; unsigned int unk14b8; unsigned int unk14bc; unsigned int unk14c0; unsigned int unk14c4; unsigned int unk14c8; unsigned int unk14cc; unsigned int unk14d0; unsigned int unk14d4; unsigned int unk14d8; unsigned int unk14dc; unsigned int unk14e0; unsigned int unk14e4; unsigned int unk14e8; unsigned int unk14ec; unsigned int unk14f0; unsigned int unk14f4; unsigned int unk14f8; unsigned int unk14fc; unsigned int unk1500; unsigned int unk1504; unsigned int unk1508; unsigned int unk150c; unsigned int unk1510; unsigned int unk1514; unsigned int unk1518; unsigned int unk151c; unsigned int unk1520; unsigned int unk1524; unsigned int unk1528; unsigned int unk152c; unsigned int unk1530; unsigned int unk1534; unsigned int unk1538; unsigned int unk153c; unsigned int unk1540; unsigned int unk1544; unsigned int unk1548; unsigned int unk154c; unsigned int unk1550; unsigned int unk1554; unsigned int unk1558; unsigned int unk155c; unsigned int unk1560; unsigned int unk1564; unsigned int unk1568; unsigned int unk156c; unsigned int unk1570; unsigned int unk1574; unsigned int unk1578; unsigned int unk157c; unsigned int unk1580; unsigned int unk1584; unsigned int unk1588; unsigned int unk158c; unsigned int unk1590; unsigned int unk1594; unsigned int unk1598; unsigned int unk159c; unsigned int unk15a0; unsigned int unk15a4; unsigned int unk15a8; unsigned int unk15ac; unsigned int unk15b0; unsigned int unk15b4; unsigned int unk15b8; unsigned int unk15bc; unsigned int unk15c0; unsigned int unk15c4; unsigned int unk15c8; unsigned int unk15cc; unsigned int unk15d0; unsigned int unk15d4; unsigned int unk15d8; unsigned int unk15dc; unsigned int unk15e0; unsigned int unk15e4; unsigned int unk15e8; unsigned int unk15ec; unsigned int unk15f0; unsigned int unk15f4; unsigned int unk15f8; unsigned int unk15fc; unsigned int unk1600; unsigned int unk1604; unsigned int unk1608; unsigned int unk160c; unsigned int unk1610; unsigned int unk1614; unsigned int unk1618; unsigned int unk161c; unsigned int unk1620; unsigned int unk1624; unsigned int unk1628; unsigned int unk162c; unsigned int unk1630; unsigned int unk1634; unsigned int unk1638; unsigned int unk163c; unsigned int unk1640; unsigned int unk1644; unsigned int unk1648; unsigned int unk164c; unsigned int unk1650; unsigned int unk1654; unsigned int unk1658; unsigned int unk165c; unsigned int unk1660; unsigned int unk1664; unsigned int unk1668; unsigned int unk166c; unsigned int unk1670; unsigned int unk1674; unsigned int unk1678; unsigned int unk167c; unsigned int unk1680; unsigned int unk1684; unsigned int unk1688; unsigned int unk168c; unsigned int unk1690; unsigned int unk1694; unsigned int unk1698; unsigned int unk169c; unsigned int unk16a0; unsigned int unk16a4; unsigned int unk16a8; unsigned int unk16ac; unsigned int unk16b0; unsigned int unk16b4; unsigned int unk16b8; unsigned int unk16bc; unsigned int unk16c0; unsigned int unk16c4; unsigned int unk16c8; unsigned int unk16cc; unsigned int unk16d0; unsigned int unk16d4; unsigned int unk16d8; unsigned int unk16dc; unsigned int unk16e0; unsigned int unk16e4; unsigned int unk16e8; unsigned int unk16ec; unsigned int unk16f0; unsigned int unk16f4; unsigned int unk16f8; unsigned int unk16fc; unsigned int unk1700; unsigned int unk1704; unsigned int unk1708; unsigned int unk170c; unsigned int unk1710; unsigned int unk1714; unsigned int unk1718; unsigned int unk171c; unsigned int unk1720; unsigned int unk1724; unsigned int unk1728; unsigned int unk172c; unsigned int unk1730; unsigned int unk1734; unsigned int unk1738; unsigned int unk173c; unsigned int unk1740; unsigned int unk1744; unsigned int unk1748; unsigned int unk174c; unsigned int unk1750; unsigned int unk1754; unsigned int unk1758; unsigned int unk175c; unsigned int unk1760; unsigned int unk1764; unsigned int unk1768; unsigned int unk176c; unsigned int unk1770; unsigned int unk1774; unsigned int unk1778; unsigned int unk177c; unsigned int unk1780; unsigned int unk1784; unsigned int unk1788; unsigned int unk178c; unsigned int unk1790; unsigned int unk1794; unsigned int unk1798; unsigned int unk179c; unsigned int unk17a0; unsigned int unk17a4; unsigned int unk17a8; unsigned int unk17ac; unsigned int unk17b0; unsigned int unk17b4; unsigned int unk17b8; unsigned int unk17bc; unsigned int unk17c0; unsigned int unk17c4; unsigned int unk17c8; unsigned int unk17cc; unsigned int unk17d0; unsigned int unk17d4; unsigned int unk17d8; unsigned int unk17dc; unsigned int unk17e0; unsigned int unk17e4; unsigned int unk17e8; unsigned int unk17ec; unsigned int unk17f0; unsigned int unk17f4; unsigned int unk17f8; unsigned int unk17fc; unsigned int unk1800; unsigned int unk1804; unsigned int unk1808; unsigned int unk180c; unsigned int unk1810; unsigned int unk1814; unsigned int unk1818; unsigned int unk181c; unsigned int unk1820; unsigned int unk1824; unsigned int unk1828; unsigned int unk182c; unsigned int unk1830; unsigned int unk1834; unsigned int unk1838; unsigned int unk183c; unsigned int unk1840; unsigned int unk1844; unsigned int unk1848; unsigned int unk184c; unsigned int unk1850; unsigned int unk1854; unsigned int unk1858; unsigned int unk185c; unsigned int unk1860; unsigned int unk1864; unsigned int unk1868; unsigned int unk186c; unsigned int unk1870; unsigned int unk1874; unsigned int unk1878; unsigned int unk187c; unsigned int unk1880; unsigned int unk1884; unsigned int unk1888; unsigned int unk188c; unsigned int unk1890; unsigned int unk1894; unsigned int unk1898; unsigned int unk189c; unsigned int unk18a0; unsigned int unk18a4; unsigned int unk18a8; unsigned int unk18ac; unsigned int unk18b0; unsigned int unk18b4; unsigned int unk18b8; unsigned int unk18bc; unsigned int unk18c0; unsigned int unk18c4; unsigned int unk18c8; unsigned int unk18cc; unsigned int unk18d0; unsigned int unk18d4; unsigned int unk18d8; unsigned int unk18dc; unsigned int unk18e0; unsigned int unk18e4; unsigned int unk18e8; unsigned int unk18ec; unsigned int unk18f0; unsigned int unk18f4; unsigned int unk18f8; unsigned int unk18fc; unsigned int unk1900; unsigned int unk1904; unsigned int unk1908; unsigned int unk190c; unsigned int unk1910; unsigned int unk1914; unsigned int unk1918; unsigned int unk191c; unsigned int unk1920; unsigned int unk1924; unsigned int unk1928; unsigned int unk192c; unsigned int unk1930; unsigned int unk1934; unsigned int unk1938; unsigned int unk193c; unsigned int unk1940; unsigned int unk1944; unsigned int unk1948; unsigned int unk194c; unsigned int unk1950; unsigned int unk1954; unsigned int unk1958; unsigned int unk195c; unsigned int unk1960; unsigned int unk1964; unsigned int unk1968; unsigned int unk196c; unsigned int unk1970; unsigned int unk1974; unsigned int unk1978; unsigned int unk197c; unsigned int unk1980; unsigned int unk1984; unsigned int unk1988; unsigned int unk198c; unsigned int unk1990; unsigned int unk1994; unsigned int unk1998; unsigned int unk199c; unsigned int unk19a0; unsigned int unk19a4; unsigned int unk19a8; unsigned int unk19ac; unsigned int unk19b0; unsigned int unk19b4; unsigned int unk19b8; unsigned int unk19bc; unsigned int unk19c0; unsigned int unk19c4; unsigned int unk19c8; unsigned int unk19cc; unsigned int unk19d0; unsigned int unk19d4; unsigned int unk19d8; unsigned int unk19dc; unsigned int unk19e0; unsigned int unk19e4; unsigned int unk19e8; unsigned int unk19ec; unsigned int unk19f0; unsigned int unk19f4; unsigned int unk19f8; unsigned int unk19fc; unsigned int unk1a00; unsigned int unk1a04; unsigned int unk1a08; unsigned int unk1a0c; unsigned int unk1a10; unsigned int unk1a14; unsigned int unk1a18; unsigned int unk1a1c; unsigned int unk1a20; unsigned int unk1a24; unsigned int unk1a28; unsigned int unk1a2c; unsigned int unk1a30; unsigned int unk1a34; unsigned int unk1a38; unsigned int unk1a3c; unsigned int unk1a40; unsigned int unk1a44; unsigned int unk1a48; unsigned int unk1a4c; unsigned int unk1a50; unsigned int unk1a54; unsigned int unk1a58; unsigned int unk1a5c; unsigned int unk1a60; unsigned int unk1a64; unsigned int unk1a68; unsigned int unk1a6c; unsigned int unk1a70; unsigned int unk1a74; unsigned int unk1a78; unsigned int unk1a7c; unsigned int unk1a80; unsigned int unk1a84; unsigned int unk1a88; unsigned int unk1a8c; unsigned int unk1a90; unsigned int unk1a94; unsigned int unk1a98; unsigned int unk1a9c; unsigned int unk1aa0; unsigned int unk1aa4; unsigned int unk1aa8; unsigned int unk1aac; unsigned int unk1ab0; unsigned int unk1ab4; unsigned int unk1ab8; unsigned int unk1abc; unsigned int unk1ac0; unsigned int unk1ac4; unsigned int unk1ac8; unsigned int unk1acc; unsigned int unk1ad0; unsigned int unk1ad4; unsigned int unk1ad8; unsigned int unk1adc; unsigned int unk1ae0; unsigned int unk1ae4; unsigned int unk1ae8; unsigned int unk1aec; unsigned int unk1af0; unsigned int unk1af4; unsigned int unk1af8; unsigned int unk1afc; unsigned int unk1b00; unsigned int unk1b04; unsigned int unk1b08; unsigned int unk1b0c; unsigned int unk1b10; unsigned int unk1b14; unsigned int unk1b18; unsigned int unk1b1c; unsigned int unk1b20; unsigned int unk1b24; unsigned int unk1b28; unsigned int unk1b2c; unsigned int unk1b30; unsigned int unk1b34; unsigned int unk1b38; unsigned int unk1b3c; unsigned int unk1b40; unsigned int unk1b44; unsigned int unk1b48; unsigned int unk1b4c; unsigned int unk1b50; unsigned int unk1b54; unsigned int unk1b58; unsigned int unk1b5c; unsigned int unk1b60; unsigned int unk1b64; unsigned int unk1b68; unsigned int unk1b6c; unsigned int unk1b70; unsigned int unk1b74; unsigned int unk1b78; unsigned int unk1b7c; unsigned int unk1b80; unsigned int unk1b84; unsigned int unk1b88; unsigned int unk1b8c; unsigned int unk1b90; unsigned int unk1b94; unsigned int unk1b98; unsigned int unk1b9c; unsigned int unk1ba0; unsigned int unk1ba4; unsigned int unk1ba8; unsigned int unk1bac; unsigned int unk1bb0; unsigned int unk1bb4; unsigned int unk1bb8; unsigned int unk1bbc; unsigned int unk1bc0; unsigned int unk1bc4; unsigned int unk1bc8; unsigned int unk1bcc; unsigned int unk1bd0; unsigned int unk1bd4; unsigned int unk1bd8; unsigned int unk1bdc; unsigned int unk1be0; unsigned int unk1be4; unsigned int unk1be8; unsigned int unk1bec; unsigned int unk1bf0; unsigned int unk1bf4; unsigned int unk1bf8; unsigned int unk1bfc; unsigned int unk1c00; unsigned int unk1c04; unsigned int unk1c08; unsigned int unk1c0c; unsigned int unk1c10; unsigned int unk1c14; unsigned int unk1c18; unsigned int unk1c1c; unsigned int unk1c20; unsigned int unk1c24; unsigned int unk1c28; unsigned int unk1c2c; unsigned int unk1c30; unsigned int unk1c34; unsigned int unk1c38; unsigned int unk1c3c; unsigned int unk1c40; unsigned int unk1c44; unsigned int unk1c48; unsigned int unk1c4c; unsigned int unk1c50; unsigned int unk1c54; unsigned int unk1c58; unsigned int unk1c5c; unsigned int unk1c60; unsigned int unk1c64; unsigned int unk1c68; unsigned int unk1c6c; unsigned int unk1c70; unsigned int unk1c74; unsigned int unk1c78; unsigned int unk1c7c; unsigned int unk1c80; unsigned int unk1c84; unsigned int unk1c88; unsigned int unk1c8c; unsigned int unk1c90; unsigned int unk1c94; unsigned int unk1c98; unsigned int unk1c9c; unsigned int unk1ca0; unsigned int unk1ca4; unsigned int unk1ca8; unsigned int unk1cac; unsigned int unk1cb0; unsigned int unk1cb4; unsigned int unk1cb8; unsigned int unk1cbc; unsigned int unk1cc0; unsigned int unk1cc4; unsigned int unk1cc8; unsigned int unk1ccc; unsigned int unk1cd0; unsigned int unk1cd4; unsigned int unk1cd8; unsigned int unk1cdc; unsigned int unk1ce0; unsigned int unk1ce4; unsigned int unk1ce8; unsigned int unk1cec; unsigned int unk1cf0; unsigned int unk1cf4; unsigned int unk1cf8; unsigned int unk1cfc; unsigned int unk1d00; unsigned int unk1d04; unsigned int unk1d08; unsigned int unk1d0c; unsigned int unk1d10; unsigned int unk1d14; unsigned int unk1d18; unsigned int unk1d1c; unsigned int unk1d20; unsigned int unk1d24; unsigned int unk1d28; unsigned int unk1d2c; unsigned int unk1d30; unsigned int unk1d34; unsigned int unk1d38; unsigned int unk1d3c; unsigned int unk1d40; unsigned int unk1d44; unsigned int unk1d48; unsigned int unk1d4c; unsigned int unk1d50; unsigned int unk1d54; unsigned int unk1d58; unsigned int unk1d5c; unsigned int unk1d60; unsigned int unk1d64; unsigned int unk1d68; unsigned int unk1d6c; unsigned int unk1d70; unsigned int unk1d74; unsigned int unk1d78; unsigned int unk1d7c; unsigned int unk1d80; unsigned int unk1d84; unsigned int unk1d88; unsigned int unk1d8c; unsigned int unk1d90; unsigned int unk1d94; unsigned int unk1d98; unsigned int unk1d9c; unsigned int unk1da0; unsigned int unk1da4; unsigned int unk1da8; unsigned int unk1dac; unsigned int unk1db0; unsigned int unk1db4; unsigned int unk1db8; unsigned int unk1dbc; unsigned int unk1dc0; unsigned int unk1dc4; unsigned int unk1dc8; unsigned int unk1dcc; unsigned int unk1dd0; unsigned int unk1dd4; unsigned int unk1dd8; unsigned int unk1ddc; unsigned int unk1de0; unsigned int unk1de4; unsigned int unk1de8; unsigned int unk1dec; unsigned int unk1df0; unsigned int unk1df4; unsigned int unk1df8; unsigned int unk1dfc; unsigned int unk1e00; unsigned int unk1e04; unsigned int unk1e08; unsigned int unk1e0c; unsigned int unk1e10; unsigned int unk1e14; unsigned int unk1e18; unsigned int unk1e1c; unsigned int unk1e20; unsigned int unk1e24; unsigned int unk1e28; unsigned int unk1e2c; unsigned int unk1e30; unsigned int unk1e34; unsigned int unk1e38; unsigned int unk1e3c; unsigned int unk1e40; unsigned int unk1e44; unsigned int unk1e48; unsigned int unk1e4c; unsigned int unk1e50; unsigned int unk1e54; unsigned int unk1e58; unsigned int unk1e5c; unsigned int unk1e60; unsigned int unk1e64; unsigned int unk1e68; unsigned int unk1e6c; unsigned int unk1e70; unsigned int unk1e74; unsigned int unk1e78; unsigned int unk1e7c; unsigned int unk1e80; unsigned int unk1e84; unsigned int unk1e88; unsigned int unk1e8c; unsigned int unk1e90; unsigned int unk1e94; unsigned int unk1e98; unsigned int unk1e9c; unsigned int unk1ea0; unsigned int unk1ea4; unsigned int unk1ea8; unsigned int unk1eac; unsigned int unk1eb0; unsigned int unk1eb4; unsigned int unk1eb8; unsigned int unk1ebc; unsigned int unk1ec0; unsigned int unk1ec4; unsigned int unk1ec8; unsigned int unk1ecc; unsigned int unk1ed0; unsigned int unk1ed4; unsigned int unk1ed8; unsigned int unk1edc; unsigned int unk1ee0; unsigned int unk1ee4; unsigned int unk1ee8; unsigned int unk1eec; unsigned int unk1ef0; unsigned int unk1ef4; unsigned int unk1ef8; unsigned int unk1efc; unsigned int unk1f00; unsigned int unk1f04; unsigned int unk1f08; unsigned int unk1f0c; unsigned int unk1f10; unsigned int unk1f14; unsigned int unk1f18; unsigned int unk1f1c; unsigned int unk1f20; unsigned int unk1f24; unsigned int unk1f28; unsigned int unk1f2c; unsigned int unk1f30; unsigned int unk1f34; unsigned int unk1f38; unsigned int unk1f3c; unsigned int unk1f40; unsigned int unk1f44; unsigned int unk1f48; unsigned int unk1f4c; unsigned int unk1f50; unsigned int unk1f54; unsigned int unk1f58; unsigned int unk1f5c; unsigned int unk1f60; unsigned int unk1f64; unsigned int unk1f68; unsigned int unk1f6c; unsigned int unk1f70; unsigned int unk1f74; unsigned int unk1f78; unsigned int unk1f7c; unsigned int unk1f80; unsigned int unk1f84; unsigned int unk1f88; unsigned int unk1f8c; unsigned int unk1f90; unsigned int unk1f94; unsigned int unk1f98; unsigned int unk1f9c; unsigned int unk1fa0; unsigned int unk1fa4; unsigned int unk1fa8; unsigned int unk1fac; unsigned int unk1fb0; unsigned int unk1fb4; unsigned int unk1fb8; unsigned int unk1fbc; unsigned int unk1fc0; unsigned int unk1fc4; unsigned int unk1fc8; unsigned int unk1fcc; unsigned int unk1fd0; unsigned int unk1fd4; unsigned int unk1fd8; unsigned int unk1fdc; unsigned int unk1fe0; unsigned int unk1fe4; unsigned int unk1fe8; unsigned int unk1fec; unsigned int unk1ff0; unsigned int unk1ff4; unsigned int unk1ff8; unsigned int unk1ffc; unsigned int unk2000; unsigned int unk2004; unsigned int unk2008; unsigned int unk200c; unsigned int unk2010; unsigned int unk2014; unsigned int unk2018; unsigned int unk201c; unsigned int unk2020; unsigned int unk2024; unsigned int unk2028; unsigned int unk202c; unsigned int unk2030; unsigned int unk2034; unsigned int unk2038; unsigned int unk203c; unsigned int unk2040; unsigned int unk2044; void* unk2048; unsigned int unk204c; unsigned int unk2050;
  bool threadOK; unsigned char unk2055; unsigned short unk2056;
@@ -23679,8 +23724,8 @@ unsigned int unk0000; unsigned int unk0004; unsigned int unk0008; unsigned int u
  FUN_005fc4d0 start; FUN_005fc4d0 end;
 unsigned int unk20d8; unsigned int unk20dc; unsigned int unk20e0; unsigned int unk20e4;
  unsigned unk20e8; TransitionZ* transitions;unsigned transitionCount;
- void FUN_005c7020(void*,unsigned*);void FUN_005c6fb0(EndpointZ*,void*,float);
- void* FUN_005c5f90();void FUN_005c6180(void*,void*,void*);
+ void NavMeshPOVSearch_BuildPOVListForTriangles(void*,unsigned*);void FUN_005c6fb0(EndpointZ*,void*,float);
+ void* AStarSearch_ComputePath();void AStarSearch_GetPathToNode(void*,void*,void*);
  unsigned Count() const { return groupCount; } bool FUN_005c7ee0(FUN_005fc4d0*,FUN_005fc4d0*,void*,void*,OutputZ*);
 };
 // pdb: NavMeshPOVSearch::BuildPath | NavMeshPOVSearch.obj | fnv360_0822_retail, objrun_prop, low
@@ -23691,10 +23736,10 @@ bool PathZ::FUN_005c7ee0(FUN_005fc4d0* from, FUN_005fc4d0* to, void* route, void
     output = out;
     if (DAT_0107454c) {
         if (DAT_01074554.p)
-            FUN_0044f4b0()->FUN_00606df0(&DAT_01074554, false);
+            PathManager_QInstance()->FUN_00606df0(&DAT_01074554, false);
         DAT_01074554.assign(new NiNode(0));
     }
-    FUN_005c7020(route, &unk2068);
+    NavMeshPOVSearch_BuildPOVListForTriangles(route, &unk2068);
     if (DAT_0107454c) {
         for (unsigned i = 0; i < groupCount; ++i) {
             for (unsigned j = 0; j < groups[i].count; ++j) {
@@ -23710,9 +23755,9 @@ bool PathZ::FUN_005c7ee0(FUN_005fc4d0* from, FUN_005fc4d0* to, void* route, void
                 node.p->position = groups[i].data[j]->pos;
                 NiAlphaProperty* alpha = new NiAlphaProperty;
                 alpha->flags |= 1;
-                node.p->FUN_004236f0(alpha);
-                FUN_0047acf0(node.p);
-                FUN_00ade300(node.p, 0, 0);
+                node.p->NiAVObject_AttachProperty(alpha);
+                AddNoLightingPropertyRecurse(node.p);
+                BSShaderManager_PrepareObject(node.p, 0, 0);
                 node.p->FUN_008268a0();
                 UpdateZ update;
                 node.p->FUN_008264c0(&update);
@@ -23722,7 +23767,7 @@ bool PathZ::FUN_005c7ee0(FUN_005fc4d0* from, FUN_005fc4d0* to, void* route, void
     }
     start.FUN_005fc480(from);
     end.FUN_005fc480(to);
-    start.FUN_005fda30(0);
+    start.PathingLocation_ResolveNavMeshInfo(0);
     if (!start.FUN_005fc750())
         return false;
     first = new EndpointZ;
@@ -23757,10 +23802,10 @@ bool PathZ::FUN_005c7ee0(FUN_005fc4d0* from, FUN_005fc4d0* to, void* route, void
         float distance = (float)sqrt(d.y * d.y + d.x * d.x + d.z * d.z);
         FUN_005c6fb0(first, &list, distance * DAT_00dbe5e0);
     }
-    ThreadZ* tm = FUN_00bce1f0();
+    ThreadZ* tm = BSTaskletManager_QInstance();
     unsigned long tid = GetCurrentThreadId();
     threadOK = tm->check(tid);
-    void* active = FUN_005c5f90();
+    void* active = AStarSearch_ComputePath();
     bool success;
     if (active)
         success = true;
@@ -23769,24 +23814,24 @@ bool PathZ::FUN_005c7ee0(FUN_005fc4d0* from, FUN_005fc4d0* to, void* route, void
         success = false;
     }
     if (active)
-        FUN_005c6180(active, &unk20d8, &unk20e8);
+        AStarSearch_GetPathToNode(active, &unk20d8, &unk20e8);
     for (unsigned i = 0; i < transitionCount; ++i) {
-        FUN_005fc4d0 loc1(&transitions[i].position1, transitions[i].cell1->FUN_005b84c0());
+        FUN_005fc4d0 loc1(&transitions[i].position1, transitions[i].cell1->NavMesh_GetNavMeshInfo());
         new (&out->output.GetAt(out->output.append())) OutZ(&loc1, &Sol61Local::DAT_0108ec68);
-        FUN_005fc4d0 loc2(&transitions[i].position2, transitions[i].cell2->FUN_005b84c0());
+        FUN_005fc4d0 loc2(&transitions[i].position2, transitions[i].cell2->NavMesh_GetNavMeshInfo());
         new (&out->output.GetAt(out->output.append())) OutZ(&loc2, &Sol61Local::DAT_0108ec68);
     }
     if (DAT_0107454c) {
         DAT_01074554.p->FUN_008268a0();
         UpdateZ u;
         DAT_01074554.p->FUN_008264c0(&u);
-        FUN_0044f4b0()->FUN_00606df0(&DAT_01074554, true);
+        PathManager_QInstance()->FUN_00606df0(&DAT_01074554, true);
     }
     for (unsigned i = 0; i < temporaryCount; ++i) {
         EndpointZ* r = temporary[i];
         if (r) {
             delete r->object;
-            DAT_01090a78.FUN_0086ba60(r);
+            DAT_01090a78.MemoryManager_Deallocate(r);
         }
     }
     return success;
@@ -24120,7 +24165,7 @@ struct NavMesh {
     EdgeData* GetTriEdge(unsigned short t, int e) { if (GetEdgeIndex(t,e) == 0xffff) return 0; return GetEdgeData(GetEdgeIndex(t,e)); }
     bool NavMesh_GetMatchingEdge(unsigned short, int, NavMesh**, unsigned short*, int*);
     Pt3* FUN_004d45e0(Pt3& output, unsigned short index) const;
-    unsigned* FUN_005be410(unsigned short);
+    unsigned* NavMesh_GetClosedDoorInfoForTriangle(unsigned short);
 };
 struct TriangleRef {
     NavMesh* mesh;
@@ -24150,10 +24195,10 @@ Door* __cdecl TESForm_GetFormByNumericID(unsigned);
 struct DoorCheck {
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14;
     void FUN_004a9de0(Door*);
-    void FUN_004a9e80();
+    void DoorLock_Destructor();
     DoorCheck(Door* door) { FUN_004a9de0(door); }
-    ~DoorCheck() { FUN_004a9e80(); }
-    bool FUN_004aa280(const void*, Door*, bool*);
+    ~DoorCheck() { DoorLock_Destructor(); }
+    bool DoorLock_CanActorUnlockDoorLock(const void*, Door*, bool*);
 };
 struct SearchConfig {
     unsigned unk000;
@@ -24219,9 +24264,9 @@ struct Search {
     unsigned unk2060, unk2064, unk2068, unk206c, unk2070, unk2074, unk2078, unk207c, unk2080, unk2084, unk2088, unk208c, unk2090, unk2094, unk2098, unk209c, unk20a0;
     float m_fMaxCost;
     enum NodeStatus { Created, Existing };
-    NodeStatus FUN_005cc560(unsigned key, float cost, Node** result);
-    void FUN_005cc190(Node*, NavMesh*, unsigned short);
-    bool FUN_005d05b0(Node* source, Output* output);
+    NodeStatus AStarSearch_GetOrCreateAStarNode(unsigned key, float cost, Node** result);
+    void NavMeshSearch_SetNodeData(Node*, NavMesh*, unsigned short);
+    bool NavMeshSearchMaxCost_GetNodeConnections(Node* source, Output* output);
 };
 Pt3* NavMesh::FUN_004d45e0(Pt3& output, unsigned short index) const
 {
@@ -24236,7 +24281,7 @@ Pt3* NavMesh::FUN_004d45e0(Pt3& output, unsigned short index) const
     return &output;
 // pdb: NavMeshSearchMaxCost::GetNodeConnections | NavMeshSearchMaxCost.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode, apRetNodes
-}bool Search::FUN_005d05b0(Node* source, Output* output)
+}bool Search::NavMeshSearchMaxCost_GetNodeConnections(Node* source, Output* output)
 {
     for (int edge = 0; edge < 3; ++edge)
     {
@@ -24264,13 +24309,13 @@ Pt3* NavMesh::FUN_004d45e0(Pt3& output, unsigned short index) const
             if (adjacent->triangles[triangle].IsFlag(12)) {
                 if (config->rejectDoors)
                     continue;
-                unsigned formID = *adjacent->FUN_005be410(triangle);
+                unsigned formID = *adjacent->NavMesh_GetClosedDoorInfoForTriangle(triangle);
                 Door* door = TESForm_GetFormByNumericID(formID);
                 if (door) {
                     DoorCheck check(door);
                     bool detail;
                     const void* actor = &config->actorReference;
-                    if (!check.FUN_004aa280(actor, door, &detail))
+                    if (!check.DoorLock_CanActorUnlockDoorLock(actor, door, &detail))
                         continue;
                     if (door->record->FUN_004b7c30())
                         continue;
@@ -24278,11 +24323,11 @@ Pt3* NavMesh::FUN_004d45e0(Pt3& output, unsigned short index) const
             }
             unsigned key = (adjacent->meshIndex << 16) | triangle;
             Node* node;
-            NodeStatus status = FUN_005cc560(key, cost, &node);
+            NodeStatus status = AStarSearch_GetOrCreateAStarNode(key, cost, &node);
             Node* destination = node;
             switch (status) {
             case Created:
-                FUN_005cc190(destination, adjacent, triangle);
+                NavMeshSearch_SetNodeData(destination, adjacent, triangle);
             case Existing:
                 destination->predecessor = source->location;
                 destination->predecessorEdge = edge;
@@ -24328,9 +24373,9 @@ class NiPoint3
     void FUN_00468d00();
 };
 
-// The callees of FUN_005d66a0 that the compiler had already seen when it compiled it get visible bodies
+// The callees of PathSmootherPOVSearch_CheckAndAddNodeConnection that the compiler had already seen when it compiled it get visible bodies
 // (the calls stay calls): with them hidden, every local passed by address counts as escaped,
-// which reorders the location copies, the FUN_005d25a0 call set-up and the node update, and changes the frame.
+// which reorders the location copies, the PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh call set-up and the node update, and changes the frame.
 
 // NiPoint3_UnitizeGetLength: unitize in place, return the length (inline NiPoint3 code emitted out of line)
 // pdb: NiPoint3::UnitizeGetLength | TES.obj | fnv360_0822_debug, call_seq + skyrim(caller), high
@@ -24385,8 +24430,8 @@ void FUN_004c4bd0(float& value, float lo, float hi)
 class NavMesh
 {
   public:
-    unsigned int FUN_005b8480();
-    bool FUN_005bdc10(unsigned short tri, const NiPoint3& pos, float a, float b, float& height);
+    unsigned int NavMesh_GetParentCell();
+    bool NavMesh_ComputeTriangleZForLocation(unsigned short tri, const NiPoint3& pos, float a, float b, float& height);
 };
 
 class TES
@@ -24415,7 +24460,7 @@ class SineCosine
         fSin = o.fSin;
         return *this;
     }
-    // built in a named result: the angle of FUN_005d66a0 then lives in memory (in the slot of direction), as in the
+    // built in a named result: the angle of PathSmootherPOVSearch_CheckAndAddNodeConnection then lives in memory (in the slot of direction), as in the
     // original; the two-float constructor form scalarises it and moves destination into that slot
     SineCosine operator-(const SineCosine& o) const
     {
@@ -24485,7 +24530,7 @@ class SphereTangents
     SphereTangent Tangents[2];
 };
 
-int FUN_005dea40(const Sphere& a, const Sphere& b, ANGLE_DIRECTION dir, SphereTangents& out);
+int NavMeshMath_ComputeTangentPoints(const Sphere& a, const Sphere& b, ANGLE_DIRECTION dir, SphereTangents& out);
 
 class NavMeshEdgePoint
 {
@@ -24503,11 +24548,11 @@ class NavMeshEdgePoint
         Location = o.Location;
         return *this;
     }
-    NavMeshEdgePoint& FUN_005c4280(const NavMeshEdgePoint& o);
+    NavMeshEdgePoint& FastNavMeshEdgeLocation_OperatorAssign(const NavMeshEdgePoint& o);
 };
 
-// FUN_005c4280: NavMeshEdgePoint copy assignment, emitted out of line
-NavMeshEdgePoint& NavMeshEdgePoint::FUN_005c4280(const NavMeshEdgePoint& o)
+// FastNavMeshEdgeLocation_OperatorAssign: NavMeshEdgePoint copy assignment, emitted out of line
+NavMeshEdgePoint& NavMeshEdgePoint::FastNavMeshEdgeLocation_OperatorAssign(const NavMeshEdgePoint& o)
 {
     m_pLocationNavMesh = o.m_pLocationNavMesh;
     m_usTriangleID = o.m_usTriangleID;
@@ -24613,7 +24658,7 @@ class AStarOpenList
   public:
     float m_fValue;
     POVNode* m_ppNodes[20];
-    void FUN_005c4490(POVNode* node);
+    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(POVNode* node);
 };
 
 class AStarNodeAllocator
@@ -24663,24 +24708,24 @@ class PathSmootherPOVSearch
     int unk20c4;
     PathSmootherPOVPoint* m_pGoal;
 
-    bool FUN_005d66a0(const POVNode* node, PathSmootherPOVPoint* pov, POVNodeArray* connections);
-    bool FUN_005d3410(PathSmootherPOVPoint* a, PathSmootherPOVPoint* b, const NiPoint3& exit, const NiPoint3& entry,
+    bool PathSmootherPOVSearch_CheckAndAddNodeConnection(const POVNode* node, PathSmootherPOVPoint* pov, POVNodeArray* connections);
+    bool PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(PathSmootherPOVPoint* a, PathSmootherPOVPoint* b, const NiPoint3& exit, const NiPoint3& entry,
                       float* scale);
-    bool FUN_005d2e50(const NavMeshEdgePoint& from, Sphere& sphere, CircularArc arc, NavMeshEdgePoint* out);
-    bool FUN_005d31c0(const NavMeshEdgePoint& from, Sphere& sphere, CircularArc arc);
-    bool FUN_005d25a0(const NavMeshEdgePoint& from, const NiPoint3& to, NavMeshEdgePoint* out, bool a, bool b,
+    bool PathSmootherPOVSearch_CheckArcAgainstNavMesh(const NavMeshEdgePoint& from, Sphere& sphere, CircularArc arc, NavMeshEdgePoint* out);
+    bool PathSmootherPOVSearch_DoubleCheckArcAgainstNavMesh(const NavMeshEdgePoint& from, Sphere& sphere, CircularArc arc);
+    bool PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh(const NavMeshEdgePoint& from, const NiPoint3& to, NavMeshEdgePoint* out, bool a, bool b,
                       float& discount);
     unsigned int FUN_0069f900(PathSmootherPOVPoint* pov, ANGLE_DIRECTION dir) { return (unsigned int)pov + dir; }
     int FUN_005c5e80(unsigned int key, float cost, POVNode*& out);
     void FUN_005d20e0(POVNode* node, PathSmootherPOVPoint* pov, ANGLE_DIRECTION dir);
-    bool FUN_005d2160(NavMeshEdgePoint& from, const NiPoint3& to, NavMeshEdgePoint& result, float& distance);
+    bool PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(NavMeshEdgePoint& from, const NiPoint3& to, NavMeshEdgePoint& result, float& distance);
 };
 
 extern unsigned int DAT_00e27ed4;
 extern double DAT_00dc0ac8;
 extern double DAT_01020758;
 extern float DAT_01074660;
-bool __cdecl FUN_005de1b0(const NiPoint3& center, float radius, const NiPoint3& a, const NiPoint3& b);
+bool __cdecl Geometry_IsPointWithinRadiusOfSegment(const NiPoint3& center, float radius, const NiPoint3& a, const NiPoint3& b);
 float __cdecl FUN_005dce20(const NiPoint3& center, const NiPoint3& a, const NiPoint3& b, bool flag);
 
 // FUN_005c5e80: find or create the search node for key; 0 = created, 1 = improved, 2 = kept
@@ -24695,7 +24740,7 @@ int PathSmootherPOVSearch::FUN_005c5e80(unsigned int key, float cost, POVNode*& 
             if (node->m_fPathingCostCur > cost)
             {
                 out = node;
-                AStarBucketQueue.FUN_005c4490(node);
+                AStarBucketQueue.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(node);
                 out->m_fPathingCostCur = cost;
                 return 1;
             }
@@ -24709,7 +24754,7 @@ int PathSmootherPOVSearch::FUN_005c5e80(unsigned int key, float cost, POVNode*& 
                 if (node->m_fPathingCostCur > cost)
                 {
                     out = node;
-                    AStarBucketQueue.FUN_005c4490(node);
+                    AStarBucketQueue.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(node);
                     out->m_fPathingCostCur = cost;
                     return 1;
                 }
@@ -24748,8 +24793,8 @@ void PathSmootherPOVSearch::FUN_005d20e0(POVNode* node, PathSmootherPOVPoint* po
     node->m_fCost = (float)(length * DAT_00dc0ac8);
 }
 
-// FUN_005d3410: path cost through the obstacles between start and end
-bool PathSmootherPOVSearch::FUN_005d3410(PathSmootherPOVPoint* a, PathSmootherPOVPoint* b,
+// PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes: path cost through the obstacles between start and end
+bool PathSmootherPOVSearch::PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(PathSmootherPOVPoint* a, PathSmootherPOVPoint* b,
                                                             const NiPoint3& start, const NiPoint3& end, float* cost)
 {
     *cost = (end - start).Length();
@@ -24760,7 +24805,7 @@ bool PathSmootherPOVSearch::FUN_005d3410(PathSmootherPOVPoint* a, PathSmootherPO
     for (unsigned int i = 0; i < m_uiObstacleCount; i++)
     {
         PathSmootherPOVPoint* obstacle = m_ppObstacles[i];
-        if (FUN_005de1b0(obstacle->Center, obstacle->fRadius, start, end))
+        if (Geometry_IsPointWithinRadiusOfSegment(obstacle->Center, obstacle->fRadius, start, end))
         {
             if (obstacle->eType == 5 && obstacle != b)
             {
@@ -24779,10 +24824,10 @@ bool PathSmootherPOVSearch::FUN_005d3410(PathSmootherPOVPoint* a, PathSmootherPO
     return true;
 }
 
-// Stand-ins (not the original bodies) for FUN_005d2e50, FUN_005d31c0 and FUN_005d25a0, which are not matched
+// Stand-ins (not the original bodies) for PathSmootherPOVSearch_CheckArcAgainstNavMesh, PathSmootherPOVSearch_DoubleCheckArcAgainstNavMesh and PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh, which are not matched
 // yet: what they do with their arguments as far as the caller can see (copied, read, written; only the
-// entry location of FUN_005d25a0 is passed on to the navmesh height query).
-bool PathSmootherPOVSearch::FUN_005d2e50(const NavMeshEdgePoint& from, Sphere& sphere,
+// entry location of PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh is passed on to the navmesh height query).
+bool PathSmootherPOVSearch::PathSmootherPOVSearch_CheckArcAgainstNavMesh(const NavMeshEdgePoint& from, Sphere& sphere,
                                                             CircularArc arc, NavMeshEdgePoint* out)
 {
     NavMeshEdgePoint location;
@@ -24790,7 +24835,7 @@ bool PathSmootherPOVSearch::FUN_005d2e50(const NavMeshEdgePoint& from, Sphere& s
     NiPoint3 position = sphere.Center + arc.End.MakePointOnCircle(sphere.Radius);
     NavMeshEdgePoint result;
     float distance;
-    if (!FUN_005d2160(location, position, result, distance))
+    if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(location, position, result, distance))
     {
         *out = result;
         return false;
@@ -24799,7 +24844,7 @@ bool PathSmootherPOVSearch::FUN_005d2e50(const NavMeshEdgePoint& from, Sphere& s
     return true;
 }
 
-bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& from, Sphere& sphere,
+bool PathSmootherPOVSearch::PathSmootherPOVSearch_DoubleCheckArcAgainstNavMesh(const NavMeshEdgePoint& from, Sphere& sphere,
                                                             CircularArc arc)
 {
     NavMeshEdgePoint location;
@@ -24807,10 +24852,10 @@ bool PathSmootherPOVSearch::FUN_005d31c0(const NavMeshEdgePoint& from, Sphere& s
     NiPoint3 position = sphere.Center + arc.Start.MakePointOnCircle(sphere.Radius);
     NavMeshEdgePoint result;
     float distance;
-    return FUN_005d2160(location, position, result, distance);
+    return PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(location, position, result, distance);
 }
 
-bool PathSmootherPOVSearch::FUN_005d25a0(const NavMeshEdgePoint& from, const NiPoint3& to,
+bool PathSmootherPOVSearch::PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh(const NavMeshEdgePoint& from, const NiPoint3& to,
                                                             NavMeshEdgePoint* out, bool a, bool b, float& discount)
 {
     NavMeshEdgePoint location;
@@ -24818,19 +24863,19 @@ bool PathSmootherPOVSearch::FUN_005d25a0(const NavMeshEdgePoint& from, const NiP
     NiPoint3 position = to;
     NavMeshEdgePoint result;
     float distance;
-    if (!FUN_005d2160(location, position, result, distance))
+    if (!PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(location, position, result, distance))
         return false;
     *out = result;
     discount = distance;
     if (!m_bUnderwaterPath && !b)
-        out->m_pLocationNavMesh->FUN_005bdc10(out->m_usTriangleID, out->Location, 3.402823466e38f,
+        out->m_pLocationNavMesh->NavMesh_ComputeTriangleZForLocation(out->m_usTriangleID, out->Location, 3.402823466e38f,
                                                3.402823466e38f, out->Location.z);
     return true;
 }
 
 // pdb: PathSmootherPOVSearch::CheckAndAddNodeConnection | PathSmootherPOV.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNode, apPOV, apRetNodes
-bool PathSmootherPOVSearch::FUN_005d66a0(const POVNode* node, PathSmootherPOVPoint* pov, POVNodeArray* connections)
+bool PathSmootherPOVSearch::PathSmootherPOVSearch_CheckAndAddNodeConnection(const POVNode* node, PathSmootherPOVPoint* pov, POVNodeArray* connections)
 {
     const PathSmootherPOVAvoidanceNode& currentNode = node->FUN_00413f40();
     const NavMeshEdgeSegment* incomingLink = &node->FUN_007d6bb0();
@@ -24846,7 +24891,7 @@ bool PathSmootherPOVSearch::FUN_005d66a0(const POVNode* node, PathSmootherPOVPoi
     Sphere startSphere(currentNode.m_pAvoidNode->Center, currentNode.m_pAvoidNode->fRadius);
     Sphere endSphere(pov->Center, pov->fRadius);
     SphereTangents tangentData;
-    int tangentCount = FUN_005dea40(startSphere, endSphere, currentNode.Direction, tangentData);
+    int tangentCount = NavMeshMath_ComputeTangentPoints(startSphere, endSphere, currentNode.Direction, tangentData);
     if (!node->GetField54())
     {
         NiPoint3 direction = currentNode.m_pAvoidNode->Center - pov->Center;
@@ -24939,7 +24984,7 @@ bool PathSmootherPOVSearch::FUN_005d66a0(const POVNode* node, PathSmootherPOVPoi
         else
         {
             sourceLocation.m_iEdgeIndex = -1;
-            if (!FUN_005d2e50(sourceLocation, startSphere, sourceArc, &exitLocation))
+            if (!PathSmootherPOVSearch_CheckArcAgainstNavMesh(sourceLocation, startSphere, sourceArc, &exitLocation))
             {
                 ++failedCount;
                 continue;
@@ -24954,7 +24999,7 @@ bool PathSmootherPOVSearch::FUN_005d66a0(const POVNode* node, PathSmootherPOVPoi
         NiPoint3 destination = endSphere.Center + tangentData.Tangents[i].m_kEnd.MakePointOnCircle(endSphere.Radius);
         exitLocation.m_iEdgeIndex = -1;
         float discount = 0.0f;
-        if (!FUN_005d25a0(exitLocation, destination, &entryLocation, currentNode.m_pAvoidNode->eType == 2,
+        if (!PathSmootherPOVSearch_TripleCheckSegmentAgainstNavMesh(exitLocation, destination, &entryLocation, currentNode.m_pAvoidNode->eType == 2,
                           pov->eType == 3, discount))
         {
             ++failedCount;
@@ -24963,19 +25008,19 @@ bool PathSmootherPOVSearch::FUN_005d66a0(const POVNode* node, PathSmootherPOVPoi
         if (node->GetField54())
         {
             sourceLocation.m_iEdgeIndex = -1;
-            if (!m_bUnderwaterPath && !FUN_005d31c0(sourceLocation, startSphere, sourceArc))
+            if (!m_bUnderwaterPath && !PathSmootherPOVSearch_DoubleCheckArcAgainstNavMesh(sourceLocation, startSphere, sourceArc))
             {
                 ++failedCount;
                 continue;
             }
         }
         NiPoint3 projectedPoint = entryLocation.Location;
-        entryLocation.m_pLocationNavMesh->FUN_005bdc10(entryLocation.m_usTriangleID, entryLocation.Location,
+        entryLocation.m_pLocationNavMesh->NavMesh_ComputeTriangleZForLocation(entryLocation.m_usTriangleID, entryLocation.Location,
                                                        3.402823466e38f, 3.402823466e38f, projectedPoint.z);
         float heightDelta = projectedPoint.z - endSphere.Center.z;
         if (!((entryLocation.Location.z <
                    DAT_0107a0d8->TES_GetWaterHeight(entryLocation.Location,
-                                              entryLocation.m_pLocationNavMesh->FUN_005b8480()) ||
+                                              entryLocation.m_pLocationNavMesh->NavMesh_GetParentCell()) ||
                heightDelta > -64.0f) &&
               heightDelta < 180.0f))
         {
@@ -24983,7 +25028,7 @@ bool PathSmootherPOVSearch::FUN_005d66a0(const POVNode* node, PathSmootherPOVPoi
             continue;
         }
         float fScaleMultiplier = 0.0f;
-        if (!m_bUnderwaterPath && !FUN_005d3410(currentNode.m_pAvoidNode, pov, exitLocation.Location,
+        if (!m_bUnderwaterPath && !PathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(currentNode.m_pAvoidNode, pov, exitLocation.Location,
                                                 entryLocation.Location, &fScaleMultiplier))
             continue;
         discount *= 0.8999999761581421;
@@ -25000,8 +25045,8 @@ bool PathSmootherPOVSearch::FUN_005d66a0(const POVNode* node, PathSmootherPOVPoi
         case 0:
             FUN_005d20e0(newNode, pov, tangentData.Tangents[i].Direction);
         case 1:
-            newNode->Link.m_kStartPoint.FUN_005c4280(exitLocation);
-            newNode->Link.m_kEndPoint.FUN_005c4280(entryLocation);
+            newNode->Link.m_kStartPoint.FastNavMeshEdgeLocation_OperatorAssign(exitLocation);
+            newNode->Link.m_kEndPoint.FastNavMeshEdgeLocation_OperatorAssign(entryLocation);
             newNode->Link.m_kStartAngle = tangentData.Tangents[i].m_kStartAngle;
             newNode->Link.m_kEnd = tangentData.Tangents[i].m_kEnd;
             connections->FUN_005d4860(nextNode);
@@ -25054,7 +25099,7 @@ struct EdgeLocation : TriangleRef {
     NiPoint3 point;
 };
 
-// FUN_005bdf70's result: where the segment leaves the triangle
+// NavMesh_FindInterectingEdge2's result: where the segment leaves the triangle
 struct EdgeCrossing {
     int result;                      // 0: the end lies inside the triangle; 3: it crosses edge
     int edge;
@@ -25074,12 +25119,12 @@ struct NavMesh {
         return &edgeRecords[index];
     }
     bool IsBlocked(unsigned short tri) const { return (triangles[tri].flags >> 4) & 1; }
-    void FUN_005bdf70(EdgeCrossing* out, unsigned short tri, int edge, const NiPoint3& start, const NiPoint3& end);
-    bool FUN_005b8b80(const TriangleRef& from, TriangleRef& to);
-    void FUN_005b8900(const NiPoint3** endpoints, unsigned short tri, int edge);
+    void NavMesh_FindInterectingEdge2(EdgeCrossing* out, unsigned short tri, int edge, const NiPoint3& start, const NiPoint3& end);
+    bool NavMesh_GetMatchingEdge_2(const TriangleRef& from, TriangleRef& to);
+    void NavMesh_GetEdgeVertices(const NiPoint3** endpoints, unsigned short tri, int edge);
 };
 
-NiPoint3 __cdecl FUN_005dda30(const NiPoint3& a, const NiPoint3& b, const NiPoint3& from, const NiPoint3& to);
+NiPoint3 __cdecl NavMeshMath_ClosestPointOnSegmentToLine_2(const NiPoint3& a, const NiPoint3& b, const NiPoint3& from, const NiPoint3& to);
 
 struct SearchConfig {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -25237,13 +25282,13 @@ bool Search::FUN_005c4a10(const EdgeLocation& from, const NiPoint3& target, Edge
     TriangleRef current;
     EdgeCrossing hit;
     for (;;) {
-        cur.mesh->FUN_005bdf70(&hit, cur.triangle, cur.edge, start, end);
+        cur.mesh->NavMesh_FindInterectingEdge2(&hit, cur.triangle, cur.edge, start, end);
         if (!hit.result) break;
         current.mesh = cur.mesh;
         current.triangle = cur.triangle;
         current.edge = hit.edge;
         TriangleRef next;
-        bool allowed = cur.mesh->FUN_005b8b80(current, next);
+        bool allowed = cur.mesh->NavMesh_GetMatchingEdge_2(current, next);
         if (!allowed) goto blocked;
         if (config->obstacleLimit > DAT_00f67ae0 && next.mesh->IsBlocked(next.triangle))
             allowed = false;
@@ -25252,9 +25297,9 @@ bool Search::FUN_005c4a10(const EdgeLocation& from, const NiPoint3& target, Edge
         if (!allowed) goto blocked;
         if (cur.mesh != next.mesh) {
             const NiPoint3* endpoints[2];
-            next.mesh->FUN_005b8900(endpoints, next.triangle, next.edge);
+            next.mesh->NavMesh_GetEdgeVertices(endpoints, next.triangle, next.edge);
             NiPoint3 middle = (*endpoints[0] + *endpoints[1]) * 0.5f;
-            start = FUN_005dda30(*endpoints[0], *endpoints[1], hit.point, end);
+            start = NavMeshMath_ClosestPointOnSegmentToLine_2(*endpoints[0], *endpoints[1], hit.point, end);
             start += (middle - start) * 0.01f;
         } else {
             start = hit.point;
@@ -25319,8 +25364,8 @@ struct Iterator {
  unsigned int unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c, unk0020;
  unsigned short triangle; unsigned char flags;
  Iterator(const Iterator&);
- bool FUN_005fda30(int);
- bool FUN_005fc8f0(MeshHandle*,unsigned short*);
+ bool PathingLocation_ResolveNavMeshInfo(int);
+ bool PathingLocation_GetNavMeshAndTriangle(MeshHandle*,unsigned short*);
 };
 struct Component { unsigned int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c;
  Vec3 position; unsigned int unk002c, unk0030, unk0034, unk0038, unk003c, unk0040; float scale;
@@ -25331,12 +25376,12 @@ struct Owner { unsigned int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014
  Iterator iterator; unsigned int unk005c, unk0060, unk0064, unk0068, unk006c, unk0070, unk0074, unk0078, unk007c, unk0080, unk0084, unk0088, unk008c, unk0090, unk0094, unk0098, unk009c, unk00a0, unk00a4, unk00a8, unk00ac;
  Component* component; };
 struct ThreadService { virtual void a(); virtual void b(); virtual void c(); virtual char get(unsigned long); };
-ThreadService* FUN_00bce1f0();
+ThreadService* BSTaskletManager_QInstance();
 struct Target { unsigned int unk0000, unk0004, unk0008, unk000c, unk0010, unk0014, unk0018, unk001c, unk0020, unk0024, unk0028, unk002c, unk0030, unk0034, unk0038, unk003c, unk0040, unk0044, unk0048, unk004c, unk0050, unk0054, unk0058, unk005c, unk0060, unk0064, unk0068, unk006c, unk0070, unk0074, unk0078, unk007c, unk0080, unk0084, unk0088, unk008c, unk0090, unk0094, unk0098, unk009c, unk00a0, unk00a4, unk00a8, unk00ac, unk00b0, unk00b4, unk00b8, unk00bc, unk00c0, unk00c4, unk00c8, unk00cc, unk00d0, unk00d4, unk00d8, unk00dc, unk00e0, unk00e4, unk00e8, unk00ec, unk00f0, unk00f4, unk00f8, unk00fc, unk0100, unk0104, unk0108, unk010c, unk0110, unk0114, unk0118, unk011c, unk0120, unk0124, unk0128, unk012c, unk0130, unk0134, unk0138, unk013c, unk0140, unk0144, unk0148, unk014c, unk0150, unk0154, unk0158, unk015c, unk0160, unk0164, unk0168, unk016c, unk0170, unk0174, unk0178, unk017c, unk0180, unk0184, unk0188, unk018c, unk0190, unk0194, unk0198, unk019c, unk01a0, unk01a4, unk01a8, unk01ac, unk01b0, unk01b4, unk01b8, unk01bc, unk01c0, unk01c4, unk01c8, unk01cc, unk01d0, unk01d4, unk01d8, unk01dc, unk01e0, unk01e4, unk01e8, unk01ec, unk01f0, unk01f4, unk01f8, unk01fc, unk0200, unk0204, unk0208, unk020c, unk0210, unk0214, unk0218, unk021c, unk0220, unk0224, unk0228, unk022c, unk0230, unk0234, unk0238, unk023c, unk0240, unk0244, unk0248, unk024c, unk0250, unk0254, unk0258, unk025c, unk0260, unk0264, unk0268, unk026c, unk0270, unk0274, unk0278, unk027c, unk0280, unk0284, unk0288, unk028c, unk0290, unk0294, unk0298, unk029c, unk02a0, unk02a4, unk02a8, unk02ac, unk02b0, unk02b4, unk02b8, unk02bc, unk02c0, unk02c4, unk02c8, unk02cc, unk02d0, unk02d4, unk02d8, unk02dc, unk02e0, unk02e4, unk02e8, unk02ec, unk02f0, unk02f4, unk02f8, unk02fc, unk0300, unk0304, unk0308, unk030c, unk0310, unk0314, unk0318, unk031c, unk0320, unk0324, unk0328, unk032c, unk0330, unk0334, unk0338, unk033c, unk0340, unk0344, unk0348, unk034c, unk0350, unk0354, unk0358, unk035c, unk0360, unk0364, unk0368, unk036c, unk0370, unk0374, unk0378, unk037c, unk0380, unk0384, unk0388, unk038c, unk0390, unk0394, unk0398, unk039c, unk03a0, unk03a4, unk03a8, unk03ac, unk03b0, unk03b4, unk03b8, unk03bc, unk03c0, unk03c4, unk03c8, unk03cc, unk03d0, unk03d4, unk03d8, unk03dc, unk03e0, unk03e4, unk03e8, unk03ec, unk03f0, unk03f4, unk03f8, unk03fc, unk0400, unk0404, unk0408, unk040c, unk0410, unk0414, unk0418, unk041c, unk0420, unk0424, unk0428, unk042c, unk0430, unk0434, unk0438, unk043c, unk0440, unk0444, unk0448, unk044c, unk0450, unk0454, unk0458, unk045c, unk0460, unk0464, unk0468, unk046c, unk0470, unk0474, unk0478, unk047c, unk0480, unk0484, unk0488, unk048c, unk0490, unk0494, unk0498, unk049c, unk04a0, unk04a4, unk04a8, unk04ac, unk04b0, unk04b4, unk04b8, unk04bc, unk04c0, unk04c4, unk04c8, unk04cc, unk04d0, unk04d4, unk04d8, unk04dc, unk04e0, unk04e4, unk04e8, unk04ec, unk04f0, unk04f4, unk04f8, unk04fc, unk0500, unk0504, unk0508, unk050c, unk0510, unk0514, unk0518, unk051c, unk0520, unk0524, unk0528, unk052c, unk0530, unk0534, unk0538, unk053c, unk0540, unk0544, unk0548, unk054c, unk0550, unk0554, unk0558, unk055c, unk0560, unk0564, unk0568, unk056c, unk0570, unk0574, unk0578, unk057c, unk0580, unk0584, unk0588, unk058c, unk0590, unk0594, unk0598, unk059c, unk05a0, unk05a4, unk05a8, unk05ac, unk05b0, unk05b4, unk05b8, unk05bc, unk05c0, unk05c4, unk05c8, unk05cc, unk05d0, unk05d4, unk05d8, unk05dc, unk05e0, unk05e4, unk05e8, unk05ec, unk05f0, unk05f4, unk05f8, unk05fc, unk0600, unk0604, unk0608, unk060c, unk0610, unk0614, unk0618, unk061c, unk0620, unk0624, unk0628, unk062c, unk0630, unk0634, unk0638, unk063c, unk0640, unk0644, unk0648, unk064c, unk0650, unk0654, unk0658, unk065c, unk0660, unk0664, unk0668, unk066c, unk0670, unk0674, unk0678, unk067c, unk0680, unk0684, unk0688, unk068c, unk0690, unk0694, unk0698, unk069c, unk06a0, unk06a4, unk06a8, unk06ac, unk06b0, unk06b4, unk06b8, unk06bc, unk06c0, unk06c4, unk06c8, unk06cc, unk06d0, unk06d4, unk06d8, unk06dc, unk06e0, unk06e4, unk06e8, unk06ec, unk06f0, unk06f4, unk06f8, unk06fc, unk0700, unk0704, unk0708, unk070c, unk0710, unk0714, unk0718, unk071c, unk0720, unk0724, unk0728, unk072c, unk0730, unk0734, unk0738, unk073c, unk0740, unk0744, unk0748, unk074c, unk0750, unk0754, unk0758, unk075c, unk0760, unk0764, unk0768, unk076c, unk0770, unk0774, unk0778, unk077c, unk0780, unk0784, unk0788, unk078c, unk0790, unk0794, unk0798, unk079c, unk07a0, unk07a4, unk07a8, unk07ac, unk07b0, unk07b4, unk07b8, unk07bc, unk07c0, unk07c4, unk07c8, unk07cc, unk07d0, unk07d4, unk07d8, unk07dc, unk07e0, unk07e4, unk07e8, unk07ec, unk07f0, unk07f4, unk07f8, unk07fc, unk0800, unk0804, unk0808, unk080c, unk0810, unk0814, unk0818, unk081c, unk0820, unk0824, unk0828, unk082c, unk0830, unk0834, unk0838, unk083c, unk0840, unk0844, unk0848, unk084c, unk0850, unk0854, unk0858, unk085c, unk0860, unk0864, unk0868, unk086c, unk0870, unk0874, unk0878, unk087c, unk0880, unk0884, unk0888, unk088c, unk0890, unk0894, unk0898, unk089c, unk08a0, unk08a4, unk08a8, unk08ac, unk08b0, unk08b4, unk08b8, unk08bc, unk08c0, unk08c4, unk08c8, unk08cc, unk08d0, unk08d4, unk08d8, unk08dc, unk08e0, unk08e4, unk08e8, unk08ec, unk08f0, unk08f4, unk08f8, unk08fc, unk0900, unk0904, unk0908, unk090c, unk0910, unk0914, unk0918, unk091c, unk0920, unk0924, unk0928, unk092c, unk0930, unk0934, unk0938, unk093c, unk0940, unk0944, unk0948, unk094c, unk0950, unk0954, unk0958, unk095c, unk0960, unk0964, unk0968, unk096c, unk0970, unk0974, unk0978, unk097c, unk0980, unk0984, unk0988, unk098c, unk0990, unk0994, unk0998, unk099c, unk09a0, unk09a4, unk09a8, unk09ac, unk09b0, unk09b4, unk09b8, unk09bc, unk09c0, unk09c4, unk09c8, unk09cc, unk09d0, unk09d4, unk09d8, unk09dc, unk09e0, unk09e4, unk09e8, unk09ec, unk09f0, unk09f4, unk09f8, unk09fc, unk0a00, unk0a04, unk0a08, unk0a0c, unk0a10, unk0a14, unk0a18, unk0a1c, unk0a20, unk0a24, unk0a28, unk0a2c, unk0a30, unk0a34, unk0a38, unk0a3c, unk0a40, unk0a44, unk0a48, unk0a4c, unk0a50, unk0a54, unk0a58, unk0a5c, unk0a60, unk0a64, unk0a68, unk0a6c, unk0a70, unk0a74, unk0a78, unk0a7c, unk0a80, unk0a84, unk0a88, unk0a8c, unk0a90, unk0a94, unk0a98, unk0a9c, unk0aa0, unk0aa4, unk0aa8, unk0aac, unk0ab0, unk0ab4, unk0ab8, unk0abc, unk0ac0, unk0ac4, unk0ac8, unk0acc, unk0ad0, unk0ad4, unk0ad8, unk0adc, unk0ae0, unk0ae4, unk0ae8, unk0aec, unk0af0, unk0af4, unk0af8, unk0afc, unk0b00, unk0b04, unk0b08, unk0b0c, unk0b10, unk0b14, unk0b18, unk0b1c, unk0b20, unk0b24, unk0b28, unk0b2c, unk0b30, unk0b34, unk0b38, unk0b3c, unk0b40, unk0b44, unk0b48, unk0b4c, unk0b50, unk0b54, unk0b58, unk0b5c, unk0b60, unk0b64, unk0b68, unk0b6c, unk0b70, unk0b74, unk0b78, unk0b7c, unk0b80, unk0b84, unk0b88, unk0b8c, unk0b90, unk0b94, unk0b98, unk0b9c, unk0ba0, unk0ba4, unk0ba8, unk0bac, unk0bb0, unk0bb4, unk0bb8, unk0bbc, unk0bc0, unk0bc4, unk0bc8, unk0bcc, unk0bd0, unk0bd4, unk0bd8, unk0bdc, unk0be0, unk0be4, unk0be8, unk0bec, unk0bf0, unk0bf4, unk0bf8, unk0bfc, unk0c00, unk0c04, unk0c08, unk0c0c, unk0c10, unk0c14, unk0c18, unk0c1c, unk0c20, unk0c24, unk0c28, unk0c2c, unk0c30, unk0c34, unk0c38, unk0c3c, unk0c40, unk0c44, unk0c48, unk0c4c, unk0c50, unk0c54, unk0c58, unk0c5c, unk0c60, unk0c64, unk0c68, unk0c6c, unk0c70, unk0c74, unk0c78, unk0c7c, unk0c80, unk0c84, unk0c88, unk0c8c, unk0c90, unk0c94, unk0c98, unk0c9c, unk0ca0, unk0ca4, unk0ca8, unk0cac, unk0cb0, unk0cb4, unk0cb8, unk0cbc, unk0cc0, unk0cc4, unk0cc8, unk0ccc, unk0cd0, unk0cd4, unk0cd8, unk0cdc, unk0ce0, unk0ce4, unk0ce8, unk0cec, unk0cf0, unk0cf4, unk0cf8, unk0cfc, unk0d00, unk0d04, unk0d08, unk0d0c, unk0d10, unk0d14, unk0d18, unk0d1c, unk0d20, unk0d24, unk0d28, unk0d2c, unk0d30, unk0d34, unk0d38, unk0d3c, unk0d40, unk0d44, unk0d48, unk0d4c, unk0d50, unk0d54, unk0d58, unk0d5c, unk0d60, unk0d64, unk0d68, unk0d6c, unk0d70, unk0d74, unk0d78, unk0d7c, unk0d80, unk0d84, unk0d88, unk0d8c, unk0d90, unk0d94, unk0d98, unk0d9c, unk0da0, unk0da4, unk0da8, unk0dac, unk0db0, unk0db4, unk0db8, unk0dbc, unk0dc0, unk0dc4, unk0dc8, unk0dcc, unk0dd0, unk0dd4, unk0dd8, unk0ddc, unk0de0, unk0de4, unk0de8, unk0dec, unk0df0, unk0df4, unk0df8, unk0dfc, unk0e00, unk0e04, unk0e08, unk0e0c, unk0e10, unk0e14, unk0e18, unk0e1c, unk0e20, unk0e24, unk0e28, unk0e2c, unk0e30, unk0e34, unk0e38, unk0e3c, unk0e40, unk0e44, unk0e48, unk0e4c, unk0e50, unk0e54, unk0e58, unk0e5c, unk0e60, unk0e64, unk0e68, unk0e6c, unk0e70, unk0e74, unk0e78, unk0e7c, unk0e80, unk0e84, unk0e88, unk0e8c, unk0e90, unk0e94, unk0e98, unk0e9c, unk0ea0, unk0ea4, unk0ea8, unk0eac, unk0eb0, unk0eb4, unk0eb8, unk0ebc, unk0ec0, unk0ec4, unk0ec8, unk0ecc, unk0ed0, unk0ed4, unk0ed8, unk0edc, unk0ee0, unk0ee4, unk0ee8, unk0eec, unk0ef0, unk0ef4, unk0ef8, unk0efc, unk0f00, unk0f04, unk0f08, unk0f0c, unk0f10, unk0f14, unk0f18, unk0f1c, unk0f20, unk0f24, unk0f28, unk0f2c, unk0f30, unk0f34, unk0f38, unk0f3c, unk0f40, unk0f44, unk0f48, unk0f4c, unk0f50, unk0f54, unk0f58, unk0f5c, unk0f60, unk0f64, unk0f68, unk0f6c, unk0f70, unk0f74, unk0f78, unk0f7c, unk0f80, unk0f84, unk0f88, unk0f8c, unk0f90, unk0f94, unk0f98, unk0f9c, unk0fa0, unk0fa4, unk0fa8, unk0fac, unk0fb0, unk0fb4, unk0fb8, unk0fbc, unk0fc0, unk0fc4, unk0fc8, unk0fcc, unk0fd0, unk0fd4, unk0fd8, unk0fdc, unk0fe0, unk0fe4, unk0fe8, unk0fec, unk0ff0, unk0ff4, unk0ff8, unk0ffc, unk1000, unk1004, unk1008, unk100c, unk1010, unk1014, unk1018, unk101c, unk1020, unk1024, unk1028, unk102c, unk1030, unk1034, unk1038, unk103c, unk1040, unk1044, unk1048, unk104c, unk1050, unk1054, unk1058, unk105c, unk1060, unk1064, unk1068, unk106c, unk1070, unk1074, unk1078, unk107c, unk1080, unk1084, unk1088, unk108c, unk1090, unk1094, unk1098, unk109c, unk10a0, unk10a4, unk10a8, unk10ac, unk10b0, unk10b4, unk10b8, unk10bc, unk10c0, unk10c4, unk10c8, unk10cc, unk10d0, unk10d4, unk10d8, unk10dc, unk10e0, unk10e4, unk10e8, unk10ec, unk10f0, unk10f4, unk10f8, unk10fc, unk1100, unk1104, unk1108, unk110c, unk1110, unk1114, unk1118, unk111c, unk1120, unk1124, unk1128, unk112c, unk1130, unk1134, unk1138, unk113c, unk1140, unk1144, unk1148, unk114c, unk1150, unk1154, unk1158, unk115c, unk1160, unk1164, unk1168, unk116c, unk1170, unk1174, unk1178, unk117c, unk1180, unk1184, unk1188, unk118c, unk1190, unk1194, unk1198, unk119c, unk11a0, unk11a4, unk11a8, unk11ac, unk11b0, unk11b4, unk11b8, unk11bc, unk11c0, unk11c4, unk11c8, unk11cc, unk11d0, unk11d4, unk11d8, unk11dc, unk11e0, unk11e4, unk11e8, unk11ec, unk11f0, unk11f4, unk11f8, unk11fc, unk1200, unk1204, unk1208, unk120c, unk1210, unk1214, unk1218, unk121c, unk1220, unk1224, unk1228, unk122c, unk1230, unk1234, unk1238, unk123c, unk1240, unk1244, unk1248, unk124c, unk1250, unk1254, unk1258, unk125c, unk1260, unk1264, unk1268, unk126c, unk1270, unk1274, unk1278, unk127c, unk1280, unk1284, unk1288, unk128c, unk1290, unk1294, unk1298, unk129c, unk12a0, unk12a4, unk12a8, unk12ac, unk12b0, unk12b4, unk12b8, unk12bc, unk12c0, unk12c4, unk12c8, unk12cc, unk12d0, unk12d4, unk12d8, unk12dc, unk12e0, unk12e4, unk12e8, unk12ec, unk12f0, unk12f4, unk12f8, unk12fc, unk1300, unk1304, unk1308, unk130c, unk1310, unk1314, unk1318, unk131c, unk1320, unk1324, unk1328, unk132c, unk1330, unk1334, unk1338, unk133c, unk1340, unk1344, unk1348, unk134c, unk1350, unk1354, unk1358, unk135c, unk1360, unk1364, unk1368, unk136c, unk1370, unk1374, unk1378, unk137c, unk1380, unk1384, unk1388, unk138c, unk1390, unk1394, unk1398, unk139c, unk13a0, unk13a4, unk13a8, unk13ac, unk13b0, unk13b4, unk13b8, unk13bc, unk13c0, unk13c4, unk13c8, unk13cc, unk13d0, unk13d4, unk13d8, unk13dc, unk13e0, unk13e4, unk13e8, unk13ec, unk13f0, unk13f4, unk13f8, unk13fc, unk1400, unk1404, unk1408, unk140c, unk1410, unk1414, unk1418, unk141c, unk1420, unk1424, unk1428, unk142c, unk1430, unk1434, unk1438, unk143c, unk1440, unk1444, unk1448, unk144c, unk1450, unk1454, unk1458, unk145c, unk1460, unk1464, unk1468, unk146c, unk1470, unk1474, unk1478, unk147c, unk1480, unk1484, unk1488, unk148c, unk1490, unk1494, unk1498, unk149c, unk14a0, unk14a4, unk14a8, unk14ac, unk14b0, unk14b4, unk14b8, unk14bc, unk14c0, unk14c4, unk14c8, unk14cc, unk14d0, unk14d4, unk14d8, unk14dc, unk14e0, unk14e4, unk14e8, unk14ec, unk14f0, unk14f4, unk14f8, unk14fc, unk1500, unk1504, unk1508, unk150c, unk1510, unk1514, unk1518, unk151c, unk1520, unk1524, unk1528, unk152c, unk1530, unk1534, unk1538, unk153c, unk1540, unk1544, unk1548, unk154c, unk1550, unk1554, unk1558, unk155c, unk1560, unk1564, unk1568, unk156c, unk1570, unk1574, unk1578, unk157c, unk1580, unk1584, unk1588, unk158c, unk1590, unk1594, unk1598, unk159c, unk15a0, unk15a4, unk15a8, unk15ac, unk15b0, unk15b4, unk15b8, unk15bc, unk15c0, unk15c4, unk15c8, unk15cc, unk15d0, unk15d4, unk15d8, unk15dc, unk15e0, unk15e4, unk15e8, unk15ec, unk15f0, unk15f4, unk15f8, unk15fc, unk1600, unk1604, unk1608, unk160c, unk1610, unk1614, unk1618, unk161c, unk1620, unk1624, unk1628, unk162c, unk1630, unk1634, unk1638, unk163c, unk1640, unk1644, unk1648, unk164c, unk1650, unk1654, unk1658, unk165c, unk1660, unk1664, unk1668, unk166c, unk1670, unk1674, unk1678, unk167c, unk1680, unk1684, unk1688, unk168c, unk1690, unk1694, unk1698, unk169c, unk16a0, unk16a4, unk16a8, unk16ac, unk16b0, unk16b4, unk16b8, unk16bc, unk16c0, unk16c4, unk16c8, unk16cc, unk16d0, unk16d4, unk16d8, unk16dc, unk16e0, unk16e4, unk16e8, unk16ec, unk16f0, unk16f4, unk16f8, unk16fc, unk1700, unk1704, unk1708, unk170c, unk1710, unk1714, unk1718, unk171c, unk1720, unk1724, unk1728, unk172c, unk1730, unk1734, unk1738, unk173c, unk1740, unk1744, unk1748, unk174c, unk1750, unk1754, unk1758, unk175c, unk1760, unk1764, unk1768, unk176c, unk1770, unk1774, unk1778, unk177c, unk1780, unk1784, unk1788, unk178c, unk1790, unk1794, unk1798, unk179c, unk17a0, unk17a4, unk17a8, unk17ac, unk17b0, unk17b4, unk17b8, unk17bc, unk17c0, unk17c4, unk17c8, unk17cc, unk17d0, unk17d4, unk17d8, unk17dc, unk17e0, unk17e4, unk17e8, unk17ec, unk17f0, unk17f4, unk17f8, unk17fc, unk1800, unk1804, unk1808, unk180c, unk1810, unk1814, unk1818, unk181c, unk1820, unk1824, unk1828, unk182c, unk1830, unk1834, unk1838, unk183c, unk1840, unk1844, unk1848, unk184c, unk1850, unk1854, unk1858, unk185c, unk1860, unk1864, unk1868, unk186c, unk1870, unk1874, unk1878, unk187c, unk1880, unk1884, unk1888, unk188c, unk1890, unk1894, unk1898, unk189c, unk18a0, unk18a4, unk18a8, unk18ac, unk18b0, unk18b4, unk18b8, unk18bc, unk18c0, unk18c4, unk18c8, unk18cc, unk18d0, unk18d4, unk18d8, unk18dc, unk18e0, unk18e4, unk18e8, unk18ec, unk18f0, unk18f4, unk18f8, unk18fc, unk1900, unk1904, unk1908, unk190c, unk1910, unk1914, unk1918, unk191c, unk1920, unk1924, unk1928, unk192c, unk1930, unk1934, unk1938, unk193c, unk1940, unk1944, unk1948, unk194c, unk1950, unk1954, unk1958, unk195c, unk1960, unk1964, unk1968, unk196c, unk1970, unk1974, unk1978, unk197c, unk1980, unk1984, unk1988, unk198c, unk1990, unk1994, unk1998, unk199c, unk19a0, unk19a4, unk19a8, unk19ac, unk19b0, unk19b4, unk19b8, unk19bc, unk19c0, unk19c4, unk19c8, unk19cc, unk19d0, unk19d4, unk19d8, unk19dc, unk19e0, unk19e4, unk19e8, unk19ec, unk19f0, unk19f4, unk19f8, unk19fc, unk1a00, unk1a04, unk1a08, unk1a0c, unk1a10, unk1a14, unk1a18, unk1a1c, unk1a20, unk1a24, unk1a28, unk1a2c, unk1a30, unk1a34, unk1a38, unk1a3c, unk1a40, unk1a44, unk1a48, unk1a4c, unk1a50, unk1a54, unk1a58, unk1a5c, unk1a60, unk1a64, unk1a68, unk1a6c, unk1a70, unk1a74, unk1a78, unk1a7c, unk1a80, unk1a84, unk1a88, unk1a8c, unk1a90, unk1a94, unk1a98, unk1a9c, unk1aa0, unk1aa4, unk1aa8, unk1aac, unk1ab0, unk1ab4, unk1ab8, unk1abc, unk1ac0, unk1ac4, unk1ac8, unk1acc, unk1ad0, unk1ad4, unk1ad8, unk1adc, unk1ae0, unk1ae4, unk1ae8, unk1aec, unk1af0, unk1af4, unk1af8, unk1afc, unk1b00, unk1b04, unk1b08, unk1b0c, unk1b10, unk1b14, unk1b18, unk1b1c, unk1b20, unk1b24, unk1b28, unk1b2c, unk1b30, unk1b34, unk1b38, unk1b3c, unk1b40, unk1b44, unk1b48, unk1b4c, unk1b50, unk1b54, unk1b58, unk1b5c, unk1b60, unk1b64, unk1b68, unk1b6c, unk1b70, unk1b74, unk1b78, unk1b7c, unk1b80, unk1b84, unk1b88, unk1b8c, unk1b90, unk1b94, unk1b98, unk1b9c, unk1ba0, unk1ba4, unk1ba8, unk1bac, unk1bb0, unk1bb4, unk1bb8, unk1bbc, unk1bc0, unk1bc4, unk1bc8, unk1bcc, unk1bd0, unk1bd4, unk1bd8, unk1bdc, unk1be0, unk1be4, unk1be8, unk1bec, unk1bf0, unk1bf4, unk1bf8, unk1bfc, unk1c00, unk1c04, unk1c08, unk1c0c, unk1c10, unk1c14, unk1c18, unk1c1c, unk1c20, unk1c24, unk1c28, unk1c2c, unk1c30, unk1c34, unk1c38, unk1c3c, unk1c40, unk1c44, unk1c48, unk1c4c, unk1c50, unk1c54, unk1c58, unk1c5c, unk1c60, unk1c64, unk1c68, unk1c6c, unk1c70, unk1c74, unk1c78, unk1c7c, unk1c80, unk1c84, unk1c88, unk1c8c, unk1c90, unk1c94, unk1c98, unk1c9c, unk1ca0, unk1ca4, unk1ca8, unk1cac, unk1cb0, unk1cb4, unk1cb8, unk1cbc, unk1cc0, unk1cc4, unk1cc8, unk1ccc, unk1cd0, unk1cd4, unk1cd8, unk1cdc, unk1ce0, unk1ce4, unk1ce8, unk1cec, unk1cf0, unk1cf4, unk1cf8, unk1cfc, unk1d00, unk1d04, unk1d08, unk1d0c, unk1d10, unk1d14, unk1d18, unk1d1c, unk1d20, unk1d24, unk1d28, unk1d2c, unk1d30, unk1d34, unk1d38, unk1d3c, unk1d40, unk1d44, unk1d48, unk1d4c, unk1d50, unk1d54, unk1d58, unk1d5c, unk1d60, unk1d64, unk1d68, unk1d6c, unk1d70, unk1d74, unk1d78, unk1d7c, unk1d80, unk1d84, unk1d88, unk1d8c, unk1d90, unk1d94, unk1d98, unk1d9c, unk1da0, unk1da4, unk1da8, unk1dac, unk1db0, unk1db4, unk1db8, unk1dbc, unk1dc0, unk1dc4, unk1dc8, unk1dcc, unk1dd0, unk1dd4, unk1dd8, unk1ddc, unk1de0, unk1de4, unk1de8, unk1dec, unk1df0, unk1df4, unk1df8, unk1dfc, unk1e00, unk1e04, unk1e08, unk1e0c, unk1e10, unk1e14, unk1e18, unk1e1c, unk1e20, unk1e24, unk1e28, unk1e2c, unk1e30, unk1e34, unk1e38, unk1e3c, unk1e40, unk1e44, unk1e48, unk1e4c, unk1e50, unk1e54, unk1e58, unk1e5c, unk1e60, unk1e64, unk1e68, unk1e6c, unk1e70, unk1e74, unk1e78, unk1e7c, unk1e80, unk1e84, unk1e88, unk1e8c, unk1e90, unk1e94, unk1e98, unk1e9c, unk1ea0, unk1ea4, unk1ea8, unk1eac, unk1eb0, unk1eb4, unk1eb8, unk1ebc, unk1ec0, unk1ec4, unk1ec8, unk1ecc, unk1ed0, unk1ed4, unk1ed8, unk1edc, unk1ee0, unk1ee4, unk1ee8, unk1eec, unk1ef0, unk1ef4, unk1ef8, unk1efc, unk1f00, unk1f04, unk1f08, unk1f0c, unk1f10, unk1f14, unk1f18, unk1f1c, unk1f20, unk1f24, unk1f28, unk1f2c, unk1f30, unk1f34, unk1f38, unk1f3c, unk1f40, unk1f44, unk1f48, unk1f4c, unk1f50, unk1f54, unk1f58, unk1f5c, unk1f60, unk1f64, unk1f68, unk1f6c, unk1f70, unk1f74, unk1f78, unk1f7c, unk1f80, unk1f84, unk1f88, unk1f8c, unk1f90, unk1f94, unk1f98, unk1f9c, unk1fa0, unk1fa4, unk1fa8, unk1fac, unk1fb0, unk1fb4, unk1fb8, unk1fbc, unk1fc0, unk1fc4, unk1fc8, unk1fcc, unk1fd0, unk1fd4, unk1fd8, unk1fdc, unk1fe0, unk1fe4, unk1fe8, unk1fec, unk1ff0, unk1ff4, unk1ff8, unk1ffc, unk2000, unk2004, unk2008, unk200c, unk2010, unk2014, unk2018, unk201c, unk2020, unk2024, unk2028, unk202c, unk2030, unk2034, unk2038, unk203c, unk2040, unk2044, unk2048, unk204c, unk2050;
  char thread; unsigned char unk2055; unsigned short unk2056;
  Owner* owner; Location location; RefPtr object; bool hasPrevious; unsigned char unk2075; unsigned short unk2076;
  Location previous; char depth; unsigned char unk208d; unsigned short unk208e; int unk2090;
- void FUN_005cc950(unsigned int,Location*,float);
+ void AStarSearch_AddStartNode(unsigned int,Location*,float);
  void* FUN_005cc9d0();
  void FUN_005ccbc0(void*,int,int);
  bool FUN_005cfe10(Owner*,const Location*,int,int);
@@ -25368,13 +25413,13 @@ bool Target::FUN_005cfe10(Owner* input,const Location* loc,int a,int b) {
    float length=dx*dx+dy*dy;
    distance=(float)sqrt(length);
  } else distance=0;
- FUN_005cc950((mesh->unk000c<<16)|location.triangle,&location,distance);
+ AStarSearch_AddStartNode((mesh->unk000c<<16)|location.triangle,&location,distance);
  MeshHandle found;
  unsigned short triangle;
  hasPrevious=false;
- Owner* o=owner;   // named: one scratch-register turn before the iterator copy and the FUN_005fc8f0 arguments
+ Owner* o=owner;   // named: one scratch-register turn before the iterator copy and the PathingLocation_GetNavMeshAndTriangle arguments
  Iterator it(o->iterator);
- if(it.FUN_005fda30(0) && it.FUN_005fc8f0(&found,&triangle)) {
+ if(it.PathingLocation_ResolveNavMeshInfo(0) && it.PathingLocation_GetNavMeshAndTriangle(&found,&triangle)) {
    hasPrevious=true;
    previous.mesh=found.ptr;
    previous.triangle=triangle;
@@ -25384,7 +25429,7 @@ bool Target::FUN_005cfe10(Owner* input,const Location* loc,int a,int b) {
  int d=object->depth+1;
  if(d>=-1) d=-1;
  depth=(char)d;
- ThreadService* service=FUN_00bce1f0();
+ ThreadService* service=BSTaskletManager_QInstance();
  unsigned long tid=GetCurrentThreadId();
  thread=service->get(tid);
  void* data=FUN_005cc9d0();
@@ -25468,7 +25513,7 @@ struct NavMesh
 
     bool NavMesh_GetMatchingEdge(unsigned short tri, int edge, NavMesh** outMesh, unsigned short* outTri, int* outEdge);
     Pt3* FUN_004d45e0(Pt3* out, unsigned short tri);
-    DoorInfo* FUN_005be410(unsigned short tri);
+    DoorInfo* NavMesh_GetClosedDoorInfoForTriangle(unsigned short tri);
     unsigned int GetID() { return formID; }
     NavTri* GetTriangle(unsigned short tri) { return triangles.GetAt(tri); }
     EdgeInfo* GetEdgeInfo(unsigned short tri, int edge)
@@ -25518,10 +25563,10 @@ struct DoorAccessData
 {
     unsigned int fields[6];
     void FUN_004a9de0(DoorRef* door);
-    void FUN_004a9e80();
+    void DoorLock_Destructor();
     DoorAccessData(DoorRef* door) { FUN_004a9de0(door); }
-    ~DoorAccessData() { FUN_004a9e80(); }
-    bool FUN_004aa280(void* source, DoorRef* door, bool* inside);
+    ~DoorAccessData() { DoorLock_Destructor(); }
+    bool DoorLock_CanActorUnlockDoorLock(void* source, DoorRef* door, bool* inside);
 };
 
 struct AvoidString
@@ -25640,7 +25685,7 @@ struct BucketQueue
 {
     float value;
     SearchNode* nodes[20];
-    void FUN_005cc0b0(SearchNode* node);
+    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(SearchNode* node);
 };
 
 struct NavMeshSearchFlee
@@ -25670,20 +25715,20 @@ struct NavMeshSearchFlee
         if (e->cost > cost)
         {
             *out = e;
-            openQueue.FUN_005cc0b0(e);
+            openQueue.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(e);
             (*out)->cost = cost;
             return 1;
         }
         return 2;
     }
-    int FUN_005cc560(unsigned int key, float cost, SearchNode** result);
+    int AStarSearch_GetOrCreateAStarNode(unsigned int key, float cost, SearchNode** result);
     void NavMeshSearchHide_SetNodeData(SearchNode* node, NavMesh* mesh, unsigned short tri);
     static unsigned int MakeKey(NavMesh* mesh, unsigned short tri) { return (mesh->GetID() << 16) | tri; }
-    bool FUN_005cee70(SearchNode* origin, NodeArray* output);
+    bool NavMeshSearchHide_GetNodeConnections(SearchNode* origin, NodeArray* output);
 };
 
 // The search's node lookup (same file, matched): find the node of a key or create it.
-int NavMeshSearchFlee::FUN_005cc560(unsigned int key, float cost, SearchNode** out)
+int NavMeshSearchFlee::AStarSearch_GetOrCreateAStarNode(unsigned int key, float cost, SearchNode** out)
 {
     SearchNode** bucket = &nodeHash.nodes[key % 2039];
     SearchNode* e = *bucket;
@@ -25729,7 +25774,7 @@ extern const double DAT_00e010e0;
 
 // pdb: NavMeshSearchHide::GetNodeConnections | NavMeshSearchHide.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode, apRetNodes
-bool NavMeshSearchFlee::FUN_005cee70(SearchNode* origin, NodeArray* output)
+bool NavMeshSearchFlee::NavMeshSearchHide_GetNodeConnections(SearchNode* origin, NodeArray* output)
 {
     Pt3 originPosition = origin->GetOwner() ? Pt3(origin->pos.x, origin->pos.y, origin->pos.z) : fleeRequest->GetPosition();
 
@@ -25751,13 +25796,13 @@ bool NavMeshSearchFlee::FUN_005cee70(SearchNode* origin, NodeArray* output)
                 edgeModifier = 1.0f;
                 if (fleeRequest->IsNoDoors())
                     continue;
-                unsigned int formID = connectedMesh->FUN_005be410(connectedTri)->formID;
+                unsigned int formID = connectedMesh->NavMesh_GetClosedDoorInfoForTriangle(connectedTri)->formID;
                 DoorRef* door = (DoorRef*)TESForm_GetFormByNumericID(formID);
                 if (door)
                 {
                     bool inside;
                     DoorAccessData filter(door);
-                    if (!filter.FUN_004aa280(request->GetSource(), door, &inside))
+                    if (!filter.DoorLock_CanActorUnlockDoorLock(request->GetSource(), door, &inside))
                         continue;
                     if (door->GetBase()->FUN_004b7c30())
                         edgeModifier = 100.0f;
@@ -25790,7 +25835,7 @@ bool NavMeshSearchFlee::FUN_005cee70(SearchNode* origin, NodeArray* output)
 
             float cost = baseCost * (1.0 + extraCost);
             SearchNode* nextNode;
-            switch (FUN_005cc560(MakeKey(connectedMesh, connectedTri), cost, &nextNode))
+            switch (AStarSearch_GetOrCreateAStarNode(MakeKey(connectedMesh, connectedTri), cost, &nextNode))
             {
             case 0:
                 NavMeshSearchHide_SetNodeData(nextNode, connectedMesh, connectedTri);
@@ -25922,7 +25967,7 @@ class NavMesh
   public:
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
     NiRefObject refObject;   // +0x1c
-    NavMeshInfo* FUN_005b84c0();
+    NavMeshInfo* NavMesh_GetNavMeshInfo();
     void FUN_005bda30(unsigned short triangle, const NiPoint3& pos, float& height, float a, float b);
 };
 
@@ -25945,8 +25990,8 @@ NavMeshPtr::~NavMeshPtr()
 class PathingLocation
 {
   public:
-    virtual void FUN_005fc810(void* stream);
-    virtual void FUN_005fc950(void* stream);
+    virtual void PathingLocation_SaveGame(void* stream);
+    virtual void PathingLocation_LoadGame(void* stream);
     NiPoint3 Location;
     NavMeshInfo* m_pLocationNavMesh;
     int unk14;
@@ -25958,10 +26003,10 @@ class PathingLocation
     PathingLocation(const NiPoint3& pos, NavMeshInfo* info);
     PathingLocation(const NiPoint3& pos, const PathingLocation& src);
     ~PathingLocation() {}
-    bool FUN_005fc8f0(NavMeshPtr& mesh, unsigned short& triangle);
+    bool PathingLocation_GetNavMeshAndTriangle(NavMeshPtr& mesh, unsigned short& triangle);
 };
 
-bool FUN_005f25b0(const PathingLocation& from, const PathingLocation& to, int a, int b);
+bool Pathing_CheckLineOfSight_2(const PathingLocation& from, const PathingLocation& to, int a, int b);
 
 class QueryVolume
 {
@@ -26105,12 +26150,12 @@ class QueryVolume
     float outerRadius;
     float unk20f8;
     float spacing;
-    bool FUN_005d0f30(const NiPoint3* point, const NiPoint3* center, NavMesh* mesh, NiPoint3* result);
+    bool NavMeshSearchSLPoint_CheckPointOnGoalCircle(const NiPoint3* point, const NiPoint3* center, NavMesh* mesh, NiPoint3* result);
 };
 
 // pdb: NavMeshSearchSLPoint::CheckPointOnGoalCircle | NavMeshSearchSLPoint.obj | fnv360_0822_retail, objrun, medium
 // pdb params: aCheck, aTarget, apMesh, aOutValidPoint
-bool QueryVolume::FUN_005d0f30(const NiPoint3* point, const NiPoint3* center, NavMesh* mesh, NiPoint3* result)
+bool QueryVolume::NavMeshSearchSLPoint_CheckPointOnGoalCircle(const NiPoint3* point, const NiPoint3* center, NavMesh* mesh, NiPoint3* result)
 {
     NiPoint3 dir = *point;
     dir -= *center;
@@ -26132,24 +26177,24 @@ bool QueryVolume::FUN_005d0f30(const NiPoint3* point, const NiPoint3* center, Na
     axis = dir.NiPoint3_UnitCross(DAT_00f725b0);
     float width = spacing;
     NiPoint3 side = axis * width;
-    PathingLocation start(origin, mesh->FUN_005b84c0());
+    PathingLocation start(origin, mesh->NavMesh_GetNavMeshInfo());
     PathingLocation goal(goalPoint, loc20a4);
     // if (...) return false; else { ... }: the later locations are block-scoped. With plain early returns the
     // compiler grouped the float temporaries into other stack slots; with nested if (check) { ... } return false;
     // the false block held the epilogue instead of the true block.
-    if (!FUN_005f25b0(start, goal, 0, 0))
+    if (!Pathing_CheckLineOfSight_2(start, goal, 0, 0))
         return false;
     else
     {
         PathingLocation startL(origin - side, start);
         PathingLocation goalL(goalPoint - side, goal);
-        if (!FUN_005f25b0(startL, goalL, 0, 0))
+        if (!Pathing_CheckLineOfSight_2(startL, goalL, 0, 0))
             return false;
         else
         {
             PathingLocation startR(origin + side, start);
             PathingLocation goalR(goalPoint + side, goal);
-            if (!FUN_005f25b0(startR, goalR, 0, 0))
+            if (!Pathing_CheckLineOfSight_2(startR, goalR, 0, 0))
                 return false;
             else
             {
@@ -26157,7 +26202,7 @@ bool QueryVolume::FUN_005d0f30(const NiPoint3* point, const NiPoint3* center, Na
                 NavMeshPtr navMesh;
                 unsigned short triangle;
                 // named result: emits nothing; without it the center pointer got ebx instead of ebp (a guess at the source)
-                bool hasMesh = mid.FUN_005fc8f0(navMesh, triangle);
+                bool hasMesh = mid.PathingLocation_GetNavMeshAndTriangle(navMesh, triangle);
                 if (!hasMesh)
                     return false;
                 float height;
@@ -26198,7 +26243,7 @@ bool QueryVolume::FUN_005d0f30(const NiPoint3* point, const NiPoint3* center, Na
 }   // namespace f3m_005d0f30
 
 // @f3 0x005de360
-// Proposed name (inferred, medium confidence): Geometry::IntersectSphereSegment
+// name: inferred, medium confidence: Geometry::IntersectSphereSegment
 #include <math.h>
 namespace f3m_005de360 {
 namespace f3m_005de360 {
@@ -26254,7 +26299,7 @@ public:
 
 // Intersects the segment with the circle (XY plane): fills the hit points, their parameters along the
 // segment and a type code (0 none, 1/2 one end inside, 3 tangent, 4 two hits, 5 segment inside).
-bool __cdecl FUN_005de360(const Sphere& kSphere, const Segment& kSegment, SphereIntersection& kResult)
+bool __cdecl Geometry_IntersectSphereSegment(const Sphere& kSphere, const Segment& kSegment, SphereIntersection& kResult)
 {
     const float fEpsilon = 0.001f;
     if (kSphere.m_fRadius <= 0.0)
@@ -26427,7 +26472,7 @@ bool __cdecl FUN_005de360(const Sphere& kSphere, const Segment& kSegment, Sphere
 extern float DAT_00f67ae0;
 namespace f3m_005d2160 {
 
-// FUN_005d2160: PathSmootherPOVSearch::FindPath (the New Vegas twin is FNV 0x006b2060). Walk the straight line from
+// PathSmootherPOVSearch_CheckSegmentAgainstNavMesh: PathSmootherPOVSearch::FindPath (the New Vegas twin is FNV 0x006b2060). Walk the straight line from
 // an edge point toward a goal across the nav mesh, triangle by triangle, for at most 1000 steps; stop with true when
 // the goal's triangle is reached (its height resolved), with false at a blocked or impassable edge (the
 // intersection point returned), and report the share of restricted triangles crossed.
@@ -26501,13 +26546,13 @@ struct NavMesh {
     unsigned unk040, unk044, unk048;
     EdgeData* edges;
     int FUN_005be0c0(TriangleIndex triangle, int edge, Point* from, Point* to);
-    bool FUN_005b8b80(const EdgeRef* edge, EdgeRef* adjacent);
-    void FUN_005b8900(Point const** endpoints, unsigned short triangle, int edge);
-    void FUN_005bdc10(unsigned short triangle, Point* point, float range, float height, float* outZ);
+    bool NavMesh_GetMatchingEdge_2(const EdgeRef* edge, EdgeRef* adjacent);
+    void NavMesh_GetEdgeVertices(Point const** endpoints, unsigned short triangle, int edge);
+    void NavMesh_ComputeTriangleZForLocation(unsigned short triangle, Point* point, float range, float height, float* outZ);
 };
 
-Point __cdecl FUN_005dda30(const Point& a, const Point& b, const Point& c, const Point& d);
-bool __cdecl FUN_005dd6d0(const Point* a, const Point* b, const Point* c, const Point* d, Point* out);
+Point __cdecl NavMeshMath_ClosestPointOnSegmentToLine_2(const Point& a, const Point& b, const Point& c, const Point& d);
+bool __cdecl NavMeshMath_Find2DIntersectionStable(const Point* a, const Point* b, const Point* c, const Point* d, Point* out);
 
 
 struct Request {
@@ -26519,12 +26564,12 @@ struct Request {
 
 struct Searcher : f3m_005cdc40::AStarSearch {
     Request* request;
-    bool FUN_005d2160(const EdgePoint& in, const Point& dest, EdgePoint& out, float& ratio);
+    bool PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(const EdgePoint& in, const Point& dest, EdgePoint& out, float& ratio);
 };
 
 // pdb: PathSmootherPOVSearch::CheckSegmentAgainstNavMesh | PathSmootherPOV.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aStartLocation, aEndLocation, apReturnLocation, afRetPercentPreferred
-bool Searcher::FUN_005d2160(const EdgePoint& in, const Point& dest, EdgePoint& out, float& ratio)
+bool Searcher::PathSmootherPOVSearch_CheckSegmentAgainstNavMesh(const EdgePoint& in, const Point& dest, EdgePoint& out, float& ratio)
 {
     Point start = in.point;
     Point target = dest;
@@ -26541,7 +26586,7 @@ bool Searcher::FUN_005d2160(const EdgePoint& in, const Point& dest, EdgePoint& o
         int crossed = current.mesh->FUN_005be0c0(current.triangle, current.edge, &position, &target);
         if (crossed == -1) {
             float height = target.z;
-            current.mesh->FUN_005bdc10(current.triangle, &target, FLT_MAX, FLT_MAX, &height);
+            current.mesh->NavMesh_ComputeTriangleZForLocation(current.triangle, &target, FLT_MAX, FLT_MAX, &height);
             target.z = height;
             out.mesh = current.mesh;
             out.triangle = current.triangle;
@@ -26555,7 +26600,7 @@ bool Searcher::FUN_005d2160(const EdgePoint& in, const Point& dest, EdgePoint& o
         exitEdge.triangle = current.triangle;
         exitEdge.edge = crossed;
         EdgeRef next;
-        bool pass = current.mesh->FUN_005b8b80(&exitEdge, &next);
+        bool pass = current.mesh->NavMesh_GetMatchingEdge_2(&exitEdge, &next);
         if (pass) {
             if (exitEdge.mesh->triangles[exitEdge.triangle].flags & (1 << exitEdge.edge)) {
                 unsigned short link = exitEdge.mesh->triangles[exitEdge.triangle].edgeDataIndex[exitEdge.edge];
@@ -26570,9 +26615,9 @@ bool Searcher::FUN_005d2160(const EdgePoint& in, const Point& dest, EdgePoint& o
         }
         if (!pass) {
             const Point* ends[2];
-            exitEdge.mesh->FUN_005b8900(ends, exitEdge.triangle, crossed);
+            exitEdge.mesh->NavMesh_GetEdgeVertices(ends, exitEdge.triangle, crossed);
             Point intersection;
-            FUN_005dd6d0(&start, &target, ends[0], ends[1], &intersection);
+            NavMeshMath_Find2DIntersectionStable(&start, &target, ends[0], ends[1], &intersection);
             out.mesh = exitEdge.mesh;
             out.triangle = exitEdge.triangle;
             out.edge = exitEdge.edge;
@@ -26582,9 +26627,9 @@ bool Searcher::FUN_005d2160(const EdgePoint& in, const Point& dest, EdgePoint& o
         }
         if (current.mesh != next.mesh) {
             const Point* ends[2];
-            next.mesh->FUN_005b8900(ends, next.triangle, next.edge);
+            next.mesh->NavMesh_GetEdgeVertices(ends, next.triangle, next.edge);
             Point midpoint = (*ends[0] + *ends[1]) * 0.5f;
-            position = FUN_005dda30(*ends[0], *ends[1], start, target);
+            position = NavMeshMath_ClosestPointOnSegmentToLine_2(*ends[0], *ends[1], start, target);
             position += (midpoint - position) * 0.01f;
         }
         current.mesh = next.mesh;
@@ -26840,7 +26885,7 @@ struct BucketQueue
 {
     float m_fValue;
     SearchNode* m_ppNodes[20];
-    void FUN_005cc0b0(SearchNode* node);
+    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(SearchNode* node);
 };
 
 struct Search
@@ -26868,8 +26913,8 @@ struct Search
     char unk2083;
     Pt3 dest;
 
-    int FUN_005cc560(unsigned int key, float cost, SearchNode** out);
-    void FUN_005ce140(SearchNode* node, NavMesh* mesh, unsigned short tri);
+    int AStarSearch_GetOrCreateAStarNode(unsigned int key, float cost, SearchNode** out);
+    void NavMeshSearchFlee_SetNodeData(SearchNode* node, NavMesh* mesh, unsigned short tri);
     // the node key as the New Vegas twin computes it (NavMeshSearch::GetKeyForNode, FNV 0x006a94f0), inlined here;
     // written in place at the call, &next and the triangle trade ecx/edx
     unsigned int GetKeyForNode(NavMesh* apNavMesh, unsigned short aiTri) { return (apNavMesh->GetID() << 16) | aiTri; }
@@ -26877,7 +26922,7 @@ struct Search
 };
 
 // stand-in for 0x005cc560 (not matched yet): same writes through out and the same opaque calls
-int Search::FUN_005cc560(unsigned int key, float cost, SearchNode** out)
+int Search::AStarSearch_GetOrCreateAStarNode(unsigned int key, float cost, SearchNode** out)
 {
     SearchNode** slot = &m_ppNodes[key % 2039];
     for (SearchNode* node = *slot; node; node = node->hashNext)
@@ -26887,7 +26932,7 @@ int Search::FUN_005cc560(unsigned int key, float cost, SearchNode** out)
             if (cost < node->cost)
             {
                 *out = node;
-                m_kBucketQueue.FUN_005cc0b0(node);
+                m_kBucketQueue.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(node);
                 (*out)->cost = cost;
                 return 1;
             }
@@ -26913,7 +26958,7 @@ int Search::FUN_005cc560(unsigned int key, float cost, SearchNode** out)
     return 0;
 }
 
-void Search::FUN_005ce140(SearchNode* result, NavMesh* mesh, unsigned short triangle)
+void Search::NavMeshSearchFlee_SetNodeData(SearchNode* result, NavMesh* mesh, unsigned short triangle)
 {
     result->mesh = mesh;
     result->tri = triangle;
@@ -27000,10 +27045,10 @@ bool Search::NavMeshSearchFlee_GetNodeConnections(SearchNode* origin, NodeArray*
                 cost += res * DAT_00dc2d10;
             }
             SearchNode* next;
-            switch (FUN_005cc560(GetKeyForNode(mesh, tri), cost, &next))
+            switch (AStarSearch_GetOrCreateAStarNode(GetKeyForNode(mesh, tri), cost, &next))
             {
             case 0:
-                FUN_005ce140(next, mesh, tri);
+                NavMeshSearchFlee_SetNodeData(next, mesh, tri);
             case 1:
                 next->linkMesh = origin->mesh;
                 next->linkTri = origin->tri;
@@ -27019,6 +27064,7 @@ bool Search::NavMeshSearchFlee_GetNodeConnections(SearchNode* origin, NodeArray*
 }
 
 // @f3 0x005d91a0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005d91a0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -27031,7 +27077,7 @@ struct NiPoint3 {
 extern NiPoint3 DAT_0108ec68;
 
 struct MemoryManager {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern MemoryManager DAT_01090a78;
 
@@ -27152,7 +27198,7 @@ struct NavMesh : TESForm, TESChildCell, NiRefObject {
     SimpleArray<EdgeExtraInfo> edgeInfo;
     SimpleArray<DoorPortal> doorPortals;
 
-    TESObjectCELL* FUN_005b8480();
+    TESObjectCELL* NavMesh_GetParentCell();
     TESForm* FUN_005b8490();
     DoorPortal* FUN_005b8bb0(unsigned short index);
     bool IsFlag800() { return (flags >> 11) & 1; }
@@ -27165,7 +27211,7 @@ typedef ::NiPointer<NavMesh> NavMeshPtr;
 
 // Same-file body (as the matched neighbours 0x5d89e0/0x5db860/0x5da310 have it visible or noalias): &ptr must
 // not escape, or the constant 0 becomes one long web in ebx and R1 differs.
-void __cdecl FUN_005b87d0(NavMeshPtr* dest, NavMesh* src) {
+void __cdecl NavMeshPtr_MakeNavMeshPtr(NavMeshPtr* dest, NavMesh* src) {
     NavMeshPtr held(src);
     *dest = held;
 }
@@ -27189,17 +27235,17 @@ struct NavMeshInfo {
     NavMeshBounds* pBounds;
 
     bool AcquireNavMesh(NavMeshPtr& out) {
-        FUN_005b87d0(&out, m_pLocationNavMesh);
+        NavMeshPtr_MakeNavMeshPtr(&out, m_pLocationNavMesh);
         return m_pLocationNavMesh != 0;
     }
-    void FUN_005d91a0(NavMesh* navMesh);
+    void NavMeshInfo_CreateFromNavMesh(NavMesh* navMesh);
 };
 
 // Rebuilds this info from its navmesh. Shape of the New Vegas twin NavMeshInfo::InitializeFromMeshSource
 // (FNV 0x006b5560): the "add" flag and one if (add) { preferred or connected Add } after the checks.
 // pdb: NavMeshInfo::CreateFromNavMesh | NavMeshInfo.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apNavMesh
-void NavMeshInfo::FUN_005d91a0(NavMesh* navMesh) {
+void NavMeshInfo::NavMeshInfo_CreateFromNavMesh(NavMesh* navMesh) {
     m_uiNavMeshID = navMesh->formID;
     m_pParentSpace = navMesh->FUN_005b8490();
     m_uiParentSpaceID = navMesh->FUN_005b8490()->GetFormID();
@@ -27210,7 +27256,7 @@ void NavMeshInfo::FUN_005d91a0(NavMesh* navMesh) {
     NavMeshBounds* bounds = pBounds;
     if (bounds) {
         bounds->FUN_005c3220();
-        DAT_01090a78.FUN_0086ba60(bounds);
+        DAT_01090a78.MemoryManager_Deallocate(bounds);
         pBounds = 0;
     }
     if (navMesh->IsFlag800())
@@ -27273,9 +27319,9 @@ void NavMeshInfo::FUN_005d91a0(NavMesh* navMesh) {
             m_kDoorReferences.Add(navMesh->FUN_005b8bb0((unsigned short)d)->door);
     }
 
-    if (navMesh->FUN_005b8480()->FUN_004d3780())
-        m_uiPathingFlags = FUN_00501240(navMesh->FUN_005b8480()->TESObjectCELL_GetDataX(),
-                                        navMesh->FUN_005b8480()->TESObjectCELL_GetDataY());
+    if (navMesh->NavMesh_GetParentCell()->FUN_004d3780())
+        m_uiPathingFlags = FUN_00501240(navMesh->NavMesh_GetParentCell()->TESObjectCELL_GetDataX(),
+                                        navMesh->NavMesh_GetParentCell()->TESObjectCELL_GetDataY());
     else
         m_uiPathingFlags = 0;
 
@@ -27409,9 +27455,9 @@ struct NavMesh
 
     bool NavMesh_GetMatchingEdge(unsigned short tri, int edge, NavMesh** outMesh, unsigned short* outTri, int* adjEdge);
     Pt3* FUN_004d45e0(Pt3* out, unsigned short tri);
-    DoorInfo* FUN_005be410(unsigned short tri);
+    DoorInfo* NavMesh_GetClosedDoorInfoForTriangle(unsigned short tri);
     bool FUN_005ba770(unsigned short tri, StaticAvoidArray* out);
-    void FUN_005b8960(unsigned short tri, int edge, Pt3* start, Pt3* end);
+    void NavMesh_GetEdgeVertices_2(unsigned short tri, int edge, Pt3* start, Pt3* end);
     unsigned int GetID() { return formID; }
     NavTri* GetTriangle(unsigned short tri) { return triangles.GetAt(tri); }
     EdgeInfo* GetEdgeInfo(unsigned short tri, int edge)
@@ -27461,7 +27507,7 @@ struct DoorAccess
 {
     unsigned int fields[6];
     void FUN_004a9ea0(DoorRef* door);
-    bool FUN_004aa280(const void* source, DoorRef* door, bool* inside);
+    bool DoorLock_CanActorUnlockDoorLock(const void* source, DoorRef* door, bool* inside);
 };
 
 struct AvoidString
@@ -27617,7 +27663,7 @@ struct BucketQueue
 {
     float value;
     SearchNode* nodes[20];
-    void FUN_005cc0b0(SearchNode* node);
+    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(SearchNode* node);
 };
 
 struct NavMeshSearch
@@ -27651,22 +27697,22 @@ struct NavMeshSearch
         if (e->cost > cost)
         {
             *out = e;
-            openQueue.FUN_005cc0b0(e);
+            openQueue.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_2(e);
             (*out)->cost = cost;
             return 1;
         }
         return 2;
     }
-    int FUN_005cc560(unsigned int key, float cost, SearchNode** result);
-    void FUN_005cc190(SearchNode* node, NavMesh* mesh, unsigned short tri);
+    int AStarSearch_GetOrCreateAStarNode(unsigned int key, float cost, SearchNode** result);
+    void NavMeshSearch_SetNodeData(SearchNode* node, NavMesh* mesh, unsigned short tri);
     static unsigned int MakeKey(NavMesh* mesh, unsigned short tri) { return (mesh->GetID() << 16) | tri; }
     Pt3 GetStart() { return Pt3(startPos.x, startPos.y, startPos.z); }
     Pt3 GetGoal() { return Pt3(goalPos.x, goalPos.y, goalPos.z); }
-    bool FUN_005ccc70(SearchNode* current, NodeArray* connections);
+    bool GetNodeConnections(SearchNode* current, NodeArray* connections);
 };
 
 
-int NavMeshSearch::FUN_005cc560(unsigned int key, float cost, SearchNode** out)
+int NavMeshSearch::AStarSearch_GetOrCreateAStarNode(unsigned int key, float cost, SearchNode** out)
 {
     SearchNode** bucket = &nodeHash.nodes[key % 2039];
     SearchNode* e = *bucket;
@@ -27686,7 +27732,7 @@ int NavMeshSearch::FUN_005cc560(unsigned int key, float cost, SearchNode** out)
     *bucket = *out;
     return 0;
 }
-float __cdecl FUN_00477b20(const Pt3* value);
+float __cdecl GetZAngleFromVector(const Pt3* value);
 // Wrap-into-range helper (0x00493030), given a visible body as a stand-in: it only reads and writes *value and
 // calls fmod, so the angle passed to it does not escape (this is what lets the angle share its stack slot).
 void __cdecl FUN_00493030(float* value, float lower, float upper)
@@ -27702,7 +27748,7 @@ void __cdecl FUN_00493030(float* value, float lower, float upper)
 
 // pdb: NavMeshSearch::GetNodeConnections | NavMeshSearch.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apNode, apRetNodes
-bool NavMeshSearch::FUN_005ccc70(SearchNode* current, NodeArray* connections)
+bool NavMeshSearch::GetNodeConnections(SearchNode* current, NodeArray* connections)
 {
     const TriLoc& loc = current->Location();
     for (int edge = 0; edge < 3; ++edge)
@@ -27756,7 +27802,7 @@ bool NavMeshSearch::FUN_005ccc70(SearchNode* current, NodeArray* connections)
                         {
                             bool inside;
                             const void* source;
-                            unsigned int formID = adjMesh->FUN_005be410(adjTri)->formID;
+                            unsigned int formID = adjMesh->NavMesh_GetClosedDoorInfoForTriangle(adjTri)->formID;
                             DoorRef* door = (DoorRef*)TESForm_GetFormByNumericID(formID);
                             if (door != 0)
                             {
@@ -27766,7 +27812,7 @@ bool NavMeshSearch::FUN_005ccc70(SearchNode* current, NodeArray* connections)
                                         continue;
                                     doorAccess.FUN_004a9ea0(door);
                                     source = request->GetSource();
-                                    if (!doorAccess.FUN_004aa280(source, door, &inside))
+                                    if (!doorAccess.DoorLock_CanActorUnlockDoorLock(source, door, &inside))
                                         continue;
                                 }
                                 if (door->GetBase()->FUN_004b7c30())
@@ -27828,7 +27874,7 @@ bool NavMeshSearch::FUN_005ccc70(SearchNode* current, NodeArray* connections)
                             }
                         }
                         Pt3 edgeA, edgeB;
-                        adjMesh->FUN_005b8960(adjTri, adjEdge, &edgeA, &edgeB);
+                        adjMesh->NavMesh_GetEdgeVertices_2(adjTri, adjEdge, &edgeA, &edgeB);
                         float width = (edgeA - edgeB).PlanarLength();
                         float narrow = 1.0 - width * 0.001953125;
                         if (narrow > 1.0f)
@@ -27843,8 +27889,8 @@ bool NavMeshSearch::FUN_005ccc70(SearchNode* current, NodeArray* connections)
                         {
                             Pt3 goalDir = GetStart() - GetGoal();
                             Pt3 nodeDir = nextMid - GetGoal();
-                            float goalHeading = FUN_00477b20(&goalDir);
-                            float nodeHeading = FUN_00477b20(&nodeDir);
+                            float goalHeading = GetZAngleFromVector(&goalDir);
+                            float nodeHeading = GetZAngleFromVector(&nodeDir);
                             float angle = nodeHeading - goalHeading;
                             FUN_00493030(&angle, -3.14159274f, 3.14159274f);
                             angle = fabs(angle);
@@ -27854,10 +27900,10 @@ bool NavMeshSearch::FUN_005ccc70(SearchNode* current, NodeArray* connections)
                             cost *= fabs(nodeLen - adjusted) * DAT_00f67c50;
                         }
                         cost += current->GetCost();
-                        switch (FUN_005cc560(MakeKey(adjMesh, adjTri), cost, &result))
+                        switch (AStarSearch_GetOrCreateAStarNode(MakeKey(adjMesh, adjTri), cost, &result))
                         {
                         case 0:
-                            FUN_005cc190(result, adjMesh, adjTri);
+                            NavMeshSearch_SetNodeData(result, adjMesh, adjTri);
                         case 1:
                             result->link.mesh = current->node.mesh;
                             result->link.tri = current->node.tri;
@@ -27902,8 +27948,8 @@ struct Pair5 {
  Pair5 operator-(const Pair5& o) const { Pair5 r; r.x = x * o.x + y * o.y; r.y = y * o.x - x * o.y; return r; }
 };
 
-struct Wedge5 {Pair5 a,b;int mode; Wedge5(const Pair5& l,const Pair5& r){mode=0;a.x=l.x;a.y=l.y;b.x=r.x;b.y=r.y;} bool FUN_005c4370(Pair5*);};
-struct Handle5 { int FUN_005b8480(); void* FUN_005b84c0(); };
+struct Wedge5 {Pair5 a,b;int mode; Wedge5(const Pair5& l,const Pair5& r){mode=0;a.x=l.x;a.y=l.y;b.x=r.x;b.y=r.y;} bool CircularArc_ContainsAngle(Pair5*);};
+struct Handle5 { int NavMesh_GetParentCell(); void* NavMesh_GetNavMeshInfo(); };
 struct Segment5 {Pair5 a,b;Handle5* start;unsigned short unk14,unk16;int unk18;NiPoint3 p;Handle5* end;unsigned short unk2c,unk2e;int unk30;NiPoint3 q;};
 struct Radius5 {int unk00,unk04,unk08,unk0c;float unk10;};
 struct Node5 {Radius5* radius;int side;int unk08;};
@@ -27912,7 +27958,7 @@ struct Entry5 {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,u
 struct OutputArray5 {void* vtable;Entry5* entries;unsigned count;unsigned cap;bool Empty()const{return count==0;}Entry5& Back(){return entries[count-1];}Entry5* Last(){if(Empty())return 0;return &Back();} };
 struct Output5 {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;OutputArray5 array;int unk30,unk34,unk38,unk3c;bool closed; void FUN_005c5cf0(FUN_005fc4d0*,NiPoint3*);Entry5* last(){if(array.Empty())return 0;return &array.Back();} };
 struct Manager5 {float TES_GetWaterHeight(NiPoint3*,int);};
-extern float __cdecl FUN_00477b20(NiPoint3*);
+extern float __cdecl GetZAngleFromVector(NiPoint3*);
 extern void __cdecl FUN_00493030(float*,float,float);
 inline float sqrt5(float x){return (float)sqrt(x);}
 inline float cos5(float x){return (float)cos(x);}
@@ -28192,7 +28238,7 @@ unsigned unk20a0; unsigned unk20a4; unsigned unk20a8; unsigned unk20ac; unsigned
 unsigned unk20c0; unsigned unk20c4; unsigned unk20c8; unsigned unk20cc; Node5* nodeData; unsigned unk20d4; unsigned unk20d8; unsigned unk20dc;
 Segment5* segmentData; unsigned segmentCount;
 
- void FUN_005d4250(Handle5*,unsigned short,NiPoint3*,NiPoint3*);
+ void PathSmootherPOVSearch_AddPointsAlongSegment(Handle5*,unsigned short,NiPoint3*,NiPoint3*);
  void FUN_005d5ef0(bool adjust);
  Segment5*& segments(){return segmentData;}
  Segment5& sgm(unsigned n){return segmentData[n];}
@@ -28233,14 +28279,14 @@ void Path5::FUN_005d5ef0(bool adjust)
    const Pair5& a=sgm(i).a;
    Pair5 turn=a-sgm(i-1).b;
    Wedge5 wedge(Pair5(-1.5707963705062866f),Pair5(1.5707963705062866f));
-   if((turn.Angle()*path->nod(i).radius->unk10)<minTurn && wedge.FUN_005c4370(&turn))valid=false;
+   if((turn.Angle()*path->nod(i).radius->unk10)<minTurn && wedge.CircularArc_ContainsAngle(&turn))valid=false;
    if(terrain()) {
-    float h=(((Manager5*)DAT_0107a0d8)->TES_GetWaterHeight(&sgm(i).p,sgm(i).start->FUN_005b8480()));
+    float h=(((Manager5*)DAT_0107a0d8)->TES_GetWaterHeight(&sgm(i).p,sgm(i).start->NavMesh_GetParentCell()));
     if(h>=sgm(i).p.z)sgm(i).p.z=h;
    }
   }
   if(valid) {
-   FUN_005fc4d0 location(&sgm(i).p,sgm(i).start->FUN_005b84c0());
+   FUN_005fc4d0 location(&sgm(i).p,sgm(i).start->NavMesh_GetNavMeshInfo());
    NiPoint3 offset=Perp5(sgm(i).a,path->nod(i).side);
    if(i>0) {
     Pair5 turn=turnAt(i);
@@ -28252,12 +28298,12 @@ void Path5::FUN_005d5ef0(bool adjust)
    output()->FUN_005c5cf0(&location,&offset);
   }
   if(terrain() && (i<count()-1 || output()->closed || adjust)) {
-   float h=((Manager5*)DAT_0107a0d8)->TES_GetWaterHeight(&sgm(i).q,sgm(i).end->FUN_005b8480());
+   float h=((Manager5*)DAT_0107a0d8)->TES_GetWaterHeight(&sgm(i).q,sgm(i).end->NavMesh_GetParentCell());
    if(h>=sgm(i).q.z)sgm(i).q.z=h;
   }
-  FUN_005fc4d0 location(&sgm(i).q,sgm(i).end->FUN_005b84c0());
+  FUN_005fc4d0 location(&sgm(i).q,sgm(i).end->NavMesh_GetNavMeshInfo());
   NiPoint3 offset=Perp5(sgm(i).b,path->nod(i+1).side);
-  FUN_005d4250(sgm(i).start,sgm(i).unk14,&sgm(i).p,&sgm(i).q);
+  PathSmootherPOVSearch_AddPointsAlongSegment(sgm(i).start,sgm(i).unk14,&sgm(i).p,&sgm(i).q);
   if(i<count()-1) {
    Pair5 turn=turnFrom(i);
    float arc=abs5(turn.Angle()*path->nod(i+1).radius->unk10);
@@ -28271,7 +28317,7 @@ void Path5::FUN_005d5ef0(bool adjust)
  if(alignGoal) {
   Entry5* lastEntry=output()->last();
   NiPoint3 endpoint=lastEntry->offset;
-  float heading=FUN_00477b20(&endpoint);
+  float heading=GetZAngleFromVector(&endpoint);
   float goal=Goal5(settings());
   float angle=goal-heading;
   FUN_00493030(&angle,negPi,pi);
@@ -28363,14 +28409,14 @@ struct PtrList {
  void FUN_005e4fb0(unsigned,bool);
 };
 struct Out {void* table;PtrList* data;unsigned count,capacity; unsigned Size()const{return count;} Ref* RefAt(unsigned i){return &((Ref*)data)[i];} PtrList& operator[](unsigned i){return data[i];} PtrList* At(unsigned i){return &data[i];}
- void FUN_005c5730(unsigned,bool);
- void Reserve(unsigned n){FUN_005c5730(n+1,true);}
+ void BSSimpleArray_SetSize_10(unsigned,bool);
+ void Reserve(unsigned n){BSSimpleArray_SetSize_10(n+1,true);}
 };
 struct Ends {Vec* first;Vec* second; Vec* Start()const{return first;} Vec* End()const{return second;}};
 struct Face {unsigned short i0,i1,i2,unk06;unsigned unk08;unsigned flags; bool HasFlag(int e)const{return (flags&(1<<e))!=0;}};
 struct Graph {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;Vec* points;int unk30,unk34,unk38;Face* faces;
- unsigned FUN_005c2490(unsigned short,UShortList*);unsigned FUN_005c1190(unsigned short,UShortList*);bool FUN_005c25b0(unsigned short,Encoded&);
- Ends FUN_005b8900(unsigned short,unsigned);
+ unsigned NavMesh_GetPOVsForTriangle(unsigned short,UShortList*);unsigned FUN_005c1190(unsigned short,UShortList*);bool NavMesh_GetPOVForVertex(unsigned short,Encoded&);
+ Ends NavMesh_GetEdgeVertices(unsigned short,unsigned);
  Vec& Point(unsigned short i){return points[i];} Face* FaceAt(unsigned short i){return &faces[i];}
 };
 struct FUN_005c5010 {unsigned kind;Vec pos;float radius;Vec first;Vec second;float unk2c;PtrList* neighbours;unsigned short index,unk36;FUN_005c5010(); ~FUN_005c5010(){delete neighbours;} PtrList* Links()const{return neighbours;}};
@@ -28396,17 +28442,17 @@ struct RemoveList {
 struct Settings {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c,unk60,unk64;float radius; float GetRadius()const{return radius;}};
 struct Owner {
 int unk0000;int unk0004;int unk0008;int unk000c;int unk0010;int unk0014;int unk0018;int unk001c;int unk0020;int unk0024;int unk0028;int unk002c;int unk0030;int unk0034;int unk0038;int unk003c;int unk0040;int unk0044;int unk0048;int unk004c;int unk0050;int unk0054;int unk0058;int unk005c;int unk0060;int unk0064;int unk0068;int unk006c;int unk0070;int unk0074;int unk0078;int unk007c;int unk0080;int unk0084;int unk0088;int unk008c;int unk0090;int unk0094;int unk0098;int unk009c;int unk00a0;int unk00a4;int unk00a8;int unk00ac;int unk00b0;int unk00b4;int unk00b8;int unk00bc;int unk00c0;int unk00c4;int unk00c8;int unk00cc;int unk00d0;int unk00d4;int unk00d8;int unk00dc;int unk00e0;int unk00e4;int unk00e8;int unk00ec;int unk00f0;int unk00f4;int unk00f8;int unk00fc;int unk0100;int unk0104;int unk0108;int unk010c;int unk0110;int unk0114;int unk0118;int unk011c;int unk0120;int unk0124;int unk0128;int unk012c;int unk0130;int unk0134;int unk0138;int unk013c;int unk0140;int unk0144;int unk0148;int unk014c;int unk0150;int unk0154;int unk0158;int unk015c;int unk0160;int unk0164;int unk0168;int unk016c;int unk0170;int unk0174;int unk0178;int unk017c;int unk0180;int unk0184;int unk0188;int unk018c;int unk0190;int unk0194;int unk0198;int unk019c;int unk01a0;int unk01a4;int unk01a8;int unk01ac;int unk01b0;int unk01b4;int unk01b8;int unk01bc;int unk01c0;int unk01c4;int unk01c8;int unk01cc;int unk01d0;int unk01d4;int unk01d8;int unk01dc;int unk01e0;int unk01e4;int unk01e8;int unk01ec;int unk01f0;int unk01f4;int unk01f8;int unk01fc;int unk0200;int unk0204;int unk0208;int unk020c;int unk0210;int unk0214;int unk0218;int unk021c;int unk0220;int unk0224;int unk0228;int unk022c;int unk0230;int unk0234;int unk0238;int unk023c;int unk0240;int unk0244;int unk0248;int unk024c;int unk0250;int unk0254;int unk0258;int unk025c;int unk0260;int unk0264;int unk0268;int unk026c;int unk0270;int unk0274;int unk0278;int unk027c;int unk0280;int unk0284;int unk0288;int unk028c;int unk0290;int unk0294;int unk0298;int unk029c;int unk02a0;int unk02a4;int unk02a8;int unk02ac;int unk02b0;int unk02b4;int unk02b8;int unk02bc;int unk02c0;int unk02c4;int unk02c8;int unk02cc;int unk02d0;int unk02d4;int unk02d8;int unk02dc;int unk02e0;int unk02e4;int unk02e8;int unk02ec;int unk02f0;int unk02f4;int unk02f8;int unk02fc;int unk0300;int unk0304;int unk0308;int unk030c;int unk0310;int unk0314;int unk0318;int unk031c;int unk0320;int unk0324;int unk0328;int unk032c;int unk0330;int unk0334;int unk0338;int unk033c;int unk0340;int unk0344;int unk0348;int unk034c;int unk0350;int unk0354;int unk0358;int unk035c;int unk0360;int unk0364;int unk0368;int unk036c;int unk0370;int unk0374;int unk0378;int unk037c;int unk0380;int unk0384;int unk0388;int unk038c;int unk0390;int unk0394;int unk0398;int unk039c;int unk03a0;int unk03a4;int unk03a8;int unk03ac;int unk03b0;int unk03b4;int unk03b8;int unk03bc;int unk03c0;int unk03c4;int unk03c8;int unk03cc;int unk03d0;int unk03d4;int unk03d8;int unk03dc;int unk03e0;int unk03e4;int unk03e8;int unk03ec;int unk03f0;int unk03f4;int unk03f8;int unk03fc;int unk0400;int unk0404;int unk0408;int unk040c;int unk0410;int unk0414;int unk0418;int unk041c;int unk0420;int unk0424;int unk0428;int unk042c;int unk0430;int unk0434;int unk0438;int unk043c;int unk0440;int unk0444;int unk0448;int unk044c;int unk0450;int unk0454;int unk0458;int unk045c;int unk0460;int unk0464;int unk0468;int unk046c;int unk0470;int unk0474;int unk0478;int unk047c;int unk0480;int unk0484;int unk0488;int unk048c;int unk0490;int unk0494;int unk0498;int unk049c;int unk04a0;int unk04a4;int unk04a8;int unk04ac;int unk04b0;int unk04b4;int unk04b8;int unk04bc;int unk04c0;int unk04c4;int unk04c8;int unk04cc;int unk04d0;int unk04d4;int unk04d8;int unk04dc;int unk04e0;int unk04e4;int unk04e8;int unk04ec;int unk04f0;int unk04f4;int unk04f8;int unk04fc;int unk0500;int unk0504;int unk0508;int unk050c;int unk0510;int unk0514;int unk0518;int unk051c;int unk0520;int unk0524;int unk0528;int unk052c;int unk0530;int unk0534;int unk0538;int unk053c;int unk0540;int unk0544;int unk0548;int unk054c;int unk0550;int unk0554;int unk0558;int unk055c;int unk0560;int unk0564;int unk0568;int unk056c;int unk0570;int unk0574;int unk0578;int unk057c;int unk0580;int unk0584;int unk0588;int unk058c;int unk0590;int unk0594;int unk0598;int unk059c;int unk05a0;int unk05a4;int unk05a8;int unk05ac;int unk05b0;int unk05b4;int unk05b8;int unk05bc;int unk05c0;int unk05c4;int unk05c8;int unk05cc;int unk05d0;int unk05d4;int unk05d8;int unk05dc;int unk05e0;int unk05e4;int unk05e8;int unk05ec;int unk05f0;int unk05f4;int unk05f8;int unk05fc;int unk0600;int unk0604;int unk0608;int unk060c;int unk0610;int unk0614;int unk0618;int unk061c;int unk0620;int unk0624;int unk0628;int unk062c;int unk0630;int unk0634;int unk0638;int unk063c;int unk0640;int unk0644;int unk0648;int unk064c;int unk0650;int unk0654;int unk0658;int unk065c;int unk0660;int unk0664;int unk0668;int unk066c;int unk0670;int unk0674;int unk0678;int unk067c;int unk0680;int unk0684;int unk0688;int unk068c;int unk0690;int unk0694;int unk0698;int unk069c;int unk06a0;int unk06a4;int unk06a8;int unk06ac;int unk06b0;int unk06b4;int unk06b8;int unk06bc;int unk06c0;int unk06c4;int unk06c8;int unk06cc;int unk06d0;int unk06d4;int unk06d8;int unk06dc;int unk06e0;int unk06e4;int unk06e8;int unk06ec;int unk06f0;int unk06f4;int unk06f8;int unk06fc;int unk0700;int unk0704;int unk0708;int unk070c;int unk0710;int unk0714;int unk0718;int unk071c;int unk0720;int unk0724;int unk0728;int unk072c;int unk0730;int unk0734;int unk0738;int unk073c;int unk0740;int unk0744;int unk0748;int unk074c;int unk0750;int unk0754;int unk0758;int unk075c;int unk0760;int unk0764;int unk0768;int unk076c;int unk0770;int unk0774;int unk0778;int unk077c;int unk0780;int unk0784;int unk0788;int unk078c;int unk0790;int unk0794;int unk0798;int unk079c;int unk07a0;int unk07a4;int unk07a8;int unk07ac;int unk07b0;int unk07b4;int unk07b8;int unk07bc;int unk07c0;int unk07c4;int unk07c8;int unk07cc;int unk07d0;int unk07d4;int unk07d8;int unk07dc;int unk07e0;int unk07e4;int unk07e8;int unk07ec;int unk07f0;int unk07f4;int unk07f8;int unk07fc;int unk0800;int unk0804;int unk0808;int unk080c;int unk0810;int unk0814;int unk0818;int unk081c;int unk0820;int unk0824;int unk0828;int unk082c;int unk0830;int unk0834;int unk0838;int unk083c;int unk0840;int unk0844;int unk0848;int unk084c;int unk0850;int unk0854;int unk0858;int unk085c;int unk0860;int unk0864;int unk0868;int unk086c;int unk0870;int unk0874;int unk0878;int unk087c;int unk0880;int unk0884;int unk0888;int unk088c;int unk0890;int unk0894;int unk0898;int unk089c;int unk08a0;int unk08a4;int unk08a8;int unk08ac;int unk08b0;int unk08b4;int unk08b8;int unk08bc;int unk08c0;int unk08c4;int unk08c8;int unk08cc;int unk08d0;int unk08d4;int unk08d8;int unk08dc;int unk08e0;int unk08e4;int unk08e8;int unk08ec;int unk08f0;int unk08f4;int unk08f8;int unk08fc;int unk0900;int unk0904;int unk0908;int unk090c;int unk0910;int unk0914;int unk0918;int unk091c;int unk0920;int unk0924;int unk0928;int unk092c;int unk0930;int unk0934;int unk0938;int unk093c;int unk0940;int unk0944;int unk0948;int unk094c;int unk0950;int unk0954;int unk0958;int unk095c;int unk0960;int unk0964;int unk0968;int unk096c;int unk0970;int unk0974;int unk0978;int unk097c;int unk0980;int unk0984;int unk0988;int unk098c;int unk0990;int unk0994;int unk0998;int unk099c;int unk09a0;int unk09a4;int unk09a8;int unk09ac;int unk09b0;int unk09b4;int unk09b8;int unk09bc;int unk09c0;int unk09c4;int unk09c8;int unk09cc;int unk09d0;int unk09d4;int unk09d8;int unk09dc;int unk09e0;int unk09e4;int unk09e8;int unk09ec;int unk09f0;int unk09f4;int unk09f8;int unk09fc;int unk0a00;int unk0a04;int unk0a08;int unk0a0c;int unk0a10;int unk0a14;int unk0a18;int unk0a1c;int unk0a20;int unk0a24;int unk0a28;int unk0a2c;int unk0a30;int unk0a34;int unk0a38;int unk0a3c;int unk0a40;int unk0a44;int unk0a48;int unk0a4c;int unk0a50;int unk0a54;int unk0a58;int unk0a5c;int unk0a60;int unk0a64;int unk0a68;int unk0a6c;int unk0a70;int unk0a74;int unk0a78;int unk0a7c;int unk0a80;int unk0a84;int unk0a88;int unk0a8c;int unk0a90;int unk0a94;int unk0a98;int unk0a9c;int unk0aa0;int unk0aa4;int unk0aa8;int unk0aac;int unk0ab0;int unk0ab4;int unk0ab8;int unk0abc;int unk0ac0;int unk0ac4;int unk0ac8;int unk0acc;int unk0ad0;int unk0ad4;int unk0ad8;int unk0adc;int unk0ae0;int unk0ae4;int unk0ae8;int unk0aec;int unk0af0;int unk0af4;int unk0af8;int unk0afc;int unk0b00;int unk0b04;int unk0b08;int unk0b0c;int unk0b10;int unk0b14;int unk0b18;int unk0b1c;int unk0b20;int unk0b24;int unk0b28;int unk0b2c;int unk0b30;int unk0b34;int unk0b38;int unk0b3c;int unk0b40;int unk0b44;int unk0b48;int unk0b4c;int unk0b50;int unk0b54;int unk0b58;int unk0b5c;int unk0b60;int unk0b64;int unk0b68;int unk0b6c;int unk0b70;int unk0b74;int unk0b78;int unk0b7c;int unk0b80;int unk0b84;int unk0b88;int unk0b8c;int unk0b90;int unk0b94;int unk0b98;int unk0b9c;int unk0ba0;int unk0ba4;int unk0ba8;int unk0bac;int unk0bb0;int unk0bb4;int unk0bb8;int unk0bbc;int unk0bc0;int unk0bc4;int unk0bc8;int unk0bcc;int unk0bd0;int unk0bd4;int unk0bd8;int unk0bdc;int unk0be0;int unk0be4;int unk0be8;int unk0bec;int unk0bf0;int unk0bf4;int unk0bf8;int unk0bfc;int unk0c00;int unk0c04;int unk0c08;int unk0c0c;int unk0c10;int unk0c14;int unk0c18;int unk0c1c;int unk0c20;int unk0c24;int unk0c28;int unk0c2c;int unk0c30;int unk0c34;int unk0c38;int unk0c3c;int unk0c40;int unk0c44;int unk0c48;int unk0c4c;int unk0c50;int unk0c54;int unk0c58;int unk0c5c;int unk0c60;int unk0c64;int unk0c68;int unk0c6c;int unk0c70;int unk0c74;int unk0c78;int unk0c7c;int unk0c80;int unk0c84;int unk0c88;int unk0c8c;int unk0c90;int unk0c94;int unk0c98;int unk0c9c;int unk0ca0;int unk0ca4;int unk0ca8;int unk0cac;int unk0cb0;int unk0cb4;int unk0cb8;int unk0cbc;int unk0cc0;int unk0cc4;int unk0cc8;int unk0ccc;int unk0cd0;int unk0cd4;int unk0cd8;int unk0cdc;int unk0ce0;int unk0ce4;int unk0ce8;int unk0cec;int unk0cf0;int unk0cf4;int unk0cf8;int unk0cfc;int unk0d00;int unk0d04;int unk0d08;int unk0d0c;int unk0d10;int unk0d14;int unk0d18;int unk0d1c;int unk0d20;int unk0d24;int unk0d28;int unk0d2c;int unk0d30;int unk0d34;int unk0d38;int unk0d3c;int unk0d40;int unk0d44;int unk0d48;int unk0d4c;int unk0d50;int unk0d54;int unk0d58;int unk0d5c;int unk0d60;int unk0d64;int unk0d68;int unk0d6c;int unk0d70;int unk0d74;int unk0d78;int unk0d7c;int unk0d80;int unk0d84;int unk0d88;int unk0d8c;int unk0d90;int unk0d94;int unk0d98;int unk0d9c;int unk0da0;int unk0da4;int unk0da8;int unk0dac;int unk0db0;int unk0db4;int unk0db8;int unk0dbc;int unk0dc0;int unk0dc4;int unk0dc8;int unk0dcc;int unk0dd0;int unk0dd4;int unk0dd8;int unk0ddc;int unk0de0;int unk0de4;int unk0de8;int unk0dec;int unk0df0;int unk0df4;int unk0df8;int unk0dfc;int unk0e00;int unk0e04;int unk0e08;int unk0e0c;int unk0e10;int unk0e14;int unk0e18;int unk0e1c;int unk0e20;int unk0e24;int unk0e28;int unk0e2c;int unk0e30;int unk0e34;int unk0e38;int unk0e3c;int unk0e40;int unk0e44;int unk0e48;int unk0e4c;int unk0e50;int unk0e54;int unk0e58;int unk0e5c;int unk0e60;int unk0e64;int unk0e68;int unk0e6c;int unk0e70;int unk0e74;int unk0e78;int unk0e7c;int unk0e80;int unk0e84;int unk0e88;int unk0e8c;int unk0e90;int unk0e94;int unk0e98;int unk0e9c;int unk0ea0;int unk0ea4;int unk0ea8;int unk0eac;int unk0eb0;int unk0eb4;int unk0eb8;int unk0ebc;int unk0ec0;int unk0ec4;int unk0ec8;int unk0ecc;int unk0ed0;int unk0ed4;int unk0ed8;int unk0edc;int unk0ee0;int unk0ee4;int unk0ee8;int unk0eec;int unk0ef0;int unk0ef4;int unk0ef8;int unk0efc;int unk0f00;int unk0f04;int unk0f08;int unk0f0c;int unk0f10;int unk0f14;int unk0f18;int unk0f1c;int unk0f20;int unk0f24;int unk0f28;int unk0f2c;int unk0f30;int unk0f34;int unk0f38;int unk0f3c;int unk0f40;int unk0f44;int unk0f48;int unk0f4c;int unk0f50;int unk0f54;int unk0f58;int unk0f5c;int unk0f60;int unk0f64;int unk0f68;int unk0f6c;int unk0f70;int unk0f74;int unk0f78;int unk0f7c;int unk0f80;int unk0f84;int unk0f88;int unk0f8c;int unk0f90;int unk0f94;int unk0f98;int unk0f9c;int unk0fa0;int unk0fa4;int unk0fa8;int unk0fac;int unk0fb0;int unk0fb4;int unk0fb8;int unk0fbc;int unk0fc0;int unk0fc4;int unk0fc8;int unk0fcc;int unk0fd0;int unk0fd4;int unk0fd8;int unk0fdc;int unk0fe0;int unk0fe4;int unk0fe8;int unk0fec;int unk0ff0;int unk0ff4;int unk0ff8;int unk0ffc;int unk1000;int unk1004;int unk1008;int unk100c;int unk1010;int unk1014;int unk1018;int unk101c;int unk1020;int unk1024;int unk1028;int unk102c;int unk1030;int unk1034;int unk1038;int unk103c;int unk1040;int unk1044;int unk1048;int unk104c;int unk1050;int unk1054;int unk1058;int unk105c;int unk1060;int unk1064;int unk1068;int unk106c;int unk1070;int unk1074;int unk1078;int unk107c;int unk1080;int unk1084;int unk1088;int unk108c;int unk1090;int unk1094;int unk1098;int unk109c;int unk10a0;int unk10a4;int unk10a8;int unk10ac;int unk10b0;int unk10b4;int unk10b8;int unk10bc;int unk10c0;int unk10c4;int unk10c8;int unk10cc;int unk10d0;int unk10d4;int unk10d8;int unk10dc;int unk10e0;int unk10e4;int unk10e8;int unk10ec;int unk10f0;int unk10f4;int unk10f8;int unk10fc;int unk1100;int unk1104;int unk1108;int unk110c;int unk1110;int unk1114;int unk1118;int unk111c;int unk1120;int unk1124;int unk1128;int unk112c;int unk1130;int unk1134;int unk1138;int unk113c;int unk1140;int unk1144;int unk1148;int unk114c;int unk1150;int unk1154;int unk1158;int unk115c;int unk1160;int unk1164;int unk1168;int unk116c;int unk1170;int unk1174;int unk1178;int unk117c;int unk1180;int unk1184;int unk1188;int unk118c;int unk1190;int unk1194;int unk1198;int unk119c;int unk11a0;int unk11a4;int unk11a8;int unk11ac;int unk11b0;int unk11b4;int unk11b8;int unk11bc;int unk11c0;int unk11c4;int unk11c8;int unk11cc;int unk11d0;int unk11d4;int unk11d8;int unk11dc;int unk11e0;int unk11e4;int unk11e8;int unk11ec;int unk11f0;int unk11f4;int unk11f8;int unk11fc;int unk1200;int unk1204;int unk1208;int unk120c;int unk1210;int unk1214;int unk1218;int unk121c;int unk1220;int unk1224;int unk1228;int unk122c;int unk1230;int unk1234;int unk1238;int unk123c;int unk1240;int unk1244;int unk1248;int unk124c;int unk1250;int unk1254;int unk1258;int unk125c;int unk1260;int unk1264;int unk1268;int unk126c;int unk1270;int unk1274;int unk1278;int unk127c;int unk1280;int unk1284;int unk1288;int unk128c;int unk1290;int unk1294;int unk1298;int unk129c;int unk12a0;int unk12a4;int unk12a8;int unk12ac;int unk12b0;int unk12b4;int unk12b8;int unk12bc;int unk12c0;int unk12c4;int unk12c8;int unk12cc;int unk12d0;int unk12d4;int unk12d8;int unk12dc;int unk12e0;int unk12e4;int unk12e8;int unk12ec;int unk12f0;int unk12f4;int unk12f8;int unk12fc;int unk1300;int unk1304;int unk1308;int unk130c;int unk1310;int unk1314;int unk1318;int unk131c;int unk1320;int unk1324;int unk1328;int unk132c;int unk1330;int unk1334;int unk1338;int unk133c;int unk1340;int unk1344;int unk1348;int unk134c;int unk1350;int unk1354;int unk1358;int unk135c;int unk1360;int unk1364;int unk1368;int unk136c;int unk1370;int unk1374;int unk1378;int unk137c;int unk1380;int unk1384;int unk1388;int unk138c;int unk1390;int unk1394;int unk1398;int unk139c;int unk13a0;int unk13a4;int unk13a8;int unk13ac;int unk13b0;int unk13b4;int unk13b8;int unk13bc;int unk13c0;int unk13c4;int unk13c8;int unk13cc;int unk13d0;int unk13d4;int unk13d8;int unk13dc;int unk13e0;int unk13e4;int unk13e8;int unk13ec;int unk13f0;int unk13f4;int unk13f8;int unk13fc;int unk1400;int unk1404;int unk1408;int unk140c;int unk1410;int unk1414;int unk1418;int unk141c;int unk1420;int unk1424;int unk1428;int unk142c;int unk1430;int unk1434;int unk1438;int unk143c;int unk1440;int unk1444;int unk1448;int unk144c;int unk1450;int unk1454;int unk1458;int unk145c;int unk1460;int unk1464;int unk1468;int unk146c;int unk1470;int unk1474;int unk1478;int unk147c;int unk1480;int unk1484;int unk1488;int unk148c;int unk1490;int unk1494;int unk1498;int unk149c;int unk14a0;int unk14a4;int unk14a8;int unk14ac;int unk14b0;int unk14b4;int unk14b8;int unk14bc;int unk14c0;int unk14c4;int unk14c8;int unk14cc;int unk14d0;int unk14d4;int unk14d8;int unk14dc;int unk14e0;int unk14e4;int unk14e8;int unk14ec;int unk14f0;int unk14f4;int unk14f8;int unk14fc;int unk1500;int unk1504;int unk1508;int unk150c;int unk1510;int unk1514;int unk1518;int unk151c;int unk1520;int unk1524;int unk1528;int unk152c;int unk1530;int unk1534;int unk1538;int unk153c;int unk1540;int unk1544;int unk1548;int unk154c;int unk1550;int unk1554;int unk1558;int unk155c;int unk1560;int unk1564;int unk1568;int unk156c;int unk1570;int unk1574;int unk1578;int unk157c;int unk1580;int unk1584;int unk1588;int unk158c;int unk1590;int unk1594;int unk1598;int unk159c;int unk15a0;int unk15a4;int unk15a8;int unk15ac;int unk15b0;int unk15b4;int unk15b8;int unk15bc;int unk15c0;int unk15c4;int unk15c8;int unk15cc;int unk15d0;int unk15d4;int unk15d8;int unk15dc;int unk15e0;int unk15e4;int unk15e8;int unk15ec;int unk15f0;int unk15f4;int unk15f8;int unk15fc;int unk1600;int unk1604;int unk1608;int unk160c;int unk1610;int unk1614;int unk1618;int unk161c;int unk1620;int unk1624;int unk1628;int unk162c;int unk1630;int unk1634;int unk1638;int unk163c;int unk1640;int unk1644;int unk1648;int unk164c;int unk1650;int unk1654;int unk1658;int unk165c;int unk1660;int unk1664;int unk1668;int unk166c;int unk1670;int unk1674;int unk1678;int unk167c;int unk1680;int unk1684;int unk1688;int unk168c;int unk1690;int unk1694;int unk1698;int unk169c;int unk16a0;int unk16a4;int unk16a8;int unk16ac;int unk16b0;int unk16b4;int unk16b8;int unk16bc;int unk16c0;int unk16c4;int unk16c8;int unk16cc;int unk16d0;int unk16d4;int unk16d8;int unk16dc;int unk16e0;int unk16e4;int unk16e8;int unk16ec;int unk16f0;int unk16f4;int unk16f8;int unk16fc;int unk1700;int unk1704;int unk1708;int unk170c;int unk1710;int unk1714;int unk1718;int unk171c;int unk1720;int unk1724;int unk1728;int unk172c;int unk1730;int unk1734;int unk1738;int unk173c;int unk1740;int unk1744;int unk1748;int unk174c;int unk1750;int unk1754;int unk1758;int unk175c;int unk1760;int unk1764;int unk1768;int unk176c;int unk1770;int unk1774;int unk1778;int unk177c;int unk1780;int unk1784;int unk1788;int unk178c;int unk1790;int unk1794;int unk1798;int unk179c;int unk17a0;int unk17a4;int unk17a8;int unk17ac;int unk17b0;int unk17b4;int unk17b8;int unk17bc;int unk17c0;int unk17c4;int unk17c8;int unk17cc;int unk17d0;int unk17d4;int unk17d8;int unk17dc;int unk17e0;int unk17e4;int unk17e8;int unk17ec;int unk17f0;int unk17f4;int unk17f8;int unk17fc;int unk1800;int unk1804;int unk1808;int unk180c;int unk1810;int unk1814;int unk1818;int unk181c;int unk1820;int unk1824;int unk1828;int unk182c;int unk1830;int unk1834;int unk1838;int unk183c;int unk1840;int unk1844;int unk1848;int unk184c;int unk1850;int unk1854;int unk1858;int unk185c;int unk1860;int unk1864;int unk1868;int unk186c;int unk1870;int unk1874;int unk1878;int unk187c;int unk1880;int unk1884;int unk1888;int unk188c;int unk1890;int unk1894;int unk1898;int unk189c;int unk18a0;int unk18a4;int unk18a8;int unk18ac;int unk18b0;int unk18b4;int unk18b8;int unk18bc;int unk18c0;int unk18c4;int unk18c8;int unk18cc;int unk18d0;int unk18d4;int unk18d8;int unk18dc;int unk18e0;int unk18e4;int unk18e8;int unk18ec;int unk18f0;int unk18f4;int unk18f8;int unk18fc;int unk1900;int unk1904;int unk1908;int unk190c;int unk1910;int unk1914;int unk1918;int unk191c;int unk1920;int unk1924;int unk1928;int unk192c;int unk1930;int unk1934;int unk1938;int unk193c;int unk1940;int unk1944;int unk1948;int unk194c;int unk1950;int unk1954;int unk1958;int unk195c;int unk1960;int unk1964;int unk1968;int unk196c;int unk1970;int unk1974;int unk1978;int unk197c;int unk1980;int unk1984;int unk1988;int unk198c;int unk1990;int unk1994;int unk1998;int unk199c;int unk19a0;int unk19a4;int unk19a8;int unk19ac;int unk19b0;int unk19b4;int unk19b8;int unk19bc;int unk19c0;int unk19c4;int unk19c8;int unk19cc;int unk19d0;int unk19d4;int unk19d8;int unk19dc;int unk19e0;int unk19e4;int unk19e8;int unk19ec;int unk19f0;int unk19f4;int unk19f8;int unk19fc;int unk1a00;int unk1a04;int unk1a08;int unk1a0c;int unk1a10;int unk1a14;int unk1a18;int unk1a1c;int unk1a20;int unk1a24;int unk1a28;int unk1a2c;int unk1a30;int unk1a34;int unk1a38;int unk1a3c;int unk1a40;int unk1a44;int unk1a48;int unk1a4c;int unk1a50;int unk1a54;int unk1a58;int unk1a5c;int unk1a60;int unk1a64;int unk1a68;int unk1a6c;int unk1a70;int unk1a74;int unk1a78;int unk1a7c;int unk1a80;int unk1a84;int unk1a88;int unk1a8c;int unk1a90;int unk1a94;int unk1a98;int unk1a9c;int unk1aa0;int unk1aa4;int unk1aa8;int unk1aac;int unk1ab0;int unk1ab4;int unk1ab8;int unk1abc;int unk1ac0;int unk1ac4;int unk1ac8;int unk1acc;int unk1ad0;int unk1ad4;int unk1ad8;int unk1adc;int unk1ae0;int unk1ae4;int unk1ae8;int unk1aec;int unk1af0;int unk1af4;int unk1af8;int unk1afc;int unk1b00;int unk1b04;int unk1b08;int unk1b0c;int unk1b10;int unk1b14;int unk1b18;int unk1b1c;int unk1b20;int unk1b24;int unk1b28;int unk1b2c;int unk1b30;int unk1b34;int unk1b38;int unk1b3c;int unk1b40;int unk1b44;int unk1b48;int unk1b4c;int unk1b50;int unk1b54;int unk1b58;int unk1b5c;int unk1b60;int unk1b64;int unk1b68;int unk1b6c;int unk1b70;int unk1b74;int unk1b78;int unk1b7c;int unk1b80;int unk1b84;int unk1b88;int unk1b8c;int unk1b90;int unk1b94;int unk1b98;int unk1b9c;int unk1ba0;int unk1ba4;int unk1ba8;int unk1bac;int unk1bb0;int unk1bb4;int unk1bb8;int unk1bbc;int unk1bc0;int unk1bc4;int unk1bc8;int unk1bcc;int unk1bd0;int unk1bd4;int unk1bd8;int unk1bdc;int unk1be0;int unk1be4;int unk1be8;int unk1bec;int unk1bf0;int unk1bf4;int unk1bf8;int unk1bfc;int unk1c00;int unk1c04;int unk1c08;int unk1c0c;int unk1c10;int unk1c14;int unk1c18;int unk1c1c;int unk1c20;int unk1c24;int unk1c28;int unk1c2c;int unk1c30;int unk1c34;int unk1c38;int unk1c3c;int unk1c40;int unk1c44;int unk1c48;int unk1c4c;int unk1c50;int unk1c54;int unk1c58;int unk1c5c;int unk1c60;int unk1c64;int unk1c68;int unk1c6c;int unk1c70;int unk1c74;int unk1c78;int unk1c7c;int unk1c80;int unk1c84;int unk1c88;int unk1c8c;int unk1c90;int unk1c94;int unk1c98;int unk1c9c;int unk1ca0;int unk1ca4;int unk1ca8;int unk1cac;int unk1cb0;int unk1cb4;int unk1cb8;int unk1cbc;int unk1cc0;int unk1cc4;int unk1cc8;int unk1ccc;int unk1cd0;int unk1cd4;int unk1cd8;int unk1cdc;int unk1ce0;int unk1ce4;int unk1ce8;int unk1cec;int unk1cf0;int unk1cf4;int unk1cf8;int unk1cfc;int unk1d00;int unk1d04;int unk1d08;int unk1d0c;int unk1d10;int unk1d14;int unk1d18;int unk1d1c;int unk1d20;int unk1d24;int unk1d28;int unk1d2c;int unk1d30;int unk1d34;int unk1d38;int unk1d3c;int unk1d40;int unk1d44;int unk1d48;int unk1d4c;int unk1d50;int unk1d54;int unk1d58;int unk1d5c;int unk1d60;int unk1d64;int unk1d68;int unk1d6c;int unk1d70;int unk1d74;int unk1d78;int unk1d7c;int unk1d80;int unk1d84;int unk1d88;int unk1d8c;int unk1d90;int unk1d94;int unk1d98;int unk1d9c;int unk1da0;int unk1da4;int unk1da8;int unk1dac;int unk1db0;int unk1db4;int unk1db8;int unk1dbc;int unk1dc0;int unk1dc4;int unk1dc8;int unk1dcc;int unk1dd0;int unk1dd4;int unk1dd8;int unk1ddc;int unk1de0;int unk1de4;int unk1de8;int unk1dec;int unk1df0;int unk1df4;int unk1df8;int unk1dfc;int unk1e00;int unk1e04;int unk1e08;int unk1e0c;int unk1e10;int unk1e14;int unk1e18;int unk1e1c;int unk1e20;int unk1e24;int unk1e28;int unk1e2c;int unk1e30;int unk1e34;int unk1e38;int unk1e3c;int unk1e40;int unk1e44;int unk1e48;int unk1e4c;int unk1e50;int unk1e54;int unk1e58;int unk1e5c;int unk1e60;int unk1e64;int unk1e68;int unk1e6c;int unk1e70;int unk1e74;int unk1e78;int unk1e7c;int unk1e80;int unk1e84;int unk1e88;int unk1e8c;int unk1e90;int unk1e94;int unk1e98;int unk1e9c;int unk1ea0;int unk1ea4;int unk1ea8;int unk1eac;int unk1eb0;int unk1eb4;int unk1eb8;int unk1ebc;int unk1ec0;int unk1ec4;int unk1ec8;int unk1ecc;int unk1ed0;int unk1ed4;int unk1ed8;int unk1edc;int unk1ee0;int unk1ee4;int unk1ee8;int unk1eec;int unk1ef0;int unk1ef4;int unk1ef8;int unk1efc;int unk1f00;int unk1f04;int unk1f08;int unk1f0c;int unk1f10;int unk1f14;int unk1f18;int unk1f1c;int unk1f20;int unk1f24;int unk1f28;int unk1f2c;int unk1f30;int unk1f34;int unk1f38;int unk1f3c;int unk1f40;int unk1f44;int unk1f48;int unk1f4c;int unk1f50;int unk1f54;int unk1f58;int unk1f5c;int unk1f60;int unk1f64;int unk1f68;int unk1f6c;int unk1f70;int unk1f74;int unk1f78;int unk1f7c;int unk1f80;int unk1f84;int unk1f88;int unk1f8c;int unk1f90;int unk1f94;int unk1f98;int unk1f9c;int unk1fa0;int unk1fa4;int unk1fa8;int unk1fac;int unk1fb0;int unk1fb4;int unk1fb8;int unk1fbc;int unk1fc0;int unk1fc4;int unk1fc8;int unk1fcc;int unk1fd0;int unk1fd4;int unk1fd8;int unk1fdc;int unk1fe0;int unk1fe4;int unk1fe8;int unk1fec;int unk1ff0;int unk1ff4;int unk1ff8;int unk1ffc;int unk2000;int unk2004;int unk2008;int unk200c;int unk2010;int unk2014;int unk2018;int unk201c;int unk2020;int unk2024;int unk2028;int unk202c;int unk2030;int unk2034;int unk2038;int unk203c;int unk2040;int unk2044;int unk2048;int unk204c;int unk2050;int unk2054;int unk2058;int unk205c;int unk2060;int unk2064;Out output;int unk2078,unk207c;Settings* settings;
-bool FUN_005c7020(Out*,Out*);
+bool NavMeshPOVSearch_BuildPOVListForTriangles(Out*,Out*);
 };
 // pdb: NavMeshPOVSearch::BuildPOVListForTriangles | NavMeshPOVSearch.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apList, aRetPOVs
-bool Owner::FUN_005c7020(Out* input,Out* out) {
+bool Owner::NavMeshPOVSearch_BuildPOVListForTriangles(Out* input,Out* out) {
  output.Reserve(input->Size());
  Outer primary(output.Size());
  Outer secondary(output.Size());
  UShortList indices;
  for(unsigned i=0;i<input->Size();++i) {
-   unsigned n=input->RefAt(i)->graph->FUN_005c2490(input->RefAt(i)->index,&indices);
+   unsigned n=input->RefAt(i)->graph->NavMesh_GetPOVsForTriangle(input->RefAt(i)->index,&indices);
    for(unsigned j=0;j<n;++j) {
      Ref r(input->RefAt(i)->graph,indices.Item(j));
      if(!primary[i].contains(r))primary[i].add(r);
@@ -28421,14 +28467,14 @@ bool Owner::FUN_005c7020(Out* input,Out* out) {
    for(unsigned j=0;j<primary[i].Size();++j) {
      Ref* r=primary[i].ItemPtr(j);
      Encoded ends;
-     if(r->graph->FUN_005c25b0(r->index,ends)) {
+     if(r->graph->NavMesh_GetPOVForVertex(r->index,ends)) {
        FUN_005c5010* p=new FUN_005c5010;
        p->kind=0;p->pos=r->graph->Point(r->index);p->radius=settings->GetRadius();p->index=r->index;
        Face* a=r->graph->FaceAt(ends.first.Triangle());
        Face* b=r->graph->FaceAt(ends.second.Triangle());
        if(a->HasFlag(ends.first.Edge())||b->HasFlag(ends.second.Edge()))p->kind=1;
-       Ends e1=r->graph->FUN_005b8900(ends.first.Triangle(),ends.first.Edge());
-       Ends e2=r->graph->FUN_005b8900(ends.second.Triangle(),ends.second.Edge());
+       Ends e1=r->graph->NavMesh_GetEdgeVertices(ends.first.Triangle(),ends.first.Edge());
+       Ends e2=r->graph->NavMesh_GetEdgeVertices(ends.second.Triangle(),ends.second.Edge());
        p->first=*e1.End()-*e1.Start();p->second=*e2.End()-*e2.Start();
        p->second.z=p->first.z=0.0f;
        (*out)[i].add(p);
@@ -28613,12 +28659,12 @@ struct S5c3dd0_Grid {
         ix = (int)floor(rx);
         iy = (int)floor(ry);
     }
-    void FUN_005c3dd0(const float* point, float radius, S5c3dd0_ShortArray* out);
+    void NavMeshGrid_GetTriangleDataForAABB(const float* point, float radius, S5c3dd0_ShortArray* out);
 };
 
 // pdb: NavMeshGrid::GetTriangleDataForAABB | NavMeshGrid.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aLocStart, aLocEnd, apReturnArray
-void S5c3dd0_Grid::FUN_005c3dd0(const float* point, float radius, S5c3dd0_ShortArray* out)
+void S5c3dd0_Grid::NavMeshGrid_GetTriangleDataForAABB(const float* point, float radius, S5c3dd0_ShortArray* out)
 {
     int x0 = (int)floor((float)(point[0] - minX) / cellW);
     int y0 = (int)floor((float)(point[1] - minY) / cellH);
@@ -28656,7 +28702,7 @@ extern int DAT_00f47a3c;
 namespace w5da8c0 {
 
 extern "C" void* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
-extern "C" void* __cdecl FUN_00c0050a(void* object, int offset, void* fromType, void* toType, int isReference);
+extern "C" void* __cdecl __RTDynamicCast_2(void* object, int offset, void* fromType, void* toType, int isReference);
 void __cdecl FUN_00887da0(const char* format, ...);
 extern const char DAT_00e01900[];
 extern const char DAT_00e018a0[];
@@ -28668,7 +28714,7 @@ extern const char DAT_00e01648[];
 extern const char DAT_00e015d8[];
 
 struct MemoryManager {
-    void FUN_0086ba60(void* p);
+    void MemoryManager_Deallocate(void* p);
 };
 extern MemoryManager DAT_01090a78;
 
@@ -28773,7 +28819,7 @@ public:
         return false;
     }
     bool FUN_00bea7b0(K key, V& val) const;
-    void FUN_0089a5d0(void*& pos, K& key, V& val) const {
+    void NiTMapBase_GetNext_7(void*& pos, K& key, V& val) const {
         NiTMapItem<K, V>* item = (NiTMapItem<K, V>*)pos;
         key = item->m_key;
         val = item->m_val;
@@ -28845,7 +28891,7 @@ struct TESObjectCELL : TESForm {
 };
 
 struct TESWorldSpace : TESForm {
-    TESObjectCELL* FUN_00501d90(unsigned int cellKey);
+    TESObjectCELL* TESWorldSpace_GetCellFromKey(unsigned int cellKey);
 };
 
 struct NavMeshInfo;
@@ -28906,12 +28952,12 @@ public:
     T* m_pObject;
 };
 
-void __cdecl FUN_005b87d0(NiPointer<NavMesh>* dest, NavMesh* src)
+void __cdecl NavMeshPtr_MakeNavMeshPtr(NiPointer<NavMesh>* dest, NavMesh* src)
 {
     NiPointer<NavMesh> held(src);
     *dest = held;
 }
-void __cdecl FUN_005bf670(NavMeshInfo* info);
+void __cdecl NavMesh_FixPortalsFromNavMeshDeletion(NavMeshInfo* info);
 void __cdecl FUN_00501330(unsigned int key, short* x, short* y);
 unsigned int __cdecl FUN_00501240(int x, int y);
 
@@ -28935,20 +28981,20 @@ struct NavMeshInfo {
         return pParentSpace ? pParentSpace : (TESForm*)TESForm_GetFormByNumericID(parentSpaceID);
     }
     TESWorldSpace* GetParentWorldSpace() {
-        return (TESWorldSpace*)FUN_00c0050a(GetParentSpace(), 0, &DAT_00f46078, &DAT_00f47a58, 0);
+        return (TESWorldSpace*)__RTDynamicCast_2(GetParentSpace(), 0, &DAT_00f46078, &DAT_00f47a58, 0);
     }
-    TESObjectCELL* FUN_005d9710() {
+    TESObjectCELL* NavMeshInfo_GetCell() {
         TESWorldSpace* worldSpace = GetParentWorldSpace();
         if (worldSpace)
-            return worldSpace->FUN_00501d90(iCellKey);
-        return (TESObjectCELL*)FUN_00c0050a(GetParentSpace(), 0, &DAT_00f46078, &DAT_00f47a3c, 0);
+            return worldSpace->TESWorldSpace_GetCellFromKey(iCellKey);
+        return (TESObjectCELL*)__RTDynamicCast_2(GetParentSpace(), 0, &DAT_00f46078, &DAT_00f47a3c, 0);
     }
     bool GetNavMesh(NiPointer<NavMesh>& spNavMesh) {
-        FUN_005b87d0(&spNavMesh, pNavMesh);
+        NavMeshPtr_MakeNavMeshPtr(&spNavMesh, pNavMesh);
         return pNavMesh != 0;
     }
-    void FUN_005d91a0(NavMesh* navMesh);
-    void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
+    void NavMeshInfo_CreateFromNavMesh(NavMesh* navMesh);
+    void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
     ~NavMeshInfo();
 };
 
@@ -28975,39 +29021,39 @@ struct NavMeshInfoMap : TESForm {
             return 0;
         return infoArray;
     }
-    void FUN_005d9f90(NavMeshInfo* info);
+    void NavMeshInfoMap_RemoveInfoFromCellKeyMap(NavMeshInfo* info);
     void RemoveNavMeshInfo(unsigned int navMeshID) {
         NavMeshInfo* info;
         if (InfoMap.GetAt(navMeshID, info)) {
             InfoMap.FUN_00899cf0(navMeshID);
             if (m_kNavMeshInfoArraysByWorldspace.GetCount())
-                FUN_005d9f90(info);
+                NavMeshInfoMap_RemoveInfoFromCellKeyMap(info);
             SetAltered(true);
         }
     }
-    void FUN_005da8c0();
+    void NavMeshInfoMap_CheckMap();
 };
 
 // pdb: NavMeshInfoMap::CheckMap | NavMeshInfoMap.obj | fnv360_0822_retail, ustr, medium
-void NavMeshInfoMap::FUN_005da8c0()
+void NavMeshInfoMap::NavMeshInfoMap_CheckMap()
 {
     NavMeshInfoArray infosToRemove;
     void* it = InfoMap.GetFirstPos();
     while (it) {
         unsigned int navmeshID;
         NavMeshInfo* pinfo;
-        InfoMap.FUN_0089a5d0(it, navmeshID, pinfo);
+        InfoMap.NiTMapBase_GetNext_7(it, navmeshID, pinfo);
         if (!pinfo->GetParentSpace()) {
-            FUN_00887da0(DAT_00e01900, pinfo->GetNavMeshID(), pinfo->FUN_005d9710() ? pinfo->FUN_005d9710()->GetEditorID() : "");
+            FUN_00887da0(DAT_00e01900, pinfo->GetNavMeshID(), pinfo->NavMeshInfo_GetCell() ? pinfo->NavMeshInfo_GetCell()->GetEditorID() : "");
             infosToRemove.Add(pinfo);
         } else if (!pinfo->pNavMesh) {
-            FUN_00887da0(DAT_00e018a0, pinfo->GetNavMeshID(), pinfo->FUN_005d9710() ? pinfo->FUN_005d9710()->GetEditorID() : "");
-            FUN_005bf670(pinfo);
+            FUN_00887da0(DAT_00e018a0, pinfo->GetNavMeshID(), pinfo->NavMeshInfo_GetCell() ? pinfo->NavMeshInfo_GetCell()->GetEditorID() : "");
+            NavMesh_FixPortalsFromNavMeshDeletion(pinfo);
             infosToRemove.Add(pinfo);
         } else {
             NiPointer<NavMesh> spMesh;
             if (!pinfo->GetNavMesh(spMesh)) {
-                FUN_00887da0(DAT_00e01830, pinfo->GetNavMeshID(), pinfo->FUN_005d9710() ? pinfo->FUN_005d9710()->GetEditorID() : "");
+                FUN_00887da0(DAT_00e01830, pinfo->GetNavMeshID(), pinfo->NavMeshInfo_GetCell() ? pinfo->NavMeshInfo_GetCell()->GetEditorID() : "");
                 infosToRemove.Add(pinfo);
                 continue;
             }
@@ -29022,7 +29068,7 @@ void NavMeshInfoMap::FUN_005da8c0()
                     bremove = true;
                 }
                 if (bremove) {
-                    FUN_00887da0(DAT_00e017d0, pinfo->GetNavMeshID(), pinfo->FUN_005d9710() ? pinfo->FUN_005d9710()->GetEditorID() : "");
+                    FUN_00887da0(DAT_00e017d0, pinfo->GetNavMeshID(), pinfo->NavMeshInfo_GetCell() ? pinfo->NavMeshInfo_GetCell()->GetEditorID() : "");
                     pinfo->AdjacentNavMeshes.FUN_005e4fb0(i, 1);
                     --i;
                 }
@@ -29036,7 +29082,7 @@ void NavMeshInfoMap::FUN_005da8c0()
                     bremove = true;
                 }
                 if (bremove) {
-                    FUN_00887da0(DAT_00e017d0, pinfo->GetNavMeshID(), pinfo->FUN_005d9710() ? pinfo->FUN_005d9710()->GetEditorID() : "");
+                    FUN_00887da0(DAT_00e017d0, pinfo->GetNavMeshID(), pinfo->NavMeshInfo_GetCell() ? pinfo->NavMeshInfo_GetCell()->GetEditorID() : "");
                     pinfo->PreferredAdjacentNavMeshes.FUN_005e4fb0(i, 1);
                     --i;
                 }
@@ -29130,7 +29176,7 @@ void NavMeshInfoMap::FUN_005da8c0()
                     }
                 }
                 if (bShouldRegenerateInfo)
-                    pinfo->FUN_005d91a0(spNavMesh);
+                    pinfo->NavMeshInfo_CreateFromNavMesh(spNavMesh);
             }
         }
     }
@@ -29144,22 +29190,22 @@ void NavMeshInfoMap::FUN_005da8c0()
 
 // @f3 0x005c9020
 namespace f3m_005c9020 {
-struct MemoryManager { void FUN_0086ba60(void*); };
+struct MemoryManager { void MemoryManager_Deallocate(void*); };
 extern MemoryManager DAT_01090a78;
 struct Obj {
     void FUN_005c8c40();
-    Obj* FUN_005c9020(unsigned flags);
+    Obj* NiTMap_ScalarDeletingDestructor_31(unsigned flags);
 };
 // pdb: NiTMap<TESObjectCELL *,NiPointer<NiNode> >::`scalar deleting destructor' | NavMeshRender.obj | fnv360_0822_debug, vtable, medium
-Obj* Obj::FUN_005c9020(unsigned flags) {
+Obj* Obj::NiTMap_ScalarDeletingDestructor_31(unsigned flags) {
     FUN_005c8c40();
-    if (flags & 1) DAT_01090a78.FUN_0086ba60(this);
+    if (flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 }
 
 // @f3 0x005c9040
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00e00ff4;
 namespace f3m_005c9040 {
 namespace f3m_005c9040 {
@@ -29169,9 +29215,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void FUN_005c9040();
+    void BSSimpleArray_Destructor_32();
 };
-void SimpleArray::FUN_005c9040() {
+void SimpleArray::BSSimpleArray_Destructor_32() {
     vtable = &DAT_00e00ff4;
     if (data) {
         DAT_00e00ffc(data);
@@ -29238,8 +29284,8 @@ struct Matrix3 { float element[3][3]; };
 struct Transform { Matrix3 rotation; Point translation; float scale; };
 struct FixedString {
     const char* data;
-    static const char* __cdecl FUN_008242a0(const char*);
-    FixedString(const char* text) : data(FUN_008242a0(text)) {}
+    static const char* __cdecl NiGlobalStringTable_AddString(const char*);
+    FixedString(const char* text) : data(NiGlobalStringTable_AddString(text)) {}
     ~FixedString() {
         if (data != DAT_00e207a8) InterlockedDecrement(reinterpret_cast<long*>(const_cast<char*>(data)) - 2);
     }
@@ -29291,7 +29337,7 @@ struct NamedObject : RefObject {
     void** extraData;
     unsigned short extraSize, extraCapacity;
     NamedObject();
-    void FUN_008245d0(const FixedString&);
+    void NiObjectNET_SetName(const FixedString&);
 };
 struct SceneObject : NamedObject {
     Node* parent;
@@ -29300,7 +29346,7 @@ struct SceneObject : NamedObject {
     void *firstProperty, *lastProperty;
     unsigned propertyCount, flags;
     Transform local, world;
-    void FUN_004236f0(RefObject*);
+    void NiAVObject_AttachProperty(RefObject*);
     void SetTranslate(const Point& p) { local.translation = p; }
     void FUN_008264c0(UpdateData&);
     void FUN_008268a0();
@@ -29417,7 +29463,7 @@ template<class T> struct Array {
     virtual void Free(T*);
     virtual T* Reallocate(T*, unsigned);
     void FUN_0079ecc0(unsigned, unsigned);
-    void FUN_005c9070(unsigned, bool);
+    void BSSimpleArray_SetSize_11(unsigned, bool);
 
     void FUN_005c86f0(T* p, unsigned count) { for (unsigned i = 0; i < count; ++i) new (p + i) T; }
     Array(unsigned count) : data(0), size(0), capacity(0) {
@@ -29475,7 +29521,7 @@ struct Triangle {
 };
 struct Mesh;
 typedef Pointer<Mesh> MeshPtr;
-void __cdecl FUN_005b87d0(MeshPtr&, Mesh*);
+void __cdecl NavMeshPtr_MakeNavMeshPtr(MeshPtr&, Mesh*);
 template<class T> struct MeshArray {
     void* table;
     T* data;
@@ -29494,7 +29540,7 @@ struct MeshInfo {
     MeshArray<void*> doorReferences;
     Mesh* mesh;
     bool IsLoaded() const { return mesh != 0; }
-    void GetMesh(MeshPtr& out) { FUN_005b87d0(out, mesh); }
+    void GetMesh(MeshPtr& out) { NavMeshPtr_MakeNavMeshPtr(out, mesh); }
 };
 struct EdgeInfo { unsigned action; MeshInfo* target; unsigned short triangle; };
 struct AvoidSphere {
@@ -29534,7 +29580,7 @@ struct Mesh : FormBase {
     unsigned FUN_005b8e30();
     AvoidSphere& FUN_005b8e40(unsigned);
 };
-void __cdecl FUN_005b87d0(MeshPtr& out, Mesh* mesh) {
+void __cdecl NavMeshPtr_MakeNavMeshPtr(MeshPtr& out, Mesh* mesh) {
     MeshPtr held(mesh);
     out = held;
 }
@@ -29545,7 +29591,7 @@ struct MeshList {
     unsigned GetSize() const { return size; }
     MeshPtr FUN_0043c300(unsigned);
 };
-struct Cell { MeshList* FUN_007e55b0(); };
+struct Cell { MeshList* DetailedActorPathHandler_GetMoveMode(); };
 struct CellEntry {
     CellEntry* next;
     Cell* key;
@@ -29595,23 +29641,23 @@ struct Renderer {
     const Color* GetColors() const { return aColors; }
     const Color& GetColor(unsigned i) const { return GetColors()[i]; }
     int FUN_005c87e0(Triangle*);
-    void FUN_005c9bf0(Cell*, bool);
+    void NavMeshRender_AddDrawOnlyNavMeshes(Cell*, bool);
 };
 inline float CoverHeight(unsigned value) { if (value > 15) value = 15; return value * 16.0f; }
-SceneObject* __cdecl FUN_00ab1490(const Point&, const Point&, float, float, float, float, const Color&, const Color*);
+SceneObject* __cdecl BSTestObjects_CreateBox_2(const Point&, const Point&, float, float, float, float, const Color&, const Color*);
 SceneObject* __cdecl BSTestObjects_CreateSphere(float, int, int, const Color*);
-void __cdecl FUN_0047acf0(Node*);
-void __cdecl FUN_00ade300(Node*, int, int);
+void __cdecl AddNoLightingPropertyRecurse(Node*);
+void __cdecl BSShaderManager_PrepareObject(Node*, int, int);
 
 // pdb: NavMeshRender::AddDrawOnlyNavMeshes | NavMeshRender.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apCell, abUpdate
-void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
+void Renderer::NavMeshRender_AddDrawOnlyNavMeshes(Cell* apCell, bool abUpdate)
 {
     MeshList* meshes;
     unsigned int meshCount;
     if (!apCell)
         return;
-    meshes = apCell->FUN_007e55b0();
+    meshes = apCell->DetailedActorPathHandler_GetMoveMode();
     if (!meshes)
         return;
     meshCount = meshes->GetSize();
@@ -29701,7 +29747,7 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
                 if (triColor)
                 {
                     triVertList.SetSize(triVertexCount + 3, true);
-                    triColorList.FUN_005c9070(triVertexCount + 3, true);
+                    triColorList.BSSimpleArray_SetSize_11(triVertexCount + 3, true);
                     triVertList.SetAt(triVertexCount, triVertList.GetAt(verts[0]));
                     triColorList.GetAt(triVertexCount) = GetColor(triColor);
                     triIndices[indexCount] = triVertexCount;
@@ -29863,7 +29909,7 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
                         if (DAT_0107456c && cover > 1u)
                         {
                             float height = CoverHeight(cover);
-                            SceneObject* coverLine = FUN_00ab1490(edgeVertList.GetAt(edgeCount), edgeVertList.GetAt(end), DAT_00f67ac0,
+                            SceneObject* coverLine = BSTestObjects_CreateBox_2(edgeVertList.GetAt(edgeCount), edgeVertList.GetAt(end), DAT_00f67ac0,
                                                         DAT_00f67ac0, height, 0.0f, edgeColorList.GetAt(edgeCount), 0);
                             cellNode->AttachChild(coverLine, true);
                             Point direction = edgeVertList.GetAt(edgeCount) - edgeVertList.GetAt(end);
@@ -29873,7 +29919,7 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
                             {
                                 Point leftStart = edgeVertList.GetAt(end) - direction;
                                 Point leftEnd = edgeVertList.GetAt(end) + direction;
-                                SceneObject* leftLine = FUN_00ab1490(leftStart, leftEnd, DAT_00f67ab4, DAT_00f67ab4,
+                                SceneObject* leftLine = BSTestObjects_CreateBox_2(leftStart, leftEnd, DAT_00f67ab4, DAT_00f67ab4,
                                                            height + DAT_00f67ab8, 0.0f, GetColor(10), 0);
                                 cellNode->AttachChild(leftLine, true);
                             }
@@ -29881,7 +29927,7 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
                             {
                                 Point rightStart = edgeVertList.GetAt(edgeCount) - direction;
                                 Point rightEnd = edgeVertList.GetAt(edgeCount) + direction;
-                                SceneObject* rightLine = FUN_00ab1490(rightStart, rightEnd, DAT_00f67ab4, DAT_00f67ab4,
+                                SceneObject* rightLine = BSTestObjects_CreateBox_2(rightStart, rightEnd, DAT_00f67ab4, DAT_00f67ab4,
                                                           height + DAT_00f67ab8, 0.0f, GetColor(10), 0);
                                 cellNode->AttachChild(rightLine, true);
                             }
@@ -29900,9 +29946,9 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
         Pointer<SceneObject> lines(new Lines(edgeCount, edgeVertices, edgeColors, 0, 0, 0, edgeFlags));
         Pointer<Shader> lineShader(new Shader());
         lineShader->SetFlag(0x20, false);
-        lines->FUN_004236f0(lineShader);
-        lines->FUN_004236f0(spWireframe);
-        lines->FUN_004236f0(spZBuffer);
+        lines->NiAVObject_AttachProperty(lineShader);
+        lines->NiAVObject_AttachProperty(spWireframe);
+        lines->NiAVObject_AttachProperty(spZBuffer);
         lines->SetTranslate(Point().Set(0.0f, 0.0f, 1.0f));
         Pointer<SceneObject> connections(0);
         if (connectionCount > 0)
@@ -29916,8 +29962,8 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
             connections = new Lines(connectionCount, connectionVertices, connectionColors, 0, 0, 0, connectionFlags);
             lineShader = new Shader();
             lineShader->SetFlag(0x20, false);
-            connections->FUN_004236f0(lineShader);
-            connections->FUN_004236f0(spZBuffer);
+            connections->NiAVObject_AttachProperty(lineShader);
+            connections->NiAVObject_AttachProperty(spZBuffer);
             connections->SetTranslate(Point().Set(0.0f, 0.0f, 3.0f));
         }
         triVertices = new Point[triVertexCount];
@@ -29925,12 +29971,12 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
         FUN_00bffa60(triVertices, &triVertList.GetAt(0), triVertexCount * sizeof(Point));
         FUN_00bffa60(triColors, &triColorList.GetAt(0), triVertexCount * sizeof(Color));
         Pointer<SceneObject> triangles(new TriShape(triVertexCount, triVertices, 0, triColors, 0, 0, 0, triCount, triIndices));
-        triangles->FUN_008245d0(FixedString("NavMesh Triangles"));
+        triangles->NiObjectNET_SetName(FixedString("NavMesh Triangles"));
         Pointer<Shader> triShader(new Shader());
         triShader->SetFlag(0x20, false);
-        triangles->FUN_004236f0(spVertexColor);
-        triangles->FUN_004236f0(spZBuffer);
-        triangles->FUN_004236f0(triShader);
+        triangles->NiAVObject_AttachProperty(spVertexColor);
+        triangles->NiAVObject_AttachProperty(spZBuffer);
+        triangles->NiAVObject_AttachProperty(triShader);
         triangles->SetTranslate(Point().Set(0.0f, 0.0f, 1.0f));
         for (unsigned int i = 0; i < mesh->FUN_005b8e30(); i++)
         {
@@ -29939,7 +29985,7 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
             Pointer<SceneObject> sphere(BSTestObjects_CreateSphere(avoid->GetRadius(), 10, 10, &color));
             Pointer<Alpha> alpha(new Alpha());
             alpha->flags |= 1;
-            sphere->FUN_004236f0(alpha);
+            sphere->NiAVObject_AttachProperty(alpha);
             sphere->SetTranslate(avoid->GetCenter());
             cellNode->AttachChild(sphere, true);
         }
@@ -29947,8 +29993,8 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
         cellNode->AttachChild(triangles, true);
         if (connectionCount > 0)
             cellNode->AttachChild(connections, true);
-        FUN_0047acf0(cellNode);
-        FUN_00ade300(cellNode, 0, 0);
+        AddNoLightingPropertyRecurse(cellNode);
+        BSShaderManager_PrepareObject(cellNode, 0, 0);
     }
     if (abUpdate)
     {
@@ -29961,6 +30007,7 @@ void Renderer::FUN_005c9bf0(Cell* apCell, bool abUpdate)
 }   // namespace f3m_005c9bf0
 
 // @f3 0x005c08a0
+// name: medium confidence, the symbol link and a separate reading agree
 #include <float.h>
 #include <math.h>
 namespace f3m_005c08a0 {
@@ -30108,7 +30155,7 @@ struct Grid
     float dx, dy;
     Point lower, upper;
     TriList *cells;
-    void FUN_005b86c0(const Point &p, unsigned &row, unsigned &col)
+    void NavMeshGrid_GetGridRowAndColumn(const Point &p, unsigned &row, unsigned &col)
     {
         float vx = p.x - lower.x, vy = p.y - lower.y;
         float gx = vx / dx, gy = vy / dy;
@@ -30160,7 +30207,7 @@ struct NavMesh
     }
     Point FUN_004d45e0(unsigned short);
     bool FUN_005bda30(unsigned short, const Point &, float &, float, float);
-    void FUN_005c08a0(const ObstacleRef &, const Point &, TriList *);
+    void GetOverlappedTriangleList(const ObstacleRef &, const Point &, TriList *);
 };
 inline float Minimum(float a, float b)
 {
@@ -30176,15 +30223,15 @@ bool FUN_005dd4c0(const Point2 &, const Point2 &, const Point2 &, const Point2 &
 
 // pdb: NavMesh::GetOverlappedTriangleList | NavMesh_Util.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObstacle, afFudge, apRetTriangles
-void NavMesh::FUN_005c08a0(const ObstacleRef &obstacle, const Point &margin, TriList *result)
+void NavMesh::GetOverlappedTriangleList(const ObstacleRef &obstacle, const Point &margin, TriList *result)
 {
     unsigned int startRow = 0;
     unsigned int startCol = 0;
     unsigned int endRow = 0;
     unsigned int endCol = 0;
 
-    m_kGrid.FUN_005b86c0(obstacle->worldMin, startRow, startCol);
-    m_kGrid.FUN_005b86c0(obstacle->worldMax, endRow, endCol);
+    m_kGrid.NavMeshGrid_GetGridRowAndColumn(obstacle->worldMin, startRow, startCol);
+    m_kGrid.NavMeshGrid_GetGridRowAndColumn(obstacle->worldMax, endRow, endCol);
 
     Point cornersLocalSpace[4];
     cornersLocalSpace[0] =

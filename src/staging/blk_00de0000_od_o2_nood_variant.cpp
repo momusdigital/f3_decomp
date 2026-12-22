@@ -586,8 +586,9 @@ class __declspec(align(16)) S00dfb2b0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dfb2b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpStorageExtendedMeshShapeShapeSubpartStorage | hkpCollidehkpExtendedMeshShapeReflections.obj | tesv_win, objrun_prop, low
-const void* __cdecl FUN_00dfb2b0()
+const void* __cdecl getVtablehkpStorageExtendedMeshShapeShapeSubpartStorage()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -620,8 +621,9 @@ class __declspec(align(16)) S00dfb400_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dfb400
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpMalleableConstraintData | hkpDynamicsReflections.obj | tesv_win, caller_sim, low
-const void* __cdecl FUN_00dfb400()
+const void* __cdecl getVtablehkpMalleableConstraintData()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -809,8 +811,9 @@ class __declspec(align(16)) S00dfcb70_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dfcb70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpBallGun | hkpUtilitiesReflections.obj | tesv_win, objopen_prop, low
-const void* __cdecl FUN_00dfcb70()
+const void* __cdecl getVtablehkpBallGun()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -880,8 +883,9 @@ class __declspec(align(16)) S00dfcf40_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dfcf40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpStorageMeshShapeSubpartStorage | hkpCollidehkpMeshShapeReflections.obj | tesv_win, objrun_prop, low
-const void* __cdecl FUN_00dfcf40()
+const void* __cdecl getVtablehkpStorageMeshShapeSubpartStorage()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -1285,8 +1289,9 @@ class __declspec(align(16)) S00dff4f0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dff4f0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpGenericConstraintData | hkpDynamicsReflections.obj | tesv_win, caller_sim, low
-const void* __cdecl FUN_00dff4f0()
+const void* __cdecl getVtablehkpGenericConstraintData()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -1318,8 +1323,8 @@ class __declspec(align(16)) S00dff8b0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dff8b0
-// Proposed name (inferred, medium confidence): getVtablehkpMoppBvTreeShape
-const void* __cdecl FUN_00dff8b0()
+// name: inferred, medium confidence: getVtablehkpMoppBvTreeShape
+const void* __cdecl getVtablehkpMoppBvTreeShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -1351,8 +1356,8 @@ class __declspec(align(16)) S00dffa70_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dffa70
-// Proposed name (inferred, medium confidence): getVtablehkpDisableEntityCollisionFilter
-const void* __cdecl FUN_00dffa70()
+// name: inferred, medium confidence: getVtablehkpDisableEntityCollisionFilter
+const void* __cdecl getVtablehkpDisableEntityCollisionFilter()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;
@@ -1392,8 +1397,9 @@ class __declspec(align(16)) S00dffbb0_Object
 
 // Havok getVtable helper: build the object with the finish-loading flag and read its vtable pointer.
 // @fnv 0x00dffbb0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: getVtablehkpCylinderShape | hkpCollideReflections.obj | tesv_win, caller_sim, low
-const void* __cdecl FUN_00dffbb0()
+const void* __cdecl getVtablehkpCylinderShape()
 {
     FinishingFlag flag;
     flag.m_bFinishing = 0;

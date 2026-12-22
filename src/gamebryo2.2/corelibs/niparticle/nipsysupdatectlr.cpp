@@ -29,7 +29,7 @@ void* S00c27140::DestroyIfFlagged(unsigned int auiFlags)
     return this;
 }
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern char DAT_010be6b4[];
 
 struct CtorBase_cls
@@ -46,17 +46,18 @@ struct FUN_00c27160_cls
     unsigned int unk10;
     float m_14;
     float m_18;
-    void FUN_00a6cfe0(void* obj, unsigned int a1);
-    void* FUN_00c27160(unsigned int a1);
+    void NiTimeController_CopyMembers(void* obj, unsigned int a1);
+    void* NiPSysUpdateCtlr_CreateClone(unsigned int a1);
 };
 
-// Allocates a 0x34-byte object, runs its base constructor, zeroes m_14/m_18, sets its vtable, then passes it to FUN_00a6cfe0 with a1 and returns it.
+// Allocates a 0x34-byte object, runs its base constructor, zeroes m_14/m_18, sets its vtable, then passes it to NiTimeController_CopyMembers with a1 and returns it.
 // @fnv 0x00c27160
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysUpdateCtlr::CreateClone | NiPSysUpdateCtlr.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: kCloning
-void* FUN_00c27160_cls::FUN_00c27160(unsigned int a1)
+void* FUN_00c27160_cls::NiPSysUpdateCtlr_CreateClone(unsigned int a1)
 {
-    FUN_00c27160_cls* p = (FUN_00c27160_cls*)FUN_00aa13e0(0x34);
+    FUN_00c27160_cls* p = (FUN_00c27160_cls*)NiMemObject_OperatorNew(0x34);
     if (p != 0)
     {
         ((CtorBase_cls*)p)->ctorBase();
@@ -68,11 +69,11 @@ void* FUN_00c27160_cls::FUN_00c27160(unsigned int a1)
     {
         p = 0;
     }
-    this->FUN_00a6cfe0(p, a1);
+    this->NiTimeController_CopyMembers(p, a1);
     return p;
 }
 
-// Reconstruction of FUN_00c27290.
+// Reconstruction of NiPSysUpdateCtlr_SetTarget.
 //
 // thiscall member: `this` in ecx, one 4-byte stack argument (the callee
 // pops it, so the body ends with `ret 4`).
@@ -126,15 +127,16 @@ struct FnvNode
     FnvNode* f30;   // +0x30
     virtual void v0();
     virtual void v1();
-    void __thiscall FUN_00c27290(FnvNode* arg);
+    void __thiscall NiPSysUpdateCtlr_SetTarget(FnvNode* arg);
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 
 // @fnv 0x00c27290
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysUpdateCtlr::SetTarget | NiPSysUpdateCtlr.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkTarget
-void FnvNode::FUN_00c27290(FnvNode* pTarget)
+void FnvNode::NiPSysUpdateCtlr_SetTarget(FnvNode* pTarget)
 {
     ((FnvTarget*)this)->SetTarget(pTarget);
 
@@ -436,7 +438,7 @@ struct SpawnedController
     float m_24;
     float m_28;
     SpawnedOwner* m_2C;
-    void FUN_00c271c0(const float* pos);
+    void NiPSysUpdateCtlr_Update(const float* pos);
 };
 
 struct KindRtti
@@ -473,9 +475,10 @@ __forceinline bool StaticIsKindOf(const KindRtti* rtti, SpawnedItem* obj)
 }
 
 // @fnv 0x00c271c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysUpdateCtlr::Update | NiPSysUpdateCtlr.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: UpdateData
-void SpawnedController::FUN_00c271c0(const float* apPosition)
+void SpawnedController::NiPSysUpdateCtlr_Update(const float* apPosition)
 {
     unsigned short flags = m_08;
     m_14 = g_01015f5c;

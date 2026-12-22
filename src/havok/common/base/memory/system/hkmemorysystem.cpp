@@ -12,7 +12,7 @@ extern int DAT_01268418;
 
 // @fnv 0x00cbbfc0
 // pdb: TESLevItem::GetMaxLevelDifference | TESLevItem.obj | fnv360_0822_retail, vtable, medium
-int FUN_00cbbfc0()
+int TESLevItem_GetMaxLevelDifference()
 {
     return DAT_01268418;
 }
@@ -65,10 +65,10 @@ extern void FUN_00cbbfe0_dummy();
 static const VTable g_vtbl = {
     {(void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy, (void*)&FUN_00cbbfe0_dummy}};
 
-void __cdecl FUN_00cc0410(int handle, const char* fmt, ...);
+void __cdecl hkOstream_printf(int handle, const char* fmt, ...);
 
 struct hkOstream;
-int __cdecl FUN_00cc0410(hkOstream* ostr, const char* fmt, ...);
+int __cdecl hkOstream_printf(hkOstream* ostr, const char* fmt, ...);
 
 struct SixUnsignedValueRecord
 {

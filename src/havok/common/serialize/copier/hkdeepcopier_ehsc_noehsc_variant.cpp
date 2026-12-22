@@ -284,13 +284,13 @@ extern unsigned long DAT_010f3170;
 struct ThreadMemory
 {
     void* FUN_008f6f60(int bytes, int tag) throw();
-    void FUN_008f6d90(void* p, int bytes, int tag) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int bytes, int tag) throw();
 };
 inline ThreadMemory* Mem() throw()
 {
     return (ThreadMemory*)TlsGetValue(DAT_010f3170);
 }
-void __cdecl FUN_00901f10(void* arr, int elemSize);
+void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
 void __cdecl FUN_009234e0(void* dst, const void* src, int n);
 
 template <class T> struct Arr
@@ -305,7 +305,7 @@ template <class T> struct Arr
         if ((m_capAndFlags & 0x80000000) == 0)
         {
             int cap = m_capAndFlags & 0x3fffffff;
-            Mem()->FUN_008f6d90(m_data, cap * sizeof(T), 0x17);
+            Mem()->hkThreadMemory_deallocateChunk(m_data, cap * sizeof(T), 0x17);
         }
     }
     T& operator[](int i)
@@ -315,7 +315,7 @@ template <class T> struct Arr
     void PushBack(const T& t)
     {
         if (m_size == (m_capAndFlags & 0x3fffffff))
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         m_data[m_size] = t;
         m_size++;
     }

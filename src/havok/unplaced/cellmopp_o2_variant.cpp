@@ -63,7 +63,7 @@ struct This
     virtual void v43();
     virtual void v44();
     virtual Result* GetResult(char* output);
-    void FUN_00ca4e50(int first, int second);
+    void bhkBvTreeShape_CopyMembers(int first, int second);
     void bhkShape_CopyMembers(int first, int second);
 };
 struct Resolved
@@ -187,11 +187,11 @@ struct S_00910e00_Child
 };
 struct S_008f7580_Owner
 {
-    void FUN_008f7580(int first, int second);
+    void bhkShape_CopyMembers_2(int first, int second);
 };
 // pdb: bhkBvTreeShape::CopyMembers | bhkBvTreeShape.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apDest, arCloneData
-void This::FUN_00ca4e50(int first, int second)
+void This::bhkBvTreeShape_CopyMembers(int first, int second)
 {
     char output;
     Result* result = GetResult(&output);
@@ -204,7 +204,7 @@ void This::FUN_00ca4e50(int first, int second)
             result->item = (Item*)(found ? found->child : 0);
         }
     }
-    ((S_008f7580_Owner*)this)->FUN_008f7580(first, second);
+    ((S_008f7580_Owner*)this)->bhkShape_CopyMembers_2(first, second);
 }
 
 
@@ -258,7 +258,7 @@ struct HC1Base
     int unk14;
     int unk18;
     bool __thiscall FUN_00aa0ad0(NiStream* stream);
-    void __thiscall FUN_00ca4f40(NiStream* stream);
+    void __thiscall bhkBvTreeShape_RegisterStreamables(NiStream* stream);
 };
 // @f3 0x00910ef0
 namespace Task1473 {
@@ -266,11 +266,11 @@ struct First {
  virtual void v00(); virtual void v04(); virtual void v08();
  virtual void v0c(); virtual void v10(); virtual void* Get();
 };
-struct Base { bool FUN_008f8830(NiStream*); };
+struct Base { bool bhkShape_RegisterStreamables(NiStream*); };
 }
 // pdb: bhkBvTreeShape::RegisterStreamables | bhkBvTreeShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
-void HC1Base::FUN_00ca4f40(NiStream* stream) {
+void HC1Base::bhkBvTreeShape_RegisterStreamables(NiStream* stream) {
  if(this) {
   Task1473::First* first=(Task1473::First*)unk08;
   if(first) {
@@ -284,7 +284,7 @@ void HC1Base::FUN_00ca4f40(NiStream* stream) {
    }
   }
  }
- ((Task1473::Base*)this)->FUN_008f8830(stream);
+ ((Task1473::Base*)this)->bhkShape_RegisterStreamables(stream);
 }
 
 
@@ -329,7 +329,7 @@ struct Owner
     int flags;
     Node* node;
     void bhkShape_SaveBinary(Sink*);
-    void FUN_00ca4f80(Sink*);
+    void bhkBvTreeShape_SaveBinary(Sink*);
     void* getValue()
     {
         if (this)
@@ -350,6 +350,7 @@ struct Owner
     }
 };
 // @f3 0x00910f30
+// name: medium confidence, the symbol link and a separate reading agree
 struct NodeF3
 {
     virtual void v00();
@@ -364,7 +365,7 @@ struct OwnerF3
     int state;
     int flags;
     NodeF3* node;
-    void FUN_008f74e0(Sink*);
+    void bhkShape_SaveBinary_2(Sink*);
     void* getValue()
     {
         if (this)
@@ -386,11 +387,11 @@ struct OwnerF3
 };
 // pdb: bhkBvTreeShape::SaveBinary | bhkBvTreeShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void Owner::FUN_00ca4f80(Sink* sink)
+void Owner::bhkBvTreeShape_SaveBinary(Sink* sink)
 {
     OwnerF3* self = (OwnerF3*)this;
     sink->set(self->getValue());
-    self->FUN_008f74e0(sink);
+    self->bhkShape_SaveBinary_2(sink);
 }
 
 
@@ -409,7 +410,7 @@ struct Owner
     int unk00;
     int unk04;
     Interface* unk08;
-    void FUN_00ca5010();
+    void InitSetting_fPerceptionMult();
 };
 }  // namespace fnv_00ca5010
 
@@ -462,7 +463,7 @@ struct Owner
     virtual void V43();
     virtual void V44();
     virtual void V45(char*);
-    void FUN_00ca4e50(int, int);
+    void bhkBvTreeShape_CopyMembers(int, int);
     void bhkTriSampledHeightFieldBvTreeShape_CopyMembers(int first, int second);
 };
 // @fnv 0x00cafff0
@@ -471,7 +472,7 @@ void Owner::bhkTriSampledHeightFieldBvTreeShape_CopyMembers(int first, int secon
 {
     char local;
     V45(&local);
-    FUN_00ca4e50(first, second);
+    bhkBvTreeShape_CopyMembers(first, second);
 }
 }  // namespace fnv_00cafff0
 
@@ -691,11 +692,11 @@ class FUN_00ca4fd0_cls
     int unk04;
     Node* m_pReferencedNode;
 
-    void FUN_00ca4fd0(int first);
+    void bhkBvTreeShape_BuildDisplayGeometry(int first);
 };
 
 // @f3 0x00911010
-// Proposed name (inferred, medium confidence): bhkBvTreeShape::BuildDisplayGeometry
+// name: inferred, medium confidence: bhkBvTreeShape::BuildDisplayGeometry
 struct FUN_00ca4fd0_Node
 {
     virtual void f00();
@@ -761,7 +762,7 @@ struct FUN_00ca4fd0_Value2
     virtual void v51();
     virtual void Target(int first);
 };
-void FUN_00ca4fd0_cls::FUN_00ca4fd0(int first)
+void FUN_00ca4fd0_cls::bhkBvTreeShape_BuildDisplayGeometry(int first)
 {
     FUN_00ca4fd0_Node* pNode;
     Link* m_pTaskletData;
@@ -798,7 +799,7 @@ void FUN_00ca4fd0_cls::FUN_00ca4fd0(int first)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 extern "C" void __cdecl FUN_00c876f0();
 extern "C" void __cdecl FUN_00c87700();
 extern "C" char DAT_01030bf4[];
@@ -829,7 +830,7 @@ struct SpawnedObject
     }
     void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
 };
 
@@ -1100,7 +1101,7 @@ struct S00cb0820_World
     virtual void v45();
     virtual void v46();
     virtual void v47(S00cb0820_Outer* a1);
-    void FUN_00cb0820(S00cb0820_Outer* a1);
+    void bhkTriSampledHeightFieldBvTreeShape_Init(S00cb0820_Outer* a1);
 };
 
 // @f3 0x00922340
@@ -1170,7 +1171,7 @@ struct MyObj30 : MyRef
 
 // pdb: bhkTriSampledHeightFieldBvTreeShape::Init | bhkTriSampledHeightFieldBvTreeShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arInfo
-void S00cb0820_World::FUN_00cb0820(S00cb0820_Outer* outer)
+void S00cb0820_World::bhkTriSampledHeightFieldBvTreeShape_Init(S00cb0820_Outer* outer)
 {
     if (!outer) return;
     MyAligned al;
@@ -1258,16 +1259,17 @@ struct FUN_00cb00a0_Class
     virtual void* slot43(void*);
     virtual void* slot44(void*);
     virtual BinaryDataRecord* getData(void*);
-    void FUN_00cb00a0(char*);
+    void bhkTriSampledHeightFieldBvTreeShape_LoadBinary(char*);
 };
 
 // @f3 0x00921ce0
-struct FUN_00cb00a0_ClassF3 { void FUN_00910e70(char* object); };
+// name: medium confidence, the symbol link and a separate reading agree
+struct FUN_00cb00a0_ClassF3 { void bhkBvTreeShape_LoadBinary(char* object); };
 // pdb: bhkTriSampledHeightFieldBvTreeShape::LoadBinary | bhkTriSampledHeightFieldBvTreeShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void FUN_00cb00a0_Class::FUN_00cb00a0(char* object)
+void FUN_00cb00a0_Class::bhkTriSampledHeightFieldBvTreeShape_LoadBinary(char* object)
 {
-    ((FUN_00cb00a0_ClassF3*)this)->FUN_00910e70(object);
+    ((FUN_00cb00a0_ClassF3*)this)->bhkBvTreeShape_LoadBinary(object);
     if (object[0x1e5] != 1)
     {
         void* out;
@@ -1336,14 +1338,15 @@ struct T
     virtual void slot43() = 0;
     virtual void slot44() = 0;
     virtual void* Query(char*) = 0;
-    void FUN_00cb0120(void*);
-    void FUN_00ca4f80(void*);
+    void bhkTriSampledHeightFieldBvTreeShape_SaveBinary(void*);
+    void bhkBvTreeShape_SaveBinary(void*);
 };
 
 // @f3 0x00921d60
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkTriSampledHeightFieldBvTreeShape::SaveBinary | bhkTriSampledHeightFieldBvTreeShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void T::FUN_00cb0120(void* arg)
+void T::bhkTriSampledHeightFieldBvTreeShape_SaveBinary(void* arg)
 {
     char local;
     unsigned char* context = (unsigned char*)arg;
@@ -1363,7 +1366,7 @@ void T::FUN_00cb0120(void* arg)
         }
         data[0x10] = 0;
     }
-    FUN_00ca4f80(arg);
+    bhkBvTreeShape_SaveBinary(arg);
     if (context[0x1e4] != 1)
     {
         volatile unsigned int* data = (unsigned int*)Query(&local);
@@ -1406,10 +1409,11 @@ struct ValueOwner
         }
         return 0;
     }
-    bool __thiscall FUN_00c84ec0(int a);
-    bool __thiscall FUN_00ca5040(int a);
+    bool __thiscall bhkShape_CanShare(int a);
+    bool __thiscall bhkBvTreeShape_CanShare(int a);
 };
 // @f3 0x00911050
+// name: medium confidence, the symbol link and a separate reading agree
 struct Node_00ca5040
 {
     virtual void f00();
@@ -1497,14 +1501,14 @@ static __forceinline void* getVal(ValueOwner* owner)
 
 // pdb: bhkBvTreeShape::CanShare | bhkBvTreeShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arCloneData
-bool ValueOwner::FUN_00ca5040(int a)
+bool ValueOwner::bhkBvTreeShape_CanShare(int a)
 {
     ValueObj_00ca5040* pkColl = static_cast<ValueObj_00ca5040*>(getVal(this));
     bool bResult;
     if (pkColl)
         bResult = pkColl->v33(a);
     else
-        bResult = FUN_00c84ec0(a);
+        bResult = bhkShape_CanShare(a);
     return bResult;
 }
 

@@ -41,13 +41,13 @@ class FilterList
     int unk20;
     hkArray<SubFilter*> m_kFilters;
 
-    hkBoolRet FUN_00e49cf0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);
+    hkBoolRet hkpCollisionFilterList_isCollisionEnabled_5(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);
 };
 
 // @fnv 0x00e49cf0
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | fnv360_0822_retail, vtable, high
 // pdb params: input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB
-hkBoolRet FilterList::FUN_00e49cf0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7)
+hkBoolRet FilterList::hkpCollisionFilterList_isCollisionEnabled_5(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7)
 {
     for (int i = m_kFilters.m_iElementCount - 1; i >= 0; --i)
     {
@@ -171,7 +171,7 @@ template <class T> struct hkArray9BC0
 class CollisionFilterList9BC0
 {
   public:
-    hkBool9BC0 FUN_00e49bc0(const CollidableA9BC0& a, const CollidableB9BC0& b) const;
+    hkBool9BC0 hkpCollisionFilterList_isCollisionEnabled_2(const CollidableA9BC0& a, const CollidableB9BC0& b) const;
 
     int unk00;
     int unk04;
@@ -190,7 +190,7 @@ class CollisionFilterList9BC0
 // @fnv 0x00e49bc0
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | fnv360_0822_retail, vtable, high
 // pdb params: a, b
-hkBool9BC0 CollisionFilterList9BC0::FUN_00e49bc0(const CollidableA9BC0& a, const CollidableB9BC0& b) const
+hkBool9BC0 CollisionFilterList9BC0::hkpCollisionFilterList_isCollisionEnabled_2(const CollidableA9BC0& a, const CollidableB9BC0& b) const
 {
     for (int i = m_kFilters.GetLogicalSize() - 1; i >= 0; i--)
     {
@@ -251,7 +251,7 @@ template <class E> struct hkArray9C20
 class FilterList9C20
 {
   public:
-    hkBool9C20 FUN_00e49c20(const void* p0, const void* p1, const void* p2, const void* p3, const void* p4) const;
+    hkBool9C20 hkpCollisionFilterList_isCollisionEnabled_3(const void* p0, const void* p1, const void* p2, const void* p3, const void* p4) const;
     int unk00;
     int unk04;
     int unk08;
@@ -267,7 +267,7 @@ class FilterList9C20
 // @fnv 0x00e49c20
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | fnv360_0822_retail, vtable, high
 // pdb params: input, a, b, bContainer, bKey
-hkBool9C20 FilterList9C20::FUN_00e49c20(const void* p0, const void* p1, const void* p2, const void* p3,
+hkBool9C20 FilterList9C20::hkpCollisionFilterList_isCollisionEnabled_3(const void* p0, const void* p1, const void* p2, const void* p3,
                                         const void* p4) const
 {
     for (int i = m_kFilters.GetLogicalSize() - 1; i >= 0; i--)
@@ -332,7 +332,7 @@ template <class E> struct hkArray9C90
 class FilterList9C90
 {
   public:
-    hkBool9C90 FUN_00e49c90(const void* p0, const void* p1, const void* p2, const void* p3) const;
+    hkBool9C90 hkpCollisionFilterList_isCollisionEnabled_4(const void* p0, const void* p1, const void* p2, const void* p3) const;
     int unk00;
     int unk04;
     int unk08;
@@ -347,7 +347,7 @@ class FilterList9C90
 // @fnv 0x00e49c90
 // pdb: hkpCollisionFilterList::isCollisionEnabled | hkpCollisionFilterList.obj | fnv360_0822_retail, vtable, high
 // pdb params: aInput, bShape, bContainer, bKey
-hkBool9C90 FilterList9C90::FUN_00e49c90(const void* p0, const void* p1, const void* p2, const void* p3) const
+hkBool9C90 FilterList9C90::hkpCollisionFilterList_isCollisionEnabled_4(const void* p0, const void* p1, const void* p2, const void* p3) const
 {
     for (int i = m_kFilters.GetLogicalSize() - 1; i >= 0; i--)
     {
@@ -445,7 +445,7 @@ extern unsigned long DAT_010f3170;
 namespace na77840 {
 struct ThreadMemory {
     void* FUN_008f6d30(int nbytes, int cls) throw();
-    void FUN_008f6d90(void* p, int nbytes, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls) throw();
 };
 inline ThreadMemory* GetThreadMemory() { return (ThreadMemory*)TlsGetValue(DAT_010f3170); }
 inline int GetCapacity(const FilterArrayE49& a) { return a.capacity & 0x3fffffff; }
@@ -454,7 +454,7 @@ __forceinline void Assign(FilterArrayE49& dst, const FilterArrayE49& src)
     if (GetCapacity(dst) < src.size)
     {
         if ((dst.capacity & 0x80000000) == 0)
-            GetThreadMemory()->FUN_008f6d90(dst.data, GetCapacity(dst) * 4, 0x17);
+            GetThreadMemory()->hkThreadMemory_deallocateChunk(dst.data, GetCapacity(dst) * 4, 0x17);
         dst.data = (FilterE49**)GetThreadMemory()->FUN_008f6d30(src.size * 4, 0x17);
         dst.capacity = (dst.capacity & 0x40000000) | src.size;
     }

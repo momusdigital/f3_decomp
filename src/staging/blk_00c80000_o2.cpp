@@ -13,26 +13,26 @@ struct FUN_00c6c290_holder
 
 struct FUN_00c81550_holder
 {
-    void FUN_00c81550();
+    void bhkBlendCollisionObject_Destructor();
 };
 
 // @fnv 0x00c81550
 // pdb: bhkBlendCollisionObject::~bhkBlendCollisionObject | bhkBlendCollisionObject.obj | fnv360_0721_beta, call_seq, medium
-void FUN_00c81550_holder::FUN_00c81550()
+void FUN_00c81550_holder::bhkBlendCollisionObject_Destructor()
 {
     *(int*)this = (int)&DAT_010c53dc;
     --DAT_01267e60;
     ((FUN_00c6c290_holder*)this)->FUN_00c6c290();
 }
 
-void* __cdecl FUN_00c81c50(void*);
-// Calls FUN_00c81c50 on arg and returns the float at offset 0x18 of the result, or 1.0f if the result is null.
+void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(void*);
+// Calls bhkBlendCollisionObject_GetFirstCollisionObject on arg and returns the float at offset 0x18 of the result, or 1.0f if the result is null.
 // @fnv 0x00c82580
 // pdb: bhkBlendCollisionObject::GetBipBlendValue | bhkBlendCollisionObject.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apBip
 float FUN_00c82580(void* arg)
 {
-    void* p = FUN_00c81c50(arg);
+    void* p = bhkBlendCollisionObject_GetFirstCollisionObject(arg);
     return p ? *(float*)((char*)p + 0x18) : 1.0f;
 }
 
@@ -42,7 +42,7 @@ extern int DAT_011b09d8[];
 // @fnv 0x00c84cd0
 // pdb: bhkShape::GetMaterialColor | bhkShape.obj | fnv360_0822_retail, objrun, medium, conflict (skyrim: bhkShape::LinkObject)
 // pdb params: aeType, arColor
-void __cdecl FUN_00c84cd0(int aiIndex, void* apOut)
+void __cdecl bhkShape_GetMaterialColor(int aiIndex, void* apOut)
 {
     int* p = &DAT_011b09d8[aiIndex * 3];
     *(int*)apOut = p[0];
@@ -59,13 +59,14 @@ struct bhkBoxShape
     int m_auiShapeKeys;
     int m_pAuxiliaryObject;
     void* m_next;
-    void FUN_00c84e50(bool b);
+    void bhkShape_Link(bool b);
 };
 // Links m_next to this when b is set, otherwise clears it, then calls UpdateReference(b) on this as a bhkRefObject.
 // @fnv 0x00c84e50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkShape::Link | bhkShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: abAttach
-void bhkBoxShape::FUN_00c84e50(bool b)
+void bhkBoxShape::bhkShape_Link(bool b)
 {
     if (this && m_next)
     {
@@ -102,12 +103,12 @@ extern "C" void __cdecl operator delete(void*, unsigned int);
 struct FUN_00c88a20_cls
 {
     void __thiscall FUN_00c88930();
-    void* __thiscall FUN_00c88a20(unsigned int flags);
+    void* __thiscall NiTransformData_ScalarDeletingDestructor(unsigned int flags);
 };
 // Calls FUN_00c88930, then frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00c88a20
 // pdb: NiTransformData::`scalar deleting destructor' | NiTransformData.obj | fnv360_0822_retail, caller_sim, high
-void* __thiscall FUN_00c88a20_cls::FUN_00c88a20(unsigned int flags)
+void* __thiscall FUN_00c88a20_cls::NiTransformData_ScalarDeletingDestructor(unsigned int flags)
 {
     FUN_00c88930();
     if (flags & 1)
@@ -117,7 +118,7 @@ void* __thiscall FUN_00c88a20_cls::FUN_00c88a20(unsigned int flags)
 
 struct FUN_00cf4ce0_cls
 {
-    void FUN_00cf4ce0(int* arg);
+    void hkpBinaryAction_setEntityA(int* arg);
 };
 
 struct FUN_00c8aa40_cls
@@ -134,14 +135,14 @@ struct FUN_00c8aa40_cls
 void FUN_00c8aa40_cls::FUN_00c8aa40(int* pOther)
 {
     if (this && m_p8)
-        reinterpret_cast<FUN_00cf4ce0_cls*>(m_p8)->FUN_00cf4ce0(reinterpret_cast<FUN_00c8aa40_cls*>(pOther)->m_p8);
+        reinterpret_cast<FUN_00cf4ce0_cls*>(m_p8)->hkpBinaryAction_setEntityA(reinterpret_cast<FUN_00c8aa40_cls*>(pOther)->m_p8);
 }
 
 // @f3 0x005ad270
 namespace f3m_005ad270 {
-struct C_005ad270 { int FUN_005ad270(); };
+struct C_005ad270 { int PackageLocation_GetSaveSize(); };
 // pdb: PackageLocation::GetSaveSize | PackageLocation.obj | fnv360_0822_retail, call_seq, medium
-int C_005ad270::FUN_005ad270()
+int C_005ad270::PackageLocation_GetSaveSize()
 {
     int result = 5;
     char v = *(char*)this;
@@ -167,7 +168,7 @@ void FUN_00c8cd00(void* apBlock)
 
 struct FUN_00c9a6e0_struct
 {
-    void FUN_00c9a6e0();
+    void NiTLargeArray_RemoveAll();
 };
 
 struct FUN_00c9a820_class
@@ -180,24 +181,24 @@ struct FUN_00c9a820_class
 // pdb: bhkBlendController::ClearKeys | bhkBlendController.obj | fnv360_0822_retail, call_gap, medium
 void FUN_00c9a820_class::Reset()
 {
-    ((FUN_00c9a6e0_struct*)((char*)this + 0x38))->FUN_00c9a6e0();
+    ((FUN_00c9a6e0_struct*)((char*)this + 0x38))->NiTLargeArray_RemoveAll();
     *(float*)((char*)this + 0x54) = -1.0f;
     *(int*)((char*)this + 0x58) = 0;
     *(float*)((char*)this + 0x50) = -1.0f;
 }
 
-void __cdecl FUN_00c9ad60();
+void __cdecl bhkBlendController_Destructor();
 void __cdecl _delete(void* ptr, unsigned int size);
 struct FUN_00c9af20_class
 {
-    void FUN_00c9ad60();
-    void* FUN_00c9af20(int flag);
+    void bhkBlendController_Destructor();
+    void* bhkBlendController_ScalarDeletingDestructor_2(int flag);
 };
 // @fnv 0x00c9af20
-// Proposed name (inferred, medium confidence): bhkBlendController::ScalarDeletingDestructor
-void* FUN_00c9af20_class::FUN_00c9af20(int aiFlags)
+// name: inferred, medium confidence: bhkBlendController::ScalarDeletingDestructor
+void* FUN_00c9af20_class::bhkBlendController_ScalarDeletingDestructor_2(int aiFlags)
 {
-    FUN_00c9ad60();
+    bhkBlendController_Destructor();
     if (aiFlags & 1)
         _delete(this, 0x5c);
     return this;
@@ -213,9 +214,10 @@ struct FUN_00c80630_holder
     void ResetHolder();
 };
 // @f3 0x0045bd00
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_0086ba60_cls
 {
-    void FUN_0086ba60(int* p);
+    void MemoryManager_Deallocate(int* p);
 };
 extern FUN_0086ba60_cls DAT_01090a78;
 extern int DAT_00dbdf60;
@@ -227,7 +229,7 @@ void FUN_00c80630_holder::ResetHolder()
     int* old = *(int* volatile*)&m_p4;
     if (old)
     {
-        DAT_01090a78.FUN_0086ba60(old);
+        DAT_01090a78.MemoryManager_Deallocate(old);
     }
     m_p4 = 0;
     *(short*)((char*)&m_p8 + 2) = 0;
@@ -237,12 +239,13 @@ void FUN_00c80630_holder::ResetHolder()
 
 struct FUN_00c81640_cls
 {
-    void* __thiscall FUN_00c81640(bool flag);
+    void* __thiscall bhkBlendCollisionObject_ScalarDeletingDestructor(bool flag);
 };
 
 // @fnv 0x00c81640
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendCollisionObject::`scalar deleting destructor' | bhkBlendCollisionObject.obj | fnv360_1110_retail, caller_sim, low, conflict (skyrim: hkStiffSpringConstraintCinfo::SetPivotInB)
-void* __thiscall FUN_00c81640_cls::FUN_00c81640(bool abFree)
+void* __thiscall FUN_00c81640_cls::bhkBlendCollisionObject_ScalarDeletingDestructor(bool abFree)
 {
     *reinterpret_cast<void**>(this) = &DAT_010c53dc;
     --DAT_01267e60;
@@ -259,8 +262,8 @@ struct NiPoint3
 extern NiPoint3 DAT_011a9490;
 // Checks whether the NiPoint3 at offset 0x10 of p equals DAT_011a9490 and returns 1 if so, otherwise 0.
 // @fnv 0x00c84ec0
-// Proposed name (inferred, medium confidence): bhkShape::CanShare
-int __stdcall FUN_00c84ec0(void* apObject)
+// name: inferred, medium confidence: bhkShape::CanShare
+int __stdcall bhkShape_CanShare(void* apObject)
 {
     NiPoint3* v = (NiPoint3*)((char*)apObject + 0x10);
     if (v->x == DAT_011a9490.x && v->y == DAT_011a9490.y && v->z == DAT_011a9490.z)
@@ -271,18 +274,18 @@ int __stdcall FUN_00c84ec0(void* apObject)
 extern int DAT_010c69f4;
 struct FUN_00c6aca0_holder
 {
-    void* __thiscall FUN_00c6aca0();
+    void* __thiscall bhkWorld_Destructor();
 };
 struct FUN_00c9a040_cls
 {
-    void* __thiscall FUN_00c9a040(bool b);
+    void* __thiscall bhkWorldM_ScalarDeletingDestructor(bool b);
 };
 // @fnv 0x00c9a040
 // pdb: bhkWorldM::`scalar deleting destructor' | bhkWorldM.obj | fnv360_0822_retail, objrun, medium
-void* __thiscall FUN_00c9a040_cls::FUN_00c9a040(bool abFree)
+void* __thiscall FUN_00c9a040_cls::bhkWorldM_ScalarDeletingDestructor(bool abFree)
 {
     *(void**)this = (void*)&DAT_010c69f4;
-    ((FUN_00c6aca0_holder*)this)->FUN_00c6aca0();
+    ((FUN_00c6aca0_holder*)this)->bhkWorld_Destructor();
     if (abFree & 1)
         g_memoryManager.Deallocate(this - *(unsigned char*)(this - 1));
     return this;
@@ -396,9 +399,9 @@ namespace fnv_00c9a2c0 {
 struct NiPoint3
 {
     float x, y, z;
-    char* FUN_00a59af0(const char* pcName);
+    char* NiPoint3_GetViewerString(const char* pcName);
 };
-char* FUN_00a7d330(const char*);
+char* NiGetViewerString_2(const char*);
 extern __declspec(thread) int g_iTlsMemContext;
 
 struct StrArr
@@ -446,12 +449,12 @@ struct FUN_00c9ae80_class
 {
     void* m_p0;
     void* m_p4;
-    void* __thiscall FUN_00c9ae80(unsigned char b);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_18(unsigned char b);
 };
 // Sets m_p0 to DAT_010c6b04, frees m_p4 with NiFree, and if bit 0 of b is set deallocates this via g_memoryManager, returning this.
 // @fnv 0x00c9ae80
 // pdb: NiTArray<CombatGroup *,NiTMallocInterface<CombatGroup *> >::`scalar deleting destructor' | CombatManager.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00c9ae80_class::FUN_00c9ae80(unsigned char abFree)
+void* __thiscall FUN_00c9ae80_class::NiTArray_ScalarDeletingDestructor_18(unsigned char abFree)
 {
     void* p = m_p4;
     m_p0 = &DAT_010c6b04;
@@ -538,12 +541,12 @@ struct A51BF0Base
     static void* __cdecl operator new(unsigned int size);
 };
 
-struct FUN_00c6b910 : A51BF0Base
+struct bhkNiCollisionObject_Constructor : A51BF0Base
 {
-    FUN_00c6b910();
+    bhkNiCollisionObject_Constructor();
 };
 
-struct bhkBlendCollisionObject : FUN_00c6b910
+struct bhkBlendCollisionObject : bhkNiCollisionObject_Constructor
 {
     void* m_vtbl;
     unsigned char m_pad_04[8];
@@ -557,7 +560,7 @@ struct bhkBlendCollisionObject : FUN_00c6b910
     int m_i24;
     int m_i28;
 
-    void __thiscall FUN_00c657f0(void* p, int value);
+    void __thiscall bhkCollisionObject_CopyMembers(void* p, int value);
 
     bhkBlendCollisionObject()
     {
@@ -572,7 +575,7 @@ struct bhkBlendCollisionObject : FUN_00c6b910
         m_flag14 = 0;
     }
 
-    bhkBlendCollisionObject* FUN_00c81670(int value);
+    bhkBlendCollisionObject* bhkBlendCollisionObject_CreateClone(int value);
 };
 
 // @f3 0x008f31a0
@@ -590,14 +593,14 @@ struct bhkBlendCollisionObject : FUN_008d9f90 {
  virtual void slot1();
  static void* operator new(unsigned n) { return FUN_0089eb90(n); }
  bhkBlendCollisionObject() { ++DAT_010f2edc; m_f18=0.0f; m_flags&=0xfeff; m_f1c=1.0f; m_i20=10; m_i24=0; m_i28=0; m_flag14=0; }
- void FUN_008d1f10(void*,int);
+ void bhkCollisionObject_CopyMembers(void*,int);
 };
 }
 // pdb: bhkBlendCollisionObject::CreateClone | bhkBlendCollisionObject.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: arCloneData
-bhkBlendCollisionObject* bhkBlendCollisionObject::FUN_00c81670(int value) {
+bhkBlendCollisionObject* bhkBlendCollisionObject::bhkBlendCollisionObject_CreateClone(int value) {
  task1442::bhkBlendCollisionObject* p=new task1442::bhkBlendCollisionObject;
- ((task1442::bhkBlendCollisionObject*)this)->FUN_008d1f10(p,value);
+ ((task1442::bhkBlendCollisionObject*)this)->bhkCollisionObject_CopyMembers(p,value);
  p->m_f1c=this->m_f1c; p->m_f18=this->m_f18; p->m_i24=this->m_i24;
  return (bhkBlendCollisionObject*)p;
 }
@@ -618,7 +621,7 @@ struct A51BF0Base
 
 struct FUN_00c6b910_cls
 {
-    void FUN_00c6b910();
+    void bhkNiCollisionObject_Constructor();
 };
 
 struct bhkBlendCollisionObject : A51BF0Base
@@ -633,7 +636,7 @@ struct bhkBlendCollisionObject : A51BF0Base
 
     bhkBlendCollisionObject()
     {
-        reinterpret_cast<FUN_00c6b910_cls*>(this)->FUN_00c6b910();
+        reinterpret_cast<FUN_00c6b910_cls*>(this)->bhkNiCollisionObject_Constructor();
         m_vtbl = reinterpret_cast<int*>(&DAT_010c53dc);
         ++DAT_01267e60;
         m_f18 = 0.0f;
@@ -660,7 +663,7 @@ struct DynCastHelper
     NiObject* __thiscall DynamicCast(unsigned int const* rtti);
 };
 
-int* __cdecl FUN_00c4b470(int, int, int);
+int* __cdecl BSUtilities_GetObjectByName_2(int, int, int);
 
 struct StringHolder
 {
@@ -696,7 +699,7 @@ float GetFloatProperty(int aiObject, char const* apName)
         {
             {
                 StringHolder str(apName);
-                object = FUN_00c4b470(aiObject, reinterpret_cast<int>(&str.p), 0);
+                object = BSUtilities_GetObjectByName_2(aiObject, reinterpret_cast<int>(&str.p), 0);
             }
 
             if (object == 0)
@@ -797,6 +800,7 @@ struct FUN_00c87650_t : NiObjLB
 
 // Calls the base NiObjLB::LoadBinary, then dispatches virtual slot 43 on this with the stream.
 // @fnv 0x00c87650
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkSerializable::LoadBinary | bhkSerializable.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: bhkSerializable::RegisterStreamables)
 // pdb params: arStream
 void FUN_00c87650_t::LoadBinary(NiStream& stream)
@@ -809,16 +813,16 @@ void(__stdcall* DAT_0126813c_leave)(void*);
 
 struct FUN_00c88410_t
 {
-    void FUN_00caa140();
-    void* __thiscall FUN_00c88410(unsigned int flags);
+    void bhkMouseSpringAction_Destructor();
+    void* __thiscall bhkMouseSpringAction_ScalarDeletingDestructor(unsigned int flags);
 };
 
-// Calls FUN_00caa140, then deletes this with size 0x10 when flags has bit 0 set, and returns this.
+// Calls bhkMouseSpringAction_Destructor, then deletes this with size 0x10 when flags has bit 0 set, and returns this.
 // @fnv 0x00c88410
 // pdb: bhkMouseSpringAction::`scalar deleting destructor' | GlobalFunc.obj | fnv360_0822_retail, vtable_prefix, high
-void* __thiscall FUN_00c88410_t::FUN_00c88410(unsigned int flags)
+void* __thiscall FUN_00c88410_t::bhkMouseSpringAction_ScalarDeletingDestructor(unsigned int flags)
 {
-    FUN_00caa140();
+    bhkMouseSpringAction_Destructor();
     if (flags & 1)
         _delete(this, 0x10);
     return this;
@@ -827,12 +831,12 @@ void* __thiscall FUN_00c88410_t::FUN_00c88410(unsigned int flags)
 struct FUN_00c8a7e0_t
 {
     void FUN_00c8a720();
-    void* FUN_00c8a7e0(bool b);
+    void* BSFaceGenModelMap_Entry_ScalarDeletingDestructor(bool b);
 };
 // Calls FUN_00c8a720, then deletes this with size 0x10 when b has bit 0 set, and returns this.
 // @fnv 0x00c8a7e0
 // pdb: BSFaceGenModelMap::Entry::`scalar deleting destructor' | BSFaceGenManager.obj | fnv360_0822_retail, vtable, high
-void* FUN_00c8a7e0_t::FUN_00c8a7e0(bool abDelete)
+void* FUN_00c8a7e0_t::BSFaceGenModelMap_Entry_ScalarDeletingDestructor(bool abDelete)
 {
     FUN_00c8a720();
     if (abDelete & 1)
@@ -865,22 +869,23 @@ void FUN_00c8aa60_holder::FUN_00c8aa60(void* arg)
 
 struct H_00c8c810
 {
-    void FUN_00c84e50(bool);
+    void bhkShape_Link(bool);
     void InvokeCallbacksOnEntries();
     void ReleaseReferencedObjects();
-    void FUN_00c8b410(bool b);
+    void bhkListShape_Link(bool b);
 };
-// Calls one of two methods depending on b, then forwards b to FUN_00c84e50.
+// Calls one of two methods depending on b, then forwards b to bhkShape_Link.
 // @fnv 0x00c8b410
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkListShape::Link | bhkListShape.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: abAttach
-void H_00c8c810::FUN_00c8b410(bool b)
+void H_00c8c810::bhkListShape_Link(bool b)
 {
     if (b)
         InvokeCallbacksOnEntries();
     else
         ReleaseReferencedObjects();
-    FUN_00c84e50(b);
+    bhkShape_Link(b);
 }
 
 namespace fnv_00c8c090 {
@@ -1094,6 +1099,7 @@ struct FUN_00c80570_Node
     void RemoveNode(const NiPointer<AnimIdle>* keyp);
 };
 // @fnv 0x00c80570
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSSimpleList<NiPointer<BSTempEffect> >::Remove | BGSDecalNode.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: item
 void FUN_00c80570_Node::RemoveNode(const NiPointer<AnimIdle>* apKey)
@@ -1192,14 +1198,14 @@ struct RefOwner
 {
     RefObject* item;
     RefNode* head;
-    void __thiscall FUN_006e5cc0(int* param);
-    void __thiscall FUN_00c80a30(int* param);
+    void __thiscall NiPointer_OperatorAssign_9(int* param);
+    void __thiscall BSSimpleList_AddHead_3(int* param);
 };
-// If *param is set, prepends a RefNode holding item to head (when item exists) and calls FUN_006e5cc0(param).
+// If *param is set, prepends a RefNode holding item to head (when item exists) and calls NiPointer_OperatorAssign_9(param).
 // @fnv 0x00c80a30
 // pdb: BSSimpleList<NiPointer<ObstacleData> >::AddHead | NavMeshObstacleManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: item
-void RefOwner::FUN_00c80a30(int* param)
+void RefOwner::BSSimpleList_AddHead_3(int* param)
 {
     if (*param)
     {
@@ -1209,10 +1215,10 @@ void RefOwner::FUN_00c80a30(int* param)
             RefNode* node = memory ? new (memory) RefNode(item) : 0;
             node->next = head;
             head = node;
-            FUN_006e5cc0(param);
+            NiPointer_OperatorAssign_9(param);
             return;
         }
-        FUN_006e5cc0(param);
+        NiPointer_OperatorAssign_9(param);
     }
 }
 
@@ -1286,16 +1292,17 @@ struct FUN_00c81580_cls
     float m_f1C;
     int unk20;
     int m_i24;
-    void FUN_00c657f0(FUN_00c81580_cls* dest, void* other);
-    void FUN_00c81580(FUN_00c81580_cls* dest, void* other);
+    void bhkCollisionObject_CopyMembers(FUN_00c81580_cls* dest, void* other);
+    void bhkBlendCollisionObject_CopyMembers(FUN_00c81580_cls* dest, void* other);
 };
 
 // @fnv 0x00c81580
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendCollisionObject::CopyMembers | bhkBlendCollisionObject.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: hkStiffSpringConstraintCinfo::SetPivotInA)
 // pdb params: apDest, arCloneData
-void FUN_00c81580_cls::FUN_00c81580(FUN_00c81580_cls* dest, void* other)
+void FUN_00c81580_cls::bhkBlendCollisionObject_CopyMembers(FUN_00c81580_cls* dest, void* other)
 {
-    this->FUN_00c657f0(dest, other);
+    this->bhkCollisionObject_CopyMembers(dest, other);
     dest->m_f1C = m_f1C;
     dest->m_f18 = m_f18;
     dest->m_i24 = m_i24;
@@ -1344,7 +1351,7 @@ extern int DAT_01267e60;
 
 struct FUN_00c6b910_holder
 {
-    void FUN_00c6b910();
+    void bhkNiCollisionObject_Constructor();
 };
 
 struct FUN_00c81600_cls
@@ -1371,7 +1378,7 @@ struct FUN_00c81600_cls
 // @fnv 0x00c81600
 FUN_00c81600_cls* FUN_00c81600_cls::Initialize()
 {
-    reinterpret_cast<FUN_00c6b910_holder*>(this)->FUN_00c6b910();
+    reinterpret_cast<FUN_00c6b910_holder*>(this)->bhkNiCollisionObject_Constructor();
     *(int**)this = &DAT_010c53dc;
     DAT_01267e60++;
     m_18 = 0.0f;
@@ -1779,16 +1786,16 @@ struct ObjA
     unsigned char unk01[0x1b];
     void* m_p1c;
 };
-extern "C" unsigned char __cdecl FUN_00c84740(void* pA, void* pB);
-// Calls FUN_00c84740 with the m_p1c pointers of p2 and p3, stores the returned byte in p1->m_flag and returns p1.
+extern "C" unsigned char __cdecl bhkCollisionFilter_IsCollisionEnabled(void* pA, void* pB);
+// Calls bhkCollisionFilter_IsCollisionEnabled with the m_p1c pointers of p2 and p3, stores the returned byte in p1->m_flag and returns p1.
 // @fnv 0x00c84880
 // pdb: bhkCollisionFilter::isCollisionEnabled | bhkCollisionFilter.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arColA, arColB
-ObjA* __stdcall FUN_00c84880(ObjA* p1, ObjA* p2, ObjA* p3)
+ObjA* __stdcall bhkCollisionFilter_isCollisionEnabled(ObjA* p1, ObjA* p2, ObjA* p3)
 {
     void* pB = p2->m_p1c;
     void* pA = p3->m_p1c;
-    unsigned char result = FUN_00c84740(pB, pA);
+    unsigned char result = bhkCollisionFilter_IsCollisionEnabled(pB, pA);
     p1->m_flag = result;
     return p1;
 }
@@ -1805,12 +1812,12 @@ struct ChainNode
     int m_1c;
 };
 
-unsigned char __cdecl FUN_00c84740(int a1, int a2);
+unsigned char __cdecl bhkCollisionFilter_IsCollisionEnabled(int a1, int a2);
 
 // @fnv 0x00c848b0
 // pdb: bhkCollisionFilter::isCollisionEnabled | bhkCollisionFilter.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arInput, arBodyA, arBodyB, arCollection, aKey
-unsigned char* __stdcall FUN_00c848b0(unsigned char* pResult, int a2, ChainNode* pChainA, ChainNode* pChainB, int a5,
+unsigned char* __stdcall bhkCollisionFilter_isCollisionEnabled_2(unsigned char* pResult, int a2, ChainNode* pChainA, ChainNode* pChainB, int a5,
                                       int a6)
 {
     ChainNode* p = pChainB;
@@ -1826,14 +1833,14 @@ unsigned char* __stdcall FUN_00c848b0(unsigned char* pResult, int a2, ChainNode*
         q = q->m_0c;
     }
     int tailA = q->m_1c;
-    *pResult = FUN_00c84740(tailA, tailB);
+    *pResult = bhkCollisionFilter_IsCollisionEnabled(tailA, tailB);
     return pResult;
 }
 
-// FUN_00c84930: stdcall 3-arg wrapper.
-//   a2->m_24 and a3->m_1c are passed to the cdecl helper FUN_00c84740,
+// bhkCollisionFilter_isCollisionEnabled_3: stdcall 3-arg wrapper.
+//   a2->m_24 and a3->m_1c are passed to the cdecl helper bhkCollisionFilter_IsCollisionEnabled,
 //   the resulting byte is written through the first (out) parameter, which is returned.
-unsigned char __cdecl FUN_00c84740(int a1, int a2);
+unsigned char __cdecl bhkCollisionFilter_IsCollisionEnabled(int a1, int a2);
 
 struct NodeA
 {
@@ -1864,11 +1871,11 @@ struct NodeB
 // @fnv 0x00c84930
 // pdb: bhkCollisionFilter::isCollisionEnabled | bhkCollisionFilter.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arInput, arCollidableB
-unsigned char* __stdcall FUN_00c84930(unsigned char* pResult, NodeA* pNodeA, NodeB* pNodeB)
+unsigned char* __stdcall bhkCollisionFilter_isCollisionEnabled_3(unsigned char* pResult, NodeA* pNodeA, NodeB* pNodeB)
 {
     int v1 = pNodeB->m_1c;
     int v2 = pNodeA->m_24;
-    *pResult = FUN_00c84740(v2, v1);
+    *pResult = bhkCollisionFilter_IsCollisionEnabled(v2, v1);
     return pResult;
 }
 
@@ -1885,12 +1892,12 @@ struct ChainNode
     int m_1c;
 };
 
-unsigned char __cdecl FUN_00c84740(int a1, int a2);
+unsigned char __cdecl bhkCollisionFilter_IsCollisionEnabled(int a1, int a2);
 
 // @fnv 0x00c84960
 // pdb: bhkCollisionFilter::isCollisionEnabled | bhkCollisionFilter.obj | fnv360_0822_retail, objrun, medium
 // pdb params: input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB
-unsigned char* __stdcall FUN_00c84960(unsigned char* pResult, int aiUnused, ChainNode* pChainA, ChainNode* pChainB,
+unsigned char* __stdcall bhkCollisionFilter_isCollisionEnabled_4(unsigned char* pResult, int aiUnused, ChainNode* pChainA, ChainNode* pChainB,
                                       int a5, int a6, int a7, int a8)
 {
     ChainNode* q = pChainA;
@@ -1907,7 +1914,7 @@ unsigned char* __stdcall FUN_00c84960(unsigned char* pResult, int aiUnused, Chai
     }
     int tailB = p->m_1c;
 
-    *pResult = FUN_00c84740(tailA, tailB);
+    *pResult = bhkCollisionFilter_IsCollisionEnabled(tailA, tailB);
     return pResult;
 }
 }  // namespace fnv_00c84960
@@ -1934,7 +1941,7 @@ struct FUN_00c84dc0_cls
 
 // Calls FUN_00ba87d0 on p and, if true, checks that the low 5 bits of p->m_10 XOR this->m_10 are zero.
 // @fnv 0x00c84dc0
-// Proposed name (inferred, medium confidence): bhkShape::IsEqual
+// name: inferred, medium confidence: bhkShape::IsEqual
 bool FUN_00c84dc0_cls::FUN_00c84dc0(FUN_00c84dc0_param* pParam)
 {
     bool b = this->FUN_00ba87d0(pParam);
@@ -1976,9 +1983,9 @@ struct FUN_00c84e80_holder
     int __thiscall ApplyToNext(int* arg_2);
 };
 
-extern void __cdecl FUN_00cf0690(void* object, float value, int* data);
+extern void __cdecl hkpInertiaTensorComputer_computeShapeVolumeMassProperties(void* object, float value, int* data);
 
-// If this and m_next are non-null, passes m_next, the float at arg_2[1] and arg_2 to FUN_00cf0690; otherwise returns 1.
+// If this and m_next are non-null, passes m_next, the float at arg_2[1] and arg_2 to hkpInertiaTensorComputer_computeShapeVolumeMassProperties; otherwise returns 1.
 // @fnv 0x00c84e80
 // pdb: bhkShape::CalcMass | bhkShape.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: bhkShape::GetMaterialName)
 // pdb params: arProp
@@ -1989,7 +1996,7 @@ int FUN_00c84e80_holder::ApplyToNext(int* pData)
     if (this != 0 && m_next != 0)
     {
         float value = reinterpret_cast<float*>(pData)[1];
-        FUN_00cf0690(m_next, value, pData);
+        hkpInertiaTensorComputer_computeShapeVolumeMassProperties(m_next, value, pData);
     }
     else
     {
@@ -2121,11 +2128,12 @@ class FUN_00c84f10_cls
     int m_i08;
     int m_i0c;
     int m_i10;
-    int FUN_00c84f10(int a);
+    int bhkShape_GetSubshapeMaterial(int a);
 };
 
 // If a is not -1 and v51() returns an object, forwards a to its v56; otherwise returns m_i10 masked to 0x1f.
 // @f3 0x008f76a0
+// name: medium confidence, the symbol link and a separate reading agree
 struct TargetStub
 {
     virtual void t00();
@@ -2243,7 +2251,7 @@ struct OwnerStub
 
 // pdb: bhkShape::GetSubshapeMaterial | bhkShape.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiKey
-int FUN_00c84f10_cls::FUN_00c84f10(int a)
+int FUN_00c84f10_cls::bhkShape_GetSubshapeMaterial(int a)
 {
     if (a != -1)
     {
@@ -2310,14 +2318,15 @@ struct FUN_00c85ac0_cls : BaseThunk
     int unk04;
     A_t* unk08;
 
-    void FUN_00c85ac0(NiStream* a);
+    void bhkWorldObject_RegisterStreamables(NiStream* a);
 };
 
 // Walks this->unk08 to a nested object and calls its v15 with the stream, then calls FUN_00a81fe0 on the stream.
 // @fnv 0x00c85ac0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkWorldObject::RegisterStreamables | bhkWorldObject.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: arStream
-void FUN_00c85ac0_cls::FUN_00c85ac0(NiStream* pStream)
+void FUN_00c85ac0_cls::bhkWorldObject_RegisterStreamables(NiStream* pStream)
 {
     if (this)
     {
@@ -3045,14 +3054,14 @@ class C87710HavokObject
     virtual void vfunc2C();
     virtual void* GetData(bool& bIsValid);
 
-    unsigned int FUN_00c87710(C87710Stream& kStream);
+    unsigned int bhkSerializable_LoadCInfo(C87710Stream& kStream);
 };
 
 // Reads the object's data block of GetDataSize() bytes from the stream into the buffer returned by GetData and returns that size.
 // @f3 0x008f7f40
 // pdb: bhkSerializable::LoadCInfo | bhkSerializable.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-unsigned int C87710HavokObject::FUN_00c87710(C87710Stream& kStream)
+unsigned int C87710HavokObject::bhkSerializable_LoadCInfo(C87710Stream& kStream)
 {
     bool bIsValid;
     void* pvData = GetData(bIsValid);
@@ -3377,13 +3386,13 @@ class C87A10RefObject
 class C87A10WorldObject : public C87A10RefObject
 {
   public:
-    void FUN_00c87a10(bool bAdd);
+    void bhkAction_Link(bool bAdd);
 };
 
 // @fnv 0x00c87a10
 // pdb: bhkAction::Link | bhkAction.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abAttach
-void C87A10WorldObject::FUN_00c87a10(bool bAdd)
+void C87A10WorldObject::bhkAction_Link(bool bAdd)
 {
     if (this && m_pPointer)
         m_pPointer->m_ulUserData = bAdd ? this : 0;
@@ -3394,7 +3403,7 @@ extern int DAT_0126817c;
 
 // @fnv 0x00c88370
 // pdb: bhkCachingShapePhantom::GetRTTI | bhkCharacterController.obj | fnv360_0721_beta, objrun, medium
-void* __cdecl FUN_00c88370()
+void* __cdecl bhkCachingShapePhantom_GetRTTI()
 {
     return &DAT_0126817c;
 }
@@ -3728,6 +3737,7 @@ class FUN_00c886c0_cls
 
 // Creates a TLS flag guard, then if m_08 is set calls CallWithArgs(t,1,1), looks up DAT_012681f0 and applies the result if nonzero.
 // @f3 0x008fa3f0
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_010f32f8;
 void __cdecl FUN_00e34374();
 
@@ -3736,18 +3746,18 @@ struct SelfOrig
     unsigned int m_00;
     unsigned int m_04;
     TlsCallTarget* m_08;
-    void FUN_008f3010();
+    void bhkBlendCollisionObject_Destructor();
 };
 struct OrigGuard
 {
     SelfOrig* m_p;
     OrigGuard(SelfOrig* p) : m_p(p) { p->m_00 = (unsigned int)&FUN_00e34374; }
-    ~OrigGuard() { m_p->FUN_008f3010(); }
+    ~OrigGuard() { m_p->bhkBlendCollisionObject_Destructor(); }
 };
 struct TlsTargetOrig
 {
     unsigned int FUN_00825200(int* p);
-    void FUN_00825110(unsigned int v);
+    void NiObjectNET_RemoveController(unsigned int v);
 };
 void __cdecl FUN_008d7720(void* t, int a, int b);
 
@@ -3763,7 +3773,7 @@ void FUN_00c886c0_cls::CallTargetWithArgs()
         unsigned int r = t->FUN_00825200(&DAT_010f32f8);
         if (r != 0)
         {
-            t->FUN_00825110(r);
+            t->NiObjectNET_RemoveController(r);
         }
     }
 }
@@ -3820,7 +3830,7 @@ FUN_00c894d0::FUN_00c894d0(int a, int b, int c, int d, int e)
 namespace fnv_00c89540 {
 extern __declspec(thread) unsigned int g_tlsMemoryMode;
 int __cdecl FUN_00c802d0(int);
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 struct FUN_00c894d0
 {
     unsigned int unk00;
@@ -3837,7 +3847,7 @@ struct FUN_00c894d0
     FUN_00c894d0(int, int, int, int, int);
     static void* operator new(unsigned int count)
     {
-        return FUN_00aa13e0(count);
+        return NiMemObject_OperatorNew(count);
     }
 };
 struct ScopedMemoryMode
@@ -4178,7 +4188,7 @@ struct FUN_008fbef0_Stand
     virtual void v49();
     virtual void v50();
     virtual FUN_00c898e0_Sub* GetSub();
-    void FUN_008c1240(int a);
+    void BSNodeReferences_RegisterStreamables(int a);
 };
 // pdb: bhkConstraint::RegisterStreamables | bhkConstraint.obj | fnv360_0822_retail, objrun, low
 // pdb params: arStream
@@ -4194,7 +4204,7 @@ void FUN_00c898e0_Holder::DispatchToInnerSlot(int arg)
             p->Slot21(arg);
         }
     }
-    self->FUN_008c1240(arg);
+    self->BSNodeReferences_RegisterStreamables(arg);
 }
 
 
@@ -4367,14 +4377,15 @@ struct FUN_00c89960_cls
     virtual void v44();
     virtual void* v45(unsigned int* p);
     void __thiscall FUN_00c878c0(unsigned int a);
-    void FUN_00c89960(unsigned int a1);
+    void bhkConstraint_GetViewerStrings(unsigned int a1);
 };
 
 // Calls FUN_00c878c0 with a1, resolves an inner object via v45, calls its v5 with a1, then v41(1).
 // @f3 0x008fbf70
+// name: medium confidence, the symbol link and a separate reading agree
 struct Stub_8f80d0
 {
-    void FUN_008f80d0(void* stream);
+    void bhkSerializable_GetViewerStrings(void* stream);
 };
 struct InnerStub
 {
@@ -4389,10 +4400,10 @@ struct InnerStub
 
 // pdb: bhkConstraint::GetViewerStrings | bhkConstraint.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
-void FUN_00c89960_cls::FUN_00c89960(unsigned int a1)
+void FUN_00c89960_cls::bhkConstraint_GetViewerStrings(unsigned int a1)
 {
     unsigned int uiStream = *(volatile unsigned int*)&a1;
-    ((Stub_8f80d0*)this)->FUN_008f80d0((void*)uiStream);
+    ((Stub_8f80d0*)this)->bhkSerializable_GetViewerStrings((void*)uiStream);
 
     void* pThing = v45(&a1);
     if (pThing)
@@ -4467,10 +4478,11 @@ struct S_00c89a30_Obj
     virtual void v53(S_00c89a30_Obj* o, int f);
     int unk04;
     S_00c89a30_Owner* unk08;
-    void FUN_00c6b320(S_00c89a30_Owner* owner);
-    bool FUN_00c89a30(S_00c89a30_Obj* other);
+    void bhkWorld_Add_2(S_00c89a30_Owner* owner);
+    bool bhkConstraint_Add(S_00c89a30_Obj* other);
 };
 // @f3 0x008fc120
+// name: medium confidence, the symbol link and a separate reading agree
 struct S_00c89a30_ObjF3
 {
     virtual void s00();
@@ -4529,11 +4541,11 @@ struct S_00c89a30_ObjF3
 };
 struct S_00c89a30_LinkF3
 {
-    void FUN_008d8a30(S_00c89a30_Owner* owner);
+    void bhkWorld_Add_2(S_00c89a30_Owner* owner);
 };
 // pdb: bhkConstraint::Add | bhkConstraint.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: apWorld
-bool S_00c89a30_Obj::FUN_00c89a30(S_00c89a30_Obj* other)
+bool S_00c89a30_Obj::bhkConstraint_Add(S_00c89a30_Obj* other)
 {
     S_00c89a30_Owner* owner = this ? unk08 : 0;
     bool r = false;
@@ -4548,7 +4560,7 @@ bool S_00c89a30_Obj::FUN_00c89a30(S_00c89a30_Obj* other)
             {
                 self->detach();
                 self->attachTo(other, 1);
-                ((S_00c89a30_LinkF3*)other)->FUN_008d8a30(owner);
+                ((S_00c89a30_LinkF3*)other)->bhkWorld_Add_2(owner);
                 r = true;
             }
         }
@@ -5039,13 +5051,13 @@ struct S_00c8a280_Obj
     unsigned int m_08;
     S_00c8a280_Child* m_0c;
     S_00c8a280_Child* m_10;
-    void FUN_00c8a280(S_00c8a280_Stream& kStream);
+    void hkConstraintCinfo_SaveBinary(S_00c8a280_Stream& kStream);
 };
 // Writes a version value, the m_0c values of m_0c and m_10 (or 0), calls v4, then writes m_08 to the stream.
 // @f3 0x008fc5d0
 // pdb: hkConstraintCinfo::SaveBinary | bhkConstraint.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arStream
-void S_00c8a280_Obj::FUN_00c8a280(S_00c8a280_Stream& kStream)
+void S_00c8a280_Obj::hkConstraintCinfo_SaveBinary(S_00c8a280_Stream& kStream)
 {
     unsigned int uiVersion = 2;
     S_00c8a280_Save(kStream.m_pBackingStream, &uiVersion, 4);
@@ -5358,29 +5370,30 @@ struct FUN_00c8a7a0_cls
     virtual void v2C();
     virtual void* v2D(unsigned int* out);
     void Init(unsigned int a);
-    void FUN_00c8a7a0(unsigned int a1);
+    void bhkBinaryAction_LoadBinary(unsigned int a1);
 };
 
 // Calls Run twice on the object, calls Init, then obtains a pointer via v2D and zeroes its second and third words.
 // @f3 0x008fb740
+// name: medium confidence, the symbol link and a separate reading agree
 struct StreamStub_82b560
 {
-    void FUN_0082b560();
+    void NiStream_ReadLinkID_2();
 };
 struct ObjStub_8f7ea0
 {
-    void FUN_008f7ea0(void* stream);
+    void bhkSerializable_LoadBinary(void* stream);
 };
 
 // pdb: bhkBinaryAction::LoadBinary | bhkBinaryAction.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: arStream
-void FUN_00c8a7a0_cls::FUN_00c8a7a0(unsigned int a1)
+void FUN_00c8a7a0_cls::bhkBinaryAction_LoadBinary(unsigned int a1)
 {
     unsigned int uiStream = *(volatile unsigned int*)&a1;
     StreamStub_82b560* pStream = (StreamStub_82b560*)uiStream;
-    pStream->FUN_0082b560();
-    pStream->FUN_0082b560();
-    ((ObjStub_8f7ea0*)this)->FUN_008f7ea0(pStream);
+    pStream->NiStream_ReadLinkID_2();
+    pStream->NiStream_ReadLinkID_2();
+    ((ObjStub_8f7ea0*)this)->bhkSerializable_LoadBinary(pStream);
 
     void* pResult = v2D(&a1);
     if (pResult)
@@ -5429,6 +5442,7 @@ class FUN_00c8a800_cls : public ScriptOwnerBase
 
 // Calls the base writer, then stores the target's m_18 and m_1c into pOut->unk04 and pOut->unk08, or 0 when this or the target is null.
 // @fnv 0x00c8a800
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkOrientHingedBodyAction::CopyCinfo | bhkOrientHingedBodyAction.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arInfo
 void FUN_00c8a800_cls::WriteScriptTargetInfo(ScriptOutBlock* pOut)
@@ -5457,20 +5471,21 @@ class FUN_00c8a980_cls
     int unk04;
     Ca980Block* m_08;
     bool FUN_00ba87d0(FUN_00c8a980_cls* p);
-    bool FUN_00c8a980(FUN_00c8a980_cls* p);
+    bool bhkBinaryAction_IsEqual(FUN_00c8a980_cls* p);
 };
 
 // Calls FUN_00ba87d0 and, if it succeeds, also compares m_18 and m_1C of both objects' m_08 blocks, returning whether all match.
 // @f3 0x008fb7f0
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_00c8a980_clsF3
 {
-    bool FUN_008c1550(FUN_00c8a980_cls* apOther);
+    bool BSMultiBoundRoom_IsEqual(FUN_00c8a980_cls* apOther);
 };
 // pdb: bhkBinaryAction::IsEqual | bhkBinaryAction.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apObject
-bool FUN_00c8a980_cls::FUN_00c8a980(FUN_00c8a980_cls* apOther)
+bool FUN_00c8a980_cls::bhkBinaryAction_IsEqual(FUN_00c8a980_cls* apOther)
 {
-    bool result = ((FUN_00c8a980_clsF3*)this)->FUN_008c1550(apOther);
+    bool result = ((FUN_00c8a980_clsF3*)this)->BSMultiBoundRoom_IsEqual(apOther);
     if (result)
     {
         unsigned int a = (this != 0 && this->m_08 != 0) ? this->m_08->m_18 : 0;
@@ -5503,7 +5518,7 @@ class FUN_00c8adf0_cls : public FUN_00c8adf0_base
 };
 
 // @fnv 0x00c8adf0
-// Proposed name (inferred, medium confidence): bhkListShape::~bhkListShape
+// name: inferred, medium confidence: bhkListShape::~bhkListShape
 FUN_00c8adf0_cls::~FUN_00c8adf0_cls()
 {
     FUN_00c876a0();
@@ -5701,7 +5716,7 @@ struct ObjView8fcc70
 };
 struct FUN_008f7580_stub
 {
-    void FUN_008f7580(int a, int b);
+    void bhkShape_CopyMembers_2(int a, int b);
 };
 }
 
@@ -5728,7 +5743,7 @@ void FUN_00c8b000_cls::UpdateListEntries(int a1, int a2)
             }
         }
     }
-    reinterpret_cast<f3m_008fcc70::FUN_008f7580_stub*>(this)->FUN_008f7580(a1, a2);
+    reinterpret_cast<f3m_008fcc70::FUN_008f7580_stub*>(this)->bhkShape_CopyMembers_2(a1, a2);
 }
 
 
@@ -5784,7 +5799,7 @@ struct H_00c8b1d0
     virtual void reservedVirtual43();
     virtual void reservedVirtual44();
     virtual char* GetDataPosition(FileContext* volatile* object);
-    void FUN_00c84d00(FileContext* object);
+    void bhkShape_LoadBinary(FileContext* object);
     void bhkListShape_LoadBinary(FileContext* object);
 };
 void __cdecl FUN_00cf0930(char* data, void* shared, char* component);
@@ -5797,7 +5812,7 @@ void H_00c8b1d0::bhkListShape_LoadBinary(FileContext* volatile object)
 {
     FileContext* stableObject = object;
     stableObject->NiStream_ReadMultipleLinkIDs();
-    FUN_00c84d00(stableObject);
+    bhkShape_LoadBinary(stableObject);
     char* data = GetDataPosition(&object);
     if (!data)
         return;
@@ -5813,7 +5828,7 @@ void H_00c8b1d0::bhkListShape_LoadBinary(FileContext* volatile object)
 
 // HandleAllEntries — walks the entry array of the list object held at this+0x08
 // and forwards the parameter to each entry's handler-object virtual
-// (vtable slot 21), then calls the member routine FUN_00aa0ad0 on this.
+// (vtable slot 21), then calls the member routine bhkShape_RegisterStreamables on this.
 //
 // Count source: vtable slot 1 of the sub-object embedded at list+0x10, with
 // the owner chain (this, list) null-checked; the entry walk re-checks the
@@ -5900,11 +5915,11 @@ struct Owner00
     int unk04;
     List00* unk08;  // +0x08
 
-    void __thiscall FUN_00aa0ad0(void* param);  // defined elsewhere
+    void __thiscall bhkShape_RegisterStreamables(void* param);  // defined elsewhere
     void HandleAllEntries(void* param);
 };
 
-// Calls Handle(param) on each entry's handler in the list, then calls FUN_00aa0ad0(param).
+// Calls Handle(param) on each entry's handler in the list, then calls bhkShape_RegisterStreamables(param).
 // @fnv 0x00c8b240
 // pdb: bhkListShape::RegisterStreamables | bhkListShape.obj | fnv360_0721_beta, objrun_sim, low
 // pdb params: arStream
@@ -5940,7 +5955,7 @@ void Owner00::HandleAllEntries(void* param)
         }
     }
 
-    this->FUN_00aa0ad0(param);
+    this->bhkShape_RegisterStreamables(param);
 }
 
 struct DecCountProvider
@@ -6196,7 +6211,7 @@ struct bhkListShapeStub : bhkShapeCollectionBase
     int unk04;
     hkpListShapeStub* m_pHavokObject;
 
-    void FUN_00c8bcd0(ViewerStrings* pkStrings);
+    void bhkListShape_GetViewerStrings(ViewerStrings* pkStrings);
 };
 
 static inline hkpListShapeStub* GetHkListShape(bhkListShapeStub* p)
@@ -6205,12 +6220,13 @@ static inline hkpListShapeStub* GetHkListShape(bhkListShapeStub* p)
 }
 
 // @f3 0x008fd7e0
+// name: medium confidence, the symbol link and a separate reading agree
 extern char DAT_00e32750[];
 extern char DAT_00e347d0[];
 
 // pdb: bhkListShape::GetViewerStrings | bhkListShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
-void bhkListShapeStub::FUN_00c8bcd0(ViewerStrings* pkStrings)
+void bhkListShapeStub::bhkListShape_GetViewerStrings(ViewerStrings* pkStrings)
 {
     GetViewerStrings_base(pkStrings);
     pkStrings->Add(CreateDebugString(bhkListShape_ms_RTTI.m_pcName));
@@ -6818,15 +6834,16 @@ struct FUN_00c9a840_cls
     int unk44;
     unsigned int m_uiItemCount;
 
-    bool FUN_00a6cc80(FUN_00c9a840_cls* other);
-    bool FUN_00c9a840(FUN_00c9a840_cls* other);
+    bool NiTimeController_IsEqual(FUN_00c9a840_cls* other);
+    bool bhkBlendController_IsEqual(FUN_00c9a840_cls* other);
 };
 // @fnv 0x00c9a840
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendController::IsEqual | bhkBlendController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: apObject
-bool FUN_00c9a840_cls::FUN_00c9a840(FUN_00c9a840_cls* other)
+bool FUN_00c9a840_cls::bhkBlendController_IsEqual(FUN_00c9a840_cls* other)
 {
-    bool eq = FUN_00a6cc80(other);
+    bool eq = NiTimeController_IsEqual(other);
     if (eq)
     {
         eq = (m_uiItemCount == other->m_uiItemCount);
@@ -7041,15 +7058,15 @@ SubObject_c9ad60::~SubObject_c9ad60()
 
 // Destructor of the class; the empty body relies on the implicit destruction of the m_38 sub-object, which releases its m_00 via FUN_00aa10f0.
 // @fnv 0x00c9ad60
-// Proposed name (inferred, medium confidence): bhkBlendController::~bhkBlendController
+// name: inferred, medium confidence: bhkBlendController::~bhkBlendController
 FUN_00c9ad60_cls::~FUN_00c9ad60_cls()
 {}
 
-// FUN_00c9add0 : a one-line function - getter
+// bhkBlendCollisionObject_GetRTTI : a one-line function - getter
 extern int g_target_00c9add0;
 // @fnv 0x00c9add0
 // pdb: bhkBlendCollisionObject::GetRTTI | bhkBlendCollisionObject.obj | fnv360_0822_retail, objrun, medium
-void* FUN_00c9add0()
+void* bhkBlendCollisionObject_GetRTTI()
 {
     return &g_target_00c9add0;
 }
@@ -7839,7 +7856,7 @@ struct C818F0_cls
     int m_14;
     int m_18;
     int m_1c;
-    void FUN_00c65800(NiStream* p);
+    void bhkCollisionObject_LoadBinary(NiStream* p);
     void FUN_00c818f0(NiStream* p);
 };
 
@@ -7849,7 +7866,7 @@ struct C818F0_cls
 void C818F0_cls::FUN_00c818f0(NiStream* pStream)
 {
     int buf;
-    FUN_00c65800(pStream);
+    bhkCollisionObject_LoadBinary(pStream);
     ReadBinaryValue(pStream, m_18);
     ReadBinaryValue(pStream, m_1c);
     if (pStream->m_04 < 8)
@@ -7985,7 +8002,7 @@ struct FUN_00c825b0_cls
     int unk20;
     int m_i24;
 
-    void FUN_00c66060(ViewerStrings* pkStrings);
+    void bhkCollisionObject_AddViewerStrings(ViewerStrings* pkStrings);
     void AddToViewerStrings(ViewerStrings* pkStrings);
 };
 
@@ -7994,7 +8011,7 @@ struct FUN_00c825b0_cls
 // pdb params: apStrings
 void FUN_00c825b0_cls::AddToViewerStrings(ViewerStrings* pkStrings)
 {
-    FUN_00c66060(pkStrings);
+    bhkCollisionObject_AddViewerStrings(pkStrings);
     char* pcString;
     pcString = CreateDebugString(g_01267e64_str);
     pkStrings->Add(pcString);
@@ -8033,8 +8050,8 @@ struct FUN_00c84900_object
     int unk1c;
     void* field20;
 };
-extern unsigned char __cdecl FUN_00c84740(void* object, unsigned int value);
-// Calls the caller's virtual method with value, passes the result and object->field20 to FUN_00c84740, and stores the returned byte in output.
+extern unsigned char __cdecl bhkCollisionFilter_IsCollisionEnabled(void* object, unsigned int value);
+// Calls the caller's virtual method with value, passes the result and object->field20 to bhkCollisionFilter_IsCollisionEnabled, and stores the returned byte in output.
 // @fnv 0x00c84900
 // pdb: bhkCollisionFilter::isCollisionEnabled | bhkCollisionFilter.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arInput, arShape, arCollection, aKey
@@ -8043,13 +8060,13 @@ unsigned char* __stdcall CallAndStoreResult(unsigned char* output, FUN_00c84900_
 {
     unsigned int result = caller->FUN_00c84900_call(value);
     void* field = object->field20;
-    *output = FUN_00c84740(field, result);
+    *output = bhkCollisionFilter_IsCollisionEnabled(field, result);
     return output;
 }
 
-char* __cdecl FUN_00a7d5e0(const char* prefix, const char* str);
-char* __cdecl FUN_00a7d510(const char* prefix, unsigned int val);
-char* __cdecl FUN_00a7d370(const char* prefix, bool val);
+char* __cdecl NiGetViewerString_12(const char* prefix, const char* str);
+char* __cdecl NiGetViewerString_9(const char* prefix, unsigned int val);
+char* __cdecl NiGetViewerString_3(const char* prefix, bool val);
 
 extern const char* kFilterLayers[];
 extern const char* kFilterParts[];
@@ -8103,14 +8120,14 @@ void HavokFilterInfo::AppendToViewerStrings(ViewerStrings* pkStrings)
     char acBuffer[128];
 
     sprintf_s(acBuffer, sizeof(acBuffer), "0x%08X", m_uFilterInfo);
-    AddString(pkStrings, FUN_00a7d5e0("COLFILTER", acBuffer));
+    AddString(pkStrings, NiGetViewerString_12("COLFILTER", acBuffer));
 
     sprintf_s(acBuffer, sizeof(acBuffer), "0x%X", GetGroup());
-    AddString(pkStrings, FUN_00a7d5e0("-GROUP", acBuffer));
+    AddString(pkStrings, NiGetViewerString_12("-GROUP", acBuffer));
 
-    AddString(pkStrings, FUN_00a7d5e0("-LAYER", kFilterLayers[GetLayer()]));
+    AddString(pkStrings, NiGetViewerString_12("-LAYER", kFilterLayers[GetLayer()]));
 
-    AddString(pkStrings, FUN_00a7d370("-LINK", GetLink()));
+    AddString(pkStrings, NiGetViewerString_3("-LINK", GetLink()));
 
     if (GetLayer() == 8)
         goto LABEL_PART_STR;
@@ -8118,16 +8135,16 @@ void HavokFilterInfo::AppendToViewerStrings(ViewerStrings* pkStrings)
     {
     LABEL_PART_STR:
         const char* pszPart = kFilterParts[GetPart()];
-        AddString(pkStrings, FUN_00a7d5e0("-PART", pszPart));
+        AddString(pkStrings, NiGetViewerString_12("-PART", pszPart));
     }
     else if (GetLink())
     {
-        AddString(pkStrings, FUN_00a7d510("-PART", GetPart()));
+        AddString(pkStrings, NiGetViewerString_9("-PART", GetPart()));
     }
 
-    AddString(pkStrings, FUN_00a7d370("-NOCOL", GetNoCol()));
+    AddString(pkStrings, NiGetViewerString_3("-NOCOL", GetNoCol()));
 
-    AddString(pkStrings, FUN_00a7d370("-SCALED", GetScaled()));
+    AddString(pkStrings, NiGetViewerString_3("-SCALED", GetScaled()));
 }
 
 struct FUN_00c84d50_arg
@@ -8565,7 +8582,7 @@ struct DebugColorCompareCall {
 
     float x, y, z;
 
-    bool FUN_00914770(const NiPoint3* rhs);
+    bool NiPoint3_OperatorNotEquals(const NiPoint3* rhs);
 
 };
 
@@ -8588,7 +8605,7 @@ struct FUN_0083fc40 {
 
 };
 
-struct DebugNodeAttachCall { void FUN_004236f0(FUN_0083fc40* material); };
+struct DebugNodeAttachCall { void NiAVObject_AttachProperty(FUN_0083fc40* material); };
 
 // pdb: bhkWorldObject::CreateDisplayGeometry | bhkWorldObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNode
@@ -8632,7 +8649,7 @@ NiNodeX* bhkWorldObjectX::AddDebugNodeToWorld(NiNodeX* node)
 
         GetLayerColor(pData2 ? pData2->m_pCollisionShape : 0, &pt);
 
-        if (((DebugColorCompareCall*)&pt)->FUN_00914770(&FUN_00f731bc))
+        if (((DebugColorCompareCall*)&pt)->NiPoint3_OperatorNotEquals(&FUN_00f731bc))
 
         {
 
@@ -8642,7 +8659,7 @@ NiNodeX* bhkWorldObjectX::AddDebugNodeToWorld(NiNodeX* node)
 
             ++material->refs;
 
-            ((DebugNodeAttachCall*)node)->FUN_004236f0(material);
+            ((DebugNodeAttachCall*)node)->NiAVObject_AttachProperty(material);
 
         }
 
@@ -8943,13 +8960,14 @@ class C8A910Constraint
     virtual C8A910ConstraintData* GetConstraintData(unsigned int& ruiType);
 
     void LinkObjectBase(C8A910Stream& kStream);
-    void FUN_00c8a910(C8A910Stream& kStream);
+    void bhkBinaryAction_LinkObject(C8A910Stream& kStream);
 };
 
 // @f3 0x008fb780
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBinaryAction::LinkObject | bhkBinaryAction.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void C8A910Constraint::FUN_00c8a910(C8A910Stream& kStream)
+void C8A910Constraint::bhkBinaryAction_LinkObject(C8A910Stream& kStream)
 {
     C8A910Body* pkBodyA = (C8A910Body*)kStream.GetLoadedObject();
     C8A910Body* pkBodyB = (C8A910Body*)kStream.GetLoadedObject();
@@ -9049,7 +9067,7 @@ void RefChainOwner::DispatchChainNodes(Dispatcher* pDispatcher)
     bhkSerializable_SaveBinary(pDispatcher);
 }
 
-extern void* __cdecl FUN_00aa13e0(unsigned int size);
+extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern int DAT_01030bf4;
 extern int DAT_010c44e4;
 extern int DAT_010c485c;
@@ -9074,7 +9092,7 @@ struct Object_00c8ae60 : Base_00c8ae60
 {
     static void* operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
     Object_00c8ae60()
     {
@@ -9293,7 +9311,7 @@ SpawnedAllocHolder* FUN_00c85750();
 
 struct C8B8A0Alloc;
 struct C8B8A0Array;
-void FUN_00c908c0(C8B8A0Alloc* allocator, C8B8A0Array* arr, int capacity, int elemSize);
+void InitSetting_iMaxArrowsInQuiver(C8B8A0Alloc* allocator, C8B8A0Array* arr, int capacity, int elemSize);
 struct C8B8A0Array
 {
     int* m_data;
@@ -9310,7 +9328,7 @@ struct C8B8A0Array
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(int));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(int));
         }
     }
     void _setSize(C8B8A0Alloc& alloc, int n)
@@ -9376,7 +9394,7 @@ struct MyObj
 
 // Resizes the output key and value arrays to the map's entry count, then fills them with each entry's key and interface value.
 // @f3 0x008fcd80
-extern "C" void FUN_00901e90(struct F3Arr* arr, int newSize, int elemSize);
+extern "C" void hkArrayUtil__reserve(struct F3Arr* arr, int newSize, int elemSize);
 struct F3Arr
 {
     int* m_data;
@@ -9393,7 +9411,7 @@ struct F3Arr
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00901e90(this, newSize, sizeof(int));
+            hkArrayUtil__reserve(this, newSize, sizeof(int));
         }
     }
     void SetSizeAndGrow(int n)
@@ -9631,13 +9649,13 @@ class ObstacleManagerC9A
     int unk08;
     BSSimpleListC9A<NiPointerC9A<ObstacleDataC9A> > m_kObstacles;
 
-    void FUN_00c9a520(ObstacleDataC9A* pkData);
+    void bhkEntityListener_RemoveEntity(ObstacleDataC9A* pkData);
 };
 
 // Removes the given obstacle from m_kObstacles when pkData is non-null and its ref count is above zero.
 // @f3 0x0090a750
-// Proposed name (inferred, medium confidence): bhkEntityListener::RemoveEntity
-void ObstacleManagerC9A::FUN_00c9a520(ObstacleDataC9A* pkData)
+// name: inferred, medium confidence: bhkEntityListener::RemoveEntity
+void ObstacleManagerC9A::bhkEntityListener_RemoveEntity(ObstacleDataC9A* pkData)
 {
     if (pkData && pkData->m_uiRefCount > 0)
     {
@@ -9791,7 +9809,7 @@ struct SceneObject
     virtual SceneNode* AsNode();
     int unk04, unk08, unk0c, unk10, unk14, unk18;
     ExtraList* extras;
-    TargetController* FUN_00a5c570(int* type);
+    TargetController* NiObjectNET_GetController(int* type);
 };
 struct SceneNode : SceneObject
 {
@@ -10760,9 +10778,9 @@ struct N2066_ControllerList
     N2066_ControllerPtr item;
     N2066_ControllerList* next;
     ~N2066_ControllerList();
-    void FUN_004c25a0(const N2066_ControllerPtr& key);
+    void BSSimpleList_Remove_2(const N2066_ControllerPtr& key);
 };
-void N2066_ControllerList::FUN_004c25a0(const N2066_ControllerPtr& key)
+void N2066_ControllerList::BSSimpleList_Remove_2(const N2066_ControllerPtr& key)
 {
     if (!key.m_pObject)
         return;
@@ -10814,7 +10832,7 @@ struct N2066_ControllerExtra
 };
 
 extern N2066_ControllerRTTI DAT_010f31fc;
-N2066_ControllerExtra* FUN_00424fe0(WalkNode_cls*);
+N2066_ControllerExtra* bhkCollisionObject_GetbhkCollisionObject(WalkNode_cls*);
 // pdb: bhkUtilFunctions::RemoveSpringConstraints | bhkUtilFunctions.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apObject
 void ProcessControllerList(WalkNode_cls* node)
@@ -10822,7 +10840,7 @@ void ProcessControllerList(WalkNode_cls* node)
     if (node)
     {
         {
-            N2066_ControllerExtra* extra = FUN_00424fe0(node);
+            N2066_ControllerExtra* extra = bhkCollisionObject_GetbhkCollisionObject(node);
             if (extra && extra->collection)
             {
                 N2066_ControllerList* entry = &extra->collection->head;
@@ -10858,7 +10876,7 @@ void ProcessControllerList(WalkNode_cls* node)
                                 manager->FUN_004c8ee0(reinterpret_cast<Param5380d0*>(controller));
                             }
                             N2066_ControllerPtr spKey(controller);
-                            entry->FUN_004c25a0(spKey);
+                            entry->BSSimpleList_Remove_2(spKey);
                         }
                         break;
                         }
@@ -11135,7 +11153,7 @@ struct C817D0Cls
     unsigned int m_28;
 
     void __thiscall UpdateNodeState(int);
-    void FUN_00c65b00();
+    void bhkCollisionObject_NitohkTransform();
 };
 
 // @f3 0x008f3460
@@ -11143,7 +11161,7 @@ extern __declspec(thread) int DAT_tls_0x2a0;
 
 struct FUN_008d2120_holder
 {
-    int __thiscall FUN_008d2120();
+    int __thiscall bhkCollisionObject_NitohkTransform();
 };
 // pdb: bhkBlendCollisionObject::UpdateWorldData | bhkBlendCollisionObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: __formal
@@ -11166,7 +11184,7 @@ void C817D0Cls::UpdateNodeState(int)
         {
             if (state != 2)
             {
-                ((FUN_008d2120_holder*)this)->FUN_008d2120();
+                ((FUN_008d2120_holder*)this)->bhkCollisionObject_NitohkTransform();
                 m_0c = (unsigned short)(m_0c & 0xffbf);
                 return;
             }
@@ -11267,12 +11285,12 @@ struct FUN_00c87c50_cls
     virtual void slot36(bool b);
     int unk04;
     NiObject* unk08;
-    void FUN_00c87c50(NiObject* arg);
+    void bhkRefObject_SethkObject(NiObject* arg);
 };
 // @fnv 0x00c87c50
 // pdb: bhkRefObject::SethkObject | bhkRefObject.obj | fnv360_0822_retail, caller, medium
 // pdb params: aphkObject
-void FUN_00c87c50_cls::FUN_00c87c50(NiObject* apObject)
+void FUN_00c87c50_cls::bhkRefObject_SethkObject(NiObject* apObject)
 {
     if (unk08 != apObject)
     {
@@ -11286,7 +11304,7 @@ extern int DAT_01268160;
 
 // @fnv 0x00c87c80
 // pdb: bhkNiCollisionObject::GetRTTI | bhkNiCollisionObject.obj | fnv360_0822_retail, objrun, medium
-int* __cdecl FUN_00c87c80()
+int* __cdecl bhkNiCollisionObject_GetRTTI()
 {
     return &DAT_01268160;
 }
@@ -11312,15 +11330,15 @@ struct FUN_00a5d3d0
 {
     virtual ~FUN_00a5d3d0();
 };
-struct FUN_00c87d20 : FUN_00a5d3d0
+struct bhkRefObject_Destructor : FUN_00a5d3d0
 {
     int m_field04;
     FUN_00c905b0_Class* m_ref;
-    virtual ~FUN_00c87d20();
+    virtual ~bhkRefObject_Destructor();
 };
 // Destructor that enters a memory context and, if m_ref is set, calls FUN_00c905b0 on it.
 // @fnv 0x00c87d20
-FUN_00c87d20::~FUN_00c87d20()
+bhkRefObject_Destructor::~bhkRefObject_Destructor()
 {
     MemoryContextGuard guard;
     if (m_ref)
@@ -11329,18 +11347,19 @@ FUN_00c87d20::~FUN_00c87d20()
 
 struct FUN_00c87dc0_class
 {
-    void __thiscall FUN_00c87d20();
-    unsigned int __thiscall FUN_00c87dc0(unsigned char param_2);
+    void __thiscall bhkRefObject_Destructor();
+    unsigned int __thiscall bhkRefObject_ScalarDeletingDestructor(unsigned char param_2);
 };
 
 extern "C" void __cdecl operator delete(void*, unsigned int);
 
-// Calls FUN_00c87d20, then deletes this (0xC bytes) when bit 0 of param_2 is set, and returns this as an unsigned int.
+// Calls bhkRefObject_Destructor, then deletes this (0xC bytes) when bit 0 of param_2 is set, and returns this as an unsigned int.
 // @fnv 0x00c87dc0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkRefObject::`scalar deleting destructor' | bhkRefObject.obj | fnv360_0822_debug, caller_sim, low
-unsigned int __thiscall FUN_00c87dc0_class::FUN_00c87dc0(unsigned char param_2)
+unsigned int __thiscall FUN_00c87dc0_class::bhkRefObject_ScalarDeletingDestructor(unsigned char param_2)
 {
-    FUN_00c87d20();
+    bhkRefObject_Destructor();
     if ((param_2 & 1) != 0)
     {
         ::operator delete(this, 0xC);
@@ -11350,7 +11369,7 @@ unsigned int __thiscall FUN_00c87dc0_class::FUN_00c87dc0(unsigned char param_2)
 
 namespace fnv_00c87de0 {
 extern const char* DAT_01268160;
-char* __cdecl FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_2(const char*);
 
 struct StrArr;
 
@@ -11359,18 +11378,18 @@ struct StrArr;
 void __cdecl DispatchToTarget();
 // @fnv 0x00c87fa0
 // pdb: TESReactionForm::ClearDataComponent | TESReactionForm.obj | fnv360_0822_retail, vtable, medium
-void __cdecl FUN_00c87fa0()
+void __cdecl TESReactionForm_ClearDataComponent()
 {
     DispatchToTarget();
 }
 
-void FUN_00c6b760();
+void NiBoolKey_Equal();
 
 // @fnv 0x00c87fb0
 // Only jumps to 0x008a3650.
 void FUN_00c87fb0()
 {
-    FUN_00c6b760();
+    NiBoolKey_Equal();
 }
 
 struct Elem_c891
@@ -11430,7 +11449,7 @@ extern void FUN_00c87650();
 // @fnv 0x00c896b0
 // pdb: NiBoolInterpController::IsEqual | NiBoolInterpController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-void FUN_00c896b0()
+void NiBoolInterpController_IsEqual()
 {
     FUN_00c87650();
 }
@@ -12154,7 +12173,7 @@ void __cdecl FUN_00c818f0(int, int);
 // @fnv 0x00c8ff80
 // pdb: NiPSysResetOnLoopCtlr::RegisterStreamables | NiPSysResetOnLoopCtlr.obj | fnv360_0822_retail, call_seq, high
 // pdb params: kStream
-void __cdecl FUN_00c8ff80(int param_1, int param_2)
+void __cdecl NiPSysResetOnLoopCtlr_RegisterStreamables(int param_1, int param_2)
 {
     FUN_00c818f0(param_1, param_2);
 }
@@ -12167,7 +12186,7 @@ struct FUN_00c819a0_holder
 // @fnv 0x00c8ff90
 // pdb: BSMultiTargetTreadTransfController::LinkObject | BSMultiTargetTreadTransfController.obj | fnv360_0822_retail, call_seq, high
 // pdb params: arStream
-void __cdecl FUN_00c8ff90()
+void __cdecl BSMultiTargetTreadTransfController_LinkObject()
 {
     FUN_00c819a0_holder::InitFromFlags();
 }
@@ -12175,9 +12194,10 @@ void __cdecl FUN_00c8ff90()
 extern "C" void __cdecl FUN_00cb7610();
 
 // @fnv 0x00c8ffa0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSMultiTargetTreadTransfController::LoadBinary | BSMultiTargetTreadTransfController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void __cdecl FUN_00c8ffa0()
+void __cdecl BSMultiTargetTreadTransfController_LoadBinary()
 {
     FUN_00cb7610();
 }
@@ -12187,7 +12207,7 @@ extern void __cdecl FUN_00c819f0();
 // @fnv 0x00c8ffb0
 // pdb: BSMultiTargetTreadTransfController::RegisterStreamables | BSMultiTargetTreadTransfController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: arStream
-void __cdecl FUN_00c8ffb0()
+void __cdecl BSMultiTargetTreadTransfController_RegisterStreamables()
 {
     FUN_00c819f0();
 }
@@ -12195,8 +12215,8 @@ void __cdecl FUN_00c8ffb0()
 bool __cdecl FUN_00c815b0(C815B0Constraint* pkOther);
 
 // @fnv 0x00c8ffc0
-// Proposed name (inferred, medium confidence): BSMultiTargetTreadTransfController::SaveBinary
-bool __cdecl FUN_00c8ffc0(C815B0Constraint* pkOther)
+// name: inferred, medium confidence: BSMultiTargetTreadTransfController::SaveBinary
+bool __cdecl BSMultiTargetTreadTransfController_SaveBinary(C815B0Constraint* pkOther)
 {
     return FUN_00c815b0(pkOther);
 }
@@ -12217,17 +12237,17 @@ class C90160Derived : public BC88760Base
     {}
     virtual ~C90160Derived();
 
-    void FUN_00c81580(C90160Derived* destination, BC88760CloningProcess& cloning);
-    C90160Derived* FUN_00c90160(BC88760CloningProcess& cloning);
+    void bhkBlendCollisionObject_CopyMembers(C90160Derived* destination, BC88760CloningProcess& cloning);
+    C90160Derived* bhkBlendCollisionObjectAddRotation_CreateClone(BC88760CloningProcess& cloning);
 };
 
 // @f3 0x00901c40
 // pdb: bhkBlendCollisionObjectAddRotation::CreateClone | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: arCloneData
-C90160Derived* C90160Derived::FUN_00c90160(BC88760CloningProcess& cloning)
+C90160Derived* C90160Derived::bhkBlendCollisionObjectAddRotation_CreateClone(BC88760CloningProcess& cloning)
 {
     C90160Derived* clone = new C90160Derived();
-    FUN_00c81580(clone, cloning);
+    bhkBlendCollisionObject_CopyMembers(clone, cloning);
     clone->matrix = matrix;
     return clone;
 }
@@ -12236,7 +12256,7 @@ C90160Derived* C90160Derived::FUN_00c90160(BC88760CloningProcess& cloning)
 // 0x00c90350  xor eax,eax; ret
 // @fnv 0x00c90350
 // pdb: hkpAabbPhantom::getMotionState | bhkAvoidBox.obj | fnv360_0822_debug, vtable_prefix, medium
-int __cdecl FUN_00c90350()
+int __cdecl hkpAabbPhantom_getMotionState()
 {
     return 0;
 }
@@ -12247,7 +12267,7 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCr
 namespace f3m_00464c90 {
 namespace f3m_00464c90 {
 
-void __stdcall FUN_006ff040(int code, void* p);
+void __stdcall Actor_SetAnimAction(int code, void* p);
 
 struct C118 {
     int unk00, unk04, unk08, unk0c, unk10, unk14;
@@ -12268,18 +12288,18 @@ struct Owner {
     int unk100, unk104, unk108, unk10C, unk110, unk114;
     C118* m_118;
 
-    bool FUN_00463650();
-    bool FUN_00464c90(unsigned int value);
+    bool Animation_SpecialIdlePlay();
+    bool Animation_SpecialIdlePlay_2(unsigned int value);
 };
 
 // pdb: Animation::SpecialIdlePlay | Animation.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apActor
-bool Owner::FUN_00464c90(unsigned int value)
+bool Owner::Animation_SpecialIdlePlay_2(unsigned int value)
 {
-    if (FUN_00463650())
+    if (Animation_SpecialIdlePlay())
     {
         m_118->m_34 = value;
-        FUN_006ff040(0xd, m_118->m_18);
+        Actor_SetAnimAction(0xd, m_118->m_18);
         return true;
     }
     return false;
@@ -12409,7 +12429,7 @@ class ListNode0AA0
     {
         m_pkNext = 0;
     }
-    void FUN_00c80aa0(const NiPointer0AA0<RefObject0AA0>& spRetainedObject);
+    void BSSimpleList_AddTail(const NiPointer0AA0<RefObject0AA0>& spRetainedObject);
 
     NiPointer0AA0<RefObject0AA0> m_pReferencedObject;
     ListNode0AA0* m_pkNext;
@@ -12417,9 +12437,10 @@ class ListNode0AA0
 
 // Appends spRetainedObject to the tail of the linked list, reusing the last node's slot if it is empty.
 // @fnv 0x00c80aa0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: BSSimpleList<NiPointer<BSTempEffect> >::AddTail | BSTempEffectSimpleDecal.obj | fnv360_0822_retail, call_gap, low
 // pdb params: item
-void ListNode0AA0::FUN_00c80aa0(const NiPointer0AA0<RefObject0AA0>& spRetainedObject)
+void ListNode0AA0::BSSimpleList_AddTail(const NiPointer0AA0<RefObject0AA0>& spRetainedObject)
 {
     if (!spRetainedObject)
         return;
@@ -12546,10 +12567,10 @@ struct ObjectController
     void* unk04;
     void* m_pObject;
     void SetObject(void* replacement);
-    void FUN_00c87c50(void* replacement);
+    void bhkRefObject_SethkObject(void* replacement);
 };
 
-// If replacement differs from m_pObject, calls v28() when v25()'s state has a nonzero field at 0x350, then calls FUN_00c87c50(replacement).
+// If replacement differs from m_pObject, calls v28() when v25()'s state has a nonzero field at 0x350, then calls bhkRefObject_SethkObject(replacement).
 // @f3 0x008f7fa0
 struct OC_Stub
 {
@@ -12611,7 +12632,7 @@ void ObjectController::SetObject(void* replacement)
             if (state && *(int*)((char*)state + 0x310) != 0)
                 pStub->Notify();
         }
-        FUN_00c87c50(replacement);
+        bhkRefObject_SethkObject(replacement);
     }
 }
 
@@ -12689,12 +12710,12 @@ struct Cinfo_00c88450
     Target_00c88450* unk08;
 
     void __thiscall UpdateNodeState(void* arg);
-    void __thiscall FUN_00c88450(void* arg);
+    void __thiscall WeaponObject_UpdateWorldData(void* arg);
 };
 
 // If unk08's plane equals DAT_011f426c or its matrix check against DAT_011a9448 fails, sets both to those values; then always calls UpdateNodeState(arg).
 // @fnv 0x00c88450
-void __thiscall Cinfo_00c88450::FUN_00c88450(void* arg)
+void __thiscall Cinfo_00c88450::WeaponObject_UpdateWorldData(void* arg)
 {
     Target_00c88450* target = unk08;
 
@@ -12787,14 +12808,15 @@ struct Owner89730
     virtual void slot44();
     virtual Data89730Base* GetData(bool* pbTemporary);
     void bhkSerializable_CopyMembers(void* pkDestination, Process89730* pkProcess);
-    void FUN_00c89730(void* pkDestination, Process89730* pkProcess);
+    void bhkConstraint_CopyMembers(void* pkDestination, Process89730* pkProcess);
 };
 
 // Scales the data from GetData if pkProcess->m_fScale is not 1, re-links its two object pointers via the process map or Clone, then calls bhkSerializable_CopyMembers.
 // @fnv 0x00c89730
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkConstraint::CopyMembers | bhkConstraint.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pDest, arCloneData
-void Owner89730::FUN_00c89730(void* pkDestination, Process89730* pkProcess)
+void Owner89730::bhkConstraint_CopyMembers(void* pkDestination, Process89730* pkProcess)
 {
     bool bTemporary;
     Data89730* pkData = static_cast<Data89730*>(GetData(&bTemporary));
@@ -12831,14 +12853,14 @@ struct FUN_00d53200_class
     virtual void vfn10();
     int unk04;
     int unk08;
-    void FUN_00c8a230(NiStream& kStream);
+    void hkConstraintCinfo_LoadBinary(NiStream& kStream);
 };
 // Calls NiStream_ReadMultipleLinkIDs on kStream, calls vfn10, then calls ReadBinaryValue(&kStream, unk08).
 // @f3 0x008fc580
-// Proposed name (inferred, medium confidence): hkConstraintCinfo::LoadBinary
+// name: inferred, medium confidence: hkConstraintCinfo::LoadBinary
 struct W30FileCtx
 {
-    void FUN_0082b620();
+    void NiStream_ReadMultipleLinkIDs_2();
 };
 struct W30Vt6
 {
@@ -12849,9 +12871,9 @@ struct W30Vt6
     virtual void v4();
     virtual void v5();
 };
-void FUN_00d53200_class::FUN_00c8a230(NiStream& kStream)
+void FUN_00d53200_class::hkConstraintCinfo_LoadBinary(NiStream& kStream)
 {
-    ((W30FileCtx*)&kStream)->FUN_0082b620();
+    ((W30FileCtx*)&kStream)->NiStream_ReadMultipleLinkIDs_2();
     ((W30Vt6*)this)->v5();
     ReadBinaryValue(&kStream, unk08);
 }
@@ -12944,14 +12966,15 @@ struct FUN_00c8aa80_cls : BaseThunk
     int unk00;
     int unk04;
     Mid* m_08;
-    void FUN_00c8aa80(NiStream* a);
+    void bhkBinaryAction_RegisterStreamables(NiStream* a);
 };
 
 // Looks up m_08->m_1c, calls v15(a) on its m_0c object if present, then calls FUN_00a81fe0 on the stream.
 // @fnv 0x00c8aa80
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBinaryAction::RegisterStreamables | bhkBinaryAction.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: arStream
-void FUN_00c8aa80_cls::FUN_00c8aa80(NiStream* apStream)
+void FUN_00c8aa80_cls::bhkBinaryAction_RegisterStreamables(NiStream* apStream)
 {
     Node1* node = this && m_08 ? m_08->m_1c : 0;
     _ReadWriteBarrier();
@@ -13005,22 +13028,23 @@ FUN_00c8ffd0::FUN_00c8ffd0()
 
 namespace fnv_00c90000 {
 extern int DAT_010c6234;
-void __cdecl FUN_00aa1460(void* object, unsigned int size);
+void __cdecl NiMemObject_OperatorDelete(void* object, unsigned int size);
 struct FUN_00c90000_Object
 {
     int* m_vftable;
-    void __thiscall FUN_00c81550();
-    FUN_00c90000_Object* __thiscall FUN_00c90000(unsigned int flags);
+    void __thiscall bhkBlendCollisionObject_Destructor();
+    FUN_00c90000_Object* __thiscall bhkBlendCollisionObjectAddRotation_ScalarDeletingDestructor(unsigned int flags);
 };
-// Sets m_vftable to DAT_010c6234, calls FUN_00c81550, and if bit 0 of flags is set calls FUN_00aa1460(this, 0x50); returns this.
+// Sets m_vftable to DAT_010c6234, calls bhkBlendCollisionObject_Destructor, and if bit 0 of flags is set calls NiMemObject_OperatorDelete(this, 0x50); returns this.
 // @fnv 0x00c90000
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendCollisionObjectAddRotation::`scalar deleting destructor' | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail, caller_sim, low
-FUN_00c90000_Object* FUN_00c90000_Object::FUN_00c90000(unsigned int flags)
+FUN_00c90000_Object* FUN_00c90000_Object::bhkBlendCollisionObjectAddRotation_ScalarDeletingDestructor(unsigned int flags)
 {
     m_vftable = &DAT_010c6234;
-    FUN_00c81550();
+    bhkBlendCollisionObject_Destructor();
     if (flags & 1)
-        FUN_00aa1460(this, 0x50);
+        NiMemObject_OperatorDelete(this, 0x50);
     return this;
 }
 }  // namespace fnv_00c90000
@@ -13077,12 +13101,12 @@ struct FUN_00c9a520_shell
     virtual void v8();
     virtual void* v9(void* pvArg);
 
-    void FUN_00c9a520(void* pvData);
-    void FUN_00c9a5e0(void* pvArg);
+    void bhkEntityListener_RemoveEntity(void* pvData);
+    void bhkEntityListener_entityRemovedCallback(void* pvArg);
 };
 
 // @f3 0x0090a7e0
-// Proposed name (inferred, medium confidence): bhkEntityListener::entityRemovedCallback
+// name: inferred, medium confidence: bhkEntityListener::entityRemovedCallback
 struct NativeView1468 {
     virtual void v0();
     virtual void v1();
@@ -13093,11 +13117,11 @@ struct NativeView1468 {
     virtual void v6();
     virtual void v7();
     virtual void* Resolve(void* argument);
-    void FUN_0090a750(void* data);
+    void bhkEntityListener_RemoveEntity(void* data);
 };
-void FUN_00c9a520_shell::FUN_00c9a5e0(void* argument) {
+void FUN_00c9a520_shell::bhkEntityListener_entityRemovedCallback(void* argument) {
     NativeView1468* self=reinterpret_cast<NativeView1468*>(this);
-    self->FUN_0090a750(self->Resolve(argument));
+    self->bhkEntityListener_RemoveEntity(self->Resolve(argument));
 }
 
 
@@ -13126,7 +13150,7 @@ typedef void*(__thiscall* GetTarget)(DispatchObject*);
 // @f3 0x008f1b80
 // pdb: bhkUtilFunctions::GetMaterialValue | bhkUtilFunctions.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arBody
-int __cdecl FUN_00c80020(DispatchContainer* container)
+int __cdecl bhkUtilFunctions_GetMaterialValue(DispatchContainer* container)
 {
     void* link = container->objectLink;
     if (!link)
@@ -13169,7 +13193,7 @@ int __cdecl FUN_00c80020(DispatchContainer* container)
 }
 
 
-// FUN_00c80090: cdecl, one pointer arg; probes nested object chain.
+// HasActiveRB: cdecl, one pointer arg; probes nested object chain.
 class ProbeX;
 class ProbeY;
 class ProbeZ;
@@ -13341,7 +13365,7 @@ static inline bool CheckBody(ProbeD* body, ProbeObj*& obj)
 extern int DAT_010f3220;
 ProbeE* __cdecl FUN_00aa60f0(ProbeObj* o);
 ProbeD* __cdecl FUN_008da450(ProbeC* child);
-ProbeY* __cdecl FUN_00424d50(const void* type, ProbeX* object);
+ProbeY* __cdecl BSFaceGenMorphData_DynamicCast(const void* type, ProbeX* object);
 class ProbeZB
 {
   public:
@@ -13351,7 +13375,7 @@ class ProbeZB
 static inline bool CheckBody2214(ProbeD* body, ProbeObj*& obj)
 {
     ProbeX* object = body->m_10;
-    ProbeY* rigid = FUN_00424d50(&DAT_010f3220, object);
+    ProbeY* rigid = BSFaceGenMorphData_DynamicCast(&DAT_010f3220, object);
     if (rigid && rigid->m_08)
         return reinterpret_cast<ProbeZB*>(rigid->m_08)->FUN_0090b0e0() != 0;
     return false;
@@ -13359,7 +13383,7 @@ static inline bool CheckBody2214(ProbeD* body, ProbeObj*& obj)
 // @fnv 0x00c80090
 // pdb: HasActiveRB | bhkUtilFunctions.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apScene
-bool FUN_00c80090(ProbeObj* obj)
+bool HasActiveRB(ProbeObj* obj)
 {
     bool result = false;
     ProbeC* c = obj->m_1c;
@@ -13460,13 +13484,13 @@ struct Container {unsigned unk00,unk04,unk08,unk0c;Resource* resource;};
 struct Reference {Resource* resource;void FUN_008e9650(Resource*);};
 struct ChildGroup:WalkNode_c804 {unsigned short childCount;};
 }
-Walk107::Container* __cdecl FUN_00424fe0(WalkNode_c804*);
-void __cdecl FUN_005e3250(WalkHit_c804*);
+Walk107::Container* __cdecl bhkCollisionObject_GetbhkCollisionObject(WalkNode_c804*);
+void __cdecl NavMeshObstacleManager_UpdateObstacleData(WalkHit_c804*);
 // pdb: NavMeshObstacleManager::FindFirstObstacleFor3D | NavMeshObstacleManager.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: ap3D, apRetObstacle
 bool __cdecl FUN_00c804d0(WalkNode_c804* node,WalkHit_c804* hit){
  using namespace Walk107;
- Container* container=FUN_00424fe0(node);
+ Container* container=bhkCollisionObject_GetbhkCollisionObject(node);
  if(container&&container->resource){
   Resource* resource=container->resource;
   Shape* shape=resource->owner?&resource->owner->shape:0;
@@ -13475,7 +13499,7 @@ bool __cdecl FUN_00c804d0(WalkNode_c804* node,WalkHit_c804* hit){
   if(type==2||type==4||type==10||type==20||type==28){
    hit->unk08=0;
    reinterpret_cast<Reference*>(&hit->unk0C)->FUN_008e9650(resource);
-   FUN_005e3250(hit);
+   NavMeshObstacleManager_UpdateObstacleData(hit);
    return true;
   }
  }
@@ -13558,13 +13582,13 @@ struct WorkStack_cls
 
 // Recursively searches a work stack for a node matching a dynamic cast, pushing children with increased depth when no match is found.
 // @f3 0x008f2760
-NiObject* __cdecl FUN_00424fe0(WorkNode_cls* apNode);
+NiObject* __cdecl bhkCollisionObject_GetbhkCollisionObject(WorkNode_cls* apNode);
 // pdb: bhkUtilFunctions::FindCollisionObjectBFSRec | bhkUtilFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apObject, apQueue, auiMaxLevel, auiCurLevel
-NiObject* __cdecl FUN_00c80c00(WorkNode_cls* apNode, WorkStack_cls* apStack, unsigned int uiMaxDepth,
+NiObject* __cdecl bhkUtilFunctions_FindCollisionObjectBFSRec(WorkNode_cls* apNode, WorkStack_cls* apStack, unsigned int uiMaxDepth,
                                unsigned int uiDepth)
 {
-    NiObject* result = FUN_00424fe0(apNode);
+    NiObject* result = bhkCollisionObject_GetbhkCollisionObject(apNode);
     if (result == 0)
     {
         if (apNode->v03() != 0 && uiDepth < uiMaxDepth)
@@ -13591,7 +13615,7 @@ NiObject* __cdecl FUN_00c80c00(WorkNode_cls* apNode, WorkStack_cls* apStack, uns
         unsigned int uiNodePtr = entries[count * 2 - 2];
         unsigned int high = entries[count * 2 - 1];
         apStack->m_08 = count - 1;
-        result = FUN_00c80c00((WorkNode_cls*)uiNodePtr, apStack, uiMaxDepth, high);
+        result = bhkUtilFunctions_FindCollisionObjectBFSRec((WorkNode_cls*)uiNodePtr, apStack, uiMaxDepth, high);
     }
     return result;
 }
@@ -13603,7 +13627,7 @@ NiObject* __cdecl FUN_00c80c00(WorkNode_cls* apNode, WorkStack_cls* apStack, uns
 extern __declspec(thread) int DAT_tls_0x2c0;  // TLS slot +0x2C0 (module index 0x126fd98)
 struct FUN_00c65b00_holder
 {
-    int __thiscall FUN_00c65b00();
+    int __thiscall bhkCollisionObject_NitohkTransform();
 };
 struct FUN_00a68bf0_holder
 {
@@ -13683,7 +13707,7 @@ struct E_T
     int __thiscall FUN_00c81890();
 };
 
-// Returns DAT_tls_0x2c0 if it is 3; otherwise calls FUN_00c65b00 (clearing bit 6), va4, or m_p8->FUN_00a68bf0 depending on bits 6 and 0, else returns it.
+// Returns DAT_tls_0x2c0 if it is 3; otherwise calls bhkCollisionObject_NitohkTransform (clearing bit 6), va4, or m_p8->FUN_00a68bf0 depending on bits 6 and 0, else returns it.
 // @fnv 0x00c81890
 // pdb: bhkBlendCollisionObject::ForceUpdateWorldData | bhkBlendCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 int __thiscall E_T::FUN_00c81890()
@@ -13695,7 +13719,7 @@ int __thiscall E_T::FUN_00c81890()
         {
             if (result != 2)
             {
-                result = ((FUN_00c65b00_holder*)this)->FUN_00c65b00();
+                result = ((FUN_00c65b00_holder*)this)->bhkCollisionObject_NitohkTransform();
                 ClearBit(6);
                 return result;
             }
@@ -13845,10 +13869,11 @@ struct A50Cls
     int unk18;
     int unk1c;
     int m_20;
-    void __thiscall FUN_00c81a50();
+    void __thiscall bhkBlendCollisionObject_SynchronizeMotionType();
 };
 // If m_10 is set, calls its ve4(m_20) when m_20 is 4 and kind m_08->m_e8 is not 4, or m_20 is 1 and kind is 4 or 5; a null m_08 also calls.
 // @f3 0x008f3760
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_00c81a50_Inner
 {
     int unk00;
@@ -13969,7 +13994,7 @@ struct FUN_00c81a50_Obj
 };
 
 // pdb: bhkBlendCollisionObject::SynchronizeMotionType | bhkBlendCollisionObject.obj | fnv360_0822_retail, call_gap, low
-void A50Cls::FUN_00c81a50()
+void A50Cls::bhkBlendCollisionObject_SynchronizeMotionType()
 {
     A50Obj* p = m_10;
     if (!p)
@@ -14040,8 +14065,8 @@ inline void SetFlagPair(unsigned int uiA, unsigned int uiB, bool bSelected)
 extern unsigned __int64 DAT_010f2f98[];
 extern unsigned int DAT_010f30f0[];
 extern unsigned int DAT_010f2ee8[];
-void FUN_008f4400(unsigned int uiIndexA, unsigned int uiIndexB, bool bSelected);
-void __cdecl FUN_008f4480(unsigned int uiIndex, unsigned __int64 uiMask);
+void bhkCollisionFilter_SetLayerCollision(unsigned int uiIndexA, unsigned int uiIndexB, bool bSelected);
+void __cdecl bhkCollisionFilter_SetMultiLayerCollision(unsigned int uiIndex, unsigned __int64 uiMask);
 void __cdecl FUN_00c00610(void* pDest, int iValue, unsigned int uiSize);
 
 void bhkCollisionFilter_InitFlags();
@@ -14457,274 +14482,274 @@ void ::fnv_00c828f0::bhkCollisionFilter_InitFlags()
     DAT_010f2f98[30] &= ~(1ui64 << 15);
     DAT_010f2f98[15] &= ~(1ui64 << 31);
     DAT_010f2f98[31] &= ~(1ui64 << 15);
-    FUN_008f4400(15, 35, false);
-    FUN_008f4400(15, 37, false);
-    FUN_008f4400(15, 38, false);
-    FUN_008f4400(15, 39, false);
-    FUN_008f4400(15, 40, false);
-    FUN_008f4400(15, 41, false);
-    FUN_008f4400(33, 1, false);
-    FUN_008f4400(33, 2, false);
-    FUN_008f4400(33, 3, false);
-    FUN_008f4400(33, 26, false);
-    FUN_008f4400(33, 28, false);
-    FUN_008f4400(33, 4, false);
-    FUN_008f4400(33, 5, false);
-    FUN_008f4400(33, 6, false);
-    FUN_008f4400(33, 7, false);
-    FUN_008f4400(33, 8, false);
-    FUN_008f4400(33, 29, false);
-    FUN_008f4400(33, 9, false);
-    FUN_008f4400(33, 10, false);
+    bhkCollisionFilter_SetLayerCollision(15, 35, false);
+    bhkCollisionFilter_SetLayerCollision(15, 37, false);
+    bhkCollisionFilter_SetLayerCollision(15, 38, false);
+    bhkCollisionFilter_SetLayerCollision(15, 39, false);
+    bhkCollisionFilter_SetLayerCollision(15, 40, false);
+    bhkCollisionFilter_SetLayerCollision(15, 41, false);
+    bhkCollisionFilter_SetLayerCollision(33, 1, false);
+    bhkCollisionFilter_SetLayerCollision(33, 2, false);
+    bhkCollisionFilter_SetLayerCollision(33, 3, false);
+    bhkCollisionFilter_SetLayerCollision(33, 26, false);
+    bhkCollisionFilter_SetLayerCollision(33, 28, false);
+    bhkCollisionFilter_SetLayerCollision(33, 4, false);
+    bhkCollisionFilter_SetLayerCollision(33, 5, false);
+    bhkCollisionFilter_SetLayerCollision(33, 6, false);
+    bhkCollisionFilter_SetLayerCollision(33, 7, false);
+    bhkCollisionFilter_SetLayerCollision(33, 8, false);
+    bhkCollisionFilter_SetLayerCollision(33, 29, false);
+    bhkCollisionFilter_SetLayerCollision(33, 9, false);
+    bhkCollisionFilter_SetLayerCollision(33, 10, false);
     DAT_010f2f98[33] |= (1ui64 << 11);
     DAT_010f2f98[11] |= (1ui64 << 33);
-    FUN_008f4400(33, 12, false);
-    FUN_008f4400(33, 13, false);
-    FUN_008f4400(33, 14, false);
-    FUN_008f4400(33, 33, false);
-    FUN_008f4400(33, 17, false);
-    FUN_008f4400(33, 15, false);
-    FUN_008f4400(33, 16, false);
-    FUN_008f4400(33, 30, false);
-    FUN_008f4400(33, 31, false);
-    FUN_008f4400(33, 35, false);
-    FUN_008f4400(33, 37, false);
-    FUN_008f4400(33, 38, false);
-    FUN_008f4400(33, 39, false);
-    FUN_008f4400(33, 40, false);
-    FUN_008f4400(33, 41, false);
-    FUN_008f4400(35, 5, false);
-    FUN_008f4400(35, 7, false);
-    FUN_008f4400(35, 12, false);
-    FUN_008f4400(35, 35, false);
-    FUN_008f4400(35, 11, false);
-    FUN_008f4400(35, 6, false);
-    FUN_008f4400(36, 7, false);
-    FUN_008f4400(36, 12, false);
-    FUN_008f4400(36, 11, false);
-    FUN_008f4400(37, 3, false);
-    FUN_008f4400(37, 26, false);
-    FUN_008f4400(37, 28, false);
-    FUN_008f4400(37, 7, false);
-    FUN_008f4400(37, 11, false);
-    FUN_008f4400(37, 12, false);
-    FUN_008f4400(37, 30, false);
-    FUN_008f4400(38, 31, false);
-    FUN_008f4400(38, 4, false);
-    FUN_008f4400(38, 5, false);
-    FUN_008f4400(38, 6, false);
-    FUN_008f4400(38, 7, false);
-    FUN_008f4400(38, 8, false);
-    FUN_008f4400(38, 29, false);
-    FUN_008f4400(38, 30, false);
-    FUN_008f4400(38, 10, false);
-    FUN_008f4400(38, 35, false);
-    FUN_008f4400(38, 12, false);
-    FUN_008f4400(38, 14, false);
-    FUN_008f4400(38, 16, false);
-    FUN_008f4400(38, 41, false);
-    FUN_008f4400(38, 36, false);
-    FUN_008f4400(38, 37, false);
-    FUN_008f4400(31, 31, false);
-    FUN_008f4400(31, 1, false);
-    FUN_008f4400(31, 4, false);
-    FUN_008f4400(31, 5, false);
-    FUN_008f4400(31, 6, false);
-    FUN_008f4400(31, 7, false);
-    FUN_008f4400(31, 8, false);
-    FUN_008f4400(31, 29, false);
-    FUN_008f4400(31, 9, false);
-    FUN_008f4400(31, 10, false);
-    FUN_008f4400(31, 11, false);
-    FUN_008f4400(31, 13, false);
-    FUN_008f4400(31, 15, false);
-    FUN_008f4400(31, 17, false);
-    FUN_008f4400(31, 35, false);
-    FUN_008f4400(31, 41, false);
-    FUN_008f4400(31, 36, false);
-    FUN_008f4400(31, 37, false);
-    FUN_008f4400(41, 3, false);
-    FUN_008f4400(41, 26, false);
-    FUN_008f4400(41, 28, false);
-    FUN_008f4400(41, 7, false);
-    FUN_008f4400(41, 11, false);
-    FUN_008f4400(41, 35, false);
-    FUN_008f4400(41, 36, false);
-    FUN_008f4400(41, 37, false);
-    FUN_008f4400(41, 39, false);
-    FUN_008f4400(41, 40, false);
-    FUN_008f4400(41, 38, false);
-    FUN_008f4400(41, 41, false);
-    FUN_008f4400(6, 7, false);
-    FUN_008f4400(6, 16, false);
-    FUN_008f4400(6, 3, false);
-    FUN_008f4400(12, 1, false);
-    FUN_008f4400(12, 2, false);
-    FUN_008f4400(12, 3, false);
-    FUN_008f4400(12, 26, false);
-    FUN_008f4400(12, 28, false);
-    FUN_008f4400(12, 9, false);
-    FUN_008f4400(12, 10, false);
-    FUN_008f4400(12, 11, false);
-    FUN_008f4400(12, 12, false);
-    FUN_008f4400(12, 13, false);
-    FUN_008f4400(12, 15, false);
-    FUN_008f4400(12, 16, false);
-    FUN_008f4400(12, 17, false);
-    FUN_008f4400(12, 22, false);
-    FUN_008f4400(12, 32, false);
-    FUN_008f4400(12, 38, false);
-    FUN_008f4400(12, 42, false);
-    FUN_008f4400(12, 37, false);
-    FUN_008f4400(12, 36, false);
-    FUN_008f4400(12, 41, false);
-    FUN_008f4400(22, 1, false);
-    FUN_008f4400(22, 2, false);
-    FUN_008f4400(22, 3, false);
-    FUN_008f4400(22, 26, false);
-    FUN_008f4400(22, 4, false);
-    FUN_008f4400(22, 5, false);
-    FUN_008f4400(22, 6, false);
-    FUN_008f4400(22, 7, false);
-    FUN_008f4400(22, 8, false);
-    FUN_008f4400(22, 29, false);
-    FUN_008f4400(22, 9, false);
-    FUN_008f4400(22, 10, false);
-    FUN_008f4400(22, 11, false);
-    FUN_008f4400(22, 12, false);
-    FUN_008f4400(22, 13, false);
-    FUN_008f4400(22, 14, false);
-    FUN_008f4400(22, 15, false);
-    FUN_008f4400(22, 16, false);
-    FUN_008f4400(22, 17, false);
-    FUN_008f4400(22, 18, false);
-    FUN_008f4400(22, 19, false);
-    FUN_008f4400(22, 20, false);
-    FUN_008f4400(22, 22, false);
-    FUN_008f4400(22, 23, false);
-    FUN_008f4400(22, 25, false);
-    FUN_008f4400(22, 31, false);
-    FUN_008f4400(22, 32, false);
-    FUN_008f4400(22, 33, false);
-    FUN_008f4400(22, 35, false);
-    FUN_008f4400(22, 36, false);
-    FUN_008f4400(22, 37, false);
-    FUN_008f4400(22, 38, false);
-    FUN_008f4400(22, 41, false);
-    FUN_008f4400(22, 42, false);
-    FUN_008f4400(23, 1, false);
-    FUN_008f4400(23, 2, false);
-    FUN_008f4400(23, 3, false);
-    FUN_008f4400(23, 26, false);
-    FUN_008f4400(23, 28, false);
-    FUN_008f4400(23, 4, false);
-    FUN_008f4400(23, 5, false);
-    FUN_008f4400(23, 7, false);
-    FUN_008f4400(23, 8, false);
-    FUN_008f4400(23, 29, false);
-    FUN_008f4400(23, 9, false);
-    FUN_008f4400(23, 10, false);
-    FUN_008f4400(23, 11, false);
-    FUN_008f4400(23, 12, false);
-    FUN_008f4400(23, 13, false);
-    FUN_008f4400(23, 14, false);
-    FUN_008f4400(23, 15, false);
-    FUN_008f4400(23, 16, false);
-    FUN_008f4400(23, 17, false);
-    FUN_008f4400(23, 18, false);
-    FUN_008f4400(23, 19, false);
-    FUN_008f4400(23, 20, false);
-    FUN_008f4400(23, 22, false);
-    FUN_008f4400(23, 23, false);
-    FUN_008f4400(23, 25, false);
-    FUN_008f4400(23, 30, false);
-    FUN_008f4400(23, 31, false);
-    FUN_008f4400(23, 32, false);
-    FUN_008f4400(23, 33, false);
-    FUN_008f4400(23, 35, false);
-    FUN_008f4400(23, 36, false);
-    FUN_008f4400(23, 37, false);
-    FUN_008f4400(23, 38, false);
-    FUN_008f4400(23, 41, false);
-    FUN_008f4400(23, 42, false);
-    FUN_008f4400(24, 1, false);
-    FUN_008f4400(24, 2, false);
-    FUN_008f4400(24, 3, false);
-    FUN_008f4400(24, 26, false);
-    FUN_008f4400(24, 28, false);
-    FUN_008f4400(24, 4, false);
-    FUN_008f4400(24, 5, false);
-    FUN_008f4400(24, 7, false);
-    FUN_008f4400(24, 8, false);
-    FUN_008f4400(24, 29, false);
-    FUN_008f4400(24, 9, false);
-    FUN_008f4400(24, 10, false);
-    FUN_008f4400(24, 11, false);
-    FUN_008f4400(24, 12, false);
-    FUN_008f4400(24, 13, false);
-    FUN_008f4400(24, 14, false);
-    FUN_008f4400(24, 15, false);
-    FUN_008f4400(24, 16, false);
-    FUN_008f4400(24, 17, false);
-    FUN_008f4400(24, 18, false);
-    FUN_008f4400(24, 19, false);
-    FUN_008f4400(24, 20, false);
-    FUN_008f4400(24, 21, false);
-    FUN_008f4400(24, 22, false);
-    FUN_008f4400(24, 23, false);
-    FUN_008f4400(24, 24, false);
-    FUN_008f4400(24, 25, false);
-    FUN_008f4400(24, 31, false);
-    FUN_008f4400(24, 32, false);
-    FUN_008f4400(24, 33, false);
-    FUN_008f4400(24, 35, false);
-    FUN_008f4400(24, 36, false);
-    FUN_008f4400(24, 37, false);
-    FUN_008f4400(24, 38, false);
-    FUN_008f4400(24, 42, false);
-    FUN_008f4400(25, 3, false);
-    FUN_008f4400(25, 26, false);
-    FUN_008f4400(25, 28, false);
-    FUN_008f4400(25, 6, false);
-    FUN_008f4400(25, 7, false);
-    FUN_008f4400(25, 8, false);
-    FUN_008f4400(25, 12, false);
-    FUN_008f4400(25, 15, false);
-    FUN_008f4400(25, 16, false);
-    FUN_008f4400(25, 18, false);
-    FUN_008f4400(25, 30, false);
-    FUN_008f4400(25, 31, false);
-    FUN_008f4400(25, 35, false);
-    FUN_008f4400(25, 36, false);
-    FUN_008f4400(25, 37, false);
-    FUN_008f4400(25, 38, false);
-    FUN_008f4400(25, 42, false);
-    FUN_008f4400(25, 11, false);
-    FUN_008f4400(7, 7, false);
-    FUN_008f4400(7, 16, false);
-    FUN_008f4400(7, 3, false);
-    FUN_008f4400(7, 26, false);
-    FUN_008f4400(7, 28, false);
-    FUN_008f4400(42, 4, false);
-    FUN_008f4400(42, 6, false);
-    FUN_008f4400(42, 5, false);
-    FUN_008f4400(42, 11, false);
-    FUN_008f4400(42, 29, false);
-    FUN_008f4400(42, 31, false);
-    FUN_008f4400(42, 38, false);
-    FUN_008f4400(42, 35, false);
-    FUN_008f4400(42, 41, false);
-    FUN_008f4400(42, 37, false);
-    FUN_008f4400(27, 19, false);
-    FUN_008f4400(27, 25, false);
-    FUN_008f4400(27, 31, false);
-    FUN_008f4400(27, 32, false);
-    FUN_008f4400(27, 33, false);
-    FUN_008f4400(27, 35, false);
-    FUN_008f4400(27, 37, false);
-    FUN_008f4400(27, 42, false);
-    FUN_008f4400(27, 5, false);
-    FUN_008f4480(34, 0x10000004ui64);
+    bhkCollisionFilter_SetLayerCollision(33, 12, false);
+    bhkCollisionFilter_SetLayerCollision(33, 13, false);
+    bhkCollisionFilter_SetLayerCollision(33, 14, false);
+    bhkCollisionFilter_SetLayerCollision(33, 33, false);
+    bhkCollisionFilter_SetLayerCollision(33, 17, false);
+    bhkCollisionFilter_SetLayerCollision(33, 15, false);
+    bhkCollisionFilter_SetLayerCollision(33, 16, false);
+    bhkCollisionFilter_SetLayerCollision(33, 30, false);
+    bhkCollisionFilter_SetLayerCollision(33, 31, false);
+    bhkCollisionFilter_SetLayerCollision(33, 35, false);
+    bhkCollisionFilter_SetLayerCollision(33, 37, false);
+    bhkCollisionFilter_SetLayerCollision(33, 38, false);
+    bhkCollisionFilter_SetLayerCollision(33, 39, false);
+    bhkCollisionFilter_SetLayerCollision(33, 40, false);
+    bhkCollisionFilter_SetLayerCollision(33, 41, false);
+    bhkCollisionFilter_SetLayerCollision(35, 5, false);
+    bhkCollisionFilter_SetLayerCollision(35, 7, false);
+    bhkCollisionFilter_SetLayerCollision(35, 12, false);
+    bhkCollisionFilter_SetLayerCollision(35, 35, false);
+    bhkCollisionFilter_SetLayerCollision(35, 11, false);
+    bhkCollisionFilter_SetLayerCollision(35, 6, false);
+    bhkCollisionFilter_SetLayerCollision(36, 7, false);
+    bhkCollisionFilter_SetLayerCollision(36, 12, false);
+    bhkCollisionFilter_SetLayerCollision(36, 11, false);
+    bhkCollisionFilter_SetLayerCollision(37, 3, false);
+    bhkCollisionFilter_SetLayerCollision(37, 26, false);
+    bhkCollisionFilter_SetLayerCollision(37, 28, false);
+    bhkCollisionFilter_SetLayerCollision(37, 7, false);
+    bhkCollisionFilter_SetLayerCollision(37, 11, false);
+    bhkCollisionFilter_SetLayerCollision(37, 12, false);
+    bhkCollisionFilter_SetLayerCollision(37, 30, false);
+    bhkCollisionFilter_SetLayerCollision(38, 31, false);
+    bhkCollisionFilter_SetLayerCollision(38, 4, false);
+    bhkCollisionFilter_SetLayerCollision(38, 5, false);
+    bhkCollisionFilter_SetLayerCollision(38, 6, false);
+    bhkCollisionFilter_SetLayerCollision(38, 7, false);
+    bhkCollisionFilter_SetLayerCollision(38, 8, false);
+    bhkCollisionFilter_SetLayerCollision(38, 29, false);
+    bhkCollisionFilter_SetLayerCollision(38, 30, false);
+    bhkCollisionFilter_SetLayerCollision(38, 10, false);
+    bhkCollisionFilter_SetLayerCollision(38, 35, false);
+    bhkCollisionFilter_SetLayerCollision(38, 12, false);
+    bhkCollisionFilter_SetLayerCollision(38, 14, false);
+    bhkCollisionFilter_SetLayerCollision(38, 16, false);
+    bhkCollisionFilter_SetLayerCollision(38, 41, false);
+    bhkCollisionFilter_SetLayerCollision(38, 36, false);
+    bhkCollisionFilter_SetLayerCollision(38, 37, false);
+    bhkCollisionFilter_SetLayerCollision(31, 31, false);
+    bhkCollisionFilter_SetLayerCollision(31, 1, false);
+    bhkCollisionFilter_SetLayerCollision(31, 4, false);
+    bhkCollisionFilter_SetLayerCollision(31, 5, false);
+    bhkCollisionFilter_SetLayerCollision(31, 6, false);
+    bhkCollisionFilter_SetLayerCollision(31, 7, false);
+    bhkCollisionFilter_SetLayerCollision(31, 8, false);
+    bhkCollisionFilter_SetLayerCollision(31, 29, false);
+    bhkCollisionFilter_SetLayerCollision(31, 9, false);
+    bhkCollisionFilter_SetLayerCollision(31, 10, false);
+    bhkCollisionFilter_SetLayerCollision(31, 11, false);
+    bhkCollisionFilter_SetLayerCollision(31, 13, false);
+    bhkCollisionFilter_SetLayerCollision(31, 15, false);
+    bhkCollisionFilter_SetLayerCollision(31, 17, false);
+    bhkCollisionFilter_SetLayerCollision(31, 35, false);
+    bhkCollisionFilter_SetLayerCollision(31, 41, false);
+    bhkCollisionFilter_SetLayerCollision(31, 36, false);
+    bhkCollisionFilter_SetLayerCollision(31, 37, false);
+    bhkCollisionFilter_SetLayerCollision(41, 3, false);
+    bhkCollisionFilter_SetLayerCollision(41, 26, false);
+    bhkCollisionFilter_SetLayerCollision(41, 28, false);
+    bhkCollisionFilter_SetLayerCollision(41, 7, false);
+    bhkCollisionFilter_SetLayerCollision(41, 11, false);
+    bhkCollisionFilter_SetLayerCollision(41, 35, false);
+    bhkCollisionFilter_SetLayerCollision(41, 36, false);
+    bhkCollisionFilter_SetLayerCollision(41, 37, false);
+    bhkCollisionFilter_SetLayerCollision(41, 39, false);
+    bhkCollisionFilter_SetLayerCollision(41, 40, false);
+    bhkCollisionFilter_SetLayerCollision(41, 38, false);
+    bhkCollisionFilter_SetLayerCollision(41, 41, false);
+    bhkCollisionFilter_SetLayerCollision(6, 7, false);
+    bhkCollisionFilter_SetLayerCollision(6, 16, false);
+    bhkCollisionFilter_SetLayerCollision(6, 3, false);
+    bhkCollisionFilter_SetLayerCollision(12, 1, false);
+    bhkCollisionFilter_SetLayerCollision(12, 2, false);
+    bhkCollisionFilter_SetLayerCollision(12, 3, false);
+    bhkCollisionFilter_SetLayerCollision(12, 26, false);
+    bhkCollisionFilter_SetLayerCollision(12, 28, false);
+    bhkCollisionFilter_SetLayerCollision(12, 9, false);
+    bhkCollisionFilter_SetLayerCollision(12, 10, false);
+    bhkCollisionFilter_SetLayerCollision(12, 11, false);
+    bhkCollisionFilter_SetLayerCollision(12, 12, false);
+    bhkCollisionFilter_SetLayerCollision(12, 13, false);
+    bhkCollisionFilter_SetLayerCollision(12, 15, false);
+    bhkCollisionFilter_SetLayerCollision(12, 16, false);
+    bhkCollisionFilter_SetLayerCollision(12, 17, false);
+    bhkCollisionFilter_SetLayerCollision(12, 22, false);
+    bhkCollisionFilter_SetLayerCollision(12, 32, false);
+    bhkCollisionFilter_SetLayerCollision(12, 38, false);
+    bhkCollisionFilter_SetLayerCollision(12, 42, false);
+    bhkCollisionFilter_SetLayerCollision(12, 37, false);
+    bhkCollisionFilter_SetLayerCollision(12, 36, false);
+    bhkCollisionFilter_SetLayerCollision(12, 41, false);
+    bhkCollisionFilter_SetLayerCollision(22, 1, false);
+    bhkCollisionFilter_SetLayerCollision(22, 2, false);
+    bhkCollisionFilter_SetLayerCollision(22, 3, false);
+    bhkCollisionFilter_SetLayerCollision(22, 26, false);
+    bhkCollisionFilter_SetLayerCollision(22, 4, false);
+    bhkCollisionFilter_SetLayerCollision(22, 5, false);
+    bhkCollisionFilter_SetLayerCollision(22, 6, false);
+    bhkCollisionFilter_SetLayerCollision(22, 7, false);
+    bhkCollisionFilter_SetLayerCollision(22, 8, false);
+    bhkCollisionFilter_SetLayerCollision(22, 29, false);
+    bhkCollisionFilter_SetLayerCollision(22, 9, false);
+    bhkCollisionFilter_SetLayerCollision(22, 10, false);
+    bhkCollisionFilter_SetLayerCollision(22, 11, false);
+    bhkCollisionFilter_SetLayerCollision(22, 12, false);
+    bhkCollisionFilter_SetLayerCollision(22, 13, false);
+    bhkCollisionFilter_SetLayerCollision(22, 14, false);
+    bhkCollisionFilter_SetLayerCollision(22, 15, false);
+    bhkCollisionFilter_SetLayerCollision(22, 16, false);
+    bhkCollisionFilter_SetLayerCollision(22, 17, false);
+    bhkCollisionFilter_SetLayerCollision(22, 18, false);
+    bhkCollisionFilter_SetLayerCollision(22, 19, false);
+    bhkCollisionFilter_SetLayerCollision(22, 20, false);
+    bhkCollisionFilter_SetLayerCollision(22, 22, false);
+    bhkCollisionFilter_SetLayerCollision(22, 23, false);
+    bhkCollisionFilter_SetLayerCollision(22, 25, false);
+    bhkCollisionFilter_SetLayerCollision(22, 31, false);
+    bhkCollisionFilter_SetLayerCollision(22, 32, false);
+    bhkCollisionFilter_SetLayerCollision(22, 33, false);
+    bhkCollisionFilter_SetLayerCollision(22, 35, false);
+    bhkCollisionFilter_SetLayerCollision(22, 36, false);
+    bhkCollisionFilter_SetLayerCollision(22, 37, false);
+    bhkCollisionFilter_SetLayerCollision(22, 38, false);
+    bhkCollisionFilter_SetLayerCollision(22, 41, false);
+    bhkCollisionFilter_SetLayerCollision(22, 42, false);
+    bhkCollisionFilter_SetLayerCollision(23, 1, false);
+    bhkCollisionFilter_SetLayerCollision(23, 2, false);
+    bhkCollisionFilter_SetLayerCollision(23, 3, false);
+    bhkCollisionFilter_SetLayerCollision(23, 26, false);
+    bhkCollisionFilter_SetLayerCollision(23, 28, false);
+    bhkCollisionFilter_SetLayerCollision(23, 4, false);
+    bhkCollisionFilter_SetLayerCollision(23, 5, false);
+    bhkCollisionFilter_SetLayerCollision(23, 7, false);
+    bhkCollisionFilter_SetLayerCollision(23, 8, false);
+    bhkCollisionFilter_SetLayerCollision(23, 29, false);
+    bhkCollisionFilter_SetLayerCollision(23, 9, false);
+    bhkCollisionFilter_SetLayerCollision(23, 10, false);
+    bhkCollisionFilter_SetLayerCollision(23, 11, false);
+    bhkCollisionFilter_SetLayerCollision(23, 12, false);
+    bhkCollisionFilter_SetLayerCollision(23, 13, false);
+    bhkCollisionFilter_SetLayerCollision(23, 14, false);
+    bhkCollisionFilter_SetLayerCollision(23, 15, false);
+    bhkCollisionFilter_SetLayerCollision(23, 16, false);
+    bhkCollisionFilter_SetLayerCollision(23, 17, false);
+    bhkCollisionFilter_SetLayerCollision(23, 18, false);
+    bhkCollisionFilter_SetLayerCollision(23, 19, false);
+    bhkCollisionFilter_SetLayerCollision(23, 20, false);
+    bhkCollisionFilter_SetLayerCollision(23, 22, false);
+    bhkCollisionFilter_SetLayerCollision(23, 23, false);
+    bhkCollisionFilter_SetLayerCollision(23, 25, false);
+    bhkCollisionFilter_SetLayerCollision(23, 30, false);
+    bhkCollisionFilter_SetLayerCollision(23, 31, false);
+    bhkCollisionFilter_SetLayerCollision(23, 32, false);
+    bhkCollisionFilter_SetLayerCollision(23, 33, false);
+    bhkCollisionFilter_SetLayerCollision(23, 35, false);
+    bhkCollisionFilter_SetLayerCollision(23, 36, false);
+    bhkCollisionFilter_SetLayerCollision(23, 37, false);
+    bhkCollisionFilter_SetLayerCollision(23, 38, false);
+    bhkCollisionFilter_SetLayerCollision(23, 41, false);
+    bhkCollisionFilter_SetLayerCollision(23, 42, false);
+    bhkCollisionFilter_SetLayerCollision(24, 1, false);
+    bhkCollisionFilter_SetLayerCollision(24, 2, false);
+    bhkCollisionFilter_SetLayerCollision(24, 3, false);
+    bhkCollisionFilter_SetLayerCollision(24, 26, false);
+    bhkCollisionFilter_SetLayerCollision(24, 28, false);
+    bhkCollisionFilter_SetLayerCollision(24, 4, false);
+    bhkCollisionFilter_SetLayerCollision(24, 5, false);
+    bhkCollisionFilter_SetLayerCollision(24, 7, false);
+    bhkCollisionFilter_SetLayerCollision(24, 8, false);
+    bhkCollisionFilter_SetLayerCollision(24, 29, false);
+    bhkCollisionFilter_SetLayerCollision(24, 9, false);
+    bhkCollisionFilter_SetLayerCollision(24, 10, false);
+    bhkCollisionFilter_SetLayerCollision(24, 11, false);
+    bhkCollisionFilter_SetLayerCollision(24, 12, false);
+    bhkCollisionFilter_SetLayerCollision(24, 13, false);
+    bhkCollisionFilter_SetLayerCollision(24, 14, false);
+    bhkCollisionFilter_SetLayerCollision(24, 15, false);
+    bhkCollisionFilter_SetLayerCollision(24, 16, false);
+    bhkCollisionFilter_SetLayerCollision(24, 17, false);
+    bhkCollisionFilter_SetLayerCollision(24, 18, false);
+    bhkCollisionFilter_SetLayerCollision(24, 19, false);
+    bhkCollisionFilter_SetLayerCollision(24, 20, false);
+    bhkCollisionFilter_SetLayerCollision(24, 21, false);
+    bhkCollisionFilter_SetLayerCollision(24, 22, false);
+    bhkCollisionFilter_SetLayerCollision(24, 23, false);
+    bhkCollisionFilter_SetLayerCollision(24, 24, false);
+    bhkCollisionFilter_SetLayerCollision(24, 25, false);
+    bhkCollisionFilter_SetLayerCollision(24, 31, false);
+    bhkCollisionFilter_SetLayerCollision(24, 32, false);
+    bhkCollisionFilter_SetLayerCollision(24, 33, false);
+    bhkCollisionFilter_SetLayerCollision(24, 35, false);
+    bhkCollisionFilter_SetLayerCollision(24, 36, false);
+    bhkCollisionFilter_SetLayerCollision(24, 37, false);
+    bhkCollisionFilter_SetLayerCollision(24, 38, false);
+    bhkCollisionFilter_SetLayerCollision(24, 42, false);
+    bhkCollisionFilter_SetLayerCollision(25, 3, false);
+    bhkCollisionFilter_SetLayerCollision(25, 26, false);
+    bhkCollisionFilter_SetLayerCollision(25, 28, false);
+    bhkCollisionFilter_SetLayerCollision(25, 6, false);
+    bhkCollisionFilter_SetLayerCollision(25, 7, false);
+    bhkCollisionFilter_SetLayerCollision(25, 8, false);
+    bhkCollisionFilter_SetLayerCollision(25, 12, false);
+    bhkCollisionFilter_SetLayerCollision(25, 15, false);
+    bhkCollisionFilter_SetLayerCollision(25, 16, false);
+    bhkCollisionFilter_SetLayerCollision(25, 18, false);
+    bhkCollisionFilter_SetLayerCollision(25, 30, false);
+    bhkCollisionFilter_SetLayerCollision(25, 31, false);
+    bhkCollisionFilter_SetLayerCollision(25, 35, false);
+    bhkCollisionFilter_SetLayerCollision(25, 36, false);
+    bhkCollisionFilter_SetLayerCollision(25, 37, false);
+    bhkCollisionFilter_SetLayerCollision(25, 38, false);
+    bhkCollisionFilter_SetLayerCollision(25, 42, false);
+    bhkCollisionFilter_SetLayerCollision(25, 11, false);
+    bhkCollisionFilter_SetLayerCollision(7, 7, false);
+    bhkCollisionFilter_SetLayerCollision(7, 16, false);
+    bhkCollisionFilter_SetLayerCollision(7, 3, false);
+    bhkCollisionFilter_SetLayerCollision(7, 26, false);
+    bhkCollisionFilter_SetLayerCollision(7, 28, false);
+    bhkCollisionFilter_SetLayerCollision(42, 4, false);
+    bhkCollisionFilter_SetLayerCollision(42, 6, false);
+    bhkCollisionFilter_SetLayerCollision(42, 5, false);
+    bhkCollisionFilter_SetLayerCollision(42, 11, false);
+    bhkCollisionFilter_SetLayerCollision(42, 29, false);
+    bhkCollisionFilter_SetLayerCollision(42, 31, false);
+    bhkCollisionFilter_SetLayerCollision(42, 38, false);
+    bhkCollisionFilter_SetLayerCollision(42, 35, false);
+    bhkCollisionFilter_SetLayerCollision(42, 41, false);
+    bhkCollisionFilter_SetLayerCollision(42, 37, false);
+    bhkCollisionFilter_SetLayerCollision(27, 19, false);
+    bhkCollisionFilter_SetLayerCollision(27, 25, false);
+    bhkCollisionFilter_SetLayerCollision(27, 31, false);
+    bhkCollisionFilter_SetLayerCollision(27, 32, false);
+    bhkCollisionFilter_SetLayerCollision(27, 33, false);
+    bhkCollisionFilter_SetLayerCollision(27, 35, false);
+    bhkCollisionFilter_SetLayerCollision(27, 37, false);
+    bhkCollisionFilter_SetLayerCollision(27, 42, false);
+    bhkCollisionFilter_SetLayerCollision(27, 5, false);
+    bhkCollisionFilter_SetMultiLayerCollision(34, 0x10000004ui64);
     DAT_010f2ee8[13] = 2;
     DAT_010f2ee8[9] = 3;
     DAT_010f2ee8[11] = 4;
@@ -14908,7 +14933,7 @@ struct FUN_00c84d00_cls
     virtual void v2C();
     virtual int* vGet(FUN_00c84d00_obj** pp);
     void FUN_00c87650(FUN_00c84d00_obj* a);
-    void FUN_00c84d00(FUN_00c84d00_obj* a1);
+    void bhkShape_LoadBinary(FUN_00c84d00_obj* a1);
     unsigned int unk04;
     unsigned int unk08;
     unsigned int unk0C;
@@ -14918,9 +14943,10 @@ struct FUN_00c84d00_cls
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 
 // @f3 0x008f7490
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkShape::LoadBinary | bhkShape.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: bhkShape::RegisterStreamables)
 // pdb params: arStream
-void FUN_00c84d00_cls::FUN_00c84d00(FUN_00c84d00_obj* apObj)
+void FUN_00c84d00_cls::bhkShape_LoadBinary(FUN_00c84d00_obj* apObj)
 {
     FUN_00c87650(apObj);
     FUN_00c84d00_obj* out;
@@ -14987,17 +15013,17 @@ class Obj
     unsigned int unk04;
     Obj* m_08;
     void FUN_00c6b0a0(Obj* p);
-    bool FUN_00c85810(Obj* a);
+    bool bhkAction_Add(Obj* a);
 };
 // If m_08 is set: with a null, calls v28; otherwise if v25() differs from a->m_08, calls v28, passes m_08 to a->FUN_00c6b0a0 and returns true.
 // @f3 0x008f8210
 struct R3_Callee
 {
-    void FUN_008d8af0(Obj* p);
+    void bhkWorld_Add_3(Obj* p);
 };
 // pdb: bhkAction::Add | bhkAction.obj | fnv360_1110_retail, objrun, medium
 // pdb params: apWorld
-bool Obj::FUN_00c85810(Obj* a)
+bool Obj::bhkAction_Add(Obj* a)
 {
     Obj* p = this ? m_08 : 0;
     bool r = false;
@@ -15009,7 +15035,7 @@ bool Obj::FUN_00c85810(Obj* a)
             if (w != a->m_08)
             {
                 this->v28();
-                ((R3_Callee*)a)->FUN_008d8af0(p);
+                ((R3_Callee*)a)->bhkWorld_Add_3(p);
                 r = true;
             }
         }
@@ -15032,7 +15058,7 @@ struct FUN_00cca4e0
     FUN_00cca4e0(void* value);
     static void* operator new(unsigned int bytes)
     {
-        return FUN_00aa13e0(bytes);
+        return NiMemObject_OperatorNew(bytes);
     }
 };
 
@@ -15466,6 +15492,7 @@ struct Base674
 };
 // Reads a type byte and, for types 1 to 3, allocates the matching Base674 subclass, calls its stream method and returns it; otherwise returns null.
 // @f3 0x008fc6d0
+// name: medium confidence, the symbol link and a separate reading agree
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct hkThreadMemoryF3c
@@ -15486,24 +15513,24 @@ struct FUN_0097a290_class : Base674F3
 {
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20;
     FUN_0097a290_class();
-    void FUN_0097a2c0(Stream674*);
+    void bhkPositionConstraintMotor_LoadBinary(Stream674*);
 };
 struct FUN_0097a450_class : Base674F3
 {
     int unk08, unk0C, unk10, unk14, unk18, unk1C;
     FUN_0097a450_class();
-    void FUN_0097a4a0(Stream674*);
+    void bhkVelocityConstraintMotor_LoadBinary(Stream674*);
 };
 struct FUN_0097a610_class : Base674F3
 {
     int unk08, unk0C, unk10, unk14, unk18;
     FUN_0097a610_class();
-    void FUN_0097a640(Stream674*);
+    void bhkSpringDamperConstraintMotor_LoadBinary(Stream674*);
 };
 
 // pdb: hkConstraintCinfo::LoadMotor | bhkConstraint.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arStream
-void* __stdcall FUN_00c8a330(Stream674* stream)
+void* __stdcall hkConstraintCinfo_LoadMotor(Stream674* stream)
 {
     Base674* result = 0;
 
@@ -15513,19 +15540,19 @@ void* __stdcall FUN_00c8a330(Stream674* stream)
     {
     case 1: {
         FUN_0097a290_class* o = new FUN_0097a290_class;
-        o->FUN_0097a2c0(stream);
+        o->bhkPositionConstraintMotor_LoadBinary(stream);
         result = o;
         break;
     }
     case 2: {
         FUN_0097a450_class* o = new FUN_0097a450_class;
-        o->FUN_0097a4a0(stream);
+        o->bhkVelocityConstraintMotor_LoadBinary(stream);
         result = o;
         break;
     }
     case 3: {
         FUN_0097a610_class* o = new FUN_0097a610_class;
-        o->FUN_0097a640(stream);
+        o->bhkSpringDamperConstraintMotor_LoadBinary(stream);
         result = o;
         break;
     }
@@ -15540,14 +15567,14 @@ namespace fnv_00c8af10 {
 extern __declspec(thread) unsigned int memoryCategory;
 extern int DAT_01030bf4, DAT_010c44e4, DAT_010c485c;
 extern int DAT_012680f8, DAT_012686d0, DAT_012681a0;
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 struct NewShape
 {
     int* vtable;
     int field04, field08, field0c, field10;
     static void* operator new(unsigned int size)
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     void __thiscall FUN_00c87c30();
     NewShape()
@@ -15641,7 +15668,7 @@ inline void DeallocateLocal(AllocLocal* a, void* p, int const& n)
 {
     a->Free(p, n * 4);
 }
-void FUN_00c908c0(void*, SpawnedPtrArray*, int, int);
+void InitSetting_iMaxArrowsInQuiver(void*, SpawnedPtrArray*, int, int);
 template <class T> inline void ConstructLocal(T* dest, int n, const T& value)
 {
     for (int k = 0; k < n; ++k)
@@ -15665,7 +15692,7 @@ struct ArrayLocal : SpawnedPtrArray
             int desired = capacity * 2;
             if (count >= desired)
                 desired = count;
-            FUN_00c908c0(allocator, this, desired, 4);
+            InitSetting_iMaxArrowsInQuiver(allocator, this, desired, 4);
         }
     }
     void Append(SpawnedAllocHolder* holder, ShapeLocal* raw)
@@ -15798,10 +15825,10 @@ struct LoaderLocal
 // @f3 0x008fd620
 struct hkThreadMemoryLoadF3
 {
-    void FUN_008f6d90(void* p, int nbytes, int memClass);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int memClass);
 };
-void __cdecl FUN_00901e90(void* array, int numElements, int sizeElem);
-void __cdecl FUN_00901f10(void* array, int sizeElem);
+void __cdecl hkArrayUtil__reserve(void* array, int numElements, int sizeElem);
+void __cdecl hkArrayUtil__reserveMore(void* array, int sizeElem);
 extern TypeInfoLocal DAT_0116924c, DAT_010f32f0;
 
 static inline bool IsKindOfLoadF3(ShapeLocal* shape, const TypeInfoLocal* type)
@@ -15819,7 +15846,7 @@ static __forceinline void ClearAndDeallocateLoadF3(ArrayLocal& a)
     {
         int n = a.m_uiCapacity & 0x3fffffff;
         hkThreadMemoryLoadF3* mem = (hkThreadMemoryLoadF3*)TlsGetValue(DAT_010f3170);
-        mem->FUN_008f6d90(a.m_pData, n * 4, 0x17);
+        mem->hkThreadMemory_deallocateChunk(a.m_pData, n * 4, 0x17);
     }
     a.m_pData = 0;
     a.m_uiCount = 0;
@@ -15832,13 +15859,13 @@ static inline void ReserveLoadF3(ArrayLocal& a, int n)
     {
         int cap2 = capacity * 2;
         int newSize = n < cap2 ? cap2 : n;
-        FUN_00901e90(&a, newSize, 4);
+        hkArrayUtil__reserve(&a, newSize, 4);
     }
 }
 static inline void PushBackLoadF3(ArrayLocal& a, void* e)
 {
     if (a.m_uiCount == (a.m_uiCapacity & 0x3fffffff))
-        FUN_00901f10(&a, 4);
+        hkArrayUtil__reserveMore(&a, 4);
     a.m_pData[a.m_uiCount] = e;
     a.m_uiCount++;
 }
@@ -15888,13 +15915,13 @@ class S00c8bf40_Flags
 {
   public:
     bool FUN_00c84dc0(const S00c8bf40_Flags* pkOther) const;
-    bool FUN_00c8bf40(const S00c8bf40_Flags* pkOther) const;
+    bool NiInterpController_CopyMembers(const S00c8bf40_Flags* pkOther) const;
 };
 
 // @fnv 0x00c8bf40
 // pdb: NiInterpController::CopyMembers | NiInterpController.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pkDest, kCloning
-bool S00c8bf40_Flags::FUN_00c8bf40(const S00c8bf40_Flags* pkOther) const
+bool S00c8bf40_Flags::NiInterpController_CopyMembers(const S00c8bf40_Flags* pkOther) const
 {
     return FUN_00c84dc0(pkOther);
 }
@@ -15904,7 +15931,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 struct FUN_00c6c290
 {
-    void FUN_00c6b980(int);
+    void bhkNiCollisionObject_SetWorldObject(int);
 };
 struct S00c90090_Obj
 {
@@ -15992,17 +16019,18 @@ struct S00c90090_Self
     {
         m_f18 = f;
     }
-    void FUN_00c90090(S00c90090_Self* src);
+    void bhkBlendCollisionObjectAddRotation_CopyFrom(S00c90090_Self* src);
 };
-// Copies src's m_p10 object (via FUN_00c6b980), the two floats and m_p24, then calls vf8C with src->m_p8.
+// Copies src's m_p10 object (via bhkNiCollisionObject_SetWorldObject), the two floats and m_p24, then calls vf8C with src->m_p8.
 // @fnv 0x00c90090
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendCollisionObjectAddRotation::CopyFrom | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apBlendObj
-void S00c90090_Self::FUN_00c90090(S00c90090_Self* src)
+void S00c90090_Self::bhkBlendCollisionObjectAddRotation_CopyFrom(S00c90090_Self* src)
 {
     S00c90090_Ptr r(src->m_p10);
-    ((FUN_00c6c290*)src)->FUN_00c6b980(0);
-    ((FUN_00c6c290*)this)->FUN_00c6b980((int)r.p);
+    ((FUN_00c6c290*)src)->bhkNiCollisionObject_SetWorldObject(0);
+    ((FUN_00c6c290*)this)->bhkNiCollisionObject_SetWorldObject((int)r.p);
     SetF1C(src->GetF1C());
     SetF18(src->GetF18());
     int t24 = src->m_p24;
@@ -16257,12 +16285,12 @@ struct C9A6E0Array
     int unk08;
     unsigned int m_uiCount;
     unsigned int m_uiAllocatedCapacity;
-    void FUN_00c9a6e0();
+    void NiTLargeArray_RemoveAll();
 };
 
 // Resets all entries to (-1, 0, 0) and zeroes the count and allocated capacity.
 // @fnv 0x00c9a6e0
-void C9A6E0Array::FUN_00c9a6e0()
+void C9A6E0Array::NiTLargeArray_RemoveAll()
 {
     for (unsigned int i = 0; i < m_uiCount; i++)
     {
@@ -16389,7 +16417,7 @@ __forceinline bool Mask135(unsigned int a, unsigned int b)
 // @fnv 0x00c84740
 // pdb: bhkCollisionFilter::IsCollisionEnabled | bhkCollisionFilter.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aInfoA, aInfoB
-bool FUN_00c84740(unsigned int a, unsigned int b)
+bool bhkCollisionFilter_IsCollisionEnabled(unsigned int a, unsigned int b)
 {
 
     unsigned int cachedA = a;
@@ -16492,12 +16520,12 @@ struct FUN_00c90030_Matrix
 
 struct FUN_00c90030_Transform
 {
-    void* __thiscall FUN_0043f8d0(void* a, void* b, void* c, void* d);
+    void* __thiscall NiMatrix3_OperatorMultiply(void* a, void* b, void* c, void* d);
 };
 
 struct FUN_00c90030_Result
 {
-    void* __thiscall FUN_0043f8d0();
+    void* __thiscall NiMatrix3_OperatorMultiply();
 };
 
 struct FUN_00c90030_Outer
@@ -16589,14 +16617,15 @@ struct FUN_00c90030_holder
     FUN_00c90030_Matrix unk2C;
 
     void __thiscall UpdateNodeState(int value);
-    void __thiscall FUN_00c90030(int value);
+    void __thiscall bhkBlendCollisionObjectAddRotation_UpdateWorldData(int value);
 };
 
 // If unk10 is set, calls UpdateNodeState; otherwise calls FUN_00a68bf0 on unk08, then computes a transform and copies 9 ints into source at offset 0x68.
 // @f3 0x00901ce0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendCollisionObjectAddRotation::UpdateWorldData | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData
-void __thiscall FUN_00c90030_holder::FUN_00c90030(int aiState)
+void __thiscall FUN_00c90030_holder::bhkBlendCollisionObjectAddRotation_UpdateWorldData(int aiState)
 {
     FUN_00c90030_Matrix local00;
     FUN_00c90030_Matrix local24;
@@ -16614,11 +16643,11 @@ void __thiscall FUN_00c90030_holder::FUN_00c90030(int aiState)
     FUN_00c90030_Source* source = unk08;
     FUN_00c90030_Outer* outer = *reinterpret_cast<FUN_00c90030_Outer**>(reinterpret_cast<char*>(source) + 0x18);
 
-    void* result = outer->unk68.FUN_0043f8d0(&local24, reinterpret_cast<char*>(source) + 0x34, &local00, &matrixCopy);
+    void* result = outer->unk68.NiMatrix3_OperatorMultiply(&local24, reinterpret_cast<char*>(source) + 0x34, &local00, &matrixCopy);
 
     FUN_00c90030_Result* resultObject = reinterpret_cast<FUN_00c90030_Result*>(result);
 
-    void* matrix = resultObject->FUN_0043f8d0();
+    void* matrix = resultObject->NiMatrix3_OperatorMultiply();
 
     memcpy(reinterpret_cast<char*>(source) + 0x68, matrix, 9 * sizeof(int));
 }
@@ -16798,7 +16827,7 @@ struct S00c81c50_Ptr
 // Returns pkNode's collision object, else searches its first node, a child chosen by esize, and that child's children for one; returns null if none.
 // @f3 0x008f3950
 S00c81c50_Obj* __cdecl FUN_007235f0(S00c81c50_Obj* pkNode);
-S00c81c50_Obj* __cdecl FUN_00424d50(int* pkRTTI, S00c81c50_Obj* pkObject);
+S00c81c50_Obj* __cdecl BSFaceGenMorphData_DynamicCast(int* pkRTTI, S00c81c50_Obj* pkObject);
 extern int DAT_0108f200;
 static inline S00c81c50_Obj* NodeGetAt(S00c81c50_Obj* pkParent, unsigned int i)
 {
@@ -16806,7 +16835,7 @@ static inline S00c81c50_Obj* NodeGetAt(S00c81c50_Obj* pkParent, unsigned int i)
 }
 // pdb: bhkBlendCollisionObject::GetFirstCollisionObject | bhkBlendCollisionObject.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apBip
-void* __cdecl FUN_00c81c50(S00c81c50_Obj* pkNode)
+void* __cdecl bhkBlendCollisionObject_GetFirstCollisionObject(S00c81c50_Obj* pkNode)
 {
     S00c81c50_Obj* pkResult = 0;
     if (pkNode)
@@ -16815,12 +16844,12 @@ void* __cdecl FUN_00c81c50(S00c81c50_Obj* pkNode)
         if (!pkResult)
         {
             S00c81c50_Obj* pkParent = pkNode;
-            pkNode = FUN_00424d50(&DAT_0108f200, NodeGetAt(pkParent, 0));
+            pkNode = BSFaceGenMorphData_DynamicCast(&DAT_0108f200, NodeGetAt(pkParent, 0));
             if (pkNode)
                 pkResult = FUN_007235f0(pkNode);
             if (!pkResult)
             {
-                pkNode = FUN_00424d50(&DAT_0108f200, NodeGetAt(pkParent, 0));
+                pkNode = BSFaceGenMorphData_DynamicCast(&DAT_0108f200, NodeGetAt(pkParent, 0));
                 if (pkNode)
                     pkResult = FUN_007235f0(pkNode);
             }
@@ -16891,7 +16920,7 @@ extern float DAT_00e35180[];
 struct Z577F3
 {
     unsigned char index;
-    void __thiscall FUN_0090aba0(float* value);
+    void __thiscall hkUFloat8_OperatorAssign(float* value);
 };
 struct Y577F3
 {
@@ -17065,7 +17094,7 @@ float __thiscall S_00c8cd20_object::GetFloatValue()
         else
         {
             ret = DAT_00e35180[owner->unk18C];
-            local_z.FUN_0090aba0((float*)&ret);
+            local_z.hkUFloat8_OperatorAssign((float*)&ret);
             z = &local_z;
         }
         ret = DAT_00e35180[z->index];
@@ -17318,7 +17347,7 @@ struct S00c89ec0_Owner
     }
 };
 
-__declspec(noinline) int __stdcall FUN_00c84ec0(void* apObject);
+__declspec(noinline) int __stdcall bhkShape_CanShare(void* apObject);
 
 struct ShareChildShape
 {
@@ -17406,16 +17435,17 @@ class ListShapeSharingView : public bhkListShapeStub
         return this != 0 ? (ShareListData*)m_pHavokObject : 0;
     }
 
-    unsigned char FUN_00c8b440(int a1);
+    unsigned char bhkListShape_CanShare(int a1);
 };
 
-// Returns FUN_00c84ec0(a1) ANDed with V52(a1) of each non-null child shape in the list, stopping early once the result is zero.
+// Returns bhkShape_CanShare(a1) ANDed with V52(a1) of each non-null child shape in the list, stopping early once the result is zero.
 // @f3 0x008fd150
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkListShape::CanShare | bhkListShape.obj | fnv360_0721_beta, objrun_sim, low
 // pdb params: arCloneData
-unsigned char ListShapeSharingView::FUN_00c8b440(int a1)
+unsigned char ListShapeSharingView::bhkListShape_CanShare(int a1)
 {
-    unsigned char result = (unsigned char)FUN_00c84ec0((void*)a1);
+    unsigned char result = (unsigned char)bhkShape_CanShare((void*)a1);
     while (true)
     {
         if (result == 0)
@@ -17533,9 +17563,10 @@ struct Target_c9b090
     {
         return (flags >> 6) & 1;
     }
-    void FUN_00c9b090(float* input);
+    void bhkBlendController_Update(float* input);
 };
 // @f3 0x009151c0
+// name: medium confidence, the symbol link and a separate reading agree
 struct FUN_00914a50_obj
 {
     void FUN_00914a50();
@@ -17584,7 +17615,7 @@ void __thiscall FUN_00914a90_obj::FUN_00914a90(int param2)
 
 // pdb: bhkBlendController::Update | bhkBlendController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: UpdateData
-void Target_c9b090::FUN_00c9b090(float* apTime)
+void Target_c9b090::bhkBlendController_Update(float* apTime)
 {
     if (!object || !IsActive() || !data)
         return;

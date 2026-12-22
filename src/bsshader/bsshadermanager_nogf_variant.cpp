@@ -179,7 +179,7 @@ class SkyShaderProperty
     void SetTexture(NiTexture*);
 };
 // The shipped setter was built without optimization.
-void __cdecl FUN_00b4f2f0(int idx, ShadowSceneNode* p);
+void __cdecl BSShaderManager_SetShadowSceneNode(int idx, ShadowSceneNode* p);
 struct ImageSpaceTexture
 {
     NiTexture* GetTexture();
@@ -211,9 +211,9 @@ struct PropHelper
 };
 void __cdecl ProcessPropertyTree(PropHelper*, int);
 void __cdecl ProcessPropertyTree(PropHelper* obj, int param2);
-BSFogProperty* __cdecl FUN_00b55520(int aiShadowSceneNode);
+BSFogProperty* __cdecl BSShaderManager_GetFogProperty(int aiShadowSceneNode);
 void ProcessPropertyTree(NiAVObject*, unsigned int);
-void FUN_00b55b80(NiAVObject* obj);
+void BSShaderManager_SetObjectType(NiAVObject* obj);
 struct tagRECT
 {
     long left;
@@ -239,17 +239,17 @@ NiObject* __cdecl CreateNewObj();
 NiObject* __cdecl CreateB6AE60Obj();
 NiObject* __cdecl CreateShaderLightingProperty();
 NiObject* __cdecl CreateBlobObj();
-NiObject* __cdecl FUN_00ba8a00();
-NiObject* __cdecl FUN_00ba9250();
+NiObject* __cdecl BSShaderTextureSet_CreateObject();
+NiObject* __cdecl BSShaderProperty_CreateObject();
 NiObject* __cdecl CreateSpawnedObject90();
 NiObject* __cdecl CreateObjectDerived();
 NiObject* __cdecl CreateInstance();
-NiObject* __cdecl FUN_00bb7ef0();
-NiObject* __cdecl FUN_00bc2cb0();
+NiObject* __cdecl TileShaderProperty_CreateObject();
+NiObject* __cdecl BSOrderedNode_CreateObject();
 NiObject* __cdecl FUN_00bc3190();
 NiObject* __cdecl CreateDerived();
 NiObject* __cdecl CreateInterpDerivedBc36();
-NiObject* __cdecl FUN_00bc38c0();
+NiObject* __cdecl VolumetricFogShaderProperty_CreateObject();
 NiObject* __cdecl CreateSpawnedObj9441();
 NiObject* __cdecl CreateShaderAccumulator();
 extern const char g_011f9140_arg0[];
@@ -358,7 +358,7 @@ class B4F9A0ShaderManager
     static void ClearAllCachedStates();
 };
 int sprintf_s(char* apBuffer, unsigned int auiSize, const char* apFormat, ...);
-const char* FUN_00b4f9d0(int aiShader);
+const char* BSShaderManager_GetPassName(int aiShader);
 struct ShaderListNode
 {
     void* m_data;
@@ -448,7 +448,7 @@ struct ImageSpaceTail
 {
     void Tail();
 };
-void __cdecl FUN_00b557d0();
+void __cdecl BSShaderManager_ReloadShaders();
 struct FUN_00b55b00_prop
 {
     char unk00[0x1c];
@@ -456,7 +456,7 @@ struct FUN_00b55b00_prop
     char unk20[0x6c - 0x20];
     float m_fValue;
 };
-void __cdecl FUN_00b55b00(PropHelper* obj, float fValue);
+void __cdecl BSShaderManager_RecursiveSetForcedDarkness(PropHelper* obj, float fValue);
 extern "C" int __cdecl sprintf_s(char*, size_t, const char*, ...);
 struct RTTIStub
 {
@@ -746,7 +746,7 @@ inline bool IsExactB(Shader* s, RTTIStub* r)
     bool b = s->vfn_8() == r;
     return b;
 }
-Shader* __cdecl FUN_00b55560(void*);
+Shader* __cdecl BSShaderManager_GetShader(void*);
 void __cdecl BSShaderManager_PrepareGeometry(AVObj* obj, bool a1, bool a2, bool a3);
 void* __cdecl NiMalloc(unsigned int);
 extern "C" unsigned int __cdecl strlen(const char*);
@@ -905,12 +905,12 @@ extern NiPointer<NiTexture> DAT_011f9544, DAT_011f9530, DAT_011f953c;
 
 extern NiPointer<NiTexture> DAT_011f9540, DAT_011f9534, DAT_011f9538;
 
-NiTexture* FUN_00a5ff10(NiPixelData*, const char*, NiTexture::TextureFormatPreferences&);
+NiTexture* NiSourceTexture_Create_3(NiPixelData*, const char*, NiTexture::TextureFormatPreferences&);
 
 NiTexture* CreateCubeMap(const char*, const char*, const char*, const char*, const char*, const char*, NiRenderer*,
                         const NiFixedString&, NiTexture::TextureFormatPreferences&);
 
-int FUN_004dc060(int);
+int BSShaderManager_GetShaderLevel(int);
 
 double FUN_00ec6940(double);
 
@@ -1542,7 +1542,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
             staged18 = (float)ClampLower(ClampUpper((float)staged18, (float)1.0), (float)0.0);
 
-            staged18 = FUN_004dc060(0) == 1 ? 1.0f - staged18 : staged18;
+            staged18 = BSShaderManager_GetShaderLevel(0) == 1 ? 1.0f - staged18 : staged18;
 
             staged18 = (float)(staged18 * 255.0);
 

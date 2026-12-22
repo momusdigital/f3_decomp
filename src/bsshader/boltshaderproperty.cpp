@@ -109,7 +109,7 @@ class Ring216
 
     void AddValueToColumnRange(float v);
     void FUN_00bc1c70(int idx);
-    void FUN_00bc2590(int idx);
+    void BoltShaderProperty_ExtendSegments(int idx);
     void RemoveFromEnd(int idx);
 
     void BoltShaderProperty_UpdateAndMoveBolt(float p1, float p2, float p3, float p4);
@@ -156,7 +156,7 @@ void Ring216::BoltShaderProperty_UpdateAndMoveBolt(float afValue, float p2, floa
     if (p2 > this->m_84)
     {
         z = (p2 - this->m_84) / this->m_144;
-        this->FUN_00bc2590((int)z);
+        this->BoltShaderProperty_ExtendSegments((int)z);
         this->m_84 = *(float*)(this->m_60 + (this->m_7c << 4) + 4);
         return;
     }

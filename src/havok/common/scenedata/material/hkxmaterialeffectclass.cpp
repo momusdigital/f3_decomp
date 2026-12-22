@@ -49,6 +49,7 @@ struct FUN_00e022d0_cls : SpawnedBase
 
 // Frees the data array via the audio allocator, resets the members, destroys the base and optionally frees the object itself.
 // @f3 0x00775310
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00775310 {
 struct Base775310 {
     void MagicItem_Unload(int a);
@@ -528,15 +529,15 @@ struct Owner775310 {
     int unk72c;
     Sub775310 unk730;
 
-    bool FUN_00723400(Arg775310* arg);
-    bool FUN_00775310(Arg775310* arg);
+    bool Actor_RemoveSpell(Arg775310* arg);
+    bool PlayerCharacter_RemoveSpell(Arg775310* arg);
 };
 
 // pdb: PlayerCharacter::RemoveSpell | PlayerCharacter.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apSpellIn
-bool Owner775310::FUN_00775310(Arg775310* arg)
+bool Owner775310::PlayerCharacter_RemoveSpell(Arg775310* arg)
 {
-    bool res = FUN_00723400(arg);
+    bool res = Actor_RemoveSpell(arg);
     if (res && (Base775310*)arg == unk648 && unk648) {
         unk648->MagicItem_Unload(1);
         unk648 = 0;

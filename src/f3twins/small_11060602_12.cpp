@@ -5,20 +5,20 @@
 extern float DAT_00e2cc48;
 
 struct O_00b46bb0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual bool v9c(float, void*, float*); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual bool vd4(); };
-struct Q_00b46bb0 { void FUN_00ae9af0(float); };
-struct T_00b46bb0 { char pad8[8]; unsigned short fl; char pad9[0x1e]; float f28; Q_00b46bb0* q; char pad30[4]; O_00b46bb0* o; bool FUN_008b0270(float); void FUN_00b46bb0(float*); };
+struct Q_00b46bb0 { void BSShaderPPLightingProperty_SetRefractionPower(float); };
+struct T_00b46bb0 { char pad8[8]; unsigned short fl; char pad9[0x1e]; float f28; Q_00b46bb0* q; char pad30[4]; O_00b46bb0* o; bool NiTimeController_DontDoUpdate_2(float); void FUN_00b46bb0(float*); };
 // Proposed name (inferred, low confidence): BSRefractionStrengthController::Update
 void T_00b46bb0::FUN_00b46bb0(float* pf)
 {
     if ((unsigned char)(fl >> 5) & 1) {
         f28 = DAT_00e2cc48;
-    } else if (FUN_008b0270(*pf) && (!o || !o->vd4())) {
+    } else if (NiTimeController_DontDoUpdate_2(*pf) && (!o || !o->vd4())) {
         return;
     }
     if (o) {
         float l;
         if (o->v9c(f28, q, &l))
-            q->FUN_00ae9af0(l);
+            q->BSShaderPPLightingProperty_SetRefractionPower(l);
     }
 }
 
@@ -27,15 +27,15 @@ void T_00b46bb0::FUN_00b46bb0(float* pf)
 
 
 struct O_00b47d20 { void** vt; };
-struct S_00b47d20 { char pad[0x28]; int f28; char pad2[0xb8 - 0x2c]; O_00b47d20* a; O_00b47d20* b; void __thiscall FUN_0088e2a0(void); void __thiscall FUN_00b47d20(void); };
+struct S_00b47d20 { char pad[0x28]; int f28; char pad2[0xb8 - 0x2c]; O_00b47d20* a; O_00b47d20* b; void __thiscall NiD3DShader_RecreateRendererData(void); void __thiscall BeamShader_RecreateRendererData(void); };
 // pdb: BeamShader::RecreateRendererData | BeamShader.obj | fnv360_0822_retail, objrun_open, medium
-void S_00b47d20::FUN_00b47d20(void)
+void S_00b47d20::BeamShader_RecreateRendererData(void)
 {
     if (f28) {
         ((void (__thiscall *)(O_00b47d20*))a->vt[0xa0 / 4])(a);
         ((void (__thiscall *)(O_00b47d20*))b->vt[0x88 / 4])(b);
     }
-    this->FUN_0088e2a0();
+    this->NiD3DShader_RecreateRendererData();
 }
 
 // ---- family f425
@@ -163,17 +163,17 @@ D_00b489e0::~D_00b489e0()
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
-struct A_00b48b10 { char pad[0x64]; int rc; void FUN_00888c10(); };
+struct A_00b48b10 { char pad[0x64]; int rc; void NiD3DPass_ReturnPassToPool(); };
 struct R_00b48b10 { virtual void v0(); virtual void v1(); long rc; };
-struct C_00b48b10 { char pad[0x6c]; A_00b48b10* a[3]; R_00b48b10* b[2]; R_00b48b10* c[2]; bool FUN_00b58540(); bool VolumetricFogShader_Initialize(); };
+struct C_00b48b10 { char pad[0x6c]; A_00b48b10* a[3]; R_00b48b10* b[2]; R_00b48b10* c[2]; bool BSShader_Initialize(); bool VolumetricFogShader_Initialize(); };
 // pdb: VolumetricFogShader::Initialize | VolumetricFogShader.obj | fnv360_0822_retail, objrun + bridge(hash|objrun), high
 bool C_00b48b10::VolumetricFogShader_Initialize()
 {
-    bool r = FUN_00b58540();
+    bool r = BSShader_Initialize();
     for (int i = 0; i < 3; i++) {
         A_00b48b10* p = a[i];
         if (p) {
-            if (--p->rc == 0) p->FUN_00888c10();
+            if (--p->rc == 0) p->NiD3DPass_ReturnPassToPool();
             a[i] = 0;
         }
     }

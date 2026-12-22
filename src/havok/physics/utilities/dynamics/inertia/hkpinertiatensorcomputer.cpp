@@ -4,14 +4,15 @@
 struct Object
 {
 };
-void __cdecl FUN_00cebdf0(float* source, float value, Object* destination);
-// Multiplies the float at source by scale and passes the result to FUN_00cebdf0 along with source and destination.
+void __cdecl hkpInertiaTensorComputer_setAndScaleToMass(float* source, float value, Object* destination);
+// Multiplies the float at source by scale and passes the result to hkpInertiaTensorComputer_setAndScaleToMass along with source and destination.
 // @fnv 0x00cebe50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpInertiaTensorComputer::setAndScaleToDensity | hkpInertiaTensorComputer.obj | tesv_win, hash, low
-void __cdecl FUN_00cebe50(float* source, float scale, Object* destination)
+void __cdecl hkpInertiaTensorComputer_setAndScaleToDensity(float* source, float scale, Object* destination)
 {
     float result = *source * scale;
-    FUN_00cebdf0(source, result, destination);
+    hkpInertiaTensorComputer_setAndScaleToMass(source, result, destination);
 }
 
 struct FUN_00cebe80_Struct
@@ -214,8 +215,9 @@ static inline float S_MaxLT(float x, float y)
     return (x < y) ? y : x;
 }
 // @fnv 0x00ced230
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpInertiaTensorComputer::clipInertia | hkpInertiaTensorComputer.obj | tesv_win, hash, low
-void __cdecl FUN_00ced230(float afDivisor, S_00ced230_T* pData)
+void __cdecl hkpInertiaTensorComputer_clipInertia(float afDivisor, S_00ced230_T* pData)
 {
     float a = pData->unk50;
     a = S_MaxGT(a, pData->unk64);
@@ -253,7 +255,7 @@ struct S_00cee1c0_Arr
 };
 
 S_00cee1c0_Router* FUN_00c85750();
-float __cdecl FUN_00cedec0(S_00cee1c0_Arr* arr, int unk, float value);
+float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(S_00cee1c0_Arr* arr, int unk, float value);
 
 namespace fnv_anon_00cec3d0 {}
 using namespace fnv_anon_00cec3d0;
@@ -293,7 +295,7 @@ struct S00cec3d0_Face : S00cec3d0_Base
     float m_fVertex2Y;
     float m_fVertex2Z;
 
-    void FUN_00cec3d0(const float* verts, const float* n);
+    void InternalInertiaTensorComputer_compFaceIntegrals(const float* verts, const float* n);
 };
 
 static inline float S00cec3d0_Sqr(float x)
@@ -313,8 +315,9 @@ void S00cec3d0_Base::FUN_00cec000(const float* v)
 
 // Calls FUN_00cec000, then fills Fa, Fb, Fc and the m_fVertex fields from verts, normal n and the base fields using polynomials in 1/n[C].
 // @fnv 0x00cec3d0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: InternalInertiaTensorComputer::compFaceIntegrals | hkInertiaTensorComputer.obj | tesv_win, hash, low
-void S00cec3d0_Face::FUN_00cec3d0(const float* verts, const float* apNormal)
+void S00cec3d0_Face::InternalInertiaTensorComputer_compFaceIntegrals(const float* verts, const float* apNormal)
 {
     FUN_00cec000(verts);
     float w = -apNormal[0] * verts[0] - verts[1] * apNormal[1] - verts[2] * apNormal[2];
@@ -498,6 +501,7 @@ static __declspec(noinline) void FUN_00cebfd0(S00ceccf0_Out* out, float value)
 
 // Returns 1 for invalid span, start or t; otherwise combines two FUN_00ceba60 results (for start and start-t) into out, scales by span/(a-b), and returns 0.
 // @f3 0x00972680
+// name: medium confidence, the symbol link and a separate reading agree
 struct __declspec(align(16)) FUN_00971350
 {
     float m_00;
@@ -516,7 +520,7 @@ struct MatrixOps
 };
 
 // pdb: hkInertiaTensorComputer::computeSphereSurfaceMassProperties | hkInertiaTensorComputer.obj | tesv_win, caller_sim, low
-int __cdecl FUN_00ceccf0(float start, float span, float t, S00ceccf0_Out* out)
+int __cdecl hkInertiaTensorComputer_computeSphereSurfaceMassProperties(float start, float span, float t, S00ceccf0_Out* out)
 {
     if (span <= 0.0f)
         return 1;
@@ -633,13 +637,13 @@ __forceinline float fTargetUpperBound(float a, float b)
 
 // Recurses over arr's edges linked to the node, then for a non-static node limits its inertia diagonal entries and returns a clamped value; static nodes return 0.
 // @f3 0x009764b0
-// Proposed name (inferred, medium confidence): hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt
+// name: inferred, medium confidence: hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
-void __cdecl FUN_00901f10(void* p, int size);
+void __cdecl hkArrayUtil__reserveMore(void* p, int size);
 struct HeapTls_cedec0
 {
-    void FUN_008f6d90(void* p, int size, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, int size, int tag);
 };
 struct NodeView_cedec0
 {
@@ -704,7 +708,7 @@ struct NodeView_cedec0
 
 static __forceinline int getCapacity_cedec0(const LocalArr& a){return a.m_cap&0x3fffffff;}
 
-float __cdecl FUN_00cedec0(S_00cee1c0_Arr* arr, int aiNode, float value)
+float __cdecl hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(S_00cee1c0_Arr* arr, int aiNode, float value)
 {
     LocalArr local;
     local.m_data = &local.storage[0];
@@ -728,7 +732,7 @@ float __cdecl FUN_00cedec0(S_00cee1c0_Arr* arr, int aiNode, float value)
         int n = --arr->m_iElementCount;
         data[i] = data[n];
         if (local.m_iElementCount == (local.m_cap & 0x3fffffff))
-            FUN_00901f10(&local.m_data, 4);
+            hkArrayUtil__reserveMore(&local.m_data, 4);
         local.m_data[local.m_iElementCount++] = e;
     }
 
@@ -738,7 +742,7 @@ float __cdecl FUN_00cedec0(S_00cee1c0_Arr* arr, int aiNode, float value)
     {
         Edge* e = local.m_data[i];
         int other = (e->n14 == aiNode) ? e->n18 : e->n14;
-        float r = FUN_00cedec0(arr, other, value);
+        float r = hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt(arr, other, value);
         sum += r;
         if (best < r)
             best = r;
@@ -750,7 +754,7 @@ float __cdecl FUN_00cedec0(S_00cee1c0_Arr* arr, int aiNode, float value)
     {
         unsigned int cnt = local.m_cap & 0x3fffffff;
         HeapTls_cedec0* heap = static_cast<HeapTls_cedec0*>(TlsGetValue(DAT_010f3170));
-        heap->FUN_008f6d90(local.m_data, cnt * 4, 0x17);
+        heap->hkThreadMemory_deallocateChunk(local.m_data, cnt * 4, 0x17);
     }
     return 0.0f;
     }
@@ -771,7 +775,7 @@ float __cdecl FUN_00cedec0(S_00cee1c0_Arr* arr, int aiNode, float value)
         {
             int cnt = getCapacity_cedec0(local);
             HeapTls_cedec0* heap = static_cast<HeapTls_cedec0*>(TlsGetValue(DAT_010f3170));
-            heap->FUN_008f6d90(local.m_data, cnt * 4, 0x17);
+            heap->hkThreadMemory_deallocateChunk(local.m_data, cnt * 4, 0x17);
         }
         return maxDiag;
     }
@@ -794,7 +798,7 @@ float __cdecl FUN_00cedec0(S_00cee1c0_Arr* arr, int aiNode, float value)
     {
         int cnt = getCapacity_cedec0(local);
         HeapTls_cedec0* heap = static_cast<HeapTls_cedec0*>(TlsGetValue(DAT_010f3170));
-        heap->FUN_008f6d90(local.m_data, cnt * 4, 0x17);
+        heap->hkThreadMemory_deallocateChunk(local.m_data, cnt * 4, 0x17);
     }
     return result;
 }
@@ -888,7 +892,7 @@ struct __declspec(align(16)) CE50Vector
 struct CE50Matrix
 {
     CE50Vector row0, row1, row2;
-    void FUN_00cd5140(const CE50Matrix* source);
+    void InitSetting_sCantUnequipGeneric(const CE50Matrix* source);
 };
 struct CE50Body
 {
@@ -919,11 +923,11 @@ struct CEFBAreas
     unsigned m_iCapacity;
 };
 
-void __cdecl FUN_00c908c0(S_00cee1c0_Heap* heap, CEFBAreas* arr, int count, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00cee1c0_Heap* heap, CEFBAreas* arr, int count, int elemSize);
 int __cdecl FUN_00cee290(const CE50Vector* v0, const CE50Vector* v1, const CE50Vector* v2, float triMass,
                          float thickness, CE50Body* out);
 
-void __cdecl FUN_00ced6b0(const CEFBGeom* geometry, float mass, CE50Body* out);
+void __cdecl hkpInertiaTensorComputer_computeGeometryVolumeMassProperties(const CEFBGeom* geometry, float mass, CE50Body* out);
 
 }  // namespace fnv_00cefb90
 
@@ -942,12 +946,12 @@ struct __declspec(align(16)) S_00ced090_V4
 struct S_00ced090_Mat
 {
     S_00ced090_V4 r0, r1, r2;
-    void FUN_00cd5880(void* xf);
+    void hkMatrix3_changeBasis(void* xf);
 };
 struct S_00ced090_Vec
 {
     S_00ced090_V4 v;
-    void FUN_00c7f640(void* a, void* b);
+    void hkVector4_setTransformedPos_2(void* a, void* b);
 };
 void __cdecl AddInertiaTensor(S_00ced090_Vec* d, float m, S_00ced090_Mat* mat);
 
@@ -1153,7 +1157,7 @@ inline S_00cee1c0_Heap& S00cf0f40_heap(S_00cee1c0_Router* r)
 {
     return *r->heap;
 }
-void __cdecl FUN_00c908c0(S_00cee1c0_Heap* heap, void* arr, int cap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00cee1c0_Heap* heap, void* arr, int cap, int elemSize);
 
 struct S00cf0f40_Arr
 {
@@ -1181,7 +1185,7 @@ struct S00cf0f40_Arr
         if (cap < n)
         {
             int nc = cap * 2;
-            FUN_00c908c0(&heap, this, n < nc ? nc : n, sizeof(S00cf0f40_Vec));
+            InitSetting_iMaxArrowsInQuiver(&heap, this, n < nc ? nc : n, sizeof(S00cf0f40_Vec));
         }
     }
     void SetSizeAndGrow(int n)
@@ -1202,27 +1206,27 @@ inline void S00cf0f40_Swap4(void* p)
 
 // @f3 0x009799c0
 extern unsigned long DAT_010f3170;
-struct Heap568 {void FUN_008f6d90(void*,unsigned int,int);};
+struct Heap568 {void hkThreadMemory_deallocateChunk(void*,unsigned int,int);};
 extern Heap568* (__stdcall* DAT_00d9b080)(unsigned long);
-void __cdecl FUN_00901e90(void*,int,int);
+void __cdecl hkArrayUtil__reserve(void*,int,int);
 __forceinline void SetSize568(S00cf0f40_Arr* arr,int size){
     int capacity=arr->m_capFlags & 0x3fffffff;
     if(capacity<size) {
         int requested=size;
         if(requested<capacity*2)requested=capacity*2;
-        FUN_00901e90(arr,requested,16);
+        hkArrayUtil__reserve(arr,requested,16);
     }
     arr->m_iElementCount=size;
 }
 // pdb: bhkStream::LoadBinary | bhkStream.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arStream, arArray
-unsigned int __cdecl FUN_00cf0f40(S00cf0f40_Owner* owner,S00cf0f40_Arr* arr) {
+unsigned int __cdecl bhkStream_LoadBinary(S00cf0f40_Owner* owner,S00cf0f40_Arr* arr) {
     unsigned int count=0;
     S00cf0f40_Load(*owner->m_stream,&count,1);
     if((arr->m_capFlags & 0x80000000u)==0) {
         unsigned int capacity=arr->m_capFlags & 0x3fffffff;
         Heap568* heap=DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90(arr->m_data,capacity*16,23);
+        heap->hkThreadMemory_deallocateChunk(arr->m_data,capacity*16,23);
     }
     arr->m_capFlags=(arr->m_capFlags & 0xc0000000)|0x80000000;
     arr->m_data=0;arr->m_iElementCount=0;
@@ -1435,7 +1439,7 @@ struct Mat4CE;
 struct __declspec(align(16)) Vec4CE
 {
     float x, y, z, w;
-    void FUN_00c7f640(const Mat4CE*, const Vec4CE*);
+    void hkVector4_setTransformedPos_2(const Mat4CE*, const Vec4CE*);
     __forceinline void Assign(const Vec4CE& source)
     {
         (__m128&)* this = (const __m128&)source;
@@ -1706,7 +1710,7 @@ struct DestBlock
 
 // Copies four __m128 blocks from source into destination at offset 0x50, stores value in f40, and calls Multiply with value divided by src->f04.
 // @fnv 0x00cebdf0
-void __cdecl FUN_00cebdf0(float* source, float value, Object* destination)
+void __cdecl hkpInertiaTensorComputer_setAndScaleToMass(float* source, float value, Object* destination)
 {
     SourceBlock* src = (SourceBlock*)source;
     DestBlock* dst = (DestBlock*)((char*)destination + 0x50);
@@ -1826,7 +1830,7 @@ struct Basis
     }
 };
 
-void FUN_00c908c0(S_00cee1c0_Heap* a, void* arr, int n, int sz);
+void InitSetting_iMaxArrowsInQuiver(S_00cee1c0_Heap* a, void* arr, int n, int sz);
 struct __declspec(align(16)) Vec
 {
     float x, y, z, w;
@@ -1860,21 +1864,21 @@ static inline float maximum(float a, float b)
 }
 // Computes volume, mass, center of mass, and inertia tensor for a Geometry, falling back to an axis-aligned box when the integrated volume is non-positive.
 // @f3 0x00973140
-// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassProperties
+// name: inferred, medium confidence: hkpInertiaTensorComputer::computeGeometryVolumeMassProperties
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;
 }
 
 namespace f3m_00973140 {
-struct NativeIntegrator: Integrator { void FUN_00972d20(Geometry*,Vec4*); void FUN_00971e80(float,float,float*,float*); };
+struct NativeIntegrator: Integrator { void InternalInertiaTensorComputer_compVolumeIntegrals(Geometry*,Vec4*); void FUN_00971e80(float,float,float*,float*); };
 
 namespace NativeScalarMass { void __cdecl FUN_00971fc0(Vec4*,int,Vec4*,Vec4*); int __cdecl FUN_00971440(Vec4*,float,MassPropertiesSV*); }
 
 struct NativeMassProperties { float volume,mass; Vector center; Matrix inertia; void FUN_00976ae0(const MassPropertiesSV&); };
 
 }
-void __cdecl FUN_00ced6b0(Geometry* geometry, float mass, MassPropertiesSV* result)
+void __cdecl hkpInertiaTensorComputer_computeGeometryVolumeMassProperties(Geometry* geometry, float mass, MassPropertiesSV* result)
 {
     if (mass <= 0.0f)
         mass = 1.0f;
@@ -1895,7 +1899,7 @@ void __cdecl FUN_00ced6b0(Geometry* geometry, float mass, MassPropertiesSV* resu
     f3m_00973140::NativeIntegrator integrator;
     {
         dimensions.x=-center.x; dimensions.y=-center.y; dimensions.z=-center.z; dimensions.w=-center.w;
-        integrator.FUN_00972d20(geometry, &dimensions);
+        integrator.InternalInertiaTensorComputer_compVolumeIntegrals(geometry, &dimensions);
     }
     if (integrator.m_64 <= 0.0f)
     {

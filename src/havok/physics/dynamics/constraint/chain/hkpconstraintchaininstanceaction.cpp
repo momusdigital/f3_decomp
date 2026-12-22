@@ -64,7 +64,7 @@ extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
 struct FnvAllocStd_f4
 {
     void* FUN_008f6d30(unsigned int size, unsigned int flags);
-    void FUN_008f6d90(void* p, unsigned int size, unsigned int flags);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int size, unsigned int flags);
 };
 struct FnvArrayStd_f4
 {
@@ -72,19 +72,19 @@ struct FnvArrayStd_f4
     void** m_data;
     int m_iElementCount;
     int m_iCapacityState;
-    void FUN_0098a280(FnvArrayStd_f4* src);
+    void hkpPhysicsSystem_copy(FnvArrayStd_f4* src);
 };
 void __fastcall CopyEntityArray(hkpConstraintChainInstanceAction* self, void* unusedEdx, FnvEntityArray* output)
 {
     FnvArrayStd_f4* dst = reinterpret_cast<FnvArrayStd_f4*>(self);
     FnvArrayStd_f4* src = reinterpret_cast<FnvArrayStd_f4*>(output);
-    dst->FUN_0098a280(src);
+    dst->hkpPhysicsSystem_copy(src);
     int capacity = dst->m_iCapacityState & 0x3fffffff;
     if (capacity < src->m_iElementCount)
     {
         void* (__stdcall* getTls)(unsigned long) = DAT_00d9b080;
         if (!(dst->m_iCapacityState & 0x80000000))
-        {FnvAllocStd_f4* heap=reinterpret_cast<FnvAllocStd_f4*>(getTls(DAT_010f3170));heap->FUN_008f6d90(dst->m_data, capacity * 4, 0x17);}
+        {FnvAllocStd_f4* heap=reinterpret_cast<FnvAllocStd_f4*>(getTls(DAT_010f3170));heap->hkThreadMemory_deallocateChunk(dst->m_data, capacity * 4, 0x17);}
         FnvAllocStd_f4* heap=reinterpret_cast<FnvAllocStd_f4*>(getTls(DAT_010f3170));dst->m_data = (void**)heap->FUN_008f6d30(src->m_iElementCount * 4, 0x17);
         dst->m_iCapacityState = (dst->m_iCapacityState & 0x40000000) | src->m_iElementCount;
     }

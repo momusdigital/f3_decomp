@@ -9,13 +9,13 @@ struct hkpShapeCollectionAgent
     void* p1;
     void* p2;
     int count;
-    void FUN_00d436f0(int arg);
+    void hkpShapeCollectionAgent_cleanup(int arg);
 };
 
 // @fnv 0x00d436f0
 // pdb: hkpShapeCollectionAgent::cleanup | hkpShapeCollectionAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: info
-void hkpShapeCollectionAgent::FUN_00d436f0(int arg)
+void hkpShapeCollectionAgent::hkpShapeCollectionAgent_cleanup(int arg)
 {
     for (int i = 0; i < count; ++i)
     {
@@ -364,20 +364,21 @@ void __cdecl hkpShapeCollectionAgent_staticGetClosestPoints(const hkpCdBody* bod
 extern "C" void __cdecl QueryClosestPoints();
 
 // @fnv 0x00d36920
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkBlendCollisionObjectAddRotation::LoadBinary | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-void __cdecl FUN_00d36920()
+void __cdecl bhkBlendCollisionObjectAddRotation_LoadBinary()
 {
     QueryClosestPoints();
 }
 
-void FUN_00d34790();
+void bhkSPCollisionObject_RegisterStreamables();
 // @fnv 0x00d36990
 // pdb: bhkBlendCollisionObjectAddRotation::RegisterStreamables | bhkBlendCollisionObjectAddRotation.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
-void FUN_00d36990()
+void bhkBlendCollisionObjectAddRotation_RegisterStreamables()
 {
-    FUN_00d34790();
+    bhkSPCollisionObject_RegisterStreamables();
 }
 
 struct hkBoolS
@@ -500,7 +501,7 @@ struct RouterS
     void* m_pStreamAllocator;
 };
 RouterS* FUN_00c85750();
-void FUN_00c908c0(void* alloc, void* arr, int n, int size);
+void InitSetting_iMaxArrowsInQuiver(void* alloc, void* arr, int n, int size);
 
 struct CollisionAgentMapRecord
 {
@@ -526,7 +527,7 @@ struct AgentArray
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(CollisionAgentMapRecord));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(CollisionAgentMapRecord));
         }
     }
     void reserve(int n)
@@ -612,14 +613,14 @@ struct S9d1db0_Input
     int unk0c;
     int m_bCreatePredictiveAgents;
 };
-void FUN_00901e90(void* arr, int n, int elemSize);
+void hkArrayUtil__reserve(void* arr, int n, int elemSize);
 inline void S9d1db0_Reserve(AgentArray* a, int n)
 {
     const int capacity = a->getCapacity();
     if (capacity < n)
     {
         int cap2 = 2 * capacity;
-        FUN_00901e90(a, (n < cap2) ? cap2 : n, sizeof(CollisionAgentMapRecord));
+        hkArrayUtil__reserve(a, (n < cap2) ? cap2 : n, sizeof(CollisionAgentMapRecord));
     }
 }
 
@@ -1010,13 +1011,13 @@ class ShapeCollectionAgentA
         return -1;
     }
 
-    void FUN_00d43f10(const CdBody& bodyA, const CdBody& bodyB, const CollisionInput& input,
+    void hkpShapeCollectionAgent_updateShapeCollectionFilter(const CdBody& bodyA, const CdBody& bodyB, const CollisionInput& input,
                       ConstraintOwner& constraintOwner);
 };
 
 // Iterates shape keys in bodyA's container, creating or updating collision agents for enabled pairs and removing agents for disabled ones.
 // @f3 0x009d1be0
-// Proposed name (inferred, medium confidence): hkpShapeCollectionAgent::updateShapeCollectionFilter
+// name: inferred, medium confidence: hkpShapeCollectionAgent::updateShapeCollectionFilter
 struct HkShapeX
 {
     virtual void v00();
@@ -1084,7 +1085,7 @@ struct AgentX
     }
 };
 
-void ShapeCollectionAgentA::FUN_00d43f10(const CdBody& bodyA, const CdBody& bodyB, const CollisionInput& inputRef,
+void ShapeCollectionAgentA::hkpShapeCollectionAgent_updateShapeCollectionFilter(const CdBody& bodyA, const CdBody& bodyB, const CollisionInput& inputRef,
                                          ConstraintOwner& constraintOwner)
 {
     const CollisionInputX& input = reinterpret_cast<const CollisionInputX&>(inputRef);
@@ -1224,12 +1225,12 @@ struct B512
 // Calling convention note: declared __thiscall as in the packet (this in ecx, callee pops 20 bytes).
 struct Agent : hkpShapeCollectionAgent
 {
-    void FUN_00d43aa0(Holder* holder, int a, int b, int c, int d);
+    void hkpShapeCollectionAgent_linearCast(Holder* holder, int a, int b, int c, int d);
 };
 
 // Records profiler markers, queries holder's Queryable for each pair, and dispatches results to each handler with the given arguments.
 // @f3 0x009d1750
-// Proposed name (inferred, medium confidence): hkpShapeCollectionAgent::linearCast
+// name: inferred, medium confidence: hkpShapeCollectionAgent::linearCast
 struct Source_w137
 {
     virtual void v00();
@@ -1242,7 +1243,7 @@ struct Source_w137
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long g_tlsIndex;
 
-void Agent::FUN_00d43aa0(Holder* holder, int a, int b, int c, int d)
+void Agent::hkpShapeCollectionAgent_linearCast(Holder* holder, int a, int b, int c, int d)
 {
     HK_TIMER_BEGIN("ShapeCollection", HK_NULL);
     Queryable* q = ((Source_w137*)holder->unk00)->v14();
@@ -1727,7 +1728,7 @@ struct S_00d43dc0_CollisionInputFix
 
 // pdb: hkpShapeCollectionAgent::staticGetPenetrations | hkpShapeCollectionAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl FUN_00d43dc0(const S_00d43dc0_CdBody& bodyA, const S_00d43dc0_CdBody& bodyB,
+void __cdecl hkpShapeCollectionAgent_staticGetPenetrations(const S_00d43dc0_CdBody& bodyA, const S_00d43dc0_CdBody& bodyB,
                           const S_00d43dc0_CollisionInput& input, S_00d43dc0_CdBodyPairCollector& collector)
 {
     S_00d43dc0_Timer("TtShapeCollection");

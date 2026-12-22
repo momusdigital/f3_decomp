@@ -38,12 +38,12 @@ struct Owner
 {
     unsigned char unk00[8];
     Reader* reader;
-    int FUN_00d2b7b0(int start, int length);
+    int hkSocket_WriterAdapter_write(int start, int length);
 };
 
 // @fnv 0x00d2b7b0
-// Proposed name (inferred, medium confidence): hkSocket::WriterAdapter::write
-int Owner::FUN_00d2b7b0(int start, int length)
+// name: inferred, medium confidence: hkSocket::WriterAdapter::write
+int Owner::hkSocket_WriterAdapter_write(int start, int length)
 {
     int done = 0;
     if (length > 0)

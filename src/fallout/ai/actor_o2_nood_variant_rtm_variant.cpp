@@ -69,11 +69,11 @@ struct BlendRagdoll {
 };
 struct BlendState { int unk00,unk04,unk08,unk0c; int source,dest; BlendRagdoll* ragdoll; };
 struct BlendAccess {
-    int* __thiscall FUN_00cda8d0();
+    int* __thiscall hkaPose_getSyncedPoseModelSpace();
     int* __thiscall FUN_00cda4b0();
     int* __thiscall FUN_00cdb290();
-    void __thiscall FUN_00cd9fe0();
-    int sourceValue() {return *FUN_00cda8d0();}
+    void __thiscall BSShaderBloodSplatter_LoadStagesAndPasses();
+    int sourceValue() {return *hkaPose_getSyncedPoseModelSpace();}
     int valueA() {return *FUN_00cda4b0();}
     int valueB() {return *FUN_00cdb290();}
 };
@@ -271,8 +271,8 @@ struct BlendController {
 
     __int64 duration;
 
-    void __thiscall FUN_00c7b6a0(int);
-    void __thiscall FUN_00c7c870();
+    void __thiscall bhkRagdollController_SetRagdollFeedbackActive(int);
+    void __thiscall bhkRagdollController_DoRagdollFeedback();
 };
 union __declspec(align(16)) PackedVector { __m128 vector; unsigned char lanes[16]; };
 struct InternedHeader { long references; unsigned int length; };
@@ -281,7 +281,7 @@ char* __cdecl FUN_00a5b690(const char*);
 extern char* DAT_0109b220;
 __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 __forceinline void RetainString(char* text) {
     if (text != DAT_0109b220) { InternedHeader& header = *((InternedHeader*)text - 1); InterlockedIncrement(&header.references); }
 }
@@ -289,7 +289,7 @@ __forceinline void ReleaseString(char* text) {
     if (text != DAT_0109b220) InterlockedDecrement(&((InternedHeader*)text - 1)->references);
 }
 struct MatrixTransform;
-void __cdecl FUN_00c74dd0(void*, const MatrixTransform*);
+void __cdecl NI2HK_4(void*, const MatrixTransform*);
 struct BoneTransformData;
 struct FUN_00a5d3a0 {
     virtual void Reserved();
@@ -314,7 +314,7 @@ struct CachedScene : RefBase {
     }
     virtual void Reserved();
     virtual void Destroy();
-    __forceinline static void* operator new(unsigned int n) { return FUN_00aa13e0(n); }
+    __forceinline static void* operator new(unsigned int n) { return NiMemObject_OperatorNew(n); }
     static void operator delete(void*);
 };
 struct SceneRef {
@@ -377,7 +377,7 @@ struct MatrixTransform {
     float x, y, z;
     float scale;
     void FUN_00a86bf0();
-    void FUN_00cb2d90(void*);
+    void hkRotation_set_2(void*);
     MatrixTransform FUN_0062c250(const MatrixTransform&) const;
 };
 struct __declspec(align(16)) PoseState {
@@ -444,9 +444,9 @@ struct BoneTransformData {
     __forceinline BoneName& GetBone(int i) { BoneName* p = &bones[i]; return *p; }
     __forceinline MatrixTransform& GetLocalTransform() { return localTransform; }
 };
-__forceinline void CachedScene::ApplyTransform(const MatrixTransform& value) { FUN_00c74dd0(skeleton->transform, &value); }
-__forceinline void CachedScene::ApplyTransformPointer(const MatrixTransform* value) { FUN_00c74dd0(skeleton->transform, value); }
-__forceinline void CachedScene::ApplyFinalTransform(const MatrixTransform& value) { FUN_00c74dd0(GetSkeleton()->GetTransform(), &value); }
+__forceinline void CachedScene::ApplyTransform(const MatrixTransform& value) { NI2HK_4(skeleton->transform, &value); }
+__forceinline void CachedScene::ApplyTransformPointer(const MatrixTransform* value) { NI2HK_4(skeleton->transform, value); }
+__forceinline void CachedScene::ApplyFinalTransform(const MatrixTransform& value) { NI2HK_4(GetSkeleton()->GetTransform(), &value); }
 struct InputScene {
     int reserved0, FunctionAtSlot4;
     BoneTransformData* skeleton;
@@ -460,7 +460,7 @@ struct __declspec(align(16)) Conversion {
     PackedVector translation;
     PackedVector scale;
     PackedVector quaternion;
-    void FUN_00cb2d90(void*);
+    void hkRotation_set_2(void*);
 };
 struct FUN_00cdb400 {
     float* values;
@@ -472,7 +472,7 @@ struct FUN_00cdb400 {
     static void operator delete(void*);
 };
 typedef FUN_00cdb400 SkinState;
-void __cdecl FUN_00c74dd0(void*, const MatrixTransform*);
+void __cdecl NI2HK_4(void*, const MatrixTransform*);
 InputScene* __cdecl FUN_00c802d0(Argument*);
 extern float DAT_01267c7c, DAT_01267c88, DAT_01267c94, DAT_01267ca0;
 extern float DAT_01267cac, DAT_01267cb8, DAT_01267cc4, DAT_01267cd0;
@@ -647,7 +647,7 @@ struct SceneOwner {
     int headBone;
     __forceinline CachedScene* GetCached() { return cached; }
     __forceinline char* GetName() { return name; }
-    void FUN_00c7e9a0(Argument*, const char*);
+    void bhkRagdollController_Init(Argument*, const char*);
     void FUN_00c7e3b0();
     unsigned char bhkRagdollController_InitGrabIK();
     void FUN_00c79e20();
@@ -957,7 +957,7 @@ struct BodyView : EntityView {
     const VectorValue& getLinearVelocity() const { return m_pMotionState.getLinearVelocity(); }
     const VectorValue& getAngularVelocity() const { return m_pMotionState.getAngularVelocity(); }
     void FUN_00ca8420(MotionKind,ActivationMode,FilterMode);
-    void FUN_00ca8630(bool);
+    void hkpRigidBody_enableDeactivation(bool);
 };
 template<class T> __forceinline T* AddBytes(T* p,int bytes) { return (T*)((char*)p+bytes); }
 __forceinline int ByteDistance(const void* from,const void* to) { return (int)((const char*)to-(const char*)from); }
@@ -1039,13 +1039,13 @@ extern "C" __m128 _mm_setr_ps(float, float, float, float);
 struct Heap { virtual void Unused(); virtual void* Allocate(unsigned); };
 struct Context { int unk00, unk04, unk08, unk0c; Heap* heap; };
 extern void* __cdecl FUN_00c74ea0(unsigned);
-extern void __cdecl FUN_00c74dd0(void*, void*);
+extern void __cdecl NI2HK_4(void*, void*);
 extern float DAT_01050c98, DAT_01050c48, DAT_01011d78, DAT_01012068;
 static __forceinline void* AllocateBuffer(unsigned n) { Context* context=(Context*)(void*)FUN_00c85750(); Heap* heap=context->heap; return (heap->Allocate)(n); }
 static __forceinline int Maximum(int first,int second) { return first >= second ? first : second; }
-struct SmallMember { unsigned data; __forceinline SmallMember() { FUN_00cb0a60(); } __forceinline ~SmallMember() { FUN_00cb0c00(); } void FUN_00cb0a60(); void FUN_00cb0c00(); };
+struct SmallMember { unsigned data; __forceinline SmallMember() { FUN_00cb0a60(); } __forceinline ~SmallMember() { ShadowLightShader_RecreateRendererData(); } void FUN_00cb0a60(); void ShadowLightShader_RecreateRendererData(); };
 struct Entry { SmallMember member; unsigned char enabled; __forceinline Entry():enabled(0) {} };
-extern void __cdecl FUN_00c908c0(Heap&, void*, int, unsigned);
+extern void __cdecl InitSetting_iMaxArrowsInQuiver(Heap&, void*, int, unsigned);
 struct __declspec(align(16)) Transform { __m128 x,y,z; };
 struct S7de60_IsPod {};
 struct S7de60_IsClass {};
@@ -1065,10 +1065,10 @@ template<class T> struct ArrayBase {
     __forceinline ArrayBase():data(0),count(0),capacity(0x80000000) {}
     __forceinline int GetLogicalSize() const { return count; }
     __forceinline int getCapacity() const { return capacity & 0x3fffffff; }
-    __forceinline void _reserveExactly(Heap& alloc, int n) { if(getCapacity()<n) { FUN_00c908c0(alloc,this,n,sizeof(T)); } }
+    __forceinline void _reserveExactly(Heap& alloc, int n) { if(getCapacity()<n) { InitSetting_iMaxArrowsInQuiver(alloc,this,n,sizeof(T)); } }
     __forceinline void GrowArrayCapacity(Heap& alloc, int n) {
         const int cap=getCapacity();
-        if(cap<n) { int cap2=2*cap; int newSize=(n<cap2)?cap2:n; FUN_00c908c0(alloc,this,newSize,sizeof(T)); }
+        if(cap<n) { int cap2=2*cap; int newSize=(n<cap2)?cap2:n; InitSetting_iMaxArrowsInQuiver(alloc,this,newSize,sizeof(T)); }
     }
     __forceinline void _setSize(Heap& alloc, int n) {
         GrowArrayCapacity(alloc,n);
@@ -1307,7 +1307,7 @@ struct C74QsTransform {
     C74Vector4 m_vScale;
 };
 extern float DAT_01267c20;
-C74QsTransform* FUN_00c74dd0(C74QsTransform* out, const C74Transform* in);
+C74QsTransform* NI2HK_4(C74QsTransform* out, const C74Transform* in);
 namespace EntryHardware {
 union __declspec(intrin_type) __declspec(align(16)) __m128 {
     PackedVector storage;
@@ -1682,12 +1682,12 @@ struct ParticleTable {
     int unk2a0;
     Table* table;
     void* getContext() { return context; }
-    void __thiscall FUN_00c7c3a0(FNVInput* incoming);
+    void __thiscall bhkRagdollController_InitFootIK(FNVInput* incoming);
     bool __thiscall FUN_00c77ac0(Scratch*, FNVInput*);
     Geo* __thiscall FUN_00c75180(GameForm*);
 };
 static __forceinline Runtime* GetEntryRuntime() { return reinterpret_cast<Runtime*>(FUN_00c85750()); }
-extern "C" void __cdecl FUN_00c908c0(Allocator*, EntryArray*, int, unsigned);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(Allocator*, EntryArray*, int, unsigned);
 extern "C" Resource* __cdecl FUN_00c802d0(GameForm*);
 __forceinline void* FUN_00cd8820::operator new(size_t bytes) {
     void* ptr=GetEntryRuntime()->heap().Allocate(bytes);
@@ -1707,7 +1707,7 @@ __forceinline void EntryArray::resize(int size) {
     if (cap<size) {
         cap*=2;
         if (size>=cap) cap=size;
-        FUN_00c908c0(&allocator,this,cap,sizeof(RagdollEntry));
+        InitSetting_iMaxArrowsInQuiver(&allocator,this,cap,sizeof(RagdollEntry));
     }
     int extra=size-count;
     RagdollEntry* dest=data+count;
@@ -2383,7 +2383,7 @@ struct NineIntegerRecord {
     int unk0c;
     hkMemoryAllocator* heap;
 };
-int __cdecl FUN_00c908c0(hkMemoryAllocator* alloc, void* array, int capacity, int elemSize);
+int __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator* alloc, void* array, int capacity, int elemSize);
 
 inline hkMemoryAllocator* HeapAllocator()
 {
@@ -2410,14 +2410,14 @@ template<class T> struct HkArray {
         hkMemoryAllocator* alloc = HeapAllocator();
         if (getCapacity() < n) {
             int cap2 = getCapacity() * 2;
-            FUN_00c908c0(alloc, this, n < cap2 ? cap2 : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n < cap2 ? cap2 : n, sizeof(T));
         }
     }
     __forceinline void reserveExactly(int n)
     {
         hkMemoryAllocator* alloc = HeapAllocator();
         if (getCapacity() < n)
-            FUN_00c908c0(alloc, this, n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, n, sizeof(T));
     }
     __forceinline void setSizePod(int n)
     {
@@ -2484,10 +2484,10 @@ struct hkQsTransform {
 struct hkStringPtr {
     const char* m_pcText;
     void FUN_00cb0a60();
-    void FUN_00cb0c00();
+    void ShadowLightShader_RecreateRendererData();
     void FUN_00cb0c10(const char* s);
     hkStringPtr() { FUN_00cb0a60(); }
-    ~hkStringPtr() { FUN_00cb0c00(); }
+    ~hkStringPtr() { ShadowLightShader_RecreateRendererData(); }
 };
 
 struct hkaBone {
@@ -2746,12 +2746,12 @@ struct LocalPoseState {
 };
 struct MatrixNine { float xx,xy,xz,yx,yy,yz,zx,zy,zz; };
 struct NiTransform { MatrixNine rotation; float x,y,z,scale; };
-struct MatrixQuaternion { float w,x,y,z; void FUN_00a6df40(const MatrixNine*); };
+struct MatrixQuaternion { float w,x,y,z; void NiQuaternion_FromRotation(const MatrixNine*); };
 struct NormalizeView { void FUN_005611c0(); };
 extern "C" float DAT_01267c20;
-PoseTransform* FUN_00c74dd0(void* ptr,NiTransform* source) {
+PoseTransform* NI2HK_4(void* ptr,NiTransform* source) {
  PoseTransform* output=static_cast<PoseTransform*>(ptr);
- MatrixQuaternion matrixQ; matrixQ.FUN_00a6df40(&source->rotation);
+ MatrixQuaternion matrixQ; matrixQ.NiQuaternion_FromRotation(&source->rotation);
  Quat q;
  q.m_vec.bits.quad.m128_f32[0]=matrixQ.x;
  q.m_vec.bits.quad.m128_f32[1]=matrixQ.y;
@@ -2856,7 +2856,7 @@ struct ReviewedRecord {
         return allocation;
     }
 };
-void __cdecl FUN_00c74dd0(void*, const void*);
+void __cdecl NI2HK_4(void*, const void*);
 ReviewedNode* __cdecl FUN_00c802d0(ReviewedNode*);
 struct ReviewedArray {
     unsigned int unk00;
@@ -2954,28 +2954,29 @@ struct ReviewedContext {
     unsigned int unk98;
     unsigned int unk9C;
     ReviewedNodeArray nodes;
-    void FUN_00c7b4f0(ReviewedNode*, ReviewedArray*, ReviewedContext*);
+    void bhkRagdollController_CreateSGSkeletonRec(ReviewedNode*, ReviewedArray*, ReviewedContext*);
     void LookupValue(unsigned int, unsigned int*);
     void InsertOrUpdate(ReviewedNode*, unsigned int);
 };
 // @f3 0x008e5520
-namespace Task2996Heap { struct Heap {void* FUN_0086b930(unsigned int);}; extern Heap DAT_01090a78; }
+// name: medium confidence, the symbol link and a separate reading agree
+namespace Task2996Heap { struct Heap {void* MemoryManager_Allocate(unsigned int);}; extern Heap DAT_01090a78; }
 extern ReviewedNode* __cdecl FUN_008f1d20(ReviewedNode*);
-struct F8e_ReviewedAttachX {void FUN_0056ca80(ReviewedNode*, unsigned int);};
+struct F8e_ReviewedAttachX {void NiTMapBase_SetAt_3(ReviewedNode*, unsigned int);};
 struct F8e_ReviewedArraySlotX {unsigned int FUN_005e5350();};
 struct __declspec(align(16)) F8e_ReviewFloat4 {float x,y,z,w; __forceinline void Scale(float f){x*=f;y*=f;z*=f;w*=f;}};
 struct F8e_QNodeArr { unsigned int unk00; ReviewedNode** data; unsigned int FUN_005e5350(); __forceinline void Add(ReviewedNode* n){ data[FUN_005e5350()]=n; } };
 extern void __cdecl FUN_008db970(void*,const void*);
-struct F8e_ReviewedLookupX { void FUN_008db530(unsigned int,unsigned int*); };
+struct F8e_ReviewedLookupX { void NiTMapBase_GetAt_6(unsigned int,unsigned int*); };
 extern ReviewedRTTI DAT_010f31e4;
 __forceinline F8e_ReviewFloat4& F8e_QLoad(F8e_ReviewFloat4& t, const float* v){ t.x=v[0];t.y=v[1];t.z=v[2];t.w=v[3]; return t; }
 __forceinline void F8e_QStore(float* v, const F8e_ReviewFloat4& t){ v[0]=t.x;v[1]=t.y;v[2]=t.z;v[3]=t.w; }
 __forceinline void F8e_QMulS(float f, F8e_ReviewFloat4& t){ t.x*=f;t.y*=f;t.z*=f;t.w*=f; }
 // pdb: bhkRagdollController::CreateSGSkeletonRec | bhkRagdollController.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apObj, arBoneA, arboneMap
-void ReviewedContext::FUN_00c7b4f0(ReviewedNode* node, ReviewedArray* out, ReviewedContext* receiver)
+void ReviewedContext::bhkRagdollController_CreateSGSkeletonRec(ReviewedNode* node, ReviewedArray* out, ReviewedContext* receiver)
 {
-    unsigned char* raw=(unsigned char*)Task2996Heap::DAT_01090a78.FUN_0086b930(0x60);
+    unsigned char* raw=(unsigned char*)Task2996Heap::DAT_01090a78.MemoryManager_Allocate(0x60);
     unsigned char adjust=16-((unsigned int)raw&15);
     raw+=adjust;
     raw[-1]=adjust;
@@ -2984,7 +2985,7 @@ void ReviewedContext::FUN_00c7b4f0(ReviewedNode* node, ReviewedArray* out, Revie
     FUN_008db970(&rec->transform0,&node->transform00);
     {
         unsigned int index = 0xffffffff;
-        ((F8e_ReviewedLookupX*)receiver)->FUN_008db530(node->key,&index);
+        ((F8e_ReviewedLookupX*)receiver)->NiTMapBase_GetAt_6(node->key,&index);
         unsigned int value = index;
         rec->index=(unsigned short)value;
         if((short)value!=-1)
@@ -2995,7 +2996,7 @@ void ReviewedContext::FUN_00c7b4f0(ReviewedNode* node, ReviewedArray* out, Revie
             F8e_QStore(v, values);
         }
     }
-    ((F8e_ReviewedAttachX*)receiver)->FUN_0056ca80(node,out->count);
+    ((F8e_ReviewedAttachX*)receiver)->NiTMapBase_SetAt_3(node,out->count);
     out->data[((F8e_ReviewedArraySlotX*)out)->FUN_005e5350()]=rec;
     ((F8e_QNodeArr*)&nodes)->Add(node);
     ReviewedNode* parent=node->GetChildrenNode();
@@ -3007,7 +3008,7 @@ void ReviewedContext::FUN_00c7b4f0(ReviewedNode* node, ReviewedArray* out, Revie
             ReviewedNode* resolved=child?FUN_008f1d20(child):0;
             ReviewedNode* object=resolved?resolved->GetObject():0;
             ReviewedNode* excluded=object?(object->IsKindOfType(&DAT_010f31e4)?object:0):0;
-            if(child&&object&&!excluded) FUN_00c7b4f0(child,out,receiver);
+            if(child&&object&&!excluded) bhkRagdollController_CreateSGSkeletonRec(child,out,receiver);
         }
     }
 }
@@ -3368,12 +3369,12 @@ struct FNVAnimationController {
     unsigned int unk29C;
     unsigned int unk2A0;
     FNVFrames* frames;
-    void FUN_00c7cb50(int side);
+    void bhkRagdollController_UpdateDebugLines(int side);
 };
 // @f3 0x008e5710
-// Proposed name (inferred, medium confidence): bhkRagdollController::UpdateDebugLines
+// name: inferred, medium confidence: bhkRagdollController::UpdateDebugLines
 struct BoundHeap {
-    void* FUN_0086b930(unsigned int);
+    void* MemoryManager_Allocate(unsigned int);
 };
 extern BoundHeap DAT_01090a78;
 extern const FNVVec3 DAT_0108ec68;
@@ -3383,7 +3384,7 @@ extern "C" __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long);
 extern unsigned long DAT_010f3170;
 struct FrameRouter {
     void* FUN_008f6d30(unsigned int, int);
-    void FUN_008f6d90(void*, unsigned int, int);
+    void hkThreadMemory_deallocateChunk(void*, unsigned int, int);
 };
 struct ActualFrameArray {
     unsigned char* data;
@@ -3397,7 +3398,7 @@ struct ActualFrameArray {
     __forceinline ~ActualFrameArray() {
         if (!(capacity&0x80000000)) {
             FrameRouter* router=(FrameRouter*)FUN_00d9b080(DAT_010f3170);
-            router->FUN_008f6d90(data,(capacity&0x3fffffff)*48,0x17);
+            router->hkThreadMemory_deallocateChunk(data,(capacity&0x3fffffff)*48,0x17);
         }
     }
 };
@@ -3409,16 +3410,16 @@ struct ActualDescriptor {
 };
 struct SourceMethods {
     FNVString* FUN_008dbd20(unsigned int,char*);
-    void FUN_00960f40(void*,void*);
+    void hkaRagdollInstance_getPoseModelSpace(void*,void*);
     ActualFrameArray* FUN_00955ab0();
 };
 struct StringMethods {
-    char* FUN_008dd0c0();
+    char* hkpEntity_isFixedOrKeyframed();
 };
 __forceinline FNVBound* EnsureObjectBound(FNVAnimObject* object) {
     object->flags|=0x800;
     if (!object->bound) {
-        object->AdoptBound(DAT_01090a78.FUN_0086b930(16));
+        object->AdoptBound(DAT_01090a78.MemoryManager_Allocate(16));
         object->bound->Initialize(DAT_0108ec68,0.0f);
     }
     return object->bound;
@@ -3433,7 +3434,7 @@ __forceinline void ConvertPosition(FNVVec3* result,const ScalarVector* p) {
     result->y=p->y*6.999040126800537;
     result->z=p->z*6.999040126800537;
 }
-void FNVAnimationController::FUN_00c7cb50(int side) {
+void FNVAnimationController::bhkRagdollController_UpdateDebugLines(int side) {
     FNVAnimationController* owner = this;
     float ratio = 1.0f / owner->primary->scale;
     if (!owner->root) return;
@@ -3449,7 +3450,7 @@ void FNVAnimationController::FUN_00c7cb50(int side) {
     ActualDescriptor* descriptors = (ActualDescriptor*)(side == 1 ? frames->first : frames->second);
     unsigned int frameCount = descriptors->count;
     ActualFrameArray array(frameCount);
-    ((SourceMethods*)owner->source)->FUN_00960f40(array.data, &owner->unk10);
+    ((SourceMethods*)owner->source)->hkaRagdollInstance_getPoseModelSpace(array.data, &owner->unk10);
     ActualFrameArray* transform = side == 1 ? &array : ((SourceMethods*)owner->alternate)->FUN_00955ab0();
     unsigned int nodeIndex = 0;
     unsigned int loopCount=descriptors->count;
@@ -3465,7 +3466,7 @@ void FNVAnimationController::FUN_00c7cb50(int side) {
             if (descriptor >= 0 && controller->entries[descriptor]) {
                 char buf;
                 FNVString* stringValue = ((SourceMethods*)controller)->FUN_008dbd20(i, &buf);
-                if (*((StringMethods*)stringValue)->FUN_008dd0c0()) {
+                if (*((StringMethods*)stringValue)->hkpEntity_isFixedOrKeyframed()) {
                     *(unsigned int*)&tints[0] = DAT_00f73250;
                     *(unsigned int*)&tints[1] = DAT_00f73254;
                     *(unsigned int*)&tints[2] = DAT_00f73258;

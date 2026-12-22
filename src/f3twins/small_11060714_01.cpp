@@ -11,7 +11,8 @@ void __cdecl FUN_00c064b8(void*);
 
 // pdb: type_info::_Type_info_dtor | typname.obj | fnv360_0822_retail, caller_sim, low, conflict (bridge: __tzset)
 // pdb params: _This
-void __cdecl FUN_00c0c6d0(TI* _This)
+// name: medium confidence, the symbol link and a separate reading agree
+void __cdecl type_info__Type_info_dtor(TI* _This)
 {
     FUN_00c16621(14);
     __try {
@@ -140,7 +141,8 @@ static int __cdecl FUN_00c1d010(TMS* tb)
 }
 
 // pdb: _isindst | tzset.obj | tesv_win, hash, low
-int __cdecl FUN_00c1d20d(TMS* tb)
+// name: medium confidence, the symbol link and a separate reading agree
+int __cdecl _isindst(TMS* tb)
 {
     int r;
     FUN_00c16621(6);
@@ -231,7 +233,7 @@ static _RTTIBaseClassDescriptor* FUN_00c003b6(PVOID pCompleteObject, _RTTIComple
 }
 // pdb: __RTDynamicCast | rtti.obj | fnv360_0822_retail, ustr, high
 // pdb params: inptr, VfDelta, SrcType, TargetType, isReference
-extern "C" PVOID __cdecl FUN_00c0050a(PVOID inptr, LONG VfDelta, PVOID SrcType, PVOID TargetType, BOOL isReference)
+extern "C" PVOID __cdecl __RTDynamicCast_2(PVOID inptr, LONG VfDelta, PVOID SrcType, PVOID TargetType, BOOL isReference)
 {
     PVOID pResult;
     _RTTIBaseClassDescriptor* pBaseClass;

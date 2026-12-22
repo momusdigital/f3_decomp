@@ -103,15 +103,16 @@ int FUN_00e02e90_cls::hkOffsetOnlyStreamWriter_seek(int value, int mode)
 }
 
 // @fnv 0x00e02f10
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSimpleContactConstraintData::isValid | hkpSimpleContactConstraintData.obj | tesv_win, objrun_open, low
-void __stdcall FUN_00e02f10(unsigned char* output)
+void __stdcall hkpSimpleContactConstraintData_isValid(unsigned char* output)
 {
     *output = 1;
 }
 
 // @fnv 0x00e02f20
 // pdb: hkCrc32StreamWriter::isOk | hkCrc32StreamWriter.obj | fnv360_0822_retail, vtable, medium
-void __stdcall FUN_00e02f20(unsigned char* output)
+void __stdcall hkCrc32StreamWriter_isOk(unsigned char* output)
 {
     *output = 1;
 }
@@ -125,12 +126,12 @@ struct FUN_00e02ee0_cls
     int unk04;
     int unk08;
 
-    int FUN_00e02ee0();
+    int hkIArchive_getStreamReader();
 };
 
 // @fnv 0x00e02ee0
 // pdb: hkIArchive::getStreamReader | hkIArchive.obj | fnv360_0822_retail, objrun, medium
-int FUN_00e02ee0_cls::FUN_00e02ee0()
+int FUN_00e02ee0_cls::hkIArchive_getStreamReader()
 {
     return unk08;
 }

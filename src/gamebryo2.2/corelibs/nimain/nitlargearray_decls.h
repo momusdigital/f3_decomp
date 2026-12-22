@@ -8,7 +8,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-NiFixedString* __cdecl FUN_00a63ae0(unsigned int count);
+NiFixedString* __cdecl NiTNewInterface_Allocate(unsigned int count);
 extern MemoryManager g_memoryManager;
 
 class ActorCombatGroup;

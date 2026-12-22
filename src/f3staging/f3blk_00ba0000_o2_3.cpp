@@ -7,14 +7,14 @@
 #include <string.h>
 namespace f3m_00baea20 {
 namespace Lighting1804 {
-struct Heap { void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct Allocator { Allocator() {} Allocator(const Allocator&) {} void deallocate(char* p,unsigned) { DAT_01090a78.FUN_0086ba60(p); } };
+struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78;
+struct Allocator { Allocator() {} Allocator(const Allocator&) {} void deallocate(char* p,unsigned) { DAT_01090a78.MemoryManager_Deallocate(p); } };
 struct StringBase { Allocator allocator; StringBase(Allocator a=Allocator()):allocator(a) {} };
 struct String:StringBase {
     union { char buffer[16]; char* ptr; } data;
     unsigned size,capacity;
-    String& FUN_0042f100(const char*,unsigned);
-    String(const char* text):StringBase() { Tidy(); FUN_0042f100(text,strlen(text)); }
+    String& std_basic_string_assign_2(const char*,unsigned);
+    String(const char* text):StringBase() { Tidy(); std_basic_string_assign_2(text,strlen(text)); }
     ~String() { Tidy(true); }
     void Tidy(bool built=false) { if(built && capacity>=16) allocator.deallocate(data.ptr,capacity+1); capacity=15;size=0;data.buffer[0]=0; }
 };
@@ -27,35 +27,35 @@ struct FUN_00ba3920:RuntimeError {
     FUN_00ba3920(const String&,bool);
     virtual ~FUN_00ba3920();
 };
-struct Parser { int FUN_00ba92d0(); float FUN_00ba92a0(); };
+struct Parser { int CTreeFileAccess_ParseInt(); float FUN_00ba92a0(); };
 struct Light {
     int mode; float first[13]; int count; float second[13]; float scale; int x,y; float third[13];
-    void FUN_00baea20(Parser*);
+    void CLightingEngine_Parse(Parser*);
 };
 // pdb: CLightingEngine::Parse | LightingEngine.obj | fnv360_0822_retail, ustr, medium
 // pdb params: cFile
-void Light::FUN_00baea20(Parser* p) {
-    int token=p->FUN_00ba92d0();
+void Light::CLightingEngine_Parse(Parser* p) {
+    int token=p->CTreeFileAccess_ParseInt();
     do {
         switch(token) {
-        case 0x1f42: mode=p->FUN_00ba92d0(); break;
+        case 0x1f42: mode=p->CTreeFileAccess_ParseInt(); break;
         case 0x1f43: for(int i=0;i<13;++i) first[i]=p->FUN_00ba92a0(); break;
-        case 0x1f44: count=p->FUN_00ba92d0(); break;
+        case 0x1f44: count=p->CTreeFileAccess_ParseInt(); break;
         case 0x1f45: for(int j=0;j<13;++j) second[j]=p->FUN_00ba92a0(); break;
         case 0x1f46: scale=p->FUN_00ba92a0(); break;
-        case 0x1f47: x=p->FUN_00ba92d0(); break;
-        case 0x1f48: y=p->FUN_00ba92d0(); break;
+        case 0x1f47: x=p->CTreeFileAccess_ParseInt(); break;
+        case 0x1f48: y=p->CTreeFileAccess_ParseInt(); break;
         case 0x1f49: for(int k=0;k<13;++k) third[k]=p->FUN_00ba92a0(); break;
         default: throw FUN_00ba3920("malformed lighting information",false);
         }
-        token=p->FUN_00ba92d0();
+        token=p->CTreeFileAccess_ParseInt();
     } while(token!=0x1f41);
 }
 }
 }   // namespace f3m_00baea20
 
 // @f3 0x00bb1730
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb1730 {
@@ -64,10 +64,10 @@ namespace f3m_00bb1730 {
 typedef std::vector<unsigned int> Elem;
 
 struct Vec : std::vector<Elem> {
-    void FUN_00bb1730(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_7(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::FUN_00bb1730(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_7(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();

@@ -20,21 +20,23 @@ class ObjectA36810 : public FUN_00a38e00
 };
 
 // @fnv 0x00a36810
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformController::CreateObject | NiTransformController.obj | fnv360_0822_retail, objopen_prop, low
-NiObject* __cdecl FUN_00a36810()
+NiObject* __cdecl NiTransformController_CreateObject()
 {
     return new ObjectA36810;
 }
 
-// FUN_00a360b0 - forwards its single argument to a helper and reports the
+// NiSourceCubeMap_RegisterStreamables - forwards its single argument to a helper and reports the
 // helper's byte sized result as a bool.
 
 extern "C" unsigned char __stdcall Helper00a39030(void* pObject);
 
 // @fnv 0x00a360b0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSourceCubeMap::RegisterStreamables | NiSourceCubeMap.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-bool __stdcall FUN_00a360b0(void* pObject)
+bool __stdcall NiSourceCubeMap_RegisterStreamables(void* pObject)
 {
     return Helper00a39030(pObject);
 }
@@ -102,13 +104,14 @@ struct NiInterpolatorVirtuals
 
 struct FUN_00a361c0_cls : public NiSingleInterpController
 {
-    void FUN_00a361c0(NiStream& kStream);
+    void NiTransformController_LinkObject(NiStream& kStream);
 };
 
 // @fnv 0x00a361c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTransformController::LinkObject | NiTransformController.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-void FUN_00a361c0_cls::FUN_00a361c0(NiStream& kStream)
+void FUN_00a361c0_cls::NiTransformController_LinkObject(NiStream& kStream)
 {
     NiSingleInterpController::LinkObject(kStream);
 

@@ -5,7 +5,7 @@
 
 struct FUN_00e368a0_Class
 {
-    void FUN_00e368a0();
+    void CombatGroup_RemoveFromMembers();
 };
 
 // Iterates the entries in the array at this+0x10, calling FUN_00c92c70 on each entry's object at offset 8.
@@ -34,7 +34,7 @@ struct FUN_00e368a0_Self : FUN_00e368a0_Class
 typedef void(__thiscall* FUN_00e368a0_HitFn)(FUN_00e368a0_Target*, int);
 
 // pdb: CombatGroup::RemoveFromMembers | CombatGroup.obj | fnv360_0721_beta, call_seq, medium
-void FUN_00e368a0_Class::FUN_00e368a0()
+void FUN_00e368a0_Class::CombatGroup_RemoveFromMembers()
 {
     FUN_00e368a0_Self* self = static_cast<FUN_00e368a0_Self*>(this);
     unsigned int count = self->m_iEntryCount;
@@ -77,7 +77,7 @@ class hkpPhantom : public FUN_00d1df70
   public:
     hkUint16 m_usMemSizeAndFlags;
     hkInt16 m_sReferenceCount;
-    void FUN_00d07c80(hkpPhantomOverlapListener*) throw();
+    void Init_hkpStiffSpringChainDataConstraintInfoClass(hkpPhantomOverlapListener*) throw();
 };
 
 struct WheelState
@@ -167,7 +167,7 @@ struct hkMemoryRouterE36E
 };
 extern "C" hkMemoryRouterE36E* __cdecl FUN_00c85750() throw();
 
-void __cdecl FUN_00c908c0(hkAllocatorE36E& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkAllocatorE36E& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 
 template <typename T> struct hkArrayE36E
 {
@@ -198,7 +198,7 @@ template <typename T> struct hkArrayE36E
         {
             int iCap2 = 2 * iCapacity;
             int iNewSize = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
     void SetSizeAndGrow(int n)
@@ -241,8 +241,8 @@ class hkpRigidBodyE36E
 class hkpPhantomE36E : public hkReferencedObjectE36E
 {
   public:
-    void FUN_00d07c80(hkpPhantomOverlapListenerE36E* pkListener) throw();
-    void FUN_00d07de0(hkpPhantomOverlapListenerE36E* pkListener) throw();
+    void Init_hkpStiffSpringChainDataConstraintInfoClass(hkpPhantomOverlapListenerE36E* pkListener) throw();
+    void Init_hkpLimitedForceConstraintMotorClass(hkpPhantomOverlapListenerE36E* pkListener) throw();
 };
 
 class hkpShapeE36E : public hkReferencedObjectE36E
@@ -363,8 +363,8 @@ struct __declspec(align(16)) FUN_00e36900_V
             float x, y, z, w;
         };
     };
-    void FUN_00c7f690(void* ws, void* result);
-    void FUN_00c7f640(void* ws, void* src);
+    void hkVector4_setTransformedInversePos(void* ws, void* result);
+    void hkVector4_setTransformedPos_2(void* ws, void* src);
 };
 
 class FUN_00e36900_Wrap : public hkpVehicleLinearCastWheelCollide
@@ -382,11 +382,11 @@ void FUN_00e36900_Wrap::FUN_00e36900(int unused, unsigned char wheelIndex, FUN_0
 
     void* ws = (char*)m_kWheelStates.m_data + wheelIndex * 0x60 + 0x10;
 
-    first.FUN_00c7f690(ws, result);
+    first.hkVector4_setTransformedInversePos(ws, result);
 
     first.z = 0.0f;
 
-    second.FUN_00c7f640(ws, &first);
+    second.hkVector4_setTransformedPos_2(ws, &first);
 
     result->vec = second.vec;
 }
@@ -478,7 +478,7 @@ struct hkMemoryRouterE36
 namespace hkRouterE36 {
 extern "C" hkMemoryRouterE36& __cdecl FUN_00c85750() throw();
 }
-void __cdecl FUN_00c908c0(hkMemoryAllocatorE36& alloc, void* array, int numElem, int sizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorE36& alloc, void* array, int numElem, int sizeElem) throw();
 
 template <class T> class hkArrayE36
 {
@@ -506,7 +506,7 @@ template <class T> class hkArrayE36
         {
             int cap2 = 2 * cap;
             int newCap = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newCap, sizeof(T));
         }
     }
     __forceinline void SetSizeAndGrow(int n)
@@ -535,7 +535,7 @@ namespace fnvc_adapt {
 extern "C" hkMemoryRouterE36C& __cdecl FUN_00c85750() throw();
 }
 
-void __cdecl FUN_00c908c0(hkAllocatorE36C& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkAllocatorE36C& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 
 template <typename T> struct hkArrayE36C
 {
@@ -566,7 +566,7 @@ template <typename T> struct hkArrayE36C
         {
             int iCap2 = 2 * iCapacity;
             int iNewSize = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
     void SetSizeAndGrow(int n)
@@ -618,7 +618,7 @@ struct hkAabbE36C
 class hkpPhantomE36C : public hkReferencedObjectE36C
 {
   public:
-    void FUN_00d07de0(hkpPhantomOverlapListenerE36C* pkListener) throw();
+    void Init_hkpLimitedForceConstraintMotorClass(hkpPhantomOverlapListenerE36C* pkListener) throw();
 };
 
 class FUN_00cf2cb0 : public hkpPhantomE36C

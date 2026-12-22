@@ -139,7 +139,7 @@ struct BSFaceGenManager
     static FaceGenCoordinates* GetFaceGenCoordinates();
 };
 NiTexture* GetFaceGenManagerValue();
-FaceGenTextureFile* FUN_00659780(const char*);
+FaceGenTextureFile* LoadingMenu_Reset(const char*);
 bool FUN_00652040(BSFaceGenModel*);
 void FUN_00652140();
 void FUN_00652190();

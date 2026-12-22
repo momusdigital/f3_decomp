@@ -27,7 +27,7 @@ bool FUN_00d2bf00_class::Seek(long offset, int whence)
 
 extern int DAT_010ce6f4;
 
-void __cdecl FUN_00ecda70(void*);
+void __cdecl crt_fflush(void*);
 // @fnv 0x00d2bec0
 // pdb: hkStdioStreamWriter::flush | hkStdioStreamWriter.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 // hkStdioStreamWriter: m_handle (the FILE*) at +0x08 (New Vegas Xbox 360 PDB).
@@ -40,7 +40,7 @@ void __fastcall hkStdioStreamWriter_flush(StdioWriterD2BE* self, int)
 {
     void* p = self->m_handle;
     if (p)
-        FUN_00ecda70(p);
+        crt_fflush(p);
 }
 
 long __cdecl _ftell(void*);
@@ -118,18 +118,18 @@ void* Candidate::OpenFile(const char* fileName)
     return this;
 }
 
-int __cdecl FUN_00ecb086(char* buf, int size, int count, void* stream);
+int __cdecl crt_fwrite(char* buf, int size, int count, void* stream);
 
 struct FUN_00d2be80_cls
 {
     int* vtbl;
     unsigned int unk04;
     void* m8;
-    void FUN_00d2be50();
+    void hkStdioStreamWriter_close();
     int ReadBytes(char* p, int n);
 };
 
-// Reads n bytes from m8 into p via FUN_00ecb086; if the read returns <= 0, calls FUN_00d2be50, and returns the byte count (0 when m8 is null).
+// Reads n bytes from m8 into p via crt_fwrite; if the read returns <= 0, calls hkStdioStreamWriter_close, and returns the byte count (0 when m8 is null).
 // @fnv 0x00d2be80
 // pdb: hkStdioStreamWriter::write | hkStdioStreamWriter.obj | fnv360_0822_retail, vtable, high
 // pdb params: buf, nbytes
@@ -138,10 +138,10 @@ int FUN_00d2be80_cls::ReadBytes(char* apBuffer, int aiCount)
     void* stream = m8;
     if (stream != 0)
     {
-        int result = FUN_00ecb086(apBuffer, 1, aiCount, stream);
+        int result = crt_fwrite(apBuffer, 1, aiCount, stream);
         if (result <= 0)
         {
-            FUN_00d2be50();
+            hkStdioStreamWriter_close();
         }
         return result;
     }

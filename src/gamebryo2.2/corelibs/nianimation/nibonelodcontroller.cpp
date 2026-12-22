@@ -32,12 +32,12 @@ struct FUN_00a54370_shell : NiTMapBaseStub
     void* m_kPointA;
     void* m_auiShapeKeys;
     void* m_ptr;
-    FUN_00a54370_shell* FUN_00a54370(bool);
+    FUN_00a54370_shell* NiTFixedStringMap_ScalarDeletingDestructor(bool);
 };
 // Resets the two map bases, frees m_ptr, and optionally deallocates the object via g_memoryManager, returning this.
 // @fnv 0x00a54370
-// Proposed name (inferred, medium confidence): NiTFixedStringMap::ScalarDeletingDestructor
-FUN_00a54370_shell* FUN_00a54370_shell::FUN_00a54370(bool abFree)
+// name: inferred, medium confidence: NiTFixedStringMap::ScalarDeletingDestructor
+FUN_00a54370_shell* FUN_00a54370_shell::NiTFixedStringMap_ScalarDeletingDestructor(bool abFree)
 {
     m_kPointA = &DAT_0109a284;
     RemoveAll();
@@ -89,20 +89,20 @@ struct NiBoneLODController : public NiObject
     int m_iLOD;
     unsigned int m_uiNumLODs;
     NiBoneLODController* FUN_00a550b0();
-    void FUN_00a6cfe0(NiBoneLODController*, CloningProcess*);
-    NiBoneLODController* FUN_00a552c0(CloningProcess&);
+    void NiTimeController_CopyMembers(NiBoneLODController*, CloningProcess*);
+    NiBoneLODController* CreateClone(CloningProcess&);
 };
 // @fnv 0x00a552c0
 // pdb: NiBoneLODController::CreateClone | NiBoneLODController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kCloning
-NiBoneLODController* NiBoneLODController::FUN_00a552c0(CloningProcess& kCloning)
+NiBoneLODController* NiBoneLODController::CreateClone(CloningProcess& kCloning)
 {
     NiBoneLODController* pkObject = static_cast<NiBoneLODController*>(BSFadeNode::operator new(0x68));
     if (pkObject)
         pkObject = pkObject->FUN_00a550b0();
     else
         pkObject = 0;
-    FUN_00a6cfe0(pkObject, &kCloning);
+    NiTimeController_CopyMembers(pkObject, &kCloning);
     pkObject->m_iLOD = m_iLOD;
     pkObject->m_uiNumLODs = m_uiNumLODs;
     return pkObject;
@@ -126,10 +126,10 @@ struct NiBoneLODController : NiObject
 {
     unsigned char _pad[0x30];
     int m_iLOD;
-    void FUN_00a541f0(int);
+    void NiBoneLODController_SetBoneLOD(int);
     void NiBoneLODController_PostLinkObject(NiStream&);
 };
-// Calls NiObject::LinkObject, saves m_iLOD, sets m_iLOD to -1, then passes the saved value to FUN_00a541f0.
+// Calls NiObject::LinkObject, saves m_iLOD, sets m_iLOD to -1, then passes the saved value to NiBoneLODController_SetBoneLOD.
 // @fnv 0x00a54340
 // pdb: NiBoneLODController::PostLinkObject | NiBoneLODController.obj | fnv360_0721_beta, objrun_prop + bridge(vtable|objrun_prop) + skyrim(caller_sim), high
 void NiBoneLODController::NiBoneLODController_PostLinkObject(NiStream& kStream)
@@ -137,7 +137,7 @@ void NiBoneLODController::NiBoneLODController_PostLinkObject(NiStream& kStream)
     NiObject::LinkObject(kStream);
     int iLOD = m_iLOD;
     m_iLOD = -1;
-    FUN_00a541f0(iLOD);
+    NiBoneLODController_SetBoneLOD(iLOD);
 }
 }  // namespace fnv_00a54340
 
@@ -191,10 +191,10 @@ struct NiBoneLODController
     char _pad[0x34];
     int m_iLOD;
     int m_uiNumLODs;
-    void FUN_00a541f0(int);
+    void NiBoneLODController_SetBoneLOD(int);
     void UpdateLOD(NiUpdateData&);
 };
-// Clamps the global LOD value to the controller's LOD count and, if it differs from the current LOD, applies it via FUN_00a541f0.
+// Clamps the global LOD value to the controller's LOD count and, if it differs from the current LOD, applies it via NiBoneLODController_SetBoneLOD.
 // @fnv 0x00a55160
 // pdb: NiBoneLODController::Update | NiBoneLODController.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: UpdateData
@@ -209,7 +209,7 @@ void NiBoneLODController::UpdateLOD(NiUpdateData& UpdateData)
         iNewLOD = m_uiNumLODs - 1;
     if (iNewLOD == m_iLOD)
         return;
-    FUN_00a541f0(iNewLOD);
+    NiBoneLODController_SetBoneLOD(iNewLOD);
 }
 }  // namespace fnv_00a55160
 
@@ -345,7 +345,7 @@ class NiTimeController : public NiObjectA53
 class NiBoneLODControllerA53 : public NiTimeController
 {
   public:
-    bool FUN_00a53d00(NiStream& kStream);
+    bool NiBoneLODController_RegisterStreamables(NiStream& kStream);
 
     int m_iLOD;
     unsigned int m_uiNumLODs;
@@ -358,9 +358,10 @@ class NiBoneLODControllerA53 : public NiTimeController
 
 // Calls the base RegisterStreamables, then registers the skin instance of every skin info in each LOD skin info set, returning false if the base call fails.
 // @fnv 0x00a53d00
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBoneLODController::RegisterStreamables | NiBoneLODController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kStream
-bool NiBoneLODControllerA53::FUN_00a53d00(NiStream& kStream)
+bool NiBoneLODControllerA53::NiBoneLODController_RegisterStreamables(NiStream& kStream)
 {
     if (!NiTimeController::RegisterStreamables(kStream))
         return false;
@@ -472,13 +473,13 @@ struct LODManager : NiBoneLODController
     LODNode** defaultNodes;
     unsigned int unknown60;
     unsigned int defaultNodeCount;
-    bool FUN_00a541f0(int desiredLOD);
+    bool NiBoneLODController_SetBoneLOD(int desiredLOD);
 };
 // Switches the LOD level: toggles stateFlags on group and default nodes, updates link-group references, and stores the new LOD if it differs and is valid.
 // @fnv 0x00a541f0
 // pdb: NiBoneLODController::SetBoneLOD | NiBoneLODController.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: iLOD
-bool LODManager::FUN_00a541f0(int desiredLOD)
+bool LODManager::NiBoneLODController_SetBoneLOD(int desiredLOD)
 {
     if (m_uiNumLODs > 0 && m_iLOD != desiredLOD &&
         (desiredLOD == -1 || (desiredLOD > -1 && (unsigned int)desiredLOD < m_uiNumLODs)))
@@ -540,7 +541,7 @@ bool LODManager::FUN_00a541f0(int desiredLOD)
 
 struct MemoryAllocator
 {
-    void FUN_00aa4060(void* object);
+    void MemoryManager_Deallocate(void* object);
 };
 extern MemoryAllocator g_011f6238;
 extern "C" void __cdecl FUN_00aa10f0(void* object);
@@ -608,7 +609,7 @@ struct FUN_00a55190_owner
 
 // Frees every small and large entry, nulls the entry arrays, resets their counts and capacities, and clears current.
 // @f3 0x008cee00
-struct HeapFreeF3 { void FUN_0086ba60(void*); };
+struct HeapFreeF3 { void MemoryManager_Deallocate(void*); };
 extern HeapFreeF3 DAT_01090a78;
 template <class T> struct ArrayViewF3
 {
@@ -637,7 +638,7 @@ void FUN_00a55190_owner::ClearEntries()
         if (entry)
         {
             FUN_00aa10f0(entry->allocation);
-            DAT_01090a78.FUN_0086ba60(entry);
+            DAT_01090a78.MemoryManager_Deallocate(entry);
         }
     }
     smallArray.RemoveAll();
@@ -655,11 +656,11 @@ void FUN_00a55190_owner::ClearEntries()
                     RefCounter* reference = object->reference;
                     if (reference && InterlockedDecrement(&reference->count) == 0)
                         reference->Release();
-                    DAT_01090a78.FUN_0086ba60(object);
+                    DAT_01090a78.MemoryManager_Deallocate(object);
                 }
             }
             FUN_00aa10f0(group->objects);
-            DAT_01090a78.FUN_0086ba60(group);
+            DAT_01090a78.MemoryManager_Deallocate(group);
         }
     }
     largeArray.RemoveAll();
@@ -695,7 +696,7 @@ class BA55320StringArray
 
 extern const char* g_pcA55320ClassName;
 
-char* __cdecl FUN_00a7d330(const char* pcString);
+char* __cdecl NiGetViewerString_2(const char* pcString);
 char* __cdecl A55320GetViewerStringInt(const char* pcPrefix, int iValue);
 char* __cdecl A55320GetViewerStringUInt(const char* pcPrefix, unsigned int uiValue);
 
@@ -727,7 +728,7 @@ class A55320Object
 // pdb params: pkStrings
 void A55320Object::AppendViewerStrings(BA55320StringArray* pkStrings)
 {
-    pkStrings->Add(FUN_00a7d330(g_pcA55320ClassName));
+    pkStrings->Add(NiGetViewerString_2(g_pcA55320ClassName));
     pkStrings->Add(A55320GetViewerStringInt("m_iLOD", m_iLOD));
     pkStrings->Add(A55320GetViewerStringUInt("m_uiNumLODs", m_uiNumLODs));
 }
@@ -1142,11 +1143,11 @@ template <class T> struct LinkGroupArray
     void* vtable;
     LinkGroup<T>** data;
     unsigned short capacity, size, used, growBy;
-    void FUN_00a90180(unsigned int);
+    void NiTArray_SetSize(unsigned int);
     __forceinline void SetAt(unsigned int index, LinkGroup<T>* const& group)
     {
         if (index >= capacity)
-            FUN_00a90180(index + growBy);
+            NiTArray_SetSize(index + growBy);
         if (index >= size)
         {
             size = (unsigned short)(index + 1);
@@ -1186,7 +1187,7 @@ struct BoneLODLoader
     LinkGroupArray<void*> nodeGroups;
     LinkGroupArray<LinkSkinInfo*> skinGroups;
     LinkGroup<void*> extraLinks;
-    void FUN_00a6d5e0(LODStream*);
+    void NiTimeController_LoadBinary(LODStream*);
     void ReadFromStream(LODStream*);
 };
 // Reads the current LOD, LOD count, node groups, skin groups and extra links from the stream, building the group arrays.
@@ -1196,7 +1197,7 @@ struct BoneLODLoader
 void BoneLODLoader::ReadFromStream(LODStream* stream)
 {
     unsigned int i;
-    FUN_00a6d5e0(stream);
+    NiTimeController_LoadBinary(stream);
     stream->Read32(&currentLOD);
     stream->Read32(&lodCount);
     unsigned int nodeCount = 0;
@@ -1426,7 +1427,7 @@ struct NiStream
 };
 struct BaseHack : NiTimeController
 {
-    virtual void FUN_00a6d730(NiStream& stream);
+    virtual void NiTimeController_SaveBinary(NiStream& stream);
 };
 struct BoneLODSerializer : BaseHack
 {
@@ -1446,7 +1447,7 @@ template <class T> inline void SaveStream(NiStream& kStream, const T& value)
 // pdb: NiBoneLODController::SaveBinary | NiBoneLODController.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void BoneLODSerializer::NiBoneLODController_SaveBinary(NiStream& stream)
 {
-    BaseHack::FUN_00a6d730(stream);
+    BaseHack::NiTimeController_SaveBinary(stream);
     SaveStream(stream, lod);
     SaveStream(stream, lodCount);
     {
@@ -1738,18 +1739,18 @@ struct A54440Array
     unsigned short count;
     unsigned short elementSize;
     unsigned short growBy;
-    void FUN_00a90180(unsigned int);
-    void FUN_00ba3aa0(unsigned int, void* const*);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, void* const*);
     void SetCloneGroup(unsigned int index, void* const& ptr)
     {
         if (index >= capacity)
-            FUN_00a90180(index + growBy);
-        FUN_00ba3aa0(index, &ptr);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, &ptr);
     }
     __forceinline void SetAtGrow(unsigned int index, void* value)
     {
         if (index >= capacity)
-            FUN_00a90180(index + growBy);
+            NiTArray_SetSize(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -1789,8 +1790,8 @@ struct A54440Manager
     A54440Array groups;
     A54440Array links;
     A54440GrowGroup defaults;
-    void FUN_00a6d0c0(A54440Remap* source);
-    bool FUN_00a541f0(int newLOD);
+    void NiTimeController_ProcessClone(A54440Remap* source);
+    bool NiBoneLODController_SetBoneLOD(int newLOD);
     void CloneFrom(A54440Remap* source);
 };
 static A54440HashItem* A54440Find(A54440Hash* hash, void* key)
@@ -1851,7 +1852,7 @@ static __forceinline bool A54440Lookup(A54440Hash* hash, void* key, void*& repla
     return false;
 }
 
-__declspec(noinline) void A54440Array::FUN_00ba3aa0(unsigned int index, void* const* pvalue)
+__declspec(noinline) void A54440Array::NiTArray_SetAt_4(unsigned int index, void* const* pvalue)
 {
     void* value = *pvalue;
     if (index >= count)
@@ -1899,7 +1900,7 @@ struct A54440CloneWork
 void A54440Manager::CloneFrom(A54440Remap* remap)
 {
     unsigned int i;
-    FUN_00a6d0c0(remap);
+    NiTimeController_ProcessClone(remap);
     A54440CloneWork work;
     remap->map->FUN_00a53c30(this, &work.clone);
     i = 0;
@@ -1981,7 +1982,7 @@ void A54440Manager::CloneFrom(A54440Remap* remap)
     }
     int lod = work.clone->currentLOD;
     work.clone->currentLOD = -1;
-    work.clone->FUN_00a541f0(lod);
+    work.clone->NiBoneLODController_SetBoneLOD(lod);
 }
 
 namespace fnv_00a53d70 {

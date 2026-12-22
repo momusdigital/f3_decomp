@@ -5,7 +5,7 @@ extern "C" void* g_011f3f00;
 
 // @fnv 0x00a44920
 // pdb: NiColorData::GetRTTI | TESImageSpaceModifier.obj | fnv360_0822_retail, vtable, medium
-void* __cdecl FUN_00a44920()
+void* __cdecl NiColorData_GetRTTI()
 {
     return &g_011f3f00;
 }
@@ -138,11 +138,11 @@ struct BSAnimNotes : NiObject
 {
     NiObject** m_ppNotes;
     unsigned short m_usNumAnimNotes;
-    bool __thiscall FUN_00a448c0(NiStream&);
+    bool __thiscall BSAnimNotes_RegisterStreamables(NiStream&);
 };
 // @fnv 0x00a448c0
-// Proposed name (inferred, medium confidence): BSAnimNotes::RegisterStreamables
-bool __thiscall BSAnimNotes::FUN_00a448c0(NiStream& arStream)
+// name: inferred, medium confidence: BSAnimNotes::RegisterStreamables
+bool __thiscall BSAnimNotes::BSAnimNotes_RegisterStreamables(NiStream& arStream)
 {
     bool bret = true;
     int i;
@@ -206,7 +206,7 @@ void* BSAnimNotes::DestroyIfFlagged(unsigned int auiFlags)
 }
 }  // namespace fnv_00a44a10
 
-// FUN_00a84c70 - forwards its single argument to the helper and reports the
+// NiCollisionData_RegisterStreamables - forwards its single argument to the helper and reports the
 // helper's byte sized result as a bool.
 //
 // Original body (18 bytes):
@@ -223,9 +223,10 @@ void* BSAnimNotes::DestroyIfFlagged(unsigned int auiFlags)
 extern "C" unsigned char __stdcall MyHelper00a5d2f0(void* pObject);
 
 // @fnv 0x00a84c70
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiCollisionData::RegisterStreamables | NiCollisionData.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: kStream
-bool __stdcall FUN_00a84c70(void* pObject)
+bool __stdcall NiCollisionData_RegisterStreamables(void* pObject)
 {
     return MyHelper00a5d2f0(pObject);
 }
@@ -549,13 +550,13 @@ class C4BF0AnimNote
     float m_fTime;
 
     void BaseGetViewerStrings(C4BF0StringArray* pkStrings);
-    void FUN_00a44bf0(C4BF0StringArray* pkStrings);
+    void BSAnimNote_GetViewerStrings(C4BF0StringArray* pkStrings);
 };
 
 // @fnv 0x00a44bf0
 // pdb: BSAnimNote::GetViewerStrings | BSAnimNote.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
-void C4BF0AnimNote::FUN_00a44bf0(C4BF0StringArray* pkStrings)
+void C4BF0AnimNote::BSAnimNote_GetViewerStrings(C4BF0StringArray* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
     pkStrings->Add(C4BF0GetViewerString("Time", m_fTime));

@@ -4,6 +4,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00950780
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_01169240;
 extern const char DAT_00df71b0[];
 extern const char DAT_00e7b7cc[];
@@ -27,12 +28,12 @@ struct Arr {
     unsigned short count;
     unsigned short unkc;
     unsigned short grow;
-    void FUN_00555790(unsigned);
-    void FUN_005b3880(unsigned, unsigned*);
+    void NiTArray_SetSize(unsigned);
+    void NiTArray_SetAt_4(unsigned, unsigned*);
     void Push(unsigned& v) {
         unsigned idx = count;
-        if (idx >= cap) FUN_00555790(grow + idx);
-        FUN_005b3880(idx, &v);
+        if (idx >= cap) NiTArray_SetSize(grow + idx);
+        NiTArray_SetAt_4(idx, &v);
     }
 };
 
@@ -46,17 +47,17 @@ struct __declspec(align(16)) Desc {
 };
 
 struct Owner {
-    void FUN_0090c5a0(Arr*);
+    void bhkConvexShape_GetViewerStrings(Arr*);
     void bhkCylinderShape_CopyCinfo(Desc*);
-    void FUN_00950780(Arr* a);
+    void bhkCylinderShape_GetViewerStrings(Arr* a);
 };
 
 // pdb: bhkCylinderShape::GetViewerStrings | bhkCylinderShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
-void Owner::FUN_00950780(Arr* a)
+void Owner::bhkCylinderShape_GetViewerStrings(Arr* a)
 {
     unsigned val;
-    FUN_0090c5a0(a);
+    bhkConvexShape_GetViewerStrings(a);
     val = FUN_00847b50(DAT_01169240);
     a->Push(val);
     Desc d;
@@ -84,7 +85,7 @@ void Owner::FUN_00950780(Arr* a)
 }   // namespace f3m_00950780
 
 // @f3 0x00957110
-// Proposed name (inferred, low confidence): hkQuaternion::setShortestRotationDamped
+// name: inferred, medium confidence (two separate readings agree): hkQuaternion::setShortestRotationDamped
 #include <math.h>
 namespace f3m_00957110 {
 namespace f3m_00957110 {
@@ -168,10 +169,10 @@ struct hkQuaternion
         m_vec.m_quad[3] = 1.0f;
     }
     void setFlippedRotation(const hkVector4& from);
-    void FUN_00957110(hkReal gain, const hkVector4& from, const hkVector4& to);
+    void hkQuaternion_setShortestRotationDamped(hkReal gain, const hkVector4& from, const hkVector4& to);
 };
 
-void hkQuaternion::FUN_00957110(hkReal gain, const hkVector4& from, const hkVector4& to)
+void hkQuaternion::hkQuaternion_setShortestRotationDamped(hkReal gain, const hkVector4& from, const hkVector4& to)
 {
     const hkReal fx = from(0), tz = to(2);
     const hkReal dotProd = fx * to(0) + from(1) * to(1) + from(2) * tz;
@@ -312,6 +313,7 @@ void hkaSkeletonUtils_transformLocalPoseToWorldPose(int numTransforms, const sho
 }   // namespace f3m_009582b0
 
 // @f3 0x0095b800
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_0095b800 {
 namespace f3m_0095b800 {
 
@@ -380,11 +382,11 @@ struct hkQuaternion
         m_vec.m_quad[3] = 1.0f;
     }
     void setFlippedRotation(const hkVector4& from);
-    void FUN_0095b800(const hkVector4& from, const hkVector4& to);
+    void hkQuaternion_setShortestRotation(const hkVector4& from, const hkVector4& to);
 };
 
 // pdb: hkQuaternion::setShortestRotation | bhkCartTether.obj | tesv_win, call_dedup, low
-void hkQuaternion::FUN_0095b800(const hkVector4& from, const hkVector4& to)
+void hkQuaternion::hkQuaternion_setShortestRotation(const hkVector4& from, const hkVector4& to)
 {
     const hkReal fx = from(0), tz = to(2);
     const hkReal dotProd = fx * to(0) + from(1) * to(1) + from(2) * tz;
@@ -456,7 +458,7 @@ struct S0095e7a0_Heap
     int unk54;
     void* freeList58;
     int freeCount5c;
-    void* FUN_008f6800(int a, int b);
+    void* hkThreadMemory_onRowEmpty(int a, int b);
     void* FUN_008f6f60(int bytes, int tag);
 };
 
@@ -732,7 +734,7 @@ struct S0095e7a0_Bone
             h->freeList40 = *(void**)p;
             return p;
         }
-        return h->FUN_008f6800(1, 0x3b);
+        return h->hkThreadMemory_onRowEmpty(1, 0x3b);
     }
 };
 
@@ -752,7 +754,7 @@ struct S0095e7a0_ErrStream
     int length;
 
     void FUN_00923070(char* buf, int size);
-    void FUN_00943710(const char* s);
+    void hkOstream_OperatorShiftLeft_3(const char* s);
     void FUN_00943a60();
 };
 
@@ -790,15 +792,15 @@ struct S0095e7a0_Skeleton
             h->freeList58 = *(void**)p;
             return p;
         }
-        return h->FUN_008f6800(4, 0x3b);
+        return h->hkThreadMemory_onRowEmpty(4, 0x3b);
     }
 };
 
-void* __cdecl FUN_00923640(const char* name);
+void* __cdecl hkString_strDup(const char* name);
 
 // pdb: hkaRagdollUtils::constructSkeletonForRagdoll | hkaRagdollUtils.obj | fnv360_0822_retail, ustr_rel, medium
 // pdb params: rigidBodies, constraints
-S0095e7a0_Skeleton* __cdecl FUN_0095e7a0(S0095e7a0_BodyList* bodies, S0095e7a0_ConstraintList* constraints)
+S0095e7a0_Skeleton* __cdecl hkaRagdollUtils_constructSkeletonForRagdoll(S0095e7a0_BodyList* bodies, S0095e7a0_ConstraintList* constraints)
 {
     S0095e7a0_Skeleton* S = new S0095e7a0_Skeleton;
 
@@ -850,14 +852,14 @@ S0095e7a0_Skeleton* __cdecl FUN_0095e7a0(S0095e7a0_BodyList* bodies, S0095e7a0_C
 
         if (body->name != 0)
         {
-            bone->name = FUN_00923640(body->name);
+            bone->name = hkString_strDup(body->name);
         }
         else
         {
             char buffer[0x200];
             S0095e7a0_ErrStream stream;
             stream.FUN_00923070(buffer, 0x200);
-            stream.FUN_00943710(DAT_00e365d4);
+            stream.hkOstream_OperatorShiftLeft_3(DAT_00e365d4);
             DAT_010f3364->Report(1, 0xabbacc14, buffer, DAT_00e7c1a8, 0x234);
             stream.FUN_00943a60();
             bone->name = 0;
@@ -880,8 +882,8 @@ S0095e7a0_Skeleton* __cdecl FUN_0095e7a0(S0095e7a0_BodyList* bodies, S0095e7a0_C
 }  // namespace f3m_0095e7a0
 
 // @f3 0x00942350
-// Proposed name (inferred, medium confidence): hkpMultithreadingUtil::workerThreadMain
-// FUN_00942350 = Havok 5.5.0 WorkerThreadFunc (hkpUtilities.lib, hkpMultithreadingUtil.obj; hkpMultithreadingUtil.cpp
+// name: inferred, medium confidence: hkpMultithreadingUtil::workerThreadMain
+// hkpMultithreadingUtil_workerThreadMain = Havok 5.5.0 WorkerThreadFunc (hkpUtilities.lib, hkpMultithreadingUtil.obj; hkpMultithreadingUtil.cpp
 // lines 424-710), the worker thread entry of hkpMultithreadingUtil, with one game-side change: the local stack size
 // is the constant 2000000 instead of state.m_localStackSize. Written from the SDK headers and the library objects
 // debug records (the .cpp is not shipped); reduced from sdk_game.cpp with hktrim.py. See note.txt.
@@ -2055,7 +2057,7 @@ struct hkCheckDeterminismUtil
 		hkBool m_writingStFromWorker;
 };
 
-void* __cdecl FUN_00942350(void *v)
+void* __cdecl hkpMultithreadingUtil_workerThreadMain(void *v)
 {
 	hkpMultithreadingUtil::WorkerThreadData& data = *static_cast<hkpMultithreadingUtil::WorkerThreadData*>(v);
 	hkpMultithreadingUtil::State& state = *data.m_state;
@@ -2173,8 +2175,8 @@ void* __cdecl FUN_00942350(void *v)
 }
 
 // @f3 0x00940e70
-// Proposed name (inferred, medium confidence): hkVersionUtil::generateCppClassList
-// FUN_00940e70 = Havok 5.5.0 hkVersionUtil::generateCppClassList (hkSerialize.lib, hkVersionUtil.obj).
+// name: inferred, medium confidence: hkVersionUtil::generateCppClassList
+// hkVersionUtil_generateCppClassList = Havok 5.5.0 hkVersionUtil::generateCppClassList (hkSerialize.lib, hkVersionUtil.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp is not shipped); reduced from
 // sdk_final.cpp with hktrim.py. generateEnum (record lines 114-125) is the file-local callee from the same .cpp.
 // See note.txt.
@@ -3087,7 +3089,7 @@ static int getNumElements(T** p)
 	return i;
 }
 
-hkResult __cdecl FUN_00940e70(hkOstream& os, const hkClass*const* classesToGenerate, const char* pchfilename, const char* registryVariableName)
+hkResult __cdecl hkVersionUtil_generateCppClassList(hkOstream& os, const hkClass*const* classesToGenerate, const char* pchfilename, const char* registryVariableName)
 {
 	if( classesToGenerate == 0 || registryVariableName == 0 )
 	{

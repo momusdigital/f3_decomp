@@ -19,7 +19,7 @@ NiPoint3* MobileObject::GetPos() const
     DAT_011df7a0[DAT_011df880] = *reinterpret_cast<NiPoint3*>(
         reinterpret_cast<TESTopicInfo*>(const_cast<MobileObject*>(this))->GetAddTopicList());
     TESObjectCELL* cell = const_cast<MobileObject*>(this)->GetParentCell();
-    if (cell && reinterpret_cast<MobileObjectCellAccess*>(cell)->FUN_004518e0())
+    if (cell && reinterpret_cast<MobileObjectCellAccess*>(cell)->TESBipedModelForm_ClearDataComponent())
     {
         MobileObjectWaterPositionHeight heights;
         heights.waterHeight = GetRelevantWaterHeight() - DAT_01020998;

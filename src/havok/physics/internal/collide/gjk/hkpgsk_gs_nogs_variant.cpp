@@ -231,7 +231,7 @@ struct Collision_workspace
     unsigned int unk174;
     unsigned int unk178;
     unsigned int unk17c;
-    int FUN_00daad40(Collision_vcls*, Collision_vcls*, void*, Collision_vector*);
+    int hkpGsk_getClosestFeature_2(Collision_vcls*, Collision_vcls*, void*, Collision_vector*);
 };
 
 // @f3 0x00a345e0
@@ -290,7 +290,7 @@ int hkpGsk_getClosestPoint(Collision_ctx* self, Collision_in* in, Collision_vect
     ((Collision_shape_view*)shapeA)->v0d((const unsigned short*)in, (int)scratch.countA, (Collision_vector*)&scratch.vector20);
     ((Collision_shape_view*)shapeB)->v0d((const unsigned short*)in + scratch.countA, (int)scratch.countB, (Collision_vector*)&scratch.vectore0);
 
-    scratch.FUN_00daad40(self->m_08, self->m_0c, self->m_vptr, &normal);
+    scratch.hkpGsk_getClosestFeature_2(self->m_08, self->m_0c, self->m_vptr, &normal);
     if (scratch.changed != 0)
     {
         ((ThisClass*)&scratch)->FUN_00da9790((Dest*)in);

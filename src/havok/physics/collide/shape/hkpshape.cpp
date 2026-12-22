@@ -154,7 +154,7 @@ class hkpShape : public hkReferencedObject
     virtual void v18();
     virtual void getAabb(const hkTransform& kLocalToWorld, float fTolerance, hkAabb& kOut) const = 0;
 
-    float FUN_00c9e560(const hkVector4& kDirection) const;
+    float InitSetting_fMasserZOffset(const hkVector4& kDirection) const;
 
     unsigned long m_ulUserData;
     unsigned int m_type;

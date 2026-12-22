@@ -4,8 +4,9 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x00b72650
+// name: medium confidence, the symbol link and a separate reading agree
 struct StateGroup {
-    void FUN_008905a0(unsigned state, unsigned value, bool enabled);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned state, unsigned value, bool enabled);
 };
 extern StateGroup* __cdecl FUN_00890750();
 struct TextureStage {
@@ -35,15 +36,15 @@ struct RenderPass {
     unsigned unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
     unsigned unk50, unk54, unk58, unk5c, unk60;
     unsigned references;
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     __forceinline void addRef() { ++references; }
-    __forceinline void release() { if (--references == 0) FUN_00888c10(); }
+    __forceinline void release() { if (--references == 0) NiD3DPass_ReturnPassToPool(); }
     void FUN_00888d30(unsigned, TextureStage*);
-    void FUN_008866f0(void*);
+    void NiD3DPass_SetVertexShader(void*);
     void FUN_00886650(void*);
     __forceinline void setState(unsigned state, unsigned value, bool enabled) {
         if (!stateGroup) stateGroup = FUN_00890750();
-        stateGroup->FUN_008905a0(state, value, enabled);
+        stateGroup->NiD3DRenderStateGroup_SetRenderState(state, value, enabled);
     }
     __forceinline void setFloatState(unsigned state, float value, bool enabled) {
         union { float f; unsigned u; } bits;
@@ -69,7 +70,7 @@ struct StageOwner {
     StageOwner():p(0) {}
     ~StageOwner() { if (p) p->release(); }
 };
-extern void __cdecl FUN_0088ff50(StageOwner&);
+extern void __cdecl NiD3DTextureStage_CreateNewStage(StageOwner&);
 extern void __cdecl FUN_00b62c70(TextureStage*,unsigned,unsigned,unsigned,bool);
 extern void* DAT_0116f324;
 extern unsigned DAT_0116efa0, DAT_0116f27c;
@@ -323,7 +324,7 @@ extern unsigned DAT_01171b0c;
 
 
 // pdb: ShadowLightShader::PresetADTSPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, uconst, low
-void __cdecl FUN_00b72650() {
+void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     PassOwner pass;
     StageOwner stage;
     // Pass configuration 0
@@ -331,34 +332,34 @@ void __cdecl FUN_00b72650() {
     RenderPass* current0 = pass.p;
     unsigned initialCount = current0->stageCount;
     if (initialCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current0->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current0->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current0->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current0->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current0->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current0->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current0->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current0->FUN_00888d30(7, stage.p);
     }
-    current0->FUN_008866f0(DAT_01173c0c);
+    current0->NiD3DPass_SetVertexShader(DAT_01173c0c);
     current0->FUN_00886650(DAT_011738cc);
     current0->setState(27, 0, true);
     current0->setState(15, 0, true);
@@ -373,34 +374,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01173fd0);
     RenderPass* current1 = pass.p;
     if (current1->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current1->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current1->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current1->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current1->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current1->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current1->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current1->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current1->FUN_00888d30(7, stage.p);
     }
-    current1->FUN_008866f0(DAT_01173c0c);
+    current1->NiD3DPass_SetVertexShader(DAT_01173c0c);
     current1->FUN_00886650(DAT_011738d0);
     current1->setState(27, 0, true);
     current1->setState(15, 0, true);
@@ -415,34 +416,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01173fd4);
     RenderPass* current2 = pass.p;
     if (current2->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current2->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current2->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current2->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current2->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current2->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current2->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current2->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current2->FUN_00888d30(7, stage.p);
     }
-    current2->FUN_008866f0(DAT_01173c0c);
+    current2->NiD3DPass_SetVertexShader(DAT_01173c0c);
     current2->FUN_00886650(DAT_011738d4);
     current2->setState(27, 0, true);
     current2->setState(15, 0, true);
@@ -457,34 +458,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01173fe4);
     RenderPass* current3 = pass.p;
     if (current3->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current3->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current3->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current3->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current3->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current3->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current3->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current3->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current3->FUN_00888d30(7, stage.p);
     }
-    current3->FUN_008866f0(DAT_01173c10);
+    current3->NiD3DPass_SetVertexShader(DAT_01173c10);
     current3->FUN_00886650(DAT_011738cc);
     current3->setState(27, 0, true);
     current3->setState(15, 0, true);
@@ -499,34 +500,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01173fe8);
     RenderPass* current4 = pass.p;
     if (current4->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current4->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current4->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current4->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current4->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current4->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current4->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current4->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current4->FUN_00888d30(7, stage.p);
     }
-    current4->FUN_008866f0(DAT_01173c10);
+    current4->NiD3DPass_SetVertexShader(DAT_01173c10);
     current4->FUN_00886650(DAT_011738d0);
     current4->setState(27, 0, true);
     current4->setState(15, 0, true);
@@ -541,34 +542,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01173fec);
     RenderPass* current5 = pass.p;
     if (current5->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current5->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current5->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current5->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current5->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current5->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current5->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current5->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current5->FUN_00888d30(7, stage.p);
     }
-    current5->FUN_008866f0(DAT_01173c10);
+    current5->NiD3DPass_SetVertexShader(DAT_01173c10);
     current5->FUN_00886650(DAT_011738d4);
     current5->setState(27, 0, true);
     current5->setState(15, 0, true);
@@ -583,34 +584,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01173ff8);
     RenderPass* current6 = pass.p;
     if (current6->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current6->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current6->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current6->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current6->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current6->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current6->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current6->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current6->FUN_00888d30(7, stage.p);
     }
-    current6->FUN_008866f0(DAT_01173c14);
+    current6->NiD3DPass_SetVertexShader(DAT_01173c14);
     current6->FUN_00886650(DAT_011738d8);
     current6->setState(27, 0, true);
     current6->setState(15, 0, true);
@@ -625,34 +626,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01173ffc);
     RenderPass* current7 = pass.p;
     if (current7->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current7->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current7->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current7->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current7->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current7->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current7->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current7->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current7->FUN_00888d30(7, stage.p);
     }
-    current7->FUN_008866f0(DAT_01173c14);
+    current7->NiD3DPass_SetVertexShader(DAT_01173c14);
     current7->FUN_00886650(DAT_011738dc);
     current7->setState(27, 0, true);
     current7->setState(15, 0, true);
@@ -667,34 +668,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174000);
     RenderPass* current8 = pass.p;
     if (current8->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current8->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current8->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current8->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current8->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current8->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current8->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current8->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current8->FUN_00888d30(7, stage.p);
     }
-    current8->FUN_008866f0(DAT_01173c14);
+    current8->NiD3DPass_SetVertexShader(DAT_01173c14);
     current8->FUN_00886650(DAT_011738e0);
     current8->setState(27, 0, true);
     current8->setState(15, 0, true);
@@ -709,34 +710,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174010);
     RenderPass* current9 = pass.p;
     if (current9->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current9->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current9->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current9->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current9->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current9->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current9->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current9->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current9->FUN_00888d30(7, stage.p);
     }
-    current9->FUN_008866f0(DAT_01173c18);
+    current9->NiD3DPass_SetVertexShader(DAT_01173c18);
     current9->FUN_00886650(DAT_011738d8);
     current9->setState(27, 0, true);
     current9->setState(15, 0, true);
@@ -751,34 +752,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174014);
     RenderPass* current10 = pass.p;
     if (current10->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current10->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current10->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current10->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current10->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current10->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current10->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current10->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current10->FUN_00888d30(7, stage.p);
     }
-    current10->FUN_008866f0(DAT_01173c18);
+    current10->NiD3DPass_SetVertexShader(DAT_01173c18);
     current10->FUN_00886650(DAT_011738dc);
     current10->setState(27, 0, true);
     current10->setState(15, 0, true);
@@ -793,34 +794,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174018);
     RenderPass* current11 = pass.p;
     if (current11->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current11->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current11->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current11->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current11->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current11->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current11->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current11->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current11->FUN_00888d30(7, stage.p);
     }
-    current11->FUN_008866f0(DAT_01173c18);
+    current11->NiD3DPass_SetVertexShader(DAT_01173c18);
     current11->FUN_00886650(DAT_011738e0);
     current11->setState(27, 0, true);
     current11->setState(15, 0, true);
@@ -835,34 +836,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174024);
     RenderPass* current12 = pass.p;
     if (current12->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current12->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current12->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current12->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current12->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current12->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current12->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current12->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current12->FUN_00888d30(7, stage.p);
     }
-    current12->FUN_008866f0(DAT_01173c1c);
+    current12->NiD3DPass_SetVertexShader(DAT_01173c1c);
     current12->FUN_00886650(DAT_011738e4);
     current12->setState(27, 0, true);
     current12->setState(15, 0, true);
@@ -877,34 +878,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174028);
     RenderPass* current13 = pass.p;
     if (current13->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current13->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current13->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current13->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current13->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current13->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current13->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current13->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current13->FUN_00888d30(7, stage.p);
     }
-    current13->FUN_008866f0(DAT_01173c1c);
+    current13->NiD3DPass_SetVertexShader(DAT_01173c1c);
     current13->FUN_00886650(DAT_011738e8);
     current13->setState(27, 0, true);
     current13->setState(15, 0, true);
@@ -919,34 +920,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_0117402c);
     RenderPass* current14 = pass.p;
     if (current14->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current14->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current14->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current14->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current14->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current14->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current14->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current14->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current14->FUN_00888d30(7, stage.p);
     }
-    current14->FUN_008866f0(DAT_01173c1c);
+    current14->NiD3DPass_SetVertexShader(DAT_01173c1c);
     current14->FUN_00886650(DAT_011738ec);
     current14->setState(27, 0, true);
     current14->setState(15, 0, true);
@@ -961,34 +962,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_0117403c);
     RenderPass* current15 = pass.p;
     if (current15->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current15->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current15->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current15->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current15->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current15->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current15->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current15->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current15->FUN_00888d30(7, stage.p);
     }
-    current15->FUN_008866f0(DAT_01173c20);
+    current15->NiD3DPass_SetVertexShader(DAT_01173c20);
     current15->FUN_00886650(DAT_011738e4);
     current15->setState(27, 0, true);
     current15->setState(15, 0, true);
@@ -1003,34 +1004,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174040);
     RenderPass* current16 = pass.p;
     if (current16->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current16->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current16->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current16->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current16->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current16->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current16->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current16->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current16->FUN_00888d30(7, stage.p);
     }
-    current16->FUN_008866f0(DAT_01173c20);
+    current16->NiD3DPass_SetVertexShader(DAT_01173c20);
     current16->FUN_00886650(DAT_011738e8);
     current16->setState(27, 0, true);
     current16->setState(15, 0, true);
@@ -1045,34 +1046,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174044);
     RenderPass* current17 = pass.p;
     if (current17->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current17->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current17->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current17->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current17->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current17->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current17->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current17->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current17->FUN_00888d30(7, stage.p);
     }
-    current17->FUN_008866f0(DAT_01173c20);
+    current17->NiD3DPass_SetVertexShader(DAT_01173c20);
     current17->FUN_00886650(DAT_011738ec);
     current17->setState(27, 0, true);
     current17->setState(15, 0, true);
@@ -1087,34 +1088,34 @@ void __cdecl FUN_00b72650() {
     pass.assign(DAT_01174050);
     RenderPass* current18 = pass.p;
     if (current18->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current18->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current18->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current18->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current18->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current18->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current18->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current18->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current18->FUN_00888d30(7, stage.p);
     }
-    current18->FUN_008866f0(DAT_01173c24);
+    current18->NiD3DPass_SetVertexShader(DAT_01173c24);
     current18->FUN_00886650(DAT_011738f0);
     current18->setState(27, 0, true);
     current18->setState(15, 0, true);
@@ -1129,34 +1130,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174054);
     RenderPass* current19 = pass.p;
     if (current19->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current19->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current19->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current19->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current19->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current19->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current19->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current19->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current19->FUN_00888d30(7, stage.p);
     }
-    current19->FUN_008866f0(DAT_01173c24);
+    current19->NiD3DPass_SetVertexShader(DAT_01173c24);
     current19->FUN_00886650(DAT_011738f4);
     current19->setState(27, 0, true);
     current19->setState(15, 0, true);
@@ -1171,34 +1172,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174058);
     RenderPass* current20 = pass.p;
     if (current20->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current20->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current20->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current20->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current20->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current20->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current20->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current20->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current20->FUN_00888d30(7, stage.p);
     }
-    current20->FUN_008866f0(DAT_01173c24);
+    current20->NiD3DPass_SetVertexShader(DAT_01173c24);
     current20->FUN_00886650(DAT_011738f8);
     current20->setState(27, 0, true);
     current20->setState(15, 0, true);
@@ -1213,34 +1214,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174068);
     RenderPass* current21 = pass.p;
     if (current21->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current21->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current21->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current21->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current21->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current21->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current21->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current21->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current21->FUN_00888d30(7, stage.p);
     }
-    current21->FUN_008866f0(DAT_01173c28);
+    current21->NiD3DPass_SetVertexShader(DAT_01173c28);
     current21->FUN_00886650(DAT_011738f0);
     current21->setState(27, 0, true);
     current21->setState(15, 0, true);
@@ -1255,34 +1256,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_0117406c);
     RenderPass* current22 = pass.p;
     if (current22->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current22->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current22->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current22->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current22->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current22->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current22->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current22->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current22->FUN_00888d30(7, stage.p);
     }
-    current22->FUN_008866f0(DAT_01173c28);
+    current22->NiD3DPass_SetVertexShader(DAT_01173c28);
     current22->FUN_00886650(DAT_011738f4);
     current22->setState(27, 0, true);
     current22->setState(15, 0, true);
@@ -1297,34 +1298,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174070);
     RenderPass* current23 = pass.p;
     if (current23->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current23->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current23->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current23->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current23->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current23->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current23->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current23->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current23->FUN_00888d30(7, stage.p);
     }
-    current23->FUN_008866f0(DAT_01173c28);
+    current23->NiD3DPass_SetVertexShader(DAT_01173c28);
     current23->FUN_00886650(DAT_011738f8);
     current23->setState(27, 0, true);
     current23->setState(15, 0, true);
@@ -1339,34 +1340,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174084);
     RenderPass* current24 = pass.p;
     if (current24->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current24->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current24->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current24->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current24->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current24->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current24->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current24->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current24->FUN_00888d30(7, stage.p);
     }
-    current24->FUN_008866f0(DAT_01173c2c);
+    current24->NiD3DPass_SetVertexShader(DAT_01173c2c);
     current24->FUN_00886650(DAT_011738fc);
     current24->setState(27, 0, true);
     current24->setState(15, 0, true);
@@ -1381,34 +1382,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174088);
     RenderPass* current25 = pass.p;
     if (current25->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current25->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current25->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current25->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current25->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current25->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current25->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current25->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current25->FUN_00888d30(7, stage.p);
     }
-    current25->FUN_008866f0(DAT_01173c2c);
+    current25->NiD3DPass_SetVertexShader(DAT_01173c2c);
     current25->FUN_00886650(DAT_01173900);
     current25->setState(27, 0, true);
     current25->setState(15, 0, true);
@@ -1423,34 +1424,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174090);
     RenderPass* current26 = pass.p;
     if (current26->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current26->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current26->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current26->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current26->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current26->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current26->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current26->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current26->FUN_00888d30(7, stage.p);
     }
-    current26->FUN_008866f0(DAT_01173c30);
+    current26->NiD3DPass_SetVertexShader(DAT_01173c30);
     current26->FUN_00886650(DAT_011738fc);
     current26->setState(27, 0, true);
     current26->setState(15, 0, true);
@@ -1465,34 +1466,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174094);
     RenderPass* current27 = pass.p;
     if (current27->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current27->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current27->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current27->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current27->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current27->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current27->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current27->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current27->FUN_00888d30(7, stage.p);
     }
-    current27->FUN_008866f0(DAT_01173c30);
+    current27->NiD3DPass_SetVertexShader(DAT_01173c30);
     current27->FUN_00886650(DAT_01173900);
     current27->setState(27, 0, true);
     current27->setState(15, 0, true);
@@ -1507,34 +1508,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_0117409c);
     RenderPass* current28 = pass.p;
     if (current28->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current28->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current28->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current28->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current28->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current28->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current28->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current28->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current28->FUN_00888d30(7, stage.p);
     }
-    current28->FUN_008866f0(DAT_01173c34);
+    current28->NiD3DPass_SetVertexShader(DAT_01173c34);
     current28->FUN_00886650(DAT_01173904);
     current28->setState(27, 0, true);
     current28->setState(15, 0, true);
@@ -1549,34 +1550,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740a0);
     RenderPass* current29 = pass.p;
     if (current29->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current29->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current29->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current29->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current29->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current29->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current29->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current29->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current29->FUN_00888d30(7, stage.p);
     }
-    current29->FUN_008866f0(DAT_01173c38);
+    current29->NiD3DPass_SetVertexShader(DAT_01173c38);
     current29->FUN_00886650(DAT_01173908);
     DAT_01172d28 = 0x80380;
     DAT_01172148 = 0x13c;
@@ -1586,34 +1587,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740a4);
     RenderPass* current30 = pass.p;
     if (current30->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current30->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current30->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current30->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current30->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current30->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current30->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current30->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current30->FUN_00888d30(7, stage.p);
     }
-    current30->FUN_008866f0(DAT_01173c34);
+    current30->NiD3DPass_SetVertexShader(DAT_01173c34);
     current30->FUN_00886650(DAT_0117390c);
     current30->setState(27, 0, true);
     current30->setState(15, 0, true);
@@ -1628,34 +1629,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740ac);
     RenderPass* current31 = pass.p;
     if (current31->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current31->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current31->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current31->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current31->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current31->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current31->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current31->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current31->FUN_00888d30(7, stage.p);
     }
-    current31->FUN_008866f0(DAT_01173c3c);
+    current31->NiD3DPass_SetVertexShader(DAT_01173c3c);
     current31->FUN_00886650(DAT_01173904);
     current31->setState(27, 0, true);
     current31->setState(15, 0, true);
@@ -1670,34 +1671,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740b0);
     RenderPass* current32 = pass.p;
     if (current32->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current32->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current32->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current32->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current32->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current32->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current32->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current32->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current32->FUN_00888d30(7, stage.p);
     }
-    current32->FUN_008866f0(DAT_01173c3c);
+    current32->NiD3DPass_SetVertexShader(DAT_01173c3c);
     current32->FUN_00886650(DAT_0117390c);
     current32->setState(27, 0, true);
     current32->setState(15, 0, true);
@@ -1712,34 +1713,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740b8);
     RenderPass* current33 = pass.p;
     if (current33->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current33->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current33->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current33->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current33->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current33->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current33->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current33->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current33->FUN_00888d30(7, stage.p);
     }
-    current33->FUN_008866f0(DAT_01173c40);
+    current33->NiD3DPass_SetVertexShader(DAT_01173c40);
     current33->FUN_00886650(DAT_01173910);
     current33->setState(27, 0, true);
     current33->setState(15, 0, true);
@@ -1754,34 +1755,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740bc);
     RenderPass* current34 = pass.p;
     if (current34->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current34->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current34->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current34->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current34->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current34->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current34->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current34->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current34->FUN_00888d30(7, stage.p);
     }
-    current34->FUN_008866f0(DAT_01173c44);
+    current34->NiD3DPass_SetVertexShader(DAT_01173c44);
     current34->FUN_00886650(DAT_01173914);
     DAT_01172d44 = 0x80780;
     DAT_01172164 = 0x13c;
@@ -1791,34 +1792,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740c0);
     RenderPass* current35 = pass.p;
     if (current35->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current35->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current35->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current35->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current35->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current35->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current35->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current35->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current35->FUN_00888d30(7, stage.p);
     }
-    current35->FUN_008866f0(DAT_01173c40);
+    current35->NiD3DPass_SetVertexShader(DAT_01173c40);
     current35->FUN_00886650(DAT_01173918);
     current35->setState(27, 0, true);
     current35->setState(15, 0, true);
@@ -1833,34 +1834,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740c8);
     RenderPass* current36 = pass.p;
     if (current36->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current36->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current36->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current36->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current36->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current36->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current36->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current36->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current36->FUN_00888d30(7, stage.p);
     }
-    current36->FUN_008866f0(DAT_01173c48);
+    current36->NiD3DPass_SetVertexShader(DAT_01173c48);
     current36->FUN_00886650(DAT_01173910);
     current36->setState(27, 0, true);
     current36->setState(15, 0, true);
@@ -1875,34 +1876,34 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_011740cc);
     RenderPass* current37 = pass.p;
     if (current37->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current37->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current37->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current37->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current37->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current37->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current37->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current37->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current37->FUN_00888d30(7, stage.p);
     }
-    current37->FUN_008866f0(DAT_01173c48);
+    current37->NiD3DPass_SetVertexShader(DAT_01173c48);
     current37->FUN_00886650(DAT_01173918);
     current37->setState(27, 0, true);
     current37->setState(15, 0, true);
@@ -1917,30 +1918,30 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_0117463c);
     RenderPass* current38 = pass.p;
     if (current38->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current38->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current38->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current38->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current38->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current38->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current38->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current38->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current38->FUN_00888d30(7, stage.p);
     }
@@ -1948,7 +1949,7 @@ void __cdecl FUN_00b72650() {
         current38->stages->last->FUN_0088f0b0(false);
     else
         current38->stages->last->FUN_0088f0b0(true);
-    current38->FUN_008866f0(DAT_01173d40);
+    current38->NiD3DPass_SetVertexShader(DAT_01173d40);
     if (DAT_0116efa0 == 3) {
         void* selected38Index = DAT_01173ae8[DAT_0116f27c].shader;
         current38->FUN_00886650(selected38Index);
@@ -1969,30 +1970,30 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174640);
     RenderPass* current39 = pass.p;
     if (current39->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current39->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current39->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current39->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current39->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current39->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current39->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current39->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current39->FUN_00888d30(7, stage.p);
     }
@@ -2000,7 +2001,7 @@ void __cdecl FUN_00b72650() {
         current39->stages->last->FUN_0088f0b0(false);
     else
         current39->stages->last->FUN_0088f0b0(true);
-    current39->FUN_008866f0(DAT_01173d44);
+    current39->NiD3DPass_SetVertexShader(DAT_01173d44);
     if (DAT_0116efa0 == 3) {
         void* selected39Index = DAT_01173ae8[DAT_0116f27c].shader;
         current39->FUN_00886650(selected39Index);
@@ -2021,31 +2022,31 @@ void __cdecl FUN_00b72650() {
     pass.FUN_00888ea0(DAT_01174644);
     RenderPass* current40 = pass.p;
     if (current40->stageCount < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current40->FUN_00888d30(0, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current40->FUN_00888d30(1, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current40->FUN_00888d30(2, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current40->FUN_00888d30(3, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current40->FUN_00888d30(4, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current40->FUN_00888d30(5, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         stage.p->FUN_0088f050(false);
         current40->FUN_00888d30(6, stage.p);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current40->FUN_00888d30(7, stage.p);
     }
@@ -2053,7 +2054,7 @@ void __cdecl FUN_00b72650() {
         current40->stages->last->FUN_0088f0b0(false);
     else
         current40->stages->last->FUN_0088f0b0(true);
-    current40->FUN_008866f0(DAT_01173d48);
+    current40->NiD3DPass_SetVertexShader(DAT_01173d48);
     if (DAT_0116efa0 == 3) {
         void* selected40Index = DAT_01173ae8[DAT_0116f27c].shader;
         current40->FUN_00886650(selected40Index);
@@ -2183,8 +2184,8 @@ struct CacheEntryView {
  unsigned unk100;
 char data[1];
 };
-class ShaderBufferCollection {public: ShaderBufferRecord* Get(const char*); void FUN_00b02550(const char*,const char*,unsigned); void Add(const char* n,const char* d,unsigned z){ FUN_00b02550(n,d,z); } };
-class Heap {public: void* Allocate(unsigned); void FUN_0086ba60(void*); void Deallocate(void* p){ FUN_0086ba60(p); }};
+class ShaderBufferCollection {public: ShaderBufferRecord* Get(const char*); void ShaderBufferCreator_Add(const char*,const char*,unsigned); void Add(const char* n,const char* d,unsigned z){ ShaderBufferCreator_Add(n,d,z); } };
+class Heap {public: void* Allocate(unsigned); void MemoryManager_Deallocate(void*); void Deallocate(void* p){ MemoryManager_Deallocate(p); }};
 extern Heap DAT_01090a78;
 struct VertexDevice {
  virtual void __stdcall Method0();
@@ -2525,20 +2526,20 @@ extern const char DAT_00ea3300[];
 extern const char DAT_00ea3304[];
 extern const char DAT_00ea3338[];
 void __cdecl FUN_00b62d40(char*,const char*,const char*,const char*);
-bool __cdecl FUN_00bc77c0(const char*,_FILETIME&,unsigned);
-VertexShaderFile* __cdecl FUN_00bc7fc0(const char*,NiFile::OpenMode,unsigned,unsigned);
+bool __cdecl FileFinder_GetFileTime(const char*,_FILETIME&,unsigned);
+VertexShaderFile* __cdecl FileFinder_GetFile(const char*,NiFile::OpenMode,unsigned,unsigned);
 namespace FileFinder {
- inline bool GetFileTime(const char* p,_FILETIME& t,unsigned f){return FUN_00bc77c0(p,t,f);}
- inline VertexShaderFile* GetFile(const char* p,NiFile::OpenMode m,unsigned b,unsigned f){return FUN_00bc7fc0(p,m,b,f);}
+ inline bool GetFileTime(const char* p,_FILETIME& t,unsigned f){return FileFinder_GetFileTime(p,t,f);}
+ inline VertexShaderFile* GetFile(const char* p,NiFile::OpenMode m,unsigned b,unsigned f){return FileFinder_GetFile(p,m,b,f);}
 }
 inline bool StringsEqual(const char* a,const char* b) { if(a == b) return true; if(!a) return !b || !*b; if(!b) return !*a; return strcmp(a,b)==0; }
 inline bool IsEmptyDirectory(const char* p){return StringsEqual(0,p);}
 int __cdecl FUN_00403230(char*,unsigned,const char*,...);
-void __cdecl FUN_00bcb0e0(const char*);
+void __cdecl ArchiveManager_InvalidateFile(const char*);
 inline void Cat(char* d, unsigned n, const char* s) { strcat_s(d, n, s); }
 // pdb: BSShader::CompileVertexShaderHLSL | BSShader.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apFilename, apMacro, apTarget, apCacheName
-NiD3DVertexShader* __stdcall FUN_00b62f60(const char* source, _D3DXMACRO* macros, const char* profile,
+NiD3DVertexShader* __stdcall BSShader_CompileVertexShaderHLSL(const char* source, _D3DXMACRO* macros, const char* profile,
                                      const char* shaderName)
 {
     ShaderBufferRecord* pCacheEntry = 0;
@@ -2678,7 +2679,7 @@ NiD3DVertexShader* __stdcall FUN_00b62f60(const char* source, _D3DXMACRO* macros
                 bytecodeSize = pCompiledShader->GetBufferSize();
                 fwrite(pCompiledShader->GetBufferPointer(), bytecodeSize, 1, pOutputFile);
                 fclose(pOutputFile);
-                FUN_00bcb0e0(cachePath);
+                ArchiveManager_InvalidateFile(cachePath);
             }
             else
             {
@@ -2756,7 +2757,7 @@ failure:
 }
 
 // @f3 0x00b69ec0
-// Proposed name (inferred, medium confidence): ShadowLightShader::PresetTexturePasses_1x
+// name: inferred, medium confidence: ShadowLightShader::PresetTexturePasses_1x
 namespace f3_00b69ec0 {
 struct RefObject
 {
@@ -2784,7 +2785,7 @@ struct ShaderRefPointer
 };
 struct RenderStateBlock
 {
-    void FUN_008905a0(unsigned int, unsigned int, bool);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int, unsigned int, bool);
 };
 RenderStateBlock* FUN_00890750();
 struct ShaderStage
@@ -2833,7 +2834,7 @@ struct ShaderStagePointer
             object->Release();
     }
 };
-void FUN_0088ff50(ShaderStagePointer*);
+void NiD3DTextureStage_CreateNewStage(ShaderStagePointer*);
 void FUN_00b62c70(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
 struct ShaderPass
 {
@@ -2867,7 +2868,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
@@ -2884,14 +2885,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->FUN_00888c10();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->FUN_00888c10();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -2937,130 +2938,130 @@ extern unsigned int DAT_01172f3c;
 extern unsigned int DAT_01172f40;
 extern unsigned int DAT_01172f48;
 // @fnv 0x00be7f40
-void FUN_00b69ec0()
+void ShadowLightShader_PresetTexturePasses_1x()
 {
     ShaderPassPointer pass;
     ShaderStagePointer stage;
     pass = DAT_011742a0;
     if (pass->Count() < 1)
     {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
     pass->vertexShader = DAT_01173b1c;
     pass->pixelShader = DAT_011737d4;
-    pass->GetState()->FUN_008905a0(19, 9, 1);
-    pass->GetState()->FUN_008905a0(20, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(19, 9, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(20, 1, 1);
     DAT_01172f28 = 0;
     DAT_01172348 = 0;
     pass = DAT_011742a4;
     if (pass->Count() < 3)
     {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 1, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 2, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
     pass->vertexShader = DAT_01173b24;
     pass->pixelShader = DAT_011737dc;
-    pass->GetState()->FUN_008905a0(19, 9, 1);
-    pass->GetState()->FUN_008905a0(20, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(19, 9, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(20, 1, 1);
     DAT_01172f2c = 0;
     DAT_0117234c = 0;
     pass = DAT_011742a8;
     if (pass->Count() < 2)
     {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 1, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
     pass->vertexShader = DAT_01173b20;
     pass->pixelShader = DAT_011737e0;
-    pass->GetState()->FUN_008905a0(19, 9, 1);
-    pass->GetState()->FUN_008905a0(20, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(19, 9, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(20, 1, 1);
     DAT_01172f30 = 0;
     DAT_01172350 = 16;
     pass = DAT_011742ac;
     if (pass->Count() < 1)
     {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
     pass->vertexShader = DAT_01173b98;
     pass->pixelShader = DAT_011737d4;
-    pass->GetState()->FUN_008905a0(19, 9, 1);
-    pass->GetState()->FUN_008905a0(20, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(19, 9, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(20, 1, 1);
     DAT_01172f34 = 2048;
     DAT_01172354 = 0;
     pass = DAT_011742b0;
     if (pass->Count() < 1)
     {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
     pass->vertexShader = DAT_01173b20;
     pass->pixelShader = DAT_011737d8;
-    pass->GetState()->FUN_008905a0(19, 9, 1);
-    pass->GetState()->FUN_008905a0(20, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(19, 9, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(20, 1, 1);
     DAT_01172f38 = 0;
     DAT_01172358 = 0;
     pass = DAT_011742b4;
     if (pass->Count() < 1)
     {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
     pass->vertexShader = DAT_01173b9c;
     pass->pixelShader = DAT_011737d8;
-    pass->GetState()->FUN_008905a0(19, 9, 1);
-    pass->GetState()->FUN_008905a0(20, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(19, 9, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(20, 1, 1);
     DAT_01172f3c = 2048;
     DAT_0117235c = 0;
     pass = DAT_011742b8;
     if (pass->Count() < 3)
     {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 1, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 2, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
     pass->vertexShader = DAT_01173ba0;
     pass->pixelShader = DAT_011737dc;
-    pass->GetState()->FUN_008905a0(19, 9, 1);
-    pass->GetState()->FUN_008905a0(20, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(19, 9, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(20, 1, 1);
     DAT_01172f40 = 2048;
     DAT_01172360 = 0;
     pass = DAT_011742c0;
     if (pass->Count() < 2)
     {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 1, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
     pass->vertexShader = DAT_01173b9c;
     pass->pixelShader = DAT_011737e0;
-    pass->GetState()->FUN_008905a0(19, 9, 1);
-    pass->GetState()->FUN_008905a0(20, 1, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(19, 9, 1);
+    pass->GetState()->NiD3DRenderStateGroup_SetRenderState(20, 1, 1);
     DAT_01172f48 = 2048;
     DAT_01172368 = 16;
 }
@@ -3068,6 +3069,7 @@ void FUN_00b69ec0()
 }
 
 // @f3 0x00b7de40
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3_0206 {
 struct NiRefObject0206
 {
@@ -3113,7 +3115,7 @@ struct StageReturn
             FUN_0088fe30();
     }
 };
-void FUN_0088ff50(StageReturn*& rpkStage);
+void NiD3DTextureStage_CreateNewStage(StageReturn*& rpkStage);
 void FUN_00b62c70(StageReturn* pkStage, unsigned int uiIndex, unsigned int ui, unsigned int uiB,
                         unsigned int uiC);
 
@@ -3131,7 +3133,7 @@ struct StagePtr_bfbf60
 
 struct RenderStateGroup_bfbf60
 {
-    void FUN_008905a0(unsigned int uiState, unsigned int uiValue, bool bSave);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int uiState, unsigned int uiValue, bool bSave);
 };
 RenderStateGroup_bfbf60* FUN_00890750();
 
@@ -3168,7 +3170,7 @@ struct Pass_bfbf60
     unsigned int m_uiUnk60;
     unsigned int m_uiRefCount;
 
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int uiStage, StageReturn* pkStage);
     void IncRefCount()
     {
@@ -3177,7 +3179,7 @@ struct Pass_bfbf60
     void DecRefCount()
     {
         if (--m_uiRefCount == 0)
-            FUN_00888c10();
+            NiD3DPass_ReturnPassToPool();
     }
     RenderStateGroup_bfbf60* GetRenderStateGroup()
     {
@@ -3210,7 +3212,7 @@ extern unsigned int DAT_0116f334;
 // For each of four global passes, fills missing stages, assigns shader programs, sets render states and writes per-pass constants.
 // @fnv 0x00bfbf60
 // pdb: ShadowLightShader::PresetEnvMapPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, uconst, low
-void FUN_00b7de40()
+void ShadowLightShader_PresetEnvMapPasses_2x()
 {
     NiPointer<Pass_bfbf60> spRenderPass;
     StagePtr_bfbf60 spStage;
@@ -3219,94 +3221,94 @@ void FUN_00b7de40()
     unsigned int uiStageCount = spRenderPass->m_uiNumberOfStages;
     if (uiStageCount < 4)
     {
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 0, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 1, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 2, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
     }
     spRenderPass->m_spVertexShaderObject = DAT_01173ca4;
     spRenderPass->m_spPixelShaderObject = DAT_0117396c;
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x1b, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x13, 2, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x14, 2, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xf, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(7, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x17, 3, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xe, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x1b, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x13, 2, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x14, 2, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xf, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(7, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x17, 3, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xe, 0, true);
     DAT_01173320 = 0x704;
     DAT_01172740 = 0x24;
 
     spRenderPass = DAT_0117469c;
     if (spRenderPass->m_uiNumberOfStages < 4)
     {
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 0, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 1, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 2, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
     }
     spRenderPass->m_spVertexShaderObject = DAT_01173ca8;
     spRenderPass->m_spPixelShaderObject = DAT_0117396c;
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x1b, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x13, 2, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x14, 2, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xf, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(7, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x17, 3, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xe, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x1b, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x13, 2, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x14, 2, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xf, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(7, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x17, 3, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xe, 0, true);
     DAT_01173324 = 0x2f00;
     DAT_01172744 = 0x24;
 
     spRenderPass = DAT_011746a0;
     if (spRenderPass->m_uiNumberOfStages < 4)
     {
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 0, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 1, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 2, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
     }
     spRenderPass->m_spVertexShaderObject = DAT_01173ca4;
     spRenderPass->m_spPixelShaderObject = DAT_01173970;
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x1b, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x13, 2, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x14, 2, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xf, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(7, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x17, 3, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xe, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x1b, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x13, 2, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x14, 2, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xf, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(7, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x17, 3, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xe, 0, true);
     DAT_01173328 = 0x704;
     DAT_01172748 = 0x24;
 
     spRenderPass = DAT_011746a4;
     if (spRenderPass->m_uiNumberOfStages < 2)
     {
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 0, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        FUN_0088ff50(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 1, 1, 2, 1);
         spStage.m_pObject->m_uiUnk08 = DAT_0116f334;
         spStage.m_pObject->m_uiUnk0c = 1;
@@ -3314,13 +3316,13 @@ void FUN_00b7de40()
     }
     spRenderPass->m_spVertexShaderObject = DAT_01173cac;
     spRenderPass->m_spPixelShaderObject = DAT_01173974;
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x1b, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x13, 2, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x14, 2, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xf, 0, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(7, 1, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0x17, 3, true);
-    spRenderPass->GetRenderStateGroup()->FUN_008905a0(0xe, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x1b, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x13, 2, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x14, 2, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xf, 0, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(7, 1, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0x17, 3, true);
+    spRenderPass->GetRenderStateGroup()->NiD3DRenderStateGroup_SetRenderState(0xe, 0, true);
     DAT_0117332c = 0x40704;
     DAT_0117274c = 0x2c;
 }
@@ -3329,7 +3331,7 @@ void FUN_00b7de40()
 // @f3 0x00b60490
 namespace fo3_b60490 {
 struct NiGeometry; struct ShadowSceneLight;
-struct BSShaderProperty { struct ShaderPassList { void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); }; };
+struct BSShaderProperty { struct ShaderPassList { void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); }; };
 struct SelectColor
 {
     float r, g, b;
@@ -3454,7 +3456,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 255, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 255, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3465,7 +3467,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 268, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 268, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3479,7 +3481,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 259, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 259, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3490,7 +3492,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 271, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 271, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3508,7 +3510,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                 {
                     if (type == 1)
                     {
-                        passes->FUN_00b2c0b0(geom, 256, true, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 256, true, 1, light, 0, 0, 0);
                     }
                     else
                     {
@@ -3519,7 +3521,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                 {
                     if (type == 1)
                     {
-                        passes->FUN_00b2c0b0(geom, 269, true, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 269, true, 1, light, 0, 0, 0);
                     }
                     else
                     {
@@ -3548,12 +3550,12 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                                                          ->FUN_00914730(DAT_0108f450)) &&
                                             !(prop->alpha < 1.0f) && prop->FUN_00468ec0(37))
                                         {
-                                            passes->FUN_00b2c0b0(geom, (prop->FUN_00468ec0(34) ? 253 : 252), true, 1, light, 0,
+                                            passes->BSShaderProperty_RenderPassArray_Add(geom, (prop->FUN_00468ec0(34) ? 253 : 252), true, 1, light, 0,
                                                         0, 0);
                                         }
                                         else
                                         {
-                                            passes->FUN_00b2c0b0(geom, 251, true, 1, light, 0, 0, 0);
+                                            passes->BSShaderProperty_RenderPassArray_Add(geom, 251, true, 1, light, 0, 0, 0);
                                         }
                                     }
                                     else
@@ -3565,7 +3567,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                                 {
                                     if (type == 1)
                                     {
-                                        passes->FUN_00b2c0b0(geom, 260, true, 1, light, 0, 0, 0);
+                                        passes->BSShaderProperty_RenderPassArray_Add(geom, 260, true, 1, light, 0, 0, 0);
                                     }
                                     else
                                     {
@@ -3579,7 +3581,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                                 {
                                     if (type == 1)
                                     {
-                                        passes->FUN_00b2c0b0(geom, 565, true, 1, light, 0, 0, 0);
+                                        passes->BSShaderProperty_RenderPassArray_Add(geom, 565, true, 1, light, 0, 0, 0);
                                     }
                                     else
                                     {
@@ -3590,7 +3592,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                                 {
                                     if (type == 1)
                                     {
-                                        passes->FUN_00b2c0b0(geom, 264, true, 1, light, 0, 0, 0);
+                                        passes->BSShaderProperty_RenderPassArray_Add(geom, 264, true, 1, light, 0, 0, 0);
                                     }
                                     else
                                     {
@@ -3607,7 +3609,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                                 {
                                     if (type == 1)
                                     {
-                                        passes->FUN_00b2c0b0(geom, 266, true, 1, light, 0, 0, 0);
+                                        passes->BSShaderProperty_RenderPassArray_Add(geom, 266, true, 1, light, 0, 0, 0);
                                     }
                                     else
                                     {
@@ -3618,7 +3620,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                                 {
                                     if (type == 1)
                                     {
-                                        passes->FUN_00b2c0b0(geom, 272, true, 1, light, 0, 0, 0);
+                                        passes->BSShaderProperty_RenderPassArray_Add(geom, 272, true, 1, light, 0, 0, 0);
                                     }
                                     else
                                     {
@@ -3630,7 +3632,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                             {
                                 if (type == 1)
                                 {
-                                    passes->FUN_00b2c0b0(geom, 276, true, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 276, true, 1, light, 0, 0, 0);
                                 }
                                 else
                                 {
@@ -3645,7 +3647,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                         {
                             if (type == 1)
                             {
-                                passes->FUN_00b2c0b0(geom, 254, true, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 254, true, 1, light, 0, 0, 0);
                             }
                             else
                             {
@@ -3656,7 +3658,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                         {
                             if (type == 1)
                             {
-                                passes->FUN_00b2c0b0(geom, 267, true, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 267, true, 1, light, 0, 0, 0);
                             }
                             else
                             {
@@ -3678,11 +3680,11 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                                  (mat->externalColor ? mat->externalColor : &mat->color)->FUN_00914730(DAT_0108f450)) &&
                                 prop->FUN_00468ec0(37) && !(prop->otherAlpha < 1.0f))
                             {
-                                passes->FUN_00b2c0b0(geom, 258, true, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 258, true, 1, light, 0, 0, 0);
                             }
                             else
                             {
-                                passes->FUN_00b2c0b0(geom, 257, true, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 257, true, 1, light, 0, 0, 0);
                             }
                         }
                         else
@@ -3694,7 +3696,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 270, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 270, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3715,7 +3717,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                 {
                     if (type == 1)
                     {
-                        passes->FUN_00b2c0b0(geom, 262, true, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 262, true, 1, light, 0, 0, 0);
                     }
                     else
                     {
@@ -3726,7 +3728,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                 {
                     if (type == 1)
                     {
-                        passes->FUN_00b2c0b0(geom, 274, true, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 274, true, 1, light, 0, 0, 0);
                     }
                     else
                     {
@@ -3743,7 +3745,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                 {
                     if (type == 1)
                     {
-                        passes->FUN_00b2c0b0(geom, 263, true, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 263, true, 1, light, 0, 0, 0);
                     }
                     else
                     {
@@ -3754,7 +3756,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                 {
                     if (type == 1)
                     {
-                        passes->FUN_00b2c0b0(geom, 275, true, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 275, true, 1, light, 0, 0, 0);
                     }
                     else
                     {
@@ -3770,7 +3772,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 261, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 261, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3781,7 +3783,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 265, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 265, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3795,7 +3797,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 273, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 273, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3806,7 +3808,7 @@ int SelectShader::FUN_00b60490(NiGeometry* geom, ShadowSceneLight* light, unsign
                     {
                         if (type == 1)
                         {
-                            passes->FUN_00b2c0b0(geom, 277, true, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 277, true, 1, light, 0, 0, 0);
                         }
                         else
                         {
@@ -3961,7 +3963,7 @@ struct Light98
 };
 struct Passes98
 {
-    void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, Light98*, Light98*, Light98*, Light98*);
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, Light98*, Light98*, Light98*, Light98*);
 };
 struct Shader98
 {
@@ -3983,7 +3985,7 @@ struct Shader98
     Passes98* passes;
     int FUN_00b611d0(NiGeometry*, Light98*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool, bool);
 };
-// If the light's color differs from DAT_0108f450, picks a pass id from the flag combination and either runs FUN_00b2c0b0 or increments *count, then clears *out.
+// If the light's color differs from DAT_0108f450, picks a pass id from the flag combination and either runs BSShaderProperty_RenderPassArray_Add or increments *count, then clears *out.
 // Adapted from the compiled FNV compatibility overlay, recovery:9049.
 // pdb: BSShaderPPLightingProperty::AddSpecularPass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apGeom, apLight, asCount, abUpdateList, abFirst, abSkinned, abMultitexture, abProjShadow, abParallax, abTreeBranch, abHair
@@ -4006,14 +4008,14 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                             if (!flagD)
                             {
                                 if (mode == 1)
-                                    passes->FUN_00b2c0b0(geom, 346, *out, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 346, *out, 1, light, 0, 0, 0);
                                 else
                                     ++*count;
                             }
                             else
                             {
                                 if (mode == 1)
-                                    passes->FUN_00b2c0b0(geom, 347, *out, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 347, *out, 1, light, 0, 0, 0);
                                 else
                                     ++*count;
                             }
@@ -4021,7 +4023,7 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                         else
                         {
                             if (mode == 1)
-                                passes->FUN_00b2c0b0(geom, 351, *out, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 351, *out, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -4033,14 +4035,14 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                             if (!flagD)
                             {
                                 if (mode == 1)
-                                    passes->FUN_00b2c0b0(geom, 352, *out, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 352, *out, 1, light, 0, 0, 0);
                                 else
                                     ++*count;
                             }
                             else
                             {
                                 if (mode == 1)
-                                    passes->FUN_00b2c0b0(geom, 353, *out, 1, light, 0, 0, 0);
+                                    passes->BSShaderProperty_RenderPassArray_Add(geom, 353, *out, 1, light, 0, 0, 0);
                                 else
                                     ++*count;
                             }
@@ -4048,7 +4050,7 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                         else
                         {
                             if (mode == 1)
-                                passes->FUN_00b2c0b0(geom, 357, *out, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 357, *out, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -4059,14 +4061,14 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                     if (!flagA)
                     {
                         if (mode == 1)
-                            passes->FUN_00b2c0b0(geom, 348, *out, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 348, *out, 1, light, 0, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (mode == 1)
-                            passes->FUN_00b2c0b0(geom, 354, *out, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 354, *out, 1, light, 0, 0, 0);
                         else
                             ++*count;
                     }
@@ -4081,14 +4083,14 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                         if (!flagD)
                         {
                             if (mode == 1)
-                                passes->FUN_00b2c0b0(geom, 358, *out, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 358, *out, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (mode == 1)
-                                passes->FUN_00b2c0b0(geom, 359, *out, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 359, *out, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -4096,7 +4098,7 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                     else
                     {
                         if (mode == 1)
-                            passes->FUN_00b2c0b0(geom, 363, *out, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 363, *out, 1, light, 0, 0, 0);
                         else
                             ++*count;
                     }
@@ -4104,7 +4106,7 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                 else
                 {
                     if (mode == 1)
-                        passes->FUN_00b2c0b0(geom, 360, *out, 1, light, 0, 0, 0);
+                        passes->BSShaderProperty_RenderPassArray_Add(geom, 360, *out, 1, light, 0, 0, 0);
                     else
                         ++*count;
                 }
@@ -4121,14 +4123,14 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                         if (!flagD)
                         {
                             if (mode == 1)
-                                passes->FUN_00b2c0b0(geom, 349, *out, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 349, *out, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (mode == 1)
-                                passes->FUN_00b2c0b0(geom, 350, *out, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 350, *out, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -4138,14 +4140,14 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                         if (!flagD)
                         {
                             if (mode == 1)
-                                passes->FUN_00b2c0b0(geom, 355, *out, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 355, *out, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
                         else
                         {
                             if (mode == 1)
-                                passes->FUN_00b2c0b0(geom, 356, *out, 1, light, 0, 0, 0);
+                                passes->BSShaderProperty_RenderPassArray_Add(geom, 356, *out, 1, light, 0, 0, 0);
                             else
                                 ++*count;
                         }
@@ -4159,14 +4161,14 @@ int Shader98::FUN_00b611d0(NiGeometry* geom, Light98* light, unsigned short* cou
                     if (!flagD)
                     {
                         if (mode == 1)
-                            passes->FUN_00b2c0b0(geom, 361, *out, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 361, *out, 1, light, 0, 0, 0);
                         else
                             ++*count;
                     }
                     else
                     {
                         if (mode == 1)
-                            passes->FUN_00b2c0b0(geom, 362, *out, 1, light, 0, 0, 0);
+                            passes->BSShaderProperty_RenderPassArray_Add(geom, 362, *out, 1, light, 0, 0, 0);
                         else
                             ++*count;
                     }
@@ -4185,7 +4187,7 @@ struct Vec91
 {
     float x, y, z;
     bool FUN_00914730(const Vec91&);
-    bool FUN_00914770(const Vec91&);
+    bool NiPoint3_OperatorNotEquals(const Vec91&);
 };
 extern Vec91 DAT_0108f450;
 extern bool DAT_01067b4d;
@@ -4419,7 +4421,7 @@ struct Pass91
     unsigned char unk08, count, capacity, unk0b;
     Light91** lights;
     void FUN_00b2ae20();
-    void FUN_00b2adf0(unsigned int);
+    void BSShaderProperty_RenderPass_AllocateLightArray(unsigned int);
 };
 struct Passes91
 {
@@ -4427,7 +4429,7 @@ struct Passes91
     Pass91** entries;
     int unk08, unk0c;
     unsigned int size;
-    void FUN_00b2c0b0(Geometry91*, unsigned short, bool, unsigned char, Light91*, Light91*, Light91*, Light91*);
+    void BSShaderProperty_RenderPassArray_Add(Geometry91*, unsigned short, bool, unsigned char, Light91*, Light91*, Light91*, Light91*);
 };
 struct Shader91
 {
@@ -4448,7 +4450,7 @@ struct Shader91
     int unk38;
     Passes91* passes;
     unsigned char FUN_00af3490();
-    Light91* FUN_00af32e0(void*&);
+    Light91* BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(void*&);
     Light91* FUN_00af33d0(void*&);
     bool FUN_00468ec0(int);
     Pass91* FUN_00b60c70(Geometry91*, Light91*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool);
@@ -4463,11 +4465,11 @@ Pass91* Shader91::FUN_00b60c70(Geometry91* geometry, Light91* light, unsigned sh
     Pass91* pass = 0;
     if (mode)
     {
-        passes->FUN_00b2c0b0(geometry, 0, true, 0, 0, 0, 0, 0);
+        passes->BSShaderProperty_RenderPassArray_Add(geometry, 0, true, 0, 0, 0, 0, 0);
         pass = passes->entries[passes->size - 1];
         pass->capacity = pass->count = FUN_00af3490() + 1;
         pass->FUN_00b2ae20();
-        pass->FUN_00b2adf0(pass->count);
+        pass->BSShaderProperty_RenderPass_AllocateLightArray(pass->count);
         pass->lights[0] = light;
         int lights = pass->count;
         int limit = extra ? 2 : 1;
@@ -4486,7 +4488,7 @@ Pass91* Shader91::FUN_00b60c70(Geometry91* geometry, Light91* light, unsigned sh
         }
         pass->count = lights;
         void* position = 0;
-        Light91* next = FUN_00af32e0(position);
+        Light91* next = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(position);
         int i = 1;
         while (next && i < pass->count)
         {
@@ -4538,7 +4540,7 @@ Pass91* Shader91::FUN_00b60c70(Geometry91* geometry, Light91* light, unsigned sh
                     Flags91* shader = geometry->shader;
                     Alpha91* alpha = geometry->alpha;
                     if (DAT_01067b4d && (!color || color->GetColor().FUN_00914730(DAT_0108f450)) &&
-                        !light->data->color.FUN_00914770(DAT_0108f450) && shader->FUN_00468ec0(37) &&
+                        !light->data->color.NiPoint3_OperatorNotEquals(DAT_0108f450) && shader->FUN_00468ec0(37) &&
                         (!alpha || !alpha->Enabled() || !(shader->GetAlpha() < 1.0f)) && !FUN_00468ec0(7) &&
                         !FUN_00468ec0(21) && !FUN_00468ec0(17) && !shader->FUN_00468ec0(26) &&
                         !shader->FUN_00468ec0(27))
@@ -4574,7 +4576,7 @@ Pass91* Shader91::FUN_00b60c70(Geometry91* geometry, Light91* light, unsigned sh
                 Color91* color = geometry->color;
                 Flags91* shader = geometry->shader;
                 if (DAT_01067b4d && (!color || color->GetColor().FUN_00914730(DAT_0108f450)) &&
-                    !light->data->color.FUN_00914770(DAT_0108f450) && shader->FUN_00468ec0(37) &&
+                    !light->data->color.NiPoint3_OperatorNotEquals(DAT_0108f450) && shader->FUN_00468ec0(37) &&
                     !(shader->GetAlpha() < 1.0f) && !FUN_00468ec0(7) && !FUN_00468ec0(21) && !FUN_00468ec0(17) &&
                     !shader->FUN_00468ec0(26) && !shader->FUN_00468ec0(27))
                     pass->type = 202;
@@ -4676,7 +4678,7 @@ Pass91* Shader91::FUN_00b60c70(Geometry91* geometry, Light91* light, unsigned sh
 namespace f3m_00b600d0 {
 namespace fo3_b600d0 {
 struct NiGeometry; struct ShadowSceneLight;
-struct PassArray { void FUN_00b2c0b0(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); };
+struct PassArray { void BSShaderProperty_RenderPassArray_Add(NiGeometry*, unsigned short, bool, unsigned char, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*, ShadowSceneLight*); };
 struct ShaderPassSelector {
 int unk00;
 int unk04;
@@ -4694,12 +4696,12 @@ int unk30;
 int unk34;
 int unk38;
 PassArray* pPasses;
-int FUN_00b600d0(NiGeometry*,ShadowSceneLight*,ShadowSceneLight*,unsigned short*,unsigned char,bool*,bool,bool,bool,bool);
+int BSShaderPPLightingProperty_AddSpecularPt2Pass_2x(NiGeometry*,ShadowSceneLight*,ShadowSceneLight*,unsigned short*,unsigned char,bool*,bool,bool,bool,bool);
 };
 // @fnv 0x00bdda20
 // pdb: BSShaderPPLightingProperty::AddSpecularPt2Pass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apGeom, apLight, apLight2, asCount, abUpdateList, abFirst, abSkinned, abParallax, abTreeBranch, abHair
-int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0, ShadowSceneLight* light1,
+int ShaderPassSelector::BSShaderPPLightingProperty_AddSpecularPt2Pass_2x(NiGeometry* geom, ShadowSceneLight* light0, ShadowSceneLight* light1,
                                      unsigned short* count, unsigned char type, bool* out, bool a, bool b,
                                      bool d, bool e)
 {
@@ -4713,7 +4715,7 @@ int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0,
                 {
                     if (type == 1)
                     {
-                        ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x16c, *out, 2, light0, light1, 0, 0);
+                        ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x16c, *out, 2, light0, light1, 0, 0);
                     }
                     else
                     {
@@ -4724,7 +4726,7 @@ int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0,
                 {
                     if (type == 1)
                     {
-                        ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x16d, *out, 2, light0, light1, 0, 0);
+                        ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x16d, *out, 2, light0, light1, 0, 0);
                     }
                     else
                     {
@@ -4736,7 +4738,7 @@ int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0,
             {
                 if (type == 1)
                 {
-                    ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x171, *out, 2, light0, light1, 0, 0);
+                    ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x171, *out, 2, light0, light1, 0, 0);
                 }
                 else
                 {
@@ -4748,7 +4750,7 @@ int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0,
         {
             if (type == 1)
             {
-                ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x16e, *out, 2, light0, light1, 0, 0);
+                ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x16e, *out, 2, light0, light1, 0, 0);
             }
             else
             {
@@ -4759,10 +4761,10 @@ int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0,
     else {
         if (!b) {
             if (!e) {
-                if (type == 1) ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x16f, *out, 2, light0, light1, 0, 0);
+                if (type == 1) ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x16f, *out, 2, light0, light1, 0, 0);
                 else ++*count;
             } else {
-                if (type == 1) ((PassArray*)pPasses)->FUN_00b2c0b0(geom, 0x170, *out, 2, light0, light1, 0, 0);
+                if (type == 1) ((PassArray*)pPasses)->BSShaderProperty_RenderPassArray_Add(geom, 0x170, *out, 2, light0, light1, 0, 0);
                 else ++*count;
             }
         }
@@ -4775,13 +4777,14 @@ int ShaderPassSelector::FUN_00b600d0(NiGeometry* geom, ShadowSceneLight* light0,
 }   // namespace f3m_00b600d0
 
 // @f3 0x00b60270
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b60270 {
 namespace fo3_b60270 {
 struct NiGeometry;
 struct ShadowSceneLight;
 struct RPA
 {
-    void FUN_00b2c0b0(NiGeometry* geom, unsigned short pass, bool enabled, unsigned char numLights, ShadowSceneLight* l0,
+    void BSShaderProperty_RenderPassArray_Add(NiGeometry* geom, unsigned short pass, bool enabled, unsigned char numLights, ShadowSceneLight* l0,
              ShadowSceneLight* l1, ShadowSceneLight* l2, ShadowSceneLight* l3);
 };
 struct Shader_bddfb0
@@ -4802,14 +4805,14 @@ struct Shader_bddfb0
     int unk34;
     int unk38;
     RPA* pPasses;
-    int FUN_00b60270(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneLight* l1, ShadowSceneLight* l2,
+    int BSShaderPPLightingProperty_AddSpecularPt3Pass_2x(NiGeometry* geom, ShadowSceneLight* l0, ShadowSceneLight* l1, ShadowSceneLight* l2,
                      unsigned short* count, unsigned char type, bool* out, bool a, bool b, bool c, bool d);
 };
 
 // @fnv 0x00bddfb0
 // pdb: BSShaderPPLightingProperty::AddSpecularPt3Pass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apGeom, apLight, apLight2, apLight3, asCount, abUpdateList, abFirst, abSkinned, abParallax, abTreeBranch, abHair
-int Shader_bddfb0::FUN_00b60270(NiGeometry* geom, ShadowSceneLight* pLight0, ShadowSceneLight* pLight1,
+int Shader_bddfb0::BSShaderPPLightingProperty_AddSpecularPt3Pass_2x(NiGeometry* geom, ShadowSceneLight* pLight0, ShadowSceneLight* pLight1,
                                 ShadowSceneLight* pLight2, unsigned short* count, unsigned char type, bool* out, bool a,
                                 bool b, bool c, bool d)
 {
@@ -4822,14 +4825,14 @@ int Shader_bddfb0::FUN_00b60270(NiGeometry* geom, ShadowSceneLight* pLight0, Sha
                 if (!d)
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geom, 0x172, *out, 3, pLight0, pLight1, pLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x172, *out, 3, pLight0, pLight1, pLight2, 0);
                     else
                         ++*count;
                 }
                 else
                 {
                     if (type == 1)
-                        pPasses->FUN_00b2c0b0(geom, 0x173, *out, 3, pLight0, pLight1, pLight2, 0);
+                        pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x173, *out, 3, pLight0, pLight1, pLight2, 0);
                     else
                         ++*count;
                 }
@@ -4837,7 +4840,7 @@ int Shader_bddfb0::FUN_00b60270(NiGeometry* geom, ShadowSceneLight* pLight0, Sha
             else
             {
                 if (type == 1)
-                    pPasses->FUN_00b2c0b0(geom, 0x177, *out, 3, pLight0, pLight1, pLight2, 0);
+                    pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x177, *out, 3, pLight0, pLight1, pLight2, 0);
                 else
                     ++*count;
             }
@@ -4845,7 +4848,7 @@ int Shader_bddfb0::FUN_00b60270(NiGeometry* geom, ShadowSceneLight* pLight0, Sha
         else
         {
             if (type == 1)
-                pPasses->FUN_00b2c0b0(geom, 0x174, *out, 3, pLight0, pLight1, pLight2, 0);
+                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x174, *out, 3, pLight0, pLight1, pLight2, 0);
             else
                 ++*count;
         }
@@ -4855,14 +4858,14 @@ int Shader_bddfb0::FUN_00b60270(NiGeometry* geom, ShadowSceneLight* pLight0, Sha
         if (!d)
         {
             if (type == 1)
-                pPasses->FUN_00b2c0b0(geom, 0x175, *out, 3, pLight0, pLight1, pLight2, 0);
+                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x175, *out, 3, pLight0, pLight1, pLight2, 0);
             else
                 ++*count;
         }
         else
         {
             if (type == 1)
-                pPasses->FUN_00b2c0b0(geom, 0x176, *out, 3, pLight0, pLight1, pLight2, 0);
+                pPasses->BSShaderProperty_RenderPassArray_Add(geom, 0x176, *out, 3, pLight0, pLight1, pLight2, 0);
             else
                 ++*count;
         }
@@ -4875,6 +4878,7 @@ int Shader_bddfb0::FUN_00b60270(NiGeometry* geom, ShadowSceneLight* pLight0, Sha
 }   // namespace f3m_00b60270
 
 // @f3 0x00b7e740
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b7e740 {
 
 
@@ -4920,7 +4924,7 @@ struct TextureStage {
     void DecRefCount() { --refCount; if (refCount == 0) FUN_0088fe30(); }
 };
 struct RenderStates {
-    void FUN_008905a0(unsigned state, unsigned value, bool save);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned state, unsigned value, bool save);
 };
 extern RenderStates* __cdecl FUN_00890750();
 struct ShaderPass {
@@ -4952,18 +4956,18 @@ struct ShaderPass {
     NiPointer<ShaderObject> vertex;
     unsigned unk60;
     unsigned refCount;
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned index, TextureStage* stage);
-    void FUN_008866f0(ShaderObject* shader);
+    void NiD3DPass_SetVertexShader(ShaderObject* shader);
     void FUN_00886650(ShaderObject* shader);
     void IncRefCount() { ++refCount; }
-    void DecRefCount() { if (--refCount == 0) FUN_00888c10(); }
+    void DecRefCount() { if (--refCount == 0) NiD3DPass_ReturnPassToPool(); }
     void SetState(unsigned state, unsigned value, bool save) {
         if (!states) states = FUN_00890750();
-        states->FUN_008905a0(state, value, save);
+        states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
     }
 };
-extern void __cdecl FUN_0088ff50(NiPointer<TextureStage>& stage);
+extern void __cdecl NiD3DTextureStage_CreateNewStage(NiPointer<TextureStage>& stage);
 extern void __cdecl FUN_00b62c70(TextureStage* stage, unsigned index, unsigned op, unsigned arg, bool enabled);
 extern bool DAT_01067b4c;
 extern unsigned DAT_0116f324;
@@ -5382,16 +5386,16 @@ extern NiPointer<ShaderPass> DAT_01174634;
 extern NiPointer<ShaderPass> DAT_01174638;
 
 // pdb: ShadowLightShader::PresetLandscape_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, uconst, low
-void __cdecl FUN_00b7e740() {
+void __cdecl ShadowLightShader_PresetLandscape_2x() {
     NiPointer<ShaderPass> pass;
     NiPointer<TextureStage> stage;
     // pass DAT_01173fc4
     pass = DAT_01173fc4;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5409,10 +5413,10 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_01174540
     pass = DAT_01174540;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5434,15 +5438,15 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_01174638
     pass = DAT_01174638;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         stage->FUN_0088f050(0);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         stage->FUN_0088f050(0);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         stage->SetTexture(*(DAT_01067b4c ? &DAT_0116f32c : &DAT_0116f330));
         stage->textureEnabled = 1;
@@ -5467,10 +5471,10 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_0117453c
     pass = DAT_0117453c;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5489,10 +5493,10 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_01174548
     pass = DAT_01174548;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5512,10 +5516,10 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_01174534
     pass = DAT_01174534;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5535,10 +5539,10 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_0117454c
     pass = DAT_0117454c;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5559,16 +5563,16 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_01173fc8
     pass = DAT_01173fc8;
     if (pass->GetCount() < 4) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 3, 0, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5587,7 +5591,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174554;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5602,7 +5606,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_0117455c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5617,7 +5621,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174558;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5632,7 +5636,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174560;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5647,7 +5651,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174564;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5662,7 +5666,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_0117456c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5677,7 +5681,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174568;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5692,7 +5696,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174570;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5707,7 +5711,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174574;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5722,7 +5726,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_0117457c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5737,7 +5741,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174578;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5752,7 +5756,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174580;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5767,7 +5771,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174584;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5782,7 +5786,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_0117458c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5797,7 +5801,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174588;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5812,7 +5816,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174590;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5827,7 +5831,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174594;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5842,7 +5846,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_0117459c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5857,7 +5861,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174598;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5872,7 +5876,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745a0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5887,7 +5891,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745a4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5902,7 +5906,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745ac;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5917,7 +5921,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745a8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5932,7 +5936,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745b0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5947,7 +5951,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745b4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5962,7 +5966,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745bc;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5977,7 +5981,7 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745b8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5992,12 +5996,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745c0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173a64);
     DAT_01173248 = 0x370;
     DAT_01172668 = 0xac;
@@ -6007,12 +6011,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745c4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173a68);
     DAT_0117324c = 0x300;
     DAT_0117266c = 0xfac;
@@ -6022,12 +6026,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745cc;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173a70);
     DAT_01173254 = 0x300;
     DAT_01172674 = 0xfac;
@@ -6037,12 +6041,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745c8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173a6c);
     DAT_01173250 = 0x370;
     DAT_01172670 = 0x7ac;
@@ -6052,12 +6056,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745d0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173a74);
     DAT_01173258 = 0x370;
     DAT_01172678 = 0x7ac;
@@ -6067,12 +6071,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745d4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173a78);
     DAT_0117325c = 0x300;
     DAT_0117267c = 0xac;
@@ -6082,12 +6086,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745dc;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173a80);
     DAT_01173264 = 0x300;
     DAT_01172684 = 0xac;
@@ -6097,12 +6101,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745d8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173a7c);
     DAT_01173260 = 0x370;
     DAT_01172680 = 0xac;
@@ -6112,12 +6116,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745e0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173a84);
     DAT_01173268 = 0x370;
     DAT_01172688 = 0xac;
@@ -6127,12 +6131,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745e4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173a88);
     DAT_0117326c = 0x300;
     DAT_0117268c = 0xfac;
@@ -6142,12 +6146,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745ec;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173a90);
     DAT_01173274 = 0x300;
     DAT_01172694 = 0xfac;
@@ -6157,12 +6161,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745e8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173a8c);
     DAT_01173270 = 0x370;
     DAT_01172690 = 0x7ac;
@@ -6172,12 +6176,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745f0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173a94);
     DAT_01173278 = 0x370;
     DAT_01172698 = 0x7ac;
@@ -6187,12 +6191,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745f4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173a98);
     DAT_0117327c = 0x300;
     DAT_0117269c = 0xac;
@@ -6202,12 +6206,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745fc;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173aa0);
     DAT_01173284 = 0x300;
     DAT_011726a4 = 0xac;
@@ -6217,12 +6221,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_011745f8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173a9c);
     DAT_01173280 = 0x370;
     DAT_011726a0 = 0xac;
@@ -6232,12 +6236,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174600;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173aa4);
     DAT_01173288 = 0x370;
     DAT_011726a8 = 0xac;
@@ -6247,12 +6251,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174604;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173aa8);
     DAT_0117328c = 0x300;
     DAT_011726ac = 0xfac;
@@ -6262,12 +6266,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_0117460c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173ab0);
     DAT_01173294 = 0x300;
     DAT_011726b4 = 0xfac;
@@ -6277,12 +6281,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174608;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173aac);
     DAT_01173290 = 0x370;
     DAT_011726b0 = 0x7ac;
@@ -6292,12 +6296,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174608;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173ab4);
     DAT_01173298 = 0x370;
     DAT_011726b8 = 0x7ac;
@@ -6307,12 +6311,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174614;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173ab8);
     DAT_0117329c = 0x300;
     DAT_011726bc = 0xac;
@@ -6322,12 +6326,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_0117461c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173ac0);
     DAT_011732a4 = 0x300;
     DAT_011726c4 = 0xac;
@@ -6337,12 +6341,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174618;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173abc);
     DAT_011732a0 = 0x370;
     DAT_011726c0 = 0xac;
@@ -6352,12 +6356,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174620;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173ac4);
     DAT_011732a8 = 0x370;
     DAT_011726c8 = 0xac;
@@ -6367,12 +6371,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174624;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173ac8);
     DAT_011732ac = 0x300;
     DAT_011726cc = 0xfac;
@@ -6382,12 +6386,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_0117462c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173ad0);
     DAT_011732b4 = 0x300;
     DAT_011726d4 = 0xfac;
@@ -6397,12 +6401,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174628;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173acc);
     DAT_011732b0 = 0x370;
     DAT_011726d0 = 0x7ac;
@@ -6412,12 +6416,12 @@ void __cdecl FUN_00b7e740() {
     pass = DAT_01174630;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            FUN_0088ff50(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
     }
-    pass->FUN_008866f0(DAT_01173d70);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d70);
     pass->FUN_00886650(DAT_01173ad4);
     DAT_011732b8 = 0x370;
     DAT_011726d8 = 0x7ac;
@@ -6425,7 +6429,7 @@ void __cdecl FUN_00b7e740() {
     DAT_01170f18 = 0x84;
     // pass DAT_01174634
     pass = DAT_01174634;
-    pass->FUN_008866f0(DAT_01173d6c);
+    pass->NiD3DPass_SetVertexShader(DAT_01173d6c);
     pass->FUN_00886650(DAT_01173ad8);
     pass->SetState(0x1b, 0, 1);
     pass->SetState(0xf, 0, 1);
@@ -6439,20 +6443,20 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_01174544
     pass = DAT_01174544;
     if (pass->GetCount() < 4) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 3, 0, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
-    pass->FUN_008866f0(DAT_01173cb4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173cb4);
     pass->FUN_00886650(DAT_0117397c);
     pass->SetState(0x1b, 1, 1);
     pass->SetState(0x13, 5, 1);
@@ -6470,19 +6474,19 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_01174538
     pass = DAT_01174538;
     if (pass->GetCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureEnabled = 1;
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
-    pass->FUN_008866f0(DAT_01173cb8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173cb8);
     pass->FUN_00886650(DAT_01173980);
     pass->SetState(0x13, 5, 1);
     pass->SetState(0x14, 2, 1);
@@ -6496,19 +6500,19 @@ void __cdecl FUN_00b7e740() {
     // pass DAT_01174550
     pass = DAT_01174550;
     if (pass->GetCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureEnabled = 1;
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
-    pass->FUN_008866f0(DAT_01173cc4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173cc4);
     pass->FUN_00886650(DAT_0117398c);
     pass->SetState(0x1b, 1, 1);
     pass->SetState(0x13, 5, 1);
@@ -6546,7 +6550,7 @@ struct PropertyPtr {
         return *this;
     }
 };
-struct RenderState { void FUN_008905a0(int, int, int); };
+struct RenderState { void NiD3DRenderStateGroup_SetRenderState(int, int, int); };
 RenderState* __cdecl FUN_00890750();
 struct Stage {
     unsigned int unk00;
@@ -6583,7 +6587,7 @@ struct StagePtr {
     StagePtr() : p(0) {}
     ~StagePtr() { if (p) p->DecRefCount(); }
 };
-void __cdecl FUN_0088ff50(StagePtr*);
+void __cdecl NiD3DTextureStage_CreateNewStage(StagePtr*);
 void __cdecl FUN_00b62c70(Stage*, int, int, int, int);
 struct Pass {
     unsigned int unk00;
@@ -6613,13 +6617,13 @@ struct Pass {
     unsigned int unk60;
     unsigned int refs;
     unsigned int GetStageCount() const { return stageCount; }
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int, Stage*);
     void IncRefCount() { ++refs; }
-    void DecRefCount() { if (--refs == 0) FUN_00888c10(); }
+    void DecRefCount() { if (--refs == 0) NiD3DPass_ReturnPassToPool(); }
     void SetState(int id, int value, int enable) {
         if (!state) state = FUN_00890750();
-        state->FUN_008905a0(id,value,enable);
+        state->NiD3DRenderStateGroup_SetRenderState(id,value,enable);
     }
 };
 struct PassPtr {
@@ -6652,7 +6656,7 @@ void __cdecl FUN_00b6a8f0() {
     StagePtr stage;
     pass = DAT_011742c8;
     if (pass->GetStageCount() < 1) {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage.p);
     }
@@ -6664,18 +6668,18 @@ void __cdecl FUN_00b6a8f0() {
     DAT_01172370 = 8;
     pass = DAT_011742cc;
     if (pass->GetStageCount() < 4) {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 1, 3, 2, 1);
         stage.p->texture = DAT_0116f324;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 2, 3, 2, 1);
         stage.p->texture = DAT_0116f328;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 3, 1, 2, 1);
         stage.p->texture = DAT_0116f2fc;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
@@ -6688,7 +6692,7 @@ void __cdecl FUN_00b6a8f0() {
     DAT_01172374 = 8;
     pass = DAT_011742d0;
     if (pass->GetStageCount() < 1) {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage.p);
     }
@@ -6700,18 +6704,18 @@ void __cdecl FUN_00b6a8f0() {
     DAT_01172378 = 8;
     pass = DAT_011742d4;
     if (pass->GetStageCount() < 4) {
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 1, 3, 2, 1);
         stage.p->texture = DAT_0116f324;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 2, 3, 2, 1);
         stage.p->texture = DAT_0116f328;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        FUN_0088ff50(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 3, 1, 2, 1);
         stage.p->texture = DAT_0116f2fc;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
@@ -6764,7 +6768,7 @@ struct StageRef {
     void IncRefCount() { ++refs; }
     void DecRefCount() { --refs; if (refs == 0) FUN_0088fe30(); }
 };
-struct RenderStates { void FUN_008905a0(unsigned, unsigned, bool); };
+struct RenderStates { void NiD3DRenderStateGroup_SetRenderState(unsigned, unsigned, bool); };
 extern RenderStates* FUN_00890750();
 struct PassRef {
     unsigned unk00;
@@ -6793,19 +6797,19 @@ struct PassRef {
     NiPointer<ShaderRef> vertexShader;
     unsigned unk60;
     unsigned refs;
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned, StageRef*);
-    void FUN_008866f0(ShaderRef*);
+    void NiD3DPass_SetVertexShader(ShaderRef*);
     void FUN_00886650(ShaderRef*);
     unsigned GetStageCount() const { return stageCount; }
     void IncRefCount() { ++refs; }
-    void DecRefCount() { if (--refs == 0) FUN_00888c10(); }
+    void DecRefCount() { if (--refs == 0) NiD3DPass_ReturnPassToPool(); }
     void SetState(unsigned state, unsigned value, bool save) {
         if (!states) states = FUN_00890750();
-        states->FUN_008905a0(state, value, save);
+        states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
     }
 };
-extern void FUN_0088ff50(NiPointer<StageRef>&);
+extern void NiD3DTextureStage_CreateNewStage(NiPointer<StageRef>&);
 extern void FUN_00b62c70(StageRef*, unsigned, unsigned, unsigned, bool);
 extern unsigned DAT_0116f324;
 extern NiPointer<PassRef> DAT_011742e0;
@@ -6892,30 +6896,30 @@ extern unsigned DAT_01172fd4;
 extern unsigned DAT_01172fd8;
 
 // pdb: ShadowLightShader::PresetSpecularPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, objrun, medium
-void FUN_00b7b590() {
+void ShadowLightShader_PresetSpecularPasses_2x() {
     NiPointer<PassRef> pass;
     NiPointer<StageRef> stage;
 
     pass = DAT_011742e0;
     if (pass->GetStageCount() < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -6928,24 +6932,24 @@ void FUN_00b7b590() {
 
     pass = DAT_011742e4;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -6958,24 +6962,24 @@ void FUN_00b7b590() {
 
     pass = DAT_011742ec;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -6988,24 +6992,24 @@ void FUN_00b7b590() {
 
     pass = DAT_011742f0;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7018,24 +7022,24 @@ void FUN_00b7b590() {
 
     pass = DAT_011742f8;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7049,24 +7053,24 @@ void FUN_00b7b590() {
 
     pass = DAT_011742fc;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7080,24 +7084,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174304;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7111,24 +7115,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174308;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7142,24 +7146,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174310;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7172,24 +7176,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174314;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7202,24 +7206,24 @@ void FUN_00b7b590() {
 
     pass = DAT_0117431c;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7232,24 +7236,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174320;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7262,24 +7266,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174328;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7292,24 +7296,24 @@ void FUN_00b7b590() {
 
     pass = DAT_0117432c;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7322,24 +7326,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174334;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7352,24 +7356,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174338;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7382,24 +7386,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174340;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7412,24 +7416,24 @@ void FUN_00b7b590() {
 
     pass = DAT_01174344;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7442,24 +7446,24 @@ void FUN_00b7b590() {
 
     pass = DAT_0117434c;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7472,28 +7476,28 @@ void FUN_00b7b590() {
 
     pass = DAT_01174350;
     if (pass->stageCount < 6) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
-    pass->FUN_008866f0(DAT_01173ca0);
+    pass->NiD3DPass_SetVertexShader(DAT_01173ca0);
     pass->FUN_00886650(DAT_01173968);
     pass->SetState(19, 2, true);
     pass->SetState(20, 2, true);
@@ -7577,7 +7581,7 @@ struct SetupStage {
     void DecRefCount() { if (--references == 0) FUN_0088fe30(); }
 };
 struct SetupState {
-    void FUN_008905a0(unsigned int, unsigned int, bool);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int, unsigned int, bool);
 };
 extern SetupState* FUN_00890750();
 
@@ -7608,21 +7612,21 @@ struct SetupPass {
     PoolPtr<ShaderRef> vertex;
     unsigned int unk60;
     unsigned int references;
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void IncRefCount() { ++references; }
-    void DecRefCount() { if (--references == 0) FUN_00888c10(); }
+    void DecRefCount() { if (--references == 0) NiD3DPass_ReturnPassToPool(); }
     int FUN_00888d30(unsigned int, SetupStage*);
     int AppendStage(SetupStage* s) { return FUN_00888d30(currentStage, s); }
-    void FUN_008866f0(ShaderRef* p);
+    void NiD3DPass_SetVertexShader(ShaderRef* p);
     void FUN_00886650(ShaderRef* p);
     unsigned int GetCurrentStage() const { return currentStage; }
     unsigned int GetStageCount() const { return stageCount; }
     void SetState(unsigned int state, unsigned int value, bool save) {
         if (!states) states = FUN_00890750();
-        states->FUN_008905a0(state, value, save);
+        states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
     }
 };
-extern void FUN_0088ff50(PoolPtr<SetupStage>&);
+extern void NiD3DTextureStage_CreateNewStage(PoolPtr<SetupStage>&);
 extern void FUN_00b62c70(SetupStage*, unsigned int, unsigned int, unsigned int, bool);
 
 extern ShaderRef* DAT_01173b30;
@@ -7795,10 +7799,10 @@ void FUN_00b65960()
     PoolPtr<SetupStage> stage;
     pass = DAT_01173f08[0];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7814,10 +7818,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[1];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7833,10 +7837,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[27];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7853,10 +7857,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[28];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7873,13 +7877,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[2];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7896,13 +7900,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[3];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7919,13 +7923,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[29];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7942,13 +7946,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[30];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7965,16 +7969,16 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[4];
     if (pass->GetStageCount() < 4) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7990,10 +7994,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[5];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8011,10 +8015,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[6];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8032,10 +8036,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[31];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8054,10 +8058,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[32];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8076,13 +8080,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[7];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8101,13 +8105,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[8];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8126,20 +8130,20 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[33];
     if (pass->GetStageCount() < 4) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173b44);
+    pass->NiD3DPass_SetVertexShader(DAT_01173b44);
     pass->FUN_00886650(DAT_01173810);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8152,20 +8156,20 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[9];
     if (pass->GetStageCount() < 4) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173b40);
+    pass->NiD3DPass_SetVertexShader(DAT_01173b40);
     pass->FUN_00886650(DAT_01173814);
     pass->SetState(27, 1, true);
     pass->SetState(19, 5, true);
@@ -8181,14 +8185,14 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[11];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bac);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bac);
     pass->FUN_00886650(DAT_011737ec);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8200,14 +8204,14 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[12];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb0);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb0);
     pass->FUN_00886650(DAT_011737fc);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8219,14 +8223,14 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[37];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb4);
     pass->FUN_00886650(DAT_011737f0);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8239,14 +8243,14 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[38];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb8);
     pass->FUN_00886650(DAT_01173800);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8259,17 +8263,17 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[13];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bac);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bac);
     pass->FUN_00886650(DAT_0117381c);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8282,17 +8286,17 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[39];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb4);
     pass->FUN_00886650(DAT_01173820);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8306,17 +8310,17 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[40];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb8);
     pass->FUN_00886650(DAT_01173830);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8330,20 +8334,20 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[15];
     if (pass->GetStageCount() < 4) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bbc);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bbc);
     pass->FUN_00886650(DAT_0117380c);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8355,20 +8359,20 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[43];
     if (pass->GetStageCount() < 4) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bc0);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bc0);
     pass->FUN_00886650(DAT_01173810);
     pass->SetState(27, 0, true);
     pass->SetState(15, 0, true);
@@ -8381,14 +8385,14 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[16];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bac);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bac);
     pass->FUN_00886650(DAT_011737f4);
     pass->SetState(27, 1, true);
     pass->SetState(19, 5, true);
@@ -8402,14 +8406,14 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[17];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb0);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb0);
     pass->FUN_00886650(DAT_01173804);
     pass->SetState(27, 1, true);
     pass->SetState(19, 5, true);
@@ -8423,14 +8427,14 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[41];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb4);
     pass->FUN_00886650(DAT_011737f8);
     pass->SetState(27, 0, true);
     pass->SetState(19, 5, true);
@@ -8445,14 +8449,14 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[42];
     if (pass->GetStageCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb8);
     pass->FUN_00886650(DAT_01173808);
     pass->SetState(27, 0, true);
     pass->SetState(19, 5, true);
@@ -8467,17 +8471,17 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[18];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bac);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bac);
     pass->FUN_00886650(DAT_01173824);
     pass->SetState(27, 1, true);
     pass->SetState(19, 5, true);
@@ -8492,17 +8496,17 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[19];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb0);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb0);
     pass->FUN_00886650(DAT_01173834);
     pass->SetState(27, 1, true);
     pass->SetState(19, 5, true);
@@ -8517,20 +8521,20 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[20];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bbc);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bbc);
     pass->FUN_00886650(DAT_01173814);
     pass->SetState(27, 1, true);
     pass->SetState(19, 5, true);
@@ -8545,17 +8549,17 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[44];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb4);
     pass->FUN_00886650(DAT_01173828);
     pass->SetState(27, 1, true);
     pass->SetState(19, 5, true);
@@ -8571,17 +8575,17 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[45];
     if (pass->GetStageCount() < 3) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
-    pass->FUN_008866f0(DAT_01173bb8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bb8);
     pass->FUN_00886650(DAT_01173838);
     pass->SetState(27, 1, true);
     pass->SetState(19, 5, true);
@@ -8600,6 +8604,7 @@ void FUN_00b65960()
 }   // namespace f3m_00b65960
 
 // @f3 0x00b6dcc0
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00b6dcc0 {
 struct ShaderConstantMap {
     virtual void Unused();
@@ -8645,7 +8650,7 @@ struct TextureStage {
     void DecRefCount() { if (!--refs) FUN_0088fe30(); }
 };
 struct RenderStates {
-    void FUN_008905a0(unsigned int key, unsigned int value, bool save);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int key, unsigned int value, bool save);
 };
 extern "C" RenderStates* __cdecl FUN_00890750();
 struct ShaderPass {
@@ -8676,18 +8681,18 @@ struct ShaderPass {
     unsigned int unk60;
     unsigned int refs;
     void FUN_00888d30(unsigned int index, TextureStage* stage);
-    void FUN_008866f0(ShaderProgram* program);
+    void NiD3DPass_SetVertexShader(ShaderProgram* program);
     void FUN_00886650(ShaderProgram* program);
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void IncRefCount() { ++refs; }
-    void DecRefCount() { if (!--refs) FUN_00888c10(); }
+    void DecRefCount() { if (!--refs) NiD3DPass_ReturnPassToPool(); }
     unsigned int Count() const { return stageCount; }
     void SetState(unsigned int key, unsigned int value, bool save) {
         if (!states) states = FUN_00890750();
-        states->FUN_008905a0(key, value, save);
+        states->NiD3DRenderStateGroup_SetRenderState(key, value, save);
     }
 };
-extern "C" void __cdecl FUN_0088ff50(NiPointer<TextureStage>& stage);
+extern "C" void __cdecl NiD3DTextureStage_CreateNewStage(NiPointer<TextureStage>& stage);
 extern "C" void __cdecl FUN_00b62c70(TextureStage* stage, unsigned int index, unsigned int color, unsigned int alpha, bool enabled);
 struct PassPointer {
     ShaderPass* m_pObject;
@@ -8908,30 +8913,30 @@ extern PassPointer DAT_0117464c;
 __forceinline void BuildFirst(ShaderPass* pass, NiPointer<TextureStage>& stage) {
     unsigned int count = pass->stageCount;
     if (count < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -8949,37 +8954,37 @@ __forceinline void BuildFirst(ShaderPass* pass, NiPointer<TextureStage>& stage) 
 
 }
 // pdb: ShadowLightShader::PresetADTPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, uconst, low
-void __cdecl FUN_00b6dcc0() {
+void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     PassPointer pass;
     NiPointer<TextureStage> stage;
     pass = DAT_01174164;
     BuildFirst(pass, stage);
     pass = DAT_01174168;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -8991,30 +8996,30 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a50 = 36;
     pass = DAT_0117416c;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9026,30 +9031,30 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a54 = 36;
     pass = DAT_0117464c;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 3, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 3, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9065,32 +9070,32 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170f34 = 4194344;
     pass = DAT_01174170;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         stage->FUN_0088f050(0);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         stage->FUN_0088f050(0);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 1, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9107,30 +9112,30 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a58 = 44;
     pass = DAT_01174174;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9147,30 +9152,30 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a5c = 12;
     pass = DAT_01174188;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9187,34 +9192,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a70 = 12;
     pass = DAT_0117418c;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173be8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173be8);
     pass->FUN_00886650(DAT_01173888);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9226,34 +9231,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01171654 = 776;
     pass = DAT_01174190;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173be8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173be8);
     pass->FUN_00886650(DAT_01173898);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9266,34 +9271,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a78 = 12;
     pass = DAT_0117419c;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173be8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173be8);
     pass->FUN_00886650(DAT_011738ac);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9306,34 +9311,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a84 = 12;
     pass = DAT_011741a0;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bec);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bec);
     pass->FUN_00886650(DAT_0117389c);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9346,34 +9351,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a88 = 8;
     pass = DAT_011741a4;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bf0);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bf0);
     pass->FUN_00886650(DAT_011738a0);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9386,34 +9391,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a8c = 8;
     pass = DAT_011741a8;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bec);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bec);
     pass->FUN_00886650(DAT_011738a4);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9426,34 +9431,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170a90 = 12;
     pass = DAT_011741b8;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bec);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bec);
     pass->FUN_00886650(DAT_011738b0);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9466,34 +9471,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170aa0 = 12;
     pass = DAT_011741bc;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bf4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bf4);
     pass->FUN_00886650(DAT_0117389c);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9506,34 +9511,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170aa4 = 8;
     pass = DAT_011741c0;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bf4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bf4);
     pass->FUN_00886650(DAT_011738a4);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9546,34 +9551,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170aa8 = 12;
     pass = DAT_011741cc;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bf4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bf4);
     pass->FUN_00886650(DAT_011738b0);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9586,34 +9591,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170ab4 = 12;
     pass = DAT_011741d0;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bfc);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bfc);
     pass->FUN_00886650(DAT_011738b4);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9626,34 +9631,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170ab8 = 0;
     pass = DAT_011741d4;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bfc);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bfc);
     pass->FUN_00886650(DAT_011738b8);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9666,34 +9671,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170abc = 4;
     pass = DAT_011741e4;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173bfc);
+    pass->NiD3DPass_SetVertexShader(DAT_01173bfc);
     pass->FUN_00886650(DAT_011738bc);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9706,34 +9711,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170acc = 4;
     pass = DAT_011741e8;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c00);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c00);
     pass->FUN_00886650(DAT_011738b4);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9746,34 +9751,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170ad0 = 0;
     pass = DAT_011741ec;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c00);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c00);
     pass->FUN_00886650(DAT_011738b8);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9786,34 +9791,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170ad4 = 4;
     pass = DAT_011741f8;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c00);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c00);
     pass->FUN_00886650(DAT_011738bc);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9826,34 +9831,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170ae0 = 4;
     pass = DAT_011741fc;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c04);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c04);
     pass->FUN_00886650(DAT_011738c0);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9866,34 +9871,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170ae4 = 0;
     pass = DAT_01174200;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c04);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c04);
     pass->FUN_00886650(DAT_011738c4);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9906,34 +9911,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170ae8 = 4;
     pass = DAT_01174210;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c04);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c04);
     pass->FUN_00886650(DAT_011738c8);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9946,34 +9951,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170af8 = 4;
     pass = DAT_01174214;
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c08);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c08);
     pass->FUN_00886650(DAT_011738c0);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -9986,34 +9991,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170afc = 0;
     pass.FUN_00888ea0(DAT_01174218);
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c08);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c08);
     pass->FUN_00886650(DAT_011738c4);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -10026,34 +10031,34 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170b00 = 4;
     pass.FUN_00888ea0(DAT_01174218);
     if (pass->Count() < 8) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
-    pass->FUN_008866f0(DAT_01173c08);
+    pass->NiD3DPass_SetVertexShader(DAT_01173c08);
     pass->FUN_00886650(DAT_011738c4);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -10066,11 +10071,11 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01170b00 = 4;
     pass.FUN_00888ea0(DAT_01173db8);
     if (pass->stageCount < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage);
     }
-    pass->FUN_008866f0(DAT_01173cd8);
+    pass->NiD3DPass_SetVertexShader(DAT_01173cd8);
     pass->FUN_00886650(DAT_011739a0);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -10081,11 +10086,11 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01171e60 = 0;
     pass.FUN_00888ea0(DAT_01173dbc);
     if (pass->stageCount < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage);
     }
-    pass->FUN_008866f0(DAT_01173cdc);
+    pass->NiD3DPass_SetVertexShader(DAT_01173cdc);
     pass->FUN_00886650(DAT_011739a4);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 1, 1);
@@ -10096,11 +10101,11 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01171e64 = 0;
     pass.FUN_00888ea0(DAT_01173dc0);
     if (pass->stageCount < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage);
     }
-    pass->FUN_008866f0(DAT_01173ce0);
+    pass->NiD3DPass_SetVertexShader(DAT_01173ce0);
     pass->FUN_00886650(DAT_011739a8);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 0, 1);
@@ -10111,11 +10116,11 @@ void __cdecl FUN_00b6dcc0() {
     DAT_01171e68 = 0;
     pass.FUN_00888ea0(DAT_01173dc4);
     if (pass->stageCount < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage);
     }
-    pass->FUN_008866f0(DAT_01173ce4);
+    pass->NiD3DPass_SetVertexShader(DAT_01173ce4);
     pass->FUN_00886650(DAT_011739ac);
     pass->SetState(27, 0, 1);
     pass->SetState(15, 1, 1);
@@ -10165,7 +10170,7 @@ struct Stage {
     void IncRefCount() { ++refs; }
     void DecRefCount() { --refs; if (!refs) FUN_0088fe30(); }
 };
-struct States { void FUN_008905a0(unsigned int, int, int); };
+struct States { void NiD3DRenderStateGroup_SetRenderState(unsigned int, int, int); };
 extern States* FUN_00890750();
 struct Pass {
     int unk00;
@@ -10194,16 +10199,16 @@ struct Pass {
     NiPointer<Resource> shader;
     int unk60;
     int refs;
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int, Stage*);
     void IncRefCount() { ++refs; }
-    void DecRefCount() { if (!--refs) FUN_00888c10(); }
+    void DecRefCount() { if (!--refs) NiD3DPass_ReturnPassToPool(); }
     void SetState(unsigned int id, int value, int flag) {
         if (!states) states = FUN_00890750();
-        states->FUN_008905a0(id, value, flag);
+        states->NiD3DRenderStateGroup_SetRenderState(id, value, flag);
     }
 };
-extern void FUN_0088ff50(NiPointer<Stage>&);
+extern void NiD3DTextureStage_CreateNewStage(NiPointer<Stage>&);
 extern void FUN_00b62c70(Stage*, unsigned int, unsigned int, unsigned int, bool);
 extern int DAT_0116f324;
 extern NiPointer<Pass> DAT_011740d4;
@@ -10293,34 +10298,34 @@ extern int DAT_01171620;
 extern int DAT_01170a40;
 
 // pdb: ShadowLightShader::PresetADPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, objrun, medium
-void FUN_00b78590() {
+void ShadowLightShader_PresetADPasses_2x() {
     NiPointer<Pass> pass;
     NiPointer<Stage> stage;
     // Pass 0
     pass = DAT_011740d4;
     unsigned int initialCount = pass->count;
     if (initialCount < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10337,27 +10342,27 @@ void FUN_00b78590() {
     // Pass 1
     pass = DAT_011740d8;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10374,27 +10379,27 @@ void FUN_00b78590() {
     // Pass 2
     pass = DAT_011740e8;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10411,27 +10416,27 @@ void FUN_00b78590() {
     // Pass 3
     pass = DAT_011740ec;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10448,27 +10453,27 @@ void FUN_00b78590() {
     // Pass 4
     pass = DAT_011740f8;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10486,27 +10491,27 @@ void FUN_00b78590() {
     // Pass 5
     pass = DAT_011740fc;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10524,27 +10529,27 @@ void FUN_00b78590() {
     // Pass 6
     pass = DAT_0117410c;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10562,27 +10567,27 @@ void FUN_00b78590() {
     // Pass 7
     pass = DAT_01174110;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10600,27 +10605,27 @@ void FUN_00b78590() {
     // Pass 8
     pass = DAT_0117411c;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10637,27 +10642,27 @@ void FUN_00b78590() {
     // Pass 9
     pass = DAT_01174120;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10674,27 +10679,27 @@ void FUN_00b78590() {
     // Pass 10
     pass = DAT_01174130;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10711,27 +10716,27 @@ void FUN_00b78590() {
     // Pass 11
     pass = DAT_01174134;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10748,27 +10753,27 @@ void FUN_00b78590() {
     // Pass 12
     pass = DAT_01174140;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10786,27 +10791,27 @@ void FUN_00b78590() {
     // Pass 13
     pass = DAT_01174144;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10824,27 +10829,27 @@ void FUN_00b78590() {
     // Pass 14
     pass = DAT_01174154;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10862,27 +10867,27 @@ void FUN_00b78590() {
     // Pass 15
     pass = DAT_01174158;
     if (pass->count < 7) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10901,7 +10906,7 @@ void FUN_00b78590() {
 }   // namespace f3m_00b78590
 
 // @f3 0x00b64220
-// Proposed name (inferred, medium confidence): ShadowLightShader::PresetAmbientPasses_1x
+// name: inferred, medium confidence: ShadowLightShader::PresetAmbientPasses_1x
 namespace f3m_00b64220 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -10923,7 +10928,7 @@ template<class T> struct ProgramPtr {
         return *this;
     }
 };
-struct RenderStates { void FUN_008905a0(unsigned state, unsigned value, bool save); };
+struct RenderStates { void NiD3DRenderStateGroup_SetRenderState(unsigned state, unsigned value, bool save); };
 extern RenderStates* __cdecl FUN_00890750();
 struct TextureStage {
     unsigned unk00;
@@ -10983,13 +10988,13 @@ struct ShaderPass {
     unsigned unk60;
     unsigned refs;
     unsigned GetCount() const { return stageCount; }
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(void* list, TextureStage* stage);
     void IncRef() { ++refs; }
-    void DecRef() { if (!--refs) FUN_00888c10(); }
+    void DecRef() { if (!--refs) NiD3DPass_ReturnPassToPool(); }
     void SetState(unsigned state, unsigned value, bool save) {
         if (!states) states = FUN_00890750();
-        states->FUN_008905a0(state, value, save);
+        states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
     }
 };
 template<class T> struct OwnerPtr {
@@ -11007,7 +11012,7 @@ template<class T> struct OwnerPtr {
     T* operator->() { return p; }
     operator T*() { return p; }
 };
-extern void __cdecl FUN_0088ff50(OwnerPtr<TextureStage>& stage);
+extern void __cdecl NiD3DTextureStage_CreateNewStage(OwnerPtr<TextureStage>& stage);
 extern void __cdecl FUN_00b62c70(TextureStage*, unsigned, unsigned, unsigned, bool);
 extern unsigned DAT_011706b0;
 extern unsigned DAT_011706b4;
@@ -11081,13 +11086,13 @@ extern ShaderPass* DAT_01173f04;
 extern ShaderPass* DAT_011748d0;
 extern ShaderPass* DAT_011748d4;
 
-void __cdecl FUN_00b64220() {
+void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     OwnerPtr<ShaderPass> pass;
     OwnerPtr<TextureStage> stage;
     // Pass 1
     pass = DAT_01173d9c;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11103,7 +11108,7 @@ void __cdecl FUN_00b64220() {
     DAT_01171e44 = 4;
     pass = DAT_01173ed8;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11119,7 +11124,7 @@ void __cdecl FUN_00b64220() {
     DAT_01171f80 = 4;
     pass = DAT_01173efc;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11136,7 +11141,7 @@ void __cdecl FUN_00b64220() {
     DAT_011713c4 = 0x20304;
     pass = DAT_01173f00;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11152,7 +11157,7 @@ void __cdecl FUN_00b64220() {
     DAT_01171fa8 = 4;
     pass = DAT_01173f04;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11168,10 +11173,10 @@ void __cdecl FUN_00b64220() {
     DAT_01171fac = 4;
     pass = DAT_01173edc;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11188,7 +11193,7 @@ void __cdecl FUN_00b64220() {
     DAT_011707c4 = 4;
     pass = DAT_01173ee0;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11204,10 +11209,10 @@ void __cdecl FUN_00b64220() {
     DAT_01171f88 = 4;
     pass = DAT_01173ee4;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11224,7 +11229,7 @@ void __cdecl FUN_00b64220() {
     DAT_011707cc = 4;
     pass = DAT_01173ee8;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11240,10 +11245,10 @@ void __cdecl FUN_00b64220() {
     DAT_01171f90 = 4;
     pass = DAT_01173eec;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11260,7 +11265,7 @@ void __cdecl FUN_00b64220() {
     DAT_011707d4 = 4;
     pass = DAT_01173ef0;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11276,10 +11281,10 @@ void __cdecl FUN_00b64220() {
     DAT_01171f98 = 4;
     pass = DAT_01173ef4;
     if (pass->GetCount() < 2) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11296,7 +11301,7 @@ void __cdecl FUN_00b64220() {
     DAT_011707dc = 4;
     pass = DAT_011748d0;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11313,7 +11318,7 @@ void __cdecl FUN_00b64220() {
     DAT_011711b8 = 4;
     pass = DAT_011748d4;
     if (pass->GetCount() < 1) {
-        FUN_0088ff50(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11375,7 +11380,7 @@ struct GraphicsResource
 };
 struct GraphicsManager
 {
-    void FUN_008905a0(unsigned int setting, unsigned int mode, unsigned int enabled);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int setting, unsigned int mode, unsigned int enabled);
 };
 struct RefSlot
 {
@@ -11411,7 +11416,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -11439,14 +11444,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->FUN_00888c10();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -11457,7 +11462,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -11499,29 +11504,29 @@ extern unsigned int DAT_01172318;
 extern GraphicsResource* DAT_01173c78;
 extern unsigned int DAT_01172f04;
 extern unsigned int DAT_01172324;
-extern "C" void __cdecl FUN_0088ff50(ScopedTemporary*);
+extern "C" void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary*);
 extern "C" void __cdecl FUN_00b62c70(TemporaryResource*, unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" GraphicsManager* __cdecl FUN_00890750();
-struct GraphicsSetup { void FUN_00b7ae40(); };
+struct GraphicsSetup { void ShadowLightShader_PresetDiffusePtPasses_2x(); };
 // @fnv 0x00bf8f70
 // pdb: ShadowLightShader::PresetDiffusePtPasses_2x | ShadowLightShader_Preset_2x.obj | fnv360_0822_retail, objrun, medium
-void GraphicsSetup::FUN_00b7ae40()
+void GraphicsSetup::ShadowLightShader_PresetDiffusePtPasses_2x()
 {
     ScopedSystem system;
     ScopedTemporary temporary;
     system.resetFromGlobal(DAT_01174240);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(0, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(1, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(2, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         temporary.ptr->unk08 = DAT_0116f324;
         temporary.ptr->unk0c = 1;
         FUN_00b62c70(temporary.ptr, 3, 3, 0, 1);
@@ -11531,25 +11536,25 @@ void GraphicsSetup::FUN_00b7ae40()
     system->material44 = DAT_0117393c;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     DAT_01172ec8 = 128;
     DAT_011722e8 = 8;
     system.resetFromGlobal(DAT_0117424c);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(0, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(1, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(2, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         temporary.ptr->unk08 = DAT_0116f324;
         temporary.ptr->unk0c = 1;
         FUN_00b62c70(temporary.ptr, 3, 3, 0, 1);
@@ -11559,25 +11564,25 @@ void GraphicsSetup::FUN_00b7ae40()
     system->material44 = DAT_0117393c;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     DAT_01172ed4 = 2176;
     DAT_011722f4 = 8;
     system.resetFromGlobal(DAT_01174270);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(0, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(1, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(2, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         temporary.ptr->unk08 = DAT_0116f324;
         temporary.ptr->unk0c = 1;
         FUN_00b62c70(temporary.ptr, 3, 3, 0, 1);
@@ -11587,25 +11592,25 @@ void GraphicsSetup::FUN_00b7ae40()
     system->material44 = DAT_01173940;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     DAT_01172ef8 = 128;
     DAT_01172318 = 8;
     system.resetFromGlobal(DAT_0117427c);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(0, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(1, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(2, reinterpret_cast<unsigned int>(temporary.ptr));
-        FUN_0088ff50(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         temporary.ptr->unk08 = DAT_0116f324;
         FUN_00b62c70(temporary.ptr, 3, 3, 0, 1);
         system->FUN_00888d30(3, reinterpret_cast<unsigned int>(temporary.ptr));
@@ -11614,10 +11619,10 @@ void GraphicsSetup::FUN_00b7ae40()
     system->material44 = DAT_01173940;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     DAT_01172f04 = 2176;
     DAT_01172324 = 8;
 }
@@ -11642,7 +11647,7 @@ struct GraphicsResource
 };
 struct GraphicsManager
 {
-    void FUN_008905a0(unsigned int setting, unsigned int mode, unsigned int enabled);
+    void NiD3DRenderStateGroup_SetRenderState(unsigned int setting, unsigned int mode, unsigned int enabled);
 };
 struct RefSlot
 {
@@ -11678,7 +11683,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void FUN_00888c10();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -11706,14 +11711,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->FUN_00888c10();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -11724,7 +11729,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->FUN_00888c10();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -11746,7 +11751,7 @@ struct ScopedTemporary
             ptr->DecRefCount();
     }
 };
-extern "C" void __cdecl FUN_0088ff50(ScopedTemporary* out);
+extern "C" void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary* out);
 extern "C" void __cdecl FUN_00b62c70(TemporaryResource*, unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" GraphicsManager* __cdecl FUN_00890750();
 extern GraphicsSystem* DAT_01174228;
@@ -11783,7 +11788,7 @@ void __cdecl FUN_00b69860()
     system.resetFromGlobal(DAT_01174228);
     if (system->GetVersion() < 1)
     {
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
     }
@@ -11791,17 +11796,17 @@ void __cdecl FUN_00b69860()
     system->material44 = DAT_011737d0;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     DAT_01172eb0 = 128;
     DAT_011722d0 = 8;
     DAT_01170b10 = 8;
     system.resetFromGlobal(DAT_01174230);
     if (system->GetVersion() < 1)
     {
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
     }
@@ -11809,28 +11814,28 @@ void __cdecl FUN_00b69860()
     system->material44 = DAT_011737d0;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     DAT_01172eb8 = 2176;
     DAT_011722d8 = 8;
     DAT_01170b18 = 8;
     system.resetFromGlobal(DAT_0117422c);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 1, 3, 2, 1);
         temp.ptr->unk08 = DAT_0116f324;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 2, 3, 2, 1);
         temp.ptr->unk08 = DAT_0116f328;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 3, 1, 2, 1);
         temp.ptr->unk08 = DAT_0116f2fc;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
@@ -11839,28 +11844,28 @@ void __cdecl FUN_00b69860()
     system->material44 = DAT_011737cc;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     DAT_01172eb4 = 128;
     DAT_011722d4 = 8;
     DAT_01170b14 = 8;
     system.resetFromGlobal(DAT_01174234);
     if (system->GetVersion() < 4)
     {
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 1, 3, 2, 1);
         temp.ptr->unk08 = DAT_0116f324;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 2, 3, 2, 1);
         temp.ptr->unk08 = DAT_0116f328;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        FUN_0088ff50(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 3, 1, 2, 1);
         temp.ptr->unk08 = DAT_0116f2fc;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
@@ -11869,10 +11874,10 @@ void __cdecl FUN_00b69860()
     system->material44 = DAT_011737cc;
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(19, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(19, 2, 1);
     if (!system->manager30)
         system->manager30 = FUN_00890750();
-    system->manager30->FUN_008905a0(20, 2, 1);
+    system->manager30->NiD3DRenderStateGroup_SetRenderState(20, 2, 1);
     DAT_01172ebc = 2176;
     DAT_011722dc = 8;
     DAT_01170b1c = 8;
@@ -11891,7 +11896,7 @@ struct PNode;
 struct NiColor
 {
     float r, g, b;
-    bool FUN_00914770(const NiColor&);
+    bool NiPoint3_OperatorNotEquals(const NiColor&);
     bool FUN_00914730(const NiColor&);
 };
 extern NiColor DAT_0108f450;
@@ -12079,7 +12084,7 @@ struct PArray
     int unk008;
     int unk00c;
     unsigned int count;
-    void FUN_00b2c0b0(PGeom*, unsigned short, bool, unsigned char, PLight*, PLight*, PLight*, PLight*);
+    void BSShaderProperty_RenderPassArray_Add(PGeom*, unsigned short, bool, unsigned char, PLight*, PLight*, PLight*, PLight*);
 };
 struct PState
 {
@@ -12596,14 +12601,14 @@ PShader* CastTo(const RuntimeType* wanted){return IsKindOf(wanted)?this:0;}
         return (flags2 & 0x800000) > 0;
     }
     unsigned short FUN_00af3490();
-    PLight* FUN_00af32e0(PNode**);
+    PLight* BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(PNode**);
     PLight* FUN_00af33d0(PNode**);
-    PLight* FUN_00af3280(PNode**);
+    PLight* BSShaderLightingProperty_GetFirstActiveLight(PNode**);
     PLight* FUN_00af3360(PNode**);
-    void FUN_00b5c120(PGeom*, unsigned short*, unsigned char, bool*, bool, bool);
-    void FUN_00b5c1b0(PGeom*, unsigned short*, unsigned char, bool*, bool);
-    void FUN_00b5c080(PGeom*, unsigned short*, unsigned char, bool*, bool);
-    void FUN_00b5bfc0(PGeom*, unsigned short*, unsigned char, bool*, bool, bool);
+    void BSShaderPPLightingProperty_AddZOnlyPass_1x(PGeom*, unsigned short*, unsigned char, bool*, bool, bool);
+    void BSShaderPPLightingProperty_AddZOnlyTextureEffectPass_1x(PGeom*, unsigned short*, unsigned char, bool*, bool);
+    void BSShaderPPLightingProperty_AddRenderNormalsClearPass_1x(PGeom*, unsigned short*, unsigned char, bool*, bool);
+    void BSShaderPPLightingProperty_AddRenderNormalsPass_1x(PGeom*, unsigned short*, unsigned char, bool*, bool, bool);
     void FUN_00b5f310(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool, bool, bool,
                       bool);
     void FUN_00b5f7e0(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
@@ -12613,25 +12618,25 @@ PShader* CastTo(const RuntimeType* wanted){return IsKindOf(wanted)?this:0;}
     void FUN_00b5ed10(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
                       bool, bool, bool);
     void FUN_00b60c70(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool);
-    void FUN_00b5e380(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
+    void BSShaderPPLightingProperty_AddAmbDiff2Pass_2x(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool,
                       bool, bool);
-    void FUN_00b5e7e0(PGeom*, PLight*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool,
+    void BSShaderPPLightingProperty_AddAmbDiff3Pass_2x(PGeom*, PLight*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool,
                        bool, bool, bool);
     void FUN_00b5b760(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
-    void FUN_00b5ba60(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
-    void FUN_00b5fce0(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool);
-    void FUN_00b5fe80(PGeom*, PLight*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool,
+    void BSShaderPPLightingProperty_AddDiffusePass_1x(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
+    void BSShaderPPLightingProperty_AddDiffusePt2Pass_2x(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool);
+    void BSShaderPPLightingProperty_AddDiffusePt3Pass_2x(PGeom*, PLight*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool,
                       bool);
-    void FUN_00b60040(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool, bool, bool,
+    void BSShaderPPLightingProperty_AddTexturePass_2x(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool, bool, bool,
                       bool);
     void FUN_00b611d0(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool, bool, bool);
-    void FUN_00b60270(PGeom*, PLight*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
-    void FUN_00b600d0(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
+    void BSShaderPPLightingProperty_AddSpecularPt3Pass_2x(PGeom*, PLight*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
+    void BSShaderPPLightingProperty_AddSpecularPt2Pass_2x(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool, bool);
     void FUN_00b5e210(PGeom*, PLight*, PLight*, unsigned short*, unsigned char, bool*, bool, bool, bool);
-    void FUN_00b61670(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool);
-    void FUN_00b5bde0(PGeom*, unsigned short*, unsigned char, bool*, bool, bool, bool);
-    void FUN_00b5e2e0(PGeom*, unsigned short*, unsigned char, bool*, bool);
-    void FUN_00b5d5b0(PGeom*, unsigned short*, unsigned char, bool, bool);
+    void BSShaderPPLightingProperty_AddLandscapePasses_2x(PGeom*, PLight*, unsigned short*, unsigned char, bool*, bool, bool);
+    void BSShaderPPLightingProperty_AddFogPass_1x(PGeom*, unsigned short*, unsigned char, bool*, bool, bool, bool);
+    void BSShaderPPLightingProperty_AddTextureEffectPass_2x(PGeom*, unsigned short*, unsigned char, bool*, bool);
+    void BSShaderPPLightingProperty_AddSelfIllumAlphaPass(PGeom*, unsigned short*, unsigned char, bool, bool);
     void FUN_00b5c250(PGeom*, unsigned short*, unsigned char, bool);
 };
 struct BSShaderPPLightingProperty : PShader {};
@@ -12655,7 +12660,7 @@ extern float DAT_0116f258, DAT_0116f250, DAT_0116f248;
 extern unsigned int DAT_00e8ff6c;
 extern char DAT_0116f212, DAT_01067b4d;
 extern RuntimeType DAT_01176520, DAT_0117826c, DAT_01176508;
-PContext* __cdecl FUN_00ad5a50();
+PContext* __cdecl BSShaderManager_GetAccumulator();
 bool __cdecl FUN_00530bb0();
 
 // pdb: BSShaderPPLightingProperty::GetRenderPasses_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0721_beta, udata + bridge(caller_sim|caller_sim), high
@@ -12676,8 +12681,8 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
         data = true;
     data |= ((flags2 & 0x20) > 0);
     bool special = !DAT_0116f217 && DAT_0116f3d4 && (DAT_0116efc8 & 0x20) && DAT_0116efb0 >= 2 &&
-                   !((flags & 0x2000) > 0) && (unsigned int)DAT_01173610 && FUN_00ad5a50()->state->mode != 1 &&
-                   FUN_00ad5a50()->state->mode != 3;
+                   !((flags & 0x2000) > 0) && (unsigned int)DAT_01173610 && BSShaderManager_GetAccumulator()->state->mode != 1 &&
+                   BSShaderManager_GetAccumulator()->state->mode != 3;
     bool castA = NiDynamicCast<SpeedTreeBranchShaderProperty>(&DAT_01176520, this) != 0;
     bool castB = NiDynamicCast<SpeedTreeFrondShaderProperty>(&DAT_0117826c, this) != 0;
     bool castC = NiDynamicCast<SpeedTreeLeafShaderProperty>(&DAT_01176508, this) != 0;
@@ -12716,8 +12721,8 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
         if (DAT_0116f248 != 0.0 && intensity >= DAT_0116f248)
             diffusePass = false;
     }
-    PLight* sceneLight = FUN_00ad5a50()->state->scene;
-    bool blackAmbient = diffusePass && sceneLight->colors->colorE0.FUN_00914770(DAT_0108f450);
+    PLight* sceneLight = BSShaderManager_GetAccumulator()->state->scene;
+    bool blackAmbient = diffusePass && sceneLight->colors->colorE0.NiPoint3_OperatorNotEquals(DAT_0108f450);
     bool first = true;
     if (transparent)
     {
@@ -12725,7 +12730,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
         if ((flag9 || opacity < 1.0) && !(alphaProp && (alphaProp->flags & 1)) && !((flags & 0x8000) > 0) &&
             !((flags & 0x10000) > 0))
         {
-            FUN_00b5c120(geom, count, passMode, &transparentFirst, skinned, alphaTest);
+            BSShaderPPLightingProperty_AddZOnlyPass_1x(geom, count, passMode, &transparentFirst, skinned, alphaTest);
             if (opacity < 1.0 || alpha < 1.0)
                 passes->items[passes->count - 1]->type = 14;
             diffusePass = false;
@@ -12735,7 +12740,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
     bool firstPass = true;
     if (effect && effect->value)
     {
-        FUN_00b5c1b0(geom, count, passMode, &firstPass, skinned);
+        BSShaderPPLightingProperty_AddZOnlyTextureEffectPass_1x(geom, count, passMode, &firstPass, skinned);
         passes->items[passes->count - 1]->type = 14;
     }
     unsigned short lightCount = FUN_00af3490();
@@ -12750,13 +12755,13 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
     unsigned int remaining = lightCount; // Unsigned JA in the diffuse loop; ambient count is signed.
     if (flag15 || flag16)
     {
-        FUN_00b5bfc0(geom, count, passMode, &firstPass, skinned, flag16);
+        BSShaderPPLightingProperty_AddRenderNormalsPass_1x(geom, count, passMode, &firstPass, skinned, flag16);
         passes->items[passes->count - 1]->type = 6;
         return;
     }
     if ((flags2 & 0x40) > 0)
     {
-        FUN_00b5c080(geom, count, passMode, &firstPass, skinned);
+        BSShaderPPLightingProperty_AddRenderNormalsClearPass_1x(geom, count, passMode, &firstPass, skinned);
         passes->items[passes->count - 1]->type = 7;
     }
     if (castB || castC)
@@ -12768,14 +12773,14 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
     if (FUN_00530bb0() && !decal && !flag12)
     {
         PNode* activePosition = 0;
-        PLight* light = FUN_00af3280(&activePosition);
+        PLight* light = BSShaderLightingProperty_GetFirstActiveLight(&activePosition);
         if (light)
         {
             do
             {
                 if (light->special)
                 {
-                    passes->FUN_00b2c0b0(geom, 0, true, 1, light, 0, 0, 0);
+                    passes->BSShaderProperty_RenderPassArray_Add(geom, 0, true, 1, light, 0, 0, 0);
                     PPass* pass = passes->items[passes->count - 1];
                     int shader;
                     if (skinned)
@@ -12822,7 +12827,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                         }
                         else
                         {
-                            PLight* light = FUN_00af32e0(&lightPosition);
+                            PLight* light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&lightPosition);
                             FUN_00b5f7e0(geom, sceneLight, light, count, passMode, &firstPass, skinned, hasValue,
                                          flag10, false, special, flag11, castA, flag18);
                         }
@@ -12837,7 +12842,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                     }
                     else
                     {
-                        PLight* light = FUN_00af32e0(&lightPosition);
+                        PLight* light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&lightPosition);
                         FUN_00b5ed10(geom, sceneLight, light, count, passMode, &firstPass, skinned, hasValue, flag10,
                                      false, special, flag11, castA, flag18);
                     }
@@ -12849,7 +12854,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                     if (!DAT_01067b4d ||
                         (material &&
                          !(material->alternate ? material->alternate : &material->color)->FUN_00914730(DAT_0108f450)) ||
-                        sceneLight->colors->colorD4.FUN_00914770(DAT_0108f450) || !FUN_00468ec0(0x25) ||
+                        sceneLight->colors->colorD4.NiPoint3_OperatorNotEquals(DAT_0108f450) || !FUN_00468ec0(0x25) ||
                         (alphaProp && (alphaProp->GetMode() != 0) && opacity < 1.0) || FUN_00468ec0(0x1a) ||
                         FUN_00468ec0(0x1b) || FUN_00468ec0(7) || FUN_00468ec0(0x15) || FUN_00468ec0(0x11) ||
                         geom->unk0bc)
@@ -12879,7 +12884,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                         }
                         else
                         {
-                            PLight* light = FUN_00af32e0(&lightPosition);
+                            PLight* light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&lightPosition);
                             FUN_00b5ed10(geom, sceneLight, light, count, passMode, &firstPass, skinned, hasValue,
                                          flag10, false, special, flag11, castA, flag18);
                         }
@@ -12892,16 +12897,16 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                     {
                         if (lightCount <= 1)
                         {
-                            PLight* light = FUN_00af32e0(&lightPosition);
-                            FUN_00b5e380(geom, sceneLight, light, count, passMode, &firstPass, skinned, hasValue,
+                            PLight* light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&lightPosition);
+                            BSShaderPPLightingProperty_AddAmbDiff2Pass_2x(geom, sceneLight, light, count, passMode, &firstPass, skinned, hasValue,
                                          flag10, false, special, flag11, castA);
                             remaining = 0;
                         }
                         else
                         {
-                            PLight* light = FUN_00af32e0(&lightPosition);
+                            PLight* light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&lightPosition);
                             PLight* light2 = FUN_00af33d0(&lightPosition);
-                            FUN_00b5e7e0(geom, sceneLight, light, light2, count, passMode, &firstPass, skinned,
+                            BSShaderPPLightingProperty_AddAmbDiff3Pass_2x(geom, sceneLight, light, light2, count, passMode, &firstPass, skinned,
                                           hasValue, flag10, false, special, flag11, castA);
                             remaining -= 2;
                         }
@@ -12918,8 +12923,8 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                 PLight* light;
                 if (first)
                 {
-                    FUN_00b5ba60(geom, sceneLight, count, passMode, &firstPass, skinned, false, false, castA);
-                    light = FUN_00af32e0(&lightPosition);
+                    BSShaderPPLightingProperty_AddDiffusePass_1x(geom, sceneLight, count, passMode, &firstPass, skinned, false, false, castA);
+                    light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&lightPosition);
                 }
                 else
                     light = FUN_00af33d0(&lightPosition);
@@ -12928,7 +12933,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                     if (remaining <= 2)
                     {
                         PLight* light2 = FUN_00af33d0(&lightPosition);
-                        FUN_00b5fce0(geom, light, light2, count, passMode, &firstPass, skinned, flag10, false, flag11,
+                        BSShaderPPLightingProperty_AddDiffusePt2Pass_2x(geom, light, light2, count, passMode, &firstPass, skinned, flag10, false, flag11,
                                      castA);
                         if (remaining <= 1)
                             remaining = 0;
@@ -12939,7 +12944,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                     {
                         PLight* light2 = FUN_00af33d0(&lightPosition);
                         PLight* light3 = FUN_00af33d0(&lightPosition);
-                        FUN_00b5fe80(geom, light, light2, light3, count, passMode, &firstPass, skinned, flag10, false,
+                        BSShaderPPLightingProperty_AddDiffusePt3Pass_2x(geom, light, light2, light3, count, passMode, &firstPass, skinned, flag10, false,
                                      flag11, castA);
                         remaining -= 3;
                     }
@@ -12947,7 +12952,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                 }
             }
             if (doSpecular)
-                FUN_00b60040(geom, sceneLight, count, passMode, &firstPass, skinned, false, flag10, data, castA, false,
+                BSShaderPPLightingProperty_AddTexturePass_2x(geom, sceneLight, count, passMode, &firstPass, skinned, false, flag10, data, castA, false,
                              flag11, flag18);
             if (doAmbient)
             {
@@ -12956,21 +12961,21 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
                 if (blackAmbient)
                     FUN_00b611d0(geom, sceneLight, count, passMode, &firstPass, skinned, false, special, flag11, castA,
                                  flag18);
-                PLight* light = FUN_00af32e0(&lightPosition);
+                PLight* light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&lightPosition);
                 while (light)
                 {
                     if (ambientRemaining > 2)
                     {
                         PLight* light2 = FUN_00af33d0(&lightPosition);
                         PLight* light3 = FUN_00af33d0(&lightPosition);
-                        FUN_00b60270(geom, light, light2, light3, count, passMode, &firstPass, skinned, flag11, castA,
+                        BSShaderPPLightingProperty_AddSpecularPt3Pass_2x(geom, light, light2, light3, count, passMode, &firstPass, skinned, flag11, castA,
                                      flag18);
                         ambientRemaining -= 3;
                     }
                     else if (ambientRemaining > 1)
                     {
                         PLight* light2 = FUN_00af33d0(&lightPosition);
-                        FUN_00b600d0(geom, light, light2, count, passMode, &firstPass, skinned, flag11, castA, flag18);
+                        BSShaderPPLightingProperty_AddSpecularPt2Pass_2x(geom, light, light2, count, passMode, &firstPass, skinned, flag11, castA, flag18);
                         ambientRemaining -= 2;
                     }
                     else if (ambientRemaining > 0)
@@ -12985,7 +12990,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
         ambientExtra:
             if (doAmbientExtra)
             {
-                PLight* light = FUN_00af32e0(&lightPosition);
+                PLight* light = BSShaderLightingProperty_GetFirstActiveNonShadowLight_2(&lightPosition);
                 FUN_00b5e210(geom, sceneLight, light, count, passMode, &firstPass, skinned, projected, flag21);
                 goto extraPass;
             }
@@ -12993,7 +12998,7 @@ void PShader::BSShaderPPLightingProperty_GetRenderPasses_2x(PGeom* geom, int ren
     }
     else
     {
-        FUN_00b61670(geom, sceneLight, count, passMode, &firstPass, diffusePass, special);
+        BSShaderPPLightingProperty_AddLandscapePasses_2x(geom, sceneLight, count, passMode, &firstPass, diffusePass, special);
     }
 afterLighting:
     if (!allFlags)
@@ -13008,17 +13013,17 @@ afterLighting:
     else if (!flag14)
     {
     extraPass:
-        FUN_00b5bde0(geom, count, passMode, &firstPass, skinned, castA, transparent);
+        BSShaderPPLightingProperty_AddFogPass_1x(geom, count, passMode, &firstPass, skinned, castA, transparent);
     }
     if (effect)
     {
-        FUN_00b5e2e0(geom, count, passMode, &firstPass, skinned);
+        BSShaderPPLightingProperty_AddTextureEffectPass_2x(geom, count, passMode, &firstPass, skinned);
         passes->items[passes->count - 1]->type = 1;
     }
     if (DAT_0116f212)
     {
         if (renderFlags & 1)
-            FUN_00b5d5b0(geom, count, passMode, skinned, hasValue);
+            BSShaderPPLightingProperty_AddSelfIllumAlphaPass(geom, count, passMode, skinned, hasValue);
         if (!castA && !flag22 && !flag11 && !flag12 && !flag14 && !flag18)
             FUN_00b5c250(geom, count, passMode, skinned);
     }
@@ -13042,7 +13047,7 @@ afterLighting:
 namespace f3m_00b60040 {
 namespace f3m_b60040 {
 struct PassSink {
-    void FUN_00b2c0b0(void* geom, unsigned short pass, unsigned char enabled, unsigned char lights, void* l0, void* l1, void* l2, void* l3);
+    void BSShaderProperty_RenderPassArray_Add(void* geom, unsigned short pass, unsigned char enabled, unsigned char lights, void* l0, void* l1, void* l2, void* l3);
 };
 
 struct Ownerb60040 {
@@ -13050,25 +13055,25 @@ struct Ownerb60040 {
     int m_20, m_24, m_28, m_2c, m_30, m_34, m_38;
     PassSink* m_3c;
 
-    int FUN_00b5ce20(void* a1, int a2, unsigned short* a3, unsigned char a4, unsigned char* a5, bool a6, int a7, int a8, int a9, int a10, int a13);
-    int FUN_00b60040(void* a1, int a2, unsigned short* a3, unsigned char a4, unsigned char* a5, bool a6, int a7, int a8, int a9, int a10, int a11, bool a12, int a13);
+    int BSShaderPPLightingProperty_AddTexturePass_1x(void* a1, int a2, unsigned short* a3, unsigned char a4, unsigned char* a5, bool a6, int a7, int a8, int a9, int a10, int a13);
+    int BSShaderPPLightingProperty_AddTexturePass_2x(void* a1, int a2, unsigned short* a3, unsigned char a4, unsigned char* a5, bool a6, int a7, int a8, int a9, int a10, int a11, bool a12, int a13);
 };
 
 // pdb: BSShaderPPLightingProperty::AddTexturePass_2x | BSShaderPPLightingProperty_Passes_2x.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apGeom, apSunlight, asCount, abUpdateList, abFirst, abSkinned, abMultitexture, abFacegenBlend, abVertexColors, abTreeBranch, abProjShadow, abParallax, abHair
-int Ownerb60040::FUN_00b60040(void* a1, int a2, unsigned short* a3, unsigned char a4, unsigned char* a5, bool a6, int a7, int a8, int a9, int a10, int a11, bool a12, int a13)
+int Ownerb60040::BSShaderPPLightingProperty_AddTexturePass_2x(void* a1, int a2, unsigned short* a3, unsigned char a4, unsigned char* a5, bool a6, int a7, int a8, int a9, int a10, int a11, bool a12, int a13)
 {
     if (a12) {
         if (!a6) {
             if (a4 == 1) {
-                m_3c->FUN_00b2c0b0(a1, 0x153, *a5, 0, 0, 0, 0, 0);
+                m_3c->BSShaderProperty_RenderPassArray_Add(a1, 0x153, *a5, 0, 0, 0, 0, 0);
                 return 0;
             }
             ++*a3;
         }
         return 0;
     }
-    return FUN_00b5ce20(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a13);
+    return BSShaderPPLightingProperty_AddTexturePass_1x(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a13);
 }
 }
 }   // namespace f3m_00b60040

@@ -23,7 +23,7 @@ struct FUN_00d605d0_Class
 {
     void hkOArchive_write32u(unsigned int value);
     void hkOArchive_write8u(unsigned int value);
-    void FUN_00dda730(unsigned int value);
+    void hkDisplaySerializeOStream_writeQuadVector4(unsigned int value);
     void hkOArchive_write64u(__int64 value);
     void WriteInt(unsigned int value);
     const char* ForwardValueToObject(unsigned int* value);
@@ -61,8 +61,8 @@ bool FUN_00dd9ab0_cls::FUN_00dd9ab0(unsigned int a1, unsigned int a2, int a3, un
     {
         m_pConfiguration->hkOArchive_write32u(0x21);
         m_pConfiguration->hkOArchive_write8u(8);
-        m_pConfiguration->FUN_00dda730(a1);
-        m_pConfiguration->FUN_00dda730(a2);
+        m_pConfiguration->hkDisplaySerializeOStream_writeQuadVector4(a1);
+        m_pConfiguration->hkDisplaySerializeOStream_writeQuadVector4(a2);
         m_pConfiguration->hkOArchive_write32u(a3);
         m_pConfiguration->WriteInt(a4);
     }
@@ -99,13 +99,13 @@ struct FUN_00dd9be0_cls
     int unk00;
     FUN_00d605d0_Class* m_pConfiguration;
     void* m_cs;
-    bool FUN_00dd9be0(unsigned int a, unsigned int b);
+    bool hkServerDebugDisplayHandler_sendMemStatsDump(unsigned int a, unsigned int b);
 };
 
 // @f3 0x00a62120
 // pdb: hkServerDebugDisplayHandler::sendMemStatsDump | hkServerDebugDisplayHandler.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: data, length
-bool FUN_00dd9be0_cls::FUN_00dd9be0(unsigned int value, unsigned int length)
+bool FUN_00dd9be0_cls::hkServerDebugDisplayHandler_sendMemStatsDump(unsigned int value, unsigned int length)
 {
     static_cast<WorldLockStub*>(m_cs)->FUN_00908a00();
     if (m_pConfiguration != 0)
@@ -141,7 +141,7 @@ struct S_00dd9c60
     int unk00;
     FUN_00d605d0_Class* unk04;
     void* unk08;
-    bool FUN_00dd9c60();
+    bool hkServerDebugDisplayHandler_holdImmediate();
 };
 // @f3 0x00a621a0
 struct CS_w137
@@ -158,17 +158,17 @@ struct CS_w137
 };
 struct Cfg_w137 : FUN_00d605d0_Class
 {
-    void FUN_009ee8f0(unsigned int value);
+    void hkOArchive_write32u_2(unsigned int value);
 };
 extern "C" __declspec(dllimport) void __stdcall _fnv_LeaveCriticalSection(void* section);
 
 // pdb: hkServerDebugDisplayHandler::holdImmediate | hkServerDebugDisplayHandler.obj | fnv360_0822_retail, caller_sim, medium
-bool S_00dd9c60::FUN_00dd9c60()
+bool S_00dd9c60::hkServerDebugDisplayHandler_holdImmediate()
 {
     ((CS_w137*)unk08)->FUN_00908a00();
     if (unk04)
     {
-        ((Cfg_w137*)unk04)->FUN_009ee8f0(1);
+        ((Cfg_w137*)unk04)->hkOArchive_write32u_2(1);
         unk04->hkOArchive_write8u(0xb);
     }
     bool r;
@@ -186,7 +186,7 @@ bool S_00dd9c60::FUN_00dd9c60()
 }
 
 
-int __cdecl FUN_00dda850(const char* str);
+int __cdecl hkDisplaySerializeOStream_computeBytesRequired(const char* str);
 
 struct DD9D70StringArray
 {
@@ -203,7 +203,7 @@ static int FUN_00dd9d70(const DD9D70StringArray& strings)
     for (int i = 0; i < strings.m_iElementCount; i++)
     {
         const char* const& s = strings.m_data[i];
-        size += FUN_00dda850(s);
+        size += hkDisplaySerializeOStream_computeBytesRequired(s);
     }
     return size;
 }
@@ -230,39 +230,39 @@ struct FUN_00dd9df0_cls
     int unk00;
     FUN_00d605d0_Class* config;
     void* criticalSection;
-    bool __thiscall FUN_00dd9df0(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4);
+    bool __thiscall hkServerDebugDisplayHandler_displayGeometry(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4);
 };
 
 // Locks the critical section, applies the given values to config and parent, then returns whether the config's check fails.
 // @f3 0x00a61950
 struct Bool95{char value;operator bool()const{return value!=0;}};
 struct Stream95{
-    void FUN_009ee8d0(int value);
-    void FUN_009ee560(unsigned char value);
-    void FUN_00a623b0(unsigned int value);
-    void FUN_009ee8f0(unsigned int value);
-    const char* FUN_009ee770(unsigned int* out);
+    void hkOArchive_write32(int value);
+    void hkOArchive_write8u_2(unsigned char value);
+    void hkDisplaySerializeOStream_writeTransform(unsigned int value);
+    void hkOArchive_write32u_2(unsigned int value);
+    const char* hkOArchive_isOk(unsigned int* out);
 };
 struct Lock95{
     int unk00[6];
     int owner;int count;
     void FUN_00908a00();
 };
-struct Parent95{void FUN_00a61800(unsigned int value);};
+struct Parent95{void hkServerDebugDisplayHandler_sendGeometryData(unsigned int value);};
 // pdb: hkServerDebugDisplayHandler::displayGeometry | hkServerDebugDisplayHandler.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: geometries, transform, color, id, tag
-bool FUN_00dd9df0_cls::FUN_00dd9df0(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4){
+bool FUN_00dd9df0_cls::hkServerDebugDisplayHandler_displayGeometry(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4){
     ((Lock95*)criticalSection)->FUN_00908a00();
     if(config){
         unsigned int value=a1;
-        ((Stream95*)config)->FUN_009ee8d0(FUN_00dd9d70()+0x25);
-        ((Stream95*)config)->FUN_009ee560(5);
-        ((Parent95*)((char*)this-8))->FUN_00a61800(value);
-        ((Stream95*)config)->FUN_00a623b0(a2);
-        ((Stream95*)config)->FUN_009ee8f0(a3);
-        ((Stream95*)config)->FUN_009ee8d0(a4);
+        ((Stream95*)config)->hkOArchive_write32(FUN_00dd9d70()+0x25);
+        ((Stream95*)config)->hkOArchive_write8u_2(5);
+        ((Parent95*)((char*)this-8))->hkServerDebugDisplayHandler_sendGeometryData(value);
+        ((Stream95*)config)->hkDisplaySerializeOStream_writeTransform(a2);
+        ((Stream95*)config)->hkOArchive_write32u_2(a3);
+        ((Stream95*)config)->hkOArchive_write32(a4);
     }
-    bool ok=config && *((Stream95*)config)->FUN_009ee770(&a1)!=0;
+    bool ok=config && *((Stream95*)config)->hkOArchive_isOk(&a1)!=0;
     Lock95* lk=(Lock95*)criticalSection;
     lk->owner=-1;
     lk->count=-1;
@@ -353,14 +353,14 @@ struct FUN_00dda290_lock
 struct BoolResultA61 { bool value; BoolResultA61(); operator bool() const { return value; } };
 struct FUN_00dda290_cfg
 {
-    void FUN_009ee8f0(unsigned int value);
-    void FUN_009ee560(unsigned int value);
-    void FUN_009ee8b0(unsigned int value);
-    void FUN_009ee740(unsigned int a, unsigned int len);
-    void FUN_009ee8d0(unsigned int value);
-    BoolResultA61 FUN_009ee770();
+    void hkOArchive_write32u_2(unsigned int value);
+    void hkOArchive_write8u_2(unsigned int value);
+    void hkOArchive_write16u(unsigned int value);
+    void hkOArchive_writeRaw(unsigned int a, unsigned int len);
+    void hkOArchive_write32(unsigned int value);
+    BoolResultA61 hkOArchive_isOk();
 };
-int FUN_009233f0(unsigned int value);
+int hkString_strLen_2(unsigned int value);
 
 // pdb: hkServerDebugDisplayHandler::displayText | hkServerDebugDisplayHandler.obj | fnv360_0822_retail, objrun_open, low, conflict (bridge: hkServerDebugDisplayHandler::displayAnnotation)
 // pdb params: text, color, id, tag
@@ -370,17 +370,17 @@ int FUN_00dda290_cls::WriteConfigValue(unsigned int a, int aiValue, unsigned int
     if (config != 0)
     {
 
-        int len = FUN_009233f0(a);
+        int len = hkString_strLen_2(a);
         int n = (len < 0xffff) ? len : 0xffff;
-        reinterpret_cast<FUN_00dda290_cfg*>(config)->FUN_009ee8f0(n + 0xb);
-        reinterpret_cast<FUN_00dda290_cfg*>(config)->FUN_009ee560(9);
-        reinterpret_cast<FUN_00dda290_cfg*>(config)->FUN_009ee8b0(n);
-        reinterpret_cast<FUN_00dda290_cfg*>(config)->FUN_009ee740(a, n);
-        reinterpret_cast<FUN_00dda290_cfg*>(config)->FUN_009ee8d0(aiValue);
-        reinterpret_cast<FUN_00dda290_cfg*>(config)->FUN_009ee8d0(c);
+        reinterpret_cast<FUN_00dda290_cfg*>(config)->hkOArchive_write32u_2(n + 0xb);
+        reinterpret_cast<FUN_00dda290_cfg*>(config)->hkOArchive_write8u_2(9);
+        reinterpret_cast<FUN_00dda290_cfg*>(config)->hkOArchive_write16u(n);
+        reinterpret_cast<FUN_00dda290_cfg*>(config)->hkOArchive_writeRaw(a, n);
+        reinterpret_cast<FUN_00dda290_cfg*>(config)->hkOArchive_write32(aiValue);
+        reinterpret_cast<FUN_00dda290_cfg*>(config)->hkOArchive_write32(c);
     }
 
-    bool ok = (config != 0) && (reinterpret_cast<FUN_00dda290_cfg*>(config)->FUN_009ee770());
+    bool ok = (config != 0) && (reinterpret_cast<FUN_00dda290_cfg*>(config)->hkOArchive_isOk());
     reinterpret_cast<FUN_00dda290_lock*>(criticalSection)->leave();
     return !ok;
 }
@@ -437,7 +437,7 @@ struct DD97E0DisplayHandler
     DD97E0OStream* m_pDisplayStream;
     DD97E0CriticalSection* m_pSynchronizationLock;
 
-    int FUN_00dd97e0(int a, int b, int c, int d, int e);
+    int hkServerDebugDisplayHandler_addGeometryInstance(int a, int b, int c, int d, int e);
 };
 
 // Locks m_pSynchronizationLock, checks m_pDisplayStream and its IsStreamValid, then returns 0 if valid or 1 otherwise.
@@ -457,7 +457,7 @@ struct DD97E0LockF3
 };
 // pdb: hkServerDebugDisplayHandler::addGeometryInstance | hkServerDebugDisplayHandler.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: originalInstanceID, transform, id, tag, shapeIdHint
-int DD97E0DisplayHandler::FUN_00dd97e0(int aUnused, int bUnused, int c, int dUnused, int eUnused)
+int DD97E0DisplayHandler::hkServerDebugDisplayHandler_addGeometryInstance(int aUnused, int bUnused, int c, int dUnused, int eUnused)
 {
     ((DD97E0LockF3*)m_pSynchronizationLock)->FUN_00908a00();
     bool ok = m_pDisplayStream && m_pDisplayStream->IsStreamValid();

@@ -41,7 +41,7 @@ struct FUN_00cac980_Holder {
     void* __thiscall hkpCharacterProxy_getShapePhantom();
 };
 struct FUN_00cac910_shell : FUN_00cac980_Holder {
-    const SavedPosition& __thiscall FUN_00cac910();
+    const SavedPosition& __thiscall hkpCharacterProxy_getPosition();
     void* unk00;
     void* unk04;
     void* unk08;
@@ -70,7 +70,7 @@ struct HostClass : NiObject {
         const SavedPosition* result = &zeroPosition;
         if (proxy) {
             this->NiObject::GetStreamableRTTI();
-            result = &proxy->FUN_00cac910();
+            result = &proxy->hkpCharacterProxy_getPosition();
             this->NiObject::GetStreamableRTTI();
         }
         return *result;
@@ -80,16 +80,16 @@ struct HostClass : NiObject {
 
 
 static inline void* GetArgEnt(ArgClass* a) { return a ? a->unk08 : 0; }
-struct ProxyView_c9da80 { void* __thiscall FUN_0091ddd0(); };
+struct ProxyView_c9da80 { void* __thiscall hkpCharacterProxy_getShapePhantom_2(); };
 struct ProxyPosView { const SavedPosition& __thiscall FUN_0091dd60(); };
 struct WorldRemoveView { void __thiscall FUN_009028d0(void* phantom); };
-struct WorldAddView { void __thiscall FUN_00903980(void* phantom); };
+struct WorldAddView { void __thiscall hkpWorld_addPhantom(void* phantom); };
 // pdb: bhkCharacterController::SetShape | bhkCharacterController.obj | fnv360_0721_beta, call_seq + bridge(call_gap|call_gap), high
 bool __thiscall HostClass::bhkCharacterController_SetShape(ArgClass* a1, int aiUnused) {
     if (this) {
         FUN_00cac910_shell* obj = unk08;
         if (obj) {
-            ActionObj* action = (ActionObj*)((ProxyView_c9da80*)obj)->FUN_0091ddd0();
+            ActionObj* action = (ActionObj*)((ProxyView_c9da80*)obj)->hkpCharacterProxy_getShapePhantom_2();
             if (action) {
                 void* oldEntity=action->m_pEntity;
                 if (oldEntity != GetArgEnt(a1)) {
@@ -97,7 +97,7 @@ bool __thiscall HostClass::bhkCharacterController_SetShape(ArgClass* a1, int aiU
                     if (unk08) {SavedPosition position(((ProxyPosView*)unk08)->FUN_0091dd60());}
                     if (world) ((WorldRemoveView*)world)->FUN_009028d0(action);
                     action->AssignEntity(GetArgEnt(a1));
-                    if (world) ((WorldAddView*)world)->FUN_00903980(action);
+                    if (world) ((WorldAddView*)world)->hkpWorld_addPhantom(action);
                     return true;
                 }
             }

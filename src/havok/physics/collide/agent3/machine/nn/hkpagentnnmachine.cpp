@@ -437,7 +437,7 @@ struct ItemStack
     int m_uiItemCount;
 };
 
-void __cdecl FUN_00cfea30(ItemStack* s, int value, int a, int b);
+void __cdecl hkAgentNnMachine_DestroyAgent(ItemStack* s, int value, int a, int b);
 
 // @fnv 0x00cfed90
 // Proposed name (inferred, low confidence): hkAgentNnMachine_DestroyTrack
@@ -449,7 +449,7 @@ void __cdecl FUN_00cfed90(ItemStack* s, int a, int b)
         {
             int iIndex = *(volatile int*)&s->m_uiItemCount;
             int iItemValue = s->m_pItems[iIndex - 1];
-            FUN_00cfea30(s, iItemValue + s->m_base - 0x80, a, b);
+            hkAgentNnMachine_DestroyAgent(s, iItemValue + s->m_base - 0x80, a, b);
         } while (s->m_uiItemCount != 0);
     }
 }
@@ -797,12 +797,12 @@ struct hkpLinkedCollidableCFEA
     hkCollisionEntryArrayCFEA m_kCollisionEntries;
 };
 
-void __cdecl FUN_00cfe020(void* track, hkpAgentNnEntryCFEA* entry);
+void __cdecl hkAgentNnMachine_InternalDeallocateEntry(void* track, hkpAgentNnEntryCFEA* entry);
 
 // @f3 0x00999390
 // pdb: hkAgentNnMachine_DestroyAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: track, entry, dispatcher, constraintOwner
-void __cdecl FUN_00cfea30(void* track, hkpAgentNnEntryCFEA* entry, hkpCollisionDispatcherCFEA* dispatch, void* constraintOwner)
+void __cdecl hkAgentNnMachine_DestroyAgent(void* track, hkpAgentNnEntryCFEA* entry, hkpCollisionDispatcherCFEA* dispatch, void* constraintOwner)
 {
     void __cdecl hkArrayUtil__reduce(void* array, int elemSize, void* storage, int newCapacity);
     switch (entry->m_ucAgentType)
@@ -841,7 +841,7 @@ void __cdecl FUN_00cfea30(void* track, hkpAgentNnEntryCFEA* entry, hkpCollisionD
             }
         }
     }
-    FUN_00cfe020(track, entry);
+    hkAgentNnMachine_InternalDeallocateEntry(track, entry);
 }
 
 
@@ -936,7 +936,7 @@ void __cdecl CloneRecord(hkpAgentNnTrackCFF2* track, hkpAgentNnEntryCFF2* entry)
 
 // Clones records from the end of appendee into track while track's last sector is not full, then inserts appendee's remaining sectors into track's sector array.
 // @f3 0x009994c0
-// Proposed name (inferred, medium confidence): hkAgentNnMachine_AppendTrack
+// name: inferred, medium confidence: hkAgentNnMachine_AppendTrack
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -944,14 +944,14 @@ extern "C" void _ReadWriteBarrier(void);
 void __cdecl hkArrayUtil__reduce(hkSectorArrayCFF2* array, int elemSize, void* storage, int newCapacity);
 struct hkMemoryAllocatorCFF2F3
 {
-    void __thiscall FUN_008f6d90(void* block, int size, int tag);
+    void __thiscall hkThreadMemory_deallocateChunk(void* block, int size, int tag);
 };
 struct hkSectorArrayCFF2F3 : hkSectorArrayCFF2
 {
     void Search(int index, hkpAgentNnSectorCFF2* const* p, int numToInsert);
 };
 
-void __cdecl FUN_00cff290(hkpAgentNnTrackCFF2* track, hkpAgentNnTrackCFF2* appendee)
+void __cdecl hkAgentNnMachine_AppendTrack(hkpAgentNnTrackCFF2* track, hkpAgentNnTrackCFF2* appendee)
 {
     while (track->m_iBytesUsedInLastSector != 0x200)
     {
@@ -968,7 +968,7 @@ void __cdecl FUN_00cff290(hkpAgentNnTrackCFF2* track, hkpAgentNnTrackCFF2* appen
             hkpAgentNnSectorCFF2* sector = appendee->m_kSectors.back();
             appendee->m_kSectors.popBack();
             void* allocator = TlsGetValue(DAT_010f3170);
-            ((hkMemoryAllocatorCFF2F3*)allocator)->FUN_008f6d90(sector, 0x200, 0x27);
+            ((hkMemoryAllocatorCFF2F3*)allocator)->hkThreadMemory_deallocateChunk(sector, 0x200, 0x27);
             appendee->m_iBytesUsedInLastSector = 0x200;
         }
         hkSectorArrayCFF2* sectors = &appendee->m_kSectors;
@@ -1159,7 +1159,7 @@ struct S_cfe020_Pool
 
 // Pops an S_cfe020_Entry from the pool's stack, copies it to dest, updates the owner slot pointers, and releases the block when the pool empties.
 // @f3 0x00998ba0
-// Proposed name (inferred, medium confidence): hkAgentNnMachine_InternalDeallocateEntry
+// name: inferred, medium confidence: hkAgentNnMachine_InternalDeallocateEntry
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -1191,10 +1191,10 @@ struct S_cfe020_OwnerFix
 
 struct S_cfe020_Allocator
 {
-    void __thiscall FUN_008f6d90(void* block, int size, int type);
+    void __thiscall hkThreadMemory_deallocateChunk(void* block, int size, int type);
 };
 
-void FUN_00cfe020(S_cfe020_Pool* pool, S_cfe020_Entry* dest)
+void hkAgentNnMachine_InternalDeallocateEntry(S_cfe020_Pool* pool, S_cfe020_Entry* dest)
 {
     S_cfe020_Entry* src = (S_cfe020_Entry*)(pool->blocks.back() + pool->used - 0x80);
     if (dest != src)
@@ -1213,7 +1213,7 @@ void FUN_00cfe020(S_cfe020_Pool* pool, S_cfe020_Entry* dest)
         pool->blocks.popBack();
         void* allocator = TlsGetValue(DAT_010f3170);
         _ReadWriteBarrier();
-        ((S_cfe020_Allocator*)allocator)->FUN_008f6d90(block, 0x200, 0x27);
+        ((S_cfe020_Allocator*)allocator)->hkThreadMemory_deallocateChunk(block, 0x200, 0x27);
         pool->used = 0x200;
     }
     S_cfe020_Blocks* blocks = &pool->blocks;
@@ -1448,6 +1448,7 @@ struct PairTemporary
 
 // Computes swept transforms for both bodies, copies shapes and keys into temp bodies, and sets out fields from in and temp.
 // @f3 0x009987b0
+// name: medium confidence, the symbol link and a separate reading agree
 struct Task1440Input
 {
     ValueWrapper<const PairBody*> bodyA, bodyB;
@@ -1457,7 +1458,7 @@ struct Task1440Input
 };
 void __cdecl hkSweptTransformUtil_lerp2(const SweptPose&, float, Transform&);
 // pdb: hkAgentNnMachine_initInputAtTime | hkpAgentNnMachine.obj | tesv_win, caller_sim, low
-static void FUN_00cfde10(PairInput& rawOut, PairInput& rawIn, PairTemporary& temp)
+static void hkAgentNnMachine_initInputAtTime(PairInput& rawOut, PairInput& rawIn, PairTemporary& temp)
 {
     Task1440Input& out = reinterpret_cast<Task1440Input&>(rawOut);
     Task1440Input& in = reinterpret_cast<Task1440Input&>(rawIn);
@@ -1478,7 +1479,7 @@ PairInput* volatile g_cfde10_in;
 PairTemporary* volatile g_cfde10_temp;
 void caller_of_FUN_00cfde10()
 {
-    FUN_00cfde10(*g_cfde10_out, *g_cfde10_in, *g_cfde10_temp);
+    hkAgentNnMachine_initInputAtTime(*g_cfde10_out, *g_cfde10_in, *g_cfde10_temp);
 }
 
 PairInput* volatile pairIn;
@@ -1486,5 +1487,5 @@ PairTemporary* volatile pairTemp;
 PairInput* volatile pairOut;
 void pairCaller()
 {
-    FUN_00cfde10(*pairOut, *pairIn, *pairTemp);
+    hkAgentNnMachine_initInputAtTime(*pairOut, *pairIn, *pairTemp);
 }

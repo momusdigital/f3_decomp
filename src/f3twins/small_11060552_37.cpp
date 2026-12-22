@@ -27,28 +27,28 @@ void* S_00b0fb30::FUN_00b0fb30(void)
 
 // ---- family f386
 
-void __fastcall FUN_00b1d650(void*);
+void __fastcall ImageSpaceShaderVolumetricFog_Destructor(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00b1d700 { void* FUN_00b1d700(unsigned char); };
 // pdb: ImageSpaceShaderVolumetricFog::`scalar deleting destructor' | ImageSpaceManager.obj | fnv360_0822_retail, caller_sim, low
 void* C_00b1d700::FUN_00b1d700(unsigned char f)
 {
-    FUN_00b1d650(this);
+    ImageSpaceShaderVolumetricFog_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 208);
     return this;
 }
 
 // ---- family f387
 
-void __fastcall FUN_00b25290(void*);
+void __fastcall SkyShader_Destructor(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
-struct C_00b26f80 { void* FUN_00b26f80(unsigned char f); };
+struct C_00b26f80 { void* SkyShader_ScalarDeletingDestructor(unsigned char f); };
 // pdb: SkyShader::`scalar deleting destructor' | SkyShader.obj | fnv360_0822_retail, objrun, medium
-void* C_00b26f80::FUN_00b26f80(unsigned char f)
+void* C_00b26f80::SkyShader_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00b25290(this);
+    SkyShader_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 240);
     return this;
 }
@@ -78,14 +78,15 @@ void S_00b32360::FUN_00b32360(void)
 
 // ---- family f390
 
-void __fastcall FUN_00b38310(void*);
+void __fastcall BSDistantTreeShader_Destructor(void*);
 void FUN_0089ec10(void*, int);
 
-struct C_00b38e10 { void* FUN_00b38e10(unsigned char); };
+struct C_00b38e10 { void* BSDistantTreeShader_ScalarDeletingDestructor(unsigned char); };
 // pdb: BSDistantTreeShader::`scalar deleting destructor' | BSDistantTreeShader.obj | fnv360_0721_beta, objrun_prop, low
-void* C_00b38e10::FUN_00b38e10(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00b38e10::BSDistantTreeShader_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00b38310(this);
+    BSDistantTreeShader_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 252);
     return this;
 }
@@ -199,15 +200,15 @@ struct V34_00b42a00 {
     virtual void v33();
     virtual void v34();
 };
-struct C_00b42a00 { char pad[0x28]; int f28; char pad2[0x18c - 0x2c]; V40_00b42a00* f18c; V34_00b42a00* f190; void FUN_00b42a00(); void FUN_0088e2a0(); };
+struct C_00b42a00 { char pad[0x28]; int f28; char pad2[0x18c - 0x2c]; V40_00b42a00* f18c; V34_00b42a00* f190; void BoltShader_RecreateRendererData(); void NiD3DShader_RecreateRendererData(); };
 // pdb: BoltShader::RecreateRendererData | BoltShader.obj | fnv360_0822_retail, objrun_open, medium
-void C_00b42a00::FUN_00b42a00()
+void C_00b42a00::BoltShader_RecreateRendererData()
 {
     if (f28) {
         f18c->v40();
         f190->v34();
     }
-    FUN_0088e2a0();
+    NiD3DShader_RecreateRendererData();
 }
 
 // ---- family f395
@@ -226,9 +227,9 @@ void C_00b42d00::FUN_00b42d00_()
 void __fastcall FUN_00b44050(void*);
 void FUN_0089ec10(void*, int);
 
-struct C_00b445c0 { void* FUN_00b445c0(unsigned char); };
-// Proposed name (inferred, medium confidence): BoltShaderProperty::ScalarDeletingDestructor
-void* C_00b445c0::FUN_00b445c0(unsigned char f)
+struct C_00b445c0 { void* BoltShaderProperty_ScalarDeletingDestructor(unsigned char); };
+// name: inferred, medium confidence: BoltShaderProperty::ScalarDeletingDestructor
+void* C_00b445c0::BoltShaderProperty_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00b44050(this);
     if (f & 1) FUN_0089ec10(this, 400);
@@ -238,13 +239,13 @@ void* C_00b445c0::FUN_00b445c0(unsigned char f)
 // ---- family f404
 
 struct P_00b44bf0;
-void __stdcall FUN_0082d9f0(P_00b44bf0*);
+void __stdcall NiNode_OnVisible(P_00b44bf0*);
 
 struct S_00b44bf0 { char pad1[0x34]; int m34; char pad2[0x4c]; char b84; };
 struct P_00b44bf0 { char pad[0xc4]; S_00b44bf0* mc4; };
 // pdb: BSClearZNode::OnVisible | BSClearZNode.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arCuller
-void __stdcall FUN_00b44bf0(P_00b44bf0* p)
+void __stdcall BSClearZNode_OnVisible(P_00b44bf0* p)
 {
     S_00b44bf0* s = p->mc4;
     if (s)
@@ -252,7 +253,7 @@ void __stdcall FUN_00b44bf0(P_00b44bf0* p)
         s->b84 = 0;
         s->m34 = 2;
     }
-    FUN_0082d9f0(p);
+    NiNode_OnVisible(p);
     if (s)
     {
         s->b84 = 1;
@@ -263,15 +264,15 @@ void __stdcall FUN_00b44bf0(P_00b44bf0* p)
 // ---- family f405
 
 extern char DAT_01177d1c;
-void __cdecl FUN_00ad2c70(void);
-void __cdecl FUN_00aef4d0(void);
+void __cdecl BSFadeNode_KillSDM(void);
+void __cdecl BSShaderUtil_KillSDM(void);
 
 // pdb: BSShaderSDM::KillSDM | BSShaderSDM.obj | fnv360_0822_retail, udata + bridge(hash|udata), high
 void BSShaderSDM_KillSDM()
 {
     if (DAT_01177d1c) {
-        FUN_00ad2c70();
-        FUN_00aef4d0();
+        BSFadeNode_KillSDM();
+        BSShaderUtil_KillSDM();
         DAT_01177d1c = 0;
     }
 }
@@ -281,10 +282,11 @@ void BSShaderSDM_KillSDM()
 
 
 struct V_00b45910 { int a, b, c, d; };
-struct C_00b45910 { char pad[0xc]; unsigned short cap; unsigned short n; V_00b45910* items; int* vals; bool FUN_00b45910(V_00b45910*, int); };
+struct C_00b45910 { char pad[0xc]; unsigned short cap; unsigned short n; V_00b45910* items; int* vals; bool DistantLODGroup_Add(V_00b45910*, int); };
 // pdb: DistantLODGroup::Add | DistantLODGroup.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apInstanceData, aiCellKey
-bool C_00b45910::FUN_00b45910(V_00b45910* p, int v)
+// name: medium confidence, the symbol link and a separate reading agree
+bool C_00b45910::DistantLODGroup_Add(V_00b45910* p, int v)
 {
     if (n != cap && p) {
         items[n] = *p;
@@ -299,16 +301,17 @@ bool C_00b45910::FUN_00b45910(V_00b45910* p, int v)
 
 
 
-struct O_00b463d0 { char d[16]; bool FUN_007ff810(O_00b463d0* o); };
-struct C_00b463d0 { char pad[0xac]; O_00b463d0 obj; char bbc; bool FUN_00b463d0(C_00b463d0* o); bool FUN_0082e460(C_00b463d0* o); };
+struct O_00b463d0 { char d[16]; bool NiColorA_OperatorEquals(O_00b463d0* o); };
+struct C_00b463d0 { char pad[0xac]; O_00b463d0 obj; char bbc; bool BSOrderedNode_IsEqual(C_00b463d0* o); bool NiNode_IsEqual(C_00b463d0* o); };
 // pdb: BSOrderedNode::IsEqual | BSOrderedNode.obj | fnv360_0721_beta, objrun, low, conflict (bridge: NiBSPNode::IsEqual)
 // pdb params: pkObject
-bool C_00b463d0::FUN_00b463d0(C_00b463d0* o)
+// name: medium confidence, the symbol link and a separate reading agree
+bool C_00b463d0::BSOrderedNode_IsEqual(C_00b463d0* o)
 {
-    bool r = FUN_0082e460(o);
+    bool r = NiNode_IsEqual(o);
     if (r) {
         if (bbc != o->bbc) return false;
-        if (bbc) return obj.FUN_007ff810(&o->obj);
+        if (bbc) return obj.NiColorA_OperatorEquals(&o->obj);
         r = true;
     }
     return r;
@@ -353,9 +356,9 @@ void __fastcall FUN_00b2c2b0(void*);
 void FUN_0089ec10(void*, int);
 extern char DAT_00ea1680;
 
-struct C_00b46ee0 { void* FUN_00b46ee0(unsigned char); };
+struct C_00b46ee0 { void* VolumetricFogShaderProperty_ScalarDeletingDestructor(unsigned char); };
 // pdb: VolumetricFogShaderProperty::`scalar deleting destructor' | VolumetricFogShaderProperty.obj | fnv360_0822_retail, objrun, medium
-void* C_00b46ee0::FUN_00b46ee0(unsigned char f)
+void* C_00b46ee0::VolumetricFogShaderProperty_ScalarDeletingDestructor(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00ea1680;
     FUN_00b2c2b0(this);
@@ -365,15 +368,15 @@ void* C_00b46ee0::FUN_00b46ee0(unsigned char f)
 
 // ---- family f418
 
-struct O_0046c400 { bool FUN_0046c400(O_0046c400*); };
+struct O_0046c400 { bool NiColorA_OperatorNotEquals(O_0046c400*); };
 
-struct C_00b47010 { char pad[0x60]; O_0046c400 f60; bool FUN_00b47010(C_00b47010* o); bool FUN_00882710(C_00b47010* o); };
+struct C_00b47010 { char pad[0x60]; O_0046c400 f60; bool VolumetricFogShaderProperty_IsEqual(C_00b47010* o); bool Menu_DoKey(C_00b47010* o); };
 // pdb: VolumetricFogShaderProperty::IsEqual | VolumetricFogShaderProperty.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkObject
-bool C_00b47010::FUN_00b47010(C_00b47010* o)
+bool C_00b47010::VolumetricFogShaderProperty_IsEqual(C_00b47010* o)
 {
-    if (o->f60.FUN_0046c400(&f60)) return false;
-    return FUN_00882710(o);
+    if (o->f60.NiColorA_OperatorNotEquals(&f60)) return false;
+    return Menu_DoKey(o);
 }
 
 // ---- family f419
@@ -381,9 +384,10 @@ bool C_00b47010::FUN_00b47010(C_00b47010* o)
 void __fastcall FUN_00b470e0(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
-struct C_00b47470 { void* FUN_00b47470(unsigned char f); };
+struct C_00b47470 { void* HairShaderProperty_ScalarDeletingDestructor(unsigned char f); };
 // pdb: HairShaderProperty::`scalar deleting destructor' | HairShaderProperty.obj | fnv360_0822_retail, caller_sim, low
-void* C_00b47470::FUN_00b47470(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00b47470::HairShaderProperty_ScalarDeletingDestructor(unsigned char f)
 {
     FUN_00b470e0(this);
     if (f & 1) FUN_0089ec10(this, 384);
@@ -393,17 +397,17 @@ void* C_00b47470::FUN_00b47470(unsigned char f)
 // ---- family f420
 
 struct P_00b47cc0;
-char __stdcall FUN_00aeade0(P_00b47cc0*);
+char __stdcall BSShaderPPLightingProperty_SetupGeometry(P_00b47cc0*);
 struct TB_00b47cc0 { void* FUN_00826590(int); };
-struct TC_00b47cc0 { void FUN_0058d000(void*); };
+struct TC_00b47cc0 { void NiAVObject_DetachProperty(void*); };
 
 // pdb: HairShaderProperty::SetupGeometry | HairShaderProperty.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: apGeometry
 char __stdcall FUN_00b47cc0(P_00b47cc0* p)
 {
-    char c = FUN_00aeade0(p);
+    char c = BSShaderPPLightingProperty_SetupGeometry(p);
     void* r = ((TB_00b47cc0*)p)->FUN_00826590(10);
-    if (r) ((TC_00b47cc0*)p)->FUN_0058d000(r);
+    if (r) ((TC_00b47cc0*)p)->NiAVObject_DetachProperty(r);
     return c;
 }
 
@@ -547,14 +551,14 @@ int C_00b50a10::FUN_00b50a10_(int, int)
 
 // ---- family f434
 
-void __fastcall FUN_00b50b30(void*);
+void __fastcall ParallaxShader_Destructor(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00b51e60 { void* FUN_00b51e60(unsigned char); };
 // pdb: ParallaxShader::`scalar deleting destructor' | ParallaxShader.obj | fnv360_0822_retail, objrun_prop, low
 void* C_00b51e60::FUN_00b51e60(unsigned char f)
 {
-    FUN_00b50b30(this);
+    ParallaxShader_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 352);
     return this;
 }
@@ -573,14 +577,15 @@ int C_00b53ab0::SkinShader_GetShaderDecl(X_00b53ab0* a, int b)
 
 // ---- family f439
 
-void __fastcall FUN_00b52fb0(void*);
+void __fastcall SkinShader_Destructor(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
-struct C_00b53ad0 { void* FUN_00b53ad0(unsigned char f); };
+struct C_00b53ad0 { void* SkinShader_ScalarDeletingDestructor(unsigned char f); };
 // pdb: SkinShader::`scalar deleting destructor' | SkinShader.obj | fnv360_0822_retail, objrun_prop, low
-void* C_00b53ad0::FUN_00b53ad0(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00b53ad0::SkinShader_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00b52fb0(this);
+    SkinShader_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 296);
     return this;
 }
@@ -599,14 +604,15 @@ void C_00b53b00::FUN_00b53b00()
 
 // ---- family f447
 
-void __fastcall FUN_00b57be0(void*);
+void __fastcall SpeedTreeBranchShader_Destructor(void*);
 void __cdecl FUN_0089ec10(void*, unsigned int);
 
-struct C_00b58370 { void* FUN_00b58370(unsigned char f); };
+struct C_00b58370 { void* SpeedTreeBranchShader_ScalarDeletingDestructor(unsigned char f); };
 // pdb: SpeedTreeBranchShader::`scalar deleting destructor' | SpeedTreeBranchShader.obj | fnv360_0822_retail, objrun_prop, low
-void* C_00b58370::FUN_00b58370(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00b58370::SpeedTreeBranchShader_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00b57be0(this);
+    SpeedTreeBranchShader_Destructor(this);
     if (f & 1) FUN_0089ec10(this, 300);
     return this;
 }
@@ -627,11 +633,11 @@ void* C_00b5b280::FUN_00b5b280(unsigned char f)
 
 // ---- family f452
 
-struct Pool_1090a78 { void* FUN_0086b930(unsigned); };
+struct Pool_1090a78 { void* MemoryManager_Allocate(unsigned); };
 extern Pool_1090a78 DAT_01090a78;
 extern unsigned DAT_00f7661c;
 
-struct El_00b5b350 { int v; __forceinline static void* operator new[](unsigned n) { return DAT_01090a78.FUN_0086b930(n); } };
+struct El_00b5b350 { int v; __forceinline static void* operator new[](unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); } };
 struct E_00b5b350 { El_00b5b350* p;
     E_00b5b350* FUN_00b5b350(); };
 // pdb: BSInstanceRendering::BSInstanceRendering | BSInstanceRendering.obj | fnv360_0822_retail, call_gap, low
@@ -643,10 +649,10 @@ E_00b5b350* E_00b5b350::FUN_00b5b350()
 
 // ---- family f454
 
-struct O_00b22310 { int FUN_00b22310(); };
+struct O_00b22310 { int ImageSpaceTexture_GetTexture(); };
 
 struct C_00b5b450 { char pad[0x58]; O_00b22310 o; bool FUN_00b5b450(); };
 bool C_00b5b450::FUN_00b5b450()
 {
-    return o.FUN_00b22310() != 0;
+    return o.ImageSpaceTexture_GetTexture() != 0;
 }

@@ -73,7 +73,7 @@ FUN_00e09ba0::FUN_00e09ba0()
 extern int DAT_0102e388;
 // @fnv 0x00e09bd0
 // pdb: TESAttributes::~TESAttributes | TESAttributes.obj | fnv360_0721_beta, call_seq, medium
-void __fastcall FUN_00e09bd0(void* p, int)
+void __fastcall TESAttributes_Destructor(void* p, int)
 {
     *reinterpret_cast<void**>(p) = &DAT_0102e388;
 }
@@ -894,7 +894,7 @@ SplitNode* SplitBuilder::FUN_00e0a270(SplitNode* parent, SplitList* list, int si
 }
 
 void* __cdecl AllocateWithHeader(void* pvAllocator, int iNumBytes);
-void __cdecl FUN_00c856c0(void* pvAllocator, void* pvMem);
+void __cdecl InitSetting_fLeveledActorMultHard(void* pvAllocator, void* pvMem);
 
 template <typename T> inline T* hkAllocateStackE0A5(int n)
 {
@@ -905,7 +905,7 @@ template <typename T> inline T* hkAllocateStackE0A5(int n)
 template <typename T> inline void hkDeallocateStackE0A5(T* p)
 {
     void* pvAllocator = (void*)FUN_00c85750()->unk10;
-    FUN_00c856c0(pvAllocator, p);
+    InitSetting_fLeveledActorMultHard(pvAllocator, p);
 }
 
 class hkInputE0A5

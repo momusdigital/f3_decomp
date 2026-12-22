@@ -213,7 +213,7 @@ struct VUC_VehicleTarget
     virtual void f6() = 0;
     virtual void f7() = 0;
     virtual void f8() = 0;
-    virtual void FUN_00e378e0(void* world) = 0;
+    virtual void LipTask_Cancel(void* world) = 0;
 };
 
 struct VUC_VehicleInstance
@@ -230,7 +230,7 @@ struct VUC_VehicleInstance
     unsigned char m_auiShapeKeys[0x1c];
     VUC_VehicleTarget* m_target;
 
-    void __thiscall FUN_00e378e0(void* world, void* param2);
+    void __thiscall LipTask_Cancel(void* world, void* param2);
 };
 
 // @f3 0x00748fa0
@@ -242,12 +242,12 @@ struct Obj38_7988 {
     virtual void v4();
     virtual void vf(void* arg);
 };
-extern "C" void __stdcall FUN_00aa5a60(void* world, void* param2);
+extern "C" void __stdcall QueuedFile_Cancel(void* world, void* param2);
 // pdb: LipTask::Cancel | LipSyncBackgroundManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aePreviousState, apTaskOwner
-void __thiscall VUC_VehicleInstance::FUN_00e378e0(void* world, void* param2)
+void __thiscall VUC_VehicleInstance::LipTask_Cancel(void* world, void* param2)
 {
-    FUN_00aa5a60(world, param2);
+    QueuedFile_Cancel(world, param2);
     if ((int)world != 5)
     {
         Obj38_7988* o = *(Obj38_7988**)(m_auiShapeKeys + 0x18);
@@ -457,7 +457,7 @@ class SaveWriter_423be0
 {
   public:
     void FUN_006db460(void* data, int size);
-    void FUN_006defa0(void* data, int size);
+    void TESSaveLoadGame_SaveNumericID(void* data, int size);
 };
 extern SaveWriter_423be0* DAT_01079ca4;
 
@@ -478,11 +478,11 @@ void FUN_00e37910_cls::FUN_00e37910()
     unsigned int refID = 0;
     if (target)
         refID = target->refID;
-    DAT_01079ca4->FUN_006defa0(&refID, 4);
+    DAT_01079ca4->TESSaveLoadGame_SaveNumericID(&refID, 4);
 }
 
 
-void __cdecl FUN_00c908c0(VUC_Allocator* allocator, VUC_RealArray* array, int capacity, int stride);
+void __cdecl InitSetting_iMaxArrowsInQuiver(VUC_Allocator* allocator, VUC_RealArray* array, int capacity, int stride);
 struct VUC_BrakingStrategy
 {
     virtual void slot0();
@@ -504,7 +504,7 @@ void VUC_Instance::UpdateVehicleState(float afDeltaTime, const VUC_Filtered& inp
         capacity *= 2;
         if (count >= capacity)
             capacity = count;
-        FUN_00c908c0(alloc, &rFixedArray, capacity, 1);
+        InitSetting_iMaxArrowsInQuiver(alloc, &rFixedArray, capacity, 1);
     }
     rFixedArray.m_iElementCount = count;
     count = vehicle->m_kSecondRealArray.m_iElementCount;
@@ -516,7 +516,7 @@ void VUC_Instance::UpdateVehicleState(float afDeltaTime, const VUC_Filtered& inp
         capacity *= 2;
         if (count >= capacity)
             capacity = count;
-        FUN_00c908c0(alloc, &output.m_kFirstRealArray, capacity, 4);
+        InitSetting_iMaxArrowsInQuiver(alloc, &output.m_kFirstRealArray, capacity, 4);
     }
     output.m_kFirstRealArray.m_iElementCount = count;
     for (int i = 0; i < vehicle->m_kSecondRealArray.m_iElementCount; ++i)
@@ -551,7 +551,7 @@ struct hkMemoryRouterE38D
     }
 };
 
-void __cdecl FUN_00c908c0(hkAllocatorE38D& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkAllocatorE38D& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 
 template <typename T> struct hkArrayE38D
 {
@@ -581,7 +581,7 @@ template <typename T> struct hkArrayE38D
         {
             int iCap2 = 2 * iCapacity;
             int iNewSize = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
     void SetSizeAndGrow(int n)
@@ -938,7 +938,7 @@ struct VUC_TransmissionTarget10
     virtual void f1() = 0;
     virtual void f2() = 0;
     virtual void f3() = 0;
-    virtual void FUN_00e378e0(float dt, void* instance, void* transmission) = 0;
+    virtual void LipTask_Cancel(float dt, void* instance, void* transmission) = 0;
 };
 
 struct VUC_Transmission8
@@ -953,7 +953,7 @@ struct VUC_Transmission8
     float m_extra;
 };
 
-// Copies gear fields into the transmission, calls the target's FUN_00e378e0 with dt, this and the transmission, then copies four fields back.
+// Copies gear fields into the transmission, calls the target's LipTask_Cancel with dt, this and the transmission, then copies four fields back.
 // @fnv 0x00e36fa0
 void VUC_Instance::FUN_00e36fa0(float dt, VUC_Transmission& t) throw()
 {
@@ -968,7 +968,7 @@ void VUC_Instance::FUN_00e36fa0(float dt, VUC_Transmission& t) throw()
     s.m_extra = *reinterpret_cast<float*>(base + 0xd0);
 
     VUC_TransmissionTarget10* target = *reinterpret_cast<VUC_TransmissionTarget10**>(base + 0x2c);
-    target->FUN_00e378e0(dt, this, &t);
+    target->LipTask_Cancel(dt, this, &t);
 
     *reinterpret_cast<signed char*>(base + 0xcc) = s.m_iGearCapacity;
     *reinterpret_cast<signed char*>(base + 0xcd) = s.m_gear2;
@@ -1409,7 +1409,7 @@ struct hkMemoryRouterE39
     }
 };
 hkMemoryRouterE39& __cdecl GetMemoryRouterE39() throw();
-void __cdecl FUN_00c908c0(hkMemoryAllocatorE39& kAlloc, void* pArray, int iNumElements, int iSizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocatorE39& kAlloc, void* pArray, int iNumElements, int iSizeElem);
 
 template <class T> __forceinline void destructE39(T* pArr, int n)
 {
@@ -1439,7 +1439,7 @@ template <class T> class hkClassArrayE39
         {
             int iCap2 = 2 * getCapacity();
             int iNewSize = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
     __forceinline hkClassArrayE39& operator=(const hkClassArrayE39& a)
@@ -2057,11 +2057,11 @@ void VehFr_Vehicle::FUN_00e38140(float dt, VehFr_FrictionParams& params, VehFr_G
 }
 
 namespace fnv_00e38b20 {
-class FUN_00d2b260
+class hkpUnaryAction_Constructor
 {
   public:
-    FUN_00d2b260(void* pkEntity, unsigned long ulUserData) throw();
-    virtual ~FUN_00d2b260() throw();
+    hkpUnaryAction_Constructor(void* pkEntity, unsigned long ulUserData) throw();
+    virtual ~hkpUnaryAction_Constructor() throw();
 
     int unk04, unk08, unk0C, unk10, unk14, unk18;
 };
@@ -2113,7 +2113,7 @@ struct WheelInfoE38B
     int unk00[0x40];
 };
 
-class FUN_00e38b20 : public FUN_00d2b260
+class FUN_00e38b20 : public hkpUnaryAction_Constructor
 {
   public:
     void* m_data;
@@ -2144,7 +2144,7 @@ class FUN_00e38b20 : public FUN_00d2b260
 
 // Passes pkChassis and 0 to the base constructor and zeroes m_data and the subsystem pointer members.
 // @fnv 0x00e38b20
-FUN_00e38b20::FUN_00e38b20(void* pkChassis) throw() : FUN_00d2b260(pkChassis, 0)
+FUN_00e38b20::FUN_00e38b20(void* pkChassis) throw() : hkpUnaryAction_Constructor(pkChassis, 0)
 {
     m_data = 0;
     m_pDriverInput = 0;

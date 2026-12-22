@@ -5,11 +5,11 @@
 
 struct FnvCpu_FUN_00cf58f0_CpuObject : public hkpTransformShape
 {
-    char* FUN_00cf58f0();
+    char* hkpTransformShape_getContainer();
 };
 // @fnv 0x00cf58f0
 // pdb: hkpTransformShape::getContainer | hkpTransformShape.obj | fnv360_0822_retail, objrun_sim, medium
-char* FnvCpu_FUN_00cf58f0_CpuObject::FUN_00cf58f0()
+char* FnvCpu_FUN_00cf58f0_CpuObject::hkpTransformShape_getContainer()
 {
     return reinterpret_cast<char*>(&m_pContainedShape);
 }
@@ -85,7 +85,7 @@ struct PackedTransform
     Quaternion rotationColumn1;
     Quaternion rotationColumn2;
     Quaternion translation;
-    void FUN_00cb2240(int a, Quaternion* base);
+    void hkTransform_setMul_2(int a, Quaternion* base);
 };
 struct Dispatch
 {
@@ -113,16 +113,16 @@ struct FUN_00cf59e0_Class
     int unk28;
     int unk2c;
     Quaternion quaternion;
-    void FUN_00cf59e0(int a, float factor, int flags);
+    void hkpTransformShape_getAabbImpl(int a, float factor, int flags);
 };
 // Builds a PackedTransform from a and quaternion, then forwards it to dispatch->vfn1c with factor and flags.
 // @fnv 0x00cf59e0
 // pdb: hkpTransformShape::getAabbImpl | hkpTransformShape.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: localToWorld, tolerance, out
-void FUN_00cf59e0_Class::FUN_00cf59e0(int a, float factor, int flags)
+void FUN_00cf59e0_Class::hkpTransformShape_getAabbImpl(int a, float factor, int flags)
 {
     PackedTransform transformed;
-    transformed.FUN_00cb2240(a, &quaternion);
+    transformed.hkTransform_setMul_2(a, &quaternion);
     dispatch->vfn1c(&transformed, factor, flags);
 }
 

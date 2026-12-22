@@ -121,8 +121,8 @@ class NiD3DShaderInterface : public NiShader
 };
 void FUN_00e7f920(GraphicsRenderer*);
 void FUN_00e7e8d0(GraphicsRenderer*);
-void FUN_00e92f70(GraphicsRenderer*);
-void FUN_00e93f50(GraphicsRenderer*);
+void NiD3DShaderProgramFactory_SetD3DRenderer(GraphicsRenderer*);
+void NiD3DShaderProgramCreator_SetD3DRenderer(GraphicsRenderer*);
 class NiD3DPass
 {
   public:

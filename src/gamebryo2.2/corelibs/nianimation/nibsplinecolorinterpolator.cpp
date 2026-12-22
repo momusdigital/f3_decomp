@@ -4,13 +4,13 @@
 struct NiBSplineColorInterpolator
 {
     unsigned int m_kColorACPHandle;
-    unsigned int FUN_00a51a20(unsigned short usChannel);
+    unsigned int NiBSplineColorInterpolator_GetControlHandle(unsigned short usChannel);
 };
 
 // @fnv 0x00a51a20
 // pdb: NiBSplineColorInterpolator::GetControlHandle | NiBSplineColorInterpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-unsigned int NiBSplineColorInterpolator::FUN_00a51a20(unsigned short usChannel)
+unsigned int NiBSplineColorInterpolator::NiBSplineColorInterpolator_GetControlHandle(unsigned short usChannel)
 {
     if (usChannel)
         return 0xffff;
@@ -25,7 +25,7 @@ struct BSFadeNode
 };
 struct BaseHolder
 {
-    void __thiscall FUN_00a57f20(int, int);
+    void __thiscall NiBSplineInterpolator_Constructor(int, int);
 };
 extern int DAT_01099d3c;
 struct Obj34
@@ -41,12 +41,12 @@ struct Obj34
 };
 // @fnv 0x00a51c60
 // pdb: NiBSplineColorInterpolator::CreateObject | NiBSplineColorInterpolator.obj | fnv360_0822_retail, objrun, medium
-void* FUN_00a51c60()
+void* NiBSplineColorInterpolator_CreateObject()
 {
     Obj34* p = (Obj34*)BSFadeNode::operator new(52);
     if (p)
     {
-        ((BaseHolder*)p)->FUN_00a57f20(0, 0);
+        ((BaseHolder*)p)->NiBSplineInterpolator_Constructor(0, 0);
         p->vtable = (int)&DAT_01099d3c;
         p->f4 = p->f3 = p->f2 = p->f1 = 0.0f;
         p->unk2c = 0xffff;
@@ -114,13 +114,13 @@ struct A51BF0Property : A51BF0Base
         pkDest->m_iFlags = m_iFlags;
     }
 
-    A51BF0Base* FUN_00a51bf0(A51BF0CloningProcess& kCloning);
+    A51BF0Base* NiBSplineColorInterpolator_CreateClone(A51BF0CloningProcess& kCloning);
 };
 
 // @fnv 0x00a51bf0
 // pdb: NiBSplineColorInterpolator::CreateClone | NiBSplineColorInterpolator.obj | fnv360_0721_retail, objrun, medium, conflict (bridge: NiBSplinePoint3Interpolator::CreateClone)
 // pdb params: kCloning
-A51BF0Base* A51BF0Property::FUN_00a51bf0(A51BF0CloningProcess& kCloning)
+A51BF0Base* A51BF0Property::NiBSplineColorInterpolator_CreateClone(A51BF0CloningProcess& kCloning)
 {
     A51BF0Property* pkClone = new A51BF0Property;
     CopyMemberData(pkClone, kCloning);
@@ -385,14 +385,15 @@ struct S_00a50610_Obj
     virtual int v54(int a);
     virtual int v55(int a);
     virtual unsigned int vfnE0(unsigned int a);
-    bool FUN_00a50610(unsigned short flag);
+    bool NiBSplinePoint3Interpolator_GetChannelPosed(unsigned short flag);
 };
 
 // Returns true when flag is zero and the value returned by vfnE0(0) is not greater than zero; otherwise returns false.
 // @fnv 0x00a50610
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplinePoint3Interpolator::GetChannelPosed | NiBSplinePoint3Interpolator.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: usChannel
-bool S_00a50610_Obj::FUN_00a50610(unsigned short flag)
+bool S_00a50610_Obj::NiBSplinePoint3Interpolator_GetChannelPosed(unsigned short flag)
 {
     if (0 == flag)
     {
@@ -405,8 +406,8 @@ bool S_00a50610_Obj::FUN_00a50610(unsigned short flag)
 extern "C++" unsigned char __stdcall LoadNiBSplineInterpolator(int value);
 
 // @fnv 0x00a50b10
-// Proposed name (inferred, medium confidence): NiBackToFrontAccumulator::IsEqual
-unsigned char __stdcall FUN_00a50b10(int value)
+// name: inferred, medium confidence: NiBackToFrontAccumulator::IsEqual
+unsigned char __stdcall NiBackToFrontAccumulator_IsEqual(int value)
 {
     return LoadNiBSplineInterpolator(value) != 0;
 }
@@ -511,7 +512,7 @@ bool FnvBSplineColorInterpolator::EvaluateColorAtTime(float fTime, float fUnused
 struct FUN_00a51cf0_sub
 {
     unsigned int unk00;
-    bool FUN_004a4c90(FUN_00a51cf0_sub* other);
+    bool NiColorA_OperatorNotEquals(FUN_00a51cf0_sub* other);
 };
 
 struct FUN_00a51cf0_cls
@@ -530,17 +531,18 @@ struct FUN_00a51cf0_cls
     unsigned int m_2c;
 
     bool NiBSplineInterpolator_IsEqual(FUN_00a51cf0_cls* other);
-    bool FUN_00a51cf0(FUN_00a51cf0_cls* other);
+    bool NiBSplineColorInterpolator_IsEqual(FUN_00a51cf0_cls* other);
 };
 // @fnv 0x00a51cf0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiBSplineColorInterpolator::IsEqual | NiBSplineColorInterpolator.obj | tesv_win, hash, low
-bool FUN_00a51cf0_cls::FUN_00a51cf0(FUN_00a51cf0_cls* other)
+bool FUN_00a51cf0_cls::NiBSplineColorInterpolator_IsEqual(FUN_00a51cf0_cls* other)
 {
     if (!NiBSplineInterpolator_IsEqual(other))
     {
         return false;
     }
-    if (m_1c.FUN_004a4c90(&other->m_1c))
+    if (m_1c.NiColorA_OperatorNotEquals(&other->m_1c))
     {
         return false;
     }
@@ -551,7 +553,7 @@ bool FUN_00a51cf0_cls::FUN_00a51cf0(FUN_00a51cf0_cls* other)
 // @fnv 0x00a51a00
 // pdb: NiBSplineColorInterpolator::GetDimension | NiBSplineColorInterpolator.obj | fnv360_0822_retail, objrun_open, medium
 // pdb params: usChannel
-unsigned int __stdcall FUN_00a51a00(unsigned short usValue)
+unsigned int __stdcall NiBSplineColorInterpolator_GetDimension(unsigned short usValue)
 {
     return (0 == usValue) ? 4 : 0;
 }
@@ -565,12 +567,12 @@ struct A51D30Input
 
 struct A51D30BaseLoader
 {
-    void __thiscall FUN_00a58080(NiStream& stream);
+    void __thiscall NiBSplineInterpolator_LoadBinary(NiStream& stream);
 };
 
 struct A51D30ColorLoader
 {
-    void __thiscall FUN_00a69800(NiStream* stream);
+    void __thiscall NiColorA_LoadBinary(NiStream* stream);
 };
 
 struct A51D30Loader : FnvBSplineColorInterpolator
@@ -583,8 +585,8 @@ struct A51D30Loader : FnvBSplineColorInterpolator
 // pdb: NiBSplineColorInterpolator::LoadBinary | NiBSplineColorInterpolator.obj | fnv360_0822_retail, caller_sim + bridge(vtable|caller_sim) + skyrim(caller_sim), high
 void A51D30Loader::NiBSplineColorInterpolator_LoadBinary(NiStream* stream)
 {
-    reinterpret_cast<A51D30BaseLoader*>(this)->FUN_00a58080(*stream);
-    reinterpret_cast<A51D30ColorLoader*>(&m_kDiffuseColor)->FUN_00a69800(stream);
+    reinterpret_cast<A51D30BaseLoader*>(this)->NiBSplineInterpolator_LoadBinary(*stream);
+    reinterpret_cast<A51D30ColorLoader*>(&m_kDiffuseColor)->NiColorA_LoadBinary(stream);
     A51D30Input* input = reinterpret_cast<A51D30Input*>(stream->unk24C);
     {
         int componentSize = 4;

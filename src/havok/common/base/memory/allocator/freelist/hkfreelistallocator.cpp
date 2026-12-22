@@ -25,7 +25,7 @@ struct FUN_00d5f850_cls
     int unk18;
     int unk1C;
     int unk20;
-    void FUN_00d5f850();
+    void TESRegionData_Save();
 };
 
 // Zeroes a six-int buffer, fills it via v28, then stores the second element into unk20.
@@ -45,7 +45,7 @@ struct FUN_0049e910_vt
 };
 
 // pdb: TESRegionData::Save | TESRegionData.obj | fnv360_0822_retail, call_seq, medium
-void FUN_00d5f850_cls::FUN_00d5f850()
+void FUN_00d5f850_cls::TESRegionData_Save()
 {
     int buf[2];
     unsigned char* self = (unsigned char*)this;
@@ -110,7 +110,7 @@ void __stdcall hkpCollisionAgent_invalidateTim(int)
 extern void(__stdcall* DAT_00fdf05c)(int* pkCriticalSection);
 extern void(__stdcall* DAT_00fdf100)(int* pkCriticalSection);
 
-void __cdecl FUN_00d88040(int);
+void __cdecl Destroy_BSRenderer_bAllow30Shaders(int);
 
 struct hkBool
 {
@@ -189,7 +189,7 @@ struct hkLargeBlockIteratorW
 
 // Stand-in for the Fallout: New Vegas pool allocator that owns FUN_00d5fca0.
 
-void __cdecl FUN_00d88040(int);
+void __cdecl Destroy_BSRenderer_bAllow30Shaders(int);
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 

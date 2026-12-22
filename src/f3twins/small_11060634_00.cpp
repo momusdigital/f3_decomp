@@ -26,13 +26,13 @@ void __stdcall FUN_00c01f76(void* p, unsigned size, int count, PF_00c01f76 ctor,
 
 int* __cdecl FUN_00c02a76();
 void __cdecl FUN_00c01e67(int, int, int, int, int);
-void* __cdecl FUN_00c12da8();
+void* __cdecl _getstream();
 void* __cdecl FUN_00c12b08(char*, char*, int, void*);
 void __cdecl FUN_00c07bfa(void*);
 
 // pdb: _fsopen | fopen.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: file, mode, shflag
-void* __cdecl FUN_00c03e07(char* file, char* mode, int shflag)
+void* __cdecl crt_fsopen(char* file, char* mode, int shflag)
 {
     void* r = 0;
     void* stream;
@@ -54,7 +54,7 @@ void* __cdecl FUN_00c03e07(char* file, char* mode, int shflag)
         FUN_00c01e67(0, 0, 0, 0, 0);
         return 0;
     }
-    stream = FUN_00c12da8();
+    stream = _getstream();
     if (stream == 0) {
         *FUN_00c02a76() = 24;
         return 0;
@@ -127,7 +127,7 @@ unsigned __cdecl FUN_00c06b99(void*, unsigned, unsigned, void*);
 
 // pdb: fwrite | fwrite.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: buffer, size, count, stream
-unsigned __cdecl FUN_00c06cf8(void* buf, unsigned size, unsigned count, void* f)
+unsigned __cdecl crt_fwrite(void* buf, unsigned size, unsigned count, void* f)
 {
     unsigned r;
     if (size == 0 || count == 0)
@@ -158,7 +158,8 @@ unsigned __cdecl FUN_00c06d7a(void*, unsigned, unsigned, unsigned, void*);
 
 // pdb: fread_s | fread.obj | fnv360_0822_retail, call_seq, low, conflict (bridge: OEI::IO::add_work_item_to_queue_and_wait)
 // pdb params: buffer, bufferSize, elementSize, count, stream
-unsigned __cdecl FUN_00c06f80(void* buf, unsigned bufsize, unsigned size, unsigned count, void* f)
+// name: medium confidence, the symbol link and a separate reading agree
+unsigned __cdecl crt_fread_s(void* buf, unsigned bufsize, unsigned size, unsigned count, void* f)
 {
     unsigned r = 0;
     if (size == 0 || count == 0)
@@ -189,7 +190,7 @@ int __cdecl FUN_00c07031(void*, long, int);
 
 // pdb: fseek | fseek.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: stream, offset, whence
-int __cdecl FUN_00c070b8(void* f, long off, int whence)
+int __cdecl crt_fseek(void* f, long off, int whence)
 {
     int r;
     int ok = !!(f != 0);
@@ -223,7 +224,7 @@ int __cdecl FUN_00c0713d(void*);
 
 // pdb: ftell | ftell.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: stream
-int __cdecl FUN_00c072d5(void* f)
+int __cdecl crt_ftell(void* f)
 {
     int r;
     int ok = !!(f != 0);
@@ -265,16 +266,16 @@ int __cdecl FUN_00c074af(int a, int b)
 
 void __cdecl FUN_00c07b90(void*);
 void __cdecl FUN_00c07bfa(void*);
-int __cdecl FUN_00c07983(int);
+int __cdecl flsall(int);
 int __cdecl FUN_00c07941(void*);
 
 // pdb: fflush | fflush.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: stream
-int __cdecl FUN_00c07a5d(void* f)
+int __cdecl crt_fflush(void* f)
 {
     int r;
     if (f == 0)
-        return FUN_00c07983(0);
+        return flsall(0);
     FUN_00c07b90(f);
     __try {
         r = FUN_00c07941(f);
@@ -294,7 +295,8 @@ int __cdecl FUN_00c0825b(int, void*);
 
 // pdb: ungetc | ungetc.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: ch, stream
-int __cdecl FUN_00c08379(int c, void* f)
+// name: medium confidence, the symbol link and a separate reading agree
+int __cdecl crt_ungetc(int c, void* f)
 {
     int r;
     int ok = !!(f != 0);
@@ -327,7 +329,8 @@ extern int DAT_01179b5c;
 
 // pdb: setvbuf | setvbuf.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: str, buffer, type, size
-int __cdecl FUN_00c083eb(F_00c083eb* str, char* buffer, int mode, unsigned size)
+// name: medium confidence, the symbol link and a separate reading agree
+int __cdecl crt_setvbuf(F_00c083eb* str, char* buffer, int mode, unsigned size)
 {
     int r = 0;
     int ok1 = !!(str != 0);
@@ -406,12 +409,12 @@ void __stdcall FUN_00c00799(void* ptr, unsigned size, int count, void (__thiscal
 // ---- family f475
 
 void __cdecl FUN_00c068dc();
-void __cdecl FUN_00c068e5();
+void __cdecl _unlockexit();
 int __cdecl FUN_00c00bfb(int);
 
 // pdb: _onexit | onexit.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: func
-int __cdecl FUN_00c00ce3(int a)
+int __cdecl crt_onexit(int a)
 {
     int r;
     FUN_00c068dc();
@@ -419,7 +422,7 @@ int __cdecl FUN_00c00ce3(int a)
         r = FUN_00c00bfb(a);
     }
     __finally {
-        FUN_00c068e5();
+        _unlockexit();
     }
     return r;
 }

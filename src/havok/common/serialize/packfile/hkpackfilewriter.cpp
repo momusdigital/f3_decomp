@@ -7,11 +7,11 @@ struct FUN_00dbdd40_s
 };
 struct FUN_00d46d40_s
 {
-    const char* __thiscall FUN_00d46d40();
+    const char* __thiscall hkClass_getName();
 };
 struct FUN_00d874d0_s
 {
-    void __thiscall FUN_00d874d0(const char*, int);
+    void __thiscall hkCachedHashMap_insert(const char*, int);
 };
 struct FUN_00dbdf30_s
 {
@@ -24,8 +24,8 @@ struct FUN_00dbdf30_s
 void __thiscall FUN_00dbdf30_s::hkPackfileWriter_setSectionForClass(int pNameSource, int a)
 {
     int idx = ((FUN_00dbdd40_s*)this)->GetOrAddString(a);
-    const char* name = ((FUN_00d46d40_s*)(void*)pNameSource)->FUN_00d46d40();
-    ((FUN_00d874d0_s*)((char*)this + 0xa8))->FUN_00d874d0(name, idx);
+    const char* name = ((FUN_00d46d40_s*)(void*)pNameSource)->hkClass_getName();
+    ((FUN_00d874d0_s*)((char*)this + 0xa8))->hkCachedHashMap_insert(name, idx);
 }
 
 struct DepthLimit
@@ -106,17 +106,17 @@ struct FUN_00dbda80_s
 };
 // @f3 0x00a4a5d0
 struct HashMap397 {
-    int FUN_009227d0(const void* key, int defaultValue);
-    void FUN_00922710(void* key, int value);
+    int hkMapBase_getWithDefault(const void* key, int defaultValue);
+    void hkMapBase_insert(void* key, int value);
 };
 // pdb: hkPackfileWriter::addImport | hkPackfileWriter.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 void FUN_00dbda80_s::hkPackfileWriter_addImport(void* key, int value) {
     HashMap397& indices = reinterpret_cast<HashMap397&>(entryIndex);
-    int index = indices.FUN_009227d0(key, -1);
+    int index = indices.hkMapBase_getWithDefault(key, -1);
     if (index >= 0)
         entries[index].state = -2;
-    indices.FUN_00922710(key, -2);
-    reinterpret_cast<HashMap397&>(firstDepth).FUN_00922710(key, value);
+    indices.hkMapBase_insert(key, -2);
+    reinterpret_cast<HashMap397&>(firstDepth).hkMapBase_insert(key, value);
 }
 
 
@@ -137,12 +137,12 @@ struct FUN_00dbdb10_buf
 
 struct FUN_00dc1670_Obj
 {
-    void FUN_00dc1670();
+    void hkStructureLayout_Constructor();
 };
 
 struct FUN_00e02bb0_Obj
 {
-    void FUN_00e02bb0(void* a);
+    void hkPlatformObjectWriter_Constructor(void* a);
 };
 
 struct FUN_00e02ef0_Obj
@@ -157,7 +157,7 @@ struct FUN_00e02a80_Obj
 
 struct FUN_00e02c70_Obj
 {
-    void FUN_00e02c70();
+    void hkPlatformObjectWriter_Destructor();
 };
 
 // @fnv 0x00dbdb10
@@ -166,12 +166,12 @@ void __cdecl chasePointers(void* apArg1, void* apArg2, void* apArg3)
 {
     FUN_00dbdb10_buf buf;
 
-    reinterpret_cast<FUN_00dc1670_Obj*>(&buf.unk00)->FUN_00dc1670();
-    reinterpret_cast<FUN_00e02bb0_Obj*>(&buf.unk14)->FUN_00e02bb0(&buf);
+    reinterpret_cast<FUN_00dc1670_Obj*>(&buf.unk00)->hkStructureLayout_Constructor();
+    reinterpret_cast<FUN_00e02bb0_Obj*>(&buf.unk14)->hkPlatformObjectWriter_Constructor(&buf);
     reinterpret_cast<FUN_00e02ef0_Obj*>(&buf.unk04)->FUN_00e02ef0();
     reinterpret_cast<FUN_00e02a80_Obj*>(&buf.unk14)->hkPlatformObjectWriter_writeObject(&buf.unk04, apArg1, apArg2, apArg3);
     buf.unk04 = (int)&DAT_0102e388;
-    reinterpret_cast<FUN_00e02c70_Obj*>(&buf.unk14)->FUN_00e02c70();
+    reinterpret_cast<FUN_00e02c70_Obj*>(&buf.unk14)->hkPlatformObjectWriter_Destructor();
 }
 
 extern "C" void __cdecl GetOrAddString(void);
@@ -299,16 +299,16 @@ class hkPackfileWriterDB7
 // For hkClass and hkClassEnum objects, indexes new names and maps duplicates to existing entries; returns 0 for duplicates and 1 otherwise.
 // @f3 0x00a4a630
 extern char DAT_00e44a74, DAT_00e44a8c, DAT_00e865d8, DAT_00e865b8;
-struct ClassDB7View { const char* FUN_009b0490() const; unsigned int FUN_009b0bb0(int flags) const; };
+struct ClassDB7View { const char* hkClass_getName() const; unsigned int hkClass_getSignature(int flags) const; };
 extern int __cdecl hkString_strCmp(const char*,const char*);
-struct StringDB7View { void* FUN_009b10f0(const char* key,void* def) const; void FUN_009b0e60(const char* key,void* val); };
+struct StringDB7View { void* hkCachedHashMap_getWithDefault(const char* key,void* def) const; void FUN_009b0e60(const char* key,void* val); };
 struct StreamDB7View {
     void* vtable;
     unsigned short flags;
     short refs;
     void* writer;
     void FUN_00923070(void* mem,int size);
-    void FUN_00943710(const char* msg);
+    void hkOstream_OperatorShiftLeft_3(const char* msg);
     void FUN_00943a60();
 };
 struct ErrorDB7View {
@@ -320,8 +320,8 @@ struct ErrorDB7View {
 extern ErrorDB7View* DAT_010f3364;
 struct DBD7MapView
 {
-    int FUN_009227d0(const void* key, int defaultValue) const;
-    void FUN_00922710(const void* key,int value);
+    int hkMapBase_getWithDefault(const void* key, int defaultValue) const;
+    void hkMapBase_insert(const void* key,int value);
 };
 struct Fwd { static __forceinline const char* key(const char* k) { return k; } };
 // pdb: hkPackfileWriter::notDuplicateMetaData | hkPackfileWriter.obj | fnv360_0822_retail, uconst, high
@@ -329,31 +329,31 @@ struct Fwd { static __forceinline const char* key(const char* k) { return k; } }
 // pdb: hkPackfileWriter::notDuplicateMetaData | hkPackfileWriter.obj | fnv360_0822_retail, uconst, high (was: RegisterObject)
 int hkPackfileWriterDB7::hkPackfileWriter_notDuplicateMetaData(void* pvObject,const hkClassDB7* pkClass) throw()
 {
-    if (hkString_strCmp(((const ClassDB7View*)pkClass)->FUN_009b0490(), &DAT_00e44a74) == 0)
+    if (hkString_strCmp(((const ClassDB7View*)pkClass)->hkClass_getName(), &DAT_00e44a74) == 0)
     {
         const hkClassDB7* vObj = (const hkClassDB7*)pvObject;
-        const char* pcName = ((const ClassDB7View*)(void*)vObj)->FUN_009b0490();
+        const char* pcName = ((const ClassDB7View*)(void*)vObj)->hkClass_getName();
         const hkClassDB7* candidate = (const hkClassDB7*)m_kObjectNameMap.FindValueForKey(pcName,0);
         if (candidate)
         {
-            if (((const ClassDB7View*)(void*)vObj)->FUN_009b0bb0(0) != ((const ClassDB7View*)candidate)->FUN_009b0bb0(0))
+            if (((const ClassDB7View*)(void*)vObj)->hkClass_getSignature(0) != ((const ClassDB7View*)candidate)->hkClass_getSignature(0))
             {
                 unsigned int buffer[128];
                 StreamDB7View stream;
                 stream.FUN_00923070(buffer,512);
-                stream.FUN_00943710(&DAT_00e865d8);
+                stream.hkOstream_OperatorShiftLeft_3(&DAT_00e865d8);
                 DAT_010f3364->message(3,0x2518721c,(const char*)buffer,&DAT_00e865b8,0xa6);
                 stream.FUN_00943a60();
             }
             DBD7MapView* objectIndex=(DBD7MapView*)&m_kObjectIndexMap;
             DBD7MapView* classIndex=(DBD7MapView*)&m_kClassMap;
-            objectIndex->FUN_00922710(((void*)vObj),objectIndex->FUN_009227d0(candidate,-1));
-            classIndex->FUN_00922710(((void*)vObj), (int)candidate);
+            objectIndex->hkMapBase_insert(((void*)vObj),objectIndex->hkMapBase_getWithDefault(candidate,-1));
+            classIndex->hkMapBase_insert(((void*)vObj), (int)candidate);
             return 0;
         }
-        ((StringDB7View*)&m_kObjectNameMap)->FUN_009b0e60(Fwd::key(((const ClassDB7View*)(void*)vObj)->FUN_009b0490()),(void*)(void*)vObj);
+        ((StringDB7View*)&m_kObjectNameMap)->FUN_009b0e60(Fwd::key(((const ClassDB7View*)(void*)vObj)->hkClass_getName()),(void*)(void*)vObj);
     }
-    else if(hkString_strCmp(((const ClassDB7View*)pkClass)->FUN_009b0490(),&DAT_00e44a8c)==0)
+    else if(hkString_strCmp(((const ClassDB7View*)pkClass)->hkClass_getName(),&DAT_00e44a8c)==0)
     {
         const char* pcName2 = *(const char**)pvObject;
         const hkClassDB7* candidate = (const hkClassDB7*)m_kClassLookupMap.FindValueForKey(pcName2,0);
@@ -361,8 +361,8 @@ int hkPackfileWriterDB7::hkPackfileWriter_notDuplicateMetaData(void* pvObject,co
         {
             DBD7MapView* objectIndex=(DBD7MapView*)&m_kObjectIndexMap;
             DBD7MapView* classIndex=(DBD7MapView*)&m_kClassMap;
-            objectIndex->FUN_00922710(pvObject,objectIndex->FUN_009227d0(candidate,-1));
-            classIndex->FUN_00922710(pvObject,(int)candidate);
+            objectIndex->hkMapBase_insert(pvObject,objectIndex->hkMapBase_getWithDefault(candidate,-1));
+            classIndex->hkMapBase_insert(pvObject,(int)candidate);
             return 0;
         }
         ((StringDB7View*)&m_kClassLookupMap)->FUN_009b0e60(*(const char**)pvObject,pvObject);
@@ -417,13 +417,13 @@ template <class T> class hkArrayXdbdd40
     }
 };
 
-extern "C" char* __cdecl FUN_00cb1410(const char* str);
+extern "C" char* __cdecl hkString_strDup(const char* str);
 
 class hkStringMapXdbdd40
 {
   public:
-    int FUN_00d87650(const char* key, int* out);
-    void FUN_00d874d0(const char* key, int value);
+    int hkCachedHashMap_get(const char* key, int* out);
+    void hkCachedHashMap_insert(const char* key, int value);
 };
 
 class hkStringPoolXdbdd40
@@ -442,16 +442,16 @@ class hkStringPoolXdbdd40
 // pdb params: sectionTag
 int hkStringPoolXdbdd40::GetOrAddString(const char* apString)
 {
-    void __cdecl FUN_00901f10(void* a, int b);
+    void __cdecl hkArrayUtil__reserveMore(void* a, int b);
     int index;
-    if (m_map.FUN_00d87650(apString, &index) == 0)
+    if (m_map.hkCachedHashMap_get(apString, &index) == 0)
         return index;
-    char* copy = FUN_00cb1410(apString);
+    char* copy = hkString_strDup(apString);
     int newIndex = m_pStringFunctions.m_iElementCount;
-    m_map.FUN_00d874d0(copy, newIndex);
+    m_map.hkCachedHashMap_insert(copy, newIndex);
     hkArrayXdbdd40<char*>* pArr = &m_pStringFunctions;
     if (pArr->m_iElementCount == pArr->getCapacity())
-        FUN_00901f10(pArr, 4);
+        hkArrayUtil__reserveMore(pArr, 4);
     pArr->m_data[pArr->m_iElementCount] = copy;
     pArr->m_iElementCount++;
     return newIndex;
@@ -460,7 +460,7 @@ int hkStringPoolXdbdd40::GetOrAddString(const char* apString)
 
 struct S00dbde40_Base
 {
-    int __thiscall FUN_00dbddc0(int a, int b, int c);
+    int __thiscall hkPackfileWriter_findSectionFor(int a, int b, int c);
 };
 
 struct S00dbde40_Entry
@@ -520,26 +520,26 @@ struct S00dbde40_Obj : public S00dbde40_Base
     int unk94;
     int unk98;
 
-    void __thiscall FUN_00dbde40(int a, int b, int c, int d, int e);
+    void __thiscall hkPackfileWriter_addPendingWrite(int a, int b, int c, int d, int e);
 };
 
 void* __cdecl FUN_00c85750(void);
 void __cdecl ResizeAudioStream(void* a, void* b, int c);
 
-// Calls FUN_00dbddc0, builds an S00dbde40_Entry, appends it to arr, and increments unk98 or unk94 depending on b.
+// Calls hkPackfileWriter_findSectionFor, builds an S00dbde40_Entry, appends it to arr, and increments unk98 or unk94 depending on b.
 // @f3 0x00a4a8a0
 struct RBase
 {
-    int FUN_00a4a820(int a, int b, int c);
+    int hkPackfileWriter_findSectionFor(int a, int b, int c);
 };
-void __cdecl FUN_00901f10(void* a, int b);
+void __cdecl hkArrayUtil__reserveMore(void* a, int b);
 extern char DAT_0116a994;
 
 // pdb: hkPackfileWriter::addPendingWrite | hkPackfileWriter.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: pointer, klass, pointerIn, klassIn, sectionTag
-void S00dbde40_Obj::FUN_00dbde40(int a, int b, int c, int d, int e)
+void S00dbde40_Obj::hkPackfileWriter_addPendingWrite(int a, int b, int c, int d, int e)
 {
-    int result = ((RBase*)this)->FUN_00a4a820(c, d, e);
+    int result = ((RBase*)this)->hkPackfileWriter_findSectionFor(c, d, e);
     S00dbde40_Entry tmp;
     tmp.unk00 = a;
     tmp.unk04 = b;
@@ -552,7 +552,7 @@ void S00dbde40_Obj::FUN_00dbde40(int a, int b, int c, int d, int e)
 
     if (arr.m_iElementCount == (int)(arr.m_capFlags & 0x3fffffff))
     {
-        FUN_00901f10(&arr, 0x18);
+        hkArrayUtil__reserveMore(&arr, 0x18);
     }
 
     S00dbde40_Entry* pSlot = (S00dbde40_Entry*)((char*)arr.m_data + arr.m_iElementCount * 24);
@@ -783,8 +783,8 @@ struct S00dbddc0_SubA8
 
 struct S00dbddc0_Node
 {
-    int __thiscall FUN_00d46d40();
-    S00dbddc0_Node* __thiscall FUN_00d46d50();
+    int __thiscall hkClass_getName();
+    S00dbddc0_Node* __thiscall hkClass_getParent();
 };
 
 struct S00dbddc0_cls : public S00dbddc0_Base
@@ -831,14 +831,14 @@ struct S00dbddc0_cls : public S00dbddc0_Base
     S00dbddc0_Sub9C m_sub9c;
     S00dbddc0_SubA8 m_suba8;
 
-    int __thiscall FUN_00dbddc0(int a1, S00dbddc0_Node* a2, int a3);
+    int __thiscall hkPackfileWriter_findSectionFor(int a1, S00dbddc0_Node* a2, int a3);
 };
 
 // Looks up a hash entry for a1, then walks the node chain a2 calling GetValue on each key, returning the first hit or calling GetOrAddString(a3).
 // @fnv 0x00dbddc0
 // pdb: hkPackfileWriter::findSectionFor | hkPackfileWriter.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pointer, klass, sectionTag
-int S00dbddc0_cls::FUN_00dbddc0(int a1, S00dbddc0_Node* apStartNode, int a3)
+int S00dbddc0_cls::hkPackfileWriter_findSectionFor(int a1, S00dbddc0_Node* apStartNode, int a3)
 {
     int r = m_sub9c.LookupHashEntry(a1, -1);
     if (r != -1)
@@ -846,7 +846,7 @@ int S00dbddc0_cls::FUN_00dbddc0(int a1, S00dbddc0_Node* apStartNode, int a3)
         return r;
     }
     S00dbddc0_Node* n = apStartNode;
-    int iKey = n->FUN_00d46d40();
+    int iKey = n->hkClass_getName();
     r = m_suba8.GetValue(iKey, -1);
     if (r != -1)
     {
@@ -854,12 +854,12 @@ int S00dbddc0_cls::FUN_00dbddc0(int a1, S00dbddc0_Node* apStartNode, int a3)
     }
     do
     {
-        n = n->FUN_00d46d50();
+        n = n->hkClass_getParent();
         if (n == 0)
         {
             return GetOrAddString(a3);
         }
-        iKey = n->FUN_00d46d40();
+        iKey = n->hkClass_getName();
         r = m_suba8.GetValue(iKey, -1);
     } while (r == -1);
     return r;
@@ -1040,7 +1040,7 @@ struct OwnerE150
     int ub4;
     MapB8E150 mapb8;
     int __thiscall hkPackfileWriter_notDuplicateMetaData(void* a, void* b);
-    void __thiscall FUN_00dbde40(void* a, void* b, void* c, void* d, void* e);
+    void __thiscall hkPackfileWriter_addPendingWrite(void* a, void* b, void* c, void* d, void* e);
     void __thiscall hkPackfileWriter_addObject(void* a1, void* a2, void* a3, void* a4, void* a5);
 };
 
@@ -1054,13 +1054,13 @@ struct TupleListE150
     int m_count;
     int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30;
     void FUN_00941de0();
-    void FUN_009b2fd0();
+    void hkRelocationInfo_Destructor();
 };
-struct MapSetE150 { void FUN_00922710(const void* a1, int value); };
-void __cdecl FUN_00901f10(void*,int);
-void __cdecl FUN_00a4a950(void* a, void* b, TupleListE150* out);
+struct MapSetE150 { void hkMapBase_insert(const void* a1, int value); };
+void __cdecl hkArrayUtil__reserveMore(void*,int);
+void __cdecl chasePointers_2(void* a, void* b, TupleListE150* out);
 extern void* DAT_01065194;
-struct E150RegisterProxy { int FUN_00a4a630(void* a, void* b); void FUN_00a4a8a0(void* a, void* b, void* c, void* d, void* e); };
+struct E150RegisterProxy { int hkPackfileWriter_notDuplicateMetaData_2(void* a, void* b); void hkPackfileWriter_addPendingWrite(void* a, void* b, void* c, void* d, void* e); };
 struct E150Callback { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(void* a, void* b); };
 // pdb: hkPackfileWriter::addObject | hkPackfileWriter.obj | fnv360_0822_retail, call_gap + bridge(call_gap|ustr) + skyrim(call_gap), high
 void OwnerE150::hkPackfileWriter_addObject(void* a1, void* a2, void* a3, void* a4, void* a5)
@@ -1076,37 +1076,37 @@ void OwnerE150::hkPackfileWriter_addObject(void* a1, void* a2, void* a3, void* a
             ((E150Callback*)a4)->v3(&next, &linked);
         if (next)
         {
-            if (!((E150RegisterProxy*)this)->FUN_00a4a630(next, linked))
+            if (!((E150RegisterProxy*)this)->hkPackfileWriter_notDuplicateMetaData_2(next, linked))
                 return;
             if (a1 != next)
             {
                 if (pm->FindSlot((int)next) <= pm->unk08) return;
             }
-            ((MapSetE150*)pm)->FUN_00922710(a1, unk0c);
+            ((MapSetE150*)pm)->hkMapBase_insert(a1, unk0c);
             if (next != a1) {
-                ((MapSetE150*)pm)->FUN_00922710(next, unk0c);
-                ((MapSetE150*)&map58)->FUN_00922710(next, (int)a1);
+                ((MapSetE150*)pm)->hkMapBase_insert(next, unk0c);
+                ((MapSetE150*)&map58)->hkMapBase_insert(next, (int)a1);
             }
-            ((E150RegisterProxy*)this)->FUN_00a4a8a0(next, linked, a1, a2, a5);
+            ((E150RegisterProxy*)this)->hkPackfileWriter_addPendingWrite(next, linked, a1, a2, a5);
             TupleListE150 entries;
             entries.FUN_00941de0();
-            FUN_00a4a950(next, linked, &entries);
+            chasePointers_2(next, linked, &entries);
             for (int i = 0; i < entries.m_count; ++i) {
                 void* b = entries.m_data[i].b;
                 void* c = entries.m_data[i].c;
                 if (c && b) hkPackfileWriter_addObject(b, c, a3, a4, a5);
             }
             hkPackfileWriter_addObject(linked, &DAT_0116a994, a3, a4, DAT_01065194);
-            entries.FUN_009b2fd0();
+            entries.hkRelocationInfo_Destructor();
             return;
         }
-        ((MapSetE150*)pm)->FUN_00922710(a1, -1);
+        ((MapSetE150*)pm)->hkMapBase_insert(a1, -1);
         return;
     }
-    ((MapSetE150*)pm)->FUN_00922710(a1, -1);
+    ((MapSetE150*)pm)->hkMapBase_insert(a1, -1);
     PairListE150* exports = &list80;
     if (exports->m_uiItemCount == (exports->m_pRayCursor & 0x3fffffff))
-        FUN_00901f10(exports, 8);
+        hkArrayUtil__reserveMore(exports, 8);
     PairE150 pair = { a1, a2 };
     exports->m_data[exports->m_uiItemCount] = pair;
     exports->m_uiItemCount++;

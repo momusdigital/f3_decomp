@@ -19,7 +19,7 @@ struct BSFadeNode
     static void* __cdecl operator new(unsigned int);
 };
 
-void* __fastcall FUN_00a75650(void*);
+void* __fastcall NiMaterialProperty_Constructor(void*);
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* value);
 
@@ -53,8 +53,9 @@ struct ObjectWithFloats
 };
 
 // @fnv 0x00a75650
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMaterialProperty::NiMaterialProperty | NiMaterialProperty.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: NiFogProperty::NiFogProperty)
-void* __fastcall FUN_00a75650(void* self)
+void* __fastcall NiMaterialProperty_Constructor(void* self)
 {
     ObjectWithFloats* p = (ObjectWithFloats*)self;
     FUN_00a5c200(self);

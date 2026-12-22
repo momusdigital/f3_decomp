@@ -2,16 +2,16 @@
 // src/havok/animation/animation/mapper/hkaskeletonmapperutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/mapper/hkaskeletonmapperutils.cpp)
 
 // @f3 0x006f5500
-struct GlobalStub { float FUN_006e2a90(); };
+struct GlobalStub { float Calendar_GetHour(); };
 extern GlobalStub DAT_01079f68;
-struct X { void FUN_006f5500(int a, float b); };
-extern void __cdecl FUN_00450ba0(X* self, int a, float b, float c);
+struct X { void Actor_GetMissedPacks(int a, float b); };
+extern void __cdecl TESAIForm_GetMissedPackages(X* self, int a, float b, float c);
 // pdb: Actor::GetMissedPacks | Actor.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apPacks, afStartdate
-void X::FUN_006f5500(int a, float b)
+void X::Actor_GetMissedPacks(int a, float b)
 {
-    float c = DAT_01079f68.FUN_006e2a90();
-    FUN_00450ba0(this, a, b, c);
+    float c = DAT_01079f68.Calendar_GetHour();
+    TESAIForm_GetMissedPackages(this, a, b, c);
 }
 
 
@@ -226,7 +226,7 @@ struct hkMemoryRouterStub
 };
 
 hkMemoryRouterStub* __cdecl FUN_00c85750();
-extern "C" void __cdecl FUN_00c908c0(hkMemoryAllocator* mem, void* array, int numElems, int elemSize);
+extern "C" void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator* mem, void* array, int numElems, int elemSize);
 
 template <typename T> struct HkArray
 {
@@ -265,7 +265,7 @@ template <typename T> struct HkArray
         {
             int cap2 = 2 * capacity;
             int newCap = n < cap2 ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newCap, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newCap, sizeof(T));
         }
     }
 

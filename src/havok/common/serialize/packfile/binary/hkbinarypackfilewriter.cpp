@@ -19,18 +19,18 @@ struct FUN_00dbdf30_s
 struct FUN_00dbc670
 {
     void* m_vft;
-    void FUN_00dbdef0(int);
+    void hkPackfileWriter_addSection(int);
     FUN_00dbc670();
 };
-extern void FUN_00dbe4d0();
-// Calls FUN_00dbe4d0, sets m_vft, then calls FUN_00dbdef0 and hkPackfileWriter_setSectionForClass on four global objects with DAT_011b7aec.
+extern void hkPackfileWriter_Constructor();
+// Calls hkPackfileWriter_Constructor, sets m_vft, then calls hkPackfileWriter_addSection and hkPackfileWriter_setSectionForClass on four global objects with DAT_011b7aec.
 // @fnv 0x00dbc670
-// Proposed name (inferred, medium confidence): hkXmlPackfileWriter::hkXmlPackfileWriter
+// name: inferred, medium confidence: hkXmlPackfileWriter::hkXmlPackfileWriter
 FUN_00dbc670::FUN_00dbc670()
 {
-    FUN_00dbe4d0();
+    hkPackfileWriter_Constructor();
     m_vft = &DAT_010d65bc;
-    FUN_00dbdef0(DAT_011b7a7c);
+    hkPackfileWriter_addSection(DAT_011b7a7c);
     ((FUN_00dbdf30_s*)this)->hkPackfileWriter_setSectionForClass(&g_0126cae8, DAT_011b7aec);
     ((FUN_00dbdf30_s*)this)->hkPackfileWriter_setSectionForClass(&g_0126ca58, DAT_011b7aec);
     ((FUN_00dbdf30_s*)this)->hkPackfileWriter_setSectionForClass(&g_0126cab8, DAT_011b7aec);
@@ -456,7 +456,7 @@ __forceinline S_00db8670_Router& S_GetRouter() throw()
 {
     return *(S_00db8670_Router*)FUN_00c85750();
 }
-void __cdecl FUN_00c908c0(S_00db8670_Heap& alloc, void* array, int reqCapacity, int sizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(S_00db8670_Heap& alloc, void* array, int reqCapacity, int sizeElem) throw();
 
 template <typename T> __forceinline void S_ConstructWithCopy(T* p, int n, const T& fill) throw()
 {
@@ -511,7 +511,7 @@ template <typename T> struct S_00db8670_Array
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(alloc, this, newSize, sizeof(T));
         }
     }
     __forceinline void _setSize(S_00db8670_Heap& alloc, int n) throw()
@@ -716,7 +716,7 @@ struct Dbc860Frame
     Dbc860Triple third;
     Dbc860Triple fourth;
     int trailing;
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 
 struct Dbc860Src
@@ -781,13 +781,13 @@ struct Dbc860Frame
     Dbc860Triple third;
     Dbc860Triple fourth;
     int trailing;
-    void FUN_009b2fd0();
+    void hkRelocationInfo_Destructor();
 };
 }
 extern "C" void __cdecl FUN_00923500(void* dst, int a, int b);
 extern "C" void __cdecl FUN_009234e0(void* dst, void* src, int n);
 extern "C" void __cdecl FUN_009233d0(void* dst, void* src, int n);
-extern "C" void __cdecl FUN_00a4a570(void* dst, int n);
+extern "C" void __cdecl hkPackfileWriter_getCurrentVersion(void* dst, int n);
 extern int DAT_0116c41c;
 // pdb: hkBinaryPackfileWriter::fillSectionTags | hkBinaryPackfileWriter.obj | fnv360_0822_debug, call_seq, low, conflict (skyrim: saveFileHeader)
 // pdb params: context
@@ -807,7 +807,7 @@ static void FUN_00dbc860(Dbc860Src* apSrc, int value, int extra, Dbc860Sink* sin
     FUN_00923500(&header.tail0, -1, 8);
     if (apSrc->m_0c == 0)
     {
-        FUN_00a4a570(&header.guid, 0x10);
+        hkPackfileWriter_getCurrentVersion(&header.guid, 0x10);
     }
     else
     {
@@ -827,7 +827,7 @@ static void FUN_00dbc860(Dbc860Src* apSrc, int value, int extra, Dbc860Sink* sin
     f.fourth.y = 0;
     f.trailing = 0;
     sink->Call(value, &header, &DAT_0116c41c, &f);
-    f.FUN_009b2fd0();
+    f.hkRelocationInfo_Destructor();
 }
 
 
@@ -891,7 +891,7 @@ struct S00dbcdd0_Arr
     int u7;
 };
 
-extern void FUN_00c908c0(void* alloc, void** pData, int newCap, int flag);
+extern void InitSetting_iMaxArrowsInQuiver(void* alloc, void** pData, int newCap, int flag);
 extern void FUN_00ec61c0(void* dst, int value, int n);
 
 template <class T> __forceinline void S00dbcdd0_Construct(T* p, int n, const T& fill)
@@ -904,11 +904,11 @@ template <class T> __forceinline void S00dbcdd0_Construct(T* p, int n, const T& 
 
 // Fills count bytes with -1, calls obj->unk10 when r is nonzero, then frees the buffer if heap-allocated.
 // @f3 0x009d7980
-// Proposed name (inferred, medium confidence): padUp
-extern "C" void __cdecl FUN_00901e90(void** buffer, int capacity, int flag);
+// name: inferred, medium confidence: padUp
+extern "C" void __cdecl hkArrayUtil__reserve(void** buffer, int capacity, int flag);
 struct S00dbcdd0_Tls
 {
-    void __thiscall FUN_008f6d90(void* buffer, unsigned int capacity, int type);
+    void __thiscall hkThreadMemory_deallocateChunk(void* buffer, unsigned int capacity, int type);
 };
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern int DAT_010f3170;
@@ -923,7 +923,7 @@ struct MyArr : S00dbcdd0_Arr
     }
 };
 
-static void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int count)
+static void padUp_2(S00dbcdd0_Obj* obj, unsigned int count)
 {
     int value = (int)obj->tell();
     MyArr arr;
@@ -937,7 +937,7 @@ static void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int count)
             } else {
                 new_capacity = (int)count;
             }
-            FUN_00901e90(&arr.m_data, new_capacity, 1);
+            hkArrayUtil__reserve(&arr.m_data, new_capacity, 1);
         }
 
         for (int index = 0; index < (int)count; ++index) {
@@ -954,7 +954,7 @@ static void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int count)
     if ((arr.m_capFlags & 0x80000000) == 0) {
         unsigned int capacity = arr.m_capFlags & 0x3fffffff;
         tls = (S00dbcdd0_Tls*)DAT_00d9b080((unsigned long)DAT_010f3170);
-        tls->FUN_008f6d90(arr.m_data, capacity, 0x17);
+        tls->hkThreadMemory_deallocateChunk(arr.m_data, capacity, 0x17);
     }
 }
 
@@ -962,13 +962,13 @@ volatile S00dbcdd0_Obj* g_pObj;
 unsigned int g_count;
 void S00dbcdd0_Entry()
 {
-    FUN_00dbcdd0((S00dbcdd0_Obj*)g_pObj, g_count);
+    padUp_2((S00dbcdd0_Obj*)g_pObj, g_count);
 }
 
 
 void S00dbcdd0_Entry(S00dbcdd0_Obj* obj, unsigned int count)
 {
-    FUN_00dbcdd0(obj, count);
+    padUp_2(obj, count);
 }
 
 namespace fnv_00dbd7f0 {
@@ -1027,10 +1027,10 @@ struct BinaryWriter
     int mode;
     int state;
     int extra;
-    void FUN_00d60830(void*, WriterBool);
-    void FUN_00d60590();
+    void hkOArchive_Constructor(void*, WriterBool);
+    void hkOArchive_Destructor();
     void WriteInt(int);
-    void FUN_00d60aa0(int*, int);
+    void hkOArchive_writeArray32u(int*, int);
 };
 struct OutputStream
 {
@@ -1055,7 +1055,7 @@ struct KeyLookup
 };
 struct RootObject
 {
-    int FUN_00d46d40();
+    int hkClass_getName();
 };
 struct RootEntry
 {
@@ -1105,7 +1105,7 @@ struct WriterOwner
     int a88;
     int rootIndex;
     int objectIndex;
-    void FUN_00dbc960(struct SourceData*, int);
+    void hkBinaryPackfileWriter_doDeferredWrites(struct SourceData*, int);
 };
 struct PointerPair
 {
@@ -1181,7 +1181,7 @@ struct SectionContext
     Triple third;
     Triple fourth;
     int trailing;
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 struct Serializer
 {
@@ -1192,7 +1192,7 @@ struct Serializer
     int a04;
     int a08;
     int a0c;
-    int* FUN_00e02a70();
+    int* hkPlatformObjectWriter_getLayout();
 };
 struct SourceData
 {
@@ -1208,7 +1208,7 @@ struct SourceData
     LocalArray<SectionFixups> fixups;
     WriterBool reverse;
 };
-extern void __cdecl FUN_00c908c0(void*, void*, int, int);
+extern void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 struct ReserveAllocator
 {
     virtual void v00();
@@ -1235,7 +1235,7 @@ template <class T> __forceinline void ArrayBase<T>::reserve(ReserveAllocator& al
     if (cap < wanted)
     {
         int newCapacity = wanted < cap * 2 ? cap * 2 : wanted;
-        FUN_00c908c0(&allocator, this, newCapacity, sizeof(T));
+        InitSetting_iMaxArrowsInQuiver(&allocator, this, newCapacity, sizeof(T));
     }
 }
 template <class T> __forceinline void ArrayBase<T>::resize(int wanted, const int& value)
@@ -1271,7 +1271,7 @@ template <class T> __forceinline void ArrayBase<T>::releaseOnly()
 // Writes global and local fixup data for each section, then serializes each section and writes the root object header to the stream.
 // @f3 0x009d7bc0
 struct OutputArrayRouter {
-    void FUN_008f6d90(void* data, int bytes, int tag);
+    void hkThreadMemory_deallocateChunk(void* data, int bytes, int tag);
 };
 template<class T> struct OutputArrayBase {
     T* data;
@@ -1283,13 +1283,13 @@ template<class T> struct OutputArrayBase {
         if (cap < wanted) {
             int newCapacity;
             newCapacity = wanted < cap*2 ? cap*2 : wanted;
-            FUN_00901e90((void**)this, newCapacity, sizeof(T));
+            hkArrayUtil__reserve((void**)this, newCapacity, sizeof(T));
         }
     }
     __forceinline void resize(int wanted, const int& value) {
         int oldSize = size;
         if ((capacity & 0x3fffffff) < wanted)
-            FUN_00901e90((void**)this, wanted, sizeof(T));
+            hkArrayUtil__reserve((void**)this, wanted, sizeof(T));
         for (int i = oldSize; i < wanted; i++) data[i] = value;
         size = wanted;
     }
@@ -1302,7 +1302,7 @@ template<class T> struct OutputArrayBase {
             int count = capacity & 0x3fffffff;
             OutputArrayRouter* router;
             router = static_cast<OutputArrayRouter*>(DAT_00d9b080(DAT_010f3170));
-            router->FUN_008f6d90(data, count*sizeof(T), 0x17);
+            router->hkThreadMemory_deallocateChunk(data, count*sizeof(T), 0x17);
         }
     }
 };
@@ -1310,7 +1310,7 @@ template<class T> struct TemporaryOutput : OutputArrayBase<T> {
     TemporaryOutput() { data = 0; size = 0; *(volatile int*)&capacity = 0x80000000; }
     __forceinline void initializeSize(int wanted, const int& value) {
         if (wanted > 0) {
-            FUN_00901e90((void**)this, wanted, sizeof(T));
+            hkArrayUtil__reserve((void**)this, wanted, sizeof(T));
             for (int i = 0; wanted > i; i++) data[i] = value;
         }
         size = wanted;
@@ -1320,7 +1320,7 @@ template<class T> struct TemporaryOutput : OutputArrayBase<T> {
             int count = capacity & 0x3fffffff;
             OutputArrayRouter* router;
             router = static_cast<OutputArrayRouter*>(DAT_00d9b080(DAT_010f3170));
-            router->FUN_008f6d90(data, count*sizeof(T), 0x17);
+            router->hkThreadMemory_deallocateChunk(data, count*sizeof(T), 0x17);
         }
     }
 };
@@ -1333,10 +1333,10 @@ extern int DAT_0116c44c;
 extern char DAT_011b7b89;
 // pdb: hkBinaryPackfileWriter::doDeferredWrites | hkBinaryPackfileWriter.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: context, sectionHeadersStart
-void WriterOwner::FUN_00dbc960(SourceData* source, int position)
+void WriterOwner::hkBinaryPackfileWriter_doDeferredWrites(SourceData* source, int position)
 {
     BinaryWriter values;
-    values.FUN_00d60830(source->stream, source->reverse);
+    values.hkOArchive_Constructor(source->stream, source->reverse);
     {
         int ptr;
         ptr = 0;
@@ -1374,7 +1374,7 @@ void WriterOwner::FUN_00dbc960(SourceData* source, int position)
                         } while (++j < pGlobals->size);
                     }
                     source->stream->seek(globalSection->base + globalSection->globalOffset, 0);
-                    values.FUN_00d60aa0(n.data, n.size);
+                    values.hkOArchive_writeArray32u(n.data, n.size);
                     n.release();
                 }
                 LocalArray<LocalFixup>* b;
@@ -1396,7 +1396,7 @@ void WriterOwner::FUN_00dbc960(SourceData* source, int position)
                     out.data[2 + offset] = mapped;
                 }
                 source->stream->seek(localSection->localOffset + localSection->base, 0);
-                values.FUN_00d60aa0(out.data, out.size);
+                values.hkOArchive_writeArray32u(out.data, out.size);
                 out.release();
             } while (++ptr < source->sections.size);
         }
@@ -1407,23 +1407,23 @@ void WriterOwner::FUN_00dbc960(SourceData* source, int position)
         SectionContext context;
         context.trailing = 0;
         source->serializer.serialize(source->stream, &source->sections.data[s], &DAT_0116c44c, &context);
-        context.FUN_00e028e0();
+        context.hkRelocationInfo_Destructor();
     }
     source->stream->seek(24, 0);
     WriterBool p;
-    p.value = (unsigned char)(((unsigned int)*source->serializer.FUN_00e02a70()) >> 8) != (unsigned char)DAT_011b7b89;
+    p.value = (unsigned char)(((unsigned int)*source->serializer.hkPlatformObjectWriter_getLayout()) >> 8) != (unsigned char)DAT_011b7b89;
     BinaryWriter ptr;
-    ptr.FUN_00d60830(source->stream, p);
+    ptr.hkOArchive_Constructor(source->stream, p);
     ptr.WriteInt(source->pointers.data[rootIndex].first);
     ptr.WriteInt(source->pointers.data[rootIndex].second);
     RootObject* section;
     section = roots[objectIndex].object;
     ptr.WriteInt(0);
     unsigned long index;
-    index = section->FUN_00d46d40();
+    index = section->hkClass_getName();
     ptr.WriteInt(source->keys.GetValue(index, -1));
-    ptr.FUN_00d60590();
-    values.FUN_00d60590();
+    ptr.hkOArchive_Destructor();
+    values.hkOArchive_Destructor();
 }
 
 
@@ -1443,7 +1443,7 @@ struct ClockObj
 struct FUN_00d46d40_s
 {
     const char* text;
-    const char* FUN_00d46d40();
+    const char* hkClass_getName();
 };
 
 struct MapBool
@@ -1525,7 +1525,7 @@ struct Entry52
     int trailing;
     Entry52() : trailing(0)
     {}
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 struct Arr52
 {
@@ -1574,7 +1574,7 @@ struct ThisEntry
 };
 __forceinline const char* ThisEntry::getName()
 {
-    return ((FUN_00d46d40_s*)t04)->FUN_00d46d40();
+    return ((FUN_00d46d40_s*)t04)->hkClass_getName();
 }
 struct ThisSub
 {
@@ -1611,7 +1611,7 @@ struct ThisCls
 extern int DAT_011b7aec;
 void* FUN_00c85750();
 extern void __cdecl ResizeAudioStream(void* allocator, void* vec, unsigned int elemSize);
-extern void __cdecl FUN_00c908c0(void* a, void* vec, int n, int elem);
+extern void __cdecl InitSetting_iMaxArrowsInQuiver(void* a, void* vec, int n, int elem);
 extern int __cdecl hkString_strLen(void* p);
 struct Router
 {
@@ -1628,7 +1628,7 @@ struct Router
 extern "C" void _ReadWriteBarrier();
 
 extern void FUN_00ec61c0(void* dst, int value, int n);
-static void FUN_00dbcdd0(ClockObj* obj0, unsigned int count)
+static void padUp_2(ClockObj* obj0, unsigned int count)
 {
     S00dbcdd0_Obj* obj = (S00dbcdd0_Obj*)obj0;
     int value = (int)obj->tell();
@@ -1645,7 +1645,7 @@ static void FUN_00dbcdd0(ClockObj* obj0, unsigned int count)
         {
             newCap = (int)count;
         }
-        FUN_00c908c0(&heap, &arr, newCap, 1);
+        InitSetting_iMaxArrowsInQuiver(&heap, &arr, newCap, 1);
     }
     int end = (int)arr.m_data + arr.m_iElementCount;
     int fill = (int)count - arr.m_iElementCount;
@@ -1677,7 +1677,7 @@ struct Work
     int extra;
     Work() : extra(0)
     {}
-    void FUN_00e028e0();
+    void hkRelocationInfo_Destructor();
 };
 
 template <class A> __forceinline void Reserve(A& array, BDBD910Allocator& alloc, int n, int size)
@@ -1688,13 +1688,13 @@ template <class A> __forceinline void Reserve(A& array, BDBD910Allocator& alloc,
         cap *= 2;
         if (n >= cap)
             cap = n;
-        FUN_00c908c0(&alloc, &array, cap, size);
+        InitSetting_iMaxArrowsInQuiver(&alloc, &array, cap, size);
     }
 }
 template <class T> __forceinline void Destroy(T* p, int count)
 {
     for (int i = 0; i < count; ++i)
-        p[i].FUN_00e028e0();
+        p[i].hkRelocationInfo_Destructor();
 }
 template <class T> __forceinline void Construct(T* p, int count)
 {
@@ -1764,11 +1764,11 @@ __forceinline MapIter NextPair(PairMap* map, MapIter previous)
 // Writes every pending object of a binary packfile, section by section, and collects the fixups of each section.
 // The container and stream types below are the inline library code this function was built from.
 namespace pfw9d7fd0 {
-extern "C" void __cdecl FUN_00901f10(void* arr, int elemSize);
-extern "C" int __cdecl FUN_009233f0(const char* s);
+extern "C" void __cdecl hkArrayUtil__reserveMore(void* arr, int elemSize);
+extern "C" int __cdecl hkString_strLen_2(const char* s);
 
 struct ThreadMemory {
-    void FUN_008f6d90(void* p, int nbytes, int cls) throw();
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls) throw();
 };
 
 // One-byte boolean class.
@@ -1778,14 +1778,14 @@ struct Bool {
     operator bool() const { return m_bool != 0; }
 };
 
-// Untyped view of an array header; FUN_00929ad0 exchanges two headers.
+// Untyped view of an array header; hkArray_swap exchanges two headers.
 struct ArrayBase {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
-    void FUN_00929ad0(ArrayBase& other) throw();
+    void hkArray_swap(ArrayBase& other) throw();
 };
-__declspec(noinline) void ArrayBase::FUN_00929ad0(ArrayBase& other) throw()
+__declspec(noinline) void ArrayBase::hkArray_swap(ArrayBase& other) throw()
 {
     void* data = m_data;
     m_data = other.m_data;
@@ -1814,7 +1814,7 @@ template <class T> struct Array {
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
             int capacity = getCapacity();
             ThreadMemory* memory = (ThreadMemory*)DAT_00d9b080((unsigned long)DAT_010f3170);
-            memory->FUN_008f6d90(m_data, capacity * sizeof(T), 0x17);
+            memory->hkThreadMemory_deallocateChunk(m_data, capacity * sizeof(T), 0x17);
         }
     }
     void reserve(int n)
@@ -1823,7 +1823,7 @@ template <class T> struct Array {
         if (capacity < n) {
             int doubled = 2 * capacity;
             int newSize = (n < doubled) ? doubled : n;
-            FUN_00901e90((void**)this, newSize, sizeof(T));
+            hkArrayUtil__reserve((void**)this, newSize, sizeof(T));
         }
     }
     void setSize(int n) { reserve(n); m_size = n; }
@@ -1831,7 +1831,7 @@ template <class T> struct Array {
     T& expandOne()
     {
         if (m_size == getCapacity())
-            FUN_00901f10(this, sizeof(T));
+            hkArrayUtil__reserveMore(this, sizeof(T));
         return m_data[m_size++];
     }
     void removeAt(int index)
@@ -1839,9 +1839,9 @@ template <class T> struct Array {
         m_size--;
         m_data[index] = m_data[m_size];
     }
-    void swap(Array& other) { ((ArrayBase*)this)->FUN_00929ad0(*(ArrayBase*)&other); }
+    void swap(Array& other) { ((ArrayBase*)this)->hkArray_swap(*(ArrayBase*)&other); }
     // Forwarding wrapper (a tail jump in the image) to the untyped exchange.
-    __declspec(noinline) void FUN_00a82280(Array& other) throw() { ((ArrayBase*)this)->FUN_00929ad0(*(ArrayBase*)&other); }
+    __declspec(noinline) void FUN_00a82280(Array& other) throw() { ((ArrayBase*)this)->hkArray_swap(*(ArrayBase*)&other); }
 };
 // An array local that gives its storage back when it goes out of scope.
 template <class T> struct ScopedArray : Array<T> {
@@ -1862,7 +1862,7 @@ struct RelocationInfo {
     StringPool* m_pool;
     RelocationInfo() : m_pool(0) {}
     RelocationInfo(const RelocationInfo&) {}
-    void FUN_009b2fd0() throw(); // releases the four arrays
+    void hkRelocationInfo_Destructor() throw(); // releases the four arrays
 };
 
 // Array of objects with constructors: growth copy-constructs into new storage and destroys the old elements.
@@ -1880,7 +1880,7 @@ template <class T> struct ObjectArray {
             construct(m_array.begin(), size, old.begin());
             m_array.setSizeUnchecked(size);
             for (int j = 0; j < old.getSize(); ++j)
-                old[j].FUN_009b2fd0();
+                old[j].hkRelocationInfo_Destructor();
         }
     }
     static __forceinline void construct(T* t, int from, int to)
@@ -1898,7 +1898,7 @@ template <class T> struct ObjectArray {
         int size = m_array.getSize();
         if (n < size) {
             for (int i = n; i < size; ++i)
-                m_array[i].FUN_009b2fd0();
+                m_array[i].hkRelocationInfo_Destructor();
         } else {
             reserve(n);
             construct(m_array.begin(), size, n);
@@ -1935,9 +1935,9 @@ struct Archive {
     int unk0c;
     void FUN_009ee7e0(Stream* stream, Bool byteSwap) throw();
     void FUN_009ee850() throw();
-    void FUN_009ee590(const void* data, int elemSize, int count) throw();
-    void FUN_009ee8d0(int value) throw();
-    void FUN_009ee740(const void* data, int nbytes) throw();
+    void hkOArchive_writeArrayGeneric_2(const void* data, int elemSize, int count) throw();
+    void hkOArchive_write32(int value) throw();
+    void hkOArchive_writeRaw(const void* data, int nbytes) throw();
 };
 struct Options {
     int unk00;
@@ -1988,13 +1988,13 @@ struct PointerMap {
     unsigned long* m_elem;
     int m_numElems;
     int m_hashMod;
-    unsigned long FUN_009227d0(unsigned long key, unsigned long def) throw();
+    unsigned long hkMapBase_getWithDefault(unsigned long key, unsigned long def) throw();
 };
 // Hash map stored as a run of keys followed by a run of values.
 // Typed front of a pointer map from addresses to names.
 struct NameMap {
     PointerMap m_map;
-    const char* getWithDefault(void* key, const char* def) { return (const char*)m_map.FUN_009227d0((unsigned long)key, (unsigned long)def); }
+    const char* getWithDefault(void* key, const char* def) { return (const char*)m_map.hkMapBase_getWithDefault((unsigned long)key, (unsigned long)def); }
 };
 struct ExportMap {
     unsigned long* m_elem;
@@ -2026,18 +2026,18 @@ struct ClassMapBase {
     void* m_elem;
     int m_numElems;
     int m_hashMod;
-    int FUN_009b0dc0() throw();
-    Bool FUN_009b0e40(int it) throw();
-    const void* FUN_009b0df0(int it) throw();
-    int FUN_009b0e10(int it) throw();
+    int hkCachedHashMap_getIterator() throw();
+    Bool hkCachedHashMap_isValid(int it) throw();
+    const void* hkCachedHashMap_getValue(int it) throw();
+    int hkCachedHashMap_getNext(int it) throw();
 };
 // Typed front of the class map: every member forwards to the untyped map.
 struct ClassMap {
     ClassMapBase m_map;
-    int getIterator() { return m_map.FUN_009b0dc0(); }
-    Bool isValid(int it) { return m_map.FUN_009b0e40(it); }
-    const void* getValue(int it) { return m_map.FUN_009b0df0(it); }
-    int getNext(int it) { return m_map.FUN_009b0e10(it); }
+    int getIterator() { return m_map.hkCachedHashMap_getIterator(); }
+    Bool isValid(int it) { return m_map.hkCachedHashMap_isValid(it); }
+    const void* getValue(int it) { return m_map.hkCachedHashMap_getValue(it); }
+    int getNext(int it) { return m_map.hkCachedHashMap_getNext(it); }
 };
 struct Writer {
     int unk00;
@@ -2047,12 +2047,12 @@ struct Writer {
     NameMap imports;
     ExportMap exports;
     ClassMap knownClasses;
-    void FUN_009d78d0(SaveContext& context, const void* klass, int absoluteDataStart) throw();
-    int FUN_00a4a7b0(int tag) throw();
+    void hkBinaryPackfileWriter_writeClassName_2(SaveContext& context, const void* klass, int absoluteDataStart) throw();
+    int hkPackfileWriter_sectionTagToIndex(int tag) throw();
     __forceinline void writeAllObjects(SaveContext& context);
 };
 
-inline void padUp(Stream* stream, int pad) { FUN_00dbcdd0((S00dbcdd0_Obj*)stream, (unsigned int)pad); }
+inline void padUp(Stream* stream, int pad) { padUp_2((S00dbcdd0_Obj*)stream, (unsigned int)pad); }
 
 __forceinline void Writer::writeAllObjects(SaveContext& context)
 {
@@ -2065,9 +2065,9 @@ __forceinline void Writer::writeAllObjects(SaveContext& context)
         specialClasses[2] = &g_0126cab8;
         specialClasses[3] = &g_0126ca88;
         for (int i = 0; i < 4; ++i)
-            FUN_009d78d0(context, specialClasses[i], section.absoluteDataStart);
+            hkBinaryPackfileWriter_writeClassName_2(context, specialClasses[i], section.absoluteDataStart);
         for (int it = knownClasses.getIterator(); knownClasses.isValid(it); it = knownClasses.getNext(it))
-            FUN_009d78d0(context, knownClasses.getValue(it), section.absoluteDataStart);
+            hkBinaryPackfileWriter_writeClassName_2(context, knownClasses.getValue(it), section.absoluteDataStart);
         padUp(context.stream, 16);
         int offset = context.stream->tell() - section.absoluteDataStart;
         section.localFixupsOffset = offset;
@@ -2079,7 +2079,7 @@ __forceinline void Writer::writeAllObjects(SaveContext& context)
     }
     context.locations.setSize(pendingWrites.getSize());
     context.fixups.setSize(context.sections.getSize());
-    int typesIndex = FUN_00a4a7b0(DAT_011b7aec);
+    int typesIndex = hkPackfileWriter_sectionTagToIndex(DAT_011b7aec);
     for (int sectionIndex = 1; sectionIndex < context.sections.getSize(); ++sectionIndex) {
         SectionHeader& section = context.sections[sectionIndex];
         section.absoluteDataStart = context.stream->tell();
@@ -2124,7 +2124,7 @@ __forceinline void Writer::writeAllObjects(SaveContext& context)
         Archive oa;
         oa.FUN_009ee7e0(context.stream, context.byteSwap);
         section.localFixupsOffset = context.stream->tell() - section.absoluteDataStart;
-        oa.FUN_009ee590(fixups.m_local.begin(), 4, fixups.m_local.getSize() * 2);
+        oa.hkOArchive_writeArrayGeneric_2(fixups.m_local.begin(), 4, fixups.m_local.getSize() * 2);
         padUp(context.stream, 16);
         section.globalFixupsOffset = context.stream->tell() - section.absoluteDataStart;
         context.stream->seek(fixups.m_global.getSize() * 12, 1);
@@ -2139,35 +2139,35 @@ __forceinline void Writer::writeAllObjects(SaveContext& context)
             int it = exports.getIterator();
             bool exported = false;
             for (; exports.isValid(it); it = exports.getNext(it)) {
-                int index = (int)knownObjects.FUN_009227d0(exports.getKey(it), (unsigned long)-1);
+                int index = (int)knownObjects.hkMapBase_getWithDefault(exports.getKey(it), (unsigned long)-1);
                 if (index >= 0 && pendingWrites[index].sectionIndex == sectionIndex) {
                     const char* name = (const char*)exports.getValue(it);
                     exported = true;
-                    oa.FUN_009ee8d0(context.locations[index].offset);
-                    oa.FUN_009ee740(name, FUN_009233f0(name) + 1);
+                    oa.hkOArchive_write32(context.locations[index].offset);
+                    oa.hkOArchive_writeRaw(name, hkString_strLen_2(name) + 1);
                     padUp(context.stream, 4);
                 }
             }
             if (exported) {
-                oa.FUN_009ee8d0(-1);
+                oa.hkOArchive_write32(-1);
                 padUp(context.stream, 16);
             }
         }
         section.importsOffset = context.stream->tell() - section.absoluteDataStart;
         for (int m = 0; m < fixups.m_imports.getSize(); ++m) {
             ImportFixup& import = fixups.m_imports[m];
-            oa.FUN_009ee8d0(import.fromOffset);
-            oa.FUN_009ee740(import.identifier, FUN_009233f0(import.identifier) + 1);
+            oa.hkOArchive_write32(import.fromOffset);
+            oa.hkOArchive_writeRaw(import.identifier, hkString_strLen_2(import.identifier) + 1);
             padUp(context.stream, 4);
         }
         if (fixups.m_imports.getSize() != 0) {
-            oa.FUN_009ee8d0(-1);
+            oa.hkOArchive_write32(-1);
             context.fixups.m_array[sectionIndex].m_imports.swap(fixups.m_imports);
             padUp(context.stream, 16);
         }
         section.endOffset = context.stream->tell() - section.absoluteDataStart;
         oa.FUN_009ee850();
-        fixups.FUN_009b2fd0();
+        fixups.hkRelocationInfo_Destructor();
     }
 }
 }
@@ -2251,7 +2251,7 @@ void SectionTagsPrivate::Writer::FUN_00dbc7a0(SectionTagsPrivate::Context* conte
         int newCap = headers->getCapacity() * 2;
         if (count >= newCap)
             newCap = count;
-        FUN_00901e90((void**)headers, newCap, 0x30);
+        hkArrayUtil__reserve((void**)headers, newCap, 0x30);
     }
 
     headers->size = count;

@@ -15,9 +15,9 @@ extern int DAT_0109b72c;
 
 // Allocates a 0x1c-byte NiProperty, constructs it, sets a short field at offset 0x18 to 8 and installs the vtable, returning the object or null.
 // @f3 0x008260d0
-// Proposed name (inferred, medium confidence): NiAlphaProperty::CreateObject
+// name: inferred, medium confidence: NiAlphaProperty::CreateObject
 extern int FUN_00db7534;
-NiProperty* FUN_00a5f280()
+NiProperty* NiAlphaProperty_CreateObject()
 {
     NiProperty* p = static_cast<NiProperty*>(BSFadeNode::operator new(0x1c));
     if (p)
@@ -39,7 +39,7 @@ struct NiObject
 struct EqBase
 {
     char _pad[0x18];
-    bool FUN_00a62140(NiObject*);
+    bool NiSequenceStreamHelper_IsEqual(NiObject*);
 };
 struct NiVertexColorProperty : EqBase
 {
@@ -52,7 +52,7 @@ struct NiVertexColorProperty : EqBase
 bool NiVertexColorProperty::IsVertexColorPropertyEqual(NiObject* pkObject)
 {
     NiVertexColorProperty* pkVC;
-    if (EqBase::FUN_00a62140(pkObject))
+    if (EqBase::NiSequenceStreamHelper_IsEqual(pkObject))
     {
         pkVC = (NiVertexColorProperty*)pkObject;
         if ((pkVC->m_uiObjectFlags & 0x30) == (m_uiObjectFlags & 0x30))
@@ -123,7 +123,7 @@ void FUN_00a5f3a0_shell::AppendVertexColorProperties(StrArr* strings)
 }
 
 
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 void __stdcall CreateVertexBufferSet(void* self, unsigned int arg);
 
 struct NodeBase_b9855
@@ -139,7 +139,7 @@ struct NodeObj_b9855 : NodeBase_b9855
 {
     static void* operator new(unsigned int size) throw()
     {
-        return FUN_00aa13e0(size);
+        return NiMemObject_OperatorNew(size);
     }
     virtual void unk00();
     NodeObj_b9855() throw()
@@ -158,19 +158,20 @@ struct FUN_00a5f210_cls
     unsigned int unk14;
     unsigned short m_18;
 
-    void FUN_00a5d7a0(NodeBase_b9855* p, unsigned int arg);
-    void* FUN_00a5f210(unsigned int a1);
+    void NiProperty_CopyMembers(NodeBase_b9855* p, unsigned int arg);
+    void* NiVertexColorProperty_CreateClone(unsigned int a1);
 };
 
 // @fnv 0x00a5f210
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiVertexColorProperty::CreateClone | NiVertexColorProperty.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kCloning
-void* FUN_00a5f210_cls::FUN_00a5f210(unsigned int a1)
+void* FUN_00a5f210_cls::NiVertexColorProperty_CreateClone(unsigned int a1)
 {
     if (m_0c != 0)
     {
         NodeBase_b9855* p = new NodeObj_b9855();
-        FUN_00a5d7a0(p, a1);
+        NiProperty_CopyMembers(p, a1);
         p->m_18 = m_18;
         return p;
     }

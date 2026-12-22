@@ -9,11 +9,12 @@ struct hkp3AxisSweepD116 {
     int m_nodesCapacity;     // +0xA8
     char m_axis[0x24];       // +0xAC hkpBpAxis[3]
     int m_numMarkers;        // +0xD0
-    int FUN_00d11630();
+    int hkp3AxisSweep_getAabbCacheSize();
 };
 // @fnv 0x00d11630
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkp3AxisSweep::getAabbCacheSize | hkp3AxisSweep.obj | tesv_win, objrun_sim, low
-int hkp3AxisSweepD116::FUN_00d11630()
+int hkp3AxisSweepD116::hkp3AxisSweep_getAabbCacheSize()
 {
     return 8 * (3 * (m_nodesSize - m_numMarkers)) + 0x24;
 }
@@ -23,13 +24,13 @@ BSAudio* __cdecl FUN_00c85750();
 void __cdecl ResizeAudioStream(void*, void*, int);
 struct UnkRet { int x; int y; };
 // @f3 0x009919a0
-void __cdecl FUN_00901f10(void* buf, int n);
+void __cdecl hkArrayUtil__reserveMore(void* buf, int n);
 // pdb: hkp3AxisSweep::beginOverlap | hkp3AxisSweep.obj | tesv_win, objrun_open, low
 void __fastcall AppendPairToBuffer(UnkRet* apFirst, UnkRet* apSecond, void* apBuffer)
 {
     int* q = (int*)apBuffer;
     if (q[1] == (q[2] & 0x3fffffff))
-        FUN_00901f10(apBuffer, 8);
+        hkArrayUtil__reserveMore(apBuffer, 8);
     int* e = (int*)((char*)q[0] + q[1] * 8);
     q[1] = q[1] + 1;
     e[0] = *(int*)((char*)apFirst + 0xc);
@@ -68,12 +69,13 @@ Entry* __stdcall LowerBoundEntry(Entry* first, Entry* last, unsigned short key) 
 struct FUN_00d11960_cls {
     int* m_pEntryData;
     int m_iArrayLength;
-    void FUN_00d11960(int aiFirst, int aiSecond);
+    void hkp3AxisSweep_hkpBpAxis_remove(int aiFirst, int aiSecond);
 };
 
 // @fnv 0x00d11960
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkp3AxisSweep::hkpBpAxis::remove | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
-void FUN_00d11960_cls::FUN_00d11960(int aiFirst, int aiSecond)
+void FUN_00d11960_cls::hkp3AxisSweep_hkpBpAxis_remove(int aiFirst, int aiSecond)
 {
     int* p = m_pEntryData + aiFirst;
     int* pEnd = m_pEntryData + aiSecond - 1;
@@ -92,7 +94,7 @@ void FUN_00d11960_cls::FUN_00d11960(int aiFirst, int aiSecond)
 
 namespace fnv_00d1a040 {
 struct Entry { unsigned short type; unsigned short index; };
-void __cdecl FUN_00c908c0(void*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 extern unsigned char* DAT_011b37a4[2];
 }  // namespace fnv_00d1a040
 
@@ -108,7 +110,7 @@ struct D1A0E0MemoryRouter {
     D1A0E0Allocator& heap() { return *m_pStreamAllocator; }
 };
 
-void __cdecl FUN_00c908c0(D1A0E0Allocator* alloc, void* array, int numElements, int sizeElem);
+void __cdecl InitSetting_iMaxArrowsInQuiver(D1A0E0Allocator* alloc, void* array, int numElements, int sizeElem);
 
 struct D1A0E0Entry {
     unsigned short m_flags;
@@ -131,7 +133,7 @@ struct D1A0E0EntryArray {
         if (cap < n) {
             int cap2 = 2 * cap;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(D1A0E0Entry));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(D1A0E0Entry));
         }
     }
 
@@ -149,7 +151,7 @@ struct S_00d1a180_Allocator {
 };
 
 struct S_00d1a180_ArrayUtil {
-    static int __cdecl FUN_00c908c0(S_00d1a180_Allocator& alloc, void* arr, int numElem, int elemSize);
+    static int __cdecl InitSetting_iMaxArrowsInQuiver(S_00d1a180_Allocator& alloc, void* arr, int numElem, int elemSize);
 };
 
 struct S_00d1a180_Router {
@@ -188,7 +190,7 @@ struct S_00d1a180_Axis {
         if (capacity < n) {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            S_00d1a180_ArrayUtil::FUN_00c908c0(a, this, newSize, sizeof(S_00d1a180_EndPoint));
+            S_00d1a180_ArrayUtil::InitSetting_iMaxArrowsInQuiver(a, this, newSize, sizeof(S_00d1a180_EndPoint));
         }
     }
 
@@ -258,24 +260,25 @@ struct FUN_00d11620_cls {
     int unk9C;
     int unkA0;
     int m_iA4;
-    int FUN_00d11620();
+    int hkp3AxisSweep_getNumObjects();
 };
 
 // @fnv 0x00d11620
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkp3AxisSweep::getNumObjects | hkp3AxisSweep.obj | tesv_win, objrun_sim, low
-int FUN_00d11620_cls::FUN_00d11620()
+int FUN_00d11620_cls::hkp3AxisSweep_getNumObjects()
 {
     return m_iA4 - 1;
 }
 
-// Reconstructed source for FUN_00d119c0 (forwarding thunk, 24 bytes).
+// Reconstructed source for hkp3AxisSweep_getAabb (forwarding thunk, 24 bytes).
 // Target shape:
 //   mov edx, [esp+4]            ; handle (first stack arg)
 //   mov eax, [edx]              ; handle->unk00 (entry index)
 //   shl eax, 4                  ; * 16 (entry stride)
 //   add eax, [ecx+0xA0]         ; + &this->entries
 //   mov [esp+4], eax            ; forward as first stack arg
-//   jmp FUN_00d11650            ; __thiscall tail call, ecx = this preserved
+//   jmp hkp3AxisSweep_getAabbFromNode            ; __thiscall tail call, ecx = this preserved
 
 struct UnkHandle {
     int unk00; // entry index read at [handle]
@@ -290,9 +293,9 @@ struct SweepEntry { // 16-byte entry, matches shl eax,4 stride
 
 // Tail-call target observed forwarding (this, handle, entry) with edx = handle kept live:
 // __fastcall helper taking (self in ecx, handle in edx, entry on stack).
-void __fastcall FUN_00d11650(void* self, UnkHandle* handle, SweepEntry* entry);
+void __fastcall hkp3AxisSweep_getAabbFromNode(void* self, UnkHandle* handle, SweepEntry* entry);
 
-// Stand-in owner class for the __thiscall thunk; fnvcheck matches the name FUN_00d119c0.
+// Stand-in owner class for the __thiscall thunk; fnvcheck matches the name hkp3AxisSweep_getAabb.
 struct FUN_00d119c0_owner {
     int unk00;
     int unk04;
@@ -336,14 +339,14 @@ struct FUN_00d119c0_owner {
     int unk9C;
     SweepEntry* unkA0; // entry array base pointer at this+0xA0
 
-    void FUN_00d119c0(UnkHandle* handle);
+    void hkp3AxisSweep_getAabb(UnkHandle* handle);
 };
 
 // @fnv 0x00d119c0
 // pdb: hkp3AxisSweep::getAabb | hkp3AxisSweep.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: object, aabb
-void FUN_00d119c0_owner::FUN_00d119c0(UnkHandle* handle) {
-    FUN_00d11650(this, handle, this->unkA0 + handle->unk00);
+void FUN_00d119c0_owner::hkp3AxisSweep_getAabb(UnkHandle* handle) {
+    hkp3AxisSweep_getAabbFromNode(this, handle, this->unkA0 + handle->unk00);
 }
 
 struct PairEntry {
@@ -383,13 +386,14 @@ struct FnvPair8 {
 };
 
 // @f3 0x00991a40
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkp3AxisSweep::beginOverlapCheckMarker | hkp3AxisSweep.obj | tesv_win, objrun_open, low
-void __fastcall FUN_00d11c60(void* base, FnvNode* pNode, unsigned short ausValue, FnvNode* pOther, FnvArr* pPairArr)
+void __fastcall hkp3AxisSweep_beginOverlapCheckMarker(void* base, FnvNode* pNode, unsigned short ausValue, FnvNode* pOther, FnvArr* pPairArr)
 {
     if ((pOther->m_0c & 1) == 0) {
         FnvArr* arr = pPairArr;
         if ((int)arr->m_uiItemCount == (int)(arr->m_cap & 0x3fffffff)) {
-            FUN_00901f10(arr, 8);
+            hkArrayUtil__reserveMore(arr, 8);
         }
         unsigned int idx = (unsigned int)arr->m_uiItemCount;
         FnvPair8* e = (FnvPair8*)arr->m_data + idx;
@@ -399,7 +403,7 @@ void __fastcall FUN_00d11c60(void* base, FnvNode* pNode, unsigned short ausValue
     } else {
         FnvArr* arr = (FnvArr*)((char*)base + (pOther->m_0c & 0xfffffffe) + 4);
         if ((int)arr->m_uiItemCount == (int)(arr->m_cap & 0x3fffffff)) {
-            FUN_00901f10(arr, 2);
+            hkArrayUtil__reserveMore(arr, 2);
         }
         unsigned int idx = (unsigned int)arr->m_uiItemCount;
         ((unsigned short*)arr->m_data)[idx] = ausValue;
@@ -444,7 +448,7 @@ struct FUN_00d11da0_entry {
     unsigned short value;
 };
 
-void __cdecl FUN_00c908c0(void* allocator, FUN_00d11da0_cls* self, unsigned int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* allocator, FUN_00d11da0_cls* self, unsigned int newCap, int elemSize);
 
 struct FUN_00d11da0_cls {
     FUN_00d11da0_entry* m_data;
@@ -456,7 +460,8 @@ struct FUN_00d11da0_cls {
 };
 
 // @f3 0x00991c00
-void __cdecl FUN_00901e90(void* arr, int newCap, int elemSize);
+// name: medium confidence, the symbol link and a separate reading agree
+void __cdecl hkArrayUtil__reserve(void* arr, int newCap, int elemSize);
 // pdb: hkp3AxisSweep::hkpBpAxis::insert | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
 void FUN_00d11da0_cls::InsertPair(unsigned int auiUnused, unsigned int auiValue, unsigned short ausKey2,
                                   unsigned short ausKey1, unsigned short* pausIndex2, unsigned short* pausIndex1)
@@ -469,7 +474,7 @@ void FUN_00d11da0_cls::InsertPair(unsigned int auiUnused, unsigned int auiValue,
         if (n >= newCap) {
             newCap = n;
         }
-        FUN_00901e90(this, newCap, 4);
+        hkArrayUtil__reserve(this, newCap, 4);
     }
 
     FUN_00d11da0_entry* p = m_data + (n - 3);
@@ -816,8 +821,9 @@ struct hkArray_00d182e0 {
 
 // Returns 0.
 // @fnv 0x00d10ac0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpTriSampledHeightFieldCollection::getFirstKey | hkpTriSampledHeightFieldCollection.obj | fnv360_1110_retail, objrun_open, low
-int __cdecl FUN_00d10ac0() {
+int __cdecl hkpTriSampledHeightFieldCollection_getFirstKey() {
     return 0;
 }
 
@@ -900,7 +906,7 @@ struct AllocObj {
 
 #include <xmmintrin.h>
 
-void __cdecl FUN_00c908c0(void* alloc, void* self, int newCap, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* self, int newCap, int elemSize);
 
 struct d11Out {
     char* m_data;
@@ -972,23 +978,23 @@ struct d11Sweep {
     int unkcc;
     int m_iBase;
 
-    void FUN_00d11fa0(d11Out& __restrict out);
+    void hkp3AxisSweep_getAllAabbs(d11Out& __restrict out);
 };
 
 // @f3 0x00991e30
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::getAllAabbs
-void __cdecl FUN_00901e90(d11Out* out, int count, int elementSize);
+// name: inferred, medium confidence: hkp3AxisSweep::getAllAabbs
+void __cdecl hkArrayUtil__reserve(d11Out* out, int count, int elementSize);
 
-void d11Sweep::FUN_00d11fa0(d11Out& out)
+void d11Sweep::hkp3AxisSweep_getAllAabbs(d11Out& out)
 {
     if ((out.m_iCapacityState & 0x3fffffff) < m_iArrayLength - m_iBase)
-        FUN_00901e90(&out, m_iArrayLength - m_iBase, 0x20);
+        hkArrayUtil__reserve(&out, m_iArrayLength - m_iBase, 0x20);
     out.m_iElementCount = m_iArrayLength - m_iBase;
     int iPairIndex = 0;
     for (int i = 0; i < m_iArrayLength; i++) {
         d11Node* node = &m_pNodes[i];
         if (!(node->m_flags & 1))
-            ((void (__thiscall*)(d11Sweep*, d11Node*, d11Pair*))FUN_00d11650)(
+            ((void (__thiscall*)(d11Sweep*, d11Node*, d11Pair*))hkp3AxisSweep_getAabbFromNode)(
                 this, node, &((d11Pair*)out.m_data)[iPairIndex++]);
     }
 }
@@ -1097,12 +1103,12 @@ struct SweepClass {
     int unka8;
     SweepArray<SweepEndpoint> m_kAxisEndPoints[3];
 
-    void FUN_00d13950(const SweepArray<SweepNode*>& nodes, SweepArray<SweepEndpoint>* tempAxes);
+    void hkp3AxisSweep_calcAabbCacheInternal(const SweepArray<SweepNode*>& nodes, SweepArray<SweepEndpoint>* tempAxes);
 };
 
 // Fills three SweepArray<SweepEndpoint> buffers with min/max endpoints from each SweepNode, sorts each axis, and adds sentinel endpoints.
 // @fnv 0x00d13950
-void SweepClass::FUN_00d13950(const SweepArray<SweepNode*>& nodes, SweepArray<SweepEndpoint>* tempAxes)
+void SweepClass::hkp3AxisSweep_calcAabbCacheInternal(const SweepArray<SweepNode*>& nodes, SweepArray<SweepEndpoint>* tempAxes)
 {
     SweepEndpoint* buf = (SweepEndpoint*)(tempAxes + 3);
     int cap = 2 * nodes.m_iElementCount + 2;
@@ -1146,7 +1152,7 @@ struct SweepRouter {
     int unk00, unk04, unk08, unk0c;
     D1A0E0Allocator* heap;
 };
-void __cdecl FUN_00c908c0(D1A0E0Allocator*, void*, int, int);
+void __cdecl InitSetting_iMaxArrowsInQuiver(D1A0E0Allocator*, void*, int, int);
 void __cdecl ResizeAudioStream(D1A0E0Allocator*, void*, int);
 BSAudio* __cdecl FUN_00c85750();
 
@@ -1166,7 +1172,7 @@ template<class T> struct SweepArray {
         int cap = array->capacity & 0x3fffffff;
         if (cap < n) {
             int grown = 2*cap;
-            FUN_00c908c0(&heap, array, n < grown ? grown : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&heap, array, n < grown ? grown : n, sizeof(T));
         }
     }
     T& _expandOne(D1A0E0Allocator& heap) { if(size == (capacity & 0x3fffffff)) { ResizeAudioStream(&heap,this,sizeof(T)); construct(data+size,1); } return data[size++]; }
@@ -1433,12 +1439,12 @@ struct AxisSweep3 {
     BpAxis m_kNodeCollection;
     BpAxis m_kAxisEndPoints[3];
 
-    void FUN_00d11650(const BpNode& node, hkAabbq& aabb) const;
+    void hkp3AxisSweep_getAabbFromNode(const BpNode& node, hkAabbq& aabb) const;
 };
 
 // Computes the axis-aligned bounding box of a BpNode in local space by scaling its endpoint coordinates and storing the result in aabb.
 // @fnv 0x00d11650
-void AxisSweep3::FUN_00d11650(const BpNode& node, hkAabbq& aabb) const
+void AxisSweep3::hkp3AxisSweep_getAabbFromNode(const BpNode& node, hkAabbq& aabb) const
 {
     hkReal fInvScaleX = 1.0f / m_vScale(0);
     hkReal fInvScaleY = 1.0f / m_vScale(1);
@@ -1564,16 +1570,17 @@ struct AxisSweep {
     int unkA8;
     SweepType* types;
     void FUN_00d112c0(int numRecords, unsigned short code, SweepRecord* rec, int index, void* buffer);
-    void FUN_00d14100(int* index, EventList* events);
+    void hkp3AxisSweep_reQuerySingleObject(int* index, EventList* events);
 };
 
 // Iterates sweep records matching a bitmask, appending those whose f0c value is even to the events list, growing it when full.
 // @f3 0x00991ca0
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
-extern void __cdecl FUN_00901f10(EventList*, int);
+extern void __cdecl hkArrayUtil__reserveMore(EventList*, int);
 struct SweepHelper {
-    void FUN_00991290(int numRecords, unsigned short code, SweepRecord* rec, int index, void* buffer);
+    void hkp3AxisSweep_setBitsBasedOnXInterval(int numRecords, unsigned short code, SweepRecord* rec, int index, void* buffer);
 };
 struct SweepThreadMemory {
     virtual void v00();
@@ -1609,7 +1616,7 @@ struct SweepThreadMemory {
     }
 };
 // pdb: hkp3AxisSweep::reQuerySingleObject | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
-void AxisSweep::FUN_00d14100(int* index, EventList* events)
+void AxisSweep::hkp3AxisSweep_reQuerySingleObject(int* index, EventList* events)
 {
     
     int count = numRecords;
@@ -1621,7 +1628,7 @@ void AxisSweep::FUN_00d14100(int* index, EventList* events)
     unsigned int* p=words;
     SweepRecord* target = records + *index;
     unsigned short code = types[target->f08].value;
-    ((SweepHelper*)this)->FUN_00991290(count, code, target, *index, scratch);
+    ((SweepHelper*)this)->hkp3AxisSweep_setBitsBasedOnXInterval(count, code, target, *index, scratch);
     SweepRecord* candidates=records;
     unsigned int* end=words+(numRecords >> 5)+1;
     unsigned int bits;
@@ -1646,7 +1653,7 @@ void AxisSweep::FUN_00d14100(int* index, EventList* events)
                     if(!(flags & 1))
                     {
                         if (list->count == (list->capacity & 0x3fffffff))
-                            FUN_00901f10(list,8);
+                            hkArrayUtil__reserveMore(list,8);
                         SweepEvent* arr=(SweepEvent*)list->data;
                         int n=list->count;
                         arr[n].index=index;
@@ -1718,7 +1725,7 @@ struct SweepNodesX {
  void SetSizeAndGrow(int n) {
   D1A0E0Allocator& a=SweepRouterX::router()->getHeap();
   int cap=capacity&0x3fffffff;
-  if(cap<n) { int twice=cap*2; FUN_00c908c0(&a,this,n<twice?twice:n,16); }
+  if(cap<n) { int twice=cap*2; InitSetting_iMaxArrowsInQuiver(&a,this,n<twice?twice:n,16); }
   size=n;
  }
 };
@@ -1758,13 +1765,13 @@ struct CacheOwner {
 
     int unkA4, unkA8;
     SweepArray<SweepEndpoint> axis[3];
-    void FUN_00d13950(Blk* array, unsigned int a2);
-    void FUN_00d15f10(ItemList* a1, unsigned int a2);
+    void hkp3AxisSweep_calcAabbCacheInternal(Blk* array, unsigned int a2);
+    void hkp3AxisSweep_calcAabbCache_2(ItemList* a1, unsigned int a2);
 };
 
-// Fills a pool array with (item->m_14 << 4) + m_a0 per item, calls FUN_00d13950 with it and a2, then restores the pool pointer and frees the array.
+// Fills a pool array with (item->m_14 << 4) + m_a0 per item, calls hkp3AxisSweep_calcAabbCacheInternal with it and a2, then restores the pool pointer and frees the array.
 // @f3 0x009982c0
-// Proposed name (inferred, medium confidence): hkp3AxisSweep::calcAabbCache
+// name: inferred, medium confidence: hkp3AxisSweep::calcAabbCache
 // hkp3AxisSweep::calcAabbCache(const hkArray<hkpCollidable*>&, hkpBroadPhaseAabbCache*) const: collect the sweep
 // nodes of the given collidables into a stack-allocated local array and build the cache from them.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1806,7 +1813,7 @@ namespace f3m_009982c0
                 onStackUnderflow(p);
             }
         }
-        void FUN_008f6d90(void* p, int nbytes, int cl);   // deallocateChunk
+        void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cl);   // deallocateChunk
 
         int m_04, m_08, m_0c, m_10, m_14, m_18, m_1c;
         char* m_current;
@@ -1840,7 +1847,7 @@ namespace f3m_009982c0
         {
             if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
             {
-                ThreadMemory::getInstance().FUN_008f6d90(m_data, getCapacity() * sizeof(T), 0x17);
+                ThreadMemory::getInstance().hkThreadMemory_deallocateChunk(m_data, getCapacity() * sizeof(T), 0x17);
             }
         }
         T* m_data;
@@ -1882,7 +1889,7 @@ namespace f3m_009982c0
     };
 }
 
-void CacheOwner::FUN_00d15f10(ItemList* a1, unsigned int a2)
+void CacheOwner::hkp3AxisSweep_calcAabbCache_2(ItemList* a1, unsigned int a2)
 {
     using namespace f3m_009982c0;
     const Array<const Collidable*>& overlappingCollidables = *reinterpret_cast<const Array<const Collidable*>*>(a1);
@@ -1892,10 +1899,10 @@ void CacheOwner::FUN_00d15f10(ItemList* a1, unsigned int a2)
     {
         overlaps.pushBackUnchecked(&reinterpret_cast<const BpNode*>(m_a0)[overlappingCollidables[i]->getBroadPhaseHandle()->m_id]);
     }
-    FUN_00d13950(reinterpret_cast<Blk*>(&overlaps), a2);
+    hkp3AxisSweep_calcAabbCacheInternal(reinterpret_cast<Blk*>(&overlaps), a2);
 }
 
-void CacheOwner::FUN_00d13950(Blk* input, unsigned int out) {
+void CacheOwner::hkp3AxisSweep_calcAabbCacheInternal(Blk* input, unsigned int out) {
     int n=(input->b+1)*2;
     SweepArray<SweepEndpoint>* cache=(SweepArray<SweepEndpoint>*)out;
     SweepEndpoint* storage=(SweepEndpoint*)(cache+3);
@@ -2002,7 +2009,7 @@ struct SweepList { void* data; int size; int capacity;
     }
 
 };
-void __fastcall FUN_00d11c60(void*, SweepNode*, unsigned, SweepNode*, void*);
+void __fastcall hkp3AxisSweep_beginOverlapCheckMarker(void*, SweepNode*, unsigned, SweepNode*, void*);
 void __fastcall AppendPairToBuffer(SweepNode*, SweepNode*, void*);
 struct __declspec(align(16)) SweepVector { float x,y,z,w; };
 struct __declspec(align(16)) SweepBounds { unsigned low[4], high[4]; };
@@ -2038,7 +2045,7 @@ struct Heap {
     template<class T> void ReleaseTemp(Arr<T>& arr);
 };
 static Heap* GetHeap() { return (Heap*)FUN_00c85750(); }
-void __cdecl FUN_00c908c0(IAlloc* a, void* arr, int cap, int esz);
+void __cdecl InitSetting_iMaxArrowsInQuiver(IAlloc* a, void* arr, int cap, int esz);
 void __cdecl FUN_00d9fcf0(void* a, int n, void* scratch);
 template<class T> struct Arr {
     T* data;
@@ -2052,7 +2059,7 @@ template<class T> struct Arr {
         if (c < n) {
             int nc = c * 2;
             if (n >= nc) nc = n;
-            FUN_00c908c0(&a, this, nc, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&a, this, nc, sizeof(T));
         }
         size = n;
     }
@@ -2151,7 +2158,7 @@ void AssignedSweep::FUN_00d193e0(RemovedHandleList* apRemoved, int arg2)
     int reserve = nodeCount + count;
     Heap* heap = GetHeap();
     if ((int)(D.cap & 0x3fffffff) < reserve)
-        FUN_00c908c0(heap->temp, &D, reserve, 4);
+        InitSetting_iMaxArrowsInQuiver(heap->temp, &D, reserve, 4);
     unsigned capE; int sizeE = total;
     Arr<int> view;
     view.data = AllocateBuffer<int>(sizeE, capE);

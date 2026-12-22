@@ -256,8 +256,8 @@ class ImageSpaceTexture
     NiTexture* GetTexture() const;
     BSRenderedTexture* GetRenderedTexture() const;
     void CreateRenderTargetTexture(BSTextureManager::RenderTargetType);
-    BSRenderedTexture* FUN_00ba3770();
-    void FUN_00ba3840(unsigned int textureType);
+    BSRenderedTexture* ImageSpaceTexture_GetRenderedTexture();
+    void ImageSpaceTexture_BorrowRenderedTexture(unsigned int textureType);
 };
 #pragma pack(pop)
 FNV_STATIC_ASSERT(sizeof(ImageSpaceTexture) == 16);
@@ -466,11 +466,11 @@ class ImageSpaceManager
     bool FUN_00b8b390(unsigned int);
     void FUN_00b8b3f0();
     void ImageSpaceManager_ApplyCurrentParameterData(bool);
-    void FUN_00b8b540(RgbaColor&);
+    void ImageSpaceManager_ApplyTintColorParamModifier(RgbaColor&);
     void ApplyTintColorParamModifier(RgbaColor&);
     void FUN_00b8b5c0(RgbaColor&);
     void ApplyTintColorParamModifierWeather(RgbaColor&);
-    void FUN_00b8b610(RgbaColor&);
+    void ApplyFadeColorParamModifier(RgbaColor&);
     void SetFadeColorParamModifier(RgbaColor&);
     void FUN_00b8b690(RgbaColor&);
     void ApplyFadeColorParamModifierWeather(RgbaColor&);

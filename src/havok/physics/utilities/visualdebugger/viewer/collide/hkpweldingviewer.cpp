@@ -3,17 +3,17 @@
 
 struct FUN_00dd9380_class
 {
-    void* FUN_00dd9380(const char* name, void* factory);
+    void* hkProcessFactory_registerProcess(const char* name, void* factory);
 };
 extern int DAT_01269cd0;
 extern int DAT_01268fbc;
-void* __cdecl FUN_00d62e20();
+void* __cdecl hkpVehicleViewer_create();
 // @fnv 0x00d62e60
 // pdb: hkpVehicleViewer::registerViewer | hkpVehicleViewer.obj | fnv360_0822_debug, udata, high
 // pdb: hkpVehicleViewer::registerViewer | hkpVehicleViewer.obj | fnv360_0822_debug, udata, high (was: RegisterWeldingViewer)
 void __cdecl hkpVehicleViewer_registerViewer()
 {
-    void* result = ((FUN_00dd9380_class*)DAT_01269cd0)->FUN_00dd9380("WeldingViewer", (void*)&FUN_00d62e20);
+    void* result = ((FUN_00dd9380_class*)DAT_01269cd0)->hkProcessFactory_registerProcess("WeldingViewer", (void*)&hkpVehicleViewer_create);
     DAT_01268fbc = (int)result;
 }
 
@@ -65,14 +65,14 @@ struct HKConstraint
     int unk00;
     int unk04;
     void* unk08;
-    void FUN_00d62680(HKWorldList* list);
+    void hkpSimulationIslandViewer_worldRemovedCallback(HKWorldList* list);
 };
 
 // Passes a pointer to unk08 to the list's add method, or null when the adjusted this pointer is zero.
 // @fnv 0x00d62680
 // pdb: hkpSimulationIslandViewer::worldRemovedCallback | hkpSimulationIslandViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: world
-void HKConstraint::FUN_00d62680(HKWorldList* pWorldList)
+void HKConstraint::hkpSimulationIslandViewer_worldRemovedCallback(HKWorldList* pWorldList)
 {
     pWorldList->IsEntityAdded(((char*)this - 0x20) ? (void*)&unk08 : (void*)0);
 }
@@ -178,7 +178,7 @@ extern DWORD DAT_010f3170;
 
 struct FUN_008f6d90_obj
 {
-    void FUN_008f6d90(void* p, unsigned int n, int tag);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int n, int tag);
 };
 
 // pdb: hkpConstraintViewer::~hkpConstraintViewer | hkpConstraintViewer.obj | fnv360_0822_retail, call_seq, medium
@@ -195,7 +195,7 @@ FUN_00d62720::~FUN_00d62720() throw()
     {
         int n = self[13] & 0x3fffffff;
         FUN_008f6d90_obj* heap = (FUN_008f6d90_obj*)DAT_00d9b080(DAT_010f3170);
-        heap->FUN_008f6d90((void*)self[11], (unsigned int)(n * 4), 0x17);
+        heap->hkThreadMemory_deallocateChunk((void*)self[11], (unsigned int)(n * 4), 0x17);
     }
 done:
     ;
@@ -231,7 +231,7 @@ struct R1_Viewer
 {
     int unk00;
     unsigned short unk04;
-    void* __thiscall FUN_009ef7a0(void* arg);
+    void* __thiscall hkpWorldMemoryViewer_Constructor(void* arg);
 };
 
 // pdb: hkpWorldMemoryViewer::create | hkpWorldMemoryViewer.obj | fnv360_0822_debug, objrun, medium
@@ -241,7 +241,7 @@ void* __cdecl FUN_00d62e20_impl(void* arg)
     R1_Heap* heap = (R1_Heap*)TlsGetValue(DAT_010f3170);
     R1_Viewer* viewer = (R1_Viewer*)heap->FUN_008f6d30(0x54, 0x35);
     viewer->unk04 = 0x54;
-    void* result = viewer->FUN_009ef7a0(arg);
+    void* result = viewer->hkpWorldMemoryViewer_Constructor(arg);
     return result ? (char*)result + 8 : 0;
 }
 

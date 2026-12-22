@@ -81,7 +81,7 @@ typedef P03MM MemoryManager;
 extern MemoryManager g_memoryManager;
 struct S
 {
-    S* FUN_00e9ee60(void*);
+    S* NiUnionBV_Constructor_2(void*);
 };
 S* __fastcall FUN_00e9efb0(void* self);
 // FUN_00e9ecc0 - 6-byte leaf stub of the retail binary.
@@ -107,11 +107,11 @@ class A64330Obj
     void SetSize(unsigned int size);
     void SetAt(unsigned int index, int* const& value);
 
-    unsigned int FUN_00a64330(int* const& value);
+    unsigned int NiTArray_AddFirstEmpty(int* const& value);
 };
 
 // @fnv 0x00a64330
-unsigned int A64330Obj::FUN_00a64330(int* const& value)
+unsigned int A64330Obj::NiTArray_AddFirstEmpty(int* const& value)
 {
     int* element = value;
 
@@ -153,9 +153,10 @@ struct ShaderObj
 };
 
 // @fnv 0x00e9efe0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUnionBV::CreateFromStream | NiUnionBV.obj | fnv360_0822_debug, objrun_open, low, conflict (bridge: NiUnionBV::Clone)
 // pdb params: stream
-ShaderObj* __cdecl FUN_00e9efe0(unsigned int a1)
+ShaderObj* __cdecl NiUnionBV_CreateFromStream(unsigned int a1)
 {
     ShaderObj* p = new ShaderObj;
     p->SetSomething(a1);
@@ -164,7 +165,7 @@ ShaderObj* __cdecl FUN_00e9efe0(unsigned int a1)
 
 struct Items
 {
-    void FUN_00a64330(unsigned int*);
+    void NiTArray_AddFirstEmpty(unsigned int*);
 };
 typedef unsigned int(__cdecl* ReadFn)(void*, unsigned int*, unsigned int, unsigned int*, unsigned int);
 struct Stream
@@ -180,13 +181,14 @@ struct Obj
     unsigned int* ptrs;
     unsigned short cap, n;
     void FUN_00a89af0(void*);
-    void FUN_00e9f020(char* stream);
+    void NiUnionBV_LoadBinary(char* stream);
 };
-unsigned int FUN_00e9cab0(void*);
+unsigned int NiBoundingVolume_CreateFromStream(void*);
 // @fnv 0x00e9f020
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUnionBV::LoadBinary | NiUnionBV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void Obj::FUN_00e9f020(char* stream)
+void Obj::NiUnionBV_LoadBinary(char* stream)
 {
     unsigned int num;
     FUN_00a89af0(stream);
@@ -197,7 +199,7 @@ void Obj::FUN_00e9f020(char* stream)
     }
     for (unsigned int i = 0; i < num; ++i)
     {
-        unsigned int item = FUN_00e9cab0(stream);
+        unsigned int item = NiBoundingVolume_CreateFromStream(stream);
         if (item)
         {
             unsigned int max = n;
@@ -206,7 +208,7 @@ void Obj::FUN_00e9f020(char* stream)
                 if (item == ptrs[j])
                     goto found;
             }
-            items.FUN_00a64330(&item);
+            items.NiTArray_AddFirstEmpty(&item);
         found:;
         }
     }
@@ -251,7 +253,7 @@ class E9E8C0Array
     virtual void unk08();
     virtual int GetType();
 
-    bool FUN_00e9e8c0(E9E8C0Array* pkOther);
+    bool NiUnionBV_OperatorEquals(E9E8C0Array* pkOther);
 
   protected:
     int m_unk04;
@@ -259,9 +261,10 @@ class E9E8C0Array
 };
 
 // @fnv 0x00e9e8c0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUnionBV::operator== | NiUnionBV.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kABV
-bool E9E8C0Array::FUN_00e9e8c0(E9E8C0Array* pkOther)
+bool E9E8C0Array::NiUnionBV_OperatorEquals(E9E8C0Array* pkOther)
 {
     if (pkOther->GetType() != 4)
         return false;
@@ -297,12 +300,13 @@ struct S_00e9e930
     S_00e9e930_X** m08;
     unsigned short unk0C;
     unsigned short m0E;
-    void FUN_00e9e930(S_00e9e930_A* a1, void* a2);
+    void NiUnionBV_UpdateWorldData(S_00e9e930_A* a1, void* a2);
 };
 // @fnv 0x00e9e930
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUnionBV::UpdateWorldData | NiUnionBV.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kModelABV, kWorld
-void S_00e9e930::FUN_00e9e930(S_00e9e930_A* a1, void* a2)
+void S_00e9e930::NiUnionBV_UpdateWorldData(S_00e9e930_A* a1, void* a2)
 {
     for (unsigned int i = 0; i < m0E; i++)
     {
@@ -509,13 +513,14 @@ class FUN_00e9ed50_cls
     unsigned short m_usElementCount;
 
     void SaveValueToStream(NiStream& kStream);
-    void FUN_00e9ed50(NiStream& kStream);
+    void NiUnionBV_SaveBinary(NiStream& kStream);
 };
 
 // @fnv 0x00e9ed50
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUnionBV::SaveBinary | NiUnionBV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: stream
-void FUN_00e9ed50_cls::FUN_00e9ed50(NiStream& kStream)
+void FUN_00e9ed50_cls::NiUnionBV_SaveBinary(NiStream& kStream)
 {
     SaveValueToStream(kStream);
 
@@ -591,7 +596,7 @@ class NiBoundingVolume
 class NiUnionBV
 {
   public:
-    void FUN_00e9f0b0(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings);
+    void NiUnionBV_AddViewerStrings(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings);
 
     u32 unk00;
     NiTPrimitiveArray<NiBoundingVolume*> m_kBoundingVolumes;
@@ -600,7 +605,7 @@ class NiUnionBV
 // @fnv 0x00e9f0b0
 // pdb: NiUnionBV::AddViewerStrings | NiUnionBV.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcPrefix, pkStrings
-void NiUnionBV::FUN_00e9f0b0(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings)
+void NiUnionBV::NiUnionBV_AddViewerStrings(char* pcPrefix, NiTPrimitiveArray<char*>* pkStrings)
 {
     u32 uiLen = strlen(pcPrefix) + 12;
     char* pcString = (char*)FUN_00aa1070(uiLen);
@@ -673,6 +678,7 @@ class NiShaderArrayOwner
 };
 
 // @fnv 0x00e9edd0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiUnionBV::NiUnionBV | NiUnionBV.obj | fnv360_0822_debug, objopen_prop, low
 NiShaderArrayOwner::NiShaderArrayOwner() : m_kArray(2, 1), m_pkEntry(0)
 {}

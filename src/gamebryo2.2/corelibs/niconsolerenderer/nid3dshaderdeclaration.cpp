@@ -4,16 +4,16 @@ extern "C" void __cdecl _delete(void* p, unsigned int flags);
 
 struct FUN_00e7a1e0_shell
 {
-    void* FUN_00e78be0();
+    void* NiBSplineInterpolator_Destructor();
     void* DestroyIfFlagged(unsigned int flags);
 };
 
-// Calls FUN_00e78be0, then deletes this with size 0x2c when flags has bit 0 set, and returns this.
+// Calls NiBSplineInterpolator_Destructor, then deletes this with size 0x2c when flags has bit 0 set, and returns this.
 // @fnv 0x00e7a1e0
 // pdb: NiBSplineCompFloatInterpolator::`scalar deleting destructor' | NiBSplineCompFloatInterpolator.obj | fnv360_0822_retail, objrun, medium
 void* FUN_00e7a1e0_shell::DestroyIfFlagged(unsigned int flags)
 {
-    FUN_00e78be0();
+    NiBSplineInterpolator_Destructor();
     if (flags & 1)
         _delete(this, 0x2c);
     return this;

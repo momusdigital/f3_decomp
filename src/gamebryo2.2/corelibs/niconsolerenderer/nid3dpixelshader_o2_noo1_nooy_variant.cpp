@@ -83,7 +83,7 @@ struct NiD3DPixelShader;
 void __cdecl NiD3DShaderProgramFactory_RecreatePixelShader(NiD3DPixelShader*);
 struct FUN_00e898d0_shell : NiD3DPixelShader
 {
-    void FUN_00e898d0();
+    void hkConstraintCinfo_GetViewerStrings();
 };
 // ---- stand-ins for identities not defined in this unit ----
 struct FakeShader;
@@ -93,7 +93,7 @@ struct FakeRenderer
 };
 struct FUN_00e898c0_shell : NiD3DPixelShader
 {
-    void FUN_00e898c0();
+    void NiD3DVertexShader_DestroyRendererData();
 };
 
 struct FakeD3DDevice9
@@ -3756,7 +3756,7 @@ void __cdecl RemoveProgramFromMap(NiD3DPixelShader*);
 struct S_00e89970 : NiD3DPixelShader
 {
     void FUN_00e89970();
-    void FUN_00e89840();
+    void NiD3DShaderProgram_Destructor();
 };
 
 // @fnv 0x00e89970
@@ -3773,5 +3773,5 @@ void S_00e89970::FUN_00e89970()
     }
 
     m_pD3DPixelShader = 0;
-    FUN_00e89840();
+    NiD3DShaderProgram_Destructor();
 }

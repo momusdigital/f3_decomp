@@ -21,12 +21,12 @@ struct FUN_00d87440_Class
     void* m_iWordAt00;
     int m_iWordAt04;
     int m_8;
-    int __thiscall FUN_00d87440(int a);
+    int __thiscall hkCachedHashMap_getValue(int a);
 };
 // @fnv 0x00d87440
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::getValue | hkStringMap.obj | fnv360_0822_retail, call_seq, high
 // pdb params: it
-int __thiscall FUN_00d87440_Class::FUN_00d87440(int aiIndex)
+int __thiscall FUN_00d87440_Class::hkCachedHashMap_getValue(int aiIndex)
 {
     return *(int*)((char*)m_iWordAt00 + aiIndex * 4 + m_8 * 8 + 8);
 }
@@ -114,7 +114,7 @@ struct FUN_00d87820_Class
 {
     char* SetBoolFromThreshold(char* p, int value);
     int FindStringKey(int);
-    void FUN_00d876a0(int);
+    void hkCachedHashMap_remove(int);
     int FUN_00d87820(int a);
 };
 
@@ -142,7 +142,7 @@ FUN_router_class* _D1A0E0GetMemoryRouter();
 
 }  // namespace fnv_00dc8080
 
-int __cdecl FUN_00cb0fa0(const char*, const char*);
+int __cdecl hkString_strCmp(const char*, const char*);
 
 static __forceinline int stringHash(const char* str)
 {
@@ -171,7 +171,7 @@ int FUN_00d87820_Class::FindStringKey(int key)
     while (table->m_kPrimitiveElement[slot] != 0xffffffffu)
     {
         if (table->m_kPrimitiveElement[slot] == (unsigned int)hash &&
-            FUN_00cb0fa0(str, (const char*)table->m_kPrimitiveElement[table->m_iPairCount + slot + 1]) == 0)
+            hkString_strCmp(str, (const char*)table->m_kPrimitiveElement[table->m_iPairCount + slot + 1]) == 0)
             return slot;
         slot = (slot + 1) & table->m_iPairCount;
     }
@@ -195,7 +195,7 @@ struct MemoryRouter
 };
 
 MemoryRouter* FUN_00c85750();
-extern "C" void* FUN_00cb1280(void*, int, unsigned int);
+extern "C" void* hkString_memSet(void*, int, unsigned int);
 
 struct FUN_00d87790
 {
@@ -223,7 +223,7 @@ FUN_00d87790::FUN_00d87790(int a)
     ThreadMemory* mem = (ThreadMemory*)TlsGetValue(DAT_010f3170);
     void* p = mem->AllocateChunk(0xc0, 0x17);
     m_kPrimitiveElement = p;
-    FUN_00cb1280(p, 0xff, 0x40);
+    hkString_memSet(p, 0xff, 0x40);
     m_iCapacityFlags = 0;
     m_iPairCount = 0xf;
 }
@@ -232,7 +232,7 @@ FUN_00d87790::FUN_00d87790(int a)
 class hkObjectD878
 {
   public:
-    void FUN_00d87650(int a, int* piValue);
+    void hkCachedHashMap_get(int a, int* piValue);
     int GetValue(int a, int b);
 };
 
@@ -242,7 +242,7 @@ class hkObjectD878
 int hkObjectD878::GetValue(int a, int aiDefault)
 {
     int iValue = aiDefault;
-    FUN_00d87650(a, &iValue);
+    hkCachedHashMap_get(a, &iValue);
     return iValue;
 }
 
@@ -268,8 +268,8 @@ class hkStringMapD876
 
     int FindStringKey(const char* key);
     hkBoolD876 SetBoolFromThreshold(int it);
-    int FUN_00d87440(int it);
-    void FUN_00d874d0(const char* key, int val);
+    int hkCachedHashMap_getValue(int it);
+    void hkCachedHashMap_insert(const char* key, int val);
     int hkpContinuousSimulation_resetCollisionInformationForEntities(const char* key, int def, void* a, void* b);
 };
 
@@ -316,20 +316,20 @@ class hkStringMapD8765
 
     int FindStringKey(const char* key);
     hkBoolD8765 SetBoolFromThreshold(int it);
-    int FUN_00d87440(int it);
-    int FUN_00d87650(const char* key, int* out);
+    int hkCachedHashMap_getValue(int it);
+    int hkCachedHashMap_get(const char* key, int* out);
 };
 
 // Looks up key; if found writes its value to out and returns 0, otherwise returns 1.
 // @fnv 0x00d87650
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::get | hkStringMap.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: key, out
-int hkStringMapD8765::FUN_00d87650(const char* key, int* piOut)
+int hkStringMapD8765::hkCachedHashMap_get(const char* key, int* piOut)
 {
     int it = FindStringKey(key);
     if (SetBoolFromThreshold(it))
     {
-        *piOut = FUN_00d87440(it);
+        *piOut = hkCachedHashMap_getValue(it);
         return 0;
     }
     return 1;
@@ -364,11 +364,11 @@ class FUN_00d874d0_s
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    void FUN_00d874d0(const char* pcKey, int iValue);
-    void FUN_00d87860(int iNewCap);
+    void hkCachedHashMap_insert(const char* pcKey, int iValue);
+    void hkCachedHashMap_resizeTable(int iNewCap);
 };
 
-// Grows the primitive element array to iNewCap, re-inserts existing pairs via FUN_00d874d0, and releases the old block.
+// Grows the primitive element array to iNewCap, re-inserts existing pairs via hkCachedHashMap_insert, and releases the old block.
 // @f3 0x009b1190
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
@@ -376,7 +376,7 @@ extern "C" void* FUN_00923500(void*, int, unsigned int);
 struct HeapD878F3
 {
     void* FUN_008f6d30(unsigned int bytes, unsigned int tag);
-    void FUN_008f6d90(void* p, unsigned int bytes, unsigned int tag);
+    void hkThreadMemory_deallocateChunk(void* p, unsigned int bytes, unsigned int tag);
 };
 struct MapD878F3
 {
@@ -387,7 +387,7 @@ struct MapD878F3
 };
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::resizeTable | hkStringMap.obj | fnv360_0822_debug, call_seq, high
 // pdb params: newcap
-void FUN_00d874d0_s::FUN_00d87860(int iNewCap)
+void FUN_00d874d0_s::hkCachedHashMap_resizeTable(int iNewCap)
 {
     MapD878F3* self = (MapD878F3*)this;
     int iOldCap = self->m_iPairCount + 1;
@@ -405,7 +405,7 @@ void FUN_00d874d0_s::FUN_00d87860(int iNewCap)
     }
 
     HeapD878F3* heap2 = (HeapD878F3*)TlsGetValue(DAT_010f3170);
-    heap2->FUN_008f6d90(puiOldElements, iOldCap * 3 * sizeof(unsigned int), 0x17);
+    heap2->hkThreadMemory_deallocateChunk(puiOldElements, iOldCap * 3 * sizeof(unsigned int), 0x17);
 }
 
 
@@ -415,14 +415,15 @@ struct S00d876a0_Map
     int m_iCapacityFlags;
     int m_iPairCount;
 
-    void FUN_00d876a0(int it);
+    void hkCachedHashMap_remove(int it);
 };
 
 // Removes the element at index it from the open-addressing hash table, compacting remaining entries to fill the gap.
 // @fnv 0x00d876a0
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::remove | hkStringMap.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: it
-void S00d876a0_Map::FUN_00d876a0(int aiIndex)
+void S00d876a0_Map::hkCachedHashMap_remove(int aiIndex)
 {
     unsigned i = aiIndex;
 
@@ -466,7 +467,7 @@ void S00d876a0_Map::FUN_00d876a0(int aiIndex)
     }
 }
 
-int __cdecl FUN_00cb0fa0(const char* pcA, const char* pcB) throw();
+int __cdecl hkString_strCmp(const char* pcA, const char* pcB) throw();
 
 class hkStringMapD874
 {
@@ -483,19 +484,19 @@ class hkStringMapD874
         return h & 0x7fffffff;
     }
 
-    void FUN_00d874d0(const char* pcKey, int iValue);
-    void FUN_00d87860(int iNewCap);
+    void hkCachedHashMap_insert(const char* pcKey, int iValue);
+    void hkCachedHashMap_resizeTable(int iNewCap);
 };
 
 // Inserts a key-value pair into the hash map, growing the table if the load factor exceeds half capacity.
 // @fnv 0x00d874d0
 // pdb: hkCachedHashMap<hkStringMapOperations,hkContainerHeapAllocator>::insert | hkStringMap.obj | fnv360_0822_retail, call_seq, high
 // pdb params: key, val
-void hkStringMapD874::FUN_00d874d0(const char* pcKey, int iValue)
+void hkStringMapD874::hkCachedHashMap_insert(const char* pcKey, int iValue)
 {
     int uiHash = hash(pcKey);
     if (m_iCapacityFlags * 2 > m_iPairCount)
-        FUN_00d87860(m_iPairCount + m_iPairCount + 2);
+        hkCachedHashMap_resizeTable(m_iPairCount + m_iPairCount + 2);
 
     int i = uiHash & m_iPairCount;
     while (m_kPrimitiveElement[i] != 0xffffffffu)
@@ -503,7 +504,7 @@ void hkStringMapD874::FUN_00d874d0(const char* pcKey, int iValue)
         if (m_kPrimitiveElement[i] == uiHash)
         {
             const char* pcStored = (const char*)m_kPrimitiveElement[m_iPairCount + i + 1];
-            if (FUN_00cb0fa0(pcKey, pcStored) == 0)
+            if (hkString_strCmp(pcKey, pcStored) == 0)
                 goto KEY_FOUND;
         }
         i = (i + 1) & m_iPairCount;
@@ -569,7 +570,7 @@ class FUN_00d87790
 
     int FindStringKey(const char* pcKey);
     char* SetBoolFromThreshold(char* pcOut, int iIt);
-    void FUN_00d874d0(const char* pcKey, int iValue);
+    void hkCachedHashMap_insert(const char* pcKey, int iValue);
     int GetEntry(int iIt);
     void SetElement(int iIt, int iValue);
 

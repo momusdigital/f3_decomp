@@ -21,7 +21,7 @@ class TESModel
 {
 public:
     void Prepare(TESFile* file);
-    bool FUN_005447c0(TESFile* file);
+    bool BGSHeadPart_Load(TESFile* file);
 };
 
 class TESModelData
@@ -36,12 +36,12 @@ public:
     void Set(unsigned int* value);
 };
 
-extern void FUN_00456560(void* path, TESFile* file);
-extern void FUN_00458210(void* target, TESFile* file);
+extern void TESFullName_LoadFullNameChunk(void* path, TESFile* file);
+extern void TESModel_LoadModelChunk(void* target, TESFile* file);
 
 // pdb: BGSHeadPart::Load | BGSHeadPart.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool TESModel::FUN_005447c0(TESFile* file)
+bool TESModel::BGSHeadPart_Load(TESFile* file)
 {
     if (file->GetChunkType() != 9)
         return false;
@@ -79,7 +79,7 @@ bool TESModel::FUN_005447c0(TESFile* file)
             break;
         }
         case 0x4c4c5546:
-            FUN_00456560(this ? (char*)this + 0x18 : 0, file);
+            TESFullName_LoadFullNameChunk(this ? (char*)this + 0x18 : 0, file);
             break;
         case 0x53444f4d:
         {
@@ -94,7 +94,7 @@ bool TESModel::FUN_005447c0(TESFile* file)
         case 0x44444f4d:
         case 0x44534f4d:
         case 0x54444f4d:
-            FUN_00458210(this ? (char*)this + 0x24 : 0, file);
+            TESModel_LoadModelChunk(this ? (char*)this + 0x24 : 0, file);
             break;
         }
 
@@ -147,10 +147,10 @@ public:
     int TESFile_GetTESForm();
     unsigned int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    void FUN_00447d60(void* dest, unsigned int size);
+    void TESFile_GetChunkData_2(void* dest, unsigned int size);
 };
 
-void __cdecl FUN_00456560(void* target, Reader* reader);
+void __cdecl TESFullName_LoadFullNameChunk(void* target, Reader* reader);
 void __cdecl TESTexture_LoadTextureChunk(void* target, Reader* reader);
 void __cdecl FUN_0045bab0b(void* target, Reader* reader);
 
@@ -238,17 +238,17 @@ public:
     int unk04, unk08, unk0c, unk10, unk14, unk18,
         unk1c, unk20, unk24, unk28, unk2c, unk30,
         unk34;
-    void FUN_00454410(Reader* reader);
-    bool FUN_00550f10(Reader* reader);
+    void TESForm_LoadForm_2(Reader* reader);
+    bool TESEyes_Load(Reader* reader);
 };
 
 // pdb: TESEyes::Load | TESEyes.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool Target::FUN_00550f10(Reader* reader)
+bool Target::TESEyes_Load(Reader* reader)
 {
     if (reader->TESFile_GetTESForm() != 0xb)
         return false;
-    FUN_00454410(reader);
+    TESForm_LoadForm_2(reader);
     for (;;)
     {
         int type = reader->TESFile_GetTESChunk();
@@ -259,12 +259,12 @@ bool Target::FUN_00550f10(Reader* reader)
         case 0x44494445: // EDID
             {
                 char* buffer = (char*)_alloca(reader->unk25c);
-                reader->FUN_00447d60(buffer, 0x200);
+                reader->TESFile_GetChunkData_2(buffer, 0x200);
                 v134(buffer);
             }
             break;
         case 0x41544144: // DATA
-            reader->FUN_00447d60(&unk30, 1);
+            reader->TESFile_GetChunkData_2(&unk30, 1);
             break;
         case 0x444e424f: // OBND
             vE0(reader);
@@ -274,7 +274,7 @@ bool Target::FUN_00550f10(Reader* reader)
             TESTexture_LoadTextureChunk(this ? &unk24 : (void*)this, reader);
             break;
         case 0x4c4c5546: // FULL
-            FUN_00456560(this ? &unk18 : 0, reader);
+            TESFullName_LoadFullNameChunk(this ? &unk18 : 0, reader);
             break;
         }
         if (!reader->TESFile_NextChunk())
@@ -446,7 +446,7 @@ public:
     unsigned TESFile_GetTESForm();
     int TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    void FUN_00447d60(void*, unsigned);
+    void TESFile_GetChunkData_2(void*, unsigned);
 };
 class LoaderBase {
 public:
@@ -529,25 +529,25 @@ public:
     virtual void v130();
     virtual void SetEditorID(const char*);
     unsigned unk04, unk08, unk0c, unk10, unk14;
-    void FUN_00454410(RecordFile*);
+    void TESForm_LoadForm_2(RecordFile*);
 };
 struct LoaderFullName { void* componentVtable; unsigned unk04, unk08; };
 struct LoaderModel { void* componentVtable; unsigned unk04, unk08, unk0c, unk10, unk14; };
 struct LoaderIcon { void* componentVtable; unsigned unk04, unk08; };
-void __cdecl FUN_00458210(LoaderModel*, RecordFile*);
+void __cdecl TESModel_LoadModelChunk(LoaderModel*, RecordFile*);
 void __cdecl TESTexture_LoadTextureChunk(LoaderIcon*, RecordFile*);
-void __cdecl FUN_00456560(LoaderFullName*, RecordFile*);
+void __cdecl TESFullName_LoadFullNameChunk(LoaderFullName*, RecordFile*);
 class FormIterWrapper : public LoaderBase, public LoaderFullName, public LoaderModel, public LoaderIcon {
 public:
     unsigned char data;
-    bool FUN_00552310(RecordFile*);
+    bool TESHair_Load(RecordFile*);
 };
 // pdb: TESHair::Load | TESHair.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool FormIterWrapper::FUN_00552310(RecordFile* file)
+bool FormIterWrapper::TESHair_Load(RecordFile* file)
 {
     if (file->TESFile_GetTESForm() != 10) return false;
-    FUN_00454410(file);
+    TESForm_LoadForm_2(file);
     int type = file->TESFile_GetTESChunk();
     while (type) {
         switch (type) {
@@ -556,22 +556,22 @@ bool FormIterWrapper::FUN_00552310(RecordFile* file)
             break;
         case 0x44494445: {
             char* name = (char*)_alloca(file->unk25c);
-            file->FUN_00447d60(name, 0x200);
+            file->TESFile_GetChunkData_2(name, 0x200);
             SetEditorID(name);
             break;
         }
         case 0x41544144:
-            file->FUN_00447d60(&data, 1);
+            file->TESFile_GetChunkData_2(&data, 1);
             break;
         case 0x4c444f4d:
         case 0x54444f4d:
-            FUN_00458210(static_cast<LoaderModel*>(this), file);
+            TESModel_LoadModelChunk(static_cast<LoaderModel*>(this), file);
             break;
         case 0x4e4f4349:
             TESTexture_LoadTextureChunk(static_cast<LoaderIcon*>(this), file);
             break;
         case 0x4c4c5546:
-            FUN_00456560(static_cast<LoaderFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(static_cast<LoaderFullName*>(this), file);
             break;
         }
         if (!file->TESFile_NextChunk()) break;

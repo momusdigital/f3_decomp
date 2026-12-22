@@ -262,7 +262,7 @@ class hkaRagdollInstanceR : public hkReferencedObjectR
 #include <xmmintrin.h>
 
 extern int DAT_010cb830;
-void __cdecl FUN_00c908c0(ArrayAllocator* heap, void* array, int numElements, int sizeOfElement);
+void __cdecl InitSetting_iMaxArrowsInQuiver(ArrayAllocator* heap, void* array, int numElements, int sizeOfElement);
 struct RouterRef_ce24
 {
     void* unk00;
@@ -299,7 +299,7 @@ template <class T> struct hkArray_ce24
         if (cap < n)
         {
             int cap2 = 2 * cap;
-            FUN_00c908c0(&heap, this, n < cap2 ? cap2 : n, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&heap, this, n < cap2 ? cap2 : n, sizeof(T));
         }
         m_iElementCount = n;
     }
@@ -322,14 +322,15 @@ struct RagdollInstance_ce24
     Skeleton_ce24* m_pSkeleton;
     void FUN_00ce22c0(const hkArray_ce24<ReferenceObject*>& bodies, const hkArray_ce24<ReferenceObject*>& constraints,
                       Skeleton_ce24* skeleton);
-    RagdollInstance_ce24* FUN_00ce2470(const hkArray_ce24<ReferenceObject*>& bodies,
+    RagdollInstance_ce24* hkaRagdollInstance_Constructor(const hkArray_ce24<ReferenceObject*>& bodies,
                                        const hkArray_ce24<ReferenceObject*>& constraints, Skeleton_ce24* skeleton);
 };
 
 // Initializes a RagdollInstance_ce24 with the given rigid bodies, constraints, and skeleton, and returns the instance.
 // @f3 0x00962300
+// name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_00e7c38c;
-void __cdecl FUN_00901e90(void* arr, int newcap, int elemSize);
+void __cdecl hkArrayUtil__reserve(void* arr, int newcap, int elemSize);
 
 struct SkeletonStandIn_ce24
 {
@@ -339,12 +340,12 @@ struct SkeletonStandIn_ce24
 
 struct RagdollOwnerStandIn_ce24 : RagdollInstance_ce24
 {
-    void FUN_00962190(const hkArray_ce24<ReferenceObject*>& bodies, const hkArray_ce24<ReferenceObject*>& constraints,
+    void hkaRagdollInstance_commonInit(const hkArray_ce24<ReferenceObject*>& bodies, const hkArray_ce24<ReferenceObject*>& constraints,
                       Skeleton_ce24* skeleton);
 };
 
 // pdb: hkaRagdollInstance::hkaRagdollInstance | hkaRagdollInstance.obj | tesv_win, objrun_sim, low
-RagdollInstance_ce24* RagdollInstance_ce24::FUN_00ce2470(const hkArray_ce24<ReferenceObject*>& bodies,
+RagdollInstance_ce24* RagdollInstance_ce24::hkaRagdollInstance_Constructor(const hkArray_ce24<ReferenceObject*>& bodies,
                                                          const hkArray_ce24<ReferenceObject*>& constraints,
                                                          Skeleton_ce24* skeleton)
 {
@@ -354,13 +355,13 @@ RagdollInstance_ce24* RagdollInstance_ce24::FUN_00ce2470(const hkArray_ce24<Refe
     m_ppConstraints.init();
     hkArray_ce24<int>* bm = &m_kBoneMap;
     bm->init();
-    static_cast<RagdollOwnerStandIn_ce24*>(this)->FUN_00962190(bodies, constraints, skeleton);
+    static_cast<RagdollOwnerStandIn_ce24*>(this)->hkaRagdollInstance_commonInit(bodies, constraints, skeleton);
     int n = ((SkeletonStandIn_ce24*)skeleton)->m_iBoneCount;
     int cap = bm->m_iCapacityState & 0x3fffffff;
     if (cap < n)
     {
         int cap2 = 2 * cap;
-        FUN_00901e90(bm, n < cap2 ? cap2 : n, sizeof(int));
+        hkArrayUtil__reserve(bm, n < cap2 ? cap2 : n, sizeof(int));
     }
     bm->m_iElementCount = n;
     for (int i = 0; i < ((SkeletonStandIn_ce24*)skeleton)->m_iBoneCount; i++)
@@ -494,21 +495,22 @@ struct FUN_00ce2510
 
 // Sets the vtable and reference count, calls FUN_00ce22c0, and assigns m_kBoneMap from the provided array.
 // @f3 0x009623a0
+// name: medium confidence, the symbol link and a separate reading agree
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall *DAT_00d9b080)(unsigned long);
 struct Codex9623Memory
 {
-    void FUN_008f6d90(void*, int, int);
+    void hkThreadMemory_deallocateChunk(void*, int, int);
     void* FUN_008f6d30(int, int);
 };
 struct RagdollCopyOwner_9623 : FUN_00ce2510
 {
-    void FUN_00962190(int a, int b, int c);
+    void hkaRagdollInstance_commonInit(int a, int b, int c);
 };
 // pdb: hkaRagdollInstance::hkaRagdollInstance | hkaRagdollInstance.obj | tesv_win, call_gap, low
 FUN_00ce2510::FUN_00ce2510(int a, int b, int c, ObjectArray<int>* d) : m_vptr((m_6 = 1, &DAT_00e7c38c))
 {
-    static_cast<RagdollCopyOwner_9623*>(this)->FUN_00962190(a, b, c);
+    static_cast<RagdollCopyOwner_9623*>(this)->hkaRagdollInstance_commonInit(a, b, c);
     int raw = *(int*)&m_kBoneMap.m_iCapacityState;
     ObjectArray<int>* source = *(ObjectArray<int>* volatile*)&d;
     int cap = raw & 0x3fffffff;
@@ -517,7 +519,7 @@ FUN_00ce2510::FUN_00ce2510(int a, int b, int c, ObjectArray<int>* d) : m_vptr((m
         if (!(raw & 0x80000000))
         {
             Codex9623Memory* memory = (Codex9623Memory*)DAT_00d9b080(DAT_010f3170);
-            memory->FUN_008f6d90(m_kBoneMap.m_data, cap * 4, 0x17);
+            memory->hkThreadMemory_deallocateChunk(m_kBoneMap.m_data, cap * 4, 0x17);
         }
         Codex9623Memory* memory = (Codex9623Memory*)DAT_00d9b080(DAT_010f3170);
         m_kBoneMap.m_data = (int*)memory->FUN_008f6d30(source->m_iElementCount * 4, 0x17);

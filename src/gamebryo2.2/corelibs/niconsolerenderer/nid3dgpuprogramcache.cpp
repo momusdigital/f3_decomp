@@ -117,17 +117,17 @@ struct S00e8ea20
 {
     char _pad[0x44];
     char* _s;
-    void FUN_00ee9a60();
+    void NiGPUProgramCache_Destructor();
     void* ReleaseAndDestroy(unsigned int);
 };
-// Decrements the refcount at _s-8 if _s is set, calls FUN_00ee9a60, and frees this with _delete when f has bit 0 set; returns this.
+// Decrements the refcount at _s-8 if _s is set, calls NiGPUProgramCache_Destructor, and frees this with _delete when f has bit 0 set; returns this.
 // @fnv 0x00e8ea20
 // pdb: NiGPUProgramCache::`scalar deleting destructor' | NiGPUProgramCache.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 void* S00e8ea20::ReleaseAndDestroy(unsigned int auiFlags)
 {
     if (_s != EmptyFS)
         InterlockedDecrement((volatile long*)(_s - 8));
-    FUN_00ee9a60();
+    NiGPUProgramCache_Destructor();
     if (auiFlags & 1)
         _delete(this, 0x48);
     return this;
@@ -318,7 +318,7 @@ extern int DAT_0101dce4;
 extern long DAT_011f4400;
 
 void __cdecl ReleaseObjectArray(void* apData);
-void __cdecl FUN_00aa1460(void* apMemory, unsigned int auiSize);
+void __cdecl NiMemObject_OperatorDelete(void* apMemory, unsigned int auiSize);
 
 struct FUN_00e8eb10_cls
 {
@@ -349,12 +349,12 @@ FUN_00e8eb10_cls* FUN_00e8eb10_cls::Destroy(unsigned char acFlags)
     InterlockedDecrement(&DAT_011f4400);
     if (acFlags & 1)
     {
-        FUN_00aa1460(this, 0x18);
+        NiMemObject_OperatorDelete(this, 0x18);
     }
     return this;
 }
 
-__declspec(nothrow) int FUN_00aa1360(const char*, const char*);
+__declspec(nothrow) int NiStricmp_2(const char*, const char*);
 __declspec(dllimport) __declspec(nothrow) long __stdcall InterlockedDecrement(volatile long*);
 __declspec(dllimport) __declspec(nothrow) long __stdcall InterlockedIncrement(volatile long*);
 extern char* EmptyFS;
@@ -425,7 +425,7 @@ class NiFixedString
             return true;
         if (!text || !data)
             return false;
-        return FUN_00aa1360(data, text) == 0;
+        return NiStricmp_2(data, text) == 0;
     }
 };
 
@@ -641,8 +641,8 @@ struct ShaderLibrary8e
     void __thiscall AddShader();
     void __thiscall RegisterShader();
 };
-ShaderLibrary8e* __stdcall FUN_00e92eb0(ShaderProgram8e* pkProgram);
-long __stdcall FUN_00ee6e3a(unsigned int uiNumBytes, ShaderBuffer8e** ppkBuffer);
+ShaderLibrary8e* __stdcall NiD3DShaderProgramFactory_GetInstance(ShaderProgram8e* pkProgram);
+long __stdcall D3DXCreateBuffer_2(unsigned int uiNumBytes, ShaderBuffer8e** ppkBuffer);
 extern const char* DAT_0126fa48;
 extern const char* DAT_0126fa40;
 extern ShaderFactory8e* DAT_0126fa3c;
@@ -672,7 +672,7 @@ struct ShaderLoader8e
     virtual void v20();
     virtual const FixedString8e& GetLoaderName();
 
-    void FUN_00ee92d0(ShaderStream8e* pkStream, char* pcBuffer, unsigned int uiMaxLen);
+    void NiGPUProgramCache_LoadString(ShaderStream8e* pkStream, char* pcBuffer, unsigned int uiMaxLen);
     bool LoadShaderProgram(ShaderStream8e* pkStream, const FixedString8e& kName, ShaderProgram8e** ppkProgram,
                            bool bSkip);
 };
@@ -686,12 +686,12 @@ bool ShaderLoader8e::LoadShaderProgram(ShaderStream8e* pkStream, const FixedStri
     *ppkProgram = 0;
     unsigned int uiCodeSize = 0;
     char acType[256];
-    FUN_00ee92d0(pkStream, acType, 0x100);
+    NiGPUProgramCache_LoadString(pkStream, acType, 0x100);
 
     bool bVertex;
-    if (FUN_00aa1360(acType, DAT_0126fa48) == 0)
+    if (NiStricmp_2(acType, DAT_0126fa48) == 0)
         bVertex = true;
-    else if (FUN_00aa1360(acType, DAT_0126fa40) == 0)
+    else if (NiStricmp_2(acType, DAT_0126fa40) == 0)
         bVertex = false;
     else
         return false;
@@ -704,7 +704,7 @@ bool ShaderLoader8e::LoadShaderProgram(ShaderStream8e* pkStream, const FixedStri
     }
 
     ShaderBuffer8e* pkBuffer = 0;
-    if (FUN_00ee6e3a(uiCodeSize, &pkBuffer) < 0)
+    if (D3DXCreateBuffer_2(uiCodeSize, &pkBuffer) < 0)
         return false;
 
     LoadBinary8e(pkStream, (char*)pkBuffer->GetBufferPointer(), uiCodeSize);
@@ -715,13 +715,13 @@ bool ShaderLoader8e::LoadShaderProgram(ShaderStream8e* pkStream, const FixedStri
         *ppkProgram = pkFactory->CreateVertexShaderProgram(pkBuffer, uiCodeSize, kName, "Main", GetLoaderName(), 0, 0,
                                                            false, false);
         if (*ppkProgram)
-            FUN_00e92eb0(*ppkProgram)->AddShader();
+            NiD3DShaderProgramFactory_GetInstance(*ppkProgram)->AddShader();
     }
     else
     {
         *ppkProgram = pkFactory->CreatePixelShaderProgram(pkBuffer, uiCodeSize, kName, "Main", GetLoaderName(), false);
         if (*ppkProgram)
-            FUN_00e92eb0(*ppkProgram)->RegisterShader();
+            NiD3DShaderProgramFactory_GetInstance(*ppkProgram)->RegisterShader();
     }
     pkBuffer->Release();
     return true;
@@ -730,8 +730,8 @@ bool ShaderLoader8e::LoadShaderProgram(ShaderStream8e* pkStream, const FixedStri
 #include <string.h>
 bool __cdecl FUN_00ee8d20();
 void __cdecl fnv_StandardizeFilePath(char* path);
-bool __cdecl FUN_00aa1ab0(const char* dir);
-bool __cdecl FUN_00aa1bb0(const char* dir);
+bool __cdecl NiFile_DirectoryExists(const char* dir);
+bool __cdecl NiFile_CreateDirectoryRecursive(const char* dir);
 
 class NiBinaryStream
 {
@@ -778,7 +778,7 @@ bool __stdcall WriteTextToFile(const char* pcFileName, const char* pcText)
         if (pcSlash || (pcSlash = strrchr(acDir, '\\')) != 0)
             *pcSlash = 0;
 
-        if (FUN_00aa1ab0(acDir) || FUN_00aa1bb0(acDir))
+        if (NiFile_DirectoryExists(acDir) || NiFile_CreateDirectoryRecursive(acDir))
         {
             NiFile* pkFile = NiFile::GetFile(pcFileName, NiFile::WRITE_ONLY, 0x8000);
             if (pkFile)
@@ -794,10 +794,10 @@ bool __stdcall WriteTextToFile(const char* pcFileName, const char* pcText)
 
 void* __cdecl FUN_00aa1070(unsigned int size);
 void __cdecl FUN_00aa10f0(void* p);
-void* __cdecl FUN_00aa13e0(unsigned int size);
+void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 __declspec(nothrow) void FUN_00a305b0(char*, unsigned int, const char*, ...);
 char* __cdecl FUN_00a5b690(const char* name);
-void* __cdecl FUN_00e93850(char* text, unsigned int len, char* path, char* path2, const char* entry, int target, int a,
+void* __cdecl NiD3DShaderProgramFactory_CreateVertexShaderFromBuffer(char* text, unsigned int len, char* path, char* path2, const char* entry, int target, int a,
                            int b, int c, int d);
 void* __cdecl FUN_00e938e0(char* text, unsigned int len, char* path, char* path2, const char* entry, int target, int d);
 
@@ -943,14 +943,14 @@ class S00e8eb80_Obj
     unsigned char unk43;
     const char* m_44;
 
-    RefCountedBase* FUN_00e8eb80(const char* name, const char* src, ArrayHolder* refs);
+    RefCountedBase* NiD3DGPUProgramCache_GenerateProgram(const char* name, const char* src, ArrayHolder* refs);
 };
 
 // Compiles shader source into a ShaderNode, adds refs, and inserts it into the ShaderMap keyed by name.
 // @fnv 0x00e8eb80
 // pdb: NiD3DGPUProgramCache::GenerateProgram | NiD3DGPUProgramCache.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pcName, pcProgramText, kUniforms
-RefCountedBase* S00e8eb80_Obj::FUN_00e8eb80(const char* name, const char* apSource, ArrayHolder* refs)
+RefCountedBase* S00e8eb80_Obj::NiD3DGPUProgramCache_GenerateProgram(const char* name, const char* apSource, ArrayHolder* refs)
 {
     if (!m_3a)
     {
@@ -969,7 +969,7 @@ RefCountedBase* S00e8eb80_Obj::FUN_00e8eb80(const char* name, const char* apSour
             FUN_00a305b0(text, srcLen + 0x208, "#line 2 \"%s\"\n%s", path, apSource);
             unsigned int len = strlen(text);
             int tgt = m_24;
-            RefCountedBase* r = (RefCountedBase*)FUN_00e93850(text, len, path, path, "Main", tgt, 0, 0, 0, 1);
+            RefCountedBase* r = (RefCountedBase*)NiD3DShaderProgramFactory_CreateVertexShaderFromBuffer(text, len, path, path, "Main", tgt, 0, 0, 0, 1);
             pObj.FUN_00a5f860(r);
         }
         else if (m_3c == 2)
@@ -992,7 +992,7 @@ RefCountedBase* S00e8eb80_Obj::FUN_00e8eb80(const char* name, const char* apSour
         RefCountedBase* obj = pObj.m_p;
         if (obj != 0 && vfn7C(obj, refs))
         {
-            ShaderNode* blk = (ShaderNode*)FUN_00aa13e0(0x18);
+            ShaderNode* blk = (ShaderNode*)NiMemObject_OperatorNew(0x18);
             ShaderNode* node = blk != 0 ? blk->FUN_00e8ead0() : 0;
 
             for (unsigned int i = 0; i < refs->m_uiItemCount; i++)

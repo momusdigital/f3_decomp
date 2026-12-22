@@ -9,7 +9,7 @@ class RgbaColor
     RgbaColor()
     {}
     float r, g, b, a;
-    bool FUN_004a4cc0(const RgbaColor&) const;
+    bool NiColorA_OperatorEquals(const RgbaColor&) const;
 };
 extern const RgbaColor DAT_011a9430;
 
@@ -72,7 +72,7 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET*, RgbaColor& kValue)
     if (m_fLastTime == fTime)
     {
         kValue = m_kColorValue;
-        if (m_kColorValue.FUN_004a4cc0(DAT_011a9430))
+        if (m_kColorValue.NiColorA_OperatorEquals(DAT_011a9430))
             return false;
         return true;
     }
@@ -88,7 +88,7 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET*, RgbaColor& kValue)
                 ColorAnimationKey::InterpolatePosition(fTime, pkKeys, eType, uiNumKeys, m_uiLastKeyIndex, ucKeySize);
     }
 
-    if (m_kColorValue.FUN_004a4cc0(DAT_011a9430))
+    if (m_kColorValue.NiColorA_OperatorEquals(DAT_011a9430))
         return false;
     kValue = m_kColorValue;
     m_fLastTime = fTime;
@@ -169,20 +169,20 @@ void FUN_00a3bc60_shell::SetColorValue(RgbaColor akColorValue)
 
 struct DummyA3D0E0
 {
-    void FUN_00a3d0e0(float, float);
+    void NiColorData_GuaranteeKeysAtStartAndEnd(float, float);
 };
 struct HostA3BCB0 : NiColorInterpolator
 {
-    void FUN_00a3bcb0(float, float);
+    void NiColorInterpolator_GuaranteeTimeRange(float, float);
 };
-// If m_spColorData is set, forwards the two float arguments to its FUN_00a3d0e0 method.
+// If m_spColorData is set, forwards the two float arguments to its NiColorData_GuaranteeKeysAtStartAndEnd method.
 // @fnv 0x00a3bcb0
 // pdb: NiColorInterpolator::GuaranteeTimeRange | NiColorInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: fStartTime, fEndTime
-void HostA3BCB0::FUN_00a3bcb0(float afArg1, float afArg2)
+void HostA3BCB0::NiColorInterpolator_GuaranteeTimeRange(float afArg1, float afArg2)
 {
     if ((NiColorData*)m_spColorData)
-        ((DummyA3D0E0*)(NiColorData*)m_spColorData)->FUN_00a3d0e0(afArg1, afArg2);
+        ((DummyA3D0E0*)(NiColorData*)m_spColorData)->NiColorData_GuaranteeKeysAtStartAndEnd(afArg1, afArg2);
 }
 
 struct NiStream
@@ -203,7 +203,7 @@ struct NiStream
 };
 struct FUN_00a95ca0_helper
 {
-    void FUN_00a95ca0(NiStream*);
+    void TESCreature_Revert(NiStream*);
 };
 struct NiColorA_SaveHelper
 {
@@ -217,7 +217,7 @@ struct FUN_00a3bce0_shell : NiColorInterpolator
 // pdb: NiColorInterpolator::SaveBinary | NiColorInterpolator.obj | fnv360_0721_beta, objrun + bridge(vtable|objrun_prop) + skyrim(caller_sim), high
 void FUN_00a3bce0_shell::NiColorInterpolator_SaveBinary(NiStream& kStream)
 {
-    ((FUN_00a95ca0_helper*)this)->FUN_00a95ca0(&kStream);
+    ((FUN_00a95ca0_helper*)this)->TESCreature_Revert(&kStream);
     ((NiColorA_SaveHelper*)&m_kColorValue)->SaveBinary(&kStream);
     kStream.Func12(m_spColorData.m_pObject);
 }
@@ -279,13 +279,13 @@ struct FUN_00a48990_StandIn : NiKeyBasedInterpolator
 {
     RgbaColor m_kColorValue;
     NiPointer<NiColorData> m_spColorData;
-    void FUN_00a48990(NiStream&);
+    void NiColorInterpolator_LoadBinary(NiStream&);
 };
 // Loads the base interpolator and color value from the stream, then stores the stream's next object as the color data pointer.
 // @fnv 0x00a48990
 // pdb: NiColorInterpolator::LoadBinary | NiColorInterpolator.obj | fnv360_0822_retail, objrun, high
 // pdb params: kStream
-void FUN_00a48990_StandIn::FUN_00a48990(NiStream& kStream)
+void FUN_00a48990_StandIn::NiColorInterpolator_LoadBinary(NiStream& kStream)
 {
     ((NiKeyBasedInterpolator_LoadBinary_Helper*)this)->NiKeyBasedInterpolator_LoadBinary_Helper::LoadBinary(kStream);
     ((NiColorA_Helper*)&m_kColorValue)->LoadBinary(kStream);
@@ -296,7 +296,7 @@ void FUN_00a48990_StandIn::FUN_00a48990(NiStream& kStream)
 class NiStream;
 struct HC1Base
 {
-    bool FUN_00aa0ad0(NiStream*);
+    bool bhkShape_RegisterStreamables(NiStream*);
 };
 struct RegStreamable
 {
@@ -325,14 +325,14 @@ struct RegStreamable
 };
 struct FUN_00a489f0_StandIn : NiColorInterpolator
 {
-    bool FUN_00a489f0(NiStream*);
+    bool NiColorInterpolator_RegisterStreamables(NiStream*);
 };
 // @fnv 0x00a489f0
 // pdb: NiColorInterpolator::RegisterStreamables | NiColorInterpolator.obj | fnv360_0822_retail, objrun, medium
 // pdb params: kStream
-bool FUN_00a489f0_StandIn::FUN_00a489f0(NiStream* pkStream)
+bool FUN_00a489f0_StandIn::NiColorInterpolator_RegisterStreamables(NiStream* pkStream)
 {
-    if (!((HC1Base*)this)->FUN_00aa0ad0(pkStream))
+    if (!((HC1Base*)this)->bhkShape_RegisterStreamables(pkStream))
         return false;
     NiColorData* pkColorData = m_spColorData.m_pObject;
     if (pkColorData)
@@ -443,7 +443,7 @@ void HostA3BDC0::NiColorInterpolator_Collapse()
 
 struct FUN_00a57050_helper
 {
-    NiColorInterpolator* FUN_00a57050(float startTime, float endTime);
+    NiColorInterpolator* NiInterpolator_GetSequenceInterpolator(float startTime, float endTime);
 };
 struct FUN_00a3d270_helper : NiColorData
 {
@@ -460,7 +460,7 @@ struct FUN_00a3bef0_shell : NiColorInterpolator
 // pdb: NiColorInterpolator::GetSequenceInterpolator | NiColorInterpolator.obj | fnv360_0721_retail, objrun, high (was: CreateClippedInterpolator)
 NiColorInterpolator* FUN_00a3bef0_shell::NiColorInterpolator_GetSequenceInterpolator(float startTime, float endTime)
 {
-    NiColorInterpolator* interpolator = reinterpret_cast<FUN_00a57050_helper*>(this)->FUN_00a57050(startTime, endTime);
+    NiColorInterpolator* interpolator = reinterpret_cast<FUN_00a57050_helper*>(this)->NiInterpolator_GetSequenceInterpolator(startTime, endTime);
     if (m_spColorData.m_pObject)
     {
         NiColorData* clippedData = 0;
@@ -476,14 +476,14 @@ NiColorInterpolator* FUN_00a3bef0_shell::NiColorInterpolator_GetSequenceInterpol
 
 struct FUN_00a3c0a0_shell : NiColorInterpolator
 {
-    void FUN_00aa0ab0(void* dst, void* proc);
+    void NiKeyBasedInterpolator_CopyMembers(void* dst, void* proc);
     void FUN_00a3c0a0(FUN_00a3c0a0_shell* dst, void* proc);
 };
 // @fnv 0x00a3c0a0
 // pdb: NiColorInterpolator::CreateObject | NiColorInterpolator.obj | fnv360_0721_retail, objrun, low, conflict (skyrim: NiQuaternionInterpolator::CopyMembers)
 void FUN_00a3c0a0_shell::FUN_00a3c0a0(FUN_00a3c0a0_shell* apDest, void* proc)
 {
-    FUN_00aa0ab0(apDest, proc);
+    NiKeyBasedInterpolator_CopyMembers(apDest, proc);
     unsigned int* d4 = (unsigned int*)&apDest->m_kColorValue;
     unsigned int* s4 = (unsigned int*)&m_kColorValue;
     d4[0] = s4[0];
@@ -502,8 +502,8 @@ struct ViewerArray
     unsigned short m_usNext;
     unsigned short m_unk0c;
     unsigned short m_usGrow;
-    void FUN_0096ad30(unsigned int newSize);
-    void FUN_0096ae90(unsigned int index, void* elem);
+    void NiTArray_SetSize(unsigned int newSize);
+    void NiTArray_SetAt_4(unsigned int index, void* elem);
 };
 
 struct ViewerNameHolder
@@ -512,8 +512,8 @@ struct ViewerNameHolder
     void* ToString(const char* name);
 };
 
-void* FUN_00a7d330(void* arg);
-void* FUN_00a7d5a0(const char* name, unsigned int value);
+void* NiGetViewerString_2(void* arg);
+void* NiGetViewerString_11(const char* name, unsigned int value);
 
 struct FUN_00a3c270_cls
 {
@@ -525,7 +525,7 @@ struct FUN_00a3c270_cls
     unsigned int m_unk14;
     unsigned int m_unk18;
     unsigned int m_uiFilterValue;
-    void FUN_00a3cbf0(ViewerArray* out);
+    void NiKeyBasedInterpolator_GetViewerStrings(ViewerArray* out);
     void AppendColorProperties(ViewerArray* out);
 };
 
@@ -534,14 +534,14 @@ struct FUN_00a3c270_cls
 // pdb params: pkStrings
 void FUN_00a3c270_cls::AppendColorProperties(ViewerArray* out)
 {
-    this->FUN_00a3cbf0(out);
-    void* pValue = FUN_00a7d330(g_011f3730);
+    this->NiKeyBasedInterpolator_GetViewerStrings(out);
+    void* pValue = NiGetViewerString_2(g_011f3730);
     unsigned int uiIndex = out->m_usNext;
     if (uiIndex >= out->m_usMax)
     {
-        out->FUN_0096ad30(uiIndex + out->m_usGrow);
+        out->NiTArray_SetSize(uiIndex + out->m_usGrow);
     }
-    out->FUN_0096ae90(uiIndex, &pValue);
+    out->NiTArray_SetAt_4(uiIndex, &pValue);
 
     void* r = m_nameA.ToString("m_kColorValue");
     uiIndex = out->m_usNext;
@@ -549,24 +549,24 @@ void FUN_00a3c270_cls::AppendColorProperties(ViewerArray* out)
     pValue = r;
     if (uiIndex >= uiMax)
     {
-        out->FUN_0096ad30(uiIndex + out->m_usGrow);
+        out->NiTArray_SetSize(uiIndex + out->m_usGrow);
     }
-    out->FUN_0096ae90(uiIndex, &pValue);
+    out->NiTArray_SetAt_4(uiIndex, &pValue);
 
     unsigned int v = m_uiFilterValue;
-    void* s = FUN_00a7d5a0("m_spColorData", v);
+    void* s = NiGetViewerString_11("m_spColorData", v);
     uiIndex = out->m_usNext;
     uiMax = out->m_usMax;
     pValue = s;
     if (uiIndex >= uiMax)
     {
-        out->FUN_0096ad30(uiIndex + out->m_usGrow);
+        out->NiTArray_SetSize(uiIndex + out->m_usGrow);
     }
-    out->FUN_0096ae90(uiIndex, &pValue);
+    out->NiTArray_SetAt_4(uiIndex, &pValue);
 }
 
 
-extern "C" void* __cdecl FUN_00aa13e0(unsigned int);
+extern "C" void* __cdecl NiMemObject_OperatorNew(unsigned int);
 inline void* __cdecl operator new(unsigned int, void* p) throw()
 {
     return p;
@@ -585,7 +585,7 @@ struct Owner488
 // pdb params: kCloning
 NiColorInterpolator* Owner488::CreateColorInterpolator(int arg)
 {
-    void* memory = FUN_00aa13e0(sizeof(NiColorInterpolator));
+    void* memory = NiMemObject_OperatorNew(sizeof(NiColorInterpolator));
     NiColorInterpolator* interpolator = memory ? new (memory) NiColorInterpolator(0) : 0;
     FUN_00a3c0a0(interpolator, arg);
     return interpolator;
@@ -622,14 +622,14 @@ class NiObjA3C
     virtual bool IsEqual(NiObjA3C* pkObject);
     unsigned int m_uiRefCount;
 
-    bool FUN_00c85800(NiObjA3C* pkObject);
+    bool bhkCharacterProxy_IsEqual(NiObjA3C* pkObject);
 };
 
 class NiColorA3C
 {
   public:
     float r, g, b, a;
-    bool FUN_004a4c90(const NiColorA3C& c) const;
+    bool NiColorA_OperatorNotEquals(const NiColorA3C& c) const;
 };
 
 class FUN_00a3c190_C : public NiObjA3C
@@ -647,11 +647,11 @@ class FUN_00a3c190_C : public NiObjA3C
 // pdb: NiColorInterpolator::`scalar deleting destructor' | NiColorInterpolator.obj | fnv360_0721_retail, objrun, low, conflict (skyrim: NiColorInterpolator::IsEqual)
 bool FUN_00a3c190_C::FUN_00a3c190(NiObjA3C* pkObject)
 {
-    if (!FUN_00c85800(pkObject))
+    if (!bhkCharacterProxy_IsEqual(pkObject))
         return false;
 
     FUN_00a3c190_C* pkDest = (FUN_00a3c190_C*)pkObject;
-    if (m_kColorValue.FUN_004a4c90(pkDest->m_kColorValue))
+    if (m_kColorValue.NiColorA_OperatorNotEquals(pkDest->m_kColorValue))
         return false;
 
     if ((m_spColorData && !pkDest->m_spColorData) || (!m_spColorData && pkDest->m_spColorData) ||

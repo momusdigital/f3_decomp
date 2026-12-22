@@ -102,7 +102,7 @@ FNV_STATIC_ASSERT(offsetof(MobileObject, m_bThirdActorFlag) == 0x87);
 class MobileObjectCellAccess
 {
   public:
-    bool FUN_004518e0() const;
+    bool TESBipedModelForm_ClearDataComponent() const;
 };
 
 struct MobileObjectWaterPositionHeight

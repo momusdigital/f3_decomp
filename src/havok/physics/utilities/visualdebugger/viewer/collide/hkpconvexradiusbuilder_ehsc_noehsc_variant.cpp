@@ -28,7 +28,7 @@ struct NineIntegerRecord
 
 NineIntegerRecord* __cdecl FUN_00c85750();
 
-void __cdecl FUN_00c908c0(hkMemoryAllocator* alloc, void* array, int newCapacity, int elemSize);
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkMemoryAllocator* alloc, void* array, int newCapacity, int elemSize);
 
 struct hkTransform;
 
@@ -39,7 +39,7 @@ struct hkVector4
     float z;
     float w;
 
-    void FUN_00c7f640(const hkTransform& t, const hkVector4& v);
+    void hkVector4_setTransformedPos_2(const hkTransform& t, const hkVector4& v);
 };
 
 template <typename T> struct hkArray
@@ -82,7 +82,7 @@ template <typename T> struct hkArray
         {
             int cap2 = 2 * capacity;
             int newSize = (n < cap2) ? cap2 : n;
-            FUN_00c908c0(&alloc, this, newSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(&alloc, this, newSize, sizeof(T));
         }
     }
     void SetSizeAndGrow(int n)
@@ -169,7 +169,7 @@ struct FUN_00de1d20_Shape : hkpShape
 
 struct VertexSource;
 
-void __cdecl FUN_00d5a6a0(const VertexSource* src, hkArray<hkVector4>* verticesOut);
+void __cdecl NiPSysResetOnLoopCtlr_LinkObject(const VertexSource* src, hkArray<hkVector4>* verticesOut);
 void __cdecl InitAndSetB(const FloatArrayDescriptor& vertices, hkGeometry& geometryOut);
 
 // @f3 0x00a692e0
@@ -195,14 +195,14 @@ struct ThreadMemoryA692
     int unk40; int unk44; int unk48; int unk4c;
     FreeElemA692* m_freeList50;
     int m_numFree54;
-    void FUN_008f6d90(void* p, int nbytes, int cls);
+    void hkThreadMemory_deallocateChunk(void* p, int nbytes, int cls);
     void* FUN_008f6d30(int nbytes, int cls);
-    void* FUN_008f6800(int row, int cls);
+    void* hkThreadMemory_onRowEmpty(int row, int cls);
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_010f3170;
 extern void __cdecl FUN_009e8bb0(const VertexSource* planes, ArrayA692* verticesOut);
-extern void __cdecl FUN_00901e90(ArrayA692* array, int numElems, int elemSize);
+extern void __cdecl hkArrayUtil__reserve(ArrayA692* array, int numElems, int elemSize);
 extern void __cdecl FUN_009ec800(void* stridedVerts, hkGeometry* geometry, int mode);
 struct VectorA692
 {
@@ -211,11 +211,11 @@ struct VectorA692
 };
 struct DisplayConvexA692 : hkpShape
 {
-    DisplayConvexA692* FUN_00a67b10(hkGeometry* geometry);
+    DisplayConvexA692* hkDisplayConvex_Constructor(hkGeometry* geometry);
 };
 static void FreeArrayA692(hkVector4* data, int n, ThreadMemoryA692* mem)
 {
-    mem->FUN_008f6d90(data, n * 16, 0x17);
+    mem->hkThreadMemory_deallocateChunk(data, n * 16, 0x17);
 }
 static int CapacityA692(const ArrayA692& a)
 {
@@ -240,7 +240,7 @@ static hkpShape* FUN_00de3360(const VertexSource* src, const hkTransform& transf
     {
         int cap2 = 2 * capacity;
         int newSize = (count < cap2) ? cap2 : count;
-        FUN_00901e90(&output, newSize, 16);
+        hkArrayUtil__reserve(&output, newSize, 16);
     }
     output.m_size = count;
     for (int i = 0; i < count; ++i)
@@ -256,7 +256,7 @@ static hkpShape* FUN_00de3360(const VertexSource* src, const hkTransform& transf
     }
     else
     {
-        raw = (hkGeometry*)pool->FUN_008f6800(3, 0x27);
+        raw = (hkGeometry*)pool->hkThreadMemory_onRowEmpty(3, 0x27);
     }
     hkGeometry* geometry;
     if (raw)
@@ -286,7 +286,7 @@ static hkpShape* FUN_00de3360(const VertexSource* src, const hkTransform& transf
     ThreadMemoryA692* shapePool = (ThreadMemoryA692*)TlsGetValue(DAT_010f3170);
     DisplayConvexA692* shape = (DisplayConvexA692*)shapePool->FUN_008f6d30(0x60, 8);
     shape->m_usMemSizeAndFlags = 0x60;
-    shape = shape->FUN_00a67b10(geometry);
+    shape = shape->hkDisplayConvex_Constructor(geometry);
 
     if ((output.m_capacityAndFlags & 0x80000000) == 0)
     {

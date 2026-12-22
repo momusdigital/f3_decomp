@@ -4,8 +4,9 @@
 #include "havok/hkpAabbPhantom.h"
 
 // @fnv 0x00cf2460
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpAabbPhantom::getType | hkpAabbPhantom.obj | fnv360_0822_retail, objrun_open, low
-int __cdecl FUN_00cf2460()
+int __cdecl hkpAabbPhantom_getType()
 {
     return 0;
 }
@@ -111,10 +112,11 @@ struct PresentFlag
 struct FUN_00cf2a60_t : hkpAabbPhantom
 {
     void NotifyAll(hkpCollidable* collidable, PresentFlag wasPresent);
-    void FUN_00cf2a60(hkpCollidable* collidable);
+    void hkpAabbPhantom_removeOverlappingCollidable(hkpCollidable* collidable);
 };
 // Searches the phantom's collidable list for the given collidable, notifies via NotifyAll whether it was present, and removes it by swapping in the last entry.
 // @f3 0x00978c40
+// name: medium confidence, the symbol link and a separate reading agree
 struct AabbPhantomLayout
 {
     int unk00;
@@ -163,7 +165,7 @@ struct AabbPhantomLayout
 
 // pdb: hkpAabbPhantom::removeOverlappingCollidable | hkpAabbPhantom.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: collidable
-void FUN_00cf2a60_t::FUN_00cf2a60(hkpCollidable* collidable)
+void FUN_00cf2a60_t::hkpAabbPhantom_removeOverlappingCollidable(hkpCollidable* collidable)
 {
     AabbPhantomLayout* self = (AabbPhantomLayout*)this;
     int index;
@@ -356,7 +358,7 @@ class hkPhantomCF2C
     hkArrayCF2C<void*> m_overlaps;
     bool m_dirty;
 
-    int FUN_00ca94c0(void* p);
+    int hkpPhantom_fireCollidableAdded(void* p);
     void AddOverlap(void* p);
 };
 
@@ -793,7 +795,7 @@ struct __declspec(align(16)) ShapeRayCastQuery
 
 struct DummyNormal : public hkVector4
 {
-    void FUN_00c7f700(const void* rot, const void* dir);
+    void hkVector4_setRotatedDir_2(const void* rot, const void* dir);
 };
 
 struct DummyCollidable;

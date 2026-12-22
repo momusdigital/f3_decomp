@@ -28,12 +28,12 @@ struct D481D0RefVariant
 
 struct FUN_00e2df30_class
 {
-    void FUN_00e2df30(D481D0ReferencedObject* obj, D481D0Class const* cls);
+    void hkDefaultError_enableAll(D481D0ReferencedObject* obj, D481D0Class const* cls);
 };
 
 // @fnv 0x00e2df30
 // pdb: hkDefaultError::enableAll | hkDefaultError.obj | fnv360_0822_retail, vtable, medium
-void FUN_00e2df30_class::FUN_00e2df30(D481D0ReferencedObject* obj, D481D0Class const* cls)
+void FUN_00e2df30_class::hkDefaultError_enableAll(D481D0ReferencedObject* obj, D481D0Class const* cls)
 {
     ((D481D0RefVariant*)((char*)this + 8))->set(obj, cls);
 }
@@ -41,12 +41,13 @@ void FUN_00e2df30_class::FUN_00e2df30(D481D0ReferencedObject* obj, D481D0Class c
 
 extern int DAT_010eb288;
 // @f3 0x00600920
+// name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00600920 {
 struct Helper { void FUN_005fc430(int*); char pad[0x28]; };
-struct X { int m_p; Helper h; int unk2c; int unk30; int unk34; int unk38; X* FUN_00600920(int*, int*); };
+struct X { int m_p; Helper h; int unk2c; int unk30; int unk34; int unk38; X* PathingNode_Constructor_2(int*, int*); };
 // pdb: PathingNode::PathingNode | PathingNode.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: aLocation, aTangent
-X* X::FUN_00600920(int* p, int* q)
+X* X::PathingNode_Constructor_2(int* p, int* q)
 {
     m_p = 0;
     h.FUN_005fc430(p);
@@ -244,7 +245,7 @@ struct hkMemoryRouterE2F0
 };
 extern "C" hkMemoryRouterE2F0* __cdecl FUN_00c85750() throw();
 
-void __cdecl FUN_00c908c0(hkAllocatorE2F0& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
+void __cdecl InitSetting_iMaxArrowsInQuiver(hkAllocatorE2F0& kAlloc, void* apvArray, int aiNumElements, int iSizeElem) throw();
 
 template <typename T> struct hkArrayE2F0
 {
@@ -306,7 +307,7 @@ template <typename T, int N> struct hkInplaceArrayE2F0
         {
             int iCap2 = 2 * iCapacity;
             int iNewSize = (n < iCap2) ? iCap2 : n;
-            FUN_00c908c0(kAlloc, this, iNewSize, sizeof(T));
+            InitSetting_iMaxArrowsInQuiver(kAlloc, this, iNewSize, sizeof(T));
         }
     }
     void SetSizeAndGrow(int n)
@@ -480,17 +481,17 @@ struct S00e2e3f0_Obj
     int unk0c;
     S00e2e3f0_Pair* m_aiIndexedValues;
     int m_uiItemCount;
-    void FUN_00e2e3f0();
+    void ParallaxShader_RecreateRendererData();
 };
 
-extern "C" __declspec(noinline) void __fastcall FUN_00cb0c00(void* self)
+extern "C" __declspec(noinline) void __fastcall ShadowLightShader_RecreateRendererData(void* self)
 {
     Deallocate(self);
 }
 
 // @f3 0x00b4fd80
 // pdb: ParallaxShader::RecreateRendererData | ParallaxShader.obj | fnv360_0822_retail, objrun_open, medium
-void S00e2e3f0_Obj::FUN_00e2e3f0()
+void S00e2e3f0_Obj::ParallaxShader_RecreateRendererData()
 {
     void** slot = reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x8c);
     int count = 0x14;
@@ -514,7 +515,7 @@ void S00e2e3f0_Obj::FUN_00e2e3f0()
         }
         slot++;
     } while (--count);
-    FUN_00cb0c00(this);
+    ShadowLightShader_RecreateRendererData(this);
 }
 
 
@@ -522,7 +523,7 @@ extern "C" int __cdecl FUN_00cb0fa0(const char*, const char*);
 struct String839
 {
     unsigned int tagged;
-    void FUN_00cb0c00();
+    void ShadowLightShader_RecreateRendererData();
     const char* text() const
     {
         return reinterpret_cast<const char*>(tagged & ~1u);
@@ -596,12 +597,12 @@ extern int DAT_010eb288;
 // Initializes the object handle, class pointer, reference count, target, and flags, then returns this.
 // @f3 0x00422160
 extern char DAT_00db5760;
-struct Target1203 {void* FUN_0041fd10();};
+struct Target1203 {void* NiTMap_Destructor_3();};
 struct Reset1203 { void** vtable; Reset1203(void** slot):vtable(slot){} ~Reset1203(){*vtable=&DAT_00db5760;} };
 // pdb: ExtraWaterZoneMap::~ExtraWaterZoneMap | ExtraDataObjects.obj | fnv360_0822_retail, call_seq, medium
 void* FUN_00e2e9e0_class::Ctor() {
  Reset1203 reset(&m_class);
- return reinterpret_cast<Target1203*>(&m_target)->FUN_0041fd10();
+ return reinterpret_cast<Target1203*>(&m_target)->NiTMap_Destructor_3();
 }
 
 
@@ -776,7 +777,7 @@ namespace fnvc_adapt {
 extern "C" hkMemoryRouterE2EA& __cdecl FUN_00c85750() throw();
 }
 
-namespace FUN_00cb0c00 {
+namespace ShadowLightShader_RecreateRendererData {
 class hkStringPtr
 {
   public:

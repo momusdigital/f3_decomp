@@ -172,6 +172,7 @@ class FUN_00bd8f90
 };
 
 // @fnv 0x00bd8f90
+// name: medium confidence, the symbol link and a separate reading agree
 // pdb: TallGrassGroup::~TallGrassGroup | TallGrassGroup.obj | fnv360_0822_retail, call_gap, low
 FUN_00bd8f90::~FUN_00bd8f90()
 {
@@ -202,7 +203,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
-void* __cdecl FUN_00aa13e0(unsigned int);
+void* __cdecl NiMemObject_OperatorNew(unsigned int);
 
 struct RefObject
 {
@@ -329,7 +330,7 @@ struct OutputData : RefObject
     int m94;
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void*);
     OutputData();
@@ -338,11 +339,11 @@ struct OutputData : RefObject
 
     void FUN_00a67260(void*);
 
-    void FUN_00a72ca0(int);
+    void NiAdditionalGeometryData_SetDataBlockCount(int);
 
-    void FUN_00a72bb0(int, void*, int, int);
+    void NiAdditionalGeometryData_SetDataBlock(int, void*, int, int);
 
-    void FUN_00a726a0(int, int, int, int, int, int, int);
+    void NiAdditionalGeometryData_SetDataStream(int, int, int, int, int, int, int);
 
     void FUN_00b57e30(int, int);
 };
@@ -408,7 +409,7 @@ struct C1AClass : RefObject
     int md4;
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void*);
 };
@@ -477,7 +478,7 @@ struct C469Class : RefObject
 
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void*);
     C469Class();
@@ -547,7 +548,7 @@ struct SmallRef : RefObject
 
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void*);
     SmallRef();
@@ -565,7 +566,7 @@ struct OtherRef : RefObject
     int m20;
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void*);
     OtherRef();
@@ -585,16 +586,16 @@ struct GridBuffer : RefObject
     int m28;
     static void* operator new(unsigned int n)
     {
-        return FUN_00aa13e0(n);
+        return NiMemObject_OperatorNew(n);
     }
     static void operator delete(void*);
     GridBuffer(int, int);
 
-    void FUN_00a72ca0(int);
+    void NiAdditionalGeometryData_SetDataBlockCount(int);
 
-    void FUN_00a72bb0(int, void*, int, int);
+    void NiAdditionalGeometryData_SetDataBlock(int, void*, int, int);
 
-    void FUN_00a726a0(int, int, int, int, int, int, int);
+    void NiAdditionalGeometryData_SetDataStream(int, int, int, int, int, int, int);
 };
 
 struct BufferSubobject
@@ -821,11 +822,11 @@ FUN_00bd8ae0::FUN_00bd8ae0(ModelSource* source, int mode, int variant, unsigned 
 
     GridBuffer* buffer = new GridBuffer(total, 1);
 
-    buffer->FUN_00a72ca0(1);
+    buffer->NiAdditionalGeometryData_SetDataBlockCount(1);
 
-    buffer->FUN_00a72bb0(0, source->vertices, total * 4, 0);
+    buffer->NiAdditionalGeometryData_SetDataBlock(0, source->vertices, total * 4, 0);
 
-    buffer->FUN_00a726a0(0, 0, 0, 1, total, 4, 4);
+    buffer->NiAdditionalGeometryData_SetDataStream(0, 0, 0, 1, total, 4, 4);
 
     m00->GetData()->FUN_00a67260(buffer);
 
