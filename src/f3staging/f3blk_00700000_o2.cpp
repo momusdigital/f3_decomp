@@ -7547,7 +7547,7 @@ return id;
 void F7Actor::FUN_00707450() {
  F7Object* obj=object(); F7Interaction* interaction=obj->interaction;
  if(interaction && interaction->state!=1) {
-  if(ready()) { bool b; switch(controllerType()){case 7: _ReadWriteBarrier(); b=true; break; default: _ReadWriteBarrier(); b=false;break;} controller->action()->FUN_00799590(b); }
+  if(ready()) { bool b; switch(controllerType()){case 7: ; b=true; break; default: ; b=false;break;} controller->action()->FUN_00799590(b); }
   return;
  }
  bool eligible=active;
@@ -18764,7 +18764,7 @@ struct ZqIVec3 { int x, y, z; };
 struct ZqMat3 { float m[9]; };
 struct ZqXform {
     ZqMat3 rot; ZqVec3 t; float scale;
-    __declspec(noinline) ZqXform* Mul(ZqXform* out, const ZqXform* o) const
+    ZqXform* Mul(ZqXform* out, const ZqXform* o) const
     {
         out->scale = scale * o->scale;
         for (int i = 0; i < 3; i++)
@@ -18775,7 +18775,7 @@ struct ZqXform {
         out->t.z = t.z + scale * (rot.m[6] * o->t.x + rot.m[7] * o->t.y + rot.m[8] * o->t.z);
         return out;
     }
-    __declspec(noinline) void Get(ZqXform* o) const
+    void Get(ZqXform* o) const
     {
         for (int i = 0; i < 3; i++)
             for (int j = 0; j < 3; j++)
@@ -22365,7 +22365,7 @@ struct EntryList {
     void FUN_0049fac0(ActorListEntry* const& item);
 };
 
-__declspec(noinline) void EntryList::FUN_0049fac0(ActorListEntry* const& item)
+void EntryList::FUN_0049fac0(ActorListEntry* const& item)
 {
     if (!item)
         return;
@@ -29245,7 +29245,7 @@ struct NiFixedString
 struct NiRefObject
 {
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (::InterlockedDecrement(&m_uiRefCount) == 0)
@@ -36533,7 +36533,7 @@ __forceinline float GetMovementDelta() { return DAT_01090bac; }
 __forceinline void xSetUpdating(unsigned char acArg) { DAT_010926b0 = acArg != 0; }
 __forceinline void xRadSoundSet(bool abOn) { DAT_0107c1fd = abOn; }
 
-__declspec(noinline) void A711Actor::FUN_006f5b30()
+void A711Actor::FUN_006f5b30()
 {
     if (pProcess) {
         pProcess->ClearDrown(0x2000);
@@ -39683,7 +39683,7 @@ struct PAnim {
     __forceinline unsigned short getGroup(int n) { return groups[n]; }
     __forceinline int getState(int n) { return states[n]; }
     __forceinline PSeq* getSeq(int n) { return sequences[n]; }
-    __forceinline PSmart& getQueued() { PSmart* slot=&queued; _ReadWriteBarrier(); return *slot; }
+    __forceinline PSmart& getQueued() { PSmart* slot=&queued;  return *slot; }
     unsigned short FUN_0045d6a0(unsigned short,bool);
     bool FUN_0045c200();
     void FUN_0045e4c0(int,int);
@@ -46750,7 +46750,7 @@ extern Actor* DAT_0107a104;
 // pdb params: abBlock
 bool Actor::FUN_00707830(bool value) {
     if(!object()) {
-        if(ready()) { switch(Type()) { case 7: _ReadWriteBarrier(); value=true; break; default: _ReadWriteBarrier(); value=false; break; } process->action()->FUN_00799590(value); }
+        if(ready()) { switch(Type()) { case 7: ; value=true; break; default: ; value=false; break; } process->action()->FUN_00799590(value); }
         return false;
     }
     active=value;
@@ -57287,7 +57287,7 @@ struct Owner571{
 };
 
 // Fake match: keep the faithful cleanup body visible but preserve its out-of-line call boundary.
-__declspec(noinline) void List571::FUN_006c8220() {
+void List571::FUN_006c8220() {
     while (next) {
         List571* tail = next->next;
         next->next = 0;
@@ -62099,15 +62099,15 @@ __forceinline Character* Character::preferredTarget() {Process* p=process;if(p) 
 __forceinline Weapon* Character::currentWeapon() {Equipped* e=process?process->v148():0; return e?e->GetWeapon():0;}
 __forceinline Secondary* Character::currentSecondary() {Weapon* w=currentWeapon();return w?w->secondary:0;}
 extern const float DAT_00db88e0;
-__declspec(noinline) void Point3::FUN_00468d00() {
- volatile float sumSq=x*x+y*y+z*z;
- volatile float rooted=(float)sqrt((double)sumSq);
+void Point3::FUN_00468d00() {
+ float sumSq=x*x+y*y+z*z;
+ float rooted=(float)sqrt((double)sumSq);
  float len=rooted;
  const float eps=0.000001f;
  if(len>eps) {float inv=1.0f/len;x=x*inv;y=y*inv;z=z*inv;}
  else {x=0.0f;y=0.0f;z=0.0f;}
 }
-__declspec(noinline) Point3 Matrix::FUN_004bbdf0(const Point3& p) {Point3 rotated;rotated.x=m00*p.x+m01*p.y+m02*p.z;rotated.y=m10*p.x+m11*p.y+m12*p.z;rotated.z=m20*p.x+m21*p.y+m22*p.z;Point3 scaled;scaled.x=rotated.x*scale;scaled.y=rotated.y*scale;scaled.z=rotated.z*scale;Point3 result;result.x=translation.x+scaled.x;result.y=translation.y+scaled.y;result.z=translation.z+scaled.z;return result;}
+Point3 Matrix::FUN_004bbdf0(const Point3& p) {Point3 rotated;rotated.x=m00*p.x+m01*p.y+m02*p.z;rotated.y=m10*p.x+m11*p.y+m12*p.z;rotated.z=m20*p.x+m21*p.y+m22*p.z;Point3 scaled;scaled.x=rotated.x*scale;scaled.y=rotated.y*scale;scaled.z=rotated.z*scale;Point3 result;result.x=translation.x+scaled.x;result.y=translation.y+scaled.y;result.z=translation.z+scaled.z;return result;}
 // pdb: Actor::MeleeAttack | Actor.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abPowerAttack, abInCombatAttack
 void Character::FUN_0071e7d0(bool action,bool enabled) {
@@ -72106,7 +72106,7 @@ struct NiPoint3 {
 };
 
 // Visible (noinline) body, so the compiler sees that the vector's address does not escape through the call.
-__declspec(noinline) void NiPoint3::FUN_00468d00()
+void NiPoint3::FUN_00468d00()
 {
     float len = Length();
     if (len > 1e-06f) {
@@ -73145,7 +73145,7 @@ public:
 };
 inline float FUN_004a3e90(float f) {return f * 0.1428767293691635;}
 inline void FUN_004a3e00(Vec4& a,const Pt3& b) {a.x=b.x*0.1428767293691635; a.y=b.y*0.1428767293691635; a.z=b.z*0.1428767293691635;}
-__declspec(noinline) inline Pt3& __cdecl FUN_00432ce0(Pt3& a,const Vec4& b) {a.x=b.x*6.999040126800537; a.y=b.y*6.999040126800537; a.z=b.z*6.999040126800537;return a;}
+inline Pt3& __cdecl FUN_00432ce0(Pt3& a,const Vec4& b) {a.x=b.x*6.999040126800537; a.y=b.y*6.999040126800537; a.z=b.z*6.999040126800537;return a;}
 inline void ToGame(Pt3& a,const Vec4& b) {a.x=b.x*6.999040126800537;a.y=b.y*6.999040126800537;a.z=b.z*6.999040126800537;}
 inline float FUN_0040ebd0(float a,float b) {return a<b?a:b;}
 class VarTable {public: char FUN_00517600(const char*,unsigned int*); char Find(const char* n,unsigned int* p) {return FUN_00517600(n,p);} };
@@ -78231,7 +78231,7 @@ __forceinline void ToWorld(Vec4* out, const Vec3& in)
     out->y = (float)(in.y * DAT_00dbe7c0);
     out->z = (float)(in.z * DAT_00dbe7c0);
 }
-__declspec(noinline) void __cdecl FUN_00468f10(Vec4* out, const Vec3* in)
+void __cdecl FUN_00468f10(Vec4* out, const Vec3* in)
 {
     out->x = (float)(in->x * DAT_00dbe7c0);
     out->y = (float)(in->y * DAT_00dbe7c0);
@@ -78307,14 +78307,14 @@ struct Tunable {
     void* vtbl;
     TunableValue value;
     const char* label;
-    __declspec(noinline) float* FUN_00401eb0()
+    float* FUN_00401eb0()
     {
         if (this)
             return &value.f;
         DAT_0116d104.f = 0.0f;
         return &DAT_0116d104.f;
     }
-    __declspec(noinline) unsigned int* FUN_004241e0()
+    unsigned int* FUN_004241e0()
     {
         if (this)
             return &value.u;
@@ -78865,7 +78865,7 @@ void __cdecl FUN_006c0d10(int n);
 bool __cdecl FUN_0061c490(int menu);
 void __cdecl FUN_0068b720();
 char __cdecl FUN_006a7220(Actor* actor, char e);
-__declspec(noinline) Vec3* Mat3::FUN_004752c0(Vec3* out, const Vec3* in) const
+Vec3* Mat3::FUN_004752c0(Vec3* out, const Vec3* in) const
 {
     out->x = m01 * in->y + in->x * m00 + m02 * in->z;
     out->y = m10 * in->x + m11 * in->y + m12 * in->z;
@@ -78873,7 +78873,7 @@ __declspec(noinline) Vec3* Mat3::FUN_004752c0(Vec3* out, const Vec3* in) const
     return out;
 }
 extern const double DAT_00db88e8;
-__declspec(noinline) inline void __cdecl FUN_00432ce0(Vec3* out, Vec4* in)
+inline void __cdecl FUN_00432ce0(Vec3* out, Vec4* in)
 {
     out->x = (float)(in->x * DAT_00db88e8);
     out->y = (float)(in->y * DAT_00db88e8);
@@ -80840,7 +80840,7 @@ extern double DAT_00de8060;
 extern const double DAT_00dbe7c0;   // game units -> Havok units
 
 void __fastcall FUN_7060d0_clobber();
-__declspec(noinline) void bhkPickData::FUN_00469050(const NiPoint3& a_from)
+void bhkPickData::FUN_00469050(const NiPoint3& a_from)
 {
     HkVec4 v;
     v.x = (float)(a_from.x * DAT_00dbe7c0);
@@ -88417,7 +88417,7 @@ struct NiPoint3 {
 };
 NiPoint3 __cdecl FUN_00468cd0(float fScalar, const NiPoint3& pt);   // operator*(float, const NiPoint3&)
 
-__declspec(noinline) void NiPoint3::FUN_00468d00()
+void NiPoint3::FUN_00468d00()
 {
     float fLength = Length();
     if (fLength > 1e-06f)

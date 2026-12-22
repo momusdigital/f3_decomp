@@ -25065,7 +25065,7 @@ struct FUN_009b08a0_type {
     void __thiscall FUN_009b08a0(void*, void*, void*, void*, void*, void*, void*, int, int, void*, void*, void*);
 };
 
-__declspec(noinline) void FUN_00d38bb0()
+void FUN_00d38bb0()
 {
     ((FUN_009b08a0_type*)0x11264cc)->FUN_009b08a0((void*)0xe54c64, 0, 0, 0, 0, 0, 0, 0xfe7dd0, 4, 0, 0, 0);
 }

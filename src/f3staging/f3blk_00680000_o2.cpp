@@ -1393,7 +1393,7 @@ public:
             DeleteThis();
     }
 
-    volatile long count;
+    long count;
 };
 
 extern const float DAT_00db38b8;
@@ -2570,13 +2570,13 @@ public:
     ~NiFixedString();
 };
 class NiTexture__FormatPrefs {};
-extern long (__stdcall* DAT_00d9b064)(volatile long*);
-extern long (__stdcall* DAT_00d9b068)(volatile long*);
+extern long (__stdcall* DAT_00d9b064)(long*);
+extern long (__stdcall* DAT_00d9b068)(long*);
 class NiTexture {
 public:
     virtual ~NiTexture();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     __forceinline void IncRefCount() { DAT_00d9b068(&refs); }
     __forceinline void DecRefCount() { if (!DAT_00d9b064(&refs)) DeleteThis(); }
 };
@@ -8383,7 +8383,7 @@ extern int DAT_0108f390, DAT_0108f394; extern float DAT_010775a8,DAT_01077584,DA
 namespace f3m_00697200 {
 namespace F3_697200 {
 struct Heap { void* FUN_0086b930(unsigned); }; extern Heap DAT_01090a78;
-struct Ref { virtual void f0(); virtual void destroy(); volatile long count; };
+struct Ref { virtual void f0(); virtual void destroy(); long count; };
 struct Smart { Ref* p; Smart():p(0){} ~Smart(){if(p && !InterlockedDecrement(&p->count))p->destroy();} void reset(){Ref* q=p; if(q){if(!InterlockedDecrement(&q->count))q->destroy();p=0;}} };
 struct Embedded { char data[0x24]; Embedded(); ~Embedded(); };
 struct Widget { char p[0x24]; int val; char gap[0x2d]; char a,b; char tail[0x31]; Widget(); void FUN_00b23f20(int,int); static void* operator new(unsigned n) throw() {return DAT_01090a78.FUN_0086b930(n);} };
@@ -11626,7 +11626,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 class FORenderedMenu
@@ -11766,7 +11766,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 class FORenderedMenu
@@ -13070,7 +13070,7 @@ struct Params069b {
 struct NiProperty {
     virtual void v00();
     virtual void v01();
-    volatile long unk04;
+    long unk04;
     int unk08;
     int unk0C;
     int unk10;
@@ -15463,7 +15463,7 @@ struct Vector_69b810 {
 struct Reference_69b810 {
     virtual void slot00();
     virtual void Release();
-    volatile long count;
+    long count;
 
     __forceinline void Drop()
     {
@@ -15710,7 +15710,6 @@ FUN_0069f730::~FUN_0069f730() {
         m_12c[i] = 0;
     }
     m_2c4.Clear();
-    _ReadWriteBarrier();
     ((n69e7d0i::Obj69e*)this)->FUN_0069e7d0();
 }
 
@@ -17701,7 +17700,7 @@ namespace f3m_0068d420 {
 char* __cdecl FUN_00403ac0(const char* text, int length);
 
 // BSString printf: formats into a stack buffer and stores a copy of the result.
-__declspec(noinline) int __cdecl FUN_00403a00(BSStringT<char>* string, const char* format, ...)
+int __cdecl FUN_00403a00(BSStringT<char>* string, const char* format, ...)
 {
     char buffer[512];
     va_list args;
@@ -19222,7 +19221,7 @@ public:
     virtual void DeleteThis();
     void IncRefCount() { InterlockedIncrement(&count); }
     void DecRefCount() { if (InterlockedDecrement(&count) == 0) DeleteThis(); }
-    volatile long count;
+    long count;
 };
 template <class T> class RefPtr {
 public:
@@ -20670,7 +20669,7 @@ __forceinline void DeleteTask(Task* task)
 struct RefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     __forceinline void DecRefCount() { if (InterlockedDecrement(&refs) == 0) DeleteThis(); }
 };
 struct RefPtr {
@@ -22100,7 +22099,7 @@ struct VATSMenu {
     int unk0f8;
     bool stateFlag4; // fc
 
-    __declspec(noinline) List<Target*>* FindListEntryForTarget(Ref* ref)
+    List<Target*>* FindListEntryForTarget(Ref* ref)
     {
         if (!ref)
             return 0;
@@ -22676,7 +22675,7 @@ namespace f3m_689910 {
 struct RefObj {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 template<class T> struct Ptr {
     T* m_p;
@@ -23609,7 +23608,7 @@ extern unsigned int DAT_01090bb0;
 extern int DAT_010772f0;
 float __cdecl FUN_0061e250();
 float __cdecl FUN_0061e2a0();
-__declspec(noinline) int __cdecl FUN_006890f0(double pgon[][2], int numverts, double point[2])
+int __cdecl FUN_006890f0(double pgon[][2], int numverts, double point[2])
 {
     int j, yflag0, yflag1, inside_flag;
     double tx, ty, *vtx0, *vtx1;
@@ -24518,7 +24517,7 @@ void __cdecl FUN_0068ed00(int a);
 bool __cdecl FUN_00619620();
 extern unsigned char DAT_01075b28;
 extern unsigned char DAT_01075cac;
-__declspec(noinline) bool IsGamepad() { return DAT_01075b28 && !DAT_01075cac; }
+bool IsGamepad() { return DAT_01075b28 && !DAT_01075cac; }
 bool __cdecl FUN_0068d9c0();
 bool __cdecl FUN_0068d990();
 void __cdecl FUN_00646660(Tile* a, Tile* b, float x, float y, int c, int d);
@@ -24606,7 +24605,7 @@ struct VATSMenu {
     char unk10b;
     unsigned int m_uiTargetCount;
 
-    __declspec(noinline) List<Target*>* FindListEntryForTarget(Actor* ref)
+    List<Target*>* FindListEntryForTarget(Actor* ref)
     {
         if (!ref)
             return 0;
@@ -25638,7 +25637,7 @@ struct Highlight85 {
 Highlight85* __cdecl FUN_00619e50();
 
 
-__declspec(noinline) TargetList85* Menu85::FindListEntryForTarget(Actor85* target)
+TargetList85* Menu85::FindListEntryForTarget(Actor85* target)
 {
     if (!target)
         return 0;
@@ -27702,7 +27701,7 @@ struct BoneMenu
     int bracket;
     int unkc8; int unkcc; int unkd0; int unkd4; int unkd8; int unkdc; int unke0;
     BoneManager* manager;
-    __declspec(noinline) BoneWound* FUN_00689f50();
+    BoneWound* FUN_00689f50();
     int FUN_00689190(int);
 };
 extern BoneMenu* DAT_010772f8;
@@ -28922,7 +28921,7 @@ float __cdecl Tile_GetMaximumDepth();
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int formID);
 
 char* __cdecl FUN_00403ac0(const char* text, int length);
-__declspec(noinline) int __cdecl FUN_00403a00(BSStringT<char>* string, const char* format, ...)
+int __cdecl FUN_00403a00(BSStringT<char>* string, const char* format, ...)
 {
     char buffer[512];
     va_list args;
@@ -32181,7 +32180,7 @@ struct FUN_00824e90
 {
     virtual void v00();
     virtual void v01();
-    volatile long unk04;
+    long unk04;
     int unk08;
     int unk0C;
     int unk10;
@@ -34365,7 +34364,7 @@ class NiAVObject
     virtual void DeleteThis();
     virtual void v08();
     virtual ValueHolder* v0c();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int m_unk08;
     int m_unk0c;
     int m_unk10;
@@ -35814,7 +35813,7 @@ __declspec(noalias)     void __cdecl FUN_00403a00(const char* format, ...);
 };
 
 // BSString members from the string header: their bodies are visible here.
-__declspec(noinline) bool BSString::FUN_004019c0(const char* text, unsigned int minimumCapacity)
+bool BSString::FUN_004019c0(const char* text, unsigned int minimumCapacity)
 {
     unsigned int length = text ? strlen(text) : 0;
     unsigned int capacity = length > minimumCapacity ? length : minimumCapacity;
@@ -35851,7 +35850,7 @@ __declspec(noinline) bool BSString::FUN_004019c0(const char* text, unsigned int 
     return length != 0;
 }
 
-    __declspec(noinline) bool BSString::FUN_004a8ce0(const BSString& source)
+    bool BSString::FUN_004a8ce0(const BSString& source)
 {
     unsigned int length = source.sLen == 0xffff ? strlen(source.pString) : source.sLen;
     if (length <= sMaxLen)
@@ -35879,7 +35878,7 @@ __declspec(noinline) bool BSString::FUN_004019c0(const char* text, unsigned int 
     return length != 0;
 }
 
-__declspec(noinline) BSString& BSString::FUN_00402540(const char* text)
+BSString& BSString::FUN_00402540(const char* text)
 {
     if (text)
     {
@@ -35898,7 +35897,7 @@ __declspec(noinline) BSString& BSString::FUN_00402540(const char* text)
     return *this;
 }
 
-__declspec(noinline) BSString& BSString::FUN_00684eb0(const BSString& other)
+BSString& BSString::FUN_00684eb0(const BSString& other)
 {
     if (other.pString)
     {

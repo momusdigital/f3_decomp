@@ -178,7 +178,7 @@ struct NiRefObject
 {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 struct NiPointer
 {
@@ -297,7 +297,7 @@ struct MeshObject
 {
     virtual void OnBeginDestroy();
     virtual void Destroy();
-    volatile long refCount;
+    long refCount;
     CloneHandle __thiscall PopBack() throw();
 };
 struct CloneHandle
@@ -547,7 +547,7 @@ class MyRefObject
   public:
     virtual ~MyRefObject() throw();
     __declspec(nothrow) virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() throw()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -1161,7 +1161,7 @@ class Mesh_c21
     virtual void v28();
     virtual void v29();
     virtual void SetTarget(void* pkTarget);
-    volatile long m_lRefCount;
+    long m_lRefCount;
     int m_08, m_0c, m_10, m_14, m_18, m_1c, m_20, m_24, m_28, m_2c;
     unsigned int m_uiValue1;
 };

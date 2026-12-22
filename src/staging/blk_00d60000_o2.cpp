@@ -1718,7 +1718,7 @@ struct hkBoolD608
 int __cdecl FUN_00cb0fa0(int, int);
 struct R
 {
-    volatile char value;
+    char value;
     R(bool b) : value(b)
     {}
 };
@@ -2075,7 +2075,7 @@ class FUN_00d62ef0 : public hkReferencedObjectD62, public hkpCollisionAgentD62
 
 // @fnv 0x00d6c1a0
 // pdb: hkUndoBeginConstraints | hkpBuildJacobianFromAtoms.obj | tesv_win, objrun_sim, low
-__declspec(noinline) static void FUN_00d6c1a0(int* piValue)
+static void FUN_00d6c1a0(int* piValue)
 {
     *piValue -= 16;
 }
@@ -2128,10 +2128,10 @@ FUN_00d73410::FUN_00d73410()
     ((Z0*)this)->FUN_00d73400();
 }
 
-volatile char g_d61430_c;
+char g_d61430_c;
 char g_d61430_sink;
 
-volatile char g_d61450_c;
+char g_d61450_c;
 char g_d61450_sink;
 
 struct D6C1B0Owner
@@ -2142,12 +2142,12 @@ struct D6C1B0Owner
 };
 
 extern "C" D6C180Command** d6c1b0_cursor_src(void);
-volatile int g_d6c1b0_a1;
+int g_d6c1b0_a1;
 D6C1B0Owner* volatile g_d6c1b0_owner;
 
 // @fnv 0x00d6c1b0
 // pdb: callBridgeFromAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00d6c1b0(D6C180Command** ppkCursor, D6C1B0Owner* pOwner, int a1)
+static void FUN_00d6c1b0(D6C180Command** ppkCursor, D6C1B0Owner* pOwner, int a1)
 {
     *ppkCursor -= 1;
     pOwner->unk04(pOwner->unk08, a1, ppkCursor);
@@ -2323,7 +2323,7 @@ Derived::Derived()
 
 // @fnv 0x00d6c590
 // pdb: buildJacobianFromIgnoreModifier | hkpBuildJacobianFromAtoms.obj | tesv_win, objrun_sim, low
-static __declspec(noinline) void FUN_00d6c590(int* p)
+static void FUN_00d6c590(int* p)
 {
     *p -= 0x10;
 }
@@ -2608,7 +2608,7 @@ static float g_inB00a;
 static volatile float g_outA00a;
 
 // pdb: calculateRhs | hkpSimpleContactConstraintInfo.obj | tesv_win, hash, low
-static __declspec(noinline) float FUN_00a00dd0(Cls_a00dd0* self, float a, float b)
+static float FUN_00a00dd0(Cls_a00dd0* self, float a, float b)
 {
 
     float r = self->f10;

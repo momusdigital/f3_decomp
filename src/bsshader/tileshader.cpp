@@ -1495,7 +1495,7 @@ struct RefObject
 {
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void Dec()
     {
         if (!InterlockedDecrement(&refs))

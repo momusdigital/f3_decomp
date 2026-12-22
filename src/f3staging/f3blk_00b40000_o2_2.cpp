@@ -39,7 +39,7 @@ extern int DAT_01178164;
 extern int DAT_01091980;
 namespace f3m_00b576a0 {
 
-struct Ref576 { virtual void v00(); virtual void ReleaseObject(); volatile long refs; };
+struct Ref576 { virtual void v00(); virtual void ReleaseObject(); long refs; };
 struct Switch576 {
 int unk00;
 int unk04;

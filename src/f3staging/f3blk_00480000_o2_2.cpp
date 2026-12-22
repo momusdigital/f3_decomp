@@ -53,7 +53,7 @@ struct S0049add0_List {
 struct S0049add0_Ref {
     virtual void vfn00();
     virtual void vfn04();
-    volatile long refCount;
+    long refCount;
 };
 struct S0049add0_Ptr {
     S0049add0_Ref* p;

@@ -818,7 +818,6 @@ static inline void S_00d30f50_TimerBeginList(const char* name, const char* split
         S_00d30f50_TimerBeginListCommand* h = (S_00d30f50_TimerBeginListCommand*)mStream.m_kRayEnd;
         h->m_pCommandName = name;
         h->m_pFirst = split;
-        _ReadWriteBarrier();
         h->setTime(t);
         mStream.m_kRayEnd = (char*)(h + 1);
     }
@@ -831,7 +830,6 @@ static inline void S_00d30f50_Timer(const char* name, unsigned int& t)
     {
         S_00d30f50_TimerCommand* h = (S_00d30f50_TimerCommand*)mStream.m_kRayEnd;
         h->m_pCommandName = name;
-        _ReadWriteBarrier();
         h->setTime(t);
         mStream.m_kRayEnd = (char*)(h + 1);
     }

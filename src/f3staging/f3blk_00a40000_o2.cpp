@@ -992,7 +992,7 @@ struct XmlElement_9730 : XmlNode_9730 {
     const char* FUN_00a80eb0(const char* attribute, const char* defaultValue);
 };
 
-static __declspec(noinline) bool FUN_00a48420(const char* className)
+static bool FUN_00a48420(const char* className)
 {
     if (className && hkString_strCmp(className, "hkClass") && hkString_strCmp(className, "hkClassMember")
         && hkString_strCmp(className, "hkClassEnum") && hkString_strCmp(className, "hkClassEnumItem"))
@@ -1642,7 +1642,7 @@ struct XmlElement {
     const char* FUN_00a80eb0(const char* attribute, const char* defaultValue);
 };
 
-static __declspec(noinline) int FUN_00a484b0(int* classVersion, XmlElement* element, const char** contentsVersion)
+static int FUN_00a484b0(int* classVersion, XmlElement* element, const char** contentsVersion)
 {
     const char* text = element->FUN_00a80eb0("classversion", 0);
     if (text) {
@@ -3330,7 +3330,7 @@ void __thiscall S49b40::FUN_00a49b40()
 
 // @f3 0x00a45ec0 (community match, verified in this file)
 namespace f3m_00a45ec0 {
-static __declspec(noinline) int FUN_00a45ec0(int a, int b, int* table)
+static int FUN_00a45ec0(int a, int b, int* table)
 {
     if (a == 0)
         return a;
@@ -3340,10 +3340,10 @@ static __declspec(noinline) int FUN_00a45ec0(int a, int b, int* table)
         idx -= b;
     return idx + b;
 }
-volatile int g_a45ec0;
-volatile int g_b45ec0;
+int g_a45ec0;
+int g_b45ec0;
 volatile int* g_t45ec0;
-volatile int g_o45ec0;
+int g_o45ec0;
 void caller_of_FUN_00a45ec0() { g_o45ec0 = FUN_00a45ec0(g_a45ec0, g_b45ec0, (int*)g_t45ec0); }
 }   // namespace f3m_00a45ec0
 
@@ -3488,7 +3488,7 @@ namespace f3m_00a45f20 {
 extern int __cdecl FUN_009233f0(const char* value);
 extern int __cdecl FUN_009232f0(const char* a, const char* b, int n);
 
-static __declspec(noinline) bool FUN_00a45f20(
+static bool FUN_00a45f20(
     int unused1,
     int unused2,
     int unused3,
@@ -3513,13 +3513,13 @@ static __declspec(noinline) bool FUN_00a45f20(
     return false;
 }
 
-volatile int FUN_00a45f20_arg1;
-volatile int FUN_00a45f20_arg2;
-volatile int FUN_00a45f20_arg3;
-volatile int FUN_00a45f20_arg4;
-volatile int FUN_00a45f20_arg5;
-volatile int FUN_00a45f20_context;
-volatile bool FUN_00a45f20_result;
+int FUN_00a45f20_arg1;
+int FUN_00a45f20_arg2;
+int FUN_00a45f20_arg3;
+int FUN_00a45f20_arg4;
+int FUN_00a45f20_arg5;
+int FUN_00a45f20_context;
+bool FUN_00a45f20_result;
 
 void caller_of_FUN_00a45f20()
 {
@@ -4110,7 +4110,7 @@ void __thiscall Own::FUN_00a568d0(float* a, V4* b)
 // @f3 0x00a483d0 (community match, verified in this file)
 extern const char* DAT_01065098[];
 namespace f3m_00a483d0 {
-static __declspec(noinline) bool __cdecl FUN_00a483d0(const char* input) {
+static bool __cdecl FUN_00a483d0(const char* input) {
     for (int i = 0; DAT_01065098[i] != 0; ++i) {
         const char* entry = DAT_01065098[i];
         int len = f3m_00a49950::f3m_00a49950::FUN_009233f0(entry);
@@ -4182,7 +4182,7 @@ struct Buf_a4b8 {
 
 extern void __cdecl FUN_00901e90(void*, int, int);
 
-static void __declspec(noinline) FUN_00a4b800(Buf_a4b8* buf, int count) {
+static void FUN_00a4b800(Buf_a4b8* buf, int count) {
     int s = buf->m_size + count + 1;
     int oldSize = buf->m_size;
 
@@ -4219,7 +4219,7 @@ struct Buf_a4b8 {
 
 extern void __cdecl FUN_00901e90(void*, int, int);
 
-static void __declspec(noinline) FUN_00a4b800(Buf_a4b8* buf, int count) {
+static void FUN_00a4b800(Buf_a4b8* buf, int count) {
     int s = buf->m_size + count + 1;
     int oldSize = buf->m_size;
 
@@ -4627,7 +4627,7 @@ struct XmlBuffer {
 int __cdecl FUN_00943960(XmlBuffer* buffer, const char* format, ...);
 int __cdecl FUN_009233f0(const char* text);
 
-static __declspec(noinline) int FUN_00a4b160(XmlBuffer* out, const char** names, int count)
+static int FUN_00a4b160(XmlBuffer* out, const char** names, int count)
 {
     for (int i = 0; i < count; ++i) {
         const char* start = names[i];
@@ -4673,8 +4673,8 @@ static __declspec(noinline) int FUN_00a4b160(XmlBuffer* out, const char** names,
 
 XmlBuffer* volatile g_FUN_00a4b160_out;
 const char** volatile g_FUN_00a4b160_names;
-volatile int g_FUN_00a4b160_count;
-volatile int g_FUN_00a4b160_result;
+int g_FUN_00a4b160_count;
+int g_FUN_00a4b160_result;
 
 void caller_of_FUN_00a4b160()
 {
@@ -5689,7 +5689,7 @@ struct HeaderA46420 {
     }
 };
 
-__declspec(noinline) const char* __cdecl FUN_00a45ef0(const HeaderA46420* header) {
+const char* __cdecl FUN_00a45ef0(const HeaderA46420* header) {
     const char* version = (const char*)header->m_contentsVersion;
     if (*version != (char)0xff)
         return version;
@@ -6094,8 +6094,8 @@ static int __declspec(noinline) FUN_00a4b880(Buf_a4b8* buf, const Class_a4b8& kl
     return 0;
 }
 
-volatile int g_in_a4b880;
-volatile int g_out_a4b880;
+int g_in_a4b880;
+int g_out_a4b880;
 void caller_of_FUN_00a4b880()
 {
     g_out_a4b880 = FUN_00a4b880((Buf_a4b8*)g_in_a4b880, *(Class_a4b8*)g_in_a4b880, (void*)g_in_a4b880,
@@ -6882,7 +6882,7 @@ struct TokStreamReader
 
 
 // pdb: eatWhiteSpace | hkIStream.obj | fnv360_0822_retail, call_seq, high (was: SkipWhitespace)
-static __declspec(noinline) void eatWhiteSpace(TokStreamReader* reader)
+static void eatWhiteSpace(TokStreamReader* reader)
 {
     char buf[64];
     int n;
@@ -7115,7 +7115,6 @@ void __cdecl FUN_00a4bac0(f3m_00a4bac0_cand::S4bac0_Indent* indent, f3m_00a4bac0
 }   // namespace f3m_00a4bac0
 
 // @f3 0x00a5a1f0 (community match, verified in this file)
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00a5a1f0 {
 extern "C" void _ReadWriteBarrier();
 namespace f3m_00a5a1f0 {
@@ -9092,7 +9091,7 @@ struct GlobalContext {
     __declspec(nothrow) void* FUN_009b20b0(void*) throw();
 };
 
-static __declspec(noinline) bool FUN_00a483d0(const char* s) throw()
+static bool FUN_00a483d0(const char* s) throw()
 {
     for (int i = 0; DAT_01065098[i]; ++i)
         if (FUN_009232f0(s, DAT_01065098[i], FUN_009233f0(DAT_01065098[i])) == 0)
@@ -9100,7 +9099,7 @@ static __declspec(noinline) bool FUN_00a483d0(const char* s) throw()
     return false;
 }
 
-static __declspec(noinline) bool FUN_00a48420(const char* className) throw()
+static bool FUN_00a48420(const char* className) throw()
 {
     if (className && hkString_strCmp(className, "hkClass") && hkString_strCmp(className, "hkClassMember")
         && hkString_strCmp(className, "hkClassEnum") && hkString_strCmp(className, "hkClassEnumItem"))
@@ -9108,7 +9107,7 @@ static __declspec(noinline) bool FUN_00a48420(const char* className) throw()
     return false;
 }
 
-static __declspec(noinline) int FUN_00a484b0(int* classVersion, Node* element, const char** contentsVersion) throw()
+static int FUN_00a484b0(int* classVersion, Node* element, const char** contentsVersion) throw()
 {
     const char* text = element->FUN_00a80eb0("classversion", 0);
     if (text) {

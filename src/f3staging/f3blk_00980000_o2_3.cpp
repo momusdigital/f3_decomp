@@ -1,5 +1,3 @@
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 // src/f3staging/f3blk_00980000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
 // (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
 
@@ -145,7 +143,7 @@ struct Allocator { void* FUN_008f6d30(int bytes, int memoryClass); };
 extern Allocator* (__stdcall* DAT_00d9b080)(unsigned long);
 void __cdecl FUN_00901f10(void* array, int elementSize);
 // pdb: hkAgentNnMachine_AllocateEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq + bridge(caller|call_gap) + skyrim(call_seq), high
-static __declspec(noinline) Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
+static Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
  if(track->used<0x200u) {
   unsigned char* page=track->blocks.data[track->blocks.size-1];
   Obj* result=reinterpret_cast<Obj*>(page+track->used);
@@ -190,7 +188,7 @@ struct LifoState
     BlockArray blocks;
 };
 // pdb: hkAgentNnMachine_DeallocateLastEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) void hkAgentNnMachine_DeallocateLastEntry(LifoState* state)
+static void hkAgentNnMachine_DeallocateLastEntry(LifoState* state)
 {
     state->free -= 0x80;
     if (state->free == 0)

@@ -399,7 +399,7 @@ static void PushDynamic(ShortVec* v, unsigned short val)
     AllocHolderLocal* h = (AllocHolderLocal*)FUN_00c85750();
     if (v->m_04 == (v->m_08 & 0x3fffffff))
         ResizeAudioStream(h->m_10, v, 2);
-    U16* p = v->m_00 + *(volatile int*)&v->m_04;
+    U16* p = v->m_00 + *(int*)&v->m_04;
     p->v = val;
     v->m_04++;
 }
@@ -457,7 +457,6 @@ static __forceinline void HandlePair(ThisCls* idx, Record* rec, Record* other, P
 }
 #include <xmmintrin.h>
 void __cdecl FUN_00c908c0(void* alloc, void* self, int newCap, int elemSize);
-extern "C" void _ReadWriteBarrier(void);
 struct SweepEndpoint {
     unsigned short m_uiFilterValue;
     unsigned short m_usIndex;
@@ -695,7 +694,6 @@ struct S_00d1a2d0_Base {
     }
 };
 #include <xmmintrin.h>
-extern "C" void _ReadWriteBarrier();
 // Havok axis sweep. Based on community near miss nm_5cdcf740ad53441b93a7.
 //
 // The sweep shape keeps a block of 32 sixteen byte records; every block owns
@@ -715,7 +713,6 @@ struct AudioSink {
             int actualMasks = size / 4;
             buffer = result;
             // Preserve the buffer store before publishing its allocation flags.
-            _ReadWriteBarrier();
             masks = actualMasks;
             return;
         }
@@ -731,7 +728,6 @@ struct AudioGlobal {
     void* listOwner;
     AudioSink& temp() { return *sink; }
 };
-extern "C" void _ReadWriteBarrier();
 struct SweepNodeX {
  unsigned int minimum;
  unsigned int maximum;
@@ -751,7 +747,7 @@ struct SweepGroupX {
  void remove(unsigned short value) {
   int i=find(value); removeAt(i);
  }
- void removeAt(int i) { --*(volatile int*)&size;
+ void removeAt(int i) { --*(int*)&size;
   if(size!=i) data[i]=data[size];
  }
 };

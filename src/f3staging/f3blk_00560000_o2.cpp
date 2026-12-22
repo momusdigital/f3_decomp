@@ -548,7 +548,7 @@ Entry* __cdecl FUN_00564650(Context* context,bool* result,Subject* subject,void*
        if(!next && !e->item) break;
        Exclusion* x=e->item;
        if(x->entry==entry || (!(group->form->flags&4) && x->group==group->form && x->context==context)) goto nextEntry;
-       e=next; _ReadWriteBarrier();
+       e=next; 
       }
      }
      int flags=entry->flags25;
@@ -1840,7 +1840,7 @@ struct Form {
 Form* FUN_005643c0(Form*);
 void TESForm_AddCompileIndex(unsigned*,Form*);
 Form* TESForm_GetFormByNumericID(unsigned);
-__declspec(noinline) void FUN_00887da0(const char*,...) {}
+void FUN_00887da0(const char*,...) {}
 extern const char DAT_00de6120[],DAT_00de6ca8[],DAT_00de6c58[],DAT_00de6c08[];
 struct Node {
  unsigned data;Node* next;
@@ -5237,7 +5237,7 @@ public:
     virtual void Slot34();      // +0x88
     virtual void SetOwner(Holder_56ff10* holder);   // +0x8c
 
-    volatile long referenceCount;   // +0x04
+    long referenceCount;   // +0x04
     Holder_56ff10* owner;           // +0x08
 };
 
@@ -5601,7 +5601,7 @@ namespace f3m_00574120 {
 struct FUN_00574120_Ref {
     virtual void v0();
     virtual void v4();
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (InterlockedDecrement(&refCount) == 0) v4(); }
 };
@@ -11270,7 +11270,7 @@ public:
 struct ConstructorReference {
     virtual void Slot0();
     virtual void Release();
-    volatile long count;
+    long count;
 };
 
 struct ConstructorPointer {
@@ -12948,7 +12948,7 @@ static __forceinline Heap57& Heap57Instance() { return reinterpret_cast<Heap57&>
 struct Ref57 {
     virtual void vf00();
     virtual void vf04();
-    volatile long refs;
+    long refs;
     void Release() { if(!InterlockedDecrement(&refs)) vf04(); }
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { Release(); }
@@ -14519,7 +14519,7 @@ struct Ref72
 {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { if (InterlockedDecrement(&refs) == 0) DeleteThis(); }
 };
@@ -14841,7 +14841,7 @@ struct Ref7afc
 {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { if (InterlockedDecrement(&refs) == 0) DeleteThis(); }
 };
@@ -19332,7 +19332,7 @@ struct Receiver {
     void FUN_00566050(void* value);
     int FUN_005664b0();
     unsigned int GetFlags() const { return unk08; }
-    unsigned int GetId() const { unsigned int id = unk20; _ReadWriteBarrier(); return id; }
+    unsigned int GetId() const { unsigned int id = unk20;  return id; }
     void FUN_005671f0();
 };
 struct Static2678 { void FUN_00565db0(); };
@@ -19343,7 +19343,7 @@ extern int DAT_01072588;
 // pdb: TESTopicInfo::ClearData | TESTopicInfo.obj | fnv360_0822_retail, vtable, medium
 void __fastcall FUN_005671f0(Receiver* self, void*)
 {
-    if (!((unsigned char)(*(volatile unsigned int*)&self->unk08 >> 14) & 1)) {
+    if (!((unsigned char)(*(unsigned int*)&self->unk08 >> 14) & 1)) {
         unsigned int id = self->GetId();
         if ((unsigned short)id != 0xffff) {
             void* value = FUN_005643c0((Form*)self);
@@ -20618,7 +20618,7 @@ void FUN_00570ad0(Object* object) {
     EntityArray entities;
     if (object->unka4) object->unka4->FUN_008e2fd0(&entities);
     else FUN_008f21f0(object->GetPhantom(), &entities);
-    int size = *(volatile int*)&entities.m_size;
+    int size = *(int*)&entities.m_size;
     if (size) {
         void* key = entities.m_data[0]->unk08;
         if (key) {
@@ -21610,7 +21610,7 @@ struct ObjBase {
  virtual void virtuald4();
  virtual void virtuald8();
  virtual void Attach(ObjBase*,int);
- volatile long refs;
+ long refs;
  unsigned int unk08;
  unsigned int unk0c;
  unsigned int unk10;
@@ -24352,7 +24352,7 @@ struct Owner576 {
  float Moon_GetMoonShadowVisibility();
  void Moon_Update(Args576*,float);
 };
-__declspec(noinline) float Owner576::Moon_GetMoonVisibility() {
+float Owner576::Moon_GetMoonVisibility() {
  float mirroredStart=(float)(360.0-start58);
  float mirroredEnd=(float)(360.0-center5c);
  if(phase74<=180.0f)return 0.0f;
@@ -24953,8 +24953,8 @@ struct BSSimpleList {
     BSSimpleList() : item(0), next(0) {}
     BSSimpleList(const T& value) : item(value), next(0) {}
     ~BSSimpleList() { FUN_006c8220(); }
-    __declspec(noinline) void FUN_006c8220();
-    __declspec(noinline) void FUN_00421610(const T& value);
+    void FUN_006c8220();
+    void FUN_00421610(const T& value);
     static void* operator new(unsigned int bytes) { return DAT_01090a78.FUN_0086b930(bytes); }
     static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
     
@@ -24987,7 +24987,7 @@ struct BSSimpleList {
 
 };
 
-template <class T> __declspec(noinline) void BSSimpleList<T>::FUN_006c8220() {
+template <class T> void BSSimpleList<T>::FUN_006c8220() {
     while (next) {
         BSSimpleList<T>* n = next;
         next = n->next;
@@ -24996,7 +24996,7 @@ template <class T> __declspec(noinline) void BSSimpleList<T>::FUN_006c8220() {
     }
     item = 0;
 }
-template <class T> __declspec(noinline) void BSSimpleList<T>::FUN_00421610(const T& value) {
+template <class T> void BSSimpleList<T>::FUN_00421610(const T& value) {
     BSSimpleList<T>* cur = this;
     BSSimpleList<T>* prev = 0;
     while (cur && cur->item != value) { prev = cur; cur = cur->next; }
@@ -25392,10 +25392,10 @@ struct Owner {
  Ref head; Owner* next;
  static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
  Owner(FUN_004c2010* p):head(p),next(0) {}
- __declspec(noinline) Ref& FUN_008e9600(const Ref& item) {
+ Ref& FUN_008e9600(const Ref& item) {
    if(head.p != item.p) { if(head.p) head.p->DecRefCount(); head.p=item.p; if(head.p) InterlockedIncrement(&head.p->refs); } return head;
  }
- __declspec(noinline) void FUN_008f2610(const Ref& item) {
+ void FUN_008f2610(const Ref& item) {
   if(item.p) { if(head.p) { Owner* node=new Owner(head.p); node->next=next; next=node; } FUN_008e9600(item); }
  }
 };
@@ -26534,7 +26534,7 @@ struct Sky_BSString {
     unsigned short capacity;
     Sky_BSString() : text(0), length(0), capacity(0) {}
     ~Sky_BSString() { if (text) skyalloc::DAT_01090a78.FUN_0086ba60(text); }
-    __declspec(noinline) bool FUN_004019c0(const char* value, unsigned int size)
+    bool FUN_004019c0(const char* value, unsigned int size)
     {
         unsigned int count = value ? strlen(value) : 0;
         if (count > size) size = count;
@@ -26551,7 +26551,7 @@ struct Sky_BSString {
         length = (unsigned short)(count > 65535 ? 65535 : count);
         return count != 0;
     }
-    __declspec(noinline) Sky_BSString& FUN_00402540(const char* value)
+    Sky_BSString& FUN_00402540(const char* value)
     {
         if (value) {
             if (text) {
@@ -28418,7 +28418,7 @@ struct RefObject {
     static void operator delete(void* p, unsigned int size) { FUN_0089ec10(p, size); }
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { if (InterlockedDecrement(&refs) == 0) DeleteThis(); }
 };
@@ -30847,7 +30847,6 @@ void Owner::FUN_00577490(Object* root,const char* name) {
 
 // @f3 0x0056a790 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 #include <math.h>
 extern const double DAT_00db88e8;
 extern float DAT_010727f8;
@@ -31722,7 +31721,7 @@ struct FogMgr {
     unsigned short sceneCount;
     int unka8;
     Camera* camera;
-    __declspec(noinline) SceneData* FUN_004d4690() { return sceneCount ? scenes[0] : 0; }
+    SceneData* FUN_004d4690() { return sceneCount ? scenes[0] : 0; }
 };
 
 Fog* __cdecl FUN_00adb920(int);
@@ -31935,7 +31934,7 @@ template <class T> struct List564cd0 {
     bool FUN_00645c20();                    // empty: no next and no item
     void FUN_006c8220();                    // destructor body
     unsigned int FUN_0049fa20();            // count, out of line
-    __declspec(noinline) void FUN_0061c430(T* const& value) {   // append
+    void FUN_0061c430(T* const& value) {   // append
         if (!value)
             return;
         List564cd0* last = this;
@@ -32995,7 +32994,7 @@ struct Parent { ParentTable* table; };
 
 struct RefObject {
     RefTable* table;
-    volatile long references;
+    long references;
     int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     unsigned flags;
     Block16 unk34, unk44, unk54, unk64, unk74, unk84;
@@ -33264,7 +33263,7 @@ struct Rtti {const char* name;Rtti* parent;};extern Rtti DAT_01176338;
 struct Ref {virtual void v0();virtual void Delete();virtual Rtti* GetType();long refs;void IncRefCount(){InterlockedIncrement(&refs);}void DecRefCount(){long n=InterlockedDecrement(&refs);if(!n)Delete();}};
 struct Texture:Ref {};
 struct ColorA;
-struct Material:Ref {unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;float r,g,b,a;NiPointer<Texture> texture;String name;unsigned unk7c,unk80;float blend;void SetColor(const ColorA&);int IsMaterial(){unsigned k=unk1c;int r=(k==12);_ReadWriteBarrier();return r;}void FUN_00b30b10(Texture*);bool IsTarget(){for(Rtti* p=GetType();p;p=p->parent)if(p==&DAT_01176338)return true;return false;}};
+struct Material:Ref {unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;float r,g,b,a;NiPointer<Texture> texture;String name;unsigned unk7c,unk80;float blend;void SetColor(const ColorA&);int IsMaterial(){unsigned k=unk1c;int r=(k==12);return r;}void FUN_00b30b10(Texture*);bool IsTarget(){for(Rtti* p=GetType();p;p=p->parent)if(p==&DAT_01176338)return true;return false;}};
 struct Source {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned flags;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9c;unsigned unka0;unsigned unka4;Material* property;Ref* FUN_00826590(int);void SetBit(unsigned b,bool on){if(on)flags|=b;else flags&=~b;}};
 struct Color {float x,y,z;};struct ColorA {float x,y,z,a;ColorA(Color c,float alpha):x(c.x),y(c.y),z(c.z),a(alpha){}};
 inline void Material::SetColor(const ColorA& c){*(ColorA*)&r=c;}
@@ -33319,7 +33318,7 @@ struct Ref {
 
     virtual void v00(); virtual void Release();
 
-    volatile long count;
+    long count;
 
     void DecRefCount() { if(!InterlockedDecrement(&count)) Release(); }
 
@@ -34880,13 +34879,13 @@ struct Query631 : hkpCdPointCollector {
 };
 
 // Same-file COMDATs emitted before this function (their bodies were visible to the compiler).
-__declspec(noinline) hkpRootCdPoint::hkpRootCdPoint(const hkpRootCdPoint& kOther)
+hkpRootCdPoint::hkpRootCdPoint(const hkpRootCdPoint& kOther)
     : m_position(kOther.m_position), m_normal(kOther.m_normal), m_shapeKeyA(kOther.m_shapeKeyA), unk24(kOther.unk24),
       m_rootCollidable(kOther.m_rootCollidable), unk2c(kOther.unk2c), unk30(kOther.unk30), unk34(kOther.unk34), unk38(kOther.unk38)
 {
 }
 
-__declspec(noinline) hkBool RayOutput631::HasHit() const
+hkBool RayOutput631::HasHit() const
 {
     return m_fHitFraction < 1.0f;
 }
@@ -35459,7 +35458,7 @@ public:
         else
             m_item = item;
     }
-    __declspec(noinline) void FUN_006c8220()
+    void FUN_006c8220()
     {
         while (m_pkNext)
         {

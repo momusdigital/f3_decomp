@@ -347,7 +347,7 @@ struct FUN_00ba3940_cls
 // pdb params: aTex
 FUN_00ba3940_cls* FUN_00ba3940_cls::FUN_00ba3940(FUN_00ba3940_cls* src)
 {
-    *(volatile unsigned char*)&m_01 = src->m_01;
+    *(unsigned char*)&m_01 = src->m_01;
     *(volatile unsigned char*)&m_02 = src->m_02;
     RefObj3940* old = *(RefObj3940* volatile*)&m_04;
     if (old != src->m_04)

@@ -287,7 +287,7 @@ int FUN_00d55a90_cls::FUN_00d55a90(int a1, int a2)
     int i = 0;
     if (self->m_iGroupCount > 0)
     {
-        volatile int off = 0;
+        int off = 0;
         do
         {
             GroupF3* pGroup = self->m_pGroups;

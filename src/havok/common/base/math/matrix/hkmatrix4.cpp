@@ -108,7 +108,7 @@ struct Matrix4Q
         *(__m128*)&row3 = *(const __m128*)&value.row3;
     }
 
-    __declspec(noinline) void __fastcall SwapFields(hkMatrix4* context);
+    void __fastcall SwapFields(hkMatrix4* context);
 };
 
 extern "C"

@@ -2,7 +2,6 @@
 #include "f3_common.h"
 #include "bstexturepalette_decls.h"
 
-#pragma optimize("", off)
 
 // Builds an archive key from the texture's path and hashes, then looks up the matching BSFileEntry in the textures archive.
 // @fnv 0x00c5d560
@@ -33,7 +32,6 @@ BSFileEntry* __cdecl TextureFileEntrySetter::FindEntryForTexture(const NiTexture
     }
 }
 
-#pragma optimize("", on)
 
 // Locks the spin lock, looks up the texture's priority bucket, stores the priority on the item and registers the file entry if the item has none.
 // @f3 0x00829410 (community match, verified in this file)
@@ -319,7 +317,7 @@ struct TexSpinLock
 extern unsigned char DAT_011f4461;
 extern int DAT_011a95fc;
 bool __cdecl FUN_00a616e0(TexMapIter& arIter);
-__declspec(noinline) bool TexMap::GetNext(TexMapIter& it, TexPtr& tex)
+bool TexMap::GetNext(TexMapIter& it, TexPtr& tex)
 {
     if (it.pItem)
     {
@@ -362,7 +360,7 @@ inline bool Next(TexMapIter& it, TexPtr& tex, bool cross = true)
     }
     return more;
 }
-__declspec(noinline) bool __cdecl FUN_00a616e0(TexMapIter& it)
+bool __cdecl FUN_00a616e0(TexMapIter& it)
 {
     unsigned int idx = 7;
     bool found;

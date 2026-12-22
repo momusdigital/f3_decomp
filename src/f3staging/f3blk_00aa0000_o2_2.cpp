@@ -208,7 +208,7 @@ struct RefC5BB
 {
     virtual void v_00();
     virtual void v_04();
-    volatile long field_04;
+    long field_04;
     void IncRefCount()
     {
         InterlockedIncrement(&field_04);
@@ -631,7 +631,7 @@ struct RefObj5b
 
     virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     int unk08;
 
@@ -967,7 +967,7 @@ struct PtrArray
         return m_pBase[uiIndex];
     }
     void FUN_005574c0(unsigned int size);
-    __declspec(noinline) void FUN_00470f10(unsigned int index, const RefPtr& value) {
+    void FUN_00470f10(unsigned int index, const RefPtr& value) {
         static RefPtr empty;
         if (index >= m_usSize) {
             m_usSize = (unsigned short)(index + 1);
@@ -977,7 +977,7 @@ struct PtrArray
         } else if (m_pBase[index].m_pObject != empty.m_pObject) --m_usESize;
         m_pBase[index] = value;
     }
-    __declspec(noinline) unsigned int FUN_0082e8d0(const RefPtr& value) {
+    unsigned int FUN_0082e8d0(const RefPtr& value) {
         if (!value.m_pObject) return (unsigned int)-1;
         unsigned short index;
         for (index=0;index<m_usSize;++index) {
@@ -1367,7 +1367,7 @@ struct FUN_00aa2860_Req
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    volatile long m_0c;
+    long m_0c;
     RequestValue value;
 };
 
@@ -1435,7 +1435,7 @@ namespace Worker2585 {
 struct Ref {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long count;
+    long count;
     __forceinline void IncRefCount() { InterlockedIncrement(&count); }
     __forceinline void DecRefCount() { if(InterlockedDecrement(&count)==0) Destroy(); }
 };
@@ -1683,7 +1683,7 @@ struct ObjList {
     ObjPtr* data;
     unsigned short capacity, size, effectiveSize, grow;
     void FUN_00ab8130(unsigned int capacity);
-    __declspec(noinline) void FUN_00ab87c0(unsigned int index, const ObjPtr& value) {
+    void FUN_00ab87c0(unsigned int index, const ObjPtr& value) {
         static ObjPtr empty;
         if (index >= size) {
             size = (unsigned short)(index + 1);
@@ -1698,7 +1698,7 @@ struct ObjList {
             if (dest.p) dest.p->IncRef();
         }
     }
-    __declspec(noinline) unsigned int FUN_00ab8ab0(const ObjPtr& value) {
+    unsigned int FUN_00ab8ab0(const ObjPtr& value) {
         unsigned int index = size;
         if (index >= capacity) FUN_00ab8130(index + grow);
         FUN_00ab87c0(index, value);
@@ -1816,7 +1816,7 @@ namespace f3_2911 {
 struct RefObject {
  virtual ~RefObject();
  unsigned int unk04;
- volatile long references;
+ long references;
  inline void DeleteThis() { delete this; }
  inline void Release() { if(InterlockedDecrement(&references)==0) DeleteThis(); }
 };
@@ -2097,7 +2097,7 @@ struct ThreadSlots {
     unsigned int m_capacity;
     unsigned long m_tlsIndex;
     ThreadSlotEntry* m_entries;
-    volatile long m_used;
+    long m_used;
 };
 struct QueueSource {
     virtual void v00();
@@ -2170,7 +2170,7 @@ struct ShortArray {
     unsigned size, capacity;
     bool Contains(const unsigned short& value) const;
 };
-__declspec(noinline) bool ShortArray::Contains(const unsigned short& value) const {
+bool ShortArray::Contains(const unsigned short& value) const {
     unsigned n;
     for (n = 0; n < size; ++n)
         if (data && data[n] == value)
@@ -2192,7 +2192,7 @@ inline float SignedEdgeArea(const Point3& from, const Point3& to, double x, doub
     const float pointY = float(y - from.y);
     return edgeX * pointY - edgeY * pointX;
 }
-__declspec(noinline) bool TriangulationPolygon::PointInTriangle(Point2 point, unsigned a, unsigned b, unsigned c) {
+bool TriangulationPolygon::PointInTriangle(Point2 point, unsigned a, unsigned b, unsigned c) {
     const Point3* data = vertices->data;
     const double y = point.y;
     const double x = point.x;
@@ -2204,7 +2204,7 @@ __declspec(noinline) bool TriangulationPolygon::PointInTriangle(Point2 point, un
 }
 // pdb: BSPolygon2D::IsAnEar | BSPolygon.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiIndex, aiPrev, aiNext
-__declspec(noinline) bool TriangulationPolygon::FUN_00aac810(unsigned tip, unsigned previous, unsigned next) {
+bool TriangulationPolygon::FUN_00aac810(unsigned tip, unsigned previous, unsigned next) {
     ShortArray* list = concave;
     if (list) {
         const unsigned count = list->size;

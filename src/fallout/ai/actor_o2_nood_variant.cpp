@@ -2845,7 +2845,7 @@ extern char* DAT_0109b220;
 struct RefTarget {
     virtual void unused();
     virtual void destroy();
-    volatile long refs;
+    long refs;
 };
 struct RefSlot {
     RefTarget* object;
@@ -3235,7 +3235,7 @@ public:
     hkVector4 m_vec;
 };
 
-inline __declspec(noinline) void hkQuaternion::FUN_00c66320(const hkQuaternion& q0, const hkQuaternion& q1) {
+inline void hkQuaternion::FUN_00c66320(const hkQuaternion& q0, const hkQuaternion& q1) {
     hkVector4 vec;
     vec.setCross(q0.getImag(), q1.getImag());
     vec.addMul4(q0.m_vec.getSimdAt(3), q1.getImag());

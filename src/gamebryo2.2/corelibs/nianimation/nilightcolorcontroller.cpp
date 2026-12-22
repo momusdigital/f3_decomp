@@ -264,7 +264,7 @@ struct RefObject
     virtual void Unknown45();
     virtual void Unknown46();
     virtual void Activate();
-    volatile long referenceCount;
+    long referenceCount;
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int unk10;

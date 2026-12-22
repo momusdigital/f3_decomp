@@ -5151,7 +5151,7 @@ extern clm_eab89a5c6bdb4ec09aa4_Target DAT_01130b1c;
 extern int DAT_00e550c8;
 extern int DAT_0113084c;
 extern int DAT_00ffaf18;
-__declspec(noinline) void __cdecl FUN_00d438b0() {
+void __cdecl FUN_00d438b0() {
     DAT_01130b1c.FUN_009b08a0(&DAT_00e550c8, &DAT_0113084c, 0, 0, 0, 0, 0, &DAT_00ffaf18, 3, 0, 0, 0);
 }
 

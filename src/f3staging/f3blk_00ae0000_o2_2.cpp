@@ -27,7 +27,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 struct RenderScale

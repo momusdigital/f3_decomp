@@ -1257,7 +1257,7 @@ static const void* kNull = 0;
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 void* FUN_00aa13e0(unsigned int size);
 struct S00e8fa80_Node {
-    volatile unsigned int key;
+    unsigned int key;
     unsigned char flag;
     void* buffers[5];
     void Initialize() {
@@ -1867,7 +1867,7 @@ struct DirectResource {
 struct TextureSurface {
     virtual void v0();
     virtual unsigned long Release();
-    volatile long references;
+    long references;
     void IncRefCount() { InterlockedIncrement(&references); }
     void DecRefCount() { if (!InterlockedDecrement(&references)) Release(); }
     TextureDescription description;

@@ -44,7 +44,7 @@ void* FUN_00824560(void* a, void* b, unsigned int n)
 struct S_0082a710 { int x; int a; short b; };
 // pdb: NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,unsigned short> >,bhkRigidBody *,unsigned short>::SetValue | LoadedAreaBound.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkItem, key, val
-__declspec(noinline) void __stdcall FUN_0082a710(S_0082a710* p, int a, short b)
+void __stdcall FUN_0082a710(S_0082a710* p, int a, short b)
 {
     p->a = a;
     p->b = b;
@@ -119,7 +119,7 @@ D_008604c0::D_008604c0() throw()
     f = 0;
 }
 // pdb: NiSortAdjustNode::CreateObject | NiSortAdjustNode.obj | fnv360_0822_retail, objrun_prop, medium
-__declspec(noinline) void* FUN_008604c0()
+void* FUN_008604c0()
 {
     return new D_008604c0;
 }

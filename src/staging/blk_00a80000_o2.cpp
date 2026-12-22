@@ -1153,7 +1153,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct RefCountedObject {
     virtual void UnknownVirtual();
     virtual void DeleteThis();
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 struct CloneObject {
@@ -1746,7 +1746,7 @@ void __cdecl NiFree(void*);
 struct NiRefObject {
     virtual void Reserved();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct NiObjectShell {
     void* volatile vtable;
@@ -2490,7 +2490,7 @@ FNVObj* FNVObj::FUN_00a8fe70(const ReferenceHandle& src) {
     references = 0;
     InterlockedIncrement(&DAT_011f4400);
     vft = &DAT_0109f7f4;
-    handle.value = (volatile long*)DAT_0109b220;
+    handle.value = (long*)DAT_0109b220;
     handle = src;
     unsigned int capacity = DAT_011f5e48;
     if (DAT_011f5e4c == capacity) {

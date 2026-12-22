@@ -91,7 +91,7 @@ void S::FUN_00e971d0()
     FUN_00e89b70();
 }
 
-__declspec(noinline) void RemoveDeviceFromMap(Direct3DDeviceInterface*);
+void RemoveDeviceFromMap(Direct3DDeviceInterface*);
 extern int DAT_010ef87c;
 
 struct FUN_00e69970_class

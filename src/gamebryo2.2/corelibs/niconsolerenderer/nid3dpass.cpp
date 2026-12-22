@@ -1885,7 +1885,7 @@ void __stdcall FUN_00b7c7b0(unsigned int param)
     void** ownerVt = *(void***)owner;
     Vec3f* pSrcTranslate = &((GeomStub*)ownerVt[0x3e])->kTranslate;
 
-    volatile float scaledY = (float)(pSrcTranslate->y * -1.0);
+    float scaledY = (float)(pSrcTranslate->y * -1.0);
     float scaledZ = (float)(pSrcTranslate->z * -1.0);
 
     Vec3f v1;

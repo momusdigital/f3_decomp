@@ -1129,7 +1129,7 @@ struct S00dbedb0_Callee : UnkHolder
     void __thiscall FUN_00dbec60(UnkRet*, int);
 };
 // @fnv 0x00dbedb0
-__declspec(noinline) void __thiscall UnkHolder::FUN_00dbedb0(UnkRet* value, int count)
+void __thiscall UnkHolder::FUN_00dbedb0(UnkRet* value, int count)
 {
     int needed = count + count;
     int capacity = 8;

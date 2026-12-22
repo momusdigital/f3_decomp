@@ -889,7 +889,7 @@ struct RefCountedProperty
         void(__thiscall* release)(RefCountedProperty*);
     };
     VTable* vtable;
-    volatile long referenceCount;
+    long referenceCount;
     int unk08;
     int unk0c;
     int unk10;

@@ -78,7 +78,7 @@ struct Vec_934540
 };
 int __cdecl FUN_00934440(Pair_934540* a, Pair_934540* b, void* c);
 
-static __declspec(noinline) int FUN_009344d0(Vec_934540* q, Vec_934540* p, void* c)
+static int FUN_009344d0(Vec_934540* q, Vec_934540* p, void* c)
 {
     Pair_934540 t;
     Pair_934540 a;

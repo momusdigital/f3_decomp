@@ -178,7 +178,6 @@ template <class T> class hkArrayD2F5
 
 #include <windows.h>
 unsigned __int64 __cdecl __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern DWORD DAT_0126835c;
 extern LPVOID(WINAPI* DAT_00fdf044)(unsigned int);
 
@@ -189,7 +188,6 @@ struct S312_Split
     DWORD unk08;
     void setTime()
     {
-        _ReadWriteBarrier();
         volatile DWORD t = (DWORD)__rdtsc();
         m_uiStartTicks = t;
     }
@@ -349,7 +347,6 @@ inline void beginMonitor(){
 
   cmd->tag=DAT_00e7eb94;cmd->child=DAT_00e7e9a0;
 
-  _ReadWriteBarrier();
 
   unsigned ticks;
   __asm {
@@ -374,7 +371,6 @@ inline void splitMonitor(const char* tag){
 
   cmd->tag=tag;
 
-  _ReadWriteBarrier();
 
   unsigned ticks;
   __asm {

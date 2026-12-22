@@ -10,8 +10,6 @@ NiPoint2::NiPoint2(float afX, float afY)
     y = afY;
 }
 
-#pragma optimize("gsty", on)
-#pragma optimize("", off)
 
 struct _NiAllocatorDummy
 {

@@ -34,7 +34,7 @@ struct Ref_00c258e0
 {
     virtual void F0();
     virtual void F1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -57,7 +57,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct FakeSys
 {
     void** vtbl;
-    volatile long ref;
+    long ref;
 };
 struct Task
 {

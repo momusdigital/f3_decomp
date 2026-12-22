@@ -468,7 +468,7 @@ struct RefEntryObject
 {
     virtual void Unknown();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void IncRefCount()
     {
         InterlockedIncrement(&referenceCount);
@@ -1302,7 +1302,7 @@ struct SpawnedObject20_b9537
 };
 unsigned int __cdecl PackBytesBigEndian(unsigned char a, unsigned char b, unsigned char c, unsigned char d);
 // Rect-like record used by InitRect and its helper.
-static __declspec(noinline) char CB1030ToLower(char c)
+static char CB1030ToLower(char c)
 {
     if (c >= 'A' && c <= 'Z')
         return (char)(c - 'A' + 'a');
@@ -2091,7 +2091,7 @@ struct RefCounted
 {
     virtual ~RefCounted();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -3633,7 +3633,7 @@ struct S00cb87e0_Node
     int unk0C;
     __m128 v10;
     __m128 v20;
-    volatile float f30;
+    float f30;
     float f34;
     int unk38;
     int unk3C;
@@ -4106,25 +4106,15 @@ struct S00cb8590_cls
 static __forceinline void S00cb8590_swapAll(S00cb8590_Out* p)
 {
     p->unk10 = _byteswap_ulong(p->unk10);
-    _ReadWriteBarrier();
     p->unk14 = _byteswap_ulong(p->unk14);
-    _ReadWriteBarrier();
     p->unk18 = _byteswap_ulong(p->unk18);
-    _ReadWriteBarrier();
     p->unk1c = _byteswap_ulong(p->unk1c);
-    _ReadWriteBarrier();
     p->unk20 = _byteswap_ulong(p->unk20);
-    _ReadWriteBarrier();
     p->unk24 = _byteswap_ulong(p->unk24);
-    _ReadWriteBarrier();
     p->unk28 = _byteswap_ulong(p->unk28);
-    _ReadWriteBarrier();
     p->unk2c = _byteswap_ulong(p->unk2c);
-    _ReadWriteBarrier();
     p->unk30 = _byteswap_ulong(p->unk30);
-    _ReadWriteBarrier();
     p->unk34 = _byteswap_ulong(p->unk34);
-    _ReadWriteBarrier();
 }
 struct FUN_00c868b0_Obj
 {
@@ -4297,7 +4287,7 @@ struct ContextCB
     int capacity;
     int size;
 };
-static __declspec(noinline) void CopyCB(OutputCB* dest, const InputCB* src)
+static void CopyCB(OutputCB* dest, const InputCB* src)
 {
     dest->point = src->point;
     *(__m128*)&dest->x = *(__m128 const*)&src->x;
@@ -4633,7 +4623,7 @@ static inline float hkFloor(float x)
 {
     return (float)floor((double)x);
 }
-static __declspec(noinline) void S00cabcd0_HSV(float* b, float h, float s, float v, float* g, float* r)
+static void S00cabcd0_HSV(float* b, float h, float s, float v, float* g, float* r)
 {
     float* const* pb = &b;
     volatile float* vp = b;
@@ -4697,7 +4687,7 @@ static __declspec(noinline) void S00cabcd0_HSV(float* b, float h, float s, float
 extern "C" void _ReadWriteBarrier();
 extern "C" void __cdecl CopyIfNonEmpty(void*, int, int);
 extern int DAT_01268358;
-static __declspec(noinline) void* FUN_00cb0ad0(char* s, int maxLen)
+static void* FUN_00cb0ad0(char* s, int maxLen)
 {
     int len = hkString_strLen((int)s);
     if (len > maxLen)
@@ -4806,7 +4796,7 @@ struct S_ca4520
     bool IsDegenerate(unsigned int key) const;
 };
 static volatile int g_helperSink;
-__declspec(noinline) static int FUN_00cb0b10(int a, int b, int c)
+static int FUN_00cb0b10(int a, int b, int c)
 {
     g_helperSink = a + b + c;
     return g_helperSink;
@@ -4816,7 +4806,7 @@ struct SelfRef
     void* p;
 };
 static int g_sink;
-static __declspec(noinline) void FUN_00cb0b10(SelfRef self, const char* s, int len)
+static void FUN_00cb0b10(SelfRef self, const char* s, int len)
 {
     g_sink = (int)s + len;
     *(int*)self.p = g_sink;
@@ -4870,7 +4860,7 @@ struct ExtraArray
         m_pBase = 0;
         unk00 = (int)&DAT_010c7600;
     }
-    __declspec(noinline) void Resize(unsigned int capacity)
+    void Resize(unsigned int capacity)
     {
         if (capacity == unk08)
             return;
@@ -4901,7 +4891,7 @@ struct ExtraArray
         FUN_00aa10f0(old);
     }
     void ClearRecords();
-    __declspec(noinline) void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
+    void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
     {
         if (i >= m_uiESize)
         {
@@ -5084,7 +5074,6 @@ template <typename T> struct hkArray
             ResizeAudioStream(router->allocator, this, sizeof(T));
         }
         T* slot = m_data + m_iElementCount;
-        _ReadWriteBarrier();
         *slot = val;
         m_iElementCount++;
     }
@@ -7682,7 +7671,7 @@ struct BodyOwner
     int unk0c;
     int unk10;
     NiPointer<ShapeRef> shape;
-    __declspec(noinline) void FUN_00a29680();
+    void FUN_00a29680();
     __forceinline ShapeRef* GetShape(Body* current)
     {
         if (current)
@@ -8505,7 +8494,7 @@ __declspec(noinline) void copyQuaternionVector(hkVector4* out, const hkVector4* 
 {
     out->setQuad(in->getQuad());
 }
-__declspec(noinline) void hkQuaternion::FUN_00c66320(const hkQuaternion& a, const hkQuaternion& b)
+void hkQuaternion::FUN_00c66320(const hkQuaternion& a, const hkQuaternion& b)
 {
     quaternion_simd::__m128 u = a.m_vec.getQuad(), v = b.m_vec.getQuad();
     quaternion_simd::__m128 cross =
@@ -8773,7 +8762,7 @@ class bhkForceController : public NiTimeController
         unk18 = duration;
         flags = (flags & 0xFFF5) | 5;
         unk10 = 0.0f;
-        *(volatile unsigned short*)&unk08 = flags;
+        *(unsigned short*)&unk08 = flags;
         unk0c = 1.0f;
     }
 };

@@ -35,7 +35,7 @@ struct Allocator
 struct Cache
 {
     Block* head;
-    volatile int count;
+    int count;
 };
 struct CachedBlockAllocator
 {

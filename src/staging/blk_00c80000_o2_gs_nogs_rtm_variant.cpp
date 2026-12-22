@@ -195,7 +195,7 @@ extern NiAllocator DAT_011f6238;
 struct RefObject
 {
     int unk00;
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct RefNode
 {
@@ -2759,7 +2759,7 @@ void __cdecl FreeNodeC9A(void* pvNode);
 template <class T> class BSSimpleListC9A
 {
   public:
-    __declspec(noinline) void Remove(const T& kItem)
+    void Remove(const T& kItem)
     {
         for (BSSimpleListC9A* pkNode = this; pkNode->m_pkNext; pkNode = pkNode->m_pkNext)
         {
@@ -4991,9 +4991,9 @@ struct S00c90090_Self
 struct SpawnedAllocHolder;
 SpawnedAllocHolder* __cdecl FUN_00c85750();
 extern "C" double clobber_c929e0(double);
-static __declspec(noinline) void FUN_00c927c0(void* p, void* q)
+static void FUN_00c927c0(void* p, void* q)
 {
-    volatile int sink = 0;
+    int sink = 0;
     char* s = (char*)FUN_00c85750();
     if (p)
         sink = 1;
@@ -5008,9 +5008,9 @@ static __declspec(noinline) void FUN_00c927c0(void* p, void* q)
     if (p)
         sink = 5;
 }
-static __declspec(noinline) void InvokeOnAllOwners(void* a, void* b)
+static void InvokeOnAllOwners(void* a, void* b)
 {
-    volatile int sink = 0;
+    int sink = 0;
     if (a)
         sink = 1;
     clobber_c929e0(2.0);
@@ -5023,7 +5023,7 @@ struct RefObjectC9
 {
     virtual void Unknown();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
     void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -5071,7 +5071,7 @@ struct ListC9
     ListC9* next;
     ListC9(const SmartC9& p) : item(p), next(0)
     {}
-    __declspec(noinline) void FUN_00631540(const SmartC9& p)
+    void FUN_00631540(const SmartC9& p)
     {
         if (!p.pointer)
             return;
@@ -5529,7 +5529,7 @@ struct S00c89ec0_Owner
         return unk350;
     }
 };
-__declspec(noinline) int __stdcall FUN_00c84ec0(void* apObject);
+int __stdcall FUN_00c84ec0(void* apObject);
 struct ShareChildShape
 {
     virtual void V0();

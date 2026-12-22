@@ -648,7 +648,7 @@ char* FUN_00401e50(char* destination, const char* source) {return strcpy(destina
 
 // @f3 0x00401e70 (community match, verified in this file)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct Counted { virtual void v0(); virtual void dispose(); volatile long count; void FUN_00401e70(); };
+struct Counted { virtual void v0(); virtual void dispose(); long count; void FUN_00401e70(); };
 // pdb: NiRefObject::DecRefCount | BGSDehydration.obj | fnv360_0721_beta, call_gap, low
 void Counted::FUN_00401e70() {if (!InterlockedDecrement(&count)) dispose();}
 
@@ -2780,7 +2780,7 @@ public:
 	int unk0C;
 	int unk10;
 	int unk14;
-	volatile long refCount;   // 18
+	long refCount;   // 18
 };
 
 class BSExtraData {
@@ -4001,7 +4001,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -4057,7 +4057,7 @@ public:
 
     BSExtraDataK* GetByType(unsigned int type);
     void RemoveByType(unsigned int type);
-    __declspec(noinline) BSExtraDataK* Add(BSExtraDataK* extra)
+    BSExtraDataK* Add(BSExtraDataK* extra)
     {
         g_extraListLock40da90.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -4159,7 +4159,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -4219,7 +4219,7 @@ public:
 
     ExtraData6fa0* BaseExtraList_GetExtraData(int type);
     void BaseExtraList_RemoveExtra(ExtraData6fa0* extra, int free);
-    __declspec(noinline) ExtraBase6fa0* Add(ExtraBase6fa0* extra)
+    ExtraBase6fa0* Add(ExtraBase6fa0* extra)
     {
         g_extraListLock6fa0.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -4281,7 +4281,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -4342,7 +4342,7 @@ public:
     unsigned char presence[0x12];
 
     BSExtraDataP16* GetByTypeP16(unsigned int type);
-    __declspec(noinline) BSExtraDataP16* Add(BSExtraDataP16* extra)
+    BSExtraDataP16* Add(BSExtraDataP16* extra)
     {
         g_extraListLockP16.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -4480,7 +4480,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -4554,7 +4554,7 @@ public:
     virtual ~RExtraListStandIn4107();
     BSExtraData4107* head;
     unsigned char presence[0x12];
-    __declspec(noinline) BSExtraData4107* Add(BSExtraData4107* extra)
+    BSExtraData4107* Add(BSExtraData4107* extra)
     {
         g_extraListLock4107.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -4721,7 +4721,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -4777,7 +4777,7 @@ public:
     virtual ~RExtraListStandIn40af();
     BSExtraData40af* head;
     unsigned char presence[0x12];
-    __declspec(noinline) BSExtraData40af* Add(BSExtraData40af* extra)
+    BSExtraData40af* Add(BSExtraData40af* extra)
     {
         g_extraListLock40af.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -4841,7 +4841,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -4903,7 +4903,7 @@ public:
     virtual ~List4106b0();
     Extra4106b0* head;
     unsigned char presence[0x12];
-    __declspec(noinline) Extra4106b0* Add(Extra4106b0* extra)
+    Extra4106b0* Add(Extra4106b0* extra)
     {
         g_extraListLock6b0.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -4970,7 +4970,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -5014,7 +5014,7 @@ struct ExtraList_b530 {
     ExtraData_b530* head;
     unsigned char presence[0x15];
     bool HasType(unsigned int type) const { return (presence[type >> 3] >> (type & 7)) & 1; }
-    __declspec(noinline) ExtraData_b530* Add(ExtraData_b530* extra)
+    ExtraData_b530* Add(ExtraData_b530* extra)
     {
         g_extraListLock_b530.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -5076,7 +5076,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -5127,7 +5127,7 @@ public:
     BSExtraDatac710* head;
     unsigned char presence[0x12];
     BSExtraDatac710* GetByType(unsigned int type);
-    __declspec(noinline) BSExtraDatac710* Add(BSExtraDatac710* extra)
+    BSExtraDatac710* Add(BSExtraDatac710* extra)
     {
         g_extraListLockc710.Lock("BaseExtraListc710::AddExtra()");
         switch (extra->type)
@@ -6303,7 +6303,7 @@ struct FUN_0040e7f0_Target {
     int unk0C;
     int unk10;
     int unk14;
-    volatile long unk18;
+    long unk18;
     void FUN_005a22f0();
 };
 
@@ -8040,7 +8040,7 @@ class RefObject
 public:
     virtual void FUN_vt0();
     virtual void FUN_vt1();
-    volatile long refCount;      // +0x04
+    long refCount;      // +0x04
 };
 
 struct DataHolder
@@ -13511,14 +13511,14 @@ struct FUN_00409ea0_cls {
 // pdb: MultiBoundMarkerData::Save | MultiBoundMarkerData.obj | fnv360_0822_retail, call_gap, low
 void FUN_00409ea0_cls::FUN_00409ea0()
 {
-    *(volatile unsigned int*)&unk00 = _byteswap_ulong(*(volatile unsigned int*)&unk00);
+    *(volatile unsigned int*)&unk00 = _byteswap_ulong(*(unsigned int*)&unk00);
     *(volatile unsigned int*)&unk04 = _byteswap_ulong(*(volatile unsigned int*)&unk04);
     *(volatile unsigned int*)&unk08 = _byteswap_ulong(*(volatile unsigned int*)&unk08);
     *(volatile unsigned int*)&unk0c = _byteswap_ulong(*(volatile unsigned int*)&unk0c);
     *(volatile unsigned int*)&unk10 = _byteswap_ulong(*(volatile unsigned int*)&unk10);
     *(volatile unsigned int*)&unk14 = _byteswap_ulong(*(volatile unsigned int*)&unk14);
     *(volatile unsigned int*)&unk18 = _byteswap_ulong(*(volatile unsigned int*)&unk18);
-    *(volatile unsigned int*)&unk1c = _byteswap_ulong(*(volatile unsigned int*)&unk1c);
+    *(unsigned int*)&unk1c = _byteswap_ulong(*(volatile unsigned int*)&unk1c);
 }
 }   // namespace f3m_00409ea0
 
@@ -14159,7 +14159,7 @@ extern Heap DAT_01090a78;
 struct RefObject {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long m_refCount;
+    long m_refCount;
 };
 struct Holder {
     RefObject* m_object;
@@ -15524,7 +15524,7 @@ bool ExtraCellClimate::FUN_004092d0(BSExtraData* other)
 // @f3 0x00415f50 (community match, verified in this file)
 typedef long (__stdcall *Decrement1125)(volatile long* value);
 extern Decrement1125 DAT_00d9b064;
-struct Ref1125 { virtual void Slot00(); virtual void Slot04(); volatile long count04; };
+struct Ref1125 { virtual void Slot00(); virtual void Slot04(); long count04; };
 struct Item1125 {
     int unk000;
     int unk004;
@@ -16029,7 +16029,7 @@ typedef long (__stdcall *Atomic1163)(volatile long*);
 extern Atomic1163 DAT_00d9b064,DAT_00d9b068;
 struct Ref1163 {
  virtual void v00(); virtual void Destroy();
- volatile long count;
+ long count;
  void Release() { if(DAT_00d9b064(&count)==0)Destroy(); }
 };
 struct Item1163 { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; Ref1163 ref1C; };
@@ -21933,7 +21933,7 @@ struct Payload { int first; unsigned char flag; int second; Payload(const Payloa
 struct Heap { void* FUN_0086b930(unsigned); }; extern Heap DAT_01090a78;
 struct FUN_0041e4b0 { void* table; unsigned char type; FUN_0041e4b0* next; int first; unsigned char flag; int second; FUN_0041e4b0(Payload); static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); } };
 // pdb: BaseExtraList::AddExtra | ExtraDataList.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-struct List { void* table; FUN_0041e4b0* head; unsigned char presence[0x12];     __declspec(noinline) FUN_0041e4b0* BaseExtraList_AddExtra(FUN_0041e4b0* extra)
+struct List { void* table; FUN_0041e4b0* head; unsigned char presence[0x12];     FUN_0041e4b0* BaseExtraList_AddExtra(FUN_0041e4b0* extra)
     {
         g_extraListLock40da90.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -22017,7 +22017,7 @@ public:
     LONG owningThread;
     LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -22042,7 +22042,7 @@ public:
 extern Spin4109 g_extraListLock4109;
 
 // pdb: BaseExtraList::AddExtra | ExtraDataList.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-namespace Task4109{struct Heap{void*FUN_0086b930(unsigned);};extern Heap DAT_01090a78;struct Extra{void*methods;unsigned char type;unsigned char unk05;unsigned char unk06;unsigned char unk07;Extra*next;};struct Item:Extra{unsigned char value;unsigned char unk0d;unsigned char unk0e;unsigned char unk0f;Item(int);static void*operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}};struct Owner{void*methods;Extra*head;unsigned char presence[18];Extra*BaseExtraList_GetExtraData(unsigned);void BaseExtraList_RemoveExtra(Extra*,int);    __declspec(noinline) Extra* BaseExtraList_AddExtra(Extra* extra)
+namespace Task4109{struct Heap{void*FUN_0086b930(unsigned);};extern Heap DAT_01090a78;struct Extra{void*methods;unsigned char type;unsigned char unk05;unsigned char unk06;unsigned char unk07;Extra*next;};struct Item:Extra{unsigned char value;unsigned char unk0d;unsigned char unk0e;unsigned char unk0f;Item(int);static void*operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}};struct Owner{void*methods;Extra*head;unsigned char presence[18];Extra*BaseExtraList_GetExtraData(unsigned);void BaseExtraList_RemoveExtra(Extra*,int);    Extra* BaseExtraList_AddExtra(Extra* extra)
     {
         g_extraListLock4109.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -22265,7 +22265,7 @@ struct Node {
     Value* value; Node* next;
     Node(Value* v):value(v),next(0) {}
     static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
-    __declspec(noinline) void FUN_0049fac0(Value* const& item);
+    void FUN_0049fac0(Value* const& item);
 };
 void Node::FUN_0049fac0(Value* const& item) {
     if(item) {
@@ -26805,7 +26805,7 @@ struct List {
  void* item; List* next;
  List(void* p):item(p),next(0){}
  static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
- __declspec(noinline) void FUN_0049fac0(void* const& value) {
+ void FUN_0049fac0(void* const& value) {
   if(value) {if(item) {List* node=new List(item);node->next=next;next=node;}item=value;}
  }
 };
@@ -27115,7 +27115,7 @@ class FormList
     FormList(void* const& item) : m_item(item), m_pkNext(0) {}
     static void* operator new(size_t size) { return DAT_01090a78.FUN_0086b930(size); }
     // BSSimpleList::AddHead (0x49fac0)
-    template <class T> __declspec(noinline) void AddHead(T* const& item)
+    template <class T> void AddHead(T* const& item)
     {
         if (!item)
             return;
@@ -28651,11 +28651,11 @@ public:
     }
 
     void FUN_00415d70();
-    __declspec(noinline) void FUN_00421610(T const& item);
+    void FUN_00421610(T const& item);
 };
 
 template <class T>
-__declspec(noinline) void BSSimpleList<T>::FUN_00421610(T const& item) {
+void BSSimpleList<T>::FUN_00421610(T const& item) {
     if (!item || Empty())
         return;
     BSSimpleList<T>* cur = this;
@@ -30438,7 +30438,6 @@ Entry* ExtraLookup::FUN_00411b90()
             node = node->next;
         } while (!found);
     } else {
-        _ReadWriteBarrier();
     }
     return found;
 }}
@@ -30997,7 +30996,7 @@ struct Lock {
     void FUN_00409a80(const char* name);
     unsigned int GetOwner()const{return owner;}
     void UnlockUnconditional(){DAT_00d9b06c(reinterpret_cast<volatile long*>(&owner),0,static_cast<long>(GetOwner()));}
-    void Unlock() { if (--count == 0) { long o = owner; DAT_00d9b06c((volatile long*)&owner, 0, o); } }
+    void Unlock() { if (--count == 0) { long o = owner; DAT_00d9b06c((long*)&owner, 0, o); } }
 };
 extern Lock DAT_0106c980;
 
@@ -31288,7 +31287,7 @@ struct ExtraList {
     void ExtraDataList_SetMapMarkerPtr(FUN_00422900*);
     void FUN_0040b7a0(void*, void*, Point*, float);
     void FUN_004145b0(void*);
-    __declspec(noinline) void FUN_004116c0(unsigned, void*, CanopyResult**);
+    void FUN_004116c0(unsigned, void*, CanopyResult**);
     void BaseExtraList_RemoveExtra(Extra*, bool);
     void FUN_004115e0(FUN_00509b60*);
     void FUN_004139e0(void*, unsigned, unsigned, unsigned char, unsigned char, unsigned char);
@@ -32048,9 +32047,6 @@ void Derived::FUN_0041ef80() {
 }
 
 // @f3 0x00402070 (community match, verified in this file)
-#pragma intrinsic(memset)
-#pragma intrinsic(_ReadWriteBarrier)
-#pragma intrinsic(_byteswap_ulong)
 extern Entry DAT_00f462b8[];
 extern const char DAT_00db3920[];
 extern const char DAT_00db38c0[];
@@ -32644,7 +32640,7 @@ namespace Small409750 {
 struct HavokReference {
     virtual void slot00();
     virtual void Destroy();
-    volatile long count;
+    long count;
     void Release() {
         if (!InterlockedDecrement(&count))
             Destroy();
@@ -32798,7 +32794,7 @@ void ExtraOwner::FUN_0040cc60(void* a, int b, int c)
 namespace f3m_00409940 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace Destroy339 {
-struct Ref{virtual void v0();virtual void destroy();volatile long refs;};struct Ptr{Ref* p;void clear(){Ref* value=p;if(value){if(!InterlockedDecrement(&value->refs))value->destroy();p=0;}}~Ptr(){Ref* value=*(Ref* volatile*)&p;if(value&&!InterlockedDecrement(&value->refs))value->destroy();}};
+struct Ref{virtual void v0();virtual void destroy();long refs;};struct Ptr{Ref* p;void clear(){Ref* value=p;if(value){if(!InterlockedDecrement(&value->refs))value->destroy();p=0;}}~Ptr(){Ref* value=*(Ref* volatile*)&p;if(value&&!InterlockedDecrement(&value->refs))value->destroy();}};
 // pdb: ExtraCellCanopyShadowMask::~ExtraCellCanopyShadowMask | ExtraDataCell.obj | fnv360_0822_retail, call_seq, medium
 struct Base{virtual ~Base(){}int unk04,unk08;};struct FUN_00409940:Base{int state;Ptr ptr;int unk14;int value;virtual ~FUN_00409940();};FUN_00409940::~FUN_00409940(){state=0;ptr.clear();value=0;}
 }
@@ -33727,7 +33723,7 @@ struct ItemMap {
     unsigned int bucketCount;
     void* buckets;
     unsigned int count;
-    __declspec(noinline) bool FUN_00bea7b0(void* key, int& value) const {
+    bool FUN_00bea7b0(void* key, int& value) const {
         MapEntry* entry = static_cast<MapEntry**>(buckets)[Hash(key)];
         while (entry) {
             if (Equal(key, entry->key)) {
@@ -33741,7 +33737,7 @@ struct ItemMap {
     void FUN_00880f70(void* key, int value);
     void FUN_00899cf0(void* key);
     Position FUN_004d4210() const;
-    __declspec(noinline) void FUN_0089a5d0(Position& position, Item*& key, int& value) const {
+    void FUN_0089a5d0(Position& position, Item*& key, int& value) const {
         MapEntry* entry = static_cast<MapEntry*>(position);
         key = entry->key;
         value = entry->value;
@@ -35262,7 +35258,7 @@ public:
     void FUN_00413f80(TESObjectREFR* apRef, float fTime);
 };
 
-__declspec(noinline) void ReferenceFloatList::FUN_0049fac0(ReferenceFloatEntry* const& entry) {
+void ReferenceFloatList::FUN_0049fac0(ReferenceFloatEntry* const& entry) {
     if (entry) {
         if (item) {
             ReferenceFloatList* node = new ReferenceFloatList(item);
@@ -36692,8 +36688,8 @@ struct CharList {
 
 struct QueuedFile {
     const char* pPath;
-    volatile long refCount;
-    volatile long users;
+    long refCount;
+    long users;
     void FUN_00424350(int count);
     const char* GetPath() const { return pPath; }
 };

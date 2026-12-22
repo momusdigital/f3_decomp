@@ -427,7 +427,7 @@ struct Owner
 };
 // Multiplies m04 by value, then calls Multiply on m20 with a Vector broadcast from value.
 // @fnv 0x00cebfd0
-static __declspec(noinline) void FUN_00cebfd0(Owner* self, float afScale)
+static void FUN_00cebfd0(Owner* self, float afScale)
 {
     self->m04 *= afScale;
     Vector tmp;
@@ -435,7 +435,7 @@ static __declspec(noinline) void FUN_00cebfd0(Owner* self, float afScale)
     self->m20.Multiply(&tmp);
 }
 Owner* volatile g_owner;
-volatile float g_value;
+float g_value;
 Owner* volatile g_sink;
 
 struct __declspec(align(16)) S00ceccf0_Vec
@@ -817,7 +817,6 @@ inline __m128 scalarVector(float x)
     return result;
 }
 extern "C" __m128 _mm_load_ss(const float*);
-extern "C" void _ReadWriteBarrier();
 
 struct S_00ced310_V
 {
@@ -836,7 +835,6 @@ static __forceinline float S_Max(float a, float b)
 static __forceinline void S_SetZero(S_00ced310_M* m)
 {
     __m128 z = _mm_setzero_ps();
-    _ReadWriteBarrier();
     _mm_store_ps(&m->c0.x, z);
     _mm_store_ps(&m->c1.x, z);
     _mm_store_ps(&m->c2.x, z);
@@ -856,7 +854,7 @@ void __cdecl SetDiagonal(S_00ced310_M* matrix) {
     MaxInto553(selected,matrix->c2.z,selected);
     
     Zero553 zero;zero.Clear();
-    volatile float* out=reinterpret_cast<volatile float*>(matrix);
+    volatile float* out=reinterpret_cast<float*>(matrix);
     zero.Store(out);zero.Store(out+4);zero.Store(out+8);
     float finalValue=selected;
     matrix->c0.x=finalValue;matrix->c1.y=finalValue;matrix->c2.z=finalValue;
@@ -923,7 +921,6 @@ struct CEFBAreas
 void __cdecl FUN_00c908c0(S_00cee1c0_Heap* heap, CEFBAreas* arr, int count, int elemSize);
 int __cdecl FUN_00cee290(const CE50Vector* v0, const CE50Vector* v1, const CE50Vector* v2, float triMass,
                          float thickness, CE50Body* out);
-extern "C" void _ReadWriteBarrier(void);
 
 void __cdecl FUN_00ced6b0(const CEFBGeom* geometry, float mass, CE50Body* out);
 
@@ -1243,7 +1240,6 @@ unsigned int __cdecl FUN_00cf0f40(S00cf0f40_Owner* owner,S00cf0f40_Arr* arr) {
 }
 
 
-extern "C" void _ReadWriteBarrier();
 
 extern const double DAT_010cbf40;
 

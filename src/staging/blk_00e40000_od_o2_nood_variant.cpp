@@ -88,7 +88,6 @@ extern "C" void __cdecl FUN_00e5d010(int first,int second,int third)
 
 #include <math.h>
 extern "C" __m128 _mm_and_ps(__m128,__m128);
-extern "C" void _ReadWriteBarrier();
 extern "C" void _mm_store_ss(float*,__m128);
 
 
@@ -99,7 +98,6 @@ extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 
 extern "C" __m128 _mm_sub_ps(__m128, __m128);
 
-extern "C" void _ReadWriteBarrier();
 static __forceinline int readPacked(const unsigned char* q) {int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
 static __forceinline int readUpper(const unsigned char* q) {return ((q[0]<<8)+q[1]<<8)+q[2];}
 struct P1 { union { struct { int f0; int f4; int xyz[3]; int f14; }; int fields[6]; }; };
@@ -215,11 +213,8 @@ struct Cls {
   __forceinline void interpret(P1* a1, unsigned char* p, F8* const& a3);
 };
 
-extern "C" void _ReadWriteBarrier();
 __forceinline int rightPacked(const unsigned char* q){return ((q[0]<<8)+q[1]<<8)+q[2];}
-extern "C" void _ReadWriteBarrier();
-extern "C" void _ReadWriteBarrier();
-static __forceinline int read24(const unsigned char* q) {_ReadWriteBarrier(); int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
+static __forceinline int read24(const unsigned char* q) { int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
 extern "C" __m128 _mm_load_ps(const float*);
 extern "C" __m128 _mm_add_ps(__m128, __m128);
 extern "C" __m128 _mm_sub_ps(__m128, __m128);

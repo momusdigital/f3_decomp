@@ -339,7 +339,7 @@ struct RefObj_00a45fa0
 {
     virtual void F0();
     virtual void F4();
-    volatile long m_lRefCount;
+    long m_lRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_lRefCount);
@@ -500,7 +500,7 @@ struct RefObject
 {
     virtual void Acquire();
     virtual void ReleaseObject();
-    volatile long refCount;
+    long refCount;
 
     void DecRefCount()
     {

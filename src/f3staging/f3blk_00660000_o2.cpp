@@ -15354,7 +15354,7 @@ struct Menu682 : VMenu682 {
     void FUN_00bfd010(int unk);
 };
 
-__declspec(noinline) bool Menu682::FUN_00674d50(unsigned int* slot)
+bool Menu682::FUN_00674d50(unsigned int* slot)
 {
     int* slots = &unk28;
     *slot = 0;
@@ -21340,7 +21340,7 @@ int FUN_00441110(){return kind;}
 struct Texture {
 virtual void v000();
 virtual void Destroy();
-volatile long refs;
+long refs;
 };
 struct TexPtr { Texture* texture; TexPtr(void*):texture(0){} ~TexPtr(){if(texture){Texture* old=texture;if(InterlockedDecrement(&old->refs)==0)old->Destroy();}} operator void*(){return texture;} };
 typedef f3m_0066d300::race_sex_menu_constructor::FUN_004320f0 FaceCoordinate;
@@ -25247,7 +25247,7 @@ namespace N676150 {
 struct RefObj {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
@@ -27559,7 +27559,7 @@ struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
 struct Row {Tile* tile;int id;};
 struct Node {Node* next;Node* prev;Row* row; Row*& Value() {Row*& r=row;return r;}};
 inline Row*& Next(Node*& node) {Row*& value=node->row;node=node->next;return value;}
-struct Owner {Node* first;Node* last;int unk08,unk0c,unk10,unk14,unk18,unk1c;Row* selected;Row* FUN_00496910(Node**); __declspec(noinline) Row* FUN_0066bcc0(Row**);void FUN_0066c0c0(int);};
+struct Owner {Node* first;Node* last;int unk08,unk0c,unk10,unk14,unk18,unk1c;Row* selected;Row* FUN_00496910(Node**); Row* FUN_0066bcc0(Row**);void FUN_0066c0c0(int);};
 Row* Owner::FUN_0066bcc0(Row** value) {
  Node* found=first;
  while(found && found->row!=*value) found=found->next;
@@ -28021,7 +28021,7 @@ struct Child { int unk00[7]; int type; };
 struct Node {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { if (InterlockedDecrement(&refs) == 0) DeleteThis(); }
     Child* FUN_00826590(int);
@@ -30525,7 +30525,7 @@ struct Node {Ref* item;Node* next;void FUN_006c8220();~Node(){FUN_006c8220();}st
 struct ListCell {Ref* item;ListCell* next;};
 struct RefList {
  Ref* item;ListCell* next;
- __declspec(noinline) void AddTail(Ref* const& value) {
+ void AddTail(Ref* const& value) {
   if(!value) return;
   RefList* last=this;
   while(last->next) last=(RefList*)last->next;
@@ -30691,7 +30691,7 @@ struct Tile2120
 struct Option2120
 {
     Tile2120* tile;
-    __declspec(noinline) void FUN_0066afb0(int& aiLow,int& aiHigh){if(tile){aiLow=(int)tile->FUN_00becf40(0x1006);aiHigh=(int)tile->FUN_00becf40(0x1007);}}
+    void FUN_0066afb0(int& aiLow,int& aiHigh){if(tile){aiLow=(int)tile->FUN_00becf40(0x1006);aiHigh=(int)tile->FUN_00becf40(0x1007);}}
     bool FUN_0066b4c0(int aiValue);
 };
 struct List2120
@@ -32753,7 +32753,7 @@ public:
     char* data;
     unsigned short unk04;
     unsigned short unk06;
-    __declspec(noinline) int FUN_004019c0(const char* text, unsigned int minimum);
+    int FUN_004019c0(const char* text, unsigned int minimum);
     Str(const char* t) : data(0), unk04(0), unk06(0) { FUN_004019c0(t, 0); }
     ~Str() { if (data) DAT_01090a78.FUN_0086ba60(data); }
 };
@@ -33177,7 +33177,7 @@ struct S0067f3f0_RefObject
 {
     virtual ~S0067f3f0_RefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
@@ -33895,7 +33895,7 @@ struct Tile {float FUN_00becf40(int);void FUN_00bf11a0(int,const char*,bool);};
 struct Option {
     Tile* tile;
     int id;
-    __declspec(noinline) void FUN_0066afb0(int& low,int& high);
+    void FUN_0066afb0(int& low,int& high);
     bool FUN_0066b4c0(int);
 };
 void Option::FUN_0066afb0(int& low,int& high)
@@ -36492,7 +36492,7 @@ namespace S66bd10 {
 struct RefObj {
     virtual void v000();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
 };
 template <class T> struct Ptr {
     T* p;
@@ -37631,8 +37631,8 @@ struct RowList {
     Node* first;
     Node* last;
     Count count;
-    __declspec(noinline) ListPos FUN_004968c0(ListPos,Row* const&);
-    __declspec(noinline) ListPos FUN_006e9670(Row* const&);
+    ListPos FUN_004968c0(ListPos,Row* const&);
+    ListPos FUN_006e9670(Row* const&);
     ListPos GetHeadPos() const { return first; }
     ListPos GetPrevPos(ListPos pos) const { return pos ? ((Node*)pos)->previous : 0; }
     Row* const& Get(ListPos pos) const { return ((Node*)pos)->row; }
@@ -38768,7 +38768,7 @@ extern const char* DAT_00f6420c;
 extern const char* DAT_00f64218;
 extern const char* DAT_00f64260;
 extern const char* DAT_00f64254;
-template <class T> __declspec(noinline) bool BSStringT<T>::Set(const T* text,unsigned int length) {
+template <class T> bool BSStringT<T>::Set(const T* text,unsigned int length) {
     unsigned int count=text ? (unsigned int)strlen(text) : 0;
     if(count>length) length=count;
     if(length<=sMaxLen) {
@@ -39088,7 +39088,7 @@ struct Node
     virtual void vn038();
     virtual void vn039();
     virtual void Remove(Node* node);
-    volatile long refs;
+    long refs;
     const char* name;
     unsigned f0C; unsigned f10; unsigned f14;
     Node* parent;
@@ -40071,7 +40071,7 @@ struct MapMenu {
     int unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c, unka0, unka4, unka8, unkac;
     int unkb0, unkb4, unkb8, unkbc, unkc0, unkc4, unkc8, unkcc, unkd0, unkd4;
     float minX, minY, maxX, maxY;
-    __declspec(noinline) Point FUN_0065d600(Point pos, WorldSpace* worldspace)
+    Point FUN_0065d600(Point pos, WorldSpace* worldspace)
     {
         if (worldspace && mode == 0x1d)
             worldspace->FUN_00501450(&pos, 0);
@@ -40986,7 +40986,7 @@ struct MapMenu {
     Tile* FUN_0065e350(Note* note);
     Ref* MapMenu_GetWorldMapTrackingRef(Ref* target, int* path);
     // WorldToMap: the same file, so its body is visible (its result shares the sound handle's frame slot)
-    __declspec(noinline) Point3 FUN_0065d600(Point3 pos, WorldSpace* worldSpace)
+    Point3 FUN_0065d600(Point3 pos, WorldSpace* worldSpace)
     {
         if (worldSpace && displayMode == 0x1d)
             worldSpace->FUN_00501450(&pos, 0);

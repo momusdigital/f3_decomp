@@ -144,7 +144,7 @@ struct SolverMotionState
 
 extern void SolverMotionReport();
 
-static __declspec(noinline) void FUN_00d23f50(SolverMotionState& info)
+static void FUN_00d23f50(SolverMotionState& info)
 {
     info.m_iActivePlaneCount--;
     SolverMotionReport();

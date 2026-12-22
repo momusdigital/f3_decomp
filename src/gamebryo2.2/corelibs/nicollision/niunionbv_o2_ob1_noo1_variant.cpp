@@ -165,7 +165,7 @@ public:
 
 struct Array {
  virtual void slot0(); View** data; unsigned short capacity,size,count,grow;
- __declspec(noinline) void FUN_005b3880(unsigned i,View*& value) {
+ void FUN_005b3880(unsigned i,View*& value) {
  if(i>=size) {size=(unsigned short)(i+1);if(value)++count;}
  else {if(value){if(!data[i])++count;}else if(data[i])--count;}
  data[i]=value;

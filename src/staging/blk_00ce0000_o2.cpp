@@ -1806,7 +1806,7 @@ struct Cfd50Range
 
 // @fnv 0x00cfdb50
 // pdb: hkAgentNnMachine_getLastEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) int FUN_00cfdb50(Cfd50Range* apRange)
+static int FUN_00cfdb50(Cfd50Range* apRange)
 {
     return apRange->m_00 + apRange->m_04[apRange->m_08 - 1] - 0x80;
 }
@@ -1816,7 +1816,7 @@ extern "C" int Cfd50Sink(int);
 
 void Cfd50Caller(void)
 {
-    volatile int r = FUN_00cfdb50(Cfd50Get());
+    int r = FUN_00cfdb50(Cfd50Get());
     Cfd50Sink(r);
 }
 

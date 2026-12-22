@@ -1171,7 +1171,7 @@ extern NiAllocator DAT_011f6238;
 struct RefObject
 {
     int unk00;
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct RefNode
 {
@@ -6035,7 +6035,7 @@ struct RefCountedEntry
 {
     virtual void UnusedVirtual();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 struct Record
@@ -9595,7 +9595,7 @@ void __cdecl FreeNodeC9A(void* pvNode);
 template <class T> class BSSimpleListC9A
 {
   public:
-    __declspec(noinline) void Remove(const T& kItem)
+    void Remove(const T& kItem)
     {
         for (BSSimpleListC9A* pkNode = this; pkNode->m_pkNext; pkNode = pkNode->m_pkNext)
         {
@@ -16141,7 +16141,7 @@ struct RefObjectC9
 {
     virtual void Unknown();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
     void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -16189,7 +16189,7 @@ struct ListC9
     ListC9* next;
     ListC9(const SmartC9& p) : item(p), next(0)
     {}
-    __declspec(noinline) void FUN_00631540(const SmartC9& p)
+    void FUN_00631540(const SmartC9& p)
     {
         if (!p.pointer)
             return;
@@ -16355,7 +16355,7 @@ struct TlsGuardS00c9_t
 struct C00624070
 {
     unsigned int value;
-    __declspec(noinline) bool FUN_00624070();
+    bool FUN_00624070();
 };
 
 extern unsigned __int64 selected_target_masks[];
@@ -16416,7 +16416,7 @@ bool FUN_00c84740(unsigned int a, unsigned int b)
     return Mask135(cachedA, cachedB);
 }
 
-__declspec(noinline) bool C00624070::FUN_00624070()
+bool C00624070::FUN_00624070()
 {
     unsigned int layer = value & 127;
     return layer == 8 || layer == 29;
@@ -17548,12 +17548,12 @@ struct FUN_00914a90_obj
     int unk4c;
     float unk50;
     float unk54;
-    __declspec(noinline) void __thiscall FUN_00914a90(int param2);
+    void __thiscall FUN_00914a90(int param2);
 };
 
 // If the flag bit in unk09 is set and unk50 is non-negative, writes unk50 and unk54 into param2 at offsets 0x18/0x1c and resets both to -1.0f.
 // @fnv 0x00c9abc0
-__declspec(noinline) void __thiscall FUN_00914a90_obj::FUN_00914a90(int param2)
+void __thiscall FUN_00914a90_obj::FUN_00914a90(int param2)
 {
     if ((unk09 & 1) != 0 && unk50 >= 0.0f)
     {

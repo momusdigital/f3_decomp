@@ -36,7 +36,7 @@ struct Vec {
     unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
     Iter begin() { return (Iter(first, this)); }
     Iter end() { return (Iter(last, this)); }
-    __declspec(noinline) void FUN_00be0550(Iter where, unsigned int count, const Elem& val);
+    void FUN_00be0550(Iter where, unsigned int count, const Elem& val);
 };
 }}
 #include <vector>

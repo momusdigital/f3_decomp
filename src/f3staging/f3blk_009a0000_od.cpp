@@ -1289,7 +1289,7 @@ struct SimplexSolverInfo
 };
 
 // pdb: hkSimplexSolverSolve1d | hkpSimplexSolver.obj | tesv_win, call_dedup, low
-static __declspec(noinline) void FUN_009a4830(const SimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci,
+static void FUN_009a4830(const SimplexSolverInfo& info, const hkpSurfaceConstraintInfo& sci,
                                               const hkVector4& velocityIn, hkVector4& velocityOut)
 {
     const hkReal staticFriction = sci.m_staticFriction;

@@ -85,7 +85,7 @@ bool bhkNiCollisionObject_GetLeftUp(O_008d9ee0* o, const char* name)
 struct X_00924360 { void FUN_00924360(float* a); };
 extern void Ext_00924360(float); extern float G_00924360;
 
-__declspec(noinline) static void A_00924360(float* m, float* out) { Ext_00924360(m[0] + m[1]); Ext_00924360(m[2] * m[3]); Ext_00924360(m[4] - m[5]); G_00924360 = m[6]; out[3] = m[7]; }
+static void A_00924360(float* m, float* out) { Ext_00924360(m[0] + m[1]); Ext_00924360(m[2] * m[3]); Ext_00924360(m[4] - m[5]); G_00924360 = m[6]; out[3] = m[7]; }
 void X_00924360::FUN_00924360(float* a) { A_00924360(a, (float*)this); }
 
 // ---- family f350

@@ -518,7 +518,6 @@ float __cdecl FUN_00e52f90(void)
     return DAT_0104da4c;
 }
 
-extern "C" void _ReadWriteBarrier(void);
 
 class FUN_00e53160 {
 public:
@@ -818,7 +817,7 @@ struct Vec4f {
     float& operator[](int i);
 };
 
-__declspec(noinline) Vec4f::Vec4f(float a, float b, float c, float d)
+Vec4f::Vec4f(float a, float b, float c, float d)
 {
     x = a;
     y = b;
@@ -826,12 +825,12 @@ __declspec(noinline) Vec4f::Vec4f(float a, float b, float c, float d)
     w = d;
 }
 
-__declspec(noinline) float Vec4f::operator[](int i) const
+float Vec4f::operator[](int i) const
 {
     return (&x)[i];
 }
 
-__declspec(noinline) float& Vec4f::operator[](int i)
+float& Vec4f::operator[](int i)
 {
     return (&x)[i];
 }
@@ -889,7 +888,6 @@ AudioHolder* __cdecl FUN_00c85750() throw();
 }  // namespace fnv_00e58b90
 
 namespace fnv_00e58c30 {
-extern "C" void _ReadWriteBarrier(void);
 
 struct AllocHolder {
     int unk00;
@@ -1044,7 +1042,6 @@ void __cdecl FUN_00e5cfb0(S_00e5cfb0_Object* object, int value)
 }
 
 namespace fnv_00e42960 {
-extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 }  // namespace fnv_00e42960
 
@@ -1653,7 +1650,7 @@ unsigned char __cdecl FUN_00e48460(unsigned char value)
 
 // @fnv 0x00e48470
 // pdb: getMoppOffset | hkpRemoveTerminalsMoppModifier.obj | fnv360_0822_retail, objrun_open, low
-__declspec(noinline) static unsigned int FUN_00e48470(unsigned int uiValue) {
+static unsigned int FUN_00e48470(unsigned int uiValue) {
     return uiValue >> 8;
 }
 
@@ -1666,7 +1663,7 @@ extern "C" e48480_cls* e48480_target(void);
 extern "C" unsigned char e48480_val(void);
 // @fnv 0x00e48480
 // pdb: setMoppInstruction | hkpRemoveTerminalsMoppModifier.obj | fnv360_0822_retail, objopen_prop, low
-static __declspec(noinline) void FUN_00e48480(e48480_cls* dst, unsigned char val)
+static void FUN_00e48480(e48480_cls* dst, unsigned char val)
 {
     *(unsigned char*)dst = 0;
     *(unsigned int*)dst |= (unsigned int)val;
@@ -1688,7 +1685,7 @@ int E48490ValSrc();
 
 // @fnv 0x00e48490
 // pdb: setMoppOffset | hkpRemoveTerminalsMoppModifier.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) int FUN_00e48490(E48490Cell* cell, int value)
+static int FUN_00e48490(E48490Cell* cell, int value)
 {
     unsigned int shifted = value << 8;
     cell->m_cell = cell->m_b0 | shifted;
@@ -2215,7 +2212,7 @@ char* FnvCpu_FUN_00e49bb0_CpuObject::FUN_00e49bb0()
 namespace Components {
 struct FUN_00e53160 {
     float x, y, z, w;
-    __declspec(noinline) FUN_00e53160(float a, float b, float c, float d);
+    FUN_00e53160(float a, float b, float c, float d);
 };
 }
 
@@ -2233,8 +2230,8 @@ struct KnotVector {
     KnotVector FUN_00e53260(const KnotVector&) const;
     KnotVector EvalCopy(float) const;
 };
-__declspec(noinline) KnotVector::KnotVector(float a,float b,float c,float d) : x(a),y(b),z(c),w(d) {}
-__declspec(noinline) KnotVector& KnotVector::FUN_00e53180(const KnotVector& v) { x=v.x;y=v.y;z=v.z;w=v.w;return *this; }
+KnotVector::KnotVector(float a,float b,float c,float d) : x(a),y(b),z(c),w(d) {}
+KnotVector& KnotVector::FUN_00e53180(const KnotVector& v) { x=v.x;y=v.y;z=v.z;w=v.w;return *this; }
 
 void* _fnv_zlib_memset(void*,int,int);
 struct MarkHeap {
@@ -2283,19 +2280,19 @@ namespace fnv_00e57620 {
 struct KnotVector {
  float x,y,z,w;
  KnotVector(float a=0,float b=0,float c=0,float d=0);
- __declspec(noinline) KnotVector& FUN_00e53180(const KnotVector&);
- __declspec(noinline) KnotVector& FUN_00e531a0(const KnotVector&);
- __declspec(noinline) KnotVector FUN_00e532b0(const KnotVector&) const;
- __declspec(noinline) KnotVector& FUN_00e531d0(const KnotVector&);
- __declspec(noinline) KnotVector& FUN_00e53200(float);
- __declspec(noinline) KnotVector ScaleCopy(float) const;
- __declspec(noinline) float& FUN_00e53590(int);
- __declspec(noinline) const float& FUN_00e53590(int) const;
- __declspec(noinline) float FUN_00e53580(int) const;
+ KnotVector& FUN_00e53180(const KnotVector&);
+ KnotVector& FUN_00e531a0(const KnotVector&);
+ KnotVector FUN_00e532b0(const KnotVector&) const;
+ KnotVector& FUN_00e531d0(const KnotVector&);
+ KnotVector& FUN_00e53200(float);
+ KnotVector ScaleCopy(float) const;
+ float& FUN_00e53590(int);
+ const float& FUN_00e53590(int) const;
+ float FUN_00e53580(int) const;
 };
-__declspec(noinline) KnotVector::KnotVector(float a,float b,float c,float d):x(a),y(b),z(c),w(d) {}
-__declspec(noinline) KnotVector& KnotVector::FUN_00e53180(const KnotVector& b) {x=b.x;y=b.y;z=b.z;w=b.w;return *this;}
-__declspec(noinline) KnotVector __cdecl FUN_00e533a0(float s,const KnotVector& b);
+KnotVector::KnotVector(float a,float b,float c,float d):x(a),y(b),z(c),w(d) {}
+KnotVector& KnotVector::FUN_00e53180(const KnotVector& b) {x=b.x;y=b.y;z=b.z;w=b.w;return *this;}
+KnotVector __cdecl FUN_00e533a0(float s,const KnotVector& b);
 struct ElevationAllocator {
  virtual void ReportDiagnostic(); virtual void unused1(); virtual void unused2();
  virtual void* allocate(int* bytes); virtual void release(void* data,int bytes);
@@ -2339,8 +2336,8 @@ struct FitMatrix {
  void InitFloatArray(int a,int b,float f);
  void InitArray(int a,int b);
  float& GetElementPtr(int a,int b);
- __declspec(noinline) int FUN_00e587a0();
- __declspec(noinline) int FUN_00cc0760();
+ int FUN_00e587a0();
+ int FUN_00cc0760();
  void FUN_00c7b0f0();
  __forceinline void set(int a,int b,float value) {GetElementPtr(a,b)=value;}
 };
@@ -2357,8 +2354,8 @@ struct Vertex4 {
     Vertex4* FUN_00e53180(const Vertex4* source);
 
 };
-__declspec(noinline) Vertex4::Vertex4(float a,float b,float c,float d):x(a),y(b),z(c),w(d) {}
-__declspec(noinline) Vertex4* Vertex4::FUN_00e53180(const Vertex4* source) { x=source->x; y=source->y; z=source->z; w=source->w; return this; }
+Vertex4::Vertex4(float a,float b,float c,float d):x(a),y(b),z(c),w(d) {}
+Vertex4* Vertex4::FUN_00e53180(const Vertex4* source) { x=source->x; y=source->y; z=source->z; w=source->w; return this; }
 struct FloatVector {
     void reserve(MemoryAllocator& alloc, int wanted);
 
@@ -2492,12 +2489,12 @@ struct Se5b160_RagdollAtoms {
     Se5b160_Motor* motor2;
     void FUN_00d85ba0(const Se5b160_RagdollAtoms* source);
 };
-static __declspec(noinline) void FUN_00e5b110(const Se5b160_HingeAtoms* source, Se5b160_HingeAtoms* destination) {
+static void FUN_00e5b110(const Se5b160_HingeAtoms* source, Se5b160_HingeAtoms* destination) {
     destination->CopyStateFrom(source);
     Se5b160_Motor* m = destination->motor0;
     if (m) m->FUN_00c90510();
 }
-static __declspec(noinline) void FUN_00e5b130(const Se5b160_RagdollAtoms* source, Se5b160_RagdollAtoms* destination) {
+static void FUN_00e5b130(const Se5b160_RagdollAtoms* source, Se5b160_RagdollAtoms* destination) {
     destination->FUN_00d85ba0(source);
     Se5b160_Motor** motor = &destination->motor0;
     for (int i = 0; i < 3; ++i, ++motor) {
@@ -2817,7 +2814,7 @@ void Node::FUN_00615e50()
 struct E5B130Object;
 
 E5B130Object* volatile g_finishObject;
-volatile int g_finishFlags;
+int g_finishFlags;
 
 #include <xmmintrin.h>
 namespace fnv_00e4b6e0 {
@@ -2838,7 +2835,7 @@ struct PointArg {const Vec4* p; PointArg(const Vec4* v):p(v){}};
 struct Segment {Vec4 first,second,unk20,unk30,firstMeta,secondMeta;};
 // Tests a point against segment endpoints; between them writes a cross product and returns count, otherwise writes a difference vector and returns 1.
 // @fnv 0x00e4b6e0
-Vec4* volatile pointInput;Segment* volatile segmentInput;Vec4* volatile resultInput;volatile int kindInput;
+Vec4* volatile pointInput;Segment* volatile segmentInput;Vec4* volatile resultInput;int kindInput;
 }  // namespace fnv_00e4b6e0
 
 struct S00e58310_Allocator {
@@ -2954,7 +2951,7 @@ struct S00e58310_Array : S00e58310_ArrayBase<T> {
 };
 
 struct CurvePoint { float x,y,z,w; CurvePoint(float a=0,float b=0,float c=0,float d=0) throw(); float& FUN_00e53590(int); };
-__declspec(noinline) CurvePoint::CurvePoint(float a,float b,float c,float d) throw():x(a),y(b),z(c),w(d){}
+CurvePoint::CurvePoint(float a,float b,float c,float d) throw():x(a),y(b),z(c),w(d){}
 struct CurveHeap {
  virtual void slot0(); virtual void slot1(); virtual void slot2();
  virtual void* allocate(int& bytes) throw();
@@ -3003,14 +3000,13 @@ struct CurveWirePoints {CurvePoint* data;int size;int capacity;};
 void __cdecl ProcessGeometryPasses(int,const CurveWirePoints*,FitOwnedArray<float>*,hkBool,int,float,int*,FitOwnedArray<float>*,FitOwnedArray<CurvePoint>*) throw();
 
 struct E589Values { float* data; int unknown04; int unknown08; int rows; int columns;
-    __declspec(noinline) float FUN_00e58880(int index) { return data[index]; }
+    float FUN_00e58880(int index) { return data[index]; }
     int FUN_00e58890();
 };
 struct E589ScaledValues { float* data; int unknown04; int unknown08; int rows; int columns;
-    __declspec(noinline) float FUN_00e58880(int index) { return data[index]; }
+    float FUN_00e58880(int index) { return data[index]; }
 };
 
-extern "C" void _ReadWriteBarrier();
 extern __m128 DAT_01017d10;
 extern const double DAT_01091c00;
 struct __declspec(align(16)) PlaneVector {
@@ -3104,10 +3100,10 @@ struct QueryMachine {
         --absolute; --dest;
         for(;dest>=groups;--dest,--absolute) {
             PlaneGroup* g=dest; PlaneVector PlaneGroup::* yfield=&PlaneGroup::y; PlaneVector PlaneGroup::* zfield=&PlaneGroup::z;
-            _ReadWriteBarrier(); absolute->x.setAbs4(g->x); _ReadWriteBarrier();
-            absolute->y.setAbs4((g->*yfield)); _ReadWriteBarrier();
-            absolute->z.assign(_mm_and_ps(DAT_01017d10,(g->*zfield).quad())); _ReadWriteBarrier();
-            absolute->w.setZero4(); _ReadWriteBarrier();
+             absolute->x.setAbs4(g->x); 
+            absolute->y.setAbs4((g->*yfield)); 
+            absolute->z.assign(_mm_and_ps(DAT_01017d10,(g->*zfield).quad())); 
+            absolute->w.setZero4(); 
 
         const PlaneVector& offset = code->origin;
 
@@ -3119,11 +3115,9 @@ struct QueryMachine {
 
             _mm_mul_ps(_mm_shuffle_ps(offset.quad(), offset.quad(), 0xaa), (g->*zfield).quad())), g->w.quad()));
 
-        _ReadWriteBarrier();
 
         const __m128& w = g->w.quad();
 
-        _ReadWriteBarrier();
 
         g->w.assign(_mm_add_ps(g->w.quad(), w));
 

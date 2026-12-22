@@ -395,7 +395,7 @@ struct hkVector4
 };
 struct hkBool
 {
-    volatile char m_cBooleanValue;
+    char m_cBooleanValue;
     hkBool& operator=(bool e)
     {
         m_cBooleanValue = (char)e;

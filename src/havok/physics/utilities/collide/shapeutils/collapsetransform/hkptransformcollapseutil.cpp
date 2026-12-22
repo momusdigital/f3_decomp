@@ -806,7 +806,7 @@ static __forceinline void PushBackShapeD737(hkArrayD748<const hkpShapeD737*>* a,
 }
 
 // pdb: _getShapeChildren | hkpTransformCollapseUtil.obj | fnv360_0721_beta, objrun_prop, low
-static __declspec(noinline) void FUN_00d737d0(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD737*>* out)
+static void FUN_00d737d0(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD737*>* out)
 {
     switch (shape->m_type)
     {

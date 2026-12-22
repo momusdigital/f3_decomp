@@ -177,7 +177,7 @@ struct RefItem
 {
     virtual void unused() throw();
     virtual void Release() throw();
-    volatile long count;
+    long count;
     void DecRefCount() throw()
     {
         if (!InterlockedDecrement(&count))
@@ -238,7 +238,7 @@ struct RefObject
 {
     virtual void GetRTTI();
     virtual void DeleteThis();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -620,7 +620,7 @@ struct Obj
     virtual void slot0() throw();
     virtual void DeleteThis() throw();
     virtual const RTT* GetType() const throw();
-    volatile long refs;
+    long refs;
     const char* name;
     Obj* controller;
     Obj** extras;
@@ -854,7 +854,7 @@ class NiGPUProgram
   public:
     virtual void f0() throw();
     virtual void DeleteThis() throw();
-    volatile long refs;
+    long refs;
     void SetString(void*) throw();
     void IncRefCount() throw()
     {
@@ -893,7 +893,7 @@ template <> class NiPointer<NiGPUProgram>
         }
         return *this;
     }
-    __declspec(noinline) NiPointer& operator=(NiPointer const& other) throw()
+    NiPointer& operator=(NiPointer const& other) throw()
     {
         if (ptr != other.ptr)
         {
@@ -1088,7 +1088,7 @@ struct Obj
 {
     virtual void v00() throw();
     virtual void DeleteThis() throw();
-    volatile long m_lRef;
+    long m_lRef;
     void IncRefCount() throw()
     {
         InterlockedIncrement(&m_lRef);

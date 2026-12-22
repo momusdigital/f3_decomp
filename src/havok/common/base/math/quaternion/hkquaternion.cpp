@@ -137,7 +137,7 @@ struct S00cb2550_Quat
 #include <math.h>
 
 // pdb: quaternionFromRotatation | hkQuaternion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-static __declspec(noinline) void FUN_00cb2550(S00cb2550_Quat* apQuat, const S00cb2550_Rot& arRot)
+static void FUN_00cb2550(S00cb2550_Quat* apQuat, const S00cb2550_Rot& arRot)
 {
     S00cb2550_V4 v;
     float trace = arRot(0, 0) + arRot(1, 1) + arRot(2, 2);
@@ -173,7 +173,7 @@ static __declspec(noinline) void FUN_00cb2550(S00cb2550_Quat* apQuat, const S00c
     apQuat->q = v;
 }
 
-volatile int g_in2550;
+int g_in2550;
 S00cb2550_Quat g_q2550;
 S00cb2550_Rot g_r2550;
 void FUN_00cb2550_caller()

@@ -1061,7 +1061,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 class NavMeshForm
@@ -2844,7 +2844,7 @@ public:
     __forceinline void IncRefCount() { InterlockedIncrement(&referenceCount); }
     __forceinline void DecRefCount() { if (InterlockedDecrement(&referenceCount) == 0) DeleteThis(); }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 struct Asset : public AssetBase
@@ -6155,7 +6155,7 @@ char __stdcall FUN_005a6320(int a1)
 
 // @f3 0x005a2790 (community match, verified in this file)
 namespace f3m_005a2790 {
-__declspec(noinline) signed char __cdecl FUN_005a2490(unsigned group,unsigned value) {
+signed char __cdecl FUN_005a2490(unsigned group,unsigned value) {
  switch(group) { case 0:return value-5; case 1:return value-12; case 2:return value-32; case 3:return value; case 4:return value-25; case 5:return value-46; default:return 0; }
 }
 // pdb: ActorValueInfo::GetActorValueFormID | ActorValue.obj | fnv360_0822_retail, call_gap, low
@@ -7310,7 +7310,7 @@ namespace f3m_005a1b70 {
 struct Value5a1 {int unk00;float value;};extern Value5a1* DAT_00f661f8[16];extern float DAT_0116d104;
 __forceinline float& Get5a1(unsigned i){if(DAT_00f661f8[i])return DAT_00f661f8[i]->value;DAT_0116d104=0.0f;return DAT_0116d104;}
 void __cdecl FUN_005a1a10(unsigned,float,int,float,int);
-__declspec(noinline) unsigned __cdecl FUN_005a1900(unsigned type){switch(type){case 0:return 0;case 1:return 1;case 2:return 2;case 3:case 4:return 3;case 5:case 6:case 7:return 4;case 8:return 5;case 9:return 6;case 10:return 7;case 11:return 8;default:return 16;}}
+unsigned __cdecl FUN_005a1900(unsigned type){switch(type){case 0:return 0;case 1:return 1;case 2:return 2;case 3:case 4:return 3;case 5:case 6:case 7:return 4;case 8:return 5;case 9:return 6;case 10:return 7;case 11:return 8;default:return 16;}}
 struct Item5a1b{
 int unk00;
 int unk04;
@@ -7969,7 +7969,7 @@ namespace f3m_005b3d10 {
 struct Point62 {float x,y,z;};
 struct Matrix62 {float m00,m01,m02,m10,m11,m12,m20,m21,m22;Matrix62 FUN_00424020(const Matrix62&) const;};
 struct Transform62 {Matrix62 rotation;Point62 position;float scale;Transform62 FUN_0056fe20(const Transform62&);};
-__declspec(noinline) Transform62 Transform62::FUN_0056fe20(const Transform62& b) {
+Transform62 Transform62::FUN_0056fe20(const Transform62& b) {
     Transform62 r;
     r.scale=b.scale*scale;
     r.rotation=rotation.FUN_00424020(b.rotation);
@@ -8747,7 +8747,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 class Target5b8ec0 : public NiRefObject
@@ -11023,7 +11023,7 @@ struct FUN_005a70d0_cls {
 // pdb: TESPackage::InitLoadGame | Package.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
 void FUN_005a70d0_cls::FUN_005a70d0(void* arg) {
-    int vid = *(volatile int*)&id;
+    int vid = *(int*)&id;
     if (D5a70d0::DAT_0106cdcc->TESDataHandler_IsFormIDCreated(vid)) {
         if (partA) {
             partA->FUN_005ad440(arg);
@@ -11273,7 +11273,7 @@ void QMap::FUN_005bb420(unsigned short key, NiPointer<QRef> val)
 // @f3 0x005b91b0 (community match, verified in this file)
 namespace f3m_005b91b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-struct Shared478 { virtual void slot00();virtual void Release();volatile long count; };
+struct Shared478 { virtual void slot00();virtual void Release();long count; };
 struct Resource478 { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; Shared478 shared; };
 struct Ref478 {
     Resource478* resource;
@@ -15063,7 +15063,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
     int unk08;
     int unk0C;
     void* unk10;
@@ -15803,7 +15803,7 @@ struct FUN_005ae7e0_Obj {
     };
     union { float unk04; unsigned int comparisonBits; };
     int unk08,unk0c,unk10,unk14,unk18;
-    __declspec(noinline) void FUN_005ae7e0(int v);
+    void FUN_005ae7e0(int v);
     FUN_005ae7e0_Obj* FUN_005ae9a0();
 };
 
@@ -19201,7 +19201,7 @@ struct Geometry {
     unsigned unk0b4;
     GeometryData* data;
 };
-__declspec(noinline) bool __cdecl FUN_00464d70(const Vec3* point, const Record* record, float limit)
+bool __cdecl FUN_00464d70(const Vec3* point, const Record* record, float limit)
 {
     float delta = point->x - record->position.x;
     if (!(fabs(delta) <= limit)) return false;
@@ -20867,7 +20867,7 @@ struct LookupContext {
     unsigned unk100;
     Portal2213* info;
     Edge2213* FUN_005b8780(unsigned short,unsigned);
-    __declspec(noinline) bool NavMesh_GetMatchingEdge(unsigned short,unsigned,LookupContext**,unsigned short*,unsigned*);
+    bool NavMesh_GetMatchingEdge(unsigned short,unsigned,LookupContext**,unsigned short*,unsigned*);
     bool FUN_005b9140(LookupToken*, struct LookupOutput*);
 };
 
@@ -20878,7 +20878,7 @@ struct LookupOutput {
     unsigned index;
 };
 
-__declspec(noinline) bool LookupContext::NavMesh_GetMatchingEdge(unsigned short tri, unsigned edge, LookupContext** mesh, unsigned short* outTri, unsigned* outEdge) {
+bool LookupContext::NavMesh_GetMatchingEdge(unsigned short tri, unsigned edge, LookupContext** mesh, unsigned short* outTri, unsigned* outEdge) {
  if(tri >= count) return false;
  Triangle2213* t=&triangles[tri];
  if(t->adjacent[edge] == 0xffff) return false;
@@ -24449,7 +24449,7 @@ public:
     __forceinline void IncRefCount() { InterlockedIncrement(&referenceCount); }
     __forceinline void DecRefCount() { if (InterlockedDecrement(&referenceCount) == 0) DeleteThis(); }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 struct MapItem5bc9c0
@@ -24480,8 +24480,8 @@ struct MapA5bc9c0
         }
         return 0;
     }
-    __declspec(noinline) void FUN_005bb560(MapItem5bc9c0*& pos, unsigned short& key, NiPointer<Ref5bc9c0>& val);
-    __declspec(noinline) void FUN_005bb420(unsigned short key, NiPointer<Ref5bc9c0> val);
+    void FUN_005bb560(MapItem5bc9c0*& pos, unsigned short& key, NiPointer<Ref5bc9c0>& val);
+    void FUN_005bb420(unsigned short key, NiPointer<Ref5bc9c0> val);
 };
 
 void MapA5bc9c0::FUN_005bb560(MapItem5bc9c0*& pos, unsigned short& key, NiPointer<Ref5bc9c0>& val)
@@ -25029,7 +25029,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 class NavMeshForm
@@ -25071,7 +25071,7 @@ struct InfoMap5bb300
     unsigned int hashSize;
     S005bb300_Item** table;
     unsigned int count;
-    __declspec(noinline) bool FUN_00bea7b0(unsigned int key, Info5bb300*& out) const
+    bool FUN_00bea7b0(unsigned int key, Info5bb300*& out) const
     {
         unsigned int index = KeyToHashIndex(key);
         for (S005bb300_Item* item = table[index]; item; item = item->next)
@@ -25098,7 +25098,7 @@ struct Lookup5bb300
 };
 extern Lookup5bb300* DAT_0107a0d8;
 
-__declspec(noinline) void FUN_005b87d0(NiPointer<NeighborNavMesh>* dst, NeighborNavMesh* src)
+void FUN_005b87d0(NiPointer<NeighborNavMesh>* dst, NeighborNavMesh* src)
 {
     NiPointer<NeighborNavMesh> tmp(src);
     *dst = tmp;
@@ -28837,7 +28837,6 @@ void SaveObject::FUN_005a6f80(LoadBuffer* buf)
 
 // @f3 0x005a4570 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_005a4570 {
 
 namespace f3m_005a4570 {
@@ -29700,7 +29699,6 @@ TriangleResult TriangleMesh::FUN_005bdf70(unsigned short index, int ignoreEdge, 
 }   // namespace f3m_005bdf70
 
 // @f3 0x005bf020 (community match, verified in this file)
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_005bf020 {
 extern "C" void _ReadWriteBarrier();
 namespace w5bf020 {
@@ -30241,7 +30239,7 @@ class RefObject
 public:
     virtual ~RefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
@@ -31128,7 +31126,6 @@ void TESPackage::FUN_005a46f0()
 // @f3 0x005ad870 (community match, verified in this file)
 #include <stdlib.h>
 #include <string.h>
-#pragma intrinsic(_ReadWriteBarrier)
 extern bool DAT_0106dd0e;
 namespace f3m_005ad870 {
 extern "C" void _ReadWriteBarrier(void);
@@ -32304,7 +32301,7 @@ template <class T> struct SList
     SList* next;
     Ptr& Head() { return item; }
     void RemoveHead();
-    __declspec(noinline) void AddTail(const Ptr& i)
+    void AddTail(const Ptr& i)
     {
         if (!i)
             return;

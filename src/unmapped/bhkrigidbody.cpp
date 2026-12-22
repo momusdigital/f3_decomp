@@ -1240,7 +1240,7 @@ struct ScaledBody
     void Scale(float s);
 };
 
-__declspec(noinline) void ScaledBody::Scale(float s)
+void ScaledBody::Scale(float s)
 {
     float s2 = s * s;
     this->vA0[0] *= s;
@@ -2912,7 +2912,6 @@ void Entity_c8ea::FUN_00c8ea30(char* pkStream)
 }
 
 
-extern "C" void _ReadWriteBarrier(void);
 
 struct RTTI_eb20
 {
@@ -3249,7 +3248,6 @@ void RefObject_eb20::FUN_00c8eb20(bool bSetWorld)
     if (IsInWorld())
     {
         int iWorld = GetWorld();
-        _ReadWriteBarrier();
         if (iWorld)
         {
             ConstraintList_eb20* pkNode = &m_kConstraints;
@@ -3469,7 +3467,7 @@ struct MemScope
     int saved;
     MemScope()
     {
-        unsigned int index = *(volatile unsigned int*)&DAT_0126fd98;
+        unsigned int index = *(unsigned int*)&DAT_0126fd98;
         block = ((TlsBlock**)__readfsdword(0x2c))[index];
         saved = block->unk2b4;
         block->unk2b4 = 16;

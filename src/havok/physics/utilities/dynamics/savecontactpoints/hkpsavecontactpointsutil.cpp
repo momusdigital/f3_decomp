@@ -3515,7 +3515,7 @@ struct AgentKey
 {
     void* value;
 };
-__declspec(noinline) int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType(AgentKey key)
+int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType(AgentKey key)
 {
     if (key.value == (void*)FUN_00d3fe90)
         return 1;

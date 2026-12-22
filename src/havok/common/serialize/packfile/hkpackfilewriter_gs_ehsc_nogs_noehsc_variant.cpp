@@ -107,7 +107,7 @@ struct FUN_00dbdb10_buf
 {
     int unk00;
     int unk04;
-    volatile int unk08;
+    int unk08;
     int unk0C;
     int unk10;
     int unk14;

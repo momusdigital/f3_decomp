@@ -996,7 +996,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern "C" unsigned __int64 __rdtsc();
 struct MyBool0 { int m_v; MyBool0(bool b) { m_v = (int)b; } };
 __declspec(noalias) void __cdecl bpv(void*, void*, const hkVector4D084&, const hkVector4D084&, hkpWorldRayCasterD084*) throw();
-union Scratch { volatile unsigned int tick; unsigned int result; Scratch() {} };
+union Scratch { unsigned int tick; unsigned int result; Scratch() {} };
 
 }  // namespace fnv_00d085e0
 

@@ -29,7 +29,7 @@ struct StandinLight {
 extern NiPoint3 DAT_0108ec68;
 void* __cdecl FUN_00c00610(void*,int,unsigned);
 void __cdecl FUN_00870a80(float*,const ThreeByThreeMatrix&,const NiPoint3&,float);
-inline void CopyPointValue(NiPoint3& d,const NiPoint3& s){const volatile unsigned* a=(const volatile unsigned*)&s;unsigned x=a[0],y=a[1],z=a[2];unsigned* b=(unsigned*)&d;b[0]=x;b[1]=y;b[2]=z;}
+inline void CopyPointValue(NiPoint3& d,const NiPoint3& s){const volatile unsigned* a=(const unsigned*)&s;unsigned x=a[0],y=a[1],z=a[2];unsigned* b=(unsigned*)&d;b[0]=x;b[1]=y;b[2]=z;}
 inline void CopyPoint24(NiPoint3& d,const NiPoint3& s){
     const unsigned* source = reinterpret_cast<const unsigned*>(&s);
     unsigned* dest = reinterpret_cast<unsigned*>(&d);
@@ -41,7 +41,7 @@ inline void CopyPoint24(NiPoint3& d,const NiPoint3& s){
     dest[1] = y;
 }
 
-static __declspec(noinline) void FUN_00890940(void* output,const NiD3DMatrix4* src){float* dst=(float*)output;
+static void FUN_00890940(void* output,const NiD3DMatrix4* src){float* dst=(float*)output;
 dst[0]=src->m[0][0];
 dst[1]=src->m[0][1];
 dst[2]=src->m[0][2];

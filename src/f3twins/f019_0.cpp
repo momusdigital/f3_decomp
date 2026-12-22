@@ -232,7 +232,7 @@ extern void* DAT_0116d72c;
 extern void* DAT_0116d730;
 
 // pdb: `dynamic initializer for 'NiFloatKeyregisterloaderreturn'' | ScreenSplatter.obj | fnv360_0822_retail, objrun_open, low
-__declspec(noinline) void FUN_00c8da00()
+void FUN_00c8da00()
 {
     void* a = DAT_0108f450;
     void* b = DAT_0108f454;
@@ -242,7 +242,7 @@ __declspec(noinline) void FUN_00c8da00()
     DAT_0106f9e0 = c;
 }
 
-__declspec(noinline) void FUN_00c98200()
+void FUN_00c98200()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -252,7 +252,7 @@ __declspec(noinline) void FUN_00c98200()
     DAT_010719b8 = c;
 }
 
-__declspec(noinline) void FUN_00c98230()
+void FUN_00c98230()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -262,7 +262,7 @@ __declspec(noinline) void FUN_00c98230()
     DAT_010719a8 = c;
 }
 
-__declspec(noinline) void FUN_00c98260()
+void FUN_00c98260()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -273,7 +273,7 @@ __declspec(noinline) void FUN_00c98260()
 }
 
 // pdb: `dynamic initializer for 'WorldCenter'' | Main.obj | fnv360_0822_retail, objrun_open, low
-__declspec(noinline) void FUN_00cf52e0()
+void FUN_00cf52e0()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -284,7 +284,7 @@ __declspec(noinline) void FUN_00cf52e0()
 }
 
 // pdb: `dynamic initializer for 'vanityModePos'' | PlayerCharacter.obj | fnv360_0822_debug, objrun, medium
-__declspec(noinline) void FUN_00cf9360()
+void FUN_00cf9360()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -295,7 +295,7 @@ __declspec(noinline) void FUN_00cf9360()
 }
 
 // pdb: `dynamic initializer for 'autoVanityModePos'' | PlayerCharacter.obj | fnv360_0822_debug, objrun, medium
-__declspec(noinline) void FUN_00cf9390()
+void FUN_00cf9390()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -306,7 +306,7 @@ __declspec(noinline) void FUN_00cf9390()
 }
 
 // pdb: `dynamic initializer for 'chaseCameraPos'' | PlayerCharacter.obj | fnv360_0822_debug, objrun, medium
-__declspec(noinline) void FUN_00cf93e0()
+void FUN_00cf93e0()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -317,7 +317,7 @@ __declspec(noinline) void FUN_00cf93e0()
 }
 
 // pdb: `dynamic initializer for 'NiPosKey::ms_kDefault'' | NiPosKey.obj | tesv_win, udata, high
-__declspec(noinline) void FUN_00d01210()
+void FUN_00d01210()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;
@@ -327,7 +327,7 @@ __declspec(noinline) void FUN_00d01210()
     DAT_01091eb4 = c;
 }
 
-__declspec(noinline) void FUN_00d05230()
+void FUN_00d05230()
 {
     void* a = DAT_00f7f6f8;
     void* b = DAT_00f7f6fc;
@@ -337,7 +337,7 @@ __declspec(noinline) void FUN_00d05230()
     DAT_00f87170 = c;
 }
 
-__declspec(noinline) void FUN_00d084a0()
+void FUN_00d084a0()
 {
     void* a = DAT_00f83b78;
     void* b = DAT_00f83b74;
@@ -347,7 +347,7 @@ __declspec(noinline) void FUN_00d084a0()
     DAT_00f884c0 = c;
 }
 
-__declspec(noinline) void FUN_00d0b2b0()
+void FUN_00d0b2b0()
 {
     void* a = DAT_00f8c690;
     void* b = DAT_00f8c694;
@@ -357,7 +357,7 @@ __declspec(noinline) void FUN_00d0b2b0()
     DAT_00f94150 = c;
 }
 
-__declspec(noinline) void FUN_00d0e520()
+void FUN_00d0e520()
 {
     void* a = DAT_00f90af8;
     void* b = DAT_00f90af4;
@@ -367,7 +367,7 @@ __declspec(noinline) void FUN_00d0e520()
     DAT_00f954a0 = c;
 }
 
-__declspec(noinline) void FUN_00d110b0()
+void FUN_00d110b0()
 {
     void* a = DAT_00f991c4;
     void* b = DAT_00f991c8;
@@ -377,7 +377,7 @@ __declspec(noinline) void FUN_00d110b0()
     DAT_00fa0860 = c;
 }
 
-__declspec(noinline) void FUN_00d14390()
+void FUN_00d14390()
 {
     void* a = DAT_00f9d6a4;
     void* b = DAT_00f9d6a0;
@@ -387,7 +387,7 @@ __declspec(noinline) void FUN_00d14390()
     DAT_00fa1c28 = c;
 }
 
-__declspec(noinline) void FUN_00d16e90()
+void FUN_00d16e90()
 {
     void* a = DAT_00fa5780;
     void* b = DAT_00fa5784;
@@ -397,7 +397,7 @@ __declspec(noinline) void FUN_00d16e90()
     DAT_00facdf0 = c;
 }
 
-__declspec(noinline) void FUN_00d1a170()
+void FUN_00d1a170()
 {
     void* a = DAT_00fa9c48;
     void* b = DAT_00fa9c44;
@@ -407,7 +407,7 @@ __declspec(noinline) void FUN_00d1a170()
     DAT_00fae1b8 = c;
 }
 
-__declspec(noinline) void FUN_00d1cc70()
+void FUN_00d1cc70()
 {
     void* a = DAT_00fb1d80;
     void* b = DAT_00fb1d84;
@@ -417,7 +417,7 @@ __declspec(noinline) void FUN_00d1cc70()
     DAT_00fb93c0 = c;
 }
 
-__declspec(noinline) void FUN_00d1ff50()
+void FUN_00d1ff50()
 {
     void* a = DAT_00fb6234;
     void* b = DAT_00fb6230;
@@ -427,7 +427,7 @@ __declspec(noinline) void FUN_00d1ff50()
     DAT_00fba758 = c;
 }
 
-__declspec(noinline) void FUN_00d255b0()
+void FUN_00d255b0()
 {
     void* a = DAT_00fc1734;
     void* b = DAT_00fc1730;
@@ -437,7 +437,7 @@ __declspec(noinline) void FUN_00d255b0()
     DAT_00fc4d68 = c;
 }
 
-__declspec(noinline) void FUN_00d2abf0()
+void FUN_00d2abf0()
 {
     void* a = DAT_00fcbc24;
     void* b = DAT_00fcbc20;
@@ -447,7 +447,7 @@ __declspec(noinline) void FUN_00d2abf0()
     DAT_00fcf168 = c;
 }
 
-__declspec(noinline) void FUN_00d30160()
+void FUN_00d30160()
 {
     void* a = DAT_00fd5f84;
     void* b = DAT_00fd5f80;
@@ -457,7 +457,7 @@ __declspec(noinline) void FUN_00d30160()
     DAT_00fd94a0 = c;
 }
 
-__declspec(noinline) void FUN_00d35790()
+void FUN_00d35790()
 {
     void* a = DAT_00fe02a0;
     void* b = DAT_00fe029c;
@@ -467,7 +467,7 @@ __declspec(noinline) void FUN_00d35790()
     DAT_00fe37c0 = c;
 }
 
-__declspec(noinline) void FUN_00d3acd0()
+void FUN_00d3acd0()
 {
     void* a = DAT_00fea1e8;
     void* b = DAT_00fea1e4;
@@ -477,7 +477,7 @@ __declspec(noinline) void FUN_00d3acd0()
     DAT_00fed538 = c;
 }
 
-__declspec(noinline) void FUN_00d40120()
+void FUN_00d40120()
 {
     void* a = DAT_00ff3f44;
     void* b = DAT_00ff3f40;
@@ -487,7 +487,7 @@ __declspec(noinline) void FUN_00d40120()
     DAT_00ff70c8 = c;
 }
 
-__declspec(noinline) void FUN_00d44fd0()
+void FUN_00d44fd0()
 {
     void* a = DAT_00ffca64;
     void* b = DAT_00ffca60;
@@ -497,7 +497,7 @@ __declspec(noinline) void FUN_00d44fd0()
     DAT_00fffb70 = c;
 }
 
-__declspec(noinline) void FUN_00d49e80()
+void FUN_00d49e80()
 {
     void* a = DAT_010054dc;
     void* b = DAT_010054d8;
@@ -507,7 +507,7 @@ __declspec(noinline) void FUN_00d49e80()
     DAT_010085a0 = c;
 }
 
-__declspec(noinline) void FUN_00d4e370()
+void FUN_00d4e370()
 {
     void* a = DAT_0100d3b0;
     void* b = DAT_0100d3ac;
@@ -517,7 +517,7 @@ __declspec(noinline) void FUN_00d4e370()
     DAT_0100fd58 = c;
 }
 
-__declspec(noinline) void FUN_00d52800()
+void FUN_00d52800()
 {
     void* a = DAT_01014b68;
     void* b = DAT_01014b64;
@@ -527,7 +527,7 @@ __declspec(noinline) void FUN_00d52800()
     DAT_01017510 = c;
 }
 
-__declspec(noinline) void FUN_00d56b00()
+void FUN_00d56b00()
 {
     void* a = DAT_0101c0fc;
     void* b = DAT_0101c0f8;
@@ -537,7 +537,7 @@ __declspec(noinline) void FUN_00d56b00()
     DAT_0101e848 = c;
 }
 
-__declspec(noinline) void FUN_00d5ae00()
+void FUN_00d5ae00()
 {
     void* a = DAT_0102332c;
     void* b = DAT_01023328;
@@ -547,7 +547,7 @@ __declspec(noinline) void FUN_00d5ae00()
     DAT_01025a00 = c;
 }
 
-__declspec(noinline) void FUN_00d5efd0()
+void FUN_00d5efd0()
 {
     void* a = DAT_0102a3bc;
     void* b = DAT_0102a3b8;
@@ -557,7 +557,7 @@ __declspec(noinline) void FUN_00d5efd0()
     DAT_0102ca18 = c;
 }
 
-__declspec(noinline) void FUN_00d631c0()
+void FUN_00d631c0()
 {
     void* a = DAT_01031398;
     void* b = DAT_01031394;
@@ -567,7 +567,7 @@ __declspec(noinline) void FUN_00d631c0()
     DAT_010339f8 = c;
 }
 
-__declspec(noinline) void FUN_00d66e60()
+void FUN_00d66e60()
 {
     void* a = DAT_01037f6c;
     void* b = DAT_01037f68;
@@ -577,7 +577,7 @@ __declspec(noinline) void FUN_00d66e60()
     DAT_0103a788 = c;
 }
 
-__declspec(noinline) void FUN_00d6a330()
+void FUN_00d6a330()
 {
     void* a = DAT_0103dd30;
     void* b = DAT_0103dd2c;
@@ -587,7 +587,7 @@ __declspec(noinline) void FUN_00d6a330()
     DAT_0103ff78 = c;
 }
 
-__declspec(noinline) void FUN_00d6d800()
+void FUN_00d6d800()
 {
     void* a = DAT_01043520;
     void* b = DAT_0104351c;
@@ -597,7 +597,7 @@ __declspec(noinline) void FUN_00d6d800()
     DAT_01045768 = c;
 }
 
-__declspec(noinline) void FUN_00d70ca0()
+void FUN_00d70ca0()
 {
     void* a = DAT_01048c68;
     void* b = DAT_01048c64;
@@ -607,7 +607,7 @@ __declspec(noinline) void FUN_00d70ca0()
     DAT_0104ae98 = c;
 }
 
-__declspec(noinline) void FUN_00d741a0()
+void FUN_00d741a0()
 {
     void* a = DAT_0104e49c;
     void* b = DAT_0104e498;
@@ -617,7 +617,7 @@ __declspec(noinline) void FUN_00d741a0()
     DAT_01050610 = c;
 }
 
-__declspec(noinline) void FUN_00d773d0()
+void FUN_00d773d0()
 {
     void* a = DAT_01053970;
     void* b = DAT_0105396c;
@@ -627,7 +627,7 @@ __declspec(noinline) void FUN_00d773d0()
     DAT_01055798 = c;
 }
 
-__declspec(noinline) void FUN_00d7a0c0()
+void FUN_00d7a0c0()
 {
     void* a = DAT_010587f8;
     void* b = DAT_010587f4;
@@ -637,7 +637,7 @@ __declspec(noinline) void FUN_00d7a0c0()
     DAT_0105a3b0 = c;
 }
 
-__declspec(noinline) void FUN_00d806b0()
+void FUN_00d806b0()
 {
     void* a = DAT_01064124;
     void* b = DAT_01064120;
@@ -648,7 +648,7 @@ __declspec(noinline) void FUN_00d806b0()
 }
 
 // pdb: `dynamic initializer for 'BSWindModifier::WindDir'' | BSWindModifier.obj | fnv360_0822_retail, objrun_open, low
-__declspec(noinline) void FUN_00d82bf0()
+void FUN_00d82bf0()
 {
     void* a = DAT_0108ec68;
     void* b = DAT_0108ec6c;

@@ -46,19 +46,19 @@ void __cdecl FUN_00d98830();
 extern void* DAT_01092704;
 void __cdecl FUN_00d98850();
 
-__declspec(noinline) void FUN_00d001b0()
+void FUN_00d001b0()
 {
     DAT_0108f3fc = DAT_00e207a8;
     FUN_00c00d1f(FUN_00d983f0);
 }
 
-__declspec(noinline) void FUN_00d01570()
+void FUN_00d01570()
 {
     DAT_01092700 = DAT_00e207a8;
     FUN_00c00d1f(FUN_00d98830);
 }
 
-__declspec(noinline) void FUN_00d01590()
+void FUN_00d01590()
 {
     DAT_01092704 = DAT_00e207a8;
     FUN_00c00d1f(FUN_00d98850);

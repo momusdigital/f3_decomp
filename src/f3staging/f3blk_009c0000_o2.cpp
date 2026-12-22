@@ -1,5 +1,3 @@
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 #include <windows.h>
 #include <windows.h>
 // src/f3staging/f3blk_009c0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
@@ -292,7 +290,7 @@ struct ObjsArg { Obj** p; };
 struct OutArg { Entry* p; };
 
 // pdb: replaceCylindersWithCapsulesInCdBodies | hkpPredGskCylinderAgent3.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) void replaceCylindersWithCapsulesInCdBodies(int* a, Rec** apRecords, ObjsArg objs, OutArg out)
+static void replaceCylindersWithCapsulesInCdBodies(int* a, Rec** apRecords, ObjsArg objs, OutArg out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -328,8 +326,8 @@ static __declspec(noinline) void replaceCylindersWithCapsulesInCdBodies(int* a, 
     }
 }
 
-volatile int g_in0;
-volatile int g_in1;
+int g_in0;
+int g_in1;
 volatile Rec* g_r;
 volatile Obj* g_o;
 volatile Entry* g_out;
@@ -2595,7 +2593,7 @@ void __cdecl FUN_00923500(void*,int,int);void __cdecl FUN_009234e0(void*,void*,i
 struct Vt {virtual void v0();virtual void v1();virtual void v2();virtual void v3(void*,void*,void*,void*);};
 struct Arr {void* data;int size;unsigned cap;};struct Data {Arr a,b,c,d;int tail;void FUN_009b2fd0();};
 struct Header {unsigned magic1,magic2;void* source;unsigned version;unsigned arg4;void* object;unsigned u18,u1c,u20,u24;unsigned guid[4];unsigned u38,u3c;};
-static __declspec(noinline) void FUN_009d7ac0(Vt* o,void* raw,void* stream,void* object){Arg*a=(Arg*)raw;Header h;FUN_00923500(&h,-1,64);h.magic1=0x57e0e057;h.magic2=0x10c0c010;h.source=a->unk00;h.version=5;*(unsigned char*)&h.guid[0]=0;FUN_009234e0(&h.arg4,&a->unk04,4);h.object=object;FUN_00923500(&h.u38,-1,8);if(a->unk0c)FUN_009233d0(h.guid,a->unk0c,16);else FUN_00a4a570(h.guid,16);Data data;data.a.data=0;data.a.size=0;data.a.cap=0x80000000;data.b.data=0;data.b.size=0;data.b.cap=0x80000000;data.c.data=0;data.c.size=0;data.c.cap=0x80000000;data.d.data=0;data.d.size=0;data.d.cap=0x80000000;data.tail=0;o->v3(stream,&h,&DAT_0116c41c,&data);data.FUN_009b2fd0();}
+static void FUN_009d7ac0(Vt* o,void* raw,void* stream,void* object){Arg*a=(Arg*)raw;Header h;FUN_00923500(&h,-1,64);h.magic1=0x57e0e057;h.magic2=0x10c0c010;h.source=a->unk00;h.version=5;*(unsigned char*)&h.guid[0]=0;FUN_009234e0(&h.arg4,&a->unk04,4);h.object=object;FUN_00923500(&h.u38,-1,8);if(a->unk0c)FUN_009233d0(h.guid,a->unk0c,16);else FUN_00a4a570(h.guid,16);Data data;data.a.data=0;data.a.size=0;data.a.cap=0x80000000;data.b.data=0;data.b.size=0;data.b.cap=0x80000000;data.c.data=0;data.c.size=0;data.c.cap=0x80000000;data.d.data=0;data.d.size=0;data.d.cap=0x80000000;data.tail=0;o->v3(stream,&h,&DAT_0116c41c,&data);data.FUN_009b2fd0();}
 
 // pdb: hkBinaryPackfileWriter::save | hkBinaryPackfileWriter.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
 int Ctx::hkBinaryPackfileWriter_save(Poly* pPoly, void* a2)
@@ -4250,7 +4248,6 @@ struct InplaceCharArray
         if ((m_capacityAndFlags & 0x80000000) == 0)
         {
             int cap = m_capacityAndFlags & 0x3fffffff;
-            _ReadWriteBarrier();
             MemAlloc* a = (MemAlloc*)TlsGetValue(DAT_010f3170);
             a->FUN_008f6d90(m_data, cap, 0x17);
         }
@@ -7648,9 +7645,7 @@ unsigned Table::FUN_009d7250(const char* name,unsigned previous){
 // @f3 0x009c9d60 (community match, verified in this file)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
-#pragma intrinsic(__rdtsc)
 extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern unsigned long hkMonitorStreamTls;
 
@@ -8103,7 +8098,7 @@ struct Holder
     hkReferencedObject* m_object;
 };
 // pdb: convertCylinderCacheToCapsuleCache | hkpPredGskCylinderAgent3.obj | fnv360_0822_debug, objrun_open, low, conflict (skyrim: restoreOriginalShapesInCdBodies)
-static __declspec(noinline) void FUN_009cb070(Holder*** slots, Holder** replacements)
+static void FUN_009cb070(Holder*** slots, Holder** replacements)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -8114,7 +8109,7 @@ static __declspec(noinline) void FUN_009cb070(Holder*** slots, Holder** replacem
         }
     }
 }
-volatile int g_in_9cb070;
+int g_in_9cb070;
 void caller_of_FUN_009cb070()
 {
     FUN_009cb070((Holder***)g_in_9cb070, (Holder**)g_in_9cb070);
@@ -14717,8 +14712,8 @@ void FUN_009c2b90(Wrap* a, Wrap* b, P2* p2, int p3, int p4, int p5)
             float vz = p.z;
             V4& o = outB[i];
             o.x = vx*A0 + vy*B0 + vz*C0 + D0;
-            o.y = vy**(const volatile float*)&c1.y + vx**(const volatile float*)&c0.y
-                + vz**(const volatile float*)&c2.y + D1;
+            o.y = vy**(const float*)&c1.y + vx**(const float*)&c0.y
+                + vz**(const float*)&c2.y + D1;
             o.z = vx*A2 + vy*B2 + vz*C2 + D2;
             o.w = 0.0f;
         } while (--i >= 0);
@@ -16827,7 +16822,7 @@ static __forceinline void transformPoints(const Transform& tr,const Vec4* in,int
     do { out[i].transformed(local,in[i]); } while (--i>=0);
 }
 // pdb: getClosestPointInternal | hkpCapsuleCapsuleAgent.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) int FUN_009c4e40(const CdBody& a,const CdBody& b,const CollisionInput& input,Contact* contact) {
+static int FUN_009c4e40(const CdBody& a,const CdBody& b,const CollisionInput& input,Contact* contact) {
     const CapsuleShape* capsA=a.getShape();
     const CapsuleShape* capsB=b.getShape();
     Vec4 ptsA[2];
@@ -16856,7 +16851,7 @@ void __cdecl FUN_00a36820(Rec9cb050* src, int c, int a);
 
 // pdb: hkPredGskAgent3::destroy | hkpPredGskAgent3.obj | fnv360_0822_debug, caller_sim, low, conflict (skyrim: resetGskManifold)
 // pdb params: entry, agentData, mgr, constraintOwner, dispatcher
-static __declspec(noinline) void FUN_009cb050(Rec9cb050* src, int c, int a, Rec9cb050* dst)
+static void FUN_009cb050(Rec9cb050* src, int c, int a, Rec9cb050* dst)
 {
     FUN_00a36820(src, c, a);
     dst->unk02 = src->unk02;
@@ -16864,8 +16859,8 @@ static __declspec(noinline) void FUN_009cb050(Rec9cb050* src, int c, int a, Rec9
 
 Rec9cb050* volatile g_src9cb050;
 Rec9cb050* volatile g_dst9cb050;
-volatile int g_c9cb050;
-volatile int g_a9cb050;
+int g_c9cb050;
+int g_a9cb050;
 
 void Caller9cb050()
 {

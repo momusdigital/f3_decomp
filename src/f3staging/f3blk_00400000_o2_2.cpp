@@ -149,7 +149,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -214,7 +214,7 @@ public:
 
     BSExtraData* GetByType(unsigned char type) const;
     bool Remove(BSExtraData* extra, bool free);
-    __declspec(noinline) BSExtraData* Add(BSExtraData* extra)
+    BSExtraData* Add(BSExtraData* extra)
     {
         g_extraListLock411080.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -281,7 +281,7 @@ public:
     volatile LONG owningThread;
     volatile LONG lockCount;
 
-    __declspec(noinline) void Lock(const char* name)
+    void Lock(const char* name)
     {
         LONG threadId = GetCurrentThreadId();
         if (owningThread == threadId)
@@ -340,7 +340,7 @@ public:
 
     BSExtraData* GetByType(unsigned char type) const;
     bool Remove(BSExtraData* extra, bool free);
-    __declspec(noinline) BSExtraData* Add(BSExtraData* extra)
+    BSExtraData* Add(BSExtraData* extra)
     {
         g_extraListLock40b330.Lock("BaseExtraList::AddExtra()");
         switch (extra->type)
@@ -417,7 +417,7 @@ namespace f3m_004098a0 {
 struct QRef {
     virtual ~QRef();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (!InterlockedDecrement(&refCount)) DeleteThis(); }
 };

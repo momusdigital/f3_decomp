@@ -240,7 +240,7 @@ class PieceAgentE49
 class PieceSourceE49 : public PieceBaseE49, public PieceAgentE49
 {
   public:
-    __declspec(noinline) hkBoolE49 FUN_00e49040(const int* piFace, int m_iEdgeNumber) const
+    hkBoolE49 FUN_00e49040(const int* piFace, int m_iEdgeNumber) const
     {
         int iWord = m_iEdgeNumber / 31;
         int iBit = m_iEdgeNumber % 31;

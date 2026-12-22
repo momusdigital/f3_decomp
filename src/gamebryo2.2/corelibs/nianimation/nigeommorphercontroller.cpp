@@ -1443,7 +1443,7 @@ void MorpherController::NiGeomMorpherController_CalculateMorphBound()
         morphBound.center = DAT_011f426c;
         morphBound.radius = 0.0f;
     }
-    volatile float radiusValue = morphBound.radius;
+    float radiusValue = morphBound.radius;
     NiBound* pBound = GetGeometry()->GetModelData()->GetBound();
     pBound->center = morphBound.center;
     pBound->radius = radiusValue;
@@ -2003,7 +2003,7 @@ struct Obj_b10413F3 : public Base_b10413F3
         *(void* volatile*)&m_pVTable = (void*)&DAT_00e2d764;
         *(void* volatile*)&m_spMorphTargetData = pkData;
         *(void* volatile*)&m_pInterpolatorItems = 0;
-        *(volatile unsigned short*)&m_uiObjectFlags = 0;
+        *(unsigned short*)&m_uiObjectFlags = 0;
         m_bUpdateEnabled = false;
         m_bUpdateNormals = false;
         m_bNeedsUpdate = false;

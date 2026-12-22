@@ -189,7 +189,7 @@ void __cdecl FUN_00a4e670(Tmp_9fa730* t, Ctx_9fa730* obj, Rec_9fa730** cur);
 using namespace f3m_009fa730;
 
 // pdb: buildJacobianFromAngFrictionAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_009fa730(Src_9fa730* src, Rec_9fa730** cur, Ctx_9fa730* obj, int a1)
+static void FUN_009fa730(Src_9fa730* src, Rec_9fa730** cur, Ctx_9fa730* obj, int a1)
 {
     if (src->m02 != 0 && src->m08 != 0.0f)
     {
@@ -209,7 +209,7 @@ static __declspec(noinline) void FUN_009fa730(Src_9fa730* src, Rec_9fa730** cur,
     p->type = 3;
     *cur = p + 1;
 }
-Src_9fa730* volatile g_src_9fa730; Rec_9fa730** volatile g_cur_9fa730; Ctx_9fa730* volatile g_obj_9fa730; volatile int g_a_9fa730;
+Src_9fa730* volatile g_src_9fa730; Rec_9fa730** volatile g_cur_9fa730; Ctx_9fa730* volatile g_obj_9fa730; int g_a_9fa730;
 void caller_of_FUN_009fa730() { FUN_009fa730(g_src_9fa730, g_cur_9fa730, g_obj_9fa730, g_a_9fa730); }
 }   // namespace f3m_009fa730
 
@@ -308,7 +308,7 @@ struct WriterArgs_9fc3a0 {
     unsigned char flag;
 };
 // pdb: hkInitHeader | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: hkSetInvMassBuildJacobian)
-static void __declspec(noinline) FUN_009fc3a0(WriterContext_9fc3a0* apWriter, float** cursor, WriterArgs_9fc3a0 args)
+static void FUN_009fc3a0(WriterContext_9fc3a0* apWriter, float** cursor, WriterArgs_9fc3a0 args)
 {
     float* record = *cursor;
     float old = *record;
@@ -4758,7 +4758,7 @@ struct ShapesSubpartEntry
 };
 
 // pdb: hkpExtendedMeshShape::calcAabbExtents | hkpExtendedMeshShape.obj | tesv_win, objopen_prop, low
-static __declspec(noinline) void FUN_009e3630(const ShapesSubpartEntry& part, SimdAabb& out)
+static void FUN_009e3630(const ShapesSubpartEntry& part, SimdAabb& out)
 {
     out.m_min.setAll(3.40282e+38f);
     out.m_max.setNeg4(out.m_min);
@@ -6509,7 +6509,7 @@ union Arg { unsigned int i; unsigned short s; unsigned char b; void* p; };
 struct Record { unsigned char type,flag; unsigned short unused,low,high; Arg data,whole; };
 extern double DAT_00e20408;
 // pdb: _hkBeginConstraints | hkpBuildJacobianFromAtoms.obj | tesv_win, objrun, medium
-static __declspec(noinline) void FUN_009fcad0(WriterContext* source,Record** cursor,WriterArgs args) {
+static void FUN_009fcad0(WriterContext* source,Record** cursor,WriterArgs args) {
     Record* record=*cursor;
     float value=*(float*)record;
     unsigned int high=source->unk54;
@@ -7434,7 +7434,7 @@ struct Constraint {
 };
 
 // pdb: setLocalTranslationsFromAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objopen_prop, low
-static __declspec(noinline) void FUN_009f82f0(const Constraint* c, Transform* outA, Transform* outB, const Pair* p) {
+static void FUN_009f82f0(const Constraint* c, Transform* outA, Transform* outB, const Pair* p) {
     p->t0->transformPos(c->pivotA, outA->c3);
     p->t1->transformPos(c->pivotB, outB->c3);
 }
@@ -7539,7 +7539,7 @@ struct unkHelper {
 
 void FUN_009e3220(unkHolder* o, int idx, int* tbl);
 
-static __declspec(noinline) void FUN_009e3540(unkBox& box, unkHelper* h, unkHolder* o)
+static void FUN_009e3540(unkBox& box, unkHelper* h, unkHolder* o)
 {
     box.v[0] = g_009e3540_init;
     box.v[1] = g_009e3540_init;
@@ -7663,7 +7663,7 @@ struct __declspec(align(16)) Sphere {
 
 inline Vec3 operator-(const hkVector4& a, const Sphere& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
 
-static __declspec(noinline) Sphere FUN_009ea460(const hkVector4& b, const hkVector4& a, float r)
+static Sphere FUN_009ea460(const hkVector4& b, const hkVector4& a, float r)
 {
     Sphere s;
     hkVector4 half = (a - b) * 0.5f;
@@ -7673,7 +7673,7 @@ static __declspec(noinline) Sphere FUN_009ea460(const hkVector4& b, const hkVect
     return s;
 }
 
-static __declspec(noinline) Sphere FUN_009ea550(const hkVector4& c, const hkVector4& b, const hkVector4& a, float r)
+static Sphere FUN_009ea550(const hkVector4& c, const hkVector4& b, const hkVector4& a, float r)
 {
     Sphere s;
     Vec3 e2 = b - c.xyz();
@@ -7692,7 +7692,7 @@ static __declspec(noinline) Sphere FUN_009ea550(const hkVector4& c, const hkVect
     return s;
 }
 
-static __declspec(noinline) Sphere FUN_009ea810(const hkVector4& d, const hkVector4& c, const hkVector4& b, const hkVector4& a, float r)
+static Sphere FUN_009ea810(const hkVector4& d, const hkVector4& c, const hkVector4& b, const hkVector4& a, float r)
 {
     Sphere s;
     Vec3 e3 = c - d.xyz();
@@ -7956,7 +7956,7 @@ using namespace S009f7bd0;
 
 extern "C" void __cdecl FUN_00a4f230(S009f7bd0_Pair* pair, int a, void* b, float dist);
 
-static __declspec(noinline) void FUN_009f7bd0(S009f7bd0_Body* self, S009f7bd0_Body* other,
+static void FUN_009f7bd0(S009f7bd0_Body* self, S009f7bd0_Body* other,
                                               S009f7bd0_Param* param, int a, void* b)
 {
     S009f7bd0_Pair pair;
@@ -7976,7 +7976,7 @@ static __declspec(noinline) void FUN_009f7bd0(S009f7bd0_Body* self, S009f7bd0_Bo
     FUN_00a4f230(&pair, a, b, param->m_radius - dist);
 }
 
-volatile int g_009f7bd0_in;
+int g_009f7bd0_in;
 void S009f7bd0_caller()
 {
     FUN_009f7bd0((S009f7bd0_Body*)g_009f7bd0_in, (S009f7bd0_Body*)g_009f7bd0_in,
@@ -8031,7 +8031,7 @@ inline void Copy(Vec4& d, const Vec4& s) { d.x = s.x; d.y = s.y; d.z = s.z; d.w 
 inline const Vec4& At(const char* base, unsigned int off) { return *(const Vec4*)(base + off); }
 
 // pdb: buildJacobianFromAngAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objrun_prop, low
-static __declspec(noinline) void FUN_009f86b0(const Info* info, int arg1, const char* base, const char* p10, int arg3)
+static void FUN_009f86b0(const Info* info, int arg1, const char* base, const char* p10, int arg3)
 {
     for (int i = info->start; i < info->start + info->count; ++i) {
         Planes planes;
@@ -8043,10 +8043,10 @@ static __declspec(noinline) void FUN_009f86b0(const Info* info, int arg1, const 
 }
 
 const Info* volatile g_info;
-volatile int g_arg1;
+int g_arg1;
 const char* volatile g_base;
 const char* volatile g_p10;
-volatile int g_arg3;
+int g_arg3;
 
 void Caller_009f86b0()
 {
@@ -8535,7 +8535,7 @@ extern hkVector4 DAT_010f3370;
 struct PulleyInfo { hkVector4 positionA, positionB, pivotA, pivotB; float ropeLength, leverage; };
 struct Work { hkVector4 unk00, unk10, unk20, dirA, dirB, unk50, unk60; float unk70, unk74, rhsFactor, massFactor; };
 // pdb: buildJacobianFromPulleyAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_009fbbc0(const PulleyAtom& atom, const hkTransform& baseA, const hkTransform& baseB, const QueryIn& in, Jacobian** cursor)
+static void FUN_009fbbc0(const PulleyAtom& atom, const hkTransform& baseA, const hkTransform& baseB, const QueryIn& in, Jacobian** cursor)
 {
     int e0 = in.unk00;
     int e1 = in.unk04;
@@ -8742,7 +8742,7 @@ static inline float S009e93b0_dotY(const S009e93b0_Vec4& r, const S009e93b0_Vec4
     return y + x + z;
 }
 
-static __declspec(noinline) void FUN_009e93b0(const char* verts, const S009e93b0_Mat* m, int numVerts, int stride, S009e93b0_Vec4* __restrict halfExt, S009e93b0_Vec4* center)
+static void FUN_009e93b0(const char* verts, const S009e93b0_Mat* m, int numVerts, int stride, S009e93b0_Vec4* __restrict halfExt, S009e93b0_Vec4* center)
 {
     S009e93b0_Vec4 minV;
     S009e93b0_Vec4 maxV;
@@ -8796,8 +8796,8 @@ static __declspec(noinline) void FUN_009e93b0(const char* verts, const S009e93b0
     center->w += m->r2.w * c.z;
 }
 
-volatile int g009e93b0_n;
-volatile int g009e93b0_s;
+int g009e93b0_n;
+int g009e93b0_s;
 const char* volatile g009e93b0_v;
 S009e93b0_Mat* volatile g009e93b0_m;
 S009e93b0_Vec4* volatile g009e93b0_c;
@@ -8976,7 +8976,7 @@ static __forceinline int Impl(const Rec* rec, Out* out, AObj* a, const Vec4& u, 
     return 0;
 }
 // pdb: buildJacobianFromConeLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) int FUN_009fa300(AObj* a, const Vec4* B, const Vec4* C, const Rec* rec, Out* out)
+static int FUN_009fa300(AObj* a, const Vec4* B, const Vec4* C, const Rec* rec, Out* out)
 {
     const Vec4& v = B[rec->iB];
     return Impl(rec, out, a, C[rec->iC], v);
@@ -9821,7 +9821,7 @@ struct S9e4ef0_Heap
 
 extern S9e4ef0_Heap* (__stdcall* DAT_00d9b080)(unsigned int owner);
 
-static __declspec(noinline) void FUN_009e3630(S9e4ef0_Aabb* out, S9e4ef0_List* list)
+static void FUN_009e3630(S9e4ef0_Aabb* out, S9e4ef0_List* list)
 {
     out->min[0] = out->min[1] = out->min[2] = out->min[3] = DAT_00de6e60;
     out->max[0] = DAT_00de731c;
@@ -10271,7 +10271,7 @@ struct Vector {
 
 // Fake match: static/noinline and the emission caller below recover the private register ABI.
 // pdb: takeStepAxes | hkGeometryUtility.obj | tesv_win, objrun_prop, low
-static __declspec(noinline) void FUN_009e9c60(const Step9c60::Vector* source, Step9c60::Vector* delta, float step, Step9c60::Vector* output)
+static void FUN_009e9c60(const Step9c60::Vector* source, Step9c60::Vector* delta, float step, Step9c60::Vector* output)
 {
     for (int index = 0; index < 2; ++index) {
         output[index] = source[index];
@@ -10292,7 +10292,7 @@ static __declspec(noinline) void FUN_009e9c60(const Step9c60::Vector* source, St
 const Step9c60::Vector* volatile g_source9c60;
 Step9c60::Vector* volatile g_delta9c60;
 Step9c60::Vector* volatile g_output9c60;
-volatile float g_step9c60;
+float g_step9c60;
 void caller_of_9c60() { FUN_009e9c60(g_source9c60, g_delta9c60, g_step9c60, g_output9c60); }
 }   // namespace f3m_009e9c60
 
@@ -10652,7 +10652,7 @@ struct Bodies {
 };
 
 // pdb: setLocalTransformsFromAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objopen_prop, low
-static __declspec(noinline) void FUN_009f80d0(hkTransform* outA, const Atom* atom, const Bodies* bodies, hkTransform* outB)
+static void FUN_009f80d0(hkTransform* outA, const Atom* atom, const Bodies* bodies, hkTransform* outB)
 {
     outA->setMul(*bodies->m_transformA, atom->m_transformA);
     outB->setMul(*bodies->m_transformB, atom->m_transformB);
@@ -10796,7 +10796,7 @@ static __forceinline void rotateNegToCore(const hkpVelocityAccumulator* m, const
 }
 
 // pdb: _hk1dAngularVelocityMotorBeginJacobian | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_009f9370(const hkVector4& directionOfConstraint, const hkpConstraintQueryIn& in, hkp2AngJacobian* jac, hkp1dBilateralConstraintStatus& statusOut)
+static void FUN_009f9370(const hkVector4& directionOfConstraint, const hkpConstraintQueryIn& in, hkp2AngJacobian* jac, hkp1dBilateralConstraintStatus& statusOut)
 {
     const hkVector4& dir = directionOfConstraint;
     const hkpVelocityAccumulator* mB = in.m_bodyB;
@@ -11478,7 +11478,7 @@ static __forceinline void buildRows(const S9fb4b0_Work& w, S9fb4b0_Jac* jac)
 // "Inputs in registers"). __restrict on the output lets the cursor store be scheduled into the final float code
 // as in the original; without it only that store moves (a guess at the source).
 // pdb: hkPulleyConstraintBuildJacobian | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_009fb4b0(const S9fb4b0_Info* info, const S9fb4b0_In* in, S9fb4b0_Out* __restrict out)
+static void FUN_009fb4b0(const S9fb4b0_Info* info, const S9fb4b0_In* in, S9fb4b0_Out* __restrict out)
 {
     S9fb4b0_Body* bodyA = in->m_bodyA;
     S9fb4b0_Body* bodyB = in->m_bodyB;
@@ -15063,7 +15063,7 @@ struct Out;
 struct Ctx;
 void __cdecl FUN_00a4f7f0(const Query* query, Ctx* ctx, Out* out);
 // pdb: buildJacobianFromLinSoftAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_009f9d90(const Info* info, Ctx* ctx, Out* out, Shape* shape, Shape* other)
+static void FUN_009f9d90(const Info* info, Ctx* ctx, Out* out, Shape* shape, Shape* other)
 {
     Query q;
     q.a = other->vertices[3];
@@ -15619,7 +15619,7 @@ struct QuadDst {
 }
 
 // pdb: setLocalRotationsFromAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objopen_prop, low
-static __declspec(noinline) void FUN_009f83f0(w9f83f0::RotPairSrc* src,
+static void FUN_009f83f0(w9f83f0::RotPairSrc* src,
                                              w9f83f0::TwoRotHolder* holder,
                                              w9f83f0::QuadDst* dst0,
                                              w9f83f0::QuadDst* dst1)
@@ -16590,7 +16590,7 @@ struct Transform { Vector4 rotation[3]; Vector4 translation; };
 struct Triangle { Vector4 v[3]; };
 struct Key { unsigned char a, b, c; };
 void __cdecl FUN_00a4ebf0(Triangle* t, int a, int b);
-static void __declspec(noinline) FUN_009f7d40(const Transform& a, const Transform& b, const Key* key, int p2, int p3)
+static void FUN_009f7d40(const Transform& a, const Transform& b, const Key* key, int p2, int p3)
 {
     Triangle t;
     t.v[0] = a.translation;
@@ -16667,7 +16667,7 @@ struct __declspec(align(16)) Vec {
     }
 };
 
-static __declspec(noinline) void FUN_009e93b0(const float* data, int count, int stride,
+static void FUN_009e93b0(const float* data, int count, int stride,
                                            Vec& size, const Vec* basis, Vec& center)
 {
     Vec lo, hi;
@@ -16700,7 +16700,7 @@ static __declspec(noinline) void FUN_009e93b0(const float* data, int count, int 
     }
 }
 
-static __declspec(noinline) float FUN_009e97e0(const float* data, int count, int stride, const Vec* p)
+static float FUN_009e97e0(const float* data, int count, int stride, const Vec* p)
 {
     Vec axes[3];
     axes[0] = p[0];
@@ -16717,7 +16717,7 @@ static __declspec(noinline) float FUN_009e97e0(const float* data, int count, int
 }
 
 // pdb: getVolumeGradient | hkGeometryUtility.obj | tesv_win, objrun_prop, low
-static __declspec(noinline) void FUN_009e9a70(const float* data, int count, int stride, const Vec* p, float d, Vec* out)
+static void FUN_009e9a70(const float* data, int count, int stride, const Vec* p, float d, Vec* out)
 {
     Vec t[3];
     t[0] = p[0];
@@ -16745,7 +16745,7 @@ static __declspec(noinline) void FUN_009e9a70(const float* data, int count, int 
 }
 
 // Fake match: this caller keeps the static function emitted with its private convention.
-volatile int input;
+int input;
 void caller() {
     FUN_009e9a70((const float*)input, input, input, (const Vec*)input, (float)input, (Vec*)input);
 }
@@ -17244,7 +17244,7 @@ void __cdecl FUN_009fccc0(const S009fc620_Atom* atoms, int sizeOfAllAtoms, const
 
 using namespace w533_hk;
 
-static __declspec(noinline) void FUN_009fc620(const S009fc620_MassChangerAtom* atom, const S009fc620_QueryIn& in, S009fc620_QueryOut& out)
+static void FUN_009fc620(const S009fc620_MassChangerAtom* atom, const S009fc620_QueryIn& in, S009fc620_QueryOut& out)
 {
 	S009fc620_QueryIn newIn = in;
 	hkReal factorA = atom->m_factorA;
@@ -17287,7 +17287,7 @@ static __declspec(noinline) void FUN_009fc620(const S009fc620_MassChangerAtom* a
 	FUN_00a4e360(origInvMassA, origInvMassB, out);
 }
 
-volatile int g_S009fc620_in;
+int g_S009fc620_in;
 void S009fc620_caller(const S009fc620_QueryIn& in, S009fc620_QueryOut& out)
 {
 	FUN_009fc620((const S009fc620_MassChangerAtom*)g_S009fc620_in, in, out);
@@ -17407,7 +17407,7 @@ void __cdecl FUN_009fccc0(const Atom* atoms, int sizeOfAllAtoms, const QueryIn& 
 
 using namespace n9fc3e0;
 
-static __declspec(noinline) void FUN_009fc3e0(const ModifierAtom* atom, const QueryIn& in, QueryOut& out)
+static void FUN_009fc3e0(const ModifierAtom* atom, const QueryIn& in, QueryOut& out)
 {
 	out.m_jacobianSchemas = out.m_jacobianSchemas - 16;
 	const hkReal tau = atom->m_tau;
@@ -17446,7 +17446,7 @@ static __declspec(noinline) void FUN_009fc3e0(const ModifierAtom* atom, const Qu
 	}
 }
 
-volatile int g_009fc3e0_atom;
+int g_009fc3e0_atom;
 void Caller009fc3e0(const QueryIn& in, QueryOut& out)
 {
 	FUN_009fc3e0((const ModifierAtom*)g_009fc3e0_atom, in, out);

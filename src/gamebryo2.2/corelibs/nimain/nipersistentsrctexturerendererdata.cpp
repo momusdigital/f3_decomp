@@ -879,7 +879,7 @@ struct NiRefObject
 {
     virtual void Unknown() throw();
     virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void Release() throw()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)

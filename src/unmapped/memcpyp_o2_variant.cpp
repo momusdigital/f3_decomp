@@ -7,7 +7,7 @@ struct Item
 {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long references;
+    long references;
 };
 
 struct Owner

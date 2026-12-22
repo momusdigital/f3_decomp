@@ -7,7 +7,7 @@ struct NiRefObject
 {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     NiRefObject() : refCount(0)
     {}
     static void* operator new(unsigned int size);

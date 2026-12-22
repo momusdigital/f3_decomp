@@ -6575,7 +6575,6 @@ void Owner144::FUN_00517160(unsigned int length,const void* source){
 
 // @f3 0x0050d2c0 (community match, verified in this file)
 #include <string.h>
-#pragma intrinsic(memcmp)
 namespace f3m_0050d2c0 {
 struct Owner158{
  unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
@@ -7977,7 +7976,7 @@ struct LinkNode_519260 {
     void FUN_0061c430(FUN_00518e30** p);
 };
 
-__declspec(noinline) void LinkNode_519260::FUN_0061c430(FUN_00518e30** p)
+void LinkNode_519260::FUN_0061c430(FUN_00518e30** p)
 {
     FUN_00518e30* value = *p;
     if (!value) return;
@@ -9490,7 +9489,7 @@ struct Node500cb0 : Node358 {
     void TESWeatherList_CopyComponent(Node358* src, char flag);
 };
 
-__declspec(noinline) void Node500cb0::FUN_0061c430(Item500cb0*& item)
+void Node500cb0::FUN_0061c430(Item500cb0*& item)
 {
     Node358* node = this;
     while (node->next) node = node->next;
@@ -9536,8 +9535,8 @@ struct Shader447 {
     int unk14;
     int unk18;
     Shader447Sub* unk1C[12];
-    __declspec(noinline) void FUN_00b874f0();
-    __declspec(noinline) void InitPasses();
+    void FUN_00b874f0();
+    void InitPasses();
     void FUN_00509a50();
 };
 
@@ -29676,7 +29675,7 @@ struct Named {int unk00;const char* name;};
 inline const char* Name(Actor* actor){Named* named=(Named*)FUN_00c0050a(actor,0,DAT_00f46078,DAT_00f46134,0);if(named && named->name)return named->name;return DAT_00db3438;}
 // pdb: Script::IsRunningConditionFunction | TESConditionFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_IsRunningConditionFunction(Actor* actor,int,int,double* out){*out=0.0;Actor* selected=0;if(actor && actor->Valid())selected=actor;if(selected->FUN_006f58d0())*out=1.0;
- unsigned int index=*(volatile unsigned int*)&DAT_01179af4;_ReadWriteBarrier();void** slots=(void**)__readfsdword(0x2c);
+ unsigned int index=*(volatile unsigned int*)&DAT_01179af4;void** slots=(void**)__readfsdword(0x2c);
  if(((unsigned char*)slots[index])[0x250]){if(*out!=0.0)FUN_006195d0(DAT_00dd3594,Name(selected));else FUN_006195d0(DAT_00dd3580,Name(selected));}return true;}
 }
 
@@ -32867,7 +32866,7 @@ struct Map {
  virtual ~Map();virtual unsigned int Hash(BGSImpactData*);unsigned int capacity;void** buckets;unsigned int count;
  unsigned int Count(){return count;}
  void* GetFirstPos(){for(unsigned int i=0;i<capacity;i++){if(buckets[i])return buckets[i];}return 0;}
- __declspec(noinline) void FUN_0089a5d0(void*& pos,BGSImpactData*& oldValue,BGSImpactData*& newValue){
+ void FUN_0089a5d0(void*& pos,BGSImpactData*& oldValue,BGSImpactData*& newValue){
  MapEntry* entry=(MapEntry*)pos;oldValue=entry->oldImpact;newValue=entry->newImpact;
  if(entry->next){pos=entry->next;return;}
  for(unsigned int b=Hash(entry->oldImpact)+1;b<capacity;b++){if(buckets[b]){pos=buckets[b];return;}}
@@ -33062,7 +33061,7 @@ struct Node_518470 {
 // Bodies visible to the optimizer, as in the original translation unit: the
 // new item pointer stays in a register and its stack home is written only
 // where the call needs it.
-__declspec(noinline) void Node_518470::FUN_0061c430(Item_518470** value)
+void Node_518470::FUN_0061c430(Item_518470** value)
 {
     Item_518470* v = *value;
     if (!v)
@@ -33084,7 +33083,7 @@ __declspec(noinline) void Node_518470::FUN_0061c430(Item_518470** value)
     }
 }
 
-__declspec(noinline) void Node_518470::FUN_0049fac0(Item_518470** value)
+void Node_518470::FUN_0049fac0(Item_518470** value)
 {
     Item_518470* v = *value;
     if (!v)
@@ -34519,7 +34518,7 @@ struct Name95 { char* data; unsigned short length; unsigned short capacity; bool
 struct Queue95 {
  void* item; Queue95* next;
  void Insert(Line95* line);
- __declspec(noinline) void FUN_0061c430(Line95** line) { if (*line) Insert(*line); }
+ void FUN_0061c430(Line95** line) { if (*line) Insert(*line); }
 };
 struct Compile95 {
  const char* input; unsigned int offset; int compiler; Name95 name; int error; int unk18; unsigned int line;
@@ -34686,7 +34685,7 @@ struct RefList {
     void FUN_0061c430(ScriptReferencedObject* const& value);
 };
 
-__declspec(noinline) void RefList::FUN_0061c430(ScriptReferencedObject* const& value)
+void RefList::FUN_0061c430(ScriptReferencedObject* const& value)
 {
     ScriptReferencedObject* item = value;
     if (!item) return;
@@ -35320,7 +35319,7 @@ struct ButtonList300 {
     ButtonList300* next;
     void FUN_0061c430(PerkButtonEntry300* const& entry);
 };
-__declspec(noinline) void ButtonList300::FUN_0061c430(PerkButtonEntry300* const& entry)
+void ButtonList300::FUN_0061c430(PerkButtonEntry300* const& entry)
 {
     PerkButtonEntry300* value = entry;
     if (!value) return;
@@ -36150,7 +36149,7 @@ class RefObj {
 public:
     virtual void Destroy(bool flag);
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRef() { InterlockedIncrement(&refCount); }
     void DecRef() { if (!InterlockedDecrement(&refCount)) DeleteThis(); }
 };
@@ -37358,7 +37357,7 @@ struct Owner {
 // pdb: TESLoadScreen::CanDisplayForForm | TESLoadScreen.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apLoadingForm
 bool Owner::FUN_00516010(Form* form) {
-    volatile bool result = false;
+    bool result = false;
     unsigned int formID;
     unsigned int worldID;
     unsigned int coords;
@@ -37864,7 +37863,7 @@ void* __cdecl FUN_0089eb90(unsigned int bytes);
 struct Ref78 {
     virtual void v0();
     virtual void Destroy();
-    volatile long refCount04;
+    long refCount04;
     int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c;
     int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34;
     int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c;
@@ -40744,7 +40743,6 @@ bool __cdecl ScriptCompiler_StandardCompile(unsigned short count, const N51af10:
 
 // @f3 0x00502d60 (community match, verified in this file)
 #include <stdlib.h>
-#pragma intrinsic(_byteswap_ulong)
 namespace f3m_00502d60 {
 namespace f3m_00502d60 {
 struct Word { union { float value; unsigned long bits; }; };
@@ -45242,7 +45240,7 @@ struct List {
     List():item(0),next(0) {}
     static void* operator new(unsigned size) throw() {return DAT_01090a78.FUN_0086b930(size);}
     static void operator delete(void* memory) throw() {DAT_01090a78.FUN_0086ba60(memory);}
-    __declspec(noinline) void FUN_0049fac0(Reference* const& value) {
+    void FUN_0049fac0(Reference* const& value) {
         Reference* v=value;
         if(!v) return;
         if(item) {
@@ -45261,7 +45259,7 @@ struct Map {
     unsigned bucketCount;
     MapEntry** buckets;
     unsigned count;
-    __declspec(noinline) bool FUN_00bea7b0(unsigned key,List*& value) const {
+    bool FUN_00bea7b0(unsigned key,List*& value) const {
         MapEntry* entry=buckets[Hash(key)];
         while(entry) {
             if(Equal(key,entry->key)) {value=entry->value;return true;}
@@ -48198,7 +48196,7 @@ bool __cdecl Script_GetValue(double* out,const char* data,unsigned* pos,Obj* own
   if(tag=='X') goto command_path;
   Obj* refowner=reference->object;
   // Fake match: the barrier prevents merging this list store with the fallback result store.
-  if(refowner && refowner->type==0x47) {list=refowner->list; _ReadWriteBarrier();}
+  if(refowner && refowner->type==0x47) {list=refowner->list; }
   else if((refowner=asRef(refowner))!=0) {
    if(refowner->extra.FUN_0040bd70()) {
     Ref* extra=refowner->extra.FUN_0040bd70();
@@ -48547,7 +48545,7 @@ struct Map
     unsigned int hashSize04;
     MapItem** hashTable08;
     unsigned int count0C;
-    __declspec(noinline) bool FUN_00bea7b0(File* key, OffsetData*& value) const
+    bool FUN_00bea7b0(File* key, OffsetData*& value) const
     {
         unsigned int index = KeyToHashIndex(key);
         MapItem* item = hashTable08[index];
@@ -48562,7 +48560,7 @@ struct Map
         }
         return false;
     }
-    __declspec(noinline) void FUN_00880f70(File* key, OffsetData* value)
+    void FUN_00880f70(File* key, OffsetData* value)
     {
         unsigned int index = KeyToHashIndex(key);
         MapItem* item = hashTable08[index];
@@ -48910,7 +48908,7 @@ struct VariableList {
     void FUN_0061c430(Variable** element);
 };
 
-__declspec(noinline) void VariableList::FUN_0061c430(Variable** element)
+void VariableList::FUN_0061c430(Variable** element)
 {
     if (*element)
     {
@@ -48994,7 +48992,7 @@ unsigned char __cdecl FUN_00519d00(const char* name);
 bool __cdecl ScriptCompiler_CheckParentheses(const char* input, unsigned offset);
 // Skips tabs, spaces and commas. Defined earlier in the same source file, so its body is visible here:
 // the compiler then knows &offset does not escape, which decides how the small locals share stack slots.
-__declspec(noinline) void __cdecl FUN_00519c90(const char* input, unsigned* offset)
+void __cdecl FUN_00519c90(const char* input, unsigned* offset)
 {
     while (input[*offset] == '\t' || input[*offset] == ' ' || input[*offset] == ',')
         ++*offset;
@@ -49404,7 +49402,7 @@ struct Expr50d7f0 {
 
 // FUN_0050d490 (the tokenizer) is defined earlier in the same source file; its body is visible here, so the
 // out-parameter `parsed` does not escape and is held in a register between calls.
-__declspec(noinline) int Expr50d7f0::FUN_0050d490(char** cursor,char* output,int* type,bool countSpace,int* count) {
+int Expr50d7f0::FUN_0050d490(char** cursor,char* output,int* type,bool countSpace,int* count) {
  char* p=*cursor; char* out=output; bool operand=true; *type=16;
  while(*p && *p<33) {++p;if(countSpace && count)++*count;}
  while(*p) {
@@ -51187,7 +51185,7 @@ struct GenList {
     static void* operator new(unsigned bytes) { return GrassHeap().FUN_0086b930(bytes); }
     static void operator delete(void* p) { GrassHeap().FUN_0086ba60(p); }
 };
-__declspec(noinline) void GenList::FUN_0049fac0(GenGrass* const& value)
+void GenList::FUN_0049fac0(GenGrass* const& value)
 {
     if (!value)
         return;

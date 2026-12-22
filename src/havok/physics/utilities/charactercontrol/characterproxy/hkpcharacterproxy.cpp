@@ -1458,7 +1458,7 @@ struct ContactBuffer {
     unsigned int capacityFlags;
 };
 
-volatile unsigned g_i; ContactBuffer* volatile g_b; volatile float g_d; const __m128* volatile g_p; volatile int g_o;
+unsigned g_i; ContactBuffer* volatile g_b; float g_d; const __m128* volatile g_p; int g_o;
 
 extern "C" void _mm_store_ps(float*, __m128);
 

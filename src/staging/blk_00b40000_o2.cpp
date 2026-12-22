@@ -730,7 +730,7 @@ struct FUN_00b7c000_Base
 // below the vtable store, exactly as in the original.
 struct FUN_00b57f90 : public FUN_00b7c000_Base
 {
-    volatile int m_i31;
+    int m_i31;
     volatile int m_i32;
     virtual void FUN_00b7c000_v();
     virtual void FUN_00b7c002_v();
@@ -1012,7 +1012,7 @@ struct ReferenceObject
 {
     virtual void RetainUnused();
     virtual void Destroy();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -2056,7 +2056,7 @@ NiObjectB587* __cdecl FindNamedB587(void* pvMap, const char* pcKey);
 class NiTStringPointerMapB587
 {
   public:
-    __declspec(noinline) bool GetAt(const char* pcKey, NiPointerB587<NiObjectB587>& spValue)
+    bool GetAt(const char* pcKey, NiPointerB587<NiObjectB587>& spValue)
     {
         NiObjectB587* pkObject = FindNamedB587(this, pcKey);
         if (!pkObject)
@@ -2941,7 +2941,7 @@ struct Pending
         return data;
     }
 };
-__declspec(noinline) Link* LinkAllocator::AddHead()
+Link* LinkAllocator::AddHead()
 {
     g_011c5f80.Lock(0);
     if (!DAT_011c5f58)
@@ -2954,7 +2954,7 @@ __declspec(noinline) Link* LinkAllocator::AddHead()
     g_011c5f80.Unlock();
     return n;
 }
-__declspec(noinline) void Pending::FUN_00b71300() throw()
+void Pending::FUN_00b71300() throw()
 {
     Link* n = head;
     while (n)
@@ -3414,7 +3414,7 @@ struct VisibilityQueue
         return data;
     }
 };
-__declspec(noinline) void VisibilityQueue::FUN_00bd12d0() throw()
+void VisibilityQueue::FUN_00bd12d0() throw()
 {
     Link* n = head;
     while (n) {

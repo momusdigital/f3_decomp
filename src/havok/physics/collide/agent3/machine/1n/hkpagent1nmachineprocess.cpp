@@ -27,7 +27,7 @@ struct Updater
 // Copies src into dest, calling self->update and other->update for each changed component and storing results in out1 and out2.
 // @fnv 0x00da4a50
 // pdb: extractChildShapes | hkpAgent1nMachineProcess.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00da4a50(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y,
+static void FUN_00da4a50(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y,
                                               Out* out2, Out* out1)
 {
     Out** ppOut1 = &out1;
@@ -54,7 +54,7 @@ void S00da4a50_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* oth
 }
 
 // @fnv 0x00da4960
-static __declspec(noinline) int FUN_00da4960(int savedValue, Out* out, Updater* obj, int value)
+static int FUN_00da4960(int savedValue, Out* out, Updater* obj, int value)
 {
     int result = obj->update(savedValue, value);
     out->res = result;
@@ -71,7 +71,6 @@ void callProbe()
     probeSink = FUN_00da4960(probeSaved, probeOut, probeObj, probeValue);
 }
 
-extern "C" void _ReadWriteBarrier();
 struct DaPair
 {
     void* a;
@@ -156,7 +155,7 @@ struct Recv {
 void* __cdecl hkSweptTransformUtil_lerp2(void*, float, void*);
 }
 // pdb: hkpProcessCollisionData::ToiInfo::flip | hkpBvTreeStreamAgent.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: hkAgent1nMachine_initInputAtTime)
-static __declspec(noinline) void FUN_00da49b0(DaDest* dest, DaSource* source_, void* p)
+static void FUN_00da49b0(DaDest* dest, DaSource* source_, void* p)
 {
     using namespace wa2b820;
     Src* source = (Src*)source_;
@@ -179,11 +178,9 @@ static __declspec(noinline) void FUN_00da49b0(DaDest* dest, DaSource* source_, v
     dest->unk08 = first;
     if (node)
     {
-        _ReadWriteBarrier();
         node->unk0c = source->unk04;
         node->unk08 = p;
     }
-    _ReadWriteBarrier();
     ((Recv*)((char*)result + 0x10))->FUN_00925300(first, p);
 }
 

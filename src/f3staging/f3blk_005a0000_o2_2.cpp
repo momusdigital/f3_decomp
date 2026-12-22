@@ -273,7 +273,7 @@ void Array5b8620::FUN_005b8620(unsigned amount,unsigned copyCount) {
 namespace f3m_005a22f0 {
 namespace Release160{
 struct Heap160{void FUN_0086ba60(void*);};extern Heap160 DAT_01090a78;
-struct Owner160{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14;volatile long references;void FUN_005a2110();void FUN_005a22f0();};
+struct Owner160{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14;long references;void FUN_005a2110();void FUN_005a22f0();};
 // pdb: ActorCause::DecRefCount | ActorCause.obj | fnv360_0721_beta, call_gap, low, conflict (bridge: NiPointer<ActorCause>::operator=)
 void Owner160::FUN_005a22f0(){if(!InterlockedDecrement(&references)&&this){FUN_005a2110();DAT_01090a78.FUN_0086ba60(this);}}
 }
@@ -299,7 +299,7 @@ public:
     unsigned int value0C;
     float value10;
     unsigned char flag14;
-    __declspec(noinline) FUN_005af350(unsigned int first, float second);
+    FUN_005af350(unsigned int first, float second);
 };
 
 class FUN_005aff50 : public FUN_005af350 {
@@ -736,7 +736,7 @@ struct MultiSphereInfo {
 };
 struct Shape : HeapObject {
     virtual void v00();
-    volatile long refCount;
+    long refCount;
     void* nativeShape;
     unsigned int unk0c,unk10;
 };
@@ -748,7 +748,7 @@ struct FUN_0059f900 : Shape {FUN_0059f900(MultiSphereInfo& info);};
 static __forceinline void* NativeShape(Shape* shape) {return shape?shape->nativeShape:0;}
 struct Body : HeapObject {
     virtual void v00();
-    volatile long refCount;
+    long refCount;
     unsigned int unk08,unk0c,unk10,unk14;
 };
 struct FUN_004e64b0 : Body {FUN_004e64b0(BodyInfo& info);};

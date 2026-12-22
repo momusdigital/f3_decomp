@@ -2950,7 +2950,7 @@ namespace f3m_0046c560 {
 struct RefObj {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 struct RefPtr {
     RefObj* obj;
@@ -4823,7 +4823,7 @@ void __cdecl TESObjectREFR_AddAddonNodes(void* value);
 void __cdecl BipedAnim_AddAddonNodes(FUN_004708d0_Obj* obj, void* value) {
     FUN_004708d0_Extra* extra = obj->FUN_00824a50(DAT_01202ddc);
     if (extra != 0) {
-        unsigned int flags = *(volatile unsigned int*)&extra->unk0C;
+        unsigned int flags = *(unsigned int*)&extra->unk0C;
         flags >>= 4;
         if ((unsigned char)flags & 1) {
             TESObjectREFR_AddAddonNodes(value);
@@ -5341,10 +5341,10 @@ public:
     Derived46c(const volatile Vec3_46c& v, float f)
     {
         unk18 = f;
-        *(unsigned int*)&unk0C = *(const volatile unsigned int*)&v.x;
-        *(unsigned int*)&unk10 = *(const volatile unsigned int*)&v.y;
+        *(unsigned int*)&unk0C = *(const unsigned int*)&v.x;
+        *(unsigned int*)&unk10 = *(const unsigned int*)&v.y;
         *(int*)this = (int)&DAT_00dbed9c;
-        *(unsigned int*)&unk14 = *(const volatile unsigned int*)&v.z;
+        *(unsigned int*)&unk14 = *(const unsigned int*)&v.z;
     }
     static void* operator new(size_t bytes) { return FUN_0089eb90(bytes); }
     static void operator delete(void* memory) { FUN_0089ec10(memory); }
@@ -5810,7 +5810,7 @@ namespace f3m_0046c490 {
 struct RefObj {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (!InterlockedDecrement(&refCount)) DeleteThis(); }
 };
@@ -6160,17 +6160,17 @@ struct Cls_477a90 {
     int unk08;
     int unk0C;
     volatile float unk10;
-    volatile float unk14;
-    volatile float unk18;
-    volatile float unk1C;
-    volatile float unk20;
-    volatile float unk24;
-    volatile float unk28;
-    volatile float unk2C;
-    volatile float unk30;
-    volatile float unk34;
-    volatile float unk38;
-    volatile float unk3C;
+    float unk14;
+    float unk18;
+    float unk1C;
+    float unk20;
+    float unk24;
+    float unk28;
+    float unk2C;
+    float unk30;
+    float unk34;
+    float unk38;
+    float unk3C;
     Cls_477a90* FUN_00477a90();
 };
 
@@ -6472,7 +6472,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct RefObj {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 struct RefPtr {
@@ -9363,7 +9363,7 @@ public:
     virtual void DeleteThis();
     virtual void Slot08();
     virtual void* AsNode();
-    volatile long references;
+    long references;
     const char* name;
     const char* GetName() const { return name; }
     __forceinline void IncRef() { volatile long* p = &references; InterlockedIncrement(p); }
@@ -12254,7 +12254,7 @@ struct GridBase {virtual void v0();int centerX,centerY;unsigned int dimension;Sl
 struct Point {float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}};
 struct Object;
 struct ObjectTable {void* slot00;void (__thiscall* destroy)(Object*);};
-struct Object {ObjectTable* vtable;volatile long references;};
+struct Object {ObjectTable* vtable;long references;};
 struct Ref {
     Object* object;Ref():object(0){}~Ref();
     Ref& operator=(Object* next){
@@ -12345,7 +12345,7 @@ struct FixedStr {
 struct FUN_00ad2a40 {
     virtual void unk00();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
     int u08, u0c, u10, u14, u18, u1c, u20, u24, u28, u2c, u30, u34, u38, u3c;
     int u40, u44, u48, u4c, u50, u54, u58, u5c, u60, u64, u68, u6c, u70, u74, u78, u7c;
     int u80, u84, u88, u8c, u90, u94, u98, u9c, ua0, ua4, ua8, uac, ub0, ub4, ub8, ubc;
@@ -12414,7 +12414,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct RefObj46a9 {
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 struct RefPtr46a9 {
@@ -12469,7 +12469,6 @@ FUN_0046a9a0::~FUN_0046a9a0()
         ReleaseVal46a9(DAT_0106dfbc);
         DAT_0106dfbc = 0;
     }
-    _ReadWriteBarrier();
     a8.~FUN_00abb340();
     a14.~FUN_00bd12d0();
     a20.Reset();
@@ -14947,7 +14946,7 @@ void* __cdecl FUN_0089eb90(unsigned int bytes);
 struct RefObject {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRef() { InterlockedIncrement(&refCount); }
     void DecRef() { if (!InterlockedDecrement(&refCount)) DeleteThis(); }
 };
@@ -16255,7 +16254,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct RefObject {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 template <class T> struct RefPtr {
     T* m_pObject;
@@ -16446,7 +16445,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct Model {
     virtual ~Model();
     int unk04;
-    volatile long refCount;
+    long refCount;
     void IncRef() { InterlockedIncrement(&refCount); }
     void DecRef()
     {
@@ -16580,7 +16579,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct Task1236 {
     virtual void v00();
     virtual void Destroy();
-    volatile long count;
+    long count;
     int state;
     int unk0C;
     void* data;
@@ -17150,7 +17149,7 @@ struct NiPoint3
 };
 
 // 0x468d00: NiPoint3::Unitize, same file.
-__declspec(noinline) void NiPoint3::Unitize()
+void NiPoint3::Unitize()
 {
     float len = Length();
     if (len > 1e-06f)
@@ -17169,7 +17168,7 @@ __declspec(noinline) void NiPoint3::Unitize()
 }
 
 // 0x468cd0: scalar times point, same file.
-__declspec(noinline) inline NiPoint3 __cdecl ScalePoint(float s, const NiPoint3& p)
+inline NiPoint3 __cdecl ScalePoint(float s, const NiPoint3& p)
 {
     return NiPoint3(p.x * s, p.y * s, p.z * s);
 }
@@ -20927,7 +20926,7 @@ class NiTexture {
 public:
     virtual void v00();
     virtual void DeleteThis();                        // vtbl+4
-    volatile long m_uiRefCount;                       // +4
+    long m_uiRefCount;                       // +4
     void DecRefCount()
     {
         if (!::InterlockedDecrement(&m_uiRefCount))
@@ -21475,7 +21474,7 @@ struct ZObj {
     virtual void DeleteThis();
     virtual void v08();
     virtual int v0C();
-    volatile long refCount;
+    long refCount;
     int unk08;
     int unk0C;
     int unk10;
@@ -22330,7 +22329,7 @@ struct S460660_Pt3 { float x, y, z; };
 struct S460660_Ref {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount() { if (::InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
@@ -23146,7 +23145,7 @@ namespace f3m_0047b810 {
 namespace Set47b810 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-struct Ref {virtual void v00();virtual void destroy();volatile long refs;};
+struct Ref {virtual void v00();virtual void destroy();long refs;};
 struct Object {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;
  int unk30,unk34,status,unk3c,unk40,unk44,unk48,unk4c,unk50,unk54,unk58,unk5c;
@@ -23412,7 +23411,7 @@ struct __declspec(align(16)) Query {
     Query* FUN_00468f40();
 };
 
-__declspec(noinline) Query* Query::FUN_00468f40()
+Query* Query::FUN_00468f40()
 {
     flag20 = 0;
     filter = 0;
@@ -23480,7 +23479,7 @@ struct Matrix{virtual void v0();virtual void v4();virtual void v8();virtual void
 namespace f3m_0046db30 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace Construct358 {
-struct Ref{virtual void v0();virtual void destroy();volatile long refs;void release(){if(!::InterlockedDecrement(&refs))destroy();}};
+struct Ref{virtual void v0();virtual void destroy();long refs;void release(){if(!::InterlockedDecrement(&refs))destroy();}};
 struct Ptr{Ref* p;void clear(){Ref* old=p;if(old){old->release();p=0;}}};
 struct Base{Base();virtual ~Base();int kind,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;Ptr a;int unk28;Ptr b;};
 struct FUN_0046db30:Base{FUN_0046db30();virtual ~FUN_0046db30();};
@@ -23632,7 +23631,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct RefObj {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 struct Holder {
     char pad[0x24];
@@ -26133,7 +26132,7 @@ public:
     virtual void Slot00();
     virtual void DeleteThis();
     virtual const ::TypeInfo* GetRTTI() const;
-    volatile long references;
+    long references;
     void IncRef() { InterlockedIncrement(&references); }
     void DecRef()
     {
@@ -27462,7 +27461,7 @@ struct UsageMap {
         }
         return 0;
     }
-    __declspec(noinline) void FUN_0089a5d0(UsageEntry*&, Texture*&, Usage*&);
+    void FUN_0089a5d0(UsageEntry*&, Texture*&, Usage*&);
 };
 
 void UsageMap::FUN_0089a5d0(UsageEntry*& position, Texture*& texture, Usage*& usage)
@@ -27700,7 +27699,7 @@ struct AnimSequenceMap
     virtual bool IsKeysEqual(unsigned short a, unsigned short b);
     unsigned int hashSize;
     AnimMapItem** table;
-    __declspec(noinline) bool FUN_0045c6e0(unsigned short key, AnimSequenceBase*& value)
+    bool FUN_0045c6e0(unsigned short key, AnimSequenceBase*& value)
     {
         unsigned int index = KeyToHashIndex(key);
         AnimMapItem* item = table[index];
@@ -27784,7 +27783,7 @@ struct ModelQueue
 {
     KFModel* item;
     ModelQueueNode* next;
-    __declspec(noinline) void FUN_0061c430(KFModel* const& data)
+    void FUN_0061c430(KFModel* const& data)
     {
         if (!data)
             return;
@@ -28030,7 +28029,7 @@ struct SimpleList {
     ExtraList*& GetItem() { return item; }
     SimpleList* GetNext() { return next; }
 };
-__declspec(noinline) void SimpleList::FUN_00421610(ExtraList* const& key)
+void SimpleList::FUN_00421610(ExtraList* const& key)
 {
     ExtraList* value = key;
     if (!value || (!next && !item))
@@ -28294,7 +28293,7 @@ extern Pool g_linkNodePool;
 struct RefObj {
     virtual ~RefObj();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
 };
 
 struct MapObj {
@@ -28532,7 +28531,7 @@ struct EntryList_4f10 {
 };
 
 // Remove the node that holds value (the list template's Remove, defined in the same source file).
-__declspec(noinline) void EntryList_4f10::FUN_00421610(Entry_4f10* const& value)
+void EntryList_4f10::FUN_00421610(Entry_4f10* const& value)
 {
     if (!value)
         return;
@@ -28856,7 +28855,7 @@ struct Object {
  virtual void ve0();
  virtual void ve4(Object*);
  virtual void ve8(Object*);
- volatile long refs; S473_FixedString name; const S473_FixedString& GetName() const { return name; } Object* GetParent() const { return (Object*)unk18; }
+ long refs; S473_FixedString name; const S473_FixedString& GetName() const { return name; } Object* GetParent() const { return (Object*)unk18; }
  int unk0c;
  int unk10;
  int unk14;
@@ -29342,7 +29341,7 @@ public:
     virtual void slot084();
     virtual void slot088();
     virtual void Stop(float blend, int flags);
-    volatile long references;
+    long references;
     unsigned int unk08;
     unsigned int unk0C;
     unsigned int unk10;
@@ -29404,7 +29403,7 @@ public:
     unsigned int hashSize;
     Item** table;
     unsigned int count;
-    __declspec(noinline) bool FUN_0045c6e0(unsigned short key, NiControllerSequence*& value)
+    bool FUN_0045c6e0(unsigned short key, NiControllerSequence*& value)
     {
         for (Item* item = table[KeyToHashIndex(key)]; item; item = item->next) {
             if (IsKeysEqual(item->key, key)) {
@@ -29421,7 +29420,7 @@ class FUN_00460ba0 {
 public:
     virtual void slot0();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
     unsigned int state;
     unsigned int unk0C;
     NiControllerSequence* pending;
@@ -31594,7 +31593,7 @@ struct UpdateData47 {
 struct RefObject47 {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (!InterlockedDecrement(&m_uiRefCount)) DeleteThis(); }
     static void* operator new(unsigned int size) { return FUN_0089eb90(size); }
@@ -32088,7 +32087,7 @@ struct Obj {
     virtual void ve0();
     virtual void VE4(Obj* p);
     virtual void DetachChild(Obj* child);
-    volatile long refCount;
+    long refCount;
     unsigned unk08, unk0c, unk10, unk14;
     Obj* parent;
     unsigned unk1c, unk20, unk24, unk28, unk2c;
@@ -32280,7 +32279,7 @@ void __cdecl FUN_00887da0(const char* fmt, ...);
 void __cdecl FUN_00471830(Obj* root, Obj* node, Obj* c, Owner* owner, int slot, int e);
 // Stand-in bodies for the string class's members, written from the image (set text 0x004019c0, format from a
 // va_list 0x00403870, varargs format 0x00403a00): header code the original file could see.
-__declspec(noinline) bool String::FUN_004019c0(const char* text, unsigned int length)
+bool String::FUN_004019c0(const char* text, unsigned int length)
 {
     unsigned int textLength = text ? (unsigned int)strlen(text) : 0;
     if (textLength > length)
@@ -32312,7 +32311,7 @@ __declspec(noinline) bool String::FUN_004019c0(const char* text, unsigned int le
     return textLength != 0;
 }
 
-__declspec(noinline) int String::FormatArgs(const char* format, va_list args)
+int String::FormatArgs(const char* format, va_list args)
 {
     char buffer[1024];
     int length = vsprintf(buffer, format, args);
@@ -32320,7 +32319,7 @@ __declspec(noinline) int String::FormatArgs(const char* format, va_list args)
     return length;
 }
 
-__declspec(noinline) int __cdecl FUN_00403a00(String* out, const char* fmt, ...)
+int __cdecl FUN_00403a00(String* out, const char* fmt, ...)
 {
     va_list args;
     va_start(args, fmt);
@@ -32331,7 +32330,7 @@ void __cdecl FUN_00542160(int k, Obj* n);
 
 // NiPointer<T>::operator= (0x8e9650) is header template code, so its body was visible in the original file.
 // Without it the loaded clone's smart pointer counts as escaped and this/pForm get ebx/ebp exchanged.
-__declspec(noinline) void SmartPtr::FUN_008e9650(Obj* p)
+void SmartPtr::FUN_008e9650(Obj* p)
 {
     Obj* old = object;
     if (old != p) {
@@ -32345,7 +32344,7 @@ __declspec(noinline) void SmartPtr::FUN_008e9650(Obj* p)
 
 // Same source file, compiled before FUN_00473ea0: with the body visible the compiler knows it only clobbers eax,
 // so ecx still holds this for the FUN_00471b70 call (target +0x4ff).
-__declspec(noinline) bool Owner::FUN_004708a0(int slot)
+bool Owner::FUN_004708a0(int slot)
 {
     Model* m = entries[slot].form;
     return m && (m->flags & 1);
@@ -33698,7 +33697,7 @@ struct Obj46ab00 {
     virtual void v88();
     virtual void v8c();
 
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk08, unk0c, unk10, unk14;
     unsigned char unk18, unk19, unk1a, unk1b;
     int unk1c, unk20;

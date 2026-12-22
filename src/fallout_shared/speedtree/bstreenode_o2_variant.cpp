@@ -90,7 +90,7 @@ bool S_00c8c390::FUN_00c8c390(NiStream* arStream)
 struct S_00c8c810_A
 {
     int _0;
-    volatile long _ref;
+    long _ref;
 };
 struct S_00c8c810_B
 {
@@ -1739,16 +1739,15 @@ struct Owner
 };
 
 // @f3 0x0091d450 (community match, verified in this file)
-extern "C" void _ReadWriteBarrier();
 struct Heap524 {void* FUN_008f6d30(unsigned int,int);};
 namespace Globals524 {extern unsigned long DAT_010f3170;extern Heap524* (__stdcall* const DAT_00d9b080)(unsigned long);}
 void __cdecl FUN_00951b90(void*);
 struct Allocation524 {
-    void* table;volatile short size;short references;
+    void* table;short size;short references;
     FUN_00d22590* FUN_009a2610(int,int,float);
     static void operator delete(void* pointer){FUN_00951b90(pointer);}
 };
-struct Pending524 {Allocation524* pointer;__forceinline Pending524(Allocation524* value):pointer(value){_ReadWriteBarrier();}__forceinline ~Pending524(){if(pointer)delete pointer;}};
+struct Pending524 {Allocation524* pointer;__forceinline Pending524(Allocation524* value):pointer(value){}__forceinline ~Pending524(){if(pointer)delete pointer;}};
 struct Ref524 {virtual void Destroy(int);short size,references;};
 // pdb: bhkCapsuleShape::Init | bhkCapsuleShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arTop, arBottom, afRad
@@ -3480,7 +3479,7 @@ extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 // pdb params: arTrans
 void __cdecl FUN_00c8c020(unsigned int* apData)
 {
-    *(volatile unsigned int*)&apData[0] = _byteswap_ulong(*(volatile unsigned int*)&apData[0]);
+    *(volatile unsigned int*)&apData[0] = _byteswap_ulong(*(unsigned int*)&apData[0]);
     *(volatile unsigned int*)&apData[1] = _byteswap_ulong(*(volatile unsigned int*)&apData[1]);
     *(volatile unsigned int*)&apData[2] = _byteswap_ulong(*(volatile unsigned int*)&apData[2]);
     *(volatile unsigned int*)&apData[3] = _byteswap_ulong(*(volatile unsigned int*)&apData[3]);
@@ -3491,7 +3490,7 @@ void __cdecl FUN_00c8c020(unsigned int* apData)
     *(volatile unsigned int*)&apData[8] = _byteswap_ulong(*(volatile unsigned int*)&apData[8]);
     *(volatile unsigned int*)&apData[9] = _byteswap_ulong(*(volatile unsigned int*)&apData[9]);
     *(volatile unsigned int*)&apData[10] = _byteswap_ulong(*(volatile unsigned int*)&apData[10]);
-    *(volatile unsigned int*)&apData[11] = _byteswap_ulong(*(volatile unsigned int*)&apData[11]);
+    *(unsigned int*)&apData[11] = _byteswap_ulong(*(volatile unsigned int*)&apData[11]);
 }
 
 struct FUN_00c8c1e0_arg
@@ -4141,9 +4140,9 @@ struct RenderResult
     unsigned int unused52;
     unsigned int unused56;
     unsigned int unused60;
-    volatile float colour40;
+    float colour40;
     float colour44;
-    volatile float colour48;
+    float colour48;
     float colour4C;
 };
 }  // namespace fnv_00c8c130

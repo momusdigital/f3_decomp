@@ -328,8 +328,8 @@ struct Mat34
     float m[3][4];
 };
 
-volatile int g_p5270;
-volatile int g_q5270;
+int g_p5270;
+int g_q5270;
 Mat34 g_m5270;
 JacobiRot g_r5270;
 
@@ -705,7 +705,7 @@ struct TransposeReceiver : CD4BA0Matrix3
 {
     void Transpose(const CD4BA0Matrix3& source);
 };
-__declspec(noinline) void TransposeReceiver::Transpose(const CD4BA0Matrix3& source)
+void TransposeReceiver::Transpose(const CD4BA0Matrix3& source)
 {
     m_kColumn0[0] = source.m_kColumn0[0];
     m_kColumn1[1] = source.m_kColumn1[1];
@@ -998,8 +998,8 @@ struct ProbeRow
 };
 // Fills ProbeRow output with lower, diag, and upper matrices by computing paired and shared Jacobian terms over ChainBody offsets.
 // @fnv 0x00dd0660
-volatile int probe_count;
-volatile float probe_cfm;
+int probe_count;
+float probe_cfm;
 ProbeJac* volatile probe_jac;
 ProbeOffset* volatile probe_offsets;
 const ChainBody* volatile probe_bodies;

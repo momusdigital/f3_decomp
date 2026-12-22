@@ -123,7 +123,7 @@ struct S00d6e280_Rec
 extern "C" void FUN_00a4e900(S00d6e280_Call* p, S00d6e280_Other* o, S00d6e280_Rec** cursor);
 extern const double FUN_00e20408;
 // pdb: buildJacobianFromLinFrictionAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
+static void FUN_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
                                               S00d6e280_Other* other, const S00d6e280_Arg* a1)
 {
     if (self->m_flag2 != 0)
@@ -158,7 +158,7 @@ static __declspec(noinline) void FUN_00d6e280(S00d6e280_Rec** cursor, __m128* ta
     *cursor = rec;
 }
 
-volatile int g_in2; volatile int g_out2;
+int g_in2; int g_out2;
 S00d6e280_Rec** g_c; __m128* g_t; S00d6e280_Obj* g_s; S00d6e280_Other* g_o; const S00d6e280_Arg* g_a;
 void caller_of_FUN_00d6e280()
 {
@@ -304,7 +304,7 @@ static float sum3(__m128 v)
 }
 
 // @fnv 0x00d6d2e0
-static __declspec(noinline) int FUN_00d6d2e0(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
+static int FUN_00d6d2e0(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
 {
     if (self->flag != 0)
     {
@@ -489,7 +489,7 @@ struct S00d6f300_Vec
 
 
 // pdb: buildJacobianFromLinMotorAtom | hkpBuildJacobianFromAtoms.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void FUN_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
+static void FUN_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
                                               S00d6f300_Cmd** p)
 {
     unsigned char* base = reinterpret_cast<f3m_009fcb60::S00d6f300_OView*>(o)->m_4c;

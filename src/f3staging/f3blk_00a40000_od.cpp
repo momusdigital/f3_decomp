@@ -754,7 +754,7 @@ struct PairArray {
 };
 
 // Fake match: preserve the original out-of-line call to the real initial-search helper.
-__declspec(noinline) int __cdecl FUN_00a578b0(LocalVec4Array* planes,int* i0,int* i1,Seed* lower,Seed* upper)
+int __cdecl FUN_00a578b0(LocalVec4Array* planes,int* i0,int* i1,Seed* lower,Seed* upper)
 {
     PairArray used;
     for (;;) {

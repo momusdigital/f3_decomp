@@ -212,7 +212,7 @@ void FUN_00c2aa70_Class::FUN_00c2aa70(NiStream& aStream)
     ((FUN_00c2aa70_Base*)this)->LoadBinary(aStream);
     FUN_00c2aa70_Vec* a = (FUN_00c2aa70_Vec*)((char*)this + 0x30);
     a->LoadBinary(aStream);
-    volatile unsigned int* src = (volatile unsigned int*)((char*)this + 0x30);
+    volatile unsigned int* src = (unsigned int*)((char*)this + 0x30);
     src[0] = src[0];
     src[1] = src[1];
     src[2] = src[2];

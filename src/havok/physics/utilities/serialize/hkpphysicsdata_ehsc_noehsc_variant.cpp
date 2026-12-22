@@ -943,7 +943,7 @@ static __forceinline SplitSystem* makeSystem()
 }
 typedef int SplitSystem::*MoveMember;
 // pdb: hkpPhysicsSystem::removeRigidBody | hkpPhysicsSystem.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_gap), high
-static __declspec(noinline) void hkpPhysicsSystem_removeRigidBody(SplitSystem* from, SplitSystem* volatile toArg, MoveMember encoded)
+static void hkpPhysicsSystem_removeRigidBody(SplitSystem* from, SplitSystem* volatile toArg, MoveMember encoded)
 {
     SplitSystem* to = toArg;
     SplitBody* body;
@@ -1136,7 +1136,7 @@ static __forceinline LegacySystem* makeSystemTls(TlsAccess access=DAT_00d9b080)
     return p->FUN_0098a090();
 }
 typedef int LegacySystem::*LegacyMember;
-static __declspec(noinline) void FUN_009d8c20(LegacySystem* from, LegacySystem* volatile toArg, LegacyMember encoded)
+static void FUN_009d8c20(LegacySystem* from, LegacySystem* volatile toArg, LegacyMember encoded)
 {
     LegacySystem* to=toArg;
     LegacyBody* body;

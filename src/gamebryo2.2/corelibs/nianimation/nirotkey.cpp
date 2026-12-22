@@ -132,7 +132,7 @@ float FUN_00a3e9a0_cls::NiPathInterpolator_GetTotalPathLength()
                 uiIndex = uiIndex + 1;
             } while (uiIndex < last);
         }
-        *(volatile float*)&m_24 = m_20[count - 1];
+        *(float*)&m_24 = m_20[count - 1];
     }
     return m_24;
 }

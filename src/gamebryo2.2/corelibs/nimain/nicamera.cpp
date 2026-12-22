@@ -177,8 +177,6 @@ void NiCamera::UpdateWorldBound()
     m_kWorldBound->m_kCenter = m_kWorldSpaceTransform.m_kTranslation;
 }
 
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 extern int DAT_0109cb9c;
 void __fastcall FUN_00a5a390(void* pThis);
@@ -876,8 +874,8 @@ void __thiscall FUN_00a70f60_Obj::NiCamera_CopyMembers(NiCamera* destination, in
 
     destination->m_kViewFrustum = source->m_kViewFrustum;
 
-    volatile int* sourceValues = reinterpret_cast<volatile int*>(reinterpret_cast<char*>(source) + 0x100);
-    volatile int* destinationValues = reinterpret_cast<volatile int*>(reinterpret_cast<char*>(destination) + 0x100);
+    volatile int* sourceValues = reinterpret_cast<int*>(reinterpret_cast<char*>(source) + 0x100);
+    volatile int* destinationValues = reinterpret_cast<int*>(reinterpret_cast<char*>(destination) + 0x100);
 
     destinationValues[0] = sourceValues[0];
     destinationValues[1] = sourceValues[1];
@@ -1279,7 +1277,7 @@ class NiRefObjectV7
   public:
     virtual ~NiRefObjectV7();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 class NiObjectV7 : public NiRefObjectV7
 {

@@ -14983,7 +14983,7 @@ void Process::FUN_00756340(FUN_007c3280* other){if(!data)data=new FUN_007c3280;d
 namespace f3m_0074d7a0 {
 namespace F3_74d7a0 {
 struct Package {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,flags; signed char type;};
-struct Owner { void** table; unsigned unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;int level; __declspec(noinline) bool FUN_0074a110(void*,int); bool FUN_0074d7a0(void*,void*,int); };
+struct Owner { void** table; unsigned unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;int level; bool FUN_0074a110(void*,int); bool FUN_0074d7a0(void*,void*,int); };
 // pdb: LowProcess::CheckAndStartCombatControllerForPackage | LowProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apActor, apPackage, abCheckContinueInCombat
 bool Owner::FUN_0074d7a0(void* a,void* b,int c) { if(!b || !FUN_0074a110(b,c))return false; ((void (__thiscall*)(Owner*,void*))table[35])(this,a); ((void (__thiscall*)(Owner*,void*,int))table[36])(this,a,0); ((void (__thiscall*)(Owner*,void*,int,int,int,int,int,int,int,int,int,int,int,void*))table[206])(this,a,0,0,0,0,0,0,0,0,0,0,0,b); return true; }
@@ -16864,7 +16864,7 @@ struct QOwner;
 struct QTask {
  virtual ~QTask();
  int unk04;
- volatile long refCount;
+ long refCount;
  int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
  static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
  static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
@@ -41768,7 +41768,7 @@ namespace f3m_00756630 {
 struct NiRefObject {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
 };
 struct NiPointer {
     NiRefObject* m_pObject;
@@ -47605,7 +47605,7 @@ extern Actor* DAT_0107a104;
 struct Package {int TESPackage_GetEscortFollowDistance();};
 extern float DAT_00f5e86c,DAT_00f5e860,DAT_00f5e878;extern double DAT_00e15b60;
 void* __cdecl FUN_0089eb90(unsigned);void __cdecl FUN_0089ec80(void*);
-struct RefObj {virtual void V0();virtual void DeleteThis();volatile long refs;void DecRef(){if(InterlockedDecrement(&refs)==0)DeleteThis();}void IncRef(){InterlockedIncrement(&refs);}float FUN_00604d50();};
+struct RefObj {virtual void V0();virtual void DeleteThis();long refs;void DecRef(){if(InterlockedDecrement(&refs)==0)DeleteThis();}void IncRef(){InterlockedIncrement(&refs);}float FUN_00604d50();};
 struct FUN_00607340 {int unk00;RefObj* object;void FUN_00607040();FUN_00607340(){FUN_00607040();}~FUN_00607340(){if(object)object->DecRef();}};
 struct Context {void PathingLocation_GetCell();void FUN_004c0120();void FUN_005fc480(Context*);};
 extern void* DAT_00dc4dc0;
@@ -47657,7 +47657,7 @@ struct FUN_00600eb0:RefObj {
 };
 struct FUN_007434e0 {
  virtual void V0();virtual void Start(FUN_00607340*);virtual void V8();virtual void Vc();virtual bool Ready(FUN_00607340*);
- int unk04,unk08,unk0c,unk10,unk14;volatile long refs;
+ int unk04,unk08,unk0c,unk10,unk14;long refs;
  FUN_007434e0() throw();void IncRef(){InterlockedIncrement(&refs);}void DecRef(){if(InterlockedDecrement(&refs)==0)V0();}
  static void* operator new(unsigned n){return FUN_0089eb90(n);}static void operator delete(void* p){FUN_0089ec80(p);}
 };
@@ -48169,7 +48169,7 @@ struct RefObj
 {
     virtual ~RefObj();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { ::InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
@@ -48271,7 +48271,7 @@ struct KFModel
     int unk00;
     int unk04;
     int unk08;
-    volatile long refCount;
+    long refCount;
 };
 
 struct KFRef
@@ -61397,7 +61397,7 @@ struct Sub5c8ee
     bool FUN_00645c20();
     Obj1208ee** FUN_006815c0() { return &first; }
     void FUN_006c8220();
-    __declspec(noinline) void FUN_00421610(Obj1208ee* const& aP) {
+    void FUN_00421610(Obj1208ee* const& aP) {
         Obj1208ee* key = aP;
         if (!key || (!next && !first)) return;
         Sub5c8ee* previous = this;
@@ -62683,7 +62683,7 @@ int FUN_0045cd60() { return unk028; }
     void FUN_0072bbc0(Arg8ee* aA);
     void FUN_00744d80(Arg8ee* aA);
     void FUN_008c8fd0(bool value) {flag2bf=value;}
-    __declspec(noinline) void FUN_007307f0();
+    void FUN_007307f0();
     void HighProcess_EvaluateBoneLod(Arg8ee* aA);
     void FUN_00762ab0(Arg8ee* aA, bool aB);
     void FUN_00730a00(Arg8ee* aA);
@@ -62691,7 +62691,7 @@ int FUN_0045cd60() { return unk028; }
 };
 // Native helper clears invalid tracked references and selects the highest active slot.
 // Body reconstructed from the complete local 0x007307f0 span; preserves actual effects.
-__declspec(noinline) void This8ee::FUN_007307f0() {
+void This8ee::FUN_007307f0() {
     bool changed=false;
     if (trackedActive400[5] && (!trackedActors3e8[5] || trackedActors3e8[5]->FUN_00440d80())) {
         trackedActive400[5]=false; trackedActors3e8[5]=0; changed=true;
@@ -65845,8 +65845,8 @@ void Owner75::FUN_0075a650(unsigned int flags, MobileObject* object) {
 #include <string.h>
 namespace Process3070 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Ref4 {virtual void v0();virtual void Delete();volatile long refs;};
-struct Ref8 {virtual ~Ref8();unsigned u04;volatile long refs;void IncRefCount(){::InterlockedIncrement(&refs);}void DecRefCount(){if(!::InterlockedDecrement(&refs))delete this;} };
+struct Ref4 {virtual void v0();virtual void Delete();long refs;};
+struct Ref8 {virtual ~Ref8();unsigned u04;long refs;void IncRefCount(){::InterlockedIncrement(&refs);}void DecRefCount(){if(!::InterlockedDecrement(&refs))delete this;} };
 struct ReleaseObj {void FUN_00475020();};
 struct Point {float x,y,z;};
 struct FUN_006e26b0
@@ -79969,7 +79969,7 @@ struct VBase {
 };
 
 struct IntrusiveRef {
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     long DecRef() { return InterlockedDecrement(&m_uiRefCount); }
 };
 
@@ -84043,7 +84043,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 
 struct Ref;
 struct RefCount {
-    volatile long value;
+    long value;
 };
 struct Ref {
     virtual ~Ref();
@@ -84198,11 +84198,11 @@ bool Owner::FUN_00749920(unsigned int a, unsigned int b)
             MarkedPtr oldNext(Right(), false);
             MarkedPtr newNext(Right(), true);
             long prev = oldNext.Get();
-            if (FUN_00d9b06c((volatile long*)&Left()->next, newNext.Get(), prev) != prev)
+            if (FUN_00d9b06c((long*)&Left()->next, newNext.Get(), prev) != prev)
                 continue;
             MarkedPtr currNode(Left(), false);
             long cmp = currNode.Get();
-            if (FUN_00d9b06c((volatile long*)LoadWord(prevNext), oldNext.Get(), cmp) == cmp)
+            if (FUN_00d9b06c((long*)LoadWord(prevNext), oldNext.Get(), cmp) == cmp)
                 FUN_004c1860(Left());
             else
                 FUN_007492d0(a, b);
@@ -84470,12 +84470,12 @@ struct Owner {
     Node* Right() const { return (Node*)(LoadWord(right) & ~1u); }
     bool FUN_0042f440(void* a, void* b);
     void FUN_004c1860(Node* node);
-    __declspec(noinline) bool FUN_00749830(void* a, void* b);
+    bool FUN_00749830(void* a, void* b);
 };
 
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapInterface::RemoveAt | LipSyncBackgroundManager.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aiBucket, aKey
-__declspec(noinline) bool Owner::FUN_00749830(void* a, void* b)
+bool Owner::FUN_00749830(void* a, void* b)
 {
     bool ok;
     for (;;) {
@@ -84485,11 +84485,11 @@ __declspec(noinline) bool Owner::FUN_00749830(void* a, void* b)
             MarkedPtr oldNext(Right(), false);
             MarkedPtr newNext(Right(), true);
             long prev = oldNext.Get();
-            if (FUN_00d9b06c((volatile long*)&Left()->next, newNext.Get(), prev) != prev)
+            if (FUN_00d9b06c((long*)&Left()->next, newNext.Get(), prev) != prev)
                 continue;
             MarkedPtr currNode(Left(), false);
             long cmp = currNode.Get();
-            if (FUN_00d9b06c((volatile long*)LoadWord(prevNext), oldNext.Get(), cmp) == cmp)
+            if (FUN_00d9b06c((long*)LoadWord(prevNext), oldNext.Get(), cmp) == cmp)
                 FUN_004c1860(Left());
             else
                 FUN_0042f440(a, b);
@@ -85210,7 +85210,7 @@ struct Obj {
     List* list;
     void FUN_00742da0(int id);
 };
-volatile int g_sink742da0;
+int g_sink742da0;
 void List::FUN_00421610(Entry** item) { g_sink742da0 = (*item)->id; }
 // pdb: HighProcess::RemoveAvoidPathingNode | HighProcess.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apRef
@@ -85293,7 +85293,7 @@ struct List_5C {
     void FUN_00421610(Item_5C* const& key);
     void FUN_006c8220();
 };
-__declspec(noinline) void List_5C::FUN_00421610(Item_5C* const& key)
+void List_5C::FUN_00421610(Item_5C* const& key)
 {
     Item_5C* value = key;
     if (!value || (!next && !data))
@@ -86938,7 +86938,7 @@ struct Point75eeb0
     float z;
 
     // Fake match: retain the visible length helper as an out-of-line call.
-    __declspec(noinline) float FUN_00432bd0() const
+    float FUN_00432bd0() const
     {
         float sum = x*x + y*y + z*z;
         return (float)sqrt(sum);
@@ -88513,7 +88513,7 @@ void OwnerX::FUN_00742df0(ActorX* actor, int a, int b, int c, float g, float dur
 
 // The list insert, as the other files have it: its body has to be visible here. The record pointer then stays a
 // register value whose home is written only where a call would lose it.
-__declspec(noinline) void ListX::FUN_0049fac0(RecordX* const& item)
+void ListX::FUN_0049fac0(RecordX* const& item)
 {
     if (!item)
         return;
@@ -88538,7 +88538,7 @@ struct Ref
 {
     virtual ~Ref();
     int unused;
-    volatile long refs;
+    long refs;
     void IncRef() { InterlockedIncrement(&refs); }
     void DecRef() { if (InterlockedDecrement(&refs) == 0) delete this; }
 };
@@ -88616,7 +88616,7 @@ struct Storage
     bool FUN_00427520(unsigned int index, unsigned int* key, Reference* result);
     bool FUN_00749570(unsigned int context, unsigned int* key, Reference* result);
 };
-__declspec(noinline) bool Storage::FUN_00427520(unsigned int index, unsigned int* key, Reference* result)
+bool Storage::FUN_00427520(unsigned int index, unsigned int* key, Reference* result)
 {
     bool found;
     for (;;)
@@ -88636,7 +88636,7 @@ __declspec(noinline) bool Storage::FUN_00427520(unsigned int index, unsigned int
     *out3 = 0;
     return found;
 }
-__declspec(noinline) bool Storage::FUN_00749570(unsigned int context, unsigned int* key, Reference* result)
+bool Storage::FUN_00749570(unsigned int context, unsigned int* key, Reference* result)
 {
     bool found;
     for (;;)
@@ -88692,7 +88692,7 @@ struct Owner
     void FUN_00749ae0();
     void FUN_00749ba0();
 };
-__declspec(noinline) bool Owner::FUN_00749780(Cursor* state, unsigned int* output, Reference* filter, bool advance)
+bool Owner::FUN_00749780(Cursor* state, unsigned int* output, Reference* filter, bool advance)
 {
     if (state->flags & 2) return false;
     bool result;
@@ -88759,7 +88759,7 @@ struct List750010 {
     bool IsEmpty() const { return !next && !item; }
     Item750010* GetItem() const { return item; }
     void FUN_006c8220();
-    __declspec(noinline) void FUN_00421610(Item750010* const& value) {
+    void FUN_00421610(Item750010* const& value) {
         Item750010* key = value;
         if (!key || (!next && !item)) return;
         List750010* previous = this;
@@ -91146,7 +91146,7 @@ template<class T> struct Queue {
  T item; Queue* next;
  Queue(T const& v):item(v),next(0){}
  static void* operator new(unsigned int n){return DAT_01090a78.FUN_0086b930(n);}
- __declspec(noinline) void FUN_0049fac0(T const& value){
+ void FUN_0049fac0(T const& value){
   if(!value) return;
   if(item){Queue* node=new Queue(item);node->next=next;next=node;}
   item=value;
@@ -94239,7 +94239,7 @@ struct Ref8VTable {
 struct Ref8Object {
     virtual ~Ref8Object();
     unsigned int unk04;
-    volatile long refs;
+    long refs;
     void DecRef() { if (InterlockedDecrement(&refs) == 0) delete this; }
 };
 
@@ -94250,13 +94250,13 @@ struct Ref4VTable {
 
 struct Ref4Object {
     Ref4VTable* vtable;
-    volatile long refs;
+    long refs;
 };
 
 struct ReleasableObject {
     void* vtable;
     unsigned int unk04;
-    volatile long refs;
+    long refs;
     void FUN_00475020();
 };
 
@@ -96554,7 +96554,7 @@ template<class T> struct Queue {
  Queue(T const& v):item(v),next(0){}
  static void* operator new(unsigned int n){return ((Heap*)&DAT_01090a78)->FUN_0086b930(n);}
  static void operator delete(void* p){((Heap*)&DAT_01090a78)->FUN_0086ba60(p);}
- __declspec(noinline) void FUN_0049fac0(T const& value){
+ void FUN_0049fac0(T const& value){
   if(!value) return;
   if(item){Queue* node=new Queue(item);node->next=next;next=node;}
   item=value;
@@ -97140,7 +97140,7 @@ struct NodeHolder {
  __forceinline SmallNode* const& InitFaction(Faction* f) { p->faction = f; return p; }
 };
 static __forceinline bool BaseFlag(Base* p){return p->field30.FUN_0044f6f0();}
-__declspec(noinline) void Process::EvaluateActorDetection(Actor* a, Actor* b, int* c, int d, int e, float code, float chance)
+void Process::EvaluateActorDetection(Actor* a, Actor* b, int* c, int d, int e, float code, float chance)
 {
  Process* self = this;
  int score = -100;
@@ -97896,7 +97896,7 @@ struct AcquireNode {
 // singly linked list of acquire records; FUN_0061c430 is the same-file list append at 0x0061c430
 struct AcquireList {
   AcquireNode head;
-  __declspec(noinline) void FUN_0061c430(FUN_00749c90* const& item);
+  void FUN_0061c430(FUN_00749c90* const& item);
 };
 void AcquireList::FUN_0061c430(FUN_00749c90* const& item) {
   AcquireNode* node = &head;

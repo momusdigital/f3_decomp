@@ -2261,7 +2261,7 @@ struct F3RefObj
 {
     virtual void unk00();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 struct F3Elem
@@ -2346,8 +2346,8 @@ extern const float DAT_00e02188;
 namespace f3m_005fc120 {
 namespace SumC120 {
 struct Point { float x,y,z; Point operator-(const Point& rhs) const { Point p={x-rhs.x,y-rhs.y,z-rhs.z}; return p; } float Squared() const { return x*x+y*y+z*z; } float Dot(const Point& rhs) const { return x*rhs.x+y*rhs.y+z*rhs.z; } };
-struct Record { Point start,end; float radius,strength; int kind; __declspec(noinline) float FUN_005fbea0(Point* point) const; };
-__declspec(noinline) float Record::FUN_005fbea0(Point* point) const { float radiusSquared=radius*radius; float distance=DAT_00e02188; float result=0; switch(kind) { case 0: case 2: { Point offset=start-*point; distance=offset.Squared(); break; } case 1: { Point direction=end-start; Point offset=*point-start; float length=direction.Squared(); float projection=direction.Dot(offset); if(projection<0 || length<projection) distance=DAT_00e02188; else distance=offset.Squared()-projection*projection/length; break; } } if(radiusSquared>distance) result=(1-distance/radiusSquared)*strength; return result; }
+struct Record { Point start,end; float radius,strength; int kind; float FUN_005fbea0(Point* point) const; };
+float Record::FUN_005fbea0(Point* point) const { float radiusSquared=radius*radius; float distance=DAT_00e02188; float result=0; switch(kind) { case 0: case 2: { Point offset=start-*point; distance=offset.Squared(); break; } case 1: { Point direction=end-start; Point offset=*point-start; float length=direction.Squared(); float projection=direction.Dot(offset); if(projection<0 || length<projection) distance=DAT_00e02188; else distance=offset.Squared()-projection*projection/length; break; } } if(radiusSquared>distance) result=(1-distance/radiusSquared)*strength; return result; }
 struct Array { void* table; Record* data; unsigned count; float FUN_005fc120(Point*); };
 // pdb: PathingAvoidNodeArray::GetCostForPoint | PathingAvoidNode.obj | fnv360_0822_retail, call_seq, low
 // pdb params: arPoint
@@ -4546,7 +4546,7 @@ public:
 // pdb params: hEdge, hMatchingEdge
 bool Cls005ead50::FUN_005ead50(int a1, int a2, int a3, PV005ead50* pv, unsigned short index, int a6)
 {
-    volatile unsigned int* p = (volatile unsigned int*)((char*)pv->entries + (index << 4));
+    volatile unsigned int* p = (unsigned int*)((char*)pv->entries + (index << 4));
     unsigned int v = p[3];
     bool b9 = (v >> 9) & 1;
     if (b9)
@@ -6076,7 +6076,7 @@ class NiRefObject {
 public:
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void DecRefCount() {
         if (InterlockedDecrement(&refCount) == 0)
             DeleteThis();
@@ -6418,7 +6418,7 @@ struct Resource {
  int unk24,unk28;Vec3* vertices;int unk30,unk34,unk38;Triangle* triangles;
  void IncRefCount(){InterlockedIncrement(&counter.refs);}
  void DecRefCount(){counter.Release();}
- __declspec(noinline) Vec3 FUN_004d45e0(unsigned short index) {
+ Vec3 FUN_004d45e0(unsigned short index) {
  Triangle* triangle=&triangles[index];
  Vec3 result=vertices[triangle->a];
  const Vec3& second=vertices[triangle->b]; const Vec3& third=vertices[triangle->c];
@@ -6527,7 +6527,6 @@ int Builder::FUN_005ed500(Location& start,Location& goal,void* output) {
 }   // namespace f3m_005ed500
 
 // @f3 0x005e2a10 (community match, verified in this file)
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_005e2a10 {
 extern "C" void _ReadWriteBarrier();
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -6838,7 +6837,7 @@ public:
     MapItem** m_ppkHashTable;
     unsigned int m_uiCount;
 
-    __declspec(noinline) bool FUN_005bcd40(unsigned short a_usKey, NiPointer<ObstacleData>& a_spVal) const
+    bool FUN_005bcd40(unsigned short a_usKey, NiPointer<ObstacleData>& a_spVal) const
     {
         unsigned int uiIndex = KeyToHashIndex(a_usKey);
         MapItem* pkItem = m_ppkHashTable[uiIndex];
@@ -7125,7 +7124,7 @@ struct InterfacedClass{virtual ~InterfacedClass();};
 struct MemoryContext{int saved;MemoryContext(){saved=DAT_0117c298;DAT_0117c298=6;}~MemoryContext(){DAT_0117c298=saved;}};
 struct Entry{Entry* next;bhkRigidBody* data;Entry() throw():next(0),data(0){}};
 struct FUN_005e5280{unsigned int unk00,unk04,unk08,unk0C;FUN_005e5280(unsigned int);};
-struct Queue:InterfacedClass{Entry* head;Entry* tail;unsigned int deleteBatchSize;Entry** deletedBuffers;FUN_005e5280* manager;volatile int count;Queue(unsigned int,unsigned int);virtual ~Queue();};
+struct Queue:InterfacedClass{Entry* head;Entry* tail;unsigned int deleteBatchSize;Entry** deletedBuffers;FUN_005e5280* manager;int count;Queue(unsigned int,unsigned int);virtual ~Queue();};
 // pdb: LockFreeQueue<bhkRigidBody *>::LockFreeQueue<bhkRigidBody *> | NavMeshObstacleManager.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aiMaxThreads, aiDeleteBatchSize
 Queue::Queue(unsigned int threads,unsigned int batch){MemoryContext context;count=0;head=new Entry;tail=head;deleteBatchSize=batch;deletedBuffers=new Entry*[threads*2];manager=new FUN_005e5280(threads);}
@@ -7567,7 +7566,7 @@ extern volatile long DAT_0108ed80;
 struct RefBase {
     virtual ~RefBase(){::InterlockedDecrement(&DAT_0108ed80);}
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 struct Ref {
     RefBase* object;
@@ -9081,7 +9080,7 @@ struct NavMesh {
     NavMeshInfo* FUN_005b84c0();
     void FUN_005c1280(NavMeshInfo* ap_Info, TriArr* ap_Triangles);
     NavMeshTriangle* GetTriangle(unsigned short a_usTriangle) { return &pTriangles[a_usTriangle]; }
-    __declspec(noinline) NiPoint3 FUN_004d45e0(unsigned short a_usTriangle) const {
+    NiPoint3 FUN_004d45e0(unsigned short a_usTriangle) const {
         const NavMeshTriangle& kTri = pTriangles[a_usTriangle];
         NiPoint3 kCenter = pVertices[kTri.vertices[0]];
         const NiPoint3& kV1 = pVertices[kTri.vertices[1]];
@@ -9093,7 +9092,7 @@ struct NavMesh {
     }
 };
 
-__declspec(noinline) void __cdecl FUN_005b87d0(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
+void __cdecl FUN_005b87d0(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
     NiPointer<NavMesh> spNavMesh(ap_NavMesh);
     *ap_spNavMesh = spNavMesh;
 }
@@ -12902,7 +12901,7 @@ struct Map74 {
         return 0;
     }
 
-    __declspec(noinline) void GetNext(Item74*& apCur, unsigned int& arKey, Val74*& apVal) const {
+    void GetNext(Item74*& apCur, unsigned int& arKey, Val74*& apVal) const {
         Item74* pItem = apCur;
         arKey = pItem->m_key;
         apVal = pItem->m_val;
@@ -17872,7 +17871,6 @@ bool Owner::FUN_005e6cd0(void** out)
 
 // @f3 0x005e53b0 (community match, verified in this file)
 extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 #include <string.h>
 #include <stddef.h>
 extern __declspec(thread) int DAT_0117c298;
@@ -18904,7 +18902,7 @@ struct Entry5ff620
     static void operator delete(void* p);
 };
 
-__declspec(noinline) void Entry5ff620::FUN_005ff1d0(const ObjectPtr5ff620& object)
+void Entry5ff620::FUN_005ff1d0(const ObjectPtr5ff620& object)
 {
     unsigned int n = object->FUN_005b84e0();
     if (cached && items.size == n)
@@ -18917,7 +18915,7 @@ __declspec(noinline) void Entry5ff620::FUN_005ff1d0(const ObjectPtr5ff620& objec
     cached = object->FUN_005b84c0();
 }
 
-__declspec(noinline) Entry5ff620::Entry5ff620(const ObjectPtr5ff620& object) : cached(0)
+Entry5ff620::Entry5ff620(const ObjectPtr5ff620& object) : cached(0)
 {
     FUN_005ff1d0(object);
 }
@@ -18941,7 +18939,7 @@ struct EntryMap5ff620
     void FUN_00880f70(unsigned int key, Entry5ff620* entry);
 };
 
-__declspec(noinline) bool EntryMap5ff620::FUN_00bea7b0(unsigned int key, Entry5ff620*& val) const
+bool EntryMap5ff620::FUN_00bea7b0(unsigned int key, Entry5ff620*& val) const
 {
     unsigned int index = KeyToHashIndex(key);
     MapItem5ff620* item = m_ppkHashTable[index];
@@ -19094,7 +19092,7 @@ struct Map5e64
     unsigned int m_uiHashSize;
     MapItem5e64** m_ppkHashTable;
     unsigned int m_uiItemCount;
-    __declspec(noinline) bool FUN_005c8b00(unsigned int key, NiPointer<Set5e64>& value)
+    bool FUN_005c8b00(unsigned int key, NiPointer<Set5e64>& value)
     {
         unsigned int index = KeyToHashIndex(key);
         MapItem5e64* item = m_ppkHashTable[index];
@@ -19216,7 +19214,7 @@ struct NavMesh {
     NavMeshEdgeVertices FUN_005b8900(unsigned short triangle, int edge);
 };
 
-__declspec(noinline) void __cdecl FUN_005b87d0(NiPointer<NavMesh>& result, NavMesh* source) {
+void __cdecl FUN_005b87d0(NiPointer<NavMesh>& result, NavMesh* source) {
     NiPointer<NavMesh> holder(source);
     result = holder;
 }
@@ -19637,7 +19635,7 @@ struct NavMesh {
 
 // Faithful port of the smart pointer assignment helper at 0x005b87d0 (a temporary reference on the source, then
 // assignment). Its body is visible so the compiler knows the caller's smart pointer does not escape.
-__declspec(noinline) void __cdecl FUN_005b87d0(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
+void __cdecl FUN_005b87d0(NiPointer<NavMesh>* ap_spNavMesh, NavMesh* ap_NavMesh) {
     NiPointer<NavMesh> spNavMesh(ap_NavMesh);
     *ap_spNavMesh = spNavMesh;
 }
@@ -20959,7 +20957,7 @@ struct Search {
     int unk2080, unk2084, unk2088, unk208c, unk2090, unk2094, unk2098;
 };
 
-__declspec(noinline) const Pt3* FUN_005def10(Hit* hit, Pt3* a, Pt3* b, Pt3* c)
+const Pt3* FUN_005def10(Hit* hit, Pt3* a, Pt3* b, Pt3* c)
 {
     if (hit->pos.x + hit->pos.y + hit->pos.z + a->x + a->y + a->z + b->x + b->y + b->z + c->x + c->y + c->z > 0.0f)
         return a;
@@ -21336,7 +21334,6 @@ int __cdecl FUN_005f90b0(Location* loc, unsigned int limit, CoverEntryArray* out
 
 // @f3 0x005fda30 (community match, verified in this file)
 extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern const float DAT_00e02248;
 const float DAT_00e02248 = 16384.0f;
 #include <windows.h>
@@ -21357,7 +21354,7 @@ struct Loaded {
     bool IsDisabled() const { return (flags >> 11) & 1; }
 };
 typedef NiPointer<Loaded> ResourcePtr;
-__declspec(noinline) void FUN_005b87d0(ResourcePtr* dest, void* token) {
+void FUN_005b87d0(ResourcePtr* dest, void* token) {
     ResourcePtr incoming(static_cast<Loaded*>(token));
     *dest=incoming;
 }
@@ -23193,7 +23190,7 @@ struct NavPtrOut {
     const NavPtr& Get() const { return *reinterpret_cast<const NavPtr*>(this); }
 };
 // Fake match: noinline retains the real assignment helper as a call while exposing its ownership behavior.
-__declspec(noinline) void __cdecl FUN_005b87d0(NavPtr* out, NavMesh* mesh){NavPtr temporary(mesh);*out=temporary;}
+void __cdecl FUN_005b87d0(NavPtr* out, NavMesh* mesh){NavPtr temporary(mesh);*out=temporary;}
 struct Entry {
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c,
         unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50;
@@ -23237,7 +23234,7 @@ struct Sink {
     unsigned count;
     unsigned FUN_005e5350();
     // Fake match: noinline preserves the append call; its complete owning-pointer implementation enables escape analysis.
-    __declspec(noinline) unsigned FUN_0041a4b0(const NavPtr& p) {unsigned i=FUN_005e5350();new (data+i) NavPtr;data[i]=p;return i;}
+    unsigned FUN_0041a4b0(const NavPtr& p) {unsigned i=FUN_005e5350();new (data+i) NavPtr;data[i]=p;return i;}
     int Find(const NavPtr& p) {
         for (unsigned i = 0; i < count; i++)
             if (data && data[i].m_pObject == p.m_pObject) return i;
@@ -23796,7 +23793,7 @@ public:
         for (unsigned int i = 0; i < m_uiHashSize; i++) { if (m_ppkHashTable[i]) return m_ppkHashTable[i]; }
         return 0;
     }
-    __declspec(noinline) void FUN_005bb560(void** a_pPos, unsigned short* a_pKey, NiPointer<ObstacleData>* a_pVal) const
+    void FUN_005bb560(void** a_pPos, unsigned short* a_pKey, NiPointer<ObstacleData>* a_pVal) const
     {
         f3m_005e2a10::MapItem* pkItem = (f3m_005e2a10::MapItem*)*a_pPos;
         *a_pKey = pkItem->m_key;
@@ -25083,7 +25080,7 @@ struct NavMesh {
 };
 // FUN_004d45e0 and FUN_005f1460 are leaf functions whose bodies the original compiler saw (header inlines left as
 // calls in this large function): with them visible the score base stays in esi across both calls, as in the target.
-__declspec(noinline) Vec3 NavMesh::FUN_004d45e0(unsigned short triangle) const {
+Vec3 NavMesh::FUN_004d45e0(unsigned short triangle) const {
     const NavMeshTriangle& t = triangles[triangle];
     Vec3 center = vertices[t.vertices[0]];
     const Vec3& b = vertices[t.vertices[1]];
@@ -25093,7 +25090,7 @@ __declspec(noinline) Vec3 NavMesh::FUN_004d45e0(unsigned short triangle) const {
     center.z = (center.z + b.z + c.z) * 0.333333f;
     return center;
 }
-__declspec(noinline) unsigned char NavMesh::FUN_005f1460(unsigned short triangle) const {
+unsigned char NavMesh::FUN_005f1460(unsigned short triangle) const {
     unsigned char count = 0;
     for (int i = 0; i < 3; ++i)
         if (triangles[triangle].edges[i] != 0xffff)
@@ -25598,7 +25595,7 @@ namespace PortalMatch5610 {
 // game: wrap the raw pointer, assign) because the compiler uses what a visible callee does: with it visible
 // `target` stays in esi across the later calls, as in the original. It emits its own code and is not part of
 // the compared function. FUN_005e4710 below is the same case and was already in the stored draft.
-__declspec(noinline) void __cdecl FUN_005b87d0(MeshPtr& result,NavMesh* mesh)
+void __cdecl FUN_005b87d0(MeshPtr& result,NavMesh* mesh)
 {
     MeshPtr temp(mesh);
     result=temp;
@@ -25617,7 +25614,7 @@ __forceinline float SquaredDistanceXY(const Point3& a,const Point3& b)
 }
 }
 namespace PortalMatch5610 {
-__declspec(noinline) bool Manager::FUN_005e4710(MeshPtr& first,const PortalInfo& firstPortal,
+bool Manager::FUN_005e4710(MeshPtr& first,const PortalInfo& firstPortal,
                                               MeshPtr& second,const PortalInfo& secondPortal)
 {
     LinkRecord firstConnection(secondPortal.info,secondPortal.edge.triangle);
@@ -25760,7 +25757,7 @@ extern const S5f9_Pt3 DAT_0108ec68;
 // vertex pointers of the edge stay in esi/ebx across the call and are not re-read, and the whole register
 // map of the function comes out as in the original. It emits its own code and is not part of the compared
 // function.
-__declspec(noinline) void S5f9_Pt3::FUN_00468d00()
+void S5f9_Pt3::FUN_00468d00()
 {
     float len = (float)sqrt(SqrLength());
     if (len > 1e-6f)
@@ -27653,7 +27650,7 @@ struct RefObj
 {
     virtual ~RefObj();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };

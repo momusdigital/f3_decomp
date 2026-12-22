@@ -3,7 +3,6 @@
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
-extern "C" void _ReadWriteBarrier();
 
 typedef unsigned char Byte;
 
@@ -278,7 +277,7 @@ SplitWorkspace work;
         case 0x4f:
             terminalId = op - 0x30;
         terminal: {
-            int chunkId = codeOffset; _ReadWriteBarrier();
+            int chunkId = codeOffset; 
             int id = (mask & (chunkId << 8)) | (state->primitive + terminalId);
             evaluate(id,state->properties); }
         case 0:

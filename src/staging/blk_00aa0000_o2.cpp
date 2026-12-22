@@ -775,7 +775,7 @@ struct S_00aa36f0_State
 
 struct S_00aa36f0_Foo
 {
-    volatile unsigned int unk00;
+    unsigned int unk00;
     unsigned char unk04;
     unsigned char unk05;
     S_00aa36f0_State* unk08;

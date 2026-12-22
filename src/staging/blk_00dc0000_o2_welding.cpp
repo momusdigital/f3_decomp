@@ -222,7 +222,7 @@ struct S_00a64f60r_StringArray
     }
 };
 
-static __declspec(noinline) S00ddf070_Node* FUN_00ddf070(S00ddf070_Node* parent, const char* name, int value, int count,
+static S00ddf070_Node* FUN_00ddf070(S00ddf070_Node* parent, const char* name, int value, int count,
                                                          S00ddf070_StringArray* strings)
 {
     if (count == 0)
@@ -266,7 +266,7 @@ S00ddf070_Node* S00ddf070_RefR(S00ddf070_Node* p, const char* n, int v, int c, S
 S00ddf070_StringArray* volatile g00ddf070_strings;
 S00ddf070_Node* volatile g00ddf070_parent;
 const char* volatile g00ddf070_name;
-volatile int g00ddf070_v;
+int g00ddf070_v;
 S00ddf070_Node* volatile g00ddf070_out;
 void S00ddf070_Caller()
 {

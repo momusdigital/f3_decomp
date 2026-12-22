@@ -3,14 +3,8 @@
 // produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
 
 #include "mtrenderingsystem_decls.h"
-#pragma optimize("gty", on)
-#pragma optimize("", off)
-#pragma optimize("gty", on)
-#pragma optimize("", off)
 
 namespace fnv_00ba3690 {
-#pragma optimize("gty", on)
-extern "C" void _ReadWriteBarrier(void);
 
 struct HandlerRegistration
 {
@@ -54,7 +48,6 @@ RenderingState::RenderingState()
     {
         threadStages[i] = 0;
         threadCounts[i] = 0;
-        _ReadWriteBarrier();
     } while (++i < 3);
 }
 }  // namespace fnv_00ba3690
@@ -65,7 +58,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 struct WaitHandleCounter
 {
-    volatile long count;
+    long count;
     void* handle;
     unsigned int maximum;
 
@@ -414,7 +407,7 @@ namespace RenderShutdownDetail {
 typedef int(__stdcall* SemaphoreRelease)(void*, long, long*);
 struct TaskSemaphore
 {
-    volatile long count;
+    long count;
     void* handle;
     void Signal(SemaphoreRelease release)
     {
@@ -591,7 +584,7 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
 struct WorkerSync_ba2f30
 {
-    volatile long activeCount;
+    long activeCount;
     void* semaphore;
 };
 struct WorkerState_ba2f30
@@ -615,7 +608,7 @@ class ThreadCoordinator_ba2f30
   public:
     WorkerState_ba2f30* workers[2];
     unsigned int unk08;
-    volatile unsigned int counters[2];
+    unsigned int counters[2];
     void FUN_00ba2f30();
 };
 // @fnv 0x00ba2f30
@@ -720,7 +713,7 @@ struct ThreadState
 };
 struct SemaphoreState
 {
-    volatile int count;
+    int count;
     void* handle;
     int maximumCount;
     __forceinline void Release()
@@ -814,7 +807,7 @@ extern int(__stdcall* DAT_00fdf1c0)(void*);
 namespace ThreadStageSignalDetail {
 struct Semaphore
 {
-    volatile int count;
+    int count;
     void* handle;
     int maximum;
 };
@@ -823,7 +816,7 @@ class RenderingStageController : public TaskThreadManager
 {
   public:
     void* threads[3];
-    volatile int stages[3];
+    int stages[3];
     Semaphore semaphores[3];
 
     void FUN_00ba30f0(int threadIndex, int stage);
@@ -854,7 +847,7 @@ struct RefObjMt
 {
     virtual void vfn00();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 struct SubObjMt

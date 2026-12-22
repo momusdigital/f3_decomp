@@ -2,11 +2,7 @@
 #include "f3_common.h"
 #include "niglobalstringtable_decls.h"
 
-#pragma optimize("", off)
 
-#pragma intrinsic(strlen)
-#pragma optimize("gt", on)
-#pragma optimize("y", on)
 // Looks up or allocates a reference-counted copy of s in the global string table under a critical section and returns the string pointer.
 // @f3 0x008242a0 (community match, verified in this file)
 // pdb: NiGlobalStringTable::AddString | NiGlobalStringTable.obj | fnv360_0721_beta, udata, medium, conflict (skyrim: BSFixedString::BSFixedString)
@@ -48,6 +44,4 @@ char* NiGlobalStringTable::AddString(const char* s)
     return result;
 }
 
-#pragma optimize("", off)
 
-#pragma function(strlen, strcpy)

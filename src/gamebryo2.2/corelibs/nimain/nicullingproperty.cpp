@@ -121,7 +121,7 @@ struct NiPropertyVTable
 struct NiPropertyMem
 {
     void* vtable;
-    volatile long refs;
+    long refs;
     int unk08;
     int unk0c;
     int unk10;

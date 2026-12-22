@@ -300,16 +300,16 @@ struct FUN_00a71f60_cls : FUN_00a69320_base
     int unkB8;
     int unkBC;
     int unkC0;
-    volatile float m_c4;
+    float m_c4;
     volatile float m_c8;
-    volatile float m_cc;
-    volatile float m_d0;
-    volatile float m_d4;
-    volatile float m_d8;
-    volatile float m_dc;
-    volatile float m_e0;
-    volatile float m_e4;
-    volatile float m_e8;
+    float m_cc;
+    float m_d0;
+    float m_d4;
+    float m_d8;
+    float m_dc;
+    float m_e0;
+    float m_e4;
+    float m_e8;
     volatile int m_ec;
 
     FUN_00a71f60_cls();

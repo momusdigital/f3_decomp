@@ -46,8 +46,6 @@ void ImageSpaceManager::SetDepthOfFieldParameters(float strength, unsigned int m
 }
 
 extern ImageSpaceManager* DAT_011f91ac;
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 // Creates a NiScreenElementsData and NiScreenElements, configures its data, names it "Imagespace Effect Geometry", and updates it with zero time.
 // @fnv 0x00b8c170

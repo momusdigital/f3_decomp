@@ -478,7 +478,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 extern const char* DAT_0109b220;
 struct FixedStringHeader
 {
-    volatile long references;
+    long references;
     unsigned int unk04;
 };
 struct NiFixedString
@@ -539,7 +539,7 @@ class NiRefObject
   public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
     void DecRefCount()
     {
         if (InterlockedDecrement(&references) == 0)

@@ -27,7 +27,7 @@ template<class T>struct List{
  T item;List* next;
  List(const T& value):item(value),next(0){}
  static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}
- __declspec(noinline) void FUN_0061c430(T const& value){
+ void FUN_0061c430(T const& value){
   if(!value)return;
   List* tail=this;
   while(tail->next)tail=tail->next;

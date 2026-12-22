@@ -193,7 +193,7 @@ extern long (__stdcall* DAT_00d9b064)(volatile long* count);
 struct Shared405 {
     virtual void slot00();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 struct Raw405 {
     virtual void Destroy(unsigned int deleting);
@@ -4721,7 +4721,7 @@ struct FUN_00ae8bf0_t {
     ListNode680* head;
     ListNode680* tail;
     ListPool680 pool;
-    __declspec(noinline) void FUN_006e9670(SNode* const& item) {
+    void FUN_006e9670(SNode* const& item) {
         ListNode680* n = pool.FUN_00423640();
         n->data = item;
         n->next = 0;
@@ -17807,11 +17807,11 @@ struct FUN_00bf60e0 {
  LayoutNode* Head() const {return head;}
  LayoutItem*& Previous(LayoutNode*& node) const { LayoutItem** item=&node->item; node=node->prev; return *item; }
  LayoutItem*& Next(LayoutNode*& node) const { LayoutItem** item=&node->item; node=node->next; return *item; }
- __declspec(noinline) void FUN_006e9670(LayoutItem* const& item) {
+ void FUN_006e9670(LayoutItem* const& item) {
  LayoutNode* n=((Pool1951*)&count)->FUN_00423640(); n->item=item;n->next=0;n->prev=tail;
  if(tail){tail->next=n;++count;tail=n;}else{++count;head=n;tail=n;}
  }
- __declspec(noinline) void FUN_00883a70(LayoutItem* const& item) {
+ void FUN_00883a70(LayoutItem* const& item) {
  LayoutNode* n=((Pool1951*)&count)->FUN_00423640(); n->item=item;n->prev=0;n->next=head;
  if(head) head->prev=n;else tail=n;head=n;++count;
  }
@@ -19499,7 +19499,7 @@ unsigned unk30;
 unsigned unk34;
 FontData* data;};
 inline void NormalizeSmartQuotes(unsigned char* c) {switch(*c) {case 0x91:case 0x92:*c='\'';break;case 0x93:case 0x94:*c='"';break;}}
-struct Manager { Font* pFont[8];__declspec(noinline) float FUN_00bf3b30(int);Point FUN_00bf4890(const char*,int,float,int);};
+struct Manager { Font* pFont[8];float FUN_00bf3b30(int);Point FUN_00bf4890(const char*,int,float,int);};
 // pdb: FontManager::GetLinePadding | Font.obj | fnv360_0822_debug, call_gap_sim, low
 // pdb params: aiFont
 float Manager::FUN_00bf3b30(int font) {
@@ -21400,7 +21400,7 @@ struct LayoutString {
     bool operator==(const char* other) const { return !StrCmp(other, true); }
 };
 
-__declspec(noinline) bool LayoutString::FUN_004019c0(const char* text, unsigned int minimumCapacity)
+bool LayoutString::FUN_004019c0(const char* text, unsigned int minimumCapacity)
 {
     unsigned int length = text ? strlen(text) : 0;
     unsigned int capacity = length > minimumCapacity ? length : minimumCapacity;
@@ -21437,7 +21437,7 @@ __declspec(noinline) bool LayoutString::FUN_004019c0(const char* text, unsigned 
     return length != 0;
 }
 
-__declspec(noinline) bool LayoutString::FUN_004a8ce0(const LayoutString& source)
+bool LayoutString::FUN_004a8ce0(const LayoutString& source)
 {
     unsigned int length = source.sLen == 0xffff ? strlen(source.pString) : source.sLen;
     if (length <= sMaxLen)
@@ -21465,7 +21465,7 @@ __declspec(noinline) bool LayoutString::FUN_004a8ce0(const LayoutString& source)
     return length != 0;
 }
 
-__declspec(noinline) LayoutString& LayoutString::FUN_00684eb0(const LayoutString& other)
+LayoutString& LayoutString::FUN_00684eb0(const LayoutString& other)
 {
     if (other.pString)
     {
@@ -25236,7 +25236,7 @@ int Owner::FUN_00be8090(int index) { return entries[index].value; }
 namespace f3m_00bf3a40 {
 // pdb: FontManager::GetCharType | Font.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: acchar
-__declspec(noinline) int __stdcall FUN_00bf3a40(int character) {
+int __stdcall FUN_00bf3a40(int character) {
     char c = static_cast<char>(character);
 
     switch (c) {
@@ -25516,7 +25516,7 @@ int __cdecl FUN_00bea8d0(int value);
 struct RefObj {
     virtual void Destroy0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
 };
 
 struct RefPtr {
@@ -27148,7 +27148,7 @@ struct Map {
     virtual bool Equal(int key, int stored);
     unsigned int bucketCount;
     Entry** buckets;
-    __declspec(noinline) bool FUN_00bea7b0(int key, Node*& node)
+    bool FUN_00bea7b0(int key, Node*& node)
     {
         Entry* entry = buckets[Hash(key)];
         while (entry) {
@@ -27318,7 +27318,7 @@ extern PoolNode* DAT_0106e588;
 struct Lock {
     volatile long owner;
     unsigned int depth;
-    __declspec(noinline) void FUN_00409a80(unsigned int) {
+    void FUN_00409a80(unsigned int) {
         unsigned int thread = GetCurrentThreadId();
         if ((unsigned int)owner == thread) { ++depth; return; }
         unsigned int spins = 0;
@@ -27334,7 +27334,7 @@ struct List {
     PoolNode* first;
     PoolNode* last;
     unsigned int count;
-    __declspec(noinline) void FUN_00bd12d0() {
+    void FUN_00bd12d0() {
         PoolNode* node = first;
         while (node) {
             PoolNode* next = node->next;
@@ -29388,7 +29388,7 @@ struct List {
     List* next;
     List(FUN_00bedbe0* value) : item(value), next(0) {}
     static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    __declspec(noinline) void FUN_0061c430(FUN_00bedbe0** value) {
+    void FUN_0061c430(FUN_00bedbe0** value) {
         if(!*value) return;
         List* node=this;
         while(node->next) node=node->next;
@@ -34671,7 +34671,7 @@ struct Pointer {
  Extra* object;
  Pointer(Extra* p):object(p) {if(object) object->IncRefCount();}
  ~Pointer() {if(object) object->DecRefCount();}
- __declspec(noinline) Pointer& FUN_008e9650(Extra* p) {
+ Pointer& FUN_008e9650(Extra* p) {
   if(object!=p) {
    if(object) object->DecRefCount();
    object=p;
@@ -34792,7 +34792,7 @@ struct FadeNode { FadeItem* item; FadeNode* next; };
 struct FadeList : FadeNode {
     FadeList() { item=0; next=0; }
     void FUN_0049fac0(FadeItem** item);
-    __declspec(noinline) void FUN_00421610(FadeItem** item);
+    void FUN_00421610(FadeItem** item);
     void FUN_006c8220();
     ~FadeList() { FUN_006c8220(); }
 };
@@ -36224,7 +36224,7 @@ int CharTable::FUN_00be91f0(int iChar, int iMode)
 // @f3 0x00bea990 (community match, verified in this file)
 extern void* DAT_01179800;
 namespace f3m_00bea990 {
-struct RefBE { virtual void slot00(); virtual void Release(); volatile long refs; int unk08; int unk0c; };
+struct RefBE { virtual void slot00(); virtual void Release(); long refs; int unk08; int unk0c; };
 struct ItemBE { int unk00,unk04,unk08,unk0c,unk10; unsigned short value; RefBE* FUN_00824a50(void*); };
 struct OwnerBE { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28; ItemBE* item; void FUN_00bea990(); };
 void OwnerBE::FUN_00bea990() {
@@ -36851,12 +36851,11 @@ void __thiscall BFB670StandIn::FUN_00bfb670(
 
 // @f3 0x00bef5a0 (community match, verified in this file)
 extern const char FUN_00db3438[];
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00bef5a0 {
 struct LocalShared
 {
     virtual void vf00();
-    volatile long references;
+    long references;
     virtual void vf04();
 };
 
@@ -39222,7 +39221,6 @@ FUN_00bf6a90::~FUN_00bf6a90() { while (list.count) delete list.RemoveHead(); }
 
 // @f3 0x00be75c0 (community match, verified in this file)
 #include <string.h>
-#pragma intrinsic(memset)
 namespace f3m_00be75c0 {
 namespace Small526 {
 union State {unsigned words[10];unsigned char bytes[40];State(){memset(bytes,0,sizeof(bytes));}};
@@ -39884,7 +39882,7 @@ struct SceneObject {
     unsigned int unk098;
     Shader* FUN_00826590(int);
     __forceinline void hide(bool b) { if(b) flags|=1; else flags&=~1; }
-    __declspec(noinline) void FUN_00bea600(const Matrix3&,const Point3&,const Point3&);
+    void FUN_00bea600(const Matrix3&,const Point3&,const Point3&);
     __forceinline void setPosition(const Point3& p) { position=p; }
 };
 struct RenderNode : SceneObject {
@@ -40041,7 +40039,7 @@ struct AtlasPath {
     void FUN_00ba3700(const char*);
     const char* c_str() const { return capacity<16?text.sbuf:text.large; }
 };
-__declspec(noinline) void __cdecl Tile_GetTextureAtlasInfo(const char* name,const char* file,LocalString* outName,Rect4& outRect)
+void __cdecl Tile_GetTextureAtlasInfo(const char* name,const char* file,LocalString* outName,Rect4& outRect)
 {
     char path[260];
     strcpy_s(path,260,DAT_00dd1dc4);
@@ -40126,7 +40124,7 @@ __forceinline bool useful(const char* s) { return s && *s && (*s!=' ' || s[1]); 
 extern const double DAT_00e035e8=111.0;
 extern const double DAT_00e035f0=110.0;
 
-__declspec(noinline) void SceneObject::FUN_00bea600(const Matrix3& r,const Point3& shift,const Point3& origin) {
+void SceneObject::FUN_00bea600(const Matrix3& r,const Point3& shift,const Point3& origin) {
     rotation=r;
     Point3 rotated(
         r.values[0][0]*shift.x+r.values[0][1]*shift.y+r.values[0][2]*shift.z,
@@ -41346,7 +41344,7 @@ struct StandIn9390
     int FUN_00be9390(int param1, int param2);
 };
 
-__declspec(noinline) unsigned int StandIn9390::FUN_00be8340(int a_iType) {
+unsigned int StandIn9390::FUN_00be8340(int a_iType) {
     unsigned int uiFlag = 0;
     switch (a_iType) {
     case 1: uiFlag = 0x1; break;
@@ -41560,7 +41558,7 @@ void __cdecl FUN_00887da0(const char*,...);
 namespace a00bef8f0 {
 // pdb: Tile::ParseFile | Tile.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apName, apData, apSize
-__declspec(noinline) f3m_00bf37b0::ParseNode* __cdecl FUN_00bef8f0(const char* path,const char* a,unsigned int b) {
+f3m_00bf37b0::ParseNode* __cdecl FUN_00bef8f0(const char* path,const char* a,unsigned int b) {
     using namespace a00bef8f0;
     const char* savedPath=path;
     a00bef8f0::Owner* owner=(a00bef8f0::Owner*)new f3m_00bfd250::FUN_00bede40;
@@ -41684,7 +41682,7 @@ namespace SolPort {
 struct Holder {
     virtual void slot00();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
     unsigned int unk08;
     void* stream;
     unsigned char unk10;
@@ -42389,7 +42387,7 @@ struct Text {
     unsigned int FUN_00402240() const;
     Text* FUN_00402540(const char* suffix);
 };
-__declspec(noinline) unsigned int Text::FUN_00402240() const
+unsigned int Text::FUN_00402240() const
 {
     if (cachedLength == 0xffff)
         return strlen(buffer);
@@ -42575,7 +42573,7 @@ struct Font7520 {
 struct Shell7520 {
     int FUN_00bf3a40(char character);
 };
-__declspec(noinline) int Shell7520::FUN_00bf3a40(char character)
+int Shell7520::FUN_00bf3a40(char character)
 {
     switch (character) {
         case 0: return 0x20;

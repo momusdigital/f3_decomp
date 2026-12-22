@@ -710,7 +710,6 @@ struct FinishPacket : DynamicsPacket {
 // The hk* declarations and inline definitions below are the SDK's own, cut to what this function uses; the classes
 // marked "stand-in" keep only the members read here at their offsets.
 extern "C" unsigned __int64 __rdtsc(void);
-#pragma intrinsic(__rdtsc)
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
 class hkOstream; class hkClass; class hkpJacobianSchema; class hkpWorld; class hkpEntity; class hkpSimulationIsland;
 class hkpConstraintQueryIn; struct hkpImpulseLimitBreachedHeader; class hkMemory; class hkFinishLoadedObjectFlag; class hkStreamWriter; class hkTrackerTypeTreeNode;
@@ -1923,7 +1922,7 @@ namespace f3m_00a23e70
 {
 // 0x00a23e70 is Havok's createAndAppendNewTask compiled out of line (0x00a240d0 inlines it at both call sites).
 // pdb: createAndAppendNewTask | hkpCpuIntegrateJob.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00a23e70( const hkpBuildJacobianTaskHeader* taskHeader, hkpBuildJacobianTaskCollection* outBuildCollection, hkpSolveJacobiansTaskCollection* outSolveCollection,
+static void FUN_00a23e70( const hkpBuildJacobianTaskHeader* taskHeader, hkpBuildJacobianTaskCollection* outBuildCollection, hkpSolveJacobiansTaskCollection* outSolveCollection,
 	hkpBuildJacobianTask*& prevBuildTask, hkpSolveConstraintBatchTask*& prevSolveTask, hkpSolveConstraintBatchTask*& firstTaskOfPreviousBatch, hkpSolveConstraintBatchTask*& firstTaskOfCurrentBatch,
 	hkpJacobianSchema*& schemas, hkpSolverElemTemp*& elemTemp, hkLocalArray<hkConstraintInternalInfo>& constraintsForThisTask,
 	int& batchIndexOfLastTask, int currentBatchIndex, hkUint16*& ptrToBatchSize,

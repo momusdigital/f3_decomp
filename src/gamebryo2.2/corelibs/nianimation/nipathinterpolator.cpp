@@ -1804,7 +1804,7 @@ struct PathMotion : NiKeyBasedInterpolatorStub
 
 extern "C" double __cdecl sqrt(double);
 extern double DAT_01017cf8;
-__declspec(noinline) FV3 PathBasis::FUN_0053d1a0(const FV3& v) const
+FV3 PathBasis::FUN_0053d1a0(const FV3& v) const
 {
     FV3 cross(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x);
     float length = float(sqrt(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z));

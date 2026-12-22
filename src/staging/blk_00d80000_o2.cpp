@@ -2302,7 +2302,7 @@ struct d94eb0_cls { unsigned char b; };
 extern "C" d94eb0_cls* d94eb0_target(void);
 // @fnv 0x00d94eb0
 // pdb: canSolveOnSingleProcessor | hkpCpuIntegrateJob.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00d94eb0(d94eb0_cls* dst)
+static void FUN_00d94eb0(d94eb0_cls* dst)
 {
     *(unsigned char*)dst = 0;
 }
@@ -2511,7 +2511,6 @@ static __forceinline void InitEv(Ev* e, Ev* ev, unsigned char type, unsigned cha
     e->type = type;
     e->b01 = 0;
     e->b02 = flag;
-    _ReadWriteBarrier();
     e->w04 = size;
     e->w06 = -1;
     e->w10 = ev->w10;
@@ -2528,12 +2527,12 @@ struct Placed2 : Ev { __forceinline Placed2(Ev* ev, State* s) {
                     this->i2c = ev->m_2c->m_20;
                 
 } };
-struct EmptyScope { EmptyScope() { _ReadWriteBarrier(); } ~EmptyScope() { _ReadWriteBarrier(); } };
+struct EmptyScope { EmptyScope() {  } ~EmptyScope() {  } };
 struct Stage0 : Ev { __forceinline Stage0(Ev* ev, State* s){
                     InitEv(this, ev, 6, 1, 0x40);
                     this->m_20 = (M20*)s->m_14;
                     this->m_28 = s->m_30 - (int)this->m_20;
-                    this->i2c = s->m_3c - (int)this->m_20; _ReadWriteBarrier();
+                    this->i2c = s->m_3c - (int)this->m_20; 
                     this->m_30 = s->m_40 - (int)this->m_20;
                     this->m_24 = s->m_18;
                     this->m_34 = s->m_44;
@@ -3316,48 +3315,48 @@ struct FUN_00d84bd0
 {
     unsigned int m_00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile unsigned int m_08;
+    unsigned short m_06;
+    unsigned int m_08;
     unsigned int unk0c;
-    volatile unsigned short m_10;
+    unsigned short m_10;
     unsigned short unk12;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    volatile float m_20;
+    float m_20;
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2c;
     unsigned int unk30;
-    volatile float m_34;
+    float m_34;
     unsigned int unk38;
     unsigned int unk3c;
     unsigned int unk40;
     unsigned int unk44;
-    volatile float m_48;
+    float m_48;
     unsigned int unk4c;
     unsigned int unk50;
     unsigned int unk54;
     unsigned int unk58;
     unsigned int unk5c;
-    volatile float m_60;
+    float m_60;
     unsigned int unk64;
     unsigned int unk68;
     unsigned int unk6c;
     unsigned int unk70;
-    volatile float m_74;
+    float m_74;
     unsigned int unk78;
     unsigned int unk7c;
     unsigned int unk80;
     unsigned int unk84;
-    volatile float m_88;
+    float m_88;
     unsigned int unk8c;
     unsigned int unk90;
     unsigned int unk94;
     unsigned int unk98;
     unsigned int unk9c;
-    volatile unsigned short m_a0;
-    volatile unsigned char m_a2;
+    unsigned short m_a0;
+    unsigned char m_a2;
 
     FUN_00d84bd0();
 };

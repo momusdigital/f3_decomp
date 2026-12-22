@@ -1171,7 +1171,7 @@ struct AgentFuncsD3D {
     bool m_bB;
 };
 
-static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
+static void InitFuncsB(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateRetObj;
     pkFuncs->m_pfnB = FUN_00d3d3e0;
@@ -1181,7 +1181,7 @@ static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
     pkFuncs->m_bB = false;
 }
 
-static __declspec(noinline) void InitFuncsA(AgentFuncsD3D* pkFuncs)
+static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateTargetAgent;
     pkFuncs->m_pfnB = QueryD3DCollector;

@@ -3691,7 +3691,7 @@ extern char* DAT_0109b220;
 struct FNVRefObject {
     virtual void UnusedVirtual();
     virtual void DeleteThis();
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct FNVHolder {
     void* vtable;
@@ -3936,8 +3936,8 @@ struct FUN_00a362f0 {
   unsigned int unk38;
   unsigned int unk3c;
   unsigned int unk40;
-  volatile unsigned int unk44;
-  volatile unsigned int unk48;
+  unsigned int unk44;
+  unsigned int unk48;
   unsigned int unk4c;
   unsigned int unk50;
   unsigned int unk54;
@@ -4353,7 +4353,7 @@ __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct S_a3dd40_Obj {
     virtual ~S_a3dd40_Obj();
     virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount() throw() { if (!InterlockedDecrement(&m_uiRefCount)) DeleteThis(); }
 };
 
@@ -4652,7 +4652,7 @@ void ComputeTCBKeyTangents(TCBKeyS* keys, unsigned int count, unsigned int strid
             out = result;
 
             Vec3S deltaAgain;
-            deltaAgain.x = *(volatile float*)(p - 2) - p[-18];
+            deltaAgain.x = *(float*)(p - 2) - p[-18];
             deltaAgain.y = p[-1] - p[-17];
             deltaAgain.z = p[0] - p[-16];
             Vec3S scaledDeltaAgain;

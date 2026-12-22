@@ -633,7 +633,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct Obj {
     virtual ~Obj();
     long unk04;
-    volatile long refs;
+    long refs;
     void DecRef(){if(InterlockedDecrement(&refs)==0)delete this;}
 };
 struct C {
@@ -933,7 +933,7 @@ unsigned int size;int unk28;BatchMemory* next;unsigned int Size(){return size;}B
 };
 extern BatchHandler* DAT_0106cdcc;
 struct RefreshGrid {virtual void v0();virtual void v4();virtual void Clear();};
-struct RefreshRef {virtual void v0();virtual void Destroy();volatile long count;void DecRef(){if(InterlockedDecrement(&count)==0)Destroy();}};
+struct RefreshRef {virtual void v0();virtual void Destroy();long count;void DecRef(){if(InterlockedDecrement(&count)==0)Destroy();}};
 struct RefreshList {void FUN_006c8220();};
 extern RefreshRef* DAT_0116f3d8;extern bool DAT_00f4c96c;
 struct BatchTES

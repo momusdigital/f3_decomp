@@ -56,7 +56,7 @@ void FUN_00df25f0(int aiContext, CommandRecord* apRecords, int c)
     CommandRecord* pEnd = (CommandRecord*)((char*)apRecords + c);
     if (apRecords < pEnd)
     {
-        int ctx = *(volatile int*)&aiContext;
+        int ctx = *(int*)&aiContext;
         do
         {
             switch (apRecords->tag)

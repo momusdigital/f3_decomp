@@ -7470,7 +7470,7 @@ int FUN_00a2d140()
 {
     if (DAT_011f3699 != 0)
         return 0;
-    *(volatile char*)&DAT_011f3699 = 1;
+    *(char*)&DAT_011f3699 = 1;
     DAT_011f3d7c = 0;
     DAT_011f3c5c = 0;
     DAT_011f3bcc = 0;

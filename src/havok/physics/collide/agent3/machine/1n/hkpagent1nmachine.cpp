@@ -2430,7 +2430,7 @@ struct __declspec(align(16)) TOIBody
 extern double DAT_00db38a8, DAT_00e7d368, DAT_00dc1238, DAT_00dc0ac8, DAT_00dd8ac8;
 struct __declspec(align(16)) TOIVec { float x, y, z, w; };
 // pdb: contactPointIsValid | hkpAgent1nMachine.obj | tesv_win, objrun_open, low
-static __declspec(noinline) int FUN_00da37d0(const TOIBody* b, const TOIBody* a, float tolerance, const float* speed, float bias)
+static int FUN_00da37d0(const TOIBody* b, const TOIBody* a, float tolerance, const float* speed, float bias)
 {
     const float* bp = b->m_pos.m128_f32;
     const float* ap = a->m_pos.m128_f32;
@@ -2470,11 +2470,11 @@ void ForceEmit_da37d0_9f2()
     s_toiOut_9f2 = FUN_00da37d0((const TOIBody*)s_toiA_9f2, (const TOIBody*)s_toiB_9f2, s_toiF_9f2, (const float*)s_toiP_9f2, s_toiF_9f2);
 }
 
-volatile int g_toiA;
-volatile int g_toiB;
-volatile float g_toiF;
-volatile int g_toiP;
-volatile int g_toiOut;
+int g_toiA;
+int g_toiB;
+float g_toiF;
+int g_toiP;
+int g_toiOut;
 void CallTarget_da37d0()
 {
     g_toiOut = FUN_00da37d0((const TOIBody*)g_toiB, (const TOIBody*)g_toiA, g_toiF, (const float*)g_toiP, g_toiF);

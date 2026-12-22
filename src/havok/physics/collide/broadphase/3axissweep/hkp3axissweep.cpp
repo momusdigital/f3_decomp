@@ -611,7 +611,7 @@ void __cdecl FUN_00d19fa0(unsigned int* auiValues, int lo, int hi, int auiUnused
             }
             while ((unsigned short)pivot.v < (unsigned short)auiValues[j]
                 || ((unsigned short)pivot.v == (unsigned short)auiValues[j]
-                    && *(volatile unsigned short*)((char*)&pivot.v + 2) < ((unsigned short*)&auiValues[j])[1])) {
+                    && *(unsigned short*)((char*)&pivot.v + 2) < ((unsigned short*)&auiValues[j])[1])) {
                 --j;
             }
             if (j < i) {
@@ -686,7 +686,7 @@ void __cdecl QuickSortByLowWord(unsigned int* auiArray, int lo, int hi, int auiU
 
 // @fnv 0x00d10b10
 // pdb: staticIsBitSet | hkp3AxisSweep.obj | tesv_win, objrun_open, low
-static int __declspec(noinline) FUN_00d10b10(void* self, int index, unsigned int* apuiBits)
+static int FUN_00d10b10(void* self, int index, unsigned int* apuiBits)
 {
     unsigned int mask = 1u << (index & 31);
     return (int)(mask & apuiBits[index >> 5]);
@@ -903,7 +903,6 @@ struct AllocObj {
 
 void __cdecl FUN_00c908c0(void* alloc, void* self, int newCap, int elemSize);
 
-extern "C" void _ReadWriteBarrier(void);
 struct d11Out {
     char* m_data;
     int m_iElementCount;
@@ -1178,7 +1177,6 @@ template<class T> struct SweepArray {
     }
 };
 static const __m128 sweepBias={65536.0f,65536.0f,65536.0f,65536.0f};
-extern "C" void _ReadWriteBarrier(void);
 struct SweepBound { int x,y,z,w; SweepBound(const int* p):x(p[0]),y(p[1]),z(p[2]),w(p[3]) {} };
 }  // namespace fnv_00d13bd0
 
@@ -1459,7 +1457,6 @@ hkVector4q mx; mx.set(fInvScaleX*hx,fInvScaleY*hy,fInvScaleZ*hz,0.0f);
 }
 }  // namespace fnv_00d11650
 
-extern "C" void _ReadWriteBarrier();
 // Havok axis sweep. Based on community near miss nm_5cdcf740ad53441b93a7.
 //
 // The sweep shape keeps a block of 32 sixteen byte records; every block owns
@@ -1480,7 +1477,6 @@ struct AudioSink {
             int actualMasks = size / 4;
             buffer = result;
             // Preserve the buffer store before publishing its allocation flags.
-            _ReadWriteBarrier();
             masks = actualMasks;
             return;
         }
@@ -1668,7 +1664,6 @@ void AxisSweep::FUN_00d14100(int* index, EventList* events)
 }
 
 
-extern "C" void _ReadWriteBarrier();
 struct SweepNodeX {
  unsigned int minimum;
  unsigned int maximum;
@@ -1688,7 +1683,7 @@ struct SweepGroupX {
  void remove(unsigned short value) {
   int i=find(value); removeAt(i);
  }
- void removeAt(int i) { --*(volatile int*)&size;
+ void removeAt(int i) { --*(int*)&size;
   if(size!=i) data[i]=data[size];
  }
 };
@@ -1739,7 +1734,7 @@ struct Alloc {
 
 struct Item {
     unsigned int unk00, unk04, unk08, unk0C, unk10;
-    volatile unsigned int m_14;
+    unsigned int m_14;
 };
 
 struct ItemList {
@@ -1763,7 +1758,7 @@ struct CacheOwner {
 
     int unkA4, unkA8;
     SweepArray<SweepEndpoint> axis[3];
-    __declspec(noinline) void FUN_00d13950(Blk* array, unsigned int a2);
+    void FUN_00d13950(Blk* array, unsigned int a2);
     void FUN_00d15f10(ItemList* a1, unsigned int a2);
 };
 
@@ -1974,7 +1969,7 @@ struct Sweep {
     FUN_00d11da0_cls m_axis2;
     int uD0; int uD4;
     char* m_markerBase;
-    __declspec(noinline) void FUN_00d10b30(Node16* buf, int index, Node16* node);
+    void FUN_00d10b30(Node16* buf, int index, Node16* node);
     void FUN_00d112c0(int a1, unsigned int a2, Node16* node, int a4, void* buf);
     void FUN_00d142b0(int* handle, Input* input, PairArr* outPairs);
 };
@@ -1989,7 +1984,6 @@ struct __declspec(align(16)) BoundVector {
 namespace fnv_00d175f0 {
 #include <xmmintrin.h>
 
-extern "C" void _ReadWriteBarrier(void);
 struct SweepEnd { unsigned short value, handle; };
 struct SweepNode {
     unsigned short minY, minZ, maxY, maxZ, minX, maxX;

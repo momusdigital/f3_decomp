@@ -350,7 +350,7 @@ float __cdecl FUN_009ea230(const float* data, int count, int stride, int steps) 
 float __cdecl FUN_00954b60() throw();
 
 // 0x9e93b0: extents and center of the points projected on three axes.
-static __declspec(noinline) void ObbExtents(const float* verts, int numVerts, int striding, hkVector4& halfExtents,
+static void ObbExtents(const float* verts, int numVerts, int striding, hkVector4& halfExtents,
                                             const hkVector4* axes, hkVector4& center)
 {
     hkVector4 minV;
@@ -426,7 +426,7 @@ static __forceinline float TriangleArea(const hkVector4& e0, const hkVector4& e1
 }
 
 // 0x9eaf10: area-weighted mean and covariance of the triangles.
-static __declspec(noinline) void ObbCovariance(const float* vertices, int count, int stride, hkRotation* covariance,
+static void ObbCovariance(const float* vertices, int count, int stride, hkRotation* covariance,
                                                hkVector4* center, hkBool perturb)
 {
     int n = count / 3;
@@ -658,7 +658,7 @@ struct __declspec(align(16)) Vec
 };
 
 // 0x009e93b0: half extents and centre of the vertices projected on three axes.
-static __declspec(noinline) void FUN_009e93b0(const float* verts, int count, int stride, Vec& extents, const Vec* axes,
+static void FUN_009e93b0(const float* verts, int count, int stride, Vec& extents, const Vec* axes,
                                               Vec& position)
 {
     Vec lower;
@@ -711,7 +711,7 @@ static __declspec(noinline) void FUN_009e93b0(const float* verts, int count, int
 }
 
 // 0x009e97e0: volume of the box spanned by the first two axes (third from their cross product).
-static __declspec(noinline) float FUN_009e97e0(const float* verts, int count, int stride, const Vec* axes)
+static float FUN_009e97e0(const float* verts, int count, int stride, const Vec* axes)
 {
     Vec tmp[3];
     tmp[0] = axes[0];
@@ -728,7 +728,7 @@ static __declspec(noinline) float FUN_009e97e0(const float* verts, int count, in
 }
 
 // 0x009e9c60: the two axes moved by step along the direction, then made orthonormal again.
-static __declspec(noinline) void FUN_009e9c60(const Vec* axes, Vec* direction, float step, Vec* out)
+static void FUN_009e9c60(const Vec* axes, Vec* direction, float step, Vec* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -743,7 +743,7 @@ static __declspec(noinline) void FUN_009e9c60(const Vec* axes, Vec* direction, f
     out[2].normalize3();
 }
 
-static __declspec(noinline) float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride,
+static float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride,
                                                const Vec* axes, float afStep, Vec* direction, int maxIter)
 {
     float fb = 0;
@@ -841,7 +841,7 @@ static __declspec(noinline) float FUN_009e9ee0(const float* apVertices, int numV
 
 // 0x009e9a70: numerical gradient of the box volume with respect to the first two axes,
 // negated, and scaled down to unit length when longer.
-static __declspec(noinline) void FUN_009e9a70(const float* verts, int count, int stride, const Vec* axes, float delta,
+static void FUN_009e9a70(const float* verts, int count, int stride, const Vec* axes, float delta,
                                               Vec* direction)
 {
     Vec tmp[2];
@@ -869,7 +869,7 @@ static __declspec(noinline) void FUN_009e9a70(const float* verts, int count, int
 }
 
 // 0x009ea230: turns the axes step by step down the volume gradient while the volume shrinks.
-static __declspec(noinline) float FUN_009ea230(const float* verts, int count, int stride, int maxIterations,
+static float FUN_009ea230(const float* verts, int count, int stride, int maxIterations,
                                                const Vec* initialAxes, Vec* resultAxes)
 {
     float step = 0.001f;
@@ -1260,7 +1260,7 @@ struct B8_9e3220 { V4_9e3220 a; V4_9e3220 b; };
 struct Xf_9e3220 { void hkVector4_setTransformedPos(const M44_9e3220* m, const V4_9e3220* v); };
 
 // pdb: hkVector4::setTransformedPos | hkVector4.obj | tesv_win, objopen_prop, low
-static __declspec(noinline) void FUN_009e3220(V3_9e3220* a, V3_9e3220* b,
+static void FUN_009e3220(V3_9e3220* a, V3_9e3220* b,
                                               const M44_9e3220* m, B8_9e3220* out)
 {
     V4_9e3220 p;

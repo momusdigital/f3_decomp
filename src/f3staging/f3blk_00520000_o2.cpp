@@ -23549,7 +23549,6 @@ bool FUN_0052d610(const ScriptParameter* paramInfo, const char* scriptData, TESO
 
 // @f3 0x00534ed0 (community match, verified in this file)
 extern "C" unsigned long __readfsdword(unsigned long);
-#pragma intrinsic(__readfsdword)
 namespace Task1516 {extern const char DAT_00db3438[];}
 class TESForm {public:virtual ~TESForm();int a,b,c,d,e;};
 class TESFullName {public:virtual ~TESFullName();const char* name;};
@@ -28452,7 +28451,7 @@ struct Pair53 {
 struct Ref53 {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
 };
 
 struct Ptr53 {
@@ -30444,7 +30443,7 @@ struct Effect {
 struct Shader {
     virtual void s00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRef() { InterlockedIncrement(&refCount); }
     void DecRef() { if (InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };
@@ -31092,14 +31091,14 @@ struct Matrix {
 struct FUN_0046c0f0 {
     virtual void slot0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8;
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { if (!InterlockedDecrement(&refs)) DeleteThis(); }
     void* operator new(unsigned size);
     void operator delete(void* p);
     void Setup();
-    __declspec(noinline) FUN_0046c0f0(const Point3& pos, const Point2& size, const Matrix& rot);
+    FUN_0046c0f0(const Point3& pos, const Point2& size, const Matrix& rot);
 };
 struct List { void FUN_00bd12d0(); };
 struct Manager {
@@ -36255,7 +36254,7 @@ unsigned int unk014;
 unsigned int unk018;
 FUN_0040eda0();void ExtraDataList_SetCanNotWear(bool);
 };
-struct List:Alloc {FUN_0040eda0* item;List* next;List():item(0),next(0){}List(FUN_0040eda0* value):item(value),next(0){}FUN_0040eda0* GetItem(){return item;}__declspec(noinline) void FUN_0049fac0(FUN_0040eda0** value);void AddHead(FUN_0040eda0*& p){FUN_0049fac0(&p);}};
+struct List:Alloc {FUN_0040eda0* item;List* next;List():item(0),next(0){}List(FUN_0040eda0* value):item(value),next(0){}FUN_0040eda0* GetItem(){return item;}void FUN_0049fac0(FUN_0040eda0** value);void AddHead(FUN_0040eda0*& p){FUN_0049fac0(&p);}};
 void List::FUN_0049fac0(FUN_0040eda0** value){if(*value){if(item){List* node=new List(item);node->next=next;next=node;}item=*value;}}
 struct Holder:Alloc {List* entries;List* GetList(){return entries;}void FUN_0047fd30();~Holder(){FUN_0047fd30();}};
 struct Changes {FUN_0040eda0* InventoryChanges_WearingObject(Form*,int);Holder* InventoryChanges_GetInventoryItem(Form*,int);};Changes* FUN_0047e090(Ref*);
@@ -42579,7 +42578,7 @@ struct QStr53b7c0 {
  QStr53b7c0() : pString(0), sLen(0), sMaxLen(0) {}
  ~QStr53b7c0() { FUN_00401b10(); }
  void FUN_00401b10();
- __declspec(noinline) bool Set(const char* text, unsigned int len) { pString = (char*)text; sLen = (unsigned short)len; return true; }
+ bool Set(const char* text, unsigned int len) { pString = (char*)text; sLen = (unsigned short)len; return true; }
 };
 void QStr53b7c0::FUN_00401b10()
 {
@@ -42964,7 +42963,7 @@ struct Actor53b7c0 {
 extern char DAT_00f47aa8, DAT_00f47ac4;
 void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
 int __cdecl FUN_00c007fc(char*, unsigned, const char*);
-__declspec(noinline) void __cdecl FUN_00403a00(QStr53b7c0* str, const char* format, ...)
+void __cdecl FUN_00403a00(QStr53b7c0* str, const char* format, ...)
 {
  char buffer[0x1000];
  va_list args;
@@ -45974,8 +45973,8 @@ struct Text : TextData {
     Text() { data = 0; len = 0; cap = 0; }
     Text(const Text& o) { const char* s = o.data; data = 0; len = 0; cap = 0; FUN_004019c0(s, 0); }
     ~Text() { if (data) GetHeap()->FUN_0086ba60(data); }
-    __declspec(noinline) bool FUN_004019c0(const char* s, unsigned int n);
-    __declspec(noinline) Text* FUN_00402540(const char* s);
+    bool FUN_004019c0(const char* s, unsigned int n);
+    Text* FUN_00402540(const char* s);
 };
 
 bool Text::FUN_004019c0(const char* source, unsigned int requested) {
@@ -47286,10 +47285,10 @@ namespace z53f850 {
 
 struct Obj; struct Body; struct Cell; struct Process; struct Attach; struct Controller;
 struct Heap {void FUN_0086ba60(void*); void* FUN_0086b930(unsigned);}; extern Heap DAT_01090a78;
-struct Text {char* data; unsigned short len,capacity; Text():data(0),len(0),capacity(0){} Text(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} Text(const Text& p); ~Text(); __declspec(noinline) bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const Text*); __declspec(noinline) Text& FUN_00402540(const char*);};
+struct Text {char* data; unsigned short len,capacity; Text():data(0),len(0),capacity(0){} Text(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} Text(const Text& p); ~Text(); bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const Text*); Text& FUN_00402540(const char*);};
 void FUN_0061ce40(Text); void FUN_006195d0(const char*,...);
-struct InlineText {char* data; unsigned short len,capacity; InlineText():data(0),len(0),capacity(0){} InlineText(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} InlineText(const InlineText& p){FUN_004029b0(&p);} ~InlineText(){if(data)DAT_01090a78.FUN_0086ba60(data);} __declspec(noinline) bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const InlineText*); __declspec(noinline) InlineText& FUN_00402540(const char*);};
-__declspec(noinline) bool Text::FUN_004019c0(const char* text,unsigned reserve) {
+struct InlineText {char* data; unsigned short len,capacity; InlineText():data(0),len(0),capacity(0){} InlineText(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} InlineText(const InlineText& p){FUN_004029b0(&p);} ~InlineText(){if(data)DAT_01090a78.FUN_0086ba60(data);} bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const InlineText*); InlineText& FUN_00402540(const char*);};
+bool Text::FUN_004019c0(const char* text,unsigned reserve) {
  unsigned length=text?(unsigned)strlen(text):0;
  if(length>reserve)reserve=length;
  if(reserve<=capacity) {
@@ -47303,7 +47302,7 @@ __declspec(noinline) bool Text::FUN_004019c0(const char* text,unsigned reserve) 
  }
  len=(unsigned short)(length>65535?65535:length);return length!=0;
 }
-__declspec(noinline) Text& Text::FUN_00402540(const char* text) {
+Text& Text::FUN_00402540(const char* text) {
  if(text) {
   if(data) {
    unsigned n=(unsigned)strlen(text);
@@ -47317,7 +47316,7 @@ __declspec(noinline) Text& Text::FUN_00402540(const char* text) {
  }
  return *this;
 }
-__declspec(noinline) bool InlineText::FUN_004019c0(const char* text,unsigned reserve) {
+bool InlineText::FUN_004019c0(const char* text,unsigned reserve) {
  unsigned length=text?(unsigned)strlen(text):0;
  if(length>reserve)reserve=length;
  if(reserve<=capacity) {
@@ -47331,7 +47330,7 @@ __declspec(noinline) bool InlineText::FUN_004019c0(const char* text,unsigned res
  }
  len=(unsigned short)(length>65535?65535:length);return length!=0;
 }
-__declspec(noinline) InlineText& InlineText::FUN_00402540(const char* text) {
+InlineText& InlineText::FUN_00402540(const char* text) {
  if(text) {
   if(data) {
    unsigned n=(unsigned)strlen(text);
@@ -47514,9 +47513,9 @@ unsigned unk0a4;
 unsigned unk0a8;
 unsigned unk0ac;
 unsigned unk0b0;
-float* values; unsigned count; void FUN_008264c0(Options*); __declspec(noinline) float FUN_0051df30(int);
+float* values; unsigned count; void FUN_008264c0(Options*); float FUN_0051df30(int);
 };
-__declspec(noinline) float Body::FUN_0051df30(int index) { if(index<17 && (unsigned)index<count) return values[index]; return 0.0f;}
+float Body::FUN_0051df30(int index) { if(index<17 && (unsigned)index<count) return values[index]; return 0.0f;}
 struct Controller {
 virtual void v000();
 virtual void v004();

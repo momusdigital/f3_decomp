@@ -529,8 +529,6 @@ bool Form::FUN_004ae610(File* file) {
 #include <malloc.h>
 #include <string.h>
 #include <stdlib.h>
-#pragma intrinsic(_byteswap_ulong)
-#pragma intrinsic(_alloca)
 namespace f3m_004bb210 {
 extern "C" void* __cdecl _alloca(size_t);
 namespace Tree2361 {

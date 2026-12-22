@@ -430,7 +430,7 @@ void __cdecl FUN_00d947e0( S00d947e0_Obj** a1, S00d947e0_Queue* apQueue, S00d947
     extern const char DAT_00e855ec[];
     extern const char DAT_00e0811c[];
 
-    volatile unsigned int tb;
+    unsigned int tb;
 
     P2PTimerBuffer* pTb = (P2PTimerBuffer*)DAT_00d9b080( DAT_0126835c );
     P2PTimerRecord* pRec = pTb->m_pCurrent;

@@ -880,7 +880,7 @@ struct DB8000_Self
 
 volatile DB8000_Self* g_db8000_self;
 volatile DB8000_ItemArray* g_db8000_items;
-volatile int g_db8000_ret;
+int g_db8000_ret;
 
 struct MemberValueHandle;
 
@@ -936,7 +936,7 @@ struct DataClassResult : FUN_00dba650_cls
     }
 };
 
-__declspec(noinline) DataClassResult* DataClassResult::FUN_00dba650(unsigned int value)
+DataClassResult* DataClassResult::FUN_00dba650(unsigned int value)
 {
     m_00 = value;
     return this;

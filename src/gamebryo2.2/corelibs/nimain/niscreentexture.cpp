@@ -68,7 +68,7 @@ struct NiRefObject
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct ShadowObj
 {
-    volatile long m_ref;
+    long m_ref;
     virtual void f0();
     virtual void f1();
 };
@@ -432,7 +432,7 @@ struct RefProp
 {
     virtual void f00();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
 };
 struct RectCopy
 {
@@ -836,7 +836,7 @@ void FUN_00a958f0_Class::ReadScreenRects(ReadNiStream& stream)
 struct S_00a95660_Color
 {
     float r, g, b, a;
-    __declspec(noinline) bool FUN_004a4c90(const S_00a95660_Color* other);
+    bool FUN_004a4c90(const S_00a95660_Color* other);
 };
 struct S_00a95660_Prop
 {

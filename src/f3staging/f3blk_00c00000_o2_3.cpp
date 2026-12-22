@@ -67,7 +67,7 @@ extern "C" int __cdecl FUN_00c000c1(void* pExceptionObject);
 extern "C" void __cdecl FUN_00c09c9a(EHExceptionRecord* pExcept, unsigned char fThrowNotAllowed);
 extern "C" void* __cdecl _exception_info(void);
 extern "C" int __cdecl _abnormal_termination(void);
-static __declspec(noinline) int FUN_00c09c55(EXCEPTION_POINTERS_* pExPtrs)
+static int FUN_00c09c55(EXCEPTION_POINTERS_* pExPtrs)
 {
     EHExceptionRecord* pExcept = pExPtrs->ExceptionRecord;
     if (pExcept->ExceptionCode == 0xe06d7363 && pExcept->NumberParameters == 3
@@ -78,7 +78,7 @@ static __declspec(noinline) int FUN_00c09c55(EXCEPTION_POINTERS_* pExPtrs)
 }
 // pdb: __InternalCxxFrameHandler | frame.obj | fnv360_0822_debug, caller_sim, low, conflict (skyrim: CallCatchBlock)
 // pdb params: pExcept, pRN, pContext, pDC, pFuncInfo, CatchDepth, pMarkerRN, recursive
-static __declspec(noinline) void* FUN_00c09dd5(EHExceptionRecord* pExcept, EHRegistrationNode* pRN, void* pContext, FuncInfo* pFuncInfo, void* handlerAddress, int CatchDepth, unsigned long NLGCode)
+static void* FUN_00c09dd5(EHExceptionRecord* pExcept, EHRegistrationNode* pRN, void* pContext, FuncInfo* pFuncInfo, void* handlerAddress, int CatchDepth, unsigned long NLGCode)
 {
     void* continuationAddress = handlerAddress;
     int ExceptionObjectDestroyed = 0;
@@ -125,7 +125,7 @@ static __declspec(noinline) void* FUN_00c09dd5(EHExceptionRecord* pExcept, EHReg
     }
     return continuationAddress;
 }
-volatile int g_in;
+int g_in;
 void* volatile g_out;
 extern "C" void caller_of_FUN_00c09dd5()
 {
@@ -1720,7 +1720,7 @@ extern "C" __declspec(noreturn) void __cdecl FUN_00c06b1e(int code);
 extern "C" void __cdecl FUN_00c06b3e(void);
 extern "C" int __cdecl FUN_00c159ec(unsigned long xcptnum, EXCEPTION_POINTERS_* pxcptinfoptrs);
 // pdb: __tmainCRTStartup | wincrt0.obj | tesv_win, udata, high
-extern "C" __declspec(noinline) int __cdecl FUN_00c05def(void)
+extern "C" int __cdecl FUN_00c05def(void)
 {
     int initret;
     int mainret = 0;
@@ -1979,7 +1979,7 @@ extern "C" void __cdecl FUN_00c16621(int locknum);
 extern "C" void __cdecl FUN_00c16549(int locknum);
 extern "C" int* __cdecl FUN_00c02a76(void);
 
-static __declspec(noinline) int __cdecl FUN_00c0cef9(int codepage)
+static int __cdecl FUN_00c0cef9(int codepage)
 {
     _LocaleUpdate _loc_update(0);
     DAT_0117a1d8 = 0;
@@ -2078,7 +2078,7 @@ extern "C" void __cdecl FUN_00c1d511(int fh);
 extern "C" int __cdecl FUN_00c1d533(void);
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char*, unsigned long, unsigned long, void*, unsigned long, unsigned long, void*);
 
-static __declspec(noinline) int __cdecl FUN_00c1d6d2(int* punlock_flag, int* pfh, const char* path, int oflag, int shflag, int pmode, int bSecure)
+static int __cdecl FUN_00c1d6d2(int* punlock_flag, int* pfh, const char* path, int oflag, int shflag, int pmode, int bSecure)
 {
     *pfh = -1;
     *pfh = FUN_00c1d533();

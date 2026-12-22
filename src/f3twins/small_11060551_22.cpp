@@ -7,12 +7,12 @@ extern char DAT_01174958;
 void __fastcall FUN_00424aa0(void*);
 extern char DAT_011749b0;
 
-__declspec(noinline) void __cdecl FUN_00d99840()
+void __cdecl FUN_00d99840()
 {
     FUN_00c00799(&DAT_01174958, 4, 22, (void*)FUN_00424aa0);
 }
 
-__declspec(noinline) void __cdecl FUN_00d99860()
+void __cdecl FUN_00d99860()
 {
     FUN_00c00799(&DAT_011749b0, 4, 22, (void*)FUN_00424aa0);
 }

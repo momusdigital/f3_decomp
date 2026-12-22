@@ -183,7 +183,7 @@ struct SpawnedSub : SpawnedSubBase
 {
     unsigned int unk04;
     unsigned int unk08;
-    volatile unsigned int unk0c;
+    unsigned int unk0c;
     unsigned int unk10;
 
     SpawnedSub(unsigned int a, unsigned int b) : SpawnedSubBase(a, b)
@@ -198,8 +198,8 @@ class FUN_00e98f20
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    volatile unsigned int unk0c;
-    volatile unsigned char unk10;
+    unsigned int unk0c;
+    unsigned char unk10;
     volatile unsigned char unk11;
     SpawnedRef* m_pReference;
     SpawnedSub m_sub;

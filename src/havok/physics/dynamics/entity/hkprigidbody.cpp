@@ -1532,7 +1532,7 @@ struct S_00ca84b0_Vector4
 
 // Same-unit static helper (0x00ca80d0): the allowed penetration depth is a fifth of the
 // smallest extent, or 0.1 once that extent reaches 0.5.
-static __declspec(noinline) void ComputeScaledMinimum(void* pvCollidable, const S_00ca84b0_Vector4& kExtent)
+static void ComputeScaledMinimum(void* pvCollidable, const S_00ca84b0_Vector4& kExtent)
 {
     const float* pfExtent = (const float*)&kExtent;
     float fMin = pfExtent[0];
@@ -1633,7 +1633,7 @@ void hkpWorldCallbackUtil_fireEntityShapeSet(S_00ca84b0_World* world, S_00ca84b0
 void hkpEntityCallbackUtil_fireEntityShapeSet(S_00ca84b0_Entity* entity);
 
 static __forceinline float Minimum90c7(float a,float b){return a<b?a:b;}
-static __declspec(noinline) void FUN_0090c7b0(void* collidable,const S_00ca84b0_Vector4& extent){
+static void FUN_0090c7b0(void* collidable,const S_00ca84b0_Vector4& extent){
  float minimum=Minimum90c7(Minimum90c7(extent.x,extent.y),extent.z);
  float* depth=reinterpret_cast<float*>(static_cast<char*>(collidable)+0x48);
  if(minimum<0.5f)*depth=(float)(minimum*0.2);else *depth=0.1f;

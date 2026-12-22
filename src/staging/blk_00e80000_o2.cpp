@@ -10490,7 +10490,7 @@ extern long (__stdcall* const DAT_00d9b06c)(volatile long*,long,long);
 extern F3Lock DAT_0106e5a0; extern unsigned int DAT_0106e5a4; extern PoolNode* DAT_0106e588;
 __forceinline void LockRelease(volatile long* lock) { long owner=*lock; DAT_00d9b06c(lock,0,owner); }
 struct LightListOps { PoolNode* head; PoolNode* tail; unsigned int count; void* InsertHead(SceneLight* const*); SceneLight* FUN_00469b60(); SceneLight* RemoveHead();
- __forceinline void recycle(PoolNode* node) { node->data=0; DAT_0106e5a0.FUN_00409a80(0); node->prev=0; node->next=DAT_0106e588; --DAT_0106e5a4; DAT_0106e588=node; if (!DAT_0106e5a4) LockRelease((volatile long*)&DAT_0106e5a0.value); }
+ __forceinline void recycle(PoolNode* node) { node->data=0; DAT_0106e5a0.FUN_00409a80(0); node->prev=0; node->next=DAT_0106e588; --DAT_0106e5a4; DAT_0106e588=node; if (!DAT_0106e5a4) LockRelease((long*)&DAT_0106e5a0.value); }
  __forceinline SceneLight* remove(PoolNode*& node) { if(node==head) { return (SceneLight*)((NiTPointerListBase<NiTPointerAllocator<unsigned int>, char*>*)this)->RemoveHead(); } else if(node==tail) { return FUN_00469b60(); } else { PoolNode* prev=node->prev; PoolNode* next=node->next; if(prev)prev->next=next; if(next)next->prev=prev; SceneLight* element=(SceneLight*)node->data; recycle(node); --count; return element; } }
 };
 void LightManager::FUN_00e8b740(LightInput* input) {
@@ -10687,7 +10687,7 @@ struct S00e81b00_Mat {
 // Copies all 16 float elements of a 4x4 matrix from src to dst.
 // @fnv 0x00e81b00
 // pdb: FillDataArray | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_gap_sim, medium
-static __declspec(noinline) void CopyMatrix(S00e81b00_Mat* dst, const S00e81b00_Mat* src) {
+static void CopyMatrix(S00e81b00_Mat* dst, const S00e81b00_Mat* src) {
     dst->m00 = src->m00; dst->m04 = src->m04; dst->m08 = src->m08; dst->m0c = src->m0c;
     dst->m10 = src->m10; dst->m14 = src->m14; dst->m18 = src->m18; dst->m1c = src->m1c;
     dst->m20 = src->m20; dst->m24 = src->m24; dst->m28 = src->m28; dst->m2c = src->m2c;
@@ -13186,7 +13186,7 @@ struct DirectResource {
 struct TextureSurface {
     virtual void v0();
     virtual unsigned long Release();
-    volatile long references;
+    long references;
     void IncRefCount() { InterlockedIncrement(&references); }
     void DecRefCount() { if (!InterlockedDecrement(&references)) Release(); }
     TextureDescription description;
@@ -13925,7 +13925,7 @@ struct PixelComponentReader093 {
     char GetEntryData(int, int*, int*, char*, char*);
 };
 
-__declspec(noinline) char PixelComponentReader093::GetEntryData(int index, int* type, int* format, char* width, char* flag) {
+char PixelComponentReader093::GetEntryData(int index, int* type, int* format, char* width, char* flag) {
     ShaderRequest093* request = (ShaderRequest093*)this;
     *flag = request->components[index].flag;
     *width = request->components[index].width;

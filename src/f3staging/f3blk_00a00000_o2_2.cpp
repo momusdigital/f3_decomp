@@ -191,7 +191,7 @@ extern hkVector4 DAT_01092a50;   // zero vector
 }
 using namespace f3m_00a02bf0;
 
-static __declspec(noinline) void FUN_00a02bf0(const hkQsTransform* desiredPoseLocalSpace, const BodyData& body,
+static void FUN_00a02bf0(const hkQsTransform* desiredPoseLocalSpace, const BodyData& body,
                                               const ControlData* controlPalette, const hkQsTransform& worldFromModel,
                                               WorkElem* work)
 {

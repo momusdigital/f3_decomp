@@ -1,7 +1,6 @@
 #include <math.h>
 #include <string.h>
 #include <windows.h>
-#pragma intrinsic(_ReadWriteBarrier)
 #include <windows.h>
 // src/f3staging/f3blk_007c0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
 // (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
@@ -372,7 +371,7 @@ struct Point8280 { float x,y,z; };
 struct Node8280 {
     virtual void slot0();
     virtual void destroy();
-    volatile long refs;
+    long refs;
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct NodePtr8280 {

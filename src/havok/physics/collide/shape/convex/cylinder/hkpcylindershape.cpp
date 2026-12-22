@@ -54,7 +54,7 @@ void C00d573e0::SetValue(float afValue) {
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), kept last so earlier code is unchanged
 
-static __declspec(noinline) float FUN_00d571d0()
+static float FUN_00d571d0()
 {
     return 0.0f;
 }

@@ -388,7 +388,7 @@ struct RefObject
 {
     virtual void UnknownVirtual();
     virtual void Destroy();
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct LODNode
 {
@@ -550,7 +550,7 @@ struct RefCounter
 {
     virtual void Keep();
     virtual void Release();
-    volatile long count;
+    long count;
 };
 
 struct FirstEntry
@@ -1627,7 +1627,7 @@ struct A54440Hash
     virtual bool Equals(void* source, void* key);
     unsigned int reserved;
     A54440HashItem** buckets;
-    __declspec(noinline) bool FUN_00a53c30(A54440Manager* source, A54440Manager** out);
+    bool FUN_00a53c30(A54440Manager* source, A54440Manager** out);
 };
 struct A54440Remap
 {
@@ -1829,7 +1829,7 @@ static void A54440Finish(RefObject* ref, A54440Remap* ctx)
     ((A54440Clonable*)ref)->ProcessClone(ctx);
 }
 
-__declspec(noinline) bool A54440Hash::FUN_00a53c30(A54440Manager* source, A54440Manager** out)
+bool A54440Hash::FUN_00a53c30(A54440Manager* source, A54440Manager** out)
 {
     A54440HashItem* item = A54440Find(this, source);
     if (item)

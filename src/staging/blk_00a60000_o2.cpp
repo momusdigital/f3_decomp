@@ -1493,7 +1493,7 @@ void ReleasePendingTable()
         SlotObject* pObject = *(SlotObject**)((char*)g_pendingTable + offset);
         if (pObject)
         {
-            if (pDecrement((volatile long*)&pObject->m_iObjectReferenceCount) == 0)
+            if (pDecrement((long*)&pObject->m_iObjectReferenceCount) == 0)
                 pObject->SlotVirtual1();
             *(SlotObject**)((char*)g_pendingTable + offset) = 0;
         }
@@ -1586,7 +1586,7 @@ int FUN_00a66960_cls::FUN_00a66960(int a1)
 // File-static comparison with a compiler-chosen register convention.
 // @fnv 0x00a66970
 // pdb: FloatCompare | NiGeometryData.obj | fnv360_0822_debug, objopen_prop, low
-static __declspec(noinline) int CompareFloatArrays(const float* pfA, const float* pfB, unsigned int auiCount)
+static int CompareFloatArrays(const float* pfA, const float* pfB, unsigned int auiCount)
 {
     for (unsigned int i = 0; i < auiCount; i++)
     {
@@ -1804,7 +1804,7 @@ struct NiRefObjectStub
 {
     virtual ~NiRefObjectStub();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -5607,7 +5607,7 @@ void __cdecl ConvertPackedPixelsToRGBA(unsigned int width, unsigned int height, 
     }
 }
 
-static __declspec(noinline) int CompareValues(const float* a, const float* b, unsigned count)
+static int CompareValues(const float* a, const float* b, unsigned count)
 {
     for (unsigned i = 0; i < count; ++i)
     {
@@ -5631,10 +5631,10 @@ struct PivotGeometry
     float* normals;
     float* colors;
     float* texcoords;
-    __declspec(noinline) int CompareVertices(unsigned short a, unsigned short b, unsigned char ctx);
+    int CompareVertices(unsigned short a, unsigned short b, unsigned char ctx);
     int NiGeometryData_ChoosePivot(unsigned short* arr, unsigned char ctx, int lo, int hi);
 };
-__declspec(noinline) int PivotGeometry::CompareVertices(unsigned short a, unsigned short b, unsigned char ctx)
+int PivotGeometry::CompareVertices(unsigned short a, unsigned short b, unsigned char ctx)
 {
     int result;
     if (ctx & 1)

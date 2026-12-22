@@ -784,7 +784,7 @@ static void PushDynamic(ShortVec* v, unsigned short val)
     AllocHolderLocal* h = (AllocHolderLocal*)FUN_00c85750();
     if (v->m_04 == (v->m_08 & 0x3fffffff))
         ResizeAudioStream(h->m_10, v, 2);
-    U16* p = v->m_00 + *(volatile int*)&v->m_04;
+    U16* p = v->m_00 + *(int*)&v->m_04;
     p->v = val;
     v->m_04++;
 }
@@ -1327,7 +1327,6 @@ struct AudioSink {
             int actualMasks = size / 4;
             buffer = result;
             // Preserve the buffer store before publishing its allocation flags.
-            _ReadWriteBarrier();
             masks = actualMasks;
             return;
         }
@@ -1431,7 +1430,7 @@ struct SweepGroupX {
  void remove(unsigned short value) {
   int i=find(value); removeAt(i);
  }
- void removeAt(int i) { --*(volatile int*)&size;
+ void removeAt(int i) { --*(int*)&size;
   if(size!=i) data[i]=data[size];
  }
 };

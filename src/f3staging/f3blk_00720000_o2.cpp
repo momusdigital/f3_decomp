@@ -20469,7 +20469,7 @@ public:
 
 void Target73a5d0::vf08() {}
 
-__declspec(noinline) unsigned char Target73a5d0::vf18(int value)
+unsigned char Target73a5d0::vf18(int value)
 {
     return 0;
 }
@@ -45534,7 +45534,6 @@ void C739a10_Obj::FUN_00739a10(bool enable)
     if (enable)
     {
         unk3e8[0] = old;
-        _ReadWriteBarrier();
         ((VPF_739a10)((*(void***)this)[0x264 / 4]))(this, DAT_00f5e8fc);
     }
     else
@@ -54517,7 +54516,7 @@ struct Owner7305a0 {
 // pdb params: apActor, aiWhich, afValue
 void Owner7305a0::FUN_007305a0(int a, int index, float c) {
     FUN_00763c00(a, index, c);
-    if (!((unsigned char)(*(volatile unsigned int*)&DAT_01073eb8[index]->flags >> 8) & 1)) {
+    if (!((unsigned char)(*(unsigned int*)&DAT_01073eb8[index]->flags >> 8) & 1)) {
         if (!taskRef())
             taskRef() = new FUN_00723fa0;
         taskRef()->FUN_00723fc0(index);
@@ -54791,7 +54790,7 @@ public:
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    volatile long references0c;
+    long references0c;
     void IncRefCount() { InterlockedIncrement(&references0c); }
     void DecRefCount() { InterlockedDecrement(&references0c); }
 };
@@ -55268,7 +55267,7 @@ class SceneObject
 public:
     virtual ~SceneObject();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
     void IncRefCount();
     __forceinline void DecRefCount()
     { if(::InterlockedDecrement(&references)==0) DeleteThis(); }
@@ -55387,7 +55386,7 @@ struct Queue_725a00 {
     }
 }; extern Queue_725a00 DAT_0107b098;
 struct Signal_725a00 {
-    volatile long completed; void* semaphore;
+    long completed; void* semaphore;
     void Signal();
 };
 struct Sync_725a00 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; Signal_725a00 signal; };
@@ -57691,7 +57690,7 @@ extern long (__stdcall *const DAT_00d9b068)(long*);
 extern unsigned char DAT_0107af89;
 struct Signal { long count; void* handle; };
 struct Worker { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; Signal signal; };
-struct Owner { Worker* workers[2]; int unk08; volatile int completed[2]; void FUN_00724350(); };
+struct Owner { Worker* workers[2]; int unk08; int completed[2]; void FUN_00724350(); };
 // pdb: AILinearTaskThreadManager::StartThreads | AILinearTaskThreadManager.obj | fnv360_0822_retail, call_gap, low
 void Owner::FUN_00724350() {
  volatile int* current=completed; unsigned int remaining=2; do { *current++=0; } while(--remaining);
@@ -90014,7 +90013,7 @@ struct MapNode { MapNode* next; const char* key; Sequence* value; };
 struct RecordMap {
     virtual void v00(); virtual unsigned Hash(const char*); virtual bool Equal(const char*,const char*);
     unsigned bucketCount; MapNode** buckets;
-    __declspec(noinline) bool FUN_00bea7b0(const char* key, Sequence** result) {
+    bool FUN_00bea7b0(const char* key, Sequence** result) {
         MapNode* node = buckets[Hash(key)];
         while (node) { if (Equal(key,node->key)) { *result=node->value; return true; } node=node->next; }
         return false;
@@ -97388,7 +97387,7 @@ inline float Sqrt7337(float value) { return (float)sqrt(value); }
 // Its real body is given here (it compiles to the same instructions as the image's copy) because the compiler
 // must see that the call only reads the vector: without it the stack packer keeps the float temporaries of the
 // two vector subtractions out of the slot of the second speed local.
-__declspec(noinline) float Vec3::FUN_00432bd0() { return Sqrt7337(x * x + y * y + z * z); }
+float Vec3::FUN_00432bd0() { return Sqrt7337(x * x + y * y + z * z); }
 extern unk60* DAT_0107a104;
 extern IntSetting DAT_00f5e934;
 extern FloatSetting DAT_00f5e844;
@@ -106299,7 +106298,7 @@ class RefA
 public:
     virtual ~RefA();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
@@ -106309,7 +106308,7 @@ public:
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    volatile long references0c;
+    long references0c;
     void IncRefCount() { InterlockedIncrement(&references0c); }
     void DecRefCount() { InterlockedDecrement(&references0c); }
 };
@@ -106651,12 +106650,12 @@ namespace f3m_00729160 {
 namespace face729160 {
 struct NiFixedString {
     char* value;
-    __declspec(noinline) NiFixedString(const NiFixedString& other) {
+    NiFixedString(const NiFixedString& other) {
         if (other.value != DAT_00e207a8)
             InterlockedIncrement(reinterpret_cast<long*>(other.value - 8));
         value = other.value;
     }
-    __declspec(noinline) ~NiFixedString() {
+    ~NiFixedString() {
         if (value != DAT_00e207a8)
             InterlockedDecrement(reinterpret_cast<long*>(value - 8));
     }

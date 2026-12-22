@@ -11,7 +11,7 @@ public:
  virtual ~GraphicsRenderer() throw();
  GraphicsRenderer() throw();
  unsigned int pad[7]; unsigned int count; unsigned int pad24; RendererPacketEntry** entries;
- __declspec(noinline) bool HasPendingPackets();
+ bool HasPendingPackets();
  static const char* GetD3DFormatName(_D3DFORMAT);
  char unk02C[0x5e0-0x2c];
  unsigned int unk5E0;
@@ -15539,7 +15539,7 @@ unsigned int unk8b4; State* unk8b8; void DrawMesh(Mesh*,unsigned int,unsigned in
 // This implementation incorporates earlier contributors' hash-map identification (2026-10-25).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); volatile long referenceCount; };
+struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); long referenceCount; };
 struct ReferencePtr {
     ReferenceObject* object;
     ReferencePtr(const ReferencePtr& other) : object(other.object) {
@@ -22295,7 +22295,7 @@ void __cdecl cb_e79d00();
 void __cdecl cb_e79f40();
 void __cdecl cb_e7a0a0();
 void __cdecl cb_e7cd40();
-struct CallbackArray { void* vtable; int* data; unsigned short capacity,size,used,grow; __declspec(noinline) void SetAt(unsigned int, int&); };
+struct CallbackArray { void* vtable; int* data; unsigned short capacity,size,used,grow; void SetAt(unsigned int, int&); };
 struct CallbackBucket { int key; CallbackArray callbacks; };
 struct CallbackRegistry { int unk00; CallbackBucket** buckets; };
 extern void* DAT_0126f550;
@@ -25008,7 +25008,7 @@ extern "C" void* __cdecl FUN_00ec61c0(void*,int,unsigned int);extern "C" __decls
 
 typedef InitPoint Vec;extern "C" unsigned char DAT_0126efd8[118];
 
-struct Ref {virtual void slot0();virtual void Destroy();volatile long count;};struct Ptr {Ref* object;void Clear(){Ref* old=object;if(old){if(!InterlockedDecrement(&old->count))old->Destroy();object=0;}}};
+struct Ref {virtual void slot0();virtual void Destroy();long count;};struct Ptr {Ref* object;void Clear(){Ref* old=object;if(old){if(!InterlockedDecrement(&old->count))old->Destroy();object=0;}}};
 
 struct State {unsigned int values[22];void Clear(){for(int j=0;j<22;++j)values[j]=0;}};
 

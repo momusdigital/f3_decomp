@@ -1013,7 +1013,6 @@ class hkpEntityC9C0
 // @f3 0x0090b280 (community match, verified in this file)
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
-extern "C" void _ReadWriteBarrier(void);
 
 struct ShapeInfoC9C0
 {
@@ -1051,7 +1050,6 @@ void hkpEntityC9C0::UpdateBoundingVolume(const hkpWorldC9C0* pkWorld, const hkpS
     if (oldData != 0)
     {
         unsigned long g = DAT_010f3170;
-        _ReadWriteBarrier();
         unsigned int oldCount = *(unsigned short*)(p + 0x50);
         FUN_008f6d90_Holder* alloc = (FUN_008f6d90_Holder*)DAT_00d9b080(g);
         alloc->FUN_008f6d90((void*)oldData, oldCount << 5, 2);
@@ -3127,7 +3125,7 @@ struct KeyArray_93c7a0
 
 // pdb: hkDataClass::isSuperClass | hkDataObject.obj | fnv360_1110_retail, objrun_open, low
 // pdb params: k
-static __declspec(noinline) int FUN_0093c7a0(KeyArray_93c7a0* arr, int key)
+static int FUN_0093c7a0(KeyArray_93c7a0* arr, int key)
 {
     for (int i = 0; i < arr->size; ++i)
     {
@@ -3138,8 +3136,8 @@ static __declspec(noinline) int FUN_0093c7a0(KeyArray_93c7a0* arr, int key)
 }
 
 KeyArray_93c7a0* volatile g_arr_93c7a0;
-volatile int g_key_93c7a0;
-volatile int g_out_93c7a0;
+int g_key_93c7a0;
+int g_out_93c7a0;
 void Caller_93c7a0()
 {
     g_out_93c7a0 = FUN_0093c7a0(g_arr_93c7a0, g_key_93c7a0);
@@ -3220,7 +3218,7 @@ struct FUN_0090b0c0_State
 };
 
 // pdb: hkEntity_isActive | hkpEntity.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) FUN_0090b0c0_State FUN_0090b0c0(FUN_0090b0c0_Owner* owner)
+static FUN_0090b0c0_State FUN_0090b0c0(FUN_0090b0c0_Owner* owner)
 {
     FUN_0090b0c0_Island* island = owner->m_island;
     if (!island)

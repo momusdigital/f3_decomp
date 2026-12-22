@@ -28,7 +28,6 @@ int __stdcall FUN_00d21a50(int a)
     return a;
 }
 
-extern "C" void _ReadWriteBarrier(void);
 struct hkpConstraintAtom
 {
     enum Type
@@ -88,7 +87,6 @@ inline void addSolverSchema(GenericConstraintAtomScheme* info, int schema, int r
     info->sizeOfSchemas += schema;
     info->numSolverResults += results;
     info->numSolverElemTemps += temps;
-    _ReadWriteBarrier();
 }
 extern "C" void _ReadBarrier();
 extern "C" void _WriteBarrier();
@@ -230,13 +228,11 @@ void __cdecl FUN_00d21a60(const hkpConstraintAtom* atoms, int sizeOfAllAtoms, Ge
         if (tempsDelta == 3)
         {
             info->numSolverElemTemps += 3;
-            _ReadWriteBarrier();
             cursor += 16;
         }
         else
         {
             info->numSolverElemTemps += 9;
-            _ReadWriteBarrier();
             cursor += 80;
         }
     }

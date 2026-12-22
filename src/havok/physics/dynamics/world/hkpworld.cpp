@@ -263,7 +263,7 @@ void FUN_00caa840_shell::WriteToStream(Ctx_00caa840* ctx)
 extern long (__stdcall* const DAT_00d9b068)(volatile long* value);
 struct Data788 {
     int unk00; int unk04; int unk08; int unk0c;
-    volatile long references;
+    long references;
 };
 struct Owner788 {
     virtual void slot00(); virtual void slot04(); virtual void slot08();
@@ -5233,7 +5233,7 @@ struct zzVal_c92860 { void* v; };
 // Calls FUN_00c927f0 on each owner in m_owners1 and m_owners2 with the given value.
 // @fnv 0x00c92860
 // pdb: enumerateAllConstraintsInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: enumerateAllPhantomsInWorld)
-static __declspec(noinline) void InvokeOnAllOwners(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
+static void InvokeOnAllOwners(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
 {
     void* v = value.v;
     FUN_00c928c0_ActionOwner** p = ctx->m_owners1;
@@ -7000,7 +7000,7 @@ struct OverlapContext {
 // @fnv 0x00c90f40
 // pdb: hkWorld_updateFilterOnSinglePhantom | hkpWorld.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb: hkWorld_updateFilterOnSinglePhantom | hkpWorld.obj | fnv360_0822_retail, call_gap_sim, high (was: SyncOverlap)
-static __declspec(noinline) void hkWorld_updateFilterOnSinglePhantom(OverlapPhantom* phantom, OverlapCollidable* other, OverlapContext* context)
+static void hkWorld_updateFilterOnSinglePhantom(OverlapPhantom* phantom, OverlapCollidable* other, OverlapContext* context)
 {
     OverlapResult old = phantom->overlaps(other);
     if (context->filter.enabled(&phantom->collidable, other).value) {
@@ -7196,7 +7196,7 @@ struct Sink {void FUN_00989fb0(hkpPhantom*);};
 }
 // @fnv 0x00c92950
 // pdb: enumerateAllPhantomsInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: enumerateAllActiveEntitiesInWorld)
-static __declspec(noinline) void FUN_00c92950(PhantomWorld* worldInput, PhantomSink* sinkInput)
+static void FUN_00c92950(PhantomWorld* worldInput, PhantomSink* sinkInput)
 {
     phantom1437::World* world=(phantom1437::World*)worldInput; phantom1437::Sink* apSink=(phantom1437::Sink*)sinkInput;
     phantom1437::Border* border = world->FUN_00902500();
@@ -7236,8 +7236,7 @@ __forceinline void timer(const char* name, const char* first = 0) {
         volatile MonitorRecord* record = (volatile MonitorRecord*)current;
         record->name = name;
         if (first) *(const char* volatile*)(current + sizeof(MonitorRecord)) = first;
-        _ReadWriteBarrier();
-        volatile unsigned int stamp = (unsigned int)__rdtsc();
+        unsigned int stamp = (unsigned int)__rdtsc();
         record->time = stamp;
         stream->current = current + (first ? 16 : 12);
     }
@@ -7837,7 +7836,7 @@ struct MemoryRouter {
 };
 
 void ResizeAudioStream(void*, void*, int);
-static __declspec(noinline) void __cdecl hkWorld_updateFilterOnSinglePhantom(PhantomInterface* phantom, CollisionObject* other, CollisionFilter* filter) {
+static void __cdecl hkWorld_updateFilterOnSinglePhantom(PhantomInterface* phantom, CollisionObject* other, CollisionFilter* filter) {
     FilterBool overlapping = phantom->hasOverlap(other);
     CollisionObject* self = &phantom->collidable;
     if (filter->filter.enabled(self, other).value) {
@@ -8227,7 +8226,7 @@ struct BoolResult {
 // Adds rigid bodies of m_owner0 and of each owner in m_owners2 to a3; returns true if m_ownerCount2 > 0 or m_owner0 has bodies.
 // @fnv 0x00c926a0
 // pdb: enumerateAllInactiveEntitiesInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low
-static __declspec(noinline) BoolResult AddBodiesToSystem(Context_s* a2, ...) {
+static BoolResult AddBodiesToSystem(Context_s* a2, ...) {
     va_list args;
     va_start(args, a2);
     System_s* a3 = va_arg(args, System_s*);
@@ -8485,7 +8484,7 @@ struct MatchWorld {
 struct FUN_00d065e0;
 MatchStatus __cdecl AddBodiesToSystem(MatchWorld*, FUN_00d065e0*);
 MatchStatus __cdecl CollectShapes(MatchWorld*, FUN_00d065e0*);
-static __declspec(noinline) void FUN_00c92950(MatchWorld* world, FUN_00d065e0* system)
+static void FUN_00c92950(MatchWorld* world, FUN_00d065e0* system)
 {
     MatchPhantoms* excluded = world->FUN_00c91110();
     if (excluded) {
@@ -8555,7 +8554,7 @@ struct PhantomWorldE4 {
     N904470::Border* FUN_00902500();
 };
 
-static __declspec(noinline) void CopyPhantoms904470(PhantomWorldE4* world, N904470::Sink* system)
+static void CopyPhantoms904470(PhantomWorldE4* world, N904470::Sink* system)
 {
     N904470::Border* excluded = world->FUN_00902500();
     if (excluded) {
@@ -8571,7 +8570,7 @@ static __declspec(noinline) void CopyPhantoms904470(PhantomWorldE4* world, N9044
     }
 }
 
-static __declspec(noinline) void InvokeOwners904470(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
+static void InvokeOwners904470(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
 {
     for (FUN_00c928c0_ActionOwner** p = ctx->m_owners1; p != ctx->m_owners1 + ctx->m_ownerCount1; ++p)
         FUN_00c927f0(*p, value.v);
@@ -8709,7 +8708,7 @@ struct hkpCollidableCollidableFilter {
     virtual FilterResult IsCollisionEnabled(const CollidableC944*,const CollidableC944*);
 };
 struct hkpCollisionFilter : hkReferencedObject, hkpCollidableCollidableFilter {};
-static __declspec(noinline) void hkWorld_updateFilterOnSinglePhantom(PhantomC944* phantom,CollidableC944* collidable,hkpCollisionFilter* filter)
+static void hkWorld_updateFilterOnSinglePhantom(PhantomC944* phantom,CollidableC944* collidable,hkpCollisionFilter* filter)
 {
     FilterResult added = phantom->GetFilterResult(collidable);
     if (filter->IsCollisionEnabled(&phantom->m_kCollidable,collidable).value) {
@@ -8912,7 +8911,6 @@ struct hkMonitorStream_00c951b0 {
         if ((char*)pos < m_pCommandBufferEnd) {
             pos->name = name;
             pos->firstSub = firstSub;
-            _ReadWriteBarrier();
             stamp = (unsigned int)__rdtsc();
             pos->time = stamp;
             m_commandPosition = (char*)(pos + 1);
@@ -8922,8 +8920,7 @@ struct hkMonitorStream_00c951b0 {
         MonitorCommand* pos = (MonitorCommand*)m_commandPosition;
         if ((char*)pos < m_pCommandBufferEnd) {
             pos->name = name;
-            _ReadWriteBarrier();
-            volatile unsigned int stamp = (unsigned int)__rdtsc();
+            unsigned int stamp = (unsigned int)__rdtsc();
             pos->time = stamp;
             m_commandPosition = (char*)(pos + 1);
         }
@@ -9547,7 +9544,7 @@ void* Mgr::FUN_00c97d30(Item* item)
 // Calls AddBodiesToSystem, stores the result of CollectShapes into system->active, and returns that value.
 // @fnv 0x00c927c0
 // pdb: enumerateAllEntitiesInWorld | hkpWorld.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) unsigned char FUN_00c927c0(MatchWorld* world, FUN_00d065e0* system)
+static unsigned char FUN_00c927c0(MatchWorld* world, FUN_00d065e0* system)
 {
     AddBodiesToSystem(world, system);
     unsigned char active = CollectShapes(world, system).value;
@@ -9557,7 +9554,7 @@ static __declspec(noinline) unsigned char FUN_00c927c0(MatchWorld* world, FUN_00
 
 MatchWorld* volatile g_matchWorld;
 FUN_00d065e0* volatile g_matchSystem;
-volatile unsigned char g_matchResult;
+unsigned char g_matchResult;
 void CallMatchSystem() { g_matchResult = FUN_00c927c0(g_matchWorld, g_matchSystem); }
 
 namespace fnv_00c982c0 {
@@ -10266,8 +10263,6 @@ struct S97_World {
 };
 
 namespace fnv_00c91f70 {
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" unsigned __int64 __rdtsc();
 
 extern "C" void _ReadWriteBarrier();
@@ -11849,13 +11844,10 @@ public:
     bhkRefObject() {
         Initialize();
         m_vtbl = (const void*)&DAT_0108febc;
-        _ReadWriteBarrier();
         const int inc = 1;
         unk0c = 0;
         DAT_01268188 += inc;
-        _ReadWriteBarrier();
         m_vtbl = (const void*)0x10c5ce4;
-        _ReadWriteBarrier();
         DAT_01268318 += inc;
     }
 };
@@ -11949,13 +11941,10 @@ public:
     {
         Initialize();
         m_vtbl = (const void*)&DAT_0108febc;
-        _ReadWriteBarrier();
         const int inc = 1;
         unk0c = 0;
         DAT_010f31f8 += inc;
-        _ReadWriteBarrier();
         m_vtbl = (const void*)&FUN_00e3443c;
-        _ReadWriteBarrier();
         DAT_010f3340 += inc;
     }
 };

@@ -474,11 +474,11 @@ bool FUN_00a4bae0_cls::FUN_00a4bae0()
             if (pNewHandle != g_0109b220)
                 (void)InterlockedIncrement((volatile long*)((char*)pNewHandle - 8));
             if (m_hCur != g_0109b220)
-                (void)pfnDecrement((volatile long*)((char*)m_hCur - 8));
+                (void)pfnDecrement((long*)((char*)m_hCur - 8));
             m_hCur = pNewHandle;
         }
         if (pNewHandle != g_0109b220)
-            (void)pfnDecrement((volatile long*)((char*)pNewHandle - 8));
+            (void)pfnDecrement((long*)((char*)pNewHandle - 8));
         m_pReg = 0;
         return true;
     }

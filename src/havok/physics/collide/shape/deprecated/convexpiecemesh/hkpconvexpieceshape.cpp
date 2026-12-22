@@ -294,8 +294,7 @@ struct StringCursor {
         char* cur = m_kRayEnd;
         if (cur < m_pFreeList) {
             *(const char**)cur = name;
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(cur + 4) = t;
             cur += 12;
             m_kRayEnd = cur;
@@ -306,8 +305,7 @@ struct StringCursor {
         char* cur = m_kRayEnd;
         if (cur < m_pFreeList) {
             *(const char**)cur = name;
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(cur + 4) = t;
             cur += 12;
             m_kRayEnd = cur;

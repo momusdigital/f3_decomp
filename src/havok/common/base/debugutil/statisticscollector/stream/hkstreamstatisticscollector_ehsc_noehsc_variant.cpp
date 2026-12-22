@@ -111,7 +111,7 @@ struct MonitorChildren
     int size;
     int capacity;
     void Search(void* heap, int index, MonitorNode** value, int count);
-    __declspec(noinline) void CallWithFlag(void* heap, int index, MonitorNode** value)
+    void CallWithFlag(void* heap, int index, MonitorNode** value)
     {
         Search(heap, index, value, 1);
     }
@@ -155,7 +155,7 @@ struct NodeAllocator
     virtual void* allocate(int bytes);
 };
 extern "C" int __cdecl FUN_00cb0fa0(const char* a, const char* b);
-static __declspec(noinline) MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, MonitorNode* parent,
+static MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, MonitorNode* parent,
                                                       int first, int second)
 {
     if (!name)
@@ -562,7 +562,7 @@ static __forceinline void* StrAlloc()
         b = (Block*)mem->FUN_008f6800(2, 0x16);
     return b;
 }
-static __declspec(noinline) Node* FUN_00a64f60(const char* name, Node* parent, int first, int second, StrArray* strings)
+static Node* FUN_00a64f60(const char* name, Node* parent, int first, int second, StrArray* strings)
 {
     if (!second)
         second = first;

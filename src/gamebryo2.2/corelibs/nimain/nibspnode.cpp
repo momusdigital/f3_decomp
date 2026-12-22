@@ -473,7 +473,7 @@ struct Plane_a9a760
     float scale;
     int unk9c, unka0, unka4, unka8;
     Vec_a9a760 modelNormal;
-    volatile float modelConstant;
+    float modelConstant;
     Vec_a9a760 worldNormal;
     float worldConstant;
     void FUN_00a9a760();

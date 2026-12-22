@@ -129,7 +129,7 @@ struct HkBool {
     HkBool(bool b) : value(b) {}
 };
 
-static __declspec(noinline) Node* FUN_00a8c7a0(Node* root, const char* name, HkBool useFirstChild) {
+static Node* FUN_00a8c7a0(Node* root, const char* name, HkBool useFirstChild) {
     for (int i = 0; i < root->children.getSize(); ++i) {
         if (!hkString_strCmp(name, root->children[i]->name))
             return root->children[i];
@@ -139,7 +139,7 @@ static __declspec(noinline) Node* FUN_00a8c7a0(Node* root, const char* name, HkB
     return 0;
 }
 
-static __declspec(noinline) Node* FUN_00a8c800(Node* root, const char* name, const Node* previous) {
+static Node* FUN_00a8c800(Node* root, const char* name, const Node* previous) {
     int i = 0;
     for (; i < root->children.getSize(); ++i) {
         if (root->children[i] == previous) break;

@@ -608,7 +608,7 @@ struct S009f9eb0_Info
 };
 
 // pdb: buildJacobianFromAngLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) int FUN_009f9eb0(const S009f9eb0_Atom* pAtom, const S009f9eb0_QueryIn* pIn,
+static int FUN_009f9eb0(const S009f9eb0_Atom* pAtom, const S009f9eb0_QueryIn* pIn,
     const S009f9eb0_Rotation* pA, const S009f9eb0_Rotation* pB, S009f9eb0_Info* pInfo)
 {
     const S009f9eb0_Atom& atom = *pAtom;
@@ -647,7 +647,7 @@ const S009f9eb0_Atom* volatile g_atom9eb0;
 const S009f9eb0_QueryIn* volatile g_in9eb0;
 const S009f9eb0_Rotation* volatile g_rot9eb0;
 S009f9eb0_Info* volatile g_info9eb0;
-volatile int g_out9eb0;
+int g_out9eb0;
 void S009f9eb0_caller()
 {
     g_out9eb0 = FUN_009f9eb0(g_atom9eb0, g_in9eb0, g_rot9eb0, g_rot9eb0, g_info9eb0);

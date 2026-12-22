@@ -190,7 +190,7 @@ struct Buffer
 namespace Task1491 { struct Entry12 { unsigned first,second,third; }; }
 // @fnv 0x00e0b850
 // pdb: _writeData | hkObjectSerialize.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(caller_sim), high
-static __declspec(noinline) int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
+static int _writeData(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4,
                                              const void* payload, unsigned int payloadBytes, ByteSwap byteSwap,
                                              Data* data, Sink* sink)
 {
@@ -484,7 +484,7 @@ struct ObjectWriteFlag
         return value != 0;
     }
 };
-static __declspec(noinline) int _writeData(Data* fixups, Sink* output, unsigned int idLow, unsigned int idHigh,
+static int _writeData(Data* fixups, Sink* output, unsigned int idLow, unsigned int idHigh,
                                              unsigned int classLow, unsigned int classHigh, const void* payload,
                                              unsigned int payloadSize, ObjectWriteFlag swap)
 {

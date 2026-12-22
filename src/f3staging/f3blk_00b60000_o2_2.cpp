@@ -570,7 +570,7 @@ struct GraphicsResource
 {
     virtual void UnknownMethod();
     virtual void ReleaseSelf();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);
@@ -902,7 +902,7 @@ struct GraphicsResource
 {
     virtual void UnknownMethod();
     virtual void ReleaseSelf();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);

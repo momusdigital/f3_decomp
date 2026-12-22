@@ -93,9 +93,9 @@ struct S_00a94d90
 void __thiscall S_00a94d90::FUN_00a94d90(NiUpdateData& UpdateData)
 {
     ((C_00a7d7a0*)this)->FUN_00a7d7a0(UpdateData);
-    *(volatile float*)((char*)this + 0xFC) = *(volatile float*)((char*)this + 0x68);
-    *(volatile float*)((char*)this + 0x100) = *(volatile float*)((char*)this + 0x74);
-    *(volatile float*)((char*)this + 0x104) = *(volatile float*)((char*)this + 0x80);
+    *(float*)((char*)this + 0xFC) = *(float*)((char*)this + 0x68);
+    *(float*)((char*)this + 0x100) = *(float*)((char*)this + 0x74);
+    *(float*)((char*)this + 0x104) = *(float*)((char*)this + 0x80);
     ++*(volatile int*)((char*)this + 0xA8);
 }
 

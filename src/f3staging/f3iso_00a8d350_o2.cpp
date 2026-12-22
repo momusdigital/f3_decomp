@@ -91,7 +91,7 @@ struct StatsPool
     }
 };
 
-static __declspec(noinline) StatsNode* FUN_00a8c7a0(StatsNode* pkOwner, const char* pcName, S_Flag kFallback)
+static StatsNode* FUN_00a8c7a0(StatsNode* pkOwner, const char* pcName, S_Flag kFallback)
 {
     for (int i = 0; i < pkOwner->m_iChildCount; ++i)
     {

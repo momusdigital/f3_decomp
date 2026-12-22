@@ -21508,7 +21508,7 @@ struct EquipmentRestore {
     void FUN_006a5010();
 };
 
-__declspec(noinline) void RestoreList::Remove(RestoreExtra** element)
+void RestoreList::Remove(RestoreExtra** element)
 {
     RestoreExtra* value = *element;
     if (!value) return;
@@ -23062,7 +23062,7 @@ Q6a0600::~Q6a0600() {
 namespace f3m_006bb7e0 {
 namespace F3_6bb7e0 {
 struct Base { char pad[0x48]; Base(int,int,int); virtual ~Base(); };
-struct Ref { virtual void a(); virtual void Destroy(); volatile long refs; };
+struct Ref { virtual void a(); virtual void Destroy(); long refs; };
 struct Smart { Ref* p; Smart():p(0){} ~Smart(){if(p && !InterlockedDecrement(&p->refs))p->Destroy();} void reset(){Ref* q=p; if(q) { if(!InterlockedDecrement(&q->refs))q->Destroy(); p=0; }} };
 struct Obj: Base { Smart ref; float x,y; int n; char a,b; Obj(int,int,int); virtual ~Obj(); };
 // pdb: TelekinesisEffect::TelekinesisEffect | TelekinesisEffect.obj | fnv360_0822_retail, uvref, high
@@ -23075,7 +23075,7 @@ Obj::Obj(int p,int q,int r):Base(p,q,r) { ref.reset(); x=0; y=0; n=0; a=0; b=0; 
 namespace f3m_006a8420 {
 namespace F3_6a8420 {
 struct Base { char pad[0x44]; Base(int,int,int); virtual ~Base(); };
-struct Ref { virtual void a(); virtual void Destroy(); volatile long refs; };
+struct Ref { virtual void a(); virtual void Destroy(); long refs; };
 struct Smart { Ref* p; Smart():p(0){} ~Smart(){if(p && !InterlockedDecrement(&p->refs))p->Destroy();} void reset(){Ref* q=p; if(q) { if(!InterlockedDecrement(&q->refs))q->Destroy(); p=0; }} };
 struct Obj: Base { Smart ref; Obj(int,int,int); virtual ~Obj(); };
 // pdb: LightEffect::LightEffect | LightEffect.obj | fnv360_0822_retail, uvref, high
@@ -30910,7 +30910,7 @@ namespace f3m_006b0560 {
 struct FUN_006b0560_Object {
     int unk00;
     int unk04;
-    volatile int unk08;
+    int unk08;
     int unk0C;
     int unk10;
     int unk14;
@@ -32099,7 +32099,7 @@ namespace f3m_006b2820 {
 struct NiRefObject {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
 };
 struct NiPointer {
     NiRefObject* m_pObject;
@@ -35575,7 +35575,7 @@ namespace f3m_006b2440 {
 struct NiRefObject {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
 };
 struct NiPointer {
     NiRefObject* m_pObject;
@@ -38235,7 +38235,7 @@ struct Parent;
 struct Node {
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
     int unk08, unk0c, unk10, unk14;
     Parent* parent;
 
@@ -40210,7 +40210,7 @@ class CharController
     virtual void vC0c4();
     virtual void vC0c8();
     virtual void SetEnabled(int on);
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     FUN_00cac980_class* phantom;
     int unk00c;
     int unk010;
@@ -40505,7 +40505,7 @@ class CharController
     NiAVObject* FUN_006a8fb0();
     NiAVObject* GetNode() { return nodeHolder ? nodeHolder->FUN_008f9c90(0) : 0; }
     void bhkCharacterController_SetPosition(const hkVector4& position);
-    __declspec(noinline) void SetPositionNi(const NiPoint3& pos)
+    void SetPositionNi(const NiPoint3& pos)
     {
         hkVector4 v;
         v.x = pos.x * DAT_00dbe7c0;
@@ -42878,7 +42878,6 @@ struct FUN_006a03d0 {
 };
 inline BucketMap6a03::BucketMap6a03() {
         unsigned int zero = 0;
-        _ReadWriteBarrier();
         table = (unsigned int)&DAT_00e09b78;
         count = 0x25;
         size = zero;
@@ -46241,7 +46240,7 @@ struct Owner : Self6a92 {
     __forceinline void Advance(float dt,float distance,float speed,bool active) { Tracking()->FUN_00b44960(dt,distance,speed,active); }
     __forceinline Tracker*& TrackingRef() {return reinterpret_cast<Tracker*&>(unkA0);}
     __forceinline Tracker* TrackingByRef() {int& p=unkA0; return reinterpret_cast<Tracker*>(p);}
-    __forceinline Tracker* TrackingCV() {return reinterpret_cast<Tracker*>(*(const volatile int*)&unkA0);}
+    __forceinline Tracker* TrackingCV() {return reinterpret_cast<Tracker*>(*(const int*)&unkA0);}
     __forceinline float& Scale() {return reinterpret_cast<float&>(unk88);}
     __forceinline float& Clock() {return reinterpret_cast<float&>(unk9C);}
     __forceinline Link*& Links() {return reinterpret_cast<Link*&>(unkA8);}
@@ -47414,7 +47413,7 @@ public:
 extern void* __cdecl FUN_00424d50(void* table, Obj* object);
 
 
-__declspec(noinline) ThreeByThreeMatrix ThreeByThreeMatrix::Inverse() const
+ThreeByThreeMatrix ThreeByThreeMatrix::Inverse() const
 {
     ThreeByThreeMatrix result;
     result.m11 = m22 * m33 - m23 * m32;
@@ -47429,7 +47428,7 @@ __declspec(noinline) ThreeByThreeMatrix ThreeByThreeMatrix::Inverse() const
     return result;
 }
 
-__declspec(noinline) ThreeByThreeMatrix ThreeByThreeMatrix::operator*(const ThreeByThreeMatrix& r) const
+ThreeByThreeMatrix ThreeByThreeMatrix::operator*(const ThreeByThreeMatrix& r) const
 {
     ThreeByThreeMatrix result;
     result.m11 = m11 * r.m11 + m12 * r.m21 + m13 * r.m31;
@@ -47444,7 +47443,7 @@ __declspec(noinline) ThreeByThreeMatrix ThreeByThreeMatrix::operator*(const Thre
     return result;
 }
 
-__declspec(noinline) Point3 ThreeByThreeMatrix::operator*(const Point3& v) const
+Point3 ThreeByThreeMatrix::operator*(const Point3& v) const
 {
     Point3 result;
     result.x = m11 * v.x + m12 * v.y + m13 * v.z;
@@ -47453,7 +47452,7 @@ __declspec(noinline) Point3 ThreeByThreeMatrix::operator*(const Point3& v) const
     return result;
 }
 
-__declspec(noinline) Point3 Point3::operator-(const Point3& r) const
+Point3 Point3::operator-(const Point3& r) const
 {
     Point3 result;
     result.x = x - r.x;
@@ -54586,7 +54585,7 @@ class CharController
     virtual void vC0c4();
     virtual void vC0c8();
     virtual void SetEnabled(int on);
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     PhantomRef* phantom;
     int unk00c;
     int unk010;
@@ -54881,7 +54880,7 @@ class CharController
     NiAVObject* FUN_006a8fb0();
     NiAVObject* GetNode() { return nodeHolder ? nodeHolder->FUN_008f9c90(0) : 0; }
     void bhkCharacterController_SetPosition(const hkVector4& position);
-    __declspec(noinline) void FUN_004e6580(const NiPoint3& pos)
+    void FUN_004e6580(const NiPoint3& pos)
     {
         hkVector4 v;
         v.x = pos.x * DAT_00dbe7c0;
@@ -56104,7 +56103,7 @@ public:
 
 // pdb: MagicFogProjectile::MagicFogProjectile | MagicFogProjectile.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCaster, apSpell, apDominantEffect, apAVEffect, aOrigin, aRotation, apData3D, apLight
-__declspec(noinline) MagicFogProjectile::MagicFogProjectile(FogCaster* source, MagicItem* item, FogEffectItem* effectItem,
+MagicFogProjectile::MagicFogProjectile(FogCaster* source, MagicItem* item, FogEffectItem* effectItem,
                                        FogEffectSetting* effectSetting, FogVector3 position, FogVector3 rotation,
                                        TESObjectREFR* reference, FogController* optionalController)
     : MagicProjectile(source, item, effectItem, effectSetting, position, rotation)
@@ -57704,7 +57703,7 @@ struct EventCopy807
     int unk38;
 };
 
-__declspec(noinline) EventCopy807::EventCopy807(Event807* pkEvent)
+EventCopy807::EventCopy807(Event807* pkEvent)
 {
     m_kPathOffset.x = pkEvent->m_kPosition.x;
     m_kPathOffset.y = pkEvent->m_kPosition.y;
@@ -58116,7 +58115,7 @@ inline void HavokToNi807(NiPoint3& kOut, const hkVector4_807& kIn)
     kOut.z = kIn.z * 6.999040126800537;
 }
 
-__declspec(noinline) NiPoint3& __cdecl HavokToNiPoint807(NiPoint3& kOut, const hkVector4_807& kIn)
+NiPoint3& __cdecl HavokToNiPoint807(NiPoint3& kOut, const hkVector4_807& kIn)
 {
     kOut.x = kIn.x * 6.999040126800537;
     kOut.y = kIn.y * 6.999040126800537;
@@ -60691,13 +60690,13 @@ struct ObjectPtr
 {
     NiAVObject* m_pObject;
     ObjectPtr() : m_pObject(0) {}
-    __declspec(noinline) ObjectPtr(NiAVObject* p)
+    ObjectPtr(NiAVObject* p)
     {
         m_pObject = p;
         if (m_pObject)
             m_pObject->IncRefCount();
     }
-    __declspec(noinline) ~ObjectPtr()
+    ~ObjectPtr()
     {
         if (m_pObject)
             m_pObject->DecRefCount();
@@ -61655,7 +61654,7 @@ struct ObjectArray
     unsigned int storage;
     unsigned int GetSize() { return size; }
     int FUN_005e5350();
-    __declspec(noinline) int FUN_006b5880(const ObjectPtr& item)
+    int FUN_006b5880(const ObjectPtr& item)
     {
         int index = FUN_005e5350();
         new (&buffer[index]) ObjectPtr;
@@ -62072,7 +62071,7 @@ struct SeqMap {
     virtual bool Equal(const char* a,const char* b);
     unsigned bucketCount;
     SeqMapEntry** buckets;
-    __declspec(noinline) bool FUN_00bea7b0(const char* name,Seq*& out) {
+    bool FUN_00bea7b0(const char* name,Seq*& out) {
         SeqMapEntry* item=buckets[Hash(name)];
         while(item) {
             if(Equal(name,item->key)){out=item->value;return true;}

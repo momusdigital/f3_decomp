@@ -874,7 +874,7 @@ class MapIteration1973
         return 0;
     }
 
-    __declspec(noinline) void FUN_0089a5d0(void*& pos, void*& key, UploadBatchItem*& val) const
+    void FUN_0089a5d0(void*& pos, void*& key, UploadBatchItem*& val) const
     {
         Mgr_e74120_MapItem* pkItem = (Mgr_e74120_MapItem*)pos;
         key = pkItem->m_key;

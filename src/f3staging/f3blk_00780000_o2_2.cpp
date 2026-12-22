@@ -516,7 +516,7 @@ extern const double DAT_00dbe7c0;
 // The void unitize at 0x00468d00 with its body visible (it reproduces 0x00468d00's own code): with the body visible
 // dir does not count as escaped, which puts dir after the two 11-reference scalar homes in the frame (guess at what
 // the original saw: an inline unitize compiled out of line).
-__declspec(noinline) void Pt3::FUN_00468d00()
+void Pt3::FUN_00468d00()
 {
     float len = sqrt(x * x + y * y + z * z);
     if (len > 1e-6f) {

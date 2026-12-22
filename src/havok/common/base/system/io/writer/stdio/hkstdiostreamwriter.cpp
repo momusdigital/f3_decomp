@@ -99,7 +99,7 @@ struct Candidate : FUN_00d2be30
 {
     volatile int* vtable;
     unsigned short unk04;
-    volatile unsigned short flags;
+    unsigned short flags;
     volatile void* file;
     volatile unsigned char opened;
     void* OpenFile(const char* fileName);

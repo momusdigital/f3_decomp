@@ -75,7 +75,7 @@ struct Node
     int unk08;
     int unk0c;
     int unk10;
-    __declspec(noinline) void resetX();
+    void resetX();
     void applyX(void* shape, Mat4* m, XfResult* r);
     void FUN_00de0f90(void* shape, XfResult* result);
 };

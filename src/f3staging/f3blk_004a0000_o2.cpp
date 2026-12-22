@@ -6065,7 +6065,7 @@ void Endian4abb60::FUN_004abb60() {
 // @f3 0x004ac5b0 (community match, verified in this file)
 extern "C" void* __cdecl memcpy(void*,const void*,unsigned int);
 
-struct Ref { virtual void unused(); virtual void destroy(); volatile long count; };
+struct Ref { virtual void unused(); virtual void destroy(); long count; };
 struct Vec { float x,y,z; Vec& operator=(Vec v){ memcpy(this,&v,12);return *this;} };
 struct Color { float r,g,b,a; Color(float R,float G,float B,float A=0):r(R),g(G),b(B),a(A){} Color operator/(double d)const{Color c=*this;c/=d;return c;} Color& operator/=(double d){r/=d;g/=d;b/=d;return *this;} };
 struct Dest {
@@ -16612,7 +16612,7 @@ struct Owner1077 {
 void Owner1077::FUN_004b60c0(Stream1077* stream) {
     FUN_00454390(stream);
     component84.FUN_0045bef0(stream);
-    unsigned int flags = *reinterpret_cast<const volatile unsigned int*>(&stream->flags17);
+    unsigned int flags = *reinterpret_cast<const unsigned int*>(&stream->flags17);
     flags >>= 5;
     if ((unsigned char)flags & 1) stream->FUN_006e0750(&valueC1, 1);
 }
@@ -24000,7 +24000,7 @@ class NiTriShapeData {
 public:
     virtual ~NiTriShapeData();
     virtual void DeleteThis();
-    volatile long referenceCount04;
+    long referenceCount04;
     unsigned int unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;
     unsigned int unk30,unk34,unk38,unk3C,unk40,unk44,unk48,unk4C,unk50,unk54;
     NiTriShapeData(unsigned short,NiPoint3*,NiPoint3*,RgbaColor*,NiPoint2*,unsigned short,NiGeometryData__DataFlags,unsigned short,unsigned short*);
@@ -26667,7 +26667,6 @@ ItemSet4a19f0* ItemSet4a19f0::TESRegionGrassObjectList_Copy(int* out)
                 if (!val) {
                     out = reinterpret_cast<int*>(node);
 
-                    _ReadWriteBarrier();
                     current->list.FUN_0061c430(reinterpret_cast<Item4a19f0**>(&out));
                     ++current->count;
                 } else {
@@ -26690,7 +26689,6 @@ ItemSet4a19f0* ItemSet4a19f0::TESRegionGrassObjectList_Copy(int* out)
             if (val == 0) {
                 out = reinterpret_cast<int*>(pObj);
 
-                _ReadWriteBarrier();
                 current->list.FUN_0061c430(reinterpret_cast<Item4a19f0**>(&out));
                 ++current->count;
             }
@@ -31516,7 +31514,7 @@ struct String
     }
 };
 
-__declspec(noinline) bool String::FUN_004019c0(const char* text, unsigned int minimum)
+bool String::FUN_004019c0(const char* text, unsigned int minimum)
 {
     unsigned int len = text ? strlen(text) : 0;
     unsigned int cap = len > minimum ? len : minimum;
@@ -31553,14 +31551,14 @@ __declspec(noinline) bool String::FUN_004019c0(const char* text, unsigned int mi
     return len != 0;
 }
 int __cdecl FUN_00c010b9(char* buffer, const char* format, char* args);
-__declspec(noinline) int String::FUN_00403870(const char* format, char* args)
+int String::FUN_00403870(const char* format, char* args)
 {
     char buffer[1024];
     int result = FUN_00c010b9(buffer, format, args);
     FUN_004019c0(buffer, 0);
     return result;
 }
-__declspec(noinline) int __cdecl FUN_00403a00(String* str, const char* format, ...)
+int __cdecl FUN_00403a00(String* str, const char* format, ...)
 {
     char* args = (char*)(&format + 1);
     int result = str->FUN_00403870(format, args);
@@ -31967,7 +31965,7 @@ class RefList_4a
     static void* operator new(unsigned int size);
     static void operator delete(void*) {}
     RefList_4a(TESObjectREFR_4a* item) : m_item(item), m_pkNext(0) {}
-    __declspec(noinline) void AddHead(TESObjectREFR_4a* const& item)
+    void AddHead(TESObjectREFR_4a* const& item)
     {
         if (item)
         {
@@ -31990,7 +31988,7 @@ class FloatList_4a
     static void* operator new(unsigned int size);
     static void operator delete(void*) {}
     FloatList_4a(float v) : m_item(v), m_pkNext(0) {}
-    __declspec(noinline) void AddHead(const float& value)
+    void AddHead(const float& value)
     {
         if (value != 0.0f)
         {
@@ -33696,7 +33694,6 @@ bool Owner::FUN_004aa020(Form** input, bool enabled)
 }   // namespace f3m_004aa020
 
 // @f3 0x004a7330 (community match, verified in this file)
-#pragma intrinsic(_alloca)
 namespace f3m_004a7330 {
 extern "C" void* __cdecl _alloca(unsigned int);
 namespace Task1382 {
@@ -34554,7 +34551,6 @@ if(!file->TESFile_NextChunk())break;
 }   // namespace f3m_004a4e40
 
 // @f3 0x004ba1f0 (community match, verified in this file)
-#pragma intrinsic(_alloca)
 namespace f3m_004ba1f0 {
 extern "C" void* __cdecl _alloca(unsigned int);
 namespace Task1575 {
@@ -40731,7 +40727,7 @@ struct Collection4a1d : VptrHolder4a1d, Node4a1d {
  __forceinline Collection4a1d() {vptr=&DAT_00dc3ad4;flag=false;}
  static void* operator new(size_t n) { return DAT_01090a78.FUN_0086b930(n); }
  void FUN_004a1cd0(Item4a1d*);
- __declspec(noinline) bool ListEquals(Collection4a1d*);
+ bool ListEquals(Collection4a1d*);
 };
 bool Collection4a1d::ListEquals(Collection4a1d* other) {
  Node4a1d* a=this ? static_cast<Node4a1d*>(this):0;
@@ -43895,8 +43891,8 @@ struct Terrain {
  bool FUN_004ccb20(Vec2*,Vec*,Vec*);
  bool FUN_004cb4f0(LandCoord*,Vec2*,bool);
  void FUN_004cad60(int,int,Vec*);
- __declspec(noinline) bool FUN_004cd3e0(LandCoord*,float*);
- __declspec(noinline) bool TESObjectLAND_GetLandHeight(Vec2*,float*);
+ bool FUN_004cd3e0(LandCoord*,float*);
+ bool TESObjectLAND_GetLandHeight(Vec2*,float*);
 };
 struct Owner {
 
@@ -44119,7 +44115,6 @@ float Filter::TESRegionGrassObject_GetGenerateChance(Vec2* input,WorldSpace* con
 }
 
 // @f3 0x004b1cc0 (community match, verified in this file)
-#pragma intrinsic(strlen, _alloca)
 extern char* DAT_00e207a8;
 extern bool DAT_0106cf3c;
 namespace f3m_004b1cc0 {
@@ -45131,7 +45126,7 @@ struct Text {
 template<class T> struct PointerList {
  T* item;
  PointerList* next;
- __declspec(noinline) void FUN_0061c430(T* const& value) {
+ void FUN_0061c430(T* const& value) {
   if(value) {
    PointerList* tail=this;
    while(tail->next)tail=tail->next;
@@ -45950,7 +45945,7 @@ bool __stdcall FUN_004b74c0(Ref* source,Actor* actor,bool fallback) {
 // @f3 0x004b1b10 (community match, verified in this file)
 namespace f3m_004b1b10 {
 namespace Copy429 {
-struct Ref {virtual void slot0();virtual void destroy();volatile long refs;};
+struct Ref {virtual void slot0();virtual void destroy();long refs;};
 struct Ptr {
  Ref* p;
  Ptr(const Ptr& value) : p(value.p) {if(p) InterlockedIncrement(&p->refs);}
@@ -47314,11 +47309,11 @@ void Owner_4bb9a0::FUN_004bb9a0(void* a1, void* a2, void* a3, unsigned int a4, i
 extern "C" unsigned __cdecl strlen(const char*);
 namespace Task3095 {
 struct P12 {float x,y,z;P12(){};P12(float a,float b,float c):x(a),y(b),z(c){};
-__declspec(noinline) P12 FUN_004229a0(const P12& p)const{return P12(x-p.x,y-p.y,z-p.z);}
-__declspec(noinline) float FUN_00432bd0(){return (float)sqrt(x*x+y*y+z*z);}
+P12 FUN_004229a0(const P12& p)const{return P12(x-p.x,y-p.y,z-p.z);}
+float FUN_00432bd0(){return (float)sqrt(x*x+y*y+z*z);}
 P12* Set(float a,float b,float c){x=a;y=b;z=c;return this;}P12& Add(const P12& p){x=p.x+x;y=p.y+y;z=p.z+z;return *this;}
-__declspec(noinline) P12& FUN_006b1f50(float f){x*=f;y*=f;z*=f;return *this;}};
-struct Mat36 {float entries[3][3];void Column(int i,P12& p)const{p.x=entries[0][i];p.y=entries[1][i];p.z=entries[2][i];}__declspec(noinline) P12 FUN_004752c0(const P12& p)const{return P12(entries[0][0]*p.x+entries[0][1]*p.y+entries[0][2]*p.z,entries[1][0]*p.x+entries[1][1]*p.y+entries[1][2]*p.z,entries[2][0]*p.x+entries[2][1]*p.y+entries[2][2]*p.z);}};
+P12& FUN_006b1f50(float f){x*=f;y*=f;z*=f;return *this;}};
+struct Mat36 {float entries[3][3];void Column(int i,P12& p)const{p.x=entries[0][i];p.y=entries[1][i];p.z=entries[2][i];}P12 FUN_004752c0(const P12& p)const{return P12(entries[0][0]*p.x+entries[0][1]*p.y+entries[0][2]*p.z,entries[1][0]*p.x+entries[1][1]*p.y+entries[1][2]*p.z,entries[2][0]*p.x+entries[2][1]*p.y+entries[2][2]*p.z);}};
 struct NodeObj {unsigned unk000;
 unsigned unk004;
 unsigned unk008;
@@ -47776,7 +47771,7 @@ struct FUN_005aff50 : FUN_005af350 {
     void FUN_005af870(void* setup);
     void FUN_005afa40(void* setup,const P12* translation,const Mat36* rotation,const P12* updateA,const P12* updateB,float scale,bool shared);
 };
-__declspec(noinline) void FUN_005aff50::FUN_005afa40(void* setup,const P12* translation,const Mat36* rotation,const P12* updateA,const P12* updateB,float scale,bool shared)
+void FUN_005aff50::FUN_005afa40(void* setup,const P12* translation,const Mat36* rotation,const P12* updateA,const P12* updateB,float scale,bool shared)
 {
     Node* source = DAT_0106ca70->FUN_00429eb0(path, false, true, false, false, false);
     if (shared) {
@@ -47823,7 +47818,7 @@ __declspec(noinline) void FUN_005aff50::FUN_005afa40(void* setup,const P12* tran
         FUN_005af6d0();
     }
 }
-__declspec(noinline) FUN_005aff50::FUN_005aff50(void* cell,float lifetime,int name,Param* setup,P12* translation,Mat36* rotation,P12* linearVelocity,P12* angularVelocity,float scale,int shared,int flag)
+FUN_005aff50::FUN_005aff50(void* cell,float lifetime,int name,Param* setup,P12* translation,Mat36* rotation,P12* linearVelocity,P12* angularVelocity,float scale,int shared,int flag)
     : FUN_005af350((unsigned int)cell, lifetime)
 {
     model = 0;
@@ -47835,7 +47830,7 @@ __declspec(noinline) FUN_005aff50::FUN_005aff50(void* cell,float lifetime,int na
 NodeObj* __cdecl FUN_00aab350(void*,const char*,bool);
 bool __cdecl FUN_004768c0(P12,NodeObj*,float);
 float __cdecl FUN_0044a330(float,float);
-__declspec(noinline) P12* __cdecl FUN_00432ce0(P12* out,const P12* in){out->x=in->x*6.999040126800537;out->y=in->y*6.999040126800537;out->z=in->z*6.999040126800537;return out;}
+P12* __cdecl FUN_00432ce0(P12* out,const P12* in){out->x=in->x*6.999040126800537;out->y=in->y*6.999040126800537;out->z=in->z*6.999040126800537;return out;}
 
 struct ThisObj {unsigned unk000;
 unsigned unk004;
@@ -48372,8 +48367,8 @@ public:
 };
 struct Entry {
     void* vtable00;
-    volatile long unk04;
-    volatile long unk08;
+    long unk04;
+    long unk08;
     Model* model0C;
 };
 struct EntryHandle {
@@ -50496,9 +50491,9 @@ struct W4Obj {
 
 struct W4Ptr {
  W4Obj* pObj;
- __declspec(noinline) W4Ptr(W4Obj* p) { pObj=p; if(pObj) pObj->IncRef(); }
- __declspec(noinline) ~W4Ptr() { if(pObj) pObj->DecRef(); }
- __declspec(noinline) W4Ptr& operator=(W4Obj* p) { if(pObj!=p) { if(pObj) pObj->DecRef(); pObj=p; if(pObj) pObj->IncRef(); } return *this; }
+ W4Ptr(W4Obj* p) { pObj=p; if(pObj) pObj->IncRef(); }
+ ~W4Ptr() { if(pObj) pObj->DecRef(); }
+ W4Ptr& operator=(W4Obj* p) { if(pObj!=p) { if(pObj) pObj->DecRef(); pObj=p; if(pObj) pObj->IncRef(); } return *this; }
  operator W4Obj*() const { return pObj; }
  W4Obj* operator->() const { return pObj; }
 };

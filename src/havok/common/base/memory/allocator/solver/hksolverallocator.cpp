@@ -8,7 +8,7 @@ struct FUN_00c66560_class
 {
     void* m_pVftable;
 
-    __declspec(noinline) void FUN_00cbf1a0();
+    void FUN_00cbf1a0();
 };
 
 struct FUN_00cd06a0_class : public FUN_00c66560_class

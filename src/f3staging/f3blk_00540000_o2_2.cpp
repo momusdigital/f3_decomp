@@ -15,8 +15,7 @@ struct Keyframe {
 };
 struct RandomSource { unsigned int FUN_0086c4b0(int); };
 RandomSource* FUN_0044a2d0();
-extern "C" void _ReadWriteBarrier();
-inline unsigned int Random55() { RandomSource* r=FUN_0044a2d0(); _ReadWriteBarrier(); return r->FUN_0086c4b0(-1); }
+inline unsigned int Random55() { RandomSource* r=FUN_0044a2d0();  return r->FUN_0086c4b0(-1); }
 void FUN_0058e100(Keyframe*);
 void FUN_0058f8a0(float, void*, Keyframe*);
 float FUN_0058f580(Keyframe*, int, int);

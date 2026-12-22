@@ -1181,7 +1181,7 @@ extern volatile int g_e0c1c0_stride;
 extern unsigned int* volatile g_e0c1c0_out;
 
 // @fnv 0x00e0c1c0
-static __declspec(noinline) void FUN_00e0c1c0(unsigned int aiIndex, int stride, unsigned int* out)
+static void FUN_00e0c1c0(unsigned int aiIndex, int stride, unsigned int* out)
 {
     unsigned int* entry = (unsigned int*)((unsigned int* volatile*)DAT_011bdea0)[aiIndex];
     int stride4 = stride * 4;
@@ -1220,7 +1220,7 @@ struct S00e0c210_Obj
     int unk00;
 };
 
-static __declspec(noinline) void FUN_00e0c1c0(S00e0c210_Obj* self, int digit, int* out)
+static void FUN_00e0c1c0(S00e0c210_Obj* self, int digit, int* out)
 {
     int** pout = &out;
     self->unk00 = digit;
@@ -1463,7 +1463,7 @@ struct NameArg
 };
 // Searches box->unk30 for a RecEntry whose unk4c matches name.unk00, returning the first match or the first entry when flag is set and no match is found.
 // @fnv 0x00e0cb80
-volatile int g_in_name;
+int g_in_name;
 RecBox* volatile g_in_box;
 void* volatile g_out;
 void* volatile g_out2;
@@ -1604,12 +1604,12 @@ struct AggObj
 };
 void __cdecl ext_free(int);
 int __cdecl ext_init(int, const char*, int);
-__declspec(noinline) AggObj* AggObj::FUN_00e0d000(int a, const char* name, int b)
+AggObj* AggObj::FUN_00e0d000(int a, const char* name, int b)
 {
     unk00 = ext_init(a, name, b);
     return this;
 }
-__declspec(noinline) void AggObj::ClearItems()
+void AggObj::ClearItems()
 {
     ext_free(unk00);
 }
@@ -1623,7 +1623,7 @@ struct Alloc2
 };
 int __cdecl FUN_00cb0fa0(const char*, const char*);
 void __cdecl ext_show(void*, int, int, float);
-__declspec(noinline) void __cdecl FUN_00e0c8e0(void* stream, void* agg, int a, float f)
+void __cdecl FUN_00e0c8e0(void* stream, void* agg, int a, float f)
 {
     ext_show(stream, ((AggObj*)agg)->unk08, a, f);
 }
@@ -2286,7 +2286,7 @@ void __cdecl FUN_00e0f880(FUN_00e0d000*, ReportMap*);
 // @fnv 0x00e0fc50
 volatile FUN_00e0d000* reportRoot;
 void* volatile reportStream;
-volatile float reportThreshold;
+float reportThreshold;
 
 namespace fnv_00e0d000 {
 struct AudioAllocator
@@ -2306,7 +2306,6 @@ struct AudioHolder
     AudioAllocator* m_pAllocator;
 };
 
-extern "C" void _ReadWriteBarrier(void);
 AudioHolder* __cdecl FUN_00c85750() throw();
 void __cdecl ResizeAudioStream(int aiHeap, void* apList, int aiGrow);
 
@@ -2373,7 +2372,6 @@ FUN_00e0d000_cls* FUN_00e0d000_cls::FUN_00e0d000(OwnerNode* apOwner, int aiA, in
             ResizeAudioStream(holder->m_i10, list, 4);
         }
         void** slot = list->m_ppItems + list->m_iArrayLength;
-        _ReadWriteBarrier();
         *slot = this;
         list->m_iArrayLength++;
     }
@@ -2586,7 +2584,7 @@ static __forceinline void S00e0e4e0_push(S00e0e4e0_PArr* out, void* v)
 
 void __cdecl FUN_00e0cec0(float value, float step, int axis, S00e0e4e0_Node* node, int n, S00e0e4e0_PArr* out);
 
-static __declspec(noinline) int FUN_00e0da00(int row, int col, const S00e0e4e0_NodeArr& nodes, int height, float range,
+static int FUN_00e0da00(int row, int col, const S00e0e4e0_NodeArr& nodes, int height, float range,
                                              float value, S00e0e4e0_Info* info)
 {
     float step = range / height;

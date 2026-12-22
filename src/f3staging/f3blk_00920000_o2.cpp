@@ -487,7 +487,7 @@ struct FUN_0093d600 {
     int FUN_0093d660();
 };
 using namespace f3m_00936750;
-static __declspec(noinline) void FUN_00936750(void* obj, int value, Target_936750* target)
+static void FUN_00936750(void* obj, int value, Target_936750* target)
 {
     int* pv = &value;
     if (DAT_0105f548 == -1)
@@ -498,7 +498,7 @@ static __declspec(noinline) void FUN_00936750(void* obj, int value, Target_93675
     *data.FUN_0093d670(0) = value;
     target->Set(value, data.FUN_0093d660());
 }
-void* volatile g_obj_936750; Target_936750* volatile g_t_936750; volatile int g_v_936750;
+void* volatile g_obj_936750; Target_936750* volatile g_t_936750; int g_v_936750;
 void caller_of_FUN_00936750() { FUN_00936750(g_obj_936750, g_v_936750, g_t_936750); }
 }   // namespace f3m_00936750
 
@@ -1410,7 +1410,7 @@ static __declspec(noinline) void FUN_00936bd0(void* obj, char axis, float lo, fl
     { FUN_0093d600 f(obj, "min"); *f.FUN_0093d6a0(0) = lo; }
     { FUN_0093d600 f(obj, "max"); *f.FUN_0093d6a0(0) = hi; }
 }
-void* volatile g_obj; volatile char g_c; volatile float g_a, g_b;
+void* volatile g_obj; char g_c; volatile float g_a, g_b;
 void caller_of_FUN_00936bd0() { FUN_00936bd0(g_obj, g_c, g_a, g_b); }
 }
 }   // namespace f3m_00936bd0
@@ -1689,7 +1689,7 @@ static __declspec(noinline) void FUN_00936b20(void* obj, char axisIndex, float t
     { Field f(obj, "tau"); *f.FUN_0093d6a0(0) = tau; }
     { Field f(obj, "damping"); *f.FUN_0093d6a0(0) = damping; }
 }
-void* volatile g_obj; volatile char g_c; volatile float g_a, g_b;
+void* volatile g_obj; char g_c; volatile float g_a, g_b;
 void caller_936b20() { FUN_00936b20(g_obj, g_c, g_a, g_b); }
 }
 }   // namespace f3m_00936b20
@@ -1861,14 +1861,14 @@ struct FUN_0093d600 {
     short* FUN_0093d6e0(int index);
 };
 
-static __declspec(noinline) void FUN_00932b00(void* src, void* dst) {
+static void FUN_00932b00(void* src, void* dst) {
     FUN_0093d600 a(src, "handIndex");
     FUN_0093d600 b(dst, "handIkTrackIndex");
     *b.FUN_0093d6e0(0) = *a.FUN_0093d6e0(0);
 }
 
-volatile int g_a;
-volatile int g_b;
+int g_a;
+int g_b;
 void caller_of_FUN_00932b00() { FUN_00932b00((void*)g_a, (void*)g_b); }
 
 }
@@ -2184,7 +2184,7 @@ struct Field {
     Member* FUN_0093d790();
     Field* FUN_0093d660();
 };
-static __declspec(noinline) void FUN_00935ea0(Field* src, Field* dst)
+static void FUN_00935ea0(Field* src, Field* dst)
 {
     int srcStride = src->FUN_0093d790()->FUN_0093dac0();
     int dstStride = dst->FUN_0093d790()->FUN_0093dac0();
@@ -3149,7 +3149,7 @@ namespace f3m_00934f50 {
 void FUN_00934e00(void* obj, int* a, int* b);
 void FUN_00934d80(void* obj, int* a, int* b);
 
-static __declspec(noinline) void FUN_00934e80(FieldRefM& a, FieldRefM& b, void* obj,
+static void FUN_00934e80(FieldRefM& a, FieldRefM& b, void* obj,
                                               void (*fn)(void*, int*, int*))
 {
     FieldElemM* eb = b.ElemAt(0);
@@ -4131,7 +4131,7 @@ static __declspec(noinline) void FUN_00936e40(void* obj, char value)
         *axis.FUN_0093d710(0) = value;
     }
 }
-void* volatile g_obj_936e40; volatile char g_v_936e40;
+void* volatile g_obj_936e40; char g_v_936e40;
 void caller_of_FUN_00936e40() { FUN_00936e40(g_obj_936e40, g_v_936e40); }
 }   // namespace f3m_00936e40
 
@@ -5092,7 +5092,7 @@ struct Enum_ec30 {
 };
 }
 using namespace f3m_0093ec30;
-static __declspec(noinline) void FUN_0093ec30(const char* name, Writer_ec30* w, Enum_ec30* e)
+static void FUN_0093ec30(const char* name, Writer_ec30* w, Enum_ec30* e)
 {
     Writer_ec30** pw = &w;
     String_ec30 s;
@@ -5228,7 +5228,7 @@ static __declspec(noinline) void FUN_00936f40(void* obj, char enabled, char axis
         *a.FUN_0093d6a0(0) = tau;
     }
 }
-void* volatile g_obj_936f40; volatile char g_c_936f40; volatile float g_f_936f40;
+void* volatile g_obj_936f40; char g_c_936f40; float g_f_936f40;
 void caller_of_FUN_00936f40() { FUN_00936f40(g_obj_936f40, g_c_936f40, g_c_936f40, g_f_936f40, g_f_936f40, g_f_936f40); }
 }   // namespace f3m_00936f40
 
@@ -5291,7 +5291,7 @@ static __declspec(noinline) void FUN_00936c80(void* obj, char enabled, char axis
         *a.FUN_0093d6a0(0) = maxForce;
     }
 }
-void* volatile g_obj_936c80; volatile char g_c_936c80; volatile float g_f_936c80;
+void* volatile g_obj_936c80; char g_c_936c80; float g_f_936c80;
 void caller_of_FUN_00936c80() { FUN_00936c80(g_obj_936c80, g_c_936c80, g_c_936c80, g_f_936c80); }
 }   // namespace f3m_00936c80
 
@@ -5568,7 +5568,7 @@ struct Target_93c6d0 {
     virtual void v10();
     virtual void Set(int value, int* ptr);
 };
-static __declspec(noinline) void FUN_0093c6d0(void* objA, const char* nameA, void* objB, const char* nameB, Target_93c6d0* target)
+static void FUN_0093c6d0(void* objA, const char* nameA, void* objB, const char* nameB, Target_93c6d0* target)
 {
     FldRefC a(objA, nameA);
     FldRefC b(objB, nameB);
@@ -5848,7 +5848,7 @@ static __declspec(noinline) void FUN_00937270(void* obj, char isEnabled, char fi
 }
 void* volatile g_obj_937270;
 volatile char g_a_937270, g_b_937270, g_c_937270;
-volatile float g_f_937270;
+float g_f_937270;
 void caller_of_FUN_00937270() { FUN_00937270(g_obj_937270, g_a_937270, g_b_937270, g_c_937270, g_f_937270); }
 }   // namespace f3m_00937270
 
@@ -6407,7 +6407,7 @@ void __cdecl FUN_0093c7d0(int key, HKVariantList_93c880* owner);
 
 // pdb: hkDataObject::hkDataObject | hkDataObject.obj | fnv360_1110_retail, objopen_prop, low
 // pdb params: i
-static __declspec(noinline) int FUN_0093c880(HKVariantList_93c880* self)
+static int FUN_0093c880(HKVariantList_93c880* self)
 {
     for (int i = 0; i < self->m_numEntries; i++)
     {
@@ -6496,9 +6496,9 @@ struct Rec {
 };
 static short helper(Src* s, const char* k);
 
-volatile int g_src[2];
-volatile int g_flag;
-volatile int g_out;
+int g_src[2];
+int g_flag;
+int g_out;
 
 static __declspec(noinline) void FUN_00936ab0(Src* s, char flag)
 {
@@ -6601,7 +6601,7 @@ namespace task1734 {
 struct Writer {virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void Write(void*,unsigned);};
 struct View {void* data;void* info;void FUN_0093d600(void*,const char*);void** FUN_0093d670(int);unsigned FUN_0093d650();};
 extern const char DAT_00e6e8f0[],DAT_00e14950[];
-static __declspec(noinline) void FUN_0093c6d0(const char* firstName,void* first,Writer* writer,void* second,const char* secondName){
+static void FUN_0093c6d0(const char* firstName,void* first,Writer* writer,void* second,const char* secondName){
  View a,b;a.FUN_0093d600(first,firstName);b.FUN_0093d600(second,secondName);
  void** source=a.FUN_0093d670(0);*b.FUN_0093d670(1)=*source;
  unsigned size=b.FUN_0093d650();writer->Write(*b.FUN_0093d670(1),size+4);
@@ -6832,7 +6832,7 @@ struct Entry93c8e0 { int key; Variant93c8e0* variant; };
 struct List93c8e0 { Entry93c8e0* entries; int count; };
 int __cdecl Cmp93c8e0(const char* a, const char* b);
 void __cdecl FUN_0093c7d0(int key, List93c8e0* owner);
-static __declspec(noinline) int FUN_0093c880(List93c8e0* self)
+static int FUN_0093c880(List93c8e0* self)
 {
     for (int i = 0; i < self->count; i++)
     {
@@ -6885,7 +6885,7 @@ struct Acc {
 typedef void (__cdecl* Fn)(Pair*, Pair*, int);
 extern const char DAT_00e393f0[];
 void __cdecl FUN_009331e0(Pair* a, Pair* b, int c);
-static __declspec(noinline) void FUN_009332d0(void* src, void* dst, const char* name, int arg, Fn fn)
+static void FUN_009332d0(void* src, void* dst, const char* name, int arg, Fn fn)
 {
     Acc a(src, name);
     Acc b(dst, name);
@@ -6910,7 +6910,7 @@ struct QPair { int x; int y; };
 struct QSrc { QPair FUN_0093d810() const; };
 void __cdecl FUN_00934c20(QPair* a, QPair* b, int value);
 
-static __declspec(noinline) void FUN_00934c90(const QSrc* first, const QSrc* second, int value)
+static void FUN_00934c90(const QSrc* first, const QSrc* second, int value)
 {
     QPair a;
     QPair b;
@@ -6921,7 +6921,7 @@ static __declspec(noinline) void FUN_00934c90(const QSrc* first, const QSrc* sec
     FUN_00934c20(&a, &b, value);
 }
 
-volatile int g_in_00934c90;
+int g_in_00934c90;
 void caller_of_FUN_00934c90()
 {
     FUN_00934c90((const QSrc*)g_in_00934c90, (const QSrc*)g_in_00934c90, g_in_00934c90);
@@ -7203,7 +7203,7 @@ namespace f3m_0093c740 {
 struct Writer { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void Write(void*, unsigned); };
 struct View { void* data; void* info; void FUN_0093d600(void*, const char*); void** FUN_0093d670(int); unsigned FUN_0093d650(); };
 extern const char DAT_00e3b278[];
-static __declspec(noinline) void FUN_0093c6d0(const char* firstName, void* first, Writer* writer, void* second, const char* secondName)
+static void FUN_0093c6d0(const char* firstName, void* first, Writer* writer, void* second, const char* secondName)
 {
     View a, b;
     a.FUN_0093d600(first, firstName);
@@ -7271,7 +7271,7 @@ struct VariantArray {Variant* data;int size;};
 extern ClassInfo DAT_01117274,DAT_01117694,DAT_01117de4;
 extern const char DAT_00e54f38[],DAT_00e55124[],DAT_00e55574[];
 extern int __cdecl hkString_strCmp(const char*,const char*);
-static __declspec(noinline) void FUN_009339a0(VariantArray* objects) {
+static void FUN_009339a0(VariantArray* objects) {
     for(int i=0;i<objects->size;++i) {
         const char* name=objects->data[i].type->FUN_009b0490();
         if(hkString_strCmp(name,DAT_00e54f38)==0)objects->data[i].type=&DAT_01117274;
@@ -7632,7 +7632,7 @@ static __declspec(noinline) void FUN_00936a40(void* obj, float length)
     }
 }
 void* volatile g_obj_00936a40;
-volatile float g_length_00936a40;
+float g_length_00936a40;
 void caller_of_FUN_00936a40() { FUN_00936a40(g_obj_00936a40, g_length_00936a40); }
 }
 }   // namespace f3m_00936a40
@@ -7695,12 +7695,12 @@ static __declspec(noinline) void FUN_00936d30(void* obj, bool enabled, char axis
     }
 }
 void* volatile g_obj_00936d30;
-volatile bool g_enabled_00936d30;
-volatile char g_axis_00936d30;
-volatile short g_initOffset_00936d30;
-volatile short g_prevOffset_00936d30;
-volatile float g_target_00936d30;
-volatile int g_motor_00936d30;
+bool g_enabled_00936d30;
+char g_axis_00936d30;
+short g_initOffset_00936d30;
+short g_prevOffset_00936d30;
+float g_target_00936d30;
+int g_motor_00936d30;
 void caller_of_FUN_00936d30() { FUN_00936d30(g_obj_00936d30, g_enabled_00936d30, g_axis_00936d30, g_initOffset_00936d30, g_prevOffset_00936d30, g_target_00936d30, g_motor_00936d30); }
 }
 }   // namespace f3m_00936d30
@@ -7761,12 +7761,12 @@ static __declspec(noinline) void FUN_00937030(void* obj, char enabled, char twis
     }
 }
 void* volatile g_obj_00937030;
-volatile char g_enabled_00937030;
-volatile char g_twistAxis_00937030;
-volatile char g_refAxis_00937030;
-volatile float g_minAngle_00937030;
-volatile float g_maxAngle_00937030;
-volatile float g_tau_00937030;
+char g_enabled_00937030;
+char g_twistAxis_00937030;
+char g_refAxis_00937030;
+float g_minAngle_00937030;
+float g_maxAngle_00937030;
+float g_tau_00937030;
 void caller_of_FUN_00937030() { FUN_00937030(g_obj_00937030, g_enabled_00937030, g_twistAxis_00937030, g_refAxis_00937030, g_minAngle_00937030, g_maxAngle_00937030, g_tau_00937030); }
 }
 }   // namespace f3m_00937030
@@ -8250,7 +8250,7 @@ struct Target_936750
 
 short __cdecl FUN_00936710(void* obj, const char* name);
 
-static __declspec(noinline) short FUN_009366b0(FUN_0093d600* p)
+static short FUN_009366b0(FUN_0093d600* p)
 {
     Pair t;
     p->FUN_0093d810(&t);
@@ -8263,7 +8263,7 @@ static __declspec(noinline) short FUN_009366b0(FUN_0093d600* p)
     return (short)(r->FUN_0093d890() + off);
 }
 
-static __declspec(noinline) void FUN_00936750(Pair* obj, int value, Target_936750* target)
+static void FUN_00936750(Pair* obj, int value, Target_936750* target)
 {
     int* pv = &value;
     if (DAT_0105f548 == -1)
@@ -8595,7 +8595,7 @@ void __cdecl FUN_009234e0(void* d, const void* s, int n);
 void __cdecl FUN_009236d0(Buf* b, const char* fmt, ...);
 
 // pdb: isSimpleType | hkClassMember.obj | fnv360_0822_retail, call_gap, low, conflict (bridge: hkStringBuf::hkStringBuf)
-static __declspec(noinline) void FUN_0093db80(int type, int count, Buf* buf)
+static void FUN_0093db80(int type, int count, Buf* buf)
 {
     if (count == 0) {
         *buf = DAT_0105f934[type].name;
@@ -8689,7 +8689,7 @@ static __forceinline void Assign(hkString93e650& s, const char* str)
     SetSize(s, len + 1);
     FUN_009234e0(s.m_data, str, len + 1);
 }
-static __declspec(noinline) void FUN_0093e650(int type, int subtype, const MemberValue93e650* value, hkString93e650& out)
+static void FUN_0093e650(int type, int subtype, const MemberValue93e650* value, hkString93e650& out)
 {
     int* pType = &type;
     const void* data = value->m_data;
@@ -8764,8 +8764,8 @@ static __declspec(noinline) void FUN_0093e650(int type, int subtype, const Membe
     }
 }
 
-volatile int g_type93e650;
-volatile int g_subtype93e650;
+int g_type93e650;
+int g_subtype93e650;
 MemberValue93e650* volatile g_value93e650;
 hkString93e650* volatile g_out93e650;
 void caller_of_FUN_0093e650()
@@ -9200,8 +9200,8 @@ struct Array
     Array()
     {
         *(T* volatile*)&data = 0;
-        *(volatile int*)&size = 0;
-        *(volatile unsigned int*)&capacityAndFlags = 0x80000000;
+        *(int*)&size = 0;
+        *(unsigned int*)&capacityAndFlags = 0x80000000;
     }
 
     void PushBack(const T& value)
@@ -9213,7 +9213,7 @@ struct Array
     }
 };
 
-static __declspec(noinline) void FUN_00934b70(
+static void FUN_00934b70(
     void* sourceObject,
     const char* memberName,
     void* destinationObject)
@@ -9382,7 +9382,7 @@ struct FieldRef {
 };
 typedef void (__cdecl *VisitFn)(Pair* a, Pair* b, void* ctx);
 
-static __declspec(noinline) void FUN_00933ae0(FieldRef& a, FieldRef& b, void* ctx, VisitFn fn)
+static void FUN_00933ae0(FieldRef& a, FieldRef& b, void* ctx, VisitFn fn)
 {
     Elem* ea = a.FUN_0093d760(0);
     Elem* eb = b.FUN_0093d760(0);
@@ -9473,13 +9473,13 @@ static __declspec(noinline) void FUN_00937340(void* obj, bool enabled, char axis
     }
 }
 void* volatile g_obj_00937340;
-volatile bool g_enabled_00937340;
-volatile char g_axis_00937340;
-volatile short g_initOffset_00937340;
-volatile short g_prevOffset_00937340;
-volatile short g_limitOffset_00937340;
-volatile float g_target_00937340;
-volatile int g_motor_00937340;
+bool g_enabled_00937340;
+char g_axis_00937340;
+short g_initOffset_00937340;
+short g_prevOffset_00937340;
+short g_limitOffset_00937340;
+float g_target_00937340;
+int g_motor_00937340;
 void caller_of_FUN_00937340() { FUN_00937340(g_obj_00937340, g_enabled_00937340, g_axis_00937340, g_initOffset_00937340, g_prevOffset_00937340, g_limitOffset_00937340, g_target_00937340, g_motor_00937340); }
 }
 }   // namespace f3m_00937340
@@ -9627,7 +9627,7 @@ static __declspec(noinline) void FUN_0093e500(void* ptr, int count, int arg) {
     if (count > 0) {
         void* volatile y = ptr;
         int* volatile z = &arg;
-        volatile int x = count;
+        int x = count;
         *z = x;
         (void)y;
     }
@@ -9969,7 +9969,7 @@ struct Target_936750
 
 short __cdecl FUN_00936710(const char* name);
 
-static __declspec(noinline) short FUN_009366b0(FUN_0093d600* p)
+static short FUN_009366b0(FUN_0093d600* p)
 {
     Pair t;
     p->FUN_0093d810(&t);
@@ -9982,7 +9982,7 @@ static __declspec(noinline) short FUN_009366b0(FUN_0093d600* p)
     return (short)(r->FUN_0093d890()->FUN_009b0760() + off);
 }
 
-static __declspec(noinline) void FUN_00936750(Pair* obj, int value, Target_936750* target)
+static void FUN_00936750(Pair* obj, int value, Target_936750* target)
 {
     int* pv = &value;
     if (DAT_0105f548 == -1)
@@ -10066,7 +10066,7 @@ struct Target_936750
 
 short __cdecl FUN_00936710(const char* name);
 
-static __declspec(noinline) short FUN_009366b0(FUN_0093d600* p)
+static short FUN_009366b0(FUN_0093d600* p)
 {
     Pair t;
     p->FUN_0093d810(&t);
@@ -10079,7 +10079,7 @@ static __declspec(noinline) short FUN_009366b0(FUN_0093d600* p)
     return (short)(r->FUN_0093d890()->FUN_009b0760() + off);
 }
 
-static __declspec(noinline) void FUN_00936750(Pair* obj, int value, Target_936750* target)
+static void FUN_00936750(Pair* obj, int value, Target_936750* target)
 {
     int* pv = &value;
     if (DAT_0105f548 == -1)
@@ -10215,7 +10215,7 @@ struct Member {
     Member(void* obj, const char* name);
     short* FUN_0093d6e0(int index);
 };
-static __declspec(noinline) void FUN_009334b0(void* source, void* destination, bool hidden)
+static void FUN_009334b0(void* source, void* destination, bool hidden)
 {
     Member from(source, "flags");
     Member to(destination, "flags");
@@ -10223,7 +10223,7 @@ static __declspec(noinline) void FUN_009334b0(void* source, void* destination, b
     if (hidden)
         *to.FUN_0093d6e0(0) |= 0x800;
 }
-void* volatile g_source; void* volatile g_destination; volatile bool g_hidden;
+void* volatile g_source; void* volatile g_destination; bool g_hidden;
 void caller_of_FUN_009334b0() { FUN_009334b0(g_source, g_destination, g_hidden); }
 }
 }   // namespace f3m_009334b0
@@ -10553,7 +10553,7 @@ static __declspec(noinline) void FUN_00936a40(void* obj, float length)
     { Member a(obj, "type"); *a.FUN_0093d6e0(0) = DAT_0105f55c; }
     { Member a(obj, "length"); *a.FUN_0093d6a0(0) = length; }
 }
-void* volatile g_obj; Translation* volatile g_a; Translation* volatile g_b; volatile float g_len;
+void* volatile g_obj; Translation* volatile g_a; Translation* volatile g_b; float g_len;
 void caller_of_helpers() { FUN_00936890(g_obj, g_a, g_b); FUN_00936a40(g_obj, g_len); }
 }
 
@@ -10638,7 +10638,7 @@ static __declspec(noinline) void FUN_009375b0(void* obj, const Translation* pivo
     { Member f(obj, "ropeLength"); *f.FUN_0093d6a0(0) = ropeLength; }
     { Member f(obj, "leverageOnBodyB"); *f.FUN_0093d6a0(0) = leverage; }
 }
-void* volatile g_obj; Translation* volatile g_a; Translation* volatile g_b; volatile float g_len;
+void* volatile g_obj; Translation* volatile g_a; Translation* volatile g_b; float g_len;
 void caller_of_helpers() { FUN_00936890(g_obj, g_a, g_b); FUN_009375b0(g_obj, g_a, g_b, g_len, g_len); }
 }
 
@@ -10829,7 +10829,7 @@ public:
         DAT_00d9b080(::DAT_010f3170)->FUN_008f6d90(p, size, 0x2c);
     }
 };
-__declspec(noinline) void __cdecl FUN_00930d80(float scale, FUN_00930c40* dst)
+void __cdecl FUN_00930d80(float scale, FUN_00930c40* dst)
 {
     if (dst && scale != 1.0f) {
         dst->first.unk30 *= scale;
@@ -11115,7 +11115,7 @@ struct HgTracker {
     virtual void AddChunk10(void*, int, int);
     virtual void PointedBy14(void*, void*);
 };
-static __declspec(noinline) short FUN_00936710(void* obj, const char* name)
+static short FUN_00936710(void* obj, const char* name)
 {
     HgMember f(obj, "type");
     short value = 0;
@@ -11123,7 +11123,7 @@ static __declspec(noinline) short FUN_00936710(void* obj, const char* name)
         value = *f.FUN_0093d6e0(0);
     return value;
 }
-static __declspec(noinline) void FUN_00937270(void* obj, char isEnabled, char firstFrictionAxis,
+static void FUN_00937270(void* obj, char isEnabled, char firstFrictionAxis,
                                               char numFrictionAxes, float maxFrictionTorque)
 {
     if (DAT_0105f588 == -1)
@@ -11134,7 +11134,7 @@ static __declspec(noinline) void FUN_00937270(void* obj, char isEnabled, char fi
     { HgMember a(obj, "numFrictionAxes"); *a.FUN_0093d710(0) = numFrictionAxes; }
     { HgMember a(obj, "maxFrictionTorque"); *a.FUN_0093d6a0(0) = maxFrictionTorque; }
 }
-static __declspec(noinline) void FUN_00937340(void* obj, char isEnabled, char motorAxis, short initializedOffset,
+static void FUN_00937340(void* obj, char isEnabled, char motorAxis, short initializedOffset,
                                               short previousTargetAngleOffset, short limitResultOffset, float targetAngle, int motor)
 {
     if (DAT_0105f58c == -1)
@@ -11148,7 +11148,7 @@ static __declspec(noinline) void FUN_00937340(void* obj, char isEnabled, char mo
     { HgMember a(obj, "targetAngle"); *a.FUN_0093d6a0(0) = targetAngle; }
     { HgMember a(obj, "motor"); *a.FUN_0093d670(0) = motor; }
 }
-static __declspec(noinline) void FUN_00936f40(void* obj, char enabled, char axis, float minAngle, float maxAngle, float tau)
+static void FUN_00936f40(void* obj, char enabled, char axis, float minAngle, float maxAngle, float tau)
 {
     if (DAT_0105f57c == -1)
         DAT_0105f57c = FUN_00936710(obj, "TYPE_ANG_LIMIT");
@@ -11160,10 +11160,10 @@ static __declspec(noinline) void FUN_00936f40(void* obj, char enabled, char axis
     { HgMember a(obj, "angularLimitsTauFactor"); *a.FUN_0093d6a0(0) = tau; }
 }
 void* volatile g_obj_hg;
-volatile char g_c_hg;
-volatile short g_s_hg;
-volatile float g_f_hg;
-volatile int g_i_hg;
+char g_c_hg;
+short g_s_hg;
+float g_f_hg;
+int g_i_hg;
 void caller_of_helpers_hg()
 {
     FUN_00937270(g_obj_hg, g_c_hg, g_c_hg, g_c_hg, g_f_hg);
@@ -12365,7 +12365,7 @@ struct Args93e980 {
     int arg2;
 };
 
-static __declspec(noinline) void FUN_0093e980(String93e980* self, Args93e980 args)
+static void FUN_0093e980(String93e980* self, Args93e980 args)
 {
     int capacity = (int)(self->capacityAndFlags & 0x3fffffffu);
     int type = *(volatile int*)&args.type;

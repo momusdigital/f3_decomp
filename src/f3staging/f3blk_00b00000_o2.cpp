@@ -1885,7 +1885,7 @@ struct DrawGeometry
     struct DrawData* data;
     SkinInstance* skin;
     DrawShader* shader;
-    __declspec(noinline) const DrawBound& FUN_00424110() const { return unk20 ? *unk20 : DAT_0108edc8; }
+    const DrawBound& FUN_00424110() const { return unk20 ? *unk20 : DAT_0108edc8; }
 };
 struct DrawRenderer;
 struct DrawData
@@ -5096,13 +5096,13 @@ struct AlphaList
     void* head;
     void* tail;
     unsigned int count;
-    __declspec(noinline) AlphaList()
+    AlphaList()
     {
         count = 0;
         head = 0;
         tail = 0;
     }
-    __declspec(noinline) ~AlphaList()
+    ~AlphaList()
     {
         FUN_00bd12d0();
     }

@@ -2076,7 +2076,6 @@ void __cdecl FUN_00b72650() {
 // @f3 0x00b62f60 (community match, verified in this file)
 #include <stdio.h>
 #include <string.h>
-extern "C" void _ReadWriteBarrier();
 struct _FILETIME { unsigned low, high; };
 struct _D3DXMACRO { const char* Name; const char* Definition; };
 struct ShaderCodeBuffer_be1750 {
@@ -2563,7 +2562,6 @@ NiD3DVertexShader* __stdcall FUN_00b62f60(const char* source, _D3DXMACRO* macros
         pCacheEntry = DAT_0116f288->Get(shaderName);
     if (DAT_01068970 && !pCacheEntry)
     {
-        _ReadWriteBarrier();
         _FILETIME ftSourceTime;
         _FILETIME ftCacheTime;
         memset(&ftSourceTime, 0, sizeof(ftSourceTime));
@@ -2754,7 +2752,7 @@ NiD3DVertexShader* __stdcall FUN_00b62f60(const char* source, _D3DXMACRO* macros
 deviceError:
     FUN_00403230(errorMessage, 260, (const char*)DAT_00ea325c, cachePath);
 failure:
-    _ReadWriteBarrier();
+    ;
     return result;
 }
 
@@ -4885,7 +4883,7 @@ namespace f3m_00b7e740 {
 struct ShaderObject {
     virtual void UnkVirtual00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (!InterlockedDecrement(&refCount)) DeleteThis(); }
 };
@@ -11362,7 +11360,7 @@ struct GraphicsResource
 {
     virtual void UnknownMethod();
     virtual void ReleaseSelf();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);
@@ -11629,7 +11627,7 @@ struct GraphicsResource
 {
     virtual void UnknownMethod();
     virtual void ReleaseSelf();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);

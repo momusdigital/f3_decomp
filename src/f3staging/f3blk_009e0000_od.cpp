@@ -168,7 +168,7 @@ inline void CopyNeg(Vec4& d, const Vec4& s) { d.x = -s.x; d.y = -s.y; d.z = -s.z
 inline const Vec4& At(const char* base, unsigned int off) { return *(const Vec4*)(base + off); }
 
 // pdb: buildJacobianFrom2dAngAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objopen_prop, low
-static __declspec(noinline) void FUN_009f85c0(const Info* info, const char* base, int arg1, const Vec4* sources, int arg3)
+static void FUN_009f85c0(const Info* info, const char* base, int arg1, const Vec4* sources, int arg3)
 {
     unsigned int idx = info->type;
     unsigned int neg = DAT_00e817d9[idx];
@@ -185,9 +185,9 @@ static __declspec(noinline) void FUN_009f85c0(const Info* info, const char* base
 
 const Info* volatile g_info;
 const char* volatile g_base;
-volatile int g_arg1;
+int g_arg1;
 const Vec4* volatile g_sources;
-volatile int g_arg3;
+int g_arg3;
 
 void Caller_009f85c0()
 {
@@ -224,7 +224,7 @@ struct Block {
 };
 void __cdecl FUN_00a4fb30(Block* block, int p1, int p2);
 // pdb: buildJacobianFromLinLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_009f9e20(Info* info, Frame* self, Frame* other, int p1, int p2)
+static void FUN_009f9e20(Info* info, Frame* self, Frame* other, int p1, int p2)
 {
     Block block;
     block.first = other->base;

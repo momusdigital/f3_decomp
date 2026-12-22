@@ -9370,7 +9370,7 @@ struct Q006ce650 {
 // pdb params: apForm
 bool Q006ce650::FUN_006ce650(QArg006ce650* arg)
 {
-    if (((unsigned char)~g_tlsBlock006ce650.flag27c & 1) && ((unsigned char)~flag244 & 1) && !((unsigned char)(*(volatile unsigned int*)&arg->flags >> 14) & 1))
+    if (((unsigned char)~g_tlsBlock006ce650.flag27c & 1) && ((unsigned char)~flag244 & 1) && !((unsigned char)(*(unsigned int*)&arg->flags >> 14) & 1))
         return true;
     return false;
 }
@@ -10457,7 +10457,7 @@ struct MapNode {MapNode* next;unsigned key,value;};
 struct DummyPointerMap {
 virtual void v0();virtual unsigned Hash(unsigned);virtual bool Equal(unsigned,unsigned);
 unsigned capacity;MapNode** buckets;unsigned count;
-__declspec(noinline) bool FUN_00bea7b0(unsigned key,unsigned& value) {
+bool FUN_00bea7b0(unsigned key,unsigned& value) {
 for(MapNode* p=buckets[Hash(key)];p;p=p->next)if(Equal(key,p->key)){value=p->value;return true;}
 return false;
 }
@@ -10507,7 +10507,6 @@ void FUN_00841b20_shell::FUN_006cb5f0(FUN_004d4bb0_S* first, FUN_00565450_shell*
 
 // @f3 0x006c8270 (community match, verified in this file)
 #include <string.h>
-#pragma intrinsic(strlen)
 namespace f3m_006c8270 {
 namespace Build442{struct Heap{void*FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;struct Node{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14;const char*text;unsigned short length,unk1e;unsigned int unk20,unk24;Node*next;unsigned int Length(){unsigned short stored=length;if(stored==0xffff){return (unsigned int)strlen(text);}return stored;}};struct FUN_00565db0{Node*node;FUN_00565db0():node(0){}~FUN_00565db0();};struct Source{void FUN_005669d0(FUN_00565db0*);};struct FUN_006c7d10{unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;FUN_006c7d10(void*,void*,void*,void*,Node*);static void*operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}};struct Link{FUN_006c7d10*item;Link*next;Link(FUN_006c7d10*value):item(value),next(0){}static void*operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}__forceinline void Append(FUN_006c7d10*value){Link*tail=this;while(tail->next)tail=tail->next;if(tail->item)tail->next=new Link(value);else tail->item=value;}};struct Owner{unsigned int unk00,unk04,unk08;Link items;unsigned int unk14;Source*source;unsigned int unk1c,unk20;bool single;void FUN_006c8270(void*,void*,void*,void*);};void Owner::FUN_006c8270(void*a,void*b,void*c,void*d){FUN_00565db0 ref;source->FUN_005669d0(&ref);Node*node=ref.node;unsigned int count=0;for(;node;node=node->next){if(node->Length()&&(!single||count==0)){FUN_006c7d10*item=new FUN_006c7d10(a,b,c,d,node);if(item)items.Append(item);++count;}}}}
 
@@ -13503,7 +13502,7 @@ public:
     bool FUN_006cd330(unsigned int formID, unsigned int flags);
 };
 
-__declspec(noinline) void ChangeMap::FUN_0089a5d0(
+void ChangeMap::FUN_0089a5d0(
     void*& pos, unsigned int& formID, ChangeRecord*& record)
 {
     ChangeMapItem* current = (ChangeMapItem*)pos;
@@ -13987,7 +13986,7 @@ struct TopicList {
     TopicList(MenuTopic* const& topic) : item(topic), next(0) {}
     static void* operator new(unsigned int size) throw() { return DAT_01090a78.FUN_0086b930(size); }
     static void operator delete(void* memory) { DAT_01090a78.FUN_0086ba60(memory); }
-    __declspec(noinline) void FUN_0061c430(MenuTopic* const& topic)
+    void FUN_0061c430(MenuTopic* const& topic)
     {
         if (!topic)
             return;
@@ -14126,7 +14125,7 @@ struct Map6cb990 {
     virtual bool Equal(void* a, void* b);
     unsigned bucketCount;
     Bucket6cb990** buckets;
-    __declspec(noinline) bool FUN_00bea7b0(void* key, FUN_006cb570*& value);
+    bool FUN_00bea7b0(void* key, FUN_006cb570*& value);
     void FUN_00880f70(void* key, FUN_006cb570* value);
     void FUN_006cb990(Source6cb990* source, int a2, int a3, int a4, int a5, int a6);
 };
@@ -14167,7 +14166,7 @@ struct Node{Node* next;void* key;void* value;};
 struct Map {
  virtual void v00();virtual unsigned hash(void*);virtual bool equal(void*,void*);
  unsigned bucketCount;Node** buckets;
- __declspec(noinline) bool FUN_00bea7b0(void* key,void**out){Node*n=buckets[hash(key)];while(n){if(equal(key,n->key)){*out=n->value;return true;}n=n->next;}return false;}
+ bool FUN_00bea7b0(void* key,void**out){Node*n=buckets[hash(key)];while(n){if(equal(key,n->key)){*out=n->value;return true;}n=n->next;}return false;}
  void FUN_00880f70(void*,Entry*);
  void FUN_006cb3e0(Input*,int,int,int);
 };
@@ -16635,7 +16634,7 @@ struct Impl860Map {
     bool FUN_00bea7b0(unsigned int key, Impl570** out);
     void FUN_00880f70(unsigned int key, Impl570* value);
 };
-__declspec(noinline) bool Impl860Map::FUN_00bea7b0(unsigned int key, Impl570** out)
+bool Impl860Map::FUN_00bea7b0(unsigned int key, Impl570** out)
 {
     for (MapItem6cb* item = buckets[Hash(key)]; item; item = item->next) {
         if (Equal(key, item->key)) {
@@ -18868,7 +18867,7 @@ struct MapNode {MapNode* next;unsigned key,value;};
 struct DummyPointerMap {
 virtual void v0();virtual unsigned Hash(unsigned);virtual bool Equal(unsigned,unsigned);
 unsigned capacity;MapNode** buckets;unsigned count;
-__declspec(noinline) bool FUN_00bea7b0(unsigned key,unsigned& value) {
+bool FUN_00bea7b0(unsigned key,unsigned& value) {
 for(MapNode* p=buckets[Hash(key)];p;p=p->next)if(Equal(key,p->key)){value=p->value;return true;}
 return false;
 }
@@ -19062,7 +19061,7 @@ public:
     unsigned unk20, unk24, unk28, unk2c;
     unsigned count30;
     void* FUN_006ca1f0(const Name*, unsigned);
-    __declspec(noinline) bool FUN_00bea7b0(void* key, Entry** out){Node* n=buckets[Hash(key)];while(n){if(Equal(key,n->key)){*out=n->value;return true;}n=n->next;}return false;}
+    bool FUN_00bea7b0(void* key, Entry** out){Node* n=buckets[Hash(key)];while(n){if(Equal(key,n->key)){*out=n->value;return true;}n=n->next;}return false;}
     void FUN_00880f70(void*, Entry*);
     void FUN_006cbe40(Cell*, unsigned, unsigned);
 };
@@ -19847,7 +19846,7 @@ struct ReconstructMap6cbf50 {
     MapItem6cbf50** table;
     unsigned int unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     int count;
-    __declspec(noinline) bool GetAt(File6cbf50* key, FUN_006cba50** value);
+    bool GetAt(File6cbf50* key, FUN_006cba50** value);
     void FUN_00880f70(File6cbf50* key, FUN_006cba50* value);
     void FUN_006cbf50(Ref6cbf50* ref, int a2, int a3, unsigned int formID, int a5);
 };
@@ -20420,9 +20419,9 @@ extern bool DAT_0107903a;
 
 extern unsigned DAT_01079044;
 extern char DAT_010791e0[];
-__declspec(noinline) int FUN_00403a00(RadioMessageText* text,const char* format,...){va_list ap;va_start(ap,format);int n=text->FUN_00403870(format,ap);va_end(ap);return n;}
-__declspec(noinline) int RadioMessageText::FUN_00403870(const char* format,char* ap){char buffer[1024];int n=vsprintf(buffer,format,ap);FUN_004019c0(buffer,0);return n;}
-__declspec(noinline) bool RadioMessageText::FUN_004019c0(const char* source,unsigned capacity) {
+int FUN_00403a00(RadioMessageText* text,const char* format,...){va_list ap;va_start(ap,format);int n=text->FUN_00403870(format,ap);va_end(ap);return n;}
+int RadioMessageText::FUN_00403870(const char* format,char* ap){char buffer[1024];int n=vsprintf(buffer,format,ap);FUN_004019c0(buffer,0);return n;}
+bool RadioMessageText::FUN_004019c0(const char* source,unsigned capacity) {
  unsigned length=source ? strlen(source):0;
  if(capacity<length)capacity=length;
  if(capacity<=unk06) {
@@ -20506,7 +20505,7 @@ void FUN_006c1a30(bool update)
    if(hasFile) {
     RadioFile* item=data->unk20;
     const char* path=node->FUN_006c6fc0()->unk20->GetModel();
-    DAT_00f6c4b0=((AudioManager*&)::DAT_011790c8)->FUN_00bcfc40(path?path:DAT_00db3438,0x100101,item); _ReadWriteBarrier();
+    DAT_00f6c4b0=((AudioManager*&)::DAT_011790c8)->FUN_00bcfc40(path?path:DAT_00db3438,0x100101,item); 
    } else {DAT_00f6c4b0=((AudioManager*&)::DAT_011790c8)->FUN_00bcfc40(data->GetSoundName(),0x100101,0);}
    DAT_00f6c4b0.FUN_00bd0510(FUN_006c0e90,((RadioState*&)::DAT_010791c4));
    DAT_00f6c4b0.FUN_00bd04d0(((RadioState*&)::DAT_010791c4)->unk0C);
@@ -21021,7 +21020,7 @@ struct Owner {
  unsigned unknown0c,unknown10,unknown14,count;
  void FUN_006cbbb0(World*,int,int,Ref*,int,unsigned);
  void FUN_006cbac0(Cell*,Ref*,int,unsigned);
- __declspec(noinline) bool FUN_00bea7b0(unsigned key,FUN_006cb0f0** out) {
+ bool FUN_00bea7b0(unsigned key,FUN_006cb0f0** out) {
   Node* item=buckets[Hash(key)];
   while(item) {
    if(Equal(key,item->key)){*out=item->value;return true;}
@@ -22344,7 +22343,7 @@ public:
         previewThread.context = context;
     }
     __forceinline ~ScopedPreviewContext() {
-        previewThread.context = *reinterpret_cast<const volatile int*>(&previous);
+        previewThread.context = *reinterpret_cast<const int*>(&previous);
     }
 };
 
@@ -23064,7 +23063,7 @@ struct DummyPointerMap {
     unsigned int capacity;
     MapNode** buckets;
     unsigned int count;
-    __declspec(noinline) bool FUN_00bea7b0(unsigned int key, unsigned int& value) {
+    bool FUN_00bea7b0(unsigned int key, unsigned int& value) {
         for(MapNode* p=buckets[Hash(key)];p;p=p->next)if(Equal(key,p->key)){value=p->value;return true;}
         return false;
     }
@@ -23660,7 +23659,7 @@ struct TopicList {
     TopicList() : m_item(0), m_pkNext(0) {}
     TopicList(Item* value):m_item(value),m_pkNext(0){}
     static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
-    __declspec(noinline) void FUN_0061c430(Item* const& item) {
+    void FUN_0061c430(Item* const& item) {
         if(!item) return;
         TopicList* tail=this;
         while(tail->m_pkNext) tail=tail->m_pkNext;
@@ -23676,7 +23675,7 @@ struct TopicListStack {
     TopicListStack(TopicList* value):m_item(value),m_pkNext(0){}
     static void* operator new(unsigned int size) {return DAT_01090a78.FUN_0086b930(size);}
     TopicList*& GetItem() { return m_item; }
-    __declspec(noinline) void FUN_0049fac0(TopicList* const& item) {
+    void FUN_0049fac0(TopicList* const& item) {
         if(!item)return;
         if(m_item) {
             TopicListStack* node=new TopicListStack(m_item);
@@ -23744,7 +23743,7 @@ template<class V> struct PointerMap {
     unsigned int size;
     MapNode<V>** buckets;
     unsigned int count;
-    __declspec(noinline) bool FUN_00bea7b0(unsigned int key,V& value) const {
+    bool FUN_00bea7b0(unsigned int key,V& value) const {
         MapNode<V>* node=buckets[Hash(key)];
         while(node) {
             if(Equal(key,node->key)) {value=node->value;return true;}
@@ -24141,7 +24140,7 @@ struct EntryList {
     EntryList* next;
     EntryList(Entry* e):item(e),next(0){}
     static void* operator new(unsigned size)throw(){return DAT_01090a78.FUN_0086b930(size);}
-    __declspec(noinline) void FUN_0049fac0(Entry* const& e){
+    void FUN_0049fac0(Entry* const& e){
         if(e){
             if(item){EntryList* node=new EntryList(item);node->next=next;next=node;}
             item=e;
@@ -24815,7 +24814,7 @@ struct Node { Node* next; unsigned int key; void* value; };
 struct Map {
     virtual void v00(); virtual unsigned int hash(unsigned int); virtual bool equal(unsigned int, unsigned int);
     unsigned int bucketCount; Node** buckets;
-    __declspec(noinline) bool FUN_00bea7b0(unsigned int key, void** out) { Node* n = buckets[hash(key)]; while (n) { if (equal(key, n->key)) { *out = n->value; return true; } n = n->next; } return false; }
+    bool FUN_00bea7b0(unsigned int key, void** out) { Node* n = buckets[hash(key)]; while (n) { if (equal(key, n->key)) { *out = n->value; return true; } n = n->next; } return false; }
     void FUN_00880f70(unsigned int key, Entry* entry);
     void FUN_006cb1d0(Cell* cell, void* a, int b, int c);
 };
@@ -24868,7 +24867,7 @@ struct Map_6cb2b0 {
     unsigned int capacity;
     Node_6cb2b0** buckets;
     unsigned int count;
-    __declspec(noinline) bool FUN_00bea7b0(unsigned int key, FUN_006cb0f0*& value) {
+    bool FUN_00bea7b0(unsigned int key, FUN_006cb0f0*& value) {
         for (Node_6cb2b0* p = buckets[Hash(key)]; p; p = p->next)
             if (Equal(key, p->key)) { value = (FUN_006cb0f0*)p->value; return true; }
         return false;
@@ -26627,7 +26626,7 @@ struct Session {
     unsigned char& SaveLoadState() { return *(unsigned char*)((char*)this + 0x248); }
     bool FUN_006ce380(File* file);
     unsigned int BGSSaveLoadGame_CheckInitialData(File* file, FormBuffer* buffer, FormIDMap* oldMap);
-    __declspec(noinline) bool BGSSaveLoadGame_HandleUnrevertibleChanges(Form** form, unsigned int flags, bool forced);
+    bool BGSSaveLoadGame_HandleUnrevertibleChanges(Form** form, unsigned int flags, bool forced);
     void FUN_006ce730(Form*);
     void FUN_006cee60(Form*);
     void BGSSaveLoadGame_ClearForm(Form* form);
@@ -26639,7 +26638,7 @@ struct Session {
 
 extern Form* DAT_0107a104;
 extern const char DAT_00e0e8d0[];
-__declspec(noinline) bool Session::BGSSaveLoadGame_HandleUnrevertibleChanges(Form** form, unsigned int flags, bool forced)
+bool Session::BGSSaveLoadGame_HandleUnrevertibleChanges(Form** form, unsigned int flags, bool forced)
 {
  if (*form == DAT_0107a104) return true;
  if ((*form)->IsReference() && (flags & 14)) {
@@ -27155,7 +27154,7 @@ struct SaveFile {
 };
 // pdb: BGSSaveLoadFile::Write | BGSSaveLoadFile.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apBuffer, aiBytes
-__declspec(noinline) unsigned SaveFile::FUN_006cde40(void* data, unsigned length) {
+unsigned SaveFile::FUN_006cde40(void* data, unsigned length) {
     if (*(unsigned char*)((char*)DAT_010799fc + 0xc)) {
         int edx = unk108;
         unsigned eax = length;
@@ -27199,7 +27198,7 @@ struct h_006d7ce0_Owner : Owner {
 };
 // pdb: BGSSaveLoadStatsMap::AddForm | BGSSaveLoadStructs.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aiFormID, apForm, aeFormType, aiChangeFlags, aiSize, aiOverhead, aiDebugOverhead, acVersion
-__declspec(noinline) void Owner::FUN_006d7ce0(unsigned refID, Form* form, unsigned type, int owner, int length, int data, unsigned offset, Flags flags)
+void Owner::FUN_006d7ce0(unsigned refID, Form* form, unsigned type, int owner, int length, int data, unsigned offset, Flags flags)
 {
     h_006d7ce0_Record* self;
     self = new h_006d7ce0_Record;
@@ -28439,7 +28438,7 @@ public:
                 return m_ppkHashTable[i];
         return 0;
     }
-    __declspec(noinline) void FUN_0089a5d0(ChangeItem** ppPos, unsigned int* puiKey, ChangeData** ppValue);
+    void FUN_0089a5d0(ChangeItem** ppPos, unsigned int* puiKey, ChangeData** ppValue);
 };
 
 void ChangeMap::FUN_0089a5d0(ChangeItem** ppPos, unsigned int* puiKey, ChangeData** ppValue)
@@ -29157,7 +29156,7 @@ struct Mounted { unsigned unk000;
     unsigned unk25c;
     State260 state;
     // Fake match: keep the faithful position setter out of line while exposing its effects.
-    __declspec(noinline) void FUN_004e6580(const Pt& position) {
+    void FUN_004e6580(const Pt& position) {
         ScaledPosition scaled;
         scaled.x = (float)(position.x * DAT_00dbe7c0);
         scaled.y = (float)(position.y * DAT_00dbe7c0);
@@ -29584,7 +29583,7 @@ public:
         return 0;
     }
     // GetNext: its body is visible to the caller (template code), so the out locals do not escape
-    __declspec(noinline) void FUN_0089a5d0(QItem*& pos, unsigned int& key, Node*& val) const {
+    void FUN_0089a5d0(QItem*& pos, unsigned int& key, Node*& val) const {
         QItem* item = pos;
         key = item->key;
         val = item->val;
@@ -29933,7 +29932,7 @@ struct GroupMap { unsigned int buckets; GroupNode** table; unsigned int count;
  virtual void Vfn0();
  virtual unsigned int Hash(unsigned char key);
  // GetNext (same source file): its body is visible, so position/type/records do not escape
- __declspec(noinline) void FUN_006dac00(GroupNode*& pos,unsigned char& key,RecordLink*& val) {
+ void FUN_006dac00(GroupNode*& pos,unsigned char& key,RecordLink*& val) {
   GroupNode* item=pos;
   key=item->type;
   val=item->records;

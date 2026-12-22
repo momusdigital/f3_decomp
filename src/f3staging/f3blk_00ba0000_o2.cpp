@@ -576,7 +576,7 @@ __forceinline void codeBits(const Code& entry) {
 
 };
 // pdb: compress_block | trees.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: send_all_trees)
-static __declspec(noinline) void FUN_00ba0230(Stream* s,Code* literal,Code* distance) {
+static void FUN_00ba0230(Stream* s,Code* literal,Code* distance) {
  unsigned int i=0;
  if(s->unk1698!=0)do {
   unsigned int dist=s->unk169c[i];
@@ -1398,7 +1398,7 @@ static const ct_data static_ltree[288] = {
 {{163},{  8}}, {{ 99},{  8}}, {{227},{  8}}
 };
 // pdb: bi_flush | trees.obj | fnv360_0822_retail, call_dedup, low
-static __declspec(noinline) void FUN_00ba06d0(deflate_state* s)
+static void FUN_00ba06d0(deflate_state* s)
 {
     if (s->bi_valid == 16) {
         s->pending_buf[s->pending++] = (uch)((s->bi_buf) & 0xff);
@@ -3035,7 +3035,7 @@ void Target5::FUN_00bb4860(float scale) {
  unsigned i=0;
  for(;i<r.FUN_00bb4600()-1;++i) {
   P56& b=r.points[i+1]; P56& a=r.points[i];
-  double y=b.y-a.y, x=b.x-a.x, z=b.z-a.z; float d=x*x+y*y+z*z; *(int*)&d=(*(int*)&d>>1)+0x1fc00000; double estimate=*(volatile float*)&d; r.length=estimate+(*(volatile float*)&r.length);
+  double y=b.y-a.y, x=b.x-a.x, z=b.z-a.z; float d=x*x+y*y+z*z; *(int*)&d=(*(int*)&d>>1)+0x1fc00000; double estimate=*(float*)&d; r.length=estimate+(*(float*)&r.length);
  }
  Random5 rng;
  if(styles.size()==0) { records[i].style=0; r.half=r.length*0.5; r.offset=0.0f; }
@@ -3046,7 +3046,7 @@ void Target5::FUN_00bb4860(float scale) {
   r.offset=rng.FUN_00bc4b40(styles[r.style].low,styles[r.style].high);
   if(records.size()&1) r.offset*=-1.0;
  }
- double factor=*(volatile float*)&scale; r.scaled=factor*(*(volatile float*)&r.length);
+ double factor=*(float*)&scale; r.scaled=factor*(*(float*)&r.length);
 }
 }   // namespace f3m_00bb4860
 
@@ -3572,7 +3572,7 @@ struct QObjectList {
     QCollisionObject& FUN_00ba1990(unsigned index);
 };
 
-static __declspec(noinline) QText FUN_00bb56f0(const char* format, ...)
+static QText FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -3626,11 +3626,11 @@ struct UIntVector {
  unsigned int* end;
  unsigned int size() const {return first==0 ? 0 : last-first;}
  unsigned int capacity() const {return first==0 ? 0 : end-first;}
- __declspec(noinline) unsigned int* FUN_00bab280(unsigned int* begin,unsigned int* finish,unsigned int* dest) {
+ unsigned int* FUN_00bab280(unsigned int* begin,unsigned int* finish,unsigned int* dest) {
   for(;begin!=finish;++begin,++dest) *dest=*begin;
   return dest;
  }
- __declspec(noinline) unsigned int* FUN_00bab360(unsigned int* dest,unsigned int count,const unsigned int& value) {
+ unsigned int* FUN_00bab360(unsigned int* dest,unsigned int count,const unsigned int& value) {
   for(;count;--count,++dest) *dest=value;
   return dest;
  }
@@ -3764,7 +3764,6 @@ TreeNode::~TreeNode()
 }   // namespace f3m_00bab4e0
 
 // @f3 0x00ba3920 (community match, verified in this file)
-#pragma intrinsic(strlen)
 namespace f3m_00ba3920 {
 extern "C" unsigned int __cdecl strlen(const char*);
 namespace Task1406 {
@@ -3877,7 +3876,7 @@ struct Vector3D
     {
         return m_fComponents[nIndex];
     }
-    __declspec(noinline) Vector3D FUN_00ba1140(const Matrix4f& m) const { Vector3D r;r.m_fComponents[0]=(m_fComponents[0]*m.m_fComponents[0][0]+m_fComponents[1]*m.m_fComponents[1][0])+m_fComponents[2]*m.m_fComponents[2][0]+m.m_fComponents[3][0];r.m_fComponents[1]=(m_fComponents[0]*m.m_fComponents[0][1]+m_fComponents[1]*m.m_fComponents[1][1])+m_fComponents[2]*m.m_fComponents[2][1]+m.m_fComponents[3][1];r.m_fComponents[2]=(m_fComponents[0]*m.m_fComponents[0][2]+m_fComponents[1]*m.m_fComponents[1][2])+m_fComponents[2]*m.m_fComponents[2][2]+m.m_fComponents[3][2];return r;}
+    Vector3D FUN_00ba1140(const Matrix4f& m) const { Vector3D r;r.m_fComponents[0]=(m_fComponents[0]*m.m_fComponents[0][0]+m_fComponents[1]*m.m_fComponents[1][0])+m_fComponents[2]*m.m_fComponents[2][0]+m.m_fComponents[3][0];r.m_fComponents[1]=(m_fComponents[0]*m.m_fComponents[0][1]+m_fComponents[1]*m.m_fComponents[1][1])+m_fComponents[2]*m.m_fComponents[2][1]+m.m_fComponents[3][1];r.m_fComponents[2]=(m_fComponents[0]*m.m_fComponents[0][2]+m_fComponents[1]*m.m_fComponents[1][2])+m_fComponents[2]*m.m_fComponents[2][2]+m.m_fComponents[3][2];return r;}
 
 };
 
@@ -5533,7 +5532,7 @@ namespace f3m_00bbca30 {
 namespace f3m_00bbca30 {
 
 // pdb: IdvFormatString | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
-static __declspec(noinline) std::string FUN_00bb56f0(const char* format, ...)
+static std::string FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -8360,9 +8359,9 @@ public:
 // pdb: CVec::CVec | Vec.obj | fnv360_0822_retail, call_seq, low
 Owner_00bbd270* Owner_00bbd270::FUN_00bbd270()
 {
-    *(volatile float*)&unk10 = 0.0f;
-    *(volatile int*)&unk14 = 3;
-    *(volatile float*)&unk0C = 0.0f;
+    *(float*)&unk10 = 0.0f;
+    *(int*)&unk14 = 3;
+    *(float*)&unk0C = 0.0f;
     unk08 = 0.0f;
     unk04 = 0.0f;
     unk00 = 0.0f;
@@ -14077,7 +14076,7 @@ struct Grid {
  unsigned int unk10,unk14,unk18,unk1c,unk20,unk24,unk28;
  unsigned int columns;
  unsigned int size() const { if (!begin) return 0; return (unsigned int)(end-begin); }
- __declspec(noinline) unsigned int FUN_00bb4600();
+ unsigned int FUN_00bb4600();
 };
 struct Resource {
  unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;
@@ -14838,7 +14837,7 @@ float FUN_00bae300_Obj::FUN_00bae300(float a, float b, float c) {
     unk24 = a * DAT_00de7c28 * unk18;
     float y;
     y = 8.0 * b * unk1C;
-    *(volatile float*)&unk00 = (y * DAT_01178304 + c) - i * DAT_01178304;
+    *(float*)&unk00 = (y * DAT_01178304 + c) - i * DAT_01178304;
     *(int*)&unk34 = 0;
     *(int*)&unk30 = 0;
     return unk00;
@@ -15150,7 +15149,7 @@ struct Color
         return ((const float*)this)[index];
     }
 };
-static __declspec(noinline) unsigned int PackChannel(float value, bool adjust, unsigned char alpha)
+static unsigned int PackChannel(float value, bool adjust, unsigned char alpha)
 {
     if (adjust)
         value *= (float)(alpha / 255.0);
@@ -15509,7 +15508,7 @@ struct FUN_00ba37a0 : std::string {
  FUN_00ba37a0 FUN_00ba3c00() const;
 };
 
-static __declspec(noinline) std::string __cdecl FUN_00bb56f0(const char* fmt, ...) {
+static std::string __cdecl FUN_00bb56f0(const char* fmt, ...) {
  char buffer[1024]; buffer[0] = 0; va_list args; va_start(args,fmt); vsprintf(buffer,fmt,args); va_end(args); return std::string(buffer);
 }
 struct Record {
@@ -15632,7 +15631,7 @@ struct Vec3
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3 Cross(const Vec3& o) const { return Vec3(y * o.z - o.y * z, z * o.x - o.z * x, x * o.y - o.x * y); }
-    __declspec(noinline) void FUN_00ba95b0()
+    void FUN_00ba95b0()
     {
         float len = x * x + y * y + z * z;
         len = (float)sqrt(len);
@@ -15643,7 +15642,7 @@ struct Vec3
     }
 };
 
-__declspec(noinline) Vec3 FUN_00ba9a90(const Vec3& a, const Vec3& b, float f)
+Vec3 FUN_00ba9a90(const Vec3& a, const Vec3& b, float f)
 {
     Vec3 d(b.x - a.x, b.y - a.y, b.z - a.z);
     Vec3 s(d.x * f, d.y * f, d.z * f);
@@ -15654,7 +15653,7 @@ struct Node
     Node* parent;
     float f4;
 };
-static __declspec(noinline) float FUN_00baa240(Node* n)
+static float FUN_00baa240(Node* n)
 {
     if (n == 0 || n->parent == 0) return 0.0f;
     float t = FUN_00baa240(n->parent);
@@ -15760,7 +15759,7 @@ extern int DAT_00ea80bc;
 struct FUN_00ba9530 {void* table;Vec3 position;FUN_00ba9530();};
 struct FUN_00bc5370 : FUN_00ba9530
 {
-    __declspec(noinline) FUN_00bc5370(const Vec3& a, char b, int c, float d, int e);
+    FUN_00bc5370(const Vec3& a, char b, int c, float d, int e);
     unsigned char variant; unsigned char unk11,unk12,unk13;
     int id;
     unsigned char alpha; unsigned char unk19,unk1a,unk1b;
@@ -15778,7 +15777,7 @@ struct FUN_00bc5370 : FUN_00ba9530
 
 
 
-__declspec(noinline) FUN_00bc5370::FUN_00bc5370(const Vec3& a, char b, int c, float d, int e):FUN_00ba9530() {
+FUN_00bc5370::FUN_00bc5370(const Vec3& a, char b, int c, float d, int e):FUN_00ba9530() {
  table=&DAT_00ea80bc;
  variant=(unsigned char)c;id=-1;alpha=(unsigned char)b;
  dir.z=dir.y=dir.x=0;
@@ -17439,7 +17438,7 @@ FUN_00bbec80::~FUN_00bbec80()
 namespace f3m_00ba07d0 {
 using namespace f3m_00ba0ec0;
 // pdb: bi_windup | trees.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: copy_block)
-static __declspec(noinline) void FUN_00ba07d0(deflate_state *s, charf *buf, unsigned len, int header)
+static void FUN_00ba07d0(deflate_state *s, charf *buf, unsigned len, int header)
 {
     FUN_00ba0750(s);
     s->last_eob_len = 8;
@@ -17454,7 +17453,7 @@ static __declspec(noinline) void FUN_00ba07d0(deflate_state *s, charf *buf, unsi
         s->pending_buf[s->pending++] = *buf++;
     }
 }
-volatile int g_in_ba07d0;
+int g_in_ba07d0;
 void caller_of_FUN_00ba07d0()
 {
     FUN_00ba07d0((deflate_state*)g_in_ba07d0, (charf*)g_in_ba07d0, (unsigned)g_in_ba07d0, g_in_ba07d0);
@@ -19074,7 +19073,7 @@ struct W474Text {
     const char* c_str() const { return capacity >= 0x10 ? ptr : buf; }
 };
 
-static __declspec(noinline) W474Text w474_fmt(const char* format, ...)
+static W474Text w474_fmt(const char* format, ...)
 {
     W474Text text;
     va_list args;
@@ -19314,7 +19313,7 @@ struct Text {
  ~Text() { FUN_0042dba0(); }
  const char* c_str() const { return capacity >= 16 ? ptr : buf; }
 };
-static __declspec(noinline) Text FUN_00bb56f0(const char* fmt, ...) {
+static Text FUN_00bb56f0(const char* fmt, ...) {
  Text t; va_list args; va_start(args,fmt); vsprintf(t.buf,fmt,args); va_end(args); return t;
 }
 struct TexturePtr {
@@ -19523,7 +19522,7 @@ extern const char DAT_00ea79d8[],DAT_00ea79c0[],DAT_00ea7220[],DAT_00ea71f8[];
 void FUN_00ba3d50(const char*);
 void FUN_00ba6f70(bool);
 void FUN_00bc1a70(const Vec3*);
-static __declspec(noinline) Text FUN_00bb56f0(const char* format,...) {
+static Text FUN_00bb56f0(const char* format,...) {
  char text[1024];
  va_list args;va_start(args,format);
  vsprintf(text,format,args);va_end(args);
@@ -19668,7 +19667,7 @@ struct StrQ
     }
 };
 
-static __declspec(noinline) StrQ FUN_00bb56f0(const char* format, ...)
+static StrQ FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -20110,7 +20109,7 @@ struct StrQ
     }
 };
 
-static __declspec(noinline) StrQ FUN_00bb56f0(const char* format, ...)
+static StrQ FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -20294,13 +20293,13 @@ class RotTransform
 {
 public:
     float m[3][3];
-    __declspec(noinline) void FUN_00bae170(float angle);
-    __declspec(noinline) RotTransform FUN_00ba9610(const RotTransform& right) const;
+    void FUN_00bae170(float angle);
+    RotTransform FUN_00ba9610(const RotTransform& right) const;
 };
 
 // Native helper rotates around the x axis in degrees, then pre-multiplies
 // the existing transformation. Both callees are present in the original file.
-__declspec(noinline) RotTransform RotTransform::FUN_00ba9610(const RotTransform& right) const
+RotTransform RotTransform::FUN_00ba9610(const RotTransform& right) const
 {
     RotTransform result;
     result.m[0][0] = m[0][0] * right.m[0][0] + m[0][1] * right.m[1][0] + m[0][2] * right.m[2][0];
@@ -20315,7 +20314,7 @@ __declspec(noinline) RotTransform RotTransform::FUN_00ba9610(const RotTransform&
     return result;
 }
 
-__declspec(noinline) void RotTransform::FUN_00bae170(float angle)
+void RotTransform::FUN_00bae170(float angle)
 {
     float cosine = (float)cos(angle / 57.29578f);
     float sine = (float)sin(angle / 57.29578f);
@@ -20877,7 +20876,7 @@ struct STText {
     ~STText() { if (capacity >= 16) DAT_01090a78.FUN_0086ba60(heap); }
 };
 
-static __declspec(noinline) STText FUN_00bb56f0(const char* format, ...)
+static STText FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -21467,7 +21466,7 @@ inline void FUN_00ba3d50(const char* error)
     DAT_01068a70 = error;
 }
 
-static __declspec(noinline) String FUN_00bb56f0(const char* format, ...)
+static String FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -21953,7 +21952,7 @@ inline void FUN_00ba3d50(const char* error)
     DAT_01068a70 = error;
 }
 
-static __declspec(noinline) String FUN_00bb56f0(const char* format, ...)
+static String FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -22075,7 +22074,7 @@ inline void FUN_00ba3d50(const char* error)
     DAT_01068a70 = error;
 }
 
-static __declspec(noinline) String FUN_00bb56f0(const char* format, ...)
+static String FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -22192,7 +22191,7 @@ typedef std::basic_string<char, std::char_traits<char>, HeapAllocator<char> > St
 
 void FUN_00ba3d50(const char* error);
 
-static __declspec(noinline) String FUN_00bb56f0(const char* format, ...)
+static String FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -22245,7 +22244,7 @@ inline void FUN_00ba3d50(const char* error)
     DAT_01068a70 = error;
 }
 
-static __declspec(noinline) String FUN_00bb56f0(const char* format, ...)
+static String FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -22359,7 +22358,7 @@ inline void FUN_00ba3d50(const char* error)
     DAT_01068a70 = error;
 }
 
-static __declspec(noinline) String FUN_00bb56f0(const char* format, ...)
+static String FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
     va_list args;
@@ -22853,7 +22852,7 @@ struct Text {
 extern Text DAT_01068a70;
 extern const char DAT_00ea73d0[],DAT_00ea7388[],DAT_00ea7368[],DAT_00ea7220[],DAT_00ea71f8[];
 void FUN_00ba3d50(const char*);
-static __declspec(noinline) Text FUN_00bb56f0(const char* format,...) {
+static Text FUN_00bb56f0(const char* format,...) {
  char text[1024];
  va_list args;va_start(args,format);
  vsprintf(text,format,args);va_end(args);
@@ -22903,7 +22902,7 @@ struct Text {
  const char* c_str() const {return capacity>=16 ? heap:buffer;}
 };
 void FUN_00ba3d50(const char*);
-static __declspec(noinline) Text FUN_00bb56f0(const char* format,...) {
+static Text FUN_00bb56f0(const char* format,...) {
  char text[1024];
  va_list args;va_start(args,format);
  vsprintf(text,format,args);va_end(args);
@@ -22982,7 +22981,7 @@ struct Text {
  const char* c_str() const {return capacity>=16 ? heap:buffer;}
 };
 void FUN_00ba3d50(const char*);
-static __declspec(noinline) Text FUN_00bb56f0(const char* format,...) {
+static Text FUN_00bb56f0(const char* format,...) {
  char text[1024];
  va_list args;va_start(args,format);
  vsprintf(text,format,args);va_end(args);
@@ -23062,7 +23061,7 @@ extern const char DAT_00ea773c[],DAT_00ea7220[],DAT_00ea71f8[];
 extern Text DAT_01068a70;
 extern const char DAT_00ea775c[];
 void FUN_00ba3d50(const char*);
-static __declspec(noinline) Text FUN_00bb56f0(const char* format,...) {
+static Text FUN_00bb56f0(const char* format,...) {
  char text[1024];
  va_list args;va_start(args,format);
  vsprintf(text,format,args);va_end(args);
@@ -23239,7 +23238,7 @@ struct CFrondEngine {
 
 void FUN_00ba3d50(const char* error);   // CSpeedTreeRT::SetError
 
-static __declspec(noinline) Text FUN_00bb56f0(const char* format,...) {
+static Text FUN_00bb56f0(const char* format,...) {
  char text[1024];
  va_list args;va_start(args,format);
  vsprintf(text,format,args);va_end(args);
@@ -23401,7 +23400,7 @@ struct Text {
 extern Text DAT_01068a70;
 extern const char DAT_00ea7980[],DAT_00ea7968[],DAT_00ea7220[],DAT_00ea71f8[];
 void FUN_00ba3d50(const char*);
-static __declspec(noinline) Text FUN_00bb56f0(const char* format,...) {
+static Text FUN_00bb56f0(const char* format,...) {
  char text[1024];
  va_list args;va_start(args,format);
  vsprintf(text,format,args);va_end(args);

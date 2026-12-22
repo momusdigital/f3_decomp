@@ -1718,7 +1718,7 @@ struct Controller
     Node* FUN_006a8fb0();
     void FUN_004e94e0(Node* node);
     void bhkCharacterController_SetPosition(const hkVector4& position);
-    __declspec(noinline) void FUN_004e6580(const Point& position)
+    void FUN_004e6580(const Point& position)
     {
         hkVector4 v;
         v.x = position.x * DAT_00dbe7c0;
@@ -1726,7 +1726,7 @@ struct Controller
         v.z = position.z * DAT_00dbe7c0;
         bhkCharacterController_SetPosition(v);
     }
-    __declspec(noinline) CFilter FUN_0061f4f0()
+    CFilter FUN_0061f4f0()
     {
         return object424 ? object424->GetCollisionFilterInline() : CFilter(0);
     }
@@ -2779,7 +2779,7 @@ static inline NiPoint3 S7cd730_Sub(const NiPoint3& a, const NiPoint3& b)
 
 // Same source file as FUN_007cd730: its body is visible there, so the hit fraction passed by address does not escape
 // (that is what lets it share its slot with the earlier float temporaries).
-__declspec(noinline) bool S7cd730_Self::FUN_007cbc10(S7cd730_PickData* apPickData, float* apHitFraction)
+bool S7cd730_Self::FUN_007cbc10(S7cd730_PickData* apPickData, float* apHitFraction)
 {
     S7cd730_ParentCell* pCell = pParentCell;
     if (!pCell || !(pCell->uiCellFlags & 2))
@@ -2893,11 +2893,11 @@ struct S7cc540_Point
     }
 
     // Length and Unitize are header inlines the original did not expand everywhere: out of line, bodies visible.
-    __declspec(noinline) float FUN_00432bd0() const
+    float FUN_00432bd0() const
     {
         return sqrtf(x * x + y * y + z * z);
     }
-    __declspec(noinline) void FUN_00468d00()
+    void FUN_00468d00()
     {
         float length = FUN_00432bd0();
         if (length > 1e-06f)
@@ -2966,7 +2966,7 @@ struct S7cc540_ShapeHit // hkpShapeRayCastOutput
     int m_shapeKeyIndex;
 
     // The compiler-made copy assignment, out of line in the original.
-    __declspec(noinline) S7cc540_ShapeHit& FUN_007c8a50(const S7cc540_ShapeHit& other)
+    S7cc540_ShapeHit& FUN_007c8a50(const S7cc540_ShapeHit& other)
     {
         m_normal = other.m_normal;
         m_hitFraction = other.m_hitFraction;
@@ -2985,7 +2985,7 @@ struct S7cc540_RayHit : public S7cc540_ShapeHit // hkpWorldRayCastOutput
     const S7cc540_Collidable* m_rootCollidable; // 0x50
 
     // The compiler-made copy assignment, out of line in the original.
-    __declspec(noinline) S7cc540_RayHit& FUN_007cb010(const S7cc540_RayHit& other)
+    S7cc540_RayHit& FUN_007cb010(const S7cc540_RayHit& other)
     {
         FUN_007c8a50(other);
         m_rootCollidable = other.m_rootCollidable;
@@ -3041,7 +3041,7 @@ struct S7cc540_PickData // bhkPickData
     }
 
     // The same, out of line in the original (an inline helper the compiler did not expand there).
-    __declspec(noinline) S7cc540_Point FUN_00434400() const
+    S7cc540_Point FUN_00434400() const
     {
         S7cc540_Point from;
         from.x = m_from.x * DAT_00db88e8;
@@ -3051,7 +3051,7 @@ struct S7cc540_PickData // bhkPickData
     }
 
     // length, in game units
-    __declspec(noinline) S7cc540_Point FUN_007c8020() const
+    S7cc540_Point FUN_007c8020() const
     {
         S7cc540_Point length;
         length.x = hkLength.x * DAT_00db88e8;
@@ -3061,7 +3061,7 @@ struct S7cc540_PickData // bhkPickData
     }
 
     // to, in game units
-    __declspec(noinline) void FUN_00437150(S7cc540_Point& to)
+    void FUN_00437150(S7cc540_Point& to)
     {
         if (FUN_00432d10())
         {
@@ -3780,7 +3780,7 @@ struct RefActor {
  // Stand-in body for FUN_006fe650 (matched in another unit; its source is not in this pack). It is faithful about
  // escapes only: like the real code it returns early when node() is null and otherwise copies its result out of a
  // local, so the caller's return slot is written and never passed on.
- __declspec(noinline) Point FUN_006fe650(bool b){Point r,d;if(!node()){r.x=r.y=r.z=0.0f;return r;}FUN_00701790(&d,&r,b);return d;}
+ Point FUN_006fe650(bool b){Point r,d;if(!node()){r.x=r.y=r.z=0.0f;return r;}FUN_00701790(&d,&r,b);return d;}
  void FUN_00701790(Point*,Point*,bool);int FUN_006f8e30(ShapeRef*);
 };
 struct Contact {void* thing;int unk04,unk08,unk0c;int material;};
@@ -4108,7 +4108,7 @@ struct S007ceb30_PickData : public bhkPickData
 {
     S007ceb30_PickData();
     // Guess: visible __declspec(noinline) body of bhkPickData::SetFrom (from unit_956ed41b78b7.cpp) so escape analysis sees kPos is only read and does not mark kPos address-taken
-    __declspec(noinline) void FUN_00469050(const S007ceb30_Point3& kFrom) { m_from.x = kFrom.x * 0.1428767293691635; m_from.y = kFrom.y * 0.1428767293691635; m_from.z = kFrom.z * 0.1428767293691635; }
+    void FUN_00469050(const S007ceb30_Point3& kFrom) { m_from.x = kFrom.x * 0.1428767293691635; m_from.y = kFrom.y * 0.1428767293691635; m_from.z = kFrom.z * 0.1428767293691635; }
     void FUN_0068daa0(const S007ceb30_Point3& kTo);
 };
 

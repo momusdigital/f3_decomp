@@ -207,7 +207,7 @@ void __stdcall FUN_00a40ab0(FUN_00a40ab0_obj* a1)
     if (a1->m_uiD8 < 0xa01006e)
     {
         QuatBlockArg b;
-        *(volatile float*)&b.m_1C = DAT_01096b8c;
+        *(float*)&b.m_1C = DAT_01096b8c;
         b.m_00 = DAT_011a8400;
         b.m_04 = DAT_011a8404;
         b.m_08 = DAT_011a8408;

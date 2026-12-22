@@ -3691,7 +3691,7 @@ struct List_cb3d10
 };
 // Scans the last 20 list items backwards for a non-target item with unk26 & 0xc and max(unk4c, unk1c) + threshold < owner->unkB4; sets a unk25 bit and returns it.
 // @fnv 0x00cb3d10
-volatile int g_cb3d10_thr;
+int g_cb3d10_thr;
 Owner_cb3d10* volatile g_cb3d10_owner;
 List_cb3d10* volatile g_cb3d10_list;
 Item_cb3d10* volatile g_cb3d10_target;
@@ -4622,7 +4622,7 @@ template <class T> __forceinline T max2(T a, T b) { return a > b ? a : b; }
 
 // pdb: hkpWorldOperationUtil::removeAttachedActionsFromFixedIsland | hkpWorldOperationUtil.obj | fnv360_0822_debug, objopen_prop, low
 // pdb params: world, entity, actionsToBeMoved
-static __declspec(noinline) void RemapElements(const Cb4890_ElemArray& remapArg, Cb4890_RemapTable* listArg,
+static void RemapElements(const Cb4890_ElemArray& remapArg, Cb4890_RemapTable* listArg,
                                                Cb4890_Owner* ownerArg, Cb4890_IntArray* src, Cb4890_CharArray* out)
 {
     Cb4890_RemapTable& remap = *(Cb4890_RemapTable*)&remapArg;
@@ -4660,7 +4660,7 @@ static __declspec(noinline) void RemapElements(const Cb4890_ElemArray& remapArg,
 }
 
 
-volatile int g_cb4890[5];
+int g_cb4890[5];
 void Cb4890_caller()
 {
     RemapElements(*(Cb4890_ElemArray*)g_cb4890[0], (Cb4890_RemapTable*)g_cb4890[1], (Cb4890_Owner*)g_cb4890[2],
@@ -5023,7 +5023,7 @@ struct S00cb5100_World
 
 void ProcessSceneCallbacks(S00cb5100_World* w, S00cb5100_Body* b);
 
-static __declspec(noinline) S00cb5100_Body* FindItemForThreshold(S00cb5100_World* w, S00cb5100_Arr* arr, int n,
+static S00cb5100_Body* FindItemForThreshold(S00cb5100_World* w, S00cb5100_Arr* arr, int n,
                                                                  S00cb5100_Body* b)
 {
     if (w->size38 == 0 || arr->m_iElementCount == 0)
@@ -5678,7 +5678,7 @@ template <class T> __forceinline T greater4120(T a, T b)
 // Iterates entries, marks active groups when motion frames are 5 or fewer, and accumulates per-group size counts.
 // @f3 0x00926a50 (community match, verified in this file)
 // pdb: findInactiveGroupsAndEstimateSolverSize | hkpWorldOperationUtil.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void UpdateGroupActivity(const Groups4120& map, const View4120<Entry4120*>& entries,
+static void UpdateGroupActivity(const Groups4120& map, const View4120<Entry4120*>& entries,
                                                      int unusedGroups, View4120<int>& active, View4120<int>& sizes,
                                                      unsigned char* flags)
 {

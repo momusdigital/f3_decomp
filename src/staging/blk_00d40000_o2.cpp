@@ -641,7 +641,7 @@ struct Field {
     Field* FUN_0093d660();
     int* FUN_0093d6b0(int index);
 };
-static __declspec(noinline) void FUN_00935ea0(Field* src, Field* dst)
+static void FUN_00935ea0(Field* src, Field* dst)
 {
     int srcStride = src->FUN_0093d790()->FUN_0093dac0();
     int dstStride = dst->FUN_0093d790()->FUN_0093dac0();
@@ -767,12 +767,12 @@ struct FUN_00d49c50_cls
     int m_unkE4;
     int m_unkE8;
     int m_unkEC;
-    volatile int m_iF0;
-    volatile int m_iF4;
-    volatile int m_iF8;
-    volatile int m_iFC;
-    volatile int m_i100;
-    volatile int m_i104;
+    int m_iF0;
+    int m_iF4;
+    int m_iF8;
+    int m_iFC;
+    int m_i100;
+    int m_i104;
     void FUN_00d569c0(float f, int i);
     void* FUN_00d49c50(float f, int i);
 };
@@ -2017,7 +2017,7 @@ class ObjBaseA
     ObjBaseA(int flag)
     {
         if (flag)
-            *(volatile int*)&m_0c = 0;
+            *(int*)&m_0c = 0;
         m_0c = 0x12;
     }
 };
@@ -3310,7 +3310,7 @@ extern "C" int d20_sel(void);
 
 // @fnv 0x00d49c20
 // pdb: numIndices | hkpStorageExtendedMeshShape.obj | tesv_win, hash, low
-static __declspec(noinline) int FUN_00d49c20(d20base* self, int sel)
+static int FUN_00d49c20(d20base* self, int sel)
 {
     switch (sel)
     {
@@ -3337,13 +3337,13 @@ int d20_probe(void)
 // eax): it is a helper VC9 gives a private register convention because its
 // callers are known at compile time. Defining it as a static noinline
 // helper with its caller in this file reproduces that convention.
-volatile int g_base_d4b390;
-volatile int g_code_d4b390;
-volatile int g_sink_d4b390;
+int g_base_d4b390;
+int g_code_d4b390;
+int g_sink_d4b390;
 
 // @fnv 0x00d4b390
 // pdb: storageMeshShape_numIndices | hkpStorageMeshShape.obj | tesv_win, objrun_prop, low
-static __declspec(noinline) int FUN_00d4b390(int base, int code)
+static int FUN_00d4b390(int base, int code)
 {
     switch (code)
     {
@@ -4537,7 +4537,7 @@ template <> hkArrayD47F<hkNamedVariantD47F>* hkArrayD47F<hkNamedVariantD47F>::De
 struct C
 {
     C();
-    volatile unsigned short f00;
+    unsigned short f00;
     short unk02;
     int unk04;
     int unk08;
@@ -4574,18 +4574,18 @@ struct C
     int unk84;
     int unk88;
     int unk8c;
-    volatile unsigned short f90;
-    volatile bool f92;
+    unsigned short f90;
+    bool f92;
     char unk93;
     volatile unsigned short f94;
-    volatile unsigned short f96;
+    unsigned short f96;
     int unk98;
     int unk9c;
-    volatile unsigned short fa0;
+    unsigned short fa0;
     bool fa2;
     char unka3;
     int unka4;
-    volatile unsigned short fa8;
+    unsigned short fa8;
     short unkaa;
     volatile unsigned short fac;
     short unkae;
@@ -4643,8 +4643,8 @@ struct S
 
 volatile S* g_dst;
 volatile S* g_src;
-volatile int g_b;
-volatile int g_c;
+int g_b;
+int g_c;
 
 class hkStringPtr
 {

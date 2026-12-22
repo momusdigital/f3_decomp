@@ -170,7 +170,7 @@ inline void QPush(QKeyArray* out, QKey* v)
     out->data[out->size] = v;
     out->size++;
 }
-static __declspec(noinline) void FUN_00a04270(QKey* key, QKeyArray* out) throw()
+static void FUN_00a04270(QKey* key, QKeyArray* out) throw()
 {
     QKeyEx* k = (QKeyEx*)key;
     switch (k->type) {
@@ -3264,7 +3264,7 @@ struct A0A2C0_Owner {
     unsigned int unk00;
     unsigned short unk04;
 
-    __declspec(noinline) void* FUN_00a0a240();
+    void* FUN_00a0a240();
 };
 
 void* __cdecl FUN_00a0a2c0()
@@ -4111,7 +4111,7 @@ struct Entity { unsigned int unk00; unsigned short unk04; short unk06; World* wo
 int __cdecl hkRigidMotionUtilApplyAccumulators(const void*, const StepInfo*, const Accumulator*, Entity* const*, int, int);
 void __cdecl FUN_0099a2d0(const void*, Entity* const*, int);
 // pdb: hkConstraintSolverSetup_integrate2 | hkpConstraintSolverSetup.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) int __cdecl hkConstraintSolverSetup_integrate2(const void* solverInfo, const StepInfo& stepInfo, const Accumulator* accumulators, Entity* const* bodies, int numBodies)
+static int __cdecl hkConstraintSolverSetup_integrate2(const void* solverInfo, const StepInfo& stepInfo, const Accumulator* accumulators, Entity* const* bodies, int numBodies)
 {
     int result = hkRigidMotionUtilApplyAccumulators(solverInfo, &stepInfo, accumulators + 1, bodies, numBodies, 0xd0);
     FUN_0099a2d0(bodies[0]->world->collisionInput, bodies, numBodies);
@@ -5917,7 +5917,7 @@ struct Parameters
 
 
 // pdb: updateSumVelocities | hkpSolver.obj | fnv360_0822_debug, objrun, medium
-static __declspec(noinline) void FUN_00a0b790(const Parameters* parameters, bool flag, const Vector* bias, const Vector* weights, State* state)
+static void FUN_00a0b790(const Parameters* parameters, bool flag, const Vector* bias, const Vector* weights, State* state)
 {
     Vector first, second;
     first.Difference(state->first, state->baseFirst);
@@ -5942,7 +5942,7 @@ State* volatile stateInput;
 const Vector* volatile weightInput;
 
 const Parameters* volatile parameterInput;
-volatile bool flagInput;
+bool flagInput;
 const Vector* volatile biasInput;
 void caller_of_FUN_00a0b790()
 {
@@ -6534,9 +6534,9 @@ struct __declspec(align(16)) V4 {
    rotated.addScaled(cross,q);
    return rotated+rotated;
   }
-__declspec(noinline) void FUN_008d3290(const V4*,const V4*);
- __declspec(noinline) void FUN_009243a0(const V4*,const V4*,float);
- __declspec(noinline) void FUN_00a02710(const V4*,V4*) const;
+void FUN_008d3290(const V4*,const V4*);
+ void FUN_009243a0(const V4*,const V4*,float);
+ void FUN_00a02710(const V4*,V4*) const;
 };
 struct MotionOrigin {float x,y,z,w;};
 struct Motion {
@@ -6660,12 +6660,12 @@ struct Alloc {
 typedef void* (__stdcall *TlsAllocatorGetter)(unsigned long);
 __forceinline void* threadAllocator() {return (*(TlsAllocatorGetter*)&DAT_00fdf044)((unsigned long)DAT_010f3170);}
 struct LocalPose { V4 pos,rot,scale; };
-static __declspec(noinline) void FUN_00a02ab0(V4* v,float limit) {
+static void FUN_00a02ab0(V4* v,float limit) {
  float length=v->x*v->x+v->y*v->y+v->z*v->z;
  float square=limit*limit;
  if(length>square) { float inv=1.0f/(float)sqrt(length);limit=inv*limit;v->scale(limit); }
 }
-static __declspec(noinline) float FUN_00a02b30(V4* v,float limit,float maximum) {
+static float FUN_00a02b30(V4* v,float limit,float maximum) {
  float length=v->x*v->x+v->y*v->y+v->z*v->z;
  limit*=limit;
  float ratio=limit/length;
@@ -6727,7 +6727,7 @@ static V4 rotatePose(const V4& q,const V4& v) {
  return r+r;
 }
 __forceinline const V4& solverDefaultVector(){return *(const V4*)&DAT_01092a50;}
-static __declspec(noinline) void FUN_00a02bf0(LocalPose* poses,List* list,Params* params,Context* context,Transform* out) {
+static void FUN_00a02bf0(LocalPose* poses,List* list,Params* params,Context* context,Transform* out) {
  for(int i=0;i<list->count;++i){
   int parent=list->parents[i];
   const V4* parentPos;

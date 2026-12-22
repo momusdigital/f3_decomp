@@ -43,7 +43,7 @@ extern char DAT_00e2c150[];
 void __cdecl FUN_00c24b70(const char*);
 
 // pdb: NiD3DShaderFactory::_SDMInit | NiD3DShaderFactory.obj | fnv360_0822_retail, ustr, medium
-__declspec(noinline) void FUN_0089bff0()
+void FUN_0089bff0()
 {
     if (DAT_01091ca0 == 0)
     {
@@ -62,7 +62,7 @@ bool __cdecl FUN_008a2f30(char*, char*);
 struct M_008a3350 { bool FUN_007ff810(char*); };
 
 // pdb: NiBezRotKey::Equal | NiBezRotKey.obj | tesv_win, hash, low
-__declspec(noinline) bool FUN_008a3350(char* a, char* b)
+bool FUN_008a3350(char* a, char* b)
 {
     bool r = FUN_008a2f30(a, b);
     if (!r)
@@ -73,7 +73,7 @@ __declspec(noinline) bool FUN_008a3350(char* a, char* b)
 // ---- family f243
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct R_008c73c0 { virtual void v0() throw(); virtual void v1() throw(); volatile long ref; void Dec() throw() { if (!InterlockedDecrement(&ref)) v1(); } };
+struct R_008c73c0 { virtual void v0() throw(); virtual void v1() throw(); long ref; void Dec() throw() { if (!InterlockedDecrement(&ref)) v1(); } };
 
 struct P_008c73c0 { R_008c73c0* p; ~P_008c73c0() throw() { if (p) p->Dec(); } };
 struct B_008c73c0
@@ -102,7 +102,7 @@ struct B { char pad[0xc]; int on; };
 }
 // pdb: bhkWorld::AdjustForceAddCount | bhkWorld.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: apCollision, arData
-__declspec(noinline) void __cdecl FUN_008d31f0(n_008d31f0::P* p, n_008d31f0::B* b)
+void __cdecl FUN_008d31f0(n_008d31f0::P* p, n_008d31f0::B* b)
 {
     if (p)
     {

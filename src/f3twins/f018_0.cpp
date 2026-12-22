@@ -153,343 +153,343 @@ extern void* DAT_01062868;
 extern void* DAT_010628e8;
 extern void* DAT_01062900;
 
-__declspec(noinline) void FUN_00d05060()
+void FUN_00d05060()
 {
     void* v = DAT_00f7f2d8;
     DAT_00f86d08 = v;
     DAT_00f86d20 = v;
 }
 
-__declspec(noinline) void FUN_00d06a50()
+void FUN_00d06a50()
 {
     void* v = DAT_00f81620;
     DAT_00f87b90 = v;
     DAT_00f87ba8 = v;
 }
 
-__declspec(noinline) void FUN_00d0b0e0()
+void FUN_00d0b0e0()
 {
     void* v = DAT_00f8c270;
     DAT_00f93ce8 = v;
     DAT_00f93d00 = v;
 }
 
-__declspec(noinline) void FUN_00d0cad0()
+void FUN_00d0cad0()
 {
     void* v = DAT_00f8e5b8;
     DAT_00f94b70 = v;
     DAT_00f94b88 = v;
 }
 
-__declspec(noinline) void FUN_00d124e0()
+void FUN_00d124e0()
 {
     void* v = DAT_00f9abe8;
     DAT_00fa1148 = v;
     DAT_00fa1160 = v;
 }
 
-__declspec(noinline) void FUN_00d182c0()
+void FUN_00d182c0()
 {
     void* v = DAT_00fa7054;
     DAT_00fad6d8 = v;
     DAT_00fad6f0 = v;
 }
 
-__declspec(noinline) void FUN_00d1e0a0()
+void FUN_00d1e0a0()
 {
     void* v = DAT_00fb37a8;
     DAT_00fb9c90 = v;
     DAT_00fb9ca8 = v;
 }
 
-__declspec(noinline) void FUN_00d223e0()
+void FUN_00d223e0()
 {
     void* v = DAT_00fbd418;
     DAT_00fc3b80 = v;
     DAT_00fc3b98 = v;
 }
 
-__declspec(noinline) void FUN_00d23b00()
+void FUN_00d23b00()
 {
     void* v = DAT_00fbf6f0;
     DAT_00fc4270 = v;
     DAT_00fc4288 = v;
 }
 
-__declspec(noinline) void FUN_00d27a20()
+void FUN_00d27a20()
 {
     void* v = DAT_00fc7908;
     DAT_00fcdf80 = v;
     DAT_00fcdf98 = v;
 }
 
-__declspec(noinline) void FUN_00d29140()
+void FUN_00d29140()
 {
     void* v = DAT_00fc9be0;
     DAT_00fce670 = v;
     DAT_00fce688 = v;
 }
 
-__declspec(noinline) void FUN_00d2d050()
+void FUN_00d2d050()
 {
     void* v = DAT_00fd1cd4;
     DAT_00fd82d0 = v;
     DAT_00fd82e8 = v;
 }
 
-__declspec(noinline) void FUN_00d2e770()
+void FUN_00d2e770()
 {
     void* v = DAT_00fd3f64;
     DAT_00fd89a8 = v;
     DAT_00fd89c0 = v;
 }
 
-__declspec(noinline) void FUN_00d32680()
+void FUN_00d32680()
 {
     void* v = DAT_00fdbff4;
     DAT_00fe25f0 = v;
     DAT_00fe2608 = v;
 }
 
-__declspec(noinline) void FUN_00d33da0()
+void FUN_00d33da0()
 {
     void* v = DAT_00fde284;
     DAT_00fe2cc8 = v;
     DAT_00fe2ce0 = v;
 }
 
-__declspec(noinline) void FUN_00d37c80()
+void FUN_00d37c80()
 {
     void* v = DAT_00fe61c4;
     DAT_00fec3e0 = v;
     DAT_00fec3f8 = v;
 }
 
-__declspec(noinline) void FUN_00d39370()
+void FUN_00d39370()
 {
     void* v = DAT_00fe837c;
     DAT_00feca58 = v;
     DAT_00feca70 = v;
 }
 
-__declspec(noinline) void FUN_00d3d070()
+void FUN_00d3d070()
 {
     void* v = DAT_00feffc8;
     DAT_00ff5f70 = v;
     DAT_00ff5f88 = v;
 }
 
-__declspec(noinline) void FUN_00d3e7c0()
+void FUN_00d3e7c0()
 {
     void* v = DAT_00ff21f8;
     DAT_00ff65e8 = v;
     DAT_00ff6600 = v;
 }
 
-__declspec(noinline) void FUN_00d422b0()
+void FUN_00d422b0()
 {
     void* v = DAT_00ff9374;
     DAT_00ffea90 = v;
     DAT_00ffeaa8 = v;
 }
 
-__declspec(noinline) void FUN_00d43660()
+void FUN_00d43660()
 {
     void* v = DAT_00ffad78;
     DAT_00fff048 = v;
     DAT_00fff060 = v;
 }
 
-__declspec(noinline) void FUN_00d47160()
+void FUN_00d47160()
 {
     void* v = DAT_01001e04;
     DAT_01007508 = v;
     DAT_01007520 = v;
 }
 
-__declspec(noinline) void FUN_00d48510()
+void FUN_00d48510()
 {
     void* v = DAT_010037f0;
     DAT_01007ad8 = v;
     DAT_01007af0 = v;
 }
 
-__declspec(noinline) void FUN_00d4ba90()
+void FUN_00d4ba90()
 {
     void* v = DAT_0100a0b8;
     DAT_0100f260 = v;
     DAT_0100f278 = v;
 }
 
-__declspec(noinline) void FUN_00d4cc90()
+void FUN_00d4cc90()
 {
     void* v = DAT_0100b858;
     DAT_0100f6e0 = v;
     DAT_0100f6f8 = v;
 }
 
-__declspec(noinline) void FUN_00d4ff20()
+void FUN_00d4ff20()
 {
     void* v = DAT_01011870;
     DAT_01016a18 = v;
     DAT_01016a30 = v;
 }
 
-__declspec(noinline) void FUN_00d51120()
+void FUN_00d51120()
 {
     void* v = DAT_01013010;
     DAT_01016e98 = v;
     DAT_01016eb0 = v;
 }
 
-__declspec(noinline) void FUN_00d543a0()
+void FUN_00d543a0()
 {
     void* v = DAT_01018e8c;
     DAT_0101df30 = v;
     DAT_0101df48 = v;
 }
 
-__declspec(noinline) void FUN_00d55420()
+void FUN_00d55420()
 {
     void* v = DAT_0101a4b4;
     DAT_0101e260 = v;
     DAT_0101e278 = v;
 }
 
-__declspec(noinline) void FUN_00d586a0()
+void FUN_00d586a0()
 {
     void* v = DAT_010200bc;
     DAT_010250e8 = v;
     DAT_01025100 = v;
 }
 
-__declspec(noinline) void FUN_00d59720()
+void FUN_00d59720()
 {
     void* v = DAT_010216e4;
     DAT_01025418 = v;
     DAT_01025430 = v;
 }
 
-__declspec(noinline) void FUN_00d5c870()
+void FUN_00d5c870()
 {
     void* v = DAT_0102714c;
     DAT_0102c100 = v;
     DAT_0102c118 = v;
 }
 
-__declspec(noinline) void FUN_00d5d8f0()
+void FUN_00d5d8f0()
 {
     void* v = DAT_01028774;
     DAT_0102c430 = v;
     DAT_0102c448 = v;
 }
 
-__declspec(noinline) void FUN_00d60a70()
+void FUN_00d60a70()
 {
     void* v = DAT_0102e15c;
     DAT_010330e0 = v;
     DAT_010330f8 = v;
 }
 
-__declspec(noinline) void FUN_00d61ab0()
+void FUN_00d61ab0()
 {
     void* v = DAT_0102f734;
     DAT_01033410 = v;
     DAT_01033428 = v;
 }
 
-__declspec(noinline) void FUN_00d64c10()
+void FUN_00d64c10()
 {
     void* v = DAT_01035188;
     DAT_01039ff0 = v;
     DAT_0103a008 = v;
 }
 
-__declspec(noinline) void FUN_00d68170()
+void FUN_00d68170()
 {
     void* v = DAT_0103af98;
     DAT_0103f7e0 = v;
     DAT_0103f7f8 = v;
 }
 
-__declspec(noinline) void FUN_00d690f0()
+void FUN_00d690f0()
 {
     void* v = DAT_0103c3bc;
     DAT_0103fb10 = v;
     DAT_0103fb28 = v;
 }
 
-__declspec(noinline) void FUN_00d6b640()
+void FUN_00d6b640()
 {
     void* v = DAT_01040788;
     DAT_01044fd0 = v;
     DAT_01044fe8 = v;
 }
 
-__declspec(noinline) void FUN_00d6c5c0()
+void FUN_00d6c5c0()
 {
     void* v = DAT_01041bac;
     DAT_01045300 = v;
     DAT_01045318 = v;
 }
 
-__declspec(noinline) void FUN_00d6eb10()
+void FUN_00d6eb10()
 {
     void* v = DAT_01045f78;
     DAT_0104a700 = v;
     DAT_0104a718 = v;
 }
 
-__declspec(noinline) void FUN_00d6fa90()
+void FUN_00d6fa90()
 {
     void* v = DAT_0104739c;
     DAT_0104aa30 = v;
     DAT_0104aa48 = v;
 }
 
-__declspec(noinline) void FUN_00d71fb0()
+void FUN_00d71fb0()
 {
     void* v = DAT_0104b6a8;
     DAT_0104fe78 = v;
     DAT_0104fe90 = v;
 }
 
-__declspec(noinline) void FUN_00d72f30()
+void FUN_00d72f30()
 {
     void* v = DAT_0104cacc;
     DAT_010501a8 = v;
     DAT_010501c0 = v;
 }
 
-__declspec(noinline) void FUN_00d75420()
+void FUN_00d75420()
 {
     void* v = DAT_01050e20;
     DAT_01055000 = v;
     DAT_01055018 = v;
 }
 
-__declspec(noinline) void FUN_00d763a0()
+void FUN_00d763a0()
 {
     void* v = DAT_01052244;
     DAT_01055330 = v;
     DAT_01055348 = v;
 }
 
-__declspec(noinline) void FUN_00d784f0()
+void FUN_00d784f0()
 {
     void* v = DAT_01055fb8;
     DAT_01059d80 = v;
     DAT_01059d98 = v;
 }
 
-__declspec(noinline) void FUN_00d790f0()
+void FUN_00d790f0()
 {
     void* v = DAT_01057250;
     DAT_01059f48 = v;
     DAT_01059f60 = v;
 }
 
-__declspec(noinline) void FUN_00d7afd0()
+void FUN_00d7afd0()
 {
     void* v = DAT_0105a960;
     DAT_0105e738 = v;
@@ -497,7 +497,7 @@ __declspec(noinline) void FUN_00d7afd0()
 }
 
 // pdb: `dynamic initializer for 'hkpMeshShape_SubpartClass_Members'' | hkpCollidehkpMeshShapeReflections.obj | tesv_win, objrun_open, low
-__declspec(noinline) void FUN_00d7e270()
+void FUN_00d7e270()
 {
     void* v = DAT_01062868;
     DAT_010628e8 = v;

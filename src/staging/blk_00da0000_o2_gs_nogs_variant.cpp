@@ -447,11 +447,11 @@ struct CreatedObject
 
 #include <xmmintrin.h>
 
-volatile int gA;
-volatile int gB;
-volatile int gI;
-volatile int gJ;
-volatile int gO;
+int gA;
+int gB;
+int gI;
+int gJ;
+int gO;
 
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();
@@ -590,7 +590,7 @@ struct RowTable
 };
 
 // @fnv 0x00dad340
-static __declspec(noinline) int FUN_00dad340(const dad340_quad* q, const RowTable* table, __m128* out)
+static int FUN_00dad340(const dad340_quad* q, const RowTable* table, __m128* out)
 {
     const char* rows = (const char*)table;
     unsigned i0 = q->idx04;
@@ -661,7 +661,7 @@ static __declspec(noinline) int FUN_00dad340(const dad340_quad* q, const RowTabl
     return 1;
 }
 
-volatile int dad340_result;
+int dad340_result;
 
 union __declspec(intrin_type) __declspec(align(16)) __m128i
 {

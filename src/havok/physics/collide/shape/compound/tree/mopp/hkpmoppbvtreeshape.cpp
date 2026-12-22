@@ -256,7 +256,7 @@ struct S00d54440_Child
     int m_20;
     int m_24;
     int m_28;
-    volatile unsigned char m_2C;
+    unsigned char m_2C;
 };
 
 struct S00d54440_Vtable

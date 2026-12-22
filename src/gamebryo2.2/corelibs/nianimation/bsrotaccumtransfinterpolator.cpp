@@ -246,7 +246,7 @@ struct PositionValue
 struct QuaternionValue
 {
     float x, y, z, w;
-    __declspec(noinline) QuaternionValue FUN_00a2bcf0(const QuaternionValue& q) const
+    QuaternionValue FUN_00a2bcf0(const QuaternionValue& q) const
     {
         QuaternionValue r;
         r.w = w * q.w - x * q.x - y * q.y - z * q.z;

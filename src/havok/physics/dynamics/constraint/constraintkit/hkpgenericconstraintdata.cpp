@@ -270,7 +270,7 @@ struct FUN_00d50c90 : ReferenceFields
 // pdb: hkpGenericConstraintData::hkpGenericConstraintData | hkpGenericConstraintData.obj | fnv360_0822_retail, caller_sim, high
 FUN_00d50c90::FUN_00d50c90()
 {
-    *(volatile int*)&scheme.info.m_iSchemaByteSize += 16;
+    *(int*)&scheme.info.m_iSchemaByteSize += 16;
     atom.FUN_00d21ce0(this);
 }
 

@@ -365,7 +365,7 @@ struct PlanePoint
     }
 };
 int __cdecl FUN_00dd6380(VecArr_00dd6c10* vectors, int first, int second, int third, PlanePoint* point);
-__declspec(noinline) int __cdecl FUN_00dd6510(const __m128* normal, VecArr_00dd6c10* vectors, int first, int second,
+int __cdecl FUN_00dd6510(const __m128* normal, VecArr_00dd6c10* vectors, int first, int second,
                                               PlanePoint* lower, PlanePoint* upper)
 {
     lower->plane0 = lower->plane1 = lower->plane2 = -1;
@@ -416,7 +416,6 @@ __declspec(noinline) int __cdecl FUN_00dd6510(const __m128* normal, VecArr_00dd6
 
 // @f3 0x00a578b0 (community match, verified in this file)
 extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 
 int __cdecl FUN_00a57240(const __m128*, VecArr_00dd6c10*, int, int, PlanePoint*, PlanePoint*);
 extern float DAT_00de731c;

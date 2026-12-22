@@ -225,7 +225,7 @@ struct CFE820Pool
 
 // Returns a pointer into the pool's current block at the pool offset, advancing it by 0x80, or allocates a new 0x200-byte block when the offset reaches 0x200.
 // @fnv 0x00cfe820
-static __declspec(noinline) char* AllocatePoolChunk(CFE820Pool* pool)
+static char* AllocatePoolChunk(CFE820Pool* pool)
 {
     if (pool->m_uiBufferCapacity < 0x200)
     {
@@ -369,7 +369,7 @@ struct State
     unsigned used;
     SlabArray slabs;
 };
-__declspec(noinline) static Record* AllocatePoolChunk(State* state)
+static Record* AllocatePoolChunk(State* state)
 {
     if (state->used < 512u)
     {
@@ -421,7 +421,6 @@ Record* CloneRecord(State* state, const Record* source)
     record->word74 = source->word74;
     record->word78 = source->word78;
     record->word7c = source->word7c;
-    _ReadWriteBarrier();
     unsigned short indexA = static_cast<unsigned short>(record->word04);
     unsigned short indexB = static_cast<unsigned short>(record->word04 >> 16);
     DataBufferInfo* tableA = *reinterpret_cast<DataBufferInfo**>(record->word10 + 0x50);
@@ -968,7 +967,6 @@ void __cdecl FUN_00cff290(hkpAgentNnTrackCFF2* track, hkpAgentNnTrackCFF2* appen
             hkpAgentNnSectorCFF2* sector = appendee->m_kSectors.back();
             appendee->m_kSectors.popBack();
             void* allocator = TlsGetValue(DAT_010f3170);
-            _ReadWriteBarrier();
             ((hkMemoryAllocatorCFF2F3*)allocator)->FUN_008f6d90(sector, 0x200, 0x27);
             appendee->m_iBytesUsedInLastSector = 0x200;
         }
@@ -1068,7 +1066,7 @@ struct S_cfe020_Entry
     int unk70;
     int unk74;
     int unk78;
-    volatile int unk7c;
+    int unk7c;
     __forceinline S_cfe020_Entry& operator=(const S_cfe020_Entry& o)
     {
         unk00 = o.unk00;
@@ -1457,7 +1455,7 @@ struct Task1440Input
 };
 void __cdecl hkSweptTransformUtil_lerp2(const SweptPose&, float, Transform&);
 // pdb: hkAgentNnMachine_initInputAtTime | hkpAgentNnMachine.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void FUN_00cfde10(PairInput& rawOut, PairInput& rawIn, PairTemporary& temp)
+static void FUN_00cfde10(PairInput& rawOut, PairInput& rawIn, PairTemporary& temp)
 {
     Task1440Input& out = reinterpret_cast<Task1440Input&>(rawOut);
     Task1440Input& in = reinterpret_cast<Task1440Input&>(rawIn);

@@ -188,7 +188,7 @@ struct LineSegResult
     Vec4 m_pointOnEdge;
 };
 
-__declspec(noinline) int __cdecl FUN_0096fa60(const Vec4& A, const Vec4& B, const Vec4& B2, LineSegResult& result)
+int __cdecl FUN_0096fa60(const Vec4& A, const Vec4& B, const Vec4& B2, LineSegResult& result)
 {
     Vec4 d12;
     d12.setSub4(A, B);
@@ -415,7 +415,7 @@ static __forceinline void S0096de30_swap(T& a, T& b)
 }
 
 // pdb: hkCollideCapsuleUtil_calcTrianglePlaneDirections | hkpCollideCapsuleUtil.obj | tesv_win, objrun, medium
-static __declspec(noinline) void FUN_0096de30(const Vec4* tri, Vec4& plane, const S0096de30_Scales& s, S0096de30_Matrix4& m)
+static void FUN_0096de30(const Vec4* tri, Vec4& plane, const S0096de30_Scales& s, S0096de30_Matrix4& m)
 {
     Vec4 e0;
     e0.setSub4(tri[2], tri[1]);

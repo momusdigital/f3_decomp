@@ -322,7 +322,7 @@ void __cdecl FUN_00d41930(Input_s* input, int unused, hkpGskCache_s* cache, Outp
     output->nx = rot[4] * ny + rot[0] * nx + rot[8] * nz;
     output->ny = rot[5] * ny + rot[1] * nx + rot[9] * nz;
     output->nz = rot[6] * ny + rot[2] * nx + rot[10] * nz;
-    *(volatile float*)&output->m_fClosestPointDistanceSquared = 0.0f;
+    *(float*)&output->m_fClosestPointDistanceSquared = 0.0f;
     output->m_fClosestPointDistanceSquared = norm.w - (shapeB->m_fSphereRadius + shapeA->m_fSphereRadius);
 }
 

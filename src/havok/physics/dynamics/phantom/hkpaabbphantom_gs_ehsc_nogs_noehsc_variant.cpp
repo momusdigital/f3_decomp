@@ -248,7 +248,7 @@ struct MonStream
         {
             MonTimerCmd* h = (MonTimerCmd*)m_kRayEnd;
             h->m_iFieldAfterHasHit = s;
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             h->m_uiStartTicks = t;
             m_kRayEnd = (char*)(h + 1);
         }

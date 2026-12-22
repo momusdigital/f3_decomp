@@ -2792,7 +2792,7 @@ void RagdollCtl::bhkRagdollController_DisableRagdollAnim(bool b)
 
 // @fnv 0x00c7f4a0
 // pdb: hkVector4::isOk4 | hkVector4.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkVector4isOk)
-static __declspec(noinline) unsigned char* FUN_00c7f4a0(unsigned char* out, const float* src, int count)
+static unsigned char* FUN_00c7f4a0(unsigned char* out, const float* src, int count)
 {
     int i = 0;
     if (count > 0)
@@ -3373,7 +3373,6 @@ FUN_00c7d900::~FUN_00c7d900()
     for (int i = 0; i < n; ++i)
         m_22c.m_data[i].m_p0->removeReference();
     m_22c.m_iElementCount = 0;
-    _ReadWriteBarrier();
     X48* pk4c = m_p4c;
     if (pk4c)
     {

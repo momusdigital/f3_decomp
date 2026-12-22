@@ -772,7 +772,7 @@ namespace f3m_00469a50 {
 struct F3RefCounted {
     virtual ~F3RefCounted();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -1700,7 +1700,7 @@ template <class T> struct List {
         }
     }
 };
-template <class T> __declspec(noinline) void List<T>::FUN_00421610(T* key)
+template <class T> void List<T>::FUN_00421610(T* key)
 {
     if (!*key)
         return;
@@ -1727,7 +1727,7 @@ struct TimedEntry { void* target; float remaining; };
 struct Idle {
     virtual void unkV000();
     virtual void Destroy();
-    volatile long references;
+    long references;
     int state, kind, unk10, unk14;
     Sequence* sequence;
     unsigned int unk1c, unk20, unk24, unk28;
@@ -1856,7 +1856,7 @@ struct SequenceMap {
     MapItem** table;
     bool FUN_0045c6e0(unsigned short key, SequenceBase*& value);
 };
-__declspec(noinline) bool SequenceMap::FUN_0045c6e0(unsigned short key, SequenceBase*& value)
+bool SequenceMap::FUN_0045c6e0(unsigned short key, SequenceBase*& value)
 {
     unsigned int index = KeyToHashIndex(key);
     MapItem* entry = table[index];
@@ -3003,7 +3003,7 @@ struct S472750_PtrArrayBase {
     }
     virtual ~S472750_PtrArrayBase() { delete[] m_pBase; }
     static S472750_Ptr* Allocate(unsigned int count);
-    __declspec(noinline) void FUN_005574c0(unsigned int maxSize)
+    void FUN_005574c0(unsigned int maxSize)
     {
         if (maxSize == m_usMaxSize)
             return;
@@ -3032,7 +3032,7 @@ struct S472750_PtrArrayBase {
             m_pBase = 0;
         delete[] saved;
     }
-    __declspec(noinline) void FUN_00470f10(unsigned int index, const S472750_Ptr& element)
+    void FUN_00470f10(unsigned int index, const S472750_Ptr& element)
     {
         if (index >= m_usSize)
         {

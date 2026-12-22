@@ -407,7 +407,7 @@ extern "C" Manager* __cdecl FUN_00c85750();
 
 struct FUN_00d0bbf0
 {
-    __declspec(noinline) virtual ~FUN_00d0bbf0();
+    virtual ~FUN_00d0bbf0();
     unsigned short unk04;
     unsigned short unk06;
     void* unk08;

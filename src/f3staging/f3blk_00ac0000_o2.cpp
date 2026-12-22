@@ -1231,7 +1231,7 @@ void* __cdecl FUN_00aca720()
 struct Obj {
     virtual void slot0();
     virtual void DeleteThis();
-    volatile long ref;
+    long ref;
     void DecRefCount() { if (InterlockedDecrement(&ref) == 0) DeleteThis(); }
     void IncRefCount() { InterlockedIncrement(&ref); }
 };

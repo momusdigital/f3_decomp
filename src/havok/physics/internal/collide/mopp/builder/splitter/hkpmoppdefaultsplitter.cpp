@@ -1658,7 +1658,7 @@ void SeqOwner::hkpMoppDefaultSplitter_findSplittingPlanePositions(OutRec* out, O
     tail->last = 0;
     tail->count = 0;
 }
-__declspec(noinline) float ScorerObj::FUN_00e0a850(SearchCtx* c)
+float ScorerObj::FUN_00e0a850(SearchCtx* c)
 {
     float center = (c->range0 + c->range1) * 0.5;
     float diff = c->cand - center;
@@ -1688,7 +1688,7 @@ __declspec(noinline) float ScorerObj::FUN_00e0a850(SearchCtx* c)
 }
 
 extern "C" double fabs(double);
-__declspec(noinline) float ScorerObj::FUN_00e0a6c0(SearchCtx* c)
+float ScorerObj::FUN_00e0a6c0(SearchCtx* c)
 {
     float d = (float)(c->index - c->pos);
     d = (float)fabs(d);
@@ -1820,7 +1820,7 @@ public:
  int unk2c,unk30;
  QuadTable* tables;
 };
-__declspec(noinline) void QuadSplitter::hkpMoppDefaultSplitter_distributeMiddle(QuadElement** p0,QuadElement** p1,QuadElement** p2,QuadElement** p3,QuadElement** p4,QuadElement** p5,QuadCenter* center) {
+void QuadSplitter::hkpMoppDefaultSplitter_distributeMiddle(QuadElement** p0,QuadElement** p1,QuadElement** p2,QuadElement** p3,QuadElement** p4,QuadElement** p5,QuadCenter* center) {
  QuadCenterView* view = reinterpret_cast<QuadCenterView*>(center);
  QuadSplitterLayout* layout = reinterpret_cast<QuadSplitterLayout*>(this);
  int count=(int)(*p5-*p4);

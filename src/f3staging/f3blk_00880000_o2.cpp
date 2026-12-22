@@ -1261,7 +1261,7 @@ namespace f3m_008866f0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 namespace task1092 {
-struct Ref{virtual void slot0();virtual void Delete();volatile long refs;};struct Object{
+struct Ref{virtual void slot0();virtual void Delete();long refs;};struct Object{
 int unk00;
 int unk04;
 int unk08;

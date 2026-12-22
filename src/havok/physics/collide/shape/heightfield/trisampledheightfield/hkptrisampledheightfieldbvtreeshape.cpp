@@ -1179,7 +1179,7 @@ struct hkBoolResult
     }
 };
 
-static __declspec(noinline) hkBoolResult
+static hkBoolResult
     __cdecl FUN_00d26940(const hkAabb& aabb, const hkpTriSampledHeightFieldCollection* collection, hkUint32& minX,
                          hkUint32& maxX, hkUint32& minZ, hkUint32& maxZ)
 {

@@ -447,7 +447,7 @@ struct RefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
 };
 struct RefPointer
 {

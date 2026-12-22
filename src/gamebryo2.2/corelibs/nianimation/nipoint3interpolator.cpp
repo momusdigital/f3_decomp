@@ -39,8 +39,6 @@ bool NiPoint3Interpolator::Update(float time, NiObjectNET* target, NiPoint3& val
 }
 
 #include "nipoint3interpolator_create.h"
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 struct NiAVObject;
 struct NiBinaryStream;

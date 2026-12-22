@@ -15999,7 +15999,7 @@ struct B {
 struct R {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
 };
 inline void Release(R*& ref) { R* p = ref; if (p) { if (InterlockedDecrement(&p->refs) == 0) p->DeleteThis(); ref = 0; } }
 }
@@ -24134,7 +24134,7 @@ struct Child_772b10 { int unk00; int unk04; int* nested; };
 struct Data_772b10 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; };
 struct Arg_772b10 { unsigned int value; };
 struct Target_772b10 { void FUN_00568700(Arg_772b10); };
-struct Owner_772b10 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; volatile int unk1D8; void* FUN_00764ea0(); void FUN_00772b10(); };
+struct Owner_772b10 { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; void* FUN_00764ea0(); void FUN_00772b10(); };
 // pdb: PlayerCharacter::ResetShapeCasterInfo | PlayerCharacter.obj | fnv360_0822_retail, call_dedup, low
 void Owner_772b10::FUN_00772b10() {
  Result_772b10* result = (Result_772b10*)FUN_00764ea0();
@@ -24149,7 +24149,7 @@ void Owner_772b10::FUN_00772b10() {
          adjusted = 0;
      unsigned int value;
      if (adjusted)
-         value = *(volatile unsigned int*)(adjusted + 0x1C);
+         value = *(unsigned int*)(adjusted + 0x1C);
      else
          value = (unsigned int)adjusted;
      Arg_772b10 arg; arg.value = value >> 16; ((Target_772b10*)unk1D8)->FUN_00568700(arg);
@@ -26196,7 +26196,7 @@ class Ref7617f0
 public:
     virtual ~Ref7617f0();
     int unk04;
-    volatile long m_refCount;
+    long m_refCount;
 };
 
 class Item7617f0
@@ -33234,7 +33234,7 @@ struct NodeX { void* item; NodeX* next; void FUN_00421610(EntryX** e); void FUN_
 struct ObjX { int unk00; int unk04; int flags08; void FUN_004e6a90(bool on); };
 
 
-volatile int g_sink_16; volatile int g_sink_fa;
+int g_sink_16; int g_sink_fa;
 __declspec(noinline) void NodeX::FUN_00421610(EntryX** e) { g_sink_16 = (int)*e; }
 __declspec(noinline) void NodeX::FUN_0049fac0(EntryX** e) { g_sink_fa = (int)*e; }
 
@@ -44145,7 +44145,7 @@ struct Sub50 {
     unsigned count;
     bool FUN_00bea7b0(unsigned key, X*& out);
 };
-__declspec(noinline) bool Sub50::FUN_00bea7b0(unsigned key, X*& out) {
+bool Sub50::FUN_00bea7b0(unsigned key, X*& out) {
     Node* node=buckets[Hash(key)];
     while(node) {
         if(Equal(key,node->key)) {
@@ -54509,7 +54509,7 @@ struct RefCounted
 {
     virtual ~RefCounted();
     int unk04;
-    volatile long m_refCount;
+    long m_refCount;
 };
 
 struct Entry
@@ -58994,7 +58994,7 @@ struct VisitList
     VisitList* next;
     TopicInfoVisitRecord* GetItem() { return item; }
     VisitList* GetNext() { return next; }
-    __declspec(noinline) void FUN_00421610(TopicInfoVisitRecord* const& apItem)
+    void FUN_00421610(TopicInfoVisitRecord* const& apItem)
     {
         if (!apItem)
             return;
@@ -74011,7 +74011,7 @@ struct List {
     void FUN_00421610(Item** item);
 };
 extern List DAT_0107bd58;
-volatile int g_sink;
+int g_sink;
 __declspec(noinline) void List::FUN_00421610(Item** item) { g_sink = (int)*item; }
 void __cdecl FUN_008d78f0(Value* v, int a, int b, int c);
 struct Owner {
@@ -78381,7 +78381,7 @@ struct NiMatrix3
     float m[3][3];
     void MakeZRotation(float fAngle);
     void MakeXRotation(float fAngle);
-    __declspec(noinline) NiPoint3 operator*(const NiPoint3& p) const
+    NiPoint3 operator*(const NiPoint3& p) const
     {
         return NiPoint3(m[0][0] * p.x + m[0][1] * p.y + m[0][2] * p.z, m[1][0] * p.x + m[1][1] * p.y + m[1][2] * p.z,
                         m[2][0] * p.x + m[2][1] * p.y + m[2][2] * p.z);
@@ -81638,7 +81638,7 @@ struct Anim {
     int unk18;
     int unk1C;
     Form* unk20;
-    __declspec(noinline) unsigned FUN_00402240() const;
+    unsigned FUN_00402240() const;
 };
 
 unsigned Anim::FUN_00402240() const { if(length != 0xffff) return length; return strlen(text); }
@@ -83395,7 +83395,7 @@ struct TimerNode {
  void FUN_006c8220();
  void FUN_00421610(Timer** key);
 };
-__declspec(noinline) void TimerNode::FUN_00421610(Timer** key)
+void TimerNode::FUN_00421610(Timer** key)
 {
  Timer* value = *key;
  if (!value)
@@ -85817,7 +85817,7 @@ struct RefList
     void FUN_0049fac0(Ref* const& ref);
 };
 
-__declspec(noinline) void RefList::FUN_0049fac0(Ref* const& ref)
+void RefList::FUN_0049fac0(Ref* const& ref)
 {
     if (!ref)
         return;
@@ -86428,7 +86428,7 @@ struct Z77_Matrix { float m[9]; void NiMatrix3_MakeZRotation(float); };
 struct Z77_Ref {
  virtual void v000();
  virtual void DeleteThis();
- volatile long refs;
+ long refs;
  void DecRef() { if (InterlockedDecrement(&refs) == 0) DeleteThis(); }
 };
 struct Z77_Ptr {
@@ -86511,7 +86511,7 @@ struct Z77_Node {
  virtual void v0e4();
  virtual void v0e8();
  virtual void GetChild(unsigned, Z77_Ptr*);
- volatile long refs;
+ long refs;
  unsigned unk008;
  unsigned unk00c;
  unsigned unk010;
@@ -88188,7 +88188,7 @@ struct S76be80_Point
 
     S76be80_Point() {}
     S76be80_Point(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    __declspec(noinline) float NiPoint3_UnitizeGetLength();
+    float NiPoint3_UnitizeGetLength();
 
     __forceinline S76be80_Point operator-(const S76be80_Point& o) const
     {
@@ -89125,7 +89125,7 @@ void S76be80_Camera::PlayerCharacter_UpdateChaseCamera(S76be80_Point* requested,
 }
 
 // pdb: NiPoint3::UnitizeGetLength | TES.obj | fnv360_0822_debug, call_seq + skyrim(caller), high
-__declspec(noinline) float S76be80_Point::NiPoint3_UnitizeGetLength()
+float S76be80_Point::NiPoint3_UnitizeGetLength()
 {
     float len=InlineLength();
     if(len>0.000001f) {float inv=1.0f/len;x*=inv;y*=inv;z*=inv;}
@@ -91090,7 +91090,7 @@ struct ZBlend {
     static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}
     __declspec(noalias) void FUN_0076b4e0(float,float,float);
     __declspec(noalias) void FUN_0076b630(float);
-    __declspec(noinline) float FUN_0076b660()
+    float FUN_0076b660()
     {
         float t = duration;
         if (t < 0.0f) t = 0.0f;
@@ -91099,7 +91099,7 @@ struct ZBlend {
         if (i >= 99) return unk18c;
         return f * unk190;
     }
-    __declspec(noinline) bool FUN_0076b740() { return duration <= 0.0f; }
+    bool FUN_0076b740() { return duration <= 0.0f; }
 };
 void __cdecl FUN_0068d900(int);
 extern const double FUN_00dbe1e8;
@@ -94860,9 +94860,9 @@ extern "C" void _ReadWriteBarrier();
 struct Ref4_762 {
     virtual void slot0();
     virtual void destroy();
-    volatile long refs;
+    long refs;
 };
-struct Ref8_762 { virtual ~Ref8_762(); unsigned unk04; volatile long refs; void Release(){ long n = InterlockedDecrement(&refs); if(n==0) delete this; } };
+struct Ref8_762 { virtual ~Ref8_762(); unsigned unk04; long refs; void Release(){ long n = InterlockedDecrement(&refs); if(n==0) delete this; } };
 struct Smart4_762 {
     Ref4_762* p;
     ~Smart4_762() { Ref4_762* object=p; if(object && InterlockedDecrement(&object->refs)==0) object->destroy(); }
@@ -103871,7 +103871,7 @@ static __forceinline const Vec_773570& GetAimPoint_773570(Node_773570* target)
     return (target->GetBound()->radius != 0.0f) ? target->GetBound()->center : target->world.trans;
 }
 
-__declspec(noinline) Vec_773570 Xf_773570::FUN_004bbdf0(const Vec_773570& v) const
+Vec_773570 Xf_773570::FUN_004bbdf0(const Vec_773570& v) const
 {
     Vec_773570 r;
     r.x = rot.m[0][0] * v.x + rot.m[0][1] * v.y + rot.m[0][2] * v.z;
@@ -103890,7 +103890,7 @@ __declspec(noinline) Vec_773570 Xf_773570::FUN_004bbdf0(const Vec_773570& v) con
 }
 
 float __cdecl FUN_00bff9a0(float v);
-__declspec(noinline) float Vec_773570::FUN_00432bd0() const
+float Vec_773570::FUN_00432bd0() const
 {
     return FUN_00bff9a0(x * x + y * y + z * z);
 }

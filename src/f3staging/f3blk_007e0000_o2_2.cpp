@@ -494,7 +494,7 @@ void Cls_007f1040::FUN_007f1040()
 // @f3 0x007f9990 (community match, verified in this file)
 namespace f3m_007f9990 {
 namespace f3m_007f9990 {
-static __declspec(noinline) unsigned int FUN_007f9990(unsigned int value)
+static unsigned int FUN_007f9990(unsigned int value)
 {
     if (value > 16)
     {
@@ -879,7 +879,7 @@ struct UpdateNodeList
     void FUN_00604f70(float t, float distance, int flag, int* index, P3Update* out);
     UpdateNode* FUN_005d20a0();
 };
-__declspec(noinline) void FUN_00493030(float& value, float lo, float hi)
+void FUN_00493030(float& value, float lo, float hi)
 {
     if (!(lo > hi)) {
         if (value > hi)
@@ -1013,7 +1013,7 @@ struct S7e3_UpdateHandler
 };
 
 
-__declspec(noinline) void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
+void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
 {
     float turn;
     float look = 0.0f;

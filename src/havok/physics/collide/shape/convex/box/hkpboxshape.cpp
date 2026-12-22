@@ -235,7 +235,6 @@ struct BRMonitorStream
 
         void setTime()
         {
-            _ReadWriteBarrier();
             hkUint32 ticks;
             __asm {
                 rdtsc
@@ -260,13 +259,11 @@ struct BRMonitorStream
         if (memoryAvailable()) {
             CommandTimingEntry* h=(CommandTimingEntry*)m_kRayEnd;
             h->m_pCommandName=name;
-            _ReadWriteBarrier();
             hkUint32 ticks;
             __asm {
                 rdtsc
                 mov dword ptr[ticks], eax
             }
-            _ReadWriteBarrier();
             h->m_uiStartTicks=ticks;
             m_kRayEnd=(char*)(h+1);
         }

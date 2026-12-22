@@ -144,7 +144,7 @@ ShadowSceneLight::ShadowSceneLight()
     m_spLightRenderedTexture = (BSRenderedTexture*)0;
     ShadowMatrixIdentity(m_kShadowMatrix1);
     double spotlightDefault = runtimeFloatSettingDefault100;
-    *reinterpret_cast<volatile bool*>(&m_bLightFlag1) = false;
+    *reinterpret_cast<bool*>(&m_bLightFlag1) = false;
     *reinterpret_cast<volatile float*>(&m_fSpotlightParameter) = spotlightDefault;
     m_bLightFlag3 = false;
     m_bLightFlag4 = false;
@@ -1257,7 +1257,7 @@ struct RemovalList
     BoundListItem* m_pkHead;
     BoundListItem* m_pkTail;
     unsigned int m_uiCount;
-    __declspec(noinline) NiPointer<NiRefObject> PopBack();
+    NiPointer<NiRefObject> PopBack();
     void ReleaseRefCountedNode(BoundListItem* item);
 };
 struct ActiveList
@@ -1265,7 +1265,7 @@ struct ActiveList
     BoundListItem* head;
     BoundListItem* tail;
     BoundAllocator allocator;
-    __declspec(noinline) void FUN_00a5a310(const NiPointer<NiRefObject>& item);
+    void FUN_00a5a310(const NiPointer<NiRefObject>& item);
 };
 void ActiveList::FUN_00a5a310(const NiPointer<NiRefObject>& item)
 {
@@ -1626,7 +1626,6 @@ RefPtr_b9fcc0 RemovalList::FUN_00b9efa0(void*& position)
 }
 }  // namespace fnv_00b9efa0
 
-extern "C" void _ReadWriteBarrier(void);
 #include <string.h>
 namespace fnv_00b9dfc0 {
 // Views extend the pack's intentionally abbreviated object declarations.
@@ -1689,7 +1688,6 @@ struct ShadowObject : NiAVObject
     }
     float OrderedScale() const
     {
-        _ReadWriteBarrier();
         return world.scale;
     }
     ShadowExtraData* FUN_00a5bdd0(const void*);

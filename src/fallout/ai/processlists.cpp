@@ -14,7 +14,6 @@
 #include "processlists_private/processlists_dead_animation_actorbase.h"
 #include "processlists_private/processlists_decls.h"
 
-#pragma optimize("gty", on)
 // @f3 0x008d6240 (community match, verified in this file)
 extern void __cdecl FUN_008d4c10();
 // pdb: bhkWorld::StopBatchingRemovals | bhkWorld.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: bhkWorld::ProcessBatchAdds)
@@ -40,7 +39,6 @@ void bhkWorld::SetWorldActive(bool arg)
     }
 }
 
-#pragma optimize("", off)
 
 struct FUN_0096e570_shell : public ProcessLists
 {

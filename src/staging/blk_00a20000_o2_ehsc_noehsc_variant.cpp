@@ -2008,7 +2008,7 @@ struct Key {
     float d;
     float e;
 };
-__declspec(noinline) void __cdecl FUN_00a2c6a0(Key* k, float a, float b, float c, float d) {
+void __cdecl FUN_00a2c6a0(Key* k, float a, float b, float c, float d) {
     k->a = a * c;
     k->b = b * d;
 }
@@ -2292,7 +2292,7 @@ extern char* DAT_0109b220;
 struct FNVRefObject {
     virtual void UnusedVirtual();
     virtual void DeleteThis();
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct FNVHolder {
     void* vtable;
@@ -2686,7 +2686,7 @@ __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct S_a3dd40_Obj {
     virtual ~S_a3dd40_Obj();
     virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount() throw() { if (!InterlockedDecrement(&m_uiRefCount)) DeleteThis(); }
 };
 struct S_a3dd40_Ptr {

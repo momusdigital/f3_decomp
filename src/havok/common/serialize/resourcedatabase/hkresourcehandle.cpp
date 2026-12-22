@@ -582,8 +582,8 @@ struct FUN_00e2e9e0_class
 {
     void* m_class;
     unsigned short unk04;
-    volatile unsigned short m_handle;
-    volatile int m_iObjectReferenceCount;
+    unsigned short m_handle;
+    int m_iObjectReferenceCount;
     FUN_00cb0a60_target m_target;
     int m_uiStandInValue;
     int m_iValueAfterStandIn;

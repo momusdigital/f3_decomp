@@ -148,7 +148,7 @@ struct ItemObj {
     virtual void Slot138();
     virtual bool Slot139(int arg);
     int unk04;
-    volatile unsigned int unk08;
+    unsigned int unk08;
     int unk0C;
     int unk10;
     int unk14;
@@ -230,7 +230,7 @@ extern ItemObj* DAT_0107a104;
 struct Owner {
     int unk00;
     int unk04;
-    volatile unsigned int unk08;
+    unsigned int unk08;
     int unk0C;
     int unk10;
     int unk14;

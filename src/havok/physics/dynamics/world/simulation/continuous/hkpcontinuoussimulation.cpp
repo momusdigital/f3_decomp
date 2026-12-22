@@ -2609,7 +2609,7 @@ template<int Mode> static inline void TickWrite(const char* name, volatile unsig
         h->m_name = name;
         _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
-        if (Mode == 1) _ReadBarrier();
+        if (Mode == 1) ;
         if (Mode == 2) _WriteBarrier();
         h->m_uiCommandId = t;
         s->m_kRayEnd = (char*)(h + 1);
@@ -2639,7 +2639,7 @@ struct ThisFull {
     void FUN_00d0d8b0(BodyL*, void*);
 };
 
-union StepArg { Param* step; volatile unsigned int tick; };
+union StepArg { Param* step; unsigned int tick; };
 // Calls vcall8 on queued elements, stores the step parameters in the context, then loops items calling FUN_00d0d3f0, then FUN_00d0d8b0 and FUN_00d01650.
 // @f3 0x0098f980 (community match, verified in this file)
 struct CurrentCtx; struct CurrentElem70;
@@ -2866,7 +2866,7 @@ void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(CurrentCtx*, Bod
 void __fastcall FUN_00d0ef40(ThisFull* original, void* edx_unused, StepArg arg)
 {
     CurrentThisFull* th = (CurrentThisFull*)original;
-    volatile unsigned int tA;
+    unsigned int tA;
     TickWrite<0>(ConstraintStep1173::DAT_00e7d3e4, tA);
     if (th->m_28 != 0) {
         for (int i = th->m_34 - 1; i >= 0; --i) {
@@ -6314,7 +6314,6 @@ static __forceinline void WriteClock(const char* name) {
     if (s->m_kRayEnd < s->m_capacityEnd) {
         TimerCommandD0* h = (TimerCommandD0*)s->m_kRayEnd;
         h->m_name = name;
-        _ReadWriteBarrier();
         unsigned int ticks;
         __asm {
             rdtsc
@@ -6384,7 +6383,6 @@ static __forceinline void WriteClock(const char* name) {
     if (s->m_kRayEnd < s->m_capacityEnd) {
         TimerCommandD0* h = (TimerCommandD0*)s->m_kRayEnd;
         h->m_name = name;
-        _ReadWriteBarrier();
         unsigned int ticks;
         __asm {
             rdtsc
@@ -6563,8 +6561,8 @@ public:
     __forceinline T* expandByUnchecked(int n) {int old=size;size=old+n;return data+old;}
     __forceinline void removeAt(int i) {--size;if(size!=i)copyOne(data+i,data+size);}
     __declspec(nothrow) void splice(Heap&,int,int,const T*,int);
-    __declspec(noinline) __declspec(nothrow) void Search(Heap&,int,const T*,int) throw();
-    __declspec(noinline) __declspec(nothrow) void CallWithFlag(Heap&,int,const T&) throw();
+    __declspec(nothrow) void Search(Heap&,int,const T*,int) throw();
+    __declspec(nothrow) void CallWithFlag(Heap&,int,const T&) throw();
 
 };
 template<class T> __declspec(nothrow) void ListBase<T>::splice(Heap& a,int at,int erased,const T* source,int n) {
@@ -6576,8 +6574,8 @@ template<class T> __declspec(nothrow) void ListBase<T>::splice(Heap& a,int at,in
         assignRange(data+at,n,source);
         size=result;
     }
-template<class T> __declspec(noinline) __declspec(nothrow) void ListBase<T>::Search(Heap& a,int at,const T* source,int n) throw() {splice(a,at,0,source,n);}
-template<class T> __declspec(noinline) __declspec(nothrow) void ListBase<T>::CallWithFlag(Heap& a,int at,const T& value) throw() {Search(a,at,&value,1);}
+template<class T> __declspec(nothrow) void ListBase<T>::Search(Heap& a,int at,const T* source,int n) throw() {splice(a,at,0,source,n);}
+template<class T> __declspec(nothrow) void ListBase<T>::CallWithFlag(Heap& a,int at,const T& value) throw() {Search(a,at,&value,1);}
 template<class T> class List : public ListBase<T> {
 public:
     __forceinline __declspec(nothrow) List() throw() {}

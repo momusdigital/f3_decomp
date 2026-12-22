@@ -59,8 +59,8 @@ static __declspec(noinline) void FUN_00cc0080(WriterCC0* apWriter, const char* a
         apWriter->Write("(null)", 6);
 }
 
-volatile int g_wcc0;
-volatile int g_scc0;
+int g_wcc0;
+int g_scc0;
 void CallTarget_cc0080()
 {
     WriterCC0* w = (WriterCC0*)g_wcc0;

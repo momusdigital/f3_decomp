@@ -401,7 +401,6 @@ hkpModifierConstraintAtom* __cdecl hkpWorldConstraintUtil_findModifier(hkpConstr
 }
 
 extern "C" void __cdecl hkSmallArrayUtil__reserveMore(void* apvArray, int iSizeElem);
-extern "C" void _ReadWriteBarrier();
 
 struct S00cf3df0_Arr
 {
@@ -428,7 +427,6 @@ struct S00cf3df0_Arr
                     }
                     break;
                 }
-                _ReadWriteBarrier();
                 i++;
                 p++;
             } while (i < m_iElementCount);

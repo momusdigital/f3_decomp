@@ -7,7 +7,7 @@
 // pdb: NiBackToFrontAccumulator::NiBackToFrontAccumulator | NiBackToFrontAccumulator.obj | fnv360_0822_retail, call_seq, medium
 NiAlphaAccumulator::NiAlphaAccumulator()
 {
-    *(volatile unsigned int*)this = (unsigned int)&kVtbl_NiBackToFrontAccumulator;
+    *(unsigned int*)this = (unsigned int)&kVtbl_NiBackToFrontAccumulator;
     m_kUnsortedGeometryList.m_kItemCount.m_uiCount = 0;
     m_kUnsortedGeometryList.m_pkHead = 0;
     m_kUnsortedGeometryList.m_pkTail = 0;

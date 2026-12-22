@@ -15,7 +15,7 @@ extern unsigned short DAT_00f4a1b8;
 }
 class FUN_0044f520 {
 public:
-    virtual __declspec(noinline) void FUN_0044f140();
+    virtual void FUN_0044f140();
     virtual void ClearData();
     virtual void CopyData(const void* other);
     unsigned int flags04;
@@ -192,7 +192,7 @@ class RefObject45f320 {
 public:
     virtual ~RefObject45f320();
     virtual void DeleteThis();
-    volatile long m_refCount;
+    long m_refCount;
     void IncRefCount() { InterlockedIncrement(&m_refCount); }
     void DecRefCount() {
         if (!InterlockedDecrement(&m_refCount))
@@ -221,8 +221,8 @@ struct Arg45f320 {
     int unk00;
     int unk04;
     RefObject45f320* unk08;
-    volatile long unk0C;
-    volatile long unk10;
+    long unk0C;
+    long unk10;
 };
 
 struct Lock45f320 {

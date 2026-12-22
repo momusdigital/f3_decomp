@@ -262,7 +262,7 @@ struct Proxy
 };
 extern int DAT_010cf9c8;
 int __cdecl dispatch(Proxy*, int*, int, void*);
-static __declspec(noinline) int helper(int a, void* b, int* c)
+static int helper(int a, void* b, int* c)
 {
     if (!a)
         return 1;
@@ -289,7 +289,7 @@ struct D871A0Buffer
 
 int __cdecl sub_934C20(int* a1, int* a2, int a3);
 
-static __declspec(noinline) int sub_934C90(D871A0Buffer* b1, D871A0Buffer* b2, int a3)
+static int sub_934C90(D871A0Buffer* b1, D871A0Buffer* b2, int a3)
 {
     int v2[2];
     int v1[2];

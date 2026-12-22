@@ -44,7 +44,7 @@ public:
     hkUint16 m_flags;
     hkUint16 m_pad06;
     hkReal m_fScalar;
-    volatile unsigned char m_enabled;
+    unsigned char m_enabled;
     hkReal m_offset;
     hkReal m_linearTolerance;
     hkReal m_angularTolerance;
@@ -150,8 +150,8 @@ struct e2f910_Stream
     e2f910_Cls* ctrl;
 };
 
-volatile int g_e2f910_a2 = 0;
-volatile int g_e2f910_a4 = 0;
+int g_e2f910_a2 = 0;
+int g_e2f910_a4 = 0;
 e2f910_Stream* volatile g_e2f910_stream = 0;
 
 struct hkBoolE2FA {
@@ -204,7 +204,6 @@ struct DestWrapPre { float* p; DestWrapPre(float* q) : p(q) {} };
 
 struct DestWrap { float* p; DestWrap(float* q) : p(q) {} };
 
-extern "C" void __cdecl _ReadWriteBarrier(void);
 struct SwapCountsE2 {
     int a, b, c, d, e, f, g, h, i, j, k, l, m;
     float n;
@@ -213,7 +212,6 @@ struct SwapCountsE2 {
 
 #include <string.h>
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 typedef void* (__stdcall* S00e306d0_TlsFn)(unsigned long);
 extern unsigned long DAT_0126835c;
 extern const char str_010eb358[];
@@ -231,9 +229,7 @@ struct S00e306d0_Stream {
         char* p = m_curr;
         if (p < m_kRayEnd) {
             *(const char**)p = str_010eb358;
-            _ReadWriteBarrier();
             unsigned int tb = (unsigned int)__rdtsc();
-            _ReadWriteBarrier();
             *(unsigned int*)(p + 4) = *&tb;
             if (0) memmove(&tb, &tb, 4);
             p += 12;
@@ -245,9 +241,7 @@ struct S00e306d0_Stream {
         char* p = m_curr;
         if (p < m_kRayEnd) {
             *(const char**)p = str_010c41f8;
-            _ReadWriteBarrier();
             unsigned int te = (unsigned int)__rdtsc();
-            _ReadWriteBarrier();
             *(unsigned int*)(p + 4) = *&te;
             if (0) memmove(&te, &te, 4);
             p += 12;
@@ -306,7 +300,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 
 extern "C" unsigned long DAT_0126835c;
-extern "C" void _ReadWriteBarrier();
 
 class hkStackAllocator {public:char* m_pTileTemplate;};
 

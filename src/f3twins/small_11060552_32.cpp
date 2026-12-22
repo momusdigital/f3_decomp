@@ -18,7 +18,7 @@ typedef void (__fastcall *PF_008d5950)(void*);
 struct O_008d5950 { char pad[16]; void* m10; };
 // pdb: bhkWorld::RemoveObject | bhkWorld.obj | fnv360_0822_retail, objrun, low
 // pdb params: apCollision, __formal
-__declspec(noinline) void FUN_008d5950(O_008d5950* p)
+void FUN_008d5950(O_008d5950* p)
 {
     void* t = p->m10;
     if (t) (*(PF_008d5950*)(*(char**)t + 160))(t);

@@ -2427,13 +2427,13 @@ void FUN_00c050b0_cls::Init(int a, unsigned int auiFlags)
     float one = 1.0f;
     m_05 = 1;
     *(volatile int*)&m_68 = 0;
-    *(volatile int*)&m_6c = 0;
-    *(volatile int*)&m_70 = 0;
-    *(volatile int*)&m_74 = 0;
-    *(volatile int*)&m_78 = 0;
-    *(volatile int*)&m_7c = 0;
-    *(volatile int*)&m_80 = 0;
-    *(volatile int*)&m_84 = 0;
+    *(int*)&m_6c = 0;
+    *(int*)&m_70 = 0;
+    *(int*)&m_74 = 0;
+    *(int*)&m_78 = 0;
+    *(int*)&m_7c = 0;
+    *(int*)&m_80 = 0;
+    *(int*)&m_84 = 0;
     m_60 = a;
     m_64 = auiFlags;
     m_68 = (auiFlags & 1) > 0 ? one : zero;
@@ -5142,7 +5142,7 @@ struct BSRenderedTexture : NiRefObject
     NiRenderTargetGroup* GetGroup();
     void IncRefCount()
     {
-        volatile long* p = (volatile long*)&m_uiRefCount;
+        volatile long* p = (long*)&m_uiRefCount;
         InterlockedIncrement(p);
     }
 };
@@ -10003,7 +10003,7 @@ struct P440Shader
     unsigned int unkd4;
     unsigned int unkd8;
     P440Extra* extra;
-    __declspec(noinline) bool FUN_004a2020(int index)
+    bool FUN_004a2020(int index)
     {
         unsigned int word = (unsigned int)index >> 5;
         unsigned int bit = (unsigned int)index % 32;

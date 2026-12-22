@@ -1177,15 +1177,14 @@ unsigned int __cdecl FUN_00e31570(unsigned char a1, unsigned int* a2);
 
 int __cdecl FUN_00e31570(int a, int* c);
 
-extern "C" void _ReadWriteBarrier(void);
 extern int DAT_010eb770;
 
 struct Base_b4888
 {
     unsigned int unk00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile unsigned int m_08;
+    unsigned short m_06;
+    unsigned int m_08;
 
     Base_b4888()
     {
@@ -2015,7 +2014,7 @@ __int64 probe_caller(void)
 typedef __int64 (*probe_fn)(void);
 probe_fn volatile g_keep = probe_caller;
 
-volatile unsigned int g_be_sink_e2f9;
+unsigned int g_be_sink_e2f9;
 
 extern "C" double __cdecl fabs(double);
 struct S00e311f0_V
@@ -2108,7 +2107,7 @@ struct hkBoolX
 
 struct S3b010Links
 {
-    volatile unsigned short unk00;
+    unsigned short unk00;
     int unk04;
     int unk08;
 
@@ -2451,7 +2450,6 @@ struct PlaneVector
 
 }  // namespace fnv_00e2cfe0
 
-extern "C" void _ReadWriteBarrier(void);
 struct Chain
 {
     int unk00;
@@ -2546,9 +2544,7 @@ void __cdecl FUN_00e2b9b0(Chain* chain, Node* source, Manager* manager)
     destination->value = source->value;
     destination->vector.q = source->vector.q;
     int best = source->id;
-    _ReadWriteBarrier();
     destination->id = best;
-    _ReadWriteBarrier();
 
     if (manager->tail != 0)
     {
@@ -2577,13 +2573,11 @@ void __cdecl FUN_00e2b9b0(Chain* chain, Node* source, Manager* manager)
     for (int index = iCount - 1; index >= 0; --index)
     {
         int value = chain->value;
-        _ReadWriteBarrier();
         destination->chainValues[index] = value;
         chain = chain->next;
     }
 }
 
-extern "C" void _ReadWriteBarrier();
 struct PlaneIndex
 {
     unsigned short value;
@@ -3006,7 +3000,6 @@ struct FanBuilder
 #include <xmmintrin.h>
 #include <math.h>
 namespace fnv_00e2d550 {
-extern "C" void _ReadWriteBarrier();
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];

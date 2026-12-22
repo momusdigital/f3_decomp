@@ -103,7 +103,7 @@ struct NiBoolData
 {
     virtual void F0();
     virtual void F1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecrementRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -171,7 +171,7 @@ struct FUN_00a530a0_shell
     int unk00;
     int unk04;
     int unk08;
-    volatile unsigned char unk0c;
+    unsigned char unk0c;
     int unk10;
 
     unsigned char __thiscall FUN_00a530a0(int unused);

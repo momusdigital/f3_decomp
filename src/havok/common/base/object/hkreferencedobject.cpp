@@ -993,12 +993,12 @@ struct E5C4Ref
     }
 };
 
-volatile int S00e3eba0_sink;
-__declspec(noinline) void __fastcall FUN_00c90510(void* self)
+int S00e3eba0_sink;
+void __fastcall FUN_00c90510(void* self)
 {
     S00e3eba0_sink = (int)self;
 }
-__declspec(noinline) void __fastcall FUN_00c905b0(void* self)
+void __fastcall FUN_00c905b0(void* self)
 {
     S00e3eba0_sink = (int)self + 1;
 }

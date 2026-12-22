@@ -3570,7 +3570,7 @@ template <class T, class TAlloc> class NiTArray
     virtual ~NiTArray();
 
     void SetSize(unsigned int uiMaxSize);
-    __declspec(noinline) void SetAt(unsigned int pos, const T& value);
+    void SetAt(unsigned int pos, const T& value);
 
     unsigned int GetSize() const
     {
@@ -3603,7 +3603,7 @@ template <class T, class TAlloc> class NiTArray
     unsigned short m_usGrowBy;
 };
 
-template <class T, class TAlloc> __declspec(noinline) void NiTArray<T, TAlloc>::SetAt(unsigned int pos, const T& value)
+template <class T, class TAlloc> void NiTArray<T, TAlloc>::SetAt(unsigned int pos, const T& value)
 {
     if (pos >= m_usSize)
     {
@@ -4867,7 +4867,7 @@ struct NiObjectArrayRt
     {
         return m_uiSize;
     }
-    __declspec(noinline) __declspec(nothrow) void FUN_00cc1a10(unsigned int uiIndex,
+    __declspec(nothrow) void FUN_00cc1a10(unsigned int uiIndex,
                                                                const NiPointerRt<NiObjectRt>& spRetainedObject)
     {
         m_pBase[uiIndex] = spRetainedObject;
@@ -7403,7 +7403,7 @@ struct S_00ca76b0_Arr
     int unk10;
     unsigned int m_uiGrow;
     void Resize(unsigned int n);
-    __declspec(noinline) void FUN_00ca49a0(unsigned int idx, const S_00ca76b0_Elem& v)
+    void FUN_00ca49a0(unsigned int idx, const S_00ca76b0_Elem& v)
     {
         if (idx >= m_uiSize)
             m_uiSize = idx + 1;

@@ -1,8 +1,6 @@
 // bsshader/tallgrassshaderproperty.cpp: TallGrassShaderProperty, Holder, PointerMap (8 functions)
 #include "f3_common.h"
 #include "tallgrassshaderproperty_decls.h"
-#pragma optimize("", off)
-#pragma optimize("", on)
 // Iterates the grass map, destroys each grass entry, then clears the map and resets two globals.
 // @fnv 0x00b62970
 // pdb: TallGrassShaderProperty::RemoveAllGrass | TallGrassShaderProperty.obj | fnv360_0822_retail, call_gap, low
@@ -403,7 +401,7 @@ struct MapObject
 {
     virtual void slot0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void DecRef()
     {
         if (InterlockedDecrement(&refs) == 0)

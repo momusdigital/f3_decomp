@@ -1284,7 +1284,7 @@ struct ManagedRef
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);
@@ -2093,7 +2093,7 @@ struct S_00b669f0_Ref
 {
     virtual void v0();
     virtual void v1();
-    volatile long m_rc;
+    long m_rc;
     void IncRefCount()
     {
         InterlockedIncrement(&m_rc);
@@ -9089,7 +9089,7 @@ public:
     unsigned hashSize;
     MapEntry2033** table;
     unsigned count;
-    __declspec(noinline) void FUN_0089a5d0(void*& pos, unsigned& key, OwnerBucket*& value) const {
+    void FUN_0089a5d0(void*& pos, unsigned& key, OwnerBucket*& value) const {
         MapEntry2033* item=(MapEntry2033*)pos;
         key=item->key;
         value=item->value;
@@ -11010,7 +11010,7 @@ struct PoolList
     int head, tail;
     unsigned count;
     PoolPtr PopBack();
-    __declspec(noinline) void AddTail(const PoolPtr& p)
+    void AddTail(const PoolPtr& p)
     {
         if (p.ptr)
             head = (int)p.ptr;
@@ -11094,7 +11094,7 @@ struct NativePoolAllocator2137 { unsigned count; NativePoolNode2137* FUN_0042364
 struct NativePoolList2137 {
     NativePoolNode2137* head; NativePoolNode2137* tail; unsigned count;
     PoolPtr FUN_0058b9a0();
-    __declspec(noinline) void FUN_00827100(const PoolPtr& p) {
+    void FUN_00827100(const PoolPtr& p) {
         NativePoolNode2137* node = reinterpret_cast<NativePoolAllocator2137*>(&count)->FUN_00423640();
         PoolTexture* old = node->ptr;
         if (old != p.ptr) {
@@ -12623,7 +12623,7 @@ struct FUN_00b9e7c0_list
 };
 struct FUN_00c1b4a0_holder : FUN_00b9e7c0_list
 {
-    __declspec(noinline) void FUN_00c1b4a0(FencePtr* p);
+    void FUN_00c1b4a0(FencePtr* p);
     __forceinline void Insert(Target051* obj)
     {
         FUN_00c1b4a0(&FencePtr(obj));

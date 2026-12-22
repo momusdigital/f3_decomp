@@ -9,7 +9,7 @@ void* __fastcall FUN_00899f20(void*);
 struct Obj_0089a490 { char pad0[4]; int m4; char pad1[0x34]; int m3c; char pad2[0x14]; };
 struct Arg_0089a490 { char pad[0x1c]; Obj_0089a490* m1c; };
 struct H_0089a490 { void FUN_0089e520(Obj_0089a490*); void FUN_0089a490(Arg_0089a490*); };
-__declspec(noinline) void H_0089a490::FUN_0089a490(Arg_0089a490* a)
+void H_0089a490::FUN_0089a490(Arg_0089a490* a)
 {
     if (a->m1c == 0)
     {

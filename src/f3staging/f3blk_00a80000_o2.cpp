@@ -134,7 +134,7 @@ extern "C" void FUN_00901e90(Q8Str* s, int newCap, int elemSize);
 extern "C" void _ReadWriteBarrier();
 extern "C" void q8_memcpy(void* dst, const void* src, unsigned int n);
 
-static __declspec(noinline) Q8Str* FUN_00a833a0(Q8Obj* obj, Q8Str* out, int arg, char flag)
+static Q8Str* FUN_00a833a0(Q8Obj* obj, Q8Str* out, int arg, char flag)
 {
     Q8MemMgr* mm = (Q8MemMgr*)DAT_00d9b080(DAT_010f3170);
     char* p = (char*)mm->Allocate(1, 0x17);
@@ -180,8 +180,8 @@ static __declspec(noinline) Q8Str* FUN_00a833a0(Q8Obj* obj, Q8Str* out, int arg,
 
 volatile void* g_q8_obj;
 volatile void* g_q8_out;
-volatile int g_q8_arg;
-volatile char g_q8_flag;
+int g_q8_arg;
+char g_q8_flag;
 
 void q8_probe_caller()
 {
@@ -2428,14 +2428,14 @@ struct A82C10_Stream {
     int FUN_00922ff0();
 };
 
-volatile int A82C10_dummy0;
-volatile int A82C10_dummy1;
-volatile int A82C10_dummy2;
-volatile int A82C10_dummy3;
+int A82C10_dummy0;
+int A82C10_dummy1;
+int A82C10_dummy2;
+int A82C10_dummy3;
 volatile A82C10_Stream* A82C10_stream;
-volatile int A82C10_param;
+int A82C10_param;
 
-static __declspec(noinline) void FUN_00a82c10(
+static void FUN_00a82c10(
     int dummy0,
     int dummy1,
     int dummy2,
@@ -3128,7 +3128,7 @@ struct hkBool {
     char m_bool;
     hkBool(bool b) { m_bool = (char)b; }
 };
-static __declspec(noinline) hkBool FUN_00a82b50(int c)
+static hkBool FUN_00a82b50(int c)
 {
     return c == ' ' || c == '\t' || c == '\n' || c == '\r';
 }
@@ -4346,7 +4346,7 @@ void __thiscall Vec8d010::FUN_00a8d010(int first, int second)
 
 // @f3 0x00a80db0 (community match, verified in this file)
 namespace f3m_00a80db0 {
-static __declspec(noinline) char* FUN_00a80db0(char* p)
+static char* FUN_00a80db0(char* p)
 {
     while (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
         p++;
@@ -4383,7 +4383,7 @@ namespace f3m_00a83270 {
 struct Reader83270 {
     int __thiscall FUN_00922ff0();
 };
-static __declspec(noinline) void FUN_00a82c10(Reader83270* reader, char* text)
+static void FUN_00a82c10(Reader83270* reader, char* text)
 {
     for (;;) {
         int c = reader->FUN_00922ff0();
@@ -4450,7 +4450,7 @@ struct Array_a805a0
 
 void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
 
-static __declspec(noinline) void FUN_00a805a0(Array_a805a0* a, int count, const int* src, int value)
+static void FUN_00a805a0(Array_a805a0* a, int count, const int* src, int value)
 {
     int oldSize = a->m_size;
     int newSize = oldSize + count;
@@ -4698,7 +4698,7 @@ FUN_00a81370::FUN_00a81370()
 
 // @f3 0x00a80d90 (community match, verified in this file)
 namespace f3m_00a80d90 {
-static __declspec(noinline) char* FUN_00a80d90(char* result, char c)
+static char* FUN_00a80d90(char* result, char c)
 {
     if (c == ' ' || c == '\t' || c == '\n' || c == '\r')
         c = 1;
@@ -4707,7 +4707,7 @@ static __declspec(noinline) char* FUN_00a80d90(char* result, char c)
     *result = c;
     return result;
 }
-volatile char input_a80d90;
+char input_a80d90;
 char* volatile output_a80d90;
 void caller_a80d90()
 {
@@ -4726,7 +4726,7 @@ struct Buffer83310 {
 };
 void __cdecl FUN_009234e0(void* dst, const void* src, unsigned int size);
 void __cdecl FUN_00901f10(Entries83310* entries, int stride);
-static __declspec(noinline) int FUN_00a83310(Entries83310* entries, int key, Text83310* str, Buffer83310* buffer)
+static int FUN_00a83310(Entries83310* entries, int key, Text83310* str, Buffer83310* buffer)
 {
     int length = str->length;
     if (length - 1 == 1 && str->data[0] == 0)
@@ -4748,8 +4748,8 @@ static __declspec(noinline) int FUN_00a83310(Entries83310* entries, int key, Tex
 Entries83310* volatile inputEntries83310;
 Text83310* volatile inputText83310;
 Buffer83310* volatile inputBuffer83310;
-volatile int inputKey83310;
-volatile int output83310;
+int inputKey83310;
+int output83310;
 void caller83310() {
     output83310 = FUN_00a83310(inputEntries83310, inputKey83310, inputText83310, inputBuffer83310);
 }
@@ -4855,7 +4855,7 @@ struct Parser34 {
     void Skip(void* stream);
 };
 
-static __declspec(noinline) void FUN_00a82b80(Parser34* parser, void* stream) {
+static void FUN_00a82b80(Parser34* parser, void* stream) {
     int depth = 1;
     Token34* token = 0;
     int seen = 0;
@@ -5472,7 +5472,7 @@ using namespace b1821;
 
 
 
-static __declspec(noinline) int FUN_00a82e90(void* addr, XIstream* is, int type)
+static int FUN_00a82e90(void* addr, XIstream* is, int type)
 {
     float* f = (float*)addr;
     switch (type) {
@@ -5532,10 +5532,10 @@ static __declspec(noinline) int FUN_00a82e90(void* addr, XIstream* is, int type)
     return is->FUN_00a49c20() ? 0 : 1;
 }
 
-volatile int g_b1821_type;
+int g_b1821_type;
 void* volatile g_b1821_addr;
 XIstream* volatile g_b1821_is;
-volatile int g_b1821_out;
+int g_b1821_out;
 
 void b1821_caller()
 {
@@ -5557,7 +5557,7 @@ struct Reader {
 
 
 // pdb: hkXmlLexAnalyzer::_lexQuotedString | hkXmlLexAnalyzer.obj | tesv_win, objrun_open, low
-static __declspec(noinline) void FUN_00a80f00(int count, Reader* self, char* buf, int arg, Holder* h) {
+static void FUN_00a80f00(int count, Reader* self, char* buf, int arg, Holder* h) {
     int i;
     for (i = 0; ; i = 0) {
         if (count > 0) { do { if (buf[i] == '>') break; i++; } while (i < count); }
@@ -5569,7 +5569,7 @@ static __declspec(noinline) void FUN_00a80f00(int count, Reader* self, char* buf
     }
 }
 
-volatile int g_c; volatile char* g_b; volatile Reader* g_r; volatile int g_a; volatile Holder* g_h;
+int g_c; volatile char* g_b; volatile Reader* g_r; int g_a; volatile Holder* g_h;
 void caller_of_FUN_00a80f00() {
     FUN_00a80f00(g_c, (Reader*)g_r, (char*)g_b, g_a, (Holder*)g_h);
 }
@@ -5629,7 +5629,7 @@ struct Reader {
 };
 
 // pdb: hkXmlLexAnalyzer::_lexIdentifier | hkXmlLexAnalyzer.obj | tesv_win, objrun_open, low
-static __declspec(noinline) void FUN_00a80f70(int count, Reader* self, char* buf, int arg, Holder* h) {
+static void FUN_00a80f70(int count, Reader* self, char* buf, int arg, Holder* h) {
     int i;
     for (i = 0; ; i = 0) {
         if (count > 0) { do { if (buf[i] == '<') break; i++; } while (i < count); }
@@ -5641,7 +5641,7 @@ static __declspec(noinline) void FUN_00a80f70(int count, Reader* self, char* buf
     }
 }
 
-volatile int g_c; volatile char* g_b; volatile Reader* g_r; volatile int g_a; volatile Holder* g_h;
+int g_c; volatile char* g_b; volatile Reader* g_r; int g_a; volatile Holder* g_h;
 void caller_of_FUN_00a80f70() {
     FUN_00a80f70(g_c, (Reader*)g_r, (char*)g_b, g_a, (Holder*)g_h);
 }
@@ -5656,7 +5656,7 @@ struct Entry_a80600 { const void* key; int value; };
 struct Array_a80600 { Entry_a80600* m_data; int m_size; int m_capacityAndFlags; };
 void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
 
-static __declspec(noinline) void FUN_00a80600(Array_a80600* a, int count, const Entry_a80600* src)
+static void FUN_00a80600(Array_a80600* a, int count, const Entry_a80600* src)
 {
     int n = count;
     int oldSize = a->m_size;
@@ -5707,7 +5707,7 @@ struct A832B0_Owner
 
 int __cdecl hkString_strCmp(int a, int b);
 
-static __declspec(noinline) int FUN_00a832b0(A832B0_Owner* owner, A832B0_Obj* item, A832B0_Obj* other)
+static int FUN_00a832b0(A832B0_Owner* owner, A832B0_Obj* item, A832B0_Obj* other)
 {
     int result = 0;
     A832B0_Obj* found = 0;
@@ -5730,7 +5730,7 @@ static __declspec(noinline) int FUN_00a832b0(A832B0_Owner* owner, A832B0_Obj* it
     return result;
 }
 
-volatile int g_o; volatile int g_i; volatile int g_x; volatile int g_out;
+int g_o; int g_i; int g_x; int g_out;
 void caller_of_FUN_00a832b0()
 {
     g_out = FUN_00a832b0((A832B0_Owner*)g_o, (A832B0_Obj*)g_i, (A832B0_Obj*)g_x);
@@ -6179,7 +6179,7 @@ struct S00a8d1f0_Node {
     static void operator delete(void*) {}
 };
 
-static __declspec(noinline) bool FUN_00a8c2f0(const char* name, int* index, S00a8d1f0_Node* owner)
+static bool FUN_00a8c2f0(const char* name, int* index, S00a8d1f0_Node* owner)
 {
     if (*index < owner->children.m_size &&
         hkString_strCmp(owner->children.m_data[*index]->name, name) == 0)
@@ -6454,7 +6454,7 @@ struct Stream
     virtual void v20();
 };
 // pdb: hkXmlLexAnalyzer::_lexComment | hkXmlLexAnalyzer.obj | tesv_win, uconst, low
-static __declspec(noinline) void FUN_00a80dd0(Stream* s, char* buf, int size, int n)
+static void FUN_00a80dd0(Stream* s, char* buf, int size, int n)
 {
     const char end[] = "-->";
     int i = 0;
@@ -6488,7 +6488,7 @@ static __declspec(noinline) void FUN_00a80dd0(Stream* s, char* buf, int size, in
         i = 0;
     }
 }
-volatile int g_in_a80dd0;
+int g_in_a80dd0;
 void caller_of_FUN_00a80dd0()
 {
     FUN_00a80dd0((Stream*)g_in_a80dd0, (char*)g_in_a80dd0, g_in_a80dd0, g_in_a80dd0);
@@ -6620,7 +6620,7 @@ namespace f3m_00a80550 {
 namespace f3m_00a80550 {
 struct HkClass { int FUN_009b0760() throw(); };
 int __cdecl FUN_00a808a0(void* obj, const HkClass* cls, void* ctx);
-static __declspec(noinline) int FUN_00a80550(char* p, HkClass* cls, void* ctx, int count)
+static int FUN_00a80550(char* p, HkClass* cls, void* ctx, int count)
 {
     int stride = cls->FUN_009b0760();
     for (int i = 0; i < count; ++i) {
@@ -6629,7 +6629,7 @@ static __declspec(noinline) int FUN_00a80550(char* p, HkClass* cls, void* ctx, i
     }
     return 0;
 }
-volatile int g_cnt; void* volatile g_p; HkClass* volatile g_cls; void* volatile g_ctx;
+int g_cnt; void* volatile g_p; HkClass* volatile g_cls; void* volatile g_ctx;
 int Caller_00a80550() { return FUN_00a80550((char*)g_p, g_cls, g_ctx, g_cnt); }
 }
 }   // namespace f3m_00a80550
@@ -6808,7 +6808,7 @@ typedef f3m_00a805a0::f3m_00a805a0::Array_a805a0 PointerArray;
 
 int __cdecl FUN_00a808a0(const void* object, const hkClass& klass, PointerArray& pointers);
 
-static __declspec(noinline) void addVariants(const hkVariant* v, int count, PointerArray* a)
+static void addVariants(const hkVariant* v, int count, PointerArray* a)
 {
     int oldSize = a->m_size;
     int newSize = oldSize + count;
@@ -6827,7 +6827,7 @@ static __declspec(noinline) void addVariants(const hkVariant* v, int count, Poin
     }
 }
 
-static __declspec(noinline) int addStructs(const void* data, const hkClass& klass, PointerArray& pointers, int count)
+static int addStructs(const void* data, const hkClass& klass, PointerArray& pointers, int count)
 {
     int size = klass.getObjectSize();
     const char* p = static_cast<const char*>(data);
@@ -7252,7 +7252,7 @@ struct KNode {
 };
 struct KRes { char unk00; int unk04, unk08, unk0c, unk10; };
 
-static __declspec(noinline) int FUN_00a882d0(KTbl* tree, KObj* source, KIntVec* refs, KObj* destination)
+static int FUN_00a882d0(KTbl* tree, KObj* source, KIntVec* refs, KObj* destination)
 {
     int padding = (-source->unk0c) & 3;
     if (!tree->unk1c)
@@ -7535,7 +7535,6 @@ void Caller00a81460(ObjectArray<Attribute>& attributes)
 }   // namespace f3m_00a81460
 
 // @f3 0x00a83480 (community match, verified in this file)
-#pragma intrinsic(_ReadWriteBarrier)
 extern unsigned int DAT_010f3170;
 namespace f3m_00a83480 {
 extern "C" void _ReadWriteBarrier(void);
@@ -7647,7 +7646,6 @@ struct BufWrap {
     __forceinline void* allocPtr(int size, int align) throw() {
         int off = FUN_00a84d20(size, align);
         char* base = m_state->m_data;
-        _ReadWriteBarrier();
         return base + off;
     }
 };
@@ -7765,7 +7763,7 @@ HkString* __cdecl get_s();
 BufWrap* __cdecl get_w();
 Reloc* __cdecl get_r();
 volatile HkClassMember* g_member;
-volatile int g_res;
+int g_res;
 
 void probe_caller_00a83480()
 {
@@ -7819,7 +7817,7 @@ struct FUN_00a8d060 {
     static void operator delete(void*) {}
 };
 // pdb: createNewNode | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: hkVersionPatchManager::findLastPatchIndexForUid)
-static __declspec(noinline) FUN_00a8d060* FUN_00a8d160(FUN_00a8d060* parent, const char* name, int extra, bool findExisting)
+static FUN_00a8d060* FUN_00a8d160(FUN_00a8d060* parent, const char* name, int extra, bool findExisting)
 {
     if (findExisting)
     {
@@ -7943,7 +7941,7 @@ void FUN_00901e90(FloatArray* array, int capacity, int elementSize);
 // getTimerLimits lives in the same source file as FUN_00a8db20, so its body was visible there. This is a short
 // stand-in (the real body is matched elsewhere): what matters to the caller is that it only writes through `range`
 // (so the caller keeps range on the x87 stack later) and hands `arr` on to the array reserve FUN_00901e90.
-__declspec(noinline) void FUN_00a8d760(NodeArray& nodes, Layout* lay, EntryList* list, float* range, FloatArray* arr)
+void FUN_00a8d760(NodeArray& nodes, Layout* lay, EntryList* list, float* range, FloatArray* arr)
 {
     if (arr->size < lay->pages)
         FUN_00901e90(arr, lay->pages, 4);
@@ -7955,7 +7953,7 @@ __declspec(noinline) void FUN_00a8d760(NodeArray& nodes, Layout* lay, EntryList*
 }
 void FUN_00923500(void* dest, int value, unsigned int bytes);
 
-static __declspec(noinline) void FUN_00a8be00(int digit, int width, int* dest)
+static void FUN_00a8be00(int digit, int width, int* dest)
 {
     const unsigned int* glyph = DAT_010661dc[digit];
     for (int shift = 0; shift < 32; shift += 4) {
@@ -7970,7 +7968,7 @@ static __declspec(noinline) void FUN_00a8be00(int digit, int width, int* dest)
     }
 }
 
-static __declspec(noinline) void FUN_00a8be50(int frame, int* dest, int width)
+static void FUN_00a8be50(int frame, int* dest, int width)
 {
     for (int div = 1000; div >= 1; div /= 10) {
         FUN_00a8be00(frame / div % 10, width, dest);
@@ -7978,7 +7976,7 @@ static __declspec(noinline) void FUN_00a8be50(int frame, int* dest, int width)
     }
 }
 
-static __declspec(noinline) void FUN_00a8d560(Info* info, int frame, ChildArray* children, int* row, int spacing,
+static void FUN_00a8d560(Info* info, int frame, ChildArray* children, int* row, int spacing,
     unsigned int* colors, int width, int drawWidth, float range, float start, Map12& timers)
 {
     Map12 local;
@@ -8853,10 +8851,10 @@ struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
   int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkb0; int FUN_00959f80() throw(); int FUN_0095a000() throw(); int FUN_0095a020() throw(); int m(); };
 
 volatile void* g_00a80530_in;
-volatile int g_00a80530_out;
+int g_00a80530_out;
 
 // pdb: getNumElementsInMember | hkDataObjectUtil.obj | fnv360_0822_retail, caller_sim, low
-static __declspec(noinline) int FUN_00a80530(Obj* o)
+static int FUN_00a80530(Obj* o)
 {
     if (o->m())
         return o->m();
@@ -8887,7 +8885,7 @@ struct RecBox
 int __cdecl hkString_strCmp(const char* a, const char* b);
 
 // pdb: hkFindChildByName | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_gap_sim, low
-static __declspec(noinline) RecEntry* FUN_00a8c7a0(RecBox* box, const char* name, bool abFallbackToFirst)
+static RecEntry* FUN_00a8c7a0(RecBox* box, const char* name, bool abFallbackToFirst)
 {
     int i = 0;
     while (i < box->unk34)
@@ -8904,7 +8902,7 @@ static __declspec(noinline) RecEntry* FUN_00a8c7a0(RecBox* box, const char* name
 
 RecBox* volatile g_box;
 const char* volatile g_name;
-volatile bool g_fallback;
+bool g_fallback;
 RecEntry* volatile g_result;
 void Caller00a8c7a0()
 {

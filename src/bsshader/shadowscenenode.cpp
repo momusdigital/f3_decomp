@@ -5049,7 +5049,6 @@ bool __cdecl ShadowSceneNode_UpdateQueuedObjectLightingStart(Obj5* obj, S5_C* ap
 }
 
 namespace fnv_00b5ddf0 {
-extern "C" void _ReadWriteBarrier();
 struct ArrOps
 {
     void FUN_00cb9930(unsigned*, unsigned*, unsigned);
@@ -5109,7 +5108,6 @@ struct LocalArray
             if (n <= capacity / 4)
                 goto slow;
         }
-        _ReadWriteBarrier();
         ((ArrOps*)this)->FUN_00cb9930((unsigned*)(data + i), (unsigned*)(data + i + 1), n - i - 1);
     done:
         --count;
@@ -6281,7 +6279,7 @@ template <class T> class SSListItem
 template <class T> class SSPointerList
 {
   public:
-    __declspec(noinline) void FUN_00a5a310(const T& element)
+    void FUN_00a5a310(const T& element)
     {
         SSListItem<T>* pkNode = new SSListItem<T>;
         pkNode->m_element = element;
@@ -7059,7 +7057,7 @@ struct Node2844 {Node2844* next; Node2844* prev; S00b5d9f0_Obj* object;};
 struct Alloc2844 {unsigned count; Node2844* FUN_00423640();};
 struct List2844 {
  Node2844* head; Node2844* tail; Alloc2844 alloc;
- __declspec(noinline) void FUN_00827100(const Temp2844& item) {
+ void FUN_00827100(const Temp2844& item) {
   Node2844* node=alloc.FUN_00423640();
   S00b5d9f0_Obj* old=node->object;
   if(old!=item.object) {
@@ -7087,7 +7085,6 @@ void S00b5d9f0_Owner::FUN_00b5d9f0(S00b5d9f0_Obj* obj,unsigned char flag) {
 
 
 namespace fnv_00b5e870 {
-extern "C" void _ReadWriteBarrier();
 
 void* operator new(unsigned int, void* p)
 {
@@ -7293,7 +7290,6 @@ struct FirstOwner
     ~FirstOwner()
     {
         Item* p = m_pObject;
-        _ReadWriteBarrier();
         if (p)
             p->DecRefCount();
     }
@@ -7327,7 +7323,7 @@ class List_b9fcc0
 
     RefPtr_b9fcc0 FUN_00b9fcc0(const FirstOwner& r);
 
-    __declspec(noinline) RefPtr_b9fcc0 FUN_00b9efa0(void*& p);
+    RefPtr_b9fcc0 FUN_00b9efa0(void*& p);
     RefPtr_b9fcc0 PopFront();
     RefPtr_b9fcc0 PopBack();
     void ReleaseRefCountedNode(Node* node);
@@ -8217,7 +8213,7 @@ class Self
 
     int m_1e0;
 
-    __declspec(noinline) void RemoveLightFromNode(RefPtr_b9fcc0& a, void*& b);
+    void RemoveLightFromNode(RefPtr_b9fcc0& a, void*& b);
 
     void FUN_00b5d270(Item* item);
 
@@ -8226,7 +8222,7 @@ class Self
     unsigned int FUN_00b5e870(ParamObj* arg);
 };
 
-__declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
+RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
 {
     Node* node = static_cast<Node*>(p);
     if (node == m_pFirstNode)
@@ -8252,7 +8248,7 @@ __declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
     return item;
 }
 
-__declspec(noinline) void Self::RemoveLightFromNode(RefPtr_b9fcc0& value, void*& position)
+void Self::RemoveLightFromNode(RefPtr_b9fcc0& value, void*& position)
 {
     LightContext* context = reinterpret_cast<LightContext*>(m_1e0);
     Item* item = value;
@@ -10571,7 +10567,7 @@ struct BlendOwner
     int unkd8;
     int unkdc;
     BlendLight* mainLight;
-    __declspec(noinline) BlendLight* GetListItemAt(unsigned index);
+    BlendLight* GetListItemAt(unsigned index);
     unsigned FUN_00b5bca0(const NiPoint3& point, const NiPoint3& normal, NiPoint3& result);
 };
 __declspec(noinline) BlendLight* BlendOwner::GetListItemAt(unsigned index)

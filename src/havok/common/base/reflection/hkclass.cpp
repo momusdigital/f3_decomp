@@ -662,7 +662,7 @@ class ResultPtr
 // Follows parent links, updating lastNode, then writes whether lastNode->unk0c is non-zero through out.p.
 // @fnv 0x00d470f0
 // pdb: hkClass::hasVtable | hkClass.obj | fnv360_0822_retail, call_dedup, low
-static __declspec(noinline) char* __stdcall GetLastNodeFlag(ZN0d46d50* apStartNode, ZN0d46d50* lastNode, ResultPtr out)
+static char* __stdcall GetLastNodeFlag(ZN0d46d50* apStartNode, ZN0d46d50* lastNode, ResultPtr out)
 {
     ZN0d46d50* next = FUN_00d46d50(apStartNode);
     while (next)

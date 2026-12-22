@@ -2491,9 +2491,7 @@ FUN_0097a450::FUN_0097a450() {
     kind=2;
     damping=1.0f;
     tau=DAT_00de20b0;
-    _ReadWriteBarrier();
     velocityClamp=clamp.v;
-    _ReadWriteBarrier();
     table=DAT_00e7cf44;
 }
 }
@@ -2586,7 +2584,7 @@ struct Obj97 {
 };
 
 // pdb: scaleMassProperties | hkInertiaTensorComputer.obj | tesv_win, call_gap, low
-static __declspec(noinline) void FUN_009717b0(Obj97* obj, float scale)
+static void FUN_009717b0(Obj97* obj, float scale)
 {
     obj->unk04 *= scale;
     obj->sub20.FUN_0096cd10(scale);
@@ -3774,7 +3772,7 @@ struct Q3Other {
     int unk160, unk164, unk168, unk16c, unk170, unk174, unk178, unk17c;
     float unk180;
 };
-static __declspec(noinline) float FUN_0097e3f0(const Q3Vec& a, const Q3Vec& b)
+static float FUN_0097e3f0(const Q3Vec& a, const Q3Vec& b)
 {
     Q3Vec d;
     d.x = a.x - b.x;
@@ -4677,7 +4675,7 @@ struct FNV0097f560Object {
 };
 
 // pdb: setRotationAroundCentreOfMass | hkpSimulation.obj | fnv360_0822_debug, objrun + skyrim(objrun), high
-static __declspec(noinline) void setRotationAroundCentreOfMass(FNV0097f560Object* obj, int value) {
+static void setRotationAroundCentreOfMass(FNV0097f560Object* obj, int value) {
     FNV0097f560Xform* t = &obj->xform;
     t->hkRotation_set(value);
     float x = obj->pt.x;
@@ -4693,7 +4691,7 @@ static __declspec(noinline) void setRotationAroundCentreOfMass(FNV0097f560Object
     t->trans.w = obj->pos.w - DAT_00db38b0;
 }
 
-volatile int g_in0097f560;
+int g_in0097f560;
 FNV0097f560Object* volatile g_obj0097f560;
 void caller_of_FUN_0097f560() { setRotationAroundCentreOfMass(g_obj0097f560, g_in0097f560); }
 }   // namespace f3m_0097f560
@@ -4756,9 +4754,9 @@ void __cdecl FUN_00971fc0(const Vector* points, int count, Vector* center, Vecto
     {
         const double half = 0.5;
         center->x = (float)(high.x * half + low.x * half);
-        const double minY = *(volatile float*)&low.y;
+        const double minY = *(float*)&low.y;
         const double minYHalf = minY * half;
-        center->y = (float)(minYHalf + *(volatile float*)&high.y * half);
+        center->y = (float)(minYHalf + *(float*)&high.y * half);
         center->z = (float)(high.z * half + low.z * half);
         center->w = (float)(high.w * half + low.w * half);
         span->x = high.x - low.x;
@@ -6960,7 +6958,7 @@ struct Q3Other
     float unk180;
 };
 
-static __declspec(noinline) float FUN_0097e3f0(const Q3Vec& a, const Q3Vec& b)
+static float FUN_0097e3f0(const Q3Vec& a, const Q3Vec& b)
 {
     Q3Vec d;
     d.x = a.x - b.x;
@@ -14511,7 +14509,7 @@ struct RootCdPoint
     int unk38;
 
     RootCdPoint() {}
-    __declspec(noinline) RootCdPoint& FUN_00568710(const RootCdPoint& other)   // operator=
+    RootCdPoint& FUN_00568710(const RootCdPoint& other)   // operator=
     {
         m_contact.m_position = other.m_contact.m_position;
         m_contact.m_separatingNormal = other.m_contact.m_separatingNormal;

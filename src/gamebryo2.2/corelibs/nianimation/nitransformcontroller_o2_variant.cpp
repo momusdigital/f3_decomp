@@ -13,7 +13,7 @@ struct RefObj
 {
     virtual void vf0();
     virtual void vf4();
-    volatile long refCount;
+    long refCount;
 };
 void __fastcall FUN_00a6d290(void*);
 struct Unknown

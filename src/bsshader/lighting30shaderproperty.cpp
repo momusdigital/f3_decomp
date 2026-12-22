@@ -41,9 +41,9 @@ struct ObjectWithFloats
     long m_18;
     volatile float m_1c;
     volatile float m_20;
-    volatile float m_24;
-    volatile float m_28;
-    volatile float m_2c;
+    float m_24;
+    float m_28;
+    float m_2c;
     volatile float m_30;
     volatile int m_34;
     float m_38;

@@ -198,7 +198,7 @@ struct DD9D70StringArray
 
 // @fnv 0x00dd9d70
 // pdb: _getGeometryByteSize | hkServerDebugDisplayHandler.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) int FUN_00dd9d70(const DD9D70StringArray& strings)
+static int FUN_00dd9d70(const DD9D70StringArray& strings)
 {
     int size = 4;
     for (int i = 0; i < strings.m_iElementCount; i++)

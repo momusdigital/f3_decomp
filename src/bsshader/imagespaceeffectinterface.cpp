@@ -222,7 +222,7 @@ template <class T> struct PipboyArray
 
     void FUN_00a90180(unsigned int uiSize);
 
-    __declspec(noinline) void FUN_00ba3aa0(unsigned int uiIndex, T const& kElem)
+    void FUN_00ba3aa0(unsigned int uiIndex, T const& kElem)
     {
         if (uiIndex >= m_usSize)
         {

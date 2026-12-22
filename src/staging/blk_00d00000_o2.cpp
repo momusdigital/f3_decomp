@@ -143,7 +143,7 @@ void FUN_00d07910_cls::hkpPhantom_firePhantomDeleted() {
 // File-static helper with a compiler-chosen register convention.
 // @fnv 0x00d10ab0
 // pdb: add1SaturateAndSetLowBit | hkp3AxisSweep.obj | tesv_win, objrun_open, low
-static __declspec(noinline) unsigned int FUN_00d10ab0(unsigned int uiValue)
+static unsigned int FUN_00d10ab0(unsigned int uiValue)
 {
     if (uiValue != 0xffff)
         uiValue++;
@@ -688,7 +688,6 @@ struct DispatchContext
     int unkec;
     DispatchEntry handlers[256];
 };
-extern "C" void _ReadWriteBarrier(void);
 
 struct D10E90Obj
 {
@@ -697,7 +696,7 @@ struct D10E90Obj
 
 // @fnv 0x00d10e90
 // pdb: getEpValue | hkp3AxisSweep.obj | tesv_win, objrun_sim, low
-static __declspec(noinline) unsigned short FUN_00d10e90(D10E90Obj* obj)
+static unsigned short FUN_00d10e90(D10E90Obj* obj)
 {
     return obj->unk00;
 }
@@ -736,7 +735,6 @@ int* MyClass::GetField20()
 extern __m128 DAT_011b3810;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" void _ReadWriteBarrier(void);
 
 struct __declspec(align(16)) Vec4
 {
@@ -755,14 +753,12 @@ struct FUN_00d1ba90
 FUN_00d1ba90::~FUN_00d1ba90()
 {}
 
-extern "C" void _ReadWriteBarrier();
 struct D01B40_Sub
 {
     virtual void v00();
     virtual int GetValueV();
     int GetValue()
     {
-        _ReadWriteBarrier();
         return GetValueV();
     }
 };
@@ -787,7 +783,6 @@ extern "C"
 }
 
 extern __m128 DAT_011b3810;
-extern "C" void _ReadWriteBarrier(void);
 
 void __cdecl ResizeAudioStream(void* allocator, void* arr, int elemSize);
 

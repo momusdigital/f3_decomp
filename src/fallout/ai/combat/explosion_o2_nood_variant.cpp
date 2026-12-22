@@ -1981,7 +1981,7 @@ struct Map {
     virtual bool Equal(LiquidTarget*,LiquidTarget*);
     unsigned bucketCount;
     MapEntry** buckets;
-    __declspec(noinline) bool __thiscall FUN_00bea7b0(LiquidTarget* key, Node*& out) {
+    bool __thiscall FUN_00bea7b0(LiquidTarget* key, Node*& out) {
         unsigned index=Hash(key);
         for(MapEntry* item=buckets[index];item;item=item->next) {
             if(Equal(key,item->key)) {out=item->value;return true;}

@@ -16,7 +16,7 @@ struct S00dcc240_Stream
     virtual void Restore();
 };
 // pdb: eatWhiteSpace | hkIStream.obj | fnv360_0822_retail, call_seq, high (was: SkipWhitespace)
-static __declspec(noinline) void eatWhiteSpace(S00dcc240_Stream* stream)
+static void eatWhiteSpace(S00dcc240_Stream* stream)
 {
     int storage[16];
     char* buffer = (char*)storage;
@@ -48,7 +48,7 @@ static __declspec(noinline) void eatWhiteSpace(S00dcc240_Stream* stream)
 // Skips whitespace, then parses an optional sign and a decimal, octal, or hexadecimal integer from the stream, storing the sign in negative.
 // @fnv 0x00dcc240
 // pdb: readInteger64 | hkIStream.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) unsigned __int64 readInteger64(S00dcc240_Stream* stream, bool* negative)
+static unsigned __int64 readInteger64(S00dcc240_Stream* stream, bool* negative)
 {
     int storage[64];
 

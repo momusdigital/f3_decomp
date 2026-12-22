@@ -554,8 +554,7 @@ inline void TimerBeginObj(const char* name, const char* obj)
     {
         p->name = name;
         p->obj = obj;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         p->ticks = t;
         ms->m_kRayEnd = (char*)(p + 1);
     }

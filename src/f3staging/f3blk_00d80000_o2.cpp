@@ -3038,7 +3038,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct MyRef {
     virtual ~MyRef();
     int unk04;
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount();
 };
 extern MyRef* DAT_010744b8;
@@ -3092,7 +3092,7 @@ void FUN_00d9a0c0() {
 namespace f3m_d98720 {
 struct RefCounter {
     int count;
-    void Dec() { *(volatile int*)&count -= 1; }
+    void Dec() { *(int*)&count -= 1; }
     bool IsZero() const { return count == 0; }
 };
 
@@ -5028,7 +5028,7 @@ void __cdecl FUN_00d8fea0() { DAT_00f622dc.FUN_00403170(); }
 namespace f3m_00d903f0 {
 struct Unknown { void FUN_00403170(); };
 extern Unknown DAT_00f626e4;
-void __declspec(noinline) __cdecl FUN_00d903f0() {
+void __cdecl FUN_00d903f0() {
     DAT_00f626e4.FUN_00403170();
 }
 }
@@ -34737,7 +34737,7 @@ void __cdecl FUN_00d854d0()
 // @f3 0x00d89840 (community match, verified in this file)
 namespace f3m_00d89840 {
 void __fastcall FUN_00403170(void *p);
-void __declspec(noinline) __cdecl FUN_00d89840() {
+void __cdecl FUN_00d89840() {
     FUN_00403170((void *)0xf4e3ec);
 }
 }   // namespace f3m_00d89840

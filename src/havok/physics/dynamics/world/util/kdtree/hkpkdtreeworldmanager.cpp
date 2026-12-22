@@ -469,7 +469,7 @@ struct __declspec(align(16)) S00d0a560_Frame
 {
     int unk10;
     int unk14;
-    volatile unsigned int tk;
+    unsigned int tk;
     FUN_00d9e000_Obj l1c;
     FUN_00d9e000_Obj s24;
     S00d0a560_S30 s30;

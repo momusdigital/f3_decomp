@@ -193,7 +193,7 @@ static __forceinline void MarkSharedEdge(hkBool& result, hkBool* seen)
     *seen = true;
 }
 
-__declspec(noinline) hkBool FUN_00a8a550(const HullFace* p, const HullFace* q, hkBool* f0, hkBool* f1, hkBool* f2)
+hkBool FUN_00a8a550(const HullFace* p, const HullFace* q, hkBool* f0, hkBool* f1, hkBool* f2)
 {
     hkBool result = true;
     int pa = *p->m_a;
@@ -1285,7 +1285,7 @@ extern const hkReal DAT_00de731c;
 extern hkVector4 DAT_010f3370[3];
 
 // Tests one direction: support points of both shapes, keeps the direction with the largest separation.
-static __declspec(noinline) void FUN_00a99b30(const ConvexShape* shapeA, const ConvexShape* shapeB, const hkTransform& aTb,
+static void FUN_00a99b30(const ConvexShape* shapeA, const ConvexShape* shapeB, const hkTransform& aTb,
                                               const hkVector4& direction, SampleResult& result)
 {
     hkVector4 negDir;

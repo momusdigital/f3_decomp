@@ -173,7 +173,7 @@ struct AgentFuncsD3D {
     bool m_bA;
     bool m_bB;
 };
-static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
+static void InitFuncsB(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateRetObj;
     pkFuncs->m_pfnB = FUN_00d3d3e0;
@@ -182,7 +182,7 @@ static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
     pkFuncs->m_bA = false;
     pkFuncs->m_bB = false;
 }
-static __declspec(noinline) void InitFuncsA(AgentFuncsD3D* pkFuncs)
+static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateTargetAgent;
     pkFuncs->m_pfnB = QueryD3DCollector;
@@ -954,11 +954,10 @@ public:
     int r18_08;
 };
 static __forceinline int maxSize(int minimum, int value) {
-    _ReadWriteBarrier();
     return value <= minimum ? minimum : value;
 }
 int FUN_00d365d0(A1Rec* a1, int a2, int a3, int a4, int a5);
-__declspec(noinline) void __cdecl hkpListAgent_initAgentFunc(void* apObject);
+void __cdecl hkpListAgent_initAgentFunc(void* apObject);
 
 #include <xmmintrin.h>
 

@@ -2492,7 +2492,7 @@ struct RefObject
 {
     virtual void Virtual0();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -2673,7 +2673,7 @@ struct A33950RefObject
 {
     virtual void Unused();
     virtual void Release();
-    volatile long refCount;
+    long refCount;
 };
 
 struct A33950BinaryInput
@@ -5129,7 +5129,6 @@ void __cdecl ConvertOldSequence(OldSequence* pkOld, SeqPtr<NewSequence>& spOut) 
     spOut = spSeq;
 }
 
-extern "C" void _ReadWriteBarrier(void);
 struct S00a32fa0_Ctl
 {
     virtual void V00();
@@ -5226,7 +5225,6 @@ struct S00a32fa0_SP
     void Drop()
     {
         RefObj* old = m_p;
-        _ReadWriteBarrier();
         if (old && InterlockedDecrement(&old->m_iObjectReferenceCount) == 0)
             old->Release();
     }
@@ -5275,7 +5273,6 @@ void S00a32fa0_Seq::FUN_00a32fa0(S00a32fa0_Seq* destination, int, int, bool remo
             S00a32fa0_SP object = {0};
             ((S00a32fa0_Arr*)destination)->AssignInterpolatorRef(i, &object.m_p);
             object.Drop();
-            _ReadWriteBarrier();
         }
     }
     if (cycleType == 2 || cycleType == 0)

@@ -29,7 +29,6 @@ extern "C" __m128 _mm_mul_ps(__m128, __m128);
 
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, int);
 
-extern "C" void _ReadWriteBarrier();
 
 struct __declspec(align(16)) Ray
 {
@@ -128,7 +127,7 @@ static __declspec(noinline) void* castRayInternal(RayCtx* outB, RayCtx* in, hkVe
     return outB;
 }
 
-static __declspec(noinline) int FUN_00d2a610(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r, RayCtx* in,
+static int FUN_00d2a610(hkVector4* spheres, RayCtx* keyB, RayCtx* keyA, void* r, RayCtx* in,
                                              void* extra)
 {
     s00d2ab90_addr[4] = (void*)&spheres;
@@ -171,7 +170,6 @@ char* S00d2ab90_Shape::FUN_00d2ab90(char* ok, RayCtx* in, void* p3)
 
 #include <math.h>
 
-extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern "C" __m128 _mm_add_ss(__m128, __m128);
@@ -254,7 +252,7 @@ static __forceinline float TwiceProjection(const Sph_U& delta, const Sph_U& from
 }
 
 // pdb: castRayInternal | hkpMultiSphereShape.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-static __declspec(noinline) int castRayInternal(const Sph_Seg* seg, const Sph_V* spheres, int n,
+static int castRayInternal(const Sph_Seg* seg, const Sph_V* spheres, int n,
                                              int* apHitIndices, float* apHitParams)
 {
     {
@@ -393,13 +391,10 @@ struct DummyMultiSphere : hkpMultiSphereShape
 // Ray-casts against the multi-sphere shape, transforms each hit normal into world space, and reports hits to the collector.
 // @f3 0x009ae050 (community match, verified in this file)
 extern int g_extern();
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 
 static __declspec(noinline) int FUN_009add70(const ShapeRayCastQuery* query, const hkVector4* spheres, int count, float* fractions, int* hitIndices)
 {
     int* volatile p = hitIndices;
-    _ReadWriteBarrier();
     g_extern();
     if (count <= 0) return 0;
     return (int)query + (int)spheres + (int)fractions - (int)p;

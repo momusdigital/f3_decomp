@@ -1395,7 +1395,7 @@ Cls0095bac0* Cls0095bac0::FUN_0095bac0()
     unk68 = 1.0f;
     unk6c = DAT_00dbe1e0;
     unk70 = DAT_00de20b0;
-    *(volatile unsigned char*)&unk74 = 0;
+    *(unsigned char*)&unk74 = 0;
     return this;
 }
 
@@ -1604,21 +1604,21 @@ FUN_009462c0_cls* FUN_009462c0_cls::FUN_009462c0()
     unk04 = 0;
     unk08 = 0;
     *(volatile float*)&unk10 = 0.0f;
+    *(float*)&unk14 = 0.0f;
+    *(float*)&unk18 = 0.0f;
+    *(float*)&unk1c = 0.0f;
+    *(float*)&unk20 = 0.0f;
+    *(float*)&unk24 = 0.0f;
+    *(float*)&unk28 = 0.0f;
+    *(float*)&unk2c = 0.0f;
+    *(float*)&unk10 = 0.0f;
     *(volatile float*)&unk14 = 0.0f;
-    *(volatile float*)&unk18 = 0.0f;
-    *(volatile float*)&unk1c = 0.0f;
-    *(volatile float*)&unk20 = 0.0f;
-    *(volatile float*)&unk24 = 0.0f;
-    *(volatile float*)&unk28 = 0.0f;
-    *(volatile float*)&unk2c = 0.0f;
-    *(volatile float*)&unk10 = 0.0f;
-    *(volatile float*)&unk14 = 0.0f;
-    *(volatile float*)&unk18 = 0.0f;
-    *(volatile float*)&unk1c = 0.0f;
-    *(volatile float*)&unk20 = 0.0f;
-    *(volatile float*)&unk24 = 0.0f;
-    *(volatile float*)&unk28 = 0.0f;
-    *(volatile float*)&unk2c = 0.0f;
+    *(float*)&unk18 = 0.0f;
+    *(float*)&unk1c = 0.0f;
+    *(float*)&unk20 = 0.0f;
+    *(float*)&unk24 = 0.0f;
+    *(float*)&unk28 = 0.0f;
+    *(float*)&unk2c = 0.0f;
     unk30 = 1.0f;
     unk34 = 1000.0f;
     unk38 = 0.1f;
@@ -5428,7 +5428,7 @@ void FUN_00954f40_cls::FUN_00954f40(int* p)
             ++i;
         } while (i < count);
     }
-    *(volatile unsigned char*)&m_29 = zero;
+    *(unsigned char*)&m_29 = zero;
     *(volatile unsigned char*)&m_28 = 1;
 }
 
@@ -7030,8 +7030,6 @@ done:
 
 // @f3 0x00951900 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_byteswap_ulong)
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00951900 {
 
 struct Stream951900 {
@@ -7603,7 +7601,6 @@ int C94D200::FUN_0094d200()
 
 // @f3 0x00951bb0 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 extern float DAT_010c72bc;
 namespace f3m_00951bb0 {
 
@@ -8055,13 +8052,13 @@ Blk* Owner::FUN_009468e0(bool* ok) {
         b->unk0 = 0;
         b->unk4 = 0;
         *(volatile float*)&b->unk10 = z;
+        *(float*)&b->unk14 = z;
+        *(float*)&b->unk18 = z;
+        *(float*)&b->unk1c = z;
+        *(float*)&b->unk10 = z;
         *(volatile float*)&b->unk14 = z;
-        *(volatile float*)&b->unk18 = z;
-        *(volatile float*)&b->unk1c = z;
-        *(volatile float*)&b->unk10 = z;
-        *(volatile float*)&b->unk14 = z;
-        *(volatile float*)&b->unk18 = z;
-        *(volatile float*)&b->unk1c = z;
+        *(float*)&b->unk18 = z;
+        *(float*)&b->unk1c = z;
         b->unk20 = z;
         b->unk24 = FUN_00dbcbd0;
         *(volatile unsigned char*)&b->unk28 = 1;
@@ -11370,18 +11367,18 @@ struct Sub30 {
 struct FUN_00942260_Object {
     int m_00;
     volatile float m_04;
-    volatile float m_08;
+    float m_08;
     Obj4 m_0c, m_10, m_14, m_18, m_1c, m_20;
     unsigned char m_24;
     char m_pad25[3];
     Sub30 m_arr[6];
-    volatile int m_148;
+    int m_148;
     char m_pad14c[0xc];
-    volatile unsigned char m_158;
+    unsigned char m_158;
     char m_pad159[3];
     volatile int m_15c;
-    volatile int m_160;
-    volatile unsigned char m_164;
+    int m_160;
+    unsigned char m_164;
 
     FUN_00942260_Object* FUN_00942260();
 };
@@ -15604,8 +15601,8 @@ void Owner::FUN_0094d0e0(FileContext *file, Record *record)
     stream = file->stream;
     stream->position += stream->read(stream, second, 16, 0, 0);
     if (file->endian != 1) {
-        volatile unsigned long *a = (volatile unsigned long *)first;
-        volatile unsigned long *b = (volatile unsigned long *)second;
+        volatile unsigned long *a = (unsigned long *)first;
+        volatile unsigned long *b = (unsigned long *)second;
         a[0] = _byteswap_ulong(a[0]);
         a[1] = _byteswap_ulong(a[1]);
         a[2] = _byteswap_ulong(a[2]);
@@ -20131,7 +20128,7 @@ struct hkQuaternion {
     const hkVector4& getImag() const { return m_vec; }
     hkReal getReal() const { return m_vec.w; }
     void setInverse(const hkQuaternion& q) { m_vec.x = -q.m_vec.x; m_vec.y = -q.m_vec.y; m_vec.z = -q.m_vec.z; m_vec.w = q.m_vec.w; }
-    __declspec(noinline) void FUN_008d3290(const hkQuaternion& a, const hkQuaternion& b) {
+    void FUN_008d3290(const hkQuaternion& a, const hkQuaternion& b) {
         hkVector4 imaginary;
         imaginary.setCross(a.m_vec, b.m_vec);
         imaginary.addMul4(a.m_vec.w, b.m_vec);
@@ -20618,7 +20615,7 @@ public:
         : S94faa0_UShortArrayData(uiMaxSize, uiGrowBy) {}
     virtual unsigned int GetAllocatedSize() const;
     unsigned int GetSize() const { return m_usSize; }
-    __declspec(noinline) void FUN_008243d0(unsigned int uiSize);
+    void FUN_008243d0(unsigned int uiSize);
     void SetAt(unsigned int uiIndex, const unsigned short& element)
     {
         if (uiIndex >= m_usSize)
@@ -20663,7 +20660,7 @@ public:
 };
 
 void* __cdecl FUN_0089e810(unsigned int size);
-__declspec(noinline) void S94faa0_UShortArray::FUN_008243d0(unsigned int uiSize)
+void S94faa0_UShortArray::FUN_008243d0(unsigned int uiSize)
 {
     if (uiSize == m_usMaxSize) return;
     if (uiSize < m_usSize) {
@@ -21074,7 +21071,7 @@ struct TranslateD : hkVector4
 };
 
 // pdb: moveRigidBodyPivot | hkaRagdollUtils.obj | fnv360_0822_retail, call_seq + skyrim(call_gap), high
-static __declspec(noinline) int moveRigidBodyPivot(RigidBodyD* rigidBody, const hkQsTransform& newPivotFromOldPivot)
+static int moveRigidBodyPivot(RigidBodyD* rigidBody, const hkQsTransform& newPivotFromOldPivot)
 {
     bool same;
     if (!*newPivotFromOldPivot.FUN_009644a0(&same, *(const hkQsTransform*)&DAT_01268700, 0.001f))
@@ -21130,7 +21127,7 @@ static __declspec(noinline) int moveRigidBodyPivot(RigidBodyD* rigidBody, const 
 // the stack); this caller makes the compiler emit it with that convention.
 const hkQsTransform* volatile transform_input;
 RigidBodyD* volatile body_input;
-volatile int result_output;
+int result_output;
 void caller_transform() { result_output = moveRigidBodyPivot(body_input, *transform_input); }
 
 }   // namespace f3m_0095de50
@@ -23150,7 +23147,7 @@ struct Island944470
 };
 
 // pdb: getAnyNonFixedIsland | hkpWorldAgentUtil.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) Island944470* FUN_00944470(Island944470* a, Island944470* b)
+static Island944470* FUN_00944470(Island944470* a, Island944470* b)
 {
     if (a->flag20 != 0xffff)
         return a;

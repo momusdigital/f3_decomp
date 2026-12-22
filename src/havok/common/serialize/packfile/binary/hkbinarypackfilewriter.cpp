@@ -791,7 +791,7 @@ extern "C" void __cdecl FUN_00a4a570(void* dst, int n);
 extern int DAT_0116c41c;
 // pdb: hkBinaryPackfileWriter::fillSectionTags | hkBinaryPackfileWriter.obj | fnv360_0822_debug, call_seq, low, conflict (skyrim: saveFileHeader)
 // pdb params: context
-static __declspec(noinline) void FUN_00dbc860(Dbc860Src* apSrc, int value, int extra, Dbc860Sink* sink)
+static void FUN_00dbc860(Dbc860Src* apSrc, int value, int extra, Dbc860Sink* sink)
 {
     Dbc860Header header;
     task1446::Dbc860Frame f;
@@ -831,8 +831,8 @@ static __declspec(noinline) void FUN_00dbc860(Dbc860Src* apSrc, int value, int e
 }
 
 
-volatile int g_dbc860_value;
-volatile int g_dbc860_extra;
+int g_dbc860_value;
+int g_dbc860_extra;
 Dbc860Src* volatile g_dbc860_self;
 Dbc860Sink* volatile g_dbc860_sink;
 void CallTarget_dbc860()
@@ -922,7 +922,7 @@ struct MyArr : S00dbcdd0_Arr
     }
 };
 
-static __declspec(noinline) void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int count)
+static void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int count)
 {
     int value = (int)obj->tell();
     MyArr arr;
@@ -958,7 +958,7 @@ static __declspec(noinline) void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int c
 }
 
 volatile S00dbcdd0_Obj* g_pObj;
-volatile unsigned int g_count;
+unsigned int g_count;
 void S00dbcdd0_Entry()
 {
     FUN_00dbcdd0((S00dbcdd0_Obj*)g_pObj, g_count);
@@ -1145,7 +1145,7 @@ template <class T> struct LocalArray : ArrayBase<T>
     {
         data = 0;
         size = 0;
-        *(volatile int*)&capacity = 0x80000000;
+        *(int*)&capacity = 0x80000000;
     }
 };
 struct SectionRecord
@@ -1442,7 +1442,7 @@ struct ClockObj
 struct FUN_00d46d40_s
 {
     const char* text;
-    __declspec(noinline) const char* FUN_00d46d40();
+    const char* FUN_00d46d40();
 };
 
 struct MapBool
@@ -1627,7 +1627,7 @@ struct Router
 extern "C" void _ReadWriteBarrier();
 
 extern void FUN_00ec61c0(void* dst, int value, int n);
-static __declspec(noinline) void FUN_00dbcdd0(ClockObj* obj0, unsigned int count)
+static void FUN_00dbcdd0(ClockObj* obj0, unsigned int count)
 {
     S00dbcdd0_Obj* obj = (S00dbcdd0_Obj*)obj0;
     int value = (int)obj->tell();

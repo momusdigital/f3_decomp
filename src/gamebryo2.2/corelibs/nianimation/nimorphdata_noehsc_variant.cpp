@@ -44,7 +44,7 @@ struct Object
 {
     int field_00;
     int field_04;
-    volatile float field_08;
+    float field_08;
     int field_0c;
     Object* __thiscall FUN_00a415f0();
 };

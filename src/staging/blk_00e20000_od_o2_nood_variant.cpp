@@ -37,7 +37,7 @@ struct Face {
     int flags;
     int unk48;
     int unk4c;
-    __declspec(noinline) Vertex* ComputePlane();
+    Vertex* ComputePlane();
 };
 struct InitEntry { int vertexOffset; int faceOffset; int edgeOffset; };
 struct Hull {

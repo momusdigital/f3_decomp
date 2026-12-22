@@ -1,5 +1,3 @@
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 // src/f3staging/f3blk_00980000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
 // (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
 
@@ -451,7 +449,7 @@ struct Edge {
 };
 
 // pdb: hkAgentNnMachine_RelinkEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00998550(Edge* apEdge)
+static void FUN_00998550(Edge* apEdge)
 {
     unsigned short a = apEdge->m_idxA;
     unsigned short b = apEdge->m_idxB;
@@ -567,7 +565,7 @@ struct Arr989340 {
 };
 
 
-volatile int g_sink989340;
+int g_sink989340;
 static __declspec(noinline) void FUN_00988440(Arr989340* arr) { g_sink989340 = arr->count; }
 
 struct Container989340 {
@@ -598,7 +596,6 @@ void __cdecl hkpWorldCallbackUtil_firePostIntegrateCallback(Container989340* sel
             Rec989340* r = b->cur;
             if (r < b->end) {
                 r->label = DAT_00e7d950;
-                _ReadWriteBarrier();
 r->setTime();
                 b->cur = r + 1;
             }
@@ -607,7 +604,6 @@ r->setTime();
             r = b->cur;
             if (r < b->end) {
                 r->label = DAT_00e32798;
-                _ReadWriteBarrier();
 r->setTime();
                 b->cur = r + 1;
             }
@@ -868,7 +864,7 @@ struct State
     SlabArray slabs;
 };
 // pdb: hkAgentNnMachine_AllocateEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq + bridge(caller|call_gap) + skyrim(call_seq), high
-static __declspec(noinline) Record* hkAgentNnMachine_AllocateEntry(State* state)
+static Record* hkAgentNnMachine_AllocateEntry(State* state)
 {
     if (state->used < 512u)
     {
@@ -945,7 +941,7 @@ struct PtrArray {
     int count;
     Listener*& GetAt(int i) { return data[i]; }
 };
-static __declspec(noinline) void FUN_00989760(PtrArray* a)
+static void FUN_00989760(PtrArray* a)
 {
     for (int i = a->count - 1; i >= 0; i--) {
         if (!a->data[i]) {
@@ -1233,7 +1229,6 @@ void __cdecl FUN_00988e70(Container988e70* self) {
                 Rec989340* r = b->cur;
                 if (r < b->end) {
                     r->label = DAT_00e7d904;
-                    _ReadWriteBarrier();
                     r->setTime();
                     b->cur = r + 1;
                 }
@@ -1242,7 +1237,6 @@ void __cdecl FUN_00988e70(Container988e70* self) {
                 r = b->cur;
                 if (r < b->end) {
                     r->label = DAT_00e32798;
-                    _ReadWriteBarrier();
                     r->setTime();
                     b->cur = r + 1;
                 }
@@ -1557,7 +1551,7 @@ struct CFF9B0SmallArray
 
 // Iterates the array backwards and removes every entry whose pointer is null via removeAtAndCopy.
 // @fnv 0x00cff9b0
-static __declspec(noinline) void FUN_00987ce0(CFF9B0SmallArray& cleanupArray)
+static void FUN_00987ce0(CFF9B0SmallArray& cleanupArray)
 {
     for (int i = cleanupArray.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1671,7 +1665,7 @@ struct CFF9B0SmallArray
 
 // Iterates the array backwards and removes every entry whose pointer is null via removeAtAndCopy.
 // @fnv 0x00cff9b0
-static __declspec(noinline) void FUN_00987ce0(CFF9B0SmallArray& cleanupArray)
+static void FUN_00987ce0(CFF9B0SmallArray& cleanupArray)
 {
     for (int i = cleanupArray.m_iElementCount - 1; i >= 0; i--)
     {
@@ -1845,7 +1839,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1998,7 +1992,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -2157,7 +2151,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -2255,7 +2249,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -2408,7 +2402,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -2507,7 +2501,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -2662,7 +2656,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -2831,7 +2825,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -2924,7 +2918,7 @@ struct Stream {
     int unk08;
     Timer* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(ListenerArray& listeners)
+static void FUN_00988440(ListenerArray& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index) {
         if (!listeners.data[index]) {
@@ -3060,7 +3054,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -4013,7 +4007,7 @@ struct Rec { const void* label; unsigned int ticks; unsigned int unk08;
 struct Buf { int unk00; Rec* cur; int unk08; Rec* end; };
 extern Buf* (__stdcall* const DAT_00d9b080)(unsigned long);
 struct Arr { Item** data; int count; };
-static __declspec(noinline) void FUN_00988440(Arr* arr) {
+static void FUN_00988440(Arr* arr) {
  for(int i=arr->count-1;i>=0;--i) if(!arr->data[i]) {
  --arr->count;
  for(int j=i;j<arr->count;++j) arr->data[j]=arr->data[j+1];
@@ -4034,7 +4028,6 @@ void __cdecl hkpWorldCallbackUtil_fireContactImpulseLimitBreached(n989600::Conta
                 n989600::Rec* r = buf->cur;
                 if (r < buf->end) {
                     r->label = DAT_00e7d96c;
-                    _ReadWriteBarrier();
                     r->setTime();
                     buf->cur = r + 1;
                 }
@@ -4043,7 +4036,6 @@ void __cdecl hkpWorldCallbackUtil_fireContactImpulseLimitBreached(n989600::Conta
                 r = buf->cur;
                 if (r < buf->end) {
                     r->label = DAT_00e32798;
-                    _ReadWriteBarrier();
                     r->setTime();
                     buf->cur = r + 1;
                 }
@@ -4113,7 +4105,7 @@ struct ListenerOwner
     ListenerArray m_kListeners;
 };
 
-static __declspec(noinline) void FUN_00988440(ListenerArray* pArr)
+static void FUN_00988440(ListenerArray* pArr)
 {
     for (int i = (int)pArr->m_wCount - 1; i >= 0; i--)
     {
@@ -4300,7 +4292,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -4700,7 +4692,7 @@ namespace f3m_00989860 {
 namespace task1295 {
 struct Owner;struct Listener {virtual void v0();virtual void Removed(Owner*);};
 struct Array {Listener**data;int count;unsigned capacity;Listener** operator[](int i){return data+i;}};
-static __declspec(noinline) void FUN_00989760(Array*a){for(int i=a->count-1;i>=0;--i){if(a->data[i]==0){--a->count;for(int j=i;j<a->count;++j)a->data[j]=a->data[j+1];}}}
+static void FUN_00989760(Array*a){for(int i=a->count-1;i>=0;--i){if(a->data[i]==0){--a->count;for(int j=i;j<a->count;++j)a->data[j]=a->data[j+1];}}}
 struct Owner {
 unsigned u0;
 unsigned u4;
@@ -5004,7 +4996,7 @@ struct Event {const char* tag;unsigned ticks;int unk08;
 };struct Monitor {int unk00;Event* current;int unk08;Event* end;};
 struct Out {int unk00,unk04,unk08;};struct Elem {virtual void V0();virtual void V4();virtual void V8();virtual void Visit(Out*);};
 struct List {Elem** data;int size,capacity;};
-static __declspec(noinline) void FUN_00988440(List* list){for(int i=list->size-1;i>=0;--i){if(!list->data[i]){--list->size;for(int j=i;j<list->size;++j)list->data[j]=list->data[j+1];}}}
+static void FUN_00988440(List* list){for(int i=list->size-1;i>=0;--i){if(!list->data[i]){--list->size;for(int j=i;j<list->size;++j)list->data[j]=list->data[j+1];}}}
 struct Owner {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; List list;};
 // pdb: hkpWorldCallbackUtil::fireContactProcess | hkpWorldCallbackUtil.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 void hkpWorldCallbackUtil_fireContactProcess(Owner* owner,Out* out){List* list=&owner->list;out->unk08=0;int i=list->size-1;if(i>=0){void* (__stdcall *tls)(unsigned long)=DAT_00d9b080;do{if(list->data[i]){
@@ -5135,7 +5127,7 @@ struct Stream {
     int unk08;
     Timer* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(ListenerArray& listeners)
+static void FUN_00988440(ListenerArray& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index) {
         if (!listeners.data[index]) {
@@ -5321,7 +5313,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00988440(Array833& listeners)
+static void FUN_00988440(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -6779,8 +6771,8 @@ extern Buf988* (__stdcall* const DAT_00d9b080)(unsigned long);
 struct Arr988 { Item988** data; int count; };
 struct Arr988b { Item988** data; unsigned short count; unsigned short unk06; };
 struct Child988 { int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; Arr988b* cont; };
-static __declspec(noinline) void FUN_00988440(Arr988* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
-static __declspec(noinline) void FUN_00988480(Arr988b* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
+static void FUN_00988440(Arr988* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
+static void FUN_00988480(Arr988b* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
 struct Owner988 {
     int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C;
     int unk80; int refs; int unk88; char unk8c;
@@ -6909,7 +6901,7 @@ struct EntityList {
     unsigned short count;
 };
 
-static __declspec(noinline) void FUN_00988440(WorldList* list)
+static void FUN_00988440(WorldList* list)
 {
     for (int i = list->count - 1; i >= 0; i--) {
         if (list->data[i] == 0) {
@@ -6918,7 +6910,7 @@ static __declspec(noinline) void FUN_00988440(WorldList* list)
         }
     }
 }
-static __declspec(noinline) void FUN_00988480(EntityList* list)
+static void FUN_00988480(EntityList* list)
 {
     for (int i = list->count - 1; i >= 0; i--) {
         if (list->data[i] == 0) {
@@ -7269,7 +7261,7 @@ struct Array {
     int capacity;
 };
 
-static __declspec(noinline) void FUN_00988440(Array& listeners)
+static void FUN_00988440(Array& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -7314,7 +7306,6 @@ void __cdecl hkpWorldCallbackUtil_firePostSimulationCallback(World* world)
             Rec* r = b->cur;
             if (r < b->end) {
                 r->label = DAT_00e7d944;
-                _ReadWriteBarrier();
                 r->setTime();
                 b->cur = r + 1;
             }
@@ -7323,7 +7314,6 @@ void __cdecl hkpWorldCallbackUtil_firePostSimulationCallback(World* world)
             r = b->cur;
             if (r < b->end) {
                 r->label = DAT_00e32798;
-                _ReadWriteBarrier();
                 r->setTime();
                 b->cur = r + 1;
             }
@@ -7347,15 +7337,15 @@ struct UShortValue {
     unsigned short value;
 };
 
-static __declspec(noinline) int FUN_00990a90(unsigned short a, unsigned short pivot, UShortValue k)
+static int FUN_00990a90(unsigned short a, unsigned short pivot, UShortValue k)
 {
     return ((unsigned)(a - pivot) >> 31) + ((unsigned)(k.value - pivot) >> 31);
 }
 
-volatile unsigned short g_in_a;
-volatile unsigned short g_in_pivot;
+unsigned short g_in_a;
+unsigned short g_in_pivot;
 volatile UShortValue    g_in_value;
-volatile int            g_out_count;
+int            g_out_count;
 
 void caller_of_FUN_00990a90()
 {
@@ -7598,7 +7588,7 @@ struct PtrList_9897a0 {
 };
 
 // pdb: hkpPhantom::removeNullOverlapListeners | hkpPhantom.obj | fnv360_0822_retail, call_gap_sim + skyrim(call_gap_sim), high
-static __declspec(noinline) void hkpPhantom_removeNullOverlapListeners(PtrList_9897a0* a)
+static void hkpPhantom_removeNullOverlapListeners(PtrList_9897a0* a)
 {
     for (int i = a->count - 1; i >= 0; i--) {
         if (!a->data[i]) {
@@ -10986,7 +10976,7 @@ static __forceinline void init(BaseInput& in,BodyTemp& temp,BaseInput& out) {
     out.transform.FUN_00925300(temp.ta,temp.tb);
 }
 // pdb: hkAgentNnMachine_InlineProcessAgent | hkpAgentNnMachine.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void __cdecl FUN_00998e30(Entry* entry,int offset,const Input& input,int& counter,Output& output,void* mgr) {
+static void __cdecl FUN_00998e30(Entry* entry,int offset,const Input& input,int& counter,Output& output,void* mgr) {
     switch(entry->command) {
     case 6: {
         Agent* agent=*(Agent**)((char*)entry+0x20);
@@ -11045,7 +11035,7 @@ static __declspec(noinline) void __cdecl FUN_00998e30(Entry* entry,int offset,co
     }
 }
 // Fake match: this caller retains the static helper and its compiler-selected private register convention.
-volatile Entry* callEntry; volatile int callOffset; const Input* volatile callInput; int callCounter; Output* volatile callOutput; void* volatile callMgr;
+volatile Entry* callEntry; int callOffset; const Input* volatile callInput; int callCounter; Output* volatile callOutput; void* volatile callMgr;
 void caller() { FUN_00998e30((Entry*)callEntry,callOffset,*callInput,callCounter,*callOutput,callMgr); }
 }
 }   // namespace f3m_00998e30
@@ -11432,7 +11422,7 @@ struct __declspec(align(16)) Vector4 {
     }
 };
 
-static __declspec(noinline) void FUN_0099f710(const Vector4& c, const Vector4& a,
+static void FUN_0099f710(const Vector4& c, const Vector4& a,
                                            const Vector4& b, Vector4& normal) {
     Vector4 edges[2];
     edges[0].setSub4(a, c);
@@ -13040,7 +13030,7 @@ struct Slot {CreateAgent create;unsigned int unk04;
 };
 extern float DAT_00db38b8;
 // pdb: hkAgentNnMachine_AllocateEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq + bridge(caller|call_gap) + skyrim(call_seq), high
-static __declspec(noinline) Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
+static Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
  if(track->used<0x200u) {
   unsigned char* page=track->blocks.data[track->blocks.size-1];
   Obj* result=reinterpret_cast<Obj*>(page+track->used);
@@ -14189,12 +14179,12 @@ struct hkReferencedObject
 };
 }
 // 0x00983040: addReference for a Havok object; file-local helper (object in eax)
-static __declspec(noinline) void FUN_00983040(n983040::hkReferencedObject* obj)
+static void FUN_00983040(n983040::hkReferencedObject* obj)
 {
     if (obj->m_memSizeAndFlags != 0)
         ++obj->m_referenceCount;
 }
-volatile int g_00983040_obj;
+int g_00983040_obj;
 void Caller00983040()
 {
     FUN_00983040((n983040::hkReferencedObject*)g_00983040_obj);

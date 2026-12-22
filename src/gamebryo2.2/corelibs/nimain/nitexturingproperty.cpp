@@ -819,7 +819,7 @@ struct FUN_00a6abb0 : PropertyBase
 // @f3 0x008342e0 (community match, verified in this file)
 NiTexture* FUN_0082f6d0(void*,const char*,void*);
 struct CtorMapArray : TexMapArrayBase {
-    __declspec(noinline) void FUN_005b3880(unsigned i, NiTexturingProperty::Map* const& value)
+    void FUN_005b3880(unsigned i, NiTexturingProperty::Map* const& value)
     {
         if (i >= m_usSize) {
             m_usSize = static_cast<unsigned short>(i + 1);
@@ -1968,7 +1968,7 @@ struct LinkArray
     virtual ~LinkArray();
     LinkMap** data;
     unsigned short capacity, size, used, grow;
-    __declspec(noinline) void FUN_0096ae90(unsigned int i, LinkMap*& value)
+    void FUN_0096ae90(unsigned int i, LinkMap*& value)
     {
         if (i >= size)
         {
@@ -2150,9 +2150,7 @@ class FUN_00a69dd0_cls
 // pdb: NiTexturingProperty::Map::Map | NiTexturingProperty.obj | fnv360_0822_retail, call_seq, medium
 FUN_00a69dd0_cls::FUN_00a69dd0_cls() : m_usFlags(0)
 {
-    _ReadWriteBarrier();
     m_vtbl = DAT_0109c4c4;
-    _ReadWriteBarrier();
     m_spTexture = 0;
     _ReadWriteBarrier();
     unsigned short flags = m_usFlags;

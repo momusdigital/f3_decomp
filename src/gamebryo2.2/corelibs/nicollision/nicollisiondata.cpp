@@ -1691,7 +1691,7 @@ struct NiCollDataStandIn
     unsigned char m_b49;
     int m_i4C;
 
-    __declspec(noinline) NiAVObjectStandIn* NiCollisionData_FindAncestorWithCollisionData(NiAVObjectStandIn* pkNode);
+    NiAVObjectStandIn* NiCollisionData_FindAncestorWithCollisionData(NiAVObjectStandIn* pkNode);
     void UpdateCollision(NiAVObjectStandIn* pkObject);
 };
 

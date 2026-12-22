@@ -3122,7 +3122,7 @@ S7794_Hit* FUN_00726970(S7794_Node* n, NiPoint3 origin, NiPoint3 dir, float* ran
 void FUN_006911a0(S7794_X* x);
 
 
-__declspec(noinline) void bhkPickData::FUN_00469bd0(const NiPoint3& p)
+void bhkPickData::FUN_00469bd0(const NiPoint3& p)
 {
     hkVector4 v;
     v.x = p.x * 0.1428767293691635;
@@ -3131,15 +3131,15 @@ __declspec(noinline) void bhkPickData::FUN_00469bd0(const NiPoint3& p)
     unk90 = DAT_01092a50;
     to = v;
 }
-__declspec(noinline) NiPoint3 NiPoint3::FUN_004229a0(const NiPoint3& p) const
+NiPoint3 NiPoint3::FUN_004229a0(const NiPoint3& p) const
 {
     return NiPoint3(x - p.x, y - p.y, z - p.z);
 }
-__declspec(noinline) float NiPoint3::FUN_00432bd0() const
+float NiPoint3::FUN_00432bd0() const
 {
     return sqrtf(x * x + y * y + z * z);
 }
-__declspec(noinline) NiMatrix3 NiMatrix3::FUN_00424020(const NiMatrix3& o) const
+NiMatrix3 NiMatrix3::FUN_00424020(const NiMatrix3& o) const
 {
     NiMatrix3 r;
     for (int i = 0; i < 3; i++)
@@ -3148,7 +3148,7 @@ __declspec(noinline) NiMatrix3 NiMatrix3::FUN_00424020(const NiMatrix3& o) const
     return r;
 }
 struct S7794_PNode { S7794_Rel* item; S7794_PNode* next; };
-__declspec(noinline) S7794_Rel* S7794_Ref::FUN_007747a0(S7794_Ref* r)
+S7794_Rel* S7794_Ref::FUN_007747a0(S7794_Ref* r)
 {
     S7794_PNode* n = *(S7794_PNode**)&unk900;
     while (n) {

@@ -2974,7 +2974,7 @@ __forceinline float Vec4::invLength() const {
     return square ? invRoot(square) : 0.0f;
 }
 
-static __declspec(noinline) float FUN_00a2ea30(const Vec4& p, Vec4* v, const Vec4& q, Vec4& out) {
+static float FUN_00a2ea30(const Vec4& p, Vec4* v, const Vec4& q, Vec4& out) {
     Vec4 e1;
     e1.difference(v[2],v[1]);
     Vec4 e2;

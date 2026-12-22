@@ -12526,7 +12526,7 @@ struct Registry
     unsigned short r_0a;
     unsigned short r_0c;
     unsigned short r_0e;
-    __declspec(noinline) void SetAt(unsigned int index, void* const& value)
+    void SetAt(unsigned int index, void* const& value)
     {
         if (index >= r_0a)
         {
@@ -18123,7 +18123,7 @@ class B9Point3
     {
         return (float)sqrt(x * x + y * y + z * z);
     }
-    __declspec(noinline) void FUN_004a0c10();
+    void FUN_004a0c10();
 };
 struct NiColor
 {

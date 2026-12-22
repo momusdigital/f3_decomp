@@ -146,7 +146,7 @@ virtual void Remove(Reference108*);
 
 struct Reference108{
  virtual void slot00();virtual void Destroy();
- volatile long references;
+ long references;
  unsigned int unk08,unk0c,unk10,unk14;
  Manager108* manager;
 };
@@ -229,7 +229,7 @@ struct MotionC { V2C from,to; int direction; float FUN_005c43e0(float radius);
  }
 };
 struct NodeC { int kind; V3C position; float radius; V3C sideA,sideB; float extraCost; };
-struct RefBaseC { virtual void Slot00(); virtual void Destroy(); volatile long references;
+struct RefBaseC { virtual void Slot00(); virtual void Destroy(); long references;
  void Release() { if(!InterlockedDecrement(&references)) Destroy(); } };
 struct RootC { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; RefBaseC ref; };
 struct RootGuardC { RootC* root; RootGuardC():root(0) {} ~RootGuardC() { if(root) root->ref.Release(); } RootC* Get() const { return root; } };
@@ -493,7 +493,7 @@ typedef char CheckCache[(offsetof(SearchC,cache)==0x2088)?1:-1];
 typedef char CheckRootRef[(offsetof(RootC,ref)==0x1c)?1:-1];
 
 // Same-unit arc traversal: copy the input location before passing local storage to projection.
-__declspec(noinline) bool SearchC::FUN_005c50a0(const LocationC& start,const CircleC& circle,MotionC arc,LocationC& output) {
+bool SearchC::FUN_005c50a0(const LocationC& start,const CircleC& circle,MotionC arc,LocationC& output) {
  const float stepAngle = arc.direction == 0 ? 0.2617993950843811f : -0.2617993950843811f;
  const V2C rotation(stepAngle);
  V2C direction=arc.from;
@@ -977,10 +977,10 @@ class NiPoint3
     NiPoint3 operator*(float s) const { NiPoint3 r(x * s, y * s, z * s); return r; }
     float FUN_004a7290() const { return x * x + y * y + z * z; }
     float Length() const { return sqrt(x * x + y * y + z * z); }
-    __declspec(noinline) void FUN_00468d00();
+    void FUN_00468d00();
 };
 
-__declspec(noinline) void NiPoint3::FUN_00468d00()
+void NiPoint3::FUN_00468d00()
 {
     float length = sqrt(x * x + y * y + z * z);
     if (length > 1e-06f)

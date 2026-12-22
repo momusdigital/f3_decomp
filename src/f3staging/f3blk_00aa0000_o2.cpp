@@ -4613,7 +4613,7 @@ public:
  virtual void vf70();
  virtual void vf74();
  virtual void SetBound(void*);
- volatile long refs;
+ long refs;
  int unk08;
  int unk0c;
  int unk10;
@@ -4664,7 +4664,7 @@ class A91D80Camera : public NiMemObject {
 public:
  virtual ~A91D80Camera();
  virtual void DeleteThis();
- volatile long refs;
+ long refs;
  int unk08;
  int unk0c;
  int unk10;
@@ -5351,7 +5351,7 @@ struct Point3
         return Point3(self->y * axis.z - self->z * axis.y, self->z * axis.x - self->x * axis.z,
                       self->x * axis.y - self->y * axis.x);
     }
-    __declspec(noinline) void FUN_00468d00() {float n=(float)sqrt(x*x+y*y+z*z); if(n>1e-6f){float r=1.0f/n;x*=r;y*=r;z*=r;}else{x=0;y=0;z=0;}}
+    void FUN_00468d00() {float n=(float)sqrt(x*x+y*y+z*z); if(n>1e-6f){float r=1.0f/n;x*=r;y*=r;z*=r;}else{x=0;y=0;z=0;}}
     Point3 FUN_00439e90(const Point3& shift) const {return Point3(x+shift.x,y+shift.y,z+shift.z);}
 };
 
@@ -6485,7 +6485,7 @@ public:
     unsigned short capacity, firstFree, count, growBy;
 };
 
-__declspec(noinline) void ViewerStrings::FUN_005b3880(unsigned int index,char* const& value)
+void ViewerStrings::FUN_005b3880(unsigned int index,char* const& value)
 {
     if(index>=firstFree) {
         firstFree=index+1;
@@ -6883,7 +6883,7 @@ struct MemoryContext {int saved;MemoryContext(){saved=DAT_0117c298;DAT_0117c298=
 struct Node;
 struct FUN_0059acc0 {Node* head;FUN_0059acc0();};
 struct FUN_005e5280 {unsigned int unk00,unk04,unk08,unk0C;FUN_005e5280(unsigned int);};
-struct Map:InterfacedClass {Node** deletedBuffers;unsigned int bucketCount;FUN_0059acc0* buckets;unsigned int deleteBatchSize;FUN_005e5280* manager;volatile unsigned int itemUpdates;Map(unsigned int,unsigned int,unsigned int);virtual ~Map();};
+struct Map:InterfacedClass {Node** deletedBuffers;unsigned int bucketCount;FUN_0059acc0* buckets;unsigned int deleteBatchSize;FUN_005e5280* manager;unsigned int itemUpdates;Map(unsigned int,unsigned int,unsigned int);virtual ~Map();};
 // pdb: LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMap<__int64,NiPointer<BSTask<__int64> > > | IOManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 Map::Map(unsigned int threads,unsigned int count,unsigned int batch){
@@ -6911,7 +6911,7 @@ struct MemoryContext{int saved;MemoryContext(){saved=DAT_0117c298;DAT_0117c298=6
 struct RefObject{void IncRefCount();void DecRefCount();};
 struct Entry{Entry* next;NiPointer<RefObject> data;Entry() throw():next(0),data(0){}};
 struct FUN_005e5280{unsigned int unk00,unk04,unk08,unk0C;FUN_005e5280(unsigned int);};
-struct Queue:InterfacedClass{Entry* head;Entry* tail;unsigned int deleteBatchSize;Entry** deletedBuffers;FUN_005e5280* manager;volatile int count;Queue(unsigned int,unsigned int);virtual ~Queue();};
+struct Queue:InterfacedClass{Entry* head;Entry* tail;unsigned int deleteBatchSize;Entry** deletedBuffers;FUN_005e5280* manager;int count;Queue(unsigned int,unsigned int);virtual ~Queue();};
 // pdb: LockFreeQueue<NiPointer<IOTask> >::LockFreeQueue<NiPointer<IOTask> > | IOManager.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aiMaxThreads, aiDeleteBatchSize
 Queue::Queue(unsigned int threads,unsigned int batch){MemoryContext context;count=0;head=new Entry;tail=head;deleteBatchSize=batch;deletedBuffers=new Entry*[threads*2];manager=new FUN_005e5280(threads);}
@@ -8229,7 +8229,7 @@ struct MemoryContext {int saved;MemoryContext(){saved=DAT_0117c298;DAT_0117c298=
 struct RefObject {
  virtual ~RefObject();
  int unk04;
- volatile long refs;
+ long refs;
  void IncRefCount(){InterlockedIncrement(&refs);}
  void DecRefCount(){long r=InterlockedDecrement(&refs);if(r==0)delete this;}
 };
@@ -8262,7 +8262,7 @@ struct Queue {
  unsigned int deleteBatchSize;
  Entry** deletedBuffers;
  FUN_005e5280* manager;
- volatile int count;
+ int count;
  void FUN_00aa4df0(bool keepEmpty);
 };
 // pdb: LockFreePriorityQueue<NiPointer<IOTask> >::RemoveAll | IOManager.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: LockFreeMap<__int64,class NiPointer<class BSTask> >::LockFreeMapInterface::SetAt)
@@ -8436,9 +8436,9 @@ public:
     static void operator delete(void* p) { naa5950::DAT_01090a78.FUN_0086ba60(p); }
     int FUN_00ae1370(QueuedFile** item, unsigned int start, int (__cdecl* compare)(const void*, const void*));
     void FUN_00aa56b0(const NiPointer<QueuedFile>& item);
-    __declspec(noinline) int FUN_00aa56b0_Impl(const NiPointer<QueuedFile>& item);
+    int FUN_00aa56b0_Impl(const NiPointer<QueuedFile>& item);
 };
-__declspec(noinline) void QueuedParents::FUN_00aa56b0(const NiPointer<QueuedFile>& item) { buffer[size] = item; size++; }
+void QueuedParents::FUN_00aa56b0(const NiPointer<QueuedFile>& item) { buffer[size] = item; size++; }
 namespace naa5950 {
 int __cdecl FUN_00ae13c0(const void* a, const void* b);
 struct Owner {
@@ -10027,7 +10027,7 @@ struct StandIn_ab8ed0
     int unk34;
     int unk38;
 
-    void __declspec(noinline) FUN_00ac5e10();
+    void FUN_00ac5e10();
     StandIn_ab8ed0* FUN_00ab8ed0();
 };
 
@@ -10181,7 +10181,7 @@ namespace f3m_00aade20 {
 struct RefObj {
     virtual void Destroy0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
 };
 
 struct RefPtr {
@@ -10582,7 +10582,7 @@ extern Lock DAT_0116d740;
 struct RefObj {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
 };
 struct RefPtr {
     RefObj* p;
@@ -12096,7 +12096,7 @@ void FUN_00ab7d50_Class::FUN_00ab7d50(ViewerStrings* strings)
 
 // @f3 0x00aa9f80 (community match, verified in this file)
 namespace f3m_00aa9f80 {
-extern int (__stdcall *FUN_00d9b068)(volatile long*);
+extern int (__stdcall *FUN_00d9b068)(long*);
 
 typedef void (__cdecl *FUN_00aa9f80_Callback)(void*, unsigned int);
 
@@ -12105,7 +12105,7 @@ struct FUN_00aa9f80_Object
     FUN_00aa9f80_Callback unk00;
     void* unk04;
     unsigned int unk08;
-    volatile long unk0C;
+    long unk0C;
 };
 
 // pdb: BSParallelTaskThread::`scalar deleting destructor' | BSParallelTaskManager.obj | fnv360_0721_beta, objrun, medium
@@ -12519,7 +12519,7 @@ namespace f3m_00aae690 {
 struct Child {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0;
     int slot;
     void IncRefCount() { InterlockedIncrement(&refCount); }
@@ -12701,7 +12701,7 @@ void __thiscall AA5320Owner::FUN_00aa5320(int value)
 namespace f3m_00aa2ce0 {
 struct CounterAA2CE0 {
     unsigned unk00, unk04, unk08;
-    volatile long counter;
+    long counter;
     void FUN_00aa2ce0();
 };
 
@@ -12715,7 +12715,7 @@ void CounterAA2CE0::FUN_00aa2ce0() {
 namespace f3m_00aa2cf0 {
 struct CountedState {
     unsigned int unk00, unk04, unk08;
-    volatile long count;
+    long count;
     void FUN_00aa2cf0();
 };
 
@@ -12738,7 +12738,7 @@ __int64 __stdcall FUN_00aa2eb0(__int64 value) {
 namespace f3m_00aa2f40 {
 struct CountedStateAA2F40 {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14;
-    volatile long count;
+    long count;
     void FUN_00aa2f40();
 };
 
@@ -13707,7 +13707,7 @@ struct Array
     Pointer* data;
     int FUN_005e5350();
 
-    __declspec(noinline) int FUN_006b5880(const Pointer& value)
+    int FUN_006b5880(const Pointer& value)
     {
         int index = FUN_005e5350();
         Pointer* destination = data + index;
@@ -17768,7 +17768,7 @@ struct RefTarget2598
 {
     virtual void Reserved();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 struct ScopedRef2598
 {
@@ -18255,7 +18255,7 @@ struct RefTarget
 {
     virtual void Reserved();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 struct ScopedRef
 {
@@ -22846,7 +22846,7 @@ template <class T> struct PtrListQ
         }
         return 0;
     }
-    __declspec(noinline) void __thiscall FUN_00827100(const T& item) {
+    void __thiscall FUN_00827100(const T& item) {
         ItemQ<T>* node = m_pool.FUN_00423640();
         node->m_element = item;
         node->m_pkNext = 0;
@@ -23153,7 +23153,7 @@ struct RefSetB06
     struct Node {Node* next;Node* prev;NiPointerB06<RefObjectB06> value;};
     Node* head;
     NiPointerB06<RefObjectB06> FUN_00ab43e0(Node*&);
-    __declspec(noinline) NiPointerB06<RefObjectB06> FUN_00af0700(const NiPointerB06<RefObjectB06>& input) {
+    NiPointerB06<RefObjectB06> FUN_00af0700(const NiPointerB06<RefObjectB06>& input) {
         Node* found=head;
         while(found && found->value.m_pObject!=input.m_pObject) found=found->next;
         return found ? FUN_00ab43e0(found) : input;
@@ -25757,7 +25757,7 @@ namespace f3m_00aae770 {
 struct Reference00aae770 {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long references;
+    long references;
 };
 // pdb: BSParticleSystemManager::DetachChildAt | BSParticleSystemManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: i, aspAVObject
@@ -26545,7 +26545,7 @@ template <class T> struct PtrListQ
         }
         return 0;
     }
-    __declspec(noinline) void FUN_00827100(const T& item) {
+    void FUN_00827100(const T& item) {
 ItemQ<T>* node=allocator.FUN_00423640();
 node->m_element=item;
 node->m_pkNext=0;node->m_pkPrev=m_pkTail;
@@ -27352,7 +27352,7 @@ class NiRefObjectd420 {
 public:
     virtual ~NiRefObjectd420();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() {
@@ -27812,7 +27812,7 @@ bool QPopA3640::FUN_00aa3640(QPtrA3640* volatile out)
             }
             if (head == tail) {
                 QNodeA3640* nx = next;
-                FUN_00d9b06c((volatile long*)&queue->tail, (long)nx, (long)tail);
+                FUN_00d9b06c((long*)&queue->tail, (long)nx, (long)tail);
             } else {
                 QPtrA3640* src = &next->data;
                 QPtrA3640& o = *out;
@@ -28731,7 +28731,7 @@ struct Arr {
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    __declspec(noinline) void FUN_00ab87c0(unsigned int index, const Ptr& value)
+    void FUN_00ab87c0(unsigned int index, const Ptr& value)
     {
         static const Ptr null(0);
         if (index >= m_usSize) {
@@ -29497,7 +29497,7 @@ struct Heap {
 extern Heap DAT_01090a78;
 
 struct SemPair {
-    volatile long count;
+    long count;
     void* handle;
     __forceinline void Signal() {
         ReleaseSemaphore(handle, 1, 0);
@@ -30179,7 +30179,7 @@ extern Lock DAT_0116d740;
 struct RefObj {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
 };
 struct RefPtr {
     RefObj* p;
@@ -30496,7 +30496,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct Obj2968 {
     virtual void Destroy(bool);
     int unk04;
-    volatile long references;
+    long references;
     void release() {
         long refs = InterlockedDecrement(&references);
         if (refs == 0) Destroy(true);
@@ -30621,7 +30621,7 @@ struct VirtualObj {
 
 struct CountedObj : VirtualObj {
     int unk04;
-    volatile long refs;
+    long refs;
     __forceinline void DecRef() {
         if (InterlockedDecrement(&refs) == 0)
             delete this;
@@ -31191,7 +31191,7 @@ struct QQueue {
     QNode** hazardHead;
     QNode** hazardNext;
     void FUN_0042dbf0(QNode* node);
-    __declspec(noinline) bool FUN_00aa3640(QPtr<QItem>* out);
+    bool FUN_00aa3640(QPtr<QItem>* out);
 };
 
 bool QQueue::FUN_00aa3640(QPtr<QItem>* out)
@@ -31249,7 +31249,7 @@ struct QCtx {
     virtual void OnPopped();
     QSource** sources;
     unsigned int count;
-    __declspec(noinline) bool FUN_00aa4430(QPtr<QItem>* out);
+    bool FUN_00aa4430(QPtr<QItem>* out);
 };
 
 bool QCtx::FUN_00aa4430(QPtr<QItem>* out)
@@ -31338,7 +31338,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 namespace IterateAA {
 struct Ref;
 struct RefCount {
- volatile long value;
+ long value;
 };
 struct Ref {
  virtual ~Ref();
@@ -31629,14 +31629,14 @@ struct Polygon {
  void* FUN_00aac380();Object* FUN_00aabe60(void*);
  void FUN_00aac8e0();
 };
-__declspec(noinline) bool ShortArray::FUN_005c37e0(const unsigned short& value) const {
+bool ShortArray::FUN_005c37e0(const unsigned short& value) const {
  unsigned n;
  for(n=0;n<size;++n) if(data && data[n]==value) goto found;
  n=(unsigned)-1;
 found:
  return n!=(unsigned)-1;
 }
-__declspec(noinline) bool Polygon::FUN_00aac1f0(float x,float y,unsigned a,unsigned b,unsigned c) {
+bool Polygon::FUN_00aac1f0(float x,float y,unsigned a,unsigned b,unsigned c) {
  Point* p=vertices->data;
  Point& pa=p[a]; Point& pb=p[b]; Point& pc=p[c];
  float d1=(pb.x-pa.x)*(y-pa.y)-(x-pa.x)*(pb.y-pa.y);
@@ -31647,7 +31647,7 @@ __declspec(noinline) bool Polygon::FUN_00aac1f0(float x,float y,unsigned a,unsig
  if(d3<0.0f) return false;
  return true;
 }
-__declspec(noinline) bool Polygon::FUN_00aac810(unsigned a,unsigned b,unsigned c) {
+bool Polygon::FUN_00aac810(unsigned a,unsigned b,unsigned c) {
  ShortArray* list=concave;
  if(list && list->size) {
   unsigned count=list->size;
@@ -32234,11 +32234,11 @@ bool Owner_aa3c20::FUN_00aa3c20(void* context, Pair key)
             MarkedPtr oldNext(Right(), false);
             MarkedPtr newNext(Right(), true);
             long prev = oldNext.Get();
-            if (FUN_00d9b06c((volatile long*)&Left()->next, newNext.Get(), prev) != prev)
+            if (FUN_00d9b06c((long*)&Left()->next, newNext.Get(), prev) != prev)
                 continue;
             MarkedPtr currNode(Left(), false);
             long cmp = currNode.Get();
-            if (FUN_00d9b06c((volatile long*)LoadWord(prevNext), oldNext.Get(), cmp) == cmp)
+            if (FUN_00d9b06c((long*)LoadWord(prevNext), oldNext.Get(), cmp) == cmp)
                 FUN_00aa3170(Left());
             else
                 FUN_00aa31d0(context, key.a, key.b);
@@ -32373,7 +32373,7 @@ struct Lock
     }
 };
 extern Lock DAT_0106e5a0;
-struct Item { virtual void v00(); virtual void DeleteThis(); volatile long refs; };
+struct Item { virtual void v00(); virtual void DeleteThis(); long refs; };
 struct Node { Node* next; void* key; Item* value; };
 extern Node* DAT_0106e588;
 struct Map
@@ -32522,7 +32522,7 @@ struct S00aa42d0_Task {
     virtual void v18();
     virtual void Run(int arg);
     int field04;
-    volatile long refs;
+    long refs;
 };
 
 struct S00aa42d0_TaskPtr {
@@ -32704,7 +32704,7 @@ namespace f3m_00aa6dc0 {
 struct RefObj {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
     void IncRefCount() { InterlockedIncrement(&m_iRefCount); }
     void DecRefCount() { long count=InterlockedDecrement(&m_iRefCount); if (count == 0) DeleteThis(); }
 };
@@ -32714,7 +32714,7 @@ struct SP {
     SP(RefObj* p) { m_p = p; if (m_p) m_p->IncRefCount(); }
     ~SP() { if (m_p) m_p->DecRefCount(); }
     __declspec(noalias) SP& FUN_008e9650(RefObj* p);
-    __declspec(noinline) SP& FUN_008e9600(const SP& o);
+    SP& FUN_008e9600(const SP& o);
     operator RefObj*() const { return m_p; }
 };
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -32744,7 +32744,7 @@ struct Array {
     unsigned int m_uiESize;
     unsigned int m_uiGrowBy;
     void FUN_0082c0d0(unsigned int uiMaxSize);
-    __declspec(noinline) void FUN_0082b0b0(unsigned int uiIndex, const SP& element);
+    void FUN_0082b0b0(unsigned int uiIndex, const SP& element);
     unsigned int Add(const SP& element) {
         unsigned int uiIndex = m_uiSize;
         if (uiIndex >= m_uiMaxSize)
@@ -33236,11 +33236,11 @@ bool Owner::FUN_00aa3d10(unsigned int a, unsigned int b)
             MarkedPtr oldNext(Right(), false);
             MarkedPtr newNext(Right(), true);
             long prev = oldNext.Get();
-            if (FUN_00d9b06c((volatile long*)&Left()->next, newNext.Get(), prev) != prev)
+            if (FUN_00d9b06c((long*)&Left()->next, newNext.Get(), prev) != prev)
                 continue;
             MarkedPtr currNode(Left(), false);
             long cmp = currNode.Get();
-            if (FUN_00d9b06c((volatile long*)LoadWord(prevNext), oldNext.Get(), cmp) == cmp)
+            if (FUN_00d9b06c((long*)LoadWord(prevNext), oldNext.Get(), cmp) == cmp)
                 FUN_00aa3170(Left());
             else
                 FUN_00aa33a0(a, b);
@@ -33343,7 +33343,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall TlsGetValue(unsigned lo
 struct NiRef {
     virtual void Destroy(int freeMem);
     int unk04;
-    volatile long refCount;
+    long refCount;
 };
 
 struct NiPtr {
@@ -33635,7 +33635,7 @@ struct ItemList {
     ItemNode* tail;
     ItemNode* head;
     union { unsigned int count; NodePool pool; };
-    __declspec(noinline) void FUN_00827100(const PtrAb<RefObject>& ref);
+    void FUN_00827100(const PtrAb<RefObject>& ref);
 };
 void ItemList::FUN_00827100(const PtrAb<RefObject>& ref) {
     ItemNode* node=pool.FUN_00423640();
@@ -33649,7 +33649,7 @@ void ItemList::FUN_00827100(const PtrAb<RefObject>& ref) {
 struct PendingList
 {
     ItemNode* head;
-    __declspec(noinline) PtrAb<RefObject> FUN_00ab43e0(ItemNode*& iter);
+    PtrAb<RefObject> FUN_00ab43e0(ItemNode*& iter);
     inline ItemNode* GetHead() const
     {
         return head;
@@ -33662,7 +33662,7 @@ struct PendingList
     }
 };
 
-__declspec(noinline) PtrAb<RefObject> PendingList::FUN_00ab43e0(ItemNode*& iter)
+PtrAb<RefObject> PendingList::FUN_00ab43e0(ItemNode*& iter)
 {
     ItemNode* node = iter;
     iter = node ? node->next : 0;
@@ -33869,7 +33869,7 @@ bool qab0630::Entry::FUN_00ab0190(const Entry& rhs) const
 
 // @f3 0x00aa56b0 (community match, verified in this file)
 // pdb: QueuedChildren::`scalar deleting destructor' | QueuedFiles.obj | fnv360_0822_debug, objrun, medium
-__declspec(noinline) int QueuedParents::FUN_00aa56b0_Impl(const NiPointer<QueuedFile>& item)
+int QueuedParents::FUN_00aa56b0_Impl(const NiPointer<QueuedFile>& item)
 {
     int index = FUN_005e5350();
     new (buffer + index) NiPointer<QueuedFile>();
@@ -34048,7 +34048,7 @@ extern "C" char DAT_01090a78;
 extern __declspec(thread) int g_tls[];
 namespace f3m_00aa3a60 {
 extern "C" __declspec(dllimport) long __stdcall FUN_00d9b06c(volatile long*, long, long);
-extern "C" __declspec(dllimport) long __stdcall FUN_00d9b064(volatile long*);
+extern "C" __declspec(dllimport) long __stdcall FUN_00d9b064(long*);
 
 namespace f3m_00aa3a60 {
 
@@ -34150,7 +34150,7 @@ bool Owner::FUN_00aa3a60(int index, Pair key, Ref* value, bool replace)
         MarkedPtr desired(node, false);
         long expected = next.Get();
         node->next = next.Get();
-        if (FUN_00d9b06c((volatile long*)LoadWord(prevNext), desired.Get(), expected) == expected) {
+        if (FUN_00d9b06c((long*)LoadWord(prevNext), desired.Get(), expected) == expected) {
             handler->Done();
             break;
         }
@@ -34179,7 +34179,7 @@ struct Pt
         y = fY;
         z = fZ;
     }
-    __declspec(noinline) void FUN_00468d00()
+    void FUN_00468d00()
     {
         float fLength = (float)sqrt(x * x + y * y + z * z);
         if (fLength > 1e-06f)
@@ -34392,7 +34392,7 @@ struct CountedObject
     virtual void Destroy();
     inline void IncRefCount() { InterlockedIncrement(&refs); }
     inline void DecRefCount() { if (!InterlockedDecrement(&refs)) Destroy(); }
-    volatile long refs;
+    long refs;
 };
 
 struct PTListItem { PTListItem* next; PTListItem* prev; CountedObject* data; };
@@ -34585,7 +34585,7 @@ namespace f3m_00aab6b0 {
 namespace f3m_00aab6b0 {
 struct Vec3_aab6 {
     float x, y, z;
-    __declspec(noinline) void FUN_00468d00() {
+    void FUN_00468d00() {
         float n = (float)sqrt(x*x + y*y + z*z);
         if (n > 1e-6f) { float r = 1.0f / n; x *= r; y *= r; z *= r; }
         else { x = 0; y = 0; z = 0; }

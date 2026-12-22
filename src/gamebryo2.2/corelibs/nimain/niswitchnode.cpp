@@ -1014,7 +1014,7 @@ struct Arr_a94440
 struct Node_a94440
 {
     int unk[46];
-    volatile int m_b8;
+    int m_b8;
     Arr_a94440 m_kArrBC;
     void FUN_00a5ed10(void* a1, int a2);
     void FUN_00a94440(void* a1, int a2);

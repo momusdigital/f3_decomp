@@ -360,7 +360,7 @@ class hkPackedNiTriStripsShape_StandIn : public hkpShapeCollection
 // pdb: hkpShapeCollection::getMaximumProjection | hkpShapeCollection.obj | fnv360_0822_retail, ustr + bridge(ustr|vtable) + skyrim(ustr), high
 float hkPackedNiTriStripsShape_StandIn::hkpShapeCollection_getMaximumProjection(int arg)
 {
-    volatile float maxProj;
+    float maxProj;
     __declspec(align(16)) float buf[125];
 
     S00d216e0_timer(str_010ce228);

@@ -35,7 +35,7 @@ struct ListTagSub21880
     void** m_data;
     unsigned int m_size;
 
-    __declspec(noinline) bool FUN_004216e0(const ListTagSub21880* o) const
+    bool FUN_004216e0(const ListTagSub21880* o) const
     {
         if (o->m_size != m_size) return false;
         for (unsigned int i = 0; i < m_size; ++i) {

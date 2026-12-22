@@ -6,7 +6,7 @@ struct Obj00a9a120
 {
     virtual void f0();
     virtual void f1();
-    volatile long m_ref;
+    long m_ref;
 };
 extern Obj00a9a120* DAT_011f5f3c;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -219,7 +219,7 @@ bool __thiscall A9a030Fog::FUN_00a9a030(FUN_00a99ed0* other)
 
     if (base->FUN_00a62140(reinterpret_cast<NiObject*>(other)))
     {
-        volatile unsigned char* ownFlags = reinterpret_cast<volatile unsigned char*>(&m_uiObjectFlags);
+        volatile unsigned char* ownFlags = reinterpret_cast<unsigned char*>(&m_uiObjectFlags);
         unsigned char* otherFlags = reinterpret_cast<unsigned char*>(&other->m_uiObjectFlags);
 
         if (((*ownFlags ^ *otherFlags) & 1) == 0)

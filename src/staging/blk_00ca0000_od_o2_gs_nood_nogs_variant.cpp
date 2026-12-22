@@ -38,8 +38,7 @@ __forceinline void cbfTimer(const char* name)
     if (cmd < (CbfTimerCmd*)stream->m_pCurrentCommand)
     {
         cmd->m_pCommandName = name;
-        _ReadWriteBarrier();
-        volatile unsigned int stamped = (unsigned int)__rdtsc();
+        unsigned int stamped = (unsigned int)__rdtsc();
         cmd->m_uiStartTicks = stamped;
         stream->m_kRayEnd = (char*)(cmd + 1);
     }

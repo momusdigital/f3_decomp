@@ -2760,7 +2760,7 @@ namespace f3m_009a1c20 {
 struct V8 { float x[8]; };
 // pdb: hkpSoftContactModifierConstraintAtom::collisionResponseEndCallback | hkpConstraintAtom.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkpMovingSurfaceModifierConstraintAtom::collisionResponseBeginCallback)
 // pdb params: cp, impulseApplied, inA, velA, inB, velB
-__declspec(noinline) void __stdcall FUN_009a1c20(int a, int b, V8* src1, int c, V8* src2) {
+void __stdcall FUN_009a1c20(int a, int b, V8* src1, int c, V8* src2) {
  DAT_01169330=src1->x[0]; DAT_01169334=src1->x[1]; DAT_01169338=src1->x[2]; DAT_0116933c=src1->x[3]; DAT_01169340=src1->x[4]; DAT_01169344=src1->x[5]; DAT_01169348=src1->x[6]; DAT_0116934c=src1->x[7];
  DAT_01169350=src2->x[0]; DAT_01169354=src2->x[1]; DAT_01169358=src2->x[2]; DAT_0116935c=src2->x[3]; DAT_01169360=src2->x[4]; DAT_01169364=src2->x[5]; DAT_01169368=src2->x[6]; DAT_0116936c=src2->x[7]; }
 }   // namespace f3m_009a1c20
@@ -3292,8 +3292,8 @@ void* FUN_009bf500::DeleteThis(int flag) throw()
 // @f3 0x009b1250 (community match, verified in this file)
 namespace f3m_009b1250 {
 int hkString_strCmp(int, int);
-static __declspec(noinline) int FUN_009b1250(int a0, int a1) { return hkString_strCmp(a0, a1) == 0; }
-volatile int g_in; volatile int g_in2; volatile int g_out;
+static int FUN_009b1250(int a0, int a1) { return hkString_strCmp(a0, a1) == 0; }
+int g_in; int g_in2; int g_out;
 void caller_of_FUN_009b1250() { g_out = FUN_009b1250(g_in, g_in2); }
 }   // namespace f3m_009b1250
 
@@ -3418,7 +3418,7 @@ unsigned int unkc4;
 unsigned int unkc8;
 unsigned int unkcc;
 // pdb: calcVelocityForDeactivation | hkpRigidMotionUtil.obj | tesv_win, objrun_open, low
-Vector first,second;};static __declspec(noinline) float FUN_009a9b30(const Owner*owner,float t){float second=owner->second.LengthSquared();float first=owner->first.LengthSquared();float result=t*t*second+first;return result;}const Owner*volatile input;volatile float factor,result;void caller_of_FUN_009a9b30(){result=FUN_009a9b30(input,factor);}}
+Vector first,second;};static float FUN_009a9b30(const Owner*owner,float t){float second=owner->second.LengthSquared();float first=owner->first.LengthSquared();float result=t*t*second+first;return result;}const Owner*volatile input;volatile float factor,result;void caller_of_FUN_009a9b30(){result=FUN_009a9b30(input,factor);}}
 }   // namespace f3m_009a9b30
 
 // @f3 0x009b1330 (community match, verified in this file)
@@ -3428,7 +3428,7 @@ int __cdecl hkString_strCmp(const char* a, const char* b);
 struct Item { virtual void v00(); virtual void v01(); virtual void v02(); virtual const char* GetName(); };
 struct ItemArray { Item** data; int count; };
 // pdb: `anonymous namespace'::Reader::_getType | hkXmlTagfileReader.obj | tesv_win, caller_sim, low
-static __declspec(noinline) Item* FUN_009b1330(const ItemArray& items, const char* name) {
+static Item* FUN_009b1330(const ItemArray& items, const char* name) {
     for (int i = items.count - 1; i >= 0; i--) {
         const char* itemName = items.data[i]->GetName();
         if (hkString_strCmp(itemName, name) == 0) return items.data[i];
@@ -3654,7 +3654,7 @@ struct Reg { char pad[0x24]; virtual void vfn00(); virtual void vfn04(); virtual
 struct Ctx { Reg* FUN_009ee790(); void FUN_009ee740(const char* s, unsigned int n); };
 extern unsigned int __cdecl FUN_009233f0(const char* s);
 // pdb: saveCstring | hkObjectCopier.obj | fnv360_0822_retail, call_gap + bridge(call_gap|objrun) + skyrim(call_gap), high
-static __declspec(noinline) int saveCstring(int a0, int a1, int a2, PairArray* arr, const char* name, Ctx* ctx, unsigned int id) {
+static int saveCstring(int a0, int a1, int a2, PairArray* arr, const char* name, Ctx* ctx, unsigned int id) {
     int v = ctx->FUN_009ee790()->vfn20();
     if (arr->size == (int)(arr->capAndFlags & 0x3fffffff)) FUN_00901f10(arr, 8);
     Pair* data = arr->data;
@@ -3666,7 +3666,7 @@ static __declspec(noinline) int saveCstring(int a0, int a1, int a2, PairArray* a
     ctx->FUN_009ee740(name, n);
     return 0;
 }
-volatile int g0,g1,g2,g3,g4,g5,g6; volatile int g_out;
+volatile int g0,g1,g2,g3,g4,g5,g6; int g_out;
 void caller_of_FUN_009b3360() { g_out = saveCstring(g0,g1,g2,(PairArray*)g3,(const char*)g4,(Ctx*)g5,(unsigned)g6); }
 }   // namespace f3m_009b3360
 
@@ -4676,7 +4676,7 @@ struct NullTerminatedFactoryList770 {
     int FUN_009b1310() const throw();
 };
 extern NullTerminatedFactoryList770 DAT_00f793e0;
-__declspec(noinline) static Factory770* FUN_009b1330(const FactoryArray770& factories,const ClassKey770* input) throw()
+static Factory770* FUN_009b1330(const FactoryArray770& factories,const ClassKey770* input) throw()
 {
     const ClassKey770* key=input;
     for(int i=factories.size-1;i>=0;--i)

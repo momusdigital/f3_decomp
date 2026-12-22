@@ -194,12 +194,12 @@ struct SweepFactors
 {
     union
     {
-        volatile unsigned int ticks;
+        unsigned int ticks;
         float a;
     };
     union
     {
-        volatile unsigned int laterTicks;
+        unsigned int laterTicks;
         float b;
     };
 };
@@ -210,9 +210,7 @@ struct CommandTimingEntry
     unsigned int m_uiEndTicks;
     void setTime()
     {
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        _ReadWriteBarrier();
+        unsigned int t = (unsigned int)__rdtsc();
         m_uiStartTicks = t;
     }
 };
@@ -308,7 +306,7 @@ static __forceinline void calcTimInfo(const hkMotionStateS& ms0, const hkMotionS
                                       hkVector4S& timInfo, SweepFactors& work)
 {
     work.b = deltaTime;
-    work.a = work.b * (*(const volatile float*)&(ms0.m_vCenterOfMass1(3)));
+    work.a = work.b * (*(const float*)&(ms0.m_vCenterOfMass1(3)));
     work.b *= ms1.m_vCenterOfMass1(3);
     __m128 r0 = _mm_load_ss(&work.a);
     __m128 s0 = _mm_shuffle_ps(r0, r0, 0);
@@ -317,8 +315,8 @@ static __forceinline void calcTimInfo(const hkMotionStateS& ms0, const hkMotionS
         (_mm_mul_ps((_mm_shuffle_ps((_mm_load_ss(&work.b)), (_mm_load_ss(&work.b)), 0)),
                     (_mm_sub_ps((ms1.m_vCenterOfMass1.m_vComponents), (ms1.m_vCenterOfMass0.m_vComponents)))))));
     timInfo(3) =
-        (*(const volatile float*)&(ms0.m_kDeltaAngle(3))) * work.a * (*(const volatile float*)&(ms0.m_fObjectRadius)) +
-        (*(const volatile float*)&(ms1.m_kDeltaAngle(3))) * work.b * (*(const volatile float*)&(ms1.m_fObjectRadius));
+        (*(const float*)&(ms0.m_kDeltaAngle(3))) * work.a * (*(const float*)&(ms0.m_fObjectRadius)) +
+        (*(const float*)&(ms1.m_kDeltaAngle(3))) * work.b * (*(const float*)&(ms1.m_fObjectRadius));
 }
 
 struct hkGskAgentS

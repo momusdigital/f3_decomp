@@ -118,7 +118,7 @@ class ShaderObject {
 public:
     virtual void Reserved();
     virtual void Destroy();
-    volatile long references;
+    long references;
     void IncRefCount() { InterlockedIncrement(&references); }
     void DecRefCount() { if (!InterlockedDecrement(&references)) Destroy(); }
 };
@@ -1753,7 +1753,7 @@ public:
         unsigned int m_uiCount;
         Node* Allocate();
     } m_kItemCount;
-    __declspec(noinline) void FUN_00827100(Ref<T> const& item)
+    void FUN_00827100(Ref<T> const& item)
     {
         Node* node = m_kItemCount.Allocate();
         T* old = node->m_element;
@@ -3920,7 +3920,7 @@ struct Data { int unk00,unk04,unk08,unk0c,unk10; Data14* m_p14; };
 struct Destroyable { virtual void Destroy(int); };
 struct RefObject { virtual void Slot0(); virtual void Delete(); long refs; };
 struct Smart { RefObject* p; void Reset(){ RefObject* old=p; if(old){ if(!InterlockedDecrement(&old->refs)) old->Delete(); p=0; }} ~Smart(){ RefObject* old=p; if(old && !InterlockedDecrement(&old->refs)) old->Delete(); } };
-struct FUN_00bd12d0 { FNVPointerListItem* head; FNVPointerListItem* tail; unsigned count; ~FUN_00bd12d0() throw();  void RemoveHead(){ FNVPointerListItem* node=head; head=node->m_pkNext; if(head) head->m_pkPrev=0; else tail=0; node->m_element=0; DAT_0106e5a0.FUN_00409a80(0); node->m_pkPrev=0; node->m_pkNext=DAT_0106e588; DAT_0106e588=node; if(--DAT_0106e5a4==0){ long owner=*(long const volatile*)&DAT_0106e5a0.value; DAT_00d9b06c((volatile long*)&DAT_0106e5a0,0,owner); } --count; } };
+struct FUN_00bd12d0 { FNVPointerListItem* head; FNVPointerListItem* tail; unsigned count; ~FUN_00bd12d0() throw();  void RemoveHead(){ FNVPointerListItem* node=head; head=node->m_pkNext; if(head) head->m_pkPrev=0; else tail=0; node->m_element=0; DAT_0106e5a0.FUN_00409a80(0); node->m_pkPrev=0; node->m_pkNext=DAT_0106e588; DAT_0106e588=node; if(--DAT_0106e5a4==0){ long owner=*(long const volatile*)&DAT_0106e5a0.value; DAT_00d9b06c((long*)&DAT_0106e5a0,0,owner); } --count; } };
 struct FUN_00ae89e0 { int unk00,unk04,unk08,unk0c,unk10; void FUN_00ae7440(); ~FUN_00ae89e0(); void Reset(){ FUN_00ae7440(); unk0c=unk04; unk04=0; unk08=0; unk10=0; } };
 void FUN_0089e890(void*);
 struct MapBase { virtual void Slot(); int unk04; void* data; int unk0c; virtual ~MapBase(){ FUN_006bd950(); FUN_0089e890(data); } void FUN_006bd950(); };
@@ -4000,7 +4000,7 @@ class NiRefObject
   public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -4193,7 +4193,7 @@ struct ShaderDefinition { const char* file; ShaderMacro macros[9]; };
 struct ShaderObject {
     virtual void Reserved();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { if (!InterlockedDecrement(&refs)) DeleteThis(); }
 };
@@ -4466,7 +4466,7 @@ namespace f3m_00af03c0 {
 struct ShaderResource {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long references;
+    long references;
 };
 struct ShaderOwner {
     unsigned int unk00, unk04, unk08, unk0c;
@@ -4895,7 +4895,7 @@ class List_b9fcc0
         return result;
     }
     RefPtr_b9fcc0 FUN_00af0700(const FirstOwner& r);
-    __declspec(noinline) RefPtr_b9fcc0 FUN_00ab43e0(void*& p);
+    RefPtr_b9fcc0 FUN_00ab43e0(void*& p);
     RefPtr_b9fcc0 PopFront();
     RefPtr_b9fcc0 PopBack();
     void ReleaseRefCountedNode(Node* node);
@@ -5670,12 +5670,12 @@ class Self
     char unk1DE;
     char unk1DF;
     int m_1e0;
-    __declspec(noinline) void FUN_00ae3860(RefPtr_b9fcc0& a, void*& b);
+    void FUN_00ae3860(RefPtr_b9fcc0& a, void*& b);
     void FUN_00ae4100(Item* item);
     unsigned int FUN_0082d9f0(void* p);
     unsigned int FUN_00ae5870(ParamObj* arg);
 };
-__declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00ab43e0(void*& p)
+RefPtr_b9fcc0 List_b9fcc0::FUN_00ab43e0(void*& p)
 {
     Node* node = static_cast<Node*>(p);
     if (node == m_pFirstNode)
@@ -5700,7 +5700,7 @@ __declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00ab43e0(void*& p)
     --m_uiItemCount;
     return item;
 }
-__declspec(noinline) void Self::FUN_00ae3860(RefPtr_b9fcc0& value, void*& position)
+void Self::FUN_00ae3860(RefPtr_b9fcc0& value, void*& position)
 {
     LightContext* context = reinterpret_cast<LightContext*>(m_1e0);
     Item* item = value;

@@ -1216,7 +1216,7 @@ struct RefObject
 {
     virtual void Virtual0();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -1347,7 +1347,7 @@ struct A33950RefObject
 {
     virtual void Unused();
     virtual void Release();
-    volatile long refCount;
+    long refCount;
 };
 struct A33950BinaryInput
 {
@@ -2778,7 +2778,6 @@ struct NewSequence : SeqRefObject
     int unk70;
 };
 void __cdecl ConvertOldSequence(OldSequence* pkOld, SeqPtr<NewSequence>& spOut) throw();
-extern "C" void _ReadWriteBarrier(void);
 struct S00a32fa0_Ctl
 {
     virtual void V00();
@@ -2875,7 +2874,6 @@ struct S00a32fa0_SP
     void Drop()
     {
         RefObj* old = m_p;
-        _ReadWriteBarrier();
         if (old && InterlockedDecrement(&old->m_iObjectReferenceCount) == 0)
             old->Release();
     }
@@ -3020,8 +3018,8 @@ struct LegacyController : RefObj
     unsigned short unk0a;
     float frequency;
     float phase;
-    volatile float begin;
-    volatile float end;
+    float begin;
+    float end;
 };
 struct LegacyItem
 {

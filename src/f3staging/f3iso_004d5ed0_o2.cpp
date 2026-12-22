@@ -14,7 +14,7 @@ class NiRefObject {
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 
     __forceinline void IncRefCount() {
         InterlockedIncrement(&references);
@@ -58,7 +58,7 @@ public:
 class FUN_004d5ed0 : public FUN_004d5e40 {
 public:
     FUN_004d5ed0();
-    __declspec(noinline) FUN_004d5ed0(const FUN_004d5ed0& o);
+    FUN_004d5ed0(const FUN_004d5ed0& o);
     __forceinline ~FUN_004d5ed0() {}
 };
 

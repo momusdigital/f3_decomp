@@ -1310,7 +1310,7 @@ bool Owner19::FUN_00a619f0(int value1, int value2, int value3)
 {
     m_other->FUN_00908a00();
     if (m_renderer != 0) {
-        int k = *(volatile int*)&value1;
+        int k = *(int*)&value1;
         m_renderer->FUN_009ee8d0(FUN_00a617d0() + 9);
         m_renderer->FUN_009ee560(6);
         reinterpret_cast<Base19*>(reinterpret_cast<char*>(this) - 8)->FUN_00a61800(k);
@@ -3000,7 +3000,7 @@ struct CollideParams
 };
 
 // Relative velocity of the two bodies at the contact point, in the contact's own frame.
-__declspec(noinline) void __cdecl FUN_00a7d850(const ConstraintInfo& info, BodyVelocity& velA, BodyVelocity& velB, hkVector4& out)
+void __cdecl FUN_00a7d850(const ConstraintInfo& info, BodyVelocity& velA, BodyVelocity& velB, hkVector4& out)
 {
     hkVector4 angular;
     angular._setMul3(info.m_angularA, velA.m_angular);
@@ -4618,7 +4618,7 @@ struct S687a0_MonitorStream
 
 
 // pdb: hkContactPointViewer_displayArrow | hkpContactPointViewer.obj | fnv360_0822_retail, ustr, medium
-static __declspec(noinline) void FUN_00a687a0(const S687a0_Vector4& from, const S687a0_Vector4& dir, S687a0_Handler* handler, int color, int id)
+static void FUN_00a687a0(const S687a0_Vector4& from, const S687a0_Vector4& dir, S687a0_Handler* handler, int color, int id)
 {
     const S687a0_Vector4& d = dir;     // read through a local reference, which sets the original's operand order
     {
@@ -4646,7 +4646,7 @@ static __declspec(noinline) void FUN_00a687a0(const S687a0_Vector4& from, const 
     HK_TIMER_END();
 }
 
-volatile int g687a0_in;
+int g687a0_in;
 S687a0_Vector4 g687a0_a, g687a0_b;
 S687a0_Handler* volatile g687a0_h;
 void caller_of_S687a0() { FUN_00a687a0(g687a0_b, g687a0_a, g687a0_h, g687a0_in, g687a0_in); }
@@ -6623,7 +6623,6 @@ struct MonitorStream {
         if (stream->end < stream->capacityMinus16) {
             TimerCommand* command = reinterpret_cast<TimerCommand*>(stream->end);
             command->name = name;
-            _ReadWriteBarrier();
             command->setTime();
             stream->end = reinterpret_cast<char*>(command + 1);
         }
@@ -6778,7 +6777,7 @@ static __forceinline void calculatePerpendicularVector(const Vec4& vin, Vector4&
 // Defined here, static and noinline, as in the original file: the compiler then gives it a private convention
 // (from in ECX, dir in EAX, rest on the stack), which the caller below relies on. throw() keeps the
 // ProfileScope destructor from adding an EH frame, which would change that convention.
-static __declspec(noinline) void FUN_00a687a0(DisplayHandler* handler, const Vec4& from, const Vec4& dir,
+static void FUN_00a687a0(DisplayHandler* handler, const Vec4& from, const Vec4& dir,
                                              int color, int tag) throw()
 {
     ProfileScope timer(DAT_00e86fac);

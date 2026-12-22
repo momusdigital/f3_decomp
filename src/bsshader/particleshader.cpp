@@ -112,7 +112,7 @@ struct ComTarget
 {
     virtual void vfn_0();
     virtual void vfn_4();
-    volatile long refCount;
+    long refCount;
 };
 
 struct RefSlot

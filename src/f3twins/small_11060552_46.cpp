@@ -9,7 +9,7 @@ void __fastcall FUN_00424aa0(void*);
 void __cdecl FUN_00d99800();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
 
-__declspec(noinline) void FUN_00d84070()
+void FUN_00d84070()
 {
     FUN_00c01f76(&DAT_01173b08, 4, 156, (void*)FUN_004280b0, (void*)FUN_00424aa0);
     FUN_00c00d1f(FUN_00d99800);

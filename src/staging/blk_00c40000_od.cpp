@@ -1658,7 +1658,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long 
 struct RefObj {
     int unk00;
     int unk04;
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
 };
 
 struct RefPtr {

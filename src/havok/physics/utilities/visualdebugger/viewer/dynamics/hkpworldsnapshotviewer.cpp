@@ -128,7 +128,7 @@ void FUN_00c7be20_cls::CopySourceArray(FUN_00c7be20_arr* out)
             }
             FUN_00901e90(out, (unsigned int)newCap, 4);
         }
-        *(volatile int*)&out->m_uiItemCount = iCount;
+        *(int*)&out->m_uiItemCount = iCount;
         int iRemaining = m_48->m_0c;
         int* pSrcData = m_48->m_08;
         int* pDstData = *(int* volatile*)&out->m_data;

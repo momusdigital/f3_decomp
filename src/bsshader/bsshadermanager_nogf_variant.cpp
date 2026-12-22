@@ -180,10 +180,7 @@ class SkyShaderProperty
     NiPointer<NiTexture> m_spTexture;
     void SetTexture(NiTexture*);
 };
-#pragma intrinsic(sin, cos)
 // The shipped setter was built without optimization.
-#pragma optimize("", off)
-#pragma optimize("", on)
 void __cdecl FUN_00b4f2f0(int idx, ShadowSceneNode* p);
 struct ImageSpaceTexture
 {

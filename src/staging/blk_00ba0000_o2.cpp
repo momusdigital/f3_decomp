@@ -770,7 +770,7 @@ char __thiscall FUN_00bb9560_Class::FUN_00bb9560()
 
 struct RefCounted
 {
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     virtual void v0();
     virtual void v1();
 };
@@ -2252,7 +2252,7 @@ struct ShaderProgram
 {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long references;
+    long references;
     void IncRefCount()
     {
         InterlockedIncrement(&references);
@@ -2465,7 +2465,7 @@ struct NiRefObj_S
     virtual void DeleteThis();
     virtual const NiRTTI_S* GetRTTI() const;
     virtual struct NiNode_S* IsSceneNode();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -2729,7 +2729,7 @@ void GeomCollector_S::CollectShaderGeometries(NiAVObj_S* obj)
 class ImgRef
 {
   public:
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
     virtual void v0();
     virtual void v1();
 };
@@ -2739,7 +2739,7 @@ class ImgLock
   public:
     void Enter();
     void Leave();
-    __declspec(noinline) void Track(const class ImgRefHold& item);
+    void Track(const class ImgRefHold& item);
     void Other(ImgRef* p);
 };
 
@@ -3794,7 +3794,7 @@ class NiRefObject
   public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -3869,8 +3869,8 @@ void FUN_00bae980_cls::FUN_00bae980(FUN_00bae980_cls* apTarget, unsigned int arg
             apTarget->m_080->IncRefCount();
         }
     }
-    *(volatile float*)&apTarget->m_084 = m_084;
-    *(volatile unsigned int*)&apTarget->m_08c = m_08c;
+    *(float*)&apTarget->m_084 = m_084;
+    *(unsigned int*)&apTarget->m_08c = m_08c;
     _ReadWriteBarrier();
 
     NiRefObject* old70 = apTarget->m_070;
@@ -4428,7 +4428,7 @@ class NiRefObject
   public:
     virtual void v0();
     virtual void v1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk08;
     int unk0c;
     int unk10;
@@ -8933,7 +8933,7 @@ struct RefTexture
 {
     virtual void unused();
     virtual void Release();
-    volatile long count;
+    long count;
     void DecRefCount()
     {
         if (!InterlockedDecrement(&count))
@@ -9559,7 +9559,7 @@ ListItemBA8* __cdecl NewListItemBA8(NiAVObjectBA8* pkObject);
 class GeometryListBA8
 {
   public:
-    __declspec(noinline) void AddTail(const NiPointerBA8<NiAVObjectBA8>& spRetainedObject)
+    void AddTail(const NiPointerBA8<NiAVObjectBA8>& spRetainedObject)
     {
         ListItemBA8* pkItem = NewListItemBA8(spRetainedObject.m_pObject);
         pkItem->m_pkNext = 0;
@@ -9968,7 +9968,7 @@ struct RefObj
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -11151,7 +11151,7 @@ struct Resource
 {
     virtual void unused();
     virtual void destroy();
-    volatile long refs;
+    long refs;
 };
 struct StageReturn
 {
@@ -11883,7 +11883,7 @@ class RefObj_b4622
   public:
     virtual void v0();
     virtual void v1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 class FUN_00bb3d80_cls
 {
@@ -12931,7 +12931,7 @@ int __stdcall FUN_00ba8a90(int arg0, int arg1, int arg2, int arg3, int arg4, int
 
 // The pack names the two 16-bit count pairs as integer storage words.
 // Decode/update those words without accessing a different scalar type.
-__declspec(noinline) void EffectArray::FUN_00ba3aa0(unsigned index, EffectParam* const& value)
+void EffectArray::FUN_00ba3aa0(unsigned index, EffectParam* const& value)
 {
     unsigned size = static_cast<unsigned>(unk08) >> 16;
     if (index >= size)
@@ -14474,7 +14474,7 @@ struct RefObj
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_refs;
+    long m_refs;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_refs) == 0)
@@ -14745,7 +14745,7 @@ struct Program
 {
     virtual void v0();
     virtual void Destroy();
-    volatile long references;
+    long references;
 };
 struct Pointer
 {
@@ -15229,7 +15229,7 @@ class RefObject_bb37
   public:
     virtual ~RefObject_bb37();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement((long volatile*)&m_uiRefCount);
@@ -16128,7 +16128,7 @@ struct RefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
 };
 struct RefPointer
 {
@@ -17134,7 +17134,7 @@ struct List593 : List_b9fcc0 {
     RefPtr_b9fcc0 FUN_00ab43e0(void*&);
     RefPtr_b9fcc0 FUN_00af0700(const RefPtr_b9fcc0&);
 };
-__declspec(noinline) RefPtr_b9fcc0 List593::FUN_00ab43e0(void*& key)
+RefPtr_b9fcc0 List593::FUN_00ab43e0(void*& key)
 {
     SessionNode* node = (SessionNode*)key;
     if (node == head)
@@ -17159,7 +17159,7 @@ __declspec(noinline) RefPtr_b9fcc0 List593::FUN_00ab43e0(void*& key)
     --count;
     return result;
 }
-__declspec(noinline) RefPtr_b9fcc0 List593::FUN_00af0700(const RefPtr_b9fcc0& item)
+RefPtr_b9fcc0 List593::FUN_00af0700(const RefPtr_b9fcc0& item)
 {
     SessionNode* node = head;
     while (node)
@@ -18528,7 +18528,7 @@ struct ISRefObject
 {
     virtual ~ISRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -19692,7 +19692,7 @@ struct Call368 : P368Shader {
 
 };
 
-__declspec(noinline) bool Call368::FUN_00468ec0(int n) {
+bool Call368::FUN_00468ec0(int n) {
 
     return double(shaderFlagWords[unsigned(n) >> 5] & (1u << (unsigned(n) % 32))) > 0.0;
 

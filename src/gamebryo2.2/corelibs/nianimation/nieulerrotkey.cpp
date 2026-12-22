@@ -6,7 +6,7 @@ extern unsigned char DAT_011f3758[];
 class ChannelState
 {
   public:
-    __declspec(noinline) void ClearFloatKeys();
+    void ClearFloatKeys();
     int unk00, unk04, unk08, unk0c, unk10;
     // Three presence/count values, followed by the three channel type codes.
     // A single property block keeps every cursor access within its array.

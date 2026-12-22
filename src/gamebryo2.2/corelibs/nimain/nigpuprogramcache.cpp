@@ -890,7 +890,7 @@ struct Ee9b10_Map
     int unk00;
     unsigned int m_uiHashSize;
     MapItem** m_ppkHashTable;
-    bool __declspec(noinline) Lookup(NiFixedString& key, Ee9b10_Value*& val);
+    bool Lookup(NiFixedString& key, Ee9b10_Value*& val);
 };
 
 struct Ee9b10_Visitor
@@ -1622,7 +1622,7 @@ struct OwnerMap : public FixedStringMap
     void GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val);
 };
 
-__declspec(noinline) void OwnerMap::GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val)
+void OwnerMap::GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val)
 {
     MapItem* item = pos;
     key = item->m_key;

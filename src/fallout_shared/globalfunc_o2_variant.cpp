@@ -2378,7 +2378,7 @@ struct RefPtr6b3c0
         if (m_p)
             m_p->IncRefCount();
     }
-    __declspec(noinline) RefPtr6b3c0& operator=(const RefPtr6b3c0& other)
+    RefPtr6b3c0& operator=(const RefPtr6b3c0& other)
     {
         if (m_p != other.m_p)
         {

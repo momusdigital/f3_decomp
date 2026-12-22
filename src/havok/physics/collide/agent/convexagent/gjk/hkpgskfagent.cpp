@@ -328,6 +328,6 @@ FUN_00dabf10* __cdecl FUN_00dacc00(int a, int b, int unused, int c)
     return static_cast<GskInitDACC*>(allocateAgentDACC(0x30))->FUN_00dabf10(a, b, 0);
 }
 
-__declspec(noinline) void __cdecl InitVtable(FUN_00dacc70_vt* p);
+void __cdecl InitVtable(FUN_00dacc70_vt* p);
 
 typedef FUN_00dacc70_vt D41FD0AgentFuncs;

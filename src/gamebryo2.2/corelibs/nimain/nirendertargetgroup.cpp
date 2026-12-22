@@ -279,7 +279,7 @@ struct RenderBuffer
 {
     virtual void Unknown();
     virtual void Destroy();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 struct RendererData;
 struct FUN_00ee8560

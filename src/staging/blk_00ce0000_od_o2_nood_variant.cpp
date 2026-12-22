@@ -91,7 +91,7 @@ extern "C" __m128 _mm_unpackhi_ps(__m128, __m128);
 struct QuaternionVector
 {
     __m128 value;
-    __declspec(noinline) void FUN_00c66320(const QuaternionVector* left, const QuaternionVector* right)
+    void FUN_00c66320(const QuaternionVector* left, const QuaternionVector* right)
     {
         __m128 a = left->value;
         __m128 b = right->value;
@@ -188,7 +188,6 @@ extern "C" __m128 _mm_min_ps(__m128 a, __m128 b);
 extern "C" __m128 _mm_max_ps(__m128 a, __m128 b);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern unsigned int DAT_0126835c;
 void* __cdecl FUN_00c85750(void);
 struct S00cfac20_Vec
@@ -241,8 +240,7 @@ static inline void S00cfac20_timer(const char* name)
     if (p < mon->end)
     {
         *(const char**)p = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
         p += 0xc;
         mon->cur = p;

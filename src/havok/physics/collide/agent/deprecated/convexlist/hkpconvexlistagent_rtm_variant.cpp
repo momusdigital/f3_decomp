@@ -184,7 +184,6 @@ struct __declspec(align(16)) S00d33940_Out
 };
 extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
-extern "C" void _ReadWriteBarrier(void);
 extern DWORD DAT_0126835c;
 extern char DAT_010cebd0;
 struct HitCollector
@@ -195,7 +194,6 @@ struct HitCollector
 void __cdecl hkpGskBaseAgent_staticGetPenetrations(void* a, void* b, void* c, HitCollector* col);
 void __cdecl FUN_00d34790(void* a, void* b, void* c, void* d);
 // @fnv 0x00d33b90
-extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 extern unsigned long DAT_0126835c;
 extern const char str_01076f38[];
@@ -634,18 +632,18 @@ struct ScalarScratch
     union
     {
         float factor;
-        volatile unsigned stamp;
+        unsigned stamp;
     } a;
     float radius;
     union
     {
         float factor;
-        volatile unsigned stamp;
+        unsigned stamp;
     } b;
     union
     {
         ShapeHead* shape;
-        volatile unsigned stamp;
+        unsigned stamp;
     } last;
 };
 __forceinline void calculateMotion(const Obj& oa, const Obj& ob, ScalarScratch& scratch, Vec4& vec)
@@ -706,7 +704,6 @@ __forceinline void Agent::processCached(const Shape& a, const Shape& b, const Ar
         if (pRec < (Rec12*)pBuf->end)
         {
             pRec->name = str_010ceca0;
-            _ReadWriteBarrier();
             scratch.a.stamp = (unsigned int)__rdtsc();
             pRec->tick = scratch.a.stamp;
             scratch.first.monitor->cursor = (char*)(pRec + 1);

@@ -483,7 +483,7 @@ struct hkBoolD608
 int __cdecl FUN_00cb0fa0(int, int);
 struct R
 {
-    volatile char value;
+    char value;
     R(bool b) : value(b)
     {}
 };
@@ -732,9 +732,9 @@ class FUN_00d73410
     int m_iUnk0C;
     FUN_00d73410();
 };
-volatile char g_d61430_c;
+char g_d61430_c;
 char g_d61430_sink;
-volatile char g_d61450_c;
+char g_d61450_c;
 char g_d61450_sink;
 struct D6C1B0Owner
 {
@@ -742,7 +742,7 @@ struct D6C1B0Owner
     void(__cdecl* unk04)(int, int, D6C180Command**);
     int unk08;
 };
-volatile int g_d6c1b0_a1;
+int g_d6c1b0_a1;
 D6C1B0Owner* volatile g_d6c1b0_owner;
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -877,7 +877,7 @@ inline float Fwd(float x)
 }
 
 // @f3 0x00a02b30 (community match, verified in this file)
-static __declspec(noinline) float FUN_00d6b3c0(__m128* p, float a1, float a2)
+static float FUN_00d6b3c0(__m128* p, float a1, float a2)
 {
     float* v = (float*)p;
     float lenSq = v[1] * v[1] + v[0] * v[0] + v[2] * v[2];

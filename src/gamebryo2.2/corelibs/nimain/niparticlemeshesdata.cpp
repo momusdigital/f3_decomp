@@ -247,7 +247,7 @@ struct FakeObj543
 {
     virtual void Unk00();
     virtual void DeleteThis();
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
 };
 struct StreamHelper543
 {

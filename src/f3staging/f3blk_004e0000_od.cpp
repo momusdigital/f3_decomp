@@ -675,7 +675,7 @@ struct f3_004ffdb0_Pair {
 struct f3_004ffdb0_Sub98 { void FUN_00b10fe0(); };
 void FUN_00458210(void*,f3m_004fed60::Input*);
 void TESForm_AddCompileIndex(f3_004ffdb0_Pair*,f3m_004fed60::Input*);
-struct f3_004ffdb0_Rec : f3m_004fed60::Obj { __declspec(noinline) unsigned char FUN_004ffdb0(f3m_004fed60::Input*); };
+struct f3_004ffdb0_Rec : f3m_004fed60::Obj { unsigned char FUN_004ffdb0(f3m_004fed60::Input*); };
 // pdb: TESWeather::Load | TESWeather.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
 unsigned char f3_004ffdb0_Rec::FUN_004ffdb0(f3m_004fed60::Input* s)

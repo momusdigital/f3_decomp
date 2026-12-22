@@ -372,7 +372,7 @@ struct FUN_00c25850_cls
 {
     void* m_pVTable;
     int m_iValue04;
-    volatile int m_iValue08;
+    int m_iValue08;
     volatile int m_iValue0c;
     volatile float m_fValue10;
 

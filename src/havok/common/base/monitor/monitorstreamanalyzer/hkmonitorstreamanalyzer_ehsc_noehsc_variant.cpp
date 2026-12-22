@@ -364,7 +364,7 @@ void __cdecl FUN_00c908c0(FUN_00e0d000Heap*, FUN_00e0d000Array*, int, int);
 // @fnv 0x00e0f880
 extern unsigned int DAT_011bdea0[];
 // @fnv 0x00e0c1c0
-static __declspec(noinline) void FUN_00e0c1c0(unsigned int idx, int stride, unsigned int* out)
+static void FUN_00e0c1c0(unsigned int idx, int stride, unsigned int* out)
 {
     unsigned int* entry = (unsigned int*)((unsigned int* volatile*)DAT_011bdea0)[idx];
     int stride4 = stride * 4;
@@ -396,7 +396,7 @@ struct S00e0c210_Obj
 {
     int unk00;
 };
-static __declspec(noinline) void FUN_00e0c1c0(S00e0c210_Obj* self, int digit, int* out)
+static void FUN_00e0c1c0(S00e0c210_Obj* self, int digit, int* out)
 {
     int** pout = &out;
     self->unk00 = digit;
@@ -404,7 +404,7 @@ static __declspec(noinline) void FUN_00e0c1c0(S00e0c210_Obj* self, int digit, in
     (*pout)[0] = self->unk00;
 }
 // @fnv 0x00e0c210
-static __declspec(noinline) void __cdecl FUN_00e0c210(int value, S00e0c210_Obj* self, int* out)
+static void __cdecl FUN_00e0c210(int value, S00e0c210_Obj* self, int* out)
 {
     int place = 1000;
     int* cur = out;
@@ -474,7 +474,7 @@ struct RecBox
     int unk34;
 };
 // @fnv 0x00e0cb80
-volatile int g_in_name;
+int g_in_name;
 RecBox* volatile g_in_box;
 void* volatile g_out;
 void* volatile g_out2;
@@ -919,7 +919,7 @@ struct ReportArray
 // @fnv 0x00e0fc50
 volatile FUN_00e0d000* reportRoot;
 void* volatile reportStream;
-volatile float reportThreshold;
+float reportThreshold;
 
 struct Se0e0c0_Allocator
 {
@@ -1105,8 +1105,8 @@ static void __cdecl FUN_00e0c210(int value, int y, int width, int* texture)
     int offset = 0;
     for (int divisor = 1000; divisor >= 1; divisor /= 10)
     {
-        int digit = (*(volatile int*)&value / divisor) % 10;
-        FUN_00e0c1c0(digit, y, *(volatile int*)&width, texture + offset);
+        int digit = (*(int*)&value / divisor) % 10;
+        FUN_00e0c1c0(digit, y, *(int*)&width, texture + offset);
         offset += 7;
     }
 }
@@ -1395,7 +1395,7 @@ struct SampleNode
     const char* m_name;
 };
 
-static __declspec(noinline) void FUN_00e0cec0(SampleNode* root, float start, float delta, int count,
+static void FUN_00e0cec0(SampleNode* root, float start, float delta, int count,
                                               SampleArray<SampleNode*>& output, int axis)
 {
     SampleNode* firstChild = root->m_children[0];
@@ -1683,16 +1683,16 @@ static __declspec(noinline) void FUN_00e0daf0(const Se0e0c0_FrameInfo& info, int
     }
 }
 volatile const Se0e0c0_FrameInfo* g_in_info;
-volatile int g_in_frame;
-volatile int g_in_trees;
-volatile int g_in_image;
-volatile int g_in_rows;
-volatile int g_in_colors;
-volatile int g_in_stride;
-volatile int g_in_samples;
-volatile float g_in_duration;
-volatile float g_in_start;
-volatile int g_in_missing;
+int g_in_frame;
+int g_in_trees;
+int g_in_image;
+int g_in_rows;
+int g_in_colors;
+int g_in_stride;
+int g_in_samples;
+float g_in_duration;
+float g_in_start;
+int g_in_missing;
 void caller_of_FUN_00e0daf0()
 {
     FUN_00e0daf0(*(const Se0e0c0_FrameInfo*)g_in_info, g_in_frame, *(const Se0e0c0_ArrayBase<Se0e0c0_Node*>*)g_in_trees, (int*)g_in_image, g_in_rows, (Se0e0c0_ColorTable*)g_in_colors, g_in_stride, g_in_samples, g_in_duration, g_in_start, *(Se0e0c0_PointerMap*)g_in_missing);

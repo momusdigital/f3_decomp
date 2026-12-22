@@ -1058,7 +1058,7 @@ extern const double DAT_00e03b88 = 1.600000023841858;
 extern const double DAT_00dc2e18 = 500.0;
 extern float __cdecl FUN_00577f40();
 
-__declspec(noinline) void __fastcall FUN_00468d00(DirectVectorC22* point)
+void __fastcall FUN_00468d00(DirectVectorC22* point)
 {
     float length = point->Length();
     if (length > 9.999999974752427e-07)
@@ -1074,7 +1074,7 @@ __declspec(noinline) void __fastcall FUN_00468d00(DirectVectorC22* point)
     }
 }
 // pdb: NiPoint3::UnitizeGetLength | TES.obj | fnv360_0822_debug, call_seq + skyrim(caller), high
-__declspec(noinline) float __fastcall NiPoint3_UnitizeGetLength(DirectVectorC22* point)
+float __fastcall NiPoint3_UnitizeGetLength(DirectVectorC22* point)
 {
     float length = point->Length();
     if (length > 9.999999974752427e-07)
@@ -1151,7 +1151,6 @@ void EffectC22::FUN_00c22b70(float elapsed, EmitterC22* emitter)
     if (0) reinterpret_cast<DirectTransformC22*>(&emitter)->FUN_00477790(0);
     union EmitterParticleCursor { EmitterC22* emitter; DirectParticleC22* particle; };
     EmitterParticleCursor cursor; cursor.emitter = emitter;
-    _ReadWriteBarrier();
     if (!directionSource)
         return;
 

@@ -2,7 +2,6 @@
 #include "f3_common.h"
 #include "bsfadenode_decls.h"
 
-#pragma optimize("", off)
 // @fnv 0x00438170
 __forceinline NiFixedString::NiFixedString(const char* apString)
 {
@@ -11,7 +10,6 @@ __forceinline NiFixedString::NiFixedString(const char* apString)
     else
         m_kHandle = NiGlobalStringTable::AddString(apString);
 }
-#pragma optimize("", on)
 
 // @fnv 0x00b4e270
 // pdb: BSFadeNode::InitSDM | BSFadeNode.obj | fnv360_0822_retail, ustr, high

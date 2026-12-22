@@ -13213,7 +13213,7 @@ Values6e26* Values6e26::FUN_006e26b0() {
 #include <new>
 namespace f3m_006f1270 {
 struct Ref6F1270;struct Table6F1270{void* unk00;void(__thiscall* destroy)(Ref6F1270*);};struct Ref6F1270 {Table6F1270* table;long references;void IncRefCount(){InterlockedIncrement(&references);}void DecRefCount(){if(InterlockedDecrement(&references)==0)table->destroy(this);}};
-namespace N6F1270 {extern unsigned char DAT_0107a7ac;struct Queue {void* unk00;NiPointer<Ref6F1270>* data;unsigned FUN_005e5350();__declspec(noinline) unsigned FUN_006b5880(const NiPointer<Ref6F1270>&);};extern Queue DAT_00f6e074;
+namespace N6F1270 {extern unsigned char DAT_0107a7ac;struct Queue {void* unk00;NiPointer<Ref6F1270>* data;unsigned FUN_005e5350();unsigned FUN_006b5880(const NiPointer<Ref6F1270>&);};extern Queue DAT_00f6e074;
 unsigned Queue::FUN_006b5880(const NiPointer<Ref6F1270>& reference){unsigned index=FUN_005e5350();new(&data[index]) NiPointer<Ref6F1270>();data[index]=reference;return index;}}
 // pdb: TaskQueueInterface::QueueCellTransformChildTask | TaskQueueInterface.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNode
@@ -16346,7 +16346,7 @@ bool FUN_006f5830_StandIn::FUN_006f5830() {
     if (vf4A4())
         return false;
 
-    unsigned int flags = *(volatile unsigned int*)&unk1C->unk34;
+    unsigned int flags = *(unsigned int*)&unk1C->unk34;
     unsigned char flag = (unsigned char)~(flags >> 26);
     if ((flag & 1) == 0)
         return false;
@@ -25685,7 +25685,7 @@ extern "C" __declspec(dllimport) long __stdcall ReleaseSemaphore(void* semaphore
 
 struct FUN_006f0c50_RefBlock
 {
-    volatile long count;
+    long count;
     void* semaphore;
 };
 
@@ -38236,7 +38236,7 @@ void __cdecl FUN_006e4f40(unsigned int);
 struct RefObject {
     virtual void Slot00();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
     void IncRefCount() { InterlockedIncrement(&references); }
     void DecRefCount() { if (InterlockedDecrement(&references) == 0) DeleteThis(); }
 };
@@ -38499,7 +38499,7 @@ struct WorkerLock {
     ~WorkerLock();
 };
 struct Counter {
-    volatile long pending;
+    long pending;
     void* semaphore;
     unsigned int maximum;
     void Wake() { ReleaseSemaphore(semaphore, 1, 0); InterlockedIncrement(&pending); }
@@ -39153,7 +39153,7 @@ struct FUN_006e05d0{void* volatile vtable;unsigned int unk04,unk08,unk0c;FUN_006
 struct Options239{unsigned char first,second,third;unsigned char value[4];unsigned char fourth,fifth;};
 struct Owner239:FUN_006e05d0{unsigned int count;volatile Options239 options;unsigned char unk1d,unk1e,unk1f;volatile unsigned int first,second,third,fourth;Owner239();};
 // pdb: BGSLoadFormBuffer::BGSLoadFormBuffer | BGSLoadFormBuffer.obj | fnv360_0822_retail, uvref, high
-Owner239::Owner239():count(0){vtable=&DAT_00e10868;options.first=0;options.second=0;options.third=0;*(volatile unsigned int*)options.value=0;options.fourth=0;options.fifth=0;first=0;second=0;third=0;fourth=0;}
+Owner239::Owner239():count(0){vtable=&DAT_00e10868;options.first=0;options.second=0;options.third=0;*(unsigned int*)options.value=0;options.fourth=0;options.fifth=0;first=0;second=0;third=0;fourth=0;}
 }
 }   // namespace f3m_006e0470
 
@@ -41025,7 +41025,7 @@ struct RefObject006e82d0
 {
     virtual void vf00();
     virtual void vf04();
-    volatile long references;
+    long references;
     __forceinline void IncRefCount() { InterlockedIncrement(&references); }
     __forceinline void DecRefCount()
     {
@@ -49020,7 +49020,7 @@ namespace f3m_006e4ef0 {
 struct NiRefObject {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 struct NiPointer {
     NiRefObject* object;
@@ -50572,7 +50572,7 @@ struct Arr {
     unsigned short used;
     unsigned short growBy;
     void FUN_005574c0(unsigned int count);
-    __declspec(noinline) void FUN_006e3130(unsigned int index, const Ptr& value);
+    void FUN_006e3130(unsigned int index, const Ptr& value);
 };
 void Arr::FUN_006e3130(unsigned int index, const Ptr& value) {
     static const Ptr empty;
@@ -57703,7 +57703,7 @@ struct InputAccess {
 struct RefTarget {
     virtual void vf00();
     virtual void vf04();
-    volatile long references;
+    long references;
     void DecRef() {
         if (InterlockedDecrement(&references) == 0)
             vf04();
@@ -59559,7 +59559,7 @@ struct Arr {
     unsigned short used;
     unsigned short growBy;
     void FUN_005574c0(unsigned int count);
-    __declspec(noinline) void FUN_00470f10(unsigned int index, const Ptr& value) {
+    void FUN_00470f10(unsigned int index, const Ptr& value) {
         static const Ptr empty;
         if (index >= size) {
             size = static_cast<unsigned short>(index + 1);
@@ -60688,7 +60688,7 @@ namespace Cleanup8870 {
 struct Ref {
  virtual void unused();
  virtual void DeleteThis();
- volatile long count;
+ long count;
  void Release(){if(InterlockedDecrement(&count)==0) DeleteThis();}
 };
 struct Ptr { Ref* p; ~Ptr(){if(p)p->Release();} void clear(){if(p){p->Release();p=0;}} };
@@ -64114,7 +64114,7 @@ struct NiRefObject
 {
     virtual void vf00();
     virtual void vf04();
-    volatile long refs;
+    long refs;
     void AddRef() { InterlockedIncrement(&refs); }
     void DecRef() { if (InterlockedDecrement(&refs) == 0) vf04(); }
 };
@@ -67369,7 +67369,7 @@ struct ViewNode {
     virtual void v84();
     virtual void v88();
     virtual void SetCamera(ViewNode*);
-    volatile long references;
+    long references;
     int unk008;
     int unk00c;
     int unk010;
@@ -68190,7 +68190,7 @@ void MainView::Main_DrawWorld_DrawScene(ViewNode* listener, int unused, bool hid
 // @f3 0x006f5660 (community match, verified in this file)
 #include <math.h>
 namespace Task2967 {
-struct Point {float x,y,z;__declspec(noinline) Point FUN_004229a0(const Point& p)const{Point r;r.x=x-p.x;r.y=y-p.y;r.z=z-p.z;return r;}__declspec(noinline) float FUN_00432bd0()const{float squared=x*x+y*y+z*z;return (float)sqrt((double)squared);}};
+struct Point {float x,y,z;Point FUN_004229a0(const Point& p)const{Point r;r.x=x-p.x;r.y=y-p.y;r.z=z-p.z;return r;}float FUN_00432bd0()const{float squared=x*x+y*y+z*z;return (float)sqrt((double)squared);}};
 struct Cell {char pad[0x24];unsigned char flags;bool interior()const{return (flags&1)!=0;}};
 struct Ref;
 struct Package {char pad[0x20];unsigned char kind;Point TESPackage_GetLocationCoord(Ref*);Cell* FUN_005a52a0(Ref*);};
@@ -71240,7 +71240,7 @@ public:
     virtual bool Done();
     virtual void Update();
 
-    volatile long references;
+    long references;
     bool unk08;
     char unk09;
     char unk0a;
@@ -71278,7 +71278,7 @@ struct TaskNode {
 
     void FUN_008e9600(TaskNode* from);
     void FUN_005e4e20();
-    __declspec(noinline) void Remove(const NiPointer<Task>& element);
+    void Remove(const NiPointer<Task>& element);
 };
 
 struct NodePool {
@@ -77158,7 +77158,7 @@ struct OutArr {
     unsigned int capacity;
     void FUN_00799ae0(unsigned int newCap, unsigned int oldSize);
     unsigned int FUN_005e5350();
-    __declspec(noinline) unsigned int FUN_006b5880(const NiPointer<NodeW>& p) {
+    unsigned int FUN_006b5880(const NiPointer<NodeW>& p) {
         unsigned int index = FUN_005e5350();
         new (&data[index]) NiPointer<NodeW>();
         data[index] = p;
@@ -77182,7 +77182,7 @@ struct OutArr {
     }
 };
 // pdb: CreateDeferredCellNodeArray | TaskQueueInterface.obj | fnv360_0822_retail, call_gap, low
-static __declspec(noinline) void FUN_006f1080(OutArr* out)
+static void FUN_006f1080(OutArr* out)
 {
     unsigned int n = DAT_00f6e074.size;
     unsigned int s;
@@ -79583,7 +79583,7 @@ struct S6fe810_String
     char* text;
     unsigned short length;
     unsigned short capacity;
-    __declspec(noinline) unsigned int FUN_00402240() const
+    unsigned int FUN_00402240() const
     {
         if (length == 0xffff)
             return static_cast<unsigned int>(strlen(text));
@@ -80070,7 +80070,7 @@ void FUN_007664a0();
 void Actor_ChangeDialogueAnimation();
 S6fe810_Dispatcher* FUN_00bd6800();
 float FUN_00477b20(S6fe810_Point* dir);
-__declspec(noinline) void FUN_00493030(float* angle, float low, float high)
+void FUN_00493030(float* angle, float low, float high)
 {
     if (high < low)
         return;
@@ -80744,7 +80744,7 @@ class Ref {
 public:
     virtual void Slot0();
     virtual void Release();
-    volatile long references;
+    long references;
     int unk08;
     int unk0c;
     int unk10;

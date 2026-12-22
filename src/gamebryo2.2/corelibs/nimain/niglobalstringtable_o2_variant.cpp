@@ -4,8 +4,6 @@
 
 #include "niglobalstringtable_decls.h"
 // 1 Nov: the base unit's #pragma optimize lines removed here (they turned /O2 off for every function added; 0x00a5b630)
-#pragma intrinsic(strlen)
-#pragma function(strlen, strcpy)
 
 struct P03MM
 {

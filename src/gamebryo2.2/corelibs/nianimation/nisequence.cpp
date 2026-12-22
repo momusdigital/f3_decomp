@@ -36,7 +36,7 @@ struct S_00a47ae0_Rc
 {
     virtual void vf0();
     virtual void vf1();
-    volatile long m_ref;
+    long m_ref;
 };
 struct S_00a47ae0_Ptr
 {
@@ -244,7 +244,7 @@ struct AHSeqArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
     void FUN_00a47770(unsigned int uiMaxSize) throw();
-    __declspec(noinline) void SetItem(unsigned int uiIndex, const S_00a47ae0_Ptr& element) throw()
+    void SetItem(unsigned int uiIndex, const S_00a47ae0_Ptr& element) throw()
     {
         if (uiIndex >= m_usSize)
         {

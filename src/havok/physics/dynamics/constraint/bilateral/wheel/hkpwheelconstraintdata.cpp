@@ -313,7 +313,7 @@ struct WheelHeader
 union Vec4
 {
     __m128 simd;
-    volatile float component[4];
+    float component[4];
 };
 struct FloatMatrix3
 {

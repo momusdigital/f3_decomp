@@ -581,7 +581,7 @@ FUN_00ddcaf0_cls* FUN_00ddcaf0_cls::FUN_00ddcaf0()
     m_06 = 1;
     unsigned char* pFlag = (unsigned char*)&m_0c;
     *(void* volatile*)&m_08 = DAT_010d1508;
-    *(volatile unsigned char*)pFlag = flag;
+    *(unsigned char*)pFlag = flag;
     *(void* volatile*)&m_20 = DAT_010d7cfc;
     m_vtbl = DAT_010d7ed0;
     m_08 = DAT_010d7eb0;

@@ -1516,7 +1516,7 @@ struct Cache
 
     unsigned int size;
 
-    __declspec(noinline) bool FUN_00e92760(void*, Ref<Resource>*);
+    bool FUN_00e92760(void*, Ref<Resource>*);
 
     void InsertOrAssign(void*, Ref<Resource>);
 };
@@ -2430,7 +2430,7 @@ struct MeshIndex {
 NiObject* __cdecl FUN_00424d50(const NiRTTI*, NiObject*);
 struct LocalStream : NiStream { bool FUN_00aa68a0(const char*, bool); };
 struct LocalCache : Cache {
-    __declspec(noinline) bool FUN_005c8b00(void*, Ref<Resource>*);
+    bool FUN_005c8b00(void*, Ref<Resource>*);
     void FUN_00ad3b80(void*, Ref<Resource>);
 };
 bool LocalCache::FUN_005c8b00(void* key, Ref<Resource>* out)

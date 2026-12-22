@@ -1483,7 +1483,7 @@ struct CapsuleTriangleQuery
     void FUN_00eae6d0();
 };
 __declspec(noalias) float __cdecl FUN_00eb1d20(const CapsuleSegment*, const CollisionTriangle*, float*, float*, float*);
-__declspec(noinline) Vec3 __cdecl FUN_004a3760(float s, const Vec3& v)
+Vec3 __cdecl FUN_004a3760(float s, const Vec3& v)
 {
     return Vec3(s * v.x, s * v.y, s * v.z);
 }

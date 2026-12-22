@@ -567,7 +567,7 @@ struct MeshAabb
 };
 // Scales a vertex, transforms it to world space, and expands the AABB's min and max corners to include it.
 // @fnv 0x00dccd50
-static __declspec(noinline) void ExpandAabbWithVertex(const MeshVec& vertex, const hkTransform& localToWorld,
+static void ExpandAabbWithVertex(const MeshVec& vertex, const hkTransform& localToWorld,
                                                       const MeshVec& scaling, MeshAabb& aabb)
 {
     MeshVec scaled;

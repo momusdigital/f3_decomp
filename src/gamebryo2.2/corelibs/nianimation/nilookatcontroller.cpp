@@ -14,7 +14,7 @@ struct NiLookAtController : NiTimeController
 };
 
 void __cdecl FUN_00a6d290();
-extern "C" __declspec(noinline) void __cdecl _delete(void* p, unsigned int flags);
+extern "C" void __cdecl _delete(void* p, unsigned int flags);
 
 // Calls FUN_00a6d290, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00a4cd40

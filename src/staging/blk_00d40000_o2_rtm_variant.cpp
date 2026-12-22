@@ -393,7 +393,7 @@ class ObjBaseA
     ObjBaseA(int flag)
     {
         if (flag)
-            *(volatile int*)&m_0c = 0;
+            *(int*)&m_0c = 0;
         m_0c = 0x12;
     }
 };
@@ -867,7 +867,7 @@ struct Hk48fc0_Data
 void* __cdecl FUN_00dc32c0(void* pData, void* pAllocator, void* pLoader);
 int __cdecl FUN_00d48950(void* pObj, void* pArg1, void* pArg2, void* pArg3);
 void __cdecl FUN_00dc5d50(void* pArg1, void* pArg2, void* pArg3);
-__declspec(noinline) static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pError, void* pStream, void* pAllocator)
+static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pError, void* pStream, void* pAllocator)
 {
     Hk48fc0_Contents kBuf;
     FUN_00dc5d50(&kBuf, &pStream, pObj);
@@ -881,7 +881,7 @@ __declspec(noinline) static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pE
     kBuf.FUN_00dba0d0(pObj, pAllocator);
     return 0;
 }
-__declspec(noinline) static void* Hk48fc0_LoadPackfile(void* pAllocator, void* pStream, Hk48fc0_Format* pFormat,
+static void* Hk48fc0_LoadPackfile(void* pAllocator, void* pStream, Hk48fc0_Format* pFormat,
                                                        void* pError, void* pLoader)
 {
     if (pAllocator == 0)
@@ -906,9 +906,9 @@ d20base* volatile g_d20_self;
 // eax): it is a helper VC9 gives a private register convention because its
 // callers are known at compile time. Defining it as a static noinline
 // helper with its caller in this file reproduces that convention.
-volatile int g_base_d4b390;
-volatile int g_code_d4b390;
-volatile int g_sink_d4b390;
+int g_base_d4b390;
+int g_code_d4b390;
+int g_sink_d4b390;
 struct hkFinishLoadedObjectFlagD50
 {
     int m_bFinishing;
@@ -1912,8 +1912,8 @@ struct S
 };
 volatile S* g_dst;
 volatile S* g_src;
-volatile int g_b;
-volatile int g_c;
+int g_b;
+int g_c;
 class hkStringPtr
 {
   public:

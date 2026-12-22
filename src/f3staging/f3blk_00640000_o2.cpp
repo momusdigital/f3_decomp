@@ -2688,8 +2688,8 @@ void Slots::FUN_00656b60(unsigned int index, int value) {
     if (index <= 8)
         (&unk2c)[index] = value;
 }
-volatile unsigned int g_index;
-volatile int g_value;
+unsigned int g_index;
+int g_value;
 }   // namespace f3m_00656b60
 
 // @f3 0x00658760 (community match, verified in this file)
@@ -9489,7 +9489,7 @@ struct TlsGuard {
 struct RefObject {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void Inc() { InterlockedIncrement(&refs); }
     void Dec() { if (!InterlockedDecrement(&refs)) DeleteThis(); }
 };
@@ -15877,7 +15877,7 @@ extern const char DAT_00e06204[];
 extern bool __cdecl FUN_0061dde0();
 extern int __cdecl FUN_00887da0(const char*, ...);
 
-__declspec(noinline) void LoadingMenu::FUN_00657ea0()
+void LoadingMenu::FUN_00657ea0()
 {
     currentCandidate = currentCandidate->next;
     if (!currentCandidate)
@@ -17633,7 +17633,7 @@ struct MenuQ : BaseQ {
  int unk1d0;
  int unk1d4;
  int unk1d8;
- void FUN_00bfc570(TileQ*,int); __declspec(noinline) bool FUN_0063f560(int*); void FUN_00640d70(unsigned int); void FUN_00bfd010(int);
+ void FUN_00bfc570(TileQ*,int); bool FUN_0063f560(int*); void FUN_00640d70(unsigned int); void FUN_00bfd010(int);
 };
 struct GlobalQ { int unk00; };
 struct PlayerQ { int PlayerCharacter_GetTerminalAccess(RefQ*); };
@@ -17663,7 +17663,7 @@ extern const char* DAT_00f63054;
 extern const char* DAT_00f63060;
 extern const char* DAT_00f6306c;
 extern const char* DAT_00f63078;
-__declspec(noinline) bool MenuQ::FUN_0063f560(int* index) {
+bool MenuQ::FUN_0063f560(int* index) {
  *index=0; do { if(!tiles[*index])return false; ++*index; }while(*index<8); return true;
 }
 // pdb: HackingMenu::Create | HackingMenu.obj | fnv360_0721_beta, udata + bridge(ustr|udata), high
@@ -21779,7 +21779,7 @@ inline float LenSqB(const Vec3& v) { return (v.z*v.z+v.y*v.y)+v.x*v.x; }
 inline float Abs(float value) { return (float)fabs(value); }
 inline Tile* TakeFirst(TileNode*& node) { Tile** value=&node->value; node=node->next;return *value; }
 inline Tile* TakeLast(TileNode*& node) { Tile** value=&node->value; node=node->previous;return *value; }
-__declspec(noinline) void MessageQueue::FUN_0061c430(Message** element) {
+void MessageQueue::FUN_0061c430(Message** element) {
     if(*element) {
         MessageQueue* tail=this;
         while(tail->next)tail=tail->next;
@@ -21795,7 +21795,7 @@ extern FloatSetting DAT_01076354;
 extern Actor* DAT_01076398;
 extern float DAT_00eaad58;
 extern unsigned DAT_01090bb0;
-__declspec(noinline) void __cdecl FUN_00644330(MarkerUpdate* update) {
+void __cdecl FUN_00644330(MarkerUpdate* update) {
     if(!DAT_010762b4)return;
     Actor* previous=DAT_01076398;
     if(update->inside && update->ref!=previous) {
@@ -23405,10 +23405,10 @@ struct HackString
     unsigned short capacity;
 
     HackString() : data(0), length(0), capacity(0) {}
-    __declspec(noinline) ~HackString() { if(data) DAT_01090a78.FUN_0086ba60((int)data); data=0; capacity=0; length=0; }
+    ~HackString() { if(data) DAT_01090a78.FUN_0086ba60((int)data); data=0; capacity=0; length=0; }
     __forceinline operator const char*() const { return data; }
-    __declspec(noinline) bool FUN_004019c0(const char*,unsigned);
-    __declspec(noinline) int FUN_00403870(const char*,va_list);
+    bool FUN_004019c0(const char*,unsigned);
+    int FUN_00403870(const char*,va_list);
 };
 
 struct HackItem
@@ -23431,7 +23431,7 @@ struct HackList
 struct HackNumberNode { HackNumberNode* next; HackNumberNode* previous; unsigned value; };
 struct HackNumberList {
  HackNumberNode* first; HackNumberNode* last; HackNodeAllocator allocation;
- __declspec(noinline) HackNumberNode* FUN_00883a70(const unsigned& value) {
+ HackNumberNode* FUN_00883a70(const unsigned& value) {
   HackNumberNode* node=(HackNumberNode*)allocation.FUN_00423640();
   node->value=value; node->previous=0; node->next=first;
   if(first) first->previous=node; else last=node;
@@ -23776,7 +23776,7 @@ int HackString::FUN_00403870(const char* format,va_list args) {
  char buffer[1024]; int result=vsprintf(buffer,format,args);
  FUN_004019c0(buffer,0); return result;
 }
-__declspec(noinline) int __cdecl FUN_00403a00(HackString* output,const char* format,...) {
+int __cdecl FUN_00403a00(HackString* output,const char* format,...) {
  va_list args; va_start(args,format); int result=output->FUN_00403870(format,args); va_end(args); return result;
 }
 SpecialChecker* __stdcall FUN_0044a2d0(int index);
@@ -23818,7 +23818,7 @@ struct HackMenu
     void FUN_006407d0();
     unsigned int FUN_0063ff10();
     void FUN_00641b70();
-    __declspec(noinline) void FUN_00640b80(unsigned int count, const char** lines);
+    void FUN_00640b80(unsigned int count, const char** lines);
     HackTile* Menu_RenderTemplate(HackTile*,const char*,int);
     void FUN_00640cf0();
     void FUN_00643780(int buttonIndex, HackTile* tile);
@@ -24064,7 +24064,6 @@ void Menu::FUN_0065b860() {
         start--;
         count = end + (color-end)*(float)(i/5.0);
         ++i;
-        _ReadWriteBarrier();
     } while (steps-- != 1);
 }
 }
@@ -26696,7 +26695,7 @@ struct BSString640d70 {
         if (data)
             DAT_01090a78.FUN_0086ba60(data);
     }
-    __declspec(noinline) bool FUN_004019c0(const char* text, unsigned int reserve);
+    bool FUN_004019c0(const char* text, unsigned int reserve);
 };
 
 // Faithful port of the string set function: with its body visible the string does not escape.
@@ -27316,7 +27315,6 @@ void Menu::FUN_00658050(Array<Form*>* forms)
 
 // @f3 0x00656ed0 (community match, verified in this file)
 extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 #include <string.h>
 namespace f3_656ed0 {
 
@@ -27787,7 +27785,7 @@ struct NiTStringMap {
     Item** buckets;
     unsigned int count;
     // Fake match: preserve the original out-of-line map lookup call boundary.
-    __declspec(noinline) bool Lookup(const char* key, NiControllerSequence*& value) {
+    bool Lookup(const char* key, NiControllerSequence*& value) {
         Item* item = buckets[Hash(key)];
         while (item) {
             if (Equal(key,item->key)) { value=item->value; return true; }
@@ -28460,7 +28458,7 @@ void QHolder::FUN_00647a30()
     for (unsigned int i = DAT_0107c0b4; i < DAT_0107c0c4; i++) {
         QForm* form = DAT_0107c0a8[i];
         if (!form) continue;
-        unsigned int flags = *(volatile unsigned int*)&form->flags;
+        unsigned int flags = *(unsigned int*)&form->flags;
         if ((unsigned char)(flags >> 21) & 1) continue;
         if ((unsigned char)(flags >> 5) & 1) continue;
         if ((unsigned char)(flags >> 11) & 1) continue;
@@ -28896,7 +28894,7 @@ struct ThreeByThreeMatrix {
     ThreeByThreeMatrix operator*(const ThreeByThreeMatrix&) const;
     void MakeAxisAngleRotation(float,float,float,float);
 };
-__declspec(noinline) ThreeByThreeMatrix ThreeByThreeMatrix::operator*(const ThreeByThreeMatrix& r) const {
+ThreeByThreeMatrix ThreeByThreeMatrix::operator*(const ThreeByThreeMatrix& r) const {
     ThreeByThreeMatrix product;
     for (int c=0; c<3; ++c)
         for (int row=0; row<3; ++row)
@@ -29508,7 +29506,7 @@ UiObject* __cdecl FUN_0064ecb0() {
 namespace f3m_006404e0 {
 struct Row6404e0 : f3m_00640d70::FUN_00619130
 {
-    __declspec(noinline) unsigned int FUN_0063fcd0()
+    unsigned int FUN_0063fcd0()
     {
         unsigned char seen[32];
         unsigned char distinct = 0;
@@ -29623,7 +29621,7 @@ class RefObj
 public:
     virtual ~RefObj();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
@@ -31909,7 +31907,7 @@ __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* addend)
 struct RefObject {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long m_refCount;
+    long m_refCount;
     void DecRefCount() {
         if (InterlockedDecrement(&m_refCount) == 0) {
             DeleteThis();

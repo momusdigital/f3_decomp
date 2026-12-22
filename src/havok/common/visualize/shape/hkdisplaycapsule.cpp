@@ -84,7 +84,7 @@ static __forceinline void crossProduct(Vector& result, const Vector& a, const Ve
 }
 // Projects a point onto a Limit cone defined by axis, origin, slope, and positive/negative limits, applying scale and transform constraints.
 // @fnv 0x00d234e0
-static __declspec(noinline) void FUN_00d234e0(Limit* apLimit, const Vector* point, Vector* out, Other* other)
+static void FUN_00d234e0(Limit* apLimit, const Vector* point, Vector* out, Other* other)
 {
     float slope = apLimit->slope;
     float scale = apLimit->scale;
@@ -252,7 +252,7 @@ static __forceinline __m128 prefixColumns(Context* context, Record* a, Record* b
 }
 // Uses the cross product of a and b's axes to compute a point written to out; if that is degenerate or out of bounds, calls FUN_00d234e0 on both records.
 // @fnv 0x00d23850
-static __declspec(noinline) void FUN_00d23850(Context* context, Record* a, Record* b, VecArg point, Vector* out)
+static void FUN_00d23850(Context* context, Record* a, Record* b, VecArg point, Vector* out)
 {
     float threshold = DAT_0104da4c;
     Vector raw;
@@ -505,7 +505,7 @@ struct PairWrite
     __m128* p;
 };
 
-static __declspec(noinline) void FUN_00d23850(IntersectionContext* ctx, PairPlane aw, PairPlane bw, PairRead fw,
+static void FUN_00d23850(IntersectionContext* ctx, PairPlane aw, PairPlane bw, PairRead fw,
                                               PairWrite rw)
 
 {
@@ -621,7 +621,7 @@ struct Wrap_result
 
 // Computes the intersection point of three planes using a cross-product basis, falling back to sequential pairwise intersection if the determinant is near zero.
 // @fnv 0x00d23ca0
-static __declspec(noinline) void FUN_00d23ca0(IntersectionContext* ctx, PlaneRecord* apPlaneA, PlaneRecord* apPlaneB,
+static void FUN_00d23ca0(IntersectionContext* ctx, PlaneRecord* apPlaneA, PlaneRecord* apPlaneB,
                                               PlaneRecord* apPlaneC, Wrap_reorder reorder, Wrap_fallback fallback,
                                               Wrap_result result)
 {
@@ -758,7 +758,7 @@ struct SimplexInfo
     SimplexOutput* m_pRayCastOutput;
 };
 
-static __declspec(noinline) void FUN_00d234e0(const SimplexInfo& other_, const PlaneRecord& self_, const Vec4& point_,
+static void FUN_00d234e0(const SimplexInfo& other_, const PlaneRecord& self_, const Vec4& point_,
                                               Vec4& out_)
 {
     const Limit* self = (const Limit*)&self_;
@@ -841,7 +841,7 @@ static __declspec(noinline) void FUN_00d234e0(const SimplexInfo& other_, const P
     out->quad = origin.quad;
 }
 
-static __declspec(noinline) hkBool FUN_00d23480(const PlaneRecord& sci, const Vec4& velocityIn)
+static hkBool FUN_00d23480(const PlaneRecord& sci, const Vec4& velocityIn)
 {
     V relativeVelocity;
     relativeVelocity.v = _mm_sub_ps(velocityIn.m_vComponents, sci.point.v);
@@ -853,7 +853,7 @@ static __declspec(noinline) hkBool FUN_00d23480(const PlaneRecord& sci, const Ve
     return true;
 }
 
-static __declspec(noinline) void FUN_00d23850(SimplexInfo& ctx_, const PlaneRecord* a_, const PlaneRecord* b_,
+static void FUN_00d23850(SimplexInfo& ctx_, const PlaneRecord* a_, const PlaneRecord* b_,
                                               const Vec4* fw_, Vec4* rw_)
 {
     IntersectionContext* ctx = (IntersectionContext*)&ctx_;
@@ -925,7 +925,7 @@ static __declspec(noinline) void FUN_00d23850(SimplexInfo& ctx_, const PlaneReco
     }
 }
 
-static __declspec(noinline) void FUN_00d23ca0(SimplexInfo& ctx_, const PlaneRecord* a, const PlaneRecord* b,
+static void FUN_00d23ca0(SimplexInfo& ctx_, const PlaneRecord* a, const PlaneRecord* b,
                                               const PlaneRecord* c, int allowResort, const Vec4& fallback, Vec4& result)
 {
     IntersectionContext* ctx = (IntersectionContext*)&ctx_;

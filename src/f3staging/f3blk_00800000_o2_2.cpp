@@ -26,7 +26,7 @@ struct OrientedBox
     float m_afExtents[3];
 };
 
-static __declspec(noinline) void FUN_00817310(
+static void FUN_00817310(
     const OrientedBox& rkBox,
     int i0,
     int i1,
@@ -195,7 +195,7 @@ static __declspec(noinline) void FUN_00817310(
 }
 
 // pdb: CaseNoZeros | NiDistSegBox.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-static __declspec(noinline) void FUN_00817a50(
+static void FUN_00817a50(
     const OrientedBox& rkBox,
     BoxVec3& rkPnt,
     const BoxVec3& rkDir,

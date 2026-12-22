@@ -828,7 +828,7 @@ class RefObject_bb7d
   public:
     virtual ~RefObject_bb7d();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement((long volatile*)&m_uiRefCount);

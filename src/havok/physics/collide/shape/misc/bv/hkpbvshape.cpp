@@ -159,8 +159,7 @@ static inline void TimerCommand_c9da80(const char* pName)
     if (pkCommand < pkStream->m_pRecordEnd)
     {
         pkCommand->m_pName = pName;
-        _ReadWriteBarrier();
-        volatile unsigned int uiTicks = (unsigned int)__rdtsc();
+        unsigned int uiTicks = (unsigned int)__rdtsc();
         pkCommand->m_uiEventId = uiTicks;
         pkStream->m_pCurrent = pkCommand + 1;
     }
@@ -208,7 +207,6 @@ struct FUN_00c9da80_cls
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(__rdtsc,_ReadWriteBarrier)
 namespace Native1441 {
 extern unsigned long DAT_0116913c;
 struct hkMonitorCommand_c9da80

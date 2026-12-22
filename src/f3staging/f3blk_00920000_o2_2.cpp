@@ -824,7 +824,7 @@ struct RgTracker {
     virtual void AddChunk10(void*, int, int);
     virtual void PointedBy14(void*, void*);
 };
-static __declspec(noinline) short FUN_00936710(void* obj, const char* name)
+static short FUN_00936710(void* obj, const char* name)
 {
     RgMember f(obj, "type");
     short value = 0;
@@ -832,7 +832,7 @@ static __declspec(noinline) short FUN_00936710(void* obj, const char* name)
         value = *f.FUN_0093d6e0(0);
     return value;
 }
-static __declspec(noinline) void FUN_00937270(void* obj, char isEnabled, char firstFrictionAxis,
+static void FUN_00937270(void* obj, char isEnabled, char firstFrictionAxis,
                                               char numFrictionAxes, float maxFrictionTorque)
 {
     if (DAT_0105f588 == -1)
@@ -860,7 +860,7 @@ static __declspec(noinline) void FUN_00937270(void* obj, char isEnabled, char fi
 }
 void* volatile g_obj_rg;
 volatile char g_a_rg, g_b_rg, g_c_rg;
-volatile float g_f_rg;
+float g_f_rg;
 inline RgPair RgMotors(RgMember& atoms) { return atoms.FUN_0093d7a0("ragdollMotors").FUN_0093d810(); }
 inline int RgMotor(RgMember& atoms, int i)
 {
@@ -1014,7 +1014,6 @@ void Transform::hkTransform_setMul(const Transform& left, const Transform& right
 
 // @f3 0x00921990 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00921990 {
 namespace f3m_00921990 {
 struct Node {unsigned unk00;int id;unsigned unk08;Node* parent;
@@ -1360,7 +1359,7 @@ inline void ConvertTranslation(NiPoint3* out, const Vec4* in){out->x=(float)(in-
 
 struct StringHeader
 {
-    volatile long refs;
+    long refs;
     unsigned int length;
 };
 
@@ -3801,21 +3800,21 @@ struct RvMember {
 };
 inline RvMember RvPair::M(const char* name) { return RvMember((void*)this, name); }
 inline RvMember RvVariant::M(const char* name) { return RvMember((void*)this, name); }
-static __declspec(noinline) int FUN_009366b0(RvMember* acc)
+static int FUN_009366b0(RvMember* acc)
 {
     const RvClass* k = acc->FUN_0093d810().klass;
     const RvInfo& last = k->FUN_009b0650(k->FUN_009b0630() - 1);
     unsigned int offset = acc->FUN_0093d7a0(last.name).FUN_0093d790().offset;
     return offset + last.FUN_0093d890().FUN_009b0760();
 }
-static __declspec(noinline) short FUN_00936710(void* obj, const char* name)
+static short FUN_00936710(void* obj, const char* name)
 {
     RvMember f(obj, DAT_00e3ff58);
     int value;
     f.FUN_0093d790().FUN_0093d8b0().FUN_009b2360(name, &value);
     return (short)value;
 }
-static __declspec(noinline) void FUN_00937030(void* obj, char enabled, char twistAxis, char refAxis,
+static void FUN_00937030(void* obj, char enabled, char twistAxis, char refAxis,
                                               float minAngle, float maxAngle, float tau)
 {
     if (DAT_0105f580 == -1)
@@ -3828,7 +3827,7 @@ static __declspec(noinline) void FUN_00937030(void* obj, char enabled, char twis
     { RvMember a(obj, "maxAngle"); *a.FUN_0093d6a0(0) = maxAngle; }
     { RvMember a(obj, DAT_00e3a5c4); *a.FUN_0093d6a0(0) = tau; }
 }
-static __declspec(noinline) void FUN_00937140(void* obj, char enabled, char twistAxisInA, char refAxisInB,
+static void FUN_00937140(void* obj, char enabled, char twistAxisInA, char refAxisInB,
                                               char mode, float minAngle, float maxAngle, float tau)
 {
     if (DAT_0105f584 == -1)
@@ -4245,7 +4244,7 @@ class hkpAllCdPointCollector;
 class hkpShapePhantom;
 
 // hkpCharacterProxy::addMaxSlopePlane (static, FNV FUN_00cadca0)
-static __declspec(noinline) bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, hkArray<hkpSurfaceConstraintInfo>& surfaceConstraintsInOut)
+static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, hkArray<hkpSurfaceConstraintInfo>& surfaceConstraintsInOut)
 {
     const float surfaceVerticalComponent = surfaceConstraintsInOut[index].m_plane.dot3(up);
     if (surfaceVerticalComponent > 0.01f && surfaceVerticalComponent < maxSlopeCos)
@@ -4522,7 +4521,7 @@ struct Accessor
 inline Accessor hkClassAccessor::member(const char* name) { return Accessor(m_variant, name); }
 
 
-static __declspec(noinline) short FUN_00936710(const hkVariant& atom, const char* name)
+static short FUN_00936710(const hkVariant& atom, const char* name)
 {
     Accessor type;
     type.FUN_0093d600(atom, "type");
@@ -4531,7 +4530,7 @@ static __declspec(noinline) short FUN_00936710(const hkVariant& atom, const char
     return static_cast<short>(value);
 }
 
-static __declspec(noinline) unsigned int FUN_009366b0(Accessor* atoms)
+static unsigned int FUN_009366b0(Accessor* atoms)
 {
     const hkClass* cls = atoms->FUN_0093d810().m_variant.cls;
     const int count = cls->FUN_009b0630();
@@ -4541,7 +4540,7 @@ static __declspec(noinline) unsigned int FUN_009366b0(Accessor* atoms)
     return offset + lastMember->FUN_0093d890()->FUN_009b0760();
 }
 
-static __declspec(noinline) void FUN_00937270(const hkVariant& atom, unsigned char isEnabled, unsigned char firstFrictionAxis,
+static void FUN_00937270(const hkVariant& atom, unsigned char isEnabled, unsigned char firstFrictionAxis,
                                               unsigned char numFrictionAxes, float maxFrictionTorque)
 {
     if (DAT_0105f588 == -1)
@@ -4559,7 +4558,7 @@ static __declspec(noinline) void FUN_00937270(const hkVariant& atom, unsigned ch
     *field.FUN_0093d6a0(0) = maxFrictionTorque;
 }
 
-static __declspec(noinline) void FUN_00937030(const hkVariant& atom, unsigned char isEnabled, unsigned char twistAxis,
+static void FUN_00937030(const hkVariant& atom, unsigned char isEnabled, unsigned char twistAxis,
                                               unsigned char refAxis, float minAngle, float maxAngle, float tau)
 {
     if (DAT_0105f580 == -1)
@@ -4581,7 +4580,7 @@ static __declspec(noinline) void FUN_00937030(const hkVariant& atom, unsigned ch
     *field.FUN_0093d6a0(0) = tau;
 }
 
-static __declspec(noinline) void FUN_00937140(const hkVariant& atom, unsigned char isEnabled, unsigned char twistAxisInA,
+static void FUN_00937140(const hkVariant& atom, unsigned char isEnabled, unsigned char twistAxisInA,
                                               unsigned char refAxisInB, unsigned char mode, float minAngle,
                                               float maxAngle, float tau)
 {
@@ -4606,7 +4605,7 @@ static __declspec(noinline) void FUN_00937140(const hkVariant& atom, unsigned ch
     *field.FUN_0093d6a0(0) = tau;
 }
 
-static __declspec(noinline) void FUN_009369f0(const hkVariant& atom)
+static void FUN_009369f0(const hkVariant& atom)
 {
     if (DAT_0105f558 == -1)
         DAT_0105f558 = FUN_00936710(atom, "TYPE_BALL_SOCKET");
@@ -4618,7 +4617,7 @@ static __declspec(noinline) void FUN_009369f0(const hkVariant& atom)
 void FUN_009367e0(const hkVariant& atom, const hkTransform& transformA, const hkTransform& transformB);
 // The body of this writer has to be visible in this file: with only a declaration the caller schedules the
 // by-value hkBool store after the twelve frame stores (100 bytes differ in the motor block).
-__declspec(noinline) void FUN_00937470(const hkVariant& atom, hkBool isEnabled, short initializedOffset, short previousTargetAnglesOffset,
+void FUN_00937470(const hkVariant& atom, hkBool isEnabled, short initializedOffset, short previousTargetAnglesOffset,
                                        const hkRotation& targetFrameAinB, void* const* motors)
 {
     if (DAT_0105f590 == -1)
@@ -5665,7 +5664,7 @@ static __declspec(noinline) void FUN_00933510(const void* member, Variant* a, Va
         FUN_009334b0(&va, &vb, flag);
     }
 }
-void* volatile g_member; Variant* volatile g_a; Variant* volatile g_b; volatile bool g_flag;
+void* volatile g_member; Variant* volatile g_a; Variant* volatile g_b; bool g_flag;
 void caller_of_00933510()
 {
     FUN_00933510(g_member, g_a, g_b, g_flag);
@@ -5913,7 +5912,7 @@ struct Q93Lookup {
     int* FUN_0093d670(int index);
 };
 // pdb: hkDataObjectNative::hasMember | hkDataObjectNative.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|vtable) + skyrim(caller_sim), high
-static __declspec(noinline) void hkDataObjectNative_hasMember(void* object, const char* name)
+static void hkDataObjectNative_hasMember(void* object, const char* name)
 {
     Q93Lookup lookup(object, name);
     bool valid;
@@ -5937,7 +5936,7 @@ struct Field9344d0 {
     Pair9344d0 FUN_0093d810();
 };
 void __cdecl FUN_00934440(Pair9344d0* from, Pair9344d0* to, int value);
-static __declspec(noinline) void FUN_009344d0(Field9344d0* a, Field9344d0* b, int value)
+static void FUN_009344d0(Field9344d0* a, Field9344d0* b, int value)
 {
     Pair9344d0 from;
     from.data = a->FUN_0093d810().data;
@@ -5967,7 +5966,7 @@ struct Field {
 };
 }
 
-static __declspec(noinline) void FUN_00935ea0(n935ea0::Field* src, n935ea0::Field* dst)
+static void FUN_00935ea0(n935ea0::Field* src, n935ea0::Field* dst)
 {
     int srcStride = src->FUN_0093d790()->FUN_0093dac0();
     int dstStride = dst->FUN_0093d790()->FUN_0093dac0();
@@ -6010,7 +6009,7 @@ struct FieldAcc {
 typedef void (__cdecl* ConvertFn)(FieldPair*, FieldPair*, int);
 void __cdecl ConvertCallback(FieldPair* a, FieldPair* b, int ctx);
 
-static __declspec(noinline) void FUN_009332d0(
+static void FUN_009332d0(
     void* source, void* destination, const char* memberName, int context, ConvertFn convert)
 {
     FieldAcc oldMember(source, memberName);
@@ -6052,7 +6051,7 @@ struct F3Pair {
 
 struct __declspec(align(16)) A16 { float v[4]; };
 
-static __declspec(noinline) void FUN_0093e500(void* basev, int count, int functorv) {
+static void FUN_0093e500(void* basev, int count, int functorv) {
     if (count > 0) {
         F3FieldObj** slot = &((F3Pair*)basev)->field;
         F3Functor* f = (F3Functor*)functorv;
@@ -6116,7 +6115,7 @@ int __cdecl hkString_strCmp(const char* a, const char* b);
 
 // pdb: hkClassMember::getAttribute | hkClassMember.obj | fnv360_0822_retail, call_gap, low
 // pdb params: id
-static __declspec(noinline) int FUN_00935000(const hkClassAccessor& object, const char* name)
+static int FUN_00935000(const hkClassAccessor& object, const char* name)
 {
     hkClassMemberAccessor field = object.member("type");
     int value;

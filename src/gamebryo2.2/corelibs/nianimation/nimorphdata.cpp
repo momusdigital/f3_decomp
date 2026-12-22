@@ -905,7 +905,7 @@ struct MorphEqualData
     bool NiMorphData_IsEqual(MorphEqualData* other);
 };
 
-__declspec(noinline) bool MorphEqualTarget::Equals(MorphEqualTarget* other, unsigned int val)
+bool MorphEqualTarget::Equals(MorphEqualTarget* other, unsigned int val)
 {
     for (unsigned int j = 0; j < val; ++j)
     {

@@ -265,7 +265,7 @@ struct S00e3b810_Dst
 
 // @fnv 0x00e3b810
 // pdb: hk1dAngularVelocityMotorCommitJacobianInMotorInfo | hkpPoweredChainData.obj | tesv_win, hash, low
-static __declspec(noinline) void FUN_00e3b810(const S00e3b810_Src* src, S00e3b810_Dst* d, S00e3b810_Out* out,
+static void FUN_00e3b810(const S00e3b810_Src* src, S00e3b810_Dst* d, S00e3b810_Out* out,
                                               const float* s)
 {
     out->m_uiX = src->m_uiZ * s[1];

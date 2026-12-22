@@ -995,7 +995,7 @@ struct SourceGeometry {
     unsigned int options;
     __m128 dimensions;
     unsigned int material;
-    volatile unsigned int flags;
+    unsigned int flags;
     void FUN_00c905b0();
 };
 struct InitializePathingRequestFromPosition {
@@ -1014,11 +1014,11 @@ extern int DAT_0102e368;
 struct Shape : RefCountedObject {
     const void** volatile methods;
     unsigned short size;
-    volatile unsigned short state;
+    unsigned short state;
     unsigned int unk08, unk0c;
     __m128 dimensions;
     unsigned int material;
-    volatile unsigned int flags;
+    unsigned int flags;
     unsigned int combinedFlags;
     unsigned char kind;
     static void* operator new(unsigned int bytes) {
@@ -1040,7 +1040,7 @@ struct Shape : RefCountedObject {
 struct FUN_00cc9d00 : RefCountedObject {
     unsigned int unk00;
     unsigned short size;
-    volatile unsigned short state;
+    unsigned short state;
     unsigned int unk08, unk0c;
     __m128 dimensions;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
@@ -1920,7 +1920,7 @@ struct RefObjStandIn
 {
     virtual ~RefObjStandIn();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
@@ -2306,7 +2306,6 @@ extern __m128 DAT_010c7160;
 extern float DAT_01011d78;
 
 extern "C" void _ReadBarrier(void);
-#pragma intrinsic(_ReadBarrier)
 extern "C" float _mm_cvtss_f32(__m128 _A);
 extern "C" __m128 _mm_load_ss(float const*_A);
 extern "C" void _mm_store_ss(float *_V, __m128 _A);
@@ -2782,7 +2781,7 @@ public:
 
     __forceinline S00cd3fb0_RealValue scale54c() const { S00cd3fb0_RealValue r = { m_scale54c }; return r; }
     __forceinline float scale4e8() const { return m_scale4e8; }
-    __forceinline float getX510() const { __m128 value = m_v510.m_vComponents; _ReadBarrier(); return _mm_cvtss_f32(value); }
+    __forceinline float getX510() const { __m128 value = m_v510.m_vComponents;  return _mm_cvtss_f32(value); }
     float GetAnimationSpeed();
     void Reset();
     void Finish();
@@ -3475,7 +3474,6 @@ static __forceinline unsigned __int64 GetTickCounter()
 
 static __forceinline DWORD Tick()
 {
-    _ReadWriteBarrier();
     DWORD ticks=(DWORD)GetTickCounter();
     return ticks;
 }

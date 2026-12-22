@@ -1859,7 +1859,7 @@ void __cdecl FUN_00cb3c80(void* pkItem, DF25D0Owner* pkOwner);
 
 // @f3 0x00a7ccf0 (community match, verified in this file)
 // pdb: addConstraintToCriticalLockedIsland | hkpPhysicsCommandMachine.obj | tesv_win, call_seq, medium
-static __declspec(noinline) void __cdecl SetOwnerStateFlags(void* pkItem, DF25D0Owner* pkOwner, unsigned char m_ucEntryType)
+static void __cdecl SetOwnerStateFlags(void* pkItem, DF25D0Owner* pkOwner, unsigned char m_ucEntryType)
 {
     FUN_00cb3c80(pkItem, pkOwner);
     (*(DF25D0State**)((char*)pkOwner + 0x28))->m_ucFlags |= m_ucEntryType;
@@ -2937,12 +2937,12 @@ class SpawnedMid
     int m_a0;
     SpawnedMid()
     {
-        *(volatile int*)&m_8c = 0;
-        *(volatile int*)&m_90 = 0;
-        *(volatile int*)&m_94 = (int)0x80000000;
-        *(volatile int*)&m_98 = 0;
-        *(volatile int*)&m_9c = 0;
-        *(volatile int*)&m_a0 = (int)0x80000000;
+        *(int*)&m_8c = 0;
+        *(int*)&m_90 = 0;
+        *(int*)&m_94 = (int)0x80000000;
+        *(int*)&m_98 = 0;
+        *(int*)&m_9c = 0;
+        *(int*)&m_a0 = (int)0x80000000;
     }
 };
 
@@ -4957,7 +4957,7 @@ extern "C" cls_d530* d530_target(void);
 
 // @fnv 0x00def530
 // pdb: hkSolverExportWriteResult64 | hkpSolverExport.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkSolverExportWriteRhs)
-static __declspec(noinline) void FUN_00def530(float value, cls_d530* target)
+static void FUN_00def530(float value, cls_d530* target)
 {
     target->m_04 = value;
 }
@@ -4975,7 +4975,7 @@ struct d540_cls
 extern "C" d540_cls* d540_target(void);
 // @fnv 0x00def540
 // pdb: hkSolverExportWriteResult128 | hkpSolverExport.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkSolverExportWriteResult64)
-static __declspec(noinline) void FUN_00def540(float a, float b, d540_cls* t)
+static void FUN_00def540(float a, float b, d540_cls* t)
 {
     t->unk00 = a;
     t->unk04 = b;
@@ -4997,7 +4997,7 @@ extern "C" def550_vec4* def550_target(void);
 
 // @fnv 0x00def550
 // pdb: hkSolverExportWriteResult128 | hkpSolverExport.obj | tesv_win, hash, low
-static __declspec(noinline) void SetVec4(float afX, float afY, float afZ, float afW, def550_vec4* apVec)
+static void SetVec4(float afX, float afY, float afZ, float afW, def550_vec4* apVec)
 {
     apVec->m_iWordAt00 = afX;
     apVec->m_iWordAt04 = afY;
@@ -5042,8 +5042,7 @@ static inline void TimerMark(const char* name)
     {
         CommandTimingEntry* h = (CommandTimingEntry*)s->m_kRayEnd;
         h->m_pCommandName = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         h->m_uiStartTicks = t;
         s->m_kRayEnd = (char*)(h + 1);
     }
@@ -5088,14 +5087,14 @@ extern double DAT_010229b8;
 extern "C" unsigned int df9ae0_val(void);
 
 // @fnv 0x00df9ae0
-static __declspec(noinline) float FUN_00df9ae0(unsigned int state)
+static float FUN_00df9ae0(unsigned int state)
 {
     unsigned int t = 0x3039u - state * 0x3e39b193u;
     t &= 0x7fffffffu;
     return (float)((double)(int)t * DAT_010229b8);
 }
 
-volatile float df9ae0_sink;
+float df9ae0_sink;
 void q_call_df9ae0(void)
 {
     df9ae0_sink = FUN_00df9ae0(df9ae0_val());
@@ -5116,7 +5115,7 @@ static __declspec(noinline) float FUN_00df9ae0(void)
 // Calls FUN_00df9ae0, computes (t + a) * (b - a), and stores the result into out[0], out[1], and out[2].
 // @fnv 0x00df9b20
 // pdb: randomVector | hkpConvexPenetrationUtil.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void WriteFloatToVector(float a, float b, float* out)
+static void WriteFloatToVector(float a, float b, float* out)
 {
     float t = FUN_00df9ae0();
     a = (t + a) * (b - a);
@@ -6749,7 +6748,6 @@ struct JobBase
     }
     __forceinline JobBase(unsigned char type, int value, int a54, int a44)
     {
-        _ReadWriteBarrier();
         initHead(type);
         m_1c = a54;
         m_10 = value;
@@ -6841,8 +6839,8 @@ struct PulleyObjectBase
 {
     int* vtable;
     unsigned short unk04;
-    volatile unsigned short referenceCount;
-    volatile unsigned int userData;
+    unsigned short referenceCount;
+    unsigned int userData;
 
     PulleyObjectBase()
     {

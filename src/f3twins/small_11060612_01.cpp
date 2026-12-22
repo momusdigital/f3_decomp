@@ -514,7 +514,7 @@ extern S_00a60f80* DAT_0116c490;
 
 // pdb: hkServerProcessHandler::getProcessId | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: Actor::`vector deleting destructor'`adjustor{120}')
 // pdb params: name
-__declspec(noinline) void FUN_009ef270()
+void FUN_009ef270()
 {
     DAT_0116c490->FUN_00a60f80();
 }

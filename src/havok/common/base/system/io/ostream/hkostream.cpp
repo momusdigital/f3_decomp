@@ -1125,7 +1125,7 @@ struct FUN_00cc00e0
     void* vtbl;
     int m_ref;
     Old* m_pStreamWriter;
-    __declspec(noinline) ~FUN_00cc00e0();
+    ~FUN_00cc00e0();
 };
 }
 

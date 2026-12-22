@@ -2132,7 +2132,6 @@ struct SpawnedDerived : SpawnedPrimaryBase, SpawnedSecondaryBase
 };
 SpawnedDerived::SpawnedDerived()
 {}
-extern "C" void _ReadWriteBarrier();
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];
@@ -2389,7 +2388,6 @@ template <class T> struct PoolList : PoolBase
         return item;
     }
 };
-extern "C" void _ReadWriteBarrier();
 struct ScalarQ
 {
     __m128 value;
@@ -2421,7 +2419,6 @@ struct VectorQ
     }
     ScalarQ componentAt(int component) const
     {
-        _ReadWriteBarrier();
         switch (component)
         {
         case 0:

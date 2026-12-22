@@ -218,7 +218,7 @@ void __stdcall hkpBoxBoxAgent_getPenetrations(void* a1, void* a2, void* a3, void
     ((FUN_00d406c0_fn4)FUN_00d406c0)(a1, a2, a3, a4);
 }
 
-__declspec(noinline) void __cdecl FUN_00d408e0(FUN_00d408e0_1*);
+void __cdecl FUN_00d408e0(FUN_00d408e0_1*);
 
 struct BoxAgentRegistry
 {

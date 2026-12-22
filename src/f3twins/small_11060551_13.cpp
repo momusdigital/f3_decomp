@@ -104,7 +104,7 @@ void __fastcall FUN_0082b560(void*);
 
 // pdb: BSNodeReferences::LoadBinary | BSReference.obj | fnv360_0822_retail, vtable, medium
 // pdb params: arStream
-__declspec(noinline) void __stdcall FUN_00ab9b70(void* p)
+void __stdcall FUN_00ab9b70(void* p)
 {
     FUN_00825ad0(p);
     FUN_0082b620(p);
@@ -112,7 +112,7 @@ __declspec(noinline) void __stdcall FUN_00ab9b70(void* p)
 
 // pdb: NiPSysColliderManager::LoadBinary | NiPSysColliderManager.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-__declspec(noinline) void __stdcall FUN_00acd430(void* p)
+void __stdcall FUN_00acd430(void* p)
 {
     FUN_00ac5fa0(p);
     FUN_0082b560(p);

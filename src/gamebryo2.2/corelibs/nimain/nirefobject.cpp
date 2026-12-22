@@ -8,5 +8,4 @@ void NiRefObject::DeleteThis()
 {
     delete this;
 }
-#pragma optimize("", off)
 #include "nirefobject_queue.h"

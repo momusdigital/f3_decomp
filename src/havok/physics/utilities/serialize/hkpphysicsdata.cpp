@@ -803,7 +803,7 @@ typedef int Owner::*MemberPtr;
 // If value is in owner's list but not entity's, sets entity->m_40, calls entity->AddShape(value) and owner->FUN_00d06130 with the owner index.
 // @fnv 0x00d4bf70
 // pdb: hkpPhysicsSystem::removeRigidBody | hkpPhysicsSystem.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_gap), high
-static __declspec(noinline) void hkpPhysicsSystem_removeRigidBody(Owner* owner, Entity* volatile apEntity, MemberPtr valueArg)
+static void hkpPhysicsSystem_removeRigidBody(Owner* owner, Entity* volatile apEntity, MemberPtr valueArg)
 {
     Entity* entity = apEntity;
     Value* pValue;

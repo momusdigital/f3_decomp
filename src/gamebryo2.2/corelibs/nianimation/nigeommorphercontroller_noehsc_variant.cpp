@@ -201,7 +201,7 @@ struct LoadItem
 {
     NiPointer<NiInterpolator> interpolator;
     float weight;
-    __declspec(noinline) LoadItem() throw() : weight(0.0f)
+    LoadItem() throw() : weight(0.0f)
     {}
     ~LoadItem() throw()
     {}

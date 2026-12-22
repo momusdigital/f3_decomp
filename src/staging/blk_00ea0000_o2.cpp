@@ -2028,7 +2028,7 @@ struct ClampBox
 // Clamps each axis of self to the range defined by other and accumulates the squared deviation into out.
 // @fnv 0x00eb4490
 // pdb: Case000 | NiDistSegBox.obj | fnv360_0822_retail, objrun_prop, low
-static __declspec(noinline) void ClampPointToBox(ClampBox* apBox, ClampPoint* apPoint, float* afSquaredDistance)
+static void ClampPointToBox(ClampBox* apBox, ClampPoint* apPoint, float* afSquaredDistance)
 {
     float d;
 
@@ -2104,7 +2104,7 @@ struct S00eb4de0_Box
 
 // Clamps a point into a box along a direction, accumulating squared distance and computing the line parameter.
 // @fnv 0x00eb4de0
-static __declspec(noinline) void FUN_00eb4de0(const S00eb4de0_Box& rkBox, int aiAxis0, int aiAxis1, int aiAxis2,
+static void FUN_00eb4de0(const S00eb4de0_Box& rkBox, int aiAxis0, int aiAxis1, int aiAxis2,
                                               S00eb4de0_V& rkPnt, const S00eb4de0_V& rkDir, float* pfLParam,
                                               float& rfSqrDistance)
 {
@@ -2267,7 +2267,7 @@ union AxisIndex
 };
 // Clamps a point to an oriented box on two axes, accumulating squared distance, and stores the parameter along the first axis.
 // @fnv 0x00eb5010
-static __declspec(noinline) void FUN_00eb5010(AxisValues* point, int axis1, int axis2, float* pfSqrDistance,
+static void FUN_00eb5010(AxisValues* point, int axis1, int axis2, float* pfSqrDistance,
                                               BoxInput boxArg, AxisIndex axisArg, const AxisValues* direction,
                                               float* pfParam)
 {
@@ -3536,7 +3536,7 @@ class PortBox
 // For axis order i0,i1,i2, moves origin to a box point and updates lineParam and sqrDistance from direction, PmE and the box extents.
 // @f3 0x00817310 (community match, verified in this file)
 // pdb: Face | NiDistSegBox.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-static __declspec(noinline) void FUN_00eb4590(const PortBox& box, int aiAxis0, int aiAxis1, int aiAxis2,
+static void FUN_00eb4590(const PortBox& box, int aiAxis0, int aiAxis1, int aiAxis2,
                                               PortPoint& originRef, const PortPoint& direction, const PortPoint& PmE,
                                               float& lineParam, float& sqrDistance)
 {
@@ -3721,7 +3721,7 @@ struct __declspec(align(16)) Align16 { float v[4]; };
 float AlignedLocalUse(float f) { Align16 a; a.v[0] = f; a.v[1] = f; return a.v[0] + a.v[1]; }
 }
 
-extern "C" __declspec(noinline) void face_public_entry(const PortBox* box, int axis0, int axis1, int axis2,
+extern "C" void face_public_entry(const PortBox* box, int axis0, int axis1, int axis2,
                                                        PortPoint* origin, const PortPoint* direction,
                                                        const PortPoint* difference, float* line, float* distance)
 {

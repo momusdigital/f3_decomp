@@ -453,7 +453,7 @@ struct RenderObject
 {
     virtual void Unused();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
     void IncRefCount()
     {
         InterlockedIncrement(&references);

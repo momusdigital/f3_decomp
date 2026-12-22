@@ -40,7 +40,7 @@ struct Acc {
 };
 }
 
-static __declspec(noinline) short FUN_009366b0(n9366b0::Acc* acc)
+static short FUN_009366b0(n9366b0::Acc* acc)
 {
     n9366b0::Klass* klass = acc->FUN_0093d810().klass;
     n9366b0::Member* last = klass->FUN_009b0650(klass->FUN_009b0630() - 1);

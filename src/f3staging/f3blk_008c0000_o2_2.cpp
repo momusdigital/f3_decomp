@@ -19,7 +19,7 @@ struct hkClassMemberAccessor {
     void* FUN_0093d660();
     float* FUN_0093d6a0(int);
 };
-static __declspec(noinline) void FUN_008d2ea0(const hkVariant& source,const hkVariant& destination) {
+static void FUN_008d2ea0(const hkVariant& source,const hkVariant& destination) {
     hkClassMemberAccessor from(source,str_00e31f48),to(destination,str_00e31f48);
     hkVariant fromValue;fromValue.type=from.FUN_0093d790()->FUN_0093d890();fromValue.object=from.FUN_0093d660();
     hkVariant toValue;toValue.type=to.FUN_0093d790()->FUN_0093d890();toValue.object=to.FUN_0093d660();

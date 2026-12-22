@@ -435,7 +435,7 @@ struct ProbeRow
 using namespace NA50CD0;
 
 // pdb: buildConstraintMatrixLuDecompositionForBallAndSocketChain | hkpChainBuildJacobian.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void FUN_00a50cd0(int aiRowCount, float regularizer, ProbeJac* apJacobian,
+static void FUN_00a50cd0(int aiRowCount, float regularizer, ProbeJac* apJacobian,
                                               ProbeOffset* offsets, const ChainBody* bodies, ProbeRow* output,
                                               int bufferSize)
 {
@@ -494,8 +494,8 @@ static __declspec(noinline) void FUN_00a50cd0(int aiRowCount, float regularizer,
     }
 }
 
-volatile int probe_count;
-volatile float probe_cfm;
+int probe_count;
+float probe_cfm;
 ProbeJac* volatile probe_jac;
 ProbeOffset* volatile probe_offsets;
 const ChainBody* volatile probe_bodies;
@@ -1226,7 +1226,7 @@ struct Sa41080_Obj
     float scale;
 };
 
-static __declspec(noinline) void FUN_00a41080(const Sa41080_Pair* p, const Sa41080_Vec4* s, const Sa41080_Vec4* d,
+static void FUN_00a41080(const Sa41080_Pair* p, const Sa41080_Vec4* s, const Sa41080_Vec4* d,
     const Sa41080_Obj* o0, const Sa41080_Obj* o1, float* outDot, float* outSum)
 {
     Sa41080_Vec4 c2;
@@ -1248,8 +1248,8 @@ static __declspec(noinline) void FUN_00a41080(const Sa41080_Pair* p, const Sa410
     *outDot = (*d)(1) * (*s)(1) + (*s)(0) * (*d)(0) + (*d)(2) * (*s)(2);
 }
 
-volatile int g_in;
-volatile float g_out;
+int g_in;
+float g_out;
 void Sa41080_caller()
 {
     static Sa41080_Pair p;
@@ -1609,7 +1609,7 @@ struct Tri51 { float lower, diagonal, upper; };
 __forceinline float max51(float a, float b) { return a > b ? a : b; }
 // Fake match: internal linkage and the caller below expose the target's private register ABI.
 // pdb: buildConstraintMatrixLuDecompositionForStiffSpringChain | hkpChainBuildJacobian.obj | tesv_win, objrun, medium
-static __declspec(noinline) void FUN_00a51e40(int count, float damping, Jac51* rows, Off51* offsets, const Acc51* base, Tri51* output, int bufferSize)
+static void FUN_00a51e40(int count, float damping, Jac51* rows, Off51* offsets, const Acc51* base, Tri51* output, int bufferSize)
 {
     float previous = 0.0f;
     float upper = 0.0f;
@@ -1629,13 +1629,13 @@ static __declspec(noinline) void FUN_00a51e40(int count, float damping, Jac51* r
     }
 }
 // Fake match: volatile inputs keep the ABI-demonstration caller from being constant-folded.
-volatile int inputCount51;
-volatile float inputDamping51;
+int inputCount51;
+float inputDamping51;
 Jac51* volatile inputRows51;
 Off51* volatile inputOffsets51;
 const Acc51* volatile inputBase51;
 Tri51* volatile inputOutput51;
-volatile int inputSize51;
+int inputSize51;
 void caller51()
 {
     FUN_00a51e40(inputCount51, inputDamping51, inputRows51, inputOffsets51, inputBase51, inputOutput51, inputSize51);
@@ -1999,7 +1999,7 @@ struct hkpGsk
 };
 
 // pdb: hk4dGskCalcSeparatingNormal | hkpContinuousGsk.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void FUN_00a41f60(const hkTransform* wTb, const hkTransform* wTa, hkVector4* normalOut,
+static void FUN_00a41f60(const hkTransform* wTb, const hkTransform* wTa, hkVector4* normalOut,
                                               const hkpConvexShape* shapeA, const hkpConvexShape* shapeB, hkpGsk* gsk,
                                               hkVector4* pointOut)
 {
@@ -2584,7 +2584,7 @@ public:
 // Static in the original: under /O2 it receives separatingNormal, deltaAngles, separatingPoint and msB in edx, ecx,
 // edi and esi, so it is written as a static noinline function with one ordinary caller that makes the compiler emit it.
 // pdb: hk4dGskCalcPointVelocityAssumingAngularVelError | hkpContinuousGsk.obj | fnv360_0822_debug, objrun_prop, low
-static __declspec(noinline) hkReal FUN_00a413c0(const hkMotionState* msA, const hkMotionState* msB,
+static hkReal FUN_00a413c0(const hkMotionState* msA, const hkMotionState* msB,
                            const hkVector4& separatingPoint, const hkVector4& separatingNormal,
                            const hkVector4& linearTimInfo, const hkVector4* deltaAngles, hkTime t)
 {
@@ -3073,7 +3073,7 @@ __forceinline void buildLinearEnd(Lin2AngJacobian& jac, float rhs, float rhsFact
 __forceinline void flushJacobian() {}
 
 // pdb: hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline | hkp1dBilateralConstraintBuildJacobian.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
-static __declspec(noinline) void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(
+static void hk1dLinearBilateralConstraintBuildJacobianWithCustomRhs_noSchema_inline(
     const LinearBilateralConstraintInfo& info,
     const ConstraintQueryIn& in,
     Lin2AngJacobian& jac,
@@ -3089,7 +3089,7 @@ static __declspec(noinline) void hk1dLinearBilateralConstraintBuildJacobianWithC
 const LinearBilateralConstraintInfo* volatile inputInfo_a4ef60;
 const ConstraintQueryIn* volatile inputQuery_a4ef60;
 Lin2AngJacobian* volatile outputJacobian_a4ef60;
-volatile float inputRhs_a4ef60;
+float inputRhs_a4ef60;
 
 void caller_of_a4ef60()
 {
@@ -4710,7 +4710,7 @@ static __forceinline float Min2(const float& a, const float& b) { return a < b ?
 static __forceinline float Max2(const float& a, const float& b) { return a > b ? a : b; }
 
 // pdb: meshShape_addToAabb | hkpMeshShape.obj | tesv_win, objrun_prop, low
-static __declspec(noinline) void FUN_00a45660(const Vec4& halfExtents, const Vec4& dir, const Transform& t, Aabb& box)
+static void FUN_00a45660(const Vec4& halfExtents, const Vec4& dir, const Transform& t, Aabb& box)
 {
     Vec4 p;
     p.x = halfExtents.x * dir.x;

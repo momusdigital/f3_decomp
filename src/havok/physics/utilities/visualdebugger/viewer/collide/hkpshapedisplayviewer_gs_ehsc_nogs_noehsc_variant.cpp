@@ -320,8 +320,7 @@ static void __forceinline TtPushEvent(const char* name)
     if (rec < data->m_kRayEnd)
     {
         rec->m_name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         rec->m_uiCommandId = t;
         data->m_cur = rec + 1;
     }
@@ -658,7 +657,7 @@ struct S65_Item
     S65_IntArr arr;
 };
 
-static __declspec(noinline) void* FUN_00d652c0(S65_Param* p, bool flag, unsigned char* out)
+static void* FUN_00d652c0(S65_Param* p, bool flag, unsigned char* out)
 {
     void* base = p->pointerProperty(0x1135);
     void* alt = p->pointerProperty(0x1235);

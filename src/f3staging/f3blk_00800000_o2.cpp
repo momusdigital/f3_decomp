@@ -10,7 +10,7 @@ struct AxisValues { float value[3]; };
 struct ExtentBox { char pad[0x30]; float extent[3]; };
 
 // pdb: CaseNoZeros | NiDistSegBox.obj | fnv360_0822_retail, objrun_prop, low, conflict (bridge: Case000)
-static __declspec(noinline) void FUN_00817d90(const ExtentBox* box, const AxisValues* direction,
+static void FUN_00817d90(const ExtentBox* box, const AxisValues* direction,
                                               float* pfParam, float* pfSqrDistance,
                                               int axis0, AxisValues* point, int axis1, int axis2)
 {
@@ -72,7 +72,7 @@ inline float& S00eb50f0_At(BoxVec3& a,int i) {return (&a.x)[i];}
 float GetSqrDistanceToOrientedBox(const BoxVec3*,const OrientedBox*,float*,float*,float*);
 struct FloatArg {float* p;};
 struct FaceBoxArg {const OrientedBox* p;}; struct FacePointArg {BoxVec3* p;}; struct FacePmArg {const BoxVec3* p;};
-static __declspec(noinline) void FUN_00817310(int i0,int i1,int i2,FaceBoxArg ba,FacePointArg pa,const BoxVec3& dir,FacePmArg ma,FloatArg ta,FloatArg sa) {
+static void FUN_00817310(int i0,int i1,int i2,FaceBoxArg ba,FacePointArg pa,const BoxVec3& dir,FacePmArg ma,FloatArg ta,FloatArg sa) {
  const OrientedBox& box=*ba.p; BoxVec3& pt=*pa.p; const BoxVec3& pm=*ma.p; float* t=ta.p;float* sq=sa.p;
  const float* d=&dir.x; float* p=&pt.x;
  int axes[3]={i0,i1,i2}; float cuts[6]; int i,j;
@@ -91,7 +91,7 @@ static __declspec(noinline) void FUN_00817310(int i0,int i1,int i2,FaceBoxArg ba
  *t=bt;*sq=best;
  for(i=0;i<3;i++){p[i]+=bt*d[i];if(p[i]<-box.extent[i])p[i]=-box.extent[i];else if(p[i]>box.extent[i])p[i]=box.extent[i];}
 }
-static __declspec(noinline) void FUN_00817a50(const OrientedBox& b,BoxVec3& p,DirArg da,FloatArg ta,FloatArg sa) {
+static void FUN_00817a50(const OrientedBox& b,BoxVec3& p,DirArg da,FloatArg ta,FloatArg sa) {
  float* t=ta.p; float* sq=sa.p;
  const BoxVec3& d=*da.p;
  BoxVec3 pm={p.x-b.extent[0],p.y-b.extent[1],p.z-b.extent[2]};
@@ -104,7 +104,7 @@ static __declspec(noinline) void FUN_00817a50(const OrientedBox& b,BoxVec3& p,Di
   else FUN_00817310(2,0,1,ba,pa,d,ma,ta,sa);
  }
 }
-static __declspec(noinline) void FUN_00817b60(const OrientedBox& b,int i0,int i1,int i2,BoxVec3& pp,const BoxVec3& dd,float* t,float& sq) {
+static void FUN_00817b60(const OrientedBox& b,int i0,int i1,int i2,BoxVec3& pp,const BoxVec3& dd,float* t,float& sq) {
  float* p=&pp.x; const float* d=&dd.x;
  float pm0=p[i0]-b.extent[i0],pm1=p[i1]-b.extent[i1];
  float prod0=d[i1]*pm0,prod1=d[i0]*pm1;
@@ -127,7 +127,7 @@ static __declspec(noinline) void FUN_00817b60(const OrientedBox& b,int i0,int i1
  if(p[i2]<-b.extent[i2]) {delta=p[i2]+b.extent[i2];sq+=delta*delta;p[i2]=-b.extent[i2];}
  else if(p[i2]>b.extent[i2]) {delta=p[i2]-b.extent[i2];sq+=delta*delta;p[i2]=b.extent[i2];}
 }
-static __declspec(noinline) void FUN_00817210(const OrientedBox* b,BoxVec3* pp,float* sq) {
+static void FUN_00817210(const OrientedBox* b,BoxVec3* pp,float* sq) {
  float* p=&pp->x; float delta;
  for(int i=0;i<3;i++) {
   if(p[i]<-b->extent[i]) {delta=p[i]+b->extent[i];*sq+=delta*delta;p[i]=-b->extent[i];}
@@ -135,7 +135,7 @@ static __declspec(noinline) void FUN_00817210(const OrientedBox* b,BoxVec3* pp,f
  }
 }
 
-static __declspec(noinline) void FUN_00817d90(const OrientedBox* box, const BoxVec3* direction, float* pfParam, float* pfSqrDistance, int axis0, int axis1, int axis2, BoxVec3* point)
+static void FUN_00817d90(const OrientedBox* box, const BoxVec3* direction, float* pfParam, float* pfSqrDistance, int axis0, int axis1, int axis2, BoxVec3* point)
 {
     float dir = (&direction->x)[axis0];
     *pfParam = (box->extent[axis0] - (&point->x)[axis0]) / dir;

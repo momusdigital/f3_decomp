@@ -577,7 +577,7 @@ struct RefObj_bbce70
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 struct NiD3DPass
 {
@@ -1051,7 +1051,7 @@ inline void AssignMap(NiPointer<NiD3DShaderConstantMap>& dst, const NiPointer<Ni
         dst.m_pObject = src.m_pObject;
         if (dst.m_pObject)
             InterlockedIncrement(
-                reinterpret_cast<volatile long*>(&reinterpret_cast<NiRefObject*>(dst.m_pObject)->m_uiRefCount));
+                reinterpret_cast<long*>(&reinterpret_cast<NiRefObject*>(dst.m_pObject)->m_uiRefCount));
     }
 }
 // @f3 0x00b3fec0 (community match, verified in this file)

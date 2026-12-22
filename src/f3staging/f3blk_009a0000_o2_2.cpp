@@ -180,7 +180,7 @@ struct hkBool47 {
 };
 
 // pdb: hkSimplexSolverSolveTest1d | hkpSimplexSolver.obj | tesv_win, call_dedup, low
-static __declspec(noinline) hkBool47 FUN_009a47c0(const Plane47& plane, const Vec47& velocity)
+static hkBool47 FUN_009a47c0(const Plane47& plane, const Vec47& velocity)
 {
     Vec47 relative;
     relative.x = velocity.x - plane.point.x;
@@ -9075,7 +9075,7 @@ SimplexSolverInfo* volatile g_info;
 const hkpSurfaceConstraintInfo* volatile g_sci0;
 const hkpSurfaceConstraintInfo* volatile g_sci1;
 const hkpSurfaceConstraintInfo* volatile g_sci2;
-volatile int g_allowResort;
+int g_allowResort;
 const hkVector4* volatile g_velocityIn;
 hkVector4* volatile g_velocityOut;
 
@@ -9113,7 +9113,7 @@ struct Picker {
 }
 using namespace f3m_009ad740;
 // pdb: getBestHit | hkpMultiSphereShape.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_seq), high
-static __declspec(noinline) int getBestHit(Picker* self, const V4* points, const float* values, const int* indices, int count, const Pair* ref)
+static int getBestHit(Picker* self, const V4* points, const float* values, const int* indices, int count, const Pair* ref)
 {
     float t = self->best;
     int found = -1;
@@ -9139,7 +9139,7 @@ static __declspec(noinline) int getBestHit(Picker* self, const V4* points, const
     return -1;
 }
 
-volatile int v_i; Picker* volatile v_p; const V4* volatile v_v; const float* volatile v_f; const int* volatile v_n; const Pair* volatile v_r;
+int v_i; Picker* volatile v_p; const V4* volatile v_v; const float* volatile v_f; const int* volatile v_n; const Pair* volatile v_r;
 int probe_call() { return getBestHit(v_p, v_v, v_f, v_n, v_i, v_r); }
 }   // namespace f3m_009ad740
 
@@ -10801,7 +10801,7 @@ public:
     hkBool hkpCapsuleShape_castRayImpl(const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& results) const;
 };
 
-__declspec(noinline) void __cdecl FUN_009a24d0(
+void __cdecl FUN_009a24d0(
     const hkVector4& point, const hkVector4& pointA, const hkVector4& pointB, hkVector4& closest)
 {
     hkVector4 fromQuery;
@@ -10826,7 +10826,7 @@ __declspec(noinline) void __cdecl FUN_009a24d0(
     closest.setAddMul4(pointA, axis, amount / lengthSquared);
 }
 
-__declspec(noinline) void __cdecl FUN_009a2230(
+void __cdecl FUN_009a2230(
     const hkVector4& originA, const hkVector4& directionA, const hkVector4& originB, const hkVector4& directionB,
     hkReal& separationSquared, hkReal& t, hkReal& u, hkVector4& closestA, hkVector4& closestB)
 {

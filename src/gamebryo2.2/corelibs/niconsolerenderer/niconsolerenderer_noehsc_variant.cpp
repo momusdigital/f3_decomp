@@ -22,7 +22,7 @@ public:
  virtual ~GraphicsRenderer() throw();
  GraphicsRenderer() throw();
  unsigned int pad[7]; unsigned int count; unsigned int pad24; RendererPacketEntry** entries;
- __declspec(noinline) bool HasPendingPackets();
+ bool HasPendingPackets();
  static const char* GetD3DFormatName(_D3DFORMAT);
  char unk02C[0x5e0-0x2c];
  unsigned int unk5E0;

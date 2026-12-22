@@ -158,7 +158,7 @@ struct RagdollConstraintView0095e4d0
     unsigned int unk90;
 };
 
-static __declspec(noinline) void* FUN_00ce9cf0(Owner390* owner)
+static void* FUN_00ce9cf0(Owner390* owner)
 {
     RagdollConstraintView0095e4d0* data = (RagdollConstraintView0095e4d0*)owner->data;
     switch (data->GetType())
@@ -230,7 +230,7 @@ struct List
 };
 
 // pdb: _isConstraintSupported | hkaRagdollUtils.obj | fnv360_0822_retail, call_gap, high (was: IsSupportedRagdollConstraint)
-static __declspec(noinline) bool _isConstraintSupported(Obj* obj, bool reportError) throw()
+static bool _isConstraintSupported(Obj* obj, bool reportError) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();
@@ -244,7 +244,7 @@ static __declspec(noinline) bool _isConstraintSupported(Obj* obj, bool reportErr
 }
 
 // pdb: _accessConstraintPivotA | hkaRagdollUtils.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_seq), high
-static __declspec(noinline) Vec4* _accessConstraintPivotA(Obj* obj) throw()
+static Vec4* _accessConstraintPivotA(Obj* obj) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();
@@ -253,7 +253,7 @@ static __declspec(noinline) Vec4* _accessConstraintPivotA(Obj* obj) throw()
     return 0;
 }
 
-static __declspec(noinline) Target* FUN_00ce9cf0(Obj* obj) throw()
+static Target* FUN_00ce9cf0(Obj* obj) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();

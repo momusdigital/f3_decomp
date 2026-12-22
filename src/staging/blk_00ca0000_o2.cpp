@@ -2175,7 +2175,7 @@ struct RefEntryObject
 {
     virtual void Unknown();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void IncRefCount()
     {
         InterlockedIncrement(&referenceCount);
@@ -5503,7 +5503,7 @@ static inline char* CB0AD0AllocateChars(int iCount)
 }
 
 // @fnv 0x00cb0ad0
-static __declspec(noinline) char* FUN_00cb0ad0(const char* pcSrc, int iMaxChars)
+static char* FUN_00cb0ad0(const char* pcSrc, int iMaxChars)
 {
     int iLen = hkString_strLen((int)pcSrc);
     if (iLen > iMaxChars)
@@ -5520,9 +5520,9 @@ static __declspec(noinline) char* FUN_00cb0ad0(const char* pcSrc, int iMaxChars)
 struct FUN_00cb0ed0_rect
 {
     volatile int m_fMinimumU;
-    volatile int m_fMinimumV;
-    volatile int m_fMaximumU;
-    volatile int m_fMaximumV;
+    int m_fMinimumV;
+    int m_fMaximumU;
+    int m_fMaximumV;
     volatile bool m_bValueAt0C;
 };
 
@@ -5929,7 +5929,7 @@ struct RefCountedStandIn
 {
     virtual void Unk0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 struct ArgStandIn
@@ -7228,7 +7228,7 @@ struct RefCounted
 {
     virtual ~RefCounted();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -10761,7 +10761,7 @@ struct CbobRouter
 
 // Allocates a block of hkString_strLen(s) + 1 units from the router's allocator, fills it from s via FUN_00cb1090, and returns it.
 // @fnv 0x00cb0aa0
-static __declspec(noinline) void* FUN_00cb0aa0(char* s)
+static void* FUN_00cb0aa0(char* s)
 {
     unsigned int count = (unsigned int)(hkString_strLen((int)s) + 1);
     CbobRouter* router = (CbobRouter*)FUN_00c85750();
@@ -11544,7 +11544,7 @@ namespace fnv_00cb0b80 {
 extern int DAT_01268358;
 extern "C" void __cdecl FUN_00c856c0(void*, void*);
 extern "C" void __cdecl CopyIfNonEmpty(char*, const char*, int);
-static __declspec(noinline) char* FUN_00cb0ad0(char* text, int count)
+static char* FUN_00cb0ad0(char* text, int count)
 {
     int length = hkString_strLen((int)text);
     if (length > count)
@@ -11554,7 +11554,7 @@ static __declspec(noinline) char* FUN_00cb0ad0(char* text, int count)
     result[length] = 0;
     return result;
 }
-static __declspec(noinline) void* FUN_00cb0aa0(char* text)
+static void* FUN_00cb0aa0(char* text)
 {
     int length = hkString_strLen((int)text) + 1;
     void* result = AllocateWithHeader(FUN_00c85750()->allocator, length);
@@ -11565,7 +11565,7 @@ struct StringSlot
 {
     unsigned int* p;
 };
-static __declspec(noinline) void FUN_00cb0b10(char* text, int count, StringSlot slot)
+static void FUN_00cb0b10(char* text, int count, StringSlot slot)
 {
     unsigned int* out = slot.p;
     unsigned int old = *out;
@@ -11595,7 +11595,7 @@ extern unsigned int DAT_01268358;
 extern "C" void __cdecl FUN_00c856c0(void* allocator, void* block);
 extern "C" char* __cdecl FUN_00cb0ad0(const char* text, int count);
 
-static __declspec(noinline) void* FUN_00cb0aa0(char* s)
+static void* FUN_00cb0aa0(char* s)
 {
     int n = hkString_strLen((int)s) + 1;
     void* block = AllocateWithHeader(FUN_00c85750()->allocator, n);
@@ -11614,7 +11614,7 @@ struct StringRefCB
     StringStorageCB* ptr;
 };
 
-__declspec(noinline) void AssignStringCB(StringRefCB ref, const char* text, int count)
+void AssignStringCB(StringRefCB ref, const char* text, int count)
 {
     StringStorageCB* self = ref.ptr;
     unsigned int old = self->handle;
@@ -11635,7 +11635,7 @@ __declspec(noinline) void AssignStringCB(StringRefCB ref, const char* text, int 
     }
 }
 
-static __declspec(noinline) void FUN_00cb0b10(StringRefCB ref, const char* text, int count)
+static void FUN_00cb0b10(StringRefCB ref, const char* text, int count)
 {
     AssignStringCB(ref, text, count);
 }
@@ -11662,7 +11662,7 @@ struct S00cb87e0_Node
     int unk0C;
     __m128 v10;
     __m128 v20;
-    volatile float f30;
+    float f30;
     float f34;
     int unk38;
     int unk3C;
@@ -12009,7 +12009,7 @@ struct ChainDest
 
 // Copies two vectors, stores the end node of each chain in dst, and writes the second chain's m_04 values to dst->m_50 followed by -1.
 // @fnv 0x00cbd700
-static __declspec(noinline) void FUN_00cbd700(ChainSource* src, ChainDest* dst)
+static void FUN_00cbd700(ChainSource* src, ChainDest* dst)
 {
     dst->m_00 = src->m_00;
     dst->m_10 = src->m_10;
@@ -12532,7 +12532,7 @@ struct CB0SelfRef
 {
     CB0StringPtr* p;
 };
-static __declspec(noinline) void FUN_00cb0b10(CB0SelfRef selfRef, const char* s, int len)
+static void FUN_00cb0b10(CB0SelfRef selfRef, const char* s, int len)
 {
     CB0StringPtr* self = selfRef.p;
     if (len == -1)
@@ -12814,7 +12814,6 @@ static __forceinline void S00cb8590_swapAll(S00cb8590_Out* p)
     p->unk30 = _byteswap_ulong(p->unk30);
     _ReadWriteBarrier();
     p->unk34 = _byteswap_ulong(p->unk34);
-    _ReadWriteBarrier();
 }
 
 // Calls FUN_00c86790 on the object; unless its unk1e5 is 1, byte-swaps the ten 32-bit fields at 0x10-0x34 of the vfn2d result.
@@ -13056,7 +13055,7 @@ struct ContextCB
     int size;
 };
 
-static __declspec(noinline) void CopyCB(OutputCB* dest, const InputCB* src)
+static void CopyCB(OutputCB* dest, const InputCB* src)
 {
     dest->point = src->point;
     *(__m128*)&dest->x = *(__m128 const*)&src->x;
@@ -13808,7 +13807,7 @@ extern "C" void _ReadWriteBarrier();
 void __cdecl FUN_00c856c0(void*, void*);
 extern "C" void __cdecl CopyIfNonEmpty(void*, int, int);
 extern int DAT_01268358;
-static __declspec(noinline) void* FUN_00cb0ad0(char* s, int maxLen)
+static void* FUN_00cb0ad0(char* s, int maxLen)
 {
     int len = hkString_strLen((int)s);
     if (len > maxLen)
@@ -13824,7 +13823,7 @@ struct StringSlot
 };
 // Frees the slot's old string if its low bit is set, then stores a tagged copy of s (length-limited unless len is -1), or DAT_01268358 when s is null.
 // @fnv 0x00cb0b10
-static __declspec(noinline) void FUN_00cb0b10(StringSlot slotRef, char* apString, int aiLength)
+static void FUN_00cb0b10(StringSlot slotRef, char* apString, int aiLength)
 {
     unsigned int* slot = slotRef.p;
     unsigned int cur = *slot;
@@ -13992,7 +13991,7 @@ bool S_ca4520::IsDegenerate(unsigned int key) const
 }
 
 static volatile int g_helperSink;
-__declspec(noinline) static int FUN_00cb0b10(int a, int b, int c)
+static int FUN_00cb0b10(int a, int b, int c)
 {
     g_helperSink = a + b + c;
     return g_helperSink;
@@ -14007,7 +14006,7 @@ struct SelfRef
     void* p;
 };
 static int g_sink;
-static __declspec(noinline) void FUN_00cb0b10(SelfRef self, const char* s, int len)
+static void FUN_00cb0b10(SelfRef self, const char* s, int len)
 {
     g_sink = (int)s + len;
     *(int*)self.p = g_sink;
@@ -14023,7 +14022,7 @@ struct SelfRef
     void* p;
 };
 static int g_sink;
-static __declspec(noinline) void FUN_00cb0b10(SelfRef self, const char* s, int len)
+static void FUN_00cb0b10(SelfRef self, const char* s, int len)
 {
     g_sink = (int)s + len;
     *(int*)self.p = g_sink;
@@ -14124,7 +14123,7 @@ struct ExtraArray
         m_pBase = 0;
         unk00 = (int)&DAT_010c7600;
     }
-    __declspec(noinline) void Resize(unsigned int capacity)
+    void Resize(unsigned int capacity)
     {
         if (capacity == unk08)
             return;
@@ -14155,7 +14154,7 @@ struct ExtraArray
         FUN_00aa10f0(old);
     }
     void ClearRecords();
-    __declspec(noinline) void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
+    void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
     {
         if (i >= m_uiESize)
         {
@@ -14604,7 +14603,6 @@ template <typename T> struct hkArray
             ResizeAudioStream(router->allocator, this, sizeof(T));
         }
         T* slot = m_data + m_iElementCount;
-        _ReadWriteBarrier();
         *slot = val;
         m_iElementCount++;
     }

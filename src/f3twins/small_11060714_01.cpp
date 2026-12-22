@@ -50,7 +50,7 @@ void __cdecl FUN_00c01d6b(const wchar_t*, const wchar_t*, const wchar_t*, unsign
 void __cdecl FUN_00c16621(int);
 void __cdecl FUN_00c16549(int);
 #define LEAP_00c1d20d(y) ((((y) % 4 == 0) && ((y) % 100 != 0)) || (((y) + 1900) % 400 == 0))
-static __declspec(noinline) void __cdecl FUN_00c1ce1b(int trantype, int datetype, int year, int month, int week, int dayofweek, int date, int hour, int min, int sec, int msec)
+static void __cdecl FUN_00c1ce1b(int trantype, int datetype, int year, int month, int week, int dayofweek, int date, int hour, int min, int sec, int msec)
 {
     int yearday;
     int monthdow;
@@ -87,7 +87,7 @@ static __declspec(noinline) void __cdecl FUN_00c1ce1b(int trantype, int datetype
         DAT_0106c090.yr = year;
     }
 }
-static __declspec(noinline) int __cdecl FUN_00c1d010(TMS* tb)
+static int __cdecl FUN_00c1d010(TMS* tb)
 {
     long ms;
     int daylight = 0;
@@ -177,7 +177,7 @@ static __declspec(noinline) PVOID FUN_00c0020a(PVOID* inptr)
         pCompleteObject -= *(ptrdiff_t*)((char*)inptr - pCompleteLocator->cdOffset);
     return (PVOID)pCompleteObject;
 }
-static __declspec(noinline) ptrdiff_t FUN_00c00295(PVOID pThis, const PMD& pmd)
+static ptrdiff_t FUN_00c00295(PVOID pThis, const PMD& pmd)
 {
     ptrdiff_t RetOff = 0;
     if (pmd.pdisp >= 0) {
@@ -187,7 +187,7 @@ static __declspec(noinline) ptrdiff_t FUN_00c00295(PVOID pThis, const PMD& pmd)
     RetOff += pmd.mdisp;
     return RetOff;
 }
-static __declspec(noinline) _RTTIBaseClassDescriptor* FUN_00c00220(_RTTICompleteObjectLocator* pCOLocator, TypeDescriptor* pSrcTypeID, TypeDescriptor* pTargetTypeID)
+static _RTTIBaseClassDescriptor* FUN_00c00220(_RTTICompleteObjectLocator* pCOLocator, TypeDescriptor* pSrcTypeID, TypeDescriptor* pTargetTypeID)
 {
     _RTTIBaseClassDescriptor* pBase;
     _RTTIBaseClassDescriptor* const* pBasePtr = pCOLocator->pClassDescriptor->pBaseClassArray->arrayOfBaseClassDescriptors;
@@ -205,7 +205,7 @@ static __declspec(noinline) _RTTIBaseClassDescriptor* FUN_00c00220(_RTTIComplete
     }
     return NULL;
 }
-static __declspec(noinline) _RTTIBaseClassDescriptor* FUN_00c002b4(PVOID pCompleteObject, _RTTICompleteObjectLocator* pCOLocator, TypeDescriptor* pSrcTypeID, ptrdiff_t SrcOffset, TypeDescriptor* pTargetTypeID)
+static _RTTIBaseClassDescriptor* FUN_00c002b4(PVOID pCompleteObject, _RTTICompleteObjectLocator* pCOLocator, TypeDescriptor* pSrcTypeID, ptrdiff_t SrcOffset, TypeDescriptor* pTargetTypeID)
 {
     _RTTIBaseClassDescriptor* const* pBasePtr = pCOLocator->pClassDescriptor->pBaseClassArray->arrayOfBaseClassDescriptors;
     DWORD i, nCount = pCOLocator->pClassDescriptor->numBaseClasses;
@@ -217,7 +217,7 @@ static __declspec(noinline) _RTTIBaseClassDescriptor* FUN_00c002b4(PVOID pComple
     }
     return NULL;
 }
-static __declspec(noinline) _RTTIBaseClassDescriptor* FUN_00c003b6(PVOID pCompleteObject, _RTTICompleteObjectLocator* pCOLocator, TypeDescriptor* pSrcTypeID, ptrdiff_t SrcOffset, TypeDescriptor* pTargetTypeID)
+static _RTTIBaseClassDescriptor* FUN_00c003b6(PVOID pCompleteObject, _RTTICompleteObjectLocator* pCOLocator, TypeDescriptor* pSrcTypeID, ptrdiff_t SrcOffset, TypeDescriptor* pTargetTypeID)
 {
     _RTTIBaseClassDescriptor* const* pBasePtr = pCOLocator->pClassDescriptor->pBaseClassArray->arrayOfBaseClassDescriptors;
     DWORD i, nCount = pCOLocator->pClassDescriptor->numBaseClasses;

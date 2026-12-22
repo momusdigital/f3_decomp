@@ -210,51 +210,51 @@ extern void* DAT_0116c490;
 void __fastcall FUN_00b11470(void*);
 extern void* DAT_0116ef9c;
 
-__declspec(noinline) void FUN_00429ea0()
+void FUN_00429ea0()
 {
     FUN_00429db0(DAT_0106ca70);
 }
 
 // pdb: TESForm::SaveNumericID | TESForm.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
-__declspec(noinline) void TESForm_SaveNumericID()
+void TESForm_SaveNumericID()
 {
     FUN_006defa0(DAT_01079ca4);
 }
 
 // pdb: TESForm::LoadNumericID | TESForm.obj | fnv360_0822_retail, call_seq, low, conflict (bridge: TESForm::LoadGameDataOLD)
 // pdb params: apNumericID, aiSize
-__declspec(noinline) void FUN_00454360()
+void FUN_00454360()
 {
     FUN_006dcdd0(DAT_01079ca4);
 }
 
 // pdb: Interface::UpdateAllTimers | Interface.obj | fnv360_0822_retail, call_seq, medium
-__declspec(noinline) void FUN_0061a760()
+void FUN_0061a760()
 {
     FUN_0061e380(DAT_01075b24);
 }
 
 // pdb: BGSLoadGameBuffer::GetVersion | BGSLoadGameBuffer.obj | fnv360_0822_retail, vtable, medium
-__declspec(noinline) void FUN_006e0610()
+void FUN_006e0610()
 {
     FUN_006ce2b0(DAT_01079858);
 }
 
 // pdb: NiGlobalStringTable::RemoveUnusedStrings | NiGlobalStringTable.obj | fnv360_0721_beta, callee_sim, low
-__declspec(noinline) void FUN_00824160()
+void FUN_00824160()
 {
     FUN_00824080(DAT_0108ec74);
 }
 
 // pdb: hkServerProcessHandler::getProcessName | hkServerProcessHandler.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: Actor::`vector deleting destructor'`adjustor{28}')
 // pdb params: tag
-__declspec(noinline) void FUN_009ef280()
+void FUN_009ef280()
 {
     FUN_00a60f40(DAT_0116c490);
 }
 
 // pdb: BSShaderManager::GetSceneDepthRenderedTexture | BSShaderManager.obj | fnv360_0822_retail, call_seq, medium
-__declspec(noinline) void FUN_00ad5a00()
+void FUN_00ad5a00()
 {
     FUN_00b11470(DAT_0116ef9c);
 }

@@ -5281,7 +5281,7 @@ struct NiRefObjectBase
 {
     virtual ~NiRefObjectBase();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);

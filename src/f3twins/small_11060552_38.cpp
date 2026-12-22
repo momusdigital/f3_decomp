@@ -111,7 +111,7 @@ extern float DAT_00f5e024;
 extern float DAT_01072fcc;
 
 // pdb: `dynamic initializer for 'fFullDepthReciprocal'' | Sky.obj | fnv360_0822_retail, udata, high
-__declspec(noinline) void FUN_00c9ebe0()
+void FUN_00c9ebe0()
 {
     DAT_01072fcc = 1.0f / DAT_00f5e024;
 }
@@ -157,7 +157,7 @@ void __cdecl FUN_00d982c0();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
 
 // pdb: `dynamic initializer for 'NiTexture::RendererData::ms_aspReplacementData'' | NiTexture.obj | fnv360_0822_retail, objrun, high
-__declspec(noinline) void FUN_00cffe60()
+void FUN_00cffe60()
 {
     DAT_0108ee14 = 0;
     DAT_0108ee18 = 0;
@@ -224,7 +224,7 @@ void __cdecl FUN_00d986b0();
 int __cdecl FUN_00c00d1f(void (__cdecl*)());
 
 // pdb: `dynamic initializer for 'NiXenonRenderer::ms_aspDeclarations'' | NiXenonRenderer.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: `dynamic initializer for 'NiDX9Renderer::ms_aspDeclarations'')
-__declspec(noinline) void FUN_00d00e70()
+void FUN_00d00e70()
 {
     int* p = (int*)&DAT_01091328;
     for (int i = 0; i < 256; i++)

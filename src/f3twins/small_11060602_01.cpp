@@ -48,7 +48,7 @@ struct C_00886e40
     void* FUN_00886e40(unsigned char);
 };
 // pdb: NiD3DShader::`scalar deleting destructor' | NiXenonFragmentShader.obj | fnv360_0721_beta, objopen_prop, low
-__declspec(noinline) void* C_00886e40::FUN_00886e40(unsigned char f)
+void* C_00886e40::FUN_00886e40(unsigned char f)
 {
     m0 = &DAT_00e2a31c;
     _ReadWriteBarrier();

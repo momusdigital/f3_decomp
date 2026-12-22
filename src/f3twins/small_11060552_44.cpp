@@ -6,7 +6,7 @@ extern int DAT_00e7e640;
 extern bool DAT_01061525;
 
 // pdb: `dynamic initializer for 'hkpExtendedMeshShape_TrianglesSubpartClass_Members'' | hkpCollidehkpExtendedMeshShapeReflections.obj | tesv_win, objrun_open, low
-__declspec(noinline) void FUN_00d7de00()
+void FUN_00d7de00()
 {
     DAT_01061525 = DAT_00e7e640 == 1;
 }

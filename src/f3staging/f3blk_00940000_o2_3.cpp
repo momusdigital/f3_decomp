@@ -69,7 +69,7 @@ struct MemberAccessor
 int strCmp(const char* a, const char* b) throw();
 char* strDup(const char* s) throw();
 
-static __declspec(noinline) void updateNamedVariantClassName(Variant& v, const ClassRename* renames, UpdateTracker& tracker) throw()
+static void updateNamedVariantClassName(Variant& v, const ClassRename* renames, UpdateTracker& tracker) throw()
 {
     MemberAccessor className(v, "className");
     char*& name = className.asCstring();
@@ -86,7 +86,7 @@ static __declspec(noinline) void updateNamedVariantClassName(Variant& v, const C
     }
 }
 
-static __declspec(noinline) void updateAllNamedVariantsClassName(MemberAccessor::SimpleArray& namedVariantArray, const ClassInfo& namedVariantClass, const ClassRename* renames, UpdateTracker& tracker) throw()
+static void updateAllNamedVariantsClassName(MemberAccessor::SimpleArray& namedVariantArray, const ClassInfo& namedVariantClass, const ClassRename* renames, UpdateTracker& tracker) throw()
 {
     for (int i = 0; i < namedVariantArray.size; ++i)
     {
@@ -148,7 +148,7 @@ struct VariantArray { char* data; int size; };
 int __cdecl hkString_strCmp(const char* a, const char* b);
 char* __cdecl FUN_00923640(const char* name);
 
-static __declspec(noinline) void FUN_00943180(Variant* variant, NameEntry* table, Tracker* tracker)
+static void FUN_00943180(Variant* variant, NameEntry* table, Tracker* tracker)
 {
     MemberAccessor accessor(variant, "className");
     char** name = accessor.FUN_0093d680(0);
@@ -176,7 +176,7 @@ static __declspec(noinline) void FUN_00943180(Variant* variant, NameEntry* table
 
 // pdb: hkStatisticsCollector::addObjectMemory | hkStatisticsCollector.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: cls, obj, flags
-static __declspec(noinline) void FUN_00943200(VariantArray* array, Tracker* tracker, Klass* klass, NameEntry* table)
+static void FUN_00943200(VariantArray* array, Tracker* tracker, Klass* klass, NameEntry* table)
 {
     Variant variant;
     for (int i = 0; i < array->size; ++i)

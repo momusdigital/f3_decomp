@@ -215,7 +215,7 @@ class FUN_00a61ec0_cls
 // A slot is released by dropping the reference count of the object it holds;
 // when that count reaches zero the release hook of the object (vtable slot 1)
 // runs, and afterwards the slot itself is cleared.
-typedef long(__stdcall* FNV_INTERLOCKED_DECREMENT)(volatile long*);
+typedef long(__stdcall* FNV_INTERLOCKED_DECREMENT)(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct RefObj_a62
@@ -263,7 +263,7 @@ struct NiRefObjectStub
 {
     virtual ~NiRefObjectStub();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)

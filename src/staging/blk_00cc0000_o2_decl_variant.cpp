@@ -3421,7 +3421,7 @@ struct FNVRefVTable
 struct FNVRefObj
 {
     FNVRefVTable* m_ppVirtualMethodTable;
-    volatile long m_refcount;
+    long m_refcount;
 };
 struct FNVHolder
 {
@@ -6897,7 +6897,7 @@ struct hkStreamWriter
     virtual void unk0c() = 0;
     virtual int write(const void* buf, int len) = 0;
 };
-static __declspec(noinline) void FUN_00cc0080(hkStreamWriter* writer, const char* str)
+static void FUN_00cc0080(hkStreamWriter* writer, const char* str)
 {
     if (str)
     {
@@ -6951,7 +6951,7 @@ struct RefObjC
 {
     virtual ~RefObjC();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -6971,7 +6971,7 @@ template <class T> struct LargeArrayC
     unsigned int m_uiESize;
     unsigned int m_uiGrowBy;
     void SetSize(unsigned int uiMaxSize);
-    __declspec(noinline) void SetAt(unsigned int uiIndex, const T& element)
+    void SetAt(unsigned int uiIndex, const T& element)
     {
         if (uiIndex >= m_uiSize)
         {

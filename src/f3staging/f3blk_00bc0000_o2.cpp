@@ -8096,7 +8096,6 @@ void WindOwner::FUN_00bc3b80(const Pair* a, const Pair* b, float w)
     WindCurve p1(b->x, b->y);
     p1.FUN_00bbd3c0();
     if (curves.size() != 0) {
-        _ReadWriteBarrier();
         unsigned idx = curves.size() - 1;
         float& scale = weights[idx];
         combined.FUN_00bc39b0(curves[idx].FUN_00bbd400(norms[idx].FUN_00bbd5c0(scale)));
@@ -8851,7 +8850,7 @@ namespace f3m_00bcd160 {
 namespace f3m_00bcd160 {
 
 // pdb: BSTranslateFileError | BSWin32FileUtils.obj | tesv_win, call_seq, medium
-static __declspec(noinline) int FUN_00bccf50(DWORD err)
+static int FUN_00bccf50(DWORD err)
 {
     switch (err)
     {
@@ -9336,7 +9335,7 @@ void Matcher::FUN_00bc68c0(std::vector<MatchNode*> nodes)
 namespace f3m_00bc45a0 {
 
 // pdb: NextToken | IdvSpline.obj | fnv360_0822_retail, call_gap, low
-static __declspec(noinline) const char* FUN_00bc1e30(const char* p, char* buf)
+static const char* FUN_00bc1e30(const char* p, char* buf)
 {
     while (isspace(*p))
         p++;
@@ -9717,7 +9716,7 @@ struct Vec {
     Vec& FUN_00bc0080(const Vec& r);
 };
 
-__declspec(noinline) unsigned Vec::FUN_00ba1940() const { return first == 0 ? 0 : last - first; }
+unsigned Vec::FUN_00ba1940() const { return first == 0 ? 0 : last - first; }
 
 Vec& Vec::FUN_00bc0080(const Vec& r)
 {
@@ -11061,7 +11060,7 @@ struct FNV_Bd2e40_Obj
     int unk118;
     float unk11C;
 
-    __declspec(noinline) void FUN_00bd2e40();
+    void FUN_00bd2e40();
 };
 
 FNV_Bd2e40_Obj* __stdcall FUN_00bd6800();
@@ -11800,7 +11799,7 @@ void __cdecl FUN_00bc2930(Elem24* first, unsigned int count, const Elem24& value
 #include <windows.h>
 namespace f3m_00bccfb0 {
 namespace f3m_00bccfb0 {
-static __declspec(noinline) int FUN_00bccf50(DWORD err)
+static int FUN_00bccf50(DWORD err)
 {
     switch (err)
     {
@@ -13224,7 +13223,7 @@ namespace f3m_00bd14a0 {
 struct RefCounted {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 struct Owner {
     int unk00, unk04, unk08, unk0c;
@@ -20526,7 +20525,7 @@ void Tree::FUN_00bc2eb0(Node* root) {
 
 // @f3 0x00bd3240 (community match, verified in this file)
 namespace f3_2722 {
-extern long(__stdcall* DAT_00fdf1c0)(volatile long*);
+extern long(__stdcall* DAT_00fdf1c0)(long*);
 
 struct S_adcb20_Ref
 {
@@ -20639,7 +20638,7 @@ Elem* __cdecl FUN_00bdce90(Elem* _First, Elem* _Last, Elem* _Dest, random_access
 
 // @f3 0x00bd36d0 (community match, verified in this file)
 namespace f3_2728 {
-extern long(__stdcall* DAT_00fdf1c0)(volatile long*);
+extern long(__stdcall* DAT_00fdf1c0)(long*);
 
 struct S_adcb20_Ref
 {
@@ -22855,7 +22854,7 @@ namespace f3_2851 {
 struct Entry { unsigned int unk00,unk04,unk08,flags; bool IsSecondary() { return (flags & 0x80000000)!=0; } };
 struct File;
 struct RefCount {
-virtual void slot0(); virtual void Destroy(); volatile long count;
+virtual void slot0(); virtual void Destroy(); long count;
 void Acquire() { InterlockedIncrement(&count); }
 void Release() { if(!InterlockedDecrement(&count)) Destroy(); }
 };
@@ -25372,7 +25371,7 @@ struct Archive00bc8fb0 {
     unsigned int unk150;
     unsigned int unk154;
     unsigned int unk158;
-    volatile long references;
+    long references;
 };
 struct Holder00bc8fb0 {
     Archive00bc8fb0* archive;
@@ -25482,7 +25481,7 @@ namespace f3m_00bc8fd0 {
 struct Counter00bc8fd0 {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long references;
+    long references;
 };
 struct Archive00bc8fd0 {
     unsigned int unk0;
@@ -25760,14 +25759,14 @@ InitView_bce160* InitView_bce160::FUN_00bce160(unsigned int value)
 namespace f3_2927 {
 struct Point { float x,y,z; };
 extern Point DAT_0108ec68;
-struct RefObject { virtual ~RefObject(); volatile long references; };
+struct RefObject { virtual ~RefObject(); long references; };
 struct ObjectPtr {
  RefObject* object;
  ObjectPtr(RefObject* p=0):object(p){if(object)InterlockedIncrement(&object->references);}
  ~ObjectPtr();
 };
 struct Semaphore {
- volatile long count;
+ long count;
  HANDLE handle;
  void Signal(){ReleaseSemaphore(handle,1,0);InterlockedIncrement(&count);}
  void Wait(){WaitForSingleObject(handle,INFINITE);InterlockedDecrement(&count);}
@@ -27034,7 +27033,7 @@ struct FileBase {
 struct RefBase {
  virtual ~RefBase();
  virtual void DeleteThis();
- volatile long references;
+ long references;
  void Inc(){InterlockedIncrement(&references);}
  void Dec(){if(InterlockedDecrement(&references)==0)DeleteThis();}
 };
@@ -27070,7 +27069,7 @@ struct Array {
  virtual void Allocate();
  virtual void Free(void*);
  const char** data;unsigned count,capacity;
- __declspec(noinline) void FUN_005e30b0(const char** dst,const char** src,unsigned n){if(n<=0)return;if(dst<src){for(unsigned i=0;i<n;++i)FUN_00c01530(&dst[i],&src[i],4);}else if(dst>src){for(int i=n-1;i>=0;--i)FUN_00c01530(&dst[i],&src[i],4);}}
+ void FUN_005e30b0(const char** dst,const char** src,unsigned n){if(n<=0)return;if(dst<src){for(unsigned i=0;i<n;++i)FUN_00c01530(&dst[i],&src[i],4);}else if(dst>src){for(int i=n-1;i>=0;--i)FUN_00c01530(&dst[i],&src[i],4);}}
  void remove(unsigned index,unsigned amount){unsigned tail=count-index-amount;unsigned move=tail<amount?tail:amount;typedef const char* Element;for(unsigned j=0;j<amount;++j)(data+index+j)->~Element();FUN_005e30b0(data+index,data+count-move,move);count-=amount;}
 };
 struct FUN_00bc7960 {Array array;~FUN_00bc7960();};
@@ -27892,7 +27891,6 @@ void __stdcall FUN_00bc4ac0(PV *__restrict p)
 }   // namespace f3m_00bc4ac0
 
 // @f3 0x00bd0270 (community match, verified in this file)
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00bd0270 {
 extern "C" void _ReadWriteBarrier(void);
 
@@ -29806,17 +29804,17 @@ struct Tree {
  Iter FUN_00bc43a0(Iter hint,const Value& value);
 };
 
-__declspec(noinline) void Iter::Dec() {
+void Iter::Dec() {
  if (node->nil) node = node->right;
  else if (!node->left->nil) { Node* p = node->left; while (!p->right->nil) p = p->right; node = p; }
  else { Node* p; while (!(p = node->parent)->nil && node == p->left) node = p; if (!node->nil) node = p; }
 }
-__declspec(noinline) void Iter::Inc() {
+void Iter::Inc() {
  if (node->nil) FUN_00c01e8b();
  else if (!node->right->nil) { Node* p = node->right; while (!p->left->nil) p = p->left; node = p; }
  else { Node* p; while (!(p = node->parent)->nil && node == p->right) node = p; node = p; }
 }
-__declspec(noinline) bool Iter::Equals(const Iter& r) const {
+bool Iter::Equals(const Iter& r) const {
  if (owner == 0 || owner != r.owner) FUN_00c01e8b();
  return node == r.node;
 }
@@ -29864,7 +29862,7 @@ struct Win32FileObj {
     int FUN_00bcd070(int lo, int hi, int origin, __int64* pos);
 };
 
-static __declspec(noinline) int FUN_00bccf50(DWORD err)
+static int FUN_00bccf50(DWORD err)
 {
     switch (err)
     {
@@ -30107,7 +30105,7 @@ Iter Vec::FUN_00bdd740(Iter a, Iter b) { Elem* f = a.ptr; Elem* l = b.ptr;
 extern char DAT_00ea8924;
 namespace f3m_00bd7c10 {
 namespace qbd7c10 {
-volatile int DAT_00ea8924_h;
+int DAT_00ea8924_h;
 
 class Obj {
 public:
@@ -30619,7 +30617,7 @@ char* QArc::FUN_00bc9390(unsigned int uiFolder, unsigned int uiFile)
 namespace f3m_00bcf080 {
 namespace f3m_00bcf080 {
 struct Counter {
-    volatile long value;
+    long value;
     HANDLE event;
     void Wait() { WaitForSingleObject(event, INFINITE); InterlockedDecrement(&value); }
 };
@@ -32473,7 +32471,7 @@ namespace f3m_00bd0f80 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 namespace Copy325 {
-struct Ref {virtual void v0();virtual void destroy();volatile long refs;};struct Vec3 {float x,y,z;void copy(const Vec3&v){x=v.x;y=v.y;z=v.z;}};struct Shorts{unsigned short a,b,c,d,e;};
+struct Ref {virtual void v0();virtual void destroy();long refs;};struct Vec3 {float x,y,z;void copy(const Vec3&v){x=v.x;y=v.y;z=v.z;}};struct Shorts{unsigned short a,b,c,d,e;};
 struct Object {volatile int a,b,c,d;Ref* ref;Vec3 values;Object* FUN_00bd0f80(const Object*);};
 // pdb: BSSoundMessage::operator= | BSAudioManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: __that
@@ -35056,7 +35054,7 @@ struct SoundList {
     void FUN_00883a70(CachedSound* const& element);
 };
 // Faithful body of the list template's remove-at-position (the template was visible to the original compiler).
-__declspec(noinline) CachedSound* SoundList::FUN_00496910(ListPos& pos)
+CachedSound* SoundList::FUN_00496910(ListPos& pos)
 {
     SoundListNode* node = (SoundListNode*)pos;
     if (node == head) {
@@ -35080,7 +35078,7 @@ __declspec(noinline) CachedSound* SoundList::FUN_00496910(ListPos& pos)
     return element;
 }
 // Faithful body of the list template's add-at-head.
-__declspec(noinline) void SoundList::FUN_00883a70(CachedSound* const& element)
+void SoundList::FUN_00883a70(CachedSound* const& element)
 {
     SoundListNode* node = NewItem();
     node->element = element;
@@ -35373,7 +35371,7 @@ template<class T> struct Map {
         for(unsigned i=0;i<bucketCount;++i) if(buckets[i]) return buckets[i];
         return 0;
     }
-    __declspec(noinline) bool FUN_00bea7b0(unsigned key,T** out) {
+    bool FUN_00bea7b0(unsigned key,T** out) {
         MapNode<T>* item=buckets[Hash(key)];
         while(item) {if(Equal(key,item->key)){*out=item->value;return true;}item=item->next;}
         return false;
@@ -35381,7 +35379,7 @@ template<class T> struct Map {
     void FUN_00899cf0(unsigned key);
 };
 struct RefMap:Map<RefValue> {
-    __declspec(noinline) void FUN_00ad3cc0(MapNode<RefValue>** cursor,unsigned* key,RefValue** value) {
+    void FUN_00ad3cc0(MapNode<RefValue>** cursor,unsigned* key,RefValue** value) {
         MapNode<RefValue>* item=*cursor;
         *key=item->key;
         RefValue* old=*value;
@@ -35511,7 +35509,7 @@ struct ArchiveDirectory {
 struct ArchiveRefBlock {
     virtual void Unknown();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
     void Acquire() { InterlockedIncrement(&count); }
     void Release() {
         if (!InterlockedDecrement(&count))
@@ -36393,7 +36391,7 @@ struct SoundList {
     void FUN_00883a70(CachedSound* const& element);
 };
 
-__declspec(noinline) void SoundList::FUN_00883a70(CachedSound* const& element)
+void SoundList::FUN_00883a70(CachedSound* const& element)
 {
     SoundListNode* node = NewItem();
     node->element = element;
@@ -36943,7 +36941,7 @@ struct Matrix3 {
     // Stand-in body for the rotation about z at 0x00bae210. It stays a real call. The body has to be visible
     // here: the compiler then knows the call writes only the matrix, not the static points below, and counts
     // the copy into pts as a use of each point field, which decides what it keeps on the x87 stack afterwards.
-    __declspec(noinline) void FUN_00bae210(float angle) {
+    void FUN_00bae210(float angle) {
         float s = (float)sin(angle);
         float c = (float)cos(angle);
         m[0][0] = c; m[0][1] = s; m[0][2] = 0.0f;

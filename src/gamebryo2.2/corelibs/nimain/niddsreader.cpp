@@ -576,14 +576,14 @@ class NiDDSReader : public NiImageReader
         DAT_00fdf100(lock);
     }
 
-    __declspec(noinline) bool IsValidBitDepth(unsigned int uiRedMask, unsigned int uiGreenMask, unsigned int uiBlueMask,
+    bool IsValidBitDepth(unsigned int uiRedMask, unsigned int uiGreenMask, unsigned int uiBlueMask,
                                               unsigned int uiAlphaMask, unsigned int uiBitsPerPixel);
     NiPixelFormat NormalizePixelFormat(NiPixelFormat kFormat);
     bool FUN_00a8c1e0(NiBinaryStream& kIst, unsigned int& uiWidth, unsigned int& uiHeight, NiPixelFormat& kFormat,
                       bool& bMipmap, unsigned int& uiFaces);
 };
 
-__declspec(noinline) bool NiDDSReader::IsValidBitDepth(unsigned int uiRedMask, unsigned int uiGreenMask,
+bool NiDDSReader::IsValidBitDepth(unsigned int uiRedMask, unsigned int uiGreenMask,
                                                        unsigned int uiBlueMask, unsigned int uiAlphaMask,
                                                        unsigned int uiBitsPerPixel)
 {
@@ -1309,7 +1309,7 @@ struct ChannelInfo
     unsigned int mask[4];
     unsigned char shift0, shift1, shift2, shift3;
     unsigned char bits0, bits1, bits2, bits3;
-    __declspec(noinline) ChannelInfo(const NiPixelFormat& f);
+    ChannelInfo(const NiPixelFormat& f);
 };
 ChannelInfo::ChannelInfo(const NiPixelFormat& f)
 {

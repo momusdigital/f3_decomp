@@ -5,7 +5,7 @@
 // @fnv 0x00aa0fc0
 NiBackToFrontAccumulator::NiBackToFrontAccumulator()
 {
-    *(volatile unsigned int*)this = 0x010a2304;
+    *(unsigned int*)this = 0x010a2304;
     m_pkAccumulationCamera = 0;
 }
 

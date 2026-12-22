@@ -691,7 +691,6 @@ void __cdecl hkpSphereBoxAgent_staticGetClosestPoints(const N9c6780::hkpCdBody& 
 
 // @f3 0x009db1a0 (community match, verified in this file)
 #include <math.h>
-#pragma intrinsic(sin, sqrt)
 extern double DAT_00db38b0;
 namespace f3m_009db1a0 {
 
@@ -1900,7 +1899,7 @@ void __cdecl FUN_0096d120(const hkVector4* capsAPoints, float capsARadius, const
                           hkContactPoint* points);
 
 // pdb: getThreeClosestPointsInl | hkpCapsuleCapsuleAgent.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_009c4bb0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input,
+static void FUN_009c4bb0(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input,
                                               hkContactPoint* points)
 {
     float tolerance = input.getTolerance();
@@ -1917,7 +1916,7 @@ static __declspec(noinline) void FUN_009c4bb0(const hkpCdBody& bodyA, const hkpC
     FUN_0096d120(pA, capsA->getRadius(), pB, capsB->getRadius(), points);
 }
 
-volatile int S009c4bb0_in;
+int S009c4bb0_in;
 void S009c4bb0_caller()
 {
     FUN_009c4bb0(*(const hkpCdBody*)S009c4bb0_in, *(const hkpCdBody*)S009c4bb0_in, *(const hkpCollisionInput*)S009c4bb0_in,

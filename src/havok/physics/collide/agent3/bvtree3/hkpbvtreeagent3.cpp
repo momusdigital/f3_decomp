@@ -328,7 +328,7 @@ char* __cdecl FUN_00d2d890(char* self, int a1, char* child, int a3, int a4)
 }
 
 
-__declspec(noinline) void FUN_00d2d9d0(void* pObject);
+void FUN_00d2d9d0(void* pObject);
 
 struct __declspec(align(16)) S_00d2da20_AgentFuncs
 {

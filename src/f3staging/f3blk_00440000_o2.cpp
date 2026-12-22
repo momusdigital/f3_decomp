@@ -811,7 +811,7 @@ public:
 };
 
 static FUN_0044cf20_Class g_fun0044cf20_instance;
-volatile bool g_call_result = g_fun0044cf20_instance.FUN_0044cf20(0);
+bool g_call_result = g_fun0044cf20_instance.FUN_0044cf20(0);
 }   // namespace f3m_0044cf20
 
 // @f3 0x00456970 (community match, verified in this file)
@@ -8144,7 +8144,7 @@ extern unsigned short DAT_00f4a1b8;
 }
 class FUN_0044f520 {
 public:
-    virtual __declspec(noinline) void FUN_0044f140();
+    virtual void FUN_0044f140();
     virtual void ClearData();
     virtual void CopyData(const void* other);
     unsigned int flags04;
@@ -10803,7 +10803,7 @@ struct FUN_0045bed0_Owner {
 // pdb: TESValueForm::SaveGame | TESValueForm.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apSaveGameBuffer
 void FUN_0045bed0_Owner::FUN_0045bed0(FUN_0045bed0_Arg* p) {
-    unsigned int flags = *(volatile unsigned int*)&p->unk17; flags >>= 1; if ((unsigned char)flags & 1) { p->FUN_006e1830(&unk04, 4, 0); }
+    unsigned int flags = *(unsigned int*)&p->unk17; flags >>= 1; if ((unsigned char)flags & 1) { p->FUN_006e1830(&unk04, 4, 0); }
 }
 }   // namespace f3m_0045bed0
 
@@ -14841,7 +14841,7 @@ class RefObj45c330 {
 public:
     virtual void V00();
     virtual void DeleteThis();
-    volatile long m_refCount;
+    long m_refCount;
     int unk08;
     void IncRefCount() { InterlockedIncrement(&m_refCount); }
     void DecRefCount()
@@ -16215,7 +16215,7 @@ bool FUN_0044da70_cls::FUN_0044da70(int param_2) {
 }
 
 static FUN_0044da70_cls g_fun0044da70_instance;
-volatile bool g_call_result = g_fun0044da70_instance.FUN_0044da70(0);
+bool g_call_result = g_fun0044da70_instance.FUN_0044da70(0);
 }
 }   // namespace f3m_0044da70
 
@@ -16447,7 +16447,7 @@ class RefObj0045ddd0 {
   public:
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long m_refCount;
+    long m_refCount;
 };
 
 class Holder0045ddd0 {
@@ -18054,7 +18054,7 @@ namespace f3m_00458a30 {
 struct RefObject8a30 {
     virtual void vf00();
     virtual void vf04();
-    volatile long m_refCount;
+    long m_refCount;
     void IncRefCount() { InterlockedIncrement(&m_refCount); }
     void DecRefCount()
     {
@@ -23866,9 +23866,9 @@ void FUN_004556a0(int a, unsigned char c)
     r->unk04 = 1;
     if (DAT_0106dd0e != 0)
         r->FUN_00446e90();
-    volatile int* pa = (volatile int*)r;
+    volatile int* pa = (int*)r;
     *pa = *pa;
-    volatile unsigned short* pb = (volatile unsigned short*)((char*)r + 4);
+    volatile unsigned short* pb = (unsigned short*)((char*)r + 4);
     *pb = *pb;
     ((char*)DAT_0106dd20)[off + 6] = c;
 }
@@ -23907,13 +23907,13 @@ public:
 FUN_00455a70::~FUN_00455a70() {
     TESForm_RemoveFromDataStructures();
     unk10.FUN_006c8220();
-    if (!((unsigned char)(*(volatile unsigned int*)&unk08 >> 14) & 1)) {
+    if (!((unsigned char)(*(unsigned int*)&unk08 >> 14) & 1)) {
         if (DAT_01079ca4 != 0) {
             DAT_01079ca4->FUN_006dcd50(this, 0);
             DAT_01079ca4->FUN_006ddfb0(this);
         }
     }
-    if (!((unsigned char)(*(volatile unsigned int*)&unk08 >> 14) & 1)) {
+    if (!((unsigned char)(*(unsigned int*)&unk08 >> 14) & 1)) {
         if (DAT_01079858 != 0) {
             DAT_01079858->FUN_006ce6f0(this);
         }
@@ -25601,7 +25601,7 @@ struct MapEntry1809 { MapEntry1809* next; unsigned short key; SequenceBase1809* 
 struct Map1809 {
 virtual void v0(); virtual unsigned Hash(unsigned short) const; virtual bool Equal(unsigned short,unsigned short) const;
 unsigned count; MapEntry1809** buckets;
-__declspec(noinline) bool FUN_0045c6e0(unsigned short key, SequenceBase1809*& out) const {
+bool FUN_0045c6e0(unsigned short key, SequenceBase1809*& out) const {
  MapEntry1809* e=buckets[Hash(key)];
  while(e){if(Equal(key,e->key)){out=e->value;return true;}e=e->next;}return false;
 }
@@ -28860,7 +28860,7 @@ struct InteriorCells444 {
     void* unk00; Cell444** data04;
     unsigned short capacity08,firstFree0A,count0C,grow0E;
     void FUN_00555790(unsigned int size);
-    __declspec(noinline) void FUN_005b3880(unsigned int index,Cell444* const& element)
+    void FUN_005b3880(unsigned int index,Cell444* const& element)
     {
         if(index>=firstFree0A) {
             firstFree0A=(unsigned short)(index+1);
@@ -28870,7 +28870,7 @@ struct InteriorCells444 {
         } else if(data04[index]) --count0C;
         data04[index]=element;
     }
-    __declspec(noinline) unsigned int FUN_0043eac0(unsigned int index,Cell444* const& element)
+    unsigned int FUN_0043eac0(unsigned int index,Cell444* const& element)
     {
         if(index>=capacity08) FUN_00555790(index+grow0E);
         FUN_005b3880(index,element);
@@ -32895,7 +32895,7 @@ struct Seq45d000 {
     virtual ~Seq45d000();
     virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk08;
     unsigned int m_uiArraySize;
     int unk10;
@@ -34553,7 +34553,7 @@ struct KeyArray {
         vtable = &DAT_00dbace0;
     }
     ~KeyArray() { FUN_0089e890(m_pBase); }
-    __declspec(noinline) void FUN_00555790(unsigned int maxSize)
+    void FUN_00555790(unsigned int maxSize)
     {
         if (maxSize == m_usMaxSize) return;
         if (maxSize < m_usSize) {
@@ -34574,7 +34574,7 @@ struct KeyArray {
         }
         FUN_0089e890(old);
     }
-    __declspec(noinline) void FUN_005b3880(unsigned int index, void* const& element)
+    void FUN_005b3880(unsigned int index, void* const& element)
     {
         if (index >= m_usSize) {
             m_usSize = (unsigned short)(index + 1);
@@ -35329,7 +35329,7 @@ struct F3ActivationParameters {
 struct F3RefThing {
     virtual ~F3RefThing();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
     void IncRefCount() { InterlockedIncrement(&references); }
     void DecRefCount() {
         if (!InterlockedDecrement(&references))
@@ -35556,7 +35556,7 @@ struct Model2942 {
  int unk00,unk04,unk08,unk0c,unk10,unk14;
  Link2942 head;
  void FUN_00457d90(unsigned int,unsigned int);
- __declspec(noinline) bool TESModelTextureSwap_BuildTextureSwapChunkData(unsigned int&,unsigned int&);
+ bool TESModelTextureSwap_BuildTextureSwapChunkData(unsigned int&,unsigned int&);
  void FUN_00458e40(unsigned int,unsigned int,unsigned int);
 };
 bool Model2942::TESModelTextureSwap_BuildTextureSwapChunkData(unsigned int& data,unsigned int& size) {
@@ -36640,7 +36640,7 @@ struct QObj {
     int unk18;
     QForm* form;
 };
-__declspec(noinline) QOwner* __cdecl FUN_0044a380(QForm* form)
+QOwner* __cdecl FUN_0044a380(QForm* form)
 {
     QOwner* result = 0;
     if (form) {
@@ -37016,7 +37016,7 @@ void F3LevelList::FUN_00456ba0(unsigned short level, unsigned short count,
 }
 
 
-__declspec(noinline) void F3LevelList::FUN_00456a00(unsigned short level, F3SelectForm** form, unsigned short* count, int* extra, bool recurse, int useDiff)
+void F3LevelList::FUN_00456a00(unsigned short level, F3SelectForm** form, unsigned short* count, int* extra, bool recurse, int useDiff)
 {
     *form = 0;
     *count = 0;
@@ -37145,7 +37145,7 @@ extern float DAT_00f4a1c4;
 extern float DAT_00f4a1e8;
 extern float DAT_00f4a1dc;
 
-static __declspec(noinline) int __cdecl KarmaLevelOf(float karma)
+static int __cdecl KarmaLevelOf(float karma)
 {
     int level = 1;
     if (karma <= DAT_00f4a1c4)
@@ -37549,7 +37549,7 @@ struct FUN_00447ad0 {
     Entry** buckets;
     unsigned unk0c;
     FUN_00447ad0(unsigned capacity);
-    __declspec(noinline) bool FUN_00bea7b0(void* key, FUN_004498c0*& result);
+    bool FUN_00bea7b0(void* key, FUN_004498c0*& result);
     void FUN_00880f70(void* key, FUN_004498c0* result);
     static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
     static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
@@ -37962,7 +37962,6 @@ void Container_45a0f0::TESReactionForm_ModReaction(Form* form, int count)
                 p->form = form;
                 entry = p;
                 p->count = count;
-                _ReadWriteBarrier();
                 list.FUN_0061c430(&entry);
             } else {
                 found->count += count;
@@ -38319,7 +38318,6 @@ void Item::DestructibleObjectStage_Copy(Item* src)
 }
 
 // @f3 0x00448030 (community match, verified in this file)
-#pragma intrinsic(_byteswap_ulong, _byteswap_ushort)
 extern unsigned int DAT_00f4a768;
 namespace f3m_00448030 {
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
@@ -40733,7 +40731,7 @@ struct FormArray {
     virtual ~FormArray();
     Form** data;
     unsigned short capacity, size, count, grow;
-    __declspec(noinline) unsigned int FUN_00801c20(Form* const& value) {
+    unsigned int FUN_00801c20(Form* const& value) {
         if (!value)
             return 0xffffffffU;
         for (unsigned short i = 0; i < size; ++i) {
@@ -40750,7 +40748,7 @@ struct FormArray {
         return index;
     }
     void FUN_00555790(unsigned int capacity);
-    __declspec(noinline) void FUN_005b3880(unsigned int index, Form* const& value) {
+    void FUN_005b3880(unsigned int index, Form* const& value) {
         if (index >= size) {
             size = static_cast<unsigned short>(index + 1);
             if (value)
@@ -41465,7 +41463,7 @@ public:
             delete this;
     }
     int unk04;
-    volatile long m_refCount;
+    long m_refCount;
     int unk0C;
     int unk10;
     int unk14;
@@ -41484,7 +41482,7 @@ struct DataAL_44b {
     int unk00;
     int unk04;
     int unk08;
-    volatile long m_useCount;
+    long m_useCount;
     ObjPtrAL_44b m_obj;
 };
 
@@ -41832,9 +41830,9 @@ struct S45e890_Map {
     virtual bool Equal(void* key, void* stored);
     unsigned int count04;
     S45e890_MapEntry** buckets08;
-    __declspec(noinline) bool FUN_00bea7b0(void* key, S45e890_SlotObject** out);
+    bool FUN_00bea7b0(void* key, S45e890_SlotObject** out);
 };
-__declspec(noinline) bool S45e890_Map::FUN_00bea7b0(void* key, S45e890_SlotObject** out)
+bool S45e890_Map::FUN_00bea7b0(void* key, S45e890_SlotObject** out)
 {
     for (S45e890_MapEntry* e = buckets08[Hash(key)]; e; e = e->next) {
         if (Equal(key, e->key)) {
@@ -42285,7 +42283,7 @@ namespace f3m_00455a70 {
 // pdb: TESForm::RemoveFromDataStructures | TESForm.obj | fnv360_0822_debug, call_seq + bridge(call_seq|caller) + skyrim(caller), high
 void FUN_00455a70::TESForm_RemoveFromDataStructures()
 {
-    if ((unsigned char)(*(volatile unsigned int*)&unk08 >> 14) & 1)
+    if ((unsigned char)(*(unsigned int*)&unk08 >> 14) & 1)
         return;
     if (f3ns_004552a0::DAT_0106dd14)
         f3ns_004552a0::DAT_0106dd14->Remove(unk0C);
@@ -45043,7 +45041,7 @@ struct Node45a170 { Entry45a170* item; Node45a170* next; void __thiscall FUN_006
 struct Owner45a170 { int unk00; Node45a170 head; void __thiscall FUN_0045a170(int key, void* value); };
 // pdb: TESReactionForm::SetFightReaction | TESReactionForm.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apForm, aiFightReaction
-__declspec(noinline) void __thiscall Owner45a170::FUN_0045a170(int key, void* value)
+void __thiscall Owner45a170::FUN_0045a170(int key, void* value)
 {
     if (!key) return;
     Node45a170* node = &head;
@@ -47042,7 +47040,7 @@ template<class T> struct TNode {
     T* item;
     TNode* next;
     void FUN_006c8220();
-    __declspec(noinline) void FUN_00421610(T** value) {
+    void FUN_00421610(T** value) {
         T* target=*value;
         if (!target) return;
         TNode* following=next;
@@ -47762,7 +47760,7 @@ public:
     Entry** buckets;
     bool FUN_0045c6e0(unsigned int index, Checker** out);
 };
-__declspec(noinline) bool Table::FUN_0045c6e0(unsigned int index, Checker** out)
+bool Table::FUN_0045c6e0(unsigned int index, Checker** out)
 {
     Entry* e = buckets[Hash(index)];
     while (e) {
@@ -48476,7 +48474,7 @@ struct S442b60_Node {
     S442b60_Node* GetNext() { return next; }
     void FUN_006c8220();
     // Fake match: prevent inlining this reconstructed helper while exposing its noncapturing behavior.
-    __declspec(noinline) void Remove(S442b60_Item** value) {
+    void Remove(S442b60_Item** value) {
         S442b60_Item* key = *value;
         if (!key) return;
         S442b60_Node* previous = this;
@@ -49020,7 +49018,7 @@ struct BSString
     int __cdecl FUN_00403a00(const char* pFormat, ...);
 };
 
-__declspec(noinline) bool BSString::FUN_004019c0(const char* pText, unsigned int uiMinCapacity)
+bool BSString::FUN_004019c0(const char* pText, unsigned int uiMinCapacity)
 {
     unsigned int uiLength = pText ? strlen(pText) : 0;
     unsigned int uiCapacity = uiLength > uiMinCapacity ? uiLength : uiMinCapacity;
@@ -49057,7 +49055,7 @@ __declspec(noinline) bool BSString::FUN_004019c0(const char* pText, unsigned int
     return uiLength != 0;
 }
 
-__declspec(noinline) int BSString::FUN_00403870(const char* pFormat, va_list pArgs)
+int BSString::FUN_00403870(const char* pFormat, va_list pArgs)
 {
     char acBuffer[1024];
     int iLength = vsprintf(acBuffer, pFormat, pArgs);
@@ -49065,7 +49063,7 @@ __declspec(noinline) int BSString::FUN_00403870(const char* pFormat, va_list pAr
     return iLength;
 }
 
-__declspec(noinline) int __cdecl BSString::FUN_00403a00(const char* pFormat, ...)
+int __cdecl BSString::FUN_00403a00(const char* pFormat, ...)
 {
     va_list pArgs;
     va_start(pArgs, pFormat);
@@ -49562,7 +49560,7 @@ struct Node {
     void FUN_00421610(Entry* const& value);
     void FUN_0061c430(Entry* const& value);
 };
-__declspec(noinline) void Node::FUN_0061c430(Entry* const& value)
+void Node::FUN_0061c430(Entry* const& value)
 {
     if (!value) return;
     Node* last = this;
@@ -49572,7 +49570,7 @@ __declspec(noinline) void Node::FUN_0061c430(Entry* const& value)
     else
         last->item = value;
 }
-__declspec(noinline) void Node::FUN_00421610(Entry* const& value)
+void Node::FUN_00421610(Entry* const& value)
 {
     if (!value) return;
     if (!next && !item) return;
@@ -49690,7 +49688,7 @@ struct QTable {
     virtual bool Equal(unsigned short index, unsigned short key);
     int unk04;
     QTEntry** buckets;
-    __declspec(noinline) bool FUN_0045c6e0(unsigned short index, QEntry** out)
+    bool FUN_0045c6e0(unsigned short index, QEntry** out)
     {
         QTEntry* e = buckets[Hash(index)];
         while (e) {
@@ -50437,8 +50435,8 @@ unsigned int unk030;
 unsigned int unk034;
 unsigned int unk038;
 unsigned int unk03c;};
-template<class T>struct NiPointer {T* pointer;NiPointer():pointer(0){}NiPointer(T*);__declspec(noinline) NiPointer(const NiPointer& p):pointer(p.pointer){if(pointer)pointer->IncRefCount();}__declspec(noinline) ~NiPointer(){if(pointer)pointer->DecRefCount();}T* Get(){return pointer;}T* operator->(){return pointer;}operator T*(){return pointer;}};
-__declspec(noinline) NiPointer<NavMesh> __cdecl FUN_0043c2d0(NavMesh* p){NiPointer<NavMesh> result;result.pointer=p;if(p)p->IncRefCount();return result;}
+template<class T>struct NiPointer {T* pointer;NiPointer():pointer(0){}NiPointer(T*);NiPointer(const NiPointer& p):pointer(p.pointer){if(pointer)pointer->IncRefCount();}~NiPointer(){if(pointer)pointer->DecRefCount();}T* Get(){return pointer;}T* operator->(){return pointer;}operator T*(){return pointer;}};
+NiPointer<NavMesh> __cdecl FUN_0043c2d0(NavMesh* p){NiPointer<NavMesh> result;result.pointer=p;if(p)p->IncRefCount();return result;}
 struct NavMeshCollection {
  virtual ~NavMeshCollection();
  virtual NiPointer<NavMesh>* Allocate(unsigned);
@@ -51878,7 +51876,7 @@ extern const float DAT_00db38b8;
 
 struct Mat3 {float e00,e01,e02,e10,e11,e12,e20,e21,e22; Mat3() {} Mat3 operator*(const Mat3&) const; Mat3 FUN_0044af40() const;};
 // 0x00424020: the 3x3 product, called out of line; with its body visible the product can reuse one dead matrix slot.
-__declspec(noinline) Mat3 Mat3::operator*(const Mat3& m) const
+Mat3 Mat3::operator*(const Mat3& m) const
 {
     Mat3 out;
     out.e00 = e00 * m.e00 + e01 * m.e10 + e02 * m.e20;
@@ -52018,7 +52016,7 @@ struct Node3D
 struct FUN_0045c640
 {
     Node3D* m_pObject;
-    __declspec(noinline) FUN_0045c640(Node3D* p){ m_pObject = p; if (m_pObject) m_pObject->IncRef(); }
+    FUN_0045c640(Node3D* p){ m_pObject = p; if (m_pObject) m_pObject->IncRef(); }
     ~FUN_0045c640(){if(m_pObject) m_pObject->DecRef();}
     operator Node3D*() const{return m_pObject;}
 };
@@ -52465,7 +52463,7 @@ extern float DAT_00f5f3b8,DAT_00f5f3c4,DAT_00f5fa24,DAT_00f5fa3c;
 
 // 0x0044b810 and 0x0044b740, same file, compiled before the target: their bodies (as in the unit's matched
 // copies) are visible, so &chosen does not escape and `chosen` shares its slot with `keptPart`.
-__declspec(noinline) float Owner::FUN_0044b810(unsigned char level, float minValue, float minValue2, void** out)
+float Owner::FUN_0044b810(unsigned char level, float minValue, float minValue2, void** out)
 {
     float sum = 0.0f;
     float prev = (float)table->base00 * level / DAT_00dba730;
@@ -52492,7 +52490,7 @@ __declspec(noinline) float Owner::FUN_0044b810(unsigned char level, float minVal
     }
     return DAT_00db38b8;
 }
-__declspec(noinline) float Owner::FUN_0044b740(unsigned char rankLimit, float minimum7c, float minimum78, void** selected)
+float Owner::FUN_0044b740(unsigned char rankLimit, float minimum7c, float minimum78, void** selected)
 {
     for (unsigned int slot = 0; slot < table->numEntries; ++slot) {
         StageRec* entry = table->entries[slot];
@@ -53019,7 +53017,7 @@ struct FileList : HeapObject {
     }
 };
 
-__declspec(noinline) void FileList::FUN_0061c430(File* const& value)
+void FileList::FUN_0061c430(File* const& value)
 {
     if (!value) return;
     FileList* last = this;
@@ -53029,7 +53027,7 @@ __declspec(noinline) void FileList::FUN_0061c430(File* const& value)
     else
         last->item = value;
 }
-__declspec(noinline) void FileList::FUN_00421610(File* const& value)
+void FileList::FUN_00421610(File* const& value)
 {
     if (!value) return;
     if (!next && !item) return;

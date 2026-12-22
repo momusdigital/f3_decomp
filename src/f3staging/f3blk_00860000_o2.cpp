@@ -3515,7 +3515,7 @@ struct NiPropertyVTable
 struct NiPropertyMem
 {
     void* vtable;
-    volatile long refs;
+    long refs;
     int unk08;
     int unk0c;
     int unk10;
@@ -3736,9 +3736,9 @@ public:
     void RemoveBlockFromFreeList(HeapFreeBlock*);
     void IncrementSubBucket(int);
     void DecrementSubBucket(int);
-    __declspec(noinline) void FUN_0086daf0(HeapFreeBlock*);
-    __declspec(noinline) void FUN_0086db90(HeapFreeList*, HeapFreeBlock*);
-    __declspec(noinline) void FUN_0086dcf0(HeapFreeBlock*, HeapFreeBlock*);
+    void FUN_0086daf0(HeapFreeBlock*);
+    void FUN_0086db90(HeapFreeList*, HeapFreeBlock*);
+    void FUN_0086dcf0(HeapFreeBlock*, HeapFreeBlock*);
     void FUN_0086ddc0();
     void FUN_0086de90(HeapFreeBlock*);
 };
@@ -6559,7 +6559,7 @@ struct MapItem86 { MapItem86* next; unsigned int key; Elem86* val; };
 struct FUN_0086bbe0 : public MapBase {
     virtual ~FUN_0086bbe0();
     virtual unsigned int KeyToHashIndex(unsigned int key) const;
-    __declspec(noinline) void FUN_0089a5d0(void** cur, unsigned int* key, Elem86** val)
+    void FUN_0089a5d0(void** cur, unsigned int* key, Elem86** val)
     {
         MapItem86* item = (MapItem86*)*cur;
         *key = item->key;
@@ -8209,7 +8209,7 @@ void* Heap::FUN_0086bae0(void* oldBlock, unsigned newSize)
     unsigned oldSize = FUN_0086b8c0(oldBlock);
     if (oldSize) {
         result = FUN_0086b930(newSize);
-        unsigned limit = *(volatile unsigned*)&newSize;
+        unsigned limit = *(unsigned*)&newSize;
         if(oldSize > limit) oldSize = limit;
         memcpy(result, oldBlock, oldSize);
         FUN_0086ba60(oldBlock);
@@ -8425,7 +8425,7 @@ class AbstractHeap
         if (bucket != -1)
             ++pSubBuckets[bucket].iCount;
     }
-    __declspec(noinline) void FUN_0086daf0(HeapFreeBlock* block);
+    void FUN_0086daf0(HeapFreeBlock* block);
     void FUN_0086db90(HeapFreeList* list, HeapFreeBlock* block);
     void FUN_0086de90(HeapFreeBlock* block);
 };

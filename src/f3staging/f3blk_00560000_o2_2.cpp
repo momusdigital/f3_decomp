@@ -947,8 +947,8 @@ struct Owner {
     int u00, u04;
     Child* children[6];
     Obj20* obj20;
-    __declspec(noinline) void FUN_0056d930(Box* box, ArrayView<CollisionNode*>* a, Target* t);
-    __declspec(noinline) void FUN_0056e770(Box* box, ArrayView<Group*>* a);
+    void FUN_0056d930(Box* box, ArrayView<CollisionNode*>* a, Target* t);
+    void FUN_0056e770(Box* box, ArrayView<Group*>* a);
     void FUN_0056d6f0(GameObject* object);
     void FUN_0056dba0(void* object, LocalArray<Body*>* output);
     void FUN_0056ec10();
@@ -974,7 +974,7 @@ __forceinline bool KeepsBounds(const Box& box, const Box& other) {
     return (intersects & 14) == 14;
 }
 
-__declspec(noinline) void Owner::FUN_0056d930(
+void Owner::FUN_0056d930(
     Box* box, ArrayView<CollisionNode*>* a, Target* t)
 {
     for (int i=0; i<a->size; ++i) {
@@ -989,7 +989,7 @@ __declspec(noinline) void Owner::FUN_0056d930(
     }
 }
 
-__declspec(noinline) void Owner::FUN_0056e770(Box* box, ArrayView<Group*>* a)
+void Owner::FUN_0056e770(Box* box, ArrayView<Group*>* a)
 {
     LocalArray<Body*> candidates;
     for (int i=0; i<a->size; ++i) {

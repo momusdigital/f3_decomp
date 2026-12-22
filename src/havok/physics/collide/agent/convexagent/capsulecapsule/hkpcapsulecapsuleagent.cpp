@@ -136,7 +136,7 @@ void __cdecl FUN_00cd6260(const void* a, float fraction, const void* b, float we
 TransformInput* volatile inputFirst;
 TransformInput* volatile inputSecond;
 const BlendParameter* volatile inputParameter;
-volatile int inputFlags;
+int inputFlags;
 
 typedef float hkReal;
 typedef unsigned short hkUint16;
@@ -672,7 +672,6 @@ extern "C" unsigned long DAT_0126835c;
 extern "C" const char DAT_010d1074[];
 extern "C" const char DAT_010c41f8[];
 extern "C" unsigned __int64 __rdtsc();
-extern "C" void _ReadWriteBarrier();
 
 struct CommandTimingEntry
 {
@@ -698,9 +697,7 @@ static __forceinline void TimerMark(const char* name, volatile unsigned int& t)
     {
         CommandTimingEntry* h = (CommandTimingEntry*)s->m_kRayEnd;
         h->m_pCommandName = name;
-        _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
-        _ReadWriteBarrier();
         h->m_uiStartTicks = t;
         s->m_kRayEnd = (char*)(h + 1);
     }

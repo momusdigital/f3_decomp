@@ -233,7 +233,7 @@ struct __declspec(align(16)) Saved407 { float x, y, z, w; Saved407(float value) 
 void TestMotion::FUN_00d1e390(hkMatrix3& output) {
     Saved407 saved(m_kInertiaAndMassInv.x);
 
-    volatile float* values = reinterpret_cast<volatile float*>(&output);
+    volatile float* values = reinterpret_cast<float*>(&output);
     values[0] = 0.0f;
     values[1] = 0.0f;
     values[2] = 0.0f;

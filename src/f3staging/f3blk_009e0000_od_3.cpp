@@ -1691,7 +1691,7 @@ class hkpJacobianAddVelocitySchema
 		int m_padding[3];
 };
 
-__declspec(noinline) inline void __cdecl hkAddVelocityBuildJacobian( const hkVector4& deltaVel, int bodyIndex, hkpConstraintQueryOut &out )
+inline void __cdecl hkAddVelocityBuildJacobian( const hkVector4& deltaVel, int bodyIndex, hkpConstraintQueryOut &out )
 {
 	hkpJacobianAddVelocitySchema* schema = reinterpret_cast<hkpJacobianAddVelocitySchema*>( out.m_jacobianSchemas.val() );
 	schema->initAddVelocity( deltaVel, bodyIndex );

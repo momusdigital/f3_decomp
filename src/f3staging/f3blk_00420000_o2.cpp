@@ -1598,7 +1598,7 @@ struct QueuedTaskM
     }
 
     int unk04;
-    volatile long refCount08;
+    long refCount08;
     int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24;
 };
 
@@ -1717,7 +1717,7 @@ struct FUN_00424a40_Obj
     int unk00;
     int unk04;
     int unk08;
-    volatile long refCount0C;
+    long refCount0C;
 };
 
 class FUN_00424a40_Holder
@@ -4167,7 +4167,7 @@ struct Value610{
     int unk010;
     int unk014;
     int unk018;
-    int unk01c;    volatile long references;
+    int unk01c;    long references;
 };
 struct Owner610{Value610* target;void FUN_00424ad0();};
 void Owner610::FUN_00424ad0(){if(target)Imports610::DAT_00d9b064(&target->references);}
@@ -4424,7 +4424,7 @@ namespace f3m_0042afe0 {
 struct RefObj {
     virtual ~RefObj();
     int unk04;
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount()
     {
@@ -4668,7 +4668,7 @@ struct Obj_42cb60 {
     virtual ~Obj_42cb60();
     virtual void DeleteThis();
     int unk04;
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 template <class T> struct Handle_42cb60 {
@@ -6021,12 +6021,12 @@ struct FUN_00428330_Owner {
     int unk24;
     int unk28;
     volatile int unk2C;
-    volatile int unk30;
-    volatile int unk34;
-    volatile int unk38;
+    int unk30;
+    int unk34;
+    int unk38;
     int unk3C;
     volatile int unk40;
-    volatile int unk44;
+    int unk44;
 
     FUN_00428330_Owner* __thiscall FUN_00428330(int value1, int value2);
 };
@@ -7202,7 +7202,7 @@ struct RefA
 {
     virtual ~RefA();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
@@ -7213,7 +7213,7 @@ struct RefA
 struct RefB
 {
     int unk00[8];
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { InterlockedDecrement(&refCount); }
 };
@@ -8176,9 +8176,9 @@ struct Owner1094 { char* text00; Owner1094* FUN_00423f90(const Owner1094& source
 Owner1094* Owner1094::FUN_00423f90(const Owner1094& source) {
     char* value = source.text00;
     if (text00 != value) {
-        if (value != DAT_00e207a8) DAT_00d9b068(reinterpret_cast<volatile long*>(value - 8));
+        if (value != DAT_00e207a8) DAT_00d9b068(reinterpret_cast<long*>(value - 8));
         char* old = text00;
-        if (old != DAT_00e207a8) DAT_00d9b064(reinterpret_cast<volatile long*>(old - 8));
+        if (old != DAT_00e207a8) DAT_00d9b064(reinterpret_cast<long*>(old - 8));
         text00 = value;
     }
     return this;
@@ -8988,7 +8988,7 @@ struct RefObjectStandIn
 {
     virtual ~RefObjectStandIn();
     int unk04;
-    volatile long refCount;
+    long refCount;
     void DecRef(){if(DAT_00d9b064(&refCount)==0)Destroy();}
     void Destroy(){delete this;}
     void FUN_00aa5870(void* owner);
@@ -9048,15 +9048,15 @@ struct Table {
     virtual unsigned int Hash(unsigned int low, unsigned int high);
     int unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;
     volatile long* bucketCounts;
-    volatile long count;
+    long count;
     bool FUN_00424b70(Entry* entry);
 };
 // pdb: BSTaskManager<__int64>::RemoveTask | ModelLoader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTask
 bool Table::FUN_00424b70(Entry* entry)
 {
-    unsigned int low=*(volatile unsigned int*)&entry->keyLow;
-    unsigned int high=*(volatile unsigned int*)&entry->keyHigh;
+    unsigned int low=*(unsigned int*)&entry->keyLow;
+    unsigned int high=*(unsigned int*)&entry->keyHigh;
     unsigned int bucket=Hash(low,high);
     low=entry->keyLow;
     high=entry->keyHigh;
@@ -10129,7 +10129,7 @@ namespace f3m_0042cc90 {
 struct Obj_42cc90 {
     virtual ~Obj_42cc90();
     int unk04;
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 template <class T> struct Handle_42cc90 {
     T* m_pObject;
@@ -11181,7 +11181,7 @@ public:
 };
 
 
-__declspec(noinline) ReflectorEntry* ExtraReflectorRefs::FUN_0041f440(int key)
+ReflectorEntry* ExtraReflectorRefs::FUN_0041f440(int key)
 {
     ReflectorEntry* result = 0;
     ReflectorNode* current = &list;
@@ -11225,7 +11225,7 @@ public:
     virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
     virtual void SetState(int state);
     int m_04;
-    volatile long m_refCount;
+    long m_refCount;
     int m_0C;
     int m_flagsLo; int m_flagsHi;
     void IncRefCount() { InterlockedIncrement(&m_refCount); }
@@ -11297,7 +11297,7 @@ struct QRef {
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (InterlockedDecrement(&refCount) == 0) delete this; }
     int unk04;
-    volatile long refCount;
+    long refCount;
 };
 
 
@@ -11357,7 +11357,7 @@ struct Obj_42cc00 {
     virtual ~Obj_42cc00();
     virtual void DeleteThis();
     int unk04;
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 template <class T> struct Handle_42cc00 {
@@ -12238,7 +12238,7 @@ public:
     void FUN_00427860(Obj42cb60* value);
 
     int unk04;
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk0C;
     int unk10;
     int unk14;
@@ -12794,7 +12794,7 @@ public:
         if (InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 struct ExtraLightData {
@@ -13961,7 +13961,7 @@ class RefObj
 public:
     virtual ~RefObj();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 struct Map
 {
@@ -14820,7 +14820,7 @@ namespace f3m_00426930 {
 struct Ref426930 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 struct Counts426930 {
@@ -16279,7 +16279,7 @@ struct Ptr {Obj* p;Ptr(Obj* x):p(x){if(p)p->AddRef();}~Ptr(){if(p)p->Release();}
 struct Node {Node* next;Node* prev;Ptr item;};
 struct Pool {int count;Node* FUN_00423640();};
 struct List {Node* head;Node* tail;Pool pool;
- __declspec(noinline) void FUN_00af0680(const Ptr& p){Node* node=pool.FUN_00423640();node->item=p;node->prev=0;node->next=head;if(head)head->prev=node;else tail=node;++pool.count;head=node;}
+ void FUN_00af0680(const Ptr& p){Node* node=pool.FUN_00423640();node->item=p;node->prev=0;node->next=head;if(head)head->prev=node;else tail=node;++pool.count;head=node;}
 };
 struct Owner {int padding[9];List list;void FUN_004236f0(Obj*);};
 // pdb: NiAVObject::AttachProperty | MultiBoundMarkerData.obj | fnv360_0721_beta, call_seq, medium
@@ -16613,7 +16613,7 @@ struct PropPtr {
     ~PropPtr() { if(obj) obj->DecRefCount(); }
     PropPtr& FUN_008e9650(Prop*);
 };
-__declspec(noinline) PropPtr& PropPtr::FUN_008e9650(Prop* p) {
+PropPtr& PropPtr::FUN_008e9650(Prop* p) {
     if (obj != p) {
         if (obj) obj->DecRefCount();
         obj = p;
@@ -17792,7 +17792,7 @@ struct MemoryContext {int saved;MemoryContext(){saved=DAT_0117c298;DAT_0117c298=
 struct Node;
 struct FUN_0059acc0 {Node* head;FUN_0059acc0();};
 struct FUN_005e5280 {unsigned int unk00,unk04,unk08,unk0C;FUN_005e5280(unsigned int);};
-struct Map:InterfacedClass {Node** deletedBuffers;unsigned int bucketCount;FUN_0059acc0* buckets;unsigned int deleteBatchSize;FUN_005e5280* manager;volatile unsigned int itemUpdates;Map(unsigned int,unsigned int,unsigned int);virtual ~Map();};
+struct Map:InterfacedClass {Node** deletedBuffers;unsigned int bucketCount;FUN_0059acc0* buckets;unsigned int deleteBatchSize;FUN_005e5280* manager;unsigned int itemUpdates;Map(unsigned int,unsigned int,unsigned int);virtual ~Map();};
 // pdb: LockFreeMap<TESObjectREFR *,NiPointer<QueuedHelmet> >::LockFreeMap<TESObjectREFR *,NiPointer<QueuedHelmet> > | ModelLoader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 Map::Map(unsigned int threads,unsigned int count,unsigned int batch){
@@ -17819,7 +17819,7 @@ struct MemoryContext {int saved;MemoryContext(){saved=DAT_0117c298;DAT_0117c298=
 struct Node;
 struct FUN_0059acc0 {Node* head;FUN_0059acc0();};
 struct FUN_005e5280 {unsigned int unk00,unk04,unk08,unk0C;FUN_005e5280(unsigned int);};
-struct Map:InterfacedClass {Node** deletedBuffers;unsigned int bucketCount;FUN_0059acc0* buckets;unsigned int deleteBatchSize;FUN_005e5280* manager;volatile unsigned int itemUpdates;Map(unsigned int,unsigned int,unsigned int);virtual ~Map();};
+struct Map:InterfacedClass {Node** deletedBuffers;unsigned int bucketCount;FUN_0059acc0* buckets;unsigned int deleteBatchSize;FUN_005e5280* manager;unsigned int itemUpdates;Map(unsigned int,unsigned int,unsigned int);virtual ~Map();};
 // pdb: LockFreeMap<char const *,KFModel *>::LockFreeMap<char const *,KFModel *> | ModelLoader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 Map::Map(unsigned int threads,unsigned int count,unsigned int batch){
@@ -17847,7 +17847,7 @@ struct MemoryContext {int saved;MemoryContext(){saved=DAT_0117c298;DAT_0117c298=
 struct Node;
 struct FUN_0059acc0 {Node* head;FUN_0059acc0();};
 struct FUN_005e5280 {unsigned int unk00,unk04,unk08,unk0C;FUN_005e5280(unsigned int);};
-struct Map:InterfacedClass {Node** deletedBuffers;unsigned int bucketCount;FUN_0059acc0* buckets;unsigned int deleteBatchSize;FUN_005e5280* manager;volatile unsigned int itemUpdates;Map(unsigned int,unsigned int,unsigned int);virtual ~Map();};
+struct Map:InterfacedClass {Node** deletedBuffers;unsigned int bucketCount;FUN_0059acc0* buckets;unsigned int deleteBatchSize;FUN_005e5280* manager;unsigned int itemUpdates;Map(unsigned int,unsigned int,unsigned int);virtual ~Map();};
 // pdb: LockFreeMap<BSFileEntry *,NiPointer<QueuedTexture> >::LockFreeMap<BSFileEntry *,NiPointer<QueuedTexture> > | ModelLoader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiMaxThreads, aiNumBuckets, aiDeleteBatchSize
 Map::Map(unsigned int threads,unsigned int count,unsigned int batch){
@@ -18266,7 +18266,7 @@ void FUN_0042b500_Obj::FUN_0042b500(Setting42b500* setting)
 namespace w42cac0 {
 typedef long (__stdcall *Atomic)(volatile long*);
 extern Atomic DAT_00d9b064;
-struct Obj { virtual ~Obj(); int unk04; volatile long refCount; };
+struct Obj { virtual ~Obj(); int unk04; long refCount; };
 struct Ptr {
     Obj* object;
     Ptr() : object(0) {}
@@ -18702,7 +18702,7 @@ struct U42a100Base {
     virtual void Vfn20();
 
     int unk04;
-    volatile long refCount08;
+    long refCount08;
     int unk0C;
     int unk10;
     int unk14;
@@ -20355,7 +20355,7 @@ struct TaskBase {
     }
     void FUN_00427860(int value);
     int unk04;
-    volatile long refCount08;
+    long refCount08;
     int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24;
     int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
 };
@@ -20426,7 +20426,7 @@ struct Task {
     }
     void FUN_00427860(int value);
     int unk04;
-    volatile long refCount08;
+    long refCount08;
     int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24;
     int unk28; int unk2C; int unk30; int unk34;
 };
@@ -20493,7 +20493,7 @@ public:
     }
     // pdb: NiPointer<BSTask<__int64> >::operator= | IOManager.obj | fnv360_0721_beta, call_seq, medium
     // pdb params: ptr
-    __declspec(noinline) Ptr& FUN_00427450(const Ptr& other)
+    Ptr& FUN_00427450(const Ptr& other)
     {
         if (m_pObject != other.m_pObject)
         {
@@ -20530,7 +20530,7 @@ struct Task {
     }
     void FUN_00427860(Task* value);
     int unk04;
-    volatile long refCount08;
+    long refCount08;
     int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24;
     int unk28; int unk2C; int unk30; int unk34; int unk38;
     unsigned char flags3C;
@@ -20871,7 +20871,7 @@ struct Task {
     __forceinline void DecRef() { long r = InterlockedDecrement(&refs); if (r == 0) delete this; }
     void FUN_00427860(Task* parent);
     int unk04;
-    volatile long refs;
+    long refs;
     int state;
     int unk10; int unk14; int unk18; int unk1C;
     Counted* unk20;
@@ -21018,8 +21018,8 @@ struct TaskBase {
     }
     bool ChangeState(long from, long to) { bool ok = InterlockedCompareExchange(&state0C, to, from) == from; return ok; }
     int unk04;
-    volatile long refCount08;
-    volatile long state0C;
+    long refCount08;
+    long state0C;
 };
 struct Task : TaskBase {
     void FUN_00aa5950(int value);
@@ -21521,13 +21521,12 @@ class WorkOwner;
 class WorkQueue {
 public:
     unsigned int unk00, unk04;
-    volatile unsigned int head;
+    unsigned int head;
     unsigned int unk0C;
     volatile unsigned int tail;
     int IsEmpty() const {
         int h = head;
         int result = h == tail;
-        _ReadWriteBarrier();
         return result;
     }
 };
@@ -21620,7 +21619,7 @@ struct ThreadOwner { int unk00; int unk04; int unk08; int unk0C; unsigned long t
 extern ThreadOwner* DAT_0107a0d4;
 bool FUN_00619160();
 struct FormType { int unk00; unsigned char type; };
-struct Parent { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; volatile long unka0; volatile long unka4;
+struct Parent { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; long unka0; long unka4;
     void IncA0() { InterlockedIncrement(&unka0); }
 };
 struct Form {
@@ -21646,7 +21645,7 @@ struct TaskBase {
     void IncRef() { InterlockedIncrement(&refs); }
     __forceinline void DecRef() { if (InterlockedDecrement(&refs) == 0) delete this; }
     int unk04;
-    volatile long refs;
+    long refs;
     int unk0C;
 };
 struct Task : TaskBase {
@@ -21842,7 +21841,7 @@ struct Asset {
     virtual void V00();
     virtual void DeleteThis();
     void Release() { if (InterlockedDecrement(&refs) == 0) DeleteThis(); }
-    volatile long refs;
+    long refs;
     int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; 
     AssetType* type;
 };
@@ -21868,7 +21867,7 @@ struct Task {
     void FUN_00427860(Owner* owner);
     void FUN_00aa5120(const char* path);
     int unk04;
-    volatile long refs;
+    long refs;
     int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34;
 };
 struct LoadedTask : Task { LoadedTask(Asset* asset, int priority); };
@@ -22122,7 +22121,7 @@ struct Point3 { float x, y, z; };
 struct Matrix3 { float m[9]; };
 struct Ref {
     int unk00;
-    volatile long refCount;
+    long refCount;
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30;
     Matrix3 unk34;
     Point3 unk58;
@@ -24160,7 +24159,7 @@ namespace f3m_00420820 {
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 }
 
-__declspec(noinline) DecalEntry420820* ExtraDecalRefs::FUN_0041f440(int key)
+DecalEntry420820* ExtraDecalRefs::FUN_0041f440(int key)
 {
     DecalEntry420820* result = 0;
     DecalNode420820* current = &list;
@@ -24204,7 +24203,7 @@ namespace f3m_00431160 {
 struct NiRef431 {
     virtual void Destroy(int freeMem);
     int unk04;
-    volatile long refCount;
+    long refCount;
     void DecRef() { if (InterlockedDecrement(&refCount) == 0) Destroy(1); }
 };
 
@@ -24319,7 +24318,7 @@ struct QueueState {
 struct Thing {
     QueueState* state;
     QueueNode** hazard;
-    __declspec(noinline) void FUN_0042ba60(const Holder&);
+    void FUN_0042ba60(const Holder&);
 };
 
 void Thing::FUN_0042ba60(const Holder& value) {
@@ -24361,7 +24360,7 @@ struct Outer {
     Inner* inner;
     Thing* Get() {
         Inner* q = inner;
-        unsigned long slot = *(volatile unsigned long*)&q->index;
+        unsigned long slot = *(unsigned long*)&q->index;
         Thing* t = (Thing*)DAT_00fdf044(slot);
         if (!t)
             t = q->FUN_0042ba10(this);
@@ -24842,7 +24841,7 @@ struct Node {
     Node* next;
 
     bool IsEmpty() const { return !next && !item; }
-    __declspec(noinline) void FUN_00421610(Item*& value);
+    void FUN_00421610(Item*& value);
     void FUN_00415d70();
 };
 
@@ -24961,7 +24960,7 @@ namespace f3m_004261d0 {
 struct NiRefObject {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
 };
 struct NiPointer {
     NiRefObject* m_pObject;
@@ -24970,7 +24969,7 @@ struct NiPointer {
         if (p && InterlockedDecrement(&p->m_iRefCount) == 0) p->DeleteThis();
     }
 };
-struct Counted { int unk00, unk04, unk08; volatile long refCount; };
+struct Counted { int unk00, unk04, unk08; long refCount; };
 struct CountedRef {
     Counted* m_p;
     ~CountedRef() { if (m_p) InterlockedDecrement(&m_p->refCount); }
@@ -25109,14 +25108,14 @@ struct FormMap {
     virtual unsigned int KeyToHashIndex(unsigned int key) const;
     unsigned int hashSize;
     MapIter** table;
-    __declspec(noinline) MapIter* FUN_004d4210() const
+    MapIter* FUN_004d4210() const
     {
         for (unsigned int i = 0; i < hashSize; i++)
             if (table[i])
                 return table[i];
         return 0;
     }
-    __declspec(noinline) void FUN_0089a5d0(MapIter*& iter, unsigned int& pos, TESForm*& form) const
+    void FUN_0089a5d0(MapIter*& iter, unsigned int& pos, TESForm*& form) const
     {
         pos = iter->key;
         form = iter->val;
@@ -27781,7 +27780,7 @@ struct Ref
 {
     virtual ~Ref();
     int unused;
-    volatile long count;
+    long count;
 };
 struct Owner
 {
@@ -27876,7 +27875,7 @@ namespace f3m_00429510 {
 namespace f3w_00429510 {
 struct Counted4 {
     int unk00;
-    volatile long refCount;
+    long refCount;
 };
 struct Task {
     virtual ~Task();
@@ -27889,7 +27888,7 @@ struct Task {
     virtual void V7();
     virtual void V8();
     int unk04;
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (InterlockedDecrement(&refCount) == 0) delete this; }
 };
@@ -29966,7 +29965,7 @@ struct DataOwnerBuiltIn {
     FormNodeBuiltIn list14c;
     void TESDataHandler_GenerateDefaultObjects();
 };
-__declspec(noinline) void FormNodeBuiltIn::FUN_00421610(void* input) {
+void FormNodeBuiltIn::FUN_00421610(void* input) {
     FormBuiltIn* value = *(FormBuiltIn* const*)input;
     if (!value || (!next && !item)) return;
     FormNodeBuiltIn* previous = this;
@@ -29988,7 +29987,7 @@ __declspec(noinline) void FormNodeBuiltIn::FUN_00421610(void* input) {
     FormNodeBuiltIn::operator delete(dead);
 }
 
-__declspec(noinline) void FormNodeBuiltIn::FUN_0049fac0(void* input) {
+void FormNodeBuiltIn::FUN_0049fac0(void* input) {
     FormBuiltIn* const* value = (FormBuiltIn* const*)input;
     if (*value) {
         if (item) {
@@ -30646,7 +30645,7 @@ const void* DAT_00db7d5c[];
 struct LoadedRef42a1 {
     virtual void ScalarDtor(unsigned int);
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 struct FileMap42a1 {
@@ -30658,7 +30657,7 @@ struct FileMap42a1 {
 struct TaskRef42a1 {
     virtual void Destroy(unsigned int flags);
     int unk04;
-    volatile long refCount;
+    long refCount;
 };
 
 struct IOCalls42a1 {
@@ -34657,7 +34656,7 @@ extern Heap DAT_01090a78;
 struct RefObj {
     virtual ~RefObj();
     int unk04;
-    volatile long refCount;
+    long refCount;
     void IncRef() { InterlockedIncrement(&refCount); }
     void DecRef() { if (InterlockedDecrement(&refCount) == 0) delete this; }
 };
@@ -34806,7 +34805,7 @@ struct Item {
 struct Node {
     Item* item;
     Node* next;
-    __declspec(noinline) void FUN_00421610(Item*& value);
+    void FUN_00421610(Item*& value);
     void FUN_006c8220();
     __forceinline void RemoveHead() {
         Node* n = next;
@@ -35120,7 +35119,7 @@ class QueuedReference {
 public:
     virtual void DeleteThis(bool bFree);
     int m_04;
-    volatile long m_refCount;
+    long m_refCount;
     void DecRefCount() {
         if (DAT_00d9b064(&m_refCount) == 0)
             DeleteThis(true);
@@ -35298,7 +35297,7 @@ struct F3Owner_425d80
 void __fastcall FUN_00425d80(F3Owner_425d80* pThis, int iUnused)
 {
     if (pThis->pTarget30)
-        DAT_00d9b064((volatile long*)((char*)pThis->pTarget30 + 4));
+        DAT_00d9b064((long*)((char*)pThis->pTarget30 + 4));
     ((FUN_00aa53c0_Class*)pThis)->FUN_00aa53c0();
 }
 }   // namespace f3m_00425d80
@@ -35515,7 +35514,7 @@ void __stdcall FUN_004333f0(Actor* actor){if(actor->isActor()){actor->reset();DA
 
 // @f3 0x00427b80 (community match, verified in this file)
 namespace Destroy427b80 {
-struct Ref {int unk00;volatile long count;};
+struct Ref {int unk00;long count;};
 struct Heap {void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78;
 struct Object {
@@ -35535,7 +35534,7 @@ Object* Object::FUN_00427b80(unsigned flags) {
 
 // @f3 0x00427fc0 (community match, verified in this file)
 namespace Destroy427fc0 {
-struct Ref {int unk00;volatile long count;};
+struct Ref {int unk00;long count;};
 struct Heap {void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78; extern int DAT_00db7bc4;
 struct Object {
@@ -35607,7 +35606,7 @@ void Object::FUN_00423d00(Stream* stream) {
 // @f3 0x00424e60 (community match, verified in this file)
 namespace f3m_00424e60 {
 namespace Assign424e60 {
-struct Ref {virtual void v00();virtual void destroy();volatile long count;};
+struct Ref {virtual void v00();virtual void destroy();long count;};
 struct Object {
 int unk00;
 int unk04;
@@ -36245,7 +36244,7 @@ class RefObj {
 public:
     virtual ~RefObj();
     int m_04;
-    volatile long m_refCount;
+    long m_refCount;
     void Release() {
         if (InterlockedDecrement(&m_refCount) == 0) {
             delete this;
@@ -36300,7 +36299,7 @@ namespace Small424350 {
 struct Counter {
     int unk00;
     int unk04;
-    volatile long value;
+    long value;
     void FUN_00424350(long delta);
 };
 void Counter::FUN_00424350(long delta) {
@@ -36510,7 +36509,7 @@ unsigned int Owner431::FUN_00431ff0(const char* text) {   // their build fetches
 namespace f3m_004296b0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace Lookup334 {
-struct Ref{virtual ~Ref();int unk04;volatile long refs;void release(){if(!InterlockedDecrement(&refs))delete this;}};struct Ptr{Ref* p;Ptr():p(0){}~Ptr(){if(p)p->release();}};struct Store{virtual void v0();virtual void v4();virtual bool lookup(int,Ptr*);};struct Manager{void FUN_00427340(Ref*,int);};extern Manager* DAT_0116d138;
+struct Ref{virtual ~Ref();int unk04;long refs;void release(){if(!InterlockedDecrement(&refs))delete this;}};struct Ptr{Ref* p;Ptr():p(0){}~Ptr(){if(p)p->release();}};struct Store{virtual void v0();virtual void v4();virtual bool lookup(int,Ptr*);};struct Manager{void FUN_00427340(Ref*,int);};extern Manager* DAT_0116d138;
 // pdb: ModelLoader::CancelReplacementKFList | ModelLoader.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: apAnim
 struct Owner{int unk00,unk04,unk08,unk0c,unk10;Store* store;void FUN_004296b0(int);};void Owner::FUN_004296b0(int key){Ptr ptr;if(store->lookup(key,&ptr))DAT_0116d138->FUN_00427340(ptr.p,0);}
@@ -37422,16 +37421,16 @@ namespace CountedOwner428100 {
 struct Ref8 {
     virtual ~Ref8();
     unsigned unk04;
-    volatile long references;
+    long references;
     void Release() { if(!InterlockedDecrement(&references)) delete this; }
 };
 struct Ref4 {
     virtual ~Ref4();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
     void Release() { if(!InterlockedDecrement(&references)) DeleteThis(); }
 };
-struct Counter4 { unsigned unk00; volatile long references; };
+struct Counter4 { unsigned unk00; long references; };
 struct Ptr8 {
     Ref8* value;
     ~Ptr8() { if(value) value->Release(); }
@@ -37871,12 +37870,12 @@ struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78;
 struct Object {
  virtual void v00(); virtual void DeleteThis();
- volatile long references;
+ long references;
  void DecRef(){if(InterlockedDecrement(&references)==0)DeleteThis();}
 };
 struct Resource {
  unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c;
- volatile long references;
+ long references;
 };
 struct ObjectPtr {
  Object* p;
@@ -37952,7 +37951,7 @@ namespace Lookup138 {
 struct Task {
  virtual ~Task();
  unsigned unk04;
- volatile long references;
+ long references;
  void DecRef(){if(InterlockedDecrement(&references)==0)delete this;}
 };
 struct TaskPtr {
@@ -38662,7 +38661,7 @@ namespace f3ns_00435780 {
 struct RefObj {
     virtual void Unk00();
     virtual void Unk01();
-    volatile long refCount;
+    long refCount;
 };
 struct Item {
     int unk00, unk04, unk08, unk0c, unk10;
@@ -39442,7 +39441,7 @@ struct RefObj {
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
     virtual void Start();
     int unk04;
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
@@ -40180,7 +40179,7 @@ struct S0042d4e0_String {
 struct S0042d4e0_Shape {
     virtual ~S0042d4e0_Shape();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
@@ -40198,7 +40197,7 @@ struct S0042d4e0_Data {
     int unk14;
     int unk18;
     int unk1C;
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { InterlockedDecrement(&refCount); }
 };
@@ -40222,7 +40221,7 @@ struct S0042d4e0_Task {
     virtual void v28();
     void FUN_00427860(S0042d4e0_Parent* parent);
     int unk04;
-    volatile long refCount;
+    long refCount;
     int unk0C;
     int unk10;
     int unk14;
@@ -42906,7 +42905,7 @@ void __cdecl FUN_00403a00(BSStringT* out, const char* fmt, ...);
 // could see that the logger never writes the caller's locals. This stand-in
 // body gives it that knowledge and stays a real call.
 static int s_warningCalls;
-__declspec(noinline) inline void __cdecl FUN_00887da0(const char* fmt, ...) { s_warningCalls++; }
+inline void __cdecl FUN_00887da0(const char* fmt, ...) { s_warningCalls++; }
 
 struct FUN_0042fe30_cls {
     StatSink* m_pA;
@@ -43029,7 +43028,7 @@ namespace RestartA427 {
 struct RefObject {
     virtual ~RefObject();
     int unk04;
-    volatile long refs;
+    long refs;
     void DecRefCount() {
         if (InterlockedDecrement(&refs) == 0)
             delete this;
@@ -43110,11 +43109,11 @@ bool Iter::FUN_00427520(unsigned int idx, int arg, Ptr* out)
     bool tmp;
     unsigned offset = idx * 4;
     for (;;) {
-        bucket = (volatile unsigned int*)((char*)table->buckets + offset);
+        bucket = (unsigned int*)((char*)table->buckets + offset);
         cur = **(unsigned int**)&bucket;
         *out08 = cur & ~1;
         MarkedPtr expect((Node*)(cur & ~1u), false);
-        unsigned int curr = *(volatile unsigned int*)bucket;
+        unsigned int curr = *(unsigned int*)bucket;
         if (curr != expect.Get()) continue;
         if ((cur & ~1) == 0) { tmp = false; break; }
         table->Vfn2C(((Node*)(cur & ~1))->key, arg);
@@ -43142,7 +43141,7 @@ class QueuedReference {
 public:
     virtual void DeleteThis(bool bFree);
     int m_04;
-    volatile long m_refCount;
+    long m_refCount;
     void IncRefCount() { InterlockedIncrement(&m_refCount); }
     void DecRefCount() {
         if (InterlockedDecrement(&m_refCount) == 0)
@@ -43369,7 +43368,7 @@ struct Node {
     Node* next;
 
     bool IsEmpty() const { return !next && !item; }
-    __declspec(noinline) void FUN_00421610(Item*& value);
+    void FUN_00421610(Item*& value);
     void FUN_006c8220();
 
     void RemoveHead()
@@ -43599,7 +43598,7 @@ public:
     virtual void v08();
     virtual void Finish(unsigned long state, int arg);
     int unk04;
-    volatile long refs;
+    long refs;
     unsigned long state;
     void IncRef() { DAT_00d9b068(&refs); }
     void DecRef() { if (DAT_00d9b064(&refs) == 0) delete this; }
@@ -43626,14 +43625,14 @@ void Table::FUN_00427340(Task* task, int arg)
         // States 0 and 5 have the same body, written once per state: the compiler merges the two
         // arms into one block, but only after it has handed out registers and ordered the loads.
         case 0:
-            if ((unsigned long)casFn((volatile long*)&task->state, 6, state) == state)
+            if ((unsigned long)casFn((long*)&task->state, 6, state) == state)
             {
                 task->Finish(state, arg);
                 return;
             }
             break;
         case 1:
-            if ((unsigned long)casFn((volatile long*)&task->state, 6, state) == state)
+            if ((unsigned long)casFn((long*)&task->state, 6, state) == state)
             {
                 task->IncRef();
                 FUN_00424b70(task);
@@ -43655,7 +43654,7 @@ void Table::FUN_00427340(Task* task, int arg)
                 sleepFn(0);
             break;
         case 5:
-            if ((unsigned long)casFn((volatile long*)&task->state, 6, state) == state)
+            if ((unsigned long)casFn((long*)&task->state, 6, state) == state)
             {
                 task->Finish(state, arg);
                 return;
@@ -44297,7 +44296,7 @@ struct Owner {
  int unk84;
  HandlerHolder* unk88;
  __forceinline Groups* GetGroups(){return unk64;}
- __declspec(noinline) void FUN_00437dc0(Input* input);
+ void FUN_00437dc0(Input* input);
 };
 // pdb: TES::UpdateMultiBoundVisibility | TES.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apCamera
@@ -44424,7 +44423,7 @@ struct MarkedPtr {
     bool Equals(const volatile MarkedPtr& o) const volatile { unsigned int a = bits; return a == o.bits; }
     Node* operator->() const volatile { return GetPtr(); }
 };
-struct Node { volatile unsigned int key; volatile int link; volatile MarkedPtr next; };
+struct Node { unsigned int key; int link; volatile MarkedPtr next; };
 struct Table {
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
@@ -44502,7 +44501,7 @@ struct MarkedPtr {
     bool Equals(const volatile MarkedPtr& o) const volatile { unsigned int a = bits; return a == o.bits; }
     Node* operator->() const volatile { return GetPtr(); }
 };
-struct Node { int unk00; volatile int key; volatile MarkedPtr next; };
+struct Node { int unk00; int key; volatile MarkedPtr next; };
 struct Table { int unk00; int unk04; int unk08; volatile MarkedPtr* buckets; int threshold; };
 
 struct Owner {
@@ -44583,7 +44582,7 @@ struct RefPtr {
     RefObj* p;
     RefPtr& operator=(RefObj* o) { if (p != o) { if (p) p->DecRef(); p = o; } return *this; }
 };
-struct Node { volatile unsigned int key; RefPtr value; volatile MarkedPtr next; };
+struct Node { unsigned int key; RefPtr value; volatile MarkedPtr next; };
 struct Table {
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
@@ -46150,7 +46149,7 @@ class UpdateManager5d0 { public: void FUN_0042f5f0(Job5d0* job); };
 extern UpdateManager5d0* DAT_0116d138;
 
 struct Semaphore5d0 {
-    volatile long count;
+    long count;
     HANDLE handle;
     void Wait() { WaitForSingleObject(handle, INFINITE); InterlockedDecrement(&count); }
     void Signal() { ReleaseSemaphore(handle, 1, 0); InterlockedIncrement(&count); }
@@ -46186,7 +46185,7 @@ public:
     Semaphore5d0 lock;
     int unk20;
     volatile bool stop;
-    volatile long active;
+    long active;
     Factory* queue;
     void FUN_004305d0();
 };

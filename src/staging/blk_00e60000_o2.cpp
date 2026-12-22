@@ -866,7 +866,7 @@ struct E65000Entry
 // File-static helper with a compiler-chosen register convention.
 // @fnv 0x00e65000
 // pdb: doubleCut | hkpMoppKDopGeometriesVirtualMachine.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: shiftDopLow)
-static __declspec(noinline) float FUN_00e65000(E65000Entry* pkEntries, int iIndex, float fValue)
+static float FUN_00e65000(E65000Entry* pkEntries, int iIndex, float fValue)
 {
     float fOld = pkEntries[iIndex].m_fValue;
     pkEntries[iIndex].m_fValue = fValue;
@@ -2735,7 +2735,7 @@ struct CreatedTexture
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 struct TextureBuilder
 {
@@ -5648,7 +5648,7 @@ struct Node
     Item* m_item;
 };
 
-__declspec(noinline) int __cdecl FUN_00e7acb0(int key)
+int __cdecl FUN_00e7acb0(int key)
 {
     switch (key)
     {
@@ -6393,15 +6393,15 @@ template <class T> class hkArrayE60F
     }
 };
 
-volatile unsigned g_e62ac0_seed = 12345u;
-volatile float g_e62ac0_sink;
+unsigned g_e62ac0_seed = 12345u;
+float g_e62ac0_sink;
 
 int g_cn = 5;
 int g_c2 = 7;
 
 // @fnv 0x00e64fe0
 // pdb: doubleCut | hkpMoppKDopGeometriesVirtualMachine.obj | tesv_win, hash, low
-static __declspec(noinline) void SwapFloatPair(float* apFloats, int aiIndex, float* apOutSecond, float afFirst,
+static void SwapFloatPair(float* apFloats, int aiIndex, float* apOutSecond, float afFirst,
                                                float afSecond, unsigned __int64 outA)
 {
     *(float*)(unsigned __int64)outA = apFloats[aiIndex * 2];
@@ -6431,7 +6431,7 @@ struct E65020Entry
 
 // @fnv 0x00e65020
 // pdb: shiftDopHigh | hkpMoppKDopGeometriesVirtualMachine.obj | fnv360_0822_retail, objrun_open, low
-__declspec(noinline) static float FUN_00e65020(E65020Entry* pkEntries, int iIndex, float fValue)
+static float FUN_00e65020(E65020Entry* pkEntries, int iIndex, float fValue)
 {
     float f = pkEntries[iIndex].m_fValue;
     pkEntries[iIndex].m_fValue = fValue;

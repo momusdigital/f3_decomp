@@ -168,7 +168,7 @@ static inline void S_00a64bf0_SetSize(hkArrayChar* a, int n)
 
 // pdb: hkStreamStatisticsCollector::setDataByCopying | hkStreamStatisticsCollector.obj | fnv360_0822_retail, objrun, low, conflict (bridge: _newCommand)
 // pdb params: buffer, length, endianSwap
-static __declspec(noinline) int* FUN_00ddf370(hkArrayChar* a, int n)
+static int* FUN_00ddf370(hkArrayChar* a, int n)
 {
     int* slot;
     if (a->m_iElementCount > 0)
@@ -204,7 +204,7 @@ struct MonitorChildren
     int size;
     int capacity;
     void Search(void* heap, int index, MonitorNode** value, int count);
-    __declspec(noinline) void CallWithFlag(void* heap, int index, MonitorNode** value)
+    void CallWithFlag(void* heap, int index, MonitorNode** value)
     {
         Search(heap, index, value, 1);
     }
@@ -248,7 +248,7 @@ struct NodeAllocator
     virtual void* allocate(int bytes);
 };
 extern "C" int __cdecl FUN_00cb0fa0(const char* a, const char* b);
-static __declspec(noinline) MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, MonitorNode* parent,
+static MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, MonitorNode* parent,
                                                       int first, int second)
 {
     if (!name)
@@ -645,7 +645,7 @@ inline void SetSize(hkArrayChar* a,int n){
  if(cap<n){int grown=cap*2;FUN_00901e90(a,n<grown?grown:n,1);}
  a->m_iElementCount=n;
 }
-static __declspec(noinline) int* FUN_00a64bf0(hkArrayChar*a,int n){
+static int* FUN_00a64bf0(hkArrayChar*a,int n){
  int* slot;
  if(a->m_iElementCount>0)slot=(int*)(a->m_data+a->m_iElementCount);
  else {

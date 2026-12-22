@@ -119,7 +119,7 @@ struct S00dc15a0_Array
 namespace fnvc_adapt {
 extern "C" S00dc15a0_AudioSystem* __cdecl FUN_00c85750();
 }
-static __declspec(noinline) int FUN_00dc12c0(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
+static int FUN_00dc12c0(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
 {
     arr->m_iElementCount = (int)&params + (int)&value + (int)&flags;
     return arr->m_capFlags;
@@ -417,7 +417,7 @@ struct F3Writer
 extern "C" void __cdecl FUN_009234e0(char* dst, const char* src, int size);
 
 // pdb: `anonymous namespace'::copySomeObjects | hkVersionUtil.obj | fnv360_0822_retail, caller_sim, low
-static __declspec(noinline) char* FUN_00dc12c0(IndexArray* indices, ObjectInput objectInput, OffsetInput offsetInput,
+static char* FUN_00dc12c0(IndexArray* indices, ObjectInput objectInput, OffsetInput offsetInput,
                                                CopyListener* listener)
 {
     F3Buffer buffer;

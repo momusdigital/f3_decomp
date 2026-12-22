@@ -88,9 +88,9 @@ void FUN_00a951f0_cls::FUN_00a951f0(FUN_00a951f0_list* list)
 
     unsigned char ucSpecFlag = m_18;
     ucSpecFlag &= 1;
-    *(volatile unsigned char*)&item = ucSpecFlag;
-    unsigned int result = FUN_00a7d370("m_bSpec", *(volatile unsigned int*)&item);
-    *(volatile unsigned int*)&item = result;
+    *(unsigned char*)&item = ucSpecFlag;
+    unsigned int result = FUN_00a7d370("m_bSpec", *(unsigned int*)&item);
+    *(unsigned int*)&item = result;
 
     count = list->m_0a;
     if (count >= list->m_08)

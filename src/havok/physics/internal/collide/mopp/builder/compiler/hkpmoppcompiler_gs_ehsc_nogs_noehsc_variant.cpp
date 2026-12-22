@@ -83,7 +83,6 @@ struct Destination
     void CopyFromSourceData(unsigned int srcAddress);
 };
 
-extern "C" void _ReadWriteBarrier(void);
 extern "C" void* __cdecl FUN_00ec61c0(void*, int, unsigned int);
 struct FourFloatVector
 {
@@ -142,7 +141,6 @@ template <class T> struct MergeArray
     int capacity;
     static void fill(T* p, int num)
     {
-        _ReadWriteBarrier();
         if (num > 0)
             FUN_00ec61c0(p, 0xcd, num * sizeof(T));
     }
@@ -329,7 +327,7 @@ struct EncodedReference
     unsigned char tag, indexHigh, indexMiddle, indexLow, indexLast;
     int GetPackedValue() throw();
 };
-static __declspec(noinline) void StoreBigEndian(EncodedReference* reference, int value) throw()
+static void StoreBigEndian(EncodedReference* reference, int value) throw()
 {
     reference->indexHigh = (unsigned int)value >> 24;
     reference->indexMiddle = (unsigned int)value >> 16;

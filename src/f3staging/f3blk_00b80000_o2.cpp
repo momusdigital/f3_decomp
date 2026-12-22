@@ -72,7 +72,7 @@ unsigned int __cdecl FUN_00b9f650(unsigned int,const unsigned char*,unsigned int
 void __cdecl _tr_align(DeflateState*);
 void __cdecl _tr_stored_block(DeflateState*,const char*,unsigned int,int);
 // pdb: putShortMSB | deflate.obj | tesv_win, hash, low
-static __declspec(noinline) void FUN_00b9d280(DeflateState* state,unsigned int value)
+static void FUN_00b9d280(DeflateState* state,unsigned int value)
 {
     state->pending_buf[state->pending]=(unsigned char)(value>>8);
     ++state->pending;
@@ -80,7 +80,7 @@ static __declspec(noinline) void FUN_00b9d280(DeflateState* state,unsigned int v
     ++state->pending;
 }
 // pdb: flush_pending | deflate.obj | fnv360_0822_retail, call_gap, low
-static __declspec(noinline) void FUN_00b9d2b0(DeflateStream* strm)
+static void FUN_00b9d2b0(DeflateStream* strm)
 {
     unsigned int len=strm->state->pending;
     if(len>strm->avail_out) len=strm->avail_out;
@@ -370,7 +370,7 @@ struct F7State {
 };
 
 // pdb: gen_bitlen | trees.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00b9f7b0(F7State* s, F7TreeDesc* desc)
+static void FUN_00b9f7b0(F7State* s, F7TreeDesc* desc)
 {
     F7CtData* tree = desc->dyn_tree;
     int max_code = desc->max_code;
@@ -428,8 +428,8 @@ static __declspec(noinline) void FUN_00b9f7b0(F7State* s, F7TreeDesc* desc)
     }
 }
 
-volatile int g_in_00b9f7b0;
-volatile int g_out_00b9f7b0;
+int g_in_00b9f7b0;
+int g_out_00b9f7b0;
 void caller_of_FUN_00b9f7b0() {
     F7State* s = (F7State*)g_in_00b9f7b0;
     F7TreeDesc* d = (F7TreeDesc*)g_out_00b9f7b0;
@@ -2110,7 +2110,7 @@ static int ReadInput(DeflateStream* strm, unsigned char* buf, unsigned size)
 }
 
 // pdb: fill_window | deflate.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) void fill_window(DeflateState* s)
+static void fill_window(DeflateState* s)
 {
     unsigned n, m;
     unsigned short* p;
@@ -3236,7 +3236,7 @@ bool Shader66::FUN_00b84ba0(int unused)
 
 // @f3 0x00b9daa0 (community match, verified in this file)
 namespace f3m_00b9daa0 {
-static __declspec(noinline) void fill_window(DeflateState* s)
+static void fill_window(DeflateState* s)
 {
     register unsigned n, m;
     register unsigned short* p;
@@ -3963,7 +3963,7 @@ block_state deflate_fast(deflate_state* s, int flush)
 // zlib1.2.1 send_all_trees, Copyright 1995-2003 Jean-loup Gailly.
 namespace f3m_00b9fac0 {
 // pdb: send_all_trees | trees.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: compress_block)
-static __declspec(noinline) void FUN_00b9ffd0(deflate_state* s, int lcodes, int dcodes, int blcodes)
+static void FUN_00b9ffd0(deflate_state* s, int lcodes, int dcodes, int blcodes)
 {
     int rank;                    
 
@@ -4056,7 +4056,7 @@ struct BSRenderedTexture : NiRefObject
     NiRenderTargetGroup* FUN_00aee520();
     void IncRefCount()
     {
-        volatile long* p = (volatile long*)&m_uiRefCount;
+        volatile long* p = (long*)&m_uiRefCount;
         InterlockedIncrement(p);
     }
 };
@@ -4766,7 +4766,7 @@ struct AtomicObject
 {
     virtual void GetType();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);
@@ -6306,7 +6306,7 @@ struct GraphicsResource
 {
     virtual void UnknownMethod();
     virtual void ReleaseSelf();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);
@@ -6727,7 +6727,7 @@ extern const unsigned long DAT_00ea4638[8][256];
 namespace f3m_00b9f3b0 {
 namespace crc1408 {
 // pdb: crc32_big | crc32.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: crc32_little)
-static __declspec(noinline) unsigned long FUN_00b9f3b0(unsigned long crc,const unsigned char* buf,unsigned len){
+static unsigned long FUN_00b9f3b0(unsigned long crc,const unsigned char* buf,unsigned len){
 unsigned int c;const unsigned int* buf4;
 c=(unsigned int)crc;c=~c;
 while(len && ((int)buf&3)){c=DAT_00ea4638[0][(c ^ *buf++)&0xff]^(c>>8);len--;}
@@ -6749,7 +6749,7 @@ buf=(const unsigned char*)buf4;
 if(len)do{c=DAT_00ea4638[0][(c ^ *buf++)&0xff]^(c>>8);}while(--len);
 c=~c;return (unsigned long)c;
 }
-volatile unsigned long inputCrc;const unsigned char* volatile inputBuffer;volatile unsigned inputLength;volatile unsigned long outputCrc;
+unsigned long inputCrc;const unsigned char* volatile inputBuffer;unsigned inputLength;unsigned long outputCrc;
 void Emit(){outputCrc=FUN_00b9f3b0(inputCrc,inputBuffer,inputLength);}
 }
 }   // namespace f3m_00b9f3b0
@@ -6809,7 +6809,7 @@ int __cdecl FUN_00b9e870(z_streamp strm,int level,char* version,int stream_size)
 // @f3 0x00b9f670 (community match, verified in this file)
 namespace f3m_00b9f670 {
 // pdb: init_block | trees.obj | tesv_win, call_seq, medium
-static __declspec(noinline) void FUN_00b9f670(int unused0, int unused1, unsigned char* s)
+static void FUN_00b9f670(int unused0, int unused1, unsigned char* s)
 {
     unsigned short* p;
     int n;
@@ -6839,8 +6839,8 @@ static __declspec(noinline) void FUN_00b9f670(int unused0, int unused1, unsigned
     *(unsigned short*)(s + 0x48c) = 1;
 }
 
-volatile int g_in_00b9f670;
-volatile unsigned char g_obj_00b9f670[0x1000];
+int g_in_00b9f670;
+unsigned char g_obj_00b9f670[0x1000];
 void caller_of_FUN_00b9f670()
 {
     FUN_00b9f670(g_in_00b9f670, g_in_00b9f670, (unsigned char*)g_obj_00b9f670);
@@ -6978,7 +6978,7 @@ typedef struct internal_state
 }
 
 // pdb: scan_tree | trees.obj | fnv360_0721_beta, objrun, medium
-static __declspec(noinline) void FUN_00b9f9d0(f3m_00b9f9d0::deflate_state* s, f3m_00b9f9d0::ct_data* tree, int max_code)
+static void FUN_00b9f9d0(f3m_00b9f9d0::deflate_state* s, f3m_00b9f9d0::ct_data* tree, int max_code)
 {
     int n;
     int prevlen = -1;
@@ -7035,7 +7035,7 @@ static __declspec(noinline) void FUN_00b9f9d0(f3m_00b9f9d0::deflate_state* s, f3
 
 f3m_00b9f9d0::deflate_state* volatile g_s_00b9f9d0;
 f3m_00b9f9d0::ct_data* volatile g_tree_00b9f9d0;
-volatile int g_max_00b9f9d0;
+int g_max_00b9f9d0;
 void caller_of_FUN_00b9f9d0()
 {
     FUN_00b9f9d0(g_s_00b9f9d0, g_tree_00b9f9d0, g_max_00b9f9d0);
@@ -7086,7 +7086,7 @@ struct z_stream
 }
 
 // pdb: updatewindow | inflate.obj | fnv360_0822_debug, call_seq + bridge(call_gap|call_gap) + skyrim(call_dedup), high
-static __declspec(noinline) int updatewindow(f3m_00b9bd70::z_stream* strm, unsigned out)
+static int updatewindow(f3m_00b9bd70::z_stream* strm, unsigned out)
 {
     f3m_00b9bd70::inflate_state* state;
     unsigned copy, dist;
@@ -7136,8 +7136,8 @@ static __declspec(noinline) int updatewindow(f3m_00b9bd70::z_stream* strm, unsig
 }
 
 f3m_00b9bd70::z_stream* volatile g_strm_00b9bd70;
-volatile unsigned g_out_00b9bd70;
-volatile int g_ret_00b9bd70;
+unsigned g_out_00b9bd70;
+int g_ret_00b9bd70;
 void caller_of_FUN_00b9bd70()
 {
     g_ret_00b9bd70 = updatewindow(g_strm_00b9bd70, g_out_00b9bd70);
@@ -7246,7 +7246,7 @@ struct DeflateStateEx : DeflateState
 };
 
 // pdb: lm_init | deflate.obj | tesv_win, call_gap, low
-static __declspec(noinline) void FUN_00b9d7d0(int a, int b, int c, DeflateStateEx* s)
+static void FUN_00b9d7d0(int a, int b, int c, DeflateStateEx* s)
 {
     s->window_size = s->w_size * 2;
     ((*(s->head - 1 + (s->hash_size)))) = 0;
@@ -7265,9 +7265,9 @@ static __declspec(noinline) void FUN_00b9d7d0(int a, int b, int c, DeflateStateE
     s->ins_h = 0;
 }
 
-volatile int g_a;
-volatile int g_b;
-volatile int g_c;
+int g_a;
+int g_b;
+int g_c;
 DeflateStateEx* volatile g_s;
 
 void __cdecl caller_of_FUN_00b9d7d0()
@@ -8284,7 +8284,7 @@ struct deflate_state
     unsigned char depth[573];
 };
 // pdb: pqdownheap | trees.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00b9f6e0(deflate_state* s, ct_data* tree, int k)
+static void FUN_00b9f6e0(deflate_state* s, ct_data* tree, int k)
 {
     int v = s->heap[k];
     int j = k << 1;
@@ -8305,7 +8305,7 @@ static __declspec(noinline) void FUN_00b9f6e0(deflate_state* s, ct_data* tree, i
     }
     s->heap[k] = v;
 }
-volatile int g_in_b9f6e0;
+int g_in_b9f6e0;
 void caller_of_FUN_00b9f6e0()
 {
     FUN_00b9f6e0((deflate_state*)g_in_b9f6e0, (ct_data*)g_in_b9f6e0, g_in_b9f6e0);

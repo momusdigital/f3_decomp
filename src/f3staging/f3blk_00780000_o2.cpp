@@ -13138,7 +13138,7 @@ public:
     void FUN_00792670(unsigned int id);
 };
 
-__declspec(noinline) void FUN_00792670_Set::RemoveKey(unsigned int* key)
+void FUN_00792670_Set::RemoveKey(unsigned int* key)
 {
     unsigned int wanted = *key;
     if (wanted == 0)
@@ -13216,7 +13216,7 @@ public:
             DeleteThis();
     }
 
-    volatile long references;
+    long references;
 };
 
 class TESPackage
@@ -17558,7 +17558,7 @@ struct RefObj_00793f90 {
     virtual void slot098();
     virtual int slot09C();
 
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
@@ -17568,7 +17568,7 @@ struct RefObj_00793f90 {
     }
 };
 
-__declspec(noinline) void List_00793f90::FUN_005b5fd0(const NiPointer<RefObj_00793f90>& item)
+void List_00793f90::FUN_005b5fd0(const NiPointer<RefObj_00793f90>& item)
 {
     if (!item.m_pObject)
         return;
@@ -23404,7 +23404,7 @@ void Cls_79af30::FUN_0079af30(unsigned int value)
 namespace f3m_00786560 {
 namespace T2097 {
 struct Point3 {float x,y,z;};
-struct Ref {virtual void v0();virtual void DeleteThis();volatile long refs;void IncRefCount(){InterlockedIncrement(&refs);}void DecRefCount(){if(!InterlockedDecrement(&refs))DeleteThis();}};
+struct Ref {virtual void v0();virtual void DeleteThis();long refs;void IncRefCount(){InterlockedIncrement(&refs);}void DecRefCount(){if(!InterlockedDecrement(&refs))DeleteThis();}};
 struct Base {bool FUN_004add40();};
 struct Object {unsigned field_000;
 unsigned field_004;
@@ -28814,7 +28814,7 @@ class NiRefObject {
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
@@ -32378,7 +32378,7 @@ struct FUN_0078cd10_Item {
     virtual void vf214();
     virtual bool vf218();
     unsigned int unk04;
-    volatile unsigned int unk08;
+    unsigned int unk08;
     unsigned int unk0C;
     unsigned int unk10;
     unsigned int unk14;
@@ -33233,7 +33233,7 @@ void FUN_0076de80();
 
 extern "C" void _ReadWriteBarrier();
 #include <string.h>
-__declspec(noinline) unsigned DialogueRef::FUN_00402240() {
+unsigned DialogueRef::FUN_00402240() {
     if (length == 0xffff) return strlen(text);
     return length;
 }
@@ -33434,7 +33434,7 @@ void Pack79bce0::FUN_0079bce0(f3m_0079bce0::Seg79bce0* s) {
 void NiFree(void*);
 namespace Z781910 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct RefObject { virtual void v000();virtual void Destroy();volatile long refs; };
+struct RefObject { virtual void v000();virtual void Destroy();long refs; };
 inline void Release(RefObject* p) {if(p && !InterlockedDecrement(&p->refs)) p->Destroy();}
 struct SmartRef {RefObject* p; void Clear(){if(p){Release(p);p=0;}} ~SmartRef(){Release(p);} };
 struct PlainObject {virtual void Destroy(bool);};
@@ -34302,7 +34302,7 @@ struct Owner {
     bool FUN_00bea7b0(int, Item**) throw();
     bool FUN_0079c3f0(int, int, int, float, Target*, int, int);
 };
-__declspec(noinline) bool Owner::FUN_00bea7b0(int key, Item** out) throw()
+bool Owner::FUN_00bea7b0(int key, Item** out) throw()
 {
     for (MapItem* item = buckets[Hash(key)]; item; item = item->next) {
         if (Equal(key, item->key)) {
@@ -38398,7 +38398,7 @@ extern int DAT_0108c670;
 struct RefObject {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 template <class T> struct RefPtr {
@@ -38836,7 +38836,7 @@ public:
 struct TempEffect {
     virtual ~TempEffect();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     unsigned int unk08;
     void* owner0c;
 
@@ -44731,7 +44731,7 @@ struct PerkList {
     void FUN_006c8220();
     void FUN_00421610(PerkRank* const& key);
 };
-__declspec(noinline) void PerkList::FUN_00421610(PerkRank* const& key)
+void PerkList::FUN_00421610(PerkRank* const& key)
 {
     PerkRank* value = key;
     if (!value)
@@ -45120,7 +45120,7 @@ struct ENode {
     void FUN_006c8220();
     void FUN_00421610(Entry* const& key);
 };
-__declspec(noinline) void ENode::FUN_00421610(Entry* const& key)
+void ENode::FUN_00421610(Entry* const& key)
 {
     Entry* value = key;
     if (!value)
@@ -45761,13 +45761,13 @@ struct S7923d0_List {
     S7923d0_List(S7923d0_Actor* actor):item(actor),next(0){}
     ~S7923d0_List() { FUN_006c8220(); }
     void FUN_006c8220();
-    __declspec(noinline) void FUN_0061c430(S7923d0_Actor** p);
+    void FUN_0061c430(S7923d0_Actor** p);
 };
 namespace AddList1151 {
 struct Heap { void* FUN_0086b930(unsigned int bytes); };
 extern Heap DAT_01090a78;
 }
-__declspec(noinline) void S7923d0_List::FUN_0061c430(S7923d0_Actor** p)
+void S7923d0_List::FUN_0061c430(S7923d0_Actor** p)
 {
     if(!*p)return;
     S7923d0_List* tail=this;
@@ -49783,7 +49783,7 @@ struct List7901b0 {
     void FUN_0049fac0(Ref7901b0* const& value);
 };
 
-__declspec(noinline) void List7901b0::FUN_0049fac0(Ref7901b0* const& value)
+void List7901b0::FUN_0049fac0(Ref7901b0* const& value)
 {
     if (!value)
         return;
@@ -51413,7 +51413,7 @@ struct SndOwner {
 
 
 
-__declspec(noinline) void SndMap::FUN_0089a5d0(void*& pos, unsigned int& key, SndRef*& val) const
+void SndMap::FUN_0089a5d0(void*& pos, unsigned int& key, SndRef*& val) const
 {
     SndMapItem* item = static_cast<SndMapItem*>(pos);
     key = item->m_key;
@@ -51663,7 +51663,7 @@ struct SearchArea {
     }
 };
 
-__declspec(noinline) void SearchArea::FUN_0079e480(const SearchPoint* point, float* lower, float* upper)
+void SearchArea::FUN_0079e480(const SearchPoint* point, float* lower, float* upper)
 {
     unsigned int outside = (!point->cell || *(unsigned char*)((char*)point->cell + 4) != 0x39) ? 1 : 0;
     unsigned int index = (unk0d0 >= 2 ? 1 : 0) + 3 * outside;
@@ -54024,10 +54024,10 @@ extern Setting784 DAT_00f62150;
 // hkVector4 by value (rel and the distance copy), the Havok-to-Ni conversion FUN_00432ce0, NiPoint3 length FUN_00432bd0,
 // setRotatedInverseDir FUN_00477880. The out-parameter form of FUN_00475680 (same address and calling convention: the
 // copy target is passed and returned) stays opaque. Visibility decides which frame slots are shared, not the code.
-__declspec(noinline) V4_784 V4_784::FUN_00475680()const{V4_784 r;r.x=x;r.y=y;r.z=z;r.w=w;return r;}
-__declspec(noinline) float V3_784::FUN_00432bd0(){return (float)sqrt(x*x+y*y+z*z);}
-__declspec(noinline) V3_784 FUN_00432ce0(const V4_784& v){double s=6.999040126800537;return V3_784((float)(v.x*s),(float)(v.y*s),(float)(v.z*s));}
-__declspec(noinline) void V4_784::FUN_00477880(const Matrix784& m,const V4_784& v){float a=v.x,b=v.y,c=v.z;x=m.unk00*a+m.unk04*b+m.unk08*c;y=m.unk10*a+m.unk14*b+m.unk18*c;z=m.unk20*a+m.unk24*b+m.unk28*c;w=0.0f;}
+V4_784 V4_784::FUN_00475680()const{V4_784 r;r.x=x;r.y=y;r.z=z;r.w=w;return r;}
+float V3_784::FUN_00432bd0(){return (float)sqrt(x*x+y*y+z*z);}
+V3_784 FUN_00432ce0(const V4_784& v){double s=6.999040126800537;return V3_784((float)(v.x*s),(float)(v.y*s),(float)(v.z*s));}
+void V4_784::FUN_00477880(const Matrix784& m,const V4_784& v){float a=v.x,b=v.y,c=v.z;x=m.unk00*a+m.unk04*b+m.unk08*c;y=m.unk10*a+m.unk14*b+m.unk18*c;z=m.unk20*a+m.unk24*b+m.unk28*c;w=0.0f;}
 // pdb: PlayerCharacter::CreateMouseSpring | PlayerCharacter.obj | fnv360_0822_retail, call_seq + bridge(call_gap|caller), high
 void Owner784::PlayerCharacter_CreateMouseSpring(Actor784* target,int mode,float range) {
  bool skip=!DAT_0107bd80 && target->v100() && !target->v22c(0);if(skip)return; // named bool (guess): sets the operand order of unk5a4*=query.unk40 at +0x3af
@@ -54095,7 +54095,6 @@ void Owner784::PlayerCharacter_CreateMouseSpring(Actor784* target,int mode,float
 // @f3 0x00786770 (community match, verified in this file)
 namespace inputConstants2367 { extern const char str_00e188c4[]; extern const char str_00e188b0[]; extern const double DAT_00e188a8; extern const double DAT_00dcc598; extern const double DAT_00dd8f58; }
 #include <stdlib.h>
-#pragma intrinsic(abs)
 struct InputPlayer; struct InputProcess; struct InputGroups; struct InputAnimation;
 struct InputTLS {
  unsigned unk000; unsigned unk004; unsigned unk008; unsigned unk00c; unsigned unk010; unsigned unk014; unsigned unk018; unsigned unk01c; unsigned unk020; unsigned unk024; unsigned unk028; unsigned unk02c; unsigned unk030; unsigned unk034; unsigned unk038; unsigned unk03c; unsigned unk040; unsigned unk044; unsigned unk048; unsigned unk04c; unsigned unk050; unsigned unk054; unsigned unk058; unsigned unk05c; unsigned unk060; unsigned unk064; unsigned unk068; unsigned unk06c; unsigned unk070; unsigned unk074; unsigned unk078; unsigned unk07c; unsigned unk080; unsigned unk084; unsigned unk088; unsigned unk08c; unsigned unk090; unsigned unk094; unsigned unk098; unsigned unk09c; unsigned unk0a0; unsigned unk0a4; unsigned unk0a8; unsigned unk0ac; unsigned unk0b0; unsigned unk0b4; unsigned unk0b8; unsigned unk0bc; unsigned unk0c0; unsigned unk0c4; unsigned unk0c8; unsigned unk0cc; unsigned unk0d0; unsigned unk0d4; unsigned unk0d8; unsigned unk0dc; unsigned unk0e0; unsigned unk0e4; unsigned unk0e8; unsigned unk0ec; unsigned unk0f0; unsigned unk0f4; unsigned unk0f8; unsigned unk0fc; unsigned unk100; unsigned unk104; unsigned unk108; unsigned unk10c; unsigned unk110; unsigned unk114; unsigned unk118; unsigned unk11c; unsigned unk120; unsigned unk124; unsigned unk128; unsigned unk12c; unsigned unk130; unsigned unk134; unsigned unk138; unsigned unk13c; unsigned unk140; unsigned unk144; unsigned unk148; unsigned unk14c; unsigned unk150; unsigned unk154; unsigned unk158; unsigned unk15c; unsigned unk160; unsigned unk164; unsigned unk168; unsigned unk16c; unsigned unk170; unsigned unk174; unsigned unk178; unsigned unk17c; unsigned unk180; unsigned unk184; unsigned unk188; unsigned unk18c; unsigned unk190; unsigned unk194; unsigned unk198; unsigned unk19c; unsigned unk1a0; unsigned unk1a4; unsigned unk1a8; unsigned unk1ac; unsigned unk1b0; unsigned unk1b4; unsigned unk1b8; unsigned unk1bc; unsigned unk1c0; unsigned unk1c4; unsigned unk1c8; unsigned unk1cc; unsigned unk1d0; unsigned unk1d4; unsigned unk1d8; unsigned unk1dc; unsigned unk1e0; unsigned unk1e4; unsigned unk1e8; unsigned unk1ec; unsigned unk1f0; unsigned unk1f4; unsigned unk1f8; unsigned unk1fc; unsigned unk200; unsigned unk204; unsigned unk208; unsigned unk20c; unsigned unk210; unsigned unk214; unsigned unk218; unsigned unk21c; unsigned unk220; unsigned unk224; unsigned unk228; unsigned unk22c; unsigned unk230; unsigned unk234; unsigned unk238; unsigned unk23c; unsigned unk240; unsigned unk244; unsigned unk248; unsigned unk24c; unsigned unk250; unsigned unk254; unsigned unk258; unsigned unk25c; unsigned unk260; unsigned unk264; unsigned unk268; unsigned unk26c; unsigned unk270; unsigned unk274; unsigned unk278; unsigned unk27c; unsigned unk280; unsigned unk284; unsigned unk288; unsigned unk28c; unsigned unk290; unsigned unk294; int context;
@@ -60946,7 +60945,7 @@ namespace low_combat {
 struct DistanceSetting {
     unsigned unk00;
     float value;
-    __declspec(noinline) const float* FUN_00401eb0() {
+    const float* FUN_00401eb0() {
         if (this) return &value;
         DAT_0116d104 = 0.0f;
         return &DAT_0116d104;

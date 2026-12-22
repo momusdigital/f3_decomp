@@ -1039,7 +1039,7 @@ class NiInterpolator
     virtual void v40();
     virtual void v44();
     virtual NiInterpolator* Clone(CloneProcess*);
-    volatile long refs;
+    long refs;
     void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -4329,7 +4329,7 @@ struct hkClassMemberAccessor {
     void* FUN_0093d660();
     float* FUN_0093d6a0(int);
 };
-static __declspec(noinline) void FUN_008d2ea0(const hkVariant& source,const hkVariant& destination) {
+static void FUN_008d2ea0(const hkVariant& source,const hkVariant& destination) {
     hkClassMemberAccessor from(source,str_00e31f48),to(destination,str_00e31f48);
     hkVariant fromValue;fromValue.type=from.FUN_0093d790()->FUN_0093d890();fromValue.object=from.FUN_0093d660();
     hkVariant toValue;toValue.type=to.FUN_0093d790()->FUN_0093d890();toValue.object=to.FUN_0093d660();
@@ -4405,11 +4405,11 @@ bool __cdecl FUN_008d79d0(Object*object,float value,bool recurse,bool force){boo
 extern unsigned char DAT_01092788;
 namespace f3m_008c1ed0 {
 struct RTTI39 {const char*name;RTTI39* parent;};
-struct Object39 {virtual void a() throw();virtual void Destroy() throw();virtual RTTI39* GetRTTI() const;volatile long references;void FUN_008c1560(void*) throw();void IncRefCount() throw(){InterlockedIncrement(&references);}void DecRefCount() throw(){if(!InterlockedDecrement(&references))Destroy();}};
+struct Object39 {virtual void a() throw();virtual void Destroy() throw();virtual RTTI39* GetRTTI() const;long references;void FUN_008c1560(void*) throw();void IncRefCount() throw(){InterlockedIncrement(&references);}void DecRefCount() throw(){if(!InterlockedDecrement(&references))Destroy();}};
 struct Ref39 {Object39* value;Ref39():value(0){} bool operator==(Object39* p)const{return value==p;}
 __forceinline ~Ref39() throw(){if(value)value->DecRefCount();}
 Ref39& FUN_008e9650(Object39* p) throw(){if(value!=p){if(value)value->DecRefCount();value=p;if(value)value->IncRefCount();}return *this;}
-__declspec(noinline) Ref39& FUN_008e9600(const Ref39& p) throw(){if(value!=p.value){if(value)value->DecRefCount();value=p.value;if(value)value->IncRefCount();}return *this;}
+Ref39& FUN_008e9600(const Ref39& p) throw(){if(value!=p.value){if(value)value->DecRefCount();value=p.value;if(value)value->IncRefCount();}return *this;}
 };
 struct Stream39 {
     unsigned int unk000;
@@ -4551,7 +4551,7 @@ struct Stream39 {
     Object39** objects;
     unsigned int unk224,count;
 };
-__declspec(noinline) Object39* __cdecl FUN_00424d50(const void* type,Object39* object){if(!object)return 0;RTTI39* r=object->GetRTTI();bool found=false;while(r){if(r==type){found=true;break;}r=r->parent;}return found?object:0;}
+Object39* __cdecl FUN_00424d50(const void* type,Object39* object){if(!object)return 0;RTTI39* r=object->GetRTTI();bool found=false;while(r){if(r==type){found=true;break;}r=r->parent;}return found?object:0;}
 Object39* __cdecl FUN_008c1c80(Stream39*,unsigned int,void*);
 // pdb: NiSequence::CreateFromKFFile | NiSequence.obj | fnv360_0822_retail, objrun + bridge(call_seq|call_gap_sim) + skyrim(call_gap), high
 void __cdecl NiSequence_CreateFromKFFile(Stream39* stream,unsigned int index,Ref39& result,void* extra) throw() {
@@ -4706,7 +4706,6 @@ void* __stdcall FUN_008d4f10(unsigned int size, int unused)
 extern unsigned long DAT_010f3170;
 extern int DAT_010f3400;
 extern unsigned long DAT_01179af4;
-#pragma intrinsic(__readfsdword)
 extern __declspec(thread) int tlsVar298;
 namespace f3m_008d5ea0 {
 extern "C" {
@@ -7187,7 +7186,7 @@ struct Object {
 
     Object* controller08;
 
-    union { unsigned short flags0C; volatile unsigned short vflags; };
+    union { unsigned short flags0C; unsigned short vflags; };
     unsigned short unk0E;
 
     Object* target10;
@@ -7224,7 +7223,7 @@ void __cdecl FUN_008d5820(Object* object,State* state) {
 
     }
 
-    bool flag1=*(volatile unsigned char*)&state->flags0C&1;
+    bool flag1=*(unsigned char*)&state->flags0C&1;
     if(flag1) obj->flags0C|=4;
     else obj->flags0C&=~4;
     if(flag1) obj->flags0C=(unsigned int)obj->flags0C|8;
@@ -16273,12 +16272,12 @@ class RigidBodyPtr
 {
 public:
     RigidBody* m_pObject;
-    __declspec(noinline) RigidBodyPtr(RigidBody* p) : m_pObject(p)
+    RigidBodyPtr(RigidBody* p) : m_pObject(p)
     {
         if (m_pObject)
             InterlockedIncrement(&m_pObject->m_refCount);
     }
-    __declspec(noinline) ~RigidBodyPtr()
+    ~RigidBodyPtr()
     {
         if (m_pObject && InterlockedDecrement(&m_pObject->m_refCount) == 0)
             m_pObject->DeleteThis();

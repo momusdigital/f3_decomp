@@ -12,9 +12,7 @@ void TaskThreadManager::MTRenderingSystem_CreateThreads()
     if (DAT_011f94b4)
         LaunchWorkerThread(1, DAT_01200080, FUN_00ba3190, "Rendering Task Thread 2", 0x20000);
 }
-#pragma optimize("", off)
 
-#pragma optimize("gty", on)
 // Ends all rendered textures, then advances the renderer state from 1 to 3 or from 3 to 0 and increments frameCount when the matching check passes.
 // @fnv 0x00b6b730
 // pdb: BSShaderManager::RenderDebugTexture | BSShaderManager.obj | fnv360_0822_debug, callee_sim, low
@@ -30,4 +28,3 @@ void TaskThreadManager::EndRenderingTaskThread()
         renderer->state = 0;
     }
 }
-#pragma optimize("", off)

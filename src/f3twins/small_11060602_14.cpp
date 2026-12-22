@@ -44,7 +44,7 @@ bool C_00b50c60::ParallaxShader_Initialize()
 
 
 struct C_00b51e90 { void FUN_00afeaf0(int); void FUN_00afeb10(int); void FUN_00aff930(int); void FUN_00b51e90(int); };
-__declspec(noinline) void C_00b51e90::FUN_00b51e90(int v)
+void C_00b51e90::FUN_00b51e90(int v)
 {
     switch (v)
     {

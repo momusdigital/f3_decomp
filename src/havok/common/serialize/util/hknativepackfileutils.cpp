@@ -365,11 +365,11 @@ struct Table_dc07b0
     Entry_dc07b0* entries;
 };
 
-volatile int g_idx_dc07b0;
-volatile int g_a_dc07b0;
-volatile int g_b_dc07b0;
+int g_idx_dc07b0;
+int g_a_dc07b0;
+int g_b_dc07b0;
 Table_dc07b0* volatile g_t_dc07b0;
-volatile int g_out_dc07b0;
+int g_out_dc07b0;
 
 struct hkPackfileSectionHeader
 {

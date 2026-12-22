@@ -51,7 +51,7 @@ void __cdecl FUN_00aa1420(int arg)
     S_00aa1420_Object* obj;
 
     obj->S_00aa1420_v1(
-        (*(volatile int*)& arg = 4, &value), &arg, 2, 0,
+        (*(int*)& arg = 4, &value), &arg, 2, 0,
         (*(volatile int*)& value = arg ? arg : 1, obj = reinterpret_cast<S_00aa1420_Holder*>(DAT_011f6080)->m_00, 0),
         -1, 0);
 }

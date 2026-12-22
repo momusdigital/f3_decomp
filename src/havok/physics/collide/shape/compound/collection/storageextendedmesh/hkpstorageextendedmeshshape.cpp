@@ -995,7 +995,6 @@ hkpExtendedMeshShapeShapesSubpartD4AD& hkpExtendedMeshShapeShapesSubpartD4AD::FU
 }  // namespace fnv_00d4ad60
 
 #include <string.h>
-extern "C" void _ReadWriteBarrier();
 
 void __cdecl FUN_00c908c0(void*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
@@ -1120,7 +1119,7 @@ template <typename T> struct hkArr
         }
         constructWithCopy(m_data + m_iElementCount, 1, t);
         if (sizeof(T) == 2)
-            _ReadWriteBarrier();
+            ;
         ++m_iElementCount;
     }
 };
@@ -1322,7 +1321,6 @@ int StorageMeshShape::FUN_00d49dc0(const TrianglesSubpart& partIn)
             if (partIn.m_iVertexStriding == 0)
             {
                 indices.AddBack(*(const hkUint16*)partIn.m_pVertexBase);
-                _ReadWriteBarrier();
                 part.m_pVertexBase = &indices.back();
             }
             else

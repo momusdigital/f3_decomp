@@ -1350,7 +1350,7 @@ void T::FUN_00cb0120(void* arg)
     unsigned char* context = (unsigned char*)arg;
     if (context[0x1e4] != 1)
     {
-        volatile unsigned int* data = (volatile unsigned int*)Query(&local);
+        volatile unsigned int* data = (unsigned int*)Query(&local);
         if (data)
         {
             data[0x4] = _byteswap_ulong(data[0x4]);
@@ -1367,7 +1367,7 @@ void T::FUN_00cb0120(void* arg)
     FUN_00ca4f80(arg);
     if (context[0x1e4] != 1)
     {
-        volatile unsigned int* data = (volatile unsigned int*)Query(&local);
+        volatile unsigned int* data = (unsigned int*)Query(&local);
         if (data)
         {
             data[0x4] = _byteswap_ulong(data[0x4]);

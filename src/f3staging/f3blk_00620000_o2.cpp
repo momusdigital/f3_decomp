@@ -4994,7 +4994,7 @@ int __cdecl FUN_00633e80() { return 0x41d; }
 namespace f3m_0063f590 {
 namespace SmallBuffers {
 struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); }; extern Heap DAT_01090a78;
-struct Buffer { void* data; unsigned count; __declspec(noinline) Buffer() : data(0),count(0) {} __declspec(noinline) ~Buffer() { DAT_01090a78.FUN_0086ba60(data); } static void* operator new[](unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); } static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); } void SetSize(unsigned n) { DAT_01090a78.FUN_0086ba60(data); count=n; data=DAT_01090a78.FUN_0086b930(n); } };
+struct Buffer { void* data; unsigned count; Buffer() : data(0),count(0) {} ~Buffer() { DAT_01090a78.FUN_0086ba60(data); } static void* operator new[](unsigned n) throw() { return DAT_01090a78.FUN_0086b930(n); } static void operator delete[](void* p) { DAT_01090a78.FUN_0086ba60(p); } void SetSize(unsigned n) { DAT_01090a78.FUN_0086ba60(data); count=n; data=DAT_01090a78.FUN_0086b930(n); } };
 struct Owner { Buffer* data;unsigned count; Owner* FUN_0063f590(unsigned); };
 // pdb: HackingMenu::Grid::Grid | HackingMenu.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiSize
@@ -10716,7 +10716,6 @@ int Obj63f::FUN_0063f510() {
 
 // @f3 0x0063fcd0 (community match, verified in this file)
 #include <string.h>
-#pragma intrinsic(memset)
 namespace f3m_0063fcd0 {
 struct Buffer267{const unsigned char*data;unsigned int length;unsigned int FUN_0063fcd0();};
 // pdb: HackingMenu::GridRow::GetMaxTally | HackingMenu.obj | fnv360_0721_beta, objrun, medium
@@ -13551,7 +13550,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 class Menu
@@ -14255,7 +14254,7 @@ FUN_00629280_cls::~FUN_00629280_cls()
 }   // namespace f3m_00629280
 
 // @f3 0x0063bfb0 (community match, verified in this file)
-struct Obj33 { virtual void a(); virtual void Destroy(); volatile long references; };
+struct Obj33 { virtual void a(); virtual void Destroy(); long references; };
 struct Ref33 {
     Obj33* value;
     Ref33(void*):value(0) {}
@@ -14902,7 +14901,7 @@ struct Text {
     char* text; unsigned short length, capacity;
     Text() : text(0), length(0), capacity(0) {}
     Text(const char* value) : text(0), length(0), capacity(0) { FUN_004019c0(value, false); }
-    __declspec(noinline) bool FUN_004019c0(const char*, unsigned);
+    bool FUN_004019c0(const char*, unsigned);
     ~Text() { if(text) DAT_01090a78.FUN_0086ba60(text); text=0; capacity=0; length=0; }
 };
 
@@ -15201,12 +15200,12 @@ success:
 
 // @f3 0x00635dd0 (community match, verified in this file)
 namespace f3m_00635dd0 {
-namespace N635DD0 {struct Heap{void*FUN_0086b930(unsigned);};extern Heap DAT_01090a78;struct Node{void*data;Node*next;Node(void*p):data(p),next(0){}static void*operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}__declspec(noinline) void FUN_0049fac0(void**);void FUN_00635dd0(void*,int(__cdecl*)(void*,void*));};}
+namespace N635DD0 {struct Heap{void*FUN_0086b930(unsigned);};extern Heap DAT_01090a78;struct Node{void*data;Node*next;Node(void*p):data(p),next(0){}static void*operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}void FUN_0049fac0(void**);void FUN_00635dd0(void*,int(__cdecl*)(void*,void*));};}
 // pdb: BSSimpleList<ActiveEffect *>::Insert | ActiveEffect.obj | fnv360_0822_debug, call_seq, high
 // pdb params: apNewItem, apCompareFn
 void N635DD0::Node::FUN_00635dd0(void*item,int(__cdecl*compare)(void*,void*)){void*value=item;if(value){Node*previous=0;bool inserted=false;for(Node*node=this;node&&!inserted;node=node->next){if(!node->data){node->data=value;inserted=true;}else if(compare(value,node->data)<=0){if(!previous)FUN_0049fac0(&item);else{Node*created=new Node(value);previous->next=created;created->next=node;}inserted=true;}else if(!node->next){node->next=new Node(value);inserted=true;}previous=node;}}}
 
-__declspec(noinline) void N635DD0::Node::FUN_0049fac0(void** item) { if (*item) { if (data) { Node* n=new Node(data); n->next=next; next=n; } data=*item; } }
+void N635DD0::Node::FUN_0049fac0(void** item) { if (*item) { if (data) { Node* n=new Node(data); n->next=next; next=n; } data=*item; } }
 }   // namespace f3m_00635dd0
 
 // @f3 0x00631070 (community match, verified in this file)
@@ -17687,7 +17686,7 @@ struct InterfaceManager {
 
 using namespace N6237e0;
 
-__declspec(noinline) int N6237e0::InterfaceManager::FUN_0061e200()
+int N6237e0::InterfaceManager::FUN_0061e200()
 {
     int index;
     for (index = 0; index < 10; ++index) {
@@ -18834,7 +18833,7 @@ struct NiNode {
 struct BSFogProperty {
     virtual ~BSFogProperty();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28;
     float unk2c, unk30;
     int unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c, unk60;
@@ -19640,7 +19639,7 @@ virtual void v00();
 virtual void Destroy();
 virtual void v08();
 virtual RefScene* GetScene();
-volatile long unk004;
+long unk004;
 unsigned int unk008;
 unsigned int unk00c;
 unsigned int unk010;
@@ -20526,7 +20525,7 @@ namespace f3m_00625c30 {
 struct NiRefObject {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
 };
 struct NiPointer {
     NiRefObject* m_pObject;
@@ -23275,7 +23274,7 @@ struct AutoMemContext {
 struct RefObject {
     virtual ~RefObject();
     virtual void DeleteThis();
-    volatile long referenceCount;
+    long referenceCount;
     void IncRefCount() { InterlockedIncrement(&referenceCount); }
     void DecRefCount()
     {
@@ -25313,7 +25312,7 @@ struct History {
     }
     __forceinline HistoryNode* At(int i) { HistoryNode* n=head; if(i>0) { do { n=n?n->next:0; } while(--i); } return n; }
     Text8 FUN_0062b090();
-    __declspec(noinline) void FUN_0062b030(const Text8&);
+    void FUN_0062b030(const Text8&);
 };
 struct ConsoleText { void FUN_0062b120(); int u00,u04; int lines; };
 struct ConsoleState {
@@ -28191,7 +28190,7 @@ struct DumpConsole62 {
     void FUN_0062ac00();
 };
 
-__declspec(noinline) bool DumpConsole62::HasMenusPath(Texture62* tex)
+bool DumpConsole62::HasMenusPath(Texture62* tex)
 {
     bool found = false;
     if (tex && *tex->GetPath())
@@ -28747,7 +28746,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 namespace codex_6235 {
 struct Point { float x,y,z; };
-struct Ref { virtual void destroy(); virtual void release(); volatile long refs; };
+struct Ref { virtual void destroy(); virtual void release(); long refs; };
 struct List { void* item; List* next; void FUN_006c8220(); void FUN_0061c430(void* const&); ~List() { FUN_006c8220(); } };
 struct Result { void* object; };
 struct FUN_007fbb00 {
@@ -29683,7 +29682,7 @@ struct Str6386 {
     unsigned short sMaxLen;
     Str6386() : pString(0), sLen(0), sMaxLen(0) {}
     ~Str6386() { if (pString) Mem6386::DAT_01090a78.FUN_0086ba60(pString); }
-    __declspec(noinline) int PrintfString(const char* format, ...) { sLen = (unsigned short)(int)format; return sLen; }
+    int PrintfString(const char* format, ...) { sLen = (unsigned short)(int)format; return sLen; }
 };
 
 struct Buf6386 {
@@ -36715,7 +36714,7 @@ bool FUN_00452690(unsigned char type);
 void FUN_0064a130(Ref* ref, bool flag, int z);
 
 
-__declspec(noinline) Mat3 Mat3::operator*(const Mat3& mat) const
+Mat3 Mat3::operator*(const Mat3& mat) const
 {
     Mat3 prd;
     prd.m[0][0] = m[0][0] * mat.m[0][0] + m[0][1] * mat.m[1][0] + m[0][2] * mat.m[2][0];
@@ -37267,7 +37266,7 @@ void FUN_0063a8c0(Found63a8c0* found, Arg263a8c0* arg)
 // @f3 0x006268d0 (community match, verified in this file)
 #include <windows.h>
 namespace Rendering6268D0 {
-struct RefObject { virtual void v000(); virtual void DeleteThis(); volatile long refCount; };
+struct RefObject { virtual void v000(); virtual void DeleteThis(); long refCount; };
 struct SceneObject : RefObject {
     unsigned int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c;
     unsigned int flags; __forceinline bool IsCulled() const { return (flags & 1) != 0; }
@@ -37623,13 +37622,13 @@ struct Menu {
     Entry* BarterMenu_GetTransactItem(EntryList* list, Entry* entry);
     void FUN_00632b10(int count);
 };
-__declspec(noinline) void ExtraList::FUN_0049fac0(Extra* const& value)
+void ExtraList::FUN_0049fac0(Extra* const& value)
 {
     if (!value) return;
     if (item) { ExtraList* node = new ExtraList(item); node->next = next; next = node; }
     item = value;
 }
-__declspec(noinline) void EntryList::FUN_0061c430(Entry* const& value)
+void EntryList::FUN_0061c430(Entry* const& value)
 {
     if (!value) return;
     EntryList* tail = this;
@@ -37637,7 +37636,7 @@ __declspec(noinline) void EntryList::FUN_0061c430(Entry* const& value)
     if (!tail->item) { tail->item = value; return; }
     tail->next = new EntryList(value);
 }
-__declspec(noinline) Entry* Menu::BarterMenu_GetTransactItem(EntryList* list, Entry* entry)
+Entry* Menu::BarterMenu_GetTransactItem(EntryList* list, Entry* entry)
 {
     Entry* found = 0;
     while (found == 0 && list && list->item) {

@@ -4,8 +4,6 @@
 // that unit declares it this way.
 
 #include "bsshaderutil_decls_decl_bsshaderutil.h"
-#pragma optimize("", off)
-#pragma optimize("", on)
 class NiRefObject
 {
   public:

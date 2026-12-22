@@ -294,7 +294,7 @@ struct D40AF0Mask
 };
 
 // @fnv 0x00d40af0
-static void __declspec(noinline) FUN_00d40af0(D40AF0State* pState, D40AF0Mask* pMask)
+static void FUN_00d40af0(D40AF0State* pState, D40AF0Mask* pMask)
 {
     if (pMask->m_pHeadNode)
     {

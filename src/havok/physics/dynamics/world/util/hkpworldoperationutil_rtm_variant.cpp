@@ -2300,7 +2300,7 @@ struct List_cb3d10
     int m_iElementCount;
 };
 static Item_cb3d10* FindItemForThreshold(Owner_cb3d10* owner, List_cb3d10* list, int threshold, Item_cb3d10* target);
-volatile int g_cb3d10_thr;
+int g_cb3d10_thr;
 Owner_cb3d10* volatile g_cb3d10_owner;
 List_cb3d10* volatile g_cb3d10_list;
 Item_cb3d10* volatile g_cb3d10_target;
@@ -2988,7 +2988,7 @@ __forceinline int RemapOne(Cb4890_LocalBuffer<int>& used, int* mapped, Cb4890_Ch
 }
 static void RemapElements(const Cb4890_ElemArray& list, Cb4890_RemapTable* remap, Cb4890_Owner* owner,
                           Cb4890_IntArray* src, Cb4890_CharArray* out);
-volatile int g_cb4890[5];
+int g_cb4890[5];
 void Cb4890_caller();
 struct S00cb5100_WBits
 {
@@ -3344,7 +3344,7 @@ struct S00cb5100_World
     };
 };
 void ProcessSceneCallbacks(S00cb5100_World* w, S00cb5100_Body* b);
-static __declspec(noinline) S00cb5100_Body* FindItemForThreshold(S00cb5100_World* w, S00cb5100_Arr* arr, int n,
+static S00cb5100_Body* FindItemForThreshold(S00cb5100_World* w, S00cb5100_Arr* arr, int n,
                                                                  S00cb5100_Body* b)
 {
     if (w->size38 == 0 || arr->m_iElementCount == 0)

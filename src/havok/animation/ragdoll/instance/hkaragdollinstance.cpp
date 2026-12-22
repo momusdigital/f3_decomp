@@ -510,7 +510,7 @@ struct RagdollCopyOwner_9623 : FUN_00ce2510
 FUN_00ce2510::FUN_00ce2510(int a, int b, int c, ObjectArray<int>* d) : m_vptr((m_6 = 1, &DAT_00e7c38c))
 {
     static_cast<RagdollCopyOwner_9623*>(this)->FUN_00962190(a, b, c);
-    int raw = *(volatile int*)&m_kBoneMap.m_iCapacityState;
+    int raw = *(int*)&m_kBoneMap.m_iCapacityState;
     ObjectArray<int>* source = *(ObjectArray<int>* volatile*)&d;
     int cap = raw & 0x3fffffff;
     if (cap < source->m_iElementCount)

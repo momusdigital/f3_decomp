@@ -171,7 +171,6 @@ extern void (*DAT_011f9f38)(), (*DAT_011f9f3c)();
 extern void (*DAT_011f9f40[16])(), (*DAT_011f9f80[16])();
 extern unsigned int (*DAT_011f91ec)(NiAVObject*);
 extern ShadowSceneNode* DAT_011f91c8[4];
-#pragma intrinsic(sin, cos)
 
 // Stores mode in DAT_011f91b8 and sets DAT_011f9f3c and DAT_011f9f38 from the per-mode tables, falling back to index 0 when an entry is null.
 // @fnv 0x00b4f450
@@ -326,8 +325,6 @@ void BSShaderManager::UpdateObjectTypeRecurse(NiAVObject* object, bool dynamic, 
 }
 
 // The shipped setter was built without optimization.
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 // @fnv 0x00b4f2f0
 // pdb: BSShaderManager::SetShadowSceneNode | BSShaderManager.obj | fnv360_0822_retail, call_dedup, low

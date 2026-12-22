@@ -13416,7 +13416,6 @@ void __stdcall FUN_004e2210(void* p)
 {
     SubType* edi;
     {
-        _ReadWriteBarrier();
         LocalType local;
         edi = (SubType*)((char*)p + 8);
         edi->FUN_004d9180(&local);
@@ -13998,7 +13997,7 @@ namespace f3m_004e8670 {
 
 struct Form_4e8670 {
     int unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30;
-    volatile unsigned int unk34;
+    unsigned int unk34;
 };
 
 bool FUN_0044b010(Form_4e8670* form);
@@ -18218,7 +18217,7 @@ struct RefObj {
 struct Ref1147;
 struct Node1147 {Node1147* prev;Node1147* next;RefObj* object;};
 struct Alloc1147 {unsigned count;Node1147* FUN_00423640();};
-struct List {Node1147* tail;Node1147* head;union {unsigned count;Alloc1147 allocator;}; __declspec(noinline) void FUN_00827100(Ref1147*);};
+struct List {Node1147* tail;Node1147* head;union {unsigned count;Alloc1147 allocator;}; void FUN_00827100(Ref1147*);};
 
 struct Ref1147 {
     RefObj* p;
@@ -19673,7 +19672,6 @@ int RefOwner4f1d::FUN_004f1dc0()
         void* candidate = unk5C ? unk5C->unk14 : 0;
         data = (DataNode4f1d*)candidate;
     }
-    _ReadWriteBarrier();
     if (data)
     {
         void* value = data->unk0C;
@@ -24223,7 +24221,6 @@ void Ref73::FUN_004f73e0(unsigned int flags) {
         if (base) {
             unsigned int type = base->type;
             if (type == 0x15 || type == 0x0d || type == 0x1c) {
-                _ReadWriteBarrier();
                 unsigned int formFlags = unk08;
                 unsigned char bit11 = (unsigned char)(formFlags >> 11);
                 unsigned char bit05 = (unsigned char)(formFlags >> 5);
@@ -24888,7 +24885,7 @@ namespace f3m_004f0500 {
 struct NiRefObject {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
 };
 struct NiPointer {
     NiRefObject* m_pObject;
@@ -26101,7 +26098,7 @@ extern Root* DAT_0107a224;
 struct RefCounted {
     virtual ~RefCounted();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void DecRef() { if (InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };
 
@@ -30311,7 +30308,7 @@ template <class T> struct List {
     static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
     static void operator delete(void* pointer) { DAT_01090a78.FUN_0086ba60(pointer); }
     bool IsEmpty() { return next == 0 && item == 0; }
-    __declspec(noinline) void FUN_006c8220()
+    void FUN_006c8220()
     {
         while (next) {
             List<T>* after = next->next;
@@ -30321,7 +30318,7 @@ template <class T> struct List {
         }
         item = 0;
     }
-    __declspec(noinline) void FUN_0049fac0(T& value)
+    void FUN_0049fac0(T& value)
     {
         if (!value) return;
         if (item) {
@@ -32204,7 +32201,7 @@ struct SequenceMap
     SequenceMapItem** m_ppkHashTable;
     unsigned int m_uiCount;
 
-    __declspec(noinline) bool GetAt(const char* key, NiControllerSequence*& val) const
+    bool GetAt(const char* key, NiControllerSequence*& val) const
     {
         unsigned int uiIndex = KeyToHashIndex(key);
         SequenceMapItem* pkItem = m_ppkHashTable[uiIndex];
@@ -37588,12 +37585,12 @@ struct Bucket {Bucket* next;TESForm* key;TESForm* value;};
 struct Map {
  virtual void v00();virtual unsigned Hash(TESForm*);virtual bool Equals(TESForm*,TESForm*);
  unsigned count;Bucket** buckets;
- __declspec(noinline) bool FUN_00bea7b0(TESForm*,TESForm**);
+ bool FUN_00bea7b0(TESForm*,TESForm**);
  __forceinline Ref* Remap(TESForm* key){if(!key)return 0;TESForm* value=0;if(FUN_00bea7b0(key,&value)&&value)return (Ref*)dynamic_cast<TESObjectREFR*>(value);return 0;}
  __forceinline Ref* RemapSelf(TESForm* key){TESForm* original=key;key=0;if(FUN_00bea7b0(original,&key)&&key)return (Ref*)dynamic_cast<TESObjectREFR*>(key);return 0;}
  __forceinline Ref* Lookup(TESForm* key){Bucket* node=buckets[Hash(key)];while(node){if(Equals(key,node->key))return node->value?(Ref*)dynamic_cast<TESObjectREFR*>(node->value):0;node=node->next;}return 0;}
 };
-__declspec(noinline) bool Map::FUN_00bea7b0(TESForm* key,TESForm** out){Bucket* p=buckets[Hash(key)];while(p){if(Equals(key,p->key)){*out=p->value;return true;}p=p->next;}return false;}
+bool Map::FUN_00bea7b0(TESForm* key,TESForm** out){Bucket* p=buckets[Hash(key)];while(p){if(Equals(key,p->key)){*out=p->value;return true;}p=p->next;}return false;}
 // pdb: TESObjectREFR::PostDuplicateProcess | TESObjectREFR.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apCopyMap
 void Ref::FUN_004f0890(Map* map){
@@ -38600,7 +38597,7 @@ struct Ref : Form
     void FUN_004f0de0();
 };
 
-__declspec(noinline) float Ref::FUN_004e6d80()
+float Ref::FUN_004e6d80()
 {
     float scale = this->scale;
     BaseForm* object8 = GetBase();
@@ -39336,11 +39333,11 @@ struct ScenePointer {
 };
 struct LinkedScenePointer {
     Scene* value;
-    __declspec(noinline) LinkedScenePointer(Scene*);
-    __declspec(noinline) ~LinkedScenePointer();
+    LinkedScenePointer(Scene*);
+    ~LinkedScenePointer();
 };
-__declspec(noinline) LinkedScenePointer::LinkedScenePointer(Scene* s):value(s) { if(value) value->IncRefCount(); }
-__declspec(noinline) LinkedScenePointer::~LinkedScenePointer() { if(value) value->DecRefCount(); }
+LinkedScenePointer::LinkedScenePointer(Scene* s):value(s) { if(value) value->IncRefCount(); }
+LinkedScenePointer::~LinkedScenePointer() { if(value) value->DecRefCount(); }
 struct TransformSource {
     virtual void s00(); virtual void Prepare(); virtual void SetTransform(const float*);
     unsigned int unk4;
@@ -41182,7 +41179,7 @@ struct TraceList {
   return 0;
  }
 };
-__declspec(noinline) void TraceList::FUN_00bf9ee0(const void* value) {
+void TraceList::FUN_00bf9ee0(const void* value) {
  TraceListNode* node=(TraceListNode*)((TraceHeap*)&DAT_01090a78)->FUN_0086b930(sizeof(TraceListNode));
  node->item=*(void* const*)value;
  node->next=0;
@@ -48651,7 +48648,7 @@ class NiObject {
 public:
     virtual void DeleteThis(bool free);
     virtual void DecRef();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 template <class T> class NiPtr {
@@ -50193,7 +50190,7 @@ struct EntryFile {
 struct Entry {
     virtual void v00();
     virtual void Destroy();
-    volatile long refCount04;
+    long refCount04;
     void DecRef() { if (InterlockedDecrement(&refCount04) == 0) Destroy(); }
     int unk08;
     int unk0c;
@@ -50268,7 +50265,7 @@ public:
         return 0;
     }
 
-    __declspec(noinline) void GetNext(MapItem*& pos, KeyObj*& key, EntryPtr& value) const
+    void GetNext(MapItem*& pos, KeyObj*& key, EntryPtr& value) const
     {
         MapItem* item = pos;
         key = item->m_key;
@@ -50488,7 +50485,7 @@ class RefCounted {
 public:
     virtual ~RefCounted();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (!InterlockedDecrement(&m_uiRefCount)) DeleteThis(); }
 };
@@ -51071,14 +51068,14 @@ struct Map
     virtual void v00();
     virtual unsigned Hash(Ref* key);
     unsigned bucketCount; void** buckets;
-    __declspec(noinline) void* FUN_004d4210(){for(unsigned i=0;i<bucketCount;++i) if(buckets[i]) return buckets[i];return 0;}
-    __declspec(noinline) void FUN_00ad3cc0(void*&, Ref*&, Ptr&);
+    void* FUN_004d4210(){for(unsigned i=0;i<bucketCount;++i) if(buckets[i]) return buckets[i];return 0;}
+    void FUN_00ad3cc0(void*&, Ref*&, Ptr&);
     Ref* GetNext(void*& pos, Ptr& node){Ref* key = 0; FUN_00ad3cc0(pos, key, node); return key;}
 };
-__declspec(noinline) Ptr::Ptr(Obj* object) : ptr(object) {
+Ptr::Ptr(Obj* object) : ptr(object) {
     if (object) object->IncRefCount();
 }
-__declspec(noinline) Ptr& Ptr::operator=(Obj* value) {
+Ptr& Ptr::operator=(Obj* value) {
     if (ptr != value) {
         if (ptr) ptr->DecRefCount();
         ptr = value;
@@ -51086,7 +51083,7 @@ __declspec(noinline) Ptr& Ptr::operator=(Obj* value) {
     }
     return *this;
 }
-__declspec(noinline) void Map::FUN_00ad3cc0(void*& pos, Ref*& key, Ptr& value) {
+void Map::FUN_00ad3cc0(void*& pos, Ref*& key, Ptr& value) {
     struct Entry { Entry* next; Ref* key; Obj* value; };
     Entry* entry = static_cast<Entry*>(pos);
     key = entry->key;
@@ -51501,7 +51498,7 @@ struct f004edf90_ref : Ref {
     }
 };
 // pdb: TESObjectREFR::CanBeMoved | TESObjectREFR.obj | fnv360_0822_retail, call_gap + skyrim(objrun_prop), high
-__declspec(noinline) bool Ref::TESObjectREFR_CanBeMoved()
+bool Ref::TESObjectREFR_CanBeMoved()
 {
     if (f3m_004e7a90::DAT_0106cdcc->TESDataHandler_IsFormIDCreated(GetID())) return true;
     switch (GetBase()->GetType()) {
@@ -53237,7 +53234,7 @@ struct PLO {
     ONode* first;
     NiPtrO FUN_00ab43e0(ONode*& n);
     // Fake match: keep this visible implementation out of line to model the original call and its nonescaping key.
-    __declspec(noinline) NiPtrO RemoveO(const NiPtrO& a) {
+    NiPtrO RemoveO(const NiPtrO& a) {
         ONode* n = first;
         while (n && n->value.p != a.p) n = n->next;
         return n ? FUN_00ab43e0(n) : a;
@@ -54555,7 +54552,7 @@ class NiRefObject {
 public:
     virtual void v00();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount() {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
@@ -55975,7 +55972,7 @@ struct Point
 {
     float x, y, z;
     bool operator==(const Point& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-    __declspec(noinline) bool operator!=(const Point& pt) const { return !(*this == pt); }
+    bool operator!=(const Point& pt) const { return !(*this == pt); }
 };
 
 struct Bound
@@ -58232,7 +58229,7 @@ public:
     NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
     NiPoint3& operator+=(const NiPoint3& p) { x += p.x; y += p.y; z += p.z; return *this; }
     float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-    __declspec(noinline) void FUN_00468d00();
+    void FUN_00468d00();
 };
 
 void NiPoint3::FUN_00468d00()
@@ -58514,7 +58511,7 @@ extern BoundPool DAT_01090a78;
 struct NiRefObject : NiMemObject {
     virtual void slot00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };

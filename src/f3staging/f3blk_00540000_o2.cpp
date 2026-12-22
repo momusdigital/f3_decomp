@@ -11055,7 +11055,6 @@ FUN_00554530::FUN_00554530(const char* text) {
 
 // @f3 0x00543a60 (community match, verified in this file)
 #include <stdlib.h>
-#pragma intrinsic(_byteswap_ulong)
 namespace f3m_00543a60 {
 union Value69 {float number;unsigned long bits;};
 struct Pair69 {Value69 first,second;};
@@ -11347,7 +11346,6 @@ BSEndian((char*)&field50, BSIntToType<4>());
 
 // @f3 0x00543b90 (community match, verified in this file)
 #include <stdlib.h>
-#pragma intrinsic(_byteswap_ulong)
 namespace f3m_00543b90 {
 union Value69 {float number;unsigned long bits;};
 struct Pair69 {Value69 first,second;};
@@ -15182,7 +15180,7 @@ struct Owner55c790 {
 // pdb: TESQuest::CheckSaveGame | TESQuest.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
 void Owner55c790::FUN_0055c790(char* object) {
-    volatile unsigned int* flags = (volatile unsigned int*)(object + 0x17);
+    volatile unsigned int* flags = (unsigned int*)(object + 0x17);
     if (((unsigned char)(*flags >> 30) & 1) && unk5c == 0) {
         *flags &= ~0x40000000u;
     }
@@ -16973,7 +16971,7 @@ struct ResizeObject
 {
     virtual void first();
     virtual void destroy();
-    volatile long refs;
+    long refs;
     __forceinline void retain()
     {
         InterlockedIncrement(&refs);
@@ -17409,7 +17407,7 @@ void Owner::FUN_00551600() {
         Item* item = node->item;
         FUN_00455710(0x4d414e52, index);
         if (item->first.Length()) { FUN_00455560(0x4d414e4d, item->first.name, item->first.Length() + 1); }
-        if (item->second.Length()) { _ReadWriteBarrier(); FUN_00455560(0x4d414e46, item->second.name, item->second.Length() + 1); }
+        if (item->second.Length()) {  FUN_00455560(0x4d414e46, item->second.name, item->second.Length() + 1); }
         if (item->third.Length()) {
             unsigned int size = item->third.Length();
             FUN_00455560(0x4d414e49, item->third.name ? item->third.name : DAT_00db3438, size + 1);
@@ -21283,7 +21281,6 @@ public:
             result = loaded5c->node14;
         else
             result = 0;
-        _ReadWriteBarrier();
         return result;
     }
 };
@@ -22672,7 +22669,7 @@ namespace f3m_0054a500 {
 struct Node54a500 { void* item; Node54a500* next; int FUN_00645c20(); void FUN_006c8220(); };
 struct Heap54a500 { void FUN_0086ba60(void*); };
 struct Owner54a500 { Node54a500* lists[12]; void FUN_0054a500(unsigned); };
-__declspec(noinline) int Node54a500::FUN_00645c20() { if(next || item) return 0; return 1; }
+int Node54a500::FUN_00645c20() { if(next || item) return 0; return 1; }
 // pdb: CreatureSounds::FreeAllCreatureSoundLists | CreatureSounds.obj | fnv360_0822_retail, call_seq, medium
 void Owner54a500::FUN_0054a500(unsigned index) {
  if(index<=11) { Node54a500* node=lists[index]; while(node) { if((unsigned char)node->FUN_00645c20()) break; ((Heap54a500*)&DAT_01090a78)->FUN_0086ba60(node->item); Node54a500* next=node->next; if(next) { node->next=next->next; node->item=next->item; next->next=0; next->FUN_006c8220(); ((Heap54a500*)&DAT_01090a78)->FUN_0086ba60(next); } else node->item=0; } }
@@ -31604,9 +31601,7 @@ struct QuestRuntime {
     QuestRuntime(FUN_00455a70& form,QuestState& quest) {
         form.formType=0x47;
         scriptLocals=0;
-        _WriteBarrier();
         quest.flags|=1;
-        _ReadWriteBarrier();
     }
 };
 struct FUN_0055e240 : FUN_00455a70, Scriptable, FUN_004ba430, FUN_00456530 {
@@ -39142,7 +39137,7 @@ struct FUN_00553a00_Map {
         }
         return 0;
     }
-    __declspec(noinline) void FUN_0089a5d0(void*& pos, int& key, q96c::QValue*& val);
+    void FUN_0089a5d0(void*& pos, int& key, q96c::QValue*& val);
     void FUN_00553a00();
 };
 
@@ -39191,7 +39186,7 @@ namespace texture55c70 {
 struct Object {
     virtual void Slot00();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 struct Pointer {
     Object* object;
@@ -39735,11 +39730,11 @@ unsigned char TESRace::FUN_0055fb00(TESForm* input) {
     return revision!=other->revision;
 }
 
-__declspec(noinline) RaceComponent24* TESRace::FUN_0055f400(unsigned int i,unsigned int j){if(j<=7)return &group1[i][j];return 0;}
-__declspec(noinline) RaceComponent* TESRace::FUN_0055f460(unsigned int i,unsigned int j){if(j<=7)return &group2[i][j];return 0;}
+RaceComponent24* TESRace::FUN_0055f400(unsigned int i,unsigned int j){if(j<=7)return &group1[i][j];return 0;}
+RaceComponent* TESRace::FUN_0055f460(unsigned int i,unsigned int j){if(j<=7)return &group2[i][j];return 0;}
 
-__declspec(noinline) float TESRace::FUN_0055f070(){float value;if(unkA0>0.0f)value=unkA0;else value=DAT_00db954c;return value;}
-__declspec(noinline) float TESRace::FUN_0055f0a0(){return unkA4>0.0f?unkA4:DAT_00db886c;}
+float TESRace::FUN_0055f070(){float value;if(unkA0>0.0f)value=unkA0;else value=DAT_00db954c;return value;}
+float TESRace::FUN_0055f0a0(){return unkA4>0.0f?unkA4:DAT_00db886c;}
 }   // namespace f3m_0055fb00
 
 // @f3 0x005544e0 (community match, verified in this file)
@@ -40906,7 +40901,7 @@ extern void* DAT_00db7764[],*DAT_00de3014[];extern long DAT_0108ed80;
 namespace f3m_0054b6b0 {
 namespace Small535 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-typedef long (__stdcall *Atomic)(volatile long*);extern Atomic const DAT_00d9b064;
+typedef long (__stdcall *Atomic)(long*);extern Atomic const DAT_00d9b064;
 struct Base {long references;virtual ~Base(){::InterlockedDecrement(&DAT_0108ed80);}};
 struct FUN_0054b6b0:Base {unsigned unk08,unk0c,unk10,unk14;void* first;unsigned unk1c,unk20,unk24,unk28,unk2c,unk30,count;void* second;virtual ~FUN_0054b6b0();};
 // pdb: TESAnimGroup::~TESAnimGroup | TESAnimGroup.obj | fnv360_0822_retail, call_seq, medium
@@ -41725,8 +41720,8 @@ struct Record {
     int unk154;
     int unk158;
     bool FUN_00454550(Record* other);
-    __declspec(noinline) Group* FUN_0054df30();
-    __declspec(noinline) Group* FUN_0054deb0();
+    Group* FUN_0054df30();
+    Group* FUN_0054deb0();
     bool FUN_0054e5b0(void* input);
 };
 
@@ -41827,7 +41822,6 @@ void TESQuest::FUN_0055d410(unsigned int flags)
                 while (itemIter) {
                     PlayerQuestData* item = itemIter->GetItem();
                     Date* date = item ? item->GetLogDate() : 0;
-                    _ReadWriteBarrier();
                     if (date) {
                         item->SetLogDate(0);
                         date->FUN_00c24b70();
@@ -45241,7 +45235,7 @@ template <class T> struct TailList {
     void FUN_0061c430(T* const& value);
 };
 // Faithful body of the list add-at-tail (visible to the original compiler as a template).
-template <class T> __declspec(noinline) void TailList<T>::FUN_0061c430(T* const& value)
+template <class T> void TailList<T>::FUN_0061c430(T* const& value)
 {
     if (value) {
         TailList* tail = GetTail();
@@ -45344,7 +45338,7 @@ struct Map55870 {
     void* vtbl;
     Inner55870** data;
     unsigned short capacity, size, effective, grow;
-    __declspec(noinline) void FUN_005b3880(unsigned int index, Inner55870* const& value) throw() {
+    void FUN_005b3880(unsigned int index, Inner55870* const& value) throw() {
         if(index>=size) {size=(unsigned short)(index+1); if(value) ++effective;}
         else if(value) {if(!data[index]) ++effective;}
         else if(data[index]) --effective;
@@ -46503,7 +46497,7 @@ virtual void slot113();
 virtual void slot114();
 virtual void slot115();
 virtual UpdateObject* GetRoot();
-volatile long refs;const char* name;
+long refs;const char* name;
 unsigned unk0c;
 unsigned unk10;
 unsigned unk14;
@@ -49940,7 +49934,6 @@ void TESNPCLoad::FUN_0055b110(LoadFormBuffer* pBuffer)
 }
 
 // @f3 0x005423d0 (community match, verified in this file)
-#pragma intrinsic(_alloca)
 namespace f3m_005423d0 {
 extern "C" void* __cdecl _alloca(unsigned int uiSize);
 

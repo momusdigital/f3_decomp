@@ -4512,7 +4512,7 @@ class FUN_009fcf80_cls
     virtual void v08();
     virtual ~FUN_009fcf80_cls();
     unsigned int unk04;
-    volatile long m_lRefCount;
+    long m_lRefCount;
 };
 // Decrements m_lRefCount; deletes self when it reaches zero, otherwise returns the remaining reference count clamped to a minimum of 1.
 // @fnv 0x009fcf80
@@ -8085,7 +8085,7 @@ struct S009fd3c0_FUN_009fa1f0_class
 
 // Stores four data pointers at offsets 0, 8, 0x14 and 0x18, then calls FUN_009fa1f0 on the subobject at offset 8.
 // @fnv 0x009fd3c0
-__declspec(noinline) void FUN_009fddd0_class::FUN_009fd3c0()
+void FUN_009fddd0_class::FUN_009fd3c0()
 {
     char* base = reinterpret_cast<char*>(this);
 

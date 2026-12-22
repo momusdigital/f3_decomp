@@ -546,7 +546,7 @@ struct IniTokenStream
 };
 extern "C" void ReadIniLine(void);
 // pdb: readInteger64 | hkIStream.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) unsigned short readInteger64(IniTokenStream* stream, unsigned char* negative)
+static unsigned short readInteger64(IniTokenStream* stream, unsigned char* negative)
 {
     *negative = 0;
     ReadIniLine();
@@ -599,7 +599,7 @@ struct S_00dcc790_Class
 };
 extern "C" void __cdecl eatWhiteSpace(void);
 // pdb: readInteger64 | hkIStream.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) unsigned short readInteger64(unsigned char* ok, S_00dcc240_Reader* reader)
+static unsigned short readInteger64(unsigned char* ok, S_00dcc240_Reader* reader)
 {
     *ok = 0;
     eatWhiteSpace();
@@ -623,7 +623,7 @@ struct FUN_00dcc8a0_Class
 
     FUN_00dcc8a0_Class* __thiscall ParseSignedInt(FNVInt64* out);
 };
-static __declspec(noinline) FNVInt64 S_00dcc8a0_ParseInt(S_00dcc8a0_Handle h, unsigned char* neg)
+static FNVInt64 S_00dcc8a0_ParseInt(S_00dcc8a0_Handle h, unsigned char* neg)
 {
     *neg = 0;
     S_00dcc8a0_Reader* reader = h.reader;
@@ -649,7 +649,7 @@ inline bool Space285(char c)
 {
     return c == ' ' || c == '\t' || c == '\r' || c == '\n';
 }
-static __declspec(noinline) void SkipWhitespace285(Stream285* stream)
+static void SkipWhitespace285(Stream285* stream)
 {
     char buffer[64];
     stream->BeginPeek(64);

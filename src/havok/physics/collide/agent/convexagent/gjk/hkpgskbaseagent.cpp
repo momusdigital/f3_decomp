@@ -451,7 +451,6 @@ struct S_00dac2b0_MonitorStream
         {
             S_00dac2b0_TimerCommand* h = (S_00dac2b0_TimerCommand*)m_kRayEnd;
             h->m_pCommandName = name;
-            _ReadWriteBarrier();
             h->setTime();
             m_kRayEnd = (char*)(h + 1);
         }

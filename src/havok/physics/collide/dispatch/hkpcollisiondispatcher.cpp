@@ -594,7 +594,7 @@ struct HkRefCount
 FUN_00cfc030_cls* FUN_00cfc030_cls::FUN_00cfc030(unsigned int a1, unsigned int v)
 {
     int one = 1;
-    *(volatile unsigned short*)&unk06 = one;
+    *(unsigned short*)&unk06 = one;
     unk08 = a1;
     unk00 = (void*)DAT_00e7d68c;
 
@@ -630,7 +630,7 @@ FUN_00cfc030_cls* FUN_00cfc030_cls::FUN_00cfc030(unsigned int a1, unsigned int v
     At<unsigned int>(this, 0x1e38) = 0;
     At<unsigned int>(this, 0x1e3c) = 0;
     At<unsigned char>(this, 0x1e20) = 0;
-    *(volatile unsigned char*)((char*)this + 0x1e23) = 1;
+    *(unsigned char*)((char*)this + 0x1e23) = 1;
     At<unsigned int>(this, 0xea0) = 0;
     At<unsigned char>(this, 0x1e22) = 0;
 

@@ -197,7 +197,7 @@ struct Collidable {
 inline float Min2(float x, float y) { return x < y ? x : y; }
 // Same-file static helper of the constructor (it has a private register
 // convention in the original, so it must be visible here with its real body).
-static __declspec(noinline) void FUN_0090c7b0(Collidable* collidable, const Vec4& extent)
+static void FUN_0090c7b0(Collidable* collidable, const Vec4& extent)
 {
     float minExtent = Min2(Min2(extent.x, extent.y), extent.z);
     if (minExtent < 0.5f)

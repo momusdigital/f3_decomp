@@ -731,7 +731,7 @@ void __cdecl FUN_00cf1f80(const __m128& apTranslation, const __m128& second, Obj
         __m128& t = obj->m30;
         t = apTranslation;
     }
-    volatile float saved = ((volatile float*)&obj->m40)[3];
+    float saved = ((float*)&obj->m40)[3];
     __m128 v = obj->m80;
     __m128 result = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), obj->m10);
     result = _mm_add_ps(result, _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), obj->m00));
@@ -739,8 +739,8 @@ void __cdecl FUN_00cf1f80(const __m128& apTranslation, const __m128& second, Obj
     result = _mm_add_ps(result, apTranslation);
     obj->m40 = result;
     obj->m50 = result;
-    ((volatile float*)&obj->m40)[3] = saved;
-    ((volatile float*)&obj->m50)[3] = 0.0f;
+    ((float*)&obj->m40)[3] = saved;
+    ((float*)&obj->m50)[3] = 0.0f;
 }
 
 extern double DAT_010924a8;

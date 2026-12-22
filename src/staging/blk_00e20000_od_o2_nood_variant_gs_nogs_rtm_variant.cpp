@@ -39,7 +39,7 @@ struct Face {
     int flags;
     int unk48;
     int unk4c;
-    __declspec(noinline) Vertex* ComputePlane();
+    Vertex* ComputePlane();
 };
 extern float DAT_01016248;
 static __forceinline __m128 dot3(__m128 a, __m128 b) {

@@ -497,7 +497,7 @@ struct SubpartFlags480
     unsigned short flags;
 };
 
-static __declspec(noinline) int __cdecl FUN_00d4b390(int a, int n)
+static int __cdecl FUN_00d4b390(int a, int n)
 {
     switch (a)
     {

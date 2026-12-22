@@ -22,7 +22,7 @@ struct StrArr
     char** data;
     unsigned short capacity, size, filled, grow;
     void SetSize(unsigned int);
-    __declspec(noinline) void SetAt(unsigned int, char*&);
+    void SetAt(unsigned int, char*&);
     __forceinline void append(char*& value)
     {
         unsigned int index = size;

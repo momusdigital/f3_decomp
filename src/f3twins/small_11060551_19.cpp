@@ -11,13 +11,13 @@ int __cdecl FUN_00c00d1f(void (__cdecl*)());
 extern char DAT_011749b0;
 void __cdecl FUN_00d99860();
 
-__declspec(noinline) void FUN_00d840d0()
+void FUN_00d840d0()
 {
     FUN_00c01f76(&DAT_01174958, 4, 22, (void*)FUN_004280b0, (void*)FUN_00424aa0);
     FUN_00c00d1f(FUN_00d99840);
 }
 
-__declspec(noinline) void FUN_00d84100()
+void FUN_00d84100()
 {
     FUN_00c01f76(&DAT_011749b0, 4, 22, (void*)FUN_004280b0, (void*)FUN_00424aa0);
     FUN_00c00d1f(FUN_00d99860);

@@ -1765,23 +1765,23 @@ struct FUN_008f8530_Obj {
 // pdb: hkpMotion::hkpMotion | hkpMotion.obj | fnv360_0822_retail, call_seq, high
 // pdb params: position, rotation, wantDeactivation
 FUN_008f8530_Obj* FUN_008f8530_Obj::FUN_008f8530(float* value, unsigned int amount, unsigned char enabled) {
-    *(volatile unsigned short*)&unk06 = 1;
-    *(volatile unsigned int*)&unk00 = 0x00e34224;
+    *(unsigned short*)&unk06 = 1;
+    *(unsigned int*)&unk00 = 0x00e34224;
 
     *(volatile float*)&unkDC = 0.0f;
-    *(volatile float*)&unkD8 = 0.0f;
-    *(volatile float*)&unkD4 = 0.0f;
-    *(volatile float*)&unkD0 = 0.0f;
-    *(volatile float*)&unkEC = 0.0f;
-    *(volatile float*)&unkE8 = 0.0f;
-    *(volatile float*)&unkE4 = 0.0f;
-    *(volatile float*)&unkE0 = 0.0f;
+    *(float*)&unkD8 = 0.0f;
+    *(float*)&unkD4 = 0.0f;
+    *(float*)&unkD0 = 0.0f;
+    *(float*)&unkEC = 0.0f;
+    *(float*)&unkE8 = 0.0f;
+    *(float*)&unkE4 = 0.0f;
+    *(float*)&unkE0 = 0.0f;
 
     reinterpret_cast<FUN_009786b0_Obj*>(
         reinterpret_cast<char*>(this) + 0x10)->hkMotionState_initMotionState(value, amount);
 
-    *(volatile float*)&unkB4 = 0.0f;
-    *(volatile float*)&unkB8 = 0.0f;
+    *(float*)&unkB4 = 0.0f;
+    *(float*)&unkB8 = 0.0f;
     unk08 = 0;
 
     if (enabled != 0) {
@@ -1794,13 +1794,13 @@ FUN_008f8530_Obj* FUN_008f8530_Obj::FUN_008f8530(float* value, unsigned int amou
     unk0C = 0;
 
     *(volatile float*)&unkFC = 0.0f;
-    *(volatile float*)&unkF8 = 0.0f;
-    *(volatile float*)&unkF4 = 0.0f;
-    *(volatile float*)&unkF0 = 0.0f;
-    *(volatile float*)&unk10C = 0.0f;
-    *(volatile float*)&unk108 = 0.0f;
-    *(volatile float*)&unk104 = 0.0f;
-    *(volatile float*)&unk100 = 0.0f;
+    *(float*)&unkF8 = 0.0f;
+    *(float*)&unkF4 = 0.0f;
+    *(float*)&unkF0 = 0.0f;
+    *(float*)&unk10C = 0.0f;
+    *(float*)&unk108 = 0.0f;
+    *(float*)&unk104 = 0.0f;
+    *(float*)&unk100 = 0.0f;
     *(volatile unsigned int*)&unk110 = 0;
     *(volatile unsigned int*)&unk114 = 0;
     return this;
@@ -4629,7 +4629,6 @@ void O_8f8920::FUN_008f8920(Arg_8f8920* x) {
 
 // @f3 0x008fbbb0 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_008fbbb0 {
 
 struct Node8fbbb0 {
@@ -6093,7 +6092,6 @@ struct __declspec(align(16)) Vector4 {
     __forceinline void Scale(const float& value)
     {
         float scale = value;
-        _ReadWriteBarrier();
         x = scale * x;
         y *= scale;
         z *= scale;
@@ -12388,7 +12386,7 @@ restart:
 namespace f3m_008ecfc0 {
 namespace Small539 {
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
-struct Ref {virtual void Slot0();virtual void Destroy();volatile long refs;};
+struct Ref {virtual void Slot0();virtual void Destroy();long refs;};
 struct Item {Ref* reference;};
 struct Node {Item* item;Node* next;void FUN_006c8220();};
 struct Owner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;unsigned unk248;unsigned unk24c;unsigned unk250;unsigned unk254;unsigned unk258;unsigned unk25c;unsigned unk260;unsigned unk264;unsigned unk268;unsigned unk26c;unsigned unk270;unsigned unk274;unsigned unk278;unsigned unk27c;unsigned unk280;unsigned unk284;unsigned unk288;unsigned unk28c;unsigned unk290;unsigned unk294;unsigned unk298;unsigned unk29c;unsigned unk2a0;unsigned unk2a4;unsigned unk2a8;unsigned unk2ac;unsigned unk2b0;unsigned unk2b4;unsigned unk2b8;unsigned unk2bc;unsigned unk2c0;unsigned unk2c4;unsigned unk2c8;unsigned unk2cc;unsigned unk2d0;unsigned unk2d4;unsigned unk2d8;unsigned unk2dc;unsigned unk2e0;unsigned unk2e4;unsigned unk2e8;unsigned unk2ec;unsigned unk2f0;unsigned unk2f4;unsigned unk2f8;unsigned unk2fc;unsigned unk300;unsigned unk304;unsigned unk308;unsigned unk30c;unsigned unk310;unsigned unk314;unsigned unk318;unsigned unk31c;unsigned unk320;unsigned unk324;unsigned unk328;unsigned unk32c;unsigned unk330;unsigned unk334;unsigned unk338;unsigned unk33c;unsigned unk340;unsigned unk344;unsigned unk348;unsigned unk34c;unsigned unk350;unsigned unk354;unsigned unk358;unsigned unk35c;unsigned unk360;unsigned unk364;unsigned unk368;unsigned unk36c;unsigned unk370;unsigned unk374;unsigned unk378;unsigned unk37c;unsigned unk380;unsigned unk384;unsigned unk388;unsigned unk38c;unsigned unk390;unsigned unk394;unsigned unk398;unsigned unk39c;unsigned unk3a0;unsigned unk3a4;unsigned unk3a8;unsigned unk3ac;unsigned unk3b0;unsigned unk3b4;unsigned unk3b8;unsigned unk3bc;unsigned unk3c0;unsigned unk3c4;unsigned unk3c8;unsigned unk3cc;unsigned unk3d0;unsigned unk3d4;unsigned unk3d8;unsigned unk3dc;unsigned unk3e0;unsigned unk3e4;unsigned unk3e8;unsigned unk3ec;unsigned unk3f0;unsigned unk3f4;unsigned unk3f8;unsigned unk3fc;unsigned unk400;unsigned unk404;unsigned unk408;unsigned unk40c;unsigned unk410;unsigned unk414;unsigned unk418;unsigned unk41c;unsigned unk420;unsigned unk424;unsigned unk428;unsigned unk42c;unsigned unk430;unsigned unk434;unsigned unk438;unsigned unk43c;unsigned unk440;unsigned unk444;unsigned unk448;unsigned unk44c;unsigned unk450;unsigned unk454;unsigned unk458;unsigned unk45c;unsigned unk460;unsigned unk464;unsigned unk468;unsigned unk46c;unsigned unk470;unsigned unk474;unsigned unk478;unsigned unk47c;unsigned unk480;unsigned unk484;unsigned unk488;unsigned unk48c;unsigned unk490;unsigned unk494;unsigned unk498;unsigned unk49c;unsigned unk4a0;unsigned unk4a4;unsigned unk4a8;unsigned unk4ac;unsigned unk4b0;unsigned unk4b4;unsigned unk4b8;unsigned unk4bc;unsigned unk4c0;unsigned unk4c4;unsigned unk4c8;unsigned unk4cc;unsigned unk4d0;unsigned unk4d4; Node head;void FUN_008ecfc0();};
@@ -12781,7 +12779,7 @@ unsigned FUN_008f1b30(Holder* input) {
 namespace f3m_008e9800 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 namespace Reset355 {
-struct Ref{virtual void v0();virtual void destroy();volatile long refs;void IncRef();void release(){if(!InterlockedDecrement(&refs))destroy();}};
+struct Ref{virtual void v0();virtual void destroy();long refs;void IncRef();void release(){if(!InterlockedDecrement(&refs))destroy();}};
 struct Ptr{Ref* p;Ptr():p(0){}~Ptr(){if(p)p->release();}
     Ptr& operator=(Ref* r){if(p!=r){if(r)r->IncRef();Ref* old=p;p=r;if(old)old->release();}return *this;}};
 struct Vec{float x,y,z;Vec(){}Vec(float a,float b,float c):x(a),y(b),z(c){}~Vec(){}};
@@ -12797,7 +12795,7 @@ namespace f3m_008ec480 {
 struct Part { unsigned unk00, unk04; float FUN_008f8410(); };
 struct Object {
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28;
-    volatile unsigned flags2c;
+    unsigned flags2c;
     unsigned unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     unsigned unk60, unk64, unk68, unk6c, unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c;
     unsigned unk90, unk94, unk98, unk9c, unka0, unka4, unka8, unkac, unkb0, unkb4, unkb8, unkbc;
@@ -13003,7 +13001,6 @@ void Constraint8fbce0::FUN_008fbce0(Stream8fbce0* stream)
 
 // @f3 0x008fc1b0 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_008fc1b0 {
 
 namespace ns_008fc1b0 {
@@ -14095,9 +14092,7 @@ void Owner::FUN_008ec6a0(bool releaseHeld) {
 }   // namespace f3m_008ec6a0
 
 // @f3 0x008e1960 (community match, verified in this file)
-#pragma intrinsic(_ReadWriteBarrier)
 #include <math.h>
-#pragma intrinsic(sqrt)
 namespace f3m_008e1960 {
 extern "C" void _ReadWriteBarrier();
 struct B0Quat { float x, y, z, w; };
@@ -14998,7 +14993,7 @@ public:
 };
 
 // pdb: bhkBinaryAction::Remove | bhkBinaryAction.obj | fnv360_0822_retail, caller_sim, low
-__declspec(noinline) bool C_008fb8f0::FUN_008fb8f0()
+bool C_008fb8f0::FUN_008fb8f0()
 {
     bool result = false;
     void* p = v98();
@@ -17284,7 +17279,7 @@ extern unsigned int DAT_010f3170;
 const char* __cdecl FUN_008242a0(const char* name);
 
 struct FixedNameHeader {
-    volatile long references;
+    long references;
     unsigned int length;
 };
 
@@ -17451,7 +17446,7 @@ struct MatrixMap {
     Bucket** buckets;
     unsigned entryCount;
 
-    __declspec(noinline) bool FUN_005c8b00(const char* name, MatrixCacheRef& result) {
+    bool FUN_005c8b00(const char* name, MatrixCacheRef& result) {
         for (Bucket* b=buckets[Hash(name)]; b; b=b->next)
             if (Equal(name,b->name)) {
                 result.Assign(b->cache);
@@ -18083,7 +18078,7 @@ class NiQuaternion
 };
 extern const double DAT_00dbe7c0;
 
-__declspec(noinline) hkQsTransform* __cdecl FUN_008db970(hkQsTransform* out, const NiTransform* in)
+hkQsTransform* __cdecl FUN_008db970(hkQsTransform* out, const NiTransform* in)
 {
     NiQuaternion kQuat;
     kQuat.FromRotation(in->m_Rotate);
@@ -19719,7 +19714,7 @@ struct Controller : ControllerBase
 // Visible body of the same-file speed helper: the caller keeps the input pointer in edx across this call, which the
 // compiler only does when it has seen that the callee leaves edx alone. Ported from the callee's code by meaning;
 // it has not been checked byte for byte on its own.
-__declspec(noinline) float Controller::FUN_008e8970(float angle, float time)
+float Controller::FUN_008e8970(float angle, float time)
 {
     if (value3b8 > 0)
     {

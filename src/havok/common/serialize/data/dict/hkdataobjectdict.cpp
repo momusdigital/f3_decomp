@@ -424,7 +424,7 @@ struct FUN_00dcb5d0_class
     void* m_8;
     FUN_00dcb790_Pair* m_iThirdValue;
 
-    __declspec(noinline) int __thiscall FUN_00dcb5d0(int a)
+    int __thiscall FUN_00dcb5d0(int a)
     {
         return 0;
     }
@@ -2878,7 +2878,7 @@ struct Wrapper7DE0 : public Shape7DE0
     Container7DE0 m_kContainer;
     int unk1C;
     Shape7DE0* m_pkChild;
-    volatile int m_iData;
+    int m_iData;
 };
 
 class hkObjDC82
@@ -3298,7 +3298,6 @@ void OwnerDC9E::FUN_00dc9ec0(unsigned long key, const KeyDC9E* pkVal)
 }
 
 
-extern "C" void _ReadWriteBarrier(void);
 
 class hkMemoryAllocatorDCA5;
 
@@ -4850,7 +4849,7 @@ struct PairX
     union
     {
         int x;
-        volatile int init;
+        int init;
     };
     int y;
 };
@@ -5535,7 +5534,6 @@ class hkNameDC96
 
 namespace fnv_00dc9d10 {
 extern "C" void* __cdecl fnv_zlib_memset(void* pvDest, int iValue, unsigned int iCount);
-extern "C" void _ReadWriteBarrier(void);
 
 class hkMemoryAllocatorDC9D;
 
@@ -5580,7 +5578,6 @@ template <class T> class hkArrayDC9D
         reserve(FUN_00c85750().heap(), n);
         int iNumToFill = n - m_iElementCount;
         T* pDst = m_data + m_iElementCount;
-        _ReadWriteBarrier();
         if (iNumToFill > 0)
             fnv_zlib_memset(pDst, fill, iNumToFill);
         m_iElementCount = n;

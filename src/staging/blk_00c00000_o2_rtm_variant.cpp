@@ -1937,7 +1937,7 @@ struct P440Shader
     unsigned int unkd4;
     unsigned int unkd8;
     P440Extra* extra;
-    __declspec(noinline) bool FUN_004a2020(int index)
+    bool FUN_004a2020(int index)
     {
         unsigned int word = (unsigned int)index >> 5;
         unsigned int bit = (unsigned int)index % 32;

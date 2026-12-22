@@ -27,7 +27,7 @@ struct CFF9B0SmallArray
 
 // Iterates the array backwards and removes every entry whose pointer is null via removeAtAndCopy.
 // @fnv 0x00987ce0
-static __declspec(noinline) void FUN_00987ce0(CFF9B0SmallArray& cleanupArray)
+static void FUN_00987ce0(CFF9B0SmallArray& cleanupArray)
 {
     for (int i = cleanupArray.m_iElementCount - 1; i >= 0; i--)
     {
@@ -138,7 +138,7 @@ struct PtrArray_00989760 {
 };
 
 // pdb: hkpPhantom::removeNullPhantomListeners | hkpPhantom.obj | tesv_win, call_seq, medium
-static __declspec(noinline) void FUN_00989760(PtrArray_00989760* arr)
+static void FUN_00989760(PtrArray_00989760* arr)
 {
     for (int i = arr->m_size - 1; i >= 0; i--)
     {

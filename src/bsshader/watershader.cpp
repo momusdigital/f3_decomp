@@ -2,7 +2,6 @@
 #include "f3_common.h"
 #include "watershader_decls.h"
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
 
 // Creates the vertex and pixel shader constant maps once, registers their constants and stores the resulting handles in globals.
 // @f3 0x00b096c0 (community match, verified in this file)

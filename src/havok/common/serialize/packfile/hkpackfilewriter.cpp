@@ -127,7 +127,7 @@ struct FUN_00dbdb10_buf
 {
     int unk00;
     int unk04;
-    volatile int unk08;
+    int unk08;
     int unk0C;
     int unk10;
     int unk14;
@@ -947,7 +947,7 @@ struct Class_00dbe680
     void FUN_00dbe680(int a1, S00dbe680_A2* a2, S00dbe680_A3* a3, int a4);
 };
 
-__declspec(noinline) void Class_00dbe680::hkPackfileWriter_addObject(int a1, void* a2, S00dbe680_A3* a3, int a4, void* a5)
+void Class_00dbe680::hkPackfileWriter_addObject(int a1, void* a2, S00dbe680_A3* a3, int a4, void* a5)
 {
     unk00 = a1;
     unk04 = a4;
@@ -984,7 +984,7 @@ struct MapB8E150
     int unk08;
     FUN_00cb18f0_t indices;
     int __thiscall AllocateSlot();
-    __declspec(noinline) void __thiscall FUN_00dc9ec0(void* a, int* b);
+    void __thiscall FUN_00dc9ec0(void* a, int* b);
 };
 struct PairE150
 {

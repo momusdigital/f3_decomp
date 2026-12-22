@@ -62,7 +62,7 @@ struct MaskArg
 };
 
 // pdb: setTerminalsFromVertex | hkpBoxBoxCollisionDetection.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00a3b660(int key, MaskArg mask, int flag)
+static void FUN_00a3b660(int key, MaskArg mask, int flag)
 {
     unsigned int* __restrict p = mask.ptr;
     unsigned int u = (unsigned int)(key >> 4);
@@ -100,7 +100,7 @@ void FUN_00a3b660_caller(int key, MaskArg mask, int flag)
 // @f3 0x00a3ba00 (community match, verified in this file)
 namespace f3m_00a3ba00 {
 // pdb: getAxisMapFromFeatureBitSet | hkpBoxBoxCollisionDetection.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) unsigned int FUN_00a3ba00(const float* apValues, int* piIndex)
+static unsigned int FUN_00a3ba00(const float* apValues, int* piIndex)
 {
     int idx;
     unsigned int uiFlag;
@@ -122,7 +122,7 @@ static __declspec(noinline) unsigned int FUN_00a3ba00(const float* apValues, int
     *piIndex = idx;
     return uiFlag;
 }
-volatile int g_in; volatile int g_out; float* volatile g_p; int* volatile g_i;
+int g_in; int g_out; float* volatile g_p; int* volatile g_i;
 void caller_of_FUN_00a3ba00() { g_out = FUN_00a3ba00(g_p, g_i); }
 }   // namespace f3m_00a3ba00
 
@@ -133,7 +133,7 @@ inline void addCell9(int& mask, int cell) {
     if (!(mask & (2*bit))) mask += bit;
 }
 // pdb: setTerminalsFromEdge | hkpBoxBoxCollisionDetection.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00a3b6f0(int& mask, int packedValue) {
+static void FUN_00a3b6f0(int& mask, int packedValue) {
     int axis = packedValue & 15;
     unsigned int bits = packedValue >> 4;
     int x = (~(bits >> 3)) & 1;
@@ -143,7 +143,7 @@ static __declspec(noinline) void FUN_00a3b6f0(int& mask, int packedValue) {
     else if (axis == 1) addCell9(mask, x + 2*z + 4);
     else addCell9(mask, x + 2*y + 8);
 }
-volatile int input9;
+int input9;
 int mask9;
 void caller9() { FUN_00a3b6f0(mask9, input9); }
 }   // namespace f3m_00a3b6f0
@@ -916,7 +916,7 @@ extern const float DAT_00e34818;
 extern const double DAT_00dc8088;
 extern const signed char DAT_00e7c778[];
 extern const float DAT_00db38b8;
-static __declspec(noinline) int FUN_00a2ec80(const GeomVec& point,const GeomVec* vertices,GeomVec& dots)
+static int FUN_00a2ec80(const GeomVec& point,const GeomVec* vertices,GeomVec& dots)
 {
     for(int k=0;k<3;++k)
     {
@@ -941,7 +941,7 @@ static __declspec(noinline) int FUN_00a2ec80(const GeomVec& point,const GeomVec*
 
 // pdb: hkpGsk::processEdgeTriangle | hkpGsk.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: findClosestTriangle)
 // pdb params: vertexA, vertexB, dimA, dimB, comingFromEdgeEdge, supportType
-static __declspec(noinline) int FUN_00a2f2b0(const GeomVec& point,const GeomVec* vertices,float scale)
+static int FUN_00a2f2b0(const GeomVec& point,const GeomVec* vertices,float scale)
 {
     GeomVec edge0; edge0.SetSub(vertices[2],vertices[1]);
     GeomVec edge1; edge1.SetSub(vertices[0],vertices[2]);
@@ -1327,7 +1327,7 @@ struct __declspec(align(16)) Vec4
 // Computes the component-wise difference of two vectors into a local,
 // copies *src (all four floats) to *dst, and returns the dot product of
 // the copied .xyz with the difference .xyz.
-static __declspec(noinline) float FUN_00a2ec10(Vec4* a, Vec4* b, Vec4* dst, Vec4* src)
+static float FUN_00a2ec10(Vec4* a, Vec4* b, Vec4* dst, Vec4* src)
 {
     Vec4 d;
 
@@ -1349,7 +1349,7 @@ Vec4* volatile g_a;
 Vec4* volatile g_b;
 Vec4* volatile g_dst;
 Vec4* volatile g_src;
-volatile float g_sink;
+float g_sink;
 
 void probe_caller_00a2ec10(void)
 {
@@ -1441,7 +1441,7 @@ enum SupportMode
     SUPPORT_MODE_A = 8
 };
 
-static __declspec(noinline) void FUN_00a30190(Vec4* __restrict vertexA, Vec4* __restrict vertexB, PaddedInt& dimB, Vec4& support, SupportMode stype)
+static void FUN_00a30190(Vec4* __restrict vertexA, Vec4* __restrict vertexB, PaddedInt& dimB, Vec4& support, SupportMode stype)
 {
     Vec4 edge; edge.setSub4(vertexB[1], vertexB[0]);
     Vec4 a; a.setSub4(vertexB[1], vertexA[0]);
@@ -1486,7 +1486,7 @@ Vec4* volatile g_va;
 Vec4* volatile g_vb;
 PaddedInt* volatile g_dimB;
 Vec4* volatile g_sup;
-volatile int g_stype;
+int g_stype;
 
 void caller_00a30190()
 {
@@ -1496,7 +1496,6 @@ void caller_00a30190()
 
 // @f3 0x00a2f720 (community match, verified in this file)
 extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
 
 static __forceinline float mathSqrt(float r)
 {
@@ -1628,7 +1627,7 @@ struct LineSegResult
 
 int __cdecl FUN_0096f780(const Vec4& A, const Vec4& dA, const Vec4& B, const Vec4& dB, LineSegResult& result);
 
-static __declspec(noinline) void FUN_00a2f720(Vec4* vertexA, Vec4* vertexB, const Vec4& masterNormal, Vec4& pointAOut, Vec4& support)
+static void FUN_00a2f720(Vec4* vertexA, Vec4* vertexB, const Vec4& masterNormal, Vec4& pointAOut, Vec4& support)
 {
     Vec4 edgeA; edgeA.setSub4(vertexA[1], vertexA[0]);
     Vec4 edgeB; edgeB.setSub4(vertexB[1], vertexB[0]);
@@ -2048,7 +2047,7 @@ struct Owner
 }
 
 // pdb: spawnSplitSimulationIslandJob | hkpDynamicsJobQueueUtils.obj | fnv360_0822_retail, objopen_prop, medium
-static __declspec(noinline) void FUN_00a25680(f3m_00a25680::Owner* owner, const f3m_00a25680::Source* src, f3m_00a25680::Target* target)
+static void FUN_00a25680(f3m_00a25680::Owner* owner, const f3m_00a25680::Source* src, f3m_00a25680::Target* target)
 {
     if (owner->m_bEnabled)
     {
@@ -2084,7 +2083,7 @@ struct __declspec(align(16)) Vec4 {
 struct Owner { Vec4 points[16]; Vec4 normal; float unk110,unk114,unk118,limit; };
 struct Edge { unsigned int unk00; unsigned char first, second; };
 struct Result { Vec4 start, delta, normal; };
-static __declspec(noinline) int FUN_00a36870(Owner* owner, const Edge* edge, Result* result) {
+static int FUN_00a36870(Owner* owner, const Edge* edge, Result* result) {
     const Vec4& first = *(const Vec4*)((const char*)owner + edge->first);
     const Vec4& second = *(const Vec4*)((const char*)owner + edge->second);
     Vec4 delta = first - second;
@@ -2097,7 +2096,7 @@ static __declspec(noinline) int FUN_00a36870(Owner* owner, const Edge* edge, Res
 Owner* volatile callerOwner;
 const Edge* volatile callerEdge;
 Result* volatile callerResult;
-volatile int callerReturn;
+int callerReturn;
 void caller_of_FUN_00a36870() { callerReturn = FUN_00a36870(callerOwner, callerEdge, callerResult); }
 }
 }   // namespace f3m_00a36870
@@ -2197,7 +2196,7 @@ struct Info {
     float x, y, z, w;
 };
 // pdb: hkAgent1nMachine_flipInput | hkpAgent1nMachine.obj | tesv_win, call_gap, low
-static __declspec(noinline) void FUN_00a2b7c0(const Info* in, Info* out)
+static void FUN_00a2b7c0(const Info* in, Info* out)
 {
     out->a = in->b;
     out->b = in->a;
@@ -2891,13 +2890,13 @@ S29d30* __thiscall S29d30::FUN_00a29d30()
 extern int DAT_00e860b0;
 namespace f3m_00a3ba40 {
 
-static __declspec(noinline) int* FUN_00a3ba40(unsigned int x)
+static int* FUN_00a3ba40(unsigned int x)
 {
     return (int*)(((x >> 1) & 0x70) + (unsigned int)&DAT_00e860b0);
 }
 
-volatile int g_in_a3ba40;
-volatile int g_out_a3ba40;
+int g_in_a3ba40;
+int g_out_a3ba40;
 void caller_of_FUN_00a3ba40()
 {
     g_out_a3ba40 = (int)FUN_00a3ba40((unsigned int)g_in_a3ba40);
@@ -3075,7 +3074,7 @@ namespace f3m_00a29380 {
 
 // @f3 0x00a28480 (community match, verified in this file)
 namespace f3m_00a28480 {
-static __declspec(noinline) char* FUN_00a28480(char* p, int c)
+static char* FUN_00a28480(char* p, int c)
 {
     if (*p == (char)c)
         return p;
@@ -3087,7 +3086,7 @@ static __declspec(noinline) char* FUN_00a28480(char* p, int c)
     return p;
 }
 volatile char* g_in28480;
-volatile int g_char28480;
+int g_char28480;
 volatile char* g_out28480;
 void caller_of_FUN_00a28480() { g_out28480 = FUN_00a28480((char*)g_in28480, g_char28480); }
 }   // namespace f3m_00a28480
@@ -3895,7 +3894,7 @@ static inline void FreeBytes(void* p, int nbytes, int cls, f3m_00a22dc0::ThreadM
     m->FUN_008f6d90(p, nbytes, cls);
 }
 
-static __declspec(noinline) void FUN_00a22dc0(f3m_00a22dc0::Obj* o)
+static void FUN_00a22dc0(f3m_00a22dc0::Obj* o)
 {
     using namespace f3m_00a22dc0;
     while (o->m_pFreeA)
@@ -5713,7 +5712,7 @@ extern float clm_f39c9da5b9f74e4f8b95_bits;
 extern int clm_f39c9da5b9f74e4f8b95_output;
 namespace f3m_00a3bb90 {
 // pdb: getMaxPlaneMask3 | hkpBoxBoxCollisionDetection.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) unsigned short FUN_00a3bb90(const float* p, float bits) {
+static unsigned short FUN_00a3bb90(const float* p, float bits) {
     unsigned int a = p[0] < 0.0f ? 8 : 0;
     unsigned int b = p[1] < 0.0f ? 4 : 0;
     unsigned int c = p[2] < 0.0f ? 2 : 0;
@@ -5953,7 +5952,7 @@ static __forceinline int NegMask(const float* v)
 }
 
 // pdb: setEdgeFeatureBitSetFromAxisMap | hkpBoxBoxCollisionDetection.obj | fnv360_0822_debug, objrun, medium
-static __declspec(noinline) void FUN_00a3ba50(const V4* a, const V4* b,
+static void FUN_00a3ba50(const V4* a, const V4* b,
                                               int i, int j, unsigned char* out)
 {
     V4 A = *a;
@@ -7199,7 +7198,7 @@ struct VectorPropertyRecord {
     float m_kVectorAfterIndex;
     unsigned m_uiPropertyCount;
     unsigned m_kProperties[1];
-    __declspec(noinline) VectorPropertyRecord& FUN_00a2d4d0(const VectorPropertyRecord& o) {
+    VectorPropertyRecord& FUN_00a2d4d0(const VectorPropertyRecord& o) {
         m_kVectorBeforeIndex=o.m_kVectorBeforeIndex; SetCenterPosition=o.SetCenterPosition;
         m_fValueAtOffset20=o.m_fValueAtOffset20; m_iIndex=o.m_iIndex;
         m_kVectorAfterIndex=o.m_kVectorAfterIndex; m_uiPropertyCount=o.m_uiPropertyCount;
@@ -8631,7 +8630,7 @@ struct GskOut
 };
 
 
-static __declspec(noinline) int FUN_00a36310(const GskCache* cache, GskOut* out, const GskVerts* v)
+static int FUN_00a36310(const GskCache* cache, GskOut* out, const GskVerts* v)
 {
     const hkVector4& A = *(const hkVector4*)((const char*)v + cache->m_vertices[0]);
     const hkVector4& B = *(const hkVector4*)((const char*)v + cache->m_vertices[1]);
@@ -8666,7 +8665,7 @@ static __declspec(noinline) int FUN_00a36310(const GskCache* cache, GskOut* out,
     return 0;
 }
 
-volatile int g_in0; volatile int g_in1; volatile int g_in2; volatile int g_out;
+int g_in0; int g_in1; int g_in2; int g_out;
 void caller_of_FUN_00a36310()
 {
     g_out = FUN_00a36310((const GskCache*)g_in0, (GskOut*)g_in1, (const GskVerts*)g_in2);
@@ -10193,7 +10192,6 @@ int standInCaller_00a35aa0( const hkpGskManifoldWork& work, const hkpGskManifold
 }   // namespace f3m_00a35aa0
 
 // @f3 0x00a2e9c0 (community match, verified in this file)
-#pragma intrinsic(fabs)
 namespace f3m_00a2e9c0 {
 
 extern "C" double __cdecl fabs(double);
@@ -10282,7 +10280,7 @@ struct VectorPropertyRecord {
     float m_kVectorAfterIndex;
     unsigned m_uiPropertyCount;
     unsigned m_kProperties[1];
-    __declspec(noinline) VectorPropertyRecord& FUN_00a2d4d0(const VectorPropertyRecord& o) {
+    VectorPropertyRecord& FUN_00a2d4d0(const VectorPropertyRecord& o) {
         m_kVectorBeforeIndex=o.m_kVectorBeforeIndex; SetCenterPosition=o.SetCenterPosition;
         m_fValueAtOffset20=o.m_fValueAtOffset20; m_iIndex=o.m_iIndex;
         m_kVectorAfterIndex=o.m_kVectorAfterIndex; m_uiPropertyCount=o.m_uiPropertyCount;
@@ -11386,7 +11384,7 @@ struct hkpJobE : public hkpDynamicsJob
 };
 
 // pdb: spawnBuildJacobiansJobs | hkpDynamicsJobQueueUtils.obj | fnv360_0822_retail, objopen_prop, low
-static __declspec(noinline) void FUN_00a25450(hkpBuildJacobianTaskHeader* taskHeader, const hkpDynamicsJob& job, JobQueueEntryInput& newJobCreated)
+static void FUN_00a25450(hkpBuildJacobianTaskHeader* taskHeader, const hkpDynamicsJob& job, JobQueueEntryInput& newJobCreated)
 {
     new (&newJobCreated.m_job) hkpJob4(job, taskHeader->m_allEntities, *taskHeader);
     taskHeader->m_openJobs = taskHeader->m_numCreateJacobianTasksJobs;

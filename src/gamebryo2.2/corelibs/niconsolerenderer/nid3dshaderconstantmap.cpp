@@ -4264,7 +4264,6 @@ done:
 
 #include <math.h>
 namespace fnv_00e85d10 {
-extern "C" void _ReadWriteBarrier();
 struct __declspec(align(16)) MapMatrix
 {
     float m[4][4];
@@ -5632,7 +5631,6 @@ unsigned int ConstantMapView::FUN_00e85d10(unsigned int slot, Mapping* apMapping
                 }
             }
         }
-        _ReadWriteBarrier();
         return 7;
     }
     }

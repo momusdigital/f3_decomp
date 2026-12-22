@@ -122,7 +122,7 @@ struct PacketResult
     unsigned int unk08;
     unsigned int unk0c;
     unsigned short state10;
-    volatile unsigned short version12;
+    unsigned short version12;
     void* volatile ptr14;
     void* volatile ptr18;
     void* ptr1c;

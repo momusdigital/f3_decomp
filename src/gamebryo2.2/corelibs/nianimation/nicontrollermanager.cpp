@@ -222,7 +222,7 @@ struct CloneableObj
     virtual void v16();
     virtual void v17();
     virtual CloneableObj* MakeClone(CloningProcess* kCloning);
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     void FUN_00a6cfe0(NiControllerManager* pkDest, CloningProcess* kCloning);
     bool AttachSeqToOwner(void* pkSequence, void* kName, int bStoreTargets);
@@ -1057,7 +1057,7 @@ struct Item
     virtual ~Item();
     virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk08;
     unsigned int m_uiBindingCount;
     int unk10;
@@ -1607,7 +1607,7 @@ struct CObj
     virtual void v24();
     virtual void v25();
     virtual void ProcessClone(CloneProc& kCloning);
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() throw()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -2387,7 +2387,6 @@ void FUN_00a2eb80::operator delete(void* p)
 }
 }  // namespace fnv_00a2eb80
 
-extern "C" void _ReadWriteBarrier(void);
 void* __cdecl FUN_00aa1070(unsigned int size) throw();
 void* __cdecl FUN_00ec61c0(void* p, int value, unsigned int size) throw();
 
@@ -2489,7 +2488,7 @@ struct DAT_0109619c : MgrTimeBase
     MgrTArrayView m_aiIndexedValues;
     MgrStrMap m_map;
     void* m_pListener;
-    volatile unsigned char m_bCumulative;  // src: FNV360_PDB +0x68 (old: m_bUseCumulativeAnimation)
+    unsigned char m_bCumulative;  // src: FNV360_PDB +0x68 (old: m_bUseCumulativeAnimation)
     volatile MgrBlendSet m_kTempBlendSeqs;  // src: FNV360_PDB +0x6C (old: m_kSequenceSet)
 };
 
@@ -2498,7 +2497,6 @@ struct DAT_0109619c : MgrTimeBase
 DAT_0109619c::DAT_0109619c() throw()
 {
     m_bCumulative = 0;
-    _ReadWriteBarrier();
     m_kTempBlendSeqs.m_pBase = 0;
     m_kTempBlendSeqs.m_uiAlloced = 0;
     m_kTempBlendSeqs.m_uiUsed = 0;

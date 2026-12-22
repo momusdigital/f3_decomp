@@ -76,7 +76,7 @@ struct MeshBuilder
     int unk5c;
     Vertex initialVertex;
     int unk70, unk74, unk78, unk7c;
-    volatile int segmentCount;
+    int segmentCount;
     void __thiscall InitializeGeometry();
 };
 // Allocates GeometryBuffers, calls FUN_00de54b0, appends initialVertex to vertices, and fills edges with segmentCount entries.

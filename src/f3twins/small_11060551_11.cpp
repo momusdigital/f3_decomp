@@ -78,7 +78,7 @@ void FUN_00a63ef0();
 void FUN_00a647c0();
 
 // pdb: Main::OnIdle_DoInterfaceIdle | Main.obj | fnv360_0822_retail, caller_sim, low
-__declspec(noinline) void FUN_006e48f0()
+void FUN_006e48f0()
 {
     FUN_00619210();
     FUN_00619230();
@@ -86,7 +86,7 @@ __declspec(noinline) void FUN_006e48f0()
 }
 
 // pdb: hkProcessRegisterUtil::registerAllCommonProcesses | hkProcessRegisterUtil.obj | fnv360_0822_retail, call_gap_sim, low
-__declspec(noinline) void FUN_009ef3c0()
+void FUN_009ef3c0()
 {
     FUN_00a647c0();
     FUN_00a63ef0();
@@ -180,7 +180,7 @@ D_0083c0c0::D_0083c0c0() throw()
     FUN_008553b0(this);
     vp = (void*)&DAT_00e2260c;
 }
-__declspec(noinline) void* FUN_0083c0c0()
+void* FUN_0083c0c0()
 {
     return new D_0083c0c0;
 }
@@ -198,7 +198,7 @@ D_0085bf30::D_0085bf30() throw()
     vp = (void*)&DAT_00e251f4;
 }
 // pdb: NiScreenGeometry::CreateObject | NiOldScreenSpace.obj | fnv360_0721_beta, objrun, medium
-__declspec(noinline) void* FUN_0085bf30()
+void* FUN_0085bf30()
 {
     return new D_0085bf30;
 }

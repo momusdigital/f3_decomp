@@ -100,7 +100,6 @@ struct StringCursor {
         char* pos = m_commandSlice;
         if (pos < m_pRayCursor) {
             *(const char**)pos = tag;
-            _ReadWriteBarrier();
             t = (hkUint32)__rdtsc();
             *(hkUint32*)(pos + 4) = t;
             pos += 12;
@@ -958,7 +957,7 @@ extern "C" __m128 _mm_load_ss(const float* p);
 struct FUN_00cfa7d0
 {
     int m_0000;
-    volatile int m_0004;
+    int m_0004;
     int m_0008;
     int m_000C;
     int m_0010;
@@ -1728,7 +1727,6 @@ struct MonitorStream {
         if (end < limit) {
             CommandTimingEntry* cmd = (CommandTimingEntry*)end;
             cmd->name = name;
-            _ReadWriteBarrier();
             (volatile unsigned int&)ticks = (unsigned int)__rdtsc();
             cmd->time = ticks;
             end = (char*)(cmd + 1);
@@ -1739,7 +1737,6 @@ struct MonitorStream {
             TimerListCommand* cmd = (TimerListCommand*)end;
             cmd->name = name;
             cmd->first = first;
-            _ReadWriteBarrier();
             (volatile unsigned int&)ticks = (unsigned int)__rdtsc();
             cmd->time = ticks;
             end = (char*)(cmd + 1);
@@ -1969,7 +1966,7 @@ class WorldFull { public:
     unsigned int unk1cc;
     TimeInterval stepInfo;
     SolverInfo solver;
-    __declspec(noinline) void ComputeMemoryUsage(MemoryRequirements*);
+    void ComputeMemoryUsage(MemoryRequirements*);
     int FUN_00c93570();
     void FUN_00c91120();
     void FUN_00c91140();
@@ -3120,7 +3117,7 @@ void __thiscall SimulationContext::FUN_00cf9480(Body** bodies, int count, Collis
                         input->step->endTime=tolerance;
                         input->step->deltaTime=tolerance;
                         float newCosine=hkMaxF((projection-tolerance*DAT_01082cb0)/distance,0.0f);
-                        volatile float oldAngle=ClampAsin(cosine); double newAngle=ClampAsin(newCosine); float savedRotation=oldAngle-newAngle;
+                        float oldAngle=ClampAsin(cosine); double newAngle=ClampAsin(newCosine); float savedRotation=oldAngle-newAngle;
                         float inverseLength=1.0f/axisLength;
                         __m128 inverseScalar=_mm_load_ss(&inverseLength);
                         axis=_mm_mul_ps(_mm_shuffle_ps(inverseScalar,inverseScalar,0),axis);

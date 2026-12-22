@@ -220,7 +220,7 @@ extern const char DAT_00e459d4[];
 extern RegistryMethods DAT_011693b0;
 int __cdecl hkString_strCmp(const char*, const char*);
 // pdb: `anonymous namespace'::updateConstraintInstance300 | hkClassUpdate.obj | fnv360_0822_retail, caller_sim, medium
-static __declspec(noinline) void FUN_00e04cc0(TraverseNode* node, VisitMap* visited)
+static void FUN_00e04cc0(TraverseNode* node, VisitMap* visited)
 {
     void* nodePtr = node;
     MapMethods* map = (MapMethods*)visited;

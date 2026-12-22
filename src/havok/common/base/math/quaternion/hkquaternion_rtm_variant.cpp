@@ -16,7 +16,7 @@ class FUN_005611c0_t
 };
 static float g_sink2550;
 extern "C" double cb2550_clobber(double x);
-static __declspec(noinline) void FUN_00cb2550(FUN_005611c0_t* obj, float* pts)
+static void FUN_00cb2550(FUN_005611c0_t* obj, float* pts)
 {
     float s = pts[0] * pts[1];
     s = (float)cb2550_clobber(s);
@@ -96,7 +96,7 @@ struct LFrame
 {
     float unk04;
     float x;
-    volatile float s;
+    float s;
 };
 // @f3 0x009240d0 (community match, verified in this file)
 #include <math.h>

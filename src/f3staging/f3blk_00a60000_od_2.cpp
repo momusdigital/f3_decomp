@@ -1849,7 +1849,7 @@ __forceinline void SetPlane(Vec4& plane,float x,float y,float z,float w)
 
 // pdb: hkpUserConvexRadiusBuilder::registerUserConvexRadiusDisplayBuilder | hkpConvexRadiusBuilder.obj | fnv360_0822_debug, objrun, low, conflict (bridge: _addBoundingPlanes)
 // pdb params: f, type
-static __declspec(noinline) void FUN_00a68e30(Shape* shape,Array<Vec4>* planes,float tolerance)
+static void FUN_00a68e30(Shape* shape,Array<Vec4>* planes,float tolerance)
 {
     Aabb bounds;
     shape->GetAabb(g2403::DAT_010f3370,tolerance,bounds);
@@ -1865,7 +1865,7 @@ static __declspec(noinline) void FUN_00a68e30(Shape* shape,Array<Vec4>* planes,f
 
 volatile Shape* g_shape00a68e30;
 volatile Array<Vec4>* g_planes00a68e30;
-volatile float g_tolerance00a68e30;
+float g_tolerance00a68e30;
 void FUN_00a68e30_caller()
 {
     FUN_00a68e30((Shape*)g_shape00a68e30,(Array<Vec4>*)g_planes00a68e30,g_tolerance00a68e30);

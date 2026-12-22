@@ -140,7 +140,7 @@ typedef __m128 Vec4;
 extern volatile unsigned int DAT_0126fd98;
 struct StringHeader
 {
-    volatile long refs;
+    long refs;
     unsigned int length;
 };
 extern StringHeader* DAT_0109b220;
@@ -1121,7 +1121,7 @@ class hkQuaternionCB3
     {
         m_vec.m_vComponents = position_cb3::_mm_xor_ps(DAT_010c4c00, q.m_vec.m_vComponents);
     }
-    __declspec(noinline) void SetProduct(const hkQuaternionCB3& q0, const hkQuaternionCB3& q1)
+    void SetProduct(const hkQuaternionCB3& q0, const hkQuaternionCB3& q1)
     {
         __m128 a = q0.m_vec.m_vComponents;
         __m128 b = q1.m_vec.m_vComponents;

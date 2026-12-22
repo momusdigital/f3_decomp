@@ -2290,7 +2290,7 @@ public:
     virtual void Slot08();
     virtual void Slot0c();
     virtual int GetType();
-    volatile long refCount04;
+    long refCount04;
     unsigned unk08;
     unsigned unk0c;
     unsigned unk10;
@@ -2337,7 +2337,7 @@ public:
 };
 struct FUN_007434e0 {
     unsigned unk00, unk04, unk08, unk0c, unk10, unk14;
-    volatile long refCount18;
+    long refCount18;
     FUN_007434e0() throw();
     static void* operator new(unsigned size) throw() { return FUN_0089eb90(size); }
 };
@@ -4407,7 +4407,7 @@ extern void* __cdecl FUN_0089eb90(unsigned bytes);
 struct RefObj {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long rc;
+    long rc;
 };
 struct Owned { virtual void Destroy(bool del); };
 struct Resource {
@@ -6836,7 +6836,6 @@ void Owner340::FUN_007d3910(int mode){if(state!=mode){if(mode==0&&state==4&&FUN_
 
 // @f3 0x007d2e90 (community match, verified in this file)
 #include <math.h>
-#pragma intrinsic(sqrt)
 namespace f3m_007d2e90 {
 namespace Length343{struct Vector343{float x,y,z;};extern Vector343 DAT_0108ec68;struct Actor343{
 virtual void v0();
@@ -10936,14 +10935,13 @@ void Cls::FUN_007db060(NiStreamM& stream)
 
 // @f3 0x007cf2a0 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 extern int g_7cf2a0;
 namespace f3m_007cf2a0 {
 
 struct Ref7cf2a0 {
     virtual void unused();
     virtual void FUN_release();
-    volatile long refCount;
+    long refCount;
 };
 
 struct Mark7cf2a0 {
@@ -11956,7 +11954,7 @@ int f54;
 int f58;
 float f5c;
 int f60;
-__declspec(noinline) void FUN_007c2870(); };
+void FUN_007c2870(); };
 void StateB7c4350::FUN_007c2870(){ f00=f04=f08=0; f0c=0x49; f10=-1; f14=f18=f1c=f20=f24=f28=f2c=0.0f; f30=0; f34=0.0f; f38=DAT_0108ec68; f3c=DAT_0108ec6c; f40=DAT_0108ec70; f44=DAT_0108ec68; f48=DAT_0108ec6c; f4c=DAT_0108ec70; f50=f54=f58=f60=0; f5c=0.0f; }
 void __cdecl FUN_007c4280(StateB7c4350*,ObjectB7c4350*);
 // pdb: HitData::PredictVATSCommandHealthDamage | HitData.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: hkPrismaticConstraintCinfo::SetInBodySpace)
@@ -12128,7 +12126,7 @@ void Owner::FUN_007c73e0(int unused){if(type && id!=-1 && object){short actual=F
 namespace helper7c {
 extern int DAT_0108ec68,DAT_0108ec6c,DAT_0108ec70;
 struct Owner {int unk00,unk04,unk08,unk0C,unk10;float unk14,unk18,unk1C,unk20,unk24,unk28,unk2C;int unk30;float unk34;int unk38,unk3C,unk40,unk44,unk48,unk4C,unk50,unk54,unk58;float unk5C;int unk60;
- __declspec(noinline) void FUN_007c2870();Owner* FUN_007c3280();};
+ void FUN_007c2870();Owner* FUN_007c3280();};
 void Owner::FUN_007c2870(){unk14=0;unk00=0;unk18=0;unk04=0;unk1C=0;unk08=0;unk20=0;unk0C=0x49;unk24=0;unk10=-1;unk28=0;unk2C=0;unk38=DAT_0108ec68;unk3C=DAT_0108ec6c;unk40=DAT_0108ec70;unk44=DAT_0108ec68;unk48=DAT_0108ec6c;unk4C=DAT_0108ec70;unk34=0;unk5C=0;unk30=0;unk50=0;unk54=0;unk58=0;unk60=0;}
 Owner* Owner::FUN_007c3280(){FUN_007c2870();return this;}
 }
@@ -13751,7 +13749,7 @@ public:
     virtual void DeleteThis();
     void IncRefCount() { InterlockedIncrement(&m_iRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_iRefCount) == 0) DeleteThis(); }
-    volatile long m_iRefCount;
+    long m_iRefCount;
 };
 
 class BB5F0C0Visitor
@@ -15086,7 +15084,7 @@ namespace f3m_007dfab0 {
 struct RefBase {
     virtual void v000();
     virtual void DeleteThis();
-    volatile long refCount04;
+    long refCount04;
 };
 
 struct RefPointer {
@@ -15104,7 +15102,7 @@ struct RefPointer {
 struct ResInner {
     virtual void v000();
     virtual void DeleteThis();
-    volatile long refCount04;
+    long refCount04;
 };
 
 struct ResObject {
@@ -22867,7 +22865,7 @@ struct RefObject
 {
     virtual void Slot00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 struct Resource
@@ -24830,7 +24828,7 @@ struct Xform
 };
 
 // NiMatrix3::operator* (header inline compiled out of line).
-__declspec(noinline) V9 V9::FUN_00424020(const V9& b) const
+V9 V9::FUN_00424020(const V9& b) const
 {
     V9 r;
     r.m00 = m00 * b.m00 + m01 * b.m10 + m02 * b.m20;
@@ -24846,7 +24844,7 @@ __declspec(noinline) V9 V9::FUN_00424020(const V9& b) const
 }
 
 // NiTransform::operator* (header inline compiled out of line).
-__declspec(noinline) Xform Xform::FUN_0056fe20(const Xform& b) const
+Xform Xform::FUN_0056fe20(const Xform& b) const
 {
     Xform r;
     r.scale = scale * b.scale;
@@ -24856,7 +24854,7 @@ __declspec(noinline) Xform Xform::FUN_0056fe20(const Xform& b) const
 }
 
 // NiTransform::Invert.
-__declspec(noinline) void Xform::FUN_006f4280(Xform& out) const
+void Xform::FUN_006f4280(Xform& out) const
 {
     rot.NiMatrix3_Inverse(out.rot);
     out.scale = 1.0f / scale;
@@ -24864,13 +24862,13 @@ __declspec(noinline) void Xform::FUN_006f4280(Xform& out) const
 }
 
 // NiTransform::operator*(const NiPoint3&).
-__declspec(noinline) V Xform::FUN_004bbdf0(const V& p) const
+V Xform::FUN_004bbdf0(const V& p) const
 {
     return pos + scale * (rot * p);
 }
 
 // NiPoint3::Unitize.
-__declspec(noinline) void V::FUN_00468d00()
+void V::FUN_00468d00()
 {
     float len = NiSqrt(x * x + y * y + z * z);
     if (len > 1e-06f)
@@ -25005,7 +25003,7 @@ struct __declspec(align(16)) Rec
     Rec* FUN_005bec70(const Rec* r);
 };
 
-__declspec(noinline) Rec* Rec::FUN_005bec70(const Rec* r)
+Rec* Rec::FUN_005bec70(const Rec* r)
 {
     unk00 = r->unk00;
     unk04 = r->unk04;
@@ -29573,7 +29571,7 @@ FUN_007d87e0::FUN_007d87e0()
 // @f3 0x007db5c0 (community match, verified in this file)
 namespace f3m_007db5c0 {
 namespace Small544 {
-struct Ref {virtual void Slot0();virtual void Destroy();volatile long count;};
+struct Ref {virtual void Slot0();virtual void Destroy();long count;};
 struct Object {unsigned unk00,unk04,unk08,unk0c;Ref ref;};
 struct Pointer {Object* value;Pointer():value(0){}~Pointer(){if(value){Ref* ref=&value->ref;if(::InterlockedDecrement(&ref->count)==0)ref->Destroy();}}};
 struct Owner {void FUN_007dab90(Pointer*);bool FUN_007db110(Pointer*);bool FUN_007db5c0();};
@@ -30699,7 +30697,6 @@ bool ProjItem::FUN_007c4ea0(void* first,void* second,void* third,Body* body,unsi
 // @f3 0x007c6800 (community match, verified in this file)
 #include <intrin.h>
 #include <math.h>
-#pragma intrinsic(fabs)
 
 namespace f3m_007c6800 {
 
@@ -30807,7 +30804,7 @@ extern NiPoint3 DAT_0108ec68;
 struct RefObj {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long rc;
+    long rc;
 };
 
 struct Resource {
@@ -30927,7 +30924,6 @@ FUN_007df2a0::FUN_007df2a0(int arg0)
 
 // @f3 0x007df970 (community match, verified in this file)
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -30939,7 +30935,7 @@ extern void* __cdecl FUN_0089eb90(unsigned bytes);
 struct RefObj {
     virtual void Slot00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 static __forceinline void ReleaseRef(RefObj* p)
@@ -32791,7 +32787,7 @@ struct NiPoint3 { float x, y, z; };
 struct RefObject {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 struct TargetRef {
@@ -34355,7 +34351,7 @@ struct ActorCause
     unsigned int m_0c;
     unsigned int m_10;
     unsigned int m_14;
-    volatile long m_18;
+    long m_18;
     void IncRef() { InterlockedIncrement(&m_18); }
     void FUN_005a22f0();
 };
@@ -34427,7 +34423,7 @@ struct ImpactList
 };
 // The list's add-to-tail member (a template instance the original could see), ported in full so the compiler
 // knows the item reference does not escape.
-__declspec(noinline) void ImpactList::FUN_0061c430(Impact*& arItem)
+void ImpactList::FUN_0061c430(Impact*& arItem)
 {
     if (!arItem)
         return;
@@ -34880,7 +34876,7 @@ namespace f3m_007dee10 {
 struct GraphObject
 {
     void* vtable;
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 struct GO
@@ -36126,7 +36122,6 @@ FUN_007daa40::FUN_007daa40(Source* src, float v, int n)
         a = src->seg;
         b = src->seg;
         unk38 = src->unk10;
-        _ReadWriteBarrier();
         if (src->Flag1())
             value = -value;
     }
@@ -36322,7 +36317,7 @@ struct Shot
     static void* operator new(unsigned int size) { return DAT_01090a78.FUN_0086b930(size); }
     static void operator delete(void* p) { DAT_01090a78.FUN_0086ba60(p); }
     char pad00[0x60];
-    volatile long refCount;
+    long refCount;
 };
 
 struct ShotPtr
@@ -37842,7 +37837,7 @@ void* __cdecl FUN_0089eb90(unsigned int size);
 struct SceneRef {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
     int unk08;
     int unk0C;
     int unk10;
@@ -38334,7 +38329,7 @@ struct EntryList {
 struct RefBase {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long m_iRefCount;
+    long m_iRefCount;
     void IncRefCount() { InterlockedIncrement(&m_iRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_iRefCount) == 0) DeleteThis(); }
 };
@@ -43590,12 +43585,12 @@ NiPoint3 __cdecl FUN_00475320(const NiPoint3& kPt, const NiMatrix3& kMat);
 float __cdecl FUN_00401e20(float fA, float fB);
 float __cdecl FUN_0090d870(float fA, float fB);
 
-__declspec(noinline) float NiPoint3::FUN_00432bd0() const
+float NiPoint3::FUN_00432bd0() const
 {
     return sqrt(x * x + y * y + z * z);
 }
 
-__declspec(noinline) void NiPoint3::FUN_00468d00()
+void NiPoint3::FUN_00468d00()
 {
     float fLength = sqrt(x * x + y * y + z * z);
     if (fLength > 1e-06f)
@@ -43613,7 +43608,7 @@ __declspec(noinline) void NiPoint3::FUN_00468d00()
     }
 }
 
-__declspec(noinline) NiPoint3 __cdecl FUN_00475320(const NiPoint3& kPt, const NiMatrix3& kMat)
+NiPoint3 __cdecl FUN_00475320(const NiPoint3& kPt, const NiMatrix3& kMat)
 {
     return NiPoint3(kMat.m_pEntry[0][0] * kPt.x + kMat.m_pEntry[1][0] * kPt.y + kMat.m_pEntry[2][0] * kPt.z,
                     kMat.m_pEntry[0][1] * kPt.x + kMat.m_pEntry[1][1] * kPt.y + kMat.m_pEntry[2][1] * kPt.z,
@@ -48538,7 +48533,7 @@ void MoveProcedure::FUN_007db650()
 namespace f3m_007dab90 {
 typedef n7d9f60::Actor Actor;
 typedef n7d9f60::NiPoint3 NiPoint3;
-struct Ref { virtual void Slot0(); virtual void Destroy(); volatile long count; };
+struct Ref { virtual void Slot0(); virtual void Destroy(); long count; };
 struct Object { unsigned unk00, unk04, unk08, unk0c; Ref ref; };
 struct Pointer {
     Object* value;
@@ -49084,7 +49079,7 @@ class RefObject {
 public:
     virtual void Reserved();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
 };
 struct RefPtr {
     RefObject* value;
@@ -51840,7 +51835,7 @@ __forceinline ImpPoint NegativeRotation() {return ImpPoint(-rotX,-rotY,-rotZ);}
 void FUN_007cce80(ImpTarget*,ImpPoint*,ImpPoint*,int,int);
 };
 
-__declspec(noinline) void ImpPoint::FUN_00468d00() {
+void ImpPoint::FUN_00468d00() {
     float fLength = (float)sqrt(x * x + y * y + z * z);
     if (fLength > 1e-06f) {
         float fRecip = 1.0f / fLength;
@@ -51853,10 +51848,10 @@ __declspec(noinline) void ImpPoint::FUN_00468d00() {
         z = 0.0f;
     }
 }
-__declspec(noinline) float ImpPoint::FUN_00475250(const ImpPoint& pt) {
+float ImpPoint::FUN_00475250(const ImpPoint& pt) {
     return x * pt.x + y * pt.y + z * pt.z;
 }
-__declspec(noinline) ImpPoint __cdecl FUN_00468cd0(float fScalar, const ImpPoint& pt) {
+ImpPoint __cdecl FUN_00468cd0(float fScalar, const ImpPoint& pt) {
     return ImpPoint(fScalar * pt.x, fScalar * pt.y, fScalar * pt.z);
 }
 
@@ -55715,7 +55710,7 @@ struct Vec {
     Vec() {}
     Vec(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec operator-(const Vec& other) const { return Vec(x - other.x, y - other.y, z - other.z); }
-    __declspec(noinline) float FUN_0046c090() const { return x * x + y * y + z * z; }
+    float FUN_0046c090() const { return x * x + y * y + z * z; }
 };
 
 struct WorldLocation {
@@ -55768,12 +55763,12 @@ struct Graph {
 struct GraphPtr {
     Graph* ptr;
     // 0045c640
-    __declspec(noinline) GraphPtr(Graph* p) : ptr(p) {
+    GraphPtr(Graph* p) : ptr(p) {
         if (p)
             InterlockedIncrement(&p->refs);
     }
     // 00424aa0
-    __declspec(noinline) ~GraphPtr() {
+    ~GraphPtr() {
         Graph* held = ptr;
         if (held && !InterlockedDecrement(&held->refs))
             held->Release();
@@ -55817,7 +55812,7 @@ struct LOSRequest : RequestData {
     float searchDistance;
     LOSRequest();       // 00603140
     ~LOSRequest();      // 006031c0
-    __declspec(noinline) void FUN_007dc450(const GraphPtr& other) {
+    void FUN_007dc450(const GraphPtr& other) {
         Graph* old = graph;
         if (old != other.ptr) {
             if (old && !InterlockedDecrement(&old->refs)) old->Release();

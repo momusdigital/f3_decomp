@@ -540,7 +540,7 @@ struct __declspec(align(16)) hkEntry8b0
 
 struct BatchCollision : S_00d9e2b0
 {
-    __declspec(noinline) S_00d9e2b0_Bool Equals(const BatchCollision& other) const;
+    S_00d9e2b0_Bool Equals(const BatchCollision& other) const;
 };
 struct BatchHeap
 {

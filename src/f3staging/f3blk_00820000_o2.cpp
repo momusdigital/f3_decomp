@@ -44,7 +44,7 @@ struct Obj {
     virtual void Unknown84();
     virtual void Unknown88();
     virtual int GetIndex();
-    volatile long references;
+    long references;
 };
 struct Ptr {
     Obj* value;
@@ -742,7 +742,7 @@ struct Ref {
     ~Ref() throw() { if(value && !InterlockedDecrement(&value->references)) value->Dispose(); }
 };
 struct ObjectArray { int unk00; Object** data; unsigned int size; unsigned int used, count;
- __declspec(noinline) void FUN_0082b0b0(unsigned int i,const Ref& value) throw();
+ void FUN_0082b0b0(unsigned int i,const Ref& value) throw();
 };
 void ObjectArray::FUN_0082b0b0(unsigned int i,const Ref& value) throw(){
  if(i>=used){used=i+1;if(value.value)++count;}

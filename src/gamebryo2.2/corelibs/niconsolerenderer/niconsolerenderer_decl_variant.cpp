@@ -12,7 +12,7 @@ public:
  virtual ~GraphicsRenderer() throw();
  GraphicsRenderer() throw();
  unsigned int pad[7]; unsigned int count; unsigned int pad24; RendererPacketEntry** entries;
- __declspec(noinline) bool HasPendingPackets();
+ bool HasPendingPackets();
  static const char* GetD3DFormatName(_D3DFORMAT);
  char unk02C[0x5e0-0x2c];
  unsigned int unk5E0;
@@ -15557,7 +15557,7 @@ unsigned int unk8b4; State* unk8b8; void DrawMesh(Mesh*,unsigned int,unsigned in
 // This implementation incorporates earlier contributors' hash-map identification (2026-10-25).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); volatile long referenceCount; };
+struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); long referenceCount; };
 struct ReferencePtr {
     ReferenceObject* object;
     ReferencePtr(const ReferencePtr& other) : object(other.object) {

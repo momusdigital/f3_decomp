@@ -465,7 +465,7 @@ public:
  __forceinline ScalarV4() {}
  __forceinline ScalarV4(const ScalarV4& o) { x=o.x; y=o.y; z=o.z; w=o.w; }
  __forceinline void operator=(const ScalarV4& o) { x=o.x; y=o.y; z=o.z; w=o.w; }
- __declspec(noinline) void __thiscall FUN_008db720(const ScalarV4*,const ScalarV4*);
+ void __thiscall FUN_008db720(const ScalarV4*,const ScalarV4*);
 };
 struct ScalarNode : RefObject {
 int unk008;
@@ -569,7 +569,7 @@ __forceinline void RefObject::FUN_00c905b0() const {
  RefObject* self=const_cast<RefObject*>(this);
  if(self->sizeFlags) { --reinterpret_cast<short&>(self->refs); if(!self->refs) delete self; }
 }
-__declspec(noinline) void ScalarV4::FUN_008db720(const ScalarV4* a,const ScalarV4* b) {
+void ScalarV4::FUN_008db720(const ScalarV4* a,const ScalarV4* b) {
  float crossY=a->x*b->z-b->x*a->z;
  float crossZ=a->y*b->x-b->y*a->x;
  x=b->y*a->z-a->y*b->z;

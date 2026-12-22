@@ -454,7 +454,7 @@ struct NameArg
     const char* unk00;
 };
 // @fnv 0x00e0cb80
-volatile int g_in_name;
+int g_in_name;
 RecBox* volatile g_in_box;
 void* volatile g_out;
 void* volatile g_out2;
@@ -594,7 +594,7 @@ struct AggObj
     void ClearItems();
 };
 int __cdecl ext_init(int, const char*, int);
-__declspec(noinline) AggObj* AggObj::FUN_00e0d000(int a, const char* name, int b)
+AggObj* AggObj::FUN_00e0d000(int a, const char* name, int b)
 {
     unk00 = ext_init(a, name, b);
     return this;
@@ -910,7 +910,7 @@ void __cdecl FUN_00e0f880(FUN_00e0d000*, ReportMap*);
 // @fnv 0x00e0fc50
 volatile FUN_00e0d000* reportRoot;
 void* volatile reportStream;
-volatile float reportThreshold;
+float reportThreshold;
 
 namespace fnv_00e0d000 {
 struct AudioAllocator
@@ -930,7 +930,6 @@ struct AudioHolder
     AudioAllocator* m_pAllocator;
 };
 
-extern "C" void _ReadWriteBarrier(void);
 AudioHolder* __cdecl FUN_00c85750() throw();
 void __cdecl ResizeAudioStream(int aiHeap, void* apList, int aiGrow);
 
@@ -996,7 +995,6 @@ FUN_00e0d000_cls* FUN_00e0d000_cls::FUN_00e0d000(OwnerNode* apOwner, int aiA, in
             ResizeAudioStream(holder->m_i10, list, 4);
         }
         void** slot = list->m_ppItems + list->m_iArrayLength;
-        _ReadWriteBarrier();
         *slot = this;
         list->m_iArrayLength++;
     }
@@ -1166,7 +1164,7 @@ static __forceinline void S00e0e4e0_push(S00e0e4e0_PArr* out, void* v)
     out->m_iElementCount++;
 }
 
-__declspec(noinline) int __cdecl FUN_00e0da00(int row, int col, const S00e0e4e0_NodeArr& nodes, int height, float range,
+int __cdecl FUN_00e0da00(int row, int col, const S00e0e4e0_NodeArr& nodes, int height, float range,
                                              float value, S00e0e4e0_Info* info);
 
 __declspec(nothrow) S_e0ce00_Router* __cdecl FUN_00c85750();
@@ -1363,7 +1361,7 @@ S_00c85750_Result* FUN_00c85750();
 
 }  // namespace fnv_00e10930
 
-__declspec(noinline) E0CC40Node* __cdecl FindNodeAtTime(E0CC40Node*, E0CC40Node*, double, int);
+E0CC40Node* __cdecl FindNodeAtTime(E0CC40Node*, E0CC40Node*, double, int);
 
 template <class T> __forceinline void copyFrameTicks(T* dst, int count, const T& value)
 {
@@ -1417,7 +1415,6 @@ template <class T> struct FrameTickArray : FrameTickArrayBase<T>
     }
 };
 
-#pragma optimize("", on)
 
 namespace NodeTickSupport {
 
@@ -1545,7 +1542,7 @@ struct StreamLayout {
 
 StreamNode* __cdecl FindStreamNodeAtTime(StreamNode* root, StreamNode* hint, double time, int axis);
 
-static __declspec(noinline) void SampleStreamNodes(
+static void SampleStreamNodes(
     float start, float step, int axis, StreamNode* node, int count, FrameNodeArray<StreamNode*>* out)
 {
     StreamNode* first = node->m_children[0];
@@ -1604,7 +1601,7 @@ struct TempArray {
 };
 
 // pdb: getNodeSampledAtTick | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_seq, medium
-static __declspec(noinline) int __cdecl FUN_00a8d480(
+static int __cdecl FUN_00a8d480(
     StreamInfo* info, int row, int col, const StreamNodeList& nodes, int height, float range, float value)
 {
     float step = range / height;

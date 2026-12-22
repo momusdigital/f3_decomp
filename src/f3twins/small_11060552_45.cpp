@@ -17,7 +17,7 @@ int FUN_00921850(int, int, int, int);
 extern int DAT_01169804;
 
 // pdb: `dynamic initializer for 'HK_SHAPE_DISPLAY_VIEWER_DEFAULT_FIXED_OBJECT_COLOR'' | hkpShapeDisplayViewer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-__declspec(noinline) void FUN_00d7e4d0()
+void FUN_00d7e4d0()
 {
     DAT_01169804 = FUN_00921850(0x78, 0x78, 0x78, 0xff);
 }

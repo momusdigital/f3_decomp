@@ -589,13 +589,11 @@ struct MonitorCommand
     unsigned int time0, time1;
     void setTime()
     {
-        _ReadWriteBarrier();
         volatile unsigned int uiTicks = (unsigned int)__rdtsc();
         time0 = uiTicks;
     }
     void setTime(volatile unsigned int& slot)
     {
-        _ReadWriteBarrier();
         slot = (unsigned int)__rdtsc();
         time0 = slot;
     }
@@ -958,7 +956,7 @@ __forceinline void MonitorEvent(const char* name, volatile unsigned int& tick) {
 void S00d667b0_Viewer::FUN_00d667b0(PhantomWorld* world) {
     using namespace ns_009f3640;
     NativePhantomWorld* nativeWorld = reinterpret_cast<NativePhantomWorld*>(world);
-    volatile unsigned int ticks;
+    unsigned int ticks;
     MonitorEvent(DAT_00e80e44, ticks);
     {
         HeapArray<FUN_00a66ff0> boxes;

@@ -883,7 +883,7 @@ class BSRefCountedSI
   public:
     virtual ~BSRefCountedSI();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -2167,7 +2167,7 @@ struct BSRefCountedStub
 {
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 
     void IncRefCount()
     {
@@ -2364,7 +2364,7 @@ struct BSIntrusiveRefCounted_af7
 {
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long BackgroundTask;
+    long BackgroundTask;
     void IncRefCount()
     {
         InterlockedIncrement(&BackgroundTask);
@@ -3378,7 +3378,7 @@ class NiRefObject
         if (InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 
 class MyArchiveFile : public BSFile, public NiRefObject
@@ -4585,7 +4585,7 @@ class NiRefObject
   public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     void IncRefCount()
     {
@@ -4867,7 +4867,7 @@ struct ArchiveRefBlock
 {
     virtual void Unknown();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
     void Acquire()
     {
         InterlockedIncrement(&count);

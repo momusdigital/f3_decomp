@@ -1313,9 +1313,9 @@ struct FUN_00a5aa20_cls : ObjBase
     int m_18;
     Child* volatile m_1c;
     int m_20;
-    volatile int m_24;
+    int m_24;
     volatile int m_28;
-    volatile int m_2c;
+    int m_2c;
     int m_30;
     Sub34 m_34;
     Sub34 m_68;
@@ -1621,7 +1621,7 @@ struct LoadedRef
     virtual void Slot37();
     virtual void Slot38();
     virtual void ReadVersion(unsigned int, int);
-    volatile long count;
+    long count;
 };
 struct LoadedPtr
 {
@@ -2863,7 +2863,7 @@ struct WorkerProperty
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 struct WorkerPointer
 {

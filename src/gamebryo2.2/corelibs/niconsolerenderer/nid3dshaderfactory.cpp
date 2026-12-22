@@ -543,7 +543,7 @@ struct MapValueObject
 {
     virtual void vf0();
     virtual void vf1();
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
 };
 
 struct MapItemNode
@@ -1012,7 +1012,7 @@ struct ReferenceObject_92c40
 {
     virtual void Reserved();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct LibraryMap_92c40
 {
@@ -1531,7 +1531,7 @@ class ShaderMaterialCache : public NiMemObject
     {
         CopyColorIfChanged(material);
     }
-    __declspec(noinline) bool CopyColorIfChanged(ShaderMaterialSource* material);
+    bool CopyColorIfChanged(ShaderMaterialSource* material);
 };
 
 bool ShaderMaterialCache::CopyColorIfChanged(ShaderMaterialSource* material)

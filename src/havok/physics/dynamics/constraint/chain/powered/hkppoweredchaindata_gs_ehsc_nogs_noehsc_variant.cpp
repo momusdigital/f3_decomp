@@ -274,7 +274,7 @@ struct Entity
     Transform transform;
 };
 // Quaternion error, with sign chosen for the shortest arc.
-static __declspec(noinline) void FUN_00e3b680(const Vector& b, const Vector& a, Vector& out)
+static void FUN_00e3b680(const Vector& b, const Vector& a, Vector& out)
 {
     __m128 av = a.simd, bv = b.simd;
     __m128 cross = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(bv, bv, 0xc9), _mm_shuffle_ps(av, av, 0xd2)),
@@ -518,7 +518,7 @@ __forceinline F3ConstraintInfo& getF3Info(const hkpPoweredChainData& chain, unsi
 {
     return reinterpret_cast<F3ConstraintInfo*>(chain.m_pConstraintInfo.m_data)[i];
 }
-static __declspec(noinline) void FUN_00a71350(const F3ChainQuaternion& b, const F3ChainQuaternion& a, F3ChainQuaternion& out)
+static void FUN_00a71350(const F3ChainQuaternion& b, const F3ChainQuaternion& a, F3ChainQuaternion& out)
 {
     float cx=b.y*a.z-b.z*a.y;
     float cy=b.z*a.x-b.x*a.z;

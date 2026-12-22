@@ -710,7 +710,7 @@ struct MemberInfo
         return subtype;
     }
 };
-static __declspec(noinline) void* FUN_00ddb450(void* address, const List<unsigned short>& path, int depth, int kind,
+static void* FUN_00ddb450(void* address, const List<unsigned short>& path, int depth, int kind,
                                                int subtype, const MemberInfo* field)
 {
     switch (kind)

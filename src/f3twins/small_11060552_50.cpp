@@ -128,7 +128,7 @@ extern char DAT_01067b4e;
 extern char DAT_01177d70;
 
 // pdb: `dynamic initializer for 'VolumetricFogShader::bUseSinglePass'' | VolumetricFogShader.obj | fnv360_0822_retail, objrun_open, low
-__declspec(noinline) void FUN_00d85050()
+void FUN_00d85050()
 {
     DAT_01177d70 = DAT_01067b4e;
 }

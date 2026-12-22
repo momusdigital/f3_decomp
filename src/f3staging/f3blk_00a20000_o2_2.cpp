@@ -21,7 +21,7 @@ struct __declspec(align(16)) Vec4
 
 // pdb: hkpGsk::checkTriangleBoundaries | hkpGsk.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: findClosestTriangleBackup)
 // pdb params: a, b, checkSupport
-static __declspec(noinline) int FUN_00a2ec80(const Vec4* av, const Vec4* ap, float* ad)
+static int FUN_00a2ec80(const Vec4* av, const Vec4* ap, float* ad)
 {
     for (int i = 0; i < 3; i++)
     {
@@ -168,7 +168,7 @@ private:
     } m_rules;
 };
 
-static __declspec(noinline) void FUN_00a292e0(const hkStringMap<hkClass*>& classes)
+static void FUN_00a292e0(const hkStringMap<hkClass*>& classes)
 {
     hkStructureLayout layout;
     hkPointerMap<const hkClass*, int> done;

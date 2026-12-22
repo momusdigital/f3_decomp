@@ -1210,7 +1210,7 @@ void __cdecl ReverseBytesInGroupsOfFour(unsigned char* p);
 // pdb: hkpSaveContactPointsEndianUtil::swapEndianType | hkpSaveContactPointsEndianUtil.obj | tesv_win, hash, low
 void __cdecl SwapHeaderBytesAndAdvance(unsigned char* pBuffer)
 {
-    volatile unsigned char* vp = (volatile unsigned char*)pBuffer;
+    volatile unsigned char* vp = (unsigned char*)pBuffer;
     unsigned char a = pBuffer[0x1b];
     unsigned char b = pBuffer[0x18];
     vp[0x18] = a;
@@ -1299,7 +1299,7 @@ void __cdecl FUN_00e05fe0(unsigned char* pBuffer)
     {
         unsigned char hi = pBuffer[i * 2 + 1];
         unsigned char lo = pBuffer[i * 2];
-        ((volatile unsigned char*)pBuffer)[i * 2] = hi;
+        ((unsigned char*)pBuffer)[i * 2] = hi;
         ((volatile unsigned char*)pBuffer)[i * 2 + 1] = lo;
     }
 }
@@ -4246,7 +4246,6 @@ struct SpawnedDerived : SpawnedPrimaryBase, SpawnedSecondaryBase
 SpawnedDerived::SpawnedDerived()
 {}
 
-extern "C" void _ReadWriteBarrier();
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];
@@ -4560,7 +4559,6 @@ template <class T> struct PoolList : PoolBase
     }
 };
 
-extern "C" void _ReadWriteBarrier();
 
 struct ScalarQ
 {
@@ -4595,7 +4593,6 @@ struct VectorQ
     }
     ScalarQ componentAt(int component) const
     {
-        _ReadWriteBarrier();
         switch (component)
         {
         case 0:

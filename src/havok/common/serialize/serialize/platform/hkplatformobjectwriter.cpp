@@ -459,7 +459,7 @@ FUN_00e02e40::FUN_00e02e40()
 
 struct E02A80LayoutView : OffsetView
 {
-    __declspec(noinline) char* FUN_00e02a70();
+    char* FUN_00e02a70();
 };
 
 __declspec(noinline) char* E02A80LayoutView::FUN_00e02a70()

@@ -116,7 +116,7 @@ struct CE50Body
     }
 };
 // Diagnostic hypothesis: box mass-property helper implementations.
-__declspec(noinline) void __cdecl FUN_00cebaf0(const float* radii, float mass, CE50Body* result)
+void __cdecl FUN_00cebaf0(const float* radii, float mass, CE50Body* result)
 {
     _mm_store_ps(&result->center.x, _mm_setzero_ps());
     result->mass = mass;
@@ -126,7 +126,7 @@ __declspec(noinline) void __cdecl FUN_00cebaf0(const float* radii, float mass, C
     result->inertia.row1.y = scale * (radii[0] * radii[0] + radii[2] * radii[2]);
     result->inertia.row2.z = scale * (radii[0] * radii[0] + radii[1] * radii[1]);
 }
-static __declspec(noinline) void FUN_00cebfd0(CE50Body* body, float scale)
+static void FUN_00cebfd0(CE50Body* body, float scale)
 {
     body->mass *= scale;
     body->inertia.row0.x *= scale;
@@ -283,7 +283,7 @@ struct OutBlock
     float m20, m21, m22, m23;
 };
 
-__declspec(noinline) __int64 __cdecl FUN_00cebaf0(float* source, float value, void* dest)
+__int64 __cdecl FUN_00cebaf0(float* source, float value, void* dest)
 {
     if (value <= 0.0f)
         return 1;
@@ -416,7 +416,7 @@ struct S00cf0690_Mass
     S00cf0690_Vec center;
     S00cf0690_Vec row0, row1, row2;
 };
-static __declspec(noinline) void FUN_00cebfd0(S00cf0690_Mass* p, float density)
+static void FUN_00cebfd0(S00cf0690_Mass* p, float density)
 {
     float newMass = density * p->volume;
     float k = newMass / p->mass;

@@ -277,7 +277,7 @@ struct D85Ctn {
     void** entries;
     unsigned short count;
 };
-static __declspec(noinline) D85Ctn* FUN_00d85d40(D85Ctn* c) {
+static D85Ctn* FUN_00d85d40(D85Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -446,7 +446,7 @@ struct D90Ctn {
     void** entries;
     unsigned short count;
 };
-static __declspec(noinline) D90Ctn* FUN_00d85d40(D90Ctn* c) {
+static D90Ctn* FUN_00d85d40(D90Ctn* c) {
     for (int i = c->count - 1; i >= 0; --i) {
         if (c->entries[i] != 0) continue;
         c->count -= 1;
@@ -469,7 +469,6 @@ static __forceinline void hkTimer(const char* name, volatile unsigned int& t)
     if (s->m_cur < s->m_kRayEnd) {
         hkTimerCommand* c = (hkTimerCommand*)s->m_cur;
         c->m_pCommandName = name;
-        _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
         c->m_ticks = t;
         s->m_cur = (char*)(c + 1);
@@ -1271,7 +1270,6 @@ static __forceinline void S00d94a80_Process(Arg0* a1, Arg2* p)
     int* c0 = desc->c0;
     base.unk94 = mon;
     bool flag = ((S00d94a80_A2*)p)->unk28 != 0 && desc->unk00 != 0;
-    _ReadWriteBarrier();
 
     
     int* cursor = c0;
@@ -1329,7 +1327,7 @@ struct TextD86 : StringBuf {
     void FUN_00d61c10(const char*) throw();
 };
 extern "C" void __cdecl FUN_00d61d00(TextD86*, const char*, ...);
-static __declspec(noinline) unsigned char FUN_00d868b0(int t) {
+static unsigned char FUN_00d868b0(int t) {
     return (t >= 0 && (t < 20 || t == 28 || t == 30 || t == 29 || t == 32 || t == 33)) ? 1 : 0;
 }
 struct MemberD86 {
@@ -1430,6 +1428,6 @@ extern "C" int __fastcall FUN_00d86ec0(MemberD86* self, void*, char* output, int
 }volatile int type93,extent93;
 Text93* volatile text93;
 
-volatile int d86_type;
+int d86_type;
 TextD86* volatile d86_text;
-volatile int d86_extent;
+int d86_extent;

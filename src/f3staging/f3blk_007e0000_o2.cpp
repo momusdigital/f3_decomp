@@ -2663,7 +2663,7 @@ class QRefObj {
 public:
     virtual void r00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     int unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     int unk28;
     QPt3 FUN_00605920(float a, float b);
@@ -6781,7 +6781,7 @@ void Owner7f25a0::FUN_007f25a0(void* arg)
 
 // @f3 0x007fa220 (community match, verified in this file)
 namespace task1108 {
-static __declspec(noinline) unsigned int FUN_007f9990(unsigned int value)
+static unsigned int FUN_007f9990(unsigned int value)
 {
     if (value > 16)
     {
@@ -9377,7 +9377,7 @@ public:
         if (InterlockedDecrement(&refs) == 0)
             DeleteThis();
     }
-    volatile long refs;
+    long refs;
     int unk08;
     int unk0c;
     int unk10;
@@ -10558,7 +10558,7 @@ struct E55C0RefObject
 {
     virtual ~E55C0RefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     void DecRefCount()
     {
@@ -12147,7 +12147,7 @@ struct EC0280Renderer
 extern EC0280Renderer* DAT_0108f048;
 
 // @fnv 0x00ec0280
-static __declspec(noinline) void __cdecl FUN_007fa0a0(EC0280Device* pkDevice, float fX, float fY, float fScaleX, float fScaleY, int iWidth,
+static void __cdecl FUN_007fa0a0(EC0280Device* pkDevice, float fX, float fY, float fScaleX, float fScaleY, int iWidth,
                               int iHeight)
 {
     EC0280Vertex akVertsVal[4];
@@ -12370,7 +12370,7 @@ class QRefObj {
 public:
     virtual void r00();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
 };
 
 class QPtrA {
@@ -13182,7 +13182,7 @@ extern "C" void _ReadWriteBarrier();
 struct Ref7e19c0 {
     virtual void unused();
     virtual void FUN_release();
-    volatile long refCount;
+    long refCount;
 };
 struct Obj7e19c0 {
     int unk00; int unk04; int unk08;
@@ -13537,7 +13537,7 @@ extern "C" __declspec(dllimport) int __stdcall BinkCopyToBufferRect(A302B::BINK*
     unsigned int srcW, unsigned int srcH, unsigned int flags);
 
 // pdb: Decompress_frame | MoviePlayer_Win32.obj | tesv_win, uimport, low
-static __declspec(noinline) bool FUN_007f9be0(A302B::TiledTexture* tiled, A302B::BINK* bink, int copyAll)
+static bool FUN_007f9be0(A302B::TiledTexture* tiled, A302B::BINK* bink, int copyAll)
 {
     int result = 1;
     BinkDoFrame(bink);
@@ -13557,10 +13557,10 @@ static __declspec(noinline) bool FUN_007f9be0(A302B::TiledTexture* tiled, A302B:
     return result ? true : false;
 }
 
-volatile int g_A302_flag;
+int g_A302_flag;
 A302B::TiledTexture* volatile g_A302_tiled;
 A302B::BINK* volatile g_A302_bink;
-volatile bool g_A302_out;
+bool g_A302_out;
 void A302_caller_007f9be0() { g_A302_out = FUN_007f9be0(g_A302_tiled, g_A302_bink, g_A302_flag); }
 }   // namespace f3m_007f9be0
 
@@ -13993,7 +13993,7 @@ struct Bink1969 {unsigned width,height;};
 int __cdecl FUN_007f9a40(Texture1969*,int*,int*,int*,int*,int*,int*);
 extern "C" __declspec(dllimport) int __stdcall BinkDoFrame(void*);
 extern "C" __declspec(dllimport) int __stdcall BinkCopyToBufferRect(void*,void*,int,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
-static __declspec(noinline) unsigned char FUN_007f9be0(Bink1969* bink,Texture1969* texture,int flags) {
+static unsigned char FUN_007f9be0(Bink1969* bink,Texture1969* texture,int flags) {
  int result=1;int w,h,y,x,pitch,dest;
  BinkDoFrame(bink);
  while(FUN_007f9a40(texture,&dest,&pitch,&x,&y,&h,&w)) {
@@ -15041,7 +15041,7 @@ class RefObj {
 public:
     virtual void v000();
     virtual void DeleteThis();
-    volatile long refs;   // 0x04
+    long refs;   // 0x04
     int unk08;
     int unk0c;
     int unk10;
@@ -15114,10 +15114,10 @@ struct P3Update
     float x, y, z;
     P3Update(){}
 
-    __declspec(noinline) P3Update FUN_004229a0(const P3Update& p) const {P3Update q;q.x=x-p.x;q.y=y-p.y;q.z=z-p.z;return q;}
+    P3Update FUN_004229a0(const P3Update& p) const {P3Update q;q.x=x-p.x;q.y=y-p.y;q.z=z-p.z;return q;}
     P3Update Difference(const P3Update& p) const {P3Update q;q.x=x-p.x;q.y=y-p.y;q.z=z-p.z;return q;}
-    __declspec(noinline) float FUN_005a3b00() const {return (float)sqrt((float)(x*x+y*y));}
-    __declspec(noinline) float FUN_00475250(const P3Update& p) const {return x*p.x+y*p.y+z*p.z;}
+    float FUN_005a3b00() const {return (float)sqrt((float)(x*x+y*y));}
+    float FUN_00475250(const P3Update& p) const {return x*p.x+y*p.y+z*p.z;}
     P3Update& FUN_006b1f50(float);
     void FUN_00468d00();
 };
@@ -15165,7 +15165,7 @@ int unka8;
 int unkac;Request_00600eb0();static void* operator new(unsigned n){return FUN_0089eb90(n);}static void operator delete(void*);void FUN_00601080(Request_00600eb0*);void SetDestination(PointLocation* p){destination.FUN_005fc480(p);}PointLocation* Destination(){return &destination;}void Prepare(){prepared=false;}
 };
 struct Pointer2108 {
-Request_00600eb0* ptr; __declspec(noinline) Pointer2108(Request_00600eb0* p):ptr(p){if(p)InterlockedIncrement(&p->refs);}__declspec(noinline) ~Pointer2108(){if(ptr&&InterlockedDecrement(&ptr->refs)==0)ptr->Delete();}void FUN_0045c640(Request_00600eb0*);void FUN_00424aa0();operator Request_00600eb0*() const{return ptr;}
+Request_00600eb0* ptr; Pointer2108(Request_00600eb0* p):ptr(p){if(p)InterlockedIncrement(&p->refs);}~Pointer2108(){if(ptr&&InterlockedDecrement(&ptr->refs)==0)ptr->Delete();}void FUN_0045c640(Request_00600eb0*);void FUN_00424aa0();operator Request_00600eb0*() const{return ptr;}
 };
 struct SolutionPtr {
 UpdateNodeList* ptr;operator UpdateNodeList*() const{return ptr;}__forceinline SolutionPtr& operator=(UpdateNodeList* p){if(ptr!=p){UpdateNodeList* old=ptr;if(old&&InterlockedDecrement(&old->refs)==0)old->Delete();ptr=p;}return *this;}
@@ -15816,7 +15816,7 @@ struct UpdateHandler
     bool FUN_007e4620();
     void FUN_007e3220(float);
     float FUN_007e1510(float);
-    __declspec(noinline) void FUN_007e3780(float& headingOut,float& lookingOut) {
+    void FUN_007e3780(float& headingOut,float& lookingOut) {
         float angle=0.0f,looking=0.0f;
         if(movementBlocked)angle=blockedAngle;
         else if(ignoreInitial){
@@ -15847,7 +15847,7 @@ struct UpdateHandler
     void FUN_007e25c0(float);
     bool DetailedActorPathHandler_UpdateStaticAvoidance(float);
     void FUN_007e1230(float);
-    __declspec(noinline) float FUN_007e3ac0(float dt,float* mult) {
+    float FUN_007e3ac0(float dt,float* mult) {
         float heading=0.0f,look=0.0f;FUN_007e3780(heading,look);
         float current=actor->Heading(false);FUN_00493030(current,-3.1415927f,3.1415927f);FUN_00493030(heading,-3.1415927f,3.1415927f);
         float difference=heading-current;FUN_00493030(difference,-3.1415927f,3.1415927f);
@@ -16714,7 +16714,7 @@ struct Text {
     void Assign(const Text&);
     unsigned int Length();
 };
-__declspec(noinline) unsigned int Text::Length() { if (length == 0xffff) return (unsigned int)strlen(data); return length; }
+unsigned int Text::Length() { if (length == 0xffff) return (unsigned int)strlen(data); return length; }
 struct Handle { unsigned int id; unsigned char state; unsigned int extra;
     unsigned int GetId() { return id; }
     Handle() {}
@@ -18460,7 +18460,7 @@ bool DetailedActorPathHandler::FUN_007e2a70() const
 int __stdcall MoviePlayer_PlaySequenceThread(void* value);
 namespace f3m_007facb0 {
 struct Signal {
-    volatile long count;
+    long count;
     void* handle;
     void Wait() { WaitForSingleObject(handle, INFINITE); InterlockedDecrement(&count); }
 };
@@ -20406,7 +20406,7 @@ struct FUN_00ec0460_cls
 };
 
 // pdb: Setup_Renderstate | MoviePlayer_Win32.obj | tesv_win, objrun_open, low
-static __declspec(noinline) void FUN_007f9b30(int a, int b, int c, FUN_00ec0460_cls* p)
+static void FUN_007f9b30(int a, int b, int c, FUN_00ec0460_cls* p)
 {
     p->v57(0x1b, 0);
     p->v67(0, 4, 2);
@@ -20419,7 +20419,7 @@ static __declspec(noinline) void FUN_007f9b30(int a, int b, int c, FUN_00ec0460_
     p->v69(0, 1, 3);
     p->v69(0, 2, 3);
 }
-volatile int g_in;
+int g_in;
 void caller_of_FUN_007f9b30()
 {
     FUN_007f9b30(g_in, g_in, g_in, (FUN_00ec0460_cls*)g_in);
@@ -21769,7 +21769,7 @@ struct Vec0600 {
     Vec0600() {}
     Vec0600(float a,float b,float c):x(a),y(b),z(c) {}
     Vec0600 operator-(const Vec0600& other) const {return Vec0600(x-other.x,y-other.y,z-other.z);}
-    __declspec(noinline) float FUN_00432bd0() const { float squared = x*x+y*y+z*z; return (float)sqrt(squared); }
+    float FUN_00432bd0() const { float squared = x*x+y*y+z*z; return (float)sqrt(squared); }
 };
 
 struct Position0600 { int unknown04; Vec0600 position08; Vec0600 GetPosition() const {return position08;} };
@@ -25202,7 +25202,7 @@ extern float DAT_0108d870;
 namespace f3m_007e1510 {
 namespace f3m_007e1510 {
 void __cdecl ClampAngle(float* value, float lo, float hi);
-__declspec(noinline) void __cdecl ClampAngle(float* value, float lo, float hi)
+void __cdecl ClampAngle(float* value, float lo, float hi)
 {
     float range = hi - lo;
     while (*value > hi) *value -= range;
@@ -30418,7 +30418,7 @@ struct VecCmp
     // The compare at 0x914770 with its real body (an inlined equality, negated), kept as a call:
     // with the body visible the compared local copy does not escape.
     __forceinline bool operator==(const VecCmp& other) const { return x == other.x && y == other.y && z == other.z; }
-    __declspec(noinline) bool operator!=(const VecCmp& other) const { return !(*this == other); }
+    bool operator!=(const VecCmp& other) const { return !(*this == other); }
 };
 
 struct VecMag : Vec
@@ -31003,7 +31003,7 @@ struct Policy {
     virtual ~Policy();
     virtual void DeleteThis();
 
-    volatile long referenceCount;
+    long referenceCount;
     unsigned int unknown08;
     unsigned int unknown0c;
     unsigned int count;
@@ -31235,7 +31235,6 @@ void Owner::FUN_007e0ae0(float elapsed)
 }
 
 // @f3 0x007e4e10 (community match, verified in this file)
-#pragma intrinsic(_ReadWriteBarrier)
 #include <math.h>
 namespace f3m_007e4e10 {
 extern "C" void _ReadWriteBarrier();
@@ -31673,7 +31672,7 @@ struct Vec3
     {}
     Vec3 operator+(const Vec3&) const;
     Vec3 FUN_00475280(const Vec3&) const;
-    __declspec(noinline) void FUN_00468d00() {float n=(float)sqrt(x*x+y*y+z*z); if(n>1e-6f) {float r=1.0f/n;x*=r;y*=r;z*=r;} else {x=0;y=0;z=0;} }
+    void FUN_00468d00() {float n=(float)sqrt(x*x+y*y+z*z); if(n>1e-6f) {float r=1.0f/n;x*=r;y*=r;z*=r;} else {x=0;y=0;z=0;} }
     Vec3 operator-(const Vec3& v) const
     {
         Vec3 r(x - v.x, y - v.y, z - v.z);
@@ -31730,7 +31729,7 @@ struct Mat3
     float m00, m01, m02;
     float m10, m11, m12;
     float m20, m21, m22;
-    __declspec(noinline) Vec3 FUN_004752c0(const Vec3& v) const {return Vec3(m00*v.x+m01*v.y+m02*v.z,m10*v.x+m11*v.y+m12*v.z,m20*v.x+m21*v.y+m22*v.z);}
+    Vec3 FUN_004752c0(const Vec3& v) const {return Vec3(m00*v.x+m01*v.y+m02*v.z,m10*v.x+m11*v.y+m12*v.z,m20*v.x+m21*v.y+m22*v.z);}
     // The vector times this matrix (the transpose applied to v): world to model for a rotation.
     Vec3 TransposeTimes(const Vec3& v) const
     {
@@ -32119,7 +32118,7 @@ inline float S7e3220_SqrXY(const P3Update& a) { return a.x * a.x + a.y * a.y; }
 // called here). Its body is given so the compiler knows the result object does not escape.
 struct S7e3220_Matrix {
     float m0, m1, m2, m3, m4, m5, m6, m7, m8;
-    __declspec(noinline) P3Update FUN_004752c0(const P3Update& p) const {
+    P3Update FUN_004752c0(const P3Update& p) const {
         P3Update r;
         r.x = m0 * p.x + m1 * p.y + m2 * p.z;
         r.y = m3 * p.x + m4 * p.y + m5 * p.z;
@@ -32741,7 +32740,7 @@ struct TileGrid
 
 // The quad helper at 0x007fa0a0: a file-local function, so the compiler gives it a private convention
 // (device in a register, the rest on the stack). Ported from the same helper in the reference tree.
-static __declspec(noinline) void DrawTexturedQuad(IDirect3DDevice9* pkDevice, float fX, float fY, float fScaleX,
+static void DrawTexturedQuad(IDirect3DDevice9* pkDevice, float fX, float fY, float fScaleX,
                                                   float fScaleY, int iWidth, int iHeight)
 {
     task1641::EC0280Vertex akVerts[4];
@@ -33096,7 +33095,7 @@ struct Point {
 struct Matrix {
  float m0,m1,m2,m3,m4,m5,m6,m7,m8;
  void FUN_004bbca0(float);
- __declspec(noinline) void FUN_007e1110(float);
+ void FUN_007e1110(float);
  __forceinline void SetPitch(float angle) {
   float s,c;fnv_SinCos(angle,s,c);
   m0=1.0f;m1=0.0f;m2=0.0f;m3=0.0f;m4=c;m5=s;m6=0.0f;m7=-s;m8=c;
@@ -33119,7 +33118,7 @@ __forceinline Point Point::ColumnProduct(const Matrix& matrix) const {
   out.z=Dot3(matrix.m6,matrix.m7,matrix.m8);
   return out;
 }
-__declspec(noinline) void Matrix::FUN_007e1110(float angle) {
+void Matrix::FUN_007e1110(float angle) {
  int index = (int)(DAT_00dcb2c0 / DAT_00f70e78 * angle) & 0x1ff;
  float s = DAT_0108fce0[index];
  float c = DAT_0108f4e0[index];
@@ -33846,7 +33845,7 @@ struct Refine
 {
     Actor* value;
     RefNode* next;
-    __declspec(noinline) void FUN_0049fac0(Actor* const* actor);
+    void FUN_0049fac0(Actor* const* actor);
 };
 void Refine::FUN_0049fac0(Actor* const* actor)
 {

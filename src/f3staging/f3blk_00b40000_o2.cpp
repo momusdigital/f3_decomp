@@ -595,7 +595,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 struct ObjectReferences
@@ -2482,7 +2482,7 @@ struct FeatureObject
 {
     virtual void v00();
     virtual void Release();
-    volatile long references;
+    long references;
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -4670,7 +4670,7 @@ struct Ref
 {
     virtual void unused();
     virtual void release();
-    volatile long refs;
+    long refs;
     void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -6342,7 +6342,7 @@ struct EffectRef
 {
     virtual ~EffectRef();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
 };
 template <bool Ordered> struct EffectPtr
 {
@@ -6668,7 +6668,7 @@ struct CallbackOwner
 {
     virtual void Unused();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void* unknown08;
     void* unknown0c;
     void* unknown10;
@@ -10286,7 +10286,7 @@ void ParticleBounds0568::FUN_00b459e0()
 
 // @f3 0x00b41030 (community match, verified in this file)
 namespace f3m_00b41030 {
-struct P36 { float x,y,z; __declspec(noinline) P36 FUN_004229a0(const P36& other) { P36 out; out.x=x-other.x; out.y=y-other.y; out.z=z-other.z; return out; } float FUN_00432bd0(); };
+struct P36 { float x,y,z; P36 FUN_004229a0(const P36& other) { P36 out; out.x=x-other.x; out.y=y-other.y; out.z=z-other.z; return out; } float FUN_00432bd0(); };
 struct C36 { float r,g,b; float FUN_00af4630(); C36 FUN_00575500(float scale); float ComputeWeightedSum() { return FUN_00af4630(); } C36 ScaleTo(float s) { return FUN_00575500(s); } };
 struct T36 {
     int unk00;
@@ -10593,7 +10593,7 @@ public:
             DeleteThis();
     }
 
-    volatile long referenceCount;
+    long referenceCount;
 };
 
 class RendererResource
@@ -13380,7 +13380,7 @@ void* __cdecl FUN_0089eb90(unsigned int size);
 struct RefObj_b46c30 {
     virtual ~RefObj_b46c30();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     __forceinline void IncRefCount() {
         InterlockedIncrement(&m_uiRefCount);

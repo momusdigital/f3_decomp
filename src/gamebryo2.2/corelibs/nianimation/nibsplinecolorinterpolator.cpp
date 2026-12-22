@@ -31,12 +31,12 @@ struct BaseHolder
 extern int DAT_01099d3c;
 struct Obj34
 {
-    volatile int vtable;
+    int vtable;
     char _pad[0x18];
     volatile float f1;
-    volatile float f2;
-    volatile float f3;
-    volatile float f4;
+    float f2;
+    float f3;
+    float f4;
     volatile int unk2c;
     char _tail[0x4];
 };

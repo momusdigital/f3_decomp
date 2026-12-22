@@ -17,7 +17,7 @@ FUN_00dc1680::FUN_00dc1680(const FUN_00dc1680& other) : m_uiFilterValue(other.m_
 struct Provider
 {
     int unk00, unk04, value8;
-    __declspec(noinline) int FUN_00d470d0();
+    int FUN_00d470d0();
 };
 struct Owner
 {
@@ -26,8 +26,8 @@ struct Owner
     unsigned int unk08;
     unsigned char unk0c, tag0d;
     unsigned short unk0e;
-    __declspec(noinline) int FUN_00d86b30();
-    __declspec(noinline) Provider* FUN_00d86910();
+    int FUN_00d86b30();
+    Provider* FUN_00d86910();
     int GetTagValue();
 };
 struct DataBufferInfo

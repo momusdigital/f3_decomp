@@ -1353,7 +1353,7 @@ struct CubePixels
 {
     virtual void slot0();
     virtual void Destroy() throw();
-    volatile long refs;
+    long refs;
 };
 
 struct CubeCleanup
@@ -1418,7 +1418,7 @@ struct Pixels
 {
     virtual void slot0();
     virtual void Destroy() throw();
-    volatile long refs;
+    long refs;
     PixelFormat format;
     unsigned char* data;
     unsigned int* widths;

@@ -2396,7 +2396,7 @@ static __forceinline int S16c50_getMinComponent(const S16c50_Vec4& v, float& m)
     m = v(2); return 2;
 }
 
-__declspec(noinline) int __cdecl FUN_009983b0(const float* v, float* m)
+int __cdecl FUN_009983b0(const float* v, float* m)
 {
     if (v[0] < v[1]) {
         if (v[0] < v[2]) { *m = v[0]; return 0; }

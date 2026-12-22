@@ -9962,8 +9962,8 @@ struct List {
     List* next;
     static void* operator new(unsigned int n) {return DAT_01090a78.FUN_0086b930(n);}
     List(Obj_b5d270* obj) : head(obj), next(0) {}
-    __declspec(noinline) ObjPtr_b5d270& FUN_008e9600(const ObjPtr_b5d270& item) {return head=item;}
-    __declspec(noinline) void FUN_008f2610(const ObjPtr_b5d270& item) {
+    ObjPtr_b5d270& FUN_008e9600(const ObjPtr_b5d270& item) {return head=item;}
+    void FUN_008f2610(const ObjPtr_b5d270& item) {
         if (item.m_pObject) {
             if (head.m_pObject) {
                 List* node=new List(head.m_pObject);
@@ -11003,7 +11003,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 struct NiRefObject911400 {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 
 struct NiPointer911400 {
@@ -14220,7 +14220,7 @@ struct ArrayE { ElemE* data; int count; int capFlags; };
 struct W4 { ArrayE* p; };
 void __cdecl FUN_00901f10(ArrayE* arr, int size);
 // pdb: addMaxSlopePlane | hkpCharacterProxy.obj | fnv360_0822_retail, call_gap, low
-static __declspec(noinline) bool FUN_0091e120(int index, Vec4E* vec, float value, W4 arr)
+static bool FUN_0091e120(int index, Vec4E* vec, float value, W4 arr)
 {
     ArrayE* a = arr.p;
     float dot = a->data[index].v.Dot(*vec);
@@ -14238,7 +14238,7 @@ static __declspec(noinline) bool FUN_0091e120(int index, Vec4E* vec, float value
     e.v.x *= inv; e.v.y *= inv; e.v.z *= inv; e.v.w *= inv;
     return true;
 }
-volatile int g_in; volatile int g_out;
+int g_in; int g_out;
 void caller_stub() { g_out = FUN_0091e120(g_in, (Vec4E*)g_in, (float)g_in, *(W4*)g_in) ? 1 : 0; }
 }   // namespace f3m_0091e120
 
@@ -16169,7 +16169,7 @@ void FN::FUN_00917050(int p1, P2* p2, Cb* apCb)
     out.b = -1;
     out.c = 0;
 
-    this->v20(&ok, (void*)(*(volatile int*)&p1), &out);
+    this->v20(&ok, (void*)(*(int*)&p1), &out);
     if (ok) {
         const float v0 = out.v.x;
         const float v1 = out.v.y;
@@ -16326,7 +16326,7 @@ struct Q8World {
     unsigned unkbc;
     V4 wrap;
     void FUN_008d6ba0(V4* p) throw();
-    __declspec(noinline) void FUN_00908c40(V4& p) throw();
+    void FUN_00908c40(V4& p) throw();
     bool FUN_00908dc0(const V4& pos) throw();
 };
 
@@ -21597,7 +21597,7 @@ class hkpAllCdPointCollector;
 class hkpShapePhantom;
 
 // hkpCharacterProxy::addMaxSlopePlane (static, FNV FUN_00cadca0)
-static __declspec(noinline) bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, hkArray<hkpSurfaceConstraintInfo>& surfaceConstraintsInOut)
+static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, hkArray<hkpSurfaceConstraintInfo>& surfaceConstraintsInOut)
 {
     const float surfaceVerticalComponent = surfaceConstraintsInOut[index].m_plane.dot3(up);
     if (surfaceVerticalComponent > 0.01f && surfaceVerticalComponent < maxSlopeCos)
@@ -22264,7 +22264,7 @@ struct hkQuaternion
     __forceinline void setInverse(const hkQuaternion& q) { m_vec.setNeg3(q.m_vec); }
     void FUN_008d3290(const hkQuaternion& q0, const hkQuaternion& q1);
 };
-__declspec(noinline) void hkQuaternion::FUN_008d3290(const hkQuaternion& q0, const hkQuaternion& q1)
+void hkQuaternion::FUN_008d3290(const hkQuaternion& q0, const hkQuaternion& q1)
 {
     const float q0real = q0.getReal();
     const float q1real = q1.getReal();
@@ -23088,7 +23088,7 @@ public:
 
 
 // hkpCharacterProxy::addMaxSlopePlane (static, FNV FUN_00cadca0)
-static __declspec(noinline) bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, hkArray<hkpSurfaceConstraintInfo>& surfaceConstraintsInOut)
+static bool addMaxSlopePlane(float maxSlopeCos, const hkVector4& up, int index, hkArray<hkpSurfaceConstraintInfo>& surfaceConstraintsInOut)
 {
     const float surfaceVerticalComponent = surfaceConstraintsInOut[index].m_plane.dot3(up);
     if (surfaceVerticalComponent > 0.01f && surfaceVerticalComponent < maxSlopeCos)

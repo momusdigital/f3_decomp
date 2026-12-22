@@ -104,7 +104,7 @@ struct Vector97e3 {
     float LengthSqr() const { return x * x + y * y + z * z + w * w; }
 };
 
-static __declspec(noinline) float FUN_0097e3f0(const Vector97e3* a, const Vector97e3* b)
+static float FUN_0097e3f0(const Vector97e3* a, const Vector97e3* b)
 {
     Vector97e3 delta = *a - *b;
     return delta.LengthSqr();
@@ -112,7 +112,7 @@ static __declspec(noinline) float FUN_0097e3f0(const Vector97e3* a, const Vector
 
 volatile Vector97e3* g_a97e3;
 volatile Vector97e3* g_b97e3;
-volatile float g_out97e3;
+float g_out97e3;
 void caller_of_FUN_0097e3f0() { g_out97e3 = FUN_0097e3f0((const Vector97e3*)g_a97e3, (const Vector97e3*)g_b97e3); }
 }   // namespace f3m_0097e3f0
 

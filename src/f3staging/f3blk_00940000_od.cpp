@@ -620,7 +620,7 @@ struct hkQsTransform
 };
 
 // hkQuaternion::setMul (q0 * q1), defined in this file: the compiler sees that it writes only *this
-__declspec(noinline) void hkQuaternion::FUN_008d3290(const hkQuaternion& q0, const hkQuaternion& q1)
+void hkQuaternion::FUN_008d3290(const hkQuaternion& q0, const hkQuaternion& q1)
 {
     hkVector4 vec;
     vec.setCross(q0.getImag(), q1.getImag());

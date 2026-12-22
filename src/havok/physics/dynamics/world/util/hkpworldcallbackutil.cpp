@@ -215,7 +215,7 @@ struct D00370Array
 // Iterates cleanupArray backwards and removes every null element via removeAtAndCopy.
 // @f3 0x00988440 (community match, verified in this file)
 // pdb: worldCallbackUtil_cleanupNullPointers | hkpWorldCallbackUtil.obj | fnv360_0822_retail, call_seq, high
-static __declspec(noinline) void FUN_00d00370(D00370Array& array)
+static void FUN_00d00370(D00370Array& array)
 {
     for (int index = array.m_iElementCount - 1; index >= 0; --index)
     {
@@ -253,7 +253,7 @@ struct FNV_SmallArray_00d00320
 
 // Removes every zero element from the array by shifting later items down and decrementing the count.
 // @fnv 0x00d00320
-static __declspec(noinline) void RemoveZeroEntries(FNV_SmallArray_00d00320* pArray)
+static void RemoveZeroEntries(FNV_SmallArray_00d00320* pArray)
 {
     unsigned short nCount = pArray->m_uiItemCount;
     for (int i = (int)nCount - 1; i >= 0; i--)
@@ -378,7 +378,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00d00370(Array833& listeners)
+static void FUN_00d00370(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -404,7 +404,6 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
     if (command < stream->capacityEnd)
     {
         command->command = name;
-        _ReadWriteBarrier();
         CaptureTicks833(ticks);
         command->time0 = ticks;
         stream->end = command + 1;
@@ -414,8 +413,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // @fnv 0x00d003c0
 void __cdecl NotifyActionAdded(World833* world, hkpAction* action)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = world->actionListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -543,7 +542,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00d00370(Array833& listeners)
+static void FUN_00d00370(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -569,7 +568,6 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
     if (command < stream->capacityEnd)
     {
         command->command = name;
-        _ReadWriteBarrier();
         CaptureTicks833(ticks);
         command->time0 = ticks;
         stream->end = command + 1;
@@ -579,8 +577,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // @fnv 0x00d00500
 void __cdecl NotifyEntityAdded(World833* world, hkpEntity* entity)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = world->entityListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -709,7 +707,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00d00370(Array833& listeners)
+static void FUN_00d00370(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -735,7 +733,6 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
     if (command < stream->capacityEnd)
     {
         command->command = name;
-        _ReadWriteBarrier();
         CaptureTicks833(ticks);
         command->time0 = ticks;
         stream->end = command + 1;
@@ -745,8 +742,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // @fnv 0x00d006e0
 void __cdecl NotifyEntitySetMotionType(World833* world, hkpEntity* entity)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = world->entityListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -877,7 +874,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00d00370(Array833& listeners)
+static void FUN_00d00370(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -903,7 +900,6 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
     if (command < stream->capacityEnd)
     {
         command->command = name;
-        _ReadWriteBarrier();
         CaptureTicks833(ticks);
         command->time0 = ticks;
         stream->end = command + 1;
@@ -913,8 +909,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // @fnv 0x00d00780
 void __cdecl NotifyPhantomAdded(World833* world, hkpPhantom* phantom)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = world->phantomListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -1002,7 +998,6 @@ void __cdecl FUN_00d00bf0(ListenerOwner* apOwner, void* apParam)
                 if (pRec < pBuf->m_pRecordEnd)
                 {
                     pRec->m_pTag = "TtconRepairedCb";
-                    _ReadWriteBarrier();
                     beginTick = (DWORD)__rdtsc();
                     pRec->m_dwTime = beginTick;
                     pBuf->m_pCurrent = pRec + 1;
@@ -1013,7 +1008,6 @@ void __cdecl FUN_00d00bf0(ListenerOwner* apOwner, void* apParam)
                 if (pRec2 < pBuf2->m_pRecordEnd)
                 {
                     pRec2->m_pTag = "Et";
-                    _ReadWriteBarrier();
                     state.endTick = (DWORD)__rdtsc();
                     pRec2->m_dwTime = state.endTick;
                     pBuf2->m_pCurrent = pRec2 + 1;
@@ -1032,7 +1026,6 @@ struct D00CA0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -1190,7 +1183,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00d00370(Array833& listeners)
+static void FUN_00d00370(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1216,7 +1209,6 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
     if (command < stream->capacityEnd)
     {
         command->command = name;
-        _ReadWriteBarrier();
         CaptureTicks833(ticks);
         command->time0 = ticks;
         stream->end = command + 1;
@@ -1226,8 +1218,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // @fnv 0x00d00d40
 void __cdecl DispatchCollisionEvents(World833* world, CollisionEvent* simulation)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = world->collisionListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -1251,7 +1243,6 @@ struct D00DE0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -1278,7 +1269,6 @@ struct D00E80TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -1519,7 +1509,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00d00370(Array833& listeners)
+static void FUN_00d00370(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1545,7 +1535,6 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
     if (command < stream->capacityEnd)
     {
         command->command = name;
-        _ReadWriteBarrier();
         CaptureTicks833(ticks);
         command->time0 = ticks;
         stream->end = command + 1;
@@ -1555,8 +1544,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // @fnv 0x00d00f30
 void __cdecl NotifyWorldDeleted(World833* world)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = world->worldDeletionListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -1696,7 +1685,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00d00370(Array833& listeners)
+static void FUN_00d00370(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1722,7 +1711,6 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
     if (command < stream->capacityEnd)
     {
         command->command = name;
-        _ReadWriteBarrier();
         CaptureTicks833(ticks);
         command->time0 = ticks;
         stream->end = command + 1;
@@ -1732,8 +1720,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // @fnv 0x00d01380
 void __cdecl FUN_00d01380(World833* world)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = world->postSimulationListeners;
     int previousSize = listeners.size;
     int i = previousSize - 1;
@@ -1883,7 +1871,7 @@ struct Stream833
     int unk08;
     Timer833* capacityEnd;
 };
-static __declspec(noinline) void FUN_00d00370(Array833& listeners)
+static void FUN_00d00370(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -1910,7 +1898,6 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
     if (command < stream->capacityEnd)
     {
         command->command = name;
-        _ReadWriteBarrier();
         CaptureTicks833(ticks);
         command->time0 = ticks;
         stream->end = command + 1;
@@ -1920,8 +1907,8 @@ __forceinline void TimerEvent833(const char* name, volatile unsigned int& ticks)
 // @fnv 0x00d01440
 void __cdecl FUN_00d01440(World833* world, void* stepInfo)
 {
-    volatile unsigned beginTicks;
-    volatile unsigned endTicks;
+    unsigned beginTicks;
+    unsigned endTicks;
     Array833& listeners = world->postIntegrationListeners;
     int i = listeners.size - 1;
     for (; i >= 0; --i)
@@ -1945,7 +1932,6 @@ struct D014F0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2087,7 +2073,6 @@ struct D015A0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2128,7 +2113,7 @@ struct D015A0ListenerArray
 };
 
 // array to it in a register, which is what the target's codegen depends on.
-static __declspec(noinline) void D015A0CleanupNullPointers(D015A0ListenerArray& listeners)
+static void D015A0CleanupNullPointers(D015A0ListenerArray& listeners)
 {
     for (int i = listeners.m_iElementCount - 1; i >= 0; i--)
     {
@@ -2247,7 +2232,7 @@ struct D015A0World
 
 // Invokes contactCallback on each non-null listener in world->m_kContactListeners, then removes null entries from the array.
 // @f3 0x009894a0 (community match, verified in this file)
-static __declspec(noinline) void D015A0CleanupNullPointers(D015A0ListenerArray* a)
+static void D015A0CleanupNullPointers(D015A0ListenerArray* a)
 {
     for (int i = a->m_iElementCount - 1; i >= 0; --i)
     {
@@ -2287,7 +2272,6 @@ struct D01650TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2336,7 +2320,7 @@ struct StringCursor
     char* m_pRayCursor;
 };
 
-__declspec(noinline) static void FUN_00d00370(ListenerArray* arr)
+static void FUN_00d00370(ListenerArray* arr)
 {
     for (int i = arr->m_iElementCount - 1; i >= 0; --i)
     {
@@ -2355,7 +2339,6 @@ __declspec(noinline) static void FUN_00d00370(ListenerArray* arr)
 static __forceinline void writeTimestamp(char* cur, const char* tag, volatile unsigned int& t)
 {
     *(const char**)cur = tag;
-    _ReadWriteBarrier();
     t = (unsigned int)__rdtsc();
     *(unsigned int*)(cur + 4) = t;
 }
@@ -2364,8 +2347,8 @@ static __forceinline void writeTimestamp(char* cur, const char* tag, volatile un
 // @fnv 0x00d01700
 void __cdecl FUN_00d01700(hkpWorld* world, void* a1, void* a2)
 {
-    volatile unsigned int uiStartTsc;
-    volatile unsigned int t1;
+    unsigned int uiStartTsc;
+    unsigned int t1;
     ListenerArray* arr = &world->m_kListeners;
     for (int i = arr->m_iElementCount - 1; i >= 0; --i)
     {
@@ -2399,7 +2382,6 @@ struct D017B0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2426,7 +2408,6 @@ struct D019B0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2471,7 +2452,6 @@ static inline void TimerWriteV(const char* name, volatile unsigned int& t)
     {
         TimerEntry* h = (TimerEntry*)s->m_cur;
         h->m_name = name;
-        _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
         h->m_uiCommandId = t;
         s->m_cur = (char*)(h + 1);
@@ -2505,8 +2485,8 @@ void __cdecl NotifyActionRemoved(WorldA* world, void* action)
     {
         if (listen.m_data[i] != 0)
         {
-            volatile unsigned int t1;
-            volatile unsigned int t2;
+            unsigned int t1;
+            unsigned int t2;
             TimerWriteV(DAT_010cca74, t1);
             ((ActionListener*)listen.m_data[i])->ActionRemovedCallback(action);
             TimerWriteV(DAT_010c41f8, t2);
@@ -2523,7 +2503,6 @@ struct D005A0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2550,7 +2529,6 @@ struct D00640TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2577,7 +2555,6 @@ struct D00820TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2604,7 +2581,6 @@ struct D008C0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -2665,7 +2641,6 @@ __forceinline void ProfMark(const char* name, volatile DWORD& outTick)
     {
         ProfRec* pRec = pBuf->cur;
         pRec->name = name;
-        _ReadWriteBarrier();
         outTick = (DWORD)__rdtsc();
         pRec->tick = outTick;
         pBuf->cur = pRec + 1;
@@ -2730,8 +2705,8 @@ void __cdecl FUN_00d00aa0(OwnerD* owner, int a2)
     {
         if (listen.m_data[i] != 0)
         {
-            volatile unsigned int t1;
-            volatile unsigned int t2;
+            unsigned int t1;
+            unsigned int t2;
             TimerWriteV(DAT_010ccab0, t1);
             ((Phantom*)listen.m_data[i])->v10(a2);
             TimerWriteV(DAT_010c41f8, t2);
@@ -3018,7 +2993,7 @@ struct LogBuffer
     int unused8;
     unsigned int* limit;
 };
-static __declspec(noinline) void RemoveZeroEntries(CallbackList* list)
+static void RemoveZeroEntries(CallbackList* list)
 {
     for (int i = (int)list->count - 1; i >= 0; --i)
     {
@@ -3038,11 +3013,10 @@ void __cdecl ProcessSceneCallbacks(Game* game, Scene* scene)
 {
     struct
     {
-        volatile unsigned int tick1;
-        volatile unsigned int tick2;
+        unsigned int tick1;
+        unsigned int tick2;
     } timer;
     ++game->field94;
-    _ReadWriteBarrier();
     int i = game->field158.m_iElementCount - 1;
     D00370Array* pSlots = &game->field158;
     for (; i >= 0; --i)
@@ -3055,7 +3029,6 @@ void __cdecl ProcessSceneCallbacks(Game* game, Scene* scene)
                 if (current < log->limit)
                 {
                     current[0] = (unsigned int)&str_010ccaf8;
-                    _ReadWriteBarrier();
                     timer.tick1 = (unsigned int)__rdtsc();
                     current[1] = timer.tick1;
                     log->current = current + 3;
@@ -3068,7 +3041,6 @@ void __cdecl ProcessSceneCallbacks(Game* game, Scene* scene)
                 if (current < log->limit)
                 {
                     current[0] = (unsigned int)&str_010c41f8;
-                    _ReadWriteBarrier();
                     timer.tick2 = (unsigned int)__rdtsc();
                     current[1] = timer.tick2;
                     log->current = current + 3;
@@ -3093,7 +3065,6 @@ void __cdecl ProcessSceneCallbacks(Game* game, Scene* scene)
                         if (current < log->limit)
                         {
                             current[0] = (unsigned int)&str_010ccaec;
-                            _ReadWriteBarrier();
                             timer.tick2 = (unsigned int)__rdtsc();
                             current[1] = timer.tick2;
                             log->current = current + 3;
@@ -3106,7 +3077,6 @@ void __cdecl ProcessSceneCallbacks(Game* game, Scene* scene)
                         if (current < log->limit)
                         {
                             current[0] = (unsigned int)&str_010c41f8;
-                            _ReadWriteBarrier();
                             timer.tick1 = (unsigned int)__rdtsc();
                             current[1] = timer.tick1;
                             log->current = current + 3;
@@ -3173,8 +3143,8 @@ void __cdecl FUN_00d01900(WorldD* world, RemovedEvent& event)
     {
         if (listen.m_data[i] != 0)
         {
-            volatile unsigned int t1;
-            volatile unsigned int t2;
+            unsigned int t1;
+            unsigned int t2;
             TimerWriteV(DAT_010cca50, t1);
             ((ContactListener*)listen.m_data[i])->HandleContactEvent(&event);
             TimerWriteV(DAT_010c41f8, t2);
@@ -3490,7 +3460,7 @@ struct FUN_00d01850_Owner
 };
 extern DWORD DAT_0116913c;
 namespace task1515 { extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long); struct Item { virtual void callback(S00d01850_Out*); }; }
-__declspec(noinline) static void FUN_00988440(D00370Array& cleanupArray)
+static void FUN_00988440(D00370Array& cleanupArray)
 {
     for (int index = cleanupArray.m_iElementCount - 1; index >= 0; --index)
     {
@@ -3836,7 +3806,6 @@ void __cdecl FUN_00d011b0(S011b0_World* apWorld, S011b0_Island* apIsland)
                 {
                     S011b0_Rec* pRec = pBuf->m_pCurrent;
                     pRec->m_pTag = str_010ccb10;
-                    _ReadWriteBarrier();
                     timing.first = (DWORD)__rdtsc();
                     pRec->m_dwTime = timing.first;
                     pBuf->m_pCurrent = pRec + 1;
@@ -3847,7 +3816,6 @@ void __cdecl FUN_00d011b0(S011b0_World* apWorld, S011b0_Island* apIsland)
                 {
                     S011b0_Rec* pRec = pBuf->m_pCurrent;
                     pRec->m_pTag = &str_010c41f8;
-                    _ReadWriteBarrier();
                     timing.second = (DWORD)__rdtsc();
                     pRec->m_dwTime = timing.second;
                     pBuf->m_pCurrent = pRec + 1;
@@ -3871,7 +3839,6 @@ void __cdecl FUN_00d011b0(S011b0_World* apWorld, S011b0_Island* apIsland)
                     {
                         S011b0_Rec* pRec = pBuf->m_pCurrent;
                         pRec->m_pTag = str_010ccb04;
-                        _ReadWriteBarrier();
                         timing.second = (DWORD)__rdtsc();
                         pRec->m_dwTime = timing.second;
                         pBuf->m_pCurrent = pRec + 1;
@@ -3882,7 +3849,6 @@ void __cdecl FUN_00d011b0(S011b0_World* apWorld, S011b0_Island* apIsland)
                     {
                         S011b0_Rec* pRec = pBuf->m_pCurrent;
                         pRec->m_pTag = &str_010c41f8;
-                        _ReadWriteBarrier();
                         timing.first = (DWORD)__rdtsc();
                         pRec->m_dwTime = timing.first;
                         pBuf->m_pCurrent = pRec + 1;
@@ -3911,7 +3877,7 @@ struct D00960Listener
 // @fnv 0x00d00960
 void __cdecl FUN_00d00960(::ProfOwner* owner, void* arg)
 {
-    volatile unsigned long uiEndTick;
+    unsigned long uiEndTick;
     volatile unsigned long* pEndTick = &uiEndTick;
     ::D00370Array* list = &owner->m_kTargets;
     int i = list->m_iElementCount;
@@ -3923,7 +3889,7 @@ void __cdecl FUN_00d00960(::ProfOwner* owner, void* arg)
             ::ProfRec* rec = buf->cur;
             if (rec < buf->end)
             {
-                volatile unsigned long uiStartTick;
+                unsigned long uiStartTick;
                 rec->name = "TtconAddCb";
                 // Publish the marker name before sampling its timestamp.
                 ::_ReadWriteBarrier();

@@ -79,10 +79,10 @@ struct __declspec(align(16)) S_00daee00_Vec
 };
 
 // @fnv 0x00dad720
-volatile int g_rec;
-volatile int g_vecs;
-volatile int g_out;
-volatile int g_res;
+int g_rec;
+int g_vecs;
+int g_out;
+int g_res;
 
 #include <xmmintrin.h>
 namespace fnv_00dad860 {
@@ -397,7 +397,7 @@ static inline S_00dad4d0_Entry& ContactEntry(ContactManifold* set, unsigned inde
 static void __fastcall FUN_00dae220(int, ContactManifold* set);
 
 // @f3 0x00a3a420 (community match, verified in this file)
-static __declspec(noinline) void __fastcall FUN_00a38060(int, ContactManifold* set)
+static void __fastcall FUN_00a38060(int, ContactManifold* set)
 
 
 
@@ -866,7 +866,6 @@ int hkGskManifold_addPoint(ContactManifold* set, void* a, void* b, void* c, Cont
 
 
 
-    _ReadWriteBarrier();
 
 
 
@@ -958,7 +957,6 @@ int hkGskManifold_addPoint(ContactManifold* set, void* a, void* b, void* c, Cont
 
 
 
-            _ReadWriteBarrier();
 
 
 
@@ -1122,7 +1120,7 @@ int hkGskManifold_addPoint(ContactManifold* set, void* a, void* b, void* c, Cont
 
 
 // Compact the shared vertex table and re-encode every contact's offsets.
-static __declspec(noinline) void __fastcall FUN_00dae220(int, ContactManifold* set)
+static void __fastcall FUN_00dae220(int, ContactManifold* set)
 {
     __declspec(align(16)) unsigned int usedWords[4];
     _mm_store_ps(reinterpret_cast<float*>(usedWords), _mm_setzero_ps());

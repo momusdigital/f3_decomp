@@ -1223,7 +1223,7 @@ struct Path417 {
 };
 
 // pdb: _FindMemberItem | hkInspectProcess.obj | fnv360_0822_retail, call_gap, medium
-static __declspec(noinline) char* FUN_00a631e0(Member417* member, char* data, const Path417* path, int type, int aiIndex)
+static char* FUN_00a631e0(Member417* member, char* data, const Path417* path, int type, int aiIndex)
 {
     const Path417** val;
     val = &path;
@@ -1242,7 +1242,6 @@ static __declspec(noinline) char* FUN_00a631e0(Member417* member, char* data, co
             type = 12;
             ++aiIndex;
             tmp = pp;
-            _ReadWriteBarrier();
             continue;
         }
         case 21: case 25: {
@@ -1251,7 +1250,6 @@ static __declspec(noinline) char* FUN_00a631e0(Member417* member, char* data, co
             pp = *(char**)tmp + member->FUN_0093dac0() * pthv;
             type = member->unk0D;
             aiIndex += 1;
-            _ReadWriteBarrier();
             tmp = pp;
             continue;
         }
@@ -1270,7 +1268,6 @@ static __declspec(noinline) char* FUN_00a631e0(Member417* member, char* data, co
             type = member->unk0C;
             aiIndex += 1;
             tmp += off;
-            _ReadWriteBarrier();
             continue;
         }
         case 19:
@@ -1284,8 +1281,8 @@ static __declspec(noinline) char* FUN_00a631e0(Member417* member, char* data, co
 volatile Member417* g_member;
 volatile char* g_data;
 volatile Path417* g_path;
-volatile int g_type;
-volatile int g_aiIndex;
+int g_type;
+int g_aiIndex;
 
 char* caller_00a631e0(void)
 {
@@ -1360,7 +1357,7 @@ void* __cdecl FUN_009234e0(void* dst, const void* src, unsigned int n);
 struct Array419 {unsigned char* data;int size;int flags;int capacity(){return flags&0x3fffffff;}};
 void __cdecl FUN_00901f10(Array419*,int);
 void __cdecl FUN_00901e90(Array419*,int,int);
-static __declspec(noinline) unsigned char* FUN_00a64bf0(Array419* stream,int extra){
+static unsigned char* FUN_00a64bf0(Array419* stream,int extra){
  unsigned char* result;
  if(stream->size>0)result=stream->data+stream->size;
  else {
@@ -5065,7 +5062,6 @@ void StorageMesh::hkpSimpleMeshShape_calcContentStatistics(Archive* ar)
 // @f3 0x00a633f0 (community match, verified in this file)
 extern unsigned int DAT_010f3170;
 extern int DAT_010ccfa0;
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_00a633f0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void _ReadWriteBarrier();
@@ -5164,7 +5160,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long) thro
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION) throw();
 extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(LPCRITICAL_SECTION, unsigned long) throw();
 extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 
 namespace f3m_00a610a0 {
 
@@ -5913,7 +5908,7 @@ struct Array2 {
 };
 struct Shape { const Array* FUN_009e7930(); void FUN_009e8020(Array2* points); };
 // pdb: _addBoundingPlanes | hkpConvexRadiusBuilder.obj | fnv360_0822_debug, objrun, low, conflict (bridge: _getPlaneToSurfaceDistance)
-static __declspec(noinline) float FUN_00a68fc0(Shape* shape) {
+static float FUN_00a68fc0(Shape* shape) {
  const Array* planes=shape->FUN_009e7930();
  Array2 points;
  shape->FUN_009e8020(&points);
@@ -6258,7 +6253,7 @@ using namespace f3w_a71350;
 
 struct QuaternionView { const hkQuaternion* value; };
 // pdb: estimateAngleToLs | hkpPoweredChainData.obj | fnv360_0822_retail, objrun_prop, medium
-static __declspec(noinline) void FUN_00a71350(QuaternionView fromPtr, const hkQuaternion& to, hkVector4& angleOut)
+static void FUN_00a71350(QuaternionView fromPtr, const hkQuaternion& to, hkVector4& angleOut)
 {
     angleOut.setCross(fromPtr.value->m_vec, to.m_vec);
     angleOut.addMul4(to.m_vec.lanes[3], fromPtr.value->m_vec);
@@ -6585,7 +6580,7 @@ namespace f3m_00a72140 {
 struct W614Dtor {
     unsigned int unk00;
     unsigned short unk04;
-    __declspec(noinline) void FUN_00a71760();
+    void FUN_00a71760();
     void* FUN_00a72140(unsigned int flags);
 };
 // pdb: hkpPoweredChainData::`scalar deleting destructor' | hkpPoweredChainData.obj | fnv360_0822_retail, vtable_prefix, high

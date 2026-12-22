@@ -83,7 +83,7 @@ void S_00e066f0::CopyOffsets(const S_00e066f0_Src* src)
 
 struct AlignRange
 {
-    volatile int m_iMinControlPoint;
+    int m_iMinControlPoint;
     volatile int m_iMaxControlPoint;
 };
 
@@ -2482,7 +2482,7 @@ void __cdecl ResizeAudioStream(e083::Alloc* a, void* arr, int elemSize);
 
 // Copies all pairs from srcp to dst, adding delta to each pair's a field, growing dst when full.
 // @fnv 0x00e08320
-static __declspec(noinline) void FUN_00e08320(e083::PairArray* srcp, e083::PairArray* dst, int delta)
+static void FUN_00e08320(e083::PairArray* srcp, e083::PairArray* dst, int delta)
 {
     e083::PairArray* const* pp = &srcp;
     e083::PairArray* src = *pp;
@@ -3088,7 +3088,7 @@ struct BvScratch
     }
 };
 // pdb: copyCodeAndEmbedTerminals | hkpMoppDefaultAssembler.obj | fnv360_0822_retail, callee_sim, low, conflict (skyrim: hkReferencedObject::addReference)
-static __declspec(noinline) int FUN_00e08380(BvTree* tree, CodeCopySource* source, BvArray<int>* refs,
+static int FUN_00e08380(BvTree* tree, CodeCopySource* source, BvArray<int>* refs,
                                              FUN_00e065f0* destination)
 {
     int padding = (-source->m_offset) & 3;

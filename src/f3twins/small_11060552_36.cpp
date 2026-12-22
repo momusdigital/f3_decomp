@@ -49,7 +49,7 @@ struct C_009d7850
     C_009d7850();
 };
 // pdb: hkBinaryPackfileWriter::hkBinaryPackfileWriter | hkBinaryPackfileWriter.obj | fnv360_0822_retail, caller_sim, high
-__declspec(noinline) C_009d7850::C_009d7850()
+C_009d7850::C_009d7850()
 {
     FUN_00a4aa20();
     m_vft = &DAT_00e80090;
@@ -91,7 +91,7 @@ void S_009e2f60::hkpPlaneShape_getAabbImpl(int a1, float f, int c)
 
 void __fastcall FUN_008fda60(void*);
 
-__declspec(noinline) void __fastcall FUN_009ecf40(char* p)
+void __fastcall FUN_009ecf40(char* p)
 {
     FUN_008fda60(p + 32);
 }
@@ -132,7 +132,7 @@ struct Viewer_009f6920 : public Base_009f6920
 };
 // pdb: hkpRigidBodyCentreOfMassViewer::hkpRigidBodyCentreOfMassViewer | hkpRigidBodyCentreOfMassViewer.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: contexts
-__declspec(noinline) Viewer_009f6920::Viewer_009f6920(ViewerArg_009f6920* arg) : Base_009f6920(arg)
+Viewer_009f6920::Viewer_009f6920(ViewerArg_009f6920* arg) : Base_009f6920(arg)
 {
     m_vtbl28 = &DAT_00dcd094;
     m_vtbl2c = &DAT_00e80a58;
@@ -409,7 +409,7 @@ extern float DAT_011735e8;
 struct P_00afbc20 { char pad[0xe4]; int e4; };
 // pdb: ShadowLightShader::SetupGeometryConstants_RefractionTime | ShadowLightShader.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pprop
-__declspec(noinline) void __stdcall FUN_00afbc20(P_00afbc20* p)
+void __stdcall FUN_00afbc20(P_00afbc20* p)
 {
     if (DAT_01174994->m8)
         DAT_011735e8 = (float)(DAT_0116f1fc / DAT_00db3e18 * DAT_00de7d20 * p->e4);
@@ -500,7 +500,7 @@ struct T_0089c0d0 { void FUN_0089c0d0(int, int); };
 struct G_00b0e120 { char pad[2232]; T_0089c0d0* m; };
 extern G_00b0e120* DAT_0116f2f8;
 
-__declspec(noinline) void FUN_00b0e120(int a)
+void FUN_00b0e120(int a)
 {
     DAT_0116f2f8->m->FUN_0089c0d0(a, 0);
 }

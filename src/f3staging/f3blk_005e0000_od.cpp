@@ -33,7 +33,7 @@ struct Point2 {
 struct MeshRefBase {
     virtual void Slot0();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
     void Release() { if (!InterlockedDecrement(&refs)) Destroy(); }
 };
 struct FormBase {
@@ -215,7 +215,7 @@ public:
         capacity = 0;
         Reserve(initial);
     }
-    __declspec(noinline) virtual ~BSScrapArray() { Clear(); }
+    virtual ~BSScrapArray() { Clear(); }
     virtual NavMeshSearchLink* Allocate(unsigned);
     virtual void Free(void*);
     virtual void MoveStorage(unsigned, unsigned);

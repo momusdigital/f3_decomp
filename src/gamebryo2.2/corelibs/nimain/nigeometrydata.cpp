@@ -92,8 +92,6 @@ bool NiGeometryData::LockPackedVertexData(bool bWrite)
     return true;
 }
 
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 struct FUN_00a673d0_shell : public NiGeometryData
 {
@@ -1962,7 +1960,7 @@ struct Point3Equality : NiPoint3
     {
         return (x == pt.x && y == pt.y && z == pt.z);
     }
-    __declspec(noinline) bool FUN_00439090(const NiPoint3& pt) const
+    bool FUN_00439090(const NiPoint3& pt) const
     {
         return !(*this == pt);
     }
@@ -1975,7 +1973,7 @@ struct BoundEquality : NiBound
         return (static_cast<const Point3Equality&>(m_kCenter) == kBound.m_kCenter &&
                 m_fBoundRadius == kBound.m_fBoundRadius);
     }
-    __declspec(noinline) bool FUN_00a926b0(const NiBound& kBound) const
+    bool FUN_00a926b0(const NiBound& kBound) const
     {
         return !(*this == kBound);
     }
@@ -1989,7 +1987,7 @@ class RgbaColor
     {
         return (r == c.r && g == c.g && b == c.b && a == c.a);
     }
-    __declspec(noinline) bool FUN_004a4c90(const RgbaColor& c) const
+    bool FUN_004a4c90(const RgbaColor& c) const
     {
         return !(*this == c);
     }
@@ -2003,7 +2001,7 @@ class NiPoint2
     {
         return (x == pt.x && y == pt.y);
     }
-    __declspec(noinline) bool FUN_0051c330(const NiPoint2& pt) const
+    bool FUN_0051c330(const NiPoint2& pt) const
     {
         return !(*this == pt);
     }

@@ -250,7 +250,7 @@ class CA449C0Object
         InterlockedIncrement(&m_lRefCount);
     }
 
-    volatile long m_lRefCount;
+    long m_lRefCount;
 };
 
 class CA449C0Base

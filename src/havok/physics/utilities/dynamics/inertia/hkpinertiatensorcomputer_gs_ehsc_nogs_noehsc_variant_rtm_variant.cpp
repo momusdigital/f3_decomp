@@ -40,7 +40,7 @@ struct S00cec3d0_Base
     float m_fComponent5;
     float m_fComponent6;
 
-    __declspec(noinline) void FUN_00cec000(const float* v);
+    void FUN_00cec000(const float* v);
 };
 }
 static inline float S00cec3d0_Sqr(float x)
@@ -136,7 +136,7 @@ struct CE50Body
         _mm_store_ps(&inertia.row2.x, _mm_setzero_ps());
     }
 };
-static __declspec(noinline) void FUN_00cebfd0(CE50Body* body, float scale)
+static void FUN_00cebfd0(CE50Body* body, float scale)
 {
     body->mass *= scale;
     body->inertia.row0.x *= scale;
@@ -247,7 +247,7 @@ struct S00cf0690_Mass
     S00cf0690_Vec center;
     S00cf0690_Vec row0, row1, row2;
 };
-static __declspec(noinline) void FUN_00cebfd0(S00cf0690_Mass* p, float density)
+static void FUN_00cebfd0(S00cf0690_Mass* p, float density)
 {
     float newMass = density * p->volume;
     float k = newMass / p->mass;
@@ -315,7 +315,7 @@ struct Integrals159
     void FUN_00cec3d0(const IntegralVector159* triangle, const IntegralVector159* normal);
     void FUN_00ced390(Mesh159* mesh, const IntegralVector159* offset);
 };
-__declspec(noinline) void Integrals159::FUN_00cec000(const IntegralVector159* triangle)
+void Integrals159::FUN_00cec000(const IntegralVector159* triangle)
 {
     P1 = Pa = Pb = m_fComponent0 = m_fComponent1 = m_fComponent2 = m_fComponent3 = m_fComponent4 = m_fComponent5 =
         m_fComponent6 = 0.0f;
@@ -359,7 +359,7 @@ __declspec(noinline) void Integrals159::FUN_00cec000(const IntegralVector159* tr
     m_fComponent4 /= 60.0f;
     m_fComponent5 /= -60.0f;
 }
-__declspec(noinline) void Integrals159::FUN_00cec3d0(const IntegralVector159* triangle, const IntegralVector159* normal)
+void Integrals159::FUN_00cec3d0(const IntegralVector159* triangle, const IntegralVector159* normal)
 {
     FUN_00cec000(triangle);
     float w = -normal->x * triangle[0].x - normal->y * triangle[0].y - normal->z * triangle[0].z;

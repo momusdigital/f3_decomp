@@ -6,7 +6,6 @@
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern unsigned long DAT_0126835c;
 void* FUN_00c85750() throw();
 
@@ -153,8 +152,7 @@ void VUC_Instance::UpdateVehicleComponents(const VUC_StepInfo& stepInfo, void* d
         {
             VUC_Timer* pTimer = (VUC_Timer*)m->m_kRayEnd;
             pTimer->m_name = "TtUpdateComponents";
-            _ReadWriteBarrier();
-            volatile unsigned int ticks = (unsigned int)__rdtsc();
+            unsigned int ticks = (unsigned int)__rdtsc();
             pTimer->m_ticks = ticks;
             m->m_kRayEnd = (char*)(pTimer + 1);
         }
@@ -199,8 +197,7 @@ void VUC_Instance::UpdateVehicleComponents(const VUC_StepInfo& stepInfo, void* d
         {
             VUC_Timer* pTimer = (VUC_Timer*)m->m_kRayEnd;
             pTimer->m_name = "Et";
-            _ReadWriteBarrier();
-            volatile unsigned int ticks = (unsigned int)__rdtsc();
+            unsigned int ticks = (unsigned int)__rdtsc();
             pTimer->m_ticks = ticks;
             m->m_kRayEnd = (char*)(pTimer + 1);
         }
@@ -681,8 +678,7 @@ void VUC_StepInstance::FUN_00e39030(const VUC_StepInfo& stepInfo, void* det)
     {
         VUC_Timer* t = (VUC_Timer*)mon->m_kRayEnd;
         t->m_name = "TtDoVehicle";
-        _ReadWriteBarrier();
-        volatile unsigned int ticks = (unsigned int)__rdtsc();
+        unsigned int ticks = (unsigned int)__rdtsc();
         t->m_ticks = ticks;
         mon->m_kRayEnd = (char*)(t + 1);
     }
@@ -705,8 +701,7 @@ void VUC_StepInstance::FUN_00e39030(const VUC_StepInfo& stepInfo, void* det)
     {
         VUC_Timer* t = (VUC_Timer*)mon->m_kRayEnd;
         t->m_name = "Et";
-        _ReadWriteBarrier();
-        volatile unsigned int ticks = (unsigned int)__rdtsc();
+        unsigned int ticks = (unsigned int)__rdtsc();
         t->m_ticks = ticks;
         mon->m_kRayEnd = (char*)(t + 1);
     }
@@ -1335,7 +1330,7 @@ struct VehStep_Vehicle
 // @fnv 0x00e385e0
 void VehStep_Vehicle::FUN_00e385e0(const VUC_StepInfo& stepInfo, VehStep_Output* out, void* a2, void* a3)
 {
-    volatile unsigned int ticks;
+    unsigned int ticks;
     {
         VUC_Mon* mon = (VUC_Mon*)TlsGetValue(DAT_0126835c);
         char* pos = mon->m_kRayEnd;
@@ -1343,7 +1338,6 @@ void VehStep_Vehicle::FUN_00e385e0(const VUC_StepInfo& stepInfo, VehStep_Output*
         {
             VUC_Timer* t = (VUC_Timer*)pos;
             t->m_name = str_010eb844;
-            _ReadWriteBarrier();
             ticks = (unsigned int)__rdtsc();
             t->m_ticks = ticks;
             mon->m_kRayEnd = pos + sizeof(VUC_Timer);
@@ -1382,7 +1376,6 @@ void VehStep_Vehicle::FUN_00e385e0(const VUC_StepInfo& stepInfo, VehStep_Output*
         {
             VUC_Timer* t = (VUC_Timer*)pos;
             t->m_name = str_010c41f8;
-            _ReadWriteBarrier();
             ticks = (unsigned int)__rdtsc();
             t->m_ticks = ticks;
             mon->m_kRayEnd = pos + sizeof(VUC_Timer);
@@ -2611,7 +2604,7 @@ struct VUC_DriverInputStandIn
 
 // Reads a byte from the instance, copies it into the filtered data, then calls the driver input update and writes the filtered byte back.
 // @fnv 0x00e36f60
-__declspec(noinline) void VUC_Instance::FUN_00e36f60(float dt, VUC_Filtered& f) throw()
+void VUC_Instance::FUN_00e36f60(float dt, VUC_Filtered& f) throw()
 {
     unsigned char* instanceByte = reinterpret_cast<unsigned char*>(this) + 0xb0;
     unsigned char* filteredByte = reinterpret_cast<unsigned char*>(&f) + 0x0d;

@@ -27,7 +27,6 @@ void ShadowLightData::SetTargetMaskForSelection(unsigned int selectedIndex, unsi
     } while (byteOffset < 0x158);
 }
 
-#pragma optimize("", off)
 #include "fovatseffectmanager_perks.h"
 
 #include "fovatseffectmanager_effects.h"
